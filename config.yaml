@@ -1,0 +1,39 @@
+storage:
+  base_dir: "data"
+  raw_dir: "data/raw"
+  bronze_dir: "data/bronze"
+  silver_dir: "data/silver"
+  gold_dir: "data/gold"
+  database_path: "database/market.duckdb"
+  logs_dir: "logs"
+
+network:
+  timeout: 30
+  retries: 3
+  backoff_factor: 1.5
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) MarketData/1.0"
+  max_concurrent_downloads: 4
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s [%(levelname)s] %(name)s: %(message)s"
+  file: "logs/marketdata.log"
+
+period:
+  start_year: 2020
+  end_year: 2025
+
+sample_tickers:
+  - "PETR4"
+  - "VALE3"
+  - "ITUB4"
+  - "ABEV3"
+  - "RADL3"
+  - "ASAI3"
+
+sources:
+  cvm_cad_url: "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"
+  cvm_fca_pattern: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/FCA/DADOS/fca_cia_aberta_{year}.zip"
+  cvm_dfp_pattern: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_{year}.zip"
+  cvm_itr_pattern: "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_{year}.zip"
+  b3_cotahist_pattern: "https://bvmf.bmfbovespa.com.br/InstDados/SerHist/COTAHIST_A{year}.ZIP"

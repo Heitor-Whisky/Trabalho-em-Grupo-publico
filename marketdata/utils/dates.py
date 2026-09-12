@@ -1,0 +1,73 @@
+"""Date parsing and quarterly logic utilities."""
+
+from datetime import date, datetime
+from typing import Optional, Union
+
+
+def parse_date(val: Optional[Union[str, date, datetime]]) -> Optional[date]:
+    """Parse various date formats (YYYY-MM-DD, YYYYMMDD, DD/MM/YYYY, etc.) to datetime.date."""
+    if val is None:
+        return None
+    if isinstance(val, datetime):
+        return val.date()
+    if isinstance(val, date):
+        return val
+
+    s = str(val).strip()
+    if not s or s.lower() in ["", "nan", "null", "none"]:
+        return None
+
+    # Try ISO format YYYY-MM-DD
+    if len(s) == 10 and s[4] == "-" and s[7] == "-":
+        try:
+            return date(int(s[0:4]), int(s[5:7]), int(s[8:10]))
+        except ValueError:
+            pass
+
+    # Try compact YYYYMMDD (COTAHIST format)
+    if len(s) == 8 and s.isdigit():
+        try:
+            return date(int(s[0:4]), int(s[4:6]), int(s[6:8]))
+        except ValueError:
+            pass
+
+    # Try Brazilian DD/MM/YYYY
+    if len(s) == 10 and s[2] == "/" and s[5] == "/":
+        try:
+            return date(int(s[6:10]), int(s[3:5]), int(s[0:2]))
+        except ValueError:
+            pass
+
+    # Fallback to general parsing
+    for fmt in ("%Y-%m-%d", "%d/%m/%Y", "%Y/%m/%d", "%d-%m-%Y", "%Y%m%d"):
+        try:
+            return datetime.strptime(s, fmt).date()
+        except ValueError:
+            continue
+
+    return None
+
+
+def quarter_from_date(dt: date) -> int:
+    """Return fiscal quarter (1, 2, 3, 4) from reference date."""
+    month = dt.month
+    if month in (1, 2, 3):
+        return 1
+    elif month in (4, 5, 6):
+        return 2
+    elif month in (7, 8, 9):
+        return 3
+    else:
+        return 4
+
+
+def quarter_end_date(year: int, quarter: int) -> date:
+    """Return canonical ending date for a given year and quarter."""
+    if quarter == 1:
+        return date(year, 3, 31)
+    elif quarter == 2:
+        return date(year, 6, 30)
+    elif quarter == 3:
+        return date(year, 9, 30)
+    else:
+        return date(year, 12, 31)

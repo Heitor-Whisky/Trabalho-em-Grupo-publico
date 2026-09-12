@@ -1,0 +1,197 @@
+# Mapeamento Auditável de Contas Contábeis da CVM para Métricas Normalizadas
+# Versão da Metodologia: 1.0.0
+version: "1.0.0"
+
+# Demonstração do Resultado (DRE)
+income_statement:
+  revenue:
+    description: "Receita de Venda de Bens e/ou Serviços (Não Financeiras) ou Receitas de Intermediação Financeira (Bancos)"
+    priority_codes:
+      - "3.01"
+    name_patterns:
+      - "Receita de Venda de Bens e/ou Serviços"
+      - "Receita Líquida de Vendas e/ou Serviços"
+      - "Receitas de Intermediação Financeira"
+      - "Receitas das Operações"
+      - "Prêmios Emitidos Líquidos"
+
+  gross_profit:
+    description: "Resultado Bruto"
+    priority_codes:
+      - "3.03"
+    name_patterns:
+      - "Resultado Bruto"
+      - "Resultado Bruto da Intermediação Financeira"
+
+  operating_expenses:
+    description: "Despesas/Receitas Operacionais"
+    priority_codes:
+      - "3.04"
+    name_patterns:
+      - "Despesas/Receitas Operacionais"
+      - "Outras Despesas/Receitas Operacionais"
+
+  ebit:
+    description: "Resultado Antes do Resultado Financeiro e dos Tributos (LAJIR / EBIT)"
+    priority_codes:
+      - "3.05"
+    name_patterns:
+      - "Resultado Antes do Resultado Financeiro e dos Tributos"
+      - "Resultado Operacional"
+
+  net_income:
+    description: "Lucro ou Prejuízo Líquido Consolidado do Período"
+    priority_codes:
+      - "3.11"
+      - "3.09"
+    name_patterns:
+      - "Lucro/Prejuízo Consolidado do Período"
+      - "Lucro ou Prejuízo Líquido Consolidado do Período"
+      - "Lucro/Prejuízo Líquido do Período"
+      - "Lucro Líquido do Exercício"
+
+# Balanço Patrimonial Ativo (BPA)
+balance_sheet_assets:
+  total_assets:
+    description: "Ativo Total"
+    priority_codes:
+      - "1"
+    name_patterns:
+      - "Ativo Total"
+
+  current_assets:
+    description: "Ativo Circulante"
+    priority_codes:
+      - "1.01"
+    name_patterns:
+      - "Ativo Circulante"
+
+  cash_and_equivalents:
+    description: "Caixa e Equivalentes de Caixa"
+    priority_codes:
+      - "1.01.01"
+      - "1.01.02"
+    name_patterns:
+      - "Caixa e Equivalentes de Caixa"
+      - "Disponibilidades"
+      - "Aplicações Financeiras"
+
+  non_current_assets:
+    description: "Ativo Não Circulante"
+    priority_codes:
+      - "1.02"
+    name_patterns:
+      - "Ativo Não Circulante"
+
+# Balanço Patrimonial Passivo (BPP)
+balance_sheet_liabilities:
+  total_liabilities_and_equity:
+    description: "Passivo Total e Patrimônio Líquido"
+    priority_codes:
+      - "2"
+    name_patterns:
+      - "Passivo Total"
+
+  current_liabilities:
+    description: "Passivo Circulante"
+    priority_codes:
+      - "2.01"
+    name_patterns:
+      - "Passivo Circulante"
+
+  non_current_liabilities:
+    description: "Passivo Não Circulante"
+    priority_codes:
+      - "2.02"
+    name_patterns:
+      - "Passivo Não Circulante"
+
+  equity:
+    description: "Patrimônio Líquido Consolidado"
+    priority_codes:
+      - "2.03"
+    name_patterns:
+      - "Patrimônio Líquido Consolidado"
+      - "Patrimônio Líquido"
+
+  short_term_debt:
+    description: "Empréstimos e Financiamentos de Curto Prazo"
+    priority_codes:
+      - "2.01.04"
+    name_patterns:
+      - "Empréstimos e Financiamentos"
+      - "Financiamentos e Empréstimos"
+
+  long_term_debt:
+    description: "Empréstimos e Financiamentos de Longo Prazo"
+    priority_codes:
+      - "2.02.01"
+    name_patterns:
+      - "Empréstimos e Financiamentos"
+      - "Financiamentos e Empréstimos"
+
+# Demonstração do Fluxo de Caixa (DFC Método Indireto)
+cash_flow:
+  cfo:
+    description: "Caixa Líquido das Atividades Operacionais"
+    priority_codes:
+      - "6.01"
+    name_patterns:
+      - "Caixa Líquido Atividades Operacionais"
+      - "Caixa Gerado nas Operações"
+      - "Fluxo de Caixa das Atividades Operacionais"
+
+  cfi:
+    description: "Caixa Líquido das Atividades de Investimento"
+    priority_codes:
+      - "6.02"
+    name_patterns:
+      - "Caixa Líquido Atividades de Investimento"
+      - "Fluxo de Caixa das Atividades de Investimento"
+
+  cff:
+    description: "Caixa Líquido das Atividades de Financiamento"
+    priority_codes:
+      - "6.03"
+    name_patterns:
+      - "Caixa Líquido Atividades de Financiamento"
+      - "Fluxo de Caixa das Atividades de Financiamento"
+
+  capex:
+    description: "Aquisição de Imobilizado e Intangível (Investimentos em CAPEX)"
+    priority_codes:
+      - "6.02.01"
+      - "6.02.02"
+    name_patterns:
+      - "Aquisição de Imobilizado"
+      - "Aquisição de Ativo Imobilizado"
+      - "Aquisições de Imobilizado e Intangível"
+      - "Adição de Imobilizado"
+      - "Investimentos em Ativo Imobilizado"
+
+# Métricas Calculadas (Fórmulas e Linhagem Auditável)
+derived_formulas:
+  gross_debt:
+    formula: "short_term_debt + long_term_debt"
+    inputs: ["short_term_debt", "long_term_debt"]
+    description: "Dívida Bruta Total"
+
+  net_debt:
+    formula: "gross_debt - cash_and_equivalents"
+    inputs: ["gross_debt", "cash_and_equivalents"]
+    description: "Dívida Líquida (Dívida Bruta menos Caixa e Equivalentes)"
+
+  working_capital:
+    formula: "current_assets - current_liabilities"
+    inputs: ["current_assets", "current_liabilities"]
+    description: "Capital de Giro (Ativo Circulante menos Passivo Circulante)"
+
+  invested_capital:
+    formula: "equity + net_debt"
+    inputs: ["equity", "net_debt"]
+    description: "Capital Investido"
+
+  fcf:
+    formula: "cfo - abs(capex)"
+    inputs: ["cfo", "capex"]
+    description: "Fluxo de Caixa Livre (CFO menos CAPEX)"
