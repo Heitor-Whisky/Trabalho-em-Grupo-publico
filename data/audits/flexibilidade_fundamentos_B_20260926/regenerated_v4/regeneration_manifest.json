@@ -1,0 +1,305 @@
+{
+  "run_id": "cc3c0d45c72751a53dbd30660c39b2d77f3a1a52d6758ce887c4e361466c5337",
+  "inputs": {
+    "data\\exports\\mestrado_20260916_200025\\painel_validado_v4\\empresas_277.parquet": "203acd39d07010c793abcf542d304f2148b85f5fed41e108954c58605ee0f736",
+    "data\\research\\round6\\documents.parquet": "33fa7a88e7c41fbe82884f860ce5f067bb95176659482dd8ef986f6422c51590",
+    "data\\audits\\flexibilidade_fundamentos_B_20260926\\run.json": "d92f47cb54b138766f25aa4d0fa537208075f3e366af08e2f7af215b39fd8a33",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\dependency_contract.json": "5ddb3b4760bfc01fbf9fd62879550375cf616381b965dedd59d4cf9d87048e29",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\policy_B_scale4.json": "b8a44705e2f91a4b5a9321996d32f8c23ea673d471bfcf520b68c38b4499e29c",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\basic_config.json": "82cd4b137430979bdd37b210e26451a0d166d6cfa12a51ec12f86ed99b6c61a8",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\continuidade_fundamentos_B_20260918\\frozen_run_v2\\basic_candidate_accounts.parquet": "1a1e5115bff5f5016699f343d84bb5d5bb4758248311b6b0bbc738a51e31271d",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\continuidade_fundamentos_B_20260918\\controls\\documents_more\\104589_104589_021393_19092026002938.pdf": "1dc839967e6be4b26da97437aa81285dd17ea27964a5cc81c00b8c889ab3d958",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\basic_dictionary.json": "d396f5371dca45e25a1499079e616b669009168b1d91a5fb269daed330c1782a",
+    "data\\research\\round6\\accounting_breaks_v1.json": "0a7982abb2e59910cebe748b7603e46b1291fbc39b2dc27591fec9270fc9c208",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\statement_controls_scale4\\account_controls.parquet": "d826968b75cb71bcf34d4aa6784f21756e5b09292a68f700bf8c145ab4216abd",
+    "data\\audits\\continuidade_fundamentos_B_20260918\\frozen_run_v1\\evidence_catalog.json": "1693cbdeffe94af25845b4c54714a8b8744d9577a571387096e62b83524af6cd",
+    "data\\audits\\politicas_ab_20260918\\configs\\disclosed_values_v1.json": "24b0f0c4ca7a3a722c770973140d8f2af536286c06a6b6d31de15e5b354aa477",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\continuidade_fundamentos_B_20260918\\documentary_accounts_complete_v2.json": "e06e2e8fbbf0ff796a8ae356c8028c46200f617d20143d028bd04025cc6ccf05",
+    "data\\audits\\continuidade_fundamentos_B_20260918\\frozen_run_v1\\documentary_metadata_v1.json": "b62e901a96eec2713347a57d7a919ecfd3bec0a1d6475432ae9bbf9919bdd0de",
+    "data\\audits\\continuidade_fundamentos_B_20260918\\service\\documents\\99113_092258202009300301_AnexoDocumento_attachment0.pdf": "b308bf521933021be46dbcdeefc6b66449aaeb03e335028feab08fa2884b89a9",
+    "data\\audits\\continuidade_fundamentos_B_20260918\\radl\\documents\\25488_005258201212310401_AnexoDocumento_attachment1.pdf": "2dbc55e62d96abfbbbabd838fdb3d1d243a94f4fe5b5da1a62ac4af67800f111",
+    "data\\audits\\continuidade_fundamentos_B_20260918\\radl\\documents\\35254_005258201312310401_AnexoDocumento_attachment0.pdf": "e9d0d1da30974dfb0410b1da9fa8440f63003e5cd0bc6ce06c91f9202408c8bf",
+    "data\\audits\\continuidade_fundamentos_B_20260918\\radl\\documents\\44313_005258201412310401_AnexoDocumento_attachment1.pdf": "6780e14987327f716a3e4c14ce5be1d60c6241058efc094e3c61a075df072397",
+    "data\\audits\\continuidade_fundamentos_B_20260918\\radl\\documents\\53458_005258201512310401_AnexoDocumento_attachment0.pdf": "376c4453db3e9a58e45bad8789594410879c5bf600e4272a7acd369161dabca1",
+    "data\\audits\\continuidade_fundamentos_B_20260918\\radl\\documents\\60212_005258201609300301_AnexoDocumento_attachment1.pdf": "367ac795cdb105afe8f66e51163a14ccb77f4ee0822d480d1619b8c0198b9d78",
+    "data\\audits\\continuidade_fundamentos_B_20260918\\radl\\documents\\62573_005258201612310401_AnexoDocumento_attachment2.pdf": "da6b0032b98bd8fef8245f35b613d337c37e6c68b709f62d58ff170a9f5d6d3a",
+    "data\\audits\\continuidade_fundamentos_B_20260918\\radl\\documents\\67368_005258201706300301_AnexoDocumento_attachment0.pdf": "77db269cff5011d3a25d838310006e6e3ff6829d814edbe47fc1ae08021b48cf",
+    "data\\audits\\continuidade_fundamentos_B_20260918\\radl\\documents\\30332_005258201306300301_AnexoDocumento_attachment0.pdf": "21afe0d64983f4a34e0333238c38ac18af7fc555732aaf4554f8cfa785e54512",
+    "data\\audits\\continuidade_fundamentos_B_20260918\\radl\\documents\\32435_005258201309300301_AnexoDocumento_attachment0.pdf": "4cea089c412320eef8e83bb090e6b85a7becf99f5cc5eb82109007279930d685",
+    "data\\audits\\continuidade_fundamentos_B_20260918\\radl\\documents\\131720_005258ITR30-09-2023v1_attachment1.pdf": "ff66d9635b5fd086cc746102fca5d2155f29a5f65fc3f38e18b0ecc0cb5c4fe9",
+    "data\\audits\\continuidade_fundamentos_B_20260918\\controls\\documents_ri\\vale_4t21_reais.pdf": "b76cd6a89e8e1610d41d66f51da6a328694f88c0e9e66a9922f8f026a1f2fd69",
+    "data\\audits\\continuidade_fundamentos_B_20260918\\radl\\documents\\134465_005258DFP31-12-2023v1_attachment1.pdf": "f18cdad525e36163916589648b04ed80517345b8b4feefbd84f3ca8e326cfc7b",
+    "data\\audits\\continuidade_fundamentos_B_20260918\\service\\documents\\124258_003204DFP31-12-2022v1_attachment1.pdf": "0cc5a1e9a934f8cfb8bab1fd0f6953ff2e788ba0000e82e967b642313d0f6d87",
+    "data\\audits\\continuidade_fundamentos_B_20260918\\controls\\documents_more\\73346_73346_005410_19092026010257.pdf": "59e2f6679ded084cbd23d6c7d19cc26928c4742c2a7e1c211de9f8fbbcb953ae",
+    "data\\audits\\continuidade_fundamentos_B_20260918\\controls\\documents_more\\85921_85921_004170_19092026010313.pdf": "4dbf95b2cbc9e40e7a1ea737784226f3c9dc178ffb16fad5b1421305a5095c52",
+    "data\\audits\\continuidade_fundamentos_B_20260918\\controls\\documents_more\\85973_85973_004170_19092026010347.pdf": "06febd47fa192d53708928aee0fb0f755d587fe4a185e08f26abd643921a9608",
+    "data\\audits\\continuidade_fundamentos_B_20260918\\service\\documents\\135185_021393DFP31-12-2023v1_attachment1.pdf": "6934fbb7192dc1e905ebbb5971ab3b79c684c6f4fe3ba8ea5dbc6c91b96c9e1a",
+    "data\\audits\\continuidade_fundamentos_B_20260918\\zero_remaining\\documents\\24165_020036201212310301_AnexoDocumento_attachment1.pdf": "acca0bb5d58d6192295718f7ac9b6ab436f6ff7b83691302d5e8d7d62165311e",
+    "data\\audits\\continuidade_fundamentos_B_20260918\\zero_remaining\\documents\\34372_020036201312310301_AnexoDocumento_attachment1.pdf": "35db824d898509b610b8d0169d3d42efac0c2f4fde63487fa2f59706768d7ed6",
+    "data\\audits\\continuidade_fundamentos_B_20260918\\zero_remaining\\documents\\40537_019305201406300301_AnexoDocumento_attachment0.pdf": "c2c9dce5cf30ebee9ad0d0493917aaff03396578199d8aa314e70d47cd78f77b",
+    "data\\audits\\continuidade_fundamentos_B_20260918\\zero_remaining\\documents\\58792_011398201606300301_AnexoDocumento_attachment3.pdf": "38f3eb8729b109c30a6ad54a40f30a63e0f3db55ffe4683602f53796a4a25ecc",
+    "data\\audits\\continuidade_fundamentos_B_20260918\\zero_remaining\\documents\\60758_011398201609300301_AnexoDocumento_attachment3.pdf": "55b5d9afd492a9f9613ad4168d6096bd2cff3cfcc526586f4a07e41809c06fb6",
+    "data\\audits\\continuidade_fundamentos_B_20260918\\zero_remaining\\documents\\98670_011975202009300301_AnexoDocumento_attachment0.pdf": "e1dba8142bb369c5489ff5bfb4e312784b39d8769b5cf1064409c47a9cb006e3",
+    "data\\audits\\continuidade_fundamentos_B_20260918\\zero_remaining\\documents\\89569_014451201909300301_AnexoDocumento_attachment0.pdf": "7d3be586a92ff48c5fde16d0a9897f50cd4e47a241510c6b860add6d99210b94",
+    "data\\audits\\continuidade_fundamentos_B_20260918\\zero_remaining\\documents\\49704_011762201506300302_AnexoDocumento_attachment0.pdf": "ecb398d6388cbcc8c56aca3508a3afb8ec08d5e35ba62052e100f0c79ca189ae",
+    "data\\audits\\continuidade_fundamentos_B_20260918\\service\\documents\\124728_021393DFP31-12-2022v1_attachment1.pdf": "2123a62681b692824a67adb109b620a18ba1e6c4db63f0e96365a84e17719c16",
+    "data\\audits\\avaliacao_contrato_20260918\\sources\\suzano_cvm_134318_desempenho.pdf": "775f3beeaa5c4b59417ff25728b3e822cdd95afe04e74b6cf95427a89a2c192c",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\legacy_config.json": "3bdc55e170758ecb15bb89d76001f4d1103f47d7c3caf248d8a5cc24babcb85e",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\legacy_projection\\candidate_accounts.parquet": "afffa9b8f1db34b11418aeec24fcd926fe111049d386433ae647f8086572113e",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\legacy_dictionary.json": "46fd7fba7221f31b7e63649d7177b327821c538460952621f657c8bf655c4b82",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\current_config.json": "79f081c629240b77149bbadab051a8899305b4d3cbe74645c15e03c12bd5a570",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\current_projection\\candidate_accounts.parquet": "d810c7670e90af39f832cc68bd3c09c8b81797102f811579d66f6dad6ecb18ac",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\current_dictionary.json": "bed64570e233c9fec8ca66453ce0b4b5bfd123e6a3b3bc70efc6ef1930bfa823"
+  },
+  "code": {
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\marketdata\\services\\derived_regeneration.py": "f4dc953daa00493bf275d9005d8ea31e8ac8583c4aae6ca40a05da703fd863c2",
+    "marketdata\\analytics\\accounting_basis.py": "65013ec15ef89c9d08ae4b1da31a6f4b9e5f26ef374749d287df28c3da4c48e6",
+    "marketdata\\analytics\\account_labels.py": "61621c1349d8ab8b633e8993243309af08029bed960b7fa7e9e2217e20694247",
+    "marketdata\\analytics\\advanced_indicators.py": "9b47e83b0e01ae72a46e37e35f04a66b10159ad78ebf03bf40d79a8c0f00fd71",
+    "marketdata\\analytics\\comparability_policy.py": "82f00a941acdd607dbd458be80f7f6fb9892a02f525969c229adaaa2353481a7",
+    "marketdata\\analytics\\disclosed_values.py": "8987ed83aa28a09485918881ca94331bdd77c6330829ed53f4566e311264a355",
+    "marketdata\\analytics\\documentary_evidence.py": "3606efe74e5fd209b73b41974fe3d46ea400a8bf6827c68a068044b5b6933625",
+    "marketdata\\analytics\\estimated_ebitda.py": "96b897efc7694a61d7a961dcc138c5b4225b46e4d1d89847600310457b841725",
+    "marketdata\\analytics\\event_adjustments.py": "cb56116fe8999f4070a121217d90061517ad2a6e0739d536817f472ef4fa554e",
+    "marketdata\\analytics\\knowledge_quarters.py": "11c64f335fe0c0db52d70c5bd34fa4323dfd2d92479a7c7c8ce58711cd74216d",
+    "marketdata\\analytics\\metrics.py": "13c412f10541a65b10b241830fbd515ed9b98148580e7a2520f0e7fbd8e22106",
+    "marketdata\\analytics\\normalized_dimensions.py": "4417369cef143fe2f67b47823485f5d90710e0044c6a7915286abccb79276b2d",
+    "marketdata\\analytics\\point_in_time.py": "96630fc5085386988f79c1566bce2dd6ede8e06c7e376e4840f9fe468c8c34d1",
+    "marketdata\\analytics\\precision.py": "12846dd1d135800bfdf4cb0ae4840864b22851bb288a02ccdd39667c6430cd97",
+    "marketdata\\analytics\\price_adjustments.py": "95b5df99ade813be2c0d93f0db26ba08760029d3c4d874c1c4fb754eff7f58cd",
+    "marketdata\\analytics\\research_indicators.py": "962274c917ad083f77b5c15f298dea1d3cdacb0fad3145d9ee5e6b1ef5dfb68d",
+    "marketdata\\analytics\\semantic_accounts.py": "751efbad5212978b69ad030a156c13a7b5a3e82109a5fa0e3f82fa89cd72e028",
+    "marketdata\\analytics\\statements.py": "2d0286ecb41863cd1f8980cace66352df7614a4f9b4d1743155814186065383d",
+    "marketdata\\analytics\\statement_basis.py": "c2e89356f9a8d091281357f1ab02049bd97cc6ee10794c49034932467151d6d7",
+    "marketdata\\services\\accounting_controls.py": "6297dba376c6d2e76e6c98d818dcfc4368c6daa8f823fb30138cd5ce496f6572",
+    "marketdata\\services\\accounting_treatment.py": "a5a5b78598466e6eea79d2842a16be0edeb8072b1c164502de6d982e533220ae",
+    "marketdata\\services\\advanced_research.py": "e5985ea15a7b72f46062d04c366020dd0423b7362bb52e2f4220be45617e1d21",
+    "marketdata\\services\\analytical_contract.py": "42ab8b3d8cb74ade282c35c0aee635730284d1f05b52151b59bba6a06fee0cc4",
+    "marketdata\\services\\analytical_export.py": "6a344404265b3b6c1459280e19d78d3b9af60c688365ab5e5ce7da98466630e6",
+    "marketdata\\services\\company_service.py": "53a2fba9ccca14758820f39522d5d5a85888ffe8edc3614ee4dbb2428f3ea507",
+    "marketdata\\services\\cotahist_audit.py": "9232175ce44a77d53ac35b084e485aa6361d9ad0930c0329bdd4a91dd5387750",
+    "marketdata\\services\\cvm_event_catalog.py": "b24019f34c6c2e8e2771d2433f9cfa10b63c52d87b62fea01afda6038c079501",
+    "marketdata\\services\\derived_regeneration.py": "f4dc953daa00493bf275d9005d8ea31e8ac8583c4aae6ca40a05da703fd863c2",
+    "marketdata\\services\\documentary_accounts.py": "0f254430359d566a6b725fb7b1ad48ed60abc9cf2b5d0c2dd935d3d4a4770764",
+    "marketdata\\services\\documentary_metadata.py": "694b90ccf4d57e045b826afcb15a14d9abc0fa3efe4d0920b983b57447cec8b6",
+    "marketdata\\services\\export_service.py": "7d4b8b08059448b279d79a5504ea60ca8ad71745ae497facbe512165739cdd25",
+    "marketdata\\services\\extraction_service.py": "11658b4be74c33591f1a49f2face268406115a211fb7c98a8b5fb83f668114e3",
+    "marketdata\\services\\financial_service.py": "3aefbb71242c283b55601e47055f439a320a69fc97ca5491fa171f257194cf5d",
+    "marketdata\\services\\fundamental_continuity.py": "f0b58fa9b81f06bba1f3679c312677fe7ae9a732654b167c1d0aee69dedac55d",
+    "marketdata\\services\\historical_identity.py": "2a6b851a3cdbafebb85db76ce6f04edae3b088f78c7a71b568885040e60f5195",
+    "marketdata\\services\\liquidity.py": "9a67d50a60f4b952cba6af614d2d67d8aed214079e89f470b3d1a9b1534396f9",
+    "marketdata\\services\\market_service.py": "e40f40eca0c450b9677fdd0ed64f85df9a59f4c5ace9956ec4bbf23faeed3540",
+    "marketdata\\services\\market_tools.py": "32be384744f2e72b3b08d2a6b081517936aea4b26b71c709deaaf5d444010a6b",
+    "marketdata\\services\\quarterly_research.py": "0b24e18225829c5b22f3becc15069e9e04a065dde18799e2300a7e60237fbd03",
+    "marketdata\\services\\reference_service.py": "8b36b5be4172a03c68908cfb69c71abf0139727b23020ab8e6c5f690b37f3007",
+    "marketdata\\services\\reported_fundamentals.py": "2eaef774e8b2e85a77359f7a7bd226963d1896aa050a8da89f4d71917be5f9f0",
+    "marketdata\\services\\research_conventions.py": "ab51f7edc156735c668a3055ceb8f8ad6eab4ed0d42036e15367556bd0f851d6",
+    "marketdata\\services\\research_preparation.py": "b741f5f0ff81f6fd4a11baec5ba00b4243fb42402c0af533c61d43fbc5a7bd72",
+    "marketdata\\services\\research_run.py": "f50d8746684edcb5294bb1fb39ddf4212d74a5f7ec73afa82c15e6f44115f48f",
+    "marketdata\\services\\structured_events.py": "3bb11de7e7dcc996972e6fd85ea88df71ff32c5132fa03ef0946c1119e734469",
+    "marketdata\\services\\trading_calendar.py": "2a955ac40d58b581c4a8a28f2fba471a619f1e6af9a6fab608364b247eb922d3",
+    "marketdata\\services\\update_service.py": "3afffbcc56ddc4a4237e18f8e570256b601390151bc66e84639ee69c38e28b57",
+    "marketdata\\services\\__init__.py": "762764fa5bcc226d28593a150eba985eb2e7246875fede4a26782455124e8d36"
+  },
+  "stages": [
+    {
+      "stage": "basic",
+      "companies": 277,
+      "reused": 277,
+      "recomputed": 0,
+      "sha256": "f877df2d2916bcdb01cd7e09aac23df8a1c3508960677446724c2289e5e24dc2"
+    },
+    {
+      "stage": "legacy",
+      "companies": 277,
+      "reused": 277,
+      "recomputed": 0,
+      "sha256": "5b2a0e9acf224507c87ae5130c3fce575c1eef9b69a175e4a94f05e506330349"
+    },
+    {
+      "stage": "current",
+      "companies": 277,
+      "reused": 277,
+      "recomputed": 0,
+      "sha256": "4bb6152888cfe9414296b6acd847341f7cd26b9666097e74aa46057334b51f29"
+    }
+  ],
+  "integration": {
+    "observations": 14106,
+    "variables": 117,
+    "rows": 1650402,
+    "legacy_catalog": [
+      {
+        "source": "round7",
+        "source_file": "data\\audits\\flexibilidade_fundamentos_B_20260926\\regenerated_v4\\basic\\full_fundamentals.parquet",
+        "original_variable": "revenue_ttm",
+        "variable": "round7__revenue_ttm"
+      },
+      {
+        "source": "round7",
+        "source_file": "data\\audits\\flexibilidade_fundamentos_B_20260926\\regenerated_v4\\basic\\full_fundamentals.parquet",
+        "original_variable": "ebit_ttm",
+        "variable": "round7__ebit_ttm"
+      },
+      {
+        "source": "round7",
+        "source_file": "data\\audits\\flexibilidade_fundamentos_B_20260926\\regenerated_v4\\basic\\full_fundamentals.parquet",
+        "original_variable": "ebit_margin_ttm",
+        "variable": "ebit_margin_ttm"
+      },
+      {
+        "source": "round7",
+        "source_file": "data\\audits\\flexibilidade_fundamentos_B_20260926\\regenerated_v4\\basic\\full_fundamentals.parquet",
+        "original_variable": "asset_turnover_ttm",
+        "variable": "asset_turnover_ttm"
+      },
+      {
+        "source": "round7",
+        "source_file": "data\\audits\\flexibilidade_fundamentos_B_20260926\\regenerated_v4\\basic\\full_fundamentals.parquet",
+        "original_variable": "revenue_quarter",
+        "variable": "round7__revenue_quarter"
+      },
+      {
+        "source": "round7",
+        "source_file": "data\\audits\\flexibilidade_fundamentos_B_20260926\\regenerated_v4\\basic\\full_fundamentals.parquet",
+        "original_variable": "equity_total_average",
+        "variable": "equity_total_average"
+      },
+      {
+        "source": "round7",
+        "source_file": "data\\audits\\flexibilidade_fundamentos_B_20260926\\regenerated_v4\\basic\\full_fundamentals.parquet",
+        "original_variable": "roa_ttm",
+        "variable": "roa_ttm"
+      },
+      {
+        "source": "round7",
+        "source_file": "data\\audits\\flexibilidade_fundamentos_B_20260926\\regenerated_v4\\basic\\full_fundamentals.parquet",
+        "original_variable": "assets",
+        "variable": "assets"
+      },
+      {
+        "source": "round7",
+        "source_file": "data\\audits\\flexibilidade_fundamentos_B_20260926\\regenerated_v4\\basic\\full_fundamentals.parquet",
+        "original_variable": "cfo_quarter",
+        "variable": "round7__cfo_quarter"
+      },
+      {
+        "source": "round7",
+        "source_file": "data\\audits\\flexibilidade_fundamentos_B_20260926\\regenerated_v4\\basic\\full_fundamentals.parquet",
+        "original_variable": "equity_total_prior_year_at_current_cutoff",
+        "variable": "equity_total_prior_year_at_current_cutoff"
+      },
+      {
+        "source": "round7",
+        "source_file": "data\\audits\\flexibilidade_fundamentos_B_20260926\\regenerated_v4\\basic\\full_fundamentals.parquet",
+        "original_variable": "ebit_ttm_prior_year_at_current_cutoff",
+        "variable": "ebit_ttm_prior_year_at_current_cutoff"
+      },
+      {
+        "source": "round7",
+        "source_file": "data\\audits\\flexibilidade_fundamentos_B_20260926\\regenerated_v4\\basic\\full_fundamentals.parquet",
+        "original_variable": "net_income_total_quarter",
+        "variable": "net_income_total_quarter"
+      },
+      {
+        "source": "round7",
+        "source_file": "data\\audits\\flexibilidade_fundamentos_B_20260926\\regenerated_v4\\basic\\full_fundamentals.parquet",
+        "original_variable": "assets_prior_year_at_current_cutoff",
+        "variable": "assets_prior_year_at_current_cutoff"
+      },
+      {
+        "source": "round7",
+        "source_file": "data\\audits\\flexibilidade_fundamentos_B_20260926\\regenerated_v4\\basic\\full_fundamentals.parquet",
+        "original_variable": "revenue_ttm_prior_year_at_current_cutoff",
+        "variable": "revenue_ttm_prior_year_at_current_cutoff"
+      },
+      {
+        "source": "round7",
+        "source_file": "data\\audits\\flexibilidade_fundamentos_B_20260926\\regenerated_v4\\basic\\full_fundamentals.parquet",
+        "original_variable": "net_income_total_ttm",
+        "variable": "net_income_total_ttm"
+      },
+      {
+        "source": "round7",
+        "source_file": "data\\audits\\flexibilidade_fundamentos_B_20260926\\regenerated_v4\\basic\\full_fundamentals.parquet",
+        "original_variable": "ebit_quarter",
+        "variable": "round7__ebit_quarter"
+      },
+      {
+        "source": "round7",
+        "source_file": "data\\audits\\flexibilidade_fundamentos_B_20260926\\regenerated_v4\\basic\\full_fundamentals.parquet",
+        "original_variable": "net_margin_ttm",
+        "variable": "net_margin_ttm"
+      },
+      {
+        "source": "round7",
+        "source_file": "data\\audits\\flexibilidade_fundamentos_B_20260926\\regenerated_v4\\basic\\full_fundamentals.parquet",
+        "original_variable": "equity_total",
+        "variable": "equity_total"
+      },
+      {
+        "source": "round7",
+        "source_file": "data\\audits\\flexibilidade_fundamentos_B_20260926\\regenerated_v4\\basic\\full_fundamentals.parquet",
+        "original_variable": "net_income_owners_quarter",
+        "variable": "net_income_owners_quarter"
+      },
+      {
+        "source": "round7",
+        "source_file": "data\\audits\\flexibilidade_fundamentos_B_20260926\\regenerated_v4\\basic\\full_fundamentals.parquet",
+        "original_variable": "net_income_total_ttm_prior_year_at_current_cutoff",
+        "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+      },
+      {
+        "source": "round7",
+        "source_file": "data\\audits\\flexibilidade_fundamentos_B_20260926\\regenerated_v4\\basic\\full_fundamentals.parquet",
+        "original_variable": "assets_average",
+        "variable": "assets_average"
+      },
+      {
+        "source": "round7",
+        "source_file": "data\\audits\\flexibilidade_fundamentos_B_20260926\\regenerated_v4\\basic\\full_fundamentals.parquet",
+        "original_variable": "net_income_owners_ttm_prior_year_at_current_cutoff",
+        "variable": "net_income_owners_ttm_prior_year_at_current_cutoff"
+      },
+      {
+        "source": "round7",
+        "source_file": "data\\audits\\flexibilidade_fundamentos_B_20260926\\regenerated_v4\\basic\\full_fundamentals.parquet",
+        "original_variable": "cfo_assets_ttm",
+        "variable": "cfo_assets_ttm"
+      },
+      {
+        "source": "round7",
+        "source_file": "data\\audits\\flexibilidade_fundamentos_B_20260926\\regenerated_v4\\basic\\full_fundamentals.parquet",
+        "original_variable": "roe_total_ttm",
+        "variable": "roe_total_ttm"
+      },
+      {
+        "source": "round7",
+        "source_file": "data\\audits\\flexibilidade_fundamentos_B_20260926\\regenerated_v4\\basic\\full_fundamentals.parquet",
+        "original_variable": "revenue_ttm_yoy",
+        "variable": "revenue_ttm_yoy"
+      },
+      {
+        "source": "round7",
+        "source_file": "data\\audits\\flexibilidade_fundamentos_B_20260926\\regenerated_v4\\basic\\full_fundamentals.parquet",
+        "original_variable": "cfo_ttm",
+        "variable": "round7__cfo_ttm"
+      },
+      {
+        "source": "round7",
+        "source_file": "data\\audits\\flexibilidade_fundamentos_B_20260926\\regenerated_v4\\basic\\full_fundamentals.parquet",
+        "original_variable": "net_income_owners_ttm",
+        "variable": "net_income_owners_ttm"
+      },
+      {
+        "source": "round7",
+        "source_file": "data\\audits\\flexibilidade_fundamentos_B_20260926\\regenerated_v4\\basic\\full_fundamentals.parquet",
+        "original_variable": "cfo_ttm_prior_year_at_current_cutoff",
+        "variable": "cfo_ttm_prior_year_at_current_cutoff"
+      }
+    ]
+  },
+  "selection_count": 277,
+  "downloads": false,
+  "old_indicator_fallback": false
+}

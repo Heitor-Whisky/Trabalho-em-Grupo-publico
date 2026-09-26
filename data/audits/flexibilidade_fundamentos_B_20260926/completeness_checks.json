@@ -1,0 +1,8 @@
+{
+  "unexplained_four_quarter_processing_failures": 0,
+  "old_blocked_cells": 8385,
+  "old_blocked_cells_recovered": 3565,
+  "internal_gaps_before": 27425,
+  "internal_gaps_recovered": 4890,
+  "limit": "Quarter availability at earlier observation cutoffs is not sufficient; source-route operand census uses one current cutoff. Counts per field include dependent fields, reported separately by variable."
+}

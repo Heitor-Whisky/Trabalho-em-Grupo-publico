@@ -1,0 +1,904 @@
+{
+  "created_utc": "2026-09-26T15:05:46.845654+00:00",
+  "status": "candidate_under_authorized_source_scale_tolerance_and_separate_estimated_EBITDA",
+  "run_id": "cc3c0d45c72751a53dbd30660c39b2d77f3a1a52d6758ce887c4e361466c5337",
+  "regeneration_manifest": "regenerated_v4/regeneration_manifest.json",
+  "git_head": "f9186b2179eb93535fb36fb537d99c9c783f60bd",
+  "protected_inputs_unchanged": true,
+  "execution_inputs_rechecked": {
+    "data\\exports\\mestrado_20260916_200025\\painel_validado_v4\\empresas_277.parquet": true,
+    "data\\research\\round6\\documents.parquet": true,
+    "data\\audits\\flexibilidade_fundamentos_B_20260926\\run.json": true,
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\dependency_contract.json": true,
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\policy_B_scale4.json": true,
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\basic_config.json": true,
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\continuidade_fundamentos_B_20260918\\frozen_run_v2\\basic_candidate_accounts.parquet": true,
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\continuidade_fundamentos_B_20260918\\controls\\documents_more\\104589_104589_021393_19092026002938.pdf": true,
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\basic_dictionary.json": true,
+    "data\\research\\round6\\accounting_breaks_v1.json": true,
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\statement_controls_scale4\\account_controls.parquet": true,
+    "data\\audits\\continuidade_fundamentos_B_20260918\\frozen_run_v1\\evidence_catalog.json": true,
+    "data\\audits\\politicas_ab_20260918\\configs\\disclosed_values_v1.json": true,
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\continuidade_fundamentos_B_20260918\\documentary_accounts_complete_v2.json": true,
+    "data\\audits\\continuidade_fundamentos_B_20260918\\frozen_run_v1\\documentary_metadata_v1.json": true,
+    "data\\audits\\continuidade_fundamentos_B_20260918\\service\\documents\\99113_092258202009300301_AnexoDocumento_attachment0.pdf": true,
+    "data\\audits\\continuidade_fundamentos_B_20260918\\radl\\documents\\25488_005258201212310401_AnexoDocumento_attachment1.pdf": true,
+    "data\\audits\\continuidade_fundamentos_B_20260918\\radl\\documents\\35254_005258201312310401_AnexoDocumento_attachment0.pdf": true,
+    "data\\audits\\continuidade_fundamentos_B_20260918\\radl\\documents\\44313_005258201412310401_AnexoDocumento_attachment1.pdf": true,
+    "data\\audits\\continuidade_fundamentos_B_20260918\\radl\\documents\\53458_005258201512310401_AnexoDocumento_attachment0.pdf": true,
+    "data\\audits\\continuidade_fundamentos_B_20260918\\radl\\documents\\60212_005258201609300301_AnexoDocumento_attachment1.pdf": true,
+    "data\\audits\\continuidade_fundamentos_B_20260918\\radl\\documents\\62573_005258201612310401_AnexoDocumento_attachment2.pdf": true,
+    "data\\audits\\continuidade_fundamentos_B_20260918\\radl\\documents\\67368_005258201706300301_AnexoDocumento_attachment0.pdf": true,
+    "data\\audits\\continuidade_fundamentos_B_20260918\\radl\\documents\\30332_005258201306300301_AnexoDocumento_attachment0.pdf": true,
+    "data\\audits\\continuidade_fundamentos_B_20260918\\radl\\documents\\32435_005258201309300301_AnexoDocumento_attachment0.pdf": true,
+    "data\\audits\\continuidade_fundamentos_B_20260918\\radl\\documents\\131720_005258ITR30-09-2023v1_attachment1.pdf": true,
+    "data\\audits\\continuidade_fundamentos_B_20260918\\controls\\documents_ri\\vale_4t21_reais.pdf": true,
+    "data\\audits\\continuidade_fundamentos_B_20260918\\radl\\documents\\134465_005258DFP31-12-2023v1_attachment1.pdf": true,
+    "data\\audits\\continuidade_fundamentos_B_20260918\\service\\documents\\124258_003204DFP31-12-2022v1_attachment1.pdf": true,
+    "data\\audits\\continuidade_fundamentos_B_20260918\\controls\\documents_more\\73346_73346_005410_19092026010257.pdf": true,
+    "data\\audits\\continuidade_fundamentos_B_20260918\\controls\\documents_more\\85921_85921_004170_19092026010313.pdf": true,
+    "data\\audits\\continuidade_fundamentos_B_20260918\\controls\\documents_more\\85973_85973_004170_19092026010347.pdf": true,
+    "data\\audits\\continuidade_fundamentos_B_20260918\\service\\documents\\135185_021393DFP31-12-2023v1_attachment1.pdf": true,
+    "data\\audits\\continuidade_fundamentos_B_20260918\\zero_remaining\\documents\\24165_020036201212310301_AnexoDocumento_attachment1.pdf": true,
+    "data\\audits\\continuidade_fundamentos_B_20260918\\zero_remaining\\documents\\34372_020036201312310301_AnexoDocumento_attachment1.pdf": true,
+    "data\\audits\\continuidade_fundamentos_B_20260918\\zero_remaining\\documents\\40537_019305201406300301_AnexoDocumento_attachment0.pdf": true,
+    "data\\audits\\continuidade_fundamentos_B_20260918\\zero_remaining\\documents\\58792_011398201606300301_AnexoDocumento_attachment3.pdf": true,
+    "data\\audits\\continuidade_fundamentos_B_20260918\\zero_remaining\\documents\\60758_011398201609300301_AnexoDocumento_attachment3.pdf": true,
+    "data\\audits\\continuidade_fundamentos_B_20260918\\zero_remaining\\documents\\98670_011975202009300301_AnexoDocumento_attachment0.pdf": true,
+    "data\\audits\\continuidade_fundamentos_B_20260918\\zero_remaining\\documents\\89569_014451201909300301_AnexoDocumento_attachment0.pdf": true,
+    "data\\audits\\continuidade_fundamentos_B_20260918\\zero_remaining\\documents\\49704_011762201506300302_AnexoDocumento_attachment0.pdf": true,
+    "data\\audits\\continuidade_fundamentos_B_20260918\\service\\documents\\124728_021393DFP31-12-2022v1_attachment1.pdf": true,
+    "data\\audits\\avaliacao_contrato_20260918\\sources\\suzano_cvm_134318_desempenho.pdf": true,
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\legacy_config.json": true,
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\legacy_projection\\candidate_accounts.parquet": true,
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\legacy_dictionary.json": true,
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\current_config.json": true,
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\current_projection\\candidate_accounts.parquet": true,
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\current_dictionary.json": true
+  },
+  "productive_code_rechecked": {
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\marketdata\\services\\derived_regeneration.py": true,
+    "marketdata\\analytics\\accounting_basis.py": true,
+    "marketdata\\analytics\\account_labels.py": true,
+    "marketdata\\analytics\\advanced_indicators.py": true,
+    "marketdata\\analytics\\comparability_policy.py": true,
+    "marketdata\\analytics\\disclosed_values.py": true,
+    "marketdata\\analytics\\documentary_evidence.py": true,
+    "marketdata\\analytics\\estimated_ebitda.py": true,
+    "marketdata\\analytics\\event_adjustments.py": true,
+    "marketdata\\analytics\\knowledge_quarters.py": true,
+    "marketdata\\analytics\\metrics.py": true,
+    "marketdata\\analytics\\normalized_dimensions.py": true,
+    "marketdata\\analytics\\point_in_time.py": true,
+    "marketdata\\analytics\\precision.py": true,
+    "marketdata\\analytics\\price_adjustments.py": true,
+    "marketdata\\analytics\\research_indicators.py": true,
+    "marketdata\\analytics\\semantic_accounts.py": true,
+    "marketdata\\analytics\\statements.py": true,
+    "marketdata\\analytics\\statement_basis.py": true,
+    "marketdata\\services\\accounting_controls.py": true,
+    "marketdata\\services\\accounting_treatment.py": true,
+    "marketdata\\services\\advanced_research.py": true,
+    "marketdata\\services\\analytical_contract.py": true,
+    "marketdata\\services\\analytical_export.py": true,
+    "marketdata\\services\\company_service.py": true,
+    "marketdata\\services\\cotahist_audit.py": true,
+    "marketdata\\services\\cvm_event_catalog.py": true,
+    "marketdata\\services\\derived_regeneration.py": true,
+    "marketdata\\services\\documentary_accounts.py": true,
+    "marketdata\\services\\documentary_metadata.py": true,
+    "marketdata\\services\\export_service.py": true,
+    "marketdata\\services\\extraction_service.py": true,
+    "marketdata\\services\\financial_service.py": true,
+    "marketdata\\services\\fundamental_continuity.py": true,
+    "marketdata\\services\\historical_identity.py": true,
+    "marketdata\\services\\liquidity.py": true,
+    "marketdata\\services\\market_service.py": true,
+    "marketdata\\services\\market_tools.py": true,
+    "marketdata\\services\\quarterly_research.py": true,
+    "marketdata\\services\\reference_service.py": true,
+    "marketdata\\services\\reported_fundamentals.py": true,
+    "marketdata\\services\\research_conventions.py": true,
+    "marketdata\\services\\research_preparation.py": true,
+    "marketdata\\services\\research_run.py": true,
+    "marketdata\\services\\structured_events.py": true,
+    "marketdata\\services\\trading_calendar.py": true,
+    "marketdata\\services\\update_service.py": true,
+    "marketdata\\services\\__init__.py": true
+  },
+  "selection_count": 277,
+  "observations": 14106,
+  "liquidity_scenario": "95% unchanged",
+  "formula_substitution": false,
+  "estimated_variants_separate": true,
+  "downloads": false,
+  "commits": false,
+  "imputation": false,
+  "products": {
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\PAINEL_FUNDAMENTOS_MESTRADO_v5.xlsx": {
+      "sha256": "9f1a829970591d8ee4c4ba23418e171a44cc82c52c9c825d1489ef435e6a8aa9",
+      "bytes": 35511202
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\accent_projection_additions.csv": {
+      "sha256": "47defae8977c09c2d60541b4bdfe38dca222ab5409aa257d819f78973df6b17c",
+      "bytes": 1019
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\activate_contract.py": {
+      "sha256": "5d8927f5d8fb08684e556c95106c37466d39f1a84caddaee861653e60a4f930e",
+      "bytes": 972
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\activate_contract.py.log": {
+      "sha256": "995f7be8b7bb246194e2fd5b936335205ed9b8e2ba3f22b2743c2bf20affe561",
+      "bytes": 65
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\alias_regression_verified.parquet": {
+      "sha256": "b0fc36de0844c817bd2d922b7ef948baecca13511198eaa856c4a244b744fb13",
+      "bytes": 25072
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\ausencias_resumo.csv": {
+      "sha256": "37432046c1c55350ad526194a7e7961530ac82fd868ab659249b7562037bf169",
+      "bytes": 855476
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\ausencias_resumo.parquet": {
+      "sha256": "1bfc78039d0478b94a4f24247a8d39bc86626b583551d88bccdc532e1e17316d",
+      "bytes": 39834
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\basic_config.json": {
+      "sha256": "82cd4b137430979bdd37b210e26451a0d166d6cfa12a51ec12f86ed99b6c61a8",
+      "bytes": 864151
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\basic_dictionary.json": {
+      "sha256": "d396f5371dca45e25a1499079e616b669009168b1d91a5fb269daed330c1782a",
+      "bytes": 12438
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\basic_new_restrictions.parquet": {
+      "sha256": "7b4b4abea74f5c77f35498c91b68b387f3577938a8620505ed04b3ff8018204a",
+      "bytes": 51369
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\basic_new_restrictions_summary.parquet": {
+      "sha256": "a1bf0d877c9d28aaab60f761ce219ee38e47093d09ca5db3701c38ccafa77946",
+      "bytes": 5073
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\basic_new_restriction_route_summary.json": {
+      "sha256": "967984a42dd1400149164413d355d869d5acc24ca53bfbd64cd203e1cee8c533",
+      "bytes": 1255346
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\basic_restriction_dimension_evidence.json": {
+      "sha256": "46c47ac256abbe6e51010d12b30aa1f083458a3ac4149af88441d13d07e80b35",
+      "bytes": 26683
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\basic_restriction_dimension_sources.parquet": {
+      "sha256": "69b92d491e6e993c5474e5643dc12ba29701a15ec88430b9ec67491bba95ae49",
+      "bytes": 6327
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\basic_stage_progress_comparison.csv": {
+      "sha256": "798dc712a16e5f6528ae96c907b95ce42cd6e9101f8aad3e03c7687cb4b1d793",
+      "bytes": 273
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\catalogo_ausencias.csv": {
+      "sha256": "8103aeaf5248f69a0ce978cf20291b894ee7c219d6c9035ea46cf6e992a3dd97",
+      "bytes": 302101391
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\catalogo_ausencias.parquet": {
+      "sha256": "22b235ecec2bf35434aa1bcd2ba85a6516ce0e34864d16647070b7118771d85c",
+      "bytes": 1980953
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\cenario_presenca95.csv": {
+      "sha256": "b5de72f04a7cad359a310ff76815ef460733e7cd8def4ed9fc9d52e870b77aee",
+      "bytes": 20248989
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\cenario_presenca95.parquet": {
+      "sha256": "2a9e47e9cb0786689169214b1d9d408de84c65cf21d2e828db9211988abacfb8",
+      "bytes": 3659305
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\cli_estimated_sample.parquet": {
+      "sha256": "cac9a484d911bd8facef0bf0356d3b334c8d5795ebaceb531bd67a5f31afb6a0",
+      "bytes": 47387
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\cobertura_ano.csv": {
+      "sha256": "a86feb066fc96286ecb2fcb192dfd89891dbf6b978a1489d2b35c7c2950f1ff8",
+      "bytes": 186767
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\cobertura_ano.parquet": {
+      "sha256": "2113714e8c46380408887bc7c233476fea942b554799c1265482fcdb28458021",
+      "bytes": 15409
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\cobertura_conjunta.csv": {
+      "sha256": "ddf12d08c11c8394c24cb1a75ffef77909228209c4263dde9094d10040337ba7",
+      "bytes": 18873
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\cobertura_conjunta.parquet": {
+      "sha256": "da32869bfc1e1b407709febccd7774a97b537e76881b0139a7553c903506680b",
+      "bytes": 6335
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\cobertura_conjunta_ano.csv": {
+      "sha256": "d3cf8739039e935cb1cc20ab37d30d57e9bcdf1673d8ff7586b44f7ab1cf0c8b",
+      "bytes": 165564
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\cobertura_conjunta_ano.parquet": {
+      "sha256": "8e85014dca28dbf8931c434f608c006a5a4e5abcfac976f2fb0de93c00e18848",
+      "bytes": 12319
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\cobertura_empresa.csv": {
+      "sha256": "3a77691fe3c79d792633d8d4cb27a6e70dd371308d90ae8b8dbcc42744f864a2",
+      "bytes": 5009562
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\cobertura_empresa.parquet": {
+      "sha256": "f6d5a050c00492ea36d21c48db385aa30a0e4379eedf6ca8937d7e8bb0d2769e",
+      "bytes": 72707
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\cobertura_trimestre.csv": {
+      "sha256": "0d48cfe4ed5527965e256af4f92a07f8723662ae447bcfb8870678e6f03ff322",
+      "bytes": 49124
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\cobertura_trimestre.parquet": {
+      "sha256": "ef73c645d3b68ae939a644c4d950543c7ee72e5ff4c90c568693c3c59b70b54c",
+      "bytes": 9117
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\cobertura_variavel.csv": {
+      "sha256": "ae6f7eaced550c5f254b99d5470a4b510cc097ab6c82284cd203d039229568ab",
+      "bytes": 12212
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\cobertura_variavel.parquet": {
+      "sha256": "6a198921ac534355be052ef377f45626916a0fd8367bc6ddb3d3c19d921f398e",
+      "bytes": 5059
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\comece_aqui.json": {
+      "sha256": "0a6181899412e9fa4c8786f67740a9eb07b65f2b42c81ae9e8090a19a24bd017",
+      "bytes": 5244
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\comparacao_celulas.csv": {
+      "sha256": "b4abd11f4c2b660fecfb038dd46448fc176bb730db861c6c5641a96f9451b8d3",
+      "bytes": 889300428
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\comparacao_celulas.parquet": {
+      "sha256": "ca369a00a7ba05d653b925fd21c732eac01f9374950855c6ff64c1f7f80f1dfe",
+      "bytes": 9822468
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\comparacao_resumo.csv": {
+      "sha256": "d3199b9418f03f1f5df39ce968f65cd4b991d4fafbeb6fa06d21cd2106456f14",
+      "bytes": 14758
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\comparacao_resumo.parquet": {
+      "sha256": "6075c4561217b18ced228505f7ca8bc562e9cf8b802dd88db92c2c1d1377d1a5",
+      "bytes": 4397
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\completeness_checks.json": {
+      "sha256": "d13673ec35f107c933b9b425b7987681146bb228a7a8abccb65a36cf58be03d8",
+      "bytes": 412
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\continuidade.csv": {
+      "sha256": "19484dd6d044430a541eb41bb89d9e21e7ff4d137346a80a2ab7cb905a8ff9fb",
+      "bytes": 1936279
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\continuidade.parquet": {
+      "sha256": "dc39b30dd3890d477251336fd928ce96863cb3f2feefc2d09f09d8a77de8d5c5",
+      "bytes": 61944
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\continuity_before_after.csv": {
+      "sha256": "b50499e67acbed5b2974ec0a847b9860ed702e3fcfafe48f176fa7db60fd6256",
+      "bytes": 735
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\continuity_before_after.json": {
+      "sha256": "6326f48c2e482095a9feb420d8f85666a39753d5f1337af8e195d857577a0e0e",
+      "bytes": 4162
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\continuity_before_after.parquet": {
+      "sha256": "409e1a141501470f05d018834c5ca0ad1325ef6638d293a45a42e2eff185936b",
+      "bytes": 1254222
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\continuity_compare.log": {
+      "sha256": "4e4faa5937624b413b00cc7bb3a6d57cec78b4ad7ab1df60b7a4c14d91d06eb4",
+      "bytes": 1260
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\continuity_compare.py": {
+      "sha256": "43a86bab98823967b2c93c20c32d1df1042d7acc3ed1e24ce89114d9909979d0",
+      "bytes": 2232
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\coverage_recovery.log": {
+      "sha256": "6092cd7033d7ff01dcdc3112214826b828cec7d360b5549f7b0b5887ed2f93df",
+      "bytes": 53
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\coverage_recovery.py": {
+      "sha256": "57a3327325746fcdb469f2125206a5da6d3f75cd90f1d78e9477489befe37c8b",
+      "bytes": 5098
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\current_config.json": {
+      "sha256": "79f081c629240b77149bbadab051a8899305b4d3cbe74645c15e03c12bd5a570",
+      "bytes": 864429
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\current_dictionary.json": {
+      "sha256": "bed64570e233c9fec8ca66453ce0b4b5bfd123e6a3b3bc70efc6ef1930bfa823",
+      "bytes": 984338
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\dda_restriction_evidence.py": {
+      "sha256": "9d4f3085a38d18d68cd025edd491cef5fe7cab70add1a5a60832147b9e876151",
+      "bytes": 2992
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\delivery_summary.json": {
+      "sha256": "b86beb80da9e12c94c70b40d7450d29a5aa705eb975b805c6b4af44329bffbdd",
+      "bytes": 926
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\dependency_contract.json": {
+      "sha256": "5ddb3b4760bfc01fbf9fd62879550375cf616381b965dedd59d4cf9d87048e29",
+      "bytes": 3723
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\diagnose.py": {
+      "sha256": "e501c4d642b9aad2c6ca2762cd83e28ce6b34c584db128c8d1722786359497df",
+      "bytes": 3220
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\diagnostics_extended.log": {
+      "sha256": "273a0ae323bd527f0d26ce29b65ce80caaeaf2778d079c5b1539774b7bbeae7c",
+      "bytes": 39
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\diagnostics_extended.py": {
+      "sha256": "e9a9c026badd6c1f4a220c6fce8c4d826195e570efb0dca90d41e0eabc2f614d",
+      "bytes": 5876
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\dicionario.csv": {
+      "sha256": "7d4c424d1f2c4551fb8106148af5681363bdc8f00ed6721faf2c3d88340e1635",
+      "bytes": 94212
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\dicionario.parquet": {
+      "sha256": "33bd1faa17d3065c863e79fc6d8b009a2f3addeb7229d6c9f3632ffa399202c2",
+      "bytes": 13047
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\estimated_four_panel_quarters_without_TTM.parquet": {
+      "sha256": "d19675f85f1db4d2ad99206807a8a0f7a9b025d16db25f667892494e4ec0df4b",
+      "bytes": 25125
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\estimated_historical_diagnostic.parquet": {
+      "sha256": "a7f51ac31ed98e2d0b635eac6ad4afe75f7b4358d54edd38bc094217dca5492f",
+      "bytes": 242871
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\estimated_metadata.py": {
+      "sha256": "76dbc62d06316349dfc0240003cdeb34dabe300afdcaff5aed8b1c3e4283b03d",
+      "bytes": 2518
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\estimated_scope_diagnostics.parquet": {
+      "sha256": "5cda4966d8436b512a5587caf53a7a0b436a9e2f03a3d850e88adfd6db6b419e",
+      "bytes": 68969
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\excel_preview_data.json": {
+      "sha256": "e89cd57a0cf3aa5f1f630fe2fe8152380986ed0f1bb89cd53e7f3e359d7ab73b",
+      "bytes": 21912
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\excel_verified.json": {
+      "sha256": "7a1dfce8f36e8df40d7124ba3869603d9f34ea89351f2bf233ca9a9af610e442",
+      "bytes": 4328
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\exportacao_documentada.json": {
+      "sha256": "4aa3a2a741b258b39e5d59249141e52008a8f091fe0f9bdcb676e7c88a4e4502",
+      "bytes": 119655
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\export_workbook.log": {
+      "sha256": "865a3e9b9df9f13e6631ebe01365413002658d8329eb180e901ae0e182d8d50c",
+      "bytes": 7677
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\finish_tables.py": {
+      "sha256": "4eba3334f24fadea19607ec5d967386a324cc4177a184e0068ee1d6923135483",
+      "bytes": 846
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\four_panel_quarters_missing_ttm.csv": {
+      "sha256": "4ff462b6b1fe7eb4433180516df36501e9f44ec7c748bf0e7e1c1daf78e9e88c",
+      "bytes": 3019697
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\four_panel_quarters_missing_ttm.parquet": {
+      "sha256": "dd308d0cd770c986ca7766c91b3830b652a7aef0c54d5e74f31c5cb90e5c2fc1",
+      "bytes": 299865
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\four_quarter_reasons.csv": {
+      "sha256": "c98e274d30bf99caa127cecb231697f00d26fe3638919a958a2cbf3fcf71a978",
+      "bytes": 11513
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\four_quarter_totals.csv": {
+      "sha256": "c86d8ad66e6ec326018f3df0303e65580ba440ceeecd25192b1848b9bba4559b",
+      "bytes": 274
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\full_before_resume_manifest.json": {
+      "sha256": "e63e0d4ec16d72456f80afb8333a5f70661036b6dfba094896d85e42bf1b68fc",
+      "bytes": 24706
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\full_resume.log": {
+      "sha256": "fb0f24afefa828b7c1d8dbc96479b82e4d07036fbbd5ed8c8bfb0f3b978f6083",
+      "bytes": 536
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\full_resume_validation.json": {
+      "sha256": "cb5d0de88273f4f715591a713f81bcb52b3f3cbe2bb5a37e4383b0385126227b",
+      "bytes": 874
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\independent_calculations.parquet": {
+      "sha256": "3f537a3ef84913881607a792287af8df4174a656389dba08d9d72992e0736e2f",
+      "bytes": 22124
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\independent_csv_rows.parquet": {
+      "sha256": "58b8cef4edf09435bd756cfe9e03542580175aba5f993e2bd3edf1c2c4601293",
+      "bytes": 43615
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\independent_pdf_rows.parquet": {
+      "sha256": "5e95ec456fbf2629be5f479dca44804a0827a1eb8c593433c21b658f80ff1c83",
+      "bytes": 135
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\independent_recovery.log": {
+      "sha256": "720d8530f837610745bb8b9ead4775304c934763bb0e9a82f81f4f59a4539d63",
+      "bytes": 6610
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\independent_recovery.py": {
+      "sha256": "4710e0f3408cefe475f57524c7d77e38a4e25f62e8c8dd24cff0a805860e7f4a",
+      "bytes": 4718
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\independent_summary.json": {
+      "sha256": "4ad495703599d8a7c69ba83a3569383eba76a733883a533420aade029ff629dc",
+      "bytes": 322
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\launch_pilot.py": {
+      "sha256": "f43096bef675dcde9aa4fa06033b7f8ed960a1dea0fe927c90fda0427bb44c33",
+      "bytes": 698
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\legacy_config.json": {
+      "sha256": "3bdc55e170758ecb15bb89d76001f4d1103f47d7c3caf248d8a5cc24babcb85e",
+      "bytes": 864138
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\legacy_dictionary.json": {
+      "sha256": "46fd7fba7221f31b7e63649d7177b327821c538460952621f657c8bf655c4b82",
+      "bytes": 27471
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\LEIA_ME.md": {
+      "sha256": "38bfce6c9ceab4ceb78ff7066407c992724ad4fc37c8ef93c56b7af6689357fd",
+      "bytes": 7082
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\new_DDA_restrictions_source_summary.json": {
+      "sha256": "d3511f39054d0f030c71928f862df992b31067cd741c4f7b61eabd9312154692",
+      "bytes": 209
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\new_DDA_restrictions_source_windows.csv": {
+      "sha256": "c921b92f8346e0e86a819a65cc0e1f8726871c5ffb71f9fe83733e52bb08858c",
+      "bytes": 47264
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\new_DDA_restrictions_source_windows.parquet": {
+      "sha256": "6aa10a658023b0b71ed1d137d61fec2ec44f93ec97368d15a400f995e6247d99",
+      "bytes": 25522
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\package.log": {
+      "sha256": "5355bcb80fac0b77eeaaac22f1da619cd21fd84d4e883319fe2d88db3d649b86",
+      "bytes": 792
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\package.py": {
+      "sha256": "9779c16bbd3567ce5a967bfc1d55b390518b95b7f9e0b96e9c77ddc408d0c17b",
+      "bytes": 16320
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\painel_fundamentos.csv": {
+      "sha256": "8ecb7a79c7eeb84553e787410b341f1aa8cfaf420c08825eb5795f8799d5288f",
+      "bytes": 31123617
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\painel_fundamentos.parquet": {
+      "sha256": "a5209b9c1cfb67d82d3486c61d81d9edd2cd9735b6acd21bebad78a606816001",
+      "bytes": 5181494
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\partial_estimated_formula_check.json": {
+      "sha256": "b8f0ed00112f4808bc9b4ff4c420aea77f608b1a108c4f63ccef3a16622f46b5",
+      "bytes": 256
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\periodos_fora_grade_existente.csv": {
+      "sha256": "a42c6cc775a57fbfd178e75ade39ff178809312f4d38507c9a07a9cb11fcfef2",
+      "bytes": 336900
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\periodos_fora_grade_existente.parquet": {
+      "sha256": "5e5617ccd218d0731e1f06f9ded177bddd7c142e518c9e1f066f6208585f641c",
+      "bytes": 2963
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\pilot.log": {
+      "sha256": "7aea11372c8487da0bebf5c3bbb09c8d773ad39ce4b5f089b896d355e220298c",
+      "bytes": 1192
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\pilot_attempt1_failure.json": {
+      "sha256": "faf50779425487e15ec5406268be2b0f2569c6fd7b9e29790ad865de71d399c9",
+      "bytes": 663
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\pilot_before_resume_manifest.json": {
+      "sha256": "f329e98958c625200b40c96afeccd9573ecaff765e917ef386fed76d34aade43",
+      "bytes": 24410
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\pilot_before_resume_wide.parquet": {
+      "sha256": "ceb77c6a4b0aac8f4d472d615288a0405be4e3d782ecac07ec838c22fa1781d7",
+      "bytes": 232257
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\pilot_comparacao_celulas.parquet": {
+      "sha256": "4a96c531d0c7f94613fe6f0d96bd9248cfab4c04ca37bf6b2e0c749d4b2ff56d",
+      "bytes": 278674
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\pilot_coverage.csv": {
+      "sha256": "efb8e4b76543bbe3482dd97ad3816b3d526b0c8f9b8860f01b77e26179ea663c",
+      "bytes": 212
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\pilot_final_independent.log": {
+      "sha256": "b27dc4a4e8ff49602872b190ec31e5085ada6297bd4ca930bbb944a835fc6c43",
+      "bytes": 5518
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\pilot_final_independent.py": {
+      "sha256": "79634b9d8cd6ad47984b2ab7653f4df9630d7a7c439957fca35c6bd8e4ce251c",
+      "bytes": 4745
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\pilot_final_independent_calculations.parquet": {
+      "sha256": "c765ee49bfebaa7e3f62d41369aae9a94282d1679fa2e162a2e48e4e0adf62f1",
+      "bytes": 15920
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\pilot_final_independent_csv_rows.parquet": {
+      "sha256": "5cc03771320fbdd3598e1048d024f0927794d283bfa33dbffecda76daf3d8d58",
+      "bytes": 32200
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\pilot_final_independent_pdf_rows.parquet": {
+      "sha256": "5e95ec456fbf2629be5f479dca44804a0827a1eb8c593433c21b658f80ff1c83",
+      "bytes": 135
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\pilot_final_independent_summary.json": {
+      "sha256": "9ef0b90855b85ddbbe52dae646a222f5272efdd7e3cc03a1b5842a149b747f77",
+      "bytes": 284
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\pilot_independent.log": {
+      "sha256": "b27dc4a4e8ff49602872b190ec31e5085ada6297bd4ca930bbb944a835fc6c43",
+      "bytes": 5518
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\pilot_independent.py": {
+      "sha256": "ded015a116f744daf7839762205b930ac796b4f3a6140798b4a80304934dbe5f",
+      "bytes": 4733
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\pilot_independent_calculations.parquet": {
+      "sha256": "c765ee49bfebaa7e3f62d41369aae9a94282d1679fa2e162a2e48e4e0adf62f1",
+      "bytes": 15920
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\pilot_independent_csv_rows.parquet": {
+      "sha256": "5cc03771320fbdd3598e1048d024f0927794d283bfa33dbffecda76daf3d8d58",
+      "bytes": 32200
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\pilot_independent_pdf_rows.parquet": {
+      "sha256": "5e95ec456fbf2629be5f479dca44804a0827a1eb8c593433c21b658f80ff1c83",
+      "bytes": 135
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\pilot_independent_summary.json": {
+      "sha256": "9ef0b90855b85ddbbe52dae646a222f5272efdd7e3cc03a1b5842a149b747f77",
+      "bytes": 284
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\pilot_resume.log": {
+      "sha256": "dd9ce51f4be662726e922ff3a4d5c81097da6c7504d35af1973d67e834b2a9be",
+      "bytes": 520
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\pilot_resume_path_difference.log": {
+      "sha256": "ca64e6819aaa96b4df0f022ffc4fe04e4e870d79f07dd69a591960256893e872",
+      "bytes": 857
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\pilot_run.json": {
+      "sha256": "0068a8d7b4e011348822dfce33ed4e1bc86c624923cbc2096656c208f78b3127",
+      "bytes": 2334
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\pilot_run_v2.json": {
+      "sha256": "61be9123db432e3e3a645c1e7bd56164911ddd2241181d201b8121cfe870ae73",
+      "bytes": 2334
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\pilot_selection.parquet": {
+      "sha256": "2f0b4286a038fd0829c4075218e701041e68bf99ff1d36d9d2af7a3c6949c77f",
+      "bytes": 7987
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\pilot_v2.log": {
+      "sha256": "968facdcad54b4b1d4ad29ef038df2071a054e2e26a245663ea08e6031ef853c",
+      "bytes": 1192
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\pilot_v2_coverage.csv": {
+      "sha256": "d584acf0b24006df4730f987ad03656e6c3825bc663261c9dea4fffe350e2959",
+      "bytes": 212
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\pilot_v2_validation.json": {
+      "sha256": "37ddd0d9bfa95ee389ef1d0a3c04ab663bb9de3daa5a37903da5e55ea5821d86",
+      "bytes": 1257
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\pilot_v3.log": {
+      "sha256": "43bf850cc6694a808c36d9703b2128403d2d17093d629fcc507761811ca0a35f",
+      "bytes": 1192
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\pilot_v3_validation.json": {
+      "sha256": "37ddd0d9bfa95ee389ef1d0a3c04ab663bb9de3daa5a37903da5e55ea5821d86",
+      "bytes": 1257
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\pilot_validation.json": {
+      "sha256": "dd2954187c2a1f94b52e67a127ff392c0547f82d391f17ed05e400f229146f00",
+      "bytes": 1257
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\policy_B_scale4.json": {
+      "sha256": "b8a44705e2f91a4b5a9321996d32f8c23ea673d471bfcf520b68c38b4499e29c",
+      "bytes": 752
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\prepare.log": {
+      "sha256": "0f9804495d75eb58e6c3ce672d38ff10743b1574bbefdba031a261de789b82a7",
+      "bytes": 1840
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\prepare.py": {
+      "sha256": "2ccde5e37fa47045cdd50beec8b2a3d5a662135d0a67c191530c0fc7beeff80c",
+      "bytes": 3875
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\prepare_controls.log": {
+      "sha256": "af3c2adedcfc4829561ffaab401517b5a78a252b75e1e67b34a85441a0ef4fcf",
+      "bytes": 3760
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\prepare_controls.py": {
+      "sha256": "8f20195901f327a4e3467375e41f4f7bd2e6e4f18eda183942e650b917bfa848",
+      "bytes": 7092
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\preview_saved.py": {
+      "sha256": "11d675fde7ddaae65a89fd0839e348517c9a3b3d455895aa300840f634c9db98",
+      "bytes": 2061
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\production_before_hashes.json": {
+      "sha256": "fc28f2b3c0f16702284bfb084ffd86b3bbde5b384342b0f178ebad721b8ed3ab",
+      "bytes": 566
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\regeneration.log": {
+      "sha256": "920e15d5445c786193830629617afaf0794f429ce263ddfe6013511537407d7f",
+      "bytes": 26804
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\regeneration_attempt1.log": {
+      "sha256": "4a5f47bbe4a185c2d6cae841921ae74c0afdfc8cd4e9c916863f6eefcef0c345",
+      "bytes": 12243
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\regeneration_attempt2.log": {
+      "sha256": "2f78b09ee9dc9c5ee1da1889e82c3a4353392b067b38bd5845dd3bc2fca927d8",
+      "bytes": 13363
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\regeneration_attempt3.log": {
+      "sha256": "a0c46f5798300feee419266914d467ab617161a52665272ded9a844787bd100e",
+      "bytes": 1821
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\RELATORIO_FLEXIBILIZACAO.md": {
+      "sha256": "e297ba5f479bf30d788245503bb56765d4511eace38f6c5b6df6e3667e341619",
+      "bytes": 16031
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\remaining_four_quarter_blocks.parquet": {
+      "sha256": "94ab9fce6413d32e65c587d565a76e7439fd8603d8bb2bef245016597cfed2e3",
+      "bytes": 244658
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\repeat_tests.py": {
+      "sha256": "ef8ce03215a5917a6c9729350e390499a068359966f2e34185a85ae9011ef8d0",
+      "bytes": 674
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\restriction_details.log": {
+      "sha256": "429e5953307753bd7924284fcd5e44f732ee251b405084f715cfb848ece52d9b",
+      "bytes": 49
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\restriction_details.py": {
+      "sha256": "e802bc5d21e6739af0c84edf49b8f177cb74bb114096b43a5f20c471d1a1ef21",
+      "bytes": 2164
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\resume_validation.json": {
+      "sha256": "f48cfff7b080425c6a515e790d8b050a5dba6a7553b5f1c26ea0b70585f7f524",
+      "bytes": 278
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\route_conflict_independent.json": {
+      "sha256": "2b3d2421bce82bd51568adca3126c29331432e40d7a7567fcab18b108a2d5585",
+      "bytes": 167
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\route_conflict_independent.parquet": {
+      "sha256": "e618904c6e6ee1ed48cf577bc0d60c10a0176bdc02646fa29830a250e4d4a954",
+      "bytes": 3883
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\route_conflict_source_rows.parquet": {
+      "sha256": "a491683000a19ec5e7ba660eb7d543363fa10fd37ddbb1e11639969d7db9a059",
+      "bytes": 19441
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\run.json": {
+      "sha256": "d92f47cb54b138766f25aa4d0fa537208075f3e366af08e2f7af215b39fd8a33",
+      "bytes": 2249
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\run_attempt1.json": {
+      "sha256": "e2d47760f925d9ccbafefd1bb19a825c83257951be9e6d94b745224fe92003b8",
+      "bytes": 2343
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\run_attempt2.json": {
+      "sha256": "854f54fb0733e1d989a0cf278ddac259a575b45bafbf99da20e801adea00d459",
+      "bytes": 2249
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\run_attempt3.json": {
+      "sha256": "98b26c5167342ab9032adb2cb8d0e22cbe81e0fd645b172df0841b87bd2dffcf",
+      "bytes": 2249
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\run_tests.py": {
+      "sha256": "8c0c0b538919740dd5b6c6d6947876076960b916b94a3f7950728ae09bf8d5ea",
+      "bytes": 897
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\sandwich_gap_resolution.parquet": {
+      "sha256": "9fe5349749c7ec8eaf4f5226de2cb0d394cc1fcb21a140234204c61874e81309",
+      "bytes": 88662
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\sandwich_summary.csv": {
+      "sha256": "e5ec6c6217a05395dd7f37f093c137d4f7055075fbc2d94601844fa941e85a84",
+      "bytes": 1622
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\sandwich_summary.json": {
+      "sha256": "5c3e75735b2cd37a9bba6bcedb34f2c6543c5c9aa3790f26e16a4909a999978e",
+      "bytes": 5674
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\scale_comparison_diagnostics.parquet": {
+      "sha256": "6add7df1a677827b78cd6d01ec9e58727e92247a4f990b860b6fc083d7deba45",
+      "bytes": 2166465
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\seal_delivery.py": {
+      "sha256": "a45f1956fe0763e6f49d4e1c7065343303b164cfff783031636cced506a7c67a",
+      "bytes": 3499
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\selecao_roic_tributos.csv": {
+      "sha256": "b9177846cb95e20d6c16721b08dc625296cb2e37e98678eabc9f4b5b981e10cc",
+      "bytes": 336
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\selecao_roic_tributos.parquet": {
+      "sha256": "4b38a2a71cfbe0f7ed42e036aa9adc04e379ccda41f5a5eb56373b38dc81624a",
+      "bytes": 2267
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\statement_controls_summary.csv": {
+      "sha256": "7c68e69a570d3e4420e8e417d2d0e24e7e20a830a866e959d38d36f28ece583f",
+      "bytes": 230
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\statement_controls_timeline_impact.parquet": {
+      "sha256": "f41ebce3763d9dc59502332076fdcc61f0eae2395c1459353395c4757c9b4972",
+      "bytes": 22997
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\table_pipeline.json": {
+      "sha256": "7faf51a40bc669a0b625561e2b41452b089e336aea5c68cf8cda0e894af511c9",
+      "bytes": 474
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\temporal_late_sources.parquet": {
+      "sha256": "8719396120e1a923ce8107f345fc94d2fc57be54f5f94d3dfd2eedbfd0a50834",
+      "bytes": 734
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\temporal_unknown_sources.parquet": {
+      "sha256": "8719396120e1a923ce8107f345fc94d2fc57be54f5f94d3dfd2eedbfd0a50834",
+      "bytes": 734
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\tests_acceptance.log": {
+      "sha256": "66adf3f3d880c9b5f589c37d4a58f742f1357c0dca19cb55da4f5a2e0ff19ea0",
+      "bytes": 3636
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\tests_alias_final.log": {
+      "sha256": "3eff0ad220bba9ad1c18260237649125166a1b5e23f5096c98a3f87c81cd1a72",
+      "bytes": 640
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\tests_all_controls.log": {
+      "sha256": "a54e61b7a3061f4c1177b6604960f8eb7390d2ad4f2244b095bddca5e7e0b7ab",
+      "bytes": 1358
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\tests_before_alias_fix.log": {
+      "sha256": "2f46895849846d4ae37ab02f09bb84df5a8155b5c8d61c6d70f74ea902ec882d",
+      "bytes": 2910
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\tests_concurrent_timeout.log": {
+      "sha256": "925f8e127873f8869ee9f92e94156a53f4f3c156432836db6357d29dde299022",
+      "bytes": 4928
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\tests_controls_final.log": {
+      "sha256": "6c4a32e9e3669ec3ead7a409e69f29fb175aefcb3b52ff1da9656f102fb88f14",
+      "bytes": 1358
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\tests_controls_temp_access.log": {
+      "sha256": "4643f467b9ba7c3c319f7cbb46b48f0667f63a57df290c0622c18be4f78d1398",
+      "bytes": 6786
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\tests_extended.log": {
+      "sha256": "9ffcc6a8a5f5a59e65f70e3fa7a85bf4fe905271ed3389f8e29d33109c643de7",
+      "bytes": 883
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\tests_final_core.log": {
+      "sha256": "7bc69839baeb998edbf19d4d0ac75d768ca9dae91e82784f730f974d7ee009c9",
+      "bytes": 559
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\tests_initial.log": {
+      "sha256": "a2993bcd6b2cf1b6907926d88629b6d92f7cae3987e771f916ad03e65673831f",
+      "bytes": 883
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\tests_pre_pilot.log": {
+      "sha256": "c2408027bd086feb2b00801b7f009c770e7425d3b25462bd8b21e6ca4def5356",
+      "bytes": 4981
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\tests_pre_pilot_final.log": {
+      "sha256": "d6f383278ac2e3c874d9da422e63762dd6bcbe0f39cc37b662353fbf60dec84a",
+      "bytes": 965
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\tests_storage.log": {
+      "sha256": "850462898b164c73cfb94a273a32094f9bd9c3d8e68e5bfdceba96a8fae56690",
+      "bytes": 559
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\tests_ttm_contract.log": {
+      "sha256": "b281a181165b964d4c6e29ec7a9f8239a50d62c2f5aa36187c7c0655def614d9",
+      "bytes": 721
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\test_command.json": {
+      "sha256": "2124e93b6592b2b3b899fff3732cccfaefb3236946802af0389d33756b587256",
+      "bytes": 1308
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\ttm_four_operands_resolution.parquet": {
+      "sha256": "cac2203a7d2fe266a3389c8c3a7e77b9e550fa604ef6792208a6ec49cd7c2c0c",
+      "bytes": 27275
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\ttm_four_operands_summary.csv": {
+      "sha256": "559b693a01c8927a69d9ca247ea2c49c523f23dd1ed5f4fb552c6dff00f76bbf",
+      "bytes": 213
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\ttm_four_operands_summary.json": {
+      "sha256": "1f7ce00aced02ddb615f2d01f84540ac596394caae0d8aad5f6ee0ade667768b",
+      "bytes": 775
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\unexplained_four_quarter_blocks.parquet": {
+      "sha256": "5e95ec456fbf2629be5f479dca44804a0827a1eb8c593433c21b658f80ff1c83",
+      "bytes": 135
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\validate_data.log": {
+      "sha256": "520cc7b449fbf824cfd5d444b87408fb176972820135e4a27a75fc8f59012228",
+      "bytes": 3496
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\validate_data.py": {
+      "sha256": "c3e2055b0e4c1cb70e38de0d38b5e9515ad7497e925e7a28abaf3aed0676ec01",
+      "bytes": 6446
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\validate_pilot.py": {
+      "sha256": "4ee32cb0aece353ad377685d5982b85056f03759781b1395b9bdac825ded15f0",
+      "bytes": 1540
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\validate_pilot.py.log": {
+      "sha256": "555eef58606613ef9b249ce2203867c4492553a8af668a9855ecf15b28de3b43",
+      "bytes": 538
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\verify_alias_regression.py": {
+      "sha256": "e24c7d7990ba358e8d06b12f748071c0db2f6f182be2ef6554b418b5ff230aa6",
+      "bytes": 977
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\verify_full_resume.py": {
+      "sha256": "1f6754cba7d562305b6a77faf26934773e390155736855e70763eadbbb3d9986",
+      "bytes": 1801
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\verify_route_conflicts.log": {
+      "sha256": "b82d3349151461cb1ae3ec07d46c3694c1d4436dc289af2fc604de5c0fa47736",
+      "bytes": 1866
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\verify_route_conflicts.py": {
+      "sha256": "e70eed125e005494b1942e9c7c2c39b146983155e79019882790cef3d9366683",
+      "bytes": 2340
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\verify_workbook.log": {
+      "sha256": "f77b0d37816cf5aa9cf09c39b2edd8e8b8d7a6faefb7e01eed974941ffb97d9a",
+      "bytes": 545
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\verify_workbook.py": {
+      "sha256": "da1ce42ca8f9301f02647d95ee3f2e60cd6f555872318fb975abf94c2fa40c07",
+      "bytes": 3563
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\whole_universe_checks.csv": {
+      "sha256": "9d1c7d547726f7f3b0edfc5d95d4c071f27f9cacfacad9ee61ccb4d50d0148c0",
+      "bytes": 1475
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\whole_universe_checks.json": {
+      "sha256": "2854c454f1d185eafbb8649463be20e6912b31b1e22a6a11a03b950c807679f5",
+      "bytes": 3727
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\workbook_config.py": {
+      "sha256": "36832ab5fc4564a79aff8457ad2bda186f8dd728dcb692e5465e9e19292e8b5f",
+      "bytes": 7100
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\write_report.log": {
+      "sha256": "d99235b83c80f3e8d2fd4b9c6e6603e12f4098bec5fa9ddaa02876d787609a6a",
+      "bytes": 4428
+    },
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\write_report.py": {
+      "sha256": "c1283a0d063b21603b18ae15f5b07c93241f92f85686ab07347b00840ff5bcfd",
+      "bytes": 14680
+    }
+  },
+  "tests": {
+    "tests_acceptance.log": "====================== 347 passed, 2 warnings in 17.20s =======================",
+    "tests_controls_final.log": "======================== 40 passed, 1 warning in 0.46s ========================",
+    "tests_ttm_contract.log": "============================= 66 passed in 0.81s =============================="
+  },
+  "attempts": {
+    "first_pilot": "Parquet page exceeded format size; corrected bounded writer and redundant lineage growth",
+    "first_full": "stopped after a secondary D&A label check needed the same configured normalization; partial output preserved",
+    "later_full_attempts": "stopped to normalize both recognition and canonical signature of existing approved description aliases; outputs preserved; canonical final is regenerated_v4",
+    "test_temp_access": "default pytest temp directory inaccessible; rerun in isolated workspace path passed",
+    "AppTest_concurrent_timeout": "rerun idle passed; no expectations changed"
+  },
+  "reproduce": "See LEIA_ME.md; use a new output for code/config changes. Same signed run supports resume."
+}

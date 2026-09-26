@@ -1,0 +1,187 @@
+[
+  {
+    "check": "unique_keys",
+    "failures": 0,
+    "detail": ""
+  },
+  {
+    "check": "same_277_and_14106",
+    "failures": 0,
+    "detail": ""
+  },
+  {
+    "check": "assets_average",
+    "failures": 0,
+    "detail": "Média de posições no corte; ausência não substituída por saldo final."
+  },
+  {
+    "check": "equity_total_average",
+    "failures": 0,
+    "detail": "Média de posições no corte; ausência não substituída por saldo final."
+  },
+  {
+    "check": "assets_average",
+    "failures": 0,
+    "detail": ""
+  },
+  {
+    "check": "equity_total_average",
+    "failures": 0,
+    "detail": ""
+  },
+  {
+    "check": "roa_ttm",
+    "failures": 0,
+    "detail": ""
+  },
+  {
+    "check": "roe_total_ttm",
+    "failures": 0,
+    "detail": ""
+  },
+  {
+    "check": "asset_turnover_ttm",
+    "failures": 0,
+    "detail": ""
+  },
+  {
+    "check": "cfo_assets_ttm",
+    "failures": 0,
+    "detail": ""
+  },
+  {
+    "check": "ebit_margin_ttm",
+    "failures": 0,
+    "detail": ""
+  },
+  {
+    "check": "net_margin_ttm",
+    "failures": 0,
+    "detail": ""
+  },
+  {
+    "check": "net_debt_ebitda",
+    "failures": 0,
+    "detail": ""
+  },
+  {
+    "check": "identity_ebitda_quarter",
+    "failures": 0,
+    "detail": ""
+  },
+  {
+    "check": "identity_fcf_quarter",
+    "failures": 0,
+    "detail": ""
+  },
+  {
+    "check": "identity_ebitda_ttm",
+    "failures": 0,
+    "detail": ""
+  },
+  {
+    "check": "identity_fcf_ttm",
+    "failures": 0,
+    "detail": ""
+  },
+  {
+    "check": "identity_ebitda",
+    "failures": 0,
+    "detail": ""
+  },
+  {
+    "check": "identity_fcf",
+    "failures": 0,
+    "detail": ""
+  },
+  {
+    "check": "identity_capex",
+    "failures": 0,
+    "detail": ""
+  },
+  {
+    "check": "identity_net_debt_ebitda",
+    "failures": 0,
+    "detail": ""
+  },
+  {
+    "check": "identity_ebitda_estimated_quarter",
+    "failures": 0,
+    "detail": ""
+  },
+  {
+    "check": "identity_ebitda_estimated_ttm",
+    "failures": 0,
+    "detail": ""
+  },
+  {
+    "check": "net_debt_identified",
+    "failures": 0,
+    "detail": ""
+  },
+  {
+    "check": "net_debt_with_leases",
+    "failures": 0,
+    "detail": ""
+  },
+  {
+    "check": "net_debt_without_leases",
+    "failures": 0,
+    "detail": ""
+  },
+  {
+    "check": "net_debt_ebitda_with_leases",
+    "failures": 0,
+    "detail": ""
+  },
+  {
+    "check": "net_debt_ebitda_without_leases",
+    "failures": 0,
+    "detail": ""
+  },
+  {
+    "check": "roic_research",
+    "failures": 0,
+    "detail": ""
+  },
+  {
+    "check": "ebitda_margin",
+    "failures": 0,
+    "detail": ""
+  },
+  {
+    "check": "ebitda_margin_estimated",
+    "failures": 0,
+    "detail": "Variante separada; denominador positivo e mesma definição."
+  },
+  {
+    "check": "net_debt_ebitda_estimated_identified",
+    "failures": 0,
+    "detail": "Variante separada; denominador positivo e mesma definição."
+  },
+  {
+    "check": "net_debt_ebitda_estimated_with_leases",
+    "failures": 0,
+    "detail": "Variante separada; denominador positivo e mesma definição."
+  },
+  {
+    "check": "net_debt_ebitda_estimated_without_leases",
+    "failures": 0,
+    "detail": "Variante separada; denominador positivo e mesma definição."
+  },
+  {
+    "check": "GPA_growth_incompatible",
+    "failures": 0,
+    "detail": ""
+  },
+  {
+    "check": "component_after_cutoff",
+    "failures": 0,
+    "detail": ""
+  },
+  {
+    "check": "unresolved_component_availability",
+    "failures": 0,
+    "detail": "Não equivale a fonte posterior; examinar identificadores documentais/normalização se não zero."
+  }
+]

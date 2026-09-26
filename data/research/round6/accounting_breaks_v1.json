@@ -1,0 +1,317 @@
+[
+  {
+    "company_id": "BR_CVM_017639",
+    "date": "2020-10-13",
+    "event_id": "EVT015",
+    "source_reference_row_id": "18c0e4b35b273fb5d99fab2a23ce0b48670e59572ffc42574e920a216c325366",
+    "source": "round5/eventos_reference.parquet",
+    "date_basis": "external_B3_effect_proxy_not_verified_accounting_effect",
+    "decision": "conservative restriction on crossing components; no joining; no claim of legal identity change"
+  },
+  {
+    "company_id": "BR_CVM_024929",
+    "date": "2020-10-13",
+    "event_id": "EVT015",
+    "source_reference_row_id": "18c0e4b35b273fb5d99fab2a23ce0b48670e59572ffc42574e920a216c325366",
+    "source": "round5/eventos_reference.parquet",
+    "date_basis": "external_B3_effect_proxy_not_verified_accounting_effect",
+    "decision": "conservative restriction on crossing components; no joining; no claim of legal identity change"
+  },
+  {
+    "company_id": "BR_CVM_023264",
+    "date": "2013-11-11",
+    "event_id": "EVT019",
+    "source_reference_row_id": "d89dd8cf3dd666557f5049866a84e762e43b3306597f8b239e0458306f7f554b",
+    "source": "round5/eventos_reference.parquet",
+    "date_basis": "external_B3_effect_proxy_not_verified_accounting_effect",
+    "decision": "conservative restriction on crossing components; no joining; no claim of legal identity change"
+  },
+  {
+    "company_id": "BR_CVM_019550",
+    "date": "2019-12-18",
+    "event_id": "EVT020",
+    "source_reference_row_id": "5f7673f9e76a9a7a71862594331d7e066914fa1e23ff06b1c5f1c4dfc2f76736",
+    "source": "round5/eventos_reference.parquet",
+    "date_basis": "external_B3_effect_proxy_not_verified_accounting_effect",
+    "decision": "conservative restriction on crossing components; no joining; no claim of legal identity change"
+  },
+  {
+    "company_id": "BR_CVM_024783",
+    "date": "2019-12-18",
+    "event_id": "EVT020",
+    "source_reference_row_id": "5f7673f9e76a9a7a71862594331d7e066914fa1e23ff06b1c5f1c4dfc2f76736",
+    "source": "round5/eventos_reference.parquet",
+    "date_basis": "external_B3_effect_proxy_not_verified_accounting_effect",
+    "decision": "conservative restriction on crossing components; no joining; no claim of legal identity change"
+  },
+  {
+    "company_id": "BR_CVM_018970",
+    "date": "2021-03-29",
+    "event_id": "EVT021",
+    "source_reference_row_id": "101ead28df30b42c417a85cb55a35e2af45133c2b0681d0005881106ecd5bfd5",
+    "source": "round5/eventos_reference.parquet",
+    "date_basis": "external_B3_effect_proxy_not_verified_accounting_effect",
+    "decision": "conservative restriction on crossing components; no joining; no claim of legal identity change"
+  },
+  {
+    "company_id": "BR_CVM_002577",
+    "date": "2022-03-28",
+    "event_id": "EVT022",
+    "source_reference_row_id": "7d6815bba91bac25237dec7e9f77d4b48a40aaf1f590b06413be818637b722d3",
+    "source": "round5/eventos_reference.parquet",
+    "date_basis": "external_B3_effect_proxy_not_verified_accounting_effect",
+    "decision": "conservative restriction on crossing components; no joining; no claim of legal identity change"
+  },
+  {
+    "company_id": "BR_CVM_017450",
+    "date": "2015-04-01",
+    "event_id": "EVT023",
+    "source_reference_row_id": "4b5a22eabe403aa8612f7ebe59005733c4eb8adf8d7dd41280d037f9cdadd898",
+    "source": "round5/eventos_reference.parquet",
+    "date_basis": "external_B3_effect_proxy_not_verified_accounting_effect",
+    "decision": "conservative restriction on crossing components; no joining; no claim of legal identity change"
+  },
+  {
+    "company_id": "BR_CVM_022020",
+    "date": "2020-09-18",
+    "event_id": "EVT024",
+    "source_reference_row_id": "0a302ea7ded55629f808739c28b261a158bb0bb2a89a0ebe2c013f49cb0b77a3",
+    "source": "round5/eventos_reference.parquet",
+    "date_basis": "external_B3_effect_proxy_not_verified_accounting_effect",
+    "decision": "conservative restriction on crossing components; no joining; no claim of legal identity change"
+  },
+  {
+    "company_id": "BR_CVM_025003",
+    "date": "2020-09-18",
+    "event_id": "EVT024",
+    "source_reference_row_id": "0a302ea7ded55629f808739c28b261a158bb0bb2a89a0ebe2c013f49cb0b77a3",
+    "source": "round5/eventos_reference.parquet",
+    "date_basis": "external_B3_effect_proxy_not_verified_accounting_effect",
+    "decision": "conservative restriction on crossing components; no joining; no claim of legal identity change"
+  },
+  {
+    "company_id": "BR_CVM_021300",
+    "date": "2019-08-06",
+    "event_id": "EVT025",
+    "source_reference_row_id": "dd94e9b24c15b145fc83d871e45f0795c152d988d828bac4e9741f78a149e3a7",
+    "source": "round5/eventos_reference.parquet",
+    "date_basis": "external_B3_effect_proxy_not_verified_accounting_effect",
+    "decision": "conservative restriction on crossing components; no joining; no claim of legal identity change"
+  },
+  {
+    "company_id": "BR_CVM_022357",
+    "date": "2019-08-06",
+    "event_id": "EVT025",
+    "source_reference_row_id": "dd94e9b24c15b145fc83d871e45f0795c152d988d828bac4e9741f78a149e3a7",
+    "source": "round5/eventos_reference.parquet",
+    "date_basis": "external_B3_effect_proxy_not_verified_accounting_effect",
+    "decision": "conservative restriction on crossing components; no joining; no claim of legal identity change"
+  },
+  {
+    "company_id": "BR_CVM_019909",
+    "date": "2023-10-25",
+    "event_id": "EVT026",
+    "source_reference_row_id": "a0fee192ade3248dc0e7f3b62af8e3df65d50f712d03888c80a09319ddf8d086",
+    "source": "round5/eventos_reference.parquet",
+    "date_basis": "external_B3_effect_proxy_not_verified_accounting_effect",
+    "decision": "conservative restriction on crossing components; no joining; no claim of legal identity change"
+  },
+  {
+    "company_id": "BR_CVM_022357",
+    "date": "2023-10-25",
+    "event_id": "EVT026",
+    "source_reference_row_id": "a0fee192ade3248dc0e7f3b62af8e3df65d50f712d03888c80a09319ddf8d086",
+    "source": "round5/eventos_reference.parquet",
+    "date_basis": "external_B3_effect_proxy_not_verified_accounting_effect",
+    "decision": "conservative restriction on crossing components; no joining; no claim of legal identity change"
+  },
+  {
+    "company_id": "BR_CVM_022349",
+    "date": "2024-08-01",
+    "event_id": "EVT027",
+    "source_reference_row_id": "a2febfd3cb27e267479edda5b3de1b64ca874d9a7dfecdafdd2809cf8bf27539",
+    "source": "round5/eventos_reference.parquet",
+    "date_basis": "external_B3_effect_proxy_not_verified_accounting_effect",
+    "decision": "conservative restriction on crossing components; no joining; no claim of legal identity change"
+  },
+  {
+    "company_id": "BR_CVM_022365",
+    "date": "2024-09-09",
+    "event_id": "EVT028",
+    "source_reference_row_id": "aa45f0e804426b285608c7a0671998e6a4b19524fc11c9b2f7527b1a765346e0",
+    "source": "round5/eventos_reference.parquet",
+    "date_basis": "external_B3_effect_proxy_not_verified_accounting_effect",
+    "decision": "conservative restriction on crossing components; no joining; no claim of legal identity change"
+  },
+  {
+    "company_id": "BR_CVM_025291",
+    "date": "2024-09-09",
+    "event_id": "EVT028",
+    "source_reference_row_id": "aa45f0e804426b285608c7a0671998e6a4b19524fc11c9b2f7527b1a765346e0",
+    "source": "round5/eventos_reference.parquet",
+    "date_basis": "external_B3_effect_proxy_not_verified_accounting_effect",
+    "decision": "conservative restriction on crossing components; no joining; no claim of legal identity change"
+  },
+  {
+    "company_id": "BR_CVM_016292",
+    "date": "2025-09-23",
+    "event_id": "EVT030",
+    "source_reference_row_id": "c77302d9a08922ec60daa71fc98f81a82c4978acf84e36f860c424a03b3e86cc",
+    "source": "round5/eventos_reference.parquet",
+    "date_basis": "external_B3_effect_proxy_not_verified_accounting_effect",
+    "decision": "conservative restriction on crossing components; no joining; no claim of legal identity change"
+  },
+  {
+    "company_id": "BR_CVM_020788",
+    "date": "2025-09-23",
+    "event_id": "EVT030",
+    "source_reference_row_id": "c77302d9a08922ec60daa71fc98f81a82c4978acf84e36f860c424a03b3e86cc",
+    "source": "round5/eventos_reference.parquet",
+    "date_basis": "external_B3_effect_proxy_not_verified_accounting_effect",
+    "decision": "conservative restriction on crossing components; no joining; no claim of legal identity change"
+  },
+  {
+    "company_id": "BR_CVM_019739",
+    "date": "2022-07-04",
+    "event_id": "EVT031",
+    "source_reference_row_id": "d49afb798efdeecc64c215144bdd04dcf0bbcf9b99f4a1749b995eee0a51af52",
+    "source": "round5/eventos_reference.parquet",
+    "date_basis": "external_B3_effect_proxy_not_verified_accounting_effect",
+    "decision": "conservative restriction on crossing components; no joining; no claim of legal identity change"
+  },
+  {
+    "company_id": "BR_CVM_022691",
+    "date": "2022-07-04",
+    "event_id": "EVT031",
+    "source_reference_row_id": "d49afb798efdeecc64c215144bdd04dcf0bbcf9b99f4a1749b995eee0a51af52",
+    "source": "round5/eventos_reference.parquet",
+    "date_basis": "external_B3_effect_proxy_not_verified_accounting_effect",
+    "decision": "conservative restriction on crossing components; no joining; no claim of legal identity change"
+  },
+  {
+    "company_id": "BR_CVM_021881",
+    "date": "2023-05-02",
+    "event_id": "EVT032",
+    "source_reference_row_id": "2cb667c0d72eb90ff21c245109a1e8944cc6858f45d590bd98dff721c2c992e8",
+    "source": "round5/eventos_reference.parquet",
+    "date_basis": "external_B3_effect_proxy_not_verified_accounting_effect",
+    "decision": "conservative restriction on crossing components; no joining; no claim of legal identity change"
+  },
+  {
+    "company_id": "BR_CVM_024090",
+    "date": "2023-05-02",
+    "event_id": "EVT032",
+    "source_reference_row_id": "2cb667c0d72eb90ff21c245109a1e8944cc6858f45d590bd98dff721c2c992e8",
+    "source": "round5/eventos_reference.parquet",
+    "date_basis": "external_B3_effect_proxy_not_verified_accounting_effect",
+    "decision": "conservative restriction on crossing components; no joining; no claim of legal identity change"
+  },
+  {
+    "company_id": "BR_CVM_024392",
+    "date": "2022-02-14",
+    "event_id": "EVT033",
+    "source_reference_row_id": "ab6368a59fadc4e9e8d1e2e237f2355752fbedd4e708fd2f47fbae23ed896045",
+    "source": "round5/eventos_reference.parquet",
+    "date_basis": "external_B3_effect_proxy_not_verified_accounting_effect",
+    "decision": "conservative restriction on crossing components; no joining; no claim of legal identity change"
+  },
+  {
+    "company_id": "BR_CVM_012793",
+    "date": "2019-01-04",
+    "event_id": "EVT034",
+    "source_reference_row_id": "e6b7d99d04913d708c8ebb68fc0a2dbb415d069436d6c378a22e52d659894b92",
+    "source": "round5/eventos_reference.parquet",
+    "date_basis": "external_B3_effect_proxy_not_verified_accounting_effect",
+    "decision": "conservative restriction on crossing components; no joining; no claim of legal identity change"
+  },
+  {
+    "company_id": "BR_CVM_013986",
+    "date": "2019-01-04",
+    "event_id": "EVT034",
+    "source_reference_row_id": "e6b7d99d04913d708c8ebb68fc0a2dbb415d069436d6c378a22e52d659894b92",
+    "source": "round5/eventos_reference.parquet",
+    "date_basis": "external_B3_effect_proxy_not_verified_accounting_effect",
+    "decision": "conservative restriction on crossing components; no joining; no claim of legal identity change"
+  },
+  {
+    "company_id": "BR_CVM_017973",
+    "date": "2014-07-04",
+    "event_id": "EVT036",
+    "source_reference_row_id": "1eed39d3ab6264d55f727fb1559cca044691490872e190c693ed4c7bc414615a",
+    "source": "round5/eventos_reference.parquet",
+    "date_basis": "external_B3_effect_proxy_not_verified_accounting_effect",
+    "decision": "conservative restriction on crossing components; no joining; no claim of legal identity change"
+  },
+  {
+    "company_id": "BR_CVM_005258",
+    "date": "2011-12-19",
+    "event_id": "EVT037",
+    "source_reference_row_id": "4313a9d87b68b083097541ea9899abb84d3089946c73cb02bf4c17bdd6f27baa",
+    "source": "round5/eventos_reference.parquet",
+    "date_basis": "external_B3_effect_proxy_not_verified_accounting_effect",
+    "decision": "conservative restriction on crossing components; no joining; no claim of legal identity change"
+  },
+  {
+    "company_id": "BR_CVM_008087",
+    "date": "2021-07-19",
+    "event_id": "EVT038",
+    "source_reference_row_id": "0357d232effe67d3d43f9da88da4742da6ef25f41af4d1c4d8f7a6c926c4c802",
+    "source": "round5/eventos_reference.parquet",
+    "date_basis": "external_B3_effect_proxy_not_verified_accounting_effect",
+    "decision": "conservative restriction on crossing components; no joining; no claim of legal identity change"
+  },
+  {
+    "company_id": "BR_CVM_008672",
+    "date": "2021-11-22",
+    "event_id": "EVT039",
+    "source_reference_row_id": "148735cbd73494b0e80fc89683dee5f1e734266396349ab5320dd1c7141d7495",
+    "source": "round5/eventos_reference.parquet",
+    "date_basis": "external_B3_effect_proxy_not_verified_accounting_effect",
+    "decision": "conservative restriction on crossing components; no joining; no claim of legal identity change"
+  },
+  {
+    "company_id": "BR_CVM_020494",
+    "date": "2021-11-22",
+    "event_id": "EVT039",
+    "source_reference_row_id": "148735cbd73494b0e80fc89683dee5f1e734266396349ab5320dd1c7141d7495",
+    "source": "round5/eventos_reference.parquet",
+    "date_basis": "external_B3_effect_proxy_not_verified_accounting_effect",
+    "decision": "conservative restriction on crossing components; no joining; no claim of legal identity change"
+  },
+  {
+    "company_id": "BR_CVM_022187",
+    "date": "2023-01-09",
+    "event_id": "EVT040",
+    "source_reference_row_id": "7df818e3e104017799bff1bf5429f36c96e3df398d6ac814aa3aeb08a97d4ec4",
+    "source": "round5/eventos_reference.parquet",
+    "date_basis": "external_B3_effect_proxy_not_verified_accounting_effect",
+    "decision": "conservative restriction on crossing components; no joining; no claim of legal identity change"
+  },
+  {
+    "company_id": "BR_CVM_019550",
+    "date": "2025-07-02",
+    "event_id": "EVT041",
+    "source_reference_row_id": "feb3ac3fef9aded1f143772605c8d209cac3033a42841461f94d04c8fb7a6944",
+    "source": "round5/eventos_reference.parquet",
+    "date_basis": "external_B3_effect_proxy_not_verified_accounting_effect",
+    "decision": "conservative restriction on crossing components; no joining; no claim of legal identity change"
+  },
+  {
+    "company_id": "BR_CVM_024783",
+    "date": "2025-07-02",
+    "event_id": "EVT041",
+    "source_reference_row_id": "feb3ac3fef9aded1f143772605c8d209cac3033a42841461f94d04c8fb7a6944",
+    "source": "round5/eventos_reference.parquet",
+    "date_basis": "external_B3_effect_proxy_not_verified_accounting_effect",
+    "decision": "conservative restriction on crossing components; no joining; no claim of legal identity change"
+  },
+  {
+    "company_id": "BR_CVM_008087",
+    "date": "2022-01-24",
+    "event_id": "EVT044",
+    "source_reference_row_id": "32eb6de13520d75e91d748a779b114674d9c17de6a5f5dbd5521bc8837b6bba6",
+    "source": "round5/eventos_reference.parquet",
+    "date_basis": "external_B3_effect_proxy_not_verified_accounting_effect",
+    "decision": "conservative restriction on crossing components; no joining; no claim of legal identity change"
+  }
+]

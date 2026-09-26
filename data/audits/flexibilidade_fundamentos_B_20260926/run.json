@@ -1,0 +1,35 @@
+{
+  "output": "data\\audits\\flexibilidade_fundamentos_B_20260926\\regenerated_v4",
+  "selection": "data\\exports\\mestrado_20260916_200025\\painel_validado_v4\\empresas_277.parquet",
+  "documents": "data/research/round6/documents.parquet",
+  "stages": [
+    {
+      "name": "basic",
+      "engine": "basic",
+      "config": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\basic_config.json",
+      "accounts": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\continuidade_fundamentos_B_20260918\\frozen_run_v2\\basic_candidate_accounts.parquet"
+    },
+    {
+      "name": "legacy",
+      "engine": "advanced",
+      "config": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\legacy_config.json",
+      "accounts": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\legacy_projection\\candidate_accounts.parquet"
+    },
+    {
+      "name": "current",
+      "engine": "conventions",
+      "config": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\current_config.json",
+      "accounts": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\current_projection\\candidate_accounts.parquet",
+      "preserve_stage": "legacy"
+    }
+  ],
+  "integration": {
+    "current": "current",
+    "additional": {
+      "round7": "basic"
+    },
+    "dependency_contract": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\dependency_contract.json"
+  },
+  "comparability_policy": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\policy_B_scale4.json",
+  "workers": 8
+}

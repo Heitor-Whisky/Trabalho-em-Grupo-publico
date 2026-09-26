@@ -1,0 +1,34 @@
+{
+  "observations": 14106,
+  "companies": 277,
+  "variables": 117,
+  "identical_values_types_and_nulls": true,
+  "unique_long_keys": true,
+  "reused_partitions": 831,
+  "recomputed_partitions": 0,
+  "run_id_preserved": true,
+  "stages": [
+    {
+      "stage": "basic",
+      "companies": 277,
+      "reused": 277,
+      "recomputed": 0,
+      "sha256": "f877df2d2916bcdb01cd7e09aac23df8a1c3508960677446724c2289e5e24dc2"
+    },
+    {
+      "stage": "legacy",
+      "companies": 277,
+      "reused": 277,
+      "recomputed": 0,
+      "sha256": "5b2a0e9acf224507c87ae5130c3fce575c1eef9b69a175e4a94f05e506330349"
+    },
+    {
+      "stage": "current",
+      "companies": 277,
+      "reused": 277,
+      "recomputed": 0,
+      "sha256": "4bb6152888cfe9414296b6acd847341f7cd26b9666097e74aa46057334b51f29"
+    }
+  ],
+  "wide_non_key_columns": 120
+}

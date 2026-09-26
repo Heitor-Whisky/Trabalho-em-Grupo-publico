@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "version": "disclosed-pilot-1",
+  "records": [
+    {
+      "id": "ebitda_disclosed-suzano-2023-v1",
+      "company_id": "BR_CVM_013986",
+      "document_key": "BR_CVM_013986|DFP|2023-12-31|1|134318",
+      "filing_version": 1,
+      "filing_date": "2024-02-28",
+      "period_start": "2023-01-01",
+      "period_end": "2023-12-31",
+      "measure": "ebitda_disclosed",
+      "definition": "Suzano Anexo5 2023: reconciliacao lucro+financeiro+tributos+DDA",
+      "consolidated": true,
+      "currency": "BRL",
+      "scale": "MIL",
+      "factor_to_brl": 1000,
+      "value_original": "19537398",
+      "available_date": "2024-02-28",
+      "reviewed_at": "2026-09-18",
+      "status": "validated",
+      "source": {
+        "uri": "https://www.rad.cvm.gov.br/ENET/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=134318&CodigoTipoInstituicao=1",
+        "locator": "anexo1653 PDF p47/50/52; Anexo5 impresso49",
+        "local_file": "data\\audits\\avaliacao_contrato_20260918\\sources\\suzano_cvm_134318_desempenho.pdf",
+        "sha256": "775f3beeaa5c4b59417ff25728b3e822cdd95afe04e74b6cf95427a89a2c192c",
+        "availability_basis": "Protocolo 013986DFP311220230100134318-74, recebido 28/02/2024 18:00:40; anexo efetivamente conferido"
+      },
+      "limitations": [
+        "Footnote cites revoked ICVM527; CVM156 in force from 2022-08-01.",
+        "Calculated EBITDA definition is unchanged.",
+        "2022 comparative DDA differs across presentations; no rolling mixed-definition TTM authorized."
+      ]
+    },
+    {
+      "id": "ebitda_adjusted_disclosed-suzano-2023-v1",
+      "company_id": "BR_CVM_013986",
+      "document_key": "BR_CVM_013986|DFP|2023-12-31|1|134318",
+      "filing_version": 1,
+      "filing_date": "2024-02-28",
+      "period_start": "2023-01-01",
+      "period_end": "2023-12-31",
+      "measure": "ebitda_adjusted_disclosed",
+      "definition": "Suzano Anexo5 2023: EBITDA divulgado acrescido dos ajustes individualizados no Anexo5",
+      "consolidated": true,
+      "currency": "BRL",
+      "scale": "MIL",
+      "factor_to_brl": 1000,
+      "value_original": "18272970",
+      "available_date": "2024-02-28",
+      "reviewed_at": "2026-09-18",
+      "status": "validated",
+      "source": {
+        "uri": "https://www.rad.cvm.gov.br/ENET/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=134318&CodigoTipoInstituicao=1",
+        "locator": "anexo1653 PDF p47/50/52; Anexo5 impresso49",
+        "local_file": "data\\audits\\avaliacao_contrato_20260918\\sources\\suzano_cvm_134318_desempenho.pdf",
+        "sha256": "775f3beeaa5c4b59417ff25728b3e822cdd95afe04e74b6cf95427a89a2c192c",
+        "availability_basis": "Protocolo 013986DFP311220230100134318-74, recebido 28/02/2024 18:00:40; anexo efetivamente conferido"
+      },
+      "limitations": [
+        "Footnote cites revoked ICVM527; CVM156 in force from 2022-08-01.",
+        "Calculated EBITDA definition is unchanged.",
+        "2022 comparative DDA differs across presentations; no rolling mixed-definition TTM authorized."
+      ]
+    }
+  ]
+}

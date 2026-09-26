@@ -1,0 +1,33 @@
+{
+  "run_id": "cc3c0d45c72751a53dbd30660c39b2d77f3a1a52d6758ce887c4e361466c5337",
+  "companies": 277,
+  "observations": 14106,
+  "variables": 117,
+  "scenario95": {
+    "observations": 8559,
+    "companies": 235
+  },
+  "changes": {
+    "Recuperada": 27421,
+    "Nova variante estimada": 112848,
+    "Alterada": 587,
+    "Restringida": 149,
+    "Preservada": 750166,
+    "Nula preservada": 759231
+  },
+  "market_columns_preserved": 91,
+  "baseline": "v4",
+  "estimated_fields_added": 8,
+  "old_indicator_fallback": false,
+  "joint95_12m": {
+    "version": "Nova candidata",
+    "scenario": "95%",
+    "specification": "Seis + lucro total",
+    "variables": "roic_research;ebitda_ttm;ebitda_margin;net_debt_ebitda_identified;capex_ttm;fcf_ttm;net_income_total_ttm",
+    "horizon": 12,
+    "observations": 539,
+    "companies": 51,
+    "late_receipts": 3,
+    "missing_original_versions": 91
+  }
+}

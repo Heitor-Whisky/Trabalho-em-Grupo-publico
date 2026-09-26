@@ -1,0 +1,70 @@
+[
+  {
+    "assunto": "Entrega",
+    "orientacao": "Candidata recalculada com definições uniformes. Preserva 277 companhias e 14.106 observações. Não constitui certificação integral das fontes nem aprovação estatística de uma regressão."
+  },
+  {
+    "assunto": "Cenário de tolerância",
+    "orientacao": "Aceita até quatro unidades da escala de origem por comparação: R$ 4, R$ 4 mil ou R$ 4 milhões, conforme a publicação. Não altera as contas originais. Convenção autorizada para a pesquisa, não prova de que toda diferença seja arredondamento."
+  },
+  {
+    "assunto": "EBITDA estimado",
+    "orientacao": "Os oito novos campos estimados não substituem os campos validados. Usam EBIT e uma única fonte de D&A na mesma janela, sob hipótese explícita de abrangência quando esta não estiver comprovada. Não somam DFC e DVA, não acrescentam novamente direito de uso e preservam conflitos conhecidos."
+  },
+  {
+    "assunto": "Cobertura conjunta validada",
+    "orientacao": "No cenário de presença 95%, seis indicadores, lucro total e retorno de 12 meses estão disponíveis em 539 observações de 51 companhias. A versão v4 tinha 441 observações de 50 companhias."
+  },
+  {
+    "assunto": "Cobertura conjunta estimada",
+    "orientacao": "Substituindo apenas EBITDA, margem EBITDA e seu múltiplo pela variante estimada separada, são 866 observações de 67 companhias. Esta é outra especificação, com hipótese adicional; não são novos valores documentalmente validados."
+  },
+  {
+    "assunto": "Como usar",
+    "orientacao": "Comece pelo dicionário e pela cobertura conjunta. Painel de Fundamentos contém a base completa. Cenário 95 contém apenas as observações com presença anterior de pelo menos 95%, sem exigir todos os indicadores."
+  },
+  {
+    "assunto": "Unidade de observação",
+    "orientacao": "Companhia e data de referência. O recebimento CVM é o corte dos fundamentos. Exercícios fiscais não civis não são convertidos artificialmente em trimestres civis."
+  },
+  {
+    "assunto": "Disponibilidade",
+    "orientacao": "Célula vazia não é zero. Significa ausência ou restrição específica, registrada nos arquivos de linhagem e no catálogo de ausências. Os Parquet conservam a rastreabilidade detalhada que excede uma planilha de consulta."
+  },
+  {
+    "assunto": "Liquidez 95%",
+    "orientacao": "235 companhias têm pelo menos uma das 8.559 observações selecionadas. Presença é pregões com negócio / pregões esperados na janela dos 12 meses de calendário anteriores ao recebimento, excluindo essa data. A elegibilidade é por observação, não uma seleção fixa por empresa."
+  },
+  {
+    "assunto": "Política B",
+    "orientacao": "Preserva a hipótese explícita de continuidade quando autorizada pela política congelada. Disponível não significa comparabilidade documental inteiramente comprovada. Classes de evidência e verificações pendentes ficam na camada longa."
+  },
+  {
+    "assunto": "Retornos",
+    "orientacao": "Retornos futuros calculados com Adjusted Close do Yahoo. Entrada: primeiro pregão B3 após o recebimento. Saída: primeiro pregão na data-alvo de 3/6/12 meses ou posterior. Sem preenchimento de preços, troca de instrumento ou dupla aplicação de proventos."
+  },
+  {
+    "assunto": "Limites dos preços",
+    "orientacao": "As fórmulas e datas foram verificadas; os ajustes econômicos de todo o histórico Yahoo não foram auditados. Falta de negócio B3 nos extremos e eventos não reconciliados continuam sinalizados."
+  },
+  {
+    "assunto": "ROIC",
+    "orientacao": "Estrito, proxy e research permanecem separados. ROIC research aplica ao EBIT uma taxa efetiva observada sobre o lucro total; prejuízo antes dos tributos e taxas não interpretáveis impedem o cálculo. Isso altera a composição da amostra."
+  },
+  {
+    "assunto": "EBITDA e dívida",
+    "orientacao": "EBITDA calculado requer D&A compatível com EBIT. Divulgado e ajustado divulgado são outros produtos. O múltiplo genérico usa exclusivamente a dívida identificada líquida; variantes com/sem arrendamentos ficam separadas."
+  },
+  {
+    "assunto": "TTM",
+    "orientacao": "São avaliados total anual exato, quatro trimestres compatíveis e anual anterior + acumulado atual − comparativo. Trimestres em linhas históricas podem ter usado versões distintas. A falta de TTM remanescente deve ser lida com os componentes e o corte atual, não resolvida por soma cega das linhas."
+  },
+  {
+    "assunto": "Plausibilidade histórica",
+    "orientacao": "A evolução da D&A estimada fica em diagnóstico separado, sem remover extremos ou selecionar uma fonte por ela produzir um resultado mais estável. Semelhança com o histórico não comprova abrangência econômica."
+  },
+  {
+    "assunto": "Reprodução e limites",
+    "orientacao": "Configuração, manifesto, testes e relatórios: data/audits/flexibilidade_fundamentos_B_20260926. Programa: regenerate-derived e export-documented. Sem novos downloads, imputação, regressões ou alterações dos retornos e da liquidez. Ler o relatório antes de decidir entre definições validadas e estimadas."
+  }
+]

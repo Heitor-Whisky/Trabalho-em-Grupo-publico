@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "id": "B",
+  "version": "continuity-experiment-1-scale4-v1",
+  "mode": "continuity_hypothesis",
+  "conflict_search": "local_structured_and_scoped_catalog",
+  "notes_review": "only_explicit_catalog_scopes",
+  "material_revision_threshold": 0.22,
+  "comparison_allowance": {
+    "mode": "source_scale_absolute",
+    "version": "research-scale4-20260926-v1",
+    "source_units": 4,
+    "meaning": "Research tolerance, not proof of source rounding. Four coarsest original monetary units per comparison; not per operand; no display-format inference.",
+    "authorization": "User 2026-09-26: up to four monetary units of the source scale, and a separate estimated EBITDA."
+  },
+  "estimated_ebitda_separate": true
+}

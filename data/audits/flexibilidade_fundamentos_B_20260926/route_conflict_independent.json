@@ -1,0 +1,8 @@
+{
+  "routes": 26,
+  "source_rows": 72,
+  "results": {
+    "passed": 26
+  },
+  "meaning": "Reproduces contradiction; does not arbitrarily approve either route"
+}

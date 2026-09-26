@@ -1,0 +1,691 @@
+{
+  "version": "round9-v1-orthography-v1-cash-acquisition-locators-v2-scale4-accents-estimated-v1",
+  "accounts": [],
+  "ratios": [],
+  "components": {
+    "revenue": {
+      "kind": "flow",
+      "statements": [
+        "DRE"
+      ],
+      "names": [
+        "Receita de Venda de Bens e/ou Serviços"
+      ],
+      "code": "3.01",
+      "prefix": null,
+      "sign": 1,
+      "source": "CVM structured statements: exact code/description/hierarchy; round9 raw-CSV pilot",
+      "description_normalization": "nfd_lower_accent_whitespace_v2"
+    },
+    "ebit": {
+      "kind": "flow",
+      "statements": [
+        "DRE"
+      ],
+      "names": [
+        "Resultado Antes do Resultado Financeiro e dos Tributos"
+      ],
+      "code": "3.05",
+      "prefix": null,
+      "sign": 1,
+      "source": "CVM structured statements: exact code/description/hierarchy; round9 raw-CSV pilot",
+      "description_normalization": "nfd_lower_accent_whitespace_v2"
+    },
+    "cfo": {
+      "kind": "flow",
+      "statements": [
+        "DFC_MI",
+        "DFC_MD"
+      ],
+      "names": [
+        "Caixa Líquido Atividades Operacionais"
+      ],
+      "code": "6.01",
+      "prefix": null,
+      "sign": 1,
+      "source": "CVM structured statements: exact code/description/hierarchy; round9 raw-CSV pilot",
+      "description_normalization": "nfd_lower_accent_whitespace_v2"
+    },
+    "equity": {
+      "kind": "stock",
+      "statements": [
+        "BPP"
+      ],
+      "names": [
+        "Patrimônio Líquido Consolidado"
+      ],
+      "code": "2.03",
+      "prefix": null,
+      "sign": 1,
+      "source": "CVM structured statements: exact code/description/hierarchy; round9 raw-CSV pilot",
+      "source_variants": [
+        {
+          "id": "reviewed-layout-104589-equity",
+          "version": "1",
+          "company_id": "BR_CVM_021393",
+          "document_key": "BR_CVM_021393|ITR|2021-03-31|3|104589",
+          "consolidated": true,
+          "start": "2020-12-31",
+          "end": "2021-03-31",
+          "statement": "BPP",
+          "code": "2.07",
+          "names": [
+            "Patrimônio Líquido Consolidado"
+          ],
+          "status": "validated",
+          "source": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\continuidade_fundamentos_B_20260918\\controls\\documents_more\\104589_104589_021393_19092026002938.pdf",
+          "source_sha256": "1dc839967e6be4b26da97437aa81285dd17ea27964a5cc81c00b8c889ab3d958",
+          "available_date": "2021-05-19",
+          "reviewed_at": "2026-09-19",
+          "locator": "Formulário CVM104589v3 p11-12; classificação financeira, conceito reportado exato; não reconstrói dívida."
+        }
+      ],
+      "description_normalization": "nfd_lower_accent_whitespace_v2"
+    },
+    "profit_before_tax": {
+      "kind": "flow",
+      "statements": [
+        "DRE"
+      ],
+      "names": [
+        "Resultado Antes dos Tributos sobre o Lucro"
+      ],
+      "code": "3.07",
+      "prefix": null,
+      "sign": 1,
+      "source": "CVM structured statements: exact code/description/hierarchy; round9 raw-CSV pilot",
+      "description_normalization": "nfd_lower_accent_whitespace_v2"
+    },
+    "income_tax": {
+      "kind": "flow",
+      "statements": [
+        "DRE"
+      ],
+      "names": [
+        "Imposto de Renda e Contribuição Social sobre o Lucro"
+      ],
+      "code": "3.08",
+      "prefix": null,
+      "sign": 1,
+      "source": "CVM structured statements: exact code/description/hierarchy; round9 raw-CSV pilot",
+      "description_normalization": "nfd_lower_accent_whitespace_v2"
+    },
+    "discontinued_profit": {
+      "kind": "flow",
+      "statements": [
+        "DRE"
+      ],
+      "names": [
+        "Resultado Líquido de Operações Descontinuadas",
+        "Lucro/Prejuízo das Operações Descontinuadas"
+      ],
+      "code": "3.10",
+      "prefix": null,
+      "sign": 1,
+      "source": "CVM structured statements: exact code/description/hierarchy; round9 raw-CSV pilot",
+      "description_normalization": "nfd_lower_accent_whitespace_v2"
+    },
+    "dda_dva": {
+      "kind": "flow",
+      "statements": [
+        "DVA"
+      ],
+      "names": [
+        "Depreciação, Amortização e Exaustão"
+      ],
+      "code": "7.04.01",
+      "prefix": null,
+      "sign": -1,
+      "source": "CPC09 DVA retention expense/cost of period; https://www.cpc.org.br/Arquivos/Documentos/632_CPC%2009%20R1.pdf; cross-check WEG DF2023 EBITDA reconciliation. No later numeric restatement backfilled.",
+      "nonnegative": true,
+      "description_normalization": "nfd_lower_accent_whitespace_v2"
+    },
+    "dda_dfc_candidate": {
+      "kind": "flow",
+      "statements": [
+        "DFC_MI"
+      ],
+      "names": [
+        "Depreciação, Amortização e Exaustão",
+        "Depreciação, amortização e exaustão",
+        "Depreciação, depleção e amortização",
+        "Depreciação, Exaustão e Amortização",
+        "Despesas com depreciação e amortização",
+        "Depreciação e Amortização",
+        "Depreciação e amortização"
+      ],
+      "code": null,
+      "prefix": "6.01.01.",
+      "sign": 1,
+      "source": "CVM structured statements: exact code/description/hierarchy; round9 raw-CSV pilot",
+      "nonnegative": true,
+      "description_normalization": "nfd_lower_accent_whitespace_v2"
+    },
+    "dda_rou_candidate": {
+      "kind": "flow",
+      "statements": [
+        "DFC_MI"
+      ],
+      "names": [
+        "Depreciação Direito de Uso - IFRS 16",
+        "Depreciação de direito de uso",
+        "Depreciação do Direito de Uso"
+      ],
+      "code": null,
+      "prefix": "6.01.01.",
+      "sign": 1,
+      "source": "CVM structured statements: exact code/description/hierarchy; round9 raw-CSV pilot",
+      "nonnegative": true,
+      "description_normalization": "nfd_lower_accent_whitespace_v2"
+    },
+    "capex_ppe": {
+      "kind": "flow",
+      "statements": [
+        "DFC_MI",
+        "DFC_MD"
+      ],
+      "names": [
+        "(Aquisições)/ de ativo imobilizado",
+        "Adições ao Imobilizado",
+        "Adições ao imobilizado",
+        "Adições de imobilizado",
+        "Aquisicao de Ativo Imobilizado",
+        "Aquisicao de Imobilizado",
+        "Aquisicao de imobilizado",
+        "Aquisiçao de imobilizado",
+        "Aquisição Ativo Imobilizado",
+        "Aquisição ativo imobilizado",
+        "Aquisição de Ativo Imobilizado",
+        "Aquisição de Ativos Imobilizados",
+        "Aquisição de Bens Ativo Imobilizado",
+        "Aquisição de Bens do Ativo Imobilizado",
+        "Aquisição de Bens do Imobilizado",
+        "Aquisição de Bens para Imobilizado",
+        "Aquisição de Bens para o Ativo Imobilizado",
+        "Aquisição de Imobilizado",
+        "Aquisição de Imobilizados",
+        "Aquisição de bens do Imobilizado",
+        "Aquisição de bens do ativo imobilizado (Nota 13.1)",
+        "Aquisição de bens do ativo imobilizado (Nota 14)",
+        "Aquisição de bens do ativo imobilizado (Nota 14.1)",
+        "Aquisição de bens do ativo imobilizado (Nota 14.2)",
+        "Aquisição de bens do ativo imobilizado (Nota 14.3)",
+        "Aquisição de bens do ativo imobilizado (Nota 14.4)",
+        "Aquisição de bens do ativo imobilizado (Nota 14.6)",
+        "Aquisição de bens do ativo imobilizado (Nota 15)",
+        "Aquisição de bens do ativo imobilizado (Nota 15.2)",
+        "Aquisição de bens do ativo imobilizado (Nota 15.4)",
+        "Aquisição de bens do imobilizado",
+        "Aquisição de bens para imobilizado",
+        "Aquisição de bens para o imobilizado",
+        "Aquisição de imobilizado",
+        "Aquisição de imobilizados",
+        "Aquisição de itens do ativo imobilizado",
+        "Aquisição do Ativo Imobilizado",
+        "Aquisição do Imobilizado",
+        "Aquisições ao imobilizado",
+        "Aquisições de Ativo Imobilizado",
+        "Aquisições de Itens do Ativo Imobilizado",
+        "Aquisições de ativo imobilizado",
+        "Aquisições de ativos imobilizados",
+        "Aquisições de bens de ativo imobilizado",
+        "Aquisições de bens do ativo imobilizado",
+        "Aquisições de bens dos ativos imobilizados",
+        "Aquisições de imobilizado",
+        "Aquisições do Ativo Imobilizado",
+        "Aquisições do Imobilizado",
+        "Aquisições do imobilizado",
+        "Aquisições no Imobilizado",
+        "Compra ativo imobilizado",
+        "Compra de Ativo Imobilizado",
+        "Compra de Ativo Imobilizado  (Nota 13)",
+        "Compra de Ativo Imobilizado  (Nota 40)",
+        "Compra de Ativo Imobilizado (Nota 37)",
+        "Compra de Ativos Imobilizado",
+        "Compra de Imobilizado",
+        "Compra de imobilizado",
+        "Compra do Ativo Imobilizado",
+        "Compras Imobilizado",
+        "Compras de Imobilizado",
+        "Desembolsos do Ativo Imobilizado",
+        "Pagamento de Compras do Imobilizado",
+        "Pagamento de imobilizado",
+        "Pagamento na aquisição de Ativo Imobilizado",
+        "Pagamento pela Aquisição de Imobilizado",
+        "Pagamento por Compra de Imobilizado",
+        "Pagamento por compra de Imobilizado",
+        "Pagamento por compra de imobilizado",
+        "Pagamentos de Ativos Imobilizados",
+        "Pagamentos de imobilizado",
+        "Pagamentos para aquisição de ativo imobilizado",
+        "Pagamentos relativos à aquisição de ativo imobilizado"
+      ],
+      "code": null,
+      "prefix": "6.02.",
+      "sign": -1,
+      "source": "CVM structured statements: exact code/description/hierarchy; round9 raw-CSV pilot",
+      "nonnegative": true,
+      "description_normalization": "nfd_lower_accent_whitespace_v2"
+    },
+    "capex_intangible": {
+      "kind": "flow",
+      "statements": [
+        "DFC_MI",
+        "DFC_MD"
+      ],
+      "names": [
+        "Adições ao intangível",
+        "Adições de outros ativos intangíveis",
+        "Aquisicao de Ativo Intangivel",
+        "Aquisicao de intangivel",
+        "Aquisição Ativo intangivel",
+        "Aquisição ao Ativo Intangível",
+        "Aquisição ao Intangivel",
+        "Aquisição ativo intangível",
+        "Aquisição de Ativo Intangivel",
+        "Aquisição de Ativo Intangível",
+        "Aquisição de Ativos Intangíveis",
+        "Aquisição de Bens para Intangível",
+        "Aquisição de Intangivel",
+        "Aquisição de Intangível",
+        "Aquisição de ativo intangivel",
+        "Aquisição de bens do ativo intangível",
+        "Aquisição de bens do intangível",
+        "Aquisição de bens para intangível",
+        "Aquisição de intangivel",
+        "Aquisição de intangíveis",
+        "Aquisição de intangível",
+        "Aquisição de intangível.",
+        "Aquisição do Ativo Intangível",
+        "Aquisição do Intangivel",
+        "Aquisição do Intangível",
+        "Aquisição do ativo intangível (Nota 15.2)",
+        "Aquisição do intangivel",
+        "Aquisição do intangível",
+        "Aquisição intangível",
+        "Aquisição no Ativo Intangível",
+        "Aquisição no ativo intangível",
+        "Aquisições de Ativo Intangível",
+        "Aquisições de Intangivel",
+        "Aquisições de Itens do Intangível",
+        "Aquisições de ativo intangível",
+        "Aquisições de ativos intangíveis",
+        "Aquisições de bens dos ativos intangíveis",
+        "Aquisições de intangíveis",
+        "Aquisições de intangível",
+        "Aquisições de itens do intangível",
+        "Aquisições do Intangível",
+        "Aquisições do intangível",
+        "Aquisições no ativo intangível",
+        "Compra de Ativos  Intangíveis",
+        "Compra de Ativos Intangiveis",
+        "Compra de Ativos Intangíveis",
+        "Compra de Intangíveis",
+        "Compra de Intangível",
+        "Compra de ativo intangível",
+        "Compra de ativos intangíveis",
+        "Compra de intangíveis",
+        "Compras de Ativos Intangíveis",
+        "Compras de ativos Intangíveis",
+        "Compras/Pagamentos de Ativos  Intangíveis",
+        "Pagamento de Ativos Intangíveis",
+        "Pagamento de intangível",
+        "Pagamento na aquisição de Intangíveis",
+        "Pagamento pela Aquisição de Intangivel",
+        "Pagamento pela Aquisição de Intangível",
+        "Pagamentos de intangível",
+        "Pagamentos para aquisição de ativo intangível",
+        "Pagamentos relativos à aquisição de ativo intangível"
+      ],
+      "code": null,
+      "prefix": "6.02.",
+      "sign": -1,
+      "source": "CVM structured statements: exact code/description/hierarchy; round9 raw-CSV pilot",
+      "nonnegative": true,
+      "description_normalization": "nfd_lower_accent_whitespace_v2"
+    },
+    "capex_combined": {
+      "kind": "flow",
+      "statements": [
+        "DFC_MI",
+        "DFC_MD"
+      ],
+      "names": [
+        "Aquisição Bens Imobilizados e Intangíveis",
+        "Aquisição Imobilizado e Intangível",
+        "Aquisição ativo imobilizado / intangível",
+        "Aquisição ativo imobilizado/intangível",
+        "Aquisição ativos Imobilizados/Intangível",
+        "Aquisição de Ativo Imobilizado e Intangíveis",
+        "Aquisição de Ativo Imobilizado e Intangível",
+        "Aquisição de Ativo Imobilizado/Intangível",
+        "Aquisição de Bens Imobilizados e Intangíveis",
+        "Aquisição de Bens do Imobilizado e Intangível",
+        "Aquisição de Bens para Ativo Imobilizado e Intangíveis",
+        "Aquisição de Imobilizado e Intangíveis",
+        "Aquisição de Imobilizado e Intangível",
+        "Aquisição de Imobilizado e ativos intangiveis",
+        "Aquisição de Imobilizado e intangivel",
+        "Aquisição de Imobilizado, Intangível",
+        "Aquisição de Imobilizado/Intangível",
+        "Aquisição de Imobilizados/Intangíveis",
+        "Aquisição de Imobilizados/Intangível",
+        "Aquisição de ativo imobilizado e intangivel (Nota 9 e 10)",
+        "Aquisição de ativo imobilizado e intangível (Notas 10 e 11)",
+        "Aquisição de ativos imobilizado e intangível",
+        "Aquisição de ativos imobilizados e intangível",
+        "Aquisição de bens do ativo imobilizado e de bens do ativo intangível",
+        "Aquisição de bens do ativo imobilizado e de itens do ativo intangível",
+        "Aquisição de bens do ativo imobilizado e do intangível",
+        "Aquisição de bens do ativo imobilizado e intangíveis",
+        "Aquisição de bens do ativo imobilizado e intangível",
+        "Aquisição de bens do ativo imobilizado e itens do ativo intangível",
+        "Aquisição de bens do imobilizado e intangivel",
+        "Aquisição de bens do imobilizado/intangível",
+        "Aquisição de bens para o ativo imobilizado e intangível",
+        "Aquisição de imobilizado e intangivel",
+        "Aquisição de imobilizado e intangíveis",
+        "Aquisição de imobilizado e intangível",
+        "Aquisição de imobilizado intangível",
+        "Aquisição de imobilizado/intangível",
+        "Aquisição do Imobilizado e Intangivel",
+        "Aquisição do Imobilizado e Intangível",
+        "Aquisição do imobilizado e intangível",
+        "Aquisição dos Bens do Imobilizado e Intangível",
+        "Aquisição imobilizado e intangível",
+        "Aquisição no Ativo Intangível e Imobilizado",
+        "Aquisições de Ativo Imobilizado e Intangível",
+        "Aquisições de Ativos Imobilizado e Intangivel",
+        "Aquisições de Ativos Imobilizado e Intangível",
+        "Aquisições de Imobilizado e Intangiveis",
+        "Aquisições de Imobilizado e Intangível",
+        "Aquisições de Imobilizado e Intángiveis",
+        "Aquisições de Imobilizado e intangiveis",
+        "Aquisições de Imobilizados e Intangíveis",
+        "Aquisições de Imobilizados/Intangíveis",
+        "Aquisições de ativo imobilizado e intangível",
+        "Aquisições de ativos Intangíveis/Imobilizados",
+        "Aquisições de ativos imobilizado e intangível",
+        "Aquisições de ativos imobilizados e intangíveis",
+        "Aquisições de bens do ativo imobilizado e intangível",
+        "Aquisições de bens do ativo imobilizado intangível",
+        "Aquisições do Ativo Imobilizado / Intangível",
+        "Aquisições e Ativo Imobilizado e Intangível",
+        "Aquisições em imobilizado e intangível",
+        "Aquisições no Ativo Intangível e Imobilizado",
+        "Aquisições no ativo intangível e imobilizado",
+        "Compra de Ativos Intangíveis e Imobilizado",
+        "Compra de ativo imobilizado e intangível",
+        "Compra de ativo imobilizado/intangivel",
+        "Compras Imobilizado e Intangível",
+        "Compras de Imobilizado e Intangível",
+        "Compras de imobilizado e intangíveis",
+        "Desembolsos por aquisições de imobilizados e intangíveis",
+        "Pagamento para aquisição de ativos imobilizado e intangível",
+        "Pagamentos para aquisição de ativos imobilizado e intangível"
+      ],
+      "code": null,
+      "prefix": "6.02.",
+      "sign": -1,
+      "source": "CVM structured statements: exact code/description/hierarchy; round9 raw-CSV pilot",
+      "nonnegative": true,
+      "description_normalization": "nfd_lower_accent_whitespace_v2"
+    },
+    "cash": {
+      "kind": "stock",
+      "statements": [
+        "BPA"
+      ],
+      "names": [
+        "Caixa e Equivalentes de Caixa"
+      ],
+      "code": "1.01.01",
+      "prefix": null,
+      "sign": 1,
+      "source": "CVM structured statements: exact code/description/hierarchy; round9 raw-CSV pilot",
+      "nonnegative": true,
+      "source_variants": [
+        {
+          "id": "reviewed-layout-104589-cash",
+          "version": "1",
+          "company_id": "BR_CVM_021393",
+          "document_key": "BR_CVM_021393|ITR|2021-03-31|3|104589",
+          "consolidated": true,
+          "start": "2020-12-31",
+          "end": "2021-03-31",
+          "statement": "BPA",
+          "code": "1.01",
+          "names": [
+            "Caixa e Equivalentes de Caixa"
+          ],
+          "status": "validated",
+          "source": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\continuidade_fundamentos_B_20260918\\controls\\documents_more\\104589_104589_021393_19092026002938.pdf",
+          "source_sha256": "1dc839967e6be4b26da97437aa81285dd17ea27964a5cc81c00b8c889ab3d958",
+          "available_date": "2021-05-19",
+          "reviewed_at": "2026-09-19",
+          "locator": "Formulário CVM104589v3 p11-12; classificação financeira, conceito reportado exato; não reconstrói dívida."
+        },
+        {
+          "id": "cash-total-note5-124258",
+          "version": "1",
+          "company_id": "BR_CVM_003204",
+          "document_key": "BR_CVM_003204|DFP|2022-12-31|1|124258",
+          "consolidated": true,
+          "start": "2022-12-31",
+          "end": "2022-12-31",
+          "statement": "BPA",
+          "code": "DOC:CASH_EQUIVALENTS",
+          "names": [
+            "Caixa e Equivalentes de Caixa — total documental"
+          ],
+          "status": "validated",
+          "source": "data\\audits\\continuidade_fundamentos_B_20260918\\service\\documents\\124258_003204DFP31-12-2022v1_attachment1.pdf",
+          "source_sha256": "0cc5a1e9a934f8cfb8bab1fd0f6953ff2e788ba0000e82e967b642313d0f6d87",
+          "available_date": "2023-03-16",
+          "reviewed_at": "2026-09-19",
+          "locator": "Nota5, página física19, coluna31/12/2022 Consolidado. Conferência visual. DFC formulário página28.",
+          "limitation": "Nota5 total de caixa; não somar novamente CDB já incluído nas aplicações. Não altera saldo bruto de1.01.01."
+        }
+      ],
+      "description_normalization": "nfd_lower_accent_whitespace_v2"
+    },
+    "debt_short": {
+      "kind": "stock",
+      "statements": [
+        "BPP"
+      ],
+      "names": [
+        "Empréstimos e Financiamentos"
+      ],
+      "code": "2.01.04",
+      "prefix": null,
+      "sign": 1,
+      "source": "CVM structured statements: exact code/description/hierarchy; round9 raw-CSV pilot",
+      "nonnegative": true,
+      "description_normalization": "nfd_lower_accent_whitespace_v2"
+    },
+    "loans_short": {
+      "kind": "stock",
+      "statements": [
+        "BPP"
+      ],
+      "names": [
+        "Empréstimos e Financiamentos"
+      ],
+      "code": "2.01.04.01",
+      "prefix": null,
+      "sign": 1,
+      "source": "CVM structured statements: exact code/description/hierarchy; round9 raw-CSV pilot",
+      "nonnegative": true,
+      "description_normalization": "nfd_lower_accent_whitespace_v2"
+    },
+    "debentures_short": {
+      "kind": "stock",
+      "statements": [
+        "BPP"
+      ],
+      "names": [
+        "Debêntures"
+      ],
+      "code": "2.01.04.02",
+      "prefix": null,
+      "sign": 1,
+      "source": "CVM structured statements: exact code/description/hierarchy; round9 raw-CSV pilot",
+      "nonnegative": true,
+      "description_normalization": "nfd_lower_accent_whitespace_v2"
+    },
+    "lease_inside_short": {
+      "kind": "stock",
+      "statements": [
+        "BPP"
+      ],
+      "names": [
+        "Financiamento por Arrendamento"
+      ],
+      "code": "2.01.04.03",
+      "prefix": null,
+      "sign": 1,
+      "source": "CVM structured statements: exact code/description/hierarchy; round9 raw-CSV pilot",
+      "nonnegative": true,
+      "description_normalization": "nfd_lower_accent_whitespace_v2"
+    },
+    "debt_long": {
+      "kind": "stock",
+      "statements": [
+        "BPP"
+      ],
+      "names": [
+        "Empréstimos e Financiamentos"
+      ],
+      "code": "2.02.01",
+      "prefix": null,
+      "sign": 1,
+      "source": "CVM structured statements: exact code/description/hierarchy; round9 raw-CSV pilot",
+      "nonnegative": true,
+      "description_normalization": "nfd_lower_accent_whitespace_v2"
+    },
+    "loans_long": {
+      "kind": "stock",
+      "statements": [
+        "BPP"
+      ],
+      "names": [
+        "Empréstimos e Financiamentos"
+      ],
+      "code": "2.02.01.01",
+      "prefix": null,
+      "sign": 1,
+      "source": "CVM structured statements: exact code/description/hierarchy; round9 raw-CSV pilot",
+      "nonnegative": true,
+      "description_normalization": "nfd_lower_accent_whitespace_v2"
+    },
+    "debentures_long": {
+      "kind": "stock",
+      "statements": [
+        "BPP"
+      ],
+      "names": [
+        "Debêntures"
+      ],
+      "code": "2.02.01.02",
+      "prefix": null,
+      "sign": 1,
+      "source": "CVM structured statements: exact code/description/hierarchy; round9 raw-CSV pilot",
+      "nonnegative": true,
+      "description_normalization": "nfd_lower_accent_whitespace_v2"
+    },
+    "lease_inside_long": {
+      "kind": "stock",
+      "statements": [
+        "BPP"
+      ],
+      "names": [
+        "Financiamento por Arrendamento"
+      ],
+      "code": "2.02.01.03",
+      "prefix": null,
+      "sign": 1,
+      "source": "CVM structured statements: exact code/description/hierarchy; round9 raw-CSV pilot",
+      "nonnegative": true,
+      "description_normalization": "nfd_lower_accent_whitespace_v2"
+    },
+    "lease_outside": {
+      "kind": "stock",
+      "statements": [
+        "BPP"
+      ],
+      "names": [
+        "Arrendamentos",
+        "Arrendamento mercantil a pagar",
+        "Passivo de arrendamento",
+        "Arrendamentos a pagar",
+        "Arrendamento Mercantil",
+        "Arrendamento mercantil",
+        "Passivos de Arrendamento",
+        "Passivos de arrendamento"
+      ],
+      "code": null,
+      "prefix": "2.",
+      "sign": 1,
+      "source": "CVM structured statements: exact code/description/hierarchy; round9 raw-CSV pilot",
+      "nonnegative": true,
+      "sum_disjoint": true,
+      "exclude_prefixes": [
+        "2.01.04",
+        "2.02.01"
+      ],
+      "description_normalization": "nfd_lower_accent_whitespace_v2"
+    }
+  },
+  "overrides": [
+    {
+      "company_id": "BR_CVM_005410",
+      "component": "capex_ppe",
+      "start": "2021-01-01",
+      "end": "2023-12-31",
+      "rule": {
+        "code": "6.02.02",
+        "names": [
+          "Imobilizado"
+        ],
+        "source": "WEG DF2023, DFC consolidated p16, PPE cash/ intangible; historical meaning only, source values remain cutoff-limited",
+        "description_normalization": "nfd_lower_accent_whitespace_v2"
+      }
+    },
+    {
+      "company_id": "BR_CVM_005410",
+      "component": "capex_intangible",
+      "start": "2021-01-01",
+      "end": "2023-12-31",
+      "rule": {
+        "code": "6.02.03",
+        "names": [
+          "Intangível"
+        ],
+        "source": "WEG DF2023, DFC consolidated p16, PPE cash/ intangible; historical meaning only, source values remain cutoff-limited",
+        "description_normalization": "nfd_lower_accent_whitespace_v2"
+      }
+    }
+  ],
+  "principal_debt_variant": "with_leases",
+  "no_outside_leases": [],
+  "restricted_cash_words": [
+    "restrit",
+    "vinculad",
+    "bloquead"
+  ],
+  "policy": {
+    "EBITDA": "EBIT + DVA result DDA corroborated against DFC profit reconciliation; explicit ROU component only if needed to reconcile; zero discontinued result required; not adjusted EBITDA",
+    "cash": "Only reported cash/equivalents; other financial investments excluded by policy, restricted disclosures block pending composition",
+    "capex": "positive cash PPE+intangibles or explicitly combined; no acquisitions, net disposals or generic investments",
+    "FCF": "CFO minus cash capex; not FCFF or FCFE; financing lease principal not subtracted",
+    "ROIC": "operating NOPAT / average current and t-12m invested capital; principal unavailable absent operating tax allocation",
+    "roic_proxy": "EBIT_TTM*(1-(-income_tax_TTM/profit_before_tax_TTM))/average(equity+net_debt); require positive PBT and capital endpoints, rate in [0,1]; assumption, not operational tax",
+    "lease": "principal includes separately identified leases; no missing-to-zero; variants exclude leases explicitly; reported EBITDA includes ROU D&A; no pre-IFRS16 reconstruction",
+    "temporal": "Reuse KnowledgeQuarters cutoff, exact periods, four valid quarters, breaks and strict tolerance",
+    "missing": "No zeros, annualization, implicit individual fallback or absolute-value repair",
+    "DVA_evidence": "Later standard clarifies account nature only, never substitutes later numeric values; restrict discontinued scope",
+    "metadata": "all/latest/as_of raw exports unchanged"
+  },
+  "source_mapping_revision": "continuity-complete-exact-layouts-v3"
+}
