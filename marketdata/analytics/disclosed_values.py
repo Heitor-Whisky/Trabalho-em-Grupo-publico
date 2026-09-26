@@ -1,0 +1,75 @@
+"""Exact-period externally reported measures. Never coalesce into calculated ones."""
+from datetime import date, timedelta
+from decimal import Decimal
+import hashlib
+import json
+from pathlib import Path
+
+from marketdata.analytics.knowledge_quarters import Cell, quarter_end, quarter_start
+
+
+class DisclosedValues:
+    def __init__(self, catalog=None):
+        self.catalog = catalog or {'schema_version': 1, 'version': 'empty', 'records': []}
+        c = self.catalog
+        if c.get('schema_version') != 1 or not c.get('version'):
+            raise ValueError('Disclosed values require schema_version=1 and version')
+        seen = set()
+        self.source_paths = []
+        for r in c['records']:
+            fields = ['id','company_id','document_key','filing_version','filing_date','period_start','period_end',
+                      'measure','definition','consolidated','currency','scale','value_original','factor_to_brl',
+                      'available_date','reviewed_at','status','source','limitations']
+            if any(k not in r for k in fields) or r['id'] in seen:
+                raise ValueError('Incomplete or duplicate disclosed value identifier')
+            seen.add(r['id'])
+            if not r['measure'].endswith('_disclosed'):
+                raise ValueError('External measure must be explicitly named *_disclosed')
+            for k in ['period_start','period_end','filing_date','available_date','reviewed_at']:
+                date.fromisoformat(r[k])
+            if r['period_start'] > r['period_end'] or not r['filing_date'] <= r['available_date'] <= r['reviewed_at']:
+                raise ValueError('Disclosed value availability/period invalid')
+            if r['currency'] != 'BRL' or r['scale'] not in {'MIL','UNIDADE'}:
+                raise ValueError('Unsupported currency/scale; no implicit currency conversion')
+            if Decimal(str(r['factor_to_brl'])) != (1000 if r['scale']=='MIL' else 1):
+                raise ValueError('Source scale and conversion factor disagree')
+            if not Decimal(str(r['value_original'])).is_finite() or not isinstance(r['consolidated'],bool):
+                raise ValueError('Disclosed value must be finite, with explicit regime')
+            if any(not r['source'].get(k) for k in ['uri','locator','local_file','sha256','availability_basis']):
+                raise ValueError('Documentary source and locator required')
+            p=Path(r['source']['local_file'])
+            with p.open('rb') as f:
+                if hashlib.file_digest(f,'sha256').hexdigest()!=r['source']['sha256']:
+                    raise ValueError('Disclosed source hash mismatch')
+            self.source_paths.append(p)
+        self.digest=hashlib.sha256(json.dumps(c,sort_keys=True).encode()).hexdigest()
+
+    @classmethod
+    def load(cls,path):
+        return cls(json.loads(Path(path).read_text(encoding='utf8'))) if path else cls()
+
+    def for_observation(self,engine,existing):
+        obs=engine.observation;end=obs['reference_date'];out={}
+        for suffix,start in [('quarter',quarter_start(end)),('ttm',(date.fromisoformat(quarter_end(end,-4))+timedelta(days=1)).isoformat())]:
+            for measure in sorted({r['measure'] for r in self.catalog['records']}):
+                name=measure+'_'+suffix
+                if name in existing and existing[name].value is not None:
+                    raise ValueError('External disclosure must not overwrite an existing analytical value')
+                rows=[r for r in self.catalog['records'] if r['company_id']==obs['company_id']
+                      and r['document_key']==obs['document_key'] and r['filing_version']==obs['filing_version']
+                      and r['filing_date']==obs['filing_date'] and r['consolidated']==engine.consolidated
+                      and r['period_start']==start and r['period_end']==end and r['measure']==measure
+                      and engine.cutoff and r['available_date']<=engine.cutoff]
+                if not rows:
+                    continue
+                reasons=set()
+                if any(r['status']!='validated' for r in rows):reasons.add('external_disclosure_not_validated')
+                if any(start<b<=end for b in engine.breaks):reasons.add('external_accounting_break_crossed')
+                values={Decimal(str(r['value_original']))*Decimal(str(r['factor_to_brl'])) for r in rows}
+                if len(values)!=1 or len({r['definition'] for r in rows})!=1:reasons.add('conflicting_external_disclosures')
+                out[name]=Cell(None if reasons else next(iter(values)),reasons,
+                    {'disclosed:'+r['id'] for r in rows},formula='externally_disclosed_exact_period',
+                    calculation={'method':'externally_disclosed_exact_period','catalog_version':self.catalog['version'],
+                        'catalog_sha256':self.digest,'sources':rows,'document':obs['document_key'],
+                        'period_start':start,'period_end':end,'no_roll_forward_or_mixed_definitions':True})
+        return out

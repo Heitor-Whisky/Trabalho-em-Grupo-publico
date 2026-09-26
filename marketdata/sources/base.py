@@ -1,32 +1,35 @@
-"""Base downloader and parser interfaces with resiliency and telemetry."""
+"""HTTP downloads with immutable snapshots and validation before publication."""
 
 import abc
 from datetime import datetime, timezone
+import json
 import logging
 from pathlib import Path
 import random
+import shutil
+import tempfile
 import time
-from typing import Any, Dict, Optional
 import httpx
-
-from marketdata.utils.files import atomic_write_bytes, compute_file_sha256, verify_zip_file
+from marketdata.utils.files import (
+    atomic_write_bytes,
+    compute_file_sha256,
+    verify_zip_file,
+)
 
 logger = logging.getLogger(__name__)
 
 
 class DownloadResult:
-    """Telemetry and status result of a download execution."""
-
     def __init__(
         self,
-        url: str,
-        destination: Path,
-        success: bool,
-        status_code: Optional[int] = None,
-        file_size: int = 0,
-        sha256: str = "",
-        error_message: Optional[str] = None,
-        already_cached: bool = False,
+        url,
+        destination,
+        success,
+        status_code=None,
+        file_size=0,
+        sha256="",
+        error_message=None,
+        already_cached=False,
     ):
         self.url = url
         self.destination = destination
@@ -38,128 +41,173 @@ class DownloadResult:
         self.already_cached = already_cached
         self.timestamp = datetime.now(timezone.utc).isoformat()
 
-    def to_dict(self) -> Dict[str, Any]:
-        return {
-            "url": self.url,
-            "destination": str(self.destination),
-            "success": self.success,
-            "status_code": self.status_code,
-            "file_size": self.file_size,
-            "sha256": self.sha256,
-            "error_message": self.error_message,
-            "already_cached": self.already_cached,
-            "timestamp": self.timestamp,
-        }
+    def to_dict(self):
+        return {**vars(self), "destination": str(self.destination)}
 
 
 class BaseDownloader:
-    """Resilient HTTP file downloader with retries, exponential backoff, and integrity checks."""
-
     def __init__(
-        self,
-        timeout: int = 30,
-        retries: int = 3,
-        backoff_factor: float = 1.5,
-        user_agent: str = "MarketData/1.0",
+        self, timeout=30, retries=3, backoff_factor=1.5, user_agent="MarketData/2.0"
     ):
         self.timeout = timeout
         self.retries = retries
         self.backoff_factor = backoff_factor
         self.user_agent = user_agent
 
-    def download_file(
-        self,
-        url: str,
-        destination: Path,
-        force: bool = False,
-        is_zip: bool = False,
-    ) -> DownloadResult:
-        """Download file to destination atomically with retry and validation."""
-        # 1. Check if already exists and is valid
-        if not force and destination.exists() and destination.stat().st_size > 0:
-            if not is_zip or verify_zip_file(destination):
-                sha256 = compute_file_sha256(destination)
-                size = destination.stat().st_size
-                logger.debug("File already exists and is valid: %s", destination)
-                return DownloadResult(
-                    url=url,
-                    destination=destination,
-                    success=True,
-                    status_code=200,
-                    file_size=size,
-                    sha256=sha256,
-                    already_cached=True,
-                )
-
+    def download_file(self, url, destination, force=False, is_zip=False, content_validator=None):
+        destination = Path(destination)
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        manifest = destination.with_suffix(destination.suffix + ".download.json")
+        try:
+            metadata = json.loads(manifest.read_text()) if manifest.exists() else {}
+        except (ValueError, OSError):
+            logger.warning("Unreadable download manifest %s; refreshing", manifest)
+            metadata = {}
         headers = {"User-Agent": self.user_agent}
-        last_error = None
-        status_code = None
-
-        for attempt in range(1, self.retries + 1):
-            try:
-                logger.info("Downloading %s (attempt %d/%d)...", url, attempt, self.retries)
-                with httpx.Client(timeout=self.timeout, follow_redirects=True) as client:
-                    resp = client.get(url, headers=headers)
-                    status_code = resp.status_code
-
-                    if resp.status_code == 200:
-                        content = resp.content
-                        if not content:
-                            raise ValueError("Received empty response payload")
-
-                        # Write atomically
-                        atomic_write_bytes(destination, content)
-
-                        # Verify ZIP if applicable
-                        if is_zip and not verify_zip_file(destination):
-                            destination.unlink(missing_ok=True)
-                            raise ValueError("Downloaded ZIP file is corrupted")
-
-                        sha256 = compute_file_sha256(destination)
-                        size = destination.stat().st_size
-                        logger.info("Successfully downloaded %s (%d bytes)", destination.name, size)
-                        return DownloadResult(
-                            url=url,
-                            destination=destination,
-                            success=True,
-                            status_code=200,
-                            file_size=size,
-                            sha256=sha256,
-                        )
-                    elif resp.status_code == 404:
-                        msg = f"Resource not found (HTTP 404): {url}"
-                        logger.warning(msg)
-                        return DownloadResult(
-                            url=url,
-                            destination=destination,
-                            success=False,
-                            status_code=404,
-                            error_message=msg,
-                        )
-                    else:
-                        resp.raise_for_status()
-
-            except Exception as e:
-                last_error = str(e)
-                logger.warning("Attempt %d failed for %s: %s", attempt, url, e)
-                if attempt < self.retries:
-                    sleep_time = (self.backoff_factor ** attempt) + random.uniform(0.1, 0.5)
-                    time.sleep(sleep_time)
-
-        logger.error("Download failed permanently for %s: %s", url, last_error)
-        return DownloadResult(
-            url=url,
-            destination=destination,
-            success=False,
-            status_code=status_code,
-            error_message=last_error,
+        valid = (
+            destination.exists()
+            and destination.stat().st_size > 0
+            and (not is_zip or verify_zip_file(destination))
         )
+        cached_validation = content_validator(destination) if valid and content_validator else None
+        if cached_validation:
+            valid = cached_validation['status'] == 'valid'
+        if (
+            valid
+            and metadata.get("sha256")
+            and compute_file_sha256(destination) != metadata["sha256"]
+        ):
+            valid = False
+        if not force and valid:
+            for key, header in [
+                ("etag", "If-None-Match"),
+                ("last_modified", "If-Modified-Since"),
+            ]:
+                if metadata.get(key):
+                    headers[header] = metadata[key]
+        error = None
+        status = None
+        content_validation = None
+        rejected_path = None
+        for attempt in range(self.retries):
+            temporary = None
+            content_validation = None
+            try:
+                with httpx.Client(
+                    timeout=self.timeout, follow_redirects=True
+                ) as client:
+                    with client.stream("GET", url, headers=headers) as response:
+                        status = response.status_code
+                        if status == 304 and valid:
+                            result = DownloadResult(
+                                url,
+                                destination,
+                                True,
+                                304,
+                                destination.stat().st_size,
+                                compute_file_sha256(destination),
+                                already_cached=True,
+                            )
+                            if cached_validation:result.content_validation=cached_validation
+                            return result
+                        if status == 404:
+                            return DownloadResult(
+                                url,
+                                destination,
+                                False,
+                                404,
+                                error_message="Resource not found",
+                            )
+                        response.raise_for_status()
+                        with tempfile.NamedTemporaryFile(
+                            dir=destination.parent, delete=False, suffix=".partial"
+                        ) as f:
+                            temporary = Path(f.name)
+                            for chunk in response.iter_bytes(1024 * 1024):
+                                f.write(chunk)
+                        if temporary.stat().st_size == 0:
+                            raise ValueError("Empty response")
+                        if is_zip:
+                            if not verify_zip_file(temporary):
+                                raise ValueError("Corrupt ZIP")
+                        else:
+                            with temporary.open("r", encoding="latin1") as f:
+                                header = f.readline()
+                                first_record = f.readline()
+                            if (
+                                not first_record.strip()
+                                or ";" not in header
+                                or "CNPJ" not in header
+                            ):
+                                raise ValueError("Unexpected CSV content")
+                        if content_validator:
+                            content_validation = content_validator(temporary)
+                            if content_validation['status'] != 'valid':
+                                raise ValueError('CVM content rejected: ' + '; '.join(content_validation['issues']))
+                        new_hash = compute_file_sha256(temporary)
+                        if valid:
+                            old_hash = compute_file_sha256(destination)
+                            archive = (
+                                destination.parent
+                                / "history"
+                                / old_hash
+                                / destination.name
+                            )
+                            if old_hash != new_hash and not archive.exists():
+                                archive.parent.mkdir(parents=True, exist_ok=True)
+                                shutil.copy2(destination, archive)
+                        temporary.replace(destination)
+                        temporary = None
+                        result = DownloadResult(
+                            url,
+                            destination,
+                            True,
+                            status,
+                            destination.stat().st_size,
+                            new_hash,
+                        )
+                        if content_validation:
+                            result.content_validation = content_validation
+                        atomic_write_bytes(
+                            manifest,
+                            json.dumps(
+                                {
+                                    **result.to_dict(),
+                                    "etag": response.headers.get("etag"),
+                                    "last_modified": response.headers.get(
+                                        "last-modified"
+                                    ),
+                                }
+                            ).encode(),
+                        )
+                        logger.info("Downloaded %s sha256=%s", destination, new_hash)
+                        return result
+            except Exception as exc:
+                error = str(exc)
+                if content_validator and temporary and temporary.exists():
+                    # Preserve a rejected response, never publish it over a valid cache.
+                    rejected = destination.parent / 'rejected' / compute_file_sha256(temporary) / destination.name
+                    rejected.parent.mkdir(parents=True, exist_ok=True)
+                    if not rejected.exists():shutil.copy2(temporary, rejected)
+                    atomic_write_bytes(rejected.with_suffix('.validation.json'),json.dumps({
+                        'url':url,'error':error,'validation':content_validation,
+                        'sha256':compute_file_sha256(rejected)},ensure_ascii=False).encode())
+                    rejected_path = str(rejected)
+                logger.warning(
+                    "Download %s attempt %d failed: %s", url, attempt + 1, exc
+                )
+                if attempt + 1 < self.retries:
+                    time.sleep(self.backoff_factor ** (attempt + 1) + random.random())
+            finally:
+                if temporary:
+                    temporary.unlink(missing_ok=True)
+        result = DownloadResult(url, destination, False, status, error_message=error)
+        if content_validation:result.content_validation=content_validation
+        if rejected_path:result.rejected_path=rejected_path
+        return result
 
 
 class BaseParser(abc.ABC):
-    """Abstract parser interface for extracting tabular data from raw files."""
-
     @abc.abstractmethod
-    def parse(self, file_path: Path, **kwargs) -> Any:
-        """Parse raw file and return structured table/dataframe."""
-        pass
+    def parse(self, file_path, **kwargs):
+        raise NotImplementedError

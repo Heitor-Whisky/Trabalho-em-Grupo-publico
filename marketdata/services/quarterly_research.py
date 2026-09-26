@@ -1,0 +1,305 @@
+"""Configured, resumable research layer over immutable treated accounting files.
+
+Run with python -m marketdata.services.quarterly_research CONFIG [--companies ID ...].
+Account definitions and ratio recipes are supplied externally, not issuer-specific.
+"""
+import argparse
+from collections import defaultdict
+from datetime import datetime, timezone
+from decimal import Decimal
+import hashlib
+import json
+from pathlib import Path
+import polars as pl
+
+from marketdata.analytics.knowledge_quarters import KnowledgeQuarters, Cell, quarter_end
+from marketdata.utils.files import compute_file_sha256, atomic_write_bytes
+
+
+def dump(path, obj):
+    atomic_write_bytes(path, json.dumps(obj, ensure_ascii=False, indent=2, default=str).encode("utf8"))
+
+
+def frame(rows):
+    return pl.DataFrame(rows, infer_schema_length=None)
+
+
+def save_table(path, df):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".partial.parquet")
+    df.write_parquet(tmp, compression="zstd")
+    tmp.replace(path)
+
+
+def document_key_expr():
+    return pl.concat_str([pl.col(c).cast(pl.String).fill_null("") for c in
+        ("company_id", "document_type", "reference_date", "filing_version", "document_id")], separator="|").alias("document_key")
+
+
+def ratio(numerator, denominator, formula, positive=True):
+    reasons = numerator.reasons | denominator.reasons
+    signatures = numerator.signatures | denominator.signatures
+    if len({s[3:] for s in signatures}) > 1:
+        reasons |= {"incompatible_units_or_regime"}
+    if numerator.value is None or denominator.value is None:
+        reasons |= {"missing_or_restricted_component"}
+    elif (positive and denominator.value <= 0) or denominator.value == 0:
+        reasons |= {"nonpositive_denominator"}
+    value = None if reasons else numerator.value / denominator.value
+    return Cell(value, reasons, numerator.origins | denominator.origins, signatures, formula,
+                {"method": formula, "numerator": numerator.calculation, "denominator": denominator.calculation})
+
+
+def mean_stock(a, b):
+    reasons = a.reasons | b.reasons
+    if a.value is None or b.value is None:
+        reasons |= {"missing_stock_endpoint"}
+    elif a.value <= 0 or b.value <= 0:
+        reasons |= {"nonpositive_stock_endpoint"}
+    if a.signatures != b.signatures:
+        reasons |= {"incompatible_stock_endpoints"}
+    return Cell(None if reasons else (a.value + b.value) / 2, reasons, a.origins | b.origins, a.signatures, "mean_current_and_twelve_month_earlier_stock", {"method": "mean", "inputs": [a.calculation, b.calculation]})
+
+
+def mapping_source_paths(dictionary):
+    """Validate preserved evidence before a layout mapping can enter a cache."""
+    paths = set()
+    rules = dictionary.get('accounts', []) + list(dictionary.get('components', {}).values())
+    for rule in rules:
+        for variant in rule.get('source_variants', []):
+            path = Path(variant['source'])
+            if not path.is_file() or compute_file_sha256(path) != variant.get('source_sha256'):
+                raise ValueError('Source layout evidence missing or hash mismatch: '+str(path))
+            paths.add(path)
+    return sorted(paths)
+
+
+class QuarterlyResearch:
+    def __init__(self, config):
+        self.path = Path(config)
+        self.cfg = json.loads(self.path.read_text(encoding="utf8"))
+        self.source, self.root = Path(self.cfg["input"]), Path(self.cfg["output"])
+        if self.source.resolve() == self.root.resolve() or self.source.resolve() in self.root.resolve().parents:
+            raise ValueError("A saída deve ficar separada da origem")
+        self.dictionary_path = Path(self.cfg["dictionary"])
+        self.dictionary = json.loads(self.dictionary_path.read_text(encoding="utf8"))
+        self.breaks = json.loads(Path(self.cfg["accounting_breaks"]).read_text(encoding="utf8")) if self.cfg.get("accounting_breaks") else []
+        self.maps = self.dictionary["accounts"]
+        self.root.mkdir(parents=True, exist_ok=True)
+        self.manifest_path = self.root / "manifest.json"
+        self.state = json.loads(self.manifest_path.read_text(encoding="utf8")) if self.manifest_path.exists() else {"partitions": {}}
+        self.code = {str(p): compute_file_sha256(p) for p in [Path(__file__), Path(__file__).parents[1] / "analytics/knowledge_quarters.py", Path(__file__).parents[1] / "analytics/accounting_basis.py"]}
+        self.code['precision_service'] = compute_file_sha256(Path(__file__).parents[1] / 'analytics/precision.py')
+        self.code['account_labels'] = compute_file_sha256(Path(__file__).parents[1] / 'analytics/account_labels.py')
+        for source in mapping_source_paths(self.dictionary):
+            self.code['source_layout_evidence:'+str(source)] = compute_file_sha256(source)
+        self.control_index = {}
+        from marketdata.services.documentary_accounts import DocumentaryAccounts
+        self.documentary_accounts=DocumentaryAccounts(self.cfg.get('documentary_accounts'))
+        self.code['documentary_accounts_catalog']=self.documentary_accounts.digest
+        self.code['documentary_accounts_service']=compute_file_sha256(Path(__file__).with_name('documentary_accounts.py'))
+        from marketdata.services.documentary_metadata import DocumentaryMetadata
+        self.documentary_metadata=DocumentaryMetadata(self.cfg.get('documentary_metadata_catalog'))
+        self.code['documentary_metadata_catalog']=self.documentary_metadata.digest
+        self.code['documentary_metadata_service']=compute_file_sha256(Path(__file__).with_name('documentary_metadata.py'))
+        from marketdata.analytics.documentary_evidence import DocumentaryEvidence
+        self.documentary_evidence = None
+        from marketdata.analytics.comparability_policy import ComparabilityPolicy
+        self.comparability_policy = ComparabilityPolicy.load(self.cfg.get('comparability_policy'))
+        self.code['comparability_policy'] = self.comparability_policy.digest
+        self.code['comparability_policy_service'] = compute_file_sha256(Path(__file__).parents[1] / 'analytics/comparability_policy.py')
+        from marketdata.analytics.disclosed_values import DisclosedValues
+        self.disclosed_values = DisclosedValues.load(self.cfg.get('disclosed_values'))
+        self.code['disclosed_values'] = self.disclosed_values.digest
+        self.code['disclosed_values_service'] = compute_file_sha256(Path(__file__).parents[1] / 'analytics/disclosed_values.py')
+        self.code['documentary_evidence_service'] = compute_file_sha256(Path(__file__).parents[1] / 'analytics/documentary_evidence.py')
+        if self.cfg.get('documentary_evidence'):
+            evidence_path = Path(self.cfg['documentary_evidence'])
+            self.documentary_evidence = DocumentaryEvidence.load(evidence_path)
+            self.code['documentary_evidence:'+str(evidence_path)] = compute_file_sha256(evidence_path)
+        if self.cfg.get('account_controls'):
+            path=Path(self.cfg['account_controls'])
+            self.code['account_controls:'+str(path)]=compute_file_sha256(path)
+            self.code['account_controls_service']=compute_file_sha256(Path(__file__).with_name('accounting_controls.py'))
+            columns=['canonical_id','raw_analytic_value','raw_quality_status','treatment_timeline']
+            controlled=pl.read_parquet(path,columns=columns)
+            self.control_index={r['canonical_id']:r for r in controlled.to_dicts()}
+
+    def controlled_rows(self, rows):
+        rows=[r|self.control_index.get(r['canonical_id'],{}) for r in rows] if self.control_index else rows
+        return self.documentary_metadata.attach(self.documentary_accounts.augment(rows))
+
+    def prepare(self):
+        paths = sorted((self.source / "accounting_released").glob("*.parquet"))
+        inputs = {str(p): compute_file_sha256(p) for p in paths}
+        for p in [self.source / "included_companies.parquet", self.source / "delivery_manifest.json", self.path, self.dictionary_path]:
+            inputs[str(p)] = compute_file_sha256(p)
+        if self.cfg.get("accounting_breaks"):
+            inputs[self.cfg["accounting_breaks"]] = compute_file_sha256(Path(self.cfg["accounting_breaks"]))
+        self.signature = hashlib.sha256(json.dumps({"inputs": inputs, "code": self.code}, sort_keys=True).encode()).hexdigest()
+        self.state.update(signature=self.signature, inputs=inputs, code=self.code, config=self.cfg,
+                          dictionary=self.dictionary["version"], created_at=self.state.get("created_at", datetime.now(timezone.utc).isoformat()))
+        cachekey = hashlib.sha256(json.dumps({"inputs": inputs, "code": self.code}, sort_keys=True).encode()).hexdigest()
+        cache = self.root / "candidate_accounts.parquet"
+        docs_path = self.root / "documents.parquet"
+        if self.state.get("cachekey") != cachekey or not cache.exists() or not docs_path.exists() or self.state.get("cache_hash") != compute_file_sha256(cache) or self.state.get("documents_hash") != compute_file_sha256(docs_path):
+            all_docs, all_accounts = [], []
+            codes = [m["code"] for m in self.maps]
+            codes += [v['code'] for m in self.maps for v in m.get('source_variants', [])]
+            for p in paths:
+                scan = pl.scan_parquet(p).with_columns(document_key_expr())
+                docs = scan.group_by("document_key", "company_id", "cd_cvm", "cnpj", "document_type", "reference_date", "filing_version", "document_id").agg(
+                    pl.col("filing_date").drop_nulls().unique().sort().alias("receipt_dates"),
+                    pl.col("source_sha256").unique().sort(), pl.col("source_file").unique().sort(),
+                    pl.col("statement_type").unique().sort().alias("statements"),
+                    pl.col("consolidated").unique().sort().alias("regimes"),
+                    pl.col("start_date").drop_nulls().unique().sort().alias("economic_starts"),
+                    pl.col("end_date").drop_nulls().unique().sort().alias("economic_ends"),
+                    ((pl.col("exercise_order") == "ÚLTIMO") & (pl.col("end_date") == pl.col("reference_date"))).any().alias("has_original"),
+                    (pl.col("quality_status") != "available").sum().alias("restricted_accounts"), pl.len().alias("accounting_rows")
+                ).collect()
+                all_docs.append(docs)
+                all_accounts.append(scan.filter(pl.col("account_code").is_in(codes) & pl.col("equity_column").fill_null("").eq("")).collect())
+                print("Leitura", p.name, flush=True)
+            docs = pl.concat(all_docs).unique("document_key").sort("company_id", "reference_date", "filing_version")
+            docs = docs.with_columns(pl.when(pl.col("receipt_dates").list.len() == 1).then(pl.col("receipt_dates").list.first()).otherwise(None).alias("filing_date"))
+            save_table(cache, pl.concat(all_accounts).unique("canonical_id"))
+            save_table(docs_path, docs)
+            self.state.update(cachekey=cachekey, cache_hash=compute_file_sha256(cache), documents_hash=compute_file_sha256(docs_path))
+        dump(self.manifest_path, self.state)
+        return pl.read_parquet(cache), pl.read_parquet(docs_path)
+
+    def execute(self, company_ids=None):
+        accounts, documents = self.prepare()
+        selected = pl.read_parquet(self.source / "included_companies.parquet")["company_id"].to_list()
+        if company_ids:
+            unknown = set(company_ids) - set(selected)
+            if unknown:
+                raise ValueError(f"Companhias fora da seleção: {sorted(unknown)}")
+            selected = sorted(set(company_ids))
+        reused = 0
+        for n, company in enumerate(selected):
+            dest = self.root / "companies" / (company + ".parquet")
+            state = self.state["partitions"].get(company, {})
+            if state.get("signature") == self.signature and dest.exists() and state.get("sha256") == compute_file_sha256(dest):
+                reused += 1
+                continue
+            rows = accounts.filter(pl.col("company_id") == company).to_dicts()
+            docs = documents.filter(pl.col("company_id") == company).to_dicts()
+            observations = self.observations(docs)
+            output = []
+            for obs in observations:
+                output.extend(self.transform(rows, docs, obs))
+            save_table(dest, frame(output))
+            self.state["partitions"][company] = {"signature": self.signature, "sha256": compute_file_sha256(dest), "observations": len(observations), "variable_rows": len(output)}
+            dump(self.manifest_path, self.state)
+            print(f"Companhia {n+1}/{len(selected)} {company}: {len(observations)} divulgações", flush=True)
+        # Aggregate only the explicitly requested run, never stale checkpoint files.
+        result = pl.concat([pl.read_parquet(self.root / "companies" / (c + ".parquet")) for c in selected], how="diagonal_relaxed")
+        scope = "pilot" if company_ids else "full"
+        save_table(self.root / f"{scope}_fundamentals.parquet", result)
+        restrictions = result.filter(pl.col("value").is_null())
+        save_table(self.root / f"{scope}_restrictions.parquet", restrictions)
+        for dims, label in [(["variable"], "indicator"), (["variable", "year"], "year"), (["company_id", "variable"], "company")]:
+            coverage = result.with_columns(pl.col("reference_date").str.slice(0, 4).alias("year")).group_by(dims).agg(
+                pl.len().alias("observations"), pl.col("value").is_not_null().sum().alias("available"),
+                pl.col("company_id").filter(pl.col("value").is_not_null()).n_unique().alias("companies_available")
+            ).sort(dims)
+            save_table(self.root / f"{scope}_coverage_{label}.parquet", coverage)
+            atomic_write_bytes(self.root / f"{scope}_coverage_{label}.csv", coverage.write_csv().encode("utf-8-sig"))
+        self.state[scope] = {"companies": len(selected), "company_period_observations": result.select("company_id", "reference_date").unique().height, "variable_rows": result.height, "reused_partitions": reused}
+        dump(self.manifest_path, self.state)
+        print(json.dumps(self.state[scope]), flush=True)
+        return result
+
+    @staticmethod
+    def observations(docs):
+        groups = defaultdict(list)
+        for d in docs:
+            if d["has_original"]:
+                groups[d["reference_date"]].append(d)
+        output = []
+        for end, candidates in sorted(groups.items()):
+            dated = [d for d in candidates if d["filing_date"]]
+            candidates = dated or candidates
+            earliest = min((d["filing_date"] or "9999", d["filing_version"]) for d in candidates)
+            first = [d for d in candidates if (d["filing_date"] or "9999", d["filing_version"]) == earliest]
+            obs = dict(sorted(first, key=lambda d: d["document_key"])[0])
+            obs["first_version_missing"] = obs["filing_version"] != 1
+            same_date_types = {d["document_type"] for d in candidates if d["filing_date"] == obs["filing_date"]}
+            obs["observation_restriction"] = "ambiguous_original_documents" if len(first) > 1 or len(same_date_types) > 1 else ("receipt_date_unavailable" if not dated else "")
+            obs["same_day_multiple_documents"] = sum(d["filing_date"] == obs["filing_date"] for d in docs) > 1
+            output.append(obs)
+        return output
+
+    def transform(self, rows, docs, obs):
+        rows=self.controlled_rows(rows)
+        docs=self.documentary_accounts.augment_documents(docs,obs['company_id'])
+        breaks = [b for b in self.breaks if b["company_id"] == obs["company_id"]]
+        # Continuity is a cross-document hypothesis, never a change of regime.
+        allow_fallback = self.cfg.get('allow_individual_fallback', False)
+        engine = KnowledgeQuarters(rows, docs, obs, self.cfg.get("consolidated", True), self.cfg.get("tolerance_brl", "0.01"), [b["date"] for b in breaks], self.cfg.get("precision_evidence", {}), self.documentary_evidence, self.comparability_policy, allow_individual_fallback=allow_fallback)
+        end = obs["reference_date"]
+        cells = {}
+        for m in self.maps:
+            name = m["variable"]
+            cells[name + ("_quarter" if m["kind"] == "flow" else "")] = engine.quarter(m, end)
+            if m["kind"] == "flow":
+                cells[name + "_ttm"] = engine.ttm(m, end)
+                cells[name + "_ttm_prior_year_at_current_cutoff"] = engine.ttm(m, quarter_end(end, -4))
+            else:
+                cells[name + "_prior_year_at_current_cutoff"] = engine.quarter(m, quarter_end(end, -4))
+                cells[name + "_average"] = mean_stock(cells[name], cells[name + "_prior_year_at_current_cutoff"])
+                if any(quarter_end(end, -4) < b["date"] <= end for b in breaks):
+                    if self.comparability_policy.settings.get('mode') != 'continuity_hypothesis':
+                        cells[name + "_average"].value = None
+                        cells[name + "_average"].reasons.add("external_accounting_break_crossed")
+                    else:
+                        cells[name + "_average"].calculation['break_warning'] = 'external_accounting_break_crossed'
+        for recipe in self.dictionary["ratios"]:
+            num, den = cells[recipe["numerator"]], cells[recipe["denominator"]]
+            cell = ratio(num, den, recipe["formula"])
+            if recipe.get('subtract_one'):
+                mapping = next((m for m in self.maps if recipe['numerator'] == m['variable'] + '_ttm'), None)
+                if mapping:
+                    cell = engine.check_basis(mapping, [num, den], cell)
+            if recipe.get("subtract_one") and cell.value is not None:
+                cell.value -= 1
+            if recipe.get("subtract_one") and any(quarter_end(end, -8) < b["date"] <= end for b in breaks):
+                if self.comparability_policy.settings.get('mode') != 'continuity_hypothesis':
+                    cell.value = None
+                    cell.reasons.add("external_accounting_break_crossed")
+                else:
+                    cell.calculation['break_warning'] = 'external_accounting_break_crossed'
+            cells[recipe["variable"]] = cell
+        output = []
+        for name, cell in cells.items():
+            cell = engine.apply_observation_restriction(cell)
+            output.append({"company_id": obs["company_id"], "reference_date": end, "knowledge_date": obs["filing_date"],
+                "observation_document": obs["document_key"], "document_type": obs["document_type"], "filing_version": obs["filing_version"],
+                "first_version_missing": obs["first_version_missing"], "same_day_multiple_documents": obs["same_day_multiple_documents"],
+                "temporal_resolution": "receipt_date_only_end_of_day", "historical_series": "latest_comparable_available_at_observation_cutoff",
+                "consolidated": engine.consolidated, "variable": name, "value": float(cell.value) if cell.value is not None else None,
+                "value_decimal": str(cell.value) if cell.value is not None else None,
+                "status": "available" if cell.value is not None else "unavailable", "reasons": sorted(cell.reasons),
+                "formula": cell.formula, "canonical_components": sorted(cell.origins),
+                "calculation_json": json.dumps(cell.calculation, sort_keys=True),
+                "external_break_event_ids": sorted(b["event_id"] for b in breaks if quarter_end(end, -8) < b["date"] <= end),
+                "negative_value_flag": cell.value < 0 if cell.value is not None else None,
+                "extreme_ratio_review_flag": abs(cell.value) > 10 if name in {r["variable"] for r in self.dictionary["ratios"]} and cell.value is not None else False})
+        from marketdata.analytics.comparability_policy import result_metadata
+        for record in output:
+            record.update(result_metadata(cells[record['variable']], engine))
+        return output
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("config")
+    parser.add_argument("--companies", nargs="+")
+    args = parser.parse_args()
+    QuarterlyResearch(args.config).execute(args.companies)
+
+
+if __name__ == "__main__":
+    main()

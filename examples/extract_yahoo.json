@@ -1,0 +1,7 @@
+{
+  "source": "yahoo",
+  "identifiers": ["PETR3.SA", "PETR4.SA"],
+  "start": "2023-04-20",
+  "end": "2023-05-05",
+  "bindings": {}
+}

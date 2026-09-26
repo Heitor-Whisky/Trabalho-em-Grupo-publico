@@ -47,3 +47,25 @@ htmlcov/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Local snapshots, rebuilds and isolated test artifacts
+backups/
+.test_runs/
+data/generations/
+data/current.json
+data/update.lock
+
+# Local research datasets and execution products stay outside source control.
+# Curated recipes explicitly versioned by path remain tracked.
+/data/
+/scratch/
+/PAINEL_FUNDAMENTOS_MESTRADO*.xlsx
+/PAINEL_FUNDAMENTOS_MESTRADO*_export/
+/Base_Referencia_B3_CVM_2011_2025*.xlsx
+/debug.log
+
+# Local secrets and environment overrides
+.env
+.env.*
+!.env.example
+!.env.template

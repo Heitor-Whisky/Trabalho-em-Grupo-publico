@@ -1,0 +1,107 @@
+"""Explicit, versioned dependency recipes applied after analytical integration.
+
+Recipes never fill from another observation. Only same-cutoff components of the
+selected product are used, with inherited evidence and restrictions. No company,
+account mapping or research formula is embedded here.
+"""
+from decimal import Decimal
+import json
+from pathlib import Path
+import polars as pl
+
+KEYS = ['company_id', 'reference_date']
+
+
+def apply_contract(frame, contract):
+    if isinstance(contract, (str, Path)):
+        contract = json.loads(Path(contract).read_text(encoding='utf8'))
+    if contract.get('schema_version') != 1 or not contract.get('version'):
+        raise ValueError('Analytical contract requires schema_version=1 and version')
+    rows = frame.to_dicts()
+    index = {}
+    for r in rows:
+        key = tuple(r[k] for k in KEYS)
+        group = index.setdefault(key, {})
+        if r['variable'] in group:
+            raise ValueError('Duplicate analytical key')
+        group[r['variable']] = r
+    changes = []
+    for key, group in index.items():
+        for rule in contract.get('recipes', []):
+            name = rule['variable']
+            if name not in group:
+                raise ValueError('Recipe output absent from schema: ' + name)
+            result = group[name]
+            components = [group[c] for c in rule['components']]
+            for field in ['knowledge_date', 'observation_document', 'consolidated', 'comparability_policy_sha256']:
+                if len({r.get(field) for r in [result, *components]}) != 1:
+                    raise ValueError('Dependency context mismatch: ' + field)
+            reasons = set().union(*(set(r.get('reasons') or []) for r in components))
+            values = [Decimal(str(r['value_decimal'] if r.get('value_decimal') is not None else r['value']))
+                      if r['value'] is not None else None for r in components]
+            if any(v is None for v in values):reasons.add('missing_or_restricted_component')
+            if any(v is not None and not v.is_finite() for v in values):reasons.add('nonfinite_component')
+            if rule.get('positive_components') and any(v is not None and v.is_finite() and v<=0 for v in values):
+                reasons.add('nonpositive_component')
+            operation = rule['operation']
+            if operation == 'ratio' and len(values) == 2:
+                if values[1] is not None and values[1].is_finite() and values[1] <= 0:reasons.add('nonpositive_denominator')
+                value = None if reasons else values[0] / values[1]
+            elif operation == 'alias' and len(values) == 1:
+                value = None if reasons else values[0]
+            elif operation == 'mean' and len(values) == 2:
+                value = None if reasons else (values[0] + values[1]) / Decimal(2)
+            else:
+                raise ValueError('Unsupported integration recipe')
+            previous = {'value': result['value'], 'formula': result.get('formula'),
+                        'calculation_json': result.get('calculation_json')}
+            changes.append(dict(zip(KEYS, key)) | {'variable': name, 'previous_value': result['value'],
+                          'value': float(value) if value is not None else None,
+                          'contract_version': contract['version']})
+            result.update(value=float(value) if value is not None else None,
+                          value_decimal=str(value) if value is not None else None,
+                          reasons=sorted(reasons), status='available' if value is not None else 'unavailable',
+                          formula=rule['formula'], calculation_route='integrated_explicit_dependency_recipe',
+                          integration_contract=contract['version'],
+                          canonical_components=sorted(set().union(*(set(r.get('canonical_components') or []) for r in components))),
+                          component_documents=sorted(set().union(*(set(r.get('component_documents') or []) for r in components))))
+            hypothesis = any(r.get('hypothesis_dependent') is True for r in components)
+            result['hypothesis_dependent'] = hypothesis
+            result['evidence_class'] = 'continuity_hypothesis' if hypothesis else 'derived_from_selected_supported_components'
+            # Evidence follows the operands actually used; the discarded ratio
+            # remains an alternative, not an input to the new result.
+            result['calculation_json'] = json.dumps({'method': rule['formula'], 'operation': operation, 'contract': contract['version'],
+                'selected_components': [{k:r.get(k) for k in ['variable','value','value_decimal','formula',
+                    'canonical_components','component_documents','evidence_class','calculation_json']} for r in components],
+                'superseded_recipe': previous}, ensure_ascii=False)
+            for field in ['hypotheses_json', 'pending_checks', 'conflict_search_scope', 'notes_review_scope']:
+                if field.endswith('_json'):
+                    merged = []
+                    for r in components:
+                        value = json.loads(r.get(field) or '[]')
+                        merged.extend(value if isinstance(value,list) else [value])
+                    result[field] = json.dumps(list({json.dumps(v,sort_keys=True):v for v in merged}.values()), ensure_ascii=False)
+                elif field in result:
+                    selected = [r.get(field) for r in components if r.get(field) is not None]
+                    if selected and isinstance(selected[0], list):
+                        result[field] = sorted(set(x for value in selected for x in value))
+                    elif selected:
+                        result[field] = ' | '.join(dict.fromkeys(str(v) for v in selected))
+    output = pl.DataFrame(rows, infer_schema_length=None)
+    validate_contract(output, contract)
+    return output, pl.DataFrame(changes, infer_schema_length=None)
+
+
+def validate_contract(frame, contract):
+    """Fail closed on changed values, stale aliases or contradictory components."""
+    wide = frame.select(KEYS+['variable','value']).pivot(on='variable', index=KEYS, values='value')
+    for rule in contract.get('identities', []):
+        terms = rule['components']; weights = rule.get('weights', [1]*len(terms))
+        expected = sum((pl.col(c)*w for c,w in zip(terms,weights)), pl.lit(0.0))
+        target = pl.col(rule['variable'])
+        valid = pl.all_horizontal(pl.col(c).is_not_null() for c in terms)
+        mismatch = valid & target.is_not_null() & ((target-expected).abs() > float(rule.get('tolerance', '.01')))
+        if rule.get('require_components', True):mismatch |= target.is_not_null() & ~valid
+        if wide.filter(mismatch).height:
+            raise ValueError('Analytical identity violated: '+rule['variable'])
+    return True

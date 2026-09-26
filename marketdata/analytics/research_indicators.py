@@ -1,0 +1,297 @@
+"""Explicit research conventions; no issuer-specific rules or tax-rate defaults."""
+from decimal import Decimal
+from marketdata.analytics.advanced_indicators import AdvancedIndicators,arithmetic,ratio,unavailable
+from marketdata.analytics.knowledge_quarters import Cell,quarter_end,quarter_start
+import json
+from copy import copy
+from collections import defaultdict
+from datetime import date,timedelta
+from marketdata.analytics.normalized_dimensions import comparison_scale
+from marketdata.analytics.account_labels import label_matches
+
+
+class ResearchIndicators(AdvancedIndicators):
+    def _dda_scope_at_selected_source_windows(self, end, dda):
+        """Validate the actual D&A operands, not independently rebuilt controls.
+
+        A TTM needs compatible D&A periods. Scope identities are instead tested
+        inside each selected source document and exact window. Requiring a
+        separate TTM of every zero-valued scope control creates unrelated
+        bridge requirements and can mix different routes in a reconciliation.
+        This route never approves construction/discontinued/DFC differences.
+        """
+        if dda.value is None or dda.reasons or not dda.origins:
+            return None
+        rows={r['canonical_id']:r for r in self.engine.rows}
+        if any(i not in rows for i in dda.origins):return None
+        selected=[rows[i] for i in dda.origins]
+        if any(r['statement_type']!='DVA' for r in selected):return None
+        checks=[];validators=[]
+        for doc,start,finish in sorted({(r['document_key'],r['start_date'],r['end_date']) for r in selected}):
+            scoped=copy(self.engine)
+            scoped.rows=[r for r in self.engine.rows if r['document_key']==doc]
+            scoped.index=defaultdict(list)
+            for r in scoped.rows:scoped.index[(r['statement_type'],r['account_code'],r['start_date'],r['end_date'])].append(r)
+            scoped.observation=self.engine.observation|{'reference_date':finish,'document_key':doc}
+            scoped.cache={};scoped.basis_cache={}
+            calc=ResearchIndicators(scoped,self.dictionary)
+            def source(name):return calc.component(name,finish,reported_start=start)
+            a=source('dda_dva');construction=source('dva_own_construction')
+            gross=source('dva_gross');retained=source('dva_retained');net=source('dva_net')
+            structural=arithmetic([gross,retained,net],[1,1,-1],'source_DVA_reconciliation')
+            retention=arithmetic([a,retained],[1,1],'source_DDA_retention_reconciliation')
+            disc=source('discontinued_profit')
+            scope=disc if disc.origins else arithmetic([source('net_profit'),source('continuing_profit')],[1,-1],'source_total_minus_continuing')
+            controls=[construction,structural,retention,scope]
+            if a.value is None or any(c.value is None or c.reasons for c in controls):return None
+            if any(abs(c.value)>self.engine.tolerance for c in [construction,scope]):return None
+            if any(abs(c.value)>self.comparison_limit([c]) for c in [structural,retention]):return None
+            dfc=source('dda_dfc_candidate');rou=source('dda_rou_candidate')
+            if dfc.origins and dfc.value is None:return None
+            comparison='DFC_not_reported_in_exact_source_window'
+            if dfc.value is not None:
+                if abs(a.value-dfc.value)<=self.comparison_limit([a,dfc]):comparison='DFC_within_comparison_limit'
+                elif rou.value is not None and abs(a.value-dfc.value-rou.value)<=self.comparison_limit([a,dfc,rou]):comparison='DFC_plus_separate_ROU_within_limit'
+                else:return None
+            # A zero annual/YTD total cannot hide nonzero reported subwindows.
+            periods=sorted({(r['start_date'],r['end_date']) for r in scoped.rows if r.get('start_date')
+                            and start<=r['start_date']<=r['end_date']<=finish and (r['start_date'],r['end_date'])!=(start,finish)})
+            for begin,stop in periods:
+                const=calc.component('dva_own_construction',stop,reported_start=begin)
+                discontinuing=calc.component('discontinued_profit',stop,reported_start=begin)
+                if any(c.origins and (c.value is None or c.reasons or abs(c.value)>self.engine.tolerance) for c in [const,discontinuing]):return None
+            validators.extend(controls)
+            checks.append({'document':doc,'start':start,'end':finish,'cutoff':self.engine.cutoff,
+                           'dda':str(a.value),'comparison':comparison,'checks':[c.calculation for c in controls]})
+        for names,difference in [(['dva_own_construction'],False),(['discontinued_profit','net_profit','continuing_profit'],True)]:
+            conflict,subchecks=self._reported_scope_warnings(names,end,difference=difference)
+            if conflict:return None
+        result=arithmetic([dda]+validators,[1]+[0]*len(validators),'DVA_result_DDA_validated_at_selected_source_windows')
+        result.calculation.update(primary_source='DVA',source_window_scope_checks=checks,
+            evidence=self.dictionary['dda_policy_source'],scope_route='actual_operand_source_windows',
+            limitation='No assumption that DVA and DFC are interchangeable; every selected DVA window checked')
+        return result
+
+    def component(self,name,end,ttm=False,*,reported_start=None):
+        members=[m for m in self.dictionary.get('semantic_mappings',[]) if m['concept']==name and m['company_id'] in ('*',self.engine.observation['company_id'])]
+        if not self.dictionary.get('features',{}).get('semantic') or not members:
+            return super().component(name,end,ttm,reported_start=reported_start)
+        rule=self.rules[name]
+        mapping=dict(variable='semantic:'+name,concept=name,code='concept:'+name,names=['concept:'+name],kind=rule['kind'],sign=rule.get('sign',1),semantic_members=members)
+        if rule.get('description_normalization'):mapping['description_normalization']=rule['description_normalization']
+        cell=(self.engine.reported(mapping,reported_start,end) if reported_start is not None else
+              self.engine.ttm(mapping,end) if ttm and rule['kind']=='flow' else self.engine.quarter(mapping,end))
+        cell=arithmetic([cell],[rule.get('sign',1)],'semantic:'+name)
+        if rule.get('nonnegative') and cell.value is not None and cell.value<0:return unavailable('unexpected_component_sign:'+name,[cell])
+        return cell
+
+    def _reported_window(self, cells, end):
+        """All actual dependencies are valid reported rows of the exact year.
+
+        A numeric annual aggregate alone does not qualify: provenance, period,
+        document, regime, units and source quality must also be consistent.
+        """
+        start=(date.fromisoformat(quarter_end(end,-4))+timedelta(days=1)).isoformat()
+        ids=set().union(*(c.origins for c in cells));rows={r['canonical_id']:r for r in self.engine.rows}
+        if not ids or any(c.value is None or c.reasons or not c.origins for c in cells):return False
+        if any(i not in rows for i in ids):return False
+        selected=[rows[i] for i in ids]
+        return (len({r['document_key'] for r in selected})==1 and
+                len({(r['company_id'],r['consolidated'],r['currency'],comparison_scale(r)) for r in selected})==1 and
+                all(r['start_date']==start and r['end_date']==end and r['quality_status']=='available' for r in selected))
+
+    def _reported_scope_warnings(self, names, end, difference=False):
+        """Inspect available *reported* subperiods for contradictory evidence.
+
+        Missing subperiods do not create a requirement to derive quarters when
+        the exact annual scope has already passed its own statement controls.
+        Explicit restricted/contradictory reports remain blocking evidence.
+        """
+        start=(date.fromisoformat(quarter_end(end,-4))+timedelta(days=1)).isoformat()
+        periods=sorted({(r['start_date'],r['end_date']) for r in self.engine.rows
+                        if r['start_date'] and start<=r['start_date']<=r['end_date']<end})
+        checks=[]
+        for begin,finish in periods:
+            cells=[self.component(n,finish,reported_start=begin) for n in names]
+            if difference and cells[0].origins:cell=cells[0]
+            elif difference:
+                if not any(c.origins for c in cells[1:]):continue
+                cell=arithmetic(cells[1:],[1,-1],'reported_subperiod_total_minus_continuing')
+            else:cell=cells[0]
+            if not cell.origins:continue
+            checks.append({'start':begin,'end':finish,'value':str(cell.value) if cell.value is not None else None,
+                           'origins':sorted(cell.origins),'reasons':sorted(cell.reasons)})
+            if cell.value is None or abs(cell.value)>self.engine.tolerance:
+                return unavailable('reported_subperiod_scope_conflict',[cell]),checks
+        return None,checks
+
+    def result_dda(self,end,ttm):
+        # Optional, explicitly reviewed expense source. This is not DVA/DFC
+        # equivalence and never silently coalesces EBITDA disclosed into EBITDA
+        # calculated. Only exact reported windows qualify here; cross-document
+        # reconstruction continues through the existing compatibility machinery.
+        mapping=self.dictionary.get('documentary_dda_mapping')
+        if mapping:
+            start=(date.fromisoformat(quarter_end(end,-4))+timedelta(days=1)).isoformat() if ttm else quarter_start(end)
+            direct=self.engine.reported(mapping,start,end)
+            if direct.origins:
+                sources=[r for r in self.engine.rows if r['canonical_id'] in direct.origins]
+                scoped=all(r.get('source_kind')=='reviewed_documentary_reported'
+                    and json.loads(r.get('documentary_scope_json') or '{}').get('matches_ebit_document_and_scope') is True for r in sources)
+                if not scoped:return unavailable('documentary_dda_result_scope_not_validated',[direct])
+                sign=mapping.get('sign')
+                if sign not in (-1,1):return unavailable('documentary_dda_sign_not_defined',[direct])
+                direct=arithmetic([direct],[sign],'documentary_recognized_DA_expense_explicit_sign')
+                direct.calculation['scope_evidence']=[json.loads(r['documentary_scope_json']) for r in sources]
+                direct.calculation['source_selection']='reviewed exact income expense; DVA and DFC retained separately, not added'
+                if direct.value is not None and direct.value<0:return unavailable('unexpected_documentary_DA_addback_sign',[direct])
+                return direct
+        dda=self.component('dda_dva',end,ttm)
+        if ttm and not self._reported_window([dda],end):
+            source_validated=self._dda_scope_at_selected_source_windows(end,dda)
+            if source_validated is not None:return source_validated
+        construction=self.component('dva_own_construction',end,ttm)
+        attestation=None
+        for evidence in self.dictionary.get('dda_scope_validations',[]):
+            if (evidence.get('status')=='validated' and evidence.get('source') and evidence.get('justification')
+                and evidence.get('company_id')==self.engine.observation['company_id']
+                and evidence.get('document_key')==self.engine.observation.get('document_key')
+                and evidence.get('period_end')==end and evidence.get('ttm')==ttm
+                and evidence.get('consolidated')==getattr(self.engine,'consolidated',True)):
+                ebit=self.component('ebit',end,ttm)
+                if dda.value==Decimal(evidence['dda']) and ebit.value==Decimal(evidence['ebit']):attestation=evidence
+        if not attestation and (construction.value is None or abs(construction.value)>self.engine.tolerance):
+            return unavailable('own_construction_capitalized_DDA_scope_unresolved',[dda,construction])
+        annual_construction=ttm and self._reported_window([dda,construction],end)
+        annual_checks={}
+        if annual_construction and not attestation:
+            conflict,checks=self._reported_scope_warnings(['dva_own_construction'],end)
+            annual_checks['construction']=checks
+            if conflict:return unavailable('own_construction_reported_scope_conflict',[dda,conflict])
+        if ttm and not attestation and not annual_construction:
+            for offset in range(4):
+                part=self.component('dva_own_construction',quarter_end(end,-offset),False)
+                if part.value is None or abs(part.value)>self.engine.tolerance:
+                    return unavailable('own_construction_quarter_scope_unresolved',[dda,part])
+        gross=self.component('dva_gross',end,ttm);retained=self.component('dva_retained',end,ttm);net=self.component('dva_net',end,ttm)
+        structural=arithmetic([gross,retained,net],[1,1,-1],'DVA_gross_plus_signed_retentions_equals_net')
+        reconciliation_waived = False
+        if structural.value is None or abs(structural.value)>self.comparison_limit([structural]):
+            # A label or equality with retentions cannot waive a demonstrated
+            # disagreement of the DVA itself, nor prove a missing reconciliation.
+            return unavailable('DVA_structure_not_reconciled',[dda,structural])
+        if not reconciliation_waived and (dda.value is None or retained.value is None or abs(dda.value+retained.value)>self.comparison_limit([dda,retained])):
+            return unavailable('DVA_other_retentions_or_scope_unknown',[dda,retained])
+        discontinued=self.component('discontinued_profit',end,ttm)
+        continuing=self.component('continuing_profit',end,ttm);total=self.component('net_profit',end,ttm)
+        if discontinued.origins:
+            scope=discontinued
+        else:
+            scope=arithmetic([total,continuing],[1,-1],'DRE_total_minus_continuing_result')
+        if scope.value is None or abs(scope.value)>self.engine.tolerance:
+            return unavailable('continuing_operations_scope_unresolved',[dda,scope])
+        annual_scope=ttm and self._reported_window([dda,gross,retained,net,scope],end)
+        if annual_scope:
+            conflict,checks=self._reported_scope_warnings(['discontinued_profit','net_profit','continuing_profit'],end,True)
+            annual_checks['discontinued_operations']=checks
+            if conflict:return unavailable('discontinued_reported_scope_conflict',[dda,conflict])
+        if ttm and not annual_scope:
+            for offset in range(4):
+                e=quarter_end(end,-offset);part=self.component('discontinued_profit',e,False)
+                if not part.origins:
+                    part=arithmetic([self.component('net_profit',e,False),self.component('continuing_profit',e,False)],[1,-1],'quarter_continuing_scope')
+                if part.value is None or abs(part.value)>self.engine.tolerance:
+                    return unavailable('nonzero_or_unknown_discontinued_quarter',[dda,part])
+        # DFC is a diagnostic, not a universal prerequisite. A known divergence
+        # is still blocking unless an externally reviewed scope explains it.
+        dfc=self.component('dda_dfc_candidate',end,ttm);rou=self.component('dda_rou_candidate',end,ttm)
+        comparison='DFC_not_available_as_independent_confirmation'
+        if dfc.value is not None:
+            if abs(dda.value-dfc.value)<=self.comparison_limit([dda,dfc]):comparison='DFC_within_comparison_limit'
+            elif rou.value is not None and abs(dda.value-dfc.value-rou.value)<=self.comparison_limit([dda,dfc,rou]):comparison='DFC_plus_separate_ROU_within_limit'
+            else:return unavailable('known_DVA_DFC_scope_divergence',[dda,dfc,rou])
+        elif dfc.origins:
+            # Do not hide known disagreements in available YTD source values
+            # behind a missing quarter in the redundant DFC time series.
+            for offset in range(4 if ttm else 1):
+                e=quarter_end(end,-offset);fiscal=e[:4]+'-01-01'
+                candidates=[];candidate_cells=[]
+                for concept in ['dda_dva','dda_dfc_candidate','dda_rou_candidate']:
+                    r=self.rules[concept];rows=[x for x in self.engine.rows if x['start_date']==fiscal and x['end_date']==e
+                        and x['statement_type'] in r['statements'] and label_matches(x['account_name'],r['names'],r)
+                        and (not r.get('code') or x['account_code']==r['code'])
+                        and (not r.get('prefix') or x['account_code'].startswith(r['prefix']))]
+                    if e==self.engine.observation['reference_date']:
+                        rows=[x for x in rows if x['document_key']==self.engine.observation['document_key']]
+                    if rows:
+                        rank=max((x['filing_date'],x['reference_date']) for x in rows)
+                        rows=[x for x in rows if (x['filing_date'],x['reference_date'])==rank]
+                        if any(x['quality_status']!='available' for x in rows):
+                            return unavailable('secondary_DDA_source_quality_conflict',[dda,dfc])
+                    values={x['analytic_value']*r.get('sign',1) for x in rows if x['analytic_value'] is not None and x['quality_status']=='available'}
+                    candidates.append(next(iter(values)) if len(values)==1 else None)
+                    candidate_cells.append(Cell(candidates[-1],origins={x['canonical_id'] for x in rows}))
+                a,b,c=candidates
+                if a is not None and b is not None and abs(a-b)>self.comparison_limit(candidate_cells[:2]) and (c is None or abs(a-b-c)>self.comparison_limit(candidate_cells)):
+                    return unavailable('known_YTD_DVA_DFC_scope_divergence',[dda,dfc,rou])
+            comparison='DFC_temporal_series_incomplete_DVA_primary_validated'
+        dda=arithmetic([dda,structural,scope]+([] if attestation else [construction]),[1,0,0]+([] if attestation else [0]),'DVA_result_DDA_primary_with_statement_scope_checks')
+        dda.calculation.update(primary_source='DVA',comparability=comparison,capitalized_DDA='not_added_from_DFC',
+            evidence=self.dictionary['dda_policy_source'],scope_validation=attestation,
+            scope_route='reported_annual_window' if annual_scope and (annual_construction or attestation) else 'quarter_scope_checks',
+            reported_subperiod_checks=annual_checks)
+        if reconciliation_waived:
+            dda.calculation['dda_fallback'] = 'direct_dda_dva_structural_reconciliation_waived'
+        return dda
+
+    def calculate(self,end):
+        out=super().calculate(end);features=self.dictionary.get('features',{})
+        for suffix,ttm in [('quarter',False),('ttm',True)]:
+            if features.get('dda_hierarchy'):
+                out['dda_income_'+suffix]=self.result_dda(end,ttm)
+                out['ebitda_'+suffix]=arithmetic([out['ebit_'+suffix],out['dda_income_'+suffix]],[1,1],'EBIT_plus_validated_result_DDA')
+            out['capex_partial_ppe_'+suffix]=out['capex_ppe_'+suffix]
+            out['ebitda_disclosed_'+suffix]=unavailable('disclosed_EBITDA_not_mapped')
+            out['ebitda_adjusted_disclosed_'+suffix]=unavailable('adjusted_disclosed_EBITDA_not_mapped')
+        out['ebitda']=out['ebitda_ttm']
+        out['ebitda_margin']=ratio(out['ebitda'],out['revenue_ttm'],'EBITDA_TTM_over_positive_revenue')
+        out['financial_debt_identified']=out['gross_debt_reported']
+        out['lease_liabilities_identified']=out['lease_total']
+        out['net_debt_identified']=arithmetic([out['financial_debt_identified'],out['eligible_cash']],[1,-1],'defined_financial_debt_parents_minus_cash')
+        for variant in ['with_leases','without_leases','identified']:
+            out['net_debt_ebitda_'+variant]=ratio(out['net_debt_'+variant],out['ebitda'],'net_debt_'+variant+'_over_positive_EBITDA')
+        principal='identified' if features.get('independent_financial_debt') else self.dictionary['principal_debt_variant']
+        out['net_debt_ebitda']=out['net_debt_ebitda_'+principal]
+        previous=self.stocks(quarter_end(end,-4))
+        prior_net=arithmetic([previous['gross_debt_reported'],previous['eligible_cash']],[1,-1],'prior_identified_net_debt')
+        out['invested_capital_research']=arithmetic([out['equity'],out['net_debt_identified']],[1,1],'equity_plus_identified_financial_net_debt')
+        prior=arithmetic([previous['equity'],prior_net],[1,1],'prior_equity_plus_identified_financial_net_debt')
+        endpoints=[out['invested_capital_research'],prior]
+        avg=arithmetic(endpoints,[Decimal('.5')]*2,'mean_current_and_twelve_month_prior_research_capital')
+        if any(x.value is not None and x.value<=0 for x in endpoints):avg=unavailable('nonpositive_research_capital_endpoint',endpoints)
+        if any(quarter_end(end,-4)<b<=end for b in self.engine.breaks):avg=unavailable('external_accounting_break_crossed',endpoints)
+        out['invested_capital_research_average']=avg
+        policy=self.dictionary['research_tax_policy'];method=policy['method']
+        if method=='effective_total':
+            rate=out['tax_rate_proxy'];nopat=out['nopat_proxy']
+        elif method=='operating_identified':
+            nopat=out['nopat'];rate=ratio(out['operating_tax_ttm'],out['ebit_ttm'],'identified_operating_tax_over_EBIT')
+        elif method=='normative':
+            # Explicit scope, source and parameter required. Never fallback.
+            if not policy.get('source') or self.engine.observation['company_id'] not in policy.get('companies',[]):
+                rate=unavailable('normative_tax_scope_not_validated')
+            else:
+                value=Decimal(str(policy['rate']))
+                if not value.is_finite() or not 0<=value<=1:raise ValueError('Invalid explicit normative tax rate')
+                rate=Cell(value,formula='external_normative_tax_scenario',calculation={'policy':policy})
+            nopat=arithmetic([out['ebit_ttm']],[1-rate.value if rate.value is not None else 1],'normative_NOPAT_scenario')
+            if rate.value is None:nopat=unavailable('normative_tax_unavailable',[nopat,rate])
+        else:raise ValueError('Unknown research tax method')
+        out['research_tax_rate']=rate;out['nopat_research']=nopat
+        out['roic_research']=ratio(nopat,avg,'research_NOPAT_over_mean_identified_financing_capital')
+        out['roic_research'].calculation['tax_method']=method
+        out['roic_research'].calculation['methodology_source']=policy['source']
+        if self.dictionary.get('estimated_ebitda',{}).get('enabled'):
+            from marketdata.analytics.estimated_ebitda import add_estimates
+            add_estimates(self,out,end,self.dictionary['estimated_ebitda'])
+        return out

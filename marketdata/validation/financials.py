@@ -17,7 +17,7 @@ class FinancialValidationReport:
         self.imbalance_details: List[Dict[str, Any]] = []
 
     def is_valid(self) -> bool:
-        return self.imbalanced_periods == 0
+        return self.total_periods_checked > 0 and self.imbalanced_periods == 0
 
     def summary(self) -> Dict[str, Any]:
         return {
@@ -25,8 +25,12 @@ class FinancialValidationReport:
             "balanced_periods": self.balanced_periods,
             "imbalanced_periods": self.imbalanced_periods,
             "balance_sheet_accuracy_pct": round(
-                (self.balanced_periods / self.total_periods_checked * 100.0)
-                if self.total_periods_checked > 0 else 100.0, 2
+                (
+                    (self.balanced_periods / self.total_periods_checked * 100.0)
+                    if self.total_periods_checked > 0
+                    else 0.0
+                ),
+                2,
             ),
             "is_valid": self.is_valid(),
         }
@@ -53,16 +57,20 @@ def validate_balance_sheet_equation(
         if assets is None or assets == 0:
             continue
 
-        report.total_periods_checked += 1
-
         if has_total_liab and row.get("total_liabilities_and_equity") is not None:
             liab_eq = row.get("total_liabilities_and_equity")
         else:
-            curr_l = row.get("current_liabilities") or 0.0
-            non_curr_l = row.get("non_current_liabilities") or 0.0
-            eq = row.get("equity") or 0.0
+            if any(
+                row.get(c) is None
+                for c in ["current_liabilities", "non_current_liabilities", "equity"]
+            ):
+                continue
+            curr_l = row["current_liabilities"]
+            non_curr_l = row["non_current_liabilities"]
+            eq = row["equity"]
             liab_eq = curr_l + non_curr_l + eq
 
+        report.total_periods_checked += 1
         diff = abs(assets - liab_eq)
         rel_diff = diff / abs(assets) if abs(assets) > 0 else 0.0
 
@@ -70,14 +78,16 @@ def validate_balance_sheet_equation(
             report.balanced_periods += 1
         else:
             report.imbalanced_periods += 1
-            report.imbalance_details.append({
-                "company_id": row.get("company_id"),
-                "ticker": row.get("ticker"),
-                "reference_date": row.get("reference_date"),
-                "assets": assets,
-                "liabilities_plus_equity": liab_eq,
-                "diff": diff,
-                "rel_diff": rel_diff,
-            })
+            report.imbalance_details.append(
+                {
+                    "company_id": row.get("company_id"),
+                    "ticker": row.get("ticker"),
+                    "reference_date": row.get("reference_date"),
+                    "assets": assets,
+                    "liabilities_plus_equity": liab_eq,
+                    "diff": diff,
+                    "rel_diff": rel_diff,
+                }
+            )
 
     return report

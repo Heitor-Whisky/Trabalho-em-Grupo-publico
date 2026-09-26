@@ -15,7 +15,16 @@ def test_point_in_time_bias_elimination(temp_env):
 
     # Securities
     sec_data = [
-        {"security_id": "B3_PETR4", "company_id": "BR_CVM_009512", "ticker": "PETR4", "isin": "BRPETRACNPR6", "share_class": "PN", "listing_segment": "Nível 2", "active": True, "source": "B3"}
+        {
+            "security_id": "B3_PETR4",
+            "company_id": "BR_CVM_009512",
+            "ticker": "PETR4",
+            "isin": "BRPETRACNPR6",
+            "share_class": "PN",
+            "listing_segment": "Nível 2",
+            "active": True,
+            "source": "B3",
+        }
     ]
     pl.DataFrame(sec_data).write_parquet(silver_sec)
 

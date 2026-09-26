@@ -1,0 +1,10 @@
+{
+  "source": "cvm",
+  "identifiers": ["023264"],
+  "start": "2022-01-01",
+  "end": "2022-12-31",
+  "documents": ["itr", "dfp"],
+  "statements": [],
+  "regime": "both",
+  "versions": "all"
+}

@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Optional
 import polars as pl
 
+from marketdata.utils.files import atomic_write_parquet
 from marketdata.config import AppConfig, load_config
 from marketdata.sources.b3.corporate_actions import CorporateActionsAdapter
 
@@ -29,8 +30,10 @@ class SilverPipeline:
 
         df = pl.read_parquet(bronze_cad)
         df_clean = df.unique(subset=["company_id"]).sort("corporate_name")
-        df_clean.write_parquet(out_file)
-        logger.info("Built silver companies table at %s (%d rows)", out_file, len(df_clean))
+        atomic_write_parquet(out_file, df_clean)
+        logger.info(
+            "Built silver companies table at %s (%d rows)", out_file, len(df_clean)
+        )
         return out_file
 
     def build_securities(self) -> Path:
@@ -38,81 +41,90 @@ class SilverPipeline:
         out_file = self.config.storage.silver_dir / "securities.parquet"
         out_file.parent.mkdir(parents=True, exist_ok=True)
 
-        # 1. Read bronze companies to create cnpj -> company_id map
+        from marketdata.utils.identifiers import extract_share_class
+
         companies_file = self.config.storage.silver_dir / "companies.parquet"
         if not companies_file.exists():
             self.build_companies()
-
-        cnpj_map = {}
-        if companies_file.exists():
-            df_comp = pl.read_parquet(companies_file)
-            for r in df_comp.select(["cnpj", "company_id"]).iter_rows():
-                if r[0] and r[1]:
-                    cnpj_map[r[0]] = r[1]
-
-        # 2. Read all bronze FCA files
-        fca_dir = self.config.storage.bronze_dir / "cvm_fca"
-        fca_files = list(fca_dir.glob("*.parquet"))
-
-        frames = []
-        for f in fca_files:
-            try:
-                df_fca = pl.read_parquet(f)
-                frames.append(df_fca)
-            except Exception as e:
-                logger.warning("Error reading %s: %s", f, e)
-
-        # 3. Read cotahist to get tickers, names, and ISINs
-        cotahist_dir = self.config.storage.bronze_dir / "b3_cotahist"
-        cota_files = list(cotahist_dir.glob("*.parquet"))
-        cota_frames = []
-        for f in cota_files:
-            try:
-                df_c = pl.read_parquet(f).select(["ticker", "isin", "short_name", "share_spec"]).unique(subset=["ticker"])
-                cota_frames.append(df_c)
-            except Exception as e:
-                logger.warning("Error reading %s: %s", f, e)
-
-        cota_df = pl.concat(cota_frames).unique(subset=["ticker"]) if cota_frames else pl.DataFrame()
-
-        if frames:
-            combined_fca = pl.concat(frames).unique(subset=["ticker", "cnpj"])
-            # Join with cnpj_map to assign company_id
-            securities_df = combined_fca.with_columns([
-                pl.col("cnpj").map_elements(lambda c: cnpj_map.get(c, None), return_dtype=pl.Utf8).alias("company_id")
-            ])
-            # Join with cotahist ISIN if missing in FCA
-            if not cota_df.is_empty():
-                securities_df = securities_df.join(
-                    cota_df.select(["ticker", "isin"]),
-                    on="ticker",
-                    how="left",
-                    suffix="_cota"
-                ).with_columns([
-                    pl.coalesce(["isin", "isin_cota"]).alias("isin")
-                ]).drop(["isin_cota"])
-        elif not cota_df.is_empty():
-            # Fallback to COTAHIST tickers
-            securities_df = cota_df.select([
-                pl.col("ticker").alias("security_id"),
-                pl.lit(None, dtype=pl.Utf8).alias("company_id"),
-                pl.col("ticker"),
-                pl.col("isin"),
-                pl.col("share_spec").alias("share_class"),
-                pl.lit("SHARES", dtype=pl.Utf8).alias("security_type"),
-                pl.lit(None, dtype=pl.Utf8).alias("listing_segment"),
-                pl.lit(None, dtype=pl.Utf8).alias("start_date"),
-                pl.lit(None, dtype=pl.Utf8).alias("end_date"),
-                pl.lit(True, dtype=pl.Boolean).alias("active"),
-                pl.lit("B3_COTAHIST", dtype=pl.Utf8).alias("source"),
-            ])
-        else:
-            securities_df = pl.DataFrame()
-
-        if not securities_df.is_empty():
-            securities_df = securities_df.unique(subset=["security_id"]).sort("ticker")
-            securities_df.write_parquet(out_file)
-            logger.info("Built silver securities table at %s (%d rows)", out_file, len(securities_df))
+        companies = pl.read_parquet(companies_file)
+        unique = (
+            companies.group_by("cnpj")
+            .agg(pl.col("company_id").unique())
+            .with_columns(
+                pl.when(pl.col("company_id").list.len() == 1)
+                .then(pl.col("company_id").list.first())
+                .otherwise(None)
+                .alias("company_id")
+            )
+        )
+        frames = [
+            pl.read_parquet(f)
+            for f in sorted(
+                (self.config.storage.bronze_dir / "cvm_fca").glob("*.parquet")
+            )
+        ]
+        if not frames:
+            raise ValueError("No FCA identity data available")
+        aliases = pl.concat(frames, how="diagonal_relaxed").join(
+            unique.rename({"company_id": "registry_company"}), on="cnpj", how="left"
+        )
+        aliases = aliases.with_columns(
+            pl.when(pl.col("filing_cvm").is_not_null())
+            .then(
+                pl.concat_str(
+                    [pl.lit("BR_CVM_"), pl.col("filing_cvm").str.pad_start(6, "0")]
+                )
+            )
+            .otherwise(pl.col("registry_company"))
+            .alias("company_id")
+        ).drop("registry_company")
+        # Preserve alias intervals; conflicting companies are never resolved by row order.
+        aliases = aliases.sort("source_file", descending=True).unique(
+            ["ticker", "cnpj", "start_date", "end_date"], keep="first"
+        )
+        quote_files = list(
+            (self.config.storage.bronze_dir / "b3_cotahist").glob("*.parquet")
+        )
+        if quote_files:
+            quoted = pl.concat(
+                [
+                    pl.scan_parquet(f).select(["ticker", "isin"]).unique().collect()
+                    for f in quote_files
+                ]
+            ).unique()
+            quoted = (
+                quoted.group_by("ticker")
+                .agg(pl.col("isin").filter(pl.col("isin") != "").unique())
+                .with_columns(
+                    pl.when(pl.col("isin").list.len() == 1)
+                    .then(pl.col("isin").list.first())
+                    .otherwise(None)
+                    .alias("isin")
+                )
+            )
+            aliases = aliases.drop("isin").join(quoted, on="ticker", how="left")
+        aliases = aliases.with_columns(
+            pl.when(pl.col("isin").is_not_null() & (pl.col("isin") != ""))
+            .then(pl.concat_str([pl.lit("ISIN_"), pl.col("isin")]))
+            .when(
+                pl.col("company_id").is_not_null()
+                & pl.col("share_class").is_in(
+                    ["ON", "PN", "PNA", "PNB", "PNC", "PND", "UNT"]
+                )
+            )
+            .then(
+                pl.concat_str(
+                    [pl.col("company_id"), pl.col("share_class")], separator="_"
+                )
+            )
+            .otherwise(pl.concat_str([pl.lit("UNRESOLVED_"), pl.col("ticker")]))
+            .alias("security_id"),
+            pl.when(pl.col("company_id").is_null())
+            .then(pl.lit("unresolved_company"))
+            .otherwise(pl.lit("filing_identity"))
+            .alias("identity_quality"),
+        )
+        atomic_write_parquet(out_file, aliases.sort(["ticker", "start_date"]))
 
         return out_file
 
@@ -128,37 +140,33 @@ class SilverPipeline:
             logger.warning("No bronze COTAHIST files found in %s", cota_dir)
             return out_file
 
-        # Read securities to link company_id if available
-        sec_file = self.config.storage.silver_dir / "securities.parquet"
-        sec_map = {}
-        if sec_file.exists():
-            df_s = pl.read_parquet(sec_file)
-            for r in df_s.select(["ticker", "company_id"]).iter_rows():
-                if r[0] and r[1]:
-                    sec_map[r[0]] = r[1]
+        import duckdb
 
-        frames = []
-        for f in cota_files:
-            try:
-                df = pl.read_parquet(f)
-                frames.append(df)
-            except Exception as e:
-                logger.warning("Error reading %s: %s", f, e)
+        with duckdb.connect() as con:
+            paths = [str(f.resolve()) for f in cota_files]
+            con.from_parquet(paths).create_view("raw_quotes")
+            con.execute(
+                "CREATE VIEW quotes AS SELECT * FROM raw_quotes QUALIFY row_number() OVER (PARTITION BY date,ticker,market_type_code,isin,dist_number ORDER BY ingestion_timestamp DESC)=1"
+            )
+            sec = self.config.storage.silver_dir / "securities.parquet"
+            con.from_parquet(str(sec.resolve())).create_view("aliases")
+            con.sql(
+                """
+              WITH matched AS (
+                SELECT q.*, a.company_id AS matched_company, CASE WHEN length(q.isin)=12 THEN 'ISIN_'||q.isin ELSE a.security_id END AS matched_security,
+                  count(DISTINCT a.company_id || a.security_id) OVER (PARTITION BY q.date,q.ticker,q.market_type_code,q.isin,q.dist_number) matches,
+                  row_number() OVER (PARTITION BY q.date,q.ticker,q.market_type_code,q.isin,q.dist_number ORDER BY a.start_date DESC NULLS LAST) rn
+                FROM quotes q LEFT JOIN (SELECT DISTINCT ticker,company_id,security_id,start_date,end_date,isin FROM aliases) a
+                ON q.ticker=a.ticker AND (a.isin IS NULL OR a.isin=q.isin) AND (a.start_date IS NULL OR q.date>=a.start_date)
+                   AND (a.end_date IS NULL OR q.date<=a.end_date)
+              ) SELECT * EXCLUDE(matched_company,matched_security,matches,rn,security_id),
+                CASE WHEN matches=1 THEN matched_company END company_id,
+                CASE WHEN matches=1 THEN matched_security ELSE 'UNRESOLVED_'||ticker END security_id,
+                CASE WHEN matches=1 THEN 'resolved' ELSE 'unresolved_or_ambiguous' END identity_quality
+              FROM matched WHERE rn=1 ORDER BY ticker,date
+            """
+            ).write_parquet(str(out_file), compression="zstd", row_group_size=100000)
 
-        if not frames:
-            return out_file
-
-        combined = pl.concat(frames)
-
-        # Attach company_id
-        combined = combined.with_columns([
-            pl.col("ticker").map_elements(lambda t: sec_map.get(t, None), return_dtype=pl.Utf8).alias("company_id")
-        ])
-
-        # Deduplicate on date, ticker, market_type_code (preserves close_raw strictly)
-        clean = combined.unique(subset=["date", "ticker", "market_type_code"]).sort(["ticker", "date"])
-        clean.write_parquet(out_file)
-        logger.info("Built silver prices_daily table at %s (%d rows)", out_file, len(clean))
         return out_file
 
     def build_financial_statements(self) -> Path:
@@ -173,35 +181,34 @@ class SilverPipeline:
             logger.warning("No bronze statements files found in %s", stmt_dir)
             return out_file
 
-        frames = []
-        for f in stmt_files:
-            try:
-                df = pl.read_parquet(f)
-                frames.append(df)
-            except Exception as e:
-                logger.warning("Error reading %s: %s", f, e)
-
-        if not frames:
-            return out_file
-
-        combined = pl.concat(frames)
-
-        # Ensure correct deduplication:
-        # A statement item is identified by: company_id, reference_date, statement_type, account_code, consolidated, filing_version, exercise_order
-        clean = combined.unique(subset=[
+        keys = [
             "company_id",
             "reference_date",
             "statement_type",
             "account_code",
             "consolidated",
+            "period_type",
             "filing_version",
             "exercise_order",
             "start_date",
             "end_date",
-        ]).sort(["company_id", "reference_date", "statement_type", "account_code"])
-
-        clean.write_parquet(out_file)
-        logger.info("Built silver financial_statements table at %s (%d rows)", out_file, len(clean))
+        ]
+        lazy = pl.scan_parquet(stmt_files)
+        # Keep conflicting source rows for audit; analytical selectors exclude affected current filings.
+        clean = (
+            lazy.with_columns(
+                (pl.col("value_normalized").n_unique().over(keys) > 1).alias(
+                    "value_conflict"
+                )
+            )
+            .unique(subset=keys + ["value_normalized"], keep="first")
+            .sort(["company_id", "reference_date", "statement_type", "account_code"])
+        )
+        clean.sink_parquet(out_file, compression="zstd", row_group_size=100000)
+        count = pl.scan_parquet(out_file).select(pl.len()).collect().item()
+        logger.info(
+            "Built silver financial_statements table at %s (%d rows)", out_file, count
+        )
         return out_file
 
     def build_shares_outstanding(self) -> Path:
@@ -221,15 +228,21 @@ class SilverPipeline:
                 df = pl.read_parquet(f)
                 frames.append(df)
             except Exception as e:
-                logger.warning("Error reading %s: %s", f, e)
+                raise ValueError(f"Cannot read partition: {f}") from e
 
         if not frames:
             return out_file
 
-        combined = pl.concat(frames)
-        clean = combined.unique(subset=["company_id", "reference_date", "share_class", "filing_version"]).sort(["company_id", "reference_date"])
-        clean.write_parquet(out_file)
-        logger.info("Built silver shares_outstanding table at %s (%d rows)", out_file, len(clean))
+        combined = pl.concat(frames, how="diagonal_relaxed")
+        clean = combined.unique(
+            subset=["company_id", "reference_date", "share_class", "filing_version"]
+        ).sort(["company_id", "reference_date"])
+        atomic_write_parquet(out_file, clean)
+        logger.info(
+            "Built silver shares_outstanding table at %s (%d rows)",
+            out_file,
+            len(clean),
+        )
         return out_file
 
     def build_corporate_actions(self) -> Path:
@@ -239,10 +252,17 @@ class SilverPipeline:
 
         adapter = CorporateActionsAdapter()
         # Look for custom external file if present
-        external_csv = self.config.storage.raw_dir / "b3" / "corporate_actions" / "corporate_actions.csv"
+        external_csv = (
+            self.config.storage.raw_dir
+            / "b3"
+            / "corporate_actions"
+            / "corporate_actions.csv"
+        )
         df = adapter.load_from_csv(external_csv)
-        df.write_parquet(out_file)
-        logger.info("Built silver corporate_actions table at %s (%d rows)", out_file, len(df))
+        atomic_write_parquet(out_file, df)
+        logger.info(
+            "Built silver corporate_actions table at %s (%d rows)", out_file, len(df)
+        )
         return out_file
 
     def run_all(self) -> None:

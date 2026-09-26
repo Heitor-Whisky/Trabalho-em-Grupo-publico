@@ -37,8 +37,16 @@ class B3Downloader:
         """Download multiple years of COTAHIST series."""
         start = start_year or self.config.period.start_year
         end = end_year or self.config.period.end_year
-        results = []
-        for y in range(start, end + 1):
-            res = self.download_year(y, force=force)
-            results.append(res)
-        return results
+        if start > end:
+            raise ValueError("Invalid download year range")
+        from concurrent.futures import ThreadPoolExecutor
+
+        with ThreadPoolExecutor(
+            max_workers=self.config.network.max_concurrent_downloads
+        ) as executor:
+            return list(
+                executor.map(
+                    lambda year: self.download_year(year, force=force),
+                    range(start, end + 1),
+                )
+            )

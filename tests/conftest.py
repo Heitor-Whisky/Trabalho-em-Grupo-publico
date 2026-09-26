@@ -83,7 +83,7 @@ def make_cotahist_line(
         f"{indopc[:1]:<1}"
         f"{datven[:8]:<8}"
         f"{fatcot:07d}"
-        f"{int(round(ptoexe * 100)):013d}"
+        f"{int(round(ptoexe * 1_000_000)):013d}"
         f"{codisin[:12]:<12}"
         f"{dismes[:3]:<3}"
     )
@@ -96,9 +96,39 @@ def sample_cotahist_zip(tmp_path: Path) -> Path:
     """Create a minimal real COTAHIST ZIP file."""
     zip_path = tmp_path / "COTAHIST_A2023.ZIP"
     header = "00COTAHIST.2023BOVESPA 20231229" + " " * 214 + "\n"
-    petr4 = make_cotahist_line(codneg="PETR4", nomres="PETROBRAS", especi="PN", preabe=23.40, premax=23.48, premin=22.80, preult=22.92, voltot=1811378585.00, codisin="BRPETRACNPR6")
-    vale3 = make_cotahist_line(codneg="VALE3", nomres="VALE", especi="ON", preabe=89.00, premax=89.50, premin=88.00, preult=89.40, voltot=950000000.00, codisin="BRVALEACNOR0")
-    itub4 = make_cotahist_line(codneg="ITUB4", nomres="ITAUUNIBANCO", especi="PN", preabe=25.00, premax=25.50, premin=24.80, preult=25.20, voltot=500000000.00, codisin="BRITUBACNPR1")
+    petr4 = make_cotahist_line(
+        codneg="PETR4",
+        nomres="PETROBRAS",
+        especi="PN",
+        preabe=23.40,
+        premax=23.48,
+        premin=22.80,
+        preult=22.92,
+        voltot=1811378585.00,
+        codisin="BRPETRACNPR6",
+    )
+    vale3 = make_cotahist_line(
+        codneg="VALE3",
+        nomres="VALE",
+        especi="ON",
+        preabe=89.00,
+        premax=89.50,
+        premin=88.00,
+        preult=89.40,
+        voltot=950000000.00,
+        codisin="BRVALEACNOR0",
+    )
+    itub4 = make_cotahist_line(
+        codneg="ITUB4",
+        nomres="ITAUUNIBANCO",
+        especi="PN",
+        preabe=25.00,
+        premax=25.50,
+        premin=24.80,
+        preult=25.20,
+        voltot=500000000.00,
+        codisin="BRITUBACNPR1",
+    )
     trailer = "99COTAHIST.2023BOVESPA 2023122900000000000003" + " " * 199 + "\n"
 
     txt_content = header + petr4 + vale3 + itub4 + trailer
@@ -130,7 +160,9 @@ def populated_env(temp_env):
             "ingestion_timestamp": "2023-01-01T00:00:00",
         }
     ]
-    pl.DataFrame(companies_data).write_parquet(cfg.storage.silver_dir / "companies.parquet")
+    pl.DataFrame(companies_data).write_parquet(
+        cfg.storage.silver_dir / "companies.parquet"
+    )
 
     # 2. Securities
     securities_data = [
@@ -148,7 +180,9 @@ def populated_env(temp_env):
             "source": "CVM_FCA",
         }
     ]
-    pl.DataFrame(securities_data).write_parquet(cfg.storage.silver_dir / "securities.parquet")
+    pl.DataFrame(securities_data).write_parquet(
+        cfg.storage.silver_dir / "securities.parquet"
+    )
 
     # 3. Prices
     prices_data = [
@@ -184,7 +218,9 @@ def populated_env(temp_env):
             "ingestion_timestamp": "2023-01-02T18:00:00",
         }
     ]
-    pl.DataFrame(prices_data).write_parquet(cfg.storage.silver_dir / "prices_daily.parquet")
+    pl.DataFrame(prices_data).write_parquet(
+        cfg.storage.silver_dir / "prices_daily.parquet"
+    )
 
     # 4. Financial statements
     stmt_data = [
@@ -264,7 +300,9 @@ def populated_env(temp_env):
             "ingestion_timestamp": "2024-03-08T12:00:00",
         },
     ]
-    pl.DataFrame(stmt_data).write_parquet(cfg.storage.silver_dir / "financial_statements.parquet")
+    pl.DataFrame(stmt_data).write_parquet(
+        cfg.storage.silver_dir / "financial_statements.parquet"
+    )
 
     # 5. Fundamentals
     fund_data = [
@@ -305,3 +343,12 @@ def populated_env(temp_env):
     pl.DataFrame(fund_data).write_parquet(cfg.storage.gold_dir / "fundamentals.parquet")
 
     return cfg
+
+
+@pytest.fixture
+def md(populated_env):
+    from marketdata.api import MarketData
+
+    api = MarketData(config=populated_env)
+    yield api
+    api.close()

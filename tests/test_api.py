@@ -10,7 +10,8 @@ def test_marketdata_api(populated_env, tmp_path: Path):
     cfg = populated_env
     # Create temp config yaml
     cfg_yaml = tmp_path / "test_cfg.yaml"
-    cfg_yaml.write_text(f"""
+    cfg_yaml.write_text(
+        f"""
 storage:
   base_dir: "{str(cfg.storage.base_dir).replace('\\', '/')}"
   raw_dir: "{str(cfg.storage.raw_dir).replace('\\', '/')}"
@@ -19,7 +20,8 @@ storage:
   gold_dir: "{str(cfg.storage.gold_dir).replace('\\', '/')}"
   database_path: "{str(cfg.storage.database_path).replace('\\', '/')}"
   logs_dir: "{str(cfg.storage.logs_dir).replace('\\', '/')}"
-""")
+"""
+    )
 
     db = MarketData(config_path=cfg_yaml)
 

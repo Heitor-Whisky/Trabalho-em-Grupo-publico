@@ -41,7 +41,7 @@ class QueryResult:
 
     def to_excel(self, path: Union[str, Path]) -> None:
         """Export to Excel .xlsx file."""
-        self._df.write_excel(str(path))
+        self._df.to_pandas().to_excel(path, index=False, engine="openpyxl")
 
     def to_parquet(self, path: Union[str, Path]) -> None:
         """Export to Parquet file."""
@@ -61,248 +61,254 @@ class QueryResult:
 
 
 class MarketData:
-    """High-level Python API for B3 and CVM historical data exploration."""
+    """Read-only query API. All displays use the same period selection engine."""
 
-    def __init__(self, config_path: Optional[Union[str, Path]] = None):
-        cfg_p = Path(config_path) if config_path else None
-        self.config = load_config(cfg_p)
+    def __init__(self, config_path=None, config=None):
+        self.config = config or load_config(Path(config_path) if config_path else None)
         self.db = DatabaseManager(self.config)
 
-    def query(self, sql: str) -> QueryResult:
-        """Execute arbitrary SQL query against DuckDB catalog."""
-        df = self.db.query(sql)
-        return QueryResult(df)
+    def query(self, sql, parameters=None):
+        return QueryResult(self.db.query(sql, parameters))
 
-    def company(self, identifier: str) -> Dict[str, Any]:
-        """Look up company information by Ticker, CVM code, or CNPJ."""
-        ident = clean_ticker(identifier)
-        sql = f"""
-        SELECT *
-        FROM v_company_securities
-        WHERE ticker = '{ident}'
-           OR cd_cvm = '{ident}'
-           OR REPLACE(REPLACE(REPLACE(REPLACE(cnpj, '.', ''), '/', ''), '-', ''), ' ', '') = '{ident}'
-        LIMIT 1;
-        """
-        df = self.db.query(sql)
+    def company(self, identifier):
+        ident = str(identifier).strip().upper()
+        digits = "".join(filter(str.isdigit, ident))
+        df = self.query(
+            "SELECT * FROM v_company_securities WHERE ticker=? OR company_id=? OR cd_cvm=? OR cnpj=? ORDER BY company_id,ticker",
+            [ident, ident, digits.zfill(6), digits.zfill(14)],
+        ).data
         if df.is_empty():
             return {}
+        if df["company_id"].n_unique() > 1:
+            raise ValueError("Ambiguous company identifier; use company_id")
         return df.to_dicts()[0]
 
-    def prices(
-        self,
-        ticker: str,
-        start: Optional[str] = None,
-        end: Optional[str] = None,
-        market_type: str = "010",
-    ) -> QueryResult:
-        """Retrieve daily quotation series for a given ticker, preserving close_raw."""
-        t = clean_ticker(ticker)
-        filters = [f"ticker = '{t}'"]
-        if market_type:
-            filters.append(f"market_type_code = '{market_type}'")
-        if start:
-            filters.append(f"date >= '{start}'")
-        if end:
-            filters.append(f"date <= '{end}'")
+    def prices(self, ticker, start=None, end=None, market_type="010",
+               price_basis="raw_unadjusted", adjustment_anchor=None):
+        from datetime import date
+        from marketdata.analytics.price_adjustments import BASES, adjust_prices
 
-        where_clause = " AND ".join(filters)
-        sql = f"""
-        SELECT date, ticker, open, high, low, average, close_raw, volume, trades_count, quantity, quote_factor, isin, source
-        FROM prices_daily
-        WHERE {where_clause}
-        ORDER BY date;
-        """
-        return self.query(sql)
+        if price_basis not in BASES:
+            raise ValueError("Base de preço inválida")
+        if price_basis != "raw_unadjusted":
+            anchor = adjustment_anchor or end
+            if anchor:
+                date.fromisoformat(str(anchor))
+            if end and anchor and str(anchor) < str(end):
+                raise ValueError("Data-base do ajuste anterior ao final solicitado")
+            # Fetch history before start as cash adjustments need the cum-right close.
+            raw = self.prices(ticker, end=anchor, market_type=market_type).data
+            if raw.is_empty():
+                return QueryResult(raw)
+            ids = raw["security_id"].drop_nulls().unique().to_list()
+            events = self.query("SELECT * FROM corporate_actions WHERE security_id IN ("
+                                + ",".join("?" for _ in ids) + ")", ids).data if ids else pl.DataFrame()
+            adjusted = adjust_prices(raw, events, price_basis, str(anchor) if anchor else None)
+            for value, op in [(start, ">="), (end, "<=")]:
+                if value:
+                    date.fromisoformat(str(value))
+                    adjusted = adjusted.filter(pl.col("date") >= str(value) if op == ">="
+                                               else pl.col("date") <= str(value))
+            if start and end and str(start) > str(end):
+                raise ValueError("Start date must precede end date")
+            return QueryResult(adjusted)
+
+        filters = ["ticker=?"]
+        params = [clean_ticker(ticker)]
+        if market_type:
+            filters.append("market_type_code=?")
+            params.append(market_type)
+        for value, op in [(start, ">="), (end, "<=")]:
+            if value:
+                date.fromisoformat(str(value))
+                filters.append("date" + op + "?")
+                params.append(str(value))
+        if start and end and str(start) > str(end):
+            raise ValueError("Start date must precede end date")
+        return self.query(
+            "SELECT * FROM prices_daily WHERE "
+            + " AND ".join(filters)
+            + " ORDER BY date",
+            params,
+        )
+
+    def statements(
+        self,
+        identifier,
+        statement_types=None,
+        frequency="annual",
+        as_of_date=None,
+        consolidated=None,
+    ):
+        from marketdata.analytics.statements import select_periods
+        from datetime import date
+
+        company = self.company(identifier)
+        if not company:
+            return QueryResult(pl.DataFrame())
+        filters = ["company_id=?"]
+        params = [company["company_id"]]
+        if as_of_date:
+            date.fromisoformat(str(as_of_date))
+            filters.append("try_cast(filing_date AS DATE)<=cast(? AS DATE)")
+            params.append(str(as_of_date))
+        # Fetch all statement types to infer a consistent fiscal start for stocks.
+        df = self.query(
+            "SELECT * FROM financial_statements WHERE " + " AND ".join(filters), params
+        ).data
+        if df.is_empty():
+            return QueryResult(df)
+        basis_history = df
+        df = df.filter(
+            pl.col("filing_version")
+            == pl.col("filing_version")
+            .max()
+            .over(["company_id", "reference_date", "period_type"])
+        )
+        if consolidated is None:
+            df = df.filter(
+                pl.col("consolidated")
+                == pl.col("consolidated").max().over(["company_id", "reference_date"])
+            )
+        else:
+            df = df.filter(pl.col("consolidated") == bool(consolidated))
+        selected = select_periods(df, frequency, basis_history=basis_history)
+        if statement_types and not selected.is_empty():
+            selected = selected.filter(pl.col("statement_type").is_in(statement_types))
+        return QueryResult(selected)
 
     def income_statement(
-        self,
-        ticker: str,
-        frequency: str = "annual",
-        as_of_date: Optional[str] = None,
-    ) -> QueryResult:
-        """Retrieve Income Statement (DRE) for a company."""
-        t = clean_ticker(ticker)
-        freq_filter = "ANNUAL" if frequency.lower() == "annual" else "QUARTERLY"
-
-        if as_of_date:
-            # Point-in-time as_reported
-            df_as = query_as_reported(self.db.get_connection(), as_of_date=as_of_date, ticker=t)
-            df_filtered = df_as.filter(
-                (pl.col("statement_type") == "DRE") & (pl.col("period_type") == freq_filter)
-            )
-            return QueryResult(df_filtered)
-
-        sql = f"""
-        SELECT lf.reference_date, lf.fiscal_year, lf.quarter, lf.period_type,
-               lf.account_code, lf.account_name, lf.value, lf.value_normalized,
-               lf.scale, lf.filing_version, lf.filing_date, lf.source
-        FROM v_latest_financials lf
-        JOIN securities s ON lf.company_id = s.company_id
-        WHERE s.ticker = '{t}'
-          AND lf.statement_type = 'DRE'
-          AND lf.period_type = '{freq_filter}'
-          AND lf.consolidated = TRUE
-        ORDER BY lf.reference_date, lf.account_code;
-        """
-        return self.query(sql)
+        self, ticker, frequency="annual", as_of_date=None, consolidated=None
+    ):
+        return self.statements(ticker, ["DRE"], frequency, as_of_date, consolidated)
 
     def balance_sheet(
-        self,
-        ticker: str,
-        as_of_date: Optional[str] = None,
-    ) -> QueryResult:
-        """Retrieve Balance Sheet (BPA and BPP) for a company."""
-        t = clean_ticker(ticker)
-
-        if as_of_date:
-            df_as = query_as_reported(self.db.get_connection(), as_of_date=as_of_date, ticker=t)
-            df_filtered = df_as.filter(pl.col("statement_type").is_in(["BPA", "BPP"]))
-            return QueryResult(df_filtered)
-
-        sql = f"""
-        SELECT lf.reference_date, lf.fiscal_year, lf.quarter, lf.statement_type,
-               lf.account_code, lf.account_name, lf.value, lf.value_normalized,
-               lf.scale, lf.filing_version, lf.filing_date, lf.source
-        FROM v_latest_financials lf
-        JOIN securities s ON lf.company_id = s.company_id
-        WHERE s.ticker = '{t}'
-          AND lf.statement_type IN ('BPA', 'BPP')
-          AND lf.consolidated = TRUE
-        ORDER BY lf.reference_date, lf.account_code;
-        """
-        return self.query(sql)
+        self, ticker, as_of_date=None, frequency="annual", consolidated=None
+    ):
+        return self.statements(
+            ticker, ["BPA", "BPP"], frequency, as_of_date, consolidated
+        )
 
     def cash_flow(
         self,
-        ticker: str,
-        method: str = "indirect",
-    ) -> QueryResult:
-        """Retrieve Cash Flow Statement (DFC)."""
-        t = clean_ticker(ticker)
-        stmt_target = "DFC_MI" if method.lower() == "indirect" else "DFC_MD"
-
-        sql = f"""
-        SELECT lf.reference_date, lf.fiscal_year, lf.quarter, lf.period_type,
-               lf.account_code, lf.account_name, lf.value, lf.value_normalized,
-               lf.scale, lf.filing_version, lf.filing_date, lf.source
-        FROM v_latest_financials lf
-        JOIN securities s ON lf.company_id = s.company_id
-        WHERE s.ticker = '{t}'
-          AND lf.statement_type = '{stmt_target}'
-          AND lf.consolidated = TRUE
-        ORDER BY lf.reference_date, lf.account_code;
-        """
-        return self.query(sql)
+        ticker,
+        method="indirect",
+        frequency="annual",
+        as_of_date=None,
+        consolidated=None,
+    ):
+        if method not in ["indirect", "direct"]:
+            raise ValueError("Unknown cash flow method")
+        return self.statements(
+            ticker,
+            ["DFC_MI" if method == "indirect" else "DFC_MD"],
+            frequency,
+            as_of_date,
+            consolidated,
+        )
 
     def fundamentals(
-        self,
-        ticker: str,
-        start: Optional[str] = None,
-        end: Optional[str] = None,
-        period_type: Optional[str] = None,
-    ) -> QueryResult:
-        """Retrieve standardized fundamentals and financial metrics."""
-        t = clean_ticker(ticker)
-        filters = [f"ticker = '{t}'"]
-        if start:
-            filters.append(f"reference_date >= '{start}'")
-        if end:
-            filters.append(f"reference_date <= '{end}'")
-        if period_type:
-            filters.append(f"period_type = '{period_type.upper()}'")
+        self, ticker, start=None, end=None, period_type=None, as_of_date=None
+    ):
+        if period_type and period_type.upper() not in ["ANNUAL", "QUARTERLY"]:
+            raise ValueError("Invalid financial period type")
+        company = self.company(ticker)
+        if not company:
+            return QueryResult(pl.DataFrame())
+        if as_of_date:
+            import yaml
+            from marketdata.pipeline.gold import build_metrics, mapping_path
 
-        where_clause = " AND ".join(filters)
-        sql = f"""
-        SELECT *
-        FROM fundamentals
-        WHERE {where_clause}
-        ORDER BY reference_date;
-        """
-        res = self.query(sql)
-        df_calc = calculate_financial_ratios(res.to_polars())
-        return QueryResult(df_calc)
+            with mapping_path(self.config).open(encoding="utf-8") as f:
+                mappings = yaml.safe_load(f)
+            frames = []
+            for frequency in (
+                [period_type.lower()] if period_type else ["annual", "quarterly"]
+            ):
+                df = self.statements(
+                    ticker, frequency=frequency, as_of_date=as_of_date
+                ).data
+                if not df.is_empty():
+                    frames.append(
+                        build_metrics(
+                            df.with_columns(
+                                pl.lit(frequency.upper()).alias("period_type")
+                            ),
+                            mappings,
+                        )
+                    )
+            df = pl.concat(frames, how="diagonal_relaxed") if frames else pl.DataFrame()
+        else:
+            filters = ["company_id=?"]
+            params = [company["company_id"]]
+            if period_type:
+                filters.append("period_type=?")
+                params.append(period_type.upper())
+            df = self.query(
+                "SELECT * FROM fundamentals WHERE "
+                + " AND ".join(filters)
+                + " ORDER BY reference_date",
+                params,
+            ).data
+        if not df.is_empty():
+            df = calculate_financial_ratios(df).with_columns(
+                pl.lit(clean_ticker(ticker)).alias("ticker")
+            )
+            if start:
+                df = df.filter(pl.col("reference_date") >= str(start))
+            if end:
+                df = df.filter(pl.col("reference_date") <= str(end))
+        return QueryResult(df)
 
-    def metric(
-        self,
-        tickers: List[str],
-        metric: str,
-        start: Optional[str] = None,
-        end: Optional[str] = None,
-    ) -> QueryResult:
-        """Retrieve a specific metric time-series across multiple tickers."""
-        clean_tickers = [f"'{clean_ticker(t)}'" for t in tickers]
-        t_in = ", ".join(clean_tickers)
-        filters = [f"ticker IN ({t_in})"]
-        if start:
-            filters.append(f"reference_date >= '{start}'")
-        if end:
-            filters.append(f"reference_date <= '{end}'")
+    def metric(self, tickers, metric, start=None, end=None):
+        from marketdata.services.export_service import ExportService
 
-        where_clause = " AND ".join(filters)
-        sql = f"""
-        SELECT *
-        FROM fundamentals
-        WHERE {where_clause}
-        ORDER BY reference_date, ticker;
-        """
-        res = self.query(sql)
-        df_calc = calculate_financial_ratios(res.to_polars())
-
-        target_col = metric.lower()
-        if target_col not in df_calc.columns:
-            # Check if case-insensitive match exists
-            matched = [c for c in df_calc.columns if c.lower() == target_col]
-            if matched:
-                target_col = matched[0]
-            else:
-                logger.warning("Metric '%s' not found in fundamentals columns: %s", metric, df_calc.columns)
-                return QueryResult(df_calc)
-
-        cols = ["ticker", "reference_date", "period_type", target_col]
-        return QueryResult(df_calc.select([c for c in cols if c in df_calc.columns]))
-
-    def screen(self, filters: Dict[str, str]) -> QueryResult:
-        """Screen latest fundamentals using criteria (e.g. {'roic': '>0.15', 'net_debt': '<0'})."""
-        sql = "SELECT * FROM v_annual_fundamentals;"
-        res = self.query(sql)
-        df = calculate_financial_ratios(res.to_polars())
-
+        df = ExportService(market_data=self).export_panel_fundamentals(
+            tickers=tickers, period_type="ALL"
+        )
+        if not df.is_empty():
+            if start:
+                df = df.filter(pl.col("reference_date") >= str(start))
+            if end:
+                df = df.filter(pl.col("reference_date") <= str(end))
         if df.is_empty():
             return QueryResult(df)
+        if metric not in df.columns:
+            raise ValueError(f"Unknown metric: {metric}")
+        return QueryResult(
+            df.select(["ticker", "reference_date", "period_type", metric])
+        )
 
-        # Get latest per company
-        latest_df = df.sort("reference_date", descending=True).unique(subset=["company_id"], keep="first")
+    def screen(self, filters):
+        import re
 
-        # Apply simple filters
-        for metric, condition in filters.items():
-            col = metric.lower()
-            if col not in latest_df.columns:
-                continue
+        df = self.query("SELECT * FROM v_annual_fundamentals").data
+        df = calculate_financial_ratios(df)
+        if not df.is_empty():
+            df = df.sort("reference_date", descending=True).unique(
+                "company_id", keep="first"
+            )
+        for name, condition in filters.items():
+            if name not in df.columns:
+                raise ValueError(f"Unknown metric: {name}")
+            match = re.fullmatch(
+                r"(>=|<=|==|=|>|<)\s*(-?\d+(?:\.\d+)?)", condition.strip()
+            )
+            if not match:
+                raise ValueError("Invalid screener condition")
+            op, value = match.groups()
+            expr = pl.col(name)
+            number = float(value)
+            predicates = {
+                ">=": expr >= number,
+                "<=": expr <= number,
+                ">": expr > number,
+                "<": expr < number,
+                "=": expr == number,
+                "==": expr == number,
+            }
+            df = df.filter(predicates[op])
+        return QueryResult(df)
 
-            cond_str = condition.strip()
-            if cond_str.startswith(">="):
-                val = float(cond_str[2:])
-                latest_df = latest_df.filter(pl.col(col) >= val)
-            elif cond_str.startswith("<="):
-                val = float(cond_str[2:])
-                latest_df = latest_df.filter(pl.col(col) <= val)
-            elif cond_str.startswith(">"):
-                val = float(cond_str[1:])
-                latest_df = latest_df.filter(pl.col(col) > val)
-            elif cond_str.startswith("<"):
-                val = float(cond_str[1:])
-                latest_df = latest_df.filter(pl.col(col) < val)
-            elif cond_str.startswith("==") or cond_str.startswith("="):
-                val_str = cond_str.lstrip("=")
-                try:
-                    val = float(val_str)
-                    latest_df = latest_df.filter(pl.col(col) == val)
-                except ValueError:
-                    latest_df = latest_df.filter(pl.col(col) == val_str)
-
-        return QueryResult(latest_df)
-
-    def close(self) -> None:
-        """Close internal DuckDB connection."""
+    def close(self):
         self.db.close()

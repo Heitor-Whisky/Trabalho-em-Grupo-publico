@@ -19,27 +19,31 @@ class DatabaseManager:
     def __init__(self, config: Optional[AppConfig] = None):
         self.config = config or load_config()
         self.db_path = self.config.storage.database_path
-        self.db_path.parent.mkdir(parents=True, exist_ok=True)
+
         self._conn: Optional[duckdb.DuckDBPyConnection] = None
 
     def get_connection(self) -> duckdb.DuckDBPyConnection:
         """Obtain active DuckDB connection with views registered."""
         if self._conn is None:
-            self._conn = duckdb.connect(str(self.db_path))
+            self._conn = duckdb.connect(":memory:")
             self.refresh_views()
         return self._conn
 
     def refresh_views(self) -> None:
         """Re-create/refresh all SQL views on top of current silver and gold Parquet files."""
         if self._conn is None:
+            self.db_path.parent.mkdir(parents=True, exist_ok=True)
             self._conn = duckdb.connect(str(self.db_path))
         create_all_views(self._conn, self.config)
 
-    def query(self, sql: str) -> pl.DataFrame:
+    def query(self, sql: str, parameters=None) -> pl.DataFrame:
         """Execute arbitrary SQL and return Polars DataFrame."""
         conn = self.get_connection()
+        statements = conn.extract_statements(sql)
+        if len(statements) != 1 or statements[0].type.name != "SELECT":
+            raise ValueError("Only a single SELECT query is allowed")
         try:
-            arrow_table = conn.execute(sql).arrow()
+            arrow_table = conn.execute(sql, parameters).arrow().read_all()
             return pl.from_arrow(arrow_table)
         except Exception as e:
             logger.error("Error executing query: %s\nSQL: %s", e, sql)
@@ -48,10 +52,13 @@ class DatabaseManager:
     def query_pandas(self, sql: str) -> pd.DataFrame:
         """Execute arbitrary SQL and return Pandas DataFrame."""
         conn = self.get_connection()
-        return conn.execute(sql).df()
+        return self.query(sql).to_pandas()
 
     def close(self) -> None:
         """Close database connection."""
         if self._conn:
             self._conn.close()
             self._conn = None
+
+    def __del__(self):
+        self.close()

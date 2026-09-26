@@ -1,0 +1,568 @@
+{
+  "version": "1.0.1",
+  "concepts": [
+    {
+      "concept": "revenue",
+      "label": "Receita líquida",
+      "statements": [
+        "DRE"
+      ],
+      "code": "3.01",
+      "applicability": "basic",
+      "status": "structured_code_candidate_check_original_description",
+      "source": "CVM structured statement layout; original description retained"
+    },
+    {
+      "concept": "cost",
+      "label": "Custo das vendas/serviços",
+      "statements": [
+        "DRE"
+      ],
+      "code": "3.02",
+      "applicability": "basic",
+      "status": "structured_code_candidate_check_original_description",
+      "source": "CVM structured statement layout; original description retained"
+    },
+    {
+      "concept": "gross_profit",
+      "label": "Lucro bruto",
+      "statements": [
+        "DRE"
+      ],
+      "code": "3.03",
+      "applicability": "basic",
+      "status": "structured_code_candidate_check_original_description",
+      "source": "CVM structured statement layout; original description retained"
+    },
+    {
+      "concept": "ebit",
+      "label": "Resultado antes do financeiro e tributos",
+      "statements": [
+        "DRE"
+      ],
+      "code": "3.05",
+      "applicability": "basic",
+      "status": "structured_code_candidate_check_original_description",
+      "source": "CVM structured statement layout; original description retained"
+    },
+    {
+      "concept": "financial_result",
+      "label": "Resultado financeiro",
+      "statements": [
+        "DRE"
+      ],
+      "code": "3.06",
+      "applicability": "basic",
+      "status": "structured_code_candidate_check_original_description",
+      "source": "CVM structured statement layout; original description retained"
+    },
+    {
+      "concept": "profit_before_tax",
+      "label": "Resultado antes dos tributos",
+      "statements": [
+        "DRE"
+      ],
+      "code": "3.07",
+      "applicability": "basic",
+      "status": "structured_code_candidate_check_original_description",
+      "source": "CVM structured statement layout; original description retained"
+    },
+    {
+      "concept": "income_tax",
+      "label": "Tributos sobre o lucro",
+      "statements": [
+        "DRE"
+      ],
+      "code": "3.08",
+      "applicability": "basic",
+      "status": "structured_code_candidate_check_original_description",
+      "source": "CVM structured statement layout; original description retained"
+    },
+    {
+      "concept": "continuing_profit",
+      "label": "Resultado de operações continuadas",
+      "statements": [
+        "DRE"
+      ],
+      "code": "3.09",
+      "applicability": "conditional",
+      "status": "structured_code_candidate_check_original_description",
+      "source": "CVM structured statement layout; original description retained"
+    },
+    {
+      "concept": "discontinued_profit",
+      "label": "Resultado de operações descontinuadas",
+      "statements": [
+        "DRE"
+      ],
+      "code": "3.10",
+      "applicability": "conditional",
+      "status": "structured_code_candidate_check_original_description",
+      "source": "CVM structured statement layout; original description retained"
+    },
+    {
+      "concept": "net_income_total",
+      "label": "Lucro/prejuízo total",
+      "statements": [
+        "DRE"
+      ],
+      "code": "3.11",
+      "applicability": "basic",
+      "status": "structured_code_candidate_check_original_description",
+      "source": "CVM structured statement layout; original description retained"
+    },
+    {
+      "concept": "net_income_owners",
+      "label": "Lucro/prejuízo dos controladores",
+      "statements": [
+        "DRE"
+      ],
+      "code": "3.11.01",
+      "applicability": "conditional",
+      "status": "structured_code_candidate_check_original_description",
+      "source": "CVM structured statement layout; original description retained"
+    },
+    {
+      "concept": "net_income_nci",
+      "label": "Lucro/prejuízo dos não controladores",
+      "statements": [
+        "DRE"
+      ],
+      "code": "3.11.02",
+      "applicability": "conditional",
+      "status": "structured_code_candidate_check_original_description",
+      "source": "CVM structured statement layout; original description retained"
+    },
+    {
+      "concept": "assets",
+      "label": "Ativo total",
+      "statements": [
+        "BPA"
+      ],
+      "code": "1",
+      "applicability": "basic",
+      "status": "structured_code_candidate_check_original_description",
+      "source": "CVM structured statement layout; original description retained"
+    },
+    {
+      "concept": "current_assets",
+      "label": "Ativo circulante",
+      "statements": [
+        "BPA"
+      ],
+      "code": "1.01",
+      "applicability": "basic",
+      "status": "structured_code_candidate_check_original_description",
+      "source": "CVM structured statement layout; original description retained"
+    },
+    {
+      "concept": "noncurrent_assets",
+      "label": "Ativo não circulante",
+      "statements": [
+        "BPA"
+      ],
+      "code": "1.02",
+      "applicability": "basic",
+      "status": "structured_code_candidate_check_original_description",
+      "source": "CVM structured statement layout; original description retained"
+    },
+    {
+      "concept": "investments",
+      "label": "Investimentos",
+      "statements": [
+        "BPA"
+      ],
+      "code": "1.02.02",
+      "applicability": "conditional",
+      "status": "structured_code_candidate_check_original_description",
+      "source": "CVM structured statement layout; original description retained"
+    },
+    {
+      "concept": "ppe",
+      "label": "Imobilizado",
+      "statements": [
+        "BPA"
+      ],
+      "code": "1.02.03",
+      "applicability": "conditional",
+      "status": "structured_code_candidate_check_original_description",
+      "source": "CVM structured statement layout; original description retained"
+    },
+    {
+      "concept": "intangibles",
+      "label": "Intangível",
+      "statements": [
+        "BPA"
+      ],
+      "code": "1.02.04",
+      "applicability": "conditional",
+      "status": "structured_code_candidate_check_original_description",
+      "source": "CVM structured statement layout; original description retained"
+    },
+    {
+      "concept": "cash",
+      "label": "Caixa e equivalentes",
+      "statements": [
+        "BPA"
+      ],
+      "code": "1.01.01",
+      "applicability": "conditional",
+      "status": "structured_code_candidate_check_original_description",
+      "source": "CVM structured statement layout; original description retained"
+    },
+    {
+      "concept": "financial_investments",
+      "label": "Aplicações financeiras",
+      "statements": [
+        "BPA"
+      ],
+      "code": "1.01.02",
+      "applicability": "conditional",
+      "status": "structured_code_candidate_check_original_description",
+      "source": "CVM structured statement layout; original description retained"
+    },
+    {
+      "concept": "liabilities_equity",
+      "label": "Passivo total e patrimônio líquido",
+      "statements": [
+        "BPP"
+      ],
+      "code": "2",
+      "applicability": "basic",
+      "status": "structured_code_candidate_check_original_description",
+      "source": "CVM structured statement layout; original description retained"
+    },
+    {
+      "concept": "current_liabilities",
+      "label": "Passivo circulante",
+      "statements": [
+        "BPP"
+      ],
+      "code": "2.01",
+      "applicability": "basic",
+      "status": "structured_code_candidate_check_original_description",
+      "source": "CVM structured statement layout; original description retained"
+    },
+    {
+      "concept": "noncurrent_liabilities",
+      "label": "Passivo não circulante",
+      "statements": [
+        "BPP"
+      ],
+      "code": "2.02",
+      "applicability": "basic",
+      "status": "structured_code_candidate_check_original_description",
+      "source": "CVM structured statement layout; original description retained"
+    },
+    {
+      "concept": "equity_total",
+      "label": "Patrimônio líquido total",
+      "statements": [
+        "BPP"
+      ],
+      "code": "2.03",
+      "applicability": "basic",
+      "status": "structured_code_candidate_check_original_description",
+      "source": "CVM structured statement layout; original description retained"
+    },
+    {
+      "concept": "equity_owners",
+      "label": "Patrimônio dos controladores",
+      "statements": [
+        "BPP"
+      ],
+      "applicability": "description_required",
+      "status": "candidate_scope_unverified",
+      "source": "CVM structured statement layout; original description retained",
+      "description_pattern": "(?i)patrim.nio l.quido.*(aos controladores|dos controladores|da controladora)"
+    },
+    {
+      "concept": "equity_nci",
+      "label": "Participação não controladora no patrimônio",
+      "statements": [
+        "BPP"
+      ],
+      "code": "2.03.09",
+      "applicability": "description_required",
+      "status": "structured_code_candidate_check_original_description",
+      "source": "CVM structured statement layout; original description retained",
+      "description_pattern": "(?i)n.o.controlador|participa.*minorit"
+    },
+    {
+      "concept": "debt_short",
+      "label": "Empréstimos e financiamentos circulantes",
+      "statements": [
+        "BPP"
+      ],
+      "code": "2.01.04",
+      "applicability": "conditional",
+      "status": "structured_code_candidate_check_original_description",
+      "source": "CVM structured statement layout; original description retained"
+    },
+    {
+      "concept": "debt_long",
+      "label": "Empréstimos e financiamentos não circulantes",
+      "statements": [
+        "BPP"
+      ],
+      "code": "2.02.01",
+      "applicability": "conditional",
+      "status": "structured_code_candidate_check_original_description",
+      "source": "CVM structured statement layout; original description retained"
+    },
+    {
+      "concept": "loans_short",
+      "label": "Empréstimos/financiamentos detalhados CP",
+      "statements": [
+        "BPP"
+      ],
+      "code": "2.01.04.01",
+      "applicability": "description_required",
+      "status": "structured_code_candidate_check_original_description",
+      "source": "CVM structured statement layout; original description retained"
+    },
+    {
+      "concept": "loans_long",
+      "label": "Empréstimos/financiamentos detalhados LP",
+      "statements": [
+        "BPP"
+      ],
+      "code": "2.02.01.01",
+      "applicability": "description_required",
+      "status": "structured_code_candidate_check_original_description",
+      "source": "CVM structured statement layout; original description retained"
+    },
+    {
+      "concept": "debentures_short",
+      "label": "Debêntures CP",
+      "statements": [
+        "BPP"
+      ],
+      "code": "2.01.04.02",
+      "applicability": "description_required",
+      "status": "structured_code_candidate_check_original_description",
+      "source": "CVM structured statement layout; original description retained",
+      "description_pattern": "(?i)deb.nture"
+    },
+    {
+      "concept": "debentures_long",
+      "label": "Debêntures LP",
+      "statements": [
+        "BPP"
+      ],
+      "code": "2.02.01.02",
+      "applicability": "description_required",
+      "status": "structured_code_candidate_check_original_description",
+      "source": "CVM structured statement layout; original description retained",
+      "description_pattern": "(?i)deb.nture"
+    },
+    {
+      "concept": "lease_inside_short",
+      "label": "Arrendamentos dentro do total CP",
+      "statements": [
+        "BPP"
+      ],
+      "code": "2.01.04.03",
+      "applicability": "description_required",
+      "status": "structured_code_candidate_check_original_description",
+      "source": "CVM structured statement layout; original description retained",
+      "description_pattern": "(?i)arrendamento"
+    },
+    {
+      "concept": "lease_inside_long",
+      "label": "Arrendamentos dentro do total LP",
+      "statements": [
+        "BPP"
+      ],
+      "code": "2.02.01.03",
+      "applicability": "description_required",
+      "status": "structured_code_candidate_check_original_description",
+      "source": "CVM structured statement layout; original description retained",
+      "description_pattern": "(?i)arrendamento"
+    },
+    {
+      "concept": "cfo",
+      "label": "Fluxo de caixa operacional",
+      "statements": [
+        "DFC_MI",
+        "DFC_MD"
+      ],
+      "code": "6.01",
+      "applicability": "basic",
+      "status": "structured_code_candidate_check_original_description",
+      "source": "CVM structured statement layout; original description retained"
+    },
+    {
+      "concept": "cfi",
+      "label": "Fluxo de caixa de investimentos",
+      "statements": [
+        "DFC_MI",
+        "DFC_MD"
+      ],
+      "code": "6.02",
+      "applicability": "basic",
+      "status": "structured_code_candidate_check_original_description",
+      "source": "CVM structured statement layout; original description retained"
+    },
+    {
+      "concept": "cff",
+      "label": "Fluxo de caixa de financiamentos",
+      "statements": [
+        "DFC_MI",
+        "DFC_MD"
+      ],
+      "code": "6.03",
+      "applicability": "basic",
+      "status": "structured_code_candidate_check_original_description",
+      "source": "CVM structured statement layout; original description retained"
+    },
+    {
+      "concept": "fx_cash",
+      "label": "Variação cambial do caixa",
+      "statements": [
+        "DFC_MI",
+        "DFC_MD"
+      ],
+      "code": "6.04",
+      "applicability": "conditional",
+      "status": "structured_code_candidate_check_original_description",
+      "source": "CVM structured statement layout; original description retained"
+    },
+    {
+      "concept": "cash_change",
+      "label": "Variação do caixa",
+      "statements": [
+        "DFC_MI",
+        "DFC_MD"
+      ],
+      "code": "6.05",
+      "applicability": "basic",
+      "status": "structured_code_candidate_check_original_description",
+      "source": "CVM structured statement layout; original description retained"
+    },
+    {
+      "concept": "cash_begin",
+      "label": "Saldo inicial de caixa",
+      "statements": [
+        "DFC_MI",
+        "DFC_MD"
+      ],
+      "code": "6.05.01",
+      "applicability": "conditional",
+      "status": "structured_code_candidate_check_original_description",
+      "source": "CVM structured statement layout; original description retained"
+    },
+    {
+      "concept": "cash_end",
+      "label": "Saldo final de caixa",
+      "statements": [
+        "DFC_MI",
+        "DFC_MD"
+      ],
+      "code": "6.05.02",
+      "applicability": "conditional",
+      "status": "structured_code_candidate_check_original_description",
+      "source": "CVM structured statement layout; original description retained"
+    },
+    {
+      "concept": "depreciation",
+      "label": "Depreciação",
+      "statements": [
+        "DRE",
+        "DFC_MI",
+        "DFC_MD",
+        "DVA"
+      ],
+      "description_pattern": "(?i)deprecia",
+      "status": "candidate_scope_unverified",
+      "applicability": "conditional",
+      "source": "Description discovery only; no sign transformation or automatic analytical approval"
+    },
+    {
+      "concept": "amortization",
+      "label": "Amortização",
+      "statements": [
+        "DRE",
+        "DFC_MI",
+        "DFC_MD",
+        "DVA"
+      ],
+      "description_pattern": "(?i)(^amortiza..o$|amortiza..o (do|de|dos|das) (ativo|intang|direito)|deprecia.*amortiza|amortiza.*deprecia)",
+      "status": "candidate_scope_unverified",
+      "applicability": "conditional",
+      "source": "Description discovery only; no sign transformation or automatic analytical approval"
+    },
+    {
+      "concept": "depletion",
+      "label": "Exaustão",
+      "statements": [
+        "DRE",
+        "DFC_MI",
+        "DFC_MD",
+        "DVA"
+      ],
+      "description_pattern": "(?i)exaust",
+      "status": "candidate_scope_unverified",
+      "applicability": "conditional",
+      "source": "Description discovery only; no sign transformation or automatic analytical approval"
+    },
+    {
+      "concept": "right_of_use_depreciation",
+      "label": "Depreciação de direito de uso",
+      "statements": [
+        "DRE",
+        "DFC_MI",
+        "DFC_MD",
+        "DVA"
+      ],
+      "description_pattern": "(?i)deprecia.*direito.*uso",
+      "status": "candidate_scope_unverified",
+      "applicability": "conditional",
+      "source": "Description discovery only; no sign transformation or automatic analytical approval"
+    },
+    {
+      "concept": "lease_candidate",
+      "label": "Arrendamentos discriminados",
+      "statements": [
+        "DRE",
+        "DFC_MI",
+        "DFC_MD",
+        "DVA",
+        "BPP"
+      ],
+      "description_pattern": "(?i)arrendamento",
+      "status": "candidate_scope_unverified",
+      "applicability": "conditional",
+      "source": "Description discovery only; no sign transformation or automatic analytical approval"
+    },
+    {
+      "concept": "debenture_candidate",
+      "label": "Debêntures discriminadas",
+      "statements": [
+        "DRE",
+        "DFC_MI",
+        "DFC_MD",
+        "DVA",
+        "BPP"
+      ],
+      "description_pattern": "(?i)deb.nture",
+      "status": "candidate_scope_unverified",
+      "applicability": "conditional",
+      "source": "Description discovery only; no sign transformation or automatic analytical approval"
+    },
+    {
+      "concept": "dda_combined",
+      "label": "Depreciação/amortização/exaustão combinadas",
+      "statements": [
+        "DRE",
+        "DVA",
+        "DFC_MI",
+        "DFC_MD"
+      ],
+      "description_pattern": "(?i)(deprecia.*amortiza|amortiza.*deprecia)",
+      "status": "candidate_scope_unverified",
+      "applicability": "conditional",
+      "source": "Descrição original; não equivale automaticamente a D&A reconhecida no resultado"
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+"""Configured accounting components over the existing knowledge-cutoff engine.
+
+No company names, tax rates or research-specific account labels are embedded.
+"""
+from decimal import Decimal
+import hashlib
+import json
+from marketdata.analytics.knowledge_quarters import Cell, quarter_end
+from marketdata.services.quarterly_research import ratio as base_ratio
+from marketdata.analytics.account_labels import label_matches
+
+
+def ratio(numerator,denominator,formula):
+    signatures=numerator.signatures | denominator.signatures
+    if len({s[3:] for s in signatures})>1:
+        return unavailable('incompatible_units_or_regime',[numerator,denominator])
+    result=base_ratio(numerator,denominator,formula)
+    result.signatures=signatures
+    return result
+
+
+def unavailable(reason, inputs=()):
+    return Cell(None, {reason} | set().union(*(c.reasons for c in inputs)),
+                set().union(*(c.origins for c in inputs)), formula=reason,
+                calculation={'method':reason,'restriction':reason,'inputs':[
+                    {'value':str(c.value) if c.value is not None else None,'reasons':sorted(c.reasons),
+                     'origins':sorted(c.origins),'calculation':c.calculation} for c in inputs]})
+
+
+def arithmetic(cells, weights, formula):
+    reasons=set().union(*(c.reasons for c in cells))
+    signatures=set().union(*(c.signatures for c in cells))
+    # Different accounts are expected; regime/currency/scale must agree.
+    if len({s[3:] for s in signatures})>1:reasons.add('incompatible_units_or_regime')
+    if any(c.value is None for c in cells):reasons.add('missing_or_restricted_component')
+    value=None if reasons else sum((c.value*Decimal(str(w)) for c,w in zip(cells,weights)),Decimal(0))
+    return Cell(value,reasons,set().union(*(c.origins for c in cells)),signatures,formula,
+                {'method':formula,'weights':weights,'inputs':[c.calculation for c in cells]})
+
+
+def nonnegative(cell, reason):
+    return unavailable(reason,[cell]) if cell.value is not None and cell.value<0 else cell
+
+
+class AdvancedIndicators:
+    def comparison_limit(self, cells):
+        method = getattr(self.engine, 'reconciliation_limit', None)
+        return method(cells) if method is not None else self.engine.tolerance
+
+    def __init__(self, engine, dictionary):
+        self.engine=engine;self.dictionary=dictionary;self.rules=dictionary['components']
+        self.catalog={}
+        for r in engine.rows:
+            key=(r['statement_type'],r['account_code'],r['account_name'])
+            self.catalog[key]=r
+
+    def component(self,name,end,ttm=False,*,reported_start=None):
+        rule=dict(self.rules[name]);matches=[];definitions={}
+        for override in self.dictionary.get('overrides',[]):
+            if override['component']==name and override['company_id']==self.engine.observation['company_id'] and override['start']<=end<=override['end']:
+                rule.update(override['rule'])
+        if rule.get('source_variants'):
+            mapping=rule | {'variable':'layout:'+name,'concept':name}
+            cell=(self.engine.reported(mapping,reported_start,end) if reported_start is not None else
+                  self.engine.ttm(mapping,end) if ttm and rule['kind']=='flow' else self.engine.quarter(mapping,end))
+            cell=arithmetic([cell],[rule.get('sign',1)],'mapped:'+name)
+            cell.calculation['mapping_source']=rule['source']
+            return nonnegative(cell,'unexpected_component_sign:'+name) if rule.get('nonnegative') else cell
+        for (statement,code,label),r in self.catalog.items():
+            if statement not in rule['statements']:continue
+            if rule.get('code') and code!=rule['code']:continue
+            if rule.get('prefix') and not code.startswith(rule['prefix']):continue
+            if any(code.startswith(p) for p in rule.get('exclude_prefixes',[])):continue
+            target_names = set(rule['names'])
+            if not self.engine.consolidated:
+                if rule.get('code') == '2.03' and any('Consolidado' in n for n in target_names):
+                    target_names.add('Patrimônio Líquido')
+                elif rule.get('code') == '3.11' and any('Consolidado' in n for n in target_names):
+                    target_names.update(['Lucro/Prejuízo do Período', 'Lucro ou Prejuízo Líquido do Período', 'Lucro Líquido do Período'])
+            if not label_matches(label,target_names,rule):continue
+            definitions.setdefault((statement,code),set()).add(label)
+        for (statement,code),labels in definitions.items():
+            if not any(r['statement_type']==statement and r['account_code']==code and r['account_name'] in labels and r['end_date']==end
+                       for r in self.engine.rows):
+                continue
+            # Approved synonyms share one code; the temporal engine still checks
+            # definition changes between quarters through its signatures.
+            mapping=dict(variable=hashlib.sha256(json.dumps([statement,code,sorted(labels)]).encode()).hexdigest(),
+                concept=name,kind=rule['kind'],statements=[statement],code=code,names=sorted(labels))
+            if rule.get('description_normalization'):
+                mapping['description_normalization']=rule['description_normalization']
+            if rule.get('description_equivalence'):
+                mapping['description_equivalence']=rule['description_equivalence']
+                mapping['names']=sorted(set(mapping['names']) | {rule['description_equivalence']['canonical_description']})
+            cell=(self.engine.reported(mapping,reported_start,end) if reported_start is not None else
+                  self.engine.ttm(mapping,end) if ttm and rule['kind']=='flow' else self.engine.quarter(mapping,end))
+            if cell.origins:matches.append((code,cell))
+        if not matches:return unavailable('mapping_or_source_unavailable:'+name)
+        codes=[k for k,_ in matches]
+        if len(codes)!=len(set(codes)) or any(a!=b and b.startswith(a+'.') for a in codes for b in codes):
+            return unavailable('ambiguous_total_components_or_definitions:'+name,[c for _,c in matches])
+        if len(matches)>1 and not rule.get('sum_disjoint',False):
+            return unavailable('multiple_unapproved_candidates:'+name,[c for _,c in matches])
+        cell=arithmetic([c for _,c in matches],[rule.get('sign',1)]*len(matches),'mapped:'+name)
+        cell.calculation['mapping_source']=rule['source'];cell.calculation['codes']=codes
+        if rule.get('nonnegative'):cell=nonnegative(cell,'unexpected_component_sign:'+name)
+        return cell
+
+    def capex(self,end,ttm):
+        ppe=self.component('capex_ppe',end,ttm);intang=self.component('capex_intangible',end,ttm)
+        total=self.component('capex_combined',end,ttm)
+        parts=arithmetic([ppe,intang],[1,1],'cash_ppe_plus_intangibles')
+        if total.origins:
+            if total.value is not None and parts.value is not None and abs(total.value-parts.value)>self.comparison_limit([total,parts]):
+                total=unavailable('capex_total_components_disagree',[total,parts])
+            return total,ppe,intang
+        return parts,ppe,intang
+
+    def stocks(self,end):
+        names=['debt_short','debt_long','lease_inside_short','lease_inside_long','cash','equity','loans_short','loans_long','debentures_short','debentures_long']
+        out={n:self.component(n,end) for n in names}
+        out['lease_inside']=arithmetic([out['lease_inside_short'],out['lease_inside_long']],[1,1],'lease_in_financial_debt_parents')
+        out['gross_debt_reported']=arithmetic([out['debt_short'],out['debt_long']],[1,1],'reported_financial_debt_parents')
+        out['gross_debt_without_leases']=arithmetic([out['gross_debt_reported'],out['lease_inside']],[1,-1],'reported_debt_minus_identified_embedded_leases')
+        outside=self.component('lease_outside',end)
+        # Absence is not zero. An explicit reviewed policy may assert no outside leases.
+        if not outside.origins:
+            attestations=self.dictionary.get('no_outside_leases',[])
+            valid=[a for a in attestations if a['company_id']==self.engine.observation['company_id'] and a['start']<=end<=a['end'] and a.get('source')]
+            if valid:outside=Cell(Decimal(0),formula='external_no_outside_leases_evidence',calculation={'evidence':valid})
+        out['lease_outside']=outside
+        out['lease_total']=arithmetic([out['lease_inside'],outside],[1,1],'inside_plus_outside_leases')
+        out['gross_debt_with_leases']=arithmetic([out['gross_debt_reported'],outside],[1,1],'reported_parents_plus_external_leases_only')
+        out['eligible_cash']=out['cash']
+        restricted=[r for r in self.engine.rows if r['statement_type']=='BPA' and r['end_date']==end
+                    and r['account_code'].startswith(self.rules['cash']['code']+'.')
+                    and any(word in r['account_name'].casefold() for word in self.dictionary['restricted_cash_words'])]
+        if restricted:out['eligible_cash']=unavailable('restricted_cash_requires_composition_review',[out['cash']])
+        for variant in ['with_leases','without_leases']:
+            out['net_debt_'+variant]=arithmetic([out['gross_debt_'+variant],out['eligible_cash']],[1,-1],'financial_debt_minus_eligible_cash')
+        out['net_debt']=out['net_debt_'+self.dictionary['principal_debt_variant']]
+        out['invested_capital']=arithmetic([out['equity'],out['net_debt']],[1,1],'equity_total_plus_net_financial_debt')
+        return out
+
+    def calculate(self,end):
+        out=self.stocks(end)
+        prior=self.stocks(quarter_end(end,-4))
+        out['invested_capital_prior_year']=prior['invested_capital']
+        endpoints=[out['invested_capital'],prior['invested_capital']]
+        out['invested_capital_average']=arithmetic(endpoints,[.5,.5],'average_current_and_twelve_month_prior_capital')
+        if any(quarter_end(end,-4)<b<=end for b in self.engine.breaks):
+            out['invested_capital_average']=unavailable('external_accounting_break_crossed',endpoints)
+        if any(c.value is not None and c.value<=0 for c in endpoints):
+            out['invested_capital_average']=unavailable('nonpositive_invested_capital_endpoint',endpoints)
+        for suffix,ttm in [('quarter',False),('ttm',True)]:
+            for name in ['ebit','revenue','cfo','profit_before_tax','income_tax','dda_dva','dda_dfc_candidate','dda_rou_candidate','discontinued_profit']:
+                out[name+'_'+suffix]=self.component(name,end,ttm)
+            cap,ppe,intang=self.capex(end,ttm)
+            out['capex_'+suffix]=cap;out['capex_ppe_'+suffix]=ppe;out['capex_intangible_'+suffix]=intang
+            out['fcf_'+suffix]=arithmetic([out['cfo_'+suffix],cap],[1,-1],'FCF_after_cash_capex_not_FCFF_or_FCFE')
+            dda=out['dda_dva_'+suffix];discontinued=out['discontinued_profit_'+suffix]
+            dfc=out['dda_dfc_candidate_'+suffix];rou=out['dda_rou_candidate_'+suffix]
+            corroborated=dda.value is not None and dfc.value is not None and abs(dda.value-dfc.value)<=self.engine.tolerance
+            if not corroborated and dda.value is not None and dfc.value is not None and rou.value is not None:
+                corroborated=abs(dda.value-dfc.value-rou.value)<=self.engine.tolerance
+                if corroborated:dfc=arithmetic([dfc,rou],[1,1],'explicit_separate_ROU_only_to_reconcile_DVA')
+            if not corroborated:
+                dda=unavailable('DVA_DFC_DDA_scope_not_corroborated',[dda,dfc])
+            else:
+                dda=arithmetic([dda,dfc],[1,0],'DVA_result_DDA_corroborated_by_DFC_reconciliation_not_added_twice')
+            if discontinued.value!=0:
+                dda=unavailable('DVA_DRE_scope_not_verified_discontinued_operations',[dda,discontinued])
+            # DVA definition, not DFC label matching, authorizes this mapping.
+            out['dda_income_'+suffix]=dda
+            out['ebitda_'+suffix]=arithmetic([out['ebit_'+suffix],dda],[1,1],'EBIT_plus_result_DDA_from_DVA_not_adjusted_EBITDA')
+        out['ebitda']=out['ebitda_ttm'];out['capex']=out['capex_ttm'];out['fcf']=out['fcf_ttm']
+        out['ebitda_margin']=ratio(out['ebitda_ttm'],out['revenue_ttm'],'EBITDA_TTM_over_positive_revenue_TTM')
+        for variant in ['with_leases','without_leases']:
+            out['net_debt_ebitda_'+variant]=ratio(out['net_debt_'+variant],out['ebitda_ttm'],'net_debt_over_positive_EBITDA_TTM')
+        out['net_debt_ebitda']=out['net_debt_ebitda_'+self.dictionary['principal_debt_variant']]
+        tax=arithmetic([out['income_tax_ttm']],[-1],'reported_income_tax_expense')
+        rate=ratio(tax,out['profit_before_tax_ttm'],'effective_total_income_tax_rate_NOT_operating_tax_rate')
+        if rate.value is not None and not Decimal(0)<=rate.value<=Decimal(1):rate=unavailable('effective_tax_rate_outside_policy_range',[rate])
+        out['tax_rate_proxy']=rate
+        operating_tax=self.component('operating_tax',end,True) if 'operating_tax' in self.rules else unavailable('operating_tax_attribution_not_disclosed')
+        out['operating_tax_ttm']=operating_tax
+        out['nopat']=arithmetic([out['ebit_ttm'],operating_tax],[1,-1],'EBIT_TTM_minus_documented_operating_tax')
+        out['nopat_proxy']=arithmetic([out['ebit_ttm']],[1-rate.value if rate.value is not None else 1],'EBIT_times_one_minus_effective_total_tax_rate_PROXY')
+        out['nopat_proxy'].reasons |= rate.reasons;out['nopat_proxy'].origins |= rate.origins
+        out['nopat_proxy'].calculation['tax_rate']=rate.calculation
+        if rate.value is None:out['nopat_proxy'].value=None
+        out['roic']=ratio(out['nopat'],out['invested_capital_average'],'operating_NOPAT_TTM_over_average_invested_capital')
+        out['roic_proxy']=ratio(out['nopat_proxy'],out['invested_capital_average'],'effective_total_tax_assumption_ROIC_PROXY')
+        return out

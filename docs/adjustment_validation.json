@@ -1,0 +1,25 @@
+{
+  "source": "https://agencia.petrobras.com.br/w/petrobras-aprova-remuneracao-aos-acionistas",
+  "cash_gross": 1.149304,
+  "observations": [
+    {
+      "ticker": "PETR4",
+      "date": "2023-08-21",
+      "close_raw": 31.3,
+      "close_adjusted": 30.150696,
+      "adjustment_factor": 0.9632810223642172,
+      "adjustment_anchor": "2023-08-22",
+      "adjustment_coverage": "registered_events_only"
+    },
+    {
+      "ticker": "PETR4",
+      "date": "2023-08-22",
+      "close_raw": 30.61,
+      "close_adjusted": 30.61,
+      "adjustment_factor": 1.0,
+      "adjustment_anchor": "2023-08-22",
+      "adjustment_coverage": "registered_events_only"
+    }
+  ],
+  "api_equals_export": true
+}

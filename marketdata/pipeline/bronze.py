@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import List, Optional, Set
 import polars as pl
 
+from marketdata.utils.files import compute_file_sha256, atomic_write_parquet
 from marketdata.config import AppConfig, load_config
 from marketdata.sources.b3.cotahist import CotahistParser
 from marketdata.sources.cvm.parser_cad import CadastralParser
@@ -35,14 +36,10 @@ class BronzePipeline:
             logger.warning("Raw cadastral file not found: %s", raw_file)
             return None
 
-        if not force and out_file.exists() and out_file.stat().st_mtime >= raw_file.stat().st_mtime:
-            logger.debug("Bronze cadastral already up-to-date: %s", out_file)
-            return out_file
-
         df = self.cad_parser.parse(raw_file)
         if not df.is_empty():
             out_file.parent.mkdir(parents=True, exist_ok=True)
-            df.write_parquet(out_file)
+            atomic_write_parquet(out_file, df)
             logger.info("Saved bronze cadastral to %s (%d rows)", out_file, len(df))
             return out_file
         return None
@@ -54,15 +51,14 @@ class BronzePipeline:
         bronze_dir.mkdir(parents=True, exist_ok=True)
 
         outputs = []
-        for raw_file in sorted(raw_dir.glob("fca_cia_aberta_*.zip")):
-            out_file = bronze_dir / f"{raw_file.stem}.parquet"
-            if not force and out_file.exists() and out_file.stat().st_mtime >= raw_file.stat().st_mtime:
-                outputs.append(out_file)
-                continue
-
+        for raw_file in sorted(raw_dir.rglob("fca_cia_aberta_*.zip")):
+            out_file = (
+                bronze_dir
+                / f"{raw_file.stem}_{compute_file_sha256(raw_file)[:16]}.parquet"
+            )
             df = self.fca_parser.parse(raw_file)
             if not df.is_empty():
-                df.write_parquet(out_file)
+                atomic_write_parquet(out_file, df)
                 outputs.append(out_file)
                 logger.info("Saved bronze FCA to %s (%d rows)", out_file, len(df))
 
@@ -75,28 +71,30 @@ class BronzePipeline:
 
         outputs = []
         # Process DFP
-        for raw_file in sorted((self.config.storage.raw_dir / "cvm" / "dfp").glob("dfp_cia_aberta_*.zip")):
-            out_file = bronze_dir / f"{raw_file.stem}.parquet"
-            if not force and out_file.exists() and out_file.stat().st_mtime >= raw_file.stat().st_mtime:
-                outputs.append(out_file)
-                continue
-
+        for raw_file in sorted(
+            (self.config.storage.raw_dir / "cvm" / "dfp").rglob("dfp_cia_aberta_*.zip")
+        ):
+            out_file = (
+                bronze_dir
+                / f"{raw_file.stem}_{compute_file_sha256(raw_file)[:16]}.parquet"
+            )
             df = self.stmt_parser.parse(raw_file)
             if not df.is_empty():
-                df.write_parquet(out_file)
+                atomic_write_parquet(out_file, df)
                 outputs.append(out_file)
                 logger.info("Saved bronze DFP to %s (%d rows)", out_file, len(df))
 
         # Process ITR
-        for raw_file in sorted((self.config.storage.raw_dir / "cvm" / "itr").glob("itr_cia_aberta_*.zip")):
-            out_file = bronze_dir / f"{raw_file.stem}.parquet"
-            if not force and out_file.exists() and out_file.stat().st_mtime >= raw_file.stat().st_mtime:
-                outputs.append(out_file)
-                continue
-
+        for raw_file in sorted(
+            (self.config.storage.raw_dir / "cvm" / "itr").rglob("itr_cia_aberta_*.zip")
+        ):
+            out_file = (
+                bronze_dir
+                / f"{raw_file.stem}_{compute_file_sha256(raw_file)[:16]}.parquet"
+            )
             df = self.stmt_parser.parse(raw_file)
             if not df.is_empty():
-                df.write_parquet(out_file)
+                atomic_write_parquet(out_file, df)
                 outputs.append(out_file)
                 logger.info("Saved bronze ITR to %s (%d rows)", out_file, len(df))
 
@@ -108,18 +106,22 @@ class BronzePipeline:
         bronze_dir.mkdir(parents=True, exist_ok=True)
 
         outputs = []
-        for raw_dir in [self.config.storage.raw_dir / "cvm" / "dfp", self.config.storage.raw_dir / "cvm" / "itr"]:
-            for raw_file in sorted(raw_dir.glob("*.zip")):
-                out_file = bronze_dir / f"shares_{raw_file.stem}.parquet"
-                if not force and out_file.exists() and out_file.stat().st_mtime >= raw_file.stat().st_mtime:
-                    outputs.append(out_file)
-                    continue
-
+        for raw_dir in [
+            self.config.storage.raw_dir / "cvm" / "dfp",
+            self.config.storage.raw_dir / "cvm" / "itr",
+        ]:
+            for raw_file in sorted(raw_dir.rglob("*.zip")):
+                out_file = (
+                    bronze_dir
+                    / f"shares_{raw_file.stem}_{compute_file_sha256(raw_file)[:16]}.parquet"
+                )
                 df = self.shares_parser.parse(raw_file)
                 if not df.is_empty():
-                    df.write_parquet(out_file)
+                    atomic_write_parquet(out_file, df)
                     outputs.append(out_file)
-                    logger.info("Saved bronze shares to %s (%d rows)", out_file, len(df))
+                    logger.info(
+                        "Saved bronze shares to %s (%d rows)", out_file, len(df)
+                    )
 
         return outputs
 
@@ -134,17 +136,17 @@ class BronzePipeline:
         bronze_dir.mkdir(parents=True, exist_ok=True)
 
         outputs = []
-        for raw_file in sorted(raw_dir.glob("COTAHIST_*.ZIP")):
-            out_file = bronze_dir / f"{raw_file.stem}.parquet"
-            if not force and out_file.exists() and out_file.stat().st_mtime >= raw_file.stat().st_mtime:
+        for raw_file in sorted(raw_dir.rglob("COTAHIST_*.ZIP")):
+            out_file = (
+                bronze_dir
+                / f"{raw_file.stem}_{compute_file_sha256(raw_file)[:16]}.parquet"
+            )
+            count = self.cotahist_parser.parse_to_parquet(
+                raw_file, out_file, tickers=tickers
+            )
+            if count:
                 outputs.append(out_file)
-                continue
-
-            df = self.cotahist_parser.parse(raw_file, tickers=tickers)
-            if not df.is_empty():
-                df.write_parquet(out_file)
-                outputs.append(out_file)
-                logger.info("Saved bronze COTAHIST to %s (%d rows)", out_file, len(df))
+                logger.info("Saved bronze COTAHIST to %s (%d rows)", out_file, count)
 
         return outputs
 

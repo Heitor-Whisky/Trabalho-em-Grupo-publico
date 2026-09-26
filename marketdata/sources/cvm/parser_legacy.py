@@ -19,7 +19,9 @@ class LegacyCVMParser(BaseParser):
     financial_statements schema, tagging source explicitly as 'CVM_CVMWIN' or 'CVM_ARCHIVE'.
     """
 
-    def parse(self, file_path: Path, source_tag: str = "CVM_CVMWIN", **kwargs) -> pl.DataFrame:
+    def parse(
+        self, file_path: Path, source_tag: str = "CVM_CVMWIN", **kwargs
+    ) -> pl.DataFrame:
         if not file_path.exists():
             raise FileNotFoundError(f"Legacy file not found: {file_path}")
 
@@ -43,11 +45,13 @@ class LegacyCVMParser(BaseParser):
         # If already normalized to standard column names:
         expected = ["company_id", "statement_type", "account_code", "value"]
         if all(c in df.columns for c in expected):
-            return df.with_columns([
-                pl.lit(source_tag, dtype=pl.Utf8).alias("source"),
-                pl.lit(source_file, dtype=pl.Utf8).alias("source_file"),
-                pl.lit(now_ts, dtype=pl.Utf8).alias("ingestion_timestamp"),
-            ])
+            return df.with_columns(
+                [
+                    pl.lit(source_tag, dtype=pl.Utf8).alias("source"),
+                    pl.lit(source_file, dtype=pl.Utf8).alias("source_file"),
+                    pl.lit(now_ts, dtype=pl.Utf8).alias("ingestion_timestamp"),
+                ]
+            )
 
         logger.info("Legacy file %s ingested via adapter stub.", file_path.name)
         return pl.DataFrame()

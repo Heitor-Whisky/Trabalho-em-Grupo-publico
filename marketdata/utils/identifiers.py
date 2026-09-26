@@ -19,7 +19,9 @@ def format_cnpj(cnpj: Optional[str]) -> str:
     cleaned = clean_cnpj(cnpj)
     if len(cleaned) != 14:
         return cleaned
-    return f"{cleaned[:2]}.{cleaned[2:5]}.{cleaned[5:8]}/{cleaned[8:12]}-{cleaned[12:14]}"
+    return (
+        f"{cleaned[:2]}.{cleaned[2:5]}.{cleaned[5:8]}/{cleaned[8:12]}-{cleaned[12:14]}"
+    )
 
 
 def clean_cvm_code(code: Optional[str]) -> str:
@@ -58,9 +60,10 @@ def clean_isin(isin: Optional[str]) -> str:
 
 
 def build_security_id(ticker: str, isin: Optional[str] = None) -> str:
-    """Generate canonical security identifier."""
+    """Use an ISIN identity when known; ticker-only IDs are provisional aliases."""
     t = clean_ticker(ticker)
-    return f"B3_{t}"
+    code = clean_isin(isin)
+    return f"ISIN_{code}" if code else f"B3_{t}"
 
 
 def extract_share_class(ticker: str, especi: Optional[str] = None) -> str:

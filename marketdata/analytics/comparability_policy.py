@@ -1,0 +1,254 @@
+"""Versioned continuity scenario. Absence of a bridge is not positive evidence."""
+import hashlib
+import json
+from decimal import Decimal
+from pathlib import Path
+
+
+DEFAULT = {'schema_version': 1, 'id': 'A', 'version': 'strict-1',
+           'mode': 'positive_evidence', 'conflict_search': 'local_structured_and_scoped_catalog',
+           'notes_review': 'only_explicit_catalog_scopes'}
+
+
+class ComparabilityPolicy:
+    def __init__(self, settings=None):
+        self.settings = dict(DEFAULT if settings is None else settings)
+        s = self.settings
+        if (s.get('schema_version') != 1 or not s.get('id') or not s.get('version')
+                or s.get('mode') not in {'positive_evidence', 'continuity_hypothesis'}
+                or s.get('conflict_search') != 'local_structured_and_scoped_catalog'
+                or s.get('notes_review') != 'only_explicit_catalog_scopes'):
+            raise ValueError('Invalid comparability policy or unsupported conflict-search contract')
+        self.digest = hashlib.sha256(json.dumps(s, sort_keys=True).encode()).hexdigest()
+        allowance = s.get('comparison_allowance', {})
+        if allowance:
+            units = Decimal(str(allowance.get('source_units', 0)))
+            if (allowance.get('mode') != 'source_scale_absolute' or not allowance.get('version')
+                    or not units.is_finite() or not 0 <= units <= 4):
+                raise ValueError('Invalid source-scale comparison allowance')
+
+    @classmethod
+    def load(cls, path):
+        return cls(json.loads(Path(path).read_text(encoding='utf8'))) if path else cls()
+
+    def check(self, mapping, cells, result, engine, reasons, evidence):
+        # A and B share every positive-evidence and hard-conflict check. B may
+        # only waive this *specific* missing edge, never all insufficient context.
+        allowed_reasons = {'accounting_basis_context_insufficient', 'accounting_basis_unproven_after_restatement'}
+        allowed_statuses = {'missing_exact_period_bridge', 'restatement_without_period_bridge'}
+        if (self.settings['mode'] != 'continuity_hypothesis'
+                or not reasons.issubset(allowed_reasons)
+                or not reasons
+                or evidence.get('status') not in allowed_statuses
+                or result.reasons
+                or result.value is None or any(c.value is None or c.reasons for c in cells)):
+            return reasons, evidence
+        audit = evidence.get('external_documentary_evidence', {})
+        if audit.get('matches') or audit.get('approval_not_applied'):
+            # A matching inconclusive/conflicting review is an identified issue,
+            # not the mere absence of a documentary review.
+            return reasons, evidence | {'continuity_not_applied': 'scoped_documentary_issue'}
+        # An unresolved finding about this concept/window must not be bypassed
+        # by algebraically decomposing the same window into different operands.
+        # This never broadens an approval, nor blocks other concepts or windows.
+        catalog = engine.documentary_evidence
+        issues = [f['id'] for f in (catalog.catalog.get('findings', []) if catalog else [])
+                  if f['company_id'] == engine.observation['company_id']
+                  and f['concept'] == (mapping.get('concept') or mapping['variable'])
+                  and f['observation_document'] == engine.observation['document_key']
+                  and engine.cutoff and f['available_date'] <= engine.cutoff
+                  and (f['period_start'], f['period_end']) ==
+                      (result.calculation.get('window_start'), result.calculation.get('window_end'))
+                  and (f['conclusion'] != 'supported' or f['conflicts'])
+                  and all(o['consolidated'] == engine.consolidated for o in f['operands'])]
+        if issues:
+            return reasons, evidence | {'continuity_not_applied': 'scoped_issue_cannot_be_bypassed_by_alternative_route',
+                                        'scoped_documentary_issues': issues}
+        origins = set().union(*(c.origins for c in cells))
+        selected = [r for r in engine.history if r['canonical_id'] in origins]
+        operand_periods = {(r['start_date'], r['end_date']) for r in selected}
+        active_periods = operand_periods | {(result.calculation.get('window_start'), result.calculation.get('window_end'))}
+        operand_revisions = [rev for rev in evidence.get('revisions', []) if tuple(rev['period']) in active_periods]
+        if operand_revisions:
+            return reasons, evidence | {'continuity_not_applied': 'operand_period_restated',
+                                        'operand_revisions': operand_revisions}
+        required = ('company_id', 'document_key', 'filing_date', 'filing_version',
+                    'start_date', 'end_date', 'statement_type', 'account_code',
+                    'account_name', 'currency', 'scale')
+        if (not engine.cutoff or len({r['canonical_id'] for r in selected}) != len(origins)
+                or any(any(r.get(k) in (None, '') for k in required)
+                       or r['filing_date'] > engine.cutoff
+                       or r['company_id'] != engine.observation['company_id']
+                       or r.get('quality_status') != 'available' for r in selected)):
+            return reasons, evidence | {'continuity_not_applied': 'essential_metadata_missing_or_invalid'}
+        from marketdata.analytics.accounting_basis import AccountingBasis
+        periods = {(r['start_date'], r['end_date']) for r in selected}
+        # AccountingBasis excludes invalid source rows from its graph. They
+        # cannot become apparent "no conflicts" when B inspects local history.
+        bad = [r['canonical_id'] for r in engine.history
+               if AccountingBasis.matches(r, mapping)
+               and (r['start_date'], r['end_date']) in periods
+               and (r.get('quality_status') != 'available' or r.get('analytic_value') is None)]
+        if bad:
+            return reasons, evidence | {'continuity_not_applied': 'restricted_overlapping_context',
+                                        'restricted_context_origins': sorted(bad)}
+        # Missing exact overlaps must not hide a contradiction observable from
+        # a reported quarter and two cumulative values. Check only documents
+        # involved in this candidate; do not invalidate unrelated source rows.
+        from marketdata.analytics.knowledge_quarters import quarter_start, quarter_end
+        from marketdata.analytics.precision import comparison_bound
+        used_docs = set(evidence['documents'])
+        ends = sorted({r['end_date'] for r in engine.rows if r['document_key'] in used_docs
+                       and AccountingBasis.matches(r, mapping)})
+        contradictions = []
+        unused_reconciliations = []
+        for end in ends:
+            if end[5:] not in {'06-30', '09-30', '12-31'}:
+                continue
+            fiscal = end[:4] + '-01-01'
+            direct = engine.reported(mapping, quarter_start(end), end)
+            current = engine.reported(mapping, fiscal, end)
+            previous = engine.reported(mapping, fiscal, quarter_end(end, -1))
+            parts = [direct, current, previous]
+            if any(c.value is None or c.reasons for c in parts):
+                continue
+            check_origins = set().union(*(c.origins for c in parts))
+            check_docs = {r['document_key'] for r in engine.history if r['canonical_id'] in check_origins}
+            if not check_docs.issubset(used_docs) or len(set().union(*(c.signatures for c in parts))) != 1:
+                continue
+            # A subtraction not used by this result must not invalidate its
+            # directly reported quarters. Re-selecting historical YTDs here
+            # can combine a newer comparative with an older accumulation.
+            # Quarter selection already retains/rejects that alternative with
+            # its own evidence. Check it here only if both YTD operands really
+            # participate in this route (e.g. Q4 or the annual/YTD bridge), or
+            # the identity is contradicted within one source document.
+            subtraction_origins = current.origins | previous.origins
+            if not subtraction_origins.issubset(origins) and len(check_docs) > 1:
+                unused_reconciliations.append({'period_end': end,
+                    'origins': sorted(check_origins),
+                    'reason': 'unselected_cross_document_subtraction_not_evidence_against_reported_operands'})
+                continue
+            delta = direct.value - (current.value - previous.value)
+            if abs(delta) <= engine.tolerance:
+                continue
+            bound, precision_reason, _ = engine.comparison_bound(parts)
+            if bound is not None and abs(delta) <= bound:
+                continue
+            contradictions.append({'period_end': end, 'reported': str(direct.value),
+                'current_ytd': str(current.value), 'previous_ytd': str(previous.value),
+                'difference': str(delta), 'precision_bound': str(bound) if bound is not None else None,
+                'precision_reason': precision_reason, 'origins': sorted(check_origins)})
+        if contradictions:
+            return reasons, evidence | {'continuity_not_applied': 'reported_period_reconciliation_conflict',
+                                        'period_reconciliation_conflicts': contradictions}
+        waived_revisions = [rev for rev in evidence.get('revisions', []) if tuple(rev['period']) not in active_periods]
+        if waived_revisions:
+            max_revision_rel = max(
+                (abs(Decimal(str(r['new_value'])) - Decimal(str(r['old_value']))) / max(abs(Decimal(str(r['old_value']))), Decimal(1))
+                 for r in waived_revisions if r.get('new_value') is not None and r.get('old_value') is not None),
+                default=Decimal(0)
+            )
+            threshold = Decimal(str(self.settings.get('material_revision_threshold', '0.22')))
+            if max_revision_rel > threshold:
+                return reasons, evidence | {'continuity_not_applied': 'material_comparative_revision_exceeds_threshold',
+                                            'max_revision_ratio': str(max_revision_rel),
+                                            'threshold': str(threshold),
+                                            'material_revisions': waived_revisions}
+        assumption = {'policy_id': self.settings['id'], 'policy_version': self.settings['version'],
+            'policy_sha256': self.digest, 'concept': mapping.get('concept') or mapping['variable'],
+            'operation': result.formula, 'cutoff': engine.cutoff,
+            'origins': sorted(origins), 'documents': evidence['documents'],
+            'hypothesis': 'continuity_of_accounting_basis_between_unbridged_documents',
+            'search_performed': ['known_local_structured_comparatives', 'scoped_external_catalog',
+                                 'component_quality_dimensions_and_availability',
+                                 'reported_period_reconciliations_for_used_documents'],
+            'not_performed': ['exhaustive_notes_review', 'exhaustive_perimeter_and_discontinued_operations_review'],
+            'notes_status': 'not_consulted_outside_explicit_catalog_scope',
+            'positive_evidence_of_continuity': False,
+            **({'waived_non_operand_revisions': waived_revisions} if waived_revisions else {})}
+        return set(), evidence | {'strict_status': evidence['status'],
+            'status': 'continuity_assumed_experimental', 'compatibility': 'assumed_not_proven',
+            'unselected_period_reconciliations': unused_reconciliations,
+            'continuity_assumption': assumption}
+
+
+def selected_evidence(calculation):
+    """Walk actual dependencies, not rejected/unused TTM alternatives."""
+    if not isinstance(calculation, dict):
+        return
+    yield calculation
+    if 'selected_route' in calculation:
+        route = calculation['selected_route']
+        key = {'reported_exact_twelve_months': 'reported_route',
+               'sum_four_consecutive_quarters_at_current_cutoff': 'quarter_sum_route',
+               'prior_annual_plus_current_ytd_minus_prior_ytd': 'accumulated_route'}.get(route)
+        if key:
+            yield from selected_evidence(calculation[key].get('calculation', {}))
+        return
+    if 'rejected_derivation' in calculation:
+        yield from selected_evidence(calculation.get('reported', {}))
+        return
+    if calculation.get('method') in {'reported_checked_against_difference', 'reported_accepted_documented_precision', 'reported_accepted_research_allowance'}:
+        yield from selected_evidence(calculation.get('inputs', [{}])[0])
+        return
+    for key, value in calculation.items():
+        if key == 'inputs' and 'weights' in calculation and 'operand_status' in calculation:
+            for weight, operand in zip(calculation['weights'], value):
+                if weight != 0:
+                    yield from selected_evidence(operand)
+            continue
+        if key == 'operand_status':
+            continue
+        if key in {'external_documentary_evidence', 'continuity_assumption', 'account_controls'}:
+            continue
+        if isinstance(value, dict):
+            yield from selected_evidence(value)
+        elif isinstance(value, list):
+            for item in value:
+                yield from selected_evidence(item)
+
+
+def result_metadata(cell, engine):
+    nodes = list(selected_evidence(cell.calculation))
+    hypotheses = {json.dumps(n['continuity_assumption'], sort_keys=True): n['continuity_assumption']
+                  for n in nodes if 'continuity_assumption' in n}
+    estimates = {json.dumps(n['estimation_assumption'], sort_keys=True): n['estimation_assumption']
+                 for n in nodes if 'estimation_assumption' in n
+                 and not n['estimation_assumption'].get('validated_result_scope',False)}
+    hypotheses.update(estimates)
+    documents = sorted({r['document_key'] for r in engine.history if r['canonical_id'] in cell.origins}
+                       | {n['document'] for n in nodes if n.get('method') == 'externally_disclosed_exact_period'})
+    if cell.value is None:
+        kind = 'unavailable'
+    elif estimates:
+        kind = 'estimated_DDA_scope'
+    elif hypotheses:
+        kind = 'continuity_hypothesis'
+    elif any(n.get('method') == 'externally_disclosed_exact_period' for n in nodes):
+        kind = 'externally_reported'
+    elif cell.formula in {'reported', 'reported_exact_twelve_months', 'reported_with_incompatible_derivation_rejected',
+                         'reported_checked_against_difference', 'reported_accepted_documented_precision', 'reported_accepted_research_allowance'}:
+        kind = 'reported'
+    elif any(n.get('compatibility') == 'supported_by_documentary_review' for n in nodes):
+        kind = 'documentary_supported_derivation'
+    else:
+        kind = 'derived_with_component_evidence'
+    policy = engine.comparability_policy
+    warnings = set()
+    for node in nodes:
+        if node.get('rejected_hypothetical_alternatives'):
+            warnings.add('hypothetical_route_contradicted_by_valid_reported_window')
+        rejected = node.get('rejected_derivation', {}).get('accounting_basis', {})
+        if rejected.get('continuity_not_applied'):
+            warnings.add('rejected_derivation:' + rejected['continuity_not_applied'])
+    return {'comparability_policy': policy.settings['id'], 'comparability_policy_version': policy.settings['version'],
+            'comparability_policy_sha256': policy.digest, 'evidence_class': kind,
+            'calculation_route': cell.formula, 'component_documents': documents,
+            'hypotheses_json': json.dumps(list(hypotheses.values()), sort_keys=True),
+            'hypothesis_dependent': bool(hypotheses),
+            'calculation_warnings': sorted(warnings),
+            'pending_checks': sorted({v for h in hypotheses.values() for v in h['not_performed']}),
+            'conflict_search_scope': policy.settings['conflict_search'],
+            'comparison_allowance_json': json.dumps(policy.settings.get('comparison_allowance', {}), sort_keys=True),
+            'notes_review_scope': policy.settings['notes_review']}

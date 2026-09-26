@@ -104,7 +104,9 @@ def test_shares_outstanding_parser(tmp_path: Path):
         "33.000.167/0001-01;2023-12-31;1;PETROBRAS;009512;7442454142;5602042782;13044496924\n"
     )
     with zipfile.ZipFile(zip_file, "w") as z:
-        z.writestr("dfp_cia_aberta_composicao_capital_2023.csv", shares_csv.encode("latin1"))
+        z.writestr(
+            "dfp_cia_aberta_composicao_capital_2023.csv", shares_csv.encode("latin1")
+        )
 
     parser = SharesOutstandingParser()
     df = parser.parse(zip_file)
@@ -114,6 +116,10 @@ def test_shares_outstanding_parser(tmp_path: Path):
     assert classes == {"ON", "PN", "TOTAL"}
 
     on = df.filter(df["share_class"] == "ON").to_dicts()[0]
-    assert on["shares_outstanding"] == 7442454142
+    assert on["shares_issued"] == 7442454142
+    assert (
+        on["shares_outstanding"] is None
+    )  # treasury quantity absent from this fixture
     total = df.filter(df["share_class"] == "TOTAL").to_dicts()[0]
-    assert total["shares_outstanding"] == 13044496924
+    assert total["shares_issued"] == 13044496924
+    assert total["shares_outstanding"] is None

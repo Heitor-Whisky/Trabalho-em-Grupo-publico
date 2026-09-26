@@ -1,0 +1,436 @@
+{
+  "generation": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\generations\\20260912T220104_bdc6485d",
+  "companies": [
+    {
+      "ticker": "PETR4",
+      "company_id": "BR_CVM_009512",
+      "consolidated": true,
+      "fundamentals": {
+        "revenue": 511994000000.0,
+        "ebit": 189342000000.0,
+        "net_income": 125166000000.0,
+        "equity": 382340000000.0,
+        "cfo": 215696000000.0,
+        "capex": -60315000000.0,
+        "fcf": 155381000000.0
+      },
+      "lineage": [
+        {
+          "account_code": "3.01",
+          "account_name": "Receita de Venda de Bens e/ou Serviços",
+          "reference_date": "2023-12-31",
+          "original_VL_CONTA": 511994000.0,
+          "scale": "MIL",
+          "version": 2,
+          "filing_date": "2024-03-25",
+          "stored_value": 511994000000.0,
+          "selected_value": 511994000000.0,
+          "presented_millions": 511994.0,
+          "source_csv": "dfp_cia_aberta_DRE_con_2023.csv",
+          "source_row": 19971,
+          "source_sha256": "d7ecbeb48b132d9e7480236d410d3587f4bd15efdf738e0b857647e178d3a261"
+        },
+        {
+          "account_code": "3.05",
+          "account_name": "Resultado Antes do Resultado Financeiro e dos Tributos",
+          "reference_date": "2023-12-31",
+          "original_VL_CONTA": 189342000.0,
+          "scale": "MIL",
+          "version": 2,
+          "filing_date": "2024-03-25",
+          "stored_value": 189342000000.0,
+          "selected_value": 189342000000.0,
+          "presented_millions": 189342.0,
+          "source_csv": "dfp_cia_aberta_DRE_con_2023.csv",
+          "source_row": 20005,
+          "source_sha256": "d7ecbeb48b132d9e7480236d410d3587f4bd15efdf738e0b857647e178d3a261"
+        },
+        {
+          "account_code": "3.11",
+          "account_name": "Lucro/Prejuízo Consolidado do Período",
+          "reference_date": "2023-12-31",
+          "original_VL_CONTA": 125166000.0,
+          "scale": "MIL",
+          "version": 2,
+          "filing_date": "2024-03-25",
+          "stored_value": 125166000000.0,
+          "selected_value": 125166000000.0,
+          "presented_millions": 125166.0,
+          "source_csv": "dfp_cia_aberta_DRE_con_2023.csv",
+          "source_row": 20037,
+          "source_sha256": "d7ecbeb48b132d9e7480236d410d3587f4bd15efdf738e0b857647e178d3a261"
+        }
+      ],
+      "assets": 1050888000000.0,
+      "liabilities_plus_equity": 1050888000000.0,
+      "cash": {
+        "6.05": 19890000000.0,
+        "6.05.01": 41723000000.0,
+        "6.05.02": 61613000000.0
+      }
+    },
+    {
+      "ticker": "VALE3",
+      "company_id": "BR_CVM_004170",
+      "consolidated": true,
+      "fundamentals": {
+        "revenue": 208066000000.0,
+        "ebit": 65272000000.0,
+        "net_income": 40554000000.0,
+        "equity": 198325000000.0,
+        "cfo": 65905000000.0,
+        "capex": -29446000000.0,
+        "fcf": 36459000000.0
+      },
+      "lineage": [
+        {
+          "account_code": "3.01",
+          "account_name": "Receita de Venda de Bens e/ou Serviços",
+          "reference_date": "2023-12-31",
+          "original_VL_CONTA": 208066000.0,
+          "scale": "MIL",
+          "version": 1,
+          "filing_date": "2024-02-22",
+          "stored_value": 208066000000.0,
+          "selected_value": 208066000000.0,
+          "presented_millions": 208066.0,
+          "source_csv": "dfp_cia_aberta_DRE_con_2023.csv",
+          "source_row": 21179,
+          "source_sha256": "d7ecbeb48b132d9e7480236d410d3587f4bd15efdf738e0b857647e178d3a261"
+        },
+        {
+          "account_code": "3.05",
+          "account_name": "Resultado Antes do Resultado Financeiro e dos Tributos",
+          "reference_date": "2023-12-31",
+          "original_VL_CONTA": 65272000.0,
+          "scale": "MIL",
+          "version": 1,
+          "filing_date": "2024-02-22",
+          "stored_value": 65272000000.0,
+          "selected_value": 65272000000.0,
+          "presented_millions": 65272.0,
+          "source_csv": "dfp_cia_aberta_DRE_con_2023.csv",
+          "source_row": 21203,
+          "source_sha256": "d7ecbeb48b132d9e7480236d410d3587f4bd15efdf738e0b857647e178d3a261"
+        },
+        {
+          "account_code": "3.11",
+          "account_name": "Lucro/Prejuízo Consolidado do Período",
+          "reference_date": "2023-12-31",
+          "original_VL_CONTA": 40554000.0,
+          "scale": "MIL",
+          "version": 1,
+          "filing_date": "2024-02-22",
+          "stored_value": 40554000000.0,
+          "selected_value": 40554000000.0,
+          "presented_millions": 40554.0,
+          "source_csv": "dfp_cia_aberta_DRE_con_2023.csv",
+          "source_row": 21231,
+          "source_sha256": "d7ecbeb48b132d9e7480236d410d3587f4bd15efdf738e0b857647e178d3a261"
+        }
+      ],
+      "assets": 455984000000.0,
+      "liabilities_plus_equity": 455984000000.0,
+      "cash": {
+        "6.05": -7237000000.0,
+        "6.05.01": 24711000000.0,
+        "6.05.02": 17474000000.0
+      }
+    },
+    {
+      "ticker": "ITUB4",
+      "company_id": "BR_CVM_019348",
+      "consolidated": true,
+      "fundamentals": {
+        "revenue": 313221000000.0,
+        "ebit": null,
+        "net_income": 33877000000.0,
+        "equity": 199050000000.0,
+        "cfo": 77493000000.0,
+        "capex": null,
+        "fcf": null
+      },
+      "lineage": [
+        {
+          "account_code": "3.01",
+          "account_name": "Receitas da Intermediação Financeira",
+          "reference_date": "2023-12-31",
+          "original_VL_CONTA": 313221000.0,
+          "scale": "MIL",
+          "version": 1,
+          "filing_date": "2024-02-05",
+          "stored_value": 313221000000.0,
+          "selected_value": 313221000000.0,
+          "presented_millions": 313221.0,
+          "source_csv": "dfp_cia_aberta_DRE_con_2023.csv",
+          "source_row": 27329,
+          "source_sha256": "d7ecbeb48b132d9e7480236d410d3587f4bd15efdf738e0b857647e178d3a261"
+        },
+        {
+          "account_code": "3.05",
+          "account_name": "Resultado Antes dos Tributos sobre o Lucro",
+          "reference_date": "2023-12-31",
+          "original_VL_CONTA": 39700000.0,
+          "scale": "MIL",
+          "version": 1,
+          "filing_date": "2024-02-05",
+          "stored_value": 39700000000.0,
+          "selected_value": 39700000000.0,
+          "presented_millions": 39700.0,
+          "source_csv": "dfp_cia_aberta_DRE_con_2023.csv",
+          "source_row": 27375,
+          "source_sha256": "d7ecbeb48b132d9e7480236d410d3587f4bd15efdf738e0b857647e178d3a261"
+        },
+        {
+          "account_code": "3.09",
+          "account_name": "Lucro/Prejuízo Consolidado do Período",
+          "reference_date": "2023-12-31",
+          "original_VL_CONTA": 33877000.0,
+          "scale": "MIL",
+          "version": 1,
+          "filing_date": "2024-02-05",
+          "stored_value": 33877000000.0,
+          "selected_value": 33877000000.0,
+          "presented_millions": 33877.0,
+          "source_csv": "dfp_cia_aberta_DRE_con_2023.csv",
+          "source_row": 27391,
+          "source_sha256": "d7ecbeb48b132d9e7480236d410d3587f4bd15efdf738e0b857647e178d3a261"
+        }
+      ],
+      "assets": 2543100000000.0,
+      "liabilities_plus_equity": 2543100000000.0,
+      "cash": {
+        "6.05": 12286000000.0,
+        "6.05.01": 104257000000.0,
+        "6.05.02": 116543000000.0
+      }
+    },
+    {
+      "ticker": "RADL3",
+      "company_id": "BR_CVM_005258",
+      "consolidated": true,
+      "fundamentals": {
+        "revenue": 33973790000.0,
+        "ebit": 2080489000.0,
+        "net_income": 1087143000.0,
+        "equity": 6028301000.0,
+        "cfo": 1785327000.0,
+        "capex": -1304581000.0,
+        "fcf": 480746000.0
+      },
+      "lineage": [
+        {
+          "account_code": "3.01",
+          "account_name": "Receita de Venda de Bens e/ou Serviços",
+          "reference_date": "2023-12-31",
+          "original_VL_CONTA": 33973790.0,
+          "scale": "MIL",
+          "version": 1,
+          "filing_date": "2024-03-05",
+          "stored_value": 33973790000.0,
+          "selected_value": 33973790000.0,
+          "presented_millions": 33973.79,
+          "source_csv": "dfp_cia_aberta_DRE_con_2023.csv",
+          "source_row": 28825,
+          "source_sha256": "d7ecbeb48b132d9e7480236d410d3587f4bd15efdf738e0b857647e178d3a261"
+        },
+        {
+          "account_code": "3.05",
+          "account_name": "Resultado Antes do Resultado Financeiro e dos Tributos",
+          "reference_date": "2023-12-31",
+          "original_VL_CONTA": 2080489.0,
+          "scale": "MIL",
+          "version": 1,
+          "filing_date": "2024-03-05",
+          "stored_value": 2080489000.0,
+          "selected_value": 2080489000.0,
+          "presented_millions": 2080.489,
+          "source_csv": "dfp_cia_aberta_DRE_con_2023.csv",
+          "source_row": 28857,
+          "source_sha256": "d7ecbeb48b132d9e7480236d410d3587f4bd15efdf738e0b857647e178d3a261"
+        },
+        {
+          "account_code": "3.11",
+          "account_name": "Lucro/Prejuízo Consolidado do Período",
+          "reference_date": "2023-12-31",
+          "original_VL_CONTA": 1087143.0,
+          "scale": "MIL",
+          "version": 1,
+          "filing_date": "2024-03-05",
+          "stored_value": 1087143000.0,
+          "selected_value": 1087143000.0,
+          "presented_millions": 1087.143,
+          "source_csv": "dfp_cia_aberta_DRE_con_2023.csv",
+          "source_row": 28881,
+          "source_sha256": "d7ecbeb48b132d9e7480236d410d3587f4bd15efdf738e0b857647e178d3a261"
+        }
+      ],
+      "assets": 20094412000.0,
+      "liabilities_plus_equity": 20094412000.0,
+      "cash": {
+        "6.05": -21220000.0,
+        "6.05.01": 433541000.0,
+        "6.05.02": 412321000.0
+      }
+    },
+    {
+      "ticker": "ASAI3",
+      "company_id": "BR_CVM_025372",
+      "consolidated": false,
+      "fundamentals": {
+        "revenue": 66503000000.0,
+        "ebit": 3285000000.0,
+        "net_income": 710000000.0,
+        "equity": 4630000000.0,
+        "cfo": 5963000000.0,
+        "capex": -3285000000.0,
+        "fcf": 2678000000.0
+      },
+      "lineage": [
+        {
+          "account_code": "3.01",
+          "account_name": "Receita de Venda de Bens e/ou Serviços",
+          "reference_date": "2023-12-31",
+          "original_VL_CONTA": 66503000.0,
+          "scale": "MIL",
+          "version": 1,
+          "filing_date": "2024-02-21",
+          "stored_value": 66503000000.0,
+          "selected_value": 66503000000.0,
+          "presented_millions": 66503.0,
+          "source_csv": "dfp_cia_aberta_DRE_ind_2023.csv",
+          "source_row": 10739,
+          "source_sha256": "d7ecbeb48b132d9e7480236d410d3587f4bd15efdf738e0b857647e178d3a261"
+        },
+        {
+          "account_code": "3.05",
+          "account_name": "Resultado Antes do Resultado Financeiro e dos Tributos",
+          "reference_date": "2023-12-31",
+          "original_VL_CONTA": 3285000.0,
+          "scale": "MIL",
+          "version": 1,
+          "filing_date": "2024-02-21",
+          "stored_value": 3285000000.0,
+          "selected_value": 3285000000.0,
+          "presented_millions": 3285.0,
+          "source_csv": "dfp_cia_aberta_DRE_ind_2023.csv",
+          "source_row": 10765,
+          "source_sha256": "d7ecbeb48b132d9e7480236d410d3587f4bd15efdf738e0b857647e178d3a261"
+        },
+        {
+          "account_code": "3.11",
+          "account_name": "Lucro/Prejuízo do Período",
+          "reference_date": "2023-12-31",
+          "original_VL_CONTA": 710000.0,
+          "scale": "MIL",
+          "version": 1,
+          "filing_date": "2024-02-21",
+          "stored_value": 710000000.0,
+          "selected_value": 710000000.0,
+          "presented_millions": 710.0,
+          "source_csv": "dfp_cia_aberta_DRE_ind_2023.csv",
+          "source_row": 10789,
+          "source_sha256": "d7ecbeb48b132d9e7480236d410d3587f4bd15efdf738e0b857647e178d3a261"
+        }
+      ],
+      "assets": 43177000000.0,
+      "liabilities_plus_equity": 43177000000.0,
+      "cash": {
+        "6.05": -383000000.0,
+        "6.05.01": 5842000000.0,
+        "6.05.02": 5459000000.0
+      }
+    }
+  ],
+  "quarterly": [
+    {
+      "quarter": 1,
+      "reference_date": "2023-03-31",
+      "value_ytd": 139068000000.0,
+      "selected_value": 139068000000.0,
+      "transformation": "reported_quarter"
+    },
+    {
+      "quarter": 2,
+      "reference_date": "2023-06-30",
+      "value_ytd": 252908000000.0,
+      "selected_value": 113840000000.0,
+      "transformation": "reported_quarter"
+    },
+    {
+      "quarter": 3,
+      "reference_date": "2023-09-30",
+      "value_ytd": 377736000000.0,
+      "selected_value": 124828000000.0,
+      "transformation": "reported_quarter"
+    },
+    {
+      "quarter": 4,
+      "reference_date": "2023-12-31",
+      "value_ytd": 511994000000.0,
+      "selected_value": 134258000000.0,
+      "transformation": "ytd_difference"
+    }
+  ],
+  "b3": [
+    {
+      "ticker": "PETR4",
+      "date": "2023-01-02",
+      "open": 23.54,
+      "high": 23.81,
+      "low": 22.8,
+      "close_raw": 22.92,
+      "quantity": 78424700,
+      "volume": 1811378585.0,
+      "source_line": 261
+    },
+    {
+      "ticker": "VALE3",
+      "date": "2023-01-02",
+      "open": 88.68,
+      "high": 89.9,
+      "low": 88.53,
+      "close_raw": 89.4,
+      "quantity": 12783800,
+      "volume": 1143137603.0,
+      "source_line": 324
+    },
+    {
+      "ticker": "PETR4",
+      "date": "2023-06-30",
+      "open": 31.0,
+      "high": 31.08,
+      "low": 29.32,
+      "close_raw": 29.53,
+      "quantity": 104262900,
+      "volume": 3119757550.0,
+      "source_line": 203894
+    },
+    {
+      "ticker": "VALE3",
+      "date": "2023-12-28",
+      "open": 77.0,
+      "high": 77.46,
+      "low": 76.75,
+      "close_raw": 77.2,
+      "quantity": 16545800,
+      "volume": 1277962001.0,
+      "source_line": 1351639
+    }
+  ],
+  "pit": "PETR4 FY2023 v2 excluded before filing_date 2024-03-25; absent older versions not invented",
+  "eps_itub4": 3.38,
+  "raw_period_return_pct": 62.47818499127399,
+  "price_validation": {
+    "total_records": 1488,
+    "missing_values": 0,
+    "negative_prices": 0,
+    "negative_volume": 0,
+    "invalid_high_low": 0,
+    "open_out_of_bounds": 0,
+    "close_out_of_bounds": 0,
+    "duplicate_keys": 0,
+    "is_valid": true
+  },
+  "status": "PASS"
+}

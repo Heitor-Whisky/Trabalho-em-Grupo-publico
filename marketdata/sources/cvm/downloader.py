@@ -6,6 +6,7 @@ from typing import Dict, List, Optional
 
 from marketdata.config import AppConfig, load_config
 from marketdata.sources.base import BaseDownloader, DownloadResult
+from marketdata.sources.cvm.validation import package_validator
 
 logger = logging.getLogger(__name__)
 
@@ -31,20 +32,26 @@ class CVMDownloader:
     def download_fca(self, year: int, force: bool = False) -> DownloadResult:
         """Download FCA cadastral form ZIP for a given year."""
         url = self.config.sources.cvm_fca_pattern.format(year=year)
-        dest = self.config.storage.raw_dir / "cvm" / "fca" / f"fca_cia_aberta_{year}.zip"
+        dest = (
+            self.config.storage.raw_dir / "cvm" / "fca" / f"fca_cia_aberta_{year}.zip"
+        )
         return self.downloader.download_file(url, dest, force=force, is_zip=True)
 
     def download_dfp(self, year: int, force: bool = False) -> DownloadResult:
         """Download DFP annual statements ZIP for a given year."""
         url = self.config.sources.cvm_dfp_pattern.format(year=year)
-        dest = self.config.storage.raw_dir / "cvm" / "dfp" / f"dfp_cia_aberta_{year}.zip"
-        return self.downloader.download_file(url, dest, force=force, is_zip=True)
+        dest = (
+            self.config.storage.raw_dir / "cvm" / "dfp" / f"dfp_cia_aberta_{year}.zip"
+        )
+        return self.downloader.download_file(url, dest, force=force, is_zip=True, content_validator=package_validator(dest.name))
 
     def download_itr(self, year: int, force: bool = False) -> DownloadResult:
         """Download ITR quarterly statements ZIP for a given year."""
         url = self.config.sources.cvm_itr_pattern.format(year=year)
-        dest = self.config.storage.raw_dir / "cvm" / "itr" / f"itr_cia_aberta_{year}.zip"
-        return self.downloader.download_file(url, dest, force=force, is_zip=True)
+        dest = (
+            self.config.storage.raw_dir / "cvm" / "itr" / f"itr_cia_aberta_{year}.zip"
+        )
+        return self.downloader.download_file(url, dest, force=force, is_zip=True, content_validator=package_validator(dest.name))
 
     def download_all(
         self,
@@ -58,17 +65,21 @@ class CVMDownloader:
         """Download CAD and all DFP, ITR, FCA files for the specified year range."""
         start = start_year or self.config.period.start_year
         end = end_year or self.config.period.end_year
-        results: List[DownloadResult] = []
+        if start > end:
+            raise ValueError("Invalid download year range")
+        from concurrent.futures import ThreadPoolExecutor
+        from functools import partial
 
-        logger.info("Downloading CVM registration dataset...")
-        results.append(self.download_cad(force=force))
-
-        for y in range(start, end + 1):
-            if include_fca:
-                results.append(self.download_fca(y, force=force))
-            if include_dfp:
-                results.append(self.download_dfp(y, force=force))
-            if include_itr:
-                results.append(self.download_itr(y, force=force))
-
-        return results
+        jobs = [partial(self.download_cad, force=force)]
+        for year in range(start, end + 1):
+            for enabled, download in [
+                (include_fca, self.download_fca),
+                (include_dfp, self.download_dfp),
+                (include_itr, self.download_itr),
+            ]:
+                if enabled:
+                    jobs.append(partial(download, year, force=force))
+        with ThreadPoolExecutor(
+            max_workers=self.config.network.max_concurrent_downloads
+        ) as executor:
+            return list(executor.map(lambda job: job(), jobs))

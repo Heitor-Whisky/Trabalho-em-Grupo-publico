@@ -1,0 +1,180 @@
+"""Regenerate every selected company from local canonical caches, without downloads."""
+import argparse
+import hashlib
+import json
+from concurrent.futures import ProcessPoolExecutor, as_completed
+from pathlib import Path
+
+import polars as pl
+
+from marketdata.services.quarterly_research import QuarterlyResearch, dump, save_table
+from marketdata.services.advanced_research import AdvancedResearch
+from marketdata.services.research_conventions import ResearchConventions
+from marketdata.services.analytical_export import integrate_analytical
+from marketdata.utils.files import compute_file_sha256
+
+ENGINES = {'basic': QuarterlyResearch, 'advanced': AdvancedResearch, 'conventions': ResearchConventions}
+KEYS = ['company_id', 'reference_date', 'variable']
+
+
+def _company_partition(engine, config, accounts, documents, company, destination, stage_signature, preserve_source=None):
+    service=(ENGINES[engine](config,preserve_source=preserve_source) if engine=='conventions' else ENGINES[engine](config))
+    docs=pl.scan_parquet(documents).filter(pl.col('company_id')==company).collect().to_dicts()
+    if not docs:raise ValueError('No document metadata for selected company '+company)
+    rows=pl.scan_parquet(accounts).filter(pl.col('company_id')==company).collect().to_dicts()
+    result=[]
+    for obs in service.observations(docs):result.extend(service.transform(rows,docs,obs))
+    frame=pl.DataFrame(result,infer_schema_length=None)
+    if not frame.height or frame.select(KEYS).is_duplicated().any():raise ValueError('Invalid analytical partition: '+company)
+    dest=Path(destination);save_table(dest,frame)
+    return company,{'signature':stage_signature,'hash':compute_file_sha256(dest),'rows':frame.height}
+
+
+def signature(payload):
+    return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
+
+
+def regenerate(config_path, policy_path=None):
+    config_path = Path(config_path)
+    cfg = json.loads(config_path.read_text(encoding='utf8'))
+    if policy_path is not None:
+        cfg['comparability_policy'] = str(policy_path)
+    root = Path(cfg['output'])
+    inputs = [Path(cfg['selection']), Path(cfg['documents']), config_path]
+    if cfg.get('integration',{}).get('dependency_contract'):
+        inputs.append(Path(cfg['integration']['dependency_contract']))
+    if cfg.get('comparability_policy'):
+        from marketdata.analytics.comparability_policy import ComparabilityPolicy
+        ComparabilityPolicy.load(cfg['comparability_policy'])
+        inputs.append(Path(cfg['comparability_policy']))
+    for stage in cfg['stages']:
+        inputs.extend([Path(stage['config']), Path(stage['accounts'])])
+        settings = json.loads(Path(stage['config']).read_text(encoding='utf8'))
+        from marketdata.services.quarterly_research import mapping_source_paths
+        if settings.get('dictionary'):
+            inputs.extend(mapping_source_paths(json.loads(Path(settings['dictionary']).read_text(encoding='utf8'))))
+        inputs.extend(Path(settings[k]) for k in ['dictionary', 'accounting_breaks', 'account_controls', 'documentary_evidence', 'comparability_policy', 'disclosed_values','documentary_accounts','documentary_metadata_catalog'] if settings.get(k))
+        if settings.get('documentary_metadata_catalog'):
+            from marketdata.services.documentary_metadata import DocumentaryMetadata
+            inputs.extend(DocumentaryMetadata(settings['documentary_metadata_catalog']).source_paths)
+        if settings.get('documentary_accounts'):
+            from marketdata.services.documentary_accounts import DocumentaryAccounts
+            inputs.extend(DocumentaryAccounts(settings['documentary_accounts']).source_paths)
+        if settings.get('disclosed_values'):
+            from marketdata.analytics.disclosed_values import DisclosedValues
+            inputs.extend(DisclosedValues.load(settings['disclosed_values']).source_paths)
+    if any(p.resolve() == root.resolve() or root.resolve() in p.resolve().parents for p in inputs if p != config_path):
+        raise ValueError('Output must be separate from frozen inputs')
+    root.mkdir(parents=True, exist_ok=True)
+    hashes = {str(p): compute_file_sha256(p) for p in inputs}
+    selection = pl.read_parquet(cfg['selection'])
+    if selection['company_id'].null_count() or selection['company_id'].is_duplicated().any():
+        raise ValueError('Selection requires unique, non-null company identifiers')
+    selected = sorted(selection['company_id'].to_list())
+    documents = pl.read_parquet(cfg['documents']).partition_by('company_id', as_dict=True)
+    code = {str(p): compute_file_sha256(p) for p in [Path(__file__), *Path('marketdata/analytics').glob('*.py'),
+        *Path('marketdata/services').glob('*.py')]}
+    run_id = signature({'config': cfg, 'inputs': hashes, 'code': code})
+    identity_path = root / 'execution_identity.json'
+    if identity_path.exists() and json.loads(identity_path.read_text())['run_id'] != run_id:
+        raise ValueError('Execution inputs/code changed; choose a new output directory')
+    dump(identity_path, {'run_id': run_id, 'inputs': hashes, 'code': code, 'config': cfg})
+    finished = {}
+    summaries = []
+    for stage in cfg['stages']:
+        name = stage['name']
+        settings = json.loads(Path(stage['config']).read_text(encoding='utf8'))
+        settings['output'] = str(root / name)
+        if cfg.get('comparability_policy'):
+            settings['comparability_policy'] = cfg['comparability_policy']
+        if settings.get('preserve_variables'):
+            dependency = stage.get('preserve_stage')
+            if dependency not in finished:
+                raise ValueError('Preserved variants require a freshly regenerated preceding stage')
+            settings['preserve_from'] = str(finished[dependency])
+        else:
+            settings.pop('preserve_from', None)
+        active_config = root / (name + '_config.json')
+        dump(active_config, settings)
+        workers=int(cfg.get('workers',1))
+        if not 1<=workers<=8:raise ValueError('workers must be between 1 and 8')
+        scoped_preservation=stage['engine']=='conventions' and bool(settings.get('preserve_variables'))
+        service = ENGINES[stage['engine']](active_config) if workers==1 and not scoped_preservation else None
+        stage_signature = signature({'run': run_id, 'stage': stage, 'config': settings,
+            'preserved_hash': compute_file_sha256(Path(settings['preserve_from'])) if settings.get('preserve_from') else None})
+        accounts = pl.read_parquet(stage['accounts']).filter(pl.col('company_id').is_in(selected)).partition_by('company_id', as_dict=True) if workers==1 else {}
+        checkpoint = root / name / 'regeneration_checkpoints.json'
+        state = json.loads(checkpoint.read_text()) if checkpoint.exists() else {}
+        reused = 0
+        pending=[]
+        for n, company in enumerate(selected, 1):
+            dest = root / name / 'companies' / (company + '.parquet')
+            previous = state.get(company, {})
+            if previous.get('signature') == stage_signature and dest.exists() and previous.get('hash') == compute_file_sha256(dest):
+                reused += 1
+                continue
+            if workers>1:
+                pending.append((company,dest))
+                continue
+            if (company,) not in documents:
+                raise ValueError(f'No document metadata for selected company {company}')
+            docs = documents[(company,)].to_dicts()
+            rows = accounts.get((company,), pl.DataFrame()).to_dicts()
+            if scoped_preservation:
+                service=ENGINES[stage['engine']](active_config,preserve_source=root/stage['preserve_stage']/'companies'/(company+'.parquet'))
+            result = []
+            for obs in service.observations(docs):
+                result.extend(service.transform(rows, docs, obs))
+            frame = pl.DataFrame(result, infer_schema_length=None)
+            if not frame.height or frame.select(KEYS).is_duplicated().any():
+                raise ValueError(f'Empty or duplicate analytical output: {company}')
+            save_table(dest, frame)
+            state[company] = {'signature': stage_signature, 'hash': compute_file_sha256(dest), 'rows': frame.height}
+            dump(checkpoint, state)
+            if n % 10 == 0 or n == len(selected):
+                print(name, n, '/', len(selected), flush=True)
+        if pending:
+            with ProcessPoolExecutor(max_workers=workers) as executor:
+                tasks=[executor.submit(_company_partition,stage['engine'],active_config,stage['accounts'],cfg['documents'],company,str(dest),stage_signature,
+                    str(root/stage['preserve_stage']/'companies'/(company+'.parquet')) if settings.get('preserve_variables') else None) for company,dest in pending]
+                for n,future in enumerate(as_completed(tasks),1):
+                    company,receipt=future.result();state[company]=receipt;dump(checkpoint,state)
+                    print(name,n+reused,'/',len(selected),company,flush=True)
+        dest = root / name / 'full_fundamentals.parquet'
+        # Lazy concatenation avoids holding all detailed lineage in RAM.
+        scans = [pl.scan_parquet(root / name / 'companies' / (c + '.parquet')) for c in selected]
+        tmp = dest.with_suffix('.partial.parquet')
+        pl.concat(scans, how='diagonal_relaxed').sink_parquet(tmp, compression='zstd',
+            row_group_size=2048, data_page_size=1024*1024)
+        tmp.replace(dest)
+        finished[name] = dest
+        summaries.append({'stage': name, 'companies': len(selected), 'reused': reused,
+            'recomputed': len(selected) - reused, 'sha256': compute_file_sha256(dest)})
+        del accounts
+    integration = cfg['integration']
+    result = integrate_analytical(finished[integration['current']],
+        {label: finished[name] for label, name in integration['additional'].items()},
+        root / 'analytical_long.parquet', root / 'analytical_wide.parquet', integration.get('dependency_contract'))
+    for p, h in hashes.items():
+        if compute_file_sha256(Path(p)) != h:
+            raise ValueError(f'Frozen input changed during execution: {p}')
+    for p,h in code.items():
+        if compute_file_sha256(Path(p))!=h:
+            raise ValueError(f'Code changed during execution: {p}; choose a fresh signed run')
+    manifest = {'run_id': run_id, 'inputs': hashes, 'code': code, 'stages': summaries,
+        'integration': result, 'selection_count': len(selected), 'downloads': False, 'old_indicator_fallback': False}
+    dump(root / 'regeneration_manifest.json', manifest)
+    print(json.dumps({'stages': summaries, 'integration': {k:v for k,v in result.items() if k != 'legacy_catalog'}}), flush=True)
+    return manifest
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('config', type=Path)
+    parser.add_argument('--policy', type=Path, help='Explicit external comparability policy for every stage')
+    args = parser.parse_args()
+    regenerate(args.config, args.policy)
+
+
+if __name__ == '__main__':
+    main()

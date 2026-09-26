@@ -26,7 +26,9 @@ def test_duckdb_views_queries(populated_env):
     assert pr.to_dicts()[0]["close_raw"] == 22.92
 
     # 3. Test v_latest_financials
-    lf = db.query("SELECT * FROM v_latest_financials WHERE company_id = 'BR_CVM_009512' AND statement_type = 'DRE';")
+    lf = db.query(
+        "SELECT * FROM v_latest_financials WHERE company_id = 'BR_CVM_009512' AND statement_type = 'DRE';"
+    )
     assert len(lf) == 1
     assert lf.to_dicts()[0]["account_code"] == "3.01"
 
@@ -36,7 +38,9 @@ def test_duckdb_views_queries(populated_env):
     assert af.to_dicts()[0]["revenue"] == 500000.0
 
     # 5. Test direct SQL aggregates
-    agg = db.query("SELECT ticker, SUM(volume) as tot_vol FROM prices_daily GROUP BY ticker;")
+    agg = db.query(
+        "SELECT ticker, SUM(volume) as tot_vol FROM prices_daily GROUP BY ticker;"
+    )
     assert len(agg) == 1
     assert agg.to_dicts()[0]["tot_vol"] == 1811378585.0
 

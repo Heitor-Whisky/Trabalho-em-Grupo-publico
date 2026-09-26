@@ -16,12 +16,30 @@ from marketdata.validation.financials import validate_balance_sheet_equation
 from marketdata.validation.prices import validate_prices_dataframe
 
 
+def _check_downloads(results):
+    failed = [r.to_dict() for r in results if not r.success]
+    if failed:
+        raise RuntimeError(f"Downloads failed: {failed}")
+
+
 def setup_logging(level_name: str = "INFO") -> None:
     """Configure console and file logging."""
+    from logging.handlers import RotatingFileHandler
+
+    cfg = load_config()
+    target = cfg.logging.file
+    if not target.is_absolute():
+        target = cfg.storage.base_dir.parent / target
+    target.parent.mkdir(parents=True, exist_ok=True)
     logging.basicConfig(
-        level=getattr(logging, level_name.upper(), logging.INFO),
-        format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
-        handlers=[logging.StreamHandler(sys.stdout)],
+        level=getattr(logging, cfg.logging.level.upper(), logging.INFO),
+        format=cfg.logging.format,
+        handlers=[
+            logging.StreamHandler(sys.stdout),
+            RotatingFileHandler(
+                target, maxBytes=5_000_000, backupCount=3, encoding="utf-8"
+            ),
+        ],
     )
 
 
@@ -36,7 +54,10 @@ def cmd_download_cvm(args: argparse.Namespace) -> None:
         s_year = args.start_year or config.period.start_year
         e_year = args.end_year or config.period.end_year
         print(f"Downloading CVM data from {s_year} to {e_year}...")
-        runner.cvm_downloader.download_all(start_year=s_year, end_year=e_year, force=args.force)
+        results = runner.cvm_downloader.download_all(
+            start_year=s_year, end_year=e_year, force=args.force
+        )
+        _check_downloads(results)
     print("CVM download completed.")
 
 
@@ -51,7 +72,10 @@ def cmd_download_b3(args: argparse.Namespace) -> None:
         s_year = args.start_year or config.period.start_year
         e_year = args.end_year or config.period.end_year
         print(f"Downloading B3 COTAHIST from {s_year} to {e_year}...")
-        runner.b3_downloader.download_years(start_year=s_year, end_year=e_year, force=args.force)
+        results = runner.b3_downloader.download_years(
+            start_year=s_year, end_year=e_year, force=args.force
+        )
+        _check_downloads(results)
     print("B3 download completed.")
 
 
@@ -64,62 +88,47 @@ def cmd_update(args: argparse.Namespace) -> None:
     tickers = set(config.sample_tickers) if args.sample_only else None
 
     print(f"Starting incremental update for years {s_year}-{e_year}...")
-    runner.update(start_year=s_year, end_year=e_year, tickers=tickers, force_download=args.force)
+    runner.update(
+        start_year=s_year, end_year=e_year, tickers=tickers, force_download=args.force
+    )
 
-    # Refresh DuckDB
-    db = DatabaseManager(config)
-    db.refresh_views()
     print("Incremental update successfully completed. Database refreshed.")
 
 
 def cmd_build_financials(args: argparse.Namespace) -> None:
-    """Build bronze and silver financial statements."""
-    config = load_config()
-    bronze = BronzePipeline(config)
-    silver = SilverPipeline(config)
-
-    print("Building bronze financial statements...")
-    bronze.process_statements(force=args.force)
-    bronze.process_shares(force=args.force)
-
-    print("Consolidating silver financial statements and shares...")
-    silver.build_financial_statements()
-    silver.build_shares_outstanding()
-
-    db = DatabaseManager(config)
-    db.refresh_views()
-    print("Financial statements build finished.")
+    """Rebuild a complete generation so financial and price identities stay consistent."""
+    cmd_rebuild_local(args)
 
 
 def cmd_build_prices(args: argparse.Namespace) -> None:
-    """Build bronze and silver quotation prices."""
-    config = load_config()
-    bronze = BronzePipeline(config)
-    silver = SilverPipeline(config)
-    tickers = set(config.sample_tickers) if args.sample_only else None
-
-    print("Building bronze COTAHIST...")
-    bronze.process_cotahist(tickers=tickers, force=args.force)
-
-    print("Consolidating silver prices_daily...")
-    silver.build_prices_daily()
-
-    db = DatabaseManager(config)
-    db.refresh_views()
-    print("Quotation prices build finished.")
+    cmd_rebuild_local(args)
 
 
 def cmd_build_fundamentals(args: argparse.Namespace) -> None:
-    """Calculate quarterly standalone financials and derive fundamental metrics."""
+    cmd_rebuild_local(args)
+
+
+def cmd_rebuild_local(args: argparse.Namespace) -> None:
     config = load_config()
-    gold = GoldPipeline(config)
+    sample = getattr(args, "sample_only", False)
+    tickers = set(config.sample_tickers) if sample else None
+    # Preserve an existing explicit sample scope for legacy financial-only commands.
+    if args.command in ["build-financials", "build-fundamentals"]:
+        import json
 
-    print("Building quarterly standalone and fundamentals...")
-    gold.run_all()
-
-    db = DatabaseManager(config)
-    db.refresh_views()
-    print("Fundamentals build finished.")
+        pointer = config.storage.base_dir / "current.json"
+        if pointer.exists():
+            manifest = json.loads(
+                Path(json.loads(pointer.read_text())["manifest"]).read_text(
+                    encoding="utf-8"
+                )
+            )
+            tickers = (
+                set(manifest["tickers"])
+                if manifest.get("tickers") is not None
+                else None
+            )
+    PipelineRunner(config).rebuild_local(tickers=tickers)
 
 
 def cmd_validate(args: argparse.Namespace) -> None:
@@ -148,7 +157,9 @@ def cmd_validate(args: argparse.Namespace) -> None:
         for k, v in f_report.summary().items():
             print(f"  - {k}: {v}")
     else:
-        print("\n[BALANCE SHEET EQUATION VALIDATION] gold/fundamentals.parquet not found.")
+        print(
+            "\n[BALANCE SHEET EQUATION VALIDATION] gold/fundamentals.parquet not found."
+        )
 
     print("\nValidation report finished.")
 
@@ -163,7 +174,14 @@ def cmd_status(args: argparse.Namespace) -> None:
     print(f"Database path:    {config.storage.database_path.resolve()}")
 
     print("\n[RAW STORAGE FILES]")
-    for sub in ["cvm/cad", "cvm/fca", "cvm/dfp", "cvm/itr", "cvm/legacy", "b3/cotahist"]:
+    for sub in [
+        "cvm/cad",
+        "cvm/fca",
+        "cvm/dfp",
+        "cvm/itr",
+        "cvm/legacy",
+        "b3/cotahist",
+    ]:
         p = config.storage.raw_dir / sub
         files = list(p.glob("*.*")) if p.exists() else []
         total_size = sum(f.stat().st_size for f in files)
@@ -188,14 +206,109 @@ def cmd_status(args: argparse.Namespace) -> None:
             print(f"  {p.name:30}: (error reading)")
 
 
+def cmd_gui(args: argparse.Namespace) -> None:
+    """Launch Streamlit Web Graphical User Interface."""
+    import subprocess
+    from pathlib import Path
+
+    app_path = Path(__file__).parent.parent / "ui" / "app.py"
+    if not app_path.exists():
+        print(f"Error: GUI entrypoint not found at {app_path}")
+        sys.exit(1)
+
+    port = args.port or 8501
+    cmd = [
+        sys.executable,
+        "-m",
+        "streamlit",
+        "run",
+        str(app_path),
+        f"--server.port={port}",
+    ]
+    if args.headless:
+        cmd.append("--server.headless=true")
+
+    print(f"Launching Streamlit MarketData GUI on http://localhost:{port}...")
+    try:
+        subprocess.run(cmd, check=True)
+    except KeyboardInterrupt:
+        print("\nGUI stopped by user.")
+
+
 def main() -> None:
     """CLI entrypoint."""
-    setup_logging()
     parser = argparse.ArgumentParser(
         prog="marketdata",
         description="Official B3 and CVM Brazilian financial data pipeline and query interface",
     )
     subparsers = parser.add_subparsers(dest="command", help="Command to execute")
+    p_continuity = subparsers.add_parser('audit-continuity', help='Audit an external expected grid and selected local fundamentals; no imputation or downloads')
+    p_continuity.add_argument('config', type=Path)
+    p_continuity.add_argument('output', type=Path)
+    p_continuity.add_argument('--no-resume', action='store_true', help='Require a new output directory')
+    p_derived = subparsers.add_parser('regenerate-derived', help='Recompute configured local analytical layers in an isolated output')
+    p_derived.add_argument('config', type=Path)
+    p_derived.add_argument('--policy', type=Path, help='Versioned external comparability policy shared by every stage')
+    p_extract = subparsers.add_parser("extract", help="Standalone CVM/B3/Yahoo request; no research reference needed")
+    p_extract.add_argument("request", type=Path, help="JSON source/identifiers/start/end/options")
+    p_extract.add_argument("--workspace", type=Path, default=Path("data/extractions"))
+    p_extract.add_argument("--raw-dir", action="append", default=[], type=Path)
+    p_extract.add_argument("--offline", action="store_true")
+    p_extract.add_argument("--refresh", action="store_true", help="New Yahoo snapshot; previous responses preserved")
+    p_extract.add_argument("--output", type=Path)
+    p_extract.add_argument("--format", choices=["csv", "parquet", "xlsx"], default="parquet")
+    p_local = subparsers.add_parser("export-snapshot", help="Export an existing immutable extraction snapshot without network")
+    p_local.add_argument("snapshot", type=Path)
+    p_local.add_argument("output", type=Path)
+    p_local.add_argument("--format", choices=["csv", "parquet", "xlsx"], default="parquet")
+    p_reported = subparsers.add_parser('reported-query', help='Filter reported concepts from a verified CVM snapshot; no derivation or downloads')
+    p_reported.add_argument('snapshot', type=Path)
+    p_reported.add_argument('output', type=Path)
+    p_reported.add_argument('--concept', action='append')
+    p_reported.add_argument('--regime', choices=['both','consolidated','individual'], default='both')
+    p_reported.add_argument('--format', choices=['csv','parquet'], default='parquet')
+    p_prepare = subparsers.add_parser('prepare-research', help='Treat completed local partitions using an external research policy; no downloads')
+    p_prepare.add_argument('config', type=Path)
+
+    p_ref = subparsers.add_parser("reference", help="Reconcile external XLSX; dry run by default, no downloads")
+    p_ref.add_argument("path", type=Path)
+    p_ref.add_argument("--start", required=True, help="YYYY-MM-DD")
+    p_ref.add_argument("--end", required=True, help="YYYY-MM-DD")
+    p_ref.add_argument("--selection-column", default="incluir_amostra_principal")
+    p_ref.add_argument("--output", type=Path, help="Export local research tables to a new ZIP file")
+    p_ref.add_argument("--format", choices=["Parquet", "CSV internacional", "Excel"], default="Parquet")
+    p_ref.add_argument("--versions", choices=["all", "latest", "as_of"], default="all")
+    p_ref.add_argument("--as-of-date")
+    p_ref.add_argument("--historical-identifiers", type=Path, help="External validated historical CVM aliases JSON")
+    p_ref.add_argument("--treated", action="store_true", help="Include canonical analytical values, restrictions and origin lineage")
+    p_ref.add_argument('--raw-manifest', type=Path, help='Reuse validated files from a separate completed research run')
+    p_ref.add_argument('--documents', nargs='+', choices=['ITR','DFP'], default=['ITR','DFP'])
+    p_ref.add_argument("--details", action="store_true", help="Include complete task and identifier lists in JSON")
+    p_ref.add_argument("--from-raw", action="store_true", help="Extract selected records from existing local ZIPs instead of the active generation")
+    p_research = subparsers.add_parser("research", help="Isolated resumable research run with pilot gate")
+    p_research.add_argument("path", type=Path)
+    p_research.add_argument("--start", required=True)
+    p_research.add_argument("--end", required=True)
+    p_research.add_argument("--output", type=Path, required=True)
+    p_research.add_argument("--pilot", type=Path, required=True, help="External pilot case specification JSON")
+    p_research.add_argument("--no-download", action="store_true")
+    p_research.add_argument('--historical-identifiers', type=Path)
+
+    # gui
+    p_gui = subparsers.add_parser(
+        "gui", help="Launch Streamlit Web Graphical User Interface"
+    )
+    p_gui.add_argument(
+        "--port",
+        type=int,
+        default=8501,
+        help="Port to run Streamlit on (default: 8501)",
+    )
+    p_gui.add_argument(
+        "--headless",
+        action="store_true",
+        help="Run in headless mode without opening browser",
+    )
 
     # download-cvm
     p_cvm = subparsers.add_parser("download-cvm", help="Download CVM open data files")
@@ -205,43 +318,158 @@ def main() -> None:
     p_cvm.add_argument("--force", action="store_true", help="Force re-download")
 
     # download-b3
-    p_b3 = subparsers.add_parser("download-b3", help="Download B3 COTAHIST quotation files")
+    p_b3 = subparsers.add_parser(
+        "download-b3", help="Download B3 COTAHIST quotation files"
+    )
     p_b3.add_argument("--year", type=int, help="Single year to download")
     p_b3.add_argument("--start-year", type=int, help="Starting year")
     p_b3.add_argument("--end-year", type=int, help="Ending year")
     p_b3.add_argument("--force", action="store_true", help="Force re-download")
 
+    p_rebuild = subparsers.add_parser(
+        "rebuild-local",
+        help="Rebuild existing raw data as a verified generation, without downloading",
+    )
+    p_rebuild.add_argument("--sample-only", action="store_true")
+
     # update
-    p_upd = subparsers.add_parser("update", help="Run full incremental update (download, bronze, silver, gold)")
+    p_upd = subparsers.add_parser(
+        "update", help="Run full incremental update (download, bronze, silver, gold)"
+    )
     p_upd.add_argument("--start-year", type=int, help="Starting year")
     p_upd.add_argument("--end-year", type=int, help="Ending year")
-    p_upd.add_argument("--sample-only", action="store_true", help="Filter COTAHIST for sample tickers only")
+    p_upd.add_argument(
+        "--sample-only",
+        action="store_true",
+        help="Filter COTAHIST for sample tickers only",
+    )
     p_upd.add_argument("--force", action="store_true", help="Force reprocessing")
 
     # build-financials
-    p_bf = subparsers.add_parser("build-financials", help="Process and consolidate financial statements")
+    p_bf = subparsers.add_parser(
+        "build-financials", help="Process and consolidate financial statements"
+    )
     p_bf.add_argument("--force", action="store_true", help="Force reprocessing")
 
     # build-prices
-    p_bp = subparsers.add_parser("build-prices", help="Process and consolidate quotation prices")
-    p_bp.add_argument("--sample-only", action="store_true", help="Filter COTAHIST for sample tickers only")
+    p_bp = subparsers.add_parser(
+        "build-prices", help="Process and consolidate quotation prices"
+    )
+    p_bp.add_argument(
+        "--sample-only",
+        action="store_true",
+        help="Filter COTAHIST for sample tickers only",
+    )
     p_bp.add_argument("--force", action="store_true", help="Force reprocessing")
 
     # build-fundamentals
-    p_fund = subparsers.add_parser("build-fundamentals", help="Build quarterly standalone and derived fundamentals")
+    p_fund = subparsers.add_parser(
+        "build-fundamentals", help="Build quarterly standalone and derived fundamentals"
+    )
 
     # validate
-    subparsers.add_parser("validate", help="Run automated data sanity and accounting validation checks")
+    subparsers.add_parser(
+        "validate", help="Run automated data sanity and accounting validation checks"
+    )
 
     # status
-    subparsers.add_parser("status", help="Show infrastructure storage and database status")
+    subparsers.add_parser(
+        "status", help="Show infrastructure storage and database status"
+    )
 
     args = parser.parse_args()
+    if args.command == 'audit-continuity':
+        import json
+        from marketdata.services.fundamental_continuity import run_configured
+        result = run_configured(args.config, args.output, resume=not args.no_resume)
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return
+    if args.command == 'reported-query':
+        import json
+        from marketdata.services.extraction_service import ExtractionBundle
+        from marketdata.services.reported_fundamentals import ReportedFundamentals
+        from marketdata.services.analytical_export import export_bytes
+        bundle = ExtractionBundle.load(args.snapshot)
+        if 'statements' not in bundle.tables:
+            raise ValueError('Selecione um snapshot CVM com demonstrações reportadas')
+        frame = ReportedFundamentals().query(bundle.tables['statements'], regime=args.regime, concepts=args.concept)
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        with args.output.open('xb') as handle:
+            handle.write(export_bytes(frame, args.format))
+        print(json.dumps({'rows': frame.height, 'regime': args.regime, 'concepts': args.concept,
+            'source_snapshot': str(args.snapshot), 'output': str(args.output), 'derived': False},ensure_ascii=False))
+        return
+    if args.command == 'regenerate-derived':
+        from marketdata.services.derived_regeneration import regenerate
+        regenerate(args.config, args.policy)
+        return
+    if args.command in {"extract", "export-snapshot"}:
+        import json
+        from marketdata.services.extraction_service import ExtractionRequest, ExtractionService, ExtractionBundle
+        if args.command == "extract":
+            request = ExtractionRequest.model_validate_json(args.request.read_text(encoding="utf-8-sig"))
+            bundle = ExtractionService(args.workspace, args.raw_dir).run(request, offline=args.offline, refresh=args.refresh)
+        else:
+            bundle = ExtractionBundle.load(args.snapshot)
+        if args.output:
+            payload = bundle.export_bytes(args.format)
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            with args.output.open("xb") as handle:
+                handle.write(payload)
+        print(json.dumps({"snapshot": str(bundle.path), "counts": {name: table.height for name, table in bundle.tables.items()},
+                          "coverage": bundle.tables.get("coverage").to_dicts()}, ensure_ascii=False, default=str, indent=2))
+        return
+    if args.command == 'prepare-research':
+        from marketdata.services.research_preparation import ResearchPreparation
+        ResearchPreparation(args.config).execute()
+        return
+    if args.command == "research":
+        import json
+        from marketdata.services.research_run import ResearchRun
+        run=ResearchRun(args.path,args.output,args.start,args.end,historical_path=args.historical_identifiers)
+        try:
+            print(json.dumps(run.execute(json.loads(args.pilot.read_text(encoding="utf8")),download=not args.no_download),ensure_ascii=True))
+        finally:
+            run.close()
+        return
+    if args.command == "reference":
+        import json
+        from marketdata.services.reference_service import ReferenceService
+        from marketdata.services.export_service import ExportService
+        service = ReferenceService()
+        try:
+            reference = service.load(args.path, args.selection_column, historical_path=args.historical_identifiers, raw_manifest_path=args.raw_manifest)
+            plan = service.plan(reference, args.start, args.end, args.documents)
+            if args.output:
+                if args.output.exists():
+                    parser.error("O arquivo de saída já existe; escolha outro caminho")
+                tables = service.export(reference, args.start, args.end, args.versions, args.as_of_date, args.from_raw, treated=args.treated, document_types=args.documents)
+                if args.format == "Excel":
+                    payload = ExportService.build_multisheet_excel(tables)
+                else:
+                    payload, _ = ExportService.build_table_files(tables, args.format)
+                with args.output.open("xb") as stream:
+                    stream.write(payload)
+            if not args.details:
+                plan.pop("company_diagnostics", None)
+                plan.pop("instrument_diagnostics", None)
+                plan.pop("event_link_diagnostics", None)
+                plan["tasks"] = [{"source": t["source"], "year": t["year"], "document": t.get("document"),
+                                  "url": t["url"], "selected_records": len(t.get("company_ids", t.get("intervals", [])))} for t in plan["tasks"]]
+            print(json.dumps(plan, ensure_ascii=True, default=str, indent=2))
+        except (ValueError, OSError) as exc:
+            parser.error(str(exc))
+        finally:
+            service.md.close()
+        return
+    setup_logging()
     if not args.command:
         parser.print_help()
         sys.exit(1)
 
     cmd_map = {
+        "gui": cmd_gui,
+        "rebuild-local": cmd_rebuild_local,
         "download-cvm": cmd_download_cvm,
         "download-b3": cmd_download_b3,
         "update": cmd_update,

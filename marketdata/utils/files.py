@@ -1,6 +1,8 @@
 """File and checksum utilities with atomic write guarantees."""
 
 import hashlib
+import os
+import time
 from pathlib import Path
 import tempfile
 import zipfile
@@ -22,18 +24,54 @@ def verify_zip_file(file_path: Path) -> bool:
         return False
     try:
         with zipfile.ZipFile(file_path, "r") as zf:
+            if not any(
+                not item.is_dir() and item.file_size > 0 for item in zf.infolist()
+            ):
+                return False
             bad_file = zf.testzip()
             return bad_file is None
     except (zipfile.BadZipFile, OSError):
         return False
 
 
+def replace_file(source: Path, destination: Path):
+    """Retry transient Windows sharing locks while preserving the old destination."""
+    for attempt in range(6):
+        try:
+            source.replace(destination)
+            return
+        except PermissionError:
+            if attempt == 5:
+                raise
+            time.sleep(0.1 * 2**attempt)
+
+
 def atomic_write_bytes(target_path: Path, data: bytes) -> None:
     """Write bytes to temporary file and atomically rename to target_path."""
     target_path.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile(dir=target_path.parent, delete=False) as tmp:
-        tmp.write(data)
-        tmp_name = tmp.name
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=target_path.parent, delete=False) as f:
+            temporary = Path(f.name)
+            f.write(data)
+            f.flush()
+            os.fsync(f.fileno())
+        replace_file(temporary, target_path)
+    finally:
+        if temporary:
+            temporary.unlink(missing_ok=True)
 
-    tmp_path = Path(tmp_name)
-    tmp_path.replace(target_path)
+
+def atomic_write_parquet(target_path, frame):
+    """Publish a complete Parquet without exposing partial bytes to readers."""
+    target_path = Path(target_path)
+    target_path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(
+        dir=target_path.parent, suffix=".parquet", delete=False
+    ) as f:
+        temporary = Path(f.name)
+    try:
+        frame.write_parquet(temporary, compression="zstd", row_group_size=100_000)
+        replace_file(temporary, target_path)
+    finally:
+        temporary.unlink(missing_ok=True)

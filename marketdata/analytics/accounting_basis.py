@@ -1,0 +1,162 @@
+"""Document-basis evidence for flows, using only rows known at the cutoff.
+
+Unchanged codes are not evidence against an observed restatement. Explicitly
+reported exact-period overlaps bridge documents. A changed comparative with no
+coherent bridge makes mixing unsafe.
+This is a structured-data check, not a certification of accounting perimeter.
+"""
+from collections import defaultdict
+from itertools import combinations
+from marketdata.analytics.normalized_dimensions import comparison_scale, normalize_dimension_rows
+from marketdata.analytics.account_labels import label_matches, normalized_label, enabled
+
+
+class AccountingBasis:
+    def __init__(self, rows, mapping, tolerance, precision_evidence=None, cutoff=None, comparison_allowance=None):
+        # Callers select the historical rows; cutoff governs documentary
+        # precision here, as in the existing public contract.
+        rows = normalize_dimension_rows(rows)
+        self.tolerance = tolerance
+        self.precision_evidence = precision_evidence or {}
+        self.cutoff = cutoff
+        self.comparison_allowance = comparison_allowance or {}
+        self.precision_comparisons = []
+        self.precision_cache = {}
+        self.rows = {}
+        self.profiles = defaultdict(dict)
+        self.rank = {}
+        self.dimensions = {}
+        self.profile_dimensions = defaultdict(dict)
+        for row in rows:
+            if not self.matches(row, mapping) or row.get('analytic_value') is None:
+                continue
+            if row.get('quality_status') != 'available' or not row.get('start_date'):
+                continue
+            self.rows[row['canonical_id']] = row
+            dimension=(row['company_id'],row['consolidated'],row['statement_type'],row['currency'],
+                comparison_scale(row),(normalized_label(row['account_name'], mapping['description_normalization']) if enabled(mapping) else row['account_name']) if mapping.get('require_same_description') else None,
+                row.get('equity_column') or '')
+            self.dimensions[row['canonical_id']]=dimension
+            doc = row['document_key']
+            self.rank[doc] = (row['filing_date'], row['reference_date'], row['filing_version'])
+            key = (row['start_date'], row['end_date'])
+            self.profile_dimensions[doc].setdefault(key,set()).add(dimension)
+            value = row['analytic_value']
+            old = self.profiles[doc].get(key)
+            if old and old[0] != value:
+                self.profiles[doc][key] = (None, old[1] | {row['canonical_id']})
+            else:
+                self.profiles[doc][key] = (value, (old[1] if old else set()) | {row['canonical_id']})
+        # Use the same bounded corroboration contract as the reported-value
+        # selector. A rounded annex alternative must not destroy a valid
+        # structured profile; real source conflicts remain profile=None.
+        from marketdata.analytics.precision import select_structured_corroborated_by_annex
+        self.reported_candidate_reconciliations=[]
+        groups=defaultdict(list)
+        for r in self.rows.values():groups[(r['document_key'],r['start_date'],r['end_date'])].append(r)
+        for (doc,start,end), group in groups.items():
+            if self.profiles[doc][(start,end)][0] is not None:continue
+            chosen, proof=select_structured_corroborated_by_annex(group,self.precision_evidence,self.cutoff)
+            if chosen:
+                self.profiles[doc][(start,end)]=(chosen[0]['analytic_value'],{r['canonical_id'] for r in chosen})
+                self.reported_candidate_reconciliations.append({'document':doc,'period':[start,end],**proof})
+        # Only explicitly reported overlaps establish document bridges. Derived
+        # alternatives must not certify their own compatibility circularly.
+        self.revisions = []
+        by_period = defaultdict(list)
+        for doc, profile in self.profiles.items():
+            for period, (value, origins) in profile.items():
+                if value is not None:
+                    by_period[period].append((doc, value, origins))
+        for period, entries in by_period.items():
+            ordered = sorted(entries, key=lambda x: self.rank[x[0]])
+            for old, new in zip(ordered, ordered[1:]):
+                if abs(old[1] - new[1]) > self.comparison_tolerance(old[1:], new[1:]):
+                    self.revisions.append(dict(period=list(period), old_document=old[0], new_document=new[0],
+                        old_value=str(old[1]), new_value=str(new[1]), evidence=sorted(old[2] | new[2])))
+
+    def comparison_tolerance(self, a, b):
+        """Use documented precision or the explicit, versioned research allowance."""
+        if abs(a[0]-b[0]) <= self.tolerance:
+            # Exact/already-accepted matches do not use an allowance. Recording
+            # every identical overlap in every dependent result multiplies the
+            # lineage without documenting any additional acceptance decision.
+            return self.tolerance
+        if not self.cutoff or not (self.precision_evidence or self.comparison_allowance):
+            return self.tolerance
+        key = (frozenset(a[1]), frozenset(b[1]))
+        if key in self.precision_cache:
+            return self.precision_cache[key]
+        from marketdata.analytics.precision import configured_comparison_bound
+        from types import SimpleNamespace
+        cells = [SimpleNamespace(value=v, origins=ids) for v, ids in (a, b)]
+        bound, reason, sources = configured_comparison_bound(cells, self.precision_evidence, self.cutoff, self.rows, self.comparison_allowance)
+        if bound is None or bound <= self.tolerance:
+            self.precision_cache[key] = self.tolerance
+            return self.tolerance
+        self.precision_comparisons.append({'origins': sorted(a[1] | b[1]),
+            'difference': str(a[0]-b[0]), 'tolerance': str(bound),
+            'reason': reason, 'sources': sources, 'accepted': abs(a[0]-b[0]) <= bound})
+        self.precision_cache[key] = bound
+        return bound
+
+    @staticmethod
+    def matches(row, mapping):
+        members = mapping.get('semantic_members')
+        if members is not None:
+            return any(m['company_id'] in ('*', row['company_id']) and m['consolidated'] == row['consolidated']
+                and m['statement'] == row['statement_type'] and m['code'] == row['account_code']
+                and label_matches(row['account_name'],[m['description']],mapping) and m['start'] <= row['end_date'] <= m['end']
+                and m['status'] == 'validated' and m.get('source') and m.get('justification') for m in members)
+        return row['statement_type'] in mapping['statements'] and row['account_code'] == mapping['code'] and label_matches(row['account_name'],mapping['names'],mapping)
+
+    def check(self, origins):
+        used = [self.rows[o] for o in origins if o in self.rows]
+        docs = sorted({r['document_key'] for r in used})
+        evidence = dict(documents=docs, scope='known_structured_periods_only', revisions=[],
+                        precision_comparisons=self.precision_comparisons,
+                        reported_candidate_reconciliations=self.reported_candidate_reconciliations)
+        missing = sorted(set(origins) - self.rows.keys())
+        if missing or not used:
+            return {'accounting_basis_context_insufficient'}, evidence | {
+                'status': 'missing_usable_origins', 'compatibility': 'insufficient_context',
+                'missing_origins': missing, 'required_context': 'usable exact-period source rows at the knowledge cutoff'}
+        if len({self.dimensions[r['canonical_id']] for r in used})>1:
+            return {'incompatible_comparative_accounting_basis'}, evidence | {'status':'incompatible_dimensions','compatibility':'incompatible'}
+        if len(docs) < 2:
+            return set(), evidence | {'status': 'single_document', 'compatibility': 'proven_by_implemented_controls'}
+        first = min(r['start_date'] for r in used)
+        last = max(r['end_date'] for r in used)
+        lower_rank = min(self.rank[d] for d in docs)
+        upper_rank = max(self.rank[d] for d in docs)
+        revisions = [r for r in self.revisions if r['period'][0][:4] <= last[:4] and int(r['period'][1][:4]) >= int(first[:4])-1
+            and lower_rank <= self.rank[r['new_document']] <= upper_rank]
+        evidence['revisions'] = revisions
+        # Compare whole overlapping profiles, not one conveniently equal value.
+        def relation(a, b):
+            pa, pb = self.profiles[a], self.profiles[b]
+            shared = pa.keys() & pb.keys()
+            if not shared:
+                return 'unknown'
+            if any(self.profile_dimensions[a][k]!=self.profile_dimensions[b][k] or len(self.profile_dimensions[a][k])!=1 for k in shared):
+                return 'conflict'
+            if any(pa[k][0] is None or pb[k][0] is None or abs(pa[k][0]-pb[k][0]) > self.comparison_tolerance(pa[k], pb[k]) for k in shared):
+                return 'conflict'
+            return 'bridge'
+        if any(relation(a,b) == 'conflict' for a,b in combinations(docs,2)):
+            return {'incompatible_comparative_accounting_basis'}, evidence | {'status': 'conflicting_overlapping_periods', 'compatibility': 'incompatible'}
+        # Bridge nodes must not contradict ANY selected document. They can
+        # establish compatibility, but their values never replace selected rows.
+        allowed = [d for d in self.profiles if self.rank[d] <= upper_rank and all(relation(d,s) != 'conflict' for s in docs)]
+        graph = defaultdict(set)
+        for a,b in combinations(allowed,2):
+            if relation(a,b) == 'bridge':graph[a].add(b);graph[b].add(a)
+        reached = {docs[0]};pending = [docs[0]]
+        while pending:
+            for other in graph[pending.pop()] - reached:reached.add(other);pending.append(other)
+        if not set(docs).issubset(reached):
+            reason = 'accounting_basis_unproven_after_restatement' if revisions else 'accounting_basis_context_insufficient'
+            return {reason}, evidence | {'status': 'restatement_without_period_bridge' if revisions else 'missing_exact_period_bridge',
+                'compatibility': 'insufficient_context', 'unconnected_documents': sorted(set(docs)-reached),
+                'required_context': 'matching reported exact-period overlaps, same analytical concept, without conflicting overlaps; known at cutoff'}
+        return set(), evidence | {'status': 'reconciled_period_bridges', 'compatibility': 'proven_by_implemented_controls', 'bridge_documents': sorted(reached)}

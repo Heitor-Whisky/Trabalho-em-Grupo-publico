@@ -1,213 +1,181 @@
-# MarketData — Infraestrutura Histórica de Mercado Brasileiro (B3 & CVM)
+# MarketData — CVM e B3
 
-Infraestrutura local confiável, reprodutível e de alto desempenho para consulta, análise fundamentalista e modelagem quantitativa de ativos brasileiros listados na B3, baseada estritamente em **fontes oficiais primárias**.
+Aplicação local em Python para consultar demonstrações CVM, cotações brutas da B3 e indicadores com rastreabilidade até o arquivo de origem. Inclui uma interface Streamlit, API Python e exportações CSV, Excel e Parquet.
 
----
+A aplicação trabalha com **a cobertura efetivamente baixada**. Ter um ticker no cadastro não significa ter todas as suas cotações, demonstrações ou versões históricas. Não é uma base certificada para backtesting.
 
-## 1. Objetivo do Projeto
+## Instalação e execução
 
-Construir uma base de dados histórica robusta e auditável para o mercado acionário brasileiro, permitindo:
-- **Cotações históricas diárias oficiais (COTAHIST B3)** de 1986 até o presente;
-- **Demonstrações financeiras padronizadas (CVM DFP e ITR)** no formato contábil longo original;
-- **Cálculo rigoroso de trimestres isolados (*standalone*)** a partir de demonstrações acumuladas (*YTD*);
-- **Eliminação de *look-ahead bias*** através de consultas *point-in-time* (`as_reported` vs `latest_restated`);
-- **Preservação estrita dos preços brutos originais** (`close_raw`), respeitando fatores de cotação (`FATCOT`);
-- **Resolução temporal de identidades** (relação entre companhias, tickers, classes de ações e ISINs);
-- **Mapeamento declarativo e auditável de fundamentos** (Receita, EBITDA, EBIT, Lucro Líquido, Dívida Líquida, ROE, ROIC, etc.);
-- **Catálogo analítico em DuckDB sobre arquivos colunares Parquet**, pronto para uso em Python, R, SQL e Power BI.
+Python 3.12 ou superior. A validação desta revisão usou Windows e Python 3.13.9 do Anaconda, com DuckDB 1.5.5 e Polars 1.44.2.
 
----
-
-## 2. Arquitetura em Camadas (Medallion Architecture)
-
-```
-data/
-├── raw/                      # Imutável. Arquivos originais baixados dos servidores oficiais.
-│   ├── cvm/
-│   │   ├── cad/              # cad_cia_aberta.csv
-│   │   ├── fca/              # fca_cia_aberta_{ano}.zip
-│   │   ├── dfp/              # dfp_cia_aberta_{ano}.zip
-│   │   ├── itr/              # itr_cia_aberta_{ano}.zip
-│   │   └── legacy/           # Arquivos CVMWIN / IAN / RAD (2006-2009)
-│   └── b3/
-│       └── cotahist/         # COTAHIST_A{ano}.ZIP (1986-2026)
-├── bronze/                   # Extração tabular bruta 1:1 particionada em Parquet (zero perda de dados).
-│   ├── cvm_cad.parquet
-│   ├── cvm_fca/
-│   ├── cvm_statements/
-│   ├── cvm_shares/
-│   └── b3_cotahist/
-├── silver/                   # Dados normalizados, tipados e com resolução de chaves canônicas.
-│   ├── companies.parquet     # company_id, cnpj, cd_cvm, nome, setor, status
-│   ├── securities.parquet    # security_id, company_id, ticker, isin, share_class, segmento
-│   ├── prices_daily.parquet  # Cotações limpas com close_raw intocado e volume
-│   ├── financial_statements.parquet # DRE, BPA, BPP, DFC em formato longo com filing_date
-│   ├── shares_outstanding.parquet   # Quantidade histórica de ações ON, PN e Total
-│   └── corporate_actions.parquet    # Eventos corporativos oficiais
-├── gold/                     # Camada analítica quantitativa e fundamentalista.
-│   ├── financial_statements_quarterly.parquet # Demonstrações com value_quarter e value_ytd
-│   └── fundamentals.parquet  # Indicadores padronizados (EBIT, FCF, Dívida Líquida, etc.)
-├── database/
-│   └── market.duckdb         # Catálogo DuckDB com tabelas e views analíticas
-└── logs/                     # Registros de execução, auditoria e downloads
+```powershell
+# No diretório do projeto, usando o ambiente Python escolhido:
+python -m pip install -r requirements.lock
+python -m pip install -e . --no-deps
+python -m marketdata gui
 ```
 
----
+Neste computador, o interpretador validado foi:
 
-## 3. Fontes Primárias Oficiais e Endpoints Validados
+No Windows, também é possível dar dois cliques em `abrir_interface.cmd`, na pasta do projeto. O inicializador usa o Python principal do Anaconda e abre a interface no navegador; mantenha sua janela aberta durante o uso. Para outro ambiente, defina `MARKETDATA_PYTHON` com o caminho completo do interpretador.
 
-| Conjunto de Dados | Fonte Primária Oficial | Formato | Período Coberto |
-| :--- | :--- | :--- | :--- |
-| **Cadastro CVM** | `https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv` | CSV (`;`, Latin-1) | Vigente diário |
-| **Formulário Cadastral (FCA)** | `https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/FCA/DADOS/fca_cia_aberta_{ano}.zip` | ZIP contendo CSVs | 2010 a 2026 |
-| **DFP (Anual)** | `https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_{ano}.zip` | ZIP contendo CSVs | 2010 a 2026 |
-| **ITR (Trimestral)** | `https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_{ano}.zip` | ZIP contendo CSVs | 2011 a 2026 |
-| **COTAHIST B3** | `https://bvmf.bmfbovespa.com.br/InstDados/SerHist/COTAHIST_A{ano}.ZIP` | ZIP contendo TXT (245 bytes) | 1986 a 2026 |
+Se `python -m marketdata gui` falhar com `No module named 'duckdb'`, confira o ambiente: neste computador, o comando `python` pode apontar para `anaconda3\envs\P314`, que é diferente do ambiente validado abaixo. Não é necessário reinstalar dependências no ambiente correto.
 
----
-
-## 4. Instruções de Instalação
-
-O projeto requer **Python 3.12+**. Recomenda-se o uso de ambiente virtual:
-
-```bash
-# Clonar ou acessar o repositório
-cd "Trabalho em Grupo"
-
-# Criar ambiente virtual
-python -m venv .venv
-source .venv/bin/activate  # No Windows: .venv\Scripts\activate
-
-# Instalar dependências e o pacote em modo editável
-pip install -e ".[dev]"
+```powershell
+& 'C:\Users\hcarr\anaconda3\python.exe' -m marketdata gui
 ```
 
----
+`requirements.lock` fixa as 57 dependências de execução e testes do ambiente validado; não é um inventário de todo o Anaconda. Em outro sistema operacional, prefira instalar pelo `pyproject.toml` e executar a suíte antes de usar os resultados. Não misture interpretadores inadvertidamente.
 
-## 5. Como Baixar e Atualizar a Base (CLI)
+A GUI também pode ser iniciada com:
 
-A CLI `marketdata` gerencia todo o ciclo de vida:
+```powershell
+python -m streamlit run ui/app.py --server.address 127.0.0.1
+```
 
-```bash
-# 1. Baixar dados da CVM para um ano específico
-python -m marketdata download-cvm --year 2023
+## Configuração
 
-# 2. Baixar cotações COTAHIST da B3 para um ano específico
-python -m marketdata download-b3 --year 2023
+`config.yaml` centraliza diretórios, endpoints, timeout, retries, backoff, concorrência, período e tickers de amostra. Caminhos relativos são resolvidos a partir da localização desse arquivo. `MARKETDATA_CONFIG` permite selecionar outra configuração, inclusive nos testes. Os mapeamentos financeiros configuráveis ficam em `config/account_mappings.yaml`; a distribuição Python inclui um recurso equivalente para instalações sem essa pasta.
 
-# 3. Executar a ingestão e atualização incremental (Bronze -> Silver -> Gold -> DuckDB)
-python -m marketdata update --start-year 2023 --end-year 2023 --sample-only
+O carregamento da configuração não cria diretórios. A leitura de dados usa um catálogo DuckDB em memória e não exige reescrever o banco persistente.
 
-# 4. Construir pipelines específicos sob demanda
-python -m marketdata build-financials
-python -m marketdata build-prices --sample-only
-python -m marketdata build-fundamentals
+## Atualizar ou reconstruir
 
-# 5. Executar o motor de validação de qualidade de dados
-python -m marketdata validate
+```powershell
+# Reprocessar os arquivos brutos já existentes, sem download:
+python -m marketdata rebuild-local --sample-only
 
-# 6. Exibir o status de armazenamento e contagem de registros
+# Baixar/revalidar fontes e reconstruir uma geração completa:
+python -m marketdata update --start-year 2020 --end-year 2023 --sample-only
+
 python -m marketdata status
+python -m marketdata validate
 ```
 
----
+`--sample-only` restringe **as cotações B3** aos tickers configurados. Os pacotes CVM continuam abrangendo as companhias presentes nos arquivos. Retire a opção para processar todas as cotações dos ZIPs locais. Períodos sem arquivos oficiais disponíveis são reportados; não são sintetizados. Um erro de download aborta a publicação da atualização.
 
-## 6. Exemplos de Consulta em Python
+Downloads usam streaming, timeout, tentativas com backoff, validação HTTP, checagem de ZIP/CRC e escrita temporária. ETag/Last-Modified permitem revalidar conteúdo já baixado. Quando o conteúdo muda, a cópia anterior válida é preservada em `history/<sha256>/`. Isso começa a preservar snapshots **a partir desta implementação** e não recupera versões anteriores já perdidas.
+
+Cada reconstrução cria `data/generations/<id>/`, com Bronze, Silver, Gold, catálogo e `manifest.json`. O manifesto registra hashes dos insumos e do código, mapeamento, escopo, contagens e validações. `data/current.json` só aponta para a nova geração após conclusão e verificações. Uma falha mantém a geração anterior ativa. `data/update.lock` evita reconstruções simultâneas; depois de uma interrupção abrupta, só remova esse lock após confirmar que não há reconstrução em execução. Gerações anteriores não são apagadas automaticamente.
+
+Os comandos antigos `build-financials`, `build-prices` e `build-fundamentals` também publicam gerações completas, para evitar misturar camadas de execuções diferentes.
+
+## Arquitetura e fluxo
+
+```text
+CVM CAD/FCA/DFP/ITR ─┐
+                     ├─ downloads/raw + snapshots/hash
+B3 COTAHIST ─────────┘
+                            │
+                            ▼
+                    Bronze por arquivo
+                            │
+                            ▼
+           Silver: cadastro, aliases temporais,
+           preços, demonstrações, ações e conflitos
+                            │
+                            ▼
+          Gold: períodos selecionados e fundamentos
+                            │
+                            ▼
+           DuckDB → API → services → Streamlit/exports
+```
+
+O parser e a extração de contas preservam BPA, BPP, DRE, DRA, DFC_MI, DFC_MD, DMPL e DVA disponíveis, tanto consolidados quanto individuais, incluindo comparativos, contas customizadas e coluna DMPL. Isso não significa que cada demonstração tenha uma fórmula ou visualização analítica própria. Metadados auxiliares e formatos históricos fora desse contrato não são automaticamente incorporados.
+
+O COTAHIST é lido em lotes; Silver usa consultas/lazy scans, e o cálculo de fundamentos projeta somente as contas candidatas. Contagens e validação de preços não carregam todo o histórico em DataFrames. Exportações grandes ainda precisam de memória proporcional ao arquivo solicitado; prefira Parquet e filtros restritos. Excel permite até 1.048.575 registros de dados por aba.
+
+## Metodologia financeira
+
+Há três produtos distintos: **contas reportadas**, **derivações genéricas** e **indicadores/variantes da pesquisa**. As fórmulas anuais de CAPEX, dívida, ROE/ROA e ROIC descritas abaixo pertencem ao módulo genérico legado; não definem as variantes trimestrais/TTM de pesquisa. Estas preservam dicionário, método tributário, mapeamentos e restrições próprios. Consulte os [contratos de dados e comparabilidade](docs/DATA_CONTRACTS.md) antes de combinar produtos.
+
+O [cenário flexível de fundamentos](docs/FLEXIBLE_FUNDAMENTALS.md) documenta as opções externas de tolerância proporcional à escala, normalização de acentos e EBITDA estimado separado. As opções são explícitas, integram a assinatura da execução e não substituem os campos validados nem os preços e retornos. CLI e interface usam os mesmos serviços.
+
+- A versão é selecionada no nível do **documento/companhia/data/tipo de período**, antes da preferência por consolidado. Uma conta ou demonstração removida na versão mais recente não é recuperada de uma versão antiga.
+- Somente `ORDEM_EXERC = ÚLTIMO`, com fim do exercício igual à data de referência, entra nas análises correntes. Comparativos permanecem em Silver para auditoria.
+- Anuais de fluxo exigem duração compatível com um exercício completo. Balanços são estoques na data, não somas anuais.
+- Trimestres usam o valor explicitamente apresentado para o trimestre quando disponível. Caso contrário, Q2 = H1 − Q1; Q3 = 9M − H1; Q4 = FY − 9M. Além do predecessor adjacente e das dimensões compatíveis, a derivação entre documentos exige evidência positiva: períodos exatos reportados que reconciliem seus componentes, sem sobreposições conflitantes. Ausência de revisão observada ou muitos anos de histórico não demonstram continuidade. Contexto insuficiente e incompatibilidade têm motivos distintos; o resultado derivado fica nulo, preservando as contas reportadas. Contexto local adicional respeita a data de conhecimento.
+- Saldos finais de caixa são estoques. O saldo inicial de um trimestre derivado usa o saldo final anterior, quando disponível. Não se subtraem dois saldos finais para apresentar um saldo de caixa.
+- `MIL` multiplica valores monetários por 1.000. Valores por ação (`3.99.*`) permanecem em R$/ação e não são somados/subtraídos para inventar EPS trimestral ou Q4.
+- Zero permanece zero. Ausência permanece nula/N/D, inclusive nas fórmulas e gráficos.
+- Mapeamentos usam código **e descrição**. Instituições financeiras têm tratamento conservador: passivos bancários não se tornam patrimônio nem resultado antes dos tributos vira EBIT. Receita de intermediação não é diretamente comparável à receita de venda de uma empresa industrial.
+- CAPEX soma linhas distintas de aquisição/adição de imobilizado e intangível identificadas por descrição, evitando dupla contagem pai/filho. Não considera automaticamente aplicações financeiras, aquisições societárias ou todas as possíveis definições gerenciais de investimento. Fórmula FCF = CFO − abs(CAPEX).
+- Dívida bruta = empréstimos/financiamentos de curto + longo prazo identificados; dívida líquida = dívida bruta − caixa identificado. Arrendamentos e outras obrigações não são incluídos automaticamente. Se um insumo estiver ausente, a métrica fica nula.
+- ROE/ROA usam lucro anual e saldos de encerramento, não saldos médios. ROIC é uma aproximação anual, com alíquota assumida de 34% configurável e capital investido de encerramento. Não é calculado para bancos. Não há anualização implícita de fluxos trimestrais.
+- YoY compara o mesmo período do ano imediatamente anterior. Não compara 2023 com 2020 quando faltam 2021/2022.
+- Valores conflitantes para a mesma chave de conta/versão são preservados e sinalizados em Silver. Demonstrativos correntes afetados são excluídos das análises, com diagnóstico em `financial_conflicts` e na tela de saúde.
+
+## Identidade e integridade temporal
+
+FCA fornece o código CVM pelo documento original; isso evita escolher arbitrariamente entre dois registros com o mesmo CNPJ. Aliases mantêm intervalos de negociação. Preços são associados apenas quando há uma identidade não ambígua compatível com data/ISIN. Pendências ficam explicitamente sem companhia. ISIN é usado quando disponível; identificadores baseados em ticker/classe sem evidência suficiente são provisórios.
+
+O cadastro e os snapshots existentes não certificam uma história completa de mudanças de ticker, classes, fusões ou universo investível. A API resolve tickers para companhia sem depender de um ticker principal; aliases ambíguos exigem `company_id`.
+
+`as_of_date` limita a consulta a entregas CVM com `filing_date` conhecida e menor ou igual ao corte, e seleciona a versão disponível nesse corte. Vale para DRE, BP, DFC e fundamentos. A data não tem precisão intradiária. Versões antigas ausentes dos arquivos não podem ser reconstruídas. O cadastro atual não é um universo investível point-in-time: permanecem limitações de sobrevivência, disponibilidade histórica e eventos.
+
+## Cotações
+
+`open`, `high`, `low`, `close_raw`, `volume`, `quantity`, `quote_factor` e campos originais vêm do layout fixo oficial de 245 posições. `PTOEXE` usa seis casas decimais. `close_per_unit = close_raw / quote_factor` é uma conversão da unidade de cotação, **não** ajuste por split ou dividendos. Linha e hash do arquivo acompanham os registros.
+
+Gráficos e exportações permitem escolher preços originais, ajustados por eventos em ações ou também por dividendos/JCP brutos. O ajuste é retroativo à data-ex e limitado aos eventos cadastrados; ativos sem eventos têm valores ajustados nulos. A cobertura atual é parcial. Veja a [metodologia e importação de eventos](docs/PRICE_ADJUSTMENTS.md). O retorno do intervalo usa o primeiro/último fechamento observado, independentemente da frequência visual. Barras semanais/mensais recebem a última data de negociação observada, não uma data futura de calendário. Médias móveis exigem a janela completa de 21/50/200 barras da frequência selecionada.
+
+## Uso da API
 
 ```python
 from marketdata import MarketData
 
-db = MarketData()
-
-# 1. Consulta cadastral da companhia
-comp = db.company("PETR4")
-print(comp["corporate_name"], comp["sector"], comp["company_status"])
-
-# 2. Cotações históricas diárias brutas (close_raw)
-prices = db.prices("PETR4", start="2023-01-01", end="2023-12-31")
-print(prices.head(5))
-
-# 3. Demonstração de Resultado (DRE) Trimestral
-dre = db.income_statement("PETR4", frequency="quarterly")
-print(dre.head(5))
-
-# 4. Balanço Patrimonial (BPA / BPP)
-bp = db.balance_sheet("PETR4")
-print(bp.head(5))
-
-# 5. Demonstração dos Fluxos de Caixa (DFC)
-fc = db.cash_flow("PETR4", method="indirect")
-print(fc.head(5))
-
-# 6. Fundamentos e Múltiplos Calculados
-fund = db.fundamentals("PETR4", start="2020-01-01")
-print(fund.data.select(["ticker", "reference_date", "revenue", "ebit", "net_income", "roe", "roic"]))
-
-# 7. Comparação de Métricas entre Empresas
-roic_series = db.metric(tickers=["PETR4", "VALE3", "ITUB4"], metric="roic")
-print(roic_series)
-
-# 8. Screener Fundamentalista
-top_stocks = db.screen(filters={"roe": ">0.15", "gross_margin": ">0.30"})
-print(top_stocks)
-
-# 9. Exportações para múltiplos formatos
-prices.to_pandas()
-prices.to_polars()
-prices.to_csv("petr4_prices.csv")
-prices.to_excel("petr4_prices.xlsx")
-prices.to_parquet("petr4_prices.parquet")
-
-# 10. Consulta SQL direta no DuckDB
-res = db.query("""
-    SELECT ticker, reference_date, revenue, net_income, equity
-    FROM fundamentals
-    WHERE ticker = 'PETR4'
-    ORDER BY reference_date;
-""")
-print(res)
-
-db.close()
+md = MarketData()
+try:
+    annual = md.income_statement('PETR4').to_polars()
+    quarterly = md.income_statement('PETR4', frequency='quarterly').to_polars()
+    known = md.cash_flow('PETR4', as_of_date='2024-03-24').to_polars()
+    metrics = md.fundamentals('ITUB4', period_type='ANNUAL').to_polars()
+    prices = md.prices('VALE3', start='2023-01-01', end='2023-12-31').to_polars()
+finally:
+    md.close()
 ```
 
----
+`selected_value` é o valor para análise/apresentação; `value_normalized` preserva a normalização da linha original e pode ser acumulado YTD. Trimestres explicitamente reportados incluem `reported_quarter_origin`; derivados incluem o predecessor e a transformação. Não use `value_normalized` como sinônimo automático de trimestre standalone.
 
-## 7. Metodologia de Tratamento de Dados
+Consultas recebem parâmetros e a API SQL aceita somente um SELECT. Identificadores de tabela e fórmulas não são executados a partir de texto livre. Fórmulas YAML aceitam apenas nomes de métricas, soma, subtração e `abs`.
 
-### 7.1 Preservação de Preços Brutos (`close_raw`) e Fator de Cotação
-- Preços históricos do COTAHIST não contêm ajuste retroativo de proventos.
-- O preço de fechamento original é estritamente gravado na coluna `close_raw`.
-- O fator de cotação `FATCOT` (1 ou 1000) é preservado. Quando uma ação histórica era cotada em lote de mil, o preço unitário efetivo é calculado mantendo `FATCOT` rastreável.
+A Central de Exportação distingue contas contábeis, indicadores calculados, cotações e pacote completo. Mostra apenas os filtros aplicáveis. Excel usa uma aba por tabela; múltiplas tabelas CSV/Parquet são entregues em ZIP, sem misturar esquemas.
 
-### 7.2 Standalone Trimestral vs. Acumulado (*YTD*)
-- No padrão contábil CVM, as demonstrações de fluxo (DRE e DFC) são reportadas acumuladas no ano (*Year-to-Date*):
-  - **Q1 standalone** = \( \text{YTD}_{3M} \)
-  - **Q2 standalone** = \( \text{YTD}_{6M} - \text{YTD}_{3M} \)
-  - **Q3 standalone** = \( \text{YTD}_{9M} - \text{YTD}_{6M} \)
-  - **Q4 standalone** = \( \text{DFP}_{12M} - \text{YTD}_{9M} \)
-- Para contas de estoque do Balanço Patrimonial (BPA e BPP), as contas representam o saldo estático no encerramento: `value_quarter = value_ytd = value`.
+Na exportação, `tickers=None` significa todas as empresas; `tickers=[]` significa nenhuma. A GUI valida seleções vazias, mantém o arquivo pronto entre reruns e exige gerar novamente quando os filtros mudam. Tabelas contábeis exportam números na escala escolhida, e não strings formatadas como moeda. Excel preserva rótulos começando com `=` como texto.
 
-### 7.3 Eliminação de *Look-Ahead Bias* com Consultas *Point-in-Time*
-- O banco armazena para cada documento a data oficial de protocolo de entrega na CVM (`filing_date`, extraída do campo `DT_RECEB`).
-- **`latest_restated`**: Retorna a última versão reapresentada da demonstração contábil (ideal para análise fundamentalista contemporânea).
-- **`as_reported(as_of_date)`**: Reconstrói exatamente a informação contábil que estava pública no mercado na data indicada, filtrando `filing_date <= as_of_date` e selecionando a versão vigente naquele instante. Evita o viés retrospectivo (*look-ahead bias*) em backtests quantitativos.
+## Validação e limitações
 
-### 7.4 Mapeamento Auditável de Contas Contábeis
-- O arquivo declarativo `config/account_mappings.yaml` define o vínculo auditável entre contas da CVM e métricas analíticas.
-- Para métricas derivadas, as fórmulas e os insumos contábeis são registrados:
-  - \( \text{Dívida Bruta} = \text{Empréstimos Curto Prazo} + \text{Empréstimos Longo Prazo} \)
-  - \( \text{Dívida Líquida} = \text{Dívida Bruta} - \text{Caixa e Equivalentes} \)
-  - \( \text{Capital de Giro} = \text{Ativo Circulante} - \text{Passivo Circulante} \)
-  - \( \text{Capital Investido} = \text{Patrimônio Líquido} + \text{Dívida Líquida} \)
-  - \( \text{FCF} = \text{CFO} - |\text{CAPEX}| \)
+### Referência histórica externa e exportação de pesquisa
 
----
+O fluxo opcional **Referência e pesquisa** importa um XLSX parametrizável com
+Empresas, Tickers e Eventos, reconcilia identificadores oficiais e mostra um dry run.
+Exporta tabelas separadas, sem multiplicar contas por ticker, com modos explícitos
+`all`, `latest` e `as_of`. Também permite extrair o recorte dos ZIPs locais sem
+alterar a geração ativa. Não emenda séries nem coleta eventos ou proventos.
+Consulte [contrato, CLI, interface e chaves das saídas](docs/EXTERNAL_REFERENCE.md).
 
-## 8. Limitações Conhecidas e Arquitetura Legada
+```powershell
+python -m pytest
+python scripts/validate_local_data.py
+```
 
-1. **Eventos Corporativos (Proventos e Ajustes de Capital)**:
-   - A B3 e a CVM não disponibilizam um arquivo público unificado em lote com todo o histórico retroativo consolidado de dividendos e bonificações. A camada `corporate_actions` está modelada de forma modular no banco para receber dados auditados sem interpolar ou inventar eventos.
-2. **CVM Histórica / Legacy (2006–2009)**:
-   - O antigo mecanismo de "Download Múltiplo" da Central de Sistemas da CVM foi formalmente descontinuado em fevereiro de 2022 (*Ofício Circular Conjunto 01/21*).
-   - O arquivo **DFP 2010 já inclui nativamente o ano de 2009 completo** com todas as demonstrações auditadas no padrão moderno IFRS (`ORDEM_EXERC = 'PENÚLTIMO'`).
-   - Para arquivos legados de 2006 a 2008 (CVMWIN / IAN / RAD), foi criado o adaptador independente `marketdata/sources/cvm/parser_legacy.py`, registrando os dados com `source = 'CVM_CVMWIN'` e mantendo o parser do Empresas.NET isolado.
+A suíte usa dados isolados e inclui parser, versões, trimestre/Q4, regime, EPS, identidade, corte temporal, valores nulos, CAPEX, exportações, downloads interrompidos/inválidos, publicação de gerações e interações Streamlit. O script complementar requer os arquivos locais de amostra e reconcilia valores originais, API, exportação e serviço utilizado pela GUI.
+
+Consulte [o relatório de implementação](docs/IMPLEMENTATION.md) e [as evidências de reconciliação](docs/validation_results.json).
+
+**Limitações remanescentes:** ingestão histórica legada completa, Market Cap/valuation histórico, universo histórico investível e coleta automática completa de eventos corporativos. TTM e variantes de EBITDA/ROIC já existem na camada analítica de pesquisa, com cobertura condicionada aos componentes e controles; não são contas reportadas nem fórmulas universais do extrator. O motor de preços ajustados depende de eventos documentados; produtos ajustados Yahoo são separados. Não use nulos como zero nem cobertura técnica como certificação econômica.
+
+## Fontes oficiais
+
+- [Dados abertos CVM — DFP](https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp)
+- [Arquivos DFP CVM](https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/)
+- [Layout oficial COTAHIST B3](https://b3.com.br/data/files/C8/F3/08/B4/297BE410F816C9E492D828A8/SeriesHistoricas_Layout.pdf)
+
+A metodologia da aplicação e sua validação local não substituem a leitura das demonstrações e notas explicativas para decisões financeiras.
+# Extração independente e Yahoo opcional
+
+Use **Extrair e exportar**, a nova página inicial, para CVM, B3 ou Yahoo sem uma
+planilha de pesquisa. Consulte o [guia de instalação, interface e CLI](docs/EXTRACTOR_GUIDE.md)
+e as consultas parametrizadas de `examples/extract_*.json`.
+Yahoo é opcional (`pip install -e ".[yahoo]"`); as fontes e os tratamentos de preço
+permanecem separados. Todas as contas CVM e os modos `all/latest/as_of` estão disponíveis.

@@ -21,7 +21,7 @@ logging:
 
 period:
   start_year: 2020
-  end_year: 2025
+  end_year: 2026
 
 sample_tickers:
   - "PETR4"
