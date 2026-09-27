@@ -32,7 +32,7 @@ class ExtractionRequest(BaseModel):
     identifiers: list[str] = Field(min_length=1)
     documents: list[Literal["itr", "dfp"]] = Field(default_factory=lambda: ["itr", "dfp"], min_length=1)
     statements: list[Literal["BPA", "BPP", "DRE", "DRA", "DFC_MI", "DFC_MD", "DMPL", "DVA"]] = Field(default_factory=list)
-    regime: Literal["both", "consolidated", "individual"] = "both"
+    regime: Literal["both", "consolidated", "individual", "consolidated_or_individual"] = "both"
     versions: Literal["all", "latest", "as_of"] = "all"
     as_of_date: date | None = None
     market_types: list[str] = Field(default_factory=lambda: ["010"])
@@ -205,12 +205,18 @@ class ExtractionService:
                     record.update(status="processing_failed", error=f"{type(exc).__name__}: {exc}")
         frames = [f for f in frames if f.width]
         data = pl.concat(frames, how="diagonal_relaxed") if frames else pl.DataFrame(schema={"source": pl.String})
+        scope_diagnostics = None
         if request.source == "cvm" and not data.is_empty():
+            inventory = data
             data = ExportService(config=self.config).export_research_statements(stored_frame=data,
                 version_mode=request.versions, as_of_date=str(request.as_of_date) if request.as_of_date else None)
+            if request.regime == 'consolidated_or_individual':
+                from marketdata.analytics.scope_policy import ScopePolicy, select_reported_scope
+                policy=ScopePolicy({'schema_version':1,'version':'extraction-individual-inheritance-v1','mode':'individual_if_no_consolidated_at_period'})
+                data,scope_diagnostics=select_reported_scope(data,policy,inventory,str(request.as_of_date) if request.as_of_date else None)
             if request.statements:
                 data = data.filter(pl.col("statement_type").is_in(request.statements))
-            if request.regime != "both":
+            if request.regime in {"consolidated","individual"}:
                 data = data.filter(pl.col("consolidated") == (request.regime == "consolidated"))
             data = data.with_columns(pl.lit("reported_account").alias("value_kind"))
         key, dt = ("cd_cvm", "reference_date") if request.source == "cvm" else ("ticker", "date")
@@ -226,7 +232,7 @@ class ExtractionService:
                 "file_limitations": ";".join(sorted(set(missing))),
                 "source_files_available": sum("matched_rows_before_version_selection" in f for f in files),
                 "source_files_requested": len(files)})
-        return self._save(query, query_id, {"statements" if request.source == "cvm" else "prices": data,
+        return self._save(query, query_id, {**({'scope_diagnostics':scope_diagnostics} if scope_diagnostics is not None else {}),"statements" if request.source == "cvm" else "prices": data,
             "coverage": pl.DataFrame(coverage)}, {"files": files, "price_basis": "B3_unadjusted" if request.source == "b3" else None,
             "as_of_semantics": "CVM DT_RECEB, when present; not DT_REFER; only versions actually present in downloaded archives",
             "warning": "Observed records and valid ZIPs do not certify complete historical coverage. No derived values or alias joins."})

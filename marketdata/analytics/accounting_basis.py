@@ -8,7 +8,7 @@ This is a structured-data check, not a certification of accounting perimeter.
 from collections import defaultdict
 from itertools import combinations
 from marketdata.analytics.normalized_dimensions import comparison_scale, normalize_dimension_rows
-from marketdata.analytics.account_labels import label_matches, normalized_label, enabled
+from marketdata.analytics.account_labels import label_matches, normalized_label, enabled, scope_account_names
 
 
 class AccountingBasis:
@@ -108,7 +108,7 @@ class AccountingBasis:
                 and m['statement'] == row['statement_type'] and m['code'] == row['account_code']
                 and label_matches(row['account_name'],[m['description']],mapping) and m['start'] <= row['end_date'] <= m['end']
                 and m['status'] == 'validated' and m.get('source') and m.get('justification') for m in members)
-        return row['statement_type'] in mapping['statements'] and row['account_code'] == mapping['code'] and label_matches(row['account_name'],mapping['names'],mapping)
+        return row['statement_type'] in mapping['statements'] and row['account_code'] == mapping['code'] and label_matches(row['account_name'],scope_account_names(mapping,row['consolidated']),mapping)
 
     def check(self, origins):
         used = [self.rows[o] for o in origins if o in self.rows]

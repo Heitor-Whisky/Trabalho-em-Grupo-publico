@@ -1,0 +1,10 @@
+{
+  "source": "cvm",
+  "identifiers": ["005258"],
+  "start": "2014-01-01",
+  "end": "2014-12-31",
+  "documents": ["itr"],
+  "statements": [],
+  "regime": "consolidated_or_individual",
+  "versions": "all"
+}

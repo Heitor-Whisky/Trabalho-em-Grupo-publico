@@ -106,6 +106,10 @@ class QuarterlyResearch:
         self.documentary_evidence = None
         from marketdata.analytics.comparability_policy import ComparabilityPolicy
         self.comparability_policy = ComparabilityPolicy.load(self.cfg.get('comparability_policy'))
+        from marketdata.analytics.scope_policy import ScopePolicy
+        self.scope_policy = ScopePolicy.load(self.cfg['scope_policy']) if self.cfg.get('scope_policy') else None
+        self.code['scope_policy_service'] = compute_file_sha256(Path(__file__).parents[1] / 'analytics/scope_policy.py')
+        if self.scope_policy:self.code['scope_policy'] = self.scope_policy.digest
         self.code['comparability_policy'] = self.comparability_policy.digest
         self.code['comparability_policy_service'] = compute_file_sha256(Path(__file__).parents[1] / 'analytics/comparability_policy.py')
         from marketdata.analytics.disclosed_values import DisclosedValues
@@ -234,11 +238,11 @@ class QuarterlyResearch:
 
     def transform(self, rows, docs, obs):
         rows=self.controlled_rows(rows)
-        docs=self.documentary_accounts.augment_documents(docs,obs['company_id'])
+        docs=self.documentary_accounts.augment_documents(docs,obs['company_id'],obs['filing_date'])
         breaks = [b for b in self.breaks if b["company_id"] == obs["company_id"]]
         # Continuity is a cross-document hypothesis, never a change of regime.
         allow_fallback = self.cfg.get('allow_individual_fallback', False)
-        engine = KnowledgeQuarters(rows, docs, obs, self.cfg.get("consolidated", True), self.cfg.get("tolerance_brl", "0.01"), [b["date"] for b in breaks], self.cfg.get("precision_evidence", {}), self.documentary_evidence, self.comparability_policy, allow_individual_fallback=allow_fallback)
+        engine = KnowledgeQuarters(rows, docs, obs, self.cfg.get("consolidated", True), self.cfg.get("tolerance_brl", "0.01"), [b["date"] for b in breaks], self.cfg.get("precision_evidence", {}), self.documentary_evidence, self.comparability_policy, allow_individual_fallback=allow_fallback, scope_policy=getattr(self,'scope_policy',None))
         end = obs["reference_date"]
         cells = {}
         for m in self.maps:
@@ -273,13 +277,17 @@ class QuarterlyResearch:
                     cell.calculation['break_warning'] = 'external_accounting_break_crossed'
             cells[recipe["variable"]] = cell
         output = []
+        source_units = {r['canonical_id']: r.get('analytic_unit') for r in rows}
+        ratio_names = {r['variable'] for r in self.dictionary['ratios']}
         for name, cell in cells.items():
             cell = engine.apply_observation_restriction(cell)
+            units = {source_units.get(i) for i in cell.origins}
+            unit = 'ratio' if name in ratio_names else (next(iter(units)) if len(units) == 1 else None)
             output.append({"company_id": obs["company_id"], "reference_date": end, "knowledge_date": obs["filing_date"],
                 "observation_document": obs["document_key"], "document_type": obs["document_type"], "filing_version": obs["filing_version"],
                 "first_version_missing": obs["first_version_missing"], "same_day_multiple_documents": obs["same_day_multiple_documents"],
                 "temporal_resolution": "receipt_date_only_end_of_day", "historical_series": "latest_comparable_available_at_observation_cutoff",
-                "consolidated": engine.consolidated, "variable": name, "value": float(cell.value) if cell.value is not None else None,
+                "consolidated": engine.consolidated, "unit": unit, "variable": name, "value": float(cell.value) if cell.value is not None else None,
                 "value_decimal": str(cell.value) if cell.value is not None else None,
                 "status": "available" if cell.value is not None else "unavailable", "reasons": sorted(cell.reasons),
                 "formula": cell.formula, "canonical_components": sorted(cell.origins),

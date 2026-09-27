@@ -75,7 +75,7 @@ class DocumentaryAccounts:
 
     def frame(self):return pl.DataFrame(self.rows,infer_schema_length=None)
 
-    def augment_documents(self, documents, company_id):
+    def augment_documents(self, documents, company_id, cutoff=None):
         """Add reviewed historical context, never the observation schedule.
 
         A formerly missing stored version can supply an operand after its own
@@ -87,7 +87,7 @@ class DocumentaryAccounts:
         known={d['document_key']:d for d in result}
         groups={}
         for r in self.rows:
-            if r['company_id']==company_id:
+            if r['company_id']==company_id and (cutoff is None or r['available_date'] <= cutoff):
                 groups.setdefault(r['document_key'],[]).append(r)
         for key,rows in groups.items():
             r=rows[0]
@@ -97,6 +97,11 @@ class DocumentaryAccounts:
             if key in known:
                 if any(known[key].get(k)!=r[k] for k in fields):
                     raise ValueError('Documentary source disagrees with stored document metadata: '+key)
+                # A confirmed annex in the same protocol can add a scope that
+                # was absent from structured CSVs. Do not infer absence from
+                # stale inventory after importing these reported accounts.
+                known[key]['regimes']=sorted(set(known[key].get('regimes',[]))|{x['consolidated'] for x in rows})
+                known[key]['statements']=sorted(set(known[key].get('statements',[]))|{x['statement_type'] for x in rows})
                 continue
             d={k:r[k] for k in fields} | {'document_key':key,'document_id':r['document_id'],
                 'has_original':any(x['end_date']==x['reference_date'] and x['exercise_order']=='ÚLTIMO' for x in rows),

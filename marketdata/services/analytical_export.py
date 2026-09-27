@@ -25,6 +25,12 @@ def read_analytical(path, companies=None, variables=None, start=None, end=None, 
     if 'comparability_policy_sha256' in scan.collect_schema().names():
         if scan.select('comparability_policy_sha256').unique().collect().height > 1:
             raise ValueError('Selecione uma única política/versão; exportação não mistura cenários')
+    if 'scope_policy_sha256' in scan.collect_schema().names():
+        if scan.select('scope_policy_sha256').unique().collect().height > 1:
+            raise ValueError('Exportação não mistura políticas de herança de escopo')
+    if 'ttm_policy_sha256' in scan.collect_schema().names():
+        if scan.select('ttm_policy_sha256').unique().collect().height > 1:
+            raise ValueError('Exportação não mistura convenções de TTM')
     return scan.collect().sort('company_id','reference_date','variable')
 
 
@@ -57,6 +63,12 @@ def integrate_analytical(current, previous, long_output, wide_output, dependency
         if len(present) != len(policy_fields) or main.select(present).unique().collect().height != 1:
             raise ValueError('Current analytical policy is missing or mixed')
         contract += policy_fields
+    scope_fields = ['scope_policy_version','scope_policy_sha256','requested_consolidated','source_consolidated','scope_inherited','scope_reason']
+    scope_present = [c for c in scope_fields if c in main.collect_schema().names()]
+    if scope_present:
+        if len(scope_present) != len(scope_fields) or main.select('scope_policy_sha256').unique().collect().height != 1:
+            raise ValueError('Scope inheritance policy is missing or mixed')
+        contract += scope_fields
     mainkeys=main.select(*keys,'variable').collect()
     if mainkeys.is_duplicated().any():raise ValueError('Current analytical key is not unique')
     observations=main.select(contract).unique().collect()
@@ -64,6 +76,8 @@ def integrate_analytical(current, previous, long_output, wide_output, dependency
     occupied=set(mainkeys['variable']);frames=[main.with_columns(pl.lit('current').alias('integration_source'))];catalog=[]
     for label,path in previous.items():
         old=pl.scan_parquet(path);oldkeys=old.select(*keys,'variable').collect()
+        if any((c in old.collect_schema().names()) != (c in scope_present) for c in scope_fields):
+            raise ValueError('Previous scope inheritance policy metadata does not match current data')
         if any((c in old.collect_schema().names()) != (c in present) for c in policy_fields):
             raise ValueError('Previous analytical policy metadata does not match current data')
         if oldkeys.is_duplicated().any():raise ValueError('Previous analytical key is not unique')
@@ -100,6 +114,8 @@ def integrate_analytical(current, previous, long_output, wide_output, dependency
     wide=values.pivot(on='variable',index=keys,values='value').sort(keys)
     if present:
         wide=wide.join(observations.select(keys+present),on=keys,validate='1:1')
+    if scope_present:
+        wide=wide.join(observations.select(keys+scope_present),on=keys,validate='1:1')
     temporary=outputs[1].with_suffix('.partial.parquet');wide.write_parquet(temporary,compression='zstd');temporary.replace(outputs[1])
     return dict(observations=wide.height,variables=values['variable'].n_unique(),rows=values.height,legacy_catalog=catalog)
 

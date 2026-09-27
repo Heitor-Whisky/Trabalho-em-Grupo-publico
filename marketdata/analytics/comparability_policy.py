@@ -219,6 +219,10 @@ def result_metadata(cell, engine):
                  for n in nodes if 'estimation_assumption' in n
                  and not n['estimation_assumption'].get('validated_result_scope',False)}
     hypotheses.update(estimates)
+    scope = getattr(engine, 'scope_resolution', None)
+    if scope and scope['inherited']:
+        assumption = {**scope, 'not_performed': scope['not_performed']}
+        hypotheses[json.dumps(assumption, sort_keys=True)] = assumption
     documents = sorted({r['document_key'] for r in engine.history if r['canonical_id'] in cell.origins}
                        | {n['document'] for n in nodes if n.get('method') == 'externally_disclosed_exact_period'})
     if cell.value is None:
@@ -238,6 +242,8 @@ def result_metadata(cell, engine):
         kind = 'derived_with_component_evidence'
     policy = engine.comparability_policy
     warnings = set()
+    if scope and scope['inherited']:
+        warnings.add('individual_scope_inherited_under_no_subsidiaries_assumption')
     for node in nodes:
         if node.get('continuity_assumption', {}).get('waived_non_operand_revisions'):
             warnings.add('non_operand_comparative_revision_continuity_assumed')
@@ -246,7 +252,8 @@ def result_metadata(cell, engine):
         rejected = node.get('rejected_derivation', {}).get('accounting_basis', {})
         if rejected.get('continuity_not_applied'):
             warnings.add('rejected_derivation:' + rejected['continuity_not_applied'])
-    return {'comparability_policy': policy.settings['id'], 'comparability_policy_version': policy.settings['version'],
+    from marketdata.analytics.scope_policy import scope_result_metadata
+    return {**scope_result_metadata(engine), 'comparability_policy': policy.settings['id'], 'comparability_policy_version': policy.settings['version'],
             'comparability_policy_sha256': policy.digest, 'evidence_class': kind,
             'calculation_route': cell.formula, 'component_documents': documents,
             'hypotheses_json': json.dumps(list(hypotheses.values()), sort_keys=True),

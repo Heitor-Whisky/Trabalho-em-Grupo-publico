@@ -7,7 +7,7 @@ import hashlib
 import json
 from marketdata.analytics.knowledge_quarters import Cell, quarter_end
 from marketdata.services.quarterly_research import ratio as base_ratio
-from marketdata.analytics.account_labels import label_matches
+from marketdata.analytics.account_labels import label_matches, scope_account_names
 
 
 def ratio(numerator,denominator,formula):
@@ -71,12 +71,7 @@ class AdvancedIndicators:
             if rule.get('code') and code!=rule['code']:continue
             if rule.get('prefix') and not code.startswith(rule['prefix']):continue
             if any(code.startswith(p) for p in rule.get('exclude_prefixes',[])):continue
-            target_names = set(rule['names'])
-            if not self.engine.consolidated:
-                if rule.get('code') == '2.03' and any('Consolidado' in n for n in target_names):
-                    target_names.add('Patrimônio Líquido')
-                elif rule.get('code') == '3.11' and any('Consolidado' in n for n in target_names):
-                    target_names.update(['Lucro/Prejuízo do Período', 'Lucro ou Prejuízo Líquido do Período', 'Lucro Líquido do Período'])
+            target_names = scope_account_names(rule,self.engine.consolidated)
             if not label_matches(label,target_names,rule):continue
             definitions.setdefault((statement,code),set()).add(label)
         for (statement,code),labels in definitions.items():

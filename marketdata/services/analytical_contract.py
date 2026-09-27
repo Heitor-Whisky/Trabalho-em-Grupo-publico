@@ -6,10 +6,31 @@ account mapping or research formula is embedded here.
 """
 from decimal import Decimal
 import json
+import hashlib
 from pathlib import Path
 import polars as pl
 
 KEYS = ['company_id', 'reference_date']
+
+
+def refresh_result_metadata(frame):
+    """Describe the selected result, not an obsolete rejected route.
+
+    Can also refresh a completed integration without changing its values or
+    re-running source engines. Only the hypotheses of actual operands are read.
+    """
+    output = frame.with_columns((pl.col('value') < 0).alias('negative_value_flag'))
+    if 'hypotheses_json' in frame.columns:
+        def accepted_vintage(text):
+            return any(isinstance(h, dict) and h.get('hypothesis') ==
+                       'accepted_quarters_comparable_across_observation_vintages'
+                       for h in json.loads(text or '[]'))
+        historical = pl.col('historical_series') if 'historical_series' in frame.columns else pl.lit(None, dtype=pl.String)
+        output = output.with_columns(pl.when(pl.col('hypotheses_json').map_elements(
+            accepted_vintage, return_dtype=pl.Boolean).fill_null(False))
+            .then(pl.lit('accepted_quarters_at_original_observation_cutoffs'))
+            .otherwise(historical).alias('historical_series'))
+    return output
 
 
 def apply_contract(frame, contract):
@@ -18,6 +39,18 @@ def apply_contract(frame, contract):
     if contract.get('schema_version') != 1 or not contract.get('version'):
         raise ValueError('Analytical contract requires schema_version=1 and version')
     rows = frame.to_dicts()
+    series_settings = contract.get('accepted_quarters', {})
+    complete_series = series_settings.get('mode') == 'accepted_series_complete'
+    if complete_series:
+        digest = hashlib.sha256(json.dumps(series_settings, sort_keys=True).encode()).hexdigest()
+        for r in rows:
+            r.update(ttm_policy_mode=series_settings['mode'], ttm_policy_version=series_settings['version'],
+                     ttm_policy_sha256=digest)
+            if r.get('value') is not None and not r.get('result_available_from'):
+                r['result_available_from'] = r.get('knowledge_date')
+            r['result_known_at_observation_cutoff'] = (
+                r.get('result_available_from') <= r['knowledge_date']
+                if r.get('result_available_from') and r.get('knowledge_date') else None)
     index = {}
     for r in rows:
         key = tuple(r[k] for k in KEYS)
@@ -86,6 +119,13 @@ def apply_contract(frame, contract):
             hypothesis = any(r.get('hypothesis_dependent') is True for r in components)
             result['hypothesis_dependent'] = hypothesis
             result['evidence_class'] = 'continuity_hypothesis' if hypothesis else 'derived_from_selected_supported_components'
+            if complete_series:
+                availability = [r.get('result_available_from') or r.get('knowledge_date') for r in components]
+                available = max(availability) if value is not None and all(availability) else None
+                result['result_available_from'] = available
+                result['result_known_at_observation_cutoff'] = available <= result['knowledge_date'] if available and result.get('knowledge_date') else None
+                result['accepted_series_source_scopes'] = sorted({s for r in components for s in
+                    (r.get('accepted_series_source_scopes') or [str(r.get('consolidated'))])})
             # Evidence follows the operands actually used; the discarded ratio
             # remains an alternative, not an input to the new result.
             result['calculation_json'] = json.dumps({'method': rule['formula'], 'operation': operation, 'contract': contract['version'],
@@ -105,7 +145,7 @@ def apply_contract(frame, contract):
                         result[field] = sorted(set(x for value in selected for x in value))
                     elif selected:
                         result[field] = ' | '.join(dict.fromkeys(str(v) for v in selected))
-    output = pl.DataFrame(rows, infer_schema_length=None)
+    output = refresh_result_metadata(pl.DataFrame(rows, infer_schema_length=None))
     validate_contract(output, contract)
     return output, pl.DataFrame(changes, infer_schema_length=None)
 
@@ -120,6 +160,7 @@ def validate_contract(frame, contract):
         valid = pl.all_horizontal(pl.col(c).is_not_null() for c in terms)
         mismatch = valid & target.is_not_null() & ((target-expected).abs() > float(rule.get('tolerance', '.01')))
         if rule.get('require_components', True):mismatch |= target.is_not_null() & ~valid
+        if rule.get('require_available', False):mismatch |= valid & target.is_null()
         if wide.filter(mismatch).height:
             raise ValueError('Analytical identity violated: '+rule['variable'])
     return True

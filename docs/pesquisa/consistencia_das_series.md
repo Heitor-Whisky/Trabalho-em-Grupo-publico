@@ -1,0 +1,75 @@
+# Consistência das séries e rota de trimestres aceitos
+
+O extrator continua preservando contas reportadas, origens, versões e escopos. Os controles abaixo pertencem à integração analítica e são ativados por configuração externa, sem seleção de empresas embutida no serviço.
+
+## Comparabilidade e revisões fora dos operandos
+
+Uma política B pode definir `non_operand_revision_action: "warn"`. Nesse cenário, a magnitude de uma revisão de outro período não é, isoladamente, bloqueadora. Permanecem as verificações de identidade, período, unidade, qualidade, disponibilidade, revisões dos operandos e evidências documentais delimitadas. O comportamento anterior, `block_above_threshold`, permanece como padrão quando a opção não é fornecida.
+
+A aprovação desta opção não equivale a uma declaração de continuidade baseada em notas. A abrangência da busca e as verificações não realizadas continuam na linhagem. Mudança de perímetro comprovada deve constar do catálogo documental, com conceito, operação, operandos, documentos e disponibilidade próprios.
+
+## Soma dos trimestres já aceitos
+
+O contrato do integrador admite uma seção `accepted_quarters` com `schema_version: 1`, versão própria, modo `accepted_observation_quarters` e lista explícita de pares `quarter`/`ttm`, todos de tipo `additive_flow`.
+
+Essa rota usa quatro trimestres consecutivos que já têm valores aceitos em suas observações históricas. Os documentos podem ter versões e datas de publicação diferentes. Todos os valores devem estar conhecidos até o corte da observação final, com mesma companhia, escopo, unidade normalizada e versão da política. A ausência de um trimestre não é preenchida.
+
+Um TTM válido já disponível tem prioridade, inclusive um anual diretamente reportado para exatamente doze meses. A alternativa de soma fica registrada, com eventual diferença. A rota adicional não elimina restrições documentais ou conflitos aplicáveis. Revisões fora de sua janela não são automaticamente atribuídas aos seus operandos.
+
+Cada parcela exporta chave, valor, data de conhecimento, documento, componentes canônicos e hash da linhagem. A soma recebe a classe `accepted_vintages_continuity_hypothesis`; indicadores dependentes herdam a hipótese. O hash referencia a linhagem completa da parcela na mesma exportação longa e evita copiar árvores inteiras repetidamente.
+
+Não se somam margens, múltiplos, ROIC ou posições patrimoniais. EBITDA calculado e estimado, Capex e FCF continuam com definições distintas. D&A validada por trimestre pode sustentar uma soma sem exigir novamente uma série TTM de controles auxiliares indisponíveis; uma divergência numérica efetiva desses controles permanece separada e não é dispensada.
+
+## Dependências horizontais
+
+### Convenção de série aceita completa
+
+O modo externo `accepted_series_complete` incorpora na coluna principal a soma
+de quatro trimestres consecutivos já aceitos quando falta TTM. Não reaplica como
+bloqueio as restrições da rota documental anterior nem a mudança de escopo entre
+essas parcelas; ambas ficam identificadas nos alertas e componentes. Os controles
+de qualidade das parcelas continuam preservados. Uma parcela ausente não vira zero.
+
+Essa opção implementa uma convenção da série histórica, não uma certificação de
+que as apresentações documentais são uniformes. `result_available_from` registra
+a maior data de disponibilidade dos componentes; `result_known_at_observation_cutoff`
+informa se o agregado podia ser conhecido no corte original. Uma soma que incorpora
+parcela selecionada posteriormente permanece preenchida, mas não é apresentada como
+informação disponível antes de sua divulgação. Indicadores dependentes herdam esses
+metadados. Datas das observações e retornos não são deslocados automaticamente.
+
+Anual válido continua prioritário quando já resolve a janela. EBITDA, FCF e
+razões são recalculados por suas dependências selecionadas; percentuais e posições
+patrimoniais não são somados. A lista de fluxos é externa e versionada.
+
+Para aplicar apenas a integração a partições analíticas congeladas, sem repetir
+a extração nem reconstruir os trimestres:
+
+```powershell
+& .test_runs/round11_env/Scripts/python.exe -B -X utf8 -m marketdata.services.reintegrate_panel caminho/reintegrar.json
+```
+
+O JSON declara `source_partitions`, `output`, `contract` e `workers` (1 a 4), com
+caminhos relativos ao arquivo. A assinatura inclui entradas, código e contrato;
+retomada não aceita mudanças silenciosas. A interface expõe o mesmo serviço em
+**Cenários de comparabilidade → Atualizar TTM e dependências da base existente**.
+
+### Fórmulas dependentes
+
+O contrato externo declara operandos e operações em ordem de dependência. Médias, razões, aliases e composições são recalculados a partir dos componentes selecionados. Uma receita não positiva continua impedindo a margem cuja definição exige receita positiva. A falta de um extremo patrimonial não autoriza substituir a média pelo saldo final.
+
+As variantes de dívida e de ROIC não são preenchidas entre si. A propagação tributária preserva a convenção da configuração: taxa efetiva sobre resultado antes dos tributos positivo, sem limitar artificialmente taxas nem substituir casos inválidos por alíquota normativa.
+
+## Executar e exportar
+
+```powershell
+$env:POLARS_MAX_THREADS='2'
+$env:PYTHONPATH='.'
+& .test_runs/round11_env/Scripts/python.exe -B -X utf8 -m marketdata regenerate-derived caminho/execucao.json
+& .test_runs/round11_env/Scripts/python.exe -B -X utf8 -m marketdata.services.analytical_export caminho/analytical_long.parquet consulta.parquet --policy B
+& .test_runs/round11_env/Scripts/python.exe -B -X utf8 -m marketdata.exporting.documented caminho/exportacao_documentada.json
+```
+
+Na interface, use **Cenários de comparabilidade** com a mesma configuração. A tela identifica a política e a rota adicional. A **Central de Exportação** utiliza os mesmos serviços. Não altere entradas ou código enquanto houver execução assinada em andamento; uma assinatura incompatível exige saída nova.
+
+Configuração da avaliação de consistência: `data/audits/consistencia_series_B_20260926/run_delivery.json`. A extensão posterior autorizada de herança do individual usa `data/audits/heranca_escopo_final_B_20260926/run_complete.json`, descrita em [Herança de escopo](heranca_de_escopo.md). Consulte o relatório e a validação de cada entrega para distinguir disponibilidade, conferência aritmética e sustentação documental.

@@ -55,6 +55,12 @@ def test_inconsistent_ebitda_fails_instead_of_repairing_components():
     with pytest.raises(ValueError,match='identity violated'):validate_contract(f,c)
 
 
+def test_completeness_identity_rejects_missing_output_with_all_components():
+    f=frame(dict(ebit=10.,dda=3.,ebitda=None))
+    c=dict(identities=[dict(variable='ebitda',components=['ebit','dda'],require_available=True)])
+    with pytest.raises(ValueError,match='identity violated'):validate_contract(f,c)
+
+
 def test_idempotent_values_and_no_duplicate_rows():
     f=frame(dict(flow=20.,average=80.,ratio=.2))
     a,_=apply_contract(f,recipe());b,_=apply_contract(a,recipe())

@@ -1,12 +1,12 @@
 {
   "schema_version": 2,
-  "status": "candidate_v5_policy_B_separate_estimated_variants",
-  "canonical_delivery": "data/audits/flexibilidade_fundamentos_B_20260926",
-  "excel": "PAINEL_FUNDAMENTOS_MESTRADO_v5.xlsx",
-  "panel": "data/audits/flexibilidade_fundamentos_B_20260926/painel_fundamentos.parquet",
-  "analytical_long": "data/audits/flexibilidade_fundamentos_B_20260926/regenerated_v4/analytical_long.parquet",
-  "report": "data/audits/flexibilidade_fundamentos_B_20260926/RELATORIO_FLEXIBILIZACAO.md",
-  "usage": "data/audits/flexibilidade_fundamentos_B_20260926/LEIA_ME.md",
+  "status": "candidate_v9_single_panel_accepted_series",
+  "canonical_delivery": "data/exports/ttm_integrado_20260926",
+  "excel": "PAINEL_FUNDAMENTOS_MESTRADO_v9.xlsx",
+  "panel": "data/exports/ttm_integrado_20260926/painel_fundamentos.parquet",
+  "analytical_long": "data/exports/ttm_integrado_20260926/run/analytical_long.parquet",
+  "report": "data/exports/ttm_integrado_20260926/LEIA_ME_TTM.md",
+  "usage": "data/exports/ttm_integrado_20260926/LEIA_ME_TTM.md",
   "previous_v4": "data/audits/recuperacao_cobertura_B_20260926",
   "historical_AB": "data/audits/fechamento_ab_20260918",
   "runtime": ".test_runs/round11_env/Scripts/python.exe",
@@ -19,5 +19,8 @@
   "navigation": "ENTREGA_FINAL/ATUAL/LEIA_ME.md",
   "history_navigation": "ENTREGA_FINAL/HISTORICO/LEIA_ME.md",
   "project_map": "docs/operacao/ORGANIZACAO.md",
-  "organization_record": "data/maintenance/organizacao_projeto_20260926/RELATORIO_ORGANIZACAO.md"
+  "organization_record": "data/maintenance/organizacao_projeto_20260926/RELATORIO_ORGANIZACAO.md",
+  "previous_v7": "data/audits/heranca_escopo_final_B_20260926",
+  "previous_v5": "data/audits/flexibilidade_fundamentos_B_20260926",
+  "previous_v8": "data/exports/painel_unificado_20260926"
 }

@@ -4,7 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import polars as pl
-from marketdata.analytics.account_labels import normalized_label, normalized_label_expression, enabled
+from marketdata.analytics.account_labels import normalized_label, normalized_label_expression, enabled, scope_account_names
 from marketdata.analytics.advanced_indicators import AdvancedIndicators
 from marketdata.analytics.knowledge_quarters import KnowledgeQuarters
 from marketdata.services.quarterly_research import QuarterlyResearch, dump, save_table, document_key_expr
@@ -47,7 +47,9 @@ class AdvancedResearch(QuarterlyResearch):
                         predicate |= ((pl.col('statement_type') == v['statement']) &
                             (pl.col('account_code') == v['code']) & pl.col('account_name').is_in(v['names']))
                     label=pl.col('account_name')
-                    labels=rule['names']
+                    # Projection is a superset. Exact effective scope is still
+                    # selected later, before account mapping or derivation.
+                    labels=sorted(scope_account_names(rule,False))
                     if enabled(rule):
                         mode=rule['description_normalization']
                         label=normalized_label_expression(label, mode)
@@ -68,10 +70,10 @@ class AdvancedResearch(QuarterlyResearch):
 
     def transform(self,rows,docs,obs):
         rows=self.controlled_rows(rows)
-        docs=self.documentary_accounts.augment_documents(docs,obs['company_id'])
+        docs=self.documentary_accounts.augment_documents(docs,obs['company_id'],obs['filing_date'])
         allow_fallback = self.cfg.get('allow_individual_fallback', False)
         engine=self.engine_class(rows,docs,obs,self.cfg.get('consolidated',True),self.cfg.get('tolerance_brl','0.01'),
-            [b['date'] for b in self.breaks if b['company_id']==obs['company_id']],self.cfg.get('precision_evidence',{}),self.documentary_evidence,self.comparability_policy,allow_individual_fallback=allow_fallback)
+            [b['date'] for b in self.breaks if b['company_id']==obs['company_id']],self.cfg.get('precision_evidence',{}),self.documentary_evidence,self.comparability_policy,allow_individual_fallback=allow_fallback,scope_policy=getattr(self,'scope_policy',None))
         cells=self.calculator_class(engine,self.dictionary).calculate(obs['reference_date']);output=[]
         cells.update(self.disclosed_values.for_observation(engine, cells))
         for name,c in cells.items():

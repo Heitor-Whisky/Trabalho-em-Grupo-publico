@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "version": "individual-inheritance-local-inventory-v1",
+  "mode": "individual_if_no_consolidated_at_period",
+  "assumption": "Ausência de consolidado no inventário CVM conhecido no corte é tratada como ausência de controladas. Não constitui conferência documental dessa ausência."
+}

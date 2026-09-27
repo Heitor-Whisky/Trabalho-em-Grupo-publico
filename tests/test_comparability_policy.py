@@ -266,5 +266,6 @@ def test_non_operand_revision_can_be_warning_without_relaxing_operand_conflicts(
     e=KnowledgeQuarters(rows,dd,obs,comparability_policy=p);q=e.quarter(M,'2022-12-31')
     assert q.value==30
     assert 'non_operand_comparative_revision_continuity_assumed' in result_metadata(q,e)['calculation_warnings']
-    rows.append(row('2022-09-30','2022-01-01',60,'2023-03-01',ref='2022-12-31'))
+    rows.append(row('2022-09-30','2022-01-01',60,'2022-12-01'))
+    dd=docs(rows)
     assert KnowledgeQuarters(rows,dd,obs,comparability_policy=p).quarter(M,'2022-12-31').value is None

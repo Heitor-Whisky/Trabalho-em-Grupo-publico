@@ -53,12 +53,15 @@ def test_documented_export_memory_limit_is_explicit_and_bounded(tmp_path):
         with pytest.raises(ValueError,match='node_heap_mb'):build_payload(path)
 
 
-def test_explicit_portable_streaming_preserves_values_formats_and_filters(tmp_path):
+def test_explicit_portable_streaming_preserves_values_formats_and_filters(tmp_path, monkeypatch):
     from marketdata.exporting.documented import export_documented
     from openpyxl import load_workbook
     columns=[{'field':'id','label':'Código','format':'@'}, {'field':'value','label':'Valor','format':'#,##0.00'}]
     path=export_config(tmp_path,{'id':['001','002','003'],'value':[None,0.,-1.25]},columns)
     cfg=json.loads(path.read_text());cfg['engine']='portable';path.write_text(json.dumps(cfg))
+    def forbidden_probe(*args, **kwargs):
+        raise PermissionError('Node is inaccessible; portable mode must not probe it')
+    monkeypatch.setattr('marketdata.exporting.documented.subprocess.run',forbidden_probe)
     manifest=export_documented(path,node='nonexistent-node-executable')
     assert manifest['engine']=='openpyxl streaming (explicit portable mode)'
     wb=load_workbook(tmp_path/'result.xlsx');ws=wb['Dados']

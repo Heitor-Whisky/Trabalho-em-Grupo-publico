@@ -26,6 +26,21 @@ def label_matches(value, labels, mapping):
     return normalized_label(value, mode) in {normalized_label(s, mode) for s in labels} if enabled(mapping) else value in labels
 
 
+def scope_account_names(mapping, consolidated=True):
+    """Same CVM totals in individual presentation; never attribution or capital.
+
+    Share the existing reported-selector contract with projection and basis
+    checks. This does not equate consolidated and individual measurements.
+    """
+    labels=set(mapping['names'])
+    if consolidated is False and any('Consolidado' in n for n in labels):
+        if mapping.get('code')=='3.11':
+            labels.update(['Lucro/Prejuízo do Período','Lucro ou Prejuízo Líquido do Período','Lucro Líquido do Período'])
+        elif mapping.get('code')=='2.03':
+            labels.add('Patrimônio Líquido')
+    return labels
+
+
 def normalized_label_expression(expression, mode=MODE):
     """Same opt-in transformation in cache projection and row-level matching."""
     if mode not in (MODE, ACCENT_MODE):

@@ -2,11 +2,11 @@
 
 ## Quero consultar os dados do mestrado
 
-Abra [ENTREGA_FINAL/ATUAL](ENTREGA_FINAL/ATUAL/LEIA_ME.md). A entrega vigente é **PAINEL_FUNDAMENTOS_MESTRADO_v5.xlsx**; é uma candidata para avaliação, com hipóteses e limitações documentadas. A versão atual não é a antiga pasta `painel_candidato_v5` da extração de setembro.
+**Abra [PAINEL_FUNDAMENTOS_MESTRADO_v9.xlsx](PAINEL_FUNDAMENTOS_MESTRADO_v9.xlsx) e use a aba Painel.** Há uma única tabela com 277 companhias e 14.106 observações. TTM recuperados, herança individual, indicadores, liquidez e retornos estão incorporados. Não é necessário combinar versões ou outras abas de dados.
 
-- [Abrir Excel v5](PAINEL_FUNDAMENTOS_MESTRADO_v5.xlsx)
-- [Painel canônico em Parquet](data/audits/flexibilidade_fundamentos_B_20260926/painel_fundamentos.parquet)
-- [Conclusões e limitações](data/audits/flexibilidade_fundamentos_B_20260926/RELATORIO_FLEXIBILIZACAO.md)
+Consulte o [diagnóstico e alternativas para as lacunas](data/exports/ttm_integrado_20260926/LEIA_ME_TTM.md), o [Parquet canônico](data/exports/ttm_integrado_20260926/painel_fundamentos.parquet) e a [configuração de exportação](data/exports/ttm_integrado_20260926/exportacao_documentada.json). A v9 incorpora a soma dos quatro trimestres aceitos quando faltava TTM. Os alertas de escopo e disponibilidade temporal permanecem explícitos. Variantes distintas ocupam colunas identificadas na mesma linha.
+
+As versões anteriores permanecem em [Histórico](ENTREGA_FINAL/HISTORICO/LEIA_ME.md). O [atalho da entrega atual](ENTREGA_FINAL/ATUAL/LEIA_ME.md) abre a v9.
 
 ## Quero usar o programa para outra extração
 

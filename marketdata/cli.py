@@ -249,6 +249,7 @@ def main() -> None:
     p_derived = subparsers.add_parser('regenerate-derived', help='Recompute configured local analytical layers in an isolated output')
     p_derived.add_argument('config', type=Path)
     p_derived.add_argument('--policy', type=Path, help='Versioned external comparability policy shared by every stage')
+    p_derived.add_argument('--scope-policy', type=Path, help='Versioned policy for explicit individual inheritance when consolidated is not located')
     p_extract = subparsers.add_parser("extract", help="Standalone CVM/B3/Yahoo request; no research reference needed")
     p_extract.add_argument("request", type=Path, help="JSON source/identifiers/start/end/options")
     p_extract.add_argument("--workspace", type=Path, default=Path("data/extractions"))
@@ -401,7 +402,8 @@ def main() -> None:
         return
     if args.command == 'regenerate-derived':
         from marketdata.services.derived_regeneration import regenerate
-        regenerate(args.config, args.policy)
+        if args.scope_policy is None:regenerate(args.config, args.policy)
+        else:regenerate(args.config, args.policy, args.scope_policy)
         return
     if args.command in {"extract", "export-snapshot"}:
         import json

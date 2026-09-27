@@ -1,5 +1,11 @@
 # Comparadores e histórico
 
+- [Excel v8](../../PAINEL_FUNDAMENTOS_MESTRADO_v8.xlsx): base anterior à incorporação integral dos TTM por trimestres aceitos. [Relatório](../../data/exports/painel_unificado_20260926/LEIA_ME_PAINEL_UNICO.md).
+
+- [Excel v7](../../PAINEL_FUNDAMENTOS_MESTRADO_v7.xlsx): mesmos valores da entrega compacta v8, com 27 abas. [Relatório da integração e herança individual](../../data/audits/heranca_escopo_final_B_20260926/LEIA_ME_HERANCA.md).
+- [Excel v6](../../PAINEL_FUNDAMENTOS_MESTRADO_v6.xlsx): consistência de séries anterior à herança individual.
+- [Excel v5](../../PAINEL_FUNDAMENTOS_MESTRADO_v5.xlsx): referência anterior preservada, com [relatório](../../data/audits/flexibilidade_fundamentos_B_20260926/RELATORIO_FLEXIBILIZACAO.md).
+
 - [Excel v4](../../PAINEL_FUNDAMENTOS_MESTRADO_v4.xlsx): comparador imediato, com [base e relatório](../../data/audits/recuperacao_cobertura_B_20260926/LEIA_ME_CANDIDATA.md).
 - [Excel v3](../../PAINEL_FUNDAMENTOS_MESTRADO_v3.xlsx) e [Excel anterior](../../PAINEL_FUNDAMENTOS_MESTRADO.xlsx): versões anteriores; não usar como versão atual.
 - [Comparação A/B fechada](../../data/audits/fechamento_ab_20260918/RELATORIO_FECHAMENTO_AB.md): histórico de políticas. O Excel A/B editado pelo pesquisador foi preservado.

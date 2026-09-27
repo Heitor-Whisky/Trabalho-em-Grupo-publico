@@ -192,11 +192,13 @@ def export_documented(config_path, node='node', modules=None, destination=None):
     env = dict(os.environ)
     if modules:
         env['NODE_PATH'] = str(Path(modules).resolve())
-    try:
-        probe=subprocess.run([node,'-e',"require.resolve('@oai/artifact-tool')"],env=env,capture_output=True)
-        artifact_available=probe.returncode==0
-    except FileNotFoundError:
-        artifact_available=False
+    artifact_available=False
+    if cfg.get('engine','auto') != 'portable':
+        try:
+            probe=subprocess.run([node,'-e',"require.resolve('@oai/artifact-tool')"],env=env,capture_output=True)
+            artifact_available=probe.returncode==0
+        except FileNotFoundError:
+            artifact_available=False
     if artifact_available and cfg.get('engine','auto') != 'portable':
         subprocess.run([node, f"--max-old-space-size={cfg.get('node_heap_mb',8192)}", str(builder), str(data), str(output)], env=env, check=True)
         text_cells=restore_literal_text(output,payload)

@@ -35,7 +35,9 @@ else:
         st.caption("Valores reportados do ITR podem ser acumulados no ano. Esta extração não os converte em trimestres isolados nem TTM.")
         options["documents"] = st.multiselect("Documentos", ["itr", "dfp"], default=["itr", "dfp"], key="extract_documents")
         options["statements"] = st.multiselect("Demonstrações (vazio = todas)", ["BPA", "BPP", "DRE", "DRA", "DFC_MI", "DFC_MD", "DMPL", "DVA"], key="extract_statements")
-        options["regime"] = st.selectbox("Regime", ["both", "consolidated", "individual"], format_func={"both": "Consolidado e individual (identificados separadamente)", "consolidated": "Somente consolidado", "individual": "Somente individual"}.get, key="extract_regime")
+        options["regime"] = st.selectbox("Regime", ["both", "consolidated", "individual", "consolidated_or_individual"], format_func={"both": "Consolidado e individual (identificados separadamente)", "consolidated": "Somente consolidado", "individual": "Somente individual", "consolidated_or_individual": "Consolidado; herdar individual quando ausente no período"}.get, key="extract_regime")
+        if options['regime']=='consolidated_or_individual':
+            st.caption('Hipótese explícita: ausência de consolidado localizado é tratada como ausência de controladas. O individual mantém seu escopo e a marca de herança; consulte scope_diagnostics e as limitações dos arquivos.')
         options["versions"] = st.selectbox("Versões", ["all", "latest", "as_of"], format_func={"all": "Todas as versões disponíveis", "latest": "Última versão disponível", "as_of": "Disponível até a data de recebimento"}.get, key="extract_versions")
         if options["versions"] == "as_of":
             options["as_of_date"] = st.date_input("Corte por recebimento (DT_RECEB)", key="extract_cut")

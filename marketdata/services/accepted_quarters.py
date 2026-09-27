@@ -4,13 +4,13 @@ This is an explicit vintage convention, not evidence that all filings have the
 same accounting basis. Existing usable TTM routes keep priority. Known conflicts
 and future information cannot be bypassed. Ratios and stocks are not additive.
 """
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 import hashlib
 import json
 
 
-SOFT_REASONS = {'missing_or_restricted_component', 'account_period_not_available',
+SOFT_REASONS = {'missing_or_restricted_component', 'account_period_not_available', 'account_period_not_available_at_cutoff',
                 'accounting_basis_context_insufficient', 'accounting_basis_unproven_after_restatement'}
 HARD_DECISIONS = {'operand_period_restated', 'scoped_documentary_issue',
                   'scoped_issue_cannot_be_bypassed_by_alternative_route',
@@ -26,31 +26,49 @@ def quarter_ends(end):
             for i in range(q - 3, q + 1)]
 
 
-def _hard_evidence(value):
+def _hard_evidence(value, start, end):
     """Inspect active/alternative conflicts, never their unrelated prose."""
     if isinstance(value, dict):
-        if value.get('continuity_not_applied') in HARD_DECISIONS:
+        decision = value.get('continuity_not_applied')
+        if decision == 'operand_period_restated':
+            revisions = value.get('operand_revisions', [])
+            if not revisions or any(r['period'][0] <= end and r['period'][1] >= start for r in revisions):return True
+        elif decision in HARD_DECISIONS:
             return True
         if value.get('status') in {'incompatible_comparative_accounting_basis', 'conflict'}:
             return True
-        return any(_hard_evidence(v) for v in value.values())
-    return isinstance(value, list) and any(_hard_evidence(v) for v in value)
+        return any(_hard_evidence(v, start, end) for v in value.values())
+    return isinstance(value, list) and any(_hard_evidence(v, start, end) for v in value)
+
+
+def _missing_scope_validator(calculation, reason):
+    """A missing TTM validator is redundant when all four scoped quarters passed.
+
+    A numeric failed validator remains a conflict, not a missing bridge.
+    """
+    if calculation.get('restriction') == reason:
+        inputs = calculation.get('inputs', [])
+        return len(inputs) >= 2 and inputs[1].get('value') is None
+    return False
 
 
 def apply_accepted_quarters(index, settings):
     if not settings:
         return []
-    if (settings.get('mode') != 'accepted_observation_quarters' or not settings.get('version')
+    if (settings.get('mode') not in {'accepted_observation_quarters', 'accepted_series_complete'} or not settings.get('version')
             or settings.get('schema_version') != 1):
         raise ValueError('Invalid accepted-quarter contract')
     rules = settings['flows']
     if any(r.get('kind') != 'additive_flow' or r['quarter'] == r['ttm'] for r in rules):
         raise ValueError('Accepted-quarter recipes require explicitly declared additive flows')
     changes = []
+    complete = settings['mode'] == 'accepted_series_complete'
     for (company, end), group in sorted(index.items()):
         dates = quarter_ends(end)
         if not dates:
             continue
+        first = date.fromisoformat(dates[0])
+        start = date(first.year, ((first.month - 1) // 3) * 3 + 1, 1).isoformat()
         for rule in rules:
             target = group.get(rule['ttm'])
             if target is None:
@@ -62,10 +80,13 @@ def apply_accepted_quarters(index, settings):
             if not all(v.is_finite() for v in values):
                 continue
             blockers = []
-            for field in ['company_id', 'consolidated', 'unit', 'comparability_policy_sha256']:
+            for field in ['company_id', 'consolidated', 'comparability_policy_sha256']:
                 vals = {p.get(field) for p in [target, *parts]}
                 if len(vals) != 1 or None in vals:
                     blockers.append('accepted_quarters_dimension_mismatch:' + field)
+            units = {p.get('unit') for p in parts}
+            if len(units) != 1 or None in units or (target.get('unit') is not None and target['unit'] not in units):
+                blockers.append('accepted_quarters_dimension_mismatch:unit')
             cutoff = target.get('knowledge_date')
             if not cutoff or any(not p.get('knowledge_date') or p['knowledge_date'] > cutoff for p in parts):
                 blockers.append('accepted_quarter_not_available_at_final_cutoff')
@@ -73,12 +94,29 @@ def apply_accepted_quarters(index, settings):
                 blockers.append('accepted_quarter_source_metadata_missing')
             original_calc = json.loads(target.get('calculation_json') or '{}')
             hard_reasons = set(target.get('reasons') or []) - SOFT_REASONS
-            if target['value'] is None and (hard_reasons or _hard_evidence(original_calc)):
+            if rule['quarter'] == 'dda_income_quarter':
+                for reason in ['DVA_structure_not_reconciled','DVA_other_retentions_or_scope_unknown',
+                               'continuing_operations_scope_unresolved']:
+                    if _missing_scope_validator(original_calc, reason):hard_reasons.discard(reason)
+            if rule['quarter'] == 'dda_estimated_quarter':
+                hard_reasons -= {'estimated_DDA_no_valid_period_candidate'}
+                hard_reasons = {r for r in hard_reasons if not r.startswith('mapping_or_source_unavailable:')}
+            if target['value'] is None and (hard_reasons or _hard_evidence(original_calc, start, end)):
                 blockers.append('existing_ttm_scope_or_conflict_requires_resolution')
+            alerts = []
+            if complete:
+                # The accepted series is authoritative under this explicit
+                # convention. Old reconstruction restrictions are alternatives,
+                # not quality findings on the four selected quarterly values.
+                alerts = [b for b in blockers if b in {
+                    'accepted_quarters_dimension_mismatch:consolidated',
+                    'accepted_quarter_not_available_at_final_cutoff',
+                    'existing_ttm_scope_or_conflict_requires_resolution'}]
+                blockers = [b for b in blockers if b not in alerts]
             total = sum(values)
             candidate = {'method': 'sum_four_accepted_observation_quarters', 'version': settings['version'],
-                         'window_end': end, 'cutoff': cutoff, 'value_decimal': str(total),
-                         'blockers': blockers, 'components': [{k: p.get(k) for k in
+                         'window_start': start, 'window_end': end, 'cutoff': cutoff, 'value_decimal': str(total),
+                         'blockers': blockers, 'alerts': alerts, 'mode': settings['mode'], 'components': [{k: p.get(k) for k in
                              ['company_id', 'reference_date', 'variable', 'value', 'value_decimal',
                               'knowledge_date', 'observation_document', 'component_documents',
                               'canonical_components', 'consolidated', 'unit', 'evidence_class',
@@ -97,6 +135,7 @@ def apply_accepted_quarters(index, settings):
             else:
                 candidate['decision'] = 'selected'
                 target.update(value=float(total), value_decimal=str(total), reasons=[], status='available',
+                    unit=next(iter(units)),
                     formula='sum_four_accepted_observation_quarters', calculation_route='sum_four_accepted_observation_quarters',
                     evidence_class='accepted_vintages_continuity_hypothesis', hypothesis_dependent=True,
                     canonical_components=sorted({x for p in parts for x in p['canonical_components']}),
@@ -108,6 +147,13 @@ def apply_accepted_quarters(index, settings):
                 target['hypotheses_json'] = json.dumps(assumptions, ensure_ascii=False)
                 target['pending_checks'] = sorted({x for p in parts for x in p.get('pending_checks', [])} |
                     {'new_documentary_review_of_cross_vintage_continuity'})
+                if complete:
+                    available = max(p.get('result_available_from') or p['knowledge_date'] for p in parts)
+                    target.update(result_available_from=available,
+                        result_known_at_observation_cutoff=available <= cutoff,
+                        accepted_series_source_scopes=sorted({str(p['consolidated']) for p in parts}))
+                    target['calculation_warnings'] = sorted(set(target.get('calculation_warnings') or []) | set(alerts) |
+                        {'accepted_series_not_revalidated_as_uniform_documentary_basis'})
                 changes.append({'company_id': company, 'reference_date': end, 'variable': rule['ttm'],
                     'previous_value': None, 'value': float(total), 'contract_version': settings['version']})
             if original_calc.get('method') == 'accepted_quarters_route_selection':

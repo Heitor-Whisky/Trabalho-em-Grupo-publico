@@ -60,6 +60,54 @@ def test_valid_annual_keeps_priority_and_alternative_difference_visible():
     assert json.loads(r['calculation_json'])['accepted_quarters_candidate']['difference_from_selected']=='-5'
 
 
+@pytest.mark.parametrize('old_route_problem',['scope','conflict','operand_revision'])
+def test_complete_series_uses_accepted_values_not_rejected_reconstruction(old_route_problem):
+    rows,c=fixture();c['accepted_quarters']['mode']='accepted_series_complete'
+    if old_route_problem=='scope':rows[0]['consolidated']=False
+    if old_route_problem=='conflict':rows[-3]['reasons']=['valid_ttm_routes_disagree']
+    if old_route_problem=='operand_revision':rows[-3]['calculation_json']=json.dumps({'continuity_not_applied':'operand_period_restated'})
+    out,_=apply_contract(pl.DataFrame(rows),c)
+    assert last(out)['value']==60
+    assert last(out,'margin')['value']==.6
+    assert last(out)['calculation_warnings']
+    assert last(out)['result_known_at_observation_cutoff']
+
+
+def test_complete_series_records_future_availability_instead_of_claiming_asof():
+    rows,c=fixture();c['accepted_quarters']['mode']='accepted_series_complete'
+    rows[0]['knowledge_date']='2024-02-01'
+    out,_=apply_contract(pl.DataFrame(rows),c)
+    for var in ['flow_ttm','margin']:
+        r=last(out,var)
+        assert r['value'] is not None
+        assert r['result_available_from']=='2024-02-01'
+        assert r['result_known_at_observation_cutoff'] is False
+    again,_=apply_contract(out,c)
+    assert last(again)['result_available_from']=='2024-02-01'
+
+
+def test_complete_series_does_not_impute_missing_or_invalid_quarter():
+    rows,c=fixture();c['accepted_quarters']['mode']='accepted_series_complete'
+    rows[0]['value']=None;rows[0]['value_decimal']=None
+    out,_=apply_contract(pl.DataFrame(rows),c)
+    assert last(out)['value'] is None
+
+
+def test_selected_vintages_and_negative_flag_follow_new_value_and_dependents():
+    rows,c=fixture()
+    for row in rows:
+        row['historical_series']='latest_comparable_available_at_observation_cutoff'
+        row['negative_value_flag']=False
+        if row['variable']=='flow_quarter':
+            row.update(value=-10,value_decimal='-10')
+    out,_=apply_contract(pl.DataFrame(rows),c)
+    for variable in ['flow_ttm','margin']:
+        result=last(out,variable)
+        assert result['negative_value_flag'] is True
+        assert result['historical_series']=='accepted_quarters_at_original_observation_cutoffs'
+    assert last(out,'revenue_ttm')['historical_series']=='latest_comparable_available_at_observation_cutoff'
+
+
 def test_four_rows_are_not_necessarily_four_consecutive_quarters():
     rows,c=fixture()
     for r in rows[:4]:r['reference_date']='2022-09-30'
@@ -70,3 +118,17 @@ def test_weighted_sum_and_tax_dependents():
     rows,c=fixture();c['recipes']=[{'variable':'margin','components':['flow_ttm','revenue_ttm'],
         'operation':'weighted_sum','weights':[1,-1],'formula':'flow-revenue'}]
     out,_=apply_contract(pl.DataFrame(rows),c);assert last(out,'margin')['value']==-40
+
+
+def test_revision_outside_selected_window_is_not_a_revision_of_accepted_operands():
+    rows,c=fixture();rows[-3]['calculation_json']=json.dumps({'continuity_not_applied':'operand_period_restated',
+        'operand_revisions':[{'period':['2022-01-01','2022-09-30']}]})
+    out,_=apply_contract(pl.DataFrame(rows),c);assert last(out)['value']==60
+    rows[-3]['calculation_json']=json.dumps({'continuity_not_applied':'operand_period_restated',
+        'operand_revisions':[{'period':['2023-01-01','2023-03-31']}]})
+    out,_=apply_contract(pl.DataFrame(rows),c);assert last(out)['value'] is None
+
+
+def test_missing_ttm_unit_is_obtained_from_selected_normalized_quarters():
+    rows,c=fixture();rows[-3]['unit']=None
+    out,_=apply_contract(pl.DataFrame(rows),c);assert last(out)['unit']=='BRL' and last(out)['value']==60

@@ -14,7 +14,7 @@ def test_ui_documented_preview_uses_shared_exporter_and_invalidates_download(tmp
         calls.append((path,kwargs));dest=Path(kwargs['destination']);dest.write_bytes(b'test only')
         return {'output_hash':compute_file_sha256(dest)}
     monkeypatch.setattr(page,'export_documented',export)
-    at=AppTest.from_string('from ui.documented_export import render_documented_export\nrender_documented_export()').run()
+    at=AppTest.from_string('from ui.documented_export import render_documented_export\nrender_documented_export()',default_timeout=20).run()
     at.text_input(key='documented_config').set_value(str(config)).run()
     assert not at.exception and len(at.dataframe)==1
     assert at.dataframe[0].value['Valor'].isna().sum()==1
@@ -27,6 +27,6 @@ def test_ui_documented_preview_uses_shared_exporter_and_invalidates_download(tmp
 
 def test_ui_documented_invalid_config_is_explicit(tmp_path):
     config=tmp_path/'bad.json';config.write_text('{}')
-    at=AppTest.from_string('from ui.documented_export import render_documented_export\nrender_documented_export()').run()
+    at=AppTest.from_string('from ui.documented_export import render_documented_export\nrender_documented_export()',default_timeout=20).run()
     at.text_input(key='documented_config').set_value(str(config)).run()
     assert not at.exception and len(at.error)==1

@@ -34,11 +34,13 @@ def signature(payload):
     return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
 
 
-def regenerate(config_path, policy_path=None):
+def regenerate(config_path, policy_path=None, scope_policy_path=None):
     config_path = Path(config_path)
     cfg = json.loads(config_path.read_text(encoding='utf8'))
     if policy_path is not None:
         cfg['comparability_policy'] = str(policy_path)
+    if scope_policy_path is not None:
+        cfg['scope_policy'] = str(scope_policy_path)
     root = Path(cfg['output'])
     inputs = [Path(cfg['selection']), Path(cfg['documents']), config_path]
     if cfg.get('integration',{}).get('dependency_contract'):
@@ -47,13 +49,17 @@ def regenerate(config_path, policy_path=None):
         from marketdata.analytics.comparability_policy import ComparabilityPolicy
         ComparabilityPolicy.load(cfg['comparability_policy'])
         inputs.append(Path(cfg['comparability_policy']))
+    if cfg.get('scope_policy'):
+        from marketdata.analytics.scope_policy import ScopePolicy
+        ScopePolicy.load(cfg['scope_policy'])
+        inputs.append(Path(cfg['scope_policy']))
     for stage in cfg['stages']:
         inputs.extend([Path(stage['config']), Path(stage['accounts'])])
         settings = json.loads(Path(stage['config']).read_text(encoding='utf8'))
         from marketdata.services.quarterly_research import mapping_source_paths
         if settings.get('dictionary'):
             inputs.extend(mapping_source_paths(json.loads(Path(settings['dictionary']).read_text(encoding='utf8'))))
-        inputs.extend(Path(settings[k]) for k in ['dictionary', 'accounting_breaks', 'account_controls', 'documentary_evidence', 'comparability_policy', 'disclosed_values','documentary_accounts','documentary_metadata_catalog'] if settings.get(k))
+        inputs.extend(Path(settings[k]) for k in ['dictionary', 'accounting_breaks', 'account_controls', 'documentary_evidence', 'comparability_policy', 'scope_policy','disclosed_values','documentary_accounts','documentary_metadata_catalog'] if settings.get(k))
         if settings.get('documentary_metadata_catalog'):
             from marketdata.services.documentary_metadata import DocumentaryMetadata
             inputs.extend(DocumentaryMetadata(settings['documentary_metadata_catalog']).source_paths)
@@ -87,6 +93,8 @@ def regenerate(config_path, policy_path=None):
         settings['output'] = str(root / name)
         if cfg.get('comparability_policy'):
             settings['comparability_policy'] = cfg['comparability_policy']
+        if cfg.get('scope_policy'):
+            settings['scope_policy'] = cfg['scope_policy']
         if settings.get('preserve_variables'):
             dependency = stage.get('preserve_stage')
             if dependency not in finished:
@@ -172,8 +180,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('config', type=Path)
     parser.add_argument('--policy', type=Path, help='Explicit external comparability policy for every stage')
+    parser.add_argument('--scope-policy', type=Path, help='Explicit versioned scope inheritance policy for every stage')
     args = parser.parse_args()
-    regenerate(args.config, args.policy)
+    regenerate(args.config, args.policy, args.scope_policy)
 
 
 if __name__ == '__main__':

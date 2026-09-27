@@ -11,7 +11,7 @@ from collections import defaultdict
 import calendar
 import json
 from marketdata.analytics.normalized_dimensions import comparison_scale, normalize_dimension_rows
-from marketdata.analytics.account_labels import enabled, label_matches, normalized_label
+from marketdata.analytics.account_labels import enabled, label_matches, normalized_label, scope_account_names
 
 
 def quarter_end(end, offset=0):
@@ -60,7 +60,7 @@ class KnowledgeQuarters:
     including missing accounts. The observation's own document is pinned, rather
     than backdating a later filing. Comparatives compete only after this selection.
     """
-    def __init__(self, rows, documents, observation, consolidated=True, tolerance="0.01", breaks=(), precision_evidence=None, documentary_evidence=None, comparability_policy=None, allow_individual_fallback=False):
+    def __init__(self, rows, documents, observation, consolidated=True, tolerance="0.01", breaks=(), precision_evidence=None, documentary_evidence=None, comparability_policy=None, allow_individual_fallback=False, scope_policy=None):
         self.cutoff = observation["filing_date"]
         if any(r.get('treatment_timeline') for r in rows):
             from marketdata.services.accounting_controls import AccountingControls
@@ -79,7 +79,11 @@ class KnowledgeQuarters:
                       if d.get('has_original') and d.get('reference_date') == observation['reference_date']
                       and d.get('filing_date') == self.cutoff}
         effective_consolidated = consolidated
-        if consolidated is True and allow_individual_fallback:
+        self.scope_resolution = None
+        if scope_policy is not None:
+            self.scope_resolution = scope_policy.resolve(documents, observation, consolidated)
+            effective_consolidated = self.scope_resolution['effective_consolidated']
+        elif consolidated is True and allow_individual_fallback:
             has_consolidated = any(r.get("consolidated") is True for r in rows if r.get("document_key") == observation.get("document_key"))
             if not has_consolidated:
                 has_consolidated = any(r.get("consolidated") is True for r in rows if r.get("reference_date") == observation.get("reference_date"))
@@ -294,12 +298,7 @@ class KnowledgeQuarters:
                     description_evidence.append({'origin': r['canonical_id'], 'warning': 'external_accounting_break_crossed'})
             if r["quality_status"] != "available":
                 reasons.add(r["quality_status"])
-            valid_names = set(mapping["names"])
-            if not self.consolidated:
-                if mapping.get("code") == "3.11" and any("Consolidado" in n for n in valid_names):
-                    valid_names.update(["Lucro/Prejuízo do Período", "Lucro ou Prejuízo Líquido do Período", "Lucro Líquido do Período"])
-                elif mapping.get("code") == "2.03" and any("Consolidado" in n for n in valid_names):
-                    valid_names.add("Patrimônio Líquido")
+            valid_names = scope_account_names(mapping,self.consolidated)
             if not label_matches(r['account_name'],valid_names,mapping):
                 reasons.add("account_definition_not_verified")
             if r["analytic_value"] is None:
