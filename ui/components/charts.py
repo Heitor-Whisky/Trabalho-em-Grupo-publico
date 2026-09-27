@@ -128,7 +128,7 @@ def render_candlestick_chart(
     else:
         fig.update_yaxes(title_text="Preço (R$)")
 
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 
 def render_statement_evolution_chart(
@@ -168,4 +168,4 @@ def render_statement_evolution_chart(
         yaxis_title=y_label,
     )
 
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")

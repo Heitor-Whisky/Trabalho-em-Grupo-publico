@@ -3,7 +3,7 @@ setlocal
 cd /d "%~dp0"
 rem MARKETDATA_PYTHON permite escolher outro ambiente sem alterar este arquivo.
 if not defined MARKETDATA_PYTHON if exist "%~dp0.venv\Scripts\python.exe" set "MARKETDATA_PYTHON=%~dp0.venv\Scripts\python.exe"
-if not defined MARKETDATA_PYTHON set "MARKETDATA_PYTHON=%USERPROFILE%\anaconda3\python.exe"
+if not defined MARKETDATA_PYTHON set "MARKETDATA_PYTHON=%USERPROFILE%\anaconda3\envs\P314\python.exe"
 if not exist "%MARKETDATA_PYTHON%" (
     echo Interpretador nao encontrado: "%MARKETDATA_PYTHON%"
     echo Defina MARKETDATA_PYTHON com o caminho do Python que possui as dependencias do projeto.
