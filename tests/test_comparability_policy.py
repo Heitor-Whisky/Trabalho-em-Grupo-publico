@@ -253,3 +253,18 @@ def test_policy_threshold_customizable():
     e_22 = KnowledgeQuarters(rows, d, o, comparability_policy=pol_22)
     assert e_22.quarter(M, '2022-12-31').value == Decimal(30)
 
+
+def test_non_operand_revision_can_be_warning_without_relaxing_operand_conflicts():
+    rows = [row('2021-12-31','2021-01-01',100,'2022-03-01'),
+            row('2022-09-30','2022-01-01',70,'2022-11-01'),
+            row('2021-09-30','2021-01-01',65,'2022-11-01',ref='2022-09-30'),
+            row('2022-12-31','2022-01-01',100,'2023-03-01'),
+            row('2021-12-31','2021-01-01',50,'2023-03-01',ref='2022-12-31')]
+    dd=docs(rows);obs=next(d for d in dd if d['reference_date']=='2022-12-31')
+    assert KnowledgeQuarters(rows,dd,obs,comparability_policy=policy()).quarter(M,'2022-12-31').value is None
+    p=ComparabilityPolicy(policy().settings|{'version':'warn-v1','non_operand_revision_action':'warn'})
+    e=KnowledgeQuarters(rows,dd,obs,comparability_policy=p);q=e.quarter(M,'2022-12-31')
+    assert q.value==30
+    assert 'non_operand_comparative_revision_continuity_assumed' in result_metadata(q,e)['calculation_warnings']
+    rows.append(row('2022-09-30','2022-01-01',60,'2023-03-01',ref='2022-12-31'))
+    assert KnowledgeQuarters(rows,dd,obs,comparability_policy=p).quarter(M,'2022-12-31').value is None

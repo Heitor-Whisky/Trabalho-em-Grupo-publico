@@ -1,13 +1,23 @@
 {
-  "schema_version": 1,
-  "status": "technical_closure_A_B_not_methodology_promotion",
-  "canonical_delivery": "data/audits/fechamento_ab_20260918",
-  "excel": "data/audits/fechamento_ab_20260918/comparison/COMPARACAO_AB_FECHADA.xlsx",
-  "panel_A": "data/audits/fechamento_ab_20260918/comparison/painel_A.parquet",
-  "panel_B": "data/audits/fechamento_ab_20260918/comparison/painel_B.parquet",
-  "report": "data/audits/fechamento_ab_20260918/RELATORIO_FECHAMENTO_AB.md",
-  "usage": "data/audits/fechamento_ab_20260918/USO_E_REPRODUCAO.md",
+  "schema_version": 2,
+  "status": "candidate_v5_policy_B_separate_estimated_variants",
+  "canonical_delivery": "data/audits/flexibilidade_fundamentos_B_20260926",
+  "excel": "PAINEL_FUNDAMENTOS_MESTRADO_v5.xlsx",
+  "panel": "data/audits/flexibilidade_fundamentos_B_20260926/painel_fundamentos.parquet",
+  "analytical_long": "data/audits/flexibilidade_fundamentos_B_20260926/regenerated_v4/analytical_long.parquet",
+  "report": "data/audits/flexibilidade_fundamentos_B_20260926/RELATORIO_FLEXIBILIZACAO.md",
+  "usage": "data/audits/flexibilidade_fundamentos_B_20260926/LEIA_ME.md",
+  "previous_v4": "data/audits/recuperacao_cobertura_B_20260926",
+  "historical_AB": "data/audits/fechamento_ab_20260918",
   "runtime": ".test_runs/round11_env/Scripts/python.exe",
   "active_generation_pointer": "data/current.json",
-  "cleanup_record": "data/maintenance/organizacao_20260918/RELATORIO_ORGANIZACAO.md"
+  "cleanup_record": "data/maintenance/consolidacao_20260926/RELATORIO_CONSOLIDACAO.md",
+  "cleanup_records": [
+    "data/maintenance/limpeza_20260926/RELATORIO_LIMPEZA.md",
+    "data/maintenance/consolidacao_20260926/RELATORIO_CONSOLIDACAO.md"
+  ],
+  "navigation": "ENTREGA_FINAL/ATUAL/LEIA_ME.md",
+  "history_navigation": "ENTREGA_FINAL/HISTORICO/LEIA_ME.md",
+  "project_map": "docs/operacao/ORGANIZACAO.md",
+  "organization_record": "data/maintenance/organizacao_projeto_20260926/RELATORIO_ORGANIZACAO.md"
 }

@@ -20,6 +20,8 @@ class ComparabilityPolicy:
                 or s.get('notes_review') != 'only_explicit_catalog_scopes'):
             raise ValueError('Invalid comparability policy or unsupported conflict-search contract')
         self.digest = hashlib.sha256(json.dumps(s, sort_keys=True).encode()).hexdigest()
+        if s.get('non_operand_revision_action', 'block_above_threshold') not in {'block_above_threshold', 'warn'}:
+            raise ValueError('Invalid non-operand revision action')
         allowance = s.get('comparison_allowance', {})
         if allowance:
             units = Decimal(str(allowance.get('source_units', 0)))
@@ -150,7 +152,7 @@ class ComparabilityPolicy:
                 default=Decimal(0)
             )
             threshold = Decimal(str(self.settings.get('material_revision_threshold', '0.22')))
-            if max_revision_rel > threshold:
+            if max_revision_rel > threshold and self.settings.get('non_operand_revision_action') != 'warn':
                 return reasons, evidence | {'continuity_not_applied': 'material_comparative_revision_exceeds_threshold',
                                             'max_revision_ratio': str(max_revision_rel),
                                             'threshold': str(threshold),
@@ -237,6 +239,8 @@ def result_metadata(cell, engine):
     policy = engine.comparability_policy
     warnings = set()
     for node in nodes:
+        if node.get('continuity_assumption', {}).get('waived_non_operand_revisions'):
+            warnings.add('non_operand_comparative_revision_continuity_assumed')
         if node.get('rejected_hypothetical_alternatives'):
             warnings.add('hypothetical_route_contradicted_by_valid_reported_window')
         rejected = node.get('rejected_derivation', {}).get('accounting_basis', {})

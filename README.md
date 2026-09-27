@@ -1,5 +1,8 @@
 # MarketData — CVM e B3
 
+> **Navegação:** [Comece aqui](COMECE_AQUI.md) · [Entrega atual](ENTREGA_FINAL/ATUAL/LEIA_ME.md) · [Documentação por tema](docs/README.md) · [Mapa de pastas](docs/operacao/ORGANIZACAO.md).
+> Este README descreve o programa genérico. Relatórios de rodadas e variantes de pesquisa têm escopo próprio e não substituem seus contratos.
+
 Aplicação local em Python para consultar demonstrações CVM, cotações brutas da B3 e indicadores com rastreabilidade até o arquivo de origem. Inclui uma interface Streamlit, API Python e exportações CSV, Excel e Parquet.
 
 A aplicação trabalha com **a cobertura efetivamente baixada**. Ter um ticker no cadastro não significa ter todas as suas cotações, demonstrações ou versões históricas. Não é uma base certificada para backtesting.

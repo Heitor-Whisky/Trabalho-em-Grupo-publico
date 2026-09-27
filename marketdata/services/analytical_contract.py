@@ -1,7 +1,7 @@
 """Explicit, versioned dependency recipes applied after analytical integration.
 
-Recipes never fill from another observation. Only same-cutoff components of the
-selected product are used, with inherited evidence and restrictions. No company,
+Within-observation recipes inherit evidence and restrictions. An optional,
+separately versioned route may sum quarters accepted at their original cuts. No company,
 account mapping or research formula is embedded here.
 """
 from decimal import Decimal
@@ -25,7 +25,9 @@ def apply_contract(frame, contract):
         if r['variable'] in group:
             raise ValueError('Duplicate analytical key')
         group[r['variable']] = r
-    changes = []
+    from marketdata.services.accepted_quarters import apply_accepted_quarters
+    changes = apply_accepted_quarters(index, contract.get('accepted_quarters'))
+    changed = {(r['company_id'], r['reference_date'], r['variable']) for r in changes}
     for key, group in index.items():
         for rule in contract.get('recipes', []):
             name = rule['variable']
@@ -33,6 +35,8 @@ def apply_contract(frame, contract):
                 raise ValueError('Recipe output absent from schema: ' + name)
             result = group[name]
             components = [group[c] for c in rule['components']]
+            if rule.get('only_if_dependency_changed') and not any((*key, c['variable']) in changed for c in components):
+                continue
             for field in ['knowledge_date', 'observation_document', 'consolidated', 'comparability_policy_sha256']:
                 if len({r.get(field) for r in [result, *components]}) != 1:
                     raise ValueError('Dependency context mismatch: ' + field)
@@ -51,10 +55,24 @@ def apply_contract(frame, contract):
                 value = None if reasons else values[0]
             elif operation == 'mean' and len(values) == 2:
                 value = None if reasons else (values[0] + values[1]) / Decimal(2)
+            elif operation == 'weighted_sum':
+                weights = rule.get('weights', [1] * len(values))
+                if len(weights) != len(values):raise ValueError('Invalid dependency weights')
+                value = None if reasons else sum(v * Decimal(str(w)) for v,w in zip(values,weights))
+            elif operation == 'tax_rate' and len(values) == 2:
+                if values[1] is not None and values[1].is_finite() and values[1] <= 0:reasons.add('nonpositive_pretax_profit')
+                value = None if reasons else -values[0] / values[1]
+                if value is not None and not 0 <= value <= 1:
+                    reasons.add('tax_rate_outside_interpretable_range'); value = None
+            elif operation == 'after_tax' and len(values) == 2:
+                if values[1] is not None and not 0 <= values[1] <= 1:reasons.add('tax_rate_outside_interpretable_range')
+                value = None if reasons else values[0] * (1 - values[1])
             else:
                 raise ValueError('Unsupported integration recipe')
             previous = {'value': result['value'], 'formula': result.get('formula'),
                         'calculation_json': result.get('calculation_json')}
+            if previous['value'] != (float(value) if value is not None else None):
+                changed.add((*key, name))
             changes.append(dict(zip(KEYS, key)) | {'variable': name, 'previous_value': result['value'],
                           'value': float(value) if value is not None else None,
                           'contract_version': contract['version']})
@@ -74,7 +92,7 @@ def apply_contract(frame, contract):
                 'selected_components': [{k:r.get(k) for k in ['variable','value','value_decimal','formula',
                     'canonical_components','component_documents','evidence_class','calculation_json']} for r in components],
                 'superseded_recipe': previous}, ensure_ascii=False)
-            for field in ['hypotheses_json', 'pending_checks', 'conflict_search_scope', 'notes_review_scope']:
+            for field in ['hypotheses_json', 'pending_checks', 'calculation_warnings', 'conflict_search_scope', 'notes_review_scope']:
                 if field.endswith('_json'):
                     merged = []
                     for r in components:
