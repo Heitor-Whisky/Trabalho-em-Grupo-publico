@@ -1,0 +1,275 @@
+"""Configurable, local-only preparation of an estimation sample from a frozen panel.
+
+Does not extract accounts, repair prices, estimate return regressions or choose
+features using significance. Original panel values remain in the audit table.
+"""
+from pathlib import Path
+import argparse
+import hashlib
+import json
+import math
+import numpy as np
+import pandas as pd
+import polars as pl
+from marketdata.services.research_preparation import table
+from marketdata.utils.files import compute_file_sha256
+
+KEY = ['company_id', 'reference_date']
+LABELS = {
+ 'outside_reference_period':'Referência contábil fora do período configurado',
+ 'invalid_signal_date':'Data do sinal ausente ou anterior à referência',
+ 'ambiguous_reference':'Data contábil ambígua identificada na auditoria',
+ 'repeated_investment_window':'Mesma janela de retorno: mantida referência contábil mais recente',
+ 'another_signal_in_quarter':'Mais de um sinal no trimestre: mantida divulgação mais recente',
+ 'stale_statement':'Demonstração ultrapassa a defasagem máxima configurada',
+ 'liquidity_unavailable_or_below_threshold':'Presença ou cobertura de liquidez insuficiente/desconhecida',
+ 'instrument_or_return_unavailable':'Instrumento ou retorno tecnicamente indisponível',
+ 'invalid_prices_or_dates':'Extremos inválidos, datas incompatíveis ou vínculo fora da ocorrência',
+ 'b3_endpoint_not_observed':'Negócio B3 não observado em pelo menos um extremo',
+ 'missing_or_invalid_feature':'Regressora ausente ou transformação numericamente inválida',
+ 'feature_not_known_at_signal':'Regressora sem comprovação de disponibilidade até o sinal',
+ 'mixed_scope_feature':'Regressora utilizada mistura escopos individual/consolidado',
+ 'invalid_denominator':'Denominador necessário não positivo ou não finito',
+ 'invalid_liquidity_timing':'Data final da janela de liquidez ausente ou não anterior ao sinal',
+}
+
+
+def _date(values):
+    return pd.to_datetime(values,errors='coerce')
+
+
+def _finite(values):
+    return np.isfinite(pd.to_numeric(values,errors='coerce'))
+
+
+def prepare_frame(panel, metadata, cfg):
+    """Pure selection/transform function; deterministic, with every loss retained."""
+    d=panel.copy().reset_index(drop=True)
+    if d.duplicated(KEY).any():raise ValueError('Duplicate company/reference keys')
+    if metadata.duplicated(KEY+['variable']).any():raise ValueError('Duplicate variable metadata keys')
+    h=int(cfg['horizon_months']);features=cfg['features'];vars=[x['source'] for x in features]
+    if len(set(x['name'] for x in features))!=len(features):raise ValueError('Duplicate feature output names')
+    d['signal_date']=_date(d.knowledge_date);ref=_date(d.reference_date)
+    d['signal_period']=d.signal_date.dt.to_period('Q').astype('string')
+    d['signal_period_id']=d.signal_date.dt.year*4+d.signal_date.dt.quarter-1
+    d['accounting_year']=ref.dt.year;d['signal_year']=d.signal_date.dt.year
+    d['non_civil_accounting_end']=~ref.dt.is_quarter_end
+    d['statement_age_days']=(d.signal_date-ref).dt.days
+    for out,src in [('entry_date',f'entry_{h}m'),('target_date',f'target_{h}m'),('exit_date',f'exit_{h}m')]:d[out]=_date(d[src])
+    d['return_raw']=d[f'return_yahoo_adj_{h}m']
+    d['return_future_pct']=d.return_raw*100
+    d['entry_adjusted_close']=d[f'entry_adjusted_{h}m'];d['exit_adjusted_close']=d[f'exit_adjusted_{h}m']
+    d['b3_both_endpoints']=d[f'entry_b3_business_observed_{h}m'].eq(True)&d[f'exit_b3_business_observed_{h}m'].eq(True)
+    d['return_source']='Yahoo Adjusted Close; cash distributions not added again'
+    d['return_direction']='future'
+    d['horizon_months']=h
+    d['return_available']=_finite(d.return_raw)&d[f'technical_available_{h}m'].eq(True)
+    end=pd.Timestamp(cfg['market_coverage_end']);asof=pd.Timestamp(cfg['assessment_date'])
+    d['horizon_state']='missing_within_coverage_or_unresolved'
+    d.loc[d.target_date.isna(),'horizon_state']='dates_unavailable_to_assess'
+    d.loc[d.target_date.gt(end)&d.target_date.le(asof),'horizon_state']='target_elapsed_outside_market_coverage'
+    d.loc[d.target_date.gt(asof),'horizon_state']='horizon_not_matured'
+    d.loc[d.return_available,'horizon_state']='observed_window'
+    missing=pd.Series(False,index=d.index);late=missing.copy();mixed=missing.copy()
+    dates=[]
+    for f in features:
+        v=f['source'];name=f['name'];operation=f['transform'];raw=pd.to_numeric(d[v],errors='coerce')
+        if operation=='log_positive':d[name]=np.log(raw.where(raw>0))
+        elif operation=='percent':d[name]=raw*100
+        elif operation=='identity':d[name]=raw
+        else:raise ValueError('Unknown feature transform: '+operation)
+        missing |= ~_finite(d[name])
+        m=metadata.loc[metadata.variable.eq(v)].set_index(KEY)
+        lookup=pd.MultiIndex.from_frame(d[KEY]);m=m.reindex(lookup).reset_index(drop=True)
+        av=_date(m.result_available_from)
+        d[name+'_available_from']=av
+        d[name+'_known_at_signal']=m.result_known_at_observation_cutoff.eq(True)&av.notna()&av.le(d.signal_date)
+        d[name+'_mixed_scope']=m.accepted_series_source_scopes.apply(lambda a: isinstance(a,(list,np.ndarray)) and 'False' in a and 'True' in a)
+        if not np.isclose(raw,m.value,rtol=1e-12,atol=1e-8,equal_nan=True).all():raise ValueError('Panel/metadata mismatch: '+v)
+        late |= ~d[name+'_known_at_signal'];mixed |= d[name+'_mixed_scope'];dates.append(av)
+    d['model_available_from']=pd.concat(dates,axis=1).max(axis=1)
+    d['model_all_known_at_signal']=~late;d['model_any_mixed_scope']=mixed
+    denom=pd.Series(False,index=d.index)
+    for col in cfg.get('positive_denominators',[]):denom |= ~_finite(d[col])|d[col].le(0)
+    # Relative size is only a warning; never an outcome-selected filter.
+    for col in cfg.get('small_denominator_fields',[]):
+        d[col+'_small_warning']=d[col].gt(0)&(d[col]/d.assets).lt(cfg.get('small_denominator_assets_fraction',.001))
+    validprices=(_finite(d.entry_adjusted_close)&d.entry_adjusted_close.gt(0)&_finite(d.exit_adjusted_close)&d.exit_adjusted_close.gt(0))
+    validtimes=d.entry_date.gt(d.signal_date)&d.exit_date.ge(d.target_date)&d.target_date.gt(d.entry_date)
+    exact_target=d.entry_date.map(lambda t:t+pd.DateOffset(months=h) if pd.notna(t) else pd.NaT)
+    validtimes &= d.target_date.eq(exact_target)
+    inside=d.entry_date.ge(_date(d.occurrence_start))&d.exit_date.le(_date(d.occurrence_end))
+    identity=d.instrument_id.notna()&d.provider_symbol.notna()&d.selection_status.eq('selected')
+    recomputed=d.exit_adjusted_close/d.entry_adjusted_close-1
+    numericmatch=np.isclose(d.return_raw,recomputed,rtol=1e-10,atol=1e-10,equal_nan=False)
+    invalid=~(validprices&validtimes&inside&identity&numericmatch)
+    if cfg.get('maximum_statement_age_days') is None:stale=pd.Series(False,index=d.index)
+    else:stale=d.statement_age_days.gt(cfg['maximum_statement_age_days'])
+    liquidity=~(d.presence.ge(cfg['minimum_presence'])&d.coverage_fraction.ge(cfg['minimum_liquidity_coverage'])&d.full_history.eq(True)&d.calculable.eq(True))
+    ambiguous=set((x['company_id'],x['reference_date']) for x in cfg.get('ambiguous_references',[]))
+    d['ambiguous_reference']=[tuple(x) in ambiguous for x in d[KEY].itertuples(index=False,name=None)]
+    checks=[('outside_reference_period',~ref.between(pd.Timestamp(cfg['reference_start']),pd.Timestamp(cfg['reference_end']))),
+      ('invalid_signal_date',d.signal_date.isna()|ref.isna()|d.statement_age_days.lt(0)),
+      ('ambiguous_reference',d.ambiguous_reference)]
+    active=pd.Series(True,index=d.index);losses=[];reasons=[[] for _ in range(len(d))]
+    def apply(code,bad):
+        nonlocal active
+        bad=pd.Series(bad,index=d.index).fillna(True).astype(bool)
+        for i in d.index[bad]:reasons[i].append(code)
+        removed=active&bad;active &= ~bad
+        losses.append(dict(step=code,explanation=LABELS[code],removed=int(removed.sum()),remaining=int(active.sum()),companies=int(d.loc[active,'company_id'].nunique())))
+    for code,bad in checks:apply(code,bad)
+    # Deduplicate first: missing features never make an older release replace a newer one.
+    candidates=d.loc[active].sort_values(['reference_date','signal_date','filing_version','observation_document'],ascending=[False]*4,kind='stable')
+    window=candidates.loc[candidates.entry_date.notna()&candidates.exit_date.notna()]
+    duplicated=window.duplicated(['company_id','entry_date','exit_date'],keep='first')
+    bad=pd.Series(False,index=d.index);bad.loc[window.index]=duplicated
+    apply('repeated_investment_window',bad)
+    candidates=d.loc[active].sort_values(['signal_date','reference_date','filing_version','observation_document'],ascending=[False]*4,kind='stable')
+    bad=pd.Series(False,index=d.index);bad.loc[candidates.index]=candidates.duplicated(['company_id','signal_period'],keep='first')
+    apply('another_signal_in_quarter',bad)
+    apply('stale_statement',stale)
+    if 'window_end' in d:apply('invalid_liquidity_timing',_date(d.window_end).isna()|_date(d.window_end).ge(d.signal_date))
+    apply('liquidity_unavailable_or_below_threshold',liquidity)
+    apply('instrument_or_return_unavailable',~d.return_available)
+    apply('invalid_prices_or_dates',invalid)
+    apply('b3_endpoint_not_observed',~d.b3_both_endpoints if cfg['require_b3_endpoints'] else pd.Series(False,index=d.index))
+    apply('missing_or_invalid_feature',missing)
+    apply('feature_not_known_at_signal',late)
+    apply('mixed_scope_feature',mixed if cfg['exclude_mixed_scope_features'] else pd.Series(False,index=d.index))
+    apply('invalid_denominator',denom)
+    d['exclusion_reasons']=reasons;d['primary_exclusion']=[a[0] if a else 'included' for a in reasons]
+    d['included_main']=active
+    d['estimation_id']=d.company_id+'|'+d.signal_period.fillna('unknown')
+    out=d.loc[active].sort_values(['company_id','signal_period']).copy()
+    for col in ['signal_period_id','signal_year','accounting_year']:out[col]=out[col].astype('int64')
+    columns=['return_future_pct']+[f['name'] for f in features]
+    if out.duplicated(['company_id','signal_period']).any():raise ValueError('Duplicate estimation key')
+    if len(out) and not np.isfinite(out[columns].to_numpy()).all():raise ValueError('Invalid estimation values')
+    if not out.model_all_known_at_signal.all():raise ValueError('Future information in selected features')
+    return d,out,pd.DataFrame(losses)
+
+
+def descriptive_tables(sample,features,names=None):
+    names=names or ['return_future_pct']+[f['name'] for f in features]
+    stats=sample[names].describe(percentiles=[.01,.05,.5,.95,.99]).T.reset_index(names='variable')
+    corr=sample[names].corr().rename_axis('variable').reset_index()
+    within=[];vifs=[]
+    for name in names:
+        by=sample.groupby('company_id')[name].agg(['count','std','nunique'])
+        within.append(dict(variable=name,companies=len(by),single_observation_companies=int(by['count'].eq(1).sum()),
+          no_within_variation_companies=int((by['count'].gt(1)&by['nunique'].le(1)).sum())))
+    xs=names[1:]
+    for label,x in [('levels',sample[xs]),('demeaned_company',sample[xs]-sample.groupby('company_id')[xs].transform('mean'))]:
+        for v in xs:
+            y=x[v].to_numpy();others=x[[k for k in xs if k!=v]].to_numpy()
+            design=np.column_stack([np.ones(len(x)),others]);beta=np.linalg.lstsq(design,y,rcond=None)[0]
+            sst=float(((y-y.mean())**2).sum());sse=float(((y-design@beta)**2).sum())
+            vif=sst/sse if sst>0 and sse>1e-20 else None
+            vifs.append(dict(variable=v,transformation=label,vif=vif,n=len(x)))
+    return stats,corr,pd.DataFrame(within),pd.DataFrame(vifs)
+
+
+def execute(config_path):
+    config_path=Path(config_path).resolve();cfg=json.loads(config_path.read_text('utf8'));resolve=lambda p:(config_path.parent/p).resolve()
+    inputs={k:resolve(v) for k,v in cfg['inputs'].items()}
+    hashes={str(p):compute_file_sha256(p) for p in inputs.values()}
+    code_hash=compute_file_sha256(Path(__file__));config_hash=compute_file_sha256(config_path)
+    signature=hashlib.sha256(json.dumps(dict(cfg=cfg,inputs=hashes,code=code_hash),sort_keys=True).encode()).hexdigest()
+    out=resolve(cfg['output']);manifest=out/'manifest.json'
+    if manifest.exists():
+        old=json.loads(manifest.read_text('utf8'))
+        if old['signature']!=signature:raise ValueError('Changed configuration/code/inputs; choose a new output directory')
+        if all((out/p).exists() and compute_file_sha256(out/p)==v for p,v in old['outputs'].items()):
+            print('Verified existing delivery; no duplication');return old
+        raise ValueError('Existing delivery changed; choose a new output directory')
+    if out in inputs.values():raise ValueError('Output collides with input')
+    out.mkdir(parents=True,exist_ok=True)
+    def save(name,df):table(out,name,pl.from_pandas(df) if isinstance(df,pd.DataFrame) else df)
+    panel=pl.read_parquet(inputs['panel']).to_pandas()
+    variables=[f['source'] for f in cfg['features']]
+    meta=pl.scan_parquet(inputs['lineage']).filter(pl.col('variable').is_in(variables)).select(KEY+['variable','value','result_available_from','result_known_at_observation_cutoff','accepted_series_source_scopes']).collect().to_pandas()
+    universe=pl.read_parquet(inputs['universe']).to_pandas()
+    registry=pl.read_parquet(inputs['registry']).select(pl.col('internal_company_id').alias('company_id'),pl.col('setor_atividade_cvm').alias('sector'),pl.col('codigo_cvm').alias('cvm_code'),'cnpj_digits').to_pandas()
+    registry=registry.drop_duplicates('company_id')
+    panel=panel.merge(registry,on='company_id',validate='many_to_one',how='left')
+    market=pl.read_parquet(inputs['returns']).filter(pl.col('horizon_months')==cfg['horizon_months']).to_pandas()
+    mcols=KEY+['instrument_id','provider_symbol','entry','exit','return_yahoo_adj','entry_snapshot','exit_snapshot','entry_chart_sha256','exit_chart_sha256','entry_price_source','exit_price_source']
+    market=market[mcols].rename(columns={c:'source_'+c for c in mcols if c not in KEY})
+    panel=panel.merge(market,on=KEY,validate='one_to_one',how='left')
+    h=cfg['horizon_months'];available=panel[f'return_yahoo_adj_{h}m'].notna()
+    for a,b in [(f'return_yahoo_adj_{h}m','source_return_yahoo_adj'),('instrument_id','source_instrument_id'),('provider_symbol','source_provider_symbol')]:
+        if not panel.loc[available,a].eq(panel.loc[available,b]).all():raise ValueError('Frozen market join mismatch: '+a)
+    for a,b in [(f'entry_{h}m','source_entry'),(f'exit_{h}m','source_exit')]:
+        if not _date(panel.loc[available,a]).eq(_date(panel.loc[available,b])).all():raise ValueError('Frozen date join mismatch')
+    audit,sample,losses=prepare_frame(panel,meta,cfg)
+    names=['return_future_pct']+[f['name'] for f in cfg['features']]
+    bounds=[]
+    if cfg.get('winsorization'):
+        lo,hi=cfg['winsorization']['quantiles']
+        for name in cfg['winsorization'].get('columns',names):
+            a,b=sample[name].quantile([lo,hi]);sample[name+'_winsor']=sample[name].clip(a,b)
+            bounds.append(dict(variable=name,lower=float(a),upper=float(b),changed=int(sample[name].ne(sample[name+'_winsor']).sum()),scope='full retrospective estimation sample; not out-of-sample'))
+    sample['return_extreme_review']=sample.return_raw.abs().gt(cfg['extreme_return_abs_flag'])
+    cols=['estimation_id','company_id','name','cvm_code','cnpj_digits','sector','signal_period','signal_period_id','signal_year','accounting_year','reference_date','signal_date','model_available_from','statement_age_days','non_civil_accounting_end','observation_document','document_type','filing_version','first_version_missing_alert','source_scope_label','scope_inherited','comparability_policy','instrument_id','ticker','isin','provider_symbol','occurrence_start','occurrence_end','entry_date','target_date','exit_date','entry_adjusted_close','exit_adjusted_close','horizon_months','return_source','return_direction','return_raw','return_future_pct','return_extreme_review','b3_both_endpoints','presence','expected_sessions','covered_sessions','traded_sessions','window_start','window_end','coverage_fraction','full_history','mean_daily_volume']
+    cols+=list(dict.fromkeys([f['source'] for f in cfg['features']]+[f['name'] for f in cfg['features']]+cfg.get('positive_denominators',[])))
+    cols+=[c for c in sample if c.endswith(('_available_from','_known_at_signal','_mixed_scope','_small_warning','_winsor')) or c.startswith(('source_entry_','source_exit_'))]
+    cols+=['model_all_known_at_signal','model_any_mixed_scope',f'quality_alerts_{h}m',f'off_calendar_rows_in_path_{h}m']
+    cols=list(dict.fromkeys(c for c in cols if c in sample));sample=sample[cols]
+    save('base_principal',sample);save('observacoes_auditadas',audit);save('filtros_perdas',losses)
+    save('metadados_regressoras',meta);save('limites_winsorizacao',pd.DataFrame(bounds))
+    coverage=[]
+    for f in cfg['features']:
+        coverage.append(dict(variable=f['source'],observations=len(audit),available=int(_finite(audit[f['name']]).sum()),known_and_present=int((_finite(audit[f['name']])&audit[f['name']+'_known_at_signal']).sum()),selected=int(_finite(sample[f['name']]).sum())))
+    save('cobertura_variaveis',pd.DataFrame(coverage))
+    save('descritivas_originais',descriptive_tables(sample,cfg['features'])[0])
+    for name,df in zip(['descritivas','correlacoes','variacao_interna','colinearidade'],descriptive_tables(sample,cfg['features'],cfg.get('estimation_columns'))):save(name,df)
+    save('por_ano',sample.groupby('accounting_year').agg(observations=('company_id','size'),companies=('company_id','nunique')).reset_index())
+    save('por_ano_sinal',sample.groupby('signal_year').agg(observations=('company_id','size'),companies=('company_id','nunique')).reset_index())
+    by=sample.groupby(['company_id','name'],dropna=False).agg(observations=('signal_period_id','size'),first_reference=('reference_date','min'),last_reference=('reference_date','max'),first_signal_period=('signal_period_id','min'),last_signal_period=('signal_period_id','max')).reset_index()
+    by['possible_signal_quarters']=by.last_signal_period-by.first_signal_period+1;by['within_span_density']=by.observations/by.possible_signal_quarters
+    save('por_empresa',by)
+    sectors=universe.merge(registry,on='company_id',validate='one_to_one',how='left').groupby('sector',dropna=False).agg(original_companies=('company_id','size'),previously_released=('included','sum')).reset_index()
+    sectors=sectors.merge(sample.groupby('sector',dropna=False).agg(selected_companies=('company_id','nunique'),selected_observations=('company_id','size')).reset_index(),on='sector',how='left').fillna({'selected_companies':0,'selected_observations':0})
+    save('composicao_setorial',sectors)
+    repeated=audit.loc[audit.primary_exclusion.isin(['repeated_investment_window','another_signal_in_quarter'])]
+    save('janelas_removidas',repeated[KEY+['signal_date','signal_period','entry_date','exit_date','primary_exclusion']])
+    overlap=sample.sort_values(['company_id','entry_date']).copy()
+    overlap['previous_max_exit']=overlap.groupby('company_id').exit_date.transform(lambda s:s.cummax().shift())
+    overlap['overlaps_previous_return']=overlap.entry_date.le(overlap.previous_max_exit)
+    save('sobreposicoes',overlap[['estimation_id','company_id','entry_date','exit_date','previous_max_exit','overlaps_previous_return']])
+    # Alternatives are counts, not competing exported panels.
+    sensitivity=[]
+    for label,patch in [('main',{}),('without_b3_endpoint_requirement',{'require_b3_endpoints':False}),('without_age_limit',{'maximum_statement_age_days':None}),('without_growth',{'features':[f for f in cfg['features'] if f['source']!='revenue_ttm_yoy'],'positive_denominators':[x for x in cfg['positive_denominators'] if x!='revenue_ttm_prior_year_at_current_cutoff']}),('references_2012_2024',{'reference_start':'2012-01-01','reference_end':'2024-12-31'}),('references_2015_2024',{'reference_start':'2015-01-01','reference_end':'2024-12-31'})]:
+        _,s,_=prepare_frame(panel,meta,{**cfg,**patch});sensitivity.append(dict(scenario=label,observations=len(s),companies=s.company_id.nunique(),reference_first=s.reference_date.min(),reference_last=s.reference_date.max()))
+    save('sensibilidade',pd.DataFrame(sensitivity))
+    horizons=[]
+    for horizon in [3,6,12]:
+        a,s,_=prepare_frame(panel,meta,{**cfg,'horizon_months':horizon})
+        save('estado_horizonte_'+str(horizon),a[KEY+['signal_date','entry_date','target_date','exit_date','horizon_state','included_main','primary_exclusion']])
+        horizons.append(dict(horizon_months=horizon,available_returns=int(a.return_available.sum()),selected_rows=len(s),selected_companies=s.company_id.nunique()))
+    save('cobertura_horizontes',pd.DataFrame(horizons))
+    save('extremos_inspecao',audit.loc[audit.return_raw.notna()].assign(abs_return=lambda x:x.return_raw.abs()).nlargest(15,'abs_return')[KEY+['name','ticker','entry_date','exit_date','entry_adjusted_close','exit_adjusted_close','return_raw','included_main','primary_exclusion','exclusion_reasons','b3_both_endpoints','presence','source_entry_snapshot','source_exit_snapshot']])
+    comparison=universe.merge(by[['company_id','observations']],on='company_id',how='left',validate='one_to_one');comparison['observations']=comparison.observations.fillna(0).astype(int)
+    comparison['used_in_main']=comparison.observations.gt(0);save('universo_amostra',comparison)
+    dictionary=[dict(variable='return_future_pct',definition='Retorno futuro percentual absoluto (não relativo a benchmark) com Adjusted Close Yahoo',formula='100 × (preço ajustado de saída / entrada − 1)',unit='pontos percentuais',limitation='Não é retorno total auditado nem garantia de execução'),
+       dict(variable='signal_period_id',definition='Trimestre civil do recebimento CVM, usado como índice temporal da estimação; não altera referência fiscal',formula='ano do sinal × 4 + trimestre − 1',unit='inteiro',limitation='Sinais em dias diferentes do mesmo trimestre não têm janelas idênticas')]
+    for f in cfg['features']:dictionary.append(dict(variable=f['name'],definition=f['definition'],formula=f['formula'],unit=f['unit'],limitation=f['limitation']))
+    for b in bounds:dictionary.append(dict(variable=b['variable']+'_winsor',definition='Versão tratada de '+b['variable'],formula=f"min(max(original, {b['lower']}), {b['upper']})",unit='pontos percentuais',limitation='Percentis calculados retrospectivamente na amostra final. Original preservado; não é validação preditiva fora da amostra.'))
+    save('dicionario',pd.DataFrame(dictionary))
+    summary=dict(observations=len(sample),companies=sample.company_id.nunique(),reference_start=sample.reference_date.min(),reference_end=sample.reference_date.max(),signal_start=str(sample.signal_date.min().date()),signal_end=str(sample.signal_date.max().date()),original_companies=len(universe),operational_companies=panel.company_id.nunique(),additional_companies=0,operational_observations=len(panel),median_observations_per_company=float(by.observations.median()),min_observations_per_company=int(by.observations.min()),max_observations_per_company=int(by.observations.max()),single_observation_companies=int(by.observations.eq(1).sum()),overlapping_windows=int(overlap.overlaps_previous_return.sum()),inherited_individual=int(sample.scope_inherited.eq(True).sum()),first_version_missing=int(sample.first_version_missing_alert.eq(True).sum()),non_civil_references=int(sample.non_civil_accounting_end.sum()),by_year=sample.groupby('accounting_year').size().to_dict(),sensitivity=sensitivity)
+    (out/'summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2,default=str),'utf8')
+    (out/'config_used.json').write_text(json.dumps(cfg,ensure_ascii=False,indent=2),'utf8')
+    for p,hsh in hashes.items():
+        if compute_file_sha256(Path(p))!=hsh:raise ValueError('Protected input changed: '+p)
+    if compute_file_sha256(config_path)!=config_hash or compute_file_sha256(Path(__file__))!=code_hash:raise ValueError('Configuration or code changed during preparation')
+    result=dict(signature=signature,inputs=hashes,configuration_sha256=config_hash,code_sha256=code_hash,summary=summary,outputs={str(p.relative_to(out)):compute_file_sha256(p) for p in out.iterdir() if p.is_file() and p!=manifest})
+    manifest.write_text(json.dumps(result,ensure_ascii=False,indent=2,default=str),'utf8');return result
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('config',type=Path)
+    print(json.dumps(execute(parser.parse_args().config)['summary'],ensure_ascii=False,default=str))
+
+
+if __name__=='__main__':main()

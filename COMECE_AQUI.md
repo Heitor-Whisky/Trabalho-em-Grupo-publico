@@ -1,5 +1,11 @@
 # Comece aqui
 
+## Quero iniciar os exercícios de regressão em painel
+
+Use a [base didática principal](data/exports/mestrado_didatico_20260926_final/base_principal.csv): 4.509 observações de 177 companhias, retorno futuro de três meses e quatro regressoras. A unidade é companhia × trimestre do sinal de divulgação. A seleção exige presença anterior de pelo menos 95% nos pregões; os valores originais e as transformações identificadas permanecem na mesma tabela.
+
+Leia as [decisões, limitações e contagens](data/exports/mestrado_didatico_20260926_final/LEIA_ME_BASE_DIDATICA.md) e o [guia de reprodução](docs/pesquisa/BASE_DIDATICA.md). Esta amostra de estimação deriva da v9 e não substitui o painel financeiro completo abaixo.
+
 ## Quero consultar os dados do mestrado
 
 **Abra [PAINEL_FUNDAMENTOS_MESTRADO_v9.xlsx](PAINEL_FUNDAMENTOS_MESTRADO_v9.xlsx) e use a aba Painel.** Há uma única tabela com 277 companhias e 14.106 observações. TTM recuperados, herança individual, indicadores, liquidez e retornos estão incorporados. Não é necessário combinar versões ou outras abas de dados.

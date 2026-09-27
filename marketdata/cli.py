@@ -270,6 +270,8 @@ def main() -> None:
     p_reported.add_argument('--format', choices=['csv','parquet'], default='parquet')
     p_prepare = subparsers.add_parser('prepare-research', help='Treat completed local partitions using an external research policy; no downloads')
     p_prepare.add_argument('config', type=Path)
+    p_estimation = subparsers.add_parser('prepare-estimation', help='Prepare a local estimation sample from a frozen panel using an explicit configuration')
+    p_estimation.add_argument('config', type=Path)
 
     p_ref = subparsers.add_parser("reference", help="Reconcile external XLSX; dry run by default, no downloads")
     p_ref.add_argument("path", type=Path)
@@ -424,6 +426,11 @@ def main() -> None:
     if args.command == 'prepare-research':
         from marketdata.services.research_preparation import ResearchPreparation
         ResearchPreparation(args.config).execute()
+        return
+    if args.command == 'prepare-estimation':
+        from marketdata.services.estimation_preparation import execute
+        import json
+        print(json.dumps(execute(args.config)['summary'],ensure_ascii=False,default=str))
         return
     if args.command == "research":
         import json
