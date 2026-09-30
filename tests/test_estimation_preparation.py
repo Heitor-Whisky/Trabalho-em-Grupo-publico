@@ -146,3 +146,73 @@ def test_public_cli_uses_same_preparation_service(monkeypatch,capsys):
     cli.main()
     assert called==['example.json']
     assert 'observations' in capsys.readouterr().out
+
+
+@pytest.fixture
+def profit_inputs(inputs):
+    d,m,c=inputs
+    d['profit']=10.;d['prior_assets']=80.;d['avg_assets']=90.;d['roa']=d.profit/d.avg_assets;d['debt']=40.
+    records=[]
+    for row in d.to_dict('records'):
+        for variable in ['profit','prior_assets','avg_assets','roa','debt','assets','ratio']:
+            records.append(dict(company_id=row['company_id'],reference_date=row['reference_date'],variable=variable,value=row[variable],result_available_from=row['knowledge_date'],result_known_at_observation_cutoff=True,accepted_series_source_scopes=['True'],source_consolidated=True,unit='ratio' if variable in ['roa','ratio'] else 'BRL'))
+    m=pd.DataFrame(records)
+    c['features']=[dict(source='roa',name='roa_pct',transform='percent',dependencies=['profit','avg_assets','assets','prior_assets'],checks=[dict(operation='ratio',target='roa',numerator='profit',denominator='avg_assets'),dict(operation='mean',target='avg_assets',left='assets',right='prior_assets')]),dict(source='debt',denominator='assets',name='debt_pct',transform='ratio_percent',component_units={'debt':'BRL','assets':'BRL'}),dict(source='ratio',name='optional_pct',transform='percent',required=False)]
+    c['positive_denominators']=['assets','avg_assets']
+    return d,m,c
+
+
+def set_component(d,m,i,variable,value):
+    d.loc[i,variable]=value
+    m.loc[(m.company_id==d.company_id.iloc[i])&(m.reference_date==d.reference_date.iloc[i])&(m.variable==variable),'value']=value
+
+
+def test_profit_losses_zero_debt_and_optional_absence(profit_inputs):
+    d,m,c=profit_inputs
+    for i,profit in enumerate([-9.,0.]):
+        set_component(d,m,i,'profit',profit);set_component(d,m,i,'roa',profit/90)
+    set_component(d,m,0,'debt',0.)
+    set_component(d,m,1,'debt',200.)
+    set_component(d,m,2,'ratio',np.nan)
+    a,s,_=prepare_frame(d,m,c)
+    assert len(s)==8
+    assert s.roa_pct.iloc[0]==-10 and s.roa_pct.iloc[1]==0
+    assert s.debt_pct.iloc[0]==0 and s.debt_pct.iloc[1]==200
+    assert pd.isna(s.optional_pct.iloc[2])
+    assert d.profit.iloc[0]==-9
+
+
+def test_missing_profit_invalid_assets_and_formula_mismatch(profit_inputs):
+    d,m,c=profit_inputs
+    set_component(d,m,0,'profit',np.nan)
+    set_component(d,m,1,'assets',0.)
+    set_component(d,m,2,'roa',.99)
+    a,s,_=prepare_frame(d,m,c)
+    assert len(s)==5
+    assert 'missing_or_invalid_feature' in a.exclusion_reasons.iloc[0]
+    assert 'invalid_denominator' in a.exclusion_reasons.iloc[1]
+    assert 'inconsistent_feature_components' in a.exclusion_reasons.iloc[2]
+
+
+def test_component_temporal_unit_and_scope_propagation(profit_inputs):
+    d,m,c=profit_inputs
+    pick=lambda i,v:(m.company_id==d.company_id.iloc[i])&(m.reference_date==d.reference_date.iloc[i])&(m.variable==v)
+    m.loc[pick(0,'debt'),'result_available_from']='2030-01-01'
+    m.loc[pick(1,'profit'),'result_available_from']='2030-01-01'
+    m.loc[pick(2,'prior_assets'),'result_available_from']='2030-01-01'
+    # Optional future information is flagged but does not eliminate the row.
+    m.loc[pick(3,'ratio'),'result_available_from']='2030-01-01'
+    m.loc[pick(4,'debt'),'unit']='USD'
+    ix=m.index[pick(5,'debt')][0];m.at[ix,'accepted_series_source_scopes']=[];m.at[ix,'source_consolidated']=False
+    a,s,_=prepare_frame(d,m,c)
+    assert len(s)==3 and a.included_main.iloc[3]
+    assert not a.optional_pct_known_at_signal.iloc[3]
+    assert a.debt_pct_available_from.iloc[0]==pd.Timestamp('2030-01-01')
+    assert a.debt_pct_mixed_scope.iloc[5]
+
+
+def test_ratio_unit_guard_without_other_formula_checks(profit_inputs):
+    d,m,c=profit_inputs;c['features']=[c['features'][1]]
+    m.loc[(m.company_id=='A')&(m.reference_date==d.reference_date.iloc[0])&(m.variable=='debt'),'unit']='USD'
+    a,s,_=prepare_frame(d,m,c)
+    assert len(s)==7 and a.primary_exclusion.iloc[0]=='inconsistent_feature_components'

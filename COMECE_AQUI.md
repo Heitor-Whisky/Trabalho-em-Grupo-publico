@@ -2,9 +2,9 @@
 
 ## Quero iniciar os exercícios de regressão em painel
 
-Use a [base didática principal](data/exports/mestrado_didatico_20260926_final/base_principal.csv): 4.509 observações de 177 companhias, retorno futuro de três meses e quatro regressoras. A unidade é companhia × trimestre do sinal de divulgação. A seleção exige presença anterior de pelo menos 95% nos pregões; os valores originais e as transformações identificadas permanecem na mesma tabela.
+Use a [base didática v2 para Gretl](data/exports/mestrado_didatico_v2_20260927/base_gretl.csv): 4.499 observações de 177 companhias, lucro líquido obrigatório e retorno futuro de três meses. Regressoras recomendadas: ROA, dívida financeira/ativo, log do ativo, crescimento da receita e FCO/ativo médio. A unidade é companhia × trimestre do sinal, com presença anterior de pelo menos 95%. Originais e versões tratadas permanecem identificados.
 
-Leia as [decisões, limitações e contagens](data/exports/mestrado_didatico_20260926_final/LEIA_ME_BASE_DIDATICA.md) e o [guia de reprodução](docs/pesquisa/BASE_DIDATICA.md). Esta amostra de estimação deriva da v9 e não substitui o painel financeiro completo abaixo.
+Leia as [decisões, limitações e contagens da v2](data/exports/mestrado_didatico_v2_20260927/LEIA_ME_BASE_DIDATICA_V2.md) e o [guia de reprodução](docs/pesquisa/BASE_DIDATICA_V2.md). Esta amostra deriva da v9 e não substitui o painel financeiro completo abaixo. A [primeira entrega didática](data/exports/mestrado_didatico_20260926_final/LEIA_ME_BASE_DIDATICA.md) está preservada para comparação.
 
 ## Quero consultar os dados do mestrado
 

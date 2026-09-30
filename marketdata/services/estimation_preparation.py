@@ -31,6 +31,7 @@ LABELS = {
  'mixed_scope_feature':'Regressora utilizada mistura escopos individual/consolidado',
  'invalid_denominator':'Denominador necessário não positivo ou não finito',
  'invalid_liquidity_timing':'Data final da janela de liquidez ausente ou não anterior ao sinal',
+ 'inconsistent_feature_components':'Indicador canônico diverge dos componentes da definição configurada',
 }
 
 
@@ -40,6 +41,21 @@ def _date(values):
 
 def _finite(values):
     return np.isfinite(pd.to_numeric(values,errors='coerce'))
+
+
+def feature_dependencies(feature):
+    return list(dict.fromkeys([feature['source']]+([feature['denominator']] if 'denominator' in feature else [])+feature.get('dependencies',[])))
+
+
+def _scopes(row):
+    values=row.get('accepted_series_source_scopes')
+    values=set(str(v) for v in values if v is not None) if isinstance(values,(list,np.ndarray)) else set()
+    if not values:
+        for col in ['source_consolidated','consolidated']:
+            value=row.get(col)
+            if pd.notna(value):
+                values.add(str(bool(value)));break
+    return values
 
 
 def prepare_frame(panel, metadata, cfg):
@@ -71,22 +87,46 @@ def prepare_frame(panel, metadata, cfg):
     d.loc[d.target_date.gt(asof),'horizon_state']='horizon_not_matured'
     d.loc[d.return_available,'horizon_state']='observed_window'
     missing=pd.Series(False,index=d.index);late=missing.copy();mixed=missing.copy()
-    dates=[]
+    dates=[];inconsistent=missing.copy()
+    lookup=pd.MultiIndex.from_frame(d[KEY]);metadata_cache={}
+    for v in dict.fromkeys(v for f in features for v in feature_dependencies(f)):
+        m=metadata.loc[metadata.variable.eq(v)].set_index(KEY).reindex(lookup).reset_index(drop=True)
+        raw=pd.to_numeric(d[v],errors='coerce')
+        if not np.isclose(raw,m.value,rtol=1e-12,atol=1e-8,equal_nan=True).all():raise ValueError('Panel/metadata mismatch: '+v)
+        metadata_cache[v]=m
     for f in features:
         v=f['source'];name=f['name'];operation=f['transform'];raw=pd.to_numeric(d[v],errors='coerce')
         if operation=='log_positive':d[name]=np.log(raw.where(raw>0))
         elif operation=='percent':d[name]=raw*100
         elif operation=='identity':d[name]=raw
+        elif operation=='ratio_percent':
+            denominator=pd.to_numeric(d[f['denominator']],errors='coerce')
+            d[name]=100*raw.where(_finite(raw))/denominator.where(_finite(denominator)&denominator.gt(0))
         else:raise ValueError('Unknown feature transform: '+operation)
-        missing |= ~_finite(d[name])
-        m=metadata.loc[metadata.variable.eq(v)].set_index(KEY)
-        lookup=pd.MultiIndex.from_frame(d[KEY]);m=m.reindex(lookup).reset_index(drop=True)
-        av=_date(m.result_available_from)
-        d[name+'_available_from']=av
-        d[name+'_known_at_signal']=m.result_known_at_observation_cutoff.eq(True)&av.notna()&av.le(d.signal_date)
-        d[name+'_mixed_scope']=m.accepted_series_source_scopes.apply(lambda a: isinstance(a,(list,np.ndarray)) and 'False' in a and 'True' in a)
-        if not np.isclose(raw,m.value,rtol=1e-12,atol=1e-8,equal_nan=True).all():raise ValueError('Panel/metadata mismatch: '+v)
-        late |= ~d[name+'_known_at_signal'];mixed |= d[name+'_mixed_scope'];dates.append(av)
+        available=[];known=pd.Series(True,index=d.index);absent=~_finite(d[name]);scope_sets=[set() for _ in d.index]
+        for dep in feature_dependencies(f):
+            m=metadata_cache[dep];av=_date(m.result_available_from);available.append(av)
+            known &= m.result_known_at_observation_cutoff.eq(True)&av.notna()&av.le(d.signal_date)
+            absent |= ~_finite(d[dep])
+            for i,scope in enumerate(m.apply(_scopes,axis=1)):scope_sets[i].update(scope)
+        d[name+'_available_from']=pd.concat(available,axis=1).max(axis=1)
+        d[name+'_known_at_signal']=known
+        d[name+'_mixed_scope']=[len(s)>1 for s in scope_sets]
+        bad=pd.Series(False,index=d.index)
+        for component,unit in f.get('component_units',{}).items():
+            m=metadata_cache[component]
+            bad |= _finite(d[component])&~m['unit'].eq(unit)
+        for rule in f.get('checks',[]):
+            if rule['operation']=='ratio':expected=d[rule['numerator']]/d[rule['denominator']].where(d[rule['denominator']].gt(0))
+            elif rule['operation']=='mean':expected=(d[rule['left']]+d[rule['right']])/2
+            else:raise ValueError('Unknown component check')
+            # Missing operands stay missing, never interpreted as a disagreement or zero.
+            present=_finite(d[rule['target']])&_finite(expected)
+            bad |= present&~np.isclose(d[rule['target']],expected,rtol=rule.get('rtol',1e-10),atol=rule.get('atol',1e-10),equal_nan=False)
+        d[name+'_components_consistent']=~bad
+        if f.get('required',True):
+            missing |= absent;late |= ~known;mixed |= d[name+'_mixed_scope'];inconsistent |= bad
+            dates.append(d[name+'_available_from'])
     d['model_available_from']=pd.concat(dates,axis=1).max(axis=1)
     d['model_all_known_at_signal']=~late;d['model_any_mixed_scope']=mixed
     denom=pd.Series(False,index=d.index)
@@ -138,12 +178,13 @@ def prepare_frame(panel, metadata, cfg):
     apply('feature_not_known_at_signal',late)
     apply('mixed_scope_feature',mixed if cfg['exclude_mixed_scope_features'] else pd.Series(False,index=d.index))
     apply('invalid_denominator',denom)
+    if any(f.get('checks') or f.get('component_units') for f in features):apply('inconsistent_feature_components',inconsistent)
     d['exclusion_reasons']=reasons;d['primary_exclusion']=[a[0] if a else 'included' for a in reasons]
     d['included_main']=active
     d['estimation_id']=d.company_id+'|'+d.signal_period.fillna('unknown')
     out=d.loc[active].sort_values(['company_id','signal_period']).copy()
     for col in ['signal_period_id','signal_year','accounting_year']:out[col]=out[col].astype('int64')
-    columns=['return_future_pct']+[f['name'] for f in features]
+    columns=['return_future_pct']+[f['name'] for f in features if f.get('required',True)]
     if out.duplicated(['company_id','signal_period']).any():raise ValueError('Duplicate estimation key')
     if len(out) and not np.isfinite(out[columns].to_numpy()).all():raise ValueError('Invalid estimation values')
     if not out.model_all_known_at_signal.all():raise ValueError('Future information in selected features')
@@ -187,12 +228,20 @@ def execute(config_path):
     out.mkdir(parents=True,exist_ok=True)
     def save(name,df):table(out,name,pl.from_pandas(df) if isinstance(df,pd.DataFrame) else df)
     panel=pl.read_parquet(inputs['panel']).to_pandas()
-    variables=[f['source'] for f in cfg['features']]
-    meta=pl.scan_parquet(inputs['lineage']).filter(pl.col('variable').is_in(variables)).select(KEY+['variable','value','result_available_from','result_known_at_observation_cutoff','accepted_series_source_scopes']).collect().to_pandas()
+    variables=list(dict.fromkeys(v for f in cfg['features'] for v in feature_dependencies(f)))
+    lineage=pl.scan_parquet(inputs['lineage'])
+    meta= lineage.filter(pl.col('variable').is_in(variables)).select(KEY+['variable','value','result_available_from','result_known_at_observation_cutoff','accepted_series_source_scopes']+[c for c in ['unit','consolidated','source_consolidated','component_documents','calculation_route','reasons'] if c in lineage.collect_schema()]).collect().to_pandas()
     universe=pl.read_parquet(inputs['universe']).to_pandas()
     registry=pl.read_parquet(inputs['registry']).select(pl.col('internal_company_id').alias('company_id'),pl.col('setor_atividade_cvm').alias('sector'),pl.col('codigo_cvm').alias('cvm_code'),'cnpj_digits').to_pandas()
     registry=registry.drop_duplicates('company_id')
     panel=panel.merge(registry,on='company_id',validate='many_to_one',how='left')
+    if cfg.get('gretl_export'):
+        ids=registry.loc[registry.company_id.isin(panel.company_id),['company_id','cvm_code']].copy()
+        codes=pd.to_numeric(ids.cvm_code,errors='coerce')
+        valid=codes.notna().all() and codes.gt(0).all() and codes.mod(1).eq(0).all() and codes.nunique()==len(ids)
+        if not valid:raise ValueError('CVM codes are not unique numeric company identifiers; supply an explicit stable mapping')
+        panel['firm_id']=pd.to_numeric(panel.cvm_code).astype('int64')
+        save('identificadores_empresas',ids.assign(firm_id=codes.astype('int64')))
     market=pl.read_parquet(inputs['returns']).filter(pl.col('horizon_months')==cfg['horizon_months']).to_pandas()
     mcols=KEY+['instrument_id','provider_symbol','entry','exit','return_yahoo_adj','entry_snapshot','exit_snapshot','entry_chart_sha256','exit_chart_sha256','entry_price_source','exit_price_source']
     market=market[mcols].rename(columns={c:'source_'+c for c in mcols if c not in KEY})
@@ -212,11 +261,18 @@ def execute(config_path):
             bounds.append(dict(variable=name,lower=float(a),upper=float(b),changed=int(sample[name].ne(sample[name+'_winsor']).sum()),scope='full retrospective estimation sample; not out-of-sample'))
     sample['return_extreme_review']=sample.return_raw.abs().gt(cfg['extreme_return_abs_flag'])
     cols=['estimation_id','company_id','name','cvm_code','cnpj_digits','sector','signal_period','signal_period_id','signal_year','accounting_year','reference_date','signal_date','model_available_from','statement_age_days','non_civil_accounting_end','observation_document','document_type','filing_version','first_version_missing_alert','source_scope_label','scope_inherited','comparability_policy','instrument_id','ticker','isin','provider_symbol','occurrence_start','occurrence_end','entry_date','target_date','exit_date','entry_adjusted_close','exit_adjusted_close','horizon_months','return_source','return_direction','return_raw','return_future_pct','return_extreme_review','b3_both_endpoints','presence','expected_sessions','covered_sessions','traded_sessions','window_start','window_end','coverage_fraction','full_history','mean_daily_volume']
-    cols+=list(dict.fromkeys([f['source'] for f in cfg['features']]+[f['name'] for f in cfg['features']]+cfg.get('positive_denominators',[])))
-    cols+=[c for c in sample if c.endswith(('_available_from','_known_at_signal','_mixed_scope','_small_warning','_winsor')) or c.startswith(('source_entry_','source_exit_'))]
+    cols+=list(dict.fromkeys(variables+[f['name'] for f in cfg['features']]+cfg.get('positive_denominators',[])+cfg.get('export_columns',[])))
+    cols+=[c for c in sample if c.endswith(('_available_from','_known_at_signal','_mixed_scope','_small_warning','_winsor','_components_consistent')) or c.startswith(('source_entry_','source_exit_'))]
     cols+=['model_all_known_at_signal','model_any_mixed_scope',f'quality_alerts_{h}m',f'off_calendar_rows_in_path_{h}m']
     cols=list(dict.fromkeys(c for c in cols if c in sample));sample=sample[cols]
     save('base_principal',sample);save('observacoes_auditadas',audit);save('filtros_perdas',losses)
+    if cfg.get('gretl_export'):
+        import re
+        aliases=cfg['gretl_export']['columns']
+        if len(set(aliases.values()))!=len(aliases) or any(not re.fullmatch(r'[A-Za-z][A-Za-z0-9_]{0,30}',x) for x in aliases.values()):raise ValueError('Invalid or duplicate Gretl variable names')
+        g=sample[list(aliases)].rename(columns=aliases)
+        if g.duplicated([aliases['firm_id'],aliases['signal_period_id']]).any():raise ValueError('Duplicate numeric panel keys')
+        save('base_gretl',g)
     save('metadados_regressoras',meta);save('limites_winsorizacao',pd.DataFrame(bounds))
     coverage=[]
     for f in cfg['features']:
@@ -240,7 +296,8 @@ def execute(config_path):
     save('sobreposicoes',overlap[['estimation_id','company_id','entry_date','exit_date','previous_max_exit','overlaps_previous_return']])
     # Alternatives are counts, not competing exported panels.
     sensitivity=[]
-    for label,patch in [('main',{}),('without_b3_endpoint_requirement',{'require_b3_endpoints':False}),('without_age_limit',{'maximum_statement_age_days':None}),('without_growth',{'features':[f for f in cfg['features'] if f['source']!='revenue_ttm_yoy'],'positive_denominators':[x for x in cfg['positive_denominators'] if x!='revenue_ttm_prior_year_at_current_cutoff']}),('references_2012_2024',{'reference_start':'2012-01-01','reference_end':'2024-12-31'}),('references_2015_2024',{'reference_start':'2015-01-01','reference_end':'2024-12-31'})]:
+    default_scenarios=[('main',{}),('without_b3_endpoint_requirement',{'require_b3_endpoints':False}),('without_age_limit',{'maximum_statement_age_days':None}),('without_growth',{'features':[f for f in cfg['features'] if f['source']!='revenue_ttm_yoy'],'positive_denominators':[x for x in cfg['positive_denominators'] if x!='revenue_ttm_prior_year_at_current_cutoff']}),('references_2012_2024',{'reference_start':'2012-01-01','reference_end':'2024-12-31'}),('references_2015_2024',{'reference_start':'2015-01-01','reference_end':'2024-12-31'})]
+    for label,patch in cfg.get('sensitivity_scenarios',default_scenarios):
         _,s,_=prepare_frame(panel,meta,{**cfg,**patch});sensitivity.append(dict(scenario=label,observations=len(s),companies=s.company_id.nunique(),reference_first=s.reference_date.min(),reference_last=s.reference_date.max()))
     save('sensibilidade',pd.DataFrame(sensitivity))
     horizons=[]
@@ -256,6 +313,9 @@ def execute(config_path):
        dict(variable='signal_period_id',definition='Trimestre civil do recebimento CVM, usado como índice temporal da estimação; não altera referência fiscal',formula='ano do sinal × 4 + trimestre − 1',unit='inteiro',limitation='Sinais em dias diferentes do mesmo trimestre não têm janelas idênticas')]
     for f in cfg['features']:dictionary.append(dict(variable=f['name'],definition=f['definition'],formula=f['formula'],unit=f['unit'],limitation=f['limitation']))
     for b in bounds:dictionary.append(dict(variable=b['variable']+'_winsor',definition='Versão tratada de '+b['variable'],formula=f"min(max(original, {b['lower']}), {b['upper']})",unit='pontos percentuais',limitation='Percentis calculados retrospectivamente na amostra final. Original preservado; não é validação preditiva fora da amostra.'))
+    dictionary+=cfg.get('dictionary',[])
+    aliases=cfg.get('gretl_export',{}).get('columns',{})
+    for item in dictionary:item['gretl_name']=aliases.get(item['variable'],'')
     save('dicionario',pd.DataFrame(dictionary))
     summary=dict(observations=len(sample),companies=sample.company_id.nunique(),reference_start=sample.reference_date.min(),reference_end=sample.reference_date.max(),signal_start=str(sample.signal_date.min().date()),signal_end=str(sample.signal_date.max().date()),original_companies=len(universe),operational_companies=panel.company_id.nunique(),additional_companies=0,operational_observations=len(panel),median_observations_per_company=float(by.observations.median()),min_observations_per_company=int(by.observations.min()),max_observations_per_company=int(by.observations.max()),single_observation_companies=int(by.observations.eq(1).sum()),overlapping_windows=int(overlap.overlaps_previous_return.sum()),inherited_individual=int(sample.scope_inherited.eq(True).sum()),first_version_missing=int(sample.first_version_missing_alert.eq(True).sum()),non_civil_references=int(sample.non_civil_accounting_end.sum()),by_year=sample.groupby('accounting_year').size().to_dict(),sensitivity=sensitivity)
     (out/'summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2,default=str),'utf8')
