@@ -1,0 +1,4 @@
+{
+  "partitions": "../../exports/ttm_integrado_20260926/run/partitions",
+  "documents": "../../research/round6/documents.parquet"
+}

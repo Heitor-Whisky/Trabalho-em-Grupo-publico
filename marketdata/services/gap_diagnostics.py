@@ -325,7 +325,7 @@ def _inherit_component_causes(records):
     for r in records:
         if r["primary_cause"] != "component_pending":
             continue
-        components = [(quarter_end(r["reference_date"], offset), r["variable"].removesuffix("_yoy_panel"))
+        components = [(quarter_end(r["reference_date"], offset) if offset else r["reference_date"], r["variable"].removesuffix("_yoy_panel"))
                       for reason, offset in COMPONENT.items() if reason in r["reasons"]]
         causes = sorted({c for key in components for c in (by_key.get(key) or {}).get("causes") or []}, key=RANK.__getitem__)
         r["causes"] = causes or ["unmapped"]

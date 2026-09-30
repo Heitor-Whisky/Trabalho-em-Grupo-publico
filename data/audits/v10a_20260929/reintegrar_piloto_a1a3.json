@@ -1,0 +1,6 @@
+{
+  "source_partitions": "piloto_a1a3/regeneracao/integration_partitions",
+  "output": "piloto_a1a3/reintegrado",
+  "contract": "dependency_contract_v10a.json",
+  "workers": 2
+}

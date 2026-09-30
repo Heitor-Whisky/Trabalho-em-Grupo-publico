@@ -1,0 +1,4 @@
+{
+  "partitions": "piloto_a1a3/reintegrado/partitions",
+  "documents": "../../research/round6/documents.parquet"
+}
