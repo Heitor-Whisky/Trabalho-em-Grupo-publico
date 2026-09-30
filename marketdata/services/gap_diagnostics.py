@@ -82,7 +82,7 @@ ROUTES = {"reported_exact_twelve_months": "reported_route",
           "prior_annual_plus_current_ytd_minus_prior_ytd": "accumulated_route"}
 CELL_KEY = ["company_id", "reference_date", "variable"]
 LIGHT = ["company_id", "reference_date", "knowledge_date", "variable", "value", "reasons", "calculation_route",
-         "evidence_class", "hypotheses_json", "requested_consolidated"]
+         "evidence_class", "hypotheses_json", "requested_consolidated", "consolidated"]
 
 
 class GapDiagnosticsError(ValueError):
@@ -159,13 +159,17 @@ def absent_operands(node, end=None):
     return leaves
 
 
-def locate(documents, company, window, cutoff):
+def locate(documents, company, window, cutoff, consolidated=None):
     """Where the absent window's own-period document stands relative to the cutoff."""
     candidates = documents.get((company, window[1]), [])
     if not candidates:
         return "source_document_absent", None
     known = [d for d in candidates if d["filing_date"] and cutoff and d["filing_date"] <= cutoff]
     if known:
+        # A document publishing only the other scope (consolidated vs individual)
+        # is a scope transition, not a missing window.
+        if consolidated is not None and all(d.get("regimes") is not None and consolidated not in d["regimes"] for d in known):
+            return "scope_transition_blocked", known[0]
         return "source_window_never_published", known[0]
     dated = [d for d in candidates if d["filing_date"]]
     if not dated:
@@ -195,7 +199,7 @@ def classify(cell, calculation, documents):
         else:
             leaves.append(("12M_reported", (quarter_start(quarter_end(end, -3)), end)))
     for role, window in leaves:
-        cause, doc = locate(documents, cell["company_id"], window, cell["knowledge_date"])
+        cause, doc = locate(documents, cell["company_id"], window, cell["knowledge_date"], cell.get("consolidated"))
         causes.add(cause)
         operands.append({"role": role, "window_start": window[0], "window_end": window[1], "location": cause,
                          "document_key": doc["document_key"] if doc else None,
@@ -227,8 +231,9 @@ def route_class(row):
 
 
 def _document_index(path):
-    docs = pl.read_parquet(path, columns=["document_key", "company_id", "reference_date", "document_type",
-                                          "filing_version", "filing_date", "has_original"])
+    wanted = ["document_key", "company_id", "reference_date", "document_type", "filing_version", "filing_date",
+              "has_original", "regimes"]
+    docs = pl.read_parquet(path, columns=[c for c in wanted if c in pl.read_parquet_schema(path)])
     index = defaultdict(list)
     for d in docs.to_dicts():
         index[(d["company_id"], d["reference_date"])].append(d)

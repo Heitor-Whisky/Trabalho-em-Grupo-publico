@@ -190,7 +190,7 @@ class QuarterlyResearch:
                 continue
             rows = accounts.filter(pl.col("company_id") == company).to_dicts()
             docs = documents.filter(pl.col("company_id") == company).to_dicts()
-            observations = self.observations(docs)
+            observations = self.select_observations(docs)
             output = []
             for obs in observations:
                 output.extend(self.transform(rows, docs, obs))
@@ -235,6 +235,11 @@ class QuarterlyResearch:
             obs["same_day_multiple_documents"] = sum(d["filing_date"] == obs["filing_date"] for d in docs) > 1
             output.append(obs)
         return output
+
+    def select_observations(self, docs):
+        """Observations of the configured window; earlier documents remain history only."""
+        start = self.cfg.get("observation_start")
+        return [o for o in self.observations(docs) if not start or o["reference_date"] >= start]
 
     def transform(self, rows, docs, obs):
         rows=self.controlled_rows(rows)

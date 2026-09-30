@@ -23,7 +23,7 @@ def _company_partition(engine, config, accounts, documents, company, destination
     if not docs:raise ValueError('No document metadata for selected company '+company)
     rows=pl.scan_parquet(accounts).filter(pl.col('company_id')==company).collect().to_dicts()
     result=[]
-    for obs in service.observations(docs):result.extend(service.transform(rows,docs,obs))
+    for obs in service.select_observations(docs):result.extend(service.transform(rows,docs,obs))
     frame=pl.DataFrame(result,infer_schema_length=None)
     if not frame.height or frame.select(KEYS).is_duplicated().any():raise ValueError('Invalid analytical partition: '+company)
     dest=Path(destination);save_table(dest,frame)
@@ -97,6 +97,8 @@ def regenerate(config_path, policy_path=None, scope_policy_path=None):
             settings['scope_policy'] = cfg['scope_policy']
         if cfg.get('deferred_knowledge'):
             settings['deferred_knowledge'] = cfg['deferred_knowledge']
+        if cfg.get('observation_start'):
+            settings['observation_start'] = cfg['observation_start']
         if settings.get('preserve_variables'):
             dependency = stage.get('preserve_stage')
             if dependency not in finished:
@@ -133,7 +135,7 @@ def regenerate(config_path, policy_path=None, scope_policy_path=None):
             if scoped_preservation:
                 service=ENGINES[stage['engine']](active_config,preserve_source=root/stage['preserve_stage']/'companies'/(company+'.parquet'))
             result = []
-            for obs in service.observations(docs):
+            for obs in service.select_observations(docs):
                 result.extend(service.transform(rows, docs, obs))
             frame = pl.DataFrame(result, infer_schema_length=None)
             if not frame.height or frame.select(KEYS).is_duplicated().any():

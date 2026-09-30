@@ -127,3 +127,11 @@ def test_cross_row_growth_inherits_component_cause():
     gd._inherit_component_causes(records)
     assert records[0]["primary_cause"] == "source_refiled_after_cutoff"
     assert records[0]["primary_operand"] == "component_revenue_ttm"
+
+
+def test_known_document_without_the_cell_scope_is_a_scope_transition():
+    docs = documents()
+    for d in docs[("A", "2016-09-30")]:
+        d.update(filing_date="2016-11-01", regimes=[False])
+    assert gd.locate(docs, "A", ("2016-01-01", "2016-09-30"), "2017-04-11", True)[0] == "scope_transition_blocked"
+    assert gd.locate(docs, "A", ("2016-01-01", "2016-09-30"), "2017-04-11", False)[0] == "source_window_never_published"
