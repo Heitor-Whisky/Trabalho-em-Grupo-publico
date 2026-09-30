@@ -70,16 +70,36 @@ Todas as lacunas internas restantes têm causa mapeada (`unmapped = 0`). A tabel
 
 ## Verificações
 
-- **Regressão:** com as rotas novas desligadas, o piloto de 12 companhias reproduz a v9 valor a valor (70.668 linhas: valor, motivos, fórmula, rota e disponibilidade).
-- **Nenhum valor perdido:** nenhum valor disponível na v9 ficou indisponível.
-- **Valores que mudaram:** foram 28 no piloto, todos no nível de arredondamento (diferença relativa ≤ 0,0001 e no máximo R$ 3 mil, dentro da tolerância de 4 unidades de escala). São TTMs que passaram da soma de trimestres aceitos para a rota prioritária do motor.
+- **Regressão:** com as rotas novas desligadas, o piloto de 12 companhias reproduz a v9 valor a valor (70.668 linhas: valor, motivos, fórmula, rota e disponibilidade). Verificado de novo com o código final, depois da última refatoração (`comparacao_piloto_desligado_final.json`).
+- **Comparação completa com a v9** (277 companhias, 121 variáveis, 1.706.826 células; [resumo](../../audits/v10a_20260929/completo/comparacao_v9_resumo.json)):
+  - **0 valores perdidos.**
+  - **5.445 valores recuperados** nas variáveis da v9, mais 40.157 nas variáveis novas.
+  - **113 valores alterados.** Mediana da diferença: R$ 1,3 mil; percentil 90: R$ 3 mil. São quase todos TTMs que passaram da soma de trimestres aceitos para a rota prioritária do motor, dentro da tolerância de 4 unidades de escala.
+- **9 alterações acima da tolerância**, em 2 companhias-datas: 011762 em 2016T1 (receita TTM +R$ 49 mil, 0,005%) e 018414 em 2012T2 (lucro, IR e razões dependentes; até R$ 294 mil, 1,1%). Nos dois casos, a soma de trimestres aceitos em safras diferentes foi substituída pela rota do motor num único corte adiado, que já usa comparativos reapresentados. Pela regra de prioridade herdada da v9, a rota do motor prevalece. A diferença é real entre safras e está listada em `comparacao_v9_alterados_revisar.parquet`.
 - **Trava de lacunas contra a v9:** zero falhas. As 26 células da CAMIL que passaram a internas estão justificadas em `data/audits/v10a_20260929/reclassificacoes.csv`.
 - **Testes:** 748 testes automatizados passando.
+
+## Efeito na base didática (sensibilidade, não substitui a v2)
+
+A configuração da base didática v2 foi aplicada ao painel v10a, usando `revenue_ttm_yoy_panel` como crescimento da receita ([configuração](../../../examples/prepare_didactic_panel_v10a_sensitivity.json); [saída](../mestrado_didatico_v10a_sensibilidade_20260930_b/)).
+
+| | Observações | Companhias |
+|---|---:|---:|
+| Base v2 (v9) | 4.499 | 177 |
+| Sensibilidade v10a | **5.158** | 178 |
+
+- **Ganho:** +659 observações (+14,6%). As exclusões por regressora ausente caíram de 1.230 para 477.
+- **Exclusões por conhecimento posterior:** 94 observações saíram por `feature_not_known_at_signal`. São valores recuperados no corte adiado, conhecidos só depois do sinal, e o filtro está correto.
+- **Ajuste de configuração:** o denominador `revenue_ttm_prior_year_at_current_cutoff` saiu da checagem de positividade, porque no crescimento do painel o denominador é o TTM da linha t−4, e o `panel_growth` já exige que seja > 0.
+- **Uma primeira tentativa sem esse ajuste** (`..._20260930`, 4.326 observações) está preservada para comparação.
+
+A base didática oficial continua sendo a v2. Adotar a variante é decisão metodológica sua.
 
 ## Não incluído nesta versão
 
 - A dispensa de reapresentação de operando (A2) foi implementada, mas ficou desligada: gerou conflitos entre rotas.
 - DFP 2010, lucro da controladora, variante *as-restated*, novos indicadores e validação externa estão nas próximas versões (v10b–v10e).
+- Ainda não implementados em `prepare-estimation`: `internal_gap_policy` (excluir ou sinalizar linhas com lacuna interna), `vintage: pit|as_restated` e os cenários `exclude_deferred_knowledge` / `yoy_panel_vs_at_cutoff`.
 
 ## Reproduzir
 

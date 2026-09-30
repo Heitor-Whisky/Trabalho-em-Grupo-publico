@@ -1,0 +1,6 @@
+{
+  "source_partitions": "piloto_desligado_final/regeneracao/integration_partitions",
+  "output": "piloto_desligado_final/reintegrado",
+  "contract": "../../exports/ttm_integrado_20260926/dependency_contract.json",
+  "workers": 2
+}

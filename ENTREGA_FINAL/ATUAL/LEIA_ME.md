@@ -1,12 +1,17 @@
-# Entrega atual — painel único v9
+# Entrega atual — painel único v10a
 
-Abra [Excel v9](../../PAINEL_FUNDAMENTOS_MESTRADO_v9.xlsx) e use a aba **Painel**: uma linha por companhia e data, sem combinar arquivos ou abas alternativas.
+Abra o [Excel v10a](../../PAINEL_FUNDAMENTOS_MESTRADO_v10a.xlsx) e use a aba **Painel**. Cada linha é uma companhia em uma data; não é preciso combinar arquivos nem abas alternativas.
 
-- [Parquet canônico](../../data/exports/ttm_integrado_20260926/painel_fundamentos.parquet) e [CSV](../../data/exports/ttm_integrado_20260926/painel_fundamentos.csv).
-- [Diagnóstico, alternativas, limites e comandos](../../data/exports/ttm_integrado_20260926/LEIA_ME_TTM.md).
-- [Configuração do exportador](../../data/exports/ttm_integrado_20260926/exportacao_documentada.json).
-- [Manifesto e fontes](../../data/exports/ttm_integrado_20260926/manifesto_entrega.json).
+- [Parquet canônico](../../data/exports/v10a_20260930/painel_fundamentos.parquet) e [CSV](../../data/exports/v10a_20260930/painel_fundamentos.csv).
+- [O que mudou, resultados e limites](../../data/exports/v10a_20260930/LEIA_ME_V10A.md).
+- [Definição e causas das lacunas internas](../../docs/pesquisa/LACUNAS_INTERNAS.md).
+- [Configuração do exportador](../../data/exports/v10a_20260930/exportacao_documentada.json) e [manifesto](../../data/exports/v10a_20260930/manifest.json).
 
-São 277 companhias e 14.106 observações. TTM recuperados e herança individual estão na base principal. Presença de 95% é uma flag. Variantes de EBITDA e ROIC ocupam colunas distintas da mesma linha, com definições explícitas. Todos os casos de quatro trimestres consecutivos aceitos possuem TTM. Consulte os avisos de disponibilidade posterior ao corte e de transição de escopo antes do uso preditivo.
+**Base.** São as mesmas 277 companhias e 14.106 observações da v9. A v10a acrescenta:
+- recuperação no recebimento posterior de ITR/DFP reapresentados;
+- crescimento TTM entre observações (`*_ttm_yoy_panel`);
+- ano fiscal fora de dezembro (CAMIL).
 
-Esta é a entrega de consulta atual, não aprovação de completude econômica ou estatística. [Versões anteriores preservadas](../HISTORICO/LEIA_ME.md). O atalho ABRIR_EXCEL.cmd abre a v9 sem recalcular.
+**Lacunas.** Toda lacuna interna das variáveis principais está sinalizada (`__gap`, `__gap_cause`). Antes do uso preditivo, consulte os avisos de disponibilidade posterior ao corte (`has_values_known_after_cutoff`, `knowledge_date_after_next_observation`) e de transição de escopo.
+
+**Status.** Esta é a entrega de consulta atual, não uma aprovação de completude econômica ou estatística. A [v9](../../PAINEL_FUNDAMENTOS_MESTRADO_v9.xlsx) e as demais [versões anteriores](../HISTORICO/LEIA_ME.md) estão preservadas. O atalho `ABRIR_EXCEL.cmd` abre a v10a.

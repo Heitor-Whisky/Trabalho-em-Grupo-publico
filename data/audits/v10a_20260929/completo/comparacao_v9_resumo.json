@@ -1,0 +1,23 @@
+{
+  "celulas_comparadas": 1706826,
+  "variaveis": 121,
+  "perdidos": 0,
+  "perdidos_por_variavel": {},
+  "recuperados": 5445,
+  "valores_variaveis_novas": 40157,
+  "alterados": 113,
+  "alterados_monetarios_max_abs": 294000.0,
+  "alterados_max_rel": 0.02702702702702703,
+  "alterados_acima_da_tolerancia": 9,
+  "alterados_acima_por_variavel": {
+    "revenue_ttm": 1,
+    "income_tax_ttm": 1,
+    "net_margin_ttm": 1,
+    "net_income_owners_ttm": 1,
+    "roa_ttm": 1,
+    "round7__revenue_ttm": 1,
+    "roe_total_ttm": 1,
+    "net_income_total_ttm": 1,
+    "profit_before_tax_ttm": 1
+  }
+}
