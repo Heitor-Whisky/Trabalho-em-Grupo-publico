@@ -7,7 +7,7 @@ import polars as pl
 from marketdata.analytics.account_labels import normalized_label, normalized_label_expression, enabled, scope_account_names
 from marketdata.analytics.advanced_indicators import AdvancedIndicators
 from marketdata.analytics.knowledge_quarters import KnowledgeQuarters
-from marketdata.services.quarterly_research import QuarterlyResearch, dump, save_table, document_key_expr
+from marketdata.services.quarterly_research import QuarterlyResearch, dump, save_table, document_key_expr, drop_superseded_warmup
 from marketdata.utils.files import compute_file_sha256
 
 
@@ -73,6 +73,7 @@ class AdvancedResearch(QuarterlyResearch):
         docs=self.documentary_accounts.augment_documents(docs,obs['company_id'],obs['filing_date'])
         allow_fallback = self.cfg.get('allow_individual_fallback', False)
         def factory(rows,docs,obs):
+            rows=drop_superseded_warmup(rows,obs.get('filing_date'),self.cfg.get('observation_start'))
             return self.engine_class(rows,docs,obs,self.cfg.get('consolidated',True),self.cfg.get('tolerance_brl','0.01'),
                 [b['date'] for b in self.breaks if b['company_id']==obs['company_id']],self.cfg.get('precision_evidence',{}),self.documentary_evidence,self.comparability_policy,allow_individual_fallback=allow_fallback,scope_policy=getattr(self,'scope_policy',None))
         def compute(engine):

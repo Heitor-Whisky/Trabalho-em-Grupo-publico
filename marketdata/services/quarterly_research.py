@@ -50,6 +50,20 @@ def ratio(numerator, denominator, formula, positive=True):
                 {"method": formula, "numerator": numerator.calculation, "denominator": denominator.calculation})
 
 
+def drop_superseded_warmup(rows, cutoff, start):
+    """Rows of periods before ``start`` are history only until superseded.
+
+    Once a document of the observation window (known at the cutoff) publishes
+    the same account window, the warm-up row leaves the history: it neither
+    competes as a candidate nor creates a restatement signal against it.
+    """
+    if not start:
+        return rows
+    window = lambda r: (r["statement_type"], r["account_code"], r["consolidated"], r.get("start_date"), r["end_date"])
+    later = {window(r) for r in rows if r["reference_date"] >= start and r.get("filing_date") and cutoff and r["filing_date"] <= cutoff}
+    return [r for r in rows if r["reference_date"] >= start or window(r) not in later]
+
+
 def mean_stock(a, b):
     reasons = a.reasons | b.reasons
     if a.value is None or b.value is None:
@@ -248,6 +262,7 @@ class QuarterlyResearch:
         # Continuity is a cross-document hypothesis, never a change of regime.
         allow_fallback = self.cfg.get('allow_individual_fallback', False)
         def factory(rows, docs, obs):
+            rows = drop_superseded_warmup(rows, obs.get("filing_date"), self.cfg.get("observation_start"))
             return KnowledgeQuarters(rows, docs, obs, self.cfg.get("consolidated", True), self.cfg.get("tolerance_brl", "0.01"), [b["date"] for b in breaks], self.cfg.get("precision_evidence", {}), self.documentary_evidence, self.comparability_policy, allow_individual_fallback=allow_fallback, scope_policy=getattr(self,'scope_policy',None))
         engine = factory(rows, docs, obs)
         end = obs["reference_date"]
