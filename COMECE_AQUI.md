@@ -2,7 +2,9 @@
 
 ## Quero iniciar os exercícios de regressão em painel
 
-Use a [base didática v2 para Gretl](data/exports/mestrado_didatico_v2_20260927/base_gretl.csv): 4.499 observações de 177 companhias, lucro líquido obrigatório e retorno futuro de três meses. Regressoras recomendadas: ROA, dívida financeira/ativo, log do ativo, crescimento da receita e FCO/ativo médio. A unidade é companhia × trimestre do sinal, com presença anterior de pelo menos 95%. Originais e versões tratadas permanecem identificados.
+**Base atual: [base didática v3 para Gretl](data/exports/mestrado_didatico_v3_20260930/base_gretl.csv).** São 5.158 observações de 178 companhias, derivadas do painel v10a. Tem as mesmas regressoras da v2, mas o crescimento da receita agora é medido entre observações. Veja o [LEIA_ME da v3](data/exports/mestrado_didatico_v3_20260930/LEIA_ME_BASE_DIDATICA_V3.md). A v2 continua abaixo.
+
+Base anterior: [base didática v2 para Gretl](data/exports/mestrado_didatico_v2_20260927/base_gretl.csv): 4.499 observações de 177 companhias, lucro líquido obrigatório e retorno futuro de três meses. Regressoras recomendadas: ROA, dívida financeira/ativo, log do ativo, crescimento da receita e FCO/ativo médio. A unidade é companhia × trimestre do sinal, com presença anterior de pelo menos 95%. Originais e versões tratadas permanecem identificados.
 
 Leia as [decisões, limitações e contagens da v2](data/exports/mestrado_didatico_v2_20260927/LEIA_ME_BASE_DIDATICA_V2.md) e o [guia de reprodução](docs/pesquisa/BASE_DIDATICA_V2.md). Esta amostra deriva da v9 e não substitui o painel financeiro completo abaixo. A [primeira entrega didática](data/exports/mestrado_didatico_20260926_final/LEIA_ME_BASE_DIDATICA.md) está preservada para comparação.
 

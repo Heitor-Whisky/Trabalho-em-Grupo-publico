@@ -32,7 +32,9 @@ LABELS = {
  'invalid_denominator':'Denominador necessário não positivo ou não finito',
  'invalid_liquidity_timing':'Data final da janela de liquidez ausente ou não anterior ao sinal',
  'inconsistent_feature_components':'Indicador canônico diverge dos componentes da definição configurada',
+ 'core_internal_gap_in_feature':'Variável configurada em lacuna interna da série (causa mapeada no painel)',
 }
+GAP_MODES = {'flag', 'exclude'}
 
 
 def _date(values):
@@ -127,6 +129,18 @@ def prepare_frame(panel, metadata, cfg):
         if f.get('required',True):
             missing |= absent;late |= ~known;mixed |= d[name+'_mixed_scope'];inconsistent |= bad
             dates.append(d[name+'_available_from'])
+    # Internal ("sandwich") gaps of configured panel variables: always flagged
+    # with their mapped cause; optionally a dedicated, earlier exclusion step.
+    gap=pd.Series(False,index=d.index);policy=cfg.get('internal_gap_policy')
+    if policy:
+        if policy.get('mode') not in GAP_MODES or not policy.get('variables'):raise ValueError('internal_gap_policy requer mode flag/exclude e variables')
+        causes=[[] for _ in d.index]
+        for v in policy['variables']:
+            state,cause=v+'__gap',v+'__gap_cause'
+            if state not in d or cause not in d:raise ValueError('Painel sem sinalização de lacuna para '+v)
+            flag=d[state].eq('internal').fillna(False);d[v+'__internal_gap']=flag;gap|=flag
+            for i in d.index[flag]:causes[i].append(v+':'+str(d.at[i,cause]))
+        d['feature_internal_gap']=gap;d['feature_internal_gap_causes']=[';'.join(c) for c in causes]
     d['model_available_from']=pd.concat(dates,axis=1).max(axis=1)
     d['model_all_known_at_signal']=~late;d['model_any_mixed_scope']=mixed
     denom=pd.Series(False,index=d.index)
@@ -174,6 +188,7 @@ def prepare_frame(panel, metadata, cfg):
     apply('instrument_or_return_unavailable',~d.return_available)
     apply('invalid_prices_or_dates',invalid)
     apply('b3_endpoint_not_observed',~d.b3_both_endpoints if cfg['require_b3_endpoints'] else pd.Series(False,index=d.index))
+    if policy and policy['mode']=='exclude':apply('core_internal_gap_in_feature',gap)
     apply('missing_or_invalid_feature',missing)
     apply('feature_not_known_at_signal',late)
     apply('mixed_scope_feature',mixed if cfg['exclude_mixed_scope_features'] else pd.Series(False,index=d.index))
@@ -191,6 +206,24 @@ def prepare_frame(panel, metadata, cfg):
     return d,out,pd.DataFrame(losses)
 
 
+def sample_gaps(audit,sample):
+    """Signal quarters missing inside each company's selected span, with the reason."""
+    rows=[]
+    audit=audit.sort_values(['signal_date','reference_date'],ascending=False,kind='stable')
+    for company,group in sample.groupby('company_id'):
+        present=set(group.signal_period_id.astype(int))
+        candidates=audit.loc[audit.company_id.eq(company)]
+        for p in range(min(present),max(present)+1):
+            if p in present:continue
+            found=candidates.loc[candidates.signal_period_id.eq(p)]
+            first=found.iloc[0] if len(found) else None
+            rows.append(dict(company_id=company,signal_period_id=p,signal_period=f'{p//4}Q{p%4+1}',
+                reason=first.primary_exclusion if first is not None else 'no_disclosure_in_signal_quarter',
+                reference_date=first.reference_date if first is not None else None,
+                feature_internal_gap_causes=first.get('feature_internal_gap_causes') if first is not None else None))
+    return pd.DataFrame(rows,columns=['company_id','signal_period_id','signal_period','reason','reference_date','feature_internal_gap_causes'])
+
+
 def descriptive_tables(sample,features,names=None):
     names=names or ['return_future_pct']+[f['name'] for f in features]
     stats=sample[names].describe(percentiles=[.01,.05,.5,.95,.99]).T.reset_index(names='variable')
@@ -201,7 +234,9 @@ def descriptive_tables(sample,features,names=None):
         within.append(dict(variable=name,companies=len(by),single_observation_companies=int(by['count'].eq(1).sum()),
           no_within_variation_companies=int((by['count'].gt(1)&by['nunique'].le(1)).sum())))
     xs=names[1:]
-    for label,x in [('levels',sample[xs]),('demeaned_company',sample[xs]-sample.groupby('company_id')[xs].transform('mean'))]:
+    # Optional features may be missing; collinearity uses complete cases (n is reported).
+    complete=sample.dropna(subset=xs)
+    for label,x in [('levels',complete[xs]),('demeaned_company',complete[xs]-complete.groupby('company_id')[xs].transform('mean'))]:
         for v in xs:
             y=x[v].to_numpy();others=x[[k for k in xs if k!=v]].to_numpy()
             design=np.column_stack([np.ones(len(x)),others]);beta=np.linalg.lstsq(design,y,rcond=None)[0]
@@ -229,8 +264,11 @@ def execute(config_path):
     def save(name,df):table(out,name,pl.from_pandas(df) if isinstance(df,pd.DataFrame) else df)
     panel=pl.read_parquet(inputs['panel']).to_pandas()
     variables=list(dict.fromkeys(v for f in cfg['features'] for v in feature_dependencies(f)))
+    # Scenario feature sets need their own lineage; the main sample uses only its features.
+    scenario_features=[f for _,patch in cfg.get('sensitivity_scenarios',[]) for f in patch.get('features',[])]
+    lineage_variables=list(dict.fromkeys(variables+[v for f in scenario_features for v in feature_dependencies(f)]))
     lineage=pl.scan_parquet(inputs['lineage'])
-    meta= lineage.filter(pl.col('variable').is_in(variables)).select(KEY+['variable','value','result_available_from','result_known_at_observation_cutoff','accepted_series_source_scopes']+[c for c in ['unit','consolidated','source_consolidated','component_documents','calculation_route','reasons'] if c in lineage.collect_schema()]).collect().to_pandas()
+    meta= lineage.filter(pl.col('variable').is_in(lineage_variables)).select(KEY+['variable','value','result_available_from','result_known_at_observation_cutoff','accepted_series_source_scopes']+[c for c in ['unit','consolidated','source_consolidated','component_documents','calculation_route','reasons'] if c in lineage.collect_schema()]).collect().to_pandas()
     universe=pl.read_parquet(inputs['universe']).to_pandas()
     registry=pl.read_parquet(inputs['registry']).select(pl.col('internal_company_id').alias('company_id'),pl.col('setor_atividade_cvm').alias('sector'),pl.col('codigo_cvm').alias('cvm_code'),'cnpj_digits').to_pandas()
     registry=registry.drop_duplicates('company_id')
@@ -263,7 +301,7 @@ def execute(config_path):
     cols=['estimation_id','company_id','name','cvm_code','cnpj_digits','sector','signal_period','signal_period_id','signal_year','accounting_year','reference_date','signal_date','model_available_from','statement_age_days','non_civil_accounting_end','observation_document','document_type','filing_version','first_version_missing_alert','source_scope_label','scope_inherited','comparability_policy','instrument_id','ticker','isin','provider_symbol','occurrence_start','occurrence_end','entry_date','target_date','exit_date','entry_adjusted_close','exit_adjusted_close','horizon_months','return_source','return_direction','return_raw','return_future_pct','return_extreme_review','b3_both_endpoints','presence','expected_sessions','covered_sessions','traded_sessions','window_start','window_end','coverage_fraction','full_history','mean_daily_volume']
     cols+=list(dict.fromkeys(variables+[f['name'] for f in cfg['features']]+cfg.get('positive_denominators',[])+cfg.get('export_columns',[])))
     cols+=[c for c in sample if c.endswith(('_available_from','_known_at_signal','_mixed_scope','_small_warning','_winsor','_components_consistent')) or c.startswith(('source_entry_','source_exit_'))]
-    cols+=['model_all_known_at_signal','model_any_mixed_scope',f'quality_alerts_{h}m',f'off_calendar_rows_in_path_{h}m']
+    cols+=['model_all_known_at_signal','model_any_mixed_scope',f'quality_alerts_{h}m',f'off_calendar_rows_in_path_{h}m','feature_internal_gap','feature_internal_gap_causes']
     cols=list(dict.fromkeys(c for c in cols if c in sample));sample=sample[cols]
     save('base_principal',sample);save('observacoes_auditadas',audit);save('filtros_perdas',losses)
     if cfg.get('gretl_export'):
@@ -294,9 +332,10 @@ def execute(config_path):
     overlap['previous_max_exit']=overlap.groupby('company_id').exit_date.transform(lambda s:s.cummax().shift())
     overlap['overlaps_previous_return']=overlap.entry_date.le(overlap.previous_max_exit)
     save('sobreposicoes',overlap[['estimation_id','company_id','entry_date','exit_date','previous_max_exit','overlaps_previous_return']])
+    holes=sample_gaps(audit,sample);save('lacunas_amostra',holes)
     # Alternatives are counts, not competing exported panels.
     sensitivity=[]
-    default_scenarios=[('main',{}),('without_b3_endpoint_requirement',{'require_b3_endpoints':False}),('without_age_limit',{'maximum_statement_age_days':None}),('without_growth',{'features':[f for f in cfg['features'] if f['source']!='revenue_ttm_yoy'],'positive_denominators':[x for x in cfg['positive_denominators'] if x!='revenue_ttm_prior_year_at_current_cutoff']}),('references_2012_2024',{'reference_start':'2012-01-01','reference_end':'2024-12-31'}),('references_2015_2024',{'reference_start':'2015-01-01','reference_end':'2024-12-31'})]
+    default_scenarios=[('main',{}),('without_b3_endpoint_requirement',{'require_b3_endpoints':False}),('without_age_limit',{'maximum_statement_age_days':None}),('without_growth',{'features':[f for f in cfg['features'] if f['source'] not in {'revenue_ttm_yoy','revenue_ttm_yoy_panel'}],'positive_denominators':[x for x in cfg['positive_denominators'] if x!='revenue_ttm_prior_year_at_current_cutoff']}),('references_2012_2024',{'reference_start':'2012-01-01','reference_end':'2024-12-31'}),('references_2015_2024',{'reference_start':'2015-01-01','reference_end':'2024-12-31'})]
     for label,patch in cfg.get('sensitivity_scenarios',default_scenarios):
         _,s,_=prepare_frame(panel,meta,{**cfg,**patch});sensitivity.append(dict(scenario=label,observations=len(s),companies=s.company_id.nunique(),reference_first=s.reference_date.min(),reference_last=s.reference_date.max()))
     save('sensibilidade',pd.DataFrame(sensitivity))
@@ -317,7 +356,7 @@ def execute(config_path):
     aliases=cfg.get('gretl_export',{}).get('columns',{})
     for item in dictionary:item['gretl_name']=aliases.get(item['variable'],'')
     save('dicionario',pd.DataFrame(dictionary))
-    summary=dict(observations=len(sample),companies=sample.company_id.nunique(),reference_start=sample.reference_date.min(),reference_end=sample.reference_date.max(),signal_start=str(sample.signal_date.min().date()),signal_end=str(sample.signal_date.max().date()),original_companies=len(universe),operational_companies=panel.company_id.nunique(),additional_companies=0,operational_observations=len(panel),median_observations_per_company=float(by.observations.median()),min_observations_per_company=int(by.observations.min()),max_observations_per_company=int(by.observations.max()),single_observation_companies=int(by.observations.eq(1).sum()),overlapping_windows=int(overlap.overlaps_previous_return.sum()),inherited_individual=int(sample.scope_inherited.eq(True).sum()),first_version_missing=int(sample.first_version_missing_alert.eq(True).sum()),non_civil_references=int(sample.non_civil_accounting_end.sum()),by_year=sample.groupby('accounting_year').size().to_dict(),sensitivity=sensitivity)
+    summary=dict(observations=len(sample),companies=sample.company_id.nunique(),reference_start=sample.reference_date.min(),reference_end=sample.reference_date.max(),signal_start=str(sample.signal_date.min().date()),signal_end=str(sample.signal_date.max().date()),original_companies=len(universe),operational_companies=panel.company_id.nunique(),additional_companies=0,operational_observations=len(panel),median_observations_per_company=float(by.observations.median()),min_observations_per_company=int(by.observations.min()),max_observations_per_company=int(by.observations.max()),single_observation_companies=int(by.observations.eq(1).sum()),overlapping_windows=int(overlap.overlaps_previous_return.sum()),inherited_individual=int(sample.scope_inherited.eq(True).sum()),first_version_missing=int(sample.first_version_missing_alert.eq(True).sum()),non_civil_references=int(sample.non_civil_accounting_end.sum()),sample_gap_companies=int(holes.company_id.nunique()),sample_gap_positions=len(holes),sample_gap_reasons=holes.reason.value_counts().to_dict(),internal_gap_policy=cfg.get('internal_gap_policy'),by_year=sample.groupby('accounting_year').size().to_dict(),sensitivity=sensitivity)
     (out/'summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2,default=str),'utf8')
     (out/'config_used.json').write_text(json.dumps(cfg,ensure_ascii=False,indent=2),'utf8')
     for p,hsh in hashes.items():

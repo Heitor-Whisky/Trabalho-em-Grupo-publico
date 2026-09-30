@@ -216,3 +216,42 @@ def test_ratio_unit_guard_without_other_formula_checks(profit_inputs):
     m.loc[(m.company_id=='A')&(m.reference_date==d.reference_date.iloc[0])&(m.variable=='debt'),'unit']='USD'
     a,s,_=prepare_frame(d,m,c)
     assert len(s)==7 and a.primary_exclusion.iloc[0]=='inconsistent_feature_components'
+
+
+def with_gap_flags(d, states):
+    d = d.copy()
+    d['ratio__gap'] = states
+    d['ratio__gap_cause'] = ['source_refiled_after_cutoff' if s == 'internal' else None for s in states]
+    return d
+
+
+def test_internal_gap_policy_flags_or_excludes_with_cause(inputs):
+    from marketdata.services.estimation_preparation import sample_gaps
+    d,m,cfg=inputs
+    # A-2022-06-30 is a sandwich gap of the feature: value missing, cause mapped.
+    d.loc[1,'ratio']=np.nan;m.loc[(m.company_id=='A')&(m.reference_date=='2022-06-30')&(m.variable=='ratio'),'value']=np.nan
+    d=with_gap_flags(d,['available','internal']+['available']*6)
+    a,s,loss=prepare_frame(d,m,{**cfg,'internal_gap_policy':{'mode':'flag','variables':['ratio']}})
+    assert len(s)==7 and a.primary_exclusion.iloc[1]=='missing_or_invalid_feature'
+    assert a.feature_internal_gap_causes.iloc[1]=='ratio:source_refiled_after_cutoff'
+    a,s,loss=prepare_frame(d,m,{**cfg,'internal_gap_policy':{'mode':'exclude','variables':['ratio']}})
+    assert len(s)==7 and a.primary_exclusion.iloc[1]=='core_internal_gap_in_feature'
+    assert loss.set_index('step').loc['core_internal_gap_in_feature','removed']==1
+    holes=sample_gaps(a,s)
+    assert holes.to_dict('records')[0]['reason']=='core_internal_gap_in_feature' and len(holes)==1
+
+
+def test_internal_gap_policy_requires_flag_columns(inputs):
+    d,m,cfg=inputs
+    with pytest.raises(ValueError,match='sinalização'):
+        prepare_frame(d,m,{**cfg,'internal_gap_policy':{'mode':'flag','variables':['ratio']}})
+    with pytest.raises(ValueError,match='internal_gap_policy'):
+        prepare_frame(with_gap_flags(d,['available']*8),m,{**cfg,'internal_gap_policy':{'mode':'drop','variables':['ratio']}})
+
+
+def test_collinearity_uses_complete_cases_with_optional_missing():
+    rng=np.random.default_rng(1)
+    s=pd.DataFrame({'company_id':['A']*10+['B']*10,'y':rng.normal(size=20),'x1':rng.normal(size=20),'x2':rng.normal(size=20)})
+    s.loc[3,'x2']=np.nan
+    stats,corr,within,vifs=descriptive_tables(s,[],['y','x1','x2'])
+    assert set(vifs.n)=={19} and vifs.vif.notna().all()
