@@ -72,12 +72,22 @@ class AdvancedResearch(QuarterlyResearch):
         rows=self.controlled_rows(rows)
         docs=self.documentary_accounts.augment_documents(docs,obs['company_id'],obs['filing_date'])
         allow_fallback = self.cfg.get('allow_individual_fallback', False)
-        engine=self.engine_class(rows,docs,obs,self.cfg.get('consolidated',True),self.cfg.get('tolerance_brl','0.01'),
-            [b['date'] for b in self.breaks if b['company_id']==obs['company_id']],self.cfg.get('precision_evidence',{}),self.documentary_evidence,self.comparability_policy,allow_individual_fallback=allow_fallback,scope_policy=getattr(self,'scope_policy',None))
-        cells=self.calculator_class(engine,self.dictionary).calculate(obs['reference_date']);output=[]
-        cells.update(self.disclosed_values.for_observation(engine, cells))
+        def factory(rows,docs,obs):
+            return self.engine_class(rows,docs,obs,self.cfg.get('consolidated',True),self.cfg.get('tolerance_brl','0.01'),
+                [b['date'] for b in self.breaks if b['company_id']==obs['company_id']],self.cfg.get('precision_evidence',{}),self.documentary_evidence,self.comparability_policy,allow_individual_fallback=allow_fallback,scope_policy=getattr(self,'scope_policy',None))
+        def compute(engine):
+            cells=self.calculator_class(engine,self.dictionary).calculate(obs['reference_date'])
+            cells.update(self.disclosed_values.for_observation(engine, cells))
+            return cells
+        engine=factory(rows,docs,obs);cells=compute(engine);output=[]
+        from marketdata.analytics.deferred_knowledge import recover, record_fields
+        deferred=self.cfg.get('deferred_knowledge') or {}
+        recovered,_=recover(factory,compute,rows,docs,obs,engine,cells,deferred)
+        for name,(cell,_,_) in recovered.items():
+            cells[name]=cell
         for name,c in cells.items():
-            c=engine.apply_observation_restriction(c)
+            cell_engine=recovered[name][1] if name in recovered else engine
+            c=cell_engine.apply_observation_restriction(c)
             available=c.value is not None
             if available:status='proxy' if 'proxy' in name else 'principal'
             elif any('mapping' in r for r in c.reasons):status='unavailable_mapping_or_source'
@@ -88,13 +98,15 @@ class AdvancedResearch(QuarterlyResearch):
                 first_version_missing=obs['first_version_missing'],variable=name,value=float(c.value) if available else None,
                 value_decimal=str(c.value) if available else None,status=status,reasons=sorted(c.reasons),
                 formula=c.formula,canonical_components=sorted(c.origins),calculation_json=json.dumps(c.calculation,default=str),
-                consolidated=engine.consolidated,unit='ratio' if name.startswith(('roic','tax_rate','net_debt_ebitda','ebitda_margin')) else 'BRL',
+                consolidated=cell_engine.consolidated,unit='ratio' if name.startswith(('roic','tax_rate','net_debt_ebitda','ebitda_margin')) else 'BRL',
                 dictionary_version=self.dictionary['version'],lease_policy=self.dictionary['principal_debt_variant'],
                 lease_comparability_flag='reported_accounting_basis_no_pre_IFRS16_reconstruction',
-                tax_assumption='effective_total_tax_rate_not_operating_tax' if 'proxy' in name else None))
+                tax_assumption='effective_total_tax_rate_not_operating_tax' if 'proxy' in name else None,
+                **record_fields(recovered,name,bool(deferred.get('enabled')))))
         from marketdata.analytics.comparability_policy import result_metadata
         for record in output:
-            record.update(result_metadata(cells[record['variable']], engine))
+            name=record['variable']
+            record.update(result_metadata(cells[name], recovered[name][1] if name in recovered else engine))
         return output
 
 

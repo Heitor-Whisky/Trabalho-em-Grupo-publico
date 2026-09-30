@@ -95,6 +95,8 @@ def regenerate(config_path, policy_path=None, scope_policy_path=None):
             settings['comparability_policy'] = cfg['comparability_policy']
         if cfg.get('scope_policy'):
             settings['scope_policy'] = cfg['scope_policy']
+        if cfg.get('deferred_knowledge'):
+            settings['deferred_knowledge'] = cfg['deferred_knowledge']
         if settings.get('preserve_variables'):
             dependency = stage.get('preserve_stage')
             if dependency not in finished:

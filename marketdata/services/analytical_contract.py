@@ -1,7 +1,8 @@
 """Explicit, versioned dependency recipes applied after analytical integration.
 
 Within-observation recipes inherit evidence and restrictions. An optional,
-separately versioned route may sum quarters accepted at their original cuts. No company,
+separately versioned route may sum quarters accepted at their original cuts, and
+optional cross-row ratios compare two observations of the same company. No company,
 account mapping or research formula is embedded here.
 """
 from decimal import Decimal
@@ -145,6 +146,9 @@ def apply_contract(frame, contract):
                         result[field] = sorted(set(x for value in selected for x in value))
                     elif selected:
                         result[field] = ' | '.join(dict.fromkeys(str(v) for v in selected))
+    # Cross-row variables read the final (post-recipe, accepted-series) TTMs.
+    from marketdata.services.panel_growth import apply_cross_row_ratios
+    rows.extend(apply_cross_row_ratios(index, contract.get('cross_row_ratios')))
     output = refresh_result_metadata(pl.DataFrame(rows, infer_schema_length=None))
     validate_contract(output, contract)
     return output, pl.DataFrame(changes, infer_schema_length=None)

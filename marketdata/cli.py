@@ -246,6 +246,9 @@ def main() -> None:
     p_continuity.add_argument('config', type=Path)
     p_continuity.add_argument('output', type=Path)
     p_continuity.add_argument('--no-resume', action='store_true', help='Require a new output directory')
+    p_gaps = subparsers.add_parser('audit-gaps', help='Per-cell gap states and closed-vocabulary causes of an integrated panel; optional release gate against a baseline')
+    p_gaps.add_argument('config', type=Path)
+    p_gaps.add_argument('output', type=Path)
     p_derived = subparsers.add_parser('regenerate-derived', help='Recompute configured local analytical layers in an isolated output')
     p_derived.add_argument('config', type=Path)
     p_derived.add_argument('--policy', type=Path, help='Versioned external comparability policy shared by every stage')
@@ -386,6 +389,11 @@ def main() -> None:
         from marketdata.services.fundamental_continuity import run_configured
         result = run_configured(args.config, args.output, resume=not args.no_resume)
         print(json.dumps(result, ensure_ascii=False, indent=2))
+        return
+    if args.command == 'audit-gaps':
+        import json
+        from marketdata.services.gap_diagnostics import run_configured as run_gaps
+        print(json.dumps(run_gaps(args.config, args.output), ensure_ascii=False, indent=2))
         return
     if args.command == 'reported-query':
         import json

@@ -242,8 +242,45 @@ class QuarterlyResearch:
         breaks = [b for b in self.breaks if b["company_id"] == obs["company_id"]]
         # Continuity is a cross-document hypothesis, never a change of regime.
         allow_fallback = self.cfg.get('allow_individual_fallback', False)
-        engine = KnowledgeQuarters(rows, docs, obs, self.cfg.get("consolidated", True), self.cfg.get("tolerance_brl", "0.01"), [b["date"] for b in breaks], self.cfg.get("precision_evidence", {}), self.documentary_evidence, self.comparability_policy, allow_individual_fallback=allow_fallback, scope_policy=getattr(self,'scope_policy',None))
+        def factory(rows, docs, obs):
+            return KnowledgeQuarters(rows, docs, obs, self.cfg.get("consolidated", True), self.cfg.get("tolerance_brl", "0.01"), [b["date"] for b in breaks], self.cfg.get("precision_evidence", {}), self.documentary_evidence, self.comparability_policy, allow_individual_fallback=allow_fallback, scope_policy=getattr(self,'scope_policy',None))
+        engine = factory(rows, docs, obs)
         end = obs["reference_date"]
+        compute = lambda e: self.basic_cells(e, end, breaks)
+        cells = compute(engine)
+        from marketdata.analytics.deferred_knowledge import recover, record_fields
+        deferred = self.cfg.get("deferred_knowledge") or {}
+        recovered, _ = recover(factory, compute, rows, docs, obs, engine, cells, deferred)
+        for name, (cell, _, _) in recovered.items():
+            cells[name] = cell
+        output = []
+        source_units = {r['canonical_id']: r.get('analytic_unit') for r in rows}
+        ratio_names = {r['variable'] for r in self.dictionary['ratios']}
+        for name, cell in cells.items():
+            cell_engine = recovered[name][1] if name in recovered else engine
+            cell = cell_engine.apply_observation_restriction(cell)
+            units = {source_units.get(i) for i in cell.origins}
+            unit = 'ratio' if name in ratio_names else (next(iter(units)) if len(units) == 1 else None)
+            output.append({"company_id": obs["company_id"], "reference_date": end, "knowledge_date": obs["filing_date"],
+                "observation_document": obs["document_key"], "document_type": obs["document_type"], "filing_version": obs["filing_version"],
+                "first_version_missing": obs["first_version_missing"], "same_day_multiple_documents": obs["same_day_multiple_documents"],
+                "temporal_resolution": "receipt_date_only_end_of_day", "historical_series": "latest_comparable_available_at_observation_cutoff",
+                "consolidated": cell_engine.consolidated, "unit": unit, "variable": name, "value": float(cell.value) if cell.value is not None else None,
+                "value_decimal": str(cell.value) if cell.value is not None else None,
+                "status": "available" if cell.value is not None else "unavailable", "reasons": sorted(cell.reasons),
+                "formula": cell.formula, "canonical_components": sorted(cell.origins),
+                "calculation_json": json.dumps(cell.calculation, sort_keys=True),
+                "external_break_event_ids": sorted(b["event_id"] for b in breaks if quarter_end(end, -8) < b["date"] <= end),
+                "negative_value_flag": cell.value < 0 if cell.value is not None else None,
+                "extreme_ratio_review_flag": abs(cell.value) > 10 if name in ratio_names and cell.value is not None else False,
+                **record_fields(recovered, name, bool(deferred.get("enabled")))})
+        from marketdata.analytics.comparability_policy import result_metadata
+        for record in output:
+            name = record['variable']
+            record.update(result_metadata(cells[name], recovered[name][1] if name in recovered else engine))
+        return output
+
+    def basic_cells(self, engine, end, breaks):
         cells = {}
         for m in self.maps:
             name = m["variable"]
@@ -276,29 +313,7 @@ class QuarterlyResearch:
                 else:
                     cell.calculation['break_warning'] = 'external_accounting_break_crossed'
             cells[recipe["variable"]] = cell
-        output = []
-        source_units = {r['canonical_id']: r.get('analytic_unit') for r in rows}
-        ratio_names = {r['variable'] for r in self.dictionary['ratios']}
-        for name, cell in cells.items():
-            cell = engine.apply_observation_restriction(cell)
-            units = {source_units.get(i) for i in cell.origins}
-            unit = 'ratio' if name in ratio_names else (next(iter(units)) if len(units) == 1 else None)
-            output.append({"company_id": obs["company_id"], "reference_date": end, "knowledge_date": obs["filing_date"],
-                "observation_document": obs["document_key"], "document_type": obs["document_type"], "filing_version": obs["filing_version"],
-                "first_version_missing": obs["first_version_missing"], "same_day_multiple_documents": obs["same_day_multiple_documents"],
-                "temporal_resolution": "receipt_date_only_end_of_day", "historical_series": "latest_comparable_available_at_observation_cutoff",
-                "consolidated": engine.consolidated, "unit": unit, "variable": name, "value": float(cell.value) if cell.value is not None else None,
-                "value_decimal": str(cell.value) if cell.value is not None else None,
-                "status": "available" if cell.value is not None else "unavailable", "reasons": sorted(cell.reasons),
-                "formula": cell.formula, "canonical_components": sorted(cell.origins),
-                "calculation_json": json.dumps(cell.calculation, sort_keys=True),
-                "external_break_event_ids": sorted(b["event_id"] for b in breaks if quarter_end(end, -8) < b["date"] <= end),
-                "negative_value_flag": cell.value < 0 if cell.value is not None else None,
-                "extreme_ratio_review_flag": abs(cell.value) > 10 if name in {r["variable"] for r in self.dictionary["ratios"]} and cell.value is not None else False})
-        from marketdata.analytics.comparability_policy import result_metadata
-        for record in output:
-            record.update(result_metadata(cells[record['variable']], engine))
-        return output
+        return cells
 
 
 def main():

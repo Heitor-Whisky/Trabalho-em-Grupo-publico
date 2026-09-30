@@ -17,9 +17,13 @@ HARD_DECISIONS = {'operand_period_restated', 'scoped_documentary_issue',
                   'restricted_overlapping_context', 'reported_period_reconciliation_conflict'}
 
 
-def quarter_ends(end):
+def quarter_ends(end, fiscal_calendar=None):
     d = date.fromisoformat(end)
     if (d.month, d.day) not in {(3, 31), (6, 30), (9, 30), (12, 31)}:
+        # Opt-in: four consecutive fiscal month-ends for fiscal years not ending in December.
+        from marketdata.analytics.knowledge_quarters import quarter_end
+        if fiscal_calendar == 'document_derived' and quarter_end(end) == end:
+            return [quarter_end(end, -i) for i in (3, 2, 1, 0)]
         return []
     q = d.year * 4 + (d.month - 1) // 3
     return [f'{i // 4:04d}-{("03-31", "06-30", "09-30", "12-31")[i % 4]}'
@@ -64,11 +68,15 @@ def apply_accepted_quarters(index, settings):
     changes = []
     complete = settings['mode'] == 'accepted_series_complete'
     for (company, end), group in sorted(index.items()):
-        dates = quarter_ends(end)
+        dates = quarter_ends(end, settings.get('fiscal_calendar'))
         if not dates:
             continue
         first = date.fromisoformat(dates[0])
-        start = date(first.year, ((first.month - 1) // 3) * 3 + 1, 1).isoformat()
+        if first.month in (3, 6, 9, 12):
+            start = date(first.year, ((first.month - 1) // 3) * 3 + 1, 1).isoformat()
+        else:
+            from marketdata.analytics.knowledge_quarters import quarter_start
+            start = quarter_start(dates[0])
         for rule in rules:
             target = group.get(rule['ttm'])
             if target is None:
