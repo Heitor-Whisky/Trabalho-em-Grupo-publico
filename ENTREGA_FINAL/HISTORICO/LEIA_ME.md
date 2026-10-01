@@ -1,5 +1,8 @@
 # Comparadores e histórico
 
+- [Excel v10a](../../PAINEL_FUNDAMENTOS_MESTRADO_v10a.xlsx): corte adiado, crescimento entre observações, ano fiscal fora de dezembro e sinalização de todas as lacunas internas; anterior ao DFP 2010. [Relatório](../../data/exports/v10a_20260930/LEIA_ME_V10A.md).
+- [Excel v9](../../PAINEL_FUNDAMENTOS_MESTRADO_v9.xlsx): TTM por quatro trimestres aceitos; linha de base das comparações da v10. [Relatório](../../data/exports/ttm_integrado_20260926/LEIA_ME_TTM.md).
+
 - [Excel v8](../../PAINEL_FUNDAMENTOS_MESTRADO_v8.xlsx): base anterior à incorporação integral dos TTM por trimestres aceitos. [Relatório](../../data/exports/painel_unificado_20260926/LEIA_ME_PAINEL_UNICO.md).
 
 - [Excel v7](../../PAINEL_FUNDAMENTOS_MESTRADO_v7.xlsx): mesmos valores da entrega compacta v8, com 27 abas. [Relatório da integração e herança individual](../../data/audits/heranca_escopo_final_B_20260926/LEIA_ME_HERANCA.md).
