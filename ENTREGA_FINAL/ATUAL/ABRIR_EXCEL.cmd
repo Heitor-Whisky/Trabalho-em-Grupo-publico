@@ -1,6 +1,6 @@
 @echo off
 setlocal
-set "PAINEL=%~dp0..\..\PAINEL_FUNDAMENTOS_MESTRADO_v10a.xlsx"
+set "PAINEL=%~dp0..\..\PAINEL_FUNDAMENTOS_MESTRADO_v10b.xlsx"
 if not exist "%PAINEL%" (
   echo Painel nao encontrado. Consulte LEIA_ME.md.
   pause

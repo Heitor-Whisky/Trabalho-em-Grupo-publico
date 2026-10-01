@@ -87,6 +87,16 @@ Todas vêm desligadas por padrão. Com elas desligadas, o código reproduz a v9 
   - **No piloto:** trouxe pouco ganho e gerou conflitos entre rotas. Houve inclusive um IR TTM com sinal invertido em relação à soma de trimestres aceitos.
   - **Onde fica:** `data/audits/v10a_20260929/policy_B_experimento_A2.json`.
 
+## Acréscimos da v10b
+
+- **DFP 2010 como histórico** (`observation_start`): linhas de antes da janela de observação completam operandos ausentes, como o FY2010 do TTM de 2011, e saem do histórico quando um documento da janela, já conhecido no corte, publica a mesma janela.
+- **Datas de início corrigidas** por regras do catálogo de metadados v2, com evidência estruturada E1 ou E2. Os detalhes estão em `data/audits/v10b_20260930/gerar_catalogo_datas.py`.
+- **Diagnóstico de escopo:** um documento conhecido que publica só o outro escopo leva a `scope_transition_blocked`.
+- **Reclassificações aceitas pela trava**, cada uma verificada célula a célula:
+  - **R1:** recuperação parcial.
+  - **R2:** refinamento do diagnóstico de escopo.
+  - **R3:** operando que passou a existir por correção de data ou pelo histórico de 2010.
+
 ## Trava de liberação
 
 `marketdata audit-gaps CONFIG SAÍDA`, com `baseline` apontando para as células da release anterior. A trava falha quando:

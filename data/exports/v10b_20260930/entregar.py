@@ -104,7 +104,7 @@ def main():
     (O / "orientacoes.json").write_text(json.dumps(guide, ensure_ascii=False, indent=2), encoding="utf8")
     # Configuração do Excel: v9 + colunas novas + abas de lacunas.
     cfg = json.loads((V9 / "exportacao_documentada.json").read_text(encoding="utf8"))
-    cfg["workbook"] = "../../../PAINEL_FUNDAMENTOS_MESTRADO_v10a.xlsx"
+    cfg["workbook"] = "../../../PAINEL_FUNDAMENTOS_MESTRADO_v10b.xlsx"
     sheets = []
     for sheet in cfg["sheets"]:
         if sheet["name"] in {"Diagnóstico", "Cobertura conjunta"}:

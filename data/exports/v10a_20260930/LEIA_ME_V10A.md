@@ -81,7 +81,7 @@ Todas as lacunas internas restantes têm causa mapeada (`unmapped = 0`). A tabel
 
 ## Efeito na base didática (sensibilidade, não substitui a v2)
 
-A configuração da base didática v2 foi aplicada ao painel v10a, usando `revenue_ttm_yoy_panel` como crescimento da receita ([configuração](../../../examples/prepare_didactic_panel_v10a_sensitivity.json); [saída](../mestrado_didatico_v10a_sensibilidade_20260930_b/)).
+A configuração da base didática v2 foi aplicada ao painel v10a, usando `revenue_ttm_yoy_panel` como crescimento da receita ([configuração](../../../examples/prepare_didactic_panel_v10a_sensitivity.json)). As pastas de saída dessa sensibilidade ficaram incompletas por um defeito do MKL no ambiente P314 e foram removidas em 01/10/2026; a contagem abaixo foi lida antes da remoção e é reproduzida, com saída completa, pela [base didática v3](../mestrado_didatico_v3_20260930/LEIA_ME_BASE_DIDATICA_V3.md).
 
 | | Observações | Companhias |
 |---|---:|---:|
@@ -91,7 +91,7 @@ A configuração da base didática v2 foi aplicada ao painel v10a, usando `reven
 - **Ganho:** +659 observações (+14,6%). As exclusões por regressora ausente caíram de 1.230 para 477.
 - **Exclusões por conhecimento posterior:** 94 observações saíram por `feature_not_known_at_signal`. São valores recuperados no corte adiado, conhecidos só depois do sinal, e o filtro está correto.
 - **Ajuste de configuração:** o denominador `revenue_ttm_prior_year_at_current_cutoff` saiu da checagem de positividade, porque no crescimento do painel o denominador é o TTM da linha t−4, e o `panel_growth` já exige que seja > 0.
-- **Uma primeira tentativa sem esse ajuste** (`..._20260930`, 4.326 observações) está preservada para comparação.
+- **Uma primeira tentativa sem esse ajuste** deu 4.326 observações; também foi removida.
 
 A base didática oficial continua sendo a v2. Adotar a variante é decisão metodológica sua.
 

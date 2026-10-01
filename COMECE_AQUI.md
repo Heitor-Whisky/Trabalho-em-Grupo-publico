@@ -10,7 +10,9 @@ Leia as [decisões, limitações e contagens da v2](data/exports/mestrado_didati
 
 ## Quero consultar os dados do mestrado
 
-**Abra [PAINEL_FUNDAMENTOS_MESTRADO_v10a.xlsx](PAINEL_FUNDAMENTOS_MESTRADO_v10a.xlsx) e use a aba Painel.** São as mesmas 277 companhias e 14.106 observações da v9, com menos lacunas e nenhuma lacuna interna silenciosa. As lacunas internas das quatro variáveis obrigatórias caíram de 528 para 335 no trimestral e de 991 para 649 no TTM. Cada variável principal tem colunas `__gap` e `__gap_cause`. Há também o crescimento TTM entre observações (`*_ttm_yoy_panel`). Leia o [LEIA_ME da v10a](data/exports/v10a_20260930/LEIA_ME_V10A.md) e as [definições de lacuna](docs/pesquisa/LACUNAS_INTERNAS.md).
+**Abra [PAINEL_FUNDAMENTOS_MESTRADO_v10b.xlsx](PAINEL_FUNDAMENTOS_MESTRADO_v10b.xlsx) e use a aba Painel.** A v10b soma à v10a o DFP 2010 como histórico, que acrescenta ~580 TTMs de 2011 por variável, e a correção de datas de início erradas na fonte. Veja o [LEIA_ME da v10b](data/exports/v10b_20260930/LEIA_ME_V10B.md).
+
+A v10a continua disponível: [PAINEL_FUNDAMENTOS_MESTRADO_v10a.xlsx](PAINEL_FUNDAMENTOS_MESTRADO_v10a.xlsx). São as mesmas 277 companhias e 14.106 observações da v9, com menos lacunas e nenhuma lacuna interna silenciosa. As lacunas internas das quatro variáveis obrigatórias caíram de 528 para 335 no trimestral e de 991 para 649 no TTM. Cada variável principal tem colunas `__gap` e `__gap_cause`. Há também o crescimento TTM entre observações (`*_ttm_yoy_panel`). Leia o [LEIA_ME da v10a](data/exports/v10a_20260930/LEIA_ME_V10A.md) e as [definições de lacuna](docs/pesquisa/LACUNAS_INTERNAS.md).
 
 A v9, descrita abaixo, continua disponível: **[PAINEL_FUNDAMENTOS_MESTRADO_v9.xlsx](PAINEL_FUNDAMENTOS_MESTRADO_v9.xlsx)**, aba Painel. Há uma única tabela com 277 companhias e 14.106 observações. TTM recuperados, herança individual, indicadores, liquidez e retornos estão incorporados. Não é necessário combinar versões ou outras abas de dados.
 
