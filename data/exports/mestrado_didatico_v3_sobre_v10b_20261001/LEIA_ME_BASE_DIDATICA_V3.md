@@ -38,7 +38,7 @@
 
 ```powershell
 $env:MKL_THREADING_LAYER = "sequential"
-& "$env:USERPROFILEnaconda3\envs\P314\python.exe" -m marketdata prepare-estimation examples/prepare_didactic_panel_v3_on_v10b.json
+& "$env:USERPROFILE\anaconda3\envs\P314\python.exe" -m marketdata prepare-estimation examples/prepare_didactic_panel_v3_on_v10b.json
 ```
 
 A saída precisa ir para uma pasta nova.
