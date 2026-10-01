@@ -9,9 +9,14 @@ corrigida para o padrão somente com evidência estruturada da CVM:
 
 E1  outro documento publica a janela padrão do mesmo período com valor idêntico
     (tipicamente o comparativo do DFP seguinte); disponível no recebimento dele.
-E2  no mesmo documento, a receita (3.01) da janela é >= receita de 9M do ITR do
-    mesmo exercício e <= 2x ela: uma janela de 1 a 11 meses não pode superar 9M.
-    Disponível no recebimento do próprio DFP.
+E2  somente para o padrão de digitação (janela aparente de até 62 dias, ex.:
+    início 2018-12-01, ou início fora do dia 1, ex.: 2018-01-31): a receita
+    (3.01) da janela é >= receita de 9M do mesmo exercício e <= 2x ela. Uma
+    janela aparente curta não pode superar 9M. Disponível no recebimento mais
+    tardio entre o DFP e o ITR de 9M.
+
+Janelas de vários meses que começam no dia 1 (ex.: transição de exercício
+abril–dezembro) só são corrigidas com E1: podem ser períodos curtos legítimos.
 
 Primeiros exercícios curtos (empresa constituída no ano) não passam em E2 e não
 são corrigidos. Valores, contas e escopos nunca mudam; só start_date.
@@ -89,7 +94,9 @@ def main():
         end9 = date(y9, mo9 + 1, calendar.monthrange(y9, mo9 + 1)[1]).isoformat()
         nine = revenue.filter((pl.col("company_id") == w["company_id"]) & (pl.col("consolidated") == w["consolidated"])
                               & (pl.col("start_date") == fiscal_start) & (pl.col("end_date") == end9))
-        if odd_rev.height and nine.height:
+        apparent_days = (date.fromisoformat(w["end_date"]) - date.fromisoformat(w["start_date"])).days + 1
+        typo_pattern = apparent_days <= 62 or not w["start_date"].endswith("-01")
+        if typo_pattern and odd_rev.height and nine.height:
             a, b = odd_rev["analytic_value"][0], nine.sort("filing_date")["analytic_value"][-1]
             if a is not None and b is not None and b > 0 and b <= a <= 2 * b:
                 e2 = dict(evidence="E2_revenue_at_least_nine_months_same_fiscal_year", revenue_window=str(a), revenue_9m=str(b),

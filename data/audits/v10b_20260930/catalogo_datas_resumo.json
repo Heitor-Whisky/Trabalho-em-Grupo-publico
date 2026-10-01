@@ -1,16 +1,116 @@
 {
   "windows": 55,
-  "corrected_windows": 34,
-  "rules": 508,
+  "corrected_windows": 31,
+  "rules": 463,
   "by_evidence": {
-    "E2": 30,
+    "E2": 27,
     "E1_only": 4
   },
-  "companies": 11,
+  "companies": 10,
   "kept": [
     {
+      "company_id": "BR_CVM_023485",
+      "start_date": "2013-04-01",
+      "end_date": "2013-12-31"
+    },
+    {
+      "company_id": "BR_CVM_019836",
+      "start_date": "2013-04-01",
+      "end_date": "2013-12-31"
+    },
+    {
       "company_id": "BR_CVM_023825",
       "start_date": "2014-10-01",
+      "end_date": "2014-12-31"
+    },
+    {
+      "company_id": "BR_CVM_023825",
+      "start_date": "2014-10-01",
+      "end_date": "2014-12-31"
+    },
+    {
+      "company_id": "BR_CVM_008427",
+      "start_date": "2011-01-01",
+      "end_date": "2011-03-31"
+    },
+    {
+      "company_id": "BR_CVM_024805",
+      "start_date": "2019-05-23",
+      "end_date": "2019-12-31"
+    },
+    {
+      "company_id": "BR_CVM_021148",
+      "start_date": "2023-01-01",
+      "end_date": "2023-03-31"
+    },
+    {
+      "company_id": "BR_CVM_021148",
+      "start_date": "2023-01-01",
+      "end_date": "2023-03-31"
+    },
+    {
+      "company_id": "BR_CVM_008427",
+      "start_date": "2011-01-01",
+      "end_date": "2011-03-31"
+    },
+    {
+      "company_id": "BR_CVM_019836",
+      "start_date": "2013-04-01",
+      "end_date": "2013-12-31"
+    },
+    {
+      "company_id": "BR_CVM_022675",
+      "start_date": "2010-08-18",
+      "end_date": "2010-12-31"
+    },
+    {
+      "company_id": "BR_CVM_019836",
+      "start_date": "2013-04-01",
+      "end_date": "2013-12-31"
+    },
+    {
+      "company_id": "BR_CVM_024805",
+      "start_date": "2019-05-23",
+      "end_date": "2019-12-31"
+    },
+    {
+      "company_id": "BR_CVM_022675",
+      "start_date": "2010-08-18",
+      "end_date": "2010-12-31"
+    },
+    {
+      "company_id": "BR_CVM_019836",
+      "start_date": "2013-04-01",
+      "end_date": "2013-12-31"
+    },
+    {
+      "company_id": "BR_CVM_023485",
+      "start_date": "2013-04-01",
+      "end_date": "2013-12-31"
+    },
+    {
+      "company_id": "BR_CVM_024805",
+      "start_date": "2019-05-23",
+      "end_date": "2019-12-31"
+    },
+    {
+      "company_id": "BR_CVM_024805",
+      "start_date": "2019-05-23",
+      "end_date": "2019-12-31"
+    },
+    {
+      "company_id": "BR_CVM_023485",
+      "start_date": "2013-04-01",
+      "end_date": "2013-12-31"
+    },
+    {
+      "company_id": "BR_CVM_023507",
+      "start_date": "2014-04-10",
+      "end_date": "2014-12-31"
+    },
+    {
+      "company_id": "BR_CVM_023507",
+      "start_date": "2014-04-10",
       "end_date": "2014-12-31"
     },
     {
@@ -24,94 +124,9 @@
       "end_date": "2014-12-31"
     },
     {
-      "company_id": "BR_CVM_024805",
-      "start_date": "2019-05-23",
-      "end_date": "2019-12-31"
-    },
-    {
-      "company_id": "BR_CVM_019836",
-      "start_date": "2013-04-01",
-      "end_date": "2013-12-31"
-    },
-    {
-      "company_id": "BR_CVM_021148",
-      "start_date": "2023-01-01",
-      "end_date": "2023-03-31"
-    },
-    {
-      "company_id": "BR_CVM_022675",
-      "start_date": "2010-08-18",
-      "end_date": "2010-12-31"
-    },
-    {
-      "company_id": "BR_CVM_024805",
-      "start_date": "2019-05-23",
-      "end_date": "2019-12-31"
-    },
-    {
       "company_id": "BR_CVM_023825",
       "start_date": "2014-10-01",
       "end_date": "2014-12-31"
-    },
-    {
-      "company_id": "BR_CVM_019836",
-      "start_date": "2013-04-01",
-      "end_date": "2013-12-31"
-    },
-    {
-      "company_id": "BR_CVM_023507",
-      "start_date": "2014-04-10",
-      "end_date": "2014-12-31"
-    },
-    {
-      "company_id": "BR_CVM_021148",
-      "start_date": "2023-01-01",
-      "end_date": "2023-03-31"
-    },
-    {
-      "company_id": "BR_CVM_008427",
-      "start_date": "2011-01-01",
-      "end_date": "2011-03-31"
-    },
-    {
-      "company_id": "BR_CVM_023825",
-      "start_date": "2014-10-01",
-      "end_date": "2014-12-31"
-    },
-    {
-      "company_id": "BR_CVM_023485",
-      "start_date": "2013-04-01",
-      "end_date": "2013-12-31"
-    },
-    {
-      "company_id": "BR_CVM_023507",
-      "start_date": "2014-04-10",
-      "end_date": "2014-12-31"
-    },
-    {
-      "company_id": "BR_CVM_024805",
-      "start_date": "2019-05-23",
-      "end_date": "2019-12-31"
-    },
-    {
-      "company_id": "BR_CVM_019836",
-      "start_date": "2013-04-01",
-      "end_date": "2013-12-31"
-    },
-    {
-      "company_id": "BR_CVM_024805",
-      "start_date": "2019-05-23",
-      "end_date": "2019-12-31"
-    },
-    {
-      "company_id": "BR_CVM_008427",
-      "start_date": "2011-01-01",
-      "end_date": "2011-03-31"
-    },
-    {
-      "company_id": "BR_CVM_022675",
-      "start_date": "2010-08-18",
-      "end_date": "2010-12-31"
     }
   ]
 }
