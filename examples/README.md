@@ -10,3 +10,10 @@
 | [reported_fundamentals.json](reported_fundamentals.json) | Contas reportadas com metadados |
 
 Copie a configuração para uma pasta própria, revise símbolos, períodos e destino e siga o [guia do extrator](../docs/EXTRACTOR_GUIDE.md). São exemplos, não a seleção congelada nem receitas automáticas de reprodução do mestrado.
+
+## Bases didáticas do mestrado
+
+| Configuração | Situação |
+|---|---|
+| [prepare_didactic_panel_v3_on_v10b.json](prepare_didactic_panel_v3_on_v10b.json) | **Atual e oficial**, sobre o painel v10b. Reproduzível. |
+| `prepare_didactic_panel.json`, `prepare_didactic_panel_v2.json`, `prepare_didactic_panel_v3.json`, `prepare_didactic_panel_v10a_sensitivity.json`, `didactic_context.json` | Históricas. Os insumos intermediários de que dependiam (linhagens da v9 e da v10a, bases didáticas anteriores) foram removidos na [limpeza de 01/10/2026](../data/maintenance/limpeza_20261001/LEIA_ME.md). Ficam como registro do método e não podem mais ser executadas. |

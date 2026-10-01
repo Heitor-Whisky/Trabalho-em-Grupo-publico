@@ -44,7 +44,7 @@ def test_semantic_equivalent_approvals_are_lineage_not_duplicate_values():
 
 @pytest.mark.parametrize('fault',[None,'construction','discontinued','structure','future'])
 def test_dda_ttm_scope_follows_actual_annual_ytd_sources(fault):
-    d=json.loads(Path('data/research/round10/indicator_dictionary_v1.json').read_text('utf8'))
+    d=json.loads(Path('tests/fixtures/indicator_dictionary_round10_current.json').read_text('utf8'))
     d['dda_scope_validations']=[]
     rows=[]
     for start,end,ref,receipt,dda in [('2022-01-01','2022-12-31','2022-12-31','2023-03-01',10),
