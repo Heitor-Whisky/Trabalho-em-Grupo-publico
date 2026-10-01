@@ -64,6 +64,7 @@ REASON_CAUSE = {
     "cross_row_scope_mismatch": "scope_transition_blocked",
 }
 REASON_PREFIX_CAUSE = {"mapping_or_source_unavailable:": "account_label_not_verified",
+                       "ambiguous_total_components_or_definitions:": "account_label_not_verified",
                        "accepted_series_": "scope_transition_blocked"}
 # Refinements found inside the basis evidence (``continuity_not_applied``).
 CONTINUITY_CAUSE = {"operand_period_restated": "basis_operand_restated",
@@ -138,6 +139,9 @@ def absent_operands(node, end=None):
             for key in keys:
                 walk((n.get(key) or {}).get("calculation", {}), end)
             return
+        if "rejected_january_route_json" in n:
+            # Fiscal fallback that found nothing: diagnose the rejected January route.
+            walk(json.loads(n["rejected_january_route_json"]), end)
         if "numerator" in n and "denominator" in n:
             walk(n["numerator"], end)
             walk(n["denominator"], end)

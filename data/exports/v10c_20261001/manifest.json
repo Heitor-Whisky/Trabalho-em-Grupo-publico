@@ -1,0 +1,20 @@
+{
+  "release": "v10c",
+  "created_at": "2026-10-01T12:34:53.495290+00:00",
+  "rows": 14106,
+  "columns": 316,
+  "restated_rows": 15194,
+  "inputs": {
+    "painel_v10b": "e4324ff9d9f2c0c055ae91426f3dae151597bb6fb6551dc24b19094b1c1e2496",
+    "restated_manifest": "042276d4e465f33c97600e3020d52bbc52972b822841bbaf53accb879f62bbd5",
+    "icpc09_manifest": "f77c291561eb77120352d79da1d490ed65d1345bde1533033b38c6ea9e4d95e2"
+  },
+  "files": {
+    "painel_fundamentos.parquet": "b1fb5e7f967ac630e04699ca841d391a83bf0349cb482d244e4e52aa4fa9ec4b",
+    "painel_fundamentos.csv": "012c080f17c9a248e1a85d29b0ce5487a1672a022e2b8f9edc4a2784b16000c8",
+    "icpc09_concordancia.parquet": "9b1a37def6e5d966069e7fe305e374e0852ec94adc15baf4339fcd123e5ce794",
+    "painel_reapresentado.parquet": "4ee36a6b9d2547c5e06b7f67c324c8b5b2940011279bce4864882a65648d7a53",
+    "pit_vs_reapresentado.parquet": "732851ed4fc7b003bee7266ea9e429cbf29b5acd96c8bf82b0608585fde58834",
+    "pit_vs_reapresentado_resumo.parquet": "7a1e0b21c9d3e5bd94b240101dde31c74ec6265b7c51e73dd11f4ffff2ce72ba"
+  }
+}

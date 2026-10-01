@@ -135,3 +135,10 @@ def test_known_document_without_the_cell_scope_is_a_scope_transition():
         d.update(filing_date="2016-11-01", regimes=[False])
     assert gd.locate(docs, "A", ("2016-01-01", "2016-09-30"), "2017-04-11", True)[0] == "scope_transition_blocked"
     assert gd.locate(docs, "A", ("2016-01-01", "2016-09-30"), "2017-04-11", False)[0] == "source_window_never_published"
+
+
+def test_rejected_january_route_and_ambiguous_definitions_are_mapped():
+    fallback = {"method": "fiscal_ytd_difference_noncalendar", "inputs": [], "operand_status": [],
+                "rejected_january_route_json": json.dumps(q4_missing_nine_months())}
+    assert gd.absent_operands(fallback, "2016-12-31") == [("YTD9M_ITR", ("2016-01-01", "2016-09-30"))]
+    assert gd._reason_cause("ambiguous_total_components_or_definitions:revenue") == "account_label_not_verified"
