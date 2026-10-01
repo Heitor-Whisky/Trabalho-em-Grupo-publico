@@ -99,6 +99,9 @@ def regenerate(config_path, policy_path=None, scope_policy_path=None):
             settings['deferred_knowledge'] = cfg['deferred_knowledge']
         if cfg.get('observation_start'):
             settings['observation_start'] = cfg['observation_start']
+        for key in ('vintage_mode', 'snapshot_cutoff', 'restated_start'):
+            if cfg.get(key):
+                settings[key] = cfg[key]
         if settings.get('preserve_variables'):
             dependency = stage.get('preserve_stage')
             if dependency not in finished:

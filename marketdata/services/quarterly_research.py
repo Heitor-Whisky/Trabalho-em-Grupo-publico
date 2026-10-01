@@ -50,6 +50,41 @@ def ratio(numerator, denominator, formula, positive=True):
                 {"method": formula, "numerator": numerator.calculation, "denominator": denominator.calculation})
 
 
+def restated_observations(observations, docs, cfg):
+    """As-restated keys: point-in-time keys plus quarter-ends published only as comparatives.
+
+    Every observation is evaluated at the fixed ``snapshot_cutoff`` with no
+    pinned document; the original receipt stays in ``pit_knowledge_date``.
+    """
+    snapshot = cfg.get("snapshot_cutoff")
+    if not snapshot:
+        raise ValueError("vintage_mode latest_known requer snapshot_cutoff")
+    out = [dict(o, pit_knowledge_date=o["filing_date"], filing_date=snapshot, vintage_mode="latest_known",
+                observation_restriction="") for o in observations]
+    start = cfg.get("restated_start")
+    if start and observations:
+        company = observations[0]["company_id"]
+        first = min(o["reference_date"] for o in observations)
+        ends = sorted({e for d in docs for e in (d.get("economic_ends") or [])
+                       if start <= e < first and quarter_end(e) == e and d.get("filing_date") and d["filing_date"] <= snapshot})
+        for end in ends:
+            out.append({"document_key": f"{company}|COMPARATIVE|{end}|0|restated", "company_id": company, "reference_date": end,
+                        "document_type": "DFP" if end[5:] == "12-31" else "ITR", "filing_version": 0, "filing_date": snapshot,
+                        "pit_knowledge_date": None, "has_original": False, "first_version_missing": False,
+                        "same_day_multiple_documents": False, "observation_restriction": "", "vintage_mode": "latest_known"})
+    return sorted(out, key=lambda o: o["reference_date"])
+
+
+def restated_fields(record, engine):
+    """Per-value availability for as-restated rows: latest receipt among its documents."""
+    if not getattr(engine, "latest_known", False):
+        return {}
+    dates = [engine.document_metadata.get(d, {}).get("filing_date") for d in record.get("component_documents") or []]
+    dates = [d for d in dates if d]
+    return {"vintage": "as_restated", "pit_knowledge_date": engine.observation.get("pit_knowledge_date"),
+            "result_available_from": max(dates) if dates and record.get("value") is not None else None}
+
+
 def drop_superseded_warmup(rows, cutoff, start):
     """Rows of periods before ``start`` are history only until superseded.
 
@@ -252,6 +287,8 @@ class QuarterlyResearch:
 
     def select_observations(self, docs):
         """Observations of the configured window; earlier documents remain history only."""
+        if self.cfg.get("vintage_mode") == "latest_known":
+            return restated_observations(self.observations(docs), docs, self.cfg)
         start = self.cfg.get("observation_start")
         return [o for o in self.observations(docs) if not start or o["reference_date"] >= start]
 
@@ -298,6 +335,7 @@ class QuarterlyResearch:
         for record in output:
             name = record['variable']
             record.update(result_metadata(cells[name], recovered[name][1] if name in recovered else engine))
+            record.update(restated_fields(record, engine))
         return output
 
     def basic_cells(self, engine, end, breaks):

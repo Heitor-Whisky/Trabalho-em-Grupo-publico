@@ -62,6 +62,10 @@ class KnowledgeQuarters:
     """
     def __init__(self, rows, documents, observation, consolidated=True, tolerance="0.01", breaks=(), precision_evidence=None, documentary_evidence=None, comparability_policy=None, allow_individual_fallback=False, scope_policy=None):
         self.cutoff = observation["filing_date"]
+        # As-restated variant: no document is pinned to the observation; at a
+        # fixed snapshot cutoff the newest filing of each exact window wins,
+        # including comparatives restated in later filings.
+        self.latest_known = observation.get("vintage_mode") == "latest_known"
         if any(r.get('treatment_timeline') for r in rows):
             from marketdata.services.accounting_controls import AccountingControls
             rows = AccountingControls.at_cutoff(rows,self.cutoff)
@@ -106,7 +110,7 @@ class KnowledgeQuarters:
         self.breaks = tuple(breaks)
         self.history = [r for r in rows if r['consolidated'] == self.consolidated and r.get('filing_date')
                         and self.cutoff and r['filing_date'] <= self.cutoff
-                        and (r['reference_date'] != observation['reference_date'] or
+                        and (self.latest_known or r['reference_date'] != observation['reference_date'] or
                              (r['filing_date'], r['filing_version']) <= (observation['filing_date'], observation['filing_version']))]
         self.basis_cache = {}
         self.history_by_origin = {r['canonical_id']: r for r in self.history}
@@ -116,7 +120,7 @@ class KnowledgeQuarters:
                 allowed[(d["reference_date"], d["document_type"])].append(d)
         ids = set()
         for key, candidates in allowed.items():
-            if key[0] == observation["reference_date"]:
+            if key[0] == observation["reference_date"] and not self.latest_known:
                 candidates = [d for d in candidates if d["document_key"] == observation["document_key"]]
             if candidates:
                 rank = max((d["filing_date"], d["filing_version"]) for d in candidates)
@@ -132,6 +136,10 @@ class KnowledgeQuarters:
                 if r["start_date"] == annual_start:
                     self.regular_annual_ids.add(r["document_key"])
         self.cache = {}
+
+    def pins(self, end):
+        """Point-in-time pinning: the observation's own date comes only from its own document."""
+        return end == self.observation["reference_date"] and not self.latest_known
 
     def apply_observation_restriction(self, cell):
         """A filing-level ambiguity is resolved only for equivalent selected rows.
@@ -268,7 +276,7 @@ class KnowledgeQuarters:
 
     def evaluate_reported(self, mapping, start, end, candidates):
         """Shared quality/availability checks, also for explicitly curated concepts."""
-        if end == self.observation["reference_date"]:
+        if self.pins(end):
             candidates = [r for r in candidates if r["document_key"] == self.observation["document_key"]]
         if not candidates:
             return Cell(reasons={"account_period_not_available_at_cutoff"})

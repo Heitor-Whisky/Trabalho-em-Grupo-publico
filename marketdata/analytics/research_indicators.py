@@ -221,7 +221,7 @@ class ResearchIndicators(AdvancedIndicators):
                         and x['statement_type'] in r['statements'] and label_matches(x['account_name'],r['names'],r)
                         and (not r.get('code') or x['account_code']==r['code'])
                         and (not r.get('prefix') or x['account_code'].startswith(r['prefix']))]
-                    if e==self.engine.observation['reference_date']:
+                    if (self.engine.pins(e) if hasattr(self.engine,'pins') else e==self.engine.observation['reference_date']):
                         rows=[x for x in rows if x['document_key']==self.engine.observation['document_key']]
                     if rows:
                         rank=max((x['filing_date'],x['reference_date']) for x in rows)

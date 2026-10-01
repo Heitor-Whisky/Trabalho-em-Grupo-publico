@@ -18,7 +18,7 @@ class SemanticKnowledgeQuarters(KnowledgeQuarters):
         # Apply the same pinned-document/rank contract as reported accounts
         # BEFORE judging semantic ambiguity in source candidates. An obsolete
         # comparative cannot poison the newer document available at the cutoff.
-        if end==self.observation['reference_date']:
+        if self.pins(end):
             matched_rows=[(r,m) for r,m in matched_rows if r['document_key']==self.observation['document_key']]
         if matched_rows:
             rank=max((r['filing_date'],r['reference_date']) for r,m in matched_rows)

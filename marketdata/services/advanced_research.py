@@ -7,7 +7,7 @@ import polars as pl
 from marketdata.analytics.account_labels import normalized_label, normalized_label_expression, enabled, scope_account_names
 from marketdata.analytics.advanced_indicators import AdvancedIndicators
 from marketdata.analytics.knowledge_quarters import KnowledgeQuarters
-from marketdata.services.quarterly_research import QuarterlyResearch, dump, save_table, document_key_expr, drop_superseded_warmup
+from marketdata.services.quarterly_research import QuarterlyResearch, dump, save_table, document_key_expr, drop_superseded_warmup, restated_fields
 from marketdata.utils.files import compute_file_sha256
 
 
@@ -108,6 +108,7 @@ class AdvancedResearch(QuarterlyResearch):
         for record in output:
             name=record['variable']
             record.update(result_metadata(cells[name], recovered[name][1] if name in recovered else engine))
+            record.update(restated_fields(record, engine))
         return output
 
 

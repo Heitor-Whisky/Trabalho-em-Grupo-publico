@@ -86,8 +86,15 @@ class ComparabilityPolicy:
                 return (d.get('filing_date') or '', d.get('reference_date') or '', d.get('filing_version') or 0)
             latest_restatement = max(rank(rev['new_document']) for rev in operand_revisions)
             postdate = all((r['filing_date'], r['reference_date'], r['filing_version']) >= latest_restatement for r in selected)
-            if not (self.settings.get('operand_revision_action') == 'waive_if_operands_postdate_revision'
-                    and postdate and all(rev['new_document'] in engine.document_metadata for rev in operand_revisions)):
+            # As-restated variant: each restated period must use its restating
+            # document or a later one (period by period), i.e. the newest version.
+            newest = getattr(engine, 'latest_known', False) and all(
+                any((r['start_date'], r['end_date']) == tuple(rev['period']) for r in selected)
+                and all((r['filing_date'], r['reference_date'], r['filing_version']) >= rank(rev['new_document'])
+                        for r in selected if (r['start_date'], r['end_date']) == tuple(rev['period']))
+                for rev in operand_revisions)
+            known = all(rev['new_document'] in engine.document_metadata for rev in operand_revisions)
+            if not known or not (newest or (self.settings.get('operand_revision_action') == 'waive_if_operands_postdate_revision' and postdate)):
                 return reasons, evidence | {'continuity_not_applied': 'operand_period_restated',
                                             'operand_revisions': operand_revisions}
             waived_operand_revisions = operand_revisions
