@@ -64,7 +64,7 @@ Comparação nas mesmas 14.106 chaves do PIT; as 1.088 chaves extras do reaprese
     - DVA não reconciliada na versão mais nova: 148;
     - escopo de operações continuadas: 121;
     - D&A de construção própria: 86.
-  - **Capex e FCL:** nas 126 perdas, os motivos mais frequentes são base comparável (57) e contexto de base insuficiente (51).
+  - **Capex e FCL:** nas 126 perdas, os motivos mais frequentes são base comparável (57 no Capex, 55 no FCL) e contexto de base insuficiente (51).
 
 **ICPC 09 × lucro da controladora oficial**
 
