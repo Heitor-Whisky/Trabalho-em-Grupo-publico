@@ -4,6 +4,10 @@
     "orientacao": "Os valores point-in-time da v10b não mudam. Cada variável principal ganha uma coluna *_restated: o valor mais recente publicado para a mesma janela (comparativos reapresentados em documentos posteriores), num corte fixo. Use-a para análises de séries comparáveis, nunca para prever retornos. O painel reapresentado completo, com 2010, está em painel_reapresentado.parquet. As colunas net_income_owners_icpc09_* trazem o lucro líquido individual (ICPC 09) ao lado do lucro da controladora oficial, com a flag de concordância; não preenchem a coluna oficial."
   },
   {
+    "assunto": "Crescimento comparável (v10c)",
+    "orientacao": "Para crescimento da receita use revenue_ttm_yoy_single_basis: nunca divide números de bases contábeis diferentes. Usa o crescimento reapresentado quando a base foi verificada (coluna __basis = reapresentada) e, senão, o crescimento no corte do PIT, calculado na base do documento da época (original_no_corte). Não divida *_ttm_restated de t por *_ttm_restated de t-4 por conta própria: no ano de uma reapresentação o ano anterior pode não existir na base nova. Nos crescimentos entre observações (*_ttm_yoy_panel), a coluna __prior_restated = true indica que o ano anterior foi reapresentado depois e a taxa pode misturar bases."
+  },
+  {
     "assunto": "O que muda na v10b",
     "orientacao": "Sobre a v10a: (1) o DFP 2010 entra como histórico e completa TTM de 2011 (nenhuma linha de 2010 no painel); (2) datas de início erradas em janelas anuais de DFP (ex.: 2018-12-01 em vez de 2018-01-01) foram corrigidas somente com evidência estruturada da CVM; (3) o diagnóstico distingue transição de escopo de janela não publicada."
   },

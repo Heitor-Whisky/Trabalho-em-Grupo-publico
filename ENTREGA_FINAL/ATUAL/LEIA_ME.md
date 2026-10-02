@@ -19,6 +19,8 @@ A v10c mantém os valores point-in-time e acrescenta duas coisas:
 - a variante reapresentada (`*_restated`), para séries comparáveis e nunca para prever retornos;
 - o lucro da controladora pelo ICPC 09, em coluna separada e rotulada.
 
+**Crescimento.** Para o crescimento da receita, use `revenue_ttm_yoy_single_basis`: ele nunca compara anos em bases contábeis diferentes. Não divida colunas `*_restated` de anos diferentes por conta própria; o motivo está no LEIA_ME da v10c.
+
 **Lacunas.** Toda lacuna interna das variáveis principais está sinalizada (`__gap`, `__gap_cause`). Antes do uso preditivo, consulte os avisos de disponibilidade posterior ao corte (`has_values_known_after_cutoff`, `knowledge_date_after_next_observation`) e de transição de escopo.
 
 **Status.** Esta é a entrega de consulta atual, não uma aprovação de completude econômica ou estatística. A [v9](../../PAINEL_FUNDAMENTOS_MESTRADO_v9.xlsx) e as demais [versões anteriores](../HISTORICO/LEIA_ME.md) estão preservadas. O atalho `ABRIR_EXCEL.cmd` abre a v10c; a [v10b](../../PAINEL_FUNDAMENTOS_MESTRADO_v10b.xlsx) e a [v10a](../../PAINEL_FUNDAMENTOS_MESTRADO_v10a.xlsx) também estão preservadas.

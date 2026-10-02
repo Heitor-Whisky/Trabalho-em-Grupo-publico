@@ -17,10 +17,40 @@ São as mesmas 277 companhias e 14.106 observações (2011T1–2025T4) da [v10b]
 - **Concordância:** a flag `icpc09_agreement_*` compara com a coluna oficial: `concorda` (até R$ 4 mil), `diverge`, `sem_oficial` ou `sem_icpc09`.
 - **A coluna oficial `net_income_owners_*` não é preenchida com ela.** O resumo está em [icpc09_concordancia.csv](icpc09_concordancia.csv).
 
+**3. Crescimento comparável, sem misturar bases contábeis.** Cada documento da CVM traz o ano corrente e só **um** ano comparativo. Quando uma companhia reapresenta um ano numa base nova, o ano anterior a ele nunca é publicado nessa base. Dividir dois níveis de documentos diferentes pode, então, comparar bases diferentes.
+- **Exemplo, CEMIG 2012:**
+  - receita TTM 2012 reapresentada no DFP 2013 = 14,1 bi, contra 15,7 bi de 2011 na base antiga: −10,2%, que é artefato da mudança de base;
+  - no próprio DFP 2012, na mesma base: **+17,2%**.
+- **`revenue_ttm_yoy_single_basis`:** o crescimento da receita em base única. Usa:
+  - primeiro, o crescimento reapresentado com base verificada (`__basis = reapresentada`);
+  - senão, o crescimento no corte do PIT, calculado na base do documento da época (`original_no_corte`);
+  - nunca níveis de bases diferentes.
+
+  A coluna `__fallback_reason` diz por que o reapresentado não foi usado: `reapresentado_sem_base_verificada` ou `reapresentacao_tardia_do_documento` (ver Limites). São 11.029 valores, mais que o crescimento no corte do PIT (10.442) ou do reapresentado (10.063):
+
+| Base usada | Valores |
+|---|---:|
+| reapresentada | 10.035 |
+| original_no_corte, reapresentado sem base verificada | 986 |
+| original_no_corte, reapresentação tardia do documento | 8 |
+| sem valor | 3.077 |
+
+- **Exemplo do caso típico, Lojas Americanas 2012:** o DFP 2012 reapresentou 2011. O crescimento correto (2012 contra o 2011 reapresentado, no mesmo documento) é 13,6%, e é o que esta coluna traz. O crescimento entre observações do PIT dá 11,1%, porque divide pelo 2011 original.
+- **`revenue_ttm_yoy_panel_restated__basis_alert`:** marca os 2.545 valores do crescimento do painel reapresentado (de 12.545) cuja base não foi verificada. Nos outros 10.000, ele é idêntico ao crescimento no corte reapresentado.
+- **`<var>_ttm_yoy_panel__prior_restated` e `__prior_restatement_pct`:** dizem se o TTM do ano anterior usado no crescimento do painel do PIT foi reapresentado depois e em quanto, para receita, EBIT, lucro líquido total e FCO. Nesses casos a taxa pode misturar bases. Na receita, a marca pega 219 dos 221 casos em que o crescimento do painel difere do crescimento no corte em mais de 2 p.p.
+
+| Crescimento do painel (PIT) | Avaliados | Ano anterior reapresentado | Reapresentação > 2% | > 10% |
+|---|---:|---:|---:|---:|
+| Receita | 12.195 | 2.114 | 1.078 | 442 |
+| EBIT | 10.561 | 2.059 | 1.254 | 556 |
+| Lucro líquido total | 9.347 | 1.110 | 685 | 343 |
+| FCO | 9.948 | 2.924 | 1.902 | 1.087 |
+
 ## Quando usar cada variante
 
-- **PIT (colunas principais):** para regressões de retorno e qualquer sinal que precise ter sido conhecido na data.
-- **Reapresentada (`*_restated`):** para séries contábeis comparáveis entre anos, por exemplo descrever margens ou comparar níveis. **Nunca para prever retornos:** o valor pode ter sido publicado anos depois (`result_available_from`).
+- **PIT (colunas principais):** para regressões de retorno e qualquer sinal que precise ter sido conhecido na data. É também o valor absoluto como foi apresentado na época.
+- **Reapresentada (`*_restated`):** para **níveis** comparáveis entre anos, por exemplo descrever margens ou comparar tamanhos. **Nunca para prever retornos:** o valor pode ter sido publicado anos depois (`result_available_from`).
+- **Crescimento:** use `revenue_ttm_yoy_single_basis`. Não divida `*_ttm_restated` de t pelo de t−4 por conta própria. Nos crescimentos entre observações (`*_ttm_yoy_panel`), confira `__prior_restated`.
 
 ## Resultado
 
@@ -51,13 +81,13 @@ Comparação nas mesmas 14.106 chaves do PIT; as 1.088 chaves extras do reaprese
 
 **Leitura.**
 - **Variáveis obrigatórias:** em todas, o reapresentado tem mais valores e menos lacunas internas que o PIT, e o lucro da controladora TTM fica igual. Por exemplo, as lacunas da receita TTM caem de 145 para 89 e as do FCO TTM, de 240 para 147. Mudam com a reapresentação de 6% (lucro da controladora trimestral) a 29% (FCO TTM) dos valores obrigatórios presentes nas duas variantes.
-- **Crescimento da receita no corte (`revenue_ttm_yoy_restated`): fraco no reapresentado, prefira o crescimento do painel.** Perde 986 valores e ganha 607. Nos 986 perdidos, a causa principal é de base contábil:
+- **Crescimento da receita no corte (`revenue_ttm_yoy_restated`):** perde 986 valores e ganha 607. Nos 986 perdidos, o ano corrente foi reapresentado numa base nova e o ano anterior não existe nessa base (a CEMIG 2012 é um deles). A causa principal é de base contábil:
   - operando reapresentado: 647;
   - sobreposição incompatível: 302;
   - outras: 37.
 
-  O motivo é que a regra de base comparável, desenhada para o PIT, supõe que o ano anterior venha do mesmo documento. No reapresentado, o TTM atual e o do ano anterior vêm de documentos mais novos diferentes. Nos valores que restam, só 65 diferem do PIT.
-- **Crescimento da receita (painel):** ganha 336 valores. As lacunas internas sobem de 324 para 402 pelo mesmo padrão de recuperação parcial da v10b: uma ausência que era inicial ou final passa a ser interna.
+  O nulo está correto. Para esses casos, `revenue_ttm_yoy_single_basis` traz o crescimento na base original. Onde o reapresentado existe, só 65 valores diferem do PIT.
+- **Crescimento da receita (painel):** ganha 336 valores, mas 2.545 deles misturam ou podem misturar bases (`__basis_alert`). As lacunas internas sobem de 324 para 402 pelo mesmo padrão de recuperação parcial da v10b: uma ausência que era inicial ou final passa a ser interna.
 - **EBITDA, Capex e FCL:** estão fora do diagnóstico de lacunas. Perdem valores em parte das chaves e ganham em outras.
   - **EBITDA TTM:** nas 546 perdas, os motivos mais frequentes são:
     - base comparável incompatível: 209;
@@ -83,7 +113,8 @@ As cerca de 3 mil linhas `sem_oficial` são em grande parte as atribuições pre
 | Todo valor reapresentado com `vintage`, `result_available_from` e documentos de origem (247.344 valores) | ok |
 | Toda chave PIT com linha no reapresentado | ok |
 | Lacunas internas do reapresentado com causa mapeada (12.727 em todas as chaves, inclusive 2010) | ok, `unmapped = 0` |
-| Lacunas internas reapresentado ≤ PIT, nas chaves comuns | ok em 10 de 12 variáveis diagnosticadas; **falha** no crescimento da receita no corte e no do painel, pelos motivos acima |
+| Lacunas internas reapresentado ≤ PIT, nas chaves comuns | ok em 10 de 12 variáveis diagnosticadas; **falha** no crescimento da receita no corte e no do painel. É esperado: o ano anterior não existe na base nova, e o crescimento em base única cobre esses casos |
+| Crescimento em base única nunca divide níveis de bases diferentes | ok: cada valor vem do reapresentado com base verificada ou do PIT no corte |
 | Testes automatizados | 759 passando |
 
 ## Limites
@@ -91,6 +122,15 @@ As cerca de 3 mil linhas `sem_oficial` são em grande parte as atribuições pre
 - **Uma versão por documento.** Os dados abertos da CVM guardam só a última versão de cada documento. Por isso "o mais recente" é o mais recente *sobrevivente*, e reapresentações dentro do mesmo documento (versão 2 sobre versão 1) não aparecem como diferença.
 - **Controles mantidos na versão mais nova.** Se a versão mais nova de uma janela está restrita pelos controles (conta não verificada, conflito, DVA não reconciliada), o valor reapresentado fica nulo. Ele não volta para a versão anterior.
 - **Achados documentais.** Os achados documentais vinculados ao documento da observação não são aplicados no modo reapresentado.
+- **TTM nos trimestres 1 a 3 do ano de transição.** O crescimento do TTM do 1º tri de 2012 contra o do 1º tri de 2011 exigiria os trimestres de 2010 na base nova, que nenhum documento traz. Nesses trimestres, a base única fica com o crescimento da base original, quando o PIT o tem.
+  - **Medidas que existem na mesma base:** o crescimento do trimestre contra o mesmo trimestre do ano anterior e o do acumulado no ano, ambos do mesmo ITR.
+  - **Situação:** ainda não são variáveis do painel; estão previstas para a v10d.
+- **Reapresentação tardia do próprio documento.** Em 46 documentos (35 companhias), a versão sobrevivente foi arquivada depois do documento do ano seguinte.
+  - **Exemplo:** o DFP 2011 da São Paulo Turismo, reapresentado em setembro de 2014, depois do DFP 2012.
+  - **Efeito:** a regra "vence o mais recente" usa esse documento no nível reapresentado.
+  - **Na base única:** o crescimento reapresentado só é descartado quando muda a taxa (8 valores, 2 deles com mais de 2 p.p.; na São Paulo Turismo, −0,9% contra +3,7% no DFP 2012). Há ainda 20 valores sem crescimento no corte do PIT, que ficam nulos.
+  - **Pendente:** a verificação de base do motor não pegou esse caso; a causa será investigada na v10d.
+- **Crescimento verificado só na receita.** EBIT, lucro e FCO têm hoje só o crescimento entre observações, com a marca `__prior_restated`, mas sem verificação de base no motor. O crescimento verificado para eles está previsto para a v10d.
 - **Abas do Excel.** As abas Cobertura, Lacunas e Comparação descrevem o PIT, como na v10b. A variante reapresentada está nas colunas `*_restated` e na aba PIT x reapresentado.
 
 ## Reproduzir

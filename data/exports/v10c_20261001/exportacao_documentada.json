@@ -1499,7 +1499,7 @@
         },
         {
           "field": "revenue_ttm_yoy_restated",
-          "label": "Crescimento da receita no corte (restrito; prefira o do painel) — reapresentado [revenue_ttm_yoy_restated]",
+          "label": "Crescimento da receita no corte (base verificada) — reapresentado [revenue_ttm_yoy_restated]",
           "format": "0.00%",
           "width": 27
         },
@@ -1580,6 +1580,78 @@
           "label": "ICPC 09 x oficial — TTM",
           "format": "@",
           "width": 16
+        },
+        {
+          "field": "revenue_ttm_yoy_panel_restated__basis_alert",
+          "label": "Alerta de base [revenue_ttm_yoy_panel_restated]",
+          "format": "@",
+          "width": 30
+        },
+        {
+          "field": "revenue_ttm_yoy_single_basis",
+          "label": "Crescimento da receita em base única [revenue_ttm_yoy_single_basis]",
+          "format": "0.00%",
+          "width": 22
+        },
+        {
+          "field": "revenue_ttm_yoy_single_basis__basis",
+          "label": "Base usada [revenue_ttm_yoy_single_basis]",
+          "format": "@",
+          "width": 20
+        },
+        {
+          "field": "revenue_ttm_yoy_single_basis__fallback_reason",
+          "label": "Por que não o reapresentado [revenue_ttm_yoy_single_basis]",
+          "format": "@",
+          "width": 30
+        },
+        {
+          "field": "revenue_ttm_yoy_panel__prior_restated",
+          "label": "Ano anterior reapresentado depois? [revenue_ttm_yoy_panel]",
+          "format": "General",
+          "width": 22
+        },
+        {
+          "field": "revenue_ttm_yoy_panel__prior_restatement_pct",
+          "label": "Tamanho da reapresentação do ano anterior [revenue_ttm_yoy_panel]",
+          "format": "0.00%",
+          "width": 22
+        },
+        {
+          "field": "ebit_ttm_yoy_panel__prior_restated",
+          "label": "Ano anterior reapresentado depois? [ebit_ttm_yoy_panel]",
+          "format": "General",
+          "width": 22
+        },
+        {
+          "field": "ebit_ttm_yoy_panel__prior_restatement_pct",
+          "label": "Tamanho da reapresentação do ano anterior [ebit_ttm_yoy_panel]",
+          "format": "0.00%",
+          "width": 22
+        },
+        {
+          "field": "net_income_total_ttm_yoy_panel__prior_restated",
+          "label": "Ano anterior reapresentado depois? [net_income_total_ttm_yoy_panel]",
+          "format": "General",
+          "width": 22
+        },
+        {
+          "field": "net_income_total_ttm_yoy_panel__prior_restatement_pct",
+          "label": "Tamanho da reapresentação do ano anterior [net_income_total_ttm_yoy_panel]",
+          "format": "0.00%",
+          "width": 22
+        },
+        {
+          "field": "cfo_ttm_yoy_panel__prior_restated",
+          "label": "Ano anterior reapresentado depois? [cfo_ttm_yoy_panel]",
+          "format": "General",
+          "width": 22
+        },
+        {
+          "field": "cfo_ttm_yoy_panel__prior_restatement_pct",
+          "label": "Tamanho da reapresentação do ano anterior [cfo_ttm_yoy_panel]",
+          "format": "0.00%",
+          "width": 22
         }
       ],
       "keys": [
