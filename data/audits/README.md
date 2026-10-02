@@ -6,6 +6,7 @@ Cada pasta registra uma etapa: configurações, rodadas, travas e decisões. A e
 
 | Pasta | Conteúdo | Papel hoje |
 |---|---|---|
+| `v10e_20261002` | Validação externa: leitura independente com o GetDFPData2 sobre os mesmos ZIPs (0 inexplicadas) e amostra de 30 companhia-anos para sites públicos (coleta manual pendente). [LEIA_ME](v10e_20261002/LEIA_ME.md) | Evidência de validação da v10d |
 | `v10d_20261001` | Catálogo de rótulos v2, dicionários e contrato v10d, rodadas `pit_completo` e `restated_completo`, trava e reclassificações, `executar_limitado.py` | **Rodadas vigentes** (PIT e reapresentado) |
 | `v10c_20261001` | Variante reapresentada (configurações), etapa ICPC 09 (`icpc09_completo`) | ICPC 09 usado pela entrega v10d; a rodada reapresentada foi removida e substituída pela da v10d |
 | `v10b_20260930` | DFP 2010 como histórico, catálogo de datas v2, documentos e contas candidatas v10b, `completo2` | **Insumos vigentes** (documentos, controles, contas das etapas básica e legada); `completo2` é a base da trava PIT |

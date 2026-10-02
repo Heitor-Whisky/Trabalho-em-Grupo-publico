@@ -1,0 +1,185 @@
+{
+  "dfp": [
+    {
+      "classe": "identico",
+      "len": 27846
+    },
+    {
+      "classe": "so_getdfpdata2",
+      "len": 2
+    }
+  ],
+  "dfp_versao_diferente": 0,
+  "itr_amostra": 263,
+  "itr": [
+    {
+      "classe": "identico",
+      "len": 3201
+    }
+  ],
+  "painel_dezembro": [
+    {
+      "variable": "cfo_ttm",
+      "classe": "identico",
+      "len": 3460
+    },
+    {
+      "variable": "cfo_ttm",
+      "classe": "so_nosso",
+      "len": 59
+    },
+    {
+      "variable": "cfo_ttm",
+      "classe": "ambos_nulos",
+      "len": 16
+    },
+    {
+      "variable": "cfo_ttm",
+      "classe": "so_getdfpdata2",
+      "len": 11
+    },
+    {
+      "variable": "cfo_ttm",
+      "classe": "escala",
+      "len": 2
+    },
+    {
+      "variable": "cfo_ttm",
+      "classe": "divergente",
+      "len": 1
+    },
+    {
+      "variable": "ebit_ttm",
+      "classe": "identico",
+      "len": 3460
+    },
+    {
+      "variable": "ebit_ttm",
+      "classe": "so_nosso",
+      "len": 60
+    },
+    {
+      "variable": "ebit_ttm",
+      "classe": "ambos_nulos",
+      "len": 15
+    },
+    {
+      "variable": "ebit_ttm",
+      "classe": "so_getdfpdata2",
+      "len": 11
+    },
+    {
+      "variable": "ebit_ttm",
+      "classe": "escala",
+      "len": 2
+    },
+    {
+      "variable": "ebit_ttm",
+      "classe": "divergente",
+      "len": 1
+    },
+    {
+      "variable": "net_income_total_ttm",
+      "classe": "identico",
+      "len": 3458
+    },
+    {
+      "variable": "net_income_total_ttm",
+      "classe": "so_nosso",
+      "len": 60
+    },
+    {
+      "variable": "net_income_total_ttm",
+      "classe": "ambos_nulos",
+      "len": 15
+    },
+    {
+      "variable": "net_income_total_ttm",
+      "classe": "so_getdfpdata2",
+      "len": 13
+    },
+    {
+      "variable": "net_income_total_ttm",
+      "classe": "escala",
+      "len": 2
+    },
+    {
+      "variable": "net_income_total_ttm",
+      "classe": "divergente",
+      "len": 1
+    },
+    {
+      "variable": "revenue_ttm",
+      "classe": "identico",
+      "len": 3459
+    },
+    {
+      "variable": "revenue_ttm",
+      "classe": "so_nosso",
+      "len": 60
+    },
+    {
+      "variable": "revenue_ttm",
+      "classe": "ambos_nulos",
+      "len": 15
+    },
+    {
+      "variable": "revenue_ttm",
+      "classe": "so_getdfpdata2",
+      "len": 12
+    },
+    {
+      "variable": "revenue_ttm",
+      "classe": "escala",
+      "len": 2
+    },
+    {
+      "variable": "revenue_ttm",
+      "classe": "divergente",
+      "len": 1
+    }
+  ],
+  "painel_dezembro_explicacoes": [
+    {
+      "explicacao": "exercicio_nao_civil_sem_janela_jan_dez",
+      "len": 235
+    },
+    {
+      "explicacao": "lacuna_sinalizada:source_value_null_or_conflict",
+      "len": 40
+    },
+    {
+      "explicacao": "escala_rotulada_errada_na_fonte_corrigida_no_painel",
+      "len": 8
+    },
+    {
+      "explicacao": "consolidado_zerado_no_dfp_painel_deriva_trimestres",
+      "len": 4
+    },
+    {
+      "explicacao": "lacuna_sinalizada:account_label_not_verified",
+      "len": 4
+    },
+    {
+      "explicacao": "data_de_inicio_corrigida_catalogo_v2",
+      "len": 4
+    },
+    {
+      "explicacao": "lacuna_sinalizada:documentary_restriction_reviewed",
+      "len": 3
+    }
+  ],
+  "trava_inexplicadas": {
+    "comparadas": 14135,
+    "inexplicadas": 0,
+    "fracao": 0.0,
+    "limite": 0.05,
+    "ok": true
+  },
+  "dfp_explicacoes": [
+    {
+      "explicacao": "conflito_na_fonte_linhas_duplicadas",
+      "len": 2
+    }
+  ]
+}
