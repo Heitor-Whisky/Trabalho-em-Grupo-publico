@@ -27,7 +27,7 @@ O painel avaliado é o da [v10d](../../exports/v10d_20261001/LEIA_ME_V10D.md).
 | Exercício não civil | 235 | Companhias com exercício encerrado em março ou junho (ou que mudaram de exercício). O painel tem o TTM de dezembro, mas não existe janela anual de janeiro a dezembro no DFP. |
 | Lacuna sinalizada: valor nulo ou conflitante na fonte | 40 | O DFP traz zero ou valores conflitantes; o painel deixa nulo, com causa. |
 | Escala rotulada errada na fonte | 8 | CELPE e Westwing, DFP 2019: a CVM rotula "UNIDADE", mas os valores estão em milhares. O painel corrige, como mostram os anos vizinhos; o GetDFPData2 segue o rótulo. |
-| Consolidado zerado no DFP | 4 | CELGPAR 2023: o DRE consolidado do DFP veio zerado; o painel deriva o TTM das janelas da mesma data de corte. |
+| Consolidado zerado no DFP | 4 | CELGPAR 2023: o DRE consolidado do DFP veio zerado; o painel deriva o TTM das janelas da mesma data de corte. Explicado pela rota, mas o valor merece conferência humana: o painel dá R$ 24,9 mi de receita consolidada, contra R$ 14,2 mi no individual do DFP. |
 | Lacuna sinalizada: rótulo de conta não verificado | 4 | Controle de rótulo do painel. |
 | Data de início corrigida | 4 | 014664, DFP 2018: o início declarado é 31/01; o catálogo de datas v2 corrigiu para 01/01. |
 | Lacuna sinalizada: restrição documental revisada | 3 | Restrição já documentada. |
