@@ -88,3 +88,102 @@ def test_assemble_merges_returns_and_yahoo_span():
     assert merged["occurrence_start"][0] == "2022-03-25"
     with pytest.raises(ValueError, match="formation columns"):
         select_statements(merged, [date(2022, 3, 31)], 365)
+
+
+# --- v6: instrument policy from provider bars (ON > PN > units) and benchmark -------------------
+
+from marketdata.services.formation_panel import select_instruments, yahoo_liquidity
+
+
+def v6_prices(skip=None):
+    """Weekdays from 2021-01-04 for ON/PN/UNT of company A, PN of B, a filler and an index."""
+    skip = skip or {}
+    rows, start = [], date(2021, 1, 4)
+    for i in range(0, 790):
+        day = date.fromordinal(start.toordinal() + i)
+        if day.weekday() >= 5:
+            continue
+        for symbol, volume in [("AAA3.SA", 100), ("AAA4.SA", 5000), ("AAA11.SA", 50), ("BBB4.SA", 10), ("FILL3.SA", 1)]:
+            if day in skip.get(symbol, set()):
+                continue
+            rows.append(dict(provider_symbol=symbol, date=day, adjusted_close=10.0 + i * 0.01, close=10.0, volume=volume))
+        rows.append(dict(provider_symbol="^BVSP", date=day, adjusted_close=100.0 + i * 0.1, close=100.0, volume=0))
+    return pl.DataFrame(rows)
+
+
+def v6_candidates(on_from=date(2021, 1, 4)):
+    base = dict(isin="BRX", left_censored=False, valid_to=None, predecessor_ticker=None, issuer_name="X")
+    rows = [dict(base, company_id="A", ticker="AAA3", share_class="ON", valid_from=on_from, provider_symbol="AAA3.SA", instrument_id="iA3"),
+            dict(base, company_id="A", ticker="AAA4", share_class="PN", valid_from=date(2021, 1, 4), provider_symbol="AAA4.SA", instrument_id="iA4"),
+            dict(base, company_id="A", ticker="AAA11", share_class="UNT", valid_from=date(2021, 1, 4), provider_symbol="AAA11.SA", instrument_id="iA11"),
+            dict(base, company_id="B", ticker="BBB4", share_class="PN", valid_from=date(2021, 1, 4), provider_symbol="BBB4.SA", instrument_id="iB4"),
+            dict(base, company_id="B", ticker="BBB3", share_class="ON", valid_from=date(2021, 1, 4), provider_symbol="BBB3.SA", instrument_id="iB3"),
+            dict(base, company_id="C", ticker="CCC3", share_class="ON", valid_from=date(2021, 1, 4), valid_to=date(2021, 6, 30), provider_symbol="CCC3.SA", instrument_id="iC3")]
+    return pl.DataFrame(rows, schema_overrides={"valid_to": pl.Date})
+
+
+def v6_measures(prices=None, candidates=None, dates=(date(2022, 3, 31), date(2022, 6, 30))):
+    p = (prices if prices is not None else v6_prices()).filter(pl.col("provider_symbol") != "^BVSP")
+    cal = market_calendar(p, 1)
+    m = yahoo_liquidity(candidates if candidates is not None else v6_candidates(), p, cal, list(dates), {"minimum_presence": 0.95, "minimum_coverage": 1.0})
+    return m, cal
+
+
+def test_yahoo_liquidity_window_counts_and_history():
+    m, cal = v6_measures()
+    a3 = m.filter((pl.col("ticker") == "AAA3") & (pl.col("formation_date") == date(2022, 3, 31))).row(0, named=True)
+    expected = cal.filter(pl.col("date").is_between(date(2021, 3, 31), date(2022, 3, 30))).height
+    assert a3["window_start"] == "2021-03-31" and a3["window_end"] == "2022-03-30" and a3["expected_sessions"] == expected
+    assert a3["covered_sessions"] == expected and a3["traded_sessions"] == expected and a3["presence"] == 1.0 and a3["liquidity_95"]
+    assert abs(a3["mean_daily_volume"] - 1000.0) < 1e-9 and a3["full_history"] and a3["calculable"]
+    b3 = m.filter(pl.col("ticker") == "BBB3").row(0, named=True)  # no provider series
+    assert not b3["calculable"] and not b3["liquidity_95"] and b3["expected_sessions"] > 0 and b3["traded_sessions"] == 0
+    assert m.filter(pl.col("ticker") == "CCC3").height == 0  # not listed at the formation dates
+    late, _ = v6_measures(candidates=v6_candidates(on_from=date(2021, 9, 1)))
+    a3late = late.filter((pl.col("ticker") == "AAA3") & (pl.col("formation_date") == date(2022, 3, 31))).row(0, named=True)
+    assert not a3late["full_history"] and not a3late["liquidity_95"]
+    gaps = {"AAA3.SA": {d for d in cal["date"].to_list() if date(2021, 6, 1) <= d <= date(2021, 7, 30)}}
+    gapped, _ = v6_measures(prices=v6_prices(gaps))
+    g = gapped.filter((pl.col("ticker") == "AAA3") & (pl.col("formation_date") == date(2022, 3, 31))).row(0, named=True)
+    assert g["coverage_fraction"] < 1 and not g["liquidity_95"]
+
+
+def test_selection_prefers_on_then_pn_then_unit_and_records_reasons():
+    m, cal = v6_measures()
+    keys = pl.DataFrame({"company_id": ["A", "B", "C", "D"], "formation_date": [date(2022, 3, 31)] * 4})
+    s = select_instruments(m, keys, {})
+    row = {r["company_id"]: r for r in s.iter_rows(named=True)}
+    assert row["A"]["ticker"] == "AAA3" and row["A"]["selection_reason"] == "on_selected" and row["A"]["selection_status"] == "selected"
+    assert row["A"]["best_other_class_ticker"] == "AAA4" and abs(row["A"]["best_other_class_volume_ratio"] - 50) < 1e-9  # PN 50x more traded
+    assert row["B"]["ticker"] == "BBB4" and row["B"]["selection_reason"] == "pn_fallback"
+    assert row["C"]["selection_reason"] == "no_listed_candidate" and row["C"]["instrument_id"] is None and row["D"]["candidate_count"] == 0
+    assert select_instruments(m.filter(pl.col("ticker") != "AAA3"), keys.head(1), {})["ticker"][0] == "AAA4"
+    u = select_instruments(m.filter(~pl.col("ticker").is_in(["AAA3", "AAA4"])), keys.head(1), {}).row(0, named=True)
+    assert u["ticker"] == "AAA11" and u["selection_reason"] == "unit_fallback"
+    illiquid = m.with_columns(pl.when(pl.col("company_id") == "A").then(False).otherwise(pl.col("liquidity_95")).alias("liquidity_95"))
+    x = select_instruments(illiquid, keys.head(1), {}).row(0, named=True)
+    assert x["selection_status"] == "unavailable" and x["ticker"] is None and x["candidate_ticker"] == "AAA3" and x["selection_reason"] == "below_threshold"
+    assert x["presence"] == 1.0 and x["window_end"] == "2022-03-30"
+    volume_first = select_instruments(m, keys.head(1), {"class_priority": [["ON", "PN", "PNA", "PNB", "PNC", "PND", "UNT"]]})
+    assert volume_first["ticker"][0] == "AAA4"
+
+
+def test_assemble_with_policy_and_benchmark():
+    obs = []
+    for company in ["A", "B"]:
+        obs += [observation(company, "2021-12-31", "2022-03-20"), observation(company, "2022-03-31", "2022-05-10")]
+    panel = pl.DataFrame(obs, infer_schema_length=None)
+    extras = {}
+    merged, returns, calendar = assemble(panel, v6_prices(), [date(2022, 3, 31), date(2022, 6, 30)], 365, 1,
+                                         candidates=v6_candidates(), policy={}, benchmark_symbol="^BVSP", extras=extras)
+    assert "^BVSP" not in returns["provider_symbol"].drop_nulls().to_list() and "measures" in extras
+    a = merged.filter((pl.col("company_id") == "A") & (pl.col("formation_date") == date(2022, 3, 31))).row(0, named=True)
+    assert a["ticker"] == "AAA3" and a["v10d_ticker"] == "AAA3" and a["instrument_carried_from"] is None and a["occurrence_start"] == "2021-01-04"
+    assert a["return_status_3m"] == "observed" and a["benchmark_available_3m"]
+    assert abs(a["excess_return_3m"] - (a["return_yahoo_adj_3m"] - a["benchmark_return_3m"])) < 1e-12
+    assert abs(a["benchmark_return_3m"] - (a["benchmark_exit_adjusted_3m"] / a["benchmark_entry_adjusted_3m"] - 1)) < 1e-12
+    b = merged.filter((pl.col("company_id") == "B") & (pl.col("formation_date") == date(2022, 3, 31))).row(0, named=True)
+    assert b["ticker"] == "BBB4" and b["selection_reason"] == "pn_fallback"
+    # Without the policy keys the original path runs: v10d instrument and the Yahoo span as occurrence.
+    plain, _, _ = assemble(panel, v6_prices().filter(pl.col("provider_symbol") != "^BVSP"), [date(2022, 3, 31)], 365, 1)
+    assert "selection_reason" not in plain.columns and "benchmark_return_3m" not in plain.columns and "cotahist_occurrence_start" in plain.columns

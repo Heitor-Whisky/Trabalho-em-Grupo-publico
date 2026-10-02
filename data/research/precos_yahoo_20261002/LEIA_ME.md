@@ -14,3 +14,11 @@ Nova coleta dos preços ajustados diários, porque as capturas anteriores (16/09
 - **129 símbolos sem dados no Yahoo** (`provider_symbol_not_found`; 1 `no_price_history_returned`). Eles também não tinham dados na coleta de 16/09/2026 e nenhuma observação da base didática v4 os usava. São sobretudo tickers ilíquidos ou já retirados.
 - **Conferência contra a v4** ([validar_contra_v4.py](validar_contra_v4.py), [validacao_v4.json](validacao_v4.json)): nas 5.336 observações da v4, o retorno recalculado nas mesmas datas de entrada e saída coincide com o usado antes (diferença máxima de 1,3 × 10⁻⁶). Dois pregões da B3 (26/04/2013 e 26/07/2013) aparecem com volume em só 3 ou 4 símbolos no Yahoo.
 - `extracao.zip` (65 MB) e `workspace/` ficam só na máquina local.
+
+## Coleta v6 (mesmo dia)
+
+- **Pedido:** [pedido_yahoo_v6.json](pedido_yahoo_v6.json), gerado por [gerar_pedido_v6.py](gerar_pedido_v6.py): todos os candidatos por classe da base v6 (412 símbolos) e o Ibovespa (^BVSP), com o mesmo período e as mesmas associações da coleta v5.
+- **Reaproveitamento:** as 220 capturas da v5 foram reutilizadas com o mesmo sha256; só os 108 símbolos novos foram pedidos ao Yahoo.
+- **Resultado** em `v6/` (`consolidar.py <snapshot> v6`): 281 símbolos observados e 1.002.989 barras diárias; 128 não encontrados e 4 sem histórico. Das 332 ações ON candidatas, 243 têm série.
+- **Conferências** ([verificar_v6.py](verificar_v6.py), [v6/verificacao.json](v6/verificacao.json)): o Ibovespa tem 4.153 barras de 2010 a 2026 e só falta em 1 dia do calendário (02/01/2012); das 51 linhagens de renomeação, 14 não têm série no Yahoo e 2 começam mais de 30 dias depois do ticker antigo (RAIL3 em 2015 e VBBR3 em 2018).
+- O `precos.parquet` da v5 não foi alterado (o hash dele está nos manifestos da v5).

@@ -95,3 +95,35 @@ def test_winsorization_by_date_uses_only_that_cross_section():
     plain = pd.DataFrame(dict(x=[1., 2., 3., 100.]))
     b2, n2 = winsorize(plain, dict(winsorization=dict(quantiles=[0.0, 0.5], columns=["x"])), ["x"])
     assert plain.x_winsor.tolist() == [1., 2., 2.5, 2.5] and b2[0]["changed"] == 2 and "retrospectivamente" in n2[0]["limitation"]
+    b3, n3 = winsorize(plain, dict(winsorization=dict(quantiles=[0.0, 0.25], columns=["x"])), ["x"], suffix="_winsor_w25")
+    assert plain.x_winsor_w25.tolist() == [1., 1.75, 1.75, 1.75] and plain.x_winsor.tolist() == [1., 2., 2.5, 2.5] and n3[0]["suffix"] == "_winsor_w25"
+
+
+def test_benchmark_excess_return_is_optional_and_can_be_required():
+    d, m = rows_and_metadata()
+    d["benchmark_return_3m"] = [0.05] * len(d)
+    d.loc[0, "benchmark_return_3m"] = np.nan
+    bench = {"symbol": "^BVSP", "return_column": "benchmark_return", "require": False}
+    audit, s, losses = prepare_frame(d, m, config(benchmark=bench))
+    assert len(s) == 11 and s.benchmark_available.sum() == 10 and np.isnan(s.excess_return_pct.iloc[0])
+    row = s.iloc[1]
+    assert abs(row.excess_return_pct - (row.return_future_pct - 5.0)) < 1e-12 and row.benchmark_symbol == "^BVSP"
+    assert "benchmark_unavailable" not in losses.step.tolist()
+    _, s2, l2 = prepare_frame(d, m, config(benchmark=dict(bench, require=True)))
+    assert len(s2) == 10 and l2.loc[l2.step.eq("benchmark_unavailable"), "removed"].item() == 1
+
+
+def test_without_new_keys_nothing_changes():
+    d, m = rows_and_metadata()
+    audit, s, losses = prepare_frame(d, m, config())
+    assert not any(c.startswith(("benchmark_", "excess_")) for c in audit.columns)
+    assert "benchmark_unavailable" not in losses.step.tolist()
+
+
+def test_sector_groups_map_and_fail_on_unmapped():
+    from marketdata.services.estimation_preparation import sector_groups
+    spec = {"column": "macro_sector", "mapping": {"Energia Elétrica": "Utilidades", "Emp. Adm. Part. - Energia Elétrica": "Utilidades"}}
+    out = sector_groups(pd.Series(["Energia Elétrica", "Emp. Adm. Part. - Energia Elétrica", None]), spec)
+    assert out.tolist()[:2] == ["Utilidades", "Utilidades"] and pd.isna(out.iloc[2])
+    with pytest.raises(ValueError, match="Setores sem grupo"):
+        sector_groups(pd.Series(["Bancos"]), spec)

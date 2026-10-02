@@ -12,6 +12,16 @@ As medições abaixo usam só arquivos existentes. Nenhuma rodada foi refeita.
 
 As decisões foram tomadas no mesmo dia: caminho A para os preços, crescimento do mesmo documento, maturação de 4 trimestres, divisão fixa e janela crescente, caixa e giro incluídos. A base resultante é a [v5, com datas de formação comuns](../../data/exports/mestrado_didatico_v5_datas_comuns_20261002/LEIA_ME_BASE_DIDATICA_V5.md): 5.344 observações de 175 companhias em 53 datas (31/03/2013 a 31/03/2026), amostra comum de 5.264 linhas, construção até 2019 (2.135) e teste de 2020 em diante (3.209). A tabela abaixo descreve a situação antes dela.
 
+## Segunda rodada (02/10/2026): base v6
+
+A reavaliação dos objetivos levou a mais quatro ajustes, aprovados pelo pesquisador, que formam a [base v6](../../data/exports/mestrado_didatico_v6_classe_on_20261002/LEIA_ME_BASE_DIDATICA_V6.md):
+- **Papel por classe:** ação ON primeiro, PN quando a ON não passa na liquidez, Unit por último, com a liquidez medida no ano anterior à data de formação (antes era o papel de maior volume, medido antes da entrega do documento).
+- **Renomeações:** 51 linhagens de tickers validadas, para que o histórico guardado pelo Yahoo sob o ticker novo cubra o período antigo.
+- **Ibovespa:** retorno do índice nas mesmas datas e retorno em excesso, como alternativa à dependente.
+- **Macrossetor** explícito (8 grupos) e winsorização alternativa 2,5/97,5.
+
+Resultado: 6.209 observações de 187 companhias (12 a mais, nenhuma perdida), amostra comum de 6.117 linhas, construção 2.580 e teste 3.629. Ficam como limitação a sobrevivência no Yahoo (173 dos 500 papéis candidatos sem série) e a escolha da ON em 25 companhias cuja PN é mais de 5 vezes mais negociada.
+
 ## Resumo
 
 | Requisito | Situação na v4 | Ajuste indispensável | Custo |

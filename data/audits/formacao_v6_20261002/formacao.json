@@ -1,0 +1,40 @@
+{
+  "inputs": {
+    "panel": "../../exports/v10d_20261001/painel_fundamentos.parquet",
+    "prices": "../../research/precos_yahoo_20261002/v6/precos.parquet",
+    "sources": "../../research/precos_yahoo_20261002/v6/fontes.csv",
+    "candidates": "candidatos/candidatos.csv"
+  },
+  "output": "resultado",
+  "formation_start": "2011-06-30",
+  "formation_end": "2026-03-31",
+  "maximum_statement_age_days": 200,
+  "minimum_symbols_per_day": 20,
+  "benchmark_symbol": "^BVSP",
+  "instrument_policy": {
+    "mode": "share_class_priority",
+    "class_priority": [
+      [
+        "ON"
+      ],
+      [
+        "PN",
+        "PNA",
+        "PNB",
+        "PNC",
+        "PND"
+      ],
+      [
+        "UNT"
+      ]
+    ],
+    "tie_break": [
+      "mean_daily_volume",
+      "presence",
+      "ticker"
+    ],
+    "minimum_presence": 0.95,
+    "minimum_coverage": 1.0,
+    "left_censored_uses_yahoo_first_bar": true
+  }
+}

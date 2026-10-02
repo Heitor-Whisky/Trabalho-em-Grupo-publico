@@ -1,0 +1,44 @@
+{
+  "formacao_v5": {
+    "painel_formacao": true,
+    "retornos_formacao": true,
+    "calendario": true
+  },
+  "v4": {
+    "base_principal": true,
+    "base_gretl": true,
+    "dicionario": true,
+    "limites_winsorizacao": true,
+    "sensibilidade": true,
+    "filtros_perdas": true,
+    "observacoes_auditadas": true,
+    "lacunas_amostra": true,
+    "cobertura_variaveis": true,
+    "descritivas": true,
+    "correlacoes": true,
+    "cobertura_horizontes": true,
+    "composicao_setorial": true,
+    "por_ano": true,
+    "extremos_inspecao": true,
+    "universo_amostra": true
+  },
+  "v5": {
+    "base_principal": true,
+    "base_gretl": true,
+    "dicionario": true,
+    "limites_winsorizacao": true,
+    "sensibilidade": true,
+    "filtros_perdas": true,
+    "observacoes_auditadas": true,
+    "lacunas_amostra": true,
+    "cobertura_variaveis": true,
+    "descritivas": true,
+    "correlacoes": true,
+    "cobertura_horizontes": true,
+    "composicao_setorial": true,
+    "por_ano": true,
+    "extremos_inspecao": true,
+    "universo_amostra": true
+  },
+  "todas_identicas": true
+}

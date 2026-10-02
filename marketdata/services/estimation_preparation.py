@@ -35,6 +35,7 @@ LABELS = {
  'core_internal_gap_in_feature':'Variável configurada em lacuna interna da série (causa mapeada no painel)',
  'endpoint_not_observed':'Negociação não observada no provedor em pelo menos um extremo',
  'insufficient_prior_history':'Companhia ainda sem o mínimo de observações anteriores utilizáveis',
+ 'benchmark_unavailable':'Retorno do índice de referência indisponível na mesma janela',
 }
 GAP_MODES = {'flag', 'exclude'}
 
@@ -81,6 +82,13 @@ def prepare_frame(panel, metadata, cfg):
     for out,src in [('entry_date',f'entry_{h}m'),('target_date',f'target_{h}m'),('exit_date',f'exit_{h}m')]:d[out]=_date(d[src])
     d['return_raw']=d[f'return_yahoo_adj_{h}m']
     d['return_future_pct']=d.return_raw*100
+    bench=cfg.get('benchmark')
+    if bench:
+        # Index return over the same entry/exit dates; the excess return is an alternative dependent variable.
+        d['benchmark_symbol']=bench['symbol']
+        d['benchmark_return_pct']=pd.to_numeric(d[f"{bench['return_column']}_{h}m"],errors='coerce')*100
+        d['excess_return_pct']=d.return_future_pct-d.benchmark_return_pct
+        d['benchmark_available']=_finite(d.benchmark_return_pct)
     d['entry_adjusted_close']=d[f'entry_adjusted_{h}m'];d['exit_adjusted_close']=d[f'exit_adjusted_{h}m']
     endpoints=cfg.get('endpoint_observed_columns')
     if endpoints:d['endpoints_observed']=d[endpoints[0]].eq(True)&d[endpoints[1]].eq(True)
@@ -223,6 +231,7 @@ def prepare_frame(panel, metadata, cfg):
     if 'window_end' in d:apply('invalid_liquidity_timing',_date(d.window_end).isna()|_date(d.window_end).ge(d.signal_date))
     apply('liquidity_unavailable_or_below_threshold',liquidity)
     apply('instrument_or_return_unavailable',~d.return_available)
+    if bench and bench.get('require'):apply('benchmark_unavailable',~d.benchmark_available)
     apply('invalid_prices_or_dates',invalid)
     if endpoints:apply('endpoint_not_observed',~d.endpoints_observed if cfg.get('require_endpoints_observed',True) else pd.Series(False,index=d.index))
     else:apply('b3_endpoint_not_observed',~d.b3_both_endpoints if cfg['require_b3_endpoints'] else pd.Series(False,index=d.index))
@@ -293,7 +302,15 @@ def descriptive_tables(sample,features,names=None):
     return stats,corr,pd.DataFrame(within),pd.DataFrame(vifs)
 
 
-def winsorize(sample,cfg,names):
+def sector_groups(sectors,spec):
+    """Explicit grouping of sector labels (e.g. CVM activity sectors into macro-sectors); unmapped labels fail."""
+    mapping=spec['mapping']
+    unmapped=sorted(set(sectors.dropna())-set(mapping))
+    if unmapped and spec.get('unmapped','error')=='error':raise ValueError('Setores sem grupo: '+'; '.join(unmapped))
+    return sectors.map(mapping)
+
+
+def winsorize(sample,cfg,names,suffix='_winsor'):
     """Clip configured columns in place; returns the bounds table rows and dictionary notes."""
     bounds=[];winsor_notes=[]
     if cfg.get('winsorization'):
@@ -302,15 +319,15 @@ def winsorize(sample,cfg,names):
             if by:
                 # Cross-sectional bounds inside each signal date: nothing from later dates.
                 groups=sample.groupby(by)[name]
-                sample[name+'_winsor']=sample[name].clip(groups.transform(lambda s:s.quantile(lo)),groups.transform(lambda s:s.quantile(hi)))
-                changed=sample[name].ne(sample[name+'_winsor'])&sample[name].notna()
+                sample[name+suffix]=sample[name].clip(groups.transform(lambda s:s.quantile(lo)),groups.transform(lambda s:s.quantile(hi)))
+                changed=sample[name].ne(sample[name+suffix])&sample[name].notna()
                 for key,g in sample.groupby(by):
                     bounds.append({'variable':name,by:str(key)[:10],'lower':float(g[name].quantile(lo)),'upper':float(g[name].quantile(hi)),'n':int(g[name].notna().sum()),'changed':int(changed.loc[g.index].sum()),'scope':f'cross-section at each {by}; past-only'})
-                winsor_notes.append(dict(variable=name,formula=f'min(max(original, p{lo*100:g}(t)), p{hi*100:g}(t)) dentro de cada {by}',limitation=f'Limites calculados só com as observações da mesma data ({by}); com poucas companhias por data, os percentis cortam cerca de uma observação por lado. Original preservado.'))
+                winsor_notes.append(dict(variable=name,suffix=suffix,formula=f'min(max(original, p{lo*100:g}(t)), p{hi*100:g}(t)) dentro de cada {by}',limitation=f'Limites calculados só com as observações da mesma data ({by}); com poucas companhias por data, os percentis cortam cerca de uma observação por lado. Original preservado.'))
                 continue
-            a,b=sample[name].quantile([lo,hi]);sample[name+'_winsor']=sample[name].clip(a,b)
-            bounds.append(dict(variable=name,lower=float(a),upper=float(b),changed=int(sample[name].ne(sample[name+'_winsor']).sum()),scope='full retrospective estimation sample; not out-of-sample'))
-            winsor_notes.append(dict(variable=name,formula=f"min(max(original, {float(a)}), {float(b)})",limitation='Percentis calculados retrospectivamente na amostra final. Original preservado; não é validação preditiva fora da amostra.'))
+            a,b=sample[name].quantile([lo,hi]);sample[name+suffix]=sample[name].clip(a,b)
+            bounds.append(dict(variable=name,lower=float(a),upper=float(b),changed=int(sample[name].ne(sample[name+suffix]).sum()),scope='full retrospective estimation sample; not out-of-sample'))
+            winsor_notes.append(dict(variable=name,suffix=suffix,formula=f"min(max(original, {float(a)}), {float(b)})",limitation='Percentis calculados retrospectivamente na amostra final. Original preservado; não é validação preditiva fora da amostra.'))
     return bounds,winsor_notes
 
 
@@ -341,6 +358,8 @@ def execute(config_path):
     registry=pl.read_parquet(inputs['registry']).select(pl.col('internal_company_id').alias('company_id'),pl.col('setor_atividade_cvm').alias('sector'),pl.col('codigo_cvm').alias('cvm_code'),'cnpj_digits').to_pandas()
     registry=registry.drop_duplicates('company_id')
     panel=panel.merge(registry,on='company_id',validate='many_to_one',how='left')
+    groups=cfg.get('sector_groups')
+    if groups:panel[groups['column']]=sector_groups(panel.sector,groups)
     if cfg.get('gretl_export'):
         ids=registry.loc[registry.company_id.isin(panel.company_id),['company_id','cvm_code']].copy()
         codes=pd.to_numeric(ids.cvm_code,errors='coerce')
@@ -361,12 +380,18 @@ def execute(config_path):
     audit,sample,losses=prepare_frame(panel,meta,cfg)
     names=['return_future_pct']+[f['name'] for f in cfg['features']]
     bounds,winsor_notes=winsorize(sample,cfg,names)
+    alternatives={}
+    for alt in cfg.get('winsorization_alternatives',[]):
+        b,n=winsorize(sample,{**cfg,'winsorization':{**cfg['winsorization'],'quantiles':alt['quantiles']}},names,suffix='_winsor_'+alt['label'])
+        alternatives[alt['label']]=b;winsor_notes+=n
     sample['return_extreme_review']=sample.return_raw.abs().gt(cfg['extreme_return_abs_flag'])
     cols=['estimation_id','company_id','name','cvm_code','cnpj_digits','sector','signal_period','signal_period_id','signal_year','accounting_year','reference_date','signal_date','model_available_from','statement_age_days','non_civil_accounting_end','observation_document','document_type','filing_version','first_version_missing_alert','source_scope_label','scope_inherited','comparability_policy','instrument_id','ticker','isin','provider_symbol','occurrence_start','occurrence_end','entry_date','target_date','exit_date','entry_adjusted_close','exit_adjusted_close','horizon_months','return_source','return_direction','return_raw','return_future_pct','return_extreme_review','b3_both_endpoints','presence','expected_sessions','covered_sessions','traded_sessions','window_start','window_end','coverage_fraction','full_history','mean_daily_volume']
     cols+=list(dict.fromkeys(variables+[f['name'] for f in cfg['features']]+cfg.get('positive_denominators',[])+cfg.get('export_columns',[])))
-    cols+=[c for c in sample if c.endswith(('_available_from','_known_at_signal','_mixed_scope','_small_warning','_winsor','_components_consistent')) or c.startswith(('source_entry_','source_exit_'))]
+    cols+=[c for c in sample if c.endswith(('_available_from','_known_at_signal','_mixed_scope','_small_warning','_winsor','_components_consistent')) or c.startswith(('source_entry_','source_exit_')) or '_winsor_' in c]
     cols+=['model_all_known_at_signal','model_any_mixed_scope',f'quality_alerts_{h}m',f'off_calendar_rows_in_path_{h}m','feature_internal_gap','feature_internal_gap_causes',
            'formation_date','next_formation_date','instrument_carried_from','endpoints_observed','split']+['complete_'+k for k in cfg.get('feature_sets',{})]
+    if cfg.get('benchmark'):cols+=['benchmark_symbol','benchmark_return_pct','excess_return_pct','benchmark_available']
+    if groups:cols+=[groups['column']]
     cols=list(dict.fromkeys(c for c in cols if c in sample));sample=sample[cols]
     save('base_principal',sample);save('observacoes_auditadas',audit);save('filtros_perdas',losses)
     if cfg.get('gretl_export'):
@@ -380,12 +405,17 @@ def execute(config_path):
         if g.duplicated([aliases['firm_id'],aliases['signal_period_id']]).any():raise ValueError('Duplicate numeric panel keys')
         save('base_gretl',g)
     save('metadados_regressoras',meta);save('limites_winsorizacao',pd.DataFrame(bounds))
+    for label,b in alternatives.items():save('limites_winsorizacao_'+label,pd.DataFrame(b))
     coverage=[]
     for f in cfg['features']:
         coverage.append(dict(variable=f['source'],observations=len(audit),available=int(_finite(audit[f['name']]).sum()),known_and_present=int((_finite(audit[f['name']])&audit[f['name']+'_known_at_signal']).sum()),selected=int(_finite(sample[f['name']]).sum())))
     save('cobertura_variaveis',pd.DataFrame(coverage))
     save('descritivas_originais',descriptive_tables(sample,cfg['features'])[0])
     for name,df in zip(['descritivas','correlacoes','variacao_interna','colinearidade'],descriptive_tables(sample,cfg['features'],cfg.get('estimation_columns'))):save(name,df)
+    for label in alternatives:
+        if cfg.get('estimation_columns'):
+            alt_cols=[c+'_'+label if c.endswith('_winsor') else c for c in cfg['estimation_columns']]
+            save('descritivas_'+label,descriptive_tables(sample,cfg['features'],alt_cols)[0])
     save('por_ano',sample.groupby('accounting_year').agg(observations=('company_id','size'),companies=('company_id','nunique')).reset_index())
     save('por_ano_sinal',sample.groupby('signal_year').agg(observations=('company_id','size'),companies=('company_id','nunique')).reset_index())
     by=sample.groupby(['company_id','name'],dropna=False).agg(observations=('signal_period_id','size'),first_reference=('reference_date','min'),last_reference=('reference_date','max'),first_signal_period=('signal_period_id','min'),last_signal_period=('signal_period_id','max')).reset_index()
@@ -394,6 +424,9 @@ def execute(config_path):
     sectors=universe.merge(registry,on='company_id',validate='one_to_one',how='left').groupby('sector',dropna=False).agg(original_companies=('company_id','size'),previously_released=('included','sum')).reset_index()
     sectors=sectors.merge(sample.groupby('sector',dropna=False).agg(selected_companies=('company_id','nunique'),selected_observations=('company_id','size')).reset_index(),on='sector',how='left').fillna({'selected_companies':0,'selected_observations':0})
     save('composicao_setorial',sectors)
+    if groups:
+        save('composicao_macrossetor',sample.groupby(groups['column'],dropna=False).agg(companies=('company_id','nunique'),observations=('company_id','size'),
+             sectors=('sector','nunique')).reset_index())
     repeated=audit.loc[audit.primary_exclusion.isin(['repeated_investment_window','another_signal_in_quarter'])]
     save('janelas_removidas',repeated[KEY+['signal_date','signal_period','entry_date','exit_date','primary_exclusion']])
     overlap=sample.sort_values(['company_id','entry_date']).copy()
@@ -421,7 +454,7 @@ def execute(config_path):
     dictionary=[dict(variable='return_future_pct',definition='Retorno futuro percentual absoluto (não relativo a benchmark) com Adjusted Close Yahoo',formula='100 × (preço ajustado de saída / entrada − 1)',unit='pontos percentuais',limitation='Não é retorno total auditado nem garantia de execução'),
        dict(variable='signal_period_id',definition='Trimestre civil do recebimento CVM, usado como índice temporal da estimação; não altera referência fiscal',formula='ano do sinal × 4 + trimestre − 1',unit='inteiro',limitation='Sinais em dias diferentes do mesmo trimestre não têm janelas idênticas')]
     for f in cfg['features']:dictionary.append(dict(variable=f['name'],definition=f['definition'],formula=f['formula'],unit=f['unit'],limitation=f['limitation']))
-    for w in winsor_notes:dictionary.append(dict(variable=w['variable']+'_winsor',definition='Versão tratada de '+w['variable'],formula=w['formula'],unit='pontos percentuais',limitation=w['limitation']))
+    for w in winsor_notes:dictionary.append(dict(variable=w['variable']+w.get('suffix','_winsor'),definition='Versão tratada de '+w['variable'],formula=w['formula'],unit='pontos percentuais',limitation=w['limitation']))
     dictionary+=cfg.get('dictionary',[])
     aliases=cfg.get('gretl_export',{}).get('columns',{})
     for item in dictionary:item['gretl_name']=aliases.get(item['variable'],'')

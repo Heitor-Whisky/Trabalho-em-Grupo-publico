@@ -2,7 +2,9 @@
 
 ## Quero iniciar os exercícios de regressão em painel
 
-**Base atual: [base didática v5 para Gretl](data/exports/mestrado_didatico_v5_datas_comuns_20261002/base_gretl.csv).** São 5.344 observações de 175 companhias em 53 datas de formação comuns (fim de cada trimestre, de março de 2013 a março de 2026), derivadas do painel v10d. Cada linha usa a demonstração mais recente recebida pela CVM até a data e o retorno dos 3 meses seguintes. Traz os modelos básico (ROA, PL/ativo, tamanho) e ampliado (+ FCO/ativo, crescimento da receita, dívida/ativo), a amostra comum (`complete_expanded`) e a divisão temporal (`split`). Veja o [LEIA_ME](data/exports/mestrado_didatico_v5_datas_comuns_20261002/LEIA_ME_BASE_DIDATICA_V5.md) e a [avaliação que motivou a mudança](docs/pesquisa/ADEQUACAO_BASE_MESTRADO.md).
+**Base atual: [base didática v6 para Gretl](data/exports/mestrado_didatico_v6_classe_on_20261002/base_gretl.csv).** São 6.209 observações de 187 companhias em 53 datas de formação comuns (fim de cada trimestre, de março de 2013 a março de 2026), derivadas do painel v10d. Cada linha usa a demonstração mais recente recebida pela CVM até a data, o papel ON da companhia (PN quando a ON não passa na liquidez, Unit por último) e o retorno dos 3 meses seguintes, com o Ibovespa nas mesmas datas. Traz os modelos básico (ROA, PL/ativo, tamanho) e ampliado (+ FCO/ativo, crescimento da receita, dívida/ativo), a amostra comum (`complete_expanded`), a divisão temporal (`split`) e o macrossetor. Veja o [LEIA_ME](data/exports/mestrado_didatico_v6_classe_on_20261002/LEIA_ME_BASE_DIDATICA_V6.md).
+
+Base anterior: a [v5](data/exports/mestrado_didatico_v5_datas_comuns_20261002/LEIA_ME_BASE_DIDATICA_V5.md), com o papel escolhido por volume (5.344 observações).
 
 Base anterior: a [v4 sobre a v10d](data/exports/mestrado_didatico_v4_sobre_v10d_20261002/LEIA_ME_BASE_DIDATICA_V4.md), com datas de evento (5.336 observações).
 

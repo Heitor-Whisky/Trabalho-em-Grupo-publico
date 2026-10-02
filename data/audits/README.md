@@ -7,6 +7,8 @@ Cada pasta registra uma etapa: configurações, rodadas, travas e decisões. A e
 | Pasta | Conteúdo | Papel hoje |
 |---|---|---|
 | `contrato_por_observacao_20261002` | Contrato de dependências por observação: 554 companhia-rodadas idênticas às da v10d; pico de 14,9 para 7,2 GB. [LEIA_ME](contrato_por_observacao_20261002/LEIA_ME.md) | Verificação do código vigente do contrato |
+| `formacao_v6_20261002` | Candidatos por classe (planilha de referência, 51 linhagens de renomeação validadas), liquidez pelo Yahoo na data de formação, escolha ON > PN > Unit e retornos com Ibovespa. [configuração](formacao_v6_20261002/formacao.json) | Insumo da base didática v6 |
+| `didatico_v6_20261002` | Travas de regressão (formação v5 e bases v4 e v5 idênticas com o código novo) e comparação v5 × v6. | Verificação da base didática v6 |
 | `formacao_v5_20261002` | Painel de formação por datas comuns e retornos trimestrais a partir dos preços do Yahoo (13.714 companhia-datas, 60 datas). [configuração](formacao_v5_20261002/formacao.json) | Insumo da base didática v5 |
 | `didatico_v5_20261002` | Metadados de linhagem das regressoras da v5 e trava de regressão da v4 com o código novo (12 tabelas idênticas). | Insumo e verificação da base didática v5 |
 | `didatico_v4_20261002` | Metadados de disponibilidade do crescimento em base única para a base didática v4. [script](didatico_v4_20261002/preparar_metadados.py) | Insumo da base didática v4 |

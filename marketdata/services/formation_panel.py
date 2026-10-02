@@ -12,6 +12,7 @@ from pathlib import Path
 
 import polars as pl
 
+from marketdata.services.liquidity import year_before
 from marketdata.utils.files import compute_file_sha256
 
 KEY = ["company_id", "formation_date"]
@@ -20,6 +21,13 @@ MARKET = ["instrument_id", "ticker", "isin", "provider_symbol", "selection_statu
           "coverage_fraction", "full_history", "mean_daily_volume", "liquidity_95", "window_start", "window_end",
           "expected_sessions", "covered_sessions", "traded_sessions", "occurrence_start", "occurrence_end"]
 SUFFIXES = ("_3m", "_6m", "_12m")
+MARKET_TYPES = {"instrument_id": pl.String, "ticker": pl.String, "isin": pl.String, "provider_symbol": pl.String, "selection_status": pl.String,
+                "presence": pl.Float64, "calculable": pl.Boolean, "coverage_fraction": pl.Float64, "full_history": pl.Boolean,
+                "mean_daily_volume": pl.Float64, "liquidity_95": pl.Boolean, "window_start": pl.String, "window_end": pl.String,
+                "expected_sessions": pl.Int64, "covered_sessions": pl.Int64, "traded_sessions": pl.Int64,
+                "occurrence_start": pl.String, "occurrence_end": pl.String}
+DEFAULT_CLASS_PRIORITY = [["ON"], ["PN", "PNA", "PNB", "PNC", "PND"], ["UNT"]]
+REASONS = ["on_selected", "pn_fallback", "unit_fallback", "below_threshold", "history_incomplete", "no_yahoo_series", "no_listed_candidate"]
 
 
 def quarter_end(day, offset=0):
@@ -90,10 +98,13 @@ def _asof_forward(frame, column, calendar, name):
     return out.sort("_row").drop("_row")
 
 
-def build_returns(formation, prices, calendar, sources=None, label="3m", months=3):
+def build_returns(formation, prices, calendar, sources=None, label="3m", months=3, benchmark=None):
     """Quarter-ahead returns: entry on the first trading day after formation, exit on
     the first trading day on or after the next formation date. Both ends need an
-    adjusted close and positive provider volume; otherwise the return is unavailable."""
+    adjusted close and positive provider volume; otherwise the return is unavailable.
+
+    ``benchmark`` (daily bars of one index) adds its return over the same entry and exit
+    dates and the excess return; the index needs adjusted closes, not volume."""
     bars = prices.select("provider_symbol", "date", "adjusted_close", "close", "volume")
     f = formation.select(KEY + ["next_formation_date", "instrument_id", "provider_symbol"]).with_columns(
         (pl.col("formation_date") + pl.duration(days=1)).alias("_after"))
@@ -124,18 +135,173 @@ def build_returns(formation, prices, calendar, sources=None, label="3m", months=
             pl.col("entry_snapshot").alias("exit_snapshot"), pl.col("entry_chart_sha256").alias("exit_chart_sha256"))
     names = ["entry", "target", "exit", "return_yahoo_adj", "entry_adjusted", "exit_adjusted", "entry_close", "exit_close",
              "technical_available", "entry_traded", "exit_traded", "return_status"]
+    if benchmark is not None:
+        symbol = benchmark["provider_symbol"].unique().to_list()
+        if len(symbol) != 1:
+            raise ValueError("Benchmark must be one symbol")
+        index = benchmark.select("date", "adjusted_close")
+        for end in ["entry", "exit"]:
+            f = f.join(index.rename({"date": end, "adjusted_close": f"benchmark_{end}_adjusted"}), on=end, how="left")
+        ok = ((pl.col("benchmark_entry_adjusted") > 0) & (pl.col("benchmark_exit_adjusted") > 0)
+              & pl.col("benchmark_entry_adjusted").is_finite() & pl.col("benchmark_exit_adjusted").is_finite()).fill_null(False)
+        f = f.with_columns(pl.lit(symbol[0]).alias("benchmark_symbol"), ok.alias("benchmark_available")).with_columns(
+            pl.when(pl.col("benchmark_available")).then(pl.col("benchmark_exit_adjusted") / pl.col("benchmark_entry_adjusted") - 1).alias("benchmark_return")
+        ).with_columns((pl.col("return_yahoo_adj") - pl.col("benchmark_return")).alias("excess_return"))
+        names += ["benchmark_entry_adjusted", "benchmark_exit_adjusted", "benchmark_available", "benchmark_return", "excess_return"]
     return f, {n: f"{n}_{label}" for n in names}
 
 
-def assemble(panel, prices, dates, maximum_age_days, minimum_symbols, sources=None):
+def load_candidates(path):
+    """Candidate instruments (marketdata.services.instrument_candidates output) with typed validity."""
+    c = pl.read_csv(path, infer_schema_length=0).with_columns(
+        pl.col("valid_from").str.to_date(), pl.col("valid_to").str.to_date(strict=False),
+        (pl.col("left_censored").str.to_lowercase() == "true").alias("left_censored"))
+    if c["provider_symbol"].null_count() or c["instrument_id"].null_count():
+        raise ValueError("Candidate without provider symbol or instrument id")
+    if c.select(["company_id", "ticker", "valid_from"]).is_duplicated().any():
+        raise ValueError("Duplicate candidate interval")
+    return c
+
+
+def yahoo_liquidity(candidates, prices, calendar, dates, policy):
+    """Liquidity of every candidate valid at each formation date, from provider bars.
+
+    Window: one year before the formation date up to the day before it (``year_before``),
+    clipped to the candidate's listing validity. Sessions are the market calendar's days;
+    covered = with an adjusted close, traded = covered with positive volume. Presence =
+    traded / expected; coverage = covered / expected; full history = validity starts on or
+    before the window start (left-censored listings may start at the first provider bar);
+    mean daily volume = close x provider volume averaged over expected sessions (R$).
+    """
+    minimum_presence, minimum_coverage = policy.get("minimum_presence", 0.95), policy.get("minimum_coverage", 1.0)
+    days = calendar.select("date").sort("date").with_row_index("idx").with_columns(pl.col("idx").cast(pl.Int64))
+    bars = prices.select("provider_symbol", "date", "adjusted_close", "close", "volume")
+    first_bar = bars.filter(pl.col("adjusted_close").is_not_null()).group_by("provider_symbol").agg(
+        pl.col("date").min().alias("yahoo_first_bar"), pl.col("date").max().alias("yahoo_last_bar"))
+    symbols = candidates.select("provider_symbol").unique().join(first_bar.select("provider_symbol"), on="provider_symbol", how="inner")
+    daily = (symbols.join(days, how="cross").join(bars, on=["provider_symbol", "date"], how="left")
+             .with_columns(pl.col("adjusted_close").is_not_null().cast(pl.Int64).alias("_cov"),
+                           (pl.col("adjusted_close").is_not_null() & (pl.col("volume") > 0)).fill_null(False).cast(pl.Int64).alias("_trd"),
+                           pl.when(pl.col("adjusted_close").is_not_null()).then(pl.col("close") * pl.col("volume")).otherwise(0.0).fill_null(0.0).alias("_fin"))
+             .sort("provider_symbol", "idx")
+             .with_columns([pl.col(c).cum_sum().over("provider_symbol").alias(c) for c in ["_cov", "_trd", "_fin"]])
+             .select("provider_symbol", "idx", "_cov", "_trd", "_fin"))
+    windows = pl.DataFrame({"formation_date": dates}).with_columns(
+        pl.Series("window_start", [date.fromisoformat(year_before(d)) for d in dates]),
+        (pl.col("formation_date") - pl.duration(days=1)).alias("window_end"))
+    rows = (candidates.join(windows, how="cross")
+            .filter((pl.col("valid_from") <= pl.col("formation_date")) & (pl.col("valid_to").is_null() | (pl.col("valid_to") >= pl.col("formation_date"))))
+            .join(first_bar, on="provider_symbol", how="left"))
+    use_first = bool(policy.get("left_censored_uses_yahoo_first_bar", True))
+    rows = rows.with_columns(
+        pl.when(pl.lit(use_first) & pl.col("left_censored") & pl.col("yahoo_first_bar").is_not_null())
+        .then(pl.min_horizontal("valid_from", "yahoo_first_bar")).otherwise(pl.col("valid_from")).alias("effective_from"))
+    rows = rows.with_columns(pl.max_horizontal("window_start", "effective_from").alias("_lo"),
+                             pl.when(pl.col("valid_to").is_null()).then(pl.col("window_end")).otherwise(pl.min_horizontal("window_end", "valid_to")).alias("_hi"))
+    lookup = days.select(pl.col("date").alias("_key"), "idx").sort("_key")
+    rows = rows.with_row_index("_row").sort("_lo").join_asof(lookup.rename({"idx": "_ilo"}), left_on="_lo", right_on="_key", strategy="forward").drop("_key")
+    rows = rows.sort("_hi").join_asof(lookup.rename({"idx": "_ihi"}), left_on="_hi", right_on="_key", strategy="backward").drop("_key").sort("_row")
+    rows = rows.with_columns((pl.col("_ilo") - 1).alias("_ilo1"))
+    at_hi = daily.rename({"idx": "_ihi", "_cov": "_cov_hi", "_trd": "_trd_hi", "_fin": "_fin_hi"})
+    at_lo = daily.rename({"idx": "_ilo1", "_cov": "_cov_lo", "_trd": "_trd_lo", "_fin": "_fin_lo"})
+    rows = rows.join(at_hi, on=["provider_symbol", "_ihi"], how="left").join(at_lo, on=["provider_symbol", "_ilo1"], how="left")
+    span = pl.col("_ilo").is_not_null() & pl.col("_ihi").is_not_null() & (pl.col("_ihi") >= pl.col("_ilo"))
+    rows = rows.with_columns(pl.when(span).then(pl.col("_ihi") - pl.col("_ilo") + 1).otherwise(0).cast(pl.Int64).alias("expected_sessions"))
+    measured = pl.col("yahoo_first_bar").is_not_null() & (pl.col("expected_sessions") > 0)
+    rows = rows.with_columns(
+        pl.when(measured).then(pl.col("_cov_hi").fill_null(0) - pl.col("_cov_lo").fill_null(0)).otherwise(0).cast(pl.Int64).alias("covered_sessions"),
+        pl.when(measured).then(pl.col("_trd_hi").fill_null(0) - pl.col("_trd_lo").fill_null(0)).otherwise(0).cast(pl.Int64).alias("traded_sessions"),
+        pl.when(measured).then(pl.col("_fin_hi").fill_null(0.0) - pl.col("_fin_lo").fill_null(0.0)).otherwise(0.0).alias("_fin_sum"))
+    calendar_start = days["date"].min()
+    rows = rows.with_columns(
+        pl.when(pl.col("expected_sessions") > 0).then(pl.col("traded_sessions") / pl.col("expected_sessions")).alias("presence"),
+        pl.when(pl.col("expected_sessions") > 0).then(pl.col("covered_sessions") / pl.col("expected_sessions")).alias("coverage_fraction"),
+        pl.when(pl.col("expected_sessions") > 0).then(pl.col("_fin_sum") / pl.col("expected_sessions")).alias("mean_daily_volume"),
+        (pl.col("effective_from") <= pl.col("window_start")).alias("full_history"),
+        (measured & (pl.col("window_start") >= pl.lit(calendar_start))).alias("calculable"))
+    rows = rows.with_columns(
+        (pl.col("calculable") & pl.col("full_history") & (pl.col("presence") >= minimum_presence)
+         & (pl.col("coverage_fraction") >= minimum_coverage)).fill_null(False).alias("liquidity_95"),
+        pl.lit("yahoo_close_times_shares").alias("volume_basis"),
+        pl.col("effective_from").cast(pl.String).alias("occurrence_start"),
+        pl.when(pl.col("valid_to").is_null()).then(pl.col("yahoo_last_bar")).otherwise(pl.col("valid_to")).cast(pl.String).alias("occurrence_end"),
+        pl.col("window_start").cast(pl.String), pl.col("window_end").cast(pl.String))
+    return rows.drop([c for c in rows.columns if c.startswith("_")]).sort(["company_id", "formation_date", "ticker"])
+
+
+def _class_rank(share_class, priority):
+    for i, group in enumerate(priority):
+        if share_class in group:
+            return i
+    return len(priority)
+
+
+def select_instruments(measures, keys, policy):
+    """One instrument per (company, formation date): the first eligible candidate by class
+    priority (default ON, then PN classes, then units), then financial volume, presence and
+    ticker. Eligible = liquidity passes at the formation date. Rows without an eligible
+    candidate keep the measures of the best listed candidate, with a null identity.
+    """
+    priority = policy.get("class_priority", DEFAULT_CLASS_PRIORITY)
+    pk = ["company_id", "formation_date"]
+    m = measures.with_columns(pl.col("share_class").map_elements(lambda c: _class_rank(c, priority), return_dtype=pl.Int64).alias("class_rank"),
+                              (~pl.col("liquidity_95")).alias("_not_eligible"), (-pl.col("mean_daily_volume").fill_null(-1.0)).alias("_volume"),
+                              (-pl.col("presence").fill_null(-1.0)).alias("_presence"))
+    best = m.sort(pk + ["_not_eligible", "class_rank", "_volume", "_presence", "ticker"]).group_by(pk, maintain_order=True).first()
+    counts = m.group_by(pk).agg(pl.len().cast(pl.Int64).alias("candidate_count"), pl.col("liquidity_95").sum().cast(pl.Int64).alias("eligible_count"),
+                                pl.col("calculable").any().alias("_any_series"), pl.col("full_history").any().alias("_any_history"))
+    eligible = m.filter(pl.col("liquidity_95")).select(pk + ["class_rank", "ticker", "mean_daily_volume"])
+    other = (best.filter(pl.col("liquidity_95")).select(pk + [pl.col("class_rank").alias("_chosen_rank"), pl.col("mean_daily_volume").alias("_chosen_volume")])
+             .join(eligible, on=pk).filter(pl.col("class_rank") != pl.col("_chosen_rank"))
+             .sort(pk + ["mean_daily_volume"], descending=[False, False, True]).group_by(pk, maintain_order=True).first()
+             .select(pk + [pl.col("ticker").alias("best_other_class_ticker"),
+                           (pl.col("mean_daily_volume") / pl.col("_chosen_volume")).alias("best_other_class_volume_ratio")]))
+    reason = (pl.when(pl.col("liquidity_95") & (pl.col("class_rank") == 0)).then(pl.lit("on_selected"))
+              .when(pl.col("liquidity_95") & (pl.col("class_rank") == 1)).then(pl.lit("pn_fallback"))
+              .when(pl.col("liquidity_95")).then(pl.lit("unit_fallback"))
+              .when(~pl.col("_any_series")).then(pl.lit("no_yahoo_series"))
+              .when(~pl.col("_any_history")).then(pl.lit("history_incomplete"))
+              .otherwise(pl.lit("below_threshold")))
+    chosen = best.join(counts, on=pk).join(other, on=pk, how="left").with_columns(
+        reason.alias("selection_reason"), pl.when(pl.col("liquidity_95")).then(pl.lit("selected")).otherwise(pl.lit("unavailable")).alias("selection_status"))
+    identity = ["instrument_id", "ticker", "isin", "provider_symbol", "share_class"]
+    chosen = chosen.with_columns([pl.col(c).alias("candidate_" + c) for c in identity]).with_columns(
+        [pl.when(pl.col("liquidity_95")).then(pl.col(c)).otherwise(None).alias(c) for c in identity + ["predecessor_ticker"]])
+    extras = ["share_class", "class_rank", "predecessor_ticker", "selection_reason", "candidate_count", "eligible_count", "best_other_class_ticker",
+              "best_other_class_volume_ratio", "volume_basis", "yahoo_first_bar", "yahoo_last_bar", "candidate_ticker", "candidate_share_class",
+              "candidate_provider_symbol"]
+    out = keys.select(KEY).join(chosen.select(KEY + [c for c in MARKET_TYPES if c != "selection_status"] + ["selection_status"] + extras), on=KEY, how="left")
+    out = out.with_columns(pl.col("selection_reason").fill_null("no_listed_candidate"), pl.col("selection_status").fill_null("unavailable"),
+                           pl.col("candidate_count").fill_null(0), pl.col("eligible_count").fill_null(0))
+    return out.with_columns([pl.col(c).cast(t) for c, t in MARKET_TYPES.items()]).sort(KEY)
+
+
+def assemble(panel, prices, dates, maximum_age_days, minimum_symbols, sources=None, candidates=None, policy=None, benchmark_symbol=None, extras=None):
+    benchmark = None
+    if benchmark_symbol:
+        benchmark = prices.filter(pl.col("provider_symbol") == benchmark_symbol)
+        if benchmark.height == 0:
+            raise ValueError("Benchmark symbol absent from prices: " + benchmark_symbol)
+        prices = prices.filter(pl.col("provider_symbol") != benchmark_symbol)
     formation = select_statements(panel, dates, maximum_age_days)
     calendar = market_calendar(prices, minimum_symbols)
-    span = prices.filter(pl.col("adjusted_close").is_not_null()).group_by("provider_symbol").agg(
-        pl.col("date").min().cast(pl.String).alias("_first"), pl.col("date").max().cast(pl.String).alias("_last"))
-    formation = formation.join(span, on="provider_symbol", how="left").rename(
-        {"occurrence_start": "cotahist_occurrence_start", "occurrence_end": "cotahist_occurrence_end"}).rename(
-        {"_first": "occurrence_start", "_last": "occurrence_end"})
-    returns, renames = build_returns(formation, prices, calendar, sources)
+    if candidates is not None:
+        # Instrument and liquidity measured at the formation date from provider bars; the
+        # statement-time attributes of the v10d panel stay under a v10d_ prefix.
+        measures = yahoo_liquidity(candidates, prices, calendar, dates, policy or {})
+        selection = select_instruments(measures, formation.select(KEY), policy or {})
+        collide = [c for c in formation.columns if c in set(selection.columns) - set(KEY)] + ["instrument_carried_from"]
+        formation = formation.rename({c: "v10d_" + c for c in dict.fromkeys(MARKET + collide)}).join(selection, on=KEY, how="left", validate="1:1")
+        formation = formation.with_columns(pl.lit(None, pl.String).alias("instrument_carried_from"))
+        if extras is not None:
+            extras["measures"] = measures
+    else:
+        span = prices.filter(pl.col("adjusted_close").is_not_null()).group_by("provider_symbol").agg(
+            pl.col("date").min().cast(pl.String).alias("_first"), pl.col("date").max().cast(pl.String).alias("_last"))
+        formation = formation.join(span, on="provider_symbol", how="left").rename(
+            {"occurrence_start": "cotahist_occurrence_start", "occurrence_end": "cotahist_occurrence_end"}).rename(
+            {"_first": "occurrence_start", "_last": "occurrence_end"})
+    returns, renames = build_returns(formation, prices, calendar, sources, benchmark=benchmark)
     merged = formation.join(returns.select(KEY + list(renames)).rename(renames), on=KEY, how="left", validate="1:1")
     return merged.sort(KEY), returns.sort(KEY), calendar
 
@@ -147,12 +313,16 @@ def execute(config_path):
     out = resolve(cfg["output"])
     if (out / "manifest.json").exists():
         raise ValueError("Output exists; choose a new directory")
-    inputs = {k: resolve(cfg["inputs"][k]) for k in ["panel", "prices", "sources"] if k in cfg["inputs"]}
+    inputs = {k: resolve(cfg["inputs"][k]) for k in ["panel", "prices", "sources", "candidates"] if k in cfg["inputs"]}
     panel = pl.read_parquet(inputs["panel"])
     prices = pl.read_parquet(inputs["prices"])
     sources = pl.read_csv(inputs["sources"]) if "sources" in inputs else None
     dates = formation_dates(date.fromisoformat(cfg["formation_start"]), date.fromisoformat(cfg["formation_end"]))
-    merged, returns, calendar = assemble(panel, prices, dates, cfg["maximum_statement_age_days"], cfg["minimum_symbols_per_day"], sources)
+    policy = cfg.get("instrument_policy")
+    candidates = load_candidates(inputs["candidates"]) if policy else None
+    extras = {}
+    merged, returns, calendar = assemble(panel, prices, dates, cfg["maximum_statement_age_days"], cfg["minimum_symbols_per_day"], sources,
+                                         candidates=candidates, policy=policy, benchmark_symbol=cfg.get("benchmark_symbol"), extras=extras)
     out.mkdir(parents=True)
     merged.write_parquet(out / "painel_formacao.parquet", compression="zstd")
     returns.write_parquet(out / "retornos_formacao.parquet", compression="zstd")
@@ -160,12 +330,26 @@ def execute(config_path):
     by_date = merged.group_by("formation_date").agg(
         pl.len().alias("companies"), (pl.col("return_status_3m") == "observed").sum().alias("returns_observed"),
         pl.col("instrument_carried_from").is_not_null().sum().alias("instrument_carried")).sort("formation_date")
+    if policy:
+        by_date = by_date.join(merged.group_by("formation_date").agg(
+            *[(pl.col("selection_reason") == r).sum().alias(r) for r in REASONS]), on="formation_date")
+        extras["measures"].write_parquet(out / "candidatos_liquidez.parquet", compression="zstd")
+        merged.select(KEY + ["reference_date", "selection_reason", "share_class", "ticker", "provider_symbol", "predecessor_ticker", "presence",
+                             "mean_daily_volume", "candidate_count", "eligible_count", "best_other_class_ticker", "best_other_class_volume_ratio",
+                             "v10d_ticker", "return_status_3m"]).write_csv(out / "selecao_instrumentos.csv")
+        seen = set(prices["provider_symbol"].unique().to_list())
+        missing = candidates.filter(~pl.col("provider_symbol").is_in(sorted(seen)))
+        missing.select("company_id", "ticker", "share_class", "provider_symbol", "valid_from", "valid_to", "predecessor_ticker").write_csv(out / "instrumentos_sem_yahoo.csv")
     by_date.write_csv(out / "por_data.csv")
     summary = {"formation_dates": len(dates), "rows": merged.height, "companies": merged["company_id"].n_unique(),
                "statements_serving_two_dates": int(merged.group_by("company_id", "reference_date").len().filter(pl.col("len") > 1).height),
                "instrument_carried_rows": int(merged["instrument_carried_from"].is_not_null().sum()),
                "return_status": merged.group_by("return_status_3m").len().sort("len", descending=True).to_dicts(),
                "calendar_days": calendar.height, "calendar_first": str(calendar["date"].min()), "calendar_last": str(calendar["date"].max()),
+               **({"selection_reason": merged.group_by("selection_reason").len().sort("len", descending=True).to_dicts(),
+                   "selected_share_class": merged.filter(pl.col("selection_status") == "selected").group_by("share_class").len().sort("share_class").to_dicts(),
+                   "candidates_without_yahoo_series": missing.height} if policy else {}),
+               **({"benchmark_missing_windows": int((~merged["benchmark_available_3m"].fill_null(False)).sum())} if cfg.get("benchmark_symbol") else {}),
                "config": cfg, "inputs": {str(p): compute_file_sha256(p) for p in inputs.values()}, "code": compute_file_sha256(Path(__file__))}
     (out / "manifest.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2, default=str), encoding="utf8")
     return summary

@@ -1,6 +1,6 @@
 # Base didática v5: datas de formação comuns (02/10/2026)
 
-**Esta é a base didática oficial**, adotada em 02/10/2026 segundo a [avaliação de adequação](../../../docs/pesquisa/ADEQUACAO_BASE_MESTRADO.md). A anterior é a [v4](../mestrado_didatico_v4_sobre_v10d_20261002/LEIA_ME_BASE_DIDATICA_V4.md), com datas de evento.
+**Substituída em 02/10/2026 pela [v6](../mestrado_didatico_v6_classe_on_20261002/LEIA_ME_BASE_DIDATICA_V6.md)** (papel ON primeiro, liquidez na formação, Ibovespa). Foi adotada no mesmo dia segundo a [avaliação de adequação](../../../docs/pesquisa/ADEQUACAO_BASE_MESTRADO.md). A anterior é a [v4](../mestrado_didatico_v4_sobre_v10d_20261002/LEIA_ME_BASE_DIDATICA_V4.md), com datas de evento.
 
 Abra [base_gretl.csv](base_gretl.csv) no Gretl ou execute [abrir_no_gretl.inp](abrir_no_gretl.inp) a partir desta pasta. O script foi testado no gretlcli: 5.344 linhas, painel montado, 5.264 linhas na amostra comum.
 

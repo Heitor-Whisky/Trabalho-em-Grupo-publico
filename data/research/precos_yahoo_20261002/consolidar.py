@@ -1,6 +1,6 @@
 """Consolida a extração do Yahoo: precos.parquet, cobertura.csv e fontes.csv (captura e hash por símbolo).
 
-Executar da raiz, depois do `marketdata extract`: python data/research/precos_yahoo_20261002/consolidar.py <pasta_do_snapshot>
+Executar da raiz, depois do `marketdata extract`: python data/research/precos_yahoo_20261002/consolidar.py <pasta_do_snapshot> [subpasta_de_saida]
 A pasta do snapshot é a impressa pelo extract ("snapshot"). Nada é baixado aqui.
 """
 import json
@@ -15,6 +15,9 @@ O = Path(__file__).resolve().parent
 
 
 def main():
+    global O
+    if len(sys.argv) > 2:  # e.g. v6: never overwrite the v5 tables, whose hashes are in the v5 manifests
+        O = O / sys.argv[2]; O.mkdir(exist_ok=True)
     bundle = ExtractionBundle.load(sys.argv[1])
     prices = bundle.tables["prices"].select("provider_symbol", "isin", "date", "open", "high", "low", "close", "adjusted_close",
                                             "adjusted_close_returned", "volume", "currency", "timezone").sort("provider_symbol", "date")
