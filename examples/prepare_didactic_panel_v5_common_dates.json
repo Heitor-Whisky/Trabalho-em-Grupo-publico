@@ -1,0 +1,1001 @@
+{
+  "schema_version": 2,
+  "method_version": "didactic-panel-5-common-formation-dates-on-v10d",
+  "output": "../data/exports/mestrado_didatico_v5_datas_comuns_20261002",
+  "inputs": {
+    "panel": "../data/audits/formacao_v5_20261002/resultado/painel_formacao.parquet",
+    "lineage": "../data/audits/didatico_v5_20261002/metadados_v10d.parquet",
+    "returns": "../data/audits/formacao_v5_20261002/resultado/retornos_formacao.parquet",
+    "universe": "../data/research/round5/selection.parquet",
+    "registry": "../data/research/round5/companies_reference.parquet",
+    "previous_sample": "../data/exports/mestrado_didatico_v4_sobre_v10d_20261002/base_principal.parquet"
+  },
+  "observation_key": [
+    "company_id",
+    "formation_date"
+  ],
+  "signal_column": "formation_date",
+  "horizon_mode": "next_formation_date",
+  "endpoint_observed_columns": [
+    "entry_traded_3m",
+    "exit_traded_3m"
+  ],
+  "require_endpoints_observed": true,
+  "require_b3_endpoints": false,
+  "reference_start": "2011-01-01",
+  "reference_end": "2025-12-31",
+  "assessment_date": "2026-10-02",
+  "market_coverage_end": "2026-10-01",
+  "horizon_months": 3,
+  "minimum_presence": 0.95,
+  "minimum_liquidity_coverage": 1.0,
+  "maximum_statement_age_days": 200,
+  "exclude_mixed_scope_features": true,
+  "extreme_return_abs_flag": 1.0,
+  "minimum_prior_usable_quarters": 4,
+  "evaluation_split": {
+    "construction_end": "2019-12-31"
+  },
+  "winsorization": {
+    "quantiles": [
+      0.01,
+      0.99
+    ],
+    "by": "signal_date",
+    "columns": [
+      "return_future_pct",
+      "roa_pct",
+      "equity_assets_pct",
+      "debt_assets_pct",
+      "revenue_growth_pct",
+      "cfo_assets_pct",
+      "cash_assets_pct",
+      "asset_turnover"
+    ],
+    "use": "explicit estimation columns; originals retained",
+    "scope": "cross-section of each formation date"
+  },
+  "estimation_columns": [
+    "return_future_pct_winsor",
+    "roa_pct_winsor",
+    "equity_assets_pct_winsor",
+    "ln_assets",
+    "cfo_assets_pct_winsor",
+    "revenue_growth_pct_winsor",
+    "debt_assets_pct_winsor",
+    "cash_assets_pct_winsor",
+    "asset_turnover_winsor"
+  ],
+  "positive_denominators": [
+    "assets",
+    "assets_average"
+  ],
+  "small_denominator_fields": [
+    "revenue_ttm"
+  ],
+  "small_denominator_assets_fraction": 0.001,
+  "ambiguous_references": [
+    {
+      "company_id": "BR_CVM_004863",
+      "reference_date": "2014-03-30",
+      "source": "Audit datas_fora_trimestre.csv; pending verification; no date shifting"
+    },
+    {
+      "company_id": "BR_CVM_015784",
+      "reference_date": "2014-03-30",
+      "source": "Audit datas_fora_trimestre.csv; pending verification; no date shifting"
+    }
+  ],
+  "features": [
+    {
+      "source": "roa_ttm",
+      "name": "roa_pct",
+      "transform": "percent",
+      "dependencies": [
+        "net_income_total_ttm",
+        "assets_average",
+        "assets",
+        "assets_prior_year_at_current_cutoff"
+      ],
+      "definition": "Rentabilidade pelo lucro líquido total TTM sobre ativo médio",
+      "formula": "100 × lucro líquido total TTM / ((ativo atual + ativo de doze meses antes) / 2)",
+      "unit": "pontos percentuais",
+      "limitation": "Prejuízos e zeros preservados; sem substituição pelo ativo final.",
+      "checks": [
+        {
+          "operation": "ratio",
+          "target": "roa_ttm",
+          "numerator": "net_income_total_ttm",
+          "denominator": "assets_average"
+        },
+        {
+          "operation": "mean",
+          "target": "assets_average",
+          "left": "assets",
+          "right": "assets_prior_year_at_current_cutoff",
+          "atol": 0.01
+        }
+      ],
+      "component_units": {
+        "net_income_total_ttm": "BRL",
+        "assets_average": "BRL",
+        "assets": "BRL",
+        "assets_prior_year_at_current_cutoff": "BRL"
+      }
+    },
+    {
+      "source": "equity_total",
+      "denominator": "assets",
+      "name": "equity_assets_pct",
+      "transform": "ratio_percent",
+      "definition": "Patrimônio líquido total sobre ativo total",
+      "formula": "100 × patrimônio líquido total / ativo total",
+      "unit": "pontos percentuais",
+      "limitation": "Patrimônio negativo preservado; ativo total precisa ser positivo.",
+      "component_units": {
+        "equity_total": "BRL",
+        "assets": "BRL"
+      }
+    },
+    {
+      "source": "assets",
+      "name": "ln_assets",
+      "transform": "log_positive",
+      "definition": "Tamanho pelo logaritmo natural do ativo total positivo",
+      "formula": "ln(ativo total em reais)",
+      "unit": "log de reais nominais",
+      "limitation": "Sem deflacionamento; considerar efeitos temporais na estimação"
+    },
+    {
+      "source": "cfo_assets_ttm",
+      "name": "cfo_assets_pct",
+      "transform": "percent",
+      "definition": "Geração de caixa operacional TTM sobre ativo médio",
+      "formula": "100 × FCO TTM / ((ativo atual + ativo de doze meses antes) / 2)",
+      "unit": "pontos percentuais",
+      "limitation": "Não substitui ativo médio pelo final; caixa operacional negativo permitido",
+      "required": false
+    },
+    {
+      "source": "revenue_ytd_yoy_same_doc",
+      "name": "revenue_growth_pct",
+      "transform": "percent",
+      "dependencies": [
+        "revenue_ytd_same_doc",
+        "revenue_ytd_same_doc_prior_year"
+      ],
+      "definition": "Variação anual da receita líquida acumulada no ano, no mesmo documento",
+      "formula": "100 × (receita acumulada no ano / receita acumulada do mesmo período do ano anterior, comparativo do mesmo documento − 1)",
+      "unit": "pontos percentuais",
+      "limitation": "Mesma base contábil por construção (período atual e comparativo do mesmo arquivo). No 1º trimestre a janela é de três meses. Só definido com comparativo positivo; nulo em caso contrário.",
+      "required": false
+    },
+    {
+      "source": "financial_debt_identified",
+      "denominator": "assets",
+      "name": "debt_assets_pct",
+      "transform": "ratio_percent",
+      "definition": "Dívida financeira identificada de curto e longo prazo sobre ativo total",
+      "formula": "100 × financial_debt_identified / assets",
+      "unit": "pontos percentuais",
+      "limitation": "Não é passivo total; abrangência de arrendamentos depende dos componentes identificados. Não se presume cobertura uniforme. Não limitado a 100%.",
+      "component_units": {
+        "financial_debt_identified": "BRL",
+        "assets": "BRL"
+      },
+      "required": false
+    },
+    {
+      "source": "cash",
+      "denominator": "assets",
+      "name": "cash_assets_pct",
+      "transform": "ratio_percent",
+      "definition": "Caixa e equivalentes sobre ativo total",
+      "formula": "100 × caixa e equivalentes / ativo total",
+      "unit": "pontos percentuais",
+      "limitation": "Conta reportada; zeros são valores divulgados.",
+      "required": false,
+      "component_units": {
+        "cash": "BRL",
+        "assets": "BRL"
+      }
+    },
+    {
+      "source": "asset_turnover_ttm",
+      "name": "asset_turnover",
+      "transform": "identity",
+      "definition": "Giro do ativo: receita líquida TTM sobre ativo médio",
+      "formula": "receita líquida TTM / ((ativo atual + ativo de doze meses antes) / 2)",
+      "unit": "vezes",
+      "limitation": "Razão, não percentual; ativo médio precisa ser positivo.",
+      "required": false
+    }
+  ],
+  "feature_sets": {
+    "basico": [
+      "roa_pct",
+      "equity_assets_pct",
+      "ln_assets"
+    ],
+    "ampliado": [
+      "roa_pct",
+      "equity_assets_pct",
+      "ln_assets",
+      "cfo_assets_pct",
+      "revenue_growth_pct",
+      "debt_assets_pct"
+    ],
+    "opcional": [
+      "roa_pct",
+      "equity_assets_pct",
+      "ln_assets",
+      "cfo_assets_pct",
+      "revenue_growth_pct",
+      "debt_assets_pct",
+      "cash_assets_pct",
+      "asset_turnover"
+    ]
+  },
+  "internal_gap_policy": {
+    "mode": "exclude",
+    "variables": [
+      "net_income_total_ttm"
+    ]
+  },
+  "sensitivity_scenarios": [
+    [
+      "main",
+      {}
+    ],
+    [
+      "crescimento_ttm_no_corte",
+      {
+        "features": [
+          {
+            "source": "roa_ttm",
+            "name": "roa_pct",
+            "transform": "percent",
+            "dependencies": [
+              "net_income_total_ttm",
+              "assets_average",
+              "assets",
+              "assets_prior_year_at_current_cutoff"
+            ],
+            "definition": "Rentabilidade pelo lucro líquido total TTM sobre ativo médio",
+            "formula": "100 × lucro líquido total TTM / ((ativo atual + ativo de doze meses antes) / 2)",
+            "unit": "pontos percentuais",
+            "limitation": "Prejuízos e zeros preservados; sem substituição pelo ativo final.",
+            "checks": [
+              {
+                "operation": "ratio",
+                "target": "roa_ttm",
+                "numerator": "net_income_total_ttm",
+                "denominator": "assets_average"
+              },
+              {
+                "operation": "mean",
+                "target": "assets_average",
+                "left": "assets",
+                "right": "assets_prior_year_at_current_cutoff",
+                "atol": 0.01
+              }
+            ],
+            "component_units": {
+              "net_income_total_ttm": "BRL",
+              "assets_average": "BRL",
+              "assets": "BRL",
+              "assets_prior_year_at_current_cutoff": "BRL"
+            }
+          },
+          {
+            "source": "equity_total",
+            "denominator": "assets",
+            "name": "equity_assets_pct",
+            "transform": "ratio_percent",
+            "definition": "Patrimônio líquido total sobre ativo total",
+            "formula": "100 × patrimônio líquido total / ativo total",
+            "unit": "pontos percentuais",
+            "limitation": "Patrimônio negativo preservado; ativo total precisa ser positivo.",
+            "component_units": {
+              "equity_total": "BRL",
+              "assets": "BRL"
+            }
+          },
+          {
+            "source": "assets",
+            "name": "ln_assets",
+            "transform": "log_positive",
+            "definition": "Tamanho pelo logaritmo natural do ativo total positivo",
+            "formula": "ln(ativo total em reais)",
+            "unit": "log de reais nominais",
+            "limitation": "Sem deflacionamento; considerar efeitos temporais na estimação"
+          },
+          {
+            "source": "cfo_assets_ttm",
+            "name": "cfo_assets_pct",
+            "transform": "percent",
+            "definition": "Geração de caixa operacional TTM sobre ativo médio",
+            "formula": "100 × FCO TTM / ((ativo atual + ativo de doze meses antes) / 2)",
+            "unit": "pontos percentuais",
+            "limitation": "Não substitui ativo médio pelo final; caixa operacional negativo permitido",
+            "required": false
+          },
+          {
+            "source": "revenue_ttm_yoy",
+            "name": "revenue_growth_pct",
+            "transform": "percent",
+            "definition": "Variação anual da receita líquida TTM no corte da observação",
+            "formula": "100 × (receita TTM / receita TTM de doze meses antes − 1)",
+            "unit": "pontos percentuais",
+            "limitation": "Exige base contábil comprovada entre os dois TTM; nulo quando a ponte entre bases não existe.",
+            "required": false
+          },
+          {
+            "source": "financial_debt_identified",
+            "denominator": "assets",
+            "name": "debt_assets_pct",
+            "transform": "ratio_percent",
+            "definition": "Dívida financeira identificada de curto e longo prazo sobre ativo total",
+            "formula": "100 × financial_debt_identified / assets",
+            "unit": "pontos percentuais",
+            "limitation": "Não é passivo total; abrangência de arrendamentos depende dos componentes identificados. Não se presume cobertura uniforme. Não limitado a 100%.",
+            "component_units": {
+              "financial_debt_identified": "BRL",
+              "assets": "BRL"
+            },
+            "required": false
+          },
+          {
+            "source": "cash",
+            "denominator": "assets",
+            "name": "cash_assets_pct",
+            "transform": "ratio_percent",
+            "definition": "Caixa e equivalentes sobre ativo total",
+            "formula": "100 × caixa e equivalentes / ativo total",
+            "unit": "pontos percentuais",
+            "limitation": "Conta reportada; zeros são valores divulgados.",
+            "required": false,
+            "component_units": {
+              "cash": "BRL",
+              "assets": "BRL"
+            }
+          },
+          {
+            "source": "asset_turnover_ttm",
+            "name": "asset_turnover",
+            "transform": "identity",
+            "definition": "Giro do ativo: receita líquida TTM sobre ativo médio",
+            "formula": "receita líquida TTM / ((ativo atual + ativo de doze meses antes) / 2)",
+            "unit": "vezes",
+            "limitation": "Razão, não percentual; ativo médio precisa ser positivo.",
+            "required": false
+          }
+        ]
+      }
+    ],
+    [
+      "sem_maturacao",
+      {
+        "minimum_prior_usable_quarters": null
+      }
+    ],
+    [
+      "ampliado_obrigatorio",
+      {
+        "features": [
+          {
+            "source": "roa_ttm",
+            "name": "roa_pct",
+            "transform": "percent",
+            "dependencies": [
+              "net_income_total_ttm",
+              "assets_average",
+              "assets",
+              "assets_prior_year_at_current_cutoff"
+            ],
+            "definition": "Rentabilidade pelo lucro líquido total TTM sobre ativo médio",
+            "formula": "100 × lucro líquido total TTM / ((ativo atual + ativo de doze meses antes) / 2)",
+            "unit": "pontos percentuais",
+            "limitation": "Prejuízos e zeros preservados; sem substituição pelo ativo final.",
+            "checks": [
+              {
+                "operation": "ratio",
+                "target": "roa_ttm",
+                "numerator": "net_income_total_ttm",
+                "denominator": "assets_average"
+              },
+              {
+                "operation": "mean",
+                "target": "assets_average",
+                "left": "assets",
+                "right": "assets_prior_year_at_current_cutoff",
+                "atol": 0.01
+              }
+            ],
+            "component_units": {
+              "net_income_total_ttm": "BRL",
+              "assets_average": "BRL",
+              "assets": "BRL",
+              "assets_prior_year_at_current_cutoff": "BRL"
+            }
+          },
+          {
+            "source": "equity_total",
+            "denominator": "assets",
+            "name": "equity_assets_pct",
+            "transform": "ratio_percent",
+            "definition": "Patrimônio líquido total sobre ativo total",
+            "formula": "100 × patrimônio líquido total / ativo total",
+            "unit": "pontos percentuais",
+            "limitation": "Patrimônio negativo preservado; ativo total precisa ser positivo.",
+            "component_units": {
+              "equity_total": "BRL",
+              "assets": "BRL"
+            }
+          },
+          {
+            "source": "assets",
+            "name": "ln_assets",
+            "transform": "log_positive",
+            "definition": "Tamanho pelo logaritmo natural do ativo total positivo",
+            "formula": "ln(ativo total em reais)",
+            "unit": "log de reais nominais",
+            "limitation": "Sem deflacionamento; considerar efeitos temporais na estimação"
+          },
+          {
+            "source": "cfo_assets_ttm",
+            "name": "cfo_assets_pct",
+            "transform": "percent",
+            "definition": "Geração de caixa operacional TTM sobre ativo médio",
+            "formula": "100 × FCO TTM / ((ativo atual + ativo de doze meses antes) / 2)",
+            "unit": "pontos percentuais",
+            "limitation": "Não substitui ativo médio pelo final; caixa operacional negativo permitido",
+            "required": true
+          },
+          {
+            "source": "revenue_ytd_yoy_same_doc",
+            "name": "revenue_growth_pct",
+            "transform": "percent",
+            "dependencies": [
+              "revenue_ytd_same_doc",
+              "revenue_ytd_same_doc_prior_year"
+            ],
+            "definition": "Variação anual da receita líquida acumulada no ano, no mesmo documento",
+            "formula": "100 × (receita acumulada no ano / receita acumulada do mesmo período do ano anterior, comparativo do mesmo documento − 1)",
+            "unit": "pontos percentuais",
+            "limitation": "Mesma base contábil por construção (período atual e comparativo do mesmo arquivo). No 1º trimestre a janela é de três meses. Só definido com comparativo positivo; nulo em caso contrário.",
+            "required": true
+          },
+          {
+            "source": "financial_debt_identified",
+            "denominator": "assets",
+            "name": "debt_assets_pct",
+            "transform": "ratio_percent",
+            "definition": "Dívida financeira identificada de curto e longo prazo sobre ativo total",
+            "formula": "100 × financial_debt_identified / assets",
+            "unit": "pontos percentuais",
+            "limitation": "Não é passivo total; abrangência de arrendamentos depende dos componentes identificados. Não se presume cobertura uniforme. Não limitado a 100%.",
+            "component_units": {
+              "financial_debt_identified": "BRL",
+              "assets": "BRL"
+            },
+            "required": true
+          },
+          {
+            "source": "cash",
+            "denominator": "assets",
+            "name": "cash_assets_pct",
+            "transform": "ratio_percent",
+            "definition": "Caixa e equivalentes sobre ativo total",
+            "formula": "100 × caixa e equivalentes / ativo total",
+            "unit": "pontos percentuais",
+            "limitation": "Conta reportada; zeros são valores divulgados.",
+            "required": false,
+            "component_units": {
+              "cash": "BRL",
+              "assets": "BRL"
+            }
+          },
+          {
+            "source": "asset_turnover_ttm",
+            "name": "asset_turnover",
+            "transform": "identity",
+            "definition": "Giro do ativo: receita líquida TTM sobre ativo médio",
+            "formula": "receita líquida TTM / ((ativo atual + ativo de doze meses antes) / 2)",
+            "unit": "vezes",
+            "limitation": "Razão, não percentual; ativo médio precisa ser positivo.",
+            "required": false
+          }
+        ]
+      }
+    ],
+    [
+      "sem_exigencia_negociacao_nos_extremos",
+      {
+        "require_endpoints_observed": false
+      }
+    ],
+    [
+      "idade_maxima_120_dias",
+      {
+        "maximum_statement_age_days": 120
+      }
+    ],
+    [
+      "referencias_2012_2024",
+      {
+        "reference_start": "2012-01-01",
+        "reference_end": "2024-12-31"
+      }
+    ]
+  ],
+  "export_columns": [
+    "return_status_3m",
+    "firm_id",
+    "net_income_total_ttm",
+    "equity_total",
+    "financial_debt_identified",
+    "cash",
+    "cfo_ttm",
+    "revenue_ttm",
+    "assets",
+    "assets_average",
+    "assets_prior_year_at_current_cutoff",
+    "roa_ttm",
+    "cfo_assets_ttm",
+    "asset_turnover_ttm",
+    "revenue_ytd_yoy_same_doc",
+    "revenue_ytd_same_doc",
+    "revenue_ytd_same_doc_prior_year",
+    "revenue_ttm_yoy",
+    "knowledge_date",
+    "cotahist_occurrence_start",
+    "cotahist_occurrence_end",
+    "entry_adjusted_3m",
+    "exit_adjusted_3m"
+  ],
+  "gretl_export": {
+    "columns": {
+      "firm_id": "firm_id",
+      "signal_period_id": "time_id",
+      "company_id": "company_id",
+      "cvm_code": "cvm_code",
+      "name": "company_name",
+      "sector": "sector",
+      "formation_date": "formation_date",
+      "reference_date": "ref_date",
+      "knowledge_date": "filing_date",
+      "signal_period": "signal_period",
+      "accounting_year": "ref_year",
+      "signal_year": "formation_year",
+      "split": "split",
+      "ticker": "ticker",
+      "provider_symbol": "yahoo_symbol",
+      "entry_date": "entry_date",
+      "target_date": "target_date",
+      "exit_date": "exit_date",
+      "horizon_months": "horizon_months",
+      "return_raw": "return_raw",
+      "return_future_pct": "ret3m_pct",
+      "return_future_pct_winsor": "ret3m_w",
+      "roa_pct": "roa_pct",
+      "roa_pct_winsor": "roa_w",
+      "equity_assets_pct": "eq_assets_pct",
+      "equity_assets_pct_winsor": "eq_assets_w",
+      "ln_assets": "ln_assets",
+      "cfo_assets_pct": "cfo_assets_pct",
+      "cfo_assets_pct_winsor": "cfo_assets_w",
+      "revenue_growth_pct": "growth_pct",
+      "revenue_growth_pct_winsor": "growth_w",
+      "debt_assets_pct": "debt_assets_pct",
+      "debt_assets_pct_winsor": "debt_assets_w",
+      "cash_assets_pct": "cash_assets_pct",
+      "cash_assets_pct_winsor": "cash_assets_w",
+      "asset_turnover": "turnover",
+      "asset_turnover_winsor": "turnover_w",
+      "complete_basico": "complete_basic",
+      "complete_ampliado": "complete_expanded",
+      "complete_opcional": "complete_optional",
+      "net_income_total_ttm": "net_income_total_ttm",
+      "equity_total": "equity_total",
+      "financial_debt_identified": "financial_debt",
+      "cash": "cash",
+      "cfo_ttm": "cfo_ttm",
+      "revenue_ttm": "revenue_ttm",
+      "assets": "assets",
+      "assets_average": "assets_average",
+      "entry_adjusted_close": "price_in",
+      "exit_adjusted_close": "price_out",
+      "presence": "presence",
+      "statement_age_days": "statement_age",
+      "scope_inherited": "scope_inherited",
+      "instrument_carried_from": "instrument_carried_from",
+      "model_all_known_at_signal": "known_at_signal",
+      "model_available_from": "available_from",
+      "endpoints_observed": "endpoints_traded",
+      "return_extreme_review": "extreme_flag",
+      "revenue_growth_pct_known_at_signal": "growth_known",
+      "cfo_assets_pct_known_at_signal": "cfo_known",
+      "debt_assets_pct_known_at_signal": "debt_known",
+      "cash_assets_pct_known_at_signal": "cash_known",
+      "asset_turnover_known_at_signal": "turnover_known"
+    },
+    "booleans_as_integers": true
+  },
+  "dictionary": [
+    {
+      "variable": "firm_id",
+      "definition": "Identificador numérico estável: código CVM validado como unívoco",
+      "unit": "inteiro",
+      "formula": "",
+      "limitation": ""
+    },
+    {
+      "variable": "company_id",
+      "definition": "Chave congelada da companhia",
+      "unit": "texto",
+      "formula": "",
+      "limitation": ""
+    },
+    {
+      "variable": "estimation_id",
+      "definition": "Companhia e trimestre do sinal",
+      "unit": "texto",
+      "formula": "",
+      "limitation": ""
+    },
+    {
+      "variable": "cvm_code",
+      "definition": "Código CVM cadastral",
+      "unit": "identificador",
+      "formula": "",
+      "limitation": ""
+    },
+    {
+      "variable": "cnpj_digits",
+      "definition": "CNPJ sem pontuação, preservar zeros à esquerda",
+      "unit": "texto",
+      "formula": "",
+      "limitation": ""
+    },
+    {
+      "variable": "name",
+      "definition": "Denominação da companhia",
+      "unit": "texto",
+      "formula": "",
+      "limitation": ""
+    },
+    {
+      "variable": "sector",
+      "definition": "Setor da referência congelada",
+      "unit": "categoria",
+      "formula": "",
+      "limitation": ""
+    },
+    {
+      "variable": "reference_date",
+      "definition": "Data contábil original, inclusive fiscal não civil",
+      "unit": "data",
+      "formula": "",
+      "limitation": ""
+    },
+    {
+      "variable": "entry_date",
+      "definition": "Primeiro pregão B3 estritamente posterior ao sinal",
+      "unit": "data",
+      "formula": "",
+      "limitation": ""
+    },
+    {
+      "variable": "target_date",
+      "definition": "Entrada mais três meses de calendário",
+      "unit": "data",
+      "formula": "",
+      "limitation": ""
+    },
+    {
+      "variable": "exit_date",
+      "definition": "Primeiro pregão na data-alvo ou após",
+      "unit": "data",
+      "formula": "",
+      "limitation": ""
+    },
+    {
+      "variable": "horizon_months",
+      "definition": "Horizonte futuro, sem encurtamento",
+      "unit": "meses",
+      "formula": "",
+      "limitation": ""
+    },
+    {
+      "variable": "scope_inherited",
+      "definition": "Demonstração individual herdada segundo convenção didática",
+      "unit": "booleano",
+      "formula": "",
+      "limitation": ""
+    },
+    {
+      "variable": "first_version_missing_alert",
+      "definition": "Primeira versão não disponível no acervo",
+      "unit": "booleano",
+      "formula": "",
+      "limitation": "Não significa por si só informação futura"
+    },
+    {
+      "variable": "presence",
+      "definition": "Fração dos pregões anteriores com negociação",
+      "unit": "razão 0–1",
+      "formula": "",
+      "limitation": ""
+    },
+    {
+      "variable": "expected_sessions",
+      "definition": "Pregões elegíveis esperados na janela anterior",
+      "unit": "contagem",
+      "formula": "",
+      "limitation": ""
+    },
+    {
+      "variable": "traded_sessions",
+      "definition": "Pregões com negociação na janela anterior",
+      "unit": "contagem",
+      "formula": "",
+      "limitation": ""
+    },
+    {
+      "variable": "window_start",
+      "definition": "Início da janela histórica de liquidez",
+      "unit": "data",
+      "formula": "",
+      "limitation": ""
+    },
+    {
+      "variable": "window_end",
+      "definition": "Fim da janela de liquidez, anterior ao sinal",
+      "unit": "data",
+      "formula": "",
+      "limitation": ""
+    },
+    {
+      "variable": "model_available_from",
+      "definition": "Máxima disponibilidade entre regressoras e componentes obrigatórios",
+      "unit": "data",
+      "formula": "",
+      "limitation": ""
+    },
+    {
+      "variable": "model_all_known_at_signal",
+      "definition": "Todos os campos obrigatórios conhecidos até o sinal",
+      "unit": "booleano",
+      "formula": "",
+      "limitation": ""
+    },
+    {
+      "variable": "model_any_mixed_scope",
+      "definition": "Mistura de escopos entre componentes obrigatórios",
+      "unit": "booleano",
+      "formula": "",
+      "limitation": ""
+    },
+    {
+      "variable": "b3_both_endpoints",
+      "definition": "Negócio B3 observado nos dois extremos",
+      "unit": "booleano",
+      "formula": "",
+      "limitation": ""
+    },
+    {
+      "variable": "return_extreme_review",
+      "definition": "Alerta de magnitude, não filtro",
+      "unit": "booleano",
+      "formula": "",
+      "limitation": ""
+    },
+    {
+      "variable": "entry_adjusted_close",
+      "definition": "Adjusted Close Yahoo utilizado na entrada",
+      "unit": "moeda do instrumento",
+      "formula": "",
+      "limitation": ""
+    },
+    {
+      "variable": "exit_adjusted_close",
+      "definition": "Adjusted Close Yahoo utilizado na saída",
+      "unit": "moeda do instrumento",
+      "formula": "",
+      "limitation": ""
+    },
+    {
+      "variable": "signal_period",
+      "definition": "Trimestre civil do sinal de divulgação",
+      "unit": "anoQtrimestre",
+      "formula": "",
+      "limitation": ""
+    },
+    {
+      "variable": "accounting_year",
+      "definition": "Ano da referência contábil",
+      "unit": "ano",
+      "formula": "",
+      "limitation": ""
+    },
+    {
+      "variable": "signal_year",
+      "definition": "Ano do sinal",
+      "unit": "ano",
+      "formula": "",
+      "limitation": ""
+    },
+    {
+      "variable": "ticker",
+      "definition": "Ticker do instrumento escolhido previamente",
+      "unit": "texto",
+      "formula": "",
+      "limitation": ""
+    },
+    {
+      "variable": "provider_symbol",
+      "definition": "Símbolo Yahoo explicitamente associado",
+      "unit": "texto",
+      "formula": "",
+      "limitation": ""
+    },
+    {
+      "variable": "return_raw",
+      "definition": "Retorno futuro absoluto original, sem multiplicar por 100",
+      "unit": "razão",
+      "formula": "",
+      "limitation": ""
+    },
+    {
+      "variable": "statement_age_days",
+      "definition": "Dias entre referência e sinal; limite de 365",
+      "unit": "dias",
+      "formula": "",
+      "limitation": ""
+    },
+    {
+      "variable": "roa_pct_available_from",
+      "definition": "Disponibilidade máxima do ROA e dos componentes conferidos",
+      "unit": "data",
+      "formula": "",
+      "limitation": ""
+    },
+    {
+      "variable": "debt_assets_pct_available_from",
+      "definition": "Disponibilidade máxima da dívida e do ativo usados",
+      "unit": "data",
+      "formula": "",
+      "limitation": ""
+    },
+    {
+      "variable": "ebit_margin_pct_known_at_signal",
+      "definition": "Margem EBIT complementar conhecida no sinal",
+      "unit": "booleano",
+      "formula": "",
+      "limitation": ""
+    },
+    {
+      "variable": "ebit_margin_pct_mixed_scope",
+      "definition": "Mistura de escopos na margem EBIT complementar; não filtra o modelo principal",
+      "unit": "booleano",
+      "formula": "",
+      "limitation": ""
+    },
+    {
+      "variable": "formation_date",
+      "definition": "Data de formação: fim do trimestre civil em que a carteira é formada",
+      "unit": "data",
+      "formula": "",
+      "limitation": "A informação usada é a mais recente recebida pela CVM até esta data."
+    },
+    {
+      "variable": "signal_date",
+      "definition": "Igual à data de formação",
+      "unit": "data",
+      "formula": "",
+      "limitation": ""
+    },
+    {
+      "variable": "knowledge_date",
+      "definition": "Data de recebimento, pela CVM, da demonstração usada",
+      "unit": "data",
+      "formula": "",
+      "limitation": "Sempre anterior ou igual à data de formação."
+    },
+    {
+      "variable": "split",
+      "definition": "Divisão temporal fixa: construção até 2019-12-31, teste a partir de 2020",
+      "unit": "categoria",
+      "formula": "",
+      "limitation": "A coluna formation_date permite também a janela crescente."
+    },
+    {
+      "variable": "complete_basico",
+      "definition": "Linha completa para o modelo básico (ROA, PL/ativo, log do ativo)",
+      "unit": "booleano",
+      "formula": "",
+      "limitation": ""
+    },
+    {
+      "variable": "complete_ampliado",
+      "definition": "Linha completa para o modelo ampliado (básico + FCO/ativo, crescimento da receita, dívida/ativo)",
+      "unit": "booleano",
+      "formula": "",
+      "limitation": "Amostra comum aos dois modelos."
+    },
+    {
+      "variable": "complete_opcional",
+      "definition": "Linha completa também para caixa/ativo e giro do ativo",
+      "unit": "booleano",
+      "formula": "",
+      "limitation": ""
+    },
+    {
+      "variable": "instrument_carried_from",
+      "definition": "Referência da observação anterior de onde vieram instrumento e liquidez, quando a demonstração usada não os tinha",
+      "unit": "data",
+      "formula": "",
+      "limitation": "Informação anterior à data de formação."
+    },
+    {
+      "variable": "endpoints_observed",
+      "definition": "Volume positivo no provedor nos dois extremos da janela",
+      "unit": "booleano",
+      "formula": "",
+      "limitation": "Substitui a checagem de negócio na B3, cujos arquivos não estão mais no projeto."
+    },
+    {
+      "variable": "net_income_total_ttm",
+      "definition": "Lucro/prejuízo líquido total TTM canônico",
+      "unit": "BRL nominal",
+      "formula": "",
+      "limitation": "Não é apenas lucro atribuível aos controladores; obrigatório, sem log ou winsorização"
+    },
+    {
+      "variable": "equity_total",
+      "definition": "Patrimônio líquido total na data reportada",
+      "unit": "BRL nominal",
+      "formula": "",
+      "limitation": "Pode ser negativo."
+    },
+    {
+      "variable": "financial_debt_identified",
+      "definition": "Dívida financeira identificada de curto e longo prazo",
+      "unit": "BRL nominal",
+      "formula": "",
+      "limitation": "Não é passivo total; zeros são valores reportados."
+    },
+    {
+      "variable": "cash",
+      "definition": "Caixa e equivalentes de caixa reportados",
+      "unit": "BRL nominal",
+      "formula": "",
+      "limitation": ""
+    },
+    {
+      "variable": "assets",
+      "definition": "Ativo total na data reportada",
+      "unit": "BRL nominal",
+      "formula": "",
+      "limitation": ""
+    },
+    {
+      "variable": "assets_average",
+      "definition": "Média do ativo atual e de doze meses antes",
+      "unit": "BRL nominal",
+      "formula": "(assets + assets_prior_year_at_current_cutoff) / 2",
+      "limitation": ""
+    },
+    {
+      "variable": "revenue_ttm_yoy",
+      "definition": "Crescimento da receita TTM no corte (robustez)",
+      "unit": "razão",
+      "formula": "",
+      "limitation": "Nulo quando a base contábil entre os TTM não é comprovada."
+    }
+  ],
+  "horizon_alternatives": [
+    3
+  ]
+}

@@ -8,6 +8,10 @@
 
 As medições abaixo usam só arquivos existentes. Nenhuma rodada foi refeita.
 
+## Resultado (02/10/2026)
+
+As decisões foram tomadas no mesmo dia: caminho A para os preços, crescimento do mesmo documento, maturação de 4 trimestres, divisão fixa e janela crescente, caixa e giro incluídos. A base resultante é a [v5, com datas de formação comuns](../../data/exports/mestrado_didatico_v5_datas_comuns_20261002/LEIA_ME_BASE_DIDATICA_V5.md): 5.344 observações de 175 companhias em 53 datas (31/03/2013 a 31/03/2026), amostra comum de 5.264 linhas, construção até 2019 (2.135) e teste de 2020 em diante (3.209). A tabela abaixo descreve a situação antes dela.
+
 ## Resumo
 
 | Requisito | Situação na v4 | Ajuste indispensável | Custo |

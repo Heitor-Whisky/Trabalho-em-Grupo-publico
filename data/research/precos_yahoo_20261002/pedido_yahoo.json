@@ -1,0 +1,1405 @@
+{
+ "source": "yahoo",
+ "identifiers": [
+  "AALR3.SA",
+  "ABEV3.SA",
+  "ABRE11.SA",
+  "AELP3.SA",
+  "AERI3.SA",
+  "AFLT3.SA",
+  "AFLU3.SA",
+  "AGRO3.SA",
+  "AHEB3.SA",
+  "AHEB5.SA",
+  "ALLD3.SA",
+  "ALLL3.SA",
+  "ALOS3.SA",
+  "ALPA4.SA",
+  "ALPK3.SA",
+  "ALSC3.SA",
+  "ALSO3.SA",
+  "ALUP11.SA",
+  "AMAR3.SA",
+  "AMBV4.SA",
+  "ANIM3.SA",
+  "ARTR3.SA",
+  "ARZZ3.SA",
+  "ASAI3.SA",
+  "AVLL3.SA",
+  "AZEV4.SA",
+  "AZZA3.SA",
+  "BAHI3.SA",
+  "BALM4.SA",
+  "BAUH4.SA",
+  "BEEF3.SA",
+  "BHIA3.SA",
+  "BIOM3.SA",
+  "BIOM4.SA",
+  "BKBR3.SA",
+  "BLAU3.SA",
+  "BMKS3.SA",
+  "BMOB3.SA",
+  "BRAP4.SA",
+  "BRAV3.SA",
+  "BRDT3.SA",
+  "BRFS3.SA",
+  "BRKM5.SA",
+  "BRML3.SA",
+  "BRPR3.SA",
+  "BSEV3.SA",
+  "BTTL3.SA",
+  "BTTL4.SA",
+  "CALI3.SA",
+  "CALI4.SA",
+  "CAMB3.SA",
+  "CAMB4.SA",
+  "CAML3.SA",
+  "CARD3.SA",
+  "CASH3.SA",
+  "CASN3.SA",
+  "CASN4.SA",
+  "CBEE3.SA",
+  "CCPR3.SA",
+  "CCRO3.SA",
+  "CEAB3.SA",
+  "CEBR3.SA",
+  "CEBR5.SA",
+  "CEBR6.SA",
+  "CEDO3.SA",
+  "CEDO4.SA",
+  "CEEB3.SA",
+  "CEED3.SA",
+  "CEED4.SA",
+  "CEGR3.SA",
+  "CEPE5.SA",
+  "CEPE6.SA",
+  "CESP6.SA",
+  "CGAS5.SA",
+  "CGRA4.SA",
+  "CLSC3.SA",
+  "CLSC4.SA",
+  "CMIG4.SA",
+  "CMIN3.SA",
+  "CNTO3.SA",
+  "COCE5.SA",
+  "COGN3.SA",
+  "CORR4.SA",
+  "CPFE3.SA",
+  "CPLE3.SA",
+  "CPLE6.SA",
+  "CRDE3.SA",
+  "CREM3.SA",
+  "CRFB3.SA",
+  "CRPG5.SA",
+  "CSAN3.SA",
+  "CSED3.SA",
+  "CSMG3.SA",
+  "CSNA3.SA",
+  "CSRN3.SA",
+  "CSRN5.SA",
+  "CSUD3.SA",
+  "CTKA4.SA",
+  "CURY3.SA",
+  "CVCB3.SA",
+  "CYRE3.SA",
+  "DASA3.SA",
+  "DIRR3.SA",
+  "DMVF3.SA",
+  "DOHL4.SA",
+  "DTCY3.SA",
+  "DTEX3.SA",
+  "DXCO3.SA",
+  "EALT4.SA",
+  "ECOR3.SA",
+  "ECPR3.SA",
+  "ECPR4.SA",
+  "EEEL3.SA",
+  "EEEL4.SA",
+  "EGIE3.SA",
+  "EKTR4.SA",
+  "ELEK4.SA",
+  "ELET3.SA",
+  "ELET6.SA",
+  "ELMD3.SA",
+  "ELPL3.SA",
+  "ELPL4.SA",
+  "EMAE4.SA",
+  "EMBR3.SA",
+  "ENAT3.SA",
+  "ENBR3.SA",
+  "ENGI11.SA",
+  "ENGI4.SA",
+  "ENJU3.SA",
+  "EPAR3.SA",
+  "EQTL3.SA",
+  "ESPA3.SA",
+  "ESTC3.SA",
+  "ESTR4.SA",
+  "EUCA4.SA",
+  "EVEN3.SA",
+  "EZTC3.SA",
+  "FESA4.SA",
+  "FIBR3.SA",
+  "FIEI3.SA",
+  "FJTA4.SA",
+  "FLRY3.SA",
+  "FRAS3.SA",
+  "FRAS4.SA",
+  "FRIO3.SA",
+  "GEPA3.SA",
+  "GEPA4.SA",
+  "GETI4.SA",
+  "GFSA3.SA",
+  "GGBR4.SA",
+  "GLOB3.SA",
+  "GMAT3.SA",
+  "GOAU4.SA",
+  "GPAR3.SA",
+  "GRND3.SA",
+  "GSHP3.SA",
+  "GUAR3.SA",
+  "HAPV3.SA",
+  "HBOR3.SA",
+  "HBRE3.SA",
+  "HBSA3.SA",
+  "HETA4.SA",
+  "HGTX3.SA",
+  "HRTP3.SA",
+  "HYPE3.SA",
+  "IDNT3.SA",
+  "IGTA3.SA",
+  "IGTI11.SA",
+  "IMCH3.SA",
+  "INTB3.SA",
+  "ITEC3.SA",
+  "JBDU4.SA",
+  "JBSS3.SA",
+  "JHSF3.SA",
+  "JOPA3.SA",
+  "JOPA4.SA",
+  "JPSA3.SA",
+  "JSLG3.SA",
+  "KEPL3.SA",
+  "KLBN11.SA",
+  "KLBN4.SA",
+  "KROT11.SA",
+  "KROT3.SA",
+  "LAME4.SA",
+  "LAVV3.SA",
+  "LCAM3.SA",
+  "LEVE3.SA",
+  "LFFE3.SA",
+  "LFFE4.SA",
+  "LHER4.SA",
+  "LINX3.SA",
+  "LIPR3.SA",
+  "LJQQ3.SA",
+  "LLXL3.SA",
+  "LOGG3.SA",
+  "LOGN3.SA",
+  "LPSB3.SA",
+  "LREN3.SA",
+  "LUXM4.SA",
+  "LWSA3.SA",
+  "MAGG3.SA",
+  "MAPT3.SA",
+  "MAPT4.SA",
+  "MBLY3.SA",
+  "MDIA3.SA",
+  "MDNE3.SA",
+  "MEAL3.SA",
+  "MELK3.SA",
+  "MGLU3.SA",
+  "MILS3.SA",
+  "MLAS3.SA",
+  "MLFT4.SA",
+  "MNDL3.SA",
+  "MNPR3.SA",
+  "MOAR3.SA",
+  "MOVI3.SA",
+  "MPLU3.SA",
+  "MRFG3.SA",
+  "MRVE3.SA",
+  "MSPA3.SA",
+  "MSPA4.SA",
+  "MTIG4.SA",
+  "MTRE3.SA",
+  "MTSA4.SA",
+  "MULT3.SA",
+  "MYPK3.SA",
+  "NAFG3.SA",
+  "NAFG4.SA",
+  "NATU3.SA",
+  "NEOE3.SA",
+  "NGRD3.SA",
+  "NORD3.SA",
+  "NTCO3.SA",
+  "ODPV3.SA",
+  "OFSA3.SA",
+  "OHLB3.SA",
+  "OMGE3.SA",
+  "OPCT3.SA",
+  "ORVR3.SA",
+  "PARD3.SA",
+  "PATI3.SA",
+  "PATI4.SA",
+  "PCAR3.SA",
+  "PCAR4.SA",
+  "PDTC3.SA",
+  "PEAB3.SA",
+  "PEAB4.SA",
+  "PETR4.SA",
+  "PETZ3.SA",
+  "PFRM3.SA",
+  "PGMN3.SA",
+  "PLAS3.SA",
+  "PNVL3.SA",
+  "POMO4.SA",
+  "POSI3.SA",
+  "PRIO3.SA",
+  "PRML3.SA",
+  "PRNR3.SA",
+  "PTBL3.SA",
+  "PTNT3.SA",
+  "PTNT4.SA",
+  "QGEP3.SA",
+  "RADL3.SA",
+  "RAIL3.SA",
+  "RANI3.SA",
+  "RAPT4.SA",
+  "RCSL3.SA",
+  "RCSL4.SA",
+  "RDNI3.SA",
+  "RDOR3.SA",
+  "RENT3.SA",
+  "RLOG3.SA",
+  "ROMI3.SA",
+  "RRRP3.SA",
+  "RSUL4.SA",
+  "RUMO3.SA",
+  "SAPR11.SA",
+  "SAPR4.SA",
+  "SBFG3.SA",
+  "SBSP3.SA",
+  "SCAR3.SA",
+  "SEDU3.SA",
+  "SEER3.SA",
+  "SEQL3.SA",
+  "SGAS4.SA",
+  "SHOW3.SA",
+  "SHUL4.SA",
+  "SIMH3.SA",
+  "SLCE3.SA",
+  "SMFT3.SA",
+  "SMTO3.SA",
+  "SNSL3.SA",
+  "SOJA3.SA",
+  "SOND5.SA",
+  "SOND6.SA",
+  "SPRI3.SA",
+  "SQIA3.SA",
+  "SSBR3.SA",
+  "STBP11.SA",
+  "STBP3.SA",
+  "SUZB3.SA",
+  "SUZB5.SA",
+  "SYNE3.SA",
+  "TAEE11.SA",
+  "TASA4.SA",
+  "TBLE3.SA",
+  "TCSA3.SA",
+  "TECN3.SA",
+  "TELB4.SA",
+  "TEND3.SA",
+  "TERI3.SA",
+  "TESA3.SA",
+  "TFCO4.SA",
+  "TGMA3.SA",
+  "TIBR5.SA",
+  "TIET11.SA",
+  "TIMP3.SA",
+  "TIMS3.SA",
+  "TKNO4.SA",
+  "TOTS3.SA",
+  "TOYB3.SA",
+  "TOYB4.SA",
+  "TRIS3.SA",
+  "TRPL4.SA",
+  "TUPY3.SA",
+  "UCAS3.SA",
+  "UGPA3.SA",
+  "UNIP6.SA",
+  "USIM5.SA",
+  "VAGR3.SA",
+  "VALE3.SA",
+  "VALE5.SA",
+  "VAMO3.SA",
+  "VBBR3.SA",
+  "VIIA3.SA",
+  "VITT3.SA",
+  "VIVA3.SA",
+  "VIVT3.SA",
+  "VIVT4.SA",
+  "VLID3.SA",
+  "VULC3.SA",
+  "VVAR11.SA",
+  "VVAR3.SA",
+  "WEGE3.SA",
+  "WEST3.SA",
+  "WHRL4.SA",
+  "WLMM4.SA",
+  "YDUQ3.SA",
+  "ZAMP3.SA"
+ ],
+ "start": "2010-01-01",
+ "end": "2026-10-01",
+ "bindings": {
+  "AALR3.SA": {
+   "isin": "BRAALRACNOR6"
+  },
+  "ABEV3.SA": {
+   "isin": "BRABEVACNOR1"
+  },
+  "ABRE11.SA": {
+   "isin": "BRABRECDAM15"
+  },
+  "AELP3.SA": {
+   "isin": "BRAELPACNOR2"
+  },
+  "AERI3.SA": {
+   "isin": "BRAERIACNOR4"
+  },
+  "AFLT3.SA": {
+   "isin": "BRAFLTACNOR1"
+  },
+  "AFLU3.SA": {
+   "isin": "BRAFLUACNOR9"
+  },
+  "AGRO3.SA": {
+   "isin": "BRAGROACNOR7"
+  },
+  "AHEB3.SA": {
+   "isin": "BRAHEBACNOR0"
+  },
+  "AHEB5.SA": {
+   "isin": "BRAHEBACNPA3"
+  },
+  "ALLD3.SA": {
+   "isin": "BRALLDACNOR3"
+  },
+  "ALLL3.SA": {
+   "isin": "BRALLLACNOR6"
+  },
+  "ALOS3.SA": {
+   "isin": "BRALOSACNOR5"
+  },
+  "ALPA4.SA": {
+   "isin": "BRALPAACNPR7"
+  },
+  "ALPK3.SA": {
+   "isin": "BRALPKACNOR9"
+  },
+  "ALSC3.SA": {
+   "isin": "BRALSCACNOR0"
+  },
+  "ALSO3.SA": {
+   "isin": "BRALSOACNOR5"
+  },
+  "ALUP11.SA": {
+   "isin": "BRALUPCDAM15"
+  },
+  "AMAR3.SA": {
+   "isin": "BRAMARACNOR4"
+  },
+  "AMBV4.SA": {
+   "isin": "BRAMBVACNPR1"
+  },
+  "ANIM3.SA": {
+   "isin": "BRANIMACNOR6"
+  },
+  "ARTR3.SA": {
+   "isin": "BRARTRACNOR3"
+  },
+  "ARZZ3.SA": {
+   "isin": "BRARZZACNOR3"
+  },
+  "ASAI3.SA": {
+   "isin": "BRASAIACNOR0"
+  },
+  "AVLL3.SA": {
+   "isin": "BRAVLLACNOR5"
+  },
+  "AZEV4.SA": {
+   "isin": "BRAZEVACNPR7"
+  },
+  "AZZA3.SA": {
+   "isin": "BRAZZAACNOR9"
+  },
+  "BAHI3.SA": {
+   "isin": "BRBAHIACNOR1"
+  },
+  "BALM4.SA": {
+   "isin": "BRBALMACNPR2"
+  },
+  "BAUH4.SA": {
+   "isin": "BRBAUHACNPR3"
+  },
+  "BEEF3.SA": {
+   "isin": "BRBEEFACNOR6"
+  },
+  "BHIA3.SA": {
+   "isin": "BRBHIAACNOR1"
+  },
+  "BIOM3.SA": {
+   "isin": "BRBIOMACNOR2"
+  },
+  "BIOM4.SA": {
+   "isin": "BRBIOMACNPR9"
+  },
+  "BKBR3.SA": {
+   "isin": "BRBKBRACNOR4"
+  },
+  "BLAU3.SA": {
+   "isin": "BRBLAUACNOR8"
+  },
+  "BMKS3.SA": {
+   "isin": "BRBMKSACNOR9"
+  },
+  "BMOB3.SA": {
+   "isin": "BRBMOBACNOR7"
+  },
+  "BRAP4.SA": {
+   "isin": "BRBRAPACNPR2"
+  },
+  "BRAV3.SA": {
+   "isin": "BRBRAVACNOR3"
+  },
+  "BRDT3.SA": {
+   "isin": "BRBRDTACNOR1"
+  },
+  "BRFS3.SA": {
+   "isin": "BRBRFSACNOR8"
+  },
+  "BRKM5.SA": {
+   "isin": "BRBRKMACNPA4"
+  },
+  "BRML3.SA": {
+   "isin": "BRBRMLACNOR9"
+  },
+  "BRPR3.SA": {
+   "isin": "BRBRPRACNOR9"
+  },
+  "BSEV3.SA": {
+   "isin": "BRBSEVACNOR3"
+  },
+  "BTTL3.SA": {
+   "isin": "BRBTTLACNOR0"
+  },
+  "BTTL4.SA": {
+   "isin": "BRBTTLACNPR7"
+  },
+  "CALI3.SA": {
+   "isin": "BRCALIACNOR1"
+  },
+  "CALI4.SA": {
+   "isin": "BRCALIACNPR8"
+  },
+  "CAMB3.SA": {
+   "isin": "BRCAMBACNOR4"
+  },
+  "CAMB4.SA": {
+   "isin": "BRCAMBACNPR1"
+  },
+  "CAML3.SA": {
+   "isin": "BRCAMLACNOR3"
+  },
+  "CARD3.SA": {
+   "isin": "BRCARDACNOR9"
+  },
+  "CASH3.SA": {
+   "isin": "BRCASHACNOR8"
+  },
+  "CASN3.SA": {
+   "isin": "BRCASNACNOR6"
+  },
+  "CASN4.SA": {
+   "isin": "BRCASNACNPR3"
+  },
+  "CBEE3.SA": {
+   "isin": "BRCBEEACNOR3"
+  },
+  "CCPR3.SA": {
+   "isin": "BRCCPRACNOR9"
+  },
+  "CCRO3.SA": {
+   "isin": "BRCCROACNOR2"
+  },
+  "CEAB3.SA": {
+   "isin": "BRCEABACNOR1"
+  },
+  "CEBR3.SA": {
+   "isin": "BRCEBRACNOR5"
+  },
+  "CEBR5.SA": {
+   "isin": "BRCEBRACNPA8"
+  },
+  "CEBR6.SA": {
+   "isin": "BRCEBRACNPB6"
+  },
+  "CEDO3.SA": {
+   "isin": "BRCEDOACNOR8"
+  },
+  "CEDO4.SA": {
+   "isin": "BRCEDOACNPR5"
+  },
+  "CEEB3.SA": {
+   "isin": "BRCEEBACNOR3"
+  },
+  "CEED3.SA": {
+   "isin": "BRCEEDACNOR9"
+  },
+  "CEED4.SA": {
+   "isin": "BRCEEDACNPR6"
+  },
+  "CEGR3.SA": {
+   "isin": "BRCEGRACNOR4"
+  },
+  "CEPE5.SA": {
+   "isin": "BRCEPEACNPA6"
+  },
+  "CEPE6.SA": {
+   "isin": "BRCEPEACNPB4"
+  },
+  "CESP6.SA": {
+   "isin": "BRCESPACNPB4"
+  },
+  "CGAS5.SA": {
+   "isin": "BRCGASACNPA3"
+  },
+  "CGRA4.SA": {
+   "isin": "BRCGRAACNPR9"
+  },
+  "CLSC3.SA": {
+   "isin": "BRCLSCACNOR6"
+  },
+  "CLSC4.SA": {
+   "isin": "BRCLSCACNPR3"
+  },
+  "CMIG4.SA": {
+   "isin": "BRCMIGACNPR3"
+  },
+  "CMIN3.SA": {
+   "isin": "BRCMINACNOR2"
+  },
+  "CNTO3.SA": {
+   "isin": "BRCNTOACNOR5"
+  },
+  "COCE5.SA": {
+   "isin": "BRCOCEACNPA3"
+  },
+  "COGN3.SA": {
+   "isin": "BRCOGNACNOR2"
+  },
+  "CORR4.SA": {
+   "isin": "BRCORRACNPR7"
+  },
+  "CPFE3.SA": {
+   "isin": "BRCPFEACNOR0"
+  },
+  "CPLE3.SA": {
+   "isin": "BRCPLEACNOR8"
+  },
+  "CPLE6.SA": {
+   "isin": "BRCPLEACNPB9"
+  },
+  "CRDE3.SA": {
+   "isin": "BRCRDEACNOR1"
+  },
+  "CREM3.SA": {
+   "isin": "BRCREMACNOR2"
+  },
+  "CRFB3.SA": {
+   "isin": "BRCRFBACNOR2"
+  },
+  "CRPG5.SA": {
+   "isin": "BRCRPGACNPA3"
+  },
+  "CSAN3.SA": {
+   "isin": "BRCSANACNOR6"
+  },
+  "CSED3.SA": {
+   "isin": "BRCSEDACNOR9"
+  },
+  "CSMG3.SA": {
+   "isin": "BRCSMGACNOR5"
+  },
+  "CSNA3.SA": {
+   "isin": "BRCSNAACNOR6"
+  },
+  "CSRN3.SA": {
+   "isin": "BRCSRNACNOR0"
+  },
+  "CSRN5.SA": {
+   "isin": "BRCSRNACNPA3"
+  },
+  "CSUD3.SA": {
+   "isin": "BRCSUDACNOR5"
+  },
+  "CTKA4.SA": {
+   "isin": "BRCTKAACNPR7"
+  },
+  "CURY3.SA": {
+   "isin": "BRCURYACNOR3"
+  },
+  "CVCB3.SA": {
+   "isin": "BRCVCBACNOR1"
+  },
+  "CYRE3.SA": {
+   "isin": "BRCYREACNOR7"
+  },
+  "DASA3.SA": {
+   "isin": "BRDASAACNOR1"
+  },
+  "DIRR3.SA": {
+   "isin": "BRDIRRACNOR0"
+  },
+  "DMVF3.SA": {
+   "isin": "BRDMVFACNOR9"
+  },
+  "DOHL4.SA": {
+   "isin": "BRDOHLACNPR9"
+  },
+  "DTCY3.SA": {
+   "isin": "BRDTCYACNOR5"
+  },
+  "DTEX3.SA": {
+   "isin": "BRDTEXACNOR3"
+  },
+  "DXCO3.SA": {
+   "isin": "BRDXCOACNOR8"
+  },
+  "EALT4.SA": {
+   "isin": "BREALTACNPR1"
+  },
+  "ECOR3.SA": {
+   "isin": "BRECORACNOR8"
+  },
+  "ECPR3.SA": {
+   "isin": "BRECPRACNOR5"
+  },
+  "ECPR4.SA": {
+   "isin": "BRECPRACNPR2"
+  },
+  "EEEL3.SA": {
+   "isin": "BREEELACNOR8"
+  },
+  "EEEL4.SA": {
+   "isin": "BREEELACNPR5"
+  },
+  "EGIE3.SA": {
+   "isin": "BREGIEACNOR9"
+  },
+  "EKTR4.SA": {
+   "isin": "BREKTRACNPR7"
+  },
+  "ELEK4.SA": {
+   "isin": "BRELEKACNPR2"
+  },
+  "ELET3.SA": {
+   "isin": "BRELETACNOR6"
+  },
+  "ELET6.SA": {
+   "isin": "BRELETACNPB7"
+  },
+  "ELMD3.SA": {
+   "isin": "BRELMDACNOR3"
+  },
+  "ELPL3.SA": {
+   "isin": "BRELPLACNOR9"
+  },
+  "ELPL4.SA": {
+   "isin": "BRELPLACNPR6"
+  },
+  "EMAE4.SA": {
+   "isin": "BREMAEACNPR1"
+  },
+  "EMBR3.SA": {
+   "isin": "BREMBRACNOR4"
+  },
+  "ENAT3.SA": {
+   "isin": "BRENATACNOR0"
+  },
+  "ENBR3.SA": {
+   "isin": "BRENBRACNOR2"
+  },
+  "ENGI11.SA": {
+   "isin": "BRENGICDAM16"
+  },
+  "ENGI4.SA": {
+   "isin": "BRENGIACNPR7"
+  },
+  "ENJU3.SA": {
+   "isin": "BRENJUACNOR9"
+  },
+  "EPAR3.SA": {
+   "isin": "BREPARACNOR9"
+  },
+  "EQTL3.SA": {
+   "isin": "BREQTLACNOR0"
+  },
+  "ESPA3.SA": {
+   "isin": "BRESPAACNOR7"
+  },
+  "ESTC3.SA": {
+   "isin": "BRESTCACNOR5"
+  },
+  "ESTR4.SA": {
+   "isin": "BRESTRACNPR0"
+  },
+  "EUCA4.SA": {
+   "isin": "BREUCAACNPR8"
+  },
+  "EVEN3.SA": {
+   "isin": "BREVENACNOR8"
+  },
+  "EZTC3.SA": {
+   "isin": "BREZTCACNOR0"
+  },
+  "FESA4.SA": {
+   "isin": "BRFESAACNPR5"
+  },
+  "FIBR3.SA": {
+   "isin": "BRFIBRACNOR9"
+  },
+  "FIEI3.SA": {
+   "isin": "BRFIEIACNOR2"
+  },
+  "FJTA4.SA": {
+   "isin": "BRFJTAACNPR2"
+  },
+  "FLRY3.SA": {
+   "isin": "BRFLRYACNOR5"
+  },
+  "FRAS3.SA": {
+   "isin": "BRFRASACNOR0"
+  },
+  "FRAS4.SA": {
+   "isin": "BRFRASACNPR7"
+  },
+  "FRIO3.SA": {
+   "isin": "BRFRIOACNOR2"
+  },
+  "GEPA3.SA": {
+   "isin": "BRGEPAACNOR2"
+  },
+  "GEPA4.SA": {
+   "isin": "BRGEPAACNPR9"
+  },
+  "GETI4.SA": {
+   "isin": "BRGETIACNPR4"
+  },
+  "GFSA3.SA": {
+   "isin": "BRGFSAACNOR3"
+  },
+  "GGBR4.SA": {
+   "isin": "BRGGBRACNPR8"
+  },
+  "GLOB3.SA": {
+   "isin": "BRGLOBACNOR8"
+  },
+  "GMAT3.SA": {
+   "isin": "BRGMATACNOR7"
+  },
+  "GOAU4.SA": {
+   "isin": "BRGOAUACNPR8"
+  },
+  "GPAR3.SA": {
+   "isin": "BRGPARACNOR4"
+  },
+  "GRND3.SA": {
+   "isin": "BRGRNDACNOR3"
+  },
+  "GSHP3.SA": {
+   "isin": "BRGSHPACNOR7"
+  },
+  "GUAR3.SA": {
+   "isin": "BRGUARACNOR4"
+  },
+  "HAPV3.SA": {
+   "isin": "BRHAPVACNOR4"
+  },
+  "HBOR3.SA": {
+   "isin": "BRHBORACNOR3"
+  },
+  "HBRE3.SA": {
+   "isin": "BRHBREACNOR4"
+  },
+  "HBSA3.SA": {
+   "isin": "BRHBSAACNOR0"
+  },
+  "HETA4.SA": {
+   "isin": "BRHETAACNPR9"
+  },
+  "HGTX3.SA": {
+   "isin": "BRHGTXACNOR9"
+  },
+  "HRTP3.SA": {
+   "isin": "BRHRTPACNOR2"
+  },
+  "HYPE3.SA": {
+   "isin": "BRHYPEACNOR0"
+  },
+  "IDNT3.SA": {
+   "isin": "BRIDNTACNOR5"
+  },
+  "IGTA3.SA": {
+   "isin": "BRIGTAACNOR5"
+  },
+  "IGTI11.SA": {
+   "isin": "BRIGTICDAM16"
+  },
+  "IMCH3.SA": {
+   "isin": "BRIMCHACNOR4"
+  },
+  "INTB3.SA": {
+   "isin": "BRINTBACNOR9"
+  },
+  "ITEC3.SA": {
+   "isin": "BRITECACNOR6"
+  },
+  "JBDU4.SA": {
+   "isin": "BRJBDUACNPR3"
+  },
+  "JBSS3.SA": {
+   "isin": "BRJBSSACNOR8"
+  },
+  "JHSF3.SA": {
+   "isin": "BRJHSFACNOR2"
+  },
+  "JOPA3.SA": {
+   "isin": "BRJOPAACNOR5"
+  },
+  "JOPA4.SA": {
+   "isin": "BRJOPAACNPR2"
+  },
+  "JPSA3.SA": {
+   "isin": "BRJPSAACNOR6"
+  },
+  "JSLG3.SA": {
+   "isin": "BRJSLGACNOR2"
+  },
+  "KEPL3.SA": {
+   "isin": "BRKEPLACNOR1"
+  },
+  "KLBN11.SA": {
+   "isin": "BRKLBNCDAM18"
+  },
+  "KLBN4.SA": {
+   "isin": "BRKLBNACNPR9"
+  },
+  "KROT11.SA": {
+   "isin": "BRKROTCDAM11"
+  },
+  "KROT3.SA": {
+   "isin": "BRKROTACNOR9"
+  },
+  "LAME4.SA": {
+   "isin": "BRLAMEACNPR6"
+  },
+  "LAVV3.SA": {
+   "isin": "BRLAVVACNOR4"
+  },
+  "LCAM3.SA": {
+   "isin": "BRLCAMACNOR3"
+  },
+  "LEVE3.SA": {
+   "isin": "BRLEVEACNOR2"
+  },
+  "LFFE3.SA": {
+   "isin": "BRLFFEACNOR2"
+  },
+  "LFFE4.SA": {
+   "isin": "BRLFFEACNPR9"
+  },
+  "LHER4.SA": {
+   "isin": "BRLHERACNPR0"
+  },
+  "LINX3.SA": {
+   "isin": "BRLINXACNOR0"
+  },
+  "LIPR3.SA": {
+   "isin": "BRLIPRACNOR7"
+  },
+  "LJQQ3.SA": {
+   "isin": "BRLJQQACNOR5"
+  },
+  "LLXL3.SA": {
+   "isin": "BRLLXLACNOR8"
+  },
+  "LOGG3.SA": {
+   "isin": "BRLOGGACNOR7"
+  },
+  "LOGN3.SA": {
+   "isin": "BRLOGNACNOR3"
+  },
+  "LPSB3.SA": {
+   "isin": "BRLPSBACNOR0"
+  },
+  "LREN3.SA": {
+   "isin": "BRLRENACNOR1"
+  },
+  "LUXM4.SA": {
+   "isin": "BRLUXMACNPR4"
+  },
+  "LWSA3.SA": {
+   "isin": "BRLWSAACNOR8"
+  },
+  "MAGG3.SA": {
+   "isin": "BRMAGGACNOR4"
+  },
+  "MAPT3.SA": {
+   "isin": "BRMAPTACNOR8"
+  },
+  "MAPT4.SA": {
+   "isin": "BRMAPTACNPR5"
+  },
+  "MBLY3.SA": {
+   "isin": "BRMBLYACNOR5"
+  },
+  "MDIA3.SA": {
+   "isin": "BRMDIAACNOR7"
+  },
+  "MDNE3.SA": {
+   "isin": "BRMDNEACNOR9"
+  },
+  "MEAL3.SA": {
+   "isin": "BRMEALACNOR9"
+  },
+  "MELK3.SA": {
+   "isin": "BRMELKACNOR8"
+  },
+  "MGLU3.SA": {
+   "isin": "BRMGLUACNOR2"
+  },
+  "MILS3.SA": {
+   "isin": "BRMILSACNOR2"
+  },
+  "MLAS3.SA": {
+   "isin": "BRMLASACNOR9"
+  },
+  "MLFT4.SA": {
+   "isin": "BRMLFTACNPR3"
+  },
+  "MNDL3.SA": {
+   "isin": "BRMNDLACNOR4"
+  },
+  "MNPR3.SA": {
+   "isin": "BRMNPRACNOR5"
+  },
+  "MOAR3.SA": {
+   "isin": "BRMOARACNOR5"
+  },
+  "MOVI3.SA": {
+   "isin": "BRMOVIACNOR0"
+  },
+  "MPLU3.SA": {
+   "isin": "BRMPLUACNOR3"
+  },
+  "MRFG3.SA": {
+   "isin": "BRMRFGACNOR0"
+  },
+  "MRVE3.SA": {
+   "isin": "BRMRVEACNOR2"
+  },
+  "MSPA3.SA": {
+   "isin": "BRMSPAACNOR0"
+  },
+  "MSPA4.SA": {
+   "isin": "BRMSPAACNPR7"
+  },
+  "MTIG4.SA": {
+   "isin": "BRMTIGACNPR7"
+  },
+  "MTRE3.SA": {
+   "isin": "BRMTREACNOR6"
+  },
+  "MTSA4.SA": {
+   "isin": "BRMTSAACNPR9"
+  },
+  "MULT3.SA": {
+   "isin": "BRMULTACNOR5"
+  },
+  "MYPK3.SA": {
+   "isin": "BRMYPKACNOR7"
+  },
+  "NAFG3.SA": {
+   "isin": "BRNAFGACNOR4"
+  },
+  "NAFG4.SA": {
+   "isin": "BRNAFGACNPR1"
+  },
+  "NATU3.SA": {
+   "isin": "BRNATUACNOR6"
+  },
+  "NEOE3.SA": {
+   "isin": "BRNEOEACNOR3"
+  },
+  "NGRD3.SA": {
+   "isin": "BRNGRDACNOR3"
+  },
+  "NORD3.SA": {
+   "isin": "BRNORDACNOR7"
+  },
+  "NTCO3.SA": {
+   "isin": "BRNTCOACNOR5"
+  },
+  "ODPV3.SA": {
+   "isin": "BRODPVACNOR4"
+  },
+  "OFSA3.SA": {
+   "isin": "BROFSAACNOR7"
+  },
+  "OHLB3.SA": {
+   "isin": "BROHLBACNOR6"
+  },
+  "OMGE3.SA": {
+   "isin": "BROMGEACNOR0"
+  },
+  "OPCT3.SA": {
+   "isin": "BROPCTACNOR0"
+  },
+  "ORVR3.SA": {
+   "isin": "BRORVRACNOR0"
+  },
+  "PARD3.SA": {
+   "isin": "BRPARDACNOR1"
+  },
+  "PATI3.SA": {
+   "isin": "BRPATIACNOR6"
+  },
+  "PATI4.SA": {
+   "isin": "BRPATIACNPR3"
+  },
+  "PCAR3.SA": {
+   "isin": "BRPCARACNOR3"
+  },
+  "PCAR4.SA": {
+   "isin": "BRPCARACNPR0"
+  },
+  "PDTC3.SA": {
+   "isin": "BRPDTCACNOR3"
+  },
+  "PEAB3.SA": {
+   "isin": "BRPEABACNOR3"
+  },
+  "PEAB4.SA": {
+   "isin": "BRPEABACNPR0"
+  },
+  "PETR4.SA": {
+   "isin": "BRPETRACNPR6"
+  },
+  "PETZ3.SA": {
+   "isin": "BRPETZACNOR2"
+  },
+  "PFRM3.SA": {
+   "isin": "BRPFRMACNOR1"
+  },
+  "PGMN3.SA": {
+   "isin": "BRPGMNACNOR8"
+  },
+  "PLAS3.SA": {
+   "isin": "BRPLASACNOR2"
+  },
+  "PNVL3.SA": {
+   "isin": "BRPNVLACNOR9"
+  },
+  "POMO4.SA": {
+   "isin": "BRPOMOACNPR7"
+  },
+  "POSI3.SA": {
+   "isin": "BRPOSIACNOR9"
+  },
+  "PRIO3.SA": {
+   "isin": "BRPRIOACNOR1"
+  },
+  "PRML3.SA": {
+   "isin": "BRPRMLACNOR9"
+  },
+  "PRNR3.SA": {
+   "isin": "BRPRNRACNOR4"
+  },
+  "PTBL3.SA": {
+   "isin": "BRPTBLACNOR8"
+  },
+  "PTNT3.SA": {
+   "isin": "BRPTNTACNOR6"
+  },
+  "PTNT4.SA": {
+   "isin": "BRPTNTACNPR3"
+  },
+  "QGEP3.SA": {
+   "isin": "BRQGEPACNOR8"
+  },
+  "RADL3.SA": {
+   "isin": "BRRADLACNOR0"
+  },
+  "RAIL3.SA": {
+   "isin": "BRRAILACNOR9"
+  },
+  "RANI3.SA": {
+   "isin": "BRRANIACNOR5"
+  },
+  "RAPT4.SA": {
+   "isin": "BRRAPTACNPR4"
+  },
+  "RCSL3.SA": {
+   "isin": "BRRCSLACNOR4"
+  },
+  "RCSL4.SA": {
+   "isin": "BRRCSLACNPR1"
+  },
+  "RDNI3.SA": {
+   "isin": "BRRDNIACNOR9"
+  },
+  "RDOR3.SA": {
+   "isin": "BRRDORACNOR8"
+  },
+  "RENT3.SA": {
+   "isin": "BRRENTACNOR4"
+  },
+  "RLOG3.SA": {
+   "isin": "BRRLOGACNOR4"
+  },
+  "ROMI3.SA": {
+   "isin": "BRROMIACNOR8"
+  },
+  "RRRP3.SA": {
+   "isin": "BRRRRPACNOR5"
+  },
+  "RSUL4.SA": {
+   "isin": "BRRSULACNPR3"
+  },
+  "RUMO3.SA": {
+   "isin": "BRRUMOACNOR3"
+  },
+  "SAPR11.SA": {
+   "isin": "BRSAPRCDAM13"
+  },
+  "SAPR4.SA": {
+   "isin": "BRSAPRACNPR6"
+  },
+  "SBFG3.SA": {
+   "isin": "BRSBFGACNOR1"
+  },
+  "SBSP3.SA": {
+   "isin": "BRSBSPACNOR5"
+  },
+  "SCAR3.SA": {
+   "isin": "BRSCARACNOR7"
+  },
+  "SEDU3.SA": {
+   "isin": "BRSEDUACNOR1"
+  },
+  "SEER3.SA": {
+   "isin": "BRSEERACNOR5"
+  },
+  "SEQL3.SA": {
+   "isin": "BRSEQLACNOR2"
+  },
+  "SGAS4.SA": {
+   "isin": "BRSGASACNPR3"
+  },
+  "SHOW3.SA": {
+   "isin": "BRSHOWACNOR7"
+  },
+  "SHUL4.SA": {
+   "isin": "BRSHULACNPR4"
+  },
+  "SIMH3.SA": {
+   "isin": "BRSIMHACNOR0"
+  },
+  "SLCE3.SA": {
+   "isin": "BRSLCEACNOR2"
+  },
+  "SMFT3.SA": {
+   "isin": "BRSMFTACNOR1"
+  },
+  "SMTO3.SA": {
+   "isin": "BRSMTOACNOR3"
+  },
+  "SNSL3.SA": {
+   "isin": "BRSNSLACNOR9"
+  },
+  "SOJA3.SA": {
+   "isin": "BRSOJAACNOR9"
+  },
+  "SOND5.SA": {
+   "isin": "BRSONDACNPA8"
+  },
+  "SOND6.SA": {
+   "isin": "BRSONDACNPB6"
+  },
+  "SPRI3.SA": {
+   "isin": "BRSPRIACNOR2"
+  },
+  "SQIA3.SA": {
+   "isin": "BRSQIAACNOR6"
+  },
+  "SSBR3.SA": {
+   "isin": "BRSSBRACNOR1"
+  },
+  "STBP11.SA": {
+   "isin": "BRSTBPCDAM10"
+  },
+  "STBP3.SA": {
+   "isin": "BRSTBPACNOR3"
+  },
+  "SUZB3.SA": {
+   "isin": "BRSUZBACNOR0"
+  },
+  "SUZB5.SA": {
+   "isin": "BRSUZBACNPA3"
+  },
+  "SYNE3.SA": {
+   "isin": "BRSYNEACNOR2"
+  },
+  "TAEE11.SA": {
+   "isin": "BRTAEECDAM10"
+  },
+  "TASA4.SA": {
+   "isin": "BRTASAACNPR4"
+  },
+  "TBLE3.SA": {
+   "isin": "BRTBLEACNOR2"
+  },
+  "TCSA3.SA": {
+   "isin": "BRTCSAACNOR3"
+  },
+  "TECN3.SA": {
+   "isin": "BRTECNACNOR6"
+  },
+  "TELB4.SA": {
+   "isin": "BRTELBACNPR9"
+  },
+  "TEND3.SA": {
+   "isin": "BRTENDACNOR4"
+  },
+  "TERI3.SA": {
+   "isin": "BRTERIACNOR4"
+  },
+  "TESA3.SA": {
+   "isin": "BRTESAACNOR9"
+  },
+  "TFCO4.SA": {
+   "isin": "BRTFCOACNPR8"
+  },
+  "TGMA3.SA": {
+   "isin": "BRTGMAACNOR7"
+  },
+  "TIBR5.SA": {
+   "isin": "BRTIBRACNPA3"
+  },
+  "TIET11.SA": {
+   "isin": "BRTIETCDAM15"
+  },
+  "TIMP3.SA": {
+   "isin": "BRTIMPACNOR1"
+  },
+  "TIMS3.SA": {
+   "isin": "BRTIMSACNOR5"
+  },
+  "TKNO4.SA": {
+   "isin": "BRTKNOACNPR5"
+  },
+  "TOTS3.SA": {
+   "isin": "BRTOTSACNOR8"
+  },
+  "TOYB3.SA": {
+   "isin": "BRTOYBACNOR4"
+  },
+  "TOYB4.SA": {
+   "isin": "BRTOYBACNPR1"
+  },
+  "TRIS3.SA": {
+   "isin": "BRTRISACNOR4"
+  },
+  "TRPL4.SA": {
+   "isin": "BRTRPLACNPR1"
+  },
+  "TUPY3.SA": {
+   "isin": "BRTUPYACNOR1"
+  },
+  "UCAS3.SA": {
+   "isin": "BRUCASACNOR1"
+  },
+  "UGPA3.SA": {
+   "isin": "BRUGPAACNOR8"
+  },
+  "UNIP6.SA": {
+   "isin": "BRUNIPACNPB8"
+  },
+  "USIM5.SA": {
+   "isin": "BRUSIMACNPA6"
+  },
+  "VAGR3.SA": {
+   "isin": "BRVAGRACNOR2"
+  },
+  "VALE3.SA": {
+   "isin": "BRVALEACNOR0"
+  },
+  "VALE5.SA": {
+   "isin": "BRVALEACNPA3"
+  },
+  "VAMO3.SA": {
+   "isin": "BRVAMOACNOR7"
+  },
+  "VBBR3.SA": {
+   "isin": "BRVBBRACNOR1"
+  },
+  "VIIA3.SA": {
+   "isin": "BRVIIAACNOR7"
+  },
+  "VITT3.SA": {
+   "isin": "BRVITTACNOR4"
+  },
+  "VIVA3.SA": {
+   "isin": "BRVIVAACNOR0"
+  },
+  "VIVT3.SA": {
+   "isin": "BRVIVTACNOR0"
+  },
+  "VIVT4.SA": {
+   "isin": "BRVIVTACNPR7"
+  },
+  "VLID3.SA": {
+   "isin": "BRVLIDACNOR5"
+  },
+  "VULC3.SA": {
+   "isin": "BRVULCACNOR2"
+  },
+  "VVAR11.SA": {
+   "isin": "BRVVARCDAM10"
+  },
+  "VVAR3.SA": {
+   "isin": "BRVVARACNOR1"
+  },
+  "WEGE3.SA": {
+   "isin": "BRWEGEACNOR0"
+  },
+  "WEST3.SA": {
+   "isin": "BRWESTACNOR3"
+  },
+  "WHRL4.SA": {
+   "isin": "BRWHRLACNPR2"
+  },
+  "WLMM4.SA": {
+   "isin": "BRWLMMACNPR3"
+  },
+  "YDUQ3.SA": {
+   "isin": "BRYDUQACNOR3"
+  },
+  "ZAMP3.SA": {
+   "isin": "BRZAMPACNOR5"
+  }
+ }
+}

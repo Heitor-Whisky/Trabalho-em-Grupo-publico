@@ -1,0 +1,8 @@
+﻿scenario,observations,companies,reference_first,reference_last
+main,5344,175,2012-09-30,2025-12-31
+crescimento_ttm_no_corte,5344,175,2012-09-30,2025-12-31
+sem_maturacao,6056,181,2011-12-31,2025-12-31
+ampliado_obrigatorio,5253,174,2012-09-30,2025-12-31
+sem_exigencia_negociacao_nos_extremos,5377,176,2012-09-30,2025-12-31
+idade_maxima_120_dias,5108,174,2012-12-31,2025-12-31
+referencias_2012_2024,4654,170,2012-12-31,2024-12-31

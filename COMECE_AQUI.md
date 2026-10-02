@@ -2,9 +2,11 @@
 
 ## Quero iniciar os exercícios de regressão em painel
 
-**Base atual: [base didática v4 para Gretl](data/exports/mestrado_didatico_v4_sobre_v10d_20261002/base_gretl.csv).** São 5.336 observações de 178 companhias, derivadas do painel v10d. O modelo e a amostra são os mesmos da v3. A v4 acrescenta os crescimentos em base única de receita, EBIT, lucro e FCO, como colunas informativas com a data em que cada valor era conhecido, e novos cenários de sensibilidade. Veja o [LEIA_ME](data/exports/mestrado_didatico_v4_sobre_v10d_20261002/LEIA_ME_BASE_DIDATICA_V4.md).
+**Base atual: [base didática v5 para Gretl](data/exports/mestrado_didatico_v5_datas_comuns_20261002/base_gretl.csv).** São 5.344 observações de 175 companhias em 53 datas de formação comuns (fim de cada trimestre, de março de 2013 a março de 2026), derivadas do painel v10d. Cada linha usa a demonstração mais recente recebida pela CVM até a data e o retorno dos 3 meses seguintes. Traz os modelos básico (ROA, PL/ativo, tamanho) e ampliado (+ FCO/ativo, crescimento da receita, dívida/ativo), a amostra comum (`complete_expanded`) e a divisão temporal (`split`). Veja o [LEIA_ME](data/exports/mestrado_didatico_v5_datas_comuns_20261002/LEIA_ME_BASE_DIDATICA_V5.md) e a [avaliação que motivou a mudança](docs/pesquisa/ADEQUACAO_BASE_MESTRADO.md).
 
-Base anterior: a [v3 sobre a v10b](data/exports/mestrado_didatico_v3_sobre_v10b_20261001/LEIA_ME_BASE_DIDATICA_V3.md), com a mesma amostra principal.
+Base anterior: a [v4 sobre a v10d](data/exports/mestrado_didatico_v4_sobre_v10d_20261002/LEIA_ME_BASE_DIDATICA_V4.md), com datas de evento (5.336 observações).
+
+Antes dela, a [v3 sobre a v10b](data/exports/mestrado_didatico_v3_sobre_v10b_20261001/LEIA_ME_BASE_DIDATICA_V3.md).
 
 Bases anteriores: a base didática v2 (4.499 observações de 177 companhias, derivada da v9) e a primeira entrega didática foram aposentadas na limpeza de 01/10/2026. Ficaram a base principal da v2 (`data/exports/mestrado_didatico_v2_20260927/base_principal.parquet`) e os registros de validação. O [guia de reprodução da v2](docs/pesquisa/BASE_DIDATICA_V2.md) e o [registro da limpeza](data/maintenance/limpeza_20261001/LEIA_ME.md) dizem o que foi retirado.
 

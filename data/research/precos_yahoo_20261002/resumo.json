@@ -1,0 +1,21 @@
+{
+  "snapshot": "data\\research\\precos_yahoo_20261002\\workspace\\snapshots\\e73592f35b39f7a28156b8cac6a0003bfcc978c8eb6af0c7c2d03883d6df832a\\20261002T164733382122Z-5bb2bd36",
+  "symbols": 220,
+  "rows": 772382,
+  "first": "2010-01-04",
+  "last": "2026-10-01",
+  "status": [
+    {
+      "status": "observed",
+      "len": 220
+    },
+    {
+      "status": "no_price_history_returned",
+      "len": 1
+    },
+    {
+      "status": "provider_symbol_not_found",
+      "len": 128
+    }
+  ]
+}

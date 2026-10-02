@@ -10,6 +10,7 @@ Estas pastas registram a evolução da coleta e das definições; não são uma 
 | `round12` | DFP 2010 tratado com o mesmo parser e a mesma identidade histórica (v10b) |
 | `round6` | Quebras contábeis externas (`accounting_breaks_v1.json`) |
 | `round9` | Fontes primárias citadas no dicionário (ex.: `sources/weg_df2023.pdf`, base do mapeamento da WEG) |
+| `precos_yahoo_20261002` | Preços ajustados diários do Yahoo (220 símbolos, 2010–2026) e capturas locais; insumo dos retornos da base didática v5. [LEIA_ME](precos_yahoo_20261002/LEIA_ME.md) |
 
 ## Histórico
 

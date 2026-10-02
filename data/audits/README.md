@@ -7,6 +7,8 @@ Cada pasta registra uma etapa: configurações, rodadas, travas e decisões. A e
 | Pasta | Conteúdo | Papel hoje |
 |---|---|---|
 | `contrato_por_observacao_20261002` | Contrato de dependências por observação: 554 companhia-rodadas idênticas às da v10d; pico de 14,9 para 7,2 GB. [LEIA_ME](contrato_por_observacao_20261002/LEIA_ME.md) | Verificação do código vigente do contrato |
+| `formacao_v5_20261002` | Painel de formação por datas comuns e retornos trimestrais a partir dos preços do Yahoo (13.714 companhia-datas, 60 datas). [configuração](formacao_v5_20261002/formacao.json) | Insumo da base didática v5 |
+| `didatico_v5_20261002` | Metadados de linhagem das regressoras da v5 e trava de regressão da v4 com o código novo (12 tabelas idênticas). | Insumo e verificação da base didática v5 |
 | `didatico_v4_20261002` | Metadados de disponibilidade do crescimento em base única para a base didática v4. [script](didatico_v4_20261002/preparar_metadados.py) | Insumo da base didática v4 |
 | `v10e_20261002` | Validação externa: leitura independente com o GetDFPData2 sobre os mesmos ZIPs (0 inexplicadas) e amostra de 166 valores no Status Invest (0 inexplicadas). [LEIA_ME](v10e_20261002/LEIA_ME.md) | Evidência de validação da v10d |
 | `v10d_20261001` | Catálogo de rótulos v2, dicionários e contrato v10d, rodadas `pit_completo` e `restated_completo` (integrado por companhia, reintegrado e lacunas), trava e reclassificações, `executar_limitado.py` | **Rodadas vigentes** (PIT e reapresentado). As etapas intermediárias e a linhagem duplicada da regeneração saíram na limpeza de 02/10/2026. |
