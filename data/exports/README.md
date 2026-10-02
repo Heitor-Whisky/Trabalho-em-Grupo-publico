@@ -6,6 +6,7 @@
 | `v10c_20261001`, `v10b_20260930`, `v10a_20260930` | Releases anteriores da v10, com LEIA_ME, configuração do Excel e manifesto |
 | `ttm_integrado_20260926` | v9: TTM por trimestres aceitos (linha de base da v10). [LEIA_ME](ttm_integrado_20260926/LEIA_ME_TTM.md) |
 | `mestrado_didatico_v3_sobre_v10b_20261001` | Base didática oficial (5.336 observações). [LEIA_ME](mestrado_didatico_v3_sobre_v10b_20261001/LEIA_ME_BASE_DIDATICA_V3.md) |
+| `mestrado_didatico_v4_sobre_v10d_20261002` | Base didática v4 sobre a v10d, em conferência: amostra principal idêntica à v3 e crescimentos em base única com data de conhecimento. [LEIA_ME](mestrado_didatico_v4_sobre_v10d_20261002/LEIA_ME_BASE_DIDATICA_V4.md) |
 | `mestrado_didatico_v3_20260930`, `mestrado_didatico_v2_20260927`, `mestrado_didatico_20260926_final` | Bases didáticas anteriores (parcialmente aposentadas) |
 | `mestrado_20260916_200025` | Extração operacional original: seleção congelada (`painel_validado_v4/empresas_277.parquet`), CVM, B3, Yahoo, liquidez |
 | `painel_unificado_20260926` | Restos da v8 (navegação e visual) |
