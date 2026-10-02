@@ -41,7 +41,7 @@ A v10d é a [v10c](../v10c_20261001/LEIA_ME_V10C.md) com indicadores adicionais,
 
 **5. Variante reapresentada refeita.** No modo reapresentado, quando mais de um documento publica a mesma janela, vence o demonstrativo mais recente (data de referência) e, no empate, o arquivado por último.
 - **Exemplo:** antes, o DFP 2011 da São Paulo Turismo, reapresentado em 2014, vencia o comparativo do DFP 2012. Agora o crescimento de 2012 dá +3,7%, o mesmo do DFP 2012, e não −0,9%.
-- **Alcance contra a v10c:** 135 células principais mudam, todas por essa regra; 124 envolvem documentos reapresentados tardiamente. As outras 11 são saldos de dezembro, que passam do comparativo de um ITR reapresentado tarde para o DFP.
+- **Alcance contra a v10c:** 135 células principais mudam, todas por essa regra; 124 envolvem documentos reapresentados tardiamente. As outras 11 são saldos de dezembro: na v10c vencia o comparativo de um ITR do ano seguinte reapresentado depois do DFP; agora vence o DFP, o demonstrativo mais recente.
 
 ## Resultado (base completa, 14.106 observações)
 
@@ -101,6 +101,7 @@ O ganho de Capex vem principalmente do catálogo de rótulos: são 2.635 valores
   - No modo reapresentado, essas variáveis ficam nulas por definição.
 - **Denominadores não positivos.** Crescimentos com ano anterior zero ou negativo ficam nulos, sem reparo por valor absoluto. Isso pesa no lucro e no FCO.
 - **Ordenação no reapresentado.** Vence o demonstrativo mais recente. Uma reapresentação tardia de um documento antigo pode trazer correções que o demonstrativo seguinte não incorporou; a regra prioriza a base do demonstrativo mais recente, coerente com o uso da variante para comparar níveis.
+- **Critério de reapresentação tardia.** A salvaguarda do crescimento em base única (`reapresentacao_tardia_do_documento`) compara cada documento só com o documento do mesmo tipo do ano seguinte. Um ITR reapresentado depois do DFP, por exemplo, não entra nesse critério; a ordenação do reapresentado já trata esse caso nos níveis.
 - **ST_CONTA_FIXA.** Não foi incorporado: só 43 lacunas internas se devem a rótulo, abaixo do limite de 100 combinado no plano.
 - **Excel.** As abas Cobertura, Lacunas e Comparação descrevem o PIT. A aba PIT x reapresentado resume as variáveis com coluna `*_restated`.
 
