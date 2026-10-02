@@ -3,7 +3,7 @@
 | Pasta/arquivo | Responsabilidade | Regra |
 |---|---|---|
 | `COMECE_AQUI.md` | Entrada para o pesquisador | Aponta à entrega vigente |
-| `ENTREGA_FINAL/ATUAL` | Consulta e reprodução da v5 | Links, sem duplicar bases |
+| `ENTREGA_FINAL/ATUAL` | Consulta e reprodução da entrega vigente (v10d) | Links, sem duplicar bases |
 | `ENTREGA_FINAL/HISTORICO` | Comparadores e histórico | Não confundir com a versão atual |
 | `marketdata/` e `ui/` | Código produtivo e interface | Manter caminhos do pacote |
 | `tests/` | Testes automatizados | Executar isoladamente, sem dados reais novos |
@@ -13,13 +13,24 @@
 | `data/raw`, `data/generations`, `data/current.json` | Fontes e geração operacional | Ponteiro define a geração ativa |
 | `data/research` | Rodadas da pesquisa e insumos compartilhados | Não apagar por idade |
 | `data/exports` | Entregas operacionais e derivados | Bases canônicas com manifestos |
-| `data/audits` | Evidências, correções e candidatas | Índice distingue entrega atual e histórico |
+| `data/audits` | Evidências, correções e candidatas; uma pasta por release (`v10a_20260929` … `v10d_20261001`) com configurações, rodadas e travas | [Índice](../../data/audits/README.md) distingue entrega atual e histórico |
 | `data/maintenance` | Limpezas, mudanças de localização, inventários | Registro de cada manutenção |
 | `data/work/ativo` | Novos rascunhos e trabalhos temporários | Um diretório identificado por tarefa |
 | `data/work/arquivo` | Rascunhos e auxiliares retirados da raiz | Não é rotina produtiva nem checkpoint atual |
 | `.test_runs/round11_env` | Ambiente Python validado | Preservar apesar do nome |
 | `.git`, `.Rprofile`, `.vscode`, `*.egg-info` | Versionamento e integração do ambiente | Não tratar como lixo |
 | Excel e referências na raiz | Caminhos históricos/salvos em receitas | Mantidos; acesso amigável pela entrega |
+
+## Execuções pesadas
+
+Uma rodada completa (regeneração, reintegração e lacunas das 277 companhias) ocupa 19–21 GB e pode passar de 10 GB de memória por processo na reintegração. Em 02/10/2026, duas rodadas simultâneas travaram a máquina. Regras:
+
+- **Uma rodada por vez:** antes de iniciar, confira que nenhum `python` remanescente está em execução.
+- **Reintegração com limite:** use `data/audits/v10d_20261001/executar_limitado.py reintegrar <config> --workers 1 --piso 2`. Ele limita os processos sem invalidar os checkpoints e interrompe a execução se a memória livre cair abaixo do piso.
+- **Nada pesado em paralelo:** não leia colunas de linhagem (`calculation_json`) enquanto uma reintegração roda.
+- **Não editar `marketdata/` durante uma rodada:** a regeneração confere os hashes do código.
+- **Exportar `MKL_THREADING_LAYER=sequential`.**
+- **Retomada:** apague só os `*.partial.parquet` gerados pela própria execução interrompida e rode de novo; o checkpoint reaproveita o que foi concluído.
 
 ## Arquivamento físico realizado
 

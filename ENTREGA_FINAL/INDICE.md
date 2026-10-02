@@ -1,7 +1,7 @@
 # Índice da entrega
 
-1. **[ATUAL](ATUAL/LEIA_ME.md):** painel único v9, arquivos canônicos, diagnóstico e comandos.
-2. **[HISTÓRICO](HISTORICO/LEIA_ME.md):** v4, v3, A/B e evolução da pesquisa.
+1. **[ATUAL](ATUAL/LEIA_ME.md):** painel único v10d (PIT, colunas reapresentadas e ICPC 09), arquivos canônicos, diagnóstico e comandos.
+2. **[HISTÓRICO](HISTORICO/LEIA_ME.md):** v10c, v10b, v10a, v9, v4, v3, A/B e evolução da pesquisa.
 3. **[Catálogo legível por programa](catalogo.json):** caminhos canônicos da versão corrente.
 4. **[Organização e retenção](../docs/operacao/ORGANIZACAO.md):** o que pode ser movido ou retirado.
 

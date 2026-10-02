@@ -1,0 +1,35 @@
+# Auditorias e correções
+
+Cada pasta registra uma etapa: configurações, rodadas, travas e decisões. A entrega vigente é a **v10d** ([catálogo](../../ENTREGA_FINAL/catalogo.json), [LEIA_ME](../exports/v10d_20261001/LEIA_ME_V10D.md)).
+
+## Releases da v10
+
+| Pasta | Conteúdo | Papel hoje |
+|---|---|---|
+| `v10d_20261001` | Catálogo de rótulos v2, dicionários e contrato v10d, rodadas `pit_completo` e `restated_completo`, trava e reclassificações, `executar_limitado.py` | **Rodadas vigentes** (PIT e reapresentado) |
+| `v10c_20261001` | Variante reapresentada (configurações), etapa ICPC 09 (`icpc09_completo`) | ICPC 09 usado pela entrega v10d; a rodada reapresentada foi removida e substituída pela da v10d |
+| `v10b_20260930` | DFP 2010 como histórico, catálogo de datas v2, documentos e contas candidatas v10b, `completo2` | **Insumos vigentes** (documentos, controles, contas das etapas básica e legada); `completo2` é a base da trava PIT |
+| `v10a_20260929` | Corte adiado, crescimento entre observações, ano fiscal fora de dezembro; política B v10a e contrato v10a | Política de comparabilidade vigente (`policy_B_v10a.json`) |
+
+## Insumos das rodadas vigentes (não mover nem apagar)
+
+As configurações da v10d apontam para estas pastas anteriores:
+
+- `flexibilidade_fundamentos_B_20260926`: dicionários base das etapas e a política de comparabilidade registrada nelas; a rodada usa `v10a_20260929/policy_B_v10a.json`.
+- `heranca_escopo_final_B_20260926`: política de herança de escopo (`scope_policy.json`) e regras de controle documental.
+- `consistencia_series_B_20260926`: contas e evidência documentais (`documentary_accounts`, `documentary_evidence`) e o contrato de dependências da integração.
+- `politicas_ab_20260918`: valores divulgados (`disclosed_values`).
+- `continuidade_fundamentos_B_20260918`, `recuperacao_cobertura_B_20260926`, `fundamentos_abrangente_B_20260918` e `lacunas_fundamentos_B_20260918`: evidência de precisão documentada (`precision_evidence`). Além disso, `continuidade_fundamentos_B_20260918/excel_aux_mestrado` alimenta a aba Empresas do Excel.
+
+Antes de mover ou apagar qualquer pasta aqui, procure o nome dela nas configurações vigentes (`data/audits/v10d_20261001/*.json`) e nos manifestos. Ver também [retenção](../../docs/operacao/RETENCAO.md).
+
+## Bases de comparação
+
+- `lacunas_v9_20260929`: censo de lacunas da v9 (linha de base da v10a).
+- `comparacao_publica_20260917`: comparação pública anterior, com o código de ferramentas externas (GetDFPData2, brasa, brFinance, Global-Data-Finance); os resultados foram retirados em limpezas.
+
+## Histórico
+
+`aderencia_didatica_20260927`, `avaliacao_contrato_20260918`, `consistencia_mestrado_20260926`, `correcao_fundamentos_B_20260918`, `correcoes_comparativas_20260917`, `fechamento_ab_20260918`, `fundamentos_basicos_B_20260918`, `heranca_escopo_B_20260926`, `piloto_evidencia_documental_20260918`, `revisao_cobertura_ttm_ebitda_20260917`, `revisao_rotas_ttm_20260917`, `validacao_academica_v9_20260926` e `configs` registram etapas anteriores à v10. A descrição de cada uma está nos relatórios dessas etapas e em [docs/CATALOGO.md](../../docs/CATALOGO.md).
+
+Limpezas e o que foi retirado: [data/maintenance](../maintenance/README.md).

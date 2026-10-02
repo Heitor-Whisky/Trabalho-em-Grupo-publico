@@ -1,20 +1,22 @@
 {
   "schema_version": 2,
-  "status": "candidate_v9_single_panel_accepted_series",
-  "canonical_delivery": "data/exports/ttm_integrado_20260926",
-  "excel": "PAINEL_FUNDAMENTOS_MESTRADO_v9.xlsx",
-  "panel": "data/exports/ttm_integrado_20260926/painel_fundamentos.parquet",
-  "analytical_long": "data/exports/ttm_integrado_20260926/run/analytical_long.parquet",
-  "report": "data/exports/ttm_integrado_20260926/LEIA_ME_TTM.md",
-  "usage": "data/exports/ttm_integrado_20260926/LEIA_ME_TTM.md",
+  "status": "current_v10d_pit_restated_icpc09",
+  "canonical_delivery": "data/exports/v10d_20261001",
+  "excel": "PAINEL_FUNDAMENTOS_MESTRADO_v10d.xlsx",
+  "panel": "data/exports/v10d_20261001/painel_fundamentos.parquet",
+  "analytical_long": "data/audits/v10d_20261001/pit_completo/reintegrado/analytical_long.parquet",
+  "report": "data/exports/v10d_20261001/LEIA_ME_V10D.md",
+  "usage": "ENTREGA_FINAL/ATUAL/LEIA_ME.md",
   "previous_v4": "data/audits/recuperacao_cobertura_B_20260926",
   "historical_AB": "data/audits/fechamento_ab_20260918",
-  "runtime": ".test_runs/round11_env/Scripts/python.exe",
+  "runtime": "C:/Users/hcarr/anaconda3/envs/P314/python.exe",
   "active_generation_pointer": "data/current.json",
   "cleanup_record": "data/maintenance/consolidacao_20260926/RELATORIO_CONSOLIDACAO.md",
   "cleanup_records": [
+    "data/maintenance/consolidacao_20260926/RELATORIO_CONSOLIDACAO.md",
     "data/maintenance/limpeza_20260926/RELATORIO_LIMPEZA.md",
-    "data/maintenance/consolidacao_20260926/RELATORIO_CONSOLIDACAO.md"
+    "data/maintenance/limpeza_20261001/LEIA_ME.md",
+    "data/maintenance/limpeza_20261002/LEIA_ME.md"
   ],
   "navigation": "ENTREGA_FINAL/ATUAL/LEIA_ME.md",
   "history_navigation": "ENTREGA_FINAL/HISTORICO/LEIA_ME.md",
@@ -22,5 +24,15 @@
   "organization_record": "data/maintenance/organizacao_projeto_20260926/RELATORIO_ORGANIZACAO.md",
   "previous_v7": "data/audits/heranca_escopo_final_B_20260926",
   "previous_v5": "data/audits/flexibilidade_fundamentos_B_20260926",
-  "previous_v8": "data/exports/painel_unificado_20260926"
+  "previous_v8": "data/exports/painel_unificado_20260926",
+  "panel_restated": "data/exports/v10d_20261001/painel_reapresentado.parquet",
+  "analytical_long_restated": "data/audits/v10d_20261001/restated_completo/reintegrado/analytical_long.parquet",
+  "runtime_notes": "docs/operacao/DEPENDENCIAS_P314.md; exportar MKL_THREADING_LAYER=sequential; reintegrar com data/audits/v10d_20261001/executar_limitado.py (1 processo)",
+  "variants_doc": "docs/pesquisa/VARIANTES_PIT_RESTATED.md",
+  "gaps_doc": "docs/pesquisa/LACUNAS_INTERNAS.md",
+  "didactic_base": "data/exports/mestrado_didatico_v3_sobre_v10b_20261001",
+  "previous_v10c": "data/exports/v10c_20261001",
+  "previous_v10b": "data/exports/v10b_20260930",
+  "previous_v10a": "data/exports/v10a_20260930",
+  "previous_v9": "data/exports/ttm_integrado_20260926"
 }
