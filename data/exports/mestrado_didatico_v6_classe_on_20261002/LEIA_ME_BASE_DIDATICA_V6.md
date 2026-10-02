@@ -1,6 +1,6 @@
 # Base didática v6: ação ON primeiro, liquidez medida na formação e Ibovespa (02/10/2026)
 
-**Esta é a base didática oficial**, adotada em 02/10/2026. A anterior é a [v5](../mestrado_didatico_v5_datas_comuns_20261002/LEIA_ME_BASE_DIDATICA_V5.md), que tem as mesmas datas de formação e as mesmas regressoras e escolhia o papel pelo volume.
+**Substituída em 02/10/2026 pela [v7](../mestrado_didatico_v7_20261002/LEIA_ME_BASE_DIDATICA_V7.md)**, que acrescenta a data de 30/06/2026 e o retorno do papel mais negociado; as regras descritas aqui continuam valendo na v7. A anterior é a [v5](../mestrado_didatico_v5_datas_comuns_20261002/LEIA_ME_BASE_DIDATICA_V5.md), que tem as mesmas datas de formação e as mesmas regressoras e escolhia o papel pelo volume.
 
 Abra [base_gretl.csv](base_gretl.csv) no Gretl ou execute [abrir_no_gretl.inp](abrir_no_gretl.inp) a partir desta pasta. O script foi testado no gretlcli: 6.209 linhas, painel montado, 6.117 na amostra comum e 6.209 com o retorno do Ibovespa.
 

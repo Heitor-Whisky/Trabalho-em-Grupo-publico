@@ -5,7 +5,8 @@
 | `v10d_20261001` | **Entrega vigente** (PIT, colunas reapresentadas, ICPC 09). [LEIA_ME](v10d_20261001/LEIA_ME_V10D.md) |
 | `v10c_20261001`, `v10b_20260930`, `v10a_20260930` | Releases anteriores da v10, com LEIA_ME, configuração do Excel e manifesto |
 | `ttm_integrado_20260926` | v9: TTM por trimestres aceitos (linha de base da v10). [LEIA_ME](ttm_integrado_20260926/LEIA_ME_TTM.md) |
-| `mestrado_didatico_v6_classe_on_20261002` | **Base didática oficial** (6.209 observações, 187 companhias, 53 datas de formação comuns): papel ON primeiro, liquidez medida na formação, Ibovespa e macrossetor. [LEIA_ME](mestrado_didatico_v6_classe_on_20261002/LEIA_ME_BASE_DIDATICA_V6.md) |
+| `mestrado_didatico_v7_20261002` | **Base didática oficial** (6.378 observações, 187 companhias, 54 datas até junho de 2026): v6 + data de 30/06/2026 e retorno do papel mais negociado como sensibilidade. [LEIA_ME](mestrado_didatico_v7_20261002/LEIA_ME_BASE_DIDATICA_V7.md) |
+| `mestrado_didatico_v6_classe_on_20261002` | Base didática anterior (6.209 observações até março de 2026): papel ON primeiro, liquidez medida na formação, Ibovespa e macrossetor. [LEIA_ME](mestrado_didatico_v6_classe_on_20261002/LEIA_ME_BASE_DIDATICA_V6.md) |
 | `mestrado_didatico_v5_datas_comuns_20261002` | Base didática anterior (5.344 observações), com o papel escolhido por volume. [LEIA_ME](mestrado_didatico_v5_datas_comuns_20261002/LEIA_ME_BASE_DIDATICA_V5.md) |
 | `mestrado_didatico_v4_sobre_v10d_20261002` | Base didática anterior, com datas de evento (5.336 observações). [LEIA_ME](mestrado_didatico_v4_sobre_v10d_20261002/LEIA_ME_BASE_DIDATICA_V4.md) |
 | `mestrado_didatico_v3_sobre_v10b_20261001` | Base didática anterior, sobre a v10b, com a mesma amostra principal. [LEIA_ME](mestrado_didatico_v3_sobre_v10b_20261001/LEIA_ME_BASE_DIDATICA_V3.md) |

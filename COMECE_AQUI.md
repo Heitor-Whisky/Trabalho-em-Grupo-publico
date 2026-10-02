@@ -2,7 +2,9 @@
 
 ## Quero iniciar os exercícios de regressão em painel
 
-**Base atual: [base didática v6 para Gretl](data/exports/mestrado_didatico_v6_classe_on_20261002/base_gretl.csv).** São 6.209 observações de 187 companhias em 53 datas de formação comuns (fim de cada trimestre, de março de 2013 a março de 2026), derivadas do painel v10d. Cada linha usa a demonstração mais recente recebida pela CVM até a data, o papel ON da companhia (PN quando a ON não passa na liquidez, Unit por último) e o retorno dos 3 meses seguintes, com o Ibovespa nas mesmas datas. Traz os modelos básico (ROA, PL/ativo, tamanho) e ampliado (+ FCO/ativo, crescimento da receita, dívida/ativo), a amostra comum (`complete_expanded`), a divisão temporal (`split`) e o macrossetor. Veja o [LEIA_ME](data/exports/mestrado_didatico_v6_classe_on_20261002/LEIA_ME_BASE_DIDATICA_V6.md).
+**Base atual: [base didática v7 para Gretl](data/exports/mestrado_didatico_v7_20261002/base_gretl.csv).** São 6.378 observações de 187 companhias em 54 datas de formação comuns (fim de cada trimestre, de março de 2013 a junho de 2026), derivadas do painel v10d. Cada linha usa a demonstração mais recente recebida pela CVM até a data, o papel ON da companhia (PN quando a ON não passa na liquidez, Unit por último) e o retorno dos 3 meses seguintes, com o Ibovespa e o retorno do papel mais negociado como alternativas. Traz os modelos básico (ROA, PL/ativo, tamanho) e ampliado (+ FCO/ativo, crescimento da receita, dívida/ativo), a amostra comum (`complete_expanded`), a divisão temporal (`split`) e o macrossetor. A data de 30/06/2026 usa o DFP 2025 (marca `beyond_horizon`). Veja o [LEIA_ME](data/exports/mestrado_didatico_v7_20261002/LEIA_ME_BASE_DIDATICA_V7.md) e o da [v6](data/exports/mestrado_didatico_v6_classe_on_20261002/LEIA_ME_BASE_DIDATICA_V6.md), que descreve as regras.
+
+Base anterior: a [v6](data/exports/mestrado_didatico_v6_classe_on_20261002/LEIA_ME_BASE_DIDATICA_V6.md), até março de 2026 (6.209 observações).
 
 Base anterior: a [v5](data/exports/mestrado_didatico_v5_datas_comuns_20261002/LEIA_ME_BASE_DIDATICA_V5.md), com o papel escolhido por volume (5.344 observações).
 

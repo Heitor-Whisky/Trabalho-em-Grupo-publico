@@ -89,6 +89,10 @@ def prepare_frame(panel, metadata, cfg):
         d['benchmark_return_pct']=pd.to_numeric(d[f"{bench['return_column']}_{h}m"],errors='coerce')*100
         d['excess_return_pct']=d.return_future_pct-d.benchmark_return_pct
         d['benchmark_available']=_finite(d.benchmark_return_pct)
+    # Alternative returns carried by the panel (e.g. another share of the same company), in percent;
+    # they never select rows: the sample is defined by the main return.
+    for alt in cfg.get('alternative_returns',[]):
+        d[alt['name']]=pd.to_numeric(d[f"{alt['column']}_{h}m"],errors='coerce')*100
     d['entry_adjusted_close']=d[f'entry_adjusted_{h}m'];d['exit_adjusted_close']=d[f'exit_adjusted_{h}m']
     endpoints=cfg.get('endpoint_observed_columns')
     if endpoints:d['endpoints_observed']=d[endpoints[0]].eq(True)&d[endpoints[1]].eq(True)
@@ -391,6 +395,7 @@ def execute(config_path):
     cols+=['model_all_known_at_signal','model_any_mixed_scope',f'quality_alerts_{h}m',f'off_calendar_rows_in_path_{h}m','feature_internal_gap','feature_internal_gap_causes',
            'formation_date','next_formation_date','instrument_carried_from','endpoints_observed','split']+['complete_'+k for k in cfg.get('feature_sets',{})]
     if cfg.get('benchmark'):cols+=['benchmark_symbol','benchmark_return_pct','excess_return_pct','benchmark_available']
+    cols+=[a['name'] for a in cfg.get('alternative_returns',[])]
     if groups:cols+=[groups['column']]
     cols=list(dict.fromkeys(c for c in cols if c in sample));sample=sample[cols]
     save('base_principal',sample);save('observacoes_auditadas',audit);save('filtros_perdas',losses)

@@ -276,7 +276,22 @@ def select_instruments(measures, keys, policy):
     return out.with_columns([pl.col(c).cast(t) for c, t in MARKET_TYPES.items()]).sort(KEY)
 
 
-def assemble(panel, prices, dates, maximum_age_days, minimum_symbols, sources=None, candidates=None, policy=None, benchmark_symbol=None, extras=None):
+ALTERNATIVE = ["instrument_id", "ticker", "provider_symbol", "share_class", "selection_reason"]
+ALTERNATIVE_RETURNS = ["return_yahoo_adj", "return_status", "technical_available", "entry_traded", "exit_traded", "entry_adjusted", "exit_adjusted"]
+
+
+def beyond_panel_horizon(formation, panel):
+    """True when the quarter that ended before the formation date is later than the panel's
+    last reference date: its statements are not in the panel, so the latest statement known
+    at that date in the panel is older than what the market already had."""
+    last = panel.select(pl.col("reference_date").cast(pl.String).str.to_date().max()).item()
+    dates = formation["formation_date"].unique().to_list()
+    flag = {d: quarter_end(d, -1) > last for d in dates}
+    return formation.with_columns(pl.col("formation_date").replace_strict(flag, return_dtype=pl.Boolean).alias("beyond_panel_reference_horizon"))
+
+
+def assemble(panel, prices, dates, maximum_age_days, minimum_symbols, sources=None, candidates=None, policy=None, benchmark_symbol=None, extras=None,
+             flag_horizon=False):
     benchmark = None
     if benchmark_symbol:
         benchmark = prices.filter(pl.col("provider_symbol") == benchmark_symbol)
@@ -284,7 +299,10 @@ def assemble(panel, prices, dates, maximum_age_days, minimum_symbols, sources=No
             raise ValueError("Benchmark symbol absent from prices: " + benchmark_symbol)
         prices = prices.filter(pl.col("provider_symbol") != benchmark_symbol)
     formation = select_statements(panel, dates, maximum_age_days)
+    if flag_horizon:
+        formation = beyond_panel_horizon(formation, panel)
     calendar = market_calendar(prices, minimum_symbols)
+    alternative = None
     if candidates is not None:
         # Instrument and liquidity measured at the formation date from provider bars; the
         # statement-time attributes of the v10d panel stay under a v10d_ prefix.
@@ -293,6 +311,10 @@ def assemble(panel, prices, dates, maximum_age_days, minimum_symbols, sources=No
         collide = [c for c in formation.columns if c in set(selection.columns) - set(KEY)] + ["instrument_carried_from"]
         formation = formation.rename({c: "v10d_" + c for c in dict.fromkeys(MARKET + collide)}).join(selection, on=KEY, how="left", validate="1:1")
         formation = formation.with_columns(pl.lit(None, pl.String).alias("instrument_carried_from"))
+        if (policy or {}).get("alternative_class_priority"):
+            # Sensitivity: the same eligible candidates ranked by another class priority
+            # (e.g. one group = most traded share); its own instrument and return, alt_ prefix.
+            alternative = select_instruments(measures, formation.select(KEY), {**policy, "class_priority": policy["alternative_class_priority"]})
         if extras is not None:
             extras["measures"] = measures
     else:
@@ -303,6 +325,13 @@ def assemble(panel, prices, dates, maximum_age_days, minimum_symbols, sources=No
             {"_first": "occurrence_start", "_last": "occurrence_end"})
     returns, renames = build_returns(formation, prices, calendar, sources, benchmark=benchmark)
     merged = formation.join(returns.select(KEY + list(renames)).rename(renames), on=KEY, how="left", validate="1:1")
+    if alternative is not None:
+        frame = formation.select(KEY + ["next_formation_date"]).join(alternative.select(KEY + ["instrument_id", "provider_symbol"]), on=KEY, how="left")
+        alt_returns, alt_names = build_returns(frame, prices, calendar, benchmark=benchmark)
+        keep = [n for n in ALTERNATIVE_RETURNS + (["excess_return"] if benchmark is not None else []) if n in alt_names]
+        merged = (merged.join(alternative.select(KEY + ALTERNATIVE).rename({c: "alt_" + c for c in ALTERNATIVE}), on=KEY, how="left", validate="1:1")
+                  .join(alt_returns.select(KEY + keep).rename({n: "alt_" + alt_names[n] for n in keep}), on=KEY, how="left", validate="1:1")
+                  .with_columns((pl.col("alt_provider_symbol") != pl.col("provider_symbol")).fill_null(False).alias("alt_differs")))
     return merged.sort(KEY), returns.sort(KEY), calendar
 
 
@@ -322,7 +351,8 @@ def execute(config_path):
     candidates = load_candidates(inputs["candidates"]) if policy else None
     extras = {}
     merged, returns, calendar = assemble(panel, prices, dates, cfg["maximum_statement_age_days"], cfg["minimum_symbols_per_day"], sources,
-                                         candidates=candidates, policy=policy, benchmark_symbol=cfg.get("benchmark_symbol"), extras=extras)
+                                         candidates=candidates, policy=policy, benchmark_symbol=cfg.get("benchmark_symbol"), extras=extras,
+                                         flag_horizon=bool(cfg.get("flag_beyond_panel_horizon")))
     out.mkdir(parents=True)
     merged.write_parquet(out / "painel_formacao.parquet", compression="zstd")
     returns.write_parquet(out / "retornos_formacao.parquet", compression="zstd")
@@ -350,6 +380,11 @@ def execute(config_path):
                    "selected_share_class": merged.filter(pl.col("selection_status") == "selected").group_by("share_class").len().sort("share_class").to_dicts(),
                    "candidates_without_yahoo_series": missing.height} if policy else {}),
                **({"benchmark_missing_windows": int((~merged["benchmark_available_3m"].fill_null(False)).sum())} if cfg.get("benchmark_symbol") else {}),
+               **({"alternative_differs_rows": int(merged["alt_differs"].sum()),
+                   "alternative_share_class": merged.filter(pl.col("alt_instrument_id").is_not_null()).group_by("alt_share_class").len().sort("alt_share_class").to_dicts()}
+                  if "alt_differs" in merged.columns else {}),
+               **({"beyond_panel_reference_horizon_dates": sorted(str(d) for d in merged.filter(pl.col("beyond_panel_reference_horizon"))["formation_date"].unique().to_list())}
+                  if cfg.get("flag_beyond_panel_horizon") else {}),
                "config": cfg, "inputs": {str(p): compute_file_sha256(p) for p in inputs.values()}, "code": compute_file_sha256(Path(__file__))}
     (out / "manifest.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2, default=str), encoding="utf8")
     return summary

@@ -184,6 +184,18 @@ def test_assemble_with_policy_and_benchmark():
     assert abs(a["benchmark_return_3m"] - (a["benchmark_exit_adjusted_3m"] / a["benchmark_entry_adjusted_3m"] - 1)) < 1e-12
     b = merged.filter((pl.col("company_id") == "B") & (pl.col("formation_date") == date(2022, 3, 31))).row(0, named=True)
     assert b["ticker"] == "BBB4" and b["selection_reason"] == "pn_fallback"
+    # Volume-first alternative on the same eligible set: PN 50x more traded wins for A.
+    alt, _, _ = assemble(panel, v6_prices(), [date(2022, 3, 31)], 365, 1, candidates=v6_candidates(),
+                         policy={"alternative_class_priority": [["ON", "PN", "PNA", "PNB", "PNC", "PND", "UNT"]]}, benchmark_symbol="^BVSP", flag_horizon=True)
+    a2 = alt.filter(pl.col("company_id") == "A").row(0, named=True)
+    assert a2["ticker"] == "AAA3" and a2["alt_ticker"] == "AAA4" and a2["alt_differs"] and a2["alt_return_status_3m"] == "observed"
+    assert abs(a2["alt_excess_return_3m"] - (a2["alt_return_yahoo_adj_3m"] - a2["benchmark_return_3m"])) < 1e-12
+    b2 = alt.filter(pl.col("company_id") == "B").row(0, named=True)
+    assert b2["alt_ticker"] == "BBB4" and not b2["alt_differs"]
+    # The panel's last reference is 2022-03-31: the 2022-03-31 date (previous quarter 2021-12-31) is inside the horizon.
+    assert not a2["beyond_panel_reference_horizon"]
+    late, _, _ = assemble(panel, v6_prices(), [date(2022, 9, 30)], 365, 1, candidates=v6_candidates(), policy={}, flag_horizon=True)
+    assert late["beyond_panel_reference_horizon"].all()  # quarter ended 2022-06-30 is not in the panel
     # Without the policy keys the original path runs: v10d instrument and the Yahoo span as occurrence.
     plain, _, _ = assemble(panel, v6_prices().filter(pl.col("provider_symbol") != "^BVSP"), [date(2022, 3, 31)], 365, 1)
     assert "selection_reason" not in plain.columns and "benchmark_return_3m" not in plain.columns and "cotahist_occurrence_start" in plain.columns

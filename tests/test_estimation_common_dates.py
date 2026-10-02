@@ -113,6 +113,15 @@ def test_benchmark_excess_return_is_optional_and_can_be_required():
     assert len(s2) == 10 and l2.loc[l2.step.eq("benchmark_unavailable"), "removed"].item() == 1
 
 
+def test_alternative_returns_are_carried_without_selecting_rows():
+    d, m = rows_and_metadata()
+    d["alt_return_yahoo_adj_3m"] = [0.2] * len(d)
+    d.loc[3, "alt_return_yahoo_adj_3m"] = np.nan
+    audit, s, losses = prepare_frame(d, m, config(alternative_returns=[{"name": "return_alt_pct", "column": "alt_return_yahoo_adj"}]))
+    base, s0, _ = prepare_frame(d, m, config())
+    assert len(s) == len(s0) and abs(s.return_alt_pct.dropna().iloc[0] - 20.0) < 1e-12 and s.return_alt_pct.isna().sum() == 1
+
+
 def test_without_new_keys_nothing_changes():
     d, m = rows_and_metadata()
     audit, s, losses = prepare_frame(d, m, config())

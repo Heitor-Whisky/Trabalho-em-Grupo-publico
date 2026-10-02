@@ -22,6 +22,10 @@ A reavaliação dos objetivos levou a mais quatro ajustes, aprovados pelo pesqui
 
 Resultado: 6.209 observações de 187 companhias (12 a mais, nenhuma perdida), amostra comum de 6.117 linhas, construção 2.580 e teste 3.629. Ficam como limitação a sobrevivência no Yahoo (173 dos 500 papéis candidatos sem série) e a escolha da ON em 25 companhias cuja PN é mais de 5 vezes mais negociada.
 
+## Terceira rodada (02/10/2026): base v7
+
+A [v7](../../data/exports/mestrado_didatico_v7_20261002/LEIA_ME_BASE_DIDATICA_V7.md) acrescenta à v6 a data de formação de 30/06/2026 (marcada, porque o painel ainda não tem os ITR de 2026) e o retorno do papel mais negociado como sensibilidade à regra ON. Resultado: 6.378 observações, 187 companhias, teste de 2020 em diante com 3.798 linhas. Ficam para as próximas etapas, a pedido do pesquisador: série livre de risco (CDI/Selic), COTAHIST completa para as companhias deslistadas, ITR de 2026 no painel e o script de estimação e avaliação fora da amostra.
+
 ## Resumo
 
 | Requisito | Situação na v4 | Ajuste indispensável | Custo |
