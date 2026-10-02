@@ -2,7 +2,7 @@
 
 Duas frentes, conforme o plano:
 1. **Leitura independente com o GetDFPData2**, em escala. Valida o nosso leitor, não a fonte.
-2. **Amostra conferida em sites públicos.** A coleta é manual e está pendente.
+2. **Amostra conferida em site público** (Status Invest), com coleta manual concluída em 02/10/2026.
 
 O painel avaliado é o da [v10d](../../exports/v10d_20261001/LEIA_ME_V10D.md).
 
@@ -39,18 +39,34 @@ O painel avaliado é o da [v10d](../../exports/v10d_20261001/LEIA_ME_V10D.md).
 
 A amostra de ITR usa semente fixa. As saídas célula a célula estão em `comparacao_leitor_dfp.parquet`, `comparacao_leitor_itr.parquet` e `comparacao_painel_dezembro.parquet`.
 
-## 2. Amostra para sites públicos (coleta manual pendente)
+## 2. Amostra conferida no Status Invest
 
-- **Amostra:** `amostra_publica/amostra.csv` traz 30 companhia-anos de 2015 a 2024, com semente fixa. Os estratos são macrossetor (setor declarado à CVM), porte (tercil da receita) e reapresentação (algum valor anual reapresentado difere do PIT).
-- **Planilha de coleta:** `amostra_publica/coleta.xlsx` tem 180 valores: receita, EBIT, lucro da controladora, lucro total, EBITDA e FCO. Já traz os nossos valores PIT e reapresentados em R$ mil.
+- **Desenho:** 30 companhia-anos de 2015 a 2024 (`amostra_publica/amostra.csv`). Os estratos são macrossetor (setor declarado à CVM), porte (tercil da receita) e reapresentação.
+- **Coleta manual:** feita em 02/10/2026 no Status Invest, com uma captura por companhia-ano em `amostra_publica/capturas/`. Cada captura teve o sha256 registrado e cada valor coletado foi conferido dentro dela. As capturas ficam só na máquina local, fora do versionamento, por serem conteúdo de terceiros; os hashes estão em `comparacao_amostra.parquet`.
+- **Volume:** 166 dos 180 valores foram coletados. Os 14 restantes o site mostra como "–", quase sempre EBITDA.
+- **Tolerância:** máx(0,5%, R$ 4 mil).
 
-**Como coletar.** A coleta é manual por causa dos termos de uso e do robots.txt dos sites. Para cada linha:
-1. Abra o site, por exemplo Fundamentus ou Status Invest, na página da companhia (ticker em `ticker` ou `tickers_observados`) e no ano indicado.
-2. Salve a página (PDF, HTML ou PNG) em `amostra_publica/capturas/` e anote o nome do arquivo em `arquivo_captura`.
-3. Preencha `site`, `url`, `data_captura`, `valor_site` (como aparece na página) e `unidade_site` (R$, R$ mil, R$ milhões ou R$ bilhões).
-4. Se o site não traz a variável, deixe `valor_site` em branco e explique em `observacao`.
+| Variável | Igual ao PIT | Igual ao reapresentado | Definição | Escopo | Sem valor no painel |
+|---|---:|---:|---:|---:|---:|
+| Receita | 27 | 1 | 2 | 0 | 0 |
+| EBIT | 27 | 1 | 2 | 0 | 0 |
+| Lucro da controladora | 23 | 0 | 2 | 0 | 3 |
+| Lucro total | 28 | 0 | 2 | 0 | 0 |
+| FCO | 25 | 2 | 2 | 1 | 0 |
+| EBITDA | 3 | 0 | 7 | 0 | 8 |
+| **Total (166)** | **133** | **4** | **17** | **1** | **11** |
 
-Depois, rode `python data/audits/v10e_20261002/amostra_publica/comparar_amostra.py`.
-- **O que o comparador faz:** converte unidades, calcula o hash de cada captura e compara com o PIT e com o reapresentado, com tolerância de máx(0,5%, 4 mil reais).
-- **Classes automáticas:** `igual_pit`, `igual_reapresentado` (versão), `escala` e `sinal`. O restante fica `a_classificar`, para a coluna `classe_manual`: definição, escopo, versão, escala, sinal ou inexplicada.
-- **Trava:** inexplicadas, somadas às pendentes, ≤ 5%.
+**Trava (inexplicadas ≤ 5%):** ok, com 0%. A classificação manual está em `amostra_publica/classificacao_manual.csv`.
+
+**O que as diferenças mostram**
+- **Variáveis obrigatórias:** nos 148 valores de receita, EBIT, lucros e FCO não há nenhuma divergência sem explicação.
+  - 134 batem com o painel: 130 com o PIT e 4 com o reapresentado (o site exibe o valor reapresentado depois).
+  - 10 são de período: para companhias com exercício fora de dezembro, o site rotula o exercício pelo ano em que começa. Exemplos: Pettenati "2020" = jul/2020–jun/2021; São Martinho "2017" = abr/2017–mar/2018. Os valores são iguais ao nosso TTM no fim do exercício.
+  - 1 é de escopo: Springer 2016, FCO individual no site e consolidado no painel.
+  - 3 o painel não tem: o lucro da controladora fica nulo porque a identidade lucro total = controladora + não controladores diverge na fonte (`accounting_reconciliation_divergence`).
+- **EBITDA:**
+  - O EBIT do site é igual ao nosso, mas o D&A implícito (EBITDA − EBIT) vai de 2 a 9 vezes o D&A da DVA. O EBITDA do site segue outra definição ou ajuste e não é comparável ao `ebitda_ttm` validado.
+  - Em 8 casos o site tem EBITDA e o painel validado não; o `ebitda_estimated_ttm` cobre parte deles.
+- **Para quem usar dados de site:** confira o rótulo do exercício nas companhias com exercício fora de dezembro e não trate o EBITDA do site como equivalente ao EBITDA contábil.
+
+**Reproduzir:** `python data/audits/v10e_20261002/amostra_publica/comparar_amostra.py`. Ele lê `coleta.xlsx` e `classificacao_manual.csv` e gera `comparacao_amostra.parquet`, `comparacao_amostra.xlsx` e `resumo_amostra.json`.

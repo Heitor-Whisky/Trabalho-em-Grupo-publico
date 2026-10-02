@@ -66,12 +66,18 @@ def main():
         .otherwise(pl.lit("a_classificar")).alias("classe_automatica"))
     if "classe_manual" not in out.columns:
         out = out.with_columns(pl.lit(None, pl.String).alias("classe_manual"))
+    # Classificação manual registrada à parte (classificacao_manual.csv), sem alterar a planilha de coleta.
+    manual = O / "classificacao_manual.csv"
+    if manual.exists():
+        m = pl.read_csv(manual, infer_schema_length=0).rename({"classe_manual": "_classe_manual"})
+        out = out.join(m, on=["amostra_id", "variavel"], how="left").with_columns(
+            pl.coalesce(pl.col("_classe_manual"), pl.col("classe_manual")).alias("classe_manual")).drop("_classe_manual")
     final = pl.coalesce(pl.col("classe_manual"), pl.col("classe_automatica"))
     out = out.with_columns(final.alias("classe"))
     out.write_parquet(O / "comparacao_amostra.parquet")
     out.to_pandas().to_excel(O / "comparacao_amostra.xlsx", index=False, engine="openpyxl")
     total = out.height
-    unexplained = out.filter(pl.col("classe").is_in(["inexplicada", "a_classificar"])).height
+    unexplained = out.filter(pl.col("classe").is_in(["inexplicada", "a_classificar"])).height  # sem_valor_nosso é cobertura, não divergência
     summary = {"coletados": total, "sem_captura": out.filter(~pl.col("captura_existe")).height,
                "classes": out.group_by("classe").len().sort("len", descending=True).to_dicts(),
                "trava_inexplicadas": {"inexplicadas_ou_pendentes": unexplained, "fracao": unexplained / total, "limite": 0.05, "ok": unexplained / total <= 0.05}}
