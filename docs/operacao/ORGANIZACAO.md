@@ -30,8 +30,8 @@ O contrato de dependências, aplicado na reintegração e na integração analí
 - **Uma rodada por vez:** antes de iniciar, confira que nenhum `python` remanescente está em execução.
 - **Reintegração com limite:** use `data/audits/v10d_20261001/executar_limitado.py reintegrar <config> --workers 1 --piso 2`.
   - O script limita os processos sem invalidar os checkpoints e interrompe a execução se a memória livre cair abaixo do piso.
-  - `--workers 2 --piso 4` deve caber: o pior caso estimado fica em cerca de 15 GB, quando as duas maiores companhias coincidem.
-  - Essa estimativa vem dos picos por processo, medidos sem a gravação, e ainda não foi exercitada numa rodada completa.
+  - **2 processos não couberam no teste de 02/10/2026** ([registro](../../data/audits/teste_2_processos_20261002/LEIA_ME.md)). Com 14 GB livres, porque outros programas ocupavam cerca de 20 GB, o vigia interrompeu a execução em 48 segundos: duas companhias médias já somavam 10 GB.
+  - Só tente 2 processos com bem mais memória livre (as duas maiores companhias juntas somariam cerca de 13 a 15 GB, mais o piso) e sempre com o vigia.
 - **Nada pesado em paralelo:** não leia colunas de linhagem (`calculation_json`) enquanto uma reintegração roda.
 - **Não editar `marketdata/` durante uma rodada:** a regeneração confere os hashes do código.
 - **Exportar `MKL_THREADING_LAYER=sequential`.**
