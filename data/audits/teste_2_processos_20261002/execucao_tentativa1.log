@@ -1,0 +1,9 @@
+workers<=2 piso=4.0GB
+1/277 BR_CVM_000701.parquet
+2/277 BR_CVM_000094.parquet
+3/277 BR_CVM_001562.parquet
+4/277 BR_CVM_001570.parquet
+5/277 BR_CVM_001694.parquet
+6/277 BR_CVM_002100.parquet
+7/277 BR_CVM_002429.parquet
+[vigia 12:23:01] memória livre 4.0 GB < 4.0 GB: interrompendo

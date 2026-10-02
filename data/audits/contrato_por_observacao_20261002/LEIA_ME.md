@@ -41,6 +41,17 @@ O script [medir_pico.py](medir_pico.py) roda cada implementação num processo s
 
 O custo é um pouco mais de tempo, para compactar e descompactar as observações.
 
+**Correção de 02/10/2026, depois do [teste com 2 processos](../teste_2_processos_20261002/LEIA_ME.md):** a tabela acima mede só o contrato. Na reintegração, cada processo também grava a partição em Parquet, e essa gravação passou a ser o pico, tanto no código antigo quanto no novo.
+
+| BR_CVM_002437, reapresentada | Contrato | Gravação do Parquet |
+|---|---:|---:|
+| Implementação antiga | 11,5 GB | 13,3 GB |
+| Por observação | 5,8 GB | 13,8 GB |
+
+Por isso o pico de um processo de reintegração quase não mudou (cerca de 14 GB nas maiores companhias). O ganho do contrato vale para a etapa de cálculo e para a integração analítica, não para o pico da reintegração.
+
+**Bytes dos arquivos:** o conteúdo é idêntico (valores, inclusive bit a bit nos números de ponto flutuante, tipos e ordem), mas a partição gravada não tem o mesmo sha256 da v10d. A única diferença física é a compressão das páginas de uma coluna de listas (`canonical_components`), que depende da divisão em blocos do quadro em memória. Uma nova reintegração terá hashes diferentes dos da v10d, com o mesmo conteúdo.
+
 A saída da maior companhia ocupa 5,6 GB em memória, porque as receitas embutem a linhagem dos componentes. Esse é o piso de qualquer implementação que devolva o quadro inteiro.
 
 **Recomendação de execução:** ver [ORGANIZACAO.md](../../../docs/operacao/ORGANIZACAO.md#execuções-pesadas).

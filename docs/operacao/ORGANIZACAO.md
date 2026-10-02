@@ -25,13 +25,12 @@
 
 Uma rodada completa (regeneração, reintegração e lacunas das 277 companhias) ocupa 19–21 GB em disco. Em 02/10/2026, duas rodadas simultâneas travaram a máquina.
 
-O contrato de dependências, aplicado na reintegração e na integração analítica, processa desde 02/10/2026 uma observação por vez ([medição](../../data/audits/contrato_por_observacao_20261002/LEIA_ME.md)). Na maior companhia (BR_CVM_014826, reapresentada), o pico por processo caiu de 14,9 GB para 7,2 GB, com resultado idêntico. Regras:
+O contrato de dependências, aplicado na reintegração e na integração analítica, processa desde 02/10/2026 uma observação por vez ([medição](../../data/audits/contrato_por_observacao_20261002/LEIA_ME.md)). Isso reduziu o pico do cálculo (de 14,9 GB para 7,2 GB na maior companhia), mas o pico de cada processo de reintegração continua em cerca de 14 GB nas maiores companhias, por causa da gravação do Parquet ([teste](../../data/audits/teste_2_processos_20261002/LEIA_ME.md)). Com 1 processo, deixe pelo menos uns 18 GB livres. Regras:
 
 - **Uma rodada por vez:** antes de iniciar, confira que nenhum `python` remanescente está em execução.
 - **Reintegração com limite:** use `data/audits/v10d_20261001/executar_limitado.py reintegrar <config> --workers 1 --piso 2`.
   - O script limita os processos sem invalidar os checkpoints e interrompe a execução se a memória livre cair abaixo do piso.
-  - **2 processos não couberam no teste de 02/10/2026** ([registro](../../data/audits/teste_2_processos_20261002/LEIA_ME.md)). Com 14 GB livres, porque outros programas ocupavam cerca de 20 GB, o vigia interrompeu a execução em 48 segundos: duas companhias médias já somavam 10 GB.
-  - Só tente 2 processos com bem mais memória livre (as duas maiores companhias juntas somariam cerca de 13 a 15 GB, mais o piso) e sempre com o vigia.
+  - **2 processos não cabem nesta máquina** ([registro](../../data/audits/teste_2_processos_20261002/LEIA_ME.md)). O vigia interrompeu as duas tentativas de 02/10/2026 em menos de 1 minuto: com 14 GB livres e com 21,7 GB livres, depois de fechar os outros programas. Na segunda, a memória livre chegou a 0,7 GB.
 - **Nada pesado em paralelo:** não leia colunas de linhagem (`calculation_json`) enquanto uma reintegração roda.
 - **Não editar `marketdata/` durante uma rodada:** a regeneração confere os hashes do código.
 - **Exportar `MKL_THREADING_LAYER=sequential`.**
