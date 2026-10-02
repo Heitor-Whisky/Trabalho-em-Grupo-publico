@@ -23,10 +23,15 @@
 
 ## Execuções pesadas
 
-Uma rodada completa (regeneração, reintegração e lacunas das 277 companhias) ocupa 19–21 GB e pode passar de 10 GB de memória por processo na reintegração. Em 02/10/2026, duas rodadas simultâneas travaram a máquina. Regras:
+Uma rodada completa (regeneração, reintegração e lacunas das 277 companhias) ocupa 19–21 GB em disco. Em 02/10/2026, duas rodadas simultâneas travaram a máquina.
+
+O contrato de dependências, aplicado na reintegração e na integração analítica, processa desde 02/10/2026 uma observação por vez ([medição](../../data/audits/contrato_por_observacao_20261002/LEIA_ME.md)). Na maior companhia (BR_CVM_014826, reapresentada), o pico por processo caiu de 14,9 GB para 7,2 GB, com resultado idêntico. Regras:
 
 - **Uma rodada por vez:** antes de iniciar, confira que nenhum `python` remanescente está em execução.
-- **Reintegração com limite:** use `data/audits/v10d_20261001/executar_limitado.py reintegrar <config> --workers 1 --piso 2`. Ele limita os processos sem invalidar os checkpoints e interrompe a execução se a memória livre cair abaixo do piso.
+- **Reintegração com limite:** use `data/audits/v10d_20261001/executar_limitado.py reintegrar <config> --workers 2 --piso 4`.
+  - O script limita os processos sem invalidar os checkpoints e interrompe a execução se a memória livre cair abaixo do piso.
+  - Com dois processos, o pior caso fica em cerca de 15 GB, quando as duas maiores companhias coincidem.
+  - Use `--workers 1` se outros programas estiverem ocupando boa parte da memória.
 - **Nada pesado em paralelo:** não leia colunas de linhagem (`calculation_json`) enquanto uma reintegração roda.
 - **Não editar `marketdata/` durante uma rodada:** a regeneração confere os hashes do código.
 - **Exportar `MKL_THREADING_LAYER=sequential`.**

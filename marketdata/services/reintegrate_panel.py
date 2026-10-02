@@ -46,7 +46,7 @@ def reintegrate(config_path):
     files=sorted(source.glob('*.parquet'))
     if not files:raise ValueError('No source partitions')
     inputs={str(f):compute_file_sha256(f) for f in files}
-    code={str(p.resolve()):compute_file_sha256(p) for p in [Path(__file__),Path(__file__).with_name('accepted_quarters.py'),Path(__file__).with_name('analytical_contract.py')]}
+    code={str(p.resolve()):compute_file_sha256(p) for p in [Path(__file__),Path(__file__).with_name('accepted_quarters.py'),Path(__file__).with_name('analytical_contract.py'),Path(__file__).with_name('panel_growth.py')]}
     identity=dict(config=cfg,inputs=inputs,code=code,contract=compute_file_sha256(contract_path))
     signature=hashlib.sha256(json.dumps(identity,sort_keys=True).encode()).hexdigest()
     out.mkdir(parents=True,exist_ok=True);state_path=out/'checkpoints.json';state={}
