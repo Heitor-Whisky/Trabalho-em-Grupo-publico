@@ -15,5 +15,6 @@ Copie a configuração para uma pasta própria, revise símbolos, períodos e de
 
 | Configuração | Situação |
 |---|---|
-| [prepare_didactic_panel_v3_on_v10b.json](prepare_didactic_panel_v3_on_v10b.json) | **Atual e oficial**, sobre o painel v10b. Reproduzível. |
+| [prepare_didactic_panel_v4_on_v10d.json](prepare_didactic_panel_v4_on_v10d.json) | **Atual e oficial**, sobre o painel v10d. Reproduzível: primeiro `data/audits/didatico_v4_20261002/preparar_metadados.py`. |
+| [prepare_didactic_panel_v3_on_v10b.json](prepare_didactic_panel_v3_on_v10b.json) | Anterior, sobre o painel v10b. A linhagem de que dependia (`v10b_20260930/completo2`) saiu na [limpeza de 02/10/2026](../data/maintenance/limpeza_20261002b/LEIA_ME.md); a saída continua em `data/exports/mestrado_didatico_v3_sobre_v10b_20261001`. |
 | `prepare_didactic_panel.json`, `prepare_didactic_panel_v2.json`, `prepare_didactic_panel_v3.json`, `prepare_didactic_panel_v10a_sensitivity.json`, `didactic_context.json` | Históricas. Os insumos intermediários de que dependiam (linhagens da v9 e da v10a, bases didáticas anteriores) foram removidos na [limpeza de 01/10/2026](../data/maintenance/limpeza_20261001/LEIA_ME.md). Ficam como registro do método e não podem mais ser executadas. |

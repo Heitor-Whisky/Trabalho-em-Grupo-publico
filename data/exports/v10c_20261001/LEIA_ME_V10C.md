@@ -1,6 +1,6 @@
 # Painel de fundamentos v10c (01/10/2026)
 
-Abra [PAINEL_FUNDAMENTOS_MESTRADO_v10c.xlsx](../../../PAINEL_FUNDAMENTOS_MESTRADO_v10c.xlsx), aba **Painel**. O arquivo canônico é [painel_fundamentos.parquet](painel_fundamentos.parquet).
+O arquivo canônico é [painel_fundamentos.parquet](painel_fundamentos.parquet). O Excel saiu na [limpeza de 02/10/2026](../../maintenance/limpeza_20261002b/LEIA_ME.md); para refazê-lo, rode `python -m marketdata.exporting.documented data/exports/v10c_20261001/exportacao_documentada.json`.
 
 São as mesmas 277 companhias e 14.106 observações (2011T1–2025T4) da [v10b](../v10b_20260930/LEIA_ME_V10B.md). **Os valores point-in-time (PIT) da v10b não mudam:** o script de entrega confere coluna a coluna. A v10c só acrescenta colunas e arquivos.
 

@@ -1,0 +1,13 @@
+# Manutenção e organização
+
+Cada pasta registra uma intervenção; os relatórios anteriores não foram substituídos. Exclusões não são cópias de segurança: um hash identifica o arquivo, mas não recupera seus bytes.
+
+- `consolidacao_20260926`: [RELATORIO_CONSOLIDACAO](consolidacao_20260926/RELATORIO_CONSOLIDACAO.md)
+- `limpeza_20260926`: [RELATORIO_LIMPEZA](limpeza_20260926/RELATORIO_LIMPEZA.md)
+- `organizacao_20260918`: [RELATORIO_ORGANIZACAO](organizacao_20260918/RELATORIO_ORGANIZACAO.md)
+- `organizacao_projeto_20260926`: Execução registrada; consultar inventários e scripts
+- `limpeza_20261001`: limpeza geral, ~86 GB. [LEIA_ME](limpeza_20261001/LEIA_ME.md)
+- `limpeza_20261002`: rodadas superadas da v10c e pilotos da v10d, ~22 GB. [LEIA_ME](limpeza_20261002/LEIA_ME.md)
+- `limpeza_20261002b`: linhagem duplicada e etapas intermediárias da v10d, linhagem do run v10b, Excel v10b/v10c e temporários, 19,8 GB. [LEIA_ME](limpeza_20261002b/LEIA_ME.md)
+
+Organização corrente: [relatório](organizacao_projeto_20260926/RELATORIO_ORGANIZACAO.md).

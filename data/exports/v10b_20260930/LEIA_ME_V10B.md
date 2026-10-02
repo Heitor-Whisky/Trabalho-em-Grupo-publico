@@ -1,6 +1,6 @@
 # Painel de fundamentos v10b (01/10/2026)
 
-Abra [PAINEL_FUNDAMENTOS_MESTRADO_v10b.xlsx](../../../PAINEL_FUNDAMENTOS_MESTRADO_v10b.xlsx), aba **Painel**. O arquivo canônico é [painel_fundamentos.parquet](painel_fundamentos.parquet).
+O arquivo canônico é [painel_fundamentos.parquet](painel_fundamentos.parquet). O Excel saiu na [limpeza de 02/10/2026](../../maintenance/limpeza_20261002b/LEIA_ME.md); para refazê-lo, rode `python -m marketdata.exporting.documented data/exports/v10b_20260930/exportacao_documentada.json`.
 
 São as mesmas 277 companhias e 14.106 observações (2011T1–2025T4); nenhuma linha de 2010 foi incluída. A v10b é a [v10a](../v10a_20260930/LEIA_ME_V10A.md) com três acréscimos.
 
