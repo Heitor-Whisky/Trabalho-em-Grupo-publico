@@ -135,6 +135,8 @@ As cerca de 3 mil linhas `sem_oficial` são em grande parte as atribuições pre
 
 ## Reproduzir
 
+A rodada reapresentada completa desta versão (`restated_completo`) foi removida em 02/10/2026, substituída pela da v10d; ver data/maintenance/limpeza_20261002/LEIA_ME.md. Ela pode ser refeita com as configurações abaixo.
+
 Ver `data/audits/v10c_20261001/`:
 - `executar.sh restated completo`, que roda regeneração, reintegração e lacunas, com `run_restated_completo.json`, `reintegrar_restated_completo.json` e `lacunas_restated_completo.json`;
 - `executar.sh icpc09 completo`, com `run_icpc09_completo.json` e `dictionary_icpc09_individual.json`.
