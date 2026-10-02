@@ -255,3 +255,24 @@ def test_collinearity_uses_complete_cases_with_optional_missing():
     s.loc[3,'x2']=np.nan
     stats,corr,within,vifs=descriptive_tables(s,[],['y','x1','x2'])
     assert set(vifs.n)=={19} and vifs.vif.notna().all()
+
+
+def test_exclusion_flag_removes_only_flagged_rows_with_its_own_code(inputs):
+    d,m,cfg=inputs
+    d['growth__prior_restated']=[True,None,False,False,False,False,False,False]
+    flag=dict(column='growth__prior_restated',code='prior_year_restated',explanation='Ano anterior reapresentado depois')
+    audit,s,loss=prepare_frame(d,m,{**cfg,'exclusion_flags':[flag]})
+    assert len(s)==7 and audit.primary_exclusion.iloc[0]=='prior_year_restated'
+    assert loss[loss.step=='prior_year_restated'].iloc[0].explanation=='Ano anterior reapresentado depois'
+    with pytest.raises(ValueError,match='ausente'):prepare_frame(d,m,{**cfg,'exclusion_flags':[flag|{'column':'nope'}]})
+    with pytest.raises(ValueError,match='já existe'):prepare_frame(d,m,{**cfg,'exclusion_flags':[flag|{'code':'stale_statement'}]})
+
+
+def test_exclusion_flag_values_and_column_lists(inputs):
+    d,m,cfg=inputs
+    d['route_a']=['accepted_vintages']+['reported']*7
+    d['route_b']=['reported']*3+['accepted_vintages']+['continuity_hypothesis']*3+[None]
+    flag=dict(column=['route_a','route_b'],values=['accepted_vintages'],code='accepted_series',explanation='Série aceita de outra safra')
+    audit,s,_=prepare_frame(d,m,{**cfg,'exclusion_flags':[flag]})
+    assert len(s)==6 and set(audit.index[audit.primary_exclusion.eq('accepted_series')])=={0,3}
+    with pytest.raises(ValueError,match='repetidos'):prepare_frame(d,m,{**cfg,'exclusion_flags':[flag,flag]})

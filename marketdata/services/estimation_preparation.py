@@ -166,12 +166,27 @@ def prepare_frame(panel, metadata, cfg):
       ('invalid_signal_date',d.signal_date.isna()|ref.isna()|d.statement_age_days.lt(0)),
       ('ambiguous_reference',d.ambiguous_reference)]
     active=pd.Series(True,index=d.index);losses=[];reasons=[[] for _ in range(len(d))]
+    # Optional row exclusions by panel flags (e.g. a growth whose prior year was restated):
+    # a row is removed when any listed column holds one of `values` (default: True).
+    flags=cfg.get('exclusion_flags',[])
+    for flag in flags:
+        if not flag.get('column') or not flag.get('code') or not flag.get('explanation'):raise ValueError('exclusion_flags requer column, code e explanation')
+        if flag['code'] in LABELS:raise ValueError('Código de exclusão já existe: '+flag['code'])
+        for column in ([flag['column']] if isinstance(flag['column'],str) else flag['column']):
+            if column not in d:raise ValueError('Coluna de exclusão ausente no painel: '+column)
+    if len(set(f['code'] for f in flags))!=len(flags):raise ValueError('Códigos de exclusão repetidos')
+    labels={**LABELS,**{f['code']:f['explanation'] for f in flags}}
+    def flagged(flag):
+        hit=pd.Series(False,index=d.index)
+        for column in ([flag['column']] if isinstance(flag['column'],str) else flag['column']):
+            hit |= d[column].isin(flag.get('values',[True])).fillna(False).astype(bool)
+        return hit
     def apply(code,bad):
         nonlocal active
         bad=pd.Series(bad,index=d.index).fillna(True).astype(bool)
         for i in d.index[bad]:reasons[i].append(code)
         removed=active&bad;active &= ~bad
-        losses.append(dict(step=code,explanation=LABELS[code],removed=int(removed.sum()),remaining=int(active.sum()),companies=int(d.loc[active,'company_id'].nunique())))
+        losses.append(dict(step=code,explanation=labels[code],removed=int(removed.sum()),remaining=int(active.sum()),companies=int(d.loc[active,'company_id'].nunique())))
     for code,bad in checks:apply(code,bad)
     # Deduplicate first: missing features never make an older release replace a newer one.
     candidates=d.loc[active].sort_values(['reference_date','signal_date','filing_version','observation_document'],ascending=[False]*4,kind='stable')
@@ -192,6 +207,7 @@ def prepare_frame(panel, metadata, cfg):
     apply('missing_or_invalid_feature',missing)
     apply('feature_not_known_at_signal',late)
     apply('mixed_scope_feature',mixed if cfg['exclude_mixed_scope_features'] else pd.Series(False,index=d.index))
+    for flag in flags:apply(flag['code'],flagged(flag))
     apply('invalid_denominator',denom)
     if any(f.get('checks') or f.get('component_units') for f in features):apply('inconsistent_feature_components',inconsistent)
     d['exclusion_reasons']=reasons;d['primary_exclusion']=[a[0] if a else 'included' for a in reasons]
