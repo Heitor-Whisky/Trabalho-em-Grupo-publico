@@ -11,6 +11,13 @@ from marketdata.services.quarterly_research import QuarterlyResearch, dump, save
 from marketdata.utils.files import compute_file_sha256
 
 
+def absence_probes(dictionary):
+    """Enabled absence policies (labeled zero when no matching line exists)."""
+    policies = [dictionary.get('capex_intangible_absence'), dictionary.get('lease_outside_absence'),
+                (dictionary.get('capex_extended') or {}).get('absence') if (dictionary.get('capex_extended') or {}).get('enabled') else None]
+    return [p for p in policies if p and p.get('enabled')]
+
+
 class AdvancedResearch(QuarterlyResearch):
     engine_class = KnowledgeQuarters
     calculator_class = AdvancedIndicators
@@ -60,6 +67,10 @@ class AdvancedResearch(QuarterlyResearch):
                     predicate |= term
                 # Keep restricted-cash candidates to prevent silently deducting them.
                 predicate |= (pl.col('statement_type')=='BPA') & pl.col('account_name').str.to_lowercase().str.contains('|'.join(self.dictionary['restricted_cash_words']))
+                # Absence policies must see every line that could contradict them.
+                for probe in absence_probes(self.dictionary):
+                    predicate |= (pl.col('statement_type').is_in(probe['statements']) & pl.col('account_code').str.starts_with(probe['prefix'])
+                        & normalized_label_expression(pl.col('account_name'),'nfd_lower_accent_whitespace_v2').str.contains(probe['pattern']))
                 pieces.append(s.filter(predicate & pl.col('equity_column').fill_null('').eq('')).with_columns(document_key_expr()).collect())
                 print('Componentes',path.name,flush=True)
             save_table(cache,pl.concat(pieces).unique('canonical_id'))

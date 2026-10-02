@@ -141,6 +141,30 @@ class KnowledgeQuarters:
         """Point-in-time pinning: the observation's own date comes only from its own document."""
         return end == self.observation["reference_date"] and not self.latest_known
 
+    def candidate_rank(self, row):
+        """Order between documents publishing the same window.
+
+        Point-in-time: the latest filing known at the cutoff. As-restated: the
+        latest statement (reference date) first, so a late refiling of an older
+        statement does not displace the comparative of a later one.
+        """
+        if self.latest_known:
+            return (row["reference_date"], row["filing_date"])
+        return (row["filing_date"], row["reference_date"])
+
+    def same_document(self, mapping, start, end):
+        """Exact window published in the observation's own document (current or comparative column)."""
+        if self.latest_known:
+            return Cell(reasons={"same_document_growth_undefined_in_restated_mode"})
+        doc = self.observation["document_key"]
+        candidates = [r for statement in mapping["statements"]
+                      for r in self.index.get((statement, mapping["code"], start, end), []) if r["document_key"] == doc]
+        if not candidates:
+            return Cell(reasons={"same_document_window_not_published"})
+        cell = self.evaluate_reported(mapping, start, end, candidates)
+        cell.calculation = {"method": "same_document_exact_window", "document": doc, "window": [start, end], "reported": cell.calculation}
+        return cell
+
     def apply_observation_restriction(self, cell):
         """A filing-level ambiguity is resolved only for equivalent selected rows.
 
@@ -216,7 +240,8 @@ class KnowledgeQuarters:
         key = mapping['variable']
         if key not in self.basis_cache:
             self.basis_cache[key] = AccountingBasis(self.history, mapping, self.tolerance,
-                self.precision_evidence, self.cutoff, self.comparability_policy.settings.get('comparison_allowance'))
+                self.precision_evidence, self.cutoff, self.comparability_policy.settings.get('comparison_allowance'),
+                statement_order=self.latest_known)
         reasons, evidence = self.basis_cache[key].check(set().union(*(c.origins for c in cells)))
         if self.documentary_evidence is not None:
             reasons, evidence = self.documentary_evidence.check(mapping, cells, result, self, reasons, evidence)
@@ -281,8 +306,8 @@ class KnowledgeQuarters:
         if not candidates:
             return Cell(reasons={"account_period_not_available_at_cutoff"})
         # Never use ingestion order to choose between contemporaneous candidates.
-        rank = max((r["filing_date"], r["reference_date"]) for r in candidates)
-        candidates = [r for r in candidates if (r["filing_date"], r["reference_date"]) == rank]
+        rank = max(self.candidate_rank(r) for r in candidates)
+        candidates = [r for r in candidates if self.candidate_rank(r) == rank]
         # A reviewed source may explicitly lack a serialized placeholder
         # window. It is not a conflicting reported value. Keep its evidence,
         # without selecting an older document or treating a raw zero as absent

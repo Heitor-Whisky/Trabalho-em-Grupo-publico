@@ -88,9 +88,13 @@ class ComparabilityPolicy:
             postdate = all((r['filing_date'], r['reference_date'], r['filing_version']) >= latest_restatement for r in selected)
             # As-restated variant: each restated period must use its restating
             # document or a later one (period by period), i.e. the newest version.
+            # "Later" follows the value selector: latest statement, then filing.
+            def statement_rank(doc):
+                d = engine.document_metadata.get(doc) or {}
+                return (d.get('reference_date') or '', d.get('filing_date') or '', d.get('filing_version') or 0)
             newest = getattr(engine, 'latest_known', False) and all(
                 any((r['start_date'], r['end_date']) == tuple(rev['period']) for r in selected)
-                and all((r['filing_date'], r['reference_date'], r['filing_version']) >= rank(rev['new_document'])
+                and all((r['reference_date'], r['filing_date'], r['filing_version']) >= statement_rank(rev['new_document'])
                         for r in selected if (r['start_date'], r['end_date']) == tuple(rev['period']))
                 for rev in operand_revisions)
             known = all(rev['new_document'] in engine.document_metadata for rev in operand_revisions)
@@ -243,7 +247,13 @@ def result_metadata(cell, engine):
     estimates = {json.dumps(n['estimation_assumption'], sort_keys=True): n['estimation_assumption']
                  for n in nodes if 'estimation_assumption' in n
                  and not n['estimation_assumption'].get('validated_result_scope',False)}
+    # Labeled scope hypotheses on selected operands (e.g. D&A scope confirmed by
+    # the DFC add-back, absent intangible capex line taken as zero).
+    scopes = {json.dumps(n['scope_assumption'], sort_keys=True): n['scope_assumption']
+              for n in nodes if 'scope_assumption' in n}
+    continuity = bool(hypotheses)
     hypotheses.update(estimates)
+    hypotheses.update(scopes)
     scope = getattr(engine, 'scope_resolution', None)
     if scope and scope['inherited']:
         assumption = {**scope, 'not_performed': scope['not_performed']}
@@ -254,8 +264,10 @@ def result_metadata(cell, engine):
         kind = 'unavailable'
     elif estimates:
         kind = 'estimated_DDA_scope'
-    elif hypotheses:
+    elif continuity or (scope and scope['inherited']):
         kind = 'continuity_hypothesis'
+    elif scopes:
+        kind = 'scope_hypothesis'
     elif any(n.get('method') == 'externally_disclosed_exact_period' for n in nodes):
         kind = 'externally_reported'
     elif cell.formula in {'reported', 'reported_exact_twelve_months', 'reported_with_incompatible_derivation_rejected',

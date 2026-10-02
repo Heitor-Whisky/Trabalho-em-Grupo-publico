@@ -125,6 +125,24 @@ class ResearchIndicators(AdvancedIndicators):
                 return unavailable('reported_subperiod_scope_conflict',[cell]),checks
         return None,checks
 
+    def _dfc_confirmed_scope(self,dda,construction,end,ttm):
+        """Opt-in: nonzero own-construction revenue (DVA 7.01.03) does not block
+        when the DVA D&A equals the indirect-method DFC add-back.
+
+        The DFC add-back carries the D&A recognized in profit or loss; equality
+        with DVA 7.04.01 indicates no capitalized D&A inside the DVA amount.
+        Labeled per cell as a scope hypothesis; never a fill from the DFC.
+        """
+        policy=self.dictionary.get('dda_dfc_confirmation') or {}
+        if not policy.get('enabled') or dda.value is None or dda.reasons or construction.reasons:
+            return None
+        dfc=self.component('dda_dfc_candidate',end,ttm)
+        if dfc.value is None or dfc.reasons or abs(dda.value-dfc.value)>self.comparison_limit([dda,dfc]):
+            return None
+        return {'dfc':dfc,'assumption':{'hypothesis':'dva_dda_scope_confirmed_by_dfc_addback','version':policy['version'],
+            'concept':'dda_income','dda_dva':str(dda.value),'dda_dfc_addback':str(dfc.value),'own_construction_revenue':str(construction.value),
+            'source':policy.get('source'),'not_performed':['notes_review_of_capitalized_depreciation']}}
+
     def result_dda(self,end,ttm):
         # Optional, explicitly reviewed expense source. This is not DVA/DFC
         # equivalence and never silently coalesces EBITDA disclosed into EBITDA
@@ -160,15 +178,18 @@ class ResearchIndicators(AdvancedIndicators):
                 and evidence.get('consolidated')==getattr(self.engine,'consolidated',True)):
                 ebit=self.component('ebit',end,ttm)
                 if dda.value==Decimal(evidence['dda']) and ebit.value==Decimal(evidence['ebit']):attestation=evidence
-        if not attestation and (construction.value is None or abs(construction.value)>self.engine.tolerance):
+        confirmation=None
+        if not attestation and construction.value is not None and abs(construction.value)>self.engine.tolerance:
+            confirmation=self._dfc_confirmed_scope(dda,construction,end,ttm)
+        if not attestation and not confirmation and (construction.value is None or abs(construction.value)>self.engine.tolerance):
             return unavailable('own_construction_capitalized_DDA_scope_unresolved',[dda,construction])
         annual_construction=ttm and self._reported_window([dda,construction],end)
         annual_checks={}
-        if annual_construction and not attestation:
+        if annual_construction and not attestation and not confirmation:
             conflict,checks=self._reported_scope_warnings(['dva_own_construction'],end)
             annual_checks['construction']=checks
             if conflict:return unavailable('own_construction_reported_scope_conflict',[dda,conflict])
-        if ttm and not attestation and not annual_construction:
+        if ttm and not attestation and not confirmation and not annual_construction:
             for offset in range(4):
                 part=self.component('dva_own_construction',quarter_end(end,-offset),False)
                 if part.value is None or abs(part.value)>self.engine.tolerance:
@@ -224,8 +245,9 @@ class ResearchIndicators(AdvancedIndicators):
                     if (self.engine.pins(e) if hasattr(self.engine,'pins') else e==self.engine.observation['reference_date']):
                         rows=[x for x in rows if x['document_key']==self.engine.observation['document_key']]
                     if rows:
-                        rank=max((x['filing_date'],x['reference_date']) for x in rows)
-                        rows=[x for x in rows if (x['filing_date'],x['reference_date'])==rank]
+                        order=getattr(self.engine,'candidate_rank',lambda x:(x['filing_date'],x['reference_date']))
+                        rank=max(order(x) for x in rows)
+                        rows=[x for x in rows if order(x)==rank]
                         if any(x['quality_status']!='available' for x in rows):
                             return unavailable('secondary_DDA_source_quality_conflict',[dda,dfc])
                     values={x['analytic_value']*r.get('sign',1) for x in rows if x['analytic_value'] is not None and x['quality_status']=='available'}
@@ -235,7 +257,10 @@ class ResearchIndicators(AdvancedIndicators):
                 if a is not None and b is not None and abs(a-b)>self.comparison_limit(candidate_cells[:2]) and (c is None or abs(a-b-c)>self.comparison_limit(candidate_cells)):
                     return unavailable('known_YTD_DVA_DFC_scope_divergence',[dda,dfc,rou])
             comparison='DFC_temporal_series_incomplete_DVA_primary_validated'
-        dda=arithmetic([dda,structural,scope]+([] if attestation else [construction]),[1,0,0]+([] if attestation else [0]),'DVA_result_DDA_primary_with_statement_scope_checks')
+        validators=[structural,scope]+([] if attestation else [construction])+([confirmation['dfc']] if confirmation else [])
+        dda=arithmetic([dda]+validators,[1]+[0]*len(validators),'DVA_result_DDA_primary_with_statement_scope_checks')
+        if confirmation:
+            dda.calculation['scope_assumption']=confirmation['assumption']
         dda.calculation.update(primary_source='DVA',comparability=comparison,capitalized_DDA='not_added_from_DFC',
             evidence=self.dictionary['dda_policy_source'],scope_validation=attestation,
             scope_route='reported_annual_window' if annual_scope and (annual_construction or attestation) else 'quarter_scope_checks',

@@ -10,7 +10,7 @@ Leia as [decisões, limitações e contagens da v2](data/exports/mestrado_didati
 
 ## Quero consultar os dados do mestrado
 
-**Abra [PAINEL_FUNDAMENTOS_MESTRADO_v10c.xlsx](PAINEL_FUNDAMENTOS_MESTRADO_v10c.xlsx) e use a aba Painel.** Os valores point-in-time são os da v10b. A v10c acrescenta duas coisas: colunas `*_restated`, com o valor mais recente publicado para a mesma janela, e o lucro da controladora pelo ICPC 09 em coluna separada. Veja o [LEIA_ME da v10c](data/exports/v10c_20261001/LEIA_ME_V10C.md) e o [da v10b](data/exports/v10b_20260930/LEIA_ME_V10B.md).
+**Abra [PAINEL_FUNDAMENTOS_MESTRADO_v10d.xlsx](PAINEL_FUNDAMENTOS_MESTRADO_v10d.xlsx) e use a aba Painel.** Receita, EBIT, lucros e FCO são os da v10b. A v10d amplia EBITDA (61%), Capex e FCL (48%), arrendamentos e dívida líquida sem arrendamentos, com as hipóteses rotuladas, e traz crescimentos de EBIT, lucro e FCO; mantém as colunas reapresentadas (`*_restated`) e o ICPC 09 da v10c. Veja o [LEIA_ME da v10d](data/exports/v10d_20261001/LEIA_ME_V10D.md).
 
 A v10a continua disponível: [PAINEL_FUNDAMENTOS_MESTRADO_v10a.xlsx](PAINEL_FUNDAMENTOS_MESTRADO_v10a.xlsx). São as mesmas 277 companhias e 14.106 observações da v9, com menos lacunas e nenhuma lacuna interna silenciosa. As lacunas internas das quatro variáveis obrigatórias caíram de 528 para 335 no trimestral e de 991 para 649 no TTM. Cada variável principal tem colunas `__gap` e `__gap_cause`. Há também o crescimento TTM entre observações (`*_ttm_yoy_panel`). Leia o [LEIA_ME da v10a](data/exports/v10a_20260930/LEIA_ME_V10A.md) e as [definições de lacuna](docs/pesquisa/LACUNAS_INTERNAS.md).
 

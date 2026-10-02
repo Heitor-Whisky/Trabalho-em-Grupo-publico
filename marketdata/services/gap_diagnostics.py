@@ -24,7 +24,8 @@ from marketdata.services.fundamental_continuity import FundamentalContinuity
 CONTRACT_VERSION = "gap-diagnostics-v1"
 CORE_VARIABLES = ["revenue_quarter", "ebit_quarter", "net_income_total_quarter", "net_income_owners_quarter", "cfo_quarter",
                   "revenue_ttm", "ebit_ttm", "net_income_total_ttm", "net_income_owners_ttm", "cfo_ttm", "revenue_ttm_yoy",
-                  "revenue_ttm_yoy_panel", "ebit_ttm_yoy_panel", "net_income_total_ttm_yoy_panel", "cfo_ttm_yoy_panel"]
+                  "revenue_ttm_yoy_panel", "ebit_ttm_yoy_panel", "net_income_total_ttm_yoy_panel", "cfo_ttm_yoy_panel",
+                  "ebit_ttm_yoy", "net_income_total_ttm_yoy", "cfo_ttm_yoy"]
 # Precedence order: the first cause present is the cell's primary cause.
 CAUSES = ["source_refiled_after_cutoff", "source_first_filed_after_cutoff", "source_window_never_published",
           "source_document_absent", "source_value_null_or_conflict", "documentary_restriction_reviewed",
@@ -231,7 +232,8 @@ def route_class(row):
     return {"reported": "reported", "continuity_hypothesis": "continuity_hypothesis",
             "derived_with_component_evidence": "same_cutoff_derivation",
             "documentary_supported_derivation": "same_cutoff_derivation",
-            "externally_reported": "externally_reported", "estimated_DDA_scope": "estimate"}.get(kind, kind or "unknown")
+            "externally_reported": "externally_reported", "estimated_DDA_scope": "estimate",
+            "scope_hypothesis": "scope_hypothesis"}.get(kind, kind or "unknown")
 
 
 def _document_index(path):

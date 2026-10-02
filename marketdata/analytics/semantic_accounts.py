@@ -21,8 +21,8 @@ class SemanticKnowledgeQuarters(KnowledgeQuarters):
         if self.pins(end):
             matched_rows=[(r,m) for r,m in matched_rows if r['document_key']==self.observation['document_key']]
         if matched_rows:
-            rank=max((r['filing_date'],r['reference_date']) for r,m in matched_rows)
-            matched_rows=[(r,m) for r,m in matched_rows if (r['filing_date'],r['reference_date'])==rank]
+            rank=max(self.candidate_rank(r) for r,m in matched_rows)
+            matched_rows=[(r,m) for r,m in matched_rows if self.candidate_rank(r)==rank]
         for r,matched in matched_rows:
             # Multiple curated locators can match after explicitly enabled
             # orthographic normalization. Equivalent approvals do not make

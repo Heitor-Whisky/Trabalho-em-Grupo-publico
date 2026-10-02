@@ -1,0 +1,574 @@
+{
+ "schema_version": 1,
+ "version": "complete-accepted-series-cross-row-20260929-v1-v10d",
+ "recipes": [
+  {
+   "variable": "ebitda_quarter",
+   "components": [
+    "ebit_quarter",
+    "dda_income_quarter"
+   ],
+   "operation": "weighted_sum",
+   "formula": "weighted_sum(ebit_quarter,dda_income_quarter)",
+   "weights": [
+    1,
+    1
+   ]
+  },
+  {
+   "variable": "ebitda_ttm",
+   "components": [
+    "ebit_ttm",
+    "dda_income_ttm"
+   ],
+   "operation": "weighted_sum",
+   "formula": "weighted_sum(ebit_ttm,dda_income_ttm)",
+   "weights": [
+    1,
+    1
+   ]
+  },
+  {
+   "variable": "ebitda_estimated_quarter",
+   "components": [
+    "ebit_quarter",
+    "dda_estimated_quarter"
+   ],
+   "operation": "weighted_sum",
+   "formula": "weighted_sum(ebit_quarter,dda_estimated_quarter)",
+   "weights": [
+    1,
+    1
+   ]
+  },
+  {
+   "variable": "ebitda_estimated_ttm",
+   "components": [
+    "ebit_ttm",
+    "dda_estimated_ttm"
+   ],
+   "operation": "weighted_sum",
+   "formula": "weighted_sum(ebit_ttm,dda_estimated_ttm)",
+   "weights": [
+    1,
+    1
+   ]
+  },
+  {
+   "variable": "fcf_quarter",
+   "components": [
+    "cfo_quarter",
+    "capex_quarter"
+   ],
+   "operation": "weighted_sum",
+   "formula": "weighted_sum(cfo_quarter,capex_quarter)",
+   "weights": [
+    1,
+    -1
+   ]
+  },
+  {
+   "variable": "fcf_ttm",
+   "components": [
+    "cfo_ttm",
+    "capex_ttm"
+   ],
+   "operation": "weighted_sum",
+   "formula": "weighted_sum(cfo_ttm,capex_ttm)",
+   "weights": [
+    1,
+    -1
+   ]
+  },
+  {
+   "variable": "ebitda",
+   "components": [
+    "ebitda_ttm"
+   ],
+   "operation": "alias",
+   "formula": "alias(ebitda_ttm)"
+  },
+  {
+   "variable": "fcf",
+   "components": [
+    "fcf_ttm"
+   ],
+   "operation": "alias",
+   "formula": "alias(fcf_ttm)"
+  },
+  {
+   "variable": "capex",
+   "components": [
+    "capex_ttm"
+   ],
+   "operation": "alias",
+   "formula": "alias(capex_ttm)"
+  },
+  {
+   "variable": "capex_partial_ppe_ttm",
+   "components": [
+    "capex_ppe_ttm"
+   ],
+   "operation": "alias",
+   "formula": "alias(capex_ppe_ttm)"
+  },
+  {
+   "variable": "ebitda_margin",
+   "components": [
+    "ebitda_ttm",
+    "revenue_ttm"
+   ],
+   "operation": "ratio",
+   "formula": "ratio(ebitda_ttm,revenue_ttm)"
+  },
+  {
+   "variable": "ebitda_margin_estimated",
+   "components": [
+    "ebitda_estimated_ttm",
+    "revenue_ttm"
+   ],
+   "operation": "ratio",
+   "formula": "ratio(ebitda_estimated_ttm,revenue_ttm)"
+  },
+  {
+   "variable": "net_debt_ebitda_identified",
+   "components": [
+    "net_debt_identified",
+    "ebitda_ttm"
+   ],
+   "operation": "ratio",
+   "formula": "ratio(net_debt_identified,ebitda_ttm)"
+  },
+  {
+   "variable": "net_debt_ebitda_estimated_identified",
+   "components": [
+    "net_debt_identified",
+    "ebitda_estimated_ttm"
+   ],
+   "operation": "ratio",
+   "formula": "ratio(net_debt_identified,ebitda_estimated_ttm)"
+  },
+  {
+   "variable": "net_debt_ebitda_with_leases",
+   "components": [
+    "net_debt_with_leases",
+    "ebitda_ttm"
+   ],
+   "operation": "ratio",
+   "formula": "ratio(net_debt_with_leases,ebitda_ttm)"
+  },
+  {
+   "variable": "net_debt_ebitda_estimated_with_leases",
+   "components": [
+    "net_debt_with_leases",
+    "ebitda_estimated_ttm"
+   ],
+   "operation": "ratio",
+   "formula": "ratio(net_debt_with_leases,ebitda_estimated_ttm)"
+  },
+  {
+   "variable": "net_debt_ebitda_without_leases",
+   "components": [
+    "net_debt_without_leases",
+    "ebitda_ttm"
+   ],
+   "operation": "ratio",
+   "formula": "ratio(net_debt_without_leases,ebitda_ttm)"
+  },
+  {
+   "variable": "net_debt_ebitda_estimated_without_leases",
+   "components": [
+    "net_debt_without_leases",
+    "ebitda_estimated_ttm"
+   ],
+   "operation": "ratio",
+   "formula": "ratio(net_debt_without_leases,ebitda_estimated_ttm)"
+  },
+  {
+   "variable": "tax_rate_proxy",
+   "components": [
+    "income_tax_ttm",
+    "profit_before_tax_ttm"
+   ],
+   "operation": "tax_rate",
+   "formula": "tax_rate(income_tax_ttm,profit_before_tax_ttm)",
+   "only_if_dependency_changed": true
+  },
+  {
+   "variable": "nopat_proxy",
+   "components": [
+    "ebit_ttm",
+    "tax_rate_proxy"
+   ],
+   "operation": "after_tax",
+   "formula": "after_tax(ebit_ttm,tax_rate_proxy)",
+   "only_if_dependency_changed": true
+  },
+  {
+   "variable": "roic_proxy",
+   "components": [
+    "nopat_proxy",
+    "invested_capital_average"
+   ],
+   "operation": "ratio",
+   "formula": "ratio(nopat_proxy,invested_capital_average)",
+   "only_if_dependency_changed": true
+  },
+  {
+   "variable": "research_tax_rate",
+   "components": [
+    "tax_rate_proxy"
+   ],
+   "operation": "alias",
+   "formula": "alias(tax_rate_proxy)",
+   "only_if_dependency_changed": true
+  },
+  {
+   "variable": "nopat_research",
+   "components": [
+    "nopat_proxy"
+   ],
+   "operation": "alias",
+   "formula": "alias(nopat_proxy)",
+   "only_if_dependency_changed": true
+  },
+  {
+   "variable": "roic_research",
+   "components": [
+    "nopat_research",
+    "invested_capital_research_average"
+   ],
+   "operation": "ratio",
+   "formula": "ratio(nopat_research,invested_capital_research_average)",
+   "only_if_dependency_changed": true
+  },
+  {
+   "variable": "assets_average",
+   "components": [
+    "assets",
+    "assets_prior_year_at_current_cutoff"
+   ],
+   "operation": "mean",
+   "formula": "(assets+assets_prior_year_at_current_cutoff)/2",
+   "positive_components": true
+  },
+  {
+   "variable": "equity_total_average",
+   "components": [
+    "equity_total",
+    "equity_total_prior_year_at_current_cutoff"
+   ],
+   "operation": "mean",
+   "formula": "(equity_total+equity_total_prior_year_at_current_cutoff)/2",
+   "positive_components": true
+  },
+  {
+   "variable": "roa_ttm",
+   "components": [
+    "net_income_total_ttm",
+    "assets_average"
+   ],
+   "operation": "ratio",
+   "formula": "net_income_total_ttm/assets_average"
+  },
+  {
+   "variable": "roe_total_ttm",
+   "components": [
+    "net_income_total_ttm",
+    "equity_total_average"
+   ],
+   "operation": "ratio",
+   "formula": "net_income_total_ttm/equity_total_average"
+  },
+  {
+   "variable": "asset_turnover_ttm",
+   "components": [
+    "revenue_ttm",
+    "assets_average"
+   ],
+   "operation": "ratio",
+   "formula": "revenue_ttm/assets_average"
+  },
+  {
+   "variable": "cfo_assets_ttm",
+   "components": [
+    "cfo_ttm",
+    "assets_average"
+   ],
+   "operation": "ratio",
+   "formula": "cfo_ttm/assets_average"
+  },
+  {
+   "variable": "ebit_margin_ttm",
+   "components": [
+    "ebit_ttm",
+    "revenue_ttm"
+   ],
+   "operation": "ratio",
+   "formula": "ebit_ttm/revenue_ttm"
+  },
+  {
+   "variable": "net_margin_ttm",
+   "components": [
+    "net_income_total_ttm",
+    "revenue_ttm"
+   ],
+   "operation": "ratio",
+   "formula": "net_income_total_ttm/revenue_ttm"
+  },
+  {
+   "variable": "net_debt_ebitda",
+   "components": [
+    "net_debt_ebitda_identified"
+   ],
+   "operation": "alias",
+   "formula": "explicit_alias_net_debt_ebitda_identified"
+  }
+ ],
+ "identities": [
+  {
+   "variable": "ebitda_quarter",
+   "components": [
+    "ebit_quarter",
+    "dda_income_quarter"
+   ]
+  },
+  {
+   "variable": "fcf_quarter",
+   "components": [
+    "cfo_quarter",
+    "capex_quarter"
+   ],
+   "weights": [
+    1,
+    -1
+   ]
+  },
+  {
+   "variable": "ebitda_ttm",
+   "components": [
+    "ebit_ttm",
+    "dda_income_ttm"
+   ]
+  },
+  {
+   "variable": "fcf_ttm",
+   "components": [
+    "cfo_ttm",
+    "capex_ttm"
+   ],
+   "weights": [
+    1,
+    -1
+   ]
+  },
+  {
+   "variable": "ebitda",
+   "components": [
+    "ebitda_ttm"
+   ]
+  },
+  {
+   "variable": "fcf",
+   "components": [
+    "fcf_ttm"
+   ]
+  },
+  {
+   "variable": "capex",
+   "components": [
+    "capex_ttm"
+   ]
+  },
+  {
+   "variable": "net_debt_ebitda",
+   "components": [
+    "net_debt_ebitda_identified"
+   ]
+  },
+  {
+   "variable": "ebitda_estimated_quarter",
+   "components": [
+    "ebit_quarter",
+    "dda_estimated_quarter"
+   ]
+  },
+  {
+   "variable": "ebitda_estimated_ttm",
+   "components": [
+    "ebit_ttm",
+    "dda_estimated_ttm"
+   ]
+  }
+ ],
+ "scope": "same observation, actual same-cutoff selected components; no stock endpoint fallback; reported and derived values retain source lineage",
+ "accepted_quarters": {
+  "schema_version": 1,
+  "version": "accepted-series-complete-v2",
+  "mode": "accepted_series_complete",
+  "flows": [
+   {
+    "quarter": "capex_intangible_quarter",
+    "ttm": "capex_intangible_ttm",
+    "kind": "additive_flow"
+   },
+   {
+    "quarter": "capex_partial_ppe_quarter",
+    "ttm": "capex_partial_ppe_ttm",
+    "kind": "additive_flow"
+   },
+   {
+    "quarter": "capex_ppe_quarter",
+    "ttm": "capex_ppe_ttm",
+    "kind": "additive_flow"
+   },
+   {
+    "quarter": "capex_quarter",
+    "ttm": "capex_ttm",
+    "kind": "additive_flow"
+   },
+   {
+    "quarter": "cfo_quarter",
+    "ttm": "cfo_ttm",
+    "kind": "additive_flow"
+   },
+   {
+    "quarter": "dda_dfc_candidate_quarter",
+    "ttm": "dda_dfc_candidate_ttm",
+    "kind": "additive_flow"
+   },
+   {
+    "quarter": "dda_dva_quarter",
+    "ttm": "dda_dva_ttm",
+    "kind": "additive_flow"
+   },
+   {
+    "quarter": "dda_estimated_quarter",
+    "ttm": "dda_estimated_ttm",
+    "kind": "additive_flow"
+   },
+   {
+    "quarter": "dda_income_quarter",
+    "ttm": "dda_income_ttm",
+    "kind": "additive_flow"
+   },
+   {
+    "quarter": "dda_rou_candidate_quarter",
+    "ttm": "dda_rou_candidate_ttm",
+    "kind": "additive_flow"
+   },
+   {
+    "quarter": "discontinued_profit_quarter",
+    "ttm": "discontinued_profit_ttm",
+    "kind": "additive_flow"
+   },
+   {
+    "quarter": "ebit_quarter",
+    "ttm": "ebit_ttm",
+    "kind": "additive_flow"
+   },
+   {
+    "quarter": "income_tax_quarter",
+    "ttm": "income_tax_ttm",
+    "kind": "additive_flow"
+   },
+   {
+    "quarter": "net_income_owners_quarter",
+    "ttm": "net_income_owners_ttm",
+    "kind": "additive_flow"
+   },
+   {
+    "quarter": "net_income_total_quarter",
+    "ttm": "net_income_total_ttm",
+    "kind": "additive_flow"
+   },
+   {
+    "quarter": "profit_before_tax_quarter",
+    "ttm": "profit_before_tax_ttm",
+    "kind": "additive_flow"
+   },
+   {
+    "quarter": "revenue_quarter",
+    "ttm": "revenue_ttm",
+    "kind": "additive_flow"
+   },
+   {
+    "quarter": "round7__cfo_quarter",
+    "ttm": "round7__cfo_ttm",
+    "kind": "additive_flow"
+   },
+   {
+    "quarter": "round7__ebit_quarter",
+    "ttm": "round7__ebit_ttm",
+    "kind": "additive_flow"
+   },
+   {
+    "quarter": "round7__revenue_quarter",
+    "ttm": "round7__revenue_ttm",
+    "kind": "additive_flow"
+   },
+   {
+    "quarter": "ebitda_adjusted_disclosed_quarter",
+    "ttm": "ebitda_adjusted_disclosed_ttm",
+    "kind": "additive_flow"
+   },
+   {
+    "quarter": "ebitda_disclosed_quarter",
+    "ttm": "ebitda_disclosed_ttm",
+    "kind": "additive_flow"
+   },
+   {
+    "quarter": "ebitda_estimated_quarter",
+    "ttm": "ebitda_estimated_ttm",
+    "kind": "additive_flow"
+   },
+   {
+    "quarter": "ebitda_quarter",
+    "ttm": "ebitda_ttm",
+    "kind": "additive_flow"
+   },
+   {
+    "quarter": "fcf_quarter",
+    "ttm": "fcf_ttm",
+    "kind": "additive_flow"
+   }
+  ],
+  "authorization": "Four accepted consecutive quarters constitute TTM in the main series. Cross-scope and prior-route issues are retained as warnings. Availability after observation cutoff is explicit, never represented as known at that cutoff.",
+  "fiscal_calendar": "document_derived"
+ },
+ "cross_row_ratios": {
+  "schema_version": 1,
+  "version": "cross-row-ttm-growth-20261001-v2",
+  "rules": [
+   {
+    "variable": "revenue_ttm_yoy_panel",
+    "numerator": "revenue_ttm",
+    "lag_quarters": 4,
+    "at_cutoff_variable": "revenue_ttm_yoy",
+    "prior_at_cutoff_variable": "revenue_ttm_prior_year_at_current_cutoff"
+   },
+   {
+    "variable": "ebit_ttm_yoy_panel",
+    "numerator": "ebit_ttm",
+    "lag_quarters": 4,
+    "prior_at_cutoff_variable": "ebit_ttm_prior_year_at_current_cutoff",
+    "at_cutoff_variable": "ebit_ttm_yoy"
+   },
+   {
+    "variable": "net_income_total_ttm_yoy_panel",
+    "numerator": "net_income_total_ttm",
+    "lag_quarters": 4,
+    "prior_at_cutoff_variable": "net_income_total_ttm_prior_year_at_current_cutoff",
+    "at_cutoff_variable": "net_income_total_ttm_yoy"
+   },
+   {
+    "variable": "cfo_ttm_yoy_panel",
+    "numerator": "cfo_ttm",
+    "lag_quarters": 4,
+    "prior_at_cutoff_variable": "cfo_ttm_prior_year_at_current_cutoff",
+    "at_cutoff_variable": "cfo_ttm_yoy"
+   }
+  ],
+  "authorization": "Plano v10a aprovado em 2026-09-29: crescimento entre TTMs publicados em duas observações; coluna separada, nunca substitui o YoY no corte."
+ }
+}

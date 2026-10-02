@@ -12,9 +12,11 @@ from marketdata.analytics.account_labels import label_matches, normalized_label,
 
 
 class AccountingBasis:
-    def __init__(self, rows, mapping, tolerance, precision_evidence=None, cutoff=None, comparison_allowance=None):
+    def __init__(self, rows, mapping, tolerance, precision_evidence=None, cutoff=None, comparison_allowance=None, statement_order=False):
         # Callers select the historical rows; cutoff governs documentary
         # precision here, as in the existing public contract.
+        # statement_order (as-restated variant): documents are ordered by the
+        # statement they belong to, then by filing, as in the value selector.
         rows = normalize_dimension_rows(rows)
         self.tolerance = tolerance
         self.precision_evidence = precision_evidence or {}
@@ -38,7 +40,8 @@ class AccountingBasis:
                 row.get('equity_column') or '')
             self.dimensions[row['canonical_id']]=dimension
             doc = row['document_key']
-            self.rank[doc] = (row['filing_date'], row['reference_date'], row['filing_version'])
+            self.rank[doc] = ((row['reference_date'], row['filing_date'], row['filing_version']) if statement_order
+                              else (row['filing_date'], row['reference_date'], row['filing_version']))
             key = (row['start_date'], row['end_date'])
             self.profile_dimensions[doc].setdefault(key,set()).add(dimension)
             value = row['analytic_value']

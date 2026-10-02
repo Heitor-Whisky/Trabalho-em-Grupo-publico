@@ -34,12 +34,26 @@ def refresh_result_metadata(frame):
     return output
 
 
+def _frame_from_rows(rows, chunk=4096):
+    """Same frame as ``pl.DataFrame(rows, infer_schema_length=None)``, built in
+    ordered chunks that release their Python rows as they go (bounded peak memory
+    for companies whose lineage spans several GB)."""
+    if len(rows) <= chunk:
+        return pl.DataFrame(rows, infer_schema_length=None)
+    parts = []
+    for start in range(0, len(rows), chunk):
+        parts.append(pl.DataFrame(rows[start:start + chunk], infer_schema_length=None))
+        rows[start:start + chunk] = [None] * len(rows[start:start + chunk])
+    return pl.concat(parts, how='diagonal_relaxed')
+
+
 def apply_contract(frame, contract):
     if isinstance(contract, (str, Path)):
         contract = json.loads(Path(contract).read_text(encoding='utf8'))
     if contract.get('schema_version') != 1 or not contract.get('version'):
         raise ValueError('Analytical contract requires schema_version=1 and version')
     rows = frame.to_dicts()
+    del frame  # rows carry everything; callers pass the frame without keeping it
     series_settings = contract.get('accepted_quarters', {})
     complete_series = series_settings.get('mode') == 'accepted_series_complete'
     if complete_series:
@@ -149,7 +163,9 @@ def apply_contract(frame, contract):
     # Cross-row variables read the final (post-recipe, accepted-series) TTMs.
     from marketdata.services.panel_growth import apply_cross_row_ratios
     rows.extend(apply_cross_row_ratios(index, contract.get('cross_row_ratios')))
-    output = refresh_result_metadata(pl.DataFrame(rows, infer_schema_length=None))
+    index.clear()
+    output = refresh_result_metadata(_frame_from_rows(rows))
+    del rows
     validate_contract(output, contract)
     return output, pl.DataFrame(changes, infer_schema_length=None)
 

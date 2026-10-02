@@ -1,5 +1,6 @@
 # Comparadores e histórico
 
+- [Excel v10c](../../PAINEL_FUNDAMENTOS_MESTRADO_v10c.xlsx): v10b + variante reapresentada e ICPC 09; EBITDA, Capex e arrendamentos ainda sem as regras da v10d. [Relatório](../../data/exports/v10c_20261001/LEIA_ME_V10C.md).
 - [Excel v10b](../../PAINEL_FUNDAMENTOS_MESTRADO_v10b.xlsx): v10a + DFP 2010 como histórico e correção de datas de início; mesmos valores PIT da v10c, sem as colunas reapresentadas. [Relatório](../../data/exports/v10b_20260930/LEIA_ME_V10B.md).
 - [Excel v10a](../../PAINEL_FUNDAMENTOS_MESTRADO_v10a.xlsx): corte adiado, crescimento entre observações, ano fiscal fora de dezembro e sinalização de todas as lacunas internas; anterior ao DFP 2010. [Relatório](../../data/exports/v10a_20260930/LEIA_ME_V10A.md).
 - [Excel v9](../../PAINEL_FUNDAMENTOS_MESTRADO_v9.xlsx): TTM por quatro trimestres aceitos; linha de base das comparações da v10. [Relatório](../../data/exports/ttm_integrado_20260926/LEIA_ME_TTM.md).

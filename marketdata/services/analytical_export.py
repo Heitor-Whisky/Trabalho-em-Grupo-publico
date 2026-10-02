@@ -101,9 +101,9 @@ def integrate_analytical(current, previous, long_output, wide_output, dependency
         directory.mkdir(exist_ok=True)
         receipts=[];partitions=[]
         for company in observations['company_id'].unique().sort():
-            part=pl.scan_parquet(outputs[0]).filter(pl.col('company_id')==company).collect()
-            part,changes=apply_contract(part,dependency_contract)
-            dest=directory/(company+'.parquet');part.write_parquet(dest,compression='zstd')
+            part,changes=apply_contract(pl.scan_parquet(outputs[0]).filter(pl.col('company_id')==company).collect(),dependency_contract)
+            # Bounded pages: one company's lineage can exceed the 2 GiB Parquet page limit.
+            dest=directory/(company+'.parquet');part.write_parquet(dest,compression='zstd',row_group_size=2048,data_page_size=1024*1024)
             partitions.append(dest);receipts.append(changes)
         temporary=outputs[0].with_suffix('.partial.parquet')
         pl.concat([pl.scan_parquet(p) for p in partitions],how='diagonal_relaxed').sink_parquet(temporary,compression='zstd',row_group_size=2048,data_page_size=1024*1024)

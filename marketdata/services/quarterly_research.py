@@ -12,7 +12,7 @@ import json
 from pathlib import Path
 import polars as pl
 
-from marketdata.analytics.knowledge_quarters import KnowledgeQuarters, Cell, quarter_end
+from marketdata.analytics.knowledge_quarters import KnowledgeQuarters, Cell, quarter_end, quarter_start
 from marketdata.utils.files import compute_file_sha256, atomic_write_bytes
 
 
@@ -340,12 +340,22 @@ class QuarterlyResearch:
 
     def basic_cells(self, engine, end, breaks):
         cells = {}
+        # Opt-in: growth inside the observation's own document (current column vs
+        # its prior-year comparative), for the quarter and the fiscal year to date.
+        same_document = set((self.dictionary.get("same_document_growth") or {}).get("variables", []))
         for m in self.maps:
             name = m["variable"]
             cells[name + ("_quarter" if m["kind"] == "flow" else "")] = engine.quarter(m, end)
             if m["kind"] == "flow":
                 cells[name + "_ttm"] = engine.ttm(m, end)
                 cells[name + "_ttm_prior_year_at_current_cutoff"] = engine.ttm(m, quarter_end(end, -4))
+                if name in same_document:
+                    prior = quarter_end(end, -4)
+                    year_end = engine.fiscal_year_end_month(end) or 12
+                    for label, start, prior_start in [("quarter", quarter_start(end), quarter_start(prior)),
+                                                      ("ytd", engine.fiscal_start(end, year_end), engine.fiscal_start(prior, year_end))]:
+                        cells[f"{name}_{label}_same_doc"] = engine.same_document(m, start, end)
+                        cells[f"{name}_{label}_same_doc_prior_year"] = engine.same_document(m, prior_start, prior)
             else:
                 cells[name + "_prior_year_at_current_cutoff"] = engine.quarter(m, quarter_end(end, -4))
                 cells[name + "_average"] = mean_stock(cells[name], cells[name + "_prior_year_at_current_cutoff"])

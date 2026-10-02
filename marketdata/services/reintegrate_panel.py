@@ -16,10 +16,10 @@ from marketdata.utils.files import compute_file_sha256
 
 def _one(source, output, contract):
     from marketdata.services.analytical_contract import apply_contract
-    frame=pl.read_parquet(source)
-    result,changes=apply_contract(frame,contract)
+    # No local reference to the input frame: apply_contract can release it.
+    result,changes=apply_contract(pl.read_parquet(source),contract)
     path=Path(output);tmp=path.with_suffix('.partial.parquet')
-    result.write_parquet(tmp,compression='zstd');tmp.replace(path)
+    result.write_parquet(tmp,compression='zstd',row_group_size=2048,data_page_size=1024*1024);tmp.replace(path)
     return dict(path=str(path),sha256=compute_file_sha256(path),rows=result.height)
 
 
