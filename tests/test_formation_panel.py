@@ -196,6 +196,17 @@ def test_assemble_with_policy_and_benchmark():
     assert not a2["beyond_panel_reference_horizon"]
     late, _, _ = assemble(panel, v6_prices(), [date(2022, 9, 30)], 365, 1, candidates=v6_candidates(), policy={}, flag_horizon=True)
     assert late["beyond_panel_reference_horizon"].all()  # quarter ended 2022-06-30 is not in the panel
+    # Risk-free: rates dated from the entry up to the day before the exit compound into the window return.
+    days = [date.fromordinal(date(2021, 1, 4).toordinal() + i) for i in range(800)]
+    rates = pl.DataFrame({"date": [d for d in days if d.weekday() < 5], "rate": 0.01})
+    rf, _, _ = assemble(panel, v6_prices(), [date(2022, 3, 31)], 365, 1, candidates=v6_candidates(), policy={}, risk_free=rates)
+    r = rf.filter(pl.col("company_id") == "A").row(0, named=True)
+    n = rates.filter((pl.col("date") >= r["entry_3m"]) & (pl.col("date") < r["exit_3m"])).height
+    assert abs(r["risk_free_return_3m"] - (1.0001 ** n - 1)) < 1e-12 and abs(r["excess_rf_return_3m"] - (r["return_yahoo_adj_3m"] - r["risk_free_return_3m"])) < 1e-12
+    from marketdata.services.formation_panel import risk_free_between
+    w = pl.DataFrame({"a": [date(2021, 1, 4), date(2020, 1, 1)], "b": [date(2021, 1, 6), date(2021, 1, 6)]})
+    x = risk_free_between(w, rates, "a", "b", "rf")
+    assert abs(x["rf"][0] - (1.0001 ** 2 - 1)) < 1e-12 and x["rf"][1] is None  # second window starts before the series
     # Without the policy keys the original path runs: v10d instrument and the Yahoo span as occurrence.
     plain, _, _ = assemble(panel, v6_prices().filter(pl.col("provider_symbol") != "^BVSP"), [date(2022, 3, 31)], 365, 1)
     assert "selection_reason" not in plain.columns and "benchmark_return_3m" not in plain.columns and "cotahist_occurrence_start" in plain.columns

@@ -98,7 +98,24 @@ def _asof_forward(frame, column, calendar, name):
     return out.sort("_row").drop("_row")
 
 
-def build_returns(formation, prices, calendar, sources=None, label="3m", months=3, benchmark=None):
+def risk_free_between(frame, rates, start, end, name):
+    """Compounded risk-free return over [start, end): each daily rate (percent per day) accrues
+    from its date to the next business day, so the window from the entry close to the exit
+    close earns the rates dated from the entry up to the day before the exit."""
+    r = rates.select("date", "rate").sort("date").with_columns((pl.col("rate") / 100).log1p().cum_sum().alias("_cum"))
+    first = r["date"].min()
+    lookup = r.select((pl.col("date") + pl.duration(days=1)).alias("_rf_key"), "_cum").sort("_rf_key")
+    out = frame.with_row_index("_r")
+    for side in [start, end]:
+        out = out.sort(side).join_asof(lookup.rename({"_cum": "_cum_" + side}), left_on=side, right_on="_rf_key", strategy="backward").drop("_rf_key", strict=False)
+        out = out.with_columns(pl.when(pl.col(side).is_not_null() & (pl.col(side) <= first)).then(0.0).otherwise(pl.col("_cum_" + side)).alias("_cum_" + side))
+    last = r["date"].max()
+    ok = pl.col(start).is_not_null() & pl.col(end).is_not_null() & (pl.col(start) >= first) & (pl.col(end) <= last + pl.duration(days=1))
+    out = out.with_columns(pl.when(ok).then((pl.col("_cum_" + end) - pl.col("_cum_" + start)).exp() - 1).alias(name))
+    return out.sort("_r").drop("_r", "_cum_" + start, "_cum_" + end)
+
+
+def build_returns(formation, prices, calendar, sources=None, label="3m", months=3, benchmark=None, risk_free=None):
     """Quarter-ahead returns: entry on the first trading day after formation, exit on
     the first trading day on or after the next formation date. Both ends need an
     adjusted close and positive provider volume; otherwise the return is unavailable.
@@ -148,6 +165,10 @@ def build_returns(formation, prices, calendar, sources=None, label="3m", months=
             pl.when(pl.col("benchmark_available")).then(pl.col("benchmark_exit_adjusted") / pl.col("benchmark_entry_adjusted") - 1).alias("benchmark_return")
         ).with_columns((pl.col("return_yahoo_adj") - pl.col("benchmark_return")).alias("excess_return"))
         names += ["benchmark_entry_adjusted", "benchmark_exit_adjusted", "benchmark_available", "benchmark_return", "excess_return"]
+    if risk_free is not None:
+        f = risk_free_between(f, risk_free, "entry", "exit", "risk_free_return").with_columns(
+            (pl.col("return_yahoo_adj") - pl.col("risk_free_return")).alias("excess_rf_return"))
+        names += ["risk_free_return", "excess_rf_return"]
     return f, {n: f"{n}_{label}" for n in names}
 
 
@@ -291,7 +312,7 @@ def beyond_panel_horizon(formation, panel):
 
 
 def assemble(panel, prices, dates, maximum_age_days, minimum_symbols, sources=None, candidates=None, policy=None, benchmark_symbol=None, extras=None,
-             flag_horizon=False):
+             flag_horizon=False, risk_free=None):
     benchmark = None
     if benchmark_symbol:
         benchmark = prices.filter(pl.col("provider_symbol") == benchmark_symbol)
@@ -323,7 +344,7 @@ def assemble(panel, prices, dates, maximum_age_days, minimum_symbols, sources=No
         formation = formation.join(span, on="provider_symbol", how="left").rename(
             {"occurrence_start": "cotahist_occurrence_start", "occurrence_end": "cotahist_occurrence_end"}).rename(
             {"_first": "occurrence_start", "_last": "occurrence_end"})
-    returns, renames = build_returns(formation, prices, calendar, sources, benchmark=benchmark)
+    returns, renames = build_returns(formation, prices, calendar, sources, benchmark=benchmark, risk_free=risk_free)
     merged = formation.join(returns.select(KEY + list(renames)).rename(renames), on=KEY, how="left", validate="1:1")
     if alternative is not None:
         frame = formation.select(KEY + ["next_formation_date"]).join(alternative.select(KEY + ["instrument_id", "provider_symbol"]), on=KEY, how="left")
@@ -342,7 +363,7 @@ def execute(config_path):
     out = resolve(cfg["output"])
     if (out / "manifest.json").exists():
         raise ValueError("Output exists; choose a new directory")
-    inputs = {k: resolve(cfg["inputs"][k]) for k in ["panel", "prices", "sources", "candidates"] if k in cfg["inputs"]}
+    inputs = {k: resolve(cfg["inputs"][k]) for k in ["panel", "prices", "sources", "candidates", "risk_free"] if k in cfg["inputs"]}
     panel = pl.read_parquet(inputs["panel"])
     prices = pl.read_parquet(inputs["prices"])
     sources = pl.read_csv(inputs["sources"]) if "sources" in inputs else None
@@ -352,7 +373,8 @@ def execute(config_path):
     extras = {}
     merged, returns, calendar = assemble(panel, prices, dates, cfg["maximum_statement_age_days"], cfg["minimum_symbols_per_day"], sources,
                                          candidates=candidates, policy=policy, benchmark_symbol=cfg.get("benchmark_symbol"), extras=extras,
-                                         flag_horizon=bool(cfg.get("flag_beyond_panel_horizon")))
+                                         flag_horizon=bool(cfg.get("flag_beyond_panel_horizon")),
+                                         risk_free=(pl.read_parquet(inputs["risk_free"]).rename({cfg["risk_free_rate_column"]: "rate"}) if "risk_free" in inputs else None))
     out.mkdir(parents=True)
     merged.write_parquet(out / "painel_formacao.parquet", compression="zstd")
     returns.write_parquet(out / "retornos_formacao.parquet", compression="zstd")

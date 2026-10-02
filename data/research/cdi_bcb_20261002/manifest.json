@@ -1,0 +1,96 @@
+{
+  "source": "Banco Central do Brasil, SGS série 12 (Taxa de juros - CDI, % a.d.)",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.12/dados",
+  "obtained_at": "2026-10-02T18:44:50.994915+00:00",
+  "files": {
+    "2010.json": {
+      "sha256": "3dec945ba2680d5770740872a0640252abf606d943c5d5b1b77b0984df8ce714",
+      "dataInicial": "2010-01-01",
+      "dataFinal": "2010-12-31"
+    },
+    "2011.json": {
+      "sha256": "9c688e27ce41469cee1146f38051e3b69aa8573ad941d62642b064d9c8d2b365",
+      "dataInicial": "2011-01-01",
+      "dataFinal": "2011-12-31"
+    },
+    "2012.json": {
+      "sha256": "9e33a81cda0bcb01a669be82b9d4e9e38631c0a9fa72753244873f2deb9af316",
+      "dataInicial": "2012-01-01",
+      "dataFinal": "2012-12-31"
+    },
+    "2013.json": {
+      "sha256": "e7cc3abf3d7052dc69a87faad1c0b9f44bea397479b77cbd40fbaae53b6da45f",
+      "dataInicial": "2013-01-01",
+      "dataFinal": "2013-12-31"
+    },
+    "2014.json": {
+      "sha256": "5d6a8e39aceed47268cb6890fdf695423f701fec70c55740cd40134d9fcc5949",
+      "dataInicial": "2014-01-01",
+      "dataFinal": "2014-12-31"
+    },
+    "2015.json": {
+      "sha256": "5b43ab8f3871b1c83ac51bb60a19b83449a786a33afda4dab1fa09010c3c97df",
+      "dataInicial": "2015-01-01",
+      "dataFinal": "2015-12-31"
+    },
+    "2016.json": {
+      "sha256": "8c0b04e9d6b76bdecd780bcb9bfe9ffa77b70b3004bc0888e7d7e89aa386ac6b",
+      "dataInicial": "2016-01-01",
+      "dataFinal": "2016-12-31"
+    },
+    "2017.json": {
+      "sha256": "af3e121c1b4dda274278972c72d9059587fcb0c373dbc9126b9bcfaa572db1cc",
+      "dataInicial": "2017-01-01",
+      "dataFinal": "2017-12-31"
+    },
+    "2018.json": {
+      "sha256": "43a7c15639e6b1d15394fd576c6f220aa93c8218111ba97ced1c16576a4ff64b",
+      "dataInicial": "2018-01-01",
+      "dataFinal": "2018-12-31"
+    },
+    "2019.json": {
+      "sha256": "36345e197168f46e0299d4baf99b06ce1e8ca89ee70ce1f943c7b518fd365f33",
+      "dataInicial": "2019-01-01",
+      "dataFinal": "2019-12-31"
+    },
+    "2020.json": {
+      "sha256": "02920804615c09ebc6dffce3dbec5f78e270d9f71e0fb5dc1c105d00de21cde4",
+      "dataInicial": "2020-01-01",
+      "dataFinal": "2020-12-31"
+    },
+    "2021.json": {
+      "sha256": "db3cb053a4b768ac3dcb08fbeb5f70562b09930b7e913aea82fcfc91728d9c6a",
+      "dataInicial": "2021-01-01",
+      "dataFinal": "2021-12-31"
+    },
+    "2022.json": {
+      "sha256": "70910e1a53cfaf43bb002c5683c9e832ada15e53a17c29bd4791c712e5b41369",
+      "dataInicial": "2022-01-01",
+      "dataFinal": "2022-12-31"
+    },
+    "2023.json": {
+      "sha256": "2cb63bb8faacf6a1e5389dada4a7ae306c27f752b2710198e936b77ea23a978f",
+      "dataInicial": "2023-01-01",
+      "dataFinal": "2023-12-31"
+    },
+    "2024.json": {
+      "sha256": "760e8e84909441fc205f31b476375b31b17d36a1596274c5cdefaf8d9eb85e29",
+      "dataInicial": "2024-01-01",
+      "dataFinal": "2024-12-31"
+    },
+    "2025.json": {
+      "sha256": "161d2fcdb7102e22ec73dce80dd75f79d5be1fe0318422f080dd0cda8f5db675",
+      "dataInicial": "2025-01-01",
+      "dataFinal": "2025-12-31"
+    },
+    "2026.json": {
+      "sha256": "554bf02c96643eca76e4837de39b19810ea16411ee922418627bb88383d2eb97",
+      "dataInicial": "2026-01-01",
+      "dataFinal": "2026-10-01"
+    }
+  },
+  "rows": 4207,
+  "first": "2010-01-04",
+  "last": "2026-10-01",
+  "parquet_sha256": "feb624039ecfaf9d67c3700d2f3b94e1c4482f3a717f01e507f492405cbabb11"
+}
