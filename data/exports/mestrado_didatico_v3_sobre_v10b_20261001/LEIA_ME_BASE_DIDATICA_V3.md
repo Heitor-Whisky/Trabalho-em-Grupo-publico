@@ -1,6 +1,6 @@
 # Base didática v3 — oficial sobre o painel v10b (01/10/2026)
 
-**Esta é a base didática oficial.** Abra [base_gretl.csv](base_gretl.csv) no Gretl ou execute [abrir_no_gretl.inp](abrir_no_gretl.inp) a partir desta pasta.
+**Substituída em 02/10/2026 pela [v4 sobre a v10d](../mestrado_didatico_v4_sobre_v10d_20261002/LEIA_ME_BASE_DIDATICA_V4.md)**, que tem a mesma amostra principal. Abra [base_gretl.csv](base_gretl.csv) no Gretl ou execute [abrir_no_gretl.inp](abrir_no_gretl.inp) a partir desta pasta.
 
 ## O que é
 

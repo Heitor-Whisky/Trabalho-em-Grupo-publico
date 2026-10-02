@@ -1,6 +1,6 @@
 # Base didática v4 sobre o painel v10d (02/10/2026)
 
-**Situação:** entregue para conferência. A base oficial continua sendo a [v3 sobre a v10b](../mestrado_didatico_v3_sobre_v10b_20261001/LEIA_ME_BASE_DIDATICA_V3.md) até que a adoção da v4 seja decidida.
+**Esta é a base didática oficial**, adotada em 02/10/2026. A anterior é a [v3 sobre a v10b](../mestrado_didatico_v3_sobre_v10b_20261001/LEIA_ME_BASE_DIDATICA_V3.md), que tem a mesma amostra principal.
 
 Abra [base_gretl.csv](base_gretl.csv) no Gretl ou execute [abrir_no_gretl.inp](abrir_no_gretl.inp) a partir desta pasta. O script foi testado no gretlcli: 5.336 linhas lidas e painel montado.
 
