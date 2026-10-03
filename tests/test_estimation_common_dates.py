@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from marketdata.services.estimation_preparation import prepare_frame, winsorize
+from marketdata.services.estimation_preparation import GROWTH_COLUMNS, TIMING_COLUMNS, prepare_frame, winsorize
 
 DATES = ["2022-03-31", "2022-06-30", "2022-09-30", "2022-12-31", "2023-03-31", "2023-06-30"]
 
@@ -127,6 +127,19 @@ def test_without_new_keys_nothing_changes():
     audit, s, losses = prepare_frame(d, m, config())
     assert not any(c.startswith(("benchmark_", "excess_")) for c in audit.columns)
     assert "benchmark_unavailable" not in losses.step.tolist()
+    # v9 keys absent: no new column, step or reason; the keys at their defaults give the same frames.
+    v9 = {"formation_eligible", "recovered_company", "janela_com_alerta"} | set(TIMING_COLUMNS) | set(GROWTH_COLUMNS)
+    assert not v9 & set(audit.columns) and "fora_do_periodo_confiavel_da_companhia" not in losses.step.tolist()
+    assert losses.step.tolist() == ["outside_reference_period", "invalid_signal_date", "ambiguous_reference", "repeated_investment_window",
+                                    "another_signal_in_quarter", "stale_statement", "liquidity_unavailable_or_below_threshold",
+                                    "instrument_or_return_unavailable", "invalid_prices_or_dates", "endpoint_not_observed", "missing_or_invalid_feature",
+                                    "feature_not_known_at_signal", "mixed_scope_feature", "invalid_denominator"]
+    a2, s2, l2 = prepare_frame(d, m, config(maturity_basis="usable_rows", company_periods=[], return_timing_columns=False))
+    pd.testing.assert_frame_equal(a2, audit); pd.testing.assert_frame_equal(s2, s); pd.testing.assert_frame_equal(l2, losses)
+    w = dict(winsorization=dict(quantiles=[0.1, 0.9], by="signal_date", columns=["ratio_pct"]))
+    one, two = s.copy(), s.copy()
+    assert winsorize(one, w, ["ratio_pct"]) == winsorize(two, w, ["ratio_pct"], population=None)
+    pd.testing.assert_frame_equal(one, two)
 
 
 def test_sector_groups_map_and_fail_on_unmapped():
@@ -136,3 +149,197 @@ def test_sector_groups_map_and_fail_on_unmapped():
     assert out.tolist()[:2] == ["Utilidades", "Utilidades"] and pd.isna(out.iloc[2])
     with pytest.raises(ValueError, match="Setores sem grupo"):
         sector_groups(pd.Series(["Bancos"]), spec)
+
+
+# --- v9 review keys ---------------------------------------------------------------------------------
+
+from marketdata.services import estimation_preparation as ep
+
+
+def test_maturity_basis_counts_formation_eligible_dates_without_requiring_returns():
+    d, m = rows_and_metadata()
+    _, old, _ = prepare_frame(d, m, config(minimum_prior_usable_quarters=2))
+    audit, new, losses = prepare_frame(d, m, config(minimum_prior_usable_quarters=2, maturity_basis="formation_eligible"))
+    # B lost 2022-06-30 to the endpoint rule (a return step): it still counts as an earlier eligible date.
+    assert old[old.company_id.eq("B")].signal_date.min() == pd.Timestamp("2022-12-31")
+    assert new[new.company_id.eq("B")].signal_date.min() == pd.Timestamp("2022-09-30") and len(new) == len(old) + 1
+    b = audit[audit.company_id.eq("B")].set_index(audit[audit.company_id.eq("B")].signal_date.dt.strftime("%Y-%m-%d"))
+    assert b.formation_eligible.tolist() == [False, False, True, True, True, True]
+    assert b.exclusion_reasons["2022-06-30"] == ["endpoint_not_observed", "insufficient_prior_history"]
+    assert losses.step.iloc[-1] == "insufficient_prior_history"
+    # Mask under the old basis: a row without return counts the usable rows before it.
+    a2, _, _ = prepare_frame(d, m, config(minimum_prior_usable_quarters=2, company_coverage=True))
+    b2 = a2[a2.company_id.eq("B")]
+    assert b2.formation_eligible.tolist() == [False, False, False, True, True, True]
+    with pytest.raises(ValueError, match="maturity_basis"):
+        prepare_frame(d, m, config(maturity_basis="observed"))
+    assert ep.auto_scenarios(dict(inputs={}, maturity_basis="formation_eligible"), set()) == [("maturacao_v8", {"maturity_basis": "usable_rows"})]
+    assert ep.auto_scenarios(dict(inputs={}, maturity_basis="formation_eligible"), {"maturacao_v8"}) == []
+
+
+def test_winsorization_population_for_indicators_and_sample_bounds_for_returns():
+    sample = pd.DataFrame(dict(signal_date=pd.to_datetime(["2022-03-31"] * 3), x=[1., 2., 3.], return_future_pct=[1., 2., 30.]))
+    population = pd.DataFrame(dict(signal_date=pd.to_datetime(["2022-03-31"] * 5), x=[1., 2., 3., 10., 20.], return_future_pct=[np.nan] * 5))
+    cfg = dict(winsorization=dict(quantiles=[0.25, 0.75], by="signal_date", columns=["x", "return_future_pct"]))
+    bounds, notes = winsorize(sample, cfg, ["x"], population=population)
+    assert sample.x_winsor.tolist() == [2., 2., 3.]  # population quartiles 2 and 10
+    assert sample.return_future_pct_winsor.tolist() == [1.5, 2., 16.]  # sample quartiles
+    x, r = bounds
+    assert (x["lower"], x["upper"], x["n"], x["n_sample"], x["changed"], x["population"]) == (2., 10., 5, 3, 1, "formation_eligible")
+    assert r["population"] == "realized_returns" and "conhecido só na saída" in notes[1]["limitation"] and "população elegível" in notes[0]["formula"]
+    changes = ep.winsorization_changes(sample, cfg, ["x"], population)
+    row = changes.loc[changes.variable.eq("x")].iloc[0]
+    assert (row.old_upper, row.new_upper, row.values_changed) == (2.5, 10., 2) and changes.loc[changes.variable.eq("return_future_pct"), "values_changed"].item() == 0
+    assert ep.return_columns(dict(alternative_returns=[dict(name="alt_pct")], winsorization={})) >= {"return_future_pct", "excess_return_pct", "alt_pct"}
+
+
+def test_return_timing_columns():
+    d, m = rows_and_metadata()
+    # Windows ending at 2022-12-31 exit on the next trading day (31/12 is never a B3 session).
+    late = d.next_formation_date.eq("2022-12-31")
+    d.loc[late, "exit_3m"] = pd.Timestamp("2023-01-02")
+    audit, s, _ = prepare_frame(d, m, config(return_timing_columns=True))
+    a = audit[audit.company_id.eq("A")].set_index(audit[audit.company_id.eq("A")].signal_date.dt.strftime("%Y-%m-%d"))
+    assert a.return_known_date.equals(a.exit_date)
+    assert pd.isna(a.previous_window_known_at_formation["2022-03-31"]) and pd.isna(a.formation_is_trading_day["2022-03-31"])
+    assert not a.previous_window_known_at_formation["2022-12-31"] and not a.formation_is_trading_day["2022-12-31"]
+    assert a.previous_window_exit_date["2022-12-31"] == pd.Timestamp("2023-01-02") and a.previous_window_known_at_formation["2023-03-31"]
+    assert len(s) == len(prepare_frame(d, m, config())[1])  # columns only
+    with pytest.raises(ValueError, match="next_formation_date"):
+        prepare_frame(d.drop(columns="next_formation_date"), m, config(return_timing_columns=True))
+
+
+def test_company_periods_restrict_rows_to_the_reliable_period():
+    d, m = rows_and_metadata()
+    period = [dict(company_id="A", start="2022-06-30", end="2023-01-06")]
+    audit, s, losses = prepare_frame(d, m, config(company_periods=period))
+    # Kept: formation on or after the start and return window ending by the end (2022-09-30 exits 2022-12-31).
+    assert s[s.company_id.eq("A")].signal_date.dt.strftime("%Y-%m-%d").tolist() == ["2022-06-30", "2022-09-30"]
+    out = audit[audit.company_id.eq("A") & ~audit.included_main]
+    assert out.primary_exclusion.eq("fora_do_periodo_confiavel_da_companhia").all() and len(out) == 4
+    assert losses.set_index("step").loc["fora_do_periodo_confiavel_da_companhia", "removed"] == 4
+    assert s[s.company_id.eq("B")].shape[0] == prepare_frame(d, m, config())[1].company_id.eq("B").sum()
+    with pytest.raises(ValueError, match="repete"):
+        prepare_frame(d, m, config(company_periods=period * 2))
+
+
+def test_window_alerts_join_flags_and_checks():
+    d, _ = rows_and_metadata()
+    d["formation_date"] = pd.to_datetime(d.formation_date)
+    alerts = pd.DataFrame(dict(company_id=["A", "A", "B"], formation_date=["2022-03-31", "2022-06-30", "2022-09-30"],
+                               return_cross_check=["concordante", "divergente_inconclusivo", None], marca_x_sem_fator_na_janela=[False, False, True],
+                               provento_alternativo=[0.1, 0.2, 0.3]))
+    out, columns = ep.join_window_alerts(d, alerts)
+    assert columns == ["return_cross_check", "marca_x_sem_fator_na_janela", "provento_alternativo"]
+    assert out.marca_x_sem_fator_na_janela.dtype == bool and out.marca_x_sem_fator_na_janela.sum() == 1 and out.return_cross_check.notna().sum() == 2
+    flagged = out.loc[out.janela_com_alerta, ["company_id", "formation_date"]].astype(str).values.tolist()
+    assert flagged == [["A", "2022-06-30"], ["B", "2022-09-30"]]  # neither 'concordante' nor the numeric column flag
+    assert ep.join_window_alerts(d, alerts, dict(neutral_values=[]))[0].janela_com_alerta.sum() == 3
+    assert ep.join_window_alerts(d, alerts, dict(flag_columns=["marca_x_sem_fator_na_janela"]))[0].janela_com_alerta.sum() == 1
+    with pytest.raises(ValueError, match="repetidos"):
+        ep.join_window_alerts(d, pd.concat([alerts, alerts]))
+    with pytest.raises(ValueError, match="sem linha"):
+        ep.join_window_alerts(d, alerts.assign(company_id="Z"))
+    with pytest.raises(ValueError, match="já existem"):
+        ep.join_window_alerts(d.assign(return_cross_check=1), alerts)
+    labels = [label for label, _ in ep.auto_scenarios(dict(inputs={"window_alerts": "x"}), set())]
+    flag = ep.auto_scenarios(dict(inputs={"window_alerts": "x"}), set())[0][1]["exclusion_flags"][0]
+    assert labels == ["sem_janelas_com_alerta"] and flag["return_dependent"] and flag["column"] == "janela_com_alerta"
+
+
+def test_recovered_company_flag_and_scenario():
+    d, m = rows_and_metadata()
+    universe = pd.DataFrame(dict(company_id=["A", "B", "C"], recovered=[False, True, True]))
+    d["recovered_company"] = ep.recovered_flags(d, universe)
+    assert d.groupby("company_id").recovered_company.all().to_dict() == {"A": False, "B": True}
+    (label, patch), = ep.auto_scenarios(dict(inputs={}, recovered_company=True), set())
+    _, s, losses = prepare_frame(d, m, config(**patch))
+    assert label == "sem_recuperadas" and set(s.company_id) == {"A"} and "recovered_company" in losses.step.tolist()
+    with pytest.raises(ValueError, match="repetida"):
+        ep.recovered_flags(d, pd.concat([universe, universe]))
+
+
+def growth_inputs():
+    d, m = rows_and_metadata()
+    d = d[d.company_id.eq("A")].reset_index(drop=True)
+    d["observation_document"] = "doc|" + d.reference_date
+    d["revenue_ytd_same_doc"] = [100., 0., 300., 400., 100., 100.]
+    d["revenue_ytd_same_doc_prior_year"] = [80., 150., 1., 360., 90., 90.]
+    d["revenue_ytd_yoy_same_doc"] = d.revenue_ytd_same_doc / d.revenue_ytd_same_doc_prior_year - 1
+    meta = []
+    for r in d.drop_duplicates("reference_date").itertuples():
+        for v in ["revenue_ytd_same_doc", "revenue_ytd_yoy_same_doc"]:
+            meta.append(dict(company_id="A", reference_date=r.reference_date, variable=v, value=getattr(r, v), component_documents=[r.observation_document],
+                             calculation_route="reported", reasons=[]))
+    meta = pd.DataFrame(meta)
+    docs = []
+    for ref in sorted(set(d.reference_date)):
+        r = pd.Timestamp(ref); y = r.year
+        kind = "DFP" if r.month == 12 else "ITR"
+        starts = [f"{y - 1}-01-01", f"{y}-01-01"] + ([] if kind == "DFP" else [str((r - pd.offsets.QuarterBegin(startingMonth=1)).date())])
+        ends = [str((r - pd.DateOffset(months=12)).date()), str(r.date())]
+        if ref == "2022-06-30":
+            starts = [s.replace("2022-01-01", "2022-02-01") for s in starts]  # five-month current period
+        docs.append(dict(document_key="doc|" + ref, company_id="A", document_type=kind, reference_date=ref, economic_starts=starts, economic_ends=ends))
+    return d, meta, pd.DataFrame(docs)
+
+
+def test_revenue_growth_period_months_alerts_and_same_statement():
+    d, meta, docs = growth_inputs()
+    p, meta2 = ep.revenue_growth_period(d, docs, meta, dict(small_base_annual_pct=1.0))
+    r = p.set_index(p.formation_date)
+    # 2022-03-31 uses the December 2021 DFP (12 months); 2022-09-30 the five-month 2022-06-30 window.
+    assert r.revenue_growth_months["2022-03-31"] == 12 and r.revenue_growth_comparative_months["2022-03-31"] == 12
+    assert r.revenue_growth_months["2022-09-30"] == 5 and r.revenue_growth_expected_months["2022-09-30"] == 6 and r.revenue_growth_period_irregular["2022-09-30"]
+    assert not r.revenue_growth_period_irregular.drop("2022-09-30").any()
+    assert r.revenue_current_zero["2022-06-30"] and r.revenue_growth_correction.isna().all()
+    # Prior base 1 over assets 100 in six comparative months: 100 × 1 × 12 / 6 / 100 = 2% (not below 1%); 360 in nine months = 480%.
+    assert abs(r.revenue_growth_prior_base_assets_pct["2022-09-30"] - 2.0) < 1e-12 and not r.revenue_growth_small_base.any()
+    assert abs(r.revenue_growth_prior_base_assets_pct["2022-12-31"] - 480.0) < 1e-9
+    assert ep.revenue_growth_period(d, docs, meta, dict(small_base_annual_pct=3.0))[0].revenue_growth_small_base.sum() == 1
+    # The December statement serves March and June 2023.
+    assert r.same_statement_as_previous_date.tolist() == [False, False, False, False, False, True]
+    assert meta2.equals(meta)
+    # A zero the lineage does not report (other route or reasons) is an absence: growth nulled, correction documented.
+    ref = d.loc[d.formation_date.eq("2022-06-30"), "reference_date"].item()
+    meta.at[meta.index[meta.reference_date.eq(ref) & meta.variable.eq("revenue_ytd_same_doc")][0], "reasons"] = ["documentary_restriction"]
+    p3, meta3 = ep.revenue_growth_period(d, docs, meta)
+    assert pd.isna(p3.set_index("formation_date").revenue_ytd_yoy_same_doc["2022-06-30"]) and p3.revenue_growth_correction.notna().sum() == 1
+    fixed = meta3[meta3.reference_date.eq(ref) & meta3.variable.eq("revenue_ytd_yoy_same_doc")].iloc[0]
+    assert pd.isna(fixed.value) and fixed.reasons[-1] == "correcao_receita_zero_por_ausencia"
+    with pytest.raises(ValueError, match="períodos econômicos"):
+        ep.revenue_growth_period(d, pd.concat([docs, docs.assign(economic_starts=[["2000-01-01"]] * len(docs))]), meta)
+
+
+def test_revenue_growth_key_replaces_the_revenue_ttm_alert_and_classifies_extremes():
+    d, m = rows_and_metadata()
+    d["revenue_ttm"] = 0.01
+    _, s, _ = prepare_frame(d, m, config(small_denominator_fields=["revenue_ttm"]))
+    _, s2, _ = prepare_frame(d, m, config(small_denominator_fields=["revenue_ttm"], revenue_growth_period=True))
+    assert "revenue_ttm_small_warning" in s and "revenue_ttm_small_warning" not in s2
+    sample = pd.DataFrame(dict(revenue_growth_pct=[500., -100., 400., 350., 10.], revenue_current_zero=[False, True, False, False, False],
+                               revenue_growth_period_irregular=[True, False, False, False, False], revenue_growth_small_base=[True, False, True, False, False]))
+    x = ep.growth_extremes(sample)
+    assert x.classification.tolist() == ["receita_atual_zero", "sem_causa_mecanica", "base_anterior_pequena", "periodo_irregular"]
+    (label, patch), = ep.auto_scenarios(dict(inputs={}, revenue_growth_period=True), set())
+    assert label == "crescimento_sem_base_pequena" and patch["exclusion_flags"][0]["column"] == "revenue_growth_small_base"
+    script = ep.gretl_restrictions({"revenue_growth_small_base": "growth_small_base", "recovered_company": "recovered"})
+    assert "smpl growth_small_base == 0 --restrict" in script and "smpl recovered == 0 --restrict" in script and ep.gretl_restrictions({}) is None
+
+
+def test_company_coverage_tables():
+    d, m = rows_and_metadata()
+    audit, s, _ = prepare_frame(d, m, config(minimum_prior_usable_quarters=2, maturity_basis="formation_eligible", company_coverage=True))
+    audit["return_status_3m"] = "observed"
+    audit.loc[audit.company_id.eq("B") & audit.formation_date.eq("2022-06-30"), "return_status_3m"] = "adjustment_break_in_window"
+    universe = pd.DataFrame(dict(company_id=["A", "B", "C"], name=["a", "b", "c"], included=[True, True, False],
+                                 reasons=[[], [], ["unverified_price_interval_boundaries"]], recovered=[False, True, False]))
+    cov, state = ep.company_coverage(audit, universe, dict(company_coverage=dict(short_series_thresholds=[4, 5]), horizon_months=3))
+    c = cov.set_index("company_id")
+    assert state.shape[0] == 3 * 6 and state.loc[state.company_id.eq("C"), "primary_exclusion"].eq("sem_demonstracao").all()
+    assert c.loc["A", "statement_dates"] == 6 and c.loc["A", "final_rows"] == 4 and c.loc["A", "longest_run"] == 4 and c.loc["A", "segments"] == 1
+    assert c.loc["B", "return_observed_dates"] == 5 and c.loc["B", "formation_eligible_dates"] == 4 and c.loc["B", "final_rows"] == 4
+    assert c.loc["B", "losses_b3_break"] == 1 and c.loc["B", "losses_insufficient_prior_history"] == 1 and c.loc["B", "losses_endpoint_not_observed"] == 1
+    assert c.loc["C", "final_rows"] == 0 and not c.loc["C", "in_panel"] and c.loc["C", "universe_reasons"] == "unverified_price_interval_boundaries"
+    assert c.short_series_lt_5.tolist() == [True, True, True] and not c.short_series_lt_4.loc["A"] and c.loc["B", "recovered"]
+    assert s.company_id.value_counts().to_dict() == c.final_rows[c.final_rows > 0].to_dict()

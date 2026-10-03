@@ -258,3 +258,68 @@ def test_supplementary_series_fill_calendar_carry_source_and_break_windows():
     assert b[date(2022, 3, 31)]["entry_price_source_3m"] == "b3_cotahist_total_return"
     assert b[date(2022, 6, 30)]["return_status_3m"] == "adjustment_break_in_window" and b[date(2022, 6, 30)]["return_yahoo_adj_3m"] is None
     assert not b[date(2022, 6, 30)]["technical_available_3m"]
+
+
+# --- v9: return corrections (B3 total return replacing audited provider windows) ------------------
+
+from marketdata.services.formation_panel import apply_return_corrections, CORRECTION_COLUMNS
+
+
+def correction_frame(**patch):
+    row = dict(company_id="A", formation_date=date(2022, 3, 31), entry=date(2022, 4, 4), exit=date(2022, 6, 30), entry_adjusted=20.0, exit_adjusted=25.0,
+               entry_volume=100.0, exit_volume=50.0, entry_segment=3, exit_segment=3, evidence="dividendo ausente no Yahoo", provider_symbol="AAA3.SA")
+    return pl.DataFrame([{**row, **patch}])
+
+
+def returns_with_benchmark():
+    formation = select_statements(panel(), [date(2022, 3, 31), date(2022, 6, 30)], 365)
+    p = prices()
+    index = p.filter(pl.col("provider_symbol") == "AAA3.SA").with_columns(pl.lit("^BVSP").alias("provider_symbol"), (pl.col("adjusted_close") * 3).alias("adjusted_close"))
+    days = [date.fromordinal(date(2022, 3, 1).toordinal() + i) for i in range(400)]
+    rates = pl.DataFrame({"date": [d for d in days if d.weekday() < 5], "rate": 0.01})
+    return build_returns(formation, p, market_calendar(p, 2), benchmark=index, risk_free=rates)[0]
+
+
+def test_return_correction_replaces_return_prices_source_and_excess():
+    returns = returns_with_benchmark()
+    out = apply_return_corrections(returns, correction_frame(), source={"snapshot": "correcoes.csv", "chart_sha256": "x"})
+    key = (pl.col("company_id") == "A") & (pl.col("formation_date") == date(2022, 3, 31))
+    before, row = returns.filter(key).row(0, named=True), out.filter(key).row(0, named=True)
+    assert abs(row["return_yahoo_adj"] - 0.25) < 1e-12 and row["entry_adjusted"] == 20.0 and row["exit_adjusted"] == 25.0
+    assert row["entry_price_source"] == row["exit_price_source"] == "b3_cotahist_total_return" and row["provider_symbol"] == "AAA3.SA"
+    assert row["return_original"] == before["return_yahoo_adj"] and row["entry_adjusted_original"] == before["entry_adjusted"]
+    assert abs(row["return_correction"] - (0.25 - before["return_yahoo_adj"])) < 1e-12 and row["return_correction_evidence"] == "dividendo ausente no Yahoo"
+    assert abs(row["excess_return"] - (0.25 - row["benchmark_return"])) < 1e-12 and abs(row["excess_rf_return"] - (0.25 - row["risk_free_return"])) < 1e-12
+    others = out.filter(~key)
+    assert others.select(CORRECTION_COLUMNS).null_count().row(0) == (others.height,) * len(CORRECTION_COLUMNS)
+    assert others.select(returns.columns).equals(returns.filter(~key))  # untouched rows keep every value
+
+
+def test_return_correction_checks_fail_loudly():
+    returns = build_returns(select_statements(panel(), [date(2022, 3, 31), date(2022, 9, 30)], 365), prices(), market_calendar(prices(), 2))[0]
+    for patch, message in [(dict(exit=date(2022, 7, 1)), "datas"), (dict(exit_segment=4), "segmento"), (dict(entry_volume=0.0), "volume"),
+                           (dict(entry_adjusted=-1.0), "preços"), (dict(evidence=" "), "evidência"), (dict(provider_symbol="AAA4.SA"), "outro símbolo"),
+                           (dict(company_id="Z"), "sem janela")]:
+        with pytest.raises(ValueError, match=message):
+            apply_return_corrections(returns, correction_frame(**patch))
+    gap = prices().filter(~((pl.col("provider_symbol") == "AAA3.SA") & (pl.col("date") == date(2022, 6, 30))))  # no provider close at the exit
+    missing = build_returns(select_statements(panel(), [date(2022, 3, 31)], 365), gap, market_calendar(gap, 2))[0]
+    with pytest.raises(ValueError, match="retorno original"):
+        apply_return_corrections(missing, correction_frame())
+    with pytest.raises(ValueError, match="razão"):
+        apply_return_corrections(returns, correction_frame().with_columns(pl.lit(0.3).alias("return")))
+    with pytest.raises(ValueError, match="repetida"):
+        apply_return_corrections(returns, pl.concat([correction_frame(), correction_frame()]))
+    with pytest.raises(ValueError, match="sem as colunas"):
+        apply_return_corrections(returns, correction_frame().drop("evidence"))
+    # Non-strict (alternative instrument): a correction for another symbol is skipped.
+    skipped = apply_return_corrections(returns, correction_frame(provider_symbol="AAA4.SA"), strict=False)
+    assert skipped["return_correction"].null_count() == skipped.height
+
+
+def test_assemble_without_corrections_has_no_correction_columns():
+    merged, returns, _ = assemble(panel(), prices(), [date(2022, 3, 31), date(2022, 6, 30)], 365, 2)
+    assert not any(c.startswith(tuple(CORRECTION_COLUMNS)) for c in merged.columns + returns.columns)
+    fixed, _, _ = assemble(panel(), prices(), [date(2022, 3, 31), date(2022, 6, 30)], 365, 2, corrections=correction_frame())
+    assert fixed.select(merged.columns).filter(pl.col("company_id") != "A").equals(merged.filter(pl.col("company_id") != "A"))
+    assert fixed.filter(pl.col("return_correction_3m").is_not_null()).height == 1

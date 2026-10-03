@@ -3,7 +3,8 @@
 One row per (company, formation date): the latest statement the CVM had received by
 that date, carrying every panel column, plus the return over the following calendar
 quarter computed from daily provider prices. Only information dated on or before the
-formation date is used; the return window starts on the next trading day.
+formation date is used; the return window starts on the next trading day. Optional
+``inputs.return_corrections`` replaces audited windows by the B3 total return.
 """
 import argparse
 from datetime import date, timedelta
@@ -29,6 +30,8 @@ MARKET_TYPES = {"instrument_id": pl.String, "ticker": pl.String, "isin": pl.Stri
                 "occurrence_start": pl.String, "occurrence_end": pl.String}
 DEFAULT_CLASS_PRIORITY = [["ON"], ["PN", "PNA", "PNB", "PNC", "PND"], ["UNT"]]
 PRIMARY_SOURCE = "yahoo_chart_adjusted_close"
+B3_SOURCE = "b3_cotahist_total_return"
+CORRECTION_COLUMNS = ["return_original", "entry_adjusted_original", "exit_adjusted_original", "return_correction", "return_correction_evidence"]
 REASONS = ["on_selected", "pn_fallback", "unit_fallback", "below_threshold", "history_incomplete", "no_yahoo_series", "no_listed_candidate"]
 
 
@@ -193,6 +196,86 @@ def build_returns(formation, prices, calendar, sources=None, label="3m", months=
     return f, {n: f"{n}_{label}" for n in names}
 
 
+CORRECTION_INPUT = ["company_id", "formation_date", "entry", "exit", "entry_adjusted", "exit_adjusted", "entry_volume", "exit_volume",
+                    "entry_segment", "exit_segment", "evidence"]
+
+
+def load_return_corrections(path):
+    """Return corrections (CSV or Parquet) with typed dates; see ``apply_return_corrections``."""
+    path = Path(path)
+    c = pl.read_csv(path, infer_schema_length=None) if path.suffix.lower() == ".csv" else pl.read_parquet(path)
+    return c.with_columns([pl.col(k).cast(pl.String).str.slice(0, 10).str.to_date() for k in ["formation_date", "entry", "exit"] if k in c.columns])
+
+
+def apply_return_corrections(returns, corrections, source=None, strict=True):
+    """Replace quarter-ahead returns by corrected B3 total returns, keyed by (company, formation date).
+
+    Runs on the output of ``build_returns`` (unsuffixed columns) and never changes the provider symbol.
+    A correction must carry the window's own entry and exit dates, one B3 adjustment segment over the
+    window, B3 volume at both ends, positive prices (and, when given, a ``return`` equal to their ratio)
+    and its evidence; the window must have an observed provider return to correct. The return, the
+    adjusted entry and exit prices and both price sources (``b3_cotahist_total_return``) are replaced,
+    and the excess returns over the benchmark and the risk-free rate recomputed. ``return_original``,
+    ``entry_adjusted_original`` and ``exit_adjusted_original`` keep the provider values;
+    ``return_correction`` (corrected minus original) and ``return_correction_evidence`` record the change.
+    ``source`` ({"snapshot", "chart_sha256"}) becomes the provenance of corrected rows. With
+    ``strict=False`` (alternative instrument), corrections for another symbol are skipped.
+    """
+    missing = [c for c in CORRECTION_INPUT if c not in corrections.columns]
+    if missing:
+        raise ValueError("Correções de retorno sem as colunas: " + ", ".join(missing))
+    c = corrections.select(CORRECTION_INPUT + [x for x in ["return", "provider_symbol"] if x in corrections.columns])
+    if c.select(KEY).is_duplicated().any():
+        raise ValueError("Correção de retorno repetida para a mesma companhia e data")
+    c = c.rename({k: "_c_" + k for k in c.columns if k not in KEY}).with_columns(
+        [pl.col("_c_" + k).cast(pl.Float64) for k in ["entry_adjusted", "exit_adjusted", "entry_volume", "exit_volume"]])
+    rows = returns.select(KEY + ["provider_symbol", "entry", "exit", "technical_available", "entry_price_source"]).join(c, on=KEY, how="inner")
+    if "_c_provider_symbol" in rows.columns:
+        same = (pl.col("_c_provider_symbol") == pl.col("provider_symbol")).fill_null(False)
+        if strict and not rows.select(same.all()).item():
+            raise ValueError("Correção de retorno para outro símbolo que o da janela")
+        rows = rows.filter(same)
+    if strict and rows.height != c.height:
+        lost = c.join(rows.select(KEY), on=KEY, how="anti").select(KEY).head(5).rows()
+        raise ValueError(f"Correção de retorno sem janela correspondente: {lost}")
+    prices = [pl.col("_c_entry_adjusted"), pl.col("_c_exit_adjusted")]
+    ratio = pl.col("_c_exit_adjusted") / pl.col("_c_entry_adjusted") - 1
+    checks = {"datas de entrada e saída": (pl.col("_c_entry") == pl.col("entry")) & (pl.col("_c_exit") == pl.col("exit")),
+              "segmento único da série B3": pl.col("_c_entry_segment") == pl.col("_c_exit_segment"),
+              "volume B3 nos dois extremos": (pl.col("_c_entry_volume") > 0) & (pl.col("_c_exit_volume") > 0),
+              "preços positivos": pl.all_horizontal([p.is_finite() & (p > 0) for p in prices]),
+              "evidência": pl.col("_c_evidence").cast(pl.String).str.strip_chars().str.len_chars() > 0,
+              "retorno original do provedor": pl.col("technical_available") & (pl.col("entry_price_source") == PRIMARY_SOURCE)}
+    if "_c_return" in rows.columns:
+        checks["retorno igual à razão dos preços"] = (pl.col("_c_return") - ratio).abs() <= 1e-9 * (1 + ratio.abs())
+    for label, ok in checks.items():
+        bad = rows.filter(~ok.fill_null(False))
+        if bad.height:
+            raise ValueError(f"Correção de retorno reprovada ({label}): {bad.select(KEY).head(5).rows()}")
+    new = rows.select(KEY + [pl.col("_c_entry_adjusted").alias("_entry"), pl.col("_c_exit_adjusted").alias("_exit"),
+                             pl.col("_c_evidence").cast(pl.String).alias("_evidence")])
+    hit = pl.col("_entry").is_not_null()
+    corrected = pl.col("_exit") / pl.col("_entry") - 1
+    out = returns.join(new, on=KEY, how="left").with_columns(
+        pl.when(hit).then(pl.col("return_yahoo_adj")).alias("return_original"),
+        pl.when(hit).then(pl.col("entry_adjusted")).alias("entry_adjusted_original"),
+        pl.when(hit).then(pl.col("exit_adjusted")).alias("exit_adjusted_original"),
+        pl.when(hit).then(corrected - pl.col("return_yahoo_adj")).alias("return_correction"),
+        pl.col("_evidence").alias("return_correction_evidence"))
+    out = out.with_columns(
+        pl.when(hit).then(corrected).otherwise(pl.col("return_yahoo_adj")).alias("return_yahoo_adj"),
+        pl.when(hit).then(pl.col("_entry")).otherwise(pl.col("entry_adjusted")).alias("entry_adjusted"),
+        pl.when(hit).then(pl.col("_exit")).otherwise(pl.col("exit_adjusted")).alias("exit_adjusted"),
+        *[pl.when(hit).then(pl.lit(B3_SOURCE)).otherwise(pl.col(c)).alias(c) for c in ["entry_price_source", "exit_price_source"]])
+    for excess, base in [("excess_return", "benchmark_return"), ("excess_rf_return", "risk_free_return")]:
+        if excess in out.columns:
+            out = out.with_columns(pl.when(hit).then(pl.col("return_yahoo_adj") - pl.col(base)).otherwise(pl.col(excess)).alias(excess))
+    if source is not None and "entry_snapshot" in out.columns:
+        out = out.with_columns(*[pl.when(hit).then(pl.lit(source[k])).otherwise(pl.col(f"{end}_{k}")).alias(f"{end}_{k}")
+                                 for end in ["entry", "exit"] for k in ["snapshot", "chart_sha256"]])
+    return out.drop("_entry", "_exit", "_evidence")
+
+
 def load_candidates(path):
     """Candidate instruments (marketdata.services.instrument_candidates output) with typed validity."""
     c = pl.read_csv(path, infer_schema_length=0).with_columns(
@@ -349,7 +432,7 @@ def with_supplementary(prices, supplementary, calendar):
 
 
 def assemble(panel, prices, dates, maximum_age_days, minimum_symbols, sources=None, candidates=None, policy=None, benchmark_symbol=None, extras=None,
-             flag_horizon=False, risk_free=None, supplementary=None):
+             flag_horizon=False, risk_free=None, supplementary=None, corrections=None, correction_source=None):
     benchmark = None
     if benchmark_symbol:
         benchmark = prices.filter(pl.col("provider_symbol") == benchmark_symbol)
@@ -386,10 +469,18 @@ def assemble(panel, prices, dates, maximum_age_days, minimum_symbols, sources=No
             {"occurrence_start": "cotahist_occurrence_start", "occurrence_end": "cotahist_occurrence_end"}).rename(
             {"_first": "occurrence_start", "_last": "occurrence_end"})
     returns, renames = build_returns(formation, prices, calendar, sources, benchmark=benchmark, risk_free=risk_free)
+    if corrections is not None:
+        returns = apply_return_corrections(returns, corrections, correction_source)
+        renames = {**renames, **{n: n + "_3m" for n in ["entry_price_source"] + CORRECTION_COLUMNS}}
     merged = formation.join(returns.select(KEY + list(renames)).rename(renames), on=KEY, how="left", validate="1:1")
     if alternative is not None:
         frame = formation.select(KEY + ["next_formation_date"]).join(alternative.select(KEY + ["instrument_id", "provider_symbol"]), on=KEY, how="left")
         alt_returns, alt_names = build_returns(frame, prices, calendar, benchmark=benchmark)
+        if corrections is not None:
+            # Same window of the same security: the alternative carries the corrected return too.
+            main = formation.select(KEY + [pl.col("provider_symbol").alias("_main")])
+            alt_returns = apply_return_corrections(alt_returns, corrections.drop("provider_symbol", strict=False).join(main, on=KEY, how="left")
+                                                   .rename({"_main": "provider_symbol"}), strict=False)
         keep = [n for n in ALTERNATIVE_RETURNS + (["excess_return"] if benchmark is not None else []) if n in alt_names]
         merged = (merged.join(alternative.select(KEY + ALTERNATIVE).rename({c: "alt_" + c for c in ALTERNATIVE}), on=KEY, how="left", validate="1:1")
                   .join(alt_returns.select(KEY + keep).rename({n: "alt_" + alt_names[n] for n in keep}), on=KEY, how="left", validate="1:1")
@@ -404,7 +495,8 @@ def execute(config_path):
     out = resolve(cfg["output"])
     if (out / "manifest.json").exists():
         raise ValueError("Output exists; choose a new directory")
-    inputs = {k: resolve(cfg["inputs"][k]) for k in ["panel", "prices", "sources", "candidates", "risk_free", "supplementary_prices"] if k in cfg["inputs"]}
+    inputs = {k: resolve(cfg["inputs"][k]) for k in ["panel", "prices", "sources", "candidates", "risk_free", "supplementary_prices", "return_corrections"]
+              if k in cfg["inputs"]}
     panel = pl.read_parquet(inputs["panel"])
     prices = pl.read_parquet(inputs["prices"])
     sources = pl.read_csv(inputs["sources"]) if "sources" in inputs else None
@@ -419,15 +511,23 @@ def execute(config_path):
     policy = cfg.get("instrument_policy")
     candidates = load_candidates(inputs["candidates"]) if policy else None
     extras = {}
+    corrections = load_return_corrections(inputs["return_corrections"]) if "return_corrections" in inputs else None
+    correction_source = ({"snapshot": str(Path(cfg["inputs"]["return_corrections"])), "chart_sha256": compute_file_sha256(inputs["return_corrections"])}
+                         if corrections is not None else None)
     merged, returns, calendar = assemble(panel, prices, dates, cfg["maximum_statement_age_days"], cfg["minimum_symbols_per_day"], sources,
                                          candidates=candidates, policy=policy, benchmark_symbol=cfg.get("benchmark_symbol"), extras=extras,
                                          flag_horizon=bool(cfg.get("flag_beyond_panel_horizon")),
                                          risk_free=(pl.read_parquet(inputs["risk_free"]).rename({cfg["risk_free_rate_column"]: "rate"}) if "risk_free" in inputs else None),
-                                         supplementary=supplementary)
+                                         supplementary=supplementary, corrections=corrections, correction_source=correction_source)
     out.mkdir(parents=True)
     merged.write_parquet(out / "painel_formacao.parquet", compression="zstd")
     returns.write_parquet(out / "retornos_formacao.parquet", compression="zstd")
     calendar.write_parquet(out / "calendario.parquet")
+    if corrections is not None:
+        merged.filter(pl.col("return_correction_3m").is_not_null()).select(
+            KEY + ["ticker", "provider_symbol", "entry_3m", "exit_3m", "return_original_3m", "return_yahoo_adj_3m", "return_correction_3m",
+                   "entry_adjusted_original_3m", "exit_adjusted_original_3m", "entry_adjusted_3m", "exit_adjusted_3m", "return_correction_evidence_3m"]
+        ).write_csv(out / "correcoes_retorno.csv")
     by_date = merged.group_by("formation_date").agg(
         pl.len().alias("companies"), (pl.col("return_status_3m") == "observed").sum().alias("returns_observed"),
         pl.col("instrument_carried_from").is_not_null().sum().alias("instrument_carried")).sort("formation_date")
@@ -460,6 +560,7 @@ def execute(config_path):
                   if "alt_differs" in merged.columns else {}),
                **({"beyond_panel_reference_horizon_dates": sorted(str(d) for d in merged.filter(pl.col("beyond_panel_reference_horizon"))["formation_date"].unique().to_list())}
                   if cfg.get("flag_beyond_panel_horizon") else {}),
+               **({"return_corrections_applied": int(merged["return_correction_3m"].is_not_null().sum())} if corrections is not None else {}),
                "config": cfg, "inputs": {str(p): compute_file_sha256(p) for p in inputs.values()}, "code": compute_file_sha256(Path(__file__))}
     (out / "manifest.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2, default=str), encoding="utf8")
     return summary

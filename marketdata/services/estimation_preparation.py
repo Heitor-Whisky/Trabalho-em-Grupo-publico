@@ -2,6 +2,11 @@
 
 Does not extract accounts, repair prices, estimate return regressions or choose
 features using significance. Original panel values remain in the audit table.
+
+Optional keys of the v9 review, each absent by default (earlier configurations reproduce their
+outputs): winsorization.population, maturity_basis, return_timing_columns, inputs.window_alerts
+(+ window_alerts), revenue_growth_period (+ inputs.documents), company_coverage, company_periods
+and recovered_company.
 """
 from pathlib import Path
 import argparse
@@ -36,8 +41,43 @@ LABELS = {
  'endpoint_not_observed':'Negociação não observada no provedor em pelo menos um extremo',
  'insufficient_prior_history':'Companhia ainda sem o mínimo de observações anteriores utilizáveis',
  'benchmark_unavailable':'Retorno do índice de referência indisponível na mesma janela',
+ 'fora_do_periodo_confiavel_da_companhia':'Data de formação ou janela de retorno fora do período confiável da companhia',
 }
 GAP_MODES = {'flag', 'exclude'}
+# Steps that depend on the realized return; every other step uses information known at formation.
+RETURN_STEPS = {'instrument_or_return_unavailable','benchmark_unavailable','invalid_prices_or_dates','endpoint_not_observed','b3_endpoint_not_observed'}
+LIQUIDITY_STEPS = {'invalid_liquidity_timing','liquidity_unavailable_or_below_threshold'}
+MATURITY_STEP = 'insufficient_prior_history'
+MATURITY_BASES = {'usable_rows','formation_eligible'}
+GROWTH_DEFAULTS = dict(current='revenue_ytd_same_doc',prior='revenue_ytd_same_doc_prior_year',growth='revenue_ytd_yoy_same_doc',assets='assets',
+                       feature='revenue_growth_pct',small_base_annual_pct=1.0,extreme_high_pct=300.0,extreme_low_pct=-80.0)
+GROWTH_COLUMNS = ['revenue_growth_document','revenue_growth_months','revenue_growth_comparative_months','revenue_growth_expected_months',
+                  'revenue_growth_period_irregular','revenue_growth_prior_base_assets_pct','revenue_growth_small_base','revenue_current_zero',
+                  'revenue_growth_correction','same_statement_as_previous_date']
+TIMING_COLUMNS = ['return_known_date','previous_window_exit_date','previous_window_known_at_formation','formation_is_trading_day']
+GRETL_NAMES = {'return_known_date':'ret_known_date','previous_window_known_at_formation':'prev_window_known','formation_is_trading_day':'formation_trading_day',
+               'recovered_company':'recovered','janela_com_alerta':'window_alert','revenue_growth_months':'growth_months',
+               'revenue_growth_comparative_months':'growth_comp_months','revenue_growth_period_irregular':'growth_irregular',
+               'revenue_growth_prior_base_assets_pct':'growth_base_assets','revenue_growth_small_base':'growth_small_base',
+               'revenue_current_zero':'revenue_zero','same_statement_as_previous_date':'same_statement'}
+NEW_DICTIONARY = {
+ 'return_known_date':('Data em que o retorno da janela fica conhecido (saída)','data','Na janela expansiva, a data t só usa linhas com return_known_date ≤ formation_date(t).'),
+ 'previous_window_exit_date':('Saída da janela formada na data anterior','data','Primeiro pregão na data de formação ou depois dela.'),
+ 'previous_window_known_at_formation':('O retorno da janela anterior já é conhecido na data de formação','booleano','Falso quando a formação cai fora de pregão (todo 31/12 e fins de trimestre em fim de semana); nulo na primeira data.'),
+ 'formation_is_trading_day':('A data de formação é pregão','booleano','Em pregão, o retorno entre o fechamento da formação e o do pregão seguinte fica fora das duas janelas.'),
+ 'recovered_company':('Companhia recuperada na revisão do universo (round14)','booleano','Sem mapeamentos curados; ver o cenário sem_recuperadas.'),
+ 'janela_com_alerta':('Janela de retorno com algum alerta de fonte ou de provento','booleano','Alertas da tabela inputs.window_alerts; não exclui linhas (cenário sem_janelas_com_alerta).'),
+ 'revenue_growth_document':('Documento do qual vem a receita acumulada comparada','texto','Documento componente da linhagem ou, na falta, o da observação.'),
+ 'revenue_growth_months':('Meses do período acumulado atual no crescimento da receita','meses','Pelos inícios econômicos do documento (3, 6, 9 ou 12 no padrão).'),
+ 'revenue_growth_comparative_months':('Meses do período comparativo do ano anterior','meses','Pelos inícios e fins econômicos do mesmo documento.'),
+ 'revenue_growth_expected_months':('Meses esperados pelo ano fiscal da companhia','meses','Mês de encerramento mais frequente das DFP (regra de fiscal_columns).'),
+ 'revenue_growth_period_irregular':('Período comparado irregular no crescimento da receita','booleano','Meses fora de 3/6/9/12, diferentes entre atual e comparativo ou do esperado pelo ano fiscal. Alerta, não exclui.'),
+ 'revenue_growth_prior_base_assets_pct':('Receita comparativa do ano anterior, anualizada, sobre o ativo','pontos percentuais','100 × receita comparativa × 12 / meses comparativos / ativo.'),
+ 'revenue_growth_small_base':('Base do crescimento da receita pequena','booleano','Base anualizada abaixo do corte configurado (padrão 1% do ativo); substitui o alerta sobre a receita TTM. Ver cenário crescimento_sem_base_pequena.'),
+ 'revenue_current_zero':('Receita acumulada atual igual a zero','booleano','Conferida pela rota da linhagem; zero por ausência vira correção documentada (revenue_growth_correction).'),
+ 'revenue_growth_correction':('Correção aplicada ao crescimento da receita','texto','receita_atual_zero_por_ausencia: crescimento anulado no painel e na linhagem usada.'),
+ 'same_statement_as_previous_date':('Mesma demonstração da data de formação anterior','booleano','A companhia não divulgou demonstração nova no trimestre; os indicadores se repetem.'),
+}
 
 
 def _date(values):
@@ -61,6 +101,53 @@ def _scopes(row):
             if pd.notna(value):
                 values.add(str(bool(value)));break
     return values
+
+
+def return_steps(cfg):
+    """Exclusion steps that depend on the realized return, including flags marked ``return_dependent``."""
+    return RETURN_STEPS|{f['code'] for f in cfg.get('exclusion_flags',[]) if f.get('return_dependent')}
+
+
+def needs_formation_mask(cfg):
+    return (cfg.get('winsorization') or {}).get('population')=='formation_eligible' or cfg.get('maturity_basis')=='formation_eligible' or bool(cfg.get('company_coverage'))
+
+
+def _prior_count(d,rows,reference):
+    """Per row in ``rows``: earlier signal dates of the same company among the ``reference`` rows."""
+    count=pd.Series(np.nan,index=d.index)
+    dates={c:np.sort(s.to_numpy()) for c,s in d.loc[reference].groupby('company_id').signal_date}
+    for c,g in d.loc[rows].groupby('company_id'):
+        count.loc[g.index]=np.searchsorted(dates[c],g.signal_date.to_numpy(),side='left') if c in dates else 0
+    return count
+
+
+def return_timing(d):
+    """When each return becomes known (its exit) and whether the window formed at the previous date is
+    known at this formation date. That window exits on the first trading day on or after this date, the
+    same for every company: read from the panel's own exits, so the first date stays unknown."""
+    if 'next_formation_date' not in d or 'formation_date' not in d:raise ValueError('return_timing_columns requer formation_date e next_formation_date')
+    day=lambda s:_date(s).dt.strftime('%Y-%m-%d')
+    exits=pd.DataFrame({'date':day(d.next_formation_date),'exit':d.exit_date}).dropna().groupby('date').exit.agg(['min','max'])
+    if exits['min'].ne(exits['max']).any():raise ValueError('Saídas diferentes para a mesma data de formação')
+    formation=_date(d.formation_date);previous=day(d.formation_date).map(exits['min'])
+    d['return_known_date']=d.exit_date
+    d['previous_window_exit_date']=previous
+    d['previous_window_known_at_formation']=previous.le(formation).astype('boolean').mask(previous.isna())
+    d['formation_is_trading_day']=previous.eq(formation).astype('boolean').mask(previous.isna())
+
+
+def outside_company_period(d,periods):
+    """Rows outside a company's reliable period: formation date before ``start`` or return window
+    (exit; target when the exit is unknown; else the formation date) ending after ``end``."""
+    if len(set(p.get('company_id') for p in periods))!=len(periods):raise ValueError('company_periods repete companhia')
+    end=d.exit_date.fillna(d.target_date).fillna(d.signal_date);bad=pd.Series(False,index=d.index)
+    for p in periods:
+        if not p.get('company_id') or not (p.get('start') or p.get('end')):raise ValueError('company_periods requer company_id e start ou end')
+        outside=pd.Series(False,index=d.index)
+        if p.get('start'):outside|=d.signal_date.lt(pd.Timestamp(p['start']))
+        if p.get('end'):outside|=end.gt(pd.Timestamp(p['end']))
+        bad|=d.company_id.eq(p['company_id'])&outside
+    return bad
 
 
 def prepare_frame(panel, metadata, cfg):
@@ -111,6 +198,7 @@ def prepare_frame(panel, metadata, cfg):
     d.loc[d.target_date.gt(end)&d.target_date.le(asof),'horizon_state']='target_elapsed_outside_market_coverage'
     d.loc[d.target_date.gt(asof),'horizon_state']='horizon_not_matured'
     d.loc[d.return_available,'horizon_state']='observed_window'
+    if cfg.get('return_timing_columns'):return_timing(d)
     missing=pd.Series(False,index=d.index);late=missing.copy();mixed=missing.copy()
     dates=[];inconsistent=missing.copy()
     lookup=pd.MultiIndex.from_frame(d[KEY]);metadata_cache={}
@@ -182,6 +270,7 @@ def prepare_frame(panel, metadata, cfg):
     for col in cfg.get('positive_denominators',[]):denom |= ~_finite(d[col])|d[col].le(0)
     # Relative size is only a warning; never an outcome-selected filter.
     for col in cfg.get('small_denominator_fields',[]):
+        if cfg.get('revenue_growth_period') and col=='revenue_ttm':continue  # replaced by revenue_growth_small_base
         d[col+'_small_warning']=d[col].gt(0)&(d[col]/d.assets).lt(cfg.get('small_denominator_assets_fraction',.001))
     validprices=(_finite(d.entry_adjusted_close)&d.entry_adjusted_close.gt(0)&_finite(d.exit_adjusted_close)&d.exit_adjusted_close.gt(0))
     validtimes=d.entry_date.gt(d.signal_date)&d.exit_date.ge(d.target_date)&d.target_date.gt(d.entry_date)
@@ -226,6 +315,7 @@ def prepare_frame(panel, metadata, cfg):
         removed=active&bad;active &= ~bad
         losses.append(dict(step=code,explanation=labels[code],removed=int(removed.sum()),remaining=int(active.sum()),companies=int(d.loc[active,'company_id'].nunique())))
     for code,bad in checks:apply(code,bad)
+    if cfg.get('company_periods'):apply('fora_do_periodo_confiavel_da_companhia',outside_company_period(d,cfg['company_periods']))
     # Deduplicate first: missing features never make an older release replace a newer one.
     candidates=d.loc[active].sort_values(['reference_date','signal_date','filing_version','observation_document'],ascending=[False]*4,kind='stable')
     window=candidates.loc[candidates.entry_date.notna()&candidates.exit_date.notna()]
@@ -252,11 +342,25 @@ def prepare_frame(panel, metadata, cfg):
     if any(f.get('checks') or f.get('component_units') for f in features):apply('inconsistent_feature_components',inconsistent)
     # Last step, past-only: a company enters a date after N earlier usable observations.
     # Ranks count rows active before this step, so removing early rows never shifts later ones.
-    minimum=cfg.get('minimum_prior_usable_quarters')
-    if minimum:
+    minimum=cfg.get('minimum_prior_usable_quarters');basis=cfg.get('maturity_basis') or 'usable_rows'
+    if basis not in MATURITY_BASES:raise ValueError('maturity_basis desconhecida: '+str(basis))
+    steps=return_steps(cfg)
+    formation_ok=lambda:pd.Series([not set(r)-steps for r in reasons],index=d.index,dtype=bool)
+    pool=formation_ok();before=active.copy()
+    if minimum and basis=='formation_eligible':
+        # Earlier dates on which the company already passed every formation-information filter,
+        # whether or not their return was later observed: nothing known after the formation date.
+        prior=d.loc[pool].groupby('company_id').signal_date.rank(method='first')-1
+        bad=pd.Series(False,index=d.index);bad.loc[prior.index]=prior.lt(minimum)
+        apply('insufficient_prior_history',bad)
+    elif minimum:
         prior=d.loc[active].groupby('company_id').signal_date.rank(method='first')-1
         bad=pd.Series(False,index=d.index);bad.loc[prior.index]=prior.lt(minimum)
         apply('insufficient_prior_history',bad)
+    if needs_formation_mask(cfg):
+        # Rows eligible on formation-time information, maturity included; under the usable-rows basis the
+        # maturity of a row without return counts the usable rows before it.
+        d['formation_eligible']=pool&_prior_count(d,pool,before).ge(minimum) if minimum and basis=='usable_rows' else formation_ok()
     d['exclusion_reasons']=reasons;d['primary_exclusion']=[a[0] if a else 'included' for a in reasons]
     d['included_main']=active
     d['estimation_id']=d.company_id+'|'+d.signal_period.fillna('unknown')
@@ -318,12 +422,27 @@ def sector_groups(sectors,spec):
     return sectors.map(mapping)
 
 
-def winsorize(sample,cfg,names,suffix='_winsor'):
-    """Clip configured columns in place; returns the bounds table rows and dictionary notes."""
+def return_columns(cfg):
+    """Winsorized columns measured over the return window (known only at the exit)."""
+    w=cfg.get('winsorization') or {}
+    if 'return_columns' in w:return set(w['return_columns'])
+    return {'return_future_pct','excess_return_pct','benchmark_return_pct'}|{a['name'] for a in cfg.get('alternative_returns',[])}
+
+
+def winsorize(sample,cfg,names,suffix='_winsor',population=None):
+    """Clip configured columns in place; returns the bounds table rows and dictionary notes.
+
+    With ``population`` (rows eligible on formation-time information, ``winsorization.population``)
+    the bounds of the indicator columns come from that population; return columns keep their bounds
+    on the sample, whose returns are realized."""
     bounds=[];winsor_notes=[]
     if cfg.get('winsorization'):
         lo,hi=cfg['winsorization']['quantiles'];by=cfg['winsorization'].get('by')
+        returns=return_columns(cfg) if population is not None else set()
         for name in cfg['winsorization'].get('columns',names):
+            if population is not None and name not in returns:
+                _winsorize_on_population(sample,population,name,lo,hi,by,suffix,bounds,winsor_notes)
+                continue
             if by:
                 # Cross-sectional bounds inside each signal date: nothing from later dates.
                 groups=sample.groupby(by)[name]
@@ -336,13 +455,258 @@ def winsorize(sample,cfg,names,suffix='_winsor'):
             a,b=sample[name].quantile([lo,hi]);sample[name+suffix]=sample[name].clip(a,b)
             bounds.append(dict(variable=name,lower=float(a),upper=float(b),changed=int(sample[name].ne(sample[name+suffix]).sum()),scope='full retrospective estimation sample; not out-of-sample'))
             winsor_notes.append(dict(variable=name,suffix=suffix,formula=f"min(max(original, {float(a)}), {float(b)})",limitation='Percentis calculados retrospectivamente na amostra final. Original preservado; não é validação preditiva fora da amostra.'))
+        if population is not None:
+            for b in bounds:b.setdefault('population','realized_returns')
+            for w in winsor_notes:
+                if w['variable'] in returns:w['limitation']+=' Retorno: limites nas linhas com retorno realizado, conhecido só na saída da janela.'
     return bounds,winsor_notes
+
+
+def _winsorize_on_population(sample,population,name,lo,hi,by,suffix,bounds,notes):
+    """Bounds of an indicator from the formation-eligible population (per ``by`` date when given), applied to the sample."""
+    changed=lambda:sample[name].ne(sample[name+suffix])&sample[name].notna()
+    if not by:
+        a,b=population[name].quantile([lo,hi]);sample[name+suffix]=sample[name].clip(a,b)
+        bounds.append(dict(variable=name,lower=float(a),upper=float(b),n=int(population[name].notna().sum()),n_sample=int(sample[name].notna().sum()),
+                           changed=int(changed().sum()),scope='full formation-eligible population',population='formation_eligible'))
+        notes.append(dict(variable=name,suffix=suffix,formula=f"min(max(original, {float(a)}), {float(b)})",
+                          limitation='Percentis na população elegível na formação (todas as datas). Original preservado.'))
+        return
+    groups=population.groupby(by)[name]
+    lower=groups.agg(lambda s:s.quantile(lo));upper=groups.agg(lambda s:s.quantile(hi))
+    sample[name+suffix]=sample[name].clip(sample[by].map(lower),sample[by].map(upper))
+    flag=changed()
+    for key,g in population.groupby(by):
+        at=sample[by].eq(key)
+        bounds.append({'variable':name,by:str(key)[:10],'lower':float(lower[key]),'upper':float(upper[key]),'n':int(g[name].notna().sum()),
+                       'n_sample':int(sample.loc[at,name].notna().sum()),'changed':int(flag[at].sum()),
+                       'scope':f'cross-section of formation-eligible rows at each {by}; known at formation','population':'formation_eligible'})
+    notes.append(dict(variable=name,suffix=suffix,formula=f'min(max(original, p{lo*100:g}(t)), p{hi*100:g}(t)) dentro de cada {by}, percentis da população elegível na formação',
+                      limitation=f'Limites calculados, em cada data ({by}), sobre as linhas que passam em todos os filtros de informação da formação, inclusive a maturação, sem exigir retorno observado. Original preservado.'))
+
+
+def winsorization_changes(sample,cfg,names,population):
+    """Bounds and winsorized values under the formation-eligible population against the v8 rule
+    (bounds on the final sample), by variable, date and winsorization variant."""
+    w=cfg['winsorization'];by=w.get('by');rows=[]
+    for suffix,q in [('_winsor',w['quantiles'])]+[('_winsor_'+a['label'],a['quantiles']) for a in cfg.get('winsorization_alternatives',[])]:
+        c={**cfg,'winsorization':{**w,'quantiles':q}};old=sample.copy();new=sample.copy()
+        previous={(b['variable'],b.get(by)):b for b in winsorize(old,c,names,suffix=suffix)[0]}
+        day=sample[by].astype(str).str[:10] if by else None
+        for b in winsorize(new,c,names,suffix=suffix,population=population)[0]:
+            name=b['variable'];o=previous.get((name,b.get(by)),{})
+            at=day.eq(b[by]) if by else pd.Series(True,index=sample.index)
+            diff=(new.loc[at,name+suffix]-old.loc[at,name+suffix]).abs()
+            rows.append(dict(variable=name,suffix=suffix,date=b.get(by),population=b['population'],old_lower=o.get('lower'),old_upper=o.get('upper'),
+                             new_lower=b['lower'],new_upper=b['upper'],n_population=b.get('n'),n_sample=b.get('n_sample',b.get('n')),
+                             values_changed=int(diff.gt(0).sum()),max_abs_change=float(diff.max()) if diff.notna().any() else 0.0))
+    return pd.DataFrame(rows)
+
+
+def _is_boolean(s):
+    if pd.api.types.is_bool_dtype(s.dtype):return True
+    values=s.dropna()
+    return s.dtype==object and len(values)>0 and values.map(lambda x:isinstance(x,(bool,np.bool_))).all()
+
+
+def _day(values):
+    return _date(values).dt.strftime('%Y-%m-%d')
+
+
+def join_window_alerts(panel,alerts,spec=None):
+    """Per-window alerts keyed by (company_id, formation_date) joined to the panel. Boolean alerts absent
+    from the table are False; text alerts stay null. ``janela_com_alerta``: any boolean alert, or any text
+    alert outside ``neutral_values`` (default: concordante); numeric columns never flag."""
+    spec=spec or {}
+    if not {'company_id','formation_date'}<=set(alerts):raise ValueError('Alertas de janela requerem company_id e formation_date')
+    a=alerts.copy();a['_day']=_day(a.formation_date);a=a.drop(columns='formation_date')
+    if a.duplicated(['company_id','_day']).any():raise ValueError('Alertas de janela repetidos para a mesma companhia e data')
+    columns=[c for c in a if c not in ('company_id','_day')]
+    clash=[c for c in columns+['janela_com_alerta'] if c in panel]
+    if clash:raise ValueError('Colunas de alerta já existem no painel: '+', '.join(clash))
+    keys=panel[['company_id']].assign(_day=_day(panel.formation_date))
+    lost=a.merge(keys,on=['company_id','_day'],how='left',indicator=True).query("_merge=='left_only'")
+    if len(lost):raise ValueError('Alertas de janela sem linha no painel: '+str(lost[['company_id','_day']].head(5).values.tolist()))
+    booleans=[c for c in columns if _is_boolean(a[c])]
+    joined=keys.merge(a,on=['company_id','_day'],how='left',validate='one_to_one')
+    out=panel.copy()
+    for c in columns:out[c]=joined[c].fillna(False).astype(bool).to_numpy() if c in booleans else joined[c].to_numpy()
+    neutral=set(spec.get('neutral_values',['concordante']))
+    flag=pd.Series(False,index=out.index)
+    for c in spec.get('flag_columns',[c for c in columns if c in booleans or not pd.api.types.is_numeric_dtype(a[c])]):
+        flag|=out[c].astype(bool) if c in booleans else out[c].notna()&~out[c].isin(neutral)
+    out['janela_com_alerta']=flag
+    return out,columns
+
+
+def recovered_flags(panel,universe,column='recovered'):
+    """Company-level flag from a universe file (e.g. round14/universo_v9.parquet); absent companies are False."""
+    if universe.company_id.duplicated().any():raise ValueError('Universo com companhia repetida')
+    if column not in universe:raise ValueError('Universo sem a coluna '+column)
+    return panel.company_id.map(universe.set_index('company_id')[column].astype(bool)).fillna(False).astype(bool)
+
+
+def _fiscal_start(end,month):
+    first=month%12+1
+    return pd.Timestamp(end.year if end.month>=first else end.year-1,first,1)
+
+
+def _months(start,end):
+    return float(np.rint(((end-start).days+1)/30.4375)) if pd.notna(start) and pd.notna(end) else np.nan
+
+
+def revenue_growth_period(panel,documents,metadata,spec=None):
+    """Compared periods and alerts of the year-to-date revenue growth (no exclusions).
+
+    Document: the one that supplied the current year-to-date revenue in the lineage, else the
+    observation's. Expected months: from the fiscal year start of the company, its most frequent DFP
+    reference month (the ``fiscal_columns`` rule of the v10d delivery). Compared months: from the
+    document's economic periods, the earliest start in the twelve months up to the reference date
+    (current) and, for the comparative, the earliest start and the latest end in the twelve months
+    before. A reported zero current revenue is an alert; a zero that the lineage does not report
+    (another route or reasons) is an absence: the growth is nulled in panel and lineage, documented in
+    ``revenue_growth_correction``. Returns the panel and the lineage, both copies."""
+    s={**GROWTH_DEFAULTS,**(spec if isinstance(spec,dict) else {})}
+    if not {'formation_date','next_formation_date','observation_document'}<=set(panel):raise ValueError('revenue_growth_period requer datas de formação comuns e observation_document')
+    p=panel.copy();meta=metadata.copy()
+    docs=documents.copy();docs['_starts']=docs.economic_starts.map(lambda x:tuple(sorted(x)) if x is not None else ());docs['_ends']=docs.economic_ends.map(lambda x:tuple(sorted(x)) if x is not None else ())
+    conflict=docs.drop_duplicates(['document_key','_starts','_ends']).document_key.duplicated()
+    if conflict.any():raise ValueError('Documento com períodos econômicos diferentes entre tabelas: '+str(docs.drop_duplicates(['document_key','_starts','_ends']).document_key[conflict].iloc[0]))
+    docs=docs.drop_duplicates('document_key',keep='last').set_index('document_key')
+    dfp=docs.loc[docs.document_type.eq('DFP')]
+    fye=dfp.groupby('company_id').reference_date.agg(lambda r:int(pd.Series(_date(r).dt.month).mode().iloc[0]))
+    current=meta.loc[meta.variable.eq(s['current'])].set_index(KEY).reindex(pd.MultiIndex.from_frame(p[KEY]))
+    lineage_doc=current.component_documents.map(lambda x:x[0] if x is not None and len(x) else None).to_numpy() if 'component_documents' in current else [None]*len(p)
+    p['revenue_growth_document']=[a if a is not None else b for a,b in zip(lineage_doc,p.observation_document)]
+    months,comparative,expected=[],[],[]
+    for doc,ref,company in zip(p.revenue_growth_document,_date(p.reference_date),p.company_id):
+        expected.append(_months(_fiscal_start(ref,int(fye.get(company,12))),ref) if pd.notna(ref) else np.nan)
+        if doc not in docs.index or pd.isna(ref):months.append(np.nan);comparative.append(np.nan);continue
+        starts=[pd.Timestamp(x) for x in docs.at[doc,'_starts']];ends=[pd.Timestamp(x) for x in docs.at[doc,'_ends']]
+        year=ref-pd.DateOffset(months=12)+pd.offsets.MonthEnd(0);two=year-pd.DateOffset(months=12)+pd.offsets.MonthEnd(0)
+        now=[x for x in starts if year<x<=ref];before=[x for x in starts if two<x<=year];last=[x for x in ends if two<x<=year]
+        months.append(_months(min(now),ref) if now else np.nan)
+        comparative.append(_months(min(before),max(last)) if before and last else np.nan)
+    p['revenue_growth_months']=months;p['revenue_growth_comparative_months']=comparative;p['revenue_growth_expected_months']=expected
+    growth=pd.to_numeric(p[s['growth']],errors='coerce');now=pd.to_numeric(p[s['current']],errors='coerce');prior=pd.to_numeric(p[s['prior']],errors='coerce')
+    regular=p.revenue_growth_months.isin([3,6,9,12])&p.revenue_growth_months.eq(p.revenue_growth_comparative_months)&p.revenue_growth_months.eq(p.revenue_growth_expected_months)
+    p['revenue_growth_period_irregular']=_finite(growth)&~regular
+    assets=pd.to_numeric(p[s['assets']],errors='coerce')
+    p['revenue_growth_prior_base_assets_pct']=100*prior*12/p.revenue_growth_comparative_months/assets.where(assets.gt(0))
+    p['revenue_growth_small_base']=_finite(p.revenue_growth_prior_base_assets_pct)&p.revenue_growth_prior_base_assets_pct.lt(s['small_base_annual_pct'])
+    p['revenue_current_zero']=now.eq(0)
+    route=current.calculation_route.to_numpy() if 'calculation_route' in current else ['reported']*len(p)
+    why=current.reasons.map(lambda x:len(x) if isinstance(x,(list,np.ndarray)) else 0).to_numpy() if 'reasons' in current else [0]*len(p)
+    traced=current.variable.notna().to_numpy()
+    absent=p.revenue_current_zero&pd.Series([t and (r!='reported' or n>0) for t,r,n in zip(traced,route,why)],index=p.index)
+    p['revenue_growth_correction']=np.where(absent,'receita_atual_zero_por_ausencia',None)
+    if absent.any():
+        p.loc[absent,s['growth']]=np.nan
+        hit=set(map(tuple,p.loc[absent,KEY].values));rows=meta.variable.eq(s['growth'])&pd.Series([k in hit for k in map(tuple,meta[KEY].values)],index=meta.index)
+        meta.loc[rows,'value']=np.nan
+        if 'reasons' in meta:meta.loc[rows,'reasons']=meta.loc[rows,'reasons'].map(lambda x:list(x if x is not None else [])+['correcao_receita_zero_por_ausencia'])
+    # Previous formation date of the same company (its next formation date is this one).
+    prev=p[['company_id','observation_document']].assign(_day=_day(p.next_formation_date)).rename(columns={'observation_document':'_previous'})
+    p['same_statement_as_previous_date']=(p[['company_id']].assign(_day=_day(p.formation_date)).merge(prev,on=['company_id','_day'],how='left',validate='one_to_one')
+                                          ._previous.eq(p.observation_document.to_numpy()).to_numpy())
+    return p,meta
+
+
+def growth_extremes(sample,spec=None):
+    """Growth above the high cut or below the low cut, classified by the first mechanical cause."""
+    s={**GROWTH_DEFAULTS,**(spec if isinstance(spec,dict) else {})};g=sample[s['feature']]
+    x=sample.loc[g.gt(s['extreme_high_pct'])|g.lt(s['extreme_low_pct'])].copy()
+    x['classification']=np.select([x.revenue_current_zero.eq(True),x.revenue_growth_period_irregular.eq(True),x.revenue_growth_small_base.eq(True)],
+                                  ['receita_atual_zero','periodo_irregular','base_anterior_pequena'],'sem_causa_mecanica')
+    keep=['estimation_id','company_id','name','formation_date','reference_date','revenue_growth_document',s['current'],s['prior'],s['feature'],
+          'revenue_growth_months','revenue_growth_comparative_months','revenue_growth_expected_months','revenue_growth_prior_base_assets_pct',
+          'revenue_growth_small_base','revenue_growth_period_irregular','revenue_current_zero','same_statement_as_previous_date','classification']
+    return x[[c for c in keep if c in x]].sort_values(s['feature'])
+
+
+def company_coverage(audit,universe,cfg):
+    """Descriptive coverage per company and per company x formation date; nothing is filtered.
+
+    Stages per date (cumulative): statement known; accounting usable (every formation-information filter
+    except liquidity and maturity); security eligible (liquidity); formation eligible (maturity too);
+    return observed (security eligible and every return step); final row."""
+    spec=cfg['company_coverage'] if isinstance(cfg['company_coverage'],dict) else {}
+    steps=return_steps(cfg);h=cfg['horizon_months'];status=f'return_status_{h}m'
+    a=audit.copy();r=a.exclusion_reasons.map(set)
+    a['accounting_usable']=r.map(lambda x:not x-LIQUIDITY_STEPS-steps-{MATURITY_STEP})
+    a['security_eligible']=a.accounting_usable&r.map(lambda x:not x&LIQUIDITY_STEPS)
+    a['return_observed']=a.security_eligible&r.map(lambda x:not x&steps)
+    if 'formation_eligible' not in a:a['formation_eligible']=a.security_eligible&r.map(lambda x:MATURITY_STEP not in x)
+    stage=['has_statement','accounting_usable','security_eligible','formation_eligible','return_observed','included_main']
+    a['has_statement']=True
+    extra=[c for c in ['reference_date','selection_reason',status] if c in a]
+    companies=pd.Index(list(dict.fromkeys(list(universe.company_id)+list(a.company_id))),name='company_id')
+    dates=pd.Index(sorted(a.signal_date.dropna().unique()),name='formation_date')
+    grid=pd.MultiIndex.from_product([companies,dates]).to_frame(index=False)
+    state=grid.merge(a[['company_id','signal_date']+stage+['primary_exclusion']+extra].rename(columns={'signal_date':'formation_date'}),
+                     on=['company_id','formation_date'],how='left',validate='one_to_one')
+    for c in stage:state[c]=state[c].fillna(False).astype(bool)
+    state['primary_exclusion']=state.primary_exclusion.fillna('sem_demonstracao')
+    order={d:i for i,d in enumerate(dates)}
+    rows=[]
+    for company,g in state.groupby('company_id',sort=False):
+        final=sorted(order[d] for d in g.loc[g.included_main,'formation_date'])
+        runs=[];run=0
+        for i,k in enumerate(final):
+            run=run+1 if i and k==final[i-1]+1 else 1;runs.append(run)
+        known=g.loc[g.has_statement,'formation_date'];chosen=g.loc[g.included_main,'formation_date']
+        lost=g.loc[g.has_statement&~g.included_main]
+        row=dict(company_id=company,in_panel=bool(g.has_statement.any()),statement_dates=int(g.has_statement.sum()),accounting_usable_dates=int(g.accounting_usable.sum()),
+                 security_eligible_dates=int(g.security_eligible.sum()),formation_eligible_dates=int(g.formation_eligible.sum()),
+                 return_observed_dates=int(g.return_observed.sum()),final_rows=len(final),first_statement_date=known.min(),last_statement_date=known.max(),
+                 first_date=chosen.min(),last_date=chosen.max(),longest_run=max(runs,default=0),segments=sum(1 for x in runs if x==1),
+                 losses_delisting=int(lost[status].eq('adjusted_close_missing_at_endpoint').sum()) if status in lost else 0,
+                 losses_b3_break=int(lost[status].eq('adjustment_break_in_window').sum()) if status in lost else 0)
+        row.update({'losses_'+k:int(v) for k,v in lost.primary_exclusion.value_counts().items()})
+        rows.append(row)
+    cov=pd.DataFrame(rows)
+    codes=[c for c in cov if c.startswith('losses_') and c not in ('losses_delisting','losses_b3_break')]
+    cov[codes]=cov[codes].fillna(0).astype('int64')
+    for k in spec.get('short_series_thresholds',[4,8,12]):cov[f'short_series_lt_{k}']=cov.final_rows.lt(k)
+    u=universe.drop_duplicates('company_id').set_index('company_id')
+    cov['in_universe']=cov.company_id.isin(u.index)
+    for c in ['name','included','review_class','review_decision','review_reason','recovered']:
+        if c in u:cov[c]=cov.company_id.map(u[c])
+    if 'reasons' in u:cov['universe_reasons']=cov.company_id.map(u.reasons.map(lambda x:';'.join(x) if x is not None and len(x) else None))
+    return cov,state
+
+
+def auto_scenarios(cfg,labels):
+    """Sensitivity scenarios implied by the new keys, unless the configuration already names them."""
+    flags=cfg.get('exclusion_flags',[]);out=[]
+    if cfg.get('maturity_basis')=='formation_eligible':out.append(('maturacao_v8',{'maturity_basis':'usable_rows'}))
+    if 'window_alerts' in cfg['inputs']:
+        out.append(('sem_janelas_com_alerta',{'exclusion_flags':flags+[dict(column='janela_com_alerta',code='janela_com_alerta',return_dependent=True,
+                    explanation='Janela de retorno com alerta de fonte ou de provento')]}))
+    if cfg.get('revenue_growth_period'):
+        out.append(('crescimento_sem_base_pequena',{'exclusion_flags':flags+[dict(column='revenue_growth_small_base',code='revenue_growth_small_base',
+                    explanation='Crescimento da receita sobre base do ano anterior pequena')]}))
+    if cfg.get('recovered_company'):
+        out.append(('sem_recuperadas',{'exclusion_flags':flags+[dict(column='recovered_company',code='recovered_company',
+                    explanation='Companhia recuperada na revisão do universo (round14)')]}))
+    return [(label,patch) for label,patch in out if label not in labels]
+
+
+def gretl_restrictions(aliases):
+    """Ready restriction lines (one block per scenario) for the exported Gretl columns."""
+    lines=['# Restrições prontas para os cenários; executar depois de abrir base_gretl.csv e definir o painel.']
+    for column,label,text in [('revenue_growth_small_base','crescimento_sem_base_pequena','retira o crescimento sobre base do ano anterior pequena'),
+                              ('janela_com_alerta','sem_janelas_com_alerta','retira as janelas com alerta de fonte ou de provento'),
+                              ('recovered_company','sem_recuperadas','retira as companhias recuperadas na round14')]:
+        if column in aliases:lines+=[f'# Cenário {label}: {text}.',f'smpl {aliases[column]} == 0 --restrict','smpl full']
+    return '\n'.join(lines)+'\n' if len(lines)>1 else None
 
 
 def execute(config_path):
     config_path=Path(config_path).resolve();cfg=json.loads(config_path.read_text('utf8'));resolve=lambda p:(config_path.parent/p).resolve()
-    inputs={k:resolve(v) for k,v in cfg['inputs'].items()}
-    hashes={str(p):compute_file_sha256(p) for p in inputs.values()}
+    inputs={k:([resolve(x) for x in v] if isinstance(v,list) else resolve(v)) for k,v in cfg['inputs'].items()}
+    files=[p for v in inputs.values() for p in (v if isinstance(v,list) else [v])]
+    hashes={str(p):compute_file_sha256(p) for p in files}
     code_hash=compute_file_sha256(Path(__file__));config_hash=compute_file_sha256(config_path)
     signature=hashlib.sha256(json.dumps(dict(cfg=cfg,inputs=hashes,code=code_hash),sort_keys=True).encode()).hexdigest()
     out=resolve(cfg['output']);manifest=out/'manifest.json'
@@ -352,7 +716,9 @@ def execute(config_path):
         if all((out/p).exists() and compute_file_sha256(out/p)==v for p,v in old['outputs'].items()):
             print('Verified existing delivery; no duplication');return old
         raise ValueError('Existing delivery changed; choose a new output directory')
-    if out in inputs.values():raise ValueError('Output collides with input')
+    if out in files:raise ValueError('Output collides with input')
+    population_rule=(cfg.get('winsorization') or {}).get('population')
+    if population_rule not in (None,'sample','formation_eligible'):raise ValueError('winsorization.population desconhecida: '+str(population_rule))
     out.mkdir(parents=True,exist_ok=True)
     def save(name,df):table(out,name,pl.from_pandas(df) if isinstance(df,pd.DataFrame) else df)
     panel=pl.read_parquet(inputs['panel']).to_pandas()
@@ -360,6 +726,10 @@ def execute(config_path):
     # Scenario feature sets need their own lineage; the main sample uses only its features.
     scenario_features=[f for _,patch in cfg.get('sensitivity_scenarios',[]) for f in patch.get('features',[])]
     lineage_variables=list(dict.fromkeys(variables+[v for f in scenario_features for v in feature_dependencies(f)]))
+    growth_spec=cfg.get('revenue_growth_period')
+    if growth_spec:
+        gs={**GROWTH_DEFAULTS,**(growth_spec if isinstance(growth_spec,dict) else {})}
+        lineage_variables=list(dict.fromkeys(lineage_variables+[gs['current'],gs['growth']]))
     lineage=pl.scan_parquet(inputs['lineage'])
     meta= lineage.filter(pl.col('variable').is_in(lineage_variables)).select(KEY+['variable','value','result_available_from','result_known_at_observation_cutoff','accepted_series_source_scopes']+[c for c in ['unit','consolidated','source_consolidated','component_documents','calculation_route','reasons'] if c in lineage.collect_schema()]).collect().to_pandas()
     universe=pl.read_parquet(inputs['universe']).to_pandas()
@@ -385,13 +755,31 @@ def execute(config_path):
         if not panel.loc[available,a].eq(panel.loc[available,b]).all():raise ValueError('Frozen market join mismatch: '+a)
     for a,b in [(f'entry_{h}m','source_entry'),(f'exit_{h}m','source_exit')]:
         if not _date(panel.loc[available,a]).eq(_date(panel.loc[available,b])).all():raise ValueError('Frozen date join mismatch')
+    # Optional v9 columns (each behind its own key); absent keys leave the panel untouched.
+    new_columns=[];alert_columns=[]
+    if cfg.get('return_timing_columns'):new_columns+=TIMING_COLUMNS
+    if 'window_alerts' in inputs:
+        path=inputs['window_alerts']
+        panel,alert_columns=join_window_alerts(panel,(pl.read_csv(path) if path.suffix.lower()=='.csv' else pl.read_parquet(path)).to_pandas(),cfg.get('window_alerts'))
+        alert_columns+=['janela_com_alerta'];new_columns+=alert_columns
+    if cfg.get('recovered_company'):
+        spec=cfg['recovered_company'] if isinstance(cfg['recovered_company'],dict) else {}
+        source=universe if spec.get('input','universe')=='universe' else pl.read_parquet(inputs[spec['input']]).to_pandas()
+        panel['recovered_company']=recovered_flags(panel,source,spec.get('column','recovered'));new_columns+=['recovered_company']
+    if growth_spec:
+        documents=pd.concat([pl.read_parquet(p).select('document_key','company_id','document_type','reference_date','economic_starts','economic_ends').to_pandas()
+                             for p in (inputs['documents'] if isinstance(inputs['documents'],list) else [inputs['documents']])],ignore_index=True)
+        panel,meta=revenue_growth_period(panel,documents,meta,growth_spec);new_columns+=GROWTH_COLUMNS
     audit,sample,losses=prepare_frame(panel,meta,cfg)
     names=['return_future_pct']+[f['name'] for f in cfg['features']]
-    bounds,winsor_notes=winsorize(sample,cfg,names)
+    population=audit.loc[audit.formation_eligible] if population_rule=='formation_eligible' else None
+    bounds,winsor_notes=winsorize(sample,cfg,names,population=population)
     alternatives={}
     for alt in cfg.get('winsorization_alternatives',[]):
-        b,n=winsorize(sample,{**cfg,'winsorization':{**cfg['winsorization'],'quantiles':alt['quantiles']}},names,suffix='_winsor_'+alt['label'])
+        b,n=winsorize(sample,{**cfg,'winsorization':{**cfg['winsorization'],'quantiles':alt['quantiles']}},names,suffix='_winsor_'+alt['label'],population=population)
         alternatives[alt['label']]=b;winsor_notes+=n
+    if population is not None:save('mudancas_winsorizacao',winsorization_changes(sample,cfg,names,population))
+    if growth_spec:extremes=growth_extremes(sample,growth_spec);save('crescimento_extremos',extremes)
     sample['return_extreme_review']=sample.return_raw.abs().gt(cfg['extreme_return_abs_flag'])
     cols=['estimation_id','company_id','name','cvm_code','cnpj_digits','sector','signal_period','signal_period_id','signal_year','accounting_year','reference_date','signal_date','model_available_from','statement_age_days','non_civil_accounting_end','observation_document','document_type','filing_version','first_version_missing_alert','source_scope_label','scope_inherited','comparability_policy','instrument_id','ticker','isin','provider_symbol','occurrence_start','occurrence_end','entry_date','target_date','exit_date','entry_adjusted_close','exit_adjusted_close','horizon_months','return_source','return_direction','return_raw','return_future_pct','return_extreme_review','b3_both_endpoints','presence','expected_sessions','covered_sessions','traded_sessions','window_start','window_end','coverage_fraction','full_history','mean_daily_volume']
     cols+=list(dict.fromkeys(variables+[f['name'] for f in cfg['features']]+cfg.get('positive_denominators',[])+cfg.get('export_columns',[])))
@@ -401,18 +789,26 @@ def execute(config_path):
     if cfg.get('benchmark'):cols+=['benchmark_symbol','benchmark_return_pct','excess_return_pct','benchmark_available']
     cols+=[a['name'] for a in cfg.get('alternative_returns',[])]
     if groups:cols+=[groups['column']]
+    cols+=new_columns
     cols=list(dict.fromkeys(c for c in cols if c in sample));sample=sample[cols]
     save('base_principal',sample);save('observacoes_auditadas',audit);save('filtros_perdas',losses)
+    gretl_aliases=cfg.get('gretl_export',{}).get('columns',{})
     if cfg.get('gretl_export'):
         import re
-        aliases=cfg['gretl_export']['columns']
+        # New columns go to Gretl under short names unless configured; booleans as 0/1.
+        added={c:GRETL_NAMES.get(c,c) for c in new_columns if c in sample and c not in gretl_aliases and (c in GRETL_NAMES or c in alert_columns)}
+        aliases=gretl_aliases={**gretl_aliases,**added}
         if len(set(aliases.values()))!=len(aliases) or any(not re.fullmatch(r'[A-Za-z][A-Za-z0-9_]{0,30}',x) for x in aliases.values()):raise ValueError('Invalid or duplicate Gretl variable names')
         g=sample[list(aliases)].rename(columns=aliases)
         if cfg['gretl_export'].get('booleans_as_integers'):  # Gretl codes text booleans as 1/2; export 0/1
             for c in g.columns:
                 if g[c].dtype==bool:g[c]=g[c].astype('int64')
+        for c in new_columns:
+            if c in aliases and pd.api.types.is_bool_dtype(g[aliases[c]].dtype):g[aliases[c]]=g[aliases[c]].astype('Int64')
         if g.duplicated([aliases['firm_id'],aliases['signal_period_id']]).any():raise ValueError('Duplicate numeric panel keys')
         save('base_gretl',g)
+        restrictions=gretl_restrictions({c:aliases[c] for c in new_columns if c in aliases})
+        if restrictions:(out/'restricoes_gretl.inp').write_text(restrictions,'utf8')
     save('metadados_regressoras',meta);save('limites_winsorizacao',pd.DataFrame(bounds))
     for label,b in alternatives.items():save('limites_winsorizacao_'+label,pd.DataFrame(b))
     coverage=[]
@@ -443,10 +839,16 @@ def execute(config_path):
     overlap['overlaps_previous_return']=overlap.entry_date.le(overlap.previous_max_exit)
     save('sobreposicoes',overlap[['estimation_id','company_id','entry_date','exit_date','previous_max_exit','overlaps_previous_return']])
     holes=sample_gaps(audit,sample);save('lacunas_amostra',holes)
+    if cfg.get('company_coverage'):
+        spec=cfg['company_coverage'] if isinstance(cfg['company_coverage'],dict) else {}
+        source=universe if spec.get('input','universe')=='universe' else pl.read_parquet(inputs[spec['input']]).to_pandas()
+        company_table,company_dates=company_coverage(audit,source,cfg)
+        save('cobertura_empresas',company_table);save('estado_empresa_data',company_dates)
     # Alternatives are counts, not competing exported panels.
     sensitivity=[]
     default_scenarios=[('main',{}),('without_b3_endpoint_requirement',{'require_b3_endpoints':False}),('without_age_limit',{'maximum_statement_age_days':None}),('without_growth',{'features':[f for f in cfg['features'] if f['source'] not in {'revenue_ttm_yoy','revenue_ttm_yoy_panel'}],'positive_denominators':[x for x in cfg['positive_denominators'] if x!='revenue_ttm_prior_year_at_current_cutoff']}),('references_2012_2024',{'reference_start':'2012-01-01','reference_end':'2024-12-31'}),('references_2015_2024',{'reference_start':'2015-01-01','reference_end':'2024-12-31'})]
-    for label,patch in cfg.get('sensitivity_scenarios',default_scenarios):
+    scenarios=list(cfg.get('sensitivity_scenarios',default_scenarios))
+    for label,patch in scenarios+auto_scenarios(cfg,{label for label,_ in scenarios}):
         _,s,_=prepare_frame(panel,meta,{**cfg,**patch});sensitivity.append(dict(scenario=label,observations=len(s),companies=s.company_id.nunique(),reference_first=s.reference_date.min(),reference_last=s.reference_date.max()))
     save('sensibilidade',pd.DataFrame(sensitivity))
     horizons=[]
@@ -465,13 +867,27 @@ def execute(config_path):
     for f in cfg['features']:dictionary.append(dict(variable=f['name'],definition=f['definition'],formula=f['formula'],unit=f['unit'],limitation=f['limitation']))
     for w in winsor_notes:dictionary.append(dict(variable=w['variable']+w.get('suffix','_winsor'),definition='Versão tratada de '+w['variable'],formula=w['formula'],unit='pontos percentuais',limitation=w['limitation']))
     dictionary+=cfg.get('dictionary',[])
-    aliases=cfg.get('gretl_export',{}).get('columns',{})
+    defined={item['variable'] for item in dictionary}
+    for c in new_columns:
+        if c in sample and c not in defined:
+            definition,unit,limitation=NEW_DICTIONARY.get(c,('Alerta da janela de retorno (tabela inputs.window_alerts)','booleano' if c in sample and pd.api.types.is_bool_dtype(sample[c].dtype) else 'categoria',''))
+            dictionary.append(dict(variable=c,definition=definition,formula='',unit=unit,limitation=limitation))
+    aliases=gretl_aliases
     for item in dictionary:item['gretl_name']=aliases.get(item['variable'],'')
     save('dicionario',pd.DataFrame(dictionary))
     summary=dict(observations=len(sample),companies=sample.company_id.nunique(),reference_start=sample.reference_date.min(),reference_end=sample.reference_date.max(),signal_start=str(sample.signal_date.min().date()),signal_end=str(sample.signal_date.max().date()),original_companies=len(universe),operational_companies=panel.company_id.nunique(),additional_companies=0,operational_observations=len(panel),median_observations_per_company=float(by.observations.median()),min_observations_per_company=int(by.observations.min()),max_observations_per_company=int(by.observations.max()),single_observation_companies=int(by.observations.eq(1).sum()),overlapping_windows=int(overlap.overlaps_previous_return.sum()),inherited_individual=int(sample.scope_inherited.eq(True).sum()),first_version_missing=int(sample.first_version_missing_alert.eq(True).sum()),non_civil_references=int(sample.non_civil_accounting_end.sum()),sample_gap_companies=int(holes.company_id.nunique()),sample_gap_positions=len(holes),sample_gap_reasons=holes.reason.value_counts().to_dict(),internal_gap_policy=cfg.get('internal_gap_policy'),by_year=sample.groupby('accounting_year').size().to_dict(),sensitivity=sensitivity)
     if cfg.get('feature_sets'):summary['complete_by_feature_set']={k:int(sample['complete_'+k].sum()) for k in cfg['feature_sets']}
     if 'split' in sample:summary['split']=sample.split.value_counts().to_dict()
     if cfg.get('minimum_prior_usable_quarters'):summary['minimum_prior_usable_quarters']=cfg['minimum_prior_usable_quarters']
+    if cfg.get('maturity_basis'):summary['maturity_basis']=cfg['maturity_basis']
+    if population is not None:summary['winsorization_population']=population_rule
+    if cfg.get('company_periods'):summary['company_periods_rows_outside']=int(audit.exclusion_reasons.map(lambda r:'fora_do_periodo_confiavel_da_companhia' in r).sum())
+    if alert_columns:summary['window_alert_rows']=int(sample.janela_com_alerta.sum())
+    if cfg.get('recovered_company'):summary['recovered']=dict(companies=int(sample.loc[sample.recovered_company,'company_id'].nunique()),rows=int(sample.recovered_company.sum()))
+    if growth_spec:summary['revenue_growth']=dict(small_base=int(sample.revenue_growth_small_base.sum()),period_irregular=int(sample.revenue_growth_period_irregular.sum()),
+                                                  current_zero=int(sample.revenue_current_zero.sum()),same_statement=int(sample.same_statement_as_previous_date.eq(True).sum()),
+                                                  corrections=int(sample.revenue_growth_correction.notna().sum()),extremes=extremes.classification.value_counts().to_dict())
+    if cfg.get('company_coverage'):summary['company_coverage']=dict(companies=len(company_table),without_rows=int(company_table.final_rows.eq(0).sum()))
     (out/'summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2,default=str),'utf8')
     (out/'config_used.json').write_text(json.dumps(cfg,ensure_ascii=False,indent=2),'utf8')
     for p,hsh in hashes.items():
