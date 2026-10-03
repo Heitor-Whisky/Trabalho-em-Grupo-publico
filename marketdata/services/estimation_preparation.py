@@ -70,8 +70,8 @@ NEW_DICTIONARY = {
  'revenue_growth_document':('Documento do qual vem a receita acumulada comparada','texto','Documento componente da linhagem ou, na falta, o da observação.'),
  'revenue_growth_months':('Meses do período acumulado atual no crescimento da receita','meses','Pelos inícios econômicos do documento (3, 6, 9 ou 12 no padrão).'),
  'revenue_growth_comparative_months':('Meses do período comparativo do ano anterior','meses','Pelos inícios e fins econômicos do mesmo documento.'),
- 'revenue_growth_expected_months':('Meses esperados pelo ano fiscal da companhia','meses','Mês de encerramento mais frequente das DFP (regra de fiscal_columns).'),
- 'revenue_growth_period_irregular':('Período comparado irregular no crescimento da receita','booleano','Meses fora de 3/6/9/12, diferentes entre atual e comparativo ou do esperado pelo ano fiscal. Alerta, não exclui.'),
+ 'revenue_growth_expected_months':('Meses esperados pelo ano fiscal da companhia','meses','Ano fiscal pelo mês da DFP mais recente com referência até a da observação (segue mudanças de encerramento); sem DFP anterior, o mês mais frequente das DFP; sem DFP, dezembro.'),
+ 'revenue_growth_period_irregular':('Período comparado irregular no crescimento da receita','booleano','Meses fora de 3/6/9/12, diferentes entre atual e comparativo ou do esperado pelo ano fiscal vigente na referência. Alerta, não exclui.'),
  'revenue_growth_prior_base_assets_pct':('Receita comparativa do ano anterior, anualizada, sobre o ativo','pontos percentuais','100 × receita comparativa × 12 / meses comparativos / ativo.'),
  'revenue_growth_small_base':('Base do crescimento da receita pequena','booleano','Base anualizada abaixo do corte configurado (padrão 1% do ativo); substitui o alerta sobre a receita TTM. Ver cenário crescimento_sem_base_pequena.'),
  'revenue_current_zero':('Receita acumulada atual igual a zero','booleano','Conferida pela rota da linhagem; zero por ausência vira correção documentada (revenue_growth_correction).'),
@@ -345,22 +345,18 @@ def prepare_frame(panel, metadata, cfg):
     minimum=cfg.get('minimum_prior_usable_quarters');basis=cfg.get('maturity_basis') or 'usable_rows'
     if basis not in MATURITY_BASES:raise ValueError('maturity_basis desconhecida: '+str(basis))
     steps=return_steps(cfg)
-    formation_ok=lambda:pd.Series([not set(r)-steps for r in reasons],index=d.index,dtype=bool)
-    pool=formation_ok();before=active.copy()
-    if minimum and basis=='formation_eligible':
-        # Earlier dates on which the company already passed every formation-information filter,
-        # whether or not their return was later observed: nothing known after the formation date.
-        prior=d.loc[pool].groupby('company_id').signal_date.rank(method='first')-1
-        bad=pd.Series(False,index=d.index);bad.loc[prior.index]=prior.lt(minimum)
-        apply('insufficient_prior_history',bad)
+    pool=pd.Series([not set(r)-steps for r in reasons],index=d.index,dtype=bool)
+    # Earlier dates on which the company already passed every formation-information filter, whether or
+    # not their return was later observed: nothing known after the formation date.
+    mature=_prior_count(d,pool,pool).ge(minimum) if minimum and needs_formation_mask(cfg) else pool
+    if minimum and basis=='formation_eligible':apply('insufficient_prior_history',pool&~mature)
     elif minimum:
         prior=d.loc[active].groupby('company_id').signal_date.rank(method='first')-1
         bad=pd.Series(False,index=d.index);bad.loc[prior.index]=prior.lt(minimum)
         apply('insufficient_prior_history',bad)
-    if needs_formation_mask(cfg):
-        # Rows eligible on formation-time information, maturity included; under the usable-rows basis the
-        # maturity of a row without return counts the usable rows before it.
-        d['formation_eligible']=pool&_prior_count(d,pool,before).ge(minimum) if minimum and basis=='usable_rows' else formation_ok()
+    # Rows eligible on formation-time information, maturity included. The mask never depends on realized
+    # returns: its maturity is the formation-eligible count whatever maturity_basis selects for the sample.
+    if needs_formation_mask(cfg):d['formation_eligible']=pool&mature
     d['exclusion_reasons']=reasons;d['primary_exclusion']=[a[0] if a else 'included' for a in reasons]
     d['included_main']=active
     d['estimation_id']=d.company_id+'|'+d.signal_period.fillna('unknown')
@@ -559,8 +555,10 @@ def revenue_growth_period(panel,documents,metadata,spec=None):
     """Compared periods and alerts of the year-to-date revenue growth (no exclusions).
 
     Document: the one that supplied the current year-to-date revenue in the lineage, else the
-    observation's. Expected months: from the fiscal year start of the company, its most frequent DFP
-    reference month (the ``fiscal_columns`` rule of the v10d delivery). Compared months: from the
+    observation's. Expected months: from the fiscal year start given by the month of the company's
+    latest DFP reference on or before the row's reference (as ``KnowledgeQuarters.fiscal_year_end_month``,
+    so a change of fiscal year end is followed); without an earlier DFP, its most frequent DFP month,
+    else December. Compared months: from the
     document's economic periods, the earliest start in the twelve months up to the reference date
     (current) and, for the comparative, the earliest start and the latest end in the twelve months
     before. A reported zero current revenue is an alert; a zero that the lineage does not report
@@ -573,14 +571,18 @@ def revenue_growth_period(panel,documents,metadata,spec=None):
     conflict=docs.drop_duplicates(['document_key','_starts','_ends']).document_key.duplicated()
     if conflict.any():raise ValueError('Documento com períodos econômicos diferentes entre tabelas: '+str(docs.drop_duplicates(['document_key','_starts','_ends']).document_key[conflict].iloc[0]))
     docs=docs.drop_duplicates('document_key',keep='last').set_index('document_key')
-    dfp=docs.loc[docs.document_type.eq('DFP')]
-    fye=dfp.groupby('company_id').reference_date.agg(lambda r:int(pd.Series(_date(r).dt.month).mode().iloc[0]))
+    dfp=docs.loc[docs.document_type.eq('DFP'),['company_id','reference_date']].assign(reference_date=lambda x:_date(x.reference_date)).dropna()
+    modal=dfp.groupby('company_id').reference_date.agg(lambda r:int(r.dt.month.mode().iloc[0]))
+    closes={c:np.sort(g.reference_date.to_numpy()) for c,g in dfp.groupby('company_id')}
+    def year_end(company,ref):
+        i=np.searchsorted(closes[company],ref.to_datetime64(),side='right') if company in closes else 0
+        return pd.Timestamp(closes[company][i-1]).month if i else int(modal.get(company,12))
     current=meta.loc[meta.variable.eq(s['current'])].set_index(KEY).reindex(pd.MultiIndex.from_frame(p[KEY]))
     lineage_doc=current.component_documents.map(lambda x:x[0] if x is not None and len(x) else None).to_numpy() if 'component_documents' in current else [None]*len(p)
     p['revenue_growth_document']=[a if a is not None else b for a,b in zip(lineage_doc,p.observation_document)]
     months,comparative,expected=[],[],[]
     for doc,ref,company in zip(p.revenue_growth_document,_date(p.reference_date),p.company_id):
-        expected.append(_months(_fiscal_start(ref,int(fye.get(company,12))),ref) if pd.notna(ref) else np.nan)
+        expected.append(_months(_fiscal_start(ref,year_end(company,ref)),ref) if pd.notna(ref) else np.nan)
         if doc not in docs.index or pd.isna(ref):months.append(np.nan);comparative.append(np.nan);continue
         starts=[pd.Timestamp(x) for x in docs.at[doc,'_starts']];ends=[pd.Timestamp(x) for x in docs.at[doc,'_ends']]
         year=ref-pd.DateOffset(months=12)+pd.offsets.MonthEnd(0);two=year-pd.DateOffset(months=12)+pd.offsets.MonthEnd(0)

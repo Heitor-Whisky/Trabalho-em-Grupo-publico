@@ -167,14 +167,34 @@ def test_maturity_basis_counts_formation_eligible_dates_without_requiring_return
     assert b.formation_eligible.tolist() == [False, False, True, True, True, True]
     assert b.exclusion_reasons["2022-06-30"] == ["endpoint_not_observed", "insufficient_prior_history"]
     assert losses.step.iloc[-1] == "insufficient_prior_history"
-    # Mask under the old basis: a row without return counts the usable rows before it.
+    # The mask counts formation-eligible dates under either basis; only the sample follows maturity_basis.
     a2, _, _ = prepare_frame(d, m, config(minimum_prior_usable_quarters=2, company_coverage=True))
     b2 = a2[a2.company_id.eq("B")]
-    assert b2.formation_eligible.tolist() == [False, False, False, True, True, True]
+    assert b2.formation_eligible.tolist() == [False, False, True, True, True, True]
     with pytest.raises(ValueError, match="maturity_basis"):
         prepare_frame(d, m, config(maturity_basis="observed"))
     assert ep.auto_scenarios(dict(inputs={}, maturity_basis="formation_eligible"), set()) == [("maturacao_v8", {"maturity_basis": "usable_rows"})]
     assert ep.auto_scenarios(dict(inputs={}, maturity_basis="formation_eligible"), {"maturacao_v8"}) == []
+
+
+def test_formation_eligible_mask_never_uses_realized_returns():
+    d, m = rows_and_metadata()
+    d["exit_traded_3m"] = True
+    # B's window formed 2022-09-30 loses its return and exits 2023-01-02, after the next formation date (2022-12-31).
+    lost = d.copy()
+    row = lost.company_id.eq("B") & lost.formation_date.eq("2022-09-30")
+    lost.loc[row, "exit_traded_3m"] = False; lost.loc[row, "exit_3m"] = pd.Timestamp("2023-01-02")
+    masks = {}
+    for label, panel in [("observed", d), ("lost", lost)]:
+        for basis in ["usable_rows", "formation_eligible"]:
+            a, s, _ = prepare_frame(panel, m, config(minimum_prior_usable_quarters=3, maturity_basis=basis, company_coverage=True))
+            assert (~a.included_main | a.formation_eligible).all()
+            masks[label, basis] = a.set_index(["company_id", "formation_date"]).formation_eligible
+            if (label, basis) == ("lost", "usable_rows"):
+                b = a.set_index(["company_id", "formation_date"]).loc["B"]
+                assert b.formation_eligible["2022-12-31"] and b.exclusion_reasons["2022-12-31"] == ["insufficient_prior_history"]
+    for mask in masks.values():
+        pd.testing.assert_series_equal(mask, masks["observed", "usable_rows"])
 
 
 def test_winsorization_population_for_indicators_and_sample_bounds_for_returns():
@@ -309,6 +329,36 @@ def test_revenue_growth_period_months_alerts_and_same_statement():
     assert pd.isna(fixed.value) and fixed.reasons[-1] == "correcao_receita_zero_por_ausencia"
     with pytest.raises(ValueError, match="períodos econômicos"):
         ep.revenue_growth_period(d, pd.concat([docs, docs.assign(economic_starts=[["2000-01-01"]] * len(docs))]), meta)
+
+
+def test_expected_months_follow_the_latest_dfp_on_or_before_the_reference():
+    # M closes its fiscal year in March until 2012-03 and in December from the 2012 transition DFP (April to
+    # December) on: the whole-history mode (December) must not flag its regular March-calendar periods.
+    # N has a single March DFP; its earlier row falls back to the most frequent DFP month (March).
+    periods = {("M", "2011-03-31", "DFP"): ("2010-04-01", "2011-03-31"), ("M", "2011-06-30", "ITR"): ("2011-04-01", "2011-06-30"),
+               ("M", "2012-03-31", "DFP"): ("2011-04-01", "2012-03-31"), ("M", "2012-09-30", "ITR"): ("2012-04-01", "2012-09-30"),
+               ("M", "2012-12-31", "DFP"): ("2012-04-01", "2012-12-31"), ("M", "2013-06-30", "ITR"): ("2013-01-01", "2013-06-30"),
+               ("M", "2013-12-31", "DFP"): ("2013-01-01", "2013-12-31"), ("M", "2014-12-31", "DFP"): ("2014-01-01", "2014-12-31"),
+               ("N", "2010-12-31", "ITR"): ("2010-04-01", "2010-12-31"), ("N", "2011-03-31", "DFP"): ("2010-04-01", "2011-03-31")}
+    docs, rows = [], []
+    for (company, ref, kind), (start, end) in periods.items():
+        year = lambda x: str((pd.Timestamp(x) - pd.DateOffset(years=1)).date())
+        docs.append(dict(document_key=f"{company}|{ref}", company_id=company, document_type=kind, reference_date=ref,
+                         economic_starts=[year(start), start], economic_ends=[year(end), end]))
+        formation = pd.Timestamp(ref) + pd.offsets.QuarterEnd(1)
+        rows.append(dict(company_id=company, reference_date=ref, formation_date=formation, next_formation_date=formation + pd.offsets.QuarterEnd(1),
+                         observation_document=f"{company}|{ref}", revenue_ytd_same_doc=110., revenue_ytd_same_doc_prior_year=100.,
+                         revenue_ytd_yoy_same_doc=0.1, assets=1000.))
+    d = pd.DataFrame(rows)
+    meta = d[["company_id", "reference_date"]].assign(variable="revenue_ytd_same_doc", value=110.)
+    p, _ = ep.revenue_growth_period(d, pd.DataFrame(docs), meta)
+    r = p.set_index(p.company_id + " " + p.reference_date)
+    assert r.revenue_growth_expected_months.to_dict() == {"M 2011-03-31": 12, "M 2011-06-30": 3, "M 2012-03-31": 12, "M 2012-09-30": 6,
+                                                          "M 2012-12-31": 12, "M 2013-06-30": 6, "M 2013-12-31": 12, "M 2014-12-31": 12,
+                                                          "N 2010-12-31": 9, "N 2011-03-31": 12}
+    assert r.revenue_growth_months["M 2012-12-31"] == 9 and r.revenue_growth_comparative_months["M 2012-12-31"] == 9
+    # Only the nine-month transition DFP is irregular.
+    assert r.index[r.revenue_growth_period_irregular].tolist() == ["M 2012-12-31"]
 
 
 def test_revenue_growth_key_replaces_the_revenue_ttm_alert_and_classifies_extremes():
