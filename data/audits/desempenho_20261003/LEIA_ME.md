@@ -83,7 +83,7 @@ Validada: `novo2` e `novo2b` são idênticos a `novo1b` em todas as colunas, men
 | Partições reintegradas, reapresentado | 49,9 GB | 6,1 GB | 8,2× |
 | Partições da integração | — | — | cerca de 2× |
 
-**Guarda:** as partições da integração devem ser mantidas junto com o painel reintegrado, porque as referências da reintegração se resolvem nelas.
+**Guarda:** com a trilha por referência, as partições da integração passam a ser saída final, junto com o reintegrado, porque as referências da reintegração se resolvem nelas. Ao trazer uma rodada de `C:\motor_execucoes` para o projeto, copie `regeneracao/integration_partitions`, `reintegrado/` e `lacunas/`, mantendo essa estrutura de pastas. `verificar_referencias.py` resolve pela estrutura, não pelo caminho absoluto que o manifesto da reintegração registrou, e esse caminho fica só como histórico depois da cópia. Os estágios `basic`, `legacy` e `current` não precisam vir.
 
 ## Tempos na amostra
 
@@ -119,7 +119,7 @@ Configuração das variantes:
 
 ## Ferramentas
 
-- **[executar_amostra.sh](executar_amostra.sh):** `<variante> <base|atual> [processos_regeneração] [processos_reintegração] [rodadas...]`.
+- **[executar_amostra.sh](executar_amostra.sh):** `<variante> <base|atual> [processos_regeneração] [processos_reintegração] [rodadas...]`. Serve para qualquer rodada, não só para a amostra: a validação completa usou `pit_completa atual 4 4 pit`. Use-o no lugar do `executar.sh` da v10f, que fixa 1 processo na reintegração e não exporta `PYTHONHASHSEED`.
 - **[progresso.py](progresso.py):** situação da rodada.
   - O arquivo [PROGRESSO.md](PROGRESSO.md) é reescrito a cada 10 s e pode ficar aberto no editor (opção `--arquivo`).
   - `--eventos` emite eventos para o monitor.

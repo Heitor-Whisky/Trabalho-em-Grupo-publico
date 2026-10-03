@@ -171,7 +171,14 @@ Nova chave `company_coverage`. O `execute` grava duas tabelas descritivas, que n
 1. **`data/research/round14/`:** `accounting_released` = `round5/canonical` filtrado às recuperadas (mesma regra de `research_preparation.py:146`), mais DFP 2010 e ITR 2026 lidos das ZIPs locais. Reutiliza `parse()` de `preparar_2010.py`/`preparar_2026.py`, com o filtro trocado.
 2. **Projeções anexadas** (padrão de `preparar_2026.py`): novos arquivos `*_v10g` de contas, documentos e controles, sem editar os da v10f. O corte do reapresentado fica fixo em 2026-08-24.
 3. **Equivalência do código atual** (o `analytical_export.py` mudou depois das rodadas): rodar de novo o piloto de 16 empresas e comparar com `pit_completo2` (cerca de 8 min).
-4. **Pesado, cerca de 2 h, uma rodada por vez**, com `executar_limitado.py` (vigia de memória) e 1 worker na reintegração: `run_{pit,restated,icpc09}_recuperadas.json` (cópias dos `*_completo2` com `selection` = recuperadas), seguidas de reintegração e de `audit-gaps` sem base de comparação.
+4. **Pesado, uma rodada por vez**: `run_{pit,restated,icpc09}_recuperadas.json`, cópias dos `*_completo2` com `selection` = recuperadas, seguidas de reintegração e de `audit-gaps` sem base de comparação.
+   - **Atualização de 03/10/2026, depois do [trabalho de desempenho](../../data/audits/desempenho_20261003/LEIA_ME.md):**
+     - gere as configurações com `preparar_amostra.py --fora-do-onedrive --selecao <recuperadas>` e os contratos `+lineage-ref` de `desempenho_20261003/contratos/`;
+     - rode com `desempenho_20261003/executar_amostra.sh <variante> atual 4 4 <rodadas>` (4 processos na regeneração e na reintegração), não com o `executar.sh` da v10f;
+     - grave fora do OneDrive;
+     - traga para o projeto `integration_partitions`, `reintegrado/` e `lacunas/`, mantendo a estrutura;
+     - estimativa para 58 companhias: cerca de 25 min ao todo.
+   - **Formato da trilha:** a v10f das 277 tem trilha embutida, e as recuperadas virão com trilha por referência. Se o painel v10g precisar de um formato só, a rodada PIT completa de validação (`C:\motor_execucoes\desempenho_20261003\pit_completa`, já com trilha por referência e valores idênticos à v10f) pode servir de base para as 277; o reapresentado e o ICPC 09 teriam de ser rodados de novo (cerca de 1 h).
 5. **`data/exports/v10g_20261003/entregar.py`:** painel v10f mais as linhas novas, com os mesmos auxiliares. Afirma que todas as colunas das 14.565 linhas das 277 são idênticas. Gera também o Excel v10g e `metadados_v10g.parquet` (`metadados_v10f` mais a linhagem das recuperadas).
 
 **7c. Mercado das recuperadas** (pastas novas; nada é rodado no lugar).
