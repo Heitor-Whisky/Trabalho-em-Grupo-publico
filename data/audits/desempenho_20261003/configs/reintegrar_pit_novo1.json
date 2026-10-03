@@ -1,0 +1,9 @@
+{
+  "source_partitions": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\desempenho_20261003\\novo1\\pit\\regeneracao\\integration_partitions",
+  "output": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\desempenho_20261003\\novo1\\pit\\reintegrado",
+  "contract": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v10d_20261001\\dependency_contract_v10d.json",
+  "workers": 2,
+  "memory_budget_gb": 10,
+  "memory_factor": 2.5,
+  "max_tasks_per_child": 1
+}

@@ -1,0 +1,14 @@
+{
+  "a": "base",
+  "b": "base_repeticao",
+  "runs": {
+    "pit": {
+      "only_a": [],
+      "only_b": [],
+      "files": {},
+      "compared": 113,
+      "identical": true
+    }
+  },
+  "identical": true
+}

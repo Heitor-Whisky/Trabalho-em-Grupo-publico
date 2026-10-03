@@ -1,0 +1,40 @@
+{
+  "pit/integracao": {
+    "rows": 2126490,
+    "reference_rows": 394425,
+    "components": 715712,
+    "components_embedded": 0,
+    "components_missing": 0,
+    "components_mismatch": 0,
+    "superseded": 0,
+    "superseded_embedded": 394425,
+    "superseded_missing": 0,
+    "superseded_mismatch": 0,
+    "unknown_pass": 0,
+    "lineage_bytes": 78877327018,
+    "by_pass": {
+      "series-consistency-20260926-v1+lineage-ref": 394425
+    },
+    "examples": []
+  },
+  "pit/reintegracao": {
+    "rows": 2184750,
+    "reference_rows": 397306,
+    "components": 720730,
+    "components_embedded": 0,
+    "components_missing": 0,
+    "components_mismatch": 0,
+    "superseded": 369974,
+    "superseded_embedded": 27332,
+    "superseded_missing": 0,
+    "superseded_mismatch": 0,
+    "unknown_pass": 0,
+    "lineage_bytes": 42079630190,
+    "by_pass": {
+      "complete-accepted-series-cross-row-20260929-v1-v10d+lineage-ref": 396147,
+      "series-consistency-20260926-v1+lineage-ref": 1159
+    },
+    "examples": []
+  },
+  "ok": true
+}

@@ -48,12 +48,25 @@ def _frame_from_rows(rows, chunk=4096):
     return pl.concat(parts, how='diagonal_relaxed')
 
 
+LINEAGE_MODES = (None, 'embedded', 'reference')
+
+
 def _load_contract(contract):
     if isinstance(contract, (str, Path)):
         contract = json.loads(Path(contract).read_text(encoding='utf8'))
     if contract.get('schema_version') != 1 or not contract.get('version'):
         raise ValueError('Analytical contract requires schema_version=1 and version')
+    if contract.get('lineage_mode') not in LINEAGE_MODES:
+        raise ValueError('Unsupported lineage_mode: ' + str(contract.get('lineage_mode')))
+    if contract.get('superseded_lineage') not in (None, 'reference', 'embedded'):
+        raise ValueError('Unsupported superseded_lineage: ' + str(contract.get('superseded_lineage')))
     return contract
+
+
+def lineage_sha256(text):
+    """Reference to a row's calculation lineage: sha256 of its calculation_json text
+    (the same digest accepted quarters already store as lineage_sha256)."""
+    return hashlib.sha256((text or '{}').encode()).hexdigest()
 
 
 def _series_settings(contract):
@@ -73,10 +86,18 @@ def _complete_series_row(r, series_settings, digest):
         if r.get('result_available_from') and r.get('knowledge_date') else None)
 
 
-def _recipes_for_key(key, group, changed, contract, complete_series):
-    """Apply every recipe to one observation's rows; return its change records."""
+def _recipes_for_key(key, group, changed, contract, complete_series, original_text=None):
+    """Apply every recipe to one observation's rows; return its change records.
+
+    ``original_text`` maps each variable to its calculation_json as this contract pass
+    received it (before accepted quarters or any recipe), for reference-mode lineage."""
     changes = []
-    for rule in contract.get('recipes', []):
+    reference = contract.get('lineage_mode') == 'reference'
+    if reference:
+        outputs = [r['variable'] for r in contract.get('recipes', [])]
+        rewritten_later = [set(outputs[i + 1:]) for i in range(len(outputs))]
+        superseded_by_reference = contract.get('superseded_lineage', 'reference') == 'reference'
+    for position, rule in enumerate(contract.get('recipes', [])):
         name = rule['variable']
         if name not in group:
             raise ValueError('Recipe output absent from schema: ' + name)
@@ -116,8 +137,19 @@ def _recipes_for_key(key, group, changed, contract, complete_series):
             value = None if reasons else values[0] * (1 - values[1])
         else:
             raise ValueError('Unsupported integration recipe')
-        previous = {'value': result['value'], 'formula': result.get('formula'),
-                    'calculation_json': result.get('calculation_json')}
+        # Embedded mode copies the operands' and the superseded route's whole lineage text
+        # into this result (escaped again at every level of nesting). Reference mode keeps a
+        # sha256 instead, but only where that exact text is stored elsewhere: an operand's in
+        # its own row of the same output, unless a later recipe of this pass rewrites that row;
+        # the superseded route's in this pass's input, unless this pass already changed it
+        # (accepted quarters, an earlier recipe) or the contract keeps it embedded because that
+        # input is not retained. Otherwise the text is embedded, as in embedded mode.
+        text = result.get('calculation_json')
+        if (reference and superseded_by_reference and original_text is not None
+                and name in original_text and text == original_text[name]):
+            previous = {'value': result['value'], 'formula': result.get('formula'), 'calculation_json_sha256': lineage_sha256(text)}
+        else:
+            previous = {'value': result['value'], 'formula': result.get('formula'), 'calculation_json': text}
         if previous['value'] != (float(value) if value is not None else None):
             changed.add((*key, name))
         changes.append(dict(zip(KEYS, key)) | {'variable': name, 'previous_value': result['value'],
@@ -142,10 +174,17 @@ def _recipes_for_key(key, group, changed, contract, complete_series):
                 (r.get('accepted_series_source_scopes') or [str(r.get('consolidated'))])})
         # Evidence follows the operands actually used; the discarded ratio
         # remains an alternative, not an input to the new result.
-        result['calculation_json'] = json.dumps({'method': rule['formula'], 'operation': operation, 'contract': contract['version'],
-            'selected_components': [{k:r.get(k) for k in ['variable','value','value_decimal','formula',
-                'canonical_components','component_documents','evidence_class','calculation_json']} for r in components],
-            'superseded_recipe': previous}, ensure_ascii=False)
+        fields = ['variable','value','value_decimal','formula','canonical_components','component_documents','evidence_class']
+        if reference:
+            selected = [{k:r.get(k) for k in fields} | (
+                {'calculation_json': r.get('calculation_json')} if r['variable'] in rewritten_later[position]
+                else {'calculation_json_sha256': lineage_sha256(r.get('calculation_json'))}) for r in components]
+            result['calculation_json'] = json.dumps({'method': rule['formula'], 'operation': operation, 'contract': contract['version'],
+                'lineage_mode': 'reference', 'selected_components': selected, 'superseded_recipe': previous}, ensure_ascii=False)
+        else:
+            result['calculation_json'] = json.dumps({'method': rule['formula'], 'operation': operation, 'contract': contract['version'],
+                'selected_components': [{k:r.get(k) for k in fields+['calculation_json']} for r in components],
+                'superseded_recipe': previous}, ensure_ascii=False)
         for field in ['hypotheses_json', 'pending_checks', 'calculation_warnings', 'conflict_search_scope', 'notes_review_scope']:
             if field.endswith('_json'):
                 merged = []
@@ -182,10 +221,11 @@ def _apply_contract_whole(frame, contract):
             raise ValueError('Duplicate analytical key')
         group[r['variable']] = r
     from marketdata.services.accepted_quarters import apply_accepted_quarters
+    original_text = {key: {v: r.get('calculation_json') for v, r in group.items()} for key, group in index.items()}
     changes = apply_accepted_quarters(index, contract.get('accepted_quarters'))
     changed = {(r['company_id'], r['reference_date'], r['variable']) for r in changes}
     for key, group in index.items():
-        changes += _recipes_for_key(key, group, changed, contract, complete_series)
+        changes += _recipes_for_key(key, group, changed, contract, complete_series, original_text[key])
     # Cross-row variables read the final (post-recipe, accepted-series) TTMs.
     from marketdata.services.panel_growth import apply_cross_row_ratios
     rows.extend(apply_cross_row_ratios(index, contract.get('cross_row_ratios')))
@@ -194,6 +234,12 @@ def _apply_contract_whole(frame, contract):
     del rows
     validate_contract(output, contract)
     return output, pl.DataFrame(changes, infer_schema_length=None)
+
+
+def _ipc(frame):
+    buffer = io.BytesIO()
+    frame.write_ipc(buffer, compression='zstd', compat_level=pl.CompatLevel.oldest())
+    return buffer.getvalue()
 
 
 def apply_contract(frame, contract):
@@ -212,12 +258,122 @@ def apply_contract(frame, contract):
     compressed bytes and released, so the peak stays close to the output size.
     """
     contract = _load_contract(contract)
+    from marketdata.services.panel_growth import _validate
+    cross_rules = _validate(contract.get('cross_row_ratios'))
+    if frame.height == 0 or any(rule.get('lag_quarters', 4) <= 0 for rule in cross_rules):
+        return _apply_contract_whole(frame, contract)  # nothing to split, or a lead needs a later observation first
+    box = [frame]
+    del frame
+    segments, extra, changes = _contract_parts(box, contract, lambda f: f)
+    frames = segments + ([extra] if extra is not None else [])
+    del segments, extra
+    output = refresh_result_metadata(frames[0] if len(frames) == 1 else pl.concat(frames, how='diagonal_relaxed'))
+    del frames
+    validate_contract(output, contract)
+    return output, pl.DataFrame(changes, infer_schema_length=None)
+
+
+def apply_contract_to_parquet(frame, contract, path, rows=2048, live_bytes=512 * 2**20, buffer_bytes=256 * 2**20):
+    """``apply_contract`` written to ``path`` as it is produced, with bounded memory.
+
+    Built segments stay as live frames up to ``live_bytes`` in total and are kept as
+    compressed IPC bytes beyond that (only the largest companies reach it); the output
+    schema is the diagonal-relaxed union of the segments' schemas (as ``pl.concat`` would
+    build it); each segment is aligned to it when it differs, refreshed and written in
+    input order, gathered into row groups of up to ``rows`` rows. Same rows, order, columns,
+    dtypes and change records as ``apply_contract``; only the file's row grouping differs.
+    Returns (rows, changes).
+    """
+    contract = _load_contract(contract)
+    from marketdata.services.panel_growth import _validate
+    cross_rules = _validate(contract.get('cross_row_ratios'))
+    if frame.height == 0 or any(rule.get('lag_quarters', 4) <= 0 for rule in cross_rules):
+        output, changes = _apply_contract_whole(frame, contract)
+        return _write_frames([output], path, rows, buffer_bytes), changes
+    heads, held = [], [0]
+
+    def stage(built):
+        heads.append(built.head(0))
+        size = built.estimated_size()
+        if held[0] + size <= live_bytes:
+            held[0] += size
+            return built
+        return _ipc(built)
+    box = [frame]
+    del frame
+    segments, extra, changes = _contract_parts(box, contract, stage)
+    stored = segments + ([extra] if extra is not None else [])
+    del segments, extra
+    schema = (pl.concat(heads, how='diagonal_relaxed') if len(heads) > 1 else heads[0]).schema
+    del heads
+    light = []
+
+    def aligned():
+        for i in range(len(stored)):
+            part = stored[i]; stored[i] = None
+            if isinstance(part, bytes):
+                part = pl.read_ipc(io.BytesIO(part))
+            if part.schema != schema:
+                missing = [pl.lit(None, dtype=dtype).alias(name) for name, dtype in schema.items() if name not in part.columns]
+                part = part.with_columns(missing).select(list(schema)).cast(dict(schema))
+            part = refresh_result_metadata(part)
+            light.append(part.select(KEYS + ['variable', 'value']))
+            yield part
+    total = _write_frames(aligned(), path, rows, buffer_bytes)
+    validate_contract(pl.concat(light), contract)
+    return total, pl.DataFrame(changes, infer_schema_length=None)
+
+
+def _write_frames(frames, path, rows=2048, buffer_bytes=256 * 2**20):
+    """Write frames of one schema in row groups of up to ``rows`` rows. Small frames are
+    gathered (up to ``rows`` rows or ``buffer_bytes``) so a file does not get one tiny row
+    group per frame; at most one slice is converted to Arrow at a time."""
+    import pyarrow.parquet as pq
+    state = dict(writer=None, pending=[], rows=0, bytes=0)
+    total, empty = 0, None
+
+    def flush():
+        pending = state['pending']
+        if not pending:
+            return
+        block = pending[0] if len(pending) == 1 else pl.concat(pending, how='vertical')
+        state.update(pending=[], rows=0, bytes=0)
+        for start in range(0, block.height, rows):
+            table = block.slice(start, rows).to_arrow(compat_level=pl.CompatLevel.oldest())
+            if state['writer'] is None:
+                state['writer'] = pq.ParquetWriter(path, table.schema, compression='zstd', data_page_size=1024 * 1024)
+            state['writer'].write_table(table, row_group_size=rows)
+    try:
+        for part in frames:
+            if empty is None:
+                empty = part.head(0)
+            total += part.height
+            if not part.height:
+                continue
+            state['pending'].append(part)
+            state['rows'] += part.height
+            state['bytes'] += part.estimated_size()
+            del part
+            if state['rows'] >= rows or state['bytes'] >= buffer_bytes:
+                flush()
+        flush()
+        if state['writer'] is None and empty is not None and empty.width:
+            empty.write_parquet(path, compression='zstd')
+    finally:
+        if state['writer'] is not None:
+            state['writer'].close()
+    return total
+
+
+def _contract_parts(box, contract, stage):
+    """Core of ``apply_contract``: the per-observation pass. ``box`` holds the input frame
+    (popped here so the caller keeps no reference); ``stage`` turns each built segment frame
+    into what is stored. Returns (segments in input order, cross-row extra or None, changes)."""
+    frame = box.pop()
     from marketdata.services.accepted_quarters import accept_key, validate_accepted_settings
     from marketdata.services.panel_growth import _validate, cross_row_for_key, prior_key
     flows = validate_accepted_settings(contract.get('accepted_quarters'))
     cross_rules = _validate(contract.get('cross_row_ratios'))
-    if frame.height == 0 or any(rule.get('lag_quarters', 4) <= 0 for rule in cross_rules):
-        return _apply_contract_whole(frame, contract)  # nothing to split, or a lead needs a later observation first
     series_settings, complete_series, digest = _series_settings(contract)
     if frame.select(KEYS + ['variable']).is_duplicated().any():
         raise ValueError('Duplicate analytical key')
@@ -264,10 +420,12 @@ def apply_contract(frame, contract):
             if complete_series:
                 _complete_series_row(r, series_settings, digest)
             group[r['variable']] = r
+        original_text = {v: r.get('calculation_json') for v, r in group.items()}  # references, no copies
         accepted[key] = (accept_key(company, end, group, lambda d, v: parts.get((company, d), {}).get(v),
                                     contract['accepted_quarters']) if flows else [])
         changed = {(r['company_id'], r['reference_date'], r['variable']) for r in accepted[key]}
-        recipes[key] = _recipes_for_key(key, group, changed, contract, complete_series)
+        recipes[key] = _recipes_for_key(key, group, changed, contract, complete_series, original_text)
+        del original_text
         for rule, out in zip(cross_rules, cross):
             prior = prior_key(rule, company, end)
             row = cross_row_for_key(rule, contract['cross_row_ratios'], group,
@@ -279,18 +437,13 @@ def apply_contract(frame, contract):
         start = 0
         for j in range(1, len(rows) + 1):
             if j == len(rows) or segment_ids[j] != segment_ids[start]:
-                segments[segment_ids[start]] = _frame_from_rows(rows[start:j])
+                segments[segment_ids[start]] = stage(_frame_from_rows(rows[start:j]))
                 start = j
         del rows, group
     parts.clear(); final_numerators.clear()
     extra = [r for out in cross for r in out]
-    frames = segments + ([_frame_from_rows(extra)] if extra else [])
-    del segments, extra, cross
-    output = refresh_result_metadata(frames[0] if len(frames) == 1 else pl.concat(frames, how='diagonal_relaxed'))
-    del frames
-    validate_contract(output, contract)
     changes = [c for key in sorted(accepted) for c in accepted[key]] + [c for key in first_seen for c in recipes[key]]
-    return output, pl.DataFrame(changes, infer_schema_length=None)
+    return segments, (stage(_frame_from_rows(extra)) if extra else None), changes
 
 
 def validate_contract(frame, contract):

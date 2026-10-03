@@ -357,9 +357,11 @@ def _frames(records, operand_rows):
 
 def taxonomy(cells):
     missing = cells.filter(pl.col("gap_state") != "available")
+    # Ties on (variable, state, cells) are broken by cause and quarter: a group_by's own
+    # order varies between runs, and the published table should not.
     return missing.group_by("variable", "gap_state", "primary_cause", "quarter").agg(
         pl.len().alias("cells"), pl.col("company_id").n_unique().alias("companies")).sort(
-        "variable", "gap_state", "cells", descending=[False, False, True])
+        "variable", "gap_state", "cells", "primary_cause", "quarter", descending=[False, False, True, False, False])
 
 
 def panel_flags(cells):

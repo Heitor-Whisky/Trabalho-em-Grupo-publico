@@ -1,0 +1,90 @@
+{
+  "variant": "novo2",
+  "suspensions": [],
+  "runs": {
+    "pit": {
+      "stages": {
+        "basic": {
+          "seconds": 26.2,
+          "companies_done_seconds": 25.0,
+          "min_free_gb": 12.8
+        },
+        "legacy": {
+          "seconds": 40.4,
+          "companies_done_seconds": 38.4,
+          "min_free_gb": 10.0
+        },
+        "current": {
+          "seconds": 88.8,
+          "companies_done_seconds": 85.3,
+          "min_free_gb": 7.9
+        }
+      },
+      "integration": {
+        "seconds": 50.6,
+        "partition_loop_seconds": 22.0,
+        "min_free_gb": 9.3
+      },
+      "reintegration": {
+        "seconds": 34.6,
+        "partition_loop_seconds": 17.7,
+        "consolidation_seconds": 7.6,
+        "min_free_gb": 13.7
+      },
+      "gaps": {
+        "seconds": 3.8
+      },
+      "total_seconds": 244.5
+    },
+    "restated": {
+      "stages": {
+        "basic": {
+          "seconds": 31.2,
+          "companies_done_seconds": 29.5,
+          "min_free_gb": 12.1
+        },
+        "legacy": {
+          "seconds": 56.3,
+          "companies_done_seconds": 54.1,
+          "min_free_gb": 9.3
+        },
+        "current": {
+          "seconds": 116.8,
+          "companies_done_seconds": 112.6,
+          "min_free_gb": 6.9
+        }
+      },
+      "integration": {
+        "seconds": 50.2,
+        "partition_loop_seconds": 21.6,
+        "min_free_gb": 7.9
+      },
+      "reintegration": {
+        "seconds": 39.3,
+        "partition_loop_seconds": 19.8,
+        "consolidation_seconds": 8.9,
+        "min_free_gb": 13.0
+      },
+      "gaps": {
+        "seconds": 5.0
+      },
+      "total_seconds": 299.0
+    },
+    "icpc09": {
+      "stages": {
+        "individual": {
+          "seconds": 11.5,
+          "companies_done_seconds": 11.0,
+          "min_free_gb": 17.3
+        }
+      },
+      "integration": {
+        "seconds": 0.3,
+        "partition_loop_seconds": null,
+        "min_free_gb": null
+      },
+      "total_seconds": 11.7
+    }
+  },
+  "total_seconds": 555.2
+}

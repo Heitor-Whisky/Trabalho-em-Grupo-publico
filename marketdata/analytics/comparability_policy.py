@@ -111,13 +111,12 @@ class ComparabilityPolicy:
                        or r['company_id'] != engine.observation['company_id']
                        or r.get('quality_status') != 'available' for r in selected)):
             return reasons, evidence | {'continuity_not_applied': 'essential_metadata_missing_or_invalid'}
-        from marketdata.analytics.accounting_basis import AccountingBasis
+        from marketdata.analytics.accounting_basis import matching_rows
         periods = {(r['start_date'], r['end_date']) for r in selected}
         # AccountingBasis excludes invalid source rows from its graph. They
         # cannot become apparent "no conflicts" when B inspects local history.
-        bad = [r['canonical_id'] for r in engine.history
-               if AccountingBasis.matches(r, mapping)
-               and (r['start_date'], r['end_date']) in periods
+        bad = [r['canonical_id'] for r in matching_rows(engine, 'history', mapping)
+               if (r['start_date'], r['end_date']) in periods
                and (r.get('quality_status') != 'available' or r.get('analytic_value') is None)]
         if bad:
             return reasons, evidence | {'continuity_not_applied': 'restricted_overlapping_context',
@@ -128,8 +127,7 @@ class ComparabilityPolicy:
         from marketdata.analytics.knowledge_quarters import quarter_start, quarter_end
         from marketdata.analytics.precision import comparison_bound
         used_docs = set(evidence['documents'])
-        ends = sorted({r['end_date'] for r in engine.rows if r['document_key'] in used_docs
-                       and AccountingBasis.matches(r, mapping)})
+        ends = sorted({r['end_date'] for r in matching_rows(engine, 'rows', mapping) if r['document_key'] in used_docs})
         contradictions = []
         unused_reconciliations = []
         for end in ends:

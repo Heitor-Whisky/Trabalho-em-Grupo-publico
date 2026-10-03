@@ -241,7 +241,7 @@ class KnowledgeQuarters:
         if key not in self.basis_cache:
             self.basis_cache[key] = AccountingBasis(self.history, mapping, self.tolerance,
                 self.precision_evidence, self.cutoff, self.comparability_policy.settings.get('comparison_allowance'),
-                statement_order=self.latest_known)
+                statement_order=self.latest_known, rows_normalized=True)
         reasons, evidence = self.basis_cache[key].check(set().union(*(c.origins for c in cells)))
         if self.documentary_evidence is not None:
             reasons, evidence = self.documentary_evidence.check(mapping, cells, result, self, reasons, evidence)

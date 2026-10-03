@@ -34,16 +34,19 @@ def verify_zip_file(file_path: Path) -> bool:
         return False
 
 
-def replace_file(source: Path, destination: Path):
-    """Retry transient Windows sharing locks while preserving the old destination."""
-    for attempt in range(6):
+def replace_file(source: Path, destination: Path, attempts: int = 10):
+    """Retry transient Windows sharing locks while preserving the old destination.
+
+    Locks from sync clients (OneDrive) or scanners can last seconds: waits double from
+    0.1 s, up to about 50 s in total over ``attempts`` tries."""
+    for attempt in range(attempts):
         try:
-            source.replace(destination)
+            Path(source).replace(destination)
             return
         except PermissionError:
-            if attempt == 5:
+            if attempt == attempts - 1:
                 raise
-            time.sleep(0.1 * 2**attempt)
+            time.sleep(min(0.1 * 2**attempt, 15))
 
 
 def atomic_write_bytes(target_path: Path, data: bytes) -> None:

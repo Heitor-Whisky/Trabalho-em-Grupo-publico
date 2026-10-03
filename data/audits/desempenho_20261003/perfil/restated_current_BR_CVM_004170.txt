@@ -1,0 +1,98 @@
+serviço: 4.2 s; laço: 57.4 s; observações: 66; registros: 6006; linhas de contas: 7138
+
+         94630754 function calls (89240500 primitive calls) in 57.362 seconds
+
+   Ordered by: internal time
+   List reduced from 404 to 35 due to restriction <35>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+  9193530    4.832    0.000    8.076    0.000 accounting_basis.py:139(matches)
+ 29030591    4.388    0.000    4.388    0.000 {method 'get' of 'dict' objects}
+    42583    3.746    0.000    3.746    0.000 encoder.py:207(iterencode)
+5665363/583804    3.469    0.000    4.581    0.000 comparability_policy.py:205(selected_evidence)
+     6006    2.941    0.000    8.593    0.001 comparability_policy.py:241(result_metadata)
+     4621    2.941    0.001   12.489    0.003 comparability_policy.py:40(check)
+  3163521    2.610    0.000    4.427    0.000 accounting_basis.py:172(relation)
+      888    2.201    0.002    6.363    0.007 accounting_basis.py:41(__init__)
+ 10037553    2.172    0.000    2.172    0.000 advanced_indicators.py:78(<genexpr>)
+       66    2.076    0.031    5.167    0.078 normalized_dimensions.py:15(normalize_dimension_rows)
+     7206    1.782    0.000    7.040    0.001 accounting_basis.py:22(matching_rows)
+     4621    1.729    0.000    1.797    0.000 documentary_evidence.py:77(check)
+     4621    1.576    0.000    6.289    0.001 accounting_basis.py:149(check)
+     5755    1.351    0.000   28.914    0.005 advanced_indicators.py:57(component)
+   943140    1.310    0.000    2.533    0.000 normalized_dimensions.py:17(key)
+  3443966    1.129    0.000    1.188    0.000 accounting_basis.py:143(<genexpr>)
+    58656    1.028    0.000    3.392    0.000 semantic_accounts.py:7(reported)
+       66    1.009    0.015    7.805    0.118 knowledge_quarters.py:63(__init__)
+  8061076    0.950    0.000    0.950    0.000 {built-in method builtins.isinstance}
+    58656    0.929    0.000    1.618    0.000 knowledge_quarters.py:302(evaluate_reported)
+  6331663    0.830    0.000    0.830    0.000 {method 'keys' of 'dict' objects}
+  3772560    0.734    0.000    1.223    0.000 normalized_dimensions.py:22(<genexpr>)
+       66    0.623    0.009    1.055    0.016 documentary_metadata.py:69(attach)
+   442833    0.604    0.000    1.122    0.000 account_labels.py:37(label_matches)
+       66    0.598    0.009    1.023    0.015 accounting_controls.py:305(at_cutoff)
+       66    0.554    0.008    1.913    0.029 quarterly_research.py:181(controlled_rows)
+      462    0.552    0.001    0.781    0.002 advanced_indicators.py:104(absent_in_documents)
+    55887    0.513    0.000    2.244    0.000 knowledge_quarters.py:255(reported)
+    24472    0.461    0.000    0.937    0.000 precision.py:5(configured_comparison_bound)
+   947892    0.450    0.000    0.450    0.000 {method 'copy' of 'dict' objects}
+       66    0.381    0.006   57.399    0.870 research_conventions.py:35(transform)
+     5887    0.354    0.000   33.437    0.006 research_indicators.py:75(component)
+   231375    0.333    0.000    1.268    0.000 accounting_basis.py:114(comparison_tolerance)
+  2175068    0.314    0.000    0.314    0.000 {method 'append' of 'list' objects}
+   307715    0.299    0.000    0.730    0.000 accounting_basis.py:179(<genexpr>)
+
+
+         94630754 function calls (89240500 primitive calls) in 57.362 seconds
+
+   Ordered by: cumulative time
+   List reduced from 404 to 45 due to restriction <45>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       66    0.381    0.006   57.399    0.870 research_conventions.py:35(transform)
+       66    0.202    0.003   57.013    0.864 advanced_research.py:82(transform)
+       66    0.002    0.000   34.948    0.530 advanced_research.py:90(compute)
+       66    0.007    0.000   34.865    0.528 research_indicators.py:272(calculate)
+     5887    0.354    0.000   33.437    0.006 research_indicators.py:75(component)
+     5755    1.351    0.000   28.914    0.005 advanced_indicators.py:57(component)
+     4621    0.101    0.000   27.046    0.006 knowledge_quarters.py:235(check_basis)
+     8196    0.049    0.000   22.729    0.003 knowledge_quarters.py:392(quarter)
+       66    0.007    0.000   22.690    0.344 advanced_indicators.py:193(calculate)
+     1192    0.052    0.000   17.430    0.015 knowledge_quarters.py:617(ttm)
+     4621    2.941    0.001   12.489    0.003 comparability_policy.py:40(check)
+      132    0.009    0.000    9.290    0.070 research_indicators.py:146(result_dda)
+     6006    2.941    0.000    8.593    0.001 comparability_policy.py:241(result_metadata)
+  9193530    4.832    0.000    8.076    0.000 accounting_basis.py:139(matches)
+       66    0.105    0.002    7.910    0.120 advanced_research.py:86(factory)
+       66    1.009    0.015    7.805    0.118 knowledge_quarters.py:63(__init__)
+     7206    1.782    0.000    7.040    0.001 accounting_basis.py:22(matching_rows)
+      888    2.201    0.002    6.363    0.007 accounting_basis.py:41(__init__)
+     4621    1.576    0.000    6.289    0.001 accounting_basis.py:149(check)
+       66    2.076    0.031    5.167    0.078 normalized_dimensions.py:15(normalize_dimension_rows)
+5665363/583804    3.469    0.000    4.581    0.000 comparability_policy.py:205(selected_evidence)
+      132    0.001    0.000    4.439    0.034 advanced_indicators.py:129(capex)
+  3163521    2.610    0.000    4.427    0.000 accounting_basis.py:172(relation)
+ 29030591    4.388    0.000    4.388    0.000 {method 'get' of 'dict' objects}
+    42583    0.074    0.000    3.923    0.000 __init__.py:185(dumps)
+    42583    0.067    0.000    3.841    0.000 encoder.py:185(encode)
+    42583    3.746    0.000    3.746    0.000 encoder.py:207(iterencode)
+    58656    1.028    0.000    3.392    0.000 semantic_accounts.py:7(reported)
+   943140    1.310    0.000    2.533    0.000 normalized_dimensions.py:17(key)
+     1192    0.016    0.000    2.313    0.002 knowledge_quarters.py:579(ttm_accumulated)
+       66    0.003    0.000    2.300    0.035 estimated_ebitda.py:78(add_estimates)
+      132    0.007    0.000    2.292    0.017 estimated_ebitda.py:7(estimate_dda)
+    55887    0.513    0.000    2.244    0.000 knowledge_quarters.py:255(reported)
+      198    0.089    0.000    2.241    0.011 advanced_indicators.py:162(stocks)
+ 10037553    2.172    0.000    2.172    0.000 advanced_indicators.py:78(<genexpr>)
+       66    0.554    0.008    1.913    0.029 quarterly_research.py:181(controlled_rows)
+     4621    1.729    0.000    1.797    0.000 documentary_evidence.py:77(check)
+    58656    0.929    0.000    1.618    0.000 knowledge_quarters.py:302(evaluate_reported)
+   231375    0.333    0.000    1.268    0.000 accounting_basis.py:114(comparison_tolerance)
+  3772560    0.734    0.000    1.223    0.000 normalized_dimensions.py:22(<genexpr>)
+  3443966    1.129    0.000    1.188    0.000 accounting_basis.py:143(<genexpr>)
+   442833    0.604    0.000    1.122    0.000 account_labels.py:37(label_matches)
+       66    0.623    0.009    1.055    0.016 documentary_metadata.py:69(attach)
+       66    0.598    0.009    1.023    0.015 accounting_controls.py:305(at_cutoff)
+  8061076    0.950    0.000    0.950    0.000 {built-in method builtins.isinstance}
+
+

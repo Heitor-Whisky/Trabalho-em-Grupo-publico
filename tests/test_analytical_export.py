@@ -74,3 +74,49 @@ def test_write_by_company_refuses_null_company_and_dictionary_columns(tmp_path):
     frame = pl.DataFrame({"company_id": ["A"], "c": ["x"]}).with_columns(pl.col("c").cast(pl.Categorical)).lazy()
     with pytest.raises(ValueError, match="Dictionary-encoded"):
         _write_by_company(frame, ["A"], tmp_path / "y.parquet")
+
+
+def _contract_inputs(tmp_path):
+    import json
+    rows = []
+    for company in ['A', 'B', 'C']:
+        for ref in ['2023-03-31', '2023-06-30', '2023-09-30', '2023-12-31']:
+            for variable, value in [('ebit', 10.0), ('revenue', 100.0), ('margin', None)]:
+                rows.append(dict(company_id=company, reference_date=ref, knowledge_date=ref, observation_document=company + ref,
+                                 consolidated=True, variable=variable, value=value,
+                                 value_decimal=None if value is None else str(value), status='available',
+                                 reasons=[], formula='old', canonical_components=[ref], component_documents=[company + ref],
+                                 calculation_json='{"x": "' + company + ref + variable + '"}'))
+    current = tmp_path / 'current.parquet'
+    pl.DataFrame(rows).write_parquet(current)
+    contract = tmp_path / 'contract.json'
+    contract.write_text(json.dumps({'schema_version': 1, 'version': 'c1', 'recipes': [
+        {'variable': 'margin', 'components': ['ebit', 'revenue'], 'operation': 'ratio', 'formula': 'ebit/revenue'}]}), 'utf8')
+    return current, contract
+
+
+def test_parallel_integration_writes_the_same_outputs(tmp_path):
+    from concurrent.futures import ThreadPoolExecutor
+    from marketdata.services.analytical_export import integrate_analytical
+    current, contract = _contract_inputs(tmp_path)
+    serial, parallel = tmp_path / 'serial', tmp_path / 'parallel'
+    a = integrate_analytical(current, {}, serial / 'long.parquet', serial / 'wide.parquet', contract)
+    b = integrate_analytical(current, {}, parallel / 'long.parquet', parallel / 'wide.parquet', contract,
+                             workers=2, executor=ThreadPoolExecutor, memory_budget_gb=1e-12)
+    assert a == b
+    for name in ['long.parquet', 'wide.parquet', 'integration_recipe_changes.parquet',
+                 'integration_partitions/A.parquet', 'integration_partitions/C.parquet']:
+        assert pl.read_parquet(serial / name).equals(pl.read_parquet(parallel / name)), name
+    margins = pl.read_parquet(serial / 'long.parquet').filter(pl.col('variable') == 'margin')['value'].unique().to_list()
+    assert margins == [0.1]
+
+
+def test_write_partitions_matches_the_concatenated_frame(tmp_path):
+    from marketdata.services.analytical_export import _write_by_company, _write_partitions
+    a, b = tmp_path / 'A.parquet', tmp_path / 'B.parquet'
+    pl.DataFrame({'company_id': ['A', 'A'], 'v': [1, 2], 'note': [None, None]}).write_parquet(a)
+    pl.DataFrame({'company_id': ['B'], 'v': [3.5], 'note': ['x'], 'only_b': [True]}).write_parquet(b)
+    _write_by_company(pl.concat([pl.scan_parquet(a), pl.scan_parquet(b)], how='diagonal_relaxed'), ['A', 'B'], tmp_path / 'old.parquet')
+    _write_partitions([a, b], tmp_path / 'new.parquet')
+    old, new = pl.read_parquet(tmp_path / 'old.parquet'), pl.read_parquet(tmp_path / 'new.parquet')
+    assert new.schema == old.schema and new.equals(old)

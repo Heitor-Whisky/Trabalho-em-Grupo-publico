@@ -23,17 +23,30 @@
 
 ## Execuções pesadas
 
-Uma rodada completa (regeneração, reintegração e lacunas das 277 companhias) ocupa 19–21 GB em disco. Em 02/10/2026, duas rodadas simultâneas travaram a máquina.
+**Desde 03/10/2026** ([desempenho_20261003](../../data/audits/desempenho_20261003/LEIA_ME.md)):
+- **Gravação em fluxo.** O contrato de dependências grava a saída à medida que a produz, e a reintegração agenda as companhias pelo tamanho. O pico por companhia caiu de cerca de 12 GB para cerca de 3,6 GB, e a reintegração e a integração rodam com 4 processos (`memory_budget_gb` 12, `memory_factor` 2,0).
+- **Regeneração.** Usa no máximo 4 processos: com 6, o vigia interrompeu o `current` reapresentado.
+- **Trilha por referência.** Com contratos `lineage_mode: "reference"`, a trilha fica cerca de 8 vezes menor. Preserve as partições da integração junto com o painel reintegrado ([retenção](RETENCAO.md)).
+- **Fora do OneDrive.** Rodadas pesadas gravam em `C:\motor_execucoes\<rodada>`: o OneDrive, mesmo pausado, bloqueia e relê os arquivos recém-gravados. Só as saídas finais e os registros vêm para o projeto.
 
-O contrato de dependências, aplicado na reintegração e na integração analítica, processa desde 02/10/2026 uma observação por vez ([medição](../../data/audits/contrato_por_observacao_20261002/LEIA_ME.md)). Isso reduziu o pico do cálculo (de 14,9 GB para 7,2 GB na maior companhia), mas o pico de cada processo de reintegração continua em cerca de 14 GB nas maiores companhias, por causa da gravação do Parquet ([teste](../../data/audits/teste_2_processos_20261002/LEIA_ME.md)). Com 1 processo, deixe pelo menos uns 18 GB livres. Regras:
+**Até 02/10/2026:**
+- **Espaço e simultaneidade.** Uma rodada completa (regeneração, reintegração e lacunas das 277 companhias) ocupava 19–21 GB em disco. Em 02/10/2026, duas rodadas simultâneas travaram a máquina.
+- **Pico de memória.** O contrato processava uma observação por vez ([medição](../../data/audits/contrato_por_observacao_20261002/LEIA_ME.md)), mas cada processo de reintegração passava de 11 GB nas maiores companhias, por isso a reintegração usava 1 processo ([teste](../../data/audits/teste_2_processos_20261002/LEIA_ME.md)).
+
+Regras:
 
 - **Uma rodada por vez:** antes de iniciar, confira que nenhum `python` remanescente está em execução.
-- **Reintegração com limite:** use `data/audits/v10d_20261001/executar_limitado.py reintegrar <config> --workers 1 --piso 2`.
+- **Reintegração com limite:** use `data/audits/v10d_20261001/executar_limitado.py reintegrar <config> --workers <n> --piso 2`.
   - O script limita os processos sem invalidar os checkpoints e interrompe a execução se a memória livre cair abaixo do piso.
-  - **2 processos não cabem nesta máquina** ([registro](../../data/audits/teste_2_processos_20261002/LEIA_ME.md)). O vigia interrompeu as duas tentativas de 02/10/2026 em menos de 1 minuto: com 14 GB livres e com 21,7 GB livres, depois de fechar os outros programas. Na segunda, a memória livre chegou a 0,7 GB.
+  - **Com o código anterior a 03/10/2026, 2 processos não cabiam nesta máquina** ([registro](../../data/audits/teste_2_processos_20261002/LEIA_ME.md)). Com a gravação em fluxo, 4 processos ficaram com pelo menos 7,8 GB livres.
 - **Nada pesado em paralelo:** não leia colunas de linhagem (`calculation_json`) enquanto uma reintegração roda.
+- **Acompanhamento:** `data/audits/desempenho_20261003/progresso.py <variante> --arquivo PROGRESSO.md --seguir 10` mantém um arquivo de situação que pode ficar aberto no editor.
 - **Não editar `marketdata/` durante uma rodada:** a regeneração confere os hashes do código.
 - **Exportar `MKL_THREADING_LAYER=sequential`.**
+- **Na tomada e com a tampa aberta.** Nas rodadas da v10f, a máquina entrou em standby 1 s depois de passar para a bateria, e 176 min se perderam no meio das rodadas ([medição](../../data/audits/desempenho_20261003/LEIA_ME.md)). Desde 03/10/2026, o `executar_limitado.py`:
+  - pede ao Windows para não suspender durante a etapa, o que não vale na bateria nem com a tampa fechada;
+  - marca no registro de memória os saltos de mais de 5 s como "suspensão detectada";
+  - fixa `PYTHONHASHSEED=0`, para a trilha de cálculo não depender da ordem de conjuntos entre execuções. Para `audit-gaps` e outros comandos rodados fora dele, exporte também `PYTHONHASHSEED=0`.
 - **Retomada:** apague só os `*.partial.parquet` gerados pela própria execução interrompida e rode de novo; o checkpoint reaproveita o que foi concluído.
 
 ## Arquivamento físico realizado

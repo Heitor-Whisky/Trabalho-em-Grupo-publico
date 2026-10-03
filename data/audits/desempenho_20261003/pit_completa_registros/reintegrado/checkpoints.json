@@ -1,0 +1,1944 @@
+{
+  "signature": "13f12935d032cc7de5ee0357b0405399660cad5a942567edb5bdef926697e82c",
+  "completed": {
+    "BR_CVM_014826.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_014826.parquet",
+      "sha256": "0da55ce121a72f0d0c20c05178ce23e05ce20481776be84efe914bc55a3bcce0",
+      "rows": 9300,
+      "seconds": 7.2,
+      "process_peak_gb": 1.4
+    },
+    "BR_CVM_015539.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_015539.parquet",
+      "sha256": "4c1e76f5710d9cfaac50de9be56ea4d71c14893bf4896865cedca2faf9ead67a",
+      "rows": 9300,
+      "seconds": 7.6,
+      "process_peak_gb": 1.44
+    },
+    "BR_CVM_020788.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_020788.parquet",
+      "sha256": "66a3d8f39150ebf4b640ddfd3e3f73ae550fe3d669ab72230626de453e5963a7",
+      "rows": 9300,
+      "seconds": 7.9,
+      "process_peak_gb": 1.54
+    },
+    "BR_CVM_002437.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_002437.parquet",
+      "sha256": "d05e33e4f35a45e5b9d40d98709489427cd500f82e558d0e1a0818c651b183a3",
+      "rows": 9300,
+      "seconds": 8.2,
+      "process_peak_gb": 1.43
+    },
+    "BR_CVM_004170.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_004170.parquet",
+      "sha256": "3337c604c50037bcc5ed3605a2999e2dfc83498dc1303354023f74621e30955e",
+      "rows": 9300,
+      "seconds": 7.6,
+      "process_peak_gb": 1.6
+    },
+    "BR_CVM_004820.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_004820.parquet",
+      "sha256": "4f2b66344e368501903c3b821097be09406b799320cae33779ed05f406420071",
+      "rows": 9300,
+      "seconds": 6.7,
+      "process_peak_gb": 1.49
+    },
+    "BR_CVM_018139.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_018139.parquet",
+      "sha256": "88bf7cf72903301509ebb81fd9113de9dc4f979fedbfe482e3fc85b671430c8b",
+      "rows": 9300,
+      "seconds": 7.1,
+      "process_peak_gb": 1.62
+    },
+    "BR_CVM_014362.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_014362.parquet",
+      "sha256": "2c0b1d4a1093d24742191d78036d6dfda2e6cb23c93e0dbbfb2ea0963241634f",
+      "rows": 9300,
+      "seconds": 7.6,
+      "process_peak_gb": 1.6
+    },
+    "BR_CVM_025763.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_025763.parquet",
+      "sha256": "f9f572cb90c9a57beb5fb19240e6e64de59edf80efdeadb155a54914d4e68629",
+      "rows": 4050,
+      "seconds": 2.4,
+      "process_peak_gb": 1.67
+    },
+    "BR_CVM_009040.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_009040.parquet",
+      "sha256": "a85be0bae3c9581db6ff1bf21862014b1fff2b683dac04e06c114dc44334d032",
+      "rows": 5400,
+      "seconds": 3.2,
+      "process_peak_gb": 1.6
+    },
+    "BR_CVM_021300.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_021300.parquet",
+      "sha256": "bf2996edc0bb5c286494e88efc8a42bcf75f4fc2215bcd8abcee3f2121af31dd",
+      "rows": 5100,
+      "seconds": 3.5,
+      "process_peak_gb": 1.6
+    },
+    "BR_CVM_014524.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_014524.parquet",
+      "sha256": "2bb16b2f5d998046349e49ef8f648f6a2611344d1fef71504300d6c470150f98",
+      "rows": 9300,
+      "seconds": 7.6,
+      "process_peak_gb": 1.75
+    },
+    "BR_CVM_019836.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_019836.parquet",
+      "sha256": "2fb6f870281716c0f32a22a0287bd145d3c10f5df892e8b7c898f48b320ca2ab",
+      "rows": 9300,
+      "seconds": 7.5,
+      "process_peak_gb": 1.83
+    },
+    "BR_CVM_006505.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_006505.parquet",
+      "sha256": "e3fe5d12935dbe7f43871b07da17d56d7836fd923dbc896349cda8f6ea5ba277",
+      "rows": 9300,
+      "seconds": 8.0,
+      "process_peak_gb": 1.67
+    },
+    "BR_CVM_016705.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_016705.parquet",
+      "sha256": "515ca6006f9f8b2023870d1e9576d611d0bebdebcf14257b823b6f072531226a",
+      "rows": 9000,
+      "seconds": 5.3,
+      "process_peak_gb": 1.75
+    },
+    "BR_CVM_009512.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_009512.parquet",
+      "sha256": "29d9ce179a2fb04e25b5b1dbf92ae0b7bfe68e08e619fe091d3e3637c1e7ad3c",
+      "rows": 9300,
+      "seconds": 7.3,
+      "process_peak_gb": 2.05
+    },
+    "BR_CVM_016101.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_016101.parquet",
+      "sha256": "ed3bf636c62018c602592479c97b26126badbb6218bd41725401a5b014bae142",
+      "rows": 9150,
+      "seconds": 6.8,
+      "process_peak_gb": 2.2
+    },
+    "BR_CVM_023248.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_023248.parquet",
+      "sha256": "98e169172660d0b9be8807d61552f3fd9fbe3e85d4bb30c978cf00b74f01096f",
+      "rows": 8250,
+      "seconds": 4.5,
+      "process_peak_gb": 1.75
+    },
+    "BR_CVM_024058.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_024058.parquet",
+      "sha256": "d62463ff06fbefa93b235afbb0268aeda08cd469eb43b24cdfc417994fa22579",
+      "rows": 6150,
+      "seconds": 3.7,
+      "process_peak_gb": 2.2
+    },
+    "BR_CVM_018414.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_018414.parquet",
+      "sha256": "6bba354af323e90b72a3880676a01bdfca1bcea569018a47b44b9300bf9adef1",
+      "rows": 9300,
+      "seconds": 6.4,
+      "process_peak_gb": 1.78
+    },
+    "BR_CVM_014311.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_014311.parquet",
+      "sha256": "9e74829638a8cbb95d1fbcd6bc6e3c1efcaa698dd47dcf177e95d03c0fa45605",
+      "rows": 9300,
+      "seconds": 6.9,
+      "process_peak_gb": 2.05
+    },
+    "BR_CVM_023035.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_023035.parquet",
+      "sha256": "ec2371b52a3a3a3938d3be35898a22f770eac038d00da7c53f7e41bc48855918",
+      "rows": 5700,
+      "seconds": 3.4,
+      "process_peak_gb": 2.2
+    },
+    "BR_CVM_024171.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_024171.parquet",
+      "sha256": "63623602d9f4b858ff777ca45db915068577f36a725ed1e8b72fce51b3fe9f81",
+      "rows": 5400,
+      "seconds": 2.7,
+      "process_peak_gb": 1.8
+    },
+    "BR_CVM_014176.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_014176.parquet",
+      "sha256": "a5b76b53943dc3094cce647edc84aff792bacad5bf0d1a1296a482ae688777f7",
+      "rows": 9300,
+      "seconds": 7.1,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_024627.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_024627.parquet",
+      "sha256": "a39e880a1eeb012dbc90ab1e336093574c45e3df6b9e00261f44db028c6db9cc",
+      "rows": 5250,
+      "seconds": 3.4,
+      "process_peak_gb": 2.05
+    },
+    "BR_CVM_012530.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_012530.parquet",
+      "sha256": "6bdbf43333c9d897b7387414cdb2726e15de68feaaeea4d6f4106a1cceab8a3e",
+      "rows": 5100,
+      "seconds": 5.2,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_003069.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_003069.parquet",
+      "sha256": "2d669e1817213b0e4bfd99d2a38c0461000096e3ac2a84ce15bcfbd7248f69b5",
+      "rows": 9300,
+      "seconds": 6.3,
+      "process_peak_gb": 2.2
+    },
+    "BR_CVM_021490.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_021490.parquet",
+      "sha256": "d65741e0ff9c78294c956490326b2a562d14b0361b6b5aff84338d7348753d4b",
+      "rows": 9300,
+      "seconds": 6.1,
+      "process_peak_gb": 1.8
+    },
+    "BR_CVM_021946.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_021946.parquet",
+      "sha256": "1d6bca6b6613addc663e05534575434f663ea5eda214764d285a6637fd5121fb",
+      "rows": 4800,
+      "seconds": 2.7,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_025232.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_025232.parquet",
+      "sha256": "32371a70e7cc0a34683791ffc84cade93403814914a8155cba7f01445192f695",
+      "rows": 4050,
+      "seconds": 2.3,
+      "process_peak_gb": 1.8
+    },
+    "BR_CVM_002453.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_002453.parquet",
+      "sha256": "fee584ac3cd84f02fe877b21ae2569669591a6c2c80ebc6760fbafe6385a6279",
+      "rows": 9300,
+      "seconds": 6.0,
+      "process_peak_gb": 2.05
+    },
+    "BR_CVM_017485.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_017485.parquet",
+      "sha256": "db178d62cc58e84908915e60b9da47feba79eb54cac95087caab7005c7978fb4",
+      "rows": 9300,
+      "seconds": 6.6,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_019739.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_019739.parquet",
+      "sha256": "f77771a69843adf320ca89a2b0d85ce73991f0bac07f1f58f127dd8744adf2b2",
+      "rows": 9300,
+      "seconds": 4.9,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_020257.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_020257.parquet",
+      "sha256": "9e99b9a8fb646779e38542fbee53aa0327425a9fff44bb8a69008751d2562f24",
+      "rows": 9300,
+      "seconds": 6.4,
+      "process_peak_gb": 1.83
+    },
+    "BR_CVM_025330.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_025330.parquet",
+      "sha256": "43d0d3b86ddcb3aaa5448d819260904df55df1b82da778fcec482ac479ecd40b",
+      "rows": 4050,
+      "seconds": 2.5,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_002461.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_002461.parquet",
+      "sha256": "c6bf50c2d4fe6247f5183180fd6bf87e6624363fe4e30c0fd26331813a743929",
+      "rows": 9300,
+      "seconds": 6.7,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_004693.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_004693.parquet",
+      "sha256": "051f97225f34bccd6fcee6f451a60d7647e56965bfa301bb9d5573f31ec13637",
+      "rows": 9300,
+      "seconds": 4.9,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_024317.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_024317.parquet",
+      "sha256": "9b9366e1a0160189ebb5c7e762a59b8361c1c0edd243d4e92548ce204bcfb2eb",
+      "rows": 5850,
+      "seconds": 3.3,
+      "process_peak_gb": 1.92
+    },
+    "BR_CVM_025259.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_025259.parquet",
+      "sha256": "bcb381c69da55d5da9aa11e485f20e0703a9415ab7cf506eda3536fec9466625",
+      "rows": 4050,
+      "seconds": 2.3,
+      "process_peak_gb": 1.92
+    },
+    "BR_CVM_020036.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_020036.parquet",
+      "sha256": "cd777a49a33c21d8153d1473ae9d8f390a93e4872e70f69528bf458fc0cfb12e",
+      "rows": 9000,
+      "seconds": 5.7,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_008575.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_008575.parquet",
+      "sha256": "5b8d0b611ab2af98917ee8adb2d63c8916957a3f54f6240261d7c1c12114349b",
+      "rows": 9300,
+      "seconds": 7.0,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_018597.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_018597.parquet",
+      "sha256": "4960c089cdfa0181ea3f829fe3b9ec75e3f5566242ddffcd254bcce30b4f692a",
+      "rows": 9300,
+      "seconds": 5.8,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_012262.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_012262.parquet",
+      "sha256": "bccc5e913ea71952033ca7f908066f66aa45ba0b4c4da308313d67089d41c9f3",
+      "rows": 3750,
+      "seconds": 2.5,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_008427.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_008427.parquet",
+      "sha256": "5f93b9f17b4bd1d5e63d11181a12d8dd616a5ef3c76c746fe1aa8c7a16049f19",
+      "rows": 9000,
+      "seconds": 4.8,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_010456.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_010456.parquet",
+      "sha256": "6adecb3d86a4cb451137e5baa29b41379063f48b254a2599d57568214b7fc41a",
+      "rows": 9300,
+      "seconds": 6.5,
+      "process_peak_gb": 1.92
+    },
+    "BR_CVM_024392.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_024392.parquet",
+      "sha256": "7cc9cbf2ae17d80a96c9c9a56e811f865276fc6e184c0a8cc549b9d38d096ad8",
+      "rows": 5250,
+      "seconds": 2.9,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_005312.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_005312.parquet",
+      "sha256": "41fc6a1b4f0762163d5e750cfe072dcd3ba10785dadfa64315c280d55f002a1e",
+      "rows": 9300,
+      "seconds": 4.9,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_008117.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_008117.parquet",
+      "sha256": "a9f85fcf508f59a771d5ebee83035674772aa2af363aad37001d1caae0a6d66f",
+      "rows": 4800,
+      "seconds": 2.5,
+      "process_peak_gb": 1.92
+    },
+    "BR_CVM_018376.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_018376.parquet",
+      "sha256": "9cd4bbe437dbd44e281009af1b4fef7d1e4edcdad3965be4bbfe7f9edac2c50d",
+      "rows": 9300,
+      "seconds": 6.4,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_005770.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_005770.parquet",
+      "sha256": "bf3d47e7571a0c088eee65fbaa1b8f37fbd9d120b334942f0c984fc122c7f8bb",
+      "rows": 9300,
+      "seconds": 5.1,
+      "process_peak_gb": 1.92
+    },
+    "BR_CVM_020087.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_020087.parquet",
+      "sha256": "ad222b87d138eac9cf94acfb2b1fb08037171ca60df51de51f8eb49482fffde4",
+      "rows": 9300,
+      "seconds": 6.5,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_020915.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_020915.parquet",
+      "sha256": "ea01a25608414421122f47484bf5ca7e4b0d2d690984dff1b80ff052486cbcab",
+      "rows": 9300,
+      "seconds": 7.1,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_025291.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_025291.parquet",
+      "sha256": "2082ad6150acc183960045a3618578300d26debe7a96a0e4dd8854a5d50ca433",
+      "rows": 4050,
+      "seconds": 2.4,
+      "process_peak_gb": 1.92
+    },
+    "BR_CVM_014451.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_014451.parquet",
+      "sha256": "c05ec58e85493f4f18e7344c97e06350d8c25bda404c8da92e8766a3a23c1c37",
+      "rows": 9300,
+      "seconds": 6.3,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_025526.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_025526.parquet",
+      "sha256": "08522ed17ee7577cb56b7d5051d42652dc3f288c5d59e8011796a6c4da594215",
+      "rows": 4050,
+      "seconds": 2.1,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_014761.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_014761.parquet",
+      "sha256": "d7872ab3564e5465d5a27294651ff6a778cbcf93d0c26e8693464308a56b98a3",
+      "rows": 6450,
+      "seconds": 3.4,
+      "process_peak_gb": 1.92
+    },
+    "BR_CVM_013854.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_013854.parquet",
+      "sha256": "9fc33c1af01cf7ad7577d2aeb99a35016614cfe2d79ea35bbda3873e6112e768",
+      "rows": 9300,
+      "seconds": 5.1,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_017450.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_017450.parquet",
+      "sha256": "afc9f96860910d6fa665560ed303c4220361922350a90f306057c18961120d13",
+      "rows": 9300,
+      "seconds": 6.0,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_025283.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_025283.parquet",
+      "sha256": "97650a104acc6bfac5018a5b9e3f01806d788979e5c04baeacd854126019f084",
+      "rows": 4050,
+      "seconds": 2.8,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_020648.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_020648.parquet",
+      "sha256": "ad657b556cb49501ddebb58f64ffee36c185554d0db3eedbdce1888e2de69e49",
+      "rows": 9300,
+      "seconds": 6.4,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_021091.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_021091.parquet",
+      "sha256": "b0424378f7bc388ac5426658533059d72fb067da813d35195dea61da3cc7c148",
+      "rows": 9300,
+      "seconds": 5.9,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_021067.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_021067.parquet",
+      "sha256": "1cf0c750b7f5962ae181160e3e239730c2cd2b5e0761b2694b919fa83cd29c73",
+      "rows": 9300,
+      "seconds": 6.5,
+      "process_peak_gb": 1.92
+    },
+    "BR_CVM_023272.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_023272.parquet",
+      "sha256": "22436fa8442a64c975d3dc3d738630675c944f7de2c87381d8a4433dd6e0dd86",
+      "rows": 8250,
+      "seconds": 4.4,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_025461.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_025461.parquet",
+      "sha256": "e2454fe5beeebef3e50c7cfb1288bf68f698a3a786b110613758bf72c23bda71",
+      "rows": 4050,
+      "seconds": 2.5,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_023507.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_023507.parquet",
+      "sha256": "d43c70d24bf1e00ac936d98164dbae32a2a02cc8e184005fc80fac572f8084b5",
+      "rows": 7350,
+      "seconds": 4.2,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_011592.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_011592.parquet",
+      "sha256": "b8a0c9eb75fc7021db1e546d7d1e2dbe90a72922660ba7457477469688de044f",
+      "rows": 9300,
+      "seconds": 5.2,
+      "process_peak_gb": 1.92
+    },
+    "BR_CVM_020605.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_020605.parquet",
+      "sha256": "86ab74bbf73793cb334e468330e7f0859ace1bb63adfbba1f4528f840f3fe9ce",
+      "rows": 9300,
+      "seconds": 6.8,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_004669.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_004669.parquet",
+      "sha256": "7f7a73f878366cc8c31ff0253f36a37106cdf558092a0bdfacb4527ad2a492e9",
+      "rows": 9300,
+      "seconds": 5.3,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_020516.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_020516.parquet",
+      "sha256": "b37b00542036ed17e725827cc923970af71b27277f7b136458b909df487d7591",
+      "rows": 9150,
+      "seconds": 5.7,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_019453.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_019453.parquet",
+      "sha256": "edf4f6149a5423961c7058800f27a978dced6c5f0640faf1e655ce0fd894748c",
+      "rows": 9300,
+      "seconds": 6.3,
+      "process_peak_gb": 1.92
+    },
+    "BR_CVM_015253.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_015253.parquet",
+      "sha256": "122d6025432a3045a0701fe0abc7a406b32bb45884e66f1503042f9f78a68ca5",
+      "rows": 9300,
+      "seconds": 6.0,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_016497.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_016497.parquet",
+      "sha256": "5211d1a7d8917abe4150223407885caf94d5b822cf62d71e4efcf394cf79e986",
+      "rows": 6600,
+      "seconds": 3.3,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_014133.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_014133.parquet",
+      "sha256": "a03bb2e79cee35c16149d6790922d0bb86ebc258415aefb092395fdc2832700f",
+      "rows": 4950,
+      "seconds": 2.8,
+      "process_peak_gb": 1.92
+    },
+    "BR_CVM_022551.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_022551.parquet",
+      "sha256": "c7e1e3ef1b1b0567b6c8799393cf2269a4c93545a1b48c3bc4c59f15483052c7",
+      "rows": 4950,
+      "seconds": 2.9,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_019909.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_019909.parquet",
+      "sha256": "a0a52cb96b926a800d08e096a61ed2746377b2c18f347fcc334230365632abf9",
+      "rows": 9300,
+      "seconds": 6.4,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_019305.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_019305.parquet",
+      "sha256": "a272636a9ff8aef9413fff088305a8ad3546dc6329c50f2f1ab50d1eee4cd9e8",
+      "rows": 9300,
+      "seconds": 5.5,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_024260.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_024260.parquet",
+      "sha256": "8de90f84dd9bd1942f4d896354e229eabfe9a655abe999d9a32d8bd76b1cb45b",
+      "rows": 5850,
+      "seconds": 3.6,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_018465.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_018465.parquet",
+      "sha256": "b306711e074a5e2668194bb584dd35442eadef013815370968c6b91059632a39",
+      "rows": 9300,
+      "seconds": 6.2,
+      "process_peak_gb": 2.0
+    },
+    "BR_CVM_020010.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_020010.parquet",
+      "sha256": "099f38afa5df9771b9439d6c7e624ee1a7c0d661e1a21f8629e1c06ae83e87e4",
+      "rows": 9300,
+      "seconds": 6.2,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_006173.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_006173.parquet",
+      "sha256": "8ad4450cb8159edb3c51c169da09cb30a137158a41756195b60e3fc41cd042e5",
+      "rows": 9300,
+      "seconds": 6.0,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_025003.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_025003.parquet",
+      "sha256": "2c523b9857d934ebf74dfc17400a5bd5aca1305ac8617864ae26014119184e14",
+      "rows": 4050,
+      "seconds": 2.4,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_020800.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_020800.parquet",
+      "sha256": "b5fc83e5ee23550b142d3003eee432972f8f093fb413b0a350922d62f12ea6f0",
+      "rows": 9300,
+      "seconds": 6.4,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_001694.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_001694.parquet",
+      "sha256": "2ee75d1cec64af387e108de9511214669d45c8d39030da532679a7aa507b3e4e",
+      "rows": 9150,
+      "seconds": 5.0,
+      "process_peak_gb": 2.0
+    },
+    "BR_CVM_024236.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_024236.parquet",
+      "sha256": "ae1549bf8f12ec3aa06efe230130ea1d8dfa31aaae608243648af6be2628f512",
+      "rows": 5850,
+      "seconds": 3.6,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_021393.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_021393.parquet",
+      "sha256": "44b1cf9467b81ce79e9044d9ed762d853fb562b2742f5342e1812e5997044b32",
+      "rows": 9300,
+      "seconds": 5.3,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_021431.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_021431.parquet",
+      "sha256": "632e3b2f7bce3e675247186edbfb1a007de3f2c4e476d1cb680de6f069a5df47",
+      "rows": 9300,
+      "seconds": 6.4,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_020982.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_020982.parquet",
+      "sha256": "b35bf6557fe28dc5075e6ad77ea0626726bbd5892864748d043fc3af79bb6f3b",
+      "rows": 9300,
+      "seconds": 6.1,
+      "process_peak_gb": 2.0
+    },
+    "BR_CVM_025585.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_025585.parquet",
+      "sha256": "98828f274eebfdda2a15213a437f50b7d0252a7e3cad1b30f340e3126d34f7dd",
+      "rows": 4050,
+      "seconds": 2.1,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_021148.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_021148.parquet",
+      "sha256": "7fd85661697cf05a6904ddd7061ad2bafdca2c988c4e2367a5a63409123cb98e",
+      "rows": 9300,
+      "seconds": 6.3,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_016292.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_016292.parquet",
+      "sha256": "7a9631ccc585c5b7b0203ce0c921348aeaa3f37e9c68c53675e56e5dcaa666fd",
+      "rows": 9300,
+      "seconds": 6.4,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_024716.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_024716.parquet",
+      "sha256": "9469f46f532b035243863c18c58c69f216d467e89fc270159a9059c3f38a39db",
+      "rows": 4650,
+      "seconds": 2.8,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_011932.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_011932.parquet",
+      "sha256": "40d5091155ce623b2bfcb2ca54a90e2ae18c08b1a10dc68576a1cefaa8f9453a",
+      "rows": 9300,
+      "seconds": 6.7,
+      "process_peak_gb": 2.0
+    },
+    "BR_CVM_011070.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_011070.parquet",
+      "sha256": "dc0037b5bb49f1e16867722638e193244f482097ef2d621e69ae12c126bc7c0d",
+      "rows": 9300,
+      "seconds": 5.0,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_010960.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_010960.parquet",
+      "sha256": "8d7da74722fb17b8a4c8e4f4193312d6936bb19b608ec663740abc81ada59271",
+      "rows": 5700,
+      "seconds": 3.3,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_024848.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_024848.parquet",
+      "sha256": "eed89d1c021260b84ce763c780abe5019bd617082d14225c46634bee17e5ca6c",
+      "rows": 4650,
+      "seconds": 2.5,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_020435.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_020435.parquet",
+      "sha256": "aa2245ec75511ec6e9fce33b8949a31cfe40b4ddaf7bafa1b8407e8b62a7babf",
+      "rows": 9300,
+      "seconds": 6.4,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_013471.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_013471.parquet",
+      "sha256": "af80249fcfd02310c3c58cb5dc6b68855769464bd0dd817eed80001ebcea7fb2",
+      "rows": 9300,
+      "seconds": 5.4,
+      "process_peak_gb": 2.07
+    },
+    "BR_CVM_021016.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_021016.parquet",
+      "sha256": "81467de20c78abd64902f8ea626b8cebf81b183ffd5142436b349fc97551720b",
+      "rows": 9300,
+      "seconds": 5.7,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_024228.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_024228.parquet",
+      "sha256": "0c009b8995a2c088bce66833544db313ec93a754a3311134da2057cfe277391b",
+      "rows": 5550,
+      "seconds": 3.1,
+      "process_peak_gb": 2.07
+    },
+    "BR_CVM_015458.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_015458.parquet",
+      "sha256": "c7b1b5f14210d0d76fabd469a52e0f345f6bfe75979c6ad0d6f7c1ae3f02ef8b",
+      "rows": 9300,
+      "seconds": 5.9,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_024783.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_024783.parquet",
+      "sha256": "7792081f3a994f490522f646566cec5916a5b05f43181a30b7528f195a72fcfe",
+      "rows": 3900,
+      "seconds": 2.4,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_020524.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_020524.parquet",
+      "sha256": "13f68e62aa694dd885003d8f5015c87c64a3859046b837fa659282ed6d3c2c0e",
+      "rows": 9300,
+      "seconds": 6.2,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_008672.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_008672.parquet",
+      "sha256": "957208ab0c7611ebd49e28ab68c405f756402502f712860a99ee7168a8607733",
+      "rows": 9300,
+      "seconds": 6.2,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_006211.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_006211.parquet",
+      "sha256": "e918a95df27db804b8e623afaa74e9dc898bf2d32a27aa3dabb1d60b488c55fb",
+      "rows": 9300,
+      "seconds": 5.0,
+      "process_peak_gb": 2.07
+    },
+    "BR_CVM_025402.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_025402.parquet",
+      "sha256": "1be757be523d6476ae391a578a77f43ab6ed196592138348a57b122fd14117db",
+      "rows": 4050,
+      "seconds": 1.9,
+      "process_peak_gb": 2.07
+    },
+    "BR_CVM_019925.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_019925.parquet",
+      "sha256": "02972e8b5c2a7bf8b264aa2802c3f73f76dfbecc817f656c8ae7949690da4b2e",
+      "rows": 7650,
+      "seconds": 4.6,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_003050.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_003050.parquet",
+      "sha256": "88ad640a920c745af2ca9cd1fe93ff3ad5b0ba4bcc2182a58f0c62dda079f72a",
+      "rows": 9300,
+      "seconds": 6.0,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_008451.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_008451.parquet",
+      "sha256": "b9ed5c0e1ecb50e8f919357a9c91a094407693475ef0df1542920d840b335255",
+      "rows": 9300,
+      "seconds": 5.8,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_012319.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_012319.parquet",
+      "sha256": "a27dee01a3873aca5e0c44c063e28c92014adcde6428d182e90a18658c8e107e",
+      "rows": 6600,
+      "seconds": 3.7,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_020370.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_020370.parquet",
+      "sha256": "9471988699e7cd6f6c64023c088b14c4a8f61c2c808338d305c288ab61bb9fc7",
+      "rows": 9300,
+      "seconds": 6.1,
+      "process_peak_gb": 2.07
+    },
+    "BR_CVM_019763.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_019763.parquet",
+      "sha256": "edc167f9ac0ea1b23021cfc43e54e72e9bf5c2f1e7de4752e4f330c84c95dc74",
+      "rows": 9300,
+      "seconds": 6.2,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_020141.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_020141.parquet",
+      "sha256": "addfe518347c573ef61284445482ed2f7dfd10c411195d53d10e41e000d3383a",
+      "rows": 4650,
+      "seconds": 3.2,
+      "process_peak_gb": 2.07
+    },
+    "BR_CVM_024910.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_024910.parquet",
+      "sha256": "a5b2e64de193c22ffdc100ca3fec06eb325e0966f09ce33e072c600053e74c8a",
+      "rows": 4650,
+      "seconds": 3.1,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_003204.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_003204.parquet",
+      "sha256": "c71d9c67ecb32860e7a3b309c91a9a9409af975d471c2c749c70617302f4910d",
+      "rows": 9300,
+      "seconds": 6.5,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_020613.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_020613.parquet",
+      "sha256": "dfc5da839588b9e7331f6072cd5acd9938e3836d6ce88acdc3203fa034ced0b7",
+      "rows": 9300,
+      "seconds": 5.9,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_004359.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_004359.parquet",
+      "sha256": "70764cc8d84699923ae7c3e8879a316ed64e36ada487cd37eec0387008c2fad2",
+      "rows": 5550,
+      "seconds": 3.3,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_004537.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_004537.parquet",
+      "sha256": "1c6866da514fe0f4fe1089bfb1e6f765a3e694e637033b18412de3acf9336edb",
+      "rows": 9300,
+      "seconds": 5.7,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_013986.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_013986.parquet",
+      "sha256": "eddd1859604d7926c9fbaf491b6529031a585d48bd1d978b41c4a74d3f9c919e",
+      "rows": 9300,
+      "seconds": 6.7,
+      "process_peak_gb": 2.07
+    },
+    "BR_CVM_020338.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_020338.parquet",
+      "sha256": "483389a5882691ffb14bf7fdb85f0bc91a5f2acfb1d784fe84d9a5da661b198e",
+      "rows": 9300,
+      "seconds": 6.9,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_021482.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_021482.parquet",
+      "sha256": "402891fa18da387f2a1e348c485939829238364be9a26721b5d1ed881937daab",
+      "rows": 4200,
+      "seconds": 2.4,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_020877.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_020877.parquet",
+      "sha256": "9f9fbf560e5aa71c87ecfb13260b8b8832f0e625300b6cb89d6d6cd84f572fff",
+      "rows": 9300,
+      "seconds": 5.7,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_004030.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_004030.parquet",
+      "sha256": "0705ca6fcae22fe1f486309e46876f5f8b57a445173ea98001139245853fc505",
+      "rows": 9300,
+      "seconds": 5.7,
+      "process_peak_gb": 2.07
+    },
+    "BR_CVM_023426.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_023426.parquet",
+      "sha256": "ad13093287615c1e44204e47374686c8056cb3be16c259d47bfdaf3aa7ae5a69",
+      "rows": 7650,
+      "seconds": 4.7,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_018660.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_018660.parquet",
+      "sha256": "8c33d386a3122a4994b72e7417fbfd9de2ee2f9a3466a89517345ab2f3538cdf",
+      "rows": 9300,
+      "seconds": 5.5,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_025119.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_025119.parquet",
+      "sha256": "995793dd57590f15044acbd78ac78759cc9090855bb1b5ec64ad42a06ea2942b",
+      "rows": 4050,
+      "seconds": 2.2,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_024821.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_024821.parquet",
+      "sha256": "2ec0c4bc4fec7b425c7b2523c14bf7a8de50c41cb8afbbab5916de0ff07d9b1b",
+      "rows": 4650,
+      "seconds": 2.9,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_022365.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_022365.parquet",
+      "sha256": "de9b5ffcab06bf308d225ac320a3279b416358644255d4aea23489c55c40f274",
+      "rows": 8250,
+      "seconds": 5.0,
+      "process_peak_gb": 2.07
+    },
+    "BR_CVM_020028.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_020028.parquet",
+      "sha256": "8603aed853e549103dda7f42b50e8991e44c546863caa96a2e5b31b0c03added",
+      "rows": 9300,
+      "seconds": 6.5,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_017892.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_017892.parquet",
+      "sha256": "0b3615203b23612e28621df4ccb56aa6a58d1c677c9b844d5ea8208fc26a17ba",
+      "rows": 9300,
+      "seconds": 6.4,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_020842.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_020842.parquet",
+      "sha256": "7f85fcedd53a2c1439c477487578c0122bd1ff248a51928926cc39e3de13aae3",
+      "rows": 4650,
+      "seconds": 2.6,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_022470.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_022470.parquet",
+      "sha256": "6567b1e82c6b6361a237ebb3fb1f9f39c253a6f6d5040361769f1bc645075fc6",
+      "rows": 9300,
+      "seconds": 6.5,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_019992.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_019992.parquet",
+      "sha256": "68e2a284a49a17d995f0a0d2eb63fad83cd2184358e57389fdafeaeab68557fa",
+      "rows": 9300,
+      "seconds": 6.0,
+      "process_peak_gb": 2.07
+    },
+    "BR_CVM_004863.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_004863.parquet",
+      "sha256": "93143b82408f621f0b5a1ed8e4cd4306ecd831fd2b6ae02c50bd698c57766fc3",
+      "rows": 7800,
+      "seconds": 4.6,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_025186.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_025186.parquet",
+      "sha256": "f55d242e1b093a43209c098e6cb82a76056d20847c958aaaebbcad41133f4b65",
+      "rows": 4050,
+      "seconds": 2.6,
+      "process_peak_gb": 2.07
+    },
+    "BR_CVM_017671.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_017671.parquet",
+      "sha256": "b6da9357aaadfaad56759928d77d2f8fe20996bf4fd97a2601eb924a3d2aa144",
+      "rows": 9300,
+      "seconds": 6.4,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_011762.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_011762.parquet",
+      "sha256": "43a29e8ebc2b1581b246bbe0f6c56f1ffdce1ef0d0e7bb6e2dff245ee5d1c064",
+      "rows": 9300,
+      "seconds": 6.1,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_008192.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_008192.parquet",
+      "sha256": "7ec02f52b3bd76b7bdb367e5dbf5dcee672107317a9262124317012df517af28",
+      "rows": 9300,
+      "seconds": 6.3,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_022136.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_022136.parquet",
+      "sha256": "f6072a896b40e87297c2690657696fb9622b88cb24a7a8731f60f89d7aaa084f",
+      "rows": 3300,
+      "seconds": 2.1,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_011231.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_011231.parquet",
+      "sha256": "d51d375010a19cf40dd1f5748ac72c2f293014c854ef963196fe006e47e624e0",
+      "rows": 9000,
+      "seconds": 6.2,
+      "process_peak_gb": 2.07
+    },
+    "BR_CVM_025089.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_025089.parquet",
+      "sha256": "e0455bb58e58f63fa0c545f158c73ed7e45ee172c7cd66fc9f495f2162f64411",
+      "rows": 3900,
+      "seconds": 2.1,
+      "process_peak_gb": 2.07
+    },
+    "BR_CVM_021008.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_021008.parquet",
+      "sha256": "1b69b8f8e304db0aee9100b6565aa2d14146ef8c68529fd09afff01aafdff542",
+      "rows": 9300,
+      "seconds": 6.1,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_014460.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_014460.parquet",
+      "sha256": "a7c29feb451a609b4df84d70e6825d200e228b6d563b8a8152068cb1701e7cbe",
+      "rows": 9300,
+      "seconds": 6.0,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_020362.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_020362.parquet",
+      "sha256": "12942878a634b2e993260e8562adf9c16f3cf6c844059a97d5a5d83c2d3d9c8d",
+      "rows": 9300,
+      "seconds": 6.2,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_024929.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_024929.parquet",
+      "sha256": "d078550e98ca0452beb6e4515fd91e4adb194bbb51d7c40ecb1ba5b7a1fcf5e6",
+      "rows": 4650,
+      "seconds": 2.3,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_007510.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_007510.parquet",
+      "sha256": "26a60c5a8946315b5f71bf751649d21c01e87716dcd4b0bb16ae10f0271601ac",
+      "rows": 9300,
+      "seconds": 5.2,
+      "process_peak_gb": 2.07
+    },
+    "BR_CVM_024902.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_024902.parquet",
+      "sha256": "f269adc82662733165d94ee449341aff61ddf87027d488325d994677e8ae3afd",
+      "rows": 4650,
+      "seconds": 2.4,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_016993.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_016993.parquet",
+      "sha256": "6817747968d99314df8ed550540fb1b91ed223e97d5443c9b8d50398d228fc78",
+      "rows": 9300,
+      "seconds": 5.5,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_025275.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_025275.parquet",
+      "sha256": "4edb5356d4d988f5ca2f2f5ff835bd2dbe832e11bfe72265d54aacf143b7a9a5",
+      "rows": 4050,
+      "seconds": 2.2,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_014109.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_014109.parquet",
+      "sha256": "9e89a6e681cd3a89df1eff2baf1e496522e6ff796f508eaa9f518e58a3994e3d",
+      "rows": 9300,
+      "seconds": 5.6,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_018708.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_018708.parquet",
+      "sha256": "99bedf885f2451590f0104f4789ec15739214ed4719ba57f14e738cb254ef175",
+      "rows": 9300,
+      "seconds": 5.8,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_020770.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_020770.parquet",
+      "sha256": "3e0ba970229a57371bec7640c056f4f0cc9d21e1bcb0614f6a8113daabf03f88",
+      "rows": 9300,
+      "seconds": 6.1,
+      "process_peak_gb": 2.07
+    },
+    "BR_CVM_012793.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_012793.parquet",
+      "sha256": "bbee5004fb92561e1a29afe50849fe9281a0e93852b35c7283f0c2189ef67524",
+      "rows": 4800,
+      "seconds": 2.4,
+      "process_peak_gb": 2.07
+    },
+    "BR_CVM_022020.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_022020.parquet",
+      "sha256": "cadfc16446d03cd8d281c7ab2438588ae3be5d17d49c44764f49cf81a2f2407f",
+      "rows": 9300,
+      "seconds": 5.8,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_019445.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_019445.parquet",
+      "sha256": "c10aef29f8af2a70ce0a5bf293b9c8e1ad08770858504722bb054697fe912dac",
+      "rows": 9300,
+      "seconds": 6.2,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_001570.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_001570.parquet",
+      "sha256": "d15d4e916b26640588942b64ef7a0bc946230e68f56391b91d085acd25310340",
+      "rows": 9300,
+      "seconds": 5.1,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_024694.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_024694.parquet",
+      "sha256": "21e11429af3f3ae7618fbd68ee152ccbcce25b3cd2a738aa2b94f9aef86c5767",
+      "rows": 4650,
+      "seconds": 2.4,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_015369.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_015369.parquet",
+      "sha256": "8d2e357534f0df0a0eac17d6d8c4c882452b0591c0aa4e7ad9638097998a73f8",
+      "rows": 9300,
+      "seconds": 5.3,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_021040.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_021040.parquet",
+      "sha256": "7945878eecda41edc8c1265c356d5035e5c211cb0f63afad5cf73ab0b74323c8",
+      "rows": 9300,
+      "seconds": 5.7,
+      "process_peak_gb": 2.07
+    },
+    "BR_CVM_025550.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_025550.parquet",
+      "sha256": "39792105c3731b903a57071427518b3b2671e7a2ffce6001007954f7e6ae59d4",
+      "rows": 4050,
+      "seconds": 2.5,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_010880.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_010880.parquet",
+      "sha256": "e6bd57b8d5f96015b05068fcac967b6cd80f4e20cbd0b87da48643926e855017",
+      "rows": 9300,
+      "seconds": 6.2,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_021350.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_021350.parquet",
+      "sha256": "6374ac2d47f7cf424a67a546c53eb5c641edd9ce72c3ae147ef440acfa87a0db",
+      "rows": 9300,
+      "seconds": 6.7,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_018821.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_018821.parquet",
+      "sha256": "a230b13c3ad53c384b552987ad49e4f10293e8244af1a24b1d6b092205083ee2",
+      "rows": 9300,
+      "seconds": 6.3,
+      "process_peak_gb": 2.07
+    },
+    "BR_CVM_025445.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_025445.parquet",
+      "sha256": "50bf95f3c54b9d8e44e890660a91dcc44d487f6572d6b982d7fa55abeb35bc90",
+      "rows": 4050,
+      "seconds": 2.3,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_008133.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_008133.parquet",
+      "sha256": "b08d6dc50af1fb07cf76ea8a3f90e289f646c7c23c89cdb56456e727a069cc07",
+      "rows": 9300,
+      "seconds": 6.4,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_020451.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_020451.parquet",
+      "sha256": "5a19a867920b3e4ddb6bf5080322fe9b1149faa128786b4dccd022ce7ce941cf",
+      "rows": 9300,
+      "seconds": 6.3,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_025372.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_025372.parquet",
+      "sha256": "2421af5becf8bdbf8658cab4300fd228cb83630171415073f9b2dcf0a0a7de9d",
+      "rows": 4050,
+      "seconds": 2.6,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_025399.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_025399.parquet",
+      "sha256": "bf7f67d04f7ba39ab70e4a9e41258c9b554b348d545326a34471a148fdab7455",
+      "rows": 3900,
+      "seconds": 2.5,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_022055.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_022055.parquet",
+      "sha256": "a7dee72f85a47315a227cfd536db0552702ae9757863d5230ba521a0380f76d9",
+      "rows": 9300,
+      "seconds": 5.8,
+      "process_peak_gb": 2.07
+    },
+    "BR_CVM_014320.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_014320.parquet",
+      "sha256": "c76358f1ded3d22f2753e42b4f05b20e3ec858ed69665d80e8af8e1b50743356",
+      "rows": 9300,
+      "seconds": 6.1,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_022357.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_022357.parquet",
+      "sha256": "4d1404b2673df03453cc1f27293076bf28a7900969c2d19883541efc86d3d238",
+      "rows": 9300,
+      "seconds": 5.5,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_025100.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_025100.parquet",
+      "sha256": "85e50b1fdeec6c881a366e744e24f3b846acd6c5a015f5bea1716ad14a9081d1",
+      "rows": 4050,
+      "seconds": 2.1,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_002429.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_002429.parquet",
+      "sha256": "d3886ba63b10209ccc77eb20db9afb22bf131628a0590801e8a967e9c6e7ff62",
+      "rows": 9300,
+      "seconds": 5.7,
+      "process_peak_gb": 2.07
+    },
+    "BR_CVM_017329.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_017329.parquet",
+      "sha256": "400bb734cd09248300124e73e5c1d3730a5314930a20620d005b1357bf6253f4",
+      "rows": 9300,
+      "seconds": 6.1,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_025569.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_025569.parquet",
+      "sha256": "39097afa07d6c5c48fa12cc0eeb80ea820c8f3e89d9c6c79e3775e9a74b81c5e",
+      "rows": 3300,
+      "seconds": 1.9,
+      "process_peak_gb": 2.07
+    },
+    "BR_CVM_023574.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_023574.parquet",
+      "sha256": "715d0782ed285264bcb9716c62a25c72062e739e06dea26df185bb94ba03f0ae",
+      "rows": 7950,
+      "seconds": 5.0,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_020150.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_020150.parquet",
+      "sha256": "e84be2dba06026a2f3bba49c02fa920cd3d733b652271ba8a4b9b1a00933ee80",
+      "rows": 4050,
+      "seconds": 2.5,
+      "process_peak_gb": 2.07
+    },
+    "BR_CVM_014869.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_014869.parquet",
+      "sha256": "9bb23fff1564e36bea1af65b4b01436f1405dfb691f00c86a78f3319f6df5b10",
+      "rows": 9300,
+      "seconds": 6.1,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_012653.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_012653.parquet",
+      "sha256": "de3f8fa99db55e62363f139eff1294bb1511e2ad9ba355253b2fef9842f8fc70",
+      "rows": 9300,
+      "seconds": 5.4,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_025534.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_025534.parquet",
+      "sha256": "375296468c92beecc165519237b2e4723b1c54e393756aef4117a8f7301a94b3",
+      "rows": 4050,
+      "seconds": 2.2,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_018970.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_018970.parquet",
+      "sha256": "86dd8383365df16d7d290cd263ae89e5b5691518bed77f915cbfc9fac061483e",
+      "rows": 6450,
+      "seconds": 3.9,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_014346.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_014346.parquet",
+      "sha256": "04be515cd7bf3a981eb51225239d2e4ccc4dfcc4c93347ed810f39ec4b2c5f3d",
+      "rows": 9300,
+      "seconds": 5.3,
+      "process_peak_gb": 2.07
+    },
+    "BR_CVM_022187.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_022187.parquet",
+      "sha256": "6ebad33840057baf10700c9bfb382941bc949b437a0c15b3dc92440216b07164",
+      "rows": 9300,
+      "seconds": 5.4,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_025518.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_025518.parquet",
+      "sha256": "31422184b6e478a8d7b6764d61545c9721012cb1a0310f2cee6af34ab77e74c5",
+      "rows": 4050,
+      "seconds": 2.5,
+      "process_peak_gb": 2.07
+    },
+    "BR_CVM_023264.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_023264.parquet",
+      "sha256": "295fa61ce51b45697dbb53d249c03040cf749a33fa9a0b99c262115e8e6e85b2",
+      "rows": 8250,
+      "seconds": 5.4,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_025038.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_025038.parquet",
+      "sha256": "fcf7d431294f0a0d00e795b0f22b4fd86c6c6902472aa8196c69b30557e5a7ed",
+      "rows": 4050,
+      "seconds": 2.5,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_019550.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_019550.parquet",
+      "sha256": "9839d65e6c91b018f76c19f439293017a6ed94d97495f03e73ea0f256da2f6f4",
+      "rows": 9300,
+      "seconds": 5.8,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_025160.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_025160.parquet",
+      "sha256": "fc200827d28c564adfcd2dd69cbca6d9243518be3fa0de9026077873968c06f9",
+      "rows": 4050,
+      "seconds": 2.5,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_024805.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_024805.parquet",
+      "sha256": "439d98023522b10799cc0e2944142358f328521738898c056491dbb2380612ef",
+      "rows": 4350,
+      "seconds": 2.6,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_021130.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_021130.parquet",
+      "sha256": "5f1eeb2580921285c0236b0b8a47835e5ad7f4a96b38205f0c204d1e4895ba29",
+      "rows": 9300,
+      "seconds": 5.7,
+      "process_peak_gb": 2.07
+    },
+    "BR_CVM_025453.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_025453.parquet",
+      "sha256": "4a02ba6cace6aca0493e2dc9747474ad2aaebd8090e539a621a03c558a5ade26",
+      "rows": 4050,
+      "seconds": 2.4,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_013781.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_013781.parquet",
+      "sha256": "9ced43af6788777ac2d07bfa3aa4624ac78b479b13ac8d053975cab8edd5f601",
+      "rows": 9300,
+      "seconds": 6.1,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_024953.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_024953.parquet",
+      "sha256": "30ec3863e5092e722f2e8aeb0b8f82116aa1b2af614d4879e5da532b753774bd",
+      "rows": 4050,
+      "seconds": 2.2,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_020494.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_020494.parquet",
+      "sha256": "6f9d8ac66888e2b0b9ca7419c260d3eb9a599fbdb3e2db9eef4976cf241a6698",
+      "rows": 9300,
+      "seconds": 5.8,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_011258.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_011258.parquet",
+      "sha256": "c79feffdd7ad8c23dc1787dcfe943eeb4b6650ad82193516039c9a8784c38712",
+      "rows": 9300,
+      "seconds": 5.8,
+      "process_peak_gb": 2.07
+    },
+    "BR_CVM_026034.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_026034.parquet",
+      "sha256": "17d5f3094a877ec0a3e226ecd69abc715a41e45c187dcca87c1fe3b7f3017502",
+      "rows": 3450,
+      "seconds": 2.0,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_015636.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_015636.parquet",
+      "sha256": "0b4466ec010216079c2b3d6e701f76061512fb6e157d35731dc764cb487d1fb4",
+      "rows": 9300,
+      "seconds": 6.0,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_009342.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_009342.parquet",
+      "sha256": "d98850eb9ffe5517f72d403a1609bc2324aa6ebff5edc82311a1a9f0807f8b2e",
+      "rows": 9300,
+      "seconds": 5.5,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_024090.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_024090.parquet",
+      "sha256": "9f007e7ea05c7e4f590010af47761d3a9dda599a13ae52d79948dac97b361480",
+      "rows": 4350,
+      "seconds": 2.2,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_025062.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_025062.parquet",
+      "sha256": "ec01e639e6d4eb659eeb7b34f8e7a14ea1345fa930112f2a66ff2d9a6283e421",
+      "rows": 4050,
+      "seconds": 2.0,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_023485.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_023485.parquet",
+      "sha256": "097cd0a3edd6220a1ab8b3016b711f379e8574e9d8288463a6e65b26f4db9f40",
+      "rows": 4200,
+      "seconds": 2.0,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_014443.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_014443.parquet",
+      "sha256": "5e9c62381733e570c7a9cd6e723dc04b205d94716e6aa6d35f5cdb6fadd315a6",
+      "rows": 9300,
+      "seconds": 5.6,
+      "process_peak_gb": 2.07
+    },
+    "BR_CVM_020710.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_020710.parquet",
+      "sha256": "9a819f68cc238d5ea6cfac6e12b0535cd2aaa98aa88de28d084363d7b51cfae2",
+      "rows": 9300,
+      "seconds": 5.3,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_025704.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_025704.parquet",
+      "sha256": "e3b332886c8f7dd20ec7db62e738f1a84956e7b1f66a3964d58c079534c39e4c",
+      "rows": 4050,
+      "seconds": 2.1,
+      "process_peak_gb": 2.07
+    },
+    "BR_CVM_018724.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_018724.parquet",
+      "sha256": "43be975fd5d788632ab2851224f4e613986de27e3a182795ebe7f6e32a6e9516",
+      "rows": 9300,
+      "seconds": 5.8,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_006629.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_006629.parquet",
+      "sha256": "f0a5229fdd061f94efa9ed7f7b831248493ec506feb61983e46afecaebeb67db",
+      "rows": 9300,
+      "seconds": 5.7,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_022675.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_022675.parquet",
+      "sha256": "8d401d25e993665006497b0b24c068e61eeb47fa82a801c41fca0c44b314908f",
+      "rows": 9300,
+      "seconds": 5.6,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_025046.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_025046.parquet",
+      "sha256": "5000de35cc617ce2828eb475fda36441845eb1dc3cb107901890c58f8d163c7b",
+      "rows": 4050,
+      "seconds": 2.0,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_004723.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_004723.parquet",
+      "sha256": "044d7cfcac81a264639c88b037264aaeeebe580a913aef48fb47bd67679e9233",
+      "rows": 9300,
+      "seconds": 5.4,
+      "process_peak_gb": 2.07
+    },
+    "BR_CVM_025208.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_025208.parquet",
+      "sha256": "b6b54fdf56a310285bd144db91b932481e7d74c9eb655f8985c16ad98b41e437",
+      "rows": 4050,
+      "seconds": 2.0,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_025500.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_025500.parquet",
+      "sha256": "9a0ea1172887b5636ab172a5972c7eaedee61318fd341353a7a276a6dc8a2054",
+      "rows": 4050,
+      "seconds": 2.0,
+      "process_peak_gb": 2.07
+    },
+    "BR_CVM_017973.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_017973.parquet",
+      "sha256": "cca507111180fc7e05646ddf6ff22ae8de78d18a1f8cd771ba202f043dd26557",
+      "rows": 9300,
+      "seconds": 5.5,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_008087.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_008087.parquet",
+      "sha256": "c5a93f4e1067739309032dc72177c623e2f0c164d344f069bd4958c349eff398",
+      "rows": 6450,
+      "seconds": 4.0,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_019313.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_019313.parquet",
+      "sha256": "127257de59a830d0edec1a2f4bd60c1f3f36259ba9c309358e5dec802dd74f7d",
+      "rows": 4500,
+      "seconds": 2.6,
+      "process_peak_gb": 2.07
+    },
+    "BR_CVM_011398.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_011398.parquet",
+      "sha256": "61bebceba304ecfd006eb22348859d9ab662d5e1537601ec7dd199ba34f0ddbb",
+      "rows": 9300,
+      "seconds": 5.4,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_022179.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_022179.parquet",
+      "sha256": "bfd10922a4d9ab8bf5d5636b38d2a8b0f25d1eda8c2f9f2c8f2e63544d85bf8f",
+      "rows": 9300,
+      "seconds": 5.9,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_022780.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_022780.parquet",
+      "sha256": "e1b5867de74a53faba4751909a729f134109c7ebc04a03bfa73b4d0472f654a5",
+      "rows": 8850,
+      "seconds": 5.6,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_008893.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_008893.parquet",
+      "sha256": "a2323fc9bb4705b39b5c09dab5fc1dcfb294674735471a2f64e58c8689625a24",
+      "rows": 8850,
+      "seconds": 5.6,
+      "process_peak_gb": 2.07
+    },
+    "BR_CVM_022608.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_022608.parquet",
+      "sha256": "3ac2b4ee668d20a3cf479c22a0d7bc948735e4174b5ed7714dcfb22ca58e8954",
+      "rows": 9300,
+      "seconds": 6.2,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_008656.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_008656.parquet",
+      "sha256": "c0c54bd89fd382ba253d1a5a624aa555e3f2631130706b228a4973b3289bcc7a",
+      "rows": 9300,
+      "seconds": 5.6,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_007870.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_007870.parquet",
+      "sha256": "e4aeb1813ae675d1b1b18fc1439e5a97895ce6d31715f25ee74de7ded64dca49",
+      "rows": 9300,
+      "seconds": 5.3,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_013773.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_013773.parquet",
+      "sha256": "a7dc175ccb9a2bbe4002fd1384166a0e572d7952a530b47af44fc94c753b0a07",
+      "rows": 9300,
+      "seconds": 5.4,
+      "process_peak_gb": 2.07
+    },
+    "BR_CVM_020575.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_020575.parquet",
+      "sha256": "e4b95f2a5d439806164975eebdaf5ce7804de60242c2328a5a93fc3b308aba9f",
+      "rows": 9300,
+      "seconds": 5.6,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_005410.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_005410.parquet",
+      "sha256": "bdda007c93737cc96760e3e72943bdf768b02d99a97bbf8120d5a27eb1841736",
+      "rows": 9300,
+      "seconds": 5.5,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_020745.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_020745.parquet",
+      "sha256": "c8a33672877535f657ebb7f9f7f4191880548b4a09b81291eae787df75799d50",
+      "rows": 9300,
+      "seconds": 4.9,
+      "process_peak_gb": 2.07
+    },
+    "BR_CVM_019771.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_019771.parquet",
+      "sha256": "39a24ce6823ef540743ef5cfed233cb4d5ad9ef7d7072121dd32ac946ce051cc",
+      "rows": 9300,
+      "seconds": 5.7,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_023310.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_023310.parquet",
+      "sha256": "1bd8b805059007095011cef715c3b6f7d720bb5b9bedef6cce5f64593a902cdf",
+      "rows": 8250,
+      "seconds": 4.9,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_020354.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_020354.parquet",
+      "sha256": "916408de73e80055794c88dcd71063baec354fab87cf30a12adf043bbef6a660",
+      "rows": 6300,
+      "seconds": 3.8,
+      "process_peak_gb": 2.07
+    },
+    "BR_CVM_021881.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_021881.parquet",
+      "sha256": "eec3858088cadf5ee9c90dd849cd3ef5f1d088850377e53b38650a37e242a193",
+      "rows": 9300,
+      "seconds": 5.3,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_008753.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_008753.parquet",
+      "sha256": "cb0955836836f8f94d58591ef276b4564288521b59ccfa43cdf8d542e2da01e2",
+      "rows": 9300,
+      "seconds": 4.5,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_009415.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_009415.parquet",
+      "sha256": "6d891906a7aeb5c3051cca46fd9227f2ccc2d930bfb33cf2a497def1079ef684",
+      "rows": 9300,
+      "seconds": 5.6,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_003980.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_003980.parquet",
+      "sha256": "80dba26b108daa695e1fb384518c9297672a3a26494fdba7dcfa756e5097e7e1",
+      "rows": 9300,
+      "seconds": 5.4,
+      "process_peak_gb": 2.07
+    },
+    "BR_CVM_009083.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_009083.parquet",
+      "sha256": "7a984c1c101f807505eb189b5abe522fb64842eaea1d137623615d61e039543d",
+      "rows": 9300,
+      "seconds": 5.0,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_023825.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_023825.parquet",
+      "sha256": "3df4660ae8cdeb141774ce293d13e82de4a166905a9aa654785fd794cca9fd49",
+      "rows": 7050,
+      "seconds": 4.4,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_020125.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_020125.parquet",
+      "sha256": "bc8979c977f2dcf3b858ddcf962c7e30f87b658c4d1bc02f152bcb96bde4ec7b",
+      "rows": 9300,
+      "seconds": 5.2,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_008605.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_008605.parquet",
+      "sha256": "fc6d4a4a2d5698a881ce27e953a7fbd0ec9b113b2eb4026722a45e5051088517",
+      "rows": 7200,
+      "seconds": 4.2,
+      "process_peak_gb": 2.07
+    },
+    "BR_CVM_009539.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_009539.parquet",
+      "sha256": "fe80a0e8fe333164d8c81739dfc168abd3a973471e6345320d3cf345badb5b86",
+      "rows": 9000,
+      "seconds": 4.9,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_002100.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_002100.parquet",
+      "sha256": "cea9646717a9220cd1c27efd4a218b76592d7ba8428323e2c7227716b17d40ff",
+      "rows": 9300,
+      "seconds": 5.0,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_012823.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_012823.parquet",
+      "sha256": "0594a71653aa79d73513262bd184256c75fe56f797e05f780111b48463d8fec2",
+      "rows": 9300,
+      "seconds": 5.4,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_022845.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_022845.parquet",
+      "sha256": "2394f498bdbf057a2e7337ab67d74cbb3f47f8218821529811b7e27fb9a32b40",
+      "rows": 5550,
+      "seconds": 4.0,
+      "process_peak_gb": 2.07
+    },
+    "BR_CVM_000094.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_000094.parquet",
+      "sha256": "8746d5120761281a4311008dd25273dfbc6c07b456bdc9d4b0aebbe98effc4ec",
+      "rows": 9300,
+      "seconds": 5.7,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_013439.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_013439.parquet",
+      "sha256": "5ee48a727d76b29a4a2b8830e19745dca3df4f519fa4665afcf23cee6ce53c9e",
+      "rows": 9300,
+      "seconds": 5.5,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_019623.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_019623.parquet",
+      "sha256": "3033fdcea577222d2768ffac23216221e100a3ce70113e9ccf70b276afd91a05",
+      "rows": 9300,
+      "seconds": 5.6,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_006343.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_006343.parquet",
+      "sha256": "95cbd323995c0fd37ff59df4192f0a7f4a8bfb80b557d4d92e459592a5f9171e",
+      "rows": 9300,
+      "seconds": 5.5,
+      "process_peak_gb": 2.07
+    },
+    "BR_CVM_024295.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_024295.parquet",
+      "sha256": "9ce3d93b19623696935a8af27c48ed4f21233ba751ea1d939531e356e539c654",
+      "rows": 5850,
+      "seconds": 3.9,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_002577.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_002577.parquet",
+      "sha256": "65509053e3c65207389b58f3c769e429d5b7fb70f6e8c119f26c0f810967cb25",
+      "rows": 9300,
+      "seconds": 5.5,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_020346.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_020346.parquet",
+      "sha256": "84982b4bcf712db2d0b34239623596bbd234c74b14dce41bb089a8ec42227465",
+      "rows": 9300,
+      "seconds": 5.5,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_020931.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_020931.parquet",
+      "sha256": "8bd562171c1af6c7e75780440fb39ac5b860831766d3111d947861fad4dcf136",
+      "rows": 9300,
+      "seconds": 5.2,
+      "process_peak_gb": 2.07
+    },
+    "BR_CVM_022691.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_022691.parquet",
+      "sha256": "70d0ace57dfbb4b2f306c23690d76b981104a7909fd8fc8d5c1458d664700e31",
+      "rows": 8700,
+      "seconds": 5.0,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_022012.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_022012.parquet",
+      "sha256": "dcf3c9074e79d4a8ee8de5f141c1c5ffdcda5426c6f8dca6efb325d44a3b22ec",
+      "rows": 9300,
+      "seconds": 5.4,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_005258.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_005258.parquet",
+      "sha256": "2f01b15a8a632dd831ae9fc8ade75aec588055b22e8c4a9d87ce259291ddb815",
+      "rows": 9300,
+      "seconds": 5.1,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_020044.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_020044.parquet",
+      "sha256": "e88d813ee94fe6fa6611f37e9943d207be58c90311e7287501c82e997acbb083",
+      "rows": 9300,
+      "seconds": 5.1,
+      "process_peak_gb": 2.07
+    },
+    "BR_CVM_003654.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_003654.parquet",
+      "sha256": "5e708336a4eb63a70f6cb398eae6a0dd42a483c6d8e7f0807fd89a8eb0bfdfcb",
+      "rows": 9300,
+      "seconds": 5.0,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_019615.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_019615.parquet",
+      "sha256": "e29bfef10d3639367ce499b54675f473ad1f431bd8a0f65ea4216b21ec016a5f",
+      "rows": 9300,
+      "seconds": 5.2,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_022799.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_022799.parquet",
+      "sha256": "bcc4ad372693421e70b20e541fef4c9152d8d8c3ded9eea25e121d64e9fe1056",
+      "rows": 7200,
+      "seconds": 4.4,
+      "process_peak_gb": 2.07
+    },
+    "BR_CVM_016616.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_016616.parquet",
+      "sha256": "bb9a83d3e3b5de12021c0c7d895e03bb9641837f44c63b3a0af41be808b2c6ed",
+      "rows": 9300,
+      "seconds": 5.5,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_017639.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_017639.parquet",
+      "sha256": "cf6530b6daf7d45228288d4d9b9f9d7a9a26042b1c747e9fcd1be139725581ea",
+      "rows": 5700,
+      "seconds": 3.7,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_022454.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_022454.parquet",
+      "sha256": "15ebc1682e80452cc8685adb0e4bc96d5802ba8d2e3d928d848dc9aebcb558fe",
+      "rows": 9300,
+      "seconds": 5.1,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_022519.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_022519.parquet",
+      "sha256": "e0b93a492bd6c4bb636b3da4e52b72acbe2817903adce0bce9ad73f140954d45",
+      "rows": 9300,
+      "seconds": 4.7,
+      "process_peak_gb": 2.07
+    },
+    "BR_CVM_013765.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_013765.parquet",
+      "sha256": "471bad776f3a77e625018f34cf43ad81d60e7b3d8e7d9de9653a43bf7245bf90",
+      "rows": 9300,
+      "seconds": 5.0,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_022349.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_022349.parquet",
+      "sha256": "0faa65c56528ea7966b2af6f56c8082d98b965504c5f56b83aee20b4941205f9",
+      "rows": 9300,
+      "seconds": 5.1,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_004146.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_004146.parquet",
+      "sha256": "d3e4c29f6160b203cfea5bcba6174a0a2dfed7533f08a1ff00aa1cc8c330324d",
+      "rows": 9300,
+      "seconds": 5.0,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_020630.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_020630.parquet",
+      "sha256": "b6097baea6b90d734904167721afc3c8b3c3172bcb160060fec2fbac8d7feee6",
+      "rows": 9150,
+      "seconds": 5.3,
+      "process_peak_gb": 2.07
+    },
+    "BR_CVM_018368.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_018368.parquet",
+      "sha256": "0111705837d7ef2986599c2ef4705a828d78fa87a3f4d53f21c440a4e8cb6193",
+      "rows": 9300,
+      "seconds": 5.4,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_001562.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_001562.parquet",
+      "sha256": "120c19a5b2a2a3beaa9f8f0ff45f0d64dfb964db51af173703df250b63942461",
+      "rows": 9300,
+      "seconds": 5.8,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_003077.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_003077.parquet",
+      "sha256": "d624dd701478b7f4c793269b0c51b8d078460781a0e9a97566de0bdf2187d941",
+      "rows": 9300,
+      "seconds": 5.6,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_005380.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_005380.parquet",
+      "sha256": "601225d3f1b03d7ed8ac9cdbd2ab251c967b2a134e799a846ec451467034d07c",
+      "rows": 9300,
+      "seconds": 5.1,
+      "process_peak_gb": 2.07
+    },
+    "BR_CVM_018627.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_018627.parquet",
+      "sha256": "9497f114e801f67a9fdf2297721501df6896362876305065850df00a70c9a85d",
+      "rows": 9300,
+      "seconds": 5.6,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_012572.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_012572.parquet",
+      "sha256": "dd86967f247c5b8729fc0812e66373510b71949638ef1b1d98bfe9a1710f99e6",
+      "rows": 9300,
+      "seconds": 5.1,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_016861.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_016861.parquet",
+      "sha256": "aac730a26cfeb1a6ee8e52a0eba51004c18b9fff11d6722894f7a92ce9a6fed5",
+      "rows": 9300,
+      "seconds": 5.1,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_023221.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_023221.parquet",
+      "sha256": "34c75a188876c211226bcb136d247cd672d7253fe0ec5fe24aa10c32207da30c",
+      "rows": 8400,
+      "seconds": 4.8,
+      "process_peak_gb": 2.07
+    },
+    "BR_CVM_014664.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_014664.parquet",
+      "sha256": "3cedbcb68494e7a973fcd198be47006efdc2e17aa71ead77f1ab0071bff83cc2",
+      "rows": 9300,
+      "seconds": 5.3,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_000701.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_000701.parquet",
+      "sha256": "b7856c81c530c8f8f357433b640a2f2df65fa660b8072938eb873f817f67826c",
+      "rows": 9300,
+      "seconds": 5.0,
+      "process_peak_gb": 2.22
+    },
+    "BR_CVM_013285.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_013285.parquet",
+      "sha256": "c5dff0a961f3e51ac0d650aff4800a36eb9fdbdfbe779c568a71d95f12a586aa",
+      "rows": 9300,
+      "seconds": 4.9,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_005207.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_005207.parquet",
+      "sha256": "8af7ec73fd4792b1bad8d8526c006d4023ab199b8b18b4103b74969992e3041b",
+      "rows": 9300,
+      "seconds": 4.8,
+      "process_peak_gb": 2.07
+    },
+    "BR_CVM_011975.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_011975.parquet",
+      "sha256": "8310a54f437957413cf69860b15a3d942a406bd502231a80179dc7a07cca62cf",
+      "rows": 9300,
+      "seconds": 4.7,
+      "process_peak_gb": 2.48
+    },
+    "BR_CVM_015784.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_015784.parquet",
+      "sha256": "1b428a9c7d972e16205138dca555888ffc212180d3b51e1a5519ee4e251af14a",
+      "rows": 8550,
+      "seconds": 4.2,
+      "process_peak_gb": 2.46
+    },
+    "BR_CVM_008818.parquet": {
+      "path": "C:\\motor_execucoes\\desempenho_20261003\\pit_completa\\pit\\reintegrado\\partitions\\BR_CVM_008818.parquet",
+      "sha256": "06b9e53e45fb165cb9bb63f2a36d2b460ebd22aa5b0d7a13eeb5262a1f473e3b",
+      "rows": 9300,
+      "seconds": 4.7,
+      "process_peak_gb": 2.22
+    }
+  }
+}

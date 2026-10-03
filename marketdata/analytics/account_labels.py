@@ -1,4 +1,5 @@
 """Opt-in orthographic equivalence, never fuzzy/semantic account matching."""
+from functools import lru_cache
 import unicodedata
 
 MODE = 'nfc_lower_whitespace_v1'
@@ -8,11 +9,23 @@ ACCENT_MODE = 'nfd_lower_accent_whitespace_v2'
 def normalized_label(value, mode=MODE):
     if mode not in (MODE, ACCENT_MODE):
         raise ValueError('Unsupported description normalization')
+    return _normalized(value, mode)
+
+
+@lru_cache(maxsize=None)
+def _normalized(value, mode):
+    # Pure function of (text, mode), called tens of millions of times per company over
+    # a few thousand distinct labels: memoized per process.
     text = unicodedata.normalize('NFC', value).lower()
     if mode == ACCENT_MODE:
         text = ''.join(c for c in unicodedata.normalize('NFD', text)
                        if unicodedata.category(c) != 'Mn')
     return ' '.join(text.split())
+
+
+@lru_cache(maxsize=None)
+def _normalized_set(labels, mode):
+    return frozenset(normalized_label(s, mode) for s in labels)
 
 
 def enabled(mapping):
@@ -23,7 +36,7 @@ def enabled(mapping):
 
 def label_matches(value, labels, mapping):
     mode = mapping.get('description_normalization')
-    return normalized_label(value, mode) in {normalized_label(s, mode) for s in labels} if enabled(mapping) else value in labels
+    return normalized_label(value, mode) in _normalized_set(frozenset(labels), mode) if enabled(mapping) else value in labels
 
 
 def scope_account_names(mapping, consolidated=True):

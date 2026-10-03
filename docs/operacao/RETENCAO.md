@@ -6,6 +6,7 @@
 - Entrega atual, entradas assinadas, contas tratadas, linhagem e configurações metodológicas.
 - Comparadores necessários, decisões, relatórios e registros das exclusões.
 - Código, testes, dependências declaradas, Git e ambiente utilizado.
+- **Rodadas com trilha por referência** (contratos com `lineage_mode: "reference"`, desde 03/10/2026): preserve as partições da integração (`regeneracao/integration_partitions`) junto com o painel reintegrado. A trilha das receitas reintegradas aponta, por sha256, para linhas dessas partições: as receitas substituídas e as receitas não recalculadas na reintegração. Sem elas, a trilha fica incompleta. Os estágios `basic`, `legacy` e `current` continuam dispensáveis, porque a integração mantém embutida a trilha que deles vem. Ver [desempenho_20261003](../../data/audits/desempenho_20261003/LEIA_ME.md) e `verificar_referencias.py`.
 
 ## Avaliar antes de retirar
 

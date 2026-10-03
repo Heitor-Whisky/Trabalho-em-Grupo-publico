@@ -1,0 +1,98 @@
+serviço: 4.2 s; laço: 38.1 s; observações: 62; registros: 4092; linhas de contas: 5098
+
+         106859571 function calls (105264473 primitive calls) in 37.901 seconds
+
+   Ordered by: internal time
+   List reduced from 310 to 35 due to restriction <35>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+ 26738177    5.767    0.000    8.424    0.000 account_labels.py:13(<genexpr>)
+  1279070    3.627    0.000   12.051    0.000 {method 'join' of 'str' objects}
+ 27217990    2.657    0.000    2.657    0.000 {built-in method unicodedata.category}
+ 18530859    2.552    0.000    2.552    0.000 {method 'get' of 'dict' objects}
+      637    2.533    0.004    6.220    0.010 normalized_dimensions.py:15(normalize_dimension_rows)
+     2716    2.080    0.001   14.706    0.005 comparability_policy.py:40(check)
+  3563442    1.738    0.000   13.034    0.000 accounting_basis.py:106(matches)
+  1321470    1.445    0.000    2.962    0.000 normalized_dimensions.py:17(key)
+    23437    1.261    0.000    1.261    0.000 encoder.py:207(iterencode)
+  1613715    1.090    0.000    1.889    0.000 accounting_basis.py:139(relation)
+   627799    0.972    0.000   13.826    0.000 account_labels.py:8(normalized_label)
+1792801/199445    0.967    0.000    1.273    0.000 comparability_policy.py:207(selected_evidence)
+  5285880    0.850    0.000    1.517    0.000 normalized_dimensions.py:22(<genexpr>)
+     4092    0.692    0.000    2.328    0.001 comparability_policy.py:243(result_metadata)
+     2716    0.651    0.000    2.662    0.001 accounting_basis.py:116(check)
+      572    0.597    0.001    8.914    0.016 accounting_basis.py:15(__init__)
+       62    0.437    0.007    0.681    0.011 documentary_metadata.py:69(attach)
+    32084    0.412    0.000    2.500    0.000 knowledge_quarters.py:302(evaluate_reported)
+       65    0.407    0.006    2.093    0.032 knowledge_quarters.py:63(__init__)
+     2716    0.405    0.000    0.439    0.000 documentary_evidence.py:77(check)
+  1804789    0.398    0.000    0.398    0.000 advanced_indicators.py:78(<genexpr>)
+  1255598    0.396    0.000    0.396    0.000 {built-in method unicodedata.normalize}
+   258612    0.358    0.000   13.802    0.000 account_labels.py:24(label_matches)
+  3230149    0.340    0.000    0.340    0.000 {method 'keys' of 'dict' objects}
+       62    0.309    0.005    1.174    0.019 quarterly_research.py:181(controlled_rows)
+  2624003    0.264    0.000    0.264    0.000 {built-in method builtins.isinstance}
+     2990    0.257    0.000   30.536    0.010 advanced_indicators.py:57(component)
+   641372    0.255    0.000    0.255    0.000 {method 'copy' of 'dict' objects}
+       65    0.239    0.004    0.468    0.007 accounting_controls.py:305(at_cutoff)
+   627799    0.230    0.000    0.230    0.000 {method 'lower' of 'str' objects}
+       65    0.195    0.003    0.307    0.005 quarterly_research.py:88(drop_superseded_warmup)
+   627799    0.180    0.000    0.180    0.000 {method 'split' of 'str' objects}
+     2716    0.178    0.000   26.903    0.010 knowledge_quarters.py:235(check_basis)
+    10252    0.171    0.000    0.313    0.000 precision.py:5(configured_comparison_bound)
+    32084    0.170    0.000    2.733    0.000 knowledge_quarters.py:255(reported)
+
+
+         106859571 function calls (105264473 primitive calls) in 37.901 seconds
+
+   Ordered by: cumulative time
+   List reduced from 310 to 45 due to restriction <45>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       62    0.116    0.002   37.918    0.612 advanced_research.py:82(transform)
+       65    0.001    0.000   30.678    0.472 advanced_research.py:90(compute)
+       65    0.070    0.001   30.651    0.472 advanced_indicators.py:193(calculate)
+     2990    0.257    0.000   30.536    0.010 advanced_indicators.py:57(component)
+     2716    0.178    0.000   26.903    0.010 knowledge_quarters.py:235(check_basis)
+     3998    0.025    0.000   21.308    0.005 knowledge_quarters.py:392(quarter)
+      572    0.022    0.000   17.730    0.031 knowledge_quarters.py:617(ttm)
+     2716    2.080    0.001   14.706    0.005 comparability_policy.py:40(check)
+   627799    0.972    0.000   13.826    0.000 account_labels.py:8(normalized_label)
+   258612    0.358    0.000   13.802    0.000 account_labels.py:24(label_matches)
+  3563442    1.738    0.000   13.034    0.000 accounting_basis.py:106(matches)
+  1279070    3.627    0.000   12.051    0.000 {method 'join' of 'str' objects}
+      572    0.597    0.001    8.914    0.016 accounting_basis.py:15(__init__)
+ 26738177    5.767    0.000    8.424    0.000 account_labels.py:13(<genexpr>)
+      637    2.533    0.004    6.220    0.010 normalized_dimensions.py:15(normalize_dimension_rows)
+  1321470    1.445    0.000    2.962    0.000 normalized_dimensions.py:17(key)
+      130    0.002    0.000    2.959    0.023 advanced_indicators.py:129(capex)
+    32084    0.170    0.000    2.733    0.000 knowledge_quarters.py:255(reported)
+     2716    0.651    0.000    2.662    0.001 accounting_basis.py:116(check)
+ 27217990    2.657    0.000    2.657    0.000 {built-in method unicodedata.category}
+      572    0.007    0.000    2.617    0.005 knowledge_quarters.py:579(ttm_accumulated)
+ 18530859    2.552    0.000    2.552    0.000 {method 'get' of 'dict' objects}
+    32084    0.412    0.000    2.500    0.000 knowledge_quarters.py:302(evaluate_reported)
+       65    0.038    0.001    2.438    0.038 advanced_research.py:86(factory)
+     4092    0.692    0.000    2.328    0.001 comparability_policy.py:243(result_metadata)
+       65    0.407    0.006    2.093    0.032 knowledge_quarters.py:63(__init__)
+  1613715    1.090    0.000    1.889    0.000 accounting_basis.py:139(relation)
+  5285880    0.850    0.000    1.517    0.000 normalized_dimensions.py:22(<genexpr>)
+       62    0.002    0.000    1.434    0.023 deferred_knowledge.py:71(recover)
+    23437    0.033    0.000    1.341    0.000 __init__.py:185(dumps)
+    23437    0.031    0.000    1.304    0.000 encoder.py:185(encode)
+1792801/199445    0.967    0.000    1.273    0.000 comparability_policy.py:207(selected_evidence)
+    23437    1.261    0.000    1.261    0.000 encoder.py:207(iterencode)
+       62    0.309    0.005    1.174    0.019 quarterly_research.py:181(controlled_rows)
+       62    0.437    0.007    0.681    0.011 documentary_metadata.py:69(attach)
+      130    0.016    0.000    0.544    0.004 advanced_indicators.py:162(stocks)
+       65    0.239    0.004    0.468    0.007 accounting_controls.py:305(at_cutoff)
+   111863    0.139    0.000    0.464    0.000 accounting_basis.py:81(comparison_tolerance)
+     2716    0.405    0.000    0.439    0.000 documentary_evidence.py:77(check)
+  1804789    0.398    0.000    0.398    0.000 advanced_indicators.py:78(<genexpr>)
+  1255598    0.396    0.000    0.396    0.000 {built-in method unicodedata.normalize}
+   251473    0.079    0.000    0.349    0.000 accounting_basis.py:153(<genexpr>)
+  3230149    0.340    0.000    0.340    0.000 {method 'keys' of 'dict' objects}
+   163827    0.139    0.000    0.338    0.000 accounting_basis.py:146(<genexpr>)
+    10252    0.171    0.000    0.313    0.000 precision.py:5(configured_comparison_bound)
+
+

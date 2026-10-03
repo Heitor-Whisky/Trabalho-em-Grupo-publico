@@ -5,6 +5,7 @@ import io
 import json
 from pathlib import Path
 import polars as pl
+from marketdata.utils.files import replace_file
 
 
 def read_analytical(path, companies=None, variables=None, start=None, end=None, definition_kinds=None, tax_methods=None, definition_ids=None, policies=None):
@@ -76,11 +77,57 @@ def _write_by_company(frame, companies, path):
         frame.head(0).collect().write_parquet(path, compression=WRITE['compression'])
 
 
-def integrate_analytical(current, previous, long_output, wide_output, dependency_contract=None):
+def _write_partitions(paths, path):
+    """Concatenate per-company files in order, one file in memory at a time: the same rows,
+    columns and dtypes as ``_write_by_company`` over their diagonal-relaxed concatenation
+    (missing columns become nulls of the unified type), without filtering every file per company."""
+    import pyarrow.parquet as pq
+    schema = pl.concat([pl.scan_parquet(p) for p in paths], how='diagonal_relaxed').collect_schema()
+    dictionary = [c for c, t in schema.items() if isinstance(t, (pl.Categorical, pl.Enum))]
+    if dictionary:
+        raise ValueError('Dictionary-encoded columns are not written by company: ' + ', '.join(dictionary))
+    writer = None
+    try:
+        for p in paths:
+            part = pl.read_parquet(p)
+            if part['company_id'].null_count():
+                raise ValueError('Analytical rows without company_id')
+            if not part.height:
+                continue
+            missing = [pl.lit(None, dtype=t).alias(c) for c, t in schema.items() if c not in part.columns]
+            table = part.with_columns(missing).select(list(schema)).cast(dict(schema)).to_arrow(compat_level=pl.CompatLevel.oldest())
+            del part
+            if writer is None:
+                writer = pq.ParquetWriter(path, table.schema, compression=WRITE['compression'], data_page_size=WRITE['data_page_size'])
+            writer.write_table(table, row_group_size=WRITE['row_group_size'])
+            del table
+    finally:
+        if writer is not None:
+            writer.close()
+    if writer is None:
+        pl.DataFrame(schema=schema).write_parquet(path, compression=WRITE['compression'])
+
+
+def _integrate_company(long_path, company, contract, destination):
+    """One company's contract pass, read from the integrated long file and streamed to its partition."""
+    from marketdata.services.analytical_contract import apply_contract_to_parquet
+    destination = Path(destination); temporary = destination.with_suffix('.partial.parquet')
+    _, changes = apply_contract_to_parquet(pl.scan_parquet(long_path).filter(pl.col('company_id') == company).collect(), contract, temporary)
+    replace_file(temporary, destination)
+    return changes
+
+
+def integrate_analytical(current, previous, long_output, wide_output, dependency_contract=None, workers=1, executor=None,
+                         memory_budget_gb=None, memory_factor=3.0):
     """Join observations only with matching cutoff/document; namespace collisions.
 
     previous is a mapping {external_scenario_label: parquet_path}. No values
     are selected from a different scenario merely because another is missing.
+
+    With a dependency contract, companies are independent: ``workers`` > 1 runs them in an
+    ``executor`` pool (a ProcessPoolExecutor by default), optionally heaviest first within
+    ``memory_budget_gb`` (estimated as ``memory_factor`` x the company's uncompressed rows).
+    Results are assembled in company order, so outputs do not depend on the worker count.
     """
     keys=['company_id','reference_date'];contract=keys+['knowledge_date','observation_document','consolidated']
     inputs=[Path(current),*[Path(p) for p in previous.values()]]
@@ -126,29 +173,37 @@ def integrate_analytical(current, previous, long_output, wide_output, dependency
     combined=pl.concat(frames,how='diagonal_relaxed')
     for p in outputs:p.parent.mkdir(parents=True,exist_ok=True)
     companies=observations['company_id'].unique().sort().to_list()
-    temporary=outputs[0].with_suffix('.partial.parquet');_write_by_company(combined,companies,temporary);temporary.replace(outputs[0])
+    temporary=outputs[0].with_suffix('.partial.parquet');_write_by_company(combined,companies,temporary);replace_file(temporary,outputs[0])
     if dependency_contract:
         from marketdata.services.analytical_contract import apply_contract
         directory=outputs[0].parent/'integration_partitions'
         directory.mkdir(exist_ok=True)
-        receipts=[];partitions=[]
-        for company in companies:
-            part,changes=apply_contract(pl.scan_parquet(outputs[0]).filter(pl.col('company_id')==company).collect(),dependency_contract)
-            # Bounded pages: one company's lineage can exceed the 2 GiB Parquet page limit.
-            dest=directory/(company+'.parquet');part.write_parquet(dest,compression='zstd',row_group_size=2048,data_page_size=1024*1024)
-            partitions.append(dest);receipts.append(changes)
+        contract=str(dependency_contract) if isinstance(dependency_contract,(str,Path)) else dependency_contract
+        tasks=[(str(outputs[0]),company,contract,str(directory/(company+'.parquet'))) for company in companies]
+        if workers>1:
+            from concurrent.futures import ProcessPoolExecutor
+            from marketdata.services.bounded_pool import run_bounded, parquet_uncompressed_gb_by
+            sizes=parquet_uncompressed_gb_by(outputs[0],'company_id') if memory_budget_gb is not None else None
+            weights=[memory_factor*(sizes or {}).get(company,0.0) for company in companies] if sizes else None
+            with (executor or ProcessPoolExecutor)(max_workers=workers) as pool:
+                done={task[1]:changes for task,changes in run_bounded(pool,_integrate_company,tasks,weights,memory_budget_gb if weights else None)}
+        else:
+            done={task[1]:_integrate_company(*task) for task in tasks}
+        # Bounded pages: one company's lineage can exceed the 2 GiB Parquet page limit.
+        receipts=[done[company] for company in companies];partitions=[directory/(company+'.parquet') for company in companies]
         temporary=outputs[0].with_suffix('.partial.parquet')
-        _write_by_company(pl.concat([pl.scan_parquet(p) for p in partitions],how='diagonal_relaxed'),companies,temporary)
-        temporary.replace(outputs[0])
+        _write_partitions(partitions,temporary)
+        replace_file(temporary,outputs[0])
         pl.concat(receipts,how='diagonal_relaxed').write_parquet(outputs[0].parent/'integration_recipe_changes.parquet')
     values=pl.read_parquet(outputs[0],columns=keys+['variable','value'])
     if values.select(*keys,'variable').is_duplicated().any():raise ValueError('Integrated analytical key is not unique')
     wide=values.pivot(on='variable',index=keys,values='value').sort(keys)
+    # maintain_order keeps the sorted rows: a plain join returns them in a varying order.
     if present:
-        wide=wide.join(observations.select(keys+present),on=keys,validate='1:1')
+        wide=wide.join(observations.select(keys+present),on=keys,validate='1:1',maintain_order='left')
     if scope_present:
-        wide=wide.join(observations.select(keys+scope_present),on=keys,validate='1:1')
-    temporary=outputs[1].with_suffix('.partial.parquet');wide.write_parquet(temporary,compression='zstd');temporary.replace(outputs[1])
+        wide=wide.join(observations.select(keys+scope_present),on=keys,validate='1:1',maintain_order='left')
+    temporary=outputs[1].with_suffix('.partial.parquet');wide.write_parquet(temporary,compression='zstd');replace_file(temporary,outputs[1])
     return dict(observations=wide.height,variables=values['variable'].n_unique(),rows=values.height,legacy_catalog=catalog)
 
 
