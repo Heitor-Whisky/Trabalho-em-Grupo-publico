@@ -35,6 +35,8 @@ Além disso, 176 min se perderam com a máquina em standby no meio das rodadas.
 - [preparar_amostra.py](preparar_amostra.py) gera as configurações;
 - [executar_amostra.sh](executar_amostra.sh) executa a variante.
 
+**Saídas.** As saídas das variantes da amostra foram removidas na [limpeza de 03/10/2026 (b)](../../maintenance/limpeza_20261003b/LEIA_ME.md). Ficam os resultados (comparações, tempos, referências, logs, configurações) e a rodada PIT completa.
+
 **Determinismo.** A linha de base (código de 1e7d02f) rodou duas vezes, `base` e `base_repeticao`. Com `PYTHONHASHSEED=0`, os 249 arquivos parquet saíram idênticos célula a célula, inclusive a trilha. As únicas exceções são duas tabelas cuja ordem de linhas variava:
 - o painel largo da integração (junção sem `maintain_order`);
 - a taxonomia das lacunas (ordenação com empates).
