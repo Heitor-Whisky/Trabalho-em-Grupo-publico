@@ -1,11 +1,14 @@
 # Auditorias e correções
 
-Cada pasta registra uma etapa: configurações, rodadas, travas e decisões. A entrega vigente é a **v10d** ([catálogo](../../ENTREGA_FINAL/catalogo.json), [LEIA_ME](../exports/v10d_20261001/LEIA_ME_V10D.md)).
+Cada pasta registra uma etapa: configurações, rodadas, travas e decisões. A entrega vigente é a **v10f** ([catálogo](../../ENTREGA_FINAL/catalogo.json), [LEIA_ME](../exports/v10f_20261002/LEIA_ME_V10F.md)).
 
 ## Releases da v10
 
 | Pasta | Conteúdo | Papel hoje |
 |---|---|---|
+| `v10f_20261002` | ITR 2026 anexado aos insumos congelados; piloto e rodadas `pit_completo2`, `restated_completo2` (reintegrado e lacunas) e `icpc09_completo2`; integração e reintegração com gravação limitada em memória (equivalência no piloto em `teste_integracao/`). [LEIA_ME](v10f_20261002/LEIA_ME.md) | **Rodadas vigentes** (PIT, reapresentado e ICPC 09 da entrega v10f) |
+| `formacao_v8_20261002` | Formação v7 sobre o painel v10f, com a série de retorno total da B3 para os papéis sem Yahoo (132 papéis com série; 64 com algum retorno observado) e o CDI. [LEIA_ME](formacao_v8_20261002/LEIA_ME.md) | Insumo da base didática v8 |
+| `didatico_v8_20261002` | Metadados de linhagem v10f, gerador da configuração v8, travas (formações v5/v6/v7 e bases v4–v7 idênticas com o código novo) e comparação v7 × v8. | Insumo e verificação da base didática v8 |
 | `contrato_por_observacao_20261002` | Contrato de dependências por observação: 554 companhia-rodadas idênticas às da v10d; pico de 14,9 para 7,2 GB. [LEIA_ME](contrato_por_observacao_20261002/LEIA_ME.md) | Verificação do código vigente do contrato |
 | `formacao_v7_20261002` | Formação v6 estendida até 30/06/2026, com a marca de datas além do painel e o papel mais negociado como alternativa. [configuração](formacao_v7_20261002/formacao.json) | Insumo da base didática v7 |
 | `didatico_v7_20261002` | Travas (formações v5/v6 e bases v4/v5/v6 idênticas com o código novo) e comparação v6 × v7. | Verificação da base didática v7 |
@@ -15,7 +18,7 @@ Cada pasta registra uma etapa: configurações, rodadas, travas e decisões. A e
 | `didatico_v5_20261002` | Metadados de linhagem das regressoras da v5 e trava de regressão da v4 com o código novo (12 tabelas idênticas). | Insumo e verificação da base didática v5 |
 | `didatico_v4_20261002` | Metadados de disponibilidade do crescimento em base única para a base didática v4. [script](didatico_v4_20261002/preparar_metadados.py) | Insumo da base didática v4 |
 | `v10e_20261002` | Validação externa: leitura independente com o GetDFPData2 sobre os mesmos ZIPs (0 inexplicadas) e amostra de 166 valores no Status Invest (0 inexplicadas). [LEIA_ME](v10e_20261002/LEIA_ME.md) | Evidência de validação da v10d |
-| `v10d_20261001` | Catálogo de rótulos v2, dicionários e contrato v10d, rodadas `pit_completo` e `restated_completo` (integrado por companhia, reintegrado e lacunas), trava e reclassificações, `executar_limitado.py` | **Rodadas vigentes** (PIT e reapresentado). As etapas intermediárias e a linhagem duplicada da regeneração saíram na limpeza de 02/10/2026. |
+| `v10d_20261001` | Catálogo de rótulos v2, dicionários e contrato v10d, rodadas `pit_completo` e `restated_completo` (integrado por companhia, reintegrado e lacunas), trava e reclassificações, `executar_limitado.py` | Rodadas da entrega v10d (PIT e reapresentado), lidas pelas bases didáticas v4 a v7; contrato `dependency_contract_v10d.json` e `executar_limitado.py` continuam em uso pela v10f. As etapas intermediárias e a linhagem duplicada da regeneração saíram na limpeza de 02/10/2026. |
 | `v10c_20261001` | Variante reapresentada (configurações), etapa ICPC 09 (`icpc09_completo`) | ICPC 09 usado pela entrega v10d; a rodada reapresentada foi removida e substituída pela da v10d |
 | `v10b_20260930` | DFP 2010 como histórico, catálogo de datas v2, documentos e contas candidatas v10b, `completo2` | **Insumos vigentes** (documentos, controles, contas das etapas básica e legada); de `completo2` ficaram só a sinalização de lacunas (`lacunas_final`, base da trava PIT) e os manifestos; a linhagem saiu na [limpeza de 02/10/2026](../maintenance/limpeza_20261002b/LEIA_ME.md) |
 | `v10a_20260929` | Corte adiado, crescimento entre observações, ano fiscal fora de dezembro; política B v10a e contrato v10a | Política de comparabilidade vigente (`policy_B_v10a.json`) |
@@ -30,7 +33,7 @@ As configurações da v10d apontam para estas pastas anteriores:
 - `politicas_ab_20260918`: valores divulgados (`disclosed_values`).
 - `continuidade_fundamentos_B_20260918`, `recuperacao_cobertura_B_20260926`, `fundamentos_abrangente_B_20260918` e `lacunas_fundamentos_B_20260918`: evidência de precisão documentada (`precision_evidence`). Além disso, `continuidade_fundamentos_B_20260918/excel_aux_mestrado` alimenta a aba Empresas do Excel.
 
-Antes de mover ou apagar qualquer pasta aqui, procure o nome dela nas configurações vigentes (`data/audits/v10d_20261001/*.json`) e nos manifestos. Ver também [retenção](../../docs/operacao/RETENCAO.md).
+Antes de mover ou apagar qualquer pasta aqui, procure o nome dela nas configurações vigentes (`data/audits/v10f_20261002/*.json`, que ainda leem insumos da v10d, v10b e anteriores) e nos manifestos. Ver também [retenção](../../docs/operacao/RETENCAO.md).
 
 ## Bases de comparação
 

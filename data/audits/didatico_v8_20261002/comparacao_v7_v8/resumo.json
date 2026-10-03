@@ -1,0 +1,98 @@
+{
+  "v7": {
+    "linhas": 6378,
+    "companhias": 187
+  },
+  "v8": {
+    "linhas": 7380,
+    "companhias": 230,
+    "linhas_b3": 982,
+    "companhias_com_linhas_b3": 47,
+    "companhias_so_com_b3": 43
+  },
+  "linhas_em_ambas": 6377,
+  "so_v7": 1,
+  "so_v8": 1003,
+  "so_v7_por_data": [
+    {
+      "formation_date": "2026-06-30 00:00:00",
+      "len": 1
+    }
+  ],
+  "so_v8_por_fonte": [
+    {
+      "price_source": "b3_cotahist_total_return",
+      "len": 982
+    },
+    {
+      "price_source": "yahoo_chart_adjusted_close",
+      "len": 21
+    }
+  ],
+  "mantidas_ate_2026_03_31_colunas_diferentes": [
+    "eligible_count",
+    "best_other_class_ticker",
+    "best_other_class_volume_ratio",
+    "alt_ticker",
+    "alt_share_class",
+    "alt_provider_symbol",
+    "alt_differs",
+    "alt_return_status_3m",
+    "alt_exit_traded_3m",
+    "return_volume_first_pct"
+  ],
+  "data_2026_06_30": {
+    "v7_linhas": 169,
+    "v8_linhas": 168,
+    "v7_referencias": [
+      {
+        "reference_date": "2025-12-31",
+        "len": 169
+      }
+    ],
+    "v8_referencias": [
+      {
+        "reference_date": "2026-03-31",
+        "len": 166
+      },
+      {
+        "reference_date": "2025-12-31",
+        "len": 2
+      }
+    ],
+    "v7_idade_mediana_dias": 181.0,
+    "v8_idade_mediana_dias": 91.0
+  },
+  "retorno_pct": {
+    "yahoo": {
+      "n": 6398,
+      "media": 3.435474899926967,
+      "mediana": 0.9573741287934534,
+      "dp": 26.718297049334886
+    },
+    "b3": {
+      "n": 982,
+      "media": 3.7997763911805853,
+      "mediana": 1.9208989773312646,
+      "dp": 24.364883401058755
+    }
+  },
+  "cdi_pct_na_janela": {
+    "n": 7380,
+    "media": 2.4262745452700596,
+    "mediana": 2.6758356383728366,
+    "dp": 0.913212401331642
+  },
+  "excesso_cdi_pct": {
+    "n": 7380,
+    "media": 1.0576751601326602,
+    "mediana": -1.3866068408527554,
+    "dp": 26.486765576088718
+  },
+  "cdi_ausente": 0,
+  "amostra_comum_ampliado": {
+    "v7": 6285,
+    "v8": 7269,
+    "v8_b3": 965
+  }
+}

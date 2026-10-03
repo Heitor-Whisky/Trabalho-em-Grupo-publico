@@ -1,0 +1,84 @@
+gretl versão 2026b
+Copyright Ramu Ramanathan, Allin Cottrell e Riccardo "Jack" Lucchetti
+Este software é livre e TOTALMENTE SEM GARANTIA
+Sessão atual: 2026-10-03 06:42
+? run abrir_no_gretl.inp
+ C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo\data\exports\mestrado_didatico_v8_20261002\abrir_no_gretl.inp
+# Executar a partir da pasta desta entrega; não estima regressão.
+? open "base_gretl.csv" --quiet
+Lido o arquivo de dados C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo\data\exports\mestrado_didatico_v8_20261002\base_gretl.csv
+? scalar input_rows = $nobs
+O escalar input_rows foi gerado = 7380
+? setobs firm_id time_id --panel-vars
+pad_panel_dataset: n*T = 230*54 = 12420 but dset->n = 7380
+Intervalo completo dos dados: 1:01 - 230:54 (n = 12420)
+
+? scalar usable = sum(!missing(ret3m_w))
+O escalar usable foi gerado = 7380
+? scalar common = sum(complete_expanded)
+O escalar common foi gerado = 7269
+? series b3 = (price_source == "b3_cotahist_total_return")
+A série b3 (ID 89) foi gerada
+? scalar b3_rows = sum(b3)
+O escalar b3_rows foi gerado = 982
+? scalar b3_common = sum(b3 && complete_expanded)
+O escalar b3_common foi gerado = 965
+? scalar vol_diff = sum(vol_differs)
+O escalar vol_diff foi gerado = 995
+INPUT_ROWS=7380
+USABLE_ROWS=7380
+COMMON_SAMPLE_ROWS=7269
+B3_SOURCED_ROWS=982
+B3_SOURCED_COMMON_ROWS=965
+VOLUME_FIRST_DIFFERENT_ROWS=995
+PANEL_ROWS=12420
+# Modelo básico e ampliado; a amostra comum aos dois é complete_expanded == 1.
+? summary ret3m_w roa_w eq_assets_w ln_assets --simple
+
+                   Média     Mediana        D.P.         Mín         Máx
+ret3m_w           3,1969      1,0856      24,281     -68,692      162,53
+roa_w             4,2215      4,3137      8,5807     -63,786      61,971
+eq_assets_w       42,476      43,051      20,595     -103,63      91,689
+ln_assets         22,636      22,547      1,6384      17,150      27,851
+
+? summary cfo_assets_w growth_w debt_assets_w cash_assets_w \
+  turnover_w --simple
+
+                     Média     Mediana        D.P.         Mín         Máx
+cfo_assets_w        7,5379      7,5345      8,8756     -74,913      65,390
+growth_w            14,616      9,1196      73,816     -88,050      3717,2
+debt_assets_w       28,856      28,515      17,640      0,0000      87,961
+cash_assets_w       8,7310      6,9685      7,5858  0,00063287      43,184
+turnover_w         0,64042     0,55085     0,43119      0,0000      3,5623
+
+# Alternativas: excesso ao Ibovespa e ao CDI, winsorização 2,5/97,5 e papel mais negociado.
+? summary exc3m_w exccdi3m_w cdi3m_pct ibov3m_pct ret3m_w25 \
+  ret3m_vol_w --simple
+
+                   Média     Mediana        D.P.         Mín         Máx
+exc3m_w          0,26380     -1,6312      20,737     -66,904      148,58
+exccdi3m_w       0,77059     -1,3866      24,356     -69,689      161,29
+cdi3m_pct         2,4263      2,6758     0,91321     0,47164      3,6475
+ibov3m_pct        2,9331      4,7926      11,983     -38,418      33,944
+ret3m_w25         3,0096      1,0762      23,164     -66,658      114,63
+ret3m_vol_w       3,1519      1,0630      24,319     -68,692      162,53
+
+# Sensibilidade: sem os retornos da série B3 (papéis sem série no Yahoo).
+? smpl b3 == 0 --restrict
+Conjunto de dados completo: 12420 observações
+Amostra atual: 6398 observações
+? summary ret3m_w --simple
+
+Estatísticas descritivas, usando as observações 1 - 6398
+para a variável 'ret3m_w' (6398 observações válidas)
+
+  Média                 3,17110
+  Mínimo               -68,6915
+  Máximo                162,531
+  Desvio padrão         24,5931
+  Obs. ausentes               0
+
+? smpl full
+Intervalo completo dos dados: 1:01 - 230:54 (n = 12420)
+
+Feito

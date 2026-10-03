@@ -26,6 +26,21 @@ Resultado: 6.209 observações de 187 companhias (12 a mais, nenhuma perdida), a
 
 A [v7](../../data/exports/mestrado_didatico_v7_20261002/LEIA_ME_BASE_DIDATICA_V7.md) acrescenta à v6 a data de formação de 30/06/2026 (marcada, porque o painel ainda não tem os ITR de 2026) e o retorno do papel mais negociado como sensibilidade à regra ON. Resultado: 6.378 observações, 187 companhias, teste de 2020 em diante com 3.798 linhas. Ficam para as próximas etapas, a pedido do pesquisador: série livre de risco (CDI/Selic), COTAHIST completa para as companhias deslistadas, ITR de 2026 no painel e o script de estimação e avaliação fora da amostra.
 
+## Quarta rodada (03/10/2026): base v8
+
+A [v8](../../data/exports/mestrado_didatico_v8_20261002/LEIA_ME_BASE_DIDATICA_V8.md) executa os itens que tinham ficado para depois, exceto o script de estimação:
+- **CDI:** retorno livre de risco da janela e retorno em excesso ao CDI.
+- **ITR de 2026 no painel** ([v10f](../../data/exports/v10f_20261002/LEIA_ME_V10F.md)): os valores point-in-time até 2025 ficam idênticos aos da v10d. Em 30/06/2026 a informação usada passa a ser o 1º trimestre de 2026 em 166 das 168 linhas, com idade mediana de 91 dias, contra 181 antes.
+- **Viés de sobrevivência:** os 132 papéis sem série no Yahoo, quase todos de empresas que saíram da bolsa, ganham uma série de retorno total da B3 (COTAHIST + proventos da B3); 64 deles têm algum retorno observado na formação, e 56 (de 47 companhias) entram na base final. Contra o Yahoo, nas janelas da v7 com as duas fontes, a correlação é de 0,9987, e 97,2% das janelas diferem até 1 ponto percentual. Eventos sem valor conhecido interrompem a série (sem imputação).
+
+**Resultado:** 7.380 observações de 230 companhias. A amostra comum aos dois modelos tem 7.269 linhas, e o teste de 2020 em diante tem 4.128. São 982 linhas com retorno da B3, de 47 companhias, das quais 43 não estavam na v7.
+
+**Cenário de controle:** `sem_retornos_b3` volta essencialmente à amostra da v7, com 6.377 linhas (refaz também a maturação sem a série da B3; só retirar as linhas B3 deixa 6.398).
+
+**Ainda fica de fora:** o retorno da última janela de uma empresa que deixa de negociar no meio dela (retorno de deslistagem). Esse retorno não é imputado.
+
+**Próximo passo:** o script de estimação e avaliação fora da amostra.
+
 ## Resumo
 
 | Requisito | Situação na v4 | Ajuste indispensável | Custo |

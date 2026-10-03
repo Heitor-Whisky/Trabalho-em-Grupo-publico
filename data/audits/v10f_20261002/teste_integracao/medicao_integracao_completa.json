@@ -1,0 +1,9 @@
+{
+  "polars_threads": 20,
+  "free_at_start_gb": 24.5,
+  "min_free_gb": 14.9,
+  "peak_rss_gb": 8.2,
+  "seconds": 1453,
+  "observations": 14565,
+  "rows": 2126490
+}

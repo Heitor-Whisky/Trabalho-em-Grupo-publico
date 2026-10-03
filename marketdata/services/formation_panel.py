@@ -12,6 +12,7 @@ from pathlib import Path
 
 import polars as pl
 
+from marketdata.services.b3_total_return import fill_calendar
 from marketdata.services.liquidity import year_before
 from marketdata.utils.files import compute_file_sha256
 
@@ -27,6 +28,7 @@ MARKET_TYPES = {"instrument_id": pl.String, "ticker": pl.String, "isin": pl.Stri
                 "expected_sessions": pl.Int64, "covered_sessions": pl.Int64, "traded_sessions": pl.Int64,
                 "occurrence_start": pl.String, "occurrence_end": pl.String}
 DEFAULT_CLASS_PRIORITY = [["ON"], ["PN", "PNA", "PNB", "PNC", "PND"], ["UNT"]]
+PRIMARY_SOURCE = "yahoo_chart_adjusted_close"
 REASONS = ["on_selected", "pn_fallback", "unit_fallback", "below_threshold", "history_incomplete", "no_yahoo_series", "no_listed_candidate"]
 
 
@@ -121,37 +123,56 @@ def build_returns(formation, prices, calendar, sources=None, label="3m", months=
     adjusted close and positive provider volume; otherwise the return is unavailable.
 
     ``benchmark`` (daily bars of one index) adds its return over the same entry and exit
-    dates and the excess return; the index needs adjusted closes, not volume."""
-    bars = prices.select("provider_symbol", "date", "adjusted_close", "close", "volume")
+    dates and the excess return; the index needs adjusted closes, not volume.
+
+    Prices with ``price_source`` and ``adjustment_segment`` columns (supplementary series)
+    carry each symbol's source into the endpoint price sources, and a return whose ends lie
+    in different adjustment segments is unavailable (``adjustment_break_in_window``)."""
+    segmented = "adjustment_segment" in prices.columns
+    bars = prices.select("provider_symbol", "date", "adjusted_close", "close", "volume", *(["adjustment_segment"] if segmented else []))
     f = formation.select(KEY + ["next_formation_date", "instrument_id", "provider_symbol"]).with_columns(
         (pl.col("formation_date") + pl.duration(days=1)).alias("_after"))
     f = _asof_forward(f, "_after", calendar, "entry")
     f = _asof_forward(f, "next_formation_date", calendar, "exit")
     for end in ["entry", "exit"]:
-        f = f.join(bars.rename({"date": end, "adjusted_close": end + "_adjusted", "close": end + "_close", "volume": end + "_volume"}),
+        f = f.join(bars.rename({"date": end, "adjusted_close": end + "_adjusted", "close": end + "_close", "volume": end + "_volume",
+                                **({"adjustment_segment": end + "_segment"} if segmented else {})}),
                    on=["provider_symbol", end], how="left")
     adjusted_ok = (pl.col("entry_adjusted") > 0) & (pl.col("exit_adjusted") > 0) & pl.col("entry_adjusted").is_finite() & pl.col("exit_adjusted").is_finite()
+    same_segment = (pl.col("entry_segment") == pl.col("exit_segment")).fill_null(False) if segmented else pl.lit(True)
     f = f.with_columns(
         pl.col("next_formation_date").alias("target"),
         (pl.col("entry_volume") > 0).fill_null(False).alias("entry_traded"),
         (pl.col("exit_volume") > 0).fill_null(False).alias("exit_traded"),
-        adjusted_ok.fill_null(False).alias("technical_available"))
+        adjusted_ok.fill_null(False).alias("_adjusted_ok"),
+        (adjusted_ok & same_segment).fill_null(False).alias("technical_available"))
     f = f.with_columns(
         pl.when(pl.col("technical_available")).then(pl.col("exit_adjusted") / pl.col("entry_adjusted") - 1).alias("return_yahoo_adj"),
         pl.when(pl.col("provider_symbol").is_null()).then(pl.lit("no_instrument"))
         .when(pl.col("exit").is_null() | pl.col("entry").is_null()).then(pl.lit("window_not_complete_in_calendar"))
-        .when(~pl.col("technical_available")).then(pl.lit("adjusted_close_missing_at_endpoint"))
+        .when(~pl.col("_adjusted_ok")).then(pl.lit("adjusted_close_missing_at_endpoint"))
+        .when(~pl.col("technical_available")).then(pl.lit("adjustment_break_in_window"))
         .when(~(pl.col("entry_traded") & pl.col("exit_traded"))).then(pl.lit("observed_without_volume_at_endpoint"))
         .otherwise(pl.lit("observed")).alias("return_status"),
         pl.lit(months).alias("horizon_months"),
-        pl.lit("yahoo_chart_adjusted_close").alias("entry_price_source"),
-        pl.lit("yahoo_chart_adjusted_close").alias("exit_price_source")).drop("_after", "entry_volume", "exit_volume")
+        pl.lit(PRIMARY_SOURCE).alias("entry_price_source"),
+        pl.lit(PRIMARY_SOURCE).alias("exit_price_source")).drop("_after", "entry_volume", "exit_volume", "_adjusted_ok")
+    if "price_source" in prices.columns:
+        source = prices.select("provider_symbol", "price_source").unique()
+        if source["provider_symbol"].is_duplicated().any():
+            raise ValueError("Symbol with more than one price source")
+        f = f.drop("entry_price_source", "exit_price_source").join(source, on="provider_symbol", how="left").with_columns(
+            pl.col("price_source").alias("entry_price_source"), pl.col("price_source").alias("exit_price_source")).drop("price_source")
+    if segmented:
+        f = f.drop("entry_segment", "exit_segment")
     if sources is not None:
         s = sources.select("provider_symbol", pl.col("snapshot").alias("entry_snapshot"), pl.col("chart_sha256").alias("entry_chart_sha256"))
         f = f.join(s, on="provider_symbol", how="left").with_columns(
             pl.col("entry_snapshot").alias("exit_snapshot"), pl.col("entry_chart_sha256").alias("exit_chart_sha256"))
     names = ["entry", "target", "exit", "return_yahoo_adj", "entry_adjusted", "exit_adjusted", "entry_close", "exit_close",
              "technical_available", "entry_traded", "exit_traded", "return_status"]
+    if "price_source" in prices.columns:
+        names += ["entry_price_source"]
     if benchmark is not None:
         symbol = benchmark["provider_symbol"].unique().to_list()
         if len(symbol) != 1:
@@ -311,8 +332,24 @@ def beyond_panel_horizon(formation, panel):
     return formation.with_columns(pl.col("formation_date").replace_strict(flag, return_dtype=pl.Boolean).alias("beyond_panel_reference_horizon"))
 
 
+SUPPLEMENTARY = ["provider_symbol", "date", "close", "adjusted_close", "volume", "price_source", "adjustment_segment"]
+
+
+def with_supplementary(prices, supplementary, calendar):
+    """Provider prices plus supplementary daily series (e.g. B3 total-return series for
+    instruments without a provider series), filled to the market calendar; the calendar
+    itself comes from the provider prices only. Symbols must not overlap."""
+    overlap = set(prices["provider_symbol"].unique().to_list()) & set(supplementary["provider_symbol"].unique().to_list())
+    if overlap:
+        raise ValueError("Supplementary symbols already in provider prices: " + ", ".join(sorted(overlap)[:5]))
+    extra = fill_calendar(supplementary.select(SUPPLEMENTARY), calendar, outside="drop").select(SUPPLEMENTARY)
+    primary = prices.with_columns(pl.lit(PRIMARY_SOURCE).alias("price_source"), pl.lit(0, pl.Int64).alias("adjustment_segment"))
+    return pl.concat([primary, extra.with_columns(pl.col("adjustment_segment").cast(pl.Int64), pl.col("volume").cast(primary.schema["volume"]))],
+                     how="diagonal_relaxed")
+
+
 def assemble(panel, prices, dates, maximum_age_days, minimum_symbols, sources=None, candidates=None, policy=None, benchmark_symbol=None, extras=None,
-             flag_horizon=False, risk_free=None):
+             flag_horizon=False, risk_free=None, supplementary=None):
     benchmark = None
     if benchmark_symbol:
         benchmark = prices.filter(pl.col("provider_symbol") == benchmark_symbol)
@@ -323,6 +360,10 @@ def assemble(panel, prices, dates, maximum_age_days, minimum_symbols, sources=No
     if flag_horizon:
         formation = beyond_panel_horizon(formation, panel)
     calendar = market_calendar(prices, minimum_symbols)
+    if supplementary is not None:
+        prices = with_supplementary(prices, supplementary, calendar)
+    if extras is not None:
+        extras["prices"] = prices
     alternative = None
     if candidates is not None:
         # Instrument and liquidity measured at the formation date from provider bars; the
@@ -363,10 +404,17 @@ def execute(config_path):
     out = resolve(cfg["output"])
     if (out / "manifest.json").exists():
         raise ValueError("Output exists; choose a new directory")
-    inputs = {k: resolve(cfg["inputs"][k]) for k in ["panel", "prices", "sources", "candidates", "risk_free"] if k in cfg["inputs"]}
+    inputs = {k: resolve(cfg["inputs"][k]) for k in ["panel", "prices", "sources", "candidates", "risk_free", "supplementary_prices"] if k in cfg["inputs"]}
     panel = pl.read_parquet(inputs["panel"])
     prices = pl.read_parquet(inputs["prices"])
     sources = pl.read_csv(inputs["sources"]) if "sources" in inputs else None
+    supplementary = pl.read_parquet(inputs["supplementary_prices"]) if "supplementary_prices" in inputs else None
+    if supplementary is not None and sources is not None:
+        # Provenance of supplementary symbols: the series file itself.
+        rows = supplementary.select("provider_symbol").unique().sort("provider_symbol").with_columns(
+            pl.lit("observed").alias("status"), pl.lit(str(Path(cfg["inputs"]["supplementary_prices"]))).alias("snapshot"),
+            pl.lit(compute_file_sha256(inputs["supplementary_prices"])).alias("chart_sha256"), pl.lit(None, pl.String).alias("obtained_at"))
+        sources = pl.concat([sources, rows.select(sources.columns).cast(sources.schema)])
     dates = formation_dates(date.fromisoformat(cfg["formation_start"]), date.fromisoformat(cfg["formation_end"]))
     policy = cfg.get("instrument_policy")
     candidates = load_candidates(inputs["candidates"]) if policy else None
@@ -374,7 +422,8 @@ def execute(config_path):
     merged, returns, calendar = assemble(panel, prices, dates, cfg["maximum_statement_age_days"], cfg["minimum_symbols_per_day"], sources,
                                          candidates=candidates, policy=policy, benchmark_symbol=cfg.get("benchmark_symbol"), extras=extras,
                                          flag_horizon=bool(cfg.get("flag_beyond_panel_horizon")),
-                                         risk_free=(pl.read_parquet(inputs["risk_free"]).rename({cfg["risk_free_rate_column"]: "rate"}) if "risk_free" in inputs else None))
+                                         risk_free=(pl.read_parquet(inputs["risk_free"]).rename({cfg["risk_free_rate_column"]: "rate"}) if "risk_free" in inputs else None),
+                                         supplementary=supplementary)
     out.mkdir(parents=True)
     merged.write_parquet(out / "painel_formacao.parquet", compression="zstd")
     returns.write_parquet(out / "retornos_formacao.parquet", compression="zstd")
@@ -389,7 +438,7 @@ def execute(config_path):
         merged.select(KEY + ["reference_date", "selection_reason", "share_class", "ticker", "provider_symbol", "predecessor_ticker", "presence",
                              "mean_daily_volume", "candidate_count", "eligible_count", "best_other_class_ticker", "best_other_class_volume_ratio",
                              "v10d_ticker", "return_status_3m"]).write_csv(out / "selecao_instrumentos.csv")
-        seen = set(prices["provider_symbol"].unique().to_list())
+        seen = set(extras["prices"]["provider_symbol"].unique().to_list())
         missing = candidates.filter(~pl.col("provider_symbol").is_in(sorted(seen)))
         missing.select("company_id", "ticker", "share_class", "provider_symbol", "valid_from", "valid_to", "predecessor_ticker").write_csv(out / "instrumentos_sem_yahoo.csv")
     by_date.write_csv(out / "por_data.csv")
@@ -401,6 +450,10 @@ def execute(config_path):
                **({"selection_reason": merged.group_by("selection_reason").len().sort("len", descending=True).to_dicts(),
                    "selected_share_class": merged.filter(pl.col("selection_status") == "selected").group_by("share_class").len().sort("share_class").to_dicts(),
                    "candidates_without_yahoo_series": missing.height} if policy else {}),
+               **({"supplementary_symbols": supplementary["provider_symbol"].n_unique(),
+                   "selected_rows_by_price_source": merged.filter(pl.col("selection_status") == "selected").group_by("entry_price_source_3m").len().sort("entry_price_source_3m").to_dicts(),
+                   "observed_returns_by_price_source": merged.filter(pl.col("return_status_3m") == "observed").group_by("entry_price_source_3m").len().sort("entry_price_source_3m").to_dicts()}
+                  if supplementary is not None else {}),
                **({"benchmark_missing_windows": int((~merged["benchmark_available_3m"].fill_null(False)).sum())} if cfg.get("benchmark_symbol") else {}),
                **({"alternative_differs_rows": int(merged["alt_differs"].sum()),
                    "alternative_share_class": merged.filter(pl.col("alt_instrument_id").is_not_null()).group_by("alt_share_class").len().sort("alt_share_class").to_dicts()}

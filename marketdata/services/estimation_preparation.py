@@ -98,6 +98,10 @@ def prepare_frame(panel, metadata, cfg):
     if endpoints:d['endpoints_observed']=d[endpoints[0]].eq(True)&d[endpoints[1]].eq(True)
     else:d['b3_both_endpoints']=d[f'entry_b3_business_observed_{h}m'].eq(True)&d[f'exit_b3_business_observed_{h}m'].eq(True)
     d['return_source']='Yahoo Adjusted Close; cash distributions not added again'
+    if f'entry_price_source_{h}m' in d.columns:
+        # Panels with supplementary series (B3 total return for instruments without a provider series).
+        d['price_source']=d[f'entry_price_source_{h}m']
+        d.loc[d.price_source.eq('b3_cotahist_total_return'),'return_source']='B3 COTAHIST close with B3 cash and share events (total return)'
     d['return_direction']='future'
     d['horizon_months']=h
     d['return_available']=_finite(d.return_raw)&d[f'technical_available_{h}m'].eq(True)

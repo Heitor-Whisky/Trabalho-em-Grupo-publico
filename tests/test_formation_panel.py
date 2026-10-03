@@ -210,3 +210,51 @@ def test_assemble_with_policy_and_benchmark():
     # Without the policy keys the original path runs: v10d instrument and the Yahoo span as occurrence.
     plain, _, _ = assemble(panel, v6_prices().filter(pl.col("provider_symbol") != "^BVSP"), [date(2022, 3, 31)], 365, 1)
     assert "selection_reason" not in plain.columns and "benchmark_return_3m" not in plain.columns and "cotahist_occurrence_start" in plain.columns
+
+
+def test_supplementary_series_fill_calendar_carry_source_and_break_windows():
+    """B3 series for a candidate without provider bars: calendar from provider prices only, days
+    without trades filled with volume 0, price source carried, and windows across an adjustment
+    break unavailable."""
+    from marketdata.services.formation_panel import with_supplementary
+    obs = []
+    for company in ["A", "B"]:
+        obs += [observation(company, "2021-12-31", "2022-03-20"), observation(company, "2022-03-31", "2022-05-10")]
+    panel = pl.DataFrame(obs, infer_schema_length=None)
+    base = v6_prices().filter(pl.col("provider_symbol") != "BBB4.SA")
+    days = sorted(base.filter(pl.col("provider_symbol") == "AAA3.SA")["date"].to_list())
+    rows = [dict(provider_symbol="BBB4.B3", date=d, close=10.0, adjusted_close=10.0 + i * 0.01, volume=10, price_source="b3_cotahist_total_return",
+                 adjustment_segment=0 if d < date(2022, 8, 1) else 1)
+            for i, d in enumerate(days) if d.weekday() != 2 or d < date(2021, 6, 1)]  # no Wednesday trades after 2021-06
+    # Plus one B3 bar on a day the provider calendar lacks (a Sunday here): dropped.
+    supplementary = pl.DataFrame(rows + [dict(provider_symbol="BBB4.B3", date=date(2022, 5, 1), close=10.0, adjusted_close=10.0, volume=10,
+                                              price_source="b3_cotahist_total_return", adjustment_segment=0)]).sort("date")
+    candidates = v6_candidates().with_columns(pl.when(pl.col("ticker") == "BBB4").then(pl.lit("BBB4.B3")).otherwise(pl.col("provider_symbol")).alias("provider_symbol"))
+    cal = market_calendar(base.filter(pl.col("provider_symbol") != "^BVSP"), 1)
+    combined = with_supplementary(base.filter(pl.col("provider_symbol") != "^BVSP"), supplementary, cal)
+    b3 = combined.filter(pl.col("provider_symbol") == "BBB4.B3")
+    late_wednesdays = b3.filter((pl.col("date").dt.weekday() == 3) & (pl.col("date") >= date(2021, 6, 1)))
+    assert date(2022, 5, 1) not in b3["date"].to_list() and late_wednesdays.height > 50 and late_wednesdays["volume"].max() == 0
+    assert combined.filter(pl.col("provider_symbol") == "AAA3.SA")["price_source"].unique().to_list() == ["yahoo_chart_adjusted_close"]
+    with pytest.raises(ValueError, match="already in provider prices"):
+        with_supplementary(base, supplementary.with_columns(pl.lit("AAA3.SA").alias("provider_symbol")), cal)
+    extras = {}
+    merged, returns, calendar = assemble(panel, base, [date(2022, 3, 31), date(2022, 6, 30)], 365, 1, candidates=candidates, policy={},
+                                         benchmark_symbol="^BVSP", extras=extras, supplementary=supplementary)
+    assert calendar["date"].to_list() == cal["date"].to_list()
+    b = {r["formation_date"]: r for r in merged.filter(pl.col("company_id") == "B").iter_rows(named=True)}
+    # Wednesdays without trades: presence 0.8 for the B3 PN, below the 95% threshold -> no instrument.
+    assert b[date(2022, 3, 31)]["selection_reason"] == "below_threshold"
+    a = merged.filter(pl.col("company_id") == "A").row(0, named=True)
+    assert a["entry_price_source_3m"] == "yahoo_chart_adjusted_close" and a["return_status_3m"] == "observed"
+    # Same series, traded every day: selected, observed in the first window, break in the second.
+    full = pl.DataFrame([dict(r) for r in rows] + [dict(provider_symbol="BBB4.B3", date=d, close=10.0, adjusted_close=10.0, volume=10,
+                                                        price_source="b3_cotahist_total_return", adjustment_segment=0 if d < date(2022, 8, 1) else 1)
+                                                   for d in days if d.weekday() == 2 and d >= date(2021, 6, 1)]).sort("date")
+    merged, _, _ = assemble(panel, base, [date(2022, 3, 31), date(2022, 6, 30)], 365, 1, candidates=candidates, policy={}, benchmark_symbol="^BVSP",
+                            supplementary=full)
+    b = {r["formation_date"]: r for r in merged.filter(pl.col("company_id") == "B").iter_rows(named=True)}
+    assert b[date(2022, 3, 31)]["provider_symbol"] == "BBB4.B3" and b[date(2022, 3, 31)]["return_status_3m"] == "observed"
+    assert b[date(2022, 3, 31)]["entry_price_source_3m"] == "b3_cotahist_total_return"
+    assert b[date(2022, 6, 30)]["return_status_3m"] == "adjustment_break_in_window" and b[date(2022, 6, 30)]["return_yahoo_adj_3m"] is None
+    assert not b[date(2022, 6, 30)]["technical_available_3m"]

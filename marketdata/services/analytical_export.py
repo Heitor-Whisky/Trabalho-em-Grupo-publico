@@ -45,6 +45,37 @@ def export_bytes(frame,format='parquet'):
     return flat.write_csv().encode('utf-8-sig')
 
 
+WRITE = dict(compression='zstd', row_group_size=2048, data_page_size=1024*1024)
+
+
+def _write_by_company(frame, companies, path):
+    """Write a lazy frame one company at a time, in the given company order (each company's rows
+    keep their order). Detailed lineage is tens of GB uncompressed and the streaming sink holds
+    much of it in memory; here memory is bounded by the largest company. Same rows and columns."""
+    import pyarrow.parquet as pq
+    schema = frame.collect_schema()
+    dictionary = [c for c, t in schema.items() if isinstance(t, (pl.Categorical, pl.Enum))]
+    if dictionary:
+        raise ValueError('Dictionary-encoded columns are not written by company: ' + ', '.join(dictionary))
+    if frame.select(pl.col('company_id').is_null().any()).collect().item():
+        raise ValueError('Analytical rows without company_id')
+    writer = None
+    try:
+        for company in companies:
+            part = frame.filter(pl.col('company_id') == company).collect()
+            if not part.height:
+                continue
+            table = part.select(list(schema)).cast(dict(schema)).to_arrow(compat_level=pl.CompatLevel.oldest())
+            if writer is None:
+                writer = pq.ParquetWriter(path, table.schema, compression=WRITE['compression'], data_page_size=WRITE['data_page_size'])
+            writer.write_table(table, row_group_size=WRITE['row_group_size'])
+    finally:
+        if writer is not None:
+            writer.close()
+    if writer is None:
+        frame.head(0).collect().write_parquet(path, compression=WRITE['compression'])
+
+
 def integrate_analytical(current, previous, long_output, wide_output, dependency_contract=None):
     """Join observations only with matching cutoff/document; namespace collisions.
 
@@ -94,19 +125,20 @@ def integrate_analytical(current, previous, long_output, wide_output, dependency
         frames.append(old)
     combined=pl.concat(frames,how='diagonal_relaxed')
     for p in outputs:p.parent.mkdir(parents=True,exist_ok=True)
-    temporary=outputs[0].with_suffix('.partial.parquet');combined.sink_parquet(temporary,compression='zstd',row_group_size=2048,data_page_size=1024*1024);temporary.replace(outputs[0])
+    companies=observations['company_id'].unique().sort().to_list()
+    temporary=outputs[0].with_suffix('.partial.parquet');_write_by_company(combined,companies,temporary);temporary.replace(outputs[0])
     if dependency_contract:
         from marketdata.services.analytical_contract import apply_contract
         directory=outputs[0].parent/'integration_partitions'
         directory.mkdir(exist_ok=True)
         receipts=[];partitions=[]
-        for company in observations['company_id'].unique().sort():
+        for company in companies:
             part,changes=apply_contract(pl.scan_parquet(outputs[0]).filter(pl.col('company_id')==company).collect(),dependency_contract)
             # Bounded pages: one company's lineage can exceed the 2 GiB Parquet page limit.
             dest=directory/(company+'.parquet');part.write_parquet(dest,compression='zstd',row_group_size=2048,data_page_size=1024*1024)
             partitions.append(dest);receipts.append(changes)
         temporary=outputs[0].with_suffix('.partial.parquet')
-        pl.concat([pl.scan_parquet(p) for p in partitions],how='diagonal_relaxed').sink_parquet(temporary,compression='zstd',row_group_size=2048,data_page_size=1024*1024)
+        _write_by_company(pl.concat([pl.scan_parquet(p) for p in partitions],how='diagonal_relaxed'),companies,temporary)
         temporary.replace(outputs[0])
         pl.concat(receipts,how='diagonal_relaxed').write_parquet(outputs[0].parent/'integration_recipe_changes.parquet')
     values=pl.read_parquet(outputs[0],columns=keys+['variable','value'])

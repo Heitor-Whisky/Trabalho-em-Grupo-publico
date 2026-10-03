@@ -1,0 +1,6 @@
+{
+  "source_partitions": "restated_completo2/regeneracao/integration_partitions",
+  "output": "restated_completo2/reintegrado",
+  "contract": "../v10d_20261001/dependency_contract_v10d.json",
+  "workers": 4
+}

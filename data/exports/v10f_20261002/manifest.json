@@ -1,0 +1,612 @@
+{
+  "release": "v10f",
+  "created_at": "2026-10-03T09:40:31.581139+00:00",
+  "rows": 14565,
+  "companies": 277,
+  "columns": 398,
+  "new_rows_2026": 459,
+  "new_rows_by_reference": [
+    {
+      "reference_date": "2026-03-31",
+      "len": 232
+    },
+    {
+      "reference_date": "2026-05-31",
+      "len": 1
+    },
+    {
+      "reference_date": "2026-06-30",
+      "len": 226
+    }
+  ],
+  "new_rows_null_external_columns": [
+    "selection_knowledge_date",
+    "instrument_id",
+    "ticker",
+    "isin",
+    "selection_status",
+    "selection_reason",
+    "calculable_candidates",
+    "candidate_count",
+    "presence",
+    "calculable",
+    "full_history",
+    "coverage_fraction",
+    "mean_daily_volume",
+    "effective_calendar_days",
+    "max_no_trade_run",
+    "total_volume",
+    "total_trades",
+    "cutoff",
+    "liquidity_50",
+    "liquidity_80",
+    "liquidity_95",
+    "provider_symbol",
+    "occurrence_start",
+    "occurrence_end",
+    "return_yahoo_adj_3m",
+    "entry_3m",
+    "target_3m",
+    "exit_3m",
+    "entry_adjusted_3m",
+    "exit_adjusted_3m",
+    "return_status_3m",
+    "elapsed_calendar_days_3m",
+    "return_extreme_review_3m",
+    "quality_alerts_3m",
+    "reasons_3m",
+    "price_primary_3m",
+    "primary_3m",
+    "technical_available_3m",
+    "off_calendar_rows_in_path_3m",
+    "entry_b3_business_observed_3m",
+    "exit_b3_business_observed_3m",
+    "return_yahoo_adj_6m",
+    "entry_6m",
+    "target_6m",
+    "exit_6m",
+    "entry_adjusted_6m",
+    "exit_adjusted_6m",
+    "return_status_6m",
+    "elapsed_calendar_days_6m",
+    "return_extreme_review_6m",
+    "quality_alerts_6m",
+    "reasons_6m",
+    "price_primary_6m",
+    "primary_6m",
+    "technical_available_6m",
+    "off_calendar_rows_in_path_6m",
+    "entry_b3_business_observed_6m",
+    "exit_b3_business_observed_6m",
+    "return_yahoo_adj_12m",
+    "entry_12m",
+    "target_12m",
+    "exit_12m",
+    "entry_adjusted_12m",
+    "exit_adjusted_12m",
+    "return_status_12m",
+    "elapsed_calendar_days_12m",
+    "return_extreme_review_12m",
+    "quality_alerts_12m",
+    "reasons_12m",
+    "price_primary_12m",
+    "primary_12m",
+    "technical_available_12m",
+    "off_calendar_rows_in_path_12m",
+    "entry_b3_business_observed_12m",
+    "exit_b3_business_observed_12m",
+    "window_start",
+    "window_end",
+    "effective_start",
+    "effective_end",
+    "expected_sessions",
+    "covered_sessions",
+    "traded_sessions"
+  ],
+  "restated_rows": 15653,
+  "late_refiled_documents": 46,
+  "previous_keys_pit_identical_to_v10d": true,
+  "delivery_columns_changed_on_previous_keys": [
+    {
+      "column": "revenue_quarter_restated",
+      "changed_previous_keys": 23,
+      "by_reference_year": [
+        {
+          "year": "2025",
+          "len": 23
+        }
+      ]
+    },
+    {
+      "column": "ebit_quarter_restated",
+      "changed_previous_keys": 34,
+      "by_reference_year": [
+        {
+          "year": "2025",
+          "len": 34
+        }
+      ]
+    },
+    {
+      "column": "net_income_total_quarter_restated",
+      "changed_previous_keys": 28,
+      "by_reference_year": [
+        {
+          "year": "2025",
+          "len": 28
+        }
+      ]
+    },
+    {
+      "column": "net_income_owners_quarter_restated",
+      "changed_previous_keys": 26,
+      "by_reference_year": [
+        {
+          "year": "2025",
+          "len": 26
+        }
+      ]
+    },
+    {
+      "column": "cfo_quarter_restated",
+      "changed_previous_keys": 84,
+      "by_reference_year": [
+        {
+          "year": "2025",
+          "len": 84
+        }
+      ]
+    },
+    {
+      "column": "revenue_ttm_restated",
+      "changed_previous_keys": 37,
+      "by_reference_year": [
+        {
+          "year": "2025",
+          "len": 37
+        }
+      ]
+    },
+    {
+      "column": "ebit_ttm_restated",
+      "changed_previous_keys": 54,
+      "by_reference_year": [
+        {
+          "year": "2025",
+          "len": 54
+        }
+      ]
+    },
+    {
+      "column": "net_income_total_ttm_restated",
+      "changed_previous_keys": 50,
+      "by_reference_year": [
+        {
+          "year": "2025",
+          "len": 50
+        }
+      ]
+    },
+    {
+      "column": "net_income_owners_ttm_restated",
+      "changed_previous_keys": 25,
+      "by_reference_year": [
+        {
+          "year": "2025",
+          "len": 25
+        }
+      ]
+    },
+    {
+      "column": "cfo_ttm_restated",
+      "changed_previous_keys": 51,
+      "by_reference_year": [
+        {
+          "year": "2025",
+          "len": 51
+        }
+      ]
+    },
+    {
+      "column": "revenue_ttm_yoy_restated",
+      "changed_previous_keys": 12,
+      "by_reference_year": [
+        {
+          "year": "2025",
+          "len": 12
+        }
+      ]
+    },
+    {
+      "column": "ebit_ttm_yoy_restated",
+      "changed_previous_keys": 17,
+      "by_reference_year": [
+        {
+          "year": "2025",
+          "len": 17
+        }
+      ]
+    },
+    {
+      "column": "net_income_total_ttm_yoy_restated",
+      "changed_previous_keys": 20,
+      "by_reference_year": [
+        {
+          "year": "2025",
+          "len": 20
+        }
+      ]
+    },
+    {
+      "column": "cfo_ttm_yoy_restated",
+      "changed_previous_keys": 31,
+      "by_reference_year": [
+        {
+          "year": "2025",
+          "len": 31
+        }
+      ]
+    },
+    {
+      "column": "revenue_ttm_yoy_panel_restated",
+      "changed_previous_keys": 37,
+      "by_reference_year": [
+        {
+          "year": "2025",
+          "len": 37
+        }
+      ]
+    },
+    {
+      "column": "ebit_ttm_yoy_panel_restated",
+      "changed_previous_keys": 47,
+      "by_reference_year": [
+        {
+          "year": "2025",
+          "len": 47
+        }
+      ]
+    },
+    {
+      "column": "net_income_total_ttm_yoy_panel_restated",
+      "changed_previous_keys": 28,
+      "by_reference_year": [
+        {
+          "year": "2025",
+          "len": 28
+        }
+      ]
+    },
+    {
+      "column": "cfo_ttm_yoy_panel_restated",
+      "changed_previous_keys": 41,
+      "by_reference_year": [
+        {
+          "year": "2025",
+          "len": 41
+        }
+      ]
+    },
+    {
+      "column": "assets_restated",
+      "changed_previous_keys": 7,
+      "by_reference_year": [
+        {
+          "year": "2025",
+          "len": 7
+        }
+      ]
+    },
+    {
+      "column": "equity_total_restated",
+      "changed_previous_keys": 3,
+      "by_reference_year": [
+        {
+          "year": "2025",
+          "len": 3
+        }
+      ]
+    },
+    {
+      "column": "financial_debt_identified_restated",
+      "changed_previous_keys": 7,
+      "by_reference_year": [
+        {
+          "year": "2025",
+          "len": 7
+        }
+      ]
+    },
+    {
+      "column": "net_debt_identified_restated",
+      "changed_previous_keys": 8,
+      "by_reference_year": [
+        {
+          "year": "2025",
+          "len": 8
+        }
+      ]
+    },
+    {
+      "column": "net_debt_without_leases_restated",
+      "changed_previous_keys": 8,
+      "by_reference_year": [
+        {
+          "year": "2025",
+          "len": 8
+        }
+      ]
+    },
+    {
+      "column": "lease_liabilities_identified_restated",
+      "changed_previous_keys": 6,
+      "by_reference_year": [
+        {
+          "year": "2025",
+          "len": 6
+        }
+      ]
+    },
+    {
+      "column": "ebitda_ttm_restated",
+      "changed_previous_keys": 29,
+      "by_reference_year": [
+        {
+          "year": "2025",
+          "len": 29
+        }
+      ]
+    },
+    {
+      "column": "ebitda_estimated_ttm_restated",
+      "changed_previous_keys": 44,
+      "by_reference_year": [
+        {
+          "year": "2025",
+          "len": 44
+        }
+      ]
+    },
+    {
+      "column": "capex_ttm_restated",
+      "changed_previous_keys": 13,
+      "by_reference_year": [
+        {
+          "year": "2025",
+          "len": 13
+        }
+      ]
+    },
+    {
+      "column": "capex_extended_ttm_restated",
+      "changed_previous_keys": 11,
+      "by_reference_year": [
+        {
+          "year": "2025",
+          "len": 11
+        }
+      ]
+    },
+    {
+      "column": "fcf_ttm_restated",
+      "changed_previous_keys": 33,
+      "by_reference_year": [
+        {
+          "year": "2025",
+          "len": 33
+        }
+      ]
+    },
+    {
+      "column": "revenue_ttm_yoy_panel_restated__basis_alert",
+      "changed_previous_keys": 25,
+      "by_reference_year": [
+        {
+          "year": "2025",
+          "len": 25
+        }
+      ]
+    },
+    {
+      "column": "revenue_ttm_yoy_single_basis__basis",
+      "changed_previous_keys": 12,
+      "by_reference_year": [
+        {
+          "year": "2025",
+          "len": 12
+        }
+      ]
+    },
+    {
+      "column": "revenue_ttm_yoy_single_basis__fallback_reason",
+      "changed_previous_keys": 12,
+      "by_reference_year": [
+        {
+          "year": "2025",
+          "len": 12
+        }
+      ]
+    },
+    {
+      "column": "ebit_ttm_yoy_panel_restated__basis_alert",
+      "changed_previous_keys": 31,
+      "by_reference_year": [
+        {
+          "year": "2025",
+          "len": 31
+        }
+      ]
+    },
+    {
+      "column": "ebit_ttm_yoy_single_basis",
+      "changed_previous_keys": 5,
+      "by_reference_year": [
+        {
+          "year": "2025",
+          "len": 5
+        }
+      ]
+    },
+    {
+      "column": "ebit_ttm_yoy_single_basis__basis",
+      "changed_previous_keys": 12,
+      "by_reference_year": [
+        {
+          "year": "2025",
+          "len": 12
+        }
+      ]
+    },
+    {
+      "column": "ebit_ttm_yoy_single_basis__fallback_reason",
+      "changed_previous_keys": 12,
+      "by_reference_year": [
+        {
+          "year": "2025",
+          "len": 12
+        }
+      ]
+    },
+    {
+      "column": "net_income_total_ttm_yoy_panel_restated__basis_alert",
+      "changed_previous_keys": 17,
+      "by_reference_year": [
+        {
+          "year": "2025",
+          "len": 17
+        }
+      ]
+    },
+    {
+      "column": "net_income_total_ttm_yoy_single_basis",
+      "changed_previous_keys": 13,
+      "by_reference_year": [
+        {
+          "year": "2025",
+          "len": 13
+        }
+      ]
+    },
+    {
+      "column": "net_income_total_ttm_yoy_single_basis__basis",
+      "changed_previous_keys": 10,
+      "by_reference_year": [
+        {
+          "year": "2025",
+          "len": 10
+        }
+      ]
+    },
+    {
+      "column": "net_income_total_ttm_yoy_single_basis__fallback_reason",
+      "changed_previous_keys": 7,
+      "by_reference_year": [
+        {
+          "year": "2025",
+          "len": 7
+        }
+      ]
+    },
+    {
+      "column": "cfo_ttm_yoy_panel_restated__basis_alert",
+      "changed_previous_keys": 46,
+      "by_reference_year": [
+        {
+          "year": "2025",
+          "len": 46
+        }
+      ]
+    },
+    {
+      "column": "cfo_ttm_yoy_single_basis",
+      "changed_previous_keys": 5,
+      "by_reference_year": [
+        {
+          "year": "2025",
+          "len": 5
+        }
+      ]
+    },
+    {
+      "column": "cfo_ttm_yoy_single_basis__basis",
+      "changed_previous_keys": 30,
+      "by_reference_year": [
+        {
+          "year": "2025",
+          "len": 30
+        }
+      ]
+    },
+    {
+      "column": "cfo_ttm_yoy_single_basis__fallback_reason",
+      "changed_previous_keys": 26,
+      "by_reference_year": [
+        {
+          "year": "2025",
+          "len": 26
+        }
+      ]
+    }
+  ],
+  "observation_metadata_refreshed_from_lineage": {
+    "comparability_policy": 0,
+    "comparability_policy_version": 14106,
+    "comparability_policy_sha256": 14106,
+    "same_day_multiple_documents_alert": 7
+  },
+  "inputs": {
+    "painel_v10d": "18e414ac06b5d495eb5df94cdf3f6bf55afd87a1764d7b23e0072ec6590ed220",
+    "pit_manifest": "b0a12dd9bd5cbc3f30df57060f66639a5a225cdd862acc6d28d3b1c53eedcf60",
+    "restated_manifest": "cc8eb7753819bcd1879827b5d0b9fada8492986d8559f36b585d19292c190bd4",
+    "icpc09_manifest": "8748ae61483e15d2c1039b2a5b9ab16e2c3439a34a1d471a648c0fde9cd1a604",
+    "lacunas_pit": "f1aa00d7f9640d8c9d98fa821519223aaab44d638f59e084d3ca3a98fd86c512",
+    "lacunas_reapresentado": "92b5e4b6898afef96cd476b23b081b283fd7c540635dfab0a42e2c4367bf35ba",
+    "documents": "e4d3ddea3b229e62464f9e26b3d203744c5e0ac84ef1a66e6ed15ec298aec079"
+  },
+  "code": {
+    "marketdata/services/panel_delivery.py": "95351d1536833af743580a66c639eeae8dc86a5dfd6479e894c968ecacf156bd",
+    "marketdata/services/gap_diagnostics.py": "583ad2ed752710ed1c211ae7c1e854d96c547ac67eeb4ad597235329f688c0d0",
+    "data/exports/v10d_20261001/entregar.py": "a9f937b30cd7b2496742cadbfdb3030f36a077e1dfc4a4923be19cd85772eae9",
+    "data\\exports\\v10f_20261002\\entregar.py": "c6451374072d4556667c01675eeb8abfe79af322066fd6403db1955d8cc9532b"
+  },
+  "files": {
+    "painel_fundamentos.parquet": "b26bad4be6f5d7203f610d91ec1be55bd2bc23887cc08bec4fd5bc5ef166982a",
+    "painel_fundamentos.csv": "13fc7c434d140524ed43648977e773e951e03a78a249eb028f1ea7aa644e50d2",
+    "cobertura_2026.parquet": "4c097ca78e5cb1303d882a5181b0b50369dbd5889172d150295c1aef83e957e3",
+    "cobertura_variavel.parquet": "a80a1084fbcb9db910b31f86a5a2ed8805a2c2eaa577163c7225a1e0b0c8e295",
+    "comparacao_v10d.parquet": "7f72aede7126ee02d8a6579e1f3d98bb60ac9c9795eff8720d14b4535e96d542",
+    "crescimento_base_unica_resumo.parquet": "5b8da8cdd9e012161bd6f1164bc2e2ebaa45ea8005d44de0b236baa7bc3ac8ff",
+    "dicionario.parquet": "d392cf4184c783a0e79bae716f468343372c1dd169ef67cc405ea55fe2dfd36f",
+    "disponibilidade_temporal.parquet": "bcd563d2ab94aece8cad532822d4322cbe3fd4e9318ad4c382ccb2c8ea65640c",
+    "icpc09_concordancia.parquet": "ab21341c634084ca343b802d589c1535ff35aafaba017c02dd11370218fcae19",
+    "lacunas_internas.parquet": "1679e880998a98c5ed1fb750ccc5b3e57133cfe8d311f75d314141e17672c3d6",
+    "lacunas_taxonomia.parquet": "2266fad67733363fd435cba372d9c984898af8cdf529f9049536e1ba047bc7f6",
+    "painel_reapresentado.parquet": "f7710ed1cdddf6048fa2a258438b292696af85ad89668b895c016f7780aa8d09",
+    "pit_vs_reapresentado.parquet": "df90e6b9395ef218e69eeeb0aae9d1c7ee159258486bd530dcccd21d9aad0f41",
+    "pit_vs_reapresentado_resumo.parquet": "6012b07607b61507153127bd838858670fcfb094028ad5630daa8714f7e1da99",
+    "trava_vs_v10d.parquet": "e75334130f22eea229477b8735fd3cfa286daba99b2f38e7043f4dd208618bf8"
+  },
+  "internal_gaps": {
+    "v10d": 22876,
+    "v10f": 23468,
+    "v10f_previous_keys": 23288,
+    "v10f_unmapped": 0
+  },
+  "gate_failures": [
+    {
+      "failure": "became_internal_without_reclassification",
+      "classe": "fim_de_serie_virou_interna",
+      "len": 505
+    },
+    {
+      "failure": "internal_count_increased_for_cause",
+      "classe": "contagem_por_causa",
+      "len": 53
+    },
+    {
+      "failure": "key_universe_changed",
+      "classe": "chave_nova_2026",
+      "len": 8298
+    }
+  ]
+}

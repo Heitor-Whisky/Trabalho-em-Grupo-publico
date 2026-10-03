@@ -62,3 +62,15 @@ def test_integration_bounds_lineage_row_groups_without_truncating(tmp_path):
     meta=pq.ParquetFile(output).metadata
     assert max(meta.row_group(i).num_rows for i in range(meta.num_row_groups))<=2048
     assert pl.read_parquet(output).select(frame.columns).sort('company_id').equals(frame.sort('company_id'))
+
+
+def test_write_by_company_refuses_null_company_and_dictionary_columns(tmp_path):
+    import polars as pl
+    import pytest
+    from marketdata.services.analytical_export import _write_by_company
+    frame = pl.DataFrame({"company_id": ["A", None], "v": [1, 2]}).lazy()
+    with pytest.raises(ValueError, match="without company_id"):
+        _write_by_company(frame, ["A"], tmp_path / "x.parquet")
+    frame = pl.DataFrame({"company_id": ["A"], "c": ["x"]}).with_columns(pl.col("c").cast(pl.Categorical)).lazy()
+    with pytest.raises(ValueError, match="Dictionary-encoded"):
+        _write_by_company(frame, ["A"], tmp_path / "y.parquet")
