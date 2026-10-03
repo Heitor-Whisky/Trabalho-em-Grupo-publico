@@ -187,7 +187,13 @@ Nova chave `company_coverage`. O `execute` grava duas tabelas descritivas, que n
   - linhagens: INPR→VIVR, CMGR→ENMT, GPCP→DEXP, CTAX→LIQO, BBRK→NEXP, OGSA→DMMO, BRTO→OIBR e outras;
   - cada linhagem é validada por evidência mecânica: mesmo CVM e CNPJ, troca no pregão seguinte, continuidade de preço. Uma linhagem que falhe fica como série separada.
   - O arquivo final é o de candidatos v8 mais as linhas novas.
-- **COTAHIST** das ZIPs locais, com BDI 02/05/06/07/08/58 para os tickers recuperados.
+- **COTAHIST** das ZIPs locais, com BDI 02/05/06/07/08/58 para os tickers recuperados. Encontrado na verificação da 7a, em 03/10/2026, e obrigatório antes da v9:
+  - o `research_policy_v1.json` marca o BDI 58 como `quarantine`;
+  - o `cotahist_b3_20261002/extrair.py` só mantém os códigos permitidos;
+  - por isso a extração nova precisa de uma política v2 com o BDI 58 aceito como o mesmo papel, com alerta (decisão do pesquisador). Sem isso, cerca de 33 linhas de 8 companhias (Gol, Azul, CCX e outras) se perdem.
+  - A política v2 vale só para a extração dos tickers recuperados. As 277 têm 53 pregões BDI 58 dentro das próprias janelas (FJTA3, FJTA4, HRTP3) e mantêm as séries da v8, para que as linhas delas continuem iguais.
+  - O Yahoo v6 não tem séries para os tickers recuperados.
+  - MMX: a mediana do preço salta de 1,91 (2020) para 17,53 (2021), um provável grupamento a confirmar nos eventos da B3.
 - **Rede:**
   - proventos B3 (`coletar_eventos.py` reapontado, cerca de 78 códigos);
   - Yahoo para os novos símbolos. Mesmo `start`/`end`, sem `--refresh`, e os `chart_sha256` dos 281 símbolos atuais conferidos como inalterados.
@@ -203,12 +209,13 @@ Nova chave `company_coverage`. O `execute` grava duas tabelas descritivas, que n
 
 ### 8. Execução, verificação e documentação
 
-**Ordem:**
-1. Código e testes das etapas 1 a 7, mais as travas (leve).
-2. Reavaliação 7a.
-3. Equivalência do piloto e rodadas 7b (pesado, uma por vez).
-4. Coletas e séries 7c.
-5. Formação sem correções, diagnósticos 1 e 4, depois a formação v9.
+**Ordem** (revista em 03/10/2026, a pedido do pesquisador: o ponto 7 primeiro, porque define o universo sobre o qual os
+pontos 1 e 4 fazem a revisão janela por janela, e tem a parte longa e incerta):
+1. **Reavaliação 7a**, local e leve, com uma estimativa antecipada de impacto. A estimativa usa a COTAHIST local: quantas recuperadas passam na liquidez de 95% em cada data, com quantas demonstrações. **Parada para revisão do pesquisador**, com a tabela das 60 e a estimativa.
+2. **Rodadas 7b.** Decisão do pesquisador: **as 335 (277 + 58) numa rodada só**, toda com trilha por referência (PIT, reapresentado e ICPC 09, cerca de 2 h, uma por vez). Antes de seguir, conferir que as 277 têm valores idênticos aos da v10f. Isso substitui o anexo das 58 à v10f.
+3. **Coletas e séries 7c.** Podem rodar durante a 7b, porque os scripts ficam fora de `marketdata/`.
+4. **Código e testes dos pontos 1 a 6, mais as travas.** Só fora das rodadas pesadas: elas conferem o hash de `marketdata/`.
+5. Formação sem correções, diagnósticos 1 e 4 (já com as janelas das recuperadas), depois a formação v9.
 6. `examples/prepare_didactic_panel_v9.json` (gerado por `gerar_config_v9.py`) → `data/exports/mestrado_didatico_v9_20261003/`, e depois `gretlcli abrir_no_gretl.inp`.
 
 **Testes:**
