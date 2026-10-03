@@ -119,4 +119,6 @@ Ver `data/audits/v10d_20261001/`:
 - `lacunas_pit_completo_final.json`, com a trava contra a v10b e `reclassificacoes.csv`;
 - `comparar.py pit|restated completo`.
 
-Nesta pasta, `entregar.py`; depois, `python -m marketdata.exporting.documented data/exports/v10d_20261001/exportacao_documentada.json`. As duas rodadas completas ocupam cerca de 40 GB (PIT 19 GB, reapresentado 21 GB).
+Nesta pasta, `entregar.py`; depois, `python -m marketdata.exporting.documented data/exports/v10d_20261001/exportacao_documentada.json`. As duas rodadas completas ocupavam cerca de 40 GB (PIT 19 GB, reapresentado 21 GB).
+
+**Desde 03/10/2026** a linhagem reintegrada e as partições das duas rodadas saíram na [limpeza de 03/10/2026](../../maintenance/limpeza_20261003/LEIA_ME.md), depois da entrega v10f, que tem os mesmos valores PIT até 2025. `entregar.py`, a reintegração, as lacunas e `comparar.py` deixam de rodar sem refazer as rodadas (numa pasta nova). As saídas desta pasta continuam e o Excel pode ser refeito pelo comando acima.

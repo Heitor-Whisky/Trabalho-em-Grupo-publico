@@ -1,0 +1,15 @@
+{
+  "simulacao": false,
+  "arquivos": 3931,
+  "gb_por_grupo": {
+    "A_v10f_rodada_pit_descartada": 2.68,
+    "B_v10f_linhagem_duplicada": 7.57,
+    "C_v10f_etapas_intermediarias": 5.33,
+    "D_v10d_rodadas": 28.36,
+    "E_v10f_piloto": 1.29,
+    "F_temporarios": 0.33
+  },
+  "gb_total": 45.57,
+  "erros": 0,
+  "links_encontrados": 0
+}

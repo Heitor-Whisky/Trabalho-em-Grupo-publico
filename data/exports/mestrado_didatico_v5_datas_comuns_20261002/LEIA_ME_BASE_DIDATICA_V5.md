@@ -126,7 +126,8 @@ $py = "$env:USERPROFILE\anaconda3\envs\P314\python.exe"
 # 1. preços (rede): ver data/research/precos_yahoo_20261002/LEIA_ME.md
 # 2. painel de formação e retornos
 & $py -m marketdata.services.formation_panel data/audits/formacao_v5_20261002/formacao.json
-# 3. metadados de linhagem (lê a linhagem PIT da v10d; nada pesado em paralelo)
+# 3. metadados de linhagem (lê a linhagem PIT da v10d, removida na limpeza de 03/10/2026:
+#    use o metadados_v10d.parquet guardado em data/audits/didatico_v5_20261002/ e pule este passo)
 & $py data/audits/didatico_v5_20261002/preparar_metadados.py
 # 4. base
 & $py -m marketdata prepare-estimation examples/prepare_didactic_panel_v5_common_dates.json

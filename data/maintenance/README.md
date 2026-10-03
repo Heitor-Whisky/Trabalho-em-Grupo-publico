@@ -9,5 +9,6 @@ Cada pasta registra uma intervenção; os relatórios anteriores não foram subs
 - `limpeza_20261001`: limpeza geral, ~86 GB. [LEIA_ME](limpeza_20261001/LEIA_ME.md)
 - `limpeza_20261002`: rodadas superadas da v10c e pilotos da v10d, ~22 GB. [LEIA_ME](limpeza_20261002/LEIA_ME.md)
 - `limpeza_20261002b`: linhagem duplicada e etapas intermediárias da v10d, linhagem do run v10b, Excel v10b/v10c e temporários, 19,8 GB. [LEIA_ME](limpeza_20261002b/LEIA_ME.md)
+- `limpeza_20261003`: rodada descartada, linhagem duplicada, etapas intermediárias e piloto da v10f; linhagem e partições das rodadas da v10d; temporários; 48,9 GB. [LEIA_ME](limpeza_20261003/LEIA_ME.md)
 
 Organização corrente: [relatório](organizacao_projeto_20260926/RELATORIO_ORGANIZACAO.md).

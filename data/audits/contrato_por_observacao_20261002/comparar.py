@@ -64,6 +64,9 @@ def main():
     out = O / f"comparacao_{args.run}.jsonl"
     done = {json.loads(l)["company"] for l in out.read_text("utf8").splitlines()} if out.exists() else set()
     files = sorted(source.glob("*.parquet"))
+    if not files or not reference.is_dir():
+        # The v10d partitions were removed in data/maintenance/limpeza_20261003; the stored results stay in comparacao_*.jsonl.
+        raise SystemExit(f"Sem partições de origem ou de referência em {AUDIT / args.run} (removidas na limpeza de 03/10/2026)")
     if args.company:
         files = [f for f in files if f.stem in args.company]
     for f in files:

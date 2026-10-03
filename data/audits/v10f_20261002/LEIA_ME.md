@@ -29,15 +29,15 @@ O resultado está em [comparar.py](comparar.py) e [comparacao_pit_piloto.csv](co
 
 ## 3. Rodada completa interrompida e correção da integração
 
-A primeira rodada PIT completa (`pit_completo/`, descartada) foi interrompida em 02/10/2026, às 17:03, pelo vigia de memória. As três etapas por companhia já tinham terminado.
+A primeira rodada PIT completa (`pit_completo/`, descartada e removida na [limpeza de 03/10/2026](../../maintenance/limpeza_20261003/LEIA_ME.md)) foi interrompida em 02/10/2026, às 17:03, pelo vigia de memória. As três etapas por companhia já tinham terminado.
 
-**Causa: a integração** (`integrate_analytical`, que junta as etapas current e basic). A linhagem da etapa current tem 56,4 GB descomprimidos em 1.325.415 linhas, sobretudo `calculation_json` (medido nos metadados do Parquet de `pit_completo2/regeneracao/current/full_fundamentals.parquet`). A gravação em fluxo do Polars manteve boa parte disso na memória, e o passo de renomear variáveis com `replace_strict` piorava o quadro. Pelo registro do vigia ([../v10d_20261001/memoria.log](../v10d_20261001/memoria.log)), a memória livre caiu de 15,9 GB às 17:03:41 para 7,7 GB às 17:03:42; a mensagem de interrupção, com 3,9 GB às 17:03:43, está em [executar_pit_completo.log](executar_pit_completo.log). A rodada da v10d tinha passado por esse passo com mais memória livre.
+**Causa: a integração** (`integrate_analytical`, que junta as etapas current e basic). A linhagem da etapa current tem 56,4 GB descomprimidos em 1.325.415 linhas, sobretudo `calculation_json` (medido nos metadados do Parquet de `pit_completo2/regeneracao/current/full_fundamentals.parquet`, que saiu na limpeza de 03/10/2026). A gravação em fluxo do Polars manteve boa parte disso na memória, e o passo de renomear variáveis com `replace_strict` piorava o quadro. Pelo registro do vigia ([../v10d_20261001/memoria.log](../v10d_20261001/memoria.log)), a memória livre caiu de 15,9 GB às 17:03:41 para 7,7 GB às 17:03:42; a mensagem de interrupção, com 3,9 GB às 17:03:43, está em [executar_pit_completo.log](executar_pit_completo.log). A rodada da v10d tinha passado por esse passo com mais memória livre.
 
-**Diagnóstico:** feito passo a passo em [teste_integracao/](teste_integracao/), nos scripts `diagnosticar*.py`.
+**Diagnóstico:** feito passo a passo em [teste_integracao/](teste_integracao/), nos scripts `diagnosticar*.py`. Eles liam a rodada interrompida e não rodam mais depois da limpeza de 03/10/2026; os resultados estão descritos aqui.
 
 **Correção** (`marketdata/services/analytical_export.py`):
 - A integração grava uma companhia por vez, com o `ParquetWriter` do pyarrow. A ordem fica a mesma: companhias em ordem e, dentro de cada uma, a ordem original das linhas.
-- **Medição:** [medir.py](teste_integracao/medir.py) refez a integração completa com os arquivos por etapa da rodada interrompida, às 17:51, antes da rodada `pit_completo2`. O pico foi de 8,2 GB no processo, com no mínimo 14,9 GB livres ([medicao_integracao_completa.json](teste_integracao/medicao_integracao_completa.json)).
+- **Medição:** [medir.py](teste_integracao/medir.py) refez a integração completa com os arquivos por etapa da rodada interrompida, às 17:51, antes da rodada `pit_completo2`. Esses arquivos saíram na limpeza de 03/10/2026; a medição fica gravada. O pico foi de 8,2 GB no processo, com no mínimo 14,9 GB livres ([medicao_integracao_completa.json](teste_integracao/medicao_integracao_completa.json)).
 
 **Equivalência:** refazendo a integração do piloto com o código novo, [equivalencia_piloto.json](teste_integracao/equivalencia_piloto.json) mostra que são idênticos, linha a linha:
 - `analytical_long`;

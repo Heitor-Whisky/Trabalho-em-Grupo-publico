@@ -17,6 +17,8 @@ Aprovada pelo pesquisador depois da adoção da base didática v4 e do contrato 
 
 ## O que ficou
 
+> Atualização: a [limpeza de 03/10/2026](../limpeza_20261003/LEIA_ME.md) removeu depois `integration_partitions` e a linhagem e as partições de `reintegrado` da v10d. Os efeitos de reprodução listados abaixo para a v10d não valem mais.
+
 - **v10d:**
   - `integration_partitions`, que é a origem da reintegração;
   - `reintegrado`, com partições e linhagem consolidada, lido pela entrega e pela base v4;

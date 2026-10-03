@@ -99,5 +99,5 @@ $py = "$env:USERPROFILE\anaconda3\envs\P314\python.exe"
 & $py -m marketdata prepare-estimation examples/prepare_didactic_panel_v4_on_v10d.json
 ```
 
-- O primeiro passo lê as linhagens PIT e reapresentada da v10d, filtradas por variável. Ele não pode rodar ao mesmo tempo que outra execução pesada.
+- O primeiro passo lê as linhagens PIT e reapresentada da v10d, filtradas por variável. Desde a [limpeza de 03/10/2026](../../maintenance/limpeza_20261003/LEIA_ME.md) essas linhagens não estão mais no projeto: use o `metadados_v10d.parquet` guardado em `data/audits/didatico_v4_20261002/` e rode só o segundo passo, que continua reproduzindo a base (conferido pelas travas de regressão).
 - Uma saída nova precisa ir para uma pasta nova. Rodar de novo na mesma pasta só confere os hashes.
