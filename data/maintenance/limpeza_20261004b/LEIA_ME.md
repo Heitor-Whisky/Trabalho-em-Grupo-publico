@@ -12,7 +12,7 @@ Pedido do pesquisador: "faça limpeza do que não é mais necessário". A remoç
 
 ## Como foi feito
 
-**Verificação de leitores.** Antes de remover, um agente por grupo procurou leitores de cada alvo no repositório: código, configurações, scripts, testes, documentos e manifestos. Um sétimo agente, crítico, conferiu os seis relatórios e procurou o que eles não acharam. Resultado:
+**Verificação de leitores.** Antes de remover, um agente por grupo candidato (cinco: v10f, `.test_runs`, exportador, travas e caches) procurou leitores de cada alvo no repositório: código, configurações, scripts, testes, documentos e manifestos. Um sexto agente, crítico, conferiu os cinco relatórios e procurou o que eles não acharam. Resultado:
 - nenhum leitor da entrega v10g, da base v9, das travas ou dos testes;
 - os efeitos estão listados abaixo.
 
