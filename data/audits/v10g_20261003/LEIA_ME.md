@@ -81,4 +81,8 @@ Sobre a diferença do ICPC 09:
 
 **Referências da trilha:** `verificar_referencias.py v10g --rodadas pit restated` (resultado em `desempenho_20261003/referencias_v10g.json`).
 
+**Código e retomada.** As rodadas registram em `execution_identity` o hash de `marketdata/` do commit 3ed6df3. Depois delas, o código dos pontos 1 a 7 da v9 mudou `formation_panel.py` e `estimation_preparation.py`, que a regeneração não usa: os valores não são afetados. Mas uma retomada destas rodadas seria recusada ("choose a new output directory"); para refazer, use uma pasta nova.
+
+**Onde ficam as saídas:** `C:\motor_execucoes\v10g_20261003` (24,1 GB, fora do OneDrive e, portanto, sem cópia em nuvem). Pela regra de retenção, as partições da integração ficam junto do painel reintegrado. O catálogo e a entrega v10g leem desta pasta.
+
 **Lacunas com trava contra a v10f:** [lacunas_pit_v10g_final.json](lacunas_pit_v10g_final.json). As falhas esperadas estão descritas na entrega.

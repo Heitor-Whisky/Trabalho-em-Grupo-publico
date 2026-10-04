@@ -12,3 +12,15 @@ A entrega fica em [../../exports/mestrado_didatico_v9_20261003](../../exports/me
   - **Winsorizadas:** mudam pela população da formação (ponto 2) e pela composição de cada data (pontos 3 e 7).
   - **Descritivas:** v8, v9, v9 sem as recuperadas e só as recuperadas, em [descritivas_v8_v9.csv](comparacao_v8_v9/descritivas_v8_v9.csv).
 - **Gretl:** `gretlcli -b abrir_no_gretl.inp` na pasta da entrega roda sem erro ([gretl_v9.log](gretl_v9.log)).
+
+## Recuperadas sem linhas na base (11 das 58)
+
+Os motivos estão em `cobertura_empresas.csv`.
+- **Sem papel com 95% de presença no ano** (perda principal `liquidity_unavailable_or_below_threshold`, várias também com `invalid_liquidity_timing`): Schlosser, Cobrasma, Lix da Cunha, Sultepa, Energisa MT, Fibam, Mendes Júnior e Tecblu. A estimativa da round14 já previa que não teriam linhas.
+- **Poucas datas elegíveis** (1, 2 e 0, com 5, 6 e 4 datas com papel elegível), sem completar a maturação, e com janelas sem negócio num extremo: Bardella, Têxtil Renauxview e Wetzel. A estimativa previa 1 e 2 linhas para as duas primeiras.
+
+## Achados de baixa gravidade da revisão do código, ainda em aberto
+
+- **Chave desligada sem aviso:** uma chave nova com dicionário vazio (`{}`) fica desligada sem erro. Use `true` ou um dicionário com valores.
+- **Correções sobre a série da B3:** não alcançam janelas que já usam a série suplementar da B3. A regra de correção supõe um retorno original do Yahoo.
+- **Etapas de cobertura:** em `cobertura_empresas`, as etapas não são estritamente cumulativas. Retorno observado não exige elegível na formação.
