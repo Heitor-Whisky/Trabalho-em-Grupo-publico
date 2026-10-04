@@ -1,0 +1,2549 @@
+[
+ {
+  "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2010.zip",
+  "arquivo": "fontes/ipe_cia_aberta_2010.zip",
+  "sha256": "5a59cfe177e36263fe7ba2e722cf45f2f82b5453e516d15d30871e65cfa58be8",
+  "bytes": 861086,
+  "consultado_em": "2026-10-04T11:15:11Z",
+  "data_disponibilidade": null,
+  "descricao": "CVM Dados Abertos - IPE (documentos eventuais) 2010"
+ },
+ {
+  "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2011.zip",
+  "arquivo": "fontes/ipe_cia_aberta_2011.zip",
+  "sha256": "d499177fb7ac34708db372582d6a885f11d264cb8add760da2f930958b9cf63d",
+  "bytes": 872355,
+  "consultado_em": "2026-10-04T11:15:23Z",
+  "data_disponibilidade": null,
+  "descricao": "CVM Dados Abertos - IPE (documentos eventuais) 2011"
+ },
+ {
+  "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2012.zip",
+  "arquivo": "fontes/ipe_cia_aberta_2012.zip",
+  "sha256": "0118951a04a1eb90b58914e133fd0bef7e98350c1df49d502e10455011a70b80",
+  "bytes": 933518,
+  "consultado_em": "2026-10-04T11:15:23Z",
+  "data_disponibilidade": null,
+  "descricao": "CVM Dados Abertos - IPE (documentos eventuais) 2012"
+ },
+ {
+  "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2013.zip",
+  "arquivo": "fontes/ipe_cia_aberta_2013.zip",
+  "sha256": "369ed51fbb1bccf3d4820dc63882b8aad09762aaab084658cd5de9462a874fcd",
+  "bytes": 924455,
+  "consultado_em": "2026-10-04T11:15:23Z",
+  "data_disponibilidade": null,
+  "descricao": "CVM Dados Abertos - IPE (documentos eventuais) 2013"
+ },
+ {
+  "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2014.zip",
+  "arquivo": "fontes/ipe_cia_aberta_2014.zip",
+  "sha256": "ec6ac4b2ef19cf69058a4a16fc64efd14bca6c40b50d1ae63ce5647c2ed208bd",
+  "bytes": 957778,
+  "consultado_em": "2026-10-04T11:15:24Z",
+  "data_disponibilidade": null,
+  "descricao": "CVM Dados Abertos - IPE (documentos eventuais) 2014"
+ },
+ {
+  "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2015.zip",
+  "arquivo": "fontes/ipe_cia_aberta_2015.zip",
+  "sha256": "35442297cf883e17194d026ec459b406ed14162048f88d8373333ac691404154",
+  "bytes": 1322946,
+  "consultado_em": "2026-10-04T11:15:24Z",
+  "data_disponibilidade": null,
+  "descricao": "CVM Dados Abertos - IPE (documentos eventuais) 2015"
+ },
+ {
+  "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2016.zip",
+  "arquivo": "fontes/ipe_cia_aberta_2016.zip",
+  "sha256": "b216fc82aa83206d8c7ded8f7841f1ca70572f0d2b10f0655971854ceab179d7",
+  "bytes": 1468371,
+  "consultado_em": "2026-10-04T11:15:25Z",
+  "data_disponibilidade": null,
+  "descricao": "CVM Dados Abertos - IPE (documentos eventuais) 2016"
+ },
+ {
+  "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2017.zip",
+  "arquivo": "fontes/ipe_cia_aberta_2017.zip",
+  "sha256": "5bdcc18b2c1ef7c5d593633a50d7737e35c22b610fe170dc16384c2d20a1a16b",
+  "bytes": 1597274,
+  "consultado_em": "2026-10-04T11:15:25Z",
+  "data_disponibilidade": null,
+  "descricao": "CVM Dados Abertos - IPE (documentos eventuais) 2017"
+ },
+ {
+  "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2018.zip",
+  "arquivo": "fontes/ipe_cia_aberta_2018.zip",
+  "sha256": "8bc30f64ec4e2b2ec6805de1fa97afd10d8790d2334a6350b71221661ccdf9ea",
+  "bytes": 1738051,
+  "consultado_em": "2026-10-04T11:15:25Z",
+  "data_disponibilidade": null,
+  "descricao": "CVM Dados Abertos - IPE (documentos eventuais) 2018"
+ },
+ {
+  "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2019.zip",
+  "arquivo": "fontes/ipe_cia_aberta_2019.zip",
+  "sha256": "1ece808881dc17f09dfaaa5cd81ee5ff9f96cb705f23787f269ebce24450ee55",
+  "bytes": 1847419,
+  "consultado_em": "2026-10-04T11:15:26Z",
+  "data_disponibilidade": null,
+  "descricao": "CVM Dados Abertos - IPE (documentos eventuais) 2019"
+ },
+ {
+  "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2020.zip",
+  "arquivo": "fontes/ipe_cia_aberta_2020.zip",
+  "sha256": "757704676e462302d7c5234bd48f8ea5fa7a4b2dda7f15b1f882f3025429b910",
+  "bytes": 1873161,
+  "consultado_em": "2026-10-04T11:15:26Z",
+  "data_disponibilidade": null,
+  "descricao": "CVM Dados Abertos - IPE (documentos eventuais) 2020"
+ },
+ {
+  "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2021.zip",
+  "arquivo": "fontes/ipe_cia_aberta_2021.zip",
+  "sha256": "b5ad4dcc2c0376027a23ed372469feaea11bf0dfd7ac75e2bbe99fd6b8f78ee7",
+  "bytes": 2258012,
+  "consultado_em": "2026-10-04T11:15:27Z",
+  "data_disponibilidade": null,
+  "descricao": "CVM Dados Abertos - IPE (documentos eventuais) 2021"
+ },
+ {
+  "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2022.zip",
+  "arquivo": "fontes/ipe_cia_aberta_2022.zip",
+  "sha256": "44e4a5bf88efa6696b9150f4b7fde3693cbf7ec79d511b65a62c0135ac674c5d",
+  "bytes": 2132181,
+  "consultado_em": "2026-10-04T11:15:27Z",
+  "data_disponibilidade": null,
+  "descricao": "CVM Dados Abertos - IPE (documentos eventuais) 2022"
+ },
+ {
+  "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2023.zip",
+  "arquivo": "fontes/ipe_cia_aberta_2023.zip",
+  "sha256": "ef1093983df55399b8ec02255eaa822d941ea797f881d00b8f61f23fb63fb1b0",
+  "bytes": 2152474,
+  "consultado_em": "2026-10-04T11:15:27Z",
+  "data_disponibilidade": null,
+  "descricao": "CVM Dados Abertos - IPE (documentos eventuais) 2023"
+ },
+ {
+  "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2024.zip",
+  "arquivo": "fontes/ipe_cia_aberta_2024.zip",
+  "sha256": "65878657e487ba86b717e93f112a11cf08faf0356ae245ef6e0e72b0fbac80e2",
+  "bytes": 2179005,
+  "consultado_em": "2026-10-04T11:15:28Z",
+  "data_disponibilidade": null,
+  "descricao": "CVM Dados Abertos - IPE (documentos eventuais) 2024"
+ },
+ {
+  "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2025.zip",
+  "arquivo": "fontes/ipe_cia_aberta_2025.zip",
+  "sha256": "2a9f9eed8f21094855bca7d285a3252a154b2154c99a85bb3b9ecd352214f475",
+  "bytes": 2267896,
+  "consultado_em": "2026-10-04T11:15:28Z",
+  "data_disponibilidade": null,
+  "descricao": "CVM Dados Abertos - IPE (documentos eventuais) 2025"
+ },
+ {
+  "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2026.zip",
+  "arquivo": "fontes/ipe_cia_aberta_2026.zip",
+  "sha256": "f74f4d5e00c7993d94bf541b860c5f33be5729504971c4e7236f973d3ab7a4e1",
+  "bytes": 1689970,
+  "consultado_em": "2026-10-04T11:15:29Z",
+  "data_disponibilidade": null,
+  "descricao": "CVM Dados Abertos - IPE (documentos eventuais) 2026"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1080021&numSequencia=604750&numVersao=1",
+  "arquivo": "fontes/IGBR3_2023-03-30_fr_1080021.pdf",
+  "sha256": "3eaec355c9b93fa1bf3b2932813fa45a4ea6d8ac427c88f3b01ca6612ed199bf",
+  "bytes": 98457,
+  "consultado_em": "2026-10-04T11:18:50Z",
+  "data_disponibilidade": "2023-03-30",
+  "descricao": "RAD/CVM Fato Relevante - IGB ELETRÔNICA S.A. - EM RECUPERAÇÃO JUDICIAL - Revogação da suspensão da OPA (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1081962&numSequencia=606691&numVersao=1",
+  "arquivo": "fontes/IGBR3_2023-04-03_fr_1081962.pdf",
+  "sha256": "ad602a569e607df43d6c148696fa4717cdf7934c7e135877dd7d72bf6bd0cf32",
+  "bytes": 94786,
+  "consultado_em": "2026-10-04T11:18:51Z",
+  "data_disponibilidade": "2023-04-03",
+  "descricao": "RAD/CVM Fato Relevante - IGB ELETRÔNICA S.A. - EM RECUPERAÇÃO JUDICIAL - Disponibilização do Edital da OPA (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1081972&numSequencia=606701&numVersao=1",
+  "arquivo": "fontes/IGBR3_2023-04-03_edital_1081972.pdf",
+  "sha256": "27f576f6da2503570e948d9fe6116c7e909e3a98fb6a0456aa6afeed143d20c7",
+  "bytes": 419319,
+  "consultado_em": "2026-10-04T11:18:52Z",
+  "data_disponibilidade": "2023-04-03",
+  "descricao": "RAD/CVM OPA - Edital de Oferta Pública de Ações - IGB ELETRÔNICA S.A. - EM RECUPERAÇÃO JUDICIAL -  (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1088533&numSequencia=613262&numVersao=1",
+  "arquivo": "fontes/IGBR3_2023-04-24_comunicado_1088533.pdf",
+  "sha256": "29b94918527b50fa9ac17739e9e9a7d2f6d89478f2863e1a8724d63376978b88",
+  "bytes": 155319,
+  "consultado_em": "2026-10-04T11:18:53Z",
+  "data_disponibilidade": "2023-04-24",
+  "descricao": "RAD/CVM Comunicado ao Mercado - IGB ELETRÔNICA S.A. - EM RECUPERAÇÃO JUDICIAL - Esclarecimentos da OPA (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1095464&numSequencia=620193&numVersao=1",
+  "arquivo": "fontes/IGBR3_2023-05-02_fr_1095464.pdf",
+  "sha256": "dc60767bd6fbad23b398b588b0426fe4d8ca05886780e9edaf525e13eded6a5f",
+  "bytes": 397316,
+  "consultado_em": "2026-10-04T11:18:53Z",
+  "data_disponibilidade": "2023-05-02",
+  "descricao": "RAD/CVM Fato Relevante - IGB ELETRÔNICA S.A. - EM RECUPERAÇÃO JUDICIAL - Esclarecimentos aos Acionistas sobre a OPA (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1096025&numSequencia=620754&numVersao=1",
+  "arquivo": "fontes/IGBR3_2023-05-03_comunicado_1096025.pdf",
+  "sha256": "60926994de4c7321f68c4e1d95e91af23a5370e2adadb3da00c69fb1e9d73960",
+  "bytes": 394803,
+  "consultado_em": "2026-10-04T11:18:54Z",
+  "data_disponibilidade": "2023-05-03",
+  "descricao": "RAD/CVM Comunicado ao Mercado - IGB ELETRÔNICA S.A. - EM RECUPERAÇÃO JUDICIAL - Esclarecimentos adicionais OPA - Preço Corrigido para fins do Leilão (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1097136&numSequencia=621865&numVersao=1",
+  "arquivo": "fontes/IGBR3_2023-05-04_fr_1097136.pdf",
+  "sha256": "4bdcae3701aef1f6f9c7716357eae8dfb67c945d71c24815995e3a88d791438b",
+  "bytes": 129475,
+  "consultado_em": "2026-10-04T11:18:54Z",
+  "data_disponibilidade": "2023-05-04",
+  "descricao": "RAD/CVM Fato Relevante - IGB ELETRÔNICA S.A. - EM RECUPERAÇÃO JUDICIAL - Resultado do Leilão da OPA (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1100365&numSequencia=625094&numVersao=1",
+  "arquivo": "fontes/IGBR3_2023-05-10_aviso_1100365.pdf",
+  "sha256": "48c79a1a8fa7c603b16968b43d260df6c8622063d9b6204ffa5d1fd76bcdc082",
+  "bytes": 91249,
+  "consultado_em": "2026-10-04T11:18:54Z",
+  "data_disponibilidade": "2023-05-10",
+  "descricao": "RAD/CVM Aviso aos Acionistas - IGB ELETRÔNICA S.A. - EM RECUPERAÇÃO JUDICIAL - EXERCÍCIO DE VENDA DAS AÇÕES SUPERVENIENTES (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1104833&numSequencia=629562&numVersao=1",
+  "arquivo": "fontes/IGBR3_2023-05-20_comunicado_1104833.pdf",
+  "sha256": "551ed78990aef1d2fc7dd6afdc4ebc88e8c25b4f98a6832e43567eeb17682273",
+  "bytes": 623827,
+  "consultado_em": "2026-10-04T11:18:55Z",
+  "data_disponibilidade": "2023-05-20",
+  "descricao": "RAD/CVM Comunicado ao Mercado - IGB ELETRÔNICA S.A. - EM RECUPERAÇÃO JUDICIAL -  (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1105379&numSequencia=630108&numVersao=1",
+  "arquivo": "fontes/IGBR3_2023-05-23_comunicado_1105379.pdf",
+  "sha256": "f5301e842eb723cc9a0fdca9dbd939ffb67a9bb6af54bd533e1b51aa4a1cdc49",
+  "bytes": 480862,
+  "consultado_em": "2026-10-04T11:18:56Z",
+  "data_disponibilidade": "2023-05-23",
+  "descricao": "RAD/CVM Comunicado ao Mercado - IGB ELETRÔNICA S.A. - EM RECUPERAÇÃO JUDICIAL -  (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1112609&numSequencia=637338&numVersao=1",
+  "arquivo": "fontes/IGBR3_2023-06-12_fr_1112609.pdf",
+  "sha256": "9851daff5400145255f82536a1498909ed63ce396976c712613407bb42672e09",
+  "bytes": 112643,
+  "consultado_em": "2026-10-04T11:18:56Z",
+  "data_disponibilidade": "2023-06-12",
+  "descricao": "RAD/CVM Fato Relevante - IGB ELETRÔNICA S.A. - EM RECUPERAÇÃO JUDICIAL - Cancelamento de Registro de Companhia Aberta (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1467818&numSequencia=992524&numVersao=1",
+  "arquivo": "fontes/PTNT4_2026-01-16_fr_1467818.pdf",
+  "sha256": "0f797c75961d61a04868249df1d0874d76a5fb60c78acef1a0660fabe337a98d",
+  "bytes": 460771,
+  "consultado_em": "2026-10-04T11:18:56Z",
+  "data_disponibilidade": "2026-01-16",
+  "descricao": "RAD/CVM Fato Relevante - PETTENATI S.A. INDUSTRIA TEXTIL - Oferta Pública de Aquisição - OPA (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1470136&numSequencia=994842&numVersao=1",
+  "arquivo": "fontes/PTNT4_2026-01-26_fr_1470136.pdf",
+  "sha256": "e312e9bcd04eaf5a395431cec21114b8decc77a9ff19a5ebea8f6c25eed46c89",
+  "bytes": 384569,
+  "consultado_em": "2026-10-04T11:18:57Z",
+  "data_disponibilidade": "2026-01-26",
+  "descricao": "RAD/CVM Fato Relevante - PETTENATI S.A. INDUSTRIA TEXTIL - Informações - Oferta Pública de Aquisição de Ações - OPA (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1498640&numSequencia=1023346&numVersao=1",
+  "arquivo": "fontes/PTNT4_2026-03-31_aviso_1498640.pdf",
+  "sha256": "b636bb68794f0bee7747f9e319f57209fd2159bda876e09cd50de721caa6b29e",
+  "bytes": 137250,
+  "consultado_em": "2026-10-04T11:18:57Z",
+  "data_disponibilidade": "2026-03-31",
+  "descricao": "RAD/CVM Aviso aos Acionistas - PETTENATI S.A. INDUSTRIA TEXTIL - Formulário de Manifestação da OPA (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1498635&numSequencia=1023341&numVersao=1",
+  "arquivo": "fontes/PTNT4_2026-03-31_edital_1498635.pdf",
+  "sha256": "1b0e8baa64564bbb3be13bd3b77d6d813348e5a6a7d7792f46a340c98ad7f488",
+  "bytes": 497610,
+  "consultado_em": "2026-10-04T11:18:58Z",
+  "data_disponibilidade": "2026-03-31",
+  "descricao": "RAD/CVM OPA - Edital de Oferta Pública de Ações - PETTENATI S.A. INDUSTRIA TEXTIL -  (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1507033&numSequencia=1031739&numVersao=1",
+  "arquivo": "fontes/PTNT4_2026-04-22_fr_1507033.pdf",
+  "sha256": "d4c5f3e23fa3ddb58e3a7000c033bc81703ff35f5a439c2da63543cd01e96718",
+  "bytes": 547585,
+  "consultado_em": "2026-10-04T11:18:59Z",
+  "data_disponibilidade": "2026-04-22",
+  "descricao": "RAD/CVM Fato Relevante - PETTENATI S.A. INDUSTRIA TEXTIL - Atualização do Preço por Ação da OPA||Data do Leilão||Período de Habilitação (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1508870&numSequencia=1033576&numVersao=1",
+  "arquivo": "fontes/PTNT4_2026-04-27_fr_1508870.pdf",
+  "sha256": "85f9fc64eac1b4408844db5c948e8ae06ef6ddc13849c2ce9d106efc101df5ce",
+  "bytes": 518632,
+  "consultado_em": "2026-10-04T11:18:59Z",
+  "data_disponibilidade": "2026-04-27",
+  "descricao": "RAD/CVM Fato Relevante - PETTENATI S.A. INDUSTRIA TEXTIL - Conversão de Registro||Resultado do leilão (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1521984&numSequencia=1046690&numVersao=1",
+  "arquivo": "fontes/PTNT4_2026-05-14_fr_1521984.pdf",
+  "sha256": "51686905c6cccad1e82b8e74299d4a06dc0eb55d527c3a549c15436e3c720a3b",
+  "bytes": 529512,
+  "consultado_em": "2026-10-04T11:19:00Z",
+  "data_disponibilidade": "2026-05-14",
+  "descricao": "RAD/CVM Fato Relevante - PETTENATI S.A. INDUSTRIA TEXTIL - Cancelamento do Programa de Recompra de Ações e Conversão do Registro de Companhia aberta (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1526409&numSequencia=1051115&numVersao=1",
+  "arquivo": "fontes/PTNT4_2026-05-22_fr_1526409.pdf",
+  "sha256": "4e10a6311c732e08dacd192dd905cc07fd8dc243163d5a88745f5d9eeff5f0f0",
+  "bytes": 456522,
+  "consultado_em": "2026-10-04T11:19:01Z",
+  "data_disponibilidade": "2026-05-22",
+  "descricao": "RAD/CVM Fato Relevante - PETTENATI S.A. INDUSTRIA TEXTIL - Assembleia para Resgate das Ações||Atualização sobre Obrigação Adicional (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=697614&numSequencia=223765&numVersao=1",
+  "arquivo": "fontes/ELPL3_2019-06-26_fr_697614.pdf",
+  "sha256": "0157d68397826368b60c8fd21a42144f0f076533d81ed89f56089625df6d84c0",
+  "bytes": 571108,
+  "consultado_em": "2026-10-04T11:19:02Z",
+  "data_disponibilidade": "2019-06-26",
+  "descricao": "RAD/CVM Fato Relevante - ELETROPAULO METROPOLITANA EL.S.PAULO S.A - Pedido de registro para oferta oferta pública de aquisição de ações de emissão da Companhia (OPA) (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=703492&numSequencia=229374&numVersao=1",
+  "arquivo": "fontes/ELPL3_2019-08-05_comunicado_703492.pdf",
+  "sha256": "e0fada6c97e25b16f67fa7d0912ea9b44c5b8c925287db12b796a06f77e8f961",
+  "bytes": 594349,
+  "consultado_em": "2026-10-04T11:19:03Z",
+  "data_disponibilidade": "2019-08-05",
+  "descricao": "RAD/CVM Comunicado ao Mercado - ELETROPAULO METROPOLITANA EL.S.PAULO S.A - Apresentação de Resultados 2T19 (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=704565&numSequencia=230393&numVersao=1",
+  "arquivo": "fontes/ELPL3_2019-08-08_fr_704565.pdf",
+  "sha256": "bacde411df95d3350f063a52c469a348682ab65017bcd3ffe407db570749ce23",
+  "bytes": 142726,
+  "consultado_em": "2026-10-04T11:19:03Z",
+  "data_disponibilidade": "2019-08-08",
+  "descricao": "RAD/CVM Fato Relevante - ELETROPAULO METROPOLITANA EL.S.PAULO S.A - Atualização sobre pedido de registro para OPA e Laudo de Avaliação (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=716586&numSequencia=241415&numVersao=1",
+  "arquivo": "fontes/ELPL3_2019-10-17_fr_716586.pdf",
+  "sha256": "e736ae10682fd72a30b80f35a818292218eb513a91fed17e6a0d5538b4258d4d",
+  "bytes": 214478,
+  "consultado_em": "2026-10-04T11:19:04Z",
+  "data_disponibilidade": "2019-10-17",
+  "descricao": "RAD/CVM Fato Relevante - ELETROPAULO METROPOLITANA EL.S.PAULO S.A - Atualização sobre pedido de Registro de OPA - Aprovação (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=716745&numSequencia=241565&numVersao=1",
+  "arquivo": "fontes/ELPL3_2019-10-21_edital_716745.pdf",
+  "sha256": "60e4dd7c16a58089ede6c26ac525e8dda313598d3c8b4d39e4713cac0f282431",
+  "bytes": 545718,
+  "consultado_em": "2026-10-04T11:19:04Z",
+  "data_disponibilidade": "2019-10-21",
+  "descricao": "RAD/CVM OPA - Edital de Oferta Pública de Ações - ELETROPAULO METROPOLITANA EL.S.PAULO S.A -  (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=718580&numSequencia=243358&numVersao=1",
+  "arquivo": "fontes/ELPL3_2019-11-01_comunicado_718580.pdf",
+  "sha256": "55f47dd04b70308028837f995b95bacdb977c5fb39e6cfb488eb196510579ed0",
+  "bytes": 902064,
+  "consultado_em": "2026-10-04T11:19:06Z",
+  "data_disponibilidade": "2019-11-01",
+  "descricao": "RAD/CVM Comunicado ao Mercado - ELETROPAULO METROPOLITANA EL.S.PAULO S.A - Apresentação de Resultados 3T19 (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=718974&numSequencia=243754&numVersao=1",
+  "arquivo": "fontes/ELPL3_2019-11-04_fr_718974.pdf",
+  "sha256": "af79aa2ad852461196c07dca95b899f32d153bdf7cd4ff55b15f69c51883197f",
+  "bytes": 278950,
+  "consultado_em": "2026-10-04T11:19:06Z",
+  "data_disponibilidade": "2019-11-04",
+  "descricao": "RAD/CVM Fato Relevante - ELETROPAULO METROPOLITANA EL.S.PAULO S.A - Manifestação do Conselho de Administração sobre a Oferta Pública de Aquisição de Ações (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=722610&numSequencia=247407&numVersao=2",
+  "arquivo": "fontes/ELPL3_2019-11-22_fr_722610.pdf",
+  "sha256": "02e96270f241bb5516b81e89b05953f3a85b9e9ea0433839e6c532cd4b272a24",
+  "bytes": 212065,
+  "consultado_em": "2026-10-04T11:19:06Z",
+  "data_disponibilidade": "2019-11-22",
+  "descricao": "RAD/CVM Fato Relevante - ELETROPAULO METROPOLITANA EL.S.PAULO S.A - Oferta Pública para Aquisição de Ações - Resultado do leilão (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=723077&numSequencia=247874&numVersao=1",
+  "arquivo": "fontes/ELPL3_2019-11-26_fr_723077.pdf",
+  "sha256": "fa64ff98ddc08425b34c613ecb37b294a831af750e5fe6f1791102f693e3afa6",
+  "bytes": 611712,
+  "consultado_em": "2026-10-04T11:19:07Z",
+  "data_disponibilidade": "2019-11-26",
+  "descricao": "RAD/CVM Fato Relevante - ELETROPAULO METROPOLITANA EL.S.PAULO S.A - Aprovação de Resgate da Totalidade das Ações de Emissão da Companhia em Circulação (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=724124&numSequencia=248930&numVersao=1",
+  "arquivo": "fontes/ELPL3_2019-12-04_fr_724124.pdf",
+  "sha256": "5562fb5da5f6d8c1328ec48c2fb2de3dabf50b60e1f5b2408eacb9dfbaba92bc",
+  "bytes": 465914,
+  "consultado_em": "2026-10-04T11:19:07Z",
+  "data_disponibilidade": "2019-12-04",
+  "descricao": "RAD/CVM Fato Relevante - ELETROPAULO METROPOLITANA EL.S.PAULO S.A - Conversão de Registro de Companhia Aberta - Categoria A para Categoria B (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1448579&numSequencia=973291&numVersao=1",
+  "arquivo": "fontes/NEOE3_2025-11-24_fr_1448579.pdf",
+  "sha256": "d2ab9f04059fe0f769fdafed8330745a3a19af176b9cd76613ea8da1ee85e9c6",
+  "bytes": 265894,
+  "consultado_em": "2026-10-04T11:19:07Z",
+  "data_disponibilidade": "2025-11-24",
+  "descricao": "RAD/CVM Fato Relevante - NEOENERGIA S.A - Registro de OPA (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1476765&numSequencia=1001471&numVersao=1",
+  "arquivo": "fontes/NEOE3_2026-02-11_comunicado_1476765.pdf",
+  "sha256": "704d320e74e7ec256fac70b78d6738b676d28c370d9f2769f4006e30e5dbee59",
+  "bytes": 157569,
+  "consultado_em": "2026-10-04T11:19:08Z",
+  "data_disponibilidade": "2026-02-11",
+  "descricao": "RAD/CVM Comunicado ao Mercado - NEOENERGIA S.A -  (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1476841&numSequencia=1001547&numVersao=1",
+  "arquivo": "fontes/NEOE3_2026-02-12_comunicado_1476841.pdf",
+  "sha256": "99f86ac8e7dd05dea91f93f9061973c868ad1824f00b79392ab1d86c1f6ccf94",
+  "bytes": 1003199,
+  "consultado_em": "2026-10-04T11:19:08Z",
+  "data_disponibilidade": "2026-02-12",
+  "descricao": "RAD/CVM Comunicado ao Mercado - NEOENERGIA S.A - Apresentação de Resultados 4T25 e 2025 (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1477773&numSequencia=1002479&numVersao=1",
+  "arquivo": "fontes/NEOE3_2026-02-13_fr_1477773.pdf",
+  "sha256": "f56c76f0ff18ddc086b1c9f6e853294b7b375d9350c5d92fa6c29356268bf8f9",
+  "bytes": 105062,
+  "consultado_em": "2026-10-04T11:19:09Z",
+  "data_disponibilidade": "2026-02-13",
+  "descricao": "RAD/CVM Fato Relevante - NEOENERGIA S.A - Pedido de Deslistagem Latibex (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1489333&numSequencia=1014039&numVersao=1",
+  "arquivo": "fontes/NEOE3_2026-03-12_fr_1489333.pdf",
+  "sha256": "830f0dadaba5ccb91487616d147501f2a928c48531872b0af71901c85a1e8368",
+  "bytes": 135637,
+  "consultado_em": "2026-10-04T11:19:09Z",
+  "data_disponibilidade": "2026-03-12",
+  "descricao": "RAD/CVM Fato Relevante - NEOENERGIA S.A - Lançamento da OPA de ações da Neoenergia (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1489715&numSequencia=1014421&numVersao=1",
+  "arquivo": "fontes/NEOE3_2026-03-12_fr_1489715.pdf",
+  "sha256": "ad9f208d42efcdb7181b9e076b71b8fa83bdf82f08548cee507dc9284ec0195c",
+  "bytes": 134351,
+  "consultado_em": "2026-10-04T11:19:09Z",
+  "data_disponibilidade": "2026-03-12",
+  "descricao": "RAD/CVM Fato Relevante - NEOENERGIA S.A - Manifestação do CA sobre a OPA de ações da Neoenergia (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1489334&numSequencia=1014040&numVersao=1",
+  "arquivo": "fontes/NEOE3_2026-03-12_edital_1489334.pdf",
+  "sha256": "dcc29cf3b16b629ae7c937e5204dc45091803b50978fe718a9e777ead7245f78",
+  "bytes": 571737,
+  "consultado_em": "2026-10-04T11:19:10Z",
+  "data_disponibilidade": "2026-03-12",
+  "descricao": "RAD/CVM OPA - Edital de Oferta Pública de Ações - NEOENERGIA S.A -  (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1497185&numSequencia=1021891&numVersao=1",
+  "arquivo": "fontes/NEOE3_2026-03-27_fr_1497185.pdf",
+  "sha256": "e75f94c47605e423808f5394eb344ce467ea75983ddec8198c44e8a2711c329e",
+  "bytes": 81132,
+  "consultado_em": "2026-10-04T11:19:10Z",
+  "data_disponibilidade": "2026-03-27",
+  "descricao": "RAD/CVM Fato Relevante - NEOENERGIA S.A - Deferimento deslistagem das ações no Latibex (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1503228&numSequencia=1027934&numVersao=1",
+  "arquivo": "fontes/NEOE3_2026-04-09_aviso_1503228.pdf",
+  "sha256": "01fc3e50acd8e9f8f9535963e8f21d0abc357bfc7034d0a1ce615813de15d4d2",
+  "bytes": 471364,
+  "consultado_em": "2026-10-04T11:19:11Z",
+  "data_disponibilidade": "2026-04-09",
+  "descricao": "RAD/CVM Aviso aos Acionistas - NEOENERGIA S.A - Procedimento para alienação de ações remanescentes da OPA (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1503173&numSequencia=1027879&numVersao=1",
+  "arquivo": "fontes/NEOE3_2026-04-09_fr_1503173.pdf",
+  "sha256": "c905cf2684598acaa7a9a9495479eb7509dca11bfd9431f8c2378a9ee40b611d",
+  "bytes": 85238,
+  "consultado_em": "2026-10-04T11:19:12Z",
+  "data_disponibilidade": "2026-04-09",
+  "descricao": "RAD/CVM Fato Relevante - NEOENERGIA S.A - Resultado do Leilão referente à Oferta Pública de Aquisição de Ações (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1503856&numSequencia=1028562&numVersao=1",
+  "arquivo": "fontes/NEOE3_2026-04-10_fr_1503856.pdf",
+  "sha256": "06bc83e8a19bc436b8e72130296afa72d27c2d87a1ef7539bbe47f8d3c046b91",
+  "bytes": 65035,
+  "consultado_em": "2026-10-04T11:19:12Z",
+  "data_disponibilidade": "2026-04-10",
+  "descricao": "RAD/CVM Fato Relevante - NEOENERGIA S.A - Pedido de Conversão de Resgistro (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1515302&numSequencia=1040008&numVersao=1",
+  "arquivo": "fontes/NEOE3_2026-05-04_fr_1515302.pdf",
+  "sha256": "9b5d198e3aeedeefa3b5378d42731eb5550ff49e525f53516351f1592f7a3b0d",
+  "bytes": 208683,
+  "consultado_em": "2026-10-04T11:19:12Z",
+  "data_disponibilidade": "2026-05-04",
+  "descricao": "RAD/CVM Fato Relevante - NEOENERGIA S.A - Resgate das Ações em Circulação (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1518204&numSequencia=1042910&numVersao=1",
+  "arquivo": "fontes/NEOE3_2026-05-07_fr_1518204.pdf",
+  "sha256": "382e2325a850f3477efde2a5e670ae6a94a7f520f45195400c8560593183286f",
+  "bytes": 73878,
+  "consultado_em": "2026-10-04T11:19:13Z",
+  "data_disponibilidade": "2026-05-07",
+  "descricao": "RAD/CVM Fato Relevante - NEOENERGIA S.A - Deferimento de Conversão de Registro de Categoria A para B (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1521284&numSequencia=1045990&numVersao=1",
+  "arquivo": "fontes/NEOE3_2026-05-13_aviso_1521284.pdf",
+  "sha256": "21128413ea59dd42d026a6d36e3cb85a3743c77d093cd8e2c6625a4b59a43c56",
+  "bytes": 70668,
+  "consultado_em": "2026-10-04T11:19:13Z",
+  "data_disponibilidade": "2026-05-13",
+  "descricao": "RAD/CVM Aviso aos Acionistas - NEOENERGIA S.A - Resgate Compulsório das Ações (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1067392&numSequencia=592122&numVersao=1",
+  "arquivo": "fontes/ENBR3_2023-03-02_fr_1067392.pdf",
+  "sha256": "a565e3b94450d26d92304be31fe17aa24975780bfdd3e0e1242a7619ba1e2792",
+  "bytes": 182404,
+  "consultado_em": "2026-10-04T11:19:13Z",
+  "data_disponibilidade": "2023-03-02",
+  "descricao": "RAD/CVM Fato Relevante - EDP ENERGIAS DO BRASIL S/A - Oferta Pública de Aquisição de Ações da EDP - Energias do Brasil, S.A. (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1085148&numSequencia=609877&numVersao=1",
+  "arquivo": "fontes/ENBR3_2023-04-11_fr_1085148.pdf",
+  "sha256": "c4d30d86f68b4a5f06ada8990715a5d8e92ec73640062cc592d7b463ba487c1c",
+  "bytes": 573395,
+  "consultado_em": "2026-10-04T11:19:14Z",
+  "data_disponibilidade": "2023-04-11",
+  "descricao": "RAD/CVM Fato Relevante - EDP ENERGIAS DO BRASIL S/A - Ajuste do preço por Ação na Oferta Pública de Aquisição de Ações da EDP - Energias do Brasil, S.A. (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1086773&numSequencia=611502&numVersao=1",
+  "arquivo": "fontes/ENBR3_2023-04-17_comunicado_1086773.pdf",
+  "sha256": "ec2990f0f9d3716561637c2fe5d35a417d8591fc396a38c824f84692c4b6ceff",
+  "bytes": 1991157,
+  "consultado_em": "2026-10-04T11:19:14Z",
+  "data_disponibilidade": "2023-04-17",
+  "descricao": "RAD/CVM Comunicado ao Mercado - EDP ENERGIAS DO BRASIL S/A -  (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1098530&numSequencia=623259&numVersao=1",
+  "arquivo": "fontes/ENBR3_2023-05-08_fr_1098530.pdf",
+  "sha256": "8e0901eae004c68c0dba015140dccad9542eb543bb1f42601415906d06d93cdc",
+  "bytes": 162864,
+  "consultado_em": "2026-10-04T11:19:15Z",
+  "data_disponibilidade": "2023-05-08",
+  "descricao": "RAD/CVM Fato Relevante - EDP ENERGIAS DO BRASIL S/A - Conclusão do cancelamento da negociação de ações da Companhia no Latibex (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1108373&numSequencia=633102&numVersao=1",
+  "arquivo": "fontes/ENBR3_2023-05-31_fr_1108373.pdf",
+  "sha256": "df600ecbc82f1a9b41aa6b63f95c51e9b2b0e15a0e3fe1ce271c15d10e8b37f9",
+  "bytes": 195208,
+  "consultado_em": "2026-10-04T11:19:15Z",
+  "data_disponibilidade": "2023-05-31",
+  "descricao": "RAD/CVM Fato Relevante - EDP ENERGIAS DO BRASIL S/A - Disponibilizacao do  Edital da OPA (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1108375&numSequencia=633104&numVersao=1",
+  "arquivo": "fontes/ENBR3_2023-05-31_edital_1108375.pdf",
+  "sha256": "f91b513fef7ba1b77f28c38bbdddfa724949afca6ed9056fafeb600c9f91a912",
+  "bytes": 537462,
+  "consultado_em": "2026-10-04T11:19:16Z",
+  "data_disponibilidade": "2023-05-31",
+  "descricao": "RAD/CVM OPA - Edital de Oferta Pública de Ações - EDP ENERGIAS DO BRASIL S/A -  (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1112509&numSequencia=637238&numVersao=1",
+  "arquivo": "fontes/ENBR3_2023-06-12_fr_1112509.pdf",
+  "sha256": "7e870aeb0ab1ef9cd88434b396cdf0b14e070654d57a5f99f8c117308858867a",
+  "bytes": 182919,
+  "consultado_em": "2026-10-04T11:19:16Z",
+  "data_disponibilidade": "2023-06-12",
+  "descricao": "RAD/CVM Fato Relevante - EDP ENERGIAS DO BRASIL S/A - Parecer do Conselho de Administracao em relacao a realizacao da OPA (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1116762&numSequencia=641491&numVersao=1",
+  "arquivo": "fontes/ENBR3_2023-06-26_comunicado_1116762.pdf",
+  "sha256": "8132fb6ebcd46f3e36a3c97fc100869783e96032da1ee8e24524fa77ccc76c66",
+  "bytes": 215637,
+  "consultado_em": "2026-10-04T11:19:16Z",
+  "data_disponibilidade": "2023-06-26",
+  "descricao": "RAD/CVM Comunicado ao Mercado - EDP ENERGIAS DO BRASIL S/A -  (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1121973&numSequencia=646702&numVersao=1",
+  "arquivo": "fontes/ENBR3_2023-07-11_aviso_1121973.pdf",
+  "sha256": "60ce7d74930baa4f25509c90dda174baa2678c59188150206307a5d1d6e5867c",
+  "bytes": 243825,
+  "consultado_em": "2026-10-04T11:19:16Z",
+  "data_disponibilidade": "2023-07-11",
+  "descricao": "RAD/CVM Aviso aos Acionistas - EDP ENERGIAS DO BRASIL S/A - Procedimento para alienação de ações durante o Período de Aquisições Supervenientes da OPA (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1121675&numSequencia=646404&numVersao=1",
+  "arquivo": "fontes/ENBR3_2023-07-11_comunicado_1121675.pdf",
+  "sha256": "5eb7b1de1c1cb80260f0188998e5cf22a5c56889fd7d4f6e185b7e8c285079f6",
+  "bytes": 116138,
+  "consultado_em": "2026-10-04T11:19:17Z",
+  "data_disponibilidade": "2023-07-11",
+  "descricao": "RAD/CVM Comunicado ao Mercado - EDP ENERGIAS DO BRASIL S/A - Período de Silêncio para a Divulgação dos Resultados do 2T23 (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1123197&numSequencia=647926&numVersao=1",
+  "arquivo": "fontes/ENBR3_2023-07-17_comunicado_1123197.pdf",
+  "sha256": "6959da849456bc7e30c753d00ece8d99f691380c84dae9825c62e4fe8e484aa1",
+  "bytes": 139511,
+  "consultado_em": "2026-10-04T11:19:17Z",
+  "data_disponibilidade": "2023-07-17",
+  "descricao": "RAD/CVM Comunicado ao Mercado - EDP ENERGIAS DO BRASIL S/A - Divulgação de Resultados 2T23 (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1123210&numSequencia=647939&numVersao=2",
+  "arquivo": "fontes/ENBR3_2023-07-17_fr_1123210.pdf",
+  "sha256": "baa4b1c89818c1621089cd372d2b1bf12c80af4e38a1242fc4aee60aa57d0a6a",
+  "bytes": 250575,
+  "consultado_em": "2026-10-04T11:19:17Z",
+  "data_disponibilidade": "2023-07-17",
+  "descricao": "RAD/CVM Fato Relevante - EDP ENERGIAS DO BRASIL S/A - Cancelamento de Registro de Companhia Aberta (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1123508&numSequencia=648237&numVersao=1",
+  "arquivo": "fontes/ENBR3_2023-07-18_comunicado_1123508.pdf",
+  "sha256": "29f2068c9576a8f10e815536989f902c1f03f9d1c714d44e56daec0ed58a3a1a",
+  "bytes": 293068,
+  "consultado_em": "2026-10-04T11:19:18Z",
+  "data_disponibilidade": "2023-07-18",
+  "descricao": "RAD/CVM Comunicado ao Mercado - EDP ENERGIAS DO BRASIL S/A -  (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1123605&numSequencia=648334&numVersao=1",
+  "arquivo": "fontes/ENBR3_2023-07-18_fr_1123605.pdf",
+  "sha256": "e33ddbc99c599c4a39af6fc751ff612ee8a81d631ccc1c70060d5b73aae5e743",
+  "bytes": 194055,
+  "consultado_em": "2026-10-04T11:19:18Z",
+  "data_disponibilidade": "2023-07-18",
+  "descricao": "RAD/CVM Fato Relevante - EDP ENERGIAS DO BRASIL S/A - Aquisição de Participação Acionária Relevante no âmbito da Oferta  Pública de Aquisição de Ações da EDP - Energias do Brasil S.A. (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1125280&numSequencia=650009&numVersao=1",
+  "arquivo": "fontes/ENBR3_2023-07-25_fr_1125280.pdf",
+  "sha256": "51cd3c26449840cc8f43c838cf2d16d11527c4a3297c5566ff553126f8da0141",
+  "bytes": 162764,
+  "consultado_em": "2026-10-04T11:19:18Z",
+  "data_disponibilidade": "2023-07-25",
+  "descricao": "RAD/CVM Fato Relevante - EDP ENERGIAS DO BRASIL S/A - Atingimento do Limite para o Squeeze Out (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1136294&numSequencia=661023&numVersao=1",
+  "arquivo": "fontes/ENBR3_2023-08-22_fr_1136294.pdf",
+  "sha256": "fadb43dfc6d127750633a9f857513c4d7b53ccae5476b113e0019e1ed205a675",
+  "bytes": 149303,
+  "consultado_em": "2026-10-04T11:19:19Z",
+  "data_disponibilidade": "2023-08-22",
+  "descricao": "RAD/CVM Fato Relevante - EDP ENERGIAS DO BRASIL S/A - Deslistagem - categoria A para B (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1140232&numSequencia=664960&numVersao=1",
+  "arquivo": "fontes/ENBR3_2023-09-05_fr_1140232.pdf",
+  "sha256": "8163d049117a6aaa72c11cb94fdd6fc667341e9cbabcccd5f3139481468f6718",
+  "bytes": 205569,
+  "consultado_em": "2026-10-04T11:19:19Z",
+  "data_disponibilidade": "2023-09-05",
+  "descricao": "RAD/CVM Fato Relevante - EDP ENERGIAS DO BRASIL S/A - Preço do Resgate Squeeze out (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=503390&numSequencia=46138&numVersao=1",
+  "arquivo": "fontes/ARTR3_2016-03-07_fr_503390.pdf",
+  "sha256": "e82a854a5d201b7aec15da9549268bf9fa920b2ff6f06d6d84850118e78a9efa",
+  "bytes": 152013,
+  "consultado_em": "2026-10-04T11:19:19Z",
+  "data_disponibilidade": "2016-03-07",
+  "descricao": "RAD/CVM Fato Relevante - ARTERIS S.A. - Informações sobre a OPA: Revisão do Laudo de Avaliação (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=505871&numSequencia=48619&numVersao=1",
+  "arquivo": "fontes/ARTR3_2016-03-22_fr_505871.pdf",
+  "sha256": "45d37fabcfed35ed781bc937d1a3a5a4302f995be9fcf72cc51679e1bafc8d41",
+  "bytes": 103955,
+  "consultado_em": "2026-10-04T11:19:20Z",
+  "data_disponibilidade": "2016-03-22",
+  "descricao": "RAD/CVM Fato Relevante - ARTERIS S.A. - Continuidade da OPA (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=507446&numSequencia=50194&numVersao=1",
+  "arquivo": "fontes/ARTR3_2016-03-29_aviso_507446.pdf",
+  "sha256": "328ad5c928d40dcaa116e11a0477c40cc13b3abd434df82a5323bc45ab64e503",
+  "bytes": 20194,
+  "consultado_em": "2026-10-04T11:19:20Z",
+  "data_disponibilidade": "2016-03-29",
+  "descricao": "RAD/CVM Aviso aos Acionistas - ARTERIS S.A. -  (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=511083&numSequencia=53831&numVersao=1",
+  "arquivo": "fontes/ARTR3_2016-04-15_edital_511083.pdf",
+  "sha256": "1d679169ac24f4a5a81ae8abf464b7744a276cf0d681038c462cfde2220366b1",
+  "bytes": 296495,
+  "consultado_em": "2026-10-04T11:19:20Z",
+  "data_disponibilidade": "2016-04-15",
+  "descricao": "RAD/CVM OPA - Edital de Oferta Pública de Ações - ARTERIS S.A. -  (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=514951&numSequencia=57699&numVersao=1",
+  "arquivo": "fontes/ARTR3_2016-05-03_fr_514951.pdf",
+  "sha256": "a83a538933ffac2afb2df573676b450bf5ecb22d91da0fe2c1c95f2c1e2da250",
+  "bytes": 101132,
+  "consultado_em": "2026-10-04T11:19:21Z",
+  "data_disponibilidade": "2016-05-03",
+  "descricao": "RAD/CVM Fato Relevante - ARTERIS S.A. - Ajuste do preço da OPA por dividendo (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=517808&numSequencia=60556&numVersao=1",
+  "arquivo": "fontes/ARTR3_2016-05-17_fr_517808.pdf",
+  "sha256": "b98591d5a2eab1893542d2d4f53dfef32c04961d99fd3a075d4aeaac3341f41e",
+  "bytes": 68595,
+  "consultado_em": "2026-10-04T11:19:21Z",
+  "data_disponibilidade": "2016-05-17",
+  "descricao": "RAD/CVM Fato Relevante - ARTERIS S.A. - Resultado do Leilão (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=521231&numSequencia=63979&numVersao=1",
+  "arquivo": "fontes/ARTR3_2016-06-20_fr_521231.pdf",
+  "sha256": "c2ca8147c9d0a4ac763351e825a8a7f66fd20be9797c13cf38cb70cc7fa37a12",
+  "bytes": 149998,
+  "consultado_em": "2026-10-04T11:19:21Z",
+  "data_disponibilidade": "2016-06-20",
+  "descricao": "RAD/CVM Fato Relevante - ARTERIS S.A. - Conversão de registro de emissor da Companhia da Categoria \"A\" para \"B\" (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1122580&numSequencia=647309&numVersao=1",
+  "arquivo": "fontes/BRPR3_2023-07-13_fr_1122580.pdf",
+  "sha256": "5566052d029a33356e821dfeaa58f22b3a2199cb3f968af0fcd9c9fe90558b16",
+  "bytes": 136019,
+  "consultado_em": "2026-10-04T11:19:22Z",
+  "data_disponibilidade": "2023-07-13",
+  "descricao": "RAD/CVM Fato Relevante - BR PROPERTIES S.A. - OPA cancelamento companhia aberta (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1143500&numSequencia=668228&numVersao=1",
+  "arquivo": "fontes/BRPR3_2023-09-14_fr_1143500.pdf",
+  "sha256": "fe6890f237615c6ca489b2a3794a6611fc69280d389babb386fcc1bba7de38da",
+  "bytes": 465849,
+  "consultado_em": "2026-10-04T11:19:22Z",
+  "data_disponibilidade": "2023-09-14",
+  "descricao": "RAD/CVM Fato Relevante - BR PROPERTIES S.A. - Deferimento OPA para o cancelamento do registro de companhia aberta (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1143754&numSequencia=668482&numVersao=1",
+  "arquivo": "fontes/BRPR3_2023-09-15_comunicado_1143754.pdf",
+  "sha256": "3abd358c180b02323fdf666b702347d0e14592c26c56f60f4dc3d190589132d1",
+  "bytes": 68440,
+  "consultado_em": "2026-10-04T11:19:22Z",
+  "data_disponibilidade": "2023-09-15",
+  "descricao": "RAD/CVM Comunicado ao Mercado - BR PROPERTIES S.A. - Leilão das frações de ações remanescentes (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1143746&numSequencia=668474&numVersao=1",
+  "arquivo": "fontes/BRPR3_2023-09-15_edital_1143746.pdf",
+  "sha256": "9a43decfd5aa68df39cb710012eb145ffdc5fb33f83c3312a89611281784717e",
+  "bytes": 591965,
+  "consultado_em": "2026-10-04T11:19:23Z",
+  "data_disponibilidade": "2023-09-15",
+  "descricao": "RAD/CVM OPA - Edital de Oferta Pública de Ações - BR PROPERTIES S.A. -  (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1145213&numSequencia=669941&numVersao=1",
+  "arquivo": "fontes/BRPR3_2023-09-21_aviso_1145213.pdf",
+  "sha256": "f5004cc794d7d8e63b499d9520cdc1f67ed89b87f551d97df577f34e3a1a1e46",
+  "bytes": 73065,
+  "consultado_em": "2026-10-04T11:19:23Z",
+  "data_disponibilidade": "2023-09-21",
+  "descricao": "RAD/CVM Aviso aos Acionistas - BR PROPERTIES S.A. - resultado leilão OPA (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1151998&numSequencia=676724&numVersao=1",
+  "arquivo": "fontes/BRPR3_2023-10-16_fr_1151998.pdf",
+  "sha256": "36dc7d0c22f9f4f3b4605d2a173561f1423f5f4a43259bea45e0685516171655",
+  "bytes": 74268,
+  "consultado_em": "2026-10-04T11:19:23Z",
+  "data_disponibilidade": "2023-10-16",
+  "descricao": "RAD/CVM Fato Relevante - BR PROPERTIES S.A. - Leilão da oferta publica de aquisição de ações de emissão da Companhia (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1152899&numSequencia=677625&numVersao=1",
+  "arquivo": "fontes/BRPR3_2023-10-19_fr_1152899.pdf",
+  "sha256": "fad5e5a23edd7e7a96b80d07a9fc68fafb6c5647cd60ab19bf9c5dfd7a6a6a70",
+  "bytes": 99871,
+  "consultado_em": "2026-10-04T11:19:24Z",
+  "data_disponibilidade": "2023-10-19",
+  "descricao": "RAD/CVM Fato Relevante - BR PROPERTIES S.A. - Aprovação do resgate do total de ações que remanesceram em circulação no mercado após a realização do leilão da OPA, visando o cancelamento de seu registro de companhia categoria aberta perante a CVM (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1155161&numSequencia=679887&numVersao=1",
+  "arquivo": "fontes/BRPR3_2023-10-27_aviso_1155161.pdf",
+  "sha256": "811f4660be12dd096ee903f5230ff71ef864c47eaca01e921c283367c1da788a",
+  "bytes": 71476,
+  "consultado_em": "2026-10-04T11:19:24Z",
+  "data_disponibilidade": "2023-10-27",
+  "descricao": "RAD/CVM Aviso aos Acionistas - BR PROPERTIES S.A. - Pagamento Resgate Compulsório (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1413009&numSequencia=937721&numVersao=1",
+  "arquivo": "fontes/RDNI3_2025-08-13_fr_1413009.pdf",
+  "sha256": "5b68f3a2c4973ccb3f6d3c4069f5557b5d585a2f31e4d09b84033827b42ce681",
+  "bytes": 209264,
+  "consultado_em": "2026-10-04T11:19:24Z",
+  "data_disponibilidade": "2025-08-13",
+  "descricao": "RAD/CVM Fato Relevante - RNI NEGÓCIOS IMOBILIÁRIOS S.A. - OPA para conversão de registro (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1438414&numSequencia=963126&numVersao=1",
+  "arquivo": "fontes/RDNI3_2025-10-31_fr_1438414.pdf",
+  "sha256": "a50cee302efa88b39251deeb812e15f1262de23111cfdd644a4e7ff537b062bc",
+  "bytes": 144976,
+  "consultado_em": "2026-10-04T11:19:25Z",
+  "data_disponibilidade": "2025-10-31",
+  "descricao": "RAD/CVM Fato Relevante - RNI NEGÓCIOS IMOBILIÁRIOS S.A. - Deferimento OPA para Conversão de Registro (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1439138&numSequencia=963850&numVersao=1",
+  "arquivo": "fontes/RDNI3_2025-11-04_fr_1439138.pdf",
+  "sha256": "0ee2215e17cdbd1c2cfd20b44482f92b92c050d3442ba66fa350ec897012065b",
+  "bytes": 145371,
+  "consultado_em": "2026-10-04T11:19:25Z",
+  "data_disponibilidade": "2025-11-04",
+  "descricao": "RAD/CVM Fato Relevante - RNI NEGÓCIOS IMOBILIÁRIOS S.A. - i) Publicação de Edital de oferta pública de ações||ii) Laudo de Avaliação OPA||iii) Convocação para a AGE (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1439135&numSequencia=963847&numVersao=1",
+  "arquivo": "fontes/RDNI3_2025-11-04_edital_1439135.pdf",
+  "sha256": "8099e29b0b8ffc6635071687a9ea323cbf79535c1f195669da2923a34220bb83",
+  "bytes": 627964,
+  "consultado_em": "2026-10-04T11:19:25Z",
+  "data_disponibilidade": "2025-11-04",
+  "descricao": "RAD/CVM OPA - Edital de Oferta Pública de Ações - RNI NEGÓCIOS IMOBILIÁRIOS S.A. -  (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1443662&numSequencia=968374&numVersao=1",
+  "arquivo": "fontes/RDNI3_2025-11-11_fr_1443662.pdf",
+  "sha256": "3ac3e1bebe19a3fd3f2951be51082905f6762bfafd21150be8d28584a6eaad1d",
+  "bytes": 141749,
+  "consultado_em": "2026-10-04T11:19:26Z",
+  "data_disponibilidade": "2025-11-11",
+  "descricao": "RAD/CVM Fato Relevante - RNI NEGÓCIOS IMOBILIÁRIOS S.A. - Parecer favorável do Conselho de Administração sobre a Oferta Pública de Aquisição de Ações Ordinárias de emissão da Companhia, para conversão de registro. (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1453160&numSequencia=977872&numVersao=1",
+  "arquivo": "fontes/RDNI3_2025-12-04_fr_1453160.pdf",
+  "sha256": "0808b825a87fa44b8291e20055699b60e34c9c8c7847748dfb1dc10112cd0134",
+  "bytes": 171410,
+  "consultado_em": "2026-10-04T11:19:26Z",
+  "data_disponibilidade": "2025-12-04",
+  "descricao": "RAD/CVM Fato Relevante - RNI NEGÓCIOS IMOBILIÁRIOS S.A. - Resultado do Leilão - OPA (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1454158&numSequencia=978870&numVersao=1",
+  "arquivo": "fontes/RDNI3_2025-12-08_aviso_1454158.pdf",
+  "sha256": "b302fdbaca7dbaab1aee389c471c8d4f51a7c19133dd8c24f035c33902a93876",
+  "bytes": 237939,
+  "consultado_em": "2026-10-04T11:19:27Z",
+  "data_disponibilidade": "2025-12-08",
+  "descricao": "RAD/CVM Aviso aos Acionistas - RNI NEGÓCIOS IMOBILIÁRIOS S.A. - Procedimento para alienação das ações durante o período de aquisições supervenientes (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1456354&numSequencia=981066&numVersao=1",
+  "arquivo": "fontes/RDNI3_2025-12-11_fr_1456354.pdf",
+  "sha256": "a8a190ce7ab8e6f174cd9079b4944c1f9f7b8fe8e83f3b5718bc8b2ecf7fecf3",
+  "bytes": 154136,
+  "consultado_em": "2026-10-04T11:19:27Z",
+  "data_disponibilidade": "2025-12-11",
+  "descricao": "RAD/CVM Fato Relevante - RNI NEGÓCIOS IMOBILIÁRIOS S.A. - Pedido de conversão de Registro (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1458283&numSequencia=982995&numVersao=1",
+  "arquivo": "fontes/RDNI3_2025-12-16_fr_1458283.pdf",
+  "sha256": "478de8997fa13b2b87ce6133b55b867a296ed328600d583cc22f8a32c5be794a",
+  "bytes": 157365,
+  "consultado_em": "2026-10-04T11:19:28Z",
+  "data_disponibilidade": "2025-12-16",
+  "descricao": "RAD/CVM Fato Relevante - RNI NEGÓCIOS IMOBILIÁRIOS S.A. - Conversão de Registro de Categoria A para B (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=521927&numSequencia=64675&numVersao=1",
+  "arquivo": "fontes/TERI3_2016-06-28_fr_521927.pdf",
+  "sha256": "e9303ffe1bebed512522d7ed6bbc634a9cab896069badef81eb5f7c1ec9f31be",
+  "bytes": 134787,
+  "consultado_em": "2026-10-04T11:19:28Z",
+  "data_disponibilidade": "2016-06-28",
+  "descricao": "RAD/CVM Fato Relevante - TEREOS INTERNACIONAL S/A - Compromissos de concordância e a obtenção do quórum mínimo para o Cancelamento de Registro. (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=524949&numSequencia=67697&numVersao=1",
+  "arquivo": "fontes/TERI3_2016-07-25_edital_524949.pdf",
+  "sha256": "7dd03f682d4fe2d3e9e24c0818df39dbd6f12d8b3fffa6864a6ce03482e4bf3c",
+  "bytes": 817807,
+  "consultado_em": "2026-10-04T11:19:29Z",
+  "data_disponibilidade": "2016-07-25",
+  "descricao": "RAD/CVM OPA - Edital de Oferta Pública de Ações - TEREOS INTERNACIONAL S/A -  (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=526168&numSequencia=68916&numVersao=1",
+  "arquivo": "fontes/TERI3_2016-08-05_comunicado_526168.pdf",
+  "sha256": "6d09ea2ae7c82e47075348928fac964dfaa1d176346e458e422759618bb18137",
+  "bytes": 134730,
+  "consultado_em": "2026-10-04T11:19:29Z",
+  "data_disponibilidade": "2016-08-05",
+  "descricao": "RAD/CVM Comunicado ao Mercado - TEREOS INTERNACIONAL S/A - Aprovação de parecer prévio sobre OPA (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1495812&numSequencia=1020518&numVersao=1",
+  "arquivo": "fontes/SHOW3_2026-03-26_comunicado_1495812.pdf",
+  "sha256": "5cc429b4f09567b7f175dc6de84d1fa162af385eafedbd39ed784d7c782ebf74",
+  "bytes": 646920,
+  "consultado_em": "2026-10-04T11:19:30Z",
+  "data_disponibilidade": "2026-03-26",
+  "descricao": "RAD/CVM Comunicado ao Mercado - T4F ENTRETENIMENTO SA - Apresentação de Resultados 4T25 (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1499432&numSequencia=1024138&numVersao=2",
+  "arquivo": "fontes/SHOW3_2026-03-31_fr_1499432.pdf",
+  "sha256": "3887dda042a16adeaded589139115a54637920ae0799cd2cb94be136ef93c0cd",
+  "bytes": 866581,
+  "consultado_em": "2026-10-04T11:19:31Z",
+  "data_disponibilidade": "2026-03-31",
+  "descricao": "RAD/CVM Fato Relevante - T4F ENTRETENIMENTO SA - Oferta Pública de Aquisição (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1524524&numSequencia=1049230&numVersao=1",
+  "arquivo": "fontes/SHOW3_2026-05-19_comunicado_1524524.pdf",
+  "sha256": "e431c7d8e7c2d85eaacc3f9dbe15435bf9d9c7b4e582142ff7fe0bbcf8350a32",
+  "bytes": 636095,
+  "consultado_em": "2026-10-04T11:19:31Z",
+  "data_disponibilidade": "2026-05-19",
+  "descricao": "RAD/CVM Comunicado ao Mercado - T4F ENTRETENIMENTO SA - Apresentação de resultados do 1T26. (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1536026&numSequencia=1060732&numVersao=1",
+  "arquivo": "fontes/SHOW3_2026-06-18_comunicado_1536026.pdf",
+  "sha256": "5175c0532df72bf7fa13318a742931b1ffe00024388fd1dd1117691e5b5a6808",
+  "bytes": 279794,
+  "consultado_em": "2026-10-04T11:19:32Z",
+  "data_disponibilidade": "2026-06-18",
+  "descricao": "RAD/CVM Comunicado ao Mercado - T4F ENTRETENIMENTO SA -  (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1539220&numSequencia=1063926&numVersao=1",
+  "arquivo": "fontes/SHOW3_2026-06-29_fr_1539220.pdf",
+  "sha256": "a9b59385bafb6309366f8886bc7c325469e6ac8820436e472b16619366254f29",
+  "bytes": 1675502,
+  "consultado_em": "2026-10-04T11:19:32Z",
+  "data_disponibilidade": "2026-06-29",
+  "descricao": "RAD/CVM Fato Relevante - T4F ENTRETENIMENTO SA - Divulgação do edital para realização da OPA (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1539207&numSequencia=1063913&numVersao=1",
+  "arquivo": "fontes/SHOW3_2026-06-29_edital_1539207.pdf",
+  "sha256": "e06fba294973d0211a20aff083fc32b0cdcfe6c4a87d4bf0c24f8bbd16779b60",
+  "bytes": 880952,
+  "consultado_em": "2026-10-04T11:19:33Z",
+  "data_disponibilidade": "2026-06-29",
+  "descricao": "RAD/CVM OPA - Edital de Oferta Pública de Ações - T4F ENTRETENIMENTO SA -  (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1546390&numSequencia=1071096&numVersao=1",
+  "arquivo": "fontes/SHOW3_2026-07-20_aviso_1546390.pdf",
+  "sha256": "ef8ce78f1a94da45001f74a23533fde87622508bba960b64d288fadd4ed80a7c",
+  "bytes": 940915,
+  "consultado_em": "2026-10-04T11:19:34Z",
+  "data_disponibilidade": "2026-07-20",
+  "descricao": "RAD/CVM Aviso aos Acionistas - T4F ENTRETENIMENTO SA - Início do Período de Put. (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1546389&numSequencia=1071095&numVersao=1",
+  "arquivo": "fontes/SHOW3_2026-07-20_fr_1546389.pdf",
+  "sha256": "ce5b850ceac7f55d4c236400f64d913ff40bfc1e08d56acffe8289ad6ca4c171",
+  "bytes": 407043,
+  "consultado_em": "2026-10-04T11:19:34Z",
+  "data_disponibilidade": "2026-07-20",
+  "descricao": "RAD/CVM Fato Relevante - T4F ENTRETENIMENTO SA - Resultado do leilão. (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1557013&numSequencia=1081719&numVersao=1",
+  "arquivo": "fontes/SHOW3_2026-08-13_comunicado_1557013.pdf",
+  "sha256": "48420fbe8673e53ec54dc226c29f6ae8c64e07c2c58b5b85e6d5a0755d43ef30",
+  "bytes": 1415049,
+  "consultado_em": "2026-10-04T11:19:35Z",
+  "data_disponibilidade": "2026-08-13",
+  "descricao": "RAD/CVM Comunicado ao Mercado - T4F ENTRETENIMENTO SA - Apresentação dos resultados do 2T26. (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1559544&numSequencia=1084250&numVersao=1",
+  "arquivo": "fontes/SHOW3_2026-08-19_aviso_1559544.pdf",
+  "sha256": "db97c2bb218e460441fc2491dd0b7f64bdac441d5eb74edc2cf28ab1269c2bc7",
+  "bytes": 425432,
+  "consultado_em": "2026-10-04T11:19:35Z",
+  "data_disponibilidade": "2026-08-19",
+  "descricao": "RAD/CVM Aviso aos Acionistas - T4F ENTRETENIMENTO SA - Prorrogação do período da Put (OPA) (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1563786&numSequencia=1088492&numVersao=1",
+  "arquivo": "fontes/SHOW3_2026-09-01_fr_1563786.pdf",
+  "sha256": "a4c681371d5c81d9a0b21df76e5b7f30f4ab96e321947692854e8f9db11b768c",
+  "bytes": 359532,
+  "consultado_em": "2026-10-04T11:19:35Z",
+  "data_disponibilidade": "2026-09-01",
+  "descricao": "RAD/CVM Fato Relevante - T4F ENTRETENIMENTO SA - Cancelamento de Registro (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=650021&numSequencia=181820&numVersao=1",
+  "arquivo": "fontes/SEDU3_2018-11-08_fr_650021.pdf",
+  "sha256": "1dce6d86981c1ecc9cc881ebba6b833fded9360d5934659af8438a69a9c9cb9b",
+  "bytes": 194423,
+  "consultado_em": "2026-10-04T11:19:36Z",
+  "data_disponibilidade": "2018-11-08",
+  "descricao": "RAD/CVM Fato Relevante - SOMOS EDUCAÇÃO S.A. - Aprovação da Realização pela SABER de Oferta Pública Obrigatória para Aquisição (OPA) de até a totalidade de ações ordinárias de emissão da SOMOS||Migração de Debêntures da SOMOS Educação à SABER Serviços Educacionais (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=650177&numSequencia=181955&numVersao=1",
+  "arquivo": "fontes/SEDU3_2018-11-09_comunicado_650177.pdf",
+  "sha256": "c7f09ee7be2115db6d5a882db249a5ed32fe41769f98976347413631071caccf",
+  "bytes": 1121145,
+  "consultado_em": "2026-10-04T11:19:36Z",
+  "data_disponibilidade": "2018-11-09",
+  "descricao": "RAD/CVM Comunicado ao Mercado - SOMOS EDUCAÇÃO S.A. - Apresentação de Resultados 3T18 (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=667013&numSequencia=196765&numVersao=1",
+  "arquivo": "fontes/SEDU3_2019-02-22_fr_667013.pdf",
+  "sha256": "a46febf8cd533a7b93649d819d9b34d4c3b355acad23c46dff906854d0d2aba7",
+  "bytes": 159591,
+  "consultado_em": "2026-10-04T11:19:37Z",
+  "data_disponibilidade": "2019-02-22",
+  "descricao": "RAD/CVM Fato Relevante - SOMOS EDUCAÇÃO S.A. - Nova versão do Laudo de Avaliação da OPA (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=669677&numSequencia=199165&numVersao=1",
+  "arquivo": "fontes/SEDU3_2019-03-11_comunicado_669677.pdf",
+  "sha256": "b76974a35f86e7d10a24ed13fa13058529ab9728e785cfd877e796ceb953ad27",
+  "bytes": 256348,
+  "consultado_em": "2026-10-04T11:19:37Z",
+  "data_disponibilidade": "2019-03-11",
+  "descricao": "RAD/CVM Comunicado ao Mercado - SOMOS EDUCAÇÃO S.A. -  (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=670219&numSequencia=199437&numVersao=1",
+  "arquivo": "fontes/SEDU3_2019-03-12_comunicado_670219.pdf",
+  "sha256": "2bedfa219bdbc3aaccb1d02053c7d45742b977b2da0151dcaaa7d0ae456d4f6f",
+  "bytes": 266301,
+  "consultado_em": "2026-10-04T11:19:37Z",
+  "data_disponibilidade": "2019-03-12",
+  "descricao": "RAD/CVM Comunicado ao Mercado - SOMOS EDUCAÇÃO S.A. -  (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=670666&numSequencia=199653&numVersao=1",
+  "arquivo": "fontes/SEDU3_2019-03-13_comunicado_670666.pdf",
+  "sha256": "7880d189dddaba59d29a343fd236e1142928338211868de9ec85ac8e7f440b8d",
+  "bytes": 226340,
+  "consultado_em": "2026-10-04T11:19:38Z",
+  "data_disponibilidade": "2019-03-13",
+  "descricao": "RAD/CVM Comunicado ao Mercado - SOMOS EDUCAÇÃO S.A. -  (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=671036&numSequencia=199995&numVersao=1",
+  "arquivo": "fontes/SEDU3_2019-03-14_fr_671036.pdf",
+  "sha256": "306cd2c5ec8f74ec2df9ba5449bf7c80786abb8c0f7f254bf131719d942588e7",
+  "bytes": 159685,
+  "consultado_em": "2026-10-04T11:19:38Z",
+  "data_disponibilidade": "2019-03-14",
+  "descricao": "RAD/CVM Fato Relevante - SOMOS EDUCAÇÃO S.A. - Nova versão do Laudo de Avaliação da OPA (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=673043&numSequencia=201770&numVersao=1",
+  "arquivo": "fontes/SEDU3_2019-03-25_fr_673043.pdf",
+  "sha256": "5c71cd0d854e70fe3e8bf7927bb1bc010efee6712e97daceb1bc00df54b203f3",
+  "bytes": 156828,
+  "consultado_em": "2026-10-04T11:19:38Z",
+  "data_disponibilidade": "2019-03-25",
+  "descricao": "RAD/CVM Fato Relevante - SOMOS EDUCAÇÃO S.A. - Deferimento do registro da OPA da SOMOS (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=675183&numSequencia=203701&numVersao=1",
+  "arquivo": "fontes/SEDU3_2019-03-29_comunicado_675183.pdf",
+  "sha256": "d9d44ae39a436d28e80c182a6c553d159f2fcb407e5f52714d613b5a17334d9d",
+  "bytes": 1034358,
+  "consultado_em": "2026-10-04T11:19:39Z",
+  "data_disponibilidade": "2019-03-29",
+  "descricao": "RAD/CVM Comunicado ao Mercado - SOMOS EDUCAÇÃO S.A. - Resultados 4T18 (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=676941&numSequencia=205288&numVersao=1",
+  "arquivo": "fontes/SEDU3_2019-04-03_fr_676941.pdf",
+  "sha256": "0ff588f51f64a0b5c80446417daa6d74e0e8172627258c4cff65a4867174d7f3",
+  "bytes": 155857,
+  "consultado_em": "2026-10-04T11:19:40Z",
+  "data_disponibilidade": "2019-04-03",
+  "descricao": "RAD/CVM Fato Relevante - SOMOS EDUCAÇÃO S.A. - Publicação do Edital da OPA de SOMOS (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=676940&numSequencia=205287&numVersao=1",
+  "arquivo": "fontes/SEDU3_2019-04-03_edital_676940.pdf",
+  "sha256": "5fcb52593084361aea2f02f58b21ac5b55af5d4f62fbe7ba4ea6e1d196922ecf",
+  "bytes": 418312,
+  "consultado_em": "2026-10-04T11:19:40Z",
+  "data_disponibilidade": "2019-04-03",
+  "descricao": "RAD/CVM OPA - Edital de Oferta Pública de Ações - SOMOS EDUCAÇÃO S.A. -  (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=680630&numSequencia=208633&numVersao=1",
+  "arquivo": "fontes/SEDU3_2019-04-18_fr_680630.pdf",
+  "sha256": "8d1a4c51339d44e12867b8af0ba7be50570f48384b15ec9184650b8d588db10f",
+  "bytes": 156915,
+  "consultado_em": "2026-10-04T11:19:41Z",
+  "data_disponibilidade": "2019-04-18",
+  "descricao": "RAD/CVM Fato Relevante - SOMOS EDUCAÇÃO S.A. - Emissão de parecer a respeito da oferta pública obrigatória||Nomeação de novo membro para o Conselho de Administração, Júlio Fernando Cabizuca (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=688171&numSequencia=215123&numVersao=1",
+  "arquivo": "fontes/SEDU3_2019-05-07_fr_688171.pdf",
+  "sha256": "23772159f965abd1a7cdcf342401ab5e8d4047ed49ad877317cecfc80d16ebbf",
+  "bytes": 161703,
+  "consultado_em": "2026-10-04T11:19:41Z",
+  "data_disponibilidade": "2019-05-07",
+  "descricao": "RAD/CVM Fato Relevante - SOMOS EDUCAÇÃO S.A. - Resultado OPA SOMOS (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=688657&numSequencia=215572&numVersao=1",
+  "arquivo": "fontes/SEDU3_2019-05-08_comunicado_688657.pdf",
+  "sha256": "5f094c423a4ae8f7d48cb108e7886ad1ff76ef43ac6f9c8916ba73f41370d190",
+  "bytes": 217833,
+  "consultado_em": "2026-10-04T11:19:42Z",
+  "data_disponibilidade": "2019-05-08",
+  "descricao": "RAD/CVM Comunicado ao Mercado - SOMOS EDUCAÇÃO S.A. -  (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=689753&numSequencia=216610&numVersao=1",
+  "arquivo": "fontes/SEDU3_2019-05-10_comunicado_689753.pdf",
+  "sha256": "85a78746d7afc178bd77f3474cd0332ec4d17b053e18d10c0ce18367fe46b01c",
+  "bytes": 230898,
+  "consultado_em": "2026-10-04T11:19:42Z",
+  "data_disponibilidade": "2019-05-10",
+  "descricao": "RAD/CVM Comunicado ao Mercado - SOMOS EDUCAÇÃO S.A. -  (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1326034&numSequencia=850760&numVersao=1",
+  "arquivo": "fontes/ELMD3_2025-01-17_fr_1326034.pdf",
+  "sha256": "ac1ce80f84503a215f8157fd08447b85a46294cd34dbcd481f9bfe55e79b75d6",
+  "bytes": 96339,
+  "consultado_em": "2026-10-04T11:19:42Z",
+  "data_disponibilidade": "2025-01-17",
+  "descricao": "RAD/CVM Fato Relevante - ELETROMIDIA S.A. - Apresentação à CVM pedido de registro de oferta pública unificada para aquisição de ações ordinárias de emissão da Companhia (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1332081&numSequencia=856807&numVersao=1",
+  "arquivo": "fontes/ELMD3_2025-02-07_fr_1332081.pdf",
+  "sha256": "78a0cf337d1d031ad692e021e1e5db299ca2b82faafbb52769337afe86e08fc0",
+  "bytes": 113064,
+  "consultado_em": "2026-10-04T11:19:43Z",
+  "data_disponibilidade": "2025-02-07",
+  "descricao": "RAD/CVM Fato Relevante - ELETROMIDIA S.A. - Resgate Antecipado Facultativo Total 5ª Emissão de Debêntures (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1352252&numSequencia=876978&numVersao=1",
+  "arquivo": "fontes/ELMD3_2025-03-26_fr_1352252.pdf",
+  "sha256": "2fa2eb49a61ade2b3f9123222afb8e27a10d277deab097990e309372e804dc77",
+  "bytes": 88601,
+  "consultado_em": "2026-10-04T11:19:43Z",
+  "data_disponibilidade": "2025-03-26",
+  "descricao": "RAD/CVM Fato Relevante - ELETROMIDIA S.A. - pedido de registro da oferta pública unificada de aquisição de ações ordinárias de emissão da Companhia (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1352787&numSequencia=877513&numVersao=1",
+  "arquivo": "fontes/ELMD3_2025-03-27_edital_1352787.pdf",
+  "sha256": "831c400ccc4faaa34cf8b698e60571f75afa08265ae1a4daca9d1d3e3ebb75c1",
+  "bytes": 559515,
+  "consultado_em": "2026-10-04T11:19:43Z",
+  "data_disponibilidade": "2025-03-27",
+  "descricao": "RAD/CVM OPA - Edital de Oferta Pública de Ações - ELETROMIDIA S.A. -  (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1353704&numSequencia=878430&numVersao=1",
+  "arquivo": "fontes/ELMD3_2025-03-28_aviso_1353704.pdf",
+  "sha256": "f83cd37c96b6b2be31b3cd917758d05643d8c705e28c2d5c80fea9a0bf2214a6",
+  "bytes": 131200,
+  "consultado_em": "2026-10-04T11:19:44Z",
+  "data_disponibilidade": "2025-03-28",
+  "descricao": "RAD/CVM Aviso aos Acionistas - ELETROMIDIA S.A. -  (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1354390&numSequencia=879116&numVersao=1",
+  "arquivo": "fontes/ELMD3_2025-03-31_comunicado_1354390.pdf",
+  "sha256": "625ea89b911c3c4fa87600efd66b6c0179f666c3d1267a2b0945a6989164e4e2",
+  "bytes": 3410380,
+  "consultado_em": "2026-10-04T11:19:45Z",
+  "data_disponibilidade": "2025-03-31",
+  "descricao": "RAD/CVM Comunicado ao Mercado - ELETROMIDIA S.A. - Apresentação de Resultados 4T24 (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1366642&numSequencia=891368&numVersao=1",
+  "arquivo": "fontes/ELMD3_2025-04-28_fr_1366642.pdf",
+  "sha256": "9521ff5db569c9a64164d684d2d6ec3c01d66a897ecedef9ec5083a849e3a34c",
+  "bytes": 131625,
+  "consultado_em": "2026-10-04T11:19:45Z",
+  "data_disponibilidade": "2025-04-28",
+  "descricao": "RAD/CVM Fato Relevante - ELETROMIDIA S.A. - RESULTADO DO LEILÃO DA OFERTA PUBLICA DE AQUISICAO DE ACOES (OPA) (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1370186&numSequencia=894898&numVersao=1",
+  "arquivo": "fontes/ELMD3_2025-04-30_aviso_1370186.pdf",
+  "sha256": "eccbf063524d81bf425f47c3011070bace797db090a5ce6ea8419fba84ab1414",
+  "bytes": 201843,
+  "consultado_em": "2026-10-04T11:19:45Z",
+  "data_disponibilidade": "2025-04-30",
+  "descricao": "RAD/CVM Aviso aos Acionistas - ELETROMIDIA S.A. - Período de Venda de ações pôs Oferta Publica de Aquisição (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1388711&numSequencia=913423&numVersao=1",
+  "arquivo": "fontes/ELMD3_2025-06-09_fr_1388711.pdf",
+  "sha256": "2bab6c66bacf62cc75ff8b55c35dbe3709813e493744e5d21381fac0265af52c",
+  "bytes": 137887,
+  "consultado_em": "2026-10-04T11:19:45Z",
+  "data_disponibilidade": "2025-06-09",
+  "descricao": "RAD/CVM Fato Relevante - ELETROMIDIA S.A. - Aprovação de Resgate Compulsório (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1397382&numSequencia=922094&numVersao=1",
+  "arquivo": "fontes/ELMD3_2025-07-02_fr_1397382.pdf",
+  "sha256": "7cd4c9127bb120bc5ffad3ffd28f86a4d4703ecc45b0aeae7e4741a2ce725c80",
+  "bytes": 157010,
+  "consultado_em": "2026-10-04T11:19:53Z",
+  "data_disponibilidade": "2025-07-02",
+  "descricao": "RAD/CVM Fato Relevante - ELETROMIDIA S.A. - Cancelamento de Registro de Companhia Aberta (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1471359&numSequencia=996065&numVersao=1",
+  "arquivo": "fontes/GOLL54_2026-01-29_edital_1471359.pdf",
+  "sha256": "124c50d5e9e8be1384bd5fbad7c01621854cca3805ac9fe6d7828132515b9349",
+  "bytes": 694332,
+  "consultado_em": "2026-10-04T11:19:53Z",
+  "data_disponibilidade": "2026-01-29",
+  "descricao": "RAD/CVM OPA - Edital de Oferta Pública de Ações - GOL LINHAS AEREAS INTELIGENTES SA -  (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1473334&numSequencia=998040&numVersao=1",
+  "arquivo": "fontes/GOLL54_2026-02-04_fr_1473334.pdf",
+  "sha256": "1209b0c0449875e13ff7ae5aa483f9ffd397d153f538a9cb00fa5b056e25a81c",
+  "bytes": 800507,
+  "consultado_em": "2026-10-04T11:19:54Z",
+  "data_disponibilidade": "2026-02-04",
+  "descricao": "RAD/CVM Fato Relevante - GOL LINHAS AEREAS INTELIGENTES SA - Conselho de Administração emite parecer favorável à OPA (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1475287&numSequencia=999993&numVersao=1",
+  "arquivo": "fontes/GOLL54_2026-02-09_fr_1475287.pdf",
+  "sha256": "2576fa82a1e2787abe833b473fe834df30acdac04a8fe77334d34d503638f3dd",
+  "bytes": 728161,
+  "consultado_em": "2026-10-04T11:19:54Z",
+  "data_disponibilidade": "2026-02-09",
+  "descricao": "RAD/CVM Fato Relevante - GOL LINHAS AEREAS INTELIGENTES SA - Aditamento do Edital da OPA e Nova Versão do Laudo de Avaliação (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1475300&numSequencia=1000006&numVersao=2",
+  "arquivo": "fontes/GOLL54_2026-02-09_edital_1475300.pdf",
+  "sha256": "05f081632d2f7336a86e1a21b621a116fab76d0ce623f16723d7dc2e6adc92af",
+  "bytes": 792527,
+  "consultado_em": "2026-10-04T11:19:55Z",
+  "data_disponibilidade": "2026-02-09",
+  "descricao": "RAD/CVM OPA - Edital de Oferta Pública de Ações - GOL LINHAS AEREAS INTELIGENTES SA -  (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1479691&numSequencia=1004397&numVersao=1",
+  "arquivo": "fontes/GOLL54_2026-02-19_fr_1479691.pdf",
+  "sha256": "2f6514f1c7d5e0445835e2b335a17f44f0bcebc89824b3247349ebcc71783a74",
+  "bytes": 806226,
+  "consultado_em": "2026-10-04T11:19:56Z",
+  "data_disponibilidade": "2026-02-19",
+  "descricao": "RAD/CVM Fato Relevante - GOL LINHAS AEREAS INTELIGENTES SA - Resultado do Leilão da OPA. (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1480823&numSequencia=1005529&numVersao=1",
+  "arquivo": "fontes/GOLL54_2026-02-23_aviso_1480823.pdf",
+  "sha256": "294b0a3c166eb0cdd60882e2cd5a9312c2e221b1aac6df351deab1ea1c1edf0b",
+  "bytes": 1027898,
+  "consultado_em": "2026-10-04T11:19:56Z",
+  "data_disponibilidade": "2026-02-23",
+  "descricao": "RAD/CVM Aviso aos Acionistas - GOL LINHAS AEREAS INTELIGENTES SA - Liquidação da OPA e Informações sobre Aquisições de Ações Remanescentes e Direito de Recesso. (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1480821&numSequencia=1005527&numVersao=1",
+  "arquivo": "fontes/GOLL54_2026-02-23_fr_1480821.pdf",
+  "sha256": "294b0a3c166eb0cdd60882e2cd5a9312c2e221b1aac6df351deab1ea1c1edf0b",
+  "bytes": 1027898,
+  "consultado_em": "2026-10-04T11:19:57Z",
+  "data_disponibilidade": "2026-02-23",
+  "descricao": "RAD/CVM Fato Relevante - GOL LINHAS AEREAS INTELIGENTES SA - Liquidação da OPA e Informações sobre Aquisições de Ações Remanescentes e Direito de Recesso. (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1486243&numSequencia=1010949&numVersao=1",
+  "arquivo": "fontes/GOLL54_2026-03-05_comunicado_1486243.pdf",
+  "sha256": "3ec4597d87e20d37f6da5ce6f01c4558ed2de43070b92a4c17d00b34eccce353",
+  "bytes": 280260,
+  "consultado_em": "2026-10-04T11:19:57Z",
+  "data_disponibilidade": "2026-03-05",
+  "descricao": "RAD/CVM Comunicado ao Mercado - GOL LINHAS AEREAS INTELIGENTES SA - GOL divulga os resultados prévios de tráfego de Fevereiro de 2026 (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1495999&numSequencia=1020705&numVersao=2",
+  "arquivo": "fontes/GOLL54_2026-03-26_fr_1495999.pdf",
+  "sha256": "c4b9fdb380fb2401b8d2a1a940f36134676f67e65cc7ab54f1f6ee16c15e6674",
+  "bytes": 1037404,
+  "consultado_em": "2026-10-04T11:19:58Z",
+  "data_disponibilidade": "2026-03-26",
+  "descricao": "RAD/CVM Fato Relevante - GOL LINHAS AEREAS INTELIGENTES SA - Resultado do Período de Aquisição de Ações Remanescentes e Eficácia da Incorporação (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1409257&numSequencia=933969&numVersao=1",
+  "arquivo": "fontes/STBP3_2025-08-07_comunicado_1409257.pdf",
+  "sha256": "0d5c6925c9278b4f772a0bcee56fff49c168c17de2427e84557869629d77ee71",
+  "bytes": 2119541,
+  "consultado_em": "2026-10-04T11:19:59Z",
+  "data_disponibilidade": "2025-08-07",
+  "descricao": "RAD/CVM Comunicado ao Mercado - SANTOS BRASIL PARTICIPAÇÕES S.A. - Apresentação de Resultados 2T25 (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1411825&numSequencia=936537&numVersao=1",
+  "arquivo": "fontes/STBP3_2025-08-12_fr_1411825.pdf",
+  "sha256": "46a44a2eed2ef07fea25f9c686234307bdc1dd7979f2cd40b7ed74ff57ea4092",
+  "bytes": 108191,
+  "consultado_em": "2026-10-04T11:20:00Z",
+  "data_disponibilidade": "2025-08-12",
+  "descricao": "RAD/CVM Fato Relevante - SANTOS BRASIL PARTICIPAÇÕES S.A. - Edital de OPA (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1422963&numSequencia=947675&numVersao=1",
+  "arquivo": "fontes/STBP3_2025-09-11_aviso_1422963.pdf",
+  "sha256": "d01491024879ac2bdf7cb23314b7b1ba765e608c122bb756297455f1995fd948",
+  "bytes": 421714,
+  "consultado_em": "2026-10-04T11:20:00Z",
+  "data_disponibilidade": "2025-09-11",
+  "descricao": "RAD/CVM Aviso aos Acionistas - SANTOS BRASIL PARTICIPAÇÕES S.A. - Início do Período de Aquisições Supervenientes (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1422962&numSequencia=947674&numVersao=1",
+  "arquivo": "fontes/STBP3_2025-09-11_fr_1422962.pdf",
+  "sha256": "8320e57b5baf6e025c8e6cd5a7721bed5d44c179e1956210ed2c286900efb1f9",
+  "bytes": 1479850,
+  "consultado_em": "2026-10-04T11:20:01Z",
+  "data_disponibilidade": "2025-09-11",
+  "descricao": "RAD/CVM Fato Relevante - SANTOS BRASIL PARTICIPAÇÕES S.A. - Resultado do leilão da Oferta Pública para Aquisição de Ações da Companhia (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1423196&numSequencia=947908&numVersao=1",
+  "arquivo": "fontes/STBP3_2025-09-12_comunicado_1423196.pdf",
+  "sha256": "ea26000ee0c9cd5a32189ede1c1b86c9ebcc31b345d549882f3d2cef6b552d89",
+  "bytes": 260012,
+  "consultado_em": "2026-10-04T11:20:02Z",
+  "data_disponibilidade": "2025-09-12",
+  "descricao": "RAD/CVM Comunicado ao Mercado - SANTOS BRASIL PARTICIPAÇÕES S.A. -  (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1427458&numSequencia=952170&numVersao=1",
+  "arquivo": "fontes/STBP3_2025-09-29_fr_1427458.pdf",
+  "sha256": "c548a5c7b777e612beace60577d35af00a100fb6aa98be830f76a5c6880aec68",
+  "bytes": 198781,
+  "consultado_em": "2026-10-04T11:20:02Z",
+  "data_disponibilidade": "2025-09-29",
+  "descricao": "RAD/CVM Fato Relevante - SANTOS BRASIL PARTICIPAÇÕES S.A. - Pedido de Conversão de Registro (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1429194&numSequencia=953906&numVersao=1",
+  "arquivo": "fontes/STBP3_2025-10-03_fr_1429194.pdf",
+  "sha256": "8815f3d3374076e8c4dae21f27f1b742ec5b5168a51eee3265ad6ba4e531ab2e",
+  "bytes": 164978,
+  "consultado_em": "2026-10-04T11:20:02Z",
+  "data_disponibilidade": "2025-10-03",
+  "descricao": "RAD/CVM Fato Relevante - SANTOS BRASIL PARTICIPAÇÕES S.A. - Deferimento pela CVM de pedido de conversão de registro para categoria B (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=650842&numSequencia=182560&numVersao=1",
+  "arquivo": "fontes/MAGG3_2018-11-09_fr_650842.pdf",
+  "sha256": "d382ffeaf8debea474cd81394fa3e2b0319e1bf3995c642c1e2880a050f0b1af",
+  "bytes": 171871,
+  "consultado_em": "2026-10-04T11:20:03Z",
+  "data_disponibilidade": "2018-11-09",
+  "descricao": "RAD/CVM Fato Relevante - MAGNESITA REFRATARIOS S.A. - Fato Relevante - Magnesita - Oferta Pública de Ações (OPA) (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=650905&numSequencia=182615&numVersao=1",
+  "arquivo": "fontes/MAGG3_2018-11-09_edital_650905.pdf",
+  "sha256": "43909a561e8ce518782d64e435f173d7466ec5525ed2e39f0ad942ce74cd3f2c",
+  "bytes": 687782,
+  "consultado_em": "2026-10-04T11:20:03Z",
+  "data_disponibilidade": "2018-11-09",
+  "descricao": "RAD/CVM OPA - Edital de Oferta Pública de Ações - MAGNESITA REFRATARIOS S.A. -  (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=652498&numSequencia=183975&numVersao=1",
+  "arquivo": "fontes/MAGG3_2018-11-21_aviso_652498.pdf",
+  "sha256": "5558e730f66dbeeda36de53452c97b3b1c3d9c96953cb9c1dcb7f3d60e344bc6",
+  "bytes": 128856,
+  "consultado_em": "2026-10-04T11:20:04Z",
+  "data_disponibilidade": "2018-11-21",
+  "descricao": "RAD/CVM Aviso aos Acionistas - MAGNESITA REFRATARIOS S.A. - Contato Oferta Pública de Ações (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=655351&numSequencia=186353&numVersao=1",
+  "arquivo": "fontes/MAGG3_2018-12-07_comunicado_655351.pdf",
+  "sha256": "7caebfa4f7ba293f06aa9430edf6a7e5cbcb92185b9c788ce1186ce5f26135e2",
+  "bytes": 352461,
+  "consultado_em": "2026-10-04T11:20:04Z",
+  "data_disponibilidade": "2018-12-07",
+  "descricao": "RAD/CVM Comunicado ao Mercado - MAGNESITA REFRATARIOS S.A. -  (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=656716&numSequencia=187576&numVersao=1",
+  "arquivo": "fontes/MAGG3_2018-12-12_comunicado_656716.pdf",
+  "sha256": "f114a93636bfc0ad9b211821adca328c867a502370b52bf26e3ec18d152a356b",
+  "bytes": 295935,
+  "consultado_em": "2026-10-04T11:20:04Z",
+  "data_disponibilidade": "2018-12-12",
+  "descricao": "RAD/CVM Comunicado ao Mercado - MAGNESITA REFRATARIOS S.A. -  (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=661586&numSequencia=192005&numVersao=1",
+  "arquivo": "fontes/MAGG3_2019-01-22_comunicado_661586.pdf",
+  "sha256": "fe80f2a3438a846ccc5cb6197a5b844a0ac7205eb270e0751d633d94e1a65434",
+  "bytes": 125559,
+  "consultado_em": "2026-10-04T11:20:05Z",
+  "data_disponibilidade": "2019-01-22",
+  "descricao": "RAD/CVM Comunicado ao Mercado - MAGNESITA REFRATARIOS S.A. - Atualização Oferta Pública de Ações (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=661833&numSequencia=192223&numVersao=1",
+  "arquivo": "fontes/MAGG3_2019-01-23_fr_661833.pdf",
+  "sha256": "1b1914919b330ab5d6debddc90ea8236bc3446a1a104c0ab20c55503513be5ce",
+  "bytes": 137742,
+  "consultado_em": "2026-10-04T11:20:05Z",
+  "data_disponibilidade": "2019-01-23",
+  "descricao": "RAD/CVM Fato Relevante - MAGNESITA REFRATARIOS S.A. - Cancelamento de Registro de Companhia Aberta (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=595512&numSequencia=138308&numVersao=1",
+  "arquivo": "fontes/PRML3_2018-02-07_fr_595512.pdf",
+  "sha256": "e553bfadece2600847c80c13ac2911453f0f843fe16d1f3a4264e4da194c2e67",
+  "bytes": 122247,
+  "consultado_em": "2026-10-04T11:20:05Z",
+  "data_disponibilidade": "2018-02-07",
+  "descricao": "RAD/CVM Fato Relevante - PRUMO LOGÍSTICA S.A. - Fato Relevante - Autorização Registro OPA (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=595511&numSequencia=138307&numVersao=1",
+  "arquivo": "fontes/PRML3_2018-02-07_edital_595511.pdf",
+  "sha256": "8b6e1b615e45975c3e15bcfcc1655db54d2fa7ad30621916601022ec523a421c",
+  "bytes": 262605,
+  "consultado_em": "2026-10-04T11:20:06Z",
+  "data_disponibilidade": "2018-02-07",
+  "descricao": "RAD/CVM OPA - Edital de Oferta Pública de Ações - PRUMO LOGÍSTICA S.A. -  (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=597385&numSequencia=140181&numVersao=1",
+  "arquivo": "fontes/PRML3_2018-02-20_fr_597385.pdf",
+  "sha256": "00515d4e20f5661e4ff57925b644d131aa7c042d5d6df3dd04fe82048bae8b43",
+  "bytes": 53753,
+  "consultado_em": "2026-10-04T11:20:06Z",
+  "data_disponibilidade": "2018-02-20",
+  "descricao": "RAD/CVM Fato Relevante - PRUMO LOGÍSTICA S.A. - Fato Relevante - Parecer Conselho de Adm - OPA (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=599849&numSequencia=142645&numVersao=1",
+  "arquivo": "fontes/PRML3_2018-03-09_fr_599849.pdf",
+  "sha256": "6fce9be57615427c57e712cdafbf255349a273d61e522dd5a6bf636258fba605",
+  "bytes": 365119,
+  "consultado_em": "2026-10-04T11:20:07Z",
+  "data_disponibilidade": "2018-03-09",
+  "descricao": "RAD/CVM Fato Relevante - PRUMO LOGÍSTICA S.A. - Fato Relevante Carta EIG OPA (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=600582&numSequencia=143378&numVersao=1",
+  "arquivo": "fontes/PRML3_2018-03-12_fr_600582.pdf",
+  "sha256": "02f633ec7f7e91b6614fea4f3470615ea774ad28ab21c778c2fa72e65289a374",
+  "bytes": 48031,
+  "consultado_em": "2026-10-04T11:20:07Z",
+  "data_disponibilidade": "2018-03-12",
+  "descricao": "RAD/CVM Fato Relevante - PRUMO LOGÍSTICA S.A. - Fato Relevante - Resultado Leilão OPA (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=606687&numSequencia=148517&numVersao=1",
+  "arquivo": "fontes/PRML3_2018-04-04_fr_606687.pdf",
+  "sha256": "3edf240f4a55abd3c0e512417a1b64ca2668100862ac49e5eac5f6ff327206ad",
+  "bytes": 375975,
+  "consultado_em": "2026-10-04T11:20:08Z",
+  "data_disponibilidade": "2018-04-04",
+  "descricao": "RAD/CVM Fato Relevante - PRUMO LOGÍSTICA S.A. - Fato Relevante - Procediento Recompra ações OPA (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=607319&numSequencia=148918&numVersao=1",
+  "arquivo": "fontes/PRML3_2018-04-06_comunicado_607319.pdf",
+  "sha256": "7be98ab42acc26a996eddf5cf4e18321fe46284f60d6d20b3ab420df533e686b",
+  "bytes": 1887593,
+  "consultado_em": "2026-10-04T11:20:09Z",
+  "data_disponibilidade": "2018-04-06",
+  "descricao": "RAD/CVM Comunicado ao Mercado - PRUMO LOGÍSTICA S.A. - Teleconferência de Resultados 2017 (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=620389&numSequencia=156999&numVersao=1",
+  "arquivo": "fontes/PRML3_2018-05-07_fr_620389.pdf",
+  "sha256": "01591ba0da8794d0d94206c43926825002c4854d72fcfd67e64d83f30a21bd12",
+  "bytes": 46223,
+  "consultado_em": "2026-10-04T11:20:09Z",
+  "data_disponibilidade": "2018-05-07",
+  "descricao": "RAD/CVM Fato Relevante - PRUMO LOGÍSTICA S.A. - Fato Relevante - Cancelamento de Registro (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=620398&numSequencia=157004&numVersao=1",
+  "arquivo": "fontes/PRML3_2018-05-07_fr_620398.pdf",
+  "sha256": "7d1700948c312c4cb96e58718a65912576100835c398cf21d7f449349e284c8e",
+  "bytes": 283912,
+  "consultado_em": "2026-10-04T11:20:10Z",
+  "data_disponibilidade": "2018-05-07",
+  "descricao": "RAD/CVM Fato Relevante - PRUMO LOGÍSTICA S.A. - Fato Relevante - Procedimento Resgate de ações (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=668227&numSequencia=197816&numVersao=1",
+  "arquivo": "fontes/MPLU3_2019-03-01_fr_668227.pdf",
+  "sha256": "1c86c17da5e1b21da16b0cbbeccb8a3eeff90af617a3c4d67e6b29570c2e5692",
+  "bytes": 68300,
+  "consultado_em": "2026-10-04T11:20:10Z",
+  "data_disponibilidade": "2019-03-01",
+  "descricao": "RAD/CVM Fato Relevante - MULTIPLUS SA - Fato Relevante_Publicação do Edital (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=669772&numSequencia=199255&numVersao=1",
+  "arquivo": "fontes/MPLU3_2019-03-11_comunicado_669772.pdf",
+  "sha256": "577f36b3a02a75c3e1ba5de2fde3a14461b1ef6111a51164de4000bf20dd2c17",
+  "bytes": 3726745,
+  "consultado_em": "2026-10-04T11:20:11Z",
+  "data_disponibilidade": "2019-03-11",
+  "descricao": "RAD/CVM Comunicado ao Mercado - MULTIPLUS SA - Apresentação de Resultado 4T18 PT e EN (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=670958&numSequencia=199918&numVersao=1",
+  "arquivo": "fontes/MPLU3_2019-03-14_fr_670958.pdf",
+  "sha256": "8a5f5d54ffb5c01e8c5a0aeaa7301026c0ac34affb23826b48a548888e61fdad",
+  "bytes": 386084,
+  "consultado_em": "2026-10-04T11:20:11Z",
+  "data_disponibilidade": "2019-03-14",
+  "descricao": "RAD/CVM Fato Relevante - MULTIPLUS SA - Parecer do Conselho de Administração sobre a OPA (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=671676&numSequencia=200572&numVersao=1",
+  "arquivo": "fontes/MPLU3_2019-03-18_comunicado_671676.pdf",
+  "sha256": "81e7dc15b36da9e0591baa88c6847790c4eca8ba4b7332c4bb9d0f43fa0f4a87",
+  "bytes": 88324,
+  "consultado_em": "2026-10-04T11:20:12Z",
+  "data_disponibilidade": "2019-03-18",
+  "descricao": "RAD/CVM Comunicado ao Mercado - MULTIPLUS SA - Publicação do Edital da OPA em inglês (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=672172&numSequencia=201030&numVersao=4",
+  "arquivo": "fontes/MPLU3_2019-03-20_edital_672172.pdf",
+  "sha256": "4474059ea7f911dec9bdba1f21c4c740c5212cd8a4dc32784250c2db6349ea7d",
+  "bytes": 694101,
+  "consultado_em": "2026-10-04T11:20:12Z",
+  "data_disponibilidade": "2019-03-20",
+  "descricao": "RAD/CVM OPA - Edital de Oferta Pública de Ações - MULTIPLUS SA -  (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=676594&numSequencia=204957&numVersao=1",
+  "arquivo": "fontes/MPLU3_2019-04-01_fr_676594.pdf",
+  "sha256": "ac6a6fffd0baadd014da84af92d696154ef5f5d14a9b1a6b33a8940fe25dfd24",
+  "bytes": 70703,
+  "consultado_em": "2026-10-04T11:20:13Z",
+  "data_disponibilidade": "2019-04-01",
+  "descricao": "RAD/CVM Fato Relevante - MULTIPLUS SA - Resultado do leilão da Oferta Pública Unificada (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=680924&numSequencia=208915&numVersao=1",
+  "arquivo": "fontes/MPLU3_2019-04-22_fr_680924.pdf",
+  "sha256": "a69f45dde0c537f215bc413ef378f3fd00a39cc40aeeee115bb42d64cbc5ec84",
+  "bytes": 93240,
+  "consultado_em": "2026-10-04T11:20:13Z",
+  "data_disponibilidade": "2019-04-22",
+  "descricao": "RAD/CVM Fato Relevante - MULTIPLUS SA - Aprovação AGE 22/04/2019 - Resgate da totalidade das ações ordinárias (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=682754&numSequencia=210553&numVersao=1",
+  "arquivo": "fontes/MPLU3_2019-04-26_comunicado_682754.pdf",
+  "sha256": "20aedb2b8e575ed1c2ca10230cb71681989192a605289beb68167e27a38bda00",
+  "bytes": 66114,
+  "consultado_em": "2026-10-04T11:20:14Z",
+  "data_disponibilidade": "2019-04-26",
+  "descricao": "RAD/CVM Comunicado ao Mercado - MULTIPLUS SA - Pagamento do resgate aos acionistas detentores de ações da Companhia (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=687882&numSequencia=214844&numVersao=1",
+  "arquivo": "fontes/MPLU3_2019-05-06_fr_687882.pdf",
+  "sha256": "c21cc274d8cc9a5d5b66edf0aa6ec837a85b0f7e95e2a316ca35e37c1ce819a1",
+  "bytes": 56797,
+  "consultado_em": "2026-10-04T11:20:14Z",
+  "data_disponibilidade": "2019-05-06",
+  "descricao": "RAD/CVM Fato Relevante - MULTIPLUS SA - Cancelamento de Registro de Companhia Aberta (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1409248&numSequencia=933960&numVersao=1",
+  "arquivo": "fontes/ZAMP3_2025-08-07_fr_1409248.pdf",
+  "sha256": "0dbc30376d9d758ba44086bdad306662dac0606dd263d9349c55a0cd28d3cd5b",
+  "bytes": 95487,
+  "consultado_em": "2026-10-04T11:20:14Z",
+  "data_disponibilidade": "2025-08-07",
+  "descricao": "RAD/CVM Fato Relevante - ZAMP S.A. - Registro e Lançamento OPA (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1409252&numSequencia=933964&numVersao=1",
+  "arquivo": "fontes/ZAMP3_2025-08-07_edital_1409252.pdf",
+  "sha256": "a66f8bb28962277f0d84ff4f44ade357a57b2737c2d6611a07cc2618d47c5274",
+  "bytes": 621092,
+  "consultado_em": "2026-10-04T11:20:14Z",
+  "data_disponibilidade": "2025-08-07",
+  "descricao": "RAD/CVM OPA - Edital de Oferta Pública de Ações - ZAMP S.A. -  (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1413730&numSequencia=938442&numVersao=1",
+  "arquivo": "fontes/ZAMP3_2025-08-14_fr_1413730.pdf",
+  "sha256": "e1ac5458e53bc717b18f5d30d79585e76474fff780ebee9b0ad67c604757358a",
+  "bytes": 91621,
+  "consultado_em": "2026-10-04T11:20:15Z",
+  "data_disponibilidade": "2025-08-14",
+  "descricao": "RAD/CVM Fato Relevante - ZAMP S.A. - Parecer OPA (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1421410&numSequencia=946122&numVersao=1",
+  "arquivo": "fontes/ZAMP3_2025-09-08_fr_1421410.pdf",
+  "sha256": "a7713c96e8a719c6b5408c7a055e0b85242ebb611ec10423af25b589771585af",
+  "bytes": 304134,
+  "consultado_em": "2026-10-04T11:20:15Z",
+  "data_disponibilidade": "2025-09-08",
+  "descricao": "RAD/CVM Fato Relevante - ZAMP S.A. - Sucesso OPA (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1424142&numSequencia=948854&numVersao=1",
+  "arquivo": "fontes/ZAMP3_2025-09-16_comunicado_1424142.pdf",
+  "sha256": "557635235c2d1d8681ae8b21775332e66831c8f16fe7fcb14ca39ae7a09520bf",
+  "bytes": 507591,
+  "consultado_em": "2026-10-04T11:20:16Z",
+  "data_disponibilidade": "2025-09-16",
+  "descricao": "RAD/CVM Comunicado ao Mercado - ZAMP S.A. -  (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1443014&numSequencia=967726&numVersao=1",
+  "arquivo": "fontes/ZAMP3_2025-11-10_fr_1443014.pdf",
+  "sha256": "68dee33cc42afd11806cf312df7d83b3aeb79126b864223d9fde8ff6247a2ec2",
+  "bytes": 88711,
+  "consultado_em": "2026-10-04T11:20:16Z",
+  "data_disponibilidade": "2025-11-10",
+  "descricao": "RAD/CVM Fato Relevante - ZAMP S.A. - Fato Relevante - Conversão de Registro (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1451987&numSequencia=976699&numVersao=1",
+  "arquivo": "fontes/ZAMP3_2025-12-02_fr_1451987.pdf",
+  "sha256": "9c6a6bf8d83432757666f65d92c2558c9f3fa107622362ad2115d80a60a2a4e8",
+  "bytes": 81741,
+  "consultado_em": "2026-10-04T11:20:17Z",
+  "data_disponibilidade": "2025-12-02",
+  "descricao": "RAD/CVM Fato Relevante - ZAMP S.A. - Fato Relevante - Conversão do Registro (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1518331&numSequencia=1043037&numVersao=1",
+  "arquivo": "fontes/NGRD3_2026-05-07_fr_1518331.pdf",
+  "sha256": "a17e5e4cec378598ad2ba96f17204997f82d358b3244fd0060d7aff4f555eacc",
+  "bytes": 172658,
+  "consultado_em": "2026-10-04T11:20:17Z",
+  "data_disponibilidade": "2026-05-07",
+  "descricao": "RAD/CVM Fato Relevante - NEOGRID PARTICIPACÕES S.A. - Deferimento de registro de OPA (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1518330&numSequencia=1043036&numVersao=1",
+  "arquivo": "fontes/NGRD3_2026-05-07_edital_1518330.pdf",
+  "sha256": "0b1a7430877bb9d028a9bab341761ca03cda15fdf5620a2082f2d69256c3213d",
+  "bytes": 598476,
+  "consultado_em": "2026-10-04T11:20:17Z",
+  "data_disponibilidade": "2026-05-07",
+  "descricao": "RAD/CVM OPA - Edital de Oferta Pública de Ações - NEOGRID PARTICIPACÕES S.A. -  (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1521006&numSequencia=1045712&numVersao=1",
+  "arquivo": "fontes/NGRD3_2026-05-12_comunicado_1521006.pdf",
+  "sha256": "effe322453644bbc5435e505234df8f18562319d745993efe150c9edeeb65b35",
+  "bytes": 391309,
+  "consultado_em": "2026-10-04T11:20:18Z",
+  "data_disponibilidade": "2026-05-12",
+  "descricao": "RAD/CVM Comunicado ao Mercado - NEOGRID PARTICIPACÕES S.A. -  (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1525781&numSequencia=1050487&numVersao=1",
+  "arquivo": "fontes/NGRD3_2026-05-21_fr_1525781.pdf",
+  "sha256": "03e0a9045e288410d0836d5b982a90e6807c0b1d75df4a069fd2d73a401fa59c",
+  "bytes": 169634,
+  "consultado_em": "2026-10-04T11:20:19Z",
+  "data_disponibilidade": "2026-05-21",
+  "descricao": "RAD/CVM Fato Relevante - NEOGRID PARTICIPACÕES S.A. - Parecer Favorável do Conselho de Administração à Aceitação da OPA (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1526446&numSequencia=1051152&numVersao=1",
+  "arquivo": "fontes/NGRD3_2026-05-25_fr_1526446.pdf",
+  "sha256": "44794a6a56d05cc7e123ab3cd8fa51c9a590ba2ae085517a9853926e6ca2b2a3",
+  "bytes": 447018,
+  "consultado_em": "2026-10-04T11:20:20Z",
+  "data_disponibilidade": "2026-05-25",
+  "descricao": "RAD/CVM Fato Relevante - NEOGRID PARTICIPACÕES S.A. - Preço por ação a ser pago aos acionistas que alienarem suas ações na OPA (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1527648&numSequencia=1052354&numVersao=1",
+  "arquivo": "fontes/NGRD3_2026-05-27_fr_1527648.pdf",
+  "sha256": "f5e8bcc048335dce1eaaca876f591238c8f3cf2d91eca7e17135df322cc25e63",
+  "bytes": 520980,
+  "consultado_em": "2026-10-04T11:20:21Z",
+  "data_disponibilidade": "2026-05-27",
+  "descricao": "RAD/CVM Fato Relevante - NEOGRID PARTICIPACÕES S.A. - Resultado do Leilão da OPA Unificada para Aquisição de Controle e Cancelamento de Registro (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1529412&numSequencia=1054118&numVersao=1",
+  "arquivo": "fontes/NGRD3_2026-06-01_fr_1529412.pdf",
+  "sha256": "a110382f8ad09f2c882a8192d64fa53f1504c93d2bc5137bab3c641e0d02120f",
+  "bytes": 461347,
+  "consultado_em": "2026-10-04T11:20:21Z",
+  "data_disponibilidade": "2026-06-01",
+  "descricao": "RAD/CVM Fato Relevante - NEOGRID PARTICIPACÕES S.A. - Liquidação do Leilão da OPA Unificada para Aquisição de Controle e Cancelamento de Registro (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1529999&numSequencia=1054705&numVersao=1",
+  "arquivo": "fontes/NGRD3_2026-06-02_aviso_1529999.pdf",
+  "sha256": "2b5b4ceb7c56ee04cfe62ea20b6a63cfb3305558b01c7dc1c036d5363a5b88de",
+  "bytes": 174506,
+  "consultado_em": "2026-10-04T11:20:22Z",
+  "data_disponibilidade": "2026-06-02",
+  "descricao": "RAD/CVM Aviso aos Acionistas - NEOGRID PARTICIPACÕES S.A. - Aquisições Supervenientes (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1530008&numSequencia=1054714&numVersao=1",
+  "arquivo": "fontes/NGRD3_2026-06-02_fr_1530008.pdf",
+  "sha256": "367f5835efbe6bf1645d155e1c45327c1f36a62171915ce09d8c57f94fb745c9",
+  "bytes": 498876,
+  "consultado_em": "2026-10-04T11:20:23Z",
+  "data_disponibilidade": "2026-06-02",
+  "descricao": "RAD/CVM Fato Relevante - NEOGRID PARTICIPACÕES S.A. - Comunicação Dalpe de Liquidação do Leilão da OPA Unificada para Aquisição de Controle e Cancelamento de Registro (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1536673&numSequencia=1061379&numVersao=1",
+  "arquivo": "fontes/NGRD3_2026-06-22_aviso_1536673.pdf",
+  "sha256": "e1e5cfa45f1f8ee482a0794e6cab2e525588994af93488f858eb82802d55ed00",
+  "bytes": 183158,
+  "consultado_em": "2026-10-04T11:20:23Z",
+  "data_disponibilidade": "2026-06-22",
+  "descricao": "RAD/CVM Aviso aos Acionistas - NEOGRID PARTICIPACÕES S.A. - Aquisições Supervenientes (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1537746&numSequencia=1062452&numVersao=1",
+  "arquivo": "fontes/NGRD3_2026-06-23_fr_1537746.pdf",
+  "sha256": "d00b79bbfae113aa18367c31f66a942b9cd0f1add3e0625f51f2301bd53b7a06",
+  "bytes": 470842,
+  "consultado_em": "2026-10-04T11:20:23Z",
+  "data_disponibilidade": "2026-06-23",
+  "descricao": "RAD/CVM Fato Relevante - NEOGRID PARTICIPACÕES S.A. - Aquisição de Participação Relevante e Squeeze-Out (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1540183&numSequencia=1064889&numVersao=2",
+  "arquivo": "fontes/NGRD3_2026-06-30_fr_1540183.pdf",
+  "sha256": "116ef533d989c54b4d054abe683c71f8007bf605f0bb9b0e715f31d1ff5911e8",
+  "bytes": 471049,
+  "consultado_em": "2026-10-04T11:20:24Z",
+  "data_disponibilidade": "2026-06-30",
+  "descricao": "RAD/CVM Fato Relevante - NEOGRID PARTICIPACÕES S.A. - Aquisição de Participação Relevante e Squeeze-Out (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1544823&numSequencia=1069529&numVersao=1",
+  "arquivo": "fontes/NGRD3_2026-07-14_fr_1544823.pdf",
+  "sha256": "f80e4b9104a0324fcb82886007ccfbe078e0299ce90e8edd5bcf75f2e8ba8b92",
+  "bytes": 177741,
+  "consultado_em": "2026-10-04T11:20:24Z",
+  "data_disponibilidade": "2026-07-14",
+  "descricao": "RAD/CVM Fato Relevante - NEOGRID PARTICIPACÕES S.A. - Cancelamento de Registro (OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=957551&numSequencia=482285&numVersao=1",
+  "arquivo": "fontes/CESP3_2022-03-24_fr_957551.pdf",
+  "sha256": "955ddb0e4c1f376fbc43e99fb2dfdb52a86b745ca43f0bc07621eaf3e12b4bcd",
+  "bytes": 193906,
+  "consultado_em": "2026-10-04T11:20:25Z",
+  "data_disponibilidade": "2022-03-24",
+  "descricao": "RAD/CVM Fato Relevante - CESP - COMPANHIA ENERGÉTICA DE SÃO PAULO - Conclusão Reorganização Societária (saida_nao_OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=912270&numSequencia=437004&numVersao=1",
+  "arquivo": "fontes/LAME3_2021-11-03_fr_912270.pdf",
+  "sha256": "55e6eaeed1a324f9c054e6c2b8a582780ef5ddaf9b5f7131f08735ca376c3131",
+  "bytes": 685206,
+  "consultado_em": "2026-10-04T11:20:25Z",
+  "data_disponibilidade": "2021-11-03",
+  "descricao": "RAD/CVM Fato Relevante - LOJAS AMERICANAS SA - Reorganização Societária - Incorporação, Cisão ou Fusão da Companhia (saida_nao_OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=660681&numSequencia=191210&numVersao=1",
+  "arquivo": "fontes/FIBR3_2019-01-14_fr_660681.pdf",
+  "sha256": "a85623ae70d2f3a4e7f6f47aab25cf328acfce589932d6d76fb97c97708e6711",
+  "bytes": 301974,
+  "consultado_em": "2026-10-04T11:20:26Z",
+  "data_disponibilidade": "2019-01-14",
+  "descricao": "RAD/CVM Fato Relevante - FIBRIA CELULOSE S.A. - Conclusão da Transação com a Fibria (saida_nao_OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=901947&numSequencia=426681&numVersao=1",
+  "arquivo": "fontes/HGTX3_2021-09-17_fr_901947.pdf",
+  "sha256": "7bc6080d9279c5df1f5372071fbea2bc63ec44eb973f004dcdf16962dcaca503",
+  "bytes": 147764,
+  "consultado_em": "2026-10-04T11:20:26Z",
+  "data_disponibilidade": "2021-09-17",
+  "descricao": "RAD/CVM Fato Relevante - CIA HERING - Fechamento de Negócio Grupo Soma (saida_nao_OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1425398&numSequencia=950110&numVersao=1",
+  "arquivo": "fontes/BRFS3_2025-09-22_fr_1425398.pdf",
+  "sha256": "9ddd5e81764e39436a24ec8e9b0ff1c93a0251496f63d6a64394a41edfffaaef",
+  "bytes": 259840,
+  "consultado_em": "2026-10-04T11:20:26Z",
+  "data_disponibilidade": "2025-09-22",
+  "descricao": "RAD/CVM Fato Relevante - BRF S.A. - Reorganização Societária - Incorporação, Cisão ou Fusão da Companhia (saida_nao_OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=796144&numSequencia=320882&numVersao=1",
+  "arquivo": "fontes/TIMP3_2020-09-28_fr_796144.pdf",
+  "sha256": "24fb25ca7aa0bfe4b414321ff295037fe3cc735d18523bdfb522b0f04bcf638c",
+  "bytes": 92109,
+  "consultado_em": "2026-10-04T11:20:27Z",
+  "data_disponibilidade": "2020-09-28",
+  "descricao": "RAD/CVM Fato Relevante - TIM PARTICIPAÇÕES SA - Aprovação pela B3 da listagem no segmento do Novo Mercado  e conclusão da reestruturação societária (saida_nao_OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=870019&numSequencia=394756&numVersao=1",
+  "arquivo": "fontes/MMXM3_2021-05-20_fr_870019.pdf",
+  "sha256": "0a741ab0fb3b197ee042fdeb3f5565985f7cf6e253f4cfe542903868c34d2708",
+  "bytes": 137842,
+  "consultado_em": "2026-10-04T11:20:27Z",
+  "data_disponibilidade": "2021-05-20",
+  "descricao": "RAD/CVM Fato Relevante - MMX MINERAÇÃO E METÁLICOS S.A - FALIDA - Suspensão dos Negócios com os Valores Mobiliários da Companhia (saida_nao_OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=845229&numSequencia=369966&numVersao=1",
+  "arquivo": "fontes/TIET3_2021-03-23_fr_845229.pdf",
+  "sha256": "763b9a36b165d690110b8e903d58eca85dbb915bef0b2e42384f6c92e1842a14",
+  "bytes": 126624,
+  "consultado_em": "2026-10-04T11:20:27Z",
+  "data_disponibilidade": "2021-03-23",
+  "descricao": "RAD/CVM Fato Relevante - AES TIETÊ ENERGIA S.A - Efetivação da Operação de Reestruturação (saida_nao_OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=488747&numSequencia=31494&numVersao=1",
+  "arquivo": "fontes/GETI3_2015-10-26_fr_488747.pdf",
+  "sha256": "37bf03afe21363c74ef0092153c6a81a10ae196589f3a33a0fe9197deddfe26f",
+  "bytes": 80736,
+  "consultado_em": "2026-10-04T11:20:27Z",
+  "data_disponibilidade": "2015-10-26",
+  "descricao": "RAD/CVM Fato Relevante - AES TIETÊ ENERGIA S.A - Incorporação NewCo e PCH (saida_nao_OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1047608&numSequencia=572338&numVersao=1",
+  "arquivo": "fontes/BRML3_2023-01-06_fr_1047608.pdf",
+  "sha256": "d0afd21c2f945df6d08cc14a2cbdabbac4984957038b0032208ba4fc9ccb605d",
+  "bytes": 177891,
+  "consultado_em": "2026-10-04T11:20:28Z",
+  "data_disponibilidade": "2023-01-06",
+  "descricao": "RAD/CVM Fato Relevante - BR MALLS PARTICIPAÇOES S.A. - Consumação Combinação de Negócios (saida_nao_OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=653184&numSequencia=184530&numVersao=1",
+  "arquivo": "fontes/OGXP3_2018-11-26_fr_653184.pdf",
+  "sha256": "2a3b18a1f10d804a6ab5b6d9f6c676966890780c95a3feb1ed81b93dd92c12ed",
+  "bytes": 435568,
+  "consultado_em": "2026-10-04T11:20:28Z",
+  "data_disponibilidade": "2018-11-26",
+  "descricao": "RAD/CVM Fato Relevante - ÓLEO E GÁS PARTICIPAÇÕES S/A - Aprovação da Incorporação de Ações de emissão da Óleo e Gás Participações S.A. pela Dommo Energia S.A. (saida_nao_OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=888213&numSequencia=412950&numVersao=1",
+  "arquivo": "fontes/TESA3_2021-08-02_fr_888213.pdf",
+  "sha256": "9697cff56d3c2bd19a0c9bfc8dd233be245327d6f6109ecabfa266e1bef7b49b",
+  "bytes": 314982,
+  "consultado_em": "2026-10-04T11:20:29Z",
+  "data_disponibilidade": "2021-08-02",
+  "descricao": "RAD/CVM Fato Relevante - TERRA SANTA AGRO S.A. - CONCLUSÃO DA COMBINAÇÃO DE NEGÓCIOS DA SLC AGRÍCOLA E DA TERRA SANTA AGRO (saida_nao_OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=918777&numSequencia=443511&numVersao=1",
+  "arquivo": "fontes/IGTA3_2021-11-19_fr_918777.pdf",
+  "sha256": "5814f697aa1fa3d1a9716f7ab7e1c65f09499c20abe0f5d16df7e8ef65626269",
+  "bytes": 223225,
+  "consultado_em": "2026-10-04T11:20:29Z",
+  "data_disponibilidade": "2021-11-19",
+  "descricao": "RAD/CVM Fato Relevante - IGUATEMI EMPRESA DE SHOPPING CENTERS S/A - Homologação Operação (saida_nao_OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1387922&numSequencia=912634&numVersao=1",
+  "arquivo": "fontes/JBSS3_2025-06-06_fr_1387922.pdf",
+  "sha256": "a351fb3a9e9db17b660587b2d25b903d60029a38b4c9a8a47e1760de8214179a",
+  "bytes": 341040,
+  "consultado_em": "2026-10-04T11:20:30Z",
+  "data_disponibilidade": "2025-06-06",
+  "descricao": "RAD/CVM Fato Relevante - JBS SA - Conclusão da Incorporação de Ações e Resgate e Aprovação NYSE (saida_nao_OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=702698&numSequencia=228605&numVersao=2",
+  "arquivo": "fontes/ALSC3_2019-07-30_fr_702698.pdf",
+  "sha256": "61dfcb587f8bc047852525f562415287d1c9b8fd8ad6b143bac6f1514aebb403",
+  "bytes": 81879,
+  "consultado_em": "2026-10-04T11:20:30Z",
+  "data_disponibilidade": "2019-07-30",
+  "descricao": "RAD/CVM Fato Relevante - ALIANSCE SHOPPING CENTERS S/A - Informações sobre Direito de Recesso e Data de Corte da Consumação da Incorporação (saida_nao_OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1265227&numSequencia=789953&numVersao=1",
+  "arquivo": "fontes/ENAT3_2024-08-01_fr_1265227.pdf",
+  "sha256": "4cd577491c93d5fb85ad062c0ebf84b9e7b2efe2685a853dcb80a785129cd93e",
+  "bytes": 234729,
+  "consultado_em": "2026-10-04T11:20:30Z",
+  "data_disponibilidade": "2024-08-01",
+  "descricao": "RAD/CVM Fato Relevante - ENAUTA PARTICIPAÇÕES S.A. - Consumação da operação envolvendo a incorporação da Maha Holding e de ações da Enauta pela 3R e alteração da Administração das Companhias (saida_nao_OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=695504&numSequencia=221819&numVersao=1",
+  "arquivo": "fontes/BPHA3_2019-06-11_fr_695504.pdf",
+  "sha256": "870d3d11f1c143f6a3367762fede52a84b40a2851cc89725c8a1d7109f338a13",
+  "bytes": 110476,
+  "consultado_em": "2026-10-04T11:20:31Z",
+  "data_disponibilidade": "2019-06-11",
+  "descricao": "RAD/CVM Fato Relevante - MASSA FALIDA DA BRASIL PHARMA SA - Concordata ou Confissão de Falência (saida_nao_OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1156681&numSequencia=681407&numVersao=1",
+  "arquivo": "fontes/SQIA3_2023-11-01_fr_1156681.pdf",
+  "sha256": "c3c8d55b80e7f90586ab4bf0ddd5512a62004325451ab9c894e3c7c2770978c1",
+  "bytes": 136857,
+  "consultado_em": "2026-10-04T11:20:31Z",
+  "data_disponibilidade": "2023-11-01",
+  "descricao": "RAD/CVM Fato Relevante - SINQIA S.A. - Consumação da Combinação de Negócios (saida_nao_OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=865962&numSequencia=390699&numVersao=1",
+  "arquivo": "fontes/BSEV3_2021-05-11_fr_865962.pdf",
+  "sha256": "1543d5fa239e2df4fe83d68d68ad1efed31df743a3395528e81562a46e3fb69a",
+  "bytes": 113863,
+  "consultado_em": "2026-10-04T11:20:31Z",
+  "data_disponibilidade": "2021-05-11",
+  "descricao": "RAD/CVM Fato Relevante - BIOSEV S.A. - Incorporação de ações - data do último dia de negociação BSEV3 e migração da base acionária (saida_nao_OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=928731&numSequencia=453465&numVersao=1",
+  "arquivo": "fontes/OMGE3_2021-12-23_fr_928731.pdf",
+  "sha256": "f3bc10b022db35faa5136517c2dc61ab7093e86fe481c24ff4b4cc6c8e0903c2",
+  "bytes": 462595,
+  "consultado_em": "2026-10-04T11:20:32Z",
+  "data_disponibilidade": "2021-12-23",
+  "descricao": "RAD/CVM Fato Relevante - OMEGA GERAÇÃO S.A. - Reorganização Societária - Incorporação, Cisão ou Fusão da Companhia (saida_nao_OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=837389&numSequencia=362127&numVersao=1",
+  "arquivo": "fontes/RLOG3_2021-03-01_fr_837389.pdf",
+  "sha256": "24ce4b04bb5143cd508e916aed36f26f8443577261e67597a595ccd7832a8cdb",
+  "bytes": 437863,
+  "consultado_em": "2026-10-04T11:20:32Z",
+  "data_disponibilidade": "2021-03-01",
+  "descricao": "RAD/CVM Fato Relevante - COSAN LOGÍSTICA S.A. - Atualização sobre o Processo de Reorganização Societária (saida_nao_OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1086043&numSequencia=610772&numVersao=1",
+  "arquivo": "fontes/PARD3_2023-04-13_fr_1086043.pdf",
+  "sha256": "14c4b299a76878aeafe89fa13804b2d4fa73edd79243f1e432e2f4c8496549d2",
+  "bytes": 331973,
+  "consultado_em": "2026-10-04T11:20:33Z",
+  "data_disponibilidade": "2023-04-13",
+  "descricao": "RAD/CVM Fato Relevante - INSTITUTO HERMES PARDINI S/A - Cumprimento das Condições Suspensivas da Combinação de Negócios (saida_nao_OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1385327&numSequencia=910039&numVersao=1",
+  "arquivo": "fontes/CRFB3_2025-05-30_fr_1385327.pdf",
+  "sha256": "438fc41f8da487b7d77a9619799075d8b8ab73df1892df97eed2c1de0131a936",
+  "bytes": 182682,
+  "consultado_em": "2026-10-04T11:20:33Z",
+  "data_disponibilidade": "2025-05-30",
+  "descricao": "RAD/CVM Fato Relevante - ATACADÃO S.A. - Fechamento da Reorganização Societária (saida_nao_OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1392506&numSequencia=917218&numVersao=1",
+  "arquivo": "fontes/NTCO3_2025-06-23_fr_1392506.pdf",
+  "sha256": "8db726af6a8356887d8c74ef0bf8afc353c13d9c532a0a9ff950b154cd16e53b",
+  "bytes": 370531,
+  "consultado_em": "2026-10-04T11:20:34Z",
+  "data_disponibilidade": "2025-06-23",
+  "descricao": "RAD/CVM Fato Relevante - NATURA & CO HOLDING S.A. - Fechamento da Incorporação (saida_nao_OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1463334&numSequencia=988040&numVersao=1",
+  "arquivo": "fontes/PETZ3_2026-01-02_fr_1463334.pdf",
+  "sha256": "b7f5d1d446b1e38c2d75e2d892b986ec621eb9bca75a8892cc675d7de0053d2c",
+  "bytes": 329860,
+  "consultado_em": "2026-10-04T11:20:34Z",
+  "data_disponibilidade": "2026-01-02",
+  "descricao": "RAD/CVM Fato Relevante - PET CENTER COMÉRCIO E PARTICIPAÇÕES S.A. - Fechamento da Operação (Petz + Cobasi) (saida_nao_OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=313992&numSequencia=0&numVersao=0",
+  "arquivo": "fontes/CLSC6_2011-12-12_fr_313992.pdf",
+  "sha256": "397c0fe49165d747d77ea5b1bd1b1dda812c20e2e39cb8a6da3d9b5ee8faa305",
+  "bytes": 27983,
+  "consultado_em": "2026-10-04T11:20:34Z",
+  "data_disponibilidade": "2011-12-12",
+  "descricao": "RAD/CVM Fato Relevante - CENTRAIS ELETRICAS DE SANTA CATARINA S.A - Proposta de alteração do Estatuto Social. (saida_nao_OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=594071&numSequencia=136867&numVersao=1",
+  "arquivo": "fontes/JPSA4_2018-01-18_fr_594071.pdf",
+  "sha256": "e7cdbc1020132c28fe90d5492d30c632ce68f8b21d9bc1118550d1c9f69ab90c",
+  "bytes": 8312,
+  "consultado_em": "2026-10-04T11:20:35Z",
+  "data_disponibilidade": "2018-01-18",
+  "descricao": "RAD/CVM Fato Relevante - IGUATEMI S.A. - a conversão da totalidade das ações preferenciais em ações ordinárias da Companhia, na proporção de 1 ação preferencial para cada 0,9 ação ordinária||Unificação das ações de emissão da Companhia em apenas uma espécie e classe (saida_nao_OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=584649&numSequencia=127445&numVersao=1",
+  "arquivo": "fontes/SUZB5_2017-11-06_fr_584649.pdf",
+  "sha256": "ef3d3f5e4aa6fd0923a54685f7a444d098888434bd59d07c3de64a452a6347c7",
+  "bytes": 119700,
+  "consultado_em": "2026-10-04T11:20:35Z",
+  "data_disponibilidade": "2017-11-06",
+  "descricao": "RAD/CVM Fato Relevante - SUZANO S.A. - Listagem no Novo Mercado||Término do direito de recesso (saida_nao_OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=587312&numSequencia=130108&numVersao=1",
+  "arquivo": "fontes/ELPL4_2017-11-22_fr_587312.pdf",
+  "sha256": "8137c15d0e9907e11d79bdd8bf4394e3d3075c19f3b2d6cbf757b6ecdd501a28",
+  "bytes": 234223,
+  "consultado_em": "2026-10-04T11:20:35Z",
+  "data_disponibilidade": "2017-11-22",
+  "descricao": "RAD/CVM Fato Relevante - ELETROPAULO METROPOLITANA EL.S.PAULO S.A - Celebração, Alteração ou Rescisão de Acordo de Acionistas||Conversão de Ações Preferenciais (ELPL4) em Ordinárias (ELPL3)||Migração para o Novo Mercado (saida_nao_OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=740566&numSequencia=265341&numVersao=1",
+  "arquivo": "fontes/PCAR4_2020-02-21_fr_740566.pdf",
+  "sha256": "ccd69440fed9a4eaedac56fecfeb3e9f31ef968dd9d8f79333dd8831868f6c9e",
+  "bytes": 115694,
+  "consultado_em": "2026-10-04T11:20:35Z",
+  "data_disponibilidade": "2020-02-21",
+  "descricao": "RAD/CVM Fato Relevante - COMPANHIA BRASILEIRA DE DISTRIBUIÇÃO - Data da Migração para Novo Mercado (saida_nao_OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=528372&numSequencia=71121&numVersao=1",
+  "arquivo": "fontes/STBP11_2016-08-16_fr_528372.pdf",
+  "sha256": "0511453c1b7e21afe36becb93acb9bdbcb2cb06c4c7c2abedd25376a8cdca22c",
+  "bytes": 16223,
+  "consultado_em": "2026-10-04T11:20:35Z",
+  "data_disponibilidade": "2016-08-16",
+  "descricao": "RAD/CVM Fato Relevante - SANTOS BRASIL PARTICIPAÇÕES S.A. - Migração para o Novo Mercado (saida_nao_OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=359393&numSequencia=0&numVersao=0",
+  "arquivo": "fontes/KROT11_2012-12-05_fr_359393.pdf",
+  "sha256": "58d86b8cf9eba9013c809944c4e029803c6eeec2fb32a874dbffda1c612b90ee",
+  "bytes": 193381,
+  "consultado_em": "2026-10-04T11:20:36Z",
+  "data_disponibilidade": "2012-12-05",
+  "descricao": "RAD/CVM Fato Relevante - COGNA EDUCAÇÃO S.A. - Migração para o Novo Mercado (saida_nao_OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=511652&numSequencia=54400&numVersao=1",
+  "arquivo": "fontes/CTAX11_2016-04-20_fr_511652.pdf",
+  "sha256": "74b2a06ca581710b7f09fe2f2596541d2966afca3f658f5dbac960677c485a4a",
+  "bytes": 264113,
+  "consultado_em": "2026-10-04T11:20:36Z",
+  "data_disponibilidade": "2016-04-20",
+  "descricao": "RAD/CVM Fato Relevante - ATMA  PARTICIPAÇÕES  S.A. - Conversão da totalidade das ações preferenciais e extinção da UNITsGrupamento da totalidade das ações Reforma do Estatuto SocialEleição do novo Conselho de Administração (saida_nao_OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=744282&numSequencia=269054&numVersao=1",
+  "arquivo": "fontes/LIQO3_2020-03-09_fr_744282.pdf",
+  "sha256": "0a1a80da2314cf0095d917d29ff0033b988546f58748fea701bce9f45261155a",
+  "bytes": 634714,
+  "consultado_em": "2026-10-04T11:20:37Z",
+  "data_disponibilidade": "2020-03-09",
+  "descricao": "RAD/CVM Fato Relevante - ATMA  PARTICIPAÇÕES  S.A. - Alteração da Razão Social (saida_nao_OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=438529&numSequencia=0&numVersao=0",
+  "arquivo": "fontes/ABRE11_2014-09-08_fr_438529.pdf",
+  "sha256": "bfb2b796cbe7e216affbb41665bb90c416dca341934f1034f8db221b6aeb8edd",
+  "bytes": 152980,
+  "consultado_em": "2026-10-04T11:20:37Z",
+  "data_disponibilidade": "2014-09-08",
+  "descricao": "RAD/CVM Fato Relevante - SOMOS EDUCAÇÃO S.A. - Aprovações pelos acionistas em AGEs de 08/09 (saida_nao_OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1459960&numSequencia=984666&numVersao=1",
+  "arquivo": "fontes/AZUL4_2025-12-19_doc_1459960.pdf",
+  "sha256": "d7d7ef464c454fd148665dde8742f82bd5444f5ea917188bcfaf1175454bb26e",
+  "bytes": 187470,
+  "consultado_em": "2026-10-04T11:20:38Z",
+  "data_disponibilidade": "2025-12-19",
+  "descricao": "RAD/CVM Assembleia - AZUL S.A. - Conversão de Ações (saida_nao_OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1387791&numSequencia=912503&numVersao=1",
+  "arquivo": "fontes/GOLL4_2025-06-06_fr_1387791.pdf",
+  "sha256": "336d560ab25c3574dc61132a7a889e255a04ab985c7fe54f824b5a5bf61554ff",
+  "bytes": 386995,
+  "consultado_em": "2026-10-04T11:20:38Z",
+  "data_disponibilidade": "2025-06-06",
+  "descricao": "RAD/CVM Fato Relevante - GOL LINHAS AEREAS INTELIGENTES SA - GOL Conclui Processo de Reestruturação Financeira nos Estados Unidos e inicia nova fase como uma Companhia Mais Forte e Competitiva (saida_nao_OPA)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1082239&numSequencia=606968&numVersao=2",
+  "arquivo": "fontes/IGBR3_2023-04-04_edital_1082239.pdf",
+  "sha256": "c9cf14b1ace27160fbc1c2e6941098e88be976bb8d0992b0e33a9e186e797bb1",
+  "bytes": 419309,
+  "consultado_em": "2026-10-04T11:21:13Z",
+  "data_disponibilidade": "2023-04-04",
+  "descricao": "RAD/CVM OPA - Edital de Oferta Pública de Ações - IGBR3 - "
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1498638&numSequencia=1023344&numVersao=1",
+  "arquivo": "fontes/PTNT4_2026-03-31_fr_1498638.pdf",
+  "sha256": "ad9890c11c026042d7655755a1a0bf9af737ccbecb072230d26754aa11ffcd32",
+  "bytes": 167038,
+  "consultado_em": "2026-10-04T11:21:16Z",
+  "data_disponibilidade": "2026-03-31",
+  "descricao": "RAD/CVM Fato Relevante - PTNT4 - Lançamento da OPA"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1528319&numSequencia=1053025&numVersao=1",
+  "arquivo": "fontes/PTNT4_2026-05-29_fr_1528319.pdf",
+  "sha256": "209a916be554f1e117762e8b47930639fb9e51e93c87be0439eead7a487720bc",
+  "bytes": 451660,
+  "consultado_em": "2026-10-04T11:21:18Z",
+  "data_disponibilidade": "2026-05-29",
+  "descricao": "RAD/CVM Fato Relevante - PTNT4 - Conversão de registro da companhia da categoria A para categoria B"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=716746&numSequencia=241566&numVersao=1",
+  "arquivo": "fontes/ELPL3_2019-10-21_fr_716746.pdf",
+  "sha256": "26251372e307fbb72a853c98ff297e2552c8464649d193eebef52bf7ba633dd5",
+  "bytes": 290017,
+  "consultado_em": "2026-10-04T11:21:21Z",
+  "data_disponibilidade": "2019-10-21",
+  "descricao": "RAD/CVM Fato Relevante - ELPL3 - Publicação de Edital de OPA - Cancelamento de Registro Categoria A e Conversão Categoria B"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1515547&numSequencia=1040253&numVersao=2",
+  "arquivo": "fontes/NEOE3_2026-05-04_fr_1515547.pdf",
+  "sha256": "56d7fe5893ffa19cc410dc2d52e51202402459aa37ca11514f8923d20aba1f5e",
+  "bytes": 200487,
+  "consultado_em": "2026-10-04T11:21:23Z",
+  "data_disponibilidade": "2026-05-04",
+  "descricao": "RAD/CVM Fato Relevante - NEOE3 - Resgate das Ações em Circulação"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1096604&numSequencia=621333&numVersao=1",
+  "arquivo": "fontes/ENBR3_2023-05-04_comunicado_1096604.pdf",
+  "sha256": "54d20d3d2cc4fb2de30c9105ad5e3564e76466d6c2211e5f9233a0e2f01f935b",
+  "bytes": 2126171,
+  "consultado_em": "2026-10-04T11:21:26Z",
+  "data_disponibilidade": "2023-05-04",
+  "descricao": "RAD/CVM Comunicado ao Mercado - ENBR3 - "
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1121972&numSequencia=646701&numVersao=1",
+  "arquivo": "fontes/ENBR3_2023-07-11_fr_1121972.pdf",
+  "sha256": "6b08b444a5441aacae7ce3909425290f6f0561b2ff3332b909473343518e02dc",
+  "bytes": 165697,
+  "consultado_em": "2026-10-04T11:21:28Z",
+  "data_disponibilidade": "2023-07-11",
+  "descricao": "RAD/CVM Fato Relevante - ENBR3 - Cancelamento de Registro de Companhia Aberta"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1123512&numSequencia=648241&numVersao=1",
+  "arquivo": "fontes/ENBR3_2023-07-18_comunicado_1123512.pdf",
+  "sha256": "4ea5636ce1e66949d10b1bae145a658abbc8c4ffe65a83a128f69d37a56d8ba0",
+  "bytes": 223895,
+  "consultado_em": "2026-10-04T11:21:31Z",
+  "data_disponibilidade": "2023-07-18",
+  "descricao": "RAD/CVM Comunicado ao Mercado - ENBR3 - "
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1138615&numSequencia=663344&numVersao=1",
+  "arquivo": "fontes/ENBR3_2023-08-30_fr_1138615.pdf",
+  "sha256": "da22c694141900eb8197715aafcc7de2e77f673abee54da2499e0fe4a0114190",
+  "bytes": 227680,
+  "consultado_em": "2026-10-04T11:21:33Z",
+  "data_disponibilidade": "2023-08-30",
+  "descricao": "RAD/CVM Fato Relevante - ENBR3 - Aprovação Squeeze-Out"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1143743&numSequencia=668471&numVersao=1",
+  "arquivo": "fontes/BRPR3_2023-09-15_fr_1143743.pdf",
+  "sha256": "5963b5c988d4149761f5f4b654ae5eef857895b84bff1ea12dfd9a41077ccdcd",
+  "bytes": 262791,
+  "consultado_em": "2026-10-04T11:21:35Z",
+  "data_disponibilidade": "2023-09-15",
+  "descricao": "RAD/CVM Fato Relevante - BRPR3 - Fato Relevante - Publicação Edital OPA de cancelamento"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=682894&numSequencia=210690&numVersao=1",
+  "arquivo": "fontes/SEDU3_2019-04-26_comunicado_682894.pdf",
+  "sha256": "593ebd07b75ad2a56c7e81f93697f1a2569af8cd3e0966bc1baa2bf21aad9a15",
+  "bytes": 141994,
+  "consultado_em": "2026-10-04T11:21:38Z",
+  "data_disponibilidade": "2019-04-26",
+  "descricao": "RAD/CVM Comunicado ao Mercado - SEDU3 - "
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=690598&numSequencia=217364&numVersao=1",
+  "arquivo": "fontes/SEDU3_2019-05-15_comunicado_690598.pdf",
+  "sha256": "cb41bc9d720806cd138516a307e97a1e5affa852ae6a0b1d80e61d931bf5703e",
+  "bytes": 608860,
+  "consultado_em": "2026-10-04T11:21:40Z",
+  "data_disponibilidade": "2019-05-15",
+  "descricao": "RAD/CVM Comunicado ao Mercado - SEDU3 - Resultados 1T19"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=692026&numSequencia=218708&numVersao=1",
+  "arquivo": "fontes/SEDU3_2019-05-22_fr_692026.pdf",
+  "sha256": "bd67ec21a350015f7c49271ffe0bac1b60eca560d4ccb742e48919396d4f8a6f",
+  "bytes": 153692,
+  "consultado_em": "2026-10-04T11:21:42Z",
+  "data_disponibilidade": "2019-05-22",
+  "descricao": "RAD/CVM Fato Relevante - SEDU3 - Deferimento do cancelamento de registro da Somos como emissora de valores mobiliários na categoria A"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1471347&numSequencia=996053&numVersao=1",
+  "arquivo": "fontes/GOLL54_2026-01-29_fr_1471347.pdf",
+  "sha256": "21a9ceac6ee92bf161500cc707620db9abdbd41fa5b98f396ff47b197c9a662b",
+  "bytes": 813531,
+  "consultado_em": "2026-10-04T11:21:45Z",
+  "data_disponibilidade": "2026-01-29",
+  "descricao": "RAD/CVM Fato Relevante - GOLL54 - Registro da OPA na CVM pela GIB"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1480217&numSequencia=1004923&numVersao=1",
+  "arquivo": "fontes/GOLL54_2026-02-20_comunicado_1480217.pdf",
+  "sha256": "a45d6ff31eb2994884e1a1cf838f3805118d8a1f9225f2f0ae22cc6501d4216a",
+  "bytes": 223067,
+  "consultado_em": "2026-10-04T11:21:47Z",
+  "data_disponibilidade": "2026-02-20",
+  "descricao": "RAD/CVM Comunicado ao Mercado - GOLL54 - GOL divulga os resultados prévios de tráfego de Janeiro de 2026"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1495326&numSequencia=1020032&numVersao=1",
+  "arquivo": "fontes/GOLL54_2026-03-25_fr_1495326.pdf",
+  "sha256": "58f27738403f9bb2f4be14230f59ee527279996d0f3ba57dd8cfb3d4cc8db477",
+  "bytes": 1037401,
+  "consultado_em": "2026-10-04T11:21:50Z",
+  "data_disponibilidade": "2026-03-25",
+  "descricao": "RAD/CVM Fato Relevante - GOLL54 - Resultado do Período de Aquisição de Ações Remanescentes e Eficácia da Incorporação"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1411824&numSequencia=936536&numVersao=1",
+  "arquivo": "fontes/STBP3_2025-08-12_edital_1411824.pdf",
+  "sha256": "b7e88e7f3c33a2903a199f42bb55d01cef86363d047fc19b87b44f1f42fa4fe6",
+  "bytes": 737745,
+  "consultado_em": "2026-10-04T11:21:52Z",
+  "data_disponibilidade": "2025-08-12",
+  "descricao": "RAD/CVM OPA - Edital de Oferta Pública de Ações - STBP3 - "
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=656294&numSequencia=187189&numVersao=1",
+  "arquivo": "fontes/MAGG3_2018-12-11_fr_656294.pdf",
+  "sha256": "9524660b5cfdb8cac738b42cc644166007a8586b8c547844af1107a70284710f",
+  "bytes": 164361,
+  "consultado_em": "2026-10-04T11:21:55Z",
+  "data_disponibilidade": "2018-12-11",
+  "descricao": "RAD/CVM Fato Relevante - MAGG3 - Atualização Oferta Pública de Ações"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=657161&numSequencia=187964&numVersao=1",
+  "arquivo": "fontes/MAGG3_2018-12-17_comunicado_657161.pdf",
+  "sha256": "0191eeb34744ad713fbb58fc657fdebaf38d38328ec0f2a676253df0d74a458e",
+  "bytes": 130355,
+  "consultado_em": "2026-10-04T11:21:58Z",
+  "data_disponibilidade": "2018-12-17",
+  "descricao": "RAD/CVM Comunicado ao Mercado - MAGG3 - Atualização Oferta Pública de Ações"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=657835&numSequencia=188695&numVersao=1",
+  "arquivo": "fontes/MAGG3_2018-12-20_comunicado_657835.pdf",
+  "sha256": "5c16bd2ce3021f9ca3585a38d9c2e3f5993091e71b7fb83d0edc975dfc7c8e46",
+  "bytes": 135349,
+  "consultado_em": "2026-10-04T11:22:00Z",
+  "data_disponibilidade": "2018-12-20",
+  "descricao": "RAD/CVM Comunicado ao Mercado - MAGG3 - Atualização Oferta Pública de Ações"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=681715&numSequencia=209631&numVersao=1",
+  "arquivo": "fontes/MPLU3_2019-04-24_comunicado_681715.pdf",
+  "sha256": "01228cdcfc2cd2533f93fa545c4e6630e8d836bfe4a45baa8108102bce033d9d",
+  "bytes": 50758,
+  "consultado_em": "2026-10-04T11:22:02Z",
+  "data_disponibilidade": "2019-04-24",
+  "descricao": "RAD/CVM Comunicado ao Mercado - MPLU3 - Comunicado data pagamento do resgate da totalidade das ações ordinárias"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1421421&numSequencia=946133&numVersao=1",
+  "arquivo": "fontes/ZAMP3_2025-09-08_fr_1421421.pdf",
+  "sha256": "9996de78a7e3a90131cfd588d0092397d8ca5892b64e1f20c3458660f1b5ac2f",
+  "bytes": 304471,
+  "consultado_em": "2026-10-04T11:22:05Z",
+  "data_disponibilidade": "2025-09-08",
+  "descricao": "RAD/CVM Fato Relevante - ZAMP3 - Sucesso Leilão OPA"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1425559&numSequencia=950271&numVersao=1",
+  "arquivo": "fontes/ZAMP3_2025-09-22_aviso_1425559.pdf",
+  "sha256": "6605f1596d9e9c9032b277748a8dd59586d4f83d75a8133a4db30164aba72f1b",
+  "bytes": 2031420,
+  "consultado_em": "2026-10-04T11:22:08Z",
+  "data_disponibilidade": "2025-09-22",
+  "descricao": "RAD/CVM Aviso aos Acionistas - ZAMP3 - Acionistas em Circulação Remanescentes"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1521805&numSequencia=1046511&numVersao=1",
+  "arquivo": "fontes/NGRD3_2026-05-14_comunicado_1521805.pdf",
+  "sha256": "cc601a729f7b6f698f363a90f25fe266d70af1ac1f65eb5df2a1654aec23eda6",
+  "bytes": 2548072,
+  "consultado_em": "2026-10-04T11:22:11Z",
+  "data_disponibilidade": "2026-05-14",
+  "descricao": "RAD/CVM Comunicado ao Mercado - NGRD3 - Apresentação de Resultados 1T26"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1148836&numSequencia=673562&numVersao=1",
+  "arquivo": "fontes/SLED4_2023-10-04_fr_1148836.pdf",
+  "sha256": "f1fa60974556101fd57f856c392d7ee9951470f89223de6f9370375e072ef962",
+  "bytes": 87477,
+  "consultado_em": "2026-10-04T11:22:37Z",
+  "data_disponibilidade": "2023-10-04",
+  "descricao": "RAD/CVM Fato Relevante - SLED4 - Pedido de Autofalência"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=728581&numSequencia=253340&numVersao=1",
+  "arquivo": "fontes/CCXC3_2020-01-03_fr_728581.pdf",
+  "sha256": "e2b82575d499f3c29e369a0ec6ba839f68f25dd0d248678c686da81579973a07",
+  "bytes": 981388,
+  "consultado_em": "2026-10-04T11:22:40Z",
+  "data_disponibilidade": "2020-01-03",
+  "descricao": "RAD/CVM Fato Relevante - CCXC3 - Cancelamento de Ofício de Listagem da Companhia"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=994846&numSequencia=519580&numVersao=1",
+  "arquivo": "fontes/LCAM3_2022-07-01_fr_994846.pdf",
+  "sha256": "1c708b3bca00a985fe5fad3a04a010ba1e7753073caaf23e0da7c4ad2f1d7075",
+  "bytes": 344542,
+  "consultado_em": "2026-10-04T11:22:43Z",
+  "data_disponibilidade": "2022-07-01",
+  "descricao": "RAD/CVM Fato Relevante - LCAM3 - Consumação da Combinação de Negócios entre Localiza e Unidas"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=299526&numSequencia=0&numVersao=0",
+  "arquivo": "fontes/UGPA4_2011-08-01_fr_299526.pdf",
+  "sha256": "71dade6c0737cb49350b4c5e7c398166bc429c756e8d0f4e1a4ee2f9f116ed7b",
+  "bytes": 36050,
+  "consultado_em": "2026-10-04T11:22:45Z",
+  "data_disponibilidade": "2011-08-01",
+  "descricao": "RAD/CVM Fato Relevante - UGPA4 - Ultrapar anuncia a data de conversão de cada ação preferencial em uma ação ordinária e de listagem no Novo Mercado"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1450586&numSequencia=975298&numVersao=1",
+  "arquivo": "fontes/STBP3_2025-11-27_fr_1450586.pdf",
+  "sha256": "8eb9b0f3acb77f4a3577b0147ff01a799d28a039e9f5b294c8efa308abcd226d",
+  "bytes": 289491,
+  "consultado_em": "2026-10-04T14:18:45Z",
+  "data_disponibilidade": "2025-11-27",
+  "descricao": "RAD/CVM Fato Relevante - SANTOS BRASIL PARTICIPAÇÕES S.A. - Resgate Compulsório das Ações Ordinárias de Emissão da Companhia em Circulação (complemento E08)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1454120&numSequencia=978832&numVersao=1",
+  "arquivo": "fontes/STBP3_2025-12-08_aviso_1454120.pdf",
+  "sha256": "13327c3eeda359ac6defde7c9ef54af915913bcb34bddb4a06723297386b97f1",
+  "bytes": 126312,
+  "consultado_em": "2026-10-04T14:18:45Z",
+  "data_disponibilidade": "2025-12-08",
+  "descricao": "RAD/CVM Aviso aos Acionistas - SANTOS BRASIL PARTICIPAÇÕES S.A. - Resgate Compulsório das Ações em Circulação (complemento E08)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=656519&numSequencia=187385&numVersao=1",
+  "arquivo": "fontes/MAGG3_2018-12-12_comunicado_656519.pdf",
+  "sha256": "bef8b3ed819a7d60f219ddb7b21ec35544421074acab19fc401a5e39ad030663",
+  "bytes": 158332,
+  "consultado_em": "2026-10-04T14:18:46Z",
+  "data_disponibilidade": "2018-12-12",
+  "descricao": "RAD/CVM Comunicado ao Mercado - MAGNESITA REFRATARIOS S.A. - Procedimento para Aquisições Supervienientes (complemento E08)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=877123&numSequencia=401860&numVersao=2",
+  "arquivo": "fontes/LINX3_2021-06-17_aviso_877123.pdf",
+  "sha256": "07ebba4e9c517e6f34e56a5b636eae33979f3c94fa9303ff00a715d82c17ac83",
+  "bytes": 498041,
+  "consultado_em": "2026-10-04T14:18:46Z",
+  "data_disponibilidade": "2021-06-17",
+  "descricao": "RAD/CVM Aviso aos Acionistas - LINX S.A. - Detalhes do Fechamento (complemento E08)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=878389&numSequencia=403126&numVersao=1",
+  "arquivo": "fontes/LINX3_2021-06-23_aviso_878389.pdf",
+  "sha256": "5c2983ed1fb2f42b087c84b10773a8cd0e5b6755a13b207f44ecff81112406c2",
+  "bytes": 168569,
+  "consultado_em": "2026-10-04T14:18:46Z",
+  "data_disponibilidade": "2021-06-23",
+  "descricao": "RAD/CVM Aviso aos Acionistas - LINX S.A. - Relação de Troca BDRs StoneCo (complemento E08)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=880900&numSequencia=405637&numVersao=1",
+  "arquivo": "fontes/LINX3_2021-07-02_aviso_880900.pdf",
+  "sha256": "92e4c00ac6f780ce49c1aaf26f751bc963a055ed17dde365a325ed0ecef843f8",
+  "bytes": 740848,
+  "consultado_em": "2026-10-04T14:18:47Z",
+  "data_disponibilidade": "2021-07-02",
+  "descricao": "RAD/CVM Aviso aos Acionistas - LINX S.A. - Valor Final da Parcela em Caixa Ajustada (complemento E08)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=884307&numSequencia=409044&numVersao=1",
+  "arquivo": "fontes/LINX3_2021-07-16_aviso_884307.pdf",
+  "sha256": "b5d53d0cdf1de70ecd9dba29c4f70e4e82dbe940359b1b02a336657ea479f2a2",
+  "bytes": 93785,
+  "consultado_em": "2026-10-04T14:18:47Z",
+  "data_disponibilidade": "2021-07-16",
+  "descricao": "RAD/CVM Aviso aos Acionistas - LINX S.A. - Valor de Resgate (complemento E08)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=888942&numSequencia=413678&numVersao=1",
+  "arquivo": "fontes/LINX3_2021-08-03_fr_888942.pdf",
+  "sha256": "3a94c62239a498be2662256594536236cd00a08cec0ba57fb3700c9332df8308",
+  "bytes": 146253,
+  "consultado_em": "2026-10-04T14:18:47Z",
+  "data_disponibilidade": "2021-08-03",
+  "descricao": "RAD/CVM Fato Relevante - LINX S.A. - Deferimento do Cancelamento do Registro da Linx (complemento E08)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1024826&numSequencia=549559&numVersao=1",
+  "arquivo": "fontes/TCNO3_2022-10-26_comunicado_1024826.pdf",
+  "sha256": "03fa068f9fa6c0b61fefef7c67e84794c7d82c771b36ce47ae445c024686df79",
+  "bytes": 74810,
+  "consultado_em": "2026-10-04T14:18:48Z",
+  "data_disponibilidade": "2022-10-26",
+  "descricao": "RAD/CVM Comunicado ao Mercado - TECNOSOLO ENGENHARIA SA EMPRESA FALIDA - Decretação falência (complemento E08)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1042343&numSequencia=567073&numVersao=1",
+  "arquivo": "fontes/DMMO3_2022-12-16_fr_1042343.pdf",
+  "sha256": "0799116698adacf49f4e375c704498c7b66a2a01db0480a47881974ae525de22",
+  "bytes": 193080,
+  "consultado_em": "2026-10-04T14:18:48Z",
+  "data_disponibilidade": "2022-12-16",
+  "descricao": "RAD/CVM Fato Relevante - DOMMO ENERGIA S.A. - Período de opção - Procedimentos e Data de Fechamento (complemento E08)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1047612&numSequencia=572342&numVersao=1",
+  "arquivo": "fontes/DMMO3_2023-01-06_fr_1047612.pdf",
+  "sha256": "7555ff6a80180276b827dea941434d99232fcc1c726ec54ea2aec3905acdbe6e",
+  "bytes": 139958,
+  "consultado_em": "2026-10-04T14:18:48Z",
+  "data_disponibilidade": "2023-01-06",
+  "descricao": "RAD/CVM Fato Relevante - PRIO FORTE S.A. - Procedimentos Pagamento (complemento E08)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1039264&numSequencia=563994&numVersao=1",
+  "arquivo": "fontes/DMMO3_2022-12-08_fr_1039264.pdf",
+  "sha256": "ac1bc1945cc788aef4e83fa5b82acedf43bda4f27333871841c9b44081a2a902",
+  "bytes": 112704,
+  "consultado_em": "2026-10-04T14:18:49Z",
+  "data_disponibilidade": "2022-12-08",
+  "descricao": "RAD/CVM Fato Relevante - DOMMO ENERGIA S.A. - Aprovação da Incorporação de Ações (complemento E08)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=529099&numSequencia=71847&numVersao=1",
+  "arquivo": "fontes/TERI3_2016-08-25_comunicado_529099.pdf",
+  "sha256": "913289e7e053739bf061b0e1a45979292fe2c603c7184f4455fb36d350123f30",
+  "bytes": 152430,
+  "consultado_em": "2026-10-04T14:19:04Z",
+  "data_disponibilidade": "2016-08-25",
+  "descricao": "RAD/CVM Comunicado ao Mercado - TEREOS INTERNACIONAL S/A - Fato Relevante (complemento E08)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=746095&numSequencia=270863&numVersao=2",
+  "arquivo": "fontes/LIQO3_2020-03-17_comunicado_746095.pdf",
+  "sha256": "2ce68e4a32755bc1c8b090700656e74a3def9bdd6ff1db37b2a55f46ff76e16a",
+  "bytes": 378174,
+  "consultado_em": "2026-10-04T14:23:43Z",
+  "data_disponibilidade": "2020-03-17",
+  "descricao": "RAD/CVM Comunicado ao Mercado - ATMA  PARTICIPAÇÕES  S.A. - Novo código de negociação (complemento E08)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1159536&numSequencia=684262&numVersao=1",
+  "arquivo": "fontes/SQIA3_2023-11-08_aviso_1159536.pdf",
+  "sha256": "d910c52c967d56a4ec11dc19487d1e788abf209eacca1138f77707d033ef9ada",
+  "bytes": 153177,
+  "consultado_em": "2026-10-04T14:23:43Z",
+  "data_disponibilidade": "2023-11-08",
+  "descricao": "RAD/CVM Aviso aos Acionistas - SINQIA S.A. - Entrega dos BDRs e Valor Final da Parcela em Dinheiro (complemento E08)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1378173&numSequencia=902885&numVersao=1",
+  "arquivo": "fontes/CRFB3_2025-05-14_comunicado_1378173.pdf",
+  "sha256": "0c1ec26e56909584ed0c39e421b09a7c79d4a16234dd009b82f12186a8b3faee",
+  "bytes": 148212,
+  "consultado_em": "2026-10-04T14:24:03Z",
+  "data_disponibilidade": "2025-05-14",
+  "descricao": "RAD/CVM Comunicado ao Mercado - ATACADÃO S.A. - Resultado do Período de Opção (complemento E08)"
+ },
+ {
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=927267&numSequencia=452001&numVersao=1",
+  "arquivo": "fontes/OMGE3_2021-12-19_aviso_927267.pdf",
+  "sha256": "94cd537b0163b70dd311ac9bd44f3f63e74e473c262368b0dea76d8a7e16fcdd",
+  "bytes": 1352328,
+  "consultado_em": "2026-10-04T14:24:14Z",
+  "data_disponibilidade": "2021-12-19",
+  "descricao": "RAD/CVM Aviso aos Acionistas - OMEGA GERAÇÃO S.A. - Fechamento da Incorporação de Ações (complemento E08)"
+ }
+]

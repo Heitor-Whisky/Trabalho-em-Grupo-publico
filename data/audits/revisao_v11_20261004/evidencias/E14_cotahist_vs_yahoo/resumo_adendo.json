@@ -1,0 +1,309 @@
+{
+ "gerado_em": "2026-10-04T17:20:05+00:00",
+ "tolerancia_variacao_diaria": 0.002,
+ "variantes_bdi": [
+  {
+   "politica_bdi": "por_grupo",
+   "incluidas": 8879,
+   "ganha": 207,
+   "perde": 7,
+   "liquido": 200,
+   "incluidas_nos_dois_trocam_papel": 17,
+   "trocas_de_papel_todas": 22,
+   "ganha_liquidez": 235,
+   "perde_liquidez": 9,
+   "companhias_afetadas": 53,
+   "companhias_incluidas": 277
+  },
+  {
+   "politica_bdi": "v1_todas",
+   "incluidas": 8840,
+   "ganha": 195,
+   "perde": 34,
+   "liquido": 161,
+   "incluidas_nos_dois_trocam_papel": 17,
+   "trocas_de_papel_todas": 21,
+   "ganha_liquidez": 226,
+   "perde_liquidez": 39,
+   "companhias_afetadas": 59,
+   "companhias_incluidas": 277
+  },
+  {
+   "politica_bdi": "v2_todas",
+   "incluidas": 8886,
+   "ganha": 209,
+   "perde": 2,
+   "liquido": 207,
+   "incluidas_nos_dois_trocam_papel": 17,
+   "trocas_de_papel_todas": 22,
+   "ganha_liquidez": 235,
+   "perde_liquidez": 2,
+   "companhias_afetadas": 53,
+   "companhias_incluidas": 277
+  }
+ ],
+ "ganhos": {
+  "total": 207,
+  "por_componente": [
+   [
+    "liquidez_ganha_na_data",
+    110
+   ],
+   [
+    "maturacao_em_cascata",
+    86
+   ],
+   [
+    "ponta_ganha_na_data",
+    11
+   ]
+  ],
+  "por_grupo": [
+   [
+    false,
+    101
+   ],
+   [
+    true,
+    106
+   ]
+  ],
+  "companhias": 51,
+  "top3": [
+   [
+    "BR_CVM_020478",
+    "PDG REALTY S.A. EMPREEND E PARTICIPACOES",
+    true,
+    45
+   ],
+   [
+    "BR_CVM_020702",
+    "VIVER INCORPORADORA E CONSTRUTORA S.A.",
+    true,
+    16
+   ],
+   [
+    "BR_CVM_020060",
+    "LUPATECH S.A",
+    true,
+    13
+   ]
+  ],
+  "top3_linhas": 74,
+  "por_ano": [
+   [
+    2013,
+    84
+   ],
+   [
+    2014,
+    30
+   ],
+   [
+    2015,
+    23
+   ],
+   [
+    2016,
+    23
+   ],
+   [
+    2017,
+    6
+   ],
+   [
+    2018,
+    6
+   ],
+   [
+    2019,
+    5
+   ],
+   [
+    2020,
+    8
+   ],
+   [
+    2021,
+    10
+   ],
+   [
+    2022,
+    5
+   ],
+   [
+    2023,
+    2
+   ],
+   [
+    2024,
+    4
+   ],
+   [
+    2026,
+    1
+   ]
+  ]
+ },
+ "preco_parado": {
+  "por_grupo": [
+   [
+    "controle_volume_nos_dois",
+    "ambos_sem_variacao",
+    61459,
+    0.0701
+   ],
+   [
+    "controle_volume_nos_dois",
+    "variacao_confere",
+    788462,
+    0.8996
+   ],
+   [
+    "controle_volume_nos_dois",
+    "variacao_diverge",
+    24876,
+    0.0284
+   ],
+   [
+    "controle_volume_nos_dois",
+    "yahoo_parado_b3_mexeu",
+    1705,
+    0.0019
+   ],
+   [
+    "yahoo_volume_zero_cotahist_negocio",
+    "ambos_sem_variacao",
+    3022,
+    0.2244
+   ],
+   [
+    "yahoo_volume_zero_cotahist_negocio",
+    "variacao_confere",
+    3440,
+    0.2555
+   ],
+   [
+    "yahoo_volume_zero_cotahist_negocio",
+    "variacao_diverge",
+    409,
+    0.0304
+   ],
+   [
+    "yahoo_volume_zero_cotahist_negocio",
+    "yahoo_parado_b3_mexeu",
+    6594,
+    0.4897
+   ]
+  ],
+  "pdg": [
+   [
+    "ambos_sem_variacao",
+    252
+   ],
+   [
+    "variacao_confere",
+    2646
+   ],
+   [
+    "variacao_diverge",
+    229
+   ],
+   [
+    "yahoo_parado_b3_mexeu",
+    28
+   ]
+  ]
+ },
+ "pontas_acrescentadas": {
+  "pontas": 414,
+  "por_tipo": [
+   [
+    "yahoo_com_volume",
+    315
+   ],
+   [
+    "so_cotahist:variacao_confere",
+    65
+   ],
+   [
+    "so_cotahist:yahoo_parado_b3_mexeu",
+    13
+   ],
+   [
+    "so_cotahist:ambos_sem_variacao",
+    13
+   ],
+   [
+    "so_cotahist:variacao_diverge",
+    6
+   ],
+   [
+    "serie_b3",
+    2
+   ]
+  ],
+  "linhas_com_ponta_parada_ou_divergente": 18,
+  "linhas_com_ponta_so_cotahist": 58
+ },
+ "pontas_parte_b": {
+  "pontas_sem_volume_yahoo": 15,
+  "por_classe": [
+   [
+    "ambos_sem_variacao",
+    7
+   ],
+   [
+    "yahoo_parado_b3_mexeu",
+    8
+   ]
+  ]
+ },
+ "isin_2026": {
+  "linhas_com_riaa3_ou_saud3": 122,
+  "linhas_que_mudam": [],
+  "candidatos_que_mudam": 0
+ },
+ "verificacoes": {
+  "calendario_igual_v9": {
+   "ok": true,
+   "detalhe": {
+    "datas": 4146
+   }
+  },
+  "grupo_58_igual_round14": {
+   "ok": true,
+   "detalhe": {
+    "round14": 58,
+    "v9": 58,
+    "so_round14": [],
+    "so_v9": []
+   }
+  },
+  "v9_reproduz_8679": {
+   "ok": true,
+   "detalhe": {
+    "incluidas": 8679
+   }
+  },
+  "linhagem_unica_por_simbolo": {
+   "ok": true,
+   "detalhe": []
+  },
+  "por_grupo_reproduz_a1b_da_medicao": {
+   "ok": true,
+   "detalhe": {
+    "adendo": [
+     8879,
+     207,
+     7
+    ],
+    "medicao": [
+     8879,
+     207,
+     7
+    ]
+   }
+  }
+ }
+}

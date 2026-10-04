@@ -1,0 +1,20 @@
+[
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=445182&numSequencia=0&numVersao=0",
+    "arquivo": "fontes/JHSF3_RAD_IPE_445182_ata_rca_20141107.pdf",
+    "bytes": 243808,
+    "sha256": "639a4ebb4bd5ea6511112f4cee4657bc0690b8646340e69388171962678fba3a",
+    "consultado_em": "2026-10-04T14:14:33Z",
+    "data_disponibilidade": "2014-11-07",
+    "descricao": "JHSF Participações (CVM 20605) - Reunião da Administração / Conselho de Administração / Ata: Aquisição, pela controlada HMI, dos restaurantes Fasano e autorização para uso do patronímico Fasano||Distribuição de dividendos intermediários (IPE 2014, protocolo 445182)",
+    "http": {
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=020605000101010.pdf",
+      "status": 200,
+      "url_final": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=445182&numSequencia=0&numVersao=0"
+    },
+    "ticker": "JHSF3",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2014 da CVM",
+    "protocolo_ipe": "445182"
+  }
+]

@@ -1,0 +1,4 @@
+ticker,valor_documento,b3_eventos_tipo,b3_eventos_valor,b3_eventos_lastDatePriorEx,b3_confere_valor,b3_confere_data_com,cache_auditoria_cash_b3,cache_auditoria_event_date,cache_confere,cotahist_data_com,cotahist_spec_data_com,cotahist_dist_data_com,cotahist_data_ex,cotahist_spec_data_ex,cotahist_dist_data_ex,cotahist_isin,cotahist_confere_marca_ex
+CPFE3,2.794176750,DIVIDENDO,"2,79417675",29/04/2025,true,true,2.79417675,2025-04-30,true,2025-04-29,ON      NM,137,2025-04-30,ON  ED  NM,138,BRCPFEACNOR0,true
+MEAL3,0.6313917,REST CAP DIN,"0,6313917",28/01/2019,true,true,0.6313917,2019-01-29,true,2019-01-28,ON      NM,103,2019-01-29,ON  ER  NM,104,BRMEALACNOR9,true
+TAEE11,1.16110673175,DIVIDENDO,"1,16110673175",26/09/2014,true,true,1.16110673175,2014-09-29,true,2014-09-26,UNT     N2,105,2014-09-29,UNT ED  N2,106,BRTAEECDAM10,true

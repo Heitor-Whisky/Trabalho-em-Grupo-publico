@@ -1,0 +1,197 @@
+OK    calendario_igual_v9 -> {'datas': 4146}
+OK    grupos_277_58 -> {'277': 277, '58': 58}
+OK    candidatos_com_grupo
+OK    portao1_liquidez_reproduz_v9 -> {'linhas': 21671, 'diferentes': 0}
+OK    portao2_selecao_reproduz_v9 -> {'linhas': 16985, 'diferentes': 0}
+OK    portao3_retornos_reproduz_v9 -> {'linhas': 16985, 'diferentes': 0}
+OK    linhagem_unica_por_simbolo -> []
+BDI nos pregões dos tickers candidatos: [('02', 1053336), ('05', 1493), ('06', 819), ('07', 3985), ('08', 60037), ('10', 14), ('58', 2947)]
+OK    cotahist_nao_muda_janela_cobertura
+OK    portao4_series_b3_mesma_presenca -> {'linhas_b3': 4870, 'diferentes': 0, 'exemplos': []}
+OK    portao5_motivos_de_mercado_reproduzem_v9 -> {'liquidity_unavailable_or_below_threshold': 0, 'instrument_or_return_unavailable': 0, 'invalid_prices_or_dates': 0, 'endpoint_not_observed': 0}
+OK    portao6_inclusao_reproduz_8679 -> {'incluidas_sim': 8679, 'divergentes': 0, 'maturacao_divergente': 0, 'formation_eligible_divergente': 0}
+{
+ "candidatos_data": {
+  "linhas": 21671,
+  "serie_yahoo": 16801,
+  "serie_b3": 4870,
+  "liquidez_muda": [
+   [
+    "b3_cotahist_total_return",
+    "igual",
+    4870
+   ],
+   [
+    "yahoo_chart_adjusted_close",
+    "ganha",
+    302
+   ],
+   [
+    "yahoo_chart_adjusted_close",
+    "igual",
+    16488
+   ],
+   [
+    "yahoo_chart_adjusted_close",
+    "perde",
+    11
+   ]
+  ],
+  "liquidez_muda_por_politica": [
+   [
+    "v1",
+    "ganha",
+    170
+   ],
+   [
+    "v1",
+    "igual",
+    17501
+   ],
+   [
+    "v1",
+    "perde",
+    11
+   ],
+   [
+    "v2",
+    "ganha",
+    132
+   ],
+   [
+    "v2",
+    "igual",
+    3857
+   ]
+  ],
+  "pregoes_dif_yahoo_menos_cotahist": {
+   "soma_cotahist_menos_yahoo": 45071,
+   "linhas_cotahist_maior": 3883,
+   "linhas_cotahist_menor": 451
+  },
+  "v1_vs_v2_nas_277": {
+   "linhas_liquidez_muda": 8,
+   "linhas_pregoes_mudam": 14
+  },
+  "qualquer_bdi_vs_politica": 8,
+  "v2_vs_v1_nas_58": {
+   "linhas_liquidez_muda": 53,
+   "ganhos_que_dependem_do_bdi58": 10
+  }
+ },
+ "selecao": {
+  "a1": {
+   "troca_papel": 22,
+   "ganha_liquidez": 235,
+   "perde_liquidez": 9,
+   "igual": 16719,
+   "companhias_com_mudanca": 63,
+   "incluidas_v9_com_troca_de_papel": 19,
+   "incluidas_v9_que_perdem_liquidez": 4,
+   "troca_papel_por_classe": [
+    [
+     "ON",
+     1
+    ],
+    [
+     "PN",
+     9
+    ],
+    [
+     "PNA",
+     12
+    ]
+   ]
+  },
+  "a2b": {
+   "troca_papel": 22,
+   "ganha_liquidez": 235,
+   "perde_liquidez": 9,
+   "igual": 16719,
+   "companhias_com_mudanca": 63,
+   "incluidas_v9_com_troca_de_papel": 19,
+   "incluidas_v9_que_perdem_liquidez": 4,
+   "troca_papel_por_classe": [
+    [
+     "ON",
+     1
+    ],
+    [
+     "PN",
+     9
+    ],
+    [
+     "PNA",
+     12
+    ]
+   ]
+  }
+ },
+ "pontas_b": {
+  "ganha_ponta": 14,
+  "perde_ponta": 0,
+  "transicoes": [
+   [
+    "observed_without_volume_at_endpoint",
+    "observed",
+    14
+   ]
+  ],
+  "entrada_inverso": 0,
+  "saida_inverso": 0,
+  "entrada_direto": 7,
+  "saida_direto": 9
+ },
+ "base": {
+  "v9": 8679,
+  "b": {
+   "incluidas": 8688,
+   "ganha": 9,
+   "perde": 0,
+   "liquido": 9,
+   "companhias": 277,
+   "incluidas_nos_dois_com_troca_de_papel": 0,
+   "companhias_afetadas": 6
+  },
+  "a1": {
+   "incluidas": 8820,
+   "ganha": 149,
+   "perde": 8,
+   "liquido": 141,
+   "companhias": 277,
+   "incluidas_nos_dois_com_troca_de_papel": 16,
+   "companhias_afetadas": 50
+  },
+  "a1b": {
+   "incluidas": 8879,
+   "ganha": 207,
+   "perde": 7,
+   "liquido": 200,
+   "companhias": 277,
+   "incluidas_nos_dois_com_troca_de_papel": 17,
+   "companhias_afetadas": 53
+  },
+  "a2b": {
+   "incluidas": 8879,
+   "ganha": 207,
+   "perde": 7,
+   "liquido": 200,
+   "companhias": 277,
+   "incluidas_nos_dois_com_troca_de_papel": 17,
+   "companhias_afetadas": 53
+  }
+ }
+}
+shape: (5, 3)
+┌─────────────────────────────────┬─────────┬──────────┐
+│ tipo                            ┆ pregoes ┆ simbolos │
+│ ---                             ┆ ---     ┆ ---      │
+│ str                             ┆ u32     ┆ u32      │
+╞═════════════════════════════════╪═════════╪══════════╡
+│ direto_sem_barra_yahoo          ┆ 3796    ┆ 34       │
+│ direto_yahoo_volume_zero        ┆ 11865   ┆ 266      │
+│ inverso_bdi_fora_da_politica    ┆ 53      ┆ 3        │
+│ inverso_data_deslocada_mesmo_v… ┆ 112     ┆ 61       │
+│ inverso_sem_registro_cotahist   ┆ 288     ┆ 82       │
+└─────────────────────────────────┴─────────┴──────────┘
+{'pregoes_na_grade': 1067820, 'yahoo_com_volume': 838246, 'cotahist_com_negocio': 853454, 'ambos': 837793, 'volume_yahoo_igual_quantidade_cotahist': 410877}

@@ -1,0 +1,16 @@
+{
+  "eventos_empresa": 50,
+  "eventos_materiais": 24,
+  "alertas": 134,
+  "alertas_v9": 108,
+  "alertas_v9_incluidas": 85,
+  "alertas_v11_projecao": 26,
+  "crescimento": 125,
+  "nivel": 89,
+  "relacoes": {
+    "sinal_anterior_ao_evento_em_formacao_posterior": 59,
+    "janela_de_retorno_contem_o_evento": 42
+  },
+  "saltos_ativo_nao_cobertos": 301,
+  "saltos_ativo_nao_cobertos_com_linhas_incluidas": 217
+}

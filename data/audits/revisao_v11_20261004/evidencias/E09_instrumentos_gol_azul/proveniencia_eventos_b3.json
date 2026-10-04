@@ -1,0 +1,35 @@
+{
+ "arquivos": [
+  {
+   "arquivo": "data/research/eventos_b3_recuperadas_20261003/respostas/supplement_AZUL.json",
+   "sha256": "4e4172d764370d5b8b4a539ae97835c497d1540fe72e2ebde3b71d30626c09d0",
+   "sha256_manifesto": "4e4172d764370d5b8b4a539ae97835c497d1540fe72e2ebde3b71d30626c09d0",
+   "confere": true
+  },
+  {
+   "arquivo": "data/research/eventos_b3_recuperadas_20261003/respostas/supplement_GOLL.json",
+   "sha256": "0349d455311485e1db233307d96f356a146467f33944078ea83c8546bef4d150",
+   "sha256_manifesto": "0349d455311485e1db233307d96f356a146467f33944078ea83c8546bef4d150",
+   "confere": true
+  },
+  {
+   "arquivo": "data/research/eventos_b3_recuperadas_20261003/respostas/cash_AZUL_1.json",
+   "sha256": "420b1d65d2f16949a60710187a020c7d68cac20ce47892d0d03f3287a59ad5d5",
+   "sha256_manifesto": "420b1d65d2f16949a60710187a020c7d68cac20ce47892d0d03f3287a59ad5d5",
+   "confere": true
+  },
+  {
+   "arquivo": "data/research/eventos_b3_recuperadas_20261003/respostas/cash_GOLL_1.json",
+   "sha256": "4c77d9df41e0ef68a03ea12567af6d6fa14745d44a55cc17e22b9e9e10fbbfd0",
+   "sha256_manifesto": "4c77d9df41e0ef68a03ea12567af6d6fa14745d44a55cc17e22b9e9e10fbbfd0",
+   "confere": true
+  }
+ ],
+ "azul_cashDividends": 0,
+ "goll_cashDividends": 0,
+ "goll_stockDividends": 0,
+ "goll_subscriptions": 0,
+ "goll_quotedPerSharSince": "12/06/2025",
+ "goll_roundLot": "1000",
+ "azul_quotedPerSharSince": "07/01/2026"
+}

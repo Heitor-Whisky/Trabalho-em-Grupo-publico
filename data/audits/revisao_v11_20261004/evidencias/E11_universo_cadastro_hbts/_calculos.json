@@ -1,0 +1,700 @@
+{
+  "tabelas": {
+    "ipe_eventos_relevantes.csv": {
+      "linhas": 17,
+      "sha256": "babbb0a017c5536a34d30de767ec4055beefc95d5f9dbfddba582adc5414c4bb"
+    },
+    "cadastro_486_datado.csv": {
+      "linhas": 486,
+      "sha256": "f46fe816e29a76044c8d4eb4fba6ffe28dba69d2c7c4023cb08448737fd19fe6"
+    },
+    "cadastro_486_diferencas_20260912.csv": {
+      "linhas": 1,
+      "sha256": "b5f00d9427e2b34980b08acde1f3b4289017544e94489940c1ef6337cb8716d6"
+    },
+    "cadastro_codigos_com_linhas_multiplas.csv": {
+      "linhas": 218,
+      "sha256": "c6fa6eb9d0f8f1f8bd8acb936c5db10bcaac77e864af71d28c51d16709cffbfa"
+    },
+    "quase_aprovadas_documentos_cvm.csv": {
+      "linhas": 118,
+      "sha256": "decd06fbe7aa9bf889a498cbf0d81e5c4e80451410d188a1beea0966592952f1"
+    },
+    "quase_aprovadas_historico.csv": {
+      "linhas": 3,
+      "sha256": "6d5f223e7138c50768d7c325de16191c05247a7d29f34a6ed126cf1db518e3bc"
+    },
+    "brisanet_comparacao_dre_consolidado.csv": {
+      "linhas": 24,
+      "sha256": "4dff00498e25ab323add0ad68171aae884800ca06851010736bdff00bd53ecd4"
+    },
+    "habitasul_classes_cotahist.csv": {
+      "linhas": 2,
+      "sha256": "fb3a1d70c22cddbc37525eeff822427b252ad642aa91727b4967107e35facb32"
+    },
+    "habitasul_presenca_anual.csv": {
+      "linhas": 15,
+      "sha256": "4ab40e1f2dbd17eccd1894e5d54b553468aa81127eb56e574753db1d6ca6cb6e"
+    },
+    "habitasul_presenca_janela_formacao.csv": {
+      "linhas": 61,
+      "sha256": "849a870bfa0b2914ad907ae069c132f57802a66166309df9c32d193df234db77"
+    },
+    "linhagens_tickers_cotahist.csv": {
+      "linhas": 11,
+      "sha256": "aef20bc8dcee515ff8b324651d4ad12242553fd0b8b3e3c0dee14e487917443b"
+    },
+    "linhagens_troca_codigo.csv": {
+      "linhas": 4,
+      "sha256": "c5a4a544bc9c8eacfd9108c9b5c1a21a58ca851a11f053dc40a537821dea0e65"
+    },
+    "linhagens_vizinhanca_precos.csv": {
+      "linhas": 44,
+      "sha256": "417707418765c4928db80d1d6ab7bfa928acf3aa1bf8b3821452ace570ec8e5a"
+    },
+    "linhagens_fim_de_serie.csv": {
+      "linhas": 4,
+      "sha256": "6130ddec62d985a26629535351ab85e3d43a53bbe95c8655b67ab1358b3f707d"
+    }
+  },
+  "ipe": {
+    "linhas_ipe_2021_2026": 286661,
+    "eventos_selecionados": 17
+  },
+  "calendario": {
+    "datas_cotahist_2010_2026": 4155,
+    "datas_com_20_ou_mais_papeis": 4155,
+    "min_papeis_por_dia": 335
+  },
+  "a_cadastro": {
+    "arquivo": "fontes/cad_cia_aberta_20261004.csv",
+    "sha256": "872223026e2f1053f51ed58cbdd9246e73fec09d3f22320d55a607b9f1fa4ec0",
+    "linhas_brutas": 2678,
+    "duplicatas_exatas_removidas": 0,
+    "codigos_unicos_cad_cia_aberta": 2567,
+    "codigos_com_duas_linhas_diferindo_so_em_TP_MERC": 107,
+    "das_486_com_duas_linhas_TP_MERC": 89,
+    "arquivo_estrangeiras": "fontes/cad_cia_estrang_20261004.csv",
+    "sha256_estrangeiras": "9fe853e64092c7fe443e2fad60a926ea73e33fb8482e35e9db2fe661242c5335",
+    "origem_cadastro": {
+      "cad_cia_aberta": 485,
+      "cad_cia_estrang": 1
+    },
+    "empresas_486": 486,
+    "encontradas_no_cadastro": 486,
+    "nao_encontradas": [],
+    "SIT": {
+      "ATIVO": 342,
+      "CANCELADA": 138,
+      "SUSPENSO(A) - DECISÃO ADM": 6
+    },
+    "MOTIVO_CANCEL": {
+      "NaN": 348,
+      "CANCELAMENTO VOLUNTÁRIO": 91,
+      "CANCELAMENTO DE OFÍCIO": 21,
+      "ELISÃO POR INCORPORAÇÃO": 21,
+      "ELISÃO POR EXTINÇÃO DA CIA": 2,
+      "LIQUIDAÇÃO EXTRAJUDICIAL": 1,
+      "CANCELAMENTO A PEDIDO (Cia Incentivada)": 1,
+      "INCORPORAÇÃO": 1
+    },
+    "CATEG_REG": {
+      "Categoria A": 458,
+      "Categoria B": 28
+    },
+    "canceladas_ate_o_corte": 138,
+    "canceladas_depois_do_corte": [],
+    "linhas_com_data_apos_corte": [],
+    "diferencas_contra_20260912": 1,
+    "empresas_com_diferenca": 1,
+    "cadastro_20260912_sha256": "971df2fbbff21c21442c9a16cbc81f4036383c734301c3dc29f310105c1dde5b"
+  },
+  "b_quase_aprovadas": {
+    "historico": [
+      {
+        "empresa": "Brisanet",
+        "codigo_cvm": "026085",
+        "codigos_sucessao": "027693",
+        "itr_anos_proprio": [
+          2021,
+          2022,
+          2023,
+          2024
+        ],
+        "dfp_anos_proprio": [
+          2020,
+          2021,
+          2022,
+          2023
+        ],
+        "itr_anos_com_sucessao": [
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "dfp_anos_com_sucessao": [
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "n_itr": 5,
+        "n_dfp": 6,
+        "passa_regra_5_5_2011_2025": true,
+        "sucessao_documentada": true,
+        "tipo_evento": "incorporação reversa da holding pela subsidiária integral (1:1), troca de registro e de ticker BRIT3 -> BRST3",
+        "itr_2026_ou_dfp_2010_usados": false,
+        "hapvida_itr_anos": [
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "hapvida_dfp_anos": [
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ]
+      },
+      {
+        "empresa": "Notre Dame Intermédica",
+        "codigo_cvm": "024384",
+        "codigos_sucessao": "",
+        "itr_anos_proprio": [
+          2018,
+          2019,
+          2020,
+          2021
+        ],
+        "dfp_anos_proprio": [
+          2017,
+          2018,
+          2019,
+          2020
+        ],
+        "itr_anos_com_sucessao": [
+          2018,
+          2019,
+          2020,
+          2021
+        ],
+        "dfp_anos_com_sucessao": [
+          2017,
+          2018,
+          2019,
+          2020
+        ],
+        "n_itr": 4,
+        "n_dfp": 4,
+        "passa_regra_5_5_2011_2025": false,
+        "sucessao_documentada": false,
+        "tipo_evento": "incorporação de ações pela Hapvida (emissora distinta, já na base com histórico próprio); registro cancelado em 2022-03-18",
+        "itr_2026_ou_dfp_2010_usados": false,
+        "hapvida_itr_anos": [
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "hapvida_dfp_anos": [
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ]
+      },
+      {
+        "empresa": "Vitru",
+        "codigo_cvm": "027057",
+        "codigos_sucessao": "",
+        "itr_anos_proprio": [
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "dfp_anos_proprio": [
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "itr_anos_com_sucessao": [
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "dfp_anos_com_sucessao": [
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "n_itr": 4,
+        "n_dfp": 5,
+        "passa_regra_5_5_2011_2025": false,
+        "sucessao_documentada": false,
+        "tipo_evento": "incorporação reversa da Vitru Limited (Nasdaq, sem registro na CVM): não há ITR/DFP de antecessora na CVM",
+        "itr_2026_ou_dfp_2010_usados": false,
+        "hapvida_itr_anos": [
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "hapvida_dfp_anos": [
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ]
+      }
+    ],
+    "fontes_cvm": [
+      {
+        "arquivo": "itr_2011",
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2011.zip",
+        "sha256": "11f0d8cc47bad618a6e705a4615f8444d652967cc210dd29af8d18cad11b2a9a"
+      },
+      {
+        "arquivo": "itr_2012",
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2012.zip",
+        "sha256": "f1d642a1a644e2528ae96c7963e6319a87537d083d003f965cee637ff9d39842"
+      },
+      {
+        "arquivo": "itr_2013",
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2013.zip",
+        "sha256": "a336c9d5d5f2e4650bf2c16a80600daf3a423d7bbcd594f1d8dd94bf12f148ea"
+      },
+      {
+        "arquivo": "itr_2014",
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2014.zip",
+        "sha256": "c10271ea978a7da9c0fb2ef57d6b485dc9eb8032c0634479d8f4afa90ba0ead9"
+      },
+      {
+        "arquivo": "itr_2015",
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2015.zip",
+        "sha256": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b"
+      },
+      {
+        "arquivo": "itr_2016",
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2016.zip",
+        "sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21"
+      },
+      {
+        "arquivo": "itr_2017",
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2017.zip",
+        "sha256": "f2e626260461ec4e04614d32212ca8dc5a1be7c5b56c261343eb8866c9ed5f26"
+      },
+      {
+        "arquivo": "itr_2018",
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2018.zip",
+        "sha256": "a551278c83e5c0584edd2a29b6035e34e833176176827e3f04a28f8373df536b"
+      },
+      {
+        "arquivo": "itr_2019",
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2019.zip",
+        "sha256": "dbfe1e32296563a9efdcb993ed5811876e3d50b778bc547fe004af15b9a75021"
+      },
+      {
+        "arquivo": "itr_2020",
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2020.zip",
+        "sha256": "4ca11b431eb21aa98f813a3c18086ca600f234f5eb0dcec0c51a8641fccbca0a"
+      },
+      {
+        "arquivo": "itr_2021",
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2021.zip",
+        "sha256": "c8723d5ccd4a6e99e9bc1566f2a558139cee1c2d96e4b940c4bcbedcb46a173a"
+      },
+      {
+        "arquivo": "itr_2022",
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2022.zip",
+        "sha256": "f12fabc4842f57f894e339f0e8d8d7a7d5beffecff3cc752b1fdf2d2028ba604"
+      },
+      {
+        "arquivo": "itr_2023",
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2023.zip",
+        "sha256": "44e00d81aba47d2a4872f88811d8724d987c91a9e497fc177ba2ba5f3a24abcf"
+      },
+      {
+        "arquivo": "itr_2024",
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2024.zip",
+        "sha256": "5082a00a99a2779e2d61e5bfc6c70393d4c6b321468bd54843b71be90b627719"
+      },
+      {
+        "arquivo": "itr_2025",
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2025.zip",
+        "sha256": "1eecb6aeccf0333bd8cdf67ea98ee23a4f484dc772b4eed2ccbf12e517b36386"
+      },
+      {
+        "arquivo": "dfp_2011",
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2011.zip",
+        "sha256": "858423fba40124d7a30abea4e70248f7251e1d2c792e9fcece5a57afd3115f34"
+      },
+      {
+        "arquivo": "dfp_2012",
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2012.zip",
+        "sha256": "3aff7a726d324d29924887eed45bbc58bc30b66cd9079bafe701d55efdfe0849"
+      },
+      {
+        "arquivo": "dfp_2013",
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2013.zip",
+        "sha256": "ef379ac9aab9567434ca6d36053d8bd1f0a2a47a0c65a2e1d218259da530e224"
+      },
+      {
+        "arquivo": "dfp_2014",
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2014.zip",
+        "sha256": "b8795dba134754475a485c0f88b6542face6613bb418d261caa011d90e032f28"
+      },
+      {
+        "arquivo": "dfp_2015",
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2015.zip",
+        "sha256": "39a7001be9eaa91a6acc83831c816794df4f92441d7702b80da6c4b234352b4e"
+      },
+      {
+        "arquivo": "dfp_2016",
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2016.zip",
+        "sha256": "772f06a73c5fe80534b61365ea5d03f9d8fcce21b87823bd5c9d48699bcf71d5"
+      },
+      {
+        "arquivo": "dfp_2017",
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2017.zip",
+        "sha256": "1ff8185d61759e49b406c55c5d0b593587c2e76e9032c95f836f7fea02fc9d58"
+      },
+      {
+        "arquivo": "dfp_2018",
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2018.zip",
+        "sha256": "280dcf5acd7bdb529acc186c9a1195092a1e06cf1e33ddcdca0b11c31261296f"
+      },
+      {
+        "arquivo": "dfp_2019",
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2019.zip",
+        "sha256": "bc82a1162b44686e8953b521e3424a5938b6661ff4655f832db4ea9488296a0d"
+      },
+      {
+        "arquivo": "dfp_2020",
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2020.zip",
+        "sha256": "8fb97d1887aed1e1e2d85e54cb133baf9f65b9f46f60fa8720f09c1f7a74362e"
+      },
+      {
+        "arquivo": "dfp_2021",
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2021.zip",
+        "sha256": "64b8693b709538a0357c5179ae02231cb380d0000956ee57a873a21d4efda2e4"
+      },
+      {
+        "arquivo": "dfp_2022",
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2022.zip",
+        "sha256": "0938723d8459507c8d31ce84cdc958b175ea019249d437145975f2bd22543932"
+      },
+      {
+        "arquivo": "dfp_2023",
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2023.zip",
+        "sha256": "d7ecbeb48b132d9e7480236d410d3587f4bd15efdf738e0b857647e178d3a261"
+      },
+      {
+        "arquivo": "dfp_2024",
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2024.zip",
+        "sha256": "0dd854dc8766f0c6d13d876316e3583a14779388c3ba214e276b057cef43f0bb"
+      },
+      {
+        "arquivo": "dfp_2025",
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip",
+        "sha256": "37b26bb7ee8354f3f25abb66ae00a75bc98115cce5c5dcf6decce0990b1e520e"
+      }
+    ],
+    "brisanet_receita_max_dif_rel": 1.4687069944233195e-06,
+    "brisanet_lucro_max_dif_rel": 0.09546824002008536
+  },
+  "c_habitasul": {
+    "classes_na_cotahist_vista": [
+      {
+        "ticker": "HBTS5",
+        "isin": "BRHBTSACNPA3",
+        "bdi_code": "02",
+        "share_spec": "PNA",
+        "linhas": 1474,
+        "primeira": "2010-01-04",
+        "ultima": "2026-09-14"
+      },
+      {
+        "ticker": "HBTS5",
+        "isin": "BRHBTSACNPA3",
+        "bdi_code": "02",
+        "share_spec": "PNA ED",
+        "linhas": 44,
+        "primeira": "2011-05-02",
+        "ultima": "2026-05-06"
+      }
+    ],
+    "presenca_anual_HBTS5": [
+      {
+        "ano": 2011,
+        "pregoes_com_negocio": 211,
+        "pregoes_do_ano": 249,
+        "presenca": 0.8474
+      },
+      {
+        "ano": 2012,
+        "pregoes_com_negocio": 173,
+        "pregoes_do_ano": 246,
+        "presenca": 0.7033
+      },
+      {
+        "ano": 2013,
+        "pregoes_com_negocio": 109,
+        "pregoes_do_ano": 248,
+        "presenca": 0.4395
+      },
+      {
+        "ano": 2014,
+        "pregoes_com_negocio": 60,
+        "pregoes_do_ano": 248,
+        "presenca": 0.2419
+      },
+      {
+        "ano": 2015,
+        "pregoes_com_negocio": 31,
+        "pregoes_do_ano": 246,
+        "presenca": 0.126
+      },
+      {
+        "ano": 2016,
+        "pregoes_com_negocio": 16,
+        "pregoes_do_ano": 249,
+        "presenca": 0.0643
+      },
+      {
+        "ano": 2017,
+        "pregoes_com_negocio": 24,
+        "pregoes_do_ano": 246,
+        "presenca": 0.0976
+      },
+      {
+        "ano": 2018,
+        "pregoes_com_negocio": 48,
+        "pregoes_do_ano": 245,
+        "presenca": 0.1959
+      },
+      {
+        "ano": 2019,
+        "pregoes_com_negocio": 36,
+        "pregoes_do_ano": 248,
+        "presenca": 0.1452
+      },
+      {
+        "ano": 2020,
+        "pregoes_com_negocio": 117,
+        "pregoes_do_ano": 249,
+        "presenca": 0.4699
+      },
+      {
+        "ano": 2021,
+        "pregoes_com_negocio": 148,
+        "pregoes_do_ano": 247,
+        "presenca": 0.5992
+      },
+      {
+        "ano": 2022,
+        "pregoes_com_negocio": 103,
+        "pregoes_do_ano": 250,
+        "presenca": 0.412
+      },
+      {
+        "ano": 2023,
+        "pregoes_com_negocio": 76,
+        "pregoes_do_ano": 248,
+        "presenca": 0.3065
+      },
+      {
+        "ano": 2024,
+        "pregoes_com_negocio": 106,
+        "pregoes_do_ano": 251,
+        "presenca": 0.4223
+      },
+      {
+        "ano": 2025,
+        "pregoes_com_negocio": 73,
+        "pregoes_do_ano": 250,
+        "presenca": 0.292
+      }
+    ],
+    "media_2011_2025": 0.3575,
+    "media_2012_2022": 0.3177,
+    "max_anual": {
+      "ano": 2011.0,
+      "presenca": 0.8474
+    },
+    "anos_que_passam_95": [],
+    "janela_formacao_max": {
+      "data_formacao": "2012-03-31",
+      "presenca": 0.9243
+    },
+    "janelas_que_passam_95": 0,
+    "janelas": 61
+  },
+  "d_linhagens": [
+    {
+      "linhagem": "Livetech/WDC Networks",
+      "codigo_cvm": "025895",
+      "antigo": "LVTC3",
+      "novo": "WDCN3",
+      "evento": "troca de código",
+      "doc": "fontes/livetech_fr_20250918_ticker_wdcn3.pdf",
+      "data_doc": "2025-09-18",
+      "isin_antigo": "BRLVTCACNOR4",
+      "isin_novo": "BRWDCNACNOR2",
+      "mesmo_isin": false,
+      "raiz_emissor_isin_antigo": "LVTC",
+      "raiz_emissor_isin_novo": "WDCN",
+      "nome_pregao_antigo_ultimo": "WDC NETWORKS",
+      "nome_pregao_novo_primeiro": "WDC NETWORKS",
+      "ultimo_pregao_antigo": "2025-09-30",
+      "primeiro_pregao_novo": "2025-10-01",
+      "pregoes_entre": 0,
+      "pregao_seguinte": true,
+      "datas_sobrepostas": 0,
+      "fechamento_ultimo_antigo": 3.62,
+      "abertura_primeiro_novo": 3.66,
+      "fechamento_primeiro_novo": 3.69,
+      "var_abertura_vs_ultimo_fech": 0.011,
+      "var_fech_vs_ultimo_fech": 0.0193,
+      "quote_factor_antigo": 1,
+      "quote_factor_novo": 1,
+      "quantidade_ultimo_antigo": 21100,
+      "quantidade_primeiro_novo": 8300,
+      "fonte_antigo": "COTAHIST_A2025.ZIP",
+      "fonte_novo": "COTAHIST_A2025.ZIP"
+    },
+    {
+      "linhagem": "Omega Energia/Serena Energia",
+      "codigo_cvm": "026441",
+      "antigo": "MEGA3",
+      "novo": "SRNA3",
+      "evento": "troca de código (mudança de denominação)",
+      "doc": "fontes/serena_ata_age_20231201_denominacao.pdf",
+      "data_doc": "2023-12-01",
+      "isin_antigo": "BRMEGAACNOR9",
+      "isin_novo": "BRSRNAACNOR4",
+      "mesmo_isin": false,
+      "raiz_emissor_isin_antigo": "MEGA",
+      "raiz_emissor_isin_novo": "SRNA",
+      "nome_pregao_antigo_ultimo": "OMEGAENERGIA",
+      "nome_pregao_novo_primeiro": "SERENA",
+      "ultimo_pregao_antigo": "2023-12-01",
+      "primeiro_pregao_novo": "2023-12-04",
+      "pregoes_entre": 0,
+      "pregao_seguinte": true,
+      "datas_sobrepostas": 0,
+      "fechamento_ultimo_antigo": 9.62,
+      "abertura_primeiro_novo": 9.62,
+      "fechamento_primeiro_novo": 8.92,
+      "var_abertura_vs_ultimo_fech": 0.0,
+      "var_fech_vs_ultimo_fech": -0.0728,
+      "quote_factor_antigo": 1,
+      "quote_factor_novo": 1,
+      "quantidade_ultimo_antigo": 2220100,
+      "quantidade_primeiro_novo": 724200,
+      "fonte_antigo": "COTAHIST_A2023.ZIP",
+      "fonte_novo": "COTAHIST_A2023.ZIP"
+    },
+    {
+      "linhagem": "TC S.A./Economatica S.A.",
+      "codigo_cvm": "026077",
+      "antigo": "TRAD3",
+      "novo": "ECOM3",
+      "evento": "troca de código (mudança de denominação)",
+      "doc": "fontes/tc_fr_20260629_ticker_ecom3.pdf",
+      "data_doc": "2026-06-29",
+      "isin_antigo": "BRTRADACNOR3",
+      "isin_novo": "BRECOMACNOR9",
+      "mesmo_isin": false,
+      "raiz_emissor_isin_antigo": "TRAD",
+      "raiz_emissor_isin_novo": "ECOM",
+      "nome_pregao_antigo_ultimo": "ECONOMATICA",
+      "nome_pregao_novo_primeiro": "ECONOMATICA",
+      "ultimo_pregao_antigo": "2026-07-06",
+      "primeiro_pregao_novo": "2026-07-07",
+      "pregoes_entre": 0,
+      "pregao_seguinte": true,
+      "datas_sobrepostas": 0,
+      "fechamento_ultimo_antigo": 1.14,
+      "abertura_primeiro_novo": 1.0,
+      "fechamento_primeiro_novo": 1.1,
+      "var_abertura_vs_ultimo_fech": -0.1228,
+      "var_fech_vs_ultimo_fech": -0.0351,
+      "quote_factor_antigo": 1,
+      "quote_factor_novo": 1,
+      "quantidade_ultimo_antigo": 18400,
+      "quantidade_primeiro_novo": 14900,
+      "fonte_antigo": "COTAHIST_A2026.ZIP",
+      "fonte_novo": "COTAHIST_A2026.ZIP"
+    },
+    {
+      "linhagem": "Brisanet Participações/Brisanet Serviços",
+      "codigo_cvm": "026085->027693",
+      "antigo": "BRIT3",
+      "novo": "BRST3",
+      "evento": "incorporação reversa 1:1 (emissor novo)",
+      "doc": "fontes/brisanet_fr_20241119_reorganizacao_026085.pdf",
+      "data_doc": "2024-11-19",
+      "isin_antigo": "BRBRITACNOR0",
+      "isin_novo": "BRBRSTACNOR9",
+      "mesmo_isin": false,
+      "raiz_emissor_isin_antigo": "BRIT",
+      "raiz_emissor_isin_novo": "BRST",
+      "nome_pregao_antigo_ultimo": "BRISANET",
+      "nome_pregao_novo_primeiro": "BRISANET",
+      "ultimo_pregao_antigo": "2024-12-04",
+      "primeiro_pregao_novo": "2024-12-05",
+      "pregoes_entre": 0,
+      "pregao_seguinte": true,
+      "datas_sobrepostas": 0,
+      "fechamento_ultimo_antigo": 3.06,
+      "abertura_primeiro_novo": 3.06,
+      "fechamento_primeiro_novo": 3.06,
+      "var_abertura_vs_ultimo_fech": 0.0,
+      "var_fech_vs_ultimo_fech": 0.0,
+      "quote_factor_antigo": 1,
+      "quote_factor_novo": 1,
+      "quantidade_ultimo_antigo": 399600,
+      "quantidade_primeiro_novo": 78000,
+      "fonte_antigo": "COTAHIST_A2024.ZIP",
+      "fonte_novo": "COTAHIST_A2024.ZIP"
+    }
+  ]
+}

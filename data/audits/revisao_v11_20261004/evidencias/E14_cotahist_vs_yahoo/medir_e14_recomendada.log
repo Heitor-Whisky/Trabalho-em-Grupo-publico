@@ -1,0 +1,69 @@
+OK    calendario_igual_v9 -> {'datas': 4146}
+OK    v9_reproduz_8679
+OK    linhagem_unica_por_simbolo -> []
+{
+ "gerado_em": "2026-10-04T17:22:08+00:00",
+ "regra": "presença da liquidez pela COTAHIST (pregões do calendário com negócio na COTAHIST e preço ajustado do Yahoo); pontas pelo volume do Yahoo",
+ "variantes": [
+  {
+   "politica_bdi": "por_grupo",
+   "candidatos_data_mudam_liquidez": 313,
+   "candidatos_ganham": 302,
+   "candidatos_perdem": 11,
+   "selecao_troca_papel": 22,
+   "selecao_ganha_liquidez": 235,
+   "selecao_perde_liquidez": 9,
+   "companhias_com_mudanca_de_selecao": 63,
+   "incluidas": 8820,
+   "base_entra": 149,
+   "base_sai": 8,
+   "base_fica_com_outro_papel": 16,
+   "liquido": 141,
+   "entra_liquidez_na_data": 63,
+   "entra_maturacao_em_cascata": 86,
+   "entra_outro": 0,
+   "entra_recuperadas": 57,
+   "entra_companhias": 47,
+   "entra_top3": "VIVER INCORPORADORA E CONSTRUTORA S.A. (11); LUPATECH S.A (10); GENERAL SHOPPING E OUTLETS DO BRASIL BRASIL S.A. (8)",
+   "companhias_afetadas_na_base": 54
+  },
+  {
+   "politica_bdi": "v2_todas",
+   "candidatos_data_mudam_liquidez": 305,
+   "candidatos_ganham": 302,
+   "candidatos_perdem": 3,
+   "selecao_troca_papel": 22,
+   "selecao_ganha_liquidez": 235,
+   "selecao_perde_liquidez": 2,
+   "companhias_com_mudanca_de_selecao": 63,
+   "incluidas": 8827,
+   "base_entra": 151,
+   "base_sai": 3,
+   "base_fica_com_outro_papel": 16,
+   "liquido": 148,
+   "entra_liquidez_na_data": 63,
+   "entra_maturacao_em_cascata": 88,
+   "entra_outro": 0,
+   "entra_recuperadas": 57,
+   "entra_companhias": 48,
+   "entra_top3": "VIVER INCORPORADORA E CONSTRUTORA S.A. (11); LUPATECH S.A (10); GENERAL SHOPPING E OUTLETS DO BRASIL BRASIL S.A. (8)",
+   "companhias_afetadas_na_base": 54
+  }
+ ],
+ "verificacoes": {
+  "calendario_igual_v9": {
+   "ok": true,
+   "detalhe": {
+    "datas": 4146
+   }
+  },
+  "v9_reproduz_8679": {
+   "ok": true
+  },
+  "linhagem_unica_por_simbolo": {
+   "ok": true,
+   "detalhe": []
+  }
+ },
+ "pico_memoria_gb": 2.46
+}

@@ -1,0 +1,4 @@
+retorno_base_v9,fonte_retorno_base_v9,return_known_date_base_v9,ticker,data_formacao,entrada,saida,retorno_yahoo_auditoria_0410,retorno_serie_b3_auditoria_0410,provento_documento,fechamento_data_com_cotahist,fator_b3_1_menos_D_sobre_P,retorno_yahoo_mais_provento,diferenca_para_b3_pp,reconcilia_1e-6
+0.0612986659,Yahoo Adjusted Close; cash distributions not added again,2025-06-30,CPFE3,2025-03-31,2025-04-01,2025-06-30,0.0612986659,0.1430011092,2.794176750,39.09,0.9285193975,0.1430010711,-0.00000381,true
+-0.0589079871,Yahoo Adjusted Close; cash distributions not added again,2019-04-01,MEAL3,2018-12-31,2019-01-02,2019-04-01,-0.0589079871,0.0329506076,0.6313917,7.1,0.9110715915,0.0329506722,0.00000646,true
+-0.0160887385,Yahoo Adjusted Close; cash distributions not added again,2014-09-30,TAEE11,2014-06-30,2014-07-01,2014-09-30,-0.0160887385,0.0419648940,1.16110673175,20.84,0.9442847058,0.0419646273,-0.00002667,true

@@ -11177,7 +11177,7 @@
     }
   },
   "documentary_accounts": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\consistencia_series_B_20260926\\documentary_accounts_reviewed.json",
-  "documentary_metadata_catalog": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v10b_20260930\\documentary_metadata_v2.json",
+  "documentary_metadata_catalog": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v11_20261004\\documentary_metadata_v3.json",
   "allow_individual_fallback": false,
   "comparability_policy": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\flexibilidade_fundamentos_B_20260926\\policy_B_scale4.json",
   "documents": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v11_20261004\\documents_v11.parquet"

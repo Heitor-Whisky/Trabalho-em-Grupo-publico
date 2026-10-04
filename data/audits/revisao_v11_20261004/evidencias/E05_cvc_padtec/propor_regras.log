@@ -1,0 +1,35 @@
+{
+  "regras_propostas": 37,
+  "cvc": 23,
+  "padtec": 14,
+  "regras_v2_substituidas": 11,
+  "catalogo_v3_regras": 28687,
+  "v2_reproduz_congelado": true,
+  "reproducao": {
+    "linhas_em_ambos": 1043,
+    "diferentes_em_ambos": 0,
+    "so_simulacao": 9577,
+    "so_simulacao_com_regra_ou_restricao": 0,
+    "so_congelado": 1494,
+    "so_congelado_dentro_das_contas_simuladas": 0,
+    "leitura": "O congelado não guarda linhas intactas (só na simulação, sem regra nem restrição) e inclui linhas de contas fora das equações (restrições SCALE-V4 em outras contas), que a simulação não carrega."
+  },
+  "conflitos_na_proposta": 0,
+  "linhas_simuladas": 10620,
+  "formacoes": {
+    "BR_CVM_023310|2022-03-31": true,
+    "BR_CVM_023310|2022-06-30": true,
+    "BR_CVM_023310|2022-09-30": true,
+    "BR_CVM_023310|2022-12-31": true,
+    "BR_CVM_023310|2023-03-31": true,
+    "BR_CVM_023310|2023-06-30": true,
+    "BR_CVM_023310|2023-09-30": true,
+    "BR_CVM_023310|2023-12-31": true,
+    "BR_CVM_018414|2025-03-31": true,
+    "BR_CVM_018414|2025-06-30": true,
+    "BR_CVM_018414|2025-09-30": true,
+    "BR_CVM_018414|2025-12-31": true,
+    "BR_CVM_018414|2026-03-31": true,
+    "BR_CVM_018414|2026-06-30": true
+  }
+}

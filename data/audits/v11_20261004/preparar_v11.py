@@ -254,20 +254,33 @@ def anexos():
                          catalog, basic_cfg, RUN)
     added = added.select(controls_old.columns)
     changed_companies = sorted(json.loads(CATALOG_V3.read_text(encoding="utf8")).get("v11_changed_companies", [])) if CATALOG_V3.exists() else []
+    # The frozen controls of the 277 come from an earlier curated process (a subset of rows), so a full recomputation is
+    # not comparable with them. Only the rule effect is applied: the same method with v2 and with v3, and the rows whose
+    # result changes (the delta) replace or join the frozen rows; every other frozen row stays as it is.
     replaced = pl.DataFrame(schema=controls_old.schema)
+    compared = [c for c in controls_old.columns if c != "canonical_id"]
     if changed_companies:
-        before = controls_for(released_rows(changed_companies), CATALOG_V2, basic_cfg, RUN).select(controls_old.columns)
-        frozen = controls_old.filter(pl.col("company_id").is_in(changed_companies))
-        if not before.sort("canonical_id").equals(frozen.sort("canonical_id")):
-            raise ValueError("o catálogo v2 não reproduz os controles congelados das companhias com regras novas")
-        replaced = controls_for(released_rows(changed_companies), CATALOG_V3, basic_cfg, RUN).select(controls_old.columns)
-    keep = controls_old.filter(~pl.col("company_id").is_in(changed_companies))
+        rows = released_rows(changed_companies)
+        full2 = controls_for(rows, CATALOG_V2, basic_cfg, RUN)
+        full3 = controls_for(rows, CATALOG_V3, basic_cfg, RUN)
+        v2 = full2.select(controls_old.columns)
+        v3 = full3.select(controls_old.columns)
+        j = v3.join(v2, on="canonical_id", how="full", suffix="_v2", coalesce=True)
+        delta = j.filter(pl.col("company_id").is_null() | pl.col("company_id_v2").is_null()
+                         | pl.any_horizontal([pl.col(c).ne_missing(pl.col(c + "_v2")) for c in compared]))["canonical_id"]
+        replaced = v3.filter(pl.col("canonical_id").is_in(delta.implode()))
+        new_ids = {r["rule_id"] for r in json.loads(CATALOG_V3.read_text(encoding="utf8"))["rules"]} - {
+            r["rule_id"] for r in json.loads(CATALOG_V2.read_text(encoding="utf8"))["rules"]}
+        hit = {i for v in full3.filter(pl.col("canonical_id").is_in(delta.implode()))["applied_rule_ids"].to_list() if v is not None
+               for i in (v if isinstance(v, list) else json.loads(v) if isinstance(v, str) and v.startswith("[") else [v])}
+        receipt.update(regras_novas=len(new_ids), regras_novas_com_efeito=len(new_ids & hit), regras_novas_sem_efeito=sorted(new_ids - hit),
+                       linhas_delta=replaced.height, linhas_delta_ja_congeladas=int(replaced["canonical_id"].is_in(controls_old["canonical_id"].implode()).sum()))
+    keep = controls_old.filter(~pl.col("canonical_id").is_in(replaced["canonical_id"].implode()))
     controls = pl.concat([keep, replaced, added]).sort("canonical_id")
     if controls["canonical_id"].is_duplicated().any():
         raise ValueError("controle repetido")
     controls_path = OUT / "account_controls_reviewed_v6.parquet"
     atomic_write_parquet(controls_path, controls)
-    compared = [c for c in controls_old.columns if c != "canonical_id"]
     diff = replaced.join(controls_old, on="canonical_id", how="left", suffix="_v5").filter(
         pl.any_horizontal([pl.col(c).ne_missing(pl.col(c + "_v5")) for c in compared]))
     diff.write_parquet(OUT / "controles_alterados_v11.parquet")
@@ -276,6 +289,10 @@ def anexos():
     # Stage and run configurations (as preparar_v10g.controls_and_configs), selection = round15 (367 companies).
     replacements = {basic_cfg["account_controls"]: str(controls_path), RUN["documents"]: str(docs_path),
                     **{s["accounts"]: str(accounts[s["name"]]) for s in RUN["stages"]}}
+    metadata_v3 = OUT / "documentary_metadata_v3.json"
+    if metadata_v3.exists() and basic_cfg.get("documentary_metadata_catalog"):
+        replacements[basic_cfg["documentary_metadata_catalog"]] = str(metadata_v3)
+        receipt.update(metadados=str(metadata_v3.relative_to(ROOT)), metadados_sha256=compute_file_sha256(metadata_v3))
     sys.path.insert(0, str(V10G))
     from preparar_v10g import flat, rewrite  # noqa: E402
     stage_configs = {}
@@ -283,7 +300,7 @@ def anexos():
         cfg = json.loads(path.read_text(encoding="utf8"))
         new = rewrite(cfg, replacements)
         changed_keys = {k for k, v in flat(new).items() if flat(cfg).get(k) != v}
-        if not changed_keys <= {"account_controls", "documents"}:
+        if not changed_keys <= {"account_controls", "documents", "documentary_metadata_catalog"}:
             raise ValueError(f"{path.name}: chaves alteradas além de controles e documentos: {changed_keys}")
         target = OUT / path.name.replace("_v10f", "_v11")
         target.write_text(json.dumps(new, ensure_ascii=False, indent=2), encoding="utf8")

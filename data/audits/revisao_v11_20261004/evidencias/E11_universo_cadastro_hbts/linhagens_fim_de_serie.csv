@@ -1,0 +1,5 @@
+﻿ticker,codigo_cvm,isin,ultimo_pregao,fechamento,ultimo_pregao_e_fim_da_cotahist,outro_ticker_com_mesmo_isin,documento
+SRNA3,026441,BRSRNAACNOR4,2025-11-13,12.62,False,,fontes/serena_fr_20251113_conversao_registro.pdf
+GNDI3,024384,BRGNDIACNOR2,2022-02-11,66.95,False,,fontes/ndi_fr_20220211_consumacao_hapvida.pdf
+ECOM3,026077,BRECOMACNOR9,2026-10-01,1.4,True,,fontes/tc_fr_20260629_ticker_ecom3.pdf
+WDCN3,025895,BRWDCNACNOR2,2026-10-01,3.05,True,,fontes/livetech_fr_20250918_ticker_wdcn3.pdf
