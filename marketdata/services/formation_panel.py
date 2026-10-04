@@ -267,6 +267,11 @@ def apply_return_corrections(returns, corrections, source=None, strict=True):
         pl.when(hit).then(pl.col("_entry")).otherwise(pl.col("entry_adjusted")).alias("entry_adjusted"),
         pl.when(hit).then(pl.col("_exit")).otherwise(pl.col("exit_adjusted")).alias("exit_adjusted"),
         *[pl.when(hit).then(pl.lit(B3_SOURCE)).otherwise(pl.col(c)).alias(c) for c in ["entry_price_source", "exit_price_source"]])
+    # The corrected window is priced on the B3 series, whose volume was checked positive at both ends.
+    traded = [c for c in ["entry_traded", "exit_traded"] if c in out.columns]
+    out = out.with_columns(*[pl.when(hit).then(True).otherwise(pl.col(c)).alias(c) for c in traded])
+    if "return_status" in out.columns:
+        out = out.with_columns(pl.when(hit).then(pl.lit("observed")).otherwise(pl.col("return_status")).alias("return_status"))
     for excess, base in [("excess_return", "benchmark_return"), ("excess_rf_return", "risk_free_return")]:
         if excess in out.columns:
             out = out.with_columns(pl.when(hit).then(pl.col("return_yahoo_adj") - pl.col(base)).otherwise(pl.col(excess)).alias(excess))

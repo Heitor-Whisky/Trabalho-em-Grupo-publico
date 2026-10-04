@@ -317,6 +317,18 @@ def test_return_correction_checks_fail_loudly():
     assert skipped["return_correction"].null_count() == skipped.height
 
 
+def test_corrected_window_takes_the_b3_endpoints_as_traded():
+    # Provider prices at both ends but no provider volume at the exit: the B3 correction (volume at both ends) makes it observed.
+    returns = returns_with_benchmark()
+    key = (pl.col("company_id") == "A") & (pl.col("formation_date") == date(2022, 3, 31))
+    stale = returns.with_columns(pl.when(key).then(False).otherwise(pl.col("exit_traded")).alias("exit_traded"),
+                                 pl.when(key).then(pl.lit("observed_without_volume_at_endpoint")).otherwise(pl.col("return_status")).alias("return_status"))
+    row = apply_return_corrections(stale, correction_frame()).filter(key).row(0, named=True)
+    assert row["entry_traded"] and row["exit_traded"] and row["return_status"] == "observed"
+    untouched = apply_return_corrections(stale, correction_frame()).filter(~key)
+    assert untouched.select(stale.columns).equals(stale.filter(~key))
+
+
 def test_assemble_without_corrections_has_no_correction_columns():
     merged, returns, _ = assemble(panel(), prices(), [date(2022, 3, 31), date(2022, 6, 30)], 365, 2)
     assert not any(c.startswith(tuple(CORRECTION_COLUMNS)) for c in merged.columns + returns.columns)
