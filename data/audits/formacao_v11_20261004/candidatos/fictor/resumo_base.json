@@ -1,0 +1,177 @@
+{
+  "companhia": "BR_CVM_015423",
+  "periodo_company_periods": [
+    "2020-06-30",
+    "2024-12-10"
+  ],
+  "pregoes_necessarios_desde": "2019-06-28",
+  "linhas_da_aba": [
+    {
+      "ticker": "ATOM3",
+      "isin": "BRATOMACNOR1",
+      "classe_b3": "ON",
+      "primeiro_pregao": "2017-03-23",
+      "ultimo_pregao": "2024-12-18",
+      "nome_emissor_b3": "ATOMPAR"
+    },
+    {
+      "ticker": "FICT3",
+      "isin": "BRFICTACNOR3",
+      "classe_b3": "ON",
+      "primeiro_pregao": "2024-12-19",
+      "ultimo_pregao": "2025-12-30",
+      "nome_emissor_b3": "FICTORALIMEN"
+    },
+    {
+      "ticker": "INET3",
+      "isin": "BRINETACNOR3",
+      "classe_b3": "ON",
+      "primeiro_pregao": "2011-01-03",
+      "ultimo_pregao": "2014-08-29",
+      "nome_emissor_b3": "INEPAR TEL"
+    }
+  ],
+  "brutos": 3,
+  "candidatos": 1,
+  "candidato": [
+    {
+      "company_id": "BR_CVM_015423",
+      "ticker": "ATOM3",
+      "isin": "BRATOMACNOR1",
+      "share_class": "ON",
+      "valid_from": "2017-03-23",
+      "valid_to": "2024-12-18",
+      "left_censored": false,
+      "provider_symbol": "ATOM3.SA",
+      "predecessor_ticker": null,
+      "issuer_name": "ATOMPAR"
+    }
+  ],
+  "instrument_id": [
+    "8a312f056f166da8a856df6277b6d39ea712c3266f81fc84a0a46695276679f7"
+  ],
+  "descartados_normalize": [],
+  "fora_do_periodo": [
+    {
+      "ticker": "FICT3",
+      "isin": "BRFICTACNOR3",
+      "discard_reason": "fora_do_periodo_da_companhia",
+      "note": "FICT3 (Fictor Alimentos, ISIN BRFICTACNOR3) negociado desde 2024-12-19: posterior ao end de 2024-12-10; regime Fictor/FASA fora da continuidade (E12-06)"
+    },
+    {
+      "ticker": "INET3",
+      "isin": "BRINETACNOR3",
+      "discard_reason": "fora_do_periodo_da_companhia",
+      "note": "INET3 (Inepar Telecom) negociado até 2014-08-29 no BDI 02 (2015-10-13 no BDI 08): anterior ao período da companhia (company_periods 2020-06-30 a 2024-12-10, E12-01)"
+    }
+  ],
+  "sucessoes": [
+    {
+      "company_id": "BR_CVM_015423",
+      "old_ticker": "ATOM3",
+      "new_ticker": "FICT3",
+      "old_last_trade": "2024-12-18",
+      "new_first_trade": "2024-12-19",
+      "sessions_between": 1,
+      "log_jump": -0.0235,
+      "same_cnpj_in_sheet": true,
+      "aceita": "nao",
+      "motivo": "troca de código e ISIN em 19/12/2024, depois do end do company_periods (2024-12-10); o FICT3 é o regime Fictor, fora da continuidade (E12-06); a janela da formação de 2024-09-30, a única que a atravessaria, já sai pelo end (E12-05)"
+    }
+  ],
+  "pregoes_fora_das_janelas_da_aba_2011_2025": 630,
+  "pregoes_fora_das_janelas_por_ticker_bdi": [
+    {
+      "ticker": "INET3",
+      "isin": "BRINETACNOR3",
+      "bdi_code": "08",
+      "pregoes": 274,
+      "primeiro": "2014-09-02",
+      "ultimo": "2015-10-13"
+    },
+    {
+      "ticker": "ATOM3",
+      "isin": "BRATOMACNOR1",
+      "bdi_code": "08",
+      "pregoes": 356,
+      "primeiro": "2015-10-14",
+      "ultimo": "2017-03-22"
+    }
+  ],
+  "pregoes_fora_das_janelas_no_periodo": 0,
+  "codigos_isin_no_periodo": [
+    {
+      "ticker": "ATOM3",
+      "isin": "BRATOMACNOR1",
+      "bdi_code": "02",
+      "pregoes": 1366,
+      "primeiro": "2019-06-28",
+      "ultimo": "2024-12-18"
+    }
+  ],
+  "codigos_depois_do_periodo": [
+    {
+      "ticker": "ATED3",
+      "isin": "BRATEDACNOR1",
+      "bdi_code": "02",
+      "pregoes": 442,
+      "primeiro": "2024-12-11",
+      "ultimo": "2026-10-01",
+      "relacao": "outro_emissor_cisao_sem_linhagem"
+    },
+    {
+      "ticker": "FICT3",
+      "isin": "BRFICTACNOR3",
+      "bdi_code": "02",
+      "pregoes": 294,
+      "primeiro": "2024-12-19",
+      "ultimo": "2026-02-26",
+      "relacao": "depois_do_periodo_sem_linhagem"
+    },
+    {
+      "ticker": "FICT3",
+      "isin": "BRFICTACNOR3",
+      "bdi_code": "08",
+      "pregoes": 126,
+      "primeiro": "2026-02-27",
+      "ultimo": "2026-08-28",
+      "relacao": "depois_do_periodo_sem_linhagem"
+    },
+    {
+      "ticker": "FASA3",
+      "isin": "BRFASAACNOR6",
+      "bdi_code": "08",
+      "pregoes": 23,
+      "primeiro": "2026-08-31",
+      "ultimo": "2026-10-01",
+      "relacao": "depois_do_periodo_sem_linhagem"
+    }
+  ],
+  "politica_bdi_v1": [
+    "02",
+    "05",
+    "06",
+    "07",
+    "08"
+  ],
+  "inputs": {
+    "Base_Referencia_B3_CVM_2011_2025_revisada.xlsx": "4e3e0b48c71b2bd55a8ed238a310d86828a6364a1aaba054d7d34c0aa671abf9",
+    "data\\research\\round5\\research_policy_v1.json": "01155135b8414b6bf4474d4cabbaecbb2b0d9d31da3ef9f30a74c62be30db760",
+    "data\\research\\cotahist_vista_v11_20261004\\manifest.json": "007f9f63181a438bd1b6e3f7e329313e4ecb0fe1ddd99b26eb4a89009f05c724",
+    "data\\audits\\formacao_v11_20261004\\candidatos\\candidatos_v11.csv": "95551f4244f78524d7dc91ddac1ad0aead96b17356af5a18e71a66becbd1de29",
+    "data\\audits\\formacao_v11_20261004\\candidatos\\candidatos_formacao_v11.csv": "3621a28bb6cf0ab9c44db54c339ef30f508891b73e138daeda630372e2ca53e5",
+    "marketdata\\services\\instrument_candidates.py": "d0c28a88fe2135ec4760c3a91ba18295320d06eca1371764a39b3425ff91c30a",
+    "data\\audits\\revisao_v11_20261004\\evidencias\\E12_fictor_atom\\company_periods.json": "8e8f4410d743426e352df83b2dd0f3a1a4e8c21eea79fc7485e44c6445b8ebaa",
+    "data\\audits\\revisao_v11_20261004\\evidencias\\E12_fictor_atom\\verificacao.json": "43f10e34023832bcc22bf67a78253e43b0a13e08a6f6c6d1f310dbca660b9ed2",
+    "data\\audits\\revisao_v11_20261004\\evidencias\\E12_fictor_atom\\LEIA_ME.md": "24c9aba1f933069bbfca77d0c93982b6de9b5d51d2fbe876953140b3d09d3d92"
+  },
+  "code_sha256": "217d456184ffa1f8abdd66f08866a5d9369b760d13e864ec4afa2d0f4794f215",
+  "outputs": {
+    "candidatos_brutos_fictor.csv": "5e39334ee4493e5a1a8262587f513fdfb3959da612ac93c6f6b2516ffcfab062",
+    "descartados_fictor.csv": "964faa8644440f2ae4bb04351c0c20b73ef519c03c79c98bcfe1513ef02e149c",
+    "sucessores_propostos_fictor.csv": "457f6dcc847b1d97b7408d3ef48d0e0e744d9afac09661d081eaa5dca1408e30",
+    "fora_das_janelas_fictor.csv": "3cd7bfd96911d69ff3431ed01493c2bd40a0857b6b30c3e36cb9de9f7092bbed",
+    "codigos_isin_no_periodo_fictor.csv": "bb5e4441cea8d4c7a9b7734b8e3630f5b20afa7a8b3a48e4076f8028a2f0029f",
+    "candidatos_fictor_base.csv": "a94dba39ae728094492b4fbd972377178be6d79e7699fd8477ed7679b4023ee6"
+  }
+}

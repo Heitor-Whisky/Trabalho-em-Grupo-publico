@@ -1,0 +1,692 @@
+{
+ "tema": "E03b_pendencias_proventos",
+ "itens": [
+  {
+   "id": "E03b-01",
+   "veredito": "confirmado",
+   "decisao_final": "b3_series",
+   "valor_final": {
+    "company_id": "BR_CVM_005770",
+    "formation_date": "2011-09-30",
+    "entry": "2011-10-03",
+    "exit": "2012-01-02",
+    "entry_adjusted": 5.348266416886787,
+    "exit_adjusted": 5.699753815009623,
+    "entry_volume": 38300,
+    "exit_volume": 37200,
+    "return": 0.0657198745771223,
+    "provider_symbol": "EUCA4.SA"
+   },
+   "motivo": "Aviso 315341 e ata 315335: JCP único de R$ 22.450.000, R$ 0,251415 por PN, posição 23/12/2011, ex 26/12/2011. A B3 traz dois registros PN idênticos (0,251415, data com 23/12/2011) e dois ON (0,228559): duplicata, não parcela; a série somou uma vez, como o aviso. Yahoo omitiu o JCP. Série B3 (serie_b3_20261002): adjusted_close 5.348266→5.699754 no segmento 0 (sem quebra na janela), volume 38300/37200, igual a correcoes.csv; eventos da série na janela = os do aviso. Recálculo independente pela COTAHIST e pelo aviso (P_saída/P_entrada × Π P_pré/(P_pré − D) − 1): 6.571987% contra 6.571987%. Pontas 2011-10-03/2012-01-02 e EUCA4.SA iguais às de retornos_formacao (v11a); COTAHIST EUCA4 BDI 02, fechamento 6.26→6.4, quantidade 38300/37200, quote_factor 1; marcas na janela: 2011-12-26 'PN EJ N1' dist 29->30 (6.18→6.35). Documentos: 315335 (sha256 62614ea23967257c… conferido); 315341 (sha256 425d4cbae979db71… conferido)."
+  },
+  {
+   "id": "E03b-09",
+   "veredito": "confirmado",
+   "decisao_final": "b3_series",
+   "valor_final": {
+    "company_id": "BR_CVM_019879",
+    "formation_date": "2011-09-30",
+    "entry": "2011-10-03",
+    "exit": "2012-01-02",
+    "entry_adjusted": 16.15918426233899,
+    "exit_adjusted": 19.839530535141947,
+    "entry_volume": 1121400,
+    "exit_volume": 539800,
+    "return": 0.2277556968875258,
+    "provider_symbol": "LIGT3.SA"
+   },
+   "motivo": "Aviso 314785 e RCA 315590 (.doc, texto lido): dividendo R$ 0,5800 + JCP R$ 0,4254 = R$ 1,0054 por ação, data base 16/12/2011, ex 19/12/2011; B3 (recuperadas) 0,58 + 0,4254, data com 16/12/2011. Yahoo aplicou ~R$ 0,74. Série B3 (serie_b3_recuperadas_20261003): adjusted_close 16.159184→19.839531 no segmento 0 (sem quebra na janela), volume 1121400/539800, igual a correcoes.csv; eventos da série na janela = os do aviso. Recálculo independente pela COTAHIST e pelo aviso (P_saída/P_entrada × Π P_pré/(P_pré − D) − 1): 22.775570% contra 22.775570%. Pontas 2011-10-03/2012-01-02 e LIGT3.SA iguais às de retornos_formacao (v11a); COTAHIST LIGT3 BDI 02, fechamento 24.07→28.55, quantidade 1121400/539800, quote_factor 1; marcas na janela: 2011-12-19 'ON EDJ NM' dist 109->110 (29.65→28.2). Documentos: 314785 (sha256 671ae7b1b71a805c… conferido); 315590 (sha256 2f46f85e7462008e… conferido)."
+  },
+  {
+   "id": "E03b-12",
+   "veredito": "confirmado",
+   "decisao_final": "b3_series",
+   "valor_final": {
+    "company_id": "BR_CVM_019550",
+    "formation_date": "2011-12-31",
+    "entry": "2012-01-02",
+    "exit": "2012-04-02",
+    "entry_adjusted": 14.477836070586031,
+    "exit_adjusted": 16.19789734991543,
+    "entry_volume": 414800,
+    "exit_volume": 1218100,
+    "return": 0.1188065171440895,
+    "provider_symbol": "NATU3.SA"
+   },
+   "motivo": "RCA 321033: dividendo R$ 1,09117684 + JCP R$ 0,05516776 por ação; B3 com 24/02/2012 (mesmos dois valores). Yahoo aplicou ~metade (R$ 0,573). Série B3 (serie_b3_20261002): adjusted_close 14.477836→16.197897 no segmento 0 (sem quebra na janela), volume 414800/1218100, igual a correcoes.csv; eventos da série na janela = os do aviso. Recálculo independente pela COTAHIST e pelo aviso (P_saída/P_entrada × Π P_pré/(P_pré − D) − 1): 11.880652% contra 11.880652%. Pontas 2012-01-02/2012-04-02 e NATU3.SA iguais às de retornos_formacao (v11a); COTAHIST NATU3 BDI 02, fechamento 36.9→40.14, quantidade 414800/1218100, quote_factor 1; marcas na janela: 2012-02-27 'ON EDJ NM' dist 118->119 (41.37→39.7). Documentos: 321033 (sha256 21171d5da174084f… conferido)."
+  },
+  {
+   "id": "E03b-11",
+   "veredito": "confirmado",
+   "decisao_final": "documental",
+   "valor_final": {
+    "company_id": "BR_CVM_020010",
+    "formation_date": "2011-12-31",
+    "entry": "2012-01-02",
+    "exit": "2012-04-02",
+    "entry_adjusted": 12.74,
+    "exit_adjusted": 14.05,
+    "entry_volume": 145300,
+    "exit_volume": 156800,
+    "return": 0.1028257456828884,
+    "provider_symbol": "EQTL3.SA"
+   },
+   "motivo": "Proposta da AGO 322339 e ata 325694: dividendos de R$ 50.421.417,88 = R$ 0,46 por ação (109.612 mil ações), base acionária 19/03/2012, ex 20/03/2012, pagos em até 3 parcelas. A B3 traz 3 registros (0,15333333333 ×2 + 0,15333333334, data com 19/03/2012) e a série somou só dois (0,30667): parcela, não duplicata. Documental: (13,59 + 0,46)/12,74 − 1 = 10,2826 % (com reinvestimento seria 10,4378 %). Pontas 2012-01-02/2012-04-02 e EQTL3.SA iguais às de retornos_formacao (v11a); COTAHIST EQTL3 BDI 02, fechamento 12.74→13.59, quantidade 145300/156800, quote_factor 1; marcas na janela: 2012-03-20 'ON ED NM' dist 111->112 (13.49→13.29). Documentos: 322339 (sha256 3ebb9fa96c60625a… conferido); 325694 (sha256 578956edbc77e4ac… conferido)."
+  },
+  {
+   "id": "E03b-10",
+   "veredito": "confirmado",
+   "decisao_final": "remetida_E10",
+   "valor_final": "sem linha no E03b; a correção (ou a suspensão) cabe ao E10 (janelas_reconstrucao.csv). Retorno v11a (Yahoo) 25.1139%; proventos conferidos aqui.",
+   "motivo": "Subscrição na janela (marcas S em 09/02 e JS em 17/02/2012; DTEX3 na época). Provento conferido: FR 321105, JCP complementar bruto de R$ 0,008296 (líquido 0,0070516), posição 16/02/2012; B3 DXCO idem. O Yahoo usa o líquido (efeito de 0,004 pp). CONFLITO: a resolução atual do E10 (resultado.json) é 'manter' o Yahoo (25,1139 %), mas pela regra do E03b a janela não pode ficar com o Yahoo. O E10 deve emitir a reconstrução (preço + JCP bruto, 25,1180 %, sem direito negociado) ou suspender. Impacto desprezível; a janela está fora da base v9. Pontas 2012-01-02/2012-04-02 e DXCO3.SA iguais às de retornos_formacao (v11a); COTAHIST DTEX3 (código da época, BRDTEXACNOR3) BDI 02, fechamento 9.15→11.44, quantidade 1286000/1480300, quote_factor 1; marcas na janela: 2012-02-09 'ON ES NM' dist 108->109 (9.96→9.70); 2012-02-17 'ON EJS NM' dist 109->110 (10.19→9.91). Preço + JCP bruto: (11,44 + 0,008296)/9,15 − 1 = 25,1180 %, igual ao 'retorno_sem_direito' do E10. Documentos: 321105 (sha256 6d0ea26e1fa97b66… conferido); 321118 (sha256 6d0ea26e1fa97b66… conferido)."
+  },
+  {
+   "id": "E03b-13",
+   "veredito": "confirmado",
+   "decisao_final": "b3_series",
+   "valor_final": {
+    "company_id": "BR_CVM_017329",
+    "formation_date": "2012-03-31",
+    "entry": "2012-04-02",
+    "exit": "2012-07-02",
+    "entry_adjusted": 21.566123370039577,
+    "exit_adjusted": 24.350734223138595,
+    "entry_volume": 891500,
+    "exit_volume": 600900,
+    "return": 0.1291196755819128,
+    "provider_symbol": "EGIE3.SA"
+   },
+   "motivo": "Avisos 325301/331354: dividendos complementares R$ 0,792566942 por ação, ex 16/04/2012, pagos em duas parcelas iguais (um só evento); B3 código EGIE (data com 13/04/2012) e COTAHIST TBLE3 (ticker da época) com marca ED. Yahoo aplicou ~metade. Série B3 (serie_b3_20261002): adjusted_close 21.566123→24.350734 no segmento 0 (sem quebra na janela), volume 891500/600900, igual a correcoes.csv; eventos da série na janela = os do aviso. Recálculo independente pela COTAHIST e pelo aviso (P_saída/P_entrada × Π P_pré/(P_pré − D) − 1): 12.911968% contra 12.911968%. Pontas 2012-04-02/2012-07-02 e EGIE3.SA iguais às de retornos_formacao (v11a); COTAHIST TBLE3 BDI 02, fechamento 33.6→37.03, quantidade 891500/600900, quote_factor 1; marcas na janela: 2012-04-16 'ON ED NM' dist 130->131 (33.1→33.0). Documentos: 325301 (sha256 19b07816cb99d10a… conferido); 331354 (sha256 aba10ecf1b186e44… conferido); 332382 (sha256 7476c8146df0ee85… conferido)."
+  },
+  {
+   "id": "E03b-14",
+   "veredito": "confirmado",
+   "decisao_final": "b3_series",
+   "valor_final": {
+    "company_id": "BR_CVM_017671",
+    "formation_date": "2012-03-31",
+    "entry": "2012-04-02",
+    "exit": "2012-07-02",
+    "entry_adjusted": 9.052322917218042,
+    "exit_adjusted": 8.417024159218563,
+    "entry_volume": 8800,
+    "exit_volume": 19500,
+    "return": -0.0701807440818427,
+    "provider_symbol": "VIVT3.SA"
+   },
+   "motivo": "AGO 330390 e aviso 330779: dividendos 2011 de R$ 1,630092805829 por ON (posição do dia da AGO, 11/04/2012; a 1ª parcela de pagamento é 0,897706451061, mesma data com); B3 ON 1,63009280582. Yahoo aplicou só ~0,73. Série B3 (serie_b3_20261002): adjusted_close 9.052323→8.417024 no segmento 0 (sem quebra na janela), volume 8800/19500, igual a correcoes.csv; eventos da série na janela = os do aviso. Recálculo independente pela COTAHIST e pelo aviso (P_saída/P_entrada × Π P_pré/(P_pré − D) − 1): -7.018074% contra -7.018074%. Pontas 2012-04-02/2012-07-02 e VIVT3.SA iguais às de retornos_formacao (v11a); COTAHIST VIVT3 BDI 02, fechamento 51.5→46.37, quantidade 8800/19500, quote_factor 1; marcas na janela: 2012-04-12 'ON ED' dist 101->102 (51.5→49.98). Documentos: 330390 (sha256 af02128707d1c5ea… conferido); 330779 (sha256 7b33e16f2b8ac0b7… conferido)."
+  },
+  {
+   "id": "E03b-15",
+   "veredito": "confirmado",
+   "decisao_final": "b3_series",
+   "valor_final": {
+    "company_id": "BR_CVM_002453",
+    "formation_date": "2012-09-30",
+    "entry": "2012-10-01",
+    "exit": "2013-01-02",
+    "entry_adjusted": 18.863304675704864,
+    "exit_adjusted": 22.2,
+    "entry_volume": 2368700,
+    "exit_volume": 25600,
+    "return": 0.1768881636414778,
+    "provider_symbol": "CMIG3.SA"
+   },
+   "motivo": "Aviso 361780: dividendos extraordinários R$ 1,876492593 + JCP R$ 1,993773380 = R$ 3,870265973 por ação, titulares em 21/12/2012, ex 26/12/2012; B3 traz 5 registros ON distintos (1,407369445+0,469123148 e 0,804546199+0,99688669+0,192340491) que somam o mesmo total. Série B3 (serie_b3_20261002): adjusted_close 18.863305→22.200000 no segmento 2 (sem quebra na janela), volume 2368700/25600, igual a correcoes.csv; eventos da série na janela = os do aviso. Recálculo independente pela COTAHIST e pelo aviso (P_saída/P_entrada × Π P_pré/(P_pré − D) − 1): 17.688816% contra 17.688816%. Pontas 2012-10-01/2013-01-02 e CMIG3.SA iguais às de retornos_formacao (v11a); COTAHIST CMIG3 BDI 02, fechamento 22.2→22.2, quantidade 2368700/25600, quote_factor 1; marcas na janela: 2012-12-26 'ON EDJ N1' dist 206->207 (25.75→21.52). Documentos: 361776 (sha256 065dfa9a5f017588… conferido); 361780 (sha256 43f277e6c918a92b… conferido)."
+  },
+  {
+   "id": "E03b-17",
+   "veredito": "confirmado",
+   "decisao_final": "b3_series",
+   "valor_final": {
+    "company_id": "BR_CVM_004170",
+    "formation_date": "2012-09-30",
+    "entry": "2012-10-01",
+    "exit": "2013-01-02",
+    "entry_adjusted": 14.279373601644055,
+    "exit_adjusted": 17.890344805574294,
+    "entry_volume": 3478900,
+    "exit_volume": 4061000,
+    "return": 0.2528802246279549,
+    "provider_symbol": "VALE3.SA"
+   },
+   "motivo": "RCA 354239 e FR 354240: JCP R$ 0,525868977 + dividendos R$ 0,660654435 = R$ 1,186523412 por ação, ex 17/10/2012; B3 ON idem. Série B3 (serie_b3_20261002): adjusted_close 14.279374→17.890345 no segmento 0 (sem quebra na janela), volume 3478900/4061000, igual a correcoes.csv; eventos da série na janela = os do aviso. Recálculo independente pela COTAHIST e pelo aviso (P_saída/P_entrada × Π P_pré/(P_pré − D) − 1): 25.288022% contra 25.288022%. Pontas 2012-10-01/2013-01-02 e VALE3.SA iguais às de retornos_formacao (v11a); COTAHIST VALE3 BDI 02, fechamento 36.33→44.1, quantidade 3478900/4061000, quote_factor 1; marcas na janela: 2012-10-17 'ON EDJ N1' dist 184->185 (38.11→37.58). Documentos: 354239 (sha256 08fa50d1cf26ead7… conferido); 354240 (sha256 b0d3c2b45f121744… conferido)."
+  },
+  {
+   "id": "E03b-16",
+   "veredito": "confirmado",
+   "decisao_final": "b3_series",
+   "valor_final": {
+    "company_id": "BR_CVM_008575",
+    "formation_date": "2012-09-30",
+    "entry": "2012-10-01",
+    "exit": "2013-01-02",
+    "entry_adjusted": 7.602228380628764,
+    "exit_adjusted": 7.868659902919561,
+    "entry_volume": 145100,
+    "exit_volume": 150900,
+    "return": 0.0350465033344291,
+    "provider_symbol": "LEVE3.SA"
+   },
+   "motivo": "Avisos 359339/362144 e RCA 360747: (i) JCP 0,1376665207 + dividendo 0,60386373024 = 0,741530251, posição 04/12/2012, ex 05/12/2012; (ii) JCP 0,0603115287, posição 28/12/2012, ex 02/01/2013 = pregão de saída (o detentor na data com recebe; a série inclui no dia da saída). B3 idem. Série B3 (serie_b3_20261002): adjusted_close 7.602228→7.868660 no segmento 0 (sem quebra na janela), volume 145100/150900, igual a correcoes.csv; eventos da série na janela = os do aviso. Recálculo independente pela COTAHIST e pelo aviso (P_saída/P_entrada × Π P_pré/(P_pré − D) − 1): 3.504650% contra 3.504650%. Pontas 2012-10-01/2013-01-02 e LEVE3.SA iguais às de retornos_formacao (v11a); COTAHIST LEVE3 BDI 02, fechamento 25.8→25.88, quantidade 145100/150900, quote_factor 1; marcas na janela: 2012-12-05 'ON EDJ NM' dist 163->164 (26.0→25.5); 2013-01-02 'ON EJ NM' dist 164->165 (25.0→25.88). Documentos: 359339 (sha256 6f522eec172b87ce… conferido); 360747 (sha256 85d26f63fda12284… conferido); 362144 (sha256 1c6565c526bba6de… conferido)."
+  },
+  {
+   "id": "E03b-18",
+   "veredito": "confirmado",
+   "decisao_final": "b3_series",
+   "valor_final": {
+    "company_id": "BR_CVM_019550",
+    "formation_date": "2012-12-31",
+    "entry": "2013-01-02",
+    "exit": "2013-04-01",
+    "entry_adjusted": 24.292341887798383,
+    "exit_adjusted": 20.236605634712262,
+    "entry_volume": 1074800,
+    "exit_volume": 1010700,
+    "return": -0.1669553422152041,
+    "provider_symbol": "NATU3.SA"
+   },
+   "motivo": "RCA 365380: dividendo R$ 1,093676289 + JCP R$ 0,050854770 por ação; B3 com 15/02/2013 (1,09367629 + 0,05085477). Diferença pp do Yahoo também vem do fechamento de saída do Yahoo (fator 0,99689 contra a COTAHIST). Série B3 (serie_b3_20261002): adjusted_close 24.292342→20.236606 no segmento 0 (sem quebra na janela), volume 1074800/1010700, igual a correcoes.csv; eventos da série na janela = os do aviso. Recálculo independente pela COTAHIST e pelo aviso (P_saída/P_entrada × Π P_pré/(P_pré − D) − 1): -16.695534% contra -16.695534%. Pontas 2013-01-02/2013-04-01 e NATU3.SA iguais às de retornos_formacao (v11a); COTAHIST NATU3 BDI 02, fechamento 59.25→48.3, quantidade 1074800/1010700, quote_factor 1; marcas na janela: 2013-02-18 'ON EDJ NM' dist 120->121 (53.4→52.55). Documentos: 365380 (sha256 4afa5fa86ac8d936… conferido)."
+  },
+  {
+   "id": "E03b-19",
+   "veredito": "confirmado",
+   "decisao_final": "documental",
+   "valor_final": {
+    "company_id": "BR_CVM_002453",
+    "formation_date": "2013-03-31",
+    "entry": "2013-04-01",
+    "exit": "2013-07-01",
+    "entry_adjusted": 23.4,
+    "exit_adjusted": 24.405851584078,
+    "entry_volume": 175500,
+    "exit_volume": 100900,
+    "return": 0.0429851104306837,
+    "provider_symbol": "CMIG3.SA"
+   },
+   "motivo": "Avisos 374856/378480 e ata 383359: dividendos 2012 de R$ 1,428605477 por ação (B3: 0,714302738 + 0,293201967 + 0,421100771), detentores em 30/04/2013, e bonificação de 12,854843355 % em ações da mesma espécie, ex no pregão seguinte à AGO (02/05/2013, marca EDB, dist 207→208); as bonificadas não têm direito aos dividendos de 2012. A B3 não registra a bonificação (quebra unrecorded_stock_event). Documental: (20,36 × 1,12854843355 + 1,428605477)/23,40 − 1 = 4,2985 %. Pontas 2013-04-01/2013-07-01 e CMIG3.SA iguais às de retornos_formacao (v11a); COTAHIST CMIG3 BDI 02, fechamento 23.4→20.36, quantidade 175500/100900, quote_factor 1; marcas na janela: 2013-05-02 'ON EDB N1' dist 207->208 (25.3→21.24). Documentos: 374856 (sha256 f9ada32e12f0c0f5… conferido); 378480 (sha256 a609b362bee29a23… conferido); 383359 (sha256 23759dde594de292… conferido)."
+  },
+  {
+   "id": "E03b-20",
+   "veredito": "confirmado",
+   "decisao_final": "b3_series",
+   "valor_final": {
+    "company_id": "BR_CVM_004030",
+    "formation_date": "2013-03-31",
+    "entry": "2013-04-01",
+    "exit": "2013-07-01",
+    "entry_adjusted": 7.817535768737792,
+    "exit_adjusted": 5.132007263623452,
+    "entry_volume": 11116800,
+    "exit_volume": 4714700,
+    "return": -0.3435262190745233,
+    "provider_symbol": "CSNA3.SA"
+   },
+   "motivo": "RCA 373196 e aviso 373198: JCP bruto R$ 0,384095 (líquido 0,326481), posição 01/04/2013, ex 02/04/2013; B3 idem (bruto). Yahoo aplicou ~0,084 e tem fechamentos das pontas fora da COTAHIST (+0,14 pp). Série B3 (serie_b3_20261002): adjusted_close 7.817536→5.132007 no segmento 0 (sem quebra na janela), volume 11116800/4714700, igual a correcoes.csv; eventos da série na janela = os do aviso. Recálculo independente pela COTAHIST e pelo aviso (P_saída/P_entrada × Π P_pré/(P_pré − D) − 1): -34.352622% contra -34.352622%. Pontas 2013-04-01/2013-07-01 e CSNA3.SA iguais às de retornos_formacao (v11a); COTAHIST CSNA3 BDI 02, fechamento 9.6→6.05, quantidade 11116800/4714700, quote_factor 1; marcas na janela: 2013-04-02 'ON EJ' dist 241->242 (9.6→8.85). Documentos: 373196 (sha256 97626189d849d822… conferido); 373198 (sha256 513b708e49180986… conferido)."
+  },
+  {
+   "id": "E03b-23",
+   "veredito": "confirmado",
+   "decisao_final": "b3_series",
+   "valor_final": {
+    "company_id": "BR_CVM_004170",
+    "formation_date": "2013-03-31",
+    "entry": "2013-04-01",
+    "exit": "2013-07-01",
+    "entry_adjusted": 13.76866899549188,
+    "exit_adjusted": 12.28308031498638,
+    "entry_volume": 1962600,
+    "exit_volume": 3180300,
+    "return": -0.1078963174284972,
+    "provider_symbol": "VALE3.SA"
+   },
+   "motivo": "FR 376030: JCP R$ 0,710437345 + dividendos R$ 0,153608075 = R$ 0,864045420 por ação, ex 17/04/2013; B3 ON idem. Yahoo aplicou só o dividendo (0,1536) e tem fechamento de entrada fora da COTAHIST. Série B3 (serie_b3_20261002): adjusted_close 13.768669→12.283080 no segmento 0 (sem quebra na janela), volume 1962600/3180300, igual a correcoes.csv; eventos da série na janela = os do aviso. Recálculo independente pela COTAHIST e pelo aviso (P_saída/P_entrada × Π P_pré/(P_pré − D) − 1): -10.789632% contra -10.789632%. Pontas 2013-04-01/2013-07-01 e VALE3.SA iguais às de retornos_formacao (v11a); COTAHIST VALE3 BDI 02, fechamento 33.94→29.49, quantidade 1962600/3180300, quote_factor 1; marcas na janela: 2013-04-17 'ON EDJ N1' dist 185->186 (33.2→32.46). Documentos: 373205 (sha256 8efa2a08ff13860d… conferido); 376030 (sha256 79bdbec1f52f889f… conferido)."
+  },
+  {
+   "id": "E03b-22",
+   "veredito": "confirmado",
+   "decisao_final": "b3_series",
+   "valor_final": {
+    "company_id": "BR_CVM_005258",
+    "formation_date": "2013-03-31",
+    "entry": "2013-04-01",
+    "exit": "2013-07-01",
+    "entry_adjusted": 4.137972922814337,
+    "exit_adjusted": 3.972662479671034,
+    "entry_volume": 1497900,
+    "exit_volume": 1453900,
+    "return": -0.039949619349097,
+    "provider_symbol": "RADL3.SA"
+   },
+   "motivo": "Aviso 385433: JCP bruto R$ 0,048428202, posição 21/06/2013, ex 24/06/2013; B3 idem. A diferença de 1,09 pp para o Yahoo é quase toda de preço: os fechamentos do Yahoo nas pontas não guardam a mesma razão da COTAHIST (escalas 0,18794 na entrada e 0,18588 na saída; −1,05 pp); o JCP líquido do Yahoo (0,0408) responde pelo resto. Correção de preço, não de provento: confirmado. Série B3 (serie_b3_20261002): adjusted_close 4.137973→3.972662 no segmento 1 (sem quebra na janela), volume 1497900/1453900, igual a correcoes.csv; eventos da série na janela = os do aviso. Recálculo independente pela COTAHIST e pelo aviso (P_saída/P_entrada × Π P_pré/(P_pré − D) − 1): -3.994962% contra -3.994962%. Pontas 2013-04-01/2013-07-01 e RADL3.SA iguais às de retornos_formacao (v11a); COTAHIST RADL3 BDI 02, fechamento 22.24→21.3, quantidade 1497900/1453900, quote_factor 1; marcas na janela: 2013-06-24 'ON EJ NM' dist 105->106 (20.07→20.2). Documentos: 385433 (sha256 eb0d39b56a64dd96… conferido)."
+  },
+  {
+   "id": "E03b-02",
+   "veredito": "confirmado",
+   "decisao_final": "b3_series",
+   "valor_final": {
+    "company_id": "BR_CVM_009512",
+    "formation_date": "2013-03-31",
+    "entry": "2013-04-01",
+    "exit": "2013-07-01",
+    "entry_adjusted": 4.51466502014289,
+    "exit_adjusted": 4.066609610488499,
+    "entry_volume": 4799700,
+    "exit_volume": 7985700,
+    "return": -0.0992444417593158,
+    "provider_symbol": "PETR3.SA"
+   },
+   "motivo": "Comunicado 378104: dividendo 2012 de R$ 0,27 por ON, atualizado pela Selic até 29/04/2013 = R$ 0,276068, valor da cotação ex-JCP a partir de 30/04/2013 (posição 29/04/2013). A B3 registra 0,135 + 0,13066 (JCP) + 0,003034 + 0,00653 (rendimento) = 0,275224: |D|/pré-ex = 4,4e-5, dentro da tolerância de 1e-4 (efeito de 0,004 pp no retorno; com 0,276068 daria −9,9204 %). O resto da diferença para o Yahoo vem do fechamento de entrada do Yahoo (+0,16 pp). Série B3 (serie_b3_20261002): adjusted_close 4.514665→4.066610 no segmento 0 (sem quebra na janela), volume 4799700/7985700, igual a correcoes.csv; eventos da série na janela = os do aviso. Recálculo independente pela COTAHIST e pelo aviso (P_saída/P_entrada × Π P_pré/(P_pré − D) − 1): -9.920418% contra -9.924444%. Pontas 2013-04-01/2013-07-01 e PETR3.SA iguais às de retornos_formacao (v11a); COTAHIST PETR3 BDI 02, fechamento 16.58→14.72, quantidade 4799700/7985700, quote_factor 1; marcas na janela: 2013-04-30 'ON ERJ' dist 181->182 (19.16→19.18). Documentos: 377524 (sha256 994778ea0a483c3d… conferido); 378104 (sha256 3a50fd95533b6842… conferido)."
+  },
+  {
+   "id": "E03b-21",
+   "veredito": "confirmado",
+   "decisao_final": "b3_series",
+   "valor_final": {
+    "company_id": "BR_CVM_020370",
+    "formation_date": "2013-03-31",
+    "entry": "2013-04-01",
+    "exit": "2013-07-01",
+    "entry_adjusted": 16.539812990532493,
+    "exit_adjusted": 17.735407697795264,
+    "entry_volume": 235000,
+    "exit_volume": 371200,
+    "return": 0.0722858661066565,
+    "provider_symbol": "LPSB3.SA"
+   },
+   "motivo": "Aviso 376994: JCP 0,212443305 + dividendos 0,033661524 + 0,064764429 = 0,310869258 por ação, ex 23/04/2013; B3 idem. O desdobramento 1→2 (B3, data com 28/03/2013) tem ex em 01/04/2013 = pregão de entrada (marca EB): já está no fechamento de entrada e não afeta a janela. Série B3 (serie_b3_20261002): adjusted_close 16.539813→17.735408 no segmento 1 (sem quebra na janela), volume 235000/371200, igual a correcoes.csv; eventos da série na janela = os do aviso. Recálculo independente pela COTAHIST e pelo aviso (P_saída/P_entrada × Π P_pré/(P_pré − D) − 1): 7.228587% contra 7.228587%. Pontas 2013-04-01/2013-07-01 e LPSB3.SA iguais às de retornos_formacao (v11a); COTAHIST LPSB3 BDI 02, fechamento 17.45→18.41, quantidade 235000/371200, quote_factor 1; marcas na janela: 2013-04-01 'ON EB NM' dist 106->107 (35.89→17.45); 2013-04-23 'ON EDJ NM' dist 107->108 (19.3→19.6). Documentos: 376705 (sha256 e5c7260067b86b61… conferido); 376994 (sha256 79670d9c7b51ab13… conferido); 379328 (sha256 530b69c088fd673b… conferido)."
+  },
+  {
+   "id": "E03b-24",
+   "veredito": "confirmado",
+   "decisao_final": "b3_series",
+   "valor_final": {
+    "company_id": "BR_CVM_004030",
+    "formation_date": "2013-06-30",
+    "entry": "2013-07-01",
+    "exit": "2013-09-30",
+    "entry_adjusted": 5.132007263623452,
+    "exit_adjusted": 8.278847110701692,
+    "entry_volume": 4714700,
+    "exit_volume": 7416700,
+    "return": 0.6131791490989464,
+    "provider_symbol": "CSNA3.SA"
+   },
+   "motivo": "RCA 389593 e aviso 389599: dividendos intermediários R$ 0,14403587 + JCP R$ 0,06172966 = 0,20576553, ex 08/08/2013; B3 idem. Parte da diferença do Yahoo vem do fechamento de entrada (−0,52 pp). Série B3 (serie_b3_20261002): adjusted_close 5.132007→8.278847 no segmento 0 (sem quebra na janela), volume 4714700/7416700, igual a correcoes.csv; eventos da série na janela = os do aviso. Recálculo independente pela COTAHIST e pelo aviso (P_saída/P_entrada × Π P_pré/(P_pré − D) − 1): 61.317915% contra 61.317915%. Pontas 2013-07-01/2013-09-30 e CSNA3.SA iguais às de retornos_formacao (v11a); COTAHIST CSNA3 BDI 02, fechamento 6.05→9.46, quantidade 4714700/7416700, quote_factor 1; marcas na janela: 2013-08-08 'ON EDJ' dist 242->243 (6.7→6.75). Documentos: 389593 (sha256 cf6a57dd61b23218… conferido); 389599 (sha256 69b935e44f0a9e1a… conferido)."
+  },
+  {
+   "id": "E03b-25",
+   "veredito": "confirmado",
+   "decisao_final": "documental",
+   "valor_final": {
+    "company_id": "BR_CVM_002453",
+    "formation_date": "2013-09-30",
+    "entry": "2013-10-01",
+    "exit": "2014-01-02",
+    "entry_adjusted": 18.88,
+    "exit_adjusted": 18.770443030644103,
+    "entry_volume": 86900,
+    "exit_volume": 80000,
+    "return": -0.0058028055802911,
+    "provider_symbol": "CMIG3.SA"
+   },
+   "motivo": "Aviso 404201 (RCA 09/12/2013): bonificação de 30,765323033 % em ações novas, TODAS PREFERENCIAIS, a todos os acionistas detentores em 26/12/2013, ex no pregão seguinte, creditadas em 03/01/2014; aviso 420841 confirma a aprovação na AGE de 26/12/2013. COTAHIST: marca EB em 27/12/2013 no CMIG3 e no CMIG4 (dist 209→210). JCP de 0,554058049 (aviso 403224, detentores em 05/12, ex 06/12/2013; B3 idem). Nem a B3 nem o Yahoo tratam a bonificação. Documental: (13,98 + 0,30765323033 × 13,77 [CMIG4 na saída] + 0,554058049)/18,88 − 1 = −0,5803 % (Yahoo −24,21 %). Se fosse em ON, daria −0,24 %; o texto descarta isso. As PN creditadas em 03/01 valem pelo CMIG4 de 02/01/2014, a mesma ação já negociada. Pontas 2013-10-01/2014-01-02 e CMIG3.SA iguais às de retornos_formacao (v11a); COTAHIST CMIG3 BDI 02, fechamento 18.88→13.98, quantidade 86900/80000, quote_factor 1; marcas na janela: 2013-12-06 'ON EJ N1' dist 208->209 (18.83→18.59); 2013-12-27 'ON EB N1' dist 209->210 (18.69→14.4). Documentos: 403224 (sha256 5ec41f6222a84ea7… conferido); 404201 (sha256 3ca2ec718c36ee72… conferido); 420841 (sha256 c35005048d5fb233… conferido)."
+  },
+  {
+   "id": "E03b-26",
+   "veredito": "confirmado",
+   "decisao_final": "b3_series",
+   "valor_final": {
+    "company_id": "BR_CVM_019550",
+    "formation_date": "2013-12-31",
+    "entry": "2014-01-02",
+    "exit": "2014-03-31",
+    "entry_adjusted": 17.18945260959608,
+    "exit_adjusted": 16.818345630020353,
+    "entry_volume": 1105400,
+    "exit_volume": 1187200,
+    "return": -0.0215892261379258,
+    "provider_symbol": "NATU3.SA"
+   },
+   "motivo": "RCA 410443: dividendo R$ 1,104579049 + JCP R$ 0,052170294; B3 com 19/02/2014 idem. Série B3 (serie_b3_20261002): adjusted_close 17.189453→16.818346 no segmento 0 (sem quebra na janela), volume 1105400/1187200, igual a correcoes.csv; eventos da série na janela = os do aviso. Recálculo independente pela COTAHIST e pelo aviso (P_saída/P_entrada × Π P_pré/(P_pré − D) − 1): -2.158923% contra -2.158923%. Pontas 2014-01-02/2014-03-31 e NATU3.SA iguais às de retornos_formacao (v11a); COTAHIST NATU3 BDI 02, fechamento 40.27→38.12, quantidade 1105400/1187200, quote_factor 1; marcas na janela: 2014-02-20 'ON EDJ NM' dist 122->123 (35.59→34.9). Documentos: 410443 (sha256 bc54b092a6252e6f… conferido)."
+  },
+  {
+   "id": "E03b-28",
+   "veredito": "confirmado",
+   "decisao_final": "documental",
+   "valor_final": {
+    "company_id": "BR_CVM_002453",
+    "formation_date": "2014-03-31",
+    "entry": "2014-04-01",
+    "exit": "2014-06-30",
+    "entry_adjusted": 15.7,
+    "exit_adjusted": 18.06628135,
+    "entry_volume": 182700,
+    "exit_volume": 73100,
+    "return": 0.1507185573248408,
+    "provider_symbol": "CMIG3.SA"
+   },
+   "motivo": "Avisos 422908 (AGO 30/04/2014: dividendos 2013 de R$ 0,892052774 por ação, detentores em 30/04, ex a partir de 01/05 = feriado, logo 02/05/2014), 429882 e 430086 (retificação de 18/06/2014: pagos integralmente em parcela única em 30/06/2014) e 430664 (dividendos extraordinários de R$ 1,354228576 = 0,874208588 + 0,480019988, titulares em 27/06, ex 30/06/2014 = pregão de saída). A B3 traz dois registros iguais de 0,446026387 (data com 30/04/2014, metade cada um) e a série contou um: subcontagem. Documental: (15,82 + 0,892052774 + 1,354228576)/15,70 − 1 = 15,0719 % (com reinvestimento seria 15,3561 %). Pontas 2014-04-01/2014-06-30 e CMIG3.SA iguais às de retornos_formacao (v11a); COTAHIST CMIG3 BDI 02, fechamento 15.7→15.82, quantidade 182700/73100, quote_factor 1; marcas na janela: 2014-05-02 'ON ED N1' dist 210->211 (17.13→16.32); 2014-06-30 'ON ED N1' dist 211->212 (17.25→15.82). Documentos: 420841 (sha256 c35005048d5fb233… conferido); 422908 (sha256 d247d9e997952a44… conferido); 430664 (sha256 acbc5370adbdc493… conferido)."
+  },
+  {
+   "id": "E03b-29",
+   "veredito": "confirmado",
+   "decisao_final": "b3_series",
+   "valor_final": {
+    "company_id": "BR_CVM_019879",
+    "formation_date": "2014-03-31",
+    "entry": "2014-04-01",
+    "exit": "2014-06-30",
+    "entry_adjusted": 14.793018476713216,
+    "exit_adjusted": 18.97930964564104,
+    "entry_volume": 1019900,
+    "exit_volume": 537300,
+    "return": 0.282991005217615,
+    "provider_symbol": "LIGT3.SA"
+   },
+   "motivo": "Aviso 421121: dividendo R$ 1,789 por ação, ex 25/04/2014; B3 (recuperadas) com 24/04/2014 idem. Yahoo aplicou ~1,34. Série B3 (serie_b3_recuperadas_20261003): adjusted_close 14.793018→18.979310 no segmento 0 (sem quebra na janela), volume 1019900/537300, igual a correcoes.csv; eventos da série na janela = os do aviso. Recálculo independente pela COTAHIST e pelo aviso (P_saída/P_entrada × Π P_pré/(P_pré − D) − 1): 28.299101% contra 28.299101%. Pontas 2014-04-01/2014-06-30 e LIGT3.SA iguais às de retornos_formacao (v11a); COTAHIST LIGT3 BDI 02, fechamento 18.5→21.56, quantidade 1019900/537300, quote_factor 1; marcas na janela: 2014-04-25 'ON ED NM' dist 115->116 (19.52→17.2). Documentos: 421063 (sha256 2dc3c7bdf32ae491… conferido); 421121 (sha256 ae323f7bf88d4863… conferido)."
+  },
+  {
+   "id": "E03b-27",
+   "veredito": "confirmado",
+   "decisao_final": "remetida_E10",
+   "valor_final": "sem linha no E03b; a correção (ou a suspensão) cabe ao E10 (janelas_reconstrucao.csv). Retorno v11a (Yahoo) -7.5046%; proventos conferidos aqui.",
+   "motivo": "Subscrição na janela (ABEV1, ex 29/04/2014, marca ES). Provento conferido: aviso 415695, dividendos de R$ 0,06 + R$ 0,07 = R$ 0,13 por ação, posição de 02/04/2014, ex 03/04/2014; a B3 tem os dois registros. O Yahoo aplicou só ~0,06 e omitiu R$ 0,07. CONFLITO: o E10 atual decide 'manter' o Yahoo (−7,5046 %), que carrega essa omissão. Preço + proventos dá −7,0760 % e, com o direito ABEV1 pelo preço observado, −7,0718 % (E10), ou seja, 0,43 pp de erro no Yahoo. O E10 deve corrigir ou suspender, nunca manter o Yahoo. A janela está fora da base v9. Pontas 2014-04-01/2014-06-30 e ABEV3.SA iguais às de retornos_formacao (v11a); COTAHIST ABEV3 BDI 02, fechamento 17.1→15.76, quantidade 8832300/10318600, quote_factor 1; marcas na janela: 2014-04-03 'ON ED' dist 101->102 (17.3→17.18); 2014-04-29 'ON ES' dist 102->103 (17.24→17.16). Documentos: 415695 (sha256 4856782b28ff40a8… conferido)."
+  },
+  {
+   "id": "E03b-31",
+   "veredito": "confirmado",
+   "decisao_final": "b3_series",
+   "valor_final": {
+    "company_id": "BR_CVM_017671",
+    "formation_date": "2014-12-31",
+    "entry": "2015-01-02",
+    "exit": "2015-03-31",
+    "entry_adjusted": 8.351893729311833,
+    "exit_adjusted": 9.507667961621657,
+    "entry_volume": 7300,
+    "exit_volume": 18600,
+    "return": 0.1383846909178829,
+    "provider_symbol": "VIVT3.SA"
+   },
+   "motivo": "RCA 453797 e aviso 453798: dividendos R$ 2,296522661346 por ON, posição 10/02/2015, ex 11/02/2015; B3 ON idem. O JCP com data com 30/12/2014 tem ex em 02/01/2015 = pregão de entrada (marca EJ), fora da janela. Série B3 (serie_b3_20261002): adjusted_close 8.351894→9.507668 no segmento 0 (sem quebra na janela), volume 7300/18600, igual a correcoes.csv; eventos da série na janela = os do aviso. Recálculo independente pela COTAHIST e pelo aviso (P_saída/P_entrada × Π P_pré/(P_pré − D) − 1): 13.838469% contra 13.838469%. Pontas 2015-01-02/2015-03-31 e VIVT3.SA iguais às de retornos_formacao (v11a); COTAHIST VIVT3 BDI 02, fechamento 37.82→40.73, quantidade 7300/18600, quote_factor 1; marcas na janela: 2015-01-02 'ON EJ' dist 116->117 (39.89→37.82); 2015-02-11 'ON ED' dist 117->118 (42.55→40.96). Documentos: 453797 (sha256 73ffc03ea9851448… conferido); 453798 (sha256 08f913f7bdce8668… conferido)."
+  },
+  {
+   "id": "E03b-30",
+   "veredito": "confirmado",
+   "decisao_final": "b3_series",
+   "valor_final": {
+    "company_id": "BR_CVM_019550",
+    "formation_date": "2014-12-31",
+    "entry": "2015-01-02",
+    "exit": "2015-03-31",
+    "entry_adjusted": 13.648680784752022,
+    "exit_adjusted": 12.526339086182494,
+    "entry_volume": 834000,
+    "exit_volume": 1615800,
+    "return": -0.0822307823202503,
+    "provider_symbol": "NATU3.SA"
+   },
+   "motivo": "RCA 455694: dividendo R$ 0,996913312 + JCP R$ 0,047217356; B3 com 18/02/2015 idem. Série B3 (serie_b3_20261002): adjusted_close 13.648681→12.526339 no segmento 0 (sem quebra na janela), volume 834000/1615800, igual a correcoes.csv; eventos da série na janela = os do aviso. Recálculo independente pela COTAHIST e pelo aviso (P_saída/P_entrada × Π P_pré/(P_pré − D) − 1): -8.223078% contra -8.223078%. Pontas 2015-01-02/2015-03-31 e NATU3.SA iguais às de retornos_formacao (v11a); COTAHIST NATU3 BDI 02, fechamento 30.42→26.9, quantidade 834000/1615800, quote_factor 1; marcas na janela: 2015-02-19 'ON EDJ NM' dist 124->125 (28.62→28.0). Documentos: 455694 (sha256 2da94c4fa11b059f… conferido)."
+  },
+  {
+   "id": "E03b-33",
+   "veredito": "confirmado",
+   "decisao_final": "b3_series",
+   "valor_final": {
+    "company_id": "BR_CVM_008575",
+    "formation_date": "2015-03-31",
+    "entry": "2015-04-01",
+    "exit": "2015-06-30",
+    "entry_adjusted": 7.066163692470589,
+    "exit_adjusted": 7.665724649551493,
+    "entry_volume": 107700,
+    "exit_volume": 176100,
+    "return": 0.0848495708809817,
+    "provider_symbol": "LEVE3.SA"
+   },
+   "motivo": "AGO 467244, RCA 467284 e aviso 467314: dividendos complementares R$ 0,3594584889 + JCP R$ 0,1342398375 = 0,493698326, posição 29/04/2015, ex 30/04/2015; B3 idem. Yahoo aplicou só o JCP. Série B3 (serie_b3_20261002): adjusted_close 7.066164→7.665725 no segmento 0 (sem quebra na janela), volume 107700/176100, igual a correcoes.csv; eventos da série na janela = os do aviso. Recálculo independente pela COTAHIST e pelo aviso (P_saída/P_entrada × Π P_pré/(P_pré − D) − 1): 8.484957% contra 8.484957%. Pontas 2015-04-01/2015-06-30 e LEVE3.SA iguais às de retornos_formacao (v11a); COTAHIST LEVE3 BDI 02, fechamento 20.2→21.4, quantidade 107700/176100, quote_factor 1; marcas na janela: 2015-04-30 'ON EDJ NM' dist 172->173 (21.05→20.3). Documentos: 467244 (sha256 5ebe71fbadce0715… conferido); 467284 (sha256 f93c7c7cf1573d06… conferido); 467314 (sha256 08a03bd4979fe5f7… conferido)."
+  },
+  {
+   "id": "E03b-34",
+   "veredito": "confirmado",
+   "decisao_final": "b3_series",
+   "valor_final": {
+    "company_id": "BR_CVM_019879",
+    "formation_date": "2015-03-31",
+    "entry": "2015-04-01",
+    "exit": "2015-06-30",
+    "entry_adjusted": 12.817196124329012,
+    "exit_adjusted": 15.713793523005418,
+    "entry_volume": 961300,
+    "exit_volume": 392100,
+    "return": 0.225993062022217,
+    "provider_symbol": "LIGT3.SA"
+   },
+   "motivo": "AGO 463714/464698: dividendo R$ 157.422.432,59 = R$ 0,7719 por ação (arredondado; 0,7719281 exato), acionistas da AGO de 10/04/2015, ex 13/04/2015; B3 0,771928105 (|D|/pré-ex 1,9e-6). Série B3 (serie_b3_recuperadas_20261003): adjusted_close 12.817196→15.713794 no segmento 0 (sem quebra na janela), volume 961300/392100, igual a correcoes.csv; eventos da série na janela = os do aviso. Recálculo independente pela COTAHIST e pelo aviso (P_saída/P_entrada × Π P_pré/(P_pré − D) − 1): 22.599064% contra 22.599306%. Pontas 2015-04-01/2015-06-30 e LIGT3.SA iguais às de retornos_formacao (v11a); COTAHIST LIGT3 BDI 02, fechamento 14.56→16.93, quantidade 961300/392100, quote_factor 1; marcas na janela: 2015-04-13 'ON ED NM' dist 116->117 (14.97→15.0). Documentos: 463714 (sha256 d124c1a983831b10… conferido); 464698 (sha256 1dcb4a32945a9e3c… conferido)."
+  },
+  {
+   "id": "E03b-32",
+   "veredito": "confirmado",
+   "decisao_final": "documental",
+   "valor_final": {
+    "company_id": "BR_CVM_020770",
+    "formation_date": "2015-03-31",
+    "entry": "2015-04-01",
+    "exit": "2015-06-30",
+    "entry_adjusted": 20.93,
+    "exit_adjusted": 16.60843883728928,
+    "entry_volume": 445200,
+    "exit_volume": 862200,
+    "return": -0.2064768830726573,
+    "provider_symbol": "EZTC3.SA"
+   },
+   "motivo": "FR 468445: bonificação de 7,0433859136 novas ações por 100, data base 30/04/2015, ex 04/05/2015 (marca EDB, dist 107→108); as bonificadas só recebem os dividendos declarados a partir de 04/05/2015. Aviso 468533: dividendos de R$ 162.651.985,24 sobre 146.724.120 ações (antes da bonificação) = R$ 1,108556557 por ação; B3 idem (data com 30/04/2015). Documental: (14,48 × 1,07043385914 + 1,108556557)/20,93 − 1 = −20,6477 %. Pontas 2015-04-01/2015-06-30 e EZTC3.SA iguais às de retornos_formacao (v11a); COTAHIST EZTC3 BDI 02, fechamento 20.93→14.48, quantidade 445200/862200, quote_factor 1; marcas na janela: 2015-05-04 'ON EDB NM' dist 107->108 (19.15→16.9). Documentos: 467654 (sha256 bfff61194b979058… conferido); 468445 (sha256 b874a2d94308200f… conferido); 468533 (sha256 589e3b2a99168786… conferido)."
+  },
+  {
+   "id": "E03b-35",
+   "veredito": "confirmado",
+   "decisao_final": "b3_series",
+   "valor_final": {
+    "company_id": "BR_CVM_020257",
+    "formation_date": "2015-09-30",
+    "entry": "2015-10-01",
+    "exit": "2016-01-04",
+    "entry_adjusted": 6.231151424593119,
+    "exit_adjusted": 5.54963109730864,
+    "entry_volume": 485100,
+    "exit_volume": 593000,
+    "return": -0.1093730966952035,
+    "provider_symbol": "TAEE11.SA"
+   },
+   "motivo": "RCA 495839 e aviso 495872: por unit TAEE11, dividendos intercalares R$ 0,3200055492 + JCP R$ 0,2378825364 = 0,557888086, posição 18/12/2015, ex 21/12/2015; B3 typeStock UNT idem (ON/PN 0,1066685164 + 0,0792941788 por ação). Yahoo aplicou só os dividendos. Série B3 (serie_b3_20261002): adjusted_close 6.231151→5.549631 no segmento 0 (sem quebra na janela), volume 485100/593000, igual a correcoes.csv; eventos da série na janela = os do aviso. Recálculo independente pela COTAHIST e pelo aviso (P_saída/P_entrada × Π P_pré/(P_pré − D) − 1): -10.937310% contra -10.937310%. Pontas 2015-10-01/2016-01-04 e TAEE11.SA iguais às de retornos_formacao (v11a); COTAHIST TAEE11 BDI 02, fechamento 18.76→16.15, quantidade 485100/593000, quote_factor 1; marcas na janela: 2015-12-21 'UNT EDJ N2' dist 109->110 (16.7→16.15). Documentos: 495839 (sha256 d10d52cd3f316175… conferido); 495872 (sha256 e12b7e64e981f0e8… conferido)."
+  },
+  {
+   "id": "E03b-36",
+   "veredito": "confirmado",
+   "decisao_final": "documental",
+   "valor_final": {
+    "company_id": "BR_CVM_009393",
+    "formation_date": "2016-03-31",
+    "entry": "2016-04-01",
+    "exit": "2016-06-30",
+    "entry_adjusted": 1.76,
+    "exit_adjusted": 1.70578245451,
+    "entry_volume": 230500,
+    "exit_volume": 124700,
+    "return": -0.0308054235738636,
+    "provider_symbol": "PMAM3.SA"
+   },
+   "motivo": "Avisos 513568 e 518224 e ata 513635: dividendo mínimo de R$ 24.186.155,04 = R$ 0,07578245451 por ON, inscritos em 29/04/2016, ex 02/05/2016 (marca ED, dist 35→36). O pagamento de 24/06/2016 foi postergado (FR 521086). O verificador seguiu a cadeia até o pagamento (documentos RAD baixados só no scratchpad): FR 524353 (AGE de 18/07/2016 aprova o pagamento até 30/12/2016 com IGP-M desde 24/06/2016; sha256 3f773872c0de244f…), FR 543326 (30/12/2016, nova postergação; d59b7ee4c4cd2995…), FR 561462 (AGOE de 28/04/2017, até 31/12/2019 com IGP-M; 92168531723b2b87…) e aviso 728523 de 26/12/2019 (8ffcbe1159e1b414…): pagamento em 30/12/2019 de R$ 0,07578245451 + R$ 0,01075731949 de IGP-M = R$ 0,08653977400 por ação da posição de 29/04/2016. Isso explica o valor da B3 (0,086539774 = declarado + atualização), e o dividendo foi efetivamente pago. Pela convenção documental (valor do aviso, sem desconto nem atualização), (1,63 + 0,07578245451)/1,76 − 1 = −3,0805 %. Com o valor nominal pago depois, daria −2,4693 %, mas esse valor só se conhece em 2019 e embute 3,5 anos de IGP-M. A pendência do E03b (valor da B3 não explicado e pagamento não confirmado) fica resolvida, e a suspensão deixa de ser necessária. Pontas 2016-04-01/2016-06-30 e PMAM3.SA iguais às de retornos_formacao (v11a); COTAHIST PMAM3 BDI 02, fechamento 1.76→1.63, quantidade 230500/124700, quote_factor 1; marcas na janela: 2016-05-02 'ON ED NM' dist 35->36 (1.78→1.74). Documentos: 513568 (sha256 1f1232176012b4b4… conferido); 513635 (sha256 65466a52e53b4105… conferido); 518224 (sha256 4e3b3fa89105b959… conferido)."
+  },
+  {
+   "id": "E03b-03",
+   "veredito": "confirmado",
+   "decisao_final": "b3_series",
+   "valor_final": {
+    "company_id": "BR_CVM_020524",
+    "formation_date": "2016-03-31",
+    "entry": "2016-04-01",
+    "exit": "2016-06-30",
+    "entry_adjusted": 2.592626469481694,
+    "exit_adjusted": 2.4678481858740304,
+    "entry_volume": 771700,
+    "exit_volume": 1473600,
+    "return": -0.0481281376536315,
+    "provider_symbol": "EVEN3.SA"
+   },
+   "motivo": "Avisos 511724 (dividendo 0,160137233 por ON, data base 22/04/2016, ex 25/04) e 515494 (dividendo intercalar 0,010731501, data base 23/05/2016, ex 24/05); B3 idem. O texto da AGO 511723 tem 17 bytes (PDF imagem), coberto pelo aviso 511724. Parte da diferença do Yahoo vem do fechamento de entrada (−0,22 pp). Série B3 (serie_b3_20261002): adjusted_close 2.592626→2.467848 no segmento 0 (sem quebra na janela), volume 771700/1473600, igual a correcoes.csv; eventos da série na janela = os do aviso. Recálculo independente pela COTAHIST e pelo aviso (P_saída/P_entrada × Π P_pré/(P_pré − D) − 1): -4.812814% contra -4.812814%. Pontas 2016-04-01/2016-06-30 e EVEN3.SA iguais às de retornos_formacao (v11a); COTAHIST EVEN3 BDI 02, fechamento 4.22→3.84, quantidade 771700/1473600, quote_factor 1; marcas na janela: 2016-04-25 'ON ED NM' dist 109->110 (3.86→3.74); 2016-05-24 'ON ED NM' dist 110->111 (4.03→4.06). Documentos: 511724 (sha256 1bb41e8437bfb9cd… conferido); 515494 (sha256 dcb4e251225c9e49… conferido)."
+  },
+  {
+   "id": "E03b-37",
+   "veredito": "confirmado",
+   "decisao_final": "b3_series",
+   "valor_final": {
+    "company_id": "BR_CVM_019615",
+    "formation_date": "2018-03-31",
+    "entry": "2018-04-02",
+    "exit": "2018-07-02",
+    "entry_adjusted": 3.899124357655134,
+    "exit_adjusted": 3.612398736980354,
+    "entry_volume": 163400,
+    "exit_volume": 363600,
+    "return": -0.0735359004674608,
+    "provider_symbol": "GRND3.SA"
+   },
+   "motivo": "Avisos 612020 (JCP 0,432295823 + dividendo 0,065276669, corte 03/05/2018, ex 04/05) e 613600 (dividendo 0,301712708, corte 07/05, ex 08/05) e FR 612043 (desdobramento 1→3); B3: os três proventos e DESDOBRAMENTO 200 % (data com 30/05/2018); COTAHIST EB em 01/06/2018 (23,35→8,35); a série aplica razão 3 sem quebra. Série B3 (serie_b3_20261002): adjusted_close 3.899124→3.612399 no segmento 0 (sem quebra na janela), volume 163400/363600, igual a correcoes.csv; eventos da série na janela = os do aviso. Recálculo independente pela COTAHIST e pelo aviso (P_saída/P_entrada × Π P_pré/(P_pré − D) − 1): -7.353590% contra -7.353590%. Pontas 2018-04-02/2018-07-02 e GRND3.SA iguais às de retornos_formacao (v11a); COTAHIST GRND3 BDI 02, fechamento 26.76→8.01, quantidade 163400/363600, quote_factor 1; marcas na janela: 2018-05-04 'ON EDJ NM' dist 148->149 (26.33→25.35); 2018-05-08 'ON EDJ NM' dist 149->150 (24.99→24.95); 2018-06-01 'ON EB NM' dist 150->151 (23.35→8.35). Documentos: 612020 (sha256 c88c456b3f97e356… conferido); 612043 (sha256 8476f2d3571f7ba7… conferido); 613600 (sha256 63db568d774f6458… conferido)."
+  },
+  {
+   "id": "E03b-06",
+   "veredito": "confirmado",
+   "decisao_final": "manter",
+   "valor_final": {
+    "company_id": "BR_CVM_004030",
+    "formation_date": "2018-06-30",
+    "entry": "2018-07-02",
+    "exit": "2018-10-01",
+    "entry_adjusted": 4.679377555847168,
+    "exit_adjusted": 5.599614143371582,
+    "entry_volume": 7067500,
+    "exit_volume": 5022700,
+    "return": 0.19665790514691905,
+    "provider_symbol": "CSNA3.SA"
+   },
+   "motivo": "Aviso 638721 e FR 638790: dividendo de R$ 0,644874008 por ação, posição de 22/08/2018, ex 23/08/2018 (COTAHIST marca ED, dist 248→249, 9,45→8,41). FR 639318 (28/08: bloqueio judicial) e FR 639534 (29/08/2018: o Conselho CANCELA os dividendos, sem redução nem nova declaração). No IPE de 15/08 a 31/12/2018 não há nova declaração. A B3 não registra provento (a série quebra em unrecorded_cash_event) e o fator do Yahoo é constante. Retorno bruto da COTAHIST: 9,31/7,78 − 1 = 19,6658 %, igual ao Yahoo (19,665791 %; fechamentos do Yahoo = COTAHIST nas pontas). Manter confirmado. Pontas 2018-07-02/2018-10-01 e CSNA3.SA iguais às de retornos_formacao (v11a); COTAHIST CSNA3 BDI 02, fechamento 7.78→9.31, quantidade 7067500/5022700, quote_factor 1; marcas na janela: 2018-08-23 'ON ED' dist 248->249 (9.45→8.41). Documentos: 638721 (sha256 8719a91710b9091d… conferido); 638790 (sha256 9b57121f1019dc1f… conferido); 639318 (sha256 a2d7b142f5d919b9… conferido); 639534 (sha256 89bc655020a34d47… conferido). Volumes: quantidades da COTAHIST. A janela não ganha linha em correcoes.csv."
+  },
+  {
+   "id": "E03b-38",
+   "veredito": "confirmado",
+   "decisao_final": "b3_series",
+   "valor_final": {
+    "company_id": "BR_CVM_023825",
+    "formation_date": "2019-06-30",
+    "entry": "2019-07-01",
+    "exit": "2019-09-30",
+    "entry_adjusted": 11.122257818670011,
+    "exit_adjusted": 11.609050309678342,
+    "entry_volume": 1585500,
+    "exit_volume": 1269400,
+    "return": 0.043767416557382,
+    "provider_symbol": "MOVI3.SA"
+   },
+   "motivo": "Dois JCP distintos de R$ 20 mi: o do 1º tri (posição 28/06, ex 01/07/2019 = pregão de entrada, fora) e o do 2º tri (RCA 698162, posição 27/09, ex 30/09/2019 = pregão de saída), cujo valor por ação foi retificado para 0,067176371 (01/10) e 0,067174994 (aviso 714856, 07/10/2019) pelo aumento de capital; B3 0,067174994 (com 27/09). O JCP do 3º tri (713339) tem ex 04/10, depois da saída. A diferença para o Yahoo é de preço: o fechamento de entrada do Yahoo carrega um fator 0,98937 (o fator de 15/07/2019) sem marca nem mudança de distribuição na COTAHIST (só 01/07 e 30/09); +1,12 pp. O valor final do JCP só sai em 07/10/2019, depois da saída; é alvo, não preditor, então não há problema de PIT. Série B3 (serie_b3_20261002): adjusted_close 11.122258→11.609050 no segmento 1 (sem quebra na janela), volume 1585500/1269400, igual a correcoes.csv; eventos da série na janela = os do aviso. Recálculo independente pela COTAHIST e pelo aviso (P_saída/P_entrada × Π P_pré/(P_pré − D) − 1): 4.376742% contra 4.376742%. Pontas 2019-07-01/2019-09-30 e MOVI3.SA iguais às de retornos_formacao (v11a); COTAHIST MOVI3 BDI 02, fechamento 14.82→15.4, quantidade 1585500/1269400, quote_factor 1; marcas na janela: 2019-07-01 'ON EJ NM' dist 107->108 (14.9→14.82); 2019-09-30 'ON EJ NM' dist 108->109 (15.14→15.4). Documentos: 698162 (sha256 ecf48a11315e1cb5… conferido); 713507 (sha256 481740df30344dc9… conferido); 713509 (sha256 06cfd79dc4e48688… conferido); 714856 (sha256 7abff68cdaefcd13… conferido)."
+  },
+  {
+   "id": "E03b-07",
+   "veredito": "confirmado",
+   "decisao_final": "documental",
+   "valor_final": {
+    "company_id": "BR_CVM_005770",
+    "formation_date": "2020-12-31",
+    "entry": "2021-01-04",
+    "exit": "2021-03-31",
+    "entry_adjusted": 23.04,
+    "exit_adjusted": 22.8009525,
+    "entry_volume": 2500,
+    "exit_volume": 29900,
+    "return": -0.0103753255208332,
+    "provider_symbol": "EUCA3.SA"
+   },
+   "motivo": "RCA 819772 e FR 819775: JCP de R$ 0,20095250 por ON (0,22104781 por PN), posição de 06/01/2021, ex 07/01/2021 (marca EJ, dist 151→152); a B3 não registra o evento (a série quebra em unrecorded_cash_event) e o Yahoo o omite. Documental: (22,60 + 0,2009525)/23,04 − 1 = −1,0375 %. A liquidez é baixa (2.500 ações na entrada), mas positiva. Pontas 2021-01-04/2021-03-31 e EUCA3.SA iguais às de retornos_formacao (v11a); COTAHIST EUCA3 BDI 02, fechamento 23.04→22.6, quantidade 2500/29900, quote_factor 1; marcas na janela: 2021-01-07 'ON EJ N1' dist 151->152 (22.98→22.8). Documentos: 819772 (sha256 8c6441e9e2a56347… conferido); 819775 (sha256 b1df21f44f2e8441… conferido)."
+  },
+  {
+   "id": "E03b-04",
+   "veredito": "confirmado",
+   "decisao_final": "b3_series",
+   "valor_final": {
+    "company_id": "BR_CVM_002461",
+    "formation_date": "2021-12-31",
+    "entry": "2022-01-03",
+    "exit": "2022-03-31",
+    "entry_adjusted": 53.59781282381967,
+    "exit_adjusted": 48.79951951470349,
+    "entry_volume": 4600,
+    "exit_volume": 3500,
+    "return": -0.0895240506340911,
+    "provider_symbol": "CLSC4.SA"
+   },
+   "motivo": "Aviso 960936: JCP R$ 0,93383489043 por PN em duas parcelas de 0,46691744521, detentores em 30/03/2022, ex 31/03/2022 = pregão de saída; B3 traz as duas parcelas PN (0,46691744522 e 0,46691744521, que diferem no último dígito) e a série somou as duas (0,93383489043). Confirmado: aqui a deduplicação não errou. Série B3 (serie_b3_20261002): adjusted_close 53.597813→48.799520 no segmento 0 (sem quebra na janela), volume 4600/3500, igual a correcoes.csv; eventos da série na janela = os do aviso. Recálculo independente pela COTAHIST e pelo aviso (P_saída/P_entrada × Π P_pré/(P_pré − D) − 1): -8.952405% contra -8.952405%. Pontas 2022-01-03/2022-03-31 e CLSC4.SA iguais às de retornos_formacao (v11a); COTAHIST CLSC4 BDI 02, fechamento 68.0→60.98, quantidade 4600/3500, quote_factor 1; marcas na janela: 2022-03-31 'PN EJ N2' dist 118->119 (62.01→60.98). Documentos: 957894 (sha256 babc068d1c23c561… conferido); 960936 (sha256 bb9a9423606fba78… conferido)."
+  },
+  {
+   "id": "E03b-08",
+   "veredito": "confirmado",
+   "decisao_final": "documental",
+   "valor_final": {
+    "company_id": "BR_CVM_019623",
+    "formation_date": "2022-09-30",
+    "entry": "2022-10-03",
+    "exit": "2023-01-02",
+    "entry_adjusted": 20.35,
+    "exit_adjusted": 13.47695042045,
+    "entry_volume": 218300,
+    "exit_volume": 396900,
+    "return": -0.3377419940810811,
+    "provider_symbol": "DASA3.SA"
+   },
+   "motivo": "RCA 1043040 e aviso 1043041 (R$ 0,09687061422), retificados pelo aviso 1044523 para R$ 0,09695042045 (variação das ações em tesouraria), record date 26/12/2022, ex 27/12/2022 (marca EJ, dist 121→122). A B3 não registra o evento (unrecorded_cash_event) e o Yahoo o omite. Documental: (13,38 + 0,09695042045)/20,35 − 1 = −33,7742 %. Pontas 2022-10-03/2023-01-02 e DASA3.SA iguais às de retornos_formacao (v11a); COTAHIST DASA3 BDI 02, fechamento 20.35→13.38, quantidade 218300/396900, quote_factor 1; marcas na janela: 2022-12-27 'ON EJ NM' dist 121->122 (14.0→13.8). Documentos: 1043040 (sha256 d171a60f26e0af23… conferido); 1043041 (sha256 17842cd9af9cb1bc… conferido); 1044523 (sha256 ee9c41c99902d727… conferido)."
+  },
+  {
+   "id": "E03b-05",
+   "veredito": "confirmado",
+   "decisao_final": "documental",
+   "valor_final": {
+    "company_id": "BR_CVM_002461",
+    "formation_date": "2023-06-30",
+    "entry": "2023-07-03",
+    "exit": "2023-10-02",
+    "entry_adjusted": 59.0,
+    "exit_adjusted": 66.011910794,
+    "entry_volume": 24700,
+    "exit_volume": 5500,
+    "return": 0.1188459456610169,
+    "provider_symbol": "CLSC4.SA"
+   },
+   "motivo": "Aviso 1145657: JCP de R$ 1,311910794 por PN (R$ 48.750.648,52 no total), em duas parcelas de 0,655955397, detentores em 29/09/2023, ex 02/10/2023 = pregão de saída (marca EJ, dist 126→127). A B3 traz dois registros PN idênticos de 0,655955397 e a série contou um: parcela, não duplicata. O JCP com data com 30/06/2023 tem ex em 03/07 = pregão de entrada, fora. Documental: (64,70 + 1,311910794)/59,00 − 1 = 11,8846 %. Pontas 2023-07-03/2023-10-02 e CLSC4.SA iguais às de retornos_formacao (v11a); COTAHIST CLSC4 BDI 02, fechamento 59.0→64.7, quantidade 24700/5500, quote_factor 1; marcas na janela: 2023-07-03 'PN EJ N2' dist 125->126 (59.0→59.0); 2023-10-02 'PN EJ N2' dist 126->127 (65.85→64.7). Documentos: 1145112 (sha256 69cfb888595efd93… conferido); 1145657 (sha256 e8f9c239a8c5e759… conferido)."
+  },
+  {
+   "id": "E03b-39",
+   "veredito": "confirmado",
+   "decisao_final": "remetida_E10",
+   "valor_final": "sem linha no E03b; a correção (ou a suspensão) cabe ao E10 (janelas_reconstrucao.csv). Retorno v11a (Yahoo) -0.7593%; proventos conferidos aqui.",
+   "motivo": "Subscrição na janela (REDE1, ex 22/12/2025, marca ES). Provento conferido: RCA 1441159 e aviso 1441171, dividendo de R$ 0,07581776 por ação (R$ 160 mi), posição de 11/11/2025, ex 12/11/2025 (marca ED); a B3 (recuperadas) tem o mesmo valor. O E10 decide 'corrigir' para 2,1504 % com o mesmo provento: coerente. Pontas 2025-10-01/2026-01-02 e REDE3.SA iguais às de retornos_formacao (v11a); COTAHIST REDE3 BDI 02, fechamento 6.32→6.2, quantidade 5500/900, quote_factor 1; marcas na janela: 2025-11-12 'ON ED' dist 132->133 (6.4→6.38); 2025-12-22 'ON ES' dist 133->134 (6.19→6.19). Documentos: 1441159 (sha256 1c75d6b6543e0924… conferido); 1441171 (sha256 bc05de3104f69230… conferido)."
+  },
+  {
+   "id": "E03b-40",
+   "veredito": "confirmado",
+   "decisao_final": "remetida_E10",
+   "valor_final": "sem linha no E03b; a correção (ou a suspensão) cabe ao E10 (janelas_reconstrucao.csv). Retorno v11a (Yahoo) 16.9656%; proventos conferidos aqui.",
+   "motivo": "Subscrição na janela (VULC1, ex 05/11/2025, marca EDS, dist 176→178). Proventos conferidos: 1413734 (intercalares de 0,125 com ex 21/10 e 18/11; a 3ª parcela, prevista para ex 16/12, foi antecipada para ex 28/11 pelo 1437759), 1437759/1439786 (R$ 2,20, ex 05/11). O E03b deixou sem aviso o dividendo da B3 de R$ 0,65 (data com 22/12, ex 23/12/2025, marca ED, dist 180→181). O verificador o confirmou no aviso de 17/12/2025, protocolo 1458809 (dividendos intercalares de R$ 0,65 por ação, corte 22/12, ex 23/12, pagamento 30/12; o 'novo aumento de capital' é capitalização sem emissão de ações; sha256 c7eb4ae757ae2690…), e no aviso 1460745, de 23/12/2025, que mantém R$ 0,65 (05b628c366448ef1…). Os documentos foram baixados só no scratchpad. Com isso, os cinco proventos que o E10 usa (3,225 no total; 'corrigir', 21,1470 %) ficam documentados. Pontas 2025-10-01/2026-01-02 e VULC3.SA iguais às de retornos_formacao (v11a); COTAHIST VULC3 BDI 02, fechamento 19.93→19.91, quantidade 864100/1011000, quote_factor 1; marcas na janela: 2025-10-21 'ON ED NM' dist 175->176 (20.9→20.85); 2025-11-05 'ON EDS NM' dist 176->178 (23.04→20.23); 2025-11-18 'ON ED NM' dist 178->179 (20.05→20.18); 2025-11-28 'ON ED NM' dist 179->180 (20.46→20.4); 2025-12-23 'ON ED NM' dist 180->181 (19.98→19.78). Documentos: 1413734 (sha256 9d8044c2a7b802bd… conferido); 1434244 (sha256 987a02b13850d548… conferido); 1437759 (sha256 82df728f4c3ba6a8… conferido); 1439786 (sha256 e9e9c988ae979460… conferido)."
+  }
+ ],
+ "lacunas": [
+  "E10 x E03b: o resultado.json do E10 decide 'manter' (Yahoo) a ABEV3 2014-03-31 (−7,5046 %, com R$ 0,07 de dividendo omitido; preço + proventos −7,0760 %, com direito −7,0718 %) e a DXCO3 2011-12-31 (Yahoo com JCP líquido; efeito de 0,004 pp). Pela regra do E03b, as duas devem ser corrigidas pelo E10 ou suspensas. A verificação do E10 ainda está em andamento (esqueleto).",
+  "Documentos baixados só no scratchpad, porque esta verificação só grava dois arquivos: PMAM3 (FR 524353, FR 543326, FR 561462 e aviso 728523 de 26/12/2019, que confirma o pagamento com IGP-M) e VULC3 (avisos 1458809 e 1460745, R$ 0,65 com ex 23/12/2025). Para a fonte ficar no tema, convém baixá-los para E03b/fontes com baixar_documentos.py. Os sha256 estão nos motivos.",
+  "Convenções diferentes entre tipos: b3_series reinveste o provento no ex e documental não. Nas documentais com provento relevante, a diferença é de 0,16 pp (EQTL3 2012: 10,28 % contra 10,44 %) e de 0,28 pp (CMIG3 2014: 15,07 % contra 15,36 %). Segue a regra do projeto e não é erro, mas mistura as duas convenções na mesma base.",
+  "Unidade de volume em correcoes_v11.parquet: as linhas b3_series e as do E03b usam a quantidade de ações (volume da série B3 e quantity da COTAHIST); as documentais do E02 e as OPAs usam o volume financeiro. A formação só exige volume positivo, mas qualquer filtro de liquidez sobre essas colunas teria de harmonizar as unidades. Tipos também diferem: o E03b grava int64 e o v11 grava float64 (inócuo no concat).",
+  "PETR3 2013: B3 0,275224 contra comunicado 0,276068 (|D|/pré-ex 4,4e-5). Passa na tolerância; o efeito é de 0,004 pp.",
+  "fontes.json: os protocolos 321105 (FR) e 321118 (RCA, 'eleição de novo administrador') da DXCO3 têm o mesmo sha256 (6d0ea26e1fa97b66…): o RAD devolveu o mesmo PDF para os dois. Não muda nada, porque o FR traz o JCP, mas o 321118 não é um documento independente.",
+  "MOVI3 2019: o valor final do JCP (0,067174994) só foi divulgado em 07/10/2019, depois da saída. Como é alvo, não preditor, não há vazamento.",
+  "Herdadas do E03b, fora deste escopo: varredura das quebras unrecorded_stock_event (bonificações em outra classe, como a CMIG3 2013-12) e cruzamento de proventos_repetidos.csv com os avisos em outras correções b3_series. Esta verificação confirmou subcontagem em EQTL3 2012, CMIG3 2014 e CLSC4 2023, duplicata em EUCA4 2011 e parcelas somadas certo em CLSC4 2022."
+ ],
+ "parecer": "Resultado do E03b confirmado nas 40 decisões, sem refutação. Decisões finais: {'b3_series': 26, 'documental': 9, 'remetida_E10': 4, 'manter': 1}. Mecânica: os sha256 dos 110 arquivos de fontes.json conferem (sem arquivo faltando ou fora da lista). correcoes.csv e correcoes.parquet são idênticos (35 linhas, sem chave repetida). Nenhuma chave cruza com correcoes_v11.parquet (101 linhas), e as 4 remetidas e a Fictor também não estão lá. Entry, exit e provider_symbol das 40 janelas e o retorno Yahoo de origem batem com retornos_formacao.parquet (v11a), com uma linha por chave. b3_series (26): entry_adjusted, exit_adjusted, volumes e segmentos iguais à série B3, segmento único e sem quebra; os eventos da série na janela são exatamente os dos avisos. O retorno recalculado pela COTAHIST e pelos avisos (reinvestido no ex) bate até 1e-9, salvo a PETR3 (0,004 pp, dentro da tolerância). Documentais (9): entrada igual ao fechamento bruto da COTAHIST e saída igual a fechamento bruto × (1 + bonificação) + ações de outra classe ao fechamento + proventos do aviso; recálculo idêntico. As datas ex dos avisos coincidem com as marcas e as mudanças de distribuição da COTAHIST. Casos sensíveis: CSNA3 2018 com cancelamento integral, manter (19,67 %); CMIG3 2013-09, bonificação de 30,765323033 % em PN para todos os acionistas, −24,21 % → −0,58 %; PMAM3 2016, documental com R$ 0,07578245451, agora com o pagamento confirmado em 30/12/2019 e o valor da B3 explicado pelo IGP-M, sem necessidade de suspensão; CLSC4 2023, CMIG3 2014 e EQTL3 2012, parcelas subcontadas pela série; MOVI3 2019 e RADL3 2013, correções de preço do Yahoo e não de provento. As quatro remetidas ao E10 estão corretas como remessa, e os proventos delas estão conferidos (o R$ 0,65 da VULC3 foi documentado aqui). Falta o E10 deixar de manter o Yahoo na ABEV3 2014 e na DXCO3 2011 (ver lacunas). Valores finais: os de correcoes.csv, sem alteração."
+}

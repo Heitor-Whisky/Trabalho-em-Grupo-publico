@@ -1,0 +1,459 @@
+{
+ "schema_version": 1,
+ "version": "e06-documentary-period-metadata-proposal-20261004",
+ "escopo": "RNI 81209 e Schulz 91218: coluna PENÚLTIMO com DT_INI_EXERC errado na fonte; valores e escopo inalterados",
+ "propostas": [
+  {
+   "company_id": "BR_CVM_020451",
+   "empresa": "RNI NEGÓCIOS IMOBILIÁRIOS S.A.",
+   "document_key": "BR_CVM_020451|DFP|2018-12-31|1|81209",
+   "formacao_afetada": "2019-03-31",
+   "evidence_available_date": "2019-03-14",
+   "conhecida_na_formacao": true,
+   "campo": "economic_starts (inventário de documentos) e start_date das contas PENÚLTIMO",
+   "de": "2017-12-01",
+   "para": "2017-01-01",
+   "economic_starts_atual": [
+    "2017-12-01",
+    "2018-01-01"
+   ],
+   "economic_starts_proposto": [
+    "2017-01-01",
+    "2018-01-01"
+   ],
+   "documento_anterior": "BR_CVM_020451|DFP|2017-12-31|2|72315",
+   "economic_starts_documento_anterior": [
+    "2016-01-01",
+    "2017-12-01"
+   ],
+   "regras_de_conta_ja_aprovadas": {
+    "arquivo": "data/audits/v10b_20260930/documentary_metadata_v2.json",
+    "quantidade": 54,
+    "por_documento": {
+     "BR_CVM_020451|DFP|2018-12-31|1|81209": 27,
+     "BR_CVM_020451|DFP|2017-12-31|2|72315": 27
+    },
+    "evidence_available_date": [
+     "2018-11-07",
+     "2019-03-14"
+    ],
+    "rule_ids": [
+     "dfp-annual-start-019d3aef4242fb7ffbb1",
+     "dfp-annual-start-136b4ecd0ed0ca5cfce9",
+     "dfp-annual-start-15ea1c7cc4a4fe6a8490",
+     "dfp-annual-start-16d91d7f48cbba163252",
+     "dfp-annual-start-177f396851c0c55e8405",
+     "dfp-annual-start-23e7566428c08d10a6e6",
+     "dfp-annual-start-26d148b4b89dd453f34b",
+     "dfp-annual-start-2878095808ef9735d432",
+     "dfp-annual-start-2dbcac580ff0397d1d99",
+     "dfp-annual-start-2ea7ef0326839d7f8644",
+     "dfp-annual-start-34ed582d51da2b8c4810",
+     "dfp-annual-start-39f1c8938fcf51432530",
+     "dfp-annual-start-3db6dc3b54e6fe77feb6",
+     "dfp-annual-start-3e2afe77b934dd83ec97",
+     "dfp-annual-start-41ed73b7998960d993a9",
+     "dfp-annual-start-52db64837c325a86358a",
+     "dfp-annual-start-59e12d1b24f720643f3e",
+     "dfp-annual-start-699c00ab3136d254b1f0",
+     "dfp-annual-start-6b545d62cd19514e17cf",
+     "dfp-annual-start-6b719568d3524320c602",
+     "dfp-annual-start-6f1310f18f92b20a34ef",
+     "dfp-annual-start-704f7803c70127e5aff4",
+     "dfp-annual-start-7959f5c9ca0b7e9bb4fe",
+     "dfp-annual-start-7b4c346451b0c3572e12",
+     "dfp-annual-start-7c3d5ae70bd11fafaebb",
+     "dfp-annual-start-8274ebb7df087ad7d3c7",
+     "dfp-annual-start-8aa0c02e6853409905f9",
+     "dfp-annual-start-9144cf16cd3a4ed22e17",
+     "dfp-annual-start-9374fe6754bfe16ccabc",
+     "dfp-annual-start-93851bce046e9c8b2216",
+     "dfp-annual-start-94743015006ed3d250ec",
+     "dfp-annual-start-974dbf28d63f729619fc",
+     "dfp-annual-start-9ba2625871fa6103cc92",
+     "dfp-annual-start-a0cc7fd41dd79f29bd57",
+     "dfp-annual-start-a21ae3e6017632d925ee",
+     "dfp-annual-start-a4d7347531894a3ddbcb",
+     "dfp-annual-start-a60f5f688b8b4be5fa79",
+     "dfp-annual-start-a64d41cccc61aa285e22",
+     "dfp-annual-start-ab70daf2e35c84c19143",
+     "dfp-annual-start-b3610e757e80c59c464a",
+     "dfp-annual-start-b8cabc06360c9b9d61ba",
+     "dfp-annual-start-bc773fb7d797b4d74eb1",
+     "dfp-annual-start-c7045e8868bcd8cf7fd9",
+     "dfp-annual-start-d038749325e555a2b676",
+     "dfp-annual-start-d82a609699fac642ae8c",
+     "dfp-annual-start-dbbf66af0f778c15a4ae",
+     "dfp-annual-start-ebfa9e2c4c78f089de5f",
+     "dfp-annual-start-ec09ab9a583748752e9f",
+     "dfp-annual-start-ecafbc8fe5774635bd9e",
+     "dfp-annual-start-ef78a1ffb024d69d5bbc",
+     "dfp-annual-start-f441b538ee0d48680425",
+     "dfp-annual-start-f600c3184a38fccd9a46",
+     "dfp-annual-start-f83046349f101aa85df7",
+     "dfp-annual-start-fbff6896c6d63d13655e"
+    ]
+   },
+   "contas_candidatas_com_inicio_errado": 54,
+   "contas_sem_regra_aprovada": 0,
+   "regras_novas_formato_catalogo": [],
+   "evidencia_aritmetica": [
+    {
+     "teste": "T1 ITR do exercício começam em 01/01",
+     "resultado": true,
+     "detalhe": "inícios acumulados nos ITR de 2017: ['2017-01-01']"
+    },
+    {
+     "teste": "T2a DFC saldo inicial = caixa do balanço em 2016-12-31",
+     "resultado": true,
+     "detalhe": "6.05.01 = 199814.0000000000; 1.01.01 em 2016-12-31 = 199814.0000000000; 1.01.02 = 0E-10; confere com 1.01.01"
+    },
+    {
+     "teste": "T2b DFC saldo final = caixa do balanço em 2017-12-31",
+     "resultado": true,
+     "detalhe": "6.05.02 = 98072.0000000000; 1.01.01 em 2017-12-31 = 98072.0000000000; 1.01.02 = 0E-10; confere com 1.01.01"
+    },
+    {
+     "teste": "T2c variação = final - inicial",
+     "resultado": true,
+     "detalhe": "6.05 = -101742.0000000000"
+    },
+    {
+     "teste": "T3 DFC lucro (6.01.01.01) = DRE 3.11 na mesma janela",
+     "resultado": true,
+     "detalhe": "6.01.01.01 = -93669.0000000000; 3.11 = -93669.0000000000"
+    },
+    {
+     "teste": "T4a DMPL saldo inicial = PL do balanço em 2016-12-31",
+     "resultado": true,
+     "detalhe": "5.01 = 754110.0000000000; 2.03 em 2016-12-31 = 754110.0000000000"
+    },
+    {
+     "teste": "T4b DMPL saldo final = PL do balanço em 2017-12-31",
+     "resultado": true,
+     "detalhe": "5.07 = 650031.0000000000; 2.03 em 2017-12-31 = 650031.0000000000"
+    },
+    {
+     "teste": "T5 receita anual - 9M = trimestre de ordem de grandeza comparável",
+     "resultado": true,
+     "detalhe": "4º tri implícito = 72954.0000000000; média dos trimestres dos ITR = 72254; razão = 1.010"
+    },
+    {
+     "teste": "T6 coluna ÚLTIMO da DFP anterior repete o mesmo valor (o erro de DT_INI está nas duas)",
+     "resultado": true,
+     "detalhe": "comparativo: receita 289715.0000000000, lucro -93669.0000000000, início declarado ['2017-12-01']; DFP anterior: receita 289715.0000000000, lucro -93669.0000000000, início declarado ['2017-12-01']"
+    }
+   ],
+   "efeito_base_v9": [
+    {
+     "reference_date": "2018-12-31",
+     "formation_date": "2019-03-31",
+     "included_main": true,
+     "revenue_ytd_same_doc": 182606000.0,
+     "revenue_ytd_same_doc_prior_year": 289715000.0,
+     "revenue_growth_pct": -36.97047098010113,
+     "revenue_growth_months": 12.0,
+     "revenue_growth_comparative_months": 1.0,
+     "revenue_growth_expected_months": 12.0,
+     "revenue_growth_period_irregular": true,
+     "revenue_growth_prior_base_assets_pct": 291.74824212406963,
+     "revenue_growth_small_base": false
+    }
+   ],
+   "efeito_esperado": "revenue_growth_comparative_months passa a 12; revenue_growth_period_irregular passa a False; revenue_growth_pct inalterado (o valor já era anual sobre anual); revenue_growth_prior_base_assets_pct recalculado com 12 meses."
+  },
+  {
+   "company_id": "BR_CVM_014664",
+   "empresa": "SCHULZ S.A.",
+   "document_key": "BR_CVM_014664|DFP|2019-12-31|1|91218",
+   "formacao_afetada": "2020-03-31",
+   "evidence_available_date": "2020-02-27",
+   "conhecida_na_formacao": true,
+   "campo": "economic_starts (inventário de documentos) e start_date das contas PENÚLTIMO",
+   "de": "2018-01-31",
+   "para": "2018-01-01",
+   "economic_starts_atual": [
+    "2018-01-31",
+    "2019-01-01"
+   ],
+   "economic_starts_proposto": [
+    "2018-01-01",
+    "2019-01-01"
+   ],
+   "documento_anterior": "BR_CVM_014664|DFP|2018-12-31|2|81565",
+   "economic_starts_documento_anterior": [
+    "2017-01-01",
+    "2018-01-31"
+   ],
+   "regras_de_conta_ja_aprovadas": {
+    "arquivo": "data/audits/v10b_20260930/documentary_metadata_v2.json",
+    "quantidade": 62,
+    "por_documento": {
+     "BR_CVM_014664|DFP|2019-12-31|1|91218": 31,
+     "BR_CVM_014664|DFP|2018-12-31|2|81565": 31
+    },
+    "evidence_available_date": [
+     "2019-11-13",
+     "2020-02-27"
+    ],
+    "rule_ids": [
+     "dfp-annual-start-0978734273d2a93e19b9",
+     "dfp-annual-start-12b8c226835f0dcfc33f",
+     "dfp-annual-start-18dee2a6ecd88f690de6",
+     "dfp-annual-start-191373c30248feb707f6",
+     "dfp-annual-start-212a9f3bcee6f49a6b39",
+     "dfp-annual-start-224e7d43de5161df8aed",
+     "dfp-annual-start-2d6950ce8f668e0c342c",
+     "dfp-annual-start-2d73df240562cf69a75e",
+     "dfp-annual-start-2ee0f680d47995ff4922",
+     "dfp-annual-start-2f35eae8b2b2a7bf6153",
+     "dfp-annual-start-2fc5525098d33e01875b",
+     "dfp-annual-start-3dd3685ce38a4b1a1e3d",
+     "dfp-annual-start-40190b1d25e177e24567",
+     "dfp-annual-start-50ececa934fe8adc7d20",
+     "dfp-annual-start-517eca640abe8daaced1",
+     "dfp-annual-start-594719c843eb70378f06",
+     "dfp-annual-start-5a16d886a323b95aea1f",
+     "dfp-annual-start-5a2ee3eb16ad20c2374c",
+     "dfp-annual-start-5a4b9c5f9a93b715837f",
+     "dfp-annual-start-5c071d6808d67a3006c5",
+     "dfp-annual-start-61ce7a41f4652a4ee6a7",
+     "dfp-annual-start-6af063c50d83cfd1bc80",
+     "dfp-annual-start-6ec966418e763a4f3995",
+     "dfp-annual-start-6f6589fc18066533a498",
+     "dfp-annual-start-70613e2177a23490ab52",
+     "dfp-annual-start-7254d7cd3433ec8e33d4",
+     "dfp-annual-start-73671a10dba437791631",
+     "dfp-annual-start-7480ece3442f0bda2c0b",
+     "dfp-annual-start-74f5ebb1152e6324e12c",
+     "dfp-annual-start-7868e286353aace72077",
+     "dfp-annual-start-79281b4b3423ca0cee9e",
+     "dfp-annual-start-7c2b91a15eaf93429eae",
+     "dfp-annual-start-873d7f21fe1af81221de",
+     "dfp-annual-start-8b4bc9174fc6c0dbad41",
+     "dfp-annual-start-8d74c3aa57562d857404",
+     "dfp-annual-start-9476d0d4497c5164ae09",
+     "dfp-annual-start-964ae23a90c0ab3c0fef",
+     "dfp-annual-start-978e6801b6b0d5f60f15",
+     "dfp-annual-start-991afaff599ee4868824",
+     "dfp-annual-start-9bd028ad9e983391c7ad",
+     "dfp-annual-start-9bdf20c4d910a7afa56e",
+     "dfp-annual-start-a697a35067df843a5aaa",
+     "dfp-annual-start-a6f9a2598678ce851cd2",
+     "dfp-annual-start-ac3aba19aea8ad2fb99a",
+     "dfp-annual-start-ba4ed378d4d7991e3bb2",
+     "dfp-annual-start-bbcffddcf5b380996f71",
+     "dfp-annual-start-be2818c0b03bf9b45a35",
+     "dfp-annual-start-c9df576e27b495c036bd",
+     "dfp-annual-start-cb4687e34a1d3dcdfde5",
+     "dfp-annual-start-d1635a9d2c93e78fa780",
+     "dfp-annual-start-d32ec9468cfe0b66d717",
+     "dfp-annual-start-d758abf246d3165f79b3",
+     "dfp-annual-start-e13b6025d06cc5d6974e",
+     "dfp-annual-start-e29db095385b7abc8860",
+     "dfp-annual-start-e39371f13377d0cc833a",
+     "dfp-annual-start-e79ac769c80d107dd46b",
+     "dfp-annual-start-ea3c95a111bd2ae0c633",
+     "dfp-annual-start-f52423a698c278311a0b",
+     "dfp-annual-start-f71b148b52dcd201f925",
+     "dfp-annual-start-f8818e245e049bb7b250",
+     "dfp-annual-start-fc677aa9c5ad711de8c6",
+     "dfp-annual-start-fcef26932b786cfd4537"
+    ]
+   },
+   "contas_candidatas_com_inicio_errado": 66,
+   "contas_sem_regra_aprovada": 4,
+   "regras_novas_formato_catalogo": [
+    {
+     "rule_id": "e06-dfp-annual-start-46172e6a8cd9e275ddb9",
+     "match": {
+      "canonical_id": "46172e6a8cd9e275ddb9726bac08f0d48791f7f242d332b4618311dee1fcb0eb",
+      "company_id": "BR_CVM_014664",
+      "document_key": "BR_CVM_014664|DFP|2018-12-31|2|81565",
+      "filing_version": 2,
+      "statement_type": "DFC_MI",
+      "account_code": "6.02.01",
+      "consolidated": true,
+      "currency": "REAL",
+      "scale": "MIL",
+      "exercise_order": "ÚLTIMO",
+      "start_date": "2018-01-31",
+      "end_date": "2018-12-31"
+     },
+     "changes": {
+      "start_date": "2018-01-01"
+     },
+     "status": "pending",
+     "reason": "DT_INI_EXERC da coluna anual errado na fonte; janela anual comprovada por identidades da DFC e da DMPL (E06). Valor, conta e escopo inalterados.",
+     "source": {
+      "uri": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2019.zip",
+      "local_file": "data\\research\\round3\\raw\\dfp_cia_aberta_2019.zip",
+      "sha256": "bc82a1162b44686e8953b521e3424a5938b6661ff4655f832db4ea9488296a0d",
+      "locator": "E06 c_rni_schulz/testes_aritmeticos.csv (T2-T4)",
+      "availability_basis": "Recebimento CVM do próprio documento"
+     },
+     "evidence_available_date": "2020-02-27",
+     "reviewed_at": "2026-10-04"
+    },
+    {
+     "rule_id": "e06-dfp-annual-start-dcd9ff58dbdc5f5fc116",
+     "match": {
+      "canonical_id": "dcd9ff58dbdc5f5fc1160bab0f335b2f7be147cbf8431d17e863399ef12048d1",
+      "company_id": "BR_CVM_014664",
+      "document_key": "BR_CVM_014664|DFP|2019-12-31|1|91218",
+      "filing_version": 1,
+      "statement_type": "DFC_MI",
+      "account_code": "6.02.01",
+      "consolidated": false,
+      "currency": "REAL",
+      "scale": "MIL",
+      "exercise_order": "PENÚLTIMO",
+      "start_date": "2018-01-31",
+      "end_date": "2018-12-31"
+     },
+     "changes": {
+      "start_date": "2018-01-01"
+     },
+     "status": "pending",
+     "reason": "DT_INI_EXERC da coluna anual errado na fonte; janela anual comprovada por identidades da DFC e da DMPL (E06). Valor, conta e escopo inalterados.",
+     "source": {
+      "uri": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2019.zip",
+      "local_file": "data\\research\\round3\\raw\\dfp_cia_aberta_2019.zip",
+      "sha256": "bc82a1162b44686e8953b521e3424a5938b6661ff4655f832db4ea9488296a0d",
+      "locator": "E06 c_rni_schulz/testes_aritmeticos.csv (T2-T4)",
+      "availability_basis": "Recebimento CVM do próprio documento"
+     },
+     "evidence_available_date": "2020-02-27",
+     "reviewed_at": "2026-10-04"
+    },
+    {
+     "rule_id": "e06-dfp-annual-start-a54ce3f258587b91579c",
+     "match": {
+      "canonical_id": "a54ce3f258587b91579ccd30b50f72d1f2fc93c2704230496d7fd4fa055b32af",
+      "company_id": "BR_CVM_014664",
+      "document_key": "BR_CVM_014664|DFP|2018-12-31|2|81565",
+      "filing_version": 2,
+      "statement_type": "DFC_MI",
+      "account_code": "6.02.01",
+      "consolidated": false,
+      "currency": "REAL",
+      "scale": "MIL",
+      "exercise_order": "ÚLTIMO",
+      "start_date": "2018-01-31",
+      "end_date": "2018-12-31"
+     },
+     "changes": {
+      "start_date": "2018-01-01"
+     },
+     "status": "pending",
+     "reason": "DT_INI_EXERC da coluna anual errado na fonte; janela anual comprovada por identidades da DFC e da DMPL (E06). Valor, conta e escopo inalterados.",
+     "source": {
+      "uri": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2019.zip",
+      "local_file": "data\\research\\round3\\raw\\dfp_cia_aberta_2019.zip",
+      "sha256": "bc82a1162b44686e8953b521e3424a5938b6661ff4655f832db4ea9488296a0d",
+      "locator": "E06 c_rni_schulz/testes_aritmeticos.csv (T2-T4)",
+      "availability_basis": "Recebimento CVM do próprio documento"
+     },
+     "evidence_available_date": "2020-02-27",
+     "reviewed_at": "2026-10-04"
+    },
+    {
+     "rule_id": "e06-dfp-annual-start-aab746a965108b0f9448",
+     "match": {
+      "canonical_id": "aab746a965108b0f94489cb37d20deef825072224b5ca2a9788452eb501cda15",
+      "company_id": "BR_CVM_014664",
+      "document_key": "BR_CVM_014664|DFP|2019-12-31|1|91218",
+      "filing_version": 1,
+      "statement_type": "DFC_MI",
+      "account_code": "6.02.01",
+      "consolidated": true,
+      "currency": "REAL",
+      "scale": "MIL",
+      "exercise_order": "PENÚLTIMO",
+      "start_date": "2018-01-31",
+      "end_date": "2018-12-31"
+     },
+     "changes": {
+      "start_date": "2018-01-01"
+     },
+     "status": "pending",
+     "reason": "DT_INI_EXERC da coluna anual errado na fonte; janela anual comprovada por identidades da DFC e da DMPL (E06). Valor, conta e escopo inalterados.",
+     "source": {
+      "uri": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2019.zip",
+      "local_file": "data\\research\\round3\\raw\\dfp_cia_aberta_2019.zip",
+      "sha256": "bc82a1162b44686e8953b521e3424a5938b6661ff4655f832db4ea9488296a0d",
+      "locator": "E06 c_rni_schulz/testes_aritmeticos.csv (T2-T4)",
+      "availability_basis": "Recebimento CVM do próprio documento"
+     },
+     "evidence_available_date": "2020-02-27",
+     "reviewed_at": "2026-10-04"
+    }
+   ],
+   "evidencia_aritmetica": [
+    {
+     "teste": "T1 ITR do exercício começam em 01/01",
+     "resultado": true,
+     "detalhe": "inícios acumulados nos ITR de 2018: ['2018-01-01']"
+    },
+    {
+     "teste": "T2a DFC saldo inicial = caixa do balanço em 2017-12-31",
+     "resultado": true,
+     "detalhe": "6.05.01 = 287701.0000000000; 1.01.01 em 2017-12-31 = 74923.0000000000; 1.01.02 = 212778.0000000000; confere com 1.01.01 + 1.01.02"
+    },
+    {
+     "teste": "T2b DFC saldo final = caixa do balanço em 2018-12-31",
+     "resultado": true,
+     "detalhe": "6.05.02 = 299123.0000000000; 1.01.01 em 2018-12-31 = 36021.0000000000; 1.01.02 = 263102.0000000000; confere com 1.01.01 + 1.01.02"
+    },
+    {
+     "teste": "T2c variação = final - inicial",
+     "resultado": true,
+     "detalhe": "6.05 = 11422.0000000000"
+    },
+    {
+     "teste": "T3 DFC lucro (6.01.01.01) = DRE 3.11 na mesma janela",
+     "resultado": true,
+     "detalhe": "6.01.01.01 = 70215.0000000000; 3.11 = 70215.0000000000"
+    },
+    {
+     "teste": "T4a DMPL saldo inicial = PL do balanço em 2017-12-31",
+     "resultado": true,
+     "detalhe": "5.01 = 487196.0000000000; 2.03 em 2017-12-31 = 487196.0000000000"
+    },
+    {
+     "teste": "T4b DMPL saldo final = PL do balanço em 2018-12-31",
+     "resultado": true,
+     "detalhe": "5.07 = 540706.0000000000; 2.03 em 2018-12-31 = 540706.0000000000"
+    },
+    {
+     "teste": "T5 receita anual - 9M = trimestre de ordem de grandeza comparável",
+     "resultado": true,
+     "detalhe": "4º tri implícito = 250506.0000000000; média dos trimestres dos ITR = 232027; razão = 1.080"
+    },
+    {
+     "teste": "T6 coluna ÚLTIMO da DFP anterior repete o mesmo valor (o erro de DT_INI está nas duas)",
+     "resultado": true,
+     "detalhe": "comparativo: receita 946587.0000000000, lucro 70215.0000000000, início declarado ['2018-01-31']; DFP anterior: receita 946587.0000000000, lucro 70215.0000000000, início declarado ['2018-01-31']"
+    }
+   ],
+   "efeito_base_v9": [
+    {
+     "reference_date": "2019-12-31",
+     "formation_date": "2020-03-31",
+     "included_main": true,
+     "revenue_ytd_same_doc": 1060404000.0,
+     "revenue_ytd_same_doc_prior_year": 946587000.0,
+     "revenue_growth_pct": 12.023934408564664,
+     "revenue_growth_months": 12.0,
+     "revenue_growth_comparative_months": 11.0,
+     "revenue_growth_expected_months": 12.0,
+     "revenue_growth_period_irregular": true,
+     "revenue_growth_prior_base_assets_pct": 73.90308122410978,
+     "revenue_growth_small_base": false
+    }
+   ],
+   "efeito_esperado": "revenue_growth_comparative_months passa a 12; revenue_growth_period_irregular passa a False; revenue_growth_pct inalterado (o valor já era anual sobre anual); revenue_growth_prior_base_assets_pct recalculado com 12 meses."
+  }
+ ],
+ "implementacao": "As regras de conta já existem e estão aprovadas, conhecidas na formação; o que falta é o inventário: revenue_growth_period (estimation_preparation.py) lê documents.economic_starts, que vem bruto do CSV. Na preparação dos documentos v11, derivar economic_starts/economic_ends depois de aplicar as regras aprovadas do catálogo conhecidas no corte (DocumentaryMetadata.apply_at_cutoff), ou aplicar esta correção de documento."
+}

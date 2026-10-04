@@ -15,7 +15,9 @@ variant=$1; code=$2; workers=${3:-4}; reint=${4:-1}; shift 2; [ $# -gt 0 ] && sh
 runs=${*:-pit restated icpc09}
 export PYTHONIOENCODING=utf-8 MKL_THREADING_LAYER=sequential PYTHONHASHSEED=0
 if [ "$code" = "base" ]; then export PYTHONPATH="$MOTOR_BASE"; cd "$MOTOR_BASE"; else unset PYTHONPATH; fi
-POLICY="$ROOT/data/audits/v10a_20260929/policy_B_v10a.json"; SCOPE="$ROOT/data/audits/heranca_escopo_final_B_20260926/scope_policy.json"
+POLICY="$ROOT/data/audits/v10a_20260929/policy_B_v10a.json"
+# Política de escopo: a v1 por padrão; a v11 passa a sua com SCOPE_POLICY (data/audits/v11_20261004/scope_policy_v11.json).
+SCOPE="${SCOPE_POLICY:-$ROOT/data/audits/heranca_escopo_final_B_20260926/scope_policy.json}"
 F=$("$PY" "$D/pastas.py" "$variant")  # pasta da variante (locais.json; padrão: aqui dentro)
 LOG="$F/memoria.log"; mkdir -p "$F"
 for run in $runs; do

@@ -1,0 +1,1293 @@
+{
+  "tema": "E03b_pendencias_proventos",
+  "resumo": "40 janelas pendentes do E03 (5 do E03-16b, 3 do E03-V01 a V03 e 32 do E03-17b, descontadas as 5 já decididas no E04) decididas pelos avisos aos acionistas, fatos relevantes e atas do RAD/CVM (110 documentos com sha256). b3_series: 26, documental: 9, manter: 1, remetida_E10: 4 (na base v9: b3_series: 15, documental: 8, manter: 1, remetida_E10: 2). Nenhuma suspensão foi necessária nas 36 janelas decididas aqui (todas tiveram fonte primária); as 4 remetidas ao E10 vão para suspensão se o E10 não as corrigir. Os 35 retornos corrigidos foram recalculados de forma independente pela COTAHIST e pelos valores dos avisos e aplicados pelas funções da formação junto com as 23 da v9 e as 15 do E03 (73 linhas, sem chave repetida, demais linhas inalteradas). Achados que mudam regras: (i) registros repetidos da B3 são parcelas ou duplicatas conforme o aviso, e a deduplicação da série B3 acerta só por coincidência (3 janelas subcontadas); (ii) a CSN cancelou o dividendo de 2018: o Yahoo estava certo; (iii) a bonificação da Cemig de 12/2013 em ações PN não é tratada nem pela B3 nem pelo Yahoo (-24,2 % passa a -0,58 %); (iv) nas parciais, a diferença costuma incluir barras do Yahoo divergentes da COTAHIST, que a série B3 corrige junto.",
+  "itens": [
+    {
+      "id": "E03b-01",
+      "pendencia_e03": "E03-16b",
+      "empresa": "EUCATEX SA IND E COMERCIO",
+      "company_id": "BR_CVM_005770",
+      "ticker": "EUCA4",
+      "data_formacao": "2011-09-30",
+      "janela": [
+        "2011-10-03",
+        "2012-01-02"
+      ],
+      "na_base_v9": false,
+      "achado": "Aviso e ata do CA de 22/12/2011: um único JCP de R$ 0,251415 por PN. Os dois registros iguais da B3 (mesmo código, valor e data com) são duplicata, não parcelas; a série B3 somou o valor uma vez, como o aviso. O Yahoo omitiu o JCP (fator constante).",
+      "decisao": "corrigir (b3_series)",
+      "correction_type": "b3_series",
+      "valor_original": 0.02236465416503286,
+      "valor_proposto": 0.06571987457712236,
+      "retorno_serie_b3": 0.06571987457712236,
+      "data_disponibilidade_evidencia": "2011-12-22",
+      "evidencias": [
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=315335&numSequencia=0&numVersao=0 -> fontes/EUCA4_2011-12-23_2011-12-22_315335_Reunião_da_Adm_1_Proposta_de_pagamento_de_ju.pdf (sha256 62614ea23967257c5e7faa0c3c72a778f4d4196c47e4f358f0935cbcbbe650cc, entregue em 2011-12-22)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=315341&numSequencia=0&numVersao=0 -> fontes/EUCA4_2011-12-23_2011-12-22_315341_Aviso_aos_Acio_Dividendos_Juros_sobre_Capital.pdf (sha256 425d4cbae979db711885713fe3be481c2d2c01ac6b589fe881904357cedc4893, entregue em 2011-12-22)",
+        "Proventos pelo aviso: 2011-12-26: R$ 0,251415000 (JCP de R$ 0,251415 por ação PN (R$ 0,228559 por ON), posição de 23/12/2011, ex em 26/12/2011)",
+        "Série B3 oficial: 2011-12-26: série 0,251415000, dif/pré-ex 0.0e+00 (situação comparavel)",
+        "Yahoo (valor equivalente ao fator implícito): 2011-12-26: R$ -0,000002",
+        "Autoconferência: COTAHIST EUCA4 entrada 6.26 (38300 ações), saída 6.4 (37200 ações); recálculo com reinvestimento 0.06571987457712303, sem reinvestimento 0.06252635782747618; diferença -6.661338147750939e-16; marcas: 2011-12-26 'PN  EJ  N1' dist 29->30 (linha 294380): ok"
+      ],
+      "criterio_fechamento_atendido": true,
+      "observacao": null
+    },
+    {
+      "id": "E03b-09",
+      "pendencia_e03": "E03-17b",
+      "empresa": "LIGHT SA",
+      "company_id": "BR_CVM_019879",
+      "ticker": "LIGT3",
+      "data_formacao": "2011-09-30",
+      "janela": [
+        "2011-10-03",
+        "2012-01-02"
+      ],
+      "na_base_v9": false,
+      "achado": "Aviso de 16/12/2011: R$ 1,0054 por ação; a B3 confere. O Yahoo aplica cerca de R$ 0,74.",
+      "decisao": "corrigir (b3_series)",
+      "correction_type": "b3_series",
+      "valor_original": 0.21659884233285465,
+      "valor_proposto": 0.22775569688752584,
+      "retorno_serie_b3": 0.22775569688752584,
+      "data_disponibilidade_evidencia": "2011-12-16",
+      "evidencias": [
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=314785&numSequencia=0&numVersao=0 -> fontes/LIGT3_2011-12-16_2011-12-16_314785_Aviso_aos_Acio_Dividendos_Juros_sobre_Capital.doc (sha256 671ae7b1b71a805c50d5670e0566f605fb75b95adc06c99b3efbd4899d4dce8f, entregue em 2011-12-16)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=315590&numSequencia=0&numVersao=0 -> fontes/LIGT3_2011-12-16_2011-12-27_315590_Reunião_da_Adm_Aditivo_Financiamento_de_Futur.doc (sha256 2f46f85e7462008ec0fc6b2471484695490adc71b07bfc5030ca110c7a4249f4, entregue em 2011-12-27)",
+        "Proventos pelo aviso: 2011-12-19: R$ 1,005400000 (dividendo de R$ 0,5800 + JCP de R$ 0,4254 por ação, data base 16/12/2011, ex em 19/12/2011)",
+        "Série B3 oficial: 2011-12-19: série 1,005400000, dif/pré-ex 7.5e-18 (situação comparavel)",
+        "Yahoo (valor equivalente ao fator implícito): 2011-12-19: R$ 0,742713",
+        "Autoconferência: COTAHIST LIGT3 entrada 24.07 (1121400 ações), saída 28.55 (539800 ações); recálculo com reinvestimento 0.2277556968875254, sem reinvestimento 0.22789364353967612; diferença 4.440892098500626e-16; marcas: 2011-12-19 'ON  EDJ NM' dist 109->110 (linha 288840): ok"
+      ],
+      "criterio_fechamento_atendido": true,
+      "observacao": null
+    },
+    {
+      "id": "E03b-12",
+      "pendencia_e03": "E03-17b",
+      "empresa": "NATURA COSMETICOS SA",
+      "company_id": "BR_CVM_019550",
+      "ticker": "NATU3",
+      "data_formacao": "2011-12-31",
+      "janela": [
+        "2012-01-02",
+        "2012-04-02"
+      ],
+      "na_base_v9": false,
+      "achado": "Ata do CA de 15/02/2012: R$ 1,14634460 por ação; a B3 confere. O Yahoo aplica cerca da metade (R$ 0,573).",
+      "decisao": "corrigir (b3_series)",
+      "correction_type": "b3_series",
+      "valor_original": 0.10308774771671025,
+      "valor_proposto": 0.11880651714408952,
+      "retorno_serie_b3": 0.11880651714408952,
+      "data_disponibilidade_evidencia": "2012-02-16",
+      "evidencias": [
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=321033&numSequencia=0&numVersao=0 -> fontes/NATU3_2012-02-24_2012-02-16_321033_Reunião_da_Adm_Recomendar_a_aprovação_em_AGO.pdf (sha256 21171d5da174084f1099523de4aa435102cdc8198d4d0e559cd70aaf57181eff, entregue em 2012-02-16)",
+        "Proventos pelo aviso: 2012-02-27: R$ 1,146344600 (dividendo de R$ 1,09117684 + JCP de R$ 0,05516776 por ação, registrados em 24/02/2012, ex em 27/02/2012)",
+        "Série B3 oficial: 2012-02-27: série 1,146344600, dif/pré-ex 0.0e+00 (situação comparavel)",
+        "Yahoo (valor equivalente ao fator implícito): 2012-02-27: R$ 0,573169",
+        "Autoconferência: COTAHIST NATU3 entrada 36.9 (414800 ações), saída 40.14 (1218100 ações); recálculo com reinvestimento 0.11880651714408952, sem reinvestimento 0.1188711273712737; diferença 0.0; marcas: 2012-02-27 'ON  EDJ NM' dist 118->119 (linha 47441): ok"
+      ],
+      "criterio_fechamento_atendido": true,
+      "observacao": null
+    },
+    {
+      "id": "E03b-11",
+      "pendencia_e03": "E03-17b",
+      "empresa": "EQUATORIAL ENERGIA S/A",
+      "company_id": "BR_CVM_020010",
+      "ticker": "EQTL3",
+      "data_formacao": "2011-12-31",
+      "janela": [
+        "2012-01-02",
+        "2012-04-02"
+      ],
+      "na_base_v9": false,
+      "achado": "Ata da AGO/E de 19/03/2012: R$ 0,46 por ação, ex em 20/03/2012, em até três parcelas. A B3 registra três parcelas de R$ 0,153333 (= 0,46) e a série somou duas (R$ 0,306667); o Yahoo aplica uma (R$ 0,152). Nenhuma confere: reconstrução documental.",
+      "decisao": "corrigir (documental)",
+      "correction_type": "documental",
+      "valor_original": 0.07889911316633702,
+      "valor_proposto": 0.10282574568288849,
+      "retorno_serie_b3": 0.09153268620516641,
+      "data_disponibilidade_evidencia": "2012-03-23",
+      "evidencias": [
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=322339&numSequencia=0&numVersao=0 -> fontes/EQTL3_2012-03-19_2012-03-02_322339_Assembleia_Consolidação_do_Estatuto_Socia.pdf (sha256 3ebb9fa96c60625a0d2edf4858f24c1347a4260de7641ecc1c4b679d08601d34, entregue em 2012-03-02)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=325694&numSequencia=0&numVersao=0 -> fontes/EQTL3_2012-03-19_2012-03-23_325694_Assembleia_consolidar_o_Estatuto_Social_d.pdf (sha256 578956edbc77e4ac52e12557ae175c558b1bdb0c587736bea7feaa430d59d9a7, entregue em 2012-03-23)",
+        "Proventos pelo aviso: 2012-03-20: R$ 0,460000000 (dividendo de R$ 0,46 por ação aprovado na AGO de 19/03/2012, pago em até 3 parcelas, ex em 20/03/2012)",
+        "Série B3 oficial: 2012-03-20: série 0,306666667, dif/pré-ex 1.1e-02 (situação comparavel)",
+        "Yahoo (valor equivalente ao fator implícito): 2012-03-20: R$ 0,152293",
+        "Autoconferência: COTAHIST EQTL3 entrada 12.74 (145300 ações), saída 13.59 (156800 ações); recálculo com reinvestimento 0.10437753234595615, sem reinvestimento 0.10282574568288849; diferença 0.0; marcas: 2012-03-20 'ON  ED  NM' dist 111->112 (linha 68607): ok"
+      ],
+      "criterio_fechamento_atendido": true,
+      "observacao": "A série B3 oficial somou duas das três parcelas registradas (R$ 0,306667)."
+    },
+    {
+      "id": "E03b-10",
+      "pendencia_e03": "E03-17b",
+      "empresa": "DURATEX S.A.",
+      "company_id": "BR_CVM_021091",
+      "ticker": "DXCO3",
+      "data_formacao": "2011-12-31",
+      "janela": [
+        "2012-01-02",
+        "2012-04-02"
+      ],
+      "na_base_v9": false,
+      "achado": "Fato relevante de 16/02/2012: JCP complementar bruto de R$ 0,008296 = B3; o Yahoo aplica o líquido (R$ 0,00705). A janela tem subscrição (marcas ES em 09/02 e JS em 17/02/2012, debêntures conversíveis) e quebra a série B3: é do E10.",
+      "decisao": "remetida ao E10 (subscrição); provento conferido",
+      "correction_type": null,
+      "valor_original": 0.2511392434290629,
+      "valor_proposto": null,
+      "retorno_serie_b3": null,
+      "data_disponibilidade_evidencia": "2012-02-16",
+      "evidencias": [
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=321105&numSequencia=0&numVersao=0 -> fontes/DXCO3_2012-02-16_2012-02-16_321105_Fato_Relevante_Pagamento_de_JCP_e_de_JCP_Comp.pdf (sha256 6d0ea26e1fa97b663038f971af38763b31f441f6814a4994c305c1c09ee71c02, entregue em 2012-02-16)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=321118&numSequencia=0&numVersao=0 -> fontes/DXCO3_2012-02-16_2012-02-16_321118_Reunião_da_Adm_Eleição_de_novo_administrador.pdf (sha256 6d0ea26e1fa97b663038f971af38763b31f441f6814a4994c305c1c09ee71c02, entregue em 2012-02-16)",
+        "Proventos pelo aviso: 2012-02-17: R$ 0,008296000 (JCP complementar de R$ 0,008296 por ação (bruto; líquido R$ 0,0070516), posição de 16/02/2012)",
+        "Série B3 oficial: 2012-02-17: série 0,008296000, dif/pré-ex 0.0e+00 (situação quebra)",
+        "Yahoo (valor equivalente ao fator implícito): 2012-02-17: R$ 0,007051"
+      ],
+      "criterio_fechamento_atendido": false,
+      "observacao": "Remetida ao E10. Se o E10 não emitir correção, suspender (nunca manter o Yahoo)."
+    },
+    {
+      "id": "E03b-13",
+      "pendencia_e03": "E03-17b",
+      "empresa": "ENGIE BRASIL ENERGIA S.A.",
+      "company_id": "BR_CVM_017329",
+      "ticker": "EGIE3",
+      "data_formacao": "2012-03-31",
+      "janela": [
+        "2012-04-02",
+        "2012-07-02"
+      ],
+      "na_base_v9": false,
+      "achado": "Aviso de 21/03/2012 (Tractebel, hoje Engie): R$ 0,792566942 por ação, ex em 16/04/2012; a B3 confere. O Yahoo aplica cerca de metade (R$ 0,393, uma das duas parcelas de pagamento).",
+      "decisao": "corrigir (b3_series)",
+      "correction_type": "b3_series",
+      "valor_original": 0.1153321474379172,
+      "valor_proposto": 0.12911967558191284,
+      "retorno_serie_b3": 0.12911967558191284,
+      "data_disponibilidade_evidencia": "2012-03-21",
+      "evidencias": [
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=325301&numSequencia=0&numVersao=0 -> fontes/EGIE3_2012-04-13_2012-03-21_325301_Aviso_aos_Acio_Dividendos_complementares_2011.pdf (sha256 19b07816cb99d10aa66b4b80b746a8b84ede0cb83a1b627ed7ae80647b328578, entregue em 2012-03-21)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=331354&numSequencia=0&numVersao=0 -> fontes/EGIE3_2012-04-13_2012-04-16_331354_Aviso_aos_Acio_Data_de_pagamento_dos_dividend.pdf (sha256 aba10ecf1b186e44991c36c43f89bcc416b3eb5e6584abaf50afae0d33637773, entregue em 2012-04-16)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=332382&numSequencia=0&numVersao=0 -> fontes/EGIE3_2012-04-13_2012-04-24_332382_Assembleia_1_Tomar_as_contas_dos_administ.pdf (sha256 7476c8146df0ee856a0d96a7d40feba472049ee4fda6e3ff823e0233bfa2ab9f, entregue em 2012-04-24)",
+        "Proventos pelo aviso: 2012-04-16: R$ 0,792566942 (dividendos complementares de 2011, R$ 0,792566942 por ação, ex em 16/04/2012 (pagos em duas parcelas iguais))",
+        "Série B3 oficial: 2012-04-16: série 0,792566942, dif/pré-ex 0.0e+00 (situação comparavel)",
+        "Yahoo (valor equivalente ao fator implícito): 2012-04-16: R$ 0,393196",
+        "Autoconferência: COTAHIST TBLE3 entrada 33.6 (891500 ações), saída 37.03 (600900 ações); recálculo com reinvestimento 0.1291196755819124, sem reinvestimento 0.12567163517857138; diferença 4.440892098500626e-16; marcas: 2012-04-16 'ON  ED  NM' dist 130->131 (linha 93690): ok"
+      ],
+      "criterio_fechamento_atendido": true,
+      "observacao": null
+    },
+    {
+      "id": "E03b-14",
+      "pendencia_e03": "E03-17b",
+      "empresa": "TELEFÔNICA BRASIL S.A.",
+      "company_id": "BR_CVM_017671",
+      "ticker": "VIVT3",
+      "data_formacao": "2012-03-31",
+      "janela": [
+        "2012-04-02",
+        "2012-07-02"
+      ],
+      "na_base_v9": false,
+      "achado": "Ata da AGO de 11/04/2012: R$ 1,630092805829 por ON, ex no dia seguinte; a B3 confere. O Yahoo aplica cerca de R$ 0,73 (a segunda parcela de pagamento).",
+      "decisao": "corrigir (b3_series)",
+      "correction_type": "b3_series",
+      "valor_original": -0.08662261657153036,
+      "valor_proposto": -0.07018074408184272,
+      "retorno_serie_b3": -0.07018074408184272,
+      "data_disponibilidade_evidencia": "2012-04-11",
+      "evidencias": [
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=330390&numSequencia=0&numVersao=0 -> fontes/VIVT3_2012-04-11_2012-04-11_330390_Assembleia_Destinação_dos_Resultados_Elei.pdf (sha256 af02128707d1c5ea71e5043697c9f3ae0e6a54e2a0fb71ef489d250c9e71d65c, entregue em 2012-04-11)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=330779&numSequencia=0&numVersao=0 -> fontes/VIVT3_2012-04-11_2012-04-12_330779_Aviso_aos_Acio_Dividendos_Juros_sobre_Capital.pdf (sha256 7b33e16f2b8ac0b754d8f9c5c09b61bfc1d7c75124bb913b531736973fcc82dc, entregue em 2012-04-12)",
+        "Proventos pelo aviso: 2012-04-12: R$ 1,630092806 (dividendos de R$ 1,630092805829 por ON aprovados na AGO de 11/04/2012 (posição do dia da AGO; primeira parcela de pagamento R$ 0,897706451061))",
+        "Série B3 oficial: 2012-04-12: série 1,630092806, dif/pré-ex 1.7e-13 (situação comparavel)",
+        "Yahoo (valor equivalente ao fator implícito): 2012-04-12: R$ 0,732367",
+        "Autoconferência: COTAHIST VIVT3 entrada 51.5 (8800 ações), saída 46.37 (19500 ações); recálculo com reinvestimento -0.0701807440816753, sem reinvestimento -0.06795936299361172; diferença -1.674216321134736e-13; marcas: 2012-04-12 'ON  ED' dist 101->102 (linha 90947): ok"
+      ],
+      "criterio_fechamento_atendido": true,
+      "observacao": null
+    },
+    {
+      "id": "E03b-15",
+      "pendencia_e03": "E03-17b",
+      "empresa": "CIA ENERG MINAS GERAIS - CEMIG",
+      "company_id": "BR_CVM_002453",
+      "ticker": "CMIG3",
+      "data_formacao": "2012-09-30",
+      "janela": [
+        "2012-10-01",
+        "2013-01-02"
+      ],
+      "na_base_v9": false,
+      "achado": "Aviso de 20/12/2012: R$ 3,870265973 por ação; os cinco registros da B3 somam o mesmo valor. O Yahoo aplica cerca de R$ 1,66 e tem um fator sem evento em 17/12/2012 e uma barra errada em 21/12/2012.",
+      "decisao": "corrigir (b3_series)",
+      "correction_type": "b3_series",
+      "valor_original": 0.10840427991449175,
+      "valor_proposto": 0.17688816364147786,
+      "retorno_serie_b3": 0.17688816364147786,
+      "data_disponibilidade_evidencia": "2012-12-20",
+      "evidencias": [
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=361776&numSequencia=0&numVersao=0 -> fontes/CMIG3_2012-12-21_2012-12-20_361776_Reunião_da_Adm_1_Juros_sobre_capital_próprio.pdf (sha256 065dfa9a5f0175889c7e31674726994b5fe8d7b9291afaf1d3593b53862fa851, entregue em 2012-12-20)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=361780&numSequencia=0&numVersao=0 -> fontes/CMIG3_2012-12-21_2012-12-20_361780_Aviso_aos_Acio_Declaração_de_proventos.pdf (sha256 43f277e6c918a92bed2e551ce414ed75a4858373bffa4024e7b7d10163c1ee04, entregue em 2012-12-20)",
+        "Proventos pelo aviso: 2012-12-26: R$ 3,870265973 (dividendos extraordinários de R$ 1,876492593 + JCP de R$ 1,993773380 por ação, titulares em 21/12/2012, ex em 26/12/2012)",
+        "Série B3 oficial: 2012-12-26: série 3,870265973, dif/pré-ex 0.0e+00 (situação comparavel)",
+        "Yahoo (valor equivalente ao fator implícito): 2012-12-26: R$ 1,657066",
+        "Autoconferência: COTAHIST CMIG3 entrada 22.2 (2368700 ações), saída 22.2 (25600 ações); recálculo com reinvestimento 0.17688816364147741, sem reinvestimento 0.17433630509009013; diferença 4.440892098500626e-16; marcas: 2012-12-26 'ON  EDJ N1' dist 206->207 (linha 326970): ok"
+      ],
+      "criterio_fechamento_atendido": true,
+      "observacao": null
+    },
+    {
+      "id": "E03b-17",
+      "pendencia_e03": "E03-17b",
+      "empresa": "VALE S.A.",
+      "company_id": "BR_CVM_004170",
+      "ticker": "VALE3",
+      "data_formacao": "2012-09-30",
+      "janela": [
+        "2012-10-01",
+        "2013-01-02"
+      ],
+      "na_base_v9": false,
+      "achado": "Fato relevante de 16/10/2012: R$ 1,186523412 por ação; a B3 confere. O Yahoo aplica só o dividendo (R$ 0,6605).",
+      "decisao": "corrigir (b3_series)",
+      "correction_type": "b3_series",
+      "valor_original": 0.23528523490797615,
+      "valor_proposto": 0.2528802246279549,
+      "retorno_serie_b3": 0.2528802246279549,
+      "data_disponibilidade_evidencia": "2012-10-16",
+      "evidencias": [
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=354239&numSequencia=0&numVersao=0 -> fontes/VALE3_2012-10-16_2012-10-16_354239_Reunião_da_Adm_Designação_do_Presidente_do_Co.pdf (sha256 08fa50d1cf26ead745fe4794965894c0ee895df176383069875b832501714926, entregue em 2012-10-16)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=354240&numSequencia=0&numVersao=0 -> fontes/VALE3_2012-10-16_2012-10-16_354240_Fato_Relevante_Vale_paga_remuneração_ao_acion.pdf (sha256 b0d3c2b45f12174482498d782d3d2a2003429f66807f514d4613e9bc78ac12e0, entregue em 2012-10-16)",
+        "Proventos pelo aviso: 2012-10-17: R$ 1,186523412 (JCP de R$ 0,525868977 + dividendos de R$ 0,660654435 por ação, record date 16/10/2012, ex em 17/10/2012)",
+        "Série B3 oficial: 2012-10-17: série 1,186523412, dif/pré-ex 0.0e+00 (situação comparavel)",
+        "Yahoo (valor equivalente ao fator implícito): 2012-10-17: R$ 0,660608",
+        "Autoconferência: COTAHIST VALE3 entrada 36.33 (3478900 ações), saída 44.1 (4061000 ações); recálculo com reinvestimento 0.2528802246279547, sem reinvestimento 0.24653243633360877; diferença 2.220446049250313e-16; marcas: 2012-10-17 'ON  EDJ N1' dist 184->185 (linha 264870): ok"
+      ],
+      "criterio_fechamento_atendido": true,
+      "observacao": null
+    },
+    {
+      "id": "E03b-16",
+      "pendencia_e03": "E03-17b",
+      "empresa": "MAHLE METAL LEVE S.A.",
+      "company_id": "BR_CVM_008575",
+      "ticker": "LEVE3",
+      "data_formacao": "2012-09-30",
+      "janela": [
+        "2012-10-01",
+        "2013-01-02"
+      ],
+      "na_base_v9": false,
+      "achado": "Avisos de 04/12 e 28/12/2012 conferem com a B3. O Yahoo aplica só R$ 0,275 em 05/12 e acerta o JCP de 02/01/2013.",
+      "decisao": "corrigir (b3_series)",
+      "correction_type": "b3_series",
+      "valor_original": 0.016296501737403934,
+      "valor_proposto": 0.03504650333442916,
+      "retorno_serie_b3": 0.03504650333442916,
+      "data_disponibilidade_evidencia": "2012-12-28",
+      "evidencias": [
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=359339&numSequencia=0&numVersao=0 -> fontes/LEVE3_2012-12-04_2012-12-04_359339_Aviso_aos_Acio_Dividendos_Juros_sobre_Capital.pdf (sha256 6f522eec172b87ced6c44036f499a20b9b728cc6fc9b995feb5d21cd50355b3c, entregue em 2012-12-04)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=360747&numSequencia=0&numVersao=0 -> fontes/LEVE3_2012-12-04_2012-12-11_360747_Reunião_da_Adm_pagamento_de_dividendos_e_jcp.pdf (sha256 85d26f63fda12284754c50db44091b81768341726151fe71de4c3814ac49e4f0, entregue em 2012-12-11)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=362144&numSequencia=0&numVersao=0 -> fontes/LEVE3_2012-12-28_2012-12-28_362144_Aviso_aos_Acio_Juros_sobre_o_Capital_Próprio.pdf (sha256 1c6565c526bba6de07b9733c8f04e311f08737d982c23fed2d2f6610afe97db8, entregue em 2012-12-28)",
+        "Proventos pelo aviso: 2012-12-05: R$ 0,741530251 (JCP de R$ 0,1376665207 + dividendos de R$ 0,60386373024 por ON, posição de 04/12/2012, ex em 05/12/2012) | 2013-01-02: R$ 0,060311529 (JCP de R$ 0,0603115287 por ON, posição de 28/12/2012, ex em 02/01/2013 (pregão de saída))",
+        "Série B3 oficial: 2012-12-05: série 0,741530251, dif/pré-ex 4.3e-18 | 2013-01-02: série 0,060311529, dif/pré-ex 0.0e+00 (situação comparavel)",
+        "Yahoo (valor equivalente ao fator implícito): 2012-12-05: R$ 0,275365 | 2013-01-02: R$ 0,060471",
+        "Autoconferência: COTAHIST LEVE3 entrada 25.8 (145100 ações), saída 25.88 (150900 ações); recálculo com reinvestimento 0.03504650333442938, sem reinvestimento 0.0341799139395349; diferença -2.220446049250313e-16; marcas: 2012-12-05 'ON  EDJ NM' dist 163->164 (linha 308272): ok | 2013-01-02 'ON  EJ  NM' dist 164->165 (linha 751): ok"
+      ],
+      "criterio_fechamento_atendido": true,
+      "observacao": null
+    },
+    {
+      "id": "E03b-18",
+      "pendencia_e03": "E03-17b",
+      "empresa": "NATURA COSMETICOS SA",
+      "company_id": "BR_CVM_019550",
+      "ticker": "NATU3",
+      "data_formacao": "2012-12-31",
+      "janela": [
+        "2013-01-02",
+        "2013-04-01"
+      ],
+      "na_base_v9": false,
+      "achado": "Ata do CA de 06/02/2013 confere com a B3. O Yahoo aplica cerca de metade e tem o fechamento de saída diferente da COTAHIST (R$ 48,15 contra R$ 48,30 em 01/04/2013).",
+      "decisao": "corrigir (b3_series)",
+      "correction_type": "b3_series",
+      "valor_original": -0.17834249310081196,
+      "valor_proposto": -0.16695534221520414,
+      "retorno_serie_b3": -0.16695534221520414,
+      "data_disponibilidade_evidencia": "2013-02-06",
+      "evidencias": [
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=365380&numSequencia=0&numVersao=0 -> fontes/NATU3_2013-02-15_2013-02-06_365380_Reunião_da_Adm_Aprovação_das_contas_da_Direto.pdf (sha256 4afa5fa86ac8d936f3b5bc0140023dd916d15f1bfdb3949f4fadac96590769ac, entregue em 2013-02-06)",
+        "Proventos pelo aviso: 2013-02-18: R$ 1,144531059 (dividendo de R$ 1,093676289 + JCP de R$ 0,050854770 por ação, registrados em 15/02/2013, ex em 18/02/2013)",
+        "Série B3 oficial: 2013-02-18: série 1,144531060, dif/pré-ex 1.9e-11 (situação comparavel)",
+        "Yahoo (valor equivalente ao fator implícito): 2013-02-18: R$ 0,584853",
+        "Autoconferência: COTAHIST NATU3 entrada 59.25 (1074800 ações), saída 48.3 (1010700 ações); recálculo com reinvestimento -0.16695534223114605, sem reinvestimento -0.1654931466835443; diferença 1.5941914455197548e-11; marcas: 2013-02-18 'ON  EDJ NM' dist 120->121 (linha 45062): ok"
+      ],
+      "criterio_fechamento_atendido": true,
+      "observacao": null
+    },
+    {
+      "id": "E03b-19",
+      "pendencia_e03": "E03-17b",
+      "empresa": "CIA ENERG MINAS GERAIS - CEMIG",
+      "company_id": "BR_CVM_002453",
+      "ticker": "CMIG3",
+      "data_formacao": "2013-03-31",
+      "janela": [
+        "2013-04-01",
+        "2013-07-01"
+      ],
+      "na_base_v9": true,
+      "achado": "Aviso de 30/04/2013 e ata da AGO/E: dividendos de R$ 1,428605477 por ação e bonificação de 12,854843355 %, ambos com ex em 02/05/2013 (marca EDB). A B3 confere no dividendo, mas a bonificação não está registrada e a série quebra; o Yahoo trata a bonificação e aplica só parte do dividendo. Reconstrução documental com a bonificação.",
+      "decisao": "corrigir (documental)",
+      "correction_type": "documental",
+      "valor_original": 0.014252158810936333,
+      "valor_proposto": 0.04298511043068376,
+      "retorno_serie_b3": null,
+      "data_disponibilidade_evidencia": "2013-04-30",
+      "evidencias": [
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=374856&numSequencia=0&numVersao=0 -> fontes/CMIG3_2013-04-30_2013-04-10_374856_Aviso_aos_Acio_Bonificação_Desdobramento_Divi.pdf (sha256 f9ada32e12f0c0f524b2dfc81dd7302a14c1d42d3632bf65830043e1e532a29e, entregue em 2013-04-10)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=378480&numSequencia=0&numVersao=0 -> fontes/CMIG3_2013-04-30_2013-04-30_378480_Aviso_aos_Acio_Bonificação_Desdobramento_Divi.pdf (sha256 a609b362bee29a233dd0c216db346db61a31b73fe0635aab8e5fe7a6584428ea, entregue em 2013-04-30)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=383359&numSequencia=0&numVersao=0 -> fontes/CMIG3_2013-04-30_2013-06-04_383359_Assembleia_Bonificação_Desdobramento_Dest.pdf (sha256 23759dde594de292f8c4dbfa52b67c75ce15431e3f273d0d938e2b68c0fdaf41, entregue em 2013-06-04)",
+        "Proventos pelo aviso: 2013-05-02: R$ 1,428605477 (dividendos de 2012, R$ 1,428605477 por ação, detentores em 30/04/2013, ex no pregão seguinte à AGO (02/05/2013))",
+        "Eventos em ações pelo aviso: 2013-05-02: 0,12854843355 ação(ões) da mesma classe por ação (bonificação de 12,854843355 % em ações da mesma espécie, detentores em 30/04/2013; as ações bonificadas não têm direito aos dividendos de 2012)",
+        "Série B3 oficial: 2013-05-02: série 1,428605476, dif/pré-ex 4.0e-11 (situação quebra)",
+        "Yahoo (valor equivalente ao fator implícito): 2013-05-02: R$ 0,806130",
+        "Autoconferência: COTAHIST CMIG3 entrada 23.4 (175500 ações), saída 20.36 (100900 ações); recálculo com reinvestimento 0.0406983099520688, sem reinvestimento 0.04298511043068376; diferença 0.0; marcas: 2013-05-02 'ON  EDB N1' dist 207->208 (linha 121427): ok"
+      ],
+      "criterio_fechamento_atendido": true,
+      "observacao": "A bonificação não está registrada na B3 (quebra unrecorded_stock_event); o retorno usa a razão do aviso."
+    },
+    {
+      "id": "E03b-20",
+      "pendencia_e03": "E03-17b",
+      "empresa": "CIA SIDERURGICA NACIONAL",
+      "company_id": "BR_CVM_004030",
+      "ticker": "CSNA3",
+      "data_formacao": "2013-03-31",
+      "janela": [
+        "2013-04-01",
+        "2013-07-01"
+      ],
+      "na_base_v9": true,
+      "achado": "Aviso de 01/04/2013 confere com a B3. O Yahoo aplica R$ 0,084 e tem barras diferentes da COTAHIST nas duas pontas.",
+      "decisao": "corrigir (b3_series)",
+      "correction_type": "b3_series",
+      "valor_original": -0.3627721738748353,
+      "valor_proposto": -0.3435262190745233,
+      "retorno_serie_b3": -0.3435262190745233,
+      "data_disponibilidade_evidencia": "2013-04-01",
+      "evidencias": [
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=373196&numSequencia=0&numVersao=0 -> fontes/CSNA3_2013-04-01_2013-04-01_373196_Reunião_da_Adm_Proposta_para_Pagamento_de_Jur.pdf (sha256 97626189d849d822baf6ff285c7989891e56139dcbd6c240b2c093ed1abc6613, entregue em 2013-04-01)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=373198&numSequencia=0&numVersao=0 -> fontes/CSNA3_2013-04-01_2013-04-01_373198_Aviso_aos_Acio_Pagamento_de_Juros_Sobre_o_Cap.pdf (sha256 513b708e49180986002ef6f2c07e3f9142c6dc05f650bd7eb917b3ca807972fd, entregue em 2013-04-01)",
+        "Proventos pelo aviso: 2013-04-02: R$ 0,384095000 (JCP bruto de R$ 0,384095 por ação (líquido R$ 0,326481), posição de 01/04/2013, ex em 02/04/2013)",
+        "Série B3 oficial: 2013-04-02: série 0,384095000, dif/pré-ex 0.0e+00 (situação comparavel)",
+        "Yahoo (valor equivalente ao fator implícito): 2013-04-02: R$ 0,084277",
+        "Autoconferência: COTAHIST CSNA3 entrada 9.6 (11116800 ações), saída 6.05 (4714700 ações); recálculo com reinvestimento -0.3435262190745235, sem reinvestimento -0.32978177083333327; diferença 2.220446049250313e-16; marcas: 2013-04-02 'ON  EJ' dist 241->242 (linha 88966): ok"
+      ],
+      "criterio_fechamento_atendido": true,
+      "observacao": null
+    },
+    {
+      "id": "E03b-23",
+      "pendencia_e03": "E03-17b",
+      "empresa": "VALE S.A.",
+      "company_id": "BR_CVM_004170",
+      "ticker": "VALE3",
+      "data_formacao": "2013-03-31",
+      "janela": [
+        "2013-04-01",
+        "2013-07-01"
+      ],
+      "na_base_v9": false,
+      "achado": "Fato relevante de 16/04/2013 confere com a B3. O Yahoo aplica só o dividendo e tem a entrada diferente da COTAHIST (R$ 34,00 contra R$ 33,94 em 01/04/2013).",
+      "decisao": "corrigir (b3_series)",
+      "correction_type": "b3_series",
+      "valor_original": -0.12861524462309726,
+      "valor_proposto": -0.10789631742849726,
+      "retorno_serie_b3": -0.10789631742849726,
+      "data_disponibilidade_evidencia": "2013-04-16",
+      "evidencias": [
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=373205&numSequencia=0&numVersao=0 -> fontes/VALE3_2013-04-16_2013-04-01_373205_Fato_Relevante_Vale_propoe_pagamento_de_remun.pdf (sha256 8efa2a08ff13860d9b146588cbe81b0c7ec84f0ecd325b4e7c0979d67096e116, entregue em 2013-04-01)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=376030&numSequencia=0&numVersao=0 -> fontes/VALE3_2013-04-16_2013-04-16_376030_Fato_Relevante_Vale_distribuira_a_primeira_pa.pdf (sha256 79bdbec1f52f889fd2729f6619ac98bc7261a75f8f7888e6920ea6fc7db668a4, entregue em 2013-04-16)",
+        "Proventos pelo aviso: 2013-04-17: R$ 0,864045420 (JCP de R$ 0,710437345 + dividendos de R$ 0,153608075 por ação, ex em 17/04/2013)",
+        "Série B3 oficial: 2013-04-17: série 0,864045420, dif/pré-ex 3.3e-18 (situação comparavel)",
+        "Yahoo (valor equivalente ao fator implícito): 2013-04-17: R$ 0,153603",
+        "Autoconferência: COTAHIST VALE3 entrada 33.94 (1962600 ações), saída 29.49 (3180300 ações); recálculo com reinvestimento -0.10789631742849703, sem reinvestimento -0.10565570359457865; diferença -2.220446049250313e-16; marcas: 2013-04-17 'ON  EDJ N1' dist 185->186 (linha 107122): ok"
+      ],
+      "criterio_fechamento_atendido": true,
+      "observacao": null
+    },
+    {
+      "id": "E03b-22",
+      "pendencia_e03": "E03-17b",
+      "empresa": "RAIA DROGASIL S.A.",
+      "company_id": "BR_CVM_005258",
+      "ticker": "RADL3",
+      "data_formacao": "2013-03-31",
+      "janela": [
+        "2013-04-01",
+        "2013-07-01"
+      ],
+      "na_base_v9": false,
+      "achado": "Aviso de 21/06/2013 confere com a B3 (bruto); o Yahoo aplica o líquido (R$ 0,041), diferença de só 0,04 pp. A diferença de 1,09 pp da janela vem das barras do Yahoo, que não acompanham a COTAHIST (razão Yahoo/COTAHIST varia de 0,1859 a 0,1902 na janela, saída R$ 21,30 na COTAHIST): a correção é principalmente de preço, com o provento conferido.",
+      "decisao": "corrigir (b3_series)",
+      "correction_type": "b3_series",
+      "valor_original": -0.0508442041738868,
+      "valor_proposto": -0.03994961934909702,
+      "retorno_serie_b3": -0.03994961934909702,
+      "data_disponibilidade_evidencia": "2013-06-21",
+      "evidencias": [
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=385433&numSequencia=0&numVersao=0 -> fontes/RADL3_2013-06-21_2013-06-21_385433_Aviso_aos_Acio_Dividendos_Juros_sobre_Capital.pdf (sha256 eb0d39b56a64dd969091caa72b30bf8b0176fed722d31477b5dc527d066b1c82, entregue em 2013-06-21)",
+        "Proventos pelo aviso: 2013-06-24: R$ 0,048428202 (JCP bruto de R$ 0,048428202 por ação, posição de 21/06/2013, ex em 24/06/2013)",
+        "Série B3 oficial: 2013-06-24: série 0,048428202, dif/pré-ex 0.0e+00 (situação comparavel)",
+        "Yahoo (valor equivalente ao fator implícito): 2013-06-24: R$ 0,040802",
+        "Autoconferência: COTAHIST RADL3 entrada 22.24 (1497900 ações), saída 21.3 (1453900 ações); recálculo com reinvestimento -0.03994961934909658, sem reinvestimento -0.040088659982014274; diferença -4.440892098500626e-16; marcas: 2013-06-24 'ON  EJ  NM' dist 105->106 (linha 181100): ok"
+      ],
+      "criterio_fechamento_atendido": true,
+      "observacao": "Correção sobretudo de preço: o provento (bruto R$ 0,048428) só explica 0,04 pp; o Yahoo aplica o JCP líquido. O restante vem das barras do Yahoo, que não acompanham a COTAHIST nesta janela."
+    },
+    {
+      "id": "E03b-02",
+      "pendencia_e03": "E03-16b",
+      "empresa": "PETRÓLEO BRASILEIRO  S.A.  - PETROBRAS",
+      "company_id": "BR_CVM_009512",
+      "ticker": "PETR3",
+      "data_formacao": "2013-03-31",
+      "janela": [
+        "2013-04-01",
+        "2013-07-01"
+      ],
+      "na_base_v9": true,
+      "achado": "Comunicado de 29/04/2013: R$ 0,276068 por ON para o cálculo ex em 30/04/2013. A B3 registra R$ 0,275224 (0,13066 + 0,135 de JCP e 0,003034 + 0,00653 de rendimento Selic); a diferença é 4,4e-5 do fechamento pré-ex (dentro da tolerância de 1e-4). O resíduo de -0,181 % apontado na verificação não é provento: é o fechamento do Yahoo na entrada (R$ 16,55 contra R$ 16,58 da COTAHIST em 01/04/2013).",
+      "decisao": "corrigir (b3_series)",
+      "correction_type": "b3_series",
+      "valor_original": -0.11057427098906414,
+      "valor_proposto": -0.0992444417593158,
+      "retorno_serie_b3": -0.0992444417593158,
+      "data_disponibilidade_evidencia": "2013-04-30",
+      "evidencias": [
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=377524&numSequencia=0&numVersao=0 -> fontes/PETR3_2013-04-29_2013-04-26_377524_Assembleia_Aumento_do_Capital_Social_Dest.pdf (sha256 994778ea0a483c3d14402f37b5df07aaab8d6b432d9ad9a1c87ae6d38dc57c99, entregue em 2013-04-26)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=378104&numSequencia=0&numVersao=0 -> fontes/PETR3_2013-04-29_2013-04-30_378104_Comunicado_ao_Cálculo_de_Dividendos.pdf (sha256 3a50fd95533b6842806d307aee1289009ad52748339d182ba18c6aa09e49b8a3, entregue em 2013-04-30)",
+        "Proventos pelo aviso: 2013-04-30: R$ 0,276068000 (JCP (dividendo de 2012) de R$ 0,27 por ON, atualizado pela Selic até 29/04/2013 = R$ 0,276068, valor usado pela B3 para a cotação ex-JCP a partir de 30/04/2013; posição de 29/04/2013)",
+        "Série B3 oficial: 2013-04-30: série 0,275224000, dif/pré-ex 4.4e-05 (situação comparavel)",
+        "Yahoo (valor equivalente ao fator implícito): 2013-04-30: R$ 0,000005",
+        "Autoconferência: COTAHIST PETR3 entrada 16.58 (4799700 ações), saída 14.72 (7985700 ações); recálculo com reinvestimento -0.09920418331678604, sem reinvestimento -0.09553268998793707; diferença -0.000040258442529750305; marcas: 2013-04-30 'ON  ERJ' dist 181->182 (linha 120554): ok"
+      ],
+      "criterio_fechamento_atendido": true,
+      "observacao": "A série B3 soma R$ 0,275224 (parcelas nominais de JCP mais a atualização Selic registrada como rendimento) e o comunicado dá R$ 0,276068 para o cálculo ex: diferença de 4,4e-5 do pré-ex, efeito de 0,004 pp no retorno, dentro da tolerância."
+    },
+    {
+      "id": "E03b-21",
+      "pendencia_e03": "E03-17b",
+      "empresa": "LPS BRASIL CONSULTORIA DE IMOVEIS S/A",
+      "company_id": "BR_CVM_020370",
+      "ticker": "LPSB3",
+      "data_formacao": "2013-03-31",
+      "janela": [
+        "2013-04-01",
+        "2013-07-01"
+      ],
+      "na_base_v9": true,
+      "achado": "Aviso de 22/04/2013 (entregue em 24/04) confere com os três registros da B3. O Yahoo aplica só os dividendos (R$ 0,098).",
+      "decisao": "corrigir (b3_series)",
+      "correction_type": "b3_series",
+      "valor_original": 0.06042225956849756,
+      "valor_proposto": 0.07228586610665655,
+      "retorno_serie_b3": 0.07228586610665655,
+      "data_disponibilidade_evidencia": "2013-04-24",
+      "evidencias": [
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=376705&numSequencia=0&numVersao=0 -> fontes/LPSB3_2013-04-22_2013-04-23_376705_Comunicado_ao_AGOE_Aprova_a_Distribuição_de.pdf (sha256 e5c7260067b86b61414cb1eb4bd94d9e211c8b665e786e16569a6b1652728685, entregue em 2013-04-23)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=376994&numSequencia=0&numVersao=0 -> fontes/LPSB3_2013-04-22_2013-04-24_376994_Aviso_aos_Acio_Dividendos_Juros_sobre_Capital.pdf (sha256 79670d9c7b51ab13a63311fa9ae4d81e5231701b2b709e90fdc8fd567d115cc8, entregue em 2013-04-24)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=379328&numSequencia=0&numVersao=0 -> fontes/LPSB3_2013-04-22_2013-05-03_379328_Assembleia_Aprovação_para_aquisição_do_co.pdf (sha256 530b69c088fd673b8997c731996f174eec6b39066f8f6e4a4b37e9d68b1ec0ab, entregue em 2013-05-03)",
+        "Proventos pelo aviso: 2013-04-23: R$ 0,310869258 (JCP de R$ 0,212443305 + dividendos de R$ 0,033661524 + R$ 0,064764429 por ação, ex em 23/04/2013)",
+        "Série B3 oficial: 2013-04-23: série 0,310869258, dif/pré-ex 0.0e+00 (situação comparavel)",
+        "Yahoo (valor equivalente ao fator implícito): 2013-04-23: R$ 0,098425",
+        "Autoconferência: COTAHIST LPSB3 entrada 17.45 (235000 ações), saída 18.41 (371200 ações); recálculo com reinvestimento 0.07228586610665566, sem reinvestimento 0.07282918383954162; diferença 8.881784197001252e-16; marcas: 2013-04-23 'ON  EDJ NM' dist 107->108 (linha 112476): ok"
+      ],
+      "criterio_fechamento_atendido": true,
+      "observacao": null
+    },
+    {
+      "id": "E03b-24",
+      "pendencia_e03": "E03-17b",
+      "empresa": "CIA SIDERURGICA NACIONAL",
+      "company_id": "BR_CVM_004030",
+      "ticker": "CSNA3",
+      "data_formacao": "2013-06-30",
+      "janela": [
+        "2013-07-01",
+        "2013-09-30"
+      ],
+      "na_base_v9": true,
+      "achado": "Aviso de 07/08/2013 confere com a B3. O Yahoo aplica cerca de R$ 0,149 e tem a entrada diferente da COTAHIST (R$ 6,07 contra R$ 6,05 em 01/07/2013).",
+      "decisao": "corrigir (b3_series)",
+      "correction_type": "b3_series",
+      "valor_original": 0.5938579013405001,
+      "valor_proposto": 0.6131791490989464,
+      "retorno_serie_b3": 0.6131791490989464,
+      "data_disponibilidade_evidencia": "2013-08-07",
+      "evidencias": [
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=389593&numSequencia=0&numVersao=0 -> fontes/CSNA3_2013-08-07_2013-08-07_389593_Reunião_da_Adm_Nomeação_do_Presidente_e_do_Vi.pdf (sha256 cf6a57dd61b232184a1783a3ec9b131613a07a967a25dcd7b2953b6abc9e1338, entregue em 2013-08-07)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=389599&numSequencia=0&numVersao=0 -> fontes/CSNA3_2013-08-07_2013-08-07_389599_Aviso_aos_Acio_Pagamento_de_Dividendos_Interm.pdf (sha256 69b935e44f0a9e1a665a9772022df1b49aa59ff3c417399fcf74edafa76fd4d4, entregue em 2013-08-07)",
+        "Proventos pelo aviso: 2013-08-08: R$ 0,205765530 (dividendos intermediários de R$ 0,14403587 + JCP de R$ 0,06172966 por ação, ex em 08/08/2013)",
+        "Série B3 oficial: 2013-08-08: série 0,205765530, dif/pré-ex 0.0e+00 (situação comparavel)",
+        "Yahoo (valor equivalente ao fator implícito): 2013-08-08: R$ 0,148697",
+        "Autoconferência: COTAHIST CSNA3 entrada 6.05 (4714700 ações), saída 9.46 (7416700 ações); recálculo com reinvestimento 0.6131791490989451, sem reinvestimento 0.5976471950413227; diferença 1.3322676295501878e-15; marcas: 2013-08-08 'ON  EDJ' dist 242->243 (linha 229858): ok"
+      ],
+      "criterio_fechamento_atendido": true,
+      "observacao": null
+    },
+    {
+      "id": "E03b-25",
+      "pendencia_e03": "E03-17b",
+      "empresa": "CIA ENERG MINAS GERAIS - CEMIG",
+      "company_id": "BR_CVM_002453",
+      "ticker": "CMIG3",
+      "data_formacao": "2013-09-30",
+      "janela": [
+        "2013-10-01",
+        "2014-01-02"
+      ],
+      "na_base_v9": true,
+      "achado": "Aviso de 05/12/2013: JCP de R$ 0,554058049 (a B3 confere; o Yahoo aplica cerca de R$ 0,435). Aviso de 10/12/2013: bonificação de 30,765323033 % em ações PN para todos os acionistas, ex em 27/12/2013 (marca EB); o aviso de 23/04/2014 confirma a bonificação autorizada pela AGE de 26/12/2013. O detentor de CMIG3 recebe CMIG4: a B3 não registra o evento (quebra) e o Yahoo não o trata (queda de 22,5 % no ex). É uma distribuição de outro ativo sem fator, do tipo do E02, que o E02 não pegou. Reconstrução documental com o fechamento da CMIG4 na saída.",
+      "decisao": "corrigir (documental)",
+      "correction_type": "documental",
+      "valor_original": -0.2420643043954348,
+      "valor_proposto": -0.005802805580291115,
+      "retorno_serie_b3": null,
+      "data_disponibilidade_evidencia": "2013-12-10",
+      "evidencias": [
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=403224&numSequencia=0&numVersao=0 -> fontes/CMIG3_2013-12-05_2013-12-05_403224_Aviso_aos_Acio_Declaração_de_Juros_sobre_Capi.pdf (sha256 5ec41f6222a84ea7f771219478cf33126cf81277047a26e9ef469fcaa6fb6351, entregue em 2013-12-05)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=404201&numSequencia=0&numVersao=0 -> fontes/CMIG3_2013-12-05_2013-12-10_404201_Aviso_aos_Acio_Bonificação_Desdobramento.pdf (sha256 3ca2ec718c36ee721eab5136dded6381fe36f6f4665663aeb6a0339fc0bf1132, entregue em 2013-12-10)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=420841&numSequencia=0&numVersao=0 -> fontes/CMIG3_2014-04-30_2014-04-23_420841_Aviso_aos_Acio_Dividendos_por_ação.pdf (sha256 c35005048d5fb2334c8c8b30fc5969bb86df3dc59b805b081216031f69bd8285, entregue em 2014-04-23)",
+        "Proventos pelo aviso: 2013-12-06: R$ 0,554058049 (JCP de R$ 0,554058049 por ação, detentores em 05/12/2013, ex em 06/12/2013)",
+        "Eventos em ações pelo aviso: 2013-12-27: 0,30765323033 ação(ões) CMIG4 por ação (bonificação de 30,765323033 % em ações novas, todas preferenciais (CMIG4), a todos os acionistas detentores em 26/12/2013 (AGE de 26/12/2013), ex no pregão seguinte; creditadas em 03/01/2014)",
+        "Série B3 oficial: 2013-12-06: série 0,554058049, dif/pré-ex 0.0e+00 (situação quebra)",
+        "Yahoo (valor equivalente ao fator implícito): 2013-12-06: R$ 0,434009",
+        "Autoconferência: COTAHIST CMIG3 entrada 18.88 (86900 ações), saída 13.98 (80000 ações); recálculo com reinvestimento None, sem reinvestimento -0.005802805580291115; diferença 0.0; marcas: 2013-12-06 'ON  EJ  N1' dist 208->209 (linha 357913): ok | 2013-12-27 'ON  EB  N1' dist 209->210 (linha 376656): ok"
+      ],
+      "criterio_fechamento_atendido": true,
+      "observacao": "Maior mudança do tema (+23,6 pp). Caso do tipo E02 (distribuição de outro ativo sem fator) que o E02 não pegou: convém varrer as marcas EB sem razão registrada na B3 em que a bonificação é de outra classe. A confirmação da AGE vem do aviso de 23/04/2014 (posterior à saída), mas a marca EB da COTAHIST em 27/12/2013 já registra o ex."
+    },
+    {
+      "id": "E03b-26",
+      "pendencia_e03": "E03-17b",
+      "empresa": "NATURA COSMETICOS SA",
+      "company_id": "BR_CVM_019550",
+      "ticker": "NATU3",
+      "data_formacao": "2013-12-31",
+      "janela": [
+        "2014-01-02",
+        "2014-03-31"
+      ],
+      "na_base_v9": true,
+      "achado": "Ata do CA de 12/02/2014 confere com a B3. O Yahoo aplica cerca de metade e tem a barra da véspera do ex errada (R$ 34,50 contra R$ 35,59).",
+      "decisao": "corrigir (b3_series)",
+      "correction_type": "b3_series",
+      "valor_original": -0.0372495290114232,
+      "valor_proposto": -0.0215892261379258,
+      "retorno_serie_b3": -0.0215892261379258,
+      "data_disponibilidade_evidencia": "2014-02-12",
+      "evidencias": [
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=410443&numSequencia=0&numVersao=0 -> fontes/NATU3_2014-02-19_2014-02-12_410443_Reunião_da_Adm_Aprovação_do_orçamento_de_capi.pdf (sha256 bc54b092a6252e6fb5bb3d71a8d8efebd33706d74410531b779ff5794a4bda5c, entregue em 2014-02-12)",
+        "Proventos pelo aviso: 2014-02-20: R$ 1,156749343 (dividendo de R$ 1,104579049 + JCP de R$ 0,052170294 por ação, registrados em 19/02/2014, ex em 20/02/2014)",
+        "Série B3 oficial: 2014-02-20: série 1,156749343, dif/pré-ex 0.0e+00 (situação comparavel)",
+        "Yahoo (valor equivalente ao fator implícito): 2014-02-20: R$ 0,596657",
+        "Autoconferência: COTAHIST NATU3 entrada 40.27 (1105400 ações), saída 38.12 (1187200 ações); recálculo com reinvestimento -0.021589226137925466, sem reinvestimento -0.024664779165632145; diferença -3.3306690738754696e-16; marcas: 2014-02-20 'ON  EDJ NM' dist 122->123 (linha 53472): ok"
+      ],
+      "criterio_fechamento_atendido": true,
+      "observacao": null
+    },
+    {
+      "id": "E03b-28",
+      "pendencia_e03": "E03-17b",
+      "empresa": "CIA ENERG MINAS GERAIS - CEMIG",
+      "company_id": "BR_CVM_002453",
+      "ticker": "CMIG3",
+      "data_formacao": "2014-03-31",
+      "janela": [
+        "2014-04-01",
+        "2014-06-30"
+      ],
+      "na_base_v9": true,
+      "achado": "Avisos de 23/04 e 30/04/2014: R$ 0,892052774 em 02/05 (a B3 registra duas parcelas de R$ 0,446026387 e a série somou uma; o Yahoo acerta). Aviso de 27/06/2014: R$ 1,354228576 em 30/06 (a B3 acerta; o Yahoo aplica cerca de R$ 0,52). Cada fonte erra um dos dois: reconstrução documental.",
+      "decisao": "corrigir (documental)",
+      "correction_type": "documental",
+      "valor_original": 0.0961113951470165,
+      "valor_proposto": 0.15071855732484085,
+      "retorno_serie_b3": 0.12272187813128088,
+      "data_disponibilidade_evidencia": "2014-06-27",
+      "evidencias": [
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=420841&numSequencia=0&numVersao=0 -> fontes/CMIG3_2014-04-30_2014-04-23_420841_Aviso_aos_Acio_Dividendos_por_ação.pdf (sha256 c35005048d5fb2334c8c8b30fc5969bb86df3dc59b805b081216031f69bd8285, entregue em 2014-04-23)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=422908&numSequencia=0&numVersao=0 -> fontes/CMIG3_2014-04-30_2014-04-30_422908_Aviso_aos_Acio_Dividendos_Juros_sobre_Capital.pdf (sha256 d247d9e997952a44c41a568649ab21c088d8c7a94f0b242f5c9e7ac56fe6ef12, entregue em 2014-04-30)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=430664&numSequencia=0&numVersao=0 -> fontes/CMIG3_2014-06-27_2014-06-27_430664_Aviso_aos_Acio_Dividendos_Extraordinários.pdf (sha256 acbc5370adbdc493893fb9d6058482b0058c6737af1548ce5bd2e20aad6eef85, entregue em 2014-06-27)",
+        "Proventos pelo aviso: 2014-05-02: R$ 0,892052774 (dividendos de 2013 de R$ 0,892052774 por ação (pagos em duas parcelas), detentores em 30/04/2014, ex a partir de 01/05/2014 (feriado; primeiro pregão 02/05)) | 2014-06-30: R$ 1,354228576 (dividendos extraordinários de R$ 1,354228576 por ação (parcelas de R$ 0,874208588 e R$ 0,480019988), titulares em 27/06/2014, ex em 30/06/2014 (pregão de saída))",
+        "Série B3 oficial: 2014-05-02: série 0,446026387, dif/pré-ex 2.6e-02 | 2014-06-30: série 1,354228576, dif/pré-ex 1.3e-17 (situação comparavel)",
+        "Yahoo (valor equivalente ao fator implícito): 2014-05-02: R$ 0,892050 | 2014-06-30: R$ 0,521107",
+        "Autoconferência: COTAHIST CMIG3 entrada 15.7 (182700 ações), saída 15.82 (73100 ações); recálculo com reinvestimento 0.15356097225685783, sem reinvestimento 0.15071855732484085; diferença 0.0; marcas: 2014-05-02 'ON  ED  N1' dist 210->211 (linha 124180): ok | 2014-06-30 'ON  ED  N1' dist 211->212 (linha 183032): ok"
+      ],
+      "criterio_fechamento_atendido": true,
+      "observacao": "A série B3 oficial somou uma das duas parcelas de 02/05/2014 (R$ 0,446026387); o Yahoo errou o de 30/06/2014."
+    },
+    {
+      "id": "E03b-29",
+      "pendencia_e03": "E03-17b",
+      "empresa": "LIGHT SA",
+      "company_id": "BR_CVM_019879",
+      "ticker": "LIGT3",
+      "data_formacao": "2014-03-31",
+      "janela": [
+        "2014-04-01",
+        "2014-06-30"
+      ],
+      "na_base_v9": true,
+      "achado": "Aviso de 24/04/2014 confere com a B3. O Yahoo aplica cerca de R$ 1,34 e tem a barra da véspera errada.",
+      "decisao": "corrigir (b3_series)",
+      "correction_type": "b3_series",
+      "valor_original": 0.2511207191702698,
+      "valor_proposto": 0.282991005217615,
+      "retorno_serie_b3": 0.282991005217615,
+      "data_disponibilidade_evidencia": "2014-04-24",
+      "evidencias": [
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=421063&numSequencia=0&numVersao=0 -> fontes/LIGT3_2014-04-24_2014-04-24_421063_Assembleia_Definir_o_número_de_membros_ef.doc (sha256 2dc3c7bdf32ae491c564704e617e03cf0e2847f54b8d50e597e2f496e4e725ef, entregue em 2014-04-24)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=421121&numSequencia=0&numVersao=0 -> fontes/LIGT3_2014-04-24_2014-04-24_421121_Aviso_aos_Acio_Dividendos_Juros_sobre_Capital.doc (sha256 ae323f7bf88d4863ca5f103523b9e2161c5db412b9159ed27439da047f2edb47, entregue em 2014-04-24)",
+        "Proventos pelo aviso: 2014-04-25: R$ 1,789000000 (dividendo de R$ 1,789 por ação, ex em 25/04/2014)",
+        "Série B3 oficial: 2014-04-25: série 1,789000000, dif/pré-ex 0.0e+00 (situação comparavel)",
+        "Yahoo (valor equivalente ao fator implícito): 2014-04-25: R$ 1,337334",
+        "Autoconferência: COTAHIST LIGT3 entrada 18.5 (1019900 ações), saída 21.56 (537300 ações); recálculo com reinvestimento 0.28299100521761544, sem reinvestimento 0.26210810810810803; diferença -4.440892098500626e-16; marcas: 2014-04-25 'ON  ED  NM' dist 115->116 (linha 118810): ok"
+      ],
+      "criterio_fechamento_atendido": true,
+      "observacao": null
+    },
+    {
+      "id": "E03b-27",
+      "pendencia_e03": "E03-17b",
+      "empresa": "AMBEV S.A.",
+      "company_id": "BR_CVM_023264",
+      "ticker": "ABEV3",
+      "data_formacao": "2014-03-31",
+      "janela": [
+        "2014-04-01",
+        "2014-06-30"
+      ],
+      "na_base_v9": false,
+      "achado": "Aviso de 25/03/2014: R$ 0,13 por ação = B3; o Yahoo aplica só R$ 0,06. A janela tem subscrição (marca ES em 29/04/2014) e quebra a série B3: é do E10.",
+      "decisao": "remetida ao E10 (subscrição); provento conferido",
+      "correction_type": null,
+      "valor_original": -0.07504576991087608,
+      "valor_proposto": null,
+      "retorno_serie_b3": null,
+      "data_disponibilidade_evidencia": "2014-03-25",
+      "evidencias": [
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=415695&numSequencia=0&numVersao=0 -> fontes/ABEV3_2014-04-02_2014-03-25_415695_Aviso_aos_Acio_Dividendos_Juros_sobre_Capital.pdf (sha256 4856782b28ff40a8c1ebdd44db1341df609b3f1bb3c10cfb91f9283639a0ecc4, entregue em 2014-03-25)",
+        "Proventos pelo aviso: 2014-04-03: R$ 0,130000000 (dividendos de R$ 0,06 + R$ 0,07 por ação, posição de 02/04/2014, ex em 03/04/2014)",
+        "Série B3 oficial: 2014-04-03: série 0,130000000, dif/pré-ex 0.0e+00 (situação quebra)",
+        "Yahoo (valor equivalente ao fator implícito): 2014-04-03: R$ 0,060451"
+      ],
+      "criterio_fechamento_atendido": false,
+      "observacao": "Remetida ao E10. Se o E10 não emitir correção, suspender (nunca manter o Yahoo)."
+    },
+    {
+      "id": "E03b-31",
+      "pendencia_e03": "E03-17b",
+      "empresa": "TELEFÔNICA BRASIL S.A.",
+      "company_id": "BR_CVM_017671",
+      "ticker": "VIVT3",
+      "data_formacao": "2014-12-31",
+      "janela": [
+        "2015-01-02",
+        "2015-03-31"
+      ],
+      "na_base_v9": true,
+      "achado": "Aviso e ata do CA de 30/01/2015 conferem com a B3. O Yahoo aplica cerca de R$ 1,58.",
+      "decisao": "corrigir (b3_series)",
+      "correction_type": "b3_series",
+      "valor_original": 0.11853562657574979,
+      "valor_proposto": 0.13838469091788297,
+      "retorno_serie_b3": 0.13838469091788297,
+      "data_disponibilidade_evidencia": "2015-01-30",
+      "evidencias": [
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=453797&numSequencia=0&numVersao=0 -> fontes/VIVT3_2015-02-10_2015-01-30_453797_Reunião_da_Adm_Distribuição_de_Dividendos_Jur.pdf (sha256 73ffc03ea9851448f05a5819ed43ab72192381f7781839464c4f16ead18326a4, entregue em 2015-01-30)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=453798&numSequencia=0&numVersao=0 -> fontes/VIVT3_2015-02-10_2015-01-30_453798_Aviso_aos_Acio_Dividendos_Juros_sobre_Capital.pdf (sha256 08f913f7bdce8668e74b8bfdb2be485895ac80c8c5f426388b97e386a37e6002, entregue em 2015-01-30)",
+        "Proventos pelo aviso: 2015-02-11: R$ 2,296522661 (dividendos de R$ 2,296522661346 por ON, posição de 10/02/2015, ex no dia seguinte)",
+        "Série B3 oficial: 2015-02-11: série 2,296522661, dif/pré-ex 1.4e-13 (situação comparavel)",
+        "Yahoo (valor equivalente ao fator implícito): 2015-02-11: R$ 1,582179",
+        "Autoconferência: COTAHIST VIVT3 entrada 37.82 (7300 ações), saída 40.73 (18600 ações); recálculo com reinvestimento 0.13838469091805217, sem reinvestimento 0.1376658556675303; diferença -1.6919798895287386e-13; marcas: 2015-02-11 'ON  ED' dist 117->118 (linha 46567): ok"
+      ],
+      "criterio_fechamento_atendido": true,
+      "observacao": null
+    },
+    {
+      "id": "E03b-30",
+      "pendencia_e03": "E03-17b",
+      "empresa": "NATURA COSMETICOS SA",
+      "company_id": "BR_CVM_019550",
+      "ticker": "NATU3",
+      "data_formacao": "2014-12-31",
+      "janela": [
+        "2015-01-02",
+        "2015-03-31"
+      ],
+      "na_base_v9": true,
+      "achado": "Ata do CA de 11/02/2015 confere com a B3. O Yahoo aplica cerca de metade.",
+      "decisao": "corrigir (b3_series)",
+      "correction_type": "b3_series",
+      "valor_original": -0.0993967092040915,
+      "valor_proposto": -0.08223078232025038,
+      "retorno_serie_b3": -0.08223078232025038,
+      "data_disponibilidade_evidencia": "2015-02-11",
+      "evidencias": [
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=455694&numSequencia=0&numVersao=0 -> fontes/NATU3_2015-02-18_2015-02-11_455694_Reunião_da_Adm_Aprovar_o_orçamento_de_capital.pdf (sha256 2da94c4fa11b059f8a931271700c861d6a12062f530978d41775486e6e30a6cc, entregue em 2015-02-11)",
+        "Proventos pelo aviso: 2015-02-19: R$ 1,044130668 (dividendo de R$ 0,996913312 + JCP de R$ 0,047217356 por ação, registrados em 18/02/2015, ex em 19/02/2015)",
+        "Série B3 oficial: 2015-02-19: série 1,044130668, dif/pré-ex 0.0e+00 (situação comparavel)",
+        "Yahoo (valor equivalente ao fator implícito): 2015-02-19: R$ 0,518523",
+        "Autoconferência: COTAHIST NATU3 entrada 30.42 (834000 ações), saída 26.9 (1615800 ações); recálculo com reinvestimento -0.08223078232025016, sem reinvestimento -0.08138952439184755; diferença -2.220446049250313e-16; marcas: 2015-02-19 'ON  EDJ NM' dist 124->125 (linha 52421): ok"
+      ],
+      "criterio_fechamento_atendido": true,
+      "observacao": null
+    },
+    {
+      "id": "E03b-33",
+      "pendencia_e03": "E03-17b",
+      "empresa": "MAHLE METAL LEVE S.A.",
+      "company_id": "BR_CVM_008575",
+      "ticker": "LEVE3",
+      "data_formacao": "2015-03-31",
+      "janela": [
+        "2015-04-01",
+        "2015-06-30"
+      ],
+      "na_base_v9": true,
+      "achado": "Aviso de 29/04/2015 confere com a B3. O Yahoo aplica só o JCP.",
+      "decisao": "corrigir (b3_series)",
+      "correction_type": "b3_series",
+      "valor_original": 0.06620533767570747,
+      "valor_proposto": 0.08484957088098177,
+      "retorno_serie_b3": 0.08484957088098177,
+      "data_disponibilidade_evidencia": "2015-04-29",
+      "evidencias": [
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=467244&numSequencia=9991&numVersao=1 -> fontes/LEVE3_2015-04-29_2015-04-29_467244_Assembleia_Destinação_dos_Resultados_Dist.pdf (sha256 5ebe71fbadce07152176e8c4dd3d2759dd51edb6af208e8fffc500c5e7e786c4, entregue em 2015-04-29)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=467284&numSequencia=10031&numVersao=1 -> fontes/LEVE3_2015-04-29_2015-04-29_467284_Reunião_da_Adm_Pagamento_de_juros_sobre_o_cap.pdf (sha256 f93c7c7cf1573d06740be82fd1aaa499f2ed7a96f1c47611705140010d2f307e, entregue em 2015-04-29)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=467314&numSequencia=10061&numVersao=1 -> fontes/LEVE3_2015-04-29_2015-04-29_467314_Aviso_aos_Acio_Dividendos_Juros_sobre_Capital.pdf (sha256 08a03bd4979fe5f793b976c596779e79636ffdacaffd941d82d03f01e46a9d70, entregue em 2015-04-29)",
+        "Proventos pelo aviso: 2015-04-30: R$ 0,493698326 (dividendos complementares de R$ 0,3594584889 + JCP de R$ 0,1342398375 por ON, posição de 29/04/2015, ex em 30/04/2015)",
+        "Série B3 oficial: 2015-04-30: série 0,493698326, dif/pré-ex 0.0e+00 (situação comparavel)",
+        "Yahoo (valor equivalente ao fator implícito): 2015-04-30: R$ 0,134240",
+        "Autoconferência: COTAHIST LEVE3 entrada 20.2 (107700 ações), saída 21.4 (176100 ações); recálculo com reinvestimento 0.08484957088098177, sem reinvestimento 0.08384645180198014; diferença 0.0; marcas: 2015-04-30 'ON  EDJ NM' dist 172->173 (linha 131773): ok"
+      ],
+      "criterio_fechamento_atendido": true,
+      "observacao": null
+    },
+    {
+      "id": "E03b-34",
+      "pendencia_e03": "E03-17b",
+      "empresa": "LIGHT SA",
+      "company_id": "BR_CVM_019879",
+      "ticker": "LIGT3",
+      "data_formacao": "2015-03-31",
+      "janela": [
+        "2015-04-01",
+        "2015-06-30"
+      ],
+      "na_base_v9": true,
+      "achado": "Ata da AGO/E de 10/04/2015 confere com a B3 (R$ 0,771928). O Yahoo aplica cerca de R$ 0,57.",
+      "decisao": "corrigir (b3_series)",
+      "correction_type": "b3_series",
+      "valor_original": 0.20882473037148808,
+      "valor_proposto": 0.22599306202221703,
+      "retorno_serie_b3": 0.22599306202221703,
+      "data_disponibilidade_evidencia": "2015-04-10",
+      "evidencias": [
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=463714&numSequencia=6461&numVersao=4 -> fontes/LIGT3_2015-04-10_2015-04-07_463714_Assembleia_Alteração_de_Membros_do_Consel.pdf (sha256 d124c1a983831b10bc6d2c212742e5f4a9a3a187cb2027edfa1bb02f0e4da041, entregue em 2015-04-07)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=464698&numSequencia=7445&numVersao=1 -> fontes/LIGT3_2015-04-10_2015-04-10_464698_Assembleia_Alteração_de_Membros_do_Consel.pdf (sha256 1dcb4a32945a9e3ce14e413046d3596c90b0a2d2d83088371e3fe1c981fa2c0b, entregue em 2015-04-10)",
+        "Proventos pelo aviso: 2015-04-13: R$ 0,771900000 (dividendo de R$ 157.422.432,59, R$ 0,7719 por ação (0,7719283 sobre 203.934.060 ações), acionistas na data da AGO de 10/04/2015, ex no pregão seguinte)",
+        "Série B3 oficial: 2015-04-13: série 0,771928105, dif/pré-ex 1.9e-06 (situação comparavel)",
+        "Yahoo (valor equivalente ao fator implícito): 2015-04-13: R$ 0,570279",
+        "Autoconferência: COTAHIST LIGT3 entrada 14.56 (961300 ações), saída 16.93 (392100 ações); recálculo com reinvestimento 0.22599063518094797, sem reinvestimento 0.21578983516483508; diferença 2.4268412690542362e-6; marcas: 2015-04-13 'ON  ED  NM' dist 116->117 (linha 111357): ok"
+      ],
+      "criterio_fechamento_atendido": true,
+      "observacao": null
+    },
+    {
+      "id": "E03b-32",
+      "pendencia_e03": "E03-17b",
+      "empresa": "EZ TEC EMPREEND. E PARTICIPAÇÕES S/A",
+      "company_id": "BR_CVM_020770",
+      "ticker": "EZTC3",
+      "data_formacao": "2015-03-31",
+      "janela": [
+        "2015-04-01",
+        "2015-06-30"
+      ],
+      "na_base_v9": true,
+      "achado": "Aviso e fato relevante de 30/04/2015: dividendos de R$ 1,108556557 e bonificação de 7,0433859136 %, ex em 04/05/2015 (marca EDB). A B3 confere no dividendo, mas não registra a bonificação (quebra); o Yahoo não acompanha a COTAHIST na janela. Reconstrução documental com a bonificação.",
+      "decisao": "corrigir (documental)",
+      "correction_type": "documental",
+      "valor_original": -0.26872633130966916,
+      "valor_proposto": -0.20647688307265732,
+      "retorno_serie_b3": null,
+      "data_disponibilidade_evidencia": "2015-04-30",
+      "evidencias": [
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=467654&numSequencia=10401&numVersao=1 -> fontes/EZTC3_2015-04-30_2015-04-30_467654_Assembleia_Destinação_dos_Resultados_Dist.pdf (sha256 bfff61194b979058eec93aa41b57ff1f720bc078424dd4ef502192566d860b28, entregue em 2015-04-30)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=468445&numSequencia=11192&numVersao=1 -> fontes/EZTC3_2015-04-30_2015-04-30_468445_Fato_Relevante_Bonificação_de_Ações.pdf (sha256 b874a2d94308200fafacaa56d1b2fe7cc28ea8d3f424f0d0bec9631ecb596c40, entregue em 2015-04-30)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=468533&numSequencia=11280&numVersao=1 -> fontes/EZTC3_2015-04-30_2015-04-30_468533_Aviso_aos_Acio_Dividendos_por_Ação.pdf (sha256 589e3b2a99168786c002d539cadbf2a6daf780a4836f2acd44bba4ff2c4a78d0, entregue em 2015-04-30)",
+        "Proventos pelo aviso: 2015-05-04: R$ 1,108556557 (dividendos de 2014, R$ 1,108556557 por ação (sobre 146.724.120 ações, antes da bonificação), aprovados na AGO de 30/04/2015)",
+        "Eventos em ações pelo aviso: 2015-05-04: 0,07043385914 ação(ões) da mesma classe por ação (bonificação de 7,0433859136 ações novas para cada 100, data base 30/04/2015, ex em 04/05/2015; as bonificadas só têm direito aos dividendos declarados a partir de 04/05/2015)",
+        "Série B3 oficial: 2015-05-04: série 1,108556557, dif/pré-ex 0.0e+00 (situação quebra)",
+        "Yahoo (valor equivalente ao fator implícito): 2015-05-04: R$ 1,032917",
+        "Autoconferência: COTAHIST EZTC3 entrada 20.93 (445200 ações), saída 14.48 (862200 ações); recálculo com reinvestimento -0.21393824163689557, sem reinvestimento -0.20647688307265732; diferença 0.0; marcas: 2015-05-04 'ON  EDB NM' dist 107->108 (linha 132980): ok"
+      ],
+      "criterio_fechamento_atendido": true,
+      "observacao": "A bonificação não está registrada na B3 (quebra); o Yahoo não acompanha a COTAHIST na janela (razão Yahoo/COTAHIST oscila)."
+    },
+    {
+      "id": "E03b-35",
+      "pendencia_e03": "E03-17b",
+      "empresa": "TRANSMISSORA ALIANÇA DE ENERGIA ELÉTRICA S.A.",
+      "company_id": "BR_CVM_020257",
+      "ticker": "TAEE11",
+      "data_formacao": "2015-09-30",
+      "janela": [
+        "2015-10-01",
+        "2016-01-04"
+      ],
+      "na_base_v9": true,
+      "achado": "Aviso de 18/12/2015 confere com a B3 (por unit). O Yahoo aplica só os dividendos.",
+      "decisao": "corrigir (b3_series)",
+      "correction_type": "b3_series",
+      "valor_original": -0.12230745480316019,
+      "valor_proposto": -0.10937309669520356,
+      "retorno_serie_b3": -0.10937309669520356,
+      "data_disponibilidade_evidencia": "2015-12-18",
+      "evidencias": [
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=495839&numSequencia=38587&numVersao=1 -> fontes/TAEE11_2015-12-18_2015-12-18_495839_Reunião_da_Adm_Alteracao_de_Diretoria_da_Bras.pdf (sha256 d10d52cd3f31617554b0eb5af5eeb8d393b1accb9adb92d4f96e37742570f74e, entregue em 2015-12-18)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=495872&numSequencia=38620&numVersao=1 -> fontes/TAEE11_2015-12-18_2015-12-18_495872_Aviso_aos_Acio_Dividendos_Juros_sobre_Capital.pdf (sha256 e12b7e64e981f0e8826750299890ac636abe18206d304efefd131188f5d4e501, entregue em 2015-12-18)",
+        "Proventos pelo aviso: 2015-12-21: R$ 0,557888086 (por unit TAEE11: dividendos intercalares de R$ 0,3200055492 + JCP de R$ 0,2378825364, posição de 18/12/2015, ex em 21/12/2015)",
+        "Série B3 oficial: 2015-12-21: série 0,557888086, dif/pré-ex 0.0e+00 (situação comparavel)",
+        "Yahoo (valor equivalente ao fator implícito): 2015-12-21: R$ 0,320005",
+        "Autoconferência: COTAHIST TAEE11 entrada 18.76 (485100 ações), saída 16.15 (593000 ações); recálculo com reinvestimento -0.10937309669520301, sem reinvestimento -0.10938762869936058; diferença -5.551115123125783e-16; marcas: 2015-12-21 'UNT EDJ N2' dist 109->110 (linha 405370): ok"
+      ],
+      "criterio_fechamento_atendido": true,
+      "observacao": null
+    },
+    {
+      "id": "E03b-36",
+      "pendencia_e03": "E03-17b",
+      "empresa": "PARANAPANEMA SA",
+      "company_id": "BR_CVM_009393",
+      "ticker": "PMAM3",
+      "data_formacao": "2016-03-31",
+      "janela": [
+        "2016-04-01",
+        "2016-06-30"
+      ],
+      "na_base_v9": true,
+      "achado": "Avisos de 29/04 e 23/05/2016: R$ 0,07578245451 por ação, ex em 02/05/2016. A B3 registra R$ 0,086539774 (não explicado: equivaleria a 279,5 milhões de ações contra 319,15 milhões do aviso) e o Yahoo aplica cerca de R$ 0,0646. Nenhuma confere: reconstrução documental com o valor declarado.",
+      "decisao": "corrigir (documental)",
+      "correction_type": "documental",
+      "valor_original": -0.03899370969334848,
+      "valor_proposto": -0.03080542357386362,
+      "retorno_serie_b3": -0.026535904438344082,
+      "data_disponibilidade_evidencia": "2016-05-23",
+      "evidencias": [
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=513568&numSequencia=56316&numVersao=1 -> fontes/PMAM3_2016-04-29_2016-04-29_513568_Aviso_aos_Acio_Dividendos_Juros_sobre_Capital.pdf (sha256 1f1232176012b4b4b959b4f12c7a5c2e16009ffe8f028246aa5ccfac17b1553a, entregue em 2016-04-29)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=513635&numSequencia=56383&numVersao=2 -> fontes/PMAM3_2016-04-29_2016-04-29_513635_Assembleia_Aprovação_Orçamento_de_Capital.pdf (sha256 65466a52e53b41051c29c99bdad26923fcc23ef285f322774c9e89e32f782b03, entregue em 2016-04-29)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=518224&numSequencia=60972&numVersao=1 -> fontes/PMAM3_2016-04-29_2016-05-23_518224_Aviso_aos_Acio_Dividendos_Juros_sobre_Capital.pdf (sha256 4e3b3fa89105b9599db0e4f75c1ecba8727558197166ce74704ecb3afe445e7e, entregue em 2016-05-23)",
+        "Proventos pelo aviso: 2016-05-02: R$ 0,075782455 (dividendo mínimo obrigatório de 2015, R$ 0,07578245451 por ON (R$ 24.186.155,04), inscritos em 29/04/2016, ex em 02/05/2016)",
+        "Série B3 oficial: 2016-05-02: série 0,086539774, dif/pré-ex 6.0e-03 (situação comparavel)",
+        "Yahoo (valor equivalente ao fator implícito): 2016-05-02: R$ 0,064587",
+        "Autoconferência: COTAHIST PMAM3 entrada 1.76 (230500 ações), saída 1.63 (124700 ações); recálculo com reinvestimento -0.03268058022560694, sem reinvestimento -0.03080542357386362; diferença 0.0; marcas: 2016-05-02 'ON  ED  NM' dist 35->36 (linha 155974): ok"
+      ],
+      "criterio_fechamento_atendido": true,
+      "observacao": "A B3 registra R$ 0,086539774 (não explicado pelo aviso). O pagamento foi postergado com correção pelo IGP-M (AGE de 18/07/2016, renovações em 01/2017 e 04/2017) e não foi confirmado com os documentos baixados; vale o valor declarado na data ex. Leitura conservadora alternativa: suspender."
+    },
+    {
+      "id": "E03b-03",
+      "pendencia_e03": "E03-16b",
+      "empresa": "EVEN CONSTRUTORA E INCORPORADORA S/A",
+      "company_id": "BR_CVM_020524",
+      "ticker": "EVEN3",
+      "data_formacao": "2016-03-31",
+      "janela": [
+        "2016-04-01",
+        "2016-06-30"
+      ],
+      "na_base_v9": true,
+      "achado": "Avisos de 22/04 e 05/05/2016 conferem com a B3 nos dois proventos; o Yahoo omitiu o primeiro (fator constante). O resíduo de +0,237 % da verificação é o fechamento do Yahoo na entrada (R$ 4,23 contra R$ 4,22 da COTAHIST em 01/04/2016), não provento.",
+      "decisao": "corrigir (b3_series)",
+      "correction_type": "b3_series",
+      "valor_original": -0.0897745626530595,
+      "valor_proposto": -0.04812813765363155,
+      "retorno_serie_b3": -0.04812813765363155,
+      "data_disponibilidade_evidencia": "2016-05-05",
+      "evidencias": [
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=511724&numSequencia=54472&numVersao=1 -> fontes/EVEN3_2016-04-22_2016-04-22_511724_Aviso_aos_Acio_Dividendos_Juros_sobre_Capital.pdf (sha256 1bb41e8437bfb9cda2604c23f9d0b3a23da5e7fca6c775b3a683eb65bb7f295f, entregue em 2016-04-22)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=515494&numSequencia=58242&numVersao=1 -> fontes/EVEN3_2016-05-23_2016-05-05_515494_Aviso_aos_Acio_Distribuição_de_dividendos_int.pdf (sha256 dcb4e251225c9e495f3f32b3e35ccaa36ee56ec02363a239e0f47c0364fa1785, entregue em 2016-05-05)",
+        "Proventos pelo aviso: 2016-04-25: R$ 0,160137233 (dividendo de R$ 0,160137233 por ON, data base 22/04/2016, ex em 25/04/2016) | 2016-05-24: R$ 0,010731501 (dividendo intercalar de R$ 0,010731501 por ON, data base 23/05/2016, ex em 24/05/2016)",
+        "Série B3 oficial: 2016-04-25: série 0,160137233, dif/pré-ex 0.0e+00 | 2016-05-24: série 0,010731501, dif/pré-ex 0.0e+00 (situação comparavel)",
+        "Yahoo (valor equivalente ao fator implícito): 2016-04-25: R$ 0,000001 | 2016-05-24: R$ 0,010732",
+        "Autoconferência: COTAHIST EVEN3 entrada 4.22 (771700 ações), saída 3.84 (1473600 ações); recálculo com reinvestimento -0.048128137653630554, sem reinvestimento -0.049557172037914654; diferença -9.992007221626409e-16; marcas: 2016-04-25 'ON  ED  NM' dist 109->110 (linha 146508): ok | 2016-05-24 'ON  ED  NM' dist 110->111 (linha 185460): ok"
+      ],
+      "criterio_fechamento_atendido": true,
+      "observacao": null
+    },
+    {
+      "id": "E03b-37",
+      "pendencia_e03": "E03-17b",
+      "empresa": "GRENDENE SA",
+      "company_id": "BR_CVM_019615",
+      "ticker": "GRND3",
+      "data_formacao": "2018-03-31",
+      "janela": [
+        "2018-04-02",
+        "2018-07-02"
+      ],
+      "na_base_v9": true,
+      "achado": "Avisos de 23/04 e 26/04/2018 conferem com a B3; o desdobramento de 1 para 3 do fato relevante de 23/04/2018 é o da série B3 (razão 3 em 01/06/2018). O Yahoo aplica só R$ 0,13 em 04/05.",
+      "decisao": "corrigir (b3_series)",
+      "correction_type": "b3_series",
+      "valor_original": -0.08651471565792324,
+      "valor_proposto": -0.07353590046746084,
+      "retorno_serie_b3": -0.07353590046746084,
+      "data_disponibilidade_evidencia": "2018-04-26",
+      "evidencias": [
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=612020&numSequencia=151943&numVersao=1 -> fontes/GRND3_2018-05-03_2018-04-23_612020_Aviso_aos_Acio_Dividendos_Juros_sobre_Capital.pdf (sha256 c88c456b3f97e356fdabe92d98f5e37a8b886a1022c7d96c60f34b0b44c058ed, entregue em 2018-04-23)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=612043&numSequencia=151960&numVersao=1 -> fontes/GRND3_2018-05-03_2018-04-23_612043_Fato_Relevante_Desdobramento_de_ações.pdf (sha256 8476f2d3571f7ba7a4850fbfd6f74d1c20ff6dca36d2f6e9dd70ff1fbc4b1aea, entregue em 2018-04-23)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=613600&numSequencia=153016&numVersao=1 -> fontes/GRND3_2018-05-07_2018-04-26_613600_Aviso_aos_Acio_1_distribuição_antecipada_de_d.pdf (sha256 63db568d774f64584701944dd5c8fa3cd7c6408d4bcf300854e495dc3b20b0e6, entregue em 2018-04-26)",
+        "Proventos pelo aviso: 2018-05-04: R$ 0,497572492 (JCP de R$ 0,432295823 + dividendo complementar de R$ 0,065276669 por ação, corte em 03/05/2018, ex em 04/05/2018) | 2018-05-08: R$ 0,301712708 (dividendo antecipado de R$ 0,301712708 por ação, corte em 07/05/2018, ex em 08/05/2018)",
+        "Eventos em ações pelo aviso: 2018-06-01: 2,00000000000 ação(ões) da mesma classe por ação (desdobramento de 1 ação em 3 (2 novas por ação), inscritos em 30/05/2018, ex em 01/06/2018)",
+        "Série B3 oficial: 2018-05-04: série 0,497572492, dif/pré-ex 2.1e-18 | 2018-05-08: série 0,301712708, dif/pré-ex 0.0e+00 (situação comparavel)",
+        "Yahoo (valor equivalente ao fator implícito): 2018-05-04: R$ 0,130556 | 2018-05-08: R$ 0,301709",
+        "Autoconferência: COTAHIST GRND3 entrada 26.76 (163400 ações), saída 8.01 (363600 ações); recálculo com reinvestimento -0.07353590046746039, sem reinvestimento -0.07214928251121078; diferença -4.440892098500626e-16; marcas: 2018-05-04 'ON  EDJ NM' dist 148->149 (linha 190628): ok | 2018-05-08 'ON  EDJ NM' dist 149->150 (linha 194870): ok | 2018-06-01 'ON  EB  NM' dist 150->151 (linha 236057): ok"
+      ],
+      "criterio_fechamento_atendido": true,
+      "observacao": null
+    },
+    {
+      "id": "E03b-06",
+      "pendencia_e03": "E03-V01",
+      "empresa": "CIA SIDERURGICA NACIONAL",
+      "company_id": "BR_CVM_004030",
+      "ticker": "CSNA3",
+      "data_formacao": "2018-06-30",
+      "janela": [
+        "2018-07-02",
+        "2018-10-01"
+      ],
+      "na_base_v9": true,
+      "achado": "Aviso de 17/08/2018 (entregue em 21/08): dividendo extraordinário de R$ 0,644874008 por ação, ex em 23/08/2018 (marca ED da COTAHIST). Fato relevante de 28/08: bloqueio judicial da distribuição. Fato relevante de 29/08/2018: o Conselho CANCELOU o dividendo. Nenhum valor foi pago aos detentores da data com; a ausência de registro na B3 e a omissão do Yahoo estão certas. O retorno Yahoo (19,6658 %) é igual ao bruto da COTAHIST (9,31 / 7,78 - 1).",
+      "decisao": "manter",
+      "correction_type": null,
+      "valor_original": 0.19665790514691905,
+      "valor_proposto": 0.19665790514691905,
+      "retorno_serie_b3": null,
+      "data_disponibilidade_evidencia": "2018-08-29",
+      "evidencias": [
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=638721&numSequencia=171986&numVersao=3 -> fontes/CSNA3_2018-08-22_2018-08-21_638721_Aviso_aos_Acio_Dividendos_Juros_sobre_Capital.pdf (sha256 8719a91710b9091d4fc0c40e74791349d72392e3a6c3801b5e95ac6629387d6c, entregue em 2018-08-21)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=638790&numSequencia=172028&numVersao=2 -> fontes/CSNA3_2018-08-22_2018-08-21_638790_Fato_Relevante_Pagamento_de_Dividendo_Extraor.pdf (sha256 9b57121f1019dc1f8d582969720c7c974fa88c5a396813be225e28a114af680a, entregue em 2018-08-21)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=639318&numSequencia=172464&numVersao=1 -> fontes/CSNA3_2018-08-22_2018-08-28_639318_Fato_Relevante_Bloqueio_distribuição_dos_divi.pdf (sha256 a2d7b142f5d919b99a98335214aef5d4b285a53b2c927ebd4573184113bdd4dc, entregue em 2018-08-28)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=639534&numSequencia=172684&numVersao=1 -> fontes/CSNA3_2018-08-22_2018-08-29_639534_Fato_Relevante_Cancelamento_Dividendos.pdf (sha256 89bc655020a34d4781d3cee281a9f4953c9a3e2e482ba023c4e9146aecfbd817, entregue em 2018-08-29)",
+        "Proventos pelo aviso: nenhum provento pago na janela",
+        "Série B3 oficial: sem provento na série (situação quebra)",
+        "Yahoo (valor equivalente ao fator implícito): fator constante (provento omitido)",
+        "Autoconferência: COTAHIST CSNA3 entrada 7.78 (7067500 ações), saída 9.31 (5022700 ações); recálculo com reinvestimento 0.1966580976863752, sem reinvestimento 0.19665809768637543; diferença -1.9253945637842662e-7; marcas: None"
+      ],
+      "criterio_fechamento_atendido": true,
+      "observacao": "Regra nova: marca ex na COTAHIST sem registro na B3 pode ser provento cancelado. A cadeia de documentos (aviso, bloqueio, cancelamento) fecha a janela com fonte primária; nenhuma correção é gravada."
+    },
+    {
+      "id": "E03b-38",
+      "pendencia_e03": "E03-17b",
+      "empresa": "MOVIDA PARTICIPAÇÕES S.A.",
+      "company_id": "BR_CVM_023825",
+      "ticker": "MOVI3",
+      "data_formacao": "2019-06-30",
+      "janela": [
+        "2019-07-01",
+        "2019-09-30"
+      ],
+      "na_base_v9": true,
+      "achado": "O JCP de 30/09/2019 confere com a B3 (R$ 0,067175) e o Yahoo o reflete quase todo (R$ 0,0656; 0,01 pp). A diferença de -1,11 pp não é provento: o Yahoo aplica um fator de 1,075 % em 15/07/2019 (razão Yahoo/COTAHIST de 0,9894 para 1,0) sem evento na B3 nem marca na COTAHIST (houve oferta restrita de ações em julho, sem direito negociável). A correção é do fator do Yahoo; a série B3 está certa.",
+      "decisao": "corrigir (b3_series)",
+      "correction_type": "b3_series",
+      "valor_original": 0.054873189497147035,
+      "valor_proposto": 0.04376741655738203,
+      "retorno_serie_b3": 0.04376741655738203,
+      "data_disponibilidade_evidencia": "2019-10-07",
+      "evidencias": [
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=698162&numSequencia=224355&numVersao=1 -> fontes/MOVI3_2019-09-27_2019-06-28_698162_Reunião_da_Adm_Distribuição_de_Dividendos_Jur.pdf (sha256 ecf48a11315e1cb57df08ecb001d06632ce41e3e06d8c4910c7b7d9fc6915946, entregue em 2019-06-28)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=713507&numSequencia=238505&numVersao=3 -> fontes/MOVI3_2019-09-27_2019-10-01_713507_Aviso_aos_Acio_Dividendos_Juros_sobre_Capital.pdf (sha256 481740df30344dc9d678756804e82791c1e113e3fca2ba69e5b1474a45214cbd, entregue em 2019-10-01)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=713509&numSequencia=238507&numVersao=1 -> fontes/MOVI3_2019-09-27_2019-10-01_713509_Aviso_aos_Acio_Dividendos_Juros_sobre_Capital.pdf (sha256 06cfd79dc4e48688cdd7abc5c80e9141a30a32aec82bb2aad28756c77b12d0da, entregue em 2019-10-01)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=714856&numSequencia=239701&numVersao=1 -> fontes/MOVI3_2019-09-27_2019-10-07_714856_Aviso_aos_Acio_Retificação_do_valor_por_ação.pdf (sha256 7abff68cdaefcd13e140b98ad3d49ffad55071733ccd49f3d2278a83b429184e, entregue em 2019-10-07)",
+        "Proventos pelo aviso: 2019-09-30: R$ 0,067174994 (JCP de R$ 0,067174994 por ação (valor final retificado em 07/10/2019; R$ 0,076203297 em 28/06 e R$ 0,067176371 em 01/10/2019), posição de 27/09/2019, ex em 30/09/2019 (pregão de saída))",
+        "Série B3 oficial: 2019-09-30: série 0,067174994, dif/pré-ex 0.0e+00 (situação comparavel)",
+        "Yahoo (valor equivalente ao fator implícito): 2019-09-30: R$ 0,065567",
+        "Autoconferência: COTAHIST MOVI3 entrada 14.82 (1585500 ações), saída 15.4 (1269400 ações); recálculo com reinvestimento 0.043767416557382255, sem reinvestimento 0.04366902793522276; diferença -2.220446049250313e-16; marcas: 2019-09-30 'ON  EJ  NM' dist 108->109 (linha 169255): ok"
+      ],
+      "criterio_fechamento_atendido": true,
+      "observacao": "Correção do fator do Yahoo de 15/07/2019, não de provento. O valor final por ação (R$ 0,067174994) é de 07/10/2019, depois da saída; na saída o valor público era R$ 0,076203297 (retificado para 0,067176371 em 01/10). A diferença é de 0,06 pp e o retorno é variável de resultado, não entra na formação."
+    },
+    {
+      "id": "E03b-07",
+      "pendencia_e03": "E03-V02",
+      "empresa": "EUCATEX SA IND E COMERCIO",
+      "company_id": "BR_CVM_005770",
+      "ticker": "EUCA3",
+      "data_formacao": "2020-12-31",
+      "janela": [
+        "2021-01-04",
+        "2021-03-31"
+      ],
+      "na_base_v9": true,
+      "achado": "Fato relevante e ata do CA de 30/12/2020: JCP de R$ 0,20095250 por ON com base na posição de 06/01/2021 (marca EJ em 07/01). Sem registro na B3 e omitido pelo Yahoo: reconstrução documental.",
+      "decisao": "corrigir (documental)",
+      "correction_type": "documental",
+      "valor_original": -0.019097374595844485,
+      "valor_proposto": -0.0103753255208332,
+      "retorno_serie_b3": null,
+      "data_disponibilidade_evidencia": "2020-12-30",
+      "evidencias": [
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=819772&numSequencia=344510&numVersao=1 -> fontes/EUCA3_2021-01-06_2020-12-30_819772_Reunião_da_Adm_Distribuição_de_Dividendos_Jur.pdf (sha256 8c6441e9e2a5634705a6ca8aa2548d4f00bc197d5731200e712a1f2fdd969047, entregue em 2020-12-30)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=819775&numSequencia=344513&numVersao=1 -> fontes/EUCA3_2021-01-06_2020-12-30_819775_Fato_Relevante_Pagamento_de_Juros_sobre_Capit.pdf (sha256 b1df21f44f2e8441f7a04a8ca8ce6649775763f6a846ad815a48ad60db9cf4f0, entregue em 2020-12-30)",
+        "Proventos pelo aviso: 2021-01-07: R$ 0,200952500 (JCP de R$ 0,20095250 por ON (R$ 0,22104781 por PN), posição final de 06/01/2021, ex em 07/01/2021)",
+        "Série B3 oficial: 2021-01-07: série sem registro (situação quebra)",
+        "Yahoo (valor equivalente ao fator implícito): fator constante (provento omitido)",
+        "Autoconferência: COTAHIST EUCA3 entrada 23.04 (2500 ações), saída 22.6 (29900 ações); recálculo com reinvestimento -0.010443881231937069, sem reinvestimento -0.0103753255208332; diferença 0.0; marcas: 2021-01-07 'ON  EJ  N1' dist 151->152 (linha 19207): ok"
+      ],
+      "criterio_fechamento_atendido": true,
+      "observacao": null
+    },
+    {
+      "id": "E03b-04",
+      "pendencia_e03": "E03-16b",
+      "empresa": "CENTRAIS ELETRICAS DE SANTA CATARINA S.A",
+      "company_id": "BR_CVM_002461",
+      "ticker": "CLSC4",
+      "data_formacao": "2021-12-31",
+      "janela": [
+        "2022-01-03",
+        "2022-03-31"
+      ],
+      "na_base_v9": true,
+      "achado": "Aviso de 30/03/2022: JCP total de R$ 0,93383489043 por PN em duas parcelas iguais. Os dois registros da B3 são as parcelas e a série B3 somou as duas: confere. (O sumário da RCA de 24/03 dava detentores em 25/03 e ex em 28/03; o aviso de 30/03, posterior, fixa 30/03 e 31/03, que é a marca EJ da COTAHIST.) O Yahoo omitiu o JCP.",
+      "decisao": "corrigir (b3_series)",
+      "correction_type": "b3_series",
+      "valor_original": -0.10323547502983532,
+      "valor_proposto": -0.08952405063409119,
+      "retorno_serie_b3": -0.08952405063409119,
+      "data_disponibilidade_evidencia": "2022-03-30",
+      "evidencias": [
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=957894&numSequencia=482628&numVersao=1 -> fontes/CLSC4_2022-03-30_2022-03-24_957894_Reunião_da_Adm_Aprovação_de_contratação_de_pr.pdf (sha256 babc068d1c23c56125ed0a62f3ece86e31a8dad07e7dc4f22c0aa5b2c4b94df2, entregue em 2022-03-24)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=960936&numSequencia=485670&numVersao=1 -> fontes/CLSC4_2022-03-30_2022-03-30_960936_Aviso_aos_Acio_Dividendos_Juros_sobre_Capital.pdf (sha256 bb9a9423606fba78fd19028c540d6da7e8bd3fdd57947063fa58dd5229fff65e, entregue em 2022-03-30)",
+        "Proventos pelo aviso: 2022-03-31: R$ 0,933834890 (JCP de R$ 0,93383489043 por PN, pago em duas parcelas de R$ 0,46691744521; detentores em 30/03/2022, ex em 31/03/2022)",
+        "Série B3 oficial: 2022-03-31: série 0,933834890, dif/pré-ex 0.0e+00 (situação comparavel)",
+        "Yahoo (valor equivalente ao fator implícito): 2022-03-31: R$ -0,000005",
+        "Autoconferência: COTAHIST CLSC4 entrada 68.0 (4600 ações), saída 60.98 (3500 ações); recálculo com reinvestimento -0.08952405063409152, sem reinvestimento -0.08950242808191178; diferença 3.3306690738754696e-16; marcas: 2022-03-31 'PN  EJ  N2' dist 118->119 (linha 99989): ok"
+      ],
+      "criterio_fechamento_atendido": true,
+      "observacao": null
+    },
+    {
+      "id": "E03b-08",
+      "pendencia_e03": "E03-V03",
+      "empresa": "DIAGNOSTICOS DA AMERICA SA",
+      "company_id": "BR_CVM_019623",
+      "ticker": "DASA3",
+      "data_formacao": "2022-09-30",
+      "janela": [
+        "2022-10-03",
+        "2023-01-02"
+      ],
+      "na_base_v9": true,
+      "achado": "Avisos de 20/12 e 26/12/2022: JCP de R$ 0,09695042045 por ação, ex em 27/12/2022 (marca EJ). Sem registro na B3 e omitido pelo Yahoo: reconstrução documental.",
+      "decisao": "corrigir (documental)",
+      "correction_type": "documental",
+      "valor_original": -0.3425061492075224,
+      "valor_proposto": -0.3377419940810811,
+      "retorno_serie_b3": null,
+      "data_disponibilidade_evidencia": "2022-12-26",
+      "evidencias": [
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1043040&numSequencia=567770&numVersao=1 -> fontes/DASA3_2022-12-26_2022-12-20_1043040_Reunião_da_Adm_Distribuição_de_Dividendos_Jur.pdf (sha256 d171a60f26e0af2358971345e76afe039936375c777e2f9adce81ff8c18107a0, entregue em 2022-12-20)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1043041&numSequencia=567771&numVersao=1 -> fontes/DASA3_2022-12-26_2022-12-20_1043041_Aviso_aos_Acio_Dividendos_Juros_sobre_Capital.pdf (sha256 17842cd9af9cb1bcaa4cfd5f417444738da925f35c0e6a0505be68c588ec691d, entregue em 2022-12-20)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1044523&numSequencia=569253&numVersao=1 -> fontes/DASA3_2022-12-26_2022-12-26_1044523_Aviso_aos_Acio_Dividendos_Juros_sobre_Capital.pdf (sha256 ee9c41c99902d7277676a620b973d9c18d66458e6a1c886580e7c857b8579cb6, entregue em 2022-12-26)",
+        "Proventos pelo aviso: 2022-12-27: R$ 0,096950420 (JCP de R$ 0,09695042045 por ação (retificado em 26/12/2022 de R$ 0,09687061422 pela variação das ações em tesouraria), record date 26/12/2022, ex em 27/12/2022)",
+        "Série B3 oficial: 2022-12-27: série sem registro (situação quebra)",
+        "Yahoo (valor equivalente ao fator implícito): fator constante (provento omitido)",
+        "Autoconferência: COTAHIST DASA3 entrada 20.35 (218300 ações), saída 13.38 (396900 ações); recálculo com reinvestimento -0.33792122712030626, sem reinvestimento -0.3377419940810811; diferença 0.0; marcas: 2022-12-27 'ON  EJ  NM' dist 121->122 (linha 1153719): ok"
+      ],
+      "criterio_fechamento_atendido": true,
+      "observacao": null
+    },
+    {
+      "id": "E03b-05",
+      "pendencia_e03": "E03-16b",
+      "empresa": "CENTRAIS ELETRICAS DE SANTA CATARINA S.A",
+      "company_id": "BR_CVM_002461",
+      "ticker": "CLSC4",
+      "data_formacao": "2023-06-30",
+      "janela": [
+        "2023-07-03",
+        "2023-10-02"
+      ],
+      "na_base_v9": true,
+      "achado": "Aviso de 25/09/2023: JCP total de R$ 1,311910794 por PN em duas parcelas. A B3 tem os dois registros, mas a série somou uma parcela (R$ 0,655955); o Yahoo omitiu o JCP. Nenhuma das duas confere: reconstrução documental. O ex cai no próprio pregão de saída, e o detentor na data com recebe o JCP.",
+      "decisao": "corrigir (documental)",
+      "correction_type": "documental",
+      "valor_original": 0.09661026790096616,
+      "valor_proposto": 0.11884594566101692,
+      "retorno_serie_b3": 0.10764380551554309,
+      "data_disponibilidade_evidencia": "2023-09-25",
+      "evidencias": [
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1145112&numSequencia=669840&numVersao=1 -> fontes/CLSC4_2023-09-29_2023-09-21_1145112_Reunião_da_Adm_Aprovação_da_Emissão_de_Debênt.pdf (sha256 69cfb888595efd934a035ceeebff444bb8f26c6f0135e856850e8b129ed226db, entregue em 2023-09-21)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1145657&numSequencia=670385&numVersao=1 -> fontes/CLSC4_2023-09-29_2023-09-25_1145657_Aviso_aos_Acio_Dividendos_Juros_sobre_Capital.pdf (sha256 e8f9c239a8c5e759047854947e791030eafdb3444832f3ed7917783b962d62b1, entregue em 2023-09-25)",
+        "Proventos pelo aviso: 2023-10-02: R$ 1,311910794 (JCP de R$ 1,311910794 por PN, em duas parcelas de R$ 0,655955397; detentores em 29/09/2023, ex em 02/10/2023 (pregão de saída da janela))",
+        "Série B3 oficial: 2023-10-02: série 0,655955397, dif/pré-ex 1.0e-02 (situação comparavel)",
+        "Yahoo (valor equivalente ao fator implícito): 2023-10-02: R$ 0,000008",
+        "Autoconferência: COTAHIST CLSC4 entrada 59.0 (24700 ações), saída 64.7 (5500 ações); recálculo com reinvestimento 0.11890172996171566, sem reinvestimento 0.11884594566101692; diferença 0.0; marcas: 2023-10-02 'PN  EJ  N2' dist 126->127 (linha 1252869): ok"
+      ],
+      "criterio_fechamento_atendido": true,
+      "observacao": "A série B3 oficial somou uma das duas parcelas registradas; a regra de deduplicação da série é que falha aqui."
+    },
+    {
+      "id": "E03b-39",
+      "pendencia_e03": "E03-17b",
+      "empresa": "REDE ENERGIA PARTICIPAÇÕES S.A.",
+      "company_id": "BR_CVM_003190",
+      "ticker": "REDE3",
+      "data_formacao": "2025-09-30",
+      "janela": [
+        "2025-10-01",
+        "2026-01-02"
+      ],
+      "na_base_v9": true,
+      "achado": "Aviso de 06/11/2025: R$ 0,07581776 = B3; o Yahoo aplica quase o mesmo (diferença de 0,04 pp). A janela tem subscrição (marca ES em 22/12/2025) e quebra a série B3: é do E10.",
+      "decisao": "remetida ao E10 (subscrição); provento conferido",
+      "correction_type": null,
+      "valor_original": -0.007593201489008772,
+      "valor_proposto": null,
+      "retorno_serie_b3": null,
+      "data_disponibilidade_evidencia": "2025-11-06",
+      "evidencias": [
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1441159&numSequencia=965871&numVersao=1 -> fontes/REDE3_2025-11-11_2025-11-06_1441159_Reunião_da_Adm_Aprova_os_resultados_acumulado.pdf (sha256 1c75d6b6543e0924721d78042e9572698a05591fa3fd53f540f28a5f3b23ef57, entregue em 2025-11-06)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1441171&numSequencia=965883&numVersao=1 -> fontes/REDE3_2025-11-11_2025-11-06_1441171_Aviso_aos_Acio_Dividendos_Juros_sobre_Capital.pdf (sha256 bc05de3104f692301e00f5f6a2a004f83febc88fd48318ac70a254a80126752e, entregue em 2025-11-06)",
+        "Proventos pelo aviso: 2025-11-12: R$ 0,075817760 (dividendo de R$ 0,07581776 por ação, posição de 11/11/2025, ex em 12/11/2025)",
+        "Série B3 oficial: 2025-11-12: série 0,075817760, dif/pré-ex 0.0e+00 (situação quebra)",
+        "Yahoo (valor equivalente ao fator implícito): 2025-11-12: R$ 0,073481"
+      ],
+      "criterio_fechamento_atendido": false,
+      "observacao": "Remetida ao E10. Se o E10 não emitir correção, suspender (nunca manter o Yahoo)."
+    },
+    {
+      "id": "E03b-40",
+      "pendencia_e03": "E03-17b",
+      "empresa": "VULCABRAS S.A.",
+      "company_id": "BR_CVM_011762",
+      "ticker": "VULC3",
+      "data_formacao": "2025-09-30",
+      "janela": [
+        "2025-10-01",
+        "2026-01-02"
+      ],
+      "na_base_v9": true,
+      "achado": "Avisos de 14/08, 21/10, 30/10 e 05/11/2025 conferem com a B3 (o de 23/12, R$ 0,65, não foi lido aqui). O Yahoo aplica quase todo o dividendo de 21/10 (diferença de 0,003 pp). A janela tem aumento de capital com direito de subscrição (ex em 05/11/2025) e quebra a série B3: é do E10.",
+      "decisao": "remetida ao E10 (subscrição); provento conferido",
+      "correction_type": null,
+      "valor_original": 0.1696561402282104,
+      "valor_proposto": null,
+      "retorno_serie_b3": null,
+      "data_disponibilidade_evidencia": "2025-10-30",
+      "evidencias": [
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1413734&numSequencia=938446&numVersao=1 -> fontes/VULC3_2025-10-20_2025-08-14_1413734_Aviso_aos_Acio_Dividendos_Juros_sobre_Capital.pdf (sha256 9d8044c2a7b802bd2c0a0de58c7a31a18f2c53322dbc0d15437266d2d69c11f4, entregue em 2025-08-14)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1434244&numSequencia=958956&numVersao=1 -> fontes/VULC3_2025-10-20_2025-10-21_1434244_Aviso_aos_Acio_Dividendos_Juros_sobre_Capital.pdf (sha256 987a02b13850d5480f647e1b5ba35094ad6ff672aef4fcdcf1fe02c9f0fd9776, entregue em 2025-10-21)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1437759&numSequencia=962471&numVersao=1 -> fontes/VULC3_2025-11-04_2025-10-30_1437759_Aviso_aos_Acio_Dividendos_e_Aumento_de_Capita.pdf (sha256 82df728f4c3ba6a8cd6d23296f25ce18e1429b1f7dea629b3777e1807353f665, entregue em 2025-10-30)",
+        "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1439786&numSequencia=964498&numVersao=1 -> fontes/VULC3_2025-11-04_2025-11-05_1439786_Aviso_aos_Acio_Dividendos_Juros_sobre_Capital.pdf (sha256 e9e9c988ae97946057e89e10d2b9fe1a860c3a148dcccb4c0257fa066ba6e6f5, entregue em 2025-11-05)",
+        "Proventos pelo aviso: 2025-10-21: R$ 0,125000000 (dividendo intercalar de R$ 0,125 por ação, corte em 20/10/2025) | 2025-11-05: R$ 2,200000000 (dividendo de R$ 2,20 por ação, ex em 05/11/2025, mesmo dia do ex-direito de subscrição) | 2025-11-18: R$ 0,125000000 (dividendo intercalar de R$ 0,125 por ação, corte em 17/11/2025) | 2025-11-28: R$ 0,125000000 (dividendo intercalar de R$ 0,125 por ação, corte retificado para 27/11/2025)",
+        "Série B3 oficial: 2025-10-21: série 0,125000000, dif/pré-ex 0.0e+00 | 2025-11-05: série 2,200000000, dif/pré-ex 0.0e+00 | 2025-11-18: série 0,125000000, dif/pré-ex 0.0e+00 | 2025-11-28: série 0,125000000, dif/pré-ex 0.0e+00 | 2025-12-23: série 0,650000000 (situação quebra)",
+        "Yahoo (valor equivalente ao fator implícito): 2025-10-21: R$ 0,118049 | 2025-11-05: R$ 2,329563 | 2025-11-18: R$ 0,125003 | 2025-11-28: R$ 0,124999 | 2025-12-23: R$ 0,650000"
+      ],
+      "criterio_fechamento_atendido": false,
+      "observacao": "Remetida ao E10. Se o E10 não emitir correção, suspender (nunca manter o Yahoo)."
+    }
+  ],
+  "regra_proposta": [
+    "Conferência de valor: o aviso confere com uma fonte quando |D_aviso - D_fonte| / fechamento pré-ex <= 1e-4 (0,01 pp no retorno do dia), por classe e por ação (ou unit), na data ex. Passam PETR3 2013 (4,4e-5), MOVI3 2019, LIGT3 2015 (valor arredondado no aviso) e EQTL3 (0,46 = 3 x 0,153333); falha PMAM3 2016 (B3 R$ 0,0865 contra R$ 0,0758).",
+    "Decisão: (a) série B3 confere com todos os proventos e eventos em ações da janela, segmento único e volume B3 nas pontas -> b3_series (valores da série oficial no calendário da formação); (b) o Yahoo confere -> manter; (c) nenhuma confere e o aviso dá valor e data ex -> documental; (d) sem fonte conclusiva -> suspender. Janelas com subscrição ficam com o E10 (uma só linha por chave).",
+    "Documental: entrada = fechamento bruto da COTAHIST na entrada; saída = fechamento bruto na saída x (1 + bonificações/desdobramentos da mesma classe) + ações de outra classe recebidas x fechamento delas na saída + proventos da janela pelo aviso por ação possuída na data com (as bonificadas só recebem o provento se o aviso der direito); sem reinvestimento; volume B3 nas duas pontas. Provento com ex no pregão de saída entra (o detentor da data com o recebe).",
+    "Registros repetidos da B3 (mesmo código, valor e data com): são parcelas só quando o aviso as atribui ao mesmo provento (CLSC4 2022, CLSC4 2023, CMIG3 2014, EQTL3 2012); são duplicata quando o aviso dá um único pagamento (EUCA4 2011). A deduplicação da série B3 acerta só por coincidência: corrige-se pelo aviso. Isso refina a regra 2 do E04.",
+    "Marca ex na COTAHIST sem registro na B3 pode ser provento cancelado depois do ex (CSNA3 2018): ler a cadeia de avisos e fatos relevantes até a data de pagamento antes de corrigir; cancelado, o retorno bruto (e o Yahoo que o omite) está certo.",
+    "Convenção de JCP: valor bruto do aviso (o Yahoo às vezes aplica o líquido, como na DXCO3 2012 e na RADL3 2013).",
+    "Data de disponibilidade: data de entrega do documento primário de cada evento no IPE; o retorno corrigido é conhecido na saída da janela e o provento nunca entra na formação."
+  ],
+  "autoconferencia_formacao": {
+    "linhas_e03b": 35,
+    "por_tipo": {
+      "documental": 9,
+      "b3_series": 26
+    },
+    "chaves_repetidas_no_conjunto": 0,
+    "total_aplicado_v9_e03_e03b": 73,
+    "intersecao_v9": 0,
+    "intersecao_e03": 0,
+    "intersecao_e04": 0,
+    "intersecao_e03_16a": 0,
+    "e03_16a_chaves_encontradas": 13,
+    "intersecao_e10": 0,
+    "remetidas_e10_presentes_no_e10": 4,
+    "remetidas_e10": 4,
+    "max_dif_retorno_aplicado": 0.0,
+    "status_corrigidas": [
+      "observed"
+    ],
+    "tipo_aplicado": [
+      "b3_series",
+      "documental"
+    ],
+    "fonte_preco": [
+      "b3_cotahist_total_return",
+      "documental_reconstruction"
+    ],
+    "demais_linhas_inalteradas": true,
+    "retorno_original_igual_ao_yahoo": true,
+    "uma_linha_por_chave_na_formacao": true
+  },
+  "arquivos_gravados": [
+    "LEIA_ME.md",
+    "alvos.csv",
+    "autoconferencia.csv",
+    "autoconferir.py",
+    "avisos.py",
+    "baixar_documentos.py",
+    "correcoes.csv",
+    "correcoes.parquet",
+    "decidir.py",
+    "decisoes.csv",
+    "eventos_alvo.csv",
+    "fontes.json",
+    "gravar_resultado.py",
+    "ipe_candidatos.csv",
+    "ipe_indices.json",
+    "listar_ipe.py",
+    "montar_alvos.py",
+    "resultado.json",
+    "serie_b3_janelas.py",
+    "fontes/ (110 arquivos)",
+    "textos/ (110 arquivos)",
+    "tmp/ (4 arquivos)"
+  ],
+  "pendencias": [
+    "E10: DXCO3 2011-12-31, ABEV3 2014-03-31, REDE3 2025-09-30 e VULC3 2025-09-30 têm subscrição na janela e estão em E10_subscricoes_direitos/tabelas/janelas_reconstrucao.csv. O valor dos proventos ficou conferido aqui (decisoes.csv). Se o E10 não emitir correção para alguma delas, a janela vai para 'suspend', nunca para o Yahoo.",
+    "PMAM3 2016-03-31: valor declarado (R$ 0,07578245451) usado; o valor da B3 (R$ 0,086539774) não foi explicado e o pagamento, postergado com IGP-M, não foi confirmado. Sensibilidade: suspender.",
+    "Bonificações sem razão na B3: CMIG3 2013-03, CMIG3 2013-09 (em outra classe) e EZTC3 2015 quebravam a série B3 por unrecorded_stock_event. Convém uma varredura própria das quebras unrecorded_stock_event em todas as janelas da base (fora do escopo do E03), em especial das bonificações em outra classe (tipo E02).",
+    "Registros repetidos subcontados pela série B3 oficial: a deduplicação errou em CLSC4 2023, CMIG3 2014 e EQTL3 2012. Outras janelas com série B3 (inclusive correções b3_series de outros temas) podem ter o mesmo problema; convém cruzar proventos_repetidos.csv com os avisos.",
+    "Proventos cancelados: as 23 marcas D/J sem registro na B3 em que o Yahoo aplica fator (lacuna do verificador do E03) podem incluir cancelamentos como o da CSN; nesse caso o Yahoo estaria errado. Fora do escopo desta pasta.",
+    "MOVI3 2019-06-30: o fator do Yahoo de 15/07/2019 sem evento na B3 é tema do E14 (barras/fatores do Yahoo); a correção b3_series já o remove nesta janela.",
+    "14 das 40 janelas não estão na base v9 e só têm efeito se entrarem na v11."
+  ],
+  "usou_rede": true,
+  "rede": "RAD/CVM (www.rad.cvm.gov.br, frmDownloadDocumento.aspx): 110 documentos, todos em fontes.json; os índices IPE são as cópias locais já baixadas por outros temas (ipe_indices.json)."
+}

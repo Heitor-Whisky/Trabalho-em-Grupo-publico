@@ -63,9 +63,38 @@ def main():
     (O / "documentary_metadata_v3.json").write_text(json.dumps(m3, ensure_ascii=False, indent=1), encoding="utf8")
     from marketdata.services.documentary_metadata import DocumentaryMetadata
     DocumentaryMetadata(O / "documentary_metadata_v3.json")  # validates every rule and its evidence hash
+    scope = scope_policy()
     print(json.dumps({"controles": {"v2": len(v2["rules"]), "substituidas": len(superseded), "novas": len(new_rules), "v3": len(v3["rules"]),
                                     "companhias_alteradas": changed},
-                      "metadados": {"v2": len(m2["rules"]), "novas": len(meta_new), "v3": len(m3["rules"])}}, ensure_ascii=False, indent=1))
+                      "metadados": {"v2": len(m2["rules"]), "novas": len(meta_new), "v3": len(m3["rules"])},
+                      "escopo": {"versao": scope["version"], "ausencia_documentada": len(scope["documented_consolidated_absence"])}}, ensure_ascii=False, indent=1))
+
+
+SCOPE_V1 = ROOT / "data/audits/heranca_escopo_final_B_20260926/scope_policy.json"
+
+
+def scope_policy():
+    """scope_policy_v11.json: the v1 policy plus the documents of E06 (a) whose verified decision is 'corrigir' (consolidated
+    only as a zero-filled template, absence of subsidiaries documented, individual equivalent). Lean on purpose: the digest
+    of the file enters every observation, so descriptions stay in the theme folder."""
+    theme = EV / "E06_escopo_tenda_rni_schulz"
+    items = verified("E06_escopo_tenda_rni_schulz")["itens"]
+    fix = {i["id"].rsplit("-", 1)[1] for i in items if i["id"].startswith("E06-a-") and i["decisao_final"] == "corrigir"}
+    proposed = json.loads((theme / "escopo_proposto.json").read_text("utf8"))["documented_consolidated_absence"]
+    chosen = [d for d in proposed if d["document_key"].rsplit("|", 1)[1] in fix]
+    if len(chosen) != len(fix):
+        raise SystemExit("E06: documento corrigido pelo verificador fora da lista proposta")
+    v1 = json.loads(SCOPE_V1.read_text("utf8"))
+    policy = {**v1, "version": "individual-inheritance-documented-absence-v2",
+              "assumption": v1["assumption"] + " Exceção revisada (revisão v11, tema E06): nos documentos de documented_consolidated_absence o "
+                            "consolidado existe só como preenchimento com zeros, a ausência de controladas está documentada no próprio protocolo e o "
+                            "individual é equivalente; cada um conta como sem consolidado a partir de evidence_available_date.",
+              "documented_consolidated_absence": [{"document_key": d["document_key"], "evidence_available_date": d["evidence_available_date"]}
+                                                  for d in sorted(chosen, key=lambda d: d["document_key"])]}
+    from marketdata.analytics.scope_policy import ScopePolicy
+    ScopePolicy(policy)
+    (O / "scope_policy_v11.json").write_text(json.dumps(policy, ensure_ascii=False, indent=2), encoding="utf8")
+    return policy
 
 
 if __name__ == "__main__":

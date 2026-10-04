@@ -1,0 +1,20 @@
+{
+  "marco": "v11a",
+  "provisorio": false,
+  "linhas": 121,
+  "fora_do_painel_do_marco": 26,
+  "por_origem": {
+    "E06_v11": 6,
+    "E13_verificador": 7,
+    "painel_formacao_v9": 108
+  },
+  "crescimento": 111,
+  "nivel": 84,
+  "inputs": {
+    "data\\audits\\revisao_v11_20261004\\evidencias\\E13_eventos_comparabilidade\\alertas_comparabilidade.csv": "d290147200ca4b74d802a3174524d3f2ff21b97e210deec5cb53c9798c90777f",
+    "data\\audits\\formacao_v11_20261004\\resultado_v11a\\painel_formacao.parquet": "84e5e536acc02d36f3d7a9f4a38dddd43904e62a097fd18f3021169dc52a70ff",
+    "data\\audits\\revisao_v11_20261004\\evidencias\\E13_eventos_comparabilidade\\verificacao.json": "95d22a2c7af53a4ed73ea4f7456c6658db6fa1a88a42125c59cb6fb23d9c417b"
+  },
+  "output_sha256": "164f144d2950c8569b791b4aa32d4126d40c57c7233a7d4871c44f7139783b50",
+  "code": "e9cf428cc933adab767a906a1357ba28654920d5e1a988f336c9c263616cdb9a"
+}

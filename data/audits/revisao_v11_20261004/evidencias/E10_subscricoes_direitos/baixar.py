@@ -12,6 +12,7 @@ import datetime as dt
 import hashlib
 import json
 import sys
+import time
 import urllib.request
 from pathlib import Path
 
@@ -32,7 +33,13 @@ def sha256(p):
 
 
 def registrar(url, arquivo, descricao, disponibilidade=None):
-    reg = json.loads(REG.read_text(encoding="utf-8")) if REG.exists() else []
+    reg = []
+    for k in range(20):
+        try:
+            reg = json.loads(REG.read_text(encoding="utf-8")) if REG.exists() else []
+            break
+        except OSError:
+            time.sleep(1.5)
     p = FONTES / arquivo
     antigo = next((r for r in reg if r["arquivo"] == f"fontes/{arquivo}"), None)
     item = {"url": url, "arquivo": f"fontes/{arquivo}", "sha256": sha256(p), "bytes": p.stat().st_size,
@@ -40,7 +47,14 @@ def registrar(url, arquivo, descricao, disponibilidade=None):
             "data_disponibilidade": disponibilidade if disponibilidade is not None else (antigo or {}).get("data_disponibilidade"),
             "descricao": descricao}
     reg = [r for r in reg if r["arquivo"] != item["arquivo"]] + [item]
-    REG.write_text(json.dumps(reg, ensure_ascii=False, indent=1), encoding="utf-8")
+    for k in range(20):  # o OneDrive às vezes trava o arquivo por instantes (Errno 22)
+        try:
+            REG.write_text(json.dumps(reg, ensure_ascii=False, indent=1), encoding="utf-8")
+            break
+        except OSError:
+            time.sleep(1.5)
+    else:
+        raise RuntimeError("fontes.json travado")
     return item
 
 

@@ -35,7 +35,7 @@
   },
   "comparability_policy": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v10a_20260929\\policy_B_v10a.json",
   "workers": 6,
-  "scope_policy": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\heranca_escopo_final_B_20260926\\scope_policy.json",
+  "scope_policy": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v11_20261004\\scope_policy_v11.json",
   "vintage_mode": "latest_known",
   "snapshot_cutoff": "2026-08-24",
   "restated_start": "2010-01-01"

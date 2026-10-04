@@ -1,0 +1,22 @@
+{
+  "url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=109390",
+  "status": 200,
+  "headers": {
+    "Cache-Control": "private",
+    "Content-Type": "text/html",
+    "Content-Encoding": "gzip",
+    "Vary": "Accept-Encoding",
+    "Content-disposition": "attachment; filename=02558520210930301.zip",
+    "Set-Cookie": "ASP.NET_SessionId=5yva3xetb1z0saykki2hzh4a; path=/; HttpOnly; SameSite=Lax, dtCookie=v_4_srv_33_sn_D3E3EE2EA59E5ADD0492FE20B71354E3_perc_100000_ol_0_mul_1_app-3Aca883f3beebf9526_0_rcs-3Acss_0; Path=/; Domain=.cvm.gov.br, F051234a800=!faCuc40V5f+v9embbgr6cBDzNKWo7o1SvclVNNTtO3fu15Juap3nbPvJweldtIxTZOb5Ofr6NE/FqDA=; path=/; Httponly, TS014c13cd=011d592ce102a43918f311d5055cc6222614b26ebe0d753b9b973571d168c9b5409d8e91a6b3589065df31777cb670be731014c44a; Path=/; Domain=.www.rad.cvm.gov.br; HTTPOnly",
+    "X-Frame-Options": "ALLOWALL",
+    "Strict-Transport-Security": "max-age = 31536000; includeSubDomains",
+    "Access-Control-Allow-Origin": "*",
+    "X-UA-Compatible": "IE=EmulateIE10; IE=11",
+    "X-OneAgent-JS-Injection": "true",
+    "X-ruxit-JS-Agent": "true",
+    "Server-Timing": "dtSInfo;desc=\"0\", dtRpid;desc=\"-39223619\"",
+    "Date": "Sun, 04 Oct 2026 13:11:04 GMT",
+    "Transfer-Encoding": "chunked"
+  },
+  "consultado_em": "2026-10-04T13:11:11+00:00"
+}

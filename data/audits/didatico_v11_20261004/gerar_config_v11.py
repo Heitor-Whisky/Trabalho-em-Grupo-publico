@@ -28,14 +28,30 @@ REV = "../data/audits/revisao_v11_20261004"
 MARCOS = {
     "v11a": dict(target=O / "config_v11a.json", base="../../..", output="data/audits/didatico_v11_20261004/marco_v11a",
                  formation="data/audits/formacao_v11_20261004/resultado_v11a", lineage="data/audits/didatico_v9_20261003/metadados_v10g.parquet",
-                 documents="data/audits/v10g_20261003/documents_v10g.parquet", alerts="data/audits/revisao_v11_20261004/alertas/alertas_janela_v11a.parquet"),
+                 documents="data/audits/v10g_20261003/documents_v10g.parquet", alerts="data/audits/revisao_v11_20261004/alertas/alertas_janela_v11a.parquet",
+                 comparability="data/audits/revisao_v11_20261004/alertas/alertas_comparabilidade_v11a.csv"),
     "v11": dict(target=ROOT / "examples/prepare_didactic_panel_v11.json", base="..", output="data/exports/mestrado_didatico_v11_20261004",
                 formation="data/audits/formacao_v11_20261004/resultado", lineage="data/audits/didatico_v11_20261004/metadados_v11.parquet",
-                documents="data/audits/v11_20261004/documents_v11.parquet", alerts="data/audits/revisao_v11_20261004/alertas/alertas_janela_v11.parquet"),
+                documents="data/audits/v11_20261004/documents_v11.parquet", alerts="data/audits/revisao_v11_20261004/alertas/alertas_janela_v11.parquet",
+                comparability="data/audits/revisao_v11_20261004/alertas/alertas_comparabilidade_v11.csv"),
 }
 HOLDING_SECTORS = {"Emp. Adm. Part. - Embalagens": "Embalagens", "Emp. Adm. Part. - Serviços médicos": "Serviços médicos"}
 RETURN_AUDIT = {"return_original_3m": "ret3m_orig", "return_correction_3m": "ret3m_corr", "return_correction_type_3m": "ret3m_corr_type",
                 "entry_price_source_3m": "ret3m_source"}
+
+
+NEW_NEUTRAL = ["corrigido_documental", "saida_opa_dinheiro"]  # windows corrected by documentary evidence or valued at the cash tender price
+
+
+def comparability(path):
+    """The verified comparability alerts; the provisional file (E13 not yet verified) only for a test of the v11a milestone."""
+    if (ROOT / path).exists():
+        return path
+    provisional = path.replace(".csv", "_provisorio.csv")
+    if sys.argv[1] == "v11a" and (ROOT / provisional).exists():
+        print("AVISO: alertas de comparabilidade provisórios (E13 sem verificação)")
+        return provisional
+    raise SystemExit(f"alertas de comparabilidade ausentes: {path}")
 
 
 def main():
@@ -50,9 +66,10 @@ def main():
                       "lineage": rel(marco["lineage"]), "documents": rel(marco["documents"]), "universe": rel("data/research/round15/universo_v11.parquet"),
                       "previous_sample": rel("data/exports/mestrado_didatico_v9_20261003/base_principal.parquet"),
                       "window_alerts": rel(marco["alerts"]),
-                      "comparability_alerts": rel("data/audits/revisao_v11_20261004/alertas/alertas_comparabilidade.csv"),
+                      "comparability_alerts": rel(comparability(marco["comparability"])),
                       "value_corrections": rel("data/audits/revisao_v11_20261004/correcoes/correcoes_valor.csv"),
                       "fallback_panel": rel(marco["formation"] + "/demonstracoes_anteriores.parquet")}
+    v11["window_alerts"] = {**cfg["window_alerts"], "neutral_values": list(dict.fromkeys(cfg["window_alerts"]["neutral_values"] + NEW_NEUTRAL))}
     v11["feature_knowledge"] = "available_by_signal"
     v11["winsorization"] = {**cfg["winsorization"], "admissible_only": True, "na_inadmissible": True}
     v11["minimum_observation_scenarios"] = {"thresholds": [20, 16], "common_set": "ampliado"}
@@ -60,7 +77,9 @@ def main():
     v11["statement_reuse_scenario"] = True
     v11["company_flags"] = [{"name": "new_v11", "column": "new_v11", "gretl": "new_v11", "scenario": "sem_novas_v11",
                              "explanation": "Companhia nova na v11 (round15: 12 por correção da contagem de DFP, 20 pela safra 2025)"}]
-    v11["scenario_flags"] = [["sem_gol_20250630", "janela_reorganizacao_gol", "Janela da GOL de 30/06/2025 (reorganização, saltos sem evento)"]]
+    v11["scenario_flags"] = [["sem_gol_20250630", "janela_reorganizacao_gol", "Janela da GOL de 30/06/2025 (reorganização, saltos sem evento)"],
+                             ["sem_subscricoes_incertas", "subscricao_banda_maior_1pp",
+                              "Sem as janelas de subscrição reconstruídas (E10) em que um tique do direito pesa mais de 1 pp"]]
     v11["export_columns"] = list(dict.fromkeys(cfg["export_columns"] + list(RETURN_AUDIT) + ["return_correction_evidence_3m"]))
     v11["gretl_export"] = {**cfg["gretl_export"], "columns": {**cfg["gretl_export"]["columns"], **RETURN_AUDIT}}
     mapping = dict(cfg["sector_groups"]["mapping"])
@@ -82,7 +101,9 @@ def main():
         ("return_correction_evidence_3m", "Evidência da correção ou da suspensão do retorno", "texto", "Fonte primária e regra aplicada."),
         ("entry_price_source_3m", "Fonte dos preços da janela de retorno", "categoria", "Yahoo, série B3, reconstrução documental ou OPA."),
         ("janela_reorganizacao_gol", "Janela da GOL de 30/06/2025, durante a reorganização (saltos sem evento)", "booleano",
-         "Incluída com alerta (D7); cenário sem_gol_20250630.")]:
+         "Incluída com alerta (D7); cenário sem_gol_20250630."),
+        ("subscricao_banda_maior_1pp", "Janela de subscrição reconstruída pelo preço observado do direito com um tique acima de 1 pp do retorno", "booleano",
+         "Tema E10; cenário sem_subscricoes_incertas.")]:
         dictionary[variable] = {"variable": variable, "definition": definition, "unit": unit, "formula": "", "limitation": limitation}
     v11["dictionary"] = list(dictionary.values())
     marco["target"].parent.mkdir(parents=True, exist_ok=True)

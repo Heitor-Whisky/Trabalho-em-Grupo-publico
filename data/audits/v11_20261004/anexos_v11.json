@@ -1,30 +1,35 @@
 {
-  "companhias_novas": 32,
+  "companhias_novas": 33,
   "etapas": {
     "basic": {
       "linhas_v10g": 547638,
-      "anexadas": 22362,
-      "sha256": "82dc08540113b42587952befecda9f242b9a62bcb69064db475e9c62187e4512"
+      "retiradas_e06": 26,
+      "anexadas": 23858,
+      "sha256": "58bbf8485286eb43b1ae8f61ad2d762af86a0b57008fdd51dd17034293bce079"
     },
     "legacy": {
       "linhas_v10g": 1361413,
-      "anexadas": 59437,
-      "sha256": "8136454ef7393e3fc63f0a97232febbcf728bd5f8d240587bc86ef9cf30424e0"
+      "retiradas_e06": 72,
+      "anexadas": 62953,
+      "sha256": "8f640b59cc621cb91e86549ce13fb5fa0dac59777ca7d4cad67621f035064721"
     },
     "current": {
       "linhas_v10g": 1970492,
-      "anexadas": 81797,
-      "sha256": "87117186fa06da59128f935edb8690e274f72945b6ecef4cdf14360d4b8ca316"
+      "retiradas_e06": 104,
+      "anexadas": 86875,
+      "sha256": "985271a8059326953f671fb41b8166e45b075c17e74f7d5f50d9ae38023c6b30"
     }
   },
-  "documentos_anexados": 716,
+  "documentos_anexados": 777,
+  "documentos_retirados_e06": 1,
+  "documentos_corrigidos_e06": 2,
   "regras_novas": 58,
   "regras_novas_com_efeito": 58,
   "regras_novas_sem_efeito": [],
   "linhas_delta": 174,
   "linhas_delta_ja_congeladas": 170,
   "catalogo": "data\\audits\\v11_20261004\\documentary_control_rules_v3.json",
-  "controles_novas": 61073,
+  "controles_novas": 65183,
   "companhias_com_regras_novas": [
     "BR_CVM_002453",
     "BR_CVM_011207",
@@ -36,9 +41,11 @@
     "BR_CVM_025585"
   ],
   "controles_alterados": 174,
-  "controles_sha256": "89337108fa126cac5fac2e9a95dc9492f0bd45f30994b540825710579dad0a1d",
+  "controles_sha256": "335a229133d8ce31d04052b7152df6e06f12307ee553507711a5ed9e011f60ee",
   "metadados": "data\\audits\\v11_20261004\\documentary_metadata_v3.json",
   "metadados_sha256": "95394046179c7c1d72e68668a96e247bbbaad0edfb48e6454fd10945c3dcb1cc",
+  "escopo": "data\\audits\\v11_20261004\\scope_policy_v11.json",
+  "escopo_sha256": "276d35d329a87b4f6537a40dd4e0d2aafa5814ea7bda1e9bef8f87d9430c1002",
   "configuracoes": {
     "account_controls_reviewed_v4.parquet": "account_controls_reviewed_v6.parquet",
     "documents_v10f.parquet": "documents_v11.parquet",
@@ -49,9 +56,10 @@
     "basic_config_v10f.json": "basic_config_v11.json",
     "legacy_config_v10f.json": "legacy_config_v11.json",
     "current_config_v10f.json": "current_config_v11.json",
-    "individual_config_icpc09_v10f.json": "individual_config_icpc09_v11.json"
+    "individual_config_icpc09_v10f.json": "individual_config_icpc09_v11.json",
+    "scope_policy.json": "scope_policy_v11.json"
   },
   "selecao": "data\\research\\round15\\selecao_v11.parquet",
-  "selecao_sha256": "6cd822d333adf31642b8466a87fe678e5989fb3f12b3def70005662ca819157d",
+  "selecao_sha256": "5bdd8b9d4aa0270067eb0e5706bd1747cd33f4dc528ac233772a9fe6843e48b1",
   "corte_reapresentado": "2026-08-24"
 }

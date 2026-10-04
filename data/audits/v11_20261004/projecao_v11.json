@@ -2,6 +2,7 @@
   "companhias": [
     "BR_CVM_001970",
     "BR_CVM_013412",
+    "BR_CVM_015423",
     "BR_CVM_019917",
     "BR_CVM_020265",
     "BR_CVM_022772",
@@ -94,6 +95,36 @@
     "itr_2026/current": {
       "linhas": 4976,
       "companhias": 22,
+      "documentos": 14777
+    },
+    "fictor_2011_2025/basic": {
+      "linhas": 1484,
+      "companhias": 1,
+      "documentos": 60
+    },
+    "fictor_2011_2025/legacy": {
+      "linhas": 3486,
+      "companhias": 1,
+      "documentos": 14777
+    },
+    "fictor_2011_2025/current": {
+      "linhas": 5032,
+      "companhias": 1,
+      "documentos": 14777
+    },
+    "fictor_dfp_2010/basic": {
+      "linhas": 12,
+      "companhias": 1,
+      "documentos": 1
+    },
+    "fictor_dfp_2010/legacy": {
+      "linhas": 30,
+      "companhias": 1,
+      "documentos": 14777
+    },
+    "fictor_dfp_2010/current": {
+      "linhas": 46,
+      "companhias": 1,
       "documentos": 14777
     }
   }
