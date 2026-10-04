@@ -578,8 +578,9 @@ def revenue_growth_period(panel,documents,metadata,spec=None):
         i=np.searchsorted(closes[company],ref.to_datetime64(),side='right') if company in closes else 0
         return pd.Timestamp(closes[company][i-1]).month if i else int(modal.get(company,12))
     current=meta.loc[meta.variable.eq(s['current'])].set_index(KEY).reindex(pd.MultiIndex.from_frame(p[KEY]))
-    lineage_doc=current.component_documents.map(lambda x:x[0] if x is not None and len(x) else None).to_numpy() if 'component_documents' in current else [None]*len(p)
-    p['revenue_growth_document']=[a if a is not None else b for a,b in zip(lineage_doc,p.observation_document)]
+    # A key without a lineage row reindexes to NaN (a float), not to a list.
+    lineage_doc=current.component_documents.map(lambda x:x[0] if isinstance(x,(list,tuple,np.ndarray)) and len(x) else None).to_numpy() if 'component_documents' in current else [None]*len(p)
+    p['revenue_growth_document']=[a if isinstance(a,str) else b for a,b in zip(lineage_doc,p.observation_document)]
     months,comparative,expected=[],[],[]
     for doc,ref,company in zip(p.revenue_growth_document,_date(p.reference_date),p.company_id):
         expected.append(_months(_fiscal_start(ref,year_end(company,ref)),ref) if pd.notna(ref) else np.nan)

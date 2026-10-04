@@ -331,6 +331,14 @@ def test_revenue_growth_period_months_alerts_and_same_statement():
         ep.revenue_growth_period(d, pd.concat([docs, docs.assign(economic_starts=[["2000-01-01"]] * len(docs))]), meta)
 
 
+def test_revenue_growth_period_tolerates_a_key_without_lineage_row():
+    # A panel key with no lineage row for the year-to-date revenue reindexes to NaN: the observation's document is used.
+    d, meta, docs = growth_inputs()
+    ref = d.reference_date.iloc[0]
+    p, _ = ep.revenue_growth_period(d, docs, meta[~(meta.reference_date.eq(ref) & meta.variable.eq("revenue_ytd_same_doc"))])
+    assert p.loc[p.reference_date.eq(ref), "revenue_growth_document"].eq("doc|" + ref).all()
+
+
 def test_expected_months_follow_the_latest_dfp_on_or_before_the_reference():
     # M closes its fiscal year in March until 2012-03 and in December from the 2012 transition DFP (April to
     # December) on: the whole-history mode (December) must not flag its regular March-calendar periods.
