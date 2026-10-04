@@ -401,3 +401,91 @@ def test_company_coverage_tables():
     assert c.loc["C", "final_rows"] == 0 and not c.loc["C", "in_panel"] and c.loc["C", "universe_reasons"] == "unverified_price_interval_boundaries"
     assert c.short_series_lt_5.tolist() == [True, True, True] and not c.short_series_lt_4.loc["A"] and c.loc["B", "recovered"]
     assert s.company_id.value_counts().to_dict() == c.final_rows[c.final_rows > 0].to_dict()
+
+
+# --- v11 keys: knowledge by the signal date, admissible winsorization, value corrections, comparability alerts,
+# suspended returns, minimum-observation scenarios and the statement fallback ------------------------------------------
+
+def test_feature_knowledge_available_by_signal_drops_only_the_cutoff_mark():
+    d, m = rows_and_metadata()
+    late = m.company_id.eq("A") & m.reference_date.eq("2022-06-30") & m.variable.eq("ratio")
+    m.loc[late, "result_known_at_observation_cutoff"] = False  # deferred: not in the statement's cutoff, but available by the formation date
+    m["calculation_route"] = "reported"
+    audit, s, _ = prepare_frame(d, m, config())
+    assert (audit.company_id.eq("A") & audit.formation_date.eq("2022-09-30") & audit.primary_exclusion.eq("feature_not_known_at_signal")).any()
+    audit2, s2, _ = prepare_frame(d, m, config(feature_knowledge="available_by_signal"))
+    assert len(s2) == len(s) + 1 and "ratio_pct_cutoff_mark" in s2 and s2.ratio_pct_routes.eq("reported").all()
+    row = audit2[audit2.company_id.eq("A") & audit2.formation_date.eq("2022-09-30")].iloc[0]
+    assert row.ratio_pct_known_at_signal and not row.ratio_pct_cutoff_mark
+    m.loc[late, "result_available_from"] = "2022-10-15"  # available only after the formation date: still unknown
+    audit3, s3, _ = prepare_frame(d, m, config(feature_knowledge="available_by_signal"))
+    assert len(s3) == len(s)
+    with pytest.raises(ValueError, match="feature_knowledge"):
+        prepare_frame(d, m, config(feature_knowledge="x"))
+
+
+def test_winsorization_admissible_only_and_na_inadmissible():
+    sample = pd.DataFrame(dict(signal_date=pd.to_datetime(["2022-03-31"] * 5), x=[1., 2., 3., 4., 1000.],
+                               x_known_at_signal=[True, True, True, True, False], x_components_consistent=True, x_mixed_scope=False))
+    cfg = dict(exclude_mixed_scope_features=True, winsorization=dict(quantiles=[0.0, 1.0], by="signal_date", columns=["x"], admissible_only=True, na_inadmissible=True))
+    bounds, notes = winsorize(sample, cfg, ["x"])
+    assert bounds[0]["upper"] == 4.0 and bounds[0]["n"] == 4 and np.isnan(sample.x_winsor.iloc[-1]) and sample.x.iloc[-1] == 1000.
+    assert sample.x_admissible.tolist() == [True] * 4 + [False] and "admissíveis" in notes[0]["limitation"]
+    plain = sample[["signal_date", "x"]].copy()
+    winsorize(plain, dict(winsorization=dict(quantiles=[0.0, 1.0], by="signal_date", columns=["x"])), ["x"])
+    assert plain.x_winsor.iloc[-1] == 1000. and "x_admissible" not in plain  # without the keys nothing changes
+
+
+def test_value_corrections_set_na_with_reason_and_never_impute():
+    d, m = rows_and_metadata()
+    vc = pd.DataFrame([dict(company_id="A", reference_date="2022-06-30", variable="ratio", action="na", reason="ttm_misturado", evidence="DFP p. 3")])
+    p, m2 = ep.apply_value_corrections(d, m, vc)
+    hit = p.company_id.eq("A") & p.reference_date.eq("2022-06-30")
+    assert p.loc[hit, "ratio"].isna().all() and p.loc[hit, "value_corrections"].eq("ratio:ttm_misturado").all() and p.loc[~hit, "value_corrections"].isna().all()
+    assert m2.loc[m2.company_id.eq("A") & m2.reference_date.eq("2022-06-30") & m2.variable.eq("ratio"), "value"].isna().all()
+    audit, s, _ = prepare_frame(p, m2, config())
+    assert audit.loc[audit.company_id.eq("A") & audit.reference_date.eq("2022-06-30"), "primary_exclusion"].eq("missing_or_invalid_feature").all()
+    for patch, message in [(dict(action="fill"), "action=na"), (dict(evidence=" "), "evidência"), (dict(reference_date="2001-01-01"), "sem linha")]:
+        with pytest.raises(ValueError, match=message):
+            ep.apply_value_corrections(d, m, vc.assign(**patch))
+
+
+def test_suspended_return_is_its_own_return_step():
+    d, m = rows_and_metadata()
+    d["return_suspension_3m"] = None
+    d.loc[0, "return_suspension_3m"] = "grupamento ignorado pelo provedor"
+    d.loc[0, "return_yahoo_adj_3m"] = np.nan; d.loc[0, "technical_available_3m"] = False
+    audit, s, losses = prepare_frame(d, m, config())
+    assert audit.primary_exclusion.iloc[0] == "return_suspended" and "return_suspended" in losses.step.tolist() and len(s) == 10
+    assert "return_suspended" in ep.return_steps(config())
+
+
+def test_comparability_alerts_and_minimum_observation_scenarios():
+    d, m = rows_and_metadata()
+    alerts = pd.DataFrame([dict(company_id="A", formation_date="2022-09-30", quebra_comparabilidade_crescimento=True, quebra_comparabilidade_nivel=False,
+                                evento_societario="fusão", data_evento_economico="2022-08-01")])
+    p, columns = ep.join_window_alerts(d, alerts, {"flag_columns": ep.COMPARABILITY_COLUMNS, "neutral_values": []}, flag_name="quebra_comparabilidade")
+    assert p.quebra_comparabilidade.sum() == 1 and "janela_com_alerta" not in p and p.evento_societario.notna().sum() == 1
+    labels = [label for label, _ in ep.auto_scenarios(config(inputs={"comparability_alerts": "x"}), set())]
+    assert "sem_quebra_comparabilidade" in labels
+    audit, s, _ = prepare_frame(p, m, config())
+    rows, extra = ep.minimum_observation_scenarios(s, {"thresholds": [6, 5], "common_set": "ampliado"})
+    main = {r["scenario"]: r for r in rows}
+    assert s.company_rows_main.tolist() == [6] * 6 + [5] * 5 and main["minimo_6_obs"]["companies"] == 1 and main["minimo_5_obs"]["observations"] == 11
+    assert main["minimo_5_obs_comum"]["observations"] == 0 and extra[0][1] == "n_firm_main >= 6"
+
+
+def test_statement_fallback_takes_the_previous_statement_for_the_rule_failures():
+    d, m = rows_and_metadata()
+    late = m.company_id.eq("A") & m.reference_date.eq("2022-06-30") & m.variable.eq("ratio")
+    m.loc[late, "result_available_from"] = "2022-10-15"  # the latest statement at 2022-09-30 has a component published after it
+    audit, s, _ = prepare_frame(d, m, config())
+    previous = d[d.company_id.eq("A") & d.reference_date.eq("2022-03-30")][["company_id", "reference_date", "knowledge_date", "observation_document",
+                                                                           "filing_version", "assets", "ratio", "extra"]].assign(formation_date="2022-09-30")
+    p, m2, n = ep.fallback_panel(d, m, config(), previous, "R1", audit, lambda a, b: (a, b))
+    assert n == 1 and p.statement_fallback_used.sum() == 1
+    _, s2, _ = prepare_frame(p, m2, config())
+    row = s2[s2.company_id.eq("A") & s2.formation_date.eq("2022-09-30")].iloc[0]
+    assert len(s2) == len(s) + 1 and row.reference_date == "2022-03-30" and row.statement_fallback_used
+    with pytest.raises(ValueError, match="regra"):
+        ep.fallback_panel(d, m, config(), previous, "R9", audit, lambda a, b: (a, b))

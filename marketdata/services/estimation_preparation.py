@@ -7,6 +7,15 @@ Optional keys of the v9 review, each absent by default (earlier configurations r
 outputs): winsorization.population, maturity_basis, return_timing_columns, inputs.window_alerts
 (+ window_alerts), revenue_growth_period (+ inputs.documents), company_coverage, company_periods
 and recovered_company.
+
+Optional keys of the v11 review, also absent by default: feature_knowledge ("available_by_signal":
+a regressor counts as known when every component is available on or before the signal date, whatever
+the mark at the statement's own cutoff), winsorization.admissible_only and winsorization.na_inadmissible
+(bounds and exported winsorized values only from admissible values), inputs.value_corrections
+(documented NA corrections, never imputation), inputs.comparability_alerts (+ comparability_alerts),
+minimum_observation_scenarios and statement_fallback (inputs.fallback_panel; rules R1/R2 as scenarios).
+A panel whose return corrections carry suspensions (return_suspension_<h>m) gets the return step
+return_suspended.
 """
 from pathlib import Path
 import argparse
@@ -42,10 +51,15 @@ LABELS = {
  'insufficient_prior_history':'Companhia ainda sem o mínimo de observações anteriores utilizáveis',
  'benchmark_unavailable':'Retorno do índice de referência indisponível na mesma janela',
  'fora_do_periodo_confiavel_da_companhia':'Data de formação ou janela de retorno fora do período confiável da companhia',
+ 'return_suspended':'Retorno da janela suspenso na revisão (evento sem ajuste confiável; linha mantida na auditoria)',
 }
 GAP_MODES = {'flag', 'exclude'}
 # Steps that depend on the realized return; every other step uses information known at formation.
-RETURN_STEPS = {'instrument_or_return_unavailable','benchmark_unavailable','invalid_prices_or_dates','endpoint_not_observed','b3_endpoint_not_observed'}
+RETURN_STEPS = {'instrument_or_return_unavailable','benchmark_unavailable','invalid_prices_or_dates','endpoint_not_observed','b3_endpoint_not_observed','return_suspended'}
+KNOWLEDGE_RULES = {'cutoff_and_signal','available_by_signal'}
+RETURN_SOURCES = {'b3_cotahist_total_return':'B3 COTAHIST close with B3 cash and share events (total return)',
+                  'documental_reconstruction':'Documented reconstruction: B3 COTAHIST closes and observed value of distributed assets or rights (total return)',
+                  'opa_cash_exit':'Cash tender offer (OPA) price paid at delisting, held to the window exit; B3 COTAHIST entry'}
 LIQUIDITY_STEPS = {'invalid_liquidity_timing','liquidity_unavailable_or_below_threshold'}
 MATURITY_STEP = 'insufficient_prior_history'
 MATURITY_BASES = {'usable_rows','formation_eligible'}
@@ -59,7 +73,11 @@ GRETL_NAMES = {'return_known_date':'ret_known_date','previous_window_known_at_fo
                'recovered_company':'recovered','janela_com_alerta':'window_alert','revenue_growth_months':'growth_months',
                'revenue_growth_comparative_months':'growth_comp_months','revenue_growth_period_irregular':'growth_irregular',
                'revenue_growth_prior_base_assets_pct':'growth_base_assets','revenue_growth_small_base':'growth_small_base',
-               'revenue_current_zero':'revenue_zero','same_statement_as_previous_date':'same_statement'}
+               'revenue_current_zero':'revenue_zero','same_statement_as_previous_date':'same_statement',
+               'quebra_comparabilidade':'comp_break','quebra_comparabilidade_crescimento':'comp_break_growth',
+               'quebra_comparabilidade_nivel':'comp_break_level','company_rows_main':'n_firm_main','company_rows_common':'n_firm_common',
+               'statement_fallback_used':'stmt_fallback'}
+COMPARABILITY_COLUMNS=['quebra_comparabilidade_crescimento','quebra_comparabilidade_nivel']
 NEW_DICTIONARY = {
  'return_known_date':('Data em que o retorno da janela fica conhecido (saída)','data','Na janela expansiva, a data t só usa linhas com return_known_date ≤ formation_date(t).'),
  'previous_window_exit_date':('Saída da janela formada na data anterior','data','Primeiro pregão na data de formação ou depois dela.'),
@@ -77,6 +95,15 @@ NEW_DICTIONARY = {
  'revenue_current_zero':('Receita acumulada atual igual a zero','booleano','Conferida pela rota da linhagem; zero por ausência vira correção documentada (revenue_growth_correction).'),
  'revenue_growth_correction':('Correção aplicada ao crescimento da receita','texto','receita_atual_zero_por_ausencia: crescimento anulado no painel e na linhagem usada.'),
  'same_statement_as_previous_date':('Mesma demonstração da data de formação anterior','booleano','A companhia não divulgou demonstração nova no trimestre; os indicadores se repetem.'),
+ 'quebra_comparabilidade':('Quebra de comparabilidade por evento societário (fusão, aquisição de controle, cisão)','booleano','Alerta de inputs.comparability_alerts; não exclui (cenário sem_quebra_comparabilidade).'),
+ 'quebra_comparabilidade_crescimento':('O crescimento compara períodos de antes e depois de um evento societário','booleano','Marcado enquanto o comparativo acumulado atravessa a data econômica do evento.'),
+ 'quebra_comparabilidade_nivel':('ROA, giro e FCO sobre ativo misturam a base de antes e depois de um evento societário','booleano','Marcado por quatro documentos a partir do evento (TTM e ativo médio).'),
+ 'evento_societario':('Evento societário que motiva o alerta de comparabilidade','texto',''),
+ 'data_evento_economico':('Data econômica do evento societário (fechamento), distinta da troca de ticker na B3','data',''),
+ 'value_corrections':('Correções documentadas de valor do painel (variável:motivo)','texto','Só NA com motivo e evidência (inputs.value_corrections); nenhum valor é imputado.'),
+ 'company_rows_main':('Linhas da companhia na amostra principal','contagem','Contada na amostra final inteira: informação ex post, só para os cenários de mínimo de observações.'),
+ 'company_rows_common':('Linhas da companhia na amostra comum','contagem','Idem, contada na amostra comum.'),
+ 'statement_fallback_used':('Observação formada com a demonstração anterior (regra de fallback)','booleano','Só nos cenários R1/R2.'),
 }
 
 
@@ -188,7 +215,7 @@ def prepare_frame(panel, metadata, cfg):
     if f'entry_price_source_{h}m' in d.columns:
         # Panels with supplementary series (B3 total return for instruments without a provider series).
         d['price_source']=d[f'entry_price_source_{h}m']
-        d.loc[d.price_source.eq('b3_cotahist_total_return'),'return_source']='B3 COTAHIST close with B3 cash and share events (total return)'
+        for source,label in RETURN_SOURCES.items():d.loc[d.price_source.eq(source),'return_source']=label
     d['return_direction']='future'
     d['horizon_months']=h
     d['return_available']=_finite(d.return_raw)&d[f'technical_available_{h}m'].eq(True)
@@ -207,6 +234,10 @@ def prepare_frame(panel, metadata, cfg):
         raw=pd.to_numeric(d[v],errors='coerce')
         if not np.isclose(raw,m.value,rtol=1e-12,atol=1e-8,equal_nan=True).all():raise ValueError('Panel/metadata mismatch: '+v)
         metadata_cache[v]=m
+    # v11: "available_by_signal" drops the mark taken at the statement's own cutoff (deferred values and later
+    # vintages enter when every component was available by the signal date); the old mark and the routes stay.
+    knowledge_rule=cfg.get('feature_knowledge') or 'cutoff_and_signal'
+    if knowledge_rule not in KNOWLEDGE_RULES:raise ValueError('feature_knowledge desconhecida: '+str(knowledge_rule))
     for f in features:
         v=f['source'];name=f['name'];operation=f['transform'];raw=pd.to_numeric(d[v],errors='coerce')
         if operation=='log_positive':d[name]=np.log(raw.where(raw>0))
@@ -217,13 +248,20 @@ def prepare_frame(panel, metadata, cfg):
             d[name]=100*raw.where(_finite(raw))/denominator.where(_finite(denominator)&denominator.gt(0))
         else:raise ValueError('Unknown feature transform: '+operation)
         available=[];known=pd.Series(True,index=d.index);absent=~_finite(d[name]);scope_sets=[set() for _ in d.index]
+        mark=pd.Series(True,index=d.index);routes=[set() for _ in d.index]
         for dep in feature_dependencies(f):
             m=metadata_cache[dep];av=_date(m.result_available_from);available.append(av)
-            known &= m.result_known_at_observation_cutoff.eq(True)&av.notna()&av.le(d.signal_date)
+            mark &= m.result_known_at_observation_cutoff.eq(True)
+            known &= (m.result_known_at_observation_cutoff.eq(True) if knowledge_rule=='cutoff_and_signal' else True)&av.notna()&av.le(d.signal_date)
             absent |= ~_finite(d[dep])
             for i,scope in enumerate(m.apply(_scopes,axis=1)):scope_sets[i].update(scope)
+            if knowledge_rule!='cutoff_and_signal' and 'calculation_route' in m:
+                for i,r in enumerate(m.calculation_route):
+                    if isinstance(r,str):routes[i].add(r)
         d[name+'_available_from']=pd.concat(available,axis=1).max(axis=1)
         d[name+'_known_at_signal']=known
+        if knowledge_rule!='cutoff_and_signal':
+            d[name+'_cutoff_mark']=mark;d[name+'_routes']=[';'.join(sorted(r)) or None for r in routes]
         d[name+'_mixed_scope']=[len(s)>1 for s in scope_sets]
         bad=pd.Series(False,index=d.index)
         for component,unit in f.get('component_units',{}).items():
@@ -280,6 +318,7 @@ def prepare_frame(panel, metadata, cfg):
         exact_target=d.entry_date.map(lambda t:t+pd.DateOffset(months=h) if pd.notna(t) else pd.NaT)
         validtimes &= d.target_date.eq(exact_target)
     inside=d.entry_date.ge(_date(d.occurrence_start))&d.exit_date.le(_date(d.occurrence_end))
+    if 'price_source' in d:inside |= d.entry_date.ge(_date(d.occurrence_start))&d.price_source.eq('opa_cash_exit')  # paid after the last session
     identity=d.instrument_id.notna()&d.provider_symbol.notna()&d.selection_status.eq('selected')
     recomputed=d.exit_adjusted_close/d.entry_adjusted_close-1
     numericmatch=np.isclose(d.return_raw,recomputed,rtol=1e-10,atol=1e-10,equal_nan=False)
@@ -328,6 +367,7 @@ def prepare_frame(panel, metadata, cfg):
     apply('stale_statement',stale)
     if 'window_end' in d:apply('invalid_liquidity_timing',_date(d.window_end).isna()|_date(d.window_end).ge(d.signal_date))
     apply('liquidity_unavailable_or_below_threshold',liquidity)
+    if f'return_suspension_{h}m' in d:apply('return_suspended',d[f'return_suspension_{h}m'].notna())
     apply('instrument_or_return_unavailable',~d.return_available)
     if bench and bench.get('require'):apply('benchmark_unavailable',~d.benchmark_available)
     apply('invalid_prices_or_dates',invalid)
@@ -425,37 +465,64 @@ def return_columns(cfg):
     return {'return_future_pct','excess_return_pct','benchmark_return_pct'}|{a['name'] for a in cfg.get('alternative_returns',[])}
 
 
+def admissible(frame,name,cfg):
+    """A regressor value usable for estimation: finite, known at the signal, consistent with its components and,
+    when mixed scopes are excluded, not mixing individual and consolidated statements (the complete_* rule)."""
+    ok=pd.Series(_finite(frame[name]),index=frame.index)
+    for suffix in ['_known_at_signal','_components_consistent']:
+        if name+suffix in frame:ok &= frame[name+suffix].eq(True)
+    if cfg.get('exclude_mixed_scope_features') and name+'_mixed_scope' in frame:ok &= ~frame[name+'_mixed_scope'].eq(True)
+    return ok
+
+
 def winsorize(sample,cfg,names,suffix='_winsor',population=None):
     """Clip configured columns in place; returns the bounds table rows and dictionary notes.
 
     With ``population`` (rows eligible on formation-time information, ``winsorization.population``)
     the bounds of the indicator columns come from that population; return columns keep their bounds
-    on the sample, whose returns are realized."""
+    on the sample, whose returns are realized. With ``winsorization.admissible_only`` (v11) the bounds
+    of an indicator use only its admissible values (``admissible``); with ``na_inadmissible`` its
+    winsorized copy is NA where the value is not admissible, and ``<name>_admissible`` records it."""
     bounds=[];winsor_notes=[]
     if cfg.get('winsorization'):
         lo,hi=cfg['winsorization']['quantiles'];by=cfg['winsorization'].get('by')
         returns=return_columns(cfg) if population is not None else set()
+        mask=bool(cfg['winsorization'].get('admissible_only'));na=bool(cfg['winsorization'].get('na_inadmissible'))
         for name in cfg['winsorization'].get('columns',names):
+            feature=mask and name+'_known_at_signal' in sample and name not in return_columns(cfg)
+            ok=admissible(sample,name,cfg) if feature else None
             if population is not None and name not in returns:
-                _winsorize_on_population(sample,population,name,lo,hi,by,suffix,bounds,winsor_notes)
-                continue
-            if by:
-                # Cross-sectional bounds inside each signal date: nothing from later dates.
-                groups=sample.groupby(by)[name]
-                sample[name+suffix]=sample[name].clip(groups.transform(lambda s:s.quantile(lo)),groups.transform(lambda s:s.quantile(hi)))
-                changed=sample[name].ne(sample[name+suffix])&sample[name].notna()
-                for key,g in sample.groupby(by):
-                    bounds.append({'variable':name,by:str(key)[:10],'lower':float(g[name].quantile(lo)),'upper':float(g[name].quantile(hi)),'n':int(g[name].notna().sum()),'changed':int(changed.loc[g.index].sum()),'scope':f'cross-section at each {by}; past-only'})
-                winsor_notes.append(dict(variable=name,suffix=suffix,formula=f'min(max(original, p{lo*100:g}(t)), p{hi*100:g}(t)) dentro de cada {by}',limitation=f'Limites calculados só com as observações da mesma data ({by}); com poucas companhias por data, os percentis cortam cerca de uma observação por lado. Original preservado.'))
-                continue
-            a,b=sample[name].quantile([lo,hi]);sample[name+suffix]=sample[name].clip(a,b)
-            bounds.append(dict(variable=name,lower=float(a),upper=float(b),changed=int(sample[name].ne(sample[name+suffix]).sum()),scope='full retrospective estimation sample; not out-of-sample'))
-            winsor_notes.append(dict(variable=name,suffix=suffix,formula=f"min(max(original, {float(a)}), {float(b)})",limitation='Percentis calculados retrospectivamente na amostra final. Original preservado; não é validação preditiva fora da amostra.'))
+                view=population.assign(**{name:population[name].where(admissible(population,name,cfg))}) if feature else population
+                _winsorize_on_population(sample,view,name,lo,hi,by,suffix,bounds,winsor_notes)
+            else:
+                _winsorize_on_sample(sample,name,lo,hi,by,suffix,bounds,winsor_notes,valid=ok)
+            if feature:
+                if na:sample.loc[~ok,name+suffix]=np.nan
+                sample[name+'_admissible']=ok
+                winsor_notes[-1]['limitation']+=(' Limites só com valores admissíveis (finitos, conhecidos na formação, consistentes e sem escopo misto).'
+                                                 +(' Valores não admissíveis ficam NA na cópia winsorizada.' if na else ''))
         if population is not None:
             for b in bounds:b.setdefault('population','realized_returns')
             for w in winsor_notes:
                 if w['variable'] in returns:w['limitation']+=' Retorno: limites nas linhas com retorno realizado, conhecido só na saída da janela.'
     return bounds,winsor_notes
+
+
+def _winsorize_on_sample(sample,name,lo,hi,by,suffix,bounds,winsor_notes,valid=None):
+    """Bounds from the sample itself (per ``by`` date when given); with ``valid``, only those values set the bounds."""
+    values=sample[name] if valid is None else sample[name].where(valid)
+    if by:
+        # Cross-sectional bounds inside each signal date: nothing from later dates.
+        groups=values.groupby(sample[by])
+        sample[name+suffix]=sample[name].clip(groups.transform(lambda s:s.quantile(lo)),groups.transform(lambda s:s.quantile(hi)))
+        changed=sample[name].ne(sample[name+suffix])&sample[name].notna()
+        for key,g in values.groupby(sample[by]):
+            bounds.append({'variable':name,by:str(key)[:10],'lower':float(g.quantile(lo)),'upper':float(g.quantile(hi)),'n':int(g.notna().sum()),'changed':int(changed.loc[g.index].sum()),'scope':f'cross-section at each {by}; past-only'})
+        winsor_notes.append(dict(variable=name,suffix=suffix,formula=f'min(max(original, p{lo*100:g}(t)), p{hi*100:g}(t)) dentro de cada {by}',limitation=f'Limites calculados só com as observações da mesma data ({by}); com poucas companhias por data, os percentis cortam cerca de uma observação por lado. Original preservado.'))
+        return
+    a,b=values.quantile([lo,hi]);sample[name+suffix]=sample[name].clip(a,b)
+    bounds.append(dict(variable=name,lower=float(a),upper=float(b),changed=int(sample[name].ne(sample[name+suffix]).sum()),scope='full retrospective estimation sample; not out-of-sample'))
+    winsor_notes.append(dict(variable=name,suffix=suffix,formula=f"min(max(original, {float(a)}), {float(b)})",limitation='Percentis calculados retrospectivamente na amostra final. Original preservado; não é validação preditiva fora da amostra.'))
 
 
 def _winsorize_on_population(sample,population,name,lo,hi,by,suffix,bounds,notes):
@@ -509,16 +576,16 @@ def _day(values):
     return _date(values).dt.strftime('%Y-%m-%d')
 
 
-def join_window_alerts(panel,alerts,spec=None):
+def join_window_alerts(panel,alerts,spec=None,flag_name='janela_com_alerta'):
     """Per-window alerts keyed by (company_id, formation_date) joined to the panel. Boolean alerts absent
-    from the table are False; text alerts stay null. ``janela_com_alerta``: any boolean alert, or any text
-    alert outside ``neutral_values`` (default: concordante); numeric columns never flag."""
+    from the table are False; text alerts stay null. ``janela_com_alerta`` (or ``flag_name``): any boolean
+    alert, or any text alert outside ``neutral_values`` (default: concordante); numeric columns never flag."""
     spec=spec or {}
     if not {'company_id','formation_date'}<=set(alerts):raise ValueError('Alertas de janela requerem company_id e formation_date')
     a=alerts.copy();a['_day']=_day(a.formation_date);a=a.drop(columns='formation_date')
     if a.duplicated(['company_id','_day']).any():raise ValueError('Alertas de janela repetidos para a mesma companhia e data')
     columns=[c for c in a if c not in ('company_id','_day')]
-    clash=[c for c in columns+['janela_com_alerta'] if c in panel]
+    clash=[c for c in columns+[flag_name] if c in panel]
     if clash:raise ValueError('Colunas de alerta já existem no painel: '+', '.join(clash))
     keys=panel[['company_id']].assign(_day=_day(panel.formation_date))
     lost=a.merge(keys,on=['company_id','_day'],how='left',indicator=True).query("_merge=='left_only'")
@@ -531,8 +598,37 @@ def join_window_alerts(panel,alerts,spec=None):
     flag=pd.Series(False,index=out.index)
     for c in spec.get('flag_columns',[c for c in columns if c in booleans or not pd.api.types.is_numeric_dtype(a[c])]):
         flag|=out[c].astype(bool) if c in booleans else out[c].notna()&~out[c].isin(neutral)
-    out['janela_com_alerta']=flag
+    out[flag_name]=flag
     return out,columns
+
+
+VALUE_CORRECTION_COLUMNS=['company_id','reference_date','variable','action','reason','evidence']
+
+
+def apply_value_corrections(panel,metadata,corrections):
+    """Documented corrections of panel values (v11), keyed by statement (company, reference) and variable.
+
+    Only ``action`` = ``na`` exists: the value becomes missing in the panel (every formation row of that
+    statement) and in the lineage, with the reason appended; nothing is ever imputed. ``value_corrections``
+    lists ``variable:reason`` per row. Every correction must hit at least one panel row."""
+    missing=[c for c in VALUE_CORRECTION_COLUMNS if c not in corrections]
+    if missing:raise ValueError('Correções de valor sem as colunas: '+', '.join(missing))
+    bad=corrections.loc[~corrections.action.eq('na')]
+    if len(bad):raise ValueError('Correção de valor só admite action=na (sem imputação): '+str(bad[['company_id','reference_date','variable']].head(3).values.tolist()))
+    if corrections.evidence.fillna('').str.strip().eq('').any():raise ValueError('Correção de valor sem evidência')
+    p=panel.copy();meta=metadata.copy();notes=[[] for _ in range(len(p))]
+    pday=_day(p.reference_date);mday=_day(meta.reference_date)
+    for c in corrections.itertuples(index=False):
+        if c.variable not in p:raise ValueError('Correção de valor para variável ausente no painel: '+c.variable)
+        hit=p.company_id.eq(c.company_id)&pday.eq(_day(pd.Series([c.reference_date])).iloc[0])
+        if not hit.any():raise ValueError(f'Correção de valor sem linha no painel: {c.company_id} {c.reference_date} {c.variable}')
+        p.loc[hit,c.variable]=np.nan
+        for i in np.flatnonzero(hit.to_numpy()):notes[i].append(f'{c.variable}:{c.reason}')
+        rows=meta.company_id.eq(c.company_id)&mday.eq(_day(pd.Series([c.reference_date])).iloc[0])&meta.variable.eq(c.variable)
+        meta.loc[rows,'value']=np.nan
+        if 'reasons' in meta:meta.loc[rows,'reasons']=meta.loc[rows,'reasons'].map(lambda x:list(x if x is not None else [])+['correcao_documental_na:'+c.reason])
+    p['value_corrections']=[';'.join(n) if n else None for n in notes]
+    return p,meta
 
 
 def recovered_flags(panel,universe,column='recovered'):
@@ -692,17 +788,86 @@ def auto_scenarios(cfg,labels):
     if cfg.get('recovered_company'):
         out.append(('sem_recuperadas',{'exclusion_flags':flags+[dict(column='recovered_company',code='recovered_company',
                     explanation='Companhia recuperada na revisão do universo (round14)')]}))
+    if 'comparability_alerts' in cfg['inputs']:
+        out.append(('sem_quebra_comparabilidade',{'exclusion_flags':flags+[dict(column='quebra_comparabilidade',code='quebra_comparabilidade',
+                    explanation='Indicador com quebra de comparabilidade por evento societário')]}))
+    for s in cfg.get('company_flags',[]):
+        out.append((s.get('scenario','sem_'+s['name']),{'exclusion_flags':flags+[dict(column=s['name'],code=s['name'],explanation=s.get('explanation',s['name']))]}))
+    for label,column,text in (cfg.get('scenario_flags') or []):
+        out.append((label,{'exclusion_flags':flags+[dict(column=column,code=column,explanation=text)]}))
     return [(label,patch) for label,patch in out if label not in labels]
 
 
-def gretl_restrictions(aliases):
-    """Ready restriction lines (one block per scenario) for the exported Gretl columns."""
+def gretl_restrictions(aliases,extra=None):
+    """Ready restriction lines (one block per scenario) for the exported Gretl columns; ``extra`` (v11) adds
+    (label, Gretl condition kept, text) blocks."""
     lines=['# Restrições prontas para os cenários; executar depois de abrir base_gretl.csv e definir o painel.']
     for column,label,text in [('revenue_growth_small_base','crescimento_sem_base_pequena','retira o crescimento sobre base do ano anterior pequena'),
                               ('janela_com_alerta','sem_janelas_com_alerta','retira as janelas com alerta de fonte ou de provento'),
                               ('recovered_company','sem_recuperadas','retira as companhias recuperadas na round14')]:
         if column in aliases:lines+=[f'# Cenário {label}: {text}.',f'smpl {aliases[column]} == 0 --restrict','smpl full']
+    for label,condition,text in (extra or []):lines+=[f'# Cenário {label}: {text}.',f'smpl {condition} --restrict','smpl full']
     return '\n'.join(lines)+'\n' if len(lines)>1 else None
+
+
+FALLBACK_RULES={'R1':{'feature_not_known_at_signal'},
+                'R2':{'feature_not_known_at_signal','missing_or_invalid_feature','mixed_scope_feature','invalid_denominator',
+                      'inconsistent_feature_components','core_internal_gap_in_feature'}}
+
+
+def fallback_panel(panel,meta,cfg,previous,rule,audit,reprocess):
+    """Panel where rows whose latest statement fails a statement-level step of ``rule`` take the previous
+    statement known at the same formation date (``demonstracoes_anteriores`` of the formation), with the
+    same instrument and return window. R1: only when a component was not yet available by the formation date;
+    R2: any statement-level failure. ``reprocess`` redoes the panel-level derivations (growth period, value
+    corrections) on the substituted rows. Returns the panel, the lineage and the substituted keys."""
+    if rule not in FALLBACK_RULES:raise ValueError('statement_fallback: regra desconhecida '+str(rule))
+    okey=cfg.get('observation_key',KEY);steps=FALLBACK_RULES[rule]
+    failing=audit.loc[audit.exclusion_reasons.map(lambda r:bool(set(r)&steps)),okey]
+    prev=previous.copy();prev['_day']=_day(prev.formation_date)
+    keys=failing.assign(_day=_day(failing.formation_date)).merge(prev[['company_id','_day']],on=['company_id','_day'])
+    p=panel.copy();p['_day']=_day(p.formation_date)
+    hit=p.set_index(['company_id','_day']).index.isin(keys.set_index(['company_id','_day']).index)
+    columns=[c for c in prev if c not in ('company_id','formation_date','_day') and c in p]
+    replacement=p.loc[hit,['company_id','_day']].merge(prev,on=['company_id','_day'],how='left',validate='one_to_one')
+    for c in columns:
+        values=replacement[c].to_numpy()
+        if p[c].dtype!=object and replacement[c].dtype==object:p[c]=p[c].astype(object)
+        p.loc[hit,c]=values
+    p['statement_fallback_used']=hit
+    p,m=reprocess(p.drop(columns='_day'),meta)
+    return p,m,int(hit.sum())
+
+
+def statement_fallback_rows(panel,meta,cfg,previous,audit,reprocess):
+    """Sensitivity rows of the fallback rules (R1, R2) listed in ``statement_fallback.scenarios``."""
+    spec=cfg.get('statement_fallback') or {};rows=[]
+    for rule in spec.get('scenarios',[]):
+        p,m,n=fallback_panel(panel,meta,cfg,previous,rule,audit,reprocess)
+        _,s,_=prepare_frame(p,m,cfg)
+        rows.append(dict(scenario='demonstracao_anterior_'+rule,observations=len(s),companies=s.company_id.nunique(),reference_first=s.reference_date.min(),
+                         reference_last=s.reference_date.max(),substituted_rows=n,rows_with_fallback=int(s.statement_fallback_used.sum())))
+    return rows
+
+
+def minimum_observation_scenarios(sample,spec):
+    """Counts per company in the final sample (ex post) and the sample kept by each threshold, in the main
+    sample and, with ``common_set``, in the common sample counted on its own rows; nothing is filtered."""
+    sets=spec.get('common_set');n=sample.groupby('company_id').company_id.transform('size')
+    sample['company_rows_main']=n.astype('int64');rows=[];extra=[]
+    if sets:
+        common=sample['complete_'+sets].astype(bool)
+        sample['company_rows_common']=sample.company_id.map(sample.loc[common].groupby('company_id').size()).fillna(0).astype('int64')
+    for k in spec['thresholds']:
+        keep=sample.company_rows_main.ge(k)
+        rows.append(dict(scenario=f'minimo_{k}_obs',observations=int(keep.sum()),companies=int(sample.loc[keep,'company_id'].nunique()),
+                         reference_first=sample.loc[keep,'reference_date'].min(),reference_last=sample.loc[keep,'reference_date'].max()))
+        extra.append((f'minimo_{k}_obs',f'n_firm_main >= {k}',f'mantém as companhias com pelo menos {k} linhas na amostra principal (contagem ex post)'))
+        if sets:
+            keep=common&sample.company_rows_common.ge(k)
+            rows.append(dict(scenario=f'minimo_{k}_obs_comum',observations=int(keep.sum()),companies=int(sample.loc[keep,'company_id'].nunique()),
+                             reference_first=sample.loc[keep,'reference_date'].min(),reference_last=sample.loc[keep,'reference_date'].max()))
+    return rows,extra
 
 
 def execute(config_path):
@@ -769,10 +934,36 @@ def execute(config_path):
         spec=cfg['recovered_company'] if isinstance(cfg['recovered_company'],dict) else {}
         source=universe if spec.get('input','universe')=='universe' else pl.read_parquet(inputs[spec['input']]).to_pandas()
         panel['recovered_company']=recovered_flags(panel,source,spec.get('column','recovered'));new_columns+=['recovered_company']
+    for spec in cfg.get('company_flags',[]):  # v11: other company-level marks of the universe (e.g. companies new in v11)
+        source=universe if spec.get('input','universe')=='universe' else pl.read_parquet(inputs[spec['input']]).to_pandas()
+        panel[spec['name']]=recovered_flags(panel,source,spec['column']);new_columns+=[spec['name']]
+    comparability_columns=[]
+    if 'comparability_alerts' in inputs:
+        path=inputs['comparability_alerts'];table_=(pl.read_csv(path,try_parse_dates=False) if path.suffix.lower()=='.csv' else pl.read_parquet(path)).to_pandas()
+        flags_=[c for c in COMPARABILITY_COLUMNS if c in table_]
+        panel,comparability_columns=join_window_alerts(panel,table_,{'flag_columns':flags_,'neutral_values':[]},flag_name='quebra_comparabilidade')
+        comparability_columns+=['quebra_comparabilidade'];new_columns+=comparability_columns
+    documents=vc=None
     if growth_spec:
         documents=pd.concat([pl.read_parquet(p).select('document_key','company_id','document_type','reference_date','economic_starts','economic_ends').to_pandas()
                              for p in (inputs['documents'] if isinstance(inputs['documents'],list) else [inputs['documents']])],ignore_index=True)
         panel,meta=revenue_growth_period(panel,documents,meta,growth_spec);new_columns+=GROWTH_COLUMNS
+    if 'value_corrections' in inputs:
+        path=inputs['value_corrections'];vc=(pl.read_csv(path,infer_schema_length=0) if path.suffix.lower()=='.csv' else pl.read_parquet(path)).to_pandas()
+        panel,meta=apply_value_corrections(panel,meta,vc);new_columns+=['value_corrections']
+    def reprocess(p,m):
+        if growth_spec:p,m=revenue_growth_period(p,documents,m,growth_spec)
+        if vc is not None:p,m=apply_value_corrections(p,m,vc)
+        return p,m
+    if f"return_suspension_{cfg['horizon_months']}m" in panel:new_columns+=[f"return_suspension_{cfg['horizon_months']}m"]
+    fallback=cfg.get('statement_fallback');previous=None
+    if fallback:
+        previous=pl.read_parquet(inputs['fallback_panel']).to_pandas()
+        if fallback.get('apply'):
+            first,_,_=prepare_frame(panel,meta,cfg)
+            panel,meta,_=fallback_panel(panel,meta,cfg,previous,fallback['apply'],first,reprocess)
+            new_columns+=['statement_fallback_used']
+        else:panel['statement_fallback_used']=False
     audit,sample,losses=prepare_frame(panel,meta,cfg)
     names=['return_future_pct']+[f['name'] for f in cfg['features']]
     population=audit.loc[audit.formation_eligible] if population_rule=='formation_eligible' else None
@@ -784,9 +975,13 @@ def execute(config_path):
     if population is not None:save('mudancas_winsorizacao',winsorization_changes(sample,cfg,names,population))
     if growth_spec:extremes=growth_extremes(sample,growth_spec);save('crescimento_extremos',extremes)
     sample['return_extreme_review']=sample.return_raw.abs().gt(cfg['extreme_return_abs_flag'])
+    minimum_rows,minimum_restrictions=[],[]
+    if cfg.get('minimum_observation_scenarios'):
+        minimum_rows,minimum_restrictions=minimum_observation_scenarios(sample,cfg['minimum_observation_scenarios'])
+        new_columns+=[c for c in ['company_rows_main','company_rows_common'] if c in sample]
     cols=['estimation_id','company_id','name','cvm_code','cnpj_digits','sector','signal_period','signal_period_id','signal_year','accounting_year','reference_date','signal_date','model_available_from','statement_age_days','non_civil_accounting_end','observation_document','document_type','filing_version','first_version_missing_alert','source_scope_label','scope_inherited','comparability_policy','instrument_id','ticker','isin','provider_symbol','occurrence_start','occurrence_end','entry_date','target_date','exit_date','entry_adjusted_close','exit_adjusted_close','horizon_months','return_source','return_direction','return_raw','return_future_pct','return_extreme_review','b3_both_endpoints','presence','expected_sessions','covered_sessions','traded_sessions','window_start','window_end','coverage_fraction','full_history','mean_daily_volume']
     cols+=list(dict.fromkeys(variables+[f['name'] for f in cfg['features']]+cfg.get('positive_denominators',[])+cfg.get('export_columns',[])))
-    cols+=[c for c in sample if c.endswith(('_available_from','_known_at_signal','_mixed_scope','_small_warning','_winsor','_components_consistent')) or c.startswith(('source_entry_','source_exit_')) or '_winsor_' in c]
+    cols+=[c for c in sample if c.endswith(('_available_from','_known_at_signal','_mixed_scope','_small_warning','_winsor','_components_consistent','_admissible','_cutoff_mark','_routes')) or c.startswith(('source_entry_','source_exit_')) or '_winsor_' in c]
     cols+=['model_all_known_at_signal','model_any_mixed_scope',f'quality_alerts_{h}m',f'off_calendar_rows_in_path_{h}m','feature_internal_gap','feature_internal_gap_causes',
            'formation_date','next_formation_date','instrument_carried_from','endpoints_observed','split']+['complete_'+k for k in cfg.get('feature_sets',{})]
     if cfg.get('benchmark'):cols+=['benchmark_symbol','benchmark_return_pct','excess_return_pct','benchmark_available']
@@ -800,6 +995,10 @@ def execute(config_path):
         import re
         # New columns go to Gretl under short names unless configured; booleans as 0/1.
         added={c:GRETL_NAMES.get(c,c) for c in new_columns if c in sample and c not in gretl_aliases and (c in GRETL_NAMES or c in alert_columns)}
+        added|={s['name']:s['gretl'] for s in cfg.get('company_flags',[]) if s.get('gretl') and s['name'] in sample}
+        # v11: admissibility of each winsorized regressor, next to its Gretl name (<alias>_ok).
+        added|={f['name']+'_admissible':gretl_aliases[f['name']][:28]+'_ok' for f in cfg['features']
+                if f['name']+'_admissible' in sample and f['name'] in gretl_aliases}
         aliases=gretl_aliases={**gretl_aliases,**added}
         if len(set(aliases.values()))!=len(aliases) or any(not re.fullmatch(r'[A-Za-z][A-Za-z0-9_]{0,30}',x) for x in aliases.values()):raise ValueError('Invalid or duplicate Gretl variable names')
         g=sample[list(aliases)].rename(columns=aliases)
@@ -810,7 +1009,14 @@ def execute(config_path):
             if c in aliases and pd.api.types.is_bool_dtype(g[aliases[c]].dtype):g[aliases[c]]=g[aliases[c]].astype('Int64')
         if g.duplicated([aliases['firm_id'],aliases['signal_period_id']]).any():raise ValueError('Duplicate numeric panel keys')
         save('base_gretl',g)
-        restrictions=gretl_restrictions({c:aliases[c] for c in new_columns if c in aliases})
+        extra=[]
+        if 'quebra_comparabilidade' in aliases:extra.append(('sem_quebra_comparabilidade',f"{aliases['quebra_comparabilidade']} == 0",'retira os indicadores com quebra de comparabilidade por evento societário'))
+        if cfg.get('statement_reuse_scenario') and 'same_statement_as_previous_date' in aliases:
+            extra.append(('sem_demonstracao_repetida',f"{aliases['same_statement_as_previous_date']} == 0",'retira as linhas que repetem a demonstração da data anterior'))
+        for s in cfg.get('company_flags',[]):
+            if s.get('gretl') and s['name'] in aliases:extra.append((s.get('scenario','sem_'+s['name']),f"{aliases[s['name']]} == 0",s.get('explanation','')))
+        if 'company_rows_main' in aliases:extra+=[(l,c.replace('n_firm_main',aliases['company_rows_main']),t) for l,c,t in minimum_restrictions]
+        restrictions=gretl_restrictions({c:aliases[c] for c in new_columns if c in aliases},extra)
         if restrictions:(out/'restricoes_gretl.inp').write_text(restrictions,'utf8')
     save('metadados_regressoras',meta);save('limites_winsorizacao',pd.DataFrame(bounds))
     for label,b in alternatives.items():save('limites_winsorizacao_'+label,pd.DataFrame(b))
@@ -853,6 +1059,8 @@ def execute(config_path):
     scenarios=list(cfg.get('sensitivity_scenarios',default_scenarios))
     for label,patch in scenarios+auto_scenarios(cfg,{label for label,_ in scenarios}):
         _,s,_=prepare_frame(panel,meta,{**cfg,**patch});sensitivity.append(dict(scenario=label,observations=len(s),companies=s.company_id.nunique(),reference_first=s.reference_date.min(),reference_last=s.reference_date.max()))
+    sensitivity+=minimum_rows
+    if fallback and not fallback.get('apply'):sensitivity+=statement_fallback_rows(panel,meta,cfg,previous,audit,reprocess)
     save('sensibilidade',pd.DataFrame(sensitivity))
     horizons=[]
     for horizon in cfg.get('horizon_alternatives',[3,6,12]):
@@ -886,6 +1094,12 @@ def execute(config_path):
     if population is not None:summary['winsorization_population']=population_rule
     if cfg.get('company_periods'):summary['company_periods_rows_outside']=int(audit.exclusion_reasons.map(lambda r:'fora_do_periodo_confiavel_da_companhia' in r).sum())
     if alert_columns:summary['window_alert_rows']=int(sample.janela_com_alerta.sum())
+    if cfg.get('feature_knowledge'):summary['feature_knowledge']=cfg['feature_knowledge']
+    if comparability_columns:summary['comparability_alert_rows']=int(sample.quebra_comparabilidade.sum())
+    if 'value_corrections' in inputs:summary['value_corrections_rows']=int(audit.value_corrections.notna().sum())
+    if f"return_suspension_{h}m" in audit:summary['return_suspended_rows']=int(audit[f"return_suspension_{h}m"].notna().sum())
+    if cfg.get('feature_knowledge') and 'price_source' in sample:summary['rows_by_price_source']=sample.price_source.value_counts().to_dict()
+    for s in cfg.get('company_flags',[]):summary[s['name']]=dict(companies=int(sample.loc[sample[s['name']],'company_id'].nunique()),rows=int(sample[s['name']].sum()))
     if cfg.get('recovered_company'):summary['recovered']=dict(companies=int(sample.loc[sample.recovered_company,'company_id'].nunique()),rows=int(sample.recovered_company.sum()))
     if growth_spec:summary['revenue_growth']=dict(small_base=int(sample.revenue_growth_small_base.sum()),period_irregular=int(sample.revenue_growth_period_irregular.sum()),
                                                   current_zero=int(sample.revenue_current_zero.sum()),same_statement=int(sample.same_statement_as_previous_date.eq(True).sum()),

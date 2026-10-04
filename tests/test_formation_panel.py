@@ -335,3 +335,68 @@ def test_assemble_without_corrections_has_no_correction_columns():
     fixed, _, _ = assemble(panel(), prices(), [date(2022, 3, 31), date(2022, 6, 30)], 365, 2, corrections=correction_frame())
     assert fixed.select(merged.columns).filter(pl.col("company_id") != "A").equals(merged.filter(pl.col("company_id") != "A"))
     assert fixed.filter(pl.col("return_correction_3m").is_not_null()).height == 1
+
+
+# --- v11: typed return corrections (suspension, documented reconstruction, cash tender offer) and previous statements ------
+
+from marketdata.services.formation_panel import SUSPENDED_STATUS, TYPED_CORRECTION_COLUMNS, select_previous_statements
+
+
+def typed(kind, **patch):
+    row = dict(company_id="A", formation_date=date(2022, 3, 31), entry=date(2022, 4, 4), exit=date(2022, 6, 30), entry_adjusted=20.0, exit_adjusted=25.0,
+               entry_volume=100.0, exit_volume=50.0, evidence="fato relevante", correction_type=kind, provider_symbol="AAA3.SA")
+    return pl.DataFrame([{**row, **patch}])
+
+
+def test_typed_suspension_keeps_dates_and_original_but_removes_the_return():
+    returns = returns_with_benchmark()
+    key = (pl.col("company_id") == "A") & (pl.col("formation_date") == date(2022, 3, 31))
+    before = returns.filter(key).row(0, named=True)
+    out = apply_return_corrections(returns, typed("suspend", entry_adjusted=None, exit_adjusted=None, entry_volume=None, exit_volume=None))
+    row = out.filter(key).row(0, named=True)
+    assert row["return_yahoo_adj"] is None and row["return_status"] == SUSPENDED_STATUS and not row["technical_available"]
+    assert row["return_original"] == before["return_yahoo_adj"] and row["return_suspension"] == "fato relevante" and row["return_correction"] is None
+    assert row["return_correction_type"] == "suspend" and row["excess_return"] is None and row["entry"] == before["entry"]
+    assert row["entry_price_source"] == before["entry_price_source"]
+    assert out.filter(~key).select(returns.columns).equals(returns.filter(~key))
+
+
+def test_typed_documental_and_opa_replace_the_return_with_their_source():
+    returns = returns_with_benchmark()
+    key = (pl.col("company_id") == "A") & (pl.col("formation_date") == date(2022, 3, 31))
+    both = pl.concat([typed("documental"), typed("opa_cash_exit", formation_date=date(2022, 6, 30), entry=date(2022, 7, 1), exit=date(2022, 9, 30),
+                                                    exit_volume=None)])
+    out = apply_return_corrections(returns, both)
+    doc = out.filter(key).row(0, named=True)
+    assert abs(doc["return_yahoo_adj"] - 0.25) < 1e-12 and doc["entry_price_source"] == "documental_reconstruction" and doc["return_status"] == "observed"
+    opa = out.filter((pl.col("company_id") == "A") & (pl.col("formation_date") == date(2022, 6, 30))).row(0, named=True)
+    assert opa["exit_price_source"] == "opa_cash_exit" and opa["exit_traded"] and opa["return_correction_type"] == "opa_cash_exit"
+    assert set(TYPED_CORRECTION_COLUMNS) <= set(out.columns)
+
+
+def test_typed_corrections_fail_loudly():
+    returns = returns_with_benchmark()
+    for frame, message in [(typed("documental", exit_volume=0.0), "volume B3 na saída"), (typed("documental", entry_volume=0.0), "volume B3 na entrada"),
+                           (typed("opa_cash_exit", exit=date(2022, 6, 1)), "datas"), (typed("suspend", evidence=""), "evidência"),
+                           (typed("outro"), "desconhecido"), (typed("documental").drop("entry_volume"), "sem as colunas")]:
+        with pytest.raises(ValueError, match=message):
+            apply_return_corrections(returns, frame)
+    b3 = correction_frame().with_columns(pl.lit("b3_series").alias("correction_type"))
+    with pytest.raises(ValueError, match="B3 e correção tipada"):
+        apply_return_corrections(returns, pl.concat([b3, typed("suspend")], how="diagonal_relaxed"))
+
+
+def test_typed_b3_series_matches_the_untyped_path():
+    returns = returns_with_benchmark()
+    untyped = apply_return_corrections(returns, correction_frame())
+    b3 = apply_return_corrections(returns, correction_frame().with_columns(pl.lit("b3_series").alias("correction_type")))
+    assert b3.select(untyped.columns).equals(untyped) and b3["return_correction_type"].drop_nulls().to_list() == ["b3_series"]
+
+
+def test_previous_statement_is_older_known_and_within_age():
+    p = panel()
+    chosen = select_statements(p, [date(2022, 9, 30)], 365).select(["company_id", "formation_date", "reference_date"])
+    prev = select_previous_statements(p, chosen, 365)
+    a = prev.filter(pl.col("company_id") == "A").row(0, named=True)
+    assert a["reference_date"] == "2022-03-31" and "instrument_id" not in prev.columns
+    assert prev.filter(pl.col("company_id") == "C").height == 0  # its only statement is the chosen one

@@ -4,7 +4,9 @@ One row per (company, formation date): the latest statement the CVM had received
 that date, carrying every panel column, plus the return over the following calendar
 quarter computed from daily provider prices. Only information dated on or before the
 formation date is used; the return window starts on the next trading day. Optional
-``inputs.return_corrections`` replaces audited windows by the B3 total return.
+``inputs.return_corrections`` replaces audited windows by the B3 total return; with a
+``correction_type`` column (v11) it also suspends windows or replaces them by a documented
+reconstruction (``apply_return_corrections``).
 """
 import argparse
 from datetime import date, timedelta
@@ -31,7 +33,13 @@ MARKET_TYPES = {"instrument_id": pl.String, "ticker": pl.String, "isin": pl.Stri
 DEFAULT_CLASS_PRIORITY = [["ON"], ["PN", "PNA", "PNB", "PNC", "PND"], ["UNT"]]
 PRIMARY_SOURCE = "yahoo_chart_adjusted_close"
 B3_SOURCE = "b3_cotahist_total_return"
+DOCUMENTAL_SOURCE = "documental_reconstruction"
+OPA_SOURCE = "opa_cash_exit"
 CORRECTION_COLUMNS = ["return_original", "entry_adjusted_original", "exit_adjusted_original", "return_correction", "return_correction_evidence"]
+# Only with a ``correction_type`` column in the corrections (v11); earlier corrections keep the columns above.
+TYPED_CORRECTION_COLUMNS = ["return_correction_type", "return_suspension"]
+CORRECTION_TYPES = {"b3_series": B3_SOURCE, "documental": DOCUMENTAL_SOURCE, "opa_cash_exit": OPA_SOURCE, "suspend": None}
+SUSPENDED_STATUS = "suspended_by_review"
 REASONS = ["on_selected", "pn_fallback", "unit_fallback", "below_threshold", "history_incomplete", "no_yahoo_series", "no_listed_candidate"]
 
 
@@ -86,6 +94,27 @@ def select_statements(panel, dates, maximum_age_days):
     if out.select(KEY).is_duplicated().any():
         raise ValueError("Duplicate company/formation keys")
     return out
+
+
+def select_previous_statements(panel, chosen, maximum_age_days):
+    """For each chosen (company, formation date), the latest statement with an older reference date that was
+    also known by that date and within the age limit (v11, ``statement_fallback``): the candidate for the
+    fallback rules R1/R2 of the preparation. Statement columns only (no instrument or market attributes)."""
+    base = panel.drop([c for c in panel.columns if c.endswith(SUFFIXES)]).with_columns(
+        pl.col("knowledge_date").cast(pl.String).str.slice(0, 10).str.to_date().alias("_known"),
+        pl.col("reference_date").cast(pl.String).str.to_date().alias("_reference"))
+    keep = [c for c in panel.columns if not c.endswith(SUFFIXES) and c not in MARKET and c != "instrument_carried_from"]
+    picked = chosen.select("company_id", "formation_date", pl.col("reference_date").cast(pl.String).str.to_date().alias("_chosen"))
+    frames = []
+    for day in picked["formation_date"].unique().sort().to_list():
+        candidates = base.filter((pl.col("_known") <= day) & ((pl.lit(day) - pl.col("_reference")).dt.total_days() <= maximum_age_days))
+        older = candidates.join(picked.filter(pl.col("formation_date") == day), on="company_id").filter(pl.col("_reference") < pl.col("_chosen"))
+        frames.append(older.sort(["company_id", "_reference", "_known", "filing_version", "observation_document"])
+                      .group_by("company_id", maintain_order=True).last().select(["formation_date"] + keep))
+    out = pl.concat(frames, how="vertical") if frames else pl.DataFrame()
+    if out.height and out.select(KEY).is_duplicated().any():
+        raise ValueError("Duplicate company/formation keys in previous statements")
+    return out.sort(KEY) if out.height else out
 
 
 def market_calendar(prices, minimum_symbols):
@@ -208,6 +237,121 @@ def load_return_corrections(path):
 
 
 def apply_return_corrections(returns, corrections, source=None, strict=True):
+    """Corrections keyed by (company, formation date); see ``_apply_b3_series`` and ``_apply_typed``.
+
+    Without a ``correction_type`` column every row is a B3 total-return replacement (v9 behaviour, unchanged).
+    With it (v11), ``b3_series`` rows follow that path and the others the typed one; the output then also
+    carries ``return_correction_type`` and ``return_suspension``.
+    """
+    if "correction_type" not in corrections.columns:
+        return _apply_b3_series(returns, corrections, source, strict)
+    unknown = set(corrections["correction_type"].drop_nulls().unique().to_list()) - set(CORRECTION_TYPES)
+    if unknown or corrections["correction_type"].null_count():
+        raise ValueError("Tipo de correção de retorno desconhecido ou ausente: " + ", ".join(sorted(map(str, unknown))))
+    b3 = corrections.filter(pl.col("correction_type") == "b3_series")
+    typed = corrections.filter(pl.col("correction_type") != "b3_series")
+    if b3.height:
+        out = _apply_b3_series(returns, b3.drop("correction_type"), source, strict)
+    else:
+        out = returns.with_columns([pl.lit(None, pl.Float64).alias(c) for c in CORRECTION_COLUMNS[:-1]]
+                                   + [pl.lit(None, pl.String).alias("return_correction_evidence")])
+    out = out.with_columns(pl.when(pl.col("return_correction_evidence").is_not_null()).then(pl.lit("b3_series")).alias("return_correction_type"),
+                           pl.lit(None, pl.String).alias("return_suspension"))
+    return _apply_typed(out, typed, source, strict) if typed.height else out
+
+
+TYPED_INPUT = ["company_id", "formation_date", "entry", "exit", "evidence", "correction_type"]
+PRICED_INPUT = ["entry_adjusted", "exit_adjusted", "entry_volume", "exit_volume"]
+
+
+def _apply_typed(returns, corrections, source=None, strict=True):
+    """Suspensions and documented reconstructions of quarter-ahead returns (v11).
+
+    ``suspend``: the window keeps its dates, provider prices and original return (``return_original``) but
+    its return becomes unavailable (``return_status`` = ``suspended_by_review``, ``technical_available``
+    false); ``return_suspension`` carries the evidence. ``documental``: the return is the ratio of the given
+    adjusted entry and exit values, built outside from documented events (a reverse split the provider
+    ignored, the observed price of an asset distributed in a spin-off, the observed price of subscription
+    rights), with B3 volume at both ends. ``opa_cash_exit``: the exit value is the cash paid in a tender
+    offer for the delisted share (held until the window's exit); B3 volume is required at entry only.
+    Every typed row must carry the window's own entry and exit dates and its evidence; the provider return
+    need not exist. Replaced rows take the type's price source and are marked traded and observed.
+    """
+    missing = [c for c in TYPED_INPUT if c not in corrections.columns]
+    priced = corrections.filter(pl.col("correction_type") != "suspend")
+    if priced.height:
+        missing += [c for c in PRICED_INPUT if c not in corrections.columns]
+    if missing:
+        raise ValueError("Correções tipadas sem as colunas: " + ", ".join(dict.fromkeys(missing)))
+    extra = [x for x in ["return", "provider_symbol"] if x in corrections.columns]
+    c = corrections.select(TYPED_INPUT + [x for x in PRICED_INPUT if x in corrections.columns] + extra)
+    if c.select(KEY).is_duplicated().any():
+        raise ValueError("Correção de retorno repetida para a mesma companhia e data")
+    already = returns.filter(pl.col("return_correction_evidence").is_not_null()).select(KEY).join(c.select(KEY), on=KEY, how="inner")
+    if already.height:
+        raise ValueError(f"Janela com correção B3 e correção tipada: {already.head(5).rows()}")
+    c = c.rename({k: "_c_" + k for k in c.columns if k not in KEY})
+    c = c.with_columns([pl.col("_c_" + k).cast(pl.Float64) for k in PRICED_INPUT if "_c_" + k in c.columns])
+    rows = returns.select(KEY + ["provider_symbol", "entry", "exit"]).join(c, on=KEY, how="inner")
+    if "_c_provider_symbol" in rows.columns:
+        same = (pl.col("_c_provider_symbol") == pl.col("provider_symbol")).fill_null(False)
+        if strict and not rows.select(same.all()).item():
+            raise ValueError("Correção de retorno para outro símbolo que o da janela")
+        rows = rows.filter(same)
+    if strict and rows.height != c.height:
+        lost = c.join(rows.select(KEY), on=KEY, how="anti").select(KEY).head(5).rows()
+        raise ValueError(f"Correção de retorno sem janela correspondente: {lost}")
+    kind = pl.col("_c_correction_type")
+    replace = kind != "suspend"
+    checks = {"datas de entrada e saída": (pl.col("_c_entry") == pl.col("entry")) & (pl.col("_c_exit") == pl.col("exit")),
+              "evidência": pl.col("_c_evidence").cast(pl.String).str.strip_chars().str.len_chars() > 0}
+    if priced.height:
+        positive = pl.all_horizontal([p.is_finite() & (p > 0) for p in [pl.col("_c_entry_adjusted"), pl.col("_c_exit_adjusted")]])
+        checks |= {"preços positivos": ~replace | positive,
+                   "volume B3 na entrada": ~replace | (pl.col("_c_entry_volume") > 0),
+                   "volume B3 na saída": (kind != "documental") | (pl.col("_c_exit_volume") > 0)}
+        if "_c_return" in rows.columns:
+            ratio = pl.col("_c_exit_adjusted") / pl.col("_c_entry_adjusted") - 1
+            checks["retorno igual à razão dos valores"] = ~replace | ((pl.col("_c_return") - ratio).abs() <= 1e-9 * (1 + ratio.abs()))
+    for label, ok in checks.items():
+        bad = rows.filter(~ok.fill_null(False))
+        if bad.height:
+            raise ValueError(f"Correção de retorno reprovada ({label}): {bad.select(KEY).head(5).rows()}")
+    values = [pl.col(f"_c_{k}_adjusted").alias(f"_{k}") if priced.height else pl.lit(None, pl.Float64).alias(f"_{k}") for k in ["entry", "exit"]]
+    new = rows.select(KEY + values + [pl.col("_c_evidence").cast(pl.String).alias("_evidence"), kind.alias("_type")])
+    out = returns.join(new, on=KEY, how="left")
+    hit, suspended = pl.col("_type").is_not_null(), pl.col("_type") == "suspend"
+    repl = hit & ~suspended
+    corrected = pl.col("_exit") / pl.col("_entry") - 1
+    out = out.with_columns(
+        pl.when(hit).then(pl.col("return_yahoo_adj")).otherwise(pl.col("return_original")).alias("return_original"),
+        pl.when(hit).then(pl.col("entry_adjusted")).otherwise(pl.col("entry_adjusted_original")).alias("entry_adjusted_original"),
+        pl.when(hit).then(pl.col("exit_adjusted")).otherwise(pl.col("exit_adjusted_original")).alias("exit_adjusted_original"),
+        pl.when(repl).then(corrected - pl.col("return_yahoo_adj")).when(hit).then(None).otherwise(pl.col("return_correction")).alias("return_correction"),
+        pl.when(hit).then(pl.col("_evidence")).otherwise(pl.col("return_correction_evidence")).alias("return_correction_evidence"),
+        pl.when(hit).then(pl.col("_type")).otherwise(pl.col("return_correction_type")).alias("return_correction_type"),
+        pl.when(suspended.fill_null(False)).then(pl.col("_evidence")).otherwise(pl.col("return_suspension")).alias("return_suspension"))
+    source_of = pl.col("_type").replace_strict({k: v for k, v in CORRECTION_TYPES.items() if v}, default=None)
+    out = out.with_columns(
+        pl.when(repl).then(corrected).when(hit).then(None).otherwise(pl.col("return_yahoo_adj")).alias("return_yahoo_adj"),
+        pl.when(repl).then(pl.col("_entry")).otherwise(pl.col("entry_adjusted")).alias("entry_adjusted"),
+        pl.when(repl).then(pl.col("_exit")).otherwise(pl.col("exit_adjusted")).alias("exit_adjusted"),
+        *[pl.when(repl).then(source_of).otherwise(pl.col(c)).alias(c) for c in ["entry_price_source", "exit_price_source"] if c in out.columns])
+    out = out.with_columns(*[pl.when(repl).then(True).otherwise(pl.col(c)).alias(c) for c in ["entry_traded", "exit_traded"] if c in out.columns])
+    if "technical_available" in out.columns:
+        out = out.with_columns(pl.when(repl).then(True).when(hit).then(False).otherwise(pl.col("technical_available")).alias("technical_available"))
+    if "return_status" in out.columns:
+        out = out.with_columns(pl.when(repl).then(pl.lit("observed")).when(hit).then(pl.lit(SUSPENDED_STATUS)).otherwise(pl.col("return_status")).alias("return_status"))
+    for excess, base in [("excess_return", "benchmark_return"), ("excess_rf_return", "risk_free_return")]:
+        if excess in out.columns:
+            out = out.with_columns(pl.when(hit).then(pl.col("return_yahoo_adj") - pl.col(base)).otherwise(pl.col(excess)).alias(excess))
+    if source is not None and "entry_snapshot" in out.columns:
+        out = out.with_columns(*[pl.when(repl).then(pl.lit(source[k])).otherwise(pl.col(f"{end}_{k}")).alias(f"{end}_{k}")
+                                 for end in ["entry", "exit"] for k in ["snapshot", "chart_sha256"]])
+    return out.drop("_entry", "_exit", "_evidence", "_type")
+
+
+def _apply_b3_series(returns, corrections, source=None, strict=True):
     """Replace quarter-ahead returns by corrected B3 total returns, keyed by (company, formation date).
 
     Runs on the output of ``build_returns`` (unsuffixed columns) and never changes the provider symbol.
@@ -476,7 +620,8 @@ def assemble(panel, prices, dates, maximum_age_days, minimum_symbols, sources=No
     returns, renames = build_returns(formation, prices, calendar, sources, benchmark=benchmark, risk_free=risk_free)
     if corrections is not None:
         returns = apply_return_corrections(returns, corrections, correction_source)
-        renames = {**renames, **{n: n + "_3m" for n in ["entry_price_source"] + CORRECTION_COLUMNS}}
+        typed = TYPED_CORRECTION_COLUMNS if "correction_type" in corrections.columns else []
+        renames = {**renames, **{n: n + "_3m" for n in ["entry_price_source"] + CORRECTION_COLUMNS + typed}}
     merged = formation.join(returns.select(KEY + list(renames)).rename(renames), on=KEY, how="left", validate="1:1")
     if alternative is not None:
         frame = formation.select(KEY + ["next_formation_date"]).join(alternative.select(KEY + ["instrument_id", "provider_symbol"]), on=KEY, how="left")
@@ -526,12 +671,17 @@ def execute(config_path):
                                          supplementary=supplementary, corrections=corrections, correction_source=correction_source)
     out.mkdir(parents=True)
     merged.write_parquet(out / "painel_formacao.parquet", compression="zstd")
+    if cfg.get("statement_fallback"):
+        previous = select_previous_statements(panel, merged.select(KEY + ["reference_date"]), cfg["maximum_statement_age_days"])
+        previous.write_parquet(out / "demonstracoes_anteriores.parquet", compression="zstd")
     returns.write_parquet(out / "retornos_formacao.parquet", compression="zstd")
     calendar.write_parquet(out / "calendario.parquet")
     if corrections is not None:
-        merged.filter(pl.col("return_correction_3m").is_not_null()).select(
+        typed = "correction_type" in corrections.columns
+        merged.filter(pl.col("return_correction_evidence_3m" if typed else "return_correction_3m").is_not_null()).select(
             KEY + ["ticker", "provider_symbol", "entry_3m", "exit_3m", "return_original_3m", "return_yahoo_adj_3m", "return_correction_3m",
                    "entry_adjusted_original_3m", "exit_adjusted_original_3m", "entry_adjusted_3m", "exit_adjusted_3m", "return_correction_evidence_3m"]
+            + (["return_correction_type_3m", "return_suspension_3m", "return_status_3m"] if typed else [])
         ).write_csv(out / "correcoes_retorno.csv")
     by_date = merged.group_by("formation_date").agg(
         pl.len().alias("companies"), (pl.col("return_status_3m") == "observed").sum().alias("returns_observed"),
@@ -566,6 +716,8 @@ def execute(config_path):
                **({"beyond_panel_reference_horizon_dates": sorted(str(d) for d in merged.filter(pl.col("beyond_panel_reference_horizon"))["formation_date"].unique().to_list())}
                   if cfg.get("flag_beyond_panel_horizon") else {}),
                **({"return_corrections_applied": int(merged["return_correction_3m"].is_not_null().sum())} if corrections is not None else {}),
+               **({"return_corrections_by_type": merged.filter(pl.col("return_correction_type_3m").is_not_null()).group_by("return_correction_type_3m").len()
+                   .sort("return_correction_type_3m").to_dicts()} if corrections is not None and "correction_type" in corrections.columns else {}),
                "config": cfg, "inputs": {str(p): compute_file_sha256(p) for p in inputs.values()}, "code": compute_file_sha256(Path(__file__))}
     (out / "manifest.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2, default=str), encoding="utf8")
     return summary
