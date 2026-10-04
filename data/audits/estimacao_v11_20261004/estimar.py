@@ -14,8 +14,10 @@ Só lê a base (base_principal.parquet); não muda nada nela. Especificação ap
   retorno já era conhecido (return_known_date <= t). Modelos: MQO agrupado (intercepto comum), efeitos fixos (intercepto da
   companhia estimado no treino; sem histórico, o comum) e Fama-MacBeth (média das inclinações das datas já conhecidas). Referência:
   a média histórica do treino. Medidas: R² fora da amostra (Campbell e Thompson), EQM, EAM e acerto do sinal; por ano também;
-- mínimo de observações contado só no treino (0, 12 e 20 linhas da companhia conhecidas até t): é a versão sem informação
-  futura do mínimo proposto.
+- mínimo de observações contado só no treino (0, 16 e 20 linhas da companhia conhecidas até t): é a versão sem informação
+  futura dos cenários minimo_16_obs e minimo_20_obs da base;
+- amostras: a completa e a sem as companhias novas da v11 (coluna new_v11; contraponto 10 do plano), porque as 32 entram quase
+  só no período de teste e mudam a composição do teste.
 Sem bibliotecas além de numpy/pandas (o ambiente do projeto não tem statsmodels/scipy); p-valores pela normal.
 Saídas: dentro_da_amostra.csv, fora_da_amostra.csv, fora_da_amostra_por_ano.csv, previsoes.parquet, resumo.json e LEIA_ME.md.
 """
@@ -31,7 +33,8 @@ SETS = {"basico": ["roa_pct_winsor", "equity_assets_pct_winsor", "ln_assets"],
         "ampliado": ["roa_pct_winsor", "equity_assets_pct_winsor", "ln_assets", "cfo_assets_pct_winsor", "revenue_growth_pct_winsor", "debt_assets_pct_winsor"]}
 DEPENDENT = {"retorno": "return_future_pct_winsor", "excesso_ibov": "excess_return_pct_winsor"}
 TEST_START = pd.Timestamp("2020-03-31")
-MINIMUMS = [0, 12, 20]
+MINIMUMS = [0, 16, 20]  # the minimum-observation scenarios of the base, counted on the training set only
+SAMPLES = {"completa": None, "sem_novas_v11": "new_v11"}  # counterpoint 10: the 32 new companies fall mostly in the test period
 
 
 def normal_p(t):
@@ -155,21 +158,23 @@ def main():
     b["formation_date"] = pd.to_datetime(b["formation_date"])
     b["return_known_date"] = pd.to_datetime(b["return_known_date"])
     inside, oos, by_year, all_preds = [], [], [], []
-    for yname, y in DEPENDENT.items():
-        if y not in b:
-            continue
-        for sname, xs in SETS.items():
-            d = b[b[f"complete_{sname}"].astype(bool)].dropna(subset=[y] + xs).copy()
-            inside += [dict(r, dependente=yname, conjunto=sname) for r in in_sample(d, y, xs)]
-            for minimum in MINIMUMS:
-                p = out_of_sample(d, y, xs, minimum)
-                if p.empty:
-                    continue
-                label = dict(dependente=yname, conjunto=sname, minimo_treino=minimum)
-                oos += scores(p, label)
-                for year, g in p.groupby(p["formation_date"].dt.year):
-                    by_year += scores(g, {**label, "ano": year})
-                all_preds.append(p.assign(**label))
+    for amostra, flag in SAMPLES.items():
+        sample = b if flag is None or flag not in b else b[~b[flag].fillna(False).astype(bool)]
+        for yname, y in DEPENDENT.items():
+            if y not in sample:
+                continue
+            for sname, xs in SETS.items():
+                d = sample[sample[f"complete_{sname}"].astype(bool)].dropna(subset=[y] + xs).copy()
+                inside += [dict(r, amostra=amostra, dependente=yname, conjunto=sname) for r in in_sample(d, y, xs)]
+                for minimum in MINIMUMS:
+                    p = out_of_sample(d, y, xs, minimum)
+                    if p.empty:
+                        continue
+                    label = dict(amostra=amostra, dependente=yname, conjunto=sname, minimo_treino=minimum)
+                    oos += scores(p, label)
+                    for year, g in p.groupby(p["formation_date"].dt.year):
+                        by_year += scores(g, {**label, "ano": year})
+                    all_preds.append(p.assign(**label))
     pd.DataFrame(inside).to_csv(out / "dentro_da_amostra.csv", index=False)
     pd.DataFrame(oos).to_csv(out / "fora_da_amostra.csv", index=False)
     pd.DataFrame(by_year).to_csv(out / "fora_da_amostra_por_ano.csv", index=False)
