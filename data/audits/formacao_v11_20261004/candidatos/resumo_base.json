@@ -1,0 +1,131 @@
+{
+  "companhias": 32,
+  "candidatos": 34,
+  "linhas_da_aba": 37,
+  "brutos": 37,
+  "descartados_normalize": [],
+  "excluidos": [
+    {
+      "company_id": "BR_CVM_024252",
+      "ticker": "SMLE3",
+      "isin": "BRSMLEACNOR1",
+      "discard_reason": "ticker_de_outro_emissor",
+      "note": "SMLE3 (ISIN BRSMLEACNOR1) foi negociado de 29/04/2013 a 20/10/2017 pela Smiles S.A. (CVM 023140, CNPJ 15.912.764/0001-20, registro de 25/04/2013 cancelado em 01/07/2017 por incorporação), não pela Smiles Fidelidade (CVM 024252, CNPJ 05.730.375/0001-20, registro desde 10/10/2017, SMLS3 desde 23/10/2017). Fonte: cadastro da CVM (cad_cia_aberta_20261004.csv da E11)."
+    }
+  ],
+  "sucessoes_propostas": 3,
+  "sucessoes": [
+    {
+      "company_id": "BR_CVM_024252",
+      "old_ticker": "SMLE3",
+      "new_ticker": "SMLS3",
+      "sessions_between": 1,
+      "log_jump": -0.0198,
+      "same_cnpj_in_sheet": true,
+      "aceita": "nao",
+      "motivo": "liga emissores diferentes (Smiles S.A., CVM 023140 -> Smiles Fidelidade, CVM 024252); SMLE3 excluído dos candidatos",
+      "document": null
+    },
+    {
+      "company_id": "BR_CVM_025895",
+      "old_ticker": "LVTC3",
+      "new_ticker": "WDCN3",
+      "sessions_between": 1,
+      "log_jump": 0.0192,
+      "same_cnpj_in_sheet": true,
+      "aceita": "sim",
+      "motivo": "planilha_sucessao: mesma companhia e classe na aba, até 10 dias corridos",
+      "document": "data/audits/revisao_v11_20261004/evidencias/E11_universo_cadastro_hbts/fontes/livetech_fr_20250918_ticker_wdcn3.pdf"
+    },
+    {
+      "company_id": "BR_CVM_026441",
+      "old_ticker": "MEGA3",
+      "new_ticker": "SRNA3",
+      "sessions_between": 1,
+      "log_jump": -0.0755,
+      "same_cnpj_in_sheet": true,
+      "aceita": "sim",
+      "motivo": "planilha_sucessao: mesma companhia e classe na aba, até 10 dias corridos",
+      "document": "data/audits/revisao_v11_20261004/evidencias/E11_universo_cadastro_hbts/fontes/serena_ata_age_20231201_denominacao.pdf"
+    }
+  ],
+  "renomeacoes_yahoo_isin_aplicadas": [
+    {
+      "company_id": "BR_CVM_026077",
+      "old_ticker": "TRAD3",
+      "new_ticker": "ECOM3",
+      "provider_symbol": "ECOM3.SA"
+    }
+  ],
+  "linhagens": 3,
+  "fim_aberto": 19,
+  "censurados_a_esquerda": 3,
+  "por_classe": [
+    {
+      "share_class": "ON",
+      "len": 31
+    },
+    {
+      "share_class": "PN",
+      "len": 3
+    }
+  ],
+  "companhias_sem_candidato": [],
+  "pregoes_fora_das_janelas_da_aba_2011_2025": 0,
+  "politica_bdi_v1": [
+    "02",
+    "05",
+    "06",
+    "07",
+    "08"
+  ],
+  "fins_em_2026": [
+    {
+      "ticker": "TRAD3",
+      "last_session": "2026-07-06",
+      "next_ticker_same_name": "ECOM3",
+      "next_first_session": "2026-07-07",
+      "decision": "registrado; linhagem yahoo_isin aplicada no passo renomeacoes (regra das 277, como ODPV3 -> SAUD3)"
+    }
+  ],
+  "inputs": {
+    "Base_Referencia_B3_CVM_2011_2025_revisada.xlsx": "4e3e0b48c71b2bd55a8ed238a310d86828a6364a1aaba054d7d34c0aa671abf9",
+    "data\\research\\round15\\selecao_v11.parquet": "6cd822d333adf31642b8466a87fe678e5989fb3f12b3def70005662ca819157d",
+    "data\\research\\round15\\universo_v11.parquet": "79ad79edc30ac928f3ef86768a23f30e442580f7c406ba28d00fd3774d295dfa",
+    "data\\research\\round5\\research_policy_v1.json": "01155135b8414b6bf4474d4cabbaecbb2b0d9d31da3ef9f30a74c62be30db760",
+    "data\\research\\cotahist_vista_v11_20261004\\manifest.json": "007f9f63181a438bd1b6e3f7e329313e4ecb0fe1ddd99b26eb4a89009f05c724",
+    "data\\audits\\revisao_v11_20261004\\evidencias\\E11_universo_cadastro_hbts\\fontes\\cad_cia_aberta_20261004.csv": "872223026e2f1053f51ed58cbdd9246e73fec09d3f22320d55a607b9f1fa4ec0",
+    "data\\audits\\formacao_v9_20261003\\candidatos\\candidatos.csv": "8582c685809c7cab2db8fe10ecdd5b4843202ed3517b059f604c66cdbbc0ccc5",
+    "marketdata\\services\\instrument_candidates.py": "d0c28a88fe2135ec4760c3a91ba18295320d06eca1371764a39b3425ff91c30a",
+    "data\\audits\\formacao_v11_20261004\\candidatos\\renomeacoes_propostas_v11.csv": "1e8ee87bb7d7b365bae161e251790d1ad6c69626c1b6edd6a48f2e22ab42e2cb"
+  },
+  "cotahist_vista_files": {
+    "COTAHIST_VISTA_2010.parquet": "2c92c6db0f16323ef4e99533d360c5d3d0778495e51c21d7f83ee12d1698aaa3",
+    "COTAHIST_VISTA_2011.parquet": "74d13c2a0148ac8251f76977d34521d9c1e32a76319283c164cfb1d2c9d59e9f",
+    "COTAHIST_VISTA_2012.parquet": "19104b02aca1b861a891416255a1443030f8e0b6cfdea3f70f9e2e96617ccaeb",
+    "COTAHIST_VISTA_2013.parquet": "0fd3bb8f589c9fecadcc4025895f899abb8573c7fcc031c99dfb19072f74f851",
+    "COTAHIST_VISTA_2014.parquet": "884ad56e427263d3cf1cdfaaa63b5071d86d2dfbe9db299f93a121b4ba8819a0",
+    "COTAHIST_VISTA_2015.parquet": "a18965e23a590dd3fccc3e7afa513ac975a073b720d915639c3c92d9e0e1815a",
+    "COTAHIST_VISTA_2016.parquet": "ea2ef86c96502919335cfd41927b6f0831808443c290049b3a6056c0edc4112a",
+    "COTAHIST_VISTA_2017.parquet": "7612472346b6dd23958ded85e5c7c059a4d5418e78a004071f299fbc002363ad",
+    "COTAHIST_VISTA_2018.parquet": "7aedbed4e5efacf151a624865e0786d91b0d0de253146a1bc74ab3d890d3391c",
+    "COTAHIST_VISTA_2019.parquet": "83c61669898006589d354736a626feb2c3ddea2e1b39676b28ae0336bf73329a",
+    "COTAHIST_VISTA_2020.parquet": "12e6680939db35d755f14417270de8cf99a613dd3f01c9e14662fdf3e76b56b0",
+    "COTAHIST_VISTA_2021.parquet": "4b97c84a840ea528b5bbdc5721c6424dbda30c024ea08aa2a719e41dc216ab40",
+    "COTAHIST_VISTA_2022.parquet": "c9af851197324b78686c62469b3a4c1267c84291307e8cc973461b53fc20a5d8",
+    "COTAHIST_VISTA_2023.parquet": "669920b2ea604cad8e52c647b9c5587332fc6c6c16be47dfa62ee591e3a08052",
+    "COTAHIST_VISTA_2024.parquet": "feb0a6e4917d7dba0b2a7cd10e78b6910129ca1298fc1ef9ba5d289812d9c61f",
+    "COTAHIST_VISTA_2025.parquet": "204005ea3774dbf52841d70f43c3ad2bfebcd644b472286396fb360ea6a94d3c",
+    "COTAHIST_VISTA_2026.parquet": "36e93556bd8133036bc0e47c75f9b499b34e7b3126003ee996b88fe2f6cb8d9a"
+  },
+  "code_sha256": "e20500fd91d94beb0f1bcfb83d9cf600fc76baa0bc9ca1a8aedeaee3699a65c1",
+  "outputs": {
+    "candidatos_brutos_v11.csv": "d734fc10723c18ef79ad21eda59dc801ef188d76ffffed74d9a8f027612515f1",
+    "descartados_v11.csv": "0d36ad6c67e90e4297c794a44a266c6c4f3ade28406f4ecc324773f9eba4c08d",
+    "sucessores_propostos_v11.csv": "bf532fb0921f88f384032b8d9c9f08389cafbb414d7d09a00ad215bdebe609d9",
+    "renomeacoes_validadas_v11.csv": "d9dfcd1f931884f6e5bc5f6773c5414a3d11362f222755e018534b9bcab8d1c4",
+    "fora_das_janelas_v11.csv": "ac908d6630c95391cbc410d690d412d5f9ebe2b0f9ff8a7e0f885b84cf8b0aed",
+    "fins_em_2026_v11.csv": "a0f187c469e6a99eab3ea0f81199ddf2e8b7de54f137cc20ccfebe9f20d3822a",
+    "candidatos_novas_base.csv": "099af9a10092663bf688a5e04de10bab2103a46a95c90a1c4c743e5b9796aad8"
+  }
+}

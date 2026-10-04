@@ -1,0 +1,145 @@
+{
+ "source": "yahoo",
+ "identifiers": [
+  "AESB3.SA",
+  "ARML3.SA",
+  "AURE3.SA",
+  "BISA3.SA",
+  "BMTO3.SA",
+  "BMTO4.SA",
+  "BOAS3.SA",
+  "CBAV3.SA",
+  "CLSA3.SA",
+  "DESK3.SA",
+  "DOTZ3.SA",
+  "FIQE3.SA",
+  "GGPS3.SA",
+  "IFCM3.SA",
+  "JALL3.SA",
+  "KRSA3.SA",
+  "LAND3.SA",
+  "MATD3.SA",
+  "ONCO3.SA",
+  "PLPL3.SA",
+  "PORT3.SA",
+  "PTPA3.SA",
+  "PTPA4.SA",
+  "RAIZ4.SA",
+  "RECV3.SA",
+  "SMLS3.SA",
+  "SOMA3.SA",
+  "SRNA3.SA",
+  "TEMP3.SA",
+  "TRAD3.SA",
+  "TTEN3.SA",
+  "VIGR3.SA",
+  "VVEO3.SA",
+  "WDCN3.SA"
+ ],
+ "start": "2010-01-01",
+ "end": "2026-10-01",
+ "bindings": {
+  "AESB3.SA": {
+   "isin": "BRAESBACNOR7"
+  },
+  "ARML3.SA": {
+   "isin": "BRARMLACNOR1"
+  },
+  "AURE3.SA": {
+   "isin": "BRAUREACNOR9"
+  },
+  "BISA3.SA": {
+   "isin": "BRBISAACNOR8"
+  },
+  "BMTO3.SA": {
+   "isin": "BRBMTOACNOR9"
+  },
+  "BMTO4.SA": {
+   "isin": "BRBMTOACNPR6"
+  },
+  "BOAS3.SA": {
+   "isin": "BRBOASACNOR6"
+  },
+  "CBAV3.SA": {
+   "isin": "BRCBAVACNOR5"
+  },
+  "CLSA3.SA": {
+   "isin": "BRCLSAACNOR0"
+  },
+  "DESK3.SA": {
+   "isin": "BRDESKACNOR2"
+  },
+  "DOTZ3.SA": {
+   "isin": "BRDOTZACNOR7"
+  },
+  "FIQE3.SA": {
+   "isin": "BRFIQEACNOR5"
+  },
+  "GGPS3.SA": {
+   "isin": "BRGGPSACNOR9"
+  },
+  "IFCM3.SA": {
+   "isin": "BRIFCMACNOR8"
+  },
+  "JALL3.SA": {
+   "isin": "BRJALLACNOR0"
+  },
+  "KRSA3.SA": {
+   "isin": "BRKRSAACNOR0"
+  },
+  "LAND3.SA": {
+   "isin": "BRLANDACNOR9"
+  },
+  "MATD3.SA": {
+   "isin": "BRMATDACNOR4"
+  },
+  "ONCO3.SA": {
+   "isin": "BRONCOACNOR6"
+  },
+  "PLPL3.SA": {
+   "isin": "BRPLPLACNOR5"
+  },
+  "PORT3.SA": {
+   "isin": "BRPORTACNOR8"
+  },
+  "PTPA3.SA": {
+   "isin": "BRPTPAACNOR1"
+  },
+  "PTPA4.SA": {
+   "isin": "BRPTPAACNPR8"
+  },
+  "RAIZ4.SA": {
+   "isin": "BRRAIZACNPR6"
+  },
+  "RECV3.SA": {
+   "isin": "BRRECVACNOR3"
+  },
+  "SMLS3.SA": {
+   "isin": "BRSMLSACNOR1"
+  },
+  "SOMA3.SA": {
+   "isin": "BRSOMAACNOR3"
+  },
+  "SRNA3.SA": {
+   "isin": "BRSRNAACNOR4"
+  },
+  "TEMP3.SA": {
+   "isin": "BRTEMPACNOR0"
+  },
+  "TRAD3.SA": {
+   "isin": "BRTRADACNOR3"
+  },
+  "TTEN3.SA": {
+   "isin": "BRTTENACNOR0"
+  },
+  "VIGR3.SA": {
+   "isin": "BRVIGRACNOR5"
+  },
+  "VVEO3.SA": {
+   "isin": "BRVVEOACNOR0"
+  },
+  "WDCN3.SA": {
+   "isin": "BRWDCNACNOR2"
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "source": "yahoo",
+ "identifiers": [
+  "ECOM3.SA"
+ ],
+ "start": "2010-01-01",
+ "end": "2026-10-01",
+ "bindings": {
+  "ECOM3.SA": {
+   "isin": "BRTRADACNOR3"
+  }
+ }
+}

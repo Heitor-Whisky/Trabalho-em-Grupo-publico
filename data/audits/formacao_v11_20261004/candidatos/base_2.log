@@ -1,0 +1,92 @@
+{
+ "companhias": 32,
+ "candidatos": 34,
+ "linhas_da_aba": 37,
+ "brutos": 37,
+ "descartados_normalize": [],
+ "excluidos": [
+  {
+   "company_id": "BR_CVM_024252",
+   "ticker": "SMLE3",
+   "isin": "BRSMLEACNOR1",
+   "discard_reason": "ticker_de_outro_emissor",
+   "note": "SMLE3 (ISIN BRSMLEACNOR1) foi negociado de 29/04/2013 a 20/10/2017 pela Smiles S.A. (CVM 023140, CNPJ 15.912.764/0001-20, registro de 25/04/2013 cancelado em 01/07/2017 por incorporação), não pela Smiles Fidelidade (CVM 024252, CNPJ 05.730.375/0001-20, registro desde 10/10/2017, SMLS3 desde 23/10/2017). Fonte: cadastro da CVM (cad_cia_aberta_20261004.csv da E11)."
+  }
+ ],
+ "sucessoes_propostas": 3,
+ "sucessoes": [
+  {
+   "company_id": "BR_CVM_024252",
+   "old_ticker": "SMLE3",
+   "new_ticker": "SMLS3",
+   "sessions_between": 1,
+   "log_jump": -0.0198,
+   "same_cnpj_in_sheet": true,
+   "aceita": "nao",
+   "motivo": "liga emissores diferentes (Smiles S.A., CVM 023140 -> Smiles Fidelidade, CVM 024252); SMLE3 excluído dos candidatos",
+   "document": null
+  },
+  {
+   "company_id": "BR_CVM_025895",
+   "old_ticker": "LVTC3",
+   "new_ticker": "WDCN3",
+   "sessions_between": 1,
+   "log_jump": 0.0192,
+   "same_cnpj_in_sheet": true,
+   "aceita": "sim",
+   "motivo": "planilha_sucessao: mesma companhia e classe na aba, até 10 dias corridos",
+   "document": "data/audits/revisao_v11_20261004/evidencias/E11_universo_cadastro_hbts/fontes/livetech_fr_20250918_ticker_wdcn3.pdf"
+  },
+  {
+   "company_id": "BR_CVM_026441",
+   "old_ticker": "MEGA3",
+   "new_ticker": "SRNA3",
+   "sessions_between": 1,
+   "log_jump": -0.0755,
+   "same_cnpj_in_sheet": true,
+   "aceita": "sim",
+   "motivo": "planilha_sucessao: mesma companhia e classe na aba, até 10 dias corridos",
+   "document": "data/audits/revisao_v11_20261004/evidencias/E11_universo_cadastro_hbts/fontes/serena_ata_age_20231201_denominacao.pdf"
+  }
+ ],
+ "renomeacoes_yahoo_isin_aplicadas": [
+  {
+   "company_id": "BR_CVM_026077",
+   "old_ticker": "TRAD3",
+   "new_ticker": "ECOM3",
+   "provider_symbol": "ECOM3.SA"
+  }
+ ],
+ "linhagens": 3,
+ "fim_aberto": 19,
+ "censurados_a_esquerda": 3,
+ "por_classe": [
+  {
+   "share_class": "ON",
+   "len": 31
+  },
+  {
+   "share_class": "PN",
+   "len": 3
+  }
+ ],
+ "companhias_sem_candidato": [],
+ "pregoes_fora_das_janelas_da_aba_2011_2025": 0,
+ "politica_bdi_v1": [
+  "02",
+  "05",
+  "06",
+  "07",
+  "08"
+ ],
+ "fins_em_2026": [
+  {
+   "ticker": "TRAD3",
+   "last_session": "2026-07-06",
+   "next_ticker_same_name": "ECOM3",
+   "next_first_session": "2026-07-07",
+   "decision": "registrado; linhagem yahoo_isin aplicada no passo renomeacoes (regra das 277, como ODPV3 -> SAUD3)"
+  }
+ ],
+ "code_sha256": "e20500fd91d94beb0f1bcfb83d9cf600fc76baa0bc9ca1a8aedeaee3699a65c1"
+}
