@@ -1,0 +1,100 @@
+{
+  "companhias": [
+    "BR_CVM_001970",
+    "BR_CVM_013412",
+    "BR_CVM_019917",
+    "BR_CVM_020265",
+    "BR_CVM_022772",
+    "BR_CVM_024252",
+    "BR_CVM_025011",
+    "BR_CVM_025070",
+    "BR_CVM_025135",
+    "BR_CVM_025496",
+    "BR_CVM_025640",
+    "BR_CVM_025682",
+    "BR_CVM_025690",
+    "BR_CVM_025712",
+    "BR_CVM_025747",
+    "BR_CVM_025780",
+    "BR_CVM_025836",
+    "BR_CVM_025879",
+    "BR_CVM_025895",
+    "BR_CVM_025917",
+    "BR_CVM_025950",
+    "BR_CVM_025984",
+    "BR_CVM_026000",
+    "BR_CVM_026026",
+    "BR_CVM_026050",
+    "BR_CVM_026069",
+    "BR_CVM_026077",
+    "BR_CVM_026093",
+    "BR_CVM_026123",
+    "BR_CVM_026247",
+    "BR_CVM_026441",
+    "BR_CVM_026620"
+  ],
+  "conferencia": {
+    "basic": {
+      "projetadas": 5828,
+      "congeladas": 5828,
+      "identicas": true
+    },
+    "legacy": {
+      "projetadas": 14020,
+      "congeladas": 14020,
+      "identicas": true
+    },
+    "current": {
+      "projetadas": 19812,
+      "congeladas": 19812,
+      "identicas": true
+    }
+  },
+  "projecao": {
+    "2011_2025/basic": {
+      "linhas": 20940,
+      "companhias": 32,
+      "documentos": 671
+    },
+    "2011_2025/legacy": {
+      "linhas": 55555,
+      "companhias": 32,
+      "documentos": 14777
+    },
+    "2011_2025/current": {
+      "linhas": 76469,
+      "companhias": 32,
+      "documentos": 14777
+    },
+    "dfp_2010/basic": {
+      "linhas": 90,
+      "companhias": 4,
+      "documentos": 4
+    },
+    "dfp_2010/legacy": {
+      "linhas": 228,
+      "companhias": 4,
+      "documentos": 14777
+    },
+    "dfp_2010/current": {
+      "linhas": 352,
+      "companhias": 4,
+      "documentos": 14777
+    },
+    "itr_2026/basic": {
+      "linhas": 1332,
+      "companhias": 22,
+      "documentos": 41
+    },
+    "itr_2026/legacy": {
+      "linhas": 3654,
+      "companhias": 22,
+      "documentos": 14777
+    },
+    "itr_2026/current": {
+      "linhas": 4976,
+      "companhias": 22,
+      "documentos": 14777
+    }
+  }
+}

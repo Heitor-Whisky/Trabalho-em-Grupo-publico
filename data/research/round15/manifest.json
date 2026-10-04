@@ -1,0 +1,27 @@
+{
+  "selecao": 367,
+  "universo": 369,
+  "novas": 32,
+  "por_classe": [
+    {
+      "review_class": "historico_corrigido",
+      "len": 12
+    },
+    {
+      "review_class": "safra_2025",
+      "len": 20
+    }
+  ],
+  "inputs": {
+    "data\\research\\round14\\selecao_335.parquet": "53d27729242d3c72790e21d9c934292a7a7680a0a234609cfcbdfc89ba78e6e8",
+    "data\\research\\round14\\universo_v9.parquet": "85bae12f6793cae3b1a451033bc5f0ebb0b7317a435d7efe87c9dc33f9ae7f56",
+    "data\\audits\\revisao_exclusoes_v9_20261004\\universo_inicial\\exclusoes_historico_injustificadas.csv": "c009000bb0f3a51eaf19a9f131648ad98f39cbb7d09b631a5fc4b38c165fee5c",
+    "data\\research\\round5\\companies_reference.parquet": "08f7d87ad9586a1a9a02aa1c366f3c945298c8642f11f4ab5137f40cfc172c0b"
+  },
+  "outputs": {
+    "selecao_v11.parquet": "6cd822d333adf31642b8466a87fe678e5989fb3f12b3def70005662ca819157d",
+    "universo_v11.parquet": "79ad79edc30ac928f3ef86768a23f30e442580f7c406ba28d00fd3774d295dfa",
+    "motivos_v11.csv": "b95679f1e1f63b224161985e440c0e53b7aa84db12fa36c776a15de045d224fe"
+  },
+  "code": "c35632d5f7050ac23f7cb88ac51f139da01772b430211747fb0e61375f2d95fa"
+}

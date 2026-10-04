@@ -1,0 +1,40 @@
+{
+  "companhias_novas": 32,
+  "etapas": {
+    "basic": {
+      "linhas_v10g": 547638,
+      "anexadas": 22362,
+      "sha256": "82dc08540113b42587952befecda9f242b9a62bcb69064db475e9c62187e4512"
+    },
+    "legacy": {
+      "linhas_v10g": 1361413,
+      "anexadas": 59437,
+      "sha256": "8136454ef7393e3fc63f0a97232febbcf728bd5f8d240587bc86ef9cf30424e0"
+    },
+    "current": {
+      "linhas_v10g": 1970492,
+      "anexadas": 81797,
+      "sha256": "87117186fa06da59128f935edb8690e274f72945b6ecef4cdf14360d4b8ca316"
+    }
+  },
+  "documentos_anexados": 716,
+  "catalogo": "data\\audits\\heranca_escopo_final_B_20260926\\documentary_control_rules_v2.json",
+  "controles_novas": 61073,
+  "companhias_com_regras_novas": [],
+  "controles_alterados": 0,
+  "controles_sha256": "4d1098235989524631f362020c2c7b4da99403eb13abd977991a7f05893db088",
+  "configuracoes": {
+    "account_controls_reviewed_v4.parquet": "account_controls_reviewed_v6.parquet",
+    "documents_v10f.parquet": "documents_v11.parquet",
+    "basic_candidate_accounts_v10f.parquet": "basic_candidate_accounts_v11.parquet",
+    "legacy_candidate_accounts_v10f.parquet": "legacy_candidate_accounts_v11.parquet",
+    "current_candidate_accounts_v10f.parquet": "current_candidate_accounts_v11.parquet",
+    "basic_config_v10f.json": "basic_config_v11.json",
+    "legacy_config_v10f.json": "legacy_config_v11.json",
+    "current_config_v10f.json": "current_config_v11.json",
+    "individual_config_icpc09_v10f.json": "individual_config_icpc09_v11.json"
+  },
+  "selecao": "data\\research\\round15\\selecao_v11.parquet",
+  "selecao_sha256": "6cd822d333adf31642b8466a87fe678e5989fb3f12b3def70005662ca819157d",
+  "corte_reapresentado": "2026-08-24"
+}

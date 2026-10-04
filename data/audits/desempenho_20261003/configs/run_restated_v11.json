@@ -1,0 +1,42 @@
+{
+  "output": "C:\\motor_execucoes\\v11_20261004\\restated\\regeneracao",
+  "selection": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\round15\\selecao_v11.parquet",
+  "documents": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v11_20261004\\documents_v11.parquet",
+  "stages": [
+    {
+      "name": "basic",
+      "engine": "basic",
+      "config": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v11_20261004\\basic_config_v11.json",
+      "accounts": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v11_20261004\\basic_candidate_accounts_v11.parquet"
+    },
+    {
+      "name": "legacy",
+      "engine": "advanced",
+      "config": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v11_20261004\\legacy_config_v11.json",
+      "accounts": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v11_20261004\\legacy_candidate_accounts_v11.parquet"
+    },
+    {
+      "name": "current",
+      "engine": "conventions",
+      "config": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v11_20261004\\current_config_v11.json",
+      "accounts": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v11_20261004\\current_candidate_accounts_v11.parquet",
+      "preserve_stage": "legacy"
+    }
+  ],
+  "integration": {
+    "current": "current",
+    "additional": {
+      "round7": "basic"
+    },
+    "dependency_contract": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\desempenho_20261003\\contratos\\dependency_contract_integracao_ref.json",
+    "workers": 4,
+    "memory_budget_gb": 12,
+    "memory_factor": 2.0
+  },
+  "comparability_policy": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v10a_20260929\\policy_B_v10a.json",
+  "workers": 6,
+  "scope_policy": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\heranca_escopo_final_B_20260926\\scope_policy.json",
+  "vintage_mode": "latest_known",
+  "snapshot_cutoff": "2026-08-24",
+  "restated_start": "2010-01-01"
+}
