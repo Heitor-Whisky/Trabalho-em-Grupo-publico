@@ -1,0 +1,33 @@
+{
+  "alvos": {
+    "C:\\motor_execucoes\\v10g_20261003": {
+      "arquivos": 3847,
+      "bytes": 25863834716
+    },
+    "C:\\motor_execucoes\\v10g_piloto": {
+      "arquivos": 181,
+      "bytes": 845013806
+    },
+    "C:\\motor_execucoes\\desempenho_20261003\\pit_completa": {
+      "arquivos": 1412,
+      "bytes": 9511974160
+    }
+  },
+  "total_bytes": 36220822682,
+  "conferencia_v10g_antes_de_apagar": {
+    "origem": "C:\\motor_execucoes\\v10g_20261003",
+    "destino": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÃŠNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v10g_20261003",
+    "arquivos": 1731,
+    "bytes": 12738964603,
+    "faltando": [],
+    "sobrando": [],
+    "sha256_diferente": [],
+    "identica": true
+  },
+  "apagados": [
+    "C:\\motor_execucoes\\v10g_20261003",
+    "C:\\motor_execucoes\\v10g_piloto",
+    "C:\\motor_execucoes\\desempenho_20261003\\pit_completa",
+    "C:\\motor_execucoes\\desempenho_20261003 (vazia)"
+  ]
+}

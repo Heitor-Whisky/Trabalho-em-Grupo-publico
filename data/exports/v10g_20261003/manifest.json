@@ -1,6 +1,6 @@
 {
   "release": "v10g",
-  "created_at": "2026-10-04T01:00:49.672408+00:00",
+  "created_at": "2026-10-04T07:14:12.565253+00:00",
   "rows": 17801,
   "companies": 335,
   "columns": 398,
@@ -177,13 +177,13 @@
     "documents": "78ba67cf7fd89fb6789fe945dd593cdecdb8871db17d007c54c816b21af5e897",
     "selecao_335": "53d27729242d3c72790e21d9c934292a7a7680a0a234609cfcbdfc89ba78e6e8"
   },
-  "runs_folder": "C:\\motor_execucoes\\v10g_20261003",
+  "runs_folder": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v10g_20261003",
   "code": {
     "marketdata/services/panel_delivery.py": "95351d1536833af743580a66c639eeae8dc86a5dfd6479e894c968ecacf156bd",
     "marketdata/services/gap_diagnostics.py": "1b89bd0cc06a602f40f1acf89f69922875b9a2c18f615c2cefc23debd8b124ab",
     "data/exports/v10d_20261001/entregar.py": "a9f937b30cd7b2496742cadbfdb3030f36a077e1dfc4a4923be19cd85772eae9",
     "data/exports/v10f_20261002/entregar.py": "c6451374072d4556667c01675eeb8abfe79af322066fd6403db1955d8cc9532b",
-    "data\\exports\\v10g_20261003\\entregar.py": "136ee3db2a3496506b2b8eb2b21112584cc9a68b6803923ff783aa30858e0557"
+    "data\\exports\\v10g_20261003\\entregar.py": "be8c18016fbb090d5fdfaa71e8e5f40339e80ffa4bf341f19c46226f8b9d9ffb"
   },
   "files": {
     "painel_fundamentos.parquet": "ca811ef7f155c444e8462f7ad77f6889b87dbe0f5ff97acb3007dbd05f7eee29",
@@ -194,7 +194,8 @@
     "crescimento_base_unica_resumo.parquet": "b7b905b2ff925538de1354a536bca4b05890a70dfcfd11d04fcae23b0b013151",
     "dicionario.parquet": "d392cf4184c783a0e79bae716f468343372c1dd169ef67cc405ea55fe2dfd36f",
     "disponibilidade_temporal.parquet": "6822cff2f529b6dacb0eb1aa33e084f2b5c597423e90e108b4c12e526f083a93",
-    "icpc09_concordancia.parquet": "bfbda0a84aacd2afba5741aa7f49fede2e4ec5f5f9ba27cf621355a6edb94349",
+    "empresas_v10g.parquet": "74ee7c3d9dd95f200ae1302afd50af165a84c6590f3377bfe6a8fe1c35d1343a",
+    "icpc09_concordancia.parquet": "8dd07f4e82ea935c2978e8fc1b85ede02ff7c66bc34ec566d4cba72e2bc4aab9",
     "lacunas_internas.parquet": "57a4df4da2e16c98a1d333d17610d3792c09536c3c9dc53b8e83ee3fd125c9d7",
     "lacunas_taxonomia.parquet": "5b270c60708b26e5fda44d399b84b3e176205d6003768018c2c442ca9e0bf62c",
     "painel_reapresentado.parquet": "6f9a291aa4bd7bfa38fbd8b8cf4b3308717a399bd45c05a652496c32ae0bea29",

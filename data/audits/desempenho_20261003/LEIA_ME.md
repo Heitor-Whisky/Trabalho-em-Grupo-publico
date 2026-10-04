@@ -136,7 +136,7 @@ Configuração das variantes:
 **Rodada:** 277 companhias, com os insumos congelados da v10f e o código das fases 1 e 2.
 - **Configurações:** [configs/](configs/), arquivos `*_pit_completa.json`.
 - **Processos:** 4 na regeneração, na integração e na reintegração.
-- **Saídas:** fora do OneDrive, em `C:\motor_execucoes\desempenho_20261003\pit_completa` (9 GB). Os registros pequenos estão em [pit_completa_registros/](pit_completa_registros/): manifestos, pontos de controle e lacunas.
+- **Saídas:** gravadas fora do OneDrive, em `C:\motor_execucoes\desempenho_20261003\pit_completa` (9 GB). Foram apagadas na [limpeza de 04/10/2026](../../maintenance/limpeza_20261004/LEIA_ME.md), depois que a rodada v10g das 335 reproduziu as 277 idênticas a elas. Os registros pequenos estão em [pit_completa_registros/](pit_completa_registros/): manifestos, pontos de controle e lacunas.
 
 **Igualdade com a `pit_completo2` da v10f** ([comparação](comparacao_v10f_pit_completa.json)):
 - **Arquivos comparados:** os 563 presentes nos dois lados são idênticos em todas as colunas, menos a trilha e a versão do contrato. Entram as 277 partições da integração, as 277 reintegradas, os painéis longo e largo, as mudanças das receitas e as lacunas.

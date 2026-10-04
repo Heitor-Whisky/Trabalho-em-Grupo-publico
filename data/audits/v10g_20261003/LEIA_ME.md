@@ -83,6 +83,12 @@ Sobre a diferença do ICPC 09:
 
 **Código e retomada.** As rodadas registram em `execution_identity` o hash de `marketdata/` do commit 3ed6df3. Depois delas, o código dos pontos 1 a 7 da v9 mudou `formation_panel.py` e `estimation_preparation.py`, que a regeneração não usa: os valores não são afetados. Mas uma retomada destas rodadas seria recusada ("choose a new output directory"); para refazer, use uma pasta nova.
 
-**Onde ficam as saídas:** `C:\motor_execucoes\v10g_20261003` (24,1 GB, fora do OneDrive e, portanto, sem cópia em nuvem). Pela regra de retenção, as partições da integração ficam junto do painel reintegrado. O catálogo e a entrega v10g leem desta pasta.
+**Onde ficam as saídas.** As rodadas gravaram em `C:\motor_execucoes\v10g_20261003`, uma pasta temporária fora do OneDrive. Em 04/10/2026, as saídas finais vieram para esta pasta (`pit/`, `restated/`, `icpc09/` e `memoria.log`), com o recorte da v10f:
+- **Copiado:** lacunas; partições da integração e arquivos de topo da regeneração; painel reintegrado inteiro; regeneração do ICPC 09 inteira.
+- **Deixado de fora:** as saídas por etapa (`basic`, `legacy`, `current`) e o painel longo intermediário da regeneração.
+- **Conferência:** 1.731 arquivos e 12,7 GB, todos com o mesmo sha256 da origem ([conferir_copia.py](conferir_copia.py), [copia_para_o_projeto.json](copia_para_o_projeto.json)).
+- **Prova de uso:** a entrega v10g, refeita a partir desta cópia, saiu com painéis idênticos.
+- **Pasta temporária:** foi apagada depois disso ([limpeza de 04/10/2026](../../maintenance/limpeza_20261004/LEIA_ME.md)).
+[lacunas_pit_v10g_final.json](lacunas_pit_v10g_final.json) aponta para as partições desta pasta. As configurações das rodadas em `desempenho_20261003/configs/` registram onde cada rodada gravou.
 
 **Lacunas com trava contra a v10f:** [lacunas_pit_v10g_final.json](lacunas_pit_v10g_final.json). As falhas esperadas estão descritas na entrega.

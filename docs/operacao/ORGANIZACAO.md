@@ -27,7 +27,12 @@
 - **Gravação em fluxo.** O contrato de dependências grava a saída à medida que a produz, e a reintegração agenda as companhias pelo tamanho. O pico por companhia caiu de cerca de 12 GB para cerca de 3,6 GB, e a reintegração e a integração rodam com 4 processos (`memory_budget_gb` 12, `memory_factor` 2,0).
 - **Regeneração.** Usa no máximo 4 processos: com 6, o vigia interrompeu o `current` reapresentado.
 - **Trilha por referência.** Com contratos `lineage_mode: "reference"`, a trilha fica cerca de 8 vezes menor. Preserve as partições da integração junto com o painel reintegrado ([retenção](RETENCAO.md)).
-- **Fora do OneDrive.** Rodadas pesadas gravam em `C:\motor_execucoes\<rodada>`: o OneDrive, mesmo pausado, bloqueia e relê os arquivos recém-gravados. Só as saídas finais e os registros vêm para o projeto.
+- **Fora do OneDrive, só de passagem.** Rodadas pesadas gravam em `C:\motor_execucoes\<rodada>`, porque o OneDrive, mesmo pausado, bloqueia e relê os arquivos recém-gravados. Essa pasta é temporária. Ao fim da rodada:
+  1. copie para a pasta da rodada no projeto as saídas finais e os registros, com o recorte da [retenção](RETENCAO.md);
+  2. confira a cópia pelo sha256, como em `data/audits/v10g_20261003/conferir_copia.py`;
+  3. aponte `locais.json` e as entregas para o projeto;
+  4. apague a pasta temporária, registrando a limpeza em `data/maintenance`.
+  Nada que uma entrega lê pode ficar só em `C:\motor_execucoes`.
 
 **Até 02/10/2026:**
 - **Espaço e simultaneidade.** Uma rodada completa (regeneração, reintegração e lacunas das 277 companhias) ocupava 19–21 GB em disco. Em 02/10/2026, duas rodadas simultâneas travaram a máquina.

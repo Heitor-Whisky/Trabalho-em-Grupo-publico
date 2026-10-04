@@ -194,7 +194,7 @@ Nova chave `company_coverage`. O `execute` grava duas tabelas descritivas, que n
      - grave fora do OneDrive;
      - traga para o projeto `integration_partitions`, `reintegrado/` e `lacunas/`, mantendo a estrutura;
      - estimativa para 58 companhias: cerca de 25 min ao todo.
-   - **Formato da trilha:** a v10f das 277 tem trilha embutida, e as recuperadas virão com trilha por referência. Se o painel v10g precisar de um formato só, a rodada PIT completa de validação (`C:\motor_execucoes\desempenho_20261003\pit_completa`, já com trilha por referência e valores idênticos à v10f) pode servir de base para as 277; o reapresentado e o ICPC 09 teriam de ser rodados de novo (cerca de 1 h).
+   - **Formato da trilha:** a v10f das 277 tem trilha embutida, e as recuperadas virão com trilha por referência. Se o painel v10g precisar de um formato só, a rodada PIT completa de validação (`C:\motor_execucoes\desempenho_20261003\pit_completa`, já com trilha por referência e valores idênticos à v10f; apagada em 04/10/2026 depois da v10g) pode servir de base para as 277; o reapresentado e o ICPC 09 teriam de ser rodados de novo (cerca de 1 h).
 5. **`data/exports/v10g_20261003/entregar.py`:** painel v10f mais as linhas novas, com os mesmos auxiliares. Afirma que todas as colunas das 14.565 linhas das 277 são idênticas. Gera também o Excel v10g e `metadados_v10g.parquet` (`metadados_v10f` mais a linhagem das recuperadas).
 
 **7c. Mercado das recuperadas** (pastas novas; nada é rodado no lugar).

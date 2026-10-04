@@ -26,7 +26,7 @@ Não houve nenhuma falha inesperada.
 ## Como foi feito
 
 - **Insumos contábeis das 58** ([data/audits/v10g_20261003](../../audits/v10g_20261003/LEIA_ME.md)): o mesmo método da v10b (DFP 2010) e da v10f (ITR 2026), aplicado a todos os anos. As linhas das 277 ficam intactas no início de cada arquivo.
-- **Rodadas:** uma rodada das 335 companhias para cada variante (PIT, reapresentada com corte em 24/08/2026, e ICPC 09), com a trilha de cálculo por referência, fora do OneDrive. As saídas ficam em `C:\motor_execucoes\v10g_20261003`, registrado como `v10g` em [locais.json](../../audits/desempenho_20261003/locais.json).
+- **Rodadas:** uma rodada das 335 companhias para cada variante (PIT, reapresentada com corte em 24/08/2026, e ICPC 09), com a trilha de cálculo por referência, fora do OneDrive. As rodadas gravaram em `C:\motor_execucoes\v10g_20261003`, uma pasta temporária. As saídas finais foram copiadas para [data/audits/v10g_20261003](../../audits/v10g_20261003/LEIA_ME.md), conferidas pelo sha256, e a pasta temporária foi apagada. A entrega é refeita a partir da cópia no projeto com painéis idênticos.
 - **Entrega** ([entregar.py](entregar.py)): o mesmo procedimento da entrega v10f, cujas funções são reaproveitadas.
   - **Colunas externas das chaves novas:** vêm da linhagem da própria rodada.
   - **Nome:** vem da seleção das 335.
