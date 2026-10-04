@@ -1,0 +1,209 @@
+{
+  "recuperadas": 58,
+  "empresas": 335,
+  "fontes": {
+    "2011_2025": {
+      "arquivos": 30,
+      "linhas": 6140978,
+      "companhias": 58,
+      "documentos": 3163,
+      "sha256": {
+        "dfp_2011.parquet": "4ec1083eeca7e1ecec9ff372ed5a80011f8ad2b5390449cd2a89305d9e49f9b4",
+        "dfp_2012.parquet": "7b42da72da5b8ebc3c22ad0d538344eb7f90bda9fc522178f53ace6c099e7b2b",
+        "dfp_2013.parquet": "10bc3b1490e4138440c2377694b9eaa0e5f913aacdb429aa70f99811087c3034",
+        "dfp_2014.parquet": "3664ec8bbb94574371f40a3111f5108aebed61668d329ea0c6fa52390a9a0a2a",
+        "dfp_2015.parquet": "16dd808c2a44f9d12019222e86278b589b512fd0576fef2fdbcf3cb2720979d5",
+        "dfp_2016.parquet": "1fe3132661a97df01cc9dc93ced689d7fe26fbf2b3bce395d0dacf498f6cf77e",
+        "dfp_2017.parquet": "5a1a8e38de4044130ad7ea0737a7e65743d6ba458dfac2dbaae81e38ab288ef3",
+        "dfp_2018.parquet": "856d8c756e91b29c9cac0eef2df3b9bd406275b851be7e7a6510bae67654d56a",
+        "dfp_2019.parquet": "7357ead7dc01a909946bb2562bac51b55b3bebdb3bf9dba24acf5ebf459e3271",
+        "dfp_2020.parquet": "8e113f1d473e84389c2e745b82307a59c090bfe6315faa299ca75b4b17e7faf9",
+        "dfp_2021.parquet": "3360bab7584a130d253eaf863caa478673986077b33817027cd5ac08c2d72c15",
+        "dfp_2022.parquet": "bddfd563ee9aaf6d8db00e1ac29634e55bf3991160a2a7c61621ebc54950e99a",
+        "dfp_2023.parquet": "b165661ca5a002968e6cd65a28ef09092476cfa148e5468b844cc04cbff5b0b9",
+        "dfp_2024.parquet": "684b349bcafe6df0b6e11e41a69155327a9e1c5325d21f44525c8d7079c58755",
+        "dfp_2025.parquet": "693f53e3e586cb66d3911cae63e01a4ce832a06a60223d6d8682cc06a3dbef73",
+        "itr_2011.parquet": "ab71fe77fa5e51142f17315945687f43f8cc1af4eaa326da8eef5b588dbcd5de",
+        "itr_2012.parquet": "e529b847ed42e6e84390076d2def9e45a20ef5bea167f798e99ff067301901d9",
+        "itr_2013.parquet": "d8fcc70994dd7aa01f0641b796a44b9278a5b3db6d8fa556d9f2c6d3b1c71bf7",
+        "itr_2014.parquet": "2b83935a8b06a50f8fb629ce89360589ab2787e688c09d0da13dc8b9e544b5a5",
+        "itr_2015.parquet": "85f4857bc404fb3497e2e8162c1e879594b50a3012cf490befc9502e86340dcc",
+        "itr_2016.parquet": "72f00944c3b6c42cf69b949f751e70f7275d31c0160b2b36a425ecb2e5fd5802",
+        "itr_2017.parquet": "746d3b8aedab9359859c9bb2a7650c69c81a66ec8dc29928d77f21d04ba319ba",
+        "itr_2018.parquet": "d0e5f3d348c26e9d1dc545a9f77d6bf8318a641aad2252bf278c32e209ced966",
+        "itr_2019.parquet": "0fb008172f9d17b53b58eb3ed4fe992bd6c22fda7a897f7a51b0fb6d0c550dd0",
+        "itr_2020.parquet": "767408a85dcfa46ac5ffab7b7245a1b8b597e2781753de409306663898f80fb1",
+        "itr_2021.parquet": "8d6036c6047ecea9055f30775a36d8070aa1449a789fea23d3b79d0e26dbc81d",
+        "itr_2022.parquet": "5fe39e7d1d70c4669bc9dff8bfac66578fe59fb80807f3a02c850aeb5eed776d",
+        "itr_2023.parquet": "1940c62a94429456f0876e80b7e4f7a842c3b7fa162cca5dd9f27c96ef380ca7",
+        "itr_2024.parquet": "df55037d9d1b2badcd9093333b641b7683312095b69f77ba95ca593354b442f2",
+        "itr_2025.parquet": "4ea7468b97560b28d8493630917ba087b56c3c6f029f4e822d80ea61d0ff482d"
+      }
+    },
+    "dfp_2010": {
+      "arquivos": 1,
+      "linhas": 94814,
+      "companhias": 54,
+      "documentos": 54,
+      "sha256": {
+        "dfp_2010.parquet": "e3fc90bce693f13d3b370da83a1a79da8f761c4762799de3e1a4ceee0b95c327"
+      }
+    },
+    "itr_2026": {
+      "arquivos": 1,
+      "linhas": 142630,
+      "companhias": 37,
+      "documentos": 73,
+      "sha256": {
+        "itr_2026.parquet": "5f77c09a37807fdcd1510aa7c53c2a89f9b81ffa77491bdd4262f6459819b561"
+      }
+    }
+  },
+  "etapas": {
+    "basic": {
+      "linhas_v10f": 446908,
+      "anexadas": 100730,
+      "companhias": 335,
+      "sha256": "123b24de77643a9bce3bb31dae07f9facebffcbf5339393ddeb432e5b7bb532a",
+      "por_fonte": {
+        "2011_2025": 97258,
+        "dfp_2010": 1250,
+        "itr_2026": 2222
+      }
+    },
+    "legacy": {
+      "linhas_v10f": 1114703,
+      "anexadas": 246710,
+      "companhias": 335,
+      "sha256": "63b5072455f83671322c92e6324f1f8a85b864ae88957db9194bc5734a5da7ea",
+      "por_fonte": {
+        "2011_2025": 237732,
+        "dfp_2010": 3160,
+        "itr_2026": 5818
+      }
+    },
+    "current": {
+      "linhas_v10f": 1612950,
+      "anexadas": 357542,
+      "companhias": 335,
+      "sha256": "9dbd47f5498219a69d3bbc4ae956748d207e85dcd04ca0010b4c2f70c36de825",
+      "por_fonte": {
+        "2011_2025": 344730,
+        "dfp_2010": 4838,
+        "itr_2026": 7974
+      }
+    }
+  },
+  "conferencia_projecao": {
+    "conferencia_2011_2025/basic": {
+      "projetadas": 5828,
+      "congeladas": 5828,
+      "identicas": true
+    },
+    "conferencia_2011_2025/legacy": {
+      "projetadas": 14020,
+      "congeladas": 14020,
+      "identicas": true
+    },
+    "conferencia_2011_2025/current": {
+      "projetadas": 19812,
+      "congeladas": 19812,
+      "identicas": true
+    },
+    "conferencia_dfp_2010/basic": {
+      "projetadas": 4804,
+      "congeladas": 4804,
+      "identicas": true
+    },
+    "conferencia_dfp_2010/legacy": {
+      "projetadas": 12187,
+      "congeladas": 12187,
+      "identicas": true
+    },
+    "conferencia_dfp_2010/current": {
+      "projetadas": 18751,
+      "congeladas": 18751,
+      "identicas": true
+    },
+    "conferencia_itr_2026/basic": {
+      "projetadas": 14090,
+      "congeladas": 14090,
+      "identicas": true
+    },
+    "conferencia_itr_2026/legacy": {
+      "projetadas": 37918,
+      "congeladas": 37918,
+      "identicas": true
+    },
+    "conferencia_itr_2026/current": {
+      "projetadas": 52400,
+      "congeladas": 52400,
+      "identicas": true
+    }
+  },
+  "documentos_anexados": 3290,
+  "documentos_max_filing_date": "2026-08-31",
+  "controles_anexados": 275224,
+  "controles_alterados": 1294,
+  "controles_alterados_por_situacao": [
+    {
+      "quality_status": "accounting_reconciliation_divergence",
+      "len": 1294
+    }
+  ],
+  "controles_por_situacao": [
+    {
+      "quality_status": "accounting_reconciliation_divergence",
+      "len": 1294
+    },
+    {
+      "quality_status": "available",
+      "len": 273930
+    }
+  ],
+  "insumos_v10f_sha256": {
+    "basic_candidate_accounts_v10f.parquet": "96f68625db9cae29347084a7869555491e2494b0348f1f30eb6c6a05781e61bb",
+    "legacy_candidate_accounts_v10f.parquet": "87e81a2142f3e2a699f09107f1e2adf51734429527445fec67064c727ad07f7c",
+    "current_candidate_accounts_v10f.parquet": "31edd3ce0221d80b091541dd96b1bff13b774ab002ba592b4bde49191aa6fbba",
+    "documents_v10f.parquet": "e4d3ddea3b229e62464f9e26b3d203744c5e0ac84ef1a66e6ed15ec298aec079",
+    "account_controls_reviewed_v4.parquet": "d3148200159ba346d5aeb827a9218695ceafdf4842e745e2bc8d3f6deb09bd96",
+    "individual_config_icpc09_v10f.json": "8af757a16ae4e615b99a49e73619074cb6fe43433a95fcd4fd4ecfdb426d39c3",
+    "basic_config_v10f.json": "5b6d09b00a415f5af9c45dffe255d7ebf40483efe260a2f8da54851eb6290364",
+    "legacy_config_v10f.json": "741ee4d88da0015d3cf36a348de588708c3e815a062fc20e3b2f0445d45eb893",
+    "current_config_v10f.json": "c5299e4226c12af3b95020243d65785676ba080cec6e2adfd4aa61c6dc3ba2e4",
+    "run_pit_completo2.json": "df4ede1b9a7b32c8f3a0873fa30dfd0375f6c3087df8749208bd82b21aad1a4e",
+    "run_restated_completo2.json": "8e69ea01b06e2743691b887504193e323d911b7f6a369b95f4a4a602a912174a",
+    "run_icpc09_completo2.json": "becdba20962d9898e653f6ee624097078d0d0361829e6704a225ffd7375eb3b8"
+  },
+  "configuracoes": {
+    "account_controls_reviewed_v4.parquet": "account_controls_reviewed_v5.parquet",
+    "documents_v10f.parquet": "documents_v10g.parquet",
+    "basic_candidate_accounts_v10f.parquet": "basic_candidate_accounts_v10g.parquet",
+    "legacy_candidate_accounts_v10f.parquet": "legacy_candidate_accounts_v10g.parquet",
+    "current_candidate_accounts_v10f.parquet": "current_candidate_accounts_v10g.parquet",
+    "basic_config_v10f.json": "basic_config_v10g.json",
+    "legacy_config_v10f.json": "legacy_config_v10g.json",
+    "current_config_v10f.json": "current_config_v10g.json",
+    "individual_config_icpc09_v10f.json": "individual_config_icpc09_v10g.json"
+  },
+  "piloto": [
+    "BR_CVM_000094",
+    "BR_CVM_009512",
+    "BR_CVM_021393",
+    "BR_CVM_027740",
+    "BR_CVM_004782",
+    "BR_CVM_019100",
+    "BR_CVM_021636",
+    "BR_CVM_024961",
+    "BR_CVM_014605",
+    "BR_CVM_009393",
+    "BR_CVM_005762"
+  ],
+  "corte_reapresentado": "2026-08-24",
+  "novos_sha256": {
+    "documents_v10g.parquet": "78ba67cf7fd89fb6789fe945dd593cdecdb8871db17d007c54c816b21af5e897",
+    "account_controls_reviewed_v5.parquet": "b5a442071d6278ef104aec5b9cb11d58cec91112c0d774560082baf188ce5444",
+    "piloto_empresas.parquet": "191c99e16a82ae02eb48af86f876e1d9bc985cb69429b4710222af3185a92adc"
+  },
+  "referencia_xlsx_sha256": "4e3e0b48c71b2bd55a8ed238a310d86828a6364a1aaba054d7d34c0aa671abf9"
+}

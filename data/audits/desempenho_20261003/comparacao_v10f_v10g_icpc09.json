@@ -1,0 +1,1692 @@
+{
+  "a": "v10f",
+  "b": "v10g",
+  "ignored_columns": [],
+  "runs": {
+    "icpc09": {
+      "only_a": [],
+      "only_b": [
+        "regeneracao/individual/companies/BR_CVM_001520.parquet",
+        "regeneracao/individual/companies/BR_CVM_003158.parquet",
+        "regeneracao/individual/companies/BR_CVM_003190.parquet",
+        "regeneracao/individual/companies/BR_CVM_003549.parquet",
+        "regeneracao/individual/companies/BR_CVM_004081.parquet",
+        "regeneracao/individual/companies/BR_CVM_004448.parquet",
+        "regeneracao/individual/companies/BR_CVM_004774.parquet",
+        "regeneracao/individual/companies/BR_CVM_004782.parquet",
+        "regeneracao/individual/companies/BR_CVM_005762.parquet",
+        "regeneracao/individual/companies/BR_CVM_006017.parquet",
+        "regeneracao/individual/companies/BR_CVM_006700.parquet",
+        "regeneracao/individual/companies/BR_CVM_006815.parquet",
+        "regeneracao/individual/companies/BR_CVM_007544.parquet",
+        "regeneracao/individual/companies/BR_CVM_007595.parquet",
+        "regeneracao/individual/companies/BR_CVM_007811.parquet",
+        "regeneracao/individual/companies/BR_CVM_008397.parquet",
+        "regeneracao/individual/companies/BR_CVM_009393.parquet",
+        "regeneracao/individual/companies/BR_CVM_009989.parquet",
+        "regeneracao/individual/companies/BR_CVM_010472.parquet",
+        "regeneracao/individual/companies/BR_CVM_011207.parquet",
+        "regeneracao/individual/companies/BR_CVM_011215.parquet",
+        "regeneracao/individual/companies/BR_CVM_011223.parquet",
+        "regeneracao/individual/companies/BR_CVM_011312.parquet",
+        "regeneracao/individual/companies/BR_CVM_011991.parquet",
+        "regeneracao/individual/companies/BR_CVM_012190.parquet",
+        "regeneracao/individual/companies/BR_CVM_012696.parquet",
+        "regeneracao/individual/companies/BR_CVM_013030.parquet",
+        "regeneracao/individual/companies/BR_CVM_013366.parquet",
+        "regeneracao/individual/companies/BR_CVM_014605.parquet",
+        "regeneracao/individual/companies/BR_CVM_016306.parquet",
+        "regeneracao/individual/companies/BR_CVM_016632.parquet",
+        "regeneracao/individual/companies/BR_CVM_017914.parquet",
+        "regeneracao/individual/companies/BR_CVM_018309.parquet",
+        "regeneracao/individual/companies/BR_CVM_019100.parquet",
+        "regeneracao/individual/companies/BR_CVM_019330.parquet",
+        "regeneracao/individual/companies/BR_CVM_019569.parquet",
+        "regeneracao/individual/companies/BR_CVM_019658.parquet",
+        "regeneracao/individual/companies/BR_CVM_019879.parquet",
+        "regeneracao/individual/companies/BR_CVM_020060.parquet",
+        "regeneracao/individual/companies/BR_CVM_020168.parquet",
+        "regeneracao/individual/companies/BR_CVM_020184.parquet",
+        "regeneracao/individual/companies/BR_CVM_020478.parquet",
+        "regeneracao/individual/companies/BR_CVM_020540.parquet",
+        "regeneracao/individual/companies/BR_CVM_020621.parquet",
+        "regeneracao/individual/companies/BR_CVM_020702.parquet",
+        "regeneracao/individual/companies/BR_CVM_020966.parquet",
+        "regeneracao/individual/companies/BR_CVM_020990.parquet",
+        "regeneracao/individual/companies/BR_CVM_021180.parquet",
+        "regeneracao/individual/companies/BR_CVM_021237.parquet",
+        "regeneracao/individual/companies/BR_CVM_021334.parquet",
+        "regeneracao/individual/companies/BR_CVM_021342.parquet",
+        "regeneracao/individual/companies/BR_CVM_021440.parquet",
+        "regeneracao/individual/companies/BR_CVM_021636.parquet",
+        "regeneracao/individual/companies/BR_CVM_022500.parquet",
+        "regeneracao/individual/companies/BR_CVM_024112.parquet",
+        "regeneracao/individual/companies/BR_CVM_024961.parquet",
+        "regeneracao/individual/companies/BR_CVM_025658.parquet",
+        "regeneracao/individual/companies/BR_CVM_027740.parquet"
+      ],
+      "files": {
+        "regeneracao/analytical_long.parquet": {
+          "rows": [
+            43695,
+            53403
+          ],
+          "identical": false
+        },
+        "regeneracao/individual/full_fundamentals.parquet": {
+          "rows": [
+            43695,
+            53403
+          ],
+          "identical": false
+        },
+        "regeneracao/analytical_wide.parquet": {
+          "rows": [
+            14565,
+            17801
+          ],
+          "order_free": true,
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_015539.parquet": {
+          "rows": [
+            186,
+            186
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 60,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_015539",
+                  "reference_date": "2021-03-31",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_015539",
+                  "reference_date": "2021-03-31",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                },
+                {
+                  "company_id": "BR_CVM_015539",
+                  "reference_date": "2021-06-30",
+                  "variable": "net_income_total_quarter"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_014362.parquet": {
+          "rows": [
+            186,
+            186
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 80,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_014362",
+                  "reference_date": "2019-06-30",
+                  "variable": "net_income_total_quarter"
+                },
+                {
+                  "company_id": "BR_CVM_014362",
+                  "reference_date": "2019-06-30",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_014362",
+                  "reference_date": "2019-06-30",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_014524.parquet": {
+          "rows": [
+            186,
+            186
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 137,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_014524",
+                  "reference_date": "2014-03-31",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_014524",
+                  "reference_date": "2014-03-31",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                },
+                {
+                  "company_id": "BR_CVM_014524",
+                  "reference_date": "2014-06-30",
+                  "variable": "net_income_total_quarter"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_018139.parquet": {
+          "rows": [
+            186,
+            186
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 137,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_018139",
+                  "reference_date": "2014-03-31",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_018139",
+                  "reference_date": "2014-03-31",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                },
+                {
+                  "company_id": "BR_CVM_018139",
+                  "reference_date": "2014-06-30",
+                  "variable": "net_income_total_quarter"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_014826.parquet": {
+          "rows": [
+            186,
+            186
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 115,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2015-03-31",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2015-03-31",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2015-06-30",
+                  "variable": "net_income_total_quarter"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_006505.parquet": {
+          "rows": [
+            186,
+            186
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 110,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_006505",
+                  "reference_date": "2016-09-30",
+                  "variable": "net_income_total_quarter"
+                },
+                {
+                  "company_id": "BR_CVM_006505",
+                  "reference_date": "2016-09-30",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_006505",
+                  "reference_date": "2016-09-30",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_002437.parquet": {
+          "rows": [
+            186,
+            186
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 124,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002437",
+                  "reference_date": "2013-09-30",
+                  "variable": "net_income_total_quarter"
+                },
+                {
+                  "company_id": "BR_CVM_002437",
+                  "reference_date": "2013-09-30",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_002437",
+                  "reference_date": "2013-09-30",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_004820.parquet": {
+          "rows": [
+            186,
+            186
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 132,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_004820",
+                  "reference_date": "2014-09-30",
+                  "variable": "net_income_total_quarter"
+                },
+                {
+                  "company_id": "BR_CVM_004820",
+                  "reference_date": "2014-09-30",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_004820",
+                  "reference_date": "2014-09-30",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_017485.parquet": {
+          "rows": [
+            186,
+            186
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 77,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_017485",
+                  "reference_date": "2019-09-30",
+                  "variable": "net_income_total_quarter"
+                },
+                {
+                  "company_id": "BR_CVM_017485",
+                  "reference_date": "2019-09-30",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_017485",
+                  "reference_date": "2019-09-30",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_014176.parquet": {
+          "rows": [
+            186,
+            186
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 137,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_014176",
+                  "reference_date": "2014-03-31",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_014176",
+                  "reference_date": "2014-03-31",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                },
+                {
+                  "company_id": "BR_CVM_014176",
+                  "reference_date": "2014-06-30",
+                  "variable": "net_income_total_quarter"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_018660.parquet": {
+          "rows": [
+            186,
+            186
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 91,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_018660",
+                  "reference_date": "2018-06-30",
+                  "variable": "net_income_total_quarter"
+                },
+                {
+                  "company_id": "BR_CVM_018660",
+                  "reference_date": "2018-06-30",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_018660",
+                  "reference_date": "2018-06-30",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_020605.parquet": {
+          "rows": [
+            186,
+            186
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 38,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_020605",
+                  "reference_date": "2023-03-31",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_020605",
+                  "reference_date": "2023-03-31",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                },
+                {
+                  "company_id": "BR_CVM_020605",
+                  "reference_date": "2023-06-30",
+                  "variable": "net_income_total_quarter"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_020710.parquet": {
+          "rows": [
+            186,
+            186
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 131,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_020710",
+                  "reference_date": "2014-09-30",
+                  "variable": "net_income_total_quarter"
+                },
+                {
+                  "company_id": "BR_CVM_020710",
+                  "reference_date": "2014-09-30",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_020710",
+                  "reference_date": "2014-09-30",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_018465.parquet": {
+          "rows": [
+            186,
+            186
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 82,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_018465",
+                  "reference_date": "2019-03-31",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_018465",
+                  "reference_date": "2019-03-31",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                },
+                {
+                  "company_id": "BR_CVM_018465",
+                  "reference_date": "2019-06-30",
+                  "variable": "net_income_total_quarter"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_016993.parquet": {
+          "rows": [
+            186,
+            186
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 121,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_016993",
+                  "reference_date": "2015-09-30",
+                  "variable": "net_income_total_quarter"
+                },
+                {
+                  "company_id": "BR_CVM_016993",
+                  "reference_date": "2015-09-30",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_016993",
+                  "reference_date": "2015-09-30",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_022187.parquet": {
+          "rows": [
+            186,
+            186
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 82,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_022187",
+                  "reference_date": "2017-12-31",
+                  "variable": "net_income_total_quarter"
+                },
+                {
+                  "company_id": "BR_CVM_022187",
+                  "reference_date": "2017-12-31",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_022187",
+                  "reference_date": "2017-12-31",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_004170.parquet": {
+          "rows": [
+            186,
+            186
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 38,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_004170",
+                  "reference_date": "2023-03-31",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_004170",
+                  "reference_date": "2023-03-31",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                },
+                {
+                  "company_id": "BR_CVM_004170",
+                  "reference_date": "2023-06-30",
+                  "variable": "net_income_total_quarter"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_021067.parquet": {
+          "rows": [
+            186,
+            186
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 115,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_021067",
+                  "reference_date": "2016-03-31",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_021067",
+                  "reference_date": "2016-03-31",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                },
+                {
+                  "company_id": "BR_CVM_021067",
+                  "reference_date": "2016-06-30",
+                  "variable": "net_income_total_quarter"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_017450.parquet": {
+          "rows": [
+            186,
+            186
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 125,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_017450",
+                  "reference_date": "2013-09-30",
+                  "variable": "net_income_total_quarter"
+                },
+                {
+                  "company_id": "BR_CVM_017450",
+                  "reference_date": "2013-09-30",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_017450",
+                  "reference_date": "2013-09-30",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_014451.parquet": {
+          "rows": [
+            186,
+            186
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 109,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_014451",
+                  "reference_date": "2016-09-30",
+                  "variable": "net_income_total_quarter"
+                },
+                {
+                  "company_id": "BR_CVM_014451",
+                  "reference_date": "2016-09-30",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_014451",
+                  "reference_date": "2016-09-30",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_020257.parquet": {
+          "rows": [
+            186,
+            186
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 71,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_020257",
+                  "reference_date": "2020-03-31",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_020257",
+                  "reference_date": "2020-03-31",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                },
+                {
+                  "company_id": "BR_CVM_020257",
+                  "reference_date": "2020-06-30",
+                  "variable": "net_income_total_quarter"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_002577.parquet": {
+          "rows": [
+            186,
+            186
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 88,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002577",
+                  "reference_date": "2018-09-30",
+                  "variable": "net_income_total_quarter"
+                },
+                {
+                  "company_id": "BR_CVM_002577",
+                  "reference_date": "2018-09-30",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_002577",
+                  "reference_date": "2018-09-30",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_019763.parquet": {
+          "rows": [
+            186,
+            186
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 137,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_019763",
+                  "reference_date": "2014-03-31",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_019763",
+                  "reference_date": "2014-03-31",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                },
+                {
+                  "company_id": "BR_CVM_019763",
+                  "reference_date": "2014-06-30",
+                  "variable": "net_income_total_quarter"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_019453.parquet": {
+          "rows": [
+            186,
+            186
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 76,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_019453",
+                  "reference_date": "2019-09-30",
+                  "variable": "net_income_total_quarter"
+                },
+                {
+                  "company_id": "BR_CVM_019453",
+                  "reference_date": "2019-09-30",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_019453",
+                  "reference_date": "2019-09-30",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_020575.parquet": {
+          "rows": [
+            186,
+            186
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 102,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_020575",
+                  "reference_date": "2017-03-31",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_020575",
+                  "reference_date": "2017-03-31",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                },
+                {
+                  "company_id": "BR_CVM_020575",
+                  "reference_date": "2017-06-30",
+                  "variable": "net_income_total_quarter"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_020010.parquet": {
+          "rows": [
+            186,
+            186
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 77,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_020010",
+                  "reference_date": "2019-09-30",
+                  "variable": "net_income_total_quarter"
+                },
+                {
+                  "company_id": "BR_CVM_020010",
+                  "reference_date": "2019-09-30",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_020010",
+                  "reference_date": "2019-09-30",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_017892.parquet": {
+          "rows": [
+            186,
+            186
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 88,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_017892",
+                  "reference_date": "2018-09-30",
+                  "variable": "net_income_total_quarter"
+                },
+                {
+                  "company_id": "BR_CVM_017892",
+                  "reference_date": "2018-09-30",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_017892",
+                  "reference_date": "2018-09-30",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_011258.parquet": {
+          "rows": [
+            186,
+            186
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 104,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_011258",
+                  "reference_date": "2017-03-31",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_011258",
+                  "reference_date": "2017-03-31",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                },
+                {
+                  "company_id": "BR_CVM_011258",
+                  "reference_date": "2017-06-30",
+                  "variable": "net_income_total_quarter"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_021016.parquet": {
+          "rows": [
+            186,
+            186
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 110,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_021016",
+                  "reference_date": "2016-09-30",
+                  "variable": "net_income_total_quarter"
+                },
+                {
+                  "company_id": "BR_CVM_021016",
+                  "reference_date": "2016-09-30",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_021016",
+                  "reference_date": "2016-09-30",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_017329.parquet": {
+          "rows": [
+            186,
+            186
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 137,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_017329",
+                  "reference_date": "2014-03-31",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_017329",
+                  "reference_date": "2014-03-31",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                },
+                {
+                  "company_id": "BR_CVM_017329",
+                  "reference_date": "2014-06-30",
+                  "variable": "net_income_total_quarter"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_020524.parquet": {
+          "rows": [
+            186,
+            186
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 88,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_020524",
+                  "reference_date": "2018-09-30",
+                  "variable": "net_income_total_quarter"
+                },
+                {
+                  "company_id": "BR_CVM_020524",
+                  "reference_date": "2018-09-30",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_020524",
+                  "reference_date": "2018-09-30",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_023264.parquet": {
+          "rows": [
+            165,
+            165
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 76,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_023264",
+                  "reference_date": "2019-09-30",
+                  "variable": "net_income_total_quarter"
+                },
+                {
+                  "company_id": "BR_CVM_023264",
+                  "reference_date": "2019-09-30",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_023264",
+                  "reference_date": "2019-09-30",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_021431.parquet": {
+          "rows": [
+            186,
+            186
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 88,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_021431",
+                  "reference_date": "2018-09-30",
+                  "variable": "net_income_total_quarter"
+                },
+                {
+                  "company_id": "BR_CVM_021431",
+                  "reference_date": "2018-09-30",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_021431",
+                  "reference_date": "2018-09-30",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_009415.parquet": {
+          "rows": [
+            186,
+            186
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 158,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_009415",
+                  "reference_date": "2011-12-31",
+                  "variable": "net_income_total_quarter"
+                },
+                {
+                  "company_id": "BR_CVM_009415",
+                  "reference_date": "2011-12-31",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_009415",
+                  "reference_date": "2011-12-31",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_013439.parquet": {
+          "rows": [
+            186,
+            186
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 154,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_013439",
+                  "reference_date": "2012-09-30",
+                  "variable": "net_income_total_quarter"
+                },
+                {
+                  "company_id": "BR_CVM_013439",
+                  "reference_date": "2012-09-30",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_013439",
+                  "reference_date": "2012-09-30",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_018708.parquet": {
+          "rows": [
+            186,
+            186
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 38,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_018708",
+                  "reference_date": "2023-03-31",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_018708",
+                  "reference_date": "2023-03-31",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                },
+                {
+                  "company_id": "BR_CVM_018708",
+                  "reference_date": "2023-06-30",
+                  "variable": "net_income_total_quarter"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_020788.parquet": {
+          "rows": [
+            186,
+            186
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 91,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_020788",
+                  "reference_date": "2018-06-30",
+                  "variable": "net_income_total_quarter"
+                },
+                {
+                  "company_id": "BR_CVM_020788",
+                  "reference_date": "2018-06-30",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_020788",
+                  "reference_date": "2018-06-30",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_022357.parquet": {
+          "rows": [
+            186,
+            186
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 71,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_022357",
+                  "reference_date": "2020-03-31",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_022357",
+                  "reference_date": "2020-03-31",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                },
+                {
+                  "company_id": "BR_CVM_022357",
+                  "reference_date": "2020-06-30",
+                  "variable": "net_income_total_quarter"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_022055.parquet": {
+          "rows": [
+            186,
+            186
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 33,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_022055",
+                  "reference_date": "2023-09-30",
+                  "variable": "net_income_total_quarter"
+                },
+                {
+                  "company_id": "BR_CVM_022055",
+                  "reference_date": "2023-09-30",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_022055",
+                  "reference_date": "2023-09-30",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_011398.parquet": {
+          "rows": [
+            186,
+            186
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 88,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_011398",
+                  "reference_date": "2018-09-30",
+                  "variable": "net_income_total_quarter"
+                },
+                {
+                  "company_id": "BR_CVM_011398",
+                  "reference_date": "2018-09-30",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_011398",
+                  "reference_date": "2018-09-30",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_005380.parquet": {
+          "rows": [
+            186,
+            186
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 11,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_005380",
+                  "reference_date": "2025-09-30",
+                  "variable": "net_income_total_quarter"
+                },
+                {
+                  "company_id": "BR_CVM_005380",
+                  "reference_date": "2025-09-30",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_005380",
+                  "reference_date": "2025-09-30",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_002453.parquet": {
+          "rows": [
+            186,
+            186
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 55,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2021-09-30",
+                  "variable": "net_income_total_quarter"
+                },
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2021-09-30",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2021-09-30",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_019305.parquet": {
+          "rows": [
+            186,
+            186
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 77,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_019305",
+                  "reference_date": "2019-09-30",
+                  "variable": "net_income_total_quarter"
+                },
+                {
+                  "company_id": "BR_CVM_019305",
+                  "reference_date": "2019-09-30",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_019305",
+                  "reference_date": "2019-09-30",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_022365.parquet": {
+          "rows": [
+            165,
+            165
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 107,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_022365",
+                  "reference_date": "2015-03-31",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_022365",
+                  "reference_date": "2015-03-31",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                },
+                {
+                  "company_id": "BR_CVM_022365",
+                  "reference_date": "2015-06-30",
+                  "variable": "net_income_total_quarter"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_021350.parquet": {
+          "rows": [
+            186,
+            186
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 37,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_021350",
+                  "reference_date": "2022-12-31",
+                  "variable": "net_income_total_quarter"
+                },
+                {
+                  "company_id": "BR_CVM_021350",
+                  "reference_date": "2022-12-31",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_021350",
+                  "reference_date": "2022-12-31",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_008427.parquet": {
+          "rows": [
+            180,
+            180
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 50,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_008427",
+                  "reference_date": "2021-09-30",
+                  "variable": "net_income_total_quarter"
+                },
+                {
+                  "company_id": "BR_CVM_008427",
+                  "reference_date": "2021-09-30",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_008427",
+                  "reference_date": "2021-09-30",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_022799.parquet": {
+          "rows": [
+            144,
+            144
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 3,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_022799",
+                  "reference_date": "2016-06-30",
+                  "variable": "net_income_total_quarter"
+                },
+                {
+                  "company_id": "BR_CVM_022799",
+                  "reference_date": "2016-06-30",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_022799",
+                  "reference_date": "2016-06-30",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_023310.parquet": {
+          "rows": [
+            165,
+            165
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 61,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_023310",
+                  "reference_date": "2020-09-30",
+                  "variable": "net_income_total_quarter"
+                },
+                {
+                  "company_id": "BR_CVM_023310",
+                  "reference_date": "2020-09-30",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_023310",
+                  "reference_date": "2020-09-30",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_008605.parquet": {
+          "rows": [
+            144,
+            144
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 72,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_008605",
+                  "reference_date": "2016-09-30",
+                  "variable": "net_income_total_quarter"
+                },
+                {
+                  "company_id": "BR_CVM_008605",
+                  "reference_date": "2016-09-30",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_008605",
+                  "reference_date": "2016-09-30",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_020516.parquet": {
+          "rows": [
+            183,
+            183
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 85,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_020516",
+                  "reference_date": "2016-12-31",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_020516",
+                  "reference_date": "2016-12-31",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                },
+                {
+                  "company_id": "BR_CVM_020516",
+                  "reference_date": "2017-03-31",
+                  "variable": "net_income_total_quarter"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_020354.parquet": {
+          "rows": [
+            126,
+            126
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 44,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_020354",
+                  "reference_date": "2017-09-30",
+                  "variable": "net_income_total_quarter"
+                },
+                {
+                  "company_id": "BR_CVM_020354",
+                  "reference_date": "2017-09-30",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_020354",
+                  "reference_date": "2017-09-30",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_024627.parquet": {
+          "rows": [
+            105,
+            105
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 3,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_024627",
+                  "reference_date": "2019-06-30",
+                  "variable": "net_income_total_quarter"
+                },
+                {
+                  "company_id": "BR_CVM_024627",
+                  "reference_date": "2019-06-30",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_024627",
+                  "reference_date": "2019-06-30",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_025186.parquet": {
+          "rows": [
+            81,
+            81
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 3,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_025186",
+                  "reference_date": "2024-12-31",
+                  "variable": "net_income_total_quarter"
+                },
+                {
+                  "company_id": "BR_CVM_025186",
+                  "reference_date": "2024-12-31",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_025186",
+                  "reference_date": "2024-12-31",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_020150.parquet": {
+          "rows": [
+            81,
+            81
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 19,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_020150",
+                  "reference_date": "2016-03-31",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_020150",
+                  "reference_date": "2016-03-31",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                },
+                {
+                  "company_id": "BR_CVM_020150",
+                  "reference_date": "2016-06-30",
+                  "variable": "net_income_total_quarter"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/individual/companies/BR_CVM_022845.parquet": {
+          "rows": [
+            111,
+            111
+          ],
+          "columns": {
+            "calculation_json": {
+              "cells": 41,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_022845",
+                  "reference_date": "2016-12-31",
+                  "variable": "net_income_total_ttm"
+                },
+                {
+                  "company_id": "BR_CVM_022845",
+                  "reference_date": "2016-12-31",
+                  "variable": "net_income_total_ttm_prior_year_at_current_cutoff"
+                },
+                {
+                  "company_id": "BR_CVM_022845",
+                  "reference_date": "2017-03-31",
+                  "variable": "net_income_total_quarter"
+                }
+              ]
+            }
+          },
+          "identical": false
+        }
+      },
+      "compared": 280,
+      "identical": false
+    }
+  },
+  "identical": false
+}

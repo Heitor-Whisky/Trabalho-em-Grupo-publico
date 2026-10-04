@@ -1,0 +1,16 @@
+company_id,old_ticker,new_ticker,new_isin,provider_symbol,still_listed,method,validated,note
+BR_CVM_011312,BRTO3,OIBR3,BROIBRACNOR1,OIBR3.SA,sim,planilha_sucessao,sim,1 sessões entre os negócios; ln do salto -0.0457; mesmo CNPJ na aba: true
+BR_CVM_011312,BRTO4,OIBR4,BROIBRACNPR8,OIBR4.SA,sim,planilha_sucessao,sim,1 sessões entre os negócios; ln do salto 0.0145; mesmo CNPJ na aba: true
+BR_CVM_016632,GPCP3,DEXP3,BRDEXPACNOR1,DEXP3.SA,sim,planilha_sucessao,sim,1 sessões entre os negócios; ln do salto -0.0144; mesmo CNPJ na aba: true
+BR_CVM_016632,GPCP4,DEXP4,BRDEXPACNPR8,DEXP4.SA,sim,planilha_sucessao,sim,1 sessões entre os negócios; ln do salto -0.0591; mesmo CNPJ na aba: true
+BR_CVM_018309,CELP5,EQPA5,BREQPAACNPA4,EQPA5.SA,sim,planilha_sucessao,sim,2 sessões entre os negócios; ln do salto -0.01; mesmo CNPJ na aba: true
+BR_CVM_018309,CELP7,EQPA7,BREQPAACNPC0,EQPA7.SA,nao,planilha_sucessao,sim,2 sessões entre os negócios; ln do salto 0.0325; mesmo CNPJ na aba: true
+BR_CVM_018309,CELP3,EQPA3,BREQPAACNOR1,EQPA3.SA,sim,planilha_sucessao,sim,1 sessões entre os negócios; ln do salto 0.0352; mesmo CNPJ na aba: true
+BR_CVM_019100,CTAX3,LIQO3,BRLIQOACNOR2,LIQO3.SA,nao,planilha_sucessao,sim,1 sessões entre os negócios; ln do salto -0.0501; mesmo CNPJ na aba: true
+BR_CVM_019658,RNAR3,FRTA3,BRFRTAACNOR8,FRTA3.SA,nao,planilha_sucessao,sim,1 sessões entre os negócios; ln do salto 0.0142; mesmo CNPJ na aba: true
+BR_CVM_020702,INPR3,VIVR3,BRVIVRACNOR4,VIVR3.SA,sim,planilha_sucessao,sim,1 sessões entre os negócios; ln do salto -0.0278; mesmo CNPJ na aba: true
+BR_CVM_020990,BTOW3,AMER3,BRAMERACNOR6,AMER3.SA,sim,planilha_sucessao,sim,1 sessões entre os negócios; ln do salto -0.0937; mesmo CNPJ na aba: true
+BR_CVM_021180,BBRK3,NEXP3,BRNEXPACNOR0,NEXP3.SA,sim,planilha_sucessao,sim,1 sessões entre os negócios; ln do salto -0.0382; mesmo CNPJ na aba: true
+BR_CVM_021237,MPXE3,ENEV3,BRENEVACNOR8,ENEV3.SA,sim,planilha_sucessao,sim,1 sessões entre os negócios; ln do salto 0.0106; mesmo CNPJ na aba: true
+BR_CVM_021440,LLIS3,VSTE3,BRVSTEACNOR5,VSTE3.SA,sim,planilha_sucessao,sim,1 sessões entre os negócios; ln do salto 2.0114; mesmo CNPJ na aba: true
+BR_CVM_027740,OGSA3,DMMO3,BRDMMOACNOR0,DMMO3.SA,nao,planilha_sucessao,sim,1 sessões entre os negócios; ln do salto 0.0068; mesmo CNPJ na aba: true

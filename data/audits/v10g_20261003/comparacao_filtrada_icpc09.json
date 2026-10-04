@@ -1,0 +1,87 @@
+{
+  "a": "data\\audits\\v10f_20261002\\icpc09_completo2",
+  "b": "C:\\motor_execucoes\\v10g_20261003\\icpc09",
+  "empresas": 277,
+  "ignoradas": [],
+  "tabelas": {
+    "regeneracao/analytical_long.parquet": {
+      "colunas_so_em_b": [],
+      "colunas_so_em_a": [],
+      "linhas": [
+        43695,
+        43695
+      ],
+      "celulas_extras_preenchidas": 0,
+      "situacao": "diferente",
+      "primeiro_bloco_diferente": [
+        "BR_CVM_000094",
+        "BR_CVM_000701",
+        "BR_CVM_001562",
+        "BR_CVM_001570",
+        "BR_CVM_001694",
+        "BR_CVM_002100",
+        "BR_CVM_002429",
+        "BR_CVM_002437",
+        "BR_CVM_002453",
+        "BR_CVM_002461",
+        "BR_CVM_002577",
+        "BR_CVM_003050",
+        "BR_CVM_003069",
+        "BR_CVM_003077",
+        "BR_CVM_003204",
+        "BR_CVM_003654",
+        "BR_CVM_003980",
+        "BR_CVM_004030",
+        "BR_CVM_004146",
+        "BR_CVM_004170"
+      ]
+    },
+    "regeneracao/analytical_wide.parquet": {
+      "colunas_so_em_b": [],
+      "colunas_so_em_a": [],
+      "linhas": [
+        14565,
+        14565
+      ],
+      "celulas_extras_preenchidas": 0,
+      "situacao": "identica_fora_de_ordem"
+    },
+    "regeneracao/individual/full_fundamentals.parquet": {
+      "colunas_so_em_b": [],
+      "colunas_so_em_a": [],
+      "linhas": [
+        43695,
+        43695
+      ],
+      "celulas_extras_preenchidas": 0,
+      "situacao": "diferente",
+      "primeiro_bloco_diferente": [
+        "BR_CVM_000094",
+        "BR_CVM_000701",
+        "BR_CVM_001562",
+        "BR_CVM_001570",
+        "BR_CVM_001694",
+        "BR_CVM_002100",
+        "BR_CVM_002429",
+        "BR_CVM_002437",
+        "BR_CVM_002453",
+        "BR_CVM_002461",
+        "BR_CVM_002577",
+        "BR_CVM_003050",
+        "BR_CVM_003069",
+        "BR_CVM_003077",
+        "BR_CVM_003204",
+        "BR_CVM_003654",
+        "BR_CVM_003980",
+        "BR_CVM_004030",
+        "BR_CVM_004146",
+        "BR_CVM_004170"
+      ]
+    }
+  },
+  "identicas": false,
+  "diferentes": [
+    "regeneracao/analytical_long.parquet",
+    "regeneracao/individual/full_fundamentals.parquet"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "a": "data\\audits\\v10f_20261002\\icpc09_completo2",
+  "b": "C:\\motor_execucoes\\v10g_piloto\\icpc09",
+  "empresas": 3,
+  "ignoradas": [],
+  "tabelas": {
+    "regeneracao/analytical_long.parquet": {
+      "colunas_so_em_b": [],
+      "colunas_so_em_a": [],
+      "linhas": [
+        558,
+        558
+      ],
+      "celulas_extras_preenchidas": 0,
+      "situacao": "identica"
+    },
+    "regeneracao/analytical_wide.parquet": {
+      "colunas_so_em_b": [],
+      "colunas_so_em_a": [],
+      "linhas": [
+        186,
+        186
+      ],
+      "celulas_extras_preenchidas": 0,
+      "situacao": "identica_fora_de_ordem"
+    },
+    "regeneracao/individual/full_fundamentals.parquet": {
+      "colunas_so_em_b": [],
+      "colunas_so_em_a": [],
+      "linhas": [
+        558,
+        558
+      ],
+      "celulas_extras_preenchidas": 0,
+      "situacao": "identica"
+    }
+  },
+  "identicas": true,
+  "diferentes": []
+}

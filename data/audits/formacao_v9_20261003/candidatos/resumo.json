@@ -1,0 +1,51 @@
+{
+  "candidatos_v8": 500,
+  "candidatos_recuperadas": 110,
+  "companhias_recuperadas": 58,
+  "recuperadas_por_fonte": [
+    {
+      "price_source": "b3_cotahist_total_return",
+      "len": 46
+    },
+    {
+      "price_source": "yahoo_chart_adjusted_close",
+      "len": 64
+    }
+  ],
+  "simbolos_b3": 42,
+  "barras_b3_novas": 58590,
+  "quebras_b3_novas": [
+    {
+      "break_reason": "spinoff_or_subscription",
+      "len": 62
+    },
+    {
+      "break_reason": "unrecorded_cash_event",
+      "len": 1
+    },
+    {
+      "break_reason": "unrecorded_stock_event",
+      "len": 24
+    }
+  ],
+  "sem_nenhuma_serie": [],
+  "yahoo_comeca_mais_de_30_dias_depois_da_validade": [
+    {
+      "company_id": "BR_CVM_020478",
+      "ticker": "PDGR3",
+      "valid_from": "2011-01-03",
+      "yahoo_primeira_barra": "2017-01-17"
+    }
+  ],
+  "inputs": {
+    "data\\audits\\formacao_v8_20261002\\candidatos\\candidatos.csv": "a81946865645ed029d2066ba490da0232a725f0c74821362eb4cd7432d61c894",
+    "data\\audits\\formacao_v8_20261002\\candidatos\\series_b3_sem_yahoo.parquet": "da27ca7d4da9cd5b24e65b619e5c4f904e40efb8529c3f1d9c18a7e4e34a53cd",
+    "data\\audits\\formacao_v9_20261003\\candidatos\\candidatos_recuperadas_base.csv": "6c10d412af4068818bc714920f9c74725a06553c5df4929a0acce2c47173e1af",
+    "data\\research\\precos_yahoo_20261003\\precos.parquet": "294be9d7bdaea24a809414ed7948634de65e5b3616df6db617c752df815f4b99",
+    "data\\research\\serie_b3_recuperadas_20261003\\series_b3.parquet": "2488527cb4c8b29664d064271ca8f23a2791977cb05d93cde75f3fe3c056860b"
+  },
+  "outputs": {
+    "candidatos.csv": "8582c685809c7cab2db8fe10ecdd5b4843202ed3517b059f604c66cdbbc0ccc5",
+    "series_b3_sem_yahoo.parquet": "ef623e37abb484158dbb9c4827e89d758b5552c7f3cc61238477e59af01775c3"
+  }
+}
