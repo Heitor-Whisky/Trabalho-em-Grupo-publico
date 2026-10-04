@@ -113,7 +113,7 @@ Configuração das variantes:
 - **Regeneração com 6 processos não cabe.** O vigia interrompeu `novo1b` no `current` reapresentado, com 3,6 GB livres. O limite é 4.
 - **O executor limitava a reintegração a 1 processo.** O `executar_amostra.sh` copiou o `--workers 1` fixo do `executar.sh` da v10f, onde era uma decisão deliberada: cada companhia pesada passava de 11 GB. Agora é argumento. Por isso a reintegração de `novo1` pareceu mais lenta: rodou em série, já com o custo extra da gravação em fluxo.
 - **OneDrive.** Com a sincronização pausada, ele ainda bloqueava os arquivos recém-gravados (`os.replace` → WinError 5) e relia dezenas de GB por rodada:
-  - teste de estresse com 3.000 trocas por pasta (código no rascunho da sessão): na pasta do projeto, 2 e 4 falhas no ponto de controle e 56 e 99 nos arquivos de 2 MB gravados ao lado; em `%TEMP%`, nenhuma falha;
+  - teste de estresse com 3.000 trocas por pasta (código em [teste_estresse_onedrive/](teste_estresse_onedrive/), copiado do rascunho da sessão em 04/10/2026): na pasta do projeto, 2 e 4 falhas no ponto de controle e 56 e 99 nos arquivos de 2 MB gravados ao lado; em `%TEMP%`, nenhuma falha;
   - o Defender verifica as duas pastas, por isso não explica a diferença;
   - a proteção de pastas do Defender está desligada, e a pasta do projeto está fora do indexador;
   - decisão do pesquisador: as rodadas pesadas gravam em `C:\motor_execucoes\<rodada>` (registro em [locais.json](locais.json) e [pastas.py](pastas.py)); só as saídas finais e os registros vêm para o projeto.
@@ -142,6 +142,7 @@ Configuração das variantes:
 - **Arquivos comparados:** os 563 presentes nos dois lados são idênticos em todas as colunas, menos a trilha e a versão do contrato. Entram as 277 partições da integração, as 277 reintegradas, os painéis longo e largo, as mudanças das receitas e as lacunas.
 - **Só na v10f:** `lacunas_final`, a rodada de lacunas feita contra a v10d.
 - **Só na nova:** os estágios e o painel longo da integração. Na v10f, a limpeza de 03/10/2026 os removeu.
+- **Desde 04/10/2026** os dois lados desta comparação saíram: a `pit_completa` na limpeza de 04/10/2026, e o painel longo e as partições da `pit_completo2` na [de 04/10/2026 (b)](../../maintenance/limpeza_20261004b/LEIA_ME.md). O resultado fica só neste registro, como o de `comparacao_v10f_v10g_restated.json`. `comparar_amostra.py` contra a v10f continua valendo só para `icpc09_completo2`.
 
 **Referências** ([verificação](referencias_pit_completa.json)): todas resolvem.
 - 715.712 de componentes;

@@ -83,7 +83,9 @@ def main():
     else:
         ids = lambda root: {p.stem for p in (root / "reintegrado/partitions").glob("*.parquet")} or {p.stem for p in (root / "regeneracao/integration_partitions").glob("*.parquet")}
         companies = sorted(ids(a) & ids(b))
-    result = {"a": str(a), "b": str(b), "empresas": len(companies), "ignoradas": args.ignorar_colunas, "tabelas": {}}
+    if not companies:  # sem partições num dos lados (a v10f perdeu as suas na limpeza de 04/10/2026 b), nada seria comparado
+        raise SystemExit("nenhuma companhia comum: sem partições em um dos lados; use --empresas")
+    result ={"a": str(a), "b": str(b), "empresas": len(companies), "ignoradas": args.ignorar_colunas, "tabelas": {}}
     for rel in FILES:
         pa, pb = a / rel, b / rel
         if not (pa.exists() and pb.exists()):

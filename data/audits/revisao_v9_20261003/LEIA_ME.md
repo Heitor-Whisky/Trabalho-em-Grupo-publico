@@ -109,7 +109,7 @@ Em relação à decisão mecânica, só a CVCB3 sai das correções. As outras 3
   - fatores implícitos do Yahoo e movimento da COTAHIST (fechamento bruto, fator de cotação, marcas, distribuição, BDI);
   - ruídos, testes, `decisao`, `decisao_leitura_estrita`, `decisao_verificacao`, `decisao_final` e evidência;
 - `divergencias_termos.csv`: um termo atribuído por linha, em números;
-- `verificacao_independente.csv`: insumo, com a evidência da verificação;
+- `verificacao_independente.csv`: insumo, com a evidência da verificação. Os scripts dos verificadores, que ficavam no rascunho da sessão, foram copiados em 04/10/2026 para `verificacao_independente_scripts/` (só o código; as tabelas intermediárias não foram guardadas);
 - `correcoes.parquet`;
 - `resumo.json`.
 

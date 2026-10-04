@@ -6,6 +6,9 @@ A entrega fica em [../../exports/mestrado_didatico_v9_20261003](../../exports/me
 - **[gerar_config_v9.py](gerar_config_v9.py):** gera `examples/prepare_didactic_panel_v9.json` a partir da v8, com as chaves novas dos pontos 2 a 7. As mudanças estão listadas no docstring.
 - **Preparação:** `python -m marketdata prepare-estimation examples/prepare_didactic_panel_v9.json`, com log em [prepare_estimation_v9.log](prepare_estimation_v9.log).
 - **[travas/](travas/rodar_travas.py):** com o código desta versão e sem as chaves novas, as formações v5 a v8 e as bases v4 a v8 reproduzem todas as tabelas Parquet oficiais ([resultado.json](travas/resultado.json)). Na formação v8, só muda o caminho relocado do arquivo suplementar, que é o mesmo arquivo.
+  - **Primeira rodada (03/10/2026):** usou o código anterior aos commits 56b5aac e 7a519ab.
+  - **Segunda rodada (04/10/2026):** depois da [limpeza de 04/10/2026 (b)](../../maintenance/limpeza_20261004b/LEIA_ME.md), a trava rodou de novo em modo completo com o código final da v9 ([log](travas/rodar_travas_20261004.log)). O resultado foi o mesmo, `todas_identicas = true`, e `resultado.json` ficou igual byte a byte.
+  - **Saídas `saida_*`:** são apagadas depois de cada rodada; os manifestos estão no registro da limpeza. Por isso o modo `--so-comparar` exige antes uma rodada completa.
 - **[comparacao_v8_v9/](comparacao_v8_v9/comparar.py):** cada linha ganha ou perdida e cada célula alterada é atribuída a um ponto do plano.
   - **Linhas:** as 7.380 linhas da v8 estão todas na v9. Das 1.299 ganhas, 1.281 são das recuperadas (ponto 7) e 18 da maturação pelas datas elegíveis (ponto 3).
   - **Células fora das winsorizadas:** mudam só nas 18 janelas corrigidas das 277 que já estavam na v8 (ponto 1) e na proveniência das linhas da B3. Das 23 correções da formação, 19 entram na base: essas 18 e 1 das recuperadas.

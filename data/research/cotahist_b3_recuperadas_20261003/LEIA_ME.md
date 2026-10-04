@@ -12,6 +12,6 @@ Pregões sem ajuste dos 110 tickers das 58 companhias recuperadas na [round14](.
   Estão listados em [pregoes_descartados.csv](pregoes_descartados.csv).
 - **Sem recorte de datas:** como na v8, entram os pregões de 2010, que formam o primeiro ano de liquidez, e os de 2026.
 - **Tabelas:**
-  - `anos/COTAHIST_<ano>.parquet`: linhas como vieram do arquivo;
+  - `anos/COTAHIST_<ano>.parquet`: linhas como vieram do arquivo. Este cache foi removido na [limpeza de 04/10/2026 (b)](../../maintenance/limpeza_20261004b/LEIA_ME.md). `extrair.py` o recria, mas regrava `cotacoes.parquet`, `manifest.json`, `politica_precos_v2.json` e `pregoes_descartados.csv`, que são versionados: confira com `git diff`;
   - `cotacoes.parquet`: uma linha por ticker e pregão. Nenhum ticker tem mais de um registro no mesmo dia.
 - **Script:** [extrair.py](extrair.py). Manifesto: [manifest.json](manifest.json).

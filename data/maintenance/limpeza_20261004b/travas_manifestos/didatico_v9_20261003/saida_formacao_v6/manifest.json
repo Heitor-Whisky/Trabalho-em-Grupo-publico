@@ -1,0 +1,125 @@
+{
+  "formation_dates": 60,
+  "rows": 13714,
+  "companies": 277,
+  "statements_serving_two_dates": 583,
+  "instrument_carried_rows": 0,
+  "return_status": [
+    {
+      "return_status_3m": "observed",
+      "len": 7444
+    },
+    {
+      "return_status_3m": "no_instrument",
+      "len": 6236
+    },
+    {
+      "return_status_3m": "observed_without_volume_at_endpoint",
+      "len": 34
+    }
+  ],
+  "calendar_days": 4146,
+  "calendar_first": "2010-01-04",
+  "calendar_last": "2026-10-01",
+  "selection_reason": [
+    {
+      "selection_reason": "on_selected",
+      "len": 6598
+    },
+    {
+      "selection_reason": "below_threshold",
+      "len": 2532
+    },
+    {
+      "selection_reason": "no_yahoo_series",
+      "len": 2292
+    },
+    {
+      "selection_reason": "no_listed_candidate",
+      "len": 1032
+    },
+    {
+      "selection_reason": "pn_fallback",
+      "len": 829
+    },
+    {
+      "selection_reason": "history_incomplete",
+      "len": 380
+    },
+    {
+      "selection_reason": "unit_fallback",
+      "len": 51
+    }
+  ],
+  "selected_share_class": [
+    {
+      "share_class": "ON",
+      "len": 6598
+    },
+    {
+      "share_class": "PN",
+      "len": 644
+    },
+    {
+      "share_class": "PNA",
+      "len": 157
+    },
+    {
+      "share_class": "PNB",
+      "len": 28
+    },
+    {
+      "share_class": "UNT",
+      "len": 51
+    }
+  ],
+  "candidates_without_yahoo_series": 173,
+  "benchmark_missing_windows": 397,
+  "config": {
+    "inputs": {
+      "panel": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\exports\\v10d_20261001\\painel_fundamentos.parquet",
+      "prices": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\precos_yahoo_20261002\\v6\\precos.parquet",
+      "sources": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\precos_yahoo_20261002\\v6\\fontes.csv",
+      "candidates": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\formacao_v6_20261002\\candidatos\\candidatos.csv"
+    },
+    "output": "saida_formacao_v6",
+    "formation_start": "2011-06-30",
+    "formation_end": "2026-03-31",
+    "maximum_statement_age_days": 200,
+    "minimum_symbols_per_day": 20,
+    "benchmark_symbol": "^BVSP",
+    "instrument_policy": {
+      "mode": "share_class_priority",
+      "class_priority": [
+        [
+          "ON"
+        ],
+        [
+          "PN",
+          "PNA",
+          "PNB",
+          "PNC",
+          "PND"
+        ],
+        [
+          "UNT"
+        ]
+      ],
+      "tie_break": [
+        "mean_daily_volume",
+        "presence",
+        "ticker"
+      ],
+      "minimum_presence": 0.95,
+      "minimum_coverage": 1.0,
+      "left_censored_uses_yahoo_first_bar": true
+    }
+  },
+  "inputs": {
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\exports\\v10d_20261001\\painel_fundamentos.parquet": "18e414ac06b5d495eb5df94cdf3f6bf55afd87a1764d7b23e0072ec6590ed220",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\precos_yahoo_20261002\\v6\\precos.parquet": "7a8fb8d5b5bdddbb213d946058d4822877a45ba660e81f5eb7cc0b5c43132d87",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\precos_yahoo_20261002\\v6\\fontes.csv": "e4893956f1a26b48845fa1afa39809f8405923003a489da71603cb934ac08df2",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\formacao_v6_20261002\\candidatos\\candidatos.csv": "a20ef505ca71ad650b315d1a81ea351a3f427339f04a9ae3924265b5a21d3096"
+  },
+  "code": "98fc2a74993e73087970b9cf981f998eb9800de70da24817794a672870f14f99"
+}

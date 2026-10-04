@@ -6,6 +6,6 @@ Pregões sem ajuste dos 465 tickers candidatos das bases didáticas e de seus an
 - **Filtro:** mercado à vista (010) e os códigos BDI permitidos pela política de preços do round5 (02, 05, 06, 07 e 08). Sem lote fracionário.
 - **Preço por ação:** `close_per_unit = close_raw / quote_factor`. O fator de cotação é 1 em 912.163 linhas e 1000 em 4.285; em 1000 o preço vem por lote de mil ações. Uma linha tem fator 1.000.000: VSPT3, em 21/11/2016.
 - **Tabelas:**
-  - `anos/COTAHIST_<ano>.parquet`: linhas como vieram do arquivo, com número da linha e sha256 da origem.
+  - `anos/COTAHIST_<ano>.parquet`: linhas como vieram do arquivo, com número da linha e sha256 da origem. Este cache foi removido na [limpeza de 04/10/2026 (b)](../../maintenance/limpeza_20261004b/LEIA_ME.md). `extrair.py` o recria, mas regrava `cotacoes.parquet` e `manifest.json`: confira com `git diff`.
   - `cotacoes.parquet`: uma linha por ticker e pregão.
 - **Script:** [extrair.py](extrair.py).

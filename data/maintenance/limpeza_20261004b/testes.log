@@ -1,0 +1,116 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.1.1, pluggy-1.6.0
+rootdir: C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo
+configfile: pyproject.toml
+plugins: anyio-4.15.1, platformdirs-4.12.0
+collected 857 items
+
+tests\test_accepted_quarters.py .....................                    [  2%]
+tests\test_account_labels.py ....                                        [  2%]
+tests\test_accounting_basis.py .........                                 [  3%]
+tests\test_accounting_control_semantics.py .....                         [  4%]
+tests\test_accounting_controls.py ......................                 [  7%]
+tests\test_advanced_indicators.py ...........                            [  8%]
+tests\test_analytical_contract.py ...............                        [ 10%]
+tests\test_analytical_contract_per_observation.py ...........            [ 11%]
+tests\test_analytical_export.py ........                                 [ 12%]
+tests\test_api.py .                                                      [ 12%]
+tests\test_b3_cotahist.py ..                                             [ 12%]
+tests\test_b3_total_return.py .................                          [ 14%]
+tests\test_basis_match_memo.py ...                                       [ 15%]
+tests\test_bounded_pool.py ...                                           [ 15%]
+tests\test_comparability_policy.py ....................................  [ 19%]
+tests\test_comparative_fixes.py ........................                 [ 22%]
+tests\test_concurrent_filings.py ..............                          [ 24%]
+tests\test_cvm_parsers.py ....                                           [ 24%]
+tests\test_database_views.py .                                           [ 24%]
+tests\test_deferred_knowledge.py .......                                 [ 25%]
+tests\test_documentary_accounts.py .......................               [ 28%]
+tests\test_documentary_evidence.py ..........................            [ 31%]
+tests\test_documentary_metadata.py .............                         [ 32%]
+tests\test_documented_delivery.py .........                              [ 33%]
+tests\test_documented_export_ui.py ..                                    [ 33%]
+tests\test_documented_placeholder_windows.py ......                      [ 34%]
+tests\test_estimation_common_dates.py ......................             [ 37%]
+tests\test_estimation_preparation.py ....................                [ 39%]
+tests\test_evidence_route_priority.py .....                              [ 40%]
+tests\test_export_service.py ......                                      [ 40%]
+tests\test_extraction_service.py ...............                         [ 42%]
+tests\test_fiscal_quarter_fallback.py ..........                         [ 43%]
+tests\test_flexible_fundamentals.py ...................                  [ 45%]
+tests\test_formation_panel.py .............                              [ 47%]
+tests\test_fundamental_continuity.py ..................                  [ 49%]
+tests\test_fundamental_window_conflicts.py .......                       [ 50%]
+tests\test_gap_diagnostics.py .............                              [ 51%]
+tests\test_income_attribution_scope.py ..........                        [ 53%]
+tests\test_instrument_candidates.py ......                               [ 53%]
+tests\test_knowledge_quarters.py ........................                [ 56%]
+tests\test_noncalendar_fiscal.py ...                                     [ 56%]
+tests\test_normalized_dimensions.py ..........                           [ 58%]
+tests\test_observation_window.py ..                                      [ 58%]
+tests\test_operand_revision_waiver.py ....                               [ 58%]
+tests\test_panel_completeness.py ..                                      [ 59%]
+tests\test_panel_delivery.py ..                                          [ 59%]
+tests\test_panel_growth.py ........                                      [ 60%]
+tests\test_point_in_time.py .                                            [ 60%]
+tests\test_price_adjustments.py ...................                      [ 62%]
+tests\test_quarterly_logic.py .....                                      [ 63%]
+tests\test_readable_metadata.py ..                                       [ 63%]
+tests\test_recovery_routes.py ...........                                [ 64%]
+tests\test_reference_occurrences.py ......................               [ 67%]
+tests\test_reference_service.py ...........................              [ 70%]
+tests\test_regressions.py .................................              [ 74%]
+tests\test_reintegrate_panel.py ....                                     [ 74%]
+tests\test_reported_document_layout.py ..........                        [ 75%]
+tests\test_reported_fundamentals.py ..........                           [ 77%]
+tests\test_research_conventions.py .......................               [ 79%]
+tests\test_research_memory.py ..                                         [ 79%]
+tests\test_research_run.py .........                                     [ 80%]
+tests\test_restated_variant.py ....                                      [ 81%]
+tests\test_round4_audit.py ..                                            [ 81%]
+tests\test_round5.py .........                                           [ 82%]
+tests\test_round7.py ............................                        [ 85%]
+tests\test_round8.py .............                                       [ 87%]
+tests\test_scope_policy.py ...............                               [ 89%]
+tests\test_scope_projection.py ...                                       [ 89%]
+tests\test_service_cache.py .                                            [ 89%]
+tests\test_services.py .....                                             [ 90%]
+tests\test_source_layout_mapping.py ............                         [ 91%]
+tests\test_ttm_accumulated_scope.py ....................                 [ 94%]
+tests\test_ttm_complete_real_case.py .                                   [ 94%]
+tests\test_ttm_reported_routes.py ................                       [ 96%]
+tests\test_ui.py ................                                        [ 97%]
+tests\test_universe_review.py ......                                     [ 98%]
+tests\test_v10d_routes.py .......                                        [ 99%]
+tests\test_v9_execute.py ...                                             [ 99%]
+tests\test_validation.py ..                                              [100%]
+
+============================== warnings summary ===============================
+tests/test_accounting_controls.py::test_dependency_report_does_not_block_unrelated_indicator
+  C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo\marketdata\services\accounting_controls.py:321: DeprecationWarning: In Polars 2.0, the default behavior for `empty_as_null` will change to `False`. To keep the current behavior, explicitly set `empty_as_null=True`.
+    return analytics.explode('canonical_components').join(ids,left_on='canonical_components',right_on='canonical_id',how='inner').with_columns(pl.lit('requires_recalculation_or_restriction_at_observation_cutoff').alias('dependency_status'))
+
+tests/test_b3_total_return.py: 10 warnings
+  C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo\marketdata\services\b3_total_return.py:110: UserWarning: Sortedness of columns cannot be checked when 'by' groups provided
+    bound = events.join_asof(target, left_on="_after", right_on="date", by="provider_symbol", strategy="forward").drop("_after")
+
+tests/test_comparability_policy.py: 1 warning
+tests/test_comparative_fixes.py: 1 warning
+tests/test_documented_export_ui.py: 2 warnings
+tests/test_extraction_service.py: 1 warning
+tests/test_fundamental_continuity.py: 1 warning
+tests/test_income_attribution_scope.py: 1 warning
+tests/test_reintegrate_panel.py: 1 warning
+tests/test_reported_fundamentals.py: 1 warning
+tests/test_round7.py: 1 warning
+tests/test_scope_policy.py: 1 warning
+tests/test_ui.py: 16 warnings
+  C:\Users\hcarr\anaconda3\envs\P314\Lib\importlib\metadata\__init__.py:476: DeprecationWarning: Implicit None on return values is deprecated and will raise KeyErrors.
+    return self.metadata['Name']
+
+tests/test_documented_delivery.py::test_explicit_portable_streaming_preserves_values_formats_and_filters
+  C:\Users\hcarr\anaconda3\envs\P314\Lib\site-packages\openpyxl\worksheet\worksheet.py:581: UserWarning: In write-only mode you must add table columns manually
+    warn("In write-only mode you must add table columns manually")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================ 857 passed, 39 warnings in 197.02s (0:03:17) =================

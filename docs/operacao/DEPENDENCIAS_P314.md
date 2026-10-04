@@ -20,7 +20,7 @@ Fontes: [Plotly no PyPI](https://pypi.org/project/plotly/), [yfinance no PyPI](h
 - Corrigida a leitura UTF-8 do JSON no teste de preservação de resultados, que falhava no Windows quando o caminho incluía acentos.
 - Os dois gráficos reutilizáveis usam `width="stretch"`, substituindo o parâmetro obsoleto `use_container_width`.
 
-Evidências locais em `.test_runs/`: `p314_before_upgrade.txt`, `p314_upgrade_installed.json`, `p314_lock_resolution.json`, `p314_final_tests.log` e `p314_final_tests.xml`. Esses arquivos são ignorados pelo Git.
+As evidências locais ficavam em `.test_runs/`: `p314_before_upgrade.txt`, `p314_upgrade_installed.json`, `p314_lock_resolution.json`, `p314_final_tests.log` e `p314_final_tests.xml`, ignorados pelo Git. Saíram na limpeza de 01/10/2026 (listados em `data/maintenance/limpeza_20261001/removidos.parquet`); os resultados ficam descritos neste documento.
 
 ## Conflitos do ambiente resolvidos
 
@@ -32,7 +32,7 @@ Após a atualização do projeto, também foram corrigidos os três conflitos pr
 
 Verificação final: `python -m pip check` retornou **No broken requirements found**. Também passaram a criação de um cliente HTTP sem acesso à rede, a compressão/descompressão com zstandard e a escrita/leitura de TOML. As 66 versões do lock do projeto foram conferidas e permanecem iguais às da suíte de 709 testes aprovada anteriormente; essa suíte não foi repetida após a correção dos pacotes externos.
 
-Plano e recibo da instalação: `.test_runs/p314_conflicts_plan.json` e `.test_runs/p314_conflicts_installed.json`.
+O plano e o recibo da instalação (`.test_runs/p314_conflicts_plan.json` e `.test_runs/p314_conflicts_installed.json`) também saíram na limpeza de 01/10/2026; os resultados estão acima.
 
 ## Uso
 

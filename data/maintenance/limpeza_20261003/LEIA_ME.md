@@ -30,6 +30,8 @@ Aprovada pelo pesquisador depois da entrega v10f e da base didática v8 (commit 
 
 ## O que ficou
 
+> **Atualização (04/10/2026):** a [limpeza de 04/10/2026 (b)](../limpeza_20261004b/LEIA_ME.md) removeu também, da v10f, `reintegrado/analytical_long.parquet`, `reintegrado/partitions` e `regeneracao/integration_partitions` de `pit_completo2` e `restated_completo2`. Por isso deixam de rodar a entrega v10f (`entregar.py`), o passo de metadados da base v8 (`preparar_metadados.py`) e uma nova reintegração das rodadas v10f, listados abaixo como reproduzíveis. As saídas guardadas não mudam: o Excel v10f continua refazível, e a base v8 continua refazível a partir do `metadados_v10f.parquet` guardado. Ficam as lacunas, os manifestos, os painéis largos e `icpc09_completo2`.
+
 - **v10f:**
   - `pit_completo2` e `restated_completo2`: `regeneracao/integration_partitions` (origem da reintegração), configurações, manifestos e o painel largo da regeneração; `reintegrado` completo; lacunas;
   - `icpc09_completo2` completo;

@@ -76,7 +76,7 @@ A calibração é feita ano a ano pela razão entre a v8 e a estimativa (`estima
 
 **PRIO Forte.** O período restrito cobre a data de formação e a janela de 3 meses do retorno. Por isso as linhas vão de 31/03/2019 a 30/09/2022: são 15.
 
-**Verificação independente** (03/10/2026, com scripts próprios sobre o mesmo cache):
+**Verificação independente** (03/10/2026, com scripts próprios sobre o mesmo cache; os scripts, copiados do rascunho da sessão em 04/10/2026, estão em [verificacao_independente/](verificacao_independente/) e leem `cotahist/anos/`, que precisa ser refeito antes):
 - **Contagens:** iguais por companhia e por BDI, e iguais cotação a cotação ao diagnóstico da round4.
 - **Identificadores:** nenhum ticker ou ISIN pertence a duas companhias na aba completa (982 linhas, 486 companhias).
 - **Estimativa:** reproduzida exatamente.
@@ -111,6 +111,6 @@ As 9 recuperadas sem linhas não têm papel com 95% de presença, ou não chegam
 | `universo_v9.parquet` | as 337, com `included` atualizado e as colunas `recovered`, `review_class`, `review_decision`, `review_reason`, `reliable_start` e `reliable_end` |
 | `estimativa_impacto.csv`, `estimativa_impacto_por_ano.csv`, `calibracao_277.csv` | estimativa e calibração |
 | `resumo.json`, `manifest.json` | conferências e sha256 dos insumos, das ZIPs da COTAHIST e do script |
-| `cotahist/anos/` | cache da extração da COTAHIST (tickers das 337), que pode ser regenerado |
+| `cotahist/anos/` | cache da extração da COTAHIST (tickers das 337). Removido na [limpeza de 04/10/2026 (b)](../../maintenance/limpeza_20261004b/LEIA_ME.md). `reavaliar_60.py` o recria a partir das ZIPs, mas regrava as saídas versionadas desta tabela, inclusive `universo_v9.parquet`, lido pela configuração da base v9: confira com `git diff` |
 
 Nada do que já existia foi alterado: round5, round4, v8, v10f e a aba de referência continuam intactos.

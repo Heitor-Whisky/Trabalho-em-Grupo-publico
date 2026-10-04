@@ -11,5 +11,7 @@ Cada pasta registra uma intervenção; os relatórios anteriores não foram subs
 - `limpeza_20261002b`: linhagem duplicada e etapas intermediárias da v10d, linhagem do run v10b, Excel v10b/v10c e temporários, 19,8 GB. [LEIA_ME](limpeza_20261002b/LEIA_ME.md)
 - `limpeza_20261003`: rodada descartada, linhagem duplicada, etapas intermediárias e piloto da v10f; linhagem e partições das rodadas da v10d; temporários; 48,9 GB. [LEIA_ME](limpeza_20261003/LEIA_ME.md)
 - `limpeza_20261003b`: variantes de teste da amostra de desempenho (base, base_repeticao, novo1, novo1b, novo2 e novo2b), 28,3 GB; fica a PIT completa de validação. [LEIA_ME](limpeza_20261003b/LEIA_ME.md)
+- `limpeza_20261004`: área temporária `C:\motor_execucoes` (rodadas v10g, piloto e PIT completa de validação), depois de trazer as saídas finais da v10g para o projeto, 36,2 GB. [LEIA_ME](limpeza_20261004/LEIA_ME.md)
+- `limpeza_20261004b`: painel longo e partições das rodadas v10f, saídas das travas, pastas do exportador do Excel, caches da COTAHIST, `__pycache__` de `data/` e rascunho da sessão; cerca de 35 GB. [LEIA_ME](limpeza_20261004b/LEIA_ME.md)
 
 Organização corrente: [relatório](organizacao_projeto_20260926/RELATORIO_ORGANIZACAO.md).

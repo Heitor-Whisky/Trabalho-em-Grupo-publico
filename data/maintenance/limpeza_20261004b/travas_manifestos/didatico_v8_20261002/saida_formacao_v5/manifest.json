@@ -1,0 +1,46 @@
+{
+  "formation_dates": 60,
+  "rows": 13714,
+  "companies": 277,
+  "statements_serving_two_dates": 583,
+  "instrument_carried_rows": 775,
+  "return_status": [
+    {
+      "return_status_3m": "observed",
+      "len": 6937
+    },
+    {
+      "return_status_3m": "adjusted_close_missing_at_endpoint",
+      "len": 3744
+    },
+    {
+      "return_status_3m": "no_instrument",
+      "len": 1568
+    },
+    {
+      "return_status_3m": "observed_without_volume_at_endpoint",
+      "len": 1465
+    }
+  ],
+  "calendar_days": 4146,
+  "calendar_first": "2010-01-04",
+  "calendar_last": "2026-10-01",
+  "config": {
+    "inputs": {
+      "panel": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\exports\\v10d_20261001\\painel_fundamentos.parquet",
+      "prices": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\precos_yahoo_20261002\\precos.parquet",
+      "sources": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\precos_yahoo_20261002\\fontes.csv"
+    },
+    "output": "saida_formacao_v5",
+    "formation_start": "2011-06-30",
+    "formation_end": "2026-03-31",
+    "maximum_statement_age_days": 200,
+    "minimum_symbols_per_day": 20
+  },
+  "inputs": {
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\exports\\v10d_20261001\\painel_fundamentos.parquet": "18e414ac06b5d495eb5df94cdf3f6bf55afd87a1764d7b23e0072ec6590ed220",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\precos_yahoo_20261002\\precos.parquet": "d21d827c5afb253b27aa69f019a5dfab2e9fbc2d157d034fb6647bab92c0b08e",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\precos_yahoo_20261002\\fontes.csv": "993d22a7dceeafc7639b119aa3660b866b3816f172ab22d87d41a142652f1ce4"
+  },
+  "code": "d0154bd37cef3db184d1b4c2bf8ac33b30a668248dde940d1bb22d4202c7a9a1"
+}

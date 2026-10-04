@@ -75,6 +75,12 @@ Executada com `executar_amostra.sh v10g atual 4 4`, como processo independente d
 | Reapresentada | `restated_completo2` da v10f, sem as colunas da trilha (a v10f tinha trilha embutida) | Partições de integração e de reintegração das 277 idênticas; consolidados filtrados idênticos (painel de 15.653 linhas, 2.347.950 do painel longo, lacunas). As tabelas intermediárias da regeneração não foram guardadas na v10f. É a primeira rodada reapresentada completa com o código novo, e ela reproduz a v10f. |
 | ICPC 09 | `icpc09_completo2` da v10f | Valores idênticos, inclusive o painel largo. Só a trilha (`calculation_json`) difere em 55 companhias, na lista diagnóstica `precision_comparisons`. |
 
+**Desde 04/10/2026** o painel longo e as partições das rodadas `pit_completo2` e `restated_completo2` da v10f saíram na [limpeza de 04/10/2026 (b)](../../maintenance/limpeza_20261004b/LEIA_ME.md). As provas das linhas PIT e Reapresentada ficam só em registro:
+- **Reapresentada:** [comparacao_filtrada_restated.json](comparacao_filtrada_restated.json) e `desempenho_20261003/comparacao_v10f_v10g_restated.json`.
+- **PIT:** dois saltos, ambos registrados: v10g contra a validação `pit_completa` (`desempenho_20261003/comparacao_pit_completa_v10g.json`) e `pit_completa` contra a v10f (`desempenho_20261003/comparacao_v10f_pit_completa.json`). A `pit_completa` saiu na limpeza de 04/10/2026.
+
+`comparar_filtrado.py` passou a falhar com mensagem quando não há partições num dos lados, em vez de comparar zero linhas. A comparação ICPC 09 continua refazível.
+
 Sobre a diferença do ICPC 09:
 - **Causa provável:** a ordem de conjuntos em Python. A rodada da v10f foi lançada sem `PYTHONHASHSEED` fixo, e as rodadas com a semente fixa reproduzem a trilha célula a célula. Isso é inferido, não reproduzido.
 - **Impacto:** nenhum leitor do repositório usa essa lista.
