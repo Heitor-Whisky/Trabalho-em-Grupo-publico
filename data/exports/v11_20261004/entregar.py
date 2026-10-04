@@ -61,7 +61,15 @@ def v10g_module():
 
 def allowed_companies():
     rules = json.loads(CATALOG_V3.read_text("utf8"))["v11_changed_companies"]
-    return {**{c: "regras novas do catálogo documental v3 (E05/E07)" for c in rules}, **E06}
+    return {**{c: "regras novas do catálogo documental v3 (E05/E07)" for c in rules},
+            **{c: "regras novas de metadados de período do catálogo v3 (E07)" for c in metadata_rule_companies(ROOT)}, **E06}
+
+
+def metadata_rule_companies(root):
+    """Companies with new documentary period rules in the metadata catalog v3 (E07; applied at each observation cutoff)."""
+    old = {r["rule_id"] for r in json.loads((root / "data/audits/v10b_20260930/documentary_metadata_v2.json").read_text("utf8"))["rules"]}
+    new = json.loads((root / "data/audits/v11_20261004/documentary_metadata_v3.json").read_text("utf8"))["rules"]
+    return sorted({r["match"]["company_id"] for r in new if r["rule_id"] not in old})
 
 
 def observation_columns(f, base):

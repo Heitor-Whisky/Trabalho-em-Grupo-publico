@@ -304,3 +304,18 @@ def test_preparation_with_every_v9_key(formation):
     changes = out["mudancas_winsorizacao"]
     assert set(changes["suffix"]) == {"_winsor", "_winsor_w25"} and (changes.filter(pl.col("population") == "realized_returns")["values_changed"] == 0).all()
     assert result["summary"]["maturity_basis"] == "formation_eligible" and result["summary"]["company_coverage"]["companies"] == 7
+
+
+def test_company_period_sector_overrides_registry_sector_inside_the_period(formation):
+    """v11 (E12-07, general rule): a company_periods entry may carry the documented sector of the period (FCA in force), used
+    instead of the current registry sector for the rows of the period, before the macro-sector mapping."""
+    period = dict(company_id="B", start="2020-06-30", end="2023-01-06", sector="Energia Elétrica", sector_evidence="FCA vigente no período")
+    config = preparation_config(formation, "formacao", output="base_setor", company_periods=[period])
+    estimation_preparation.execute(config)
+    base = tables(formation / "base_setor")["base_principal"]
+    b = base.filter(pl.col("company_id") == "B")
+    assert b.height and set(b["sector"].to_list()) == {"Energia Elétrica"} and set(b["macro_sector"].to_list()) == {"Utilidades"}
+    assert set(base.filter(pl.col("company_id") == "D")["sector"].to_list()) <= {"Alimentos"}  # other companies keep the registry sector
+    with pytest.raises(ValueError):
+        estimation_preparation.execute(preparation_config(formation, "formacao", output="base_setor_ruim",
+                                                          company_periods=[dict(period, sector="Setor sem macro")]))

@@ -400,3 +400,22 @@ def test_previous_statement_is_older_known_and_within_age():
     a = prev.filter(pl.col("company_id") == "A").row(0, named=True)
     assert a["reference_date"] == "2022-03-31" and "instrument_id" not in prev.columns
     assert prev.filter(pl.col("company_id") == "C").height == 0  # its only statement is the chosen one
+
+
+def test_liquidity_volumes_from_b3_replace_provider_volume_only_for_liquidity():
+    """v11 (E14): presence and mean volume of the liquidity filter from the B3 trades (COTAHIST), prices untouched."""
+    from marketdata.services.formation_panel import b3_liquidity_prices
+    p = v6_prices().filter(pl.col("provider_symbol") != "^BVSP")
+    cal = market_calendar(p, 1)
+    gap = [d for d in cal["date"].to_list() if date(2021, 6, 1) <= d <= date(2021, 7, 30)]
+    # The provider reports zero volume on AAA3 for two months while the B3 had trades in every session.
+    yahoo = p.with_columns(pl.when((pl.col("provider_symbol") == "AAA3.SA") & pl.col("date").is_in(gap)).then(0).otherwise(pl.col("volume")).alias("volume"))
+    b3 = p.select("provider_symbol", "date", (pl.col("close") * pl.col("volume")).cast(pl.Float64).alias("financial_volume"))
+    policy, dates = {"minimum_presence": 0.95, "minimum_coverage": 1.0}, [date(2022, 3, 31)]
+    a_y = yahoo_liquidity(v6_candidates(), yahoo, cal, dates, policy).filter(pl.col("ticker") == "AAA3").row(0, named=True)
+    a_b = yahoo_liquidity(v6_candidates(), b3_liquidity_prices(yahoo, b3), cal, dates, policy).filter(pl.col("ticker") == "AAA3").row(0, named=True)
+    assert not a_y["liquidity_95"] and a_b["liquidity_95"] and a_b["presence"] == 1.0
+    assert abs(a_b["mean_daily_volume"] - 1000.0) < 1e-9  # close = 1 and volume = R$ traded on the B3
+    swapped = b3_liquidity_prices(p, b3.filter(pl.col("provider_symbol") != "BBB4.SA"))
+    assert swapped.filter(pl.col("provider_symbol") == "BBB4.SA")["volume"].sum() == 0  # no B3 trade, not traded
+    assert swapped.sort("provider_symbol", "date")["adjusted_close"].equals(p.sort("provider_symbol", "date")["adjusted_close"])

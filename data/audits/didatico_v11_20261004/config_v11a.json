@@ -1410,13 +1410,17 @@
       "company_id": "BR_CVM_027740",
       "start": "2015-03-31",
       "end": "2023-01-06",
-      "reason": "PRIO Forte (ex-Dommo/OGX Petróleo): só o período listado como OGSA3/DMMO3 (round14)"
+      "reason": "PRIO Forte (ex-Dommo/OGX Petróleo): só o período listado como OGSA3/DMMO3 (round14)",
+      "sector": "Petróleo e Gás",
+      "sector_evidence": "PRIO Forte: setor do cadastro igual ao do FCA no período (verificação do E12)"
     },
     {
       "company_id": "BR_CVM_015423",
       "start": "2020-06-30",
       "end": "2024-12-10",
-      "reason": "Atom Empreendimentos e Participações (ATOM3; depois Fictor Alimentos/FASA): só o regime de educação e publicações financeiras (exercícios 2019-2024, receita de venda >= 88,9% da receita total por exercício); start na primeira formação cuja demonstração (ITR 1T20, entregue em 25/05/2020) tem TTM, ativo médio e comparativo inteiros em 2019 ou depois; end no último pregão antes da cisão da Atom Educação e da alienação de controle à Fictor (11/12/2024). Ficam fora a Inepar Telecom (até 30/03/2017), a mesa proprietária de 2017-2018 (atividade financeira preponderante) e o regime Fictor (E12, revisão v11)."
+      "reason": "Atom Empreendimentos e Participações (ATOM3; depois Fictor Alimentos/FASA): só o regime de educação e publicações financeiras (exercícios 2019-2024, receita de venda >= 88,9% da receita total por exercício); start na primeira formação cuja demonstração (ITR 1T20, entregue em 25/05/2020) tem TTM, ativo médio e comparativo inteiros em 2019 ou depois; end no último pregão antes da cisão da Atom Educação e da alienação de controle à Fictor (11/12/2024). Ficam fora a Inepar Telecom (até 30/03/2017), a mesa proprietária de 2017-2018 (atividade financeira preponderante) e o regime Fictor (E12, revisão v11).",
+      "sector": "Emp. Adm. Part. - Sem Setor Principal",
+      "sector_evidence": "Atom/Fictor: FCA de 2017 v6 (14/07/2017) a 2024 v2 (20/12/2024), 'Emp. Adm. Part. - Sem Setor Principal' (E12, fontes/ e verificacao.json); o cadastro atual diz 'Emp. Adm. Part. - Alimentos' (regime Fictor)"
     }
   ],
   "recovered_company": true,

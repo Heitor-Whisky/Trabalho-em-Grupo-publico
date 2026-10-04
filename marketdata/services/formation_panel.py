@@ -6,7 +6,9 @@ quarter computed from daily provider prices. Only information dated on or before
 formation date is used; the return window starts on the next trading day. Optional
 ``inputs.return_corrections`` replaces audited windows by the B3 total return; with a
 ``correction_type`` column (v11) it also suspends windows or replaces them by a documented
-reconstruction (``apply_return_corrections``).
+reconstruction (``apply_return_corrections``). Optional ``inputs.liquidity_volumes`` (v11)
+measures the liquidity filter (presence and mean volume) on the B3 trades of each candidate
+instead of the provider volume (``b3_liquidity_prices``); prices and returns are unchanged.
 """
 import argparse
 from datetime import date, timedelta
@@ -580,8 +582,21 @@ def with_supplementary(prices, supplementary, calendar):
                      how="diagonal_relaxed")
 
 
+def b3_liquidity_prices(prices, volumes):
+    """Prices for the liquidity measures only (v11, inputs.liquidity_volumes): each symbol's B3 financial volume of the session
+    (COTAHIST of the candidate's lineage) as volume and close = 1, so that close x volume is the R$ traded on the B3; a session
+    without a B3 trade has volume 0 (not traded) whatever the provider reports. The adjusted close (coverage) is the provider's;
+    prices, endpoints and returns of the formation are not touched."""
+    v = volumes.select("provider_symbol", "date", pl.col("financial_volume").cast(pl.Float64).alias("_v"))
+    if v.select("provider_symbol", "date").is_duplicated().any():
+        raise ValueError("Volume da B3 repetido para o mesmo símbolo e pregão")
+    return (prices.join(v, on=["provider_symbol", "date"], how="left")
+            .with_columns(pl.col("_v").fill_null(0.0).cast(prices.schema["volume"]).alias("volume"), pl.lit(1.0).cast(prices.schema["close"]).alias("close"))
+            .drop("_v"))
+
+
 def assemble(panel, prices, dates, maximum_age_days, minimum_symbols, sources=None, candidates=None, policy=None, benchmark_symbol=None, extras=None,
-             flag_horizon=False, risk_free=None, supplementary=None, corrections=None, correction_source=None):
+             flag_horizon=False, risk_free=None, supplementary=None, corrections=None, correction_source=None, liquidity_volumes=None):
     benchmark = None
     if benchmark_symbol:
         benchmark = prices.filter(pl.col("provider_symbol") == benchmark_symbol)
@@ -600,7 +615,8 @@ def assemble(panel, prices, dates, maximum_age_days, minimum_symbols, sources=No
     if candidates is not None:
         # Instrument and liquidity measured at the formation date from provider bars; the
         # statement-time attributes of the v10d panel stay under a v10d_ prefix.
-        measures = yahoo_liquidity(candidates, prices, calendar, dates, policy or {})
+        liquidity_prices = prices if liquidity_volumes is None else b3_liquidity_prices(prices, liquidity_volumes)
+        measures = yahoo_liquidity(candidates, liquidity_prices, calendar, dates, policy or {})
         selection = select_instruments(measures, formation.select(KEY), policy or {})
         collide = [c for c in formation.columns if c in set(selection.columns) - set(KEY)] + ["instrument_carried_from"]
         formation = formation.rename({c: "v10d_" + c for c in dict.fromkeys(MARKET + collide)}).join(selection, on=KEY, how="left", validate="1:1")
@@ -645,7 +661,8 @@ def execute(config_path):
     out = resolve(cfg["output"])
     if (out / "manifest.json").exists():
         raise ValueError("Output exists; choose a new directory")
-    inputs = {k: resolve(cfg["inputs"][k]) for k in ["panel", "prices", "sources", "candidates", "risk_free", "supplementary_prices", "return_corrections"]
+    inputs = {k: resolve(cfg["inputs"][k]) for k in ["panel", "prices", "sources", "candidates", "risk_free", "supplementary_prices", "return_corrections",
+                                                     "liquidity_volumes"]
               if k in cfg["inputs"]}
     panel = pl.read_parquet(inputs["panel"])
     prices = pl.read_parquet(inputs["prices"])
@@ -668,7 +685,8 @@ def execute(config_path):
                                          candidates=candidates, policy=policy, benchmark_symbol=cfg.get("benchmark_symbol"), extras=extras,
                                          flag_horizon=bool(cfg.get("flag_beyond_panel_horizon")),
                                          risk_free=(pl.read_parquet(inputs["risk_free"]).rename({cfg["risk_free_rate_column"]: "rate"}) if "risk_free" in inputs else None),
-                                         supplementary=supplementary, corrections=corrections, correction_source=correction_source)
+                                         supplementary=supplementary, corrections=corrections, correction_source=correction_source,
+                                         liquidity_volumes=pl.read_parquet(inputs["liquidity_volumes"]) if "liquidity_volumes" in inputs else None)
     out.mkdir(parents=True)
     merged.write_parquet(out / "painel_formacao.parquet", compression="zstd")
     if cfg.get("statement_fallback"):
@@ -716,6 +734,7 @@ def execute(config_path):
                **({"beyond_panel_reference_horizon_dates": sorted(str(d) for d in merged.filter(pl.col("beyond_panel_reference_horizon"))["formation_date"].unique().to_list())}
                   if cfg.get("flag_beyond_panel_horizon") else {}),
                **({"return_corrections_applied": int(merged["return_correction_3m"].is_not_null().sum())} if corrections is not None else {}),
+               **({"liquidity_volume_source": "b3_cotahist_financial_volume (inputs.liquidity_volumes)"} if "liquidity_volumes" in inputs else {}),
                **({"return_corrections_by_type": merged.filter(pl.col("return_correction_type_3m").is_not_null()).group_by("return_correction_type_3m").len()
                    .sort("return_correction_type_3m").to_dicts()} if corrections is not None and "correction_type" in corrections.columns else {}),
                "config": cfg, "inputs": {str(p): compute_file_sha256(p) for p in inputs.values()}, "code": compute_file_sha256(Path(__file__))}

@@ -1,5 +1,5 @@
 {
-  "signature": "6427e3fa14577384e0f0adfc31f5c7a497c8793b1c6662b698e0dcebf9254299",
+  "signature": "d63d42f32dc49bdb5f8934bdcd0837a9046a0d1ed64460b042b0b639bfdc8328",
   "inputs": {
     "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\formacao_v8_20261002\\resultado\\painel_formacao.parquet": "1a2c61dba4b3602cd03cb656338ae13d0374b739f085de3b431a62d791a9f4d1",
     "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\didatico_v8_20261002\\metadados_v10f.parquet": "63cff4f358f3ba341c863be75c9b23903713110bbeef0271ce6ef7ac9042116f",
@@ -9,7 +9,7 @@
     "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\exports\\mestrado_didatico_v7_20261002\\base_principal.parquet": "a8f67f7f7e31d10b0ff18c3dab6648dfa595d95550d147b05eb160a112fe245d"
   },
   "configuration_sha256": "902d6e5b08bafb9de5dfb0791003f25afd6a2b5dc957c8468524f6a5952d7ae4",
-  "code_sha256": "72c6cd5d761bf8aaa42da26ccf9293f2ee94682283d3b61bb103f426b0d32445",
+  "code_sha256": "f494cc97db81b0d5f51904a16ba87d0868d677a1cd200192433d87d28c5efb03",
   "summary": {
     "observations": 7380,
     "companies": 230,

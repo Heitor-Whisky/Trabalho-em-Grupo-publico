@@ -10,6 +10,8 @@ Nada da aba, do round5 ou da round14 é alterado: esta pasta acrescenta linhas.
 - Saídas: selecao_v11.parquet (esquema de round14/selecao_335.parquet: as 335 intactas mais as 32), universo_v11.parquet
   (esquema de round14/universo_v9.parquet mais new_v11 e review_round15: as 337 intactas mais as 32) e motivos_v11.csv
   (motivo original e motivo na v11 de cada companhia nova). ADH e Habitasul seguem com a decisão da round14 e do tema E11.
+- mantidas_fora_v11.csv: revisões da v11 que deixam a companhia fora (E11: Brisanet, Notre Dame Intermédica e Vitru, pela regra
+  escrita; Habitasul, presença do HBTS5 medida, 0 linhas mesmo reclassificada; ADH, decisão da round14).
 - Fictor (BR_CVM_015423, Atom Empreendimentos e Participações no período): o tema E12, verificado, recupera só o regime Atom
   (company_periods.json: 2020-06-30 a 2024-12-10, aplicado na base didática como o período da PRIO Forte). A linha dela no universo
   passa a registrar a decisão da v11 (included, review_decision, reliable_start/end, review_round15) e ela entra na seleção.
@@ -27,6 +29,28 @@ ROUND14 = ROOT / "data/research/round14"
 NEW = ROOT / "data/audits/revisao_exclusoes_v9_20261004/universo_inicial/exclusoes_historico_injustificadas.csv"
 REFERENCE = ROOT / "data/research/round5/companies_reference.parquet"
 E12 = ROOT / "data/audits/revisao_v11_20261004/evidencias/E12_fictor_atom"
+E11 = ROOT / "data/audits/revisao_v11_20261004/evidencias/E11_universo_cadastro_hbts"
+
+
+def kept_out(uni):
+    """Revisions of the v11 that leave a company outside (E11 and round14): near-pass companies (written rule, successions only
+    inside 2011-2025 and between the same CNPJ), Habitasul (presence measured) and Advanced Digital Health (round14)."""
+    r = {i["company_id"]: i for i in json.loads((E11 / "resultado.json").read_text("utf8"))["itens"] if i["company_id"].startswith("BR_CVM_")}
+    near = pl.read_csv(E11 / "quase_aprovadas.csv", infer_schema_length=0)
+    rows = [dict(company_id=x["company_id"], name=x["empresa"], tema="E11 (quase-aprovada)", decisao_v11=x["decisao"],
+                 motivo=r[x["company_id"]]["decisao"], detalhe=x["mudanca_de_criterio_necessaria"]) for x in near.iter_rows(named=True)]
+    hb = pl.read_csv(E11 / "habitasul_presenca.csv", infer_schema_length=0).with_columns(pl.col("presenca").cast(pl.Float64))
+    window = pl.read_csv(E11 / "habitasul_presenca_janela_formacao.csv", infer_schema_length=0)
+    best = window.select([c for c in window.columns if "presenca" in c]).with_columns(pl.all().cast(pl.Float64)).max().row(0)
+    rows.append(dict(company_id="BR_CVM_003298", name="Habitasul", tema="E11 (medição do HBTS5)", decisao_v11="registrar",
+                     motivo=r["BR_CVM_003298"]["decisao"],
+                     detalhe=f"presença anual do HBTS5 em 2011-2025 de {hb['presenca'].min():.1%} a {hb['presenca'].max():.1%}; na janela da liquidez, máximo {max(best):.1%}"))
+    adh = uni.filter(pl.col("company_id") == "BR_CVM_021725").row(0, named=True)
+    rows.append(dict(company_id=adh["company_id"], name=adh["name"], tema="round14 (continuidade)", decisao_v11=adh["review_decision"],
+                     motivo=adh["review_reason"], detalhe="sem revisão nova na v11"))
+    return pl.DataFrame(rows)
+
+
 LIMIT = "filing_date_from_stored_CVM_metadata_not_reference_date; no_intraday_timestamp; no_missing_versions_reconstruction"
 REASON = {"already_meets_with_2011_2024_sources": ("recovered_round15_dfp_count", "historico_corrigido",
                                                    "Correção comprovada: a aba omitiu os DFP de 2011 e de 2020; pela contagem oficial a companhia já tinha 5 anos de ITR e de DFP entre 2011 e 2024."),
@@ -112,11 +136,12 @@ def main():
                "anos_itr_extraidos", "anos_dfp_extraidos", "review_class", "review_reason").with_columns(
         pl.col("itr_years").list.join(","), pl.col("dfp_years").list.join(",")).pipe(
         lambda m: pl.concat([m, pl.DataFrame(period_motives, schema=m.schema)])).sort("review_class", "company_id").write_csv(O / "motivos_v11.csv")
+    kept_out(uni).write_csv(O / "mantidas_fora_v11.csv")
     manifest = {"selecao": selection.height, "universo": universe.height, "novas": add.height, "recuperadas_por_periodo": period_ids,
                 "por_classe": add.group_by("review_class").len().sort("review_class").to_dicts(),
                 "inputs": {str(p.relative_to(ROOT)): compute_file_sha256(p) for p in [ROUND14 / "selecao_335.parquet", ROUND14 / "universo_v9.parquet", NEW, REFERENCE,
                                                                                  E12 / "company_periods.json", E12 / "verificacao.json"]},
-                "outputs": {n: compute_file_sha256(O / n) for n in ["selecao_v11.parquet", "universo_v11.parquet", "motivos_v11.csv"]},
+                "outputs": {n: compute_file_sha256(O / n) for n in ["selecao_v11.parquet", "universo_v11.parquet", "motivos_v11.csv", "mantidas_fora_v11.csv"]},
                 "code": compute_file_sha256(Path(__file__))}
     (O / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf8")
     print(json.dumps({k: manifest[k] for k in ["selecao", "universo", "novas", "recuperadas_por_periodo", "por_classe"]}, ensure_ascii=False))

@@ -4,6 +4,9 @@ Executar da raiz: python data/audits/revisao_v11_20261004/alertas/montar_alertas
 - E13 (eventos societários com data_evento_economico por fonte primária): alertas_comparabilidade.csv do tema, mais as linhas que o
   verificador acrescentou (verificacao.json: alertas_corrigidos; a Cosan Logística na incorporação da ALL, EVT023). Sem verificacao.json o script falha, salvo com --provisorio
   (só para testar a preparação; a saída leva o sufixo _provisorio);
+- E13b (ampliação da curadoria: aquisições no trimestre de saltos de ativo, reorganizações e desinvestimentos, e as companhias novas
+  da v11), com as correções de linha do seu verificador. Uma linha alcançada por mais de um evento fica com as duas bandeiras (ou), a
+  data econômica mais recente e todos os eventos, como no E13 (sobreposicoes.csv do E13b);
 - E06 (a), verificado: herança do individual na observação com evento societário dentro das janelas de TTM, crescimento ou ativo
   médio: TIM (incorporação da Cozani em 01/04/2023; formação 2024-06-30, só o nível: o ativo de 12 meses antes é o individual
   com a Cozani ainda controlada, 5,5% abaixo do consolidado) e Rio Paranapanema (incorporação da controlada em dez/2023;
@@ -38,36 +41,86 @@ E06_ROWS = [
 ]
 
 
+FLAGS = ["quebra_comparabilidade_crescimento", "quebra_comparabilidade_nivel", "evento_conhecido_na_formacao"]
+THEMES = {"E13": E13, "E13b": E13.parent / "E13b_eventos_comparabilidade_ampliacao"}
+
+
+def theme_rows(theme, provisional):
+    """Alert rows of a theme with its verifier's row corrections (acrescentar, retirar, mudar); refuted 'alertar' items fail."""
+    folder = THEMES[theme]
+    base = pl.read_csv(folder / "alertas_comparabilidade.csv", infer_schema_length=0).with_columns(pl.col("origem").fill_null(theme))
+    verification = folder / "verificacao.json"
+    if not verification.exists():
+        if provisional:
+            return base, False
+        raise SystemExit(f"{theme} sem verificacao.json; use --provisorio só para testar")
+    v = json.loads(verification.read_text("utf8"))
+    refuted = [i["id"] for i in v["itens"] if i["veredito"] == "refutado" and i["decisao_final"] == "alertar"]
+    if refuted:
+        raise SystemExit(f"{theme}: item refutado marcado para alertar: {refuted}")
+    for c in v.get("alertas_corrigidos", []):
+        key = (pl.col("company_id") == c["company_id"]) & (pl.col("formation_date") == c["formation_date"])
+        values = {k: (str(x) if isinstance(x, bool) else x) for k, x in c.items() if k in base.columns}
+        if c["acao"] == "acrescentar":
+            if base.filter(key).height:
+                raise SystemExit(f"{theme}: linha acrescentada pelo verificador já existe: {c['company_id']} {c['formation_date']}")
+            base = pl.concat([base, pl.DataFrame([values | {"origem": f"{theme}_verificador"}]).with_columns(pl.all().cast(pl.String))], how="diagonal_relaxed")
+        elif c["acao"] == "retirar":
+            if base.filter(key).height != 1:
+                raise SystemExit(f"{theme}: linha a retirar ausente: {c['company_id']} {c['formation_date']}")
+            base = base.filter(~key)
+        elif c["acao"] == "mudar":
+            if base.filter(key).height != 1 and theme == "E13b" and (c["company_id"], c["formation_date"]) in overlaps():
+                continue  # row of E13 reached by an E13b event: joined by merge_overlaps through sobreposicoes.csv
+            if base.filter(key).height != 1:
+                raise SystemExit(f"{theme}: linha a mudar ausente: {c['company_id']} {c['formation_date']}")
+            base = base.with_columns([pl.when(key).then(pl.lit(None if x is None else str(x), pl.String)).otherwise(pl.col(k)).alias(k)
+                                      for k, x in values.items() if k not in KEY + ["origem"]] + [pl.when(key).then(pl.lit(f"{theme}_verificador")).otherwise(pl.col("origem")).alias("origem")])
+        else:
+            raise SystemExit(f"{theme}: ação desconhecida {c['acao']}")
+    return base, True
+
+
+def overlaps():
+    o = pl.read_csv(THEMES["E13b"] / "sobreposicoes.csv", infer_schema_length=0)
+    return set(zip(o["company_id"], o["formation_date"]))
+
+
+def merge_overlaps(alerts):
+    """A row reached by more than one event keeps both flags (or), the latest economic date and every event, as in E13."""
+    text = [c for c in alerts.columns if c not in KEY + FLAGS + ["data_evento_economico"]]
+    return alerts.sort(KEY + ["data_evento_economico"]).group_by(KEY, maintain_order=True).agg(
+        *[pl.col(c).any() for c in FLAGS], pl.col("data_evento_economico").max(),
+        *[pl.col(c).drop_nulls().unique(maintain_order=True).str.join(" | ").alias(c) for c in text],
+        pl.len().alias("_n"))
+
+
 def main():
     marco, provisional = sys.argv[1], "--provisorio" in sys.argv[2:]
-    base = pl.read_csv(E13 / "alertas_comparabilidade.csv", infer_schema_length=0)
-    verification = E13 / "verificacao.json"
-    corrections = []
-    if verification.exists():
-        v = json.loads(verification.read_text("utf8"))
-        corrections = v.get("alertas_corrigidos", [])
-        refuted = [i["id"] for i in v["itens"] if i["veredito"] == "refutado" and i["decisao_final"] == "alertar"]
-        if refuted:
-            raise SystemExit(f"E13: item refutado marcado para alertar: {refuted}")
-    elif not provisional:
-        raise SystemExit("E13 sem verificacao.json; use --provisorio só para testar")
-    if any(c["acao"] != "acrescentar" for c in corrections):
-        raise SystemExit("E13: correção de linha do verificador que não é acréscimo (retirar/mudar): tratar à mão")
-    if corrections:  # rows the verifier added (E13: Cosan Logística, EVT023)
-        added = pl.DataFrame([{k: (str(v) if isinstance(v, bool) else v) for k, v in c.items() if k in base.columns} | {"origem": "E13_verificador"}
-                              for c in corrections], infer_schema_length=None).with_columns(pl.all().cast(pl.String))
-        if added.join(base, on=KEY, how="semi").height:
-            raise SystemExit("E13: linha acrescentada pelo verificador já existe")
-        base = pl.concat([base, added], how="diagonal_relaxed")
+    parts, verified = [], {}
+    for theme in THEMES:
+        rows, verified[theme] = theme_rows(theme, provisional)
+        parts.append(rows)
     e06 = pl.DataFrame([dict(company_id=c, formation_date=f, quebra_comparabilidade_crescimento=str(g), quebra_comparabilidade_nivel=str(n),
                              evento_societario=t, data_evento_economico=d, reference_date=r, evento_ids=i, datas_eventos_economicos=d,
                              data_conhecimento_evento=k, evento_conhecido_na_formacao="True", origem="E06_v11")
                         for c, f, r, g, n, t, d, k, i in E06_ROWS])
-    clash = base.join(e06.select(KEY), on=KEY, how="semi")
-    if clash.height:
-        raise SystemExit(f"linha de alerta do E06 já está no E13: {clash.select(KEY).rows()}")
-    alerts = pl.concat([base, e06], how="diagonal_relaxed").with_columns(
-        *[pl.col(c).str.to_lowercase().eq("true") for c in ["quebra_comparabilidade_crescimento", "quebra_comparabilidade_nivel", "evento_conhecido_na_formacao"]])
+    # Events of E13b that reach a row E13 already alerts (sobreposicoes.csv): joined to that row by merge_overlaps.
+    over = pl.read_csv(THEMES["E13b"] / "sobreposicoes.csv", infer_schema_length=0)
+    refs = parts[0].select(KEY + ["reference_date"])
+    over = over.join(refs, on=KEY, how="left").select(
+        KEY + ["quebra_comparabilidade_crescimento", "quebra_comparabilidade_nivel", "evento_societario", "data_evento_economico", "reference_date",
+               pl.col("evento_id").alias("evento_ids"), pl.col("data_evento_economico").alias("datas_eventos_economicos"),
+               pl.lit("True").alias("evento_conhecido_na_formacao"), pl.lit("E13b_sobreposicao").alias("origem")])
+    if over["reference_date"].null_count():
+        raise SystemExit("sobreposição do E13b sem a linha correspondente do E13")
+    alerts = pl.concat(parts + [over, e06], how="diagonal_relaxed").with_columns(*[pl.col(c).str.to_lowercase().eq("true") for c in FLAGS])
+    references = alerts.group_by(KEY).agg(pl.col("reference_date").n_unique().alias("_r")).filter(pl.col("_r") > 1)
+    if references.height:
+        raise SystemExit(f"eventos da mesma linha com demonstrações diferentes: {references.select(KEY).rows()[:5]}")
+    overlaps = alerts.filter(alerts.select(KEY).is_duplicated()).select(KEY).unique().height
+    alerts = merge_overlaps(alerts).drop("_n")
+    provisional = provisional and not all(verified.values())
     panel = pl.read_parquet(FORMATIONS[marco] / "painel_formacao.parquet", columns=KEY + ["reference_date"]).with_columns(
         pl.col("formation_date").cast(pl.String), pl.col("reference_date").cast(pl.String).alias("_panel_reference"))
     kept = alerts.join(panel.drop("reference_date"), on=KEY, how="inner").sort(KEY)
@@ -78,14 +131,15 @@ def main():
     if other.height:
         raise SystemExit(f"alerta para outra demonstração que a do painel do marco: {other.select(KEY + ['reference_date', '_panel_reference']).rows()[:5]}")
     kept = kept.drop("_panel_reference", "reference_date", "ticker", "included_main_v9", strict=False)  # panel columns or v9-only notes
-    suffix = "_provisorio" if provisional and not verification.exists() else ""
+    suffix = "_provisorio" if provisional else ""
     target = O / f"alertas_comparabilidade_{marco}{suffix}.csv"
     kept.write_csv(target)
-    summary = {"marco": marco, "provisorio": bool(suffix), "linhas": kept.height, "fora_do_painel_do_marco": alerts.height - kept.height,
+    summary = {"marco": marco, "provisorio": bool(suffix), "temas_verificados": verified, "linhas": kept.height, "linhas_com_mais_de_um_evento": overlaps,
+               "fora_do_painel_do_marco": alerts.height - kept.height,
                "por_origem": {r["origem"]: r["len"] for r in kept.group_by("origem").len().sort("origem").iter_rows(named=True)},
                "crescimento": int(kept["quebra_comparabilidade_crescimento"].sum()), "nivel": int(kept["quebra_comparabilidade_nivel"].sum()),
-               "inputs": {str(p.relative_to(ROOT)): compute_file_sha256(p) for p in [E13 / "alertas_comparabilidade.csv", FORMATIONS[marco] / "painel_formacao.parquet"]
-                          + ([verification] if verification.exists() else [])},
+               "inputs": {str(p.relative_to(ROOT)): compute_file_sha256(p) for p in [FORMATIONS[marco] / "painel_formacao.parquet"]
+                          + [f / n for f in THEMES.values() for n in ["alertas_comparabilidade.csv", "verificacao.json"] if (f / n).exists()]},
                "output_sha256": compute_file_sha256(target), "code": compute_file_sha256(Path(__file__))}
     (O / f"resumo_comparabilidade_{marco}{suffix}.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf8")
     print(json.dumps({k: v for k, v in summary.items() if k != "inputs"}, ensure_ascii=False, indent=1))

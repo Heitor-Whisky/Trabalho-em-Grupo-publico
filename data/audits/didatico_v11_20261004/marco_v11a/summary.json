@@ -153,7 +153,7 @@
     },
     {
       "scenario": "sem_quebra_comparabilidade",
-      "observations": 8635,
+      "observations": 8497,
       "companies": 277,
       "reference_first": "2012-09-30",
       "reference_last": "2026-03-31"
@@ -241,7 +241,7 @@
   "company_periods_rows_outside": 11,
   "window_alert_rows": 802,
   "feature_knowledge": "available_by_signal",
-  "comparability_alert_rows": 87,
+  "comparability_alert_rows": 205,
   "value_corrections_rows": 2,
   "return_suspended_rows": 92,
   "rows_by_price_source": {

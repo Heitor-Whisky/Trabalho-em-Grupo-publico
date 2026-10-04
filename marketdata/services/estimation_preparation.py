@@ -5,7 +5,7 @@ features using significance. Original panel values remain in the audit table.
 
 Optional keys of the v9 review, each absent by default (earlier configurations reproduce their
 outputs): winsorization.population, maturity_basis, return_timing_columns, inputs.window_alerts
-(+ window_alerts), revenue_growth_period (+ inputs.documents), company_coverage, company_periods
+(+ window_alerts), revenue_growth_period (+ inputs.documents), company_coverage, company_periods (v11: optional documented sector of the period, used before the macro-sector)
 and recovered_company.
 
 Optional keys of the v11 review, also absent by default: feature_knowledge ("available_by_signal":
@@ -904,6 +904,12 @@ def execute(config_path):
     registry=pl.read_parquet(inputs['registry']).select(pl.col('internal_company_id').alias('company_id'),pl.col('setor_atividade_cvm').alias('sector'),pl.col('codigo_cvm').alias('cvm_code'),'cnpj_digits').to_pandas()
     registry=registry.drop_duplicates('company_id')
     panel=panel.merge(registry,on='company_id',validate='many_to_one',how='left')
+    for p in cfg.get('company_periods') or []:  # v11: documented sector of the period (FCA in force) instead of the current registry sector
+        if p.get('sector'):
+            day=pd.to_datetime(panel[cfg['signal_column']]);inside=panel.company_id.eq(p['company_id'])
+            if p.get('start'):inside&=day.ge(pd.Timestamp(p['start']))
+            if p.get('end'):inside&=day.le(pd.Timestamp(p['end']))
+            panel.loc[inside,'sector']=p['sector']
     groups=cfg.get('sector_groups')
     if groups:panel[groups['column']]=sector_groups(panel.sector,groups)
     if cfg.get('gretl_export'):

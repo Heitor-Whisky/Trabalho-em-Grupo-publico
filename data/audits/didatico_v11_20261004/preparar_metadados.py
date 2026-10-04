@@ -5,7 +5,7 @@ Mesmo procedimento da v9 (data/audits/didatico_v9_20261003/preparar_metadados.py
 data/audits/desempenho_20261003/locais.json): uma leitura em fluxo, filtrada pelas variáveis das configurações v9 e v11. Nada é
 recalculado.
 Trava contra a v10g (data/audits/didatico_v9_20261003/metadados_v10g.parquet): nas chaves da v10g, toda linha que muda tem de ser
-de uma companhia com mudança contábil documentada na v11 (CHANGED: regras novas do catálogo v3, temas E05 e E07; inventário e escopo
+de uma companhia com mudança contábil documentada na v11 (regras novas do catálogo v3, temas E05 e E07, de controles e de metadados de período; inventário e escopo
 do E06). As companhias novas (32 da round15 e a Fictor) só têm chaves novas.
 Saída: metadados_v11.parquet e resumo_metadados.json (linhas alteradas por companhia e por coluna).
 """
@@ -34,6 +34,13 @@ def dependencies(feature):
     return [feature["source"]] + ([feature["denominator"]] if "denominator" in feature else []) + feature.get("dependencies", [])
 
 
+def metadata_rule_companies(root):
+    """Companies with new documentary period rules in the metadata catalog v3 (E07; applied at each observation cutoff)."""
+    old = {r["rule_id"] for r in json.loads((root / "data/audits/v10b_20260930/documentary_metadata_v2.json").read_text("utf8"))["rules"]}
+    new = json.loads((root / "data/audits/v11_20261004/documentary_metadata_v3.json").read_text("utf8"))["rules"]
+    return sorted({r["match"]["company_id"] for r in new if r["rule_id"] not in old})
+
+
 def main():
     needed = set()
     for config in sorted(ROOT.glob("examples/prepare_didactic_panel_v9*.json")) + sorted(ROOT.glob("examples/prepare_didactic_panel_v11*.json")):
@@ -55,7 +62,8 @@ def main():
     diff = joined.filter(pl.any_horizontal([pl.col(c).ne_missing(pl.col(c + "__v11")) for c in compared]))
     changed = {c: int(joined.filter(pl.col(c).ne_missing(pl.col(c + "__v11"))).height) for c in compared}
     rules = sorted(json.loads(CATALOG_V3.read_text("utf8"))["v11_changed_companies"])
-    allowed = {**{c: "regras novas do catálogo v3 (E05/E07)" for c in rules}, **E06}
+    allowed = {**{c: "regras novas do catálogo v3 (E05/E07)" for c in rules},
+               **{c: "regras novas de metadados de período do catálogo v3 (E07)" for c in metadata_rule_companies(ROOT)}, **E06}
     by_company = diff.group_by("company_id").agg(pl.len().alias("linhas"), pl.col("variable").unique().sort().alias("variaveis")).sort("company_id")
     unexpected = by_company.filter(~pl.col("company_id").is_in(list(allowed)))
     new = meta.join(previous.select(KEY), on=KEY, how="anti")

@@ -1,20 +1,29 @@
 {
   "marco": "v11a",
   "provisorio": false,
-  "linhas": 121,
-  "fora_do_painel_do_marco": 26,
+  "temas_verificados": {
+    "E13": true,
+    "E13b": true
+  },
+  "linhas": 291,
+  "linhas_com_mais_de_um_evento": 1,
+  "fora_do_painel_do_marco": 143,
   "por_origem": {
     "E06_v11": 6,
     "E13_verificador": 7,
+    "E13b_verificador": 6,
+    "painel_formacao_v11a": 164,
     "painel_formacao_v9": 108
   },
-  "crescimento": 111,
-  "nivel": 84,
+  "crescimento": 260,
+  "nivel": 200,
   "inputs": {
-    "data\\audits\\revisao_v11_20261004\\evidencias\\E13_eventos_comparabilidade\\alertas_comparabilidade.csv": "d290147200ca4b74d802a3174524d3f2ff21b97e210deec5cb53c9798c90777f",
     "data\\audits\\formacao_v11_20261004\\resultado_v11a\\painel_formacao.parquet": "84e5e536acc02d36f3d7a9f4a38dddd43904e62a097fd18f3021169dc52a70ff",
-    "data\\audits\\revisao_v11_20261004\\evidencias\\E13_eventos_comparabilidade\\verificacao.json": "95d22a2c7af53a4ed73ea4f7456c6658db6fa1a88a42125c59cb6fb23d9c417b"
+    "data\\audits\\revisao_v11_20261004\\evidencias\\E13_eventos_comparabilidade\\alertas_comparabilidade.csv": "d290147200ca4b74d802a3174524d3f2ff21b97e210deec5cb53c9798c90777f",
+    "data\\audits\\revisao_v11_20261004\\evidencias\\E13_eventos_comparabilidade\\verificacao.json": "95d22a2c7af53a4ed73ea4f7456c6658db6fa1a88a42125c59cb6fb23d9c417b",
+    "data\\audits\\revisao_v11_20261004\\evidencias\\E13b_eventos_comparabilidade_ampliacao\\alertas_comparabilidade.csv": "ca485fa4157ef6a0c1bbef10c59c94b9c6e140ff65bf2b736276ab18dda3d6b6",
+    "data\\audits\\revisao_v11_20261004\\evidencias\\E13b_eventos_comparabilidade_ampliacao\\verificacao.json": "ea17c5bc47b7d591f698307903e438b9253fa0cf7b6dfff65e63f94fc15843b2"
   },
-  "output_sha256": "164f144d2950c8569b791b4aa32d4126d40c57c7233a7d4871c44f7139783b50",
-  "code": "e9cf428cc933adab767a906a1357ba28654920d5e1a988f336c9c263616cdb9a"
+  "output_sha256": "bd8313f602d1ba93947faf01992988a2db9eabefdf77d43f8fffb1adecc4cea6",
+  "code": "d557263eb620a926bb8c196b7d8030a60f099f839137c66a2c07ce64fb02c474"
 }

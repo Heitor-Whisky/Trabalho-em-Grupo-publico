@@ -1,0 +1,61 @@
+# Executar a partir da pasta desta entrega; não estima regressão.
+open "base_gretl.csv" --quiet
+scalar input_rows = $nobs
+setobs firm_id time_id --panel-vars
+scalar usable = sum(!missing(ret3m_w))
+scalar common = sum(complete_expanded)
+series b3 = (price_source == "b3_cotahist_total_return")
+scalar b3_rows = sum(b3)
+scalar b3_common = sum(b3 && complete_expanded)
+scalar vol_diff = sum(vol_differs)
+scalar recovered_rows = sum(recovered)
+scalar new_rows = sum(new_v11)
+scalar alert_rows = sum(window_alert)
+scalar comp_rows = sum(comp_break)
+scalar small_base_rows = sum(growth_small_base)
+scalar corrected_rows = sum(!missing(ret3m_corr))
+printf "INPUT_ROWS=%.0f\nUSABLE_ROWS=%.0f\nCOMMON_SAMPLE_ROWS=%.0f\nB3_SOURCED_ROWS=%.0f\nB3_SOURCED_COMMON_ROWS=%.0f\nVOLUME_FIRST_DIFFERENT_ROWS=%.0f\nRECOVERED_ROWS=%.0f\nNEW_V11_ROWS=%.0f\nWINDOW_ALERT_ROWS=%.0f\nCOMPARABILITY_BREAK_ROWS=%.0f\nGROWTH_SMALL_BASE_ROWS=%.0f\nCORRECTED_RETURN_ROWS=%.0f\nPANEL_ROWS=%.0f\n", input_rows, usable, common, b3_rows, b3_common, vol_diff, recovered_rows, new_rows, alert_rows, comp_rows, small_base_rows, corrected_rows, $nobs
+# Modelo básico e ampliado; a amostra comum aos dois é complete_expanded == 1.
+summary ret3m_w roa_w eq_assets_w ln_assets --simple
+summary cfo_assets_w growth_w debt_assets_w cash_assets_w turnover_w --simple
+# Alternativas: excesso ao Ibovespa e ao CDI, winsorização 2,5/97,5 e papel mais negociado.
+summary exc3m_w exccdi3m_w cdi3m_pct ibov3m_pct ret3m_w25 ret3m_vol_w --simple
+# v11: os indicadores winsorizados só existem nos valores admissíveis (<variável>_ok == 1); fora deles ficam ausentes.
+summary roa_pct_ok eq_assets_pct_ok cfo_assets_pct_ok growth_pct_ok debt_assets_pct_ok cash_assets_pct_ok turnover_ok --simple
+# Sensibilidade: sem os retornos da série B3 (papéis sem série no Yahoo).
+smpl b3 == 0 --restrict
+summary ret3m_w --simple
+smpl full
+# Sensibilidade: sem as companhias recuperadas na round14.
+smpl recovered == 0 --restrict
+summary ret3m_w --simple
+smpl full
+# Sensibilidade: sem as companhias novas da v11 (round15).
+smpl new_v11 == 0 --restrict
+summary ret3m_w --simple
+smpl full
+# Sensibilidade: sem as janelas com alerta de fonte, de provento ou de situação especial.
+smpl window_alert == 0 --restrict
+summary ret3m_w --simple
+smpl full
+# Sensibilidade: sem os indicadores com quebra de comparabilidade por evento societário (curadoria parcial; ver o LEIA_ME).
+smpl comp_break == 0 --restrict
+summary roa_w growth_w --simple
+smpl full
+# Sensibilidade: sem a janela da GOL de 30/06/2025 e sem as subscrições reconstruídas com tique acima de 1 pp.
+smpl janela_reorganizacao_gol == 0 && subscricao_banda_maior_1pp == 0 --restrict
+summary ret3m_w --simple
+smpl full
+# Sensibilidade: sem o crescimento da receita sobre base pequena do ano anterior.
+smpl growth_small_base == 0 --restrict
+summary growth_w --simple
+smpl full
+# Sensibilidade: mínimo de 20 e de 16 linhas por companhia (contagem ex post na amostra principal).
+smpl n_firm_main >= 20 --restrict
+summary ret3m_w --simple
+smpl full
+smpl n_firm_main >= 16 --restrict
+summary ret3m_w --simple
+smpl full
+# Estimação por janela expansiva: na data t, use só linhas com ret_known_date <= data de formação de t
+# (prev_window_known == 0 marca as datas em que a janela anterior ainda não terminou).

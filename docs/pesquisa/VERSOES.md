@@ -1,0 +1,19 @@
+# Correspondência das versões (a partir de 04/10/2026)
+
+Até a v9, três numerações corriam em paralelo: o painel contábil (v10a a v10g), a formação (v5 a v9) e a base didática (v4 a v9). A "base v9", por exemplo, usa o "painel v10g" e a "formação v9". A partir da revisão de 04/10/2026, **um número só identifica um conjunto coerente**: a v11 é o painel contábil v11, a formação v11 e a base didática v11. A base didática pula o "v10" para não colidir com o painel v10x. Nada antigo foi renomeado.
+
+| Conjunto | Painel contábil | Formação | Base didática | Data |
+|---|---|---|---|---|
+| v11 | [v11](../../data/exports/v11_20261004/LEIA_ME_V11.md) (368 companhias) | [v11](../../data/audits/formacao_v11_20261004/candidatos/LEIA_ME.md) | [v11](../../data/exports/mestrado_didatico_v11_20261004/LEIA_ME_BASE_DIDATICA_V11.md) | 04/10/2026 |
+| v9 | [v10g](../../data/exports/v10g_20261003/LEIA_ME_V10G.md) (335) | [v9](../../data/audits/formacao_v9_20261003/LEIA_ME.md) | [v9](../../data/exports/mestrado_didatico_v9_20261003/LEIA_ME_BASE_DIDATICA_V9.md) | 03/10/2026 |
+| v8 | v10f (277) | v8 | v8 | 02 e 03/10/2026 |
+| v7 | v10d (277) | v7 | v7 | 02/10/2026 |
+| v6 | v10d | v6 | v6 | 02/10/2026 |
+| v5 | v10d | v5 | v5 | 02/10/2026 |
+| v4 | v10d | — (datas de evento) | v4 | 02/10/2026 |
+
+**Marcos internos da v11** (não são entregas):
+- `v11-a`: as correções que não exigem a rodada contábil, aplicadas sobre o painel v10g ([data/audits/didatico_v11_20261004](../../data/audits/didatico_v11_20261004/trava_v11a.py), trava contra a v9);
+- `v11`: a entrega, sobre o painel contábil v11.
+
+Correções posteriores pequenas recebem v11.1, v11.2 e assim por diante. O plano da v11 está em [PLANO_V11.md](PLANO_V11.md).

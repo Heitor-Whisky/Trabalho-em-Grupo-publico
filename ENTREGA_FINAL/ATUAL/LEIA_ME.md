@@ -1,15 +1,17 @@
-# Entrega atual — painel único v10g
+# Entrega atual — painel único v11
 
-O painel atual é a [v10g](../../data/exports/v10g_20261003/LEIA_ME_V10G.md): a v10f mais as 58 companhias recuperadas na [round14](../../data/research/round14/LEIA_ME.md), com 17.801 observações de 335 companhias. Cada linha é uma companhia em uma data; não é preciso combinar arquivos nem abas alternativas.
+O painel atual é a [v11](../../data/exports/v11_20261004/LEIA_ME_V11.md): a v10g refeita numa rodada contábil única com as correções da [revisão v11](../../data/audits/revisao_v11_20261004/LEIA_ME.md), mais 33 companhias (as 32 da round15 e a Atom/Fictor), com 18.572 observações de 368 companhias. Cada linha é uma companhia em uma data; não é preciso combinar arquivos nem abas alternativas.
 
-Abra o [Excel v10g](../../PAINEL_FUNDAMENTOS_MESTRADO_v10g.xlsx) e use a aba **Painel** (17.801 observações de 335 companhias). As colunas das 14.565 observações das 277 são idênticas às do [Excel v10f](../../PAINEL_FUNDAMENTOS_MESTRADO_v10f.xlsx), que continua disponível.
+Abra o [Excel v11](../../PAINEL_FUNDAMENTOS_MESTRADO_v11.xlsx) e use a aba **Painel** (18.572 observações de 368 companhias). O [Excel v10g](../../PAINEL_FUNDAMENTOS_MESTRADO_v10g.xlsx) continua disponível. A base didática correspondente é a [v11](../../data/exports/mestrado_didatico_v11_20261004/LEIA_ME_BASE_DIDATICA_V11.md).
 
-- [Parquet canônico](../../data/exports/v10g_20261003/painel_fundamentos.parquet) e [CSV](../../data/exports/v10g_20261003/painel_fundamentos.csv), só na máquina local.
-- O que mudou, resultados e limites: [v10g](../../data/exports/v10g_20261003/LEIA_ME_V10G.md), [v10f](../../data/exports/v10f_20261002/LEIA_ME_V10F.md), [v10d](../../data/exports/v10d_20261001/LEIA_ME_V10D.md), [v10c](../../data/exports/v10c_20261001/LEIA_ME_V10C.md) e [v10b](../../data/exports/v10b_20260930/LEIA_ME_V10B.md).
-- [Painel reapresentado completo, com 2010](../../data/exports/v10g_20261003/painel_reapresentado.parquet).
+- [Parquet canônico](../../data/exports/v11_20261004/painel_fundamentos.parquet) e [CSV](../../data/exports/v11_20261004/painel_fundamentos.csv), só na máquina local.
+- O que mudou, resultados e limites: [v11](../../data/exports/v11_20261004/LEIA_ME_V11.md), [v10g](../../data/exports/v10g_20261003/LEIA_ME_V10G.md), [v10f](../../data/exports/v10f_20261002/LEIA_ME_V10F.md), [v10d](../../data/exports/v10d_20261001/LEIA_ME_V10D.md), [v10c](../../data/exports/v10c_20261001/LEIA_ME_V10C.md) e [v10b](../../data/exports/v10b_20260930/LEIA_ME_V10B.md).
+- [Painel reapresentado completo, com 2010](../../data/exports/v11_20261004/painel_reapresentado.parquet).
 - [Definição e causas das lacunas internas](../../docs/pesquisa/LACUNAS_INTERNAS.md).
-- [Universo de 277 e de 335 companhias](../../docs/pesquisa/UNIVERSO_277.md).
-- [Configuração do exportador](../../data/exports/v10g_20261003/exportacao_documentada.json) e [manifesto](../../data/exports/v10g_20261003/manifest.json).
+- [Correspondência das versões](../../docs/pesquisa/VERSOES.md).
+- [Configuração do exportador](../../data/exports/v11_20261004/exportacao_documentada.json) e [manifesto](../../data/exports/v11_20261004/manifest.json).
+
+A v11 é a v10g com estas mudanças: escopo individual com ausência documentada do consolidado (TIM e Rio Paranapanema), catálogo documental v3 (CVC, Padtec e lucros nulos), inventário corrigido (Tenda, RNI e Schulz) e as 33 companhias novas. O histórico abaixo descreve as versões anteriores.
 
 **Base.** São as 277 companhias da v9 mais as 58 recuperadas na round14 (335). As 14.106 observações das 277 até 2025 são as da v9; a v10f acrescenta 459 de 2026 (14.565), e a v10g, 3.236 das recuperadas (17.801 no total). A v10a acrescentou:
 - recuperação no recebimento posterior de ITR/DFP reapresentados;

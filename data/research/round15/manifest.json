@@ -26,7 +26,8 @@
   "outputs": {
     "selecao_v11.parquet": "5bdd8b9d4aa0270067eb0e5706bd1747cd33f4dc528ac233772a9fe6843e48b1",
     "universo_v11.parquet": "eb7b076a2fdea41ec6211a268ee4c81a1a9b91cc118a687855af3e3e1b7ac111",
-    "motivos_v11.csv": "74a68b978a53a3b1403d5ed1b3a900137923e0337e02cec4141b70c6c0f40f67"
+    "motivos_v11.csv": "74a68b978a53a3b1403d5ed1b3a900137923e0337e02cec4141b70c6c0f40f67",
+    "mantidas_fora_v11.csv": "52d848d246984f3b3bfc203e363c28c96ea427a40bacea28dcf1a3caf4ff4e93"
   },
-  "code": "88d08e7bd999fd05b6565bb97c411b1f492c5f48080789c2e449de2e48c3ecf8"
+  "code": "48f3cc89936cddc984d7b1ffd23f1140a9b78d546eba46a31c4ccc7caff28a27"
 }

@@ -45,7 +45,8 @@ NEUTRAL = ["concordante", "corrigido_para_b3", "yahoo_confirmado", "somente_b3",
            "corrigido_documental", "saida_opa_dinheiro"]
 SPECIAL_BDI = ["05", "06", "07", "08", "58"]
 GOL = ("BR_CVM_019569", date(2025, 6, 30))
-E10 = ROOT / "data/audits/revisao_v11_20261004/evidencias/E10_subscricoes_direitos"
+EV_ROOT = ROOT / "data/audits/revisao_v11_20261004/evidencias"
+E10 = EV_ROOT / "E10_subscricoes_direitos"
 
 
 def uncertain_subscriptions():
@@ -120,6 +121,15 @@ def main():
     ).drop("correction_type")
     fresh = w.join(v9.select(KEY), on=KEY, how="anti")
     added = pl.DataFrame(new_rows(fresh, panel), schema=v9.schema) if fresh.height else pl.DataFrame(schema=v9.schema)
+    if marco == "v11":  # E16: windows kept on the provider whose divergence the theme explained (e.g. RECV3: the notice confirms the Yahoo)
+        e16 = EV_ROOT / "E16_janelas_novas_divergentes"
+        final = {i["id"]: i["decisao_final"] for i in json.loads((e16 / "verificacao.json").read_text("utf8"))["itens"]}
+        result = json.loads((e16 / "resultado.json").read_text("utf8"))
+        labels = {f"{i['company_id']}|{i['data_formacao']}": result["alertas_sugeridos"][i["id"]] for i in result["itens"]}
+        override = pl.DataFrame([dict(company_id=k.split("|")[0], formation_date=date.fromisoformat(k.split("|")[1]), _label=labels[k])
+                                 for k, d in final.items() if d == "manter" and labels.get(k) in NEUTRAL + ["divergencia_1_5pp"]],
+                                schema={"company_id": pl.String, "formation_date": pl.Date, "_label": pl.String})
+        added = added.join(override, on=KEY, how="left").with_columns(pl.coalesce("_label", "return_cross_check").alias("return_cross_check")).drop("_label")
     uncertain = uncertain_subscriptions().with_columns(pl.lit(True).alias("subscricao_banda_maior_1pp"))
     alerts = pl.concat([kept.select(v9.columns), added]).with_columns(
         ((pl.col("company_id") == GOL[0]) & (pl.col("formation_date") == GOL[1])).alias("janela_reorganizacao_gol")).join(

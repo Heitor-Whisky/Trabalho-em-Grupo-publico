@@ -17,6 +17,7 @@ Fontes (cada uma com a sua evidência; ver docs/pesquisa/PLANO_V11.md):
   E03b pendências do E03 decididas pelos avisos -> b3_series ou documental (as remetidas ao E10 ficam com o E10);
   E08 saídas por OPA em dinheiro -> opa_cash_exit ou suspend;
   E10 subscrições com direitos negociados -> documental ou suspend;
+  E16 janelas novas da formação v11 com divergência Yahoo x B3 acima de 1 pp -> b3_series, documental ou suspend (só no marco v11);
   Atom/Fictor 2022-03-31 (bonificação sem registro na B3; candidatos/fictor/verificacao.json) -> documental;
   E15 (fontes primárias de CPFE3, MEAL3 e TAEE11): só acrescenta a evidência às linhas já corrigidas pelo E03, com o mesmo valor.
 Uma janela só pode ter uma correção; conflito entre fontes é erro, salvo as precedências explícitas em PRECEDENCIA.
@@ -334,6 +335,39 @@ def from_e09(w):
     return frame(rows), "E09", []
 
 
+def from_e16(w):
+    """Windows new in the v11 formation (new companies or instruments chosen by the COTAHIST liquidity) with a Yahoo x B3 divergence
+    above 1 pp, decided by the criteria of the v9 review, E03/E03b and E10, with the verifier's final values. Only the v11 milestone
+    has these windows."""
+    theme = "E16_janelas_novas_divergentes"
+    path = EV / theme / "verificacao.json"
+    if not path.exists():
+        raise SystemExit("E16 sem verificacao.json")
+    v = json.loads(path.read_text("utf8"))
+    rows, kept = [], []
+    for i in v["itens"]:
+        cid, formation = i["id"].split("|")
+        key = dict(company_id=cid, formation_date=date.fromisoformat(formation))
+        x = i["valor_final"]
+        if i["decisao_final"] in ("b3_series", "documental") and i["veredito"] in ("confirmado", "corrigido"):
+            rows.append({**key, "entry": date.fromisoformat(x["entry"]), "exit": date.fromisoformat(x["exit"]), "entry_adjusted": float(x["entry_adjusted"]),
+                         "exit_adjusted": float(x["exit_adjusted"]), "entry_volume": float(x["entry_volume"]), "exit_volume": float(x["exit_volume"]),
+                         "entry_segment": None if x.get("entry_segment") is None else int(x["entry_segment"]),
+                         "exit_segment": None if x.get("exit_segment") is None else int(x["exit_segment"]),
+                         "return": float(x["exit_adjusted"]) / float(x["entry_adjusted"]) - 1, "provider_symbol": x["provider_symbol"],
+                         "correction_type": i["decisao_final"], "evidence": f"E16 ({i['id']}, verificação {i['veredito']}): {i['motivo'][:500]}"})
+        elif i["decisao_final"] == "suspender":
+            win = w.filter((pl.col("company_id") == cid) & (pl.col("formation_date") == key["formation_date"])).row(0, named=True)
+            rows.append({**key, "entry": win["entry"], "exit": win["exit"], "entry_adjusted": None, "exit_adjusted": None, "entry_volume": None, "exit_volume": None,
+                         "entry_segment": None, "exit_segment": None, "return": None, "provider_symbol": win["provider_symbol"], "correction_type": "suspend",
+                         "evidence": f"E16 ({i['id']}, verificação {i['veredito']}): {i['motivo'][:500]}"})
+        elif i["decisao_final"] == "manter":
+            kept.append(dict(**key, motivo=f"E16 manter ({i['veredito']}): {i['motivo'][:200]}"))
+        else:
+            raise SystemExit(f"E16: decisão inesperada em {i['id']}: {i['veredito']} {i['decisao_final']}")
+    return frame(rows), "E16", kept
+
+
 def with_e15(table):
     """E15: primary sources (notices and statements) for CPFE3 2025-03-31, MEAL3 2018-12-31 and TAEE11 2014-06-30, already corrected by
     E03 with the same values; the evidence of those rows records them (the values must agree within 1e-6)."""
@@ -356,7 +390,7 @@ def main():
     parts, names, kept_all = [], [], []
     for builder in [from_v9, from_false_absences, from_e01, from_e03, from_e04, from_fictor]:
         f, name = builder(); parts.append(f.with_columns(pl.lit(name).alias("_fonte"))); names.append(name)
-    for builder in [from_e02, from_e03b, from_e08, from_e10, from_e09]:
+    for builder in [from_e02, from_e03b, from_e08, from_e10, from_e09] + ([from_e16] if marco == "v11" else []):
         f, name, kept = builder(w); parts.append(f.with_columns(pl.lit(name).alias("_fonte"))); kept_all += [dict(k, fonte=name) for k in kept]
     table = with_e15(pl.concat(parts))
     # Concordant suspensions of the same window by two themes (e.g. LUPA3 2014-06-30 in E04 and E10): the first source stays.

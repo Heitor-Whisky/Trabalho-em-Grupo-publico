@@ -14,7 +14,8 @@ Mudanças (todas listadas aqui; o resto é idêntico à v9). Plano: docs/pesquis
   R2 (D5, só sensibilidade), sem demonstração repetida (restrição do Gretl), sem as companhias novas da v11 (sem_novas_v11),
   sem quebra de comparabilidade (D10), sem a janela da GOL de 30/06/2025 (D7);
 - macrossetores: os dois setores novos das 32 (holdings) seguem o macrossetor do setor operacional correspondente;
-- company_periods: PRIO Forte como na v9 e, se a revisão concluir, o regime não financeiro do Fictor (tema E12).
+- company_periods: PRIO Forte como na v9 e o regime Atom do Fictor (tema E12), cada um com o setor CVM do FCA vigente no período
+  (regra geral E12-07; na PRIO Forte é o mesmo do cadastro).
 """
 import copy
 import json
@@ -40,6 +41,10 @@ RETURN_AUDIT = {"return_original_3m": "ret3m_orig", "return_correction_3m": "ret
                 "entry_price_source_3m": "ret3m_source"}
 
 
+PERIOD_SECTORS = {
+    "BR_CVM_027740": ("Petróleo e Gás", "PRIO Forte: setor do cadastro igual ao do FCA no período (verificação do E12)"),
+    "BR_CVM_015423": ("Emp. Adm. Part. - Sem Setor Principal", "Atom/Fictor: FCA de 2017 v6 (14/07/2017) a 2024 v2 (20/12/2024), 'Emp. Adm. Part. - Sem Setor "
+                      "Principal' (E12, fontes/ e verificacao.json); o cadastro atual diz 'Emp. Adm. Part. - Alimentos' (regime Fictor)")}
 NEW_NEUTRAL = ["corrigido_documental", "saida_opa_dinheiro"]  # windows corrected by documentary evidence or valued at the cash tender price
 
 
@@ -92,6 +97,10 @@ def main():
     fictor = O.parent / "revisao_v11_20261004/evidencias/E12_fictor_atom/company_periods.json"
     if fictor.exists():
         v11["company_periods"] = cfg["company_periods"] + json.loads(fictor.read_text("utf8"))
+    # General rule of the v11 (E12-07, verified): every company_periods entry uses the CVM sector of the FCA in force in the period.
+    for period in v11["company_periods"]:
+        sector, evidence = PERIOD_SECTORS[period["company_id"]]
+        period.update(sector=sector, sector_evidence=evidence)
     dictionary = {d["variable"]: d for d in v11["dictionary"]}
     for variable, definition, unit, limitation in [
         ("return_original_3m", "Retorno da janela pelo provedor antes da correção ou da suspensão", "fração", "Só nas janelas corrigidas ou suspensas."),
