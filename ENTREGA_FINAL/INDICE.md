@@ -1,7 +1,7 @@
 # Índice da entrega
 
-1. **[ATUAL](ATUAL/LEIA_ME.md):** painel único v10f (v10d + ITR 2026; PIT, colunas reapresentadas e ICPC 09), arquivos canônicos, diagnóstico e comandos.
-2. **[HISTÓRICO](HISTORICO/LEIA_ME.md):** v10d, v10c, v10b, v10a, v9, v4, v3, A/B e evolução da pesquisa.
+1. **[ATUAL](ATUAL/LEIA_ME.md):** painel único v10g (v10f + 58 companhias recuperadas, 335 no total; PIT, colunas reapresentadas e ICPC 09; Excel `PAINEL_FUNDAMENTOS_MESTRADO_v10g.xlsx`), arquivos canônicos, diagnóstico e comandos.
+2. **[HISTÓRICO](HISTORICO/LEIA_ME.md):** v10f, v10d, v10c, v10b, v10a, v9, v4, v3, A/B e evolução da pesquisa.
 3. **[Catálogo legível por programa](catalogo.json):** caminhos canônicos da versão corrente.
 4. **[Organização e retenção](../docs/operacao/ORGANIZACAO.md):** o que pode ser movido ou retirado.
 

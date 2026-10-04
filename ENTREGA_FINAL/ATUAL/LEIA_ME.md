@@ -1,14 +1,17 @@
-# Entrega atual — painel único v10f
+# Entrega atual — painel único v10g
 
-Abra o [Excel v10f](../../PAINEL_FUNDAMENTOS_MESTRADO_v10f.xlsx) e use a aba **Painel**. Cada linha é uma companhia em uma data; não é preciso combinar arquivos nem abas alternativas.
+O painel atual é a [v10g](../../data/exports/v10g_20261003/LEIA_ME_V10G.md): a v10f mais as 58 companhias recuperadas na [round14](../../data/research/round14/LEIA_ME.md), com 17.801 observações de 335 companhias. Cada linha é uma companhia em uma data; não é preciso combinar arquivos nem abas alternativas.
 
-- [Parquet canônico](../../data/exports/v10f_20261002/painel_fundamentos.parquet) e [CSV](../../data/exports/v10f_20261002/painel_fundamentos.csv).
-- O que mudou, resultados e limites: [v10f](../../data/exports/v10f_20261002/LEIA_ME_V10F.md), [v10d](../../data/exports/v10d_20261001/LEIA_ME_V10D.md), [v10c](../../data/exports/v10c_20261001/LEIA_ME_V10C.md) e [v10b](../../data/exports/v10b_20260930/LEIA_ME_V10B.md).
-- [Painel reapresentado completo, com 2010](../../data/exports/v10f_20261002/painel_reapresentado.parquet).
+Abra o [Excel v10g](../../PAINEL_FUNDAMENTOS_MESTRADO_v10g.xlsx) e use a aba **Painel** (17.801 observações de 335 companhias). As colunas das 14.565 observações das 277 são idênticas às do [Excel v10f](../../PAINEL_FUNDAMENTOS_MESTRADO_v10f.xlsx), que continua disponível.
+
+- [Parquet canônico](../../data/exports/v10g_20261003/painel_fundamentos.parquet) e [CSV](../../data/exports/v10g_20261003/painel_fundamentos.csv), só na máquina local.
+- O que mudou, resultados e limites: [v10g](../../data/exports/v10g_20261003/LEIA_ME_V10G.md), [v10f](../../data/exports/v10f_20261002/LEIA_ME_V10F.md), [v10d](../../data/exports/v10d_20261001/LEIA_ME_V10D.md), [v10c](../../data/exports/v10c_20261001/LEIA_ME_V10C.md) e [v10b](../../data/exports/v10b_20260930/LEIA_ME_V10B.md).
+- [Painel reapresentado completo, com 2010](../../data/exports/v10g_20261003/painel_reapresentado.parquet).
 - [Definição e causas das lacunas internas](../../docs/pesquisa/LACUNAS_INTERNAS.md).
-- [Configuração do exportador](../../data/exports/v10f_20261002/exportacao_documentada.json) e [manifesto](../../data/exports/v10f_20261002/manifest.json).
+- [Universo de 277 e de 335 companhias](../../docs/pesquisa/UNIVERSO_277.md).
+- [Configuração do exportador](../../data/exports/v10g_20261003/exportacao_documentada.json) e [manifesto](../../data/exports/v10g_20261003/manifest.json).
 
-**Base.** São as mesmas 277 companhias da v9; as 14.106 observações até 2025 são as da v9, e a v10f acrescenta 459 de 2026 (14.565 no total). A v10a acrescentou:
+**Base.** São as 277 companhias da v9 mais as 58 recuperadas na round14 (335). As 14.106 observações das 277 até 2025 são as da v9; a v10f acrescenta 459 de 2026 (14.565), e a v10g, 3.236 das recuperadas (17.801 no total). A v10a acrescentou:
 - recuperação no recebimento posterior de ITR/DFP reapresentados;
 - crescimento TTM entre observações (`*_ttm_yoy_panel`);
 - ano fiscal fora de dezembro (CAMIL).
@@ -20,6 +23,8 @@ A v10c mantém os valores point-in-time e acrescenta duas coisas:
 - o lucro da controladora pelo ICPC 09, em coluna separada e rotulada.
 
 A v10f é a v10d com os ITR de 2026: 459 observações novas (14.565 no total), com os valores point-in-time das observações anteriores idênticos aos da v10d. Nas linhas de 2026 as colunas de instrumento, liquidez e retorno da v4 ficam vazias (a liquidez e o retorno são medidos na formação por datas comuns).
+
+A v10g é a v10f mais as 58 recuperadas: 3.236 observações novas, de 2011 a 2026. Todas as colunas das 14.565 observações das 277 são idênticas às da v10f, inclusive as reapresentadas e as do ICPC 09. As recuperadas não têm mapeamentos contábeis curados, regras documentais revisadas, evidência de precisão nem quebras contábeis catalogadas; os controles contábeis delas são os automáticos. Nas linhas delas, as colunas de instrumento, liquidez e retorno da v4 também ficam vazias.
 
 A v10d mantém receita, EBIT, lucros, FCO, ativo, PL e dívida identificada da v10b e amplia:
 - EBITDA (D&A da DVA confirmado pela DFC, rotulado em `ebitda_ttm__dda_scope`): de 54% para 61% das observações;
@@ -33,4 +38,4 @@ A v10d mantém receita, EBIT, lucros, FCO, ativo, PL e dívida identificada da v
 
 **Lacunas.** Toda lacuna interna das variáveis principais está sinalizada (`__gap`, `__gap_cause`). Antes do uso preditivo, consulte os avisos de disponibilidade posterior ao corte (`has_values_known_after_cutoff`, `knowledge_date_after_next_observation`) e de transição de escopo.
 
-**Status.** Esta é a entrega de consulta atual, não uma aprovação de completude econômica ou estatística. A [v9](../../PAINEL_FUNDAMENTOS_MESTRADO_v9.xlsx) e as demais [versões anteriores](../HISTORICO/LEIA_ME.md) estão preservadas. O atalho `ABRIR_EXCEL.cmd` abre a v10f; o [Excel da v10d](../../PAINEL_FUNDAMENTOS_MESTRADO_v10d.xlsx) continua disponível. Os Excel da v10c e da v10b saíram na [limpeza de 02/10/2026](../../data/maintenance/limpeza_20261002b/LEIA_ME.md), mas os painéis em Parquet e as configurações de exportação continuam; a v10a está documentada no [LEIA_ME](../../data/exports/v10a_20260930/LEIA_ME_V10A.md).
+**Status.** Esta é a entrega de consulta atual, não uma aprovação de completude econômica ou estatística. A [v9](../../PAINEL_FUNDAMENTOS_MESTRADO_v9.xlsx) e as demais [versões anteriores](../HISTORICO/LEIA_ME.md) estão preservadas. O atalho `ABRIR_EXCEL.cmd` abre o Excel da v10g; o [da v10f](../../PAINEL_FUNDAMENTOS_MESTRADO_v10f.xlsx) e o [da v10d](../../PAINEL_FUNDAMENTOS_MESTRADO_v10d.xlsx) continuam disponíveis. Os Excel da v10c e da v10b saíram na [limpeza de 02/10/2026](../../data/maintenance/limpeza_20261002b/LEIA_ME.md), mas os painéis em Parquet e as configurações de exportação continuam; a v10a está documentada no [LEIA_ME](../../data/exports/v10a_20260930/LEIA_ME_V10A.md).

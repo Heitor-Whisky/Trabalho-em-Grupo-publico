@@ -8,7 +8,7 @@ A entrega fica em [../../exports/mestrado_didatico_v9_20261003](../../exports/me
 - **[travas/](travas/rodar_travas.py):** com o código desta versão e sem as chaves novas, as formações v5 a v8 e as bases v4 a v8 reproduzem todas as tabelas Parquet oficiais ([resultado.json](travas/resultado.json)). Na formação v8, só muda o caminho relocado do arquivo suplementar, que é o mesmo arquivo.
 - **[comparacao_v8_v9/](comparacao_v8_v9/comparar.py):** cada linha ganha ou perdida e cada célula alterada é atribuída a um ponto do plano.
   - **Linhas:** as 7.380 linhas da v8 estão todas na v9. Das 1.299 ganhas, 1.281 são das recuperadas (ponto 7) e 18 da maturação pelas datas elegíveis (ponto 3).
-  - **Células fora das winsorizadas:** mudam só nas 18 janelas corrigidas da base (ponto 1) e na proveniência das linhas da B3.
+  - **Células fora das winsorizadas:** mudam só nas 18 janelas corrigidas das 277 que já estavam na v8 (ponto 1) e na proveniência das linhas da B3. Das 23 correções da formação, 19 entram na base: essas 18 e 1 das recuperadas.
   - **Winsorizadas:** mudam pela população da formação (ponto 2) e pela composição de cada data (pontos 3 e 7).
   - **Descritivas:** v8, v9, v9 sem as recuperadas e só as recuperadas, em [descritivas_v8_v9.csv](comparacao_v8_v9/descritivas_v8_v9.csv).
 - **Gretl:** `gretlcli -b abrir_no_gretl.inp` na pasta da entrega roda sem erro ([gretl_v9.log](gretl_v9.log)).

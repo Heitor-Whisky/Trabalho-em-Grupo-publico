@@ -35,7 +35,7 @@ Cada janela que tem retorno pelas duas fontes foi recalculada pela série de ret
   | Inconclusiva | 12 | 2 |
 
   As inconclusivas mantêm o retorno do Yahoo e ficam marcadas.
-- **Na base:** 19 linhas usam o retorno corrigido.
+- **Na base:** 19 linhas usam o retorno corrigido, 18 das 277 e 1 das recuperadas (AMBP3, 30/09/2023). As outras 4 correções caem em janelas que não entram na amostra principal: 2 das 277, e DEXP3 e LUPA3, das recuperadas.
 - **Colunas:** o retorno original fica em `return_original_3m` e a correção em `return_correction_3m`, com a evidência.
 - **Limitação:** as 188 janelas com diferença entre 1 e 5 pp ficam marcadas (`divergencia_1_5pp`), mas não foram diagnosticadas uma a uma.
 

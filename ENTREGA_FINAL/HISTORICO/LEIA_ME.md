@@ -2,6 +2,7 @@
 
 ## Preservados
 
+- v10f: v10d + ITR 2026 (14.565 observações de 277 companhias); as colunas dessas observações são idênticas na v10g. Excel em `PAINEL_FUNDAMENTOS_MESTRADO_v10f.xlsx`. [Relatório](../../data/exports/v10f_20261002/LEIA_ME_V10F.md).
 - v10d: v10c + EBITDA (D&A da DVA confirmado pela DFC), Capex e FCL, arrendamentos e crescimentos novos; até 2025. Excel em `PAINEL_FUNDAMENTOS_MESTRADO_v10d.xlsx`. [Relatório](../../data/exports/v10d_20261001/LEIA_ME_V10D.md).
 - v10c: v10b + variante reapresentada e ICPC 09; EBITDA, Capex e arrendamentos ainda sem as regras da v10d. [Relatório](../../data/exports/v10c_20261001/LEIA_ME_V10C.md).
 - v10b: v10a + DFP 2010 como histórico e correção de datas de início; mesmos valores PIT das variáveis obrigatórias da v10d. [Relatório](../../data/exports/v10b_20260930/LEIA_ME_V10B.md).

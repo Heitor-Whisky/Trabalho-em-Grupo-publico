@@ -15,7 +15,8 @@ Copie a configuração para uma pasta própria, revise símbolos, períodos e de
 
 | Configuração | Situação |
 |---|---|
-| [prepare_didactic_panel_v8.json](prepare_didactic_panel_v8.json) | **Atual e oficial**: v7 sobre o painel v10f (ITR 2026), com retornos da B3 para papéis sem Yahoo e CDI. Gerada por `data/audits/didatico_v8_20261002/gerar_config_v8.py`; formação em `data/audits/formacao_v8_20261002/`. |
+| [prepare_didactic_panel_v9.json](prepare_didactic_panel_v9.json) | **Atual e oficial**: v8 sobre o painel v10g, com as companhias recuperadas, retornos conferidos entre o Yahoo e a B3, winsorização sobre a população conhecida na formação, maturação pelas datas elegíveis, alertas por janela, período comparado do crescimento da receita e cobertura por companhia. Gerada por `data/audits/didatico_v9_20261003/gerar_config_v9.py`; formação em `data/audits/formacao_v9_20261003/`. |
+| [prepare_didactic_panel_v8.json](prepare_didactic_panel_v8.json) | Anterior: v7 sobre o painel v10f (ITR 2026), com retornos da B3 para papéis sem Yahoo e CDI. Gerada por `data/audits/didatico_v8_20261002/gerar_config_v8.py`; formação em `data/audits/formacao_v8_20261002/`. |
 | [prepare_didactic_panel_v7.json](prepare_didactic_panel_v7.json) | Anterior: v6 até junho de 2026, com o retorno do papel mais negociado. Formação em `data/audits/formacao_v7_20261002/`. |
 | [prepare_didactic_panel_v6_share_class.json](prepare_didactic_panel_v6_share_class.json) | Anterior: papel ON primeiro, liquidez na formação, Ibovespa e macrossetor. Reproduzível: candidatos e formação em `data/audits/formacao_v6_20261002/`. |
 | [prepare_didactic_panel_v5_common_dates.json](prepare_didactic_panel_v5_common_dates.json) | Anterior: datas de formação comuns sobre o painel v10d, papel por volume. Reproduzível: painel de formação (`marketdata.services.formation_panel`), depois `data/audits/didatico_v5_20261002/preparar_metadados.py`. |

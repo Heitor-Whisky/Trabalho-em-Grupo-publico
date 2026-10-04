@@ -41,6 +41,36 @@ A [v8](../../data/exports/mestrado_didatico_v8_20261002/LEIA_ME_BASE_DIDATICA_V8
 
 **Próximo passo:** o script de estimação e avaliação fora da amostra.
 
+## Quinta rodada (03/10/2026): base v9
+
+A [v9](../../data/exports/mestrado_didatico_v9_20261003/LEIA_ME_BASE_DIDATICA_V9.md) revisa a v8 nos sete pontos do [plano aprovado pelo pesquisador](PLANO_BASE_V9_ADIADO.md) e mantém as regras da v8 (datas comuns, papel ON > PN > Unit, modelos básico e ampliado, winsorização 1/99 por data, divisão em construção e teste):
+- **Universo (ponto 7):** as 60 companhias excluídas na round5 por limites de intervalo de cotação foram reavaliadas na [round14](../../data/research/round14/LEIA_ME.md), e 58 voltam. A contabilidade delas vem do painel [v10g](../../data/exports/v10g_20261003/LEIA_ME_V10G.md): 17.801 observações de 335 companhias, com as 277 idênticas à v10f. Detalhes em [o universo](UNIVERSO_277.md).
+- **Retornos (ponto 1):** as janelas em que o Yahoo e a B3 diferem mais de 5 pp foram diagnosticadas dia a dia. Só se corrige para a B3 quando a regra mecânica e uma verificação independente concordam: 23 correções, 20 nas 277 e 3 nas recuperadas. A faixa de 1 a 5 pp fica marcada, sem diagnóstico ([revisão](../../data/audits/revisao_v9_20261003/LEIA_ME.md)).
+- **Winsorização (ponto 2):** os limites dos indicadores passam a ser calculados sobre as companhias elegíveis com a informação da formação, sem depender do retorno futuro. Os retornos continuam winsorizados sobre a amostra realizada.
+- **Tempo do retorno (ponto 3):** `return_known_date` e as marcas da janela anterior. A maturação conta as datas elegíveis na formação, sem exigir retorno observado (18 linhas a mais). Numa janela expansiva, a data t só usa linhas com `return_known_date` até a formação de t.
+- **Alertas por janela (ponto 4):** conferência entre as fontes, restituição de capital, provento repetido, marca X sem fator, situação especial e BDI 58, resumidos em `janela_com_alerta`.
+- **Crescimento da receita (ponto 5):** período comparado explícito e alertas de período irregular, de base pequena e de mesma demonstração, sem exclusões.
+- **Cobertura (ponto 6):** tabelas descritivas por companhia, para as 337 do universo, e por companhia e data.
+
+**Resultado:** 8.679 observações de 277 companhias (as 230 da v8 e 47 recuperadas), nas mesmas 54 datas, de 31/03/2013 a 30/06/2026. As 7.380 linhas da v8 continuam todas; ganham-se 1.281 das recuperadas e 18 da maturação. A amostra comum tem 8.504 linhas; construção e teste, 3.857 e 4.822. São 1.342 linhas com retorno da série B3. O script do Gretl roda no gretlcli.
+
+**Cenários de controle:**
+
+| Cenário | Observações | Companhias |
+|---|---:|---:|
+| `sem_recuperadas` | 7.398 | 230 |
+| `maturacao_v8` | 8.648 | 277 |
+| `sem_janelas_com_alerta` | 7.758 | 272 |
+| `crescimento_sem_base_pequena` | 8.437 | 273 |
+
+**Atenção às recuperadas:** em boa parte estão em recuperação judicial, várias com patrimônio negativo, e não têm mapeamentos contábeis curados. Elas reduzem o viés de sobrevivência, mas aumentam a dispersão: a média winsorizada de PL/ativo é de 42,5% na v8, 31,2% na v9 e −29,6% só nas recuperadas. Convém estimar com e sem elas (`recovered_company`).
+
+**Travas:** com o código novo e sem as chaves novas, as formações v5 a v8 e as bases v4 a v8 reproduzem as suas tabelas oficiais.
+
+**Ainda fica de fora:** o diagnóstico janela a janela da faixa de 1 a 5 pp; o retorno de deslistagem, que continua sem imputação; Advanced Digital Health e Fictor, que continuam excluídas.
+
+**Próximo passo:** o script de estimação e avaliação fora da amostra.
+
 ## Resumo
 
 | Requisito | Situação na v4 | Ajuste indispensável | Custo |

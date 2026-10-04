@@ -202,6 +202,8 @@ def main():
                                 {"field": "ganho_sobre_v10f", "label": "Ganho sobre v10f", "format": "0", "width": 15},
                                 {"field": "lacunas_internas_v10f", "label": "Lacunas internas v10f", "format": "0", "width": 19},
                                 {"field": "lacunas_internas_v10g", "label": "Lacunas internas v10g", "format": "0", "width": 19}]
+        if sheet["name"] == "Empresas":
+            sheet["source"] = "empresas_v10g.parquet"  # built afterwards by empresas_v10g.py (the 335 companies)
         if sheet["name"] == "PIT x reapresentado":
             sheet["columns"] = [{"field": c, "label": c.replace("_", " "), "format": "0.0%" if c.startswith("mediana") else ("@" if c == "variable" else "0"), "width": 22}
                                 for c in summary.columns]

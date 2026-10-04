@@ -2229,7 +2229,7 @@
     },
     {
       "name": "Empresas",
-      "source": "..\\..\\audits\\continuidade_fundamentos_B_20260918\\excel_aux_mestrado\\empresas_mestrado.parquet",
+      "source": "empresas_v10g.parquet",
       "columns": [
         {
           "field": "name",

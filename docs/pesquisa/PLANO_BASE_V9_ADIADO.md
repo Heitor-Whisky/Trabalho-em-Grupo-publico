@@ -1,5 +1,21 @@
 # Plano: base didática v9 — revisão da v8 (retornos, tempo da informação, proventos, crescimento, cobertura) e recuperação das 60 excluídas
 
+> **Plano executado em 03/10/2026**, na ordem revista: o ponto 7 primeiro, depois os pontos 1 a 6. A v9 e a v10g passaram a ser as versões oficiais. Resultados:
+> - [base didática v9](../../data/exports/mestrado_didatico_v9_20261003/LEIA_ME_BASE_DIDATICA_V9.md);
+> - [rodadas da v10g](../../data/audits/v10g_20261003/LEIA_ME.md) (painel em [v10g_20261003](../../data/exports/v10g_20261003/LEIA_ME_V10G.md));
+> - [revisão dos retornos e alertas por janela](../../data/audits/revisao_v9_20261003/LEIA_ME.md);
+> - [formação v9](../../data/audits/formacao_v9_20261003/LEIA_ME.md);
+> - [preparação, travas e comparação v8 × v9](../../data/audits/didatico_v9_20261003/LEIA_ME.md).
+>
+> Principais desvios em relação ao plano:
+> - **Correções de retorno por consenso.** A regra mecânica e uma verificação independente precisam concordar; quando discordam, a janela fica inconclusiva e mantém o Yahoo. Foram 23 correções: 20 nas 277 e 3 nas recuperadas.
+> - **Política de preços.** As 277 ficam com a política v1 (BDI 58 fora) e as séries da v8; só a extração das recuperadas usa a política v2, com o BDI 58 aceito como o mesmo papel, com alerta.
+> - **Formação.** As linhas das 277 são idênticas às da v8, exceto nas janelas corrigidas e na proveniência: o sha256 do arquivo suplementar, que agora reúne as séries das 335. O "calendário idêntico" do plano virou "as mesmas datas".
+> - **Reapresentado e ICPC 09 das 277.** Reproduzem os valores da v10f. A trilha do ICPC 09 difere só na lista diagnóstica `precision_comparisons`, em 55 companhias; a causa provável é o `PYTHONHASHSEED` não fixado na rodada da v10f.
+> - **Excel v10g.** Gerado em `PAINEL_FUNDAMENTOS_MESTRADO_v10g.xlsx`; a aba Empresas lê `data/exports/v10g_20261003/empresas_v10g.parquet` (as 335 companhias, de `empresas_v10g.py`, com as observações da v10g).
+>
+> O texto abaixo é o plano como foi aprovado e fica como registro.
+
 > **Plano adiado.** Aprovado em 03/10/2026 e guardado a pedido do pesquisador, que preferiu primeiro reduzir o tempo de geração de uma nova base (ver `data/audits/desempenho_20261003/`). As decisões registradas aqui continuam valendo; os números vêm do diagnóstico só de leitura feito na mesma data. Retomar depois do trabalho de desempenho, incluindo a trilha por referência, que deve vir antes das rodadas das empresas recuperadas (v10g).
 
 ## Contexto
