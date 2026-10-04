@@ -1,0 +1,1472 @@
+{
+  "janelas_yahoo_com_retorno": 8856,
+  "janelas_por_situacao_b3": [
+    {
+      "grupo": "277",
+      "situacao_b3": "comparavel",
+      "len": 7377
+    },
+    {
+      "grupo": "277",
+      "situacao_b3": "quebra",
+      "len": 268
+    },
+    {
+      "grupo": "277",
+      "situacao_b3": "sem_preco_na_ponta",
+      "len": 5
+    },
+    {
+      "grupo": "recuperada",
+      "situacao_b3": "comparavel",
+      "len": 1095
+    },
+    {
+      "grupo": "recuperada",
+      "situacao_b3": "quebra",
+      "len": 111
+    }
+  ],
+  "janelas_comparaveis_por_faixa": [
+    {
+      "grupo": "277",
+      "faixa": "1_a_5pp",
+      "len": 174
+    },
+    {
+      "grupo": "277",
+      "faixa": "acima_5pp",
+      "len": 36
+    },
+    {
+      "grupo": "277",
+      "faixa": "ate_1pp",
+      "len": 7167
+    },
+    {
+      "grupo": "recuperada",
+      "faixa": "1_a_5pp",
+      "len": 14
+    },
+    {
+      "grupo": "recuperada",
+      "faixa": "acima_5pp",
+      "len": 5
+    },
+    {
+      "grupo": "recuperada",
+      "faixa": "ate_1pp",
+      "len": 1076
+    }
+  ],
+  "acima_5pp_por_decisao": [
+    {
+      "grupo": "277",
+      "decisao": "corrigir_para_b3",
+      "len": 21
+    },
+    {
+      "grupo": "277",
+      "decisao": "divergente_inconclusivo",
+      "len": 11
+    },
+    {
+      "grupo": "277",
+      "decisao": "yahoo_confirmado",
+      "len": 4
+    },
+    {
+      "grupo": "recuperada",
+      "decisao": "corrigir_para_b3",
+      "len": 3
+    },
+    {
+      "grupo": "recuperada",
+      "decisao": "divergente_inconclusivo",
+      "len": 2
+    }
+  ],
+  "acima_5pp_por_decisao_leitura_estrita": [
+    {
+      "grupo": "277",
+      "decisao_leitura_estrita": "corrigir_para_b3",
+      "len": 22
+    },
+    {
+      "grupo": "277",
+      "decisao_leitura_estrita": "divergente_inconclusivo",
+      "len": 10
+    },
+    {
+      "grupo": "277",
+      "decisao_leitura_estrita": "yahoo_confirmado",
+      "len": 4
+    },
+    {
+      "grupo": "recuperada",
+      "decisao_leitura_estrita": "corrigir_para_b3",
+      "len": 3
+    },
+    {
+      "grupo": "recuperada",
+      "decisao_leitura_estrita": "divergente_inconclusivo",
+      "len": 2
+    }
+  ],
+  "acima_5pp_por_decisao_verificacao": [
+    {
+      "grupo": "277",
+      "decisao_verificacao": "corrigir_para_b3",
+      "len": 25
+    },
+    {
+      "grupo": "277",
+      "decisao_verificacao": "divergente_inconclusivo",
+      "len": 7
+    },
+    {
+      "grupo": "277",
+      "decisao_verificacao": "yahoo_confirmado",
+      "len": 4
+    },
+    {
+      "grupo": "recuperada",
+      "decisao_verificacao": "corrigir_para_b3",
+      "len": 3
+    },
+    {
+      "grupo": "recuperada",
+      "decisao_verificacao": "divergente_inconclusivo",
+      "len": 2
+    }
+  ],
+  "acima_5pp_por_decisao_final": [
+    {
+      "grupo": "277",
+      "decisao_final": "corrigir_para_b3",
+      "len": 20
+    },
+    {
+      "grupo": "277",
+      "decisao_final": "divergente_inconclusivo",
+      "len": 12
+    },
+    {
+      "grupo": "277",
+      "decisao_final": "yahoo_confirmado",
+      "len": 4
+    },
+    {
+      "grupo": "recuperada",
+      "decisao_final": "corrigir_para_b3",
+      "len": 3
+    },
+    {
+      "grupo": "recuperada",
+      "decisao_final": "divergente_inconclusivo",
+      "len": 2
+    }
+  ],
+  "acima_5pp_decisao_x_verificacao": [
+    {
+      "decisao": "corrigir_para_b3",
+      "decisao_verificacao": "corrigir_para_b3",
+      "decisao_final": "corrigir_para_b3",
+      "len": 23
+    },
+    {
+      "decisao": "corrigir_para_b3",
+      "decisao_verificacao": "divergente_inconclusivo",
+      "decisao_final": "divergente_inconclusivo",
+      "len": 1
+    },
+    {
+      "decisao": "divergente_inconclusivo",
+      "decisao_verificacao": "corrigir_para_b3",
+      "decisao_final": "divergente_inconclusivo",
+      "len": 5
+    },
+    {
+      "decisao": "divergente_inconclusivo",
+      "decisao_verificacao": "divergente_inconclusivo",
+      "decisao_final": "divergente_inconclusivo",
+      "len": 8
+    },
+    {
+      "decisao": "yahoo_confirmado",
+      "decisao_verificacao": "yahoo_confirmado",
+      "decisao_final": "yahoo_confirmado",
+      "len": 4
+    }
+  ],
+  "divergencias_diagnostico_verificacao": [
+    {
+      "ticker": "AXIA3",
+      "formation_date": "2012-03-31",
+      "company_id": "BR_CVM_002437",
+      "grupo": "277",
+      "decisao": "divergente_inconclusivo",
+      "decisao_verificacao": "corrigir_para_b3",
+      "decisao_final": "divergente_inconclusivo"
+    },
+    {
+      "ticker": "BRAP3",
+      "formation_date": "2020-09-30",
+      "company_id": "BR_CVM_018724",
+      "grupo": "277",
+      "decisao": "divergente_inconclusivo",
+      "decisao_verificacao": "corrigir_para_b3",
+      "decisao_final": "divergente_inconclusivo"
+    },
+    {
+      "ticker": "CLSC4",
+      "formation_date": "2013-09-30",
+      "company_id": "BR_CVM_002461",
+      "grupo": "277",
+      "decisao": "divergente_inconclusivo",
+      "decisao_verificacao": "corrigir_para_b3",
+      "decisao_final": "divergente_inconclusivo"
+    },
+    {
+      "ticker": "CPFE3",
+      "formation_date": "2025-03-31",
+      "company_id": "BR_CVM_018660",
+      "grupo": "277",
+      "decisao": "divergente_inconclusivo",
+      "decisao_verificacao": "corrigir_para_b3",
+      "decisao_final": "divergente_inconclusivo"
+    },
+    {
+      "ticker": "CVCB3",
+      "formation_date": "2023-03-31",
+      "company_id": "BR_CVM_023310",
+      "grupo": "277",
+      "decisao": "corrigir_para_b3",
+      "decisao_verificacao": "divergente_inconclusivo",
+      "decisao_final": "divergente_inconclusivo"
+    },
+    {
+      "ticker": "TAEE11",
+      "formation_date": "2014-06-30",
+      "company_id": "BR_CVM_020257",
+      "grupo": "277",
+      "decisao": "divergente_inconclusivo",
+      "decisao_verificacao": "corrigir_para_b3",
+      "decisao_final": "divergente_inconclusivo"
+    }
+  ],
+  "acima_5pp_por_decisao_final_e_status_primeira_passada": [
+    {
+      "grupo": "277",
+      "return_status": "observed",
+      "decisao_final": "corrigir_para_b3",
+      "len": 20
+    },
+    {
+      "grupo": "277",
+      "return_status": "observed",
+      "decisao_final": "divergente_inconclusivo",
+      "len": 12
+    },
+    {
+      "grupo": "277",
+      "return_status": "observed",
+      "decisao_final": "yahoo_confirmado",
+      "len": 4
+    },
+    {
+      "grupo": "recuperada",
+      "return_status": "observed",
+      "decisao_final": "corrigir_para_b3",
+      "len": 1
+    },
+    {
+      "grupo": "recuperada",
+      "return_status": "observed",
+      "decisao_final": "divergente_inconclusivo",
+      "len": 2
+    },
+    {
+      "grupo": "recuperada",
+      "return_status": "observed_without_volume_at_endpoint",
+      "decisao_final": "corrigir_para_b3",
+      "len": 2
+    }
+  ],
+  "correcoes": 23,
+  "correcoes_por_grupo": [
+    {
+      "grupo": "277",
+      "len": 20
+    },
+    {
+      "grupo": "recuperada",
+      "len": 3
+    }
+  ],
+  "correcoes_janelas": [
+    {
+      "ticker": "ABEV3",
+      "formation_date": "2014-12-31",
+      "company_id": "BR_CVM_023264",
+      "grupo": "277",
+      "return_status": "observed",
+      "yahoo_return": 0.2305946968063297,
+      "b3_return": 0.16486110764213513,
+      "diff_pp": -6.573358916419458
+    },
+    {
+      "ticker": "ALPA3",
+      "formation_date": "2025-09-30",
+      "company_id": "BR_CVM_010456",
+      "grupo": "277",
+      "return_status": "observed",
+      "yahoo_return": 0.17214947469720077,
+      "b3_return": 0.3042564954207374,
+      "diff_pp": 13.210702072353664
+    },
+    {
+      "ticker": "AXIA3",
+      "formation_date": "2013-09-30",
+      "company_id": "BR_CVM_002437",
+      "grupo": "277",
+      "return_status": "observed",
+      "yahoo_return": 0.048718057127702386,
+      "b3_return": -0.1316614420062694,
+      "diff_pp": -18.037949913397178
+    },
+    {
+      "ticker": "AXIA3",
+      "formation_date": "2018-09-30",
+      "company_id": "BR_CVM_002437",
+      "grupo": "277",
+      "return_status": "observed",
+      "yahoo_return": 0.6356903097072029,
+      "b3_return": 0.9696969696969708,
+      "diff_pp": 33.4006659989768
+    },
+    {
+      "ticker": "AXIA3",
+      "formation_date": "2018-12-31",
+      "company_id": "BR_CVM_002437",
+      "grupo": "277",
+      "return_status": "observed",
+      "yahoo_return": 0.5335529243176971,
+      "b3_return": 0.2735042735042734,
+      "diff_pp": -26.004865081342366
+    },
+    {
+      "ticker": "BLAU3",
+      "formation_date": "2025-09-30",
+      "company_id": "BR_CVM_024627",
+      "grupo": "277",
+      "return_status": "observed",
+      "yahoo_return": 0.3839615600758195,
+      "b3_return": 0.06458558161706085,
+      "diff_pp": -31.937597845875864
+    },
+    {
+      "ticker": "BRKM5",
+      "formation_date": "2018-03-31",
+      "company_id": "BR_CVM_004820",
+      "grupo": "277",
+      "return_status": "observed",
+      "yahoo_return": 0.1941732554587301,
+      "b3_return": 0.14271815792321885,
+      "diff_pp": -5.145509753551125
+    },
+    {
+      "ticker": "CASH3",
+      "formation_date": "2024-03-31",
+      "company_id": "BR_CVM_025232",
+      "grupo": "277",
+      "return_status": "observed",
+      "yahoo_return": -0.27922080410713124,
+      "b3_return": 0.05013401290087316,
+      "diff_pp": 32.93548170080044
+    },
+    {
+      "ticker": "CASH3",
+      "formation_date": "2024-06-30",
+      "company_id": "BR_CVM_025232",
+      "grupo": "277",
+      "return_status": "observed",
+      "yahoo_return": -0.26846854464104375,
+      "b3_return": 0.1876729751916124,
+      "diff_pp": 45.614151983265614
+    },
+    {
+      "ticker": "CGAS5",
+      "formation_date": "2019-09-30",
+      "company_id": "BR_CVM_015636",
+      "grupo": "277",
+      "return_status": "observed",
+      "yahoo_return": 0.754867841490779,
+      "b3_return": 0.9315386347838028,
+      "diff_pp": 17.667079329302382
+    },
+    {
+      "ticker": "CGRA4",
+      "formation_date": "2025-09-30",
+      "company_id": "BR_CVM_004537",
+      "grupo": "277",
+      "return_status": "observed",
+      "yahoo_return": 0.09665170871969608,
+      "b3_return": 0.2514397710718006,
+      "diff_pp": 15.478806235210453
+    },
+    {
+      "ticker": "CPFE3",
+      "formation_date": "2024-03-31",
+      "company_id": "BR_CVM_018660",
+      "grupo": "277",
+      "return_status": "observed",
+      "yahoo_return": -0.052570737863571804,
+      "b3_return": 0.028495410527060505,
+      "diff_pp": 8.10661483906323
+    },
+    {
+      "ticker": "EALT4",
+      "formation_date": "2021-12-31",
+      "company_id": "BR_CVM_005380",
+      "grupo": "277",
+      "return_status": "observed",
+      "yahoo_return": -0.04942328955190067,
+      "b3_return": 0.08353973328008557,
+      "diff_pp": 13.296302283198624
+    },
+    {
+      "ticker": "EZTC3",
+      "formation_date": "2014-09-30",
+      "company_id": "BR_CVM_020770",
+      "grupo": "277",
+      "return_status": "observed",
+      "yahoo_return": 0.15339188649671898,
+      "b3_return": 0.07800000000000096,
+      "diff_pp": -7.539188649671802
+    },
+    {
+      "ticker": "HBRE3",
+      "formation_date": "2025-09-30",
+      "company_id": "BR_CVM_025402",
+      "grupo": "277",
+      "return_status": "observed",
+      "yahoo_return": -0.16406530974692435,
+      "b3_return": 0.0009178740515205508,
+      "diff_pp": 16.49831837984449
+    },
+    {
+      "ticker": "MBRF3",
+      "formation_date": "2025-06-30",
+      "company_id": "BR_CVM_020788",
+      "grupo": "277",
+      "return_status": "observed",
+      "yahoo_return": -0.1407079757300862,
+      "b3_return": -0.03897703797708785,
+      "diff_pp": 10.173093775299835
+    },
+    {
+      "ticker": "MILS3",
+      "formation_date": "2026-03-31",
+      "company_id": "BR_CVM_022012",
+      "grupo": "277",
+      "return_status": "observed",
+      "yahoo_return": 0.23819204036022934,
+      "b3_return": 0.1724137147835152,
+      "diff_pp": -6.577832557671415
+    },
+    {
+      "ticker": "OFSA3",
+      "formation_date": "2024-09-30",
+      "company_id": "BR_CVM_023507",
+      "grupo": "277",
+      "return_status": "observed",
+      "yahoo_return": -0.11724731454067061,
+      "b3_return": -0.0021560130808950806,
+      "diff_pp": 11.509130145977553
+    },
+    {
+      "ticker": "SBSP3",
+      "formation_date": "2011-12-31",
+      "company_id": "BR_CVM_014443",
+      "grupo": "277",
+      "return_status": "observed",
+      "yahoo_return": 0.585402780484013,
+      "b3_return": 0.5205148170130811,
+      "diff_pp": -6.488796347093184
+    },
+    {
+      "ticker": "SYNE3",
+      "formation_date": "2024-09-30",
+      "company_id": "BR_CVM_021040",
+      "grupo": "277",
+      "return_status": "observed",
+      "yahoo_return": -0.30980386975268037,
+      "b3_return": 0.2477606054359276,
+      "diff_pp": 55.756447518860796
+    },
+    {
+      "ticker": "AMBP3",
+      "formation_date": "2023-09-30",
+      "company_id": "BR_CVM_024961",
+      "grupo": "recuperada",
+      "return_status": "observed",
+      "yahoo_return": -0.15194406982200848,
+      "b3_return": -0.23702252693437786,
+      "diff_pp": -8.50784571123694
+    },
+    {
+      "ticker": "DEXP3",
+      "formation_date": "2014-06-30",
+      "company_id": "BR_CVM_016632",
+      "grupo": "recuperada",
+      "return_status": "observed_without_volume_at_endpoint",
+      "yahoo_return": 0.12820552784764438,
+      "b3_return": 0.18918918918918926,
+      "diff_pp": 6.098366134154487
+    },
+    {
+      "ticker": "LUPA3",
+      "formation_date": "2011-09-30",
+      "company_id": "BR_CVM_020060",
+      "grupo": "recuperada",
+      "return_status": "observed_without_volume_at_endpoint",
+      "yahoo_return": 0.041830044831064006,
+      "b3_return": -0.40392156862745066,
+      "diff_pp": -44.57516134585147
+    }
+  ],
+  "corrigir_nao_aplicavel": [],
+  "divergencia_1_5pp_por_ano": [
+    {
+      "ano": 2011,
+      "grupo": "277",
+      "len": 6
+    },
+    {
+      "ano": 2011,
+      "grupo": "recuperada",
+      "len": 1
+    },
+    {
+      "ano": 2012,
+      "grupo": "277",
+      "len": 13
+    },
+    {
+      "ano": 2013,
+      "grupo": "277",
+      "len": 17
+    },
+    {
+      "ano": 2013,
+      "grupo": "recuperada",
+      "len": 2
+    },
+    {
+      "ano": 2014,
+      "grupo": "277",
+      "len": 21
+    },
+    {
+      "ano": 2014,
+      "grupo": "recuperada",
+      "len": 4
+    },
+    {
+      "ano": 2015,
+      "grupo": "277",
+      "len": 26
+    },
+    {
+      "ano": 2015,
+      "grupo": "recuperada",
+      "len": 1
+    },
+    {
+      "ano": 2016,
+      "grupo": "277",
+      "len": 8
+    },
+    {
+      "ano": 2016,
+      "grupo": "recuperada",
+      "len": 2
+    },
+    {
+      "ano": 2017,
+      "grupo": "277",
+      "len": 6
+    },
+    {
+      "ano": 2018,
+      "grupo": "277",
+      "len": 6
+    },
+    {
+      "ano": 2018,
+      "grupo": "recuperada",
+      "len": 1
+    },
+    {
+      "ano": 2019,
+      "grupo": "277",
+      "len": 9
+    },
+    {
+      "ano": 2020,
+      "grupo": "277",
+      "len": 5
+    },
+    {
+      "ano": 2020,
+      "grupo": "recuperada",
+      "len": 1
+    },
+    {
+      "ano": 2021,
+      "grupo": "277",
+      "len": 11
+    },
+    {
+      "ano": 2022,
+      "grupo": "277",
+      "len": 6
+    },
+    {
+      "ano": 2022,
+      "grupo": "recuperada",
+      "len": 1
+    },
+    {
+      "ano": 2023,
+      "grupo": "277",
+      "len": 10
+    },
+    {
+      "ano": 2024,
+      "grupo": "277",
+      "len": 9
+    },
+    {
+      "ano": 2025,
+      "grupo": "277",
+      "len": 17
+    },
+    {
+      "ano": 2026,
+      "grupo": "277",
+      "len": 4
+    },
+    {
+      "ano": 2026,
+      "grupo": "recuperada",
+      "len": 1
+    }
+  ],
+  "divergencia_1_5pp_total": [
+    {
+      "grupo": "277",
+      "len": 174
+    },
+    {
+      "grupo": "recuperada",
+      "len": 14
+    }
+  ],
+  "divergencia_1_5pp_observadas": 179,
+  "v8_29": {
+    "n": 29,
+    "retorno_yahoo_igual_ao_da_formacao_v8": true,
+    "concordam": 22,
+    "concordam_na_leitura_estrita": 20,
+    "concordam_decisao_final": 22,
+    "por_atribuicao_e_decisao": [
+      {
+        "atribuicao_v8": "erro_b3_provavel",
+        "decisao_nova": "yahoo_confirmado",
+        "len": 3
+      },
+      {
+        "atribuicao_v8": "erro_yahoo_claro",
+        "decisao_nova": "corrigir_para_b3",
+        "len": 12
+      },
+      {
+        "atribuicao_v8": "erro_yahoo_claro",
+        "decisao_nova": "divergente_inconclusivo",
+        "len": 3
+      },
+      {
+        "atribuicao_v8": "erro_yahoo_provavel",
+        "decisao_nova": "corrigir_para_b3",
+        "len": 5
+      },
+      {
+        "atribuicao_v8": "erro_yahoo_provavel",
+        "decisao_nova": "divergente_inconclusivo",
+        "len": 2
+      },
+      {
+        "atribuicao_v8": "inconclusivo",
+        "decisao_nova": "corrigir_para_b3",
+        "len": 1
+      },
+      {
+        "atribuicao_v8": "inconclusivo",
+        "decisao_nova": "divergente_inconclusivo",
+        "len": 2
+      },
+      {
+        "atribuicao_v8": "inconclusivo",
+        "decisao_nova": "yahoo_confirmado",
+        "len": 1
+      }
+    ],
+    "por_atribuicao_e_decisao_final": [
+      {
+        "atribuicao_v8": "erro_b3_provavel",
+        "decisao_final": "yahoo_confirmado",
+        "len": 3
+      },
+      {
+        "atribuicao_v8": "erro_yahoo_claro",
+        "decisao_final": "corrigir_para_b3",
+        "len": 12
+      },
+      {
+        "atribuicao_v8": "erro_yahoo_claro",
+        "decisao_final": "divergente_inconclusivo",
+        "len": 3
+      },
+      {
+        "atribuicao_v8": "erro_yahoo_provavel",
+        "decisao_final": "corrigir_para_b3",
+        "len": 5
+      },
+      {
+        "atribuicao_v8": "erro_yahoo_provavel",
+        "decisao_final": "divergente_inconclusivo",
+        "len": 2
+      },
+      {
+        "atribuicao_v8": "inconclusivo",
+        "decisao_final": "corrigir_para_b3",
+        "len": 1
+      },
+      {
+        "atribuicao_v8": "inconclusivo",
+        "decisao_final": "divergente_inconclusivo",
+        "len": 2
+      },
+      {
+        "atribuicao_v8": "inconclusivo",
+        "decisao_final": "yahoo_confirmado",
+        "len": 1
+      }
+    ],
+    "janelas": [
+      {
+        "ticker": "ALPA3",
+        "formation_date": "2025-09-30",
+        "company_id": "BR_CVM_010456",
+        "diff_pp": 13.211,
+        "atribuicao_v8": "erro_yahoo_claro",
+        "nota_v8": "restituição de capital não ajustada",
+        "decisao_esperada": "corrigir_para_b3",
+        "decisao_nova": "corrigir_para_b3",
+        "concorda": true,
+        "teste_b": "b3",
+        "teste_c": "b3",
+        "decisao_leitura_estrita": "corrigir_para_b3",
+        "decisao_verificacao": "corrigir_para_b3",
+        "decisao_final": "corrigir_para_b3",
+        "concorda_decisao_final": true,
+        "correcao_aplicavel": true
+      },
+      {
+        "ticker": "AXIA3",
+        "formation_date": "2013-09-30",
+        "company_id": "BR_CVM_002437",
+        "diff_pp": -18.038,
+        "atribuicao_v8": "erro_yahoo_provavel",
+        "nota_v8": "inferido por exclusão",
+        "decisao_esperada": "corrigir_para_b3",
+        "decisao_nova": "corrigir_para_b3",
+        "concorda": true,
+        "teste_b": "b3",
+        "teste_c": "b3",
+        "decisao_leitura_estrita": "corrigir_para_b3",
+        "decisao_verificacao": "corrigir_para_b3",
+        "decisao_final": "corrigir_para_b3",
+        "concorda_decisao_final": true,
+        "correcao_aplicavel": true
+      },
+      {
+        "ticker": "AXIA3",
+        "formation_date": "2018-09-30",
+        "company_id": "BR_CVM_002437",
+        "diff_pp": 33.401,
+        "atribuicao_v8": "erro_yahoo_claro",
+        "nota_v8": "barra ruim",
+        "decisao_esperada": "corrigir_para_b3",
+        "decisao_nova": "corrigir_para_b3",
+        "concorda": true,
+        "teste_b": "b3",
+        "teste_c": "b3",
+        "decisao_leitura_estrita": "corrigir_para_b3",
+        "decisao_verificacao": "corrigir_para_b3",
+        "decisao_final": "corrigir_para_b3",
+        "concorda_decisao_final": true,
+        "correcao_aplicavel": true
+      },
+      {
+        "ticker": "AXIA3",
+        "formation_date": "2018-12-31",
+        "company_id": "BR_CVM_002437",
+        "diff_pp": -26.005,
+        "atribuicao_v8": "erro_yahoo_claro",
+        "nota_v8": "barra ruim",
+        "decisao_esperada": "corrigir_para_b3",
+        "decisao_nova": "corrigir_para_b3",
+        "concorda": true,
+        "teste_b": "b3",
+        "teste_c": "b3",
+        "decisao_leitura_estrita": "corrigir_para_b3",
+        "decisao_verificacao": "corrigir_para_b3",
+        "decisao_final": "corrigir_para_b3",
+        "concorda_decisao_final": true,
+        "correcao_aplicavel": true
+      },
+      {
+        "ticker": "BLAU3",
+        "formation_date": "2025-09-30",
+        "company_id": "BR_CVM_024627",
+        "diff_pp": -31.938,
+        "atribuicao_v8": "erro_yahoo_claro",
+        "nota_v8": "barra ruim",
+        "decisao_esperada": "corrigir_para_b3",
+        "decisao_nova": "corrigir_para_b3",
+        "concorda": true,
+        "teste_b": "b3",
+        "teste_c": "b3",
+        "decisao_leitura_estrita": "corrigir_para_b3",
+        "decisao_verificacao": "corrigir_para_b3",
+        "decisao_final": "corrigir_para_b3",
+        "concorda_decisao_final": true,
+        "correcao_aplicavel": true
+      },
+      {
+        "ticker": "BRAP3",
+        "formation_date": "2014-03-31",
+        "company_id": "BR_CVM_018724",
+        "diff_pp": -5.063,
+        "atribuicao_v8": "erro_yahoo_provavel",
+        "nota_v8": "inferido por exclusão",
+        "decisao_esperada": "corrigir_para_b3",
+        "decisao_nova": "divergente_inconclusivo",
+        "concorda": false,
+        "teste_b": "b3",
+        "teste_c": "yahoo",
+        "decisao_leitura_estrita": "divergente_inconclusivo",
+        "decisao_verificacao": "divergente_inconclusivo",
+        "decisao_final": "divergente_inconclusivo",
+        "concorda_decisao_final": false,
+        "correcao_aplicavel": false,
+        "motivo": "2014-04-29 (provento): apoio b3, movimento bruto a favor de yahoo; retorno anormal do dia: B3 -4,31%, com o tratamento do Yahoo 0,35% (ruído do papel: p95 3,71%, p99 5,39%)",
+        "explicacao": "Inconclusivo. Diferença de -4,66% em log, -4,66% atribuídos. 2014-04-29 (provento, -4,66% em log): o Yahoo contou o provento da B3 com outro valor (Yahoo/B3 = 2,04); retorno anormal do dia: B3 -4,31%, com o tratamento do Yahoo 0,35% (ruído do papel: p95 3,71%, p99 5,39%); veredito inconclusivo"
+      },
+      {
+        "ticker": "BRAP3",
+        "formation_date": "2020-09-30",
+        "company_id": "BR_CVM_018724",
+        "diff_pp": -6.686,
+        "atribuicao_v8": "erro_yahoo_provavel",
+        "nota_v8": "inferido por exclusão",
+        "decisao_esperada": "corrigir_para_b3",
+        "decisao_nova": "divergente_inconclusivo",
+        "concorda": false,
+        "teste_b": "b3",
+        "teste_c": "nenhum",
+        "decisao_leitura_estrita": "corrigir_para_b3",
+        "decisao_verificacao": "corrigir_para_b3",
+        "decisao_final": "divergente_inconclusivo",
+        "concorda_decisao_final": false,
+        "correcao_aplicavel": false,
+        "motivo": "2020-11-12 (provento): apoio b3, movimento bruto a favor de nenhum; retorno anormal do dia: B3 1,72%, com o tratamento do Yahoo 5,99% (ruído do papel: p95 4,43%, p99 5,57%)",
+        "explicacao": "Inconclusivo. Diferença de -4,27% em log, -4,27% atribuídos. 2020-11-12 (provento, -4,27% em log): o Yahoo contou o provento da B3 com outro valor (Yahoo/B3 = 1,98); retorno anormal do dia: B3 1,72%, com o tratamento do Yahoo 5,99% (ruído do papel: p95 4,43%, p99 5,57%); veredito inconclusivo"
+      },
+      {
+        "ticker": "BRKM5",
+        "formation_date": "2018-03-31",
+        "company_id": "BR_CVM_004820",
+        "diff_pp": -5.146,
+        "atribuicao_v8": "erro_yahoo_provavel",
+        "nota_v8": "inferido por exclusão",
+        "decisao_esperada": "corrigir_para_b3",
+        "decisao_nova": "corrigir_para_b3",
+        "concorda": true,
+        "teste_b": "b3",
+        "teste_c": "b3",
+        "decisao_leitura_estrita": "corrigir_para_b3",
+        "decisao_verificacao": "corrigir_para_b3",
+        "decisao_final": "corrigir_para_b3",
+        "concorda_decisao_final": true,
+        "correcao_aplicavel": true
+      },
+      {
+        "ticker": "CASH3",
+        "formation_date": "2024-03-31",
+        "company_id": "BR_CVM_025232",
+        "diff_pp": 32.935,
+        "atribuicao_v8": "erro_yahoo_claro",
+        "nota_v8": "restituição de capital não ajustada",
+        "decisao_esperada": "corrigir_para_b3",
+        "decisao_nova": "corrigir_para_b3",
+        "concorda": true,
+        "teste_b": "b3",
+        "teste_c": "b3",
+        "decisao_leitura_estrita": "corrigir_para_b3",
+        "decisao_verificacao": "corrigir_para_b3",
+        "decisao_final": "corrigir_para_b3",
+        "concorda_decisao_final": true,
+        "correcao_aplicavel": true
+      },
+      {
+        "ticker": "CASH3",
+        "formation_date": "2024-06-30",
+        "company_id": "BR_CVM_025232",
+        "diff_pp": 45.614,
+        "atribuicao_v8": "erro_yahoo_claro",
+        "nota_v8": "restituição de capital não ajustada",
+        "decisao_esperada": "corrigir_para_b3",
+        "decisao_nova": "corrigir_para_b3",
+        "concorda": true,
+        "teste_b": "b3",
+        "teste_c": "b3",
+        "decisao_leitura_estrita": "divergente_inconclusivo",
+        "decisao_verificacao": "corrigir_para_b3",
+        "decisao_final": "corrigir_para_b3",
+        "concorda_decisao_final": true,
+        "correcao_aplicavel": true
+      },
+      {
+        "ticker": "CGAS5",
+        "formation_date": "2019-09-30",
+        "company_id": "BR_CVM_015636",
+        "diff_pp": 17.667,
+        "atribuicao_v8": "erro_yahoo_claro",
+        "nota_v8": "restituição de capital não ajustada",
+        "decisao_esperada": "corrigir_para_b3",
+        "decisao_nova": "corrigir_para_b3",
+        "concorda": true,
+        "teste_b": "b3",
+        "teste_c": "b3",
+        "decisao_leitura_estrita": "corrigir_para_b3",
+        "decisao_verificacao": "corrigir_para_b3",
+        "decisao_final": "corrigir_para_b3",
+        "concorda_decisao_final": true,
+        "correcao_aplicavel": true
+      },
+      {
+        "ticker": "CGRA4",
+        "formation_date": "2025-09-30",
+        "company_id": "BR_CVM_004537",
+        "diff_pp": 15.479,
+        "atribuicao_v8": "erro_yahoo_claro",
+        "nota_v8": "dividendo ausente",
+        "decisao_esperada": "corrigir_para_b3",
+        "decisao_nova": "corrigir_para_b3",
+        "concorda": true,
+        "teste_b": "b3",
+        "teste_c": "b3",
+        "decisao_leitura_estrita": "corrigir_para_b3",
+        "decisao_verificacao": "corrigir_para_b3",
+        "decisao_final": "corrigir_para_b3",
+        "concorda_decisao_final": true,
+        "correcao_aplicavel": true
+      },
+      {
+        "ticker": "CPFE3",
+        "formation_date": "2024-03-31",
+        "company_id": "BR_CVM_018660",
+        "diff_pp": 8.107,
+        "atribuicao_v8": "erro_yahoo_claro",
+        "nota_v8": "dividendo ausente",
+        "decisao_esperada": "corrigir_para_b3",
+        "decisao_nova": "corrigir_para_b3",
+        "concorda": true,
+        "teste_b": "b3",
+        "teste_c": "b3",
+        "decisao_leitura_estrita": "corrigir_para_b3",
+        "decisao_verificacao": "corrigir_para_b3",
+        "decisao_final": "corrigir_para_b3",
+        "concorda_decisao_final": true,
+        "correcao_aplicavel": true
+      },
+      {
+        "ticker": "CPFE3",
+        "formation_date": "2025-03-31",
+        "company_id": "BR_CVM_018660",
+        "diff_pp": 8.17,
+        "atribuicao_v8": "erro_yahoo_claro",
+        "nota_v8": "dividendo ausente",
+        "decisao_esperada": "corrigir_para_b3",
+        "decisao_nova": "divergente_inconclusivo",
+        "concorda": false,
+        "teste_b": "b3",
+        "teste_c": "yahoo",
+        "decisao_leitura_estrita": "divergente_inconclusivo",
+        "decisao_verificacao": "corrigir_para_b3",
+        "decisao_final": "divergente_inconclusivo",
+        "concorda_decisao_final": false,
+        "correcao_aplicavel": false,
+        "motivo": "2025-04-30 (provento): apoio b3, movimento bruto a favor de yahoo; retorno anormal do dia: B3 5,11%, com o tratamento do Yahoo -2,31% (ruído do papel: p95 2,62%, p99 3,82%)",
+        "explicacao": "Inconclusivo. Diferença de 7,42% em log, 7,42% atribuídos. 2025-04-30 (provento, 7,42% em log): o Yahoo omitiu o provento da B3; retorno anormal do dia: B3 5,11%, com o tratamento do Yahoo -2,31% (ruído do papel: p95 2,62%, p99 3,82%); veredito inconclusivo"
+      },
+      {
+        "ticker": "CSNA3",
+        "formation_date": "2013-09-30",
+        "company_id": "BR_CVM_004030",
+        "diff_pp": -5.513,
+        "atribuicao_v8": "inconclusivo",
+        "nota_v8": "",
+        "decisao_esperada": "divergente_inconclusivo",
+        "decisao_nova": "divergente_inconclusivo",
+        "concorda": true,
+        "teste_b": "b3",
+        "teste_c": "nenhum",
+        "decisao_leitura_estrita": "corrigir_para_b3",
+        "decisao_verificacao": "divergente_inconclusivo",
+        "decisao_final": "divergente_inconclusivo",
+        "concorda_decisao_final": true,
+        "correcao_aplicavel": false
+      },
+      {
+        "ticker": "DXCO3",
+        "formation_date": "2021-09-30",
+        "company_id": "BR_CVM_021091",
+        "diff_pp": -9.397,
+        "atribuicao_v8": "erro_b3_provavel",
+        "nota_v8": "bonificação de 10% escondida numa marca X",
+        "decisao_esperada": "yahoo_confirmado",
+        "decisao_nova": "yahoo_confirmado",
+        "concorda": true,
+        "teste_b": "yahoo",
+        "teste_c": "yahoo",
+        "decisao_leitura_estrita": "yahoo_confirmado",
+        "decisao_verificacao": "yahoo_confirmado",
+        "decisao_final": "yahoo_confirmado",
+        "concorda_decisao_final": true,
+        "correcao_aplicavel": false
+      },
+      {
+        "ticker": "EALT4",
+        "formation_date": "2021-12-31",
+        "company_id": "BR_CVM_005380",
+        "diff_pp": 13.296,
+        "atribuicao_v8": "erro_yahoo_provavel",
+        "nota_v8": "inferido por exclusão",
+        "decisao_esperada": "corrigir_para_b3",
+        "decisao_nova": "corrigir_para_b3",
+        "concorda": true,
+        "teste_b": "b3",
+        "teste_c": "b3",
+        "decisao_leitura_estrita": "corrigir_para_b3",
+        "decisao_verificacao": "corrigir_para_b3",
+        "decisao_final": "corrigir_para_b3",
+        "concorda_decisao_final": true,
+        "correcao_aplicavel": true
+      },
+      {
+        "ticker": "EZTC3",
+        "formation_date": "2014-09-30",
+        "company_id": "BR_CVM_020770",
+        "diff_pp": -7.539,
+        "atribuicao_v8": "erro_yahoo_provavel",
+        "nota_v8": "inferido por exclusão",
+        "decisao_esperada": "corrigir_para_b3",
+        "decisao_nova": "corrigir_para_b3",
+        "concorda": true,
+        "teste_b": "b3",
+        "teste_c": "b3",
+        "decisao_leitura_estrita": "corrigir_para_b3",
+        "decisao_verificacao": "corrigir_para_b3",
+        "decisao_final": "corrigir_para_b3",
+        "concorda_decisao_final": true,
+        "correcao_aplicavel": true
+      },
+      {
+        "ticker": "GRND3",
+        "formation_date": "2025-09-30",
+        "company_id": "BR_CVM_019615",
+        "diff_pp": -5.189,
+        "atribuicao_v8": "erro_b3_provavel",
+        "nota_v8": "provento repetido deduplicado que eram parcelas",
+        "decisao_esperada": "yahoo_confirmado",
+        "decisao_nova": "yahoo_confirmado",
+        "concorda": true,
+        "teste_b": "ambos",
+        "teste_c": "yahoo",
+        "decisao_leitura_estrita": "yahoo_confirmado",
+        "decisao_verificacao": "yahoo_confirmado",
+        "decisao_final": "yahoo_confirmado",
+        "concorda_decisao_final": true,
+        "correcao_aplicavel": false
+      },
+      {
+        "ticker": "HBRE3",
+        "formation_date": "2025-09-30",
+        "company_id": "BR_CVM_025402",
+        "diff_pp": 16.498,
+        "atribuicao_v8": "erro_yahoo_provavel",
+        "nota_v8": "inferido por exclusão",
+        "decisao_esperada": "corrigir_para_b3",
+        "decisao_nova": "corrigir_para_b3",
+        "concorda": true,
+        "teste_b": "b3",
+        "teste_c": "b3",
+        "decisao_leitura_estrita": "corrigir_para_b3",
+        "decisao_verificacao": "corrigir_para_b3",
+        "decisao_final": "corrigir_para_b3",
+        "concorda_decisao_final": true,
+        "correcao_aplicavel": true
+      },
+      {
+        "ticker": "MBRF3",
+        "formation_date": "2025-06-30",
+        "company_id": "BR_CVM_020788",
+        "diff_pp": 10.173,
+        "atribuicao_v8": "erro_yahoo_claro",
+        "nota_v8": "dividendo ausente",
+        "decisao_esperada": "corrigir_para_b3",
+        "decisao_nova": "corrigir_para_b3",
+        "concorda": true,
+        "teste_b": "b3",
+        "teste_c": "b3",
+        "decisao_leitura_estrita": "divergente_inconclusivo",
+        "decisao_verificacao": "corrigir_para_b3",
+        "decisao_final": "corrigir_para_b3",
+        "concorda_decisao_final": true,
+        "correcao_aplicavel": true
+      },
+      {
+        "ticker": "MDNE3",
+        "formation_date": "2025-09-30",
+        "company_id": "BR_CVM_021067",
+        "diff_pp": -10.649,
+        "atribuicao_v8": "erro_b3_provavel",
+        "nota_v8": "provento repetido deduplicado que eram parcelas",
+        "decisao_esperada": "yahoo_confirmado",
+        "decisao_nova": "yahoo_confirmado",
+        "concorda": true,
+        "teste_b": "ambos",
+        "teste_c": "yahoo",
+        "decisao_leitura_estrita": "yahoo_confirmado",
+        "decisao_verificacao": "yahoo_confirmado",
+        "decisao_final": "yahoo_confirmado",
+        "concorda_decisao_final": true,
+        "correcao_aplicavel": false
+      },
+      {
+        "ticker": "MEAL3",
+        "formation_date": "2018-12-31",
+        "company_id": "BR_CVM_023574",
+        "diff_pp": 9.186,
+        "atribuicao_v8": "erro_yahoo_claro",
+        "nota_v8": "restituição de capital não ajustada",
+        "decisao_esperada": "corrigir_para_b3",
+        "decisao_nova": "divergente_inconclusivo",
+        "concorda": false,
+        "teste_b": "b3",
+        "teste_c": "nenhum",
+        "decisao_leitura_estrita": "divergente_inconclusivo",
+        "decisao_verificacao": "divergente_inconclusivo",
+        "decisao_final": "divergente_inconclusivo",
+        "concorda_decisao_final": false,
+        "correcao_aplicavel": false,
+        "motivo": "2019-01-29 (provento): apoio b3, movimento bruto a favor de nenhum; retorno anormal do dia: B3 5,52%, com o tratamento do Yahoo -3,79% (ruído do papel: p95 4,32%, p99 5,99%)",
+        "explicacao": "Inconclusivo. Diferença de 9,31% em log, 9,31% atribuídos. 2019-01-29 (provento, 9,31% em log): o Yahoo omitiu o provento da B3; retorno anormal do dia: B3 5,52%, com o tratamento do Yahoo -3,79% (ruído do papel: p95 4,32%, p99 5,99%); veredito inconclusivo"
+      },
+      {
+        "ticker": "MILS3",
+        "formation_date": "2026-03-31",
+        "company_id": "BR_CVM_022012",
+        "diff_pp": -6.578,
+        "atribuicao_v8": "inconclusivo",
+        "nota_v8": "",
+        "decisao_esperada": "divergente_inconclusivo",
+        "decisao_nova": "corrigir_para_b3",
+        "concorda": false,
+        "teste_b": "b3",
+        "teste_c": "b3",
+        "decisao_leitura_estrita": "corrigir_para_b3",
+        "decisao_verificacao": "corrigir_para_b3",
+        "decisao_final": "corrigir_para_b3",
+        "concorda_decisao_final": false,
+        "correcao_aplicavel": true,
+        "motivo": "2026-04-22 (provento): apoio b3, movimento bruto a favor de b3; retorno anormal do dia: B3 -1,27%, com o tratamento do Yahoo 4,19% (ruído do papel: p95 2,52%, p99 4,88%)",
+        "explicacao": "Corrigir para a B3. Diferença de -5,46% em log, -5,46% atribuídos. 2026-04-22 (provento, -5,46% em log): o Yahoo contou o provento da B3 com outro valor (Yahoo/B3 = 2,11); retorno anormal do dia: B3 -1,27%, com o tratamento do Yahoo 4,19% (ruído do papel: p95 2,52%, p99 4,88%); veredito b3"
+      },
+      {
+        "ticker": "OFSA3",
+        "formation_date": "2024-09-30",
+        "company_id": "BR_CVM_023507",
+        "diff_pp": 11.509,
+        "atribuicao_v8": "erro_yahoo_claro",
+        "nota_v8": "restituição de capital não ajustada",
+        "decisao_esperada": "corrigir_para_b3",
+        "decisao_nova": "corrigir_para_b3",
+        "concorda": true,
+        "teste_b": "b3",
+        "teste_c": "b3",
+        "decisao_leitura_estrita": "corrigir_para_b3",
+        "decisao_verificacao": "corrigir_para_b3",
+        "decisao_final": "corrigir_para_b3",
+        "concorda_decisao_final": true,
+        "correcao_aplicavel": true
+      },
+      {
+        "ticker": "SYNE3",
+        "formation_date": "2024-09-30",
+        "company_id": "BR_CVM_021040",
+        "diff_pp": 55.756,
+        "atribuicao_v8": "erro_yahoo_claro",
+        "nota_v8": "restituição de capital não ajustada",
+        "decisao_esperada": "corrigir_para_b3",
+        "decisao_nova": "corrigir_para_b3",
+        "concorda": true,
+        "teste_b": "b3",
+        "teste_c": "b3",
+        "decisao_leitura_estrita": "divergente_inconclusivo",
+        "decisao_verificacao": "corrigir_para_b3",
+        "decisao_final": "corrigir_para_b3",
+        "concorda_decisao_final": true,
+        "correcao_aplicavel": true
+      },
+      {
+        "ticker": "TAEE11",
+        "formation_date": "2014-06-30",
+        "company_id": "BR_CVM_020257",
+        "diff_pp": 5.805,
+        "atribuicao_v8": "erro_yahoo_claro",
+        "nota_v8": "barra ruim",
+        "decisao_esperada": "corrigir_para_b3",
+        "decisao_nova": "divergente_inconclusivo",
+        "concorda": false,
+        "teste_b": "b3",
+        "teste_c": "nenhum",
+        "decisao_leitura_estrita": "corrigir_para_b3",
+        "decisao_verificacao": "corrigir_para_b3",
+        "decisao_final": "divergente_inconclusivo",
+        "concorda_decisao_final": false,
+        "correcao_aplicavel": false,
+        "motivo": "2014-09-29 (provento): apoio b3, movimento bruto a favor de nenhum; retorno anormal do dia: B3 2,37%, com o tratamento do Yahoo -3,36% (ruído do papel: p95 2,94%, p99 4,38%)",
+        "explicacao": "Inconclusivo. Diferença de 5,73% em log, 5,73% atribuídos. 2014-09-29 (provento, 5,73% em log): o Yahoo omitiu o provento da B3; retorno anormal do dia: B3 2,37%, com o tratamento do Yahoo -3,36% (ruído do papel: p95 2,94%, p99 4,38%); veredito inconclusivo"
+      },
+      {
+        "ticker": "VLID3",
+        "formation_date": "2024-12-31",
+        "company_id": "BR_CVM_020028",
+        "diff_pp": -5.768,
+        "atribuicao_v8": "inconclusivo",
+        "nota_v8": "",
+        "decisao_esperada": "divergente_inconclusivo",
+        "decisao_nova": "divergente_inconclusivo",
+        "concorda": true,
+        "teste_b": "ambos",
+        "teste_c": "nenhum",
+        "decisao_leitura_estrita": "divergente_inconclusivo",
+        "decisao_verificacao": "divergente_inconclusivo",
+        "decisao_final": "divergente_inconclusivo",
+        "concorda_decisao_final": true,
+        "correcao_aplicavel": false
+      },
+      {
+        "ticker": "VLID3",
+        "formation_date": "2025-09-30",
+        "company_id": "BR_CVM_020028",
+        "diff_pp": -5.195,
+        "atribuicao_v8": "inconclusivo",
+        "nota_v8": "",
+        "decisao_esperada": "divergente_inconclusivo",
+        "decisao_nova": "yahoo_confirmado",
+        "concorda": false,
+        "teste_b": "ambos",
+        "teste_c": "yahoo",
+        "decisao_leitura_estrita": "yahoo_confirmado",
+        "decisao_verificacao": "yahoo_confirmado",
+        "decisao_final": "yahoo_confirmado",
+        "concorda_decisao_final": false,
+        "correcao_aplicavel": false,
+        "motivo": "2025-12-01 (provento): apoio ambos, movimento bruto a favor de yahoo; retorno anormal do dia: B3 -6,22%, com o tratamento do Yahoo -1,23% (ruído do papel: p95 4,57%, p99 7,98%)",
+        "explicacao": "Yahoo confirmado. Diferença de -4,99% em log, -4,99% atribuídos. 2025-12-01 (provento, -4,99% em log): o Yahoo contou o provento da B3 com outro valor (Yahoo/B3 = 4,00); provento repetido na fonte da B3; com as k repetições do mesmo código somaria 6,38% do fechamento, o que o Yahoo aplica (6,38%); retorno anormal do dia: B3 -6,22%, com o tratamento do Yahoo -1,23% (ruído do papel: p95 4,57%, p99 7,98%); veredito yahoo"
+      }
+    ]
+  },
+  "acima_5pp_fora_da_v8": [
+    {
+      "company_id": "BR_CVM_023264",
+      "formation_date": "2014-12-31",
+      "ticker": "ABEV3",
+      "grupo": "277",
+      "return_status": "observed",
+      "diff_pp": -6.573358916419458,
+      "decisao": "corrigir_para_b3",
+      "decisao_verificacao": "corrigir_para_b3",
+      "decisao_final": "corrigir_para_b3"
+    },
+    {
+      "company_id": "BR_CVM_002437",
+      "formation_date": "2012-03-31",
+      "ticker": "AXIA3",
+      "grupo": "277",
+      "return_status": "observed",
+      "diff_pp": 7.3094132001680805,
+      "decisao": "divergente_inconclusivo",
+      "decisao_verificacao": "corrigir_para_b3",
+      "decisao_final": "divergente_inconclusivo"
+    },
+    {
+      "company_id": "BR_CVM_002461",
+      "formation_date": "2013-09-30",
+      "ticker": "CLSC4",
+      "grupo": "277",
+      "return_status": "observed",
+      "diff_pp": -8.129989993596165,
+      "decisao": "divergente_inconclusivo",
+      "decisao_verificacao": "corrigir_para_b3",
+      "decisao_final": "divergente_inconclusivo"
+    },
+    {
+      "company_id": "BR_CVM_002453",
+      "formation_date": "2012-09-30",
+      "ticker": "CMIG3",
+      "grupo": "277",
+      "return_status": "observed",
+      "diff_pp": 6.848388372698611,
+      "decisao": "divergente_inconclusivo",
+      "decisao_verificacao": "divergente_inconclusivo",
+      "decisao_final": "divergente_inconclusivo"
+    },
+    {
+      "company_id": "BR_CVM_023310",
+      "formation_date": "2023-03-31",
+      "ticker": "CVCB3",
+      "grupo": "277",
+      "return_status": "observed",
+      "diff_pp": -10.109193955280915,
+      "decisao": "corrigir_para_b3",
+      "decisao_verificacao": "divergente_inconclusivo",
+      "decisao_final": "divergente_inconclusivo"
+    },
+    {
+      "company_id": "BR_CVM_014443",
+      "formation_date": "2011-12-31",
+      "ticker": "SBSP3",
+      "grupo": "277",
+      "return_status": "observed",
+      "diff_pp": -6.488796347093184,
+      "decisao": "corrigir_para_b3",
+      "decisao_verificacao": "corrigir_para_b3",
+      "decisao_final": "corrigir_para_b3"
+    },
+    {
+      "company_id": "BR_CVM_024929",
+      "formation_date": "2023-03-31",
+      "ticker": "TIMS3",
+      "grupo": "277",
+      "return_status": "observed",
+      "diff_pp": -8.465486337668015,
+      "decisao": "divergente_inconclusivo",
+      "decisao_verificacao": "divergente_inconclusivo",
+      "decisao_final": "divergente_inconclusivo"
+    },
+    {
+      "company_id": "BR_CVM_024961",
+      "formation_date": "2023-09-30",
+      "ticker": "AMBP3",
+      "grupo": "recuperada",
+      "return_status": "observed",
+      "diff_pp": -8.50784571123694,
+      "decisao": "corrigir_para_b3",
+      "decisao_verificacao": "corrigir_para_b3",
+      "decisao_final": "corrigir_para_b3"
+    },
+    {
+      "company_id": "BR_CVM_016632",
+      "formation_date": "2014-06-30",
+      "ticker": "DEXP3",
+      "grupo": "recuperada",
+      "return_status": "observed_without_volume_at_endpoint",
+      "diff_pp": 6.098366134154487,
+      "decisao": "corrigir_para_b3",
+      "decisao_verificacao": "corrigir_para_b3",
+      "decisao_final": "corrigir_para_b3"
+    },
+    {
+      "company_id": "BR_CVM_007811",
+      "formation_date": "2026-06-30",
+      "ticker": "JFEN3",
+      "grupo": "recuperada",
+      "return_status": "observed",
+      "diff_pp": -249.27537721687196,
+      "decisao": "divergente_inconclusivo",
+      "decisao_verificacao": "divergente_inconclusivo",
+      "decisao_final": "divergente_inconclusivo"
+    },
+    {
+      "company_id": "BR_CVM_020060",
+      "formation_date": "2011-09-30",
+      "ticker": "LUPA3",
+      "grupo": "recuperada",
+      "return_status": "observed_without_volume_at_endpoint",
+      "diff_pp": -44.57516134585147,
+      "decisao": "corrigir_para_b3",
+      "decisao_verificacao": "corrigir_para_b3",
+      "decisao_final": "corrigir_para_b3"
+    },
+    {
+      "company_id": "BR_CVM_019330",
+      "formation_date": "2023-03-31",
+      "ticker": "TPIS3",
+      "grupo": "recuperada",
+      "return_status": "observed",
+      "diff_pp": 5.397329634191572,
+      "decisao": "divergente_inconclusivo",
+      "decisao_verificacao": "divergente_inconclusivo",
+      "decisao_final": "divergente_inconclusivo"
+    }
+  ],
+  "conferencia_das_correcoes": {
+    "linhas_corrigidas": 23,
+    "linhas_na_tabela": 23,
+    "corrigidas_iguais_ao_retorno_b3": true,
+    "originais_iguais_ao_yahoo": true,
+    "demais_linhas_inalteradas": true,
+    "fonte_das_corrigidas": [
+      "b3_cotahist_total_return"
+    ],
+    "corrigidas_com_status_observed": true,
+    "corrigidas_negociadas_nas_pontas": true,
+    "status_original_das_corrigidas": {
+      "observed": 21,
+      "observed_without_volume_at_endpoint": 2
+    }
+  },
+  "regra_consenso": "decisao_final = corrigir_para_b3 só quando a decisão mecânica (decisao) e a verificação independente (decisao_verificacao, verificacao_independente.csv) dizem corrigir_para_b3; yahoo_confirmado só quando as duas dizem yahoo_confirmado; divergente_inconclusivo nos demais casos. correcoes.parquet só tem decisao_final corrigir_para_b3 que passa as conferências da formação (sem exigir volume do Yahoo nas pontas).",
+  "regra": {
+    "limiar_pp": 5.0,
+    "concordante_pp": 1.0,
+    "termos_max": 4,
+    "residuo_max_log": 0.01,
+    "residuo_max_fracao": 0.2,
+    "ruido_gap_minimo": 0.005,
+    "tolerancia_parcelas": 0.05,
+    "omitido_se_yahoo_abaixo_de_fracao_da_b3": 0.2,
+    "ruido_retorno": "p95 e p99 de |retorno anormal| (série B3 menos Ibovespa) em 250 pregões até a saída, sem dias com evento",
+    "teste_bruto_dia_com_evento": "a favor de uma fonte se |resíduo dela| <= p99 e |resíduo da outra| - |resíduo dela| > p95",
+    "teste_bruto_leitura_estrita": "|resíduo dela| <= p95 < |resíduo da outra| (sensibilidade, decisao_leitura_estrita)",
+    "teste_bruto_barra": "|diferença do movimento bruto Yahoo x COTAHIST| > max(p95 de |diferença diária| nos demais dias, 0,5%)"
+  }
+}

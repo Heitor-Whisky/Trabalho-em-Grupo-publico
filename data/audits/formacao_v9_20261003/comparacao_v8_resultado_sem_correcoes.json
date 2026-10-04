@@ -1,0 +1,76 @@
+{
+  "pasta": "data\\audits\\formacao_v9_20261003\\resultado_sem_correcoes",
+  "calendario_mesmas_datas": true,
+  "painel_formacao": {
+    "linhas_v8": 13950,
+    "linhas_v9": 13950,
+    "colunas_ausentes_v9": [],
+    "colunas_novas_v9": [],
+    "colunas_diferentes": {},
+    "recuperadas": {
+      "linhas": 3035,
+      "companhias": 58,
+      "situacao": [
+        {
+          "return_status_3m": "adjusted_close_missing_at_endpoint",
+          "len": 12
+        },
+        {
+          "return_status_3m": "adjustment_break_in_window",
+          "len": 40
+        },
+        {
+          "return_status_3m": "no_instrument",
+          "len": 1339
+        },
+        {
+          "return_status_3m": "observed",
+          "len": 1602
+        },
+        {
+          "return_status_3m": "observed_without_volume_at_endpoint",
+          "len": 42
+        }
+      ]
+    }
+  },
+  "retornos_formacao": {
+    "linhas_v8": 13950,
+    "linhas_v9": 13950,
+    "colunas_ausentes_v9": [],
+    "colunas_novas_v9": [],
+    "colunas_diferentes": {},
+    "proveniencia_diferente": {
+      "entry_snapshot": 0,
+      "entry_chart_sha256": 1437,
+      "exit_chart_sha256": 1437,
+      "exit_snapshot": 0
+    },
+    "recuperadas": {
+      "linhas": 3035,
+      "companhias": 58,
+      "situacao": [
+        {
+          "return_status": "adjusted_close_missing_at_endpoint",
+          "len": 12
+        },
+        {
+          "return_status": "adjustment_break_in_window",
+          "len": 40
+        },
+        {
+          "return_status": "no_instrument",
+          "len": 1339
+        },
+        {
+          "return_status": "observed",
+          "len": 1602
+        },
+        {
+          "return_status": "observed_without_volume_at_endpoint",
+          "len": 42
+        }
+      ]
+    }
+  }
+}

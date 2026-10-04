@@ -1,0 +1,258 @@
+{
+  "v8": {
+    "linhas": 7380,
+    "companhias": 230
+  },
+  "v9": {
+    "linhas": 8679,
+    "companhias": 277,
+    "linhas_recuperadas": 1281,
+    "companhias_recuperadas": 47
+  },
+  "linhas_em_ambas": 7380,
+  "ganhas_na_v9": 1299,
+  "perdidas_na_v9": 0,
+  "linhas_por_ponto": [
+    {
+      "mudanca": "ganha_na_v9",
+      "ponto": "3_maturacao",
+      "len": 18
+    },
+    {
+      "mudanca": "ganha_na_v9",
+      "ponto": "7_recuperada",
+      "len": 1281
+    }
+  ],
+  "linhas_outro_motivo": [],
+  "janelas_corrigidas_na_base_v9": 18,
+  "colunas_alteradas_nao_winsorizadas": [
+    {
+      "coluna": "entry_adjusted_close",
+      "celulas": 18,
+      "nas_janelas_corrigidas_1": 18,
+      "crescimento_5": 0,
+      "proveniencia": 0,
+      "nao_atribuidas": 0
+    },
+    {
+      "coluna": "exit_adjusted_close",
+      "celulas": 18,
+      "nas_janelas_corrigidas_1": 18,
+      "crescimento_5": 0,
+      "proveniencia": 0,
+      "nao_atribuidas": 0
+    },
+    {
+      "coluna": "return_source",
+      "celulas": 18,
+      "nas_janelas_corrigidas_1": 18,
+      "crescimento_5": 0,
+      "proveniencia": 0,
+      "nao_atribuidas": 0
+    },
+    {
+      "coluna": "return_raw",
+      "celulas": 18,
+      "nas_janelas_corrigidas_1": 18,
+      "crescimento_5": 0,
+      "proveniencia": 0,
+      "nao_atribuidas": 0
+    },
+    {
+      "coluna": "return_future_pct",
+      "celulas": 18,
+      "nas_janelas_corrigidas_1": 18,
+      "crescimento_5": 0,
+      "proveniencia": 0,
+      "nao_atribuidas": 0
+    },
+    {
+      "coluna": "entry_adjusted_3m",
+      "celulas": 18,
+      "nas_janelas_corrigidas_1": 18,
+      "crescimento_5": 0,
+      "proveniencia": 0,
+      "nao_atribuidas": 0
+    },
+    {
+      "coluna": "exit_adjusted_3m",
+      "celulas": 18,
+      "nas_janelas_corrigidas_1": 18,
+      "crescimento_5": 0,
+      "proveniencia": 0,
+      "nao_atribuidas": 0
+    },
+    {
+      "coluna": "price_source",
+      "celulas": 18,
+      "nas_janelas_corrigidas_1": 18,
+      "crescimento_5": 0,
+      "proveniencia": 0,
+      "nao_atribuidas": 0
+    },
+    {
+      "coluna": "source_entry_snapshot",
+      "celulas": 18,
+      "nas_janelas_corrigidas_1": 18,
+      "crescimento_5": 0,
+      "proveniencia": 18,
+      "nao_atribuidas": 0
+    },
+    {
+      "coluna": "source_exit_snapshot",
+      "celulas": 18,
+      "nas_janelas_corrigidas_1": 18,
+      "crescimento_5": 0,
+      "proveniencia": 18,
+      "nao_atribuidas": 0
+    },
+    {
+      "coluna": "source_entry_chart_sha256",
+      "celulas": 1000,
+      "nas_janelas_corrigidas_1": 18,
+      "crescimento_5": 0,
+      "proveniencia": 1000,
+      "nao_atribuidas": 0
+    },
+    {
+      "coluna": "source_exit_chart_sha256",
+      "celulas": 1000,
+      "nas_janelas_corrigidas_1": 18,
+      "crescimento_5": 0,
+      "proveniencia": 1000,
+      "nao_atribuidas": 0
+    },
+    {
+      "coluna": "source_entry_price_source",
+      "celulas": 18,
+      "nas_janelas_corrigidas_1": 18,
+      "crescimento_5": 0,
+      "proveniencia": 0,
+      "nao_atribuidas": 0
+    },
+    {
+      "coluna": "source_exit_price_source",
+      "celulas": 18,
+      "nas_janelas_corrigidas_1": 18,
+      "crescimento_5": 0,
+      "proveniencia": 0,
+      "nao_atribuidas": 0
+    },
+    {
+      "coluna": "excess_return_pct",
+      "celulas": 18,
+      "nas_janelas_corrigidas_1": 18,
+      "crescimento_5": 0,
+      "proveniencia": 0,
+      "nao_atribuidas": 0
+    },
+    {
+      "coluna": "return_volume_first_pct",
+      "celulas": 16,
+      "nas_janelas_corrigidas_1": 16,
+      "crescimento_5": 0,
+      "proveniencia": 0,
+      "nao_atribuidas": 0
+    },
+    {
+      "coluna": "excess_rf_pct",
+      "celulas": 18,
+      "nas_janelas_corrigidas_1": 18,
+      "crescimento_5": 0,
+      "proveniencia": 0,
+      "nao_atribuidas": 0
+    }
+  ],
+  "colunas_com_celulas_nao_atribuidas": [],
+  "winsorizadas_alteradas": [
+    {
+      "coluna": "return_future_pct_winsor",
+      "celulas": 228
+    },
+    {
+      "coluna": "roa_pct_winsor",
+      "celulas": 210
+    },
+    {
+      "coluna": "equity_assets_pct_winsor",
+      "celulas": 215
+    },
+    {
+      "coluna": "debt_assets_pct_winsor",
+      "celulas": 104
+    },
+    {
+      "coluna": "revenue_growth_pct_winsor",
+      "celulas": 212
+    },
+    {
+      "coluna": "cfo_assets_pct_winsor",
+      "celulas": 215
+    },
+    {
+      "coluna": "cash_assets_pct_winsor",
+      "celulas": 217
+    },
+    {
+      "coluna": "asset_turnover_winsor",
+      "celulas": 210
+    },
+    {
+      "coluna": "excess_return_pct_winsor",
+      "celulas": 228
+    },
+    {
+      "coluna": "return_volume_first_pct_winsor",
+      "celulas": 227
+    },
+    {
+      "coluna": "excess_rf_pct_winsor",
+      "celulas": 228
+    },
+    {
+      "coluna": "return_future_pct_winsor_w25",
+      "celulas": 440
+    },
+    {
+      "coluna": "roa_pct_winsor_w25",
+      "celulas": 424
+    },
+    {
+      "coluna": "equity_assets_pct_winsor_w25",
+      "celulas": 444
+    },
+    {
+      "coluna": "debt_assets_pct_winsor_w25",
+      "celulas": 237
+    },
+    {
+      "coluna": "revenue_growth_pct_winsor_w25",
+      "celulas": 418
+    },
+    {
+      "coluna": "cfo_assets_pct_winsor_w25",
+      "celulas": 436
+    },
+    {
+      "coluna": "cash_assets_pct_winsor_w25",
+      "celulas": 444
+    },
+    {
+      "coluna": "asset_turnover_winsor_w25",
+      "celulas": 424
+    },
+    {
+      "coluna": "excess_return_pct_winsor_w25",
+      "celulas": 440
+    },
+    {
+      "coluna": "return_volume_first_pct_winsor_w25",
+      "celulas": 440
+    },
+    {
+      "coluna": "excess_rf_pct_winsor_w25",
+      "celulas": 440
+    }
+  ]
+}

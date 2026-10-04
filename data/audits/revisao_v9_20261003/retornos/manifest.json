@@ -1,0 +1,38 @@
+{
+  "executado_em": "2026-10-03",
+  "inputs": {
+    "data\\audits\\formacao_v9_20261003\\resultado_sem_correcoes\\retornos_formacao.parquet": "5bd7690d325e9999c6ce9fcbd4a57d056fecb2a4ebae4c44578b6783dfa16923",
+    "data\\audits\\formacao_v9_20261003\\resultado_sem_correcoes\\painel_formacao.parquet": "db6a8fb6ab6ddb84b5fcf9edeaedae1783ec8dae1e2256aaf48bf4294fc077f1",
+    "data\\audits\\formacao_v9_20261003\\resultado_sem_correcoes\\calendario.parquet": "fbb92157803cf917b5486e3043dd43188ea3ad77a023f1c9e8f51cfcb40d1e0b",
+    "data\\research\\serie_b3_20261002\\series_b3.parquet": "5113dbeb3ea11aa1a7880b99486bc78a964028daed730f7c64ab8290ae622246",
+    "data\\research\\serie_b3_recuperadas_20261003\\series_b3.parquet": "2488527cb4c8b29664d064271ca8f23a2791977cb05d93cde75f3fe3c056860b",
+    "data\\research\\serie_b3_20261002\\eventos_vinculados.parquet": "442e98495c270a100dea95c0df028d7e915ca2955200082c5ccaa2f2bf075f0a",
+    "data\\research\\serie_b3_recuperadas_20261003\\eventos_vinculados.parquet": "5c1d97529db7a1eeac3944dc7fe1c1541f4ca08ba418f7529a5051d8e1094cc5",
+    "data\\research\\cotahist_b3_20261002\\cotacoes.parquet": "b7c141167259b255b23eabb3b195d34c7db8efee9fcb5aa116bfbd43a63c25d0",
+    "data\\research\\cotahist_b3_recuperadas_20261003\\cotacoes.parquet": "50e06b88a8e45e7a2b41b0a7ff6004968873a8c66fca620b66d37aaee3d6a2f0",
+    "data\\research\\eventos_b3_20261002\\eventos_dinheiro.parquet": "fb1235f89602e4c5b853d20906efccd86105f6d02166bc0b4f4be584cb8a5801",
+    "data\\research\\eventos_b3_20261002\\eventos_acoes.parquet": "4523bd42ccd3f97b66ae8c7b473c37333b822aabca3e06b33319f08403999046",
+    "data\\research\\eventos_b3_recuperadas_20261003\\eventos_dinheiro.parquet": "48e8c34c158991f52bfa9fbe073a7c1685ade52dad5d5c9af5167b0e50b0f70f",
+    "data\\research\\eventos_b3_recuperadas_20261003\\eventos_acoes.parquet": "67f3d0fdb16ff863c4763e19d38dd2c8a2a7f64be7b223bc780fbbab6b6da539",
+    "data\\audits\\formacao_v6_20261002\\candidatos\\candidatos.csv": "a20ef505ca71ad650b315d1a81ea351a3f427339f04a9ae3924265b5a21d3096",
+    "data\\audits\\formacao_v9_20261003\\candidatos\\candidatos_recuperadas_base.csv": "6c10d412af4068818bc714920f9c74725a06553c5df4929a0acce2c47173e1af",
+    "data\\research\\precos_yahoo_20261003\\precos.parquet": "294be9d7bdaea24a809414ed7948634de65e5b3616df6db617c752df815f4b99",
+    "data\\research\\round14\\selecao_335.parquet": "53d27729242d3c72790e21d9c934292a7a7680a0a234609cfcbdfc89ba78e6e8",
+    "data\\exports\\mestrado_didatico_v8_20261002\\base_principal.parquet": "55d3b23395af94b02f869cf9c9c339eaeaed950fed186c4453990951b3e3f3df",
+    "data\\audits\\formacao_v8_20261002\\resultado\\retornos_formacao.parquet": "deee23ef5a8ec0b647541dfbf2f0cc28e404cd22734eb4dc27a26bc43773644c",
+    "data\\audits\\revisao_v9_20261003\\retornos\\verificacao_independente.csv": "4ed33b4a07b30fcfa5f6a7f7ed6cdd1d4c3d4963818e514e2939a0148c02f0e1"
+  },
+  "code": {
+    "data\\audits\\revisao_v9_20261003\\retornos\\diagnosticar.py": "99cc395e445484f1d38010523eeca97a1212bb620399edada94a67937c17d1f3",
+    "data\\audits\\revisao_v9_20261003\\comum.py": "f48b770b8a27fcf3aa81030035065efed2076278027f2c40dbf6dd0d43c57d1c",
+    "marketdata\\services\\b3_total_return.py": "d95b35ae9678d70a3834a7cd03c626464c8c6f4534e231257f9d44b669d7f770",
+    "marketdata\\services\\formation_panel.py": "ed8e04f191b0f561155b4c71747f4854672c79090cac8e1dba8cd0186b2ad855"
+  },
+  "outputs": {
+    "data\\audits\\revisao_v9_20261003\\retornos\\janelas_comparadas.parquet": "dbb22b3de04f11c0cce877507ff21e27d1929a0c850f5820a980f78f868ef97d",
+    "data\\audits\\revisao_v9_20261003\\retornos\\divergencias_yahoo_b3.csv": "2e2c12f5d5c2c7c413004478c23fb7625194e445aeeccd88a367a1f2a856f5bd",
+    "data\\audits\\revisao_v9_20261003\\retornos\\divergencias_termos.csv": "506f932f99f4332174bb0e6718b19aae67486e196d8830a2d6924e66df1e9ee1",
+    "data\\audits\\revisao_v9_20261003\\retornos\\correcoes.parquet": "deb1a345ea1433695f016eedadaa6b9d0de1f3b644240013b6cceeaedacf4f72",
+    "data\\audits\\revisao_v9_20261003\\retornos\\resumo.json": "c0324f7e33c29d09ee0e7f9d109c1ea16c1766ee5e914bb6d5aab29beafb03b6"
+  }
+}

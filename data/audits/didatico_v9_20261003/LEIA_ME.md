@@ -1,0 +1,14 @@
+# Base didática v9: preparação, travas e comparação com a v8 (03/10/2026)
+
+A entrega fica em [../../exports/mestrado_didatico_v9_20261003](../../exports/mestrado_didatico_v9_20261003/LEIA_ME_BASE_DIDATICA_V9.md).
+
+- **[preparar_metadados.py](preparar_metadados.py):** linhagem PIT da v10g das regressoras ([metadados_v10g.parquet](metadados_v10g.parquet)). As chaves da v10f são idênticas às da v8 em todas as colunas. São 45.304 linhas novas, das 58 recuperadas.
+- **[gerar_config_v9.py](gerar_config_v9.py):** gera `examples/prepare_didactic_panel_v9.json` a partir da v8, com as chaves novas dos pontos 2 a 7. As mudanças estão listadas no docstring.
+- **Preparação:** `python -m marketdata prepare-estimation examples/prepare_didactic_panel_v9.json`, com log em [prepare_estimation_v9.log](prepare_estimation_v9.log).
+- **[travas/](travas/rodar_travas.py):** com o código desta versão e sem as chaves novas, as formações v5 a v8 e as bases v4 a v8 reproduzem todas as tabelas Parquet oficiais ([resultado.json](travas/resultado.json)). Na formação v8, só muda o caminho relocado do arquivo suplementar, que é o mesmo arquivo.
+- **[comparacao_v8_v9/](comparacao_v8_v9/comparar.py):** cada linha ganha ou perdida e cada célula alterada é atribuída a um ponto do plano.
+  - **Linhas:** as 7.380 linhas da v8 estão todas na v9. Das 1.299 ganhas, 1.281 são das recuperadas (ponto 7) e 18 da maturação pelas datas elegíveis (ponto 3).
+  - **Células fora das winsorizadas:** mudam só nas 18 janelas corrigidas da base (ponto 1) e na proveniência das linhas da B3.
+  - **Winsorizadas:** mudam pela população da formação (ponto 2) e pela composição de cada data (pontos 3 e 7).
+  - **Descritivas:** v8, v9, v9 sem as recuperadas e só as recuperadas, em [descritivas_v8_v9.csv](comparacao_v8_v9/descritivas_v8_v9.csv).
+- **Gretl:** `gretlcli -b abrir_no_gretl.inp` na pasta da entrega roda sem erro ([gretl_v9.log](gretl_v9.log)).
