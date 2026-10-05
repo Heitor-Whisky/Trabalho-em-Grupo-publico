@@ -81,6 +81,15 @@ Executada com `executar_amostra.sh v10g atual 4 4`, como processo independente d
 
 `comparar_filtrado.py` passou a falhar com mensagem quando não há partições num dos lados, em vez de comparar zero linhas. A comparação ICPC 09 continua refazível.
 
+**Desde 05/10/2026** saíram também, na [limpeza de 05/10/2026](../../maintenance/limpeza_20261005/LEIA_ME.md), o painel longo e as partições de integração das rodadas `pit` e `restated` desta pasta (painel da base v9, duas versões atrás). Ficam:
+- as lacunas;
+- os manifestos, as configurações e o painel largo;
+- `pit/reintegrado/partitions`, lido pelos scripts 01 e 03 do E07 da revisão v11;
+- `icpc09` inteira;
+- os insumos da raiz.
+
+A entrega v10g (`data/exports/v10g_20261003/entregar.py`), `didatico_v9_20261003/preparar_metadados.py` e as comparações PIT e Reapresentada de `comparar_filtrado.py` deixam de rodar. As saídas ficam guardadas, e a base v9 lê o `metadados_v10g.parquet` já gerado.
+
 Sobre a diferença do ICPC 09:
 - **Causa provável:** a ordem de conjuntos em Python. A rodada da v10f foi lançada sem `PYTHONHASHSEED` fixo, e as rodadas com a semente fixa reproduzem a trilha célula a célula. Isso é inferido, não reproduzido.
 - **Impacto:** nenhum leitor do repositório usa essa lista.

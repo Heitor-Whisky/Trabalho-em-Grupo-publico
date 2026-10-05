@@ -22,7 +22,8 @@
     "data/maintenance/limpeza_20261003b/LEIA_ME.md",
     "data/maintenance/limpeza_20261004/LEIA_ME.md",
     "data/maintenance/limpeza_20261004b/LEIA_ME.md",
-    "data/maintenance/staging_v11_20261004/LEIA_ME.md"
+    "data/maintenance/staging_v11_20261004/LEIA_ME.md",
+    "data/maintenance/limpeza_20261005/LEIA_ME.md"
   ],
   "navigation": "ENTREGA_FINAL/ATUAL/LEIA_ME.md",
   "history_navigation": "ENTREGA_FINAL/HISTORICO/LEIA_ME.md",
@@ -49,7 +50,7 @@
   "risk_free": "data/research/cdi_bcb_20261002/cdi_diario.parquet",
   "previous_v10d": "data/exports/v10d_20261001",
   "previous_v10f": "data/exports/v10f_20261002",
-  "runs_location": "data/audits/v10g_20261003 (saídas finais das rodadas, copiadas de C:/motor_execucoes e conferidas por sha256 em copia_para_o_projeto.json)",
+  "runs_location": "data/audits/v11_20261004 (rodadas vigentes do painel v11, copiadas de C:/motor_execucoes e conferidas por sha256); data/audits/v10g_20261003 guarda só lacunas, manifestos, painel largo, a partição PIT e o ICPC 09 da v10g depois da limpeza de 05/10/2026",
   "universe_selection": "data/research/round15/selecao_v11.parquet",
   "universe_review": "data/research/round15/universo_v11.parquet",
   "b3_total_return_series_recovered": "data/research/serie_b3_recuperadas_20261003",

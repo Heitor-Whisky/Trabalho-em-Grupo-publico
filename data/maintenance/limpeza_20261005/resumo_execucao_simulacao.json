@@ -1,0 +1,46 @@
+{
+  "simulacao": true,
+  "grupos": [
+    "A_v10g_rodadas",
+    "B_exportador_caches",
+    "C_rascunho_sessao"
+  ],
+  "arquivos": 2272,
+  "gib_por_grupo": {
+    "A_v10g_rodadas": 10.224,
+    "B_exportador_caches": 0.084,
+    "C_rascunho_sessao": 0.495
+  },
+  "gb_por_grupo": {
+    "A_v10g_rodadas": 10.978,
+    "B_exportador_caches": 0.09,
+    "C_rascunho_sessao": 0.531
+  },
+  "gib_total": 10.803,
+  "gb_total": 11.599,
+  "erros": 0,
+  "links_encontrados": 0,
+  "pastas_negadas": 0,
+  "ficam_intactos": true,
+  "ficam_sha256": {
+    "data\\audits\\v10g_20261003\\pit\\lacunas_final\\celulas.parquet": "f4bc18bbc8a67945c52acd44b70f236ce100435d1b077b86cefd889ac9c220fa",
+    "data\\audits\\v10g_20261003\\pit\\reintegrado\\manifest.json": "399f733c6b816d13cf970ba85e0d05b1910f7930e083347b9e3e6e63c0d9dac7",
+    "data\\audits\\v10g_20261003\\restated\\reintegrado\\manifest.json": "b4b4a3fba1a71cdc519dab12e8e0ee580e7cef5422e1e1e7af14290968ab3593",
+    "data\\audits\\v10g_20261003\\pit\\reintegrado\\analytical_wide.parquet": "17faa8aaae0b0455faefc6ba75c9fa50afc76405be566727ab81a4f1d2091d3d",
+    "data\\audits\\v10g_20261003\\pit\\regeneracao\\regeneration_manifest.json": "632720b2e1041a4e1e34042d6e5907623e75710eba72853e19325331244e3513",
+    "data\\audits\\v10g_20261003\\restated\\regeneracao\\regeneration_manifest.json": "82d70b075f006062ab85b333ec393c75f44867745d7a7bfc7dc0457cc94ff549",
+    "data\\audits\\v10g_20261003\\pit\\regeneracao\\basic_config.json": "23220b07712bb595595a064fa6b44a1c7cf7f7b6e591da2c25845730077e67a6",
+    "data\\audits\\v10g_20261003\\documents_v10g.parquet": "78ba67cf7fd89fb6789fe945dd593cdecdb8871db17d007c54c816b21af5e897",
+    "data\\audits\\didatico_v9_20261003\\metadados_v10g.parquet": "e4a37669dc40e09fa0cec3c3477a3a1e2eed9fee1db67d7610d071f17e7ca72e",
+    "data\\exports\\v10g_20261003\\painel_fundamentos.parquet": "ca811ef7f155c444e8462f7ad77f6889b87dbe0f5ff97acb3007dbd05f7eee29",
+    "data\\exports\\v11_20261004\\painel_fundamentos.parquet": "3e800f6ec63c41a9a00f2a85265ee4a1fec592252012d6f37bf22cfd8c421616",
+    "data\\audits\\v11_20261004\\pit\\reintegrado\\analytical_long.parquet": "3e3bc6f8d07422c3597487b47440e8a5cc5049305a0c8eea682716973c5dd1f3",
+    "data\\audits\\didatico_v11_20261004\\metadados_v11.parquet": "3edfeed670239a877277d40d30ce047d36e1236c5686f0c463a0742d977745f1"
+  },
+  "pastas_ficam_arquivos": {
+    "data\\audits\\v10g_20261003\\pit\\reintegrado\\partitions": 335,
+    "data\\audits\\v10g_20261003\\icpc09": 342,
+    "data\\audits\\v11_20261004\\pit": 765,
+    "data\\audits\\v11_20261004\\restated": 755
+  }
+}

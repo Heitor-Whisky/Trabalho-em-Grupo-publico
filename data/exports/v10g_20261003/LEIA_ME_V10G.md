@@ -48,3 +48,5 @@ São os mesmos da v10f, com estas diferenças:
 - não há `cobertura_2026`.
 
 Os painéis em Parquet e CSV ficam só na máquina local. O manifesto ([manifest.json](manifest.json)) registra o sha256 de cada arquivo.
+
+**Limpeza de 05/10/2026.** O painel longo e as partições das rodadas PIT e reapresentada da v10g saíram ([registro](../../maintenance/limpeza_20261005/LEIA_ME.md)). Esta entrega, o Excel v10g e a base v9 ficam completos, mas [entregar.py](entregar.py) não roda mais sem refazer essas rodadas.
