@@ -49,6 +49,26 @@ O conjunto ampliado tem 9.015 linhas de 303 companhias. No básico (9.203 linhas
 
 Em todas as combinações, nenhum modelo supera a média histórica do treino (R² fora da amostra negativo), e o acerto do sinal fica perto de 50%. Os efeitos fixos de companhia são os piores, porque o intercepto estimado no treino não se transfere bem. Por ano ([fora_da_amostra_por_ano.csv](v11/fora_da_amostra_por_ano.csv)), o Fama-MacBeth e o MQO só ficam positivos em 2025 (de +0,8% a +2,8%). O excesso sobre o Ibovespa e a amostra sem as companhias novas dão o mesmo quadro. Exemplos com o ampliado e mínimo 0: o Fama-MacBeth vai a −0,53% sem as novas; no excesso sobre o Ibovespa, o MQO fica em −0,51% e o Fama-MacBeth em −0,46%.
 
+## Reexecução sobre a base v11.1 (descritiva)
+
+O mesmo script rodou sem mudança sobre a [base v11.1](../../exports/mestrado_didatico_v11_1_20261004/LEIA_ME_BASE_DIDATICA_V11_1.md) ([v11_1/](v11_1), [log](v11_1.log)):
+
+```powershell
+& $py data/audits/estimacao_v11_20261004/estimar.py data/exports/mestrado_didatico_v11_1_20261004 data/audits/estimacao_v11_20261004/v11_1
+```
+
+O quadro não muda (ampliado, retorno de 3 meses; 9.011 linhas e 303 companhias):
+
+| | v11 | v11.1 |
+|---|---|---|
+| ROA no MQO com efeito de data | 0,102 (t = 2,97) | 0,094 (t = 2,76) |
+| ROA no Fama-MacBeth | 0,098 (t = 2,61) | 0,095 (t = 2,58) |
+| ROA com efeitos fixos | 0,017 (t = 0,45) | 0,013 (t = 0,34) |
+| R² fora da amostra, mínimo 0 (MQO / EF / FM) | −0,67% / −12,54% / −0,41% | −0,69% / −12,75% / −0,42% |
+| R² fora da amostra, mínimo 20 (MQO / EF / FM) | −0,53% / −2,61% / −0,29% | −0,53% / −2,64% / −0,27% |
+
+Nenhum modelo supera a média histórica; as mudanças da v11.1 não alteram a conclusão.
+
 ## Saídas
 
 Em [v11/](v11):

@@ -489,3 +489,18 @@ def test_statement_fallback_takes_the_previous_statement_for_the_rule_failures()
     assert len(s2) == len(s) + 1 and row.reference_date == "2022-03-30" and row.statement_fallback_used
     with pytest.raises(ValueError, match="regra"):
         ep.fallback_panel(d, m, config(), previous, "R9", audit, lambda a, b: (a, b))
+
+
+def test_code_succession_window_may_exit_after_the_old_code_occurrence():
+    """v11.1 (E19): the documented succession window exits on the successor code, after the old code's occurrence; any other
+    source with the exit outside the occurrence stays invalid (as before; the OPA cash exit keeps its own exception)."""
+    d, m = rows_and_metadata()
+    d["entry_price_source_3m"] = "yahoo_chart_adjusted_close"
+    d.loc[0, "occurrence_end"] = "2022-05-02"  # the old code's last session, inside the window
+    audit, s, _ = prepare_frame(d, m, config())
+    assert audit.primary_exclusion.iloc[0] == "invalid_prices_or_dates"
+    for source, kept in [("documental_reconstruction", False), ("documental_code_succession", True)]:
+        d.loc[0, "entry_price_source_3m"] = source
+        audit, s, _ = prepare_frame(d, m, config())
+        assert (audit.primary_exclusion.iloc[0] == "included") is kept
+    assert s.loc[s.price_source.eq("documental_code_succession"), "return_source"].str.startswith("Documented code succession").all()

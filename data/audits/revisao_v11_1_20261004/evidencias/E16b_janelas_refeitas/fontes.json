@@ -1,0 +1,138 @@
+[
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=410416&numSequencia=0&numVersao=0",
+    "arquivo": "fontes/BRKM3_2014-04-09_2014-02-12_410416_Reunião_da_Adm_1_Relatório_da_Administração_D.pdf",
+    "sha256": "a7af6716c6e3c433ca9ca3c3c51cef3cb12f6bc861b10478146ab280936fcfb4",
+    "bytes": 171470,
+    "consultado_em": "2026-10-05T02:07:14Z",
+    "data_disponibilidade": "2014-02-12",
+    "descricao": "RAD/CVM BRASKEM S.A. (CVM 4820): Reunião da Administração | Conselho de Administração | Ata | assunto: 1) Relatório da Administração, Demonstrações Financeiras e Destinação de Resultados relativos ao Exercício Social encerrado em 31 de dezembro de 2013||2) PD.CA/BAK-01/2014 - Alteração do Código de Conduta da Braskem. | data de referência 2014-02-12 | entrega 2014-02-12 | AP - Apresentação (protocolo IPE 410416)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=004820000101010.pdf"
+    },
+    "alvo": "BRKM3_2014-04-09",
+    "protocolo_ipe": "410416",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2014 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=415379&numSequencia=0&numVersao=0",
+    "arquivo": "fontes/BRKM3_2014-04-09_2014-03-24_415379_Assembleia_1_Exame_discussão_e_votação_do.pdf",
+    "sha256": "fe76daed8fb2a36daa47fc76a5be114036fa5b679263490d91a7c3d5207afb34",
+    "bytes": 28604,
+    "consultado_em": "2026-10-05T02:07:15Z",
+    "data_disponibilidade": "2014-03-24",
+    "descricao": "RAD/CVM BRASKEM S.A. (CVM 4820): Assembleia | AGO | Edital de Convocação | assunto: 1) Exame, discussão e votação do Relatório da Administração e respectivas Contas dos Administradores e Demonstrações Financeiras, contendo Notas Explicativas, referentes ao exercício social encerrado||2) Exame, discussão e votação da Proposta da Administração para a destinação do lucro líquido do exercício social encerrado em 31.12.2013, incluindo a distribuição de dividendos||3) Eleição dos membros do Conselho de Administração e do Conselho Fiscal||4) Fixação da remuneração anual global dos administradores e dos membros do Conselho Fiscal||5) Eleição do Presidente e Vice-Presidente do Conselho de Administração da Companhia | data de referência 2014-04-09 | entrega 2014-03-24 | AP - Apresentação (protocolo IPE 415379)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=004820000101010.pdf"
+    },
+    "alvo": "BRKM3_2014-04-09",
+    "protocolo_ipe": "415379",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2014 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=418023&numSequencia=0&numVersao=0",
+    "arquivo": "fontes/BRKM3_2014-04-09_2014-04-03_418023_Assembleia_Comentário_dos_administradores.pdf",
+    "sha256": "0b4f4627bb67661b6c123b8fe4d8458beda599d5c15b6b0f5820fe5a98105bf1",
+    "bytes": 1499213,
+    "consultado_em": "2026-10-05T02:07:17Z",
+    "data_disponibilidade": "2014-04-03",
+    "descricao": "RAD/CVM BRASKEM S.A. (CVM 4820): Assembleia | AGO | Proposta da Administração | assunto: Comentário dos administradores sobre a situação financeira da companhia||Eleição de Membros dos Conselhos de Administração e Fiscal||Orçamento de Capital||Proposta de remuneração dos administradores||Remuneração dos Administradores e Conselheiros | data de referência 2014-04-09 | entrega 2014-04-03 | RE - Reapresentação Espontânea (protocolo IPE 418023)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=004820000101010.pdf"
+    },
+    "alvo": "BRKM3_2014-04-09",
+    "protocolo_ipe": "418023",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2014 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=418936&numSequencia=0&numVersao=0",
+    "arquivo": "fontes/BRKM3_2014-04-09_2014-04-09_418936_Aviso_aos_Acio_Dividendos_Juros_sobre_Capital.pdf",
+    "sha256": "e83cc0aede4afa7a289af6af77c542c38fd871159cf49cf8363f5d41e2253ce4",
+    "bytes": 36123,
+    "consultado_em": "2026-10-05T02:07:19Z",
+    "data_disponibilidade": "2014-04-09",
+    "descricao": "RAD/CVM BRASKEM S.A. (CVM 4820): Aviso aos Acionistas | Outros avisos | None | assunto: Dividendos/Juros sobre Capital Próprio | data de referência 2014-04-09 | entrega 2014-04-09 | AP - Apresentação (protocolo IPE 418936)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=004820000101010.pdf"
+    },
+    "alvo": "BRKM3_2014-04-09",
+    "protocolo_ipe": "418936",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2014 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=419532&numSequencia=0&numVersao=0",
+    "arquivo": "fontes/BRKM3_2014-04-09_2014-04-10_419532_Aviso_aos_Acio_Dividendos_Juros_sobre_Capital.pdf",
+    "sha256": "6d946a35d86b7dbc8e87da66db97a7981470885921515bf053bda8e03c53b70c",
+    "bytes": 79000,
+    "consultado_em": "2026-10-05T02:07:20Z",
+    "data_disponibilidade": "2014-04-10",
+    "descricao": "RAD/CVM BRASKEM S.A. (CVM 4820): Aviso aos Acionistas | Outros avisos | None | assunto: Dividendos/Juros sobre Capital Próprio | data de referência 2014-04-10 | entrega 2014-04-10 | AP - Apresentação (protocolo IPE 419532)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=004820000101010.pdf"
+    },
+    "alvo": "BRKM3_2014-04-09",
+    "protocolo_ipe": "419532",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2014 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=427020&numSequencia=0&numVersao=0",
+    "arquivo": "fontes/BRKM3_2014-04-09_2014-05-22_427020_Assembleia_Destinação_dos_Resultados_Dist.pdf",
+    "sha256": "b5b82674aeb59a21cec02b5a89481b61e8fd54d4521f86c40d2cdbfc8f48871d",
+    "bytes": 117851,
+    "consultado_em": "2026-10-05T02:07:21Z",
+    "data_disponibilidade": "2014-05-22",
+    "descricao": "RAD/CVM BRASKEM S.A. (CVM 4820): Assembleia | AGO | Ata | assunto: Destinação dos Resultados||Distribuição de Dividendos/Juros sobre Capital Próprio||Eleição de Membros dos Conselhos de Administração e Fiscal||Remuneração dos Administradores e Conselheiros||Tomada de Contas-Votação do Relatório da Administração e das Demonstrações Financeiras | data de referência 2014-04-09 | entrega 2014-05-22 | RE - Reapresentação Espontânea (protocolo IPE 427020)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=004820000101010.pdf"
+    },
+    "alvo": "BRKM3_2014-04-09",
+    "protocolo_ipe": "427020",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2014 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=404704&numSequencia=0&numVersao=0",
+    "arquivo": "fontes/CLSC4_2013-12-30_2013-12-12_404704_Reunião_da_Adm_Aprovado_a_contratação_de_empr.pdf",
+    "sha256": "578368a47ddd20db2552b0eae1ed098719eecb4baaad0ba11ae61070b7745bfb",
+    "bytes": 28641,
+    "consultado_em": "2026-10-05T02:07:22Z",
+    "data_disponibilidade": "2013-12-12",
+    "descricao": "RAD/CVM CENTRAIS ELETRICAS DE SANTA CATARINA S.A (CVM 2461): Reunião da Administração | Conselho de Administração | Ata | assunto: Aprovado a contratação de empresa de Auditoria Independente||Aprovado aumento do capital social e integralização na SPE Xavantina Energética S.A||contratação de serviços de suporte e consultoria para o Sistema de Gestão Comercial - SIGA na Celesc Distribuição||Distribuição de Dividendos/Juros sobre Capital Próprio||Prestação de garantia sob a forma de fiança e contratação de emprestimos ponte para a ECTE | data de referência 2013-12-12 | entrega 2013-12-12 | AP - Apresentação (protocolo IPE 404704)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=002461000101010.pdf"
+    },
+    "alvo": "CLSC4_2013-12-30",
+    "protocolo_ipe": "404704",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2013 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=404786&numSequencia=0&numVersao=0",
+    "arquivo": "fontes/CLSC4_2013-12-30_2013-12-13_404786_Aviso_aos_Acio_Juros_sobre_capital_Próprio.pdf",
+    "sha256": "74b727fad13b6a03a8c19bd439f8bcbcccaa7827ca1e8652275689f3a4460cc6",
+    "bytes": 23759,
+    "consultado_em": "2026-10-05T02:07:24Z",
+    "data_disponibilidade": "2013-12-13",
+    "descricao": "RAD/CVM CENTRAIS ELETRICAS DE SANTA CATARINA S.A (CVM 2461): Aviso aos Acionistas | Outros avisos | None | assunto: Juros sobre capital Próprio | data de referência 2013-12-13 | entrega 2013-12-13 | AP - Apresentação (protocolo IPE 404786)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=002461000101010.pdf"
+    },
+    "alvo": "CLSC4_2013-12-30",
+    "protocolo_ipe": "404786",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2013 da CVM"
+  }
+]

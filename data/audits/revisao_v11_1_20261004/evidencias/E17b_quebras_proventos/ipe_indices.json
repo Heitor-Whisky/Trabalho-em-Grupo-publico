@@ -1,0 +1,62 @@
+{
+  "2025": {
+    "arquivo": "data/audits/revisao_v11_20261004/evidencias/E02_distribuicoes_sem_fator/fontes/ipe_cia_aberta_2025.zip",
+    "sha256": "2a9f9eed8f21094855bca7d285a3252a154b2154c99a85bb3b9ecd352214f475",
+    "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2025.zip"
+  },
+  "2026": {
+    "arquivo": "data/audits/revisao_v11_20261004/evidencias/E01_jfen3_grupamento/fontes/ipe_cia_aberta_2026.zip",
+    "sha256": "f74f4d5e00c7993d94bf541b860c5f33be5729504971c4e7236f973d3ab7a4e1",
+    "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2026.zip"
+  },
+  "2020": {
+    "arquivo": "data/audits/revisao_v11_20261004/evidencias/E04_inconclusivos_parciais_lupa/fontes/ipe_cia_aberta_2020.zip",
+    "sha256": "757704676e462302d7c5234bd48f8ea5fa7a4b2dda7f15b1f882f3025429b910",
+    "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2020.zip"
+  },
+  "2021": {
+    "arquivo": "data/audits/revisao_v11_20261004/evidencias/E02_distribuicoes_sem_fator/fontes/ipe_cia_aberta_2021.zip",
+    "sha256": "b5ad4dcc2c0376027a23ed372469feaea11bf0dfd7ac75e2bbe99fd6b8f78ee7",
+    "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2021.zip"
+  },
+  "2017": {
+    "arquivo": "data/audits/revisao_v11_20261004/evidencias/E02_distribuicoes_sem_fator/fontes/ipe_cia_aberta_2017.zip",
+    "sha256": "5bdcc18b2c1ef7c5d593633a50d7737e35c22b610fe170dc16384c2d20a1a16b",
+    "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2017.zip"
+  },
+  "2018": {
+    "arquivo": "data/audits/revisao_v11_20261004/evidencias/E02_distribuicoes_sem_fator/fontes/ipe_cia_aberta_2018.zip",
+    "sha256": "8bc30f64ec4e2b2ec6805de1fa97afd10d8790d2334a6350b71221661ccdf9ea",
+    "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2018.zip"
+  },
+  "2019": {
+    "arquivo": "data/audits/revisao_v11_20261004/evidencias/E08_saidas_opa/fontes/ipe_cia_aberta_2019.zip",
+    "sha256": "1ece808881dc17f09dfaaa5cd81ee5ff9f96cb705f23787f269ebce24450ee55",
+    "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2019.zip"
+  },
+  "2022": {
+    "arquivo": "data/audits/revisao_v11_20261004/evidencias/E08_saidas_opa/fontes/ipe_cia_aberta_2022.zip",
+    "sha256": "44e4a5bf88efa6696b9150f4b7fde3693cbf7ec79d511b65a62c0135ac674c5d",
+    "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2022.zip"
+  },
+  "2023": {
+    "arquivo": "data/audits/revisao_v11_20261004/evidencias/E02_distribuicoes_sem_fator/fontes/ipe_cia_aberta_2023.zip",
+    "sha256": "ef1093983df55399b8ec02255eaa822d941ea797f881d00b8f61f23fb63fb1b0",
+    "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2023.zip"
+  },
+  "2024": {
+    "arquivo": "data/audits/revisao_v11_20261004/evidencias/E02_distribuicoes_sem_fator/fontes/ipe_cia_aberta_2024.zip",
+    "sha256": "65878657e487ba86b717e93f112a11cf08faf0356ae245ef6e0e72b0fbac80e2",
+    "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2024.zip"
+  },
+  "2013": {
+    "arquivo": "data/audits/revisao_v11_20261004/evidencias/E04_inconclusivos_parciais_lupa/fontes/ipe_cia_aberta_2013.zip",
+    "sha256": "369ed51fbb1bccf3d4820dc63882b8aad09762aaab084658cd5de9462a874fcd",
+    "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2013.zip"
+  },
+  "2014": {
+    "arquivo": "data/audits/revisao_v11_20261004/evidencias/E02_distribuicoes_sem_fator/fontes/ipe_cia_aberta_2014.zip",
+    "sha256": "ec6ac4b2ef19cf69058a4a16fc64efd14bca6c40b50d1ae63ce5647c2ed208bd",
+    "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2014.zip"
+  }
+}

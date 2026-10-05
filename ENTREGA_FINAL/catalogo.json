@@ -36,8 +36,8 @@
   "runtime_notes": "docs/operacao/DEPENDENCIAS_P314.md; exportar MKL_THREADING_LAYER=sequential; reintegrar com data/audits/v10d_20261001/executar_limitado.py (1 processo); rodadas longas desacopladas (nohup); rodadas da v10g em diante fora do OneDrive, com data/audits/desempenho_20261003/executar_amostra.sh (locais em data/audits/desempenho_20261003/locais.json)",
   "variants_doc": "docs/pesquisa/VARIANTES_PIT_RESTATED.md",
   "gaps_doc": "docs/pesquisa/LACUNAS_INTERNAS.md",
-  "didactic_base": "data/exports/mestrado_didatico_v11_20261004",
-  "previous_didactic_base": "data/exports/mestrado_didatico_v9_20261003",
+  "didactic_base": "data/exports/mestrado_didatico_v11_1_20261004",
+  "previous_didactic_base": "data/exports/mestrado_didatico_v11_20261004",
   "daily_prices": "data/research/precos_yahoo_v11_20261004",
   "formation_panel": "data/audits/formacao_v9_20261003/resultado",
   "instrument_candidates": "data/audits/formacao_v9_20261003/candidatos/candidatos.csv",
@@ -60,5 +60,6 @@
   "versions_doc": "docs/pesquisa/VERSOES.md",
   "review_v11": "data/audits/revisao_v11_20261004/LEIA_ME.md",
   "comparability_alerts": "data/audits/revisao_v11_20261004/alertas/alertas_comparabilidade_v11.csv",
-  "liquidity_volumes": "data/audits/formacao_v11_20261004/liquidez_cotahist/volumes_liquidez_v11.parquet"
+  "liquidity_volumes": "data/audits/formacao_v11_20261004/liquidez_cotahist/volumes_liquidez_v11.parquet",
+  "didactic_base_review": "data/audits/revisao_v11_1_20261004/LEIA_ME.md"
 }

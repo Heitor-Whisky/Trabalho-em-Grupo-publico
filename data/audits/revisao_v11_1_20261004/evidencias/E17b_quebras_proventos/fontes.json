@@ -1,0 +1,1362 @@
+[
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1367305&numSequencia=892031&numVersao=1",
+    "arquivo": "fontes/TASA3_2025-04-29_2025-04-29_1367305_Aviso_aos_Acio_Dividendos_Juros_sobre_Capital.pdf",
+    "sha256": "12674c056b5d9e2a1b61f76c668b4e0876fd598f5aeb7bc213a47b5ce54f59ca",
+    "bytes": 180451,
+    "consultado_em": "2026-10-05T01:35:55Z",
+    "data_disponibilidade": "2025-04-29",
+    "descricao": "RAD/CVM TAURUS ARMAS S.A. (CVM 6173): Aviso aos Acionistas | Outros avisos | None | assunto: Dividendos/Juros sobre Capital Próprio | data de referência 2025-04-29 | entrega 2025-04-29 | AP - Apresentação (protocolo IPE 1367305)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=006173000101011.pdf"
+    },
+    "alvo": "TASA3_2025-04-29",
+    "protocolo_ipe": "1367305",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2025 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1367277&numSequencia=892003&numVersao=1",
+    "arquivo": "fontes/TASA3_2025-04-29_2025-04-29_1367277_Assembleia_Deliberar_reforma_do_Estatuto.pdf",
+    "sha256": "518d03470a1a34f7c5e7ff4f33127ba7954241e2c630b72d6ce480acbadb183b",
+    "bytes": 329758,
+    "consultado_em": "2026-10-05T01:35:57Z",
+    "data_disponibilidade": "2025-04-29",
+    "descricao": "RAD/CVM TAURUS ARMAS S.A. (CVM 6173): Assembleia | AGO/E | Ata | assunto: Deliberar reforma do Estatuto Social, em caso de aprovação da proposta de aumento do capital social||Deliberar sobre a fixação do número de vagas para compor o Conselho de Administração||Deliberar sobre a proposta de remuneração global anual dos membros do Conselho de Administração, Diretoria Estatutária e Conselho Fiscal para 2025||Deliberar sobre proposta de aumento de capital social, com emissão de novas ações||Eleger os membros do Conselho de Administração e Conselho Fiscal||Examinar, discutir e votar a destinação de resultados e distribuição de dividendos referentes ao exercício encerrado em 31/12/2024||Tomada de Contas-Votação do Relatório da Administração e das Demonstrações Financeiras | data de referência 2025-04-29 | entrega 2025-04-29 | AP - Apresentação (protocolo IPE 1367277)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=006173000101011.pdf"
+    },
+    "alvo": "TASA3_2025-04-29",
+    "protocolo_ipe": "1367277",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2025 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1367306&numSequencia=892032&numVersao=1",
+    "arquivo": "fontes/TASA3_2025-05-07_2025-04-29_1367306_Aviso_aos_Acio_Aumento_de_capital_social_com.pdf",
+    "sha256": "d05909f1645523394067772ccb3f725228ad83b7f554bc3e36080902eba7b1e7",
+    "bytes": 272394,
+    "consultado_em": "2026-10-05T01:35:58Z",
+    "data_disponibilidade": "2025-04-29",
+    "descricao": "RAD/CVM TAURUS ARMAS S.A. (CVM 6173): Aviso aos Acionistas | Outros avisos | None | assunto: Aumento de capital social, com emissão de novas ações | data de referência 2025-04-29 | entrega 2025-04-29 | AP - Apresentação (protocolo IPE 1367306)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=006173000101011.pdf"
+    },
+    "alvo": "TASA3_2025-05-07",
+    "protocolo_ipe": "1367306",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2025 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1373517&numSequencia=898229&numVersao=1",
+    "arquivo": "fontes/TASA3_2025-05-07_2025-05-07_1373517_Aviso_aos_Acio_Dividendos_Juros_sobre_Capital.pdf",
+    "sha256": "9c1551d37cfd7b598077dac3ebdfab58b4784b6cb689be8e886f1f2e130fa763",
+    "bytes": 182852,
+    "consultado_em": "2026-10-05T01:35:59Z",
+    "data_disponibilidade": "2025-05-07",
+    "descricao": "RAD/CVM TAURUS ARMAS S.A. (CVM 6173): Aviso aos Acionistas | Outros avisos | None | assunto: Dividendos/Juros sobre Capital Próprio | data de referência 2025-05-07 | entrega 2025-05-07 | AP - Apresentação (protocolo IPE 1373517)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=006173000101011.pdf"
+    },
+    "alvo": "TASA3_2025-05-07",
+    "protocolo_ipe": "1373517",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2025 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1373512&numSequencia=898224&numVersao=1",
+    "arquivo": "fontes/TASA3_2025-05-07_2025-05-07_1373512_Reunião_da_Adm_Distribuição_de_Dividendos_Jur.pdf",
+    "sha256": "b40a48425a49d62319917b7454de8c6f19229b2409e4b51429c596abd719f68c",
+    "bytes": 678739,
+    "consultado_em": "2026-10-05T01:36:01Z",
+    "data_disponibilidade": "2025-05-07",
+    "descricao": "RAD/CVM TAURUS ARMAS S.A. (CVM 6173): Reunião da Administração | Conselho de Administração | Ata | assunto: Distribuição de Dividendos/Juros sobre Capital Próprio||eleição da Diretoria Estatutária||eleição do Presidente e Vice-Presidente do Conselho de Administração||nomeação dos membros do Comitê de Auditoria e Riscos||posse dos membros do Conselho de Administração eleitos na Assembleia Geral Ordinária 2025 | data de referência 2025-05-07 | entrega 2025-05-07 | AP - Apresentação (protocolo IPE 1373512)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=006173000101011.pdf"
+    },
+    "alvo": "TASA3_2025-05-07",
+    "protocolo_ipe": "1373512",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2025 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=565753&numSequencia=108501&numVersao=3",
+    "arquivo": "fontes/FRAS3_2017-05-04_2017-05-24_565753_Assembleia_Aprovação_DFs_2016_e_pareceres.pdf",
+    "sha256": "9382ddb405ef3e24375486fdf63909a6b9aa594fd3b912910941191863ae983a",
+    "bytes": 111618,
+    "consultado_em": "2026-10-05T01:36:02Z",
+    "data_disponibilidade": "2017-05-24",
+    "descricao": "RAD/CVM FRAS-LE SA (CVM 6211): Assembleia | AGO | Ata | assunto: Aprovação DFs 2016 e pareceres Auditor Independente e Conselho Fiscal||Destinação dos Resultados||Distribuição de Dividendos/Juros sobre Capital Próprio||Eleição de membros do Conselho Fiscal.||Remuneração dos Administradores e Conselheiros | data de referência 2017-04-27 | entrega 2017-05-24 | RE - Reapresentação Espontânea (protocolo IPE 565753)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=006211000101013.pdf"
+    },
+    "alvo": "FRAS3_2017-05-04",
+    "protocolo_ipe": "565753",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2017 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=559063&numSequencia=101811&numVersao=2",
+    "arquivo": "fontes/FRAS3_2017-05-04_2017-04-25_559063_Assembleia_Deliberar_s_proposta_de_destin.pdf",
+    "sha256": "4b0d38f09baabb0bccefc22a2e923564d20e435bb2ab8ee6aaef15973814b53c",
+    "bytes": 1243131,
+    "consultado_em": "2026-10-05T01:36:03Z",
+    "data_disponibilidade": "2017-04-25",
+    "descricao": "RAD/CVM FRAS-LE SA (CVM 6211): Assembleia | AGO | Proposta da Administração | assunto: Deliberar s/proposta de destinação do lucro líquido do exercício e de distribuição de dividendos.||Eleger, se for o caso, os membros do conselho fiscal.||Examinar, discutir, votar DFs 2016, e pareceres auditor independente e Conselho fiscal.||Fixar a remuneração global dos administradores e, se eleitos, a remuneração dos conselheiros fiscais. | data de referência 2017-04-27 | entrega 2017-04-25 | RE - Reapresentação Espontânea (protocolo IPE 559063)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=006211000101012.pdf"
+    },
+    "alvo": "FRAS3_2017-05-04",
+    "protocolo_ipe": "559063",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2017 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=572513&numSequencia=115313&numVersao=2",
+    "arquivo": "fontes/FRAS3_2017-06-22_2017-07-25_572513_Reunião_da_Adm_Distribuição_de_Dividendos_Jur.pdf",
+    "sha256": "dd784618e0cc8fed3e11e1d2f1514f8a2bfe9e4a001aca527ceccf2faf249057",
+    "bytes": 20417,
+    "consultado_em": "2026-10-05T01:36:05Z",
+    "data_disponibilidade": "2017-07-25",
+    "descricao": "RAD/CVM FRAS-LE SA (CVM 6211): Reunião da Administração | Conselho de Administração | Ata | assunto: Distribuição de Dividendos/Juros sobre Capital Próprio | data de referência 2017-06-19 | entrega 2017-07-25 | RE - Reapresentação Espontânea (protocolo IPE 572513)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=006211000101012.pdf"
+    },
+    "alvo": "FRAS3_2017-06-22",
+    "protocolo_ipe": "572513",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2017 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=590456&numSequencia=133252&numVersao=1",
+    "arquivo": "fontes/FRAS3_2017-12-19_2017-12-14_590456_Reunião_da_Adm_Distribuição_de_Dividendos_Jur.pdf",
+    "sha256": "0e935174ee570e04ad4e90cbf912330a65844b795d2d0af3ee2ad9b81e5267cd",
+    "bytes": 16804,
+    "consultado_em": "2026-10-05T01:36:06Z",
+    "data_disponibilidade": "2017-12-14",
+    "descricao": "RAD/CVM FRAS-LE SA (CVM 6211): Reunião da Administração | Conselho de Administração | Ata | assunto: Distribuição de Dividendos/Juros sobre Capital Próprio | data de referência 2017-12-14 | entrega 2017-12-14 | AP - Apresentação (protocolo IPE 590456)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=006211000101011.pdf"
+    },
+    "alvo": "FRAS3_2017-12-19",
+    "protocolo_ipe": "590456",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2017 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=633718&numSequencia=167617&numVersao=2",
+    "arquivo": "fontes/FRAS3_2018-06-27_2018-07-24_633718_Reunião_da_Adm_Distribuição_de_Dividendos_Jur.pdf",
+    "sha256": "97f13fcbb1db08368e675f5c34bb6d40043715cdbf39f1c721dc7d0d1534400e",
+    "bytes": 16012,
+    "consultado_em": "2026-10-05T01:36:14Z",
+    "data_disponibilidade": "2018-07-24",
+    "descricao": "RAD/CVM FRAS-LE SA (CVM 6211): Reunião da Administração | Conselho de Administração | Ata | assunto: Distribuição de Dividendos/Juros sobre Capital Próprio | data de referência 2018-06-22 | entrega 2018-07-24 | RE - Reapresentação Espontânea (protocolo IPE 633718)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=006211000101012.pdf"
+    },
+    "alvo": "FRAS3_2018-06-27",
+    "protocolo_ipe": "633718",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2018 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=656388&numSequencia=187270&numVersao=1",
+    "arquivo": "fontes/FRAS3_2018-12-14_2018-12-11_656388_Reunião_da_Adm_Aprovação_da_revisão_anual_do.pdf",
+    "sha256": "4595703f3be98949cdb2075e4f8478d1d9013e0d0b2655856710240a9651cea6",
+    "bytes": 15902,
+    "consultado_em": "2026-10-05T01:36:15Z",
+    "data_disponibilidade": "2018-12-11",
+    "descricao": "RAD/CVM FRAS-LE SA (CVM 6211): Reunião da Administração | Conselho de Administração | Ata | assunto: Aprovação da revisão anual do estudo técnico de viabilidade p/geração lucros futuros tributáveis||Distribuição de Dividendos/Juros sobre Capital Próprio||Revisão limites de alçada | data de referência 2018-12-11 | entrega 2018-12-11 | AP - Apresentação (protocolo IPE 656388)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=006211000101011.pdf"
+    },
+    "alvo": "FRAS3_2018-12-14",
+    "protocolo_ipe": "656388",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2018 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=700412&numSequencia=226504&numVersao=2",
+    "arquivo": "fontes/FRAS3_2019-05-03_2019-07-15_700412_Assembleia_Destinação_dos_Resultados_Elei.pdf",
+    "sha256": "2e13e65f282e91ee49ca8205085b90dd4612df981b326c19ceb00c8dac218df4",
+    "bytes": 275853,
+    "consultado_em": "2026-10-05T01:36:16Z",
+    "data_disponibilidade": "2019-07-15",
+    "descricao": "RAD/CVM FRAS-LE SA (CVM 6211): Assembleia | AGO | Ata | assunto: Destinação dos Resultados||Eleição Membros do Conselho Fiscal||Remuneração dos Administradores e Conselheiros||Tomada de Contas-Votação do Relatório da Administração e das Demonstrações Financeiras | data de referência 2019-04-29 | entrega 2019-07-15 | RE - Reapresentação Espontânea (protocolo IPE 700412)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=006211000101012.pdf"
+    },
+    "alvo": "FRAS3_2019-05-03",
+    "protocolo_ipe": "700412",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2019 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=679363&numSequencia=207410&numVersao=3",
+    "arquivo": "fontes/FRAS3_2019-05-03_2019-04-12_679363_Assembleia_Destinação_dos_Resultados_Eleg.pdf",
+    "sha256": "a06270856ea48e01bab1228885c5bb50f0492eee12539ea86e9c2f7df0001d6a",
+    "bytes": 1806540,
+    "consultado_em": "2026-10-05T01:36:17Z",
+    "data_disponibilidade": "2019-04-12",
+    "descricao": "RAD/CVM FRAS-LE SA (CVM 6211): Assembleia | AGO | Proposta da Administração | assunto: Destinação dos Resultados||Eleger, se for o caso, os membros do conselho fiscal||Remuneração dos Administradores e Conselheiros||Tomada de Contas-Votação do Relatório da Administração e das Demonstrações Financeiras | data de referência 2019-04-29 | entrega 2019-04-12 | RE - Reapresentação Espontânea (protocolo IPE 679363)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=006211000101013.pdf"
+    },
+    "alvo": "FRAS3_2019-05-03",
+    "protocolo_ipe": "679363",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2019 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=701382&numSequencia=227394&numVersao=1",
+    "arquivo": "fontes/FRAS3_2019-07-26_2019-07-23_701382_Reunião_da_Adm_Distribuição_de_Dividendos_Jur.pdf",
+    "sha256": "b2801d8e693af5bf8707e3d27ca0227727fe4fef243011e55aa9330fa0d30401",
+    "bytes": 21474,
+    "consultado_em": "2026-10-05T01:36:22Z",
+    "data_disponibilidade": "2019-07-23",
+    "descricao": "RAD/CVM FRAS-LE SA (CVM 6211): Reunião da Administração | Conselho de Administração | Ata | assunto: Distribuição de Dividendos/Juros sobre Capital Próprio | data de referência 2019-07-23 | entrega 2019-07-23 | AP - Apresentação (protocolo IPE 701382)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=006211000101011.pdf"
+    },
+    "alvo": "FRAS3_2019-07-26",
+    "protocolo_ipe": "701382",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2019 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=725924&numSequencia=250705&numVersao=1",
+    "arquivo": "fontes/FRAS3_2019-12-16_2019-12-11_725924_Reunião_da_Adm_Distribuição_de_Dividendos_Jur.pdf",
+    "sha256": "6ac6dead183d6b1cc7f6ca06013ec79ce0d652f6af6172b106569f1ba6376029",
+    "bytes": 29094,
+    "consultado_em": "2026-10-05T01:36:23Z",
+    "data_disponibilidade": "2019-12-11",
+    "descricao": "RAD/CVM FRAS-LE SA (CVM 6211): Reunião da Administração | Conselho de Administração | Ata | assunto: Distribuição de Dividendos/Juros sobre Capital Próprio||Revisão estudo técnico viabilidade geração lucros tributáveis | data de referência 2019-12-11 | entrega 2019-12-11 | AP - Apresentação (protocolo IPE 725924)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=006211000101011.pdf"
+    },
+    "alvo": "FRAS3_2019-12-16",
+    "protocolo_ipe": "725924",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2019 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=816982&numSequencia=341720&numVersao=1",
+    "arquivo": "fontes/FRAS3_2020-12-18_2020-12-15_816982_Reunião_da_Adm_Distribuição_de_Dividendos_Jur.pdf",
+    "sha256": "2ac0dfc4a9637337d23595fff5df031d44e562ffc632eb67495358161710b524",
+    "bytes": 22293,
+    "consultado_em": "2026-10-05T01:36:24Z",
+    "data_disponibilidade": "2020-12-15",
+    "descricao": "RAD/CVM FRAS-LE SA (CVM 6211): Reunião da Administração | Conselho de Administração | Ata | assunto: Distribuição de Dividendos/Juros sobre Capital Próprio | data de referência 2020-12-15 | entrega 2020-12-15 | AP - Apresentação (protocolo IPE 816982)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=006211000101011.pdf"
+    },
+    "alvo": "FRAS3_2020-12-18",
+    "protocolo_ipe": "816982",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2020 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=860309&numSequencia=385046&numVersao=2",
+    "arquivo": "fontes/FRAS3_2021-04-16_2021-04-30_860309_Assembleia_Documentos_da_Administração_De.pdf",
+    "sha256": "877194cfead5699c8a823e4a1c69adc3d0cc2c59d4dd1212c2f422a5309dab68",
+    "bytes": 560916,
+    "consultado_em": "2026-10-05T01:36:26Z",
+    "data_disponibilidade": "2021-04-30",
+    "descricao": "RAD/CVM FRAS-LE SA (CVM 6211): Assembleia | AGO | Ata | assunto: Documentos da Administração Destinação do Lucro Líquido Conselho Fiscal Remuneração dos Administradores | data de referência 2021-04-13 | entrega 2021-04-30 | RE - Reapresentação Espontânea (protocolo IPE 860309)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=006211000101012.pdf"
+    },
+    "alvo": "FRAS3_2021-04-16",
+    "protocolo_ipe": "860309",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2021 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=838563&numSequencia=363301&numVersao=2",
+    "arquivo": "fontes/FRAS3_2021-04-16_2021-03-04_838563_Reunião_da_Adm_Demonstrações_Financeiras_Dest.pdf",
+    "sha256": "0f48f4a0323d8255c44dfd3f11a5da98358f8968ba13ec5a6a80629f2d3197fe",
+    "bytes": 79856,
+    "consultado_em": "2026-10-05T01:36:27Z",
+    "data_disponibilidade": "2021-03-04",
+    "descricao": "RAD/CVM FRAS-LE SA (CVM 6211): Reunião da Administração | Conselho de Administração | Ata | assunto: Demonstrações Financeiras Destinação do lucro Remuneração dos administradores e fiscais Revisão da Politica de Transações com Partes Relacionadas Contratação de NDFs pela Nakata Guidance | data de referência 2021-03-02 | entrega 2021-03-04 | RE - Reapresentação Espontânea (protocolo IPE 838563)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=006211000101012.pdf"
+    },
+    "alvo": "FRAS3_2021-04-16",
+    "protocolo_ipe": "838563",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2021 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=884795&numSequencia=409532&numVersao=1",
+    "arquivo": "fontes/FRAS3_2021-07-22_2021-07-19_884795_Aviso_aos_Acio_Dividendos_Juros_sobre_Capital.pdf",
+    "sha256": "05fd910985f769b3e583908c66eff20722710986ff49413b01321cc107bdcadb",
+    "bytes": 76793,
+    "consultado_em": "2026-10-05T01:36:31Z",
+    "data_disponibilidade": "2021-07-19",
+    "descricao": "RAD/CVM FRAS-LE SA (CVM 6211): Aviso aos Acionistas | Outros avisos | None | assunto: Dividendos/Juros sobre Capital Próprio | data de referência 2021-07-19 | entrega 2021-07-19 | AP - Apresentação (protocolo IPE 884795)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=006211000101011.pdf"
+    },
+    "alvo": "FRAS3_2021-07-22",
+    "protocolo_ipe": "884795",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2021 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=926606&numSequencia=451340&numVersao=1",
+    "arquivo": "fontes/FRAS3_2021-12-21_2021-12-16_926606_Aviso_aos_Acio_Dividendos_Juros_sobre_Capital.pdf",
+    "sha256": "f395fb766b00784b7c82e13129d42c6baae14d29fe233b5c468b3b8185a3be62",
+    "bytes": 97118,
+    "consultado_em": "2026-10-05T01:36:32Z",
+    "data_disponibilidade": "2021-12-16",
+    "descricao": "RAD/CVM FRAS-LE SA (CVM 6211): Aviso aos Acionistas | Outros avisos | None | assunto: Dividendos/Juros sobre Capital Próprio | data de referência 2021-12-16 | entrega 2021-12-16 | AP - Apresentação (protocolo IPE 926606)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=006211000101011.pdf"
+    },
+    "alvo": "FRAS3_2021-12-21",
+    "protocolo_ipe": "926606",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2021 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=926633&numSequencia=451367&numVersao=1",
+    "arquivo": "fontes/FRAS3_2021-12-21_2021-12-16_926633_Reunião_da_Adm_Distribuição_de_Dividendos_Jur.pdf",
+    "sha256": "00c15fc171b566a77659b27559c260e765287e83332402ef11391d5edf861642",
+    "bytes": 22330,
+    "consultado_em": "2026-10-05T01:36:34Z",
+    "data_disponibilidade": "2021-12-16",
+    "descricao": "RAD/CVM FRAS-LE SA (CVM 6211): Reunião da Administração | Conselho de Administração | Ata | assunto: Distribuição de Dividendos/Juros sobre Capital Próprio | data de referência 2021-12-16 | entrega 2021-12-16 | AP - Apresentação (protocolo IPE 926633)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=006211000101011.pdf"
+    },
+    "alvo": "FRAS3_2021-12-21",
+    "protocolo_ipe": "926633",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2021 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=966790&numSequencia=491524&numVersao=1",
+    "arquivo": "fontes/FRAS3_2022-04-18_2022-04-12_966790_Assembleia_Alteração_do_Estatuto_Social_D.pdf",
+    "sha256": "7c4f60894cb0263c475052cc2c1f2031e1a0e6e29da47a328e6e7fa40d27edad",
+    "bytes": 395619,
+    "consultado_em": "2026-10-05T01:36:36Z",
+    "data_disponibilidade": "2022-04-12",
+    "descricao": "RAD/CVM FRAS-LE SA (CVM 6211): Assembleia | AGO/E | Ata | assunto: Alteração do Estatuto Social||Destinação dos Resultados||Distribuição de Dividendos/Juros sobre Capital Próprio||Eleição de Membros dos Conselhos de Administração e Fiscal||Remuneração dos Administradores e Conselheiros||Tomada de Contas-Votação do Relatório da Administração e das Demonstrações Financeiras | data de referência 2022-04-12 | entrega 2022-04-12 | AP - Apresentação (protocolo IPE 966790)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=006211000101011.pdf"
+    },
+    "alvo": "FRAS3_2022-04-18",
+    "protocolo_ipe": "966790",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2022 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=952973&numSequencia=477707&numVersao=1",
+    "arquivo": "fontes/FRAS3_2022-04-18_2022-03-11_952973_Assembleia_Deliberar_sobre_a_proposta_de.pdf",
+    "sha256": "c214ae92b7f7f42d3addfa954f45708b42090bd333e9e4981b5b0abb440c9863",
+    "bytes": 277015,
+    "consultado_em": "2026-10-05T01:36:38Z",
+    "data_disponibilidade": "2022-03-11",
+    "descricao": "RAD/CVM FRAS-LE SA (CVM 6211): Assembleia | AGO | Edital de Convocação | assunto: Deliberar sobre a proposta de destinação do lucro líquido do exercício de 2021 e a proposta de dividendos||Deliberar sobre o número de membros para compor o conselho de administração||Eleger os membros do conselho de administração||Eleger, se for o caso, os membros do conselho fiscal||Examinar, discutir e votar o relatório anual dos administradores, as demonstrações financeiras, os pareceres da auditoria independente e do conselho fiscal||Fixar a remuneração global dos administradores e, se eleitos, a remuneração dos conselheiros fiscais | data de referência 2022-04-12 | entrega 2022-03-11 | AP - Apresentação (protocolo IPE 952973)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=006211000101011.pdf"
+    },
+    "alvo": "FRAS3_2022-04-18",
+    "protocolo_ipe": "952973",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2022 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=965927&numSequencia=490661&numVersao=1",
+    "arquivo": "fontes/FRAS3_2022-04-18_2022-04-08_965927_Aviso_aos_Acio_.pdf",
+    "sha256": "a89102eb75624d0a1222f1b488d3fc78440672e05b700005157da6349f36b1c9",
+    "bytes": 268180,
+    "consultado_em": "2026-10-05T01:36:39Z",
+    "data_disponibilidade": "2022-04-08",
+    "descricao": "RAD/CVM FRAS-LE SA (CVM 6211): Aviso aos Acionistas | Aumento de capital por subscrição privada deliberado em RCA | None | assunto: None | data de referência 2022-04-07 | entrega 2022-04-08 | AP - Apresentação (protocolo IPE 965927)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=006211000101011.pdf"
+    },
+    "alvo": "FRAS3_2022-04-18",
+    "protocolo_ipe": "965927",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2022 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=997871&numSequencia=522605&numVersao=1",
+    "arquivo": "fontes/FRAS3_2022-07-19_2022-07-13_997871_Aviso_aos_Acio_Dividendos_Juros_sobre_Capital.pdf",
+    "sha256": "4872cc82c05f0005fb7462de11e4b46de35963fc2e1f8faa9fdcf2c568734166",
+    "bytes": 148731,
+    "consultado_em": "2026-10-05T01:36:41Z",
+    "data_disponibilidade": "2022-07-13",
+    "descricao": "RAD/CVM FRAS-LE SA (CVM 6211): Aviso aos Acionistas | Outros avisos | None | assunto: Dividendos/Juros sobre Capital Próprio | data de referência 2022-07-13 | entrega 2022-07-13 | AP - Apresentação (protocolo IPE 997871)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=006211000101011.pdf"
+    },
+    "alvo": "FRAS3_2022-07-19",
+    "protocolo_ipe": "997871",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2022 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=997865&numSequencia=522599&numVersao=1",
+    "arquivo": "fontes/FRAS3_2022-07-19_2022-07-13_997865_Reunião_da_Adm_Distribuição_de_Dividendos_Jur.pdf",
+    "sha256": "40de1a0b8e7581fb75b0adc68e9430815219b61220fbb4a017c5d1d762100200",
+    "bytes": 124014,
+    "consultado_em": "2026-10-05T01:36:42Z",
+    "data_disponibilidade": "2022-07-13",
+    "descricao": "RAD/CVM FRAS-LE SA (CVM 6211): Reunião da Administração | Conselho de Administração | Ata | assunto: Distribuição de Dividendos/Juros sobre Capital Próprio | data de referência 2022-07-13 | entrega 2022-07-13 | AP - Apresentação (protocolo IPE 997865)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=006211000101011.pdf"
+    },
+    "alvo": "FRAS3_2022-07-19",
+    "protocolo_ipe": "997865",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2022 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1041449&numSequencia=566179&numVersao=1",
+    "arquivo": "fontes/FRAS3_2022-12-21_2022-12-14_1041449_Aviso_aos_Acio_Dividendos_Juros_sobre_Capital.pdf",
+    "sha256": "396ed72d879d724847563faac8e82ac96fcf3192db01be8189ba8bcfb43dfcb9",
+    "bytes": 78262,
+    "consultado_em": "2026-10-05T01:36:43Z",
+    "data_disponibilidade": "2022-12-14",
+    "descricao": "RAD/CVM FRAS-LE SA (CVM 6211): Aviso aos Acionistas | Outros avisos | None | assunto: Dividendos/Juros sobre Capital Próprio | data de referência 2022-12-14 | entrega 2022-12-14 | AP - Apresentação (protocolo IPE 1041449)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=006211000101011.pdf"
+    },
+    "alvo": "FRAS3_2022-12-21",
+    "protocolo_ipe": "1041449",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2022 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1041440&numSequencia=566170&numVersao=1",
+    "arquivo": "fontes/FRAS3_2022-12-21_2022-12-14_1041440_Reunião_da_Adm_Aprovação_do_calendário_e_agen.pdf",
+    "sha256": "1d804f84ff82e5f46c804db7bbf450f5ddc2da582669bcbb03a52db5de543c20",
+    "bytes": 307930,
+    "consultado_em": "2026-10-05T01:36:45Z",
+    "data_disponibilidade": "2022-12-14",
+    "descricao": "RAD/CVM FRAS-LE SA (CVM 6211): Reunião da Administração | Conselho de Administração | Ata | assunto: Aprovação do calendário e agenda temática indicativos para o ano de 2023||Aprovação do Plano de Trabalho da Auditoria Interna para o ano de 2023||Aumento do capital social da sociedade controlada ASK FRAS-LE FRICTION PRIVATE LIMITED||Distribuição de Dividendos/Juros sobre Capital Próprio||Manifestação favorável ao plano anual de operações apresentado | data de referência 2022-12-14 | entrega 2022-12-14 | AP - Apresentação (protocolo IPE 1041440)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=006211000101011.pdf"
+    },
+    "alvo": "FRAS3_2022-12-21",
+    "protocolo_ipe": "1041440",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2022 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1123071&numSequencia=647800&numVersao=1",
+    "arquivo": "fontes/FRAS3_2023-07-20_2023-07-17_1123071_Aviso_aos_Acio_Dividendos_Juros_sobre_Capital.pdf",
+    "sha256": "2fed911b55c0f2e60205e7414d258a64f0b03b98cd73450f41b56dbf07ce1ae4",
+    "bytes": 400763,
+    "consultado_em": "2026-10-05T01:36:46Z",
+    "data_disponibilidade": "2023-07-17",
+    "descricao": "RAD/CVM FRAS-LE SA (CVM 6211): Aviso aos Acionistas | Outros avisos | None | assunto: Dividendos/Juros sobre Capital Próprio | data de referência 2023-07-17 | entrega 2023-07-17 | AP - Apresentação (protocolo IPE 1123071)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=006211000101011.pdf"
+    },
+    "alvo": "FRAS3_2023-07-20",
+    "protocolo_ipe": "1123071",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2023 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1123068&numSequencia=647797&numVersao=1",
+    "arquivo": "fontes/FRAS3_2023-07-20_2023-07-17_1123068_Reunião_da_Adm_Distribuição_de_Dividendos_Jur.pdf",
+    "sha256": "81ce931130c75509a1c5222708dbb530fc30e951b02e37afa40a5b3e985b5a9c",
+    "bytes": 15151,
+    "consultado_em": "2026-10-05T01:36:47Z",
+    "data_disponibilidade": "2023-07-17",
+    "descricao": "RAD/CVM FRAS-LE SA (CVM 6211): Reunião da Administração | Conselho de Administração | Ata | assunto: Distribuição de Dividendos/Juros sobre Capital Próprio | data de referência 2023-07-17 | entrega 2023-07-17 | AP - Apresentação (protocolo IPE 1123068)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=006211000101011.pdf"
+    },
+    "alvo": "FRAS3_2023-07-20",
+    "protocolo_ipe": "1123068",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2023 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1173088&numSequencia=697814&numVersao=1",
+    "arquivo": "fontes/FRAS3_2023-12-20_2023-12-13_1173088_Aviso_aos_Acio_Dividendos_Juros_sobre_Capital.pdf",
+    "sha256": "f89153b377d62bbb4d3f45b8868cd9f0b307aed60034682abbde5b3d28e26430",
+    "bytes": 122368,
+    "consultado_em": "2026-10-05T01:36:48Z",
+    "data_disponibilidade": "2023-12-13",
+    "descricao": "RAD/CVM FRAS-LE SA (CVM 6211): Aviso aos Acionistas | Outros avisos | None | assunto: Dividendos/Juros sobre Capital Próprio | data de referência 2023-12-13 | entrega 2023-12-13 | AP - Apresentação (protocolo IPE 1173088)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=006211000101011.pdf"
+    },
+    "alvo": "FRAS3_2023-12-20",
+    "protocolo_ipe": "1173088",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2023 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1173085&numSequencia=697811&numVersao=1",
+    "arquivo": "fontes/FRAS3_2023-12-20_2023-12-13_1173085_Reunião_da_Adm_Aprovação_da_revisão_anual_das.pdf",
+    "sha256": "980ad71e2fc5f2626bbb4ceff82014295a8d486be754b21f62b668a3cd4eb6b5",
+    "bytes": 308781,
+    "consultado_em": "2026-10-05T01:36:50Z",
+    "data_disponibilidade": "2023-12-13",
+    "descricao": "RAD/CVM FRAS-LE SA (CVM 6211): Reunião da Administração | Conselho de Administração | Ata | assunto: Aprovação da revisão anual das Políticas Corporativas||Aprovação do calendário e agenda temática para o ano de 2024||Aprovação do Mapa de Riscos Corporativos 2024/2025||Aprovação do Plano Anual da Auditoria Interna da Companhia para 2024||Distribuição de Dividendos/Juros sobre Capital Próprio | data de referência 2023-12-13 | entrega 2023-12-13 | AP - Apresentação (protocolo IPE 1173085)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=006211000101011.pdf"
+    },
+    "alvo": "FRAS3_2023-12-20",
+    "protocolo_ipe": "1173085",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2023 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1222895&numSequencia=747621&numVersao=1",
+    "arquivo": "fontes/FRAS3_2024-04-22_2024-04-17_1222895_Assembleia_Aprovação_de_cinco_membros_par.pdf",
+    "sha256": "110dc80f957db3bdf0b045767fd0837e2608a83d7ba6583e40018dbd86c4bf45",
+    "bytes": 229240,
+    "consultado_em": "2026-10-05T01:36:51Z",
+    "data_disponibilidade": "2024-04-17",
+    "descricao": "RAD/CVM FRAS-LE SA (CVM 6211): Assembleia | AGO | Ata | assunto: Aprovação de cinco membros para compor o Conselho de Administração. | data de referência 2024-04-17 | entrega 2024-04-17 | AP - Apresentação (protocolo IPE 1222895)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=006211000101011.pdf"
+    },
+    "alvo": "FRAS3_2024-04-22",
+    "protocolo_ipe": "1222895",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2024 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1208228&numSequencia=732954&numVersao=1",
+    "arquivo": "fontes/FRAS3_2024-04-22_2024-03-15_1208228_Assembleia_Deliberar_sobre_a_caracterizaç.pdf",
+    "sha256": "2396ecf9bffef8b94eda3c4afc32650d80d082d7d28877a8d77e9558baff8107",
+    "bytes": 2162312,
+    "consultado_em": "2026-10-05T01:36:56Z",
+    "data_disponibilidade": "2024-03-15",
+    "descricao": "RAD/CVM FRAS-LE SA (CVM 6211): Assembleia | AGO | Proposta da Administração | assunto: Deliberar sobre a caracterização de independência de conselheiros de administração||Destinação dos Resultados||Eleição de Membros dos Conselhos de Administração e Fiscal||Estabelecer o número de membros do Conselho de Administração||Remuneração dos Administradores e Conselheiros||Tomada de Contas-Votação do Relatório da Administração e das Demonstrações Financeiras | data de referência 2024-04-17 | entrega 2024-03-15 | AP - Apresentação (protocolo IPE 1208228)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=006211000101011.pdf"
+    },
+    "alvo": "FRAS3_2024-04-22",
+    "protocolo_ipe": "1208228",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2024 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1205967&numSequencia=730693&numVersao=1",
+    "arquivo": "fontes/FRAS3_2024-04-22_2024-03-11_1205967_Reunião_da_Adm_Apresentação_da_Matriz_de_Mate.pdf",
+    "sha256": "bb9c2fcea04c2ab35a200e6dc0a882517a30acb4ea7a3f1e5e805d46e4b23f08",
+    "bytes": 132231,
+    "consultado_em": "2026-10-05T01:36:58Z",
+    "data_disponibilidade": "2024-03-11",
+    "descricao": "RAD/CVM FRAS-LE SA (CVM 6211): Reunião da Administração | Conselho de Administração | Ata | assunto: Apresentação da Matriz de Materialidade - Ciclo 2023||Aprovação da destinação dos resultados do exercício de 2023, incluindo a participação dos diretores, e a destinação do Lucro Líquido, com parcela destinada aos acionistas||Aprovação da proposta de Projeção Empresarial (\"Guidance\") para o ano de 2024||Aprovação da proposta de remuneração global aos administradores e aos conselheiros fiscais para o exercício de 2024.||Os Conselheiros aprovaram a contratação da KPMG Auditores Independentes Ltda||Os Conselheiros concordaram com a convocação da Assembleia Geral Ordinária, a ser realizada às 14 horas do dia 17 de abril de 2024||Os Conselheiros Mônica Pires da Silva e Dan Antônio Marinho Conrado, declararam que permanecem na condição de independentes||Revisão e aprovação das Demonstrações Financeiras | data de referência 2024-03-11 | entrega 2024-03-11 | AP - Apresentação (protocolo IPE 1205967)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=006211000101011.pdf"
+    },
+    "alvo": "FRAS3_2024-04-22",
+    "protocolo_ipe": "1205967",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2024 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1260536&numSequencia=785262&numVersao=1",
+    "arquivo": "fontes/FRAS3_2024-07-22_2024-07-17_1260536_Fato_Relevante_Dividendos_Juros_sobre_Capital.pdf",
+    "sha256": "53f9e6170561d617e704a61a4810617b25895116ad608000e941cf711f65c667",
+    "bytes": 139832,
+    "consultado_em": "2026-10-05T01:36:59Z",
+    "data_disponibilidade": "2024-07-17",
+    "descricao": "RAD/CVM FRAS-LE SA (CVM 6211): Fato Relevante | None | None | assunto: Dividendos/Juros sobre Capital Próprio | data de referência 2024-07-17 | entrega 2024-07-17 | AP - Apresentação (protocolo IPE 1260536)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=006211000101011.pdf"
+    },
+    "alvo": "FRAS3_2024-07-22",
+    "protocolo_ipe": "1260536",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2024 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1260551&numSequencia=785277&numVersao=1",
+    "arquivo": "fontes/FRAS3_2024-07-22_2024-07-17_1260551_Reunião_da_Adm_Distribuição_de_Dividendos_Jur.pdf",
+    "sha256": "379ccb47ad4955b1c7486825eb637cf5382d7c826799d3048478d451bad4714d",
+    "bytes": 105179,
+    "consultado_em": "2026-10-05T01:37:00Z",
+    "data_disponibilidade": "2024-07-17",
+    "descricao": "RAD/CVM FRAS-LE SA (CVM 6211): Reunião da Administração | Conselho de Administração | Ata | assunto: Distribuição de Dividendos/Juros sobre Capital Próprio | data de referência 2024-07-17 | entrega 2024-07-17 | AP - Apresentação (protocolo IPE 1260551)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=006211000101011.pdf"
+    },
+    "alvo": "FRAS3_2024-07-22",
+    "protocolo_ipe": "1260551",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2024 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1314507&numSequencia=839233&numVersao=1",
+    "arquivo": "fontes/FRAS3_2024-12-19_2024-12-11_1314507_Fato_Relevante_Dividendos_Juros_sobre_capital.pdf",
+    "sha256": "2f68d27762153c75ce1d92fe06b91247865bc5e70dcc87e00e001dfaedbd04e6",
+    "bytes": 143062,
+    "consultado_em": "2026-10-05T01:37:01Z",
+    "data_disponibilidade": "2024-12-11",
+    "descricao": "RAD/CVM FRAS-LE SA (CVM 6211): Fato Relevante | None | None | assunto: Dividendos/Juros sobre capital próprio | data de referência 2024-12-11 | entrega 2024-12-11 | AP - Apresentação (protocolo IPE 1314507)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=006211000101011.pdf"
+    },
+    "alvo": "FRAS3_2024-12-19",
+    "protocolo_ipe": "1314507",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2024 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1314821&numSequencia=839547&numVersao=1",
+    "arquivo": "fontes/FRAS3_2024-12-19_2024-12-12_1314821_Reunião_da_Adm_Aprovação_da_modificação_revis.pdf",
+    "sha256": "d2e5db6486405a26529ab5ff4f536e58ed90a0bf605b135456a05024eb9d9913",
+    "bytes": 134937,
+    "consultado_em": "2026-10-05T01:37:03Z",
+    "data_disponibilidade": "2024-12-12",
+    "descricao": "RAD/CVM FRAS-LE SA (CVM 6211): Reunião da Administração | Conselho de Administração | Ata | assunto: Aprovação da modificação/revisão da Política de  Divulgação de Informações e de Negociação com Valores Mobiliários||Aprovação do Plano de Operações Anual para 2025||Distribuição de Dividendos/Juros sobre Capital Próprio | data de referência 2024-12-11 | entrega 2024-12-12 | AP - Apresentação (protocolo IPE 1314821)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=006211000101011.pdf"
+    },
+    "alvo": "FRAS3_2024-12-19",
+    "protocolo_ipe": "1314821",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2024 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1396602&numSequencia=921314&numVersao=1",
+    "arquivo": "fontes/FRAS3_2025-07-04_2025-07-01_1396602_Fato_Relevante_Pagamento_de_Juros_Sobre_o_Cap.pdf",
+    "sha256": "7f1017bc34ac504949be97c6e8a09561ca257f34477d99c894fc672bc6a6da50",
+    "bytes": 73792,
+    "consultado_em": "2026-10-05T01:37:04Z",
+    "data_disponibilidade": "2025-07-01",
+    "descricao": "RAD/CVM FRASLE MOBILITY S.A. (CVM 6211): Fato Relevante | None | None | assunto: Pagamento de Juros Sobre o Capital Próprio (\"JCP\") | data de referência 2025-07-01 | entrega 2025-07-01 | AP - Apresentação (protocolo IPE 1396602)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=006211000101011.pdf"
+    },
+    "alvo": "FRAS3_2025-07-04",
+    "protocolo_ipe": "1396602",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2025 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1396603&numSequencia=921315&numVersao=1",
+    "arquivo": "fontes/FRAS3_2025-07-04_2025-07-01_1396603_Reunião_da_Adm_Distribuição_de_Dividendos_Jur.pdf",
+    "sha256": "17c8c02514a4cf178384cc94f3288bbf415ca4954fc53b1d1a386c7f4dec8c5f",
+    "bytes": 82575,
+    "consultado_em": "2026-10-05T01:37:05Z",
+    "data_disponibilidade": "2025-07-01",
+    "descricao": "RAD/CVM FRASLE MOBILITY S.A. (CVM 6211): Reunião da Administração | Conselho de Administração | Ata | assunto: Distribuição de Dividendos/Juros sobre Capital Próprio | data de referência 2025-07-01 | entrega 2025-07-01 | AP - Apresentação (protocolo IPE 1396603)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=006211000101011.pdf"
+    },
+    "alvo": "FRAS3_2025-07-04",
+    "protocolo_ipe": "1396603",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2025 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1455479&numSequencia=980191&numVersao=1",
+    "arquivo": "fontes/FRAS3_2025-12-16_2025-12-10_1455479_Fato_Relevante_Pagamento_de_Juros_Sobre_o_Cap.pdf",
+    "sha256": "888ca5527a30d90d2a6e17c55d6d5f1ad63111eb3bb873fc1e04e767ff19eb5a",
+    "bytes": 88029,
+    "consultado_em": "2026-10-05T01:37:07Z",
+    "data_disponibilidade": "2025-12-10",
+    "descricao": "RAD/CVM FRASLE MOBILITY S.A. (CVM 6211): Fato Relevante | None | None | assunto: Pagamento de Juros Sobre o Capital Próprio (\"JCP\") | data de referência 2025-12-10 | entrega 2025-12-10 | AP - Apresentação (protocolo IPE 1455479)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=006211000101011.pdf"
+    },
+    "alvo": "FRAS3_2025-12-16",
+    "protocolo_ipe": "1455479",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2025 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1455581&numSequencia=980293&numVersao=1",
+    "arquivo": "fontes/FRAS3_2025-12-16_2025-12-10_1455581_Reunião_da_Adm_Aprovação_da_contratação_de_An.pdf",
+    "sha256": "fe84d3fdcdf23c547ef70fd57b2b2d8b25572aa68f9dd91416c8cf99be415316",
+    "bytes": 131921,
+    "consultado_em": "2026-10-05T01:37:09Z",
+    "data_disponibilidade": "2025-12-10",
+    "descricao": "RAD/CVM FRASLE MOBILITY S.A. (CVM 6211): Reunião da Administração | Conselho de Administração | Ata | assunto: Aprovação da contratação de Antecipação de Recebíveis (Factoraje de Clientes), pela Dacomsa S.A. de C.V.||Aprovação da deliberação da diretoria sobre aumento de capital e incorporação da Nakata Automotiva Ltda.||Aprovação do crédito e pagamento de juros sobre capital próprio aos acionistas||Aprovação do Plano de Auditoria Interna para o ano de 2026||Aprovação do plano de operações e o correspondente orçamento econômico e financeiro para o ano de 2026.||Modificação da Política de Transações com Partes Relacionadas | data de referência 2025-12-10 | entrega 2025-12-10 | AP - Apresentação (protocolo IPE 1455581)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=006211000101011.pdf"
+    },
+    "alvo": "FRAS3_2025-12-16",
+    "protocolo_ipe": "1455581",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2025 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1544412&numSequencia=1069118&numVersao=1",
+    "arquivo": "fontes/FRAS3_2026-07-16_2026-07-13_1544412_Fato_Relevante_Pagamento_de_Juros_Sobre_o_Cap.pdf",
+    "sha256": "c355011d13c2cee869f20a54f2ec843435a565d3913784dd86609689da655d41",
+    "bytes": 88281,
+    "consultado_em": "2026-10-05T01:37:12Z",
+    "data_disponibilidade": "2026-07-13",
+    "descricao": "RAD/CVM FRASLE MOBILITY S.A. (CVM 6211): Fato Relevante | None | None | assunto: Pagamento de Juros Sobre o Capital Próprio (\"JCP\") | data de referência 2026-07-13 | entrega 2026-07-13 | AP - Apresentação (protocolo IPE 1544412)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=006211000101011.pdf"
+    },
+    "alvo": "FRAS3_2026-07-16",
+    "protocolo_ipe": "1544412",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2026 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1544413&numSequencia=1069119&numVersao=1",
+    "arquivo": "fontes/FRAS3_2026-07-16_2026-07-13_1544413_Reunião_da_Adm_Distribuição_de_Dividendos_Jur.pdf",
+    "sha256": "119292cb10e25b6c57fff44aa9065bb27b81644846a9b88298348ab29ca20afc",
+    "bytes": 89590,
+    "consultado_em": "2026-10-05T01:37:13Z",
+    "data_disponibilidade": "2026-07-13",
+    "descricao": "RAD/CVM FRASLE MOBILITY S.A. (CVM 6211): Reunião da Administração | Conselho de Administração | Ata | assunto: Distribuição de Dividendos/Juros sobre Capital Próprio | data de referência 2026-07-13 | entrega 2026-07-13 | AP - Apresentação (protocolo IPE 1544413)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=006211000101011.pdf"
+    },
+    "alvo": "FRAS3_2026-07-16",
+    "protocolo_ipe": "1544413",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2026 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1545311&numSequencia=1070017&numVersao=2",
+    "arquivo": "fontes/FRAS3_2026-07-16_2026-07-15_1545311_Fato_Relevante_Pagamento_de_Juros_Sobre_o_Cap.pdf",
+    "sha256": "832c7ffa12282e0bffad29849cba3830813eb5f401a559455d229b0858aa08fa",
+    "bytes": 73516,
+    "consultado_em": "2026-10-05T01:37:17Z",
+    "data_disponibilidade": "2026-07-15",
+    "descricao": "RAD/CVM FRASLE MOBILITY S.A. (CVM 6211): Fato Relevante | None | None | assunto: Pagamento de Juros Sobre o Capital Próprio (\"JCP\") | data de referência 2026-07-13 | entrega 2026-07-15 | RE - Reapresentação Espontânea (protocolo IPE 1545311)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=006211000101012.pdf"
+    },
+    "alvo": "FRAS3_2026-07-16",
+    "protocolo_ipe": "1545311",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2026 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1212656&numSequencia=737382&numVersao=1",
+    "arquivo": "fontes/ROMI3_2024-04-01_2024-03-26_1212656_Aviso_aos_Acio_Bonificação_Desdobramento.pdf",
+    "sha256": "01e8eb6eb1b4a90fb1ee9e2380bd68a74b487ffabd71c0635628f32991a1f4c0",
+    "bytes": 773979,
+    "consultado_em": "2026-10-05T01:37:18Z",
+    "data_disponibilidade": "2024-03-26",
+    "descricao": "RAD/CVM ROMI S.A. (CVM 7510): Aviso aos Acionistas | Outros avisos | None | assunto: Bonificação/Desdobramento | data de referência 2024-03-26 | entrega 2024-03-26 | AP - Apresentação (protocolo IPE 1212656)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=007510000101011.pdf"
+    },
+    "alvo": "ROMI3_2024-04-01",
+    "protocolo_ipe": "1212656",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2024 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1211900&numSequencia=736626&numVersao=1",
+    "arquivo": "fontes/ROMI3_2024-04-01_2024-03-25_1211900_Aviso_aos_Acio_Dividendos_Juros_sobre_Capital.pdf",
+    "sha256": "9268a5ef94473c8f892164b6b4b2ddd26ed054b838a745b6423cffe82af5deea",
+    "bytes": 126924,
+    "consultado_em": "2026-10-05T01:37:20Z",
+    "data_disponibilidade": "2024-03-25",
+    "descricao": "RAD/CVM ROMI S.A. (CVM 7510): Aviso aos Acionistas | Outros avisos | None | assunto: Dividendos/Juros sobre Capital Próprio | data de referência 2024-03-25 | entrega 2024-03-25 | AP - Apresentação (protocolo IPE 1211900)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=007510000101011.pdf"
+    },
+    "alvo": "ROMI3_2024-04-01",
+    "protocolo_ipe": "1211900",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2024 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1211896&numSequencia=736622&numVersao=1",
+    "arquivo": "fontes/ROMI3_2024-04-01_2024-03-25_1211896_Reunião_da_Adm_Distribuição_de_Dividendos_Jur.pdf",
+    "sha256": "0448a0a7528ffcdd0b4dda3e9cf72e02acf30a5da0e761f29c561dc3d65e03d3",
+    "bytes": 101826,
+    "consultado_em": "2026-10-05T01:37:21Z",
+    "data_disponibilidade": "2024-03-25",
+    "descricao": "RAD/CVM ROMI S.A. (CVM 7510): Reunião da Administração | Conselho de Administração | Ata | assunto: Distribuição de Dividendos/Juros sobre Capital Próprio | data de referência 2024-03-25 | entrega 2024-03-25 | AP - Apresentação (protocolo IPE 1211896)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=007510000101011.pdf"
+    },
+    "alvo": "ROMI3_2024-04-01",
+    "protocolo_ipe": "1211896",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2024 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1243029&numSequencia=767755&numVersao=1",
+    "arquivo": "fontes/ROMI3_2024-04-01_2024-05-28_1243029_Aviso_aos_Acio_INFORMAÇÕES_SOBRE_A_BONIFICAÇÃ.pdf",
+    "sha256": "b75fbdd2aaf802222e68a377711fc32cfc3395973ad77447983f5f046534d2e7",
+    "bytes": 127447,
+    "consultado_em": "2026-10-05T01:37:23Z",
+    "data_disponibilidade": "2024-05-28",
+    "descricao": "RAD/CVM ROMI S.A. (CVM 7510): Aviso aos Acionistas | Outros avisos | None | assunto: INFORMAÇÕES SOBRE A BONIFICAÇÃO DE AÇÕES APROVADA EM 26 DE MARÇO DE 2024 | data de referência 2024-05-28 | entrega 2024-05-28 | AP - Apresentação (protocolo IPE 1243029)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=007510000101011.pdf"
+    },
+    "alvo": "ROMI3_2024-04-01",
+    "protocolo_ipe": "1243029",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2024 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1249066&numSequencia=773792&numVersao=1",
+    "arquivo": "fontes/ROMI3_2024-06-17_2024-06-11_1249066_Aviso_aos_Acio_Dividendos_Juros_sobre_Capital.pdf",
+    "sha256": "0ca097b025a4bf1dbfd7547a25a9595d309a3d62009ad211449884a5852f241b",
+    "bytes": 137457,
+    "consultado_em": "2026-10-05T01:37:24Z",
+    "data_disponibilidade": "2024-06-11",
+    "descricao": "RAD/CVM ROMI S.A. (CVM 7510): Aviso aos Acionistas | Outros avisos | None | assunto: Dividendos/Juros sobre Capital Próprio | data de referência 2024-06-11 | entrega 2024-06-11 | AP - Apresentação (protocolo IPE 1249066)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=007510000101011.pdf"
+    },
+    "alvo": "ROMI3_2024-06-17",
+    "protocolo_ipe": "1249066",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2024 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1249060&numSequencia=773786&numVersao=1",
+    "arquivo": "fontes/ROMI3_2024-06-17_2024-06-11_1249060_Reunião_da_Adm_Distribuição_de_Dividendos_Jur.pdf",
+    "sha256": "53cefd4cf45e89467efe3d134ba3d5e1baa48169104a6a47996c423b578eef1b",
+    "bytes": 103430,
+    "consultado_em": "2026-10-05T01:37:25Z",
+    "data_disponibilidade": "2024-06-11",
+    "descricao": "RAD/CVM ROMI S.A. (CVM 7510): Reunião da Administração | Conselho de Administração | Ata | assunto: Distribuição de Dividendos/Juros sobre Capital Próprio||Substituição Garantias Contrato BNDES | data de referência 2024-06-11 | entrega 2024-06-11 | AP - Apresentação (protocolo IPE 1249060)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=007510000101011.pdf"
+    },
+    "alvo": "ROMI3_2024-06-17",
+    "protocolo_ipe": "1249060",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2024 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=414927&numSequencia=0&numVersao=0",
+    "arquivo": "fontes/KLBN4_2014-03-20_2014-03-20_414927_Aviso_aos_Acio_Dividendos_Juros_sobre_Capital.doc",
+    "sha256": "5d91b018a274b66a1a0fbbdd5ac841ef37aa65e4158ed7af1e189542858b2eca",
+    "bytes": 38400,
+    "consultado_em": "2026-10-05T01:37:26Z",
+    "data_disponibilidade": "2014-03-20",
+    "descricao": "RAD/CVM KLABIN S.A. (CVM 12653): Aviso aos Acionistas | Outros avisos | None | assunto: Dividendos/Juros sobre Capital Próprio | data de referência 2014-03-20 | entrega 2014-03-20 | AP - Apresentação (protocolo IPE 414927)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=012653000101010.doc"
+    },
+    "alvo": "KLBN4_2014-03-20",
+    "protocolo_ipe": "414927",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2014 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=410403&numSequencia=0&numVersao=0",
+    "arquivo": "fontes/KLBN4_2014-03-20_2014-02-12_410403_Reunião_da_Adm_Aprovação_das_Demonstrações_Fi.doc",
+    "sha256": "df886371edeea2d25e9ada5a2ae04c0eb75fd6d206887fff4d83e1275e5eaf5c",
+    "bytes": 53760,
+    "consultado_em": "2026-10-05T01:37:30Z",
+    "data_disponibilidade": "2014-02-12",
+    "descricao": "RAD/CVM KLABIN S.A. (CVM 12653): Reunião da Administração | Conselho de Administração | Ata | assunto: Aprovação das Demonstrações Financeiras||Distribuição de Dividendos/Juros sobre Capital Próprio | data de referência 2014-02-11 | entrega 2014-02-12 | RE - Reapresentação Espontânea (protocolo IPE 410403)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=012653000101010.doc"
+    },
+    "alvo": "KLBN4_2014-03-20",
+    "protocolo_ipe": "410403",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2014 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=414929&numSequencia=0&numVersao=0",
+    "arquivo": "fontes/KLBN4_2014-03-24_2014-03-20_414929_Comunicado_ao_Desdobramento_de_ações.doc",
+    "sha256": "5129df2caf99e749aef9bc8c8bec09ae44bcf5ef3c14f95f2548081dfac10cd1",
+    "bytes": 32768,
+    "consultado_em": "2026-10-05T01:37:39Z",
+    "data_disponibilidade": "2014-03-20",
+    "descricao": "RAD/CVM KLABIN S.A. (CVM 12653): Comunicado ao Mercado | Outros Comunicados Não Considerados Fatos Relevantes | None | assunto: Desdobramento de ações | data de referência 2014-03-20 | entrega 2014-03-20 | AP - Apresentação (protocolo IPE 414929)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=012653000101010.doc"
+    },
+    "alvo": "KLBN4_2014-03-24",
+    "protocolo_ipe": "414929",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2014 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=418909&numSequencia=0&numVersao=0",
+    "arquivo": "fontes/KLBN4_2014-03-24_2014-04-09_418909_Assembleia_Desdobramento_de_ações_Destina.pdf",
+    "sha256": "373a1ba0245cb9b16cd68655d7c67903bae06f66ac0f6dc83f8895081beb22a6",
+    "bytes": 662944,
+    "consultado_em": "2026-10-05T01:37:40Z",
+    "data_disponibilidade": "2014-04-09",
+    "descricao": "RAD/CVM KLABIN S.A. (CVM 12653): Assembleia | AGO/E | Ata | assunto: Desdobramento de ações||Destinação dos Resultados||Distribuição de Dividendos/Juros sobre Capital Próprio||Eleição de Membros dos Conselhos de Administração e Fiscal||Remuneração dos Administradores e Conselheiros | data de referência 2014-03-20 | entrega 2014-04-09 | RE - Reapresentação Espontânea (protocolo IPE 418909)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=012653000101010.pdf"
+    },
+    "alvo": "KLBN4_2014-03-24",
+    "protocolo_ipe": "418909",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2014 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=411313&numSequencia=0&numVersao=0",
+    "arquivo": "fontes/KLBN4_2014-03-24_2014-02-21_411313_Reunião_da_Adm_Alteração_do_Programa_de_Recom.doc",
+    "sha256": "c180f3f7fedfa51f813c14f13e0c8bc1f9396988c13c63c03e565a3a2cb535dc",
+    "bytes": 49664,
+    "consultado_em": "2026-10-05T01:37:42Z",
+    "data_disponibilidade": "2014-02-21",
+    "descricao": "RAD/CVM KLABIN S.A. (CVM 12653): Reunião da Administração | Conselho de Administração | Ata | assunto: Alteração do Programa de Recompra||Desdobramento de ações de emissão da Companhia | data de referência 2014-02-21 | entrega 2014-02-21 | AP - Apresentação (protocolo IPE 411313)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=012653000101010.doc"
+    },
+    "alvo": "KLBN4_2014-03-24",
+    "protocolo_ipe": "411313",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2014 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1439087&numSequencia=963799&numVersao=1",
+    "arquivo": "fontes/KLBN3_2025-11-07_2025-11-04_1439087_Aviso_aos_Acio_Dividendos_Juros_sobre_Capital.pdf",
+    "sha256": "50e88017e5bf207ba577c95d14d5375c6b170cf21508f839ec5a7c0200c402d1",
+    "bytes": 142116,
+    "consultado_em": "2026-10-05T01:37:43Z",
+    "data_disponibilidade": "2025-11-04",
+    "descricao": "RAD/CVM KLABIN S.A. (CVM 12653): Aviso aos Acionistas | Outros avisos | None | assunto: Dividendos/Juros sobre Capital Próprio | data de referência 2025-11-04 | entrega 2025-11-04 | AP - Apresentação (protocolo IPE 1439087)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=012653000101011.pdf"
+    },
+    "alvo": "KLBN3_2025-11-07",
+    "protocolo_ipe": "1439087",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2025 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1439086&numSequencia=963798&numVersao=1",
+    "arquivo": "fontes/KLBN3_2025-11-07_2025-11-04_1439086_Reunião_da_Adm_Distribuição_de_Dividendos_Jur.pdf",
+    "sha256": "dd2c8b62216ce075883f23a5a55d4c73d433ef4c8347b88415ab0a9bdddbd92c",
+    "bytes": 190812,
+    "consultado_em": "2026-10-05T01:37:44Z",
+    "data_disponibilidade": "2025-11-04",
+    "descricao": "RAD/CVM KLABIN S.A. (CVM 12653): Reunião da Administração | Conselho de Administração | Ata | assunto: Distribuição de Dividendos/Juros sobre Capital Próprio | data de referência 2025-11-03 | entrega 2025-11-04 | AP - Apresentação (protocolo IPE 1439086)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=012653000101011.pdf"
+    },
+    "alvo": "KLBN3_2025-11-07",
+    "protocolo_ipe": "1439086",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2025 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1454103&numSequencia=978815&numVersao=1",
+    "arquivo": "fontes/KLBN3_2025-12-15_2025-12-08_1454103_Fato_Relevante_Dividendos_intercalares_bonifi.pdf",
+    "sha256": "780ac687a10e4432fd3a72a1cf873c5fd704e9c1cd524365808e3ed5df77ea37",
+    "bytes": 164125,
+    "consultado_em": "2026-10-05T01:37:45Z",
+    "data_disponibilidade": "2025-12-08",
+    "descricao": "RAD/CVM KLABIN S.A. (CVM 12653): Fato Relevante | None | None | assunto: Dividendos intercalares + bonificação de ações | data de referência 2025-12-08 | entrega 2025-12-08 | AP - Apresentação (protocolo IPE 1454103)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=012653000101011.pdf"
+    },
+    "alvo": "KLBN3_2025-12-15",
+    "protocolo_ipe": "1454103",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2025 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1454093&numSequencia=978805&numVersao=1",
+    "arquivo": "fontes/KLBN3_2025-12-15_2025-12-08_1454093_Reunião_da_Adm_Bonificação_de_ações_Distribui.pdf",
+    "sha256": "a5578c2abf05cd9705ff920e5ed8a31919e546ade4187c2d480e5215de2b5b36",
+    "bytes": 407589,
+    "consultado_em": "2026-10-05T01:37:46Z",
+    "data_disponibilidade": "2025-12-08",
+    "descricao": "RAD/CVM KLABIN S.A. (CVM 12653): Reunião da Administração | Conselho de Administração | Ata | assunto: Bonificação de ações||Distribuição de Dividendos/Juros sobre Capital Próprio | data de referência 2025-12-08 | entrega 2025-12-08 | AP - Apresentação (protocolo IPE 1454093)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=012653000101011.pdf"
+    },
+    "alvo": "KLBN3_2025-12-15",
+    "protocolo_ipe": "1454093",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2025 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1454107&numSequencia=978819&numVersao=1",
+    "arquivo": "fontes/KLBN3_2025-12-17_2025-12-08_1454107_Aviso_aos_Acio_Bonificação_Desdobramento.pdf",
+    "sha256": "ec2f0c8d69753c2b72e49f46a8d93e57aca45c7bd8e4d15ccaf25079c2c06df3",
+    "bytes": 233881,
+    "consultado_em": "2026-10-05T01:37:48Z",
+    "data_disponibilidade": "2025-12-08",
+    "descricao": "RAD/CVM KLABIN S.A. (CVM 12653): Aviso aos Acionistas | Outros avisos | None | assunto: Bonificação/Desdobramento | data de referência 2025-12-08 | entrega 2025-12-08 | AP - Apresentação (protocolo IPE 1454107)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=012653000101011.pdf"
+    },
+    "alvo": "KLBN3_2025-12-17",
+    "protocolo_ipe": "1454107",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2025 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1447532&numSequencia=972244&numVersao=1",
+    "arquivo": "fontes/ENGI3_2025-11-26_2025-11-19_1447532_Aviso_aos_Acio_Distribuição_de_Dividendos.pdf",
+    "sha256": "be9be6e6c12bee10dd33f29fef63e2f9cf5b312bc6520fa488d8b6013fbe99a2",
+    "bytes": 178397,
+    "consultado_em": "2026-10-05T01:37:49Z",
+    "data_disponibilidade": "2025-11-19",
+    "descricao": "RAD/CVM ENERGISA SA (CVM 15253): Aviso aos Acionistas | Outros avisos | None | assunto: Distribuição de Dividendos | data de referência 2025-11-19 | entrega 2025-11-19 | AP - Apresentação (protocolo IPE 1447532)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=015253000101011.pdf"
+    },
+    "alvo": "ENGI3_2025-11-26",
+    "protocolo_ipe": "1447532",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2025 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1447527&numSequencia=972239&numVersao=1",
+    "arquivo": "fontes/ENGI3_2025-11-26_2025-11-19_1447527_Reunião_da_Adm_Distribuição_de_Dividendos_e_B.pdf",
+    "sha256": "3a02899b3508f864e13bd4d5bcd7d94494258197471080c28e81634762243a5b",
+    "bytes": 255164,
+    "consultado_em": "2026-10-05T01:37:50Z",
+    "data_disponibilidade": "2025-11-19",
+    "descricao": "RAD/CVM ENERGISA SA (CVM 15253): Reunião da Administração | Conselho de Administração | Ata | assunto: Distribuição de Dividendos e Bonificação de Ações | data de referência 2025-11-19 | entrega 2025-11-19 | AP - Apresentação (protocolo IPE 1447527)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=015253000101011.pdf"
+    },
+    "alvo": "ENGI3_2025-11-26",
+    "protocolo_ipe": "1447527",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2025 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1448800&numSequencia=973512&numVersao=2",
+    "arquivo": "fontes/ENGI3_2025-11-26_2025-11-24_1448800_Aviso_aos_Acio_Distribuição_de_Dividendos.pdf",
+    "sha256": "7947f458ae3e125583bc63a1e9c5953127dd021a659415756cd8e99acdb34ded",
+    "bytes": 178520,
+    "consultado_em": "2026-10-05T01:37:51Z",
+    "data_disponibilidade": "2025-11-24",
+    "descricao": "RAD/CVM ENERGISA SA (CVM 15253): Aviso aos Acionistas | Outros avisos | None | assunto: Distribuição de Dividendos | data de referência 2025-11-19 | entrega 2025-11-24 | RE - Reapresentação Espontânea (protocolo IPE 1448800)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=015253000101012.pdf"
+    },
+    "alvo": "ENGI3_2025-11-26",
+    "protocolo_ipe": "1448800",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2025 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1447539&numSequencia=972251&numVersao=1",
+    "arquivo": "fontes/ENGI3_2025-11-27_2025-11-19_1447539_Aviso_aos_Acio_Bonificação_Desdobramento.pdf",
+    "sha256": "6e0d9d02e297a4090ae30fa1b7e0941fde1df6f0e283e5cbbdabdfb13d314b59",
+    "bytes": 234432,
+    "consultado_em": "2026-10-05T01:37:53Z",
+    "data_disponibilidade": "2025-11-19",
+    "descricao": "RAD/CVM ENERGISA SA (CVM 15253): Aviso aos Acionistas | Outros avisos | None | assunto: Bonificação/Desdobramento | data de referência 2025-11-19 | entrega 2025-11-19 | AP - Apresentação (protocolo IPE 1447539)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=015253000101011.pdf"
+    },
+    "alvo": "ENGI3_2025-11-27",
+    "protocolo_ipe": "1447539",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2025 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1447537&numSequencia=972249&numVersao=1",
+    "arquivo": "fontes/ENGI3_2025-11-27_2025-11-19_1447537_Fato_Relevante_Bonificação_de_ações.pdf",
+    "sha256": "428fa91bd639629ce8ab79248ee4d9fbe09f5036b731ff0a29fc1b3069f268be",
+    "bytes": 187039,
+    "consultado_em": "2026-10-05T01:37:57Z",
+    "data_disponibilidade": "2025-11-19",
+    "descricao": "RAD/CVM ENERGISA SA (CVM 15253): Fato Relevante | None | None | assunto: Bonificação de ações | data de referência 2025-11-19 | entrega 2025-11-19 | AP - Apresentação (protocolo IPE 1447537)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=015253000101011.pdf"
+    },
+    "alvo": "ENGI3_2025-11-27",
+    "protocolo_ipe": "1447537",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2025 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=810072&numSequencia=334810&numVersao=1",
+    "arquivo": "fontes/CSMG3_2020-11-19_2020-11-19_810072_Fato_Relevante_Dividendos_Extraordinários.pdf",
+    "sha256": "cb038487c325c79ecba7f75099a08e098544431b7848321876178ef874188391",
+    "bytes": 105648,
+    "consultado_em": "2026-10-05T01:38:01Z",
+    "data_disponibilidade": "2020-11-19",
+    "descricao": "RAD/CVM COMPANHIA DE SANEAMENTO DE MINAS GERAIS (CVM 19445): Fato Relevante | None | None | assunto: Dividendos Extraordinários | data de referência 2020-11-19 | entrega 2020-11-19 | AP - Apresentação (protocolo IPE 810072)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=019445000101011.pdf"
+    },
+    "alvo": "CSMG3_2020-11-19",
+    "protocolo_ipe": "810072",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2020 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=809993&numSequencia=334731&numVersao=1",
+    "arquivo": "fontes/CSMG3_2020-11-19_2020-11-19_809993_Assembleia_Bonificação_Desdobramento_Dist.pdf",
+    "sha256": "4f53f054147e8f1ce11084290084dc18acd4c06d9ac4b0c38d38ef298b790f04",
+    "bytes": 310306,
+    "consultado_em": "2026-10-05T01:38:03Z",
+    "data_disponibilidade": "2020-11-19",
+    "descricao": "RAD/CVM COMPANHIA DE SANEAMENTO DE MINAS GERAIS (CVM 19445): Assembleia | AGE | Ata | assunto: Bonificação/Desdobramento||Distribuição de Dividendos/Juros sobre Capital Próprio||Emissão de Valores Mobiliários | data de referência 2020-11-19 | entrega 2020-11-19 | AP - Apresentação (protocolo IPE 809993)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=019445000101011.pdf"
+    },
+    "alvo": "CSMG3_2020-11-19",
+    "protocolo_ipe": "809993",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2020 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=810079&numSequencia=334817&numVersao=1",
+    "arquivo": "fontes/CSMG3_2020-11-25_2020-11-19_810079_Fato_Relevante_Desdobramento_das_ações.pdf",
+    "sha256": "d9c57cc7b83e9088e375d0e03102d0fe5f656cb919288dc746685fb2adfb84e0",
+    "bytes": 182180,
+    "consultado_em": "2026-10-05T01:38:04Z",
+    "data_disponibilidade": "2020-11-19",
+    "descricao": "RAD/CVM COMPANHIA DE SANEAMENTO DE MINAS GERAIS (CVM 19445): Fato Relevante | None | None | assunto: Desdobramento das ações | data de referência 2020-11-19 | entrega 2020-11-19 | AP - Apresentação (protocolo IPE 810079)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=019445000101011.pdf"
+    },
+    "alvo": "CSMG3_2020-11-25",
+    "protocolo_ipe": "810079",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2020 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=756747&numSequencia=281501&numVersao=2",
+    "arquivo": "fontes/TOTS3_2020-04-27_2020-04-27_756747_Assembleia_Deliberar_sobre_proposta_de_de.pdf",
+    "sha256": "906ce3cb9a22aa3e4ca0e465f753fd658ae67c28bce4057db500cff30c35288e",
+    "bytes": 482876,
+    "consultado_em": "2026-10-05T01:38:05Z",
+    "data_disponibilidade": "2020-04-27",
+    "descricao": "RAD/CVM TOTVS S.A (CVM 19992): Assembleia | AGO/E | Ata | assunto: Deliberar sobre proposta de desdobramento da totalidade das ações de emissão da Companhia, na proporção de três ações ordinárias para cada ação da mesma espécie existente||Aprovar o número de membros para compor o Conselho de Administração||Consolidar o Estatuto Social da Companhia||Deliberar sobre a destinação do lucro líquido do exercício e sobre a distribuição de dividendos||Deliberar sobre o orçamento de capital para fins do artigo 196 da Lei nº 6.404/76||Eleição de Membros dos Conselhos de Administração e Fiscal||Fixar a remuneração global anual dos membros do Conselho de Administração e da Diretoria para o exercício de 2020||Tomada de Contas-Votação do Relatório da Administração e das Demonstrações Financeiras | data de referência 2020-04-27 | entrega 2020-04-27 | RE - Reapresentação Espontânea (protocolo IPE 756747)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=019992000101012.pdf"
+    },
+    "alvo": "TOTS3_2020-04-27",
+    "protocolo_ipe": "756747",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2020 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=739371&numSequencia=264146&numVersao=1",
+    "arquivo": "fontes/TOTS3_2020-04-27_2020-02-19_739371_Reunião_da_Adm_Aprovação_das_Demonstrações_Fi.pdf",
+    "sha256": "45112ade05260461582670903ea6866698a297e70e10bca10e77423ccfd55aa9",
+    "bytes": 137586,
+    "consultado_em": "2026-10-05T01:38:07Z",
+    "data_disponibilidade": "2020-02-19",
+    "descricao": "RAD/CVM TOTVS S.A (CVM 19992): Reunião da Administração | Conselho de Administração | Ata | assunto: Aprovação das Demonstrações Financeiras do exercício social encerrado em 31 de dezembro de 2019||Proposta da destinação do lucro líquido do exercício social encerrado em 31 de dezembro de 2019 e do orçamento de capital para o exercício de 2020||Proposta de desdobramento da totalidade das ações de emissão a Companhia||Revisão da Política de Compliance Corporativo | data de referência 2020-02-10 | entrega 2020-02-19 | AP - Apresentação (protocolo IPE 739371)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=019992000101011.pdf"
+    },
+    "alvo": "TOTS3_2020-04-27",
+    "protocolo_ipe": "739371",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2020 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=756672&numSequencia=281426&numVersao=1",
+    "arquivo": "fontes/TOTS3_2020-04-30_2020-04-27_756672_Fato_Relevante_Desdobramento_da_totalidade_da.pdf",
+    "sha256": "741865b495b248d397c051ae290b4a5a2abd337205fc4a9a03abc516ef76e9ff",
+    "bytes": 366356,
+    "consultado_em": "2026-10-05T01:38:08Z",
+    "data_disponibilidade": "2020-04-27",
+    "descricao": "RAD/CVM TOTVS S.A (CVM 19992): Fato Relevante | None | None | assunto: Desdobramento da totalidade das ações de emissão da Companhia, na proporção de uma ação ordinária para três ações da mesma espécie | data de referência 2020-04-27 | entrega 2020-04-27 | AP - Apresentação (protocolo IPE 756672)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=019992000101011.pdf"
+    },
+    "alvo": "TOTS3_2020-04-30",
+    "protocolo_ipe": "756672",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2020 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1462052&numSequencia=986758&numVersao=1",
+    "arquivo": "fontes/BLAU3_2026-01-05_2025-12-29_1462052_Aviso_aos_Acio_Bonificação_Desdobramento.pdf",
+    "sha256": "b880c2eb48ecf7a99ab38b10f1dc796eb1a61a9dee314c23bf17f3a7d84220c0",
+    "bytes": 331441,
+    "consultado_em": "2026-10-05T01:38:09Z",
+    "data_disponibilidade": "2025-12-29",
+    "descricao": "RAD/CVM BLAU FARMACÊUTICA S.A. (CVM 24627): Aviso aos Acionistas | Outros avisos | None | assunto: Bonificação/Desdobramento | data de referência 2025-12-29 | entrega 2025-12-29 | AP - Apresentação (protocolo IPE 1462052)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=024627000101011.pdf"
+    },
+    "alvo": "BLAU3_2026-01-05",
+    "protocolo_ipe": "1462052",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2025 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1462036&numSequencia=986742&numVersao=1",
+    "arquivo": "fontes/BLAU3_2026-01-05_2025-12-29_1462036_Reunião_da_Adm_Aumento_de_capital_com_Bonific.pdf",
+    "sha256": "13629d2d01024c70ccf5ef35a80f3fbaef6c0617ad9c1527f49ec9221efe15d5",
+    "bytes": 619889,
+    "consultado_em": "2026-10-05T01:38:11Z",
+    "data_disponibilidade": "2025-12-29",
+    "descricao": "RAD/CVM BLAU FARMACÊUTICA S.A. (CVM 24627): Reunião da Administração | Conselho de Administração | Ata | assunto: Aumento de capital com Bonificação de Ações | data de referência 2025-12-29 | entrega 2025-12-29 | AP - Apresentação (protocolo IPE 1462036)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=024627000101011.pdf"
+    },
+    "alvo": "BLAU3_2026-01-05",
+    "protocolo_ipe": "1462036",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2025 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1462056&numSequencia=986762&numVersao=1",
+    "arquivo": "fontes/BLAU3_2026-01-05_2025-12-29_1462056_Fato_Relevante_Aumento_de_capital_com_bonific.pdf",
+    "sha256": "6b1c32a310d7da6d4baec2d7e615cbc72685a967aae481bf9bbaab40876d23d8",
+    "bytes": 203358,
+    "consultado_em": "2026-10-05T01:38:12Z",
+    "data_disponibilidade": "2025-12-29",
+    "descricao": "RAD/CVM BLAU FARMACÊUTICA S.A. (CVM 24627): Fato Relevante | None | None | assunto: Aumento de capital com bonificação de ações | data de referência 2025-12-29 | entrega 2025-12-29 | AP - Apresentação (protocolo IPE 1462056)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=024627000101011.pdf"
+    },
+    "alvo": "BLAU3_2026-01-05",
+    "protocolo_ipe": "1462056",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2025 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1457531&numSequencia=982243&numVersao=1",
+    "arquivo": "fontes/BLAU3_2026-01-05_2025-12-15_1457531_Aviso_aos_Acio_Dividendos_Juros_sobre_Capital.pdf",
+    "sha256": "180ecd600f5fba84bf013912539217ef5fce47bffe4ab7f5441c77df53ed6fbf",
+    "bytes": 177042,
+    "consultado_em": "2026-10-05T01:38:13Z",
+    "data_disponibilidade": "2025-12-15",
+    "descricao": "RAD/CVM BLAU FARMACÊUTICA S.A. (CVM 24627): Aviso aos Acionistas | Outros avisos | None | assunto: Dividendos/Juros sobre Capital Próprio | data de referência 2025-12-15 | entrega 2025-12-15 | AP - Apresentação (protocolo IPE 1457531)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=024627000101011.pdf"
+    },
+    "alvo": "BLAU3_2026-01-05",
+    "protocolo_ipe": "1457531",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2025 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1491661&numSequencia=1016367&numVersao=1",
+    "arquivo": "fontes/BLAU3_2026-03-23_2026-03-18_1491661_Aviso_aos_Acio_Dividendos_Juros_sobre_Capital.pdf",
+    "sha256": "2628140a686bdcafcd22f0acf5264b1dc6025288b5f473a792772eeeb5aea905",
+    "bytes": 216379,
+    "consultado_em": "2026-10-05T01:38:14Z",
+    "data_disponibilidade": "2026-03-18",
+    "descricao": "RAD/CVM BLAU FARMACÊUTICA S.A. (CVM 24627): Aviso aos Acionistas | Outros avisos | None | assunto: Dividendos/Juros sobre Capital Próprio | data de referência 2026-03-18 | entrega 2026-03-18 | AP - Apresentação (protocolo IPE 1491661)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=024627000101011.pdf"
+    },
+    "alvo": "BLAU3_2026-03-23",
+    "protocolo_ipe": "1491661",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2026 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1491658&numSequencia=1016364&numVersao=1",
+    "arquivo": "fontes/BLAU3_2026-03-23_2026-03-18_1491658_Reunião_da_Adm_Distribuição_de_Dividendos_Jur.pdf",
+    "sha256": "5b4fc5808caffe234d74760659b4e4d64334663b83463b14ac75d61a0302fb75",
+    "bytes": 572250,
+    "consultado_em": "2026-10-05T01:38:16Z",
+    "data_disponibilidade": "2026-03-18",
+    "descricao": "RAD/CVM BLAU FARMACÊUTICA S.A. (CVM 24627): Reunião da Administração | Conselho de Administração | Ata | assunto: Distribuição de Dividendos/Juros sobre Capital Próprio | data de referência 2026-03-18 | entrega 2026-03-18 | AP - Apresentação (protocolo IPE 1491658)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=024627000101011.pdf"
+    },
+    "alvo": "BLAU3_2026-03-23",
+    "protocolo_ipe": "1491658",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2026 da CVM"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=962674&numSequencia=487408&numVersao=1",
+    "arquivo": "fontes/FRAS3_2022-04-18_2022-03-31_962674_Fato_Relevante_Fras_le_Reapresentação_Fato_Re.pdf",
+    "sha256": "75f58df9b496c6dd5b8716ec0203237643221a7f2a912be0f22ebbc508ea43b2",
+    "bytes": 438253,
+    "consultado_em": "2026-10-05T01:44:33Z",
+    "data_disponibilidade": "2022-03-31",
+    "descricao": "RAD/CVM FRAS-LE SA (CVM 6211): Fato Relevante | None | None | assunto: Fras-le - Reapresentação Fato Relevante - Oferta pública de distribuição primária e secundária de ações | data de referência 2022-03-31 | entrega 2022-03-31 | AP - Apresentação (protocolo IPE 962674)",
+    "http": {
+      "status": 200,
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=006211000101011.pdf"
+    },
+    "alvo": "FRAS3_2022-04-18",
+    "protocolo_ipe": "962674",
+    "base_data_disponibilidade": "Data_Entrega do documento no índice IPE 2022 da CVM"
+  }
+]

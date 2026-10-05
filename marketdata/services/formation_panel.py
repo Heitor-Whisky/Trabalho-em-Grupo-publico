@@ -9,6 +9,9 @@ formation date is used; the return window starts on the next trading day. Option
 reconstruction (``apply_return_corrections``). Optional ``inputs.liquidity_volumes`` (v11)
 measures the liquidity filter (presence and mean volume) on the B3 trades of each candidate
 instead of the provider volume (``b3_liquidity_prices``); prices and returns are unchanged.
+Optional v11.1 keys, absent by default: ``inputs.liquidity_successions`` (documented code
+successions of the same company measured across the change, ``liquidity_successions``) and
+``liquidity_volume_basis_label`` (labels volume_basis by the B3 volume actually used).
 """
 import argparse
 from datetime import date, timedelta
@@ -37,10 +40,12 @@ PRIMARY_SOURCE = "yahoo_chart_adjusted_close"
 B3_SOURCE = "b3_cotahist_total_return"
 DOCUMENTAL_SOURCE = "documental_reconstruction"
 OPA_SOURCE = "opa_cash_exit"
+SUCCESSION_SOURCE = "documental_code_succession"
 CORRECTION_COLUMNS = ["return_original", "entry_adjusted_original", "exit_adjusted_original", "return_correction", "return_correction_evidence"]
 # Only with a ``correction_type`` column in the corrections (v11); earlier corrections keep the columns above.
 TYPED_CORRECTION_COLUMNS = ["return_correction_type", "return_suspension"]
-CORRECTION_TYPES = {"b3_series": B3_SOURCE, "documental": DOCUMENTAL_SOURCE, "opa_cash_exit": OPA_SOURCE, "suspend": None}
+CORRECTION_TYPES = {"b3_series": B3_SOURCE, "documental": DOCUMENTAL_SOURCE, "opa_cash_exit": OPA_SOURCE, "suspend": None,
+                    "succession_documental": SUCCESSION_SOURCE}  # v11.1: window crossing a documented code succession
 SUSPENDED_STATUS = "suspended_by_review"
 REASONS = ["on_selected", "pn_fallback", "unit_fallback", "below_threshold", "history_incomplete", "no_yahoo_series", "no_listed_candidate"]
 
@@ -276,6 +281,9 @@ def _apply_typed(returns, corrections, source=None, strict=True):
     ignored, the observed price of an asset distributed in a spin-off, the observed price of subscription
     rights), with B3 volume at both ends. ``opa_cash_exit``: the exit value is the cash paid in a tender
     offer for the delisted share (held until the window's exit); B3 volume is required at entry only.
+    ``succession_documental`` (v11.1): a window whose instrument code is succeeded inside it (documented
+    conversion of the same company's share); entry on the old code, exit on the new one times the documented
+    ratio, cash events added, B3 volume at both ends.
     Every typed row must carry the window's own entry and exit dates and its evidence; the provider return
     need not exist. Replaced rows take the type's price source and are marked traded and observed.
     """
@@ -311,7 +319,7 @@ def _apply_typed(returns, corrections, source=None, strict=True):
         positive = pl.all_horizontal([p.is_finite() & (p > 0) for p in [pl.col("_c_entry_adjusted"), pl.col("_c_exit_adjusted")]])
         checks |= {"preços positivos": ~replace | positive,
                    "volume B3 na entrada": ~replace | (pl.col("_c_entry_volume") > 0),
-                   "volume B3 na saída": (kind != "documental") | (pl.col("_c_exit_volume") > 0)}
+                   "volume B3 na saída": ~kind.is_in(["documental", "succession_documental"]) | (pl.col("_c_exit_volume") > 0)}
         if "_c_return" in rows.columns:
             ratio = pl.col("_c_exit_adjusted") / pl.col("_c_entry_adjusted") - 1
             checks["retorno igual à razão dos valores"] = ~replace | ((pl.col("_c_return") - ratio).abs() <= 1e-9 * (1 + ratio.abs()))
@@ -439,7 +447,7 @@ def load_candidates(path):
     return c
 
 
-def yahoo_liquidity(candidates, prices, calendar, dates, policy):
+def yahoo_liquidity(candidates, prices, calendar, dates, policy, volume_basis="yahoo_close_times_shares"):
     """Liquidity of every candidate valid at each formation date, from provider bars.
 
     Window: one year before the formation date up to the day before it (``year_before``),
@@ -448,6 +456,8 @@ def yahoo_liquidity(candidates, prices, calendar, dates, policy):
     traded / expected; coverage = covered / expected; full history = validity starts on or
     before the window start (left-censored listings may start at the first provider bar);
     mean daily volume = close x provider volume averaged over expected sessions (R$).
+    An optional ``liquidity_from`` column (v11.1, code successions) starts the history earlier
+    than the listing validity; ``volume_basis`` only labels the volume measure.
     """
     minimum_presence, minimum_coverage = policy.get("minimum_presence", 0.95), policy.get("minimum_coverage", 1.0)
     days = calendar.select("date").sort("date").with_row_index("idx").with_columns(pl.col("idx").cast(pl.Int64))
@@ -469,9 +479,10 @@ def yahoo_liquidity(candidates, prices, calendar, dates, policy):
             .filter((pl.col("valid_from") <= pl.col("formation_date")) & (pl.col("valid_to").is_null() | (pl.col("valid_to") >= pl.col("formation_date"))))
             .join(first_bar, on="provider_symbol", how="left"))
     use_first = bool(policy.get("left_censored_uses_yahoo_first_bar", True))
+    start = pl.coalesce("liquidity_from", "valid_from") if "liquidity_from" in rows.columns else pl.col("valid_from")
     rows = rows.with_columns(
         pl.when(pl.lit(use_first) & pl.col("left_censored") & pl.col("yahoo_first_bar").is_not_null())
-        .then(pl.min_horizontal("valid_from", "yahoo_first_bar")).otherwise(pl.col("valid_from")).alias("effective_from"))
+        .then(pl.min_horizontal(start, "yahoo_first_bar")).otherwise(start).alias("effective_from"))
     rows = rows.with_columns(pl.max_horizontal("window_start", "effective_from").alias("_lo"),
                              pl.when(pl.col("valid_to").is_null()).then(pl.col("window_end")).otherwise(pl.min_horizontal("window_end", "valid_to")).alias("_hi"))
     lookup = days.select(pl.col("date").alias("_key"), "idx").sort("_key")
@@ -498,7 +509,7 @@ def yahoo_liquidity(candidates, prices, calendar, dates, policy):
     rows = rows.with_columns(
         (pl.col("calculable") & pl.col("full_history") & (pl.col("presence") >= minimum_presence)
          & (pl.col("coverage_fraction") >= minimum_coverage)).fill_null(False).alias("liquidity_95"),
-        pl.lit("yahoo_close_times_shares").alias("volume_basis"),
+        pl.lit(volume_basis).alias("volume_basis"),
         pl.col("effective_from").cast(pl.String).alias("occurrence_start"),
         pl.when(pl.col("valid_to").is_null()).then(pl.col("yahoo_last_bar")).otherwise(pl.col("valid_to")).cast(pl.String).alias("occurrence_end"),
         pl.col("window_start").cast(pl.String), pl.col("window_end").cast(pl.String))
@@ -595,8 +606,43 @@ def b3_liquidity_prices(prices, volumes):
             .drop("_v"))
 
 
+SUCCESSION_COLUMNS = ["company_id", "provider_symbol", "predecessor_symbol", "succession_date"]
+
+
+def liquidity_successions(candidates, prices, successions):
+    """Same-company code successions without a session between the codes (v11.1, inputs.liquidity_successions), for the
+    liquidity measures only. Before the succession date the successor symbol is measured on its predecessor's sessions
+    (coverage, B3 volume), whatever the successor's own earlier bars, and its history starts at the predecessor's validity
+    (``liquidity_from``, left censoring of the predecessor). The listing validity that selects the instrument, the prices,
+    endpoints and returns are not touched. Returns the candidates and the liquidity prices."""
+    s = successions.select(SUCCESSION_COLUMNS).with_columns(pl.col("succession_date").cast(pl.String).str.to_date())
+    if s.select("provider_symbol").is_duplicated().any() or set(s["provider_symbol"]) & set(s["predecessor_symbol"]):
+        raise ValueError("Sucessão repetida ou encadeada para o mesmo símbolo")
+    successor = candidates.join(s, on=["company_id", "provider_symbol"], how="inner")
+    if successor.select("provider_symbol").n_unique() != s.height or (successor["valid_from"] != successor["succession_date"]).any():
+        raise ValueError("Sucessor sem candidato da mesma companhia com validade a partir da data da sucessão")
+    old = (candidates.join(s.select("company_id", pl.col("predecessor_symbol").alias("provider_symbol"), "succession_date"), on=["company_id", "provider_symbol"])
+           .filter(pl.col("valid_from") < pl.col("succession_date")))
+    if old.select("provider_symbol").n_unique() != s.height or (old["valid_to"].is_null() | (old["valid_to"] >= old["succession_date"])).any():
+        raise ValueError("Antecessor sem candidato da mesma companhia encerrado antes da sucessão")
+    start = old.group_by("provider_symbol").agg(pl.col("valid_from").min().alias("liquidity_from"),
+                                                 pl.col("left_censored").sort_by("valid_from").first().alias("_censored"))
+    start = s.join(start.rename({"provider_symbol": "predecessor_symbol"}), on="predecessor_symbol").select("provider_symbol", "liquidity_from", "_censored")
+    out = candidates.join(start, on="provider_symbol", how="left").with_columns(
+        pl.when(pl.col("liquidity_from").is_not_null()).then(pl.col("_censored")).otherwise(pl.col("left_censored")).alias("left_censored")).drop("_censored")
+    cut = s.select("provider_symbol", "succession_date")
+    own = prices.join(cut, on="provider_symbol", how="left").filter(pl.col("succession_date").is_null() | (pl.col("date") >= pl.col("succession_date")))
+    borrowed = (prices.join(cut.join(s.select("provider_symbol", "predecessor_symbol"), on="provider_symbol")
+                        .rename({"provider_symbol": "_successor", "predecessor_symbol": "provider_symbol"}), on="provider_symbol")
+                .filter(pl.col("date") < pl.col("succession_date")).with_columns(pl.col("_successor").alias("provider_symbol")).drop("_successor"))
+    if borrowed.filter(pl.col("adjusted_close").is_not_null()).select("provider_symbol").n_unique() != s.height:
+        raise ValueError("Sucessão sem pregões do antecessor antes da data da sucessão")
+    return out, pl.concat([own, borrowed.select(own.columns)]).drop("succession_date")
+
+
 def assemble(panel, prices, dates, maximum_age_days, minimum_symbols, sources=None, candidates=None, policy=None, benchmark_symbol=None, extras=None,
-             flag_horizon=False, risk_free=None, supplementary=None, corrections=None, correction_source=None, liquidity_volumes=None):
+             flag_horizon=False, risk_free=None, supplementary=None, corrections=None, correction_source=None, liquidity_volumes=None,
+             successions=None, label_volume_basis=False):
     benchmark = None
     if benchmark_symbol:
         benchmark = prices.filter(pl.col("provider_symbol") == benchmark_symbol)
@@ -616,7 +662,16 @@ def assemble(panel, prices, dates, maximum_age_days, minimum_symbols, sources=No
         # Instrument and liquidity measured at the formation date from provider bars; the
         # statement-time attributes of the v10d panel stay under a v10d_ prefix.
         liquidity_prices = prices if liquidity_volumes is None else b3_liquidity_prices(prices, liquidity_volumes)
-        measures = yahoo_liquidity(candidates, liquidity_prices, calendar, dates, policy or {})
+        liquidity_candidates = candidates
+        if successions is not None:
+            liquidity_candidates, liquidity_prices = liquidity_successions(candidates, liquidity_prices, successions)
+            if extras is not None:  # bars borrowed from each predecessor, for the manifest
+                borrowed = (liquidity_prices.join(successions.select("provider_symbol", pl.col("succession_date").cast(pl.String).str.to_date().alias("_d")),
+                                                  on="provider_symbol").filter(pl.col("date") < pl.col("_d")).group_by("provider_symbol").len())
+                extras["successions"] = [dict(r, predecessor_bars=borrowed.filter(pl.col("provider_symbol") == r["provider_symbol"])["len"].sum())
+                                         for r in successions.select(SUCCESSION_COLUMNS).with_columns(pl.col("succession_date").cast(pl.String)).to_dicts()]
+        basis = "b3_cotahist_financial_volume" if label_volume_basis and liquidity_volumes is not None else "yahoo_close_times_shares"
+        measures = yahoo_liquidity(liquidity_candidates, liquidity_prices, calendar, dates, policy or {}, volume_basis=basis)
         selection = select_instruments(measures, formation.select(KEY), policy or {})
         collide = [c for c in formation.columns if c in set(selection.columns) - set(KEY)] + ["instrument_carried_from"]
         formation = formation.rename({c: "v10d_" + c for c in dict.fromkeys(MARKET + collide)}).join(selection, on=KEY, how="left", validate="1:1")
@@ -662,7 +717,7 @@ def execute(config_path):
     if (out / "manifest.json").exists():
         raise ValueError("Output exists; choose a new directory")
     inputs = {k: resolve(cfg["inputs"][k]) for k in ["panel", "prices", "sources", "candidates", "risk_free", "supplementary_prices", "return_corrections",
-                                                     "liquidity_volumes"]
+                                                     "liquidity_volumes", "liquidity_successions"]
               if k in cfg["inputs"]}
     panel = pl.read_parquet(inputs["panel"])
     prices = pl.read_parquet(inputs["prices"])
@@ -686,7 +741,10 @@ def execute(config_path):
                                          flag_horizon=bool(cfg.get("flag_beyond_panel_horizon")),
                                          risk_free=(pl.read_parquet(inputs["risk_free"]).rename({cfg["risk_free_rate_column"]: "rate"}) if "risk_free" in inputs else None),
                                          supplementary=supplementary, corrections=corrections, correction_source=correction_source,
-                                         liquidity_volumes=pl.read_parquet(inputs["liquidity_volumes"]) if "liquidity_volumes" in inputs else None)
+                                         liquidity_volumes=pl.read_parquet(inputs["liquidity_volumes"]) if "liquidity_volumes" in inputs else None,
+                                         successions=(pl.read_csv(inputs["liquidity_successions"], infer_schema_length=0)
+                                                      if "liquidity_successions" in inputs else None),
+                                         label_volume_basis=bool(cfg.get("liquidity_volume_basis_label")))
     out.mkdir(parents=True)
     merged.write_parquet(out / "painel_formacao.parquet", compression="zstd")
     if cfg.get("statement_fallback"):
@@ -735,6 +793,7 @@ def execute(config_path):
                   if cfg.get("flag_beyond_panel_horizon") else {}),
                **({"return_corrections_applied": int(merged["return_correction_3m"].is_not_null().sum())} if corrections is not None else {}),
                **({"liquidity_volume_source": "b3_cotahist_financial_volume (inputs.liquidity_volumes)"} if "liquidity_volumes" in inputs else {}),
+               **({"liquidity_successions": extras["successions"]} if "successions" in extras else {}),
                **({"return_corrections_by_type": merged.filter(pl.col("return_correction_type_3m").is_not_null()).group_by("return_correction_type_3m").len()
                    .sort("return_correction_type_3m").to_dicts()} if corrections is not None and "correction_type" in corrections.columns else {}),
                "config": cfg, "inputs": {str(p): compute_file_sha256(p) for p in inputs.values()}, "code": compute_file_sha256(Path(__file__))}

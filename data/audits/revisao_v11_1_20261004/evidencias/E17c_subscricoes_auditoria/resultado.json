@@ -1,0 +1,1790 @@
+{
+ "tema": "E17c",
+ "titulo": "Subscrições, direitos de prioridade e cisões sem decisão na base v11 e as janelas da auditoria independente",
+ "data": "2026-10-04",
+ "pasta": "data/audits/revisao_v11_1_20261004/evidencias/E17c_subscricoes_auditoria",
+ "insumo": "data/audits/revisao_v11_1_20261004/triagem/janelas_triagem.csv (grupo subscricao, 10 janelas) e IFCM3 2025-09-30 (grupo acoes, com subscrição); evidência inicial da auditoria em data/audits/auditoria_independente_v11_20261004",
+ "criterios": {
+  "regra": "E10 (LEIA_ME, decidir.py, verificacao.json) e contraponto 4 do PLANO_V11: só preço observado do direito",
+  "retorno": "(saída bruta × ações acumuladas + proventos da B3 em caixa + direitos por ação antiga × fechamento observado do direito no último pregão até a saída) ÷ entrada bruta − 1",
+  "condicoes": [
+   "direito negociou até a saída",
+   "preço fora do piso (um tique com banda acima de 1 pp é cotação censurada)",
+   "proporção documentada no RAD/CVM",
+   "regra iii do E04 (um tique × proporção ÷ véspera <= p95 do |retorno anormal| diário)",
+   "nenhuma outra quebra sem valor na janela"
+  ],
+  "bonus": "bônus de subscrição entregues só a quem subscreve ficam fora",
+  "prioridade": "prioridade intransferível: retorno passivo pelo preço bruto (precedente E16-13)",
+  "decisao": "documental (reconstruído, diferença > 1 pp), manter (<= 1 pp, rótulo concordante), suspender (piso com banda > 1 pp, ou não reconstruível com fator teórico do Yahoo); manter com alerta se não reconstruível sem piso e o Yahoo não ajusta",
+  "piso": "ressalva (a) da verificação do E10, adotada na v11 (LEIA_ME da revisão v11: '82 suspensas, inclusive a regra do piso')"
+ },
+ "resumo": {
+  "janelas": 11,
+  "por_decisao": {
+   "documental": 3,
+   "manter": 4,
+   "suspender": 4
+  },
+  "por_ramo": {
+   "direito_no_piso_banda_maior_1pp": 4,
+   "reconstruida_documental": 3,
+   "reconstruida_manter": 4
+  },
+  "correcoes": 7,
+  "correcoes_por_tipo": {
+   "suspend": 4,
+   "documental": 3
+  },
+  "subscricao_banda_maior_1pp": [
+   "E17c-05"
+  ],
+  "documentos": 45
+ },
+ "itens": [
+  {
+   "id": "E17c-01",
+   "company_id": "BR_CVM_020702",
+   "ticker": "VIVR3",
+   "data_formacao": "2013-06-30",
+   "provider_symbol": "VIVR3.SA",
+   "janela": [
+    "2013-07-01",
+    "2013-09-30"
+   ],
+   "decisao": "suspender",
+   "ramo": "direito_no_piso_banda_maior_1pp",
+   "achado": "2013-08-07 VIVR11 (BRVIVRD01M17, debênture conversível (DIR DEB)): 0,37278996 por ação; último fechamento até a saída R$ 0,01 em 2013-08-29 (11 pregões, 113 negócios), no preço mínimo (um tique) | tique×proporção÷véspera 1,553% vs p95 9,70% (250 pregões): regra iii ok; banda de um tique 1,3807 pp; direito no piso: preço mínimo com banda de 1,3807 pp, acima de 1 pp (cotação censurada); Yahoo yahoo_sem_ajuste (log -1,254e-08) | não reconstruível (piso); faixa do retorno entre -11,1111% (direito a zero) e -9,7304% (direito a um tique); Yahoo -11,1111%",
+   "valor_original": -0.11111109252987472,
+   "valor_proposto": null,
+   "rotulo_atual": "sem_comparacao_b3_quebra",
+   "rotulo_sugerido": "suspenso (return_status suspended_by_review; sai da base)",
+   "subscricao_banda_maior_1pp": false,
+   "data_disponibilidade_evidencia": "2013-08-29",
+   "retorno_conhecido_em": "2013-09-30",
+   "evidencias": {
+    "pontas": {
+     "entrada": {
+      "data": "2013-07-01",
+      "fechamento_bruto": 0.27,
+      "volume_financeiro": 117497.0,
+      "negocios": 78,
+      "fonte": "COTAHIST_A2013.ZIP:189196 (sha256 b6dfb0d73181a60c)"
+     },
+     "saida": {
+      "data": "2013-09-30",
+      "fechamento_bruto": 0.24,
+      "volume_financeiro": 513572.0,
+      "negocios": 114,
+      "fonte": "COTAHIST_A2013.ZIP:288357 (sha256 b6dfb0d73181a60c)"
+     }
+    },
+    "acoes_por_acao_inicial": 1.0,
+    "razoes": [],
+    "proventos_por_acao_inicial": 0.0,
+    "proventos": [],
+    "valor_direitos_por_acao_inicial": 0.0037278996,
+    "quebras_serie_b3": [
+     {
+      "data": "2013-08-07",
+      "motivo": "spinoff_or_subscription",
+      "marcas": "S",
+      "explicacao": "subscrição documentada"
+     }
+    ],
+    "eventos": [
+     {
+      "data_ex": "2013-08-07",
+      "tipo": "subscricao",
+      "evento": "direito de preferência a debêntures conversíveis em ações (4ª emissão, VN R$ 1,00, subscrição ao par), negociável",
+      "nota": "Unidade do direito: uma debênture por direito (a COTAHIST cota o VIVR11 com fator 1); a B3 não registra o evento no suplemento.",
+      "yahoo_log_fator_ex": -1.2542334471950184e-08,
+      "yahoo_tratamento": "yahoo_sem_ajuste",
+      "fechamento_vespera": 0.24,
+      "data_vespera": "2013-08-06",
+      "documentos": [
+       {
+        "protocolo": "389189",
+        "arquivo": "fontes/VIVR3_2013-08-07_2013-08-06_389189_Aviso_aos_Acio_Emiss_o_de_Deb_ntures_Convers.pdf",
+        "sha256": "aa171bae00b3682769841c3e8b9720c34709085ea0b1d00e21e9a57602dc6c67",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=389189&numSequencia=0&numVersao=0",
+        "data_disponibilidade": "2013-08-06",
+        "consultado_em": "2026-10-05T01:37:59Z",
+        "trecho": "para cada 1 (uma) Ação detida, o Acionista terá Direito de Preferência na subscrição de 0,37278996 Debêntures"
+       },
+       {
+        "protocolo": "389189",
+        "arquivo": "fontes/VIVR3_2013-08-07_2013-08-06_389189_Aviso_aos_Acio_Emiss_o_de_Deb_ntures_Convers.pdf",
+        "sha256": "aa171bae00b3682769841c3e8b9720c34709085ea0b1d00e21e9a57602dc6c67",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=389189&numSequencia=0&numVersao=0",
+        "data_disponibilidade": "2013-08-06",
+        "consultado_em": "2026-10-05T01:37:59Z",
+        "trecho": "negociadas sem o Direito de Preferência (ex- subscrição) a partir de 7 de agosto de 2013"
+       },
+       {
+        "protocolo": "389189",
+        "arquivo": "fontes/VIVR3_2013-08-07_2013-08-06_389189_Aviso_aos_Acio_Emiss_o_de_Deb_ntures_Convers.pdf",
+        "sha256": "aa171bae00b3682769841c3e8b9720c34709085ea0b1d00e21e9a57602dc6c67",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=389189&numSequencia=0&numVersao=0",
+        "data_disponibilidade": "2013-08-06",
+        "consultado_em": "2026-10-05T01:37:59Z",
+        "trecho": "Os Acionistas poderão negociar seus Direitos de Preferência"
+       },
+       {
+        "protocolo": "389189",
+        "arquivo": "fontes/VIVR3_2013-08-07_2013-08-06_389189_Aviso_aos_Acio_Emiss_o_de_Deb_ntures_Convers.pdf",
+        "sha256": "aa171bae00b3682769841c3e8b9720c34709085ea0b1d00e21e9a57602dc6c67",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=389189&numSequencia=0&numVersao=0",
+        "data_disponibilidade": "2013-08-06",
+        "consultado_em": "2026-10-05T01:37:59Z",
+        "trecho": "será de R$1,00 (um real)"
+       }
+      ],
+      "direitos": [
+       {
+        "ticker": "VIVR11",
+        "isin": "BRVIVRD01M17",
+        "por_acao": 0.37278996,
+        "objeto": "debênture conversível (DIR DEB)",
+        "negociou_ate_saida": true,
+        "ticker_cotahist": "VIVR11",
+        "especificacao": "DIR DEB NM",
+        "fechamento": 0.01,
+        "data_fechamento": "2013-08-29",
+        "fator_cotacao": 1,
+        "tique": 0.01,
+        "no_piso": true,
+        "banda_um_tique_pp": 1.3807035555555556,
+        "pregoes_ate_saida": 11,
+        "negocios_ate_saida": 113,
+        "primeiro_pregao": "2013-08-07",
+        "ultimo_pregao": "2013-08-29",
+        "ainda_negocia_na_saida": false,
+        "fonte": "COTAHIST_A2013.ZIP:255775 (sha256 b6dfb0d73181a60c)"
+       }
+      ],
+      "acoes_por_acao_inicial_no_ex": 1.0,
+      "direitos_por_acao_inicial": [
+       0.37278996
+      ],
+      "valor_direitos_por_acao_inicial": 0.0037278996,
+      "tique_x_proporcao_sobre_vespera": 0.015532915000000001,
+      "ruido_p95": 0.09701444409973142,
+      "ruido_pregoes": 250,
+      "banda_um_tique_pp": 1.3807035555555556,
+      "banda_no_piso_pp": 1.3807035555555556,
+      "direito_no_piso": true,
+      "condicoes": {
+       "direito_negociou_ate_saida": true,
+       "preco_fora_do_piso": false,
+       "proporcao_documentada": true,
+       "regra_iii": true
+      },
+      "b3_percentual": null
+     }
+    ],
+    "retorno_sem_direito": -0.11111111111111116,
+    "retorno_direito_um_tique": -0.09730407555555565,
+    "calculo": "entrada R$ 0,27 (2013-07-01, COTAHIST COTAHIST_A2013.ZIP linha 189196, volume R$ 117497); saída 1 × R$ 0,24 (2013-09-30, linha 288357, volume R$ 513572) (direito no piso: sem valor certificado; ver a faixa)",
+    "correction_type": "suspend"
+   }
+  },
+  {
+   "id": "E17c-02",
+   "company_id": "BR_CVM_023310",
+   "ticker": "CVCB3",
+   "data_formacao": "2023-03-31",
+   "provider_symbol": "CVCB3.SA",
+   "janela": [
+    "2023-04-03",
+    "2023-06-30"
+   ],
+   "decisao": "documental",
+   "ramo": "reconstruida_documental",
+   "achado": "2023-06-14: prioridade intransferível (sem direito negociável), bônus só para subscritores; o Yahoo embute fator 1,08583 no dia (yahoo_fator_teorico) | retorno passivo pelo preço bruto 17,7852% contra Yahoo 27,8944% (-10,1092 pp)",
+   "valor_original": 0.278944288546096,
+   "valor_proposto": 0.1778523489932886,
+   "rotulo_atual": "divergente_inconclusivo",
+   "rotulo_sugerido": "corrigido_documental",
+   "subscricao_banda_maior_1pp": false,
+   "data_disponibilidade_evidencia": "2023-06-27",
+   "retorno_conhecido_em": "2023-06-30",
+   "evidencias": {
+    "pontas": {
+     "entrada": {
+      "data": "2023-04-03",
+      "fechamento_bruto": 2.98,
+      "volume_financeiro": 50465998.0,
+      "negocios": 7443,
+      "fonte": "COTAHIST_A2023.ZIP:103607 (sha256 ad1603788d78aaa1)"
+     },
+     "saida": {
+      "data": "2023-06-30",
+      "fechamento_bruto": 3.51,
+      "volume_financeiro": 59874113.0,
+      "negocios": 11137,
+      "fonte": "COTAHIST_A2023.ZIP:203979 (sha256 ad1603788d78aaa1)"
+     }
+    },
+    "acoes_por_acao_inicial": 1.0,
+    "razoes": [],
+    "proventos_por_acao_inicial": 0.0,
+    "proventos": [],
+    "valor_direitos_por_acao_inicial": 0.0,
+    "quebras_serie_b3": [],
+    "eventos": [
+     {
+      "data_ex": "2023-06-14",
+      "tipo": "prioridade_intransferivel",
+      "evento": "oferta pública primária com exclusão do direito de preferência e prioridade intransferível (bônus só para subscritores)",
+      "nota": "Sem direito negociável e sem ativo entregue a quem não subscreveu: o retorno do acionista é o passivo pelo preço bruto.",
+      "yahoo_log_fator_ex": 0.0823422662270646,
+      "yahoo_tratamento": "yahoo_fator_teorico",
+      "fechamento_vespera": 4.18,
+      "data_vespera": "2023-06-13",
+      "documentos": [
+       {
+        "protocolo": "1113621",
+        "arquivo": "fontes/CVCB3_2023-06-14_2023-06-15_1113621_Fato_Relevante_Fato_Relevante_Oferta_P_blica.pdf",
+        "sha256": "6a9782e997fa17fe46ff2ab4912cc929df31e99bb118308b22144753cb1850c0",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1113621&numSequencia=638350&numVersao=1",
+        "data_disponibilidade": "2023-06-15",
+        "consultado_em": "2026-10-05T01:38:05Z",
+        "trecho": "Não será admitida a negociação ou cessão, total ou parcial, dos Direitos de Prioridade a quaisquer terceiros, incluindo entre os próprios Acionistas"
+       },
+       {
+        "protocolo": "1113621",
+        "arquivo": "fontes/CVCB3_2023-06-14_2023-06-15_1113621_Fato_Relevante_Fato_Relevante_Oferta_P_blica.pdf",
+        "sha256": "6a9782e997fa17fe46ff2ab4912cc929df31e99bb118308b22144753cb1850c0",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1113621&numSequencia=638350&numVersao=1",
+        "data_disponibilidade": "2023-06-15",
+        "consultado_em": "2026-10-05T01:38:05Z",
+        "trecho": "Primeira Data de Corte 13 de junho de 2023"
+       },
+       {
+        "protocolo": "1113621",
+        "arquivo": "fontes/CVCB3_2023-06-14_2023-06-15_1113621_Fato_Relevante_Fato_Relevante_Oferta_P_blica.pdf",
+        "sha256": "6a9782e997fa17fe46ff2ab4912cc929df31e99bb118308b22144753cb1850c0",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1113621&numSequencia=638350&numVersao=1",
+        "data_disponibilidade": "2023-06-15",
+        "consultado_em": "2026-10-05T01:38:05Z",
+        "trecho": "Data do crédito dos Bônus de Subscrição nas contas de custódia dos subscritores"
+       },
+       {
+        "protocolo": "1116010",
+        "arquivo": "fontes/CVCB3_2023-06-14_2023-06-23_1116010_Fato_Relevante_Precifica_o_da_oferta_p_blica.pdf",
+        "sha256": "9922885d6d799beaac1797a2a2cb2bd544bd3665d8a5e9241ce99f85fbd234d7",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1116010&numSequencia=640739&numVersao=1",
+        "data_disponibilidade": "2023-06-23",
+        "consultado_em": "2026-10-05T01:38:11Z",
+        "trecho": "foram atribuídos como vantagem adicional aos subscritores das Ações, na proporção de 1 (um) bônus de subscrição para cada 2 (duas) Ações subscritas"
+       },
+       {
+        "protocolo": "B3:061/2023-VNC",
+        "arquivo": "fontes/CVCB3_2023-06-14_2023-06-27_B3_B3_Comunicado_Externo_061_2023_VNC_27_06.pdf",
+        "sha256": "9af2f7d57ada4acbbb758cab2a1acb3c0a9f1adec6e90dd39b48dcd66db4cc72",
+        "url": "https://www.b3.com.br/data/files/FB/43/16/80/5CDF8810C7AB8988AC094EA8/CE%20061-2023-VNC%20Evento%20Corporativo%20de%20Atualiza%C3%A7%C3%A3o%20para%20CVCB3_PT.pdf",
+        "data_disponibilidade": "2023-06-27",
+        "consultado_em": "2026-10-05T01:42:15Z",
+        "trecho": "A atualização é um procedimento interno e não gera impacto financeiro para os investidores nem altera o preço dos ativos mencionados"
+       }
+      ],
+      "direitos": []
+     }
+    ],
+    "retorno_sem_direito": 0.1778523489932886,
+    "retorno_direito_um_tique": null,
+    "calculo": "entrada R$ 2,98 (2023-04-03, COTAHIST COTAHIST_A2023.ZIP linha 103607, volume R$ 50465998); saída 1 × R$ 3,51 (2023-06-30, linha 203979, volume R$ 59874113)",
+    "correction_type": "documental"
+   }
+  },
+  {
+   "id": "E17c-03",
+   "company_id": "BR_CVM_025496",
+   "ticker": "JALL3",
+   "data_formacao": "2023-06-30",
+   "provider_symbol": "JALL3.SA",
+   "janela": [
+    "2023-07-03",
+    "2023-10-02"
+   ],
+   "decisao": "manter",
+   "ramo": "reconstruida_manter",
+   "achado": "2023-08-21 JALL1 (BRJALLD01OR5, ação ordinária): 0,03168254 por ação; último fechamento até a saída R$ 2,97 em 2023-09-14 (18 pregões, 3885 negócios) | tique×proporção÷véspera 0,005% vs p95 4,05% (250 pregões): regra iii ok; banda de um tique 0,0041 pp; Yahoo yahoo_fator_teorico (log 0,002449) | reconstruído 21,0027% contra Yahoo 20,2677% (+0,7349 pp)",
+   "valor_original": 0.2026773550364951,
+   "valor_proposto": 0.2026773550364951,
+   "rotulo_atual": "sem_comparacao_b3_quebra",
+   "rotulo_sugerido": "concordante",
+   "subscricao_banda_maior_1pp": false,
+   "data_disponibilidade_evidencia": "2023-09-14",
+   "retorno_conhecido_em": "2023-10-02",
+   "evidencias": {
+    "pontas": {
+     "entrada": {
+      "data": "2023-07-03",
+      "fechamento_bruto": 7.65,
+      "volume_financeiro": 8145030.0,
+      "negocios": 4772,
+      "fonte": "COTAHIST_A2023.ZIP:1147268 (sha256 ad1603788d78aaa1)"
+     },
+     "saida": {
+      "data": "2023-10-02",
+      "fechamento_bruto": 8.72,
+      "volume_financeiro": 9529130.0,
+      "negocios": 4159,
+      "fonte": "COTAHIST_A2023.ZIP:1253090 (sha256 ad1603788d78aaa1)"
+     }
+    },
+    "acoes_por_acao_inicial": 1.0,
+    "razoes": [],
+    "proventos_por_acao_inicial": 0.44260702986,
+    "proventos": [
+     "2023-08-01: R$ 0,4426070299 por ação (DIVIDENDO)"
+    ],
+    "valor_direitos_por_acao_inicial": 0.09409714380000002,
+    "quebras_serie_b3": [
+     {
+      "data": "2023-08-21",
+      "motivo": "spinoff_or_subscription",
+      "marcas": "S",
+      "explicacao": "subscrição documentada"
+     }
+    ],
+    "eventos": [
+     {
+      "data_ex": "2023-08-21",
+      "tipo": "subscricao",
+      "evento": "aumento de capital privado com direito de preferência negociável",
+      "nota": "O dividendo de R$ 0,44260702986 (ex em 01/08/2023, registrado pela B3) entra como caixa.",
+      "yahoo_log_fator_ex": 0.0024494013957220393,
+      "yahoo_tratamento": "yahoo_fator_teorico",
+      "fechamento_vespera": 7.03,
+      "data_vespera": "2023-08-18",
+      "documentos": [
+       {
+        "protocolo": "1135771",
+        "arquivo": "fontes/JALL3_2023-08-21_2023-08-18_1135771_Aviso_aos_Acio_Aumento_de_capital_por_subscri.pdf",
+        "sha256": "b4efdffecf9d784c1247c25d6377e7bb492d07e6af7a049f9449f2b3db76fbcd",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1135771&numSequencia=660500&numVersao=2",
+        "data_disponibilidade": "2023-08-18",
+        "consultado_em": "2026-10-05T01:38:17Z",
+        "trecho": "preferência para subscrever ações na proporção de 0,03168254 nova ação ordinária para cada 1 (uma) Ação"
+       },
+       {
+        "protocolo": "1135771",
+        "arquivo": "fontes/JALL3_2023-08-21_2023-08-18_1135771_Aviso_aos_Acio_Aumento_de_capital_por_subscri.pdf",
+        "sha256": "b4efdffecf9d784c1247c25d6377e7bb492d07e6af7a049f9449f2b3db76fbcd",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1135771&numSequencia=660500&numVersao=2",
+        "data_disponibilidade": "2023-08-18",
+        "consultado_em": "2026-10-05T01:38:17Z",
+        "trecho": "adquiridas a partir do dia 21 de agosto de 2023 (inclusive) não farão jus ao direito de preferência"
+       },
+       {
+        "protocolo": "1135771",
+        "arquivo": "fontes/JALL3_2023-08-21_2023-08-18_1135771_Aviso_aos_Acio_Aumento_de_capital_por_subscri.pdf",
+        "sha256": "b4efdffecf9d784c1247c25d6377e7bb492d07e6af7a049f9449f2b3db76fbcd",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1135771&numSequencia=660500&numVersao=2",
+        "data_disponibilidade": "2023-08-18",
+        "consultado_em": "2026-10-05T01:38:17Z",
+        "trecho": "correspondentes a R$ 0,44260702986 por ação"
+       }
+      ],
+      "direitos": [
+       {
+        "ticker": "JALL1",
+        "isin": "BRJALLD01OR5",
+        "por_acao": 0.03168254,
+        "objeto": "ação ordinária",
+        "negociou_ate_saida": true,
+        "ticker_cotahist": "JALL1",
+        "especificacao": "DIR ORD NM",
+        "fechamento": 2.97,
+        "data_fechamento": "2023-09-14",
+        "fator_cotacao": 1,
+        "tique": 0.01,
+        "no_piso": false,
+        "banda_um_tique_pp": 0.0041415084967320265,
+        "pregoes_ate_saida": 18,
+        "negocios_ate_saida": 3885,
+        "primeiro_pregao": "2023-08-21",
+        "ultimo_pregao": "2023-09-14",
+        "ainda_negocia_na_saida": false,
+        "fonte": "COTAHIST_A2023.ZIP:1233447 (sha256 ad1603788d78aaa1)"
+       }
+      ],
+      "acoes_por_acao_inicial_no_ex": 1.0,
+      "direitos_por_acao_inicial": [
+       0.03168254
+      ],
+      "valor_direitos_por_acao_inicial": 0.09409714380000002,
+      "tique_x_proporcao_sobre_vespera": 4.506762446657184e-05,
+      "ruido_p95": 0.04052228237232992,
+      "ruido_pregoes": 250,
+      "banda_um_tique_pp": 0.0041415084967320265,
+      "banda_no_piso_pp": 0.0,
+      "direito_no_piso": false,
+      "condicoes": {
+       "direito_negociou_ate_saida": true,
+       "preco_fora_do_piso": true,
+       "proporcao_documentada": true,
+       "regra_iii": true
+      },
+      "b3_percentual": 3.168254
+     }
+    ],
+    "retorno_sem_direito": 0.1977264091320261,
+    "retorno_direito_um_tique": 0.19776782421699357,
+    "calculo": "entrada R$ 7,65 (2023-07-03, COTAHIST COTAHIST_A2023.ZIP linha 1147268, volume R$ 8145030); saída 1 × R$ 8,72 (2023-10-02, linha 1253090, volume R$ 9529130) + proventos B3 R$ 0,4426070299 (2023-08-01: R$ 0,4426070299 por ação (DIVIDENDO)) + direitos R$ 0,0940971438 por ação inicial",
+    "correction_type": null
+   }
+  },
+  {
+   "id": "E17c-04",
+   "company_id": "BR_CVM_025682",
+   "ticker": "VVEO3",
+   "data_formacao": "2026-06-30",
+   "provider_symbol": "VVEO3.SA",
+   "janela": [
+    "2026-07-01",
+    "2026-09-30"
+   ],
+   "decisao": "suspender",
+   "ramo": "direito_no_piso_banda_maior_1pp",
+   "achado": "2026-07-02 VVEO1 (BRVVEOD01OR5, ação ordinária): 3,06008793157 por ação; último fechamento até a saída R$ 0,01 em 2026-08-26 (40 pregões, 6531 negócios), no preço mínimo (um tique) | tique×proporção÷véspera 4,372% vs p95 9,72% (250 pregões): regra iii ok; banda de um tique 4,3716 pp; direito no piso: preço mínimo com banda de 4,3716 pp, acima de 1 pp (cotação censurada); Yahoo yahoo_sem_ajuste (log 9,461e-09) | não reconstruível (piso); faixa do retorno entre 12,8571% (direito a zero) e 17,2287% (direito a um tique); Yahoo 12,8571%",
+   "valor_original": 0.12857147844470362,
+   "valor_proposto": null,
+   "rotulo_atual": "sem_comparacao_b3_quebra",
+   "rotulo_sugerido": "suspenso (return_status suspended_by_review; sai da base)",
+   "subscricao_banda_maior_1pp": false,
+   "data_disponibilidade_evidencia": "2026-08-26",
+   "retorno_conhecido_em": "2026-09-30",
+   "evidencias": {
+    "pontas": {
+     "entrada": {
+      "data": "2026-07-01",
+      "fechamento_bruto": 0.7,
+      "volume_financeiro": 1814369.0,
+      "negocios": 1745,
+      "fonte": "COTAHIST_A2026.ZIP:1910449 (sha256 fa9352381318ab50)"
+     },
+     "saida": {
+      "data": "2026-09-30",
+      "fechamento_bruto": 0.79,
+      "volume_financeiro": 603700.0,
+      "negocios": 638,
+      "fonte": "COTAHIST_A2026.ZIP:2026907 (sha256 fa9352381318ab50)"
+     }
+    },
+    "acoes_por_acao_inicial": 1.0,
+    "razoes": [],
+    "proventos_por_acao_inicial": 0.0,
+    "proventos": [],
+    "valor_direitos_por_acao_inicial": 0.030600879315689,
+    "quebras_serie_b3": [
+     {
+      "data": "2026-07-02",
+      "motivo": "spinoff_or_subscription",
+      "marcas": "S",
+      "explicacao": "subscrição documentada"
+     }
+    ],
+    "eventos": [
+     {
+      "data_ex": "2026-07-02",
+      "tipo": "subscricao",
+      "evento": "aumento de capital privado com direito de preferência negociável (prazo de exercício prorrogado até 31/08/2026)",
+      "nota": "Negociação do VVEO1 na B3 de 02/07 a 26/08/2026 (suplemento da B3).",
+      "yahoo_log_fator_ex": 9.46105478370771e-09,
+      "yahoo_tratamento": "yahoo_sem_ajuste",
+      "fechamento_vespera": 0.7,
+      "data_vespera": "2026-07-01",
+      "documentos": [
+       {
+        "protocolo": "1538683",
+        "arquivo": "fontes/VVEO3_2026-07-02_2026-06-26_1538683_Aviso_aos_Acio_Aumento_de_capital_por_subscri.pdf",
+        "sha256": "9d837c273bfa34f48f93191ac457307f55907450a4f19bdfbf247082b4d64482",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1538683&numSequencia=1063389&numVersao=1",
+        "data_disponibilidade": "2026-06-26",
+        "consultado_em": "2026-10-05T01:38:21Z",
+        "trecho": "direito de subscrever até 3,0600879315689 novas ações"
+       },
+       {
+        "protocolo": "1538683",
+        "arquivo": "fontes/VVEO3_2026-07-02_2026-06-26_1538683_Aviso_aos_Acio_Aumento_de_capital_por_subscri.pdf",
+        "sha256": "9d837c273bfa34f48f93191ac457307f55907450a4f19bdfbf247082b4d64482",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1538683&numSequencia=1063389&numVersao=1",
+        "data_disponibilidade": "2026-06-26",
+        "consultado_em": "2026-10-05T01:38:21Z",
+        "trecho": "A partir de 02 de julho de 2026 (inclusive), as ações de emissão da Companhia serão negociadas ex-direitos de subscrição"
+       },
+       {
+        "protocolo": "1556028",
+        "arquivo": "fontes/VVEO3_2026-07-02_2026-08-11_1556028_Aviso_aos_Acio_Prorroga_o_do_Prazo_do_Aumento.pdf",
+        "sha256": "157aa458d18999828074b4f3e6940dba824940e8d4f686d2cc46806248f4cbb5",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1556028&numSequencia=1080734&numVersao=1",
+        "data_disponibilidade": "2026-08-11",
+        "consultado_em": "2026-10-05T01:38:23Z",
+        "trecho": "passa a se encerrar em 31 de agosto de 2026 (inclusive)"
+       }
+      ],
+      "direitos": [
+       {
+        "ticker": "VVEO1",
+        "isin": "BRVVEOD01OR5",
+        "por_acao": 3.0600879315689,
+        "objeto": "ação ordinária",
+        "negociou_ate_saida": true,
+        "ticker_cotahist": "VVEO1",
+        "especificacao": "DIR ORD NM",
+        "fechamento": 0.01,
+        "data_fechamento": "2026-08-26",
+        "fator_cotacao": 1,
+        "tique": 0.01,
+        "no_piso": true,
+        "banda_um_tique_pp": 4.371554187955572,
+        "pregoes_ate_saida": 40,
+        "negocios_ate_saida": 6531,
+        "primeiro_pregao": "2026-07-02",
+        "ultimo_pregao": "2026-08-26",
+        "ainda_negocia_na_saida": false,
+        "fonte": "COTAHIST_A2026.ZIP:1982750 (sha256 fa9352381318ab50)"
+       }
+      ],
+      "acoes_por_acao_inicial_no_ex": 1.0,
+      "direitos_por_acao_inicial": [
+       3.0600879315689
+      ],
+      "valor_direitos_por_acao_inicial": 0.030600879315689,
+      "tique_x_proporcao_sobre_vespera": 0.04371554187955572,
+      "ruido_p95": 0.09718757834038698,
+      "ruido_pregoes": 250,
+      "banda_um_tique_pp": 4.371554187955572,
+      "banda_no_piso_pp": 4.371554187955572,
+      "direito_no_piso": true,
+      "condicoes": {
+       "direito_negociou_ate_saida": true,
+       "preco_fora_do_piso": false,
+       "proporcao_documentada": true,
+       "regra_iii": true
+      },
+      "b3_percentual": 306.00879315689
+     }
+    ],
+    "retorno_sem_direito": 0.12857142857142878,
+    "retorno_direito_um_tique": 0.1722869704509844,
+    "calculo": "entrada R$ 0,7 (2026-07-01, COTAHIST COTAHIST_A2026.ZIP linha 1910449, volume R$ 1814369); saída 1 × R$ 0,79 (2026-09-30, linha 2026907, volume R$ 603700) (direito no piso: sem valor certificado; ver a faixa)",
+    "correction_type": "suspend"
+   }
+  },
+  {
+   "id": "E17c-05",
+   "company_id": "BR_CVM_025747",
+   "ticker": "IFCM3",
+   "data_formacao": "2024-12-31",
+   "provider_symbol": "IFCM3.SA",
+   "janela": [
+    "2025-01-02",
+    "2025-03-31"
+   ],
+   "decisao": "documental",
+   "ramo": "reconstruida_documental",
+   "achado": "2025-03-31 IFCM1 (BRIFCMD03OR9, ação ordinária): 0,85529442303 por ação; último fechamento até a saída R$ 0,04 em 2025-03-31 (1 pregão, 674 negócios) | tique×proporção÷véspera 7,775% vs p95 17,95% (250 pregões): regra iii ok; banda de um tique 14,2549 pp; Yahoo yahoo_fator_teorico (log 0,1835) | reconstruído 140,3530% contra Yahoo 120,2565% (+20,0964 pp)",
+   "valor_original": 1.2025652334148638,
+   "valor_proposto": 1.4035296153533339,
+   "rotulo_atual": "sem_comparacao_b3_quebra",
+   "rotulo_sugerido": "corrigido_documental",
+   "subscricao_banda_maior_1pp": true,
+   "data_disponibilidade_evidencia": "2025-03-31",
+   "retorno_conhecido_em": "2025-03-31",
+   "evidencias": {
+    "pontas": {
+     "entrada": {
+      "data": "2025-01-02",
+      "fechamento_bruto": 0.06,
+      "volume_financeiro": 289621.0,
+      "negocios": 808,
+      "fonte": "COTAHIST_A2025.ZIP:4890 (sha256 6cc0ad851c8f605c)"
+     },
+     "saida": {
+      "data": "2025-03-31",
+      "fechamento_bruto": 0.11,
+      "volume_financeiro": 16293322.0,
+      "negocios": 5361,
+      "fonte": "COTAHIST_A2025.ZIP:159019 (sha256 6cc0ad851c8f605c)"
+     }
+    },
+    "acoes_por_acao_inicial": 1.0,
+    "razoes": [],
+    "proventos_por_acao_inicial": 0.0,
+    "proventos": [],
+    "valor_direitos_por_acao_inicial": 0.034211776921200004,
+    "quebras_serie_b3": [
+     {
+      "data": "2025-03-31",
+      "motivo": "spinoff_or_subscription",
+      "marcas": "S",
+      "explicacao": "subscrição documentada"
+     }
+    ],
+    "eventos": [
+     {
+      "data_ex": "2025-03-31",
+      "tipo": "subscricao",
+      "evento": "aumento de capital privado (capitalização de créditos) com direito de preferência negociável",
+      "nota": "A B3 não registra este evento no suplemento.",
+      "yahoo_log_fator_ex": 0.18348689972542337,
+      "yahoo_tratamento": "yahoo_fator_teorico",
+      "fechamento_vespera": 0.11,
+      "data_vespera": "2025-03-28",
+      "documentos": [
+       {
+        "protocolo": "1352121",
+        "arquivo": "fontes/IFCM3_2025-03-31_2025-03-26_1352121_Aviso_aos_Acio_Aumento_de_capital_por_subscri.pdf",
+        "sha256": "33c341138126daef072e47cea7fe5d1c9792bf8df5bdf81e532a359829fbbb48",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1352121&numSequencia=876847&numVersao=2",
+        "data_disponibilidade": "2025-03-26",
+        "consultado_em": "2026-10-05T01:38:41Z",
+        "trecho": "proporção de 0,85529442303 nova ação ordinária para cada 1 (uma) ação"
+       },
+       {
+        "protocolo": "1352121",
+        "arquivo": "fontes/IFCM3_2025-03-31_2025-03-26_1352121_Aviso_aos_Acio_Aumento_de_capital_por_subscri.pdf",
+        "sha256": "33c341138126daef072e47cea7fe5d1c9792bf8df5bdf81e532a359829fbbb48",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1352121&numSequencia=876847&numVersao=2",
+        "data_disponibilidade": "2025-03-26",
+        "consultado_em": "2026-10-05T01:38:41Z",
+        "trecho": "adquiridas a partir do dia 31 de março de 2025 (inclusive) não farão jus ao direito de preferência"
+       }
+      ],
+      "direitos": [
+       {
+        "ticker": "IFCM1",
+        "isin": "BRIFCMD03OR9",
+        "por_acao": 0.85529442303,
+        "objeto": "ação ordinária",
+        "negociou_ate_saida": true,
+        "ticker_cotahist": "IFCM1",
+        "especificacao": "DIR ORD NM",
+        "fechamento": 0.04,
+        "data_fechamento": "2025-03-31",
+        "fator_cotacao": 1,
+        "tique": 0.01,
+        "no_piso": false,
+        "banda_um_tique_pp": 14.254907050500002,
+        "pregoes_ate_saida": 1,
+        "negocios_ate_saida": 674,
+        "primeiro_pregao": "2025-03-31",
+        "ultimo_pregao": "2025-04-25",
+        "ainda_negocia_na_saida": true,
+        "fonte": "COTAHIST_A2025.ZIP:159018 (sha256 6cc0ad851c8f605c)"
+       }
+      ],
+      "acoes_por_acao_inicial_no_ex": 1.0,
+      "direitos_por_acao_inicial": [
+       0.85529442303
+      ],
+      "valor_direitos_por_acao_inicial": 0.034211776921200004,
+      "tique_x_proporcao_sobre_vespera": 0.07775403845727273,
+      "ruido_p95": 0.1795441869405609,
+      "ruido_pregoes": 250,
+      "banda_um_tique_pp": 14.254907050500002,
+      "banda_no_piso_pp": 0.0,
+      "direito_no_piso": false,
+      "condicoes": {
+       "direito_negociou_ate_saida": true,
+       "preco_fora_do_piso": true,
+       "proporcao_documentada": true,
+       "regra_iii": true
+      },
+      "b3_percentual": null
+     }
+    ],
+    "retorno_sem_direito": 0.8333333333333335,
+    "retorno_direito_um_tique": 0.9758824038383334,
+    "calculo": "entrada R$ 0,06 (2025-01-02, COTAHIST COTAHIST_A2025.ZIP linha 4890, volume R$ 289621); saída 1 × R$ 0,11 (2025-03-31, linha 159019, volume R$ 16293322) + direitos R$ 0,03421177692 por ação inicial",
+    "correction_type": "documental"
+   }
+  },
+  {
+   "id": "E17c-06",
+   "company_id": "BR_CVM_025747",
+   "ticker": "IFCM3",
+   "data_formacao": "2025-03-31",
+   "provider_symbol": "IFCM3.SA",
+   "janela": [
+    "2025-04-01",
+    "2025-06-30"
+   ],
+   "decisao": "suspender",
+   "ramo": "direito_no_piso_banda_maior_1pp",
+   "achado": "2025-04-17 IFCM11 (BRIFCMD01M15, debênture conversível da 1ª série (VN R$ 1,00)): 0,9273913 por ação; último fechamento até a saída R$ 0,01 em 2025-05-13 (16 pregões, 13520 negócios), no preço mínimo (um tique) | 2025-04-17 IFCM12 (BRIFCMD02M14, debênture conversível da 2ª série (integralização a R$ 0,72)): 0,1315893 por ação; último fechamento até a saída R$ 0,01 em 2025-05-13 (16 pregões, 5935 negócios), no preço mínimo (um tique) | tique×proporção÷véspera 11,766% vs p95 18,02% (250 pregões): regra iii ok; banda de um tique 8,8248 pp; direito no piso: preço mínimo com banda de 8,8248 pp, acima de 1 pp (cotação censurada); Yahoo yahoo_sem_ajuste (log 0) | não reconstruível (piso); faixa do retorno entre -50,0000% (direito a zero) e -41,1752% (direito a um tique); Yahoo -50,0000%",
+   "valor_original": -0.5,
+   "valor_proposto": null,
+   "rotulo_atual": "sem_comparacao_b3_quebra",
+   "rotulo_sugerido": "suspenso (return_status suspended_by_review; sai da base)",
+   "subscricao_banda_maior_1pp": false,
+   "data_disponibilidade_evidencia": "2025-05-13",
+   "retorno_conhecido_em": "2025-06-30",
+   "evidencias": {
+    "pontas": {
+     "entrada": {
+      "data": "2025-04-01",
+      "fechamento_bruto": 0.12,
+      "volume_financeiro": 4857405.0,
+      "negocios": 2359,
+      "fonte": "COTAHIST_A2025.ZIP:129736 (sha256 6cc0ad851c8f605c)"
+     },
+     "saida": {
+      "data": "2025-06-30",
+      "fechamento_bruto": 0.06,
+      "volume_financeiro": 352328.0,
+      "negocios": 437,
+      "fonte": "COTAHIST_A2025.ZIP:23125 (sha256 6cc0ad851c8f605c)"
+     }
+    },
+    "acoes_por_acao_inicial": 1.0,
+    "razoes": [],
+    "proventos_por_acao_inicial": 0.0,
+    "proventos": [],
+    "valor_direitos_por_acao_inicial": 0.010589806,
+    "quebras_serie_b3": [
+     {
+      "data": "2025-04-17",
+      "motivo": "spinoff_or_subscription",
+      "marcas": "S",
+      "explicacao": "subscrição documentada"
+     }
+    ],
+    "eventos": [
+     {
+      "data_ex": "2025-04-17",
+      "tipo": "subscricao",
+      "evento": "direito de preferência a debêntures conversíveis em ações (3ª emissão, duas séries), negociável",
+      "nota": "O aviso não diz o código de cada série: IFCM11 (D01) e IFCM12 (D02) ligados à 1ª e 2ª séries pela ordem do ISIN. Os dois fecham no piso, então a banda não depende da ligação.",
+      "yahoo_log_fator_ex": 0.0,
+      "yahoo_tratamento": "yahoo_sem_ajuste",
+      "fechamento_vespera": 0.09,
+      "data_vespera": "2025-04-16",
+      "documentos": [
+       {
+        "protocolo": "1361015",
+        "arquivo": "fontes/IFCM3_2025-04-17_2025-04-13_1361015_Aviso_aos_Acio_Emiss_o_de_Deb_ntures_Convers.pdf",
+        "sha256": "c206759d0ecba1fcadc2923aa35ea44323a7a43de0e5d731a6071446c857f2ef",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1361015&numSequencia=885741&numVersao=1",
+        "data_disponibilidade": "2025-04-13",
+        "consultado_em": "2026-10-05T01:38:43Z",
+        "trecho": "0,9273913 Debênture da Primeira Série para cada 1 (uma) ação"
+       },
+       {
+        "protocolo": "1361015",
+        "arquivo": "fontes/IFCM3_2025-04-17_2025-04-13_1361015_Aviso_aos_Acio_Emiss_o_de_Deb_ntures_Convers.pdf",
+        "sha256": "c206759d0ecba1fcadc2923aa35ea44323a7a43de0e5d731a6071446c857f2ef",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1361015&numSequencia=885741&numVersao=1",
+        "data_disponibilidade": "2025-04-13",
+        "consultado_em": "2026-10-05T01:38:43Z",
+        "trecho": "0,1315893 Debênture da Segunda Série para cada 1 (uma) ação"
+       },
+       {
+        "protocolo": "1361015",
+        "arquivo": "fontes/IFCM3_2025-04-17_2025-04-13_1361015_Aviso_aos_Acio_Emiss_o_de_Deb_ntures_Convers.pdf",
+        "sha256": "c206759d0ecba1fcadc2923aa35ea44323a7a43de0e5d731a6071446c857f2ef",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1361015&numSequencia=885741&numVersao=1",
+        "data_disponibilidade": "2025-04-13",
+        "consultado_em": "2026-10-05T01:38:43Z",
+        "trecho": "adquiridas a partir do dia 17 de abril de 2025 (inclusive) não farão jus ao Direito de Preferência"
+       }
+      ],
+      "direitos": [
+       {
+        "ticker": "IFCM11",
+        "isin": "BRIFCMD01M15",
+        "por_acao": 0.9273913,
+        "objeto": "debênture conversível da 1ª série (VN R$ 1,00)",
+        "negociou_ate_saida": true,
+        "ticker_cotahist": "IFCM11",
+        "especificacao": "DIR     NM",
+        "fechamento": 0.01,
+        "data_fechamento": "2025-05-13",
+        "fator_cotacao": 1,
+        "tique": 0.01,
+        "no_piso": true,
+        "banda_um_tique_pp": 7.728260833333334,
+        "pregoes_ate_saida": 16,
+        "negocios_ate_saida": 13520,
+        "primeiro_pregao": "2025-04-17",
+        "ultimo_pregao": "2025-05-13",
+        "ainda_negocia_na_saida": false,
+        "fonte": "COTAHIST_A2025.ZIP:195198 (sha256 6cc0ad851c8f605c)"
+       },
+       {
+        "ticker": "IFCM12",
+        "isin": "BRIFCMD02M14",
+        "por_acao": 0.1315893,
+        "objeto": "debênture conversível da 2ª série (integralização a R$ 0,72)",
+        "negociou_ate_saida": true,
+        "ticker_cotahist": "IFCM12",
+        "especificacao": "DIR     NM",
+        "fechamento": 0.01,
+        "data_fechamento": "2025-05-13",
+        "fator_cotacao": 1,
+        "tique": 0.01,
+        "no_piso": true,
+        "banda_um_tique_pp": 1.0965775,
+        "pregoes_ate_saida": 16,
+        "negocios_ate_saida": 5935,
+        "primeiro_pregao": "2025-04-17",
+        "ultimo_pregao": "2025-05-13",
+        "ainda_negocia_na_saida": false,
+        "fonte": "COTAHIST_A2025.ZIP:195199 (sha256 6cc0ad851c8f605c)"
+       }
+      ],
+      "acoes_por_acao_inicial_no_ex": 1.0,
+      "direitos_por_acao_inicial": [
+       0.9273913,
+       0.1315893
+      ],
+      "valor_direitos_por_acao_inicial": 0.010589806,
+      "tique_x_proporcao_sobre_vespera": 0.11766451111111112,
+      "ruido_p95": 0.18023289864826592,
+      "ruido_pregoes": 250,
+      "banda_um_tique_pp": 8.824838333333334,
+      "banda_no_piso_pp": 8.824838333333334,
+      "direito_no_piso": true,
+      "condicoes": {
+       "direito_negociou_ate_saida": true,
+       "preco_fora_do_piso": false,
+       "proporcao_documentada": true,
+       "regra_iii": true
+      },
+      "b3_percentual": null
+     }
+    ],
+    "retorno_sem_direito": -0.5,
+    "retorno_direito_um_tique": -0.4117516166666666,
+    "calculo": "entrada R$ 0,12 (2025-04-01, COTAHIST COTAHIST_A2025.ZIP linha 129736, volume R$ 4857405); saída 1 × R$ 0,06 (2025-06-30, linha 23125, volume R$ 352328) (direito no piso: sem valor certificado; ver a faixa)",
+    "correction_type": "suspend"
+   }
+  },
+  {
+   "id": "E17c-07",
+   "company_id": "BR_CVM_025747",
+   "ticker": "IFCM3",
+   "data_formacao": "2025-06-30",
+   "provider_symbol": "IFCM3.SA",
+   "janela": [
+    "2025-07-01",
+    "2025-09-30"
+   ],
+   "decisao": "suspender",
+   "ramo": "direito_no_piso_banda_maior_1pp",
+   "achado": "2025-07-31: grupamento 20:1 (×0,05); o Yahoo aplica a mesma razão (log da diferença -3,03e-08) | 2025-09-12 IFCM1 (BRIFCMD04OR7, ação ordinária): 1,120771853 por ação (×0,05 ações por ação inicial); último fechamento até a saída R$ 0,01 em 2025-09-30 (13 pregões, 5535 negócios), no preço mínimo (um tique) | tique×proporção÷véspera 3,865% vs p95 18,73% (250 pregões): regra iii ok; banda de um tique 1,1208 pp; direito no piso: preço mínimo com banda de 1,1208 pp, acima de 1 pp (cotação censurada); Yahoo yahoo_sem_ajuste (log 4,704e-08) | não reconstruível (piso); faixa do retorno entre -80,0000% (direito a zero) e -78,8792% (direito a um tique); Yahoo -80,0000%",
+   "valor_original": -0.8000000231081386,
+   "valor_proposto": null,
+   "rotulo_atual": "sem_comparacao_b3_quebra",
+   "rotulo_sugerido": "suspenso (return_status suspended_by_review; sai da base)",
+   "subscricao_banda_maior_1pp": false,
+   "data_disponibilidade_evidencia": "2025-09-30",
+   "retorno_conhecido_em": "2025-09-30",
+   "evidencias": {
+    "pontas": {
+     "entrada": {
+      "data": "2025-07-01",
+      "fechamento_bruto": 0.05,
+      "volume_financeiro": 548940.0,
+      "negocios": 740,
+      "fonte": "COTAHIST_A2025.ZIP:1467430 (sha256 6cc0ad851c8f605c)"
+     },
+     "saida": {
+      "data": "2025-09-30",
+      "fechamento_bruto": 0.2,
+      "volume_financeiro": 449281.0,
+      "negocios": 364,
+      "fonte": "COTAHIST_A2025.ZIP:1581476 (sha256 6cc0ad851c8f605c)"
+     }
+    },
+    "acoes_por_acao_inicial": 0.05,
+    "razoes": [
+     "2025-07-31: ×0,05 (documentada; a série marca quebra)"
+    ],
+    "proventos_por_acao_inicial": 0.0,
+    "proventos": [],
+    "valor_direitos_por_acao_inicial": 0.0005603859264999999,
+    "quebras_serie_b3": [
+     {
+      "data": "2025-07-31",
+      "motivo": "unrecorded_stock_event",
+      "marcas": "G",
+      "explicacao": "grupamento documentado (0,05)"
+     },
+     {
+      "data": "2025-09-12",
+      "motivo": "spinoff_or_subscription",
+      "marcas": "S",
+      "explicacao": "subscrição documentada"
+     }
+    ],
+    "eventos": [
+     {
+      "data_ex": "2025-07-31",
+      "tipo": "grupamento",
+      "evento": "grupamento de 20 ações em 1 (sem registro no suplemento da B3)",
+      "nota": "A série B3 marca quebra (G sem razão registrada); a razão documentada dá o valor.",
+      "yahoo_log_fator_ex": -3.0336027705918165e-08,
+      "yahoo_tratamento": "yahoo_sem_ajuste",
+      "fechamento_vespera": 0.04,
+      "data_vespera": "2025-07-30",
+      "documentos": [
+       {
+        "protocolo": "1405589",
+        "arquivo": "fontes/IFCM3_2025-07-31_2025-07-30_1405589_Aviso_aos_Acio_T_rmino_do_Prazo_para_Livre_Aj.pdf",
+        "sha256": "bf1119b710f99a03da3b1a7624ff9e9b6181f2781e1037a928377b248b04a121",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1405589&numSequencia=930301&numVersao=1",
+        "data_disponibilidade": "2025-07-30",
+        "consultado_em": "2026-10-05T01:38:59Z",
+        "trecho": "passará a ser negociada exclusivamente sob a forma grupada, na proporção de 20:1"
+       },
+       {
+        "protocolo": "1395727",
+        "arquivo": "fontes/IFCM3_2025-07-31_2025-06-30_1395727_Assembleia_i_realiza_o_de_grupamento_da.pdf",
+        "sha256": "bcd89b1f8c890b4746fa6e5fb3dd2b2d1650b52d0b23fb531ab7acf45422957f",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1395727&numSequencia=920439&numVersao=1",
+        "data_disponibilidade": "2025-06-30",
+        "consultado_em": "2026-10-05T01:38:57Z",
+        "trecho": "na proporção de 20 (vinte) ações convertidas em 1 (uma) ação"
+       }
+      ],
+      "razao": 0.05
+     },
+     {
+      "data_ex": "2025-09-12",
+      "tipo": "subscricao",
+      "evento": "aumento de capital privado (capitalização de notas comerciais) com direito de preferência negociável; proporção rerratificada em 14/09/2025",
+      "nota": "Proporção final (rerratificada depois do dia ex) 1,120771853; a inicial era 1,451857486. Com qualquer das duas a banda passa de 1 pp.",
+      "yahoo_log_fator_ex": 4.703524659051233e-08,
+      "yahoo_tratamento": "yahoo_sem_ajuste",
+      "fechamento_vespera": 0.29,
+      "data_vespera": "2025-09-11",
+      "documentos": [
+       {
+        "protocolo": "1423700",
+        "arquivo": "fontes/IFCM3_2025-09-12_2025-09-15_1423700_Aviso_aos_Acio_Aumento_de_capital_por_subscri.pdf",
+        "sha256": "774d577118da9571b6c5c61ef1169bcd47b62ddbf31d5765b2913206bcb33e7e",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1423700&numSequencia=948412&numVersao=5",
+        "data_disponibilidade": "2025-09-15",
+        "consultado_em": "2026-10-05T01:39:00Z",
+        "trecho": "proporção de 1,120771853 nova ação ordinária para cada 1 (uma) ação"
+       },
+       {
+        "protocolo": "1423700",
+        "arquivo": "fontes/IFCM3_2025-09-12_2025-09-15_1423700_Aviso_aos_Acio_Aumento_de_capital_por_subscri.pdf",
+        "sha256": "774d577118da9571b6c5c61ef1169bcd47b62ddbf31d5765b2913206bcb33e7e",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1423700&numSequencia=948412&numVersao=5",
+        "data_disponibilidade": "2025-09-15",
+        "consultado_em": "2026-10-05T01:39:00Z",
+        "trecho": "ao invés de 1,451857486 inicialmente aprovado"
+       },
+       {
+        "protocolo": "1423700",
+        "arquivo": "fontes/IFCM3_2025-09-12_2025-09-15_1423700_Aviso_aos_Acio_Aumento_de_capital_por_subscri.pdf",
+        "sha256": "774d577118da9571b6c5c61ef1169bcd47b62ddbf31d5765b2913206bcb33e7e",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1423700&numSequencia=948412&numVersao=5",
+        "data_disponibilidade": "2025-09-15",
+        "consultado_em": "2026-10-05T01:39:00Z",
+        "trecho": "adquiridas a partir do dia 12 de setembro de 2025 (inclusive) não farão jus ao direito de preferência"
+       }
+      ],
+      "direitos": [
+       {
+        "ticker": "IFCM1",
+        "isin": "BRIFCMD04OR7",
+        "por_acao": 1.120771853,
+        "objeto": "ação ordinária",
+        "negociou_ate_saida": true,
+        "ticker_cotahist": "IFCM1",
+        "especificacao": "DIR ORD NM",
+        "fechamento": 0.01,
+        "data_fechamento": "2025-09-30",
+        "fator_cotacao": 1,
+        "tique": 0.01,
+        "no_piso": true,
+        "banda_um_tique_pp": 1.1207718529999997,
+        "pregoes_ate_saida": 13,
+        "negocios_ate_saida": 5535,
+        "primeiro_pregao": "2025-09-12",
+        "ultimo_pregao": "2025-10-13",
+        "ainda_negocia_na_saida": true,
+        "fonte": "COTAHIST_A2025.ZIP:1581822 (sha256 6cc0ad851c8f605c)"
+       }
+      ],
+      "acoes_por_acao_inicial_no_ex": 0.05,
+      "direitos_por_acao_inicial": [
+       0.056038592649999996
+      ],
+      "valor_direitos_por_acao_inicial": 0.0005603859264999999,
+      "tique_x_proporcao_sobre_vespera": 0.03864730527586207,
+      "ruido_p95": 0.18730712767296445,
+      "ruido_pregoes": 250,
+      "banda_um_tique_pp": 1.1207718529999997,
+      "banda_no_piso_pp": 1.1207718529999997,
+      "direito_no_piso": true,
+      "condicoes": {
+       "direito_negociou_ate_saida": true,
+       "preco_fora_do_piso": false,
+       "proporcao_documentada": true,
+       "regra_iii": true
+      },
+      "b3_percentual": null
+     }
+    ],
+    "retorno_sem_direito": -0.7999999999999999,
+    "retorno_direito_um_tique": -0.7887922814699999,
+    "calculo": "entrada R$ 0,05 (2025-07-01, COTAHIST COTAHIST_A2025.ZIP linha 1467430, volume R$ 548940); saída 0,05 × R$ 0,2 (2025-09-30, linha 1581476, volume R$ 449281) (direito no piso: sem valor certificado; ver a faixa); razões 2025-07-31: ×0,05 (documentada; a série marca quebra)",
+    "correction_type": "suspend"
+   }
+  },
+  {
+   "id": "E17c-08",
+   "company_id": "BR_CVM_025747",
+   "ticker": "IFCM3",
+   "data_formacao": "2025-09-30",
+   "provider_symbol": "IFCM3.SA",
+   "janela": [
+    "2025-10-01",
+    "2026-01-02"
+   ],
+   "decisao": "manter",
+   "ramo": "reconstruida_manter",
+   "achado": "2025-11-07: grupamento 20:1 (×0,05); o Yahoo aplica a mesma razão (log da diferença -4,34e-08) | 2025-11-12 IFCM1 (BRIFCMD05OR4, ação ordinária): 0,01524878 por ação (×0,05 ações por ação inicial); último fechamento até a saída R$ 0,04 em 2025-12-09 (19 pregões, 1374 negócios) | tique×proporção÷véspera 0,006% vs p95 18,26% (250 pregões): regra iii ok; banda de um tique 0,0038 pp; Yahoo yahoo_sem_ajuste (log -7,712e-08) | reconstruído -70,7348% contra Yahoo -70,7500% (+0,0152 pp)",
+   "valor_original": -0.7075000120354902,
+   "valor_proposto": -0.7075000120354902,
+   "rotulo_atual": "sem_comparacao_b3_quebra",
+   "rotulo_sugerido": "concordante",
+   "subscricao_banda_maior_1pp": false,
+   "data_disponibilidade_evidencia": "2025-12-09",
+   "retorno_conhecido_em": "2026-01-02",
+   "evidencias": {
+    "pontas": {
+     "entrada": {
+      "data": "2025-10-01",
+      "fechamento_bruto": 0.2,
+      "volume_financeiro": 466620.0,
+      "negocios": 752,
+      "fonte": "COTAHIST_A2025.ZIP:1583568 (sha256 6cc0ad851c8f605c)"
+     },
+     "saida": {
+      "data": "2026-01-02",
+      "fechamento_bruto": 1.17,
+      "volume_financeiro": 762191.0,
+      "negocios": 553,
+      "fonte": "COTAHIST_A2026.ZIP:107 (sha256 fa9352381318ab50)"
+     }
+    },
+    "acoes_por_acao_inicial": 0.05,
+    "razoes": [
+     "2025-11-07: ×0,05 (registrada pela B3)"
+    ],
+    "proventos_por_acao_inicial": 0.0,
+    "proventos": [],
+    "valor_direitos_por_acao_inicial": 3.049756e-05,
+    "quebras_serie_b3": [
+     {
+      "data": "2025-11-12",
+      "motivo": "unrecorded_stock_event",
+      "marcas": "GS",
+      "explicacao": "subscrição documentada; marca G remanescente do grupamento de 2025-11-07 (já valorado)"
+     }
+    ],
+    "eventos": [
+     {
+      "data_ex": "2025-11-07",
+      "tipo": "grupamento",
+      "evento": "grupamento de 20 ações em 1 (registrado pela B3, fator 0,05)",
+      "nota": "A série B3 aplica a razão 0,05 em 07/11/2025, sem quebra.",
+      "yahoo_log_fator_ex": -4.337113717850737e-08,
+      "yahoo_tratamento": "yahoo_sem_ajuste",
+      "fechamento_vespera": 0.11,
+      "data_vespera": "2025-11-06",
+      "documentos": [
+       {
+        "protocolo": "1441399",
+        "arquivo": "fontes/IFCM3_2025-11-12_2025-11-06_1441399_Aviso_aos_Acio_T_rmino_do_Prazo_para_Livre_Aj.pdf",
+        "sha256": "9a82e16b60d9b62437fddc8eae75a0f4da3f3fd7fd9ade1df624acac9d6157b9",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1441399&numSequencia=966111&numVersao=1",
+        "data_disponibilidade": "2025-11-06",
+        "consultado_em": "2026-10-05T01:39:11Z",
+        "trecho": "em 7 de novembro de 2025, a totalidade das ações representativas do capital social da Companhia passará a ser negociada exclusivamente sob a forma grupada, na proporção de 20:1"
+       }
+      ],
+      "razao": 0.05
+     },
+     {
+      "data_ex": "2025-11-12",
+      "tipo": "subscricao",
+      "evento": "aumento de capital privado (capitalização de créditos) com direito de preferência negociável, proporção após o grupamento",
+      "nota": "A marca G do dia 12/11 é a remanescente do grupamento de 07/11 (já valorado na série).",
+      "yahoo_log_fator_ex": -7.712354075235433e-08,
+      "yahoo_tratamento": "yahoo_sem_ajuste",
+      "fechamento_vespera": 2.55,
+      "data_vespera": "2025-11-11",
+      "documentos": [
+       {
+        "protocolo": "1437823",
+        "arquivo": "fontes/IFCM3_2025-11-12_2025-10-30_1437823_Aviso_aos_Acio_Rerratifica_o_do_Aumento_de_Ca.pdf",
+        "sha256": "12cbf3dd2145074fb4dd0e23834a3f88f29b6625168d565ee2a2f59de52bfc7c",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1437823&numSequencia=962535&numVersao=1",
+        "data_disponibilidade": "2025-10-30",
+        "consultado_em": "2026-10-05T01:39:12Z",
+        "trecho": "proporção de 0,015248780 nova ação ordinária para cada 1 (uma) ação"
+       },
+       {
+        "protocolo": "1437823",
+        "arquivo": "fontes/IFCM3_2025-11-12_2025-10-30_1437823_Aviso_aos_Acio_Rerratifica_o_do_Aumento_de_Ca.pdf",
+        "sha256": "12cbf3dd2145074fb4dd0e23834a3f88f29b6625168d565ee2a2f59de52bfc7c",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1437823&numSequencia=962535&numVersao=1",
+        "data_disponibilidade": "2025-10-30",
+        "consultado_em": "2026-10-05T01:39:12Z",
+        "trecho": "negociadas ex-direito de subscrição desde 12 de novembro de 2025"
+       }
+      ],
+      "direitos": [
+       {
+        "ticker": "IFCM1",
+        "isin": "BRIFCMD05OR4",
+        "por_acao": 0.01524878,
+        "objeto": "ação ordinária",
+        "negociou_ate_saida": true,
+        "ticker_cotahist": "IFCM1",
+        "especificacao": "DIR ORD NM",
+        "fechamento": 0.04,
+        "data_fechamento": "2025-12-09",
+        "fator_cotacao": 1,
+        "tique": 0.01,
+        "no_piso": false,
+        "banda_um_tique_pp": 0.003812195,
+        "pregoes_ate_saida": 19,
+        "negocios_ate_saida": 1374,
+        "primeiro_pregao": "2025-11-12",
+        "ultimo_pregao": "2025-12-09",
+        "ainda_negocia_na_saida": false,
+        "fonte": "COTAHIST_A2025.ZIP:1669167 (sha256 6cc0ad851c8f605c)"
+       }
+      ],
+      "acoes_por_acao_inicial_no_ex": 0.05,
+      "direitos_por_acao_inicial": [
+       0.0007624390000000001
+      ],
+      "valor_direitos_por_acao_inicial": 3.049756e-05,
+      "tique_x_proporcao_sobre_vespera": 5.979913725490197e-05,
+      "ruido_p95": 0.18264937940673953,
+      "ruido_pregoes": 250,
+      "banda_um_tique_pp": 0.003812195,
+      "banda_no_piso_pp": 0.0,
+      "direito_no_piso": false,
+      "condicoes": {
+       "direito_negociou_ate_saida": true,
+       "preco_fora_do_piso": true,
+       "proporcao_documentada": true,
+       "regra_iii": true
+      },
+      "b3_percentual": 1.524878067
+     }
+    ],
+    "retorno_sem_direito": -0.7075,
+    "retorno_direito_um_tique": -0.70746187805,
+    "calculo": "entrada R$ 0,2 (2025-10-01, COTAHIST COTAHIST_A2025.ZIP linha 1583568, volume R$ 466620); saída 0,05 × R$ 1,17 (2026-01-02, linha 107, volume R$ 762191) + direitos R$ 3,049756e-05 por ação inicial; razões 2025-11-07: ×0,05 (registrada pela B3)",
+    "correction_type": null
+   }
+  },
+  {
+   "id": "E17c-09",
+   "company_id": "BR_CVM_025747",
+   "ticker": "IFCM3",
+   "data_formacao": "2025-12-31",
+   "provider_symbol": "IFCM3.SA",
+   "janela": [
+    "2026-01-02",
+    "2026-03-31"
+   ],
+   "decisao": "manter",
+   "ramo": "reconstruida_manter",
+   "achado": "2026-01-16 IFCM1 (BRIFCMD06OR2, ação ordinária): 0,079192354 por ação; último fechamento até a saída R$ 0,01 em 2026-02-11 (19 pregões, 2727 negócios), no preço mínimo (um tique) | tique×proporção÷véspera 0,094% vs p95 18,16% (250 pregões): regra iii ok; banda de um tique 0,0677 pp; preço mínimo com banda de 0,0677 pp, até 1 pp: o tique vale como preço observado; Yahoo yahoo_sem_ajuste (log 1,118e-07) | 2026-03-27 IFCM1 (BRIFCMD07OR0, ação ordinária): 0,047876656 por ação; último fechamento até a saída R$ 0,25 em 2026-03-31 (3 pregões, 635 negócios) | tique×proporção÷véspera 0,050% vs p95 18,41% (250 pregões): regra iii ok; banda de um tique 0,0409 pp; Yahoo yahoo_fator_teorico (log 0,009564) | reconstruído -23,6956% contra Yahoo -24,0635% (+0,3679 pp)",
+   "valor_original": -0.24063509206759526,
+   "valor_proposto": -0.24063509206759526,
+   "rotulo_atual": "sem_comparacao_b3_quebra",
+   "rotulo_sugerido": "concordante",
+   "subscricao_banda_maior_1pp": false,
+   "data_disponibilidade_evidencia": "2026-03-31",
+   "retorno_conhecido_em": "2026-03-31",
+   "evidencias": {
+    "pontas": {
+     "entrada": {
+      "data": "2026-01-02",
+      "fechamento_bruto": 1.17,
+      "volume_financeiro": 762191.0,
+      "negocios": 553,
+      "fonte": "COTAHIST_A2026.ZIP:107 (sha256 fa9352381318ab50)"
+     },
+     "saida": {
+      "data": "2026-03-31",
+      "fechamento_bruto": 0.88,
+      "volume_financeiro": 193450.0,
+      "negocios": 217,
+      "fonte": "COTAHIST_A2026.ZIP:109873 (sha256 fa9352381318ab50)"
+     }
+    },
+    "acoes_por_acao_inicial": 1.0,
+    "razoes": [],
+    "proventos_por_acao_inicial": 0.0,
+    "proventos": [],
+    "valor_direitos_por_acao_inicial": 0.012761087539999999,
+    "quebras_serie_b3": [
+     {
+      "data": "2026-01-16",
+      "motivo": "spinoff_or_subscription",
+      "marcas": "S",
+      "explicacao": "subscrição documentada"
+     },
+     {
+      "data": "2026-03-27",
+      "motivo": "spinoff_or_subscription",
+      "marcas": "S",
+      "explicacao": "subscrição documentada"
+     }
+    ],
+    "eventos": [
+     {
+      "data_ex": "2026-01-16",
+      "tipo": "subscricao",
+      "evento": "aumento de capital privado com direito de preferência negociável",
+      "nota": "",
+      "yahoo_log_fator_ex": 1.1182803568490104e-07,
+      "yahoo_tratamento": "yahoo_sem_ajuste",
+      "fechamento_vespera": 0.84,
+      "data_vespera": "2026-01-15",
+      "documentos": [
+       {
+        "protocolo": "1466878",
+        "arquivo": "fontes/IFCM3_2026-01-16_2026-01-13_1466878_Aviso_aos_Acio_Aumento_de_capital_por_subscri.pdf",
+        "sha256": "526e0dd3b9cbd81f953ab75298eb721f04393a56d531150907eaeb34b6a3d935",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1466878&numSequencia=991584&numVersao=2",
+        "data_disponibilidade": "2026-01-13",
+        "consultado_em": "2026-10-05T01:39:16Z",
+        "trecho": "proporção de 0,079192354 nova ação ordinária para cada 1 (uma) ação"
+       },
+       {
+        "protocolo": "1466878",
+        "arquivo": "fontes/IFCM3_2026-01-16_2026-01-13_1466878_Aviso_aos_Acio_Aumento_de_capital_por_subscri.pdf",
+        "sha256": "526e0dd3b9cbd81f953ab75298eb721f04393a56d531150907eaeb34b6a3d935",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1466878&numSequencia=991584&numVersao=2",
+        "data_disponibilidade": "2026-01-13",
+        "consultado_em": "2026-10-05T01:39:16Z",
+        "trecho": "adquiridas a partir do dia 16 de janeiro de 2026 (inclusive) não farão jus ao direito de preferência"
+       }
+      ],
+      "direitos": [
+       {
+        "ticker": "IFCM1",
+        "isin": "BRIFCMD06OR2",
+        "por_acao": 0.079192354,
+        "objeto": "ação ordinária",
+        "negociou_ate_saida": true,
+        "ticker_cotahist": "IFCM1",
+        "especificacao": "DIR ORD NM",
+        "fechamento": 0.01,
+        "data_fechamento": "2026-02-11",
+        "fator_cotacao": 1,
+        "tique": 0.01,
+        "no_piso": true,
+        "banda_um_tique_pp": 0.06768577264957265,
+        "pregoes_ate_saida": 19,
+        "negocios_ate_saida": 2727,
+        "primeiro_pregao": "2026-01-16",
+        "ultimo_pregao": "2026-02-11",
+        "ainda_negocia_na_saida": false,
+        "fonte": "COTAHIST_A2026.ZIP:51606 (sha256 fa9352381318ab50)"
+       }
+      ],
+      "acoes_por_acao_inicial_no_ex": 1.0,
+      "direitos_por_acao_inicial": [
+       0.079192354
+      ],
+      "valor_direitos_por_acao_inicial": 0.00079192354,
+      "tique_x_proporcao_sobre_vespera": 0.0009427661190476191,
+      "ruido_p95": 0.18161600477608741,
+      "ruido_pregoes": 250,
+      "banda_um_tique_pp": 0.06768577264957265,
+      "banda_no_piso_pp": 0.06768577264957265,
+      "direito_no_piso": false,
+      "condicoes": {
+       "direito_negociou_ate_saida": true,
+       "preco_fora_do_piso": true,
+       "proporcao_documentada": true,
+       "regra_iii": true
+      },
+      "b3_percentual": 7.9192354
+     },
+     {
+      "data_ex": "2026-03-27",
+      "tipo": "subscricao",
+      "evento": "aumento de capital privado com direito de preferência negociável",
+      "nota": "O IFCM1 ainda negocia na saída (31/03/2026): vale o fechamento da saída.",
+      "yahoo_log_fator_ex": 0.009564315286820991,
+      "yahoo_tratamento": "yahoo_fator_teorico",
+      "fechamento_vespera": 0.96,
+      "data_vespera": "2026-03-26",
+      "documentos": [
+       {
+        "protocolo": "1493337",
+        "arquivo": "fontes/IFCM3_2026-03-27_2026-03-20_1493337_Aviso_aos_Acio_Aumento_de_capital_por_subscri.pdf",
+        "sha256": "cdba624881fa6c770642bf0518217ef12eaf04a2c42e737d6ba4c92d5d49ae19",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1493337&numSequencia=1018043&numVersao=1",
+        "data_disponibilidade": "2026-03-20",
+        "consultado_em": "2026-10-05T01:39:19Z",
+        "trecho": "proporção de 0,047876656 nova ação ordinária para cada 1 (uma) ação"
+       },
+       {
+        "protocolo": "1493337",
+        "arquivo": "fontes/IFCM3_2026-03-27_2026-03-20_1493337_Aviso_aos_Acio_Aumento_de_capital_por_subscri.pdf",
+        "sha256": "cdba624881fa6c770642bf0518217ef12eaf04a2c42e737d6ba4c92d5d49ae19",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1493337&numSequencia=1018043&numVersao=1",
+        "data_disponibilidade": "2026-03-20",
+        "consultado_em": "2026-10-05T01:39:19Z",
+        "trecho": "adquiridas a partir do dia 27 de março de 2026 (inclusive) não farão jus ao direito de preferência"
+       }
+      ],
+      "direitos": [
+       {
+        "ticker": "IFCM1",
+        "isin": "BRIFCMD07OR0",
+        "por_acao": 0.047876656,
+        "objeto": "ação ordinária",
+        "negociou_ate_saida": true,
+        "ticker_cotahist": "IFCM1",
+        "especificacao": "DIR ORD NM",
+        "fechamento": 0.25,
+        "data_fechamento": "2026-03-31",
+        "fator_cotacao": 1,
+        "tique": 0.01,
+        "no_piso": false,
+        "banda_um_tique_pp": 0.040920218803418805,
+        "pregoes_ate_saida": 3,
+        "negocios_ate_saida": 635,
+        "primeiro_pregao": "2026-03-27",
+        "ultimo_pregao": "2026-04-22",
+        "ainda_negocia_na_saida": true,
+        "fonte": "COTAHIST_A2026.ZIP:110082 (sha256 fa9352381318ab50)"
+       }
+      ],
+      "acoes_por_acao_inicial_no_ex": 1.0,
+      "direitos_por_acao_inicial": [
+       0.047876656
+      ],
+      "valor_direitos_por_acao_inicial": 0.011969164,
+      "tique_x_proporcao_sobre_vespera": 0.0004987151666666666,
+      "ruido_p95": 0.18412673286548123,
+      "ruido_pregoes": 250,
+      "banda_um_tique_pp": 0.040920218803418805,
+      "banda_no_piso_pp": 0.0,
+      "direito_no_piso": false,
+      "condicoes": {
+       "direito_negociou_ate_saida": true,
+       "preco_fora_do_piso": true,
+       "proporcao_documentada": true,
+       "regra_iii": true
+      },
+      "b3_percentual": 4.787665682
+     }
+    ],
+    "retorno_sem_direito": -0.24786324786324776,
+    "retorno_direito_um_tique": -0.24677718794871784,
+    "calculo": "entrada R$ 1,17 (2026-01-02, COTAHIST COTAHIST_A2026.ZIP linha 107, volume R$ 762191); saída 1 × R$ 0,88 (2026-03-31, linha 109873, volume R$ 193450) + direitos R$ 0,01276108754 por ação inicial",
+    "correction_type": null
+   }
+  },
+  {
+   "id": "E17c-10",
+   "company_id": "BR_CVM_026123",
+   "ticker": "ONCO3",
+   "data_formacao": "2024-03-31",
+   "provider_symbol": "ONCO3.SA",
+   "janela": [
+    "2024-04-01",
+    "2024-07-01"
+   ],
+   "decisao": "manter",
+   "ramo": "reconstruida_manter",
+   "achado": "2024-05-28 ONCO1 (BRONCOD01OR1, ação ordinária): 0,22700391 por ação; último fechamento até a saída R$ 0,01 em 2024-06-21 (18 pregões, 4944 negócios), no preço mínimo (um tique) | tique×proporção÷véspera 0,024% vs p95 7,47% (250 pregões): regra iii ok; banda de um tique 0,0266 pp; preço mínimo com banda de 0,0266 pp, até 1 pp: o tique vale como preço observado; Yahoo yahoo_sem_ajuste (log -3,293e-08) | reconstruído -30,3724% contra Yahoo -30,3991% (+0,0266 pp)",
+   "valor_original": -0.3039906678719677,
+   "valor_proposto": -0.3039906678719677,
+   "rotulo_atual": "sem_comparacao_b3_quebra",
+   "rotulo_sugerido": "concordante",
+   "subscricao_banda_maior_1pp": false,
+   "data_disponibilidade_evidencia": "2024-06-21",
+   "retorno_conhecido_em": "2024-07-01",
+   "evidencias": {
+    "pontas": {
+     "entrada": {
+      "data": "2024-04-01",
+      "fechamento_bruto": 8.52,
+      "volume_financeiro": 63453321.0,
+      "negocios": 16741,
+      "fonte": "COTAHIST_A2024.ZIP:103985 (sha256 96a003d10fab0fa2)"
+     },
+     "saida": {
+      "data": "2024-07-01",
+      "fechamento_bruto": 5.93,
+      "volume_financeiro": 10141558.0,
+      "negocios": 2304,
+      "fonte": "COTAHIST_A2024.ZIP:1229664 (sha256 96a003d10fab0fa2)"
+     }
+    },
+    "acoes_por_acao_inicial": 1.0,
+    "razoes": [],
+    "proventos_por_acao_inicial": 0.0,
+    "proventos": [],
+    "valor_direitos_por_acao_inicial": 0.0022700391,
+    "quebras_serie_b3": [
+     {
+      "data": "2024-05-28",
+      "motivo": "spinoff_or_subscription",
+      "marcas": "S",
+      "explicacao": "subscrição documentada"
+     }
+    ],
+    "eventos": [
+     {
+      "data_ex": "2024-05-28",
+      "tipo": "subscricao",
+      "evento": "aumento de capital privado com direito de preferência negociável",
+      "nota": "A B3 não registra este evento no suplemento.",
+      "yahoo_log_fator_ex": -3.293257465446498e-08,
+      "yahoo_tratamento": "yahoo_sem_ajuste",
+      "fechamento_vespera": 9.38,
+      "data_vespera": "2024-05-27",
+      "documentos": [
+       {
+        "protocolo": "1241938",
+        "arquivo": "fontes/ONCO3_2024-05-28_2024-05-23_1241938_Aviso_aos_Acio_Aumento_de_capital_por_subscri.pdf",
+        "sha256": "f46c5bcb1f34d675d3d37fd6f7b2ea4acbab08924f968b317f2c04c8eca5250e",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1241938&numSequencia=766664&numVersao=2",
+        "data_disponibilidade": "2024-05-23",
+        "consultado_em": "2026-10-05T01:39:31Z",
+        "trecho": "o direito de subscrever 0,22700391 Nova Ação"
+       },
+       {
+        "protocolo": "1241938",
+        "arquivo": "fontes/ONCO3_2024-05-28_2024-05-23_1241938_Aviso_aos_Acio_Aumento_de_capital_por_subscri.pdf",
+        "sha256": "f46c5bcb1f34d675d3d37fd6f7b2ea4acbab08924f968b317f2c04c8eca5250e",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1241938&numSequencia=766664&numVersao=2",
+        "data_disponibilidade": "2024-05-23",
+        "consultado_em": "2026-10-05T01:39:31Z",
+        "trecho": "subscrição das Ações a partir do dia 28 de maio de 2024 (inclusive)"
+       }
+      ],
+      "direitos": [
+       {
+        "ticker": "ONCO1",
+        "isin": "BRONCOD01OR1",
+        "por_acao": 0.22700391,
+        "objeto": "ação ordinária",
+        "negociou_ate_saida": true,
+        "ticker_cotahist": "ONCO1",
+        "especificacao": "DIR ORD NM",
+        "fechamento": 0.01,
+        "data_fechamento": "2024-06-21",
+        "fator_cotacao": 1,
+        "tique": 0.01,
+        "no_piso": true,
+        "banda_um_tique_pp": 0.026643651408450705,
+        "pregoes_ate_saida": 18,
+        "negocios_ate_saida": 4944,
+        "primeiro_pregao": "2024-05-28",
+        "ultimo_pregao": "2024-06-21",
+        "ainda_negocia_na_saida": false,
+        "fonte": "COTAHIST_A2024.ZIP:199426 (sha256 96a003d10fab0fa2)"
+       }
+      ],
+      "acoes_por_acao_inicial_no_ex": 1.0,
+      "direitos_por_acao_inicial": [
+       0.22700391
+      ],
+      "valor_direitos_por_acao_inicial": 0.0022700391,
+      "tique_x_proporcao_sobre_vespera": 0.0002420084328358209,
+      "ruido_p95": 0.0746723054099237,
+      "ruido_pregoes": 250,
+      "banda_um_tique_pp": 0.026643651408450705,
+      "banda_no_piso_pp": 0.026643651408450705,
+      "direito_no_piso": false,
+      "condicoes": {
+       "direito_negociou_ate_saida": true,
+       "preco_fora_do_piso": true,
+       "proporcao_documentada": true,
+       "regra_iii": true
+      },
+      "b3_percentual": null
+     }
+    ],
+    "retorno_sem_direito": -0.3039906103286385,
+    "retorno_direito_um_tique": -0.30372417381455397,
+    "calculo": "entrada R$ 8,52 (2024-04-01, COTAHIST COTAHIST_A2024.ZIP linha 103985, volume R$ 63453321); saída 1 × R$ 5,93 (2024-07-01, linha 1229664, volume R$ 10141558) + direitos R$ 0,0022700391 por ação inicial",
+    "correction_type": null
+   }
+  },
+  {
+   "id": "E17c-11",
+   "company_id": "BR_CVM_026123",
+   "ticker": "ONCO3",
+   "data_formacao": "2025-09-30",
+   "provider_symbol": "ONCO3.SA",
+   "janela": [
+    "2025-10-01",
+    "2026-01-02"
+   ],
+   "decisao": "documental",
+   "ramo": "reconstruida_documental",
+   "achado": "2025-10-09 ONCO1 (BRONCOD02OR9, ação ordinária): 1,03089458391 por ação; último fechamento até a saída R$ 0,01 em 2025-11-04 (19 pregões, 25168 negócios), no preço mínimo (um tique) | tique×proporção÷véspera 0,318% vs p95 13,29% (250 pregões): regra iii ok; banda de um tique 0,3032 pp; preço mínimo com banda de 0,3032 pp, até 1 pp: o tique vale como preço observado; Yahoo yahoo_fator_teorico (log 0,03833) | reconstruído -19,6968% contra Yahoo -16,8744% (-2,8224 pp)",
+   "valor_original": -0.1687442643316569,
+   "valor_proposto": -0.1969679571061469,
+   "rotulo_atual": "sem_comparacao_b3_quebra",
+   "rotulo_sugerido": "corrigido_documental",
+   "subscricao_banda_maior_1pp": false,
+   "data_disponibilidade_evidencia": "2025-11-04",
+   "retorno_conhecido_em": "2026-01-02",
+   "evidencias": {
+    "pontas": {
+     "entrada": {
+      "data": "2025-10-01",
+      "fechamento_bruto": 3.4,
+      "volume_financeiro": 23468914.0,
+      "negocios": 11693,
+      "fonte": "COTAHIST_A2025.ZIP:1583469 (sha256 6cc0ad851c8f605c)"
+     },
+     "saida": {
+      "data": "2026-01-02",
+      "fechamento_bruto": 2.72,
+      "volume_financeiro": 13148615.0,
+      "negocios": 6354,
+      "fonte": "COTAHIST_A2026.ZIP:214 (sha256 fa9352381318ab50)"
+     }
+    },
+    "acoes_por_acao_inicial": 1.0,
+    "razoes": [],
+    "proventos_por_acao_inicial": 0.0,
+    "proventos": [],
+    "valor_direitos_por_acao_inicial": 0.010308945839100001,
+    "quebras_serie_b3": [
+     {
+      "data": "2025-10-09",
+      "motivo": "spinoff_or_subscription",
+      "marcas": "S",
+      "explicacao": "subscrição documentada"
+     }
+    ],
+    "eventos": [
+     {
+      "data_ex": "2025-10-09",
+      "tipo": "subscricao",
+      "evento": "aumento de capital privado com direito de preferência negociável e bônus de subscrição só para quem subscreve",
+      "nota": "Os bônus (1 por ação subscrita) ficam fora: só quem subscreve os recebe.",
+      "yahoo_log_fator_ex": 0.03832577521644851,
+      "yahoo_tratamento": "yahoo_fator_teorico",
+      "fechamento_vespera": 3.24,
+      "data_vespera": "2025-10-08",
+      "documentos": [
+       {
+        "protocolo": "1430840",
+        "arquivo": "fontes/ONCO3_2025-10-09_2025-10-08_1430840_Aviso_aos_Acio_In_cio_do_prazo_para_exerc_cio.pdf",
+        "sha256": "b6f4d99c84fda8dee5e2db4d1327cc3bf09c3257cde062d13e1077733b1dc8f2",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1430840&numSequencia=955552&numVersao=1",
+        "data_disponibilidade": "2025-10-08",
+        "consultado_em": "2026-10-05T01:39:36Z",
+        "trecho": "exercer direito de preferência na subscrição de 1,03089458391 novas ações"
+       },
+       {
+        "protocolo": "1430840",
+        "arquivo": "fontes/ONCO3_2025-10-09_2025-10-08_1430840_Aviso_aos_Acio_In_cio_do_prazo_para_exerc_cio.pdf",
+        "sha256": "b6f4d99c84fda8dee5e2db4d1327cc3bf09c3257cde062d13e1077733b1dc8f2",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1430840&numSequencia=955552&numVersao=1",
+        "data_disponibilidade": "2025-10-08",
+        "consultado_em": "2026-10-05T01:39:36Z",
+        "trecho": "serão emitidos Bônus de Subscrição como vantagem adicional aos subscritores das ações"
+       },
+       {
+        "protocolo": "1430840",
+        "arquivo": "fontes/ONCO3_2025-10-09_2025-10-08_1430840_Aviso_aos_Acio_In_cio_do_prazo_para_exerc_cio.pdf",
+        "sha256": "b6f4d99c84fda8dee5e2db4d1327cc3bf09c3257cde062d13e1077733b1dc8f2",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1430840&numSequencia=955552&numVersao=1",
+        "data_disponibilidade": "2025-10-08",
+        "consultado_em": "2026-10-05T01:39:36Z",
+        "trecho": "a partir de 09 de outubro de 2025 (inclusive), as ações de emissão da Companhia serão negociadas ex-direitos de subscrição"
+       }
+      ],
+      "direitos": [
+       {
+        "ticker": "ONCO1",
+        "isin": "BRONCOD02OR9",
+        "por_acao": 1.03089458391,
+        "objeto": "ação ordinária",
+        "negociou_ate_saida": true,
+        "ticker_cotahist": "ONCO1",
+        "especificacao": "DIR ORD NM",
+        "fechamento": 0.01,
+        "data_fechamento": "2025-11-04",
+        "fator_cotacao": 1,
+        "tique": 0.01,
+        "no_piso": true,
+        "banda_um_tique_pp": 0.3032042893852942,
+        "pregoes_ate_saida": 19,
+        "negocios_ate_saida": 25168,
+        "primeiro_pregao": "2025-10-09",
+        "ultimo_pregao": "2025-11-04",
+        "ainda_negocia_na_saida": false,
+        "fonte": "COTAHIST_A2025.ZIP:1626228 (sha256 6cc0ad851c8f605c)"
+       }
+      ],
+      "acoes_por_acao_inicial_no_ex": 1.0,
+      "direitos_por_acao_inicial": [
+       1.03089458391
+      ],
+      "valor_direitos_por_acao_inicial": 0.010308945839100001,
+      "tique_x_proporcao_sobre_vespera": 0.0031817734071296296,
+      "ruido_p95": 0.132905554679868,
+      "ruido_pregoes": 250,
+      "banda_um_tique_pp": 0.3032042893852942,
+      "banda_no_piso_pp": 0.3032042893852942,
+      "direito_no_piso": false,
+      "condicoes": {
+       "direito_negociou_ate_saida": true,
+       "preco_fora_do_piso": true,
+       "proporcao_documentada": true,
+       "regra_iii": true
+      },
+      "b3_percentual": 103.08945839
+     }
+    ],
+    "retorno_sem_direito": -0.19999999999999996,
+    "retorno_direito_um_tique": -0.1969679571061469,
+    "calculo": "entrada R$ 3,4 (2025-10-01, COTAHIST COTAHIST_A2025.ZIP linha 1583469, volume R$ 23468914); saída 1 × R$ 2,72 (2026-01-02, linha 214, volume R$ 13148615) + direitos R$ 0,01030894584 por ação inicial",
+    "correction_type": "documental"
+   }
+  }
+ ],
+ "conferencia_formacao": {
+  "csv": {
+   "linhas": 7,
+   "aplicadas": 7,
+   "por_tipo": {
+    "documental": 3,
+    "suspend": 4
+   },
+   "documental_retorno_igual_ao_proposto": true,
+   "documental_status_observed": true,
+   "documental_negociadas_nas_pontas": true,
+   "suspensas_sem_retorno": true,
+   "original_igual_ao_yahoo": true,
+   "demais_inalteradas": true
+  },
+  "junto_com_correcoes_v11": {
+   "linhas_v11": 307,
+   "linhas_e17c": 7,
+   "chaves_repetidas": 0,
+   "aplicadas": 314,
+   "estrito_sem_erro": true
+  },
+  "formacao": "data/audits/formacao_v11_20261004/resultado_sem_correcoes/retornos_formacao.parquet"
+ },
+ "alertas_sugeridos": {
+  "E17c-01": "suspenso (return_status suspended_by_review; sai da base)",
+  "E17c-02": "corrigido_documental",
+  "E17c-03": "concordante",
+  "E17c-04": "suspenso (return_status suspended_by_review; sai da base)",
+  "E17c-05": "corrigido_documental",
+  "E17c-06": "suspenso (return_status suspended_by_review; sai da base)",
+  "E17c-07": "suspenso (return_status suspended_by_review; sai da base)",
+  "E17c-08": "concordante",
+  "E17c-09": "concordante",
+  "E17c-10": "concordante",
+  "E17c-11": "corrigido_documental"
+ },
+ "pendencias": [
+  "Banda de um tique acima de 1 pp fora do piso: E17c-05 (IFCM3 2024-12-31: R$ 0,01 no IFCM1 move o retorno em 14,25 pp). Vale como as 4 do E10: corrigir e marcar para o cenário sem_subscricoes_incertas.",
+  "IFCM3 2025-06-30: a banda no piso é 1,12 pp, pouco acima do limiar convencional de 1 pp; com a proporção inicial (1,451857486, antes da rerratificação de 14/09/2025, posterior ao dia ex) seria 1,45 pp. A decisão (suspender) não muda.",
+  "Direitos a debêntures (VIVR11 em 2013; IFCM11 e IFCM12 em 2025): a unidade é uma debênture por direito (fator de cotação 1 na COTAHIST), como no precedente SEQL3 2024-03-31 da verificação do E10. O aviso da IFCM não diz o código de cada série; a ligação pela ordem do ISIN não muda a banda, porque os dois direitos fecham no preço mínimo.",
+  "JALL3 2023-06-30: a diferença de +0,73 pp inclui a convenção do E10 (provento em caixa, sem reinvestimento) contra o Yahoo (reinvestido).",
+  "As janelas 'manter' não têm linha de correção: o retorno do Yahoo fica, e só o rótulo muda (sem_comparacao_b3_quebra -> concordante).",
+  "Falta a verificação independente do E17c (a v11 exigia verificação de cada tema).",
+  "Nada foi aplicado na formação nem alterado fora desta pasta."
+ ],
+ "insumos": {
+  "cotahist_v11": {
+   "COTAHIST_VISTA_2013.parquet": {
+    "sha256": "0fd3bb8f589c9fecadcc4025895f899abb8573c7fcc031c99dfb19072f74f851",
+    "confere_manifesto": true
+   },
+   "COTAHIST_VISTA_2023.parquet": {
+    "sha256": "669920b2ea604cad8e52c647b9c5587332fc6c6c16be47dfa62ee591e3a08052",
+    "confere_manifesto": true
+   },
+   "COTAHIST_VISTA_2024.parquet": {
+    "sha256": "feb0a6e4917d7dba0b2a7cd10e78b6910129ca1298fc1ef9ba5d289812d9c61f",
+    "confere_manifesto": true
+   },
+   "COTAHIST_VISTA_2025.parquet": {
+    "sha256": "204005ea3774dbf52841d70f43c3ad2bfebcd644b472286396fb360ea6a94d3c",
+    "confere_manifesto": true
+   },
+   "COTAHIST_VISTA_2026.parquet": {
+    "sha256": "36e93556bd8133036bc0e47c75f9b499b34e7b3126003ee996b88fe2f6cb8d9a",
+    "confere_manifesto": true
+   }
+  },
+  "suplementos_b3": {
+   "IFCM": {
+    "arquivo": "data/research/eventos_b3_v11_20261004/respostas/supplement_IFCM.json",
+    "sha256": "34a1d732efff18f744bc42fdbd25c952fc965d5210701a0377835644a22c2775"
+   },
+   "ONCO": {
+    "arquivo": "data/research/eventos_b3_v11_20261004/respostas/supplement_ONCO.json",
+    "sha256": "16db27ebcd6ad3d880b52e623695fedc54f6fbde1b5a9d5fa85dd6f8ddb8cebe"
+   },
+   "VVEO": {
+    "arquivo": "data/research/eventos_b3_v11_20261004/respostas/supplement_VVEO.json",
+    "sha256": "9628f29563544c6ac55292254ac9e4de0aa539bf3a5b90f0099a3f831a0a498d"
+   },
+   "JALL": {
+    "arquivo": "data/research/eventos_b3_v11_20261004/respostas/supplement_JALL.json",
+    "sha256": "e671b1059e051843f575167da3b4d6d55cbc83f5e98ed68784deec566a6527d1"
+   },
+   "CVCB": {
+    "arquivo": "data/research/eventos_b3_20261002/respostas/supplement_CVCB.json",
+    "sha256": "0a67cab65e5a461eb194e2e52465ca0325d74168626897da974eba70f8fa6ea5"
+   },
+   "VIVR": {
+    "arquivo": "data/research/eventos_b3_recuperadas_20261003/respostas/supplement_VIVR.json",
+    "sha256": "62459fc593972d8351c2f48982b6a19c275f52029f78d82b4b9e5c015369e262"
+   }
+  },
+  "series_b3": [
+   "data/research/serie_b3_20261002/series_b3.parquet",
+   "data/research/serie_b3_recuperadas_20261003/series_b3.parquet",
+   "data/research/serie_b3_v11_20261004/series_b3.parquet"
+  ],
+  "yahoo": "data/research/precos_yahoo_v11_20261004/precos.parquet",
+  "formacao": "data/audits/formacao_v11_20261004/resultado/retornos_formacao.parquet",
+  "formacao_sem_correcoes": "data/audits/formacao_v11_20261004/resultado_sem_correcoes/retornos_formacao.parquet",
+  "base": "data/exports/mestrado_didatico_v11_20261004/base_principal.parquet"
+ },
+ "arquivos": [
+  "baixar_documentos.py",
+  "decidir.py",
+  "decisoes.csv",
+  "correcoes.csv",
+  "fontes.json",
+  "fontes/",
+  "textos/",
+  "ipe_candidatos.csv",
+  "ipe_indices.json",
+  "resultado.json",
+  "LEIA_ME.md"
+ ]
+}

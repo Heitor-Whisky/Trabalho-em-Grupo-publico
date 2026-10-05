@@ -1,0 +1,57 @@
+{
+ "janelas": 11275,
+ "herdadas_da_v9": 10455,
+ "refeitas_ou_novas": 820,
+ "refeitas_por_instrumento": 94,
+ "refeitas_com_rotulo_mudado": 5,
+ "rotulos_por_decisao": 124,
+ "rotulos_por_decisao_por_tema": {
+  "E02_distribuicoes_sem_fator": 4,
+  "E03b_pendencias_proventos": 1,
+  "E04_inconclusivos_parciais_lupa": 1,
+  "E10_subscricoes_direitos": 15,
+  "E16_janelas_novas_divergentes": 1,
+  "E17a_quebras_eventos_acoes": 69,
+  "E17b_quebras_proventos": 29,
+  "E17c_subscricoes_auditoria": 4
+ },
+ "janelas_para_revisao": 0,
+ "return_cross_check": {
+  "concordante": 8844,
+  "corrigido_documental": 101,
+  "corrigido_para_b3": 115,
+  "divergencia_1_5pp": 133,
+  "divergente_inconclusivo": 1,
+  "saida_opa_dinheiro": 13,
+  "sem_comparacao_b3_quebra": 165,
+  "somente_b3": 1881,
+  "somente_yahoo": 11,
+  "yahoo_confirmado": 11
+ },
+ "gol_20250630": 1,
+ "subscricoes_incertas": 5,
+ "neutral_values": [
+  "concordante",
+  "corrigido_para_b3",
+  "yahoo_confirmado",
+  "somente_b3",
+  "somente_yahoo",
+  "repeticao",
+  "codigo_duplo",
+  "corrigido_documental",
+  "saida_opa_dinheiro"
+ ],
+ "temas_lidos": [
+  "E16_janelas_novas_divergentes",
+  "E17a_quebras_eventos_acoes",
+  "E17b_quebras_proventos",
+  "E17c_subscricoes_auditoria",
+  "E16b_janelas_refeitas",
+  "E02_distribuicoes_sem_fator",
+  "E03b_pendencias_proventos",
+  "E04_inconclusivos_parciais_lupa",
+  "E10_subscricoes_direitos"
+ ],
+ "output_sha256": "c936e3e77927243b01281e39a79dbd5860cc71b75cf784fc252bc4cedf3ce3d6",
+ "code": "78c9f6a2a8010d9c4276e56e6a57e7c7fe3889b63a714ff1d40275122c172d4c"
+}

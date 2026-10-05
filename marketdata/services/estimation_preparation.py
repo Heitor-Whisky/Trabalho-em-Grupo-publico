@@ -16,6 +16,12 @@ the mark at the statement's own cutoff), winsorization.admissible_only and winso
 minimum_observation_scenarios and statement_fallback (inputs.fallback_panel; rules R1/R2 as scenarios).
 A panel whose return corrections carry suspensions (return_suspension_<h>m) gets the return step
 return_suspended.
+
+Optional keys of the v11.1 review, absent by default: inputs.row_flags (boolean marks per row, e.g.
+documented accounting hypotheses, for scenario_flags; never exclude by themselves),
+gretl_export.inadmissible_originals_as_na (inadmissible original regressor values exported as NA to
+Gretl; base_principal keeps them with the admissibility mark) and overlap_report = "split" (shared
+endpoints apart from strict overlaps of the return windows).
 """
 from pathlib import Path
 import argparse
@@ -59,7 +65,8 @@ RETURN_STEPS = {'instrument_or_return_unavailable','benchmark_unavailable','inva
 KNOWLEDGE_RULES = {'cutoff_and_signal','available_by_signal'}
 RETURN_SOURCES = {'b3_cotahist_total_return':'B3 COTAHIST close with B3 cash and share events (total return)',
                   'documental_reconstruction':'Documented reconstruction: B3 COTAHIST closes and observed value of distributed assets or rights (total return)',
-                  'opa_cash_exit':'Cash tender offer (OPA) price paid at delisting, held to the window exit; B3 COTAHIST entry'}
+                  'opa_cash_exit':'Cash tender offer (OPA) price paid at delisting, held to the window exit; B3 COTAHIST entry',
+                  'documental_code_succession':'Documented code succession inside the window: B3 COTAHIST entry on the old code, exit on the new code times the documented ratio, cash events added'}
 LIQUIDITY_STEPS = {'invalid_liquidity_timing','liquidity_unavailable_or_below_threshold'}
 MATURITY_STEP = 'insufficient_prior_history'
 MATURITY_BASES = {'usable_rows','formation_eligible'}
@@ -319,6 +326,7 @@ def prepare_frame(panel, metadata, cfg):
         validtimes &= d.target_date.eq(exact_target)
     inside=d.entry_date.ge(_date(d.occurrence_start))&d.exit_date.le(_date(d.occurrence_end))
     if 'price_source' in d:inside |= d.entry_date.ge(_date(d.occurrence_start))&d.price_source.eq('opa_cash_exit')  # paid after the last session
+    if 'price_source' in d:inside |= d.entry_date.ge(_date(d.occurrence_start))&d.price_source.eq('documental_code_succession')  # exit on the successor code
     identity=d.instrument_id.notna()&d.provider_symbol.notna()&d.selection_status.eq('selected')
     recomputed=d.exit_adjusted_close/d.entry_adjusted_close-1
     numericmatch=np.isclose(d.return_raw,recomputed,rtol=1e-10,atol=1e-10,equal_nan=False)
@@ -600,6 +608,15 @@ def join_window_alerts(panel,alerts,spec=None,flag_name='janela_com_alerta'):
         flag|=out[c].astype(bool) if c in booleans else out[c].notna()&~out[c].isin(neutral)
     out[flag_name]=flag
     return out,columns
+
+
+def join_row_flags(panel,flags):
+    """Boolean marks per row (v11.1, inputs.row_flags) keyed by (company_id, formation_date); rows absent from the
+    table are False. They only feed scenario_flags and the Gretl export, never the main sample."""
+    columns=[c for c in flags if c not in ('company_id','formation_date')]
+    if not columns or any(not _is_boolean(flags[c]) for c in columns):raise ValueError('Marcas por linha devem ser booleanas')
+    out,columns=join_window_alerts(panel,flags,{'flag_columns':[]},flag_name='_row_flag')
+    return out.drop(columns='_row_flag'),columns
 
 
 VALUE_CORRECTION_COLUMNS=['company_id','reference_date','variable','action','reason','evidence']
@@ -943,6 +960,10 @@ def execute(config_path):
     for spec in cfg.get('company_flags',[]):  # v11: other company-level marks of the universe (e.g. companies new in v11)
         source=universe if spec.get('input','universe')=='universe' else pl.read_parquet(inputs[spec['input']]).to_pandas()
         panel[spec['name']]=recovered_flags(panel,source,spec['column']);new_columns+=[spec['name']]
+    row_flag_columns=[]
+    if 'row_flags' in inputs:
+        path=inputs['row_flags'];panel,row_flag_columns=join_row_flags(panel,(pl.read_csv(path) if path.suffix.lower()=='.csv' else pl.read_parquet(path)).to_pandas())
+        new_columns+=row_flag_columns
     comparability_columns=[]
     if 'comparability_alerts' in inputs:
         path=inputs['comparability_alerts'];table_=(pl.read_csv(path,try_parse_dates=False) if path.suffix.lower()=='.csv' else pl.read_parquet(path)).to_pandas()
@@ -996,7 +1017,7 @@ def execute(config_path):
     cols+=new_columns
     cols=list(dict.fromkeys(c for c in cols if c in sample));sample=sample[cols]
     save('base_principal',sample);save('observacoes_auditadas',audit);save('filtros_perdas',losses)
-    gretl_aliases=cfg.get('gretl_export',{}).get('columns',{})
+    gretl_aliases=cfg.get('gretl_export',{}).get('columns',{});gretl_na={}
     if cfg.get('gretl_export'):
         import re
         # New columns go to Gretl under short names unless configured; booleans as 0/1.
@@ -1005,9 +1026,16 @@ def execute(config_path):
         # v11: admissibility of each winsorized regressor, next to its Gretl name (<alias>_ok).
         added|={f['name']+'_admissible':gretl_aliases[f['name']][:28]+'_ok' for f in cfg['features']
                 if f['name']+'_admissible' in sample and f['name'] in gretl_aliases}
+        added|={c:c for c in row_flag_columns if c in sample and c not in gretl_aliases}
         aliases=gretl_aliases={**gretl_aliases,**added}
         if len(set(aliases.values()))!=len(aliases) or any(not re.fullmatch(r'[A-Za-z][A-Za-z0-9_]{0,30}',x) for x in aliases.values()):raise ValueError('Invalid or duplicate Gretl variable names')
         g=sample[list(aliases)].rename(columns=aliases)
+        if cfg['gretl_export'].get('inadmissible_originals_as_na'):
+            # v11.1: an original regressor value that is not admissible (its winsorized copy is NA) is NA in Gretl too.
+            for f in cfg['features']:
+                if f['name'] in aliases and f['name']+'_admissible' in sample:
+                    bad=~sample[f['name']+'_admissible'].eq(True)&sample[f['name']].notna()
+                    g.loc[bad.to_numpy(),aliases[f['name']]]=np.nan;gretl_na[f['name']]=int(bad.sum())
         if cfg['gretl_export'].get('booleans_as_integers'):  # Gretl codes text booleans as 1/2; export 0/1
             for c in g.columns:
                 if g[c].dtype==bool:g[c]=g[c].astype('int64')
@@ -1022,6 +1050,8 @@ def execute(config_path):
         for s in cfg.get('company_flags',[]):
             if s.get('gretl') and s['name'] in aliases:extra.append((s.get('scenario','sem_'+s['name']),f"{aliases[s['name']]} == 0",s.get('explanation','')))
         if 'company_rows_main' in aliases:extra+=[(l,c.replace('n_firm_main',aliases['company_rows_main']),t) for l,c,t in minimum_restrictions]
+        for label,column,text in (cfg.get('scenario_flags') or []):
+            if column in row_flag_columns and column in aliases:extra.append((label,f"{aliases[column]} == 0",text))
         restrictions=gretl_restrictions({c:aliases[c] for c in new_columns if c in aliases},extra)
         if restrictions:(out/'restricoes_gretl.inp').write_text(restrictions,'utf8')
     save('metadados_regressoras',meta);save('limites_winsorizacao',pd.DataFrame(bounds))
@@ -1052,7 +1082,15 @@ def execute(config_path):
     overlap=sample.sort_values(['company_id','entry_date']).copy()
     overlap['previous_max_exit']=overlap.groupby('company_id').exit_date.transform(lambda s:s.cummax().shift())
     overlap['overlaps_previous_return']=overlap.entry_date.le(overlap.previous_max_exit)
-    save('sobreposicoes',overlap[['estimation_id','company_id','entry_date','exit_date','previous_max_exit','overlaps_previous_return']])
+    overlap_columns=['estimation_id','company_id','entry_date','exit_date','previous_max_exit','overlaps_previous_return']
+    split_overlap=cfg.get('overlap_report')=='split'
+    if cfg.get('overlap_report') not in (None,'split'):raise ValueError('overlap_report desconhecido: '+str(cfg.get('overlap_report')))
+    if split_overlap:
+        # v11.1: overlaps_previous_return counts an entry on the previous exit day; that is a shared endpoint, not an overlap.
+        overlap['shares_previous_endpoint']=overlap.entry_date.eq(overlap.previous_max_exit)
+        overlap['strict_overlap_previous_return']=overlap.entry_date.lt(overlap.previous_max_exit)
+        overlap_columns+=['shares_previous_endpoint','strict_overlap_previous_return']
+    save('sobreposicoes',overlap[overlap_columns])
     holes=sample_gaps(audit,sample);save('lacunas_amostra',holes)
     if cfg.get('company_coverage'):
         spec=cfg['company_coverage'] if isinstance(cfg['company_coverage'],dict) else {}
@@ -1087,7 +1125,9 @@ def execute(config_path):
     defined={item['variable'] for item in dictionary}
     for c in new_columns:
         if c in sample and c not in defined:
-            definition,unit,limitation=NEW_DICTIONARY.get(c,('Alerta da janela de retorno (tabela inputs.window_alerts)','booleano' if c in sample and pd.api.types.is_bool_dtype(sample[c].dtype) else 'categoria',''))
+            default=(('Marca por linha (tabela inputs.row_flags)','booleano','Não exclui; cenário em scenario_flags.') if c in row_flag_columns else
+                     ('Alerta da janela de retorno (tabela inputs.window_alerts)','booleano' if c in sample and pd.api.types.is_bool_dtype(sample[c].dtype) else 'categoria',''))
+            definition,unit,limitation=NEW_DICTIONARY.get(c,default)
             dictionary.append(dict(variable=c,definition=definition,formula='',unit=unit,limitation=limitation))
     aliases=gretl_aliases
     for item in dictionary:item['gretl_name']=aliases.get(item['variable'],'')
@@ -1102,6 +1142,9 @@ def execute(config_path):
     if alert_columns:summary['window_alert_rows']=int(sample.janela_com_alerta.sum())
     if cfg.get('feature_knowledge'):summary['feature_knowledge']=cfg['feature_knowledge']
     if comparability_columns:summary['comparability_alert_rows']=int(sample.quebra_comparabilidade.sum())
+    if split_overlap:summary['overlap_report']=dict(shared_endpoints=int(overlap.shares_previous_endpoint.sum()),strict_overlaps=int(overlap.strict_overlap_previous_return.sum()))
+    if row_flag_columns:summary['row_flags']={c:int(sample[c].sum()) for c in row_flag_columns}
+    if cfg.get('gretl_export',{}).get('inadmissible_originals_as_na'):summary['gretl_inadmissible_originals_na']=gretl_na
     if 'value_corrections' in inputs:summary['value_corrections_rows']=int(audit.value_corrections.notna().sum())
     if f"return_suspension_{h}m" in audit:summary['return_suspended_rows']=int(audit[f"return_suspension_{h}m"].notna().sum())
     if cfg.get('feature_knowledge') and 'price_source' in sample:summary['rows_by_price_source']=sample.price_source.value_counts().to_dict()

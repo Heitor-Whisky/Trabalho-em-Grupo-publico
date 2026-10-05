@@ -386,6 +386,18 @@ def test_typed_corrections_fail_loudly():
         apply_return_corrections(returns, pl.concat([b3, typed("suspend")], how="diagonal_relaxed"))
 
 
+def test_typed_succession_documental_has_its_own_source_and_needs_volume_at_both_ends():
+    """v11.1 (E19): a window crossing a documented code succession, entry on the old code and exit on the new one."""
+    returns = returns_with_benchmark()
+    key = (pl.col("company_id") == "A") & (pl.col("formation_date") == date(2022, 3, 31))
+    out = apply_return_corrections(returns, typed("succession_documental"))
+    row = out.filter(key).row(0, named=True)
+    assert abs(row["return_yahoo_adj"] - 0.25) < 1e-12 and row["entry_price_source"] == row["exit_price_source"] == "documental_code_succession"
+    assert row["return_status"] == "observed" and row["return_correction_type"] == "succession_documental" and row["exit_traded"]
+    with pytest.raises(ValueError, match="volume B3 na saída"):
+        apply_return_corrections(returns, typed("succession_documental", exit_volume=0.0))
+
+
 def test_typed_b3_series_matches_the_untyped_path():
     returns = returns_with_benchmark()
     untyped = apply_return_corrections(returns, correction_frame())
@@ -419,3 +431,64 @@ def test_liquidity_volumes_from_b3_replace_provider_volume_only_for_liquidity():
     swapped = b3_liquidity_prices(p, b3.filter(pl.col("provider_symbol") != "BBB4.SA"))
     assert swapped.filter(pl.col("provider_symbol") == "BBB4.SA")["volume"].sum() == 0  # no B3 trade, not traded
     assert swapped.sort("provider_symbol", "date")["adjusted_close"].equals(p.sort("provider_symbol", "date")["adjusted_close"])
+
+
+def succession_case():
+    """Company D converts DDD4 into DDD3 on 2021-10-01 (no session between the codes); DDD3 had an illiquid earlier listing."""
+    p = v6_prices().filter(pl.col("provider_symbol") != "^BVSP")
+    days = p.filter(pl.col("provider_symbol") == "AAA3.SA").select("date", "adjusted_close", "close")
+    switch = date(2021, 10, 1)
+    old = days.filter(pl.col("date") < switch).with_columns(pl.lit("DDD4.SA").alias("provider_symbol"), pl.lit(200).alias("volume"))
+    new = days.with_columns(pl.lit("DDD3.SA").alias("provider_symbol"), pl.when(pl.col("date") < switch).then(0).otherwise(300).alias("volume"))
+    prices = pl.concat([p, old.select(p.columns), new.select(p.columns)], how="vertical_relaxed")
+    base = dict(isin="BRD", valid_to=None, predecessor_ticker=None, issuer_name="D", company_id="D")
+    extra = pl.DataFrame([dict(base, ticker="DDD4", share_class="PN", valid_from=date(2021, 1, 4), valid_to=date(2021, 9, 30), left_censored=True,
+                               provider_symbol="DDD4.SA", instrument_id="iD4"),
+                          dict(base, ticker="DDD3", share_class="ON", valid_from=switch, left_censored=False, provider_symbol="DDD3.SA", instrument_id="iD3")],
+                         schema_overrides={"valid_to": pl.Date})
+    candidates = pl.concat([v6_candidates(), extra.select(v6_candidates().columns)])
+    successions = pl.DataFrame({"company_id": ["D"], "provider_symbol": ["DDD3.SA"], "predecessor_symbol": ["DDD4.SA"], "succession_date": ["2021-10-01"]})
+    return prices, candidates, successions
+
+
+def test_liquidity_successions_measure_the_successor_on_its_predecessor_sessions():
+    """v11.1 (E19): the successor's history and sessions before the change come from the predecessor; selection validity untouched."""
+    from marketdata.services.formation_panel import liquidity_successions
+    prices, candidates, successions = succession_case()
+    cal = market_calendar(prices, 1)
+    policy, dates = {"minimum_presence": 0.95, "minimum_coverage": 1.0}, [date(2021, 6, 30), date(2022, 3, 31)]
+    plain = yahoo_liquidity(candidates, prices, cal, dates, policy).filter(pl.col("company_id") == "D")
+    c, p = liquidity_successions(candidates, prices, successions)
+    linked = yahoo_liquidity(c, p, cal, dates, policy, volume_basis="b3_cotahist_financial_volume").filter(pl.col("company_id") == "D")
+    before = plain.filter((pl.col("ticker") == "DDD3") & (pl.col("formation_date") == date(2022, 3, 31))).row(0, named=True)
+    after = linked.filter((pl.col("ticker") == "DDD3") & (pl.col("formation_date") == date(2022, 3, 31))).row(0, named=True)
+    assert not before["full_history"] and not before["liquidity_95"]
+    assert after["full_history"] and after["liquidity_95"] and after["presence"] == 1.0 and after["volume_basis"] == "b3_cotahist_financial_volume"
+    # Before the change the successor is measured on the predecessor's volume (200), not on its own illiquid bars.
+    expected = cal.filter(pl.col("date").is_between(date(2021, 3, 31), date(2022, 3, 30)))
+    share_old = expected.filter(pl.col("date") < date(2021, 10, 1)).height
+    assert abs(after["mean_daily_volume"] - 10.0 * (200 * share_old + 300 * (expected.height - share_old)) / expected.height) < 1e-6
+    # The listing validity that selects the instrument is unchanged: no successor row before the change.
+    assert linked.filter((pl.col("ticker") == "DDD3") & (pl.col("formation_date") == date(2021, 6, 30))).height == 0
+    assert p.filter(pl.col("provider_symbol") == "DDD4.SA").equals(prices.filter(pl.col("provider_symbol") == "DDD4.SA"))
+    assert plain.filter(pl.col("ticker") != "DDD3").drop("volume_basis").equals(linked.filter(pl.col("ticker") != "DDD3").drop("volume_basis", "liquidity_from"))
+
+
+def test_liquidity_successions_reject_an_undocumented_shape():
+    from marketdata.services.formation_panel import liquidity_successions
+    prices, candidates, successions = succession_case()
+    with pytest.raises(ValueError, match="Sucessor"):
+        liquidity_successions(candidates, prices, successions.with_columns(pl.lit("2021-10-04").alias("succession_date")))
+    with pytest.raises(ValueError, match="Antecessor"):
+        liquidity_successions(candidates, prices, successions.with_columns(pl.lit("AAA4.SA").alias("predecessor_symbol")))
+    with pytest.raises(ValueError, match="sem pregões do antecessor"):
+        liquidity_successions(candidates, prices.filter(pl.col("provider_symbol") != "DDD4.SA"), successions)
+    with pytest.raises(ValueError, match="encadeada"):
+        liquidity_successions(candidates, prices, pl.concat([successions, successions.with_columns(pl.lit("DDD4.SA").alias("provider_symbol"),
+                                                                                              pl.lit("X.SA").alias("predecessor_symbol"))]))
+
+
+def test_liquidity_without_v11_1_keys_keeps_the_provider_volume_label():
+    prices, candidates, _ = succession_case()
+    m = yahoo_liquidity(candidates, prices, market_calendar(prices, 1), [date(2022, 3, 31)], {})
+    assert set(m["volume_basis"]) == {"yahoo_close_times_shares"} and "liquidity_from" not in m.columns

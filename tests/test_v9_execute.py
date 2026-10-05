@@ -319,3 +319,60 @@ def test_company_period_sector_overrides_registry_sector_inside_the_period(forma
     with pytest.raises(ValueError):
         estimation_preparation.execute(preparation_config(formation, "formacao", output="base_setor_ruim",
                                                           company_periods=[dict(period, sector="Setor sem macro")]))
+
+
+def test_preparation_v11_1_keys_row_flags_gretl_na_and_overlap_split(formation):
+    """v11.1: row marks feed only their scenarios; inadmissible originals are NA in Gretl only; shared endpoints apart from overlaps."""
+    marks = pl.DataFrame([dict(company_id="A", formation_date="2021-06-30", marca_a=True, marca_b=False),
+                          dict(company_id="B", formation_date="2021-09-30", marca_a=False, marca_b=True)])
+    marks.write_csv(formation / "marcas.csv")
+    winsor = dict(quantiles=[0.1, 0.9], by="signal_date", admissible_only=True, na_inadmissible=True,
+                  columns=["return_future_pct", "roa_pct", "equity_assets_pct", "revenue_growth_pct", "cash_assets_pct", "excess_return_pct", "excess_rf_pct"])
+    base_keys = dict(winsorization=winsor, feature_knowledge="available_by_signal")
+    config = preparation_config(formation, "formacao", output="base_v11_1", overlap_report="split",
+                                scenario_flags=[["sem_marca_a", "marca_a", "retira as linhas com a marca A"]], **base_keys)
+    cfg = json.loads(config.read_text("utf8"))
+    cfg["inputs"]["row_flags"] = "marcas.csv"
+    # One optional value (cash) known only after the formation: present in base_principal, not admissible.
+    lineage = pl.read_parquet(formation / "lineage.parquet")
+    estimation_preparation.execute(preparation_config(formation, "formacao", output="base_v11_1_escolha", **base_keys))
+    late = tables(formation / "base_v11_1_escolha")["base_principal"].filter(pl.col("cash").is_not_null()).row(0, named=True)
+    hit = (pl.col("variable") == "cash") & (pl.col("company_id") == late["company_id"]) & (pl.col("reference_date") == late["reference_date"])
+    lineage.with_columns(pl.when(hit).then(pl.lit("2030-01-01")).otherwise(pl.col("result_available_from")).alias("result_available_from")).write_parquet(
+        formation / "lineage_v11_1.parquet")
+    cfg["inputs"]["lineage"] = "lineage_v11_1.parquet"
+    cfg["gretl_export"] = dict(cfg["gretl_export"], inadmissible_originals_as_na=True,
+                               columns=dict(cfg["gretl_export"]["columns"], revenue_growth_pct="growth", cash_assets_pct="cash"))
+    config.write_text(json.dumps(cfg, ensure_ascii=False), encoding="utf8")
+    result = estimation_preparation.execute(config)
+    out = tables(formation / "base_v11_1")
+    base, g = out["base_principal"], out["base_gretl"]
+    # Marks: joined, False where absent, exported 0/1, scenario counted and ready in Gretl; the main sample is unchanged.
+    flagged = base.filter(pl.col("marca_a"))
+    assert base["marca_a"].sum() == flagged.height and result["summary"]["row_flags"]["marca_a"] == flagged.height
+    sens = {r["scenario"]: r["observations"] for r in out["sensibilidade"].iter_rows(named=True)}
+    assert sens["sem_marca_a"] == base.height - flagged.height and sens["main"] == base.height
+    assert g.schema["marca_a"] == pl.Int64 and "smpl marca_a == 0 --restrict" in (formation / "base_v11_1" / "restricoes_gretl.inp").read_text("utf8")
+    assert "smpl marca_b == 0" not in (formation / "base_v11_1" / "restricoes_gretl.inp").read_text("utf8")  # no scenario named for it
+    # Gretl: original NA exactly where present but not admissible; base_principal keeps the original with its mark.
+    total = 0
+    for name, alias in [("revenue_growth_pct", "growth"), ("cash_assets_pct", "cash")]:
+        bad = base[name].is_not_null() & ~base[name + "_admissible"]
+        total += bad.sum()
+        assert g.filter(bad)[alias].null_count() == bad.sum()
+        assert g.filter(~bad)[alias].equals(base.filter(~bad)[name].alias(alias))
+    assert total > 0 and sum(result["summary"]["gretl_inadmissible_originals_na"].values()) == total
+    # Overlaps: entry on the previous exit day is a shared endpoint, not a strict overlap; the old count is their sum.
+    o = out["sobreposicoes"]
+    assert (o["shares_previous_endpoint"] | o["strict_overlap_previous_return"]).equals(o["overlaps_previous_return"].fill_null(False).alias("shares_previous_endpoint"))
+    split = result["summary"]["overlap_report"]
+    assert split["shared_endpoints"] + split["strict_overlaps"] == result["summary"]["overlapping_windows"]
+    # Without the keys, the same configuration writes none of the new columns.
+    plain = preparation_config(formation, "formacao", output="base_v11_1_sem", **base_keys)
+    cfg = json.loads(plain.read_text("utf8"))
+    cfg["inputs"]["lineage"] = "lineage_v11_1.parquet"
+    plain.write_text(json.dumps(cfg, ensure_ascii=False), encoding="utf8")
+    estimation_preparation.execute(plain)
+    old = tables(formation / "base_v11_1_sem")
+    assert "shares_previous_endpoint" not in old["sobreposicoes"].columns and "marca_a" not in old["base_principal"].columns
+    assert old["base_principal"].equals(base.drop("marca_a", "marca_b"))
