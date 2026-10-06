@@ -155,4 +155,4 @@ $py = "$env:USERPROFILE\anaconda3\envs\P314\python.exe"
 & $py data/audits/estimacao_v11_20261004/comparar_mesma_amostra.py data/exports/mestrado_didatico_v11_2_20261005 data/audits/estimacao_v11_20261004/v11_2_mesma_amostra
 ```
 
-**Travas.** Com o código desta versão e sem as chaves novas, as configurações anteriores reproduzem as saídas oficiais ([resultado](../../audits/revisao_v11_2_20261005/travas/resultado.json)): as formações v5 a v9, v11-a, v11 e v11.1 e as bases v4 a v9, v11-a, v11 e v11.1 (ver o resultado da execução no LEIA_ME da revisão). A suíte de testes passa por inteiro (887 testes).
+**Travas.** Com o código desta versão e sem as chaves novas, as configurações anteriores reproduzem as saídas oficiais ([resultado](../../audits/revisao_v11_2_20261005/travas/resultado.json)): as formações v5 a v9, v11-a, v11 e v11.1 e as bases v4 a v9, v11-a, v11 e v11.1 (a exceção conhecida é a formação v11-a sem correções, por causa da Fictor; ver a seção Travas de regressão do [LEIA_ME da revisão](../../audits/revisao_v11_2_20261005/LEIA_ME.md)). A suíte de testes passa por inteiro (887 testes).

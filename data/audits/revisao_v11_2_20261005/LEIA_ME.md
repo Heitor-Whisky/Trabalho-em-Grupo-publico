@@ -52,7 +52,15 @@ A última (+233,7%) foi pega pela revisão das janelas novas (E16c): o Yahoo div
 - **Alertas de janela:** 11.301 janelas, 11.275 herdadas da v11.1 e 26 refeitas ou novas, nenhuma para revisão.
 - **Trava da base v11.1 → v11.2** ([trava_v11_2.json](../../exports/mestrado_didatico_v11_2_20261005/trava_v11_2.json)): entram 13 linhas (6 pela companhia nova e 7 pelas conversões), nenhuma sai e nenhuma fica sem causa. As colunas novas são `continuidade_sem_ponte`, `janela_apos_cancelamento_registro` e `new_v11_2`.
 - **Gretl:** `abrir_no_gretl.inp` roda sem erro e as contagens (9.212 linhas, 9.024 na comum, 6 da Smiles, 6.972 de continuidade, 1 após o cancelamento) batem com a preparação.
-- **Regressão:** [travas](travas/rodar_travas_v11_2.py): formações v5 a v9, v11-a, v11 e v11.1 (com e sem correções) e bases v4 a v9, v11-a, v11 e v11.1, ver o resultado abaixo.
+- **Regressão:** [travas](travas/rodar_travas_v11_2.py): formações v5 a v9, v11-a, v11 e v11.1 (com e sem correções) e bases v4 a v9, v11-a, v11 e v11.1; resultado na seção Travas de regressão, abaixo.
+
+## Travas de regressão
+
+Com o código da v11.2 e sem as chaves novas, as configurações anteriores reproduzem as saídas oficiais: formações v5 a v9, v11-a, v11 e v11.1 (com e sem correções) e bases v4 a v9, v11-a, v11 e v11.1 (o [resultado.json](travas/resultado.json) tem uma entrada por tabela Parquet).
+
+**Exceção conhecida: a formação intermediária v11-a sem correções** (`candidatos_liquidez` e `retornos_formacao`), a mesma da trava da v11.1. A saída oficial foi gravada antes de a Atom/Fictor entrar nos candidatos e nas séries B3; a [conferência](../revisao_v11_1_20261004/travas/conferencia_v11a_sem_correcoes.json) mostra que toda diferença é da Fictor ou da proveniência do arquivo de séries, com preços e retornos iguais. Por isso `todas_identicas` fica `false` no resultado.
+
+**Nota da execução.** O `resultado.json` foi gravado antes da limpeza final do executor. Na limpeza, a remoção de `saida_v11` falhou com `PermissionError` (bloqueio do OneDrive), de modo que o `rodar_travas.err` tem esse traceback e o log não traz a linha JSON final. As pastas `saida_*` foram removidas à mão e os manifestos ficaram em [manifestos](travas/manifestos).
 
 ## Ponto 4: documentação dos cenários
 
