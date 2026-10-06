@@ -43,6 +43,7 @@ São 21 documentos da 023140 nos ZIPs locais. A tabela traz tipo, data de refer�
 - DFP 2012–2016: 5 anos. ITR 2013–2017: 5 anos. **A regra passa.**
 - **Ressalva:** a DFP 2012 (id 26415) tem receita e lucro iguais a zero. O exercício vai de 10/06/2012 a 31/12/2012, com a companhia pré-operacional.
 - Pela contagem estrita (lucro diferente de zero) seriam só 4 DFP, e a regra não passaria. **Decisão do usuário.**
+- **Decisão (v11.3, auditoria da v11.2):** a DFP 2012 fica na contagem. Zero é valor observado, não ausência, e a regra não exige lucro positivo nem exercícios operacionais completos. Descrição correta: cinco DFP, a primeira de um exercício parcial e pré-operacional; não cinco anos completos de operação.
 
 **Sobreposição com a 024252** ([sobreposicao_24252.csv](sobreposicao_24252.csv)):
 - A DFP 2016 (id 69097) e os ITR 1T17 e 2T17 (ids 69098 e 69099) foram entregues em 13/10/2017.

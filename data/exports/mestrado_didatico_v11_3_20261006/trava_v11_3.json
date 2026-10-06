@@ -1,0 +1,247 @@
+{
+  "v11_2": {
+    "linhas": 9212,
+    "companhias": 307,
+    "comum": 9024
+  },
+  "v11_3": {
+    "linhas": 9211,
+    "companhias": 307,
+    "comum": 9023,
+    "companhias_comum": 304,
+    "smiles": 5
+  },
+  "entram": 0,
+  "saem": [
+    {
+      "company_id": "BR_CVM_023140",
+      "formation_date": "2017-06-30",
+      "primary_exclusion": "fora_do_periodo_confiavel_da_companhia"
+    }
+  ],
+  "retirada_conforme": true,
+  "datas_da_populacao_alteradas": [
+    "2017-06-30",
+    "2017-09-30"
+  ],
+  "linhas_comuns": 9211,
+  "colunas_novas": [],
+  "colunas_retiradas": [],
+  "colunas_alteradas": {
+    "return_future_pct_winsor": {
+      "linhas": 4,
+      "explicadas": 4,
+      "companhias": 4,
+      "datas": [
+        "2017-06-30"
+      ]
+    },
+    "roa_pct_winsor": {
+      "linhas": 8,
+      "explicadas": 8,
+      "companhias": 4,
+      "datas": [
+        "2017-06-30",
+        "2017-09-30"
+      ]
+    },
+    "equity_assets_pct_winsor": {
+      "linhas": 8,
+      "explicadas": 8,
+      "companhias": 4,
+      "datas": [
+        "2017-06-30",
+        "2017-09-30"
+      ]
+    },
+    "debt_assets_pct_winsor": {
+      "linhas": 4,
+      "explicadas": 4,
+      "companhias": 2,
+      "datas": [
+        "2017-06-30",
+        "2017-09-30"
+      ]
+    },
+    "revenue_growth_pct_winsor": {
+      "linhas": 8,
+      "explicadas": 8,
+      "companhias": 6,
+      "datas": [
+        "2017-06-30",
+        "2017-09-30"
+      ]
+    },
+    "cfo_assets_pct_winsor": {
+      "linhas": 8,
+      "explicadas": 8,
+      "companhias": 5,
+      "datas": [
+        "2017-06-30",
+        "2017-09-30"
+      ]
+    },
+    "cash_assets_pct_winsor": {
+      "linhas": 8,
+      "explicadas": 8,
+      "companhias": 6,
+      "datas": [
+        "2017-06-30",
+        "2017-09-30"
+      ]
+    },
+    "asset_turnover_winsor": {
+      "linhas": 4,
+      "explicadas": 4,
+      "companhias": 2,
+      "datas": [
+        "2017-06-30",
+        "2017-09-30"
+      ]
+    },
+    "excess_return_pct_winsor": {
+      "linhas": 4,
+      "explicadas": 4,
+      "companhias": 4,
+      "datas": [
+        "2017-06-30"
+      ]
+    },
+    "return_volume_first_pct_winsor": {
+      "linhas": 4,
+      "explicadas": 4,
+      "companhias": 4,
+      "datas": [
+        "2017-06-30"
+      ]
+    },
+    "excess_rf_pct_winsor": {
+      "linhas": 4,
+      "explicadas": 4,
+      "companhias": 4,
+      "datas": [
+        "2017-06-30"
+      ]
+    },
+    "return_future_pct_winsor_w25": {
+      "linhas": 8,
+      "explicadas": 8,
+      "companhias": 8,
+      "datas": [
+        "2017-06-30"
+      ]
+    },
+    "roa_pct_winsor_w25": {
+      "linhas": 14,
+      "explicadas": 14,
+      "companhias": 8,
+      "datas": [
+        "2017-06-30",
+        "2017-09-30"
+      ]
+    },
+    "equity_assets_pct_winsor_w25": {
+      "linhas": 16,
+      "explicadas": 16,
+      "companhias": 10,
+      "datas": [
+        "2017-06-30",
+        "2017-09-30"
+      ]
+    },
+    "debt_assets_pct_winsor_w25": {
+      "linhas": 8,
+      "explicadas": 8,
+      "companhias": 5,
+      "datas": [
+        "2017-06-30",
+        "2017-09-30"
+      ]
+    },
+    "revenue_growth_pct_winsor_w25": {
+      "linhas": 16,
+      "explicadas": 16,
+      "companhias": 10,
+      "datas": [
+        "2017-06-30",
+        "2017-09-30"
+      ]
+    },
+    "cfo_assets_pct_winsor_w25": {
+      "linhas": 15,
+      "explicadas": 15,
+      "companhias": 9,
+      "datas": [
+        "2017-06-30",
+        "2017-09-30"
+      ]
+    },
+    "cash_assets_pct_winsor_w25": {
+      "linhas": 16,
+      "explicadas": 16,
+      "companhias": 11,
+      "datas": [
+        "2017-06-30",
+        "2017-09-30"
+      ]
+    },
+    "asset_turnover_winsor_w25": {
+      "linhas": 8,
+      "explicadas": 8,
+      "companhias": 4,
+      "datas": [
+        "2017-06-30",
+        "2017-09-30"
+      ]
+    },
+    "excess_return_pct_winsor_w25": {
+      "linhas": 8,
+      "explicadas": 8,
+      "companhias": 8,
+      "datas": [
+        "2017-06-30"
+      ]
+    },
+    "return_volume_first_pct_winsor_w25": {
+      "linhas": 8,
+      "explicadas": 8,
+      "companhias": 8,
+      "datas": [
+        "2017-06-30"
+      ]
+    },
+    "excess_rf_pct_winsor_w25": {
+      "linhas": 8,
+      "explicadas": 8,
+      "companhias": 8,
+      "datas": [
+        "2017-06-30"
+      ]
+    },
+    "company_rows_main": {
+      "linhas": 5,
+      "explicadas": 5,
+      "companhias": 1,
+      "datas": [
+        "2016-03-31",
+        "2016-06-30",
+        "2016-09-30",
+        "2016-12-31",
+        "2017-03-31"
+      ]
+    },
+    "company_rows_common": {
+      "linhas": 5,
+      "explicadas": 5,
+      "companhias": 1,
+      "datas": [
+        "2016-03-31",
+        "2016-06-30",
+        "2016-09-30",
+        "2016-12-31",
+        "2017-03-31"
+      ]
+    }
+  },
+  "colunas_com_linhas_sem_causa": {}
+}

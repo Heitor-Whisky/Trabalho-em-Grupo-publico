@@ -117,3 +117,18 @@ Script: [comparar_mesma_amostra.py](comparar_mesma_amostra.py) (importa as funç
 - o Clark-West (unilateral) dá p < 0,05 em duas linhas, ambas com efeitos fixos, excesso sobre o Ibovespa, mínimo 0 (p = 0,026 na amostra completa e 0,035 sem as novas), com ΔR² de +0,18 e +0,16 ponto percentual e DM p = 0,44 e 0,52. Entre 60 comparações, sem ajuste para múltiplos testes, isso não sustenta um ganho. No retorno de 3 meses, o menor p do Clark-West é 0,12.
 
 Não há ganho validado do ampliado sobre o básico na previsão fora da amostra.
+
+## Reexecução sobre a base v11.3
+
+A [base v11.3](../../exports/mestrado_didatico_v11_3_20261006/LEIA_ME_BASE_DIDATICA_V11_3.md) tira da principal uma linha: a janela da Smiles S.A. de 30/06/2017, que é de construção. Os dois scripts foram reexecutados sem mudança ([v11_3/](v11_3), [v11_3_mesma_amostra/](v11_3_mesma_amostra), logs `v11_3_estimar.log` e `v11_3_mesma_amostra.log`).
+
+**Dentro da amostra** (ampliado, retorno de 3 meses, 9.023 linhas e 304 companhias):
+- ROA no MQO com efeito de data: 0,094 (t = 2,76);
+- ROA no Fama-MacBeth: 0,095 (t = 2,57);
+- ROA com efeitos fixos: 0,013 (t = 0,33).
+
+**Fora da amostra:** os R² são os da v11.2, com diferença de até 0,01 ponto: −0,69% / −12,75% / −0,44% com mínimo 0 e −0,53% / −2,64% / −0,29% com mínimo 20. O teste continua com 5.075 previsões do ampliado.
+
+**Na mesma amostra:** o ΔR² vai de −0,46 a +0,18 pp. O menor p do Diebold-Mariano é 0,08, e o Clark-West fica abaixo de 0,05 nas mesmas duas linhas (efeitos fixos, excesso sobre o Ibovespa). As 24 conferências automáticas passam.
+
+A formulação da conclusão segue a auditoria independente da v11.2: não se encontrou ganho preditivo consistente do ampliado. Diebold-Mariano e Clark-West têm construções diferentes, e a falta de rejeição de um não anula o outro. Mas os sinais isolados, as 60 comparações e as 26 datas de previsão não sustentam uma afirmação de superioridade.

@@ -1,5 +1,7 @@
 # Base didática v11.2: revisão final da v11.1 (05 a 06/10/2026)
 
+> **Errata e ajuste da v11.3 (06/10/2026, auditoria independente da v11.2).** Os dados desta versão não mudam. (1) A janela da Smiles S.A. de 30/06/2017 começa depois da incorporação (01/07/2017) e sai da principal na [v11.3](../mestrado_didatico_v11_3_20261006/LEIA_ME_BASE_DIDATICA_V11_3.md) pela identidade do emissor; fica em sensibilidade (`com_continuidade_economica_smiles`). (2) A DFP 2012 da Smiles continua na contagem documental, mas é um exercício parcial e pré-operacional (10/06 a 31/12/2012), com receita e lucro zero: as cinco DFP não são cinco anos completos de operação. (3) A alternativa de +39,27% do GPA em 12/2020 usa a ASAI3 de 01/03/2021 (R$ 71,40, primeiro pregão), e não do corte de 26/02/2021, quando ainda não havia cotação; os +42,52% mantêm a ação recebida até a saída da janela (R$ 73,84 em 31/03/2021).
+
 A v11.2 é a [base v11.1](../mestrado_didatico_v11_1_20261004/LEIA_ME_BASE_DIDATICA_V11_1.md) com os cinco pontos da [reavaliação independente de 05/10/2026](../../audits/auditoria_independente_v11_1_20261005/RELATORIO_AUDITORIA_V11_1.txt), que já a considerava utilizável. As evidências, os vereditos e as pendências estão no [LEIA_ME da revisão v11.2](../../audits/revisao_v11_2_20261005/LEIA_ME.md). O painel contábil v11.2 é o v11 mais a Smiles S.A. original ([painel v11.2](../v11_2_20261005/LEIA_ME_V11_2.md)).
 
 **Continuam as regras da v11 e da v11.1:**
@@ -46,7 +48,7 @@ O ganho só é contado depois de passar por todos os filtros: indicadores admiss
 
 ### 1. Smiles S.A. original (tema E21)
 Companhia autônoma, sem juntar emissores: a Smiles S.A. (CVM 023140, CNPJ 15.912.764/0001-20, SMLE3) e a Smiles Fidelidade (CVM 024252) continuam separadas. A 023140 foi incorporada pela 024252 em 01/07/2017, 1 ON por 1 ON.
-- **Contabilidade:** 5 DFP (2012 a 2016) e 5 anos de ITR (2013 a 2017) próprios, pela rodada de uma companhia mais a fusão com as 368 da v11 (as 368 saem idênticas; ver o [painel](../v11_2_20261005/LEIA_ME_V11_2.md)).
+- **Contabilidade:** 5 DFP (2012 a 2016; a de 2012 é parcial e pré-operacional, com receita e lucro zero) e 5 anos de ITR (2013 a 2017) próprios, pela rodada de uma companhia mais a fusão com as 368 da v11 (as 368 saem idênticas; ver o [painel](../v11_2_20261005/LEIA_ME_V11_2.md)).
 - **Preço:** o Yahoo não tem o SMLE3 (404). A série é a B3 total return (`SMLE3.B3`), com 15 proventos em dinheiro documentados em 14 datas ex (a B3 não os devolve).
 - **Sem dupla contagem:** a 024252 não tem linha nas formações de 2015 a 2017.
 - **Decisão a confirmar:** a DFP 2012 (10/06 a 31/12/2012, pré-operacional) tem receita e lucro zero. A regra de contagem de DFP a conta (5 de 5). Pela contagem estrita seriam 4 e a Smiles não passaria. Mantida a regra escrita; a decisão é do pesquisador.
@@ -55,7 +57,7 @@ Companhia autônoma, sem juntar emissores: a Smiles S.A. (CVM 023140, CNPJ 15.91
 Três conversões compulsórias de toda a PN em ON, 1 para 1, com a ON já negociando antes da troca: Ultrapar (17/08/2011), Eletropaulo (27/11/2017) e GPA (02/03/2020). Datas e proporção pelos fatos relevantes (protocolos 299526, 587312 e 740566, conferidos pelo sha256).
 - **Regra nova de liquidez** (`inputs.liquidity_successions`, coluna `successor_listed_before`): antes da data, a ON usa os próprios pregões; a partir dela, usa os pregões da PN antes da data mais os da ON depois (uma série de alias `SÍMBOLO|data`). O papel escolhido, os preços e os retornos não mudam. Sem a coluna, nada muda e as configurações antigas reproduzem as saídas oficiais.
 - **Janelas que atravessam a troca** (`succession_documental`): a entrada é a da PN, a saída é a da ON vezes a proporção, mais os proventos em caixa. UGPA 30/06/2011 +7,07% (fora do período da base), ELPL 30/09/2017 +31,11% e PCAR 31/12/2019 −26,12%. Cada uma tem verificador independente.
-- **Janelas novas da GPA** (E16c): 31/03/2020 tinha +18,00% no Yahoo e passa a **+11,98%** (provento do Yahoo fora de escala; série B3). 31/12/2020 tinha +233,71% e passa a **+42,52%** (cisão da Sendas com entrega de ASAI3 sem fator no Yahoo; reconstrução documental; pelo preço de saída da distribuição no corte de 26/02/2021 seria +39,27%). Essa formação não entra na base (lacuna interna de indicador, `core_internal_gap_in_feature`), mas a correção fica no registro de retornos.
+- **Janelas novas da GPA** (E16c): 31/03/2020 tinha +18,00% no Yahoo e passa a **+11,98%** (provento do Yahoo fora de escala; série B3). 31/12/2020 tinha +233,71% e passa a **+42,52%** (cisão da Sendas com entrega de ASAI3 sem fator no Yahoo; reconstrução documental; com a ASAI3 do primeiro pregão, 01/03/2021 (R$ 71,40), seria +39,27% [errata v11.3: o texto original dizia corte de 26/02/2021]). Essa formação não entra na base (lacuna interna de indicador, `core_internal_gap_in_feature`), mas a correção fica no registro de retornos.
 - **Sem conversão com a ON já listada nas outras companhias:** a varredura do E19 só achou esses três casos.
 
 ### 3. Comparação do básico e do ampliado na mesma amostra

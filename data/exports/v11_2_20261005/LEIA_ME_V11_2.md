@@ -29,7 +29,7 @@ A trava das lacunas tem duas classes, ambas esperadas: 342 chaves novas (as da S
   - as linhas da v11 ficam primeiro e intactas; catálogos v3 e política de escopo da v11, sem mudança;
   - a Smiles foi extraída das ZIPs anuais da CVM pelo método da v11, com conferência de 3 companhias (000094, 009512 e 021393);
   - a planilha de referência não foi editada: o registro da 023140 é injetado em memória e gravado em `data/research/round16/companies_reference_v11_2.parquet`, junto com a seleção e o universo v11.2 (marca `new_v11_2`).
-- **Documentos:** 5 DFP (2012 a 2016) e 5 anos de ITR (2013 a 2017) da 023140. Escopo individual até 06/2014 e consolidado depois.
+- **Documentos:** 5 DFP (2012 a 2016) e 5 anos de ITR (2013 a 2017) da 023140. A DFP 2012 é de um exercício parcial e pré-operacional (10/06 a 31/12/2012), com receita e lucro zero: conta na regra documental, mas não são cinco anos completos de operação (v11.3). Escopo individual até 06/2014 e consolidado depois.
 - **Piloto:** Smiles mais as 3 de conferência. O catálogo de variáveis (146, com 55 do legado) não mudou.
 - **Rodada:** PIT, reapresentada e ICPC 09 das 369 em `C:\motor_execucoes` (staging), com retomada por pontos de controle depois de três interrupções do vigia de memória. As saídas foram copiadas para [data/audits/v11_2_20261005](../../audits/v11_2_20261005/copia_para_o_projeto.json) e conferidas pelo sha256 (1.901 arquivos, 13,2 GB); o staging foi apagado ([registro](../../maintenance/staging_v11_2_20261005/LEIA_ME.md)).
 - **Entrega** ([entregar.py](entregar.py)): o procedimento da v11, gerado a partir dele.

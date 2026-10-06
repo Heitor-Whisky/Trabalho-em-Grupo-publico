@@ -1,5 +1,7 @@
 # Revisão v11.2 (05 a 06/10/2026): resposta à reavaliação independente da v11.1
 
+> **Errata e ajuste da v11.3 (06/10/2026, auditoria independente da v11.2).** Os dados desta versão não mudam. (1) A janela da Smiles S.A. de 30/06/2017 começa depois da incorporação (01/07/2017) e sai da principal na [v11.3](../../exports/mestrado_didatico_v11_3_20261006/LEIA_ME_BASE_DIDATICA_V11_3.md) pela identidade do emissor; fica em sensibilidade (`com_continuidade_economica_smiles`). (2) A DFP 2012 da Smiles continua na contagem documental, mas é um exercício parcial e pré-operacional (10/06 a 31/12/2012), com receita e lucro zero: as cinco DFP não são cinco anos completos de operação. (3) A alternativa de +39,27% do GPA em 12/2020 usa a ASAI3 de 01/03/2021 (R$ 71,40, primeiro pregão), e não do corte de 26/02/2021, quando ainda não havia cotação; os +42,52% mantêm a ação recebida até a saída da janela (R$ 73,84 em 31/03/2021).
+
 A [reavaliação independente de 05/10/2026](../auditoria_independente_v11_1_20261005/RELATORIO_AUDITORIA_V11_1.txt) considerou a v11.1 utilizável e deixou cinco pontos para concluir a base. Esta revisão os trata sem mudar critério: lucro obrigatório, financeiras fora, recuperação judicial dentro e mínimo de 20 observações só como cenário. As versões anteriores ficam intactas e tudo o que mudou é gerado pelo programa, com chaves novas desligadas por padrão.
 
 Entrega: [base v11.2](../../exports/mestrado_didatico_v11_2_20261005/LEIA_ME_BASE_DIDATICA_V11_2.md) e [painel v11.2](../../exports/v11_2_20261005/LEIA_ME_V11_2.md).
@@ -32,7 +34,7 @@ Cada correção tem fonte primária ou evidência mecânica conclusiva, mais um 
 | ELPL4.B3 30/09/2017 | sem retorno | +31,11% | `succession_documental` |
 | PCAR4.B3 31/12/2019 | sem retorno | −26,12% | `succession_documental` |
 | PCAR3.SA 31/03/2020 | +18,00% (Yahoo) | +11,98% | `b3_series` (fator de provento do Yahoo fora de escala) |
-| PCAR3.SA 31/12/2020 | +233,71% (Yahoo) | +42,52% | `documental` (cisão da Sendas com entrega de ASAI3; pelo preço de saída da distribuição no corte seria +39,27%) |
+| PCAR3.SA 31/12/2020 | +233,71% (Yahoo) | +42,52% | `documental` (cisão da Sendas com entrega de ASAI3; com a ASAI3 do primeiro pregão, 01/03/2021, seria +39,27% [errata v11.3]) |
 
 A última (+233,7%) foi pega pela revisão das janelas novas (E16c): o Yahoo divide a série da PCAR3 por uma constante antes da cisão e não aplica fator.
 
@@ -75,9 +77,9 @@ Erratas nos arquivos da v11.1 (que ficam como estavam, com a nota): [LEIA_ME_BAS
 
 ## Decisões a confirmar
 
-1. **DFP 2012 da Smiles** (exercício pré-operacional de 10/06 a 31/12/2012, receita e lucro zero): a regra de contagem de DFP a conta, e a Smiles tem 5 de 5. Pela contagem estrita seriam 4 e ela não passaria. Mantida a regra escrita.
+1. **DFP 2012 da Smiles** (exercício pré-operacional de 10/06 a 31/12/2012, receita e lucro zero): a regra de contagem de DFP a conta, e a Smiles tem 5 de 5. Pela contagem estrita seriam 4 e ela não passaria. [v11.3: decisão fechada pela auditoria da v11.2: a DFP 2012 fica na contagem, descrita como exercício parcial e pré-operacional; não são cinco anos completos de operação.] Mantida a regra escrita.
 2. **Janela da Smiles de 30/06/2017:** começa depois do cancelamento do registro (01/07/2017), com o papel ainda negociado. Entra com a marca `janela_apos_cancelamento_registro` e o cenário `sem_janela_apos_cancelamento`.
-3. **Cisão da GPA (31/12/2020):** a distribuição da ASAI3 é valorada pelo preço de saída da janela (+42,52%). Pelo preço no corte de 26/02/2021 seria +39,27%. A formação não entra na base (lacuna interna de indicador).
+3. **Cisão da GPA (31/12/2020):** a distribuição da ASAI3 é valorada pelo preço de saída da janela (+42,52%). Com a ASAI3 do primeiro pregão, 01/03/2021 (R$ 71,40), seria +39,27% [errata v11.3: o texto original dizia corte de 26/02/2021]. A formação não entra na base (lacuna interna de indicador).
 
 ## Limitações restantes
 
