@@ -17,6 +17,10 @@ minimum_observation_scenarios and statement_fallback (inputs.fallback_panel; rul
 A panel whose return corrections carry suspensions (return_suspension_<h>m) gets the return step
 return_suspended.
 
+Optional keys of the v11.2 review, absent by default: minimum_observation_scenarios.gretl_common (ready Gretl restrictions for the
+minimum counted in the main sample and cut to the common one, and counted inside the common one) and gretl_restrictions_note
+(comment lines at the top of restricoes_gretl.inp).
+
 Optional keys of the v11.1 review, absent by default: inputs.row_flags (boolean marks per row, e.g.
 documented accounting hypotheses, for scenario_flags; never exclude by themselves),
 gretl_export.inadmissible_originals_as_na (inadmissible original regressor values exported as NA to
@@ -76,7 +80,7 @@ GROWTH_COLUMNS = ['revenue_growth_document','revenue_growth_months','revenue_gro
                   'revenue_growth_period_irregular','revenue_growth_prior_base_assets_pct','revenue_growth_small_base','revenue_current_zero',
                   'revenue_growth_correction','same_statement_as_previous_date']
 TIMING_COLUMNS = ['return_known_date','previous_window_exit_date','previous_window_known_at_formation','formation_is_trading_day']
-GRETL_NAMES = {'return_known_date':'ret_known_date','previous_window_known_at_formation':'prev_window_known','formation_is_trading_day':'formation_trading_day',
+GRETL_NAMES = {'janela_apos_cancelamento_registro':'janela_apos_cancel','return_known_date':'ret_known_date','previous_window_known_at_formation':'prev_window_known','formation_is_trading_day':'formation_trading_day',
                'recovered_company':'recovered','janela_com_alerta':'window_alert','revenue_growth_months':'growth_months',
                'revenue_growth_comparative_months':'growth_comp_months','revenue_growth_period_irregular':'growth_irregular',
                'revenue_growth_prior_base_assets_pct':'growth_base_assets','revenue_growth_small_base':'growth_small_base',
@@ -815,10 +819,10 @@ def auto_scenarios(cfg,labels):
     return [(label,patch) for label,patch in out if label not in labels]
 
 
-def gretl_restrictions(aliases,extra=None):
+def gretl_restrictions(aliases,extra=None,note=None):
     """Ready restriction lines (one block per scenario) for the exported Gretl columns; ``extra`` (v11) adds
-    (label, Gretl condition kept, text) blocks."""
-    lines=['# Restrições prontas para os cenários; executar depois de abrir base_gretl.csv e definir o painel.']
+    (label, Gretl condition kept, text) blocks; ``note`` (v11.2, ``gretl_restrictions_note``) adds comment lines."""
+    lines=['# Restrições prontas para os cenários; executar depois de abrir base_gretl.csv e definir o painel.']+['# '+x for x in (note or [])]
     for column,label,text in [('revenue_growth_small_base','crescimento_sem_base_pequena','retira o crescimento sobre base do ano anterior pequena'),
                               ('janela_com_alerta','sem_janelas_com_alerta','retira as janelas com alerta de fonte ou de provento'),
                               ('recovered_company','sem_recuperadas','retira as companhias recuperadas na round14')]:
@@ -880,6 +884,11 @@ def minimum_observation_scenarios(sample,spec):
         rows.append(dict(scenario=f'minimo_{k}_obs',observations=int(keep.sum()),companies=int(sample.loc[keep,'company_id'].nunique()),
                          reference_first=sample.loc[keep,'reference_date'].min(),reference_last=sample.loc[keep,'reference_date'].max()))
         extra.append((f'minimo_{k}_obs',f'n_firm_main >= {k}',f'mantém as companhias com pelo menos {k} linhas na amostra principal (contagem ex post)'))
+        if sets and spec.get('gretl_common'):  # v11.2: both ways of counting inside the common sample, ready for Gretl
+            extra.append((f'minimo_{k}_obs_principal_na_comum',f'complete_common == 1 && n_firm_main >= {k}',
+                          f'amostra comum das companhias com pelo menos {k} linhas na principal (contagem na principal, depois o recorte da comum)'))
+            extra.append((f'minimo_{k}_obs_comum',f'complete_common == 1 && n_firm_common >= {k}',
+                          f'amostra comum das companhias com pelo menos {k} linhas dentro da própria amostra comum (cenário minimo_{k}_obs_comum)'))
         if sets:
             keep=common&sample.company_rows_common.ge(k)
             rows.append(dict(scenario=f'minimo_{k}_obs_comum',observations=int(keep.sum()),companies=int(sample.loc[keep,'company_id'].nunique()),
@@ -1026,9 +1035,11 @@ def execute(config_path):
         # v11: admissibility of each winsorized regressor, next to its Gretl name (<alias>_ok).
         added|={f['name']+'_admissible':gretl_aliases[f['name']][:28]+'_ok' for f in cfg['features']
                 if f['name']+'_admissible' in sample and f['name'] in gretl_aliases}
-        added|={c:c for c in row_flag_columns if c in sample and c not in gretl_aliases}
+        added|={c:GRETL_NAMES.get(c,c) for c in row_flag_columns if c in sample and c not in gretl_aliases}
         aliases=gretl_aliases={**gretl_aliases,**added}
-        if len(set(aliases.values()))!=len(aliases) or any(not re.fullmatch(r'[A-Za-z][A-Za-z0-9_]{0,30}',x) for x in aliases.values()):raise ValueError('Invalid or duplicate Gretl variable names')
+        if len(set(aliases.values()))!=len(aliases) or any(not re.fullmatch(r'[A-Za-z][A-Za-z0-9_]{0,30}',x) for x in aliases.values()):
+            from collections import Counter
+            raise ValueError('Invalid or duplicate Gretl variable names: '+str(sorted({x for x,n in Counter(aliases.values()).items() if n>1}|{x for x in aliases.values() if not re.fullmatch(r'[A-Za-z][A-Za-z0-9_]{0,30}',x)})))
         g=sample[list(aliases)].rename(columns=aliases)
         if cfg['gretl_export'].get('inadmissible_originals_as_na'):
             # v11.1: an original regressor value that is not admissible (its winsorized copy is NA) is NA in Gretl too.
@@ -1049,10 +1060,14 @@ def execute(config_path):
             extra.append(('sem_demonstracao_repetida',f"{aliases['same_statement_as_previous_date']} == 0",'retira as linhas que repetem a demonstração da data anterior'))
         for s in cfg.get('company_flags',[]):
             if s.get('gretl') and s['name'] in aliases:extra.append((s.get('scenario','sem_'+s['name']),f"{aliases[s['name']]} == 0",s.get('explanation','')))
-        if 'company_rows_main' in aliases:extra+=[(l,c.replace('n_firm_main',aliases['company_rows_main']),t) for l,c,t in minimum_restrictions]
+        sets=(cfg.get('minimum_observation_scenarios') or {}).get('common_set')
+        if 'company_rows_main' in aliases:
+            common_ok='company_rows_common' in aliases and sets and 'complete_'+sets in aliases
+            extra+=[(l,c.replace('n_firm_main',aliases['company_rows_main']).replace('n_firm_common',aliases.get('company_rows_common','n_firm_common'))
+                     .replace('complete_common',aliases.get('complete_'+(sets or ''),'complete_common')),t) for l,c,t in minimum_restrictions if common_ok or 'complete_common' not in c]
         for label,column,text in (cfg.get('scenario_flags') or []):
             if column in row_flag_columns and column in aliases:extra.append((label,f"{aliases[column]} == 0",text))
-        restrictions=gretl_restrictions({c:aliases[c] for c in new_columns if c in aliases},extra)
+        restrictions=gretl_restrictions({c:aliases[c] for c in new_columns if c in aliases},extra,cfg.get('gretl_restrictions_note'))
         if restrictions:(out/'restricoes_gretl.inp').write_text(restrictions,'utf8')
     save('metadados_regressoras',meta);save('limites_winsorizacao',pd.DataFrame(bounds))
     for label,b in alternatives.items():save('limites_winsorizacao_'+label,pd.DataFrame(b))

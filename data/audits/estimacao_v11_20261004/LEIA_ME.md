@@ -22,7 +22,7 @@ python data/audits/estimacao_v11_20261004/estimar.py data/exports/mestrado_didat
   - em cada data t, o treino usa só as linhas com `return_known_date` ≤ t;
   - referência: a média histórica do treino;
   - R² fora da amostra de Campbell e Thompson, EQM, EAM e acerto do sinal.
-- **Mínimo de observações contado só no treino:** 0, 16 e 20 linhas da companhia conhecidas até t. É a versão sem informação futura dos cenários `minimo_16_obs` e `minimo_20_obs`.
+- **Mínimo de observações com a informação até t:** 0, 16 e 20 linhas da companhia conhecidas até t. Ele define **quais companhias têm previsão avaliada**: só as linhas de teste são filtradas, e o treino, os coeficientes e a média histórica usam todo o treino elegível. Não equivale aos cenários `minimo_16_obs` e `minimo_20_obs` da base, que retiram a companhia também da estimação (errata da v11.2; a versão que restringe treino e teste está na seção da comparação na mesma amostra).
 - **Amostras:**
   - completa;
   - sem as companhias novas da v11 (contraponto 10), que entram quase só no período de teste.
@@ -82,4 +82,38 @@ Em [v11/](v11):
 
 - **Distribuição dos p-valores:** são da normal, porque o ambiente não tem scipy.
 - **Cobertura:** sem ajuste para múltiplos testes e sem custos de transação; não é uma estratégia.
-- **Mínimo de observações:** contado no treino. O mínimo da base (`n_firm_main`), contado na amostra final, só serve como cenário descritivo.
+- **Mínimo de observações:** conta o treino conhecido até t, mas só restringe as companhias avaliadas (ver a especificação). O mínimo da base (`n_firm_main`), contado na amostra final, só serve como cenário descritivo.
+
+## Reexecução sobre a base v11.2 (descritiva)
+
+O mesmo script rodou sem mudança sobre a [base v11.2](../../exports/mestrado_didatico_v11_2_20261005/LEIA_ME_BASE_DIDATICA_V11_2.md) ([v11_2/](v11_2), [log](v11_2_estimar.log)):
+
+```powershell
+& $py data/audits/estimacao_v11_20261004/estimar.py data/exports/mestrado_didatico_v11_2_20261005 data/audits/estimacao_v11_20261004/v11_2
+```
+
+Ampliado, retorno de 3 meses, 9.024 linhas e 304 companhias. O quadro não muda:
+
+| | v11.1 | v11.2 |
+|---|---|---|
+| ROA no MQO com efeito de data | 0,094 (t = 2,76) | 0,094 (t = 2,77) |
+| ROA com efeitos fixos | 0,013 (t = 0,34) | 0,013 (t = 0,33) |
+| R² fora da amostra, mínimo 0 (MQO / EF / FM) | −0,69% / −12,75% / −0,42% | −0,69% / −12,75% / −0,44% |
+| R² fora da amostra, mínimo 20 (MQO / EF / FM) | −0,53% / −2,64% / −0,27% | −0,54% / −2,64% / −0,29% |
+
+Nenhum modelo supera a média histórica.
+
+## Comparação do básico e do ampliado na mesma amostra (v11.2, ponto 3 da reavaliação independente)
+
+Script: [comparar_mesma_amostra.py](comparar_mesma_amostra.py) (importa as funções de `estimar.py`, sem mudá-lo). Saídas em [v11_1_mesma_amostra/](v11_1_mesma_amostra) e [v11_2_mesma_amostra/](v11_2_mesma_amostra).
+
+**Protocolo.** A amostra é única: as linhas `complete_ampliado` (o ampliado implica o básico). Em cada data de teste t, os dois conjuntos usam o mesmo treino (`return_known_date` ≤ t), o mesmo teste, o mesmo alvo winsorizado e uma única média histórica de referência. Só entra informação disponível em t. O mínimo de observações aparece nas duas formas: `so_teste` (como em `estimar.py`) e `treino_e_teste` (a companhia com menos linhas sai do treino e do teste; a média de referência sai desse treino).
+
+**Testes.** Para cada modelo (MQO agrupado, efeitos fixos, Fama-MacBeth), a diferença de erro quadrático somada por data: Diebold-Mariano com variância de Newey-West (1 defasagem) e Clark-West unilateral (H1: o ampliado é melhor). Os p-valores são da normal. Conferências automáticas (treino anterior a t, mesmas chaves, média única) passam em todas as 20 combinações da [v11.2](v11_2_mesma_amostra/resumo.json).
+
+**Resultado (v11.2; a v11.1 é equivalente).** O ampliado não melhora o básico de forma consistente:
+- a variação do R² fora da amostra fica entre −0,46 e +0,18 ponto percentual nas 60 linhas (amostra completa e sem as novas, retorno e excesso sobre o Ibovespa, mínimos 0, 16 e 20, duas aplicações do mínimo);
+- o Diebold-Mariano não rejeita a igualdade em nenhuma (p mínimo 0,08);
+- o Clark-West (unilateral) dá p < 0,05 em duas linhas, ambas com efeitos fixos, excesso sobre o Ibovespa, mínimo 0 (p = 0,026 na amostra completa e 0,035 sem as novas), com ΔR² de +0,18 e +0,16 ponto percentual e DM p = 0,44 e 0,52. Entre 60 comparações, sem ajuste para múltiplos testes, isso não sustenta um ganho. No retorno de 3 meses, o menor p do Clark-West é 0,12.
+
+Não há ganho validado do ampliado sobre o básico na previsão fora da amostra.

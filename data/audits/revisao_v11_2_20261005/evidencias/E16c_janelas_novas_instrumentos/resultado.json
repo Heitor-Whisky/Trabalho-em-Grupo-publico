@@ -1,0 +1,302 @@
+{
+ "tema": "E16c_janelas_novas_instrumentos",
+ "titulo": "Janelas novas da GPA (PCAR3) na formação v11.2 pela ligação PN -> ON de 02/03/2020",
+ "data": "2026-10-06",
+ "pasta": "data/audits/revisao_v11_2_20261005/evidencias/E16c_janelas_novas_instrumentos",
+ "insumo": {
+  "formacao": "data/audits/formacao_v11_2_20261005/resultado_sem_correcoes",
+  "correcoes_existentes": "data/audits/revisao_v11_2_20261005/retornos/correcoes_v11_2.parquet",
+  "serie_b3": "data/research/serie_b3_20261002/series_b3.parquet (PCAR3.B3)",
+  "cotahist": "data/research/cotahist_vista_v11_20261004/anos"
+ },
+ "resumo": "Duas janelas da GPA (PCAR3.SA). 2020-03-31: Yahoo 18,0047% -> 11,9772% (b3_series; o fator do Yahoo em 04/05/2020 equivale a R$ 3,93 por ação contra R$ 0,582024 do aviso). 2020-12-31: Yahoo 233,7142% -> 42,5223% (documental, regra do E02: PCAR3 R$ 33,18 + 1 ASAI3 a R$ 73,84 na saída; com ASAI3 do 1º pregão, R$ 71,40, seria 39,2729%). Duas correções, nenhuma suspensão.",
+ "criterios": [
+  "E16 (proventos): decide o valor do aviso por ação na data ex; série B3 confere (|D_aviso - D_fonte| / fechamento pré-ex <= 1e-4) -> b3_series",
+  "E02 (distribuição de outro ativo sem fator): saída ajustada = fechamento bruto de saída + razão x fechamento observado do ativo distribuído na data de saída + proventos em dinheiro; documental",
+  "diferença <= 1 pp: manter; > 1 pp: b3_series, documental, manter ou suspend"
+ ],
+ "insumos_locais_cotahist": {
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2020.parquet": {
+   "sha256_parquet": "12e6680939db35d755f14417270de8cf99a613dd3f01c9e14662fdf3e76b56b0",
+   "origem": "https://bvmf.bmfbovespa.com.br/InstDados/SerHist/COTAHIST_A2020.ZIP",
+   "sha256_zip_origem": "86442168939b9da7b3cc1ec1662c333ee5ab4c75f2be1865b5bf55ba4c52168f"
+  },
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2021.parquet": {
+   "sha256_parquet": "4b97c84a840ea528b5bbdc5721c6424dbda30c024ea08aa2a719e41dc216ab40",
+   "origem": "https://bvmf.bmfbovespa.com.br/InstDados/SerHist/COTAHIST_A2021.ZIP",
+   "sha256_zip_origem": "b0d4aed17d609c7ba615a23320c2fd513b580a251ae7d884a5015ef8a3fe4705"
+  }
+ },
+ "itens": [
+  {
+   "id": "BR_CVM_014826|2020-03-31",
+   "company_id": "BR_CVM_014826",
+   "ticker": "PCAR3",
+   "data_formacao": "2020-03-31",
+   "provider_symbol": "PCAR3.SA",
+   "janela": [
+    "2020-04-01",
+    "2020-06-30"
+   ],
+   "causa": "provento_yahoo_artefato_cisao",
+   "decisao": "b3_series",
+   "rotulo_sugerido": "corrigido_para_b3",
+   "rotulo_v11_2": "divergente_inconclusivo",
+   "achado": "Dividendo único da janela: R$ 0,582024107 por ação ON (aviso de 23/04/2020), data com 30/04/2020, ex em 04/05/2020 (R$ 66,22 na véspera). A série B3 do papel (PCAR3.B3, ON, ISIN BRPCARACNOR3, segmento 0 nas duas pontas, volume positivo) confere (R$ 0,582024, dif/pré-ex 0.0e+00); o Yahoo aplica um fator de 1,063173 em 04/05/2020 (6,32% sobre a véspera; o provento documentado é 0,88% dela), que equivale a R$ 3,9347 por ação na escala bruta (6,8 vezes o aviso; dif/pré-ex 5.1e-02) ou R$ 0,5210 na escala do Yahoo, em que a barra bruta antes de 01/03/2021 vem dividida por k = 7,5523 (artefato da cisão da Sendas): não é o provento do aviso em nenhuma das duas escalas. O retorno é o da série B3: 11,9772% contra 18,0047% do Yahoo. Pela convenção documental do E03b (provento somado à saída, sem reinvestimento) seria 11,9031%; o bruto sem provento, 10,9930%.",
+   "valor_original": 0.1800470663418141,
+   "valor_proposto": 0.11977158445056624,
+   "retorno_serie_b3": 0.11977158445056624,
+   "diferenca_proposto_yahoo_pp": -6.027548189124787,
+   "sensibilidade_convencao_documental": 0.11903086953870212,
+   "retorno_bruto_sem_provento": 0.10992963252541044,
+   "conferencia_provento": {
+    "aviso": 0.582024107,
+    "serie_b3": 0.582024107,
+    "dif_serie_pre_ex": 0.0,
+    "yahoo_fator": 1.0631728044200455,
+    "yahoo_provento_equivalente_bruto": 3.934734872171018,
+    "yahoo_provento_equivalente_escala_yahoo": 0.5209967820230201,
+    "dif_yahoo_pre_ex": 0.050629881684853786,
+    "fechamento_pre_ex": 66.22,
+    "data_ex": "2020-05-04",
+    "data_com": "2020-04-30",
+    "limite_dif": 0.0001
+   },
+   "escala_yahoo_k": {
+    "mediana": 7.552320448461234,
+    "minimo": 7.54875787181789,
+    "maximo": 7.574983395992344,
+    "n": 262
+   },
+   "pontas": {
+    "entrada": {
+     "data": "2020-04-01",
+     "cotahist": 63.95,
+     "yahoo_bruto": 8.467596054077148,
+     "yahoo_reescalado": 63.949998828516506,
+     "desvio": -1.8318741190626042e-08,
+     "volume_yahoo": 10218288,
+     "quantidade_cotahist": 1353000
+    },
+    "saida": {
+     "data": "2020-06-30",
+     "cotahist": 70.98,
+     "yahoo_bruto": 9.398435592651367,
+     "yahoo_reescalado": 70.9799973099268,
+     "desvio": -3.789903069151279e-08,
+     "volume_yahoo": 12534585,
+     "quantidade_cotahist": 1659700
+    }
+   },
+   "autoconferencia_b3": 0.11977158445056624,
+   "base_decisao": "regra de proventos do E16: a série B3 confere com o aviso e o Yahoo não (fator ~6,8 vezes o provento documentado)",
+   "data_disponibilidade_evidencia": "2020-04-23",
+   "retorno_conhecido_em": "2020-06-30",
+   "evidencias": [
+    "data/audits/revisao_v11_2_20261005/evidencias/E16c_janelas_novas_instrumentos/fontes/GPA_2020-04-23_AV_dividendos_JCP_756003.pdf",
+    "data/audits/revisao_v11_2_20261005/evidencias/E16c_janelas_novas_instrumentos/fontes/GPA_2020-04-23_AGOE_remuneracao_ata_756014.pdf",
+    "data/audits/revisao_v11_2_20261005/evidencias/E16c_janelas_novas_instrumentos/fontes/GPA_2020-03-24_AV_aumento_capital_RCA_24032020_747975.pdf",
+    "data/audits/revisao_v11_2_20261005/evidencias/E16c_janelas_novas_instrumentos/fontes/GPA_2020-05-14_AV_aumento_capital_RCA_14052020_761905.pdf",
+    "data/audits/revisao_v11_2_20261005/evidencias/E16c_janelas_novas_instrumentos/fontes/GPA_2020-07-29_AV_aumento_capital_RCA_29072020_779149.pdf",
+    "data/audits/revisao_v11_2_20261005/evidencias/E16c_janelas_novas_instrumentos/textos/GPA_2020-04-23_AV_dividendos_JCP_756003.txt",
+    "data/audits/revisao_v11_2_20261005/evidencias/E16c_janelas_novas_instrumentos/textos/GPA_2020-04-23_AGOE_remuneracao_ata_756014.txt",
+    "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2020.parquet (entrada 2020-04-01, saída 2020-06-30, véspera ex 2020-04-30)",
+    "data/research/serie_b3_20261002/series_b3.parquet (PCAR3.B3)",
+    "data/research/serie_b3_20261002/eventos_vinculados.parquet (PCAR3.B3)",
+    "data/research/eventos_b3_20261002/eventos_dinheiro.parquet (PCAR)",
+    "data/research/precos_yahoo_v11_20261004/precos.parquet (PCAR3.SA)",
+    "data/audits/revisao_v11_2_20261005/evidencias/E16c_janelas_novas_instrumentos/ipe_candidatos.csv",
+    "data/audits/revisao_v11_2_20261005/evidencias/E16c_janelas_novas_instrumentos/fontes.json",
+    "data/audits/revisao_v11_2_20261005/evidencias/E16c_janelas_novas_instrumentos/correcoes.csv"
+   ]
+  },
+  {
+   "id": "BR_CVM_014826|2020-12-31",
+   "company_id": "BR_CVM_014826",
+   "ticker": "PCAR3",
+   "data_formacao": "2020-12-31",
+   "provider_symbol": "PCAR3.SA",
+   "janela": [
+    "2021-01-04",
+    "2021-03-31"
+   ],
+   "causa": "cisao_ativo_distribuido_artefato_yahoo",
+   "decisao": "documental",
+   "rotulo_sugerido": "corrigido_documental",
+   "rotulo_v11_2": "sem_comparacao_b3_quebra",
+   "achado": "Cisão parcial do GPA com entrega de ações da Sendas (ASAI3), uma por ação do GPA (FR de 14/12/2020, AGE de 31/12/2020, FR de 19/02/2021), data de corte 26/02/2021, GPA ex e ASAI3 em negociação em 01/03/2021, liquidação em 03/03/2021 (dentro da janela). A série B3 quebra em 01/03/2021 (CIS RED CAP, sem fator). O Yahoo não aplica fator na janela: a barra bruta do Yahoo antes de 01/03/2021 vem dividida por k = 7,5523, e por isso entra a R$ 9,9426 em vez de R$ 75,09 e sai a R$ 33,18 (+233,71%), o que não corresponde a nenhuma convenção. Regra do E02 (ativo mantido até a saída): (33,18 + 1 x 73,84 (ASAI3 em 2021-03-31) + 0 em dinheiro) / 75,09 - 1 = 42,5223%. Sensibilidades: ASAI3 no 1º pregão (R$ 71,40 em 01/03/2021) 39,2729%; reinvestido na ex (convenção de fator) 79,4184%; bruto sem a distribuição -55,8130%.",
+   "valor_original": 2.337141726849174,
+   "valor_proposto": 0.4252230656545479,
+   "diferenca_proposto_yahoo_pp": -191.19186611946262,
+   "sensibilidade_asai3_primeiro_pregao": 0.3927287255293648,
+   "sensibilidade_reinvestido_na_ex": 0.7941843983533519,
+   "retorno_bruto_sem_distribuicao": -0.558130243707551,
+   "componentes": {
+    "entrada": 75.09,
+    "saida_bruta": 33.18,
+    "razao": 1.0,
+    "asai3_saida": 73.84,
+    "asai3_primeiro_pregao": 71.4,
+    "primeiro_pregao_asai3": "2021-03-01",
+    "dinheiro": 0.0,
+    "saida_ajustada": 107.02000000000001,
+    "negocios_asai3_saida": 3853,
+    "volume_asai3_saida": 53757550.0
+   },
+   "escala_yahoo_k": {
+    "k_2021_02_26": 7.552320448461235
+   },
+   "pontas": {
+    "entrada": {
+     "data": "2021-01-04",
+     "cotahist": 75.09,
+     "yahoo_bruto": 9.94264030456543,
+     "yahoo_reescalado_se_antes_de_01_03_2021": 75.09000568386433,
+     "volume_yahoo": 6266915,
+     "quantidade_cotahist": 829800
+    },
+    "saida": {
+     "data": "2021-03-31",
+     "cotahist": 33.18,
+     "yahoo_bruto": 33.18000030517578,
+     "yahoo_reescalado_se_antes_de_01_03_2021": 33.18000030517578,
+     "volume_yahoo": 8195900,
+     "quantidade_cotahist": 8195900
+    }
+   },
+   "quebras_na_janela": [
+    {
+     "date": "2021-03-01",
+     "events": "CIS RED CAP",
+     "break_reason": "recorded_event_without_ratio"
+    }
+   ],
+   "eventos_asai3_depois_da_saida": [
+    [
+     "acoes",
+     "2021-08-11",
+     "DESDOBRAMENTO"
+    ],
+    [
+     "dinheiro",
+     "2026-01-06",
+     "JRS CAP PROPRIO"
+    ],
+    [
+     "dinheiro",
+     "2025-04-25",
+     "DIVIDENDO"
+    ],
+    [
+     "dinheiro",
+     "2025-01-06",
+     "JRS CAP PROPRIO"
+    ],
+    [
+     "dinheiro",
+     "2023-04-27",
+     "DIVIDENDO"
+    ],
+    [
+     "dinheiro",
+     "2022-12-28",
+     "JRS CAP PROPRIO"
+    ],
+    [
+     "dinheiro",
+     "2022-04-28",
+     "DIVIDENDO"
+    ],
+    [
+     "dinheiro",
+     "2021-10-05",
+     "JRS CAP PROPRIO"
+    ],
+    [
+     "dinheiro",
+     "2021-04-28",
+     "DIVIDENDO"
+    ]
+   ],
+   "base_decisao": "regra do E02: razao em fonte primaria anterior a saida, ativo distribuido com negocio na saida e preco bruto observavel na COTAHIST; sem outra quebra",
+   "data_disponibilidade_evidencia": "2021-02-19",
+   "retorno_conhecido_em": "2021-03-31",
+   "evidencias": [
+    "data/audits/revisao_v11_2_20261005/evidencias/E16c_janelas_novas_instrumentos/fontes/GPA_2020-12-14_FR_reorganizacao_CBD_Sendas_816022.pdf",
+    "data/audits/revisao_v11_2_20261005/evidencias/E16c_janelas_novas_instrumentos/fontes/GPA_2020-12-31_FR_aprovacao_cisao_819946.pdf",
+    "data/audits/revisao_v11_2_20261005/evidencias/E16c_janelas_novas_instrumentos/fontes/GPA_2021-02-19_FR_listagem_Sendas_833669.pdf",
+    "data/audits/revisao_v11_2_20261005/evidencias/E16c_janelas_novas_instrumentos/fontes/GPA_2021-02-19_IB_listagem_Sendas_833673.pdf",
+    "data/audits/revisao_v11_2_20261005/evidencias/E16c_janelas_novas_instrumentos/textos/GPA_2020-12-14_FR_reorganizacao_CBD_Sendas_816022.txt",
+    "data/audits/revisao_v11_2_20261005/evidencias/E16c_janelas_novas_instrumentos/textos/GPA_2020-12-31_FR_aprovacao_cisao_819946.txt",
+    "data/audits/revisao_v11_2_20261005/evidencias/E16c_janelas_novas_instrumentos/textos/GPA_2021-02-19_FR_listagem_Sendas_833669.txt",
+    "data/audits/revisao_v11_2_20261005/evidencias/E16c_janelas_novas_instrumentos/textos/GPA_2021-02-19_IB_listagem_Sendas_833673.txt",
+    "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2021.parquet (PCAR3 2021-01-04 e 2021-03-31; ASAI3 2021-03-01 a 2021-03-31)",
+    "data/research/serie_b3_20261002/series_b3.parquet (PCAR3.B3: quebra em 2021-03-01)",
+    "data/research/serie_b3_20261002/eventos_vinculados.parquet (PCAR3.B3: CIS RED CAP)",
+    "data/research/eventos_b3_20261002/eventos_acoes.parquet (PCAR e ASAI)",
+    "data/research/eventos_b3_20261002/eventos_dinheiro.parquet (PCAR e ASAI)",
+    "data/research/precos_yahoo_v11_20261004/precos.parquet (PCAR3.SA)",
+    "data/audits/revisao_v11_2_20261005/evidencias/E16c_janelas_novas_instrumentos/ipe_candidatos.csv",
+    "data/audits/revisao_v11_2_20261005/evidencias/E16c_janelas_novas_instrumentos/fontes.json",
+    "data/audits/revisao_v11_2_20261005/evidencias/E16c_janelas_novas_instrumentos/correcoes.csv",
+    "data/audits/revisao_v11_20261004/evidencias/E02_distribuicoes_sem_fator/LEIA_ME.md (regra)",
+    "data/audits/revisao_v11_20261004/evidencias/E02_distribuicoes_sem_fator/verificacao.json (verificação do E02)"
+   ]
+  }
+ ],
+ "conferencia_formacao": {
+  "sozinhas": [
+   {
+    "formation_date": "2020-03-31",
+    "tipo": "b3_series",
+    "retorno_aplicado": 0.11977158445056624,
+    "retorno_original": 0.1800470663418141,
+    "entry_adjusted": 63.387927489540125,
+    "exit_adjusted": 70.97999999999995,
+    "entry_price_source": "b3_cotahist_total_return",
+    "exit_price_source": "b3_cotahist_total_return"
+   },
+   {
+    "formation_date": "2020-12-31",
+    "tipo": "documental",
+    "retorno_aplicado": 0.4252230656545479,
+    "retorno_original": 2.337141726849174,
+    "entry_adjusted": 75.09,
+    "exit_adjusted": 107.02000000000001,
+    "entry_price_source": "documental_reconstruction",
+    "exit_price_source": "documental_reconstruction"
+   }
+  ],
+  "correcoes_v11_2_existentes": 328,
+  "correcoes_totais": 330,
+  "aplicadas_junto": 330,
+  "demais_linhas_inalteradas": true,
+  "chave_repetida": false
+ },
+ "alertas_sugeridos": {
+  "BR_CVM_014826|2020-03-31": "corrigido_para_b3",
+  "BR_CVM_014826|2020-12-31": "corrigido_documental"
+ },
+ "pendencias": [
+  "Verificação independente (o verificacao.json que montar_correcoes_v11_2.py e montar_alertas_janela_v11_2.py exigem) ainda não existe para este tema.",
+  "Valor do ativo distribuído: o texto da tarefa descreve o fechamento do 1º pregão da ASAI3 (R$ 71,40, 39,2729%); a regra documentada e verificada do E02 usa o fechamento na data de saída (R$ 73,84, 42,5223%). Foi usada a do E02, por consistência com as 10 linhas do E02 na base; a diferença é de 3,25 pp.",
+  "Provento do ativo distribuído: sem provento da ASAI3 entre 01/03 e 31/03/2021 (o primeiro é o de 28/04/2021; o desdobramento 1:5 é de 11/08/2021).",
+  "As janelas vizinhas (2020-06-30, 2020-09-30 e 2021-03-31) têm as duas pontas do mesmo lado da cisão e não foram alteradas."
+ ],
+ "arquivos": [
+  "baixar.py",
+  "listar_ipe.py",
+  "baixar_documentos.py",
+  "decidir.py",
+  "decisoes.csv",
+  "correcoes.csv",
+  "correcoes.parquet",
+  "fontes.json",
+  "fontes/",
+  "textos/",
+  "ipe_candidatos.csv",
+  "resultado.json",
+  "manifest.json",
+  "LEIA_ME.md"
+ ]
+}

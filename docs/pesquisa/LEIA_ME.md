@@ -14,7 +14,7 @@
 2. [Extração operacional do mestrado](../../data/exports/README.md).
 3. [Auditorias e correções posteriores](../../data/audits/README.md).
 4. [Entrega vigente](../../ENTREGA_FINAL/ATUAL/LEIA_ME.md).
-5. [Correspondência das versões](VERSOES.md): a partir da v11, painel contábil, formação e base didática têm o mesmo número ([plano v11](PLANO_V11.md), [revisão v11](../../data/audits/revisao_v11_20261004/LEIA_ME.md)); a v11.1 traz os ajustes da auditoria independente ([revisão v11.1](../../data/audits/revisao_v11_1_20261004/LEIA_ME.md)).
+5. [Correspondência das versões](VERSOES.md): a partir da v11, painel contábil, formação e base didática têm o mesmo número ([plano v11](PLANO_V11.md), [revisão v11](../../data/audits/revisao_v11_20261004/LEIA_ME.md)); a v11.1 traz os ajustes da auditoria independente ([revisão v11.1](../../data/audits/revisao_v11_1_20261004/LEIA_ME.md)) e a v11.2 conclui a base pela reavaliação independente de 05/10/2026 ([revisão v11.2](../../data/audits/revisao_v11_2_20261005/LEIA_ME.md)).
 
 As contagens históricas de universos diferentes não são uma sequência aritmética automaticamente subtraível. A seleção atual é congelada; ausências de indicador, escopo ou retorno não significam exclusão de companhia. Não executar scripts históricos para substituir a receita corrente.
 

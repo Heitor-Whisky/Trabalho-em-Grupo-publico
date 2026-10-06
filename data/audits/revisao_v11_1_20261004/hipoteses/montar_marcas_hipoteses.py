@@ -13,8 +13,9 @@ uma linha por demonstração e variável). São limitações declaradas, não er
   componente, como o do ano anterior, presumido);
 - ttm_trimestres_aceitos: o lucro TTM do ROA (net_income_total_ttm) soma quatro trimestres aceitos de cortes ou versões diferentes
   (calculation_route sum_four_accepted_observation_quarters). Cenário sem_ttm_trimestres_aceitos. A continuidade entre documentos
-  sem ponte (continuity_of_accounting_basis_between_unbridged_documents) alcança quase todos os TTM e fica só no resumo: um cenário
-  sem ela não teria amostra.
+  sem ponte (continuity_of_accounting_basis_between_unbridged_documents) alcança quase todos os TTM e fica só no resumo. (Errata da v11.2: a afirmação
+  de que um cenário sem ela não teria amostra estava errada; a v11.2 marca a hipótese, continuidade_sem_ponte, e o cenário sem ela
+  tem 1.412 linhas e 224 companhias depois da maturação. Ver data/audits/revisao_v11_2_20261005/LEIA_ME.md.)
 Saídas: marcas_hipoteses_v11_1.csv (company_id, formation_date e as três marcas, só as linhas da formação v11.1 com alguma marca) e
 resumo.json (contagens por variável e hipótese nas linhas da formação).
 """

@@ -1,0 +1,56 @@
+{
+  "inputs": {
+    "panel": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\exports\\v10g_20261003\\painel_fundamentos.parquet",
+    "prices": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\precos_yahoo_v11_20261004\\precos.parquet",
+    "sources": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\precos_yahoo_v11_20261004\\fontes.csv",
+    "candidates": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\formacao_v11_20261004\\candidatos\\candidatos_formacao_v11.csv",
+    "supplementary_prices": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\formacao_v11_20261004\\candidatos\\series_b3_formacao_v11.parquet",
+    "risk_free": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\cdi_bcb_20261002\\cdi_diario.parquet"
+  },
+  "output": "saida_formacao_v11a_sem_correcoes",
+  "formation_start": "2011-06-30",
+  "formation_end": "2026-06-30",
+  "maximum_statement_age_days": 200,
+  "minimum_symbols_per_day": 20,
+  "benchmark_symbol": "^BVSP",
+  "instrument_policy": {
+    "mode": "share_class_priority",
+    "class_priority": [
+      [
+        "ON"
+      ],
+      [
+        "PN",
+        "PNA",
+        "PNB",
+        "PNC",
+        "PND"
+      ],
+      [
+        "UNT"
+      ]
+    ],
+    "tie_break": [
+      "mean_daily_volume",
+      "presence",
+      "ticker"
+    ],
+    "minimum_presence": 0.95,
+    "minimum_coverage": 1.0,
+    "left_censored_uses_yahoo_first_bar": true,
+    "alternative_class_priority": [
+      [
+        "ON",
+        "PN",
+        "PNA",
+        "PNB",
+        "PNC",
+        "PND",
+        "UNT"
+      ]
+    ]
+  },
+  "flag_beyond_panel_horizon": true,
+  "risk_free_rate_column": "cdi_pct_dia",
+  "statement_fallback": true
+}

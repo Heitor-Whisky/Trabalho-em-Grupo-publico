@@ -14,8 +14,11 @@ Só lê a base (base_principal.parquet); não muda nada nela. Especificação ap
   retorno já era conhecido (return_known_date <= t). Modelos: MQO agrupado (intercepto comum), efeitos fixos (intercepto da
   companhia estimado no treino; sem histórico, o comum) e Fama-MacBeth (média das inclinações das datas já conhecidas). Referência:
   a média histórica do treino. Medidas: R² fora da amostra (Campbell e Thompson), EQM, EAM e acerto do sinal; por ano também;
-- mínimo de observações contado só no treino (0, 16 e 20 linhas da companhia conhecidas até t): é a versão sem informação
-  futura dos cenários minimo_16_obs e minimo_20_obs da base;
+- mínimo de observações contado com a informação até t (0, 16 e 20 linhas da companhia no treino conhecido até t). Ele define QUAIS
+  companhias têm previsão avaliada (só as linhas de teste são filtradas); o treino, os coeficientes e a média histórica usam todo o
+  treino elegível, sem o mesmo corte. Não é, portanto, a versão preditiva exata dos cenários minimo_16_obs e minimo_20_obs da base,
+  que retiram a companhia também do treino. A versão que restringe treino e teste está em comparar_mesma_amostra.py
+  (aplicacao_minimo = treino_e_teste). Errata da v11.2 (reavaliação independente de 05/10/2026);
 - amostras: a completa e a sem as companhias novas da v11 (coluna new_v11; contraponto 10 do plano), porque as 32 entram quase
   só no período de teste e mudam a composição do teste.
 Sem bibliotecas além de numpy/pandas (o ambiente do projeto não tem statsmodels/scipy); p-valores pela normal.

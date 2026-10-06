@@ -1,0 +1,14 @@
+company_id,formation_date,lado,motivo_outro_lado,causa
+BR_CVM_023140,2016-03-31,entra_na_v11_2,,companhia_nova_e21
+BR_CVM_023140,2016-06-30,entra_na_v11_2,,companhia_nova_e21
+BR_CVM_023140,2016-09-30,entra_na_v11_2,,companhia_nova_e21
+BR_CVM_023140,2016-12-31,entra_na_v11_2,,companhia_nova_e21
+BR_CVM_023140,2017-03-31,entra_na_v11_2,,companhia_nova_e21
+BR_CVM_023140,2017-06-30,entra_na_v11_2,,companhia_nova_e21
+BR_CVM_014176,2017-09-30,entra_na_v11_2,instrument_or_return_unavailable,conversao_e20
+BR_CVM_014176,2017-12-31,entra_na_v11_2,liquidity_unavailable_or_below_threshold,conversao_e20
+BR_CVM_014176,2018-03-31,entra_na_v11_2,liquidity_unavailable_or_below_threshold,conversao_e20
+BR_CVM_014826,2019-12-31,entra_na_v11_2,instrument_or_return_unavailable,conversao_e20
+BR_CVM_014826,2020-03-31,entra_na_v11_2,liquidity_unavailable_or_below_threshold,conversao_e20
+BR_CVM_018465,2013-03-31,entra_na_v11_2,insufficient_prior_history,conversao_e20
+BR_CVM_018465,2013-06-30,entra_na_v11_2,insufficient_prior_history,conversao_e20

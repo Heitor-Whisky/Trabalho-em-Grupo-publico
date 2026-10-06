@@ -1,0 +1,75 @@
+{
+ "anos_com_lucro_presente": {
+  "dfp": [
+   "2012",
+   "2013",
+   "2014",
+   "2015",
+   "2016"
+  ],
+  "itr": [
+   "2013",
+   "2014",
+   "2015",
+   "2016",
+   "2017"
+  ]
+ },
+ "n_anos": {
+  "dfp": 5,
+  "itr": 5
+ },
+ "regra_5_itr_5_dfp_2011_2025": true,
+ "anos_com_lucro_diferente_de_zero": {
+  "dfp": [
+   "2013",
+   "2014",
+   "2015",
+   "2016"
+  ],
+  "itr": [
+   "2013",
+   "2014",
+   "2015",
+   "2016",
+   "2017"
+  ]
+ },
+ "regra_estrita_lucro_diferente_de_zero": false,
+ "documentos_23140": 21,
+ "documentos_24252_ate_2017": 6,
+ "zips_lidos": [
+  "data/raw/cvm/dfp/dfp_cia_aberta_2010.zip",
+  "data/raw/cvm/dfp/dfp_cia_aberta_2020.zip",
+  "data/raw/cvm/dfp/dfp_cia_aberta_2023.zip",
+  "data/raw/cvm/itr/itr_cia_aberta_2020.zip",
+  "data/raw/cvm/itr/itr_cia_aberta_2023.zip",
+  "data/raw/cvm/itr/itr_cia_aberta_2026.zip",
+  "data/research/round3/raw/dfp_cia_aberta_2011.zip",
+  "data/research/round3/raw/dfp_cia_aberta_2012.zip",
+  "data/research/round3/raw/dfp_cia_aberta_2013.zip",
+  "data/research/round3/raw/dfp_cia_aberta_2014.zip",
+  "data/research/round3/raw/dfp_cia_aberta_2015.zip",
+  "data/research/round3/raw/dfp_cia_aberta_2016.zip",
+  "data/research/round3/raw/dfp_cia_aberta_2017.zip",
+  "data/research/round3/raw/dfp_cia_aberta_2018.zip",
+  "data/research/round3/raw/dfp_cia_aberta_2019.zip",
+  "data/research/round3/raw/dfp_cia_aberta_2021.zip",
+  "data/research/round3/raw/dfp_cia_aberta_2022.zip",
+  "data/research/round3/raw/dfp_cia_aberta_2024.zip",
+  "data/research/round3/raw/dfp_cia_aberta_2025.zip",
+  "data/research/round3/raw/itr_cia_aberta_2011.zip",
+  "data/research/round3/raw/itr_cia_aberta_2012.zip",
+  "data/research/round3/raw/itr_cia_aberta_2013.zip",
+  "data/research/round3/raw/itr_cia_aberta_2014.zip",
+  "data/research/round3/raw/itr_cia_aberta_2015.zip",
+  "data/research/round3/raw/itr_cia_aberta_2016.zip",
+  "data/research/round3/raw/itr_cia_aberta_2017.zip",
+  "data/research/round3/raw/itr_cia_aberta_2018.zip",
+  "data/research/round3/raw/itr_cia_aberta_2019.zip",
+  "data/research/round3/raw/itr_cia_aberta_2021.zip",
+  "data/research/round3/raw/itr_cia_aberta_2022.zip",
+  "data/research/round3/raw/itr_cia_aberta_2024.zip",
+  "data/research/round3/raw/itr_cia_aberta_2025.zip"
+ ]
+}

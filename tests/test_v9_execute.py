@@ -376,3 +376,19 @@ def test_preparation_v11_1_keys_row_flags_gretl_na_and_overlap_split(formation):
     old = tables(formation / "base_v11_1_sem")
     assert "shares_previous_endpoint" not in old["sobreposicoes"].columns and "marca_a" not in old["base_principal"].columns
     assert old["base_principal"].equals(base.drop("marca_a", "marca_b"))
+
+
+def test_gretl_restrictions_for_the_minimum_in_the_common_sample_and_the_note_are_behind_their_keys(formation):
+    """v11.2: ready restrictions for the minimum counted in the main sample and cut to the common one, and counted inside the common one."""
+    spec = dict(thresholds=[2], common_set="basico")
+    plain = preparation_config(formation, "formacao", output="base_min_sem_chave", minimum_observation_scenarios=spec)
+    estimation_preparation.execute(plain)
+    text = (formation / "base_min_sem_chave" / "restricoes_gretl.inp").read_text("utf8")
+    assert "smpl n_firm_main >= 2 --restrict" in text and "n_firm_common" not in text and "# Nota" not in text
+    keyed = preparation_config(formation, "formacao", output="base_min_chave", minimum_observation_scenarios=dict(spec, gretl_common=True),
+                               gretl_restrictions_note=["Nota: filtros diretos não refazem a maturação."])
+    estimation_preparation.execute(keyed)
+    out = (formation / "base_min_chave" / "restricoes_gretl.inp").read_text("utf8")
+    assert "smpl complete_basic == 1 && n_firm_main >= 2 --restrict" in out and "smpl complete_basic == 1 && n_firm_common >= 2 --restrict" in out
+    assert "# Nota: filtros diretos não refazem a maturação." in out
+    assert tables(formation / "base_min_chave")["base_principal"].equals(tables(formation / "base_min_sem_chave")["base_principal"])

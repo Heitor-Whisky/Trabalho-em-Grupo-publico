@@ -457,32 +457,46 @@ def yahoo_liquidity(candidates, prices, calendar, dates, policy, volume_basis="y
     before the window start (left-censored listings may start at the first provider bar);
     mean daily volume = close x provider volume averaged over expected sessions (R$).
     An optional ``liquidity_from`` column (v11.1, code successions) starts the history earlier
-    than the listing validity; ``volume_basis`` only labels the volume measure.
+    than the listing validity; ``volume_basis`` only labels the volume measure. Optional
+    ``liquidity_alias*`` columns (v11.2, conversions whose successor was already listed) measure the row on
+    another symbol's bars from ``liquidity_alias_from`` on, with its own history start and censoring; the
+    instrument identity of the row (``provider_symbol``) never changes.
     """
     minimum_presence, minimum_coverage = policy.get("minimum_presence", 0.95), policy.get("minimum_coverage", 1.0)
     days = calendar.select("date").sort("date").with_row_index("idx").with_columns(pl.col("idx").cast(pl.Int64))
-    bars = prices.select("provider_symbol", "date", "adjusted_close", "close", "volume")
-    first_bar = bars.filter(pl.col("adjusted_close").is_not_null()).group_by("provider_symbol").agg(
+    alias = "liquidity_alias" in candidates.columns
+    bars = prices.select(pl.col("provider_symbol").alias("_lsym"), "date", "adjusted_close", "close", "volume")
+    first_bar = bars.filter(pl.col("adjusted_close").is_not_null()).group_by("_lsym").agg(
         pl.col("date").min().alias("yahoo_first_bar"), pl.col("date").max().alias("yahoo_last_bar"))
-    symbols = candidates.select("provider_symbol").unique().join(first_bar.select("provider_symbol"), on="provider_symbol", how="inner")
-    daily = (symbols.join(days, how="cross").join(bars, on=["provider_symbol", "date"], how="left")
+    used = candidates.select(pl.col("provider_symbol").alias("_lsym"))
+    if alias:
+        used = pl.concat([used, candidates.select(pl.col("liquidity_alias").alias("_lsym")).drop_nulls()])
+    symbols = used.unique().join(first_bar.select("_lsym"), on="_lsym", how="inner")
+    daily = (symbols.join(days, how="cross").join(bars, on=["_lsym", "date"], how="left")
              .with_columns(pl.col("adjusted_close").is_not_null().cast(pl.Int64).alias("_cov"),
                            (pl.col("adjusted_close").is_not_null() & (pl.col("volume") > 0)).fill_null(False).cast(pl.Int64).alias("_trd"),
                            pl.when(pl.col("adjusted_close").is_not_null()).then(pl.col("close") * pl.col("volume")).otherwise(0.0).fill_null(0.0).alias("_fin"))
-             .sort("provider_symbol", "idx")
-             .with_columns([pl.col(c).cum_sum().over("provider_symbol").alias(c) for c in ["_cov", "_trd", "_fin"]])
-             .select("provider_symbol", "idx", "_cov", "_trd", "_fin"))
+             .sort("_lsym", "idx")
+             .with_columns([pl.col(c).cum_sum().over("_lsym").alias(c) for c in ["_cov", "_trd", "_fin"]])
+             .select("_lsym", "idx", "_cov", "_trd", "_fin"))
     windows = pl.DataFrame({"formation_date": dates}).with_columns(
         pl.Series("window_start", [date.fromisoformat(year_before(d)) for d in dates]),
         (pl.col("formation_date") - pl.duration(days=1)).alias("window_end"))
     rows = (candidates.join(windows, how="cross")
-            .filter((pl.col("valid_from") <= pl.col("formation_date")) & (pl.col("valid_to").is_null() | (pl.col("valid_to") >= pl.col("formation_date"))))
-            .join(first_bar, on="provider_symbol", how="left"))
-    use_first = bool(policy.get("left_censored_uses_yahoo_first_bar", True))
+            .filter((pl.col("valid_from") <= pl.col("formation_date")) & (pl.col("valid_to").is_null() | (pl.col("valid_to") >= pl.col("formation_date")))))
     start = pl.coalesce("liquidity_from", "valid_from") if "liquidity_from" in rows.columns else pl.col("valid_from")
+    censored = pl.col("left_censored")
+    lsym = pl.col("provider_symbol")
+    if alias:
+        switched = pl.col("liquidity_alias_from").is_not_null() & (pl.col("formation_date") >= pl.col("liquidity_alias_from"))
+        lsym = pl.when(switched).then(pl.col("liquidity_alias")).otherwise(pl.col("provider_symbol"))
+        start = pl.when(switched).then(pl.coalesce("liquidity_alias_start", "valid_from")).otherwise(start)
+        censored = pl.when(switched).then(pl.coalesce("liquidity_alias_censored", "left_censored")).otherwise(censored)
+    rows = rows.with_columns(lsym.alias("_lsym"), start.alias("_start"), censored.alias("_censored")).join(first_bar, on="_lsym", how="left")
+    use_first = bool(policy.get("left_censored_uses_yahoo_first_bar", True))
     rows = rows.with_columns(
-        pl.when(pl.lit(use_first) & pl.col("left_censored") & pl.col("yahoo_first_bar").is_not_null())
-        .then(pl.min_horizontal(start, "yahoo_first_bar")).otherwise(start).alias("effective_from"))
+        pl.when(pl.lit(use_first) & pl.col("_censored") & pl.col("yahoo_first_bar").is_not_null())
+        .then(pl.min_horizontal("_start", "yahoo_first_bar")).otherwise(pl.col("_start")).alias("effective_from"))
     rows = rows.with_columns(pl.max_horizontal("window_start", "effective_from").alias("_lo"),
                              pl.when(pl.col("valid_to").is_null()).then(pl.col("window_end")).otherwise(pl.min_horizontal("window_end", "valid_to")).alias("_hi"))
     lookup = days.select(pl.col("date").alias("_key"), "idx").sort("_key")
@@ -491,7 +505,7 @@ def yahoo_liquidity(candidates, prices, calendar, dates, policy, volume_basis="y
     rows = rows.with_columns((pl.col("_ilo") - 1).alias("_ilo1"))
     at_hi = daily.rename({"idx": "_ihi", "_cov": "_cov_hi", "_trd": "_trd_hi", "_fin": "_fin_hi"})
     at_lo = daily.rename({"idx": "_ilo1", "_cov": "_cov_lo", "_trd": "_trd_lo", "_fin": "_fin_lo"})
-    rows = rows.join(at_hi, on=["provider_symbol", "_ihi"], how="left").join(at_lo, on=["provider_symbol", "_ilo1"], how="left")
+    rows = rows.join(at_hi, on=["_lsym", "_ihi"], how="left").join(at_lo, on=["_lsym", "_ilo1"], how="left")
     span = pl.col("_ilo").is_not_null() & pl.col("_ihi").is_not_null() & (pl.col("_ihi") >= pl.col("_ilo"))
     rows = rows.with_columns(pl.when(span).then(pl.col("_ihi") - pl.col("_ilo") + 1).otherwise(0).cast(pl.Int64).alias("expected_sessions"))
     measured = pl.col("yahoo_first_bar").is_not_null() & (pl.col("expected_sessions") > 0)
@@ -513,7 +527,8 @@ def yahoo_liquidity(candidates, prices, calendar, dates, policy, volume_basis="y
         pl.col("effective_from").cast(pl.String).alias("occurrence_start"),
         pl.when(pl.col("valid_to").is_null()).then(pl.col("yahoo_last_bar")).otherwise(pl.col("valid_to")).cast(pl.String).alias("occurrence_end"),
         pl.col("window_start").cast(pl.String), pl.col("window_end").cast(pl.String))
-    return rows.drop([c for c in rows.columns if c.startswith("_")]).sort(["company_id", "formation_date", "ticker"])
+    alias_columns = [c for c in ("liquidity_alias", "liquidity_alias_from", "liquidity_alias_start", "liquidity_alias_censored") if c in rows.columns]
+    return rows.drop([c for c in rows.columns if c.startswith("_")] + alias_columns).sort(["company_id", "formation_date", "ticker"])
 
 
 def _class_rank(share_class, priority):
@@ -614,10 +629,65 @@ def liquidity_successions(candidates, prices, successions):
     liquidity measures only. Before the succession date the successor symbol is measured on its predecessor's sessions
     (coverage, B3 volume), whatever the successor's own earlier bars, and its history starts at the predecessor's validity
     (``liquidity_from``, left censoring of the predecessor). The listing validity that selects the instrument, the prices,
-    endpoints and returns are not touched. Returns the candidates and the liquidity prices."""
-    s = successions.select(SUCCESSION_COLUMNS).with_columns(pl.col("succession_date").cast(pl.String).str.to_date())
-    if s.select("provider_symbol").is_duplicated().any() or set(s["provider_symbol"]) & set(s["predecessor_symbol"]):
+    endpoints and returns are not touched. Returns the candidates and the liquidity prices.
+
+    Rows marked ``successor_listed_before`` (v11.2) are conversions whose successor class already traded, thinly, before the
+    date: the successor keeps its own sessions until the date (so the earlier formations measure it as listed) and only from the
+    date on is measured on an alias symbol made of the predecessor's sessions before the date and its own from the date on."""
+    s_all = successions.select(SUCCESSION_COLUMNS + [c for c in ("successor_listed_before",) if c in successions.columns]).with_columns(
+        pl.col("succession_date").cast(pl.String).str.to_date())
+    if "successor_listed_before" in s_all.columns:
+        s_all = s_all.with_columns(pl.col("successor_listed_before").cast(pl.String).str.to_lowercase().eq("true").fill_null(False))
+    else:
+        s_all = s_all.with_columns(pl.lit(False).alias("successor_listed_before"))
+    listed = s_all.filter(pl.col("successor_listed_before")).drop("successor_listed_before")
+    s = s_all.filter(~pl.col("successor_listed_before")).drop("successor_listed_before")
+    # A chain is allowed only from a plain succession into a later listed one (the predecessor of the listed conversion is the successor of
+    # an earlier plain succession, e.g. PCAR5 > PCAR4 in 2011 and PCAR4 > PCAR3 in 2020): the alias bars come from the original prices and
+    # the two dates differ. Any other repetition or chain raises.
+    chained = (set(s["provider_symbol"]) & set(s["predecessor_symbol"])) | (set(listed["provider_symbol"]) & set(listed["predecessor_symbol"]))         | (set(listed["provider_symbol"]) & set(s["predecessor_symbol"])) | (set(listed["provider_symbol"]) & set(s["provider_symbol"]))
+    if s_all.select("provider_symbol").is_duplicated().any() or chained:
         raise ValueError("Sucessão repetida ou encadeada para o mesmo símbolo")
+    if listed.height and s.height:
+        clash = listed.join(s, left_on="predecessor_symbol", right_on="provider_symbol", how="inner", suffix="_plain").filter(
+            pl.col("succession_date_plain") >= pl.col("succession_date"))
+        if clash.height:
+            raise ValueError("Sucessão repetida ou encadeada para o mesmo símbolo")
+    if listed.height:
+        out, out_prices = _liquidity_successions_plain(candidates, prices, s) if s.height else (candidates, prices)
+        return _liquidity_successions_listed(out, out_prices, prices, listed)
+    return _liquidity_successions_plain(candidates, prices, s)
+
+
+def _liquidity_successions_listed(candidates, prices, original_prices, listed):
+    """Successors that were already listed (see ``liquidity_successions``); the alias bars come from the original prices."""
+    start_rows, alias_bars = [], []
+    for r in listed.iter_rows(named=True):
+        d = r["succession_date"]
+        new = candidates.filter((pl.col("company_id") == r["company_id"]) & (pl.col("provider_symbol") == r["provider_symbol"]))
+        containing = new.filter((pl.col("valid_from") < d) & (pl.col("valid_to").is_null() | (pl.col("valid_to") >= d)))
+        if containing.height != 1:
+            raise ValueError("Sucessor já listado sem um candidato da mesma companhia que atravesse a data da sucessão")
+        old = candidates.filter((pl.col("company_id") == r["company_id"]) & (pl.col("provider_symbol") == r["predecessor_symbol"]) & (pl.col("valid_from") < d))
+        if old.height == 0 or (old["valid_to"].is_null() | (old["valid_to"] >= d)).any():
+            raise ValueError("Antecessor sem candidato da mesma companhia encerrado antes da sucessão")
+        before = original_prices.filter((pl.col("provider_symbol") == r["predecessor_symbol"]) & (pl.col("date") < d) & pl.col("adjusted_close").is_not_null())
+        if before.height == 0:
+            raise ValueError("Sucessão sem pregões do antecessor antes da data da sucessão")
+        alias = f"{r['provider_symbol']}|{d.isoformat()}"
+        after = original_prices.filter((pl.col("provider_symbol") == r["provider_symbol"]) & (pl.col("date") >= d))
+        alias_bars.append(pl.concat([before, after]).with_columns(pl.lit(alias).alias("provider_symbol")).select(original_prices.columns))
+        first = old.sort("valid_from").row(0, named=True)
+        start_rows.append(dict(company_id=r["company_id"], provider_symbol=r["provider_symbol"], liquidity_alias=alias, liquidity_alias_from=d,
+                               liquidity_alias_start=first["valid_from"], liquidity_alias_censored=bool(first["left_censored"])))
+    extra = pl.DataFrame(start_rows, schema={"company_id": pl.String, "provider_symbol": pl.String, "liquidity_alias": pl.String, "liquidity_alias_from": pl.Date,
+                                              "liquidity_alias_start": pl.Date, "liquidity_alias_censored": pl.Boolean})
+    out = candidates.join(extra, on=["company_id", "provider_symbol"], how="left")
+    return out, pl.concat([prices] + alias_bars)
+
+
+def _liquidity_successions_plain(candidates, prices, s):
+    """The v11.1 rule (successor listed from the succession date); ``s`` has the SUCCESSION_COLUMNS with a date."""
     successor = candidates.join(s, on=["company_id", "provider_symbol"], how="inner")
     if successor.select("provider_symbol").n_unique() != s.height or (successor["valid_from"] != successor["succession_date"]).any():
         raise ValueError("Sucessor sem candidato da mesma companhia com validade a partir da data da sucessão")
@@ -666,10 +736,15 @@ def assemble(panel, prices, dates, maximum_age_days, minimum_symbols, sources=No
         if successions is not None:
             liquidity_candidates, liquidity_prices = liquidity_successions(candidates, liquidity_prices, successions)
             if extras is not None:  # bars borrowed from each predecessor, for the manifest
-                borrowed = (liquidity_prices.join(successions.select("provider_symbol", pl.col("succession_date").cast(pl.String).str.to_date().alias("_d")),
-                                                  on="provider_symbol").filter(pl.col("date") < pl.col("_d")).group_by("provider_symbol").len())
-                extras["successions"] = [dict(r, predecessor_bars=borrowed.filter(pl.col("provider_symbol") == r["provider_symbol"])["len"].sum())
-                                         for r in successions.select(SUCCESSION_COLUMNS).with_columns(pl.col("succession_date").cast(pl.String)).to_dicts()]
+                listed = (successions["successor_listed_before"].cast(pl.String).str.to_lowercase().eq("true").fill_null(False).to_list()
+                          if "successor_listed_before" in successions.columns else [False] * successions.height)
+                rows = []
+                for r, is_listed in zip(successions.select(SUCCESSION_COLUMNS).with_columns(pl.col("succession_date").cast(pl.String)).to_dicts(), listed):
+                    d = date.fromisoformat(r["succession_date"])
+                    key = f"{r['provider_symbol']}|{d.isoformat()}" if is_listed else r["provider_symbol"]
+                    rows.append(dict(r, predecessor_bars=liquidity_prices.filter((pl.col("provider_symbol") == key) & (pl.col("date") < d)).height,
+                                     **({"successor_listed_before": True} if is_listed else {})))
+                extras["successions"] = rows
         basis = "b3_cotahist_financial_volume" if label_volume_basis and liquidity_volumes is not None else "yahoo_close_times_shares"
         measures = yahoo_liquidity(liquidity_candidates, liquidity_prices, calendar, dates, policy or {}, volume_basis=basis)
         selection = select_instruments(measures, formation.select(KEY), policy or {})

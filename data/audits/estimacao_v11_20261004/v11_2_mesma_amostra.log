@@ -1,0 +1,16 @@
+    minimo_treino aplicacao_minimo         modelo     n  r2_fora_basico  r2_fora_ampliado  delta_r2     dm_p     cw_p
+0               0         so_teste   mqo_agrupado  5075        -0.00625          -0.00689  -0.00064  0.78823  0.29838
+1               0         so_teste  efeitos_fixos  5075        -0.12776          -0.12753   0.00023  0.94327  0.12342
+2               0         so_teste   fama_macbeth  5075        -0.00272          -0.00443  -0.00171  0.39411  0.73144
+3              16         so_teste   mqo_agrupado  3487        -0.00658          -0.00794  -0.00135  0.59320  0.45062
+4              16         so_teste  efeitos_fixos  3487        -0.03163          -0.03523  -0.00360  0.36236  0.54769
+5              16         so_teste   fama_macbeth  3487        -0.00303          -0.00538  -0.00235  0.22110  0.84589
+6              16   treino_e_teste   mqo_agrupado  3487        -0.00843          -0.00866  -0.00023  0.92216  0.29668
+7              16   treino_e_teste  efeitos_fixos  3487        -0.03394          -0.03707  -0.00313  0.38932  0.52715
+8              16   treino_e_teste   fama_macbeth  3487        -0.00826          -0.01139  -0.00313  0.22191  0.86465
+9              20         so_teste   mqo_agrupado  3247        -0.00436          -0.00535  -0.00099  0.70645  0.37881
+10             20         so_teste  efeitos_fixos  3247        -0.02337          -0.02637  -0.00300  0.45516  0.46508
+11             20         so_teste   fama_macbeth  3247        -0.00093          -0.00291  -0.00198  0.32641  0.78438
+12             20   treino_e_teste   mqo_agrupado  3247        -0.00755          -0.00755   0.00000  0.99964  0.22615
+13             20   treino_e_teste  efeitos_fixos  3247        -0.02739          -0.03201  -0.00462  0.23471  0.61913
+14             20   treino_e_teste   fama_macbeth  3247        -0.00705          -0.00857  -0.00151  0.57537  0.67294

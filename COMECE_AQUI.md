@@ -2,7 +2,11 @@
 
 ## Quero iniciar os exercícios de regressão em painel
 
-**Base atual: [base didática v11.1 para Gretl](data/exports/mestrado_didatico_v11_1_20261004/base_gretl.csv).** É a v11 com os ajustes finais da auditoria independente de 04/10/2026 ([LEIA_ME da v11.1](data/exports/mestrado_didatico_v11_1_20261004/LEIA_ME_BASE_DIDATICA_V11_1.md), [revisão v11.1](data/audits/revisao_v11_1_20261004/LEIA_ME.md)). São 9.199 observações de 306 companhias, com amostra comum de 9.011 e construção/teste de 4.046/5.153. As mudanças:
+**Base atual: [base didática v11.2 para Gretl](data/exports/mestrado_didatico_v11_2_20261005/base_gretl.csv).** É a v11.1 concluída pela reavaliação independente de 05/10/2026 ([LEIA_ME da v11.2](data/exports/mestrado_didatico_v11_2_20261005/LEIA_ME_BASE_DIDATICA_V11_2.md), [revisão v11.2](data/audits/revisao_v11_2_20261005/LEIA_ME.md)). São 9.212 observações de 307 companhias, com amostra comum de 9.024 e construção/teste de 4.058/5.154. Entram 13 linhas e nenhuma sai: 6 da Smiles S.A. original (CVM 023140, companhia autônoma) e 7 das conversões PN → ON de Ultrapar (2), Eletropaulo (3) e GPA (2). Uma candidata segue pendente (Eletropaulo, 30/06/2018). A comparação do modelo básico com o ampliado na mesma amostra não mostra ganho. O cenário sem a hipótese de continuidade contábil tem 1.412 linhas, e não zero. Os critérios não mudaram: lucro obrigatório, financeiras fora, recuperação judicial dentro e mínimo de 20 só como cenário.
+
+Base anterior: a [v11.1](data/exports/mestrado_didatico_v11_1_20261004/LEIA_ME_BASE_DIDATICA_V11_1.md), abaixo.
+
+**Base v11.1: [base didática v11.1 para Gretl](data/exports/mestrado_didatico_v11_1_20261004/base_gretl.csv).** É a v11 com os ajustes finais da auditoria independente de 04/10/2026 ([LEIA_ME da v11.1](data/exports/mestrado_didatico_v11_1_20261004/LEIA_ME_BASE_DIDATICA_V11_1.md), [revisão v11.1](data/audits/revisao_v11_1_20261004/LEIA_ME.md)). São 9.199 observações de 306 companhias, com amostra comum de 9.011 e construção/teste de 4.046/5.153. As mudanças:
 - quatro janelas materiais corrigidas ou suspensas (CVCB3, IFCM3, ONCO3, VVEO3);
 - triagem de 114 janelas com quebra da série B3;
 - seis sucessões de código ligadas na liquidez (Celesc, Suzano, Santos Brasil, Cambuci, Metal Leve, GPA);
@@ -31,7 +35,9 @@ Bases anteriores: a base didática v2 (4.499 observações de 177 companhias, de
 
 ## Quero consultar os dados do mestrado
 
-**Painel atual: [v11](data/exports/v11_20261004/LEIA_ME_V11.md).** É a v10g refeita numa rodada contábil única com as correções da revisão v11, mais 33 companhias: 18.572 observações de 368 companhias. Nas chaves da v10g, só mudam os campos da política de escopo e os valores de 17 companhias com mudança documentada. Para consultar no Excel, **abra [PAINEL_FUNDAMENTOS_MESTRADO_v11.xlsx](PAINEL_FUNDAMENTOS_MESTRADO_v11.xlsx) e use a aba Painel**.
+**Painel atual: [v11.2](data/exports/v11_2_20261005/LEIA_ME_V11_2.md).** É o painel v11 mais a Smiles S.A. original: 18.591 observações de 369 companhias. As 368 da v11 saem idênticas. Excel: [PAINEL_FUNDAMENTOS_MESTRADO_v11_2.xlsx](PAINEL_FUNDAMENTOS_MESTRADO_v11_2.xlsx), aba Painel.
+
+Painel anterior: a [v11](data/exports/v11_20261004/LEIA_ME_V11.md). É a v10g refeita numa rodada contábil única com as correções da revisão v11, mais 33 companhias: 18.572 observações de 368 companhias. Nas chaves da v10g, só mudam os campos da política de escopo e os valores de 17 companhias com mudança documentada. Para consultar no Excel, **abra [PAINEL_FUNDAMENTOS_MESTRADO_v11.xlsx](PAINEL_FUNDAMENTOS_MESTRADO_v11.xlsx) e use a aba Painel**.
 
 Painel anterior: a [v10g](data/exports/v10g_20261003/LEIA_ME_V10G.md). É a v10f mais as 58 companhias recuperadas na [round14](data/research/round14/LEIA_ME.md): 17.801 observações de 335 companhias, 3.236 delas novas. Todas as colunas das 14.565 observações das 277 são idênticas às da v10f. As recuperadas não têm mapeamentos contábeis curados, e os controles contábeis delas são os automáticos. Para consultar no Excel, **abra [PAINEL_FUNDAMENTOS_MESTRADO_v10g.xlsx](PAINEL_FUNDAMENTOS_MESTRADO_v10g.xlsx) e use a aba Painel**; o da v10f continua disponível.
 

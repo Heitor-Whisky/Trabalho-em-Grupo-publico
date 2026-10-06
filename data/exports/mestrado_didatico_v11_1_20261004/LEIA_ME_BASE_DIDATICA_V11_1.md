@@ -1,5 +1,11 @@
 # Base didática v11.1: ajustes finais da v11 pela auditoria independente (04/10/2026)
 
+> **Errata da v11.2 (06/10/2026).** Quatro esclarecimentos de documentação, sem mudança nos dados desta versão (a [v11.2](../mestrado_didatico_v11_2_20261005/LEIA_ME_BASE_DIDATICA_V11_2.md) os incorpora):
+> 1. os filtros `smpl ... --restrict` do Gretl não refazem a maturação; os cenários de `sensibilidade.csv` a refazem e por isso têm menos linhas (8.939 × 8.864, 8.625 × 8.593 e 8.775 × 8.716 abaixo);
+> 2. o mínimo de 20 abaixo é contado na amostra principal (`n_firm_main`); contado dentro da amostra comum (`n_firm_common`) dá 7.651 linhas e 183 companhias, e a contagem na principal com o recorte da comum dá 7.674 e 185;
+> 3. na estimação fora da amostra, o mínimo histórico define as companhias avaliadas (linhas de teste) e não restringe o treino nem os coeficientes da mesma forma;
+> 4. a hipótese de continuidade contábil entre documentos sem ponte não deixaria a amostra vazia: o cenário sem ela tem 1.412 linhas e 224 companhias (v11.2).
+
 A v11.1 é a [base v11](../mestrado_didatico_v11_20261004/LEIA_ME_BASE_DIDATICA_V11.md) com os ajustes apontados pela [auditoria independente de 04/10/2026](../../audits/auditoria_independente_v11_20261004/RELATORIO_AUDITORIA_V11.txt). O painel contábil é o mesmo da v11 ([painel v11](../v11_20261004/LEIA_ME_V11.md)); mudam a formação (instrumento, liquidez e retornos) e a base. As evidências, os vereditos e as pendências estão no [LEIA_ME da revisão v11.1](../../audits/revisao_v11_1_20261004/LEIA_ME.md).
 
 **Continuam as regras da v11:**
@@ -94,7 +100,7 @@ São limitações assumidas, não erros demonstrados. As marcas vêm da linhagem
 | Individual usado porque o inventário não tem consolidado (ausência de controladas presumida) | 574 | `individual_presumido` / `sem_individual_presumido`: 8.593 linhas, 292 companhias |
 | Individual equivalente por documento (regra documented_consolidated_absence) | 5 | `individual_documentado` (sem cenário) |
 | Lucro TTM do ROA com quatro trimestres aceitos de cortes ou versões diferentes | 424 | `ttm_trimestres_aceitos` / `sem_ttm_trimestres_aceitos`: 8.716 linhas, 306 companhias |
-| Continuidade da base contábil entre documentos sem ponte (lucro TTM) | quase todas (6.965 na v11, pela auditoria) | só documentada: um cenário sem ela não teria amostra |
+| Continuidade da base contábil entre documentos sem ponte (lucro TTM) | quase todas (6.965 na v11, pela auditoria) | só documentada. **Errata v11.2:** não é verdade que um cenário sem ela não teria amostra; é a hipótese de toda série TTM, e o cenário `sem_continuidade_sem_ponte` da v11.2 tem 1.412 linhas e 224 companhias |
 
 A auditoria contou 573 linhas de individual presumido por variável. A marca conta 574 porque considera qualquer variável das regressoras: uma linha tem a hipótese só na receita.
 
@@ -114,7 +120,7 @@ O mínimo de 20 continua só como cenário. Contagem ex post na amostra principa
 
 - **Companhias com menos de 20 linhas:** 120, com 1.390 linhas; 91 começam em 2020 ou depois.
 - **Companhias com uma só linha:** Cedro Cachoeira e Afluente Transmissão. Uma observação não acrescenta variação interna aos efeitos fixos de companhia.
-- **Uso econométrico:** não apresente as 306 como séries longas. Nos efeitos fixos, as companhias curtas pesam pouco na variação interna. Na comparação preditiva, considere o cenário `sem_novas_v11`: as companhias novas entram quase só no teste. Na estimação fora da amostra, conte o mínimo apenas no treino ([estimar.py](../../audits/estimacao_v11_20261004/estimar.py)).
+- **Uso econométrico:** não apresente as 306 como séries longas. Nos efeitos fixos, as companhias curtas pesam pouco na variação interna. Na comparação preditiva, considere o cenário `sem_novas_v11`: as companhias novas entram quase só no teste. Na estimação fora da amostra, o mínimo histórico, contado com a informação até t, só define as companhias avaliadas ([estimar.py](../../audits/estimacao_v11_20261004/estimar.py); errata v11.2).
 
 ### 6. Alcance do universo (486 emissores)
 A [conciliação](../../audits/revisao_v11_1_20261004/universo_486_conciliacao/LEIA_ME.md) compara a planilha de referência com os 608 códigos de ações do lote padrão da COTAHIST de 2011 a 2025, que somam 531 emissores (491 companhias brasileiras, 12 estrangeiras com BDR e 28 fundos ou ETFs).
