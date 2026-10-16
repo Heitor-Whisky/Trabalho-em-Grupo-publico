@@ -86,4 +86,4 @@ O diagnóstico e o plano em seis fases foram aprovados com duas condições:
 - Rodar a cadeia contábil para as 75 empresas que o FF3 negocia fora do universo daqui.
 - Conferir as 2 janelas com provento do FF3, as 2 com junção sem razão e as 12 continuidades não conhecidas na formação.
 - A raiz da dependência da semente: a ordem de `precision_comparisons` e a escolha entre origens equivalentes em `analytics/accounting_basis.py` e `precision.py`. Mudar isso altera a trilha de todas as rodadas futuras.
-- Repositório: o `.git` de 12 GB, os `node_modules` versionados e os dados versionados dentro de `data/` (higiene que exige decisão sobre o histórico).
+- Repositório (feito em 16/10/2026, commit baf0b21): o `.git` tinha 263 MB, e não 12 GB como estava anotado, então não houve reescrita do histórico; o `node_modules` da ferramenta de planilhas saiu do controle de versão, os objetos órfãos deixados pelo OneDrive foram removidos, os ramos já contidos na `v10a` foram apagados e a `v10a` foi enviada ao GitHub como ramo próprio.
