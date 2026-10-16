@@ -1,4 +1,4 @@
-"""Tarefas em segundo plano: etapas da pesquisa (auditoria de lacunas, formação, base didática, travas, estimação) e seus logs.
+"""Tarefas em segundo plano: etapas da pesquisa (auditoria de lacunas, formação, base didática, portão de qualidade, travas, estimação) e seus logs.
 
 Cada tarefa roda fora do Streamlit (marketdata.services.job_runner), com MKL_THREADING_LAYER=sequential e PYTHONHASHSEED=0;
 fechar ou recarregar a aba não a interrompe. O status, o código de saída e o log ficam em data/jobs/<tarefa>.
@@ -30,7 +30,8 @@ def options(pattern):
 
 
 kind = st.selectbox("Etapa", ["Base didática (prepare-estimation)", "Formação (formation)", "Auditoria de lacunas (audit-gaps)",
-                              "Travas de regressão", "Estimação e avaliação fora da amostra", "Básico × ampliado na mesma amostra"], key="job_kind")
+                              "Portão de qualidade (quality-gate)", "Travas de regressão", "Estimação e avaliação fora da amostra",
+                              "Básico × ampliado na mesma amostra"], key="job_kind")
 argv, name = None, None
 if kind.startswith("Base didática"):
     choices = options("examples/prepare_didactic_panel_*.json")
@@ -47,10 +48,23 @@ elif kind.startswith("Auditoria"):
     output = st.text_input("Pasta de saída", key="job_gaps_output")
     if config and output:
         argv, name = job_runner.research_command("audit-gaps", config, output), f"Lacunas {Path(output).name}"
+elif kind.startswith("Portão"):
+    bases = options("data/exports/mestrado_didatico_*")
+    base = st.selectbox("Base didática", bases, index=len(bases) - 1 if bases else None, key="job_gate_base")
+    panels = [p for p in options("data/exports/v1*") if (ROOT / p / "painel_fundamentos.parquet").is_file()]
+    panel = st.selectbox("Painel de fundamentos", panels, index=len(panels) - 1 if panels else None, key="job_gate_panel")
+    output = st.text_input("Pasta de saída", value=f"data/audits/qualidade/{Path(base).name}" if base else "", key="job_gate_output")
+    st.caption("Só confere: chaves, datas, janelas, indicadores recalculados, limiares, dicionário, escala e fontes do retorno. "
+               "Grava qualidade.json e as tabelas dos casos na pasta de saída; nenhum dado da entrega muda.")
+    if base and output:
+        argv = job_runner.research_command("quality-gate", "--base", ROOT / base, "--saida", ROOT / output, *(["--painel", ROOT / panel] if panel else []))
+        name = f"Portão de qualidade {Path(base).name}"
 elif kind.startswith("Travas"):
-    scripts = options("data/audits/**/travas/rodar_travas*.py") + options("data/audits/**/trava_v*.py") + options("data/audits/melhorias_*/rodar_travas*.py")
+    scripts = (options("data/audits/desempenho_*/rodar_travas_paralelo.py") + options("data/audits/**/travas/rodar_travas*.py") + options("data/audits/**/trava_v*.py")
+               + options("data/audits/melhorias_*/rodar_travas*.py"))
     script = st.selectbox("Script da trava", scripts, key="job_trava_script")
-    st.caption("As travas de regressão completas refazem as formações e as bases antigas: levam dezenas de minutos.")
+    st.caption("As travas de regressão completas refazem as formações e as bases antigas: a versão paralela (rodar_travas_paralelo.py) leva cerca de 5 minutos; "
+               "as seriais, dezenas de minutos.")
     if script:
         argv, name = job_runner.script_command(ROOT / script), f"Trava {Path(script).stem}"
 else:

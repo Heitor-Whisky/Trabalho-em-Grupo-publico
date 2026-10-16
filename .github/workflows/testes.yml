@@ -1,0 +1,28 @@
+# Suíte rápida de testes a cada envio e pull request. As travas lentas (MARKETDATA_RUN_SLOW=1) e os testes que leem saídas fora do git
+# pulam sozinhos quando os arquivos não existem; num checkout limpo de 16/10/2026, 924 testes passaram assim.
+name: testes
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      MKL_THREADING_LAYER: sequential
+      PYTHONHASHSEED: "0"
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Dependências (requirements.lock, resolvido no ambiente P314)
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.lock
+          python -m pip install -e . --no-deps
+      - name: Testes
+        run: python -m pytest -q

@@ -272,6 +272,15 @@ def main() -> None:
     p_gaps = subparsers.add_parser('audit-gaps', help='Per-cell gap states and closed-vocabulary causes of an integrated panel; optional release gate against a baseline')
     p_gaps.add_argument('config', type=Path)
     p_gaps.add_argument('output', type=Path)
+    p_gate = subparsers.add_parser('quality-gate', help='Quality checks of an estimation base and/or a panel delivery (ok / alerta / falha); no data is changed')
+    p_gate.add_argument('--base', type=Path, help='Folder of a prepare-estimation delivery')
+    p_gate.add_argument('--painel', type=Path, help='Folder of a panel delivery (painel_fundamentos.parquet, dicionario.parquet)')
+    p_gate.add_argument('--saida', type=Path, required=True, help='Output folder for qualidade.json and the case tables')
+    p_gate.add_argument('--contas', type=Path, help='Candidate accounts (Parquet) for the document scale transitions')
+    p_gate.add_argument('--controles', type=Path, help='Reviewed account controls (Parquet with treatment_timeline)')
+    p_gate.add_argument('--lacunas', type=Path, help='Gap cells of the panel (celulas.parquet)')
+    p_gate.add_argument('--ff3', type=Path, help='Daily returns of the Fama-French project (third source of the returns)')
+    p_gate.add_argument('--exigir', action='store_true', help='Exit with an error when a check fails')
     p_derived = subparsers.add_parser('regenerate-derived', help='Recompute configured local analytical layers in an isolated output')
     p_derived.add_argument('config', type=Path)
     p_derived.add_argument('--policy', type=Path, help='Versioned external comparability policy shared by every stage')
@@ -453,6 +462,14 @@ def main() -> None:
     if args.command == 'release-panel':
         from marketdata.services.panel_release import main as release_main
         release_main([str(args.config)])
+        return
+    if args.command == 'quality-gate':
+        import json
+        from marketdata.validation.research_gate import run as run_gate
+        result = run_gate(args.base, args.painel, args.saida, args.contas, args.controles, args.lacunas, args.ff3)
+        print(json.dumps({k: result[k] for k in ['situacao', 'falhas', 'alertas']}, ensure_ascii=False))
+        if args.exigir and result['situacao'] == 'falha':
+            raise SystemExit('quality-gate: ' + ', '.join(result['falhas']))
         return
     if args.command == 'formation':
         from marketdata.services.formation_panel import main as formation_main

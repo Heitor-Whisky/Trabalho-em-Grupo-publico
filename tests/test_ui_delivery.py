@@ -95,3 +95,12 @@ def test_tasks_page_starts_a_background_job_and_lists_it(delivery, monkeypatch, 
     assert not app.exception, [e.message for e in app.exception]
     assert app.selectbox(key="job_kind").options
     assert job_runner.status(job)["name"] == "exemplo"
+
+
+def test_tasks_page_builds_the_quality_gate_command(delivery, monkeypatch, tmp_path):
+    monkeypatch.setenv("MARKETDATA_JOBS_DIR", str(tmp_path / "jobs"))
+    app = run("13_tarefas.py")
+    app.selectbox(key="job_kind").set_value("Portão de qualidade (quality-gate)").run(timeout=30)
+    assert not app.exception, [e.message for e in app.exception]
+    command = " ".join(c.value for c in app.code)
+    assert "quality-gate" in command and "--base" in command and "mestrado_didatico_" in command and "--saida" in command

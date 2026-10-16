@@ -1,0 +1,107 @@
+"""Quality gate of the research deliveries, on small synthetic deliveries: each rule passes when kept and fails when broken."""
+import json
+
+import numpy as np
+import pandas as pd
+import polars as pl
+
+from marketdata.validation.research_gate import FAIL, OK, ALERT, documented, run, scale_rows
+
+FEATURES = [{"name": "roa_pct", "source": "net_income", "denominator": "assets_average", "transform": "ratio_percent"},
+            {"name": "ln_assets", "source": "assets", "transform": "log_positive"}]
+
+
+def _base(rows=4):
+    return pd.DataFrame({
+        "company_id": ["A"] * 2 + ["B"] * (rows - 2), "signal_period": [f"2020Q{i % 4 + 1}" for i in range(rows)],
+        "reference_date": ["2019-12-31", "2020-03-31", "2019-12-31", "2020-03-31"][:rows],
+        "signal_date": pd.to_datetime(["2020-03-31", "2020-06-30", "2020-03-31", "2020-06-30"][:rows]),
+        "entry_date": pd.to_datetime(["2020-04-01", "2020-07-01", "2020-04-01", "2020-07-01"][:rows]),
+        "target_date": pd.to_datetime(["2020-06-30", "2020-09-30", "2020-06-30", "2020-09-30"][:rows]),
+        "exit_date": pd.to_datetime(["2020-07-01", "2020-09-30", "2020-07-01", "2020-10-01"][:rows]),
+        "formation_date": pd.to_datetime(["2020-03-31", "2020-06-30", "2020-03-31", "2020-06-30"][:rows]),
+        "ticker": ["AAA3", "AAA3", "BBB3", "BBB3"][:rows],
+        "presence": [1.0] * rows, "coverage_fraction": [1.0] * rows, "statement_age_days": [90] * rows,
+        "net_income": [10.0, 12.0, -5.0, 3.0][:rows], "assets": [100.0, 110.0, 50.0, 55.0][:rows], "assets_average": [95.0, 105.0, 48.0, 52.0][:rows],
+        "return_future_pct": [1.5, -2.0, 3.0, 0.5][:rows],
+        "return_cross_check": ["concordante", "somente_b3", "concordante", "concordante"][:rows],
+        "firm_id": [1, 1, 2, 2][:rows], "signal_period_id": [8080, 8081, 8080, 8081][:rows]})
+
+
+def _delivery(tmp_path, base=None, dictionary=None, gretl_columns=None):
+    folder = tmp_path / "base"
+    folder.mkdir(exist_ok=True)
+    b = _base() if base is None else base
+    b = b.assign(roa_pct=100 * b.net_income / b.assets_average, ln_assets=np.log(b.assets)) if "roa_pct" not in b else b
+    cfg = {"horizon_months": 3, "features": FEATURES, "minimum_presence": 0.95, "minimum_liquidity_coverage": 0.95, "maximum_statement_age_days": 184,
+           "gretl_export": {"columns": {"firm_id": "firm", "signal_period_id": "period", "roa_pct": "roa"}}}
+    (folder / "config_used.json").write_text(json.dumps(cfg), encoding="utf8")
+    pl.from_pandas(b).write_parquet(folder / "base_principal.parquet")
+    g = b[["firm_id", "signal_period_id", "roa_pct"]].rename(columns={"firm_id": "firm", "signal_period_id": "period", "roa_pct": "roa"})
+    if gretl_columns:
+        g = g.assign(**{c: 0 for c in gretl_columns})
+    pl.from_pandas(g).write_parquet(folder / "base_gretl.parquet")
+    names = {"firm_id": "firm", "signal_period_id": "period", "roa_pct": "roa"}
+    variables = dictionary if dictionary is not None else list(b.columns)
+    pl.DataFrame({"variable": variables, "gretl_name": [names.get(v, "") for v in variables]}).write_parquet(folder / "dicionario.parquet")
+    (folder / "summary.json").write_text(json.dumps({"observations": len(b), "companies": int(b.company_id.nunique())}), encoding="utf8")
+    return folder
+
+
+def _situations(result, group="base"):
+    return {c["checagem"]: c["situacao"] for c in result["checagens"][group]}
+
+
+def test_a_clean_base_passes_every_rule(tmp_path):
+    result = run(base=_delivery(tmp_path), output=tmp_path / "saida")
+    s = _situations(result)
+    assert all(s[k] == OK for k in ["chaves", "datas", "sobreposicao_estrita", "indicadores_recalculados", "limiares", "valores_finitos", "contagens",
+                                    "dicionario_gretl", "dicionario_base"])
+    assert s["fontes_retorno"] == ALERT  # one return with a single source
+    assert json.loads((tmp_path / "saida" / "qualidade.json").read_text("utf8"))["situacao"] == ALERT
+
+
+def test_each_broken_rule_fails(tmp_path):
+    b = _base()
+    b.loc[1, "signal_period"] = b.loc[0, "signal_period"]  # repeated key
+    b.loc[3, "entry_date"] = pd.Timestamp("2020-06-15")  # starts before the previous exit (2020-07-01), and before its signal
+    b = b.assign(roa_pct=100 * b.net_income / b.assets_average, ln_assets=np.log(b.assets))
+    b.loc[2, "roa_pct"] = 99.0  # not its components
+    b.loc[0, "presence"] = 0.5
+    b.loc[1, "return_future_pct"] = np.nan
+    result = run(base=_delivery(tmp_path, base=b, gretl_columns=["sem_nome"]))
+    s = _situations(result)
+    assert {k: s[k] for k in ["chaves", "datas", "sobreposicao_estrita", "indicadores_recalculados", "limiares", "valores_finitos", "dicionario_gretl"]} == {
+        k: FAIL for k in ["chaves", "datas", "sobreposicao_estrita", "indicadores_recalculados", "limiares", "valores_finitos", "dicionario_gretl"]}
+    assert result["situacao"] == FAIL
+
+
+def test_scale_rows_and_scale_in_the_base(tmp_path):
+    panel = pl.DataFrame({"company_id": ["A"] * 5 + ["B"] * 3, "reference_date": ["2019-12-31", "2020-03-31", "2020-06-30", "2020-09-30", "2020-12-31", "2019-12-31", "2020-03-31", "2020-06-30"],
+                          "document_type": ["DFP", "ITR", "ITR", "ITR", "DFP", "DFP", "ITR", "ITR"],
+                          "assets": [1e6, 1e3, 1.1e6, 1.2e6, 1.3e6, 5e4, 5.1e4, 5.2e4]})
+    rows = scale_rows(panel)
+    assert rows.select("company_id", "reference_date").rows() == [("A", "2020-03-31")]
+    folder = tmp_path / "painel"
+    folder.mkdir()
+    panel.write_parquet(folder / "painel_fundamentos.parquet")
+    pl.DataFrame({"variable": ["company_id", "reference_date", "document_type", "assets"]}).write_parquet(folder / "dicionario.parquet")
+    result = run(base=_delivery(tmp_path), panel=folder)
+    assert _situations(result, "painel")["escala_suspeita"] == ALERT
+    assert _situations(result)["escala_na_base"] == FAIL  # base row A 2020-03-31 is the suspected one
+
+
+def test_third_source_compounds_the_window(tmp_path):
+    days = pd.bdate_range("2020-04-02", "2020-07-01")
+    daily = pl.DataFrame({"ticker": ["AAA3"] * len(days), "data": list(days.date), "ret_ajustado": [(1.015) ** (1 / len(days)) - 1] * len(days)})
+    path = tmp_path / "ff3.parquet"
+    daily.write_parquet(path)
+    result = run(base=_delivery(tmp_path), ff3_daily=path)
+    ff3 = [c for c in result["checagens"]["base"] if c["checagem"] == "fontes_retorno"][0]["terceira_fonte_ff3"]
+    assert ff3["janelas_comparaveis"] == 1 and ff3["confirmadas_1pp"] == 1
+
+
+def test_documented_columns_follow_the_suffix_rules():
+    variables = {"roa_pct", "assets"}
+    assert documented("roa_pct_known_at_signal", variables) and documented("roa_pct_winsor_w25", variables) and documented("source_entry_snapshot", variables)
+    assert not documented("roa_pct_known_at_signal", {"assets"}) and not documented("other", variables)
