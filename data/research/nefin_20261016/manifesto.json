@@ -1,0 +1,22 @@
+{
+  "url": "https://nefin.com.br/nefindata/risk-factors/nefin_factors.csv",
+  "pagina": "https://nefin.com.br/data/risk-factors/",
+  "consultado_em": "2026-10-16T20:49:18",
+  "sha256": "619991c2192c958ae5f508ca4b9eae2d679d0a87b9c19ee4a21325b1981855f2",
+  "bytes": 882144,
+  "linhas": 6321,
+  "colunas": [
+    "",
+    "Date",
+    "Rm_minus_Rf",
+    "SMB",
+    "HML",
+    "WML",
+    "IML",
+    "Risk_Free"
+  ],
+  "primeira_data": "2001-01-02",
+  "ultima_data": "2026-07-03",
+  "igual_ao_arquivo_do_ff3": true,
+  "nota": "A página informa 'Updated Jul 2026' e cobertura de 2 Jan 2001 a 3 Jul 2026: as janelas que terminam depois de 03/07/2026 ficam sem fator."
+}
