@@ -37,6 +37,10 @@ Antes dela, a [v3 sobre a v10b](data/exports/mestrado_didatico_v3_sobre_v10b_202
 
 Bases anteriores: a base didática v2 (4.499 observações de 177 companhias, derivada da v9) e a primeira entrega didática foram aposentadas na limpeza de 01/10/2026. Ficaram a base principal da v2 (`data/exports/mestrado_didatico_v2_20260927/base_principal.parquet`) e os registros de validação. O [guia de reprodução da v2](docs/pesquisa/BASE_DIDATICA_V2.md) e o [registro da limpeza](data/maintenance/limpeza_20261001/LEIA_ME.md) dizem o que foi retirado.
 
+## Quero usar a interface ou rodar etapas da pesquisa
+
+Abra `abrir_interface.cmd`. A página inicial, **Entrega atual**, lê o catálogo da entrega e mostra a base, o painel, as planilhas e a última auditoria. Em **Explorar base e painel** você filtra e exporta recortes; em **Resultados do estudo** vê estimação, comparação básico × ampliado, cenários e funil; em **Tarefas** roda em segundo plano a base didática, a formação, a auditoria de lacunas, as travas e a estimação, com log e cancelamento. Pela linha de comando: `python -m marketdata formation|prepare-estimation|release-panel|staging-copy|staging-remove ...`. As melhorias de 16/10/2026 e o relatório de impacto das alternativas do projeto Fama 3 Fatores estão em [data/audits/melhorias_20261016](data/audits/melhorias_20261016/LEIA_ME.md).
+
 ## Quero consultar os dados do mestrado
 
 **Painel atual: [v11.2](data/exports/v11_2_20261005/LEIA_ME_V11_2.md).** É o painel v11 mais a Smiles S.A. original: 18.591 observações de 369 companhias. As 368 da v11 saem idênticas. Excel: [PAINEL_FUNDAMENTOS_MESTRADO_v11_2.xlsx](PAINEL_FUNDAMENTOS_MESTRADO_v11_2.xlsx), aba Painel.

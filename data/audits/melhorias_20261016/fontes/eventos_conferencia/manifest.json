@@ -1,0 +1,24 @@
+{
+  "obtained_at": "2026-10-16T14:57:12.176623+00:00",
+  "requests_this_run": 4,
+  "retries_this_run": [],
+  "files": {
+    "cash_AALR_1.json": "d8f491696f24779fb703d14daea1647289438945634c7a492a2cac156c511236",
+    "cash_ABEV_AMBEV_SA_1.json": "fd31601c74a13eec7f248b132486c796134b7fb057e9a3c467dce45fce6c5d71",
+    "supplement_AALR.json": "e452a10df8c67c071243957618c00a0e61fa4f4dd8d54eaafe127fb6ad906272",
+    "supplement_ABEV.json": "0387bb19ba04630530bc1cc31cf9307e4d7cdd5e133dd078c5407ef9240d6188"
+  },
+  "source": "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/",
+  "codes": [
+    "AALR",
+    "ABEV"
+  ],
+  "cash_events": 42,
+  "stock_events": 1,
+  "issuers_by_status": [
+    {
+      "status": "ok",
+      "len": 2
+    }
+  ]
+}
