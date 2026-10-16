@@ -69,3 +69,6 @@ data/update.lock
 .env.*
 !.env.example
 !.env.template
+
+# Ferramenta de planilhas de outra sessão: dependências reinstaladas por ela, não fazem parte do projeto
+.audit_coleta_work/node_modules/
