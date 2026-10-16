@@ -1,0 +1,42 @@
+{
+  "arquivos": 26,
+  "semente_0_vs_12345": {
+    "analytical_long.parquet": "diferente",
+    "analytical_wide.parquet": "identica",
+    "basic/companies/BR_CVM_000094.parquet": "diferente",
+    "basic/companies/BR_CVM_009512.parquet": "diferente",
+    "basic/companies/BR_CVM_021393.parquet": "diferente",
+    "basic/companies/BR_CVM_023140.parquet": "identica",
+    "basic/companies/BR_CVM_024252.parquet": "identica",
+    "basic/full_fundamentals.parquet": "diferente",
+    "current/companies/BR_CVM_000094.parquet": "identica",
+    "current/companies/BR_CVM_009512.parquet": "diferente",
+    "current/companies/BR_CVM_021393.parquet": "diferente",
+    "current/companies/BR_CVM_023140.parquet": "identica",
+    "current/companies/BR_CVM_024252.parquet": "identica",
+    "current/full_fundamentals.parquet": "diferente",
+    "integration_partitions/BR_CVM_000094.parquet": "diferente",
+    "integration_partitions/BR_CVM_009512.parquet": "diferente",
+    "integration_partitions/BR_CVM_021393.parquet": "diferente",
+    "integration_partitions/BR_CVM_023140.parquet": "identica",
+    "integration_partitions/BR_CVM_024252.parquet": "identica",
+    "integration_recipe_changes.parquet": "identica",
+    "legacy/companies/BR_CVM_000094.parquet": "identica",
+    "legacy/companies/BR_CVM_009512.parquet": "diferente",
+    "legacy/companies/BR_CVM_021393.parquet": "diferente",
+    "legacy/companies/BR_CVM_023140.parquet": "identica",
+    "legacy/companies/BR_CVM_024252.parquet": "identica",
+    "legacy/full_fundamentals.parquet": "diferente"
+  },
+  "piloto_vs_oficial": {
+    "BR_CVM_000094.parquet": "diferente",
+    "BR_CVM_009512.parquet": "diferente",
+    "BR_CVM_021393.parquet": "diferente",
+    "BR_CVM_023140.parquet": "diferente",
+    "BR_CVM_024252.parquet": "diferente"
+  },
+  "resumo_sementes": {
+    "diferente": 14,
+    "identica": 12
+  }
+}

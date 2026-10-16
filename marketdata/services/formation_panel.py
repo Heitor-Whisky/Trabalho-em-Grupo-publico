@@ -23,7 +23,8 @@ import polars as pl
 from marketdata.services.b3_total_return import fill_calendar
 from marketdata.services.liquidity import year_before
 from marketdata.utils.code_identity import code_identity
-from marketdata.utils.files import compute_file_sha256
+from marketdata.utils.config_files import load_config_file
+from marketdata.utils.files import begin_output, compute_file_sha256, publish_output
 
 KEY = ["company_id", "formation_date"]
 # Instrument and liquidity attributes of a panel observation (measured before its filing).
@@ -787,7 +788,7 @@ def assemble(panel, prices, dates, maximum_age_days, minimum_symbols, sources=No
 
 def execute(config_path):
     config_path = Path(config_path).resolve()
-    cfg = json.loads(config_path.read_text("utf8"))
+    cfg = load_config_file(config_path)  # resolves "extends" (base configuration plus the keys that change)
     resolve = lambda p: (config_path.parent / p).resolve()
     out = resolve(cfg["output"])
     if (out / "manifest.json").exists():
@@ -821,7 +822,8 @@ def execute(config_path):
                                          successions=(pl.read_csv(inputs["liquidity_successions"], infer_schema_length=0)
                                                       if "liquidity_successions" in inputs else None),
                                          label_volume_basis=bool(cfg.get("liquidity_volume_basis_label")))
-    out.mkdir(parents=True)
+    final = out
+    out = begin_output(final)  # written in <out>.partial, published at the end (one rerun rule for every command)
     merged.write_parquet(out / "painel_formacao.parquet", compression="zstd")
     if cfg.get("statement_fallback"):
         previous = select_previous_statements(panel, merged.select(KEY + ["reference_date"]), cfg["maximum_statement_age_days"])
@@ -875,6 +877,7 @@ def execute(config_path):
                "config": cfg, "inputs": {str(p): compute_file_sha256(p) for p in inputs.values()}, "code": compute_file_sha256(Path(__file__)),
                "code_identity": code_identity("marketdata.services.formation_panel")}
     (out / "manifest.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2, default=str), encoding="utf8")
+    publish_output(out, final)
     return summary
 
 

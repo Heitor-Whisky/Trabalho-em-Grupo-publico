@@ -1,0 +1,9 @@
+{
+  "extends": "../../../../examples/prepare_didactic_panel_v11_3.json",
+  "method_version": "didactic-panel-11.3.1-dicionario",
+  "output": "base_v11_3_1_por_extends",
+  "inputs": {
+    "previous_sample": "../../../exports/mestrado_didatico_v11_3_20261006/base_principal.parquet"
+  },
+  "dictionary_fixes": true
+}

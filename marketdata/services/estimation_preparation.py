@@ -40,7 +40,8 @@ import pandas as pd
 import polars as pl
 from marketdata.services.research_preparation import table
 from marketdata.utils.code_identity import code_signature
-from marketdata.utils.files import compute_file_sha256
+from marketdata.utils.config_files import load_config_file
+from marketdata.utils.files import begin_output, compute_file_sha256, publish_output
 
 KEY = ['company_id', 'reference_date']
 LABELS = {
@@ -901,7 +902,7 @@ def minimum_observation_scenarios(sample,spec):
 
 
 def execute(config_path):
-    config_path=Path(config_path).resolve();cfg=json.loads(config_path.read_text('utf8'));resolve=lambda p:(config_path.parent/p).resolve()
+    config_path=Path(config_path).resolve();cfg=load_config_file(config_path);resolve=lambda p:(config_path.parent/p).resolve()
     inputs={k:([resolve(x) for x in v] if isinstance(v,list) else resolve(v)) for k,v in cfg['inputs'].items()}
     files=[p for v in inputs.values() for p in (v if isinstance(v,list) else [v])]
     hashes={str(p):compute_file_sha256(p) for p in files}
@@ -917,7 +918,7 @@ def execute(config_path):
     if out in files:raise ValueError('Output collides with input')
     population_rule=(cfg.get('winsorization') or {}).get('population')
     if population_rule not in (None,'sample','formation_eligible'):raise ValueError('winsorization.population desconhecida: '+str(population_rule))
-    out.mkdir(parents=True,exist_ok=True)
+    final=out;out=begin_output(final);manifest=out/'manifest.json'  # written in <out>.partial, published at the end
     def save(name,df):table(out,name,pl.from_pandas(df) if isinstance(df,pd.DataFrame) else df)
     panel=pl.read_parquet(inputs['panel']).to_pandas()
     variables=list(dict.fromkeys(v for f in cfg['features'] for v in feature_dependencies(f)))
@@ -1189,7 +1190,7 @@ def execute(config_path):
         if compute_file_sha256(Path(p))!=hsh:raise ValueError('Protected input changed: '+p)
     if compute_file_sha256(config_path)!=config_hash or code_signature('marketdata.services.estimation_preparation',)!=code_hash:raise ValueError('Configuration or code changed during preparation')
     result=dict(signature=signature,inputs=hashes,configuration_sha256=config_hash,code_sha256=code_hash,summary=summary,outputs={str(p.relative_to(out)):compute_file_sha256(p) for p in out.iterdir() if p.is_file() and p!=manifest})
-    manifest.write_text(json.dumps(result,ensure_ascii=False,indent=2,default=str),'utf8');return result
+    manifest.write_text(json.dumps(result,ensure_ascii=False,indent=2,default=str),'utf8');publish_output(out,final);return result
 
 
 def main():

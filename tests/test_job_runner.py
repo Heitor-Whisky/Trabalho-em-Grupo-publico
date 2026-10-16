@@ -34,7 +34,10 @@ def test_cancel_ends_the_command_and_keeps_cancelled(tmp_path):
     job = job_runner.start("longo", [sys.executable, "-c", "import time;print('inicio',flush=True);time.sleep(120)"], cwd=tmp_path, root=tmp_path / "jobs")
     wait(job, final={"running"})
     job_runner.cancel(job)
-    state = wait(job)
+    deadline = time.time() + 60
+    while not job_runner.status(job).get("finished_at") and time.time() < deadline:  # the supervisor records the end after the kill
+        time.sleep(0.25)
+    state = job_runner.status(job)
     assert state["status"] == "cancelled" and state["finished_at"]
 
 

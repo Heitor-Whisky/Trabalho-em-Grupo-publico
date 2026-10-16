@@ -1,0 +1,46 @@
+{
+  "arquivos": 32,
+  "iguais": 30,
+  "outra_ordem": [
+    "icpc09_concordancia.csv",
+    "icpc09_concordancia.parquet"
+  ],
+  "diferentes": [],
+  "so_na_oficial": [
+    "empresas_v11_2.parquet"
+  ],
+  "detalhe": {
+    "cobertura_nova_vs_v11.csv": "igual",
+    "cobertura_nova_vs_v11.parquet": "igual",
+    "cobertura_variavel.csv": "igual",
+    "cobertura_variavel.parquet": "igual",
+    "comparacao_v11.csv": "igual",
+    "comparacao_v11.parquet": "igual",
+    "crescimento_base_unica_resumo.csv": "igual",
+    "crescimento_base_unica_resumo.parquet": "igual",
+    "dicionario.csv": "igual",
+    "dicionario.parquet": "igual",
+    "disponibilidade_temporal.csv": "igual",
+    "disponibilidade_temporal.parquet": "igual",
+    "exportacao_documentada.json": "igual",
+    "icpc09_concordancia.csv": "mesmas_linhas_em_outra_ordem",
+    "icpc09_concordancia.parquet": "mesmas_linhas_em_outra_ordem",
+    "lacunas_internas.csv": "igual",
+    "lacunas_internas.parquet": "igual",
+    "lacunas_taxonomia.csv": "igual",
+    "lacunas_taxonomia.parquet": "igual",
+    "mudancas_vs_v11.csv": "igual",
+    "mudancas_vs_v11.parquet": "igual",
+    "orientacoes.json": "igual",
+    "painel_fundamentos.csv": "igual",
+    "painel_fundamentos.parquet": "igual",
+    "painel_reapresentado.csv": "igual",
+    "painel_reapresentado.parquet": "igual",
+    "pit_vs_reapresentado.csv": "igual",
+    "pit_vs_reapresentado.parquet": "igual",
+    "pit_vs_reapresentado_resumo.csv": "igual",
+    "pit_vs_reapresentado_resumo.parquet": "igual",
+    "trava_vs_v11.csv": "igual",
+    "trava_vs_v11.parquet": "igual"
+  }
+}

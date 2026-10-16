@@ -1,5 +1,9 @@
 """Pytest fixtures and minimal realistic test fixtures for CVM and B3 data."""
 
+import os
+
+os.environ.setdefault("MKL_THREADING_LAYER", "sequential")  # before numpy loads (see marketdata/__init__.py)
+
 import io
 from pathlib import Path
 import tempfile
@@ -379,3 +383,9 @@ def inline_jobs(tmp_path, monkeypatch):
 
     monkeypatch.setattr(job_runner, "start", start)
     return launched
+
+@pytest.fixture(autouse=True)
+def research_environment(monkeypatch):
+    """CLI research commands re-run themselves without the documented environment; tests call them in-process."""
+    monkeypatch.setenv("PYTHONHASHSEED", "0")
+    monkeypatch.setenv("MKL_THREADING_LAYER", "sequential")

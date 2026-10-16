@@ -27,3 +27,21 @@ def test_hash_ignores_line_endings(tmp_path):
 def test_run_settings_are_left_out():
     cfg = {"workers": 4, "stages": [1], "integration": {"workers": 2, "memory_budget_gb": 8, "contract": "c.json"}}
     assert ci.without_run_settings(cfg) == {"stages": [1], "integration": {"contract": "c.json"}}
+
+
+def test_research_commands_rerun_with_the_documented_environment():
+    from marketdata import cli
+    calls = []
+
+    class Done:
+        returncode = 7
+
+    def run(argv, env):
+        calls.append((argv[3:], env["PYTHONHASHSEED"], env["MKL_THREADING_LAYER"]))
+        return Done()
+
+    assert cli.ensure_research_environment("regenerate-derived", ["regenerate-derived", "c.json"], {"PYTHONHASHSEED": "123"}, run) == 7
+    assert calls == [(["regenerate-derived", "c.json"], "0", "sequential")]
+    ready = {"PYTHONHASHSEED": "0", "MKL_THREADING_LAYER": "sequential"}
+    assert cli.ensure_research_environment("regenerate-derived", ["x"], ready, run) is None
+    assert cli.ensure_research_environment("status", ["status"], {}, run) is None  # other commands are untouched
