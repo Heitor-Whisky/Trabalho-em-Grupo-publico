@@ -17,7 +17,7 @@
 | `data/maintenance` | Limpezas, mudanças de localização, inventários | Registro de cada manutenção |
 | `data/work/ativo` | Novos rascunhos e trabalhos temporários | Um diretório identificado por tarefa |
 | `data/work/arquivo` | Rascunhos e auxiliares retirados da raiz | Não é rotina produtiva nem checkpoint atual |
-| `.test_runs/round11_env` | Ambiente Python validado | Preservar apesar do nome |
+| `.test_runs/round11_env` | Ambiente Python antigo | Removido em 16/10/2026 ([registro](../../data/maintenance/limpeza_20261016/LEIA_ME.md)); o ambiente é o Anaconda P314 |
 | `.git`, `.Rprofile`, `.vscode`, `*.egg-info` | Versionamento e integração do ambiente | Não tratar como lixo |
 | Excel e referências na raiz | Caminhos históricos/salvos em receitas | Mantidos; acesso amigável pela entrega |
 

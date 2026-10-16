@@ -62,11 +62,11 @@ Painel anterior: a [v10g](data/exports/v10g_20261003/LEIA_ME_V10G.md). É a v10f
 
 Painel anterior: a v10f, que é a v10d com os ITR de 2026 (14.565 observações de 277 companhias; os valores point-in-time até 2025 são idênticos aos da v10d). Veja o [LEIA_ME da v10f](data/exports/v10f_20261002/LEIA_ME_V10F.md).
 
-A [v10d](PAINEL_FUNDAMENTOS_MESTRADO_v10d.xlsx) continua disponível. Receita, EBIT, lucros e FCO são os da v10b. A v10d amplia EBITDA (61%), Capex e FCL (48%), arrendamentos e dívida líquida sem arrendamentos, com as hipóteses rotuladas, e traz crescimentos de EBIT, lucro e FCO; mantém as colunas reapresentadas (`*_restated`) e o ICPC 09 da v10c. Veja o [LEIA_ME da v10d](data/exports/v10d_20261001/LEIA_ME_V10D.md).
+A v10d continua disponível em Parquet ([pasta](data/exports/v10d_20261001)); o Excel saiu na [limpeza de 16/10/2026](data/maintenance/limpeza_20261016/LEIA_ME.md) e pode ser refeito com `python -m marketdata.exporting.documented data/exports/<pasta>/exportacao_documentada.json`. Receita, EBIT, lucros e FCO são os da v10b. A v10d amplia EBITDA (61%), Capex e FCL (48%), arrendamentos e dívida líquida sem arrendamentos, com as hipóteses rotuladas, e traz crescimentos de EBIT, lucro e FCO; mantém as colunas reapresentadas (`*_restated`) e o ICPC 09 da v10c. Veja o [LEIA_ME da v10d](data/exports/v10d_20261001/LEIA_ME_V10D.md).
 
 A v10a está documentada no [LEIA_ME da v10a](data/exports/v10a_20260930/LEIA_ME_V10A.md); o Excel dela foi aposentado na limpeza de 01/10/2026. São as mesmas 277 companhias e 14.106 observações da v9, com menos lacunas e nenhuma lacuna interna silenciosa. As lacunas internas das quatro variáveis obrigatórias caíram de 528 para 335 no trimestral e de 991 para 649 no TTM. Cada variável principal tem colunas `__gap` e `__gap_cause`. Há também o crescimento TTM entre observações (`*_ttm_yoy_panel`). Leia o [LEIA_ME da v10a](data/exports/v10a_20260930/LEIA_ME_V10A.md) e as [definições de lacuna](docs/pesquisa/LACUNAS_INTERNAS.md).
 
-A v9, descrita abaixo, continua disponível: **[PAINEL_FUNDAMENTOS_MESTRADO_v9.xlsx](PAINEL_FUNDAMENTOS_MESTRADO_v9.xlsx)**, aba Painel. Há uma única tabela com 277 companhias e 14.106 observações. TTM recuperados, herança individual, indicadores, liquidez e retornos estão incorporados. Não é necessário combinar versões ou outras abas de dados.
+A v9, descrita abaixo, continua disponível em Parquet ([pasta](data/exports/ttm_integrado_20260926)); o Excel saiu na [limpeza de 16/10/2026](data/maintenance/limpeza_20261016/LEIA_ME.md) e pode ser refeito pela exportação documentada da pasta. Há uma única tabela com 277 companhias e 14.106 observações. TTM recuperados, herança individual, indicadores, liquidez e retornos estão incorporados. Não é necessário combinar versões ou outras abas de dados.
 
 Consulte o [diagnóstico e alternativas para as lacunas](data/exports/ttm_integrado_20260926/LEIA_ME_TTM.md), o [Parquet canônico](data/exports/ttm_integrado_20260926/painel_fundamentos.parquet) e a [configuração de exportação](data/exports/ttm_integrado_20260926/exportacao_documentada.json). A v9 incorpora a soma dos quatro trimestres aceitos quando faltava TTM. Os alertas de escopo e disponibilidade temporal permanecem explícitos. Variantes distintas ocupam colunas identificadas na mesma linha.
 
@@ -84,6 +84,6 @@ Consulte [o histórico da pesquisa](docs/pesquisa/LEIA_ME.md), [o catálogo de a
 
 Consulte [o mapa do projeto](docs/operacao/ORGANIZACAO.md), [scripts](scripts/README.md), [exemplos](examples/README.md) e [regras de retenção](docs/operacao/RETENCAO.md).
 
-Não execute scripts de rodadas antigas como se fossem a rotina atual. Não combine variantes de EBITDA, dívida ou ROIC silenciosamente. Não apague `.test_runs/round11_env`, apesar do nome: contém o ambiente validado.
+Não execute scripts de rodadas antigas como se fossem a rotina atual. Não combine variantes de EBITDA, dívida ou ROIC silenciosamente. O ambiente Python é o P314 (`C:/Users/hcarr/anaconda3/envs/P314/python.exe`); o antigo `.test_runs/round11_env` saiu na [limpeza de 16/10/2026](data/maintenance/limpeza_20261016/LEIA_ME.md).
 
 Organização registrada em [RELATORIO_ORGANIZACAO.md](data/maintenance/organizacao_projeto_20260926/RELATORIO_ORGANIZACAO.md). Nenhuma base ou fórmula foi recalculada nesta organização.
