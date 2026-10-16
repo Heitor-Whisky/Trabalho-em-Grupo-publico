@@ -12,7 +12,7 @@ def render():
     source=st.file_uploader('Contas CVM em Parquet',type=['parquet'],key='controls_source')
     rules=st.file_uploader('Regras documentadas (JSON, opcional)',type=['json'],key='controls_rules')
     analytics=st.file_uploader('Indicadores com linhagem (Parquet, opcional)',type=['parquet'],key='controls_analytics')
-    mode=st.selectbox('Versões',['all','latest','as_of'],key='controls_mode')
+    mode=st.selectbox('Versões',['all','latest','as_of'],format_func={'all':'Todas as versões','latest':'Última versão','as_of':'Disponível até uma data'}.get,key='controls_mode')
     cutoff=st.date_input('Disponível até',disabled=mode!='as_of',key='controls_date')
     if source is None:
         st.info('Escolha uma exportação de contas CVM. Não é necessária uma planilha da pesquisa.')

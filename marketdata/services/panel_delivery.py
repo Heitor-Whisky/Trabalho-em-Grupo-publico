@@ -70,14 +70,14 @@ def write_delivery(panel, output, name="painel_fundamentos"):
     return {p.name: compute_file_sha256(p) for p in [output / f"{name}.parquet", output / f"{name}.csv"]}
 
 
-def main():
+def main(argv=None):
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("previous_panel", type=Path)
     parser.add_argument("run", type=Path)
     parser.add_argument("gap_cells", type=Path)
     parser.add_argument("output", type=Path)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     panel, late = build_panel(args.previous_panel, args.run, pl.read_parquet(args.gap_cells))
     hashes = write_delivery(panel, args.output)
     late.write_parquet(args.output / "disponibilidade_temporal.parquet")

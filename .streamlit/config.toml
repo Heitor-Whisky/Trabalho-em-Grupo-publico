@@ -1,0 +1,6 @@
+# Configuração da interface (abrir_interface.cmd). O tema segue o do sistema; o upload aceita os arquivos de contas da pesquisa.
+[server]
+maxUploadSize = 2048
+
+[browser]
+gatherUsageStats = false

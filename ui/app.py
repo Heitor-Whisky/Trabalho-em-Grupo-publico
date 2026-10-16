@@ -49,10 +49,14 @@ st.sidebar.markdown(
 
 # Define Multi-page Navigation
 pages = {
-    "Extração": [st.Page("pages/0_extrair.py", title="Extrair e exportar", icon="📥", default=True),
+    "Pesquisa": [st.Page("pages/00_entrega.py", title="Entrega atual", icon="🎓", default=True),
+                 st.Page("pages/11_explorar.py", title="Explorar base e painel", icon="🔍"),
+                 st.Page("pages/12_resultados.py", title="Resultados do estudo", icon="📐"),
+                 st.Page("pages/13_tarefas.py", title="Tarefas", icon="⏱️")],
+    "Extração": [st.Page("pages/0_extrair.py", title="Extrair e exportar", icon="📥"),
                  st.Page("pages/9_controles_contabeis.py", title="Consistência das contas", icon="🔎")],
-    "Visão Geral": [
-        st.Page("pages/1_dashboard.py", title="Dashboard", icon="🏛️"),
+    "Visão Geral (geração local)": [
+        st.Page("pages/1_dashboard.py", title="Painel da geração local", icon="🏛️"),
         st.Page("pages/2_empresa.py", title="Explorar Empresa", icon="🏢"),
     ],
     "Análise Financeira": [

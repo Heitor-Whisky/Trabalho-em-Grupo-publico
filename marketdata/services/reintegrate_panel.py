@@ -114,8 +114,8 @@ def reintegrate(config_path):
     return identity
 
 
-def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('config');args=parser.parse_args()
+def main(argv=None):
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('config');args=parser.parse_args(argv)
     result=reintegrate(args.config);print(json.dumps({k:result[k] for k in ['signature','partitions','recomputed','reused']}))
 
 

@@ -10,7 +10,7 @@ from marketdata.services.structured_events import import_events, collect_html
 
 st.title('Liquidez e eventos')
 st.caption('Seleção pela janela anterior à divulgação. Ajustes opcionais com cobertura explicitada.')
-bundle=st.text_input('Diretório do conjunto estruturado',value=os.environ.get('MARKETDATA_MARKET_BUNDLE','data/research/round7'))
+bundle=st.text_input('Diretório do conjunto estruturado',value=os.environ.get('MARKETDATA_MARKET_BUNDLE',''))
 root=Path(bundle)
 if not (root/'market_bundle.json').exists():
     st.info('Informe um conjunto com market_bundle.json, instrumentos, observações, calendário e cotações brutas.');st.stop()
@@ -46,7 +46,7 @@ with events_tab:
             ids=sorted({e['instrument_id'] for e in records});sid=st.selectbox('Instrumento do piloto',ids,format_func=lambda x:inst.filter(pl.col('instrument_id')==x)['ticker'][0]+' — '+x[:8])
             start=st.text_input('Início (AAAA-MM-DD)',value='2021-04-20');end=st.text_input('Fim (AAAA-MM-DD)',value='2021-05-05')
             product=st.selectbox('Produto',['Cotações brutas','Preço ajustado por quantidade','Índice de retorno total experimental'])
-            convention=st.selectbox('Convenção dos proventos',['gross','net'])
+            convention=st.selectbox('Convenção dos proventos',['gross','net'],format_func={'gross':'Bruto (antes de impostos)','net':'Líquido (após impostos)'}.get)
             if st.button('Consultar produto'):
                 if product=='Cotações brutas':
                     result=raw_window(root,sid,start,end);st.info('Cotações brutas, sem ajustes.')

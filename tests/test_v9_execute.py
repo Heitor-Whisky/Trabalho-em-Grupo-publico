@@ -392,3 +392,21 @@ def test_gretl_restrictions_for_the_minimum_in_the_common_sample_and_the_note_ar
     assert "smpl complete_basic == 1 && n_firm_main >= 2 --restrict" in out and "smpl complete_basic == 1 && n_firm_common >= 2 --restrict" in out
     assert "# Nota: filtros diretos não refazem a maturação." in out
     assert tables(formation / "base_min_chave")["base_principal"].equals(tables(formation / "base_min_sem_chave")["base_principal"])
+
+
+def test_dictionary_fixes_keep_the_original_unit_and_describe_company_flags_behind_the_key(formation):
+    """v11.3.1: with dictionary_fixes, a winsorized copy takes the unit of its original variable and a company flag is described by its
+    explanation; without the key the dictionary is the old one (other tables identical in both cases)."""
+    flag = dict(name="nova_teste", column="recovered", gretl="nova_teste", scenario="sem_nova_teste", explanation="Companhia nova no teste")
+    plain = preparation_config(formation, "formacao", output="base_dic_sem", company_flags=[flag])
+    estimation_preparation.execute(plain)
+    keyed = preparation_config(formation, "formacao", output="base_dic_com", company_flags=[flag], dictionary_fixes=True)
+    estimation_preparation.execute(keyed)
+    old, new = tables(formation / "base_dic_sem"), tables(formation / "base_dic_com")
+    unit = lambda t, v: t["dicionario"].filter(pl.col("variable") == v)["unit"].item()
+    text = lambda t, v: t["dicionario"].filter(pl.col("variable") == v)["definition"].item()
+    assert unit(old, "roa_pct_winsor") == "pontos percentuais" and unit(new, "roa_pct_winsor") == unit(new, "roa_pct") == "pp"
+    assert unit(new, "roa_pct_winsor_w25") == "pp"
+    assert text(old, "nova_teste").startswith("Alerta da janela") and text(new, "nova_teste") == "Companhia nova no teste"
+    assert unit(new, "nova_teste") == "booleano"
+    assert set(old) == set(new) and all(old[k].equals(new[k]) for k in old if k != "dicionario")

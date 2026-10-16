@@ -101,18 +101,18 @@ def test_extraction_inventory_is_not_reduced_to_requested_accounts():
     selected,diagnostic=select_reported_scope(pl.DataFrame([a]),ScopePolicy(SETTINGS),pl.DataFrame([a,c]))
     assert selected.is_empty() and not diagnostic['scope_inherited'][0]
 
-def test_interface_passes_scope_policy_to_shared_service(tmp_path,monkeypatch):
+def test_interface_passes_scope_policy_to_shared_service(tmp_path,monkeypatch,inline_jobs):
     from streamlit.testing.v1 import AppTest
     import marketdata.services.derived_regeneration as service
     path=tmp_path/'scope.json';path.write_text(json.dumps(SETTINGS))
     config=tmp_path/'run.json';config.write_text(json.dumps({'output':str(tmp_path/'out'),'scope_policy':str(path)}))
     calls=[]
-    monkeypatch.setattr(service,'regenerate',lambda config,policy,scope=None:(calls.append((config,policy,scope)) or {'selection_count':1}))
+    monkeypatch.setattr(service,'regenerate',lambda config,policy=None,scope=None:(calls.append((config,policy,scope)) or {'selection_count':1}))
     app=AppTest.from_file(str(Path('ui/pages/10_derivados.py').resolve())).run()
     app.text_input(key='derived_config').set_value(str(config)).run()
     assert not app.exception and any('Herança de escopo' in x.value for x in app.info)
     app.button(key='derived_run').click().run()
-    assert not app.exception and len(calls)==1
+    assert not app.exception and len(calls)==1 and inline_jobs[0][0]=='regenerate-derived'
 
 
 DOCUMENTED = {**SETTINGS, 'version': 'test-documented-absence-v2'}

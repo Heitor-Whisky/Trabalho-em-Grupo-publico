@@ -3,7 +3,8 @@ import json
 from pathlib import Path
 import streamlit as st
 from marketdata.analytics.comparability_policy import ComparabilityPolicy
-from marketdata.services.derived_regeneration import regenerate
+from marketdata.services.job_runner import research_command
+from ui.components.job_launch import launch, show_last
 
 st.title('Cenários de comparabilidade')
 st.caption('Recalcula derivados locais em uma saída isolada. Não baixa dados nem promove um painel.')
@@ -55,13 +56,16 @@ if config and Path(config).is_file():
                 new_settings['material_revision_threshold'] = threshold_pct / 100.0
                 out_dir = Path(settings['output'])
                 out_dir.mkdir(parents=True, exist_ok=True)
-                override_policy = out_dir / 'custom_comparability_policy.json'
+                override_policy = out_dir / f'custom_comparability_policy_{threshold_pct}pct.json'  # kept with the run as provenance
                 override_policy.write_text(json.dumps(new_settings, indent=2), encoding='utf8')
+                st.caption(f'Política com a tolerância de {threshold_pct}% gravada com a execução: {override_policy}')
                 chosen_policy = str(override_policy)
-            with st.status('Processando partições locais…',expanded=True) as status:
-                manifest=regenerate(config, chosen_policy, scope_policy) if scope_policy else regenerate(config, chosen_policy)
-                status.update(label='Execução concluída',state='complete')
-            st.success(f"{manifest['selection_count']} companhias processadas. Consulte analytical_long.parquet na Central de Exportação para ver hipóteses e restrições.")
+            argv=['regenerate-derived',str(Path(config).resolve())]
+            argv+=['--policy',str(Path(chosen_policy).resolve())] if chosen_policy else []
+            argv+=['--scope-policy',str(Path(scope_policy).resolve())] if scope_policy else []
+            launch('Cenário de comparabilidade',research_command(*argv),key='derived_job')
+        show_last('derived_job')
+        st.caption('A execução roda em segundo plano com MKL_THREADING_LAYER=sequential e PYTHONHASHSEED=0; retoma pelas assinaturas. Rodadas completas continuam pelo procedimento com vigia de memória (executar_limitado.py).')
     except (ValueError,OSError,KeyError) as exc:
         st.error(str(exc))
 
@@ -78,10 +82,8 @@ if reint_config and Path(reint_config).is_file():
                   'versão':rcontract['version'],'saída':str((cfg_path.parent/rcfg['output']).resolve())})
         st.info('A data efetiva de disponibilidade e os alertas acompanham os resultados. As datas originais das observações e os retornos não são deslocados.')
         if st.button('Reintegrar ou retomar TTM',key='reintegrate_run'):
-            from marketdata.services.reintegrate_panel import reintegrate
-            with st.status('Reintegrando partições locais…'):
-                result=reintegrate(cfg_path)
-            st.success(f"{result['partitions']} partições verificadas; {result['reused']} reutilizadas por assinatura.")
+            launch('Reintegração TTM',research_command('reintegrate',str(cfg_path)),key='reintegrate_job')
+        show_last('reintegrate_job')
     except (ValueError,OSError,KeyError) as exc:
         st.error(str(exc))
 
@@ -92,7 +94,6 @@ continuity_config = st.text_input('Configuração da continuidade (JSON)', key='
 continuity_output = st.text_input('Pasta de saída da conferência', key='continuity_output')
 import hashlib
 import polars as pl
-from marketdata.services.fundamental_continuity import run_configured
 
 try:
     contents = Path(continuity_config).read_bytes() if continuity_config and Path(continuity_config).is_file() else b''
@@ -100,12 +101,11 @@ try:
     if st.session_state.get('continuity_request') != continuity_request:
         st.session_state.pop('continuity_manifest', None)
     if st.button('Conferir e exportar continuidade', key='continuity_run', disabled=not (contents and continuity_output)):
-        with st.status('Conferindo períodos, fontes e lacunas…', expanded=True) as progress:
-            continuity_manifest = run_configured(continuity_config, continuity_output)
-            progress.update(label='Conferência exportada', state='complete')
-        st.session_state['continuity_manifest'] = continuity_manifest
+        launch('Continuidade dos fundamentos', research_command('audit-continuity', str(Path(continuity_config).resolve()), str(Path(continuity_output).resolve())), key='continuity_job')
         st.session_state['continuity_request'] = continuity_request
-    continuity_manifest = st.session_state.get('continuity_manifest')
+    show_last('continuity_job')
+    done = Path(continuity_output) / 'manifest.json' if continuity_output else None
+    continuity_manifest = json.loads(done.read_text(encoding='utf8')) if done is not None and done.is_file() else None
     if continuity_manifest:
         st.success('Tabelas completas preservadas na pasta de saída. Uma lacuna diagnosticada não equivale a ausência comprovada na fonte.')
         target = Path(continuity_manifest['output'])

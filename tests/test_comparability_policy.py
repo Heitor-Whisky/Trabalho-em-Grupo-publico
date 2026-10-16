@@ -187,7 +187,7 @@ def test_growth_inherits_explicit_continuity_and_versions_are_separate():
     assert strict.check_basis(M,[a,b],growth).value is None
 
 
-def test_cli_and_interface_use_same_regeneration_service(tmp_path, monkeypatch):
+def test_cli_and_interface_use_same_regeneration_service(tmp_path, monkeypatch, inline_jobs):
     from marketdata.services import derived_regeneration as dr
     from marketdata.cli import main
     import sys
@@ -203,8 +203,9 @@ def test_cli_and_interface_use_same_regeneration_service(tmp_path, monkeypatch):
     assert not app.exception and len(app.warning)==1
     app.text_input(key='derived_policy').input(str(p)).run()
     app.button(key='derived_run').click().run()
-    assert not app.exception and len(app.success)==1
-    assert calls==[(str(c),str(p))]*2
+    assert not app.exception and len(app.success)==1  # the page launches the CLI command as a background job
+    assert inline_jobs==[['regenerate-derived',str(c.resolve()),'--policy',str(p.resolve())]]
+    assert calls==[(str(c),str(p)),(str(c.resolve()),str(p.resolve()))]
 
 
 def test_policy_b_waives_prior_year_revision_to_derive_q4():

@@ -17,6 +17,9 @@ minimum_observation_scenarios and statement_fallback (inputs.fallback_panel; rul
 A panel whose return corrections carry suspensions (return_suspension_<h>m) gets the return step
 return_suspended.
 
+Optional key of v11.3.1, absent by default: dictionary_fixes = true (winsorized copies take the unit of their original variable
+instead of "pontos percentuais"; company_flags columns are described by their own explanation instead of the window-alert text).
+
 Optional keys of the v11.2 review, absent by default: minimum_observation_scenarios.gretl_common (ready Gretl restrictions for the
 minimum counted in the main sample and cut to the common one, and counted inside the common one) and gretl_restrictions_note
 (comment lines at the top of restricoes_gretl.inp).
@@ -36,6 +39,7 @@ import numpy as np
 import pandas as pd
 import polars as pl
 from marketdata.services.research_preparation import table
+from marketdata.utils.code_identity import code_signature
 from marketdata.utils.files import compute_file_sha256
 
 KEY = ['company_id', 'reference_date']
@@ -901,7 +905,7 @@ def execute(config_path):
     inputs={k:([resolve(x) for x in v] if isinstance(v,list) else resolve(v)) for k,v in cfg['inputs'].items()}
     files=[p for v in inputs.values() for p in (v if isinstance(v,list) else [v])]
     hashes={str(p):compute_file_sha256(p) for p in files}
-    code_hash=compute_file_sha256(Path(__file__));config_hash=compute_file_sha256(config_path)
+    code_hash=code_signature('marketdata.services.estimation_preparation');config_hash=compute_file_sha256(config_path)  # import closure, not only this file
     signature=hashlib.sha256(json.dumps(dict(cfg=cfg,inputs=hashes,code=code_hash),sort_keys=True).encode()).hexdigest()
     out=resolve(cfg['output']);manifest=out/'manifest.json'
     if manifest.exists():
@@ -1138,12 +1142,22 @@ def execute(config_path):
     for w in winsor_notes:dictionary.append(dict(variable=w['variable']+w.get('suffix','_winsor'),definition='Versão tratada de '+w['variable'],formula=w['formula'],unit='pontos percentuais',limitation=w['limitation']))
     dictionary+=cfg.get('dictionary',[])
     defined={item['variable'] for item in dictionary}
+    fixed=cfg.get('dictionary_fixes')  # v11.3.1: winsorized copies keep the original unit; company flags use their own explanation
+    company_flag_text={s['name']:s.get('explanation','') for s in cfg.get('company_flags',[])}
     for c in new_columns:
         if c in sample and c not in defined:
             default=(('Marca por linha (tabela inputs.row_flags)','booleano','Não exclui; cenário em scenario_flags.') if c in row_flag_columns else
                      ('Alerta da janela de retorno (tabela inputs.window_alerts)','booleano' if c in sample and pd.api.types.is_bool_dtype(sample[c].dtype) else 'categoria',''))
+            if fixed and c in company_flag_text:
+                default=(company_flag_text[c] or 'Marca por companhia (company_flags)','booleano','Marca por companhia; não exclui. Cenário em company_flags.')
             definition,unit,limitation=NEW_DICTIONARY.get(c,default)
             dictionary.append(dict(variable=c,definition=definition,formula='',unit=unit,limitation=limitation))
+    if fixed:
+        units={item['variable']:item['unit'] for item in dictionary}
+        for item in dictionary:
+            for w in winsor_notes:
+                if item['variable']==w['variable']+w.get('suffix','_winsor') and units.get(w['variable']):
+                    item['unit']=units[w['variable']]
     aliases=gretl_aliases
     for item in dictionary:item['gretl_name']=aliases.get(item['variable'],'')
     save('dicionario',pd.DataFrame(dictionary))
@@ -1173,7 +1187,7 @@ def execute(config_path):
     (out/'config_used.json').write_text(json.dumps(cfg,ensure_ascii=False,indent=2),'utf8')
     for p,hsh in hashes.items():
         if compute_file_sha256(Path(p))!=hsh:raise ValueError('Protected input changed: '+p)
-    if compute_file_sha256(config_path)!=config_hash or compute_file_sha256(Path(__file__))!=code_hash:raise ValueError('Configuration or code changed during preparation')
+    if compute_file_sha256(config_path)!=config_hash or code_signature('marketdata.services.estimation_preparation',)!=code_hash:raise ValueError('Configuration or code changed during preparation')
     result=dict(signature=signature,inputs=hashes,configuration_sha256=config_hash,code_sha256=code_hash,summary=summary,outputs={str(p.relative_to(out)):compute_file_sha256(p) for p in out.iterdir() if p.is_file() and p!=manifest})
     manifest.write_text(json.dumps(result,ensure_ascii=False,indent=2,default=str),'utf8');return result
 

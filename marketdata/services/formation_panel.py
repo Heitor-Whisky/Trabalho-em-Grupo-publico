@@ -22,6 +22,7 @@ import polars as pl
 
 from marketdata.services.b3_total_return import fill_calendar
 from marketdata.services.liquidity import year_before
+from marketdata.utils.code_identity import code_identity
 from marketdata.utils.files import compute_file_sha256
 
 KEY = ["company_id", "formation_date"]
@@ -871,15 +872,16 @@ def execute(config_path):
                **({"liquidity_successions": extras["successions"]} if "successions" in extras else {}),
                **({"return_corrections_by_type": merged.filter(pl.col("return_correction_type_3m").is_not_null()).group_by("return_correction_type_3m").len()
                    .sort("return_correction_type_3m").to_dicts()} if corrections is not None and "correction_type" in corrections.columns else {}),
-               "config": cfg, "inputs": {str(p): compute_file_sha256(p) for p in inputs.values()}, "code": compute_file_sha256(Path(__file__))}
+               "config": cfg, "inputs": {str(p): compute_file_sha256(p) for p in inputs.values()}, "code": compute_file_sha256(Path(__file__)),
+               "code_identity": code_identity("marketdata.services.formation_panel")}
     (out / "manifest.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2, default=str), encoding="utf8")
     return summary
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("config")
-    result = execute(parser.parse_args().config)
+    result = execute(parser.parse_args(argv).config)
     print(json.dumps({k: result[k] for k in ["formation_dates", "rows", "companies", "statements_serving_two_dates", "instrument_carried_rows", "return_status"]}, ensure_ascii=False, default=str))
 
 

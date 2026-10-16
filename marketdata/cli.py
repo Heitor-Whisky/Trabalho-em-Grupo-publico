@@ -22,8 +22,12 @@ def _check_downloads(results):
         raise RuntimeError(f"Downloads failed: {failed}")
 
 
-def setup_logging(level_name: str = "INFO") -> None:
-    """Configure console and file logging."""
+LEGACY_COMMANDS = {"gui", "rebuild-local", "download-cvm", "download-b3", "update", "build-financials", "build-prices",
+                   "build-fundamentals", "validate", "status"}
+
+
+def setup_logging(level_name: str = "INFO", stream=None) -> None:
+    """Configure console and file logging (console on ``stream``, stdout by default)."""
     from logging.handlers import RotatingFileHandler
 
     cfg = load_config()
@@ -35,7 +39,7 @@ def setup_logging(level_name: str = "INFO") -> None:
         level=getattr(logging, cfg.logging.level.upper(), logging.INFO),
         format=cfg.logging.format,
         handlers=[
-            logging.StreamHandler(sys.stdout),
+            logging.StreamHandler(stream or sys.stdout),
             RotatingFileHandler(
                 target, maxBytes=5_000_000, backupCount=3, encoding="utf-8"
             ),
@@ -275,6 +279,15 @@ def main() -> None:
     p_prepare.add_argument('config', type=Path)
     p_estimation = subparsers.add_parser('prepare-estimation', help='Prepare a local estimation sample from a frozen panel using an explicit configuration')
     p_estimation.add_argument('config', type=Path)
+    p_formation = subparsers.add_parser('formation', help='Build the formation panel (common dates, instrument, liquidity, returns) from a configuration')
+    p_formation.add_argument('config', type=Path)
+    p_reintegrate = subparsers.add_parser('reintegrate', help='Reintegrate TTM and derived layers of a regeneration run from a configuration')
+    p_reintegrate.add_argument('config', type=Path)
+    p_deliver = subparsers.add_parser('deliver-panel', help='Deliver the wide panel from the previous panel, a reintegrated run and the gap cells')
+    p_deliver.add_argument('previous_panel', type=Path)
+    p_deliver.add_argument('run', type=Path)
+    p_deliver.add_argument('gap_cells', type=Path)
+    p_deliver.add_argument('output', type=Path)
 
     p_ref = subparsers.add_parser("reference", help="Reconcile external XLSX; dry run by default, no downloads")
     p_ref.add_argument("path", type=Path)
@@ -384,6 +397,20 @@ def main() -> None:
     )
 
     args = parser.parse_args()
+    if args.command and args.command not in LEGACY_COMMANDS:
+        setup_logging(stream=sys.stderr)  # research commands print JSON on stdout: logs go to stderr and to the log file
+    if args.command == 'formation':
+        from marketdata.services.formation_panel import main as formation_main
+        formation_main([str(args.config)])
+        return
+    if args.command == 'reintegrate':
+        from marketdata.services.reintegrate_panel import main as reintegrate_main
+        reintegrate_main([str(args.config)])
+        return
+    if args.command == 'deliver-panel':
+        from marketdata.services.panel_delivery import main as deliver_main
+        deliver_main([str(args.previous_panel), str(args.run), str(args.gap_cells), str(args.output)])
+        return
     if args.command == 'audit-continuity':
         import json
         from marketdata.services.fundamental_continuity import run_configured

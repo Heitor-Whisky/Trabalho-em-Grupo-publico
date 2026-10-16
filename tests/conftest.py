@@ -352,3 +352,30 @@ def md(populated_env):
     api = MarketData(config=populated_env)
     yield api
     api.close()
+
+@pytest.fixture
+def inline_jobs(tmp_path, monkeypatch):
+    """Background jobs launched by the UI run in this process, through the same CLI entry point (marketdata.cli.main).
+
+    Returns the list of launched argv (without the interpreter). The job folder is recorded as finished, so the pages show
+    the status as they would after a real background run."""
+    import json
+    import sys
+    from marketdata import cli
+    from marketdata.services import job_runner
+    launched = []
+
+    def start(name, argv, cwd=None, env=None, root=None):
+        args = [str(a) for a in argv]
+        command = args[3:] if args[1:3] == ["-m", "marketdata"] else args[1:]
+        launched.append(command)
+        monkeypatch.setattr(sys, "argv", ["marketdata", *command])
+        cli.main()
+        job = tmp_path / "jobs" / f"job{len(launched)}"
+        job.mkdir(parents=True)
+        (job / "job.json").write_text(json.dumps(dict(name=name, argv=args, cwd=str(cwd), env={}, created_at="t", started_at="t", finished_at="t",
+                                                      pid=None, supervisor_pid=None, status="finished", returncode=0)), encoding="utf-8")
+        return job
+
+    monkeypatch.setattr(job_runner, "start", start)
+    return launched

@@ -38,161 +38,90 @@ class CotahistParser(BaseParser):
         market_types: Optional[Set[str]] = None,
         source_file: str = "",
     ) -> pl.DataFrame:
-        """Parse iterable of fixed-width text lines (245 bytes) into Polars DataFrame."""
+        """Parse iterable of fixed-width text lines (245 bytes) into Polars DataFrame.
+
+        Vectorized over the detail records (TIPREG 01): the fields are sliced by position in Polars instead of a loop per line.
+        Same output and checks as the per-line parser it replaced: every detail record must have 245 characters, FATCOT must be
+        positive on the selected records, dates must parse, and source_line counts all lines of the input.
+        """
         now_ts = datetime.now(timezone.utc).isoformat()
-
-        dates: List[str] = []
-        bdi_codes = []
-        option_indicators = []
-        source_lines = []
-        tickers_list: List[str] = []
-        market_type_codes: List[str] = []
-        market_type_names: List[str] = []
-        short_names: List[str] = []
-        specs: List[str] = []
-        term_days_list: List[Optional[int]] = []
-        currencies: List[str] = []
-        opens: List[float] = []
-        highs: List[float] = []
-        lows: List[float] = []
-        averages: List[float] = []
-        closes_raw: List[float] = []
-        best_bids: List[float] = []
-        best_asks: List[float] = []
-        trades: List[int] = []
-        quantities: List[int] = []
-        volumes: List[float] = []
-        strike_prices: List[float] = []
-        strike_points: List[float] = []
-        expirations: List[Optional[str]] = []
-        quote_factors: List[int] = []
-        isins: List[str] = []
-        dist_nums: List[int] = []
-
+        numbers, raws = [], []
         for line_number, line in enumerate(lines, start=1):
-            # TIPREG: Pos 01-02. Detail records have TIPREG == '01'
-            if not line.startswith("01"):
-                continue
+            if line.startswith("01"):
+                numbers.append(line_number)
+                raws.append(line.rstrip("\r\n"))
+        if not raws:
+            return pl.DataFrame()
+        frame = pl.DataFrame({"source_line": numbers, "raw": raws}, schema={"source_line": pl.Int64, "raw": pl.String})
+        if frame.select(pl.col("raw").str.len_chars().ne(245).any()).item():
+            raise ValueError("Invalid COTAHIST detail length: expected 245")
 
-            # Check line length (should be 245 chars + newline)
-            if len(line.rstrip("\r\n")) != 245:
-                raise ValueError("Invalid COTAHIST detail length: expected 245")
+        def field(a: int, b: int) -> pl.Expr:
+            return pl.col("raw").str.slice(a, b - a)
 
-            ticker = line[12:24].strip().upper()
-            if tickers and ticker not in tickers:
-                continue
-
-            tpmerc = line[24:27].strip()
-            if market_types and tpmerc not in market_types:
-                continue
-
-            # Data do pregão: AAAAMMDD
-            dt_raw = line[2:10]
-            dt_iso = datetime.strptime(dt_raw, "%Y%m%d").date().isoformat()
-
-            nomres = line[27:39].strip()
-            especi = line[39:49].strip()
-            prazot = line[49:52].strip()
-            term_days = int(prazot) if prazot.isdigit() else None
-            modref = line[52:56].strip()
-
-            # Prices have 2 decimal places
-            preabe = int(line[56:69]) / 100.0
-            premax = int(line[69:82]) / 100.0
-            premin = int(line[82:95]) / 100.0
-            premed = int(line[95:108]) / 100.0
-            preult = int(line[108:121]) / 100.0
-            preofc = int(line[121:134]) / 100.0
-            preofv = int(line[134:147]) / 100.0
-            totneg = int(line[147:152])
-            quatot = int(line[152:170])
-            voltot = int(line[170:188]) / 100.0
-            preexe = int(line[188:201]) / 100.0
-
-            datven_raw = line[202:210].strip()
-            datven_iso = None
-            if (
-                len(datven_raw) == 8
-                and datven_raw.isdigit()
-                and datven_raw != "99991231"
-            ):
-                datven_iso = f"{datven_raw[0:4]}-{datven_raw[4:6]}-{datven_raw[6:8]}"
-
-            fatcot_raw = line[210:217].strip()
-            fatcot = int(fatcot_raw) if fatcot_raw.isdigit() else 0
-            ptoexe = int(line[217:230]) / 1_000_000.0
-            codisin = line[230:242].strip()
-            dismes_raw = line[242:245].strip()
-            dismes = int(dismes_raw) if dismes_raw.isdigit() else 0
-
-            if fatcot <= 0:
-                raise ValueError("Invalid FATCOT")
-            bdi_codes.append(line[10:12])
-            option_indicators.append(line[201:202])
-            source_lines.append(line_number)
-            dates.append(dt_iso)
-            tickers_list.append(ticker)
-            market_type_codes.append(tpmerc)
-            market_type_names.append(MARKET_TYPES.get(tpmerc, "OUTROS"))
-            short_names.append(nomres)
-            specs.append(especi)
-            term_days_list.append(term_days)
-            currencies.append(modref)
-            opens.append(preabe)
-            highs.append(premax)
-            lows.append(premin)
-            averages.append(premed)
-            closes_raw.append(preult)
-            best_bids.append(preofc)
-            best_asks.append(preofv)
-            trades.append(totneg)
-            quantities.append(quatot)
-            volumes.append(voltot)
-            strike_prices.append(preexe)
-            strike_points.append(ptoexe)
-            expirations.append(datven_iso)
-            quote_factors.append(fatcot)
-            isins.append(codisin)
-            dist_nums.append(dismes)
-
-        if not dates:
+        frame = frame.with_columns(field(12, 24).str.strip_chars().str.to_uppercase().alias("ticker"),
+                                   field(24, 27).str.strip_chars().alias("market_type_code"))
+        if tickers:
+            frame = frame.filter(pl.col("ticker").is_in(list(tickers)))
+        if market_types:
+            frame = frame.filter(pl.col("market_type_code").is_in(list(market_types)))
+        if frame.is_empty():
             return pl.DataFrame()
 
-        df = pl.DataFrame(
-            {
-                "date": dates,
-                "bdi_code": bdi_codes,
-                "option_indicator": option_indicators,
-                "source_line": source_lines,
-                "ticker": tickers_list,
-                "security_id": [build_security_id(t) for t in tickers_list],
-                "market_type_code": market_type_codes,
-                "market_type": market_type_names,
-                "short_name": short_names,
-                "share_spec": specs,
-                "term_days": term_days_list,
-                "currency": currencies,
-                "open": opens,
-                "high": highs,
-                "low": lows,
-                "average": averages,
-                "close_raw": closes_raw,
-                "best_bid": best_bids,
-                "best_ask": best_asks,
-                "trades_count": trades,
-                "quantity": quantities,
-                "volume": volumes,
-                "strike_price": strike_prices,
-                "strike_price_points": strike_points,
-                "expiration_date": expirations,
-                "quote_factor": quote_factors,
-                "isin": isins,
-                "dist_number": dist_nums,
-                "source": ["B3_COTAHIST"] * len(dates),
-                "source_file": [source_file] * len(dates),
-                "ingestion_timestamp": [now_ts] * len(dates),
-            }
+        digits = r"^[0-9]+$"
+
+        def integer(a: int, b: int) -> pl.Expr:
+            return field(a, b).str.strip_chars().cast(pl.Int64, strict=True)
+
+        def money(a: int, b: int, scale: float = 100.0) -> pl.Expr:
+            # true IEEE division in numpy: Polars turns division by a constant into multiplication by its inverse,
+            # which changes the last bit (56.30 -> 56.300000000000004) relative to int(...) / 100.0
+            return integer(a, b).map_batches(lambda s: pl.Series(s.name, s.to_numpy() / scale), return_dtype=pl.Float64)
+
+        prazot = field(49, 52).str.strip_chars()
+        datven = field(202, 210).str.strip_chars()
+        fatcot = field(210, 217).str.strip_chars()
+        dismes = field(242, 245).str.strip_chars()
+        try:
+            frame.select(field(2, 10).str.to_date("%Y%m%d", strict=True))
+        except pl.exceptions.InvalidOperationError as exc:  # same error type as datetime.strptime in the per-line parser
+            raise ValueError(f"Invalid COTAHIST trading date: {exc}") from exc
+        df = frame.select(
+            field(2, 10).str.to_date("%Y%m%d", strict=True).cast(pl.String).alias("date"),
+            field(10, 12).alias("bdi_code"),
+            field(201, 202).alias("option_indicator"),
+            "source_line",
+            "ticker",
+            (pl.lit("B3_") + pl.col("ticker")).alias("security_id"),
+            "market_type_code",
+            pl.col("market_type_code").replace_strict(MARKET_TYPES, default="OUTROS", return_dtype=pl.String).alias("market_type"),
+            field(27, 39).str.strip_chars().alias("short_name"),
+            field(39, 49).str.strip_chars().alias("share_spec"),
+            pl.when(prazot.str.contains(digits)).then(prazot.cast(pl.Int64, strict=False)).otherwise(None).alias("term_days"),
+            field(52, 56).str.strip_chars().alias("currency"),
+            money(56, 69).alias("open"),
+            money(69, 82).alias("high"),
+            money(82, 95).alias("low"),
+            money(95, 108).alias("average"),
+            money(108, 121).alias("close_raw"),
+            money(121, 134).alias("best_bid"),
+            money(134, 147).alias("best_ask"),
+            integer(147, 152).alias("trades_count"),
+            integer(152, 170).alias("quantity"),
+            money(170, 188).alias("volume"),
+            money(188, 201).alias("strike_price"),
+            money(217, 230, 1_000_000.0).alias("strike_price_points"),
+            pl.when((datven.str.len_chars() == 8) & datven.str.contains(digits) & (datven != "99991231"))
+            .then(datven.str.slice(0, 4) + "-" + datven.str.slice(4, 2) + "-" + datven.str.slice(6, 2)).otherwise(None).alias("expiration_date"),
+            pl.when(fatcot.str.contains(digits)).then(fatcot.cast(pl.Int64, strict=False)).otherwise(0).alias("quote_factor"),
+            field(230, 242).str.strip_chars().alias("isin"),
+            pl.when(dismes.str.contains(digits)).then(dismes.cast(pl.Int64, strict=False)).otherwise(0).alias("dist_number"),
+            pl.lit("B3_COTAHIST").alias("source"),
+            pl.lit(source_file).alias("source_file"),
+            pl.lit(now_ts).alias("ingestion_timestamp"),
         )
+        if df.select(pl.col("quote_factor").le(0).any()).item():
+            raise ValueError("Invalid FATCOT")
 
         return df.with_columns(
             pl.col("term_days").cast(pl.Int32),

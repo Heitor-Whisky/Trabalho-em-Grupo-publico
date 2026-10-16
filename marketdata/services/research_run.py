@@ -57,7 +57,8 @@ class ResearchRun:
         code_paths = [Path(__file__), Path(__file__).with_name("reference_service.py"),
                       Path(__file__).parents[1] / "sources/cvm/parser_statements.py", Path(__file__).parents[1] / "sources/b3/cotahist.py",
                       Path(__file__).parents[1] / "sources/cvm/validation.py"]
-        self.code_hash = hashlib.sha256("".join(compute_file_sha256(p) for p in code_paths).encode()).hexdigest()
+        from marketdata.utils.code_identity import code_signature
+        self.code_hash = code_signature("marketdata.services.research_run")  # import closure (reference, parsers, validation...)
         import inspect
         self.processing_hash = hashlib.sha256((inspect.getsource(type(self).process)+inspect.getsource(type(self)._prices)+
             "".join(compute_file_sha256(p) for p in code_paths[1:])).encode()).hexdigest()

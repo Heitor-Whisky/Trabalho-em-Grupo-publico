@@ -19,6 +19,14 @@ THEME_COLORS = {
 }
 
 
+
+def _plotly_template() -> str:
+    """Plotly template following the active Streamlit theme (light or dark)."""
+    try:
+        return "plotly_dark" if (st.context.theme.type or "dark") == "dark" else "plotly_white"
+    except AttributeError:  # older Streamlit or no browser context (tests)
+        return "plotly_dark"
+
 def render_candlestick_chart(
     df: pd.DataFrame,
     ticker: str,
@@ -115,7 +123,7 @@ def render_candlestick_chart(
 
     fig.update_layout(
         title=f"Cotações Históricas — {ticker}",
-        template="plotly_dark",
+        template=_plotly_template(),
         xaxis_rangeslider_visible=False,
         margin=dict(l=30, r=30, t=40, b=30),
         height=520,
@@ -162,7 +170,7 @@ def render_statement_evolution_chart(
 
     fig.update_layout(
         title=title,
-        template="plotly_dark",
+        template=_plotly_template(),
         margin=dict(l=30, r=30, t=40, b=30),
         height=350,
         yaxis_title=y_label,

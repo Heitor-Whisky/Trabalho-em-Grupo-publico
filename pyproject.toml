@@ -24,10 +24,13 @@ dependencies = [
     "numpy>=2.5.3,<3",
     "streamlit>=1.64.0,<2",
     "plotly>=7.1.0,<8",
+    "psutil>=7.2.2,<8",
 ]
 
 [project.optional-dependencies]
 yahoo = ["yfinance==1.7.0"]
+# coletores de pesquisa fora do pacote (data/research/*/coletar_*.py, scripts/)
+collectors = ["requests>=2.34.2,<3"]
 dev = [
     "pytest>=9.1.1,<10",
 ]

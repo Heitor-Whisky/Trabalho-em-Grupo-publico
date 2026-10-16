@@ -90,13 +90,16 @@ def render_update_page() -> None:
         "Baixa arquivos mais recentes da CVM (DFP/ITR/FCA) e COTAHIST da B3, processando até as camadas analíticas."
     )
 
+    from marketdata.config import load_config as _load_update_config
+
+    update_cfg = _load_update_config()  # default years from config.yaml (period), not fixed
     col_u1, col_u2 = st.columns(2)
     with col_u1:
         start_year = st.number_input(
             "Ano Inicial:",
             min_value=2010,
             max_value=date.today().year,
-            value=2023,
+            value=min(update_cfg.period.start_year, date.today().year),
             step=1,
         )
     with col_u2:
@@ -104,7 +107,7 @@ def render_update_page() -> None:
             "Ano Final:",
             min_value=2010,
             max_value=date.today().year,
-            value=2023,
+            value=min(update_cfg.period.end_year, date.today().year),
             step=1,
         )
 
@@ -117,34 +120,21 @@ def render_update_page() -> None:
     with col_c2:
         force = st.checkbox("Forçar re-download e reprocessamento", value=False)
 
+    st.caption("A atualização roda em segundo plano: a tela continua livre e o log fica em Pesquisa › Tarefas. Recarregue a página ao terminar.")
     if st.button(
         "🚀 Iniciar Atualização do Pipeline", type="primary", use_container_width=True
     ):
-        status_container = st.empty()
-        progress_bar = st.progress(10)
+        from marketdata.services.job_runner import research_command
+        from ui.components.job_launch import launch
 
-        def log_step(msg: str):
-            status_container.info(f"⏳ {msg}")
+        argv = ["update", "--start-year", str(int(start_year)), "--end-year", str(int(end_year))]
+        argv += ["--sample-only"] if sample_only else []
+        argv += ["--force"] if force else []
+        launch(f"Atualização {int(start_year)}–{int(end_year)}", research_command(*argv), key="update_job")
+        st.cache_data.clear()
+    from ui.components.job_launch import show_last
 
-        with st.spinner("Executando pipeline incremental..."):
-            progress_bar.progress(30)
-            result = update_svc.run_incremental_update(
-                start_year=int(start_year),
-                end_year=int(end_year),
-                sample_only=sample_only,
-                force=force,
-                progress_callback=log_step,
-            )
-            progress_bar.progress(100)
-
-        if result.get("success"):
-            st.success(
-                f"✅ {result.get('message')} (Tempo: {result.get('elapsed_seconds', 0):.1f}s)"
-            )
-            st.cache_data.clear()
-            st.rerun()
-        else:
-            st.error(f"❌ Erro na execução da atualização: {result.get('error')}")
+    show_last("update_job")
 
     st.markdown("---")
 

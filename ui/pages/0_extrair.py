@@ -26,8 +26,8 @@ else:
     label = "Códigos CVM, separados por vírgula" if source == "cvm" else "Tickers B3, separados por vírgula" if source == "b3" else "Símbolos Yahoo explícitos, separados por vírgula (ex.: PETR4.SA)"
     ids = st.text_input(label, key=f"extract_ids_{source}")
     left, right = st.columns(2)
-    start = left.date_input("Data inicial", date(2023, 1, 1), key="extract_start")
-    end = right.date_input("Data final inclusiva", date(2023, 12, 31), key="extract_end")
+    start = left.date_input("Data inicial", date(date.today().year - 1, 1, 1), key="extract_start")
+    end = right.date_input("Data final inclusiva", date.today(), key="extract_end")
     options = {}
     binding_text = "{}"
     if source == "cvm":

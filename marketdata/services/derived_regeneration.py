@@ -11,6 +11,7 @@ from marketdata.services.quarterly_research import QuarterlyResearch, dump, save
 from marketdata.services.advanced_research import AdvancedResearch
 from marketdata.services.research_conventions import ResearchConventions
 from marketdata.services.analytical_export import integrate_analytical
+from marketdata.utils.code_identity import code_identity, without_run_settings
 from marketdata.utils.files import compute_file_sha256, replace_file
 
 ENGINES = {'basic': QuarterlyResearch, 'advanced': AdvancedResearch, 'conventions': ResearchConventions}
@@ -124,9 +125,9 @@ def regenerate(config_path, policy_path=None, scope_policy_path=None):
         raise ValueError('Selection requires unique, non-null company identifiers')
     selected = sorted(selection['company_id'].to_list())
     documents = pl.read_parquet(cfg['documents']).partition_by('company_id', as_dict=True)
-    code = {str(p): compute_file_sha256(p) for p in [Path(__file__), *Path('marketdata/analytics').glob('*.py'),
-        *Path('marketdata/services').glob('*.py')]}
-    run_id = signature({'config': cfg, 'inputs': hashes, 'code': code})
+    # code: import closure of this module, independent of the working directory; workers and memory budget do not change results
+    code = code_identity('marketdata.services.derived_regeneration')
+    run_id = signature({'config': without_run_settings(cfg), 'inputs': hashes, 'code': code})
     identity_path = root / 'execution_identity.json'
     if identity_path.exists() and json.loads(identity_path.read_text())['run_id'] != run_id:
         raise ValueError('Execution inputs/code changed; choose a new output directory')
@@ -218,8 +219,8 @@ def regenerate(config_path, policy_path=None, scope_policy_path=None):
     for p, h in hashes.items():
         if compute_file_sha256(Path(p)) != h:
             raise ValueError(f'Frozen input changed during execution: {p}')
-    for p,h in code.items():
-        if compute_file_sha256(Path(p))!=h:
+    for p, h in code_identity('marketdata.services.derived_regeneration').items():
+        if code.get(p) != h:
             raise ValueError(f'Code changed during execution: {p}; choose a fresh signed run')
     manifest = {'run_id': run_id, 'inputs': hashes, 'code': code, 'stages': summaries,
         'integration': result, 'selection_count': len(selected), 'downloads': False, 'old_indicator_fallback': False}

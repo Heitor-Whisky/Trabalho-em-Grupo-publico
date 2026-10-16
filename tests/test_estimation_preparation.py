@@ -124,7 +124,7 @@ def test_resume_requires_matching_signature_and_unchanged_outputs(tmp_path):
     config=tmp_path/'config.json';cfg={'inputs':{},'output':'out'}
     config.write_text(json.dumps(cfg),encoding='utf8')
     product=out/'example.csv';product.write_text('value\n1\n',encoding='utf8')
-    signature=hashlib.sha256(json.dumps(dict(cfg=cfg,inputs={},code=service.compute_file_sha256(Path(service.__file__))),sort_keys=True).encode()).hexdigest()
+    signature=hashlib.sha256(json.dumps(dict(cfg=cfg,inputs={},code=service.code_signature('marketdata.services.estimation_preparation')),sort_keys=True).encode()).hexdigest()
     manifest={'signature':signature,'outputs':{'example.csv':service.compute_file_sha256(product)},'summary':{}}
     (out/'manifest.json').write_text(json.dumps(manifest),encoding='utf8')
     assert service.execute(config)==manifest

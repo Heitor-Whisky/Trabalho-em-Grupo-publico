@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "status": "current_v11_3_identidade_smiles",
+  "status": "current_v11_3_1_dicionario",
   "canonical_delivery": "data/exports/v11_2_20261005",
   "excel": "PAINEL_FUNDAMENTOS_MESTRADO_v11_2.xlsx",
   "panel": "data/exports/v11_2_20261005/painel_fundamentos.parquet",
@@ -39,8 +39,8 @@
   "runtime_notes": "docs/operacao/DEPENDENCIAS_P314.md; exportar MKL_THREADING_LAYER=sequential; reintegrar com data/audits/v10d_20261001/executar_limitado.py (1 processo); rodadas longas desacopladas (nohup); rodadas da v10g em diante fora do OneDrive, com data/audits/desempenho_20261003/executar_amostra.sh (locais em data/audits/desempenho_20261003/locais.json)",
   "variants_doc": "docs/pesquisa/VARIANTES_PIT_RESTATED.md",
   "gaps_doc": "docs/pesquisa/LACUNAS_INTERNAS.md",
-  "didactic_base": "data/exports/mestrado_didatico_v11_3_20261006",
-  "previous_didactic_base": "data/exports/mestrado_didatico_v11_2_20261005",
+  "didactic_base": "data/exports/mestrado_didatico_v11_3_1_20261016",
+  "previous_didactic_base": "data/exports/mestrado_didatico_v11_3_20261006",
   "daily_prices": "data/research/precos_yahoo_v11_20261004",
   "formation_panel": "data/audits/formacao_v9_20261003/resultado",
   "instrument_candidates": "data/audits/formacao_v9_20261003/candidatos/candidatos.csv",
@@ -64,8 +64,10 @@
   "review_v11": "data/audits/revisao_v11_20261004/LEIA_ME.md",
   "comparability_alerts": "data/audits/revisao_v11_2_20261005/alertas/alertas_comparabilidade_v11_2.csv",
   "liquidity_volumes": "data/audits/formacao_v11_2_20261005/volumes_liquidez_v11_2.parquet",
-  "didactic_base_review": "data/exports/mestrado_didatico_v11_3_20261006/LEIA_ME_BASE_DIDATICA_V11_3.md",
+  "didactic_base_review": "data/exports/mestrado_didatico_v11_3_1_20261016/LEIA_ME_BASE_DIDATICA_V11_3_1.md",
   "previous_v11": "data/exports/v11_20261004",
   "study_workbook": "BASE_ESTUDO_MESTRADO_v11_3.xlsx",
-  "latest_audit": "data/audits/auditoria_independente_v11_2_20261006/RELATORIO_AUDITORIA_V11_2.txt"
+  "latest_audit": "data/audits/auditoria_independente_v11_2_20261006/RELATORIO_AUDITORIA_V11_2.txt",
+  "estimation_results": "data/audits/estimacao_v11_20261004/v11_3",
+  "same_sample_comparison": "data/audits/estimacao_v11_20261004/v11_3_mesma_amostra"
 }
