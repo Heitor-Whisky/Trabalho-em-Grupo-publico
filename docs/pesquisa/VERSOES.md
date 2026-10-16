@@ -4,6 +4,7 @@ Até a v9, três numerações corriam em paralelo: o painel contábil (v10a a v1
 
 | Conjunto | Painel contábil | Formação | Base didática | Data |
 |---|---|---|---|---|
+| v11.4 | v11.2 (o mesmo) | v11.2 (a mesma) | [v11.4](../../data/exports/mestrado_didatico_v11_4_20261016/LEIA_ME_BASE_DIDATICA_V11_4.md) | 16/10/2026 |
 | v11.3.1 | v11.2 (o mesmo) | v11.2 (a mesma) | [v11.3.1](../../data/exports/mestrado_didatico_v11_3_1_20261016/LEIA_ME_BASE_DIDATICA_V11_3_1.md) | 16/10/2026 |
 | v11.3 | v11.2 (o mesmo) | v11.2 (a mesma) | [v11.3](../../data/exports/mestrado_didatico_v11_3_20261006/LEIA_ME_BASE_DIDATICA_V11_3.md) | 06/10/2026 |
 | v11.2 | [v11.2](../../data/exports/v11_2_20261005/LEIA_ME_V11_2.md) (369 companhias: a v11 mais a Smiles S.A.) | [v11.2](../../data/audits/formacao_v11_2_20261005/preparar_formacao_v11_2.py) | [v11.2](../../data/exports/mestrado_didatico_v11_2_20261005/LEIA_ME_BASE_DIDATICA_V11_2.md) | 05 e 06/10/2026 |
@@ -29,3 +30,15 @@ Correções posteriores pequenas recebem v11.1, v11.2 e assim por diante. O plan
 **v11.3** (06/10/2026): ajustes finais pela auditoria independente da v11.2 ([relatório](../../data/audits/auditoria_independente_v11_2_20261006/RELATORIO_AUDITORIA_V11_2.txt)). O painel e a formação são os da v11.2; mudam a configuração e a base. A janela da Smiles S.A. de 30/06/2017, posterior à incorporação, sai da principal pela identidade do emissor (`company_periods`) e fica na sensibilidade `com_continuidade_economica_smiles`. Resultado: 9.211 observações de 307 companhias e comum de 9.023 / 304. A versão traz ainda a descrição da DFP 2012 da Smiles como exercício parcial e pré-operacional, a data correta da alternativa do GPA (ASAI3 de 01/03/2021) e a planilha de leitura [BASE_ESTUDO_MESTRADO_v11_3.xlsx](../../BASE_ESTUDO_MESTRADO_v11_3.xlsx).
 
 **v11.3.1** (16/10/2026): só o dicionário de variáveis corrigido; os dados são os da v11.3. As cópias winsorizadas do giro do ativo passam a ter a unidade "vezes" e `new_v11` ganha a definição certa. A correção fica atrás da chave `dictionary_fixes`, e a trava v11.3 → v11.3.1 mostra que nenhuma outra tabela muda.
+
+**v11.4** (16/10/2026): marcas de qualidade e cenários novos sobre as mesmas linhas da v11.3.1 ([LEIA_ME](../../data/exports/mestrado_didatico_v11_4_20261016/LEIA_ME_BASE_DIDATICA_V11_4.md)).
+- **O que entra:**
+  - oito marcas por linha, cada uma com cenário `sem_<marca>`;
+  - o setor e o macrossetor do FCA vigente na data;
+  - o estado do teste de provento repetido;
+  - dois cenários que acrescentam linhas: deslistagem a −30% e −100%, e limites das subscrições suspensas do E10;
+  - o dicionário completo;
+  - Parquet só para as duas tabelas grandes de auditoria;
+  - o portão de qualidade na própria preparação.
+- **Verificação:** a trava v11.3.1 → v11.4 mostra as mesmas linhas, as colunas antigas idênticas e só acréscimos; a estimação sai idêntica.
+- **Registros da revisão:** [desempenho](../../data/audits/desempenho_20261016/LEIA_ME.md) e [qualidade](../../data/audits/qualidade_20261016/LEIA_ME.md).

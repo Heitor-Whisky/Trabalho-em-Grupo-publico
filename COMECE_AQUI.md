@@ -2,7 +2,18 @@
 
 ## Quero iniciar os exercícios de regressão em painel
 
-**Base atual: [base didática v11.3.1 para Gretl](data/exports/mestrado_didatico_v11_3_1_20261016/base_gretl.csv).** Os dados são os da v11.3 descrita a seguir; só o dicionário de variáveis foi corrigido ([LEIA_ME da v11.3.1](data/exports/mestrado_didatico_v11_3_1_20261016/LEIA_ME_BASE_DIDATICA_V11_3_1.md)).
+**Base atual: [base didática v11.4 para Gretl](data/exports/mestrado_didatico_v11_4_20261016/base_gretl.csv)** ([LEIA_ME da v11.4](data/exports/mestrado_didatico_v11_4_20261016/LEIA_ME_BASE_DIDATICA_V11_4.md)).
+- **Mesmas linhas da v11.3.1:** 9.211 observações de 307 companhias e comum de 9.023 / 304, com os mesmos valores e os mesmos resultados de estimação.
+- **Marcas de qualidade por linha:** papéis de centavos, volume baixo, PL negativo, salto do ativo, entrega atrasada, receita negativa e primeira versão ausente. Cada uma tem cenário próprio.
+- **Outras novidades:**
+  - o setor do FCA vigente na data;
+  - o estado do teste de provento;
+  - cenários que acrescentam as janelas de deslistagem e as subscrições do E10;
+  - o dicionário completo;
+  - o [portão de qualidade](data/audits/qualidade_20261016/LEIA_ME.md).
+- **Para ler e apresentar:** abra [BASE_ESTUDO_MESTRADO_v11_4.xlsx](BASE_ESTUDO_MESTRADO_v11_4.xlsx).
+
+Base v11.3.1: [base didática v11.3.1 para Gretl](data/exports/mestrado_didatico_v11_3_1_20261016/base_gretl.csv). Os dados são os da v11.3 descrita a seguir; só o dicionário de variáveis foi corrigido ([LEIA_ME da v11.3.1](data/exports/mestrado_didatico_v11_3_1_20261016/LEIA_ME_BASE_DIDATICA_V11_3_1.md)).
 
 Base v11.3: [base didática v11.3 para Gretl](data/exports/mestrado_didatico_v11_3_20261006/base_gretl.csv). É a v11.2 com os ajustes da auditoria independente de 06/10/2026 ([LEIA_ME da v11.3](data/exports/mestrado_didatico_v11_3_20261006/LEIA_ME_BASE_DIDATICA_V11_3.md)): 9.211 observações de 307 companhias, amostra comum de 9.023 / 304. A janela da Smiles S.A. de 30/06/2017, posterior à incorporação, sai da principal pela identidade do emissor e fica na sensibilidade `com_continuidade_economica_smiles`. **Para ler e apresentar a base, abra [BASE_ESTUDO_MESTRADO_v11_3.xlsx](BASE_ESTUDO_MESTRADO_v11_3.xlsx)**, com a apresentação, o dicionário, os critérios, a base, as descritivas, os cenários e os resultados.
 
