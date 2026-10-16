@@ -1,0 +1,111 @@
+{
+  "base_principal": {
+    "linhas_v11_3_1": 9211,
+    "linhas_v11_4": 9211,
+    "colunas_antigas_identicas": true,
+    "faltando": [],
+    "colunas_novas": [
+      "entrega_atrasada",
+      "escala_suspeita",
+      "macrossetor_fca_na_data",
+      "patrimonio_negativo",
+      "preco_abaixo_1",
+      "primeira_versao_ausente",
+      "provento_repetido_estado",
+      "receita_negativa",
+      "salto_ativo",
+      "setor_fca_na_data",
+      "volume_baixo"
+    ],
+    "colunas_novas_esperadas": true
+  },
+  "observacoes_auditadas": {
+    "linhas_v11_3_1": 17708,
+    "linhas_v11_4": 17708,
+    "colunas_antigas_identicas": true,
+    "faltando": [],
+    "colunas_novas": [
+      "entrega_atrasada",
+      "escala_suspeita",
+      "macrossetor_fca_na_data",
+      "patrimonio_negativo",
+      "preco_abaixo_1",
+      "primeira_versao_ausente",
+      "provento_repetido_estado",
+      "receita_negativa",
+      "salto_ativo",
+      "setor_fca_na_data",
+      "volume_baixo"
+    ],
+    "colunas_novas_esperadas": true
+  },
+  "base_gretl": {
+    "linhas_v11_3_1": 9211,
+    "linhas_v11_4": 9211,
+    "colunas_antigas_identicas": true,
+    "faltando": [],
+    "colunas_novas": [
+      "asset_jump",
+      "first_missing",
+      "late_filing",
+      "low_volume",
+      "macro_fca",
+      "neg_equity",
+      "neg_revenue",
+      "price_lt_1",
+      "scale_alert"
+    ],
+    "colunas_novas_esperadas": true
+  },
+  "sensibilidade": {
+    "linhas_antigas_identicas": true,
+    "cenarios_novos": [
+      "sem_escala_suspeita",
+      "sem_preco_abaixo_1",
+      "sem_volume_baixo",
+      "sem_patrimonio_negativo",
+      "sem_salto_ativo",
+      "sem_entrega_atrasada",
+      "sem_receita_negativa",
+      "sem_primeira_versao_ausente",
+      "deslistagem_menos_30",
+      "deslistagem_menos_100",
+      "e10_limite_inferior",
+      "e10_limite_superior"
+    ],
+    "cenarios_esperados": true
+  },
+  "dicionario": {
+    "entradas_v11_3_1": 151,
+    "entradas_v11_4": 270,
+    "entradas_antigas_identicas": true,
+    "entradas_novas": 119,
+    "novas_sem_coluna_exportada": []
+  },
+  "restricoes_gretl": {
+    "v11_3_1_e_o_comeco": true,
+    "linhas_novas": 24
+  },
+  "outras_tabelas": {
+    "diferentes": [],
+    "faltando": [],
+    "so_parquet_por_politica": [
+      "estado_empresa_data.csv",
+      "observacoes_auditadas.csv"
+    ]
+  },
+  "gretl": {
+    "contagens_v11_3_1_iguais": true,
+    "contagens_novas": [
+      "SCALE_ALERT_ROWS=0",
+      "PRICE_BELOW_1_ROWS=170",
+      "LOW_VOLUME_ROWS=511",
+      "NEGATIVE_EQUITY_ROWS=710",
+      "ASSET_JUMP_ROWS=42",
+      "LATE_FILING_ROWS=48",
+      "NEGATIVE_REVENUE_ROWS=12",
+      "FIRST_VERSION_MISSING_ROWS=1085"
+    ]
+  },
+  "trava_ok": true
+}

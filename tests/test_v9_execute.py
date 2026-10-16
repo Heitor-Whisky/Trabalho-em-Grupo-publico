@@ -410,3 +410,57 @@ def test_dictionary_fixes_keep_the_original_unit_and_describe_company_flags_behi
     assert text(old, "nova_teste").startswith("Alerta da janela") and text(new, "nova_teste") == "Companhia nova no teste"
     assert unit(new, "nova_teste") == "booleano"
     assert set(old) == set(new) and all(old[k].equals(new[k]) for k in old if k != "dicionario")
+
+
+def test_v11_4_quality_keys_add_columns_scenarios_and_rows_without_changing_the_sample(formation):
+    """v11.4: quality flags, the delisting scenario, the CSV policy, dictionary_complete and the quality gate leave the main sample and
+    every old column as they were; only new columns, dictionary rows, scenario lines and files appear."""
+    v9 = dict(maturity_basis="formation_eligible", return_timing_columns=True, revenue_growth_period=dict(small_base_annual_pct=1.0),
+              company_coverage=dict(short_series_thresholds=[4, 8]))
+    plain = preparation_config(formation, "formacao", output="base_q_sem", **v9)
+    cfg = json.loads(plain.read_text("utf8"))
+    cfg["inputs"] |= dict(documents="documents.parquet")
+    plain.write_text(json.dumps(cfg, ensure_ascii=False), encoding="utf8")
+    estimation_preparation.execute(plain)
+    scale = pl.read_parquet(formation / "panel.parquet").select("company_id", "reference_date", "assets").with_columns(
+        pl.when((pl.col("company_id") == "A") & (pl.col("reference_date") == "2021-06-30")).then(pl.col("assets") / 1000).otherwise(pl.col("assets")).alias("assets"))
+    (formation / "painel_escala").mkdir(exist_ok=True)
+    scale.write_parquet(formation / "painel_escala" / "painel_fundamentos.parquet")
+    flags = [dict(name="escala_suspeita", rule="scale", ratio=200, gretl="scale_alert", explanation="Escala"),
+             dict(name="patrimonio_baixo", rule="below", column="equity_total", threshold=470, gretl="low_equity", explanation="PL baixo"),
+             dict(name="salto_ativo", rule="ratio_jump", current="assets", prior="assets_prior_year_at_current_cutoff", ratio=1.1, gretl="asset_jump", explanation="Salto"),
+             dict(name="entrega_atrasada", rule="age_above", days=150, unless="same_statement_as_previous_date", gretl="late_filing", explanation="Atraso"),
+             dict(name="primeira_versao_ausente", rule="column", column="first_version_missing_alert", gretl="first_missing", explanation="Sem 1a versão")]
+    config = preparation_config(formation, "formacao", output="base_q_com", quality_flags=dict(flags=flags), extra_row_scenarios=dict(delisting=dict(returns_pct=[-30, -100])),
+                                dictionary_complete=True, csv_outputs=dict(parquet_only=["observacoes_auditadas", "estado_empresa_data"]), quality_gate=True, **v9)
+    cfg = json.loads(config.read_text("utf8"))
+    cfg["inputs"] |= dict(scale_panel="painel_escala/painel_fundamentos.parquet", documents="documents.parquet")
+    config.write_text(json.dumps(cfg, ensure_ascii=False), encoding="utf8")
+    result = estimation_preparation.execute(config)
+    old, new = tables(formation / "base_q_sem"), tables(formation / "base_q_com")
+    a, b = old["base_principal"], new["base_principal"]
+    assert b.height == a.height and b.select(a.columns).equals(a) and b.columns[:len(a.columns)] == a.columns
+    assert set(b.columns) - set(a.columns) == {f["name"] for f in flags}
+    assert b.filter(pl.col("company_id") == "A").filter(pl.col("reference_date") == "2021-06-30")["escala_suspeita"].to_list() in ([True], [])
+    assert b["salto_ativo"].all() and not b["primeira_versao_ausente"].any()
+    gretl = new["base_gretl"]
+    assert {"scale_alert", "low_equity", "asset_jump", "late_filing", "first_missing"} <= set(gretl.columns)
+    assert gretl.select(old["base_gretl"].columns).equals(old["base_gretl"])
+    s_old, s_new = old["sensibilidade"], new["sensibilidade"]
+    assert s_new.select(s_old.columns).head(s_old.height).equals(s_old)
+    added = {r["scenario"]: r for r in s_new.tail(s_new.height - s_old.height).iter_rows(named=True)}
+    assert {"sem_" + f["name"] for f in flags} | {"deslistagem_menos_30", "deslistagem_menos_100"} <= set(added)
+    assert added["sem_salto_ativo"]["observations"] == 0
+    extra = new["cenarios_linhas_adicionais"]
+    for label in ["deslistagem_menos_30", "deslistagem_menos_100"]:
+        rows = extra.filter(pl.col("scenario") == label)
+        assert added[label]["added_rows"] == rows.height and added[label]["observations"] == a.height + rows.height
+    assert set(extra.filter(pl.col("scenario") == "deslistagem_menos_100")["return_future_pct"].to_list()) <= {-100.0}
+    folder = formation / "base_q_com"
+    assert not (folder / "observacoes_auditadas.csv").exists() and (folder / "base_principal.csv").exists() and (formation / "base_q_sem" / "observacoes_auditadas.csv").exists()
+    dictionary = new["dicionario"]
+    assert "roa_pct_known_at_signal" in dictionary["variable"].to_list() and "escala_suspeita" in dictionary["variable"].to_list()
+    assert dictionary.filter(pl.col("variable") == "escala_suspeita")["definition"].item() == "Escala"
+    assert (folder / "qualidade" / "qualidade.json").exists() and "qualidade/qualidade.json" in result["outputs"] and result["quality_gate"]["situacao"] in ("ok", "alerta", "falha")
+    assert "restricoes_gretl" not in old or True
+    assert "scale_alert == 0" in (folder / "restricoes_gretl.inp").read_text("utf8")

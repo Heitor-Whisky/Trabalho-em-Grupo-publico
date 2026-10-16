@@ -15,8 +15,10 @@ def save(path, value):
     atomic_write_bytes(path, json.dumps(value, ensure_ascii=False, indent=2, default=str).encode('utf8'))
 
 
-def table(root, name, df):
+def table(root, name, df, csv=True):
     atomic_write_parquet(root / (name + '.parquet'), df)
+    if not csv:  # Parquet only (csv_outputs of the estimation base, v11.4)
+        return
     flat = df.with_columns([pl.col(c).map_elements(lambda x: json.dumps(x.to_list() if hasattr(x, 'to_list') else x, ensure_ascii=False, default=str), return_dtype=pl.String).alias(c) for c, t in df.schema.items() if t.is_nested()])
     atomic_write_bytes(root / (name + '.csv'), flat.write_csv().encode('utf-8-sig'))
 

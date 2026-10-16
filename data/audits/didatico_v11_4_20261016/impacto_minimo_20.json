@@ -1,0 +1,91 @@
+{
+  "base": "data/exports/mestrado_didatico_v11_4_20261016/base_principal.parquet",
+  "por_limiar": [
+    {
+      "minimo": 0,
+      "linhas": 9211,
+      "companhias": 307,
+      "linhas_construcao": 4057,
+      "linhas_teste": 5154,
+      "linhas_comum": 9023,
+      "companhias_comum": 304,
+      "companhias_novas_v11": 28,
+      "linhas_novas_v11": 263
+    },
+    {
+      "minimo": 8,
+      "linhas": 9110,
+      "companhias": 284,
+      "linhas_construcao": 4031,
+      "linhas_teste": 5079,
+      "linhas_comum": 8925,
+      "companhias_comum": 281,
+      "companhias_novas_v11": 19,
+      "linhas_novas_v11": 217
+    },
+    {
+      "minimo": 16,
+      "linhas": 8160,
+      "companhias": 206,
+      "linhas_construcao": 3908,
+      "linhas_teste": 4252,
+      "linhas_comum": 7992,
+      "companhias_comum": 204,
+      "companhias_novas_v11": 0,
+      "linhas_novas_v11": 0
+    },
+    {
+      "minimo": 20,
+      "linhas": 7816,
+      "companhias": 186,
+      "linhas_construcao": 3832,
+      "linhas_teste": 3984,
+      "linhas_comum": 7681,
+      "companhias_comum": 185,
+      "companhias_novas_v11": 0,
+      "linhas_novas_v11": 0
+    }
+  ],
+  "faixas": [
+    {
+      "faixa": "1-3",
+      "companhias": 7,
+      "linhas": 14
+    },
+    {
+      "faixa": "16-19",
+      "companhias": 20,
+      "linhas": 344
+    },
+    {
+      "faixa": "20+",
+      "companhias": 186,
+      "linhas": 7816
+    },
+    {
+      "faixa": "4-7",
+      "companhias": 16,
+      "linhas": 87
+    },
+    {
+      "faixa": "8-15",
+      "companhias": 78,
+      "linhas": 950
+    }
+  ],
+  "abaixo_de_20": {
+    "companhias": 121,
+    "linhas": 1395,
+    "comecam_em_2020_ou_depois": 91
+  },
+  "uma_linha": [
+    {
+      "company_id": "BR_CVM_003077",
+      "name": "CIA FIACAO TECIDOS CEDRO CACHOEIRA"
+    },
+    {
+      "company_id": "BR_CVM_022179",
+      "name": "AFLUENTE TRANSMISSÃO DE ENERGIA ELÉTRICA S/A"
+    }
+  ]
+}

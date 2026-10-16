@@ -20,6 +20,19 @@ return_suspended.
 Optional key of v11.3.1, absent by default: dictionary_fixes = true (winsorized copies take the unit of their original variable
 instead of "pontos percentuais"; company_flags columns are described by their own explanation instead of the window-alert text).
 
+Optional keys of v11.4 (data-quality marks; the main sample does not change), absent by default:
+- quality_flags: flags (boolean marks per row, each with its scenario sem_<name> and a Gretl alias; rules in
+  services/quality_flags.py), fca_sector (sector and macro-sector of the FCA in force at the formation date; inputs.fca_archives) and
+  dividend_test_state (state of the v9 repeated-dividend test; inputs.v9_window_alerts and inputs.v9_returns). The scale flag
+  reads inputs.scale_panel (painel_fundamentos.parquet);
+- extra_row_scenarios: delisting (windows at the end of trading with an assumed return, needs company_coverage) and e10_bounds
+  (suspended E10 subscription windows at their lower and upper bounds; inputs.e10_reconstructions), as rows added in a scenario
+  (cenarios_linhas_adicionais and lines of sensibilidade with added_rows and mean_return_pct);
+- dictionary_complete: dictionary rows for the metadata columns of documented regressors (suffix rules) and every exported column;
+- csv_outputs: {"parquet_only": [...]} tables written only as Parquet (the large audit tables);
+- quality_gate: true or {"require": true}: runs marketdata.validation.research_gate on the delivery (qualidade/), with the panel of
+  inputs.scale_panel; with require, a failing check stops the delivery before it is published.
+
 Optional keys of the v11.2 review, absent by default: minimum_observation_scenarios.gretl_common (ready Gretl restrictions for the
 minimum counted in the main sample and cut to the common one, and counted inside the common one) and gretl_restrictions_note
 (comment lines at the top of restricoes_gretl.inp).
@@ -38,6 +51,7 @@ import math
 import numpy as np
 import pandas as pd
 import polars as pl
+from marketdata.services import quality_flags as qf
 from marketdata.services.research_preparation import table
 from marketdata.utils.code_identity import code_signature
 from marketdata.utils.config_files import load_config_file
@@ -120,7 +134,33 @@ NEW_DICTIONARY = {
  'company_rows_main':('Linhas da companhia na amostra principal','contagem','Contada na amostra final inteira: informação ex post, só para os cenários de mínimo de observações.'),
  'company_rows_common':('Linhas da companhia na amostra comum','contagem','Idem, contada na amostra comum.'),
  'statement_fallback_used':('Observação formada com a demonstração anterior (regra de fallback)','booleano','Só nos cenários R1/R2.'),
+ 'setor_fca_na_data':('Setor de atividade declarado no FCA vigente na data de formação','categoria','Último FCA recebido pela CVM até a data (dados abertos fca_cia_aberta); nulo sem FCA até a data. sector continua o setor do cadastro atual.'),
+ 'macrossetor_fca_na_data':('Macrossetor do setor do FCA vigente na data de formação','categoria','Mesmo agrupamento de macro_sector (sector_groups), com as holdings de um setor no macrossetor do setor; para efeitos de setor sem informação posterior à data.'),
+ 'provento_repetido_estado':('Estado do teste de provento repetido da v9 na janela','categoria','nao_se_aplica: retorno fora da série B3 (o teste só vale para ela); sem_repeticao: janela testada na v9 sem repetição; codigo_duplo, inconclusivo, repeticao ou parcelas: classe encontrada; nao_testado: janela da série B3 posterior à v9, sem o teste.'),
 }
+# v11.4 (dictionary_complete): rows of the metadata columns of a documented regressor, from the column suffix.
+SUFFIX_DICTIONARY = {
+ '_available_from':('Data a partir da qual todos os componentes de {v} estão disponíveis','data','Maior data de disponibilidade entre os componentes (metadados da linhagem).'),
+ '_known_at_signal':('{v} conhecida na data do sinal (formação)','booleano','Regra feature_knowledge da configuração; falso exclui a linha quando a regressora é obrigatória.'),
+ '_cutoff_mark':('{v} conhecida no corte da própria demonstração','booleano','Marca anterior à regra available_by_signal, mantida para comparação.'),
+ '_routes':('Rotas de cálculo dos componentes de {v}','texto','Rotas da linhagem separadas por ponto e vírgula.'),
+ '_mixed_scope':('{v} mistura escopos individual e consolidado','booleano','Componentes de escopos diferentes; ver exclude_mixed_scope_features.'),
+ '_components_consistent':('{v} confere com os componentes da definição configurada','booleano','Checagens components/component_units da regressora.'),
+ '_admissible':('Valor de {v} admissível para estimação','booleano','Finito, conhecido na formação, consistente com os componentes e sem escopo misto; não admissível fica NA na cópia winsorizada.'),
+}
+
+
+def suffix_dictionary_entry(column,defined):
+    """Dictionary row of a metadata column whose regressor is documented, or of a price provenance column; None otherwise."""
+    for suffix,(definition,unit,limitation) in SUFFIX_DICTIONARY.items():
+        if column.endswith(suffix) and column[:-len(suffix)] in defined:
+            v=column[:-len(suffix)]
+            return dict(variable=column,definition=definition.format(v=v),formula='',unit=unit,limitation=limitation)
+    for prefix,side in (('source_entry_','entrada'),('source_exit_','saída')):
+        if column.startswith(prefix):
+            return dict(variable=column,definition=f'Proveniência do preço de {side} na tabela de retornos da formação: {column[len(prefix):]}',formula='',unit='texto',
+                        limitation='Conferida contra o painel na preparação (junção congelada).')
+    return None
 
 
 def _date(values):
@@ -146,6 +186,23 @@ def _scopes(row):
     return values
 
 
+def _scope_column(m):
+    """``m.apply(_scopes,axis=1)`` as a list, read column by column (same values, without building a row per line)."""
+    missing=[None]*len(m)
+    accepted=list(m['accepted_series_source_scopes']) if 'accepted_series_source_scopes' in m else missing
+    fallbacks=[list(m[c]) for c in ['source_consolidated','consolidated'] if c in m]
+    out=[]
+    for i,values in enumerate(accepted):
+        values=set(str(v) for v in values if v is not None) if isinstance(values,(list,np.ndarray)) else set()
+        if not values:
+            for column in fallbacks:
+                value=column[i]
+                if pd.notna(value):
+                    values.add(str(bool(value)));break
+        out.append(values)
+    return out
+
+
 def return_steps(cfg):
     """Exclusion steps that depend on the realized return, including flags marked ``return_dependent``."""
     return RETURN_STEPS|{f['code'] for f in cfg.get('exclusion_flags',[]) if f.get('return_dependent')}
@@ -158,9 +215,19 @@ def needs_formation_mask(cfg):
 def _prior_count(d,rows,reference):
     """Per row in ``rows``: earlier signal dates of the same company among the ``reference`` rows."""
     count=pd.Series(np.nan,index=d.index)
-    dates={c:np.sort(s.to_numpy()) for c,s in d.loc[reference].groupby('company_id').signal_date}
-    for c,g in d.loc[rows].groupby('company_id'):
-        count.loc[g.index]=np.searchsorted(dates[c],g.signal_date.to_numpy(),side='left') if c in dates else 0
+    ref,query=d.loc[reference],d.loc[rows]
+    if ref.signal_date.isna().any() or query.signal_date.isna().any():
+        dates={c:np.sort(s.to_numpy()) for c,s in ref.groupby('company_id').signal_date}
+        for c,g in query.groupby('company_id'):
+            count.loc[g.index]=np.searchsorted(dates[c],g.signal_date.to_numpy(),side='left') if c in dates else 0
+        return count
+    # Same counts as a per-company searchsorted (side='left'): one sorted key per (company, date rank).
+    codes,_=pd.factorize(pd.concat([ref.company_id,query.company_id],ignore_index=True))
+    ranks=pd.concat([ref.signal_date,query.signal_date],ignore_index=True).rank(method='dense').astype('int64').to_numpy()
+    width=int(ranks.max())+1 if len(ranks) else 1
+    keys=codes.astype('int64')*width+ranks;n=len(ref)
+    sorted_ref=np.sort(keys[:n]);q_codes=codes[n:].astype('int64')
+    count.loc[query.index]=np.searchsorted(sorted_ref,keys[n:],side='left')-np.searchsorted(sorted_ref,q_codes*width,side='left')
     return count
 
 
@@ -270,7 +337,7 @@ def prepare_frame(panel, metadata, cfg):
             mark &= m.result_known_at_observation_cutoff.eq(True)
             known &= (m.result_known_at_observation_cutoff.eq(True) if knowledge_rule=='cutoff_and_signal' else True)&av.notna()&av.le(d.signal_date)
             absent |= ~_finite(d[dep])
-            for i,scope in enumerate(m.apply(_scopes,axis=1)):scope_sets[i].update(scope)
+            for i,scope in enumerate(_scope_column(m)):scope_sets[i].update(scope)
             if knowledge_rule!='cutoff_and_signal' and 'calculation_route' in m:
                 for i,r in enumerate(m.calculation_route):
                     if isinstance(r,str):routes[i].add(r)
@@ -824,6 +891,41 @@ def auto_scenarios(cfg,labels):
     return [(label,patch) for label,patch in out if label not in labels]
 
 
+def quality_scenarios(cfg,labels):
+    """Scenarios sem_<flag> of the v11.4 quality flags; computed after every older scenario, so their lines go at the end."""
+    flags=cfg.get('exclusion_flags',[])
+    return [(f.get('scenario','sem_'+f['name']),{'exclusion_flags':flags+[dict(column=f['name'],code=f['name'],explanation=f.get('explanation',f['name']))]})
+            for f in (cfg.get('quality_flags') or {}).get('flags',[]) if f.get('scenario','sem_'+f['name']) not in labels]
+
+
+def extra_row_scenarios(spec,audit,sample,state,bounds,cfg,inputs,groups=None):
+    """Rows added to the main sample by each scenario (v11.4) and their lines of sensibilidade (counts of the main sample plus the
+    added rows, the added rows and the mean return). The added rows keep their formation-time regressors, winsorized with the base's
+    bounds; their return is the scenario's assumption."""
+    features=[f['name'] for f in cfg['features']];by=(cfg.get('winsorization') or {}).get('by')
+    keep=['estimation_id','company_id','name','sector']+([groups['column']] if groups else [])+['formation_date','reference_date','signal_period','signal_period_id',
+          'firm_id','cvm_code','observation_document','provider_symbol','entry_date','exit_date','primary_exclusion']+['complete_'+k for k in cfg.get('feature_sets',{})]
+    tables,lines=[],[]
+    def add(label,rows,returns,note):
+        t=qf.extra_rows_table(rows,label,np.asarray(returns,dtype=float),bounds,by,features,lambda frame,name:admissible(frame,name,cfg),keep)
+        t['scenario_note']=note;tables.append(t)
+        companies=set(sample.company_id)|set(t.company_id);refs=pd.concat([sample.reference_date.astype(str),t.reference_date.astype(str)])
+        lines.append(dict(scenario=label,observations=len(sample)+len(t),companies=len(companies),reference_first=refs.min(),reference_last=refs.max(),
+                          added_rows=len(t),mean_return_pct=float(np.mean(np.concatenate([sample.return_future_pct.to_numpy(dtype=float),np.asarray(returns,dtype=float)])))))
+    if spec.get('delisting'):
+        if state is None:raise ValueError('extra_row_scenarios.delisting requer company_coverage')
+        rows=qf.delisting_rows(state,audit)
+        for r in (spec['delisting'] if isinstance(spec['delisting'],dict) else {}).get('returns_pct',[-30,-100]):
+            add(f"deslistagem_{'menos_' if r<0 else ''}{abs(int(r))}",rows,[float(r)]*len(rows),f'retorno de {r:g}% atribuído à janela do fim da negociação')
+    if spec.get('e10_bounds'):
+        reconstructions=pl.read_csv(inputs['e10_reconstructions'],infer_schema_length=0).to_pandas()
+        rows=qf.e10_rows(audit,reconstructions,cfg['horizon_months'],return_steps(cfg))
+        both=rows.loc[rows.e10_lower_pct.notna()&rows.e10_upper_pct.notna()]
+        add('e10_limite_inferior',both,both.e10_lower_pct.to_numpy(),'subscrição do E10 suspensa: direitos sem valor (retorno_sem_direito)')
+        add('e10_limite_superior',both,both.e10_upper_pct.to_numpy(),'subscrição do E10 suspensa: direitos pelo preço observado ou a um tique (retorno_reconstruido)')
+    return (pd.concat(tables,ignore_index=True) if tables else pd.DataFrame(columns=['scenario'])),lines
+
+
 def gretl_restrictions(aliases,extra=None,note=None):
     """Ready restriction lines (one block per scenario) for the exported Gretl columns; ``extra`` (v11) adds
     (label, Gretl condition kept, text) blocks; ``note`` (v11.2, ``gretl_restrictions_note``) adds comment lines."""
@@ -919,7 +1021,8 @@ def execute(config_path):
     population_rule=(cfg.get('winsorization') or {}).get('population')
     if population_rule not in (None,'sample','formation_eligible'):raise ValueError('winsorization.population desconhecida: '+str(population_rule))
     final=out;out=begin_output(final);manifest=out/'manifest.json'  # written in <out>.partial, published at the end
-    def save(name,df):table(out,name,pl.from_pandas(df) if isinstance(df,pd.DataFrame) else df)
+    parquet_only=set((cfg.get('csv_outputs') or {}).get('parquet_only',[]))  # v11.4: large audit tables only in Parquet
+    def save(name,df):table(out,name,pl.from_pandas(df) if isinstance(df,pd.DataFrame) else df,csv=name not in parquet_only)
     panel=pl.read_parquet(inputs['panel']).to_pandas()
     variables=list(dict.fromkeys(v for f in cfg['features'] for v in feature_dependencies(f)))
     # Scenario feature sets need their own lineage; the main sample uses only its features.
@@ -992,6 +1095,20 @@ def execute(config_path):
     if 'value_corrections' in inputs:
         path=inputs['value_corrections'];vc=(pl.read_csv(path,infer_schema_length=0) if path.suffix.lower()=='.csv' else pl.read_parquet(path)).to_pandas()
         panel,meta=apply_value_corrections(panel,meta,vc);new_columns+=['value_corrections']
+    quality=cfg.get('quality_flags') or {}
+    quality_columns=[]
+    if quality.get('flags'):  # v11.4: marks only; scenarios sem_<name> exclude them
+        scale_panel=pl.read_parquet(inputs['scale_panel'],columns=['company_id','reference_date','assets']) if 'scale_panel' in inputs else None
+        panel=qf.flag_columns(panel,quality['flags'],cfg['horizon_months'],scale_panel)
+        quality_columns+=[f['name'] for f in quality['flags']]
+    if quality.get('fca_sector'):
+        mapping={**((cfg.get('sector_groups') or {}).get('mapping',{})),**(quality['fca_sector'].get('mapping_extra') or {})}
+        archives=inputs['fca_archives'] if isinstance(inputs['fca_archives'],list) else [inputs['fca_archives']]
+        panel=qf.fca_sector_columns(panel,archives,mapping,cfg.get('signal_column','formation_date'),registry_fallback=quality['fca_sector'].get('registry_fallback') or ())
+        quality_columns+=['setor_fca_na_data','macrossetor_fca_na_data']
+    if quality.get('dividend_test_state'):
+        panel=qf.dividend_test_state(panel,cfg['horizon_months'],pl.read_parquet(inputs['v9_window_alerts']).to_pandas(),pl.read_parquet(inputs['v9_returns']).to_pandas())
+        quality_columns+=['provento_repetido_estado']
     def reprocess(p,m):
         if growth_spec:p,m=revenue_growth_period(p,documents,m,growth_spec)
         if vc is not None:p,m=apply_value_corrections(p,m,vc)
@@ -1020,6 +1137,7 @@ def execute(config_path):
     if cfg.get('minimum_observation_scenarios'):
         minimum_rows,minimum_restrictions=minimum_observation_scenarios(sample,cfg['minimum_observation_scenarios'])
         new_columns+=[c for c in ['company_rows_main','company_rows_common'] if c in sample]
+    new_columns+=quality_columns  # v11.4: after every older column, so the earlier column order is kept
     cols=['estimation_id','company_id','name','cvm_code','cnpj_digits','sector','signal_period','signal_period_id','signal_year','accounting_year','reference_date','signal_date','model_available_from','statement_age_days','non_civil_accounting_end','observation_document','document_type','filing_version','first_version_missing_alert','source_scope_label','scope_inherited','comparability_policy','instrument_id','ticker','isin','provider_symbol','occurrence_start','occurrence_end','entry_date','target_date','exit_date','entry_adjusted_close','exit_adjusted_close','horizon_months','return_source','return_direction','return_raw','return_future_pct','return_extreme_review','b3_both_endpoints','presence','expected_sessions','covered_sessions','traded_sessions','window_start','window_end','coverage_fraction','full_history','mean_daily_volume']
     cols+=list(dict.fromkeys(variables+[f['name'] for f in cfg['features']]+cfg.get('positive_denominators',[])+cfg.get('export_columns',[])))
     cols+=[c for c in sample if c.endswith(('_available_from','_known_at_signal','_mixed_scope','_small_warning','_winsor','_components_consistent','_admissible','_cutoff_mark','_routes')) or c.startswith(('source_entry_','source_exit_')) or '_winsor_' in c]
@@ -1037,6 +1155,8 @@ def execute(config_path):
         # New columns go to Gretl under short names unless configured; booleans as 0/1.
         added={c:GRETL_NAMES.get(c,c) for c in new_columns if c in sample and c not in gretl_aliases and (c in GRETL_NAMES or c in alert_columns)}
         added|={s['name']:s['gretl'] for s in cfg.get('company_flags',[]) if s.get('gretl') and s['name'] in sample}
+        added|={f['name']:f['gretl'] for f in quality.get('flags',[]) if f.get('gretl') and f['name'] in sample}
+        if (quality.get('fca_sector') or {}).get('gretl') and 'macrossetor_fca_na_data' in sample:added['macrossetor_fca_na_data']=quality['fca_sector']['gretl']
         # v11: admissibility of each winsorized regressor, next to its Gretl name (<alias>_ok).
         added|={f['name']+'_admissible':gretl_aliases[f['name']][:28]+'_ok' for f in cfg['features']
                 if f['name']+'_admissible' in sample and f['name'] in gretl_aliases}
@@ -1072,6 +1192,8 @@ def execute(config_path):
                      .replace('complete_common',aliases.get('complete_'+(sets or ''),'complete_common')),t) for l,c,t in minimum_restrictions if common_ok or 'complete_common' not in c]
         for label,column,text in (cfg.get('scenario_flags') or []):
             if column in row_flag_columns and column in aliases:extra.append((label,f"{aliases[column]} == 0",text))
+        for f in quality.get('flags',[]):
+            if f['name'] in aliases:extra.append((f.get('scenario','sem_'+f['name']),f"{aliases[f['name']]} == 0",f.get('explanation',f['name'])))
         restrictions=gretl_restrictions({c:aliases[c] for c in new_columns if c in aliases},extra,cfg.get('gretl_restrictions_note'))
         if restrictions:(out/'restricoes_gretl.inp').write_text(restrictions,'utf8')
     save('metadados_regressoras',meta);save('limites_winsorizacao',pd.DataFrame(bounds))
@@ -1125,6 +1247,12 @@ def execute(config_path):
         _,s,_=prepare_frame(panel,meta,{**cfg,**patch});sensitivity.append(dict(scenario=label,observations=len(s),companies=s.company_id.nunique(),reference_first=s.reference_date.min(),reference_last=s.reference_date.max()))
     sensitivity+=minimum_rows
     if fallback and not fallback.get('apply'):sensitivity+=statement_fallback_rows(panel,meta,cfg,previous,audit,reprocess)
+    for label,patch in quality_scenarios(cfg,{s['scenario'] for s in sensitivity}):  # v11.4: after the older lines
+        _,s,_=prepare_frame(panel,meta,{**cfg,**patch});sensitivity.append(dict(scenario=label,observations=len(s),companies=s.company_id.nunique(),reference_first=s.reference_date.min(),reference_last=s.reference_date.max()))
+    if cfg.get('extra_row_scenarios'):  # v11.4: windows added to the main sample in a scenario (the main sample does not change)
+        extra_rows,extra_sensitivity=extra_row_scenarios(cfg['extra_row_scenarios'],audit,sample,company_dates if cfg.get('company_coverage') else None,
+                                                         bounds,cfg,inputs,groups)
+        save('cenarios_linhas_adicionais',extra_rows);sensitivity+=extra_sensitivity
     save('sensibilidade',pd.DataFrame(sensitivity))
     horizons=[]
     for horizon in cfg.get('horizon_alternatives',[3,6,12]):
@@ -1151,6 +1279,9 @@ def execute(config_path):
                      ('Alerta da janela de retorno (tabela inputs.window_alerts)','booleano' if c in sample and pd.api.types.is_bool_dtype(sample[c].dtype) else 'categoria',''))
             if fixed and c in company_flag_text:
                 default=(company_flag_text[c] or 'Marca por companhia (company_flags)','booleano','Marca por companhia; não exclui. Cenário em company_flags.')
+            quality_flag=next((f for f in quality.get('flags',[]) if f['name']==c),None)
+            if quality_flag:
+                default=(quality_flag.get('explanation',c),'booleano',f"Marca de qualidade; não exclui. Cenário {quality_flag.get('scenario','sem_'+c)}."+(' '+quality_flag['limitation'] if quality_flag.get('limitation') else ''))
             definition,unit,limitation=NEW_DICTIONARY.get(c,default)
             dictionary.append(dict(variable=c,definition=definition,formula='',unit=unit,limitation=limitation))
     if fixed:
@@ -1159,6 +1290,11 @@ def execute(config_path):
             for w in winsor_notes:
                 if item['variable']==w['variable']+w.get('suffix','_winsor') and units.get(w['variable']):
                     item['unit']=units[w['variable']]
+    if cfg.get('dictionary_complete'):  # v11.4: every exported column documented (configuration entries plus suffix rules)
+        defined={item['variable'] for item in dictionary}
+        for c in list(sample.columns)+[c for c in gretl_aliases if c in sample]:
+            entry=None if c in defined else suffix_dictionary_entry(c,defined)
+            if entry:dictionary.append(entry);defined.add(c)
     aliases=gretl_aliases
     for item in dictionary:item['gretl_name']=aliases.get(item['variable'],'')
     save('dicionario',pd.DataFrame(dictionary))
@@ -1186,10 +1322,19 @@ def execute(config_path):
     if cfg.get('company_coverage'):summary['company_coverage']=dict(companies=len(company_table),without_rows=int(company_table.final_rows.eq(0).sum()))
     (out/'summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2,default=str),'utf8')
     (out/'config_used.json').write_text(json.dumps(cfg,ensure_ascii=False,indent=2),'utf8')
+    gate_result=None
+    if cfg.get('quality_gate'):  # v11.4: checks of this delivery (and of the panel of inputs.scale_panel) in qualidade/
+        from marketdata.validation.research_gate import run as run_gate
+        g=run_gate(base=out,panel=Path(inputs['scale_panel']).parent if 'scale_panel' in inputs else None,output=out/'qualidade')
+        gate_result={k:g[k] for k in ['situacao','falhas','alertas']}
+        if isinstance(cfg['quality_gate'],dict) and cfg['quality_gate'].get('require') and g['situacao']=='falha':
+            raise ValueError('Portão de qualidade falhou: '+', '.join(g['falhas']))
     for p,hsh in hashes.items():
         if compute_file_sha256(Path(p))!=hsh:raise ValueError('Protected input changed: '+p)
     if compute_file_sha256(config_path)!=config_hash or code_signature('marketdata.services.estimation_preparation',)!=code_hash:raise ValueError('Configuration or code changed during preparation')
-    result=dict(signature=signature,inputs=hashes,configuration_sha256=config_hash,code_sha256=code_hash,summary=summary,outputs={str(p.relative_to(out)):compute_file_sha256(p) for p in out.iterdir() if p.is_file() and p!=manifest})
+    result=dict(signature=signature,inputs=hashes,configuration_sha256=config_hash,code_sha256=code_hash,summary=summary,
+                outputs={p.relative_to(out).as_posix():compute_file_sha256(p) for p in sorted(out.rglob('*')) if p.is_file() and p!=manifest})
+    if gate_result is not None:result['quality_gate']=gate_result
     manifest.write_text(json.dumps(result,ensure_ascii=False,indent=2,default=str),'utf8');publish_output(out,final);return result
 
 
