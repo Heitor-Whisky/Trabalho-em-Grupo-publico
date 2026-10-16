@@ -31,7 +31,8 @@ def staging_root() -> Path:
 
 def regeneration_selection(root: Path, runs: Iterable[str] = ("pit", "restated")) -> list[str]:
     """Final outputs of a regeneration run: gaps, integration partitions and top files of each run, the reintegrated panel, the whole
-    ICPC 09 regeneration and the memory log. Per-stage outputs (basic, legacy, current) and the intermediate long panel stay out."""
+    ICPC 09 regeneration and the memory log. Per-stage outputs (basic, legacy, current) and the intermediate long panel stay out, except
+    each stage's regeneration_checkpoints.json (time and memory peak per company: the weights of the next run's memory scheduling)."""
     root = Path(root)
     files = []
     for run in runs:
@@ -39,6 +40,8 @@ def regeneration_selection(root: Path, runs: Iterable[str] = ("pit", "restated")
             if (root / run / folder).exists():
                 files += [p for p in (root / run / folder).rglob("*") if p.is_file()]
         files += [root / run / "regeneracao" / n for n in TOP_FILES if (root / run / "regeneracao" / n).exists()]
+        if (root / run / "regeneracao").exists():
+            files += sorted((root / run / "regeneracao").glob("*/regeneration_checkpoints.json"))
     if (root / "icpc09/regeneracao").exists():
         files += [p for p in (root / "icpc09/regeneracao").rglob("*") if p.is_file()]
     if (root / "memoria.log").exists():

@@ -1,0 +1,30 @@
+{
+  "rotulo": "depois",
+  "codigo": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\marketdata",
+  "medicoes": [
+    {
+      "companhia": "BR_CVM_009512",
+      "segundos": 6.12,
+      "linhas": 9300,
+      "sha256": "0edb9c9c24a7e1b814ab2deb7045f6afed53a1cd0fddcb019e6a597b67163167"
+    },
+    {
+      "companhia": "BR_CVM_000094",
+      "segundos": 5.2,
+      "linhas": 9300,
+      "sha256": "a87a9c4a113f7984d87a197a99495e9c387e12a306f2472cd024987b984319d8"
+    },
+    {
+      "companhia": "BR_CVM_021393",
+      "segundos": 4.79,
+      "linhas": 9300,
+      "sha256": "d4d4f8aa6e5a73dd936b4273374fff8953a70ce2430f83f04f2627b15535cba5"
+    },
+    {
+      "companhia": "BR_CVM_002437",
+      "segundos": 8.36,
+      "linhas": 9300,
+      "sha256": "f9068ecd42da1f500d62789e9087f900e2eab3ffbb905bbe6a5b4b0d0c190897"
+    }
+  ]
+}

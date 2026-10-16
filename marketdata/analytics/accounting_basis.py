@@ -19,6 +19,47 @@ def _matches_key(mapping):
             mapping.get('code'), tuple(sorted(mapping.get('names') or ())), mapping.get('description_normalization'))
 
 
+def _row_index(engine, attribute, field):
+    """Positions of ``getattr(engine, attribute)`` grouped by ``field(row)``, built once per row list
+    (same identity contract as ``matching_rows``)."""
+    rows = getattr(engine, attribute)
+    cache = engine.__dict__.setdefault('_basis_row_index', {})
+    key = (attribute, field, id(rows))
+    hit = cache.get(key)
+    if hit is None or hit[0] is not rows:
+        index = defaultdict(list)
+        for i, r in enumerate(rows):
+            index[field(r)].append(i)
+        hit = cache[key] = (rows, index)
+    return hit[1]
+
+
+def _statement_code(row):
+    return (row.get('statement_type'), row.get('account_code'))
+
+
+def _origin(row):
+    return row['canonical_id']
+
+
+def _published_account(row):
+    return (row.get('statement_type'), row.get('account_code'), row.get('account_name'), row.get('end_date'))
+
+
+def row_keys(engine, attribute):
+    """(statement, code, account name, end date) of every row of ``getattr(engine, attribute)``, for membership tests."""
+    return _row_index(engine, attribute, _published_account)
+
+
+def rows_with_origins(engine, attribute, origins):
+    """``[r for r in getattr(engine, attribute) if r['canonical_id'] in origins]``, same rows in the same order."""
+    rows = getattr(engine, attribute)
+    if not rows:
+        return []
+    index = _row_index(engine, attribute, _origin)
+    return [rows[i] for i in sorted(i for o in set(origins) for i in index.get(o, ()))]
+
+
 def matching_rows(engine, attribute, mapping):
     """``[r for r in getattr(engine, attribute) if AccountingBasis.matches(r, mapping)]``,
     computed once per row list and mapping content.
@@ -26,14 +67,25 @@ def matching_rows(engine, attribute, mapping):
     Engines only ever assign these lists (never modify them in place), and shallow
     copies that replace one (e.g. a document-scoped engine) get a new list: the cache is
     keyed by the list's identity, holding a reference so the identity cannot be reused,
-    and by the mapping's content, since mappings are rebuilt on every call.
+    and by the mapping's content, since mappings are rebuilt on every call. Both branches
+    of ``matches`` require the row's statement and account code, so only rows indexed under
+    the mapping's (statement, code) pairs are tested, in their original order.
     """
     rows = getattr(engine, attribute)
     cache = engine.__dict__.setdefault('_basis_matching_rows', {})
     key = (attribute, id(rows), _matches_key(mapping))
     hit = cache.get(key)
     if hit is None or hit[0] is not rows:
-        hit = cache[key] = (rows, [r for r in rows if AccountingBasis.matches(r, mapping)])
+        members = mapping.get('semantic_members')
+        statements = mapping.get('statements')
+        if rows and (members is not None or isinstance(statements, (list, tuple, set, frozenset))):
+            pairs = ({(m.get('statement'), m.get('code')) for m in members} if members is not None
+                     else {(s, mapping.get('code')) for s in statements})
+            index = _row_index(engine, attribute, _statement_code)
+            candidates = [rows[i] for i in sorted(i for p in pairs for i in index.get(p, ()))]
+        else:
+            candidates = rows
+        hit = cache[key] = (rows, [r for r in candidates if AccountingBasis.matches(r, mapping)])
     return hit[1]
 
 

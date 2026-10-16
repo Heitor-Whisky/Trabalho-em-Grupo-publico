@@ -8,6 +8,7 @@ import json
 from marketdata.analytics.knowledge_quarters import Cell, quarter_end
 from marketdata.services.quarterly_research import ratio as base_ratio
 from marketdata.analytics.account_labels import label_matches, scope_account_names
+from marketdata.analytics.accounting_basis import row_keys
 
 
 def ratio(numerator,denominator,formula):
@@ -74,9 +75,9 @@ class AdvancedIndicators:
             target_names = scope_account_names(rule,self.engine.consolidated)
             if not label_matches(label,target_names,rule):continue
             definitions.setdefault((statement,code),set()).add(label)
+        published=row_keys(self.engine,'rows') if definitions else None
         for (statement,code),labels in definitions.items():
-            if not any(r['statement_type']==statement and r['account_code']==code and r['account_name'] in labels and r['end_date']==end
-                       for r in self.engine.rows):
+            if not any((statement,code,label,end) in published for label in labels):
                 continue
             # Approved synonyms share one code; the temporal engine still checks
             # definition changes between quarters through its signatures.

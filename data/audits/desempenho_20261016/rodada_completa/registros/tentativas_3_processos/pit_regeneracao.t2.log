@@ -1,0 +1,14 @@
+workers<=3 piso=4.0GB PYTHONHASHSEED=0 mantido_acordado=True
+current 15 / 369 BR_CVM_019623
+current 16 / 369 BR_CVM_019445
+current 17 / 369 BR_CVM_002437
+current 18 / 369 BR_CVM_022357
+current 19 / 369 BR_CVM_011070
+current 20 / 369 BR_CVM_020540
+current 21 / 369 BR_CVM_018821
+current 22 / 369 BR_CVM_014320
+current 23 / 369 BR_CVM_003980
+current 24 / 369 BR_CVM_014109
+current 25 / 369 BR_CVM_013773
+current 26 / 369 BR_CVM_015539
+[vigia 14:28:58] memória livre 3.8 GB < 4.0 GB: interrompendo

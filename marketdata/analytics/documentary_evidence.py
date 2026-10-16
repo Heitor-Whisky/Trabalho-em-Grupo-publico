@@ -77,7 +77,8 @@ class DocumentaryEvidence:
     def check(self, mapping, cells, result, engine, reasons, structured):
         concept = mapping.get('concept') or mapping['variable']
         origins = set().union(*(c.origins for c in cells))
-        actual_rows = [r for r in engine.history if r['canonical_id'] in origins]
+        from marketdata.analytics.accounting_basis import rows_with_origins
+        actual_rows = rows_with_origins(engine, 'history', origins)
         actual = {r['canonical_id']: source_identity(r) for r in actual_rows}
         # No aliasing of absent, restricted, or differently valued source rows.
         matches, ignored = [], []

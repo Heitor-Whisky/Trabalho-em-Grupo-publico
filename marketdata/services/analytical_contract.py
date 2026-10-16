@@ -28,7 +28,11 @@ def refresh_result_metadata(frame):
                        'accepted_quarters_comparable_across_observation_vintages'
                        for h in json.loads(text or '[]'))
         historical = pl.col('historical_series') if 'historical_series' in frame.columns else pl.lit(None, dtype=pl.String)
-        output = output.with_columns(pl.when(pl.col('hypotheses_json').map_elements(
+        # Only texts that contain the hypothesis name can hold it: the others become null, which map_elements
+        # skips and fill_null turns into False, as their parse did (same result, fewer parses).
+        candidate = pl.when(pl.col('hypotheses_json').str.contains('accepted_quarters_comparable_across_observation_vintages', literal=True)
+                            ).then(pl.col('hypotheses_json'))
+        output = output.with_columns(pl.when(candidate.map_elements(
             accepted_vintage, return_dtype=pl.Boolean).fill_null(False))
             .then(pl.lit('accepted_quarters_at_original_observation_cutoffs'))
             .otherwise(historical).alias('historical_series'))

@@ -1,0 +1,2954 @@
+{
+  "BR_CVM_022349": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "a14932adef634e2eafcf5aa6c75502f35df7dba149c834fd83693a97e2c34a06",
+    "rows": 3630,
+    "seconds": 10.4,
+    "process_peak_gb": 0.99,
+    "task_peak_gb": 0.99
+  },
+  "BR_CVM_021393": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "5246aa4b1e03b7a0295454b009a2c8381974b554ca8921a95b01da8d02f82ef4",
+    "rows": 3630,
+    "seconds": 11.4,
+    "process_peak_gb": 1.22,
+    "task_peak_gb": 1.09
+  },
+  "BR_CVM_002453": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "9f7a5593afe3c719ab7a4cd8bf091dfb23f158e5120fd2a3ed4fc411297ba357",
+    "rows": 3630,
+    "seconds": 5.9,
+    "process_peak_gb": 1.78,
+    "task_peak_gb": 1.7
+  },
+  "BR_CVM_003069": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "a87f0137d3154736614eeab9d8f5d7b3312f89f2444d6d5d011d8754d595b719",
+    "rows": 3630,
+    "seconds": 5.0,
+    "process_peak_gb": 1.22,
+    "task_peak_gb": 1.18
+  },
+  "BR_CVM_008133": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "c5dc3cee6fa66d7c7b3cde1b5e779a7ad26015c522ef7f92df0d228d24ec2334",
+    "rows": 3630,
+    "seconds": 5.8,
+    "process_peak_gb": 1.71,
+    "task_peak_gb": 1.66
+  },
+  "BR_CVM_005762": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "4f4221d780396df159af7bf5ee1ef5c22feccbd20ad0fce57b49dc93a35e0d20",
+    "rows": 3630,
+    "seconds": 6.9,
+    "process_peak_gb": 1.78,
+    "task_peak_gb": 1.72
+  },
+  "BR_CVM_008397": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "7855e4d8067fd17663cba150cd736c148bc6967d00d0fd8234804ea3eedf3bc7",
+    "rows": 3630,
+    "seconds": 6.0,
+    "process_peak_gb": 1.71,
+    "task_peak_gb": 1.66
+  },
+  "BR_CVM_009393": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "832051d5a44760ec83e6f5bc03c08a33ea529cac366c44cf935e3448534a4978",
+    "rows": 3630,
+    "seconds": 6.1,
+    "process_peak_gb": 1.78,
+    "task_peak_gb": 1.5
+  },
+  "BR_CVM_012572": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "7108d37853f06dda1f5814cb8fe884318c08f06c97e9d74ac574a8e94e803120",
+    "rows": 3630,
+    "seconds": 4.9,
+    "process_peak_gb": 1.71,
+    "task_peak_gb": 1.49
+  },
+  "BR_CVM_012823": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "2b180d421c3a4c894c57dd1deb8a6a1de6438c0f6bbc5003b066d5ccdbc3b66c",
+    "rows": 3630,
+    "seconds": 5.1,
+    "process_peak_gb": 1.78,
+    "task_peak_gb": 1.51
+  },
+  "BR_CVM_013765": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "c84ec78e529e25dfdd4146c9e6ac000fdb13c3a358407620cbf44d63b807aaf7",
+    "rows": 3630,
+    "seconds": 4.9,
+    "process_peak_gb": 1.71,
+    "task_peak_gb": 1.44
+  },
+  "BR_CVM_013773": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "ab3854401124f6426d275d7be032e83aef32832d476dfa463ec115d6d6eae197",
+    "rows": 3630,
+    "seconds": 4.9,
+    "process_peak_gb": 1.78,
+    "task_peak_gb": 1.55
+  },
+  "BR_CVM_014109": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "a53671e19816912488230169c6b1e8262c1ac8771958e9422c7bc0128b618751",
+    "rows": 3630,
+    "seconds": 5.1,
+    "process_peak_gb": 1.71,
+    "task_peak_gb": 1.54
+  },
+  "BR_CVM_014346": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "dd3aa82ceb8c17874664887d5a4ee904123d7a5306e390f4ceaff7fb32f323af",
+    "rows": 3630,
+    "seconds": 5.9,
+    "process_peak_gb": 2.05,
+    "task_peak_gb": 1.83
+  },
+  "BR_CVM_015458": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "fbcfb3ea097c7ae12406ac00085e5c741dc5044cfddba720cea6428164a61530",
+    "rows": 3630,
+    "seconds": 5.5,
+    "process_peak_gb": 1.83,
+    "task_peak_gb": 1.76
+  },
+  "BR_CVM_018376": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "909b5d2cca9ebcb0b05e6aa599efe4287db68fc9cc6ed16e03c05cd88eaa7e18",
+    "rows": 3630,
+    "seconds": 6.1,
+    "process_peak_gb": 2.23,
+    "task_peak_gb": 2.23
+  },
+  "BR_CVM_020338": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "f3f13803e7e97721bb64954aed42d34d3e55a8802548504ddf40d0946d219555",
+    "rows": 3630,
+    "seconds": 5.1,
+    "process_peak_gb": 1.83,
+    "task_peak_gb": 1.81
+  },
+  "BR_CVM_020451": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "705feed58e38d6ef7382ed7ce3fe5512f0f4750c85117905224b70fdeefddcb8",
+    "rows": 3630,
+    "seconds": 5.8,
+    "process_peak_gb": 2.23,
+    "task_peak_gb": 2.16
+  },
+  "BR_CVM_020915": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "4eb7abd8753fd7a316ca242c92390d677a27a928edaf66d3b6e4b6bce484ba82",
+    "rows": 3630,
+    "seconds": 5.7,
+    "process_peak_gb": 1.83,
+    "task_peak_gb": 1.73
+  },
+  "BR_CVM_021342": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "d7785d2336f23fe36318bc3e5962e35d8ad99cec4c2846f0894d31a1d7ee45c9",
+    "rows": 3630,
+    "seconds": 6.6,
+    "process_peak_gb": 2.23,
+    "task_peak_gb": 1.91
+  },
+  "BR_CVM_022470": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "6880dd88dc5d7c2302d616dbf401300dda06f47d4c8056b9c2724b0744a11fdd",
+    "rows": 3630,
+    "seconds": 5.2,
+    "process_peak_gb": 1.88,
+    "task_peak_gb": 1.84
+  },
+  "BR_CVM_022519": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "ce4a5b51b1229de3fff12f180d05e251687409df28870537af8192dba153148d",
+    "rows": 3630,
+    "seconds": 5.6,
+    "process_peak_gb": 2.23,
+    "task_peak_gb": 1.97
+  },
+  "BR_CVM_020990": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "8cee4508c42ae4c3b612d8378062ac3084510d606a91a4dbca37353511275403",
+    "rows": 3630,
+    "seconds": 6.6,
+    "process_peak_gb": 2.44,
+    "task_peak_gb": 2.28
+  },
+  "BR_CVM_000094": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "bef20353e15c0f0e9da2af9adeb811b8f589e8370d7371de77ff83ef5d0753d8",
+    "rows": 3630,
+    "seconds": 5.5,
+    "process_peak_gb": 2.23,
+    "task_peak_gb": 1.77
+  },
+  "BR_CVM_001520": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "da03db056c8456fdd0a2b6eb6649e7f043c959c6a2eddaeae63c498601b69f36",
+    "rows": 3630,
+    "seconds": 7.0,
+    "process_peak_gb": 2.44,
+    "task_peak_gb": 2.34
+  },
+  "BR_CVM_001562": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "a06cd023cb37d18af3a79387698a6f11f69164d7c3d7b0c7ddb226a1ebadd5be",
+    "rows": 3630,
+    "seconds": 5.6,
+    "process_peak_gb": 2.23,
+    "task_peak_gb": 1.76
+  },
+  "BR_CVM_002100": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "e7fc2204e88b5c4d511ca6c751fb81709e33763cebc760157a1cb8d973232676",
+    "rows": 3630,
+    "seconds": 5.8,
+    "process_peak_gb": 2.44,
+    "task_peak_gb": 1.97
+  },
+  "BR_CVM_002429": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "f562c4ba416d1c02b61dc425ec014fbe8cb8a6dfb3eabf0cb1edb78caa3df7aa",
+    "rows": 3630,
+    "seconds": 5.3,
+    "process_peak_gb": 2.23,
+    "task_peak_gb": 1.9
+  },
+  "BR_CVM_002437": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "f56a98ec6117564a62c049b31b7956de2d44ae931ad7c42a013fa9d30b6a50fd",
+    "rows": 3630,
+    "seconds": 7.3,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 3.25
+  },
+  "BR_CVM_002461": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "2976e366c639b78477abcd73d44cf613cb8d007b96f664adb7e6c15d5dbe97bb",
+    "rows": 3630,
+    "seconds": 5.9,
+    "process_peak_gb": 2.35,
+    "task_peak_gb": 2.26
+  },
+  "BR_CVM_003654": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "a8bf93404ba3381e01c5f0dc6c9877562abb85a1e801765980079914ba0ada6f",
+    "rows": 3630,
+    "seconds": 4.9,
+    "process_peak_gb": 2.35,
+    "task_peak_gb": 2.26
+  },
+  "BR_CVM_003190": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "0339d9b36146471ab4047e27fc6e59720b3490548e8418789c49d5a24c8dd1f0",
+    "rows": 3630,
+    "seconds": 6.7,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 3.09
+  },
+  "BR_CVM_003980": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "e7f1780314cabdccbc3831a8c0af78cf42823ea09f4e5624ff96fb10b20b1b12",
+    "rows": 3630,
+    "seconds": 4.8,
+    "process_peak_gb": 2.35,
+    "task_peak_gb": 1.88
+  },
+  "BR_CVM_004030": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "1011f9f03667ff9ebf0cc902819225b0b307bb2c42e7dce84513a8e1274a80c9",
+    "rows": 3630,
+    "seconds": 5.2,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.37
+  },
+  "BR_CVM_004146": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "fcc83274c59e6db5bda616a208ab3c6562549096228a3d38cbb0dc5e7a9c3363",
+    "rows": 3630,
+    "seconds": 4.4,
+    "process_peak_gb": 2.35,
+    "task_peak_gb": 1.8
+  },
+  "BR_CVM_004170": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "e0aac073c5733f38b8d60a52210c683911305835fab1ea2a147b639866cc7a59",
+    "rows": 3630,
+    "seconds": 7.2,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.78
+  },
+  "BR_CVM_004537": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "f6e7f579d447b7e8ae0a9c981d1ab0f5f8d08c31afc5e6c390e7b1360c743f39",
+    "rows": 3630,
+    "seconds": 6.9,
+    "process_peak_gb": 2.35,
+    "task_peak_gb": 2.09
+  },
+  "BR_CVM_004669": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "c3c97fa282c4b6366c43545317cb3973b1e78dfcd9e973947ea3e8538605d2ba",
+    "rows": 3630,
+    "seconds": 5.2,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.67
+  },
+  "BR_CVM_004723": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "6806e18b7b3bf234b022b2897d41a92f24c50cba5e678cddb4e9ec653c22ff0e",
+    "rows": 3630,
+    "seconds": 4.7,
+    "process_peak_gb": 2.35,
+    "task_peak_gb": 2.22
+  },
+  "BR_CVM_004820": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "c6b0ffb7d7401b3362e8c4bfee6c3651a48474447445ad258d6fa055b3561fdd",
+    "rows": 3630,
+    "seconds": 6.0,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.45
+  },
+  "BR_CVM_005312": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "581f2b4db8402a43109b65e01804ec2835dd61d8450398a18677c23805a2fe79",
+    "rows": 3630,
+    "seconds": 4.8,
+    "process_peak_gb": 2.35,
+    "task_peak_gb": 1.95
+  },
+  "BR_CVM_005410": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "d87366b3ee02b1ce4199c0955b06a5cb941ed71bb9d0a3b5e30f182fa89cf141",
+    "rows": 3630,
+    "seconds": 5.4,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.56
+  },
+  "BR_CVM_005770": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "058b30bff9eb6741f10ad5180355da48ccd43a33afb6cc5698007c8f5de5316a",
+    "rows": 3630,
+    "seconds": 5.5,
+    "process_peak_gb": 2.35,
+    "task_peak_gb": 1.88
+  },
+  "BR_CVM_006211": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "6e81a4d264cad45f2bbd87341ca1c1ea92fee76558834d136f3c8400215d0cf9",
+    "rows": 3630,
+    "seconds": 4.8,
+    "process_peak_gb": 2.35,
+    "task_peak_gb": 1.99
+  },
+  "BR_CVM_006173": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "e017d827af82fa24172e3ac3b0ea4bd8062de3643c31a0e2aef73bd13e3f2a00",
+    "rows": 3630,
+    "seconds": 5.5,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.09
+  },
+  "BR_CVM_006343": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "db88b76298e8bbf828da85da3932e0b0b58f6c36c739666f1b95e100e4b4dfc5",
+    "rows": 3630,
+    "seconds": 5.5,
+    "process_peak_gb": 2.35,
+    "task_peak_gb": 1.82
+  },
+  "BR_CVM_006505": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "7012e526c7afb1dfbe28598a2a1b0887511f7943593288a208fda04c623babf7",
+    "rows": 3630,
+    "seconds": 7.2,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.76
+  },
+  "BR_CVM_006700": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "728ca9d52dbaa82b7467cc1bb2192eb5f646715fccfec4161f13a0883093fba0",
+    "rows": 3630,
+    "seconds": 6.7,
+    "process_peak_gb": 2.35,
+    "task_peak_gb": 1.9
+  },
+  "BR_CVM_007510": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "5ebd77454048d6580b029afc00229111c5f1d1d78737dbd6d690f662f418100f",
+    "rows": 3630,
+    "seconds": 5.5,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.65
+  },
+  "BR_CVM_007544": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "25364d4d98183517b22b98d2bd9742ede06a625fdf133e66c9009bca61fa5efe",
+    "rows": 3630,
+    "seconds": 6.0,
+    "process_peak_gb": 2.35,
+    "task_peak_gb": 1.99
+  },
+  "BR_CVM_007595": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "b16e9fd28e6b9108cdf9104f2f2aa654ca5c4bef90b8b990ef25a4e653de5922",
+    "rows": 3630,
+    "seconds": 6.8,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.39
+  },
+  "BR_CVM_007870": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "4d335418acdb91e4dfe72c7474e7ed8904118ee36e6d19eae78cc56adcbb1178",
+    "rows": 3630,
+    "seconds": 5.4,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.38
+  },
+  "BR_CVM_007811": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "2537ee5452279a46052272db62fa565902583ea40fe1e1d9cc0eb54699f25a63",
+    "rows": 3630,
+    "seconds": 8.2,
+    "process_peak_gb": 2.39,
+    "task_peak_gb": 2.06
+  },
+  "BR_CVM_008192": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "ff89ac22b331e6f513369ea9afb9303a8e0bdebf7fcdb593ff8721fbcb4fb31c",
+    "rows": 3630,
+    "seconds": 5.8,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.05
+  },
+  "BR_CVM_008451": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "a24c6cde1ee621dcd42318afacbfc026977d54f926a00effd90e8e5ccf20aca5",
+    "rows": 3630,
+    "seconds": 5.6,
+    "process_peak_gb": 2.39,
+    "task_peak_gb": 2.3
+  },
+  "BR_CVM_008575": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "e113ec63ff64a891910f5e76a2fd01da6f3a012a7bdd955b81bc9498a2809965",
+    "rows": 3630,
+    "seconds": 6.4,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.33
+  },
+  "BR_CVM_008656": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "0705a81a2703e9d8a7e344f8dc5b349358fc5ef2a3646ea20d801a774877b254",
+    "rows": 3630,
+    "seconds": 5.7,
+    "process_peak_gb": 2.39,
+    "task_peak_gb": 1.94
+  },
+  "BR_CVM_008753": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "6ca409a9178e3c6693da4a89c8b6bcc9e6a0bf2d2449cbe51024c2dc31158804",
+    "rows": 3630,
+    "seconds": 5.8,
+    "process_peak_gb": 2.39,
+    "task_peak_gb": 1.89
+  },
+  "BR_CVM_008672": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "6201551a60426e0a545869bc545d94cc38b95b92f0ef2138fb3c19861c365081",
+    "rows": 3630,
+    "seconds": 6.5,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.42
+  },
+  "BR_CVM_009342": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "f09fd3b762f4e51c2796b8811a3216c507dd383e54ebb34456f39e3bf41dc214",
+    "rows": 3630,
+    "seconds": 5.4,
+    "process_peak_gb": 2.39,
+    "task_peak_gb": 2.03
+  },
+  "BR_CVM_009512": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "4bf75834f75a050122fbdfa5feaef5b10f634166e5635c631f4ccd6613aaf401",
+    "rows": 3630,
+    "seconds": 6.4,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.44
+  },
+  "BR_CVM_010456": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "6616fe1a094711fa89fcac8707fe3729275eea71e5d12bc5a3251b1cdca039a4",
+    "rows": 3630,
+    "seconds": 6.6,
+    "process_peak_gb": 2.53,
+    "task_peak_gb": 2.52
+  },
+  "BR_CVM_010880": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "da7e2475ca988ee51da3d68dbfe0491b9929f85a44944a31eaf9bb094ea020a3",
+    "rows": 3630,
+    "seconds": 6.0,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.5
+  },
+  "BR_CVM_011070": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "186f2e762135b251b6930ccdb5719b07aa6391b92217e5be91b822d4128abbc9",
+    "rows": 3630,
+    "seconds": 5.3,
+    "process_peak_gb": 2.53,
+    "task_peak_gb": 2.43
+  },
+  "BR_CVM_011932": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "c2ef5702bcc96b5127b396d7db51eed61288d51d915992a4f283eb503380bde4",
+    "rows": 3630,
+    "seconds": 5.8,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.35
+  },
+  "BR_CVM_011975": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "ec460061d324ad9ddc9e92e7b28360b337f07548ef81ff5b37ef5588eaea80c5",
+    "rows": 3630,
+    "seconds": 5.3,
+    "process_peak_gb": 2.53,
+    "task_peak_gb": 1.99
+  },
+  "BR_CVM_011991": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "6f8ce6fa26802cc4fe4490d97a63f2f009b7cf3f9c17037cedcbd3c5965f231d",
+    "rows": 3630,
+    "seconds": 6.4,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.25
+  },
+  "BR_CVM_012653": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "316f53e980bff32bd86e1d6c1abfdb5df02737e2550757bdafb7b79bfa3548b8",
+    "rows": 3630,
+    "seconds": 5.7,
+    "process_peak_gb": 2.53,
+    "task_peak_gb": 1.92
+  },
+  "BR_CVM_012696": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "51c59f81fa5f86f44b17d9038f040de764a16b09b532c53d9db44bb437046965",
+    "rows": 3630,
+    "seconds": 5.9,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.03
+  },
+  "BR_CVM_013030": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "775da26ad5b827260b417dbe868bf394a33291155e877e53039a2b1edb1ba486",
+    "rows": 3630,
+    "seconds": 6.0,
+    "process_peak_gb": 2.53,
+    "task_peak_gb": 2.04
+  },
+  "BR_CVM_013285": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "fd7258b73b86c739379950e78d1fbad4c44aae3d3f0e33b58c28b6551e15b528",
+    "rows": 3630,
+    "seconds": 5.0,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 1.94
+  },
+  "BR_CVM_013471": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "51e5f16d3519ab60a694c573742d510864762cd72cc35dbb09f3d3fbfeece4ec",
+    "rows": 3630,
+    "seconds": 5.0,
+    "process_peak_gb": 2.53,
+    "task_peak_gb": 2.03
+  },
+  "BR_CVM_013781": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "890b95e891b032dbb4e095fc51132a93113483d7ede3d0272e6ad9c358f273be",
+    "rows": 3630,
+    "seconds": 5.4,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.02
+  },
+  "BR_CVM_013986": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "75e7947c3141ef36a41f0dc7db0f882e2e0ed3d8349ab52a5033515567b78638",
+    "rows": 3630,
+    "seconds": 5.2,
+    "process_peak_gb": 2.53,
+    "task_peak_gb": 2.06
+  },
+  "BR_CVM_014311": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "d30b878caddd47eb9fcfaa4e9002a7523e8d9e9e0557c9d657fcbeb8077bd595",
+    "rows": 3630,
+    "seconds": 6.0,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.34
+  },
+  "BR_CVM_014320": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "2fd3e5bdfd5cad50c0b06238071bd3ea26bae2a0145e3127cffac2d215c4a581",
+    "rows": 3630,
+    "seconds": 5.5,
+    "process_peak_gb": 2.53,
+    "task_peak_gb": 2.07
+  },
+  "BR_CVM_014451": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "cd88f5fd96093d281089d5fad8fdcea5783e038208e3a9f42d538d59b124b9ce",
+    "rows": 3630,
+    "seconds": 6.7,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.6
+  },
+  "BR_CVM_014460": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "9248ff93b7aed121938ba76bccfc9d97eaa4ae5236471631db13a23b7494571e",
+    "rows": 3630,
+    "seconds": 6.1,
+    "process_peak_gb": 2.53,
+    "task_peak_gb": 2.2
+  },
+  "BR_CVM_014664": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "8d401e21a75ec172f6c9e6e4d776d81518c36ea7221c118716be4d29f5e1319c",
+    "rows": 3630,
+    "seconds": 5.3,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.55
+  },
+  "BR_CVM_014826": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "836d2d034fc8414d4f83ecba27805f1aa9843003991a015d3a31ee6c0522c33e",
+    "rows": 3630,
+    "seconds": 7.8,
+    "process_peak_gb": 3.18,
+    "task_peak_gb": 3.04
+  },
+  "BR_CVM_015253": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "dabab210f5197c08d94b4896d72053aa456456acca120a0f030396179c781fdf",
+    "rows": 3630,
+    "seconds": 5.9,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.36
+  },
+  "BR_CVM_015539": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "34441bb5bc74cae7b26511e8a9f65a8e04b728c94ac27c11fd9a2b9cb55b767a",
+    "rows": 3630,
+    "seconds": 7.4,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 3.25
+  },
+  "BR_CVM_016292": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "a13a74e1cc86426301e753f74ae079253debc24585071f530c8bec29a95195ab",
+    "rows": 3630,
+    "seconds": 6.2,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.51
+  },
+  "BR_CVM_016993": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "67d4b967ec8042ca358f037a896a609899675e588210d886ab69733873d5f485",
+    "rows": 3630,
+    "seconds": 5.6,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.49
+  },
+  "BR_CVM_016632": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "01c2e2e5bdbc2ff09d4441861159ec25877c7056149e3e64b09fe088f82c1026",
+    "rows": 3630,
+    "seconds": 6.4,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 3.1
+  },
+  "BR_CVM_017329": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "76b2ec304b1a5d15b33361839393fdd58f9f14e176259ac1ef22de0d040b1fe9",
+    "rows": 3630,
+    "seconds": 5.2,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.52
+  },
+  "BR_CVM_017450": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "e7c22209c7fd1e32b9735ecb9432b49bef48456376a042842c605931cd852ea3",
+    "rows": 3630,
+    "seconds": 6.4,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.51
+  },
+  "BR_CVM_017671": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "ccc59caa6cb67bb5f4b630f9decf606e965c02a2a51003d21ad88902c4c278e2",
+    "rows": 3630,
+    "seconds": 6.0,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.2
+  },
+  "BR_CVM_017892": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "d00482e1ba6c64450ef9dd90b951d032d39b41803606c26202a678fe6be86e86",
+    "rows": 3630,
+    "seconds": 5.6,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.46
+  },
+  "BR_CVM_017973": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "5be2dddb3d4e79eb3cb154f77aa1e7753edf3120d747b033e44f1bda47fa9ccf",
+    "rows": 3630,
+    "seconds": 5.1,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.29
+  },
+  "BR_CVM_018414": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "1263ea5d350940849663c834da6e4d7f63b9832d27a39742c64df1d3a58582d0",
+    "rows": 3630,
+    "seconds": 6.1,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.57
+  },
+  "BR_CVM_018465": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "5152d128171e99dff7c3600682150818f17c4ed15638b924f5260f64c8a5dc5b",
+    "rows": 3630,
+    "seconds": 5.5,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.51
+  },
+  "BR_CVM_018660": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "f7dbe6ee60a0b974e112c4834d392d33a9176bfbeb0d11c8dd0aa7f902076520",
+    "rows": 3630,
+    "seconds": 5.4,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.57
+  },
+  "BR_CVM_018708": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "48d3c3c0f49075b21a8da256d8b32ebd5e79d1f3a966c61cd94b9e1765af9194",
+    "rows": 3630,
+    "seconds": 5.0,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.49
+  },
+  "BR_CVM_018821": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "975705ce4319a00f988f188696ad4168ed1de88d3440e463db8a1d4671e9c4ec",
+    "rows": 3630,
+    "seconds": 5.2,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.34
+  },
+  "BR_CVM_019100": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "6806096c85ec5f9f6bd4a5d93db25660b2fcdf84733596cfa3f4349d77763775",
+    "rows": 3630,
+    "seconds": 6.3,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.47
+  },
+  "BR_CVM_019305": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "098ba40a0d2763c51adcc1d1b0e486e72558ffb368f6c8b3226a147093227aba",
+    "rows": 3630,
+    "seconds": 5.5,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.22
+  },
+  "BR_CVM_019445": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "11c59b9d18ba1113f856ab37a2978bb44d41ad7999dc17c498017646fd70faa0",
+    "rows": 3630,
+    "seconds": 5.7,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.42
+  },
+  "BR_CVM_019453": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "5d99ed85d34fed80a918dd5d4b1879bfe6d20f6adc55c71e72c3a80da53c6607",
+    "rows": 3630,
+    "seconds": 6.2,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.33
+  },
+  "BR_CVM_019550": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "3f18e7c72d47a36c8a90d75a5569f086f07a774a73c0748ac13d1c34fd403936",
+    "rows": 3630,
+    "seconds": 5.5,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.28
+  },
+  "BR_CVM_019615": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "5438736c7710adc6c93709c28f6632bade991f8332c8ad6a6b8ea56fc8f518cb",
+    "rows": 3630,
+    "seconds": 5.4,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.49
+  },
+  "BR_CVM_019623": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "ff78c7db54f351518d7cc0ed76d8c961353892d30a43ed4845692c1e1ea6e83e",
+    "rows": 3630,
+    "seconds": 5.0,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.39
+  },
+  "BR_CVM_019739": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "3ad4342314f8673184bcbefb0da4005df81d2a2d20f85b9c2a04e49796aa9a80",
+    "rows": 3630,
+    "seconds": 5.0,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.1
+  },
+  "BR_CVM_019763": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "8dd27b46e684ed96449268e72e412f4f5fb0a79ac5c3732a500e58d9ba94bdb5",
+    "rows": 3630,
+    "seconds": 5.7,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.59
+  },
+  "BR_CVM_019771": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "91dc55a148404c664edf824863b734f624935ebe1765f6e9ad6d5e579f5d2e07",
+    "rows": 3630,
+    "seconds": 5.9,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.08
+  },
+  "BR_CVM_019879": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "95c0a35729119d1b8f1145e30294d68041cfeb3571824052f6355b4e93518ab6",
+    "rows": 3630,
+    "seconds": 6.8,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.56
+  },
+  "BR_CVM_019909": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "5bf387aca587144858f3791723ac38906f4be01b1a4e7a335573f2f234d2c044",
+    "rows": 3630,
+    "seconds": 5.9,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.24
+  },
+  "BR_CVM_019992": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "bcea05c8052536aeba7f147a2650890f359732e535a6fcf80b72057dd7543c6c",
+    "rows": 3630,
+    "seconds": 5.7,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.46
+  },
+  "BR_CVM_020010": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "8f8b06f666aec166e67d507915adb4b774e81478e347539af665c4729f8309d7",
+    "rows": 3630,
+    "seconds": 6.1,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.52
+  },
+  "BR_CVM_020028": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "547fd78d80a13a48d0aa513f8a30d344d67e38a692199d9cb302d1600c22d71d",
+    "rows": 3630,
+    "seconds": 5.9,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.52
+  },
+  "BR_CVM_020060": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "58b2c8d387ffbea3e6b8ca4cdcf81b3e6f534f7a0b65cfa8b6f3f47bf0d80b21",
+    "rows": 3630,
+    "seconds": 7.4,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.77
+  },
+  "BR_CVM_020087": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "9ab9ff832eec5daf922cfa6eec40ca51ddff8eacdb0210cf1effe6c245c0879e",
+    "rows": 3630,
+    "seconds": 6.5,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.65
+  },
+  "BR_CVM_020125": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "a7cef29e74e391143bd7e626bf8e3e87abf50a3788ba301605f06405748f5939",
+    "rows": 3630,
+    "seconds": 6.7,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.69
+  },
+  "BR_CVM_020257": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "8a3595c2fe9d020affdfc3010744f62891b163126b52a361e86eb610f0bf09ba",
+    "rows": 3630,
+    "seconds": 6.4,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.75
+  },
+  "BR_CVM_020362": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "1f5c94cd14e148171c1b59e0806921a01ceccd25a2a78396c38466fd3d4bdec9",
+    "rows": 3630,
+    "seconds": 5.7,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.43
+  },
+  "BR_CVM_020370": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "171d7e023f54f8123b7bef7f4558bb0814b56d44ecc214810f6c24e69a778a8b",
+    "rows": 3630,
+    "seconds": 5.4,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.68
+  },
+  "BR_CVM_020435": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "3714e3687f7b5dc715d6bbd3b2ef8672da45d33ce7d77832ab1a32e7a9ee75d0",
+    "rows": 3630,
+    "seconds": 5.4,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.45
+  },
+  "BR_CVM_020478": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "17a829cb3790aed3a2b649cefcbb3795b364fc2c1640e1b91d776b775439fcae",
+    "rows": 3630,
+    "seconds": 6.8,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.4
+  },
+  "BR_CVM_020494": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "dd18bb5f81d47b272c8d3d7f6e0fd7a855a8cad0924752cc2dc0a4c9f0434c91",
+    "rows": 3630,
+    "seconds": 5.9,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.49
+  },
+  "BR_CVM_020524": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "0d7229c8050f57a57c9701d8b73ae531ed8a2636d88b93a69bcd6b0c09fb5b93",
+    "rows": 3630,
+    "seconds": 5.9,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.58
+  },
+  "BR_CVM_020540": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "944d7990d6fd567553af518b62edba6a5b17f29d49912a39ef446c7fc8c53c4b",
+    "rows": 3630,
+    "seconds": 6.5,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.4
+  },
+  "BR_CVM_020575": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "db9e86beb48475280d184508ab952d2a6a375f8b2ff68aa0f1d3fa3fb979f42c",
+    "rows": 3630,
+    "seconds": 5.5,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.57
+  },
+  "BR_CVM_020605": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "dbc0c938114e5401684410f28e7ba47a655cf345397747aae81d447ac3dd50a9",
+    "rows": 3630,
+    "seconds": 6.3,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.46
+  },
+  "BR_CVM_020613": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "32af1da1118f970559ab686a54c112d9bcbf4fe73601b082af56687a732a1de0",
+    "rows": 3630,
+    "seconds": 5.2,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.26
+  },
+  "BR_CVM_020702": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "18a108ffc685959a533ac44826e50e7e9cc89c5dbc5525a899ec3314aba137d6",
+    "rows": 3630,
+    "seconds": 6.3,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.57
+  },
+  "BR_CVM_020710": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "f00e225874cba0b473541ae29743c46487ac31d927c7a377b2e54180b71a4341",
+    "rows": 3630,
+    "seconds": 5.4,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.22
+  },
+  "BR_CVM_020745": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "8f1cc9fec2cd10ac8fa10109e6e8f9ec645e6daa8fd3ccb3d8a8f5bb82e43992",
+    "rows": 3630,
+    "seconds": 5.5,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.3
+  },
+  "BR_CVM_020770": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "3b6836b9565e4fa14d04f4d0141486cd5ce9d140eb53f5d78e53f973eaccc98c",
+    "rows": 3630,
+    "seconds": 5.6,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.23
+  },
+  "BR_CVM_020800": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "72e164c371f7fba4c5274a6ac598e1a9a789ed107042c10bff44d4008ca1b840",
+    "rows": 3630,
+    "seconds": 5.5,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.25
+  },
+  "BR_CVM_020788": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "70176f4cbc82ad052bf12bafb72e9a82a7491a226d274e3b4294556f8ff0a2e0",
+    "rows": 3630,
+    "seconds": 6.9,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 3.06
+  },
+  "BR_CVM_020931": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "0bd7babd78c4be8ac3f638d37e6622461aae0fe4e629c609bfb347edba5ddd90",
+    "rows": 3630,
+    "seconds": 5.0,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.89
+  },
+  "BR_CVM_020877": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "7ba5003b4c9722e09262bbc62d52d248c047e87ad8ac8c08405491bdf33ee93e",
+    "rows": 3630,
+    "seconds": 5.6,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.38
+  },
+  "BR_CVM_020982": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "f9a7917b8d25fe5006fc24bccb9cfb25828e4f7b6853bf7786832cf8a9e9c684",
+    "rows": 3630,
+    "seconds": 5.3,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.13
+  },
+  "BR_CVM_021008": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "2001e73cbb4c4debbd38e5b63ec8e0cff40d32b14607d311e4532703201dff13",
+    "rows": 3630,
+    "seconds": 5.4,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.51
+  },
+  "BR_CVM_021016": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "0f4b5e522b65d865e03d7b21e2d1eadb703cb7fa6e562f6811796ba13030fcc4",
+    "rows": 3630,
+    "seconds": 5.6,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.28
+  },
+  "BR_CVM_021040": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "c6b992ebeb54721034884eb05f2d1125f09899596b65079275dc3e024c5e598c",
+    "rows": 3630,
+    "seconds": 5.6,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.3
+  },
+  "BR_CVM_021091": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "90b1b850004147d6569c9d7dc15c4a728bef5e718add95a11944aadf4d0dd924",
+    "rows": 3630,
+    "seconds": 5.4,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.27
+  },
+  "BR_CVM_021067": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "ba7b6a0e4a92ac37936936d803f82ae84cfd5149bc6c59fb761a0a9e908bb25c",
+    "rows": 3630,
+    "seconds": 6.2,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.46
+  },
+  "BR_CVM_021130": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "5672f386355e16f7dd45ff7793a9e13e2fb56103e1bc7174c37b4f31e16f5f71",
+    "rows": 3630,
+    "seconds": 5.8,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.21
+  },
+  "BR_CVM_021148": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "0d6dfa55e091c1857a37826c8fa3a806da4891a51acc96e42ac687a586716e9d",
+    "rows": 3630,
+    "seconds": 6.2,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.55
+  },
+  "BR_CVM_021180": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "88d81ec106a8ed9622f06b73e9c40804f45d57e31c712b31e548b142bd20ecc5",
+    "rows": 3630,
+    "seconds": 6.6,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.3
+  },
+  "BR_CVM_021237": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "4449ed4d9071cf5080ae6d8be9a2613041836496bf4e84c170f1f7f914c2d517",
+    "rows": 3630,
+    "seconds": 7.5,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.43
+  },
+  "BR_CVM_021350": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "74c5b3bec98d608c4f1dff96d1bcb85bd7166dfba9ec8beb1f940bf500d0dbf5",
+    "rows": 3630,
+    "seconds": 6.0,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.52
+  },
+  "BR_CVM_021431": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "ac0cb0670daeade119d482281858985bbd0f42b7839b05447a40d7999b6663a8",
+    "rows": 3630,
+    "seconds": 6.1,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.4
+  },
+  "BR_CVM_021490": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "7909b77a5ad720a208caac9b180b3ef2a79cdf8ee24cb5a938dcd8ca422bb23b",
+    "rows": 3630,
+    "seconds": 5.4,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.61
+  },
+  "BR_CVM_021636": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "1caeee68f99b5ee6523d6addf56cb437adbd9fa4e84f34dc91da44741cf86bdd",
+    "rows": 3630,
+    "seconds": 5.6,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.4
+  },
+  "BR_CVM_021881": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "746b4acc2d271e350566544b1f44ecec263fc7342de0be9cd2c7f60c2c2b8b7e",
+    "rows": 3630,
+    "seconds": 5.2,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.58
+  },
+  "BR_CVM_022020": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "de0c38c6057a4e982ea561d102ba352a292ba9a90f82a2ac31c3747590544e2e",
+    "rows": 3630,
+    "seconds": 5.7,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.32
+  },
+  "BR_CVM_022055": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "116d3b6128e7da602db8532e884b0843b37613faa3fee343d4f9c805e1e7fdd9",
+    "rows": 3630,
+    "seconds": 5.7,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.55
+  },
+  "BR_CVM_022187": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "749a99008df4b3a5910fa9f3053483818f779a45dac9cb21a93d5432c40a78fa",
+    "rows": 3630,
+    "seconds": 5.5,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.45
+  },
+  "BR_CVM_022357": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "8feb5e5222e00f96a9929d433d736f09203427fc0ee59db84c36be21f7ffc87d",
+    "rows": 3630,
+    "seconds": 5.5,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.51
+  },
+  "BR_CVM_022454": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "e8032bcbf3a1352cae6ffdf4b8284814a5218b1714b2161ed458324132657c62",
+    "rows": 3630,
+    "seconds": 5.1,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.23
+  },
+  "BR_CVM_011762": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "2cfc2acb0f36a045468ac2b5e35530b75789879dec799534068618a1bf31e187",
+    "rows": 3630,
+    "seconds": 5.7,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.26
+  },
+  "BR_CVM_020346": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "6ef4ad2916e606f263b0240bd5bc220355b0f0c41a780905aaacce34f022199e",
+    "rows": 3630,
+    "seconds": 5.2,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.08
+  },
+  "BR_CVM_022675": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "8d02d695445d01b04c636af26c93f28c49f0d18661080e93a427525c8ad7a85b",
+    "rows": 3630,
+    "seconds": 4.7,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.15
+  },
+  "BR_CVM_019330": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "04e8ed2d2ab9292f01a983f90214ce97172864e2b616163ddeb0df0de1dae8b5",
+    "rows": 3575,
+    "seconds": 6.9,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 3.03
+  },
+  "BR_CVM_003077": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "7e0886215f81c71fe318d9bbb349214431d8d43b7d041fc03d11f961eca6c981",
+    "rows": 3630,
+    "seconds": 4.8,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.25
+  },
+  "BR_CVM_008427": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "6b00272f0e26c29ada817a1f1986cf7014fa8f451cd67f6d750d6e99ee560bbb",
+    "rows": 3520,
+    "seconds": 4.9,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 3.1
+  },
+  "BR_CVM_016101": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "9025f6dec8427a3034256bf567edca2bf1eef29bdada05510f257be356c39509",
+    "rows": 3575,
+    "seconds": 6.5,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.78
+  },
+  "BR_CVM_019836": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "d80638f88b02f44f3c0b6e721b8252604ddc1af0e706a06481446f4ffedd9b09",
+    "rows": 3630,
+    "seconds": 6.2,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.8
+  },
+  "BR_CVM_020630": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "69d6922152a0faa0efdcf0ed2bb2705fce1ed2819ea1bc0296c5e66bb1f6a9e9",
+    "rows": 3575,
+    "seconds": 5.1,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.67
+  },
+  "BR_CVM_019569": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "3e0adf5c614bc1771770ee3388e015139895afde8a820500c01c22de2179d4fa",
+    "rows": 3520,
+    "seconds": 5.8,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.81
+  },
+  "BR_CVM_011231": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "0cfcf138db820e6857f9ee4c0d353acdf4ed53700608573d4f47469048786712",
+    "rows": 3520,
+    "seconds": 5.3,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.33
+  },
+  "BR_CVM_012190": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "dc164f910e287b905717141865253a926a6e1026eab739e1b871380b79f45f27",
+    "rows": 3520,
+    "seconds": 6.6,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.51
+  },
+  "BR_CVM_016306": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "ba675109231ea77d003b5a691cf3b365f01212d60db06ed467dbb226981377c3",
+    "rows": 3520,
+    "seconds": 5.9,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.48
+  },
+  "BR_CVM_020516": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "51809a751d00850c1c1868aa6ea5f3eea51a1538d687573e2df239583920062d",
+    "rows": 3575,
+    "seconds": 4.2,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.55
+  },
+  "BR_CVM_013366": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "0ac0491cd09017ad8874788e999e7415d4695d7e407d9c3e7aa3cc6bea0f8359",
+    "rows": 3630,
+    "seconds": 5.0,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.4
+  },
+  "BR_CVM_008893": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "98cf7d6236cc110c6ae73c63971de1032821260bda6d27d61e367708f7281d28",
+    "rows": 3465,
+    "seconds": 4.7,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.47
+  },
+  "BR_CVM_009539": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "bdbc475cd37d96feb60e338bdd63730b58c526346e69f8e6187cb689981ae47c",
+    "rows": 3520,
+    "seconds": 4.0,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.1
+  },
+  "BR_CVM_011223": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "7902c46c81ff94889b98646cafa5542f6abcd3236ce9e6aa90d82016c8945a65",
+    "rows": 3465,
+    "seconds": 5.7,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.29
+  },
+  "BR_CVM_020036": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "5a7afdb92b95c3ef395a9dcff3c1de558818544460930ea20696ff633d12936d",
+    "rows": 3520,
+    "seconds": 4.5,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.51
+  },
+  "BR_CVM_021334": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "c185ddc1c6f483c496d9f18cd638e429a481cde3451c1f73cde2edf7ad12b848",
+    "rows": 3630,
+    "seconds": 5.5,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.23
+  },
+  "BR_CVM_009989": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "2e6cd2771f1ae483fb622c5fa57245c1ec2b7d695887f1694417f809e9f124bf",
+    "rows": 3410,
+    "seconds": 5.3,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.47
+  },
+  "BR_CVM_011312": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "32dd79a66d60dcbbecf2276d31c8faab9418e784c22834e713245a101bf399c7",
+    "rows": 3410,
+    "seconds": 6.0,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.63
+  },
+  "BR_CVM_000701": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "784f9519412689fd12fa802028608fe0240a196ed036699d5caefc14d28cace8",
+    "rows": 3630,
+    "seconds": 4.5,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.17
+  },
+  "BR_CVM_018724": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "b9b621db33c5d48ce3af3c0b13264a9401781bff9dd5cbc5adbcb616573a3cfc",
+    "rows": 3630,
+    "seconds": 5.1,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.81
+  },
+  "BR_CVM_003158": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "76907a842130fbf0b937a592306e9b6bd58b7301efc85fcd2a9a46f3ce6e099f",
+    "rows": 3300,
+    "seconds": 5.4,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.43
+  },
+  "BR_CVM_004081": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "8d531e5454f7e9279e4eef01c90bd4e8b313b50b34f86cecfc0261797fe9573b",
+    "rows": 3300,
+    "seconds": 4.7,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.24
+  },
+  "BR_CVM_020966": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "359c9ade08aa3bf2c4816dabd040ca3c69e4e13f29189d87ed36a8b237763db7",
+    "rows": 3300,
+    "seconds": 5.1,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.43
+  },
+  "BR_CVM_005258": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "e38345bc3c633f5f704d025d9139dfff548a919a40a2473591d801c24dbe9c7b",
+    "rows": 3630,
+    "seconds": 4.5,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.2
+  },
+  "BR_CVM_023221": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "0aec7708db5fba324331fd163ba735f78c932d69fee475e58355a238302ed36d",
+    "rows": 3135,
+    "seconds": 3.9,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.43
+  },
+  "BR_CVM_022780": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "12d1c89dda06667ee0b3b3d235e81e2162c45e2ddc9dc13722d50487ccddb46f",
+    "rows": 3465,
+    "seconds": 3.8,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.22
+  },
+  "BR_CVM_003204": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "c4189b3cabcea7aef36914cf83d6a4acf8b3e65d180cfa50a284843d83b04752",
+    "rows": 3630,
+    "seconds": 5.4,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.96
+  },
+  "BR_CVM_022365": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "b5e24656bc1f66694cd994ef604910772eb67b0f268e5a409da0cfff02a63f0d",
+    "rows": 3245,
+    "seconds": 4.8,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.25
+  },
+  "BR_CVM_023310": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "95fe4e6f4379b58f8cd9496e159b5cbeb05cc5e98cd183f71a6b0714986af7be",
+    "rows": 3245,
+    "seconds": 4.9,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.85
+  },
+  "BR_CVM_011592": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "91a21344da40c199db76dfbf5c2d37f49ea649e63971332b5649da48907dcbe6",
+    "rows": 3630,
+    "seconds": 4.2,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.35
+  },
+  "BR_CVM_021440": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "2a70e064fca7296383a8cdabf08aaf170eb8ee04e71f6bace83002baadb6ff94",
+    "rows": 3630,
+    "seconds": 4.7,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.42
+  },
+  "BR_CVM_023248": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "d02667da1817b29fdf543004ef142b62a77be265c5fc88066a33f000fc6efa90",
+    "rows": 3245,
+    "seconds": 4.2,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.26
+  },
+  "BR_CVM_023272": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "d0672ec238e503e51b5d8e60fb699014a0f4ffdeffc554ed398c211c2e660cd4",
+    "rows": 3245,
+    "seconds": 4.0,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.26
+  },
+  "BR_CVM_003549": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "fd3071c81b8c25c4c12ef21b6ec88236e9d12a4d32f396d973c603c426b5077b",
+    "rows": 3630,
+    "seconds": 5.3,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.25
+  },
+  "BR_CVM_004448": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "65ac7c6ee1466e22496fbb3d130233f2b958435aa92a3c52f6b174702315930a",
+    "rows": 3630,
+    "seconds": 4.4,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.19
+  },
+  "BR_CVM_022691": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "241d75433c76245727e5e89159f84484e65513a583902503c187ec1c499bbe0d",
+    "rows": 3410,
+    "seconds": 3.7,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.29
+  },
+  "BR_CVM_023264": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "d16d3b75e1a07d98412754f7db1728d02b53ab5e7864a3fbe026614feba30ab0",
+    "rows": 3245,
+    "seconds": 4.0,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.25
+  },
+  "BR_CVM_005207": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "a04c22ed8b6cac2da60ff256fa2c9f0f589bd359479684e95d9e01166866021f",
+    "rows": 3630,
+    "seconds": 4.3,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.31
+  },
+  "BR_CVM_023574": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "d045883010eeb5220baced1e8473c9ca76b7f3cae2df73cb7026317fbbd356b0",
+    "rows": 2970,
+    "seconds": 4.0,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.5
+  },
+  "BR_CVM_019925": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "16b0de3c13ec11428a53dd9609168fad5c0235a7aeb6e331b918f42f4b6eaad2",
+    "rows": 3025,
+    "seconds": 3.9,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.19
+  },
+  "BR_CVM_019658": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "c87cf259ecff186f2e4a4def137479110d662f377a87d607ae22ff0605afb9fc",
+    "rows": 3080,
+    "seconds": 5.8,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.58
+  },
+  "BR_CVM_004863": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "da8134abc0fbc6ec9ba80ca36aebfbbecde18734b3a268015f1c6e808ea2c787",
+    "rows": 3080,
+    "seconds": 4.0,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.24
+  },
+  "BR_CVM_023426": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "970ed636b688beea3825b57d2321a79ca76729bfcf673bb720d98df4da4c0d29",
+    "rows": 3025,
+    "seconds": 3.9,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.36
+  },
+  "BR_CVM_010472": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "e4babe50ea16c9de553e26af6df48cef316b19ddc66e46422d5e7b1a6656601a",
+    "rows": 2970,
+    "seconds": 4.6,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.57
+  },
+  "BR_CVM_018368": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "7521e641ccca86d2accac7c5d9d7140e52d0f4acc7b8e30023886484bf17f0d9",
+    "rows": 3630,
+    "seconds": 3.9,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.41
+  },
+  "BR_CVM_022799": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "047fe332d70c5980e7c8fe1605b62bb792d99926948fa8427c8492fccf8a1935",
+    "rows": 2860,
+    "seconds": 4.4,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.45
+  },
+  "BR_CVM_023507": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "7703c6c1859937c1c59a8e0fc9455e692cae7b40267f85cb37f5c4725ba1eb0b",
+    "rows": 2750,
+    "seconds": 3.1,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.51
+  },
+  "BR_CVM_006815": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "ba5a001d16cf2ba9218ec2c796c4fb777fae3faa253204188f964cc21954e16c",
+    "rows": 2805,
+    "seconds": 4.7,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.43
+  },
+  "BR_CVM_023825": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "eb85eec00ce268647df3b644a3c893c6bc984d407614748f62a2aa7af65aab92",
+    "rows": 2750,
+    "seconds": 3.4,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.28
+  },
+  "BR_CVM_027740": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "711665bdb7169e9a24d0928f2a9530c1bce4037754cae12f07b8f6f072b71996",
+    "rows": 2805,
+    "seconds": 3.6,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.5
+  },
+  "BR_CVM_005380": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "73bed627e8aea163e22e2af8bcbc576aa4c9287a8eea9cc7a43611cb95a4cb89",
+    "rows": 3630,
+    "seconds": 3.4,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.38
+  },
+  "BR_CVM_020184": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "75d38d8aac84c2f3bf4a992955e4c51622d48c39c38659886fdb615de791bd2a",
+    "rows": 2860,
+    "seconds": 3.3,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.31
+  },
+  "BR_CVM_015423": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "e59666306df4fe4c99a54f1d7ba04161fc53f23d02c435326700bdd4c57a0c66",
+    "rows": 3520,
+    "seconds": 4.2,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.42
+  },
+  "BR_CVM_022012": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "9a22003a6fc2b4f8e6858b242632666fdd6a658d1c79c19590eb70d1385731d0",
+    "rows": 3630,
+    "seconds": 3.7,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.28
+  },
+  "BR_CVM_016497": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "016f6f91fac732e16ae67bb56247a5a8f1d0cb7ad875ecb9acf169bd221d38f4",
+    "rows": 2640,
+    "seconds": 2.6,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.35
+  },
+  "BR_CVM_013439": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "d07b9e6b2f74ec48fb58871cb7a401b30268082bf476e4bec2396fd4cf7c093b",
+    "rows": 3630,
+    "seconds": 3.5,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.38
+  },
+  "BR_CVM_018970": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "574421d94b1ad8a8e9828bcaefbb06956f060ae3b453df24deb6162b040215a8",
+    "rows": 2585,
+    "seconds": 3.7,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.32
+  },
+  "BR_CVM_008087": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "3506755fded28929fcf52f5535ee6cd123107f3f08be58d531211e5c4f2b9ffa",
+    "rows": 2585,
+    "seconds": 3.7,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.41
+  },
+  "BR_CVM_014761": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "16e532fa1b20ae4dd7e68303f75f77157a555267326528a54890690e50573375",
+    "rows": 2585,
+    "seconds": 2.8,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.52
+  },
+  "BR_CVM_001694": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "43f49afc520ece8430508b8816b72b61e34dbfe5a30e679e7246fd4ec046faf1",
+    "rows": 3575,
+    "seconds": 4.1,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.51
+  },
+  "BR_CVM_020354": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "c06fd6a578a08a99392ac30b3b8530ecba51cc0f346c88fbd43bdf5726bd4bfc",
+    "rows": 2530,
+    "seconds": 3.2,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.27
+  },
+  "BR_CVM_002577": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "26c67f4afbde2e3baca2d884475cd75165f5f63ab66171bbe2de04ce911d2110",
+    "rows": 3630,
+    "seconds": 4.0,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.35
+  },
+  "BR_CVM_011398": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "82f905c2a5f50eb9f3636db30026a791be2f14cb7bbaeac8c7dff12ee669d8b2",
+    "rows": 3630,
+    "seconds": 4.3,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.6
+  },
+  "BR_CVM_017914": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "86e44621fb1ba08f31570138f0064506ee2839e3f233649132a6173f838f2980",
+    "rows": 2475,
+    "seconds": 2.9,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.54
+  },
+  "BR_CVM_011207": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "0df69370412a548d118539a269af23e2c6799d42d1659369c41bf4e72230dc5a",
+    "rows": 2750,
+    "seconds": 3.1,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.43
+  },
+  "BR_CVM_024058": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "ceba5a54765bdd65b84e7f1f7ad6a05bbd09a2df6343950b49aa64869e0b0719",
+    "rows": 2475,
+    "seconds": 2.5,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.3
+  },
+  "BR_CVM_014443": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "0e92d56d5d749bedb7df80d23ac96690b68630069bba10b28ce55717b9edc65a",
+    "rows": 3630,
+    "seconds": 3.7,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.31
+  },
+  "BR_CVM_004693": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "d606458c45ec3f25d04d932b39310166b5fc0945dc07682e13de4868bc86c70d",
+    "rows": 3630,
+    "seconds": 3.6,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.31
+  },
+  "BR_CVM_017639": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "1fc8691d5521188a49d684f3db9d2cfd615ce53a7e6342f70fa4d09a6887ebfe",
+    "rows": 2310,
+    "seconds": 2.6,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.38
+  },
+  "BR_CVM_015369": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "ebe8f8703c6e74c598be5f23af21cb6e51a6905a0fe582855fe1a832cba2298e",
+    "rows": 3630,
+    "seconds": 4.4,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.32
+  },
+  "BR_CVM_024112": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "6dd5c884775b9e71e95228748b778984579705661b0b4e84e647a8d023a7ffb5",
+    "rows": 2365,
+    "seconds": 2.8,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.52
+  },
+  "BR_CVM_024236": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "aa0df2b3198bfa8efb966b59d6d940e4cd42a2ece9918430bd717337d69d12c6",
+    "rows": 2365,
+    "seconds": 2.3,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.37
+  },
+  "BR_CVM_024260": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "d7bb939ebc833e2c1696c4e7ae8d5c4eb1507868ac388d932ab7886b693e94a5",
+    "rows": 2365,
+    "seconds": 2.1,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.48
+  },
+  "BR_CVM_024295": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "d609f8c1415010fe2dca2f31b9b5153ad5a031360673a12269c01ef0f0c09b1b",
+    "rows": 2365,
+    "seconds": 2.3,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.21
+  },
+  "BR_CVM_024317": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "b91dcdf70808d17a6b0b28c0168520d50ea1081e086fa2c743a0358fb9fc4c19",
+    "rows": 2365,
+    "seconds": 2.5,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.29
+  },
+  "BR_CVM_023035": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "945d328aec6c8282cb7a6bfba3f244f626f08ee47c4c1fa9c4501048ce04aa73",
+    "rows": 2310,
+    "seconds": 2.4,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.23
+  },
+  "BR_CVM_022608": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "b0250feca559c17b49a8f627b397113e56a9213a1f44b02bc2d151dc248b2261",
+    "rows": 3630,
+    "seconds": 4.3,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.43
+  },
+  "BR_CVM_011258": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "e1f3300fd7d697b0c68f809bbb94f524b61a2e5d2e30f8641475568b51025760",
+    "rows": 3630,
+    "seconds": 4.5,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.31
+  },
+  "BR_CVM_009040": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "11d8b4e4d04b88b9746738b97bdbbfd03369fa12617de10657e718e7bc13d785",
+    "rows": 2200,
+    "seconds": 2.1,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.5
+  },
+  "BR_CVM_022845": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "0bdfae6765911dce9b04fd284bce0e56f1e1c706ccf058bc546eef2b8de1a56b",
+    "rows": 2255,
+    "seconds": 2.0,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.51
+  },
+  "BR_CVM_024228": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "7bd3e92e0b5e9893d00f392b1dcbd58b41de45622a580bb4c7df855391198bfc",
+    "rows": 2255,
+    "seconds": 1.7,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.35
+  },
+  "BR_CVM_024171": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "91c0aa5aadad9274ab61b8a3c6c672a10e29e3661ac652f7b47edf650eb6bc50",
+    "rows": 2200,
+    "seconds": 2.3,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.28
+  },
+  "BR_CVM_016705": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "e62a4cf2bdfbd7e4fda02eefd1c4a073c52a719604f16904ab806cf1daa4f018",
+    "rows": 3520,
+    "seconds": 3.6,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.32
+  },
+  "BR_CVM_012530": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "79da7b13281a2f77b3a432505010c32a12dde55411fa37d9cd394c26f547a663",
+    "rows": 2090,
+    "seconds": 1.9,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.26
+  },
+  "BR_CVM_021300": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "87c57025ab0f12c8aef7a7c1f8262a864e5c2c135b07496ba8cf2970dbf5afc7",
+    "rows": 2090,
+    "seconds": 2.2,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.32
+  },
+  "BR_CVM_020621": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "e372122f71314743d4000ba1873b498ed99bd83a2c7c810ac1e76f3484f074a1",
+    "rows": 3630,
+    "seconds": 4.8,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.51
+  },
+  "BR_CVM_024392": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "323f808aef5690c2ce59f7a4bff62bbf386831a4e88971a01611e7b0070cb646",
+    "rows": 2145,
+    "seconds": 2.1,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.59
+  },
+  "BR_CVM_024627": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "1065c015406c5f483808658b3edec31840baad6818aaaee3e8d757872bda88a4",
+    "rows": 2145,
+    "seconds": 2.1,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.51
+  },
+  "BR_CVM_012319": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "c88be4c1fe65c38d5d74a4551be651b0211cce1f09a73df72add45e42c85a1ed",
+    "rows": 2640,
+    "seconds": 1.8,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.29
+  },
+  "BR_CVM_020044": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "cca34f0c9fc1733f360504a14a742160cca21860c76b764eece581604f01a144",
+    "rows": 3630,
+    "seconds": 3.8,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.46
+  },
+  "BR_CVM_010960": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "76d4ff9d2f54716bc99601aec46dd575aad30f11246c6002e89283d60993c9c5",
+    "rows": 2310,
+    "seconds": 2.3,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.31
+  },
+  "BR_CVM_014133": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "05d1747e443ff162d75a1bc06586d01e4c2593276a4b33c69b1b69b702cb4560",
+    "rows": 2035,
+    "seconds": 1.8,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.48
+  },
+  "BR_CVM_022500": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "6354e7ab09fdb09a08d9951a6d0569ca3a909fa22214e6f31fdf4c97a1e1345e",
+    "rows": 2035,
+    "seconds": 2.1,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.29
+  },
+  "BR_CVM_022551": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "880ebc0aa685a5b51e323232ab5622583dd7bd1680b8d8ef36d34d519b191b96",
+    "rows": 2035,
+    "seconds": 1.7,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.36
+  },
+  "BR_CVM_012793": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "8880a904c04401530fa01653dbcad4aa289ba4c2eb6d3ebb3dc49d7865ac51e5",
+    "rows": 1980,
+    "seconds": 1.6,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.37
+  },
+  "BR_CVM_004774": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "7cba83e010231efdfd7feb3fd4500404d9b7e67eafbeb3fb109deb38b61e232b",
+    "rows": 1980,
+    "seconds": 1.9,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.36
+  },
+  "BR_CVM_020141": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "6becd37f663217a172caf54654474340ddb3d9cd08635f21b7fb0a11eb76af3e",
+    "rows": 1925,
+    "seconds": 1.5,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.35
+  },
+  "BR_CVM_020842": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "b9cc57ae98180565c73ec885e612ec45afc376ce8ba294cdfdbfb13b740329c1",
+    "rows": 1925,
+    "seconds": 1.7,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.29
+  },
+  "BR_CVM_024694": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "923af274e90ce0cfac6df0fb77b79dcad6dbe79b3e67acd1246c9e3025fe435d",
+    "rows": 1925,
+    "seconds": 1.6,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.35
+  },
+  "BR_CVM_024716": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "fce6d85dc74e4e6f2667815faa660d7a246eeef5695f5edd837d603911467be0",
+    "rows": 1925,
+    "seconds": 1.7,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.34
+  },
+  "BR_CVM_024848": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "852f43b50912ee70c2e79e3f500243aaa05804df93cec301b4a7c48a1ccf4608",
+    "rows": 1925,
+    "seconds": 1.6,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.31
+  },
+  "BR_CVM_024902": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "b06e98f593306cb7747fc8b57652ae738ddaf6d090b48e28b981ffe06b151c8a",
+    "rows": 1925,
+    "seconds": 1.6,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.35
+  },
+  "BR_CVM_024910": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "3a9e78d75d7369379b3cb59090a93470798bf5afa86105b777cf0b99e4981427",
+    "rows": 1925,
+    "seconds": 1.7,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.35
+  },
+  "BR_CVM_024821": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "c18fbb18767714b872761461308dc1c5bb24b70d2df66cba677c88356a1955f4",
+    "rows": 1760,
+    "seconds": 1.5,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.37
+  },
+  "BR_CVM_008818": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "315b2bc6cbc99029435f090001366b971cc39b7d41220b381b4c51a65992aa8e",
+    "rows": 3630,
+    "seconds": 3.8,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.37
+  },
+  "BR_CVM_019313": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "61223bbf8f94c5abd7c8ef7c7491618e997b819b922d7a7883fc7a5e3a35944f",
+    "rows": 1870,
+    "seconds": 2.0,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.34
+  },
+  "BR_CVM_021482": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "aa41185e006b20bddd933e6a8093f11f8ef71a70db2ef8277657d9ce01aea066",
+    "rows": 1760,
+    "seconds": 1.6,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.62
+  },
+  "BR_CVM_024090": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "b924c2331a5a2b9bc74fc588cdc176e4abad95a6fc131295b7507914089df2b1",
+    "rows": 1815,
+    "seconds": 1.4,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.42
+  },
+  "BR_CVM_009415": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "63d2ae5ccbf8cc8accf451688f836badef365897169fed75b19aef9f0fd57a86",
+    "rows": 3630,
+    "seconds": 4.4,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.43
+  },
+  "BR_CVM_004782": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "406d89541378a38bda7f4ba65a2fa49251cf3c6ec091cdbd0bdaaccfcd3ef2b9",
+    "rows": 3630,
+    "seconds": 4.6,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.4
+  },
+  "BR_CVM_006629": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "1c4758231bd8703fbe9c7787cddb863dc46e1314807f6aac3bdc7518801bc64b",
+    "rows": 3630,
+    "seconds": 4.5,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.56
+  },
+  "BR_CVM_016616": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "16b9d70690ceb259fa6e9ea2ab45451f3705a2700be3fab3a498915b77630c45",
+    "rows": 3630,
+    "seconds": 4.1,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.56
+  },
+  "BR_CVM_014176": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "072012e2391f274904a5adf9dd251581857c41ca914bc38d9991b4f194413851",
+    "rows": 3630,
+    "seconds": 5.0,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.88
+  },
+  "BR_CVM_016861": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "2210677678c636e175726399e69550607b27d76511ae1805f53ce1f25a6d6b13",
+    "rows": 3630,
+    "seconds": 4.4,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.61
+  },
+  "BR_CVM_018597": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "26c8c413ff9948745b38a46f6f75207606a4100601e6f2e813804328c3f4f6e2",
+    "rows": 3630,
+    "seconds": 4.6,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.95
+  },
+  "BR_CVM_001570": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "60aa6aadb0f6efc207757dd348ec438f3387ddfb67bc3732b3d579da506d0d77",
+    "rows": 3630,
+    "seconds": 4.5,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.45
+  },
+  "BR_CVM_003050": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "d8556225d99a7a9ad1439afcd969f78387b6a7b43dc39078cdead0dca7fafe8c",
+    "rows": 3630,
+    "seconds": 4.9,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.83
+  },
+  "BR_CVM_009083": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "ded88c729ba7b91ec524203e7ab4fd3eaa799854af4c24450cedd9f9cc5046f5",
+    "rows": 3630,
+    "seconds": 4.3,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.47
+  },
+  "BR_CVM_011215": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "29ffd2fc1e3438b4cd3b3abf2a636cbc3f04ca9b56abbe7fec0607b3d5e84d4b",
+    "rows": 3630,
+    "seconds": 5.5,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.8
+  },
+  "BR_CVM_013854": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "9eeeb1df63e82d10451bbdd0872e56c727786f480105c661cd9b80314b12aacd",
+    "rows": 3630,
+    "seconds": 4.2,
+    "process_peak_gb": 3.25,
+    "task_peak_gb": 2.5
+  },
+  "BR_CVM_014362": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "01b4a599e08922b73f29b370fbff70a799cca7f452cad44a7e81b51bdbcc5bcc",
+    "rows": 3630,
+    "seconds": 5.6,
+    "process_peak_gb": 3.42,
+    "task_peak_gb": 3.3
+  },
+  "BR_CVM_014524": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "8a75e807cb105686b3236e0031819a3d74f6b10dbf2fa0b015903876ceb935d7",
+    "rows": 3630,
+    "seconds": 5.8,
+    "process_peak_gb": 3.47,
+    "task_peak_gb": 3.23
+  },
+  "BR_CVM_014605": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "c97de8f47239c76a1a49652a6c53abdfd12d8512792831a157cd5fc5b5c0d909",
+    "rows": 3630,
+    "seconds": 5.3,
+    "process_peak_gb": 3.42,
+    "task_peak_gb": 3.31
+  },
+  "BR_CVM_014869": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "3f9877953bdf73c64d157102439a02a9a1a2f32464d0a3b7fa5d091387677287",
+    "rows": 3630,
+    "seconds": 4.6,
+    "process_peak_gb": 3.47,
+    "task_peak_gb": 3.35
+  },
+  "BR_CVM_015636": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "94764588837f416ed02ebb03474c52fe2534c9fbe28cfe06c4a69246b5bde68d",
+    "rows": 3630,
+    "seconds": 4.2,
+    "process_peak_gb": 3.42,
+    "task_peak_gb": 2.9
+  },
+  "BR_CVM_017485": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "1b704d143c0e02da665ddb085deaee7387975effefbf4c90ed63ccfec75fef1e",
+    "rows": 3630,
+    "seconds": 5.0,
+    "process_peak_gb": 3.47,
+    "task_peak_gb": 3.07
+  },
+  "BR_CVM_018139": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "647a330f88439336eb643989b9cc981a476c1545ec3457d4f89c85b3a609d10c",
+    "rows": 3630,
+    "seconds": 5.5,
+    "process_peak_gb": 3.44,
+    "task_peak_gb": 3.26
+  },
+  "BR_CVM_018309": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "e83474651d7de25f3b2836f840a74378f55b9383ddc2ecadf4a3ffbda33327dc",
+    "rows": 3630,
+    "seconds": 4.3,
+    "process_peak_gb": 3.47,
+    "task_peak_gb": 2.98
+  },
+  "BR_CVM_018627": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "c1e940da6ac134a9dfc5b0ee3f5b7ac1a7b9e3799f8238408f8a11b2cacd2a99",
+    "rows": 3630,
+    "seconds": 4.1,
+    "process_peak_gb": 3.44,
+    "task_peak_gb": 3.3
+  },
+  "BR_CVM_020648": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "6d77322257e5be2c59cdcc40f6733675c4deb291a48376ca0321e88cfb172223",
+    "rows": 3630,
+    "seconds": 5.7,
+    "process_peak_gb": 3.47,
+    "task_peak_gb": 3.01
+  },
+  "BR_CVM_023485": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "b43ddb9a72a37d4d7ca26533718743f81e377b87e8e8cf7f1d003585e621003c",
+    "rows": 1705,
+    "seconds": 1.7,
+    "process_peak_gb": 3.47,
+    "task_peak_gb": 3.05
+  },
+  "BR_CVM_022179": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "4c3e53fbdd392aed12d0318810cc656167658b9689c3f57a9bb9f1e00003d073",
+    "rows": 3630,
+    "seconds": 5.5,
+    "process_peak_gb": 3.44,
+    "task_peak_gb": 2.65
+  },
+  "BR_CVM_025550": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "2d5299329414f2eb3ad72049c3812299c03ee1483dbd82acc148dccb81deb297",
+    "rows": 1705,
+    "seconds": 1.6,
+    "process_peak_gb": 3.47,
+    "task_peak_gb": 2.36
+  },
+  "BR_CVM_024805": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "683518437469d55e9761f8193c94aa58ef9276ed88f1378e2c691ef30dcd5760",
+    "rows": 1650,
+    "seconds": 1.5,
+    "process_peak_gb": 3.44,
+    "task_peak_gb": 2.66
+  },
+  "BR_CVM_024953": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "3bfe8f22e62354458cce7a2114f7703bee3963b24861f7e0b5076d9e53a4ab70",
+    "rows": 1705,
+    "seconds": 1.3,
+    "process_peak_gb": 3.47,
+    "task_peak_gb": 2.37
+  },
+  "BR_CVM_025003": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "3c534961148b3a1d568b4f1e2fa7aed17ef36267a919fd1647acf6a2d0247d9a",
+    "rows": 1705,
+    "seconds": 1.6,
+    "process_peak_gb": 3.44,
+    "task_peak_gb": 2.39
+  },
+  "BR_CVM_025038": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "4ee8cfd9b0cb37876ac5efe0b0150a3b224e7e461ba19dee566ad51f393c619c",
+    "rows": 1705,
+    "seconds": 1.5,
+    "process_peak_gb": 3.47,
+    "task_peak_gb": 2.34
+  },
+  "BR_CVM_025046": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "b51f339e15d3dae5143a881fff5cfcf00b8527b369771c806f61334cd13c7b80",
+    "rows": 1705,
+    "seconds": 1.2,
+    "process_peak_gb": 3.44,
+    "task_peak_gb": 2.41
+  },
+  "BR_CVM_025062": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "49dd0dafe458e83e1cbdf3ed8fe4ef3a68e8be431702910d0bcdd602d9a062e4",
+    "rows": 1705,
+    "seconds": 1.4,
+    "process_peak_gb": 3.47,
+    "task_peak_gb": 2.32
+  },
+  "BR_CVM_025119": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "23ba983d3fe3affe84a7d33ac75f56eec3cd713a392b63a68a93eeb7c978a6c9",
+    "rows": 1705,
+    "seconds": 1.2,
+    "process_peak_gb": 3.47,
+    "task_peak_gb": 2.32
+  },
+  "BR_CVM_025100": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "73cdde17d899885766757fb3eff8195be4457b7574d84895a55f6221399edf1b",
+    "rows": 1705,
+    "seconds": 1.5,
+    "process_peak_gb": 3.44,
+    "task_peak_gb": 2.35
+  },
+  "BR_CVM_025160": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "9e4607265be657e499d826ca1d90496849abb33509f16e313a1cb65e4233712d",
+    "rows": 1705,
+    "seconds": 1.4,
+    "process_peak_gb": 3.47,
+    "task_peak_gb": 2.31
+  },
+  "BR_CVM_025186": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "79fdfe392e65ec543dc28be57feb03c25234b813a77f7e2e9898084f180e5525",
+    "rows": 1705,
+    "seconds": 1.4,
+    "process_peak_gb": 3.44,
+    "task_peak_gb": 2.36
+  },
+  "BR_CVM_025208": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "b153490dcc21378e3befd5a7f186b6aeacb08a58e3df26d1e8e1d9033cc4d11a",
+    "rows": 1705,
+    "seconds": 1.2,
+    "process_peak_gb": 3.47,
+    "task_peak_gb": 2.32
+  },
+  "BR_CVM_025259": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "18804bae273a91e32139fe37cfb0819ba6a71b91dadd126731c172fe67f4e684",
+    "rows": 1705,
+    "seconds": 1.3,
+    "process_peak_gb": 3.44,
+    "task_peak_gb": 2.33
+  },
+  "BR_CVM_025275": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "1763e5bbf605913b6f2d031494b60cf848f63c16e2797e8aa71f1500b57e168c",
+    "rows": 1705,
+    "seconds": 1.4,
+    "process_peak_gb": 3.47,
+    "task_peak_gb": 2.37
+  },
+  "BR_CVM_025283": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "d523a75c4d84ccbe5df5407a48b807c5cc20deddaa52275cc9f785665ee277de",
+    "rows": 1705,
+    "seconds": 1.4,
+    "process_peak_gb": 3.44,
+    "task_peak_gb": 2.28
+  },
+  "BR_CVM_025330": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "1b08902dfcc35f4a8c0ecd1223cecce3fbf6748c431212ef2e98fbc6f3511c30",
+    "rows": 1705,
+    "seconds": 1.4,
+    "process_peak_gb": 3.44,
+    "task_peak_gb": 2.34
+  },
+  "BR_CVM_025291": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "874b31a9728522d0f15ea9d907392c11f9fd388fca25677a9b0bdf1c983cec97",
+    "rows": 1705,
+    "seconds": 1.8,
+    "process_peak_gb": 3.47,
+    "task_peak_gb": 2.4
+  },
+  "BR_CVM_025402": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "87154ff56dcf8f77505da2bb2e0a2616764cc168c58fe8388a1a48ac000499ab",
+    "rows": 1705,
+    "seconds": 1.2,
+    "process_peak_gb": 3.44,
+    "task_peak_gb": 2.25
+  },
+  "BR_CVM_025445": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "9dea2b1d5cfa33ea1c03690209b57a1afb26eaacf3084585f1c40c47fcacf3f9",
+    "rows": 1705,
+    "seconds": 1.3,
+    "process_peak_gb": 3.47,
+    "task_peak_gb": 2.36
+  },
+  "BR_CVM_025453": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "dc217af46839c47626f941345f8ec286a461f52c8ac73d3437142c3019ffdde3",
+    "rows": 1705,
+    "seconds": 1.3,
+    "process_peak_gb": 3.44,
+    "task_peak_gb": 2.19
+  },
+  "BR_CVM_025461": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "cc721c4a05b66849e9e9c5832723bf8f1f57be03e946409e4e575fc97d48b775",
+    "rows": 1705,
+    "seconds": 1.3,
+    "process_peak_gb": 3.47,
+    "task_peak_gb": 2.34
+  },
+  "BR_CVM_025534": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "a4e5d0b1ed0efe68365edfab8260f145dc01577b9b0142c72427df716b1ea7bd",
+    "rows": 1705,
+    "seconds": 1.2,
+    "process_peak_gb": 3.47,
+    "task_peak_gb": 2.27
+  },
+  "BR_CVM_025526": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "b7c6c6cc0b1b243066596aa48d038f6abb50e03496f7c42d42c74e7e84a3b085",
+    "rows": 1705,
+    "seconds": 1.4,
+    "process_peak_gb": 3.44,
+    "task_peak_gb": 2.16
+  },
+  "BR_CVM_025585": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "99270fb06d340dcba39f8c7071067501f14ab9f5b5b57e7114c088014cec7c07",
+    "rows": 1705,
+    "seconds": 1.1,
+    "process_peak_gb": 3.47,
+    "task_peak_gb": 2.26
+  },
+  "BR_CVM_025763": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "eb69d44f1af4d6d29011604f3549d277eb7f6352ac2cbf67895b7dbba7056072",
+    "rows": 1705,
+    "seconds": 1.5,
+    "process_peak_gb": 3.44,
+    "task_peak_gb": 2.18
+  },
+  "BR_CVM_025070": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "edcf0631dff0f86bbaf8346704248a30e3592a28043c646059d321d7fc0fec84",
+    "rows": 1650,
+    "seconds": 1.4,
+    "process_peak_gb": 3.44,
+    "task_peak_gb": 2.21
+  },
+  "BR_CVM_012262": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "a342f54ec4f9fb382fe1c4ae097b3ecdb4d80f82a0d351ab97c05ec1dd4538bb",
+    "rows": 1595,
+    "seconds": 1.3,
+    "process_peak_gb": 3.44,
+    "task_peak_gb": 2.19
+  },
+  "BR_CVM_015784": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "df8372362210756f280e0243e961a7d12b0430df8583dcc80fe97362de137845",
+    "rows": 3355,
+    "seconds": 3.6,
+    "process_peak_gb": 3.47,
+    "task_peak_gb": 2.31
+  },
+  "BR_CVM_025399": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "d3682f7fabf60def1afea8e986dd5b92df1712f4b0db567375c05f52ce0048fd",
+    "rows": 1650,
+    "seconds": 1.3,
+    "process_peak_gb": 3.44,
+    "task_peak_gb": 2.26
+  },
+  "BR_CVM_025232": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "b7c7a581db9fd381b887875c5801e058459cdc2961a1c224f588d74e131387a7",
+    "rows": 1705,
+    "seconds": 1.2,
+    "process_peak_gb": 3.47,
+    "task_peak_gb": 2.36
+  },
+  "BR_CVM_025500": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "a2d2a1869b37d4ff28e0010d419df6d2a7846f7c577d1b8fd2fb484e272976c5",
+    "rows": 1705,
+    "seconds": 1.1,
+    "process_peak_gb": 3.44,
+    "task_peak_gb": 2.15
+  },
+  "BR_CVM_025496": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "9c90c76a8865fadf650abf9e64a19986b281a71360ee447ce8a90383d9ce0be4",
+    "rows": 1595,
+    "seconds": 1.1,
+    "process_peak_gb": 3.47,
+    "task_peak_gb": 2.14
+  },
+  "BR_CVM_025917": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "aae7cb91cca22a3a3217fcb05bf2c3c49c7121c9d708539aceab6e94b596f875",
+    "rows": 1595,
+    "seconds": 0.9,
+    "process_peak_gb": 3.47,
+    "task_peak_gb": 2.11
+  },
+  "BR_CVM_025658": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "d9fbcd540f380ac8d01e95b5eddedc32a0b57d790d74e51a59895089b6dd06a7",
+    "rows": 1540,
+    "seconds": 1.5,
+    "process_peak_gb": 3.44,
+    "task_peak_gb": 2.02
+  },
+  "BR_CVM_024929": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "479cc884464b51f5ebcec7a4a8d3afb8d3abc556ace2a926b5211d300f911961",
+    "rows": 1925,
+    "seconds": 1.0,
+    "process_peak_gb": 3.47,
+    "task_peak_gb": 2.11
+  },
+  "BR_CVM_024783": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "150d4c901b8f08ca122bfda05e9cba52127d99c92cc51abe714cc31717e8a4ff",
+    "rows": 1485,
+    "seconds": 1.2,
+    "process_peak_gb": 3.44,
+    "task_peak_gb": 2.1
+  },
+  "BR_CVM_025836": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "4a204e7d0397027bfe5121f8aa4c48d6553ebdc5c38b28ebf02e4fa0ced8ebdf",
+    "rows": 1375,
+    "seconds": 0.9,
+    "process_peak_gb": 3.44,
+    "task_peak_gb": 2.2
+  },
+  "BR_CVM_020168": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "c0078df7ee32ebe669831322f3da56303c2a6b5567a375143742b2eef871f540",
+    "rows": 1925,
+    "seconds": 1.5,
+    "process_peak_gb": 3.47,
+    "task_peak_gb": 2.1
+  },
+  "BR_CVM_025780": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "86ec85d14c9d4af17216da196c6d2fa7a86c1e125832eafb2e367230c20a8e2e",
+    "rows": 1485,
+    "seconds": 1.0,
+    "process_peak_gb": 3.44,
+    "task_peak_gb": 2.15
+  },
+  "BR_CVM_013412": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "1ac401ce7e6d9e955d758446f49f64a7532a73466fc7cecc6d1bbdfd0accd760",
+    "rows": 1430,
+    "seconds": 1.3,
+    "process_peak_gb": 3.47,
+    "task_peak_gb": 2.15
+  },
+  "BR_CVM_020265": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "da431b03d8d1a21629db5f3058a3ab446ea5e5a42403c44ea1526e054dfd5d01",
+    "rows": 1430,
+    "seconds": 1.6,
+    "process_peak_gb": 3.44,
+    "task_peak_gb": 1.96
+  },
+  "BR_CVM_024961": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "5b1dae30b0ce2d3d29ed8387a14014a8977aa9d5827582fc691199a28da70e9c",
+    "rows": 1485,
+    "seconds": 1.5,
+    "process_peak_gb": 3.47,
+    "task_peak_gb": 2.05
+  },
+  "BR_CVM_025682": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "f95a1a3be16c25eb804458fb4a761553d46ae6d55e9b7228f0ed959aa80c57b2",
+    "rows": 1485,
+    "seconds": 1.4,
+    "process_peak_gb": 3.44,
+    "task_peak_gb": 2.08
+  },
+  "BR_CVM_025712": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "73ec0108126967c03c0be86dccb9d63c97b6462ee7b4955f7c72dc8afcfc39ad",
+    "rows": 1485,
+    "seconds": 1.2,
+    "process_peak_gb": 3.47,
+    "task_peak_gb": 1.94
+  },
+  "BR_CVM_025747": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "1c34e47b65cfbe5e2f5d542f8b70ab0e336e5017892cc626dabc2f9e6c497f3f",
+    "rows": 1485,
+    "seconds": 1.1,
+    "process_peak_gb": 3.44,
+    "task_peak_gb": 1.97
+  },
+  "BR_CVM_025879": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "7325889ed198f98d4380393e727e4ea4f31be9942092a6663bfb7abf45e957cb",
+    "rows": 1485,
+    "seconds": 1.2,
+    "process_peak_gb": 3.47,
+    "task_peak_gb": 1.89
+  },
+  "BR_CVM_025895": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "2ddc392852b266432f279336de7239f54ef5b3478b479b5e6271172d2b23546b",
+    "rows": 1485,
+    "seconds": 1.5,
+    "process_peak_gb": 3.44,
+    "task_peak_gb": 1.96
+  },
+  "BR_CVM_025984": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "33afbd73ed8866f1d954059936dfa9ee46697044626fc32e6c7cdeb04f84f2f4",
+    "rows": 1485,
+    "seconds": 1.5,
+    "process_peak_gb": 3.47,
+    "task_peak_gb": 1.88
+  },
+  "BR_CVM_026026": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "9c22e26400a869a0dd40e439b332c059b30187b4dd65c9fec60ca214e53e7b42",
+    "rows": 1485,
+    "seconds": 1.2,
+    "process_peak_gb": 3.44,
+    "task_peak_gb": 1.94
+  },
+  "BR_CVM_026034": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "362789185d50098040e4dda33b0ebff5c54397fea45d7c4464681bfff6660f6c",
+    "rows": 1485,
+    "seconds": 1.2,
+    "process_peak_gb": 3.47,
+    "task_peak_gb": 1.85
+  },
+  "BR_CVM_026050": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "7ac7f4ea7c9a30b38881525e66f0907e3e5deb1d07acfae21e685d00cd8075eb",
+    "rows": 1485,
+    "seconds": 1.1,
+    "process_peak_gb": 3.44,
+    "task_peak_gb": 1.91
+  },
+  "BR_CVM_026077": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "ab048e3c8cd8953abefc93f4b758a0bce34aed7e2ed4c28fa4caa01e65077552",
+    "rows": 1430,
+    "seconds": 1.4,
+    "process_peak_gb": 3.47,
+    "task_peak_gb": 1.87
+  },
+  "BR_CVM_026123": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "d628d14ba36d857d2bcb642735de9de9e2f19d2ca5f59ede823ef5e481192099",
+    "rows": 1485,
+    "seconds": 1.4,
+    "process_peak_gb": 3.44,
+    "task_peak_gb": 1.9
+  },
+  "BR_CVM_025640": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "77a685cf8334bc60b72810da5da2d957d25d28d57e95b92dfa458c4ad9e29361",
+    "rows": 1595,
+    "seconds": 1.5,
+    "process_peak_gb": 3.47,
+    "task_peak_gb": 1.83
+  },
+  "BR_CVM_026000": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "4523c73322e3c2db87b464f4b3d2bf084ba2db590b616c6e06d2c8d7e108117d",
+    "rows": 1430,
+    "seconds": 1.1,
+    "process_peak_gb": 3.47,
+    "task_peak_gb": 1.81
+  },
+  "BR_CVM_026620": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "6708889b83ec23d969948ad5e02486bca8e8fc574eb493e80e8e9e5651031a9e",
+    "rows": 1430,
+    "seconds": 1.1,
+    "process_peak_gb": 3.47,
+    "task_peak_gb": 1.78
+  },
+  "BR_CVM_008605": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "f6dbf9727efda07fec49065d9d3a5a894309e107a9e18f79f145ac02b7a7456c",
+    "rows": 2860,
+    "seconds": 3.5,
+    "process_peak_gb": 3.44,
+    "task_peak_gb": 2.05
+  },
+  "BR_CVM_025089": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "201cfe5991c64bc3a135303149b67e070eb609ed1e3701638e0502b06a6a42c6",
+    "rows": 1650,
+    "seconds": 1.1,
+    "process_peak_gb": 3.47,
+    "task_peak_gb": 1.85
+  },
+  "BR_CVM_022136": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "613e63ea4de0fae3f87a11253f57342bf2a7bb6b9f087e49b93d90d6c393b698",
+    "rows": 1430,
+    "seconds": 0.9,
+    "process_peak_gb": 3.44,
+    "task_peak_gb": 2.36
+  },
+  "BR_CVM_025569": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "549c93dd3af5e9c28814ca9c69e2ee6697a4f6ac5d25bccecbddf00d7fa9890c",
+    "rows": 1430,
+    "seconds": 1.0,
+    "process_peak_gb": 3.47,
+    "task_peak_gb": 1.79
+  },
+  "BR_CVM_025704": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "3af446856f1b4fc2900a933b707d256d6a11074f5903fd87632ebc67c33aeaeb",
+    "rows": 1705,
+    "seconds": 1.1,
+    "process_peak_gb": 3.44,
+    "task_peak_gb": 2.11
+  },
+  "BR_CVM_025690": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "f66a3251261f72d770bc48549894dba415797be449441e04835d3796e45adf84",
+    "rows": 1485,
+    "seconds": 1.1,
+    "process_peak_gb": 3.47,
+    "task_peak_gb": 1.77
+  },
+  "BR_CVM_019917": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "f6a2c8c11a7016b83fc3a2a026478a58325d8476ac47feeaadf0a4126486c02a",
+    "rows": 1320,
+    "seconds": 1.5,
+    "process_peak_gb": 3.44,
+    "task_peak_gb": 1.93
+  },
+  "BR_CVM_026247": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "4f114ddeb72a3a049cfcfca5efc48eef55fba719432899ba5926bca2a428793c",
+    "rows": 1320,
+    "seconds": 1.3,
+    "process_peak_gb": 3.47,
+    "task_peak_gb": 1.79
+  },
+  "BR_CVM_026441": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "6564c534e71744c3bc87013455ec3bc38740b0e07c22efe74939b50fbb51f1d4",
+    "rows": 1375,
+    "seconds": 1.1,
+    "process_peak_gb": 3.44,
+    "task_peak_gb": 1.92
+  },
+  "BR_CVM_025950": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "7ddc2d52a0a7d19f1c0c42f2d9d3ffd0976548ccf4e0a33ebdc0f4133ee82864",
+    "rows": 1485,
+    "seconds": 1.1,
+    "process_peak_gb": 3.47,
+    "task_peak_gb": 1.84
+  },
+  "BR_CVM_026069": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "e9cb48832b20a7b17aabbd8bf85b70ef40a7bee2b3ecfeebd143a27165b6932c",
+    "rows": 1375,
+    "seconds": 0.9,
+    "process_peak_gb": 3.47,
+    "task_peak_gb": 1.85
+  },
+  "BR_CVM_004359": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "4c83940ab95c1fa50c48935b20dd81b2dbeb899b73f84a57a78c4e4c24e87211",
+    "rows": 2255,
+    "seconds": 1.9,
+    "process_peak_gb": 3.44,
+    "task_peak_gb": 1.89
+  },
+  "BR_CVM_024252": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "1f64db48cfbf3853e0493155d2381e324fd8c5e07f8e3cf798885ff9a6c9a99f",
+    "rows": 1265,
+    "seconds": 0.8,
+    "process_peak_gb": 3.47,
+    "task_peak_gb": 1.8
+  },
+  "BR_CVM_025011": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "33e8d0d6988104d3ffe45fffdd7d0fa213fedf91c08b0fcf566282d146ecf830",
+    "rows": 1210,
+    "seconds": 0.8,
+    "process_peak_gb": 3.44,
+    "task_peak_gb": 1.93
+  },
+  "BR_CVM_026093": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "b94e55b740c8269f6ca32daca76d93f4c9f010590fafbc6530257ef51a966926",
+    "rows": 1210,
+    "seconds": 0.8,
+    "process_peak_gb": 3.47,
+    "task_peak_gb": 1.82
+  },
+  "BR_CVM_022772": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "d23640ac6932b00cd0062282db7d26f61bb8eba02c7fe9773dec822108c7b1b8",
+    "rows": 1155,
+    "seconds": 0.9,
+    "process_peak_gb": 3.44,
+    "task_peak_gb": 1.95
+  },
+  "BR_CVM_025372": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "d3d4c0c06dd83159eeb5ebd068ef59b670366883cffb740decc7f66cea6b246c",
+    "rows": 1705,
+    "seconds": 1.1,
+    "process_peak_gb": 3.47,
+    "task_peak_gb": 1.81
+  },
+  "BR_CVM_008117": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "0414abf395ef4b168eecd5d356dda8ea9aab26df5f1bd13ed1a3db28791c8ee9",
+    "rows": 1980,
+    "seconds": 1.3,
+    "process_peak_gb": 3.44,
+    "task_peak_gb": 1.92
+  },
+  "BR_CVM_023140": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "1ccb9d9c65d58cbf9debf98eec97e5720fabd604c17b2c7e89879931bd037e49",
+    "rows": 1210,
+    "seconds": 0.8,
+    "process_peak_gb": 3.44,
+    "task_peak_gb": 1.92
+  },
+  "BR_CVM_021946": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "b21109680db059f9db0a63ee38aedb2ae890c4d4ec04c877667d5d4c68b4f272",
+    "rows": 1980,
+    "seconds": 1.6,
+    "process_peak_gb": 3.47,
+    "task_peak_gb": 1.84
+  },
+  "BR_CVM_025135": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "9de52410be5d3c87ae0400d342b26dde20ba408a4793c833205728285095c9c0",
+    "rows": 1265,
+    "seconds": 0.8,
+    "process_peak_gb": 3.44,
+    "task_peak_gb": 1.95
+  },
+  "BR_CVM_006017": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "ce138f51598c14bcb6e164c179393df5feba5605ec96b893f1a6e8a5c56a1e74",
+    "rows": 1925,
+    "seconds": 1.5,
+    "process_peak_gb": 3.47,
+    "task_peak_gb": 1.86
+  },
+  "BR_CVM_020150": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "24584e8b55b73c87cb9056e660f5408f1251507f8ec7c144c45da5b77a921e4e",
+    "rows": 1705,
+    "seconds": 1.2,
+    "process_peak_gb": 3.44,
+    "task_peak_gb": 1.89
+  },
+  "BR_CVM_025518": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "3441cf358dee76d21d3304fac75484b4fb8482876556bfb5488d8010d5a4bbf4",
+    "rows": 1705,
+    "seconds": 1.1,
+    "process_peak_gb": 3.47,
+    "task_peak_gb": 1.86
+  },
+  "BR_CVM_001970": {
+    "signature": "35d929e05c568c412bd086504d9a13293395427b021739caa958e1d31d5d8c17",
+    "hash": "7e1943d1c16730c97d3fe84e20cbd61fbe39c63a35afb7dbe8162242705eb6da",
+    "rows": 1485,
+    "seconds": 1.0,
+    "process_peak_gb": 3.44,
+    "task_peak_gb": 1.89
+  }
+}

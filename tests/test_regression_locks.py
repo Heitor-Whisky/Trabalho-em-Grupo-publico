@@ -13,7 +13,8 @@ import polars as pl
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-LOCKS = [("base_v11_3_1", "examples/prepare_didactic_panel_v11_3_1.json", "data/exports/mestrado_didatico_v11_3_1_20261016"),
+LOCKS = [("base_v11_4", "examples/prepare_didactic_panel_v11_4.json", "data/exports/mestrado_didatico_v11_4_20261016"),
+         ("base_v11_3_1", "examples/prepare_didactic_panel_v11_3_1.json", "data/exports/mestrado_didatico_v11_3_1_20261016"),
          ("base_v11_3", "examples/prepare_didactic_panel_v11_3.json", "data/exports/mestrado_didatico_v11_3_20261006")]
 FORMATIONS = [("formacao_v11_2", "data/audits/formacao_v11_2_20261005/formacao_v11_2.json", "data/audits/formacao_v11_2_20261005/resultado")]
 slow = pytest.mark.skipif(os.environ.get("MARKETDATA_RUN_SLOW") != "1", reason="trava lenta: defina MARKETDATA_RUN_SLOW=1")

@@ -1,0 +1,5 @@
+Medição do item A9 (16/10/2026): sha256 de data/audits/v11_2_20261005/pit/reintegrado/analytical_long.parquet (1,90 GB), duas passadas de cada.
+  laço atual (blocos de 64 KB):    1,03 s e 1,38 s
+  hashlib.file_digest:             0,97 s e 1,27 s
+  blocos de 1 MB:                  1,65 s e 1,69 s
+Conclusão: o custo é o próprio SHA-256 (cerca de 1,5 GB/s); trocar a leitura ganha cerca de 6%. A mudança não foi feita.

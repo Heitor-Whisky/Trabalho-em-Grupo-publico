@@ -1,0 +1,168 @@
+{
+  "rotulo": "antes_2",
+  "codigo": "C:\\motor_execucoes\\codigo_anterior\\marketdata",
+  "medicoes": [
+    {
+      "rodada": "pit",
+      "etapa": "basic",
+      "companhia": "BR_CVM_009512",
+      "repeticao": 0,
+      "observacoes": 62,
+      "registros": 3410,
+      "segundos": 4.55
+    },
+    {
+      "rodada": "pit",
+      "etapa": "basic",
+      "companhia": "BR_CVM_000094",
+      "repeticao": 0,
+      "observacoes": 62,
+      "registros": 3410,
+      "segundos": 3.85
+    },
+    {
+      "rodada": "pit",
+      "etapa": "basic",
+      "companhia": "BR_CVM_021393",
+      "repeticao": 0,
+      "observacoes": 62,
+      "registros": 3410,
+      "segundos": 5.29
+    },
+    {
+      "rodada": "pit",
+      "etapa": "legacy",
+      "companhia": "BR_CVM_009512",
+      "repeticao": 0,
+      "observacoes": 62,
+      "registros": 4092,
+      "segundos": 7.15
+    },
+    {
+      "rodada": "pit",
+      "etapa": "legacy",
+      "companhia": "BR_CVM_000094",
+      "repeticao": 0,
+      "observacoes": 62,
+      "registros": 4092,
+      "segundos": 6.55
+    },
+    {
+      "rodada": "pit",
+      "etapa": "legacy",
+      "companhia": "BR_CVM_021393",
+      "repeticao": 0,
+      "observacoes": 62,
+      "registros": 4092,
+      "segundos": 5.39
+    },
+    {
+      "rodada": "pit",
+      "etapa": "current",
+      "companhia": "BR_CVM_009512",
+      "repeticao": 0,
+      "observacoes": 62,
+      "registros": 5642,
+      "segundos": 14.27
+    },
+    {
+      "rodada": "pit",
+      "etapa": "current",
+      "companhia": "BR_CVM_000094",
+      "repeticao": 0,
+      "observacoes": 62,
+      "registros": 5642,
+      "segundos": 14.23
+    },
+    {
+      "rodada": "pit",
+      "etapa": "current",
+      "companhia": "BR_CVM_021393",
+      "repeticao": 0,
+      "observacoes": 62,
+      "registros": 5642,
+      "segundos": 9.8
+    },
+    {
+      "rodada": "restated",
+      "etapa": "basic",
+      "companhia": "BR_CVM_009512",
+      "repeticao": 0,
+      "observacoes": 66,
+      "registros": 3630,
+      "segundos": 6.34
+    },
+    {
+      "rodada": "restated",
+      "etapa": "basic",
+      "companhia": "BR_CVM_000094",
+      "repeticao": 0,
+      "observacoes": 66,
+      "registros": 3630,
+      "segundos": 5.68
+    },
+    {
+      "rodada": "restated",
+      "etapa": "basic",
+      "companhia": "BR_CVM_021393",
+      "repeticao": 0,
+      "observacoes": 66,
+      "registros": 3630,
+      "segundos": 7.44
+    },
+    {
+      "rodada": "restated",
+      "etapa": "legacy",
+      "companhia": "BR_CVM_009512",
+      "repeticao": 0,
+      "observacoes": 66,
+      "registros": 4356,
+      "segundos": 10.57
+    },
+    {
+      "rodada": "restated",
+      "etapa": "legacy",
+      "companhia": "BR_CVM_000094",
+      "repeticao": 0,
+      "observacoes": 66,
+      "registros": 4356,
+      "segundos": 9.81
+    },
+    {
+      "rodada": "restated",
+      "etapa": "legacy",
+      "companhia": "BR_CVM_021393",
+      "repeticao": 0,
+      "observacoes": 66,
+      "registros": 4356,
+      "segundos": 7.82
+    },
+    {
+      "rodada": "restated",
+      "etapa": "current",
+      "companhia": "BR_CVM_009512",
+      "repeticao": 0,
+      "observacoes": 66,
+      "registros": 6006,
+      "segundos": 23.49
+    },
+    {
+      "rodada": "restated",
+      "etapa": "current",
+      "companhia": "BR_CVM_000094",
+      "repeticao": 0,
+      "observacoes": 66,
+      "registros": 6006,
+      "segundos": 22.35
+    },
+    {
+      "rodada": "restated",
+      "etapa": "current",
+      "companhia": "BR_CVM_021393",
+      "repeticao": 0,
+      "observacoes": 66,
+      "registros": 6006,
+      "segundos": 14.5
+    }
+  ]
+}

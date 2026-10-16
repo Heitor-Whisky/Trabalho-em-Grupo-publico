@@ -1,0 +1,168 @@
+{
+  "rotulo": "depois_2",
+  "codigo": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\marketdata",
+  "medicoes": [
+    {
+      "rodada": "pit",
+      "etapa": "basic",
+      "companhia": "BR_CVM_009512",
+      "repeticao": 0,
+      "observacoes": 62,
+      "registros": 3410,
+      "segundos": 4.39
+    },
+    {
+      "rodada": "pit",
+      "etapa": "basic",
+      "companhia": "BR_CVM_000094",
+      "repeticao": 0,
+      "observacoes": 62,
+      "registros": 3410,
+      "segundos": 3.67
+    },
+    {
+      "rodada": "pit",
+      "etapa": "basic",
+      "companhia": "BR_CVM_021393",
+      "repeticao": 0,
+      "observacoes": 62,
+      "registros": 3410,
+      "segundos": 4.08
+    },
+    {
+      "rodada": "pit",
+      "etapa": "legacy",
+      "companhia": "BR_CVM_009512",
+      "repeticao": 0,
+      "observacoes": 62,
+      "registros": 4092,
+      "segundos": 5.24
+    },
+    {
+      "rodada": "pit",
+      "etapa": "legacy",
+      "companhia": "BR_CVM_000094",
+      "repeticao": 0,
+      "observacoes": 62,
+      "registros": 4092,
+      "segundos": 4.42
+    },
+    {
+      "rodada": "pit",
+      "etapa": "legacy",
+      "companhia": "BR_CVM_021393",
+      "repeticao": 0,
+      "observacoes": 62,
+      "registros": 4092,
+      "segundos": 3.76
+    },
+    {
+      "rodada": "pit",
+      "etapa": "current",
+      "companhia": "BR_CVM_009512",
+      "repeticao": 0,
+      "observacoes": 62,
+      "registros": 5642,
+      "segundos": 10.4
+    },
+    {
+      "rodada": "pit",
+      "etapa": "current",
+      "companhia": "BR_CVM_000094",
+      "repeticao": 0,
+      "observacoes": 62,
+      "registros": 5642,
+      "segundos": 9.45
+    },
+    {
+      "rodada": "pit",
+      "etapa": "current",
+      "companhia": "BR_CVM_021393",
+      "repeticao": 0,
+      "observacoes": 62,
+      "registros": 5642,
+      "segundos": 6.98
+    },
+    {
+      "rodada": "restated",
+      "etapa": "basic",
+      "companhia": "BR_CVM_009512",
+      "repeticao": 0,
+      "observacoes": 66,
+      "registros": 3630,
+      "segundos": 4.99
+    },
+    {
+      "rodada": "restated",
+      "etapa": "basic",
+      "companhia": "BR_CVM_000094",
+      "repeticao": 0,
+      "observacoes": 66,
+      "registros": 3630,
+      "segundos": 4.35
+    },
+    {
+      "rodada": "restated",
+      "etapa": "basic",
+      "companhia": "BR_CVM_021393",
+      "repeticao": 0,
+      "observacoes": 66,
+      "registros": 3630,
+      "segundos": 5.3
+    },
+    {
+      "rodada": "restated",
+      "etapa": "legacy",
+      "companhia": "BR_CVM_009512",
+      "repeticao": 0,
+      "observacoes": 66,
+      "registros": 4356,
+      "segundos": 6.6
+    },
+    {
+      "rodada": "restated",
+      "etapa": "legacy",
+      "companhia": "BR_CVM_000094",
+      "repeticao": 0,
+      "observacoes": 66,
+      "registros": 4356,
+      "segundos": 5.88
+    },
+    {
+      "rodada": "restated",
+      "etapa": "legacy",
+      "companhia": "BR_CVM_021393",
+      "repeticao": 0,
+      "observacoes": 66,
+      "registros": 4356,
+      "segundos": 4.95
+    },
+    {
+      "rodada": "restated",
+      "etapa": "current",
+      "companhia": "BR_CVM_009512",
+      "repeticao": 0,
+      "observacoes": 66,
+      "registros": 6006,
+      "segundos": 14.52
+    },
+    {
+      "rodada": "restated",
+      "etapa": "current",
+      "companhia": "BR_CVM_000094",
+      "repeticao": 0,
+      "observacoes": 66,
+      "registros": 6006,
+      "segundos": 13.74
+    },
+    {
+      "rodada": "restated",
+      "etapa": "current",
+      "companhia": "BR_CVM_021393",
+      "repeticao": 0,
+      "observacoes": 66,
+      "registros": 6006,
+      "segundos": 8.49
+    }
+  ]
+}

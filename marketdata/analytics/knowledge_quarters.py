@@ -236,10 +236,11 @@ class KnowledgeQuarters:
         """Require positive period-bridge evidence for multi-document flows."""
         if mapping['kind'] != 'flow':
             return result
-        from marketdata.analytics.accounting_basis import AccountingBasis
+        from marketdata.analytics.accounting_basis import AccountingBasis, matching_rows
         key = mapping['variable']
         if key not in self.basis_cache:
-            self.basis_cache[key] = AccountingBasis(self.history, mapping, self.tolerance,
+            # The basis keeps only the history rows that match the mapping, in order: give it those rows.
+            self.basis_cache[key] = AccountingBasis(matching_rows(self, 'history', mapping), mapping, self.tolerance,
                 self.precision_evidence, self.cutoff, self.comparability_policy.settings.get('comparison_allowance'),
                 statement_order=self.latest_known, rows_normalized=True)
         reasons, evidence = self.basis_cache[key].check(set().union(*(c.origins for c in cells)))

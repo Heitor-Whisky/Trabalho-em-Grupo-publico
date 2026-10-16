@@ -2,7 +2,7 @@
 import argparse
 import hashlib
 import json
-from concurrent.futures import ProcessPoolExecutor, as_completed
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import polars as pl
@@ -52,6 +52,38 @@ def _save_partition(destination, result, company):
     return rows
 
 
+class _TaskPeak:
+    """Largest resident memory of this process while one task runs (sampled; the process peak only grows across tasks)."""
+    def __init__(self, interval=0.2):
+        self.interval, self.peak, self._stop = interval, 0, None
+
+    def __enter__(self):
+        import threading
+        try:
+            import psutil
+            process = psutil.Process()
+        except Exception:
+            return self
+        self._stop = threading.Event()
+        def sample():
+            while True:
+                self.peak = max(self.peak, process.memory_info().rss)
+                if self._stop.wait(self.interval):
+                    break
+        self._thread = threading.Thread(target=sample, daemon=True)
+        self._thread.start()
+        return self
+
+    def __exit__(self, *exc):
+        if self._stop is not None:
+            self._stop.set()
+            self._thread.join()
+
+    @property
+    def gb(self):
+        return round(self.peak / 1e9, 2) if self._stop is not None else None
+
+
 def _process_peak_gb():
     try:
         import psutil
@@ -65,16 +97,41 @@ def _company_partition(engine, config, accounts, documents, company, destination
     import time
     started=time.perf_counter()
     service=_service(engine,config,preserve_source)
-    docs=pl.scan_parquet(documents).filter(pl.col('company_id')==company).collect().to_dicts()
-    if not docs:raise ValueError('No document metadata for selected company '+company)
-    rows=pl.scan_parquet(accounts).filter(pl.col('company_id')==company).collect().to_dicts()
-    result=[]
-    for obs in getattr(service, "select_observations", service.observations)(docs):result.extend(service.transform(rows,docs,obs))
-    count=_save_partition(destination,result,company)
+    with _TaskPeak() as peak:
+        docs=pl.scan_parquet(documents).filter(pl.col('company_id')==company).collect().to_dicts()
+        if not docs:raise ValueError('No document metadata for selected company '+company)
+        rows=pl.scan_parquet(accounts).filter(pl.col('company_id')==company).collect().to_dicts()
+        result=[]
+        for obs in getattr(service, "select_observations", service.observations)(docs):result.extend(service.transform(rows,docs,obs))
+        count=_save_partition(destination,result,company)
+        del result,rows
     dest=Path(destination)
-    # seconds and the process peak (so far) are diagnostics, outside the stage signature.
+    # seconds and the peaks (this task; the process so far) are diagnostics, outside the stage signature.
     return company,{'signature':stage_signature,'hash':compute_file_sha256(dest),'rows':count,
-                    'seconds':round(time.perf_counter()-started,1),'process_peak_gb':_process_peak_gb()}
+                    'seconds':round(time.perf_counter()-started,1),'process_peak_gb':_process_peak_gb(),'task_peak_gb':peak.gb}
+
+
+def _schedule(cfg, stage_name, accounts, pending):
+    """Pending (company, destination) pairs heaviest first, their weights and the memory budget.
+
+    Weight of a company: its task peak in a previous run (``memory_weights``: that run's regeneration folder, read from
+    <folder>/<stage>/regeneration_checkpoints.json) or, when absent, ``memory_factor`` GB per million account rows of the
+    stage. Without ``memory_budget_gb`` only the order changes (largest first, so the long companies do not end the stage
+    alone); with it, a company starts only while the summed weights of the running ones fit. Neither changes any output,
+    only the order in which companies complete."""
+    counts = dict(pl.scan_parquet(accounts).group_by('company_id').len().collect().iter_rows())
+    peaks = {}
+    if cfg.get('memory_weights'):
+        path = Path(cfg['memory_weights']) / stage_name / 'regeneration_checkpoints.json'
+        if path.exists():
+            peaks = {c: r['task_peak_gb'] for c, r in json.loads(path.read_text()).items() if r.get('task_peak_gb')}
+    budget = cfg.get('memory_budget_gb')
+    factor = cfg.get('memory_factor')
+    if budget is not None and factor is None and not peaks:
+        raise ValueError('memory_budget_gb requires memory_weights or memory_factor')
+    weight = lambda company: peaks.get(company, float(factor or 0) * counts.get(company, 0) / 1e6)
+    ordered = sorted(pending, key=lambda item: (-weight(item[0]), -counts.get(item[0], 0)))
+    return ordered, [weight(c) for c, _ in ordered], (float(budget) if budget is not None else None)
 
 
 def signature(payload):
@@ -193,11 +250,13 @@ def regenerate(config_path, policy_path=None, scope_policy_path=None):
             if n % 10 == 0 or n == len(selected):
                 print(name, n, '/', len(selected), flush=True)
         if pending:
-            with ProcessPoolExecutor(max_workers=workers) as executor:
-                tasks=[executor.submit(_company_partition,stage['engine'],active_config,stage['accounts'],cfg['documents'],company,str(dest),stage_signature,
+            from marketdata.services.bounded_pool import run_bounded
+            pending,weights,budget=_schedule(cfg,name,stage['accounts'],pending)
+            tasks=[(stage['engine'],active_config,stage['accounts'],cfg['documents'],company,str(dest),stage_signature,
                     str(root/stage['preserve_stage']/'companies'/(company+'.parquet')) if settings.get('preserve_variables') else None) for company,dest in pending]
-                for n,future in enumerate(as_completed(tasks),1):
-                    company,receipt=future.result();state[company]=receipt;dump(checkpoint,state)
+            with ProcessPoolExecutor(max_workers=workers) as executor:
+                for n,(_,(company,receipt)) in enumerate(run_bounded(executor,_company_partition,tasks,weights,budget),1):
+                    state[company]=receipt;dump(checkpoint,state)
                     print(name,n+reused,'/',len(selected),company,flush=True)
         dest = root / name / 'full_fundamentals.parquet'
         # Lazy concatenation avoids holding all detailed lineage in RAM.

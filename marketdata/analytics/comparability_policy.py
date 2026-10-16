@@ -71,7 +71,8 @@ class ComparabilityPolicy:
             return reasons, evidence | {'continuity_not_applied': 'scoped_issue_cannot_be_bypassed_by_alternative_route',
                                         'scoped_documentary_issues': issues}
         origins = set().union(*(c.origins for c in cells))
-        selected = [r for r in engine.history if r['canonical_id'] in origins]
+        from marketdata.analytics.accounting_basis import rows_with_origins
+        selected = rows_with_origins(engine, 'history', origins)
         operand_periods = {(r['start_date'], r['end_date']) for r in selected}
         active_periods = operand_periods | {(result.calculation.get('window_start'), result.calculation.get('window_end'))}
         operand_revisions = [rev for rev in evidence.get('revisions', []) if tuple(rev['period']) in active_periods]
@@ -141,7 +142,7 @@ class ComparabilityPolicy:
             if any(c.value is None or c.reasons for c in parts):
                 continue
             check_origins = set().union(*(c.origins for c in parts))
-            check_docs = {r['document_key'] for r in engine.history if r['canonical_id'] in check_origins}
+            check_docs = {r['document_key'] for r in rows_with_origins(engine, 'history', check_origins)}
             if not check_docs.issubset(used_docs) or len(set().union(*(c.signatures for c in parts))) != 1:
                 continue
             # A subtraction not used by this result must not invalidate its
@@ -256,7 +257,8 @@ def result_metadata(cell, engine):
     if scope and scope['inherited']:
         assumption = {**scope, 'not_performed': scope['not_performed']}
         hypotheses[json.dumps(assumption, sort_keys=True)] = assumption
-    documents = sorted({r['document_key'] for r in engine.history if r['canonical_id'] in cell.origins}
+    from marketdata.analytics.accounting_basis import rows_with_origins
+    documents = sorted({r['document_key'] for r in rows_with_origins(engine, 'history', cell.origins)}
                        | {n['document'] for n in nodes if n.get('method') == 'externally_disclosed_exact_period'})
     if cell.value is None:
         kind = 'unavailable'

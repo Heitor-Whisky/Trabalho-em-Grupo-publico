@@ -179,8 +179,13 @@ class QuarterlyResearch:
             self.control_index={r['canonical_id']:r for r in controlled.to_dicts()}
 
     def controlled_rows(self, rows):
-        rows=[r|self.control_index.get(r['canonical_id'],{}) for r in rows] if self.control_index else rows
-        return self.documentary_metadata.attach(self.documentary_accounts.augment(rows))
+        # Every observation of a company passes the same row list: the controlled rows are built once per list
+        # and each call gets fresh copies of them, as each call got fresh rows before (callers may modify their rows).
+        cached=self.__dict__.get('_controlled_rows')
+        if cached is None or cached[0] is not rows:
+            built=[r|self.control_index.get(r['canonical_id'],{}) for r in rows] if self.control_index else rows
+            cached=self._controlled_rows=(rows,self.documentary_metadata.attach(self.documentary_accounts.augment(built)))
+        return [r.copy() for r in cached[1]]
 
     def prepare(self):
         paths = sorted((self.source / "accounting_released").glob("*.parquet"))

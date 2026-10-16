@@ -96,7 +96,7 @@ def code_signature(*modules: str) -> str:
     return hashlib.sha256("\n".join(f"{k} {v}" for k, v in sorted(identity.items())).encode()).hexdigest()
 
 
-def without_run_settings(config: dict, keys: Iterable[str] = ("workers", "memory_budget_gb", "memory_factor")) -> dict:
+def without_run_settings(config: dict, keys: Iterable[str] = ("workers", "memory_budget_gb", "memory_factor", "memory_weights")) -> dict:
     """Configuration without the execution settings that do not change results (top level and the 'integration' block)."""
     drop = set(keys)
     clean = {k: v for k, v in config.items() if k not in drop}
