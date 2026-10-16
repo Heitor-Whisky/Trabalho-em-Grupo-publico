@@ -75,7 +75,10 @@ Os valores estão em [motor_antes.json](medicoes/motor_antes.json), [motor_depoi
   - os cinco painéis largos;
   - as lacunas;
   - o catálogo da integração (caminho de origem relativo à pasta da rodada).
-- As partições também são idênticas byte a byte (sha256).
+- Além da igualdade de tabela, o sha256 foi conferido em parte dos arquivos, todos idênticos byte a byte:
+  - no PIT, as 369 partições da integração e as 369 da reintegração, as lacunas e os painéis;
+  - no reapresentado, as 369 partições da integração e os arquivos do topo da regeneração.
+  A reintegração do reapresentado e o ICPC 09 foram conferidos só por igualdade de tabela.
 - Os registros pequenos (logs, pontos de controle com tempo e pico por companhia, manifestos) estão em [rodada_completa/registros](rodada_completa/registros/copia.json). As saídas pesadas não foram copiadas, porque são idênticas às da rodada oficial em `data/audits/v11_2_20261005`.
 
 ## Memória e processos nesta máquina
