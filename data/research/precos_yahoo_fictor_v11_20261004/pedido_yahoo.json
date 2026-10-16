@@ -1,0 +1,17 @@
+{
+ "source": "yahoo",
+ "identifiers": [
+  "ATOM3.SA",
+  "FICT3.SA"
+ ],
+ "start": "2010-01-01",
+ "end": "2026-10-01",
+ "bindings": {
+  "ATOM3.SA": {
+   "isin": "BRATOMACNOR1"
+  },
+  "FICT3.SA": {
+   "isin": "BRFICTACNOR3"
+  }
+ }
+}

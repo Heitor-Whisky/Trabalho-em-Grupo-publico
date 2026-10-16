@@ -1,0 +1,46 @@
+{
+  "executado_em": "2026-10-04",
+  "entradas": {
+    "data/audits/formacao_v11_20261004/resultado_sem_correcoes/retornos_formacao.parquet": "4ae229b6a3167f49346e016b285bd25facff1d7cb94d2388d211896cb19b4ff5",
+    "data/audits/formacao_v11_20261004/resultado_sem_correcoes/painel_formacao.parquet": "247d3724f9bbccf2d1234af91a85289785df0abda89bf4d679c8ff49a9e3d533",
+    "data/audits/formacao_v11_20261004/resultado_sem_correcoes/calendario.parquet": "487f5e66cb77695a9ef2f3095a4cb69118b1d6126ebd20cc697c6b7eed67dea4",
+    "data/audits/revisao_v11_20261004/retornos/correcoes_v11.parquet": "974989b9432bf09a6847cef3ce220bbbe060c3bf35ac49a2b2840e888425dd66",
+    "data/research/precos_yahoo_v11_20261004/precos.parquet": "1b3cd66615a6cc2e6a7e44b96d8bbc7a32624a01ec46f2a89b508dba0afaeca7",
+    "data/research/serie_b3_20261002/series_b3.parquet": "5113dbeb3ea11aa1a7880b99486bc78a964028daed730f7c64ab8290ae622246",
+    "data/audits/revisao_v11_20261004/alertas/alertas_janela_v11.parquet": "16aafc2a3a5a9fe6e71302fc6f9a1798fc98e47a903fea9f51bdea1233b4d991",
+    "data/audits/auditoria_independente_v11_20261004/mercado/CASOS.csv": "ba6044f49143fcbfa76881c2c58ea6e2c0f8dfee824dfc63ce25052d4e2bb3cc",
+    "data/audits/auditoria_independente_v11_20261004/mercado/CLSC4_tres_candidatos.json": "8c90abda00867ba2196e5de2afa8a8f33fe7b305507ef68f3eca88805a09fe7b",
+    "data/audits/revisao_v11_1_20261004/evidencias/E17a_quebras_eventos_acoes/correcoes.csv": "245588676750e6c20aa978ed53099ebc7c2618911037d3cb93af7507a75336c5",
+    "data/audits/revisao_v11_1_20261004/evidencias/E17b_quebras_proventos/correcoes.csv": "1cd06252ba63730f80275f3340462e03ddd0198d9c0f5626792c921467120e35",
+    "data/audits/revisao_v11_1_20261004/evidencias/E17c_subscricoes_auditoria/correcoes.csv": "f69a209fb8845a0f7c8b0edc30e840dcc2b953c3ca5d6df50180819f128b29bc",
+    "data/audits/revisao_v11_1_20261004/evidencias/E19_sucessoes_codigos/correcoes.csv": "e35f906f4e9dbd12ddf92e16d6b2bb1c81d0c2c1d9c8b232de1c736d50ef0410"
+  },
+  "codigo": {
+    "listar_ipe.py": "772a5c10ab2af07b4a2470366526031efbba415aee5e5e997b0fff09922a843b",
+    "baixar_documentos.py": "5378f281418bc3c1460385ec5208f6b3f5d46568711da8efb80b3d1dc6ab9264",
+    "diagnosticar.py": "a7b62660b904d8c9a6936d118011a133efa2a0ac8642131cf3872056f794deff",
+    "decidir.py": "8fa18dc7ff9419c2b1a6ed97318c32d9a76a21d529150350e337d28871fdf9cd",
+    "formation_panel.py": "af227a9233b3cd60754c1745c19420bc8aa493e31bdfb518f67653cd7306e750",
+    "b3_total_return.py": "d95b35ae9678d70a3834a7cd03c626464c8c6f4534e231257f9d44b669d7f770"
+  },
+  "saidas": {
+    "decisoes.csv": "3d72749d773164f051446d55aab5493a3ff072341a977eb624aacb943c126bb7",
+    "correcoes.csv": "4be291000af263e7055d8df0f6c92aa3746d38fa61677f030d0930d18ba3af32",
+    "correcoes.parquet": "90cf789e169b85d54b3d77f3ff31b53be64987c19c6fb58d60d73b109b297e85",
+    "resultado.json": "267cd57904047123e2d271a008c0f213d429146cc124d63519774e58303ffaaf",
+    "janelas.parquet": "699219e4f2a97b4c9df99546cf1471972e90103d374f05bdfe3ef10b04afd7fb",
+    "termos.parquet": "e855b970fafe5a8bb0e81de1729bc3ad6cbcda29697bb37a18c8152328c95a76",
+    "dias.parquet": "36308213db6e146e77fe4508968153f804b2a5ca5f2b70349894fed52b2f7e1c",
+    "conferencia_formacao.json": "c20e459ee4e14136e35e2e90dbac181d2a83f5d3bf2fce9371c7a272b39a4c3f"
+  },
+  "fontes": {
+    "fontes/BRKM3_2014-04-09_2014-02-12_410416_Reunião_da_Adm_1_Relatório_da_Administração_D.pdf": "a7af6716c6e3c433ca9ca3c3c51cef3cb12f6bc861b10478146ab280936fcfb4",
+    "fontes/BRKM3_2014-04-09_2014-03-24_415379_Assembleia_1_Exame_discussão_e_votação_do.pdf": "fe76daed8fb2a36daa47fc76a5be114036fa5b679263490d91a7c3d5207afb34",
+    "fontes/BRKM3_2014-04-09_2014-04-03_418023_Assembleia_Comentário_dos_administradores.pdf": "0b4f4627bb67661b6c123b8fe4d8458beda599d5c15b6b0f5820fe5a98105bf1",
+    "fontes/BRKM3_2014-04-09_2014-04-09_418936_Aviso_aos_Acio_Dividendos_Juros_sobre_Capital.pdf": "e83cc0aede4afa7a289af6af77c542c38fd871159cf49cf8363f5d41e2253ce4",
+    "fontes/BRKM3_2014-04-09_2014-04-10_419532_Aviso_aos_Acio_Dividendos_Juros_sobre_Capital.pdf": "6d946a35d86b7dbc8e87da66db97a7981470885921515bf053bda8e03c53b70c",
+    "fontes/BRKM3_2014-04-09_2014-05-22_427020_Assembleia_Destinação_dos_Resultados_Dist.pdf": "b5b82674aeb59a21cec02b5a89481b61e8fd54d4521f86c40d2cdbfc8f48871d",
+    "fontes/CLSC4_2013-12-30_2013-12-12_404704_Reunião_da_Adm_Aprovado_a_contratação_de_empr.pdf": "578368a47ddd20db2552b0eae1ed098719eecb4baaad0ba11ae61070b7745bfb",
+    "fontes/CLSC4_2013-12-30_2013-12-13_404786_Aviso_aos_Acio_Juros_sobre_capital_Próprio.pdf": "74b727fad13b6a03a8c19bd439f8bcbcccaa7827ca1e8652275689f3a4460cc6"
+  }
+}

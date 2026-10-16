@@ -1,0 +1,5 @@
+provider_symbol,date,source_ticker,close,log_gross,break_reason,events
+AZUL3.B3,2025-12-23,AZUL54,0.34,-0.8680886300562775,lineage_exchange,
+AZUL3.B3,2026-01-13,AZUL53,0.00004125,-5.16910563506803,lineage_exchange,
+AZUL3.B3,2026-04-20,AZUL3,30.54,-0.05447574346379515,,GRUPAMENTO
+GOLL54.B3,2025-06-12,GOLL54,0.20001,-1.373665580162989,lineage_exchange,

@@ -101,15 +101,54 @@ def test_extraction_inventory_is_not_reduced_to_requested_accounts():
     selected,diagnostic=select_reported_scope(pl.DataFrame([a]),ScopePolicy(SETTINGS),pl.DataFrame([a,c]))
     assert selected.is_empty() and not diagnostic['scope_inherited'][0]
 
-def test_interface_passes_scope_policy_to_shared_service(tmp_path,monkeypatch):
+def test_interface_passes_scope_policy_to_shared_service(tmp_path,monkeypatch,inline_jobs):
     from streamlit.testing.v1 import AppTest
     import marketdata.services.derived_regeneration as service
     path=tmp_path/'scope.json';path.write_text(json.dumps(SETTINGS))
     config=tmp_path/'run.json';config.write_text(json.dumps({'output':str(tmp_path/'out'),'scope_policy':str(path)}))
     calls=[]
-    monkeypatch.setattr(service,'regenerate',lambda config,policy,scope=None:(calls.append((config,policy,scope)) or {'selection_count':1}))
+    monkeypatch.setattr(service,'regenerate',lambda config,policy=None,scope=None:(calls.append((config,policy,scope)) or {'selection_count':1}))
     app=AppTest.from_file(str(Path('ui/pages/10_derivados.py').resolve())).run()
     app.text_input(key='derived_config').set_value(str(config)).run()
     assert not app.exception and any('Herança de escopo' in x.value for x in app.info)
     app.button(key='derived_run').click().run()
-    assert not app.exception and len(calls)==1
+    assert not app.exception and len(calls)==1 and inline_jobs[0][0]=='regenerate-derived'
+
+
+DOCUMENTED = {**SETTINGS, 'version': 'test-documented-absence-v2'}
+
+
+def test_documented_absence_inherits_individual_from_evidence_date():
+    a = row('2023-03-31', '2023-01-01', 10, '2023-05-01', consolidated=False)
+    d = inventory([a]); d[0]['regimes'] = [False, True]  # zero-filled consolidated template
+    key = d[0]['document_key']
+    early = ScopePolicy({**DOCUMENTED, 'documented_consolidated_absence': [{'document_key': key, 'evidence_available_date': '2023-05-02'}]})
+    on_time = ScopePolicy({**DOCUMENTED, 'documented_consolidated_absence': [{'document_key': key, 'evidence_available_date': '2023-05-01'}]})
+    assert early.resolve(d, d[0])['reason'] == 'consolidated_present_at_period'
+    r = on_time.resolve(d, d[0])
+    assert r['effective_consolidated'] is False and r['inherited'] and r['reason'] == 'documented_consolidated_absence_individual_inherited'
+    assert r['documented_consolidated_absence'] == {key: '2023-05-01'}
+    e = KnowledgeQuarters([a], d, d[0], scope_policy=on_time)
+    assert e.consolidated is False and e.quarter(M, a['end_date']).value == 10
+
+
+def test_documented_absence_does_not_hide_other_consolidated_documents():
+    a = row('2023-03-31', '2023-01-01', 10, '2023-05-01', consolidated=False)
+    b = row('2023-03-31', '2023-01-01', 20, '2023-04-30')
+    d = inventory([a, b]); d[0]['regimes'] = [False, True]
+    p = ScopePolicy({**DOCUMENTED, 'documented_consolidated_absence': [{'document_key': d[0]['document_key'], 'evidence_available_date': '2023-05-01'}]})
+    assert p.resolve(d, d[0])['reason'] == 'consolidated_present_at_period'
+
+
+def test_policy_without_documented_list_resolves_as_before():
+    a = row('2023-03-31', '2023-01-01', 10, '2023-05-01', consolidated=False)
+    d = inventory([a])
+    r = ScopePolicy(SETTINGS).resolve(d, d[0])
+    assert r['reason'] == 'no_consolidated_in_known_inventory_individual_inherited' and 'documented_consolidated_absence' not in r
+
+
+@pytest.mark.parametrize('entries', [[{'document_key': 'k'}], [{'document_key': 'k', 'evidence_available_date': '2023-5-1'}],
+                                     [{'document_key': 'k', 'evidence_available_date': '2023-05-01'}] * 2, {'k': '2023-05-01'}])
+def test_documented_absence_validation(entries):
+    with pytest.raises(ValueError):
+        ScopePolicy({**DOCUMENTED, 'documented_consolidated_absence': entries})

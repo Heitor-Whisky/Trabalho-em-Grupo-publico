@@ -1,0 +1,5 @@
+{
+  "partitions": "piloto/reintegrado/partitions",
+  "documents": "documents_v10b.parquet",
+  "baseline": "../v10a_20260929/piloto_final/lacunas/celulas.parquet"
+}

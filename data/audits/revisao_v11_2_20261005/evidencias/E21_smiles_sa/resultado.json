@@ -1,0 +1,175 @@
+{
+ "tema": "E21_smiles_sa",
+ "revisao": "v11.2",
+ "data": "2026-10-05",
+ "resumo": "Smiles S.A. original (CVM 023140, CNPJ 15.912.764/0001-20, SMLE3/BRSMLEACNOR1), comércio, registro 2013-04-25 a 2017-07-01, incorporada pela Smiles Fidelidade (024252) com troca 1:1; SMLE3 de 2013-04-29 a 2017-10-20. Regra 5/5 passa pela regra escrita (DFP 2012 com lucro zero; estrita dá 4 DFP). 15 proventos documentados, 0 faltantes; série SMLE3.B3 sem quebra; 9/9 janelas sem quebra (2017-06-30 depois da extinção: decisão do usuário). Yahoo sem série.",
+ "itens": [
+  {
+   "id": "E21-01",
+   "decisao": "emissor_autonomo_nao_financeiro",
+   "achado": "Smiles S.A., CNPJ 15.912.764/0001-20, CVM 023140: registro em 2013-04-25 (categoria A), cancelado em 2017-07-01 por 'ELISÃO POR INCORPORAÇÃO'; situação CANCELADA; setor 'Comércio (Atacado e Varejo)' (não financeiro); constituída em 2012-06-10. Reorganização de 2017: a Smiles Fidelidade (024252, ex-Webjet Participações) incorporou a Smiles S.A. (023140); AGE da Smiles S.A. em 30/06/2017, AGE da incorporadora (eficácia) em 01/07/2017; 1 ação ordinária da Smiles Fidelidade para cada 1 ação ordinária da Smiles S.A.; 123.856.952 ações novas; relação fixada sem atribuir valor à Webjet (sem diluição; GOL com 1 ação após grupamento prévio); substituição na B3 em 23/10/2017 (SMLE3 -> SMLS3), nome de pregão SMILES mantido. A Smiles Fidelidade (024252, CNPJ 05.730.375/0001-20, constituída em 2003-01-22 como Webjet) só obteve registro em 2017-10-10. São emissores distintos: não juntar SMLE3 com SMLS3.",
+   "evidencias": {
+    "identidade": "identidade.json",
+    "cadastro": "data/audits/revisao_v11_20261004/evidencias/E11_universo_cadastro_hbts/fontes/cad_cia_aberta_20261004.csv",
+    "cadastro_sha256": "872223026e2f1053f51ed58cbdd9246e73fec09d3f22320d55a607b9f1fa4ec0",
+    "documentos": [
+     {
+      "arquivo": "fontes/SMLE_2017-06-06_FR_reorganizacao_v2.pdf",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=566989&numSequencia=109737&numVersao=2",
+      "sha256": "ce0117a25fea393d71452095554e640b5b7dcb5b2afffcb5045db0bc8c1da6a7",
+      "data_disponibilidade": "2017-06-06"
+     },
+     {
+      "arquivo": "fontes/SMLE_2017-06-30_AGE_ata.pdf",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=569762&numSequencia=112557&numVersao=1",
+      "sha256": "65a0003e45aa3990e37ee5dbd4bbf5d58e1cc3924ffbf3510c9fd2087fc18890",
+      "data_disponibilidade": "2017-06-30"
+     },
+     {
+      "arquivo": "fontes/SMLE_2017-07-01_FR_aprovacao_incorporacao.pdf",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=569794&numSequencia=112589&numVersao=1",
+      "sha256": "57f8ac060e02f418b5c0f59dcec588e74bb459c8dd7002018c55040c4c7af230",
+      "data_disponibilidade": "2017-07-01"
+     },
+     {
+      "arquivo": "fontes/SMLE_2017-08-04_FR_termino_retirada.pdf",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=573899&numSequencia=116699&numVersao=1",
+      "sha256": "3b4627de4c49ef208648a26f39800ec7769b7b1c069ed062c4a21782a4f493fa",
+      "data_disponibilidade": "2017-08-04"
+     },
+     {
+      "arquivo": "fontes/SMLE_2017-10-18_FR_novo_ticker.pdf",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=583028&numSequencia=125824&numVersao=1",
+      "sha256": "f246c81ca0b51aaf6b24477d841bdfbb3b27a2afe65af4d3f029f2ca7b8b59ba",
+      "data_disponibilidade": "2017-10-18"
+     },
+     {
+      "arquivo": "fontes/SMLS_2017-07-01_AGE_ata_abertura_capital.pdf",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=582715&numSequencia=125511&numVersao=1",
+      "sha256": "e17ccb585ebbe47c86698e5c0db40c3e56a1596ff992f828c20424ee3a91a339",
+      "data_disponibilidade": "2017-10-13"
+     }
+    ],
+    "citacoes": [
+     "FR de 06/06/2017, item 2.1: '123.856.952 ... novas ações ordinárias ... da Incorporadora em substituição às ações da Smiles ... na proporção de 1 (uma) ação ordinária de emissão da Incorporadora para cada 1 (uma) ação ordinária de emissão da Smiles'.",
+     "FR de 18/10/2017 (Smiles Fidelidade): 'o último dia de negociação com as ações de emissão da Smiles na B3 será 20 de outubro de 2017 e em 23 de outubro de 2017 serão iniciados os negócios com as ações de emissão da Smiles Fidelidade na B3 sob o código SMLS3'; registro categoria A em 10/10/2017. O mesmo PDF (mesmo sha256) foi arquivado sob as duas companhias (protocolos 583028 e 583029)."
+    ]
+   }
+  },
+  {
+   "id": "E21-02",
+   "decisao": "passa_regra_escrita_com_ressalva",
+   "achado": "21 documentos DFP/ITR da 023140 nos ZIPs locais (documentos_cvm.csv). Anos com 3.11 presente (DRE ÚLTIMO, não nulo): DFP ['2012', '2013', '2014', '2015', '2016'], ITR ['2013', '2014', '2015', '2016', '2017']: 5 e 5, a regra escrita de 5/5 entre 2011 e 2025 passa (mesma contagem de data/audits/v11_2_20261005/montar_universo_v11_2.py). RESSALVA: a DFP 2012 ([{'tipo': 'dfp', 'DT_REFER': '2012-12-31', 'VERSAO': '1', 'ID_DOC': '26415'}]) tem receita 3.01 e lucro 3.11 iguais a zero (exercício de 10/06/2012 a 31/12/2012, companhia pré-operacional, constituída em 10/06/2012); pela contagem estrita (lucro diferente de zero) seriam DFP ['2013', '2014', '2015', '2016'] (4 anos) e a regra NÃO passaria. Decisão do usuário. Versões 1 sem linhas de DRE no dado aberto (a versão 2 tem): [{'tipo': 'itr', 'DT_REFER': '2013-03-31', 'VERSAO': '1', 'ID_DOC': '27279'}, {'tipo': 'itr', 'DT_REFER': '2017-06-30', 'VERSAO': '1', 'ID_DOC': '67499'}].",
+   "evidencias": {
+    "documentos_cvm": "documentos_cvm.csv",
+    "regra": "documentos_regra.json",
+    "script": "documentos.py",
+    "zips": [
+     "data/raw/cvm/dfp/dfp_cia_aberta_2010.zip",
+     "data/raw/cvm/dfp/dfp_cia_aberta_2020.zip",
+     "data/raw/cvm/dfp/dfp_cia_aberta_2023.zip",
+     "data/raw/cvm/itr/itr_cia_aberta_2020.zip",
+     "data/raw/cvm/itr/itr_cia_aberta_2023.zip",
+     "data/raw/cvm/itr/itr_cia_aberta_2026.zip",
+     "data/research/round3/raw/dfp_cia_aberta_2011.zip",
+     "data/research/round3/raw/dfp_cia_aberta_2012.zip",
+     "data/research/round3/raw/dfp_cia_aberta_2013.zip",
+     "data/research/round3/raw/dfp_cia_aberta_2014.zip",
+     "data/research/round3/raw/dfp_cia_aberta_2015.zip",
+     "data/research/round3/raw/dfp_cia_aberta_2016.zip",
+     "data/research/round3/raw/dfp_cia_aberta_2017.zip",
+     "data/research/round3/raw/dfp_cia_aberta_2018.zip",
+     "data/research/round3/raw/dfp_cia_aberta_2019.zip",
+     "data/research/round3/raw/dfp_cia_aberta_2021.zip",
+     "data/research/round3/raw/dfp_cia_aberta_2022.zip",
+     "data/research/round3/raw/dfp_cia_aberta_2024.zip",
+     "data/research/round3/raw/dfp_cia_aberta_2025.zip",
+     "data/research/round3/raw/itr_cia_aberta_2011.zip",
+     "data/research/round3/raw/itr_cia_aberta_2012.zip",
+     "data/research/round3/raw/itr_cia_aberta_2013.zip",
+     "data/research/round3/raw/itr_cia_aberta_2014.zip",
+     "data/research/round3/raw/itr_cia_aberta_2015.zip",
+     "data/research/round3/raw/itr_cia_aberta_2016.zip",
+     "data/research/round3/raw/itr_cia_aberta_2017.zip",
+     "data/research/round3/raw/itr_cia_aberta_2018.zip",
+     "data/research/round3/raw/itr_cia_aberta_2019.zip",
+     "data/research/round3/raw/itr_cia_aberta_2021.zip",
+     "data/research/round3/raw/itr_cia_aberta_2022.zip",
+     "data/research/round3/raw/itr_cia_aberta_2024.zip",
+     "data/research/round3/raw/itr_cia_aberta_2025.zip"
+    ]
+   }
+  },
+  {
+   "id": "E21-03",
+   "decisao": "sem_dupla_contagem",
+   "achado": "Os documentos da 024252 de 2016–2017 entregues em 13/10/2017 (DFP 2016 id 69097, ITR 1T17 id 69098 e 2T17 id 69099) são as demonstrações próprias da Webjet Participações/Smiles Fidelidade antes da incorporação: receita 3.01 zero e prejuízo (DFP 2016 -18.892; 1T17 -2.085; 2T17 acumulado -4.444, mil R$), contra receita de 1.548.109 e lucro de 548.273 na DFP 2016 da 023140 (sobreposicao_24252.csv). No ITR 3T17 da 024252 (id 69467) o acumulado de 2017 é igual ao trimestre (receita 440.793): a incorporadora só absorve a Smiles a partir de 01/07/2017, e o 1º semestre de 2017 não é reapresentado. Emissores e números distintos, nada é somado. Na base_principal v11.1 a BR_CVM_024252 tem 5 linhas, a primeira em 2019-12-31; nenhuma nas formações de 2015-06-30 a 2017-06-30 (0); a 023140 tem 0. O candidato SMLS3 da 024252 começa em 23/10/2017; o SMLE3 termina em 20/10/2017.",
+   "evidencias": {
+    "sobreposicao": "sobreposicao_24252.csv",
+    "base_principal": {
+     "arquivo": "data/exports/mestrado_didatico_v11_1_20261004/base_principal.parquet",
+     "sha256": "b0fd166bd91981360397fd4f7514e383c791a083af1dc5081fb1f809cf078064",
+     "linhas_024252": 5,
+     "primeira_formacao_024252": "2019-12-31",
+     "linhas_024252_formacoes_2015_06_30_a_2017_06_30": 0,
+     "linhas_023140": 0
+    }
+   }
+  },
+  {
+   "id": "E21-04",
+   "decisao": "candidato_montado_sem_colisao",
+   "achado": "candidato_smle3.csv no esquema de candidatos_formacao_v11_1.csv: {'company_id': 'BR_CVM_023140', 'ticker': 'SMLE3', 'isin': 'BRSMLEACNOR1', 'share_class': 'ON', 'valid_from': '2013-04-29', 'valid_to': '2017-10-20', 'left_censored': 'false', 'provider_symbol': 'SMLE3.B3', 'predecessor_ticker': None, 'issuer_name': 'SMILES', 'instrument_id': 'fa42fc14c1911e686d7fe1c2004aa345b234f7df36752df76a431fefabfcba0e', 'price_source': 'b3_cotahist_total_return'}. valid_from/valid_to = primeiro e último pregão do ISIN BRSMLEACNOR1 na COTAHIST à vista (mercado 010, BDI 02, 1113 pregões, nenhum pregão do código com outro ISIN). Nenhuma colisão de company_id, ticker, ISIN, provider_symbol ou instrument_id com os 644 candidatos da v11.1 nem com as séries B3 existentes; o intervalo não sobrepõe o SMLS3. A linha SMLE3 de descartados_v11.csv é um descarte sob a 024252 (ticker_de_outro_emissor), não um candidato.",
+   "evidencias": {
+    "candidato": "candidato_smle3.csv",
+    "colisoes": "colisoes_candidato.json",
+    "script": "identidade_candidato.py"
+   }
+  },
+  {
+   "id": "E21-05",
+   "decisao": "yahoo_sem_serie",
+   "achado": "Consulta diagnóstica única ao endpoint chart do Yahoo (SMLE3.SA, period1=0) em 2026-10-06T00:56:01Z: HTTP 404, {'code': 'Not Found', 'description': 'No data found, symbol may be delisted'}. Não existe série no Yahoo; a fonte de preço prevista é a série B3 (COTAHIST com proventos documentados).",
+   "evidencias": {
+    "resumo": "yahoo_SMLE3.json",
+    "resposta": "fontes/yahoo_chart_SMLE3.SA.json",
+    "sha256": "f0b5f9feeac9f1fc93c31b1edc03fbc1fda4acb3ec5e233ebb39d6f8b66e1769",
+    "script": "yahoo_diagnostico.py"
+   }
+  },
+  {
+   "id": "E21-06",
+   "decisao": "proventos_documentados_completos",
+   "achado": "15 proventos em dinheiro em 14 datas ex ({'JRS CAP PROPRIO': 9, 'REST CAP DIN': 1, 'DIVIDENDO': 5}), um para cada uma das 14 mudanças do número de distribuição do SMLE3 na COTAHIST (2013-08-09 tem dividendo e JCP); faltantes: 0. Cada valor aparece literalmente no aviso/fato relevante; a data ex do documento é o pregão com a marca (D/J/R); a data com fica entre o pregão anterior e o ex (30/12/2016 não teve pregão). A restituição de 2014 (R$ 8,170105919, ER em 04/07/2014) entra como REST CAP DIN. O JCP com ex em 05/10/2017 foi declarado pela Smiles Fidelidade e pago aos titulares do SMLE3. Maior |ln| bruto no dia ex: 0.0722. Gravados no esquema dos eventos em dinheiro da B3 (13 colunas) mais colunas de documentação; closingPricePriorExDate vem da COTAHIST, não da B3.",
+   "evidencias": {
+    "proventos": [
+     "proventos_documentados.csv",
+     "proventos_documentados.parquet"
+    ],
+    "conferencia": "proventos_conferencia.json",
+    "script": "proventos.py",
+    "ipe": "ipe_smiles.csv"
+   }
+  },
+  {
+   "id": "E21-07",
+   "decisao": "serie_sem_quebra",
+   "achado": "SMLE3.B3: 1113 barras de 2013-04-29 a 2017-10-20; 15 proventos ligados (15 no pregão ex do documento); quebras 0; mudanças de distribuição sem evento 0; marcas de dinheiro sem provento 0; saltos |ln|>0,4 0.",
+   "evidencias": {
+    "pasta": "data/research/serie_b3_smiles_v11_2_20261005",
+    "manifest": "data/research/serie_b3_smiles_v11_2_20261005/manifest.json",
+    "manifest_sha256": "ce5d0cef74df9ed31db28111526fd95de52c3fbb6210e8f442b8c8c103bb4446",
+    "series_b3_sha256": "6c5d303cf93fe56d3446391645ec32542d130053f75e9bd3c22bc0dc635cc486"
+   }
+  },
+  {
+   "id": "E21-08",
+   "decisao": "janelas_sem_quebra",
+   "achado": "9 de 9 janelas candidatas sem quebra (2015-06-30, 2015-09-30, 2015-12-31, 2016-03-31, 2016-06-30, 2016-09-30, 2016-12-31, 2017-03-31, 2017-06-30); entradas e saídas iguais às da auditoria independente. Sem os proventos documentados, 4 delas (2015-09-30, 2016-03-31, 2016-09-30, 2016-12-31) quebrariam por provento sem registro. A janela de 2017-06-30 (2017-07-03 a 2017-10-02) fica inteira depois da extinção da 023140 em 01/07/2017: o SMLE3 seguiu negociado como 'ações de emissão da Smiles' até 20/10/2017 e foi trocado 1:1 por SMLS3; a série não é afetada, mas a inclusão dessa formação é decisão do usuário.",
+   "evidencias": {
+    "janelas": "janelas_candidatas.csv",
+    "script": "janelas.py"
+   }
+  }
+ ]
+}

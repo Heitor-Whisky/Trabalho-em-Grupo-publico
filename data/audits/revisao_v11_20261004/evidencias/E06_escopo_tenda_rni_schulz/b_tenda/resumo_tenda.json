@@ -1,0 +1,472 @@
+{
+ "indice": [
+  {
+   "CATEG_DOC": "DFP",
+   "DT_REFER": "2023-03-31",
+   "VERSAO": "1",
+   "ID_DOC": "125703",
+   "DT_RECEB": "2023-05-03"
+  },
+  {
+   "CATEG_DOC": "ITR",
+   "DT_REFER": "2023-03-31",
+   "VERSAO": "1",
+   "ID_DOC": "125713",
+   "DT_RECEB": "2023-05-03"
+  },
+  {
+   "CATEG_DOC": "DFP",
+   "DT_REFER": "2022-12-31",
+   "VERSAO": "1",
+   "ID_DOC": "124040",
+   "DT_RECEB": "2023-03-09"
+  }
+ ],
+ "dfc_multiconjunto": [
+  {
+   "escopo": "con",
+   "valores_nao_nulos_125703": 40,
+   "valores_nao_nulos_125713": 40,
+   "multiconjunto_igual": true,
+   "somente_125703": [],
+   "somente_125713": []
+  },
+  {
+   "escopo": "ind",
+   "valores_nao_nulos_125703": 40,
+   "valores_nao_nulos_125713": 40,
+   "multiconjunto_igual": true,
+   "somente_125703": [],
+   "somente_125713": []
+  }
+ ],
+ "contas_chave": [
+  {
+   "conta": "3.01",
+   "escopo": "con",
+   "125703_ULTIMO": "651443.0000000000",
+   "125713_ULTIMO": "651443.0000000000",
+   "125703_PENULTIMO": "2412586.0000000000",
+   "124040_ULTIMO": "2412586.0000000000"
+  },
+  {
+   "conta": "3.01",
+   "escopo": "ind",
+   "125703_ULTIMO": "47510.0000000000",
+   "125713_ULTIMO": "47510.0000000000",
+   "125703_PENULTIMO": "142404.0000000000",
+   "124040_ULTIMO": "142404.0000000000"
+  },
+  {
+   "conta": "3.03",
+   "escopo": "con",
+   "125703_ULTIMO": "132638.0000000000",
+   "125713_ULTIMO": "132638.0000000000",
+   "125703_PENULTIMO": "274690.0000000000",
+   "124040_ULTIMO": "274690.0000000000"
+  },
+  {
+   "conta": "3.03",
+   "escopo": "ind",
+   "125703_ULTIMO": "6190.0000000000",
+   "125713_ULTIMO": "6190.0000000000",
+   "125703_PENULTIMO": "-22765.0000000000",
+   "124040_ULTIMO": "-22765.0000000000"
+  },
+  {
+   "conta": "3.05",
+   "escopo": "con",
+   "125703_ULTIMO": "21214.0000000000",
+   "125713_ULTIMO": "21214.0000000000",
+   "125703_PENULTIMO": "-315809.0000000000",
+   "124040_ULTIMO": "-315809.0000000000"
+  },
+  {
+   "conta": "3.05",
+   "escopo": "ind",
+   "125703_ULTIMO": "3479.0000000000",
+   "125713_ULTIMO": "3479.0000000000",
+   "125703_PENULTIMO": "-360058.0000000000",
+   "124040_ULTIMO": "-360058.0000000000"
+  },
+  {
+   "conta": "3.09",
+   "escopo": "con",
+   "125703_ULTIMO": "-43685.0000000000",
+   "125713_ULTIMO": "-43685.0000000000",
+   "125703_PENULTIMO": "-555713.0000000000",
+   "124040_ULTIMO": "-555713.0000000000"
+  },
+  {
+   "conta": "3.09",
+   "escopo": "ind",
+   "125703_ULTIMO": "-41902.0000000000",
+   "125713_ULTIMO": "-41902.0000000000",
+   "125703_PENULTIMO": "-547304.0000000000",
+   "124040_ULTIMO": "-547304.0000000000"
+  },
+  {
+   "conta": "3.11",
+   "escopo": "con",
+   "125703_ULTIMO": "-43685.0000000000",
+   "125713_ULTIMO": "-43685.0000000000",
+   "125703_PENULTIMO": "-555713.0000000000",
+   "124040_ULTIMO": "-555713.0000000000"
+  },
+  {
+   "conta": "3.11",
+   "escopo": "ind",
+   "125703_ULTIMO": "-41902.0000000000",
+   "125713_ULTIMO": "-41902.0000000000",
+   "125703_PENULTIMO": "-547304.0000000000",
+   "124040_ULTIMO": "-547304.0000000000"
+  },
+  {
+   "conta": "1",
+   "escopo": "con",
+   "125703_ULTIMO": "4176858.0000000000",
+   "125713_ULTIMO": "4176858.0000000000",
+   "125703_PENULTIMO": "4128354.0000000000",
+   "124040_ULTIMO": "4128354.0000000000"
+  },
+  {
+   "conta": "1",
+   "escopo": "ind",
+   "125703_ULTIMO": "2628143.0000000000",
+   "125713_ULTIMO": "2628143.0000000000",
+   "125703_PENULTIMO": "2573979.0000000000",
+   "124040_ULTIMO": "2573979.0000000000"
+  },
+  {
+   "conta": "2.03",
+   "escopo": "con",
+   "125703_ULTIMO": "676747.0000000000",
+   "125713_ULTIMO": "676747.0000000000",
+   "125703_PENULTIMO": "717612.0000000000",
+   "124040_ULTIMO": "717612.0000000000"
+  },
+  {
+   "conta": "2.03",
+   "escopo": "ind",
+   "125703_ULTIMO": "673130.0000000000",
+   "125713_ULTIMO": "673130.0000000000",
+   "125703_PENULTIMO": "712274.0000000000",
+   "124040_ULTIMO": "712274.0000000000"
+  }
+ ],
+ "resumo_comparacao": [
+  {
+   "quadro": "BPA",
+   "escopo": "con",
+   "linhas": 66,
+   "iguais": 66,
+   "diferentes": 0,
+   "so_no_segundo": 0,
+   "so_no_primeiro": 0,
+   "comparacao": "125703 ÚLTIMO x 125713 ÚLTIMO (1T23)"
+  },
+  {
+   "quadro": "BPA",
+   "escopo": "ind",
+   "linhas": 66,
+   "iguais": 66,
+   "diferentes": 0,
+   "so_no_segundo": 0,
+   "so_no_primeiro": 0,
+   "comparacao": "125703 ÚLTIMO x 125713 ÚLTIMO (1T23)"
+  },
+  {
+   "quadro": "BPP",
+   "escopo": "con",
+   "linhas": 117,
+   "iguais": 110,
+   "diferentes": 4,
+   "so_no_segundo": 1,
+   "so_no_primeiro": 2,
+   "comparacao": "125703 ÚLTIMO x 125713 ÚLTIMO (1T23)"
+  },
+  {
+   "quadro": "BPP",
+   "escopo": "ind",
+   "linhas": 116,
+   "iguais": 114,
+   "diferentes": 1,
+   "so_no_segundo": 0,
+   "so_no_primeiro": 1,
+   "comparacao": "125703 ÚLTIMO x 125713 ÚLTIMO (1T23)"
+  },
+  {
+   "quadro": "DFC_MI",
+   "escopo": "con",
+   "linhas": 56,
+   "iguais": 22,
+   "diferentes": 26,
+   "so_no_segundo": 7,
+   "so_no_primeiro": 1,
+   "comparacao": "125703 ÚLTIMO x 125713 ÚLTIMO (1T23)"
+  },
+  {
+   "quadro": "DFC_MI",
+   "escopo": "ind",
+   "linhas": 56,
+   "iguais": 20,
+   "diferentes": 28,
+   "so_no_segundo": 7,
+   "so_no_primeiro": 1,
+   "comparacao": "125703 ÚLTIMO x 125713 ÚLTIMO (1T23)"
+  },
+  {
+   "quadro": "DMPL",
+   "escopo": "con",
+   "linhas": 208,
+   "iguais": 208,
+   "diferentes": 0,
+   "so_no_segundo": 0,
+   "so_no_primeiro": 0,
+   "comparacao": "125703 ÚLTIMO x 125713 ÚLTIMO (1T23)"
+  },
+  {
+   "quadro": "DMPL",
+   "escopo": "ind",
+   "linhas": 156,
+   "iguais": 156,
+   "diferentes": 0,
+   "so_no_segundo": 0,
+   "so_no_primeiro": 0,
+   "comparacao": "125703 ÚLTIMO x 125713 ÚLTIMO (1T23)"
+  },
+  {
+   "quadro": "DRA",
+   "escopo": "con",
+   "linhas": 6,
+   "iguais": 5,
+   "diferentes": 0,
+   "so_no_segundo": 0,
+   "so_no_primeiro": 1,
+   "comparacao": "125703 ÚLTIMO x 125713 ÚLTIMO (1T23)"
+  },
+  {
+   "quadro": "DRA",
+   "escopo": "ind",
+   "linhas": 4,
+   "iguais": 3,
+   "diferentes": 0,
+   "so_no_segundo": 0,
+   "so_no_primeiro": 1,
+   "comparacao": "125703 ÚLTIMO x 125713 ÚLTIMO (1T23)"
+  },
+  {
+   "quadro": "DRE",
+   "escopo": "con",
+   "linhas": 32,
+   "iguais": 29,
+   "diferentes": 1,
+   "so_no_segundo": 0,
+   "so_no_primeiro": 2,
+   "comparacao": "125703 ÚLTIMO x 125713 ÚLTIMO (1T23)"
+  },
+  {
+   "quadro": "DRE",
+   "escopo": "ind",
+   "linhas": 30,
+   "iguais": 28,
+   "diferentes": 0,
+   "so_no_segundo": 0,
+   "so_no_primeiro": 2,
+   "comparacao": "125703 ÚLTIMO x 125713 ÚLTIMO (1T23)"
+  },
+  {
+   "quadro": "DVA",
+   "escopo": "con",
+   "linhas": 40,
+   "iguais": 40,
+   "diferentes": 0,
+   "so_no_segundo": 0,
+   "so_no_primeiro": 0,
+   "comparacao": "125703 ÚLTIMO x 125713 ÚLTIMO (1T23)"
+  },
+  {
+   "quadro": "DVA",
+   "escopo": "ind",
+   "linhas": 39,
+   "iguais": 39,
+   "diferentes": 0,
+   "so_no_segundo": 0,
+   "so_no_primeiro": 0,
+   "comparacao": "125703 ÚLTIMO x 125713 ÚLTIMO (1T23)"
+  },
+  {
+   "quadro": "BPA",
+   "escopo": "con",
+   "linhas": 66,
+   "iguais": 66,
+   "diferentes": 0,
+   "so_no_segundo": 0,
+   "so_no_primeiro": 0,
+   "comparacao": "125703 PENÚLTIMO x 124040 ÚLTIMO (exercício 2022)"
+  },
+  {
+   "quadro": "BPA",
+   "escopo": "ind",
+   "linhas": 66,
+   "iguais": 66,
+   "diferentes": 0,
+   "so_no_segundo": 0,
+   "so_no_primeiro": 0,
+   "comparacao": "125703 PENÚLTIMO x 124040 ÚLTIMO (exercício 2022)"
+  },
+  {
+   "quadro": "BPP",
+   "escopo": "con",
+   "linhas": 116,
+   "iguais": 107,
+   "diferentes": 6,
+   "so_no_segundo": 0,
+   "so_no_primeiro": 3,
+   "comparacao": "125703 PENÚLTIMO x 124040 ÚLTIMO (exercício 2022)"
+  },
+  {
+   "quadro": "BPP",
+   "escopo": "ind",
+   "linhas": 116,
+   "iguais": 108,
+   "diferentes": 5,
+   "so_no_segundo": 0,
+   "so_no_primeiro": 3,
+   "comparacao": "125703 PENÚLTIMO x 124040 ÚLTIMO (exercício 2022)"
+  },
+  {
+   "quadro": "DFC_MI",
+   "escopo": "con",
+   "linhas": 49,
+   "iguais": 49,
+   "diferentes": 0,
+   "so_no_segundo": 0,
+   "so_no_primeiro": 0,
+   "comparacao": "125703 PENÚLTIMO x 124040 ÚLTIMO (exercício 2022)"
+  },
+  {
+   "quadro": "DFC_MI",
+   "escopo": "ind",
+   "linhas": 49,
+   "iguais": 49,
+   "diferentes": 0,
+   "so_no_segundo": 0,
+   "so_no_primeiro": 0,
+   "comparacao": "125703 PENÚLTIMO x 124040 ÚLTIMO (exercício 2022)"
+  },
+  {
+   "quadro": "DMPL",
+   "escopo": "con",
+   "linhas": 224,
+   "iguais": 224,
+   "diferentes": 0,
+   "so_no_segundo": 0,
+   "so_no_primeiro": 0,
+   "comparacao": "125703 PENÚLTIMO x 124040 ÚLTIMO (exercício 2022)"
+  },
+  {
+   "quadro": "DMPL",
+   "escopo": "ind",
+   "linhas": 174,
+   "iguais": 174,
+   "diferentes": 0,
+   "so_no_segundo": 0,
+   "so_no_primeiro": 0,
+   "comparacao": "125703 PENÚLTIMO x 124040 ÚLTIMO (exercício 2022)"
+  },
+  {
+   "quadro": "DRA",
+   "escopo": "con",
+   "linhas": 6,
+   "iguais": 6,
+   "diferentes": 0,
+   "so_no_segundo": 0,
+   "so_no_primeiro": 0,
+   "comparacao": "125703 PENÚLTIMO x 124040 ÚLTIMO (exercício 2022)"
+  },
+  {
+   "quadro": "DRA",
+   "escopo": "ind",
+   "linhas": 4,
+   "iguais": 4,
+   "diferentes": 0,
+   "so_no_segundo": 0,
+   "so_no_primeiro": 0,
+   "comparacao": "125703 PENÚLTIMO x 124040 ÚLTIMO (exercício 2022)"
+  },
+  {
+   "quadro": "DRE",
+   "escopo": "con",
+   "linhas": 32,
+   "iguais": 32,
+   "diferentes": 0,
+   "so_no_segundo": 0,
+   "so_no_primeiro": 0,
+   "comparacao": "125703 PENÚLTIMO x 124040 ÚLTIMO (exercício 2022)"
+  },
+  {
+   "quadro": "DRE",
+   "escopo": "ind",
+   "linhas": 30,
+   "iguais": 30,
+   "diferentes": 0,
+   "so_no_segundo": 0,
+   "so_no_primeiro": 0,
+   "comparacao": "125703 PENÚLTIMO x 124040 ÚLTIMO (exercício 2022)"
+  },
+  {
+   "quadro": "DVA",
+   "escopo": "con",
+   "linhas": 40,
+   "iguais": 40,
+   "diferentes": 0,
+   "so_no_segundo": 0,
+   "so_no_primeiro": 0,
+   "comparacao": "125703 PENÚLTIMO x 124040 ÚLTIMO (exercício 2022)"
+  },
+  {
+   "quadro": "DVA",
+   "escopo": "ind",
+   "linhas": 39,
+   "iguais": 39,
+   "diferentes": 0,
+   "so_no_segundo": 0,
+   "so_no_primeiro": 0,
+   "comparacao": "125703 PENÚLTIMO x 124040 ÚLTIMO (exercício 2022)"
+  }
+ ],
+ "parecer_linhas": 0,
+ "crescimento_ytd_civil": [
+  {
+   "reference_date": "2023-03-31",
+   "documento": "125713",
+   "janela_atual": "2023-01-01..2023-03-31",
+   "janela_comparativa": "2022-01-01..2022-03-31",
+   "receita_atual": 651443000.0,
+   "receita_comparativa": 581412000.0,
+   "crescimento_ytd_civil_pct": 12.04498703157142,
+   "meses": 3
+  },
+  {
+   "reference_date": "2023-06-30",
+   "documento": "129678",
+   "janela_atual": "2023-01-01..2023-06-30",
+   "janela_comparativa": "2022-01-01..2022-06-30",
+   "receita_atual": 1361895000.0,
+   "receita_comparativa": 1208310000.0,
+   "crescimento_ytd_civil_pct": 12.710728207165388,
+   "meses": 6
+  },
+  {
+   "reference_date": "2023-09-30",
+   "documento": "132126",
+   "janela_atual": "2023-01-01..2023-09-30",
+   "janela_comparativa": "2022-01-01..2022-09-30",
+   "receita_atual": 2148207000.0,
+   "receita_comparativa": 1781487000.0,
+   "crescimento_ytd_civil_pct": 20.585050578533547,
+   "meses": 9
+  }
+ ]
+}

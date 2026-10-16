@@ -11,23 +11,70 @@ from marketdata.services.quarterly_research import QuarterlyResearch, dump, save
 from marketdata.services.advanced_research import AdvancedResearch
 from marketdata.services.research_conventions import ResearchConventions
 from marketdata.services.analytical_export import integrate_analytical
-from marketdata.utils.files import compute_file_sha256
+from marketdata.utils.code_identity import code_identity, without_run_settings
+from marketdata.utils.files import compute_file_sha256, replace_file
 
 ENGINES = {'basic': QuarterlyResearch, 'advanced': AdvancedResearch, 'conventions': ResearchConventions}
 KEYS = ['company_id', 'reference_date', 'variable']
+_SERVICES = {}
+
+
+def _service(engine, config, preserve_source=None):
+    """One service per process and stage configuration. Building one re-reads and re-hashes
+    every rule catalog and its evidence files (seconds per company); a stage's services are
+    interchangeable across companies (the serial path already shares one), except for the
+    preserved legacy variants of the conventions engine, which are swapped per company."""
+    key = (engine, str(config), compute_file_sha256(Path(config)))
+    service = _SERVICES.get(key)
+    if service is None:
+        _SERVICES.clear()
+        service = ENGINES[engine](config, preserve_source=preserve_source) if engine == 'conventions' else ENGINES[engine](config)
+        _SERVICES[key] = service
+    elif engine == 'conventions':
+        service.load_preserved(preserve_source)
+    return service
+
+
+def _save_partition(destination, result, company):
+    """The company's records as a parquet file, with bounded memory: the frame is built in
+    chunks that release their Python records (same frame as ``pl.DataFrame(result,
+    infer_schema_length=None)``) and written in row-group slices instead of by the polars
+    writer, which holds several copies of a large lineage frame. Same rows, columns and dtypes."""
+    from marketdata.services.analytical_contract import _frame_from_rows, _write_frames
+    frame = _frame_from_rows(result)
+    if not frame.height or frame.select(KEYS).is_duplicated().any():
+        raise ValueError('Invalid analytical partition: ' + company)
+    dest = Path(destination); dest.parent.mkdir(parents=True, exist_ok=True)
+    temporary = dest.with_suffix('.partial.parquet')
+    rows = _write_frames([frame], temporary)
+    del frame
+    replace_file(temporary, dest)
+    return rows
+
+
+def _process_peak_gb():
+    try:
+        import psutil
+        info = psutil.Process().memory_info()
+        return round(getattr(info, 'peak_wset', info.rss) / 1e9, 2)
+    except Exception:
+        return None
 
 
 def _company_partition(engine, config, accounts, documents, company, destination, stage_signature, preserve_source=None):
-    service=(ENGINES[engine](config,preserve_source=preserve_source) if engine=='conventions' else ENGINES[engine](config))
+    import time
+    started=time.perf_counter()
+    service=_service(engine,config,preserve_source)
     docs=pl.scan_parquet(documents).filter(pl.col('company_id')==company).collect().to_dicts()
     if not docs:raise ValueError('No document metadata for selected company '+company)
     rows=pl.scan_parquet(accounts).filter(pl.col('company_id')==company).collect().to_dicts()
     result=[]
-    for obs in service.observations(docs):result.extend(service.transform(rows,docs,obs))
-    frame=pl.DataFrame(result,infer_schema_length=None)
-    if not frame.height or frame.select(KEYS).is_duplicated().any():raise ValueError('Invalid analytical partition: '+company)
-    dest=Path(destination);save_table(dest,frame)
-    return company,{'signature':stage_signature,'hash':compute_file_sha256(dest),'rows':frame.height}
+    for obs in getattr(service, "select_observations", service.observations)(docs):result.extend(service.transform(rows,docs,obs))
+    count=_save_partition(destination,result,company)
+    dest=Path(destination)
+    # seconds and the process peak (so far) are diagnostics, outside the stage signature.
+    return company,{'signature':stage_signature,'hash':compute_file_sha256(dest),'rows':count,
+                    'seconds':round(time.perf_counter()-started,1),'process_peak_gb':_process_peak_gb()}
 
 
 def signature(payload):
@@ -78,9 +125,9 @@ def regenerate(config_path, policy_path=None, scope_policy_path=None):
         raise ValueError('Selection requires unique, non-null company identifiers')
     selected = sorted(selection['company_id'].to_list())
     documents = pl.read_parquet(cfg['documents']).partition_by('company_id', as_dict=True)
-    code = {str(p): compute_file_sha256(p) for p in [Path(__file__), *Path('marketdata/analytics').glob('*.py'),
-        *Path('marketdata/services').glob('*.py')]}
-    run_id = signature({'config': cfg, 'inputs': hashes, 'code': code})
+    # code: import closure of this module, independent of the working directory; workers and memory budget do not change results
+    code = code_identity('marketdata.services.derived_regeneration')
+    run_id = signature({'config': without_run_settings(cfg), 'inputs': hashes, 'code': code})
     identity_path = root / 'execution_identity.json'
     if identity_path.exists() and json.loads(identity_path.read_text())['run_id'] != run_id:
         raise ValueError('Execution inputs/code changed; choose a new output directory')
@@ -95,6 +142,13 @@ def regenerate(config_path, policy_path=None, scope_policy_path=None):
             settings['comparability_policy'] = cfg['comparability_policy']
         if cfg.get('scope_policy'):
             settings['scope_policy'] = cfg['scope_policy']
+        if cfg.get('deferred_knowledge'):
+            settings['deferred_knowledge'] = cfg['deferred_knowledge']
+        if cfg.get('observation_start'):
+            settings['observation_start'] = cfg['observation_start']
+        for key in ('vintage_mode', 'snapshot_cutoff', 'restated_start'):
+            if cfg.get(key):
+                settings[key] = cfg[key]
         if settings.get('preserve_variables'):
             dependency = stage.get('preserve_stage')
             if dependency not in finished:
@@ -129,15 +183,12 @@ def regenerate(config_path, policy_path=None, scope_policy_path=None):
             docs = documents[(company,)].to_dicts()
             rows = accounts.get((company,), pl.DataFrame()).to_dicts()
             if scoped_preservation:
-                service=ENGINES[stage['engine']](active_config,preserve_source=root/stage['preserve_stage']/'companies'/(company+'.parquet'))
+                service=_service(stage['engine'],active_config,root/stage['preserve_stage']/'companies'/(company+'.parquet'))
             result = []
-            for obs in service.observations(docs):
+            for obs in getattr(service, "select_observations", service.observations)(docs):
                 result.extend(service.transform(rows, docs, obs))
-            frame = pl.DataFrame(result, infer_schema_length=None)
-            if not frame.height or frame.select(KEYS).is_duplicated().any():
-                raise ValueError(f'Empty or duplicate analytical output: {company}')
-            save_table(dest, frame)
-            state[company] = {'signature': stage_signature, 'hash': compute_file_sha256(dest), 'rows': frame.height}
+            count = _save_partition(dest, result, company)
+            state[company] = {'signature': stage_signature, 'hash': compute_file_sha256(dest), 'rows': count}
             dump(checkpoint, state)
             if n % 10 == 0 or n == len(selected):
                 print(name, n, '/', len(selected), flush=True)
@@ -154,7 +205,7 @@ def regenerate(config_path, policy_path=None, scope_policy_path=None):
         tmp = dest.with_suffix('.partial.parquet')
         pl.concat(scans, how='diagonal_relaxed').sink_parquet(tmp, compression='zstd',
             row_group_size=2048, data_page_size=1024*1024)
-        tmp.replace(dest)
+        replace_file(tmp, dest)
         finished[name] = dest
         summaries.append({'stage': name, 'companies': len(selected), 'reused': reused,
             'recomputed': len(selected) - reused, 'sha256': compute_file_sha256(dest)})
@@ -162,12 +213,14 @@ def regenerate(config_path, policy_path=None, scope_policy_path=None):
     integration = cfg['integration']
     result = integrate_analytical(finished[integration['current']],
         {label: finished[name] for label, name in integration['additional'].items()},
-        root / 'analytical_long.parquet', root / 'analytical_wide.parquet', integration.get('dependency_contract'))
+        root / 'analytical_long.parquet', root / 'analytical_wide.parquet', integration.get('dependency_contract'),
+        workers=int(integration.get('workers', 1)), executor=ProcessPoolExecutor,
+        memory_budget_gb=integration.get('memory_budget_gb'), memory_factor=float(integration.get('memory_factor', 3.0)))
     for p, h in hashes.items():
         if compute_file_sha256(Path(p)) != h:
             raise ValueError(f'Frozen input changed during execution: {p}')
-    for p,h in code.items():
-        if compute_file_sha256(Path(p))!=h:
+    for p, h in code_identity('marketdata.services.derived_regeneration').items():
+        if code.get(p) != h:
             raise ValueError(f'Code changed during execution: {p}; choose a fresh signed run')
     manifest = {'run_id': run_id, 'inputs': hashes, 'code': code, 'stages': summaries,
         'integration': result, 'selection_count': len(selected), 'downloads': False, 'old_indicator_fallback': False}

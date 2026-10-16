@@ -266,7 +266,7 @@ def test_cli_uses_configured_service_and_exports_numeric_values(tmp_path, monkey
     assert pl.read_parquet(output / "cells.parquet")["company_id"].to_list() == ["0001"] * 3
 
 
-def test_ui_uses_same_service_and_invalidates_changed_configuration(tmp_path):
+def test_ui_uses_same_service_and_invalidates_changed_configuration(tmp_path, inline_jobs):
     from pathlib import Path
     from streamlit.testing.v1 import AppTest
     config = configured_files(tmp_path)
@@ -276,8 +276,9 @@ def test_ui_uses_same_service_and_invalidates_changed_configuration(tmp_path):
     at.text_input(key="continuity_config").set_value(str(config))
     at.text_input(key="continuity_output").set_value(str(output)).run()
     at.button(key="continuity_run").click().run()
-    assert not at.exception
-    assert at.session_state["continuity_manifest"]["files"]["cells.parquet"]["rows"] == 3
+    assert not at.exception and inline_jobs[0][0] == "audit-continuity"
+    import json
+    assert json.loads((output / "manifest.json").read_text(encoding="utf8"))["files"]["cells.parquet"]["rows"] == 3
     assert len(at.get("download_button")) == 2
     at.text_input(key="continuity_output").set_value(str(tmp_path / "changed")).run()
     assert not at.exception and len(at.get("download_button")) == 0

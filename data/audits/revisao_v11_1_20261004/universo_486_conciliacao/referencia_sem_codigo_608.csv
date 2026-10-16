@@ -1,0 +1,3 @@
+codigo_cvm,nome_empresarial,motivo_exclusao,in_v11_final,tickers_planilha,observacao
+018678,TELEMAR PARTICIPAÇÕES SA,Menos de 5 anos com ITR e DFP,False,"TMAR3, TMAR5, TMAR6","papéis atribuídos a outro emissor nesta conciliação: TMAR3, TMAR5, TMAR6"
+027944,Tupi Energias Renováveis S.A.,Sem ITR ou DFP identificado entre 2011 e 2024,False,"IENG3, IENG5","papéis atribuídos a outro emissor nesta conciliação: IENG3, IENG5"

@@ -1,0 +1,76 @@
+{
+  "candidatos": 645,
+  "barras_smle3_serie": 1113,
+  "pregoes_smle3_volumes": 1113,
+  "sucessoes": [
+    {
+      "company_id": "BR_CVM_002100",
+      "provider_symbol": "CAMB3.SA",
+      "predecessor_symbol": "CAMB4.B3",
+      "succession_date": "2019-12-23",
+      "successor_listed_before": "false"
+    },
+    {
+      "company_id": "BR_CVM_002461",
+      "provider_symbol": "CLSC4.SA",
+      "predecessor_symbol": "CLSC6.B3",
+      "succession_date": "2012-01-20",
+      "successor_listed_before": "false"
+    },
+    {
+      "company_id": "BR_CVM_008575",
+      "provider_symbol": "LEVE3.SA",
+      "predecessor_symbol": "LEVE4.B3",
+      "succession_date": "2011-01-12",
+      "successor_listed_before": "false"
+    },
+    {
+      "company_id": "BR_CVM_013986",
+      "provider_symbol": "SUZB3.SA",
+      "predecessor_symbol": "SUZB5.B3",
+      "succession_date": "2017-11-10",
+      "successor_listed_before": "false"
+    },
+    {
+      "company_id": "BR_CVM_014176",
+      "provider_symbol": "ELPL3.B3",
+      "predecessor_symbol": "ELPL4.B3",
+      "succession_date": "2017-11-27",
+      "successor_listed_before": "true"
+    },
+    {
+      "company_id": "BR_CVM_014826",
+      "provider_symbol": "PCAR4.B3",
+      "predecessor_symbol": "PCAR5.B3",
+      "succession_date": "2011-04-01",
+      "successor_listed_before": "false"
+    },
+    {
+      "company_id": "BR_CVM_014826",
+      "provider_symbol": "PCAR3.SA",
+      "predecessor_symbol": "PCAR4.B3",
+      "succession_date": "2020-03-02",
+      "successor_listed_before": "true"
+    },
+    {
+      "company_id": "BR_CVM_017892",
+      "provider_symbol": "STBP3.B3",
+      "predecessor_symbol": "STBP11.B3",
+      "succession_date": "2016-08-22",
+      "successor_listed_before": "false"
+    },
+    {
+      "company_id": "BR_CVM_018465",
+      "provider_symbol": "UGPA3.SA",
+      "predecessor_symbol": "UGPA4.B3",
+      "succession_date": "2011-08-17",
+      "successor_listed_before": "true"
+    }
+  ],
+  "saidas": {
+    "candidatos_formacao_v11_2.csv": "8bdaa12d2183d240c8b6f3888846d130f4926191b62ddcb24724874cc2d23dce",
+    "series_b3_formacao_v11_2.parquet": "a0bb9934b5e4b86d16d353d4b33e5e01b20cb67d47a03f4f9ef3cb79ee74b1fa",
+    "volumes_liquidez_v11_2.parquet": "c5a4c7a2403423da0082a2047ce6149f564c3df27d68703109160ed6b843da21",
+    "sucessoes_liquidez_v11_2.csv": "1878b3668fcf48ce60e8a123b43e846f5ae95f3c0ac6f93b1e78e0fc19207446"
+  }
+}

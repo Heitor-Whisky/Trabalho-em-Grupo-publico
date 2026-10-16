@@ -1,0 +1,425 @@
+{
+  "1": {
+    "url": "https://statusinvest.com.br/acoes/ggbr4",
+    "capture": "statusinvest_GGBR4_2023_20261002.html",
+    "values": {
+      "cfo_ttm": "11.138,71",
+      "ebit_ttm": "10.452,73",
+      "ebitda_ttm": "18.789,19",
+      "net_income_owners_ttm": "7.501,57",
+      "net_income_total_ttm": "7.536,98",
+      "revenue_ttm": "68.916,45"
+    }
+  },
+  "2": {
+    "url": "https://statusinvest.com.br/acoes/enat3",
+    "capture": "statusinvest_ENAT3_2020_20261002.html",
+    "values": {
+      "cfo_ttm": "827,40",
+      "ebit_ttm": "320,88",
+      "ebitda_ttm": "613,65",
+      "net_income_owners_ttm": "123,95",
+      "net_income_total_ttm": "123,95",
+      "revenue_ttm": "945,45"
+    }
+  },
+  "3": {
+    "url": "https://statusinvest.com.br/acoes/ealt4",
+    "capture": "statusinvest_EALT4_2024_20261002.html",
+    "values": {
+      "cfo_ttm": "78,16",
+      "ebit_ttm": "101,08",
+      "ebitda_ttm": "239,28",
+      "net_income_owners_ttm": "66,54",
+      "net_income_total_ttm": "66,54",
+      "revenue_ttm": "564,24"
+    }
+  },
+  "4": {
+    "url": "https://statusinvest.com.br/acoes/mbrf3",
+    "capture": "statusinvest_MBRF3_2016_20261002.html",
+    "note": "Coluna anual 2016. Consultado MBRF3 (ticker alternativo na amostra); busca do site identifica MARFRIG. Valores exibidos com sufixo M. Receita e resultados mantidos como publicados, sem ajuste de escopo.",
+    "values": {
+      "cfo_ttm": "1.778,53",
+      "ebit_ttm": "1.037,43",
+      "ebitda_ttm": "1.510,97",
+      "net_income_owners_ttm": "-679,21",
+      "net_income_total_ttm": "-632,77",
+      "revenue_ttm": "18.828,36"
+    }
+  },
+  "5": {
+    "url": "https://statusinvest.com.br/acoes/azza3",
+    "capture": "statusinvest_AZZA3_2023_20261002.html",
+    "note": "Coluna anual 2023. Consultado AZZA3, ticker alternativo informado na amostra para ARZZ3. Valor exibido com sufixo M.",
+    "values": {
+      "cfo_ttm": "412,59",
+      "ebit_ttm": "558,78",
+      "ebitda_ttm": "1.372,54",
+      "net_income_owners_ttm": "399,40",
+      "net_income_total_ttm": "398,67",
+      "revenue_ttm": "4.846,77"
+    },
+    "notes": {
+      "ebitda_ttm": "Coluna anual 2023. Consultado AZZA3, ticker alternativo informado na amostra para ARZZ3. Valor exibido com sufixo M. Valor do site difere do painel; causa ainda não classificada."
+    }
+  },
+  "6": {
+    "url": "https://statusinvest.com.br/acoes/rdor3",
+    "capture": "statusinvest_RDOR3_2018_20261002.html",
+    "values": {
+      "cfo_ttm": "788,82",
+      "ebit_ttm": "2.276,98",
+      "ebitda_ttm": "2.670,25",
+      "net_income_owners_ttm": "1.169,96",
+      "net_income_total_ttm": "1.179,62",
+      "revenue_ttm": "10.914,89"
+    }
+  },
+  "7": {
+    "url": "https://statusinvest.com.br/acoes/jopa3",
+    "capture": "statusinvest_JOPA3_2024_20261002.html",
+    "values": {
+      "cfo_ttm": "61,59",
+      "ebit_ttm": "109,62",
+      "ebitda_ttm": "200,01",
+      "net_income_owners_ttm": "23,54",
+      "net_income_total_ttm": "28,90",
+      "revenue_ttm": "2.212,22"
+    },
+    "notes": {
+      "ebitda_ttm": "Coluna anual 2024. Valor exibido com sufixo M. Valor do site difere do painel; causa ainda não classificada."
+    }
+  },
+  "8": {
+    "url": "https://statusinvest.com.br/acoes/saud3",
+    "capture": "statusinvest_SAUD3_2015_20261002.html",
+    "note": "Coluna anual 2015. ODPV3 passou a SAUD3 conforme aviso do Fundamentus salvo em fundamentus_ODPV3_mudanca_SAUD3_20261002.html. Valores com sufixo M.",
+    "notes": {
+      "ebitda_ttm": "Coluna anual 2015. ODPV3 passou a SAUD3 conforme aviso do Fundamentus salvo em fundamentus_ODPV3_mudanca_SAUD3_20261002.html. Valores com sufixo M. EBITDA exibido como traço (-) em 2015; valor não disponível no site, mantido em branco."
+    },
+    "values": {
+      "cfo_ttm": "237,09",
+      "ebit_ttm": "308,66",
+      "ebitda_ttm": null,
+      "net_income_owners_ttm": "220,95",
+      "net_income_total_ttm": "221,16",
+      "revenue_ttm": "1.249,69"
+    }
+  },
+  "9": {
+    "url": "https://statusinvest.com.br/acoes/zamp3",
+    "capture": "statusinvest_ZAMP3_2017_20261002.html",
+    "notes": {
+      "ebitda_ttm": "Coluna anual 2017. EBITDA exibido como traço (-); valor não disponível no site, mantido em branco."
+    },
+    "values": {
+      "cfo_ttm": "166,53",
+      "ebit_ttm": "65,31",
+      "ebitda_ttm": null,
+      "net_income_owners_ttm": "3,82",
+      "net_income_total_ttm": "3,82",
+      "revenue_ttm": "1.783,84"
+    }
+  },
+  "10": {
+    "url": "https://statusinvest.com.br/acoes/blau3",
+    "capture": "statusinvest_BLAU3_2020_20261002.html",
+    "notes": {
+      "ebitda_ttm": "Coluna anual 2020. EBITDA exibido como traço (-); valor não disponível no site, mantido em branco."
+    },
+    "values": {
+      "cfo_ttm": "226,52",
+      "ebit_ttm": "389,13",
+      "ebitda_ttm": null,
+      "net_income_owners_ttm": "254,33",
+      "net_income_total_ttm": "254,33",
+      "revenue_ttm": "1.181,80"
+    }
+  },
+  "11": {
+    "url": "https://statusinvest.com.br/acoes/oder4",
+    "capture": "statusinvest_ODER4_2018_20261002.html",
+    "values": {
+      "cfo_ttm": "-7,71",
+      "ebit_ttm": "35,44",
+      "ebitda_ttm": null,
+      "net_income_owners_ttm": null,
+      "net_income_total_ttm": "15,92",
+      "revenue_ttm": "365,39"
+    },
+    "notes": {
+      "ebitda_ttm": "Coluna anual 2018. Variável exibida como traço (-); valor não disponível no site, mantido em branco.",
+      "net_income_owners_ttm": "Coluna anual 2018. Variável exibida como traço (-); valor não disponível no site, mantido em branco."
+    }
+  },
+  "12": {
+    "url": "https://statusinvest.com.br/acoes/igti3",
+    "capture": "statusinvest_IGTI3_2018_20261002.html",
+    "values": {
+      "cfo_ttm": "389,23",
+      "ebit_ttm": "435,07",
+      "ebitda_ttm": null,
+      "net_income_owners_ttm": "110,15",
+      "net_income_total_ttm": "239,66",
+      "revenue_ttm": "722,61"
+    },
+    "notes": {
+      "ebitda_ttm": "Coluna anual 2018. Variável exibida como traço (-); valor não disponível no site, mantido em branco."
+    },
+    "note": "Coluna anual 2018. Consultado IGTI3, ticker alternativo da amostra para JPSA3; página identificada como JEREISSATI. Valores exibidos com sufixo M."
+  },
+  "13": {
+    "url": "https://statusinvest.com.br/acoes/ptnt4",
+    "capture": "statusinvest_PTNT4_2020_20261002.html",
+    "values": {
+      "cfo_ttm": "88,83",
+      "ebit_ttm": "92,49",
+      "ebitda_ttm": "143,99",
+      "net_income_owners_ttm": "53,11",
+      "net_income_total_ttm": "73,56",
+      "revenue_ttm": "758,10"
+    },
+    "note": "Coluna anual 2020 do Status Invest, conforme o ano solicitado. Valores exibidos com sufixo M, transcritos inclusive quando divergem dos valores PIT e reapresentados. A tabela não explicita as datas de início e fim do período."
+  },
+  "14": {
+    "url": "https://statusinvest.com.br/acoes/rail3",
+    "capture": "statusinvest_RAIL3_2020_20261002.html",
+    "values": {
+      "cfo_ttm": "2.906,27",
+      "ebit_ttm": "1.948,48",
+      "ebitda_ttm": "3.807,99",
+      "net_income_owners_ttm": "297,16",
+      "net_income_total_ttm": "304,68",
+      "revenue_ttm": "6.966,16"
+    },
+    "notes": {}
+  },
+  "15": {
+    "url": "https://statusinvest.com.br/acoes/vamo3",
+    "capture": "statusinvest_VAMO3_2023_20261002.html",
+    "values": {
+      "cfo_ttm": "-2.686,03",
+      "ebit_ttm": "2.083,94",
+      "ebitda_ttm": "4.433,20",
+      "net_income_owners_ttm": "586,96",
+      "net_income_total_ttm": "586,96",
+      "revenue_ttm": "6.085,48"
+    },
+    "notes": {}
+  },
+  "16": {
+    "url": "https://statusinvest.com.br/acoes/tgma3",
+    "capture": "statusinvest_TGMA3_2015_20261002.html",
+    "values": {
+      "cfo_ttm": "112,01",
+      "ebit_ttm": "44,13",
+      "ebitda_ttm": "72,05",
+      "net_income_owners_ttm": "9,93",
+      "net_income_total_ttm": "9,93",
+      "revenue_ttm": "1.122,56"
+    },
+    "notes": {}
+  },
+  "17": {
+    "url": "https://statusinvest.com.br/acoes/movi3",
+    "capture": "statusinvest_MOVI3_2015_20261002.html",
+    "values": {
+      "cfo_ttm": "208,63",
+      "ebit_ttm": "152,02",
+      "ebitda_ttm": null,
+      "net_income_owners_ttm": "67,05",
+      "net_income_total_ttm": "67,05",
+      "revenue_ttm": "1.213,50"
+    },
+    "notes": {
+      "ebitda_ttm": "Coluna anual 2015. Variável exibida como traço (-); valor não disponível no site, mantido em branco."
+    }
+  },
+  "18": {
+    "url": "https://statusinvest.com.br/acoes/cury3",
+    "capture": "statusinvest_CURY3_2019_20261002.html",
+    "values": {
+      "cfo_ttm": "146,72",
+      "ebit_ttm": "237,51",
+      "ebitda_ttm": "244,65",
+      "net_income_owners_ttm": "160,13",
+      "net_income_total_ttm": "204,06",
+      "revenue_ttm": "1.019,28"
+    },
+    "notes": {}
+  },
+  "19": {
+    "url": "https://statusinvest.com.br/acoes/aeri3",
+    "capture": "statusinvest_AERI3_2021_20261002.html",
+    "values": {
+      "cfo_ttm": "334,92",
+      "ebit_ttm": "207,89",
+      "ebitda_ttm": "282,17",
+      "net_income_owners_ttm": "69,19",
+      "net_income_total_ttm": "69,19",
+      "revenue_ttm": "2.486,15"
+    },
+    "notes": {}
+  },
+  "20": {
+    "url": "https://statusinvest.com.br/acoes/spri3",
+    "capture": "statusinvest_SPRI3_2016_20261002.html",
+    "values": {
+      "cfo_ttm": "-43,00",
+      "ebit_ttm": "-4,25",
+      "ebitda_ttm": null,
+      "net_income_owners_ttm": "-3,58",
+      "net_income_total_ttm": "-2,45",
+      "revenue_ttm": "53,49"
+    },
+    "notes": {
+      "ebitda_ttm": "Coluna anual 2016. Variável exibida como traço (-); valor não disponível no site, mantido em branco."
+    }
+  },
+  "21": {
+    "url": "https://statusinvest.com.br/acoes/fiei3",
+    "capture": "statusinvest_FIEI3_2016_20261002.html",
+    "values": {
+      "cfo_ttm": "13,01",
+      "ebit_ttm": "-34,51",
+      "ebitda_ttm": null,
+      "net_income_owners_ttm": "-47,30",
+      "net_income_total_ttm": "-51,18",
+      "revenue_ttm": "17,09"
+    },
+    "notes": {
+      "ebitda_ttm": "Coluna anual 2016. Variável exibida como traço (-); valor não disponível no site, mantido em branco."
+    },
+    "note": "Coluna anual 2016. Consultado FIEI3, ticker alternativo da amostra para CRDE3; página identificada como FICA EMPREENDIMENTOS IMOBILIÁRIOS S.A. Valores exibidos com sufixo M."
+  },
+  "22": {
+    "url": "https://statusinvest.com.br/acoes/smto3",
+    "capture": "statusinvest_SMTO3_2017_20261002.html",
+    "values": {
+      "cfo_ttm": "1.505,15",
+      "ebit_ttm": "799,68",
+      "ebitda_ttm": null,
+      "net_income_owners_ttm": "491,71",
+      "net_income_total_ttm": "491,71",
+      "revenue_ttm": "3.435,70"
+    },
+    "notes": {
+      "ebitda_ttm": "Coluna anual 2017. Variável exibida como traço (-); valor não disponível no site, mantido em branco."
+    }
+  },
+  "23": {
+    "url": "https://statusinvest.com.br/acoes/brpr3",
+    "capture": "statusinvest_BRPR3_2017_20261002.html",
+    "values": {
+      "cfo_ttm": "245,80",
+      "ebit_ttm": "486,74",
+      "ebitda_ttm": null,
+      "net_income_owners_ttm": "277,02",
+      "net_income_total_ttm": "277,02",
+      "revenue_ttm": "430,45"
+    },
+    "notes": {
+      "ebitda_ttm": "Coluna anual 2017. Variável exibida como traço (-); valor não disponível no site, mantido em branco."
+    }
+  },
+  "24": {
+    "url": "https://statusinvest.com.br/acoes/csud3",
+    "capture": "statusinvest_CSUD3_2023_20261002.html",
+    "values": {
+      "cfo_ttm": "152,19",
+      "ebit_ttm": "117,48",
+      "ebitda_ttm": "456,69",
+      "net_income_owners_ttm": "88,42",
+      "net_income_total_ttm": "88,42",
+      "revenue_ttm": "530,23"
+    },
+    "notes": {}
+  },
+  "25": {
+    "url": "https://statusinvest.com.br/acoes/cash3",
+    "capture": "statusinvest_CASH3_2024_20261002.html",
+    "values": {
+      "cfo_ttm": "32,56",
+      "ebit_ttm": "-25,17",
+      "ebitda_ttm": null,
+      "net_income_owners_ttm": "-7,96",
+      "net_income_total_ttm": "-11,33",
+      "revenue_ttm": "365,02"
+    },
+    "notes": {
+      "ebitda_ttm": "Coluna anual 2024. Variável exibida como traço (-); valor não disponível no site, mantido em branco."
+    }
+  },
+  "26": {
+    "url": "https://statusinvest.com.br/acoes/neoe3",
+    "capture": "statusinvest_NEOE3_2021_20261002.html",
+    "values": {
+      "cfo_ttm": "132,00",
+      "ebit_ttm": "7.872,00",
+      "ebitda_ttm": "7.865,00",
+      "net_income_owners_ttm": "3.925,00",
+      "net_income_total_ttm": "4.066,00",
+      "revenue_ttm": "43.165,00"
+    },
+    "notes": {}
+  },
+  "27": {
+    "url": "https://statusinvest.com.br/acoes/cgas5",
+    "capture": "statusinvest_CGAS5_2019_20261002.html",
+    "values": {
+      "cfo_ttm": "2.512,30",
+      "ebit_ttm": "2.174,34",
+      "ebitda_ttm": "2.512,61",
+      "net_income_owners_ttm": null,
+      "net_income_total_ttm": "1.367,18",
+      "revenue_ttm": "9.514,22"
+    },
+    "notes": {
+      "net_income_owners_ttm": "Coluna anual 2019. Variável exibida como traço (-); valor não disponível no site, mantido em branco."
+    }
+  },
+  "28": {
+    "url": "https://statusinvest.com.br/acoes/isae4",
+    "capture": "statusinvest_ISAE4_2023_20261002.html",
+    "values": {
+      "cfo_ttm": "589,85",
+      "ebit_ttm": "3.942,56",
+      "ebitda_ttm": "4.148,48",
+      "net_income_owners_ttm": "2.841,12",
+      "net_income_total_ttm": "2.892,36",
+      "revenue_ttm": "6.215,52"
+    },
+    "notes": {},
+    "note": "Coluna anual 2023. Consultado ISAE4, ticker alternativo da amostra para TRPL4; página identificada como ISA ENERGIA BRASIL. Valores exibidos com sufixo M."
+  },
+  "29": {
+    "url": "https://statusinvest.com.br/acoes/eeel3",
+    "capture": "statusinvest_EEEL3_2021_20261002.html",
+    "values": {
+      "cfo_ttm": "580,92",
+      "ebit_ttm": "398,40",
+      "ebitda_ttm": "728,19",
+      "net_income_owners_ttm": "85,59",
+      "net_income_total_ttm": "73,87",
+      "revenue_ttm": "1.238,11"
+    },
+    "notes": {},
+    "note": "Coluna anual 2021. Página EEEL3 identificada no Status Invest como CEEE-GT; amostra identificada como CPFL Transmissão S.A. Valores exibidos com sufixo M."
+  },
+  "30": {
+    "url": "https://statusinvest.com.br/acoes/gpar3",
+    "capture": "statusinvest_GPAR3_2019_20261002.html",
+    "values": {
+      "cfo_ttm": "55,82",
+      "ebit_ttm": "96,32",
+      "ebitda_ttm": null,
+      "net_income_owners_ttm": "71,92",
+      "net_income_total_ttm": "71,92",
+      "revenue_ttm": "209,47"
+    },
+    "notes": {
+      "ebitda_ttm": "Coluna anual 2019. Variável exibida como traço (-); valor não disponível no site, mantido em branco."
+    }
+  }
+}

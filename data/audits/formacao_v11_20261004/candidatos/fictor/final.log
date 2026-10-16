@@ -1,0 +1,181 @@
+{
+ "companhia": "BR_CVM_015423",
+ "periodo_company_periods": [
+  "2020-06-30",
+  "2024-12-10"
+ ],
+ "candidatos": 1,
+ "candidato": [
+  {
+   "company_id": "BR_CVM_015423",
+   "ticker": "ATOM3",
+   "isin": "BRATOMACNOR1",
+   "share_class": "ON",
+   "valid_from": "2017-03-23",
+   "valid_to": "2024-12-18",
+   "left_censored": "false",
+   "provider_symbol": "ATOM3.B3",
+   "predecessor_ticker": null,
+   "issuer_name": "ATOMPAR",
+   "instrument_id": "8a312f056f166da8a856df6277b6d39ea712c3266f81fc84a0a46695276679f7",
+   "price_source": "b3_cotahist_total_return"
+  }
+ ],
+ "fonte_escolhida": "b3_cotahist_total_return",
+ "simbolo": "ATOM3.B3",
+ "regra_v8": "Yahoo quando o símbolo .SA do candidato tem barras na coleta; senão <ticker>.B3",
+ "yahoo": {
+  "pedidos": [
+   "ATOM3.SA",
+   "FICT3.SA"
+  ],
+  "fontes": [
+   {
+    "provider_symbol": "ATOM3.SA",
+    "status": "provider_symbol_not_found"
+   },
+   {
+    "provider_symbol": "FICT3.SA",
+    "status": "observed"
+   }
+  ],
+  "barras_por_simbolo": [
+   {
+    "provider_symbol": "FICT3.SA",
+    "barras": 54,
+    "primeira": "2026-07-17",
+    "ultima": "2026-10-01"
+   }
+  ],
+  "eventos_yahoo": 0
+ },
+ "barras_fonte": 2279,
+ "barras_fonte_primeira_ultima": [
+  "2015-10-14",
+  "2024-12-18"
+ ],
+ "barras_fonte_no_periodo_necessario": 1360,
+ "barras_fora_do_calendario_v9": 2,
+ "barras_fora_do_calendario_v9_datas": [
+  "2017-05-29",
+  "2020-11-20"
+ ],
+ "quebras_fonte": [
+  {
+   "date": "2016-06-03",
+   "break_reason": "unrecorded_stock_event",
+   "ex_marks": "G"
+  },
+  {
+   "date": "2016-07-26",
+   "break_reason": "unrecorded_stock_event",
+   "ex_marks": "G"
+  },
+  {
+   "date": "2022-05-02",
+   "break_reason": "unrecorded_stock_event",
+   "ex_marks": "DB"
+  },
+  {
+   "date": "2024-12-11",
+   "break_reason": "spinoff_or_subscription",
+   "ex_marks": "C"
+  }
+ ],
+ "proventos_ligados": [
+  {
+   "date": "2021-04-29",
+   "events": "DIVIDENDO",
+   "cash_per_share": 0.3,
+   "share_ratio": 1.0,
+   "break_reason": null
+  },
+  {
+   "date": "2022-05-02",
+   "events": "DIVIDENDO",
+   "cash_per_share": 0.06897999492,
+   "share_ratio": 1.0,
+   "break_reason": "unrecorded_stock_event"
+  },
+  {
+   "date": "2023-04-25",
+   "events": "DIVIDENDO",
+   "cash_per_share": 0.32038456061,
+   "share_ratio": 1.0,
+   "break_reason": null
+  }
+ ],
+ "esquema_igual_ao_da_v11": true,
+ "load_candidates_sozinho": 1,
+ "load_candidates_anexado": {
+  "candidatos_v11.csv": {
+   "linhas": 645,
+   "companhias": 368,
+   "ok": true
+  },
+  "candidatos_formacao_v11.csv": {
+   "linhas": 645,
+   "companhias": 368,
+   "ok": true
+  }
+ },
+ "formacoes": 18,
+ "presenca_fonte_acima_de_095": 18,
+ "presenca_cotahist_acima_de_095": 18,
+ "liquidez_95_fonte": 18,
+ "presenca_minima_fonte": 1.0,
+ "presenca_minima_cotahist": 1.0,
+ "presenca_igual_e12": true,
+ "retorno_por_status": [
+  {
+   "status_fonte": "adjusted_close_missing_at_endpoint",
+   "len": 1
+  },
+  {
+   "status_fonte": "adjustment_break_in_window",
+   "len": 1
+  },
+  {
+   "status_fonte": "observed",
+   "len": 16
+  }
+ ],
+ "janelas_com_retorno_dentro_do_company_periods": 16,
+ "janelas_dentro_do_company_periods": 17,
+ "linhas_finais_estimadas_e12_com_retorno": 12,
+ "linhas_finais_estimadas_e12": 13,
+ "correcao_documental_proposta": [
+  {
+   "formation_date": "2022-03-31",
+   "entry": "2022-04-01",
+   "exit": "2022-06-30",
+   "return": -0.12790911023228746,
+   "correction_type": "documental"
+  }
+ ],
+ "correcao_documental_passa_nas_conferencias_da_formacao": [
+  {
+   "formation_date": "2022-03-31",
+   "return_status": "observed",
+   "return_yahoo_adj": -0.12790911023228746
+  }
+ ],
+ "decisoes": [
+  "Candidato único ATOM3 (BRATOMACNOR1, ON), com a validade da aba (2017-03-23 a 2024-12-18); o corte do período é o company_periods (2020-06-30 a 2024-12-10, E12-04), não a validade.",
+  "INET3 e FICT3, as outras linhas da aba da 015423, ficam fora (descartados_fictor.csv): negociadas só antes ou só depois do período.",
+  "Sucessão ATOM3 -> FICT3 (propose_successors, 1 pregão) recusada: troca de código e ISIN em 19/12/2024, depois do end; FICT3 é o regime Fictor (E12-06). Nenhuma linhagem com o ATED3 (Atom Educação, CVM 027677, cisão de 11/12/2024; E12-08).",
+  "Nenhuma troca de código ou de ISIN no período: na COTAHIST à vista, de 2019-06-28 a 2024-12-18, só há ATOM3/BRATOMACNOR1 (BDI 02).",
+  "Fonte de preço pela regra da v8: ATOM3.SA não existe no Yahoo (provider_symbol_not_found) -> série B3 ATOM3.B3. O FICT3.SA, pedido só como diagnóstico, tem 54 barras de 2026-07-17 a 2026-10-01 e nenhum evento: o Yahoo não migrou o histórico do ATOM3.",
+  "Eventos da B3: código ATOM (sem cadastro hoje; consulta pelo nome da COTAHIST, ATOMPAR) e, como auxiliares do mesmo emissor, FICT e FASA (cadastro FASA, código CVM 15423). As três consultas devolvem os mesmos 3 dividendos (com 28/04/2021, 29/04/2022 e 24/04/2023), contados uma vez; nenhum evento em ações.",
+  "A bonificação de 0,1390451617 (ex em 02/05/2022) não está na B3; pela regra da série (como o PORT3 em 2022 nas 32) vira quebra unrecorded_stock_event e a janela da formação de 2022-03-31 fica sem retorno. A reconstrução documental (FRE 2022 v5, item 3.3) é PROPOSTA em correcao_documental_proposta_fictor.csv, no esquema de correcoes_v11.parquet, e não é aplicada aqui.",
+  "Janelas: entrada no primeiro pregão do calendário depois da formação e saída no primeiro pregão do calendário na data da formação seguinte ou depois dela (build_returns de marketdata/services/formation_panel.py); presença no ano anterior por yahoo_liquidity sobre a série preenchida no calendário (como with_supplementary) e, à parte, pela COTAHIST (pregões do calendário com quantidade > 0)."
+ ],
+ "limitacoes": [
+  "Uma linha final estimada pela E12 (formação de 2022-03-31) depende da correção documental proposta; sem ela, 12 das 13 linhas têm retorno.",
+  "Fonte única: sem Yahoo para o ATOM3, as janelas não têm conferência entre provedores (validacao_yahoo_trimestral.csv vazio).",
+  "Saltos sem evento registrados: 2021-03-31 (3,82 -> 8,84, volume cerca de 100 vezes o usual; fim da janela da formação de 2020-12-31, data de maturidade) e 2024-10-18 (2,48 -> 4,05, AGE da cisão; janela de 2024-09-30, fora pelo end); 2018-09-03, antes do período.",
+  "Quebras fora do período: grupamentos do BDI 08 em 2016-06-03 e 2016-07-26 (sem registro na B3) e a cisão de 2024-12-11 (marca EC), que só atinge a janela de 2024-09-30, já fora pelo end; essa janela também não tem pregão de saída (ATOM3 termina em 2024-12-18).",
+  "Dois pregões do ATOM3 fora do calendário da formação v9 (2017-05-29 e 2020-11-20) saem no preenchimento, como em with_supplementary."
+ ],
+ "code_sha256": "217d456184ffa1f8abdd66f08866a5d9369b760d13e864ec4afa2d0f4794f215"
+}

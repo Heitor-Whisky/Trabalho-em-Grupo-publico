@@ -1,0 +1,4 @@
+{
+  "partitions": "restated_completo2/reintegrado/partitions",
+  "documents": "documents_v10f.parquet"
+}

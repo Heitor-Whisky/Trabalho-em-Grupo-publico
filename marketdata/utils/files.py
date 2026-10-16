@@ -1,6 +1,8 @@
 """File and checksum utilities with atomic write guarantees."""
 
 import hashlib
+import shutil
+from datetime import datetime, timezone
 import os
 import time
 from pathlib import Path
@@ -34,16 +36,19 @@ def verify_zip_file(file_path: Path) -> bool:
         return False
 
 
-def replace_file(source: Path, destination: Path):
-    """Retry transient Windows sharing locks while preserving the old destination."""
-    for attempt in range(6):
+def replace_file(source: Path, destination: Path, attempts: int = 10):
+    """Retry transient Windows sharing locks while preserving the old destination.
+
+    Locks from sync clients (OneDrive) or scanners can last seconds: waits double from
+    0.1 s, up to about 50 s in total over ``attempts`` tries."""
+    for attempt in range(attempts):
         try:
-            source.replace(destination)
+            Path(source).replace(destination)
             return
         except PermissionError:
-            if attempt == 5:
+            if attempt == attempts - 1:
                 raise
-            time.sleep(0.1 * 2**attempt)
+            time.sleep(min(0.1 * 2**attempt, 15))
 
 
 def atomic_write_bytes(target_path: Path, data: bytes) -> None:
@@ -75,3 +80,45 @@ def atomic_write_parquet(target_path, frame):
         replace_file(temporary, target_path)
     finally:
         temporary.unlink(missing_ok=True)
+
+def _partial_paths(out: Path) -> tuple[Path, Path]:
+    out = Path(out)
+    return out.with_name(out.name + ".partial"), out.with_name(out.name + ".partial.marketdata")
+
+
+def begin_output(out: Path) -> Path:
+    """Folder where a product is written before being published at ``out`` (publish_output): one rerun rule for every command.
+
+    - ``out`` already published (with manifest.json): handled by the caller before this call (verify or refuse);
+    - ``out`` existing without manifest.json: refused, it is an unfinished or foreign folder (remove it or choose another);
+    - ``out.partial`` left by an interrupted run of marketdata (with its owner mark): removed and the run starts again;
+    - ``out.partial`` without the mark: refused, it was not created here.
+    Junctions and links inside a leftover partial folder are never followed (the removal refuses them)."""
+    out = Path(out)
+    partial, mark = _partial_paths(out)
+    if out.exists():
+        raise ValueError(f"A pasta de saída já existe sem manifest.json (execução incompleta ou alheia): {out}; apague-a ou escolha outra")
+    if partial.exists():
+        if not mark.is_file():
+            raise ValueError(f"{partial} existe e não foi criada por uma execução do marketdata; apague-a ou escolha outra saída")
+        for folder, dirs, _ in os.walk(partial):
+            if any(os.path.isjunction(os.path.join(folder, d)) or os.path.islink(os.path.join(folder, d)) for d in dirs):
+                raise ValueError(f"{partial} contém junção ou link; não removo automaticamente")
+        shutil.rmtree(partial)
+    partial.mkdir(parents=True)
+    mark.write_text(datetime.now(timezone.utc).isoformat(), encoding="utf-8")
+    return partial
+
+
+def publish_output(partial: Path, out: Path, attempts: int = 10) -> None:
+    """Rename the finished partial folder to its final name (retrying OneDrive locks) and drop the owner mark."""
+    partial, out = Path(partial), Path(out)
+    for attempt in range(attempts):
+        try:
+            os.replace(partial, out)
+            break
+        except PermissionError:
+            if attempt == attempts - 1:
+                raise
+            time.sleep(min(0.1 * 2**attempt, 15))
+    _partial_paths(out)[1].unlink(missing_ok=True)

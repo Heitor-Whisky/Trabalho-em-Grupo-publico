@@ -72,20 +72,10 @@ def render_export_page():
     frequency, consolidation, consolidation_label = "annual", None, "Preferir consolidado"
     statements = ["DRE", "BPA", "BPP", "DFC_MI"]
     interval, price_basis = "daily", "raw_unadjusted"
-    comparability_threshold = 22
     if accounting:
         st.caption("O período filtra a data de encerramento contábil. São usadas as últimas versões disponíveis na base.")
         frequency = st.selectbox("Periodicidade contábil", ["annual", "quarterly"],
                                 format_func=lambda x: "Anual" if x == "annual" else "Trimestral (trimestre isolado, inclui Q4)")
-        comparability_threshold = st.slider(
-            "Tolerância a revisões comparativas da CVM (%)",
-            min_value=0,
-            max_value=50,
-            value=22,
-            step=1,
-            help="Define o percentual máximo aceito de reapresentação contábil comparativa entre períodos consecutivos para derivação de trimestres (padrão: 22%).",
-            key="export_comparability_threshold"
-        )
     if kind in ["Demonstrações", "Pacote completo"]:
         statements = st.multiselect("Contas que entrarão no arquivo",
                                     ["DRE", "BPA", "BPP", "DFC_MI", "DFC_MD"], default=statements,
@@ -134,7 +124,6 @@ def render_export_page():
         price_basis,
         statements,
         fmt,
-        comparability_threshold,
         str(cfg.storage.gold_dir),
     )
     signature = json.dumps(signature, ensure_ascii=False)
@@ -244,9 +233,14 @@ def render_analytical_export():
     import os
     from pathlib import Path
     from marketdata.services.analytical_export import read_analytical, export_bytes
-    path=st.text_input('Arquivo Parquet analítico',value=os.environ.get('MARKETDATA_ANALYTICAL_FILE',''),key='analytical_path')
+    from ui.utils.delivery import catalog_file
+    suggested=catalog_file('analytical_long')
+    default=os.environ.get('MARKETDATA_ANALYTICAL_FILE') or (str(suggested) if suggested is not None and suggested.is_file() else '')
+    path=st.text_input('Arquivo Parquet analítico',value=default,key='analytical_path')
+    if path and Path(path).is_file() and Path(path).stat().st_size>500_000_000:
+        st.caption('Arquivo grande: escolha companhias e indicadores antes de exportar; a leitura é feita só do recorte.')
     if not path or not Path(path).is_file():
-        st.info('Informe o arquivo full_fundamentals.parquet da execução desejada. As contas CVM completas continuam na opção Contas contábeis.')
+        st.info('Informe o arquivo analytical_long.parquet da rodada desejada (ex.: data/audits/v11_2_20261005/pit/reintegrado/analytical_long.parquet). As contas CVM completas continuam na opção Contas contábeis.')
         return
     try:
         schema=pl.scan_parquet(path)

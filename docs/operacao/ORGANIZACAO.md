@@ -3,7 +3,7 @@
 | Pasta/arquivo | Responsabilidade | Regra |
 |---|---|---|
 | `COMECE_AQUI.md` | Entrada para o pesquisador | Aponta à entrega vigente |
-| `ENTREGA_FINAL/ATUAL` | Consulta e reprodução da v5 | Links, sem duplicar bases |
+| `ENTREGA_FINAL/ATUAL` | Consulta e reprodução da entrega vigente (v10d) | Links, sem duplicar bases |
 | `ENTREGA_FINAL/HISTORICO` | Comparadores e histórico | Não confundir com a versão atual |
 | `marketdata/` e `ui/` | Código produtivo e interface | Manter caminhos do pacote |
 | `tests/` | Testes automatizados | Executar isoladamente, sem dados reais novos |
@@ -13,13 +13,46 @@
 | `data/raw`, `data/generations`, `data/current.json` | Fontes e geração operacional | Ponteiro define a geração ativa |
 | `data/research` | Rodadas da pesquisa e insumos compartilhados | Não apagar por idade |
 | `data/exports` | Entregas operacionais e derivados | Bases canônicas com manifestos |
-| `data/audits` | Evidências, correções e candidatas | Índice distingue entrega atual e histórico |
+| `data/audits` | Evidências, correções e candidatas; uma pasta por release (`v10a_20260929` … `v10d_20261001`) com configurações, rodadas e travas | [Índice](../../data/audits/README.md) distingue entrega atual e histórico |
 | `data/maintenance` | Limpezas, mudanças de localização, inventários | Registro de cada manutenção |
 | `data/work/ativo` | Novos rascunhos e trabalhos temporários | Um diretório identificado por tarefa |
 | `data/work/arquivo` | Rascunhos e auxiliares retirados da raiz | Não é rotina produtiva nem checkpoint atual |
 | `.test_runs/round11_env` | Ambiente Python validado | Preservar apesar do nome |
 | `.git`, `.Rprofile`, `.vscode`, `*.egg-info` | Versionamento e integração do ambiente | Não tratar como lixo |
 | Excel e referências na raiz | Caminhos históricos/salvos em receitas | Mantidos; acesso amigável pela entrega |
+
+## Execuções pesadas
+
+**Desde 03/10/2026** ([desempenho_20261003](../../data/audits/desempenho_20261003/LEIA_ME.md)):
+- **Gravação em fluxo.** O contrato de dependências grava a saída à medida que a produz, e a reintegração agenda as companhias pelo tamanho. O pico por companhia caiu de cerca de 12 GB para cerca de 3,6 GB, e a reintegração e a integração rodam com 4 processos (`memory_budget_gb` 12, `memory_factor` 2,0).
+- **Regeneração.** Usa no máximo 4 processos: com 6, o vigia interrompeu o `current` reapresentado.
+- **Trilha por referência.** Com contratos `lineage_mode: "reference"`, a trilha fica cerca de 8 vezes menor. Preserve as partições da integração junto com o painel reintegrado ([retenção](RETENCAO.md)).
+- **Fora do OneDrive, só de passagem.** Rodadas pesadas gravam em `C:\motor_execucoes\<rodada>`, porque o OneDrive, mesmo pausado, bloqueia e relê os arquivos recém-gravados. Essa pasta é temporária. Ao fim da rodada:
+  1. copie para a pasta da rodada no projeto as saídas finais e os registros, com o recorte da [retenção](RETENCAO.md);
+  2. confira a cópia pelo sha256, como em `data/audits/v10g_20261003/conferir_copia.py`;
+  3. aponte `locais.json` e as entregas para o projeto;
+  4. apague a pasta temporária, registrando a limpeza em `data/maintenance`.
+  Nada que uma entrega lê pode ficar só em `C:\motor_execucoes`.
+
+**Até 02/10/2026:**
+- **Espaço e simultaneidade.** Uma rodada completa (regeneração, reintegração e lacunas das 277 companhias) ocupava 19–21 GB em disco. Em 02/10/2026, duas rodadas simultâneas travaram a máquina.
+- **Pico de memória.** O contrato processava uma observação por vez ([medição](../../data/audits/contrato_por_observacao_20261002/LEIA_ME.md)), mas cada processo de reintegração passava de 11 GB nas maiores companhias, por isso a reintegração usava 1 processo ([teste](../../data/audits/teste_2_processos_20261002/LEIA_ME.md)).
+
+Regras:
+
+- **Uma rodada por vez:** antes de iniciar, confira que nenhum `python` remanescente está em execução.
+- **Reintegração com limite:** use `data/audits/v10d_20261001/executar_limitado.py reintegrar <config> --workers <n> --piso 2`.
+  - O script limita os processos sem invalidar os checkpoints e interrompe a execução se a memória livre cair abaixo do piso.
+  - **Com o código anterior a 03/10/2026, 2 processos não cabiam nesta máquina** ([registro](../../data/audits/teste_2_processos_20261002/LEIA_ME.md)). Com a gravação em fluxo, 4 processos ficaram com pelo menos 7,8 GB livres.
+- **Nada pesado em paralelo:** não leia colunas de linhagem (`calculation_json`) enquanto uma reintegração roda.
+- **Acompanhamento:** `data/audits/desempenho_20261003/progresso.py <variante> --arquivo PROGRESSO.md --seguir 10` mantém um arquivo de situação que pode ficar aberto no editor.
+- **Não editar `marketdata/` durante uma rodada:** a regeneração confere os hashes do código.
+- **Exportar `MKL_THREADING_LAYER=sequential`.**
+- **Na tomada e com a tampa aberta.** Nas rodadas da v10f, a máquina entrou em standby 1 s depois de passar para a bateria, e 176 min se perderam no meio das rodadas ([medição](../../data/audits/desempenho_20261003/LEIA_ME.md)). Desde 03/10/2026, o `executar_limitado.py`:
+  - pede ao Windows para não suspender durante a etapa, o que não vale na bateria nem com a tampa fechada;
+  - marca no registro de memória os saltos de mais de 5 s como "suspensão detectada";
+  - fixa `PYTHONHASHSEED=0`, para a trilha de cálculo não depender da ordem de conjuntos entre execuções. Para `audit-gaps` e outros comandos rodados fora dele, exporte também `PYTHONHASHSEED=0`.
+- **Retomada:** apague só os `*.partial.parquet` gerados pela própria execução interrompida e rode de novo; o checkpoint reaproveita o que foi concluído.
 
 ## Arquivamento físico realizado
 

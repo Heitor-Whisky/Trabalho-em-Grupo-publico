@@ -1,0 +1,39 @@
+criterio,company_id,ticker_antigo,classe_antiga,ticker_novo,classe_nova,fim_antigo,inicio_novo,pregoes_entre,novo_negociou_antes_cotahist,presenca_novo_250_antes,entre_os_sete,presenca_antigo_250_antes,presenca_novo_250_depois,formacoes_v11_sem_instrumento_12m_depois
+a_janelas_da_aba,BR_CVM_002100,CAMB4,PN,CAMB3,ON,2019-12-20,2019-12-23,0,,,true,,,
+a_janelas_da_aba,BR_CVM_002461,CLSC6,PNB,CLSC4,PN,2012-01-19,2012-01-20,0,,,true,,,
+a_janelas_da_aba,BR_CVM_008575,LEVE4,PN,LEVE3,ON,2011-01-07,2011-01-12,2,,,true,,,
+a_janelas_da_aba,BR_CVM_013986,SUZB5,PNA,SUZB3,ON,2017-11-09,2017-11-10,0,,,true,,,
+a_janelas_da_aba,BR_CVM_014826,PCAR5,PNA,PCAR4,PN,2011-03-31,2011-04-01,0,,,true,,,
+a_janelas_da_aba,BR_CVM_017892,STBP11,UNT,STBP3,ON,2016-08-19,2016-08-22,0,,,true,,,
+a_janelas_da_aba,BR_CVM_018970,GETI3,ON,TIET11,UNT,2015-12-30,2016-01-04,0,,,true,,,
+b_cotahist,BR_CVM_002100,CAMB4,PN,CAMB3,ON,2019-12-20,2019-12-23,0,0,0.0,true,0.804,1.0,2019-12-31 history_incomplete CAMB3; 2020-03-31 history_incomplete CAMB3; 2020-06-30 history_incomplete CAMB3; 2020-09-30 history_incomplete CAMB3
+b_cotahist,BR_CVM_002437,AXIA5,PNA,AXIA7,PNC,2026-06-01,2026-06-02,0,107,0.428,false,0.02,1.0,""
+b_cotahist,BR_CVM_002437,AXIA6,PNB,AXIA7,PNC,2026-06-05,2026-06-08,0,110,0.44,false,0.556,1.0,""
+b_cotahist,BR_CVM_002461,CLSC6,PNB,CLSC3,ON,2012-01-19,2012-01-23,1,24,0.04,false,0.98,0.068,2012-03-31 below_threshold CLSC3; 2012-06-30 below_threshold CLSC3; 2012-09-30 below_threshold CLSC3; 2012-12-31 below_threshold CLSC3
+b_cotahist,BR_CVM_002461,CLSC6,PNB,CLSC4,PN,2012-01-19,2012-01-20,0,0,0.0,true,0.98,0.996,2012-03-31 below_threshold CLSC3; 2012-06-30 below_threshold CLSC3; 2012-09-30 below_threshold CLSC3; 2012-12-31 below_threshold CLSC3
+b_cotahist,BR_CVM_003204,EEEL3,ON,EEEL4,PN,2022-05-24,2022-05-26,1,361,0.024,false,0.044,0.008,""
+b_cotahist,BR_CVM_004081,CTSA4,PN,CTSA3,ON,2026-05-15,2026-05-18,0,2974,0.388,false,0.724,0.010309278350515464,""
+b_cotahist,BR_CVM_004359,ELEK4,PN,ELEK3,ON,2020-06-29,2020-06-30,0,341,0.3,false,0.492,0.008,2020-06-30 below_threshold ELEK3
+b_cotahist,BR_CVM_006017,FBMC3,ON,FBMC4,PN,2012-11-06,2012-11-12,3,103,0.068,false,0.004,0.052,2012-12-31 below_threshold FBMC4; 2013-03-31 below_threshold FBMC4; 2013-06-30 below_threshold FBMC4; 2013-09-30 below_threshold FBMC4
+b_cotahist,BR_CVM_006211,FRAS4,PN,FRAS3,ON,2014-01-06,2014-01-08,1,18,0.032,false,0.872,0.844,2014-03-31 below_threshold FRAS3; 2014-06-30 below_threshold FRAS3; 2014-09-30 below_threshold FRAS3; 2014-12-31 below_threshold FRAS3
+b_cotahist,BR_CVM_008575,LEVE4,PN,LEVE3,ON,2011-01-07,2011-01-12,2,0,0.0,true,0.852,0.9,2011-06-30 history_incomplete LEVE3; 2011-09-30 history_incomplete LEVE3; 2011-12-31 history_incomplete LEVE3
+b_cotahist,BR_CVM_009415,AHEB6,PNB,AHEB3,ON,2025-05-19,2025-05-21,1,353,0.296,false,0.036,0.164,2025-06-30 below_threshold AHEB3; 2025-09-30 below_threshold AHEB3
+b_cotahist,BR_CVM_010880,SOND3,ON,SOND5,PNA,2026-01-13,2026-01-19,3,665,0.136,false,0.016,0.24444444444444444,""
+b_cotahist,BR_CVM_010960,SPRI6,PNB,SPRI5,PNA,2020-08-27,2020-08-31,1,651,0.24,false,0.192,0.012,""
+b_cotahist,BR_CVM_011398,CRPG3,ON,CRPG6,PNB,2026-07-29,2026-07-30,0,1891,0.364,false,0.092,0.4222222222222222,""
+b_cotahist,BR_CVM_012262,LFFE4,PN,LFFE3,ON,2017-07-19,2017-07-20,0,119,0.388,false,0.244,0.02,""
+b_cotahist,BR_CVM_013412,PTPA3,ON,PTPA4,PN,2016-07-05,2016-07-07,1,408,0.072,false,0.016,0.012,""
+b_cotahist,BR_CVM_013986,SUZB5,PNA,SUZB3,ON,2017-11-09,2017-11-10,0,0,0.0,true,1.0,1.0,2017-12-31 history_incomplete SUZB3; 2018-03-31 history_incomplete SUZB3; 2018-06-30 history_incomplete SUZB3; 2018-09-30 history_incomplete SUZB3
+b_cotahist,BR_CVM_014176,ELPL4,PN,ELPL3,ON,2017-11-24,2017-11-27,0,265,0.432,false,1.0,1.0,2017-12-31 below_threshold ELPL3; 2018-03-31 below_threshold ELPL3; 2018-06-30 below_threshold ELPL3
+b_cotahist,BR_CVM_014311,CPLE11,UNT,CPLE5,PNA,2023-12-22,2023-12-26,0,219,0.428,false,1.0,0.44,""
+b_cotahist,BR_CVM_014362,CEPE3,ON,CEPE5,PNA,2020-12-30,2021-01-04,0,475,0.192,false,0.016,0.372,2020-12-31 below_threshold CEPE5; 2021-03-31 below_threshold CEPE5; 2021-06-30 below_threshold CEPE5; 2021-09-30 below_threshold CEPE5; 2021-12-31 below_threshold CEPE5
+b_cotahist,BR_CVM_014362,CEPE3,ON,CEPE6,PNB,2020-12-30,2021-01-04,0,99,0.072,false,0.016,0.244,2020-12-31 below_threshold CEPE5; 2021-03-31 below_threshold CEPE5; 2021-06-30 below_threshold CEPE5; 2021-09-30 below_threshold CEPE5; 2021-12-31 below_threshold CEPE5
+b_cotahist,BR_CVM_014362,CEPE6,PNB,CEPE5,PNA,2022-10-26,2022-10-28,1,639,0.34,false,0.188,0.004,""
+b_cotahist,BR_CVM_014826,PCAR5,PNA,PCAR4,PN,2011-03-31,2011-04-01,0,0,0.0,true,1.0,1.0,2011-06-30 history_incomplete PCAR4; 2011-09-30 history_incomplete PCAR4; 2011-12-31 history_incomplete PCAR4; 2012-03-31 history_incomplete PCAR4
+b_cotahist,BR_CVM_014826,PCAR4,PN,PCAR3,ON,2020-02-28,2020-03-02,0,56,0.132,false,1.0,1.0,2020-03-31 below_threshold PCAR3; 2020-06-30 below_threshold PCAR3; 2020-09-30 below_threshold PCAR3; 2020-12-31 below_threshold PCAR3
+b_cotahist,BR_CVM_017892,STBP11,UNT,STBP3,ON,2016-08-19,2016-08-22,0,0,0.0,true,1.0,1.0,2016-09-30 history_incomplete STBP3; 2016-12-31 history_incomplete STBP3; 2017-03-31 history_incomplete STBP3; 2017-06-30 history_incomplete STBP3
+b_cotahist,BR_CVM_018139,CSRN6,PNB,CSRN5,PNA,2024-08-28,2024-08-29,0,354,0.164,false,0.184,0.004,""
+b_cotahist,BR_CVM_018465,UGPA4,PN,UGPA3,ON,2011-08-16,2011-08-17,0,3,0.004,false,1.0,1.0,2011-09-30 history_incomplete UGPA3; 2011-12-31 history_incomplete UGPA3; 2012-03-31 history_incomplete UGPA3; 2012-06-30 history_incomplete UGPA3
+b_cotahist,BR_CVM_018970,GETI3,ON,TIET11,UNT,2015-12-30,2016-01-04,0,0,0.0,true,1.0,1.0,2016-03-31 below_threshold TIET3; 2016-06-30 below_threshold TIET3; 2016-09-30 below_threshold TIET3; 2016-12-31 below_threshold TIET3
+b_cotahist,BR_CVM_019305,BIOM4,PN,BIOM3,ON,2013-08-30,2013-09-03,1,74,0.12,false,0.524,0.592,2013-09-30 below_threshold BIOM3; 2013-12-31 below_threshold BIOM3; 2014-03-31 below_threshold BIOM3; 2014-06-30 below_threshold BIOM3
+b_cotahist,BR_CVM_020150,AFLU3,ON,AFLU5,PNA,2017-11-22,2017-11-23,0,1,0.004,false,0.368,0.004,""

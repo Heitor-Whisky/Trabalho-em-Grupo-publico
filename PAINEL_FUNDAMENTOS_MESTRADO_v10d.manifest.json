@@ -1,0 +1,28 @@
+{
+  "sources": {
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\exports\\v10d_20261001\\orientacoes.json": "fcb95bfe81afcc3a9b0681eefcbc43d71aacf653a6afc604fe59d8c661d3a8ff",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\exports\\v10d_20261001\\painel_fundamentos.parquet": "18e414ac06b5d495eb5df94cdf3f6bf55afd87a1764d7b23e0072ec6590ed220",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\exports\\v10d_20261001\\dicionario.parquet": "d392cf4184c783a0e79bae716f468343372c1dd169ef67cc405ea55fe2dfd36f",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\exports\\v10d_20261001\\cobertura_variavel.parquet": "0ce60bb846c48c9b79a51d16644e18ff1e260f5d03c0bc1e6bf496f63ee16cda",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\continuidade_fundamentos_B_20260918\\excel_aux_mestrado\\empresas_mestrado.parquet": "41163ffa39739cf1dd5bd560d3b149712eb6b0561acc70605beb74d4c6753672",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\exports\\v10d_20261001\\lacunas_taxonomia.parquet": "a6075cae423a4b5192fee745478995d4616c1b3646597e7aec2cc18dfadfead3",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\exports\\v10d_20261001\\comparacao_v10b.parquet": "89c562642434b18a623e625382f013c4d44d05559d23cb63eb360ef4d4a6d4df",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\exports\\v10d_20261001\\pit_vs_reapresentado_resumo.parquet": "a3748cfe9917b21aadf19680577e059eeeab757894f9e0a7610f149793cdde2a"
+  },
+  "configuration_hash": "6f9b1ea5bc27ff8a7e6f323a9a2201b4eb44e339dde2c161608c78deca28bd1f",
+  "output_hash": "6cc80bc6aee63810b0e51a04dde18f079145c4ffc853aa3624690361c01a81d4",
+  "rows": {
+    "Como usar": 16,
+    "Painel": 14106,
+    "Dicionário": 163,
+    "Cobertura": 300,
+    "Empresas": 277,
+    "Lacunas": 1208,
+    "Comparação": 300,
+    "PIT x reapresentado": 29
+  },
+  "values": "canonical service results; no spreadsheet recalculation or imputation",
+  "builder_hash": "67944d237ccabda8a37b093da0b468c902b91288eb6e67034a5e9f3977d3da2b",
+  "engine": "openpyxl streaming (explicit portable mode)",
+  "literal_text_cells_preserved": 0
+}

@@ -12,7 +12,7 @@ import json
 from pathlib import Path
 import polars as pl
 
-from marketdata.analytics.knowledge_quarters import KnowledgeQuarters, Cell, quarter_end
+from marketdata.analytics.knowledge_quarters import KnowledgeQuarters, Cell, quarter_end, quarter_start
 from marketdata.utils.files import compute_file_sha256, atomic_write_bytes
 
 
@@ -48,6 +48,55 @@ def ratio(numerator, denominator, formula, positive=True):
     value = None if reasons else numerator.value / denominator.value
     return Cell(value, reasons, numerator.origins | denominator.origins, signatures, formula,
                 {"method": formula, "numerator": numerator.calculation, "denominator": denominator.calculation})
+
+
+def restated_observations(observations, docs, cfg):
+    """As-restated keys: point-in-time keys plus quarter-ends published only as comparatives.
+
+    Every observation is evaluated at the fixed ``snapshot_cutoff`` with no
+    pinned document; the original receipt stays in ``pit_knowledge_date``.
+    """
+    snapshot = cfg.get("snapshot_cutoff")
+    if not snapshot:
+        raise ValueError("vintage_mode latest_known requer snapshot_cutoff")
+    out = [dict(o, pit_knowledge_date=o["filing_date"], filing_date=snapshot, vintage_mode="latest_known",
+                observation_restriction="") for o in observations]
+    start = cfg.get("restated_start")
+    if start and observations:
+        company = observations[0]["company_id"]
+        first = min(o["reference_date"] for o in observations)
+        ends = sorted({e for d in docs for e in (d.get("economic_ends") or [])
+                       if start <= e < first and quarter_end(e) == e and d.get("filing_date") and d["filing_date"] <= snapshot})
+        for end in ends:
+            out.append({"document_key": f"{company}|COMPARATIVE|{end}|0|restated", "company_id": company, "reference_date": end,
+                        "document_type": "DFP" if end[5:] == "12-31" else "ITR", "filing_version": 0, "filing_date": snapshot,
+                        "pit_knowledge_date": None, "has_original": False, "first_version_missing": False,
+                        "same_day_multiple_documents": False, "observation_restriction": "", "vintage_mode": "latest_known"})
+    return sorted(out, key=lambda o: o["reference_date"])
+
+
+def restated_fields(record, engine):
+    """Per-value availability for as-restated rows: latest receipt among its documents."""
+    if not getattr(engine, "latest_known", False):
+        return {}
+    dates = [engine.document_metadata.get(d, {}).get("filing_date") for d in record.get("component_documents") or []]
+    dates = [d for d in dates if d]
+    return {"vintage": "as_restated", "pit_knowledge_date": engine.observation.get("pit_knowledge_date"),
+            "result_available_from": max(dates) if dates and record.get("value") is not None else None}
+
+
+def drop_superseded_warmup(rows, cutoff, start):
+    """Rows of periods before ``start`` are history only until superseded.
+
+    Once a document of the observation window (known at the cutoff) publishes
+    the same account window, the warm-up row leaves the history: it neither
+    competes as a candidate nor creates a restatement signal against it.
+    """
+    if not start:
+        return rows
+    window = lambda r: (r["statement_type"], r["account_code"], r["consolidated"], r.get("start_date"), r["end_date"])
+    later = {window(r) for r in rows if r["reference_date"] >= start and r.get("filing_date") and cutoff and r["filing_date"] <= cutoff}
+    return [r for r in rows if r["reference_date"] >= start or window(r) not in later]
 
 
 def mean_stock(a, b):
@@ -190,7 +239,7 @@ class QuarterlyResearch:
                 continue
             rows = accounts.filter(pl.col("company_id") == company).to_dicts()
             docs = documents.filter(pl.col("company_id") == company).to_dicts()
-            observations = self.observations(docs)
+            observations = self.select_observations(docs)
             output = []
             for obs in observations:
                 output.extend(self.transform(rows, docs, obs))
@@ -236,21 +285,77 @@ class QuarterlyResearch:
             output.append(obs)
         return output
 
+    def select_observations(self, docs):
+        """Observations of the configured window; earlier documents remain history only."""
+        if self.cfg.get("vintage_mode") == "latest_known":
+            return restated_observations(self.observations(docs), docs, self.cfg)
+        start = self.cfg.get("observation_start")
+        return [o for o in self.observations(docs) if not start or o["reference_date"] >= start]
+
     def transform(self, rows, docs, obs):
         rows=self.controlled_rows(rows)
         docs=self.documentary_accounts.augment_documents(docs,obs['company_id'],obs['filing_date'])
         breaks = [b for b in self.breaks if b["company_id"] == obs["company_id"]]
         # Continuity is a cross-document hypothesis, never a change of regime.
         allow_fallback = self.cfg.get('allow_individual_fallback', False)
-        engine = KnowledgeQuarters(rows, docs, obs, self.cfg.get("consolidated", True), self.cfg.get("tolerance_brl", "0.01"), [b["date"] for b in breaks], self.cfg.get("precision_evidence", {}), self.documentary_evidence, self.comparability_policy, allow_individual_fallback=allow_fallback, scope_policy=getattr(self,'scope_policy',None))
+        def factory(rows, docs, obs):
+            rows = drop_superseded_warmup(rows, obs.get("filing_date"), self.cfg.get("observation_start"))
+            return KnowledgeQuarters(rows, docs, obs, self.cfg.get("consolidated", True), self.cfg.get("tolerance_brl", "0.01"), [b["date"] for b in breaks], self.cfg.get("precision_evidence", {}), self.documentary_evidence, self.comparability_policy, allow_individual_fallback=allow_fallback, scope_policy=getattr(self,'scope_policy',None))
+        engine = factory(rows, docs, obs)
         end = obs["reference_date"]
+        compute = lambda e: self.basic_cells(e, end, breaks)
+        cells = compute(engine)
+        from marketdata.analytics.deferred_knowledge import recover, record_fields
+        deferred = self.cfg.get("deferred_knowledge") or {}
+        recovered, _ = recover(factory, compute, rows, docs, obs, engine, cells, deferred)
+        for name, (cell, _, _) in recovered.items():
+            cells[name] = cell
+        output = []
+        source_units = {r['canonical_id']: r.get('analytic_unit') for r in rows}
+        ratio_names = {r['variable'] for r in self.dictionary['ratios']}
+        for name, cell in cells.items():
+            cell_engine = recovered[name][1] if name in recovered else engine
+            cell = cell_engine.apply_observation_restriction(cell)
+            units = {source_units.get(i) for i in cell.origins}
+            unit = 'ratio' if name in ratio_names else (next(iter(units)) if len(units) == 1 else None)
+            output.append({"company_id": obs["company_id"], "reference_date": end, "knowledge_date": obs["filing_date"],
+                "observation_document": obs["document_key"], "document_type": obs["document_type"], "filing_version": obs["filing_version"],
+                "first_version_missing": obs["first_version_missing"], "same_day_multiple_documents": obs["same_day_multiple_documents"],
+                "temporal_resolution": "receipt_date_only_end_of_day", "historical_series": "latest_comparable_available_at_observation_cutoff",
+                "consolidated": cell_engine.consolidated, "unit": unit, "variable": name, "value": float(cell.value) if cell.value is not None else None,
+                "value_decimal": str(cell.value) if cell.value is not None else None,
+                "status": "available" if cell.value is not None else "unavailable", "reasons": sorted(cell.reasons),
+                "formula": cell.formula, "canonical_components": sorted(cell.origins),
+                "calculation_json": json.dumps(cell.calculation, sort_keys=True),
+                "external_break_event_ids": sorted(b["event_id"] for b in breaks if quarter_end(end, -8) < b["date"] <= end),
+                "negative_value_flag": cell.value < 0 if cell.value is not None else None,
+                "extreme_ratio_review_flag": abs(cell.value) > 10 if name in ratio_names and cell.value is not None else False,
+                **record_fields(recovered, name, bool(deferred.get("enabled")))})
+        from marketdata.analytics.comparability_policy import result_metadata
+        for record in output:
+            name = record['variable']
+            record.update(result_metadata(cells[name], recovered[name][1] if name in recovered else engine))
+            record.update(restated_fields(record, engine))
+        return output
+
+    def basic_cells(self, engine, end, breaks):
         cells = {}
+        # Opt-in: growth inside the observation's own document (current column vs
+        # its prior-year comparative), for the quarter and the fiscal year to date.
+        same_document = set((self.dictionary.get("same_document_growth") or {}).get("variables", []))
         for m in self.maps:
             name = m["variable"]
             cells[name + ("_quarter" if m["kind"] == "flow" else "")] = engine.quarter(m, end)
             if m["kind"] == "flow":
                 cells[name + "_ttm"] = engine.ttm(m, end)
                 cells[name + "_ttm_prior_year_at_current_cutoff"] = engine.ttm(m, quarter_end(end, -4))
+                if name in same_document:
+                    prior = quarter_end(end, -4)
+                    year_end = engine.fiscal_year_end_month(end) or 12
+                    for label, start, prior_start in [("quarter", quarter_start(end), quarter_start(prior)),
+                                                      ("ytd", engine.fiscal_start(end, year_end), engine.fiscal_start(prior, year_end))]:
+                        cells[f"{name}_{label}_same_doc"] = engine.same_document(m, start, end)
+                        cells[f"{name}_{label}_same_doc_prior_year"] = engine.same_document(m, prior_start, prior)
             else:
                 cells[name + "_prior_year_at_current_cutoff"] = engine.quarter(m, quarter_end(end, -4))
                 cells[name + "_average"] = mean_stock(cells[name], cells[name + "_prior_year_at_current_cutoff"])
@@ -276,29 +381,7 @@ class QuarterlyResearch:
                 else:
                     cell.calculation['break_warning'] = 'external_accounting_break_crossed'
             cells[recipe["variable"]] = cell
-        output = []
-        source_units = {r['canonical_id']: r.get('analytic_unit') for r in rows}
-        ratio_names = {r['variable'] for r in self.dictionary['ratios']}
-        for name, cell in cells.items():
-            cell = engine.apply_observation_restriction(cell)
-            units = {source_units.get(i) for i in cell.origins}
-            unit = 'ratio' if name in ratio_names else (next(iter(units)) if len(units) == 1 else None)
-            output.append({"company_id": obs["company_id"], "reference_date": end, "knowledge_date": obs["filing_date"],
-                "observation_document": obs["document_key"], "document_type": obs["document_type"], "filing_version": obs["filing_version"],
-                "first_version_missing": obs["first_version_missing"], "same_day_multiple_documents": obs["same_day_multiple_documents"],
-                "temporal_resolution": "receipt_date_only_end_of_day", "historical_series": "latest_comparable_available_at_observation_cutoff",
-                "consolidated": engine.consolidated, "unit": unit, "variable": name, "value": float(cell.value) if cell.value is not None else None,
-                "value_decimal": str(cell.value) if cell.value is not None else None,
-                "status": "available" if cell.value is not None else "unavailable", "reasons": sorted(cell.reasons),
-                "formula": cell.formula, "canonical_components": sorted(cell.origins),
-                "calculation_json": json.dumps(cell.calculation, sort_keys=True),
-                "external_break_event_ids": sorted(b["event_id"] for b in breaks if quarter_end(end, -8) < b["date"] <= end),
-                "negative_value_flag": cell.value < 0 if cell.value is not None else None,
-                "extreme_ratio_review_flag": abs(cell.value) > 10 if name in {r["variable"] for r in self.dictionary["ratios"]} and cell.value is not None else False})
-        from marketdata.analytics.comparability_policy import result_metadata
-        for record in output:
-            record.update(result_metadata(cells[record['variable']], engine))
-        return output
+        return cells
 
 
 def main():

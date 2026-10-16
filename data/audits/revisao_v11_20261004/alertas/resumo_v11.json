@@ -1,0 +1,57 @@
+{
+  "marco": "v11",
+  "janelas": 11277,
+  "da_v9": 10567,
+  "v9_sem_retorno_no_marco": 54,
+  "novas": 710,
+  "trocas_por_correcao_nova": 139,
+  "return_cross_check": {
+    "concordante": 8720,
+    "corrigido_documental": 90,
+    "corrigido_para_b3": 112,
+    "divergencia_1_5pp": 133,
+    "divergente_inconclusivo": 4,
+    "saida_opa_dinheiro": 13,
+    "sem_comparacao_b3_quebra": 298,
+    "somente_b3": 1893,
+    "somente_yahoo": 9,
+    "yahoo_confirmado": 5
+  },
+  "novas_por_classe": {
+    "concordante": 491,
+    "corrigido_documental": 27,
+    "corrigido_para_b3": 13,
+    "divergencia_1_5pp": 1,
+    "saida_opa_dinheiro": 13,
+    "sem_comparacao_b3_quebra": 32,
+    "somente_b3": 128,
+    "somente_yahoo": 4,
+    "yahoo_confirmado": 1
+  },
+  "booleanos_novas": {
+    "restituicao_capital_na_janela": 2,
+    "marca_x_sem_fator_na_janela": 0,
+    "situacao_especial_na_janela": 50,
+    "bdi58_na_janela": 3
+  },
+  "gol_20250630": 1,
+  "subscricoes_incertas": 4,
+  "neutral_values": [
+    "concordante",
+    "corrigido_para_b3",
+    "yahoo_confirmado",
+    "somente_b3",
+    "somente_yahoo",
+    "repeticao",
+    "codigo_duplo",
+    "corrigido_documental",
+    "saida_opa_dinheiro"
+  ],
+  "inputs": {
+    "data\\audits\\revisao_v9_20261003\\proventos\\alertas_janela.parquet": "baf3980363cc23ebd86f1c8bc3c2d728fa8842a7fbe7ad9c22612e2f78e3c097",
+    "data\\audits\\revisao_v11_20261004\\retornos\\correcoes_v11.parquet": "974989b9432bf09a6847cef3ce220bbbe060c3bf35ac49a2b2840e888425dd66",
+    "data\\audits\\formacao_v11_20261004\\resultado\\retornos_formacao.parquet": "ed1d61c0b8c77c3f96cbd2dd77af423a25d4d5ecc3bbbd1c2084f84a65bdca34"
+  },
+  "output_sha256": "16aafc2a3a5a9fe6e71302fc6f9a1798fc98e47a903fea9f51bdea1233b4d991",
+  "code": "e92caceddd0f7ca789bb02c77fbc5d945dfece4bd447005eb13ac82a6f408c61"
+}

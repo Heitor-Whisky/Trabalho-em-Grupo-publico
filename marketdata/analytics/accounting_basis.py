@@ -11,11 +11,46 @@ from marketdata.analytics.normalized_dimensions import comparison_scale, normali
 from marketdata.analytics.account_labels import label_matches, normalized_label, enabled, scope_account_names
 
 
+def _matches_key(mapping):
+    """Everything ``AccountingBasis.matches`` reads from a mapping. Semantic members are
+    the dictionary's own long-lived records, so their identities are stable keys."""
+    members = mapping.get('semantic_members')
+    return (None if members is None else tuple(id(m) for m in members), tuple(mapping.get('statements') or ()),
+            mapping.get('code'), tuple(sorted(mapping.get('names') or ())), mapping.get('description_normalization'))
+
+
+def matching_rows(engine, attribute, mapping):
+    """``[r for r in getattr(engine, attribute) if AccountingBasis.matches(r, mapping)]``,
+    computed once per row list and mapping content.
+
+    Engines only ever assign these lists (never modify them in place), and shallow
+    copies that replace one (e.g. a document-scoped engine) get a new list: the cache is
+    keyed by the list's identity, holding a reference so the identity cannot be reused,
+    and by the mapping's content, since mappings are rebuilt on every call.
+    """
+    rows = getattr(engine, attribute)
+    cache = engine.__dict__.setdefault('_basis_matching_rows', {})
+    key = (attribute, id(rows), _matches_key(mapping))
+    hit = cache.get(key)
+    if hit is None or hit[0] is not rows:
+        hit = cache[key] = (rows, [r for r in rows if AccountingBasis.matches(r, mapping)])
+    return hit[1]
+
+
 class AccountingBasis:
-    def __init__(self, rows, mapping, tolerance, precision_evidence=None, cutoff=None, comparison_allowance=None):
+    def __init__(self, rows, mapping, tolerance, precision_evidence=None, cutoff=None, comparison_allowance=None, statement_order=False,
+                 rows_normalized=False):
         # Callers select the historical rows; cutoff governs documentary
         # precision here, as in the existing public contract.
-        rows = normalize_dimension_rows(rows)
+        # statement_order (as-restated variant): documents are ordered by the
+        # statement they belong to, then by filing, as in the value selector.
+        # rows_normalized: the rows are a subset of normalize_dimension_rows output
+        # (KnowledgeQuarters.history). Normalizing again yields rows of identical
+        # content (a subset's scale groups are never more mixed, and converted rows
+        # are recomputed from unchanged fields), and no row is modified here, so it
+        # is skipped instead of being repeated for every flow variable.
+        if not rows_normalized:
+            rows = normalize_dimension_rows(rows)
         self.tolerance = tolerance
         self.precision_evidence = precision_evidence or {}
         self.cutoff = cutoff
@@ -38,7 +73,8 @@ class AccountingBasis:
                 row.get('equity_column') or '')
             self.dimensions[row['canonical_id']]=dimension
             doc = row['document_key']
-            self.rank[doc] = (row['filing_date'], row['reference_date'], row['filing_version'])
+            self.rank[doc] = ((row['reference_date'], row['filing_date'], row['filing_version']) if statement_order
+                              else (row['filing_date'], row['reference_date'], row['filing_version']))
             key = (row['start_date'], row['end_date'])
             self.profile_dimensions[doc].setdefault(key,set()).add(dimension)
             value = row['analytic_value']

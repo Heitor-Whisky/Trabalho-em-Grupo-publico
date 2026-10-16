@@ -1,0 +1,12 @@
+{
+ "symbol": "SMLE3.SA",
+ "url": "https://query2.finance.yahoo.com/v8/finance/chart/SMLE3.SA?period1=0&period2=1791248161&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+ "http_status": 404,
+ "sha256": "f0b5f9feeac9f1fc93c31b1edc03fbc1fda4acb3ec5e233ebb39d6f8b66e1769",
+ "consultado_em": "2026-10-06T00:56:01Z",
+ "yahoo_error": {
+  "code": "Not Found",
+  "description": "No data found, symbol may be delisted"
+ },
+ "serie_existe": false
+}

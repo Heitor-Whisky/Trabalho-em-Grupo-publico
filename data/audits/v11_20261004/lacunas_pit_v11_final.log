@@ -1,0 +1,75 @@
+{
+  "contract": "gap-diagnostics-v1",
+  "created_at": "2026-10-04T22:15:39.827874+00:00",
+  "config": {
+    "partitions": "C:\\motor_execucoes\\v11_20261004\\pit\\reintegrado\\partitions",
+    "documents": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v11_20261004\\documents_v11.parquet",
+    "baseline": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v10g_20261003\\pit\\lacunas_final\\celulas.parquet"
+  },
+  "code_sha256": "1b89bd0cc06a602f40f1acf89f69922875b9a2c18f615c2cefc23debd8b124ab",
+  "causes": [
+    "source_refiled_after_cutoff",
+    "source_first_filed_after_cutoff",
+    "source_window_never_published",
+    "source_document_absent",
+    "source_value_null_or_conflict",
+    "documentary_restriction_reviewed",
+    "account_identity_divergence",
+    "account_label_not_verified",
+    "basis_operand_restated",
+    "basis_restatement_unbridged",
+    "basis_context_unwaived",
+    "basis_incompatible_overlap",
+    "route_disagreement",
+    "dimension_or_scale_mismatch",
+    "scope_transition_blocked",
+    "non_calendar_fiscal_period",
+    "ambiguous_original_documents",
+    "external_break_crossed",
+    "indicator_scope_unresolved",
+    "ratio_undefined_nonpositive_denominator",
+    "unmapped"
+  ],
+  "imputation": false,
+  "files": {
+    "celulas.parquet": {
+      "sha256": "4fc1b7e7aac8e2500c921c5c3e01500216342d1bb97f129f55cbd04d27d977ab",
+      "rows": 334710
+    },
+    "operandos.parquet": {
+      "sha256": "b378913a95e0682db06bf92300d6b1b165e0fab1c8067066fa8454dc390c6ed1",
+      "rows": 62598
+    },
+    "taxonomia.parquet": {
+      "sha256": "e9282ca7f2f7b06dce1ae6b9a9b27802724f17b870cd31fb1b980c865da9d931",
+      "rows": 1294
+    },
+    "taxonomia.csv": {
+      "sha256": "1ee3e3177381373daba31b1adcdea0e465264df778a7ed8d1751b58044b80b87",
+      "rows": 1294
+    },
+    "sinalizacao_painel.parquet": {
+      "sha256": "f316d6e579f01ff1c8c4edd817f9ccfa0d64c73408c3fcbdf5b8edf567b2d56e",
+      "rows": 18595
+    },
+    "resumo.parquet": {
+      "sha256": "25ef1eac55bf890a1c3f663a57e22ee97b9575ac0ecceaa178ae744fb0065308",
+      "rows": 79
+    },
+    "resumo.csv": {
+      "sha256": "67b2118321321eb6116191a9b3c124b2f7f50bde34646e37c2289d37f5bc4ec8",
+      "rows": 79
+    },
+    "trava.parquet": {
+      "sha256": "1500365a66a44cdb4c1b2f47e99f183dd0da35ea705b59e85e4d6fb4f2585955",
+      "rows": 14218
+    },
+    "trava.csv": {
+      "sha256": "06e2a4a379efd0cc5833657baaedc7d98e5bf8bc659eb114fb69ee19fcef17eb",
+      "rows": 14218
+    }
+  },
+  "internal_gaps": 31806,
+  "internal_unmapped": 0,
+  "gate_failures": 14218
+}

@@ -1,0 +1,10 @@
+﻿scenario,observations,companies,reference_first,reference_last
+main,6378,187,2012-09-30,2025-12-31
+crescimento_ttm_no_corte,6378,187,2012-09-30,2025-12-31
+sem_maturacao,7132,191,2011-03-31,2025-12-31
+ampliado_obrigatorio,6271,186,2012-09-30,2025-12-31
+sem_exigencia_negociacao_nos_extremos,6406,187,2012-09-30,2025-12-31
+idade_maxima_120_dias,5945,186,2012-12-31,2025-12-31
+referencias_2012_2024,5461,184,2012-12-31,2024-12-31
+sem_datas_alem_do_painel,6209,187,2012-09-30,2025-12-31
+papel_por_volume_disponivel,6378,187,2012-09-30,2025-12-31

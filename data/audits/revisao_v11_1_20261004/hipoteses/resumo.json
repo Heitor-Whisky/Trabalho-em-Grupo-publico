@@ -1,0 +1,304 @@
+{
+  "variaveis": [
+    "asset_turnover_ttm",
+    "assets",
+    "assets_average",
+    "assets_prior_year_at_current_cutoff",
+    "cash",
+    "cfo_assets_ttm",
+    "equity_total",
+    "financial_debt_identified",
+    "net_income_total_ttm",
+    "revenue_ytd_same_doc",
+    "revenue_ytd_same_doc_prior_year",
+    "revenue_ytd_yoy_same_doc",
+    "roa_ttm"
+  ],
+  "linhas_da_formacao": 17689,
+  "linhas_com_marca": 3473,
+  "marcas_na_formacao": {
+    "individual_presumido": 2689,
+    "individual_documentado": 10,
+    "ttm_trimestres_aceitos": 959
+  },
+  "presumido_e_documentado_na_mesma_linha": 1,
+  "hipoteses_por_variavel_na_formacao": [
+    {
+      "variable": "asset_turnover_ttm",
+      "hypothesis": null,
+      "rows": 3371
+    },
+    {
+      "variable": "asset_turnover_ttm",
+      "hypothesis": "absence_of_consolidated_assumed_absence_of_subsidiaries",
+      "rows": 2416
+    },
+    {
+      "variable": "asset_turnover_ttm",
+      "hypothesis": "accepted_quarters_comparable_across_observation_vintages",
+      "rows": 826
+    },
+    {
+      "variable": "asset_turnover_ttm",
+      "hypothesis": "continuity_of_accounting_basis_between_unbridged_documents",
+      "rows": 12494
+    },
+    {
+      "variable": "asset_turnover_ttm",
+      "hypothesis": "documented_absence_of_subsidiaries_individual_equivalent",
+      "rows": 9
+    },
+    {
+      "variable": "asset_turnover_ttm",
+      "hypothesis": "operand_surviving_version_filed_after_cutoff",
+      "rows": 388
+    },
+    {
+      "variable": "assets",
+      "hypothesis": null,
+      "rows": 15035
+    },
+    {
+      "variable": "assets",
+      "hypothesis": "absence_of_consolidated_assumed_absence_of_subsidiaries",
+      "rows": 2625
+    },
+    {
+      "variable": "assets",
+      "hypothesis": "documented_absence_of_subsidiaries_individual_equivalent",
+      "rows": 9
+    },
+    {
+      "variable": "assets_average",
+      "hypothesis": null,
+      "rows": 14026
+    },
+    {
+      "variable": "assets_average",
+      "hypothesis": "absence_of_consolidated_assumed_absence_of_subsidiaries",
+      "rows": 2438
+    },
+    {
+      "variable": "assets_average",
+      "hypothesis": "documented_absence_of_subsidiaries_individual_equivalent",
+      "rows": 9
+    },
+    {
+      "variable": "assets_average",
+      "hypothesis": "operand_surviving_version_filed_after_cutoff",
+      "rows": 48
+    },
+    {
+      "variable": "assets_prior_year_at_current_cutoff",
+      "hypothesis": null,
+      "rows": 14061
+    },
+    {
+      "variable": "assets_prior_year_at_current_cutoff",
+      "hypothesis": "absence_of_consolidated_assumed_absence_of_subsidiaries",
+      "rows": 2441
+    },
+    {
+      "variable": "assets_prior_year_at_current_cutoff",
+      "hypothesis": "documented_absence_of_subsidiaries_individual_equivalent",
+      "rows": 9
+    },
+    {
+      "variable": "assets_prior_year_at_current_cutoff",
+      "hypothesis": "operand_surviving_version_filed_after_cutoff",
+      "rows": 48
+    },
+    {
+      "variable": "cash",
+      "hypothesis": null,
+      "rows": 15047
+    },
+    {
+      "variable": "cash",
+      "hypothesis": "absence_of_consolidated_assumed_absence_of_subsidiaries",
+      "rows": 2629
+    },
+    {
+      "variable": "cash",
+      "hypothesis": "documented_absence_of_subsidiaries_individual_equivalent",
+      "rows": 9
+    },
+    {
+      "variable": "cfo_assets_ttm",
+      "hypothesis": null,
+      "rows": 3355
+    },
+    {
+      "variable": "cfo_assets_ttm",
+      "hypothesis": "absence_of_consolidated_assumed_absence_of_subsidiaries",
+      "rows": 2411
+    },
+    {
+      "variable": "cfo_assets_ttm",
+      "hypothesis": "accepted_quarters_comparable_across_observation_vintages",
+      "rows": 2001
+    },
+    {
+      "variable": "cfo_assets_ttm",
+      "hypothesis": "continuity_of_accounting_basis_between_unbridged_documents",
+      "rows": 12421
+    },
+    {
+      "variable": "cfo_assets_ttm",
+      "hypothesis": "documented_absence_of_subsidiaries_individual_equivalent",
+      "rows": 9
+    },
+    {
+      "variable": "cfo_assets_ttm",
+      "hypothesis": "operand_surviving_version_filed_after_cutoff",
+      "rows": 323
+    },
+    {
+      "variable": "equity_total",
+      "hypothesis": null,
+      "rows": 15032
+    },
+    {
+      "variable": "equity_total",
+      "hypothesis": "absence_of_consolidated_assumed_absence_of_subsidiaries",
+      "rows": 2629
+    },
+    {
+      "variable": "equity_total",
+      "hypothesis": "documented_absence_of_subsidiaries_individual_equivalent",
+      "rows": 9
+    },
+    {
+      "variable": "financial_debt_identified",
+      "hypothesis": null,
+      "rows": 15039
+    },
+    {
+      "variable": "financial_debt_identified",
+      "hypothesis": "absence_of_consolidated_assumed_absence_of_subsidiaries",
+      "rows": 2629
+    },
+    {
+      "variable": "financial_debt_identified",
+      "hypothesis": "documented_absence_of_subsidiaries_individual_equivalent",
+      "rows": 9
+    },
+    {
+      "variable": "net_income_total_ttm",
+      "hypothesis": null,
+      "rows": 3383
+    },
+    {
+      "variable": "net_income_total_ttm",
+      "hypothesis": "absence_of_consolidated_assumed_absence_of_subsidiaries",
+      "rows": 2671
+    },
+    {
+      "variable": "net_income_total_ttm",
+      "hypothesis": "accepted_quarters_comparable_across_observation_vintages",
+      "rows": 959
+    },
+    {
+      "variable": "net_income_total_ttm",
+      "hypothesis": "continuity_of_accounting_basis_between_unbridged_documents",
+      "rows": 13571
+    },
+    {
+      "variable": "net_income_total_ttm",
+      "hypothesis": "documented_absence_of_subsidiaries_individual_equivalent",
+      "rows": 10
+    },
+    {
+      "variable": "net_income_total_ttm",
+      "hypothesis": "operand_surviving_version_filed_after_cutoff",
+      "rows": 392
+    },
+    {
+      "variable": "revenue_ytd_same_doc",
+      "hypothesis": null,
+      "rows": 15025
+    },
+    {
+      "variable": "revenue_ytd_same_doc",
+      "hypothesis": "absence_of_consolidated_assumed_absence_of_subsidiaries",
+      "rows": 2624
+    },
+    {
+      "variable": "revenue_ytd_same_doc",
+      "hypothesis": "documented_absence_of_subsidiaries_individual_equivalent",
+      "rows": 9
+    },
+    {
+      "variable": "revenue_ytd_same_doc_prior_year",
+      "hypothesis": null,
+      "rows": 14969
+    },
+    {
+      "variable": "revenue_ytd_same_doc_prior_year",
+      "hypothesis": "absence_of_consolidated_assumed_absence_of_subsidiaries",
+      "rows": 2624
+    },
+    {
+      "variable": "revenue_ytd_same_doc_prior_year",
+      "hypothesis": "documented_absence_of_subsidiaries_individual_equivalent",
+      "rows": 9
+    },
+    {
+      "variable": "revenue_ytd_yoy_same_doc",
+      "hypothesis": null,
+      "rows": 14594
+    },
+    {
+      "variable": "revenue_ytd_yoy_same_doc",
+      "hypothesis": "absence_of_consolidated_assumed_absence_of_subsidiaries",
+      "rows": 2241
+    },
+    {
+      "variable": "revenue_ytd_yoy_same_doc",
+      "hypothesis": "documented_absence_of_subsidiaries_individual_equivalent",
+      "rows": 9
+    },
+    {
+      "variable": "roa_ttm",
+      "hypothesis": null,
+      "rows": 3356
+    },
+    {
+      "variable": "roa_ttm",
+      "hypothesis": "absence_of_consolidated_assumed_absence_of_subsidiaries",
+      "rows": 2434
+    },
+    {
+      "variable": "roa_ttm",
+      "hypothesis": "accepted_quarters_comparable_across_observation_vintages",
+      "rows": 898
+    },
+    {
+      "variable": "roa_ttm",
+      "hypothesis": "continuity_of_accounting_basis_between_unbridged_documents",
+      "rows": 12540
+    },
+    {
+      "variable": "roa_ttm",
+      "hypothesis": "documented_absence_of_subsidiaries_individual_equivalent",
+      "rows": 9
+    },
+    {
+      "variable": "roa_ttm",
+      "hypothesis": "operand_surviving_version_filed_after_cutoff",
+      "rows": 374
+    }
+  ],
+  "rotas_trimestres_aceitos_na_formacao": {
+    "net_income_total_ttm": 959,
+    "cfo_ttm": 2026,
+    "revenue_ttm": 887
+  },
+  "inputs": {
+    "data\\audits\\v11_20261004\\pit\\reintegrado\\analytical_long.parquet": "3e3bc6f8d07422c3597487b47440e8a5cc5049305a0c8eea682716973c5dd1f3",
+    "data\\audits\\formacao_v11_1_20261004\\resultado\\painel_formacao.parquet": "5b49a1beccaf5f9850ffcbbda8c6be8afce0ed5640419bc6bacf08311d381cd7",
+    "examples\\prepare_didactic_panel_v11.json": "b8ed44edbd8c22d9eadd19a9f1bea5e76c8ec14c2daf02e36562071eae9a013f"
+  },
+  "output_sha256": "657491ff038ba682d5270e0ef9f91061c40d73439085d75416b25f7da6838fbf",
+  "code": "c2e9973f9b977771a04cadc50d048e7d99ba4a6354cca35d4e0247670857faa6"
+}

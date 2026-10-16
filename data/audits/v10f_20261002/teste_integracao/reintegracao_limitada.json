@@ -1,0 +1,17 @@
+{
+  "partitions": 16,
+  "partitions_equal": true,
+  "long_equal": true,
+  "wide_equal": true,
+  "bytes_old_mb": 330.5,
+  "bytes_new_mb": 465.4,
+  "largest_restated_partition": {
+    "company": "BR_CVM_014826",
+    "rows": 9900,
+    "seconds": 36,
+    "free_at_start_gb": 21.2,
+    "min_free_gb": 9.5,
+    "peak_rss_gb": 11.6
+  },
+  "all_equal": true
+}

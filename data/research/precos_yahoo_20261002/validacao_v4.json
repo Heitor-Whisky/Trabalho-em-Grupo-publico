@@ -1,0 +1,11 @@
+{
+  "observacoes_v4": 5336,
+  "com_barra_nos_dois_extremos": 5336,
+  "dif_max": 1.3019982585404932e-06,
+  "dif_acima_1e-6": 6,
+  "dif_acima_1e-3": 0,
+  "volume_zero_em_extremo": 25,
+  "datas_entrada_fora_do_calendario": 6,
+  "datas_saida_fora_do_calendario": 3,
+  "calendario_dias": 4146
+}

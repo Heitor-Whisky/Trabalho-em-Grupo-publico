@@ -1,0 +1,90 @@
+{
+  "variant": "base",
+  "suspensions": [],
+  "runs": {
+    "pit": {
+      "stages": {
+        "basic": {
+          "seconds": 74.8,
+          "companies_done_seconds": 73.6,
+          "min_free_gb": 13.4
+        },
+        "legacy": {
+          "seconds": 140.3,
+          "companies_done_seconds": 138.3,
+          "min_free_gb": 11.4
+        },
+        "current": {
+          "seconds": 186.8,
+          "companies_done_seconds": 183.3,
+          "min_free_gb": 8.5
+        }
+      },
+      "integration": {
+        "seconds": 157.6,
+        "partition_loop_seconds": 118.6,
+        "min_free_gb": 11.2
+      },
+      "reintegration": {
+        "seconds": 278.5,
+        "partition_loop_seconds": 209.3,
+        "consolidation_seconds": 48.6,
+        "min_free_gb": 11.3
+      },
+      "gaps": {
+        "seconds": 8.0
+      },
+      "total_seconds": 846.0
+    },
+    "restated": {
+      "stages": {
+        "basic": {
+          "seconds": 106.4,
+          "companies_done_seconds": 104.4,
+          "min_free_gb": 14.2
+        },
+        "legacy": {
+          "seconds": 141.8,
+          "companies_done_seconds": 139.4,
+          "min_free_gb": 12.7
+        },
+        "current": {
+          "seconds": 299.3,
+          "companies_done_seconds": 294.9,
+          "min_free_gb": 10.9
+        }
+      },
+      "integration": {
+        "seconds": 199.8,
+        "partition_loop_seconds": 146.9,
+        "min_free_gb": 8.4
+      },
+      "reintegration": {
+        "seconds": 378.9,
+        "partition_loop_seconds": 279.4,
+        "consolidation_seconds": 71.8,
+        "min_free_gb": 7.6
+      },
+      "gaps": {
+        "seconds": 10.8
+      },
+      "total_seconds": 1137.1
+    },
+    "icpc09": {
+      "stages": {
+        "individual": {
+          "seconds": 52.1,
+          "companies_done_seconds": 51.8,
+          "min_free_gb": 17.4
+        }
+      },
+      "integration": {
+        "seconds": 0.3,
+        "partition_loop_seconds": null,
+        "min_free_gb": null
+      },
+      "total_seconds": 52.4
+    }
+  },
+  "total_seconds": 2035.5
+}

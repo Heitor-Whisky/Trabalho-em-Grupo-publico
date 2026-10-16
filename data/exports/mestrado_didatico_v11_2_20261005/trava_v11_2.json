@@ -1,0 +1,82 @@
+{
+  "v11_1": {
+    "linhas": 9199,
+    "companhias": 306
+  },
+  "v11_2": {
+    "linhas": 9212,
+    "companhias": 307
+  },
+  "entram": 13,
+  "saem": 0,
+  "causas": {
+    "entra_na_v11_2:companhia_nova_e21": 6,
+    "entra_na_v11_2:conversao_e20": 7
+  },
+  "sem_causa": [],
+  "linhas_comuns": 9199,
+  "colunas_novas": [
+    "continuidade_sem_ponte",
+    "janela_apos_cancelamento_registro",
+    "new_v11_2"
+  ],
+  "colunas_retiradas": [],
+  "colunas_originais_alteradas": {
+    "occurrence_start": {
+      "linhas": 79,
+      "explicadas": 79,
+      "companhias": 3
+    },
+    "presence": {
+      "linhas": 1,
+      "explicadas": 1,
+      "companhias": 1
+    },
+    "traded_sessions": {
+      "linhas": 1,
+      "explicadas": 1,
+      "companhias": 1
+    },
+    "mean_daily_volume": {
+      "linhas": 1,
+      "explicadas": 1,
+      "companhias": 1
+    },
+    "yahoo_first_bar": {
+      "linhas": 27,
+      "explicadas": 27,
+      "companhias": 2
+    },
+    "source_entry_snapshot": {
+      "linhas": 1585,
+      "explicadas": 7,
+      "companhias": 164
+    },
+    "source_exit_snapshot": {
+      "linhas": 1585,
+      "explicadas": 7,
+      "companhias": 164
+    },
+    "source_entry_chart_sha256": {
+      "linhas": 1585,
+      "explicadas": 7,
+      "companhias": 164
+    },
+    "source_exit_chart_sha256": {
+      "linhas": 1585,
+      "explicadas": 7,
+      "companhias": 164
+    },
+    "company_rows_main": {
+      "linhas": 118,
+      "explicadas": 79,
+      "companhias": 3
+    },
+    "company_rows_common": {
+      "linhas": 118,
+      "explicadas": 79,
+      "companhias": 3
+    }
+  },
+  "colunas_com_linhas_sem_causa": {}
+}

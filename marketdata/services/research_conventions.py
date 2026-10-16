@@ -16,6 +16,12 @@ class ResearchConventions(AdvancedResearch):
         super().__init__(config)
         for p in [Path(__file__),Path('marketdata/analytics/semantic_accounts.py'),Path('marketdata/analytics/research_indicators.py'),Path('marketdata/analytics/estimated_ebitda.py')]:
             self.code[str(p)]=compute_file_sha256(p)
+        self.load_preserved(preserve_source)
+
+    def load_preserved(self,preserve_source=None):
+        """(Re)load the preserved legacy variants: a worker keeps one service per stage and
+        swaps only this per company (building the service re-reads every rule catalog)."""
+        self.code={k:v for k,v in self.code.items() if not k.startswith('preserved_dataset:')}
         self.preserved={}
         if self.cfg.get('preserve_from'):
             source=Path(preserve_source or self.cfg['preserve_from']);self.code['preserved_dataset:'+str(source)]=compute_file_sha256(source)

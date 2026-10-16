@@ -1,0 +1,8 @@
+2026: 939522 linhas, 234 companhias, referências ['2026-03-31', '2026-05-31', '2026-06-30']
+Leitura itr_2026.parquet
+basic + 14090
+Componentes itr_2026.parquet
+legacy + 37918
+Componentes itr_2026.parquet
+current + 52400
+{"zip_sha256": "8d055a5ab316a47dba67d306ab4742b643810b14beb783192c3ed5edb329c23b", "released_rows": 939522, "companies": 234, "documents_added": 459, "documents_max_filing_date": "2026-08-24", "documents_2026_references": ["2026-03-31", "2026-05-31", "2026-06-30"], "controls_added": 38494, "controls_changed_2026": 440, "controls_changed_statuses": [{"quality_status": "accounting_reconciliation_divergence", "len": 440}]}

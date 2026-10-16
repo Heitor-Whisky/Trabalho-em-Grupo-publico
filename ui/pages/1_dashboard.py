@@ -11,6 +11,22 @@ from ui.utils.formatting import format_brazilian_number
 from ui.utils.session import init_session_state, set_selected_ticker
 
 
+def _generation_stamp() -> str:
+    """Current generation and manifest mtime: the overview is recomputed only when the generation changes."""
+    from marketdata.config import load_config
+
+    manifest = load_config().storage.gold_dir.parent / "manifest.json"
+    try:
+        return f"{manifest}:{manifest.stat().st_mtime}"
+    except OSError:
+        return str(manifest)
+
+
+@st.cache_data(show_spinner="Lendo a geração local…", ttl=600)
+def _cached_overview(stamp: str) -> dict:
+    return UpdateService().get_system_overview()
+
+
 def render_dashboard_page() -> None:
     """Render home dashboard view."""
     init_session_state()
@@ -22,8 +38,7 @@ def render_dashboard_page() -> None:
     )
 
     # 1. Headline System KPIs
-    update_svc = UpdateService()
-    system_data = update_svc.get_system_overview()
+    system_data = _cached_overview(_generation_stamp())
     if system_data.get("errors"):
         st.warning(
             "Alguns conjuntos estão indisponíveis. As contagens abaixo podem estar incompletas; consulte os logs."

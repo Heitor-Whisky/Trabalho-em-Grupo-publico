@@ -1,0 +1,26 @@
+{
+  "sources": {
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\exports\\v10a_20260930\\orientacoes.json": "6ef4ee9d0458d6f22f14391cf026c5499fe1cc2928fba263c18406a82d52ab51",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\exports\\v10a_20260930\\painel_fundamentos.parquet": "4f42a949a18fd14d069c24de0d9c9e84f795047160607b92385090c7449aa6f8",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\exports\\v10a_20260930\\dicionario.parquet": "55ae0d9d4ff75627759250a06e12afa1ebd90bee08dd5350f3f3996ff8a824b6",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\exports\\v10a_20260930\\cobertura_variavel.parquet": "84621eabef461391fa62827dccad292b11f6e78209571ca2148d4a3038bb34a5",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\continuidade_fundamentos_B_20260918\\excel_aux_mestrado\\empresas_mestrado.parquet": "41163ffa39739cf1dd5bd560d3b149712eb6b0561acc70605beb74d4c6753672",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\exports\\v10a_20260930\\lacunas_taxonomia.parquet": "f1fd6e5921fc4ebe8b5996e759d7e696bead062331fb990f5e40b73b89e07e19",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\exports\\v10a_20260930\\comparacao_v9.parquet": "5f6bded172cf684a78d78e33edf819618deda4aaba3c420f4476984fc85a7bb9"
+  },
+  "configuration_hash": "814461644695f260c6efcbf1888b1c7da94e5cb44cff4cd78708daf5b3e7e9e9",
+  "output_hash": "ba8bb2a30cc5459a77cf98ac8d1f2d65945d8b3534db2f982c77729589e80f69",
+  "rows": {
+    "Como usar": 12,
+    "Painel": 14106,
+    "Dicionário": 123,
+    "Cobertura": 242,
+    "Empresas": 277,
+    "Lacunas": 880,
+    "Comparação v9": 242
+  },
+  "values": "canonical service results; no spreadsheet recalculation or imputation",
+  "builder_hash": "67944d237ccabda8a37b093da0b468c902b91288eb6e67034a5e9f3977d3da2b",
+  "engine": "openpyxl streaming (explicit portable mode)",
+  "literal_text_cells_preserved": 0
+}

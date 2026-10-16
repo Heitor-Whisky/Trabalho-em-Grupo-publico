@@ -1,0 +1,174 @@
+{
+  "b3_bars_outside_v7_calendar": 1796,
+  "b3_days_outside_v7_calendar": [
+    "2011-02-24",
+    "2011-03-09",
+    "2011-05-10",
+    "2011-05-16",
+    "2012-02-22",
+    "2013-04-26",
+    "2013-07-26",
+    "2017-05-29",
+    "2020-11-20"
+  ],
+  "v7_windows_observed": 7616,
+  "v7_windows_with_b3_return": 7344,
+  "v7_windows_b3_segment_break": 267,
+  "v7_windows_tickers_with_b3_return": 215,
+  "v7_windows_diff": {
+    "n": 7344,
+    "median_abs": 8.10939771445085e-08,
+    "mean": -9.259664601843415e-07,
+    "share_abs_le_0.001": 0.9296023965141612,
+    "share_abs_le_0.005": 0.9586056644880174,
+    "share_abs_le_0.01": 0.9723583877995643,
+    "share_abs_le_0.02": 0.9863834422657952,
+    "share_abs_le_0.05": 0.9950980392156863
+  },
+  "v7_windows_correlation": 0.998691531807663,
+  "all_windows_pairs": 280,
+  "all_windows_both": 10430,
+  "all_windows_diff": {
+    "n": 10430,
+    "median_abs": 8.804280943186527e-08,
+    "mean": -4.122997040325064e-05,
+    "share_abs_le_0.001": 0.9099712368168744,
+    "share_abs_le_0.005": 0.9429530201342282,
+    "share_abs_le_0.01": 0.9604026845637584,
+    "share_abs_le_0.02": 0.9791946308724833,
+    "share_abs_le_0.05": 0.9937679769894535
+  },
+  "all_windows_diff_by_year": [
+    {
+      "year": 2010,
+      "n": 434,
+      "median_abs": 2.3667180176767388e-07,
+      "share_le_1pp": 0.8617511520737328
+    },
+    {
+      "year": 2011,
+      "n": 445,
+      "median_abs": 1.682112360512633e-07,
+      "share_le_1pp": 0.898876404494382
+    },
+    {
+      "year": 2012,
+      "n": 480,
+      "median_abs": 1.820845551558925e-07,
+      "share_le_1pp": 0.9520833333333333
+    },
+    {
+      "year": 2013,
+      "n": 489,
+      "median_abs": 2.068929814136311e-07,
+      "share_le_1pp": 0.9447852760736196
+    },
+    {
+      "year": 2014,
+      "n": 483,
+      "median_abs": 2.9853053029604837e-07,
+      "share_le_1pp": 0.9337474120082816
+    },
+    {
+      "year": 2015,
+      "n": 487,
+      "median_abs": 1.6472895025820833e-07,
+      "share_le_1pp": 0.9425051334702259
+    },
+    {
+      "year": 2016,
+      "n": 514,
+      "median_abs": 1.313447666184686e-07,
+      "share_le_1pp": 0.9708171206225681
+    },
+    {
+      "year": 2017,
+      "n": 566,
+      "median_abs": 1.1380397801907804e-07,
+      "share_le_1pp": 0.9823321554770318
+    },
+    {
+      "year": 2018,
+      "n": 605,
+      "median_abs": 1.0697890240329855e-07,
+      "share_le_1pp": 0.9735537190082645
+    },
+    {
+      "year": 2019,
+      "n": 666,
+      "median_abs": 9.112184540249757e-08,
+      "share_le_1pp": 0.9654654654654654
+    },
+    {
+      "year": 2020,
+      "n": 770,
+      "median_abs": 9.153028746045067e-08,
+      "share_le_1pp": 0.9792207792207792
+    },
+    {
+      "year": 2021,
+      "n": 872,
+      "median_abs": 7.279555302996954e-08,
+      "share_le_1pp": 0.9724770642201835
+    },
+    {
+      "year": 2022,
+      "n": 845,
+      "median_abs": 6.289501996992186e-08,
+      "share_le_1pp": 0.9857988165680474
+    },
+    {
+      "year": 2023,
+      "n": 859,
+      "median_abs": 6.609159441950396e-08,
+      "share_le_1pp": 0.980209545983702
+    },
+    {
+      "year": 2024,
+      "n": 853,
+      "median_abs": 4.988896185054159e-08,
+      "share_le_1pp": 0.9753810082063306
+    },
+    {
+      "year": 2025,
+      "n": 846,
+      "median_abs": 4.57677412635249e-08,
+      "share_le_1pp": 0.9550827423167849
+    },
+    {
+      "year": 2026,
+      "n": 216,
+      "median_abs": 2.899529821798197e-08,
+      "share_le_1pp": 0.9722222222222222
+    }
+  ],
+  "liquidity_rows_both_calculable": 13983,
+  "liquidity_decision_agreement": 0.9824787241650575,
+  "liquidity_yahoo_only": 14,
+  "liquidity_b3_only": 231,
+  "presence_diff": {
+    "n": 13983,
+    "median_abs": 0.0,
+    "mean": 0.012009950397852341,
+    "share_abs_le_0.001": 0.7459772580991204,
+    "share_abs_le_0.005": 0.8280769505828506,
+    "share_abs_le_0.01": 0.8568976614460416,
+    "share_abs_le_0.02": 0.8860759493670886,
+    "share_abs_le_0.05": 0.9409997854537653
+  },
+  "mean_daily_volume_ratio_median": 1.0000000095236072,
+  "unrecorded_event_breaks_vs_yahoo_daily_return": [
+    {
+      "break_reason": "unrecorded_cash_event",
+      "comparable": 51,
+      "diverge_over_2pct": 8,
+      "median_abs_log_gap": 0.008089618701889666
+    },
+    {
+      "break_reason": "unrecorded_stock_event",
+      "comparable": 152,
+      "diverge_over_2pct": 141,
+      "median_abs_log_gap": 0.18232137367458506
+    }
+  ]
+}

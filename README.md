@@ -9,32 +9,40 @@ A aplicação trabalha com **a cobertura efetivamente baixada**. Ter um ticker n
 
 ## Instalação e execução
 
-Python 3.12 ou superior. A validação desta revisão usou Windows e Python 3.13.9 do Anaconda, com DuckDB 1.5.5 e Polars 1.44.2.
+Python 3.12 ou superior. Ambiente de referência atualizado em 27/09/2026: Windows, Anaconda **P314 / Python 3.14.7**, Plotly 7.1.0, Streamlit 1.64.0, pandas 3.0.6, DuckDB 1.5.5 e Polars 1.44.2.
+
+No PowerShell, na pasta do projeto, instale as versões registradas:
 
 ```powershell
-# No diretório do projeto, usando o ambiente Python escolhido:
-python -m pip install -r requirements.lock
-python -m pip install -e . --no-deps
-python -m marketdata gui
+$projectPython = "$env:USERPROFILE\anaconda3\envs\P314\python.exe"
+& $projectPython -m pip install -r requirements.lock
+& $projectPython -m pip install -e '.[dev,yahoo]' --no-deps
+& $projectPython -m marketdata gui
 ```
 
-Neste computador, o interpretador validado foi:
+Se o ambiente ainda não tiver pip, execute `conda install -n P314 pip` primeiro. No VS Code, use **Python: Select Interpreter** e selecione esse mesmo executável; terminais antigos precisam ser reabertos.
 
-No Windows, também é possível dar dois cliques em `abrir_interface.cmd`, na pasta do projeto. O inicializador usa o Python principal do Anaconda e abre a interface no navegador; mantenha sua janela aberta durante o uso. Para outro ambiente, defina `MARKETDATA_PYTHON` com o caminho completo do interpretador.
+No Windows, `abrir_interface.cmd` abre a interface no navegador. O inicializador respeita `MARKETDATA_PYTHON`, depois uma `.venv` local, e usa o P314 como padrão quando não há essas substituições. Mantenha a janela aberta durante o uso.
 
-Se `python -m marketdata gui` falhar com `No module named 'duckdb'`, confira o ambiente: neste computador, o comando `python` pode apontar para `anaconda3\envs\P314`, que é diferente do ambiente validado abaixo. Não é necessário reinstalar dependências no ambiente correto.
+`requirements.lock` fixa as 66 dependências de execução, testes e Yahoo do projeto. Não inclui pacotes alheios ao projeto presentes no ambiente Conda. O arquivo foi resolvido para Windows/Python 3.14.7; em outro sistema ou versão do Python, instale pelo `pyproject.toml` e valide a suíte.
+
+Para atualizar futuramente dentro das faixas de compatibilidade declaradas:
 
 ```powershell
-& 'C:\Users\hcarr\anaconda3\python.exe' -m marketdata gui
+& $projectPython -m pip install --upgrade --upgrade-strategy eager -e '.[dev,yahoo]'
+& $projectPython -m pip check
+& $projectPython -m pytest
 ```
 
-`requirements.lock` fixa as 57 dependências de execução e testes do ambiente validado; não é um inventário de todo o Anaconda. Em outro sistema operacional, prefira instalar pelo `pyproject.toml` e executar a suíte antes de usar os resultados. Não misture interpretadores inadvertidamente.
+Após uma atualização, regenere o lock das dependências do projeto e execute os testes antes de adotá-lo. Não use `pip freeze` de todo o Conda como lock do projeto. Novas versões principais exigem revisão das faixas em `pyproject.toml`; o adaptador Yahoo exige exatamente yfinance 1.7.0 por usar detalhes internos dessa biblioteca.
 
 A GUI também pode ser iniciada com:
 
 ```powershell
-python -m streamlit run ui/app.py --server.address 127.0.0.1
+& $projectPython -m streamlit run ui/app.py --server.address 127.0.0.1
 ```
+
+Validação desta atualização: **709 testes aprovados**. Veja as [versões e verificações do ambiente P314](docs/operacao/DEPENDENCIAS_P314.md).
 
 ## Configuração
 

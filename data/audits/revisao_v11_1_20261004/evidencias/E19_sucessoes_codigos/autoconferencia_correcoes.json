@@ -1,0 +1,99 @@
+{
+ "linhas": 3,
+ "aplicadas_strict": 3,
+ "status_depois": [
+  "observed",
+  "observed",
+  "observed"
+ ],
+ "retornos_depois": [
+  0.22857142857142843,
+  0.01568522483940038,
+  0.12269446672012818
+ ],
+ "tipo": [
+  "succession_documental",
+  "succession_documental",
+  "succession_documental"
+ ],
+ "chaves_ja_corrigidas_na_v11": 0,
+ "janelas_atravessadas": [
+  {
+   "company_id": "BR_CVM_002461",
+   "formation_date": "2011-12-31",
+   "provider_symbol": "CLSC6.B3",
+   "entry": "2012-01-02",
+   "exit": "2012-04-02",
+   "return_status": "adjusted_close_missing_at_endpoint"
+  },
+  {
+   "company_id": "BR_CVM_013986",
+   "formation_date": "2017-09-30",
+   "provider_symbol": "SUZB5.B3",
+   "entry": "2017-10-02",
+   "exit": "2018-01-02",
+   "return_status": "adjusted_close_missing_at_endpoint"
+  },
+  {
+   "company_id": "BR_CVM_017892",
+   "formation_date": "2016-06-30",
+   "provider_symbol": "STBP11.B3",
+   "entry": "2016-07-01",
+   "exit": "2016-09-30",
+   "return_status": "adjusted_close_missing_at_endpoint"
+  }
+ ],
+ "detalhe": [
+  {
+   "company_id": "BR_CVM_002461",
+   "formation_date": "2011-12-31",
+   "entrada": "2012-01-02",
+   "saida": "2012-04-02",
+   "fech_entrada": 33.95,
+   "fech_saida_novo": 41.71,
+   "proporcao": 1.0,
+   "proventos": 0.0,
+   "proventos_detalhe": "nenhum",
+   "marcas_ex": "CLSC6 EJ de 2012-01-03 a 2012-01-11",
+   "retorno": 0.22857142857142843
+  },
+  {
+   "company_id": "BR_CVM_013986",
+   "formation_date": "2017-09-30",
+   "entrada": "2017-10-02",
+   "saida": "2018-01-02",
+   "fech_entrada": 18.68,
+   "fech_saida_novo": 18.79,
+   "proporcao": 1.0,
+   "proventos": 0.183,
+   "proventos_detalhe": "SUZB ON JRS CAP PROPRIO: R$ 0,183000000 por ação nova x 1 = R$ 0,183000000 (data com 2017-11-29, ex 2017-11-30)",
+   "marcas_ex": "SUZB3 EJ de 2017-11-30 a 2017-12-11",
+   "retorno": 0.01568522483940038
+  },
+  {
+   "company_id": "BR_CVM_017892",
+   "formation_date": "2016-06-30",
+   "entrada": "2016-07-01",
+   "saida": "2016-09-30",
+   "fech_entrada": 12.47,
+   "fech_saida_novo": 2.8,
+   "proporcao": 5.0,
+   "proventos": 0.0,
+   "proventos_detalhe": "nenhum",
+   "marcas_ex": "nenhuma",
+   "retorno": 0.12269446672012818
+  }
+ ],
+ "janelas_atravessadas_sem_ligacao": [
+  {
+   "company_id": "BR_CVM_018970",
+   "formation_date": "2015-09-30",
+   "provider_symbol": "GETI3.B3",
+   "entry": "2015-10-01",
+   "exit": "2016-01-04",
+   "return_status": "adjusted_close_missing_at_endpoint"
+  }
+ ],
+ "retornos_lidos": "data/audits/formacao_v11_20261004/resultado_sem_correcoes/retornos_formacao.parquet",
+ "retornos_sha256": "4ae229b6a3167f49346e016b285bd25facff1d7cb94d2388d211896cb19b4ff5"
+}

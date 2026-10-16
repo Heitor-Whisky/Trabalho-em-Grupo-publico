@@ -1,0 +1,26 @@
+{
+  "output": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\desempenho_20261003\\novo1b\\icpc09\\regeneracao",
+  "selection": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\desempenho_20261003\\amostra.parquet",
+  "documents": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v10f_20261002\\documents_v10f.parquet",
+  "stages": [
+    {
+      "name": "individual",
+      "engine": "basic",
+      "config": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v10f_20261002\\individual_config_icpc09_v10f.json",
+      "accounts": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v10f_20261002\\basic_candidate_accounts_v10f.parquet"
+    }
+  ],
+  "integration": {
+    "current": "individual",
+    "additional": {}
+  },
+  "comparability_policy": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v10a_20260929\\policy_B_v10a.json",
+  "workers": 6,
+  "scope_policy": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\heranca_escopo_final_B_20260926\\scope_policy.json",
+  "deferred_knowledge": {
+    "enabled": true,
+    "lookback_quarters": 9,
+    "max_candidates": 4
+  },
+  "observation_start": "2011-01-01"
+}

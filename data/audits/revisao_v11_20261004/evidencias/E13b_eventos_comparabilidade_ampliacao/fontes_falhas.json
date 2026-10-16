@@ -1,0 +1,14 @@
+[
+  {
+    "arquivo_removido": "fontes/VVEO_2022_FR_conclusao_phd.bin",
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1026177&numSequencia=550910&numVersao=1",
+    "url_alternativa": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1026177",
+    "consultado_em": "2026-10-04T21:21:57Z",
+    "sha256_da_pagina_de_erro": "cb9e86240d8b6e9b0aa094ffc960dea079d512b96ca8c2e7801c9d28d736bb7d",
+    "bytes": 4261,
+    "resultado": "frmDownloadDocumento devolveu página HTML de erro (4.261 bytes); o método ExibirPDF respondeu ':ERRO:Não foi possível carregar o arquivo.'",
+    "descricao": "RAD/CVM CM HOSPITALAR S.A (CVM 25682): Fato Relevante | nan | assunto: Conclusão da aquisição da PHD | data de referência 2022-10-31 | entregue em 2022-10-31 | protocolo 025682IPE311020220104486511-29 v1. CM Hospitalar (Viveo): conclusão da aquisição da PHD",
+    "situacao": "resolvido",
+    "resolucao": "Na execução seguinte do baixar_fontes.py (consulta 2026-10-04T21:30:33Z) o frmDownloadDocumento entregou o PDF (136001 bytes, sha256 622dd36c8ac9b78a...); o arquivo voltou a fontes/ e está registrado em fontes.json. A primeira tentativa (página de erro) foi descartada."
+  }
+]

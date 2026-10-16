@@ -1,0 +1,72 @@
+{
+ "linhas": 3,
+ "aplicadas_strict": 3,
+ "status_depois": [
+  "observed",
+  "observed",
+  "observed"
+ ],
+ "retornos_depois": [
+  0.3111285266457682,
+  -0.2612472160356347,
+  0.07073954983922826
+ ],
+ "tipo": [
+  "succession_documental",
+  "succession_documental",
+  "succession_documental"
+ ],
+ "fonte_preco_depois": [
+  "documental_code_succession",
+  "documental_code_succession",
+  "documental_code_succession"
+ ],
+ "chaves_ja_corrigidas_na_v11_1": 0,
+ "correcoes_v11_1_lidas": "data/audits/revisao_v11_1_20261004/retornos/correcoes_v11_1.parquet",
+ "correcoes_v11_1_sha256": "98693cbf02e1a11f1c174c8ba3e73f98305c6a53f58eb1bd69399a370dda4db5",
+ "janelas_atravessadas": [
+  {
+   "id": "E20-01",
+   "company_id": "BR_CVM_018465",
+   "formation_date": "2011-06-30",
+   "provider_symbol": "UGPA4.B3",
+   "entry": "2011-07-01",
+   "exit": "2011-09-30",
+   "return_status": "adjusted_close_missing_at_endpoint",
+   "entry_close_v11_1": 27.99,
+   "exit_close_v11_1": null
+  },
+  {
+   "id": "E20-02",
+   "company_id": "BR_CVM_014176",
+   "formation_date": "2017-09-30",
+   "provider_symbol": "ELPL4.B3",
+   "entry": "2017-10-02",
+   "exit": "2018-01-02",
+   "return_status": "adjusted_close_missing_at_endpoint",
+   "entry_close_v11_1": 12.76,
+   "exit_close_v11_1": null
+  },
+  {
+   "id": "E20-03",
+   "company_id": "BR_CVM_014826",
+   "formation_date": "2019-12-31",
+   "provider_symbol": "PCAR4.B3",
+   "entry": "2020-01-02",
+   "exit": "2020-03-31",
+   "return_status": "adjusted_close_missing_at_endpoint",
+   "entry_close_v11_1": 89.8,
+   "exit_close_v11_1": null
+  }
+ ],
+ "retornos_lidos": "data/audits/formacao_v11_1_20261004/resultado_sem_correcoes/retornos_formacao.parquet",
+ "retornos_sha256": "e9d668500b44e2da3a6d3ec969868af66715207811c8d418a7baa4f44b461e31",
+ "outra_correcao_v11_1_mesmas_companhias": {
+  "BR_CVM_014176 2019-09-30": [
+   {
+    "provider_symbol": "ELPL3.B3",
+    "correction_type": "opa_cash_exit"
+   }
+  ]
+ }
+}

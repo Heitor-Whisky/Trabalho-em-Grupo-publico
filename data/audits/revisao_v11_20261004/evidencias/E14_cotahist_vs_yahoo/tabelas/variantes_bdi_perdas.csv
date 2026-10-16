@@ -1,0 +1,44 @@
+politica_bdi,company_id,name,formation_date,papel_v9,papel,status,retorno_v9,retorno,immature,motivos_cenario
+por_grupo,BR_CVM_006173,TAURUS ARMAS S.A.,2014-12-31,TASA4,TASA4,selected,observed,observed,true,""
+por_grupo,BR_CVM_014109,RANDONCORP S.A.,2016-09-30,RAPT4,RAPT3,selected,observed,observed_without_volume_at_endpoint,false,endpoint_not_observed
+por_grupo,BR_CVM_014109,RANDONCORP S.A.,2016-12-31,RAPT4,RAPT3,selected,observed,observed_without_volume_at_endpoint,false,endpoint_not_observed
+por_grupo,BR_CVM_022187,PRIO S.A.,2014-03-31,PRIO3,,unavailable,observed,no_instrument,false,liquidity_unavailable_or_below_threshold|instrument_or_return_unavailable|invalid_prices_or_dates|endpoint_not_observed
+por_grupo,BR_CVM_022187,PRIO S.A.,2014-06-30,PRIO3,,unavailable,observed,no_instrument,false,liquidity_unavailable_or_below_threshold|instrument_or_return_unavailable|invalid_prices_or_dates|endpoint_not_observed
+por_grupo,BR_CVM_022187,PRIO S.A.,2014-09-30,PRIO3,,unavailable,observed,no_instrument,false,liquidity_unavailable_or_below_threshold|instrument_or_return_unavailable|invalid_prices_or_dates|endpoint_not_observed
+por_grupo,BR_CVM_022187,PRIO S.A.,2014-12-31,PRIO3,,unavailable,observed,no_instrument,false,liquidity_unavailable_or_below_threshold|instrument_or_return_unavailable|invalid_prices_or_dates|endpoint_not_observed
+v1_todas,BR_CVM_006173,TAURUS ARMAS S.A.,2014-12-31,TASA4,TASA4,selected,observed,observed,true,""
+v1_todas,BR_CVM_007595,INEPAR S.A. INDUSTRIA E CONSTRUCOES EM RECUPERACAO JUDICIAL,2015-03-31,INEP4,INEP4,selected,observed,observed_without_volume_at_endpoint,false,endpoint_not_observed
+v1_todas,BR_CVM_007595,INEPAR S.A. INDUSTRIA E CONSTRUCOES EM RECUPERACAO JUDICIAL,2015-06-30,INEP4,,unavailable,observed,no_instrument,false,liquidity_unavailable_or_below_threshold|instrument_or_return_unavailable|invalid_prices_or_dates|endpoint_not_observed
+v1_todas,BR_CVM_007595,INEPAR S.A. INDUSTRIA E CONSTRUCOES EM RECUPERACAO JUDICIAL,2015-09-30,INEP4,,unavailable,observed,no_instrument,false,liquidity_unavailable_or_below_threshold|instrument_or_return_unavailable|invalid_prices_or_dates|endpoint_not_observed
+v1_todas,BR_CVM_007595,INEPAR S.A. INDUSTRIA E CONSTRUCOES EM RECUPERACAO JUDICIAL,2015-12-31,INEP4,,unavailable,observed,no_instrument,false,liquidity_unavailable_or_below_threshold|instrument_or_return_unavailable|invalid_prices_or_dates|endpoint_not_observed
+v1_todas,BR_CVM_007595,INEPAR S.A. INDUSTRIA E CONSTRUCOES EM RECUPERACAO JUDICIAL,2016-03-31,INEP4,,unavailable,observed,no_instrument,false,liquidity_unavailable_or_below_threshold|instrument_or_return_unavailable|invalid_prices_or_dates|endpoint_not_observed
+v1_todas,BR_CVM_008397,MANGELS INDUSTRIAL S.A.,2021-09-30,MGEL4,MGEL4,selected,observed,observed,true,""
+v1_todas,BR_CVM_009989,REFINARIA DE PETROLEOS MANGUINHOS S.A.,2017-06-30,RPMG3,RPMG3,selected,observed,observed,true,""
+v1_todas,BR_CVM_009989,REFINARIA DE PETROLEOS MANGUINHOS S.A.,2017-09-30,RPMG3,RPMG3,selected,observed,observed,true,""
+v1_todas,BR_CVM_009989,REFINARIA DE PETROLEOS MANGUINHOS S.A.,2018-03-31,RPMG3,RPMG3,selected,observed,observed,true,""
+v1_todas,BR_CVM_014109,RANDONCORP S.A.,2016-09-30,RAPT4,RAPT3,selected,observed,observed_without_volume_at_endpoint,false,endpoint_not_observed
+v1_todas,BR_CVM_014109,RANDONCORP S.A.,2016-12-31,RAPT4,RAPT3,selected,observed,observed_without_volume_at_endpoint,false,endpoint_not_observed
+v1_todas,BR_CVM_017914,MASSA FALIDA DA MMX MINERACAO E METALICOS S.A.,2014-06-30,MMXM3,MMXM3,selected,observed,observed_without_volume_at_endpoint,false,endpoint_not_observed
+v1_todas,BR_CVM_017914,MASSA FALIDA DA MMX MINERACAO E METALICOS S.A.,2014-09-30,MMXM3,,unavailable,observed,no_instrument,false,liquidity_unavailable_or_below_threshold|instrument_or_return_unavailable|invalid_prices_or_dates|endpoint_not_observed
+v1_todas,BR_CVM_017914,MASSA FALIDA DA MMX MINERACAO E METALICOS S.A.,2014-12-31,MMXM3,,unavailable,observed,no_instrument,false,liquidity_unavailable_or_below_threshold|instrument_or_return_unavailable|invalid_prices_or_dates|endpoint_not_observed
+v1_todas,BR_CVM_017914,MASSA FALIDA DA MMX MINERACAO E METALICOS S.A.,2015-03-31,MMXM3,,unavailable,observed,no_instrument,false,liquidity_unavailable_or_below_threshold|instrument_or_return_unavailable|invalid_prices_or_dates|endpoint_not_observed
+v1_todas,BR_CVM_017914,MASSA FALIDA DA MMX MINERACAO E METALICOS S.A.,2015-06-30,MMXM3,,unavailable,observed,no_instrument,false,liquidity_unavailable_or_below_threshold|instrument_or_return_unavailable|invalid_prices_or_dates|endpoint_not_observed
+v1_todas,BR_CVM_017914,MASSA FALIDA DA MMX MINERACAO E METALICOS S.A.,2015-09-30,MMXM3,,unavailable,observed,no_instrument,false,liquidity_unavailable_or_below_threshold|instrument_or_return_unavailable|invalid_prices_or_dates|endpoint_not_observed
+v1_todas,BR_CVM_019569,GOL LINHAS AEREAS INTELIGENTES S.A.,2023-12-31,GOLL4,GOLL4,selected,observed,observed_without_volume_at_endpoint,false,endpoint_not_observed
+v1_todas,BR_CVM_019569,GOL LINHAS AEREAS INTELIGENTES S.A.,2024-03-31,GOLL4,,unavailable,observed,no_instrument,false,liquidity_unavailable_or_below_threshold|instrument_or_return_unavailable|invalid_prices_or_dates|endpoint_not_observed
+v1_todas,BR_CVM_019569,GOL LINHAS AEREAS INTELIGENTES S.A.,2024-06-30,GOLL4,,unavailable,observed,no_instrument,false,liquidity_unavailable_or_below_threshold|instrument_or_return_unavailable|invalid_prices_or_dates|endpoint_not_observed
+v1_todas,BR_CVM_019569,GOL LINHAS AEREAS INTELIGENTES S.A.,2024-09-30,GOLL4,,unavailable,observed,no_instrument,false,liquidity_unavailable_or_below_threshold|instrument_or_return_unavailable|invalid_prices_or_dates|endpoint_not_observed
+v1_todas,BR_CVM_019569,GOL LINHAS AEREAS INTELIGENTES S.A.,2024-12-31,GOLL4,,unavailable,observed,no_instrument,false,liquidity_unavailable_or_below_threshold|instrument_or_return_unavailable|invalid_prices_or_dates|endpoint_not_observed
+v1_todas,BR_CVM_020184,CCX CARVÃO DA COLÔMBIA S.A. - EM LIQUIDAÇÃO,2019-09-30,CCXC3,CCXC3,selected,observed,observed_without_volume_at_endpoint,false,endpoint_not_observed
+v1_todas,BR_CVM_021237,ENEVA S.A,2014-09-30,ENEV3,,unavailable,observed,no_instrument,false,liquidity_unavailable_or_below_threshold|instrument_or_return_unavailable|invalid_prices_or_dates|endpoint_not_observed
+v1_todas,BR_CVM_021237,ENEVA S.A,2014-12-31,ENEV3,ENEV3,selected,observed,observed,true,""
+v1_todas,BR_CVM_021237,ENEVA S.A,2015-03-31,ENEV3,ENEV3,selected,observed,observed,true,""
+v1_todas,BR_CVM_021237,ENEVA S.A,2015-06-30,ENEV3,ENEV3,selected,observed,observed,true,""
+v1_todas,BR_CVM_022187,PRIO S.A.,2014-03-31,PRIO3,,unavailable,observed,no_instrument,false,liquidity_unavailable_or_below_threshold|instrument_or_return_unavailable|invalid_prices_or_dates|endpoint_not_observed
+v1_todas,BR_CVM_022187,PRIO S.A.,2014-06-30,PRIO3,,unavailable,observed,no_instrument,false,liquidity_unavailable_or_below_threshold|instrument_or_return_unavailable|invalid_prices_or_dates|endpoint_not_observed
+v1_todas,BR_CVM_022187,PRIO S.A.,2014-09-30,PRIO3,,unavailable,observed,no_instrument,false,liquidity_unavailable_or_below_threshold|instrument_or_return_unavailable|invalid_prices_or_dates|endpoint_not_observed
+v1_todas,BR_CVM_022187,PRIO S.A.,2014-12-31,PRIO3,,unavailable,observed,no_instrument,false,liquidity_unavailable_or_below_threshold|instrument_or_return_unavailable|invalid_prices_or_dates|endpoint_not_observed
+v1_todas,BR_CVM_024112,AZUL S.A.,2025-03-31,AZUL4,AZUL4,selected,observed,observed_without_volume_at_endpoint,false,endpoint_not_observed
+v1_todas,BR_CVM_024112,AZUL S.A.,2025-06-30,AZUL4,,unavailable,observed,no_instrument,false,liquidity_unavailable_or_below_threshold|instrument_or_return_unavailable|invalid_prices_or_dates|endpoint_not_observed
+v2_todas,BR_CVM_014109,RANDONCORP S.A.,2016-09-30,RAPT4,RAPT3,selected,observed,observed_without_volume_at_endpoint,false,endpoint_not_observed
+v2_todas,BR_CVM_014109,RANDONCORP S.A.,2016-12-31,RAPT4,RAPT3,selected,observed,observed_without_volume_at_endpoint,false,endpoint_not_observed

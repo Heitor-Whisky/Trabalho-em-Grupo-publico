@@ -1,12 +1,45 @@
-# Entrega atual — painel único v9
+# Entrega atual — painel único v11.2
 
-Abra [Excel v9](../../PAINEL_FUNDAMENTOS_MESTRADO_v9.xlsx) e use a aba **Painel**: uma linha por companhia e data, sem combinar arquivos ou abas alternativas.
+O painel atual é a [v11.2](../../data/exports/v11_2_20261005/LEIA_ME_V11_2.md): a v11 mais a Smiles S.A. original (CVM 023140), com 18.591 observações de 369 companhias e as 368 da v11 idênticas ([Excel v11.2](../../PAINEL_FUNDAMENTOS_MESTRADO_v11_2.xlsx), aba **Painel**). A base didática vigente é a [v11.3.1](../../data/exports/mestrado_didatico_v11_3_1_20261016/LEIA_ME_BASE_DIDATICA_V11_3_1.md), com os dados da [v11.3](../../data/exports/mestrado_didatico_v11_3_20261006/LEIA_ME_BASE_DIDATICA_V11_3.md) e o dicionário corrigido (9.211 observações de 307 companhias, sobre o painel e a formação v11.2), com a planilha de leitura [BASE_ESTUDO_MESTRADO_v11_3.xlsx](../../BASE_ESTUDO_MESTRADO_v11_3.xlsx). A [v11.2](../../data/exports/mestrado_didatico_v11_2_20261005/LEIA_ME_BASE_DIDATICA_V11_2.md) (9.212 observações; [revisão v11.2](../../data/audits/revisao_v11_2_20261005/LEIA_ME.md)) continua disponível.
 
-- [Parquet canônico](../../data/exports/ttm_integrado_20260926/painel_fundamentos.parquet) e [CSV](../../data/exports/ttm_integrado_20260926/painel_fundamentos.csv).
-- [Diagnóstico, alternativas, limites e comandos](../../data/exports/ttm_integrado_20260926/LEIA_ME_TTM.md).
-- [Configuração do exportador](../../data/exports/ttm_integrado_20260926/exportacao_documentada.json).
-- [Manifesto e fontes](../../data/exports/ttm_integrado_20260926/manifesto_entrega.json).
+O painel v11 continua disponível: é a [v11](../../data/exports/v11_20261004/LEIA_ME_V11.md), a v10g refeita numa rodada contábil única com as correções da [revisão v11](../../data/audits/revisao_v11_20261004/LEIA_ME.md), mais 33 companhias (as 32 da round15 e a Atom/Fictor), com 18.572 observações de 368 companhias. Cada linha é uma companhia em uma data; não é preciso combinar arquivos nem abas alternativas.
 
-São 277 companhias e 14.106 observações. TTM recuperados e herança individual estão na base principal. Presença de 95% é uma flag. Variantes de EBITDA e ROIC ocupam colunas distintas da mesma linha, com definições explícitas. Todos os casos de quatro trimestres consecutivos aceitos possuem TTM. Consulte os avisos de disponibilidade posterior ao corte e de transição de escopo antes do uso preditivo.
+Abra o [Excel v11](../../PAINEL_FUNDAMENTOS_MESTRADO_v11.xlsx) e use a aba **Painel** (18.572 observações de 368 companhias). O [Excel v10g](../../PAINEL_FUNDAMENTOS_MESTRADO_v10g.xlsx) continua disponível. A base didática da v11.1 ([v11.1](../../data/exports/mestrado_didatico_v11_1_20261004/LEIA_ME_BASE_DIDATICA_V11_1.md)) e a [v11](../../data/exports/mestrado_didatico_v11_20261004/LEIA_ME_BASE_DIDATICA_V11.md) continua disponível.
 
-Esta é a entrega de consulta atual, não aprovação de completude econômica ou estatística. [Versões anteriores preservadas](../HISTORICO/LEIA_ME.md). O atalho ABRIR_EXCEL.cmd abre a v9 sem recalcular.
+- [Parquet canônico](../../data/exports/v11_20261004/painel_fundamentos.parquet) e [CSV](../../data/exports/v11_20261004/painel_fundamentos.csv), só na máquina local.
+- O que mudou, resultados e limites: [v11](../../data/exports/v11_20261004/LEIA_ME_V11.md), [v10g](../../data/exports/v10g_20261003/LEIA_ME_V10G.md), [v10f](../../data/exports/v10f_20261002/LEIA_ME_V10F.md), [v10d](../../data/exports/v10d_20261001/LEIA_ME_V10D.md), [v10c](../../data/exports/v10c_20261001/LEIA_ME_V10C.md) e [v10b](../../data/exports/v10b_20260930/LEIA_ME_V10B.md).
+- [Painel reapresentado completo, com 2010](../../data/exports/v11_20261004/painel_reapresentado.parquet).
+- [Definição e causas das lacunas internas](../../docs/pesquisa/LACUNAS_INTERNAS.md).
+- [Correspondência das versões](../../docs/pesquisa/VERSOES.md).
+- [Configuração do exportador](../../data/exports/v11_20261004/exportacao_documentada.json) e [manifesto](../../data/exports/v11_20261004/manifest.json).
+
+A v11 é a v10g com estas mudanças: escopo individual com ausência documentada do consolidado (TIM e Rio Paranapanema), catálogo documental v3 (CVC, Padtec e lucros nulos), inventário corrigido (Tenda, RNI e Schulz) e as 33 companhias novas. O histórico abaixo descreve as versões anteriores.
+
+**Base.** São as 277 companhias da v9 mais as 58 recuperadas na round14 (335). As 14.106 observações das 277 até 2025 são as da v9; a v10f acrescenta 459 de 2026 (14.565), e a v10g, 3.236 das recuperadas (17.801 no total). A v10a acrescentou:
+- recuperação no recebimento posterior de ITR/DFP reapresentados;
+- crescimento TTM entre observações (`*_ttm_yoy_panel`);
+- ano fiscal fora de dezembro (CAMIL).
+
+A v10b soma o DFP 2010 como histórico (TTM de 2011) e corrige datas de início erradas na fonte.
+
+A v10c mantém os valores point-in-time e acrescenta duas coisas:
+- a variante reapresentada (`*_restated`), para séries comparáveis e nunca para prever retornos;
+- o lucro da controladora pelo ICPC 09, em coluna separada e rotulada.
+
+A v10f é a v10d com os ITR de 2026: 459 observações novas (14.565 no total), com os valores point-in-time das observações anteriores idênticos aos da v10d. Nas linhas de 2026 as colunas de instrumento, liquidez e retorno da v4 ficam vazias (a liquidez e o retorno são medidos na formação por datas comuns).
+
+A v10g é a v10f mais as 58 recuperadas: 3.236 observações novas, de 2011 a 2026. Todas as colunas das 14.565 observações das 277 são idênticas às da v10f, inclusive as reapresentadas e as do ICPC 09. As recuperadas não têm mapeamentos contábeis curados, regras documentais revisadas, evidência de precisão nem quebras contábeis catalogadas; os controles contábeis delas são os automáticos. Nas linhas delas, as colunas de instrumento, liquidez e retorno da v4 também ficam vazias.
+
+A v10d mantém receita, EBIT, lucros, FCO, ativo, PL e dívida identificada da v10b e amplia:
+- EBITDA (D&A da DVA confirmado pela DFC, rotulado em `ebitda_ttm__dda_scope`): de 54% para 61% das observações;
+- Capex e FCL (catálogo de rótulos v2; intangível zero rotulado quando não há linha): de 30% para 48%;
+- arrendamentos (`lease_liabilities_identified`) e dívida líquida sem arrendamentos (`net_debt_without_leases`), com `lease_regime`;
+- Capex ampliado em coluna separada e crescimentos de EBIT, lucro e FCO (no corte, em base única e no mesmo documento).
+
+**Crescimento.** Use `<var>_ttm_yoy_single_basis` (receita, EBIT, lucro total, FCO): nunca compara anos em bases contábeis diferentes. Na v10f ele muda em algumas linhas de 2025 em relação à v10d, porque usa a variante reapresentada (ver o LEIA_ME da v10f). Não divida colunas `*_restated` de anos diferentes por conta própria; o motivo está no LEIA_ME da v10c. Em 2018–2019, confira `growth_standard_adoption_alert`.
+
+**Hipóteses.** Valores recuperados por hipótese trazem o rótulo em coluna própria (`__dda_scope`, `__intangible`, `__extended_items`, `__outside`) e a hipótese na linhagem.
+
+**Lacunas.** Toda lacuna interna das variáveis principais está sinalizada (`__gap`, `__gap_cause`). Antes do uso preditivo, consulte os avisos de disponibilidade posterior ao corte (`has_values_known_after_cutoff`, `knowledge_date_after_next_observation`) e de transição de escopo.
+
+**Status.** Esta é a entrega de consulta atual, não uma aprovação de completude econômica ou estatística. A [v9](../../PAINEL_FUNDAMENTOS_MESTRADO_v9.xlsx) e as demais [versões anteriores](../HISTORICO/LEIA_ME.md) estão preservadas. O atalho `ABRIR_EXCEL.cmd` abre o Excel da v10g; o [da v10f](../../PAINEL_FUNDAMENTOS_MESTRADO_v10f.xlsx) e o [da v10d](../../PAINEL_FUNDAMENTOS_MESTRADO_v10d.xlsx) continuam disponíveis. Os Excel da v10c e da v10b saíram na [limpeza de 02/10/2026](../../data/maintenance/limpeza_20261002b/LEIA_ME.md), mas os painéis em Parquet e as configurações de exportação continuam; a v10a está documentada no [LEIA_ME](../../data/exports/v10a_20260930/LEIA_ME_V10A.md).

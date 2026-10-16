@@ -95,7 +95,7 @@ def test_full_scope_resume_and_fresh_preservation(tmp_path,monkeypatch):
     calls=[]
     class Engine:
         def __init__(self,path):
-            self.cfg=json.loads(Path(path).read_text());self.preserved=self.cfg.get('preserve_from')
+            self.cfg=json.loads(Path(path).read_text(encoding='utf-8'));self.preserved=self.cfg.get('preserve_from')
             if self.preserved:assert Path(self.preserved).is_file() and 'candidate' in self.preserved
         def observations(self,docs):return docs
         def transform(self,rows,docs,obs):

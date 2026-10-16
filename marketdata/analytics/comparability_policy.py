@@ -22,6 +22,10 @@ class ComparabilityPolicy:
         self.digest = hashlib.sha256(json.dumps(s, sort_keys=True).encode()).hexdigest()
         if s.get('non_operand_revision_action', 'block_above_threshold') not in {'block_above_threshold', 'warn'}:
             raise ValueError('Invalid non-operand revision action')
+        if s.get('operand_revision_action', 'block') not in {'block', 'waive_if_operands_postdate_revision'}:
+            raise ValueError('Invalid operand revision action')
+        if s.get('fiscal_calendar', 'calendar_only') not in {'calendar_only', 'document_derived'}:
+            raise ValueError('Invalid fiscal calendar mode')
         allowance = s.get('comparison_allowance', {})
         if allowance:
             units = Decimal(str(allowance.get('source_units', 0)))
@@ -71,9 +75,33 @@ class ComparabilityPolicy:
         operand_periods = {(r['start_date'], r['end_date']) for r in selected}
         active_periods = operand_periods | {(result.calculation.get('window_start'), result.calculation.get('window_end'))}
         operand_revisions = [rev for rev in evidence.get('revisions', []) if tuple(rev['period']) in active_periods]
+        waived_operand_revisions = []
         if operand_revisions:
-            return reasons, evidence | {'continuity_not_applied': 'operand_period_restated',
-                                        'operand_revisions': operand_revisions}
+            # Optional: a restated operand period is acceptable only when every
+            # selected operand comes from the restating document or a later one,
+            # i.e. all operands already carry the post-restatement basis. A
+            # pre-restatement operand mixed with a restated one is still blocked.
+            def rank(doc):
+                d = engine.document_metadata.get(doc) or {}
+                return (d.get('filing_date') or '', d.get('reference_date') or '', d.get('filing_version') or 0)
+            latest_restatement = max(rank(rev['new_document']) for rev in operand_revisions)
+            postdate = all((r['filing_date'], r['reference_date'], r['filing_version']) >= latest_restatement for r in selected)
+            # As-restated variant: each restated period must use its restating
+            # document or a later one (period by period), i.e. the newest version.
+            # "Later" follows the value selector: latest statement, then filing.
+            def statement_rank(doc):
+                d = engine.document_metadata.get(doc) or {}
+                return (d.get('reference_date') or '', d.get('filing_date') or '', d.get('filing_version') or 0)
+            newest = getattr(engine, 'latest_known', False) and all(
+                any((r['start_date'], r['end_date']) == tuple(rev['period']) for r in selected)
+                and all((r['reference_date'], r['filing_date'], r['filing_version']) >= statement_rank(rev['new_document'])
+                        for r in selected if (r['start_date'], r['end_date']) == tuple(rev['period']))
+                for rev in operand_revisions)
+            known = all(rev['new_document'] in engine.document_metadata for rev in operand_revisions)
+            if not known or not (newest or (self.settings.get('operand_revision_action') == 'waive_if_operands_postdate_revision' and postdate)):
+                return reasons, evidence | {'continuity_not_applied': 'operand_period_restated',
+                                            'operand_revisions': operand_revisions}
+            waived_operand_revisions = operand_revisions
         required = ('company_id', 'document_key', 'filing_date', 'filing_version',
                     'start_date', 'end_date', 'statement_type', 'account_code',
                     'account_name', 'currency', 'scale')
@@ -83,13 +111,12 @@ class ComparabilityPolicy:
                        or r['company_id'] != engine.observation['company_id']
                        or r.get('quality_status') != 'available' for r in selected)):
             return reasons, evidence | {'continuity_not_applied': 'essential_metadata_missing_or_invalid'}
-        from marketdata.analytics.accounting_basis import AccountingBasis
+        from marketdata.analytics.accounting_basis import matching_rows
         periods = {(r['start_date'], r['end_date']) for r in selected}
         # AccountingBasis excludes invalid source rows from its graph. They
         # cannot become apparent "no conflicts" when B inspects local history.
-        bad = [r['canonical_id'] for r in engine.history
-               if AccountingBasis.matches(r, mapping)
-               and (r['start_date'], r['end_date']) in periods
+        bad = [r['canonical_id'] for r in matching_rows(engine, 'history', mapping)
+               if (r['start_date'], r['end_date']) in periods
                and (r.get('quality_status') != 'available' or r.get('analytic_value') is None)]
         if bad:
             return reasons, evidence | {'continuity_not_applied': 'restricted_overlapping_context',
@@ -100,8 +127,7 @@ class ComparabilityPolicy:
         from marketdata.analytics.knowledge_quarters import quarter_start, quarter_end
         from marketdata.analytics.precision import comparison_bound
         used_docs = set(evidence['documents'])
-        ends = sorted({r['end_date'] for r in engine.rows if r['document_key'] in used_docs
-                       and AccountingBasis.matches(r, mapping)})
+        ends = sorted({r['end_date'] for r in matching_rows(engine, 'rows', mapping) if r['document_key'] in used_docs})
         contradictions = []
         unused_reconciliations = []
         for end in ends:
@@ -168,7 +194,8 @@ class ComparabilityPolicy:
             'not_performed': ['exhaustive_notes_review', 'exhaustive_perimeter_and_discontinued_operations_review'],
             'notes_status': 'not_consulted_outside_explicit_catalog_scope',
             'positive_evidence_of_continuity': False,
-            **({'waived_non_operand_revisions': waived_revisions} if waived_revisions else {})}
+            **({'waived_non_operand_revisions': waived_revisions} if waived_revisions else {}),
+            **({'waived_operand_revisions_all_operands_postdate': waived_operand_revisions} if waived_operand_revisions else {})}
         return set(), evidence | {'strict_status': evidence['status'],
             'status': 'continuity_assumed_experimental', 'compatibility': 'assumed_not_proven',
             'unselected_period_reconciliations': unused_reconciliations,
@@ -218,7 +245,13 @@ def result_metadata(cell, engine):
     estimates = {json.dumps(n['estimation_assumption'], sort_keys=True): n['estimation_assumption']
                  for n in nodes if 'estimation_assumption' in n
                  and not n['estimation_assumption'].get('validated_result_scope',False)}
+    # Labeled scope hypotheses on selected operands (e.g. D&A scope confirmed by
+    # the DFC add-back, absent intangible capex line taken as zero).
+    scopes = {json.dumps(n['scope_assumption'], sort_keys=True): n['scope_assumption']
+              for n in nodes if 'scope_assumption' in n}
+    continuity = bool(hypotheses)
     hypotheses.update(estimates)
+    hypotheses.update(scopes)
     scope = getattr(engine, 'scope_resolution', None)
     if scope and scope['inherited']:
         assumption = {**scope, 'not_performed': scope['not_performed']}
@@ -229,8 +262,10 @@ def result_metadata(cell, engine):
         kind = 'unavailable'
     elif estimates:
         kind = 'estimated_DDA_scope'
-    elif hypotheses:
+    elif continuity or (scope and scope['inherited']):
         kind = 'continuity_hypothesis'
+    elif scopes:
+        kind = 'scope_hypothesis'
     elif any(n.get('method') == 'externally_disclosed_exact_period' for n in nodes):
         kind = 'externally_reported'
     elif cell.formula in {'reported', 'reported_exact_twelve_months', 'reported_with_incompatible_derivation_rejected',
@@ -247,6 +282,8 @@ def result_metadata(cell, engine):
     for node in nodes:
         if node.get('continuity_assumption', {}).get('waived_non_operand_revisions'):
             warnings.add('non_operand_comparative_revision_continuity_assumed')
+        if node.get('continuity_assumption', {}).get('waived_operand_revisions_all_operands_postdate'):
+            warnings.add('operands_postdate_restatement')
         if node.get('rejected_hypothetical_alternatives'):
             warnings.add('hypothetical_route_contradicted_by_valid_reported_window')
         rejected = node.get('rejected_derivation', {}).get('accounting_basis', {})

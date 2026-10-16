@@ -1,0 +1,46 @@
+{
+  "variaveis_do_motor": [
+    "roa_ttm",
+    "net_income_total_ttm",
+    "assets_average",
+    "assets",
+    "assets_prior_year_at_current_cutoff",
+    "financial_debt_identified",
+    "revenue_ttm_yoy_panel",
+    "cfo_assets_ttm",
+    "ebit_margin_ttm",
+    "revenue_ttm_yoy"
+  ],
+  "crescimentos_base_unica": {
+    "revenue_ttm_yoy_single_basis": {
+      "valores": 11036,
+      "igual_ao_crescimento_no_corte": 10407,
+      "reapresentado_diferente_ou_sem_valor_no_corte": 629,
+      "reapresentado_com_crescimento_no_corte_diferente": 35,
+      "reapresentado_conhecido_no_sinal": 3
+    },
+    "ebit_ttm_yoy_single_basis": {
+      "valores": 9371,
+      "igual_ao_crescimento_no_corte": 8680,
+      "reapresentado_diferente_ou_sem_valor_no_corte": 691,
+      "reapresentado_com_crescimento_no_corte_diferente": 139,
+      "reapresentado_conhecido_no_sinal": 3
+    },
+    "net_income_total_ttm_yoy_single_basis": {
+      "valores": 8767,
+      "igual_ao_crescimento_no_corte": 8300,
+      "reapresentado_diferente_ou_sem_valor_no_corte": 467,
+      "reapresentado_com_crescimento_no_corte_diferente": 144,
+      "reapresentado_conhecido_no_sinal": 1
+    },
+    "cfo_ttm_yoy_single_basis": {
+      "valores": 8730,
+      "igual_ao_crescimento_no_corte": 7780,
+      "reapresentado_diferente_ou_sem_valor_no_corte": 950,
+      "reapresentado_com_crescimento_no_corte_diferente": 73,
+      "reapresentado_conhecido_no_sinal": 6
+    }
+  },
+  "tolerancia": 1e-06,
+  "linhas": 178964
+}

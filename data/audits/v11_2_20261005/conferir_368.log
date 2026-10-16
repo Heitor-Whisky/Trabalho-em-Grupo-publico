@@ -1,0 +1,6 @@
+pit regeneracao/integration_partitions {'identica': 368} só na nova: ['BR_CVM_023140']
+pit reintegrado/partitions {'identica': 368} só na nova: ['BR_CVM_023140']
+restated regeneracao/integration_partitions {'identica': 368} só na nova: ['BR_CVM_023140']
+restated reintegrado/partitions {'identica': 368} só na nova: ['BR_CVM_023140']
+icpc09 regeneracao/individual/companies {'identica': 368} só na nova: ['BR_CVM_023140']
+{"todas_identicas_as_368": true, "catalogo": {"pit": {"nova": {}, "v11": {}}, "restated": {"nova": {}, "v11": {}}}}

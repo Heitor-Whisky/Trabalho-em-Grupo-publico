@@ -1,0 +1,336 @@
+{
+  "v9": {
+    "linhas": 8679,
+    "companhias": 277
+  },
+  "v11a": {
+    "linhas": 8733,
+    "companhias": 277
+  },
+  "entram": 94,
+  "saem": 40,
+  "causas": {
+    "entra_na_v11a:correcao_retorno": 44,
+    "entra_na_v11a:disponibilidade_ate_a_formacao": 37,
+    "entra_na_v11a:maturacao": 9,
+    "entra_na_v11a:sucessao_gol_azul": 4,
+    "sai_na_v11a:suspensao": 40
+  },
+  "sem_causa": [],
+  "linhas_comuns": 8639,
+  "janelas_corrigidas_nas_comuns": 123,
+  "colunas_originais_alteradas": {
+    "instrument_id": {
+      "linhas": 62,
+      "explicadas_pela_causa_da_coluna": 0,
+      "companhias": 2
+    },
+    "ticker": {
+      "linhas": 62,
+      "explicadas_pela_causa_da_coluna": 0,
+      "companhias": 2
+    },
+    "isin": {
+      "linhas": 62,
+      "explicadas_pela_causa_da_coluna": 0,
+      "companhias": 2
+    },
+    "provider_symbol": {
+      "linhas": 62,
+      "explicadas_pela_causa_da_coluna": 0,
+      "companhias": 2
+    },
+    "occurrence_end": {
+      "linhas": 62,
+      "explicadas_pela_causa_da_coluna": 0,
+      "companhias": 2
+    },
+    "entry_adjusted_close": {
+      "linhas": 104,
+      "explicadas_pela_causa_da_coluna": 0,
+      "companhias": 67
+    },
+    "exit_adjusted_close": {
+      "linhas": 104,
+      "explicadas_pela_causa_da_coluna": 0,
+      "companhias": 67
+    },
+    "return_source": {
+      "linhas": 104,
+      "explicadas_pela_causa_da_coluna": 104,
+      "companhias": 67
+    },
+    "return_raw": {
+      "linhas": 104,
+      "explicadas_pela_causa_da_coluna": 104,
+      "companhias": 67
+    },
+    "return_future_pct": {
+      "linhas": 104,
+      "explicadas_pela_causa_da_coluna": 104,
+      "companhias": 67
+    },
+    "return_extreme_review": {
+      "linhas": 2,
+      "explicadas_pela_causa_da_coluna": 2,
+      "companhias": 2
+    },
+    "cfo_assets_ttm": {
+      "linhas": 2,
+      "explicadas_pela_causa_da_coluna": 2,
+      "companhias": 1
+    },
+    "asset_turnover_ttm": {
+      "linhas": 2,
+      "explicadas_pela_causa_da_coluna": 2,
+      "companhias": 1
+    },
+    "cfo_assets_pct": {
+      "linhas": 2,
+      "explicadas_pela_causa_da_coluna": 2,
+      "companhias": 1
+    },
+    "asset_turnover": {
+      "linhas": 2,
+      "explicadas_pela_causa_da_coluna": 2,
+      "companhias": 1
+    },
+    "cfo_ttm": {
+      "linhas": 2,
+      "explicadas_pela_causa_da_coluna": 2,
+      "companhias": 1
+    },
+    "revenue_ttm": {
+      "linhas": 2,
+      "explicadas_pela_causa_da_coluna": 2,
+      "companhias": 1
+    },
+    "entry_adjusted_3m": {
+      "linhas": 104,
+      "explicadas_pela_causa_da_coluna": 0,
+      "companhias": 67
+    },
+    "exit_adjusted_3m": {
+      "linhas": 104,
+      "explicadas_pela_causa_da_coluna": 0,
+      "companhias": 67
+    },
+    "share_class": {
+      "linhas": 23,
+      "explicadas_pela_causa_da_coluna": 0,
+      "companhias": 1
+    },
+    "selection_reason": {
+      "linhas": 23,
+      "explicadas_pela_causa_da_coluna": 0,
+      "companhias": 1
+    },
+    "predecessor_ticker": {
+      "linhas": 62,
+      "explicadas_pela_causa_da_coluna": 0,
+      "companhias": 2
+    },
+    "alt_ticker": {
+      "linhas": 62,
+      "explicadas_pela_causa_da_coluna": 0,
+      "companhias": 2
+    },
+    "alt_share_class": {
+      "linhas": 23,
+      "explicadas_pela_causa_da_coluna": 0,
+      "companhias": 1
+    },
+    "alt_provider_symbol": {
+      "linhas": 62,
+      "explicadas_pela_causa_da_coluna": 0,
+      "companhias": 2
+    },
+    "price_source": {
+      "linhas": 104,
+      "explicadas_pela_causa_da_coluna": 0,
+      "companhias": 67
+    },
+    "source_entry_snapshot": {
+      "linhas": 1446,
+      "explicadas_pela_causa_da_coluna": 0,
+      "companhias": 140
+    },
+    "source_exit_snapshot": {
+      "linhas": 1446,
+      "explicadas_pela_causa_da_coluna": 0,
+      "companhias": 140
+    },
+    "source_entry_chart_sha256": {
+      "linhas": 1446,
+      "explicadas_pela_causa_da_coluna": 0,
+      "companhias": 140
+    },
+    "source_exit_chart_sha256": {
+      "linhas": 1446,
+      "explicadas_pela_causa_da_coluna": 0,
+      "companhias": 140
+    },
+    "source_entry_price_source": {
+      "linhas": 104,
+      "explicadas_pela_causa_da_coluna": 0,
+      "companhias": 67
+    },
+    "source_exit_price_source": {
+      "linhas": 104,
+      "explicadas_pela_causa_da_coluna": 0,
+      "companhias": 67
+    },
+    "cfo_assets_pct_known_at_signal": {
+      "linhas": 1,
+      "explicadas_pela_causa_da_coluna": 1,
+      "companhias": 1
+    },
+    "complete_ampliado": {
+      "linhas": 3,
+      "explicadas_pela_causa_da_coluna": 2,
+      "companhias": 2
+    },
+    "complete_opcional": {
+      "linhas": 3,
+      "explicadas_pela_causa_da_coluna": 2,
+      "companhias": 2
+    },
+    "excess_return_pct": {
+      "linhas": 104,
+      "explicadas_pela_causa_da_coluna": 104,
+      "companhias": 67
+    },
+    "return_volume_first_pct": {
+      "linhas": 88,
+      "explicadas_pela_causa_da_coluna": 88,
+      "companhias": 57
+    },
+    "excess_rf_pct": {
+      "linhas": 104,
+      "explicadas_pela_causa_da_coluna": 104,
+      "companhias": 67
+    },
+    "return_cross_check": {
+      "linhas": 104,
+      "explicadas_pela_causa_da_coluna": 104,
+      "companhias": 67
+    },
+    "janela_com_alerta": {
+      "linhas": 85,
+      "explicadas_pela_causa_da_coluna": 0,
+      "companhias": 54
+    }
+  },
+  "limites_winsorizados": {
+    "return_future_pct_winsor": {
+      "v9": [
+        -73.23274124330435,
+        365.97931710054337
+      ],
+      "v11a": [
+        -73.20193807791843,
+        365.4263470341654
+      ]
+    },
+    "roa_pct_winsor": {
+      "v9": [
+        -100.47703433958576,
+        174.67995111051127
+      ],
+      "v11a": [
+        -100.47703433958576,
+        174.67995111051127
+      ]
+    },
+    "equity_assets_pct_winsor": {
+      "v9": [
+        -519.3360743680503,
+        91.01870969787443
+      ],
+      "v11a": [
+        -516.9628634669149,
+        90.99707860274152
+      ]
+    },
+    "debt_assets_pct_winsor": {
+      "v9": [
+        0.0,
+        251.71716688950616
+      ],
+      "v11a": [
+        0.0,
+        251.71716688950616
+      ]
+    },
+    "revenue_growth_pct_winsor": {
+      "v9": [
+        -97.28670816550714,
+        1731.1602197886727
+      ],
+      "v11a": [
+        -97.2264127914073,
+        1503.5991618312419
+      ]
+    },
+    "cfo_assets_pct_winsor": {
+      "v9": [
+        -81.13310859131005,
+        65.36909956504785
+      ],
+      "v11a": [
+        -81.13310859131005,
+        65.36712067011914
+      ]
+    },
+    "cash_assets_pct_winsor": {
+      "v9": [
+        0.00012283220353296126,
+        41.86173415445464
+      ],
+      "v11a": [
+        0.00012283220353296126,
+        41.86173415445464
+      ]
+    },
+    "asset_turnover_winsor": {
+      "v9": [
+        -0.02772069632679742,
+        3.336498889206699
+      ],
+      "v11a": [
+        0.0,
+        3.297525444036927
+      ]
+    },
+    "excess_return_pct_winsor": {
+      "v9": [
+        -72.13493452265267,
+        341.80750968739494
+      ],
+      "v11a": [
+        -69.4131059438763,
+        341.254539621017
+      ]
+    },
+    "return_volume_first_pct_winsor": {
+      "v9": [
+        -73.23274124330435,
+        207.36556612853047
+      ],
+      "v11a": [
+        -73.20193807791843,
+        207.36556612853047
+      ]
+    },
+    "excess_rf_pct_winsor": {
+      "v9": [
+        -74.23048176384617,
+        365.50767894425
+      ],
+      "v11a": [
+        -74.19967859846025,
+        364.95470887787206
+      ]
+    }
+  }
+}

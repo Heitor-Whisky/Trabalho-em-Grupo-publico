@@ -1,0 +1,6 @@
+{
+  "partitions": "completo2/reintegrado/partitions",
+  "documents": "documents_v10b.parquet",
+  "baseline": "../v10a_20260929/completo/lacunas_final/celulas.parquet",
+  "reclassifications": "reclassificacoes.csv"
+}

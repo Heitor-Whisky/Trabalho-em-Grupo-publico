@@ -1,0 +1,595 @@
+﻿variable,signal_date,lower,upper,n,changed,scope,population,n_sample
+return_future_pct,2013-03-31,-67.85714285714286,25.91775828308944,101,2,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2013-06-30,-55.743608543584756,113.66666666666666,119,4,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2013-09-30,-38.88294765036532,67.48962774959975,122,4,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2013-12-31,-39.79174227280432,36.048096368592034,131,4,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2014-03-31,-32.52144893407733,47.700945002124975,142,4,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2014-06-30,-51.31262127743921,31.4619157837355,149,4,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2014-09-30,-51.5599591982393,35.42650819825548,144,4,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2014-12-31,-50.37936412661524,54.188156273283965,145,4,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2015-03-31,-50.06350375353337,76.81211681926712,150,4,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2015-06-30,-58.30179722414692,26.04011304894574,148,4,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2015-09-30,-59.60863879917024,60.52090592334485,140,4,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2015-12-31,-41.14086231701729,101.38925936682375,147,4,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2016-03-31,-36.55173207769599,85.00323575654954,145,4,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2016-06-30,-22.643512121301917,82.50662762127321,137,4,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2016-09-30,-38.102867235441316,72.22392959382307,135,4,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2016-12-31,-30.74074072285854,111.84118605762016,143,4,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2017-03-31,-33.699235522768916,49.79392345448016,149,4,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2017-06-30,-17.207777184429016,106.09132380836265,150,4,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2017-09-30,-36.89442442230231,70.58401650376312,147,4,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2017-12-31,-48.79466666666666,41.50390300788312,145,4,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2018-03-31,-65.29347624577683,58.97427311269439,151,4,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2018-06-30,-32.387121777478306,57.406023002421165,150,4,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2018-09-30,-37.75581353228786,138.5272425913281,156,4,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2018-12-31,-49.69411800479286,63.08290383526689,158,4,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2019-03-31,-45.914054923632136,38.74450654055731,158,4,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2019-06-30,-25.47040782347461,82.79015517930999,158,4,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2019-09-30,-23.536932771006185,160.49993787261377,163,4,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2019-12-31,-73.17113491253252,3.907745278724126,166,4,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2020-03-31,-7.067342165242545,157.18877551020447,168,4,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2020-06-30,-32.90077823899943,61.561204393783214,166,4,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2020-09-30,-15.122291415353853,363.7674368350301,171,4,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2020-12-31,-28.598256085854633,101.95937017555302,174,4,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2021-03-31,-26.8107000241789,176.49878538947038,178,4,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2021-06-30,-50.68220788675882,46.19833338618515,179,4,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2021-09-30,-47.70360744764805,27.82858755464782,176,4,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2021-12-31,-42.03832489163905,68.00980855946534,175,4,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2022-03-31,-64.53903601175503,20.378116271828848,187,4,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2022-06-30,-28.573728166393945,108.50897585143389,182,4,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2022-09-30,-51.6007760712706,32.92174615550929,187,4,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2022-12-31,-65.19516668955485,59.171125437777675,192,4,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2023-03-31,-19.463040667696134,196.82468553459123,205,6,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2023-06-30,-60.4187309858127,29.853192767253173,185,4,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2023-09-30,-29.44796599493086,72.20512703532223,208,6,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2023-12-31,-49.85673638045302,57.71604282378292,225,6,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2024-03-31,-58.758888426520066,44.74897944961734,230,6,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2024-06-30,-46.03098796477494,47.80531567756523,222,6,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2024-09-30,-58.87500047683716,50.067791313146145,226,6,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2024-12-31,-38.32261270167657,116.61944753544788,225,6,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2025-03-31,-58.30706998179811,81.4907665816409,227,6,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2025-06-30,-57.839647465449026,36.80926355402104,218,6,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2025-09-30,-58.772631003642225,79.10535919080002,214,6,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2025-12-31,-50.64189098073416,57.608742006717904,211,6,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2026-03-31,-55.87999963760376,36.37601528951045,213,6,cross-section at each signal_date; past-only,realized_returns,
+return_future_pct,2026-06-30,-47.54948923687433,92.20328765824566,210,6,cross-section at each signal_date; past-only,realized_returns,
+roa_pct,2013-03-31,-27.24957654939156,19.772139388601538,106,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,101.0
+roa_pct,2013-06-30,-32.86697017087738,20.227086154865724,120,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,119.0
+roa_pct,2013-09-30,-39.13883305766381,21.52034474492545,124,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,122.0
+roa_pct,2013-12-31,-51.55302292157243,24.63081230455317,134,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,131.0
+roa_pct,2014-03-31,-45.48175126265844,24.93747847916975,146,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,142.0
+roa_pct,2014-06-30,-50.010086835839836,23.371119961819392,154,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,149.0
+roa_pct,2014-09-30,-73.28765756351594,22.776969769815796,152,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,144.0
+roa_pct,2014-12-31,-45.562447444665786,19.87212812420877,151,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,145.0
+roa_pct,2015-03-31,-47.92901202141905,21.724740378253014,153,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,150.0
+roa_pct,2015-06-30,-66.11255197832094,21.176384999567418,154,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,148.0
+roa_pct,2015-09-30,-45.69595008101189,22.068481087094877,150,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,140.0
+roa_pct,2015-12-31,-79.55493397441946,21.29947427419358,153,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,147.0
+roa_pct,2016-03-31,-54.93864937343729,22.490020601147194,154,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,145.0
+roa_pct,2016-06-30,-56.73531492471403,24.205170051201616,141,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,137.0
+roa_pct,2016-09-30,-57.368337228842854,24.107617426838914,138,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,135.0
+roa_pct,2016-12-31,-73.77970484685491,26.376739392852514,146,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,143.0
+roa_pct,2017-03-31,-93.75225442453862,49.33657256455352,151,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,149.0
+roa_pct,2017-06-30,-92.24805993357968,56.244599802024815,151,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,150.0
+roa_pct,2017-09-30,-79.80010572113181,82.0785931864491,150,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,147.0
+roa_pct,2017-12-31,-67.30834791386215,173.43301627547288,148,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,145.0
+roa_pct,2018-03-31,-99.34991145012012,33.34326082971959,155,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,151.0
+roa_pct,2018-06-30,-91.17175826011662,33.905497585813904,156,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,150.0
+roa_pct,2018-09-30,-80.81830771622518,31.08069524468266,159,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,156.0
+roa_pct,2018-12-31,-47.78614709591681,24.98071417471545,163,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,158.0
+roa_pct,2019-03-31,-45.96429476300323,31.869475147541117,164,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,158.0
+roa_pct,2019-06-30,-43.453272216290436,20.43893342166771,162,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,158.0
+roa_pct,2019-09-30,-51.726479960270886,18.266404113319886,166,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,163.0
+roa_pct,2019-12-31,-39.93311300229224,22.876930654479754,171,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,166.0
+roa_pct,2020-03-31,-41.92604902572676,22.803836664384555,173,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,168.0
+roa_pct,2020-06-30,-45.98092638774276,19.32816132421485,167,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,166.0
+roa_pct,2020-09-30,-57.05632140890071,17.96976264914615,174,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,171.0
+roa_pct,2020-12-31,-64.54552780705161,17.433373307757066,178,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,174.0
+roa_pct,2021-03-31,-63.7250264293916,20.06964489666024,184,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,178.0
+roa_pct,2021-06-30,-49.38577683271104,36.45284564577143,187,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,179.0
+roa_pct,2021-09-30,-52.760236606603925,48.991784872146894,186,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,176.0
+roa_pct,2021-12-31,-52.637458285905936,45.29190033827215,181,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,175.0
+roa_pct,2022-03-31,-44.38173737313243,83.30976365832441,190,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,187.0
+roa_pct,2022-06-30,-32.29107286796032,70.377231204493,187,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,182.0
+roa_pct,2022-09-30,-39.793058952770664,56.261290666517915,191,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,187.0
+roa_pct,2022-12-31,-36.76520747993061,53.97387341007364,195,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,192.0
+roa_pct,2023-03-31,-36.64974254159238,47.7358094729968,210,5,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,205.0
+roa_pct,2023-06-30,-28.917703266768747,33.72977822594295,189,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,185.0
+roa_pct,2023-09-30,-54.82268405566973,28.211857034537914,214,5,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,208.0
+roa_pct,2023-12-31,-76.02413398953945,24.621271974306538,226,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,225.0
+roa_pct,2024-03-31,-47.884506631674604,24.86816418594623,237,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,230.0
+roa_pct,2024-06-30,-46.30661569111665,42.773122791454796,227,5,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,222.0
+roa_pct,2024-09-30,-56.23295886796806,38.00932905331361,230,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,226.0
+roa_pct,2024-12-31,-58.942198613998094,48.620592659496275,229,5,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,225.0
+roa_pct,2025-03-31,-76.08456433720424,40.230234193002175,236,5,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,227.0
+roa_pct,2025-06-30,-84.55205995312946,32.10684016990814,224,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,218.0
+roa_pct,2025-09-30,-50.286074850976064,25.239650838844504,219,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,214.0
+roa_pct,2025-12-31,-71.06611957594582,31.234365721680746,217,5,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,211.0
+roa_pct,2026-03-31,-66.2245560112481,38.434284177398354,218,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,213.0
+roa_pct,2026-06-30,-53.57933371413123,31.9348111228903,213,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,210.0
+equity_assets_pct,2013-03-31,-64.79804719302773,88.82666441626259,106,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,101.0
+equity_assets_pct,2013-06-30,-73.99683767241305,88.32361969511692,120,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,119.0
+equity_assets_pct,2013-09-30,-39.513200902552775,89.09194569368759,124,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,122.0
+equity_assets_pct,2013-12-31,-96.03699838716598,85.49052560111453,134,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,131.0
+equity_assets_pct,2014-03-31,-37.2248682577564,86.44820254794762,146,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,142.0
+equity_assets_pct,2014-06-30,-88.70610715830409,84.7094150040498,154,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,149.0
+equity_assets_pct,2014-09-30,-97.41063382886904,89.09010109356664,152,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,144.0
+equity_assets_pct,2014-12-31,-42.242938433022644,87.51870372803143,151,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,145.0
+equity_assets_pct,2015-03-31,-101.15679078851205,87.10357375672147,153,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,150.0
+equity_assets_pct,2015-06-30,-121.72763615195744,85.7727266514978,154,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,148.0
+equity_assets_pct,2015-09-30,-203.5810421859921,87.48134204602691,150,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,140.0
+equity_assets_pct,2015-12-31,-234.14638540889086,85.46813700161815,153,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,147.0
+equity_assets_pct,2016-03-31,-244.94081426058503,85.35839282245529,154,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,145.0
+equity_assets_pct,2016-06-30,-329.2501324401281,84.53561132390251,141,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,137.0
+equity_assets_pct,2016-09-30,-287.1377965615543,87.18970916001942,138,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,135.0
+equity_assets_pct,2016-12-31,-398.07904121159214,87.45081534590122,146,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,143.0
+equity_assets_pct,2017-03-31,-304.0265376682303,81.39323358494411,151,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,149.0
+equity_assets_pct,2017-06-30,-336.78489330538525,83.022835978771,151,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,150.0
+equity_assets_pct,2017-09-30,-313.8909017843077,82.76230363811014,150,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,147.0
+equity_assets_pct,2017-12-31,-330.09060400058274,84.6255086324939,148,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,145.0
+equity_assets_pct,2018-03-31,-338.80825986382433,82.29402792606012,155,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,151.0
+equity_assets_pct,2018-06-30,-320.6368661890984,83.81686713461987,156,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,150.0
+equity_assets_pct,2018-09-30,-339.628734694704,84.1750920022188,159,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,156.0
+equity_assets_pct,2018-12-31,-403.61315677761877,83.15212801128894,163,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,158.0
+equity_assets_pct,2019-03-31,-340.7298102901197,89.0675857871072,164,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,158.0
+equity_assets_pct,2019-06-30,-331.75103710827494,87.03067177298692,162,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,158.0
+equity_assets_pct,2019-09-30,-355.0666144056584,90.05274530857054,166,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,163.0
+equity_assets_pct,2019-12-31,-376.3980179492315,90.95381641247587,171,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,166.0
+equity_assets_pct,2020-03-31,-284.8404772444324,89.51532024678455,173,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,168.0
+equity_assets_pct,2020-06-30,-304.23292346294,89.73891278400798,167,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,166.0
+equity_assets_pct,2020-09-30,-324.0260062724941,80.9411249258117,174,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,171.0
+equity_assets_pct,2020-12-31,-344.08816624428425,81.16091862726378,178,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,174.0
+equity_assets_pct,2021-03-31,-386.7429293756729,88.1658156149479,184,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,178.0
+equity_assets_pct,2021-06-30,-338.0941463722408,88.20799525411758,187,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,179.0
+equity_assets_pct,2021-09-30,-363.5149095739999,89.58711950961313,186,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,176.0
+equity_assets_pct,2021-12-31,-333.2290627059939,89.01317673067128,181,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,175.0
+equity_assets_pct,2022-03-31,-340.45059780608915,86.50107931683768,190,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,187.0
+equity_assets_pct,2022-06-30,-347.87047519642766,88.47089192917402,187,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,182.0
+equity_assets_pct,2022-09-30,-356.63135881297313,83.95053566604305,191,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,187.0
+equity_assets_pct,2022-12-31,-354.4240550649543,88.06364918381026,195,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,192.0
+equity_assets_pct,2023-03-31,-297.1731516911705,90.31895353155504,210,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,205.0
+equity_assets_pct,2023-06-30,-147.60610773397212,80.12145213688609,189,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,185.0
+equity_assets_pct,2023-09-30,-184.43906392387754,90.69996427299668,214,5,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,208.0
+equity_assets_pct,2023-12-31,-208.3261484185189,87.98944516336586,226,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,225.0
+equity_assets_pct,2024-03-31,-269.3185331916357,89.73528332300111,237,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,230.0
+equity_assets_pct,2024-06-30,-285.43043539813493,88.20561857358953,227,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,222.0
+equity_assets_pct,2024-09-30,-305.9714330664135,90.09091293371694,230,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,226.0
+equity_assets_pct,2024-12-31,-281.48290327235566,90.09319686155827,229,5,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,225.0
+equity_assets_pct,2025-03-31,-318.79829069457634,89.3711220379928,236,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,227.0
+equity_assets_pct,2025-06-30,-343.6608395957168,88.70214257214238,224,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,218.0
+equity_assets_pct,2025-09-30,-108.05481889478749,89.99722901310913,219,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,214.0
+equity_assets_pct,2025-12-31,-109.21714803375531,90.95610009355511,217,5,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,211.0
+equity_assets_pct,2026-03-31,-341.5925577136732,85.41115509593546,218,5,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,213.0
+equity_assets_pct,2026-06-30,-465.8438714326891,85.30428814247934,213,5,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,210.0
+debt_assets_pct,2013-03-31,0.0,61.07099719772127,106,1,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,101.0
+debt_assets_pct,2013-06-30,0.0,59.17930076545958,120,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,119.0
+debt_assets_pct,2013-09-30,0.0,66.9702061597759,124,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,122.0
+debt_assets_pct,2013-12-31,0.0,76.68739601282887,134,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,131.0
+debt_assets_pct,2014-03-31,0.0,66.74955991425307,146,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,142.0
+debt_assets_pct,2014-06-30,0.0,69.15632248779377,154,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,149.0
+debt_assets_pct,2014-09-30,0.0,85.04080054615768,152,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,144.0
+debt_assets_pct,2014-12-31,0.0,79.6568666525414,151,1,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,145.0
+debt_assets_pct,2015-03-31,0.0,73.50375497900775,153,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,150.0
+debt_assets_pct,2015-06-30,0.0,77.75975198520136,154,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,148.0
+debt_assets_pct,2015-09-30,0.0,77.84461189756168,150,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,140.0
+debt_assets_pct,2015-12-31,0.0,85.53261919841682,153,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,147.0
+debt_assets_pct,2016-03-31,0.0,87.64351638273897,154,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,145.0
+debt_assets_pct,2016-06-30,0.0,101.12532173419243,141,1,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,137.0
+debt_assets_pct,2016-09-30,0.0,85.8637907037533,138,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,135.0
+debt_assets_pct,2016-12-31,0.0,95.40737584033162,146,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,143.0
+debt_assets_pct,2017-03-31,0.0,98.41505786917595,151,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,149.0
+debt_assets_pct,2017-06-30,0.0,92.18943848507277,151,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,150.0
+debt_assets_pct,2017-09-30,0.0,111.02352963848202,150,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,147.0
+debt_assets_pct,2017-12-31,0.0,236.39751472289285,148,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,145.0
+debt_assets_pct,2018-03-31,0.0,240.3051680207318,155,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,151.0
+debt_assets_pct,2018-06-30,0.0,200.84974986335146,156,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,150.0
+debt_assets_pct,2018-09-30,0.0,206.0594235246793,159,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,156.0
+debt_assets_pct,2018-12-31,0.0,203.5536772490819,163,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,158.0
+debt_assets_pct,2019-03-31,0.0,121.33881931568746,164,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,158.0
+debt_assets_pct,2019-06-30,0.0,119.59854264719314,162,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,158.0
+debt_assets_pct,2019-09-30,0.0,143.11061559782658,166,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,163.0
+debt_assets_pct,2019-12-31,0.0,148.53281067897302,171,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,166.0
+debt_assets_pct,2020-03-31,0.0,104.37606362665194,173,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,168.0
+debt_assets_pct,2020-06-30,0.0,201.5408761316566,167,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,166.0
+debt_assets_pct,2020-09-30,0.0,207.24915933083295,174,1,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,171.0
+debt_assets_pct,2020-12-31,0.0,210.42321608863878,178,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,174.0
+debt_assets_pct,2021-03-31,0.0,222.8950732140669,184,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,178.0
+debt_assets_pct,2021-06-30,0.0,166.82108859361156,187,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,179.0
+debt_assets_pct,2021-09-30,0.0,200.4906167847598,186,1,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,176.0
+debt_assets_pct,2021-12-31,0.0,186.13417875655094,181,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,175.0
+debt_assets_pct,2022-03-31,0.0,194.5281459065926,190,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,187.0
+debt_assets_pct,2022-06-30,0.0,182.96038176277034,187,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,182.0
+debt_assets_pct,2022-09-30,0.0,135.05521440020317,191,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,187.0
+debt_assets_pct,2022-12-31,0.0,136.56552831995745,195,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,192.0
+debt_assets_pct,2023-03-31,0.0,157.24445820579328,210,1,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,205.0
+debt_assets_pct,2023-06-30,0.0,135.9227072858599,189,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,185.0
+debt_assets_pct,2023-09-30,0.0,125.46753116227165,214,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,208.0
+debt_assets_pct,2023-12-31,0.0,137.05306978951114,226,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,225.0
+debt_assets_pct,2024-03-31,0.0,123.0846844646882,237,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,230.0
+debt_assets_pct,2024-06-30,0.0,124.95297560007756,227,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,222.0
+debt_assets_pct,2024-09-30,0.0,127.69722351099759,230,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,226.0
+debt_assets_pct,2024-12-31,0.0,118.38078743970021,229,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,225.0
+debt_assets_pct,2025-03-31,0.0,123.27054894631334,236,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,227.0
+debt_assets_pct,2025-06-30,0.0,126.07618892661633,224,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,218.0
+debt_assets_pct,2025-09-30,0.0,82.89550479492094,219,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,214.0
+debt_assets_pct,2025-12-31,0.0,105.13362062054563,217,1,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,211.0
+debt_assets_pct,2026-03-31,0.0,145.07105913182767,218,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,213.0
+debt_assets_pct,2026-06-30,0.0,120.25248672707889,213,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,210.0
+revenue_growth_pct,2013-03-31,-31.972986548923647,331.78089054277274,103,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,99.0
+revenue_growth_pct,2013-06-30,-62.89858791912685,108.85109283210838,116,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,115.0
+revenue_growth_pct,2013-09-30,-55.41794464394302,91.331014016383,120,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,118.0
+revenue_growth_pct,2013-12-31,-49.51297207549489,270.7904179050647,131,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,128.0
+revenue_growth_pct,2014-03-31,-44.72416306535905,93.67632334659349,141,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,137.0
+revenue_growth_pct,2014-06-30,-66.29256852432181,970.9903823064427,151,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,147.0
+revenue_growth_pct,2014-09-30,-68.16811687136651,78.2005197216976,148,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,141.0
+revenue_growth_pct,2014-12-31,-72.48503897870292,88.35711687300329,146,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,140.0
+revenue_growth_pct,2015-03-31,-68.97236295335843,285.9825814801767,148,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,145.0
+revenue_growth_pct,2015-06-30,-92.98447042455038,188.69563164019985,150,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,145.0
+revenue_growth_pct,2015-09-30,-62.12123889200109,144.26186067874994,146,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,137.0
+revenue_growth_pct,2015-12-31,-88.51335430725568,122.06341034709712,150,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,144.0
+revenue_growth_pct,2016-03-31,-64.07590140939867,96.11116354450905,151,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,143.0
+revenue_growth_pct,2016-06-30,-71.4172210175003,129.00061178905798,138,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,134.0
+revenue_growth_pct,2016-09-30,-74.53190302936385,107.80829423630678,135,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,132.0
+revenue_growth_pct,2016-12-31,-100.0,119.58466412708245,143,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,140.0
+revenue_growth_pct,2017-03-31,-93.6305927585415,308.3493156925115,148,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,146.0
+revenue_growth_pct,2017-06-30,-97.16611741730746,86.6532555392685,148,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,147.0
+revenue_growth_pct,2017-09-30,-81.30147485606561,82.47767538829706,145,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,142.0
+revenue_growth_pct,2017-12-31,-67.80928760570299,101.60514649253021,141,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,139.0
+revenue_growth_pct,2018-03-31,-74.82222859639833,147.7699269517836,149,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,146.0
+revenue_growth_pct,2018-06-30,-73.34734788755651,125.01429874840649,150,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,146.0
+revenue_growth_pct,2018-09-30,-81.85427616426752,130.2496780245997,153,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,151.0
+revenue_growth_pct,2018-12-31,-66.22850678021832,757.2208517319185,160,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,156.0
+revenue_growth_pct,2019-03-31,-60.822750045807915,821.375931252285,162,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,156.0
+revenue_growth_pct,2019-06-30,-79.34024987040866,220.16660240669526,158,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,154.0
+revenue_growth_pct,2019-09-30,-81.85706221901137,329.1950728755779,162,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,159.0
+revenue_growth_pct,2019-12-31,-80.07503954398028,209.59715239705778,168,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,164.0
+revenue_growth_pct,2020-03-31,-73.19338146544541,197.92083458207404,170,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,165.0
+revenue_growth_pct,2020-06-30,-73.53562577710893,139.64668740185286,164,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,163.0
+revenue_growth_pct,2020-09-30,-72.51026257459446,94.60902186852144,169,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,166.0
+revenue_growth_pct,2020-12-31,-70.11657886228019,82.00097457951128,173,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,169.0
+revenue_growth_pct,2021-03-31,-66.98750352213993,99.53439618120518,179,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,173.0
+revenue_growth_pct,2021-06-30,-73.10223539074323,191.46808081703225,182,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,175.0
+revenue_growth_pct,2021-09-30,-69.68052054664422,248.5782801293775,183,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,173.0
+revenue_growth_pct,2021-12-31,-62.23094805413135,156.74134751067925,179,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,173.0
+revenue_growth_pct,2022-03-31,-43.39308254057866,157.56081884203374,188,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,185.0
+revenue_growth_pct,2022-06-30,-56.0061516793179,1252.5537573345348,185,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,180.0
+revenue_growth_pct,2022-09-30,-48.28010665412148,242.25135084097343,189,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,186.0
+revenue_growth_pct,2022-12-31,-51.9227007939545,231.76636390998985,194,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,191.0
+revenue_growth_pct,2023-03-31,-76.26433300199413,200.95031203390815,209,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,204.0
+revenue_growth_pct,2023-06-30,-47.59797707193211,198.16045932021635,188,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,184.0
+revenue_growth_pct,2023-09-30,-48.259062905298194,137.22235395221585,211,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,205.0
+revenue_growth_pct,2023-12-31,-54.59576484403732,129.635259621435,225,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,224.0
+revenue_growth_pct,2024-03-31,-56.19746112235586,197.5051555059358,236,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,229.0
+revenue_growth_pct,2024-06-30,-76.85418511155368,77.35183957276416,225,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,220.0
+revenue_growth_pct,2024-09-30,-69.94661513468758,130.73108835498684,228,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,224.0
+revenue_growth_pct,2024-12-31,-64.20258561992853,73.32595844367381,227,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,223.0
+revenue_growth_pct,2025-03-31,-64.90608591557545,90.65814989126568,233,5,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,224.0
+revenue_growth_pct,2025-06-30,-87.77953630471816,145.0236474737083,222,5,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,216.0
+revenue_growth_pct,2025-09-30,-85.37233285809317,104.34002191679009,218,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,213.0
+revenue_growth_pct,2025-12-31,-80.21200821214633,89.31464484388184,216,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,210.0
+revenue_growth_pct,2026-03-31,-76.51601979614793,113.71535383971755,216,5,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,211.0
+revenue_growth_pct,2026-06-30,-72.08683702247372,130.18662160406768,212,5,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,209.0
+cfo_assets_pct,2013-03-31,-18.68617155184897,29.163155237137698,106,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,101.0
+cfo_assets_pct,2013-06-30,-18.09116086845518,24.092675773416616,120,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,119.0
+cfo_assets_pct,2013-09-30,-14.002179543976755,23.34285498106286,123,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,121.0
+cfo_assets_pct,2013-12-31,-16.0566687251279,21.37592623472575,133,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,130.0
+cfo_assets_pct,2014-03-31,-8.906294252754078,23.566240984309115,146,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,142.0
+cfo_assets_pct,2014-06-30,-21.130582301858652,23.679280505675667,152,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,147.0
+cfo_assets_pct,2014-09-30,-24.01797604773387,23.722488105422457,151,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,143.0
+cfo_assets_pct,2014-12-31,-38.904986979077854,24.571550557145166,150,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,144.0
+cfo_assets_pct,2015-03-31,-29.197915480728483,23.70359557053895,153,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,150.0
+cfo_assets_pct,2015-06-30,-9.66330810604637,27.860885954165592,153,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,148.0
+cfo_assets_pct,2015-09-30,-8.783521552782931,26.36636283957192,149,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,140.0
+cfo_assets_pct,2015-12-31,-9.139520211188378,25.53422991181805,152,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,147.0
+cfo_assets_pct,2016-03-31,-9.7976343735664,28.64751333561862,154,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,145.0
+cfo_assets_pct,2016-06-30,-13.608481635324074,25.446054641478483,141,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,137.0
+cfo_assets_pct,2016-09-30,-12.707544891167277,26.75464348658914,138,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,135.0
+cfo_assets_pct,2016-12-31,-12.101607317204206,25.61083477907562,145,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,143.0
+cfo_assets_pct,2017-03-31,-49.32498846174833,28.42923881654569,151,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,149.0
+cfo_assets_pct,2017-06-30,-31.243469527962382,24.67153965280789,150,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,149.0
+cfo_assets_pct,2017-09-30,-28.611295004711046,23.171549370269627,149,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,146.0
+cfo_assets_pct,2017-12-31,-80.06901538145704,24.225568603156486,148,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,145.0
+cfo_assets_pct,2018-03-31,-44.15819645147133,23.536563730109474,155,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,151.0
+cfo_assets_pct,2018-06-30,-30.74907187010424,23.258950842516978,156,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,150.0
+cfo_assets_pct,2018-09-30,-23.566738709549128,21.663541891247746,159,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,156.0
+cfo_assets_pct,2018-12-31,-21.673488921764005,25.664297707939262,163,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,158.0
+cfo_assets_pct,2019-03-31,-41.71586183956158,26.34216538667022,164,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,158.0
+cfo_assets_pct,2019-06-30,-19.11643623991582,21.725552641160185,161,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,157.0
+cfo_assets_pct,2019-09-30,-23.7257726866127,25.512906863643902,166,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,163.0
+cfo_assets_pct,2019-12-31,-25.083409247864047,24.56715125329241,171,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,166.0
+cfo_assets_pct,2020-03-31,-17.592999467464562,26.86669366982804,173,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,168.0
+cfo_assets_pct,2020-06-30,-26.766236464141834,21.9535690295823,167,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,166.0
+cfo_assets_pct,2020-09-30,-14.877190016069742,25.33623996514551,174,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,171.0
+cfo_assets_pct,2020-12-31,-14.163507651611722,26.337600629549197,178,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,174.0
+cfo_assets_pct,2021-03-31,-14.616241498066836,26.597225879791402,184,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,178.0
+cfo_assets_pct,2021-06-30,-17.122632056625616,31.3858650300927,187,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,179.0
+cfo_assets_pct,2021-09-30,-21.616733436710646,29.2527472941552,186,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,176.0
+cfo_assets_pct,2021-12-31,-23.614392916496097,37.86772336530844,180,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,174.0
+cfo_assets_pct,2022-03-31,-31.73819701242749,44.89095496754975,189,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,186.0
+cfo_assets_pct,2022-06-30,-29.87335836584584,46.177072953473065,186,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,181.0
+cfo_assets_pct,2022-09-30,-28.284443428951853,35.404148917470856,190,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,186.0
+cfo_assets_pct,2022-12-31,-36.179617126433726,33.35486758249551,194,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,191.0
+cfo_assets_pct,2023-03-31,-36.511192970344226,31.862974913413613,210,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,205.0
+cfo_assets_pct,2023-06-30,-22.3941236223058,29.618730588572344,187,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,183.0
+cfo_assets_pct,2023-09-30,-29.961646007678016,26.265548124306438,212,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,206.0
+cfo_assets_pct,2023-12-31,-20.764534120432963,26.141538416798003,223,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,222.0
+cfo_assets_pct,2024-03-31,-19.413451543952014,31.225981117454925,237,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,230.0
+cfo_assets_pct,2024-06-30,-19.427253845415258,31.745415317368778,225,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,221.0
+cfo_assets_pct,2024-09-30,-17.730077378145296,29.812079516523095,230,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,226.0
+cfo_assets_pct,2024-12-31,-20.807516209700086,28.295063254324713,229,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,225.0
+cfo_assets_pct,2025-03-31,-16.74875920426923,31.900235874656364,235,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,226.0
+cfo_assets_pct,2025-06-30,-17.30716347888868,39.254217864327515,222,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,216.0
+cfo_assets_pct,2025-09-30,-17.00694542035354,46.13389654709649,218,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,213.0
+cfo_assets_pct,2025-12-31,-13.417338662427731,60.97052104329166,216,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,210.0
+cfo_assets_pct,2026-03-31,-22.09390859913524,40.8830082900578,217,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,212.0
+cfo_assets_pct,2026-06-30,-30.267559552195188,42.285611154271535,211,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,208.0
+cash_assets_pct,2013-03-31,0.001492611897498823,29.28915244092196,106,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,101.0
+cash_assets_pct,2013-06-30,0.014289863041094886,26.78656988718708,120,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,119.0
+cash_assets_pct,2013-09-30,0.014771115738458733,23.884457914670428,124,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,122.0
+cash_assets_pct,2013-12-31,0.025935719841602457,25.138812682570197,134,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,131.0
+cash_assets_pct,2014-03-31,0.011106954743411748,26.725427137331955,146,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,142.0
+cash_assets_pct,2014-06-30,0.020124704207232003,29.78048011368449,154,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,149.0
+cash_assets_pct,2014-09-30,0.0015181027204762346,28.344421204966405,152,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,144.0
+cash_assets_pct,2014-12-31,0.001602981826592514,27.57805441687948,151,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,145.0
+cash_assets_pct,2015-03-31,0.0016454654768685527,30.31307509206266,153,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,150.0
+cash_assets_pct,2015-06-30,0.005709207443513856,29.787129952057914,154,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,148.0
+cash_assets_pct,2015-09-30,0.007735449996169493,30.111469506037476,150,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,140.0
+cash_assets_pct,2015-12-31,0.008985141043300358,27.422351743520025,153,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,147.0
+cash_assets_pct,2016-03-31,0.017573501926244645,26.041212695310637,154,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,145.0
+cash_assets_pct,2016-06-30,0.03983176593163749,27.8836754264444,141,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,137.0
+cash_assets_pct,2016-09-30,0.039739643923327905,25.499248766169153,138,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,135.0
+cash_assets_pct,2016-12-31,0.010764675397210776,29.6591072534827,146,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,143.0
+cash_assets_pct,2017-03-31,0.00855276447896899,25.74177006447548,151,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,149.0
+cash_assets_pct,2017-06-30,0.004250156492595797,24.605532604688573,150,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,149.0
+cash_assets_pct,2017-09-30,0.00012539120777323127,25.976756884180798,150,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,147.0
+cash_assets_pct,2017-12-31,0.003958695586652158,24.597222063004672,148,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,145.0
+cash_assets_pct,2018-03-31,0.002383100296147638,25.551483244042142,155,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,151.0
+cash_assets_pct,2018-06-30,0.0034065587539993847,28.941415514084984,156,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,150.0
+cash_assets_pct,2018-09-30,0.0007469743384037359,25.31805756478714,159,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,156.0
+cash_assets_pct,2018-12-31,0.0005863979352796313,24.51976072226288,163,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,158.0
+cash_assets_pct,2019-03-31,0.0013042555840209762,25.29025213965197,164,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,158.0
+cash_assets_pct,2019-06-30,0.004385505127096902,25.011851157494345,162,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,158.0
+cash_assets_pct,2019-09-30,0.0038467751546485264,33.539990143398825,166,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,163.0
+cash_assets_pct,2019-12-31,0.006222143065197647,38.083573813757795,171,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,166.0
+cash_assets_pct,2020-03-31,0.0019994178138368498,35.82107115910681,173,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,168.0
+cash_assets_pct,2020-06-30,0.027037199313217943,36.69198876148848,167,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,166.0
+cash_assets_pct,2020-09-30,0.002716695162488632,34.77535598319657,174,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,171.0
+cash_assets_pct,2020-12-31,0.0024458902102201087,32.74111285995676,178,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,174.0
+cash_assets_pct,2021-03-31,0.002562079181117075,33.14601959280954,184,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,178.0
+cash_assets_pct,2021-06-30,0.0026317155762262167,36.13639287353452,187,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,179.0
+cash_assets_pct,2021-09-30,0.002604185610909601,35.946120892054665,186,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,176.0
+cash_assets_pct,2021-12-31,0.01701081675936173,35.67537249848008,181,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,175.0
+cash_assets_pct,2022-03-31,0.08371654907108131,35.36794897137773,190,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,187.0
+cash_assets_pct,2022-06-30,0.030300513731692194,33.23102571133136,187,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,182.0
+cash_assets_pct,2022-09-30,0.012519901670358984,32.05760345988539,191,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,187.0
+cash_assets_pct,2022-12-31,0.04479299102398474,43.166145720287545,195,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,192.0
+cash_assets_pct,2023-03-31,0.1261428800866298,46.40553758850859,210,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,205.0
+cash_assets_pct,2023-06-30,0.021659519880039738,44.46118510401169,189,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,185.0
+cash_assets_pct,2023-09-30,0.011063263318149722,45.568271576834086,214,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,208.0
+cash_assets_pct,2023-12-31,0.03021084345395548,42.53512739230305,226,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,225.0
+cash_assets_pct,2024-03-31,0.047060474900002335,46.75361812743257,237,5,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,230.0
+cash_assets_pct,2024-06-30,0.01214616910132411,43.660424519456804,227,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,222.0
+cash_assets_pct,2024-09-30,0.0398812280940721,41.27027366379293,230,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,226.0
+cash_assets_pct,2024-12-31,0.011116192658755266,41.274075178730115,229,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,225.0
+cash_assets_pct,2025-03-31,0.043382584604381456,41.706575826293296,236,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,227.0
+cash_assets_pct,2025-06-30,0.03215353025298,39.61632028914888,224,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,218.0
+cash_assets_pct,2025-09-30,0.048840797783667414,38.54687737399933,219,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,214.0
+cash_assets_pct,2025-12-31,0.0869669229650494,36.85735853497162,217,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,211.0
+cash_assets_pct,2026-03-31,0.10305958333418515,39.17988286398792,218,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,213.0
+cash_assets_pct,2026-06-30,0.022039224583418,36.154444677434384,213,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,210.0
+asset_turnover,2013-03-31,0.00006993167200864066,1.8719581870662998,106,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,101.0
+asset_turnover,2013-06-30,0.0,2.102260505072173,120,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,119.0
+asset_turnover,2013-09-30,0.00033996772710092704,2.192178419689545,123,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,122.0
+asset_turnover,2013-12-31,0.0,1.9676962506453672,133,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,131.0
+asset_turnover,2014-03-31,0.0006525346570881298,2.0881347418247915,146,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,142.0
+asset_turnover,2014-06-30,0.007133404808336313,2.0891045231537526,154,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,149.0
+asset_turnover,2014-09-30,0.0,2.2334162207877513,152,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,144.0
+asset_turnover,2014-12-31,0.0,2.0460542333846425,151,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,145.0
+asset_turnover,2015-03-31,0.0,1.941563288038463,153,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,150.0
+asset_turnover,2015-06-30,0.0,2.0473830362880068,154,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,148.0
+asset_turnover,2015-09-30,0.0,2.083276050066703,150,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,140.0
+asset_turnover,2015-12-31,0.0,2.012014321020018,153,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,147.0
+asset_turnover,2016-03-31,0.0,1.9800010009116207,154,1,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,145.0
+asset_turnover,2016-06-30,0.00015029076651103254,1.6907741987238203,141,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,137.0
+asset_turnover,2016-09-30,0.00003450885601004955,1.705104785637308,138,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,135.0
+asset_turnover,2016-12-31,0.0,1.6320788240781807,145,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,142.0
+asset_turnover,2017-03-31,0.0,1.9260782435045478,151,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,149.0
+asset_turnover,2017-06-30,0.0,2.1057275258641757,150,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,149.0
+asset_turnover,2017-09-30,0.0,2.165387296231672,149,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,146.0
+asset_turnover,2017-12-31,0.0,2.1139275548126126,145,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,142.0
+asset_turnover,2018-03-31,0.0,1.9599489002330452,155,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,151.0
+asset_turnover,2018-06-30,0.0,2.1557983828430713,156,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,150.0
+asset_turnover,2018-09-30,0.0,2.2095754743197333,159,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,156.0
+asset_turnover,2018-12-31,0.0,2.1695340265719163,163,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,158.0
+asset_turnover,2019-03-31,0.0,2.004141608636263,164,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,158.0
+asset_turnover,2019-06-30,0.0,1.858754082097079,162,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,158.0
+asset_turnover,2019-09-30,0.0,1.7848170058572956,166,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,163.0
+asset_turnover,2019-12-31,0.0,1.789272576165761,170,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,165.0
+asset_turnover,2020-03-31,0.0,2.101068242418218,173,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,168.0
+asset_turnover,2020-06-30,0.0,2.0498410229114543,167,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,166.0
+asset_turnover,2020-09-30,0.0,2.0195124761509096,174,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,171.0
+asset_turnover,2020-12-31,0.0,1.9506639754393587,178,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,174.0
+asset_turnover,2021-03-31,0.0,1.955477802437036,184,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,178.0
+asset_turnover,2021-06-30,0.0,2.4616971564161614,187,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,179.0
+asset_turnover,2021-09-30,0.0,2.8770293832846354,186,2,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,176.0
+asset_turnover,2021-12-31,0.0046797709813409865,3.1304918156669683,181,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,175.0
+asset_turnover,2022-03-31,0.012639552875764584,3.055464749413396,190,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,187.0
+asset_turnover,2022-06-30,0.013371177029050978,3.2585519988671274,187,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,182.0
+asset_turnover,2022-09-30,0.0023099320366994367,2.1741207115180563,191,3,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,187.0
+asset_turnover,2022-12-31,0.01500348405993119,2.199920101479949,195,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,192.0
+asset_turnover,2023-03-31,0.007939093774896265,1.9189670245363586,210,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,205.0
+asset_turnover,2023-06-30,0.013512558148691534,2.48925241075204,189,4,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,185.0
+asset_turnover,2023-09-30,0.007801552449029248,2.0715160157132457,214,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,208.0
+asset_turnover,2023-12-31,0.009786114534028847,1.9517276950407465,226,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,225.0
+asset_turnover,2024-03-31,0.01093259314222539,1.9018952402626015,236,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,229.0
+asset_turnover,2024-06-30,0.023800989607229726,2.283657235411229,227,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,222.0
+asset_turnover,2024-09-30,0.025629920303693002,1.892809227355546,229,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,225.0
+asset_turnover,2024-12-31,0.027016991401754946,2.9064179146662887,228,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,224.0
+asset_turnover,2025-03-31,0.03346693611846359,1.9074578208875794,235,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,226.0
+asset_turnover,2025-06-30,0.03492113433693229,1.9167597878381537,223,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,217.0
+asset_turnover,2025-09-30,0.03421415495694457,2.095997538338183,218,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,213.0
+asset_turnover,2025-12-31,0.029038698961736897,2.0643302027858006,215,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,209.0
+asset_turnover,2026-03-31,0.03721356784129535,1.922447019963948,217,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,212.0
+asset_turnover,2026-06-30,0.017593530564699908,1.9856278402956087,212,6,cross-section of formation-eligible rows at each signal_date; known at formation,formation_eligible,209.0
+excess_return_pct,2013-03-31,-52.34428106328933,41.43062007694297,101,2,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2013-06-30,-66.55876839960845,102.85150681064295,119,4,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2013-09-30,-33.54625459483588,72.82632080512919,122,4,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2013-12-31,-39.93873975000978,35.90109889138658,131,4,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2014-03-31,-38.28631863767788,41.93607529852442,142,4,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2014-06-30,-53.089905887471005,29.684631173703707,149,4,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2014-09-30,-43.337930366274406,43.648537030220375,144,4,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2014-12-31,-55.817193941918674,48.750326457980535,145,4,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2015-03-31,-51.51413637461055,75.36148419818993,150,4,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2015-06-30,-43.708749724241684,40.633160548850974,148,4,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2015-09-30,-52.60844018067224,67.52110454184285,140,4,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2015-12-31,-59.920672952740226,82.60944873110081,147,4,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2016-03-31,-38.460279999059864,83.09468783518567,145,4,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2016-06-30,-34.3870459026279,70.76309383994723,137,4,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2016-09-30,-38.318134385337885,72.0086624439265,135,4,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2016-12-31,-39.79442512769836,102.78750165278034,143,4,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2017-03-31,-30.155354889133484,53.33780408811559,149,4,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2017-06-30,-34.71725885320272,88.58184213958894,150,4,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2017-09-30,-41.64294513236149,65.83549579370394,147,4,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2017-12-31,-57.49271907323482,32.80585060131496,145,4,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2018-03-31,-51.325649727457794,72.94209963101343,151,4,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2018-06-30,-40.327813704990675,49.465331074908796,150,4,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2018-09-30,-53.51181678829112,122.77123933532485,156,4,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2018-12-31,-55.23404680539059,57.54297503466917,158,4,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2019-03-31,-51.41720939923961,33.24135206494984,158,4,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2019-06-30,-28.830384140822154,79.43017886196245,158,4,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2019-09-30,-37.49135984182587,146.54551080179408,163,4,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2019-12-31,-34.753451291472075,42.32542889978456,166,4,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2020-03-31,-41.01128794285749,123.24482973258954,168,4,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2020-06-30,-31.237628441176085,63.224354191606565,166,4,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2020-09-30,-39.29409882850229,339.59562942188165,171,4,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2020-12-31,-26.975421692561895,103.58220456884575,174,4,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2021-03-31,-36.83126348022777,166.4782219334215,178,4,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2021-06-30,-38.99487798049937,57.88566329244459,179,4,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2021-09-30,-39.75143738564627,35.780757616649595,176,4,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2021-12-31,-57.508581430196806,52.53955202090758,175,4,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2022-03-31,-45.59686277822703,39.32028950535685,187,4,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2022-06-30,-39.773881773120294,97.30882224470754,182,4,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2022-09-30,-43.198413283456524,41.32410894332337,187,4,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2022-12-31,-60.97052955335872,63.395762573973805,192,4,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2023-03-31,-35.798035643362596,180.48969055892476,205,6,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2023-06-30,-56.561553510525876,33.710370242539994,185,4,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2023-09-30,-44.77949732288135,56.87359570737174,208,6,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2023-12-31,-45.55596092961389,62.016818274622054,225,6,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2024-03-31,-56.96977117319303,46.53809670294437,230,6,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2024-06-30,-51.72222740094294,42.11407624139723,222,6,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2024-09-30,-49.53879911074787,59.403992679235444,226,6,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2024-12-31,-46.75965744673381,108.18240279039063,225,6,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2025-03-31,-64.18444422596687,75.61339233747213,227,6,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2025-06-30,-62.63222928258853,32.01668173688153,218,6,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2025-09-30,-69.09582348287145,68.78216671157078,214,6,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2025-12-31,-67.41227076383983,40.838362223612236,211,6,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2026-03-31,-47.405008549406176,44.851006377708025,213,6,cross-section at each signal_date; past-only,realized_returns,
+excess_return_pct,2026-06-30,-56.08294216629904,83.66983472882094,210,6,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2013-03-31,-67.85714285714286,25.91775828308944,101,2,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2013-06-30,-55.743608543584756,111.0374531835205,119,4,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2013-09-30,-38.88294765036532,67.48962774959975,122,4,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2013-12-31,-46.04680851063829,36.048096368592034,131,4,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2014-03-31,-32.9062472344469,49.99683553492702,142,4,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2014-06-30,-51.31262127743921,31.4619157837355,149,4,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2014-09-30,-51.5599591982393,31.92012012011995,144,4,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2014-12-31,-50.37936412661524,39.05498024981323,145,4,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2015-03-31,-50.06350375353337,76.81211681926712,150,4,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2015-06-30,-58.30179722414692,27.605903441844042,148,4,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2015-09-30,-59.70046023267546,62.58825038311614,140,4,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2015-12-31,-38.76151121605665,101.38925936682375,147,4,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2016-03-31,-36.55173207769599,62.846614387780356,145,4,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2016-06-30,-22.643512121301917,102.39934089319276,137,4,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2016-09-30,-38.102867235441316,72.22392959382307,135,4,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2016-12-31,-30.74074072285854,111.84118605762016,143,4,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2017-03-31,-33.699235522768916,49.79392345448016,149,4,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2017-06-30,-17.207777184429016,117.89858068321155,150,4,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2017-09-30,-36.974242103031585,70.61882994118668,146,4,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2017-12-31,-48.79466666666666,41.363326648564154,145,4,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2018-03-31,-65.29347624577683,58.97427311269439,151,4,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2018-06-30,-32.387121777478306,57.406023002421165,150,4,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2018-09-30,-37.83184734184172,130.60646371034287,154,4,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2018-12-31,-49.69411800479286,65.13575231397569,158,4,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2019-03-31,-45.914054923632136,38.1108775488315,158,4,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2019-06-30,-25.47040782347461,82.79015517930999,158,4,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2019-09-30,-26.960135333921745,160.9144099469894,162,4,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2019-12-31,-73.17113491253252,-1.6919550533401813,166,4,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2020-03-31,-5.293475175849128,157.18877551020447,168,4,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2020-06-30,-32.90077823899943,61.561204393783214,166,4,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2020-09-30,-13.870886085633789,189.390317699543,170,4,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2020-12-31,-28.617814628345673,93.14893697198256,173,4,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2021-03-31,-26.955370328421036,179.18013233246523,177,4,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2021-06-30,-50.68220788675882,46.19833338618515,179,4,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2021-09-30,-50.081514424392246,24.94311394884621,176,4,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2021-12-31,-42.03832489163905,68.00980855946534,175,4,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2022-03-31,-61.572857208630886,20.378116271828848,187,4,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2022-06-30,-28.51825077028798,108.50897585143389,182,4,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2022-09-30,-50.511223500432465,32.92174615550929,187,4,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2022-12-31,-65.19516668955485,59.171125437777675,192,4,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2023-03-31,-19.463040667696134,205.76433775357583,205,6,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2023-06-30,-60.4187309858127,29.853192767253173,185,4,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2023-09-30,-29.44796599493086,69.15077234002099,208,6,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2023-12-31,-49.85673638045302,57.71604282378292,225,6,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2024-03-31,-58.758888426520066,44.74897944961734,230,6,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2024-06-30,-46.03098796477494,47.80531567756523,222,6,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2024-09-30,-58.87500047683716,50.067791313146145,226,6,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2024-12-31,-38.32261270167657,114.36047501492803,225,6,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2025-03-31,-58.30706998179811,81.4907665816409,227,6,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2025-06-30,-57.839647465449026,36.80926355402104,218,6,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2025-09-30,-58.78725894407185,97.25588256745593,213,6,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2025-12-31,-50.87204149134615,57.54909535946582,211,6,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2026-03-31,-55.87999963760376,36.37601528951045,213,6,cross-section at each signal_date; past-only,realized_returns,
+return_volume_first_pct,2026-06-30,-47.54948923687433,68.37541640705938,210,6,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2013-03-31,-69.64534137712941,24.129559763102893,101,2,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2013-06-30,-57.82829380467786,111.58198140557354,119,4,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2013-09-30,-41.19479236337161,65.17778303659345,122,4,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2013-12-31,-42.152351819957474,33.687486821438874,131,4,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2014-03-31,-34.99162010605774,45.23077383014457,142,4,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2014-06-30,-53.995681875603424,28.778855185571288,149,4,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2014-09-30,-54.323494498209385,32.662972898285396,144,4,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2014-12-31,-53.140759023722474,51.42676137617674,145,4,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2015-03-31,-53.039202266413746,73.83641830638673,150,4,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2015-06-30,-61.67832448018594,22.663585792906712,148,4,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2015-09-30,-62.96978100544292,57.15976371707217,140,4,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2015-12-31,-44.33820257470239,98.19191910913865,147,4,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2016-03-31,-39.856907657172215,81.69806017707332,145,4,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2016-06-30,-26.057105988300894,79.09303375427424,137,4,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2016-09-30,-41.34331806771512,68.98347876154928,135,4,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2016-12-31,-33.72266006709944,108.85926671337926,143,4,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2017-03-31,-36.200052064998495,47.29310691225058,149,4,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2017-06-30,-19.46073738699404,103.83836360579762,150,4,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2017-09-30,-38.65285087446853,68.82559005159692,147,4,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2017-12-31,-50.38284867729322,39.915720997256564,145,4,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2018-03-31,-66.85406690453863,57.413682453932594,151,4,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2018-06-30,-33.97267907624177,55.8204657036577,150,4,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2018-09-30,-39.293772368263376,136.98928375535257,156,4,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2018-12-31,-51.20708434845458,61.569937491605174,158,4,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2019-03-31,-47.45201375960765,37.206547704581794,158,4,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2019-06-30,-26.990316201790268,81.27024680099434,158,4,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2019-09-30,-24.77633736161819,159.26053328200177,163,4,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2019-12-31,-74.16887543307435,2.9100047581823025,166,4,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2020-03-31,-7.793684540773231,156.4624331346738,168,4,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2020-06-30,-33.405341028358116,61.05664160442453,166,4,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2020-09-30,-15.593929571647172,363.29579867873673,171,4,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2020-12-31,-29.07369364874309,101.48393261266456,174,4,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2021-03-31,-27.582363486578974,175.7271219270703,178,4,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2021-06-30,-51.88879503317359,44.99174623977038,179,4,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2021-09-30,-49.55655953647532,25.975635465820545,176,4,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2021-12-31,-44.427274537810916,65.62085891329347,175,4,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2022-03-31,-67.4005190802073,17.516633203376582,187,4,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2022-06-30,-31.833330082398728,105.2493739354291,182,4,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2022-09-30,-54.798908110599506,29.723614116180386,187,4,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2022-12-31,-68.39329872888375,55.97299339844878,192,4,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2023-03-31,-22.556427975808685,193.73129822647866,205,6,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2023-06-30,-63.6349190690299,26.637004684035976,185,4,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2023-09-30,-32.28238239788469,69.3707106323684,208,6,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2023-12-31,-52.47779531509237,55.09498388914357,225,6,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2024-03-31,-61.28810454607885,42.219763330058555,230,6,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2024-06-30,-48.62232659971679,45.213977042623384,222,6,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2024-09-30,-61.55083611520999,47.391955674773314,226,6,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2024-12-31,-41.26043751301039,113.68162272411406,225,6,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2025-03-31,-61.578074903229904,78.2197616602091,227,6,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2025-06-30,-61.48712077843941,33.16179024103066,218,6,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2025-09-30,-62.362993913656695,75.51499628078555,214,6,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2025-12-31,-53.996978278127266,54.25365470932479,211,6,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2026-03-31,-59.14480373228014,33.11121119483408,213,6,cross-section at each signal_date; past-only,realized_returns,
+excess_rf_pct,2026-06-30,-50.9253987167923,88.82737817832769,210,6,cross-section at each signal_date; past-only,realized_returns,

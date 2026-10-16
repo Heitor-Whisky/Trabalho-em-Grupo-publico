@@ -1,0 +1,90 @@
+{
+  "resumo": [
+    {
+      "base": "v5",
+      "observacoes": 5344,
+      "companhias": 175,
+      "datas": 53,
+      "amostra_comum": 5264,
+      "construcao": 2135,
+      "teste": 3209
+    },
+    {
+      "base": "v6",
+      "observacoes": 6209,
+      "companhias": 187,
+      "datas": 53,
+      "amostra_comum": 6117,
+      "construcao": 2580,
+      "teste": 3629
+    }
+  ],
+  "companhias_ganhas": 12,
+  "companhias_perdidas": 0,
+  "ganhas_por_atribuicao": [
+    {
+      "atribuicao": "linhagem_renomeada",
+      "len": 11
+    },
+    {
+      "atribuicao": "liquidez_medida_na_formacao",
+      "len": 1
+    }
+  ],
+  "perdidas_por_motivo": [],
+  "linhas_em_ambas": 5245,
+  "linhas_com_papel_trocado": 744,
+  "papel_trocado_por_classe_v6": [
+    {
+      "classe_v6": "PN",
+      "len": 13
+    },
+    {
+      "classe_v6": "ON",
+      "len": 731
+    }
+  ],
+  "dif_retorno_papel_trocado_mediana_abs": 0.0319366202151512,
+  "mesmo_papel_e_datas": 4501,
+  "mesmo_papel_e_datas_dif_max": 0.0,
+  "classes_v6": [
+    {
+      "share_class": "ON",
+      "obs": 5542,
+      "companhias": 173,
+      "fracao": 0.8926
+    },
+    {
+      "share_class": "PN",
+      "obs": 475,
+      "companhias": 25,
+      "fracao": 0.0765
+    },
+    {
+      "share_class": "PNA",
+      "obs": 136,
+      "companhias": 4,
+      "fracao": 0.0219
+    },
+    {
+      "share_class": "UNT",
+      "obs": 38,
+      "companhias": 3,
+      "fracao": 0.0061
+    },
+    {
+      "share_class": "PNB",
+      "obs": 18,
+      "companhias": 1,
+      "fracao": 0.0029
+    }
+  ],
+  "on_vs_pn": {
+    "linhas_com_outra_classe_elegivel": 803,
+    "razao_mediana": 44.630575439023865,
+    "razao_p90": 412.3084267260487,
+    "linhas_outra_classe_5x_mais_negociada": 673,
+    "companhias_outra_classe_5x": 25
+  },
+  "inside_removidas_v6": 0
+}

@@ -1,0 +1,202 @@
+{
+  "variaveis": [
+    "asset_turnover_ttm",
+    "assets",
+    "assets_average",
+    "assets_prior_year_at_current_cutoff",
+    "cash",
+    "cfo_assets_ttm",
+    "equity_total",
+    "financial_debt_identified",
+    "net_income_total_ttm",
+    "revenue_ttm_yoy",
+    "revenue_ytd_same_doc",
+    "revenue_ytd_same_doc_prior_year",
+    "revenue_ytd_yoy_same_doc",
+    "roa_ttm"
+  ],
+  "linhas": 203910,
+  "linhas_2026": 6426,
+  "chaves_anteriores_identicas_v10d_exceto_documentos": true,
+  "celulas_com_documentos_componentes_diferentes": [
+    {
+      "company_id": "BR_CVM_025461",
+      "reference_date": "2025-06-30",
+      "variable": "asset_turnover_ttm",
+      "component_documents_v10f": [
+        "BR_CVM_025461|DFP|2025-12-31|2|158838",
+        "BR_CVM_025461|ITR|2024-06-30|2|141491",
+        "BR_CVM_025461|ITR|2025-06-30|2|161035",
+        "BR_CVM_025461|ITR|2025-09-30|4|161036",
+        "BR_CVM_025461|ITR|2026-03-31|2|161037"
+      ],
+      "component_documents_v10d": [
+        "BR_CVM_025461|DFP|2025-12-31|2|158838",
+        "BR_CVM_025461|ITR|2024-06-30|2|141491",
+        "BR_CVM_025461|ITR|2025-03-31|3|161034",
+        "BR_CVM_025461|ITR|2025-06-30|2|161035",
+        "BR_CVM_025461|ITR|2025-09-30|4|161036"
+      ]
+    },
+    {
+      "company_id": "BR_CVM_025461",
+      "reference_date": "2025-06-30",
+      "variable": "cfo_assets_ttm",
+      "component_documents_v10f": [
+        "BR_CVM_025461|DFP|2025-12-31|2|158838",
+        "BR_CVM_025461|ITR|2024-06-30|2|141491",
+        "BR_CVM_025461|ITR|2025-06-30|2|161035",
+        "BR_CVM_025461|ITR|2025-09-30|4|161036",
+        "BR_CVM_025461|ITR|2026-03-31|2|161037"
+      ],
+      "component_documents_v10d": [
+        "BR_CVM_025461|DFP|2025-12-31|2|158838",
+        "BR_CVM_025461|ITR|2024-06-30|2|141491",
+        "BR_CVM_025461|ITR|2025-03-31|3|161034",
+        "BR_CVM_025461|ITR|2025-06-30|2|161035",
+        "BR_CVM_025461|ITR|2025-09-30|4|161036"
+      ]
+    },
+    {
+      "company_id": "BR_CVM_025461",
+      "reference_date": "2025-06-30",
+      "variable": "revenue_ttm_yoy",
+      "component_documents_v10f": [
+        "BR_CVM_025461|DFP|2024-12-31|2|146061",
+        "BR_CVM_025461|DFP|2025-12-31|2|158838",
+        "BR_CVM_025461|ITR|2024-09-30|1|142835",
+        "BR_CVM_025461|ITR|2025-03-31|3|161034",
+        "BR_CVM_025461|ITR|2025-06-30|2|161035",
+        "BR_CVM_025461|ITR|2025-09-30|4|161036",
+        "BR_CVM_025461|ITR|2026-03-31|2|161037"
+      ],
+      "component_documents_v10d": [
+        "BR_CVM_025461|DFP|2024-12-31|2|146061",
+        "BR_CVM_025461|DFP|2025-12-31|2|158838",
+        "BR_CVM_025461|ITR|2024-09-30|1|142835",
+        "BR_CVM_025461|ITR|2025-03-31|3|161034",
+        "BR_CVM_025461|ITR|2025-06-30|2|161035",
+        "BR_CVM_025461|ITR|2025-09-30|4|161036"
+      ]
+    },
+    {
+      "company_id": "BR_CVM_025461",
+      "reference_date": "2025-09-30",
+      "variable": "asset_turnover_ttm",
+      "component_documents_v10f": [
+        "BR_CVM_025461|DFP|2025-12-31|2|158838",
+        "BR_CVM_025461|ITR|2024-09-30|1|142835",
+        "BR_CVM_025461|ITR|2025-09-30|4|161036",
+        "BR_CVM_025461|ITR|2026-03-31|2|161037",
+        "BR_CVM_025461|ITR|2026-06-30|2|161038"
+      ],
+      "component_documents_v10d": [
+        "BR_CVM_025461|DFP|2025-12-31|2|158838",
+        "BR_CVM_025461|ITR|2024-09-30|1|142835",
+        "BR_CVM_025461|ITR|2025-03-31|3|161034",
+        "BR_CVM_025461|ITR|2025-06-30|2|161035",
+        "BR_CVM_025461|ITR|2025-09-30|4|161036"
+      ]
+    },
+    {
+      "company_id": "BR_CVM_025461",
+      "reference_date": "2025-09-30",
+      "variable": "cfo_assets_ttm",
+      "component_documents_v10f": [
+        "BR_CVM_025461|DFP|2025-12-31|2|158838",
+        "BR_CVM_025461|ITR|2024-09-30|1|142835",
+        "BR_CVM_025461|ITR|2025-09-30|4|161036",
+        "BR_CVM_025461|ITR|2026-03-31|2|161037",
+        "BR_CVM_025461|ITR|2026-06-30|2|161038"
+      ],
+      "component_documents_v10d": [
+        "BR_CVM_025461|DFP|2025-12-31|2|158838",
+        "BR_CVM_025461|ITR|2024-09-30|1|142835",
+        "BR_CVM_025461|ITR|2025-03-31|3|161034",
+        "BR_CVM_025461|ITR|2025-06-30|2|161035",
+        "BR_CVM_025461|ITR|2025-09-30|4|161036"
+      ]
+    },
+    {
+      "company_id": "BR_CVM_025461",
+      "reference_date": "2025-09-30",
+      "variable": "revenue_ttm_yoy",
+      "component_documents_v10f": [
+        "BR_CVM_025461|DFP|2024-12-31|2|146061",
+        "BR_CVM_025461|DFP|2025-12-31|2|158838",
+        "BR_CVM_025461|ITR|2024-09-30|1|142835",
+        "BR_CVM_025461|ITR|2025-03-31|3|161034",
+        "BR_CVM_025461|ITR|2025-06-30|2|161035",
+        "BR_CVM_025461|ITR|2025-09-30|4|161036",
+        "BR_CVM_025461|ITR|2026-03-31|2|161037",
+        "BR_CVM_025461|ITR|2026-06-30|2|161038"
+      ],
+      "component_documents_v10d": [
+        "BR_CVM_025461|DFP|2024-12-31|2|146061",
+        "BR_CVM_025461|DFP|2025-12-31|2|158838",
+        "BR_CVM_025461|ITR|2024-09-30|1|142835",
+        "BR_CVM_025461|ITR|2025-03-31|3|161034",
+        "BR_CVM_025461|ITR|2025-06-30|2|161035",
+        "BR_CVM_025461|ITR|2025-09-30|4|161036"
+      ]
+    }
+  ],
+  "com_valor": [
+    {
+      "variable": "asset_turnover_ttm",
+      "n": 13490
+    },
+    {
+      "variable": "assets",
+      "n": 14532
+    },
+    {
+      "variable": "assets_average",
+      "n": 13573
+    },
+    {
+      "variable": "assets_prior_year_at_current_cutoff",
+      "n": 13615
+    },
+    {
+      "variable": "cash",
+      "n": 14554
+    },
+    {
+      "variable": "cfo_assets_ttm",
+      "n": 13411
+    },
+    {
+      "variable": "equity_total",
+      "n": 14538
+    },
+    {
+      "variable": "financial_debt_identified",
+      "n": 14542
+    },
+    {
+      "variable": "net_income_total_ttm",
+      "n": 14379
+    },
+    {
+      "variable": "revenue_ttm_yoy",
+      "n": 10828
+    },
+    {
+      "variable": "revenue_ytd_same_doc",
+      "n": 14512
+    },
+    {
+      "variable": "revenue_ytd_same_doc_prior_year",
+      "n": 14459
+    },
+    {
+      "variable": "revenue_ytd_yoy_same_doc",
+      "n": 13927
+    },
+    {
+      "variable": "roa_ttm",
+      "n": 13500
+    }
+  ]
+}

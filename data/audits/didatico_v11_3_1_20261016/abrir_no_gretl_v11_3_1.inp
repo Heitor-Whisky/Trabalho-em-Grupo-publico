@@ -1,0 +1,102 @@
+# Executar a partir da pasta desta entrega (base didática v11.3.1: dados da v11.3, dicionário corrigido); não estima regressão.
+open "base_gretl.csv" --quiet
+scalar input_rows = $nobs
+setobs firm_id time_id --panel-vars
+scalar usable = sum(!missing(ret3m_w))
+scalar common = sum(complete_expanded)
+series b3 = (price_source == "b3_cotahist_total_return")
+scalar b3_rows = sum(b3)
+scalar b3_common = sum(b3 && complete_expanded)
+scalar vol_diff = sum(vol_differs)
+scalar recovered_rows = sum(recovered)
+scalar new_rows = sum(new_v11)
+scalar new_v11_2_rows = sum(new_v11_2)
+scalar alert_rows = sum(window_alert)
+scalar comp_rows = sum(comp_break)
+scalar small_base_rows = sum(growth_small_base)
+scalar corrected_rows = sum(!missing(ret3m_corr))
+# v11.1: marcas das hipóteses contábeis declaradas e originais não admissíveis (NA no Gretl).
+scalar presumed_rows = sum(individual_presumido)
+scalar documented_rows = sum(individual_documentado)
+scalar accepted_ttm_rows = sum(ttm_trimestres_aceitos)
+# v11.2: continuidade contábil entre documentos sem ponte (hipótese de toda série TTM; só sensibilidade) e janela após o cancelamento do registro.
+scalar continuity_rows = sum(continuidade_sem_ponte)
+scalar after_cancel_rows = sum(janela_apos_cancel)
+scalar cfo_original_rows = sum(!missing(cfo_assets_pct))
+scalar turnover_original_rows = sum(!missing(turnover))
+printf "INPUT_ROWS=%.0f\nUSABLE_ROWS=%.0f\nCOMMON_SAMPLE_ROWS=%.0f\nB3_SOURCED_ROWS=%.0f\nB3_SOURCED_COMMON_ROWS=%.0f\nVOLUME_FIRST_DIFFERENT_ROWS=%.0f\nRECOVERED_ROWS=%.0f\nNEW_V11_ROWS=%.0f\nNEW_V11_2_ROWS=%.0f\nWINDOW_ALERT_ROWS=%.0f\nCOMPARABILITY_BREAK_ROWS=%.0f\nGROWTH_SMALL_BASE_ROWS=%.0f\nCORRECTED_RETURN_ROWS=%.0f\nPRESUMED_INDIVIDUAL_ROWS=%.0f\nDOCUMENTED_INDIVIDUAL_ROWS=%.0f\nACCEPTED_QUARTERS_TTM_ROWS=%.0f\nUNBRIDGED_CONTINUITY_ROWS=%.0f\nAFTER_REGISTRY_CANCELLATION_ROWS=%.0f\nCFO_ORIGINAL_ROWS=%.0f\nTURNOVER_ORIGINAL_ROWS=%.0f\nPANEL_ROWS=%.0f\n", input_rows, usable, common, b3_rows, b3_common, vol_diff, recovered_rows, new_rows, new_v11_2_rows, alert_rows, comp_rows, small_base_rows, corrected_rows, presumed_rows, documented_rows, accepted_ttm_rows, continuity_rows, after_cancel_rows, cfo_original_rows, turnover_original_rows, $nobs
+# Modelo básico e ampliado; a amostra comum aos dois é complete_expanded == 1.
+summary ret3m_w roa_w eq_assets_w ln_assets --simple
+summary cfo_assets_w growth_w debt_assets_w cash_assets_w turnover_w --simple
+# Alternativas: excesso ao Ibovespa e ao CDI, winsorização 2,5/97,5 e papel mais negociado.
+summary exc3m_w exccdi3m_w cdi3m_pct ibov3m_pct ret3m_w25 ret3m_vol_w --simple
+# Os indicadores winsorizados só existem nos valores admissíveis (<variável>_ok == 1). Na v11.1 os originais não admissíveis
+# também ficam ausentes no Gretl (base_principal os guarda com a marca).
+summary roa_pct_ok eq_assets_pct_ok cfo_assets_pct_ok growth_pct_ok debt_assets_pct_ok cash_assets_pct_ok turnover_ok --simple
+# Sensibilidade: sem os retornos da série B3 (papéis sem série no Yahoo).
+smpl b3 == 0 --restrict
+summary ret3m_w --simple
+smpl full
+# Sensibilidade: sem as companhias recuperadas na round14.
+smpl recovered == 0 --restrict
+summary ret3m_w --simple
+smpl full
+# Sensibilidade: sem as companhias novas da v11 (round15) e sem a companhia nova da v11.2 (Smiles S.A., CVM 023140).
+smpl new_v11 == 0 --restrict
+summary ret3m_w --simple
+smpl full
+smpl new_v11_2 == 0 --restrict
+summary ret3m_w --simple
+smpl full
+# Sensibilidade: sem as janelas com alerta de fonte, de provento ou de situação especial.
+smpl window_alert == 0 --restrict
+summary ret3m_w --simple
+smpl full
+# Sensibilidade: sem os indicadores com quebra de comparabilidade por evento societário (curadoria parcial; ver o LEIA_ME).
+# Os filtros smpl ... --restrict só retiram as linhas marcadas e NÃO refazem a maturação (quatro observações anteriores utilizáveis);
+# os cenários de sensibilidade.csv refazem a maturação e por isso têm menos linhas. Para reproduzir um cenário use sensibilidade.csv.
+smpl comp_break == 0 --restrict
+summary roa_w growth_w --simple
+smpl full
+# Sensibilidade: sem a janela da GOL de 30/06/2025 e sem as subscrições reconstruídas com tique acima de 1 pp (E10 e E17c).
+smpl janela_reorganizacao_gol == 0 && subscricao_banda_maior_1pp == 0 --restrict
+summary ret3m_w --simple
+smpl full
+# Sensibilidade: sem o crescimento da receita sobre base pequena do ano anterior.
+smpl growth_small_base == 0 --restrict
+summary growth_w --simple
+smpl full
+# v11.1, hipóteses contábeis declaradas: sem o individual presumido e sem o TTM de trimestres aceitos de cortes diferentes.
+smpl individual_presumido == 0 --restrict
+summary ret3m_w roa_w --simple
+smpl full
+smpl ttm_trimestres_aceitos == 0 --restrict
+summary ret3m_w roa_w --simple
+smpl full
+# v11.2: sem a hipótese de continuidade contábil entre documentos sem ponte (reduz muito a amostra e muda a composição; não a anula)
+# v11.3: a janela da Smiles S.A. de 30/06/2017 começa depois da incorporação (01/07/2017) e não está nesta base (identidade do
+# emissor; AFTER_REGISTRY_CANCELLATION_ROWS = 0). A sensibilidade com continuidade econômica está em sensibilidade.csv
+# (com_continuidade_economica_smiles: 9.212 linhas) e a linha está na base v11.2.
+smpl continuidade_sem_ponte == 0 --restrict
+summary ret3m_w roa_w --simple
+smpl full
+# Sensibilidade: mínimo de 20 e de 16 linhas por companhia (contagem ex post). n_firm_main conta na amostra principal;
+# n_firm_common conta dentro da amostra comum (complete_expanded == 1). São duas contagens, com amostras diferentes:
+# na comum, 'principal' recorta a comum das companhias com o mínimo na principal e 'comum' exige o mínimo dentro da própria comum.
+smpl n_firm_main >= 20 --restrict
+summary ret3m_w --simple
+smpl full
+smpl n_firm_main >= 16 --restrict
+summary ret3m_w --simple
+smpl full
+smpl complete_expanded == 1 && n_firm_main >= 20 --restrict
+summary ret3m_w --simple
+smpl full
+smpl complete_expanded == 1 && n_firm_common >= 20 --restrict
+summary ret3m_w --simple
+smpl full
+# Estimação por janela expansiva: na data t, use só linhas com ret_known_date <= data de formação de t
+# (prev_window_known == 0 marca as datas em que a janela anterior ainda não terminou).
+# Avaliação preditiva (estimar.py): o mínimo de observações histórico define quais companhias têm previsão avaliada (linhas de teste);
+# o treino e os coeficientes usam todo o treino elegível, sem o mesmo corte. A versão que também restringe o treino está em
+# comparacao_mesma_amostra.csv (minimo_historico = treino_e_teste).

@@ -1,0 +1,11 @@
+account_code,consolidated,classe,len
+3.01,false,identico,3770
+3.01,true,identico,3192
+3.05,false,identico,3769
+3.05,false,so_getdfpdata2,1
+3.05,true,identico,3191
+3.05,true,so_getdfpdata2,1
+3.11,false,identico,3770
+3.11,true,identico,3192
+6.01,false,identico,3770
+6.01,true,identico,3192

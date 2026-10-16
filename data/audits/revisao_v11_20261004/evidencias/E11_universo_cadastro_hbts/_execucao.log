@@ -1,0 +1,497 @@
+{
+ "a_cadastro": {
+  "arquivo": "fontes/cad_cia_aberta_20261004.csv",
+  "sha256": "872223026e2f1053f51ed58cbdd9246e73fec09d3f22320d55a607b9f1fa4ec0",
+  "consultado_em": "2026-10-04T11:13:30+00:00",
+  "http_last_modified": "2026-10-03T04:07:52+00:00",
+  "linhas_brutas": 2678,
+  "duplicatas_exatas_removidas": 0,
+  "codigos_unicos_cad_cia_aberta": 2567,
+  "codigos_com_duas_linhas_diferindo_so_em_TP_MERC": 107,
+  "das_486_com_duas_linhas_TP_MERC": 89,
+  "arquivo_estrangeiras": "fontes/cad_cia_estrang_20261004.csv",
+  "sha256_estrangeiras": "9fe853e64092c7fe443e2fad60a926ea73e33fb8482e35e9db2fe661242c5335",
+  "origem_cadastro": {
+   "cad_cia_aberta": 485,
+   "cad_cia_estrang": 1
+  },
+  "empresas_486": 486,
+  "encontradas_no_cadastro": 486,
+  "nao_encontradas": [],
+  "situacao_registro": {
+   "ATIVO": 342,
+   "CANCELADA": 138,
+   "SUSPENSO(A) - DECISÃO ADM": 6
+  },
+  "situacao_registro_no_corte": {
+   "ATIVO": 342,
+   "CANCELADA": 138,
+   "SUSPENSO(A) - DECISÃO ADM": 6
+  },
+  "motivo_cancelamento": {
+   "NaN": 348,
+   "CANCELAMENTO VOLUNTÁRIO": 91,
+   "CANCELAMENTO DE OFÍCIO": 21,
+   "ELISÃO POR INCORPORAÇÃO": 21,
+   "ELISÃO POR EXTINÇÃO DA CIA": 2,
+   "LIQUIDAÇÃO EXTRAJUDICIAL": 1,
+   "CANCELAMENTO A PEDIDO (Cia Incentivada)": 1,
+   "INCORPORAÇÃO": 1
+  },
+  "categoria_registro": {
+   "Categoria A": 458,
+   "Categoria B": 28
+  },
+  "situacao_emissor": {
+   "FASE OPERACIONAL": 444,
+   "EM RECUPERAÇÃO JUDICIAL OU EQUIVALENTE": 24,
+   "FALIDA": 8,
+   "FASE PRÉ-OPERACIONAL": 5,
+   "PARALISADA": 2,
+   "LIQUIDAÇÃO EXTRAJUDICIAL": 2,
+   "EM RECUPERAÇÃO EXTRAJUDICIAL": 1
+  },
+  "selecionadas_por_situacao": {
+   "ATIVO": 277,
+   "CANCELADA": 54,
+   "SUSPENSO(A) - DECISÃO ADM": 6
+  },
+  "excluidas_por_situacao": {
+   "CANCELADA": 84,
+   "ATIVO": 65
+  },
+  "suspensas": [
+   {
+    "company_id": "BR_CVM_003549",
+    "denominacao_social": "CIA INDUSTRIAL SCHLOSSER S.A.",
+    "data_inicio_situacao": "2026-04-07"
+   },
+   {
+    "company_id": "BR_CVM_004081",
+    "denominacao_social": "CIA TECIDOS SANTANENSE - EM RECUPERAÇÃO JUDICIAL",
+    "data_inicio_situacao": "2026-05-19"
+   },
+   {
+    "company_id": "BR_CVM_019658",
+    "denominacao_social": "MASSA FALIDA DE POMIFRUTAS S/A",
+    "data_inicio_situacao": "2026-06-10"
+   },
+   {
+    "company_id": "BR_CVM_016306",
+    "denominacao_social": "ROSSI RESIDENCIAL S.A. - EM RECUPERAÇÃO JUDICIAL",
+    "data_inicio_situacao": "2026-05-19"
+   },
+   {
+    "company_id": "BR_CVM_010472",
+    "denominacao_social": "SARAIVA LIVREIROS S.A. - FALIDA",
+    "data_inicio_situacao": "2026-06-10"
+   },
+   {
+    "company_id": "BR_CVM_011223",
+    "denominacao_social": "TEKA TECELAGEM KUEHNRICH SA - EM RECUPERAÇÃO JUDICIAL",
+    "data_inicio_situacao": "2026-05-19"
+   }
+  ],
+  "canceladas_ate_o_corte": 138,
+  "canceladas_depois_do_corte": [],
+  "linhas_com_data_apos_corte": [],
+  "company_id_vazio": [
+   "080152"
+  ],
+  "diferencas_contra_20260912": [
+   {
+    "codigo_cvm": "015423",
+    "campo": "DENOM_SOCIAL",
+    "valor_20260912": "FICTOR ALIMENTOS S.A. - EM RECUPERAÇÃO JUDICIAL",
+    "valor_20261004": "FASA S.A. - EM RECUPERAÇÃO JUDICIAL"
+   }
+  ],
+  "cadastro_20260912_sha256": "971df2fbbff21c21442c9a16cbc81f4036383c734301c3dc29f310105c1dde5b"
+ },
+ "c_habitasul": {
+  "classes_na_cotahist_vista": [
+   {
+    "ticker": "HBTS5",
+    "isin": "BRHBTSACNPA3",
+    "bdi_code": "02",
+    "share_spec": "PNA",
+    "linhas": 1474,
+    "linhas_com_negocio": 1474,
+    "primeira": "2010-01-04",
+    "ultima": "2026-09-14"
+   },
+   {
+    "ticker": "HBTS5",
+    "isin": "BRHBTSACNPA3",
+    "bdi_code": "02",
+    "share_spec": "PNA ED",
+    "linhas": 44,
+    "linhas_com_negocio": 44,
+    "primeira": "2011-05-02",
+    "ultima": "2026-05-06"
+   }
+  ],
+  "tickers_com_negocio": [
+   "HBTS5"
+  ],
+  "negocios_fora_do_calendario": 0,
+  "presenca_anual_HBTS5": [
+   {
+    "ano": 2011,
+    "pregoes_com_negocio": 211,
+    "pregoes_do_ano": 249,
+    "presenca": 0.8474
+   },
+   {
+    "ano": 2012,
+    "pregoes_com_negocio": 173,
+    "pregoes_do_ano": 246,
+    "presenca": 0.7033
+   },
+   {
+    "ano": 2013,
+    "pregoes_com_negocio": 109,
+    "pregoes_do_ano": 248,
+    "presenca": 0.4395
+   },
+   {
+    "ano": 2014,
+    "pregoes_com_negocio": 60,
+    "pregoes_do_ano": 248,
+    "presenca": 0.2419
+   },
+   {
+    "ano": 2015,
+    "pregoes_com_negocio": 31,
+    "pregoes_do_ano": 246,
+    "presenca": 0.126
+   },
+   {
+    "ano": 2016,
+    "pregoes_com_negocio": 16,
+    "pregoes_do_ano": 249,
+    "presenca": 0.0643
+   },
+   {
+    "ano": 2017,
+    "pregoes_com_negocio": 24,
+    "pregoes_do_ano": 246,
+    "presenca": 0.0976
+   },
+   {
+    "ano": 2018,
+    "pregoes_com_negocio": 48,
+    "pregoes_do_ano": 245,
+    "presenca": 0.1959
+   },
+   {
+    "ano": 2019,
+    "pregoes_com_negocio": 36,
+    "pregoes_do_ano": 248,
+    "presenca": 0.1452
+   },
+   {
+    "ano": 2020,
+    "pregoes_com_negocio": 117,
+    "pregoes_do_ano": 249,
+    "presenca": 0.4699
+   },
+   {
+    "ano": 2021,
+    "pregoes_com_negocio": 148,
+    "pregoes_do_ano": 247,
+    "presenca": 0.5992
+   },
+   {
+    "ano": 2022,
+    "pregoes_com_negocio": 103,
+    "pregoes_do_ano": 250,
+    "presenca": 0.412
+   },
+   {
+    "ano": 2023,
+    "pregoes_com_negocio": 76,
+    "pregoes_do_ano": 248,
+    "presenca": 0.3065
+   },
+   {
+    "ano": 2024,
+    "pregoes_com_negocio": 106,
+    "pregoes_do_ano": 251,
+    "presenca": 0.4223
+   },
+   {
+    "ano": 2025,
+    "pregoes_com_negocio": 73,
+    "pregoes_do_ano": 250,
+    "presenca": 0.292
+   }
+  ],
+  "media_2011_2025": 0.3575,
+  "media_2012_2022": 0.3177,
+  "presenca_agregada_2011_2025": 0.3578,
+  "max_anual": {
+   "ano": 2011,
+   "presenca": 0.8474
+  },
+  "min_anual": {
+   "ano": 2016,
+   "presenca": 0.0643
+  },
+  "anos_que_passam_95": [],
+  "janela_formacao_max": {
+   "data_formacao": "2012-03-31",
+   "presenca": 0.9243
+  },
+  "janelas_que_passam_95": 0,
+  "janelas": 61
+ },
+ "d_linhagens": {
+  "candidatos": 34,
+  "companhias": 32,
+  "conferidos": 34,
+  "divergencias": [
+   {
+    "company_id": "BR_CVM_026077",
+    "ticker": "ECOM3",
+    "conferencia_cotahist": "divergência: ISIN do candidato (BRTRADACNOR3) difere do ISIN do ECOM3 na COTAHIST (BRECOMACNOR9)"
+   }
+  ],
+  "juncoes": [
+   {
+    "company_id": "BR_CVM_025895",
+    "cadeia": "LVTC3 -> WDCN3",
+    "antecessor_ultimo_negocio": "2025-09-30",
+    "sucessor_primeiro_negocio": "2025-10-01",
+    "pregoes_entre": 0.0,
+    "negocios_do_antecessor_apos_inicio_do_sucessor": 0.0,
+    "ln_salto_fechamento": 0.0192,
+    "antecessor_isin": "BRLVTCACNOR4",
+    "sucessor_isin": "BRWDCNACNOR2",
+    "antecessor_nome_ultimo": "WDC NETWORKS",
+    "sucessor_nome_primeiro": "WDC NETWORKS",
+    "documento": "fontes/livetech_fr_20250918_ticker_wdcn3.pdf",
+    "documento_sha256": "8991d4071fe1222fcf866219dd1c488a8ae1c2e41ac5a86e537102382f72a71d"
+   },
+   {
+    "company_id": "BR_CVM_026077",
+    "cadeia": "TRAD3 -> ECOM3",
+    "antecessor_ultimo_negocio": "2026-07-06",
+    "sucessor_primeiro_negocio": "2026-07-07",
+    "pregoes_entre": 0.0,
+    "negocios_do_antecessor_apos_inicio_do_sucessor": 0.0,
+    "ln_salto_fechamento": -0.0357,
+    "antecessor_isin": "BRTRADACNOR3",
+    "sucessor_isin": "BRECOMACNOR9",
+    "antecessor_nome_ultimo": "ECONOMATICA",
+    "sucessor_nome_primeiro": "ECONOMATICA",
+    "documento": "fontes/tc_fr_20260629_ticker_ecom3.pdf",
+    "documento_sha256": "73b3e52e480726206d9fe28b527927e89921f501150a2c3d9e1979fa0edc9517"
+   },
+   {
+    "company_id": "BR_CVM_026441",
+    "cadeia": "MEGA3 -> SRNA3",
+    "antecessor_ultimo_negocio": "2023-12-01",
+    "sucessor_primeiro_negocio": "2023-12-04",
+    "pregoes_entre": 0.0,
+    "negocios_do_antecessor_apos_inicio_do_sucessor": 0.0,
+    "ln_salto_fechamento": -0.0755,
+    "antecessor_isin": "BRMEGAACNOR9",
+    "sucessor_isin": "BRSRNAACNOR4",
+    "antecessor_nome_ultimo": "OMEGAENERGIA",
+    "sucessor_nome_primeiro": "SERENA",
+    "documento": "fontes/serena_ata_age_20231201_denominacao.pdf",
+    "documento_sha256": "2cdb259e23818617b7aa8c96fcfa29b985a175b8a98596d7a6b065f245a03aa2"
+   },
+   {
+    "company_id": "BR_CVM_024252",
+    "cadeia": "SMLE3 (excluído; não liga a SMLS3)",
+    "antecessor_ultimo_negocio": "2017-10-20",
+    "sucessor_primeiro_negocio": "2017-10-23",
+    "pregoes_entre": 0.0,
+    "negocios_do_antecessor_apos_inicio_do_sucessor": 0.0,
+    "ln_salto_fechamento": -0.0198,
+    "antecessor_isin": "BRSMLEACNOR1",
+    "sucessor_isin": "BRSMLSACNOR1",
+    "antecessor_nome_ultimo": "SMILES",
+    "sucessor_nome_primeiro": "SMILES",
+    "documento": "fontes/cad_cia_aberta_20261004.csv",
+    "documento_sha256": "872223026e2f1053f51ed58cbdd9246e73fec09d3f22320d55a607b9f1fa4ec0"
+   }
+  ],
+  "por_fonte": {
+   "yahoo_chart_adjusted_close": 19,
+   "b3_cotahist_total_return": 15
+  },
+  "bdi_politica": [
+   "02",
+   "05",
+   "06",
+   "07",
+   "08"
+  ],
+  "mercados": [
+   "010"
+  ],
+  "outros_papeis_dos_emissores": 29
+ }
+}
+{
+ "cnpj": {
+  "026085": "19.796.586/0001-70",
+  "027693": "04.601.397/0001-28",
+  "024384": "19.853.511/0001-84",
+  "024392": "05.197.443/0001-38",
+  "027057": "20.512.706/0001-40"
+ },
+ "varredura_codigos_por_cnpj": {
+  "026085": [
+   "026085"
+  ],
+  "027693": [
+   "027693"
+  ],
+  "024384": [
+   "024384"
+  ],
+  "024392": [
+   "024392"
+  ],
+  "027057": [
+   "027057"
+  ]
+ },
+ "cnpjs_por_codigo_nos_arquivos": {
+  "026085": [
+   "19796586000170"
+  ],
+  "027693": [
+   "04601397000128"
+  ],
+  "024384": [
+   "19853511000184"
+  ],
+  "024392": [
+   "05197443000138"
+  ],
+  "027057": [
+   "20512706000140"
+  ]
+ },
+ "vinculos_round5": {
+  "026085": 0,
+  "027693": 0,
+  "024384": 0,
+  "024392": 0,
+  "027057": 0
+ },
+ "anos_por_codigo": {
+  "026085": {
+   "itr": [
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "dfp": [
+    2020,
+    2021,
+    2022,
+    2023
+   ]
+  },
+  "027693": {
+   "itr": [
+    2024,
+    2025
+   ],
+   "dfp": [
+    2023,
+    2024,
+    2025
+   ]
+  },
+  "024384": {
+   "itr": [
+    2018,
+    2019,
+    2020,
+    2021
+   ],
+   "dfp": [
+    2017,
+    2018,
+    2019,
+    2020
+   ]
+  },
+  "024392": {
+   "itr": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "dfp": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ]
+  },
+  "027057": {
+   "itr": [
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "dfp": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ]
+  }
+ },
+ "anos_fora_da_janela_por_codigo": {
+  "026085": {
+   "itr_2026": [],
+   "dfp_2010": []
+  },
+  "027693": {
+   "itr_2026": [
+    2026
+   ],
+   "dfp_2010": []
+  },
+  "024384": {
+   "itr_2026": [],
+   "dfp_2010": []
+  },
+  "024392": {
+   "itr_2026": [
+    2026
+   ],
+   "dfp_2010": []
+  },
+  "027057": {
+   "itr_2026": [
+    2026
+   ],
+   "dfp_2010": []
+  }
+ },
+ "brisanet_receita_max_dif_rel": 1.4687069944233195e-06,
+ "brisanet_lucro_max_dif_rel": 0.09546824002008536
+}

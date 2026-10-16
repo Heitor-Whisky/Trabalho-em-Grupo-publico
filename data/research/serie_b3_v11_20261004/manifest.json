@@ -1,0 +1,720 @@
+{
+  "inputs": {
+    "data\\research\\cotahist_vista_v11_20261004\\manifest.json": "007f9f63181a438bd1b6e3f7e329313e4ecb0fe1ddd99b26eb4a89009f05c724",
+    "data\\research\\round5\\research_policy_v1.json": "01155135b8414b6bf4474d4cabbaecbb2b0d9d31da3ef9f30a74c62be30db760",
+    "data\\research\\eventos_b3_v11_20261004\\eventos_dinheiro.parquet": "84a0f627ad5257e377f657166da60c072d922309395966fc05253c1b572de488",
+    "data\\research\\eventos_b3_v11_20261004\\eventos_acoes.parquet": "c66b948ccb0020c4444494cd1002926864a01a0d1f181d12ec03a6761cdb3d56",
+    "data\\audits\\formacao_v11_20261004\\candidatos\\candidatos_novas_base.csv": "099af9a10092663bf688a5e04de10bab2103a46a95c90a1c4c743e5b9796aad8",
+    "data\\research\\precos_yahoo_v11_20261004\\precos.parquet": "1b3cd66615a6cc2e6a7e44b96d8bbc7a32624a01ec46f2a89b508dba0afaeca7",
+    "data\\audits\\formacao_v9_20261003\\resultado\\calendario.parquet": "fbb92157803cf917b5486e3043dd43188ea3ad77a023f1c9e8f51cfcb40d1e0b"
+  },
+  "code": {
+    "marketdata\\services\\b3_total_return.py": "d95b35ae9678d70a3834a7cd03c626464c8c6f4534e231257f9d44b669d7f770",
+    "data\\research\\serie_b3_v11_20261004\\construir.py": "f0ab69ac435e257afd57c2ccc878b55dde132702ec434f981b8d6c040495380d"
+  },
+  "cotacoes": {
+    "tickers_requested": 37,
+    "tickers_found": 37,
+    "missing_tickers": [],
+    "rows": 37971,
+    "first": "2010-01-04",
+    "last": "2026-10-01",
+    "markets": [
+      "010"
+    ],
+    "allowed_bdi": [
+      "02",
+      "05",
+      "06",
+      "07",
+      "08"
+    ],
+    "ticker_days_with_more_than_one_record": 0,
+    "rows_by_bdi_all_codes": [
+      {
+        "bdi_code": "02",
+        "rows": 37818,
+        "allowed": true,
+        "tickers": [
+          "AESB3",
+          "ARML3",
+          "AURE3",
+          "BISA3",
+          "BMTO3",
+          "BMTO4",
+          "BOAS3",
+          "CBAV3",
+          "CLSA3",
+          "DESK3",
+          "DOTZ3",
+          "ECOM3",
+          "FIQE3",
+          "GGPS3",
+          "IFCM3",
+          "JALL3",
+          "KRSA3",
+          "LAND3",
+          "LVTC3",
+          "MATD3",
+          "MEGA3",
+          "ONCO3",
+          "PLPL3",
+          "PORT3",
+          "PTPA3",
+          "PTPA4",
+          "RAIZ4",
+          "RECV3",
+          "SMLS3",
+          "SOMA3",
+          "SRNA3",
+          "TEMP3",
+          "TRAD3",
+          "TTEN3",
+          "VIGR3",
+          "VVEO3",
+          "WDCN3"
+        ]
+      },
+      {
+        "bdi_code": "07",
+        "rows": 153,
+        "allowed": true,
+        "tickers": [
+          "ONCO3",
+          "RAIZ4"
+        ]
+      }
+    ],
+    "rows_by_year": {
+      "2010": 863,
+      "2011": 856,
+      "2012": 966,
+      "2013": 1012,
+      "2014": 928,
+      "2015": 569,
+      "2016": 405,
+      "2017": 45,
+      "2018": 245,
+      "2019": 248,
+      "2020": 486,
+      "2021": 3515,
+      "2022": 6442,
+      "2023": 6350,
+      "2024": 6133,
+      "2025": 5336,
+      "2026": 3572
+    },
+    "source_files_sha256": {
+      "COTAHIST_VISTA_2010.parquet": "2c92c6db0f16323ef4e99533d360c5d3d0778495e51c21d7f83ee12d1698aaa3",
+      "COTAHIST_VISTA_2011.parquet": "74d13c2a0148ac8251f76977d34521d9c1e32a76319283c164cfb1d2c9d59e9f",
+      "COTAHIST_VISTA_2012.parquet": "19104b02aca1b861a891416255a1443030f8e0b6cfdea3f70f9e2e96617ccaeb",
+      "COTAHIST_VISTA_2013.parquet": "0fd3bb8f589c9fecadcc4025895f899abb8573c7fcc031c99dfb19072f74f851",
+      "COTAHIST_VISTA_2014.parquet": "884ad56e427263d3cf1cdfaaa63b5071d86d2dfbe9db299f93a121b4ba8819a0",
+      "COTAHIST_VISTA_2015.parquet": "a18965e23a590dd3fccc3e7afa513ac975a073b720d915639c3c92d9e0e1815a",
+      "COTAHIST_VISTA_2016.parquet": "ea2ef86c96502919335cfd41927b6f0831808443c290049b3a6056c0edc4112a",
+      "COTAHIST_VISTA_2017.parquet": "7612472346b6dd23958ded85e5c7c059a4d5418e78a004071f299fbc002363ad",
+      "COTAHIST_VISTA_2018.parquet": "7aedbed4e5efacf151a624865e0786d91b0d0de253146a1bc74ab3d890d3391c",
+      "COTAHIST_VISTA_2019.parquet": "83c61669898006589d354736a626feb2c3ddea2e1b39676b28ae0336bf73329a",
+      "COTAHIST_VISTA_2020.parquet": "12e6680939db35d755f14417270de8cf99a613dd3f01c9e14662fdf3e76b56b0",
+      "COTAHIST_VISTA_2021.parquet": "4b97c84a840ea528b5bbdc5721c6424dbda30c024ea08aa2a719e41dc216ab40",
+      "COTAHIST_VISTA_2022.parquet": "c9af851197324b78686c62469b3a4c1267c84291307e8cc973461b53fc20a5d8",
+      "COTAHIST_VISTA_2023.parquet": "669920b2ea604cad8e52c647b9c5587332fc6c6c16be47dfa62ee591e3a08052",
+      "COTAHIST_VISTA_2024.parquet": "feb0a6e4917d7dba0b2a7cd10e78b6910129ca1298fc1ef9ba5d289812d9c61f",
+      "COTAHIST_VISTA_2025.parquet": "204005ea3774dbf52841d70f43c3ad2bfebcd644b472286396fb360ea6a94d3c",
+      "COTAHIST_VISTA_2026.parquet": "36e93556bd8133036bc0e47c75f9b499b34e7b3126003ee996b88fe2f6cb8d9a"
+    }
+  },
+  "symbols": 34,
+  "bars": 37971,
+  "bars_by_symbol": {
+    "AESB3.B3": [
+      901,
+      "2021-03-29",
+      "2024-10-31"
+    ],
+    "ARML3.B3": [
+      1294,
+      "2021-07-28",
+      "2026-10-01"
+    ],
+    "AURE3.B3": [
+      1129,
+      "2022-03-28",
+      "2026-10-01"
+    ],
+    "BISA3.B3": [
+      1237,
+      "2010-01-04",
+      "2015-01-02"
+    ],
+    "BMTO3.B3": [
+      337,
+      "2010-01-05",
+      "2016-12-08"
+    ],
+    "BMTO4.B3": [
+      1550,
+      "2010-01-04",
+      "2016-12-20"
+    ],
+    "BOAS3.B3": [
+      709,
+      "2020-09-30",
+      "2023-08-07"
+    ],
+    "CBAV3.B3": [
+      1303,
+      "2021-07-15",
+      "2026-10-01"
+    ],
+    "CLSA3.B3": [
+      916,
+      "2021-07-30",
+      "2025-04-01"
+    ],
+    "DESK3.B3": [
+      1299,
+      "2021-07-21",
+      "2026-10-01"
+    ],
+    "DOTZ3.B3": [
+      1334,
+      "2021-05-31",
+      "2026-10-01"
+    ],
+    "ECOM3.B3": [
+      1294,
+      "2021-07-28",
+      "2026-10-01"
+    ],
+    "FIQE3.B3": [
+      1295,
+      "2021-07-27",
+      "2026-10-01"
+    ],
+    "GGPS3.B3": [
+      1359,
+      "2021-04-26",
+      "2026-10-01"
+    ],
+    "IFCM3.B3": [
+      1353,
+      "2021-05-04",
+      "2026-10-01"
+    ],
+    "JALL3.B3": [
+      1410,
+      "2021-02-08",
+      "2026-10-01"
+    ],
+    "KRSA3.B3": [
+      915,
+      "2021-08-13",
+      "2025-04-14"
+    ],
+    "LAND3.B3": [
+      1291,
+      "2021-08-02",
+      "2026-10-01"
+    ],
+    "MATD3.B3": [
+      1364,
+      "2021-04-16",
+      "2026-10-01"
+    ],
+    "ONCO3.B3": [
+      1285,
+      "2021-08-10",
+      "2026-10-01"
+    ],
+    "PLPL3.B3": [
+      1505,
+      "2020-09-17",
+      "2026-10-01"
+    ],
+    "PORT3.B3": [
+      1028,
+      "2021-10-25",
+      "2025-12-03"
+    ],
+    "PTPA3.B3": [
+      4,
+      "2016-05-24",
+      "2016-07-05"
+    ],
+    "PTPA4.B3": [
+      411,
+      "2010-01-04",
+      "2016-08-02"
+    ],
+    "RAIZ4.B3": [
+      1288,
+      "2021-08-05",
+      "2026-10-01"
+    ],
+    "RECV3.B3": [
+      1352,
+      "2021-05-05",
+      "2026-10-01"
+    ],
+    "SMLS3.B3": [
+      891,
+      "2017-10-23",
+      "2021-06-04"
+    ],
+    "SOMA3.B3": [
+      996,
+      "2020-07-31",
+      "2024-07-31"
+    ],
+    "SRNA3.B3": [
+      973,
+      "2021-12-27",
+      "2025-11-13"
+    ],
+    "TEMP3.B3": [
+      1523,
+      "2010-01-04",
+      "2016-04-29"
+    ],
+    "TTEN3.B3": [
+      1306,
+      "2021-07-12",
+      "2026-10-01"
+    ],
+    "VIGR3.B3": [
+      537,
+      "2012-06-22",
+      "2016-08-08"
+    ],
+    "VVEO3.B3": [
+      1286,
+      "2021-08-09",
+      "2026-10-01"
+    ],
+    "WDCN3.B3": [
+      1296,
+      "2021-07-26",
+      "2026-10-01"
+    ]
+  },
+  "cash_events": 402,
+  "cash_events_source_repeats": 10,
+  "cash_events_by_action": [
+    {
+      "action": "DIVIDENDO",
+      "len": 243
+    },
+    {
+      "action": "JRS CAP PROPRIO",
+      "len": 157
+    },
+    {
+      "action": "REST CAP DIN",
+      "len": 2
+    }
+  ],
+  "stock_events": 9,
+  "stock_events_by_label": [
+    {
+      "label": "BONIFICACAO",
+      "breaks_series": false,
+      "len": 2
+    },
+    {
+      "label": "DESDOBRAMENTO",
+      "breaks_series": false,
+      "len": 1
+    },
+    {
+      "label": "GRUPAMENTO",
+      "breaks_series": false,
+      "len": 4
+    },
+    {
+      "label": "RESG TOTAL RV",
+      "breaks_series": true,
+      "len": 2
+    }
+  ],
+  "bound_events": [
+    {
+      "kind": "cash",
+      "label": "DIVIDENDO",
+      "len": 152
+    },
+    {
+      "kind": "cash",
+      "label": "JRS CAP PROPRIO",
+      "len": 57
+    },
+    {
+      "kind": "cash",
+      "label": "REST CAP DIN",
+      "len": 2
+    },
+    {
+      "kind": "stock",
+      "label": "BONIFICACAO",
+      "len": 2
+    },
+    {
+      "kind": "stock",
+      "label": "GRUPAMENTO",
+      "len": 4
+    }
+  ],
+  "codes_shared_by_companies": [],
+  "segment_breaks": 28,
+  "symbols_with_breaks": 14,
+  "segment_breaks_by_reason": [
+    {
+      "break_reason": "spinoff_or_subscription",
+      "len": 19
+    },
+    {
+      "break_reason": "unrecorded_cash_event",
+      "len": 3
+    },
+    {
+      "break_reason": "unrecorded_stock_event",
+      "len": 6
+    }
+  ],
+  "distribution_changes_without_bound_event": 34,
+  "cash_marked_bars_without_cash_event": 3,
+  "cash_marked_bars_without_cash_event_by_mark": [
+    {
+      "ex_marks": "D",
+      "len": 3
+    }
+  ],
+  "issuer_identity": {
+    "codes": 27,
+    "codes_checked": 16,
+    "minimum_equal_share_checked": 1.0,
+    "records_matched": 186,
+    "records_equal": 186
+  },
+  "issuer_identity_by_com_date": {
+    "codes_with_match": 25,
+    "records_matched": 163,
+    "records_equal": 163,
+    "by_code": [
+      {
+        "code": "AESB",
+        "records": 4,
+        "matched": 4,
+        "equal": 4,
+        "equal_share": 1.0
+      },
+      {
+        "code": "ARML",
+        "records": 17,
+        "matched": 17,
+        "equal": 17,
+        "equal_share": 1.0
+      },
+      {
+        "code": "AURE",
+        "records": 5,
+        "matched": 5,
+        "equal": 5,
+        "equal_share": 1.0
+      },
+      {
+        "code": "BMTO",
+        "records": 58,
+        "matched": 8,
+        "equal": 8,
+        "equal_share": 1.0
+      },
+      {
+        "code": "BOAS",
+        "records": 4,
+        "matched": 4,
+        "equal": 4,
+        "equal_share": 1.0
+      },
+      {
+        "code": "CBAV",
+        "records": 4,
+        "matched": 4,
+        "equal": 4,
+        "equal_share": 1.0
+      },
+      {
+        "code": "DESK",
+        "records": 7,
+        "matched": 7,
+        "equal": 7,
+        "equal_share": 1.0
+      },
+      {
+        "code": "FIQE",
+        "records": 12,
+        "matched": 12,
+        "equal": 12,
+        "equal_share": 1.0
+      },
+      {
+        "code": "GGPS",
+        "records": 5,
+        "matched": 5,
+        "equal": 5,
+        "equal_share": 1.0
+      },
+      {
+        "code": "JALL",
+        "records": 6,
+        "matched": 6,
+        "equal": 6,
+        "equal_share": 1.0
+      },
+      {
+        "code": "LAND",
+        "records": 4,
+        "matched": 4,
+        "equal": 4,
+        "equal_share": 1.0
+      },
+      {
+        "code": "LVTC",
+        "records": 3,
+        "matched": 3,
+        "equal": 3,
+        "equal_share": 1.0
+      },
+      {
+        "code": "MATD",
+        "records": 5,
+        "matched": 5,
+        "equal": 5,
+        "equal_share": 1.0
+      },
+      {
+        "code": "PLPL",
+        "records": 6,
+        "matched": 6,
+        "equal": 6,
+        "equal_share": 1.0
+      },
+      {
+        "code": "PORT",
+        "records": 12,
+        "matched": 12,
+        "equal": 12,
+        "equal_share": 1.0
+      },
+      {
+        "code": "PTPA",
+        "records": 142,
+        "matched": 6,
+        "equal": 6,
+        "equal_share": 1.0
+      },
+      {
+        "code": "RAIZ",
+        "records": 11,
+        "matched": 11,
+        "equal": 11,
+        "equal_share": 1.0
+      },
+      {
+        "code": "RECV",
+        "records": 11,
+        "matched": 11,
+        "equal": 11,
+        "equal_share": 1.0
+      },
+      {
+        "code": "SMLS",
+        "records": 11,
+        "matched": 11,
+        "equal": 11,
+        "equal_share": 1.0
+      },
+      {
+        "code": "SOMA",
+        "records": 2,
+        "matched": 2,
+        "equal": 2,
+        "equal_share": 1.0
+      },
+      {
+        "code": "TEMP",
+        "records": 8,
+        "matched": 8,
+        "equal": 8,
+        "equal_share": 1.0
+      },
+      {
+        "code": "TRAD",
+        "records": 1,
+        "matched": 1,
+        "equal": 1,
+        "equal_share": 1.0
+      },
+      {
+        "code": "TTEN",
+        "records": 5,
+        "matched": 5,
+        "equal": 5,
+        "equal_share": 1.0
+      },
+      {
+        "code": "VIGR",
+        "records": 3,
+        "matched": 2,
+        "equal": 2,
+        "equal_share": 1.0
+      },
+      {
+        "code": "VVEO",
+        "records": 4,
+        "matched": 4,
+        "equal": 4,
+        "equal_share": 1.0
+      }
+    ]
+  },
+  "cash_events_repeated_in_source": 10,
+  "smiles_events_before_smls3_bound": 0,
+  "junction_threshold_log": 0.3,
+  "jump_threshold_log": 0.4,
+  "jumps": 16,
+  "jumps_unexplained": 11,
+  "jumps_unexplained_below_one_real": 2,
+  "lineage_junctions": [
+    {
+      "provider_symbol": "ECOM3.B3",
+      "date": "2026-07-07",
+      "source_ticker": "ECOM3",
+      "close": 1.1,
+      "log_gross": -0.035718082602079114,
+      "events": null,
+      "break_reason": null
+    },
+    {
+      "provider_symbol": "SRNA3.B3",
+      "date": "2023-12-04",
+      "source_ticker": "SRNA3",
+      "close": 8.92,
+      "log_gross": -0.07554831808569706,
+      "events": null,
+      "break_reason": null
+    },
+    {
+      "provider_symbol": "WDCN3.B3",
+      "date": "2025-10-01",
+      "source_ticker": "WDCN3",
+      "close": 3.69,
+      "log_gross": 0.019152432214756137,
+      "events": null,
+      "break_reason": null
+    }
+  ],
+  "yahoo_vs_b3_quarterly_windows": {
+    "janelas": 377,
+    "papeis": 19,
+    "ate_0.001": 367,
+    "ate_0.01": 371,
+    "ate_0.05": 375,
+    "correlacao": 0.9997236837474603,
+    "maiores_diferencas": [
+      {
+        "symbol": "IFCM3.SA",
+        "entry": "2022-06-30",
+        "exit": "2022-09-30",
+        "ret_b3": 0.2723214285714286,
+        "ret_yahoo": 0.3573022584824921,
+        "abs_diff": 0.08498082991106348
+      },
+      {
+        "symbol": "FIQE3.SA",
+        "entry": "2025-09-30",
+        "exit": "2025-12-30",
+        "ret_b3": 0.2522564518576391,
+        "ret_yahoo": 0.3363568943229085,
+        "abs_diff": 0.08410044246526938
+      },
+      {
+        "symbol": "RECV3.SA",
+        "entry": "2025-12-30",
+        "exit": "2026-03-31",
+        "ret_b3": 0.3213244067896639,
+        "ret_yahoo": 0.36648741375095084,
+        "abs_diff": 0.045163006961286944
+      },
+      {
+        "symbol": "ONCO3.SA",
+        "entry": "2025-06-30",
+        "exit": "2025-09-30",
+        "ret_b3": -0.3528265107212477,
+        "ret_yahoo": -0.3771606160401324,
+        "abs_diff": 0.02433410531888469
+      },
+      {
+        "symbol": "RECV3.SA",
+        "entry": "2022-03-31",
+        "exit": "2022-06-30",
+        "ret_b3": 0.06942502508610371,
+        "ret_yahoo": 0.09292249041097933,
+        "abs_diff": 0.02349746532487562
+      },
+      {
+        "symbol": "IFCM3.SA",
+        "entry": "2023-09-29",
+        "exit": "2023-12-28",
+        "ret_b3": 0.3028169014084501,
+        "ret_yahoo": 0.3245959175330826,
+        "abs_diff": 0.02177901612463251
+      },
+      {
+        "symbol": "RAIZ4.SA",
+        "entry": "2024-06-28",
+        "exit": "2024-09-30",
+        "ret_b3": 0.05442683433538753,
+        "ret_yahoo": 0.05084740831330814,
+        "abs_diff": 0.0035794260220793905
+      },
+      {
+        "symbol": "ARML3.SA",
+        "entry": "2023-12-28",
+        "exit": "2024-03-28",
+        "ret_b3": -0.2587153779841066,
+        "ret_yahoo": -0.2615835505965518,
+        "abs_diff": 0.002868172612445208
+      },
+      {
+        "symbol": "VVEO3.SA",
+        "entry": "2023-06-30",
+        "exit": "2023-09-29",
+        "ret_b3": -0.1565961732124873,
+        "ret_yahoo": -0.15397069931346818,
+        "abs_diff": 0.002625473899019126
+      },
+      {
+        "symbol": "GGPS3.SA",
+        "entry": "2025-09-30",
+        "exit": "2025-12-30",
+        "ret_b3": -0.036563779079594405,
+        "ret_yahoo": -0.0347472989994404,
+        "abs_diff": 0.0018164800801540038
+      }
+    ]
+  },
+  "outputs_sha256": {
+    "cotacoes.parquet": "b155171cc3eaa9b08506b4daca5ae7066d713e33b4aac12dae75271faf24321f",
+    "series_b3.parquet": "4ab8f5e2433daec324f5be922fc267f47a666b1a36084a086ba2e77d0402c6c3",
+    "eventos_vinculados.parquet": "146d19e8bef5d934bef00fa63b13f1780140cc8b3eb6b269d50f460eaaa7cb3f",
+    "quebras.csv": "0adf9814e4167cc6e8cb4216815755bbce9367f1868b9943f14f3b8f9e7cd76b",
+    "saltos_nao_explicados.csv": "8cab5903bcf6bc955f2b8d496b1656470567faeb152a2ff3f140235241ca14f9",
+    "proventos_sem_registro.csv": "5cc42624c5b8f8fdd09d128b8fbd49a736057f0c5c31e4d4dc3a5a6481d5e163",
+    "proventos_repetidos.csv": "dcd57aebd98ace5471de752ccd52ca5480f9bc3b0dd44d2b2ccec4fc3ab621c0",
+    "juncoes_linhagem.csv": "280422ea1a8d6bbe554d17b9d5ee6ae5015cdcbe800aa97a529d18dd6178d1fd",
+    "identidade_emissores.csv": "9ce361a4bf020853f891c84dab763d5ee3fb23e58a3d6d195e3ed5647bf277e7",
+    "identidade_emissores_data_com.csv": "e6db8cac815b7b65c404a5fee74853ceebc69f619a7874816931babb934a11e0",
+    "validacao_yahoo_trimestral.csv": "4f3ad73ae63b0cf1b917640baa1a469a2c995b60d80c5b62f820148dc8536717"
+  }
+}

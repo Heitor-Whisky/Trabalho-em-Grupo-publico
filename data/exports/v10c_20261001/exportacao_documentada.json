@@ -1,0 +1,2010 @@
+{
+  "workbook": "../../../PAINEL_FUNDAMENTOS_MESTRADO_v10c.xlsx",
+  "engine": "portable",
+  "sheets": [
+    {
+      "name": "Como usar",
+      "source": "orientacoes.json",
+      "columns": [
+        {
+          "field": "assunto",
+          "label": "Assunto",
+          "width": 30,
+          "format": "@"
+        },
+        {
+          "field": "orientacao",
+          "label": "Orientação",
+          "width": 115,
+          "format": "@"
+        }
+      ],
+      "header_height": 64,
+      "wrap": true,
+      "row_height": 76
+    },
+    {
+      "name": "Painel",
+      "source": "painel_fundamentos.parquet",
+      "columns": [
+        {
+          "field": "company_id",
+          "label": "Identificador da companhia",
+          "format": "@",
+          "width": 23
+        },
+        {
+          "field": "name",
+          "label": "Companhia",
+          "format": "@",
+          "width": 40
+        },
+        {
+          "field": "reference_date",
+          "label": "Data de referência",
+          "format": "yyyy-mm-dd",
+          "width": 18
+        },
+        {
+          "field": "knowledge_date",
+          "label": "Recebimento CVM",
+          "format": "yyyy-mm-dd",
+          "width": 18
+        },
+        {
+          "field": "source_scope_label",
+          "label": "Escopo efetivamente utilizado",
+          "width": 26,
+          "format": "@"
+        },
+        {
+          "field": "scope_inherited",
+          "label": "Individual herdado por hipótese",
+          "width": 24,
+          "format": "General"
+        },
+        {
+          "field": "has_values_known_after_cutoff",
+          "label": "Há valores conhecidos após o corte?",
+          "format": "General",
+          "width": 28
+        },
+        {
+          "field": "last_component_available_from",
+          "label": "Disponibilidade mais tardia dos componentes",
+          "format": "yyyy-mm-dd",
+          "width": 28
+        },
+        {
+          "field": "has_mixed_scope_rolling_values",
+          "label": "Há janela somando escopos diferentes?",
+          "format": "General",
+          "width": 28
+        },
+        {
+          "field": "ticker",
+          "label": "Ticker B3",
+          "format": "@",
+          "width": 18
+        },
+        {
+          "field": "presence",
+          "label": "Presença anterior em pregões [presence]",
+          "format": "0.00%",
+          "width": 26
+        },
+        {
+          "field": "liquidity_95",
+          "label": "Cenário presença 95%",
+          "format": "General",
+          "width": 25
+        },
+        {
+          "field": "revenue_quarter",
+          "label": "Receita líquida — trimestre (R$) [revenue_quarter]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "revenue_ttm",
+          "label": "Receita líquida — TTM (R$) [revenue_ttm]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "ebit_quarter",
+          "label": "EBIT — trimestre (R$) [ebit_quarter]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "ebit_ttm",
+          "label": "EBIT — TTM (R$) [ebit_ttm]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "net_income_total_quarter",
+          "label": "Lucro líquido no escopo de origem total — trimestre (R$) [net_income_total_quarter]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "net_income_total_ttm",
+          "label": "Lucro líquido no escopo de origem total — TTM (R$) [net_income_total_ttm]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "ebitda_ttm",
+          "label": "EBITDA calculado — TTM (R$) [ebitda_ttm]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "ebitda_estimated_ttm",
+          "label": "EBITDA estimado — TTM (R$) [ebitda_estimated_ttm]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 30
+        },
+        {
+          "field": "ebitda_margin",
+          "label": "Margem EBITDA TTM [ebitda_margin]",
+          "format": "0.00%",
+          "width": 27
+        },
+        {
+          "field": "ebitda_margin_estimated",
+          "label": "Margem EBITDA estimada [ebitda_margin_estimated]",
+          "format": "0.00%",
+          "width": 30
+        },
+        {
+          "field": "net_debt_ebitda_identified",
+          "label": "Dívida identificada líquida / EBITDA TTM [net_debt_ebitda_identified]",
+          "format": "0.00\" x\"",
+          "width": 27
+        },
+        {
+          "field": "net_debt_ebitda_estimated_identified",
+          "label": "Dívida identificada líquida / EBITDA estimado [net_debt_ebitda_estimated_identified]",
+          "format": "0.00\" x\"",
+          "width": 30
+        },
+        {
+          "field": "capex_ttm",
+          "label": "Capex bruto de caixa — TTM (R$) [capex_ttm]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "fcf_ttm",
+          "label": "FCF após Capex — TTM (R$) [fcf_ttm]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "roic_research",
+          "label": "ROIC — pesquisa com taxa efetiva total [roic_research]",
+          "format": "0.00%",
+          "width": 27
+        },
+        {
+          "field": "return_yahoo_adj_3m",
+          "label": "Retorno Yahoo ajustado 3 meses",
+          "format": "0.00%",
+          "width": 25
+        },
+        {
+          "field": "return_yahoo_adj_6m",
+          "label": "Retorno Yahoo ajustado 6 meses",
+          "format": "0.00%",
+          "width": 25
+        },
+        {
+          "field": "return_yahoo_adj_12m",
+          "label": "Retorno Yahoo ajustado 12 meses",
+          "format": "0.00%",
+          "width": 25
+        },
+        {
+          "field": "revenue_ttm_prior_year_at_current_cutoff",
+          "label": "Receita líquida — TTM — ano anterior no corte atual (R$) [revenue_ttm_prior_year_at_current_cutoff]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "revenue_ttm_yoy",
+          "label": "Crescimento da receita TTM contra ano anterior [revenue_ttm_yoy]",
+          "format": "0.00%",
+          "width": 27
+        },
+        {
+          "field": "discontinued_profit_quarter",
+          "label": "Resultado de operações descontinuadas — trimestre (R$) [discontinued_profit_quarter]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "discontinued_profit_ttm",
+          "label": "Resultado de operações descontinuadas — TTM (R$) [discontinued_profit_ttm]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "ebit_margin_ttm",
+          "label": "Margem EBIT TTM [ebit_margin_ttm]",
+          "format": "0.00%",
+          "width": 27
+        },
+        {
+          "field": "ebit_ttm_prior_year_at_current_cutoff",
+          "label": "EBIT — TTM — ano anterior no corte atual (R$) [ebit_ttm_prior_year_at_current_cutoff]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "income_tax_quarter",
+          "label": "Tributos sobre o lucro — sinal reportado — trimestre (R$) [income_tax_quarter]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "income_tax_ttm",
+          "label": "Tributos sobre o lucro — sinal reportado — TTM (R$) [income_tax_ttm]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "net_income_owners_quarter",
+          "label": "Lucro atribuível aos controladores — trimestre (R$) [net_income_owners_quarter]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "net_income_owners_ttm",
+          "label": "Lucro atribuível aos controladores — TTM (R$) [net_income_owners_ttm]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "net_income_owners_ttm_prior_year_at_current_cutoff",
+          "label": "Lucro atribuível aos controladores — TTM — ano anterior no corte atual (R$) [net_income_owners_ttm_prior_year_at_current_cutoff]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "net_income_total_ttm_prior_year_at_current_cutoff",
+          "label": "Lucro líquido no escopo de origem total — TTM — ano anterior no corte atual (R$) [net_income_total_ttm_prior_year_at_current_cutoff]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "profit_before_tax_quarter",
+          "label": "Resultado antes dos tributos — trimestre (R$) [profit_before_tax_quarter]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "profit_before_tax_ttm",
+          "label": "Resultado antes dos tributos — TTM (R$) [profit_before_tax_ttm]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "dda_dfc_candidate_quarter",
+          "label": "D&A da DFC — candidata — trimestre (R$) [dda_dfc_candidate_quarter]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "dda_dfc_candidate_ttm",
+          "label": "D&A da DFC — candidata — TTM (R$) [dda_dfc_candidate_ttm]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "dda_dva_quarter",
+          "label": "Depreciação e amortização da DVA — trimestre (R$) [dda_dva_quarter]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "dda_dva_ttm",
+          "label": "Depreciação e amortização da DVA — TTM (R$) [dda_dva_ttm]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "dda_income_quarter",
+          "label": "D&A compatível com o resultado — trimestre (R$) [dda_income_quarter]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "dda_income_ttm",
+          "label": "D&A compatível com o resultado — TTM (R$) [dda_income_ttm]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "dda_rou_candidate_quarter",
+          "label": "D&A de direito de uso — candidata — trimestre (R$) [dda_rou_candidate_quarter]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "dda_rou_candidate_ttm",
+          "label": "D&A de direito de uso — candidata — TTM (R$) [dda_rou_candidate_ttm]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "ebitda_adjusted_disclosed_quarter",
+          "label": "EBITDA ajustado divulgado — trimestre (R$) [ebitda_adjusted_disclosed_quarter]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "ebitda_adjusted_disclosed_ttm",
+          "label": "EBITDA ajustado divulgado — TTM (R$) [ebitda_adjusted_disclosed_ttm]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "ebitda_disclosed_quarter",
+          "label": "EBITDA divulgado — trimestre (R$) [ebitda_disclosed_quarter]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "ebitda_disclosed_ttm",
+          "label": "EBITDA divulgado — TTM (R$) [ebitda_disclosed_ttm]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "ebitda_quarter",
+          "label": "EBITDA calculado — trimestre (R$) [ebitda_quarter]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "capex_intangible_quarter",
+          "label": "Aquisição de intangível — trimestre (R$) [capex_intangible_quarter]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "capex_intangible_ttm",
+          "label": "Aquisição de intangível — TTM (R$) [capex_intangible_ttm]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "capex_partial_ppe_quarter",
+          "label": "Capex parcial — imobilizado — trimestre (R$) [capex_partial_ppe_quarter]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "capex_ppe_quarter",
+          "label": "Aquisição de imobilizado — trimestre (R$) [capex_ppe_quarter]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "capex_ppe_ttm",
+          "label": "Aquisição de imobilizado — TTM (R$) [capex_ppe_ttm]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "capex_quarter",
+          "label": "Capex bruto de caixa — trimestre (R$) [capex_quarter]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "cfo_assets_ttm",
+          "label": "FCO TTM / ativo médio [cfo_assets_ttm]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "cfo_quarter",
+          "label": "Fluxo de caixa operacional — trimestre (R$) [cfo_quarter]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "cfo_ttm",
+          "label": "Fluxo de caixa operacional — TTM (R$) [cfo_ttm]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "cfo_ttm_prior_year_at_current_cutoff",
+          "label": "Fluxo de caixa operacional — TTM — ano anterior no corte atual (R$) [cfo_ttm_prior_year_at_current_cutoff]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "fcf_quarter",
+          "label": "FCF após Capex — trimestre (R$) [fcf_quarter]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "assets",
+          "label": "Ativo total (R$) [assets]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "assets_average",
+          "label": "Ativo total — média dos extremos anuais (R$) [assets_average]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "assets_prior_year_at_current_cutoff",
+          "label": "Ativo total — ano anterior no corte atual (R$) [assets_prior_year_at_current_cutoff]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "cash",
+          "label": "Caixa e equivalentes (R$) [cash]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "eligible_cash",
+          "label": "Disponibilidades elegíveis (R$) [eligible_cash]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "equity",
+          "label": "Patrimônio líquido — avançado (R$) [equity]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "equity_total",
+          "label": "Patrimônio líquido total (R$) [equity_total]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "equity_total_average",
+          "label": "Patrimônio líquido total — média dos extremos anuais (R$) [equity_total_average]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "equity_total_prior_year_at_current_cutoff",
+          "label": "Patrimônio líquido total — ano anterior no corte atual (R$) [equity_total_prior_year_at_current_cutoff]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "debentures_long",
+          "label": "Debêntures — longo prazo (R$) [debentures_long]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "debentures_short",
+          "label": "Debêntures — curto prazo (R$) [debentures_short]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "debt_long",
+          "label": "Dívida financeira de longo prazo (R$) [debt_long]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "debt_short",
+          "label": "Dívida financeira de curto prazo (R$) [debt_short]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "financial_debt_identified",
+          "label": "Dívida financeira identificada (R$) [financial_debt_identified]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "gross_debt_reported",
+          "label": "Dívida financeira reportada — totais (R$) [gross_debt_reported]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "gross_debt_with_leases",
+          "label": "Dívida bruta com arrendamentos (R$) [gross_debt_with_leases]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "gross_debt_without_leases",
+          "label": "Dívida bruta sem arrendamentos (R$) [gross_debt_without_leases]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "lease_inside",
+          "label": "Arrendamentos incluídos nos totais (R$) [lease_inside]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "lease_inside_long",
+          "label": "Arrendamentos incluídos — longo prazo (R$) [lease_inside_long]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "lease_inside_short",
+          "label": "Arrendamentos incluídos — curto prazo (R$) [lease_inside_short]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "lease_liabilities_identified",
+          "label": "Passivos de arrendamento identificados (R$) [lease_liabilities_identified]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "lease_outside",
+          "label": "Arrendamentos fora dos totais financeiros (R$) [lease_outside]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "lease_total",
+          "label": "Arrendamentos totais identificados (R$) [lease_total]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "loans_long",
+          "label": "Empréstimos — longo prazo (R$) [loans_long]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "loans_short",
+          "label": "Empréstimos — curto prazo (R$) [loans_short]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "net_debt",
+          "label": "Dívida líquida com arrendamentos — variante histórica [net_debt]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "net_debt_ebitda_with_leases",
+          "label": "Dívida líquida com arrendamentos / EBITDA TTM [net_debt_ebitda_with_leases]",
+          "format": "0.00\" x\"",
+          "width": 27
+        },
+        {
+          "field": "net_debt_ebitda_without_leases",
+          "label": "Dívida líquida sem arrendamentos / EBITDA TTM [net_debt_ebitda_without_leases]",
+          "format": "0.00\" x\"",
+          "width": 27
+        },
+        {
+          "field": "net_debt_identified",
+          "label": "Dívida identificada líquida (R$) [net_debt_identified]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "net_debt_with_leases",
+          "label": "Dívida líquida com arrendamentos (R$) [net_debt_with_leases]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "net_debt_without_leases",
+          "label": "Dívida líquida sem arrendamentos (R$) [net_debt_without_leases]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "invested_capital",
+          "label": "Capital investido — política com arrendamentos (R$) [invested_capital]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "invested_capital_average",
+          "label": "Capital investido — política com arrendamentos — média dos extremos anuais (R$) [invested_capital_average]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "invested_capital_prior_year",
+          "label": "Capital investido — política com arrendamentos — ano anterior (R$) [invested_capital_prior_year]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "invested_capital_research",
+          "label": "Capital investido — pesquisa (R$) [invested_capital_research]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "invested_capital_research_average",
+          "label": "Capital investido — pesquisa — média dos extremos anuais (R$) [invested_capital_research_average]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "nopat",
+          "label": "NOPAT estrito TTM (R$) [nopat]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "nopat_proxy",
+          "label": "NOPAT estimado — proxy TTM (R$) [nopat_proxy]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "roic",
+          "label": "ROIC estrito — definição preservada [roic]",
+          "format": "0.00%",
+          "width": 27
+        },
+        {
+          "field": "roic_proxy",
+          "label": "ROIC proxy — definição preservada [roic_proxy]",
+          "format": "0.00%",
+          "width": 27
+        },
+        {
+          "field": "tax_rate_proxy",
+          "label": "Taxa efetiva total — proxy [tax_rate_proxy]",
+          "format": "0.00%",
+          "width": 27
+        },
+        {
+          "field": "asset_turnover_ttm",
+          "label": "Giro do ativo TTM [asset_turnover_ttm]",
+          "format": "0.00\" x\"",
+          "width": 27
+        },
+        {
+          "field": "net_margin_ttm",
+          "label": "Margem líquida total TTM [net_margin_ttm]",
+          "format": "0.00%",
+          "width": 27
+        },
+        {
+          "field": "operating_tax_ttm",
+          "label": "Tributos operacionais identificados TTM (R$) [operating_tax_ttm]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "roa_ttm",
+          "label": "ROA TTM — lucro total [roa_ttm]",
+          "format": "0.00%",
+          "width": 27
+        },
+        {
+          "field": "roe_total_ttm",
+          "label": "ROE TTM — lucro total [roe_total_ttm]",
+          "format": "0.00%",
+          "width": 27
+        },
+        {
+          "field": "liquidity_50",
+          "label": "Cenário presença 50%",
+          "format": "General",
+          "width": 25
+        },
+        {
+          "field": "liquidity_80",
+          "label": "Cenário presença 80%",
+          "format": "General",
+          "width": 25
+        },
+        {
+          "field": "metadata_alternatives",
+          "label": "Metadata alternatives [metadata_alternatives]",
+          "format": "#,##0",
+          "width": 26
+        },
+        {
+          "field": "observation_document",
+          "label": "Observation document [observation_document]",
+          "format": "@",
+          "width": 26
+        },
+        {
+          "field": "document_type",
+          "label": "Document type [document_type]",
+          "format": "@",
+          "width": 26
+        },
+        {
+          "field": "filing_version",
+          "label": "Filing version [filing_version]",
+          "format": "#,##0",
+          "width": 26
+        },
+        {
+          "field": "selection_knowledge_date",
+          "label": "Selection knowledge date [selection_knowledge_date]",
+          "format": "@",
+          "width": 26
+        },
+        {
+          "field": "instrument_id",
+          "label": "Instrument id [instrument_id]",
+          "format": "@",
+          "width": 26
+        },
+        {
+          "field": "isin",
+          "label": "Isin [isin]",
+          "format": "@",
+          "width": 26
+        },
+        {
+          "field": "selection_status",
+          "label": "Selection status [selection_status]",
+          "format": "@",
+          "width": 26
+        },
+        {
+          "field": "selection_reason",
+          "label": "Selection reason [selection_reason]",
+          "format": "@",
+          "width": 26
+        },
+        {
+          "field": "calculable_candidates",
+          "label": "Calculable candidates [calculable_candidates]",
+          "format": "#,##0",
+          "width": 26
+        },
+        {
+          "field": "candidate_count",
+          "label": "Candidate count [candidate_count]",
+          "format": "#,##0",
+          "width": 26
+        },
+        {
+          "field": "calculable",
+          "label": "Calculable [calculable]",
+          "format": "General",
+          "width": 26
+        },
+        {
+          "field": "full_history",
+          "label": "Full history [full_history]",
+          "format": "General",
+          "width": 26
+        },
+        {
+          "field": "coverage_fraction",
+          "label": "Coverage fraction [coverage_fraction]",
+          "format": "0.00",
+          "width": 26
+        },
+        {
+          "field": "mean_daily_volume",
+          "label": "Mean daily volume [mean_daily_volume]",
+          "format": "0.00",
+          "width": 26
+        },
+        {
+          "field": "effective_calendar_days",
+          "label": "Effective calendar days [effective_calendar_days]",
+          "format": "#,##0",
+          "width": 26
+        },
+        {
+          "field": "max_no_trade_run",
+          "label": "Max no trade run [max_no_trade_run]",
+          "format": "#,##0",
+          "width": 26
+        },
+        {
+          "field": "total_volume",
+          "label": "Total volume [total_volume]",
+          "format": "0.00",
+          "width": 26
+        },
+        {
+          "field": "total_trades",
+          "label": "Total trades [total_trades]",
+          "format": "#,##0",
+          "width": 26
+        },
+        {
+          "field": "cutoff",
+          "label": "Cutoff [cutoff]",
+          "format": "@",
+          "width": 26
+        },
+        {
+          "field": "first_version_missing_alert",
+          "label": "First version missing alert [first_version_missing_alert]",
+          "format": "General",
+          "width": 26
+        },
+        {
+          "field": "version_flag_known",
+          "label": "Version flag known [version_flag_known]",
+          "format": "General",
+          "width": 26
+        },
+        {
+          "field": "same_day_multiple_documents_alert",
+          "label": "Same day multiple documents alert [same_day_multiple_documents_alert]",
+          "format": "General",
+          "width": 26
+        },
+        {
+          "field": "provider_symbol",
+          "label": "Provider symbol [provider_symbol]",
+          "format": "@",
+          "width": 26
+        },
+        {
+          "field": "occurrence_start",
+          "label": "Occurrence start [occurrence_start]",
+          "format": "@",
+          "width": 26
+        },
+        {
+          "field": "occurrence_end",
+          "label": "Occurrence end [occurrence_end]",
+          "format": "@",
+          "width": 26
+        },
+        {
+          "field": "entry_3m",
+          "label": "Entry 3m [entry_3m]",
+          "format": "@",
+          "width": 26
+        },
+        {
+          "field": "target_3m",
+          "label": "Target 3m [target_3m]",
+          "format": "@",
+          "width": 26
+        },
+        {
+          "field": "exit_3m",
+          "label": "Exit 3m [exit_3m]",
+          "format": "@",
+          "width": 26
+        },
+        {
+          "field": "entry_adjusted_3m",
+          "label": "Entry adjusted 3m [entry_adjusted_3m]",
+          "format": "0.00",
+          "width": 26
+        },
+        {
+          "field": "exit_adjusted_3m",
+          "label": "Exit adjusted 3m [exit_adjusted_3m]",
+          "format": "0.00",
+          "width": 26
+        },
+        {
+          "field": "return_status_3m",
+          "label": "Return status 3m [return_status_3m]",
+          "format": "@",
+          "width": 26
+        },
+        {
+          "field": "elapsed_calendar_days_3m",
+          "label": "Elapsed calendar days 3m [elapsed_calendar_days_3m]",
+          "format": "#,##0",
+          "width": 26
+        },
+        {
+          "field": "return_extreme_review_3m",
+          "label": "Return extreme review 3m [return_extreme_review_3m]",
+          "format": "General",
+          "width": 26
+        },
+        {
+          "field": "quality_alerts_3m",
+          "label": "Quality alerts 3m [quality_alerts_3m]",
+          "format": "@",
+          "width": 26
+        },
+        {
+          "field": "reasons_3m",
+          "label": "Reasons 3m [reasons_3m]",
+          "format": "@",
+          "width": 26
+        },
+        {
+          "field": "price_primary_3m",
+          "label": "Price primary 3m [price_primary_3m]",
+          "format": "@",
+          "width": 26
+        },
+        {
+          "field": "primary_3m",
+          "label": "Primary 3m [primary_3m]",
+          "format": "@",
+          "width": 26
+        },
+        {
+          "field": "technical_available_3m",
+          "label": "Technical available 3m [technical_available_3m]",
+          "format": "General",
+          "width": 26
+        },
+        {
+          "field": "off_calendar_rows_in_path_3m",
+          "label": "Off calendar rows in path 3m [off_calendar_rows_in_path_3m]",
+          "format": "#,##0",
+          "width": 26
+        },
+        {
+          "field": "entry_b3_business_observed_3m",
+          "label": "Entry b3 business observed 3m [entry_b3_business_observed_3m]",
+          "format": "General",
+          "width": 26
+        },
+        {
+          "field": "exit_b3_business_observed_3m",
+          "label": "Exit b3 business observed 3m [exit_b3_business_observed_3m]",
+          "format": "General",
+          "width": 26
+        },
+        {
+          "field": "entry_6m",
+          "label": "Entry 6m [entry_6m]",
+          "format": "@",
+          "width": 26
+        },
+        {
+          "field": "target_6m",
+          "label": "Target 6m [target_6m]",
+          "format": "@",
+          "width": 26
+        },
+        {
+          "field": "exit_6m",
+          "label": "Exit 6m [exit_6m]",
+          "format": "@",
+          "width": 26
+        },
+        {
+          "field": "entry_adjusted_6m",
+          "label": "Entry adjusted 6m [entry_adjusted_6m]",
+          "format": "0.00",
+          "width": 26
+        },
+        {
+          "field": "exit_adjusted_6m",
+          "label": "Exit adjusted 6m [exit_adjusted_6m]",
+          "format": "0.00",
+          "width": 26
+        },
+        {
+          "field": "return_status_6m",
+          "label": "Return status 6m [return_status_6m]",
+          "format": "@",
+          "width": 26
+        },
+        {
+          "field": "elapsed_calendar_days_6m",
+          "label": "Elapsed calendar days 6m [elapsed_calendar_days_6m]",
+          "format": "#,##0",
+          "width": 26
+        },
+        {
+          "field": "return_extreme_review_6m",
+          "label": "Return extreme review 6m [return_extreme_review_6m]",
+          "format": "General",
+          "width": 26
+        },
+        {
+          "field": "quality_alerts_6m",
+          "label": "Quality alerts 6m [quality_alerts_6m]",
+          "format": "@",
+          "width": 26
+        },
+        {
+          "field": "reasons_6m",
+          "label": "Reasons 6m [reasons_6m]",
+          "format": "@",
+          "width": 26
+        },
+        {
+          "field": "price_primary_6m",
+          "label": "Price primary 6m [price_primary_6m]",
+          "format": "@",
+          "width": 26
+        },
+        {
+          "field": "primary_6m",
+          "label": "Primary 6m [primary_6m]",
+          "format": "@",
+          "width": 26
+        },
+        {
+          "field": "technical_available_6m",
+          "label": "Technical available 6m [technical_available_6m]",
+          "format": "General",
+          "width": 26
+        },
+        {
+          "field": "off_calendar_rows_in_path_6m",
+          "label": "Off calendar rows in path 6m [off_calendar_rows_in_path_6m]",
+          "format": "#,##0",
+          "width": 26
+        },
+        {
+          "field": "entry_b3_business_observed_6m",
+          "label": "Entry b3 business observed 6m [entry_b3_business_observed_6m]",
+          "format": "General",
+          "width": 26
+        },
+        {
+          "field": "exit_b3_business_observed_6m",
+          "label": "Exit b3 business observed 6m [exit_b3_business_observed_6m]",
+          "format": "General",
+          "width": 26
+        },
+        {
+          "field": "entry_12m",
+          "label": "Entry 12m [entry_12m]",
+          "format": "@",
+          "width": 26
+        },
+        {
+          "field": "target_12m",
+          "label": "Target 12m [target_12m]",
+          "format": "@",
+          "width": 26
+        },
+        {
+          "field": "exit_12m",
+          "label": "Exit 12m [exit_12m]",
+          "format": "@",
+          "width": 26
+        },
+        {
+          "field": "entry_adjusted_12m",
+          "label": "Entry adjusted 12m [entry_adjusted_12m]",
+          "format": "0.00",
+          "width": 26
+        },
+        {
+          "field": "exit_adjusted_12m",
+          "label": "Exit adjusted 12m [exit_adjusted_12m]",
+          "format": "0.00",
+          "width": 26
+        },
+        {
+          "field": "return_status_12m",
+          "label": "Return status 12m [return_status_12m]",
+          "format": "@",
+          "width": 26
+        },
+        {
+          "field": "elapsed_calendar_days_12m",
+          "label": "Elapsed calendar days 12m [elapsed_calendar_days_12m]",
+          "format": "#,##0",
+          "width": 26
+        },
+        {
+          "field": "return_extreme_review_12m",
+          "label": "Return extreme review 12m [return_extreme_review_12m]",
+          "format": "General",
+          "width": 26
+        },
+        {
+          "field": "quality_alerts_12m",
+          "label": "Quality alerts 12m [quality_alerts_12m]",
+          "format": "@",
+          "width": 26
+        },
+        {
+          "field": "reasons_12m",
+          "label": "Reasons 12m [reasons_12m]",
+          "format": "@",
+          "width": 26
+        },
+        {
+          "field": "price_primary_12m",
+          "label": "Price primary 12m [price_primary_12m]",
+          "format": "@",
+          "width": 26
+        },
+        {
+          "field": "primary_12m",
+          "label": "Primary 12m [primary_12m]",
+          "format": "@",
+          "width": 26
+        },
+        {
+          "field": "technical_available_12m",
+          "label": "Technical available 12m [technical_available_12m]",
+          "format": "General",
+          "width": 26
+        },
+        {
+          "field": "off_calendar_rows_in_path_12m",
+          "label": "Off calendar rows in path 12m [off_calendar_rows_in_path_12m]",
+          "format": "#,##0",
+          "width": 26
+        },
+        {
+          "field": "entry_b3_business_observed_12m",
+          "label": "Entry b3 business observed 12m [entry_b3_business_observed_12m]",
+          "format": "General",
+          "width": 26
+        },
+        {
+          "field": "exit_b3_business_observed_12m",
+          "label": "Exit b3 business observed 12m [exit_b3_business_observed_12m]",
+          "format": "General",
+          "width": 26
+        },
+        {
+          "field": "window_start",
+          "label": "Window start [window_start]",
+          "format": "yyyy-mm-dd",
+          "width": 26
+        },
+        {
+          "field": "window_end",
+          "label": "Window end [window_end]",
+          "format": "yyyy-mm-dd",
+          "width": 26
+        },
+        {
+          "field": "effective_start",
+          "label": "Effective start [effective_start]",
+          "format": "yyyy-mm-dd",
+          "width": 26
+        },
+        {
+          "field": "effective_end",
+          "label": "Effective end [effective_end]",
+          "format": "yyyy-mm-dd",
+          "width": 26
+        },
+        {
+          "field": "expected_sessions",
+          "label": "Expected sessions [expected_sessions]",
+          "format": "#,##0",
+          "width": 26
+        },
+        {
+          "field": "covered_sessions",
+          "label": "Covered sessions [covered_sessions]",
+          "format": "#,##0",
+          "width": 26
+        },
+        {
+          "field": "traded_sessions",
+          "label": "Traded sessions [traded_sessions]",
+          "format": "#,##0",
+          "width": 26
+        },
+        {
+          "field": "round7__revenue_quarter",
+          "label": "Round7  revenue quarter [round7__revenue_quarter]",
+          "format": "0.00",
+          "width": 26
+        },
+        {
+          "field": "round7__revenue_ttm",
+          "label": "Round7  revenue ttm [round7__revenue_ttm]",
+          "format": "0.00",
+          "width": 26
+        },
+        {
+          "field": "round7__ebit_quarter",
+          "label": "Round7  ebit quarter [round7__ebit_quarter]",
+          "format": "0.00",
+          "width": 26
+        },
+        {
+          "field": "round7__ebit_ttm",
+          "label": "Round7  ebit ttm [round7__ebit_ttm]",
+          "format": "0.00",
+          "width": 26
+        },
+        {
+          "field": "round7__cfo_quarter",
+          "label": "Round7  cfo quarter [round7__cfo_quarter]",
+          "format": "0.00",
+          "width": 26
+        },
+        {
+          "field": "round7__cfo_ttm",
+          "label": "Round7  cfo ttm [round7__cfo_ttm]",
+          "format": "0.00",
+          "width": 26
+        },
+        {
+          "field": "comparability_policy",
+          "label": "Comparability policy [comparability_policy]",
+          "format": "@",
+          "width": 26
+        },
+        {
+          "field": "comparability_policy_version",
+          "label": "Comparability policy version [comparability_policy_version]",
+          "format": "@",
+          "width": 26
+        },
+        {
+          "field": "comparability_policy_sha256",
+          "label": "Comparability policy sha256 [comparability_policy_sha256]",
+          "format": "@",
+          "width": 26
+        },
+        {
+          "field": "dda_estimated_quarter",
+          "label": "D&A selecionada para estimativa — trimestre (R$) [dda_estimated_quarter]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 30
+        },
+        {
+          "field": "dda_estimated_ttm",
+          "label": "D&A selecionada para estimativa — TTM (R$) [dda_estimated_ttm]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 30
+        },
+        {
+          "field": "ebitda_estimated_quarter",
+          "label": "EBITDA estimado — trimestre (R$) [ebitda_estimated_quarter]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 30
+        },
+        {
+          "field": "net_debt_ebitda_estimated_with_leases",
+          "label": "Dívida líquida com arrendamentos / EBITDA estimado [net_debt_ebitda_estimated_with_leases]",
+          "format": "0.00\" x\"",
+          "width": 30
+        },
+        {
+          "field": "net_debt_ebitda_estimated_without_leases",
+          "label": "Dívida líquida sem arrendamentos / EBITDA estimado [net_debt_ebitda_estimated_without_leases]",
+          "format": "0.00\" x\"",
+          "width": 30
+        },
+        {
+          "field": "revenue_ttm_yoy_panel",
+          "label": "Crescimento da receita TTM entre observações (painel) [revenue_ttm_yoy_panel]",
+          "format": "0.00%",
+          "width": 27
+        },
+        {
+          "field": "ebit_ttm_yoy_panel",
+          "label": "Crescimento do EBIT TTM entre observações (painel) [ebit_ttm_yoy_panel]",
+          "format": "0.00%",
+          "width": 27
+        },
+        {
+          "field": "net_income_total_ttm_yoy_panel",
+          "label": "Crescimento do lucro líquido total TTM entre observações (painel) [net_income_total_ttm_yoy_panel]",
+          "format": "0.00%",
+          "width": 27
+        },
+        {
+          "field": "cfo_ttm_yoy_panel",
+          "label": "Crescimento do FCO TTM entre observações (painel) [cfo_ttm_yoy_panel]",
+          "format": "0.00%",
+          "width": 27
+        },
+        {
+          "field": "knowledge_date_after_next_observation",
+          "label": "Valor disponível só após a observação seguinte?",
+          "format": "General",
+          "width": 26
+        },
+        {
+          "field": "core_internal_gap_count",
+          "label": "Lacunas internas na linha",
+          "format": "0",
+          "width": 18
+        },
+        {
+          "field": "revenue_quarter__gap",
+          "label": "Estado [revenue_quarter]",
+          "format": "@",
+          "width": 16
+        },
+        {
+          "field": "revenue_quarter__gap_cause",
+          "label": "Causa da ausência [revenue_quarter]",
+          "format": "@",
+          "width": 30
+        },
+        {
+          "field": "ebit_quarter__gap",
+          "label": "Estado [ebit_quarter]",
+          "format": "@",
+          "width": 16
+        },
+        {
+          "field": "ebit_quarter__gap_cause",
+          "label": "Causa da ausência [ebit_quarter]",
+          "format": "@",
+          "width": 30
+        },
+        {
+          "field": "net_income_total_quarter__gap",
+          "label": "Estado [net_income_total_quarter]",
+          "format": "@",
+          "width": 16
+        },
+        {
+          "field": "net_income_total_quarter__gap_cause",
+          "label": "Causa da ausência [net_income_total_quarter]",
+          "format": "@",
+          "width": 30
+        },
+        {
+          "field": "cfo_quarter__gap",
+          "label": "Estado [cfo_quarter]",
+          "format": "@",
+          "width": 16
+        },
+        {
+          "field": "cfo_quarter__gap_cause",
+          "label": "Causa da ausência [cfo_quarter]",
+          "format": "@",
+          "width": 30
+        },
+        {
+          "field": "revenue_ttm__gap",
+          "label": "Estado [revenue_ttm]",
+          "format": "@",
+          "width": 16
+        },
+        {
+          "field": "revenue_ttm__gap_cause",
+          "label": "Causa da ausência [revenue_ttm]",
+          "format": "@",
+          "width": 30
+        },
+        {
+          "field": "ebit_ttm__gap",
+          "label": "Estado [ebit_ttm]",
+          "format": "@",
+          "width": 16
+        },
+        {
+          "field": "ebit_ttm__gap_cause",
+          "label": "Causa da ausência [ebit_ttm]",
+          "format": "@",
+          "width": 30
+        },
+        {
+          "field": "net_income_total_ttm__gap",
+          "label": "Estado [net_income_total_ttm]",
+          "format": "@",
+          "width": 16
+        },
+        {
+          "field": "net_income_total_ttm__gap_cause",
+          "label": "Causa da ausência [net_income_total_ttm]",
+          "format": "@",
+          "width": 30
+        },
+        {
+          "field": "cfo_ttm__gap",
+          "label": "Estado [cfo_ttm]",
+          "format": "@",
+          "width": 16
+        },
+        {
+          "field": "cfo_ttm__gap_cause",
+          "label": "Causa da ausência [cfo_ttm]",
+          "format": "@",
+          "width": 30
+        },
+        {
+          "field": "revenue_ttm_yoy_panel__gap",
+          "label": "Estado [revenue_ttm_yoy_panel]",
+          "format": "@",
+          "width": 16
+        },
+        {
+          "field": "revenue_ttm_yoy_panel__gap_cause",
+          "label": "Causa da ausência [revenue_ttm_yoy_panel]",
+          "format": "@",
+          "width": 30
+        },
+        {
+          "field": "revenue_quarter_restated",
+          "label": "Receita do trimestre — reapresentado [revenue_quarter_restated]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "ebit_quarter_restated",
+          "label": "EBIT do trimestre — reapresentado [ebit_quarter_restated]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "net_income_total_quarter_restated",
+          "label": "Lucro líquido total do trimestre — reapresentado [net_income_total_quarter_restated]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "net_income_owners_quarter_restated",
+          "label": "Lucro da controladora do trimestre — reapresentado [net_income_owners_quarter_restated]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "cfo_quarter_restated",
+          "label": "FCO do trimestre — reapresentado [cfo_quarter_restated]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "revenue_ttm_restated",
+          "label": "Receita TTM — reapresentado [revenue_ttm_restated]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "ebit_ttm_restated",
+          "label": "EBIT TTM — reapresentado [ebit_ttm_restated]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "net_income_total_ttm_restated",
+          "label": "Lucro líquido total TTM — reapresentado [net_income_total_ttm_restated]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "net_income_owners_ttm_restated",
+          "label": "Lucro da controladora TTM — reapresentado [net_income_owners_ttm_restated]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "cfo_ttm_restated",
+          "label": "FCO TTM — reapresentado [cfo_ttm_restated]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "revenue_ttm_yoy_restated",
+          "label": "Crescimento da receita no corte (base verificada) — reapresentado [revenue_ttm_yoy_restated]",
+          "format": "0.00%",
+          "width": 27
+        },
+        {
+          "field": "revenue_ttm_yoy_panel_restated",
+          "label": "Crescimento da receita entre observações — reapresentado [revenue_ttm_yoy_panel_restated]",
+          "format": "0.00%",
+          "width": 27
+        },
+        {
+          "field": "assets_restated",
+          "label": "Ativo total — reapresentado [assets_restated]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "equity_total_restated",
+          "label": "Patrimônio líquido total — reapresentado [equity_total_restated]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "financial_debt_identified_restated",
+          "label": "Dívida financeira identificada — reapresentado [financial_debt_identified_restated]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "net_debt_identified_restated",
+          "label": "Dívida líquida identificada — reapresentado [net_debt_identified_restated]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "ebitda_ttm_restated",
+          "label": "EBITDA TTM — reapresentado [ebitda_ttm_restated]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "ebitda_estimated_ttm_restated",
+          "label": "EBITDA estimado TTM — reapresentado [ebitda_estimated_ttm_restated]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "capex_ttm_restated",
+          "label": "Capex TTM — reapresentado [capex_ttm_restated]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "fcf_ttm_restated",
+          "label": "FCL TTM — reapresentado [fcf_ttm_restated]",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "net_income_owners_icpc09_quarter",
+          "label": "Lucro da controladora pelo lucro individual (ICPC 09) — trimestre",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "net_income_owners_icpc09_ttm",
+          "label": "Lucro da controladora pelo lucro individual (ICPC 09) — TTM",
+          "format": "#,##0.00;[Red](#,##0.00)",
+          "width": 27
+        },
+        {
+          "field": "icpc09_agreement_quarter",
+          "label": "ICPC 09 x oficial — trimestre",
+          "format": "@",
+          "width": 16
+        },
+        {
+          "field": "icpc09_agreement_ttm",
+          "label": "ICPC 09 x oficial — TTM",
+          "format": "@",
+          "width": 16
+        },
+        {
+          "field": "revenue_ttm_yoy_panel_restated__basis_alert",
+          "label": "Alerta de base [revenue_ttm_yoy_panel_restated]",
+          "format": "@",
+          "width": 30
+        },
+        {
+          "field": "revenue_ttm_yoy_single_basis",
+          "label": "Crescimento da receita em base única [revenue_ttm_yoy_single_basis]",
+          "format": "0.00%",
+          "width": 22
+        },
+        {
+          "field": "revenue_ttm_yoy_single_basis__basis",
+          "label": "Base usada [revenue_ttm_yoy_single_basis]",
+          "format": "@",
+          "width": 20
+        },
+        {
+          "field": "revenue_ttm_yoy_single_basis__fallback_reason",
+          "label": "Por que não o reapresentado [revenue_ttm_yoy_single_basis]",
+          "format": "@",
+          "width": 30
+        },
+        {
+          "field": "revenue_ttm_yoy_panel__prior_restated",
+          "label": "Ano anterior reapresentado depois? [revenue_ttm_yoy_panel]",
+          "format": "General",
+          "width": 22
+        },
+        {
+          "field": "revenue_ttm_yoy_panel__prior_restatement_pct",
+          "label": "Tamanho da reapresentação do ano anterior [revenue_ttm_yoy_panel]",
+          "format": "0.00%",
+          "width": 22
+        },
+        {
+          "field": "ebit_ttm_yoy_panel__prior_restated",
+          "label": "Ano anterior reapresentado depois? [ebit_ttm_yoy_panel]",
+          "format": "General",
+          "width": 22
+        },
+        {
+          "field": "ebit_ttm_yoy_panel__prior_restatement_pct",
+          "label": "Tamanho da reapresentação do ano anterior [ebit_ttm_yoy_panel]",
+          "format": "0.00%",
+          "width": 22
+        },
+        {
+          "field": "net_income_total_ttm_yoy_panel__prior_restated",
+          "label": "Ano anterior reapresentado depois? [net_income_total_ttm_yoy_panel]",
+          "format": "General",
+          "width": 22
+        },
+        {
+          "field": "net_income_total_ttm_yoy_panel__prior_restatement_pct",
+          "label": "Tamanho da reapresentação do ano anterior [net_income_total_ttm_yoy_panel]",
+          "format": "0.00%",
+          "width": 22
+        },
+        {
+          "field": "cfo_ttm_yoy_panel__prior_restated",
+          "label": "Ano anterior reapresentado depois? [cfo_ttm_yoy_panel]",
+          "format": "General",
+          "width": 22
+        },
+        {
+          "field": "cfo_ttm_yoy_panel__prior_restatement_pct",
+          "label": "Tamanho da reapresentação do ano anterior [cfo_ttm_yoy_panel]",
+          "format": "0.00%",
+          "width": 22
+        }
+      ],
+      "keys": [
+        "company_id",
+        "reference_date"
+      ],
+      "freeze_columns": 3,
+      "header_height": 72,
+      "wrap": false,
+      "row_height": 90
+    },
+    {
+      "name": "Dicionário",
+      "source": "../v10b_20260930/dicionario.parquet",
+      "columns": [
+        {
+          "field": "variable",
+          "label": "Variável técnica",
+          "format": "@",
+          "width": 40
+        },
+        {
+          "field": "label",
+          "label": "Rótulo em português",
+          "format": "@",
+          "width": 40
+        },
+        {
+          "field": "period",
+          "label": "Janela",
+          "format": "@",
+          "width": 40
+        },
+        {
+          "field": "unit",
+          "label": "Unidade",
+          "format": "@",
+          "width": 40
+        },
+        {
+          "field": "definition",
+          "label": "Definição",
+          "format": "@",
+          "width": 90
+        },
+        {
+          "field": "formula",
+          "label": "Fórmula",
+          "format": "@",
+          "width": 90
+        },
+        {
+          "field": "restriction_note",
+          "label": "Escopo, hipóteses e restrições",
+          "width": 85,
+          "format": "@"
+        },
+        {
+          "field": "alias_of",
+          "label": "Alias de (mesmo conceito)",
+          "width": 35,
+          "format": "@"
+        }
+      ],
+      "keys": [
+        "variable"
+      ],
+      "freeze_columns": 2,
+      "header_height": 72,
+      "wrap": true,
+      "row_height": 110
+    },
+    {
+      "name": "Cobertura",
+      "source": "../v10b_20260930/cobertura_variavel.parquet",
+      "columns": [
+        {
+          "field": "variable",
+          "label": "Variável técnica",
+          "format": "@",
+          "width": 40
+        },
+        {
+          "field": "observations",
+          "label": "Observações",
+          "format": "#,##0",
+          "width": 24
+        },
+        {
+          "field": "available",
+          "label": "Valores disponíveis",
+          "format": "#,##0",
+          "width": 24
+        },
+        {
+          "field": "companies_with_value",
+          "label": "Companhias com valor",
+          "format": "#,##0",
+          "width": 24
+        },
+        {
+          "field": "known_at_cutoff",
+          "label": "Valores disponíveis no corte original",
+          "format": "#,##0",
+          "width": 24
+        },
+        {
+          "field": "scenario",
+          "label": "Cenário",
+          "format": "@",
+          "width": 40
+        }
+      ],
+      "keys": [],
+      "freeze_columns": 2,
+      "header_height": 72,
+      "wrap": false,
+      "row_height": 90
+    },
+    {
+      "name": "Empresas",
+      "source": "..\\..\\audits\\continuidade_fundamentos_B_20260918\\excel_aux_mestrado\\empresas_mestrado.parquet",
+      "columns": [
+        {
+          "field": "name",
+          "label": "Companhia",
+          "format": "@",
+          "width": 40
+        },
+        {
+          "field": "company_id",
+          "label": "Identificador da companhia",
+          "format": "@",
+          "width": 40
+        },
+        {
+          "field": "ticker",
+          "label": "Ticker",
+          "format": "@",
+          "width": 40
+        },
+        {
+          "field": "codigo_cvm",
+          "label": "Codigo cvm",
+          "format": "@",
+          "width": 40
+        },
+        {
+          "field": "cnpj",
+          "label": "Cnpj",
+          "format": "@",
+          "width": 40
+        },
+        {
+          "field": "sector",
+          "label": "Sector",
+          "format": "@",
+          "width": 40
+        },
+        {
+          "field": "situacao",
+          "label": "Situacao",
+          "format": "@",
+          "width": 40
+        },
+        {
+          "field": "observations",
+          "label": "Observações",
+          "format": "#,##0",
+          "width": 24
+        }
+      ],
+      "keys": [
+        "company_id"
+      ],
+      "freeze_columns": 2,
+      "header_height": 72,
+      "wrap": false,
+      "row_height": 90
+    },
+    {
+      "name": "Lacunas",
+      "source": "../v10b_20260930/lacunas_taxonomia.parquet",
+      "columns": [
+        {
+          "field": "variable",
+          "label": "Variável",
+          "format": "@",
+          "width": 30
+        },
+        {
+          "field": "gap_state",
+          "label": "Estado",
+          "format": "@",
+          "width": 12
+        },
+        {
+          "field": "primary_cause",
+          "label": "Causa principal",
+          "format": "@",
+          "width": 38
+        },
+        {
+          "field": "quarter",
+          "label": "Trimestre",
+          "format": "0",
+          "width": 10
+        },
+        {
+          "field": "cells",
+          "label": "Células",
+          "format": "0",
+          "width": 10
+        },
+        {
+          "field": "companies",
+          "label": "Companhias",
+          "format": "0",
+          "width": 12
+        }
+      ]
+    },
+    {
+      "name": "Comparação",
+      "source": "../v10b_20260930/comparacao_v9.parquet",
+      "columns": [
+        {
+          "field": "scenario",
+          "label": "Cenário",
+          "format": "@",
+          "width": 26
+        },
+        {
+          "field": "variable",
+          "label": "Variável",
+          "format": "@",
+          "width": 34
+        },
+        {
+          "field": "available_v9",
+          "label": "Disponíveis v9",
+          "format": "0",
+          "width": 14
+        },
+        {
+          "field": "available_v10a",
+          "label": "Disponíveis v10a",
+          "format": "0",
+          "width": 15
+        },
+        {
+          "field": "available",
+          "label": "Disponíveis v10b",
+          "format": "0",
+          "width": 15
+        },
+        {
+          "field": "ganho",
+          "label": "Ganho sobre v9",
+          "format": "0",
+          "width": 14
+        },
+        {
+          "field": "lacunas_internas_v9",
+          "label": "Lacunas internas v9",
+          "format": "0",
+          "width": 18
+        },
+        {
+          "field": "lacunas_internas_v10a",
+          "label": "Lacunas internas v10a",
+          "format": "0",
+          "width": 19
+        },
+        {
+          "field": "lacunas_internas_v10b",
+          "label": "Lacunas internas v10b",
+          "format": "0",
+          "width": 19
+        }
+      ]
+    },
+    {
+      "name": "PIT x reapresentado",
+      "source": "pit_vs_reapresentado_resumo.parquet",
+      "columns": [
+        {
+          "field": "variable",
+          "label": "variable",
+          "format": "@",
+          "width": 22
+        },
+        {
+          "field": "igual",
+          "label": "igual",
+          "format": "0",
+          "width": 22
+        },
+        {
+          "field": "reapresentado",
+          "label": "reapresentado",
+          "format": "0",
+          "width": 22
+        },
+        {
+          "field": "so_pit",
+          "label": "so pit",
+          "format": "0",
+          "width": 22
+        },
+        {
+          "field": "so_reapresentado",
+          "label": "so reapresentado",
+          "format": "0",
+          "width": 22
+        },
+        {
+          "field": "ambos_nulos",
+          "label": "ambos nulos",
+          "format": "0",
+          "width": 22
+        },
+        {
+          "field": "mediana_diferenca_relativa",
+          "label": "mediana diferenca relativa",
+          "format": "0.0%",
+          "width": 22
+        },
+        {
+          "field": "lacunas_internas_pit",
+          "label": "lacunas internas pit",
+          "format": "0",
+          "width": 22
+        },
+        {
+          "field": "lacunas_internas_reapresentado",
+          "label": "lacunas internas reapresentado",
+          "format": "0",
+          "width": 22
+        },
+        {
+          "field": "disponiveis_pit",
+          "label": "disponiveis pit",
+          "format": "0",
+          "width": 22
+        },
+        {
+          "field": "disponiveis_reapresentado",
+          "label": "disponiveis reapresentado",
+          "format": "0",
+          "width": 22
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,330 @@
+{
+  "companhias": [
+    "BR_CVM_001970",
+    "BR_CVM_013412",
+    "BR_CVM_019917",
+    "BR_CVM_020265",
+    "BR_CVM_022772",
+    "BR_CVM_024252",
+    "BR_CVM_025011",
+    "BR_CVM_025070",
+    "BR_CVM_025135",
+    "BR_CVM_025496",
+    "BR_CVM_025640",
+    "BR_CVM_025682",
+    "BR_CVM_025690",
+    "BR_CVM_025712",
+    "BR_CVM_025747",
+    "BR_CVM_025780",
+    "BR_CVM_025836",
+    "BR_CVM_025879",
+    "BR_CVM_025895",
+    "BR_CVM_025917",
+    "BR_CVM_025950",
+    "BR_CVM_025984",
+    "BR_CVM_026000",
+    "BR_CVM_026026",
+    "BR_CVM_026050",
+    "BR_CVM_026069",
+    "BR_CVM_026077",
+    "BR_CVM_026093",
+    "BR_CVM_026123",
+    "BR_CVM_026247",
+    "BR_CVM_026441",
+    "BR_CVM_026620"
+  ],
+  "conferencia": {
+    "dfp_2011.parquet": {
+      "linhas": 5988,
+      "identicas": true
+    },
+    "dfp_2012.parquet": {
+      "linhas": 5964,
+      "identicas": true
+    },
+    "dfp_2013.parquet": {
+      "linhas": 5902,
+      "identicas": true
+    },
+    "dfp_2014.parquet": {
+      "linhas": 5794,
+      "identicas": true
+    },
+    "dfp_2015.parquet": {
+      "linhas": 5834,
+      "identicas": true
+    },
+    "dfp_2016.parquet": {
+      "linhas": 5886,
+      "identicas": true
+    },
+    "dfp_2017.parquet": {
+      "linhas": 5910,
+      "identicas": true
+    },
+    "dfp_2018.parquet": {
+      "linhas": 5850,
+      "identicas": true
+    },
+    "dfp_2019.parquet": {
+      "linhas": 5964,
+      "identicas": true
+    },
+    "dfp_2020.parquet": {
+      "linhas": 6050,
+      "identicas": true
+    },
+    "dfp_2021.parquet": {
+      "linhas": 6110,
+      "identicas": true
+    },
+    "dfp_2022.parquet": {
+      "linhas": 5936,
+      "identicas": true
+    },
+    "dfp_2023.parquet": {
+      "linhas": 5968,
+      "identicas": true
+    },
+    "dfp_2024.parquet": {
+      "linhas": 6020,
+      "identicas": true
+    },
+    "dfp_2025.parquet": {
+      "linhas": 5080,
+      "identicas": true
+    },
+    "itr_2011.parquet": {
+      "linhas": 18092,
+      "identicas": true
+    },
+    "itr_2012.parquet": {
+      "linhas": 18414,
+      "identicas": true
+    },
+    "itr_2013.parquet": {
+      "linhas": 18536,
+      "identicas": true
+    },
+    "itr_2014.parquet": {
+      "linhas": 17984,
+      "identicas": true
+    },
+    "itr_2015.parquet": {
+      "linhas": 18238,
+      "identicas": true
+    },
+    "itr_2016.parquet": {
+      "linhas": 18068,
+      "identicas": true
+    },
+    "itr_2017.parquet": {
+      "linhas": 18008,
+      "identicas": true
+    },
+    "itr_2018.parquet": {
+      "linhas": 16904,
+      "identicas": true
+    },
+    "itr_2019.parquet": {
+      "linhas": 17886,
+      "identicas": true
+    },
+    "itr_2020.parquet": {
+      "linhas": 18218,
+      "identicas": true
+    },
+    "itr_2021.parquet": {
+      "linhas": 18012,
+      "identicas": true
+    },
+    "itr_2022.parquet": {
+      "linhas": 15226,
+      "identicas": true
+    },
+    "itr_2023.parquet": {
+      "linhas": 15406,
+      "identicas": true
+    },
+    "itr_2024.parquet": {
+      "linhas": 18516,
+      "identicas": true
+    },
+    "itr_2025.parquet": {
+      "linhas": 18302,
+      "identicas": true
+    },
+    "dfp_2010.parquet": {
+      "linhas": 5854,
+      "identicas": true
+    },
+    "itr_2026.parquet": {
+      "linhas": 10152,
+      "identicas": true
+    }
+  },
+  "arquivos": {
+    "data\\research\\round3\\raw\\dfp_cia_aberta_2011.zip": "858423fba40124d7a30abea4e70248f7251e1d2c792e9fcece5a57afd3115f34",
+    "data\\research\\round3\\raw\\dfp_cia_aberta_2012.zip": "3aff7a726d324d29924887eed45bbc58bc30b66cd9079bafe701d55efdfe0849",
+    "data\\research\\round3\\raw\\dfp_cia_aberta_2013.zip": "ef379ac9aab9567434ca6d36053d8bd1f0a2a47a0c65a2e1d218259da530e224",
+    "data\\research\\round3\\raw\\dfp_cia_aberta_2014.zip": "b8795dba134754475a485c0f88b6542face6613bb418d261caa011d90e032f28",
+    "data\\research\\round3\\raw\\dfp_cia_aberta_2015.zip": "39a7001be9eaa91a6acc83831c816794df4f92441d7702b80da6c4b234352b4e",
+    "data\\research\\round3\\raw\\dfp_cia_aberta_2016.zip": "772f06a73c5fe80534b61365ea5d03f9d8fcce21b87823bd5c9d48699bcf71d5",
+    "data\\research\\round3\\raw\\dfp_cia_aberta_2017.zip": "1ff8185d61759e49b406c55c5d0b593587c2e76e9032c95f836f7fea02fc9d58",
+    "data\\research\\round3\\raw\\dfp_cia_aberta_2018.zip": "280dcf5acd7bdb529acc186c9a1195092a1e06cf1e33ddcdca0b11c31261296f",
+    "data\\research\\round3\\raw\\dfp_cia_aberta_2019.zip": "bc82a1162b44686e8953b521e3424a5938b6661ff4655f832db4ea9488296a0d",
+    "data\\raw\\cvm\\dfp\\dfp_cia_aberta_2020.zip": "8fb97d1887aed1e1e2d85e54cb133baf9f65b9f46f60fa8720f09c1f7a74362e",
+    "data\\research\\round3\\raw\\dfp_cia_aberta_2021.zip": "64b8693b709538a0357c5179ae02231cb380d0000956ee57a873a21d4efda2e4",
+    "data\\research\\round3\\raw\\dfp_cia_aberta_2022.zip": "0938723d8459507c8d31ce84cdc958b175ea019249d437145975f2bd22543932",
+    "data\\raw\\cvm\\dfp\\dfp_cia_aberta_2023.zip": "d7ecbeb48b132d9e7480236d410d3587f4bd15efdf738e0b857647e178d3a261",
+    "data\\research\\round3\\raw\\dfp_cia_aberta_2024.zip": "0dd854dc8766f0c6d13d876316e3583a14779388c3ba214e276b057cef43f0bb",
+    "data\\research\\round3\\raw\\dfp_cia_aberta_2025.zip": "37b26bb7ee8354f3f25abb66ae00a75bc98115cce5c5dcf6decce0990b1e520e",
+    "data\\research\\round3\\raw\\itr_cia_aberta_2011.zip": "11f0d8cc47bad618a6e705a4615f8444d652967cc210dd29af8d18cad11b2a9a",
+    "data\\research\\round3\\raw\\itr_cia_aberta_2012.zip": "f1d642a1a644e2528ae96c7963e6319a87537d083d003f965cee637ff9d39842",
+    "data\\research\\round3\\raw\\itr_cia_aberta_2013.zip": "a336c9d5d5f2e4650bf2c16a80600daf3a423d7bbcd594f1d8dd94bf12f148ea",
+    "data\\research\\round3\\raw\\itr_cia_aberta_2014.zip": "c10271ea978a7da9c0fb2ef57d6b485dc9eb8032c0634479d8f4afa90ba0ead9",
+    "data\\research\\round3\\raw\\itr_cia_aberta_2015.zip": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
+    "data\\research\\round3\\raw\\itr_cia_aberta_2016.zip": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
+    "data\\research\\round3\\raw\\itr_cia_aberta_2017.zip": "f2e626260461ec4e04614d32212ca8dc5a1be7c5b56c261343eb8866c9ed5f26",
+    "data\\research\\round3\\raw\\itr_cia_aberta_2018.zip": "a551278c83e5c0584edd2a29b6035e34e833176176827e3f04a28f8373df536b",
+    "data\\research\\round3\\raw\\itr_cia_aberta_2019.zip": "dbfe1e32296563a9efdcb993ed5811876e3d50b778bc547fe004af15b9a75021",
+    "data\\raw\\cvm\\itr\\itr_cia_aberta_2020.zip": "4ca11b431eb21aa98f813a3c18086ca600f234f5eb0dcec0c51a8641fccbca0a",
+    "data\\research\\round3\\raw\\itr_cia_aberta_2021.zip": "c8723d5ccd4a6e99e9bc1566f2a558139cee1c2d96e4b940c4bcbedcb46a173a",
+    "data\\research\\round3\\raw\\itr_cia_aberta_2022.zip": "f12fabc4842f57f894e339f0e8d8d7a7d5beffecff3cc752b1fdf2d2028ba604",
+    "data\\raw\\cvm\\itr\\itr_cia_aberta_2023.zip": "44e00d81aba47d2a4872f88811d8724d987c91a9e497fc177ba2ba5f3a24abcf",
+    "data\\research\\round3\\raw\\itr_cia_aberta_2024.zip": "5082a00a99a2779e2d61e5bfc6c70393d4c6b321468bd54843b71be90b627719",
+    "data\\research\\round3\\raw\\itr_cia_aberta_2025.zip": "1eecb6aeccf0333bd8cdf67ea98ee23a4f484dc772b4eed2ccbf12e517b36386",
+    "data\\raw\\cvm\\dfp\\dfp_cia_aberta_2010.zip": "c6a9c95c2510e8a71bb583084492e9c52c3f423a3be56f1c5d2dd4f6960677ff",
+    "data\\raw\\cvm\\itr\\itr_cia_aberta_2026.zip": "8d055a5ab316a47dba67d306ab4742b643810b14beb783192c3ed5edb329c23b"
+  },
+  "linhas": {
+    "dfp_2011.parquet": {
+      "linhas": 7063,
+      "companhias": 5
+    },
+    "dfp_2012.parquet": {
+      "linhas": 8620,
+      "companhias": 5
+    },
+    "dfp_2013.parquet": {
+      "linhas": 8702,
+      "companhias": 5
+    },
+    "dfp_2014.parquet": {
+      "linhas": 8790,
+      "companhias": 5
+    },
+    "dfp_2015.parquet": {
+      "linhas": 8988,
+      "companhias": 5
+    },
+    "dfp_2016.parquet": {
+      "linhas": 866,
+      "companhias": 1
+    },
+    "dfp_2017.parquet": {
+      "linhas": 2004,
+      "companhias": 1
+    },
+    "dfp_2018.parquet": {
+      "linhas": 3046,
+      "companhias": 2
+    },
+    "dfp_2019.parquet": {
+      "linhas": 7750,
+      "companhias": 5
+    },
+    "dfp_2020.parquet": {
+      "linhas": 42740,
+      "companhias": 23
+    },
+    "dfp_2021.parquet": {
+      "linhas": 53118,
+      "companhias": 26
+    },
+    "dfp_2022.parquet": {
+      "linhas": 57416,
+      "companhias": 26
+    },
+    "dfp_2023.parquet": {
+      "linhas": 52722,
+      "companhias": 25
+    },
+    "dfp_2024.parquet": {
+      "linhas": 53308,
+      "companhias": 24
+    },
+    "dfp_2025.parquet": {
+      "linhas": 50018,
+      "companhias": 22
+    },
+    "itr_2011.parquet": {
+      "linhas": 20076,
+      "companhias": 4
+    },
+    "itr_2012.parquet": {
+      "linhas": 26204,
+      "companhias": 5
+    },
+    "itr_2013.parquet": {
+      "linhas": 26860,
+      "companhias": 5
+    },
+    "itr_2014.parquet": {
+      "linhas": 26948,
+      "companhias": 5
+    },
+    "itr_2015.parquet": {
+      "linhas": 27390,
+      "companhias": 5
+    },
+    "itr_2016.parquet": {
+      "linhas": 12554,
+      "companhias": 4
+    },
+    "itr_2017.parquet": {
+      "linhas": 3890,
+      "companhias": 1
+    },
+    "itr_2018.parquet": {
+      "linhas": 5810,
+      "companhias": 1
+    },
+    "itr_2019.parquet": {
+      "linhas": 9148,
+      "companhias": 2
+    },
+    "itr_2020.parquet": {
+      "linhas": 37748,
+      "companhias": 7
+    },
+    "itr_2021.parquet": {
+      "linhas": 155310,
+      "companhias": 27
+    },
+    "itr_2022.parquet": {
+      "linhas": 166456,
+      "companhias": 26
+    },
+    "itr_2023.parquet": {
+      "linhas": 163130,
+      "companhias": 26
+    },
+    "itr_2024.parquet": {
+      "linhas": 157900,
+      "companhias": 25
+    },
+    "itr_2025.parquet": {
+      "linhas": 155956,
+      "companhias": 24
+    },
+    "dfp_2010.parquet": {
+      "linhas": 6320,
+      "companhias": 4
+    },
+    "itr_2026.parquet": {
+      "linhas": 90466,
+      "companhias": 22
+    }
+  }
+}

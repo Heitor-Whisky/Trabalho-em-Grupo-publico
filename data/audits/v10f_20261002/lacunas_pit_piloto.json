@@ -1,0 +1,4 @@
+{
+  "partitions": "pit_piloto/reintegrado/partitions",
+  "documents": "documents_v10f.parquet"
+}

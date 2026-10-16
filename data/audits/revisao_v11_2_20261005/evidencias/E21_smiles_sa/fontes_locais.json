@@ -1,0 +1,122 @@
+[
+ {
+  "arquivo": "data/audits/revisao_v11_20261004/evidencias/E11_universo_cadastro_hbts/fontes/cad_cia_aberta_20261004.csv",
+  "sha256": "872223026e2f1053f51ed58cbdd9246e73fec09d3f22320d55a607b9f1fa4ec0",
+  "bytes": 1493833
+ },
+ {
+  "arquivo": "data/research/cotahist_vista_v11_20261004/manifest.json",
+  "sha256": "007f9f63181a438bd1b6e3f7e329313e4ecb0fe1ddd99b26eb4a89009f05c724",
+  "bytes": 4447
+ },
+ {
+  "arquivo": "data/audits/formacao_v11_1_20261004/candidatos_formacao_v11_1.csv",
+  "sha256": "28bb4b62e483543475052c7b135c2ee2f329f12e190bbb88fee57c793a85b236",
+  "bytes": 109593
+ },
+ {
+  "arquivo": "data/audits/formacao_v11_20261004/candidatos/descartados_v11.csv",
+  "sha256": "0d36ad6c67e90e4297c794a44a266c6c4f3ade28406f4ecc324773f9eba4c08d",
+  "bytes": 559
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_1_20261004/base_principal.parquet",
+  "sha256": "b0fd166bd91981360397fd4f7514e383c791a083af1dc5081fb1f809cf078064",
+  "bytes": 4138633
+ },
+ {
+  "arquivo": "data/research/serie_b3_20261002/series_b3.parquet",
+  "sha256": "5113dbeb3ea11aa1a7880b99486bc78a964028daed730f7c64ab8290ae622246",
+  "bytes": 23446033
+ },
+ {
+  "arquivo": "data/research/serie_b3_fictor_v11_20261004/series_b3.parquet",
+  "sha256": "8a689e1dab4e649755a09519d017fe8be6dc26d3ecdcc59928fe60384e732db5",
+  "bytes": 64793
+ },
+ {
+  "arquivo": "data/research/serie_b3_recuperadas_20261003/series_b3.parquet",
+  "sha256": "2488527cb4c8b29664d064271ca8f23a2791977cb05d93cde75f3fe3c056860b",
+  "bytes": 4141321
+ },
+ {
+  "arquivo": "data/research/serie_b3_sucessoes_v11_20261004/series_b3.parquet",
+  "sha256": "e0afa6c9967e1ff88bd1b8836c641100f6eb72738499f143ffa93a2e6040b400",
+  "bytes": 211888
+ },
+ {
+  "arquivo": "data/research/serie_b3_v11_20261004/series_b3.parquet",
+  "sha256": "4ab8f5e2433daec324f5be922fc267f47a666b1a36084a086ba2e77d0402c6c3",
+  "bytes": 972241
+ },
+ {
+  "arquivo": "data/research/round3/raw/dfp_cia_aberta_2011.zip",
+  "sha256": "858423fba40124d7a30abea4e70248f7251e1d2c792e9fcece5a57afd3115f34",
+  "bytes": 9225478
+ },
+ {
+  "arquivo": "data/research/round3/raw/dfp_cia_aberta_2012.zip",
+  "sha256": "3aff7a726d324d29924887eed45bbc58bc30b66cd9079bafe701d55efdfe0849",
+  "bytes": 9201737
+ },
+ {
+  "arquivo": "data/research/round3/raw/dfp_cia_aberta_2013.zip",
+  "sha256": "ef379ac9aab9567434ca6d36053d8bd1f0a2a47a0c65a2e1d218259da530e224",
+  "bytes": 9171449
+ },
+ {
+  "arquivo": "data/research/round3/raw/dfp_cia_aberta_2014.zip",
+  "sha256": "b8795dba134754475a485c0f88b6542face6613bb418d261caa011d90e032f28",
+  "bytes": 9079931
+ },
+ {
+  "arquivo": "data/research/round3/raw/dfp_cia_aberta_2015.zip",
+  "sha256": "39a7001be9eaa91a6acc83831c816794df4f92441d7702b80da6c4b234352b4e",
+  "bytes": 8987623
+ },
+ {
+  "arquivo": "data/research/round3/raw/dfp_cia_aberta_2016.zip",
+  "sha256": "772f06a73c5fe80534b61365ea5d03f9d8fcce21b87823bd5c9d48699bcf71d5",
+  "bytes": 9832691
+ },
+ {
+  "arquivo": "data/research/round3/raw/dfp_cia_aberta_2017.zip",
+  "sha256": "1ff8185d61759e49b406c55c5d0b593587c2e76e9032c95f836f7fea02fc9d58",
+  "bytes": 10150935
+ },
+ {
+  "arquivo": "data/research/round3/raw/itr_cia_aberta_2011.zip",
+  "sha256": "11f0d8cc47bad618a6e705a4615f8444d652967cc210dd29af8d18cad11b2a9a",
+  "bytes": 24581120
+ },
+ {
+  "arquivo": "data/research/round3/raw/itr_cia_aberta_2012.zip",
+  "sha256": "f1d642a1a644e2528ae96c7963e6319a87537d083d003f965cee637ff9d39842",
+  "bytes": 24650791
+ },
+ {
+  "arquivo": "data/research/round3/raw/itr_cia_aberta_2013.zip",
+  "sha256": "a336c9d5d5f2e4650bf2c16a80600daf3a423d7bbcd594f1d8dd94bf12f148ea",
+  "bytes": 24514311
+ },
+ {
+  "arquivo": "data/research/round3/raw/itr_cia_aberta_2014.zip",
+  "sha256": "c10271ea978a7da9c0fb2ef57d6b485dc9eb8032c0634479d8f4afa90ba0ead9",
+  "bytes": 24468760
+ },
+ {
+  "arquivo": "data/research/round3/raw/itr_cia_aberta_2015.zip",
+  "sha256": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
+  "bytes": 24295580
+ },
+ {
+  "arquivo": "data/research/round3/raw/itr_cia_aberta_2016.zip",
+  "sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
+  "bytes": 23803768
+ },
+ {
+  "arquivo": "data/research/round3/raw/itr_cia_aberta_2017.zip",
+  "sha256": "f2e626260461ec4e04614d32212ca8dc5a1be7c5b56c261343eb8866c9ed5f26",
+  "bytes": 24127956
+ }
+]

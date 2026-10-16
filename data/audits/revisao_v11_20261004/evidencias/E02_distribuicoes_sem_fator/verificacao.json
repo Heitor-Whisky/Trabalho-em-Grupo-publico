@@ -1,0 +1,170 @@
+{
+ "tema": "E02_distribuicoes_sem_fator",
+ "verificador": "verificação adversarial independente (04/10/2026)",
+ "itens": [
+  {
+   "id": "E02-01",
+   "veredito": "confirmado",
+   "decisao_final": "corrigir",
+   "valor_final": "-6,645057 % (PCAR3, formação 30/06/2023; v9 -81,847651 %)",
+   "motivo": "Fonte primária: FR de 08/08/2023 (índice IPE da CVM: entrega em 08/08/2023). Diz 4 ações do Éxito por ação do GPA, na forma de 1 BDR (= 4 ações) para cada ação PCAR3. Data de corte 22/08, ex 23/08, crédito 25/08/2023, código EXCO. Recálculo independente na COTAHIST: PCAR3 18,51 (03/07/2023) e 3,36 (02/10/2023). EXCO32 fechou a 13,92 na saída, com 6.229 negócios e R$ 5,87 mi. (3,36 + 13,92) / 18,51 - 1 = -6,645 %. O dist_number da PCAR3 só muda em 23/08 (166→167; -66,6 % no dia). O do EXCO32 fica em 100 nos 28 pregões. Nenhum provento em dinheiro da PCAR na janela (B3). A v9 é igual ao bruto 3,36/18,51 - 1: o fator diário do Yahoo no dia ex é 1,000, ou seja, o evento foi ignorado. Retorno conhecido em 02/10/2023. Ressalva de convenção (ver lacunas): pela fórmula da série do projeto, g = P/(P_ant - D), seria -32,70 %; reinvestindo no fechamento ex, -42,14 %. Todas as convenções refutam a v9."
+  },
+  {
+   "id": "E02-02",
+   "veredito": "confirmado",
+   "decisao_final": "corrigir",
+   "valor_final": "-18,580098 % (VAMO3, formação 30/09/2024; v9 -25,348218 %)",
+   "motivo": "Fontes: FR e AV de 30/11/2024 (a entrega no sábado foi confirmada no IPE) e de 03/12/2024. Eles trazem 0,86845811 AMOB3 de dividendo in natura mais 0,28290555 AMOB3 da cisão, total 1,15136366. Corte 13/12, início da negociação 16/12, crédito 18/12/2024. Conferência: 1.081.032.537 × 1,15136366 = 1.244.661.578, contra 1.244.661.577 informadas. A B3 registra só a parcela da cisão (28,290555 %). JCP de 0,268262046 com data com 29/11/2024. COTAHIST: 6,46 → 4,60. AMOB3 fechou a 0,34 em 02/01/2025, com 37.134 negócios e R$ 8,94 mi, e dist_number 100 nos 10 pregões. (4,60 + 1,15136366 × 0,34 + 0,268262) / 6,46 - 1 = -18,580 %. O fator do Yahoo na janela (1,0484) só cobre o JCP. Faixa entre convenções: -17,08 a -18,58 %. A AMOB3 oscilou entre 0,34 e 0,50 nos 10 pregões."
+  },
+  {
+   "id": "E02-03",
+   "veredito": "confirmado",
+   "decisao_final": "corrigir",
+   "valor_final": "+105,102041 % (AZEV3, formação 31/12/2024; v9 -5,102041 %)",
+   "motivo": "Fonte: FR de 30/01/2025, que diz 'para cada 1 ação ordinária e/ou preferencial ..., 1 ação ordinária de emissão da AZTE'. O AV de 11/02/2025 traz o cronograma: corte 13/02, ex e início da AZTE3 em 14/02, crédito em 18/02/2025. O número de ações da AZEV não muda. COTAHIST: AZEV3 0,98 → 0,93. AZTE3 fechou a 1,08 em 31/03/2025, com 1.072 negócios e R$ 3,10 mi, e dist_number 100. (0,93 + 1,08) / 0,98 - 1 = +105,10 %. A v9 é igual ao bruto 0,93/0,98 - 1, ou seja, Yahoo ignorou o evento. É o item mais sensível à convenção: +100,47 % reinvestindo no fechamento ex e +160,50 % pela fórmula do projeto (D = 0,89 contra P_ant = 1,40). O sentido da correção vale em qualquer convenção."
+  },
+  {
+   "id": "E02-04",
+   "veredito": "confirmado",
+   "decisao_final": "corrigir",
+   "valor_final": "+22,123731 % (AXIA3, formação 30/09/2025; v9 -2,392680 %)",
+   "motivo": "Fontes: FR de 08/12/2025 e FR de 19/12/2025. Trazem 0,2628378881074 PNC para cada ação ON, PNA ou PNB, com corte 19/12, ex 22/12 e entrega 26/12/2025, ticker AXIA7. O resgate das PNR (R$ 1,2994705188032) vem da conversão das PNA e PNB, não das ON, e por isso não entra. Dividendo de 1,889535942 com data com 14/11/2025. COTAHIST: ELET3 52,82 (01/10/2025) e AXIA3 50,00 (02/01/2026). A troca de código em 10/11/2025 é só de nome: +1,4 % no dia, sem razão. AXIA7 fechou a 48,00, com 7.801 negócios e R$ 222,5 mi. (50,00 + 0,26283789 × 48,00 + 1,889536) / 52,82 - 1 = +22,124 %. O fator do Yahoo (1,0311) é só o do dividendo. Faixa entre convenções: +22,12 a +23,00 %."
+  },
+  {
+   "id": "E02-05",
+   "veredito": "confirmado",
+   "decisao_final": "corrigir",
+   "valor_final": "+1,811308 % (CYRE3, formação 30/09/2025; v9 -15,466279 %)",
+   "motivo": "Fonte: AV de 31/12/2025 (IPE: 31/12/2025, antes da saída em 02/01/2026). São 72.800.000 PN especiais, 0,18958333333 por ON. Data-base no pregão de 30/12/2025, ex em 02/01/2026, crédito em 06/01/2026. Dividendo de 2,729921205 com data com 09/12/2025. COTAHIST: 30,74 → 23,96. CYRE4 fechou a 24,30 no seu primeiro pregão, que é a própria saída, com 1.736 negócios e R$ 8,20 mi. (23,96 + 0,18958333 × 24,30 + 2,729921) / 30,74 - 1 = +1,811 %. A v9 só inclui o dividendo. Faixa entre convenções: +0,10 a +1,81 %, robusta. Ressalva já registrada pelo coletor: o crédito das PN cai depois da saída, mas o direito estava fixado e o valor foi observado em bolsa."
+  },
+  {
+   "id": "E02-06",
+   "veredito": "confirmado",
+   "decisao_final": "suspender",
+   "valor_final": "",
+   "motivo": "Fonte: AV de 01/09/2026. Dá 1 PN compulsoriamente resgatável da Holding UP por ação OPCT3 (199.954.942 PN), com resgate de R$ 0,01 à vista (pago até 25/09/2026) mais uma parcela contingente ligada aos processos da UP Offshore. O ativo nunca foi negociado. A data ex (17/09/2026) coincide com a incorporação da CBO (274.551.446 ações novas). A v9 (-11,78 %) é igual ao bruto 8,99/10,19 - 1 e omite o ativo. Só se conhece o limite inferior: (8,99 + 0,01) / 10,19 - 1 = -11,68 %. Sem preço observado, o plano manda continuar suspensa. Não há imputação."
+  },
+  {
+   "id": "E02-07",
+   "veredito": "corrigido",
+   "decisao_final": "manter",
+   "valor_final": "-15,980634 % (v9 mantida; sensibilidade manter-até-a-saída -17,288329 %)",
+   "motivo": "Fatos conferidos: FR de 01/10/2014 com cisão 1:1. FR de 02/10/2014: cesta CSAN3 (1 CSAN + 1 RLOG) negociada em 02 e 03/10, ex em 06/10. RLOG3 fechou a 2,93 em 02/01/2015. O valor manter-até-a-saída de -17,29 % foi reproduzido. Mas não há erro na v9: o fator implícito do Yahoo na janela (1,1364) coincide com a fórmula da série do projeto, com D = 1 × 4,20 (1º pregão da RLOG3) e o dividendo de 0,3696, que dá 1,1363. A v9 (-15,98 %) é exatamente a convenção da base (-15,99 %). O critério de fechamento exige erro demonstrado para 'corrigir', e aqui a mudança seria só de convenção, de -1,31 pp. Ela aplicaria a 3 janelas uma regra que as outras 8.666 não seguem. Manter. Se o usuário adotar manter-até-a-saída como regra geral para distribuições, o valor conferido é -17,288329 %."
+  },
+  {
+   "id": "E02-08",
+   "veredito": "confirmado",
+   "decisao_final": "corrigir",
+   "valor_final": "-5,481481 % (GFSA3, formação 31/03/2017; v9 -39,888889 %)",
+   "motivo": "Fonte: CM de 24/04/2017 (IPE 24/04/2017). Dá 1 ação ordinária da Tenda para cada ação ordinária da Gafisa, excluída a tesouraria. Último dia com direito 27/04, ex 28/04, entrega e início da TEND3 em 04/05/2017. O grupamento acabou em 22/03/2017 (AV de 13/04), antes da entrada. Na janela, o dist_number só muda em 28/04. O direito de preferência na compra de Tenda a R$ 8,13 (GFSA11) ficou ex em 17/03/2017, antes da entrada de 03/04. Por isso não pertence a esta janela: a razão é mais forte que a do coletor ('exige pagamento') e é assunto da E10 na janela de 31/12/2016. COTAHIST: 27,00 → 10,82. TEND3 fechou a 14,70, com 473 negócios e R$ 2,20 mi, e dist_number 101. (10,82 + 14,70) / 27,00 - 1 = -5,48 %. O Yahoo aplicou na data ex um fator de exatamente 1,5000, próximo da razão cheio/ex da própria GFSA3, sem base em proporção documentada: há erro. A v9 é refutada em qualquer convenção: -14,59 % pela fórmula do projeto com o 1º preço da TEND3 e -27,65 % reinvestindo no fechamento ex. Ver lacuna sobre convenção."
+  },
+  {
+   "id": "E02-09",
+   "veredito": "corrigido",
+   "decisao_final": "manter",
+   "valor_final": "+18,504445 % (v9 mantida; sensibilidade manter-até-a-saída +17,237522 %)",
+   "motivo": "Fatos conferidos: AV de 17/12/2018 com 0,07215075382 LOGG3 por ação, data com 20/12 e ex 21/12/2018. LOGG3 fechou a 16,85 em 02/01/2019. Dividendo de 0,33 com data com 13/12/2018. O valor de +17,24 % foi reproduzido. O Yahoo aplicou fator (implícito na janela 1,1344, contra 1,1419 pela fórmula do projeto). A v9 (+18,50 %) fica entre as convenções (+17,24 % manter, +18,68 % reinvestir no fechamento ex, +19,29 % fórmula do projeto). Não há erro demonstrado, só convenção (-1,27 pp). Manter. Se o usuário adotar manter-até-a-saída como regra geral, o valor é +17,237522 %."
+  },
+  {
+   "id": "E02-10",
+   "veredito": "corrigido",
+   "decisao_final": "manter",
+   "valor_final": "+11,421209 % (v9 mantida; sensibilidade manter-até-a-saída +9,955577 %)",
+   "motivo": "Fatos conferidos: AV de 11/11/2021 e AV de 17/12/2021, com 0,332373453 VALE3 por ação BRAP3/BRAP4 e data-base 16/12/2021. Dividendo de 5,494409924 com data com 16/12/2021. VALE3 fechou a 78,00 em 03/01/2022, com dist_number 203 constante. O valor de +9,96 % foi reproduzido. O fator implícito do Yahoo (2,4805) é exatamente o da fórmula do projeto com a VALE3 avaliada pelo último fechamento com direito: 80,44 em 16/12/2021 (COTAHIST), com D = 0,332373453 × 80,44 + 5,494410 = 32,2305 e P_ant = 54,00, o que dá 2,4805. Com o preço ex da VALE3 (79,17), o fator seria 2,4334. É variante legítima de convenção, com diferença de 1,5 a 2,4 pp (+9,30 % fórmula, +9,02 % reinvestir, +9,96 % manter) e sem erro. Manter. Se o usuário adotar manter-até-a-saída como regra geral, o valor é +9,955577 %."
+  },
+  {
+   "id": "E02-11",
+   "veredito": "corrigido",
+   "decisao_final": "suspender",
+   "valor_final": "",
+   "motivo": "Decisão confirmada, motivo corrigido. Fonte: FR de 09/04/2025, com 0,004 CCTY3 por ação VIVR3, data com 28/04 e ex 29/04/2025. A CCTY3 não teve negócio em 30/06/2025, e pela regra isso basta para suspender. Mas o coletor descreve o último negócio (19,00 em 26/06) como 'isolado' e diz que com o 1º pregão o retorno (-11,87 %) ficaria 'próximo da v9'. Os dados desmentem as duas coisas. De 07/05 a 26/06/2025 a CCTY3 teve 25 pregões com fechamento entre 17,30 e 39,99, com 354 negócios e R$ 1,20 mi; em 25/06 fechou a 19,18 com 11 negócios. O ponto fora do padrão é a estreia (0,63, com 4 negócios e R$ 228), não o 19,00. Com os últimos negócios, o retorno seria cerca de -4,44 %; com a estreia, -11,87 %. A v9 (-11,94 %) é só limite inferior, com viés possível de cerca de 7,5 pp. Suspender sem citar a proximidade com a v9. A CCTY tem 153.464 ações no total (B3)."
+  },
+  {
+   "id": "E02-12",
+   "veredito": "confirmado",
+   "decisao_final": "corrigir",
+   "valor_final": "+13,849407 % (RENT3, formação 30/09/2025; v9 +9,953994 %)",
+   "motivo": "Fonte: FR de 29/12/2025 (IPE 29/12/2025, antes da saída). Dá 1 PN para cada 26 ON, com 41.638.625 PN e 1.082.620.720 ON, o que dá 0,0384609533. Ex 30/12/2025, código RENT4. A razão impressa com 13 casas (AV de 05/01/2026) é posterior à saída, mas é dedutível das contagens do FR. Usar 1/26 muda menos de 0,001 pp. JCP de 0,5154782 com data com 17/12/2025. COTAHIST: 39,98 → 43,44. RENT4 fechou a 40,60, com 2.162 negócios e R$ 24,9 mi. (43,44 + 0,03846095 × 40,60 + 0,515478) / 39,98 - 1 = +13,849 %. A v9 é bruto mais JCP, ou seja, Yahoo ignorou a bonificação. Faixa entre convenções: +13,85 a +14,00 %."
+  },
+  {
+   "id": "E02-13",
+   "veredito": "confirmado",
+   "decisao_final": "manter",
+   "valor_final": "+8,108112 % (v9)",
+   "motivo": "Fonte: FR de 10/01/2023, com grupamento de 8 ações para 1. LLIS3 a 1,85 em 02/01/2023, × 8 = 14,80; VSTE3 a 16,00 em 31/03/2023. 16,00 / 14,80 - 1 = +8,108 %, igual à v9. Não há ativo distribuído e não é caso de E02. O aumento de capital homologado em 08/02/2023 é assunto da E10."
+  }
+ ],
+ "lacunas": [
+  "Convenção a decidir pelo usuário. O coletor usa manter-até-a-saída, com proventos em dinheiro sem reinvestimento. A base (série B3 e Yahoo) usa g = P/(P_ant - D), que reinveste na data ex. Para distribuições grandes as duas divergem muito. PCAR3: -6,65 % manter, -32,70 % fórmula do projeto, -42,14 % reinvestir no fechamento ex. AZEV3: +105,10 %, +160,50 % e +100,47 %. GFSA3: -5,48 %, -14,59 % e -27,65 %. Nas demais a diferença é de até 1,7 pp. A sensibilidade 'reinvestido na data ex' do coletor usa (P_ex + D)/P_ant, não a fórmula do projeto. Este verificador aceita manter-até-a-saída para as janelas com erro demonstrado: usa só preços observados na saída e é o retorno efetivo da posição. A escolha deve ficar registrada como regra.",
+  "CSAN3 2014T3, MRVE3 2018T3 e BRAP3 2021T3 ficam com a v9, porque o Yahoo aplicou fator coerente com a convenção da base. Se o usuário adotar manter-até-a-saída para todas as distribuições, os valores conferidos são -17,288329 %, +17,237522 % e +9,955577 %.",
+  "Varredura independente: (a) COTAHIST por ticker e (b) série B3 por linhagem, cobrindo as 871 janelas com ticker renomeado. Ambas olham os dias de mudança do dist_number nas 8.679 janelas included_main, com queda bruta ≤ -8 % não neutralizada pelo Yahoo, mais os fatores do Yahoo fora de razões redondas. Não apareceu nenhuma distribuição de outro ativo além das 13. O limiar de 8 % não pega distribuições pequenas (RENT3 3,8 %, VIVR3 0,25 %), que só a varredura por rótulo B3 do coletor encontrou; os dois métodos se completam. Sendas (PCAR3 2020T4), LAME3 2020T4 e 2021T2 não estão incluídas na v9. AMER3 2021T2 (BTOW3→AMER3) não teve distribuição ao acionista do AMER3.",
+  "Casos de outros temas que a varredura achou, sem efeito na E02. Restituição de capital ou dividendo em dinheiro ignorados pelo Yahoo, já listados na E03: SYNE3 2024T3, CASH3 2024T1 e 2024T2, ALPA3 2025T3, CGRA4 2025T3, OFSA3 2024T3, EALT4 2021T4 e MBRF3 2025T2 (dividendo de 2,81 da MRFG3 em 19/09/2025). Direitos de subscrição, já listados na E10: LIGT3 2026T1, VIVR3 2025T4, PMAM3 2025T4, 2026T1 e 2026T2, GFSA3 2016T4 (preferência Tenda GFSA11), GFSA3 2026T1, INEP4 2018T3, AZEV3 2022T1 e 2023T2, BRAV3 2023T1, TASA4 2015T1 e UGPA3 2021T1 (fator Yahoo de 2,17 em 28/06/2021, v9 +91,99 %).",
+  "Fora de todas as listas conferidas (E03, E10, E14): CSNA3 2018T2, com queda de -11 % em 23/08/2018 e quebra 'unrecorded_cash_event' na série B3, que o Yahoo não neutralizou; e BHIA3 2023T2, com Yahoo constante em 29,25 até 19/09/2023, antes da troca VIIA3→BHIA3 (v9 -66,97 % contra -71,10 % no bruto da série B3). Nenhum dos dois é distribuição de outro ativo; ficam para a revisão de retornos.",
+  "O plano fala em '5 janelas'. A lista da tarefa tinha 6 (inclusive OPCT3), igual às suspensões da v11-a menos JFEN3. A varredura do coletor acrescentou 7.",
+  "Nada foi aplicado à base. O verificador gravou só verificacao.json; os scripts de apoio ficaram fora do projeto (scratchpad da sessão)."
+ ],
+ "parecer": "Os 13 itens foram conferidos. Fontes: 80/80 arquivos com o sha256 do fontes.json. Proporções, datas com e ex e datas de entrega foram relidas nos PDFs, com extração própria por pdftotext. As datas de entrega batem com o índice IPE da CVM, inclusive o AV da Vamos num sábado, 30/11/2024. Os 13 valores da v9 batem com observacoes_auditadas: todas as janelas são included_main, com fonte Yahoo. Os 10 retornos reconstruídos foram recalculados de forma independente a partir da COTAHIST e dos proventos B3 e reproduzem exatamente os do coletor. Decisões finais: 7 'corrigir' confirmados, todos com fonte primária anterior à saída, preço observado do ativo na saída e erro do Yahoo demonstrado: PCAR3 -6,65 %, VAMO3 -18,58 %, AZEV3 +105,10 %, AXIA3 +22,12 %, CYRE3 +1,81 %, RENT3 +13,85 % e GFSA3 -5,48 %. Três 'corrigir' viram 'manter' (CSAN3, MRVE3 e BRAP3): o Yahoo aplicou fator coerente com a convenção da base e a diferença é só de convenção, de 1,3 a 1,5 pp. O critério de fechamento não autoriza a troca sem erro demonstrado. Dois 'suspender' confirmados. OPCT3 tem limite inferior de -11,68 %. VIVR3 tem o motivo corrigido: a CCTY3 negociava entre 17 e 40 antes da saída e a v9 é só limite inferior, com viés possível de cerca de 7,5 pp. VSTE3 fica com 'manter'. Não há uso de informação posterior: as proporções foram publicadas antes da saída, a da RENT3 é dedutível do FR de 29/12/2025, e cada retorno fica conhecido no fechamento da saída. A formação não é tocada. Ponto aberto para o usuário: a convenção manter-até-a-saída diverge muito da convenção da base em PCAR3, AZEV3 e GFSA3, embora a v9 esteja errada em qualquer convenção.",
+ "conferencias": {
+  "fontes_sha256": "80/80 iguais ao fontes.json (35,53 MB)",
+  "v9_observacoes_auditadas": "13/13 included_main; return_future_pct igual ao valor_original do coletor",
+  "recalculo_cotahist": {
+   "PCAR3": -6.645057,
+   "VAMO3": -18.580098,
+   "AZEV3": 105.102041,
+   "AXIA3": 22.123731,
+   "CYRE3": 1.811308,
+   "CSAN3": -17.288329,
+   "GFSA3": -5.481481,
+   "MRVE3": 17.237522,
+   "BRAP3": 9.955577,
+   "RENT3": 13.849407,
+   "OPCT3_limite_inferior": -11.678,
+   "VIVR3_com_estreia": -11.867,
+   "VIVR3_com_ultimo_negocio_19_00": -4.444,
+   "VSTE3": 8.108108
+  },
+  "convencao_formula_projeto_P_sobre_Pant_menos_D": {
+   "PCAR3": -32.7,
+   "VAMO3": -17.35,
+   "AZEV3": 160.5,
+   "AXIA3": 22.27,
+   "CYRE3": 0.1,
+   "RENT3": 14.0,
+   "GFSA3": -14.59,
+   "CSAN3": -15.99,
+   "MRVE3": 19.29,
+   "BRAP3": 9.3
+  },
+  "convencao_reinvestir_no_fechamento_ex": {
+   "PCAR3": -42.14,
+   "VAMO3": -17.08,
+   "AZEV3": 100.47,
+   "AXIA3": 23.0,
+   "CYRE3": 0.73,
+   "RENT3": 13.98,
+   "GFSA3": -27.65,
+   "CSAN3": -16.63,
+   "MRVE3": 18.68,
+   "BRAP3": 9.02
+  },
+  "fator_implicito_yahoo_na_janela": {
+   "CSAN3": 1.1364,
+   "MRVE3": 1.1344,
+   "BRAP3": 2.4805,
+   "GFSA3": 1.5,
+   "PCAR3": 1.0,
+   "AZEV3": 1.0,
+   "VAMO3": "1,0484 (só JCP)",
+   "AXIA3": "1,0311 (só dividendo)"
+  },
+  "varredura_independente": "8.679 janelas; 3.688 dias de mudança de distribuição por ticker na COTAHIST e 4.135 pela série B3 por linhagem; 43 e 47 quedas ≤ -8 % não neutralizadas pelo Yahoo, todas classificadas (13 já na E02, as demais de E03, E10, mercado, CSNA3 e BHIA3)"
+ },
+ "insumos": [
+  "data/exports/mestrado_didatico_v9_20261003/observacoes_auditadas.parquet",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_<ano>.parquet",
+  "data/research/eventos_b3_20261002 e eventos_b3_recuperadas_20261003 (eventos_dinheiro, eventos_acoes)",
+  "data/research/serie_b3_20261002 e serie_b3_recuperadas_20261003 (series_b3.parquet)",
+  "data/research/precos_yahoo_20261003 e 20261002 (precos.parquet)",
+  "E02_distribuicoes_sem_fator/fontes/*.pdf e ipe_cia_aberta_<ano>.zip (somente leitura)"
+ ]
+}

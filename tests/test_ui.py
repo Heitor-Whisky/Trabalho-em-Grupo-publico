@@ -15,6 +15,8 @@ def ui_environment(populated_env, monkeypatch):
         yaml.safe_dump(populated_env.model_dump(mode="json")), encoding="utf-8"
     )
     monkeypatch.setenv("MARKETDATA_CONFIG", str(path))
+    # research pages read ENTREGA_FINAL/catalogo.json; the smoke tests stay hermetic with an absent catalog
+    monkeypatch.setenv("MARKETDATA_CATALOG", str(populated_env.storage.base_dir.parent / "sem_catalogo.json"))
     return populated_env
 
 

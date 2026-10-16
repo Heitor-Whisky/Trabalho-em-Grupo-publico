@@ -1,0 +1,4 @@
+{
+  "partitions": "restated_piloto/reintegrado/partitions",
+  "documents": "../v10b_20260930/documents_v10b.parquet"
+}

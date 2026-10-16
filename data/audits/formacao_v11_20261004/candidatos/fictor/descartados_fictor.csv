@@ -1,0 +1,3 @@
+company_id,ticker,isin,especi,valid_from,last_session,issuer_name,share_class,discard_reason,note
+BR_CVM_015423,FICT3,BRFICTACNOR3,,2024-12-19,,FICTORALIMEN,ON,fora_do_periodo_da_companhia,"FICT3 (Fictor Alimentos, ISIN BRFICTACNOR3) negociado desde 2024-12-19: posterior ao end de 2024-12-10; regime Fictor/FASA fora da continuidade (E12-06)"
+BR_CVM_015423,INET3,BRINETACNOR3,,2011-01-03,2014-08-29,INEPAR TEL,ON,fora_do_periodo_da_companhia,"INET3 (Inepar Telecom) negociado até 2014-08-29 no BDI 02 (2015-10-13 no BDI 08): anterior ao período da companhia (company_periods 2020-06-30 a 2024-12-10, E12-01)"

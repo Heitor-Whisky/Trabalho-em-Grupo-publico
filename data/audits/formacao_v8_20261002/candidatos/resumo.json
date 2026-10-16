@@ -1,0 +1,45 @@
+{
+  "candidates": 500,
+  "by_price_source": [
+    {
+      "price_source": "b3_cotahist_total_return",
+      "len": 173
+    },
+    {
+      "price_source": "yahoo_chart_adjusted_close",
+      "len": 327
+    }
+  ],
+  "b3_symbols": 132,
+  "b3_companies": 93,
+  "b3_bars": 169335,
+  "b3_segment_breaks": 169,
+  "b3_breaks_by_reason": [
+    {
+      "break_reason": "lineage_exchange",
+      "len": 1
+    },
+    {
+      "break_reason": "recorded_event_without_ratio",
+      "len": 6
+    },
+    {
+      "break_reason": "spinoff_or_subscription",
+      "len": 84
+    },
+    {
+      "break_reason": "unrecorded_cash_event",
+      "len": 25
+    },
+    {
+      "break_reason": "unrecorded_stock_event",
+      "len": 53
+    }
+  ],
+  "without_any_series": [],
+  "inputs": {
+    "data\\audits\\formacao_v6_20261002\\candidatos\\candidatos.csv": "a20ef505ca71ad650b315d1a81ea351a3f427339f04a9ae3924265b5a21d3096",
+    "data\\research\\precos_yahoo_20261002\\v6\\precos.parquet": "7a8fb8d5b5bdddbb213d946058d4822877a45ba660e81f5eb7cc0b5c43132d87",
+    "data\\research\\serie_b3_20261002\\series_b3.parquet": "5113dbeb3ea11aa1a7880b99486bc78a964028daed730f7c64ab8290ae622246"
+  }
+}

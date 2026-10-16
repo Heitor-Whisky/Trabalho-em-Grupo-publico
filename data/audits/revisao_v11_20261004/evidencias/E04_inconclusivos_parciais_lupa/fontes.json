@@ -1,0 +1,412 @@
+[
+  {
+    "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2013.zip",
+    "arquivo": "fontes/ipe_cia_aberta_2013.zip",
+    "sha256": "369ed51fbb1bccf3d4820dc63882b8aad09762aaab084658cd5de9462a874fcd",
+    "bytes": 924455,
+    "consultado_em": "2026-10-04T11:14:17+00:00",
+    "data_disponibilidade": null,
+    "descricao": "CVM dados abertos: índice IPE 2013 (documentos eventuais: avisos aos acionistas, fatos relevantes, comunicados, atas) com links para o RAD/ENET",
+    "content_type": "application/zip"
+  },
+  {
+    "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2014.zip",
+    "arquivo": "fontes/ipe_cia_aberta_2014.zip",
+    "sha256": "ec6ac4b2ef19cf69058a4a16fc64efd14bca6c40b50d1ae63ce5647c2ed208bd",
+    "bytes": 957778,
+    "consultado_em": "2026-10-04T11:14:17+00:00",
+    "data_disponibilidade": null,
+    "descricao": "CVM dados abertos: índice IPE 2014 (documentos eventuais: avisos aos acionistas, fatos relevantes, comunicados, atas) com links para o RAD/ENET",
+    "content_type": "application/zip"
+  },
+  {
+    "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2015.zip",
+    "arquivo": "fontes/ipe_cia_aberta_2015.zip",
+    "sha256": "35442297cf883e17194d026ec459b406ed14162048f88d8373333ac691404154",
+    "bytes": 1322946,
+    "consultado_em": "2026-10-04T11:14:18+00:00",
+    "data_disponibilidade": null,
+    "descricao": "CVM dados abertos: índice IPE 2015 (documentos eventuais: avisos aos acionistas, fatos relevantes, comunicados, atas) com links para o RAD/ENET",
+    "content_type": "application/zip"
+  },
+  {
+    "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2017.zip",
+    "arquivo": "fontes/ipe_cia_aberta_2017.zip",
+    "sha256": "5bdcc18b2c1ef7c5d593633a50d7737e35c22b610fe170dc16384c2d20a1a16b",
+    "bytes": 1597274,
+    "consultado_em": "2026-10-04T11:14:18+00:00",
+    "data_disponibilidade": null,
+    "descricao": "CVM dados abertos: índice IPE 2017 (documentos eventuais: avisos aos acionistas, fatos relevantes, comunicados, atas) com links para o RAD/ENET",
+    "content_type": "application/zip"
+  },
+  {
+    "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2020.zip",
+    "arquivo": "fontes/ipe_cia_aberta_2020.zip",
+    "sha256": "757704676e462302d7c5234bd48f8ea5fa7a4b2dda7f15b1f882f3025429b910",
+    "bytes": 1873161,
+    "consultado_em": "2026-10-04T11:14:18+00:00",
+    "data_disponibilidade": null,
+    "descricao": "CVM dados abertos: índice IPE 2020 (documentos eventuais: avisos aos acionistas, fatos relevantes, comunicados, atas) com links para o RAD/ENET",
+    "content_type": "application/zip"
+  },
+  {
+    "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2023.zip",
+    "arquivo": "fontes/ipe_cia_aberta_2023.zip",
+    "sha256": "ef1093983df55399b8ec02255eaa822d941ea797f881d00b8f61f23fb63fb1b0",
+    "bytes": 2152474,
+    "consultado_em": "2026-10-04T11:14:19+00:00",
+    "data_disponibilidade": null,
+    "descricao": "CVM dados abertos: índice IPE 2023 (documentos eventuais: avisos aos acionistas, fatos relevantes, comunicados, atas) com links para o RAD/ENET",
+    "content_type": "application/zip"
+  },
+  {
+    "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2025.zip",
+    "arquivo": "fontes/ipe_cia_aberta_2025.zip",
+    "sha256": "2a9f9eed8f21094855bca7d285a3252a154b2154c99a85bb3b9ecd352214f475",
+    "bytes": 2267896,
+    "consultado_em": "2026-10-04T11:14:19+00:00",
+    "data_disponibilidade": null,
+    "descricao": "CVM dados abertos: índice IPE 2025 (documentos eventuais: avisos aos acionistas, fatos relevantes, comunicados, atas) com links para o RAD/ENET",
+    "content_type": "application/zip"
+  },
+  {
+    "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2026.zip",
+    "arquivo": "fontes/ipe_cia_aberta_2026.zip",
+    "sha256": "f74f4d5e00c7993d94bf541b860c5f33be5729504971c4e7236f973d3ab7a4e1",
+    "bytes": 1689970,
+    "consultado_em": "2026-10-04T11:14:19+00:00",
+    "data_disponibilidade": null,
+    "descricao": "CVM dados abertos: índice IPE 2026 (documentos eventuais: avisos aos acionistas, fatos relevantes, comunicados, atas) com links para o RAD/ENET",
+    "content_type": "application/zip"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=807716&numSequencia=332454&numVersao=1",
+    "arquivo": "fontes/BRAP3_2020_2020-11-11_Aviso_aos_Ac_Outros_aviso_Aprovar_proposta_da_Diretoria_0.bin",
+    "sha256": "bde79783c8eaac03a154e2261888857211620f25b30df32737470a295da2bec9",
+    "bytes": 399709,
+    "consultado_em": "2026-10-04T11:15:27+00:00",
+    "data_disponibilidade": "2020-11-11",
+    "descricao": "RAD/CVM BRADESPAR S/A: Aviso aos Acionistas | Outros avisos | None | assunto: Aprovar proposta da Diretoria para pagamento de dividendos e juros sobre o capital próprio. | data de referência 2020-11-11 | protocolo 018724IPE111120200104414611-26 v1",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=811655&numSequencia=336393&numVersao=1",
+    "arquivo": "fontes/BRAP3_2020_2020-11-27_Reunião_da_A_Conselho_de_Pagamento_de_dividendos_e_Juro_0.bin",
+    "sha256": "c792769f328ba02a351550ca22ed2622462a8c3001f8674601ba9dfbd21f02ec",
+    "bytes": 93320,
+    "consultado_em": "2026-10-04T11:15:28+00:00",
+    "data_disponibilidade": "2020-11-27",
+    "descricao": "RAD/CVM BRADESPAR S/A: Reunião da Administração | Conselho de Administração | Ata | assunto: Pagamento de dividendos e Juros sobre o Capital Próprio. | data de referência 2020-11-11 | protocolo 018724IPE111120200104416207-32 v1",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=401067&numSequencia=0&numVersao=0",
+    "arquivo": "fontes/CSNA3_2013_2013-11-13_Aviso_aos_Ac_Outros_aviso_Pagamento_de_Dividendos_Interm_0.bin",
+    "sha256": "2dfae8fca7270a7013257195a14da2950bc350aa8443857b35f3cc89bdb60345",
+    "bytes": 13358,
+    "consultado_em": "2026-10-04T11:15:28+00:00",
+    "data_disponibilidade": "2013-11-13",
+    "descricao": "RAD/CVM CIA SIDERURGICA NACIONAL: Aviso aos Acionistas | Outros avisos | None | assunto: Pagamento de Dividendos Intermediários e de Juros sobre o Capital Próprio | data de referência 2013-11-13 | protocolo None vNone",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=401062&numSequencia=0&numVersao=0",
+    "arquivo": "fontes/CSNA3_2013_2013-11-13_Reunião_da_A_Conselho_de_Distribuição_de_dividendos_int_0.bin",
+    "sha256": "d73cf2550a2ab9734a22dc6ffa973a9e0a18b59b1a6c307f1ef04e0fb203c46d",
+    "bytes": 16889,
+    "consultado_em": "2026-10-04T11:15:29+00:00",
+    "data_disponibilidade": "2013-11-13",
+    "descricao": "RAD/CVM CIA SIDERURGICA NACIONAL: Reunião da Administração | Conselho de Administração | Ata | assunto: Distribuição de dividendos intermediários e pagamento de juros sobre o capital próprio | data de referência 2013-11-13 | protocolo None vNone",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1336242&numSequencia=860968&numVersao=1",
+    "arquivo": "fontes/VLID3_2025_2025-02-18_Aviso_aos_Ac_Outros_aviso_Dividendos_Juros_sobre_Capital_0.bin",
+    "sha256": "0db9af3de76d2a10af20b651d0dab7674d842276f965e503b4b2260634d08bc8",
+    "bytes": 201544,
+    "consultado_em": "2026-10-04T11:15:29+00:00",
+    "data_disponibilidade": "2025-02-18",
+    "descricao": "RAD/CVM VALID SOLUÇÕES S.A.: Aviso aos Acionistas | Outros avisos | None | assunto: Dividendos/Juros sobre Capital Próprio | data de referência 2025-02-18 | protocolo 020028IPE180220250104570611-42 v1",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1346670&numSequencia=871396&numVersao=1",
+    "arquivo": "fontes/VLID3_2025_2025-03-13_Aviso_aos_Ac_Outros_aviso_Dividendos_Juros_sobre_Capital_0.bin",
+    "sha256": "ad31aa0883ae650d0fb627db5fbfc96e87fe5d9a53afafe1ee27ffd6eb65b59f",
+    "bytes": 149050,
+    "consultado_em": "2026-10-04T11:15:29+00:00",
+    "data_disponibilidade": "2025-03-13",
+    "descricao": "RAD/CVM VALID SOLUÇÕES S.A.: Aviso aos Acionistas | Outros avisos | None | assunto: Dividendos/Juros sobre Capital Próprio | data de referência 2025-03-13 | protocolo 020028IPE130320250104572912-22 v1",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1336241&numSequencia=860967&numVersao=1",
+    "arquivo": "fontes/VLID3_2025_2025-02-18_Reunião_da_A_Conselho_de_Distribuição_de_Dividendos_Jur_0.bin",
+    "sha256": "56435cd92864302df946aa14fdff6e375cca063b8da4fb9f0f96442eafa5f40f",
+    "bytes": 166288,
+    "consultado_em": "2026-10-04T11:15:29+00:00",
+    "data_disponibilidade": "2025-02-18",
+    "descricao": "RAD/CVM VALID SOLUÇÕES S.A.: Reunião da Administração | Conselho de Administração | Ata | assunto: Distribuição de Dividendos/Juros sobre Capital Próprio | data de referência 2025-02-18 | protocolo 020028IPE180220250104570611-29 v1",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1091319&numSequencia=616048&numVersao=1",
+    "arquivo": "fontes/TPIS3_2023_2023-04-27_Aviso_aos_Ac_Outros_aviso_Dividendos_Juros_sobre_Capital_0.bin",
+    "sha256": "2c4d780a649fafdf0b4128dccbc0953a0aa26bfdcece76a205508339c69b3655",
+    "bytes": 214791,
+    "consultado_em": "2026-10-04T11:15:30+00:00",
+    "data_disponibilidade": "2023-04-27",
+    "descricao": "RAD/CVM TPI - TRIUNFO PARTICIPACOES E INVESTIMENTOS S.A.: Aviso aos Acionistas | Outros avisos | None | assunto: Dividendos/Juros sobre Capital Próprio | data de referência 2023-04-27 | protocolo 019330IPE270420230104504309-32 v1",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1091478&numSequencia=616207&numVersao=1",
+    "arquivo": "fontes/TPIS3_2023_2023-04-27_Fato_Relevan__Grupamento_de_Ações_0.bin",
+    "sha256": "c86177f0bd30cc5757aab8a88fee4636ca6159d330d3438397a7dfa433ae41f5",
+    "bytes": 227831,
+    "consultado_em": "2026-10-04T11:15:30+00:00",
+    "data_disponibilidade": "2023-04-27",
+    "descricao": "RAD/CVM TPI - TRIUNFO PARTICIPACOES E INVESTIMENTOS S.A.: Fato Relevante | None | None | assunto: Grupamento de Ações | data de referência 2023-04-27 | protocolo 019330IPE270420230104504310-87 v1",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1091300&numSequencia=616029&numVersao=1",
+    "arquivo": "fontes/TPIS3_2023_2023-04-27_Assembleia_AGO_E_Deliberar_a_manutenção_do_func_0.bin",
+    "sha256": "df833ecd2aaa091bf1177d253ca7267d5288c83a382628ce4dbf93f83aef87cf",
+    "bytes": 172345,
+    "consultado_em": "2026-10-04T11:15:31+00:00",
+    "data_disponibilidade": "2023-04-27",
+    "descricao": "RAD/CVM TPI - TRIUNFO PARTICIPACOES E INVESTIMENTOS S.A.: Assembleia | AGO/E | Ata | assunto: Deliberar a manutenção do funcionamento do Conselho Fiscal da Companhia e reeleger seus membros para o exercício de 2023 e fixar sua remuneração||Deliberar a proposta de Orçamento de Capital para o ano de 2023||Deliberar sobre o grupamento de ações da Companhia e a consequente alteração e consolidação do Estatuto Social para refletir a quantidade total de ações ordinária da Companhia||Destinação dos Resultados||Fixar a Remuneração Global dos administradores da Companhia para o exercício de 2023||Reeleger os membros do Conselho de Administração da Companhia para o biênio 2023/2025||Tomada de Contas-Votação do Relatório da Administração e das Demonstrações Financeiras | data de referência 2023-04-27 | protocolo 019330IPE270420230104504309-22 v1",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=557018&numSequencia=99766&numVersao=2",
+    "arquivo": "fontes/GRND3_2017_2017-04-10_Aviso_aos_Ac_Outros_aviso_Dividendos_Juros_sobre_Capital_0.bin",
+    "sha256": "6006183fd4742e7e5a40b603ab4883a505bfe2464a520c6dfbe566ab9ebcbf42",
+    "bytes": 103499,
+    "consultado_em": "2026-10-04T11:15:31+00:00",
+    "data_disponibilidade": "2017-04-10",
+    "descricao": "RAD/CVM GRENDENE SA: Aviso aos Acionistas | Outros avisos | None | assunto: Dividendos/Juros sobre Capital Próprio | data de referência 2017-04-10 | protocolo 019615IPE100420170204283507-18 v2",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=559830&numSequencia=102578&numVersao=1",
+    "arquivo": "fontes/GRND3_2017_2017-04-27_Aviso_aos_Ac_Outros_aviso_1_distribuição_antecipada_de_p_0.bin",
+    "sha256": "3689a259e56af35be3f5896e17c865ceeb8e4d02e4871b342f8d52304457cca9",
+    "bytes": 102843,
+    "consultado_em": "2026-10-04T11:15:31+00:00",
+    "data_disponibilidade": "2017-04-27",
+    "descricao": "RAD/CVM GRENDENE SA: Aviso aos Acionistas | Outros avisos | None | assunto: 1ª distribuição antecipada de proventos (JCP+dividendos) referente ao período até 31/03/2017 | data de referência 2017-04-27 | protocolo 019615IPE270420170104285208-79 v1",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=567263&numSequencia=110011&numVersao=2",
+    "arquivo": "fontes/GRND3_2017_2017-06-08_Assembleia_AGO_E_Destinação_dos_Resultados_Disp_0.bin",
+    "sha256": "64532211d0349ffaeadd575304b3dcd69c29e3b992faa48d77436fdb05478267",
+    "bytes": 126550,
+    "consultado_em": "2026-10-04T11:15:32+00:00",
+    "data_disponibilidade": "2017-06-08",
+    "descricao": "RAD/CVM GRENDENE SA: Assembleia | AGO/E | Ata | assunto: Destinação dos Resultados||Dispensa da obrigatoriedade das publicações legais no terceiro jornal||Distribuição de Dividendos/Juros sobre Capital Próprio||Eleição dos membros do Conselho fiscal||Remuneração dos Administradores e Conselheiros||Tomada de Contas-Votação do Relatório da Administração e das Demonstrações Financeiras | data de referência 2017-04-10 | protocolo 019615IPE100420170204283507-07 v2",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=466853&numSequencia=9600&numVersao=1",
+    "arquivo": "fontes/CYRE3_2015_2015-04-28_Aviso_aos_Ac_Outros_aviso_Dividendos_Juros_sobre_Capital_0.bin",
+    "sha256": "d0387c4e72bd86ba7b652f48a9d0b7e3d6ad41362911e8d19c5af8ef8b29a95b",
+    "bytes": 195769,
+    "consultado_em": "2026-10-04T11:15:32+00:00",
+    "data_disponibilidade": "2015-04-28",
+    "descricao": "RAD/CVM CYRELA BRAZIL REALTY SA EMPRS E PARTS: Aviso aos Acionistas | Outros avisos | None | assunto: Dividendos/Juros sobre Capital Próprio | data de referência 2015-04-28 | protocolo 014460IPE280420150104212210-64 v1",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=466843&numSequencia=9590&numVersao=1",
+    "arquivo": "fontes/CYRE3_2015_2015-04-28_Assembleia_AGO_i_Aprovação_Resultados_2014_i_0.bin",
+    "sha256": "1ddf4a30b8f3478e145eba0b7fd043718ceaf18251cd59c73e02eae1d076ea06",
+    "bytes": 194059,
+    "consultado_em": "2026-10-04T11:15:32+00:00",
+    "data_disponibilidade": "2015-04-28",
+    "descricao": "RAD/CVM CYRELA BRAZIL REALTY SA EMPRS E PARTS: Assembleia | AGO | Ata | assunto: (i) Aprovação Resultados 2014||(ii) Destinação dos Resultados||(iii) Alteração de Jornal particular para publicação | data de referência 2015-04-28 | protocolo 014460IPE280420150104212210-56 v1",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=420863&numSequencia=0&numVersao=0",
+    "arquivo": "fontes/LEVE3_2014_2014-04-23_Assembleia_AGO_Destinação_dos_Resultados_Dist_0.bin",
+    "sha256": "27c19bd0898d920d24598a6049295e74c0c2e4973649f0c53469a0c12ad44a90",
+    "bytes": 45134,
+    "consultado_em": "2026-10-04T11:15:33+00:00",
+    "data_disponibilidade": "2014-04-23",
+    "descricao": "RAD/CVM MAHLE METAL LEVE S.A.: Assembleia | AGO | Ata | assunto: Destinação dos Resultados||Distribuição de dividendos complementares||Eleição de Membros dos Conselhos de Administração e Fiscal||Orçamento de investimentos 2014||Remuneração dos Administradores e Conselheiros||Tomada de Contas-Votação do Relatório da Administração e das Demonstrações Financeiras | data de referência 2014-04-23 | protocolo None vNone",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=420880&numSequencia=0&numVersao=0",
+    "arquivo": "fontes/LEVE3_2014_2014-04-23_Reunião_da_A_Conselho_de_Distribuição_de_juros_sobre_o_0.bin",
+    "sha256": "72ec968257fc50c159a4d84175576b15ee3bdf26ad511b9ebb52c1d0503a8122",
+    "bytes": 10509,
+    "consultado_em": "2026-10-04T11:15:33+00:00",
+    "data_disponibilidade": "2014-04-23",
+    "descricao": "RAD/CVM MAHLE METAL LEVE S.A.: Reunião da Administração | Conselho de Administração | Ata | assunto: Distribuição de juros sobre o capital próprio | data de referência 2014-04-23 | protocolo None vNone",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1462678&numSequencia=987384&numVersao=2",
+    "arquivo": "fontes/HBOR3_2025_2025-12-30_Reunião_da_A_Conselho_de_Distribuição_de_Dividendos_Jur_1.bin",
+    "sha256": "faa35ed8d5b8aa3332e8562f006822bd356eb7bf55e46b65c76109e997ec303b",
+    "bytes": 198036,
+    "consultado_em": "2026-10-04T11:15:33+00:00",
+    "data_disponibilidade": "2025-12-30",
+    "descricao": "RAD/CVM HELBOR EMPREENDIMENTOS S/A: Reunião da Administração | Conselho de Administração | Ata | assunto: Distribuição de Dividendos/Juros sobre Capital Próprio | data de referência 2025-12-30 | protocolo 020877IPE301220250209373115-30 v2",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=433081&numSequencia=0&numVersao=0",
+    "arquivo": "fontes/LUPA3_2014_2014-07-22_Aviso_aos_Ac_Outros_aviso_Aprovação_do_aumento_do_capita_0.bin",
+    "sha256": "9ca300d5c822e97621de9d882bce3d4548161af3ef9de561a432a72625586280",
+    "bytes": 104023,
+    "consultado_em": "2026-10-04T11:15:34+00:00",
+    "data_disponibilidade": "2014-07-22",
+    "descricao": "RAD/CVM LUPATECH S/A - EM RECUPERAÇÃO JUDICIAL: Aviso aos Acionistas | Outros avisos | None | assunto: Aprovação do aumento do capital social da Companhia, dentro do limite do capital autorizado, a ser realizado de forma a possibilitar a implementação do Plano de Recuperação Extrajudicial | data de referência 2014-07-22 | protocolo None vNone",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=433083&numSequencia=0&numVersao=0",
+    "arquivo": "fontes/LUPA3_2014_2014-07-22_Reunião_da_A_Conselho_de_aprovar_o_aumento_do_capital_s_0.bin",
+    "sha256": "e37becaf5d23b4bb91b4ee29070708ce0105f0ac3b0c333ce9e3c1fe2b64ffef",
+    "bytes": 60204,
+    "consultado_em": "2026-10-04T11:15:34+00:00",
+    "data_disponibilidade": "2014-07-22",
+    "descricao": "RAD/CVM LUPATECH S/A - EM RECUPERAÇÃO JUDICIAL: Reunião da Administração | Conselho de Administração | Ata | assunto: aprovar o aumento do capital social da Companhia, dentro do limite do capital autorizado | data de referência 2014-07-22 | protocolo None vNone",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=436989&numSequencia=0&numVersao=0",
+    "arquivo": "fontes/LUPA3_2014_2014-08-22_Aviso_aos_Ac_Outros_aviso_prorrogação_do_prazo_para_o_ex_0.bin",
+    "sha256": "3002c5eb8dfdfdd8d63a0f3f7e084007ea235640a39ba9a8a3d404702fa6bb51",
+    "bytes": 54936,
+    "consultado_em": "2026-10-04T11:15:34+00:00",
+    "data_disponibilidade": "2014-08-22",
+    "descricao": "RAD/CVM LUPATECH S/A - EM RECUPERAÇÃO JUDICIAL: Aviso aos Acionistas | Outros avisos | None | assunto: prorrogação do prazo para o exercício do direito de preferência | data de referência 2014-08-22 | protocolo None vNone",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=437998&numSequencia=0&numVersao=0",
+    "arquivo": "fontes/LUPA3_2014_2014-09-03_Aviso_aos_Ac_Outros_aviso_Subscrição_Prioridade_0.bin",
+    "sha256": "7084500dd338d752922eee53d07f2179c91e1fa3e63f81e69ed31960c5043a3f",
+    "bytes": 58294,
+    "consultado_em": "2026-10-04T11:15:34+00:00",
+    "data_disponibilidade": "2014-09-03",
+    "descricao": "RAD/CVM LUPATECH S/A - EM RECUPERAÇÃO JUDICIAL: Aviso aos Acionistas | Outros avisos | None | assunto: Subscrição/Prioridade | data de referência 2014-09-03 | protocolo None vNone",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=439573&numSequencia=0&numVersao=0",
+    "arquivo": "fontes/LUPA3_2014_2014-09-15_Aviso_aos_Ac_Outros_aviso_Segundo_Rateio_Sobras_0.bin",
+    "sha256": "8e771937a83a48af2a5039beaeac78ec8bde9f4be2d73567384ede7177b1385b",
+    "bytes": 58757,
+    "consultado_em": "2026-10-04T11:15:35+00:00",
+    "data_disponibilidade": "2014-09-15",
+    "descricao": "RAD/CVM LUPATECH S/A - EM RECUPERAÇÃO JUDICIAL: Aviso aos Acionistas | Outros avisos | None | assunto: Segundo Rateio Sobras | data de referência 2014-09-15 | protocolo None vNone",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=440752&numSequencia=0&numVersao=0",
+    "arquivo": "fontes/LUPA3_2014_2014-09-30_Aviso_aos_Ac_Outros_aviso_Fim_dos_Procedimentos_do_Aumen_0.bin",
+    "sha256": "d570b0605be7315223db4b1a2f04cd297b27961c86db268010e2e6cbee07af76",
+    "bytes": 97765,
+    "consultado_em": "2026-10-04T11:15:35+00:00",
+    "data_disponibilidade": "2014-09-30",
+    "descricao": "RAD/CVM LUPATECH S/A - EM RECUPERAÇÃO JUDICIAL: Aviso aos Acionistas | Outros avisos | None | assunto: Fim dos Procedimentos do Aumento do Capital | data de referência 2014-09-30 | protocolo None vNone",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=440954&numSequencia=0&numVersao=0",
+    "arquivo": "fontes/LUPA3_2014_2014-10-02_Aviso_aos_Ac_Outros_aviso_Restituição_de_Capital_0.bin",
+    "sha256": "0236f944281b41c8759e799cb5d4e7555ecd7eb7d09efd313a92846b9f715628",
+    "bytes": 54064,
+    "consultado_em": "2026-10-04T11:15:35+00:00",
+    "data_disponibilidade": "2014-10-02",
+    "descricao": "RAD/CVM LUPATECH S/A - EM RECUPERAÇÃO JUDICIAL: Aviso aos Acionistas | Outros avisos | None | assunto: Restituição de Capital | data de referência 2014-10-02 | protocolo None vNone",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=432564&numSequencia=0&numVersao=0",
+    "arquivo": "fontes/LUPA3_2014_2014-07-14_Fato_Relevan__Celebração_de_acordo_de_invest_0.bin",
+    "sha256": "20579b3f764b1bf4bf193e1bb77418f363fca0da8bc695bc4cd2d13ce2127837",
+    "bytes": 39449,
+    "consultado_em": "2026-10-04T11:15:35+00:00",
+    "data_disponibilidade": "2014-07-14",
+    "descricao": "RAD/CVM LUPATECH S/A - EM RECUPERAÇÃO JUDICIAL: Fato Relevante | None | None | assunto: Celebração de acordo de investimento e reconhecimento dos efeitos do Plano pela corte americana | data de referência 2014-07-14 | protocolo None vNone",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=421453&numSequencia=0&numVersao=0",
+    "arquivo": "fontes/BRAP3_2014_2014-04-28_Fato_Relevan__Pagamento_de_dividendos_e_juro_0.bin",
+    "sha256": "c071355c2cdc055962faed53ea7a9c8c97cc1451cc275cc5e073e9c5b37107da",
+    "bytes": 99381,
+    "consultado_em": "2026-10-04T11:16:24+00:00",
+    "data_disponibilidade": "2014-04-28",
+    "descricao": "RAD/CVM BRADESPAR S/A: Fato Relevante | None | None | assunto: Pagamento de dividendos e juros sobre o capital próprio | data de referência 2014-04-28 | protocolo None vNone",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=804256&numSequencia=328994&numVersao=1",
+    "arquivo": "fontes/BRAP3_2020_2020-10-30_Fato_Relevan__Proposta_para_pagamento_de_div_0.bin",
+    "sha256": "12ca85944556b24427d14c7125b73f021b045daa9fa30b0f6f0402942e655990",
+    "bytes": 382187,
+    "consultado_em": "2026-10-04T11:16:26+00:00",
+    "data_disponibilidade": "2020-10-30",
+    "descricao": "RAD/CVM BRADESPAR S/A: Fato Relevante | None | None | assunto: Proposta para pagamento de dividendos e juros sobre o capital próprio | data de referência 2020-10-30 | protocolo 018724IPE301020200104413410-79 v1",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=420857&numSequencia=0&numVersao=0",
+    "arquivo": "fontes/LEVE3_2014_2014-04-23_Aviso_aos_Ac_Outros_aviso_Dividendos_Juros_sobre_Capital_0.bin",
+    "sha256": "bb601ac7481bf30a48a805cfb1317480cd348bf8741019180940fa6387befeea",
+    "bytes": 9409,
+    "consultado_em": "2026-10-04T11:16:28+00:00",
+    "data_disponibilidade": "2014-04-23",
+    "descricao": "RAD/CVM MAHLE METAL LEVE S.A.: Aviso aos Acionistas | Outros avisos | None | assunto: Dividendos/Juros sobre Capital Próprio | data de referência 2014-04-23 | protocolo None vNone",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1462677&numSequencia=987383&numVersao=2",
+    "arquivo": "fontes/HBOR3_2025_2025-12-30_Fato_Relevan__Distribuição_de_Dividendos_0.bin",
+    "sha256": "ca88d01ecf7d6a98ff534122066d44a0a28098f7af992564ebd3df252e1d6ebd",
+    "bytes": 168999,
+    "consultado_em": "2026-10-04T11:16:31+00:00",
+    "data_disponibilidade": "2025-12-30",
+    "descricao": "RAD/CVM HELBOR EMPREENDIMENTOS S/A: Fato Relevante | None | None | assunto: Distribuição de Dividendos | data de referência 2025-12-30 | protocolo 020877IPE301220250270423284-12 v2",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1462610&numSequencia=987316&numVersao=1",
+    "arquivo": "fontes/HBOR3_2025_2025-12-30_Reunião_da_A_Conselho_de_Distribuição_de_Dividendos_Jur_0.bin",
+    "sha256": "afe46c115a9a71c3489204bfd7dfcafce77a5508e9531bbae6cce3133cf35d41",
+    "bytes": 198000,
+    "consultado_em": "2026-10-04T11:16:33+00:00",
+    "data_disponibilidade": "2025-12-30",
+    "descricao": "RAD/CVM HELBOR EMPREENDIMENTOS S/A: Reunião da Administração | Conselho de Administração | Ata | assunto: Distribuição de Dividendos/Juros sobre Capital Próprio | data de referência 2025-12-30 | protocolo 020877IPE301220250187822704-48 v1",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=440749&numSequencia=0&numVersao=0",
+    "arquivo": "fontes/LUPA3_2014_2014-09-30_Reunião_da_A_Conselho_de_Homologação_do_aumento_do_capi_0.bin",
+    "sha256": "6a89c42b46e07f2e51c6902608a90e58cb1c2034854cef79442bb634149d09a3",
+    "bytes": 40004,
+    "consultado_em": "2026-10-04T11:16:35+00:00",
+    "data_disponibilidade": "2014-09-30",
+    "descricao": "RAD/CVM LUPATECH S/A - EM RECUPERAÇÃO JUDICIAL: Reunião da Administração | Conselho de Administração | Ata | assunto: Homologação do aumento do capital social | data de referência 2014-09-30 | protocolo None vNone",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=433291&numSequencia=0&numVersao=0",
+    "arquivo": "fontes/LUPA3_2014_2014-07-25_Comunicado_a_Esclarecimen_Negociações_atípicas_de_valore_0.bin",
+    "sha256": "b454ccf67a20f955b915bc2ce16f735e450986bcdbfe9811e55e60091bbba06f",
+    "bytes": 61457,
+    "consultado_em": "2026-10-04T11:16:37+00:00",
+    "data_disponibilidade": "2014-07-25",
+    "descricao": "RAD/CVM LUPATECH S/A - EM RECUPERAÇÃO JUDICIAL: Comunicado ao Mercado | Esclarecimentos Sobre Consultas CVM/BOVESPA | None | assunto: Negociações atípicas de valores mobiliários | data de referência 2014-07-25 | protocolo None vNone",
+    "content_type": "text/html"
+  }
+]

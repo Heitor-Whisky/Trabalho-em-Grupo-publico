@@ -1,0 +1,92 @@
+{
+  "tema": "E12_fictor_atom",
+  "itens": [
+    {
+      "id": "E12-01",
+      "veredito": "confirmado",
+      "decisao_final": "excluir",
+      "valor_final": "Regime Inepar Telecom (até 30/03/2017) fora do company_periods (antes de start = 2020-06-30)",
+      "motivo": "DFP 2016 estruturada (round5 canonical): 3.01 = 0, 3.06.01 = 206 mil, prejuízo de 146 mil; FCA 2016 v2 com setor Telecomunicações e nome 'ATOM Participações S.A. - Em Recuperação Judicial'; COTAHIST com INET3/ATOM3 em BDI 08 até 22/03/2017. Holding sem operação e sem continuidade com o negócio seguinte. O único documento desse regime que caberia nos 200 dias (ITR 1T17, entregue em 08/05/2017) fica fora pelo start, e o filtro de company_periods não deixa linhas anteriores ao start contarem na maturidade ('fora_do_periodo_confiavel_da_companhia' não está em RETURN_STEPS, logo a linha sai do pool de _prior_count)."
+    },
+    {
+      "id": "E12-02",
+      "veredito": "confirmado",
+      "decisao_final": "excluir",
+      "valor_final": "Exercícios 2017-2018 (mesa proprietária) classificados como financeiros e fora do company_periods",
+      "motivo": "Conferido nos dados estruturados da CVM (round5 canonical, DRE consolidada): 2017 com 3.01 = 0 e 3.06.01 = 11.993 mil (100% financeira); ITR 1T18/2T18/3T18 com 100%/99,6%/64,1%; FRE 2018 v5, quadro 830 (item 7.2): 'principal foco operações de daytrade e arbitragem' e 80% das receitas esperadas de daytrade, títulos e arbitragem (linhas 1986-1992 do texto extraído). Ressalva: o exercício 2018 inteiro (51,1%) está no limiar, e a nota 13 da DFP 2019 mostra que os 8.351 mil de 3.06.01 de 2018 incluem 4.840 mil de 'publicações educacionais e atividades de mesa de trading', de modo que a parcela financeira real de 2018 pode ficar abaixo de 50% (o sentido do viés é o oposto do que diz o LEIA_ME, que fala em superestimação pela linha de 3.01). Isso não muda nenhuma linha: nenhuma formação de 31/12/2017 a 31/03/2020 tem demonstração com até 200 dias (versões sobreviventes entregues de 26/04/2019 a 22/05/2020), e o start é fixado pela exigência de TTM, ativo médio e comparativo dentro do regime de 2019 em diante, não pelo rótulo de 2018."
+    },
+    {
+      "id": "E12-03",
+      "veredito": "confirmado",
+      "decisao_final": "incluir",
+      "valor_final": "company_periods {\"company_id\": \"BR_CVM_015423\", \"start\": \"2020-06-30\", \"end\": \"2024-12-10\"} (texto do reason em company_periods.json); teto de 13 linhas brutas (formações de 2021-06-30 a 2024-06-30), 12,2 calibradas",
+      "motivo": "Composição conferida na DRE consolidada estruturada (DFP 2019-2023 e ITRs): receita de venda 3.01 = 9.454 / 30.809 / 28.143 / 35.894 / 21.242 mil contra receitas financeiras de 562 / 357 / 638 / 2.267 / 2.385 mil e ganhos de capital líquidos em 3.06.02.02 de -106 / 3.474 / 633 / -228 / 47 mil; parcela financeira de 3,0% a 11,1% por exercício e no máximo 32,2% (1T20) nos ITRs. A nota 15 da DFP 2020 mostra que 3.01 é 'venda de produtos' (material didático), e a mesa entra só no resultado financeiro como ganho ou perda de capital; FRE 2023 (itens 1.2/1.3): 'a principal fonte de receita da Companhia é a área de educacional'. Start: a primeira formação com demonstração PIT inteiramente no regime é 2020-06-30, com o ITR 1T20 (entregue em 25/05/2020): lucro TTM de 2T19 a 1T20 (DFP 2019 + 1T20 - 1T19, todos entregues até 25/05/2020), ativo médio de 31/03/2019 e 31/03/2020 e comparativo do acumulado (1T19), todos de 2019 em diante; nenhuma formação anterior tem documento com até 200 dias. As quatro datas de maturidade (2020-06-30 a 2021-03-31, com ITR 1T20, 2T20, 3T20 e DFP 2020) também usam só insumos de 2019 em diante, e a primeira linha final (2021-06-30, ITR 1T21) compara 1T21 com 1T20. Correção menor à observação do coletor: nenhuma regressora configurada (ROA TTM, PL/ativo, ln ativo, FCO/ativo, crescimento acumulado no mesmo documento, dívida/ativo, caixa/ativo, giro) alcança 2018 nas datas de maturidade; só uma eventual coluna de crescimento TTM contra TTM (8 trimestres) alcançaria, e essas datas não são linhas finais. Recontagem independente: 17 datas no período, todas com documento de até 92 dias, lucro presente e presença de ATOM3 de 100% no ano anterior (COTAHIST local); maturidade de 4 datas dentro do período (o filtro de company_periods age antes do pool, como confirmado no código) dá 13 linhas de 2021-06-30 a 2024-06-30. São teto: dependem da coleta de mercado (fase 4), da rodada contábil (fase 5) e dos filtros de retorno. Inclusão condicionada a o pesquisador adotar a regra de predominância (> 50% da receita total); pela leitura estrita (qualquer operação com capital próprio = financeira) a companhia rende 0 linhas, e isso fica como sensibilidade."
+    },
+    {
+      "id": "E12-04",
+      "veredito": "confirmado",
+      "decisao_final": "corrigir",
+      "valor_final": "Data da cisão = 11/12/2024; end do company_periods = 2024-12-10",
+      "motivo": "FRE 015423 2024 v4 (linhas 24, 290, 390, 394 do texto: cisão 'concluída em 11 de dezembro de 2024', posse da nova diretoria e novo objeto social em vigor nessa data) e FRE 027677 2024 v5 item 1.12. COTAHIST local: ATOM3 passa de distribuição 106 para 107 em 11/12/2024 (3,85 em 10/12; 2,85 em 11/12), primeiro pregão de ATED3 em 11/12/2024 e de FICT3 (novo ISIN) em 19/12/2024. A DFP 2024 (nota 1, linha 1275) cita 30/11/2024 como 'data efetiva' contábil; o end de 10/12/2024 é robusto às duas datas. O filtro outside_company_period compara a saída da janela (exit_date) com o end: a janela da formação de 2024-06-30 sai em 2024-09-30 e fica dentro; a de 2024-09-30 sai em 2025-01-02 e fica fora. Qualquer end de 2024-09-30 a 2025-01-01 dá as mesmas linhas. O critério (último pregão antes do evento estrutural) é o mesmo da PRIO Forte (end 2023-01-06, antes do evento de 09/01/2023). Os anúncios de 28/03/2024 (fato relevante) e 10/05/2024 (contrato de alienação de controle) caem nas janelas das formações de 2023-12-31 e 2024-03-31, mas são notícias sobre a mesma companhia e o mesmo negócio, não quebra de regime."
+    },
+    {
+      "id": "E12-05",
+      "veredito": "confirmado",
+      "decisao_final": "excluir",
+      "valor_final": "Formação de 2024-09-30 fora pelo end (saída da janela em 2025-01-02 > 2024-12-10)",
+      "motivo": "A janela contém a AGE de 17/10/2024 (ATOM3 de 2,48 para 4,05 em 18/10, alta diária de 63%), o ex-cisão sem fator de 11/12/2024 e a troca de código e ISIN em 19/12/2024. Sai pelo company_periods, sem precisar de suspensão de retorno."
+    },
+    {
+      "id": "E12-06",
+      "veredito": "confirmado",
+      "decisao_final": "excluir",
+      "valor_final": "Regime Fictor/FASA (desde 11/12/2024) fora do company_periods",
+      "motivo": "FCA 2025 v5 e 2026 v9 com setor 'Emp. Adm. Part. - Alimentos'; FRE 2024 v4: holding pura sem operações próprias em 31/12/2024; DFP 2024 sem receita de venda; FICT3 em BDI 08 desde 27/02/2026 e RJ desde 17/04/2026. Quebra de continuidade econômica, não exclusão por RJ."
+    },
+    {
+      "id": "E12-07",
+      "veredito": "corrigido",
+      "decisao_final": "pendente",
+      "valor_final": "Filtro de financeiras: setor atual do cadastro ('Emp. Adm. Part. - Alimentos'), não financeiro, e a inclusão não depende dele. Setor descritivo (macro_sector) das 13 linhas: decisão do pesquisador entre (a) regra geral para todas as entradas de company_periods, 'setor = setor CVM do FCA vigente no período' ('Emp. Adm. Part. - Sem Setor Principal' → 'Holdings sem setor principal'; não muda a PRIO Forte, que é 'Petróleo e Gás' no cadastro e no FCA), ou (b) manter o setor do cadastro com alerta de setor anacrônico",
+      "motivo": "O setor é estático por companhia: prepare lê 'setor_atividade_cvm' de companies_reference.parquet e mapeia por sector_groups, e UNIVERSO_277.md define o setor pelo cadastro. Nem 'Alimentos' nem 'Sem Setor Principal' estão entre os setores financeiros da exclusão (Bancos, Seguradoras e Corretoras, Intermediação Financeira e as holdings desses setores), então a troca afeta só o rótulo setorial, não a elegibilidade. Trocar o setor só da 015423 seria o precedente casuístico que o PLANO_V11 veta. O 'cadastro datado' da E11 é um retrato atual do cad_cia_aberta (setor 'Emp. Adm. Part. - Alimentos'), não um setor por período, então não serve de regra. O FCA de 2017 v6 a 2024 v2 declara 'Sem Setor Principal' (conferido nos zips de dados abertos gravados em fontes/). Portanto o valor do coletor está correto como dado, mas só pode ser aplicado como regra geral restrita a company_periods ou ficar como limitação."
+    },
+    {
+      "id": "E12-08",
+      "veredito": "confirmado",
+      "decisao_final": "manter",
+      "valor_final": "Atom Educação e Editora (BR_CVM_027677, ATED3) continua excluída e sem encadeamento com a 015423",
+      "motivo": "Registrada na CVM em 18/10/2024, negociada desde 11/12/2024, com menos de 5 anos de ITR e DFP; ligar ATED3 ao histórico de ATOM3 seria uma sucessão nova fora da janela do universo (contraponto 5)."
+    },
+    {
+      "id": "E12-V1",
+      "veredito": "confirmado",
+      "decisao_final": "NA",
+      "valor_final": "36 de 36 fontes com sha256 idêntico ao registrado em fontes.json",
+      "motivo": "Recalculado o sha256 de todos os arquivos de fontes/ (DFP 2018-2024, ITR 3T24, FRE 2018-2024 da 015423, FRE 2024 da 027677, FRE e FCA de dados abertos de 2016-2026). Citações conferidas nos textos extraídos: FRE 2018 item 7.2 (daytrade e 80%), FRE 2019 item 7.2 (dois segmentos, sem percentual), FRE 2023 item 1.2 (educação como principal fonte de receita), FRE 2024 v4 (11/12/2024), DFP 2024 nota 1 (30/11/2024), DFP 2020 nota 15 (3.01 = venda de produtos). A DRE estruturada de round5 bate com composicao_resultado_anual.csv e composicao_resultado_itr_acumulado.csv."
+    },
+    {
+      "id": "E12-V2",
+      "veredito": "insuficiente",
+      "decisao_final": "pendente",
+      "valor_final": "COTAHIST utilizável (presença de ATOM3 de 100% em todas as datas de 2018-06-30 a 2024-09-30); retorno de provedor ainda não coletado",
+      "motivo": "Na COTAHIST à vista local (data/research/cotahist_vista_v11_20261004/anos), ATOM3 negocia em BDI 02 de 23/03/2017 a 18/12/2024, com presença de 100% no ano anterior em todas as 17 datas do período e em todas as datas anteriores desde 2018 (volume mediano diário de R$ 18 mil a R$ 384 mil). Mas a 015423 continua 'included = false' em round15/universo_v11.parquet e não aparece na coleta da fase 4 (commit f96d86c: candidatos, Yahoo, proventos e séries B3 só das 32 novas). O Yahoo pode ter migrado o histórico de ATOM3.SA para FICT3.SA; existe a via de série de retorno total B3. Dentro das janelas das linhas finais há uma bonificação de 0,1390451617 ação por ação com ex em 02/05/2022 (janela da formação de 2022-03-31; 2,97 → 2,61, exatamente o fator) e eventos de distribuição com ex em 29/04/2021 (janela de maturidade) e 25/04/2023 (janela da formação de 2023-03-31), que precisam dos proventos da B3. Sem essa coleta não há retorno conferido para nenhuma das 13 linhas."
+    },
+    {
+      "id": "E12-V3",
+      "veredito": "confirmado",
+      "decisao_final": "NA",
+      "valor_final": "Inclusão não abre precedente casuístico; a regra de predominância, aplicada aos 11 emissores 'Sem Setor Principal' das 335, expõe no máximo 1 linha da v9 (OSX, referência 2025), e só se o gatilho documental disparar",
+      "motivo": "O filtro documentado de financeiras do universo é o setor CVM (UNIVERSO_277.md), e ele já admite holdings 'Sem Setor Principal' com receita quase toda financeira: pela mesma conta, Monteiro Aranha fica acima de 50% em 14 de 14 exercícios e Ybyrá Capital tem 100% em 12 de 15 (outros 2 sem receita), e ambas estão selecionadas nas 335 (com 0 linhas na v9 por outros filtros). Pela regra vigente, a Atom de 2019-2024 (setor 'Sem Setor Principal', objeto 'Holding de instituições não financeiras', receita 89-97% educacional) entraria sem discussão; o teste de receita é mais estrito que o aplicado às demais e só serve para tirar 2017-2018, que não rendem linhas. Teste quantitativo da regra nos 11: só Monteiro Aranha, Ybyrá, Cemepe (sem receita) e OSX (2011, 2016 e 2025) passam de 50% em algum exercício; das que têm linhas na v9, só a OSX, com 1 linha de referência 2025, e o gatilho (FRE declarando mesa, tesouraria, intermediação, crédito ou seguros) não deve disparar para uma companhia de construção e afretamento naval. A verificação documental dos FRE dos 11 continua pendente."
+    }
+  ],
+  "lacunas": [
+    "Mercado (fase 4): ATOM3 não foi coletada (round15 mantém a 015423 com included = false). Falta Yahoo (ATOM3.SA ou FICT3.SA) ou a série de retorno total B3, mais os proventos da B3. Isso inclui a bonificação de 13,9% com ex em 02/05/2022 e as distribuições com ex em 29/04/2021 e 25/04/2023, todas dentro de janelas da amostra.",
+    "Contabilidade (fase 5): a 015423 não está no painel v10g. As DFs de 2019 a 2024 precisam entrar na rodada contábil v11, e o universo round15 precisa registrar a companhia como recuperada por período (reliable_start 2020-06-30, reliable_end 2024-12-10).",
+    "Decisão do pesquisador: adotar a regra de predominância (> 50% da receita total). Pela leitura estrita (qualquer operação com capital próprio = financeira, já que a tesouraria continua secundária de 2019 a 2024), a companhia rende 0 linhas, o que vale como cenário de sensibilidade.",
+    "Setor descritivo das linhas (E12-07): regra geral restrita a company_periods ou setor do cadastro com alerta. Nenhuma das duas afeta a elegibilidade.",
+    "Linha de 2024-06-30 (ITR 1T24): o lucro inclui IR/CS diferido de 20.049 mil, revertido na DFP 2024. O ROA TTM fica inflado; pede alerta ou sensibilidade, não exclusão.",
+    "Verificação documental dos FRE dos 11 emissores 'Sem Setor Principal'. O teste quantitativo limita a exposição a 1 linha da OSX.",
+    "As 13 linhas são teto: qualquer data de maturidade de 2020-06-30 a 2021-03-31 que falhe nos filtros de formação atrasa a entrada, e os filtros de retorno ainda não foram aplicados."
+  ],
+  "parecer": "A conclusão do coletor resiste à refutação. As 36 fontes conferem pelo sha256, e a DRE estruturada da CVM reproduz as tabelas. O regime Atom tem duas fases: em 2017-2018 predomina a mesa proprietária, com 100% de receita financeira em 2017 e o FRE 2018 declarando foco em daytrade e 80% das receitas vindas dele; de 2019 a 2024 predomina a venda de material educacional, com 89% a 97% da receita total por exercício e no máximo 32% num ITR acumulado. O 51,1% de 2018 está no limiar e provavelmente superestimado, porque parte de 3.06.01 é educacional, mas isso não muda nenhuma linha. O start de 2020-06-30 está correto e não pode ser antecipado: o ITR 1T20 é o primeiro documento disponível na data (PIT) com lucro TTM, ativo médio e comparativo inteiros em 2019 ou depois, e nenhuma formação anterior tem documento com até 200 dias. As quatro datas de maturidade também ficam dentro do regime, e o código confirma que linhas anteriores ao start não contam na maturidade. O end de 2024-12-10 é o último pregão com direito às ações da Atom Educação (cisão em 11/12/2024 pelo FRE e pela COTAHIST), segue o critério da PRIO Forte e tira a janela da formação de 2024-09-30, que atravessa a AGE, a cisão e a troca de código. A inclusão não é casuística: o filtro documentado de financeiras é o setor CVM, que nunca classificou a 015423 como financeira e já admite holdings com receita quase toda financeira (Monteiro Aranha, Ybyrá). Aplicada aos 11 emissores 'Sem Setor Principal', a regra de receita expõe no máximo 1 linha da v9. O único ajuste é o setor descritivo: trocar 'Alimentos' por 'Sem Setor Principal' só nesta companhia seria precedente, então isso deve virar uma regra geral para company_periods ou ficar como alerta. Decisão: recuperar por company_periods (gravado em company_periods.json), com teto de 13 linhas brutas, de 2021-06-30 a 2024-06-30 (12,2 calibradas). Ficam condicionadas à coleta de mercado de ATOM3 (com a bonificação de 2022), à rodada contábil v11 e ao aceite da regra de predominância; a leitura estrita, com 0 linhas, fica como sensibilidade."
+}

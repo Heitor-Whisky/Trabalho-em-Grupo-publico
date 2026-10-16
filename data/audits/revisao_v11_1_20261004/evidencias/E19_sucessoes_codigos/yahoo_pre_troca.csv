@@ -1,0 +1,5 @@
+id,provider_symbol,primeira_barra_yahoo,barras_antes_da_troca,barras_com_volume_antes,fechamentos_distintos_antes,barras_ano_anterior,pregoes_ano_anterior,barras_com_volume_ano_anterior,fechamentos_distintos_ano_anterior
+E19-01,CLSC4.SA,2012-01-20,0,0,0,0,246,0,0
+E19-02,SUZB3.SA,2010-01-04,1950,0,2,253,248,0,1
+E19-05,CAMB3.SA,2010-01-04,2056,451,5,0,247,0,0
+E19-06,LEVE3.SA,2010-01-04,254,0,1,248,248,0,1

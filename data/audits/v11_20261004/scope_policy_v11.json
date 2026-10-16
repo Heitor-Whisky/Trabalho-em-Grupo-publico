@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "version": "individual-inheritance-documented-absence-v2",
+  "mode": "individual_if_no_consolidated_at_period",
+  "assumption": "Ausência de consolidado no inventário CVM conhecido no corte é tratada como ausência de controladas. Não constitui conferência documental dessa ausência. Exceção revisada (revisão v11, tema E06): nos documentos de documented_consolidated_absence o consolidado existe só como preenchimento com zeros, a ausência de controladas está documentada no próprio protocolo e o individual é equivalente; cada um conta como sem consolidado a partir de evidence_available_date.",
+  "documented_consolidated_absence": [
+    {
+      "document_key": "BR_CVM_018368|DFP|2024-12-31|1|145123",
+      "evidence_available_date": "2025-02-27"
+    },
+    {
+      "document_key": "BR_CVM_018368|DFP|2025-12-31|2|156115",
+      "evidence_available_date": "2026-04-09"
+    },
+    {
+      "document_key": "BR_CVM_018368|ITR|2024-03-31|1|136629",
+      "evidence_available_date": "2024-05-07"
+    },
+    {
+      "document_key": "BR_CVM_018368|ITR|2024-06-30|1|141161",
+      "evidence_available_date": "2024-08-14"
+    },
+    {
+      "document_key": "BR_CVM_018368|ITR|2024-09-30|1|143167",
+      "evidence_available_date": "2024-11-13"
+    },
+    {
+      "document_key": "BR_CVM_024929|DFP|2024-12-31|1|144695",
+      "evidence_available_date": "2025-02-10"
+    },
+    {
+      "document_key": "BR_CVM_024929|DFP|2025-12-31|1|154688",
+      "evidence_available_date": "2026-02-10"
+    },
+    {
+      "document_key": "BR_CVM_024929|ITR|2024-03-31|1|136514",
+      "evidence_available_date": "2024-05-06"
+    },
+    {
+      "document_key": "BR_CVM_024929|ITR|2024-06-30|1|140072",
+      "evidence_available_date": "2024-07-30"
+    },
+    {
+      "document_key": "BR_CVM_024929|ITR|2024-09-30|1|142522",
+      "evidence_available_date": "2024-11-04"
+    }
+  ]
+}

@@ -27,3 +27,15 @@ O caso documental inicial é uma coluna comparativa patrimonial cujo cabeçalho 
 Quando a descrição de um operando não sustenta o conceito da identidade implementada, o controle é `not_verifiable`, com `applicability_status=account_semantics_not_verified` e a conta/descrição em `unverified_account_semantics_json`. Isso não aprova a conta, não cria um novo mapeamento e não bloqueia seu valor por uma equação inaplicável. As identidades de conceito reconhecido continuam podendo aprovar ou restringir. Ausência de componente também continua sem ser tratada como zero ou aprovação.
 
 Uma mesma demonstração financeira pode permitir conciliar ativo e passivo total e a atribuição do lucro, sem permitir as identidades industriais de passivo circulante/não circulante ou tributos. A decisão é por equação e operando, nunca por exclusão global da companhia.
+
+## Exceção aprovada: regras geradas por critério verificável (catálogo v2, 01/10/2026)
+
+O pesquisador aprovou em 01/10/2026 regras de correção de `DT_INI_EXERC` em janelas anuais de DFP geradas por critério explícito, sem revisão manual de PDF. O caso é o de janelas publicadas com início após o início do exercício, por exemplo 2018-12-01 para um exercício encerrado em 2018-12-31.
+
+Cada regra registra a evidência estruturada da própria CVM, com o arquivo e o hash do pacote, e a data em que a evidência ficou disponível. Há dois tipos de evidência:
+- **E1:** outro documento publica a janela padrão do mesmo período com valores idênticos.
+- **E2:** vale só para o padrão de digitação, com janela aparente de até 62 dias ou início fora do dia 1. A receita da janela é maior ou igual à receita de 9M do mesmo exercício e no máximo o dobro dela.
+
+Janelas de vários meses que começam no dia 1 podem ser períodos curtos legítimos, como uma transição de exercício. Por isso só são corrigidas com E1.
+
+O gerador é `data/audits/v10b_20260930/gerar_catalogo_datas.py`, e as decisões ficam em `decisoes_datas_inicio.parquet`. O catálogo v1, de curadoria manual, permanece válido e incluído. Para desligar a exceção, as configurações de etapa devem apontar para o v1.

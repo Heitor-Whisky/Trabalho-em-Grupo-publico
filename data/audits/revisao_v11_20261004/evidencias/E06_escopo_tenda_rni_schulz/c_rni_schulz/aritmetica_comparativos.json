@@ -1,0 +1,560 @@
+[
+ {
+  "empresa": "RNI NEGÓCIOS IMOBILIÁRIOS S.A.",
+  "company_id": "BR_CVM_020451",
+  "formacao": "2019-03-31",
+  "documento": "81209 (DFP 2018-12-31 v1, recebido 2019-03-14)",
+  "documento_anterior": "72315 (DFP 2017-12-31 v2, recebido 2018-03-15)",
+  "janelas_penultimo": [
+   {
+    "quadro": "BPA",
+    "DT_INI_EXERC": null,
+    "DT_FIM_EXERC": "2017-12-31",
+    "linhas": 65
+   },
+   {
+    "quadro": "BPP",
+    "DT_INI_EXERC": null,
+    "DT_FIM_EXERC": "2017-12-31",
+    "linhas": 113
+   },
+   {
+    "quadro": "DFC_MI",
+    "DT_INI_EXERC": "2017-12-01",
+    "DT_FIM_EXERC": "2017-12-31",
+    "linhas": 64
+   },
+   {
+    "quadro": "DMPL",
+    "DT_INI_EXERC": "2017-12-01",
+    "DT_FIM_EXERC": "2017-12-31",
+    "linhas": 240
+   },
+   {
+    "quadro": "DRE",
+    "DT_INI_EXERC": "2017-12-01",
+    "DT_FIM_EXERC": "2017-12-31",
+    "linhas": 44
+   },
+   {
+    "quadro": "DVA",
+    "DT_INI_EXERC": "2017-12-01",
+    "DT_FIM_EXERC": "2017-12-31",
+    "linhas": 44
+   }
+  ],
+  "janelas_ultimo_dfp_anterior": [
+   {
+    "quadro": "BPA",
+    "DT_INI_EXERC": null,
+    "DT_FIM_EXERC": "2017-12-31",
+    "linhas": 74
+   },
+   {
+    "quadro": "BPP",
+    "DT_INI_EXERC": null,
+    "DT_FIM_EXERC": "2017-12-31",
+    "linhas": 113
+   },
+   {
+    "quadro": "DFC_MI",
+    "DT_INI_EXERC": "2017-12-01",
+    "DT_FIM_EXERC": "2017-12-31",
+    "linhas": 61
+   },
+   {
+    "quadro": "DMPL",
+    "DT_INI_EXERC": "2017-12-01",
+    "DT_FIM_EXERC": "2017-12-31",
+    "linhas": 240
+   },
+   {
+    "quadro": "DRE",
+    "DT_INI_EXERC": "2017-12-01",
+    "DT_FIM_EXERC": "2017-12-31",
+    "linhas": 44
+   },
+   {
+    "quadro": "DVA",
+    "DT_INI_EXERC": "2017-12-01",
+    "DT_FIM_EXERC": "2017-12-31",
+    "linhas": 44
+   }
+  ],
+  "T1_itr_janelas": [
+   {
+    "id_doc": "66983",
+    "dt_refer": "2017-03-31",
+    "versao": "3",
+    "recebido": "2017-06-30",
+    "conta": "3.01",
+    "inicio": "2017-01-01",
+    "fim": "2017-03-31",
+    "valor_mil": "74666.0000000000"
+   },
+   {
+    "id_doc": "66983",
+    "dt_refer": "2017-03-31",
+    "versao": "3",
+    "recebido": "2017-06-30",
+    "conta": "3.11",
+    "inicio": "2017-01-01",
+    "fim": "2017-03-31",
+    "valor_mil": "-26407.0000000000"
+   },
+   {
+    "id_doc": "67914",
+    "dt_refer": "2017-06-30",
+    "versao": "2",
+    "recebido": "2017-08-11",
+    "conta": "3.01",
+    "inicio": "2017-01-01",
+    "fim": "2017-06-30",
+    "valor_mil": "143727.0000000000"
+   },
+   {
+    "id_doc": "67914",
+    "dt_refer": "2017-06-30",
+    "versao": "2",
+    "recebido": "2017-08-11",
+    "conta": "3.01",
+    "inicio": "2017-04-01",
+    "fim": "2017-06-30",
+    "valor_mil": "69061.0000000000"
+   },
+   {
+    "id_doc": "67914",
+    "dt_refer": "2017-06-30",
+    "versao": "2",
+    "recebido": "2017-08-11",
+    "conta": "3.11",
+    "inicio": "2017-01-01",
+    "fim": "2017-06-30",
+    "valor_mil": "-62055.0000000000"
+   },
+   {
+    "id_doc": "67914",
+    "dt_refer": "2017-06-30",
+    "versao": "2",
+    "recebido": "2017-08-11",
+    "conta": "3.11",
+    "inicio": "2017-04-01",
+    "fim": "2017-06-30",
+    "valor_mil": "-35648.0000000000"
+   },
+   {
+    "id_doc": "69623",
+    "dt_refer": "2017-09-30",
+    "versao": "1",
+    "recebido": "2017-11-09",
+    "conta": "3.01",
+    "inicio": "2017-01-01",
+    "fim": "2017-09-30",
+    "valor_mil": "216761.0000000000"
+   },
+   {
+    "id_doc": "69623",
+    "dt_refer": "2017-09-30",
+    "versao": "1",
+    "recebido": "2017-11-09",
+    "conta": "3.01",
+    "inicio": "2017-07-01",
+    "fim": "2017-09-30",
+    "valor_mil": "73034.0000000000"
+   },
+   {
+    "id_doc": "69623",
+    "dt_refer": "2017-09-30",
+    "versao": "1",
+    "recebido": "2017-11-09",
+    "conta": "3.11",
+    "inicio": "2017-01-01",
+    "fim": "2017-09-30",
+    "valor_mil": "-74071.0000000000"
+   },
+   {
+    "id_doc": "69623",
+    "dt_refer": "2017-09-30",
+    "versao": "1",
+    "recebido": "2017-11-09",
+    "conta": "3.11",
+    "inicio": "2017-07-01",
+    "fim": "2017-09-30",
+    "valor_mil": "-12016.0000000000"
+   }
+  ],
+  "T1_inicios_acumulados": [
+   "2017-01-01"
+  ],
+  "balancos": {
+   "caixa_1.01.01_2016-12-31": "199814.0000000000",
+   "aplicacoes_1.01.02_2016-12-31": "0E-10",
+   "caixa_1.01.01_2017-12-31": "98072.0000000000",
+   "aplicacoes_1.01.02_2017-12-31": "0E-10",
+   "PL_2.03_2016-12-31": "754110.0000000000",
+   "PL_2.03_2017-12-31": "650031.0000000000"
+  },
+  "comparativo_no_documento": {
+   "receita_3.01": "289715.0000000000",
+   "lucro_3.11": "-93669.0000000000",
+   "dfc_lucro_6.01.01.01": "-93669.0000000000",
+   "dfc_variacao_6.05": "-101742.0000000000",
+   "dfc_saldo_inicial_6.05.01": "199814.0000000000",
+   "dfc_saldo_final_6.05.02": "98072.0000000000",
+   "dmpl_saldo_inicial_5.01": "754110.0000000000",
+   "dmpl_saldo_final_5.07": "650031.0000000000",
+   "dre_inicio_declarado": [
+    "2017-12-01"
+   ]
+  },
+  "ultimo_no_documento_anterior": {
+   "receita_3.01": "289715.0000000000",
+   "lucro_3.11": "-93669.0000000000",
+   "dfc_lucro_6.01.01.01": "-93669.0000000000",
+   "dfc_variacao_6.05": "-101742.0000000000",
+   "dfc_saldo_inicial_6.05.01": "199814.0000000000",
+   "dfc_saldo_final_6.05.02": "98072.0000000000",
+   "dmpl_saldo_inicial_5.01": "754110.0000000000",
+   "dmpl_saldo_final_5.07": "650031.0000000000",
+   "dre_inicio_declarado": [
+    "2017-12-01"
+   ]
+  },
+  "T5": {
+   "receita_comparativa": "289715.0000000000",
+   "receita_9m_itr": "216761.0000000000",
+   "q4_implicito": "72954.0000000000",
+   "trimestres_itr_3_meses": {
+    "2017-01-01..2017-03-31": "74666.0000000000",
+    "2017-04-01..2017-06-30": "69061.0000000000",
+    "2017-07-01..2017-09-30": "73034.0000000000"
+   }
+  },
+  "testes": [
+   {
+    "teste": "T1 ITR do exercício começam em 01/01",
+    "resultado": true,
+    "detalhe": "inícios acumulados nos ITR de 2017: ['2017-01-01']"
+   },
+   {
+    "teste": "T2a DFC saldo inicial = caixa do balanço em 2016-12-31",
+    "resultado": true,
+    "detalhe": "6.05.01 = 199814.0000000000; 1.01.01 em 2016-12-31 = 199814.0000000000; 1.01.02 = 0E-10; confere com 1.01.01"
+   },
+   {
+    "teste": "T2b DFC saldo final = caixa do balanço em 2017-12-31",
+    "resultado": true,
+    "detalhe": "6.05.02 = 98072.0000000000; 1.01.01 em 2017-12-31 = 98072.0000000000; 1.01.02 = 0E-10; confere com 1.01.01"
+   },
+   {
+    "teste": "T2c variação = final - inicial",
+    "resultado": true,
+    "detalhe": "6.05 = -101742.0000000000"
+   },
+   {
+    "teste": "T3 DFC lucro (6.01.01.01) = DRE 3.11 na mesma janela",
+    "resultado": true,
+    "detalhe": "6.01.01.01 = -93669.0000000000; 3.11 = -93669.0000000000"
+   },
+   {
+    "teste": "T4a DMPL saldo inicial = PL do balanço em 2016-12-31",
+    "resultado": true,
+    "detalhe": "5.01 = 754110.0000000000; 2.03 em 2016-12-31 = 754110.0000000000"
+   },
+   {
+    "teste": "T4b DMPL saldo final = PL do balanço em 2017-12-31",
+    "resultado": true,
+    "detalhe": "5.07 = 650031.0000000000; 2.03 em 2017-12-31 = 650031.0000000000"
+   },
+   {
+    "teste": "T5 receita anual - 9M = trimestre de ordem de grandeza comparável",
+    "resultado": true,
+    "detalhe": "4º tri implícito = 72954.0000000000; média dos trimestres dos ITR = 72254; razão = 1.010"
+   },
+   {
+    "teste": "T6 coluna ÚLTIMO da DFP anterior repete o mesmo valor (o erro de DT_INI está nas duas)",
+    "resultado": true,
+    "detalhe": "comparativo: receita 289715.0000000000, lucro -93669.0000000000, início declarado ['2017-12-01']; DFP anterior: receita 289715.0000000000, lucro -93669.0000000000, início declarado ['2017-12-01']"
+   }
+  ]
+ },
+ {
+  "empresa": "SCHULZ S.A.",
+  "company_id": "BR_CVM_014664",
+  "formacao": "2020-03-31",
+  "documento": "91218 (DFP 2019-12-31 v1, recebido 2020-02-27)",
+  "documento_anterior": "81565 (DFP 2018-12-31 v2, recebido 2019-03-27)",
+  "janelas_penultimo": [
+   {
+    "quadro": "BPA",
+    "DT_INI_EXERC": null,
+    "DT_FIM_EXERC": "2018-12-31",
+    "linhas": 78
+   },
+   {
+    "quadro": "BPP",
+    "DT_INI_EXERC": null,
+    "DT_FIM_EXERC": "2018-12-31",
+    "linhas": 116
+   },
+   {
+    "quadro": "DFC_MI",
+    "DT_INI_EXERC": "2018-01-31",
+    "DT_FIM_EXERC": "2018-12-31",
+    "linhas": 52
+   },
+   {
+    "quadro": "DMPL",
+    "DT_INI_EXERC": "2018-01-31",
+    "DT_FIM_EXERC": "2018-12-31",
+    "linhas": 272
+   },
+   {
+    "quadro": "DRE",
+    "DT_INI_EXERC": "2018-01-31",
+    "DT_FIM_EXERC": "2018-12-31",
+    "linhas": 36
+   },
+   {
+    "quadro": "DVA",
+    "DT_INI_EXERC": "2018-01-31",
+    "DT_FIM_EXERC": "2018-12-31",
+    "linhas": 40
+   }
+  ],
+  "janelas_ultimo_dfp_anterior": [
+   {
+    "quadro": "BPA",
+    "DT_INI_EXERC": null,
+    "DT_FIM_EXERC": "2018-12-31",
+    "linhas": 77
+   },
+   {
+    "quadro": "BPP",
+    "DT_INI_EXERC": null,
+    "DT_FIM_EXERC": "2018-12-31",
+    "linhas": 115
+   },
+   {
+    "quadro": "DFC_MI",
+    "DT_INI_EXERC": "2018-01-31",
+    "DT_FIM_EXERC": "2018-12-31",
+    "linhas": 49
+   },
+   {
+    "quadro": "DMPL",
+    "DT_INI_EXERC": "2018-01-31",
+    "DT_FIM_EXERC": "2018-12-31",
+    "linhas": 272
+   },
+   {
+    "quadro": "DRE",
+    "DT_INI_EXERC": "2018-01-31",
+    "DT_FIM_EXERC": "2018-12-31",
+    "linhas": 36
+   },
+   {
+    "quadro": "DVA",
+    "DT_INI_EXERC": "2018-01-31",
+    "DT_FIM_EXERC": "2018-12-31",
+    "linhas": 40
+   }
+  ],
+  "T1_itr_janelas": [
+   {
+    "id_doc": "74182",
+    "dt_refer": "2018-03-31",
+    "versao": "1",
+    "recebido": "2018-05-10",
+    "conta": "3.01",
+    "inicio": "2018-01-01",
+    "fim": "2018-03-31",
+    "valor_mil": "207607.0000000000"
+   },
+   {
+    "id_doc": "74182",
+    "dt_refer": "2018-03-31",
+    "versao": "1",
+    "recebido": "2018-05-10",
+    "conta": "3.11",
+    "inicio": "2018-01-01",
+    "fim": "2018-03-31",
+    "valor_mil": "12292.0000000000"
+   },
+   {
+    "id_doc": "76858",
+    "dt_refer": "2018-06-30",
+    "versao": "1",
+    "recebido": "2018-08-09",
+    "conta": "3.01",
+    "inicio": "2018-01-01",
+    "fim": "2018-06-30",
+    "valor_mil": "439060.0000000000"
+   },
+   {
+    "id_doc": "76858",
+    "dt_refer": "2018-06-30",
+    "versao": "1",
+    "recebido": "2018-08-09",
+    "conta": "3.01",
+    "inicio": "2018-04-01",
+    "fim": "2018-06-30",
+    "valor_mil": "231453.0000000000"
+   },
+   {
+    "id_doc": "76858",
+    "dt_refer": "2018-06-30",
+    "versao": "1",
+    "recebido": "2018-08-09",
+    "conta": "3.11",
+    "inicio": "2018-01-01",
+    "fim": "2018-06-30",
+    "valor_mil": "27914.0000000000"
+   },
+   {
+    "id_doc": "76858",
+    "dt_refer": "2018-06-30",
+    "versao": "1",
+    "recebido": "2018-08-09",
+    "conta": "3.11",
+    "inicio": "2018-04-01",
+    "fim": "2018-06-30",
+    "valor_mil": "15622.0000000000"
+   },
+   {
+    "id_doc": "79178",
+    "dt_refer": "2018-09-30",
+    "versao": "2",
+    "recebido": "2018-11-14",
+    "conta": "3.01",
+    "inicio": "2018-01-01",
+    "fim": "2018-09-30",
+    "valor_mil": "696081.0000000000"
+   },
+   {
+    "id_doc": "79178",
+    "dt_refer": "2018-09-30",
+    "versao": "2",
+    "recebido": "2018-11-14",
+    "conta": "3.01",
+    "inicio": "2018-07-01",
+    "fim": "2018-09-30",
+    "valor_mil": "257021.0000000000"
+   },
+   {
+    "id_doc": "79178",
+    "dt_refer": "2018-09-30",
+    "versao": "2",
+    "recebido": "2018-11-14",
+    "conta": "3.11",
+    "inicio": "2018-01-01",
+    "fim": "2018-09-30",
+    "valor_mil": "50082.0000000000"
+   },
+   {
+    "id_doc": "79178",
+    "dt_refer": "2018-09-30",
+    "versao": "2",
+    "recebido": "2018-11-14",
+    "conta": "3.11",
+    "inicio": "2018-07-01",
+    "fim": "2018-09-30",
+    "valor_mil": "22168.0000000000"
+   }
+  ],
+  "T1_inicios_acumulados": [
+   "2018-01-01"
+  ],
+  "balancos": {
+   "caixa_1.01.01_2017-12-31": "74923.0000000000",
+   "aplicacoes_1.01.02_2017-12-31": "212778.0000000000",
+   "caixa_1.01.01_2018-12-31": "36021.0000000000",
+   "aplicacoes_1.01.02_2018-12-31": "263102.0000000000",
+   "PL_2.03_2017-12-31": "487196.0000000000",
+   "PL_2.03_2018-12-31": "540706.0000000000"
+  },
+  "comparativo_no_documento": {
+   "receita_3.01": "946587.0000000000",
+   "lucro_3.11": "70215.0000000000",
+   "dfc_lucro_6.01.01.01": "70215.0000000000",
+   "dfc_variacao_6.05": "11422.0000000000",
+   "dfc_saldo_inicial_6.05.01": "287701.0000000000",
+   "dfc_saldo_final_6.05.02": "299123.0000000000",
+   "dmpl_saldo_inicial_5.01": "487196.0000000000",
+   "dmpl_saldo_final_5.07": "540706.0000000000",
+   "dre_inicio_declarado": [
+    "2018-01-31"
+   ]
+  },
+  "ultimo_no_documento_anterior": {
+   "receita_3.01": "946587.0000000000",
+   "lucro_3.11": "70215.0000000000",
+   "dfc_lucro_6.01.01.01": "70215.0000000000",
+   "dfc_variacao_6.05": "11422.0000000000",
+   "dfc_saldo_inicial_6.05.01": "287701.0000000000",
+   "dfc_saldo_final_6.05.02": "299123.0000000000",
+   "dmpl_saldo_inicial_5.01": "487196.0000000000",
+   "dmpl_saldo_final_5.07": "540706.0000000000",
+   "dre_inicio_declarado": [
+    "2018-01-31"
+   ]
+  },
+  "T5": {
+   "receita_comparativa": "946587.0000000000",
+   "receita_9m_itr": "696081.0000000000",
+   "q4_implicito": "250506.0000000000",
+   "trimestres_itr_3_meses": {
+    "2018-01-01..2018-03-31": "207607.0000000000",
+    "2018-04-01..2018-06-30": "231453.0000000000",
+    "2018-07-01..2018-09-30": "257021.0000000000"
+   }
+  },
+  "testes": [
+   {
+    "teste": "T1 ITR do exercício começam em 01/01",
+    "resultado": true,
+    "detalhe": "inícios acumulados nos ITR de 2018: ['2018-01-01']"
+   },
+   {
+    "teste": "T2a DFC saldo inicial = caixa do balanço em 2017-12-31",
+    "resultado": true,
+    "detalhe": "6.05.01 = 287701.0000000000; 1.01.01 em 2017-12-31 = 74923.0000000000; 1.01.02 = 212778.0000000000; confere com 1.01.01 + 1.01.02"
+   },
+   {
+    "teste": "T2b DFC saldo final = caixa do balanço em 2018-12-31",
+    "resultado": true,
+    "detalhe": "6.05.02 = 299123.0000000000; 1.01.01 em 2018-12-31 = 36021.0000000000; 1.01.02 = 263102.0000000000; confere com 1.01.01 + 1.01.02"
+   },
+   {
+    "teste": "T2c variação = final - inicial",
+    "resultado": true,
+    "detalhe": "6.05 = 11422.0000000000"
+   },
+   {
+    "teste": "T3 DFC lucro (6.01.01.01) = DRE 3.11 na mesma janela",
+    "resultado": true,
+    "detalhe": "6.01.01.01 = 70215.0000000000; 3.11 = 70215.0000000000"
+   },
+   {
+    "teste": "T4a DMPL saldo inicial = PL do balanço em 2017-12-31",
+    "resultado": true,
+    "detalhe": "5.01 = 487196.0000000000; 2.03 em 2017-12-31 = 487196.0000000000"
+   },
+   {
+    "teste": "T4b DMPL saldo final = PL do balanço em 2018-12-31",
+    "resultado": true,
+    "detalhe": "5.07 = 540706.0000000000; 2.03 em 2018-12-31 = 540706.0000000000"
+   },
+   {
+    "teste": "T5 receita anual - 9M = trimestre de ordem de grandeza comparável",
+    "resultado": true,
+    "detalhe": "4º tri implícito = 250506.0000000000; média dos trimestres dos ITR = 232027; razão = 1.080"
+   },
+   {
+    "teste": "T6 coluna ÚLTIMO da DFP anterior repete o mesmo valor (o erro de DT_INI está nas duas)",
+    "resultado": true,
+    "detalhe": "comparativo: receita 946587.0000000000, lucro 70215.0000000000, início declarado ['2018-01-31']; DFP anterior: receita 946587.0000000000, lucro 70215.0000000000, início declarado ['2018-01-31']"
+   }
+  ]
+ }
+]

@@ -1,0 +1,11 @@
+{
+  "selection": "../data/research/round5/selection.parquet",
+  "reference": "../Base_Referencia_B3_CVM_2011_2025_revisada.xlsx",
+  "frozen_companies": "../data/research/round5/companies_reference.parquet",
+  "instrument_restrictions": "../data/research/round5/instrument_restrictions.parquet",
+  "price_coverage": "../data/research/round3/full/cobertura_precos.parquet",
+  "financial_coverage": "../data/research/round3/full/cobertura_financeira_periodos.parquet",
+  "yahoo_associations": "../data/exports/mestrado_20260916_200025/instrumentos/associacoes_yahoo.parquet",
+  "previous_price_audit": "../data/audits/validacao_academica_v9_20260926/retornos_amostra_json_original.csv",
+  "previous_report": "../data/audits/validacao_academica_v9_20260926/RELATORIO_VALIDACAO_V9.md"
+}

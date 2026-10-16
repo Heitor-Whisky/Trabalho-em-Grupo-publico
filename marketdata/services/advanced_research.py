@@ -7,8 +7,15 @@ import polars as pl
 from marketdata.analytics.account_labels import normalized_label, normalized_label_expression, enabled, scope_account_names
 from marketdata.analytics.advanced_indicators import AdvancedIndicators
 from marketdata.analytics.knowledge_quarters import KnowledgeQuarters
-from marketdata.services.quarterly_research import QuarterlyResearch, dump, save_table, document_key_expr
+from marketdata.services.quarterly_research import QuarterlyResearch, dump, save_table, document_key_expr, drop_superseded_warmup, restated_fields
 from marketdata.utils.files import compute_file_sha256
+
+
+def absence_probes(dictionary):
+    """Enabled absence policies (labeled zero when no matching line exists)."""
+    policies = [dictionary.get('capex_intangible_absence'), dictionary.get('lease_outside_absence'),
+                (dictionary.get('capex_extended') or {}).get('absence') if (dictionary.get('capex_extended') or {}).get('enabled') else None]
+    return [p for p in policies if p and p.get('enabled')]
 
 
 class AdvancedResearch(QuarterlyResearch):
@@ -60,6 +67,10 @@ class AdvancedResearch(QuarterlyResearch):
                     predicate |= term
                 # Keep restricted-cash candidates to prevent silently deducting them.
                 predicate |= (pl.col('statement_type')=='BPA') & pl.col('account_name').str.to_lowercase().str.contains('|'.join(self.dictionary['restricted_cash_words']))
+                # Absence policies must see every line that could contradict them.
+                for probe in absence_probes(self.dictionary):
+                    predicate |= (pl.col('statement_type').is_in(probe['statements']) & pl.col('account_code').str.starts_with(probe['prefix'])
+                        & normalized_label_expression(pl.col('account_name'),'nfd_lower_accent_whitespace_v2').str.contains(probe['pattern']))
                 pieces.append(s.filter(predicate & pl.col('equity_column').fill_null('').eq('')).with_columns(document_key_expr()).collect())
                 print('Componentes',path.name,flush=True)
             save_table(cache,pl.concat(pieces).unique('canonical_id'))
@@ -72,12 +83,23 @@ class AdvancedResearch(QuarterlyResearch):
         rows=self.controlled_rows(rows)
         docs=self.documentary_accounts.augment_documents(docs,obs['company_id'],obs['filing_date'])
         allow_fallback = self.cfg.get('allow_individual_fallback', False)
-        engine=self.engine_class(rows,docs,obs,self.cfg.get('consolidated',True),self.cfg.get('tolerance_brl','0.01'),
-            [b['date'] for b in self.breaks if b['company_id']==obs['company_id']],self.cfg.get('precision_evidence',{}),self.documentary_evidence,self.comparability_policy,allow_individual_fallback=allow_fallback,scope_policy=getattr(self,'scope_policy',None))
-        cells=self.calculator_class(engine,self.dictionary).calculate(obs['reference_date']);output=[]
-        cells.update(self.disclosed_values.for_observation(engine, cells))
+        def factory(rows,docs,obs):
+            rows=drop_superseded_warmup(rows,obs.get('filing_date'),self.cfg.get('observation_start'))
+            return self.engine_class(rows,docs,obs,self.cfg.get('consolidated',True),self.cfg.get('tolerance_brl','0.01'),
+                [b['date'] for b in self.breaks if b['company_id']==obs['company_id']],self.cfg.get('precision_evidence',{}),self.documentary_evidence,self.comparability_policy,allow_individual_fallback=allow_fallback,scope_policy=getattr(self,'scope_policy',None))
+        def compute(engine):
+            cells=self.calculator_class(engine,self.dictionary).calculate(obs['reference_date'])
+            cells.update(self.disclosed_values.for_observation(engine, cells))
+            return cells
+        engine=factory(rows,docs,obs);cells=compute(engine);output=[]
+        from marketdata.analytics.deferred_knowledge import recover, record_fields
+        deferred=self.cfg.get('deferred_knowledge') or {}
+        recovered,_=recover(factory,compute,rows,docs,obs,engine,cells,deferred)
+        for name,(cell,_,_) in recovered.items():
+            cells[name]=cell
         for name,c in cells.items():
-            c=engine.apply_observation_restriction(c)
+            cell_engine=recovered[name][1] if name in recovered else engine
+            c=cell_engine.apply_observation_restriction(c)
             available=c.value is not None
             if available:status='proxy' if 'proxy' in name else 'principal'
             elif any('mapping' in r for r in c.reasons):status='unavailable_mapping_or_source'
@@ -88,13 +110,16 @@ class AdvancedResearch(QuarterlyResearch):
                 first_version_missing=obs['first_version_missing'],variable=name,value=float(c.value) if available else None,
                 value_decimal=str(c.value) if available else None,status=status,reasons=sorted(c.reasons),
                 formula=c.formula,canonical_components=sorted(c.origins),calculation_json=json.dumps(c.calculation,default=str),
-                consolidated=engine.consolidated,unit='ratio' if name.startswith(('roic','tax_rate','net_debt_ebitda','ebitda_margin')) else 'BRL',
+                consolidated=cell_engine.consolidated,unit='ratio' if name.startswith(('roic','tax_rate','net_debt_ebitda','ebitda_margin')) else 'BRL',
                 dictionary_version=self.dictionary['version'],lease_policy=self.dictionary['principal_debt_variant'],
                 lease_comparability_flag='reported_accounting_basis_no_pre_IFRS16_reconstruction',
-                tax_assumption='effective_total_tax_rate_not_operating_tax' if 'proxy' in name else None))
+                tax_assumption='effective_total_tax_rate_not_operating_tax' if 'proxy' in name else None,
+                **record_fields(recovered,name,bool(deferred.get('enabled')))))
         from marketdata.analytics.comparability_policy import result_metadata
         for record in output:
-            record.update(result_metadata(cells[record['variable']], engine))
+            name=record['variable']
+            record.update(result_metadata(cells[name], recovered[name][1] if name in recovered else engine))
+            record.update(restated_fields(record, engine))
         return output
 
 

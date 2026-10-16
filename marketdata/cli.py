@@ -22,8 +22,31 @@ def _check_downloads(results):
         raise RuntimeError(f"Downloads failed: {failed}")
 
 
-def setup_logging(level_name: str = "INFO") -> None:
-    """Configure console and file logging."""
+# Commands whose calculation trail (calculation_json) depends on the iteration order of sets: they always run with the documented
+# research environment (data/audits/melhorias_20261016/semente: same values, different trail order with another PYTHONHASHSEED).
+DETERMINISTIC_COMMANDS = {"regenerate-derived", "reintegrate", "research", "prepare-research", "audit-gaps", "deliver-panel", "release-panel"}
+RESEARCH_ENVIRONMENT = {"PYTHONHASHSEED": "0", "MKL_THREADING_LAYER": "sequential"}
+
+
+def ensure_research_environment(command, argv=None, environ=None, run=None):
+    """Re-run the command with PYTHONHASHSEED=0 and MKL_THREADING_LAYER=sequential when they are not set (returns the exit code),
+    or None when the current process already has them. The hash seed cannot change inside a running interpreter."""
+    import os
+    import subprocess
+    environ = os.environ if environ is None else environ
+    if command not in DETERMINISTIC_COMMANDS or all(environ.get(k) == v for k, v in RESEARCH_ENVIRONMENT.items()):
+        return None
+    argv = sys.argv[1:] if argv is None else argv
+    print(f"marketdata {command}: reexecutando com {RESEARCH_ENVIRONMENT} (ambiente documentado das rodadas de pesquisa)", file=sys.stderr)
+    return (run or subprocess.run)([sys.executable, "-m", "marketdata", *argv], env={**environ, **RESEARCH_ENVIRONMENT}).returncode
+
+
+LEGACY_COMMANDS = {"gui", "rebuild-local", "download-cvm", "download-b3", "update", "build-financials", "build-prices",
+                   "build-fundamentals", "validate", "status"}
+
+
+def setup_logging(level_name: str = "INFO", stream=None) -> None:
+    """Configure console and file logging (console on ``stream``, stdout by default)."""
     from logging.handlers import RotatingFileHandler
 
     cfg = load_config()
@@ -35,7 +58,7 @@ def setup_logging(level_name: str = "INFO") -> None:
         level=getattr(logging, cfg.logging.level.upper(), logging.INFO),
         format=cfg.logging.format,
         handlers=[
-            logging.StreamHandler(sys.stdout),
+            logging.StreamHandler(stream or sys.stdout),
             RotatingFileHandler(
                 target, maxBytes=5_000_000, backupCount=3, encoding="utf-8"
             ),
@@ -246,6 +269,9 @@ def main() -> None:
     p_continuity.add_argument('config', type=Path)
     p_continuity.add_argument('output', type=Path)
     p_continuity.add_argument('--no-resume', action='store_true', help='Require a new output directory')
+    p_gaps = subparsers.add_parser('audit-gaps', help='Per-cell gap states and closed-vocabulary causes of an integrated panel; optional release gate against a baseline')
+    p_gaps.add_argument('config', type=Path)
+    p_gaps.add_argument('output', type=Path)
     p_derived = subparsers.add_parser('regenerate-derived', help='Recompute configured local analytical layers in an isolated output')
     p_derived.add_argument('config', type=Path)
     p_derived.add_argument('--policy', type=Path, help='Versioned external comparability policy shared by every stage')
@@ -270,6 +296,28 @@ def main() -> None:
     p_reported.add_argument('--format', choices=['csv','parquet'], default='parquet')
     p_prepare = subparsers.add_parser('prepare-research', help='Treat completed local partitions using an external research policy; no downloads')
     p_prepare.add_argument('config', type=Path)
+    p_estimation = subparsers.add_parser('prepare-estimation', help='Prepare a local estimation sample from a frozen panel using an explicit configuration')
+    p_estimation.add_argument('config', type=Path)
+    p_formation = subparsers.add_parser('formation', help='Build the formation panel (common dates, instrument, liquidity, returns) from a configuration')
+    p_formation.add_argument('config', type=Path)
+    p_reintegrate = subparsers.add_parser('reintegrate', help='Reintegrate TTM and derived layers of a regeneration run from a configuration')
+    p_reintegrate.add_argument('config', type=Path)
+    p_stage_copy = subparsers.add_parser('staging-copy', help='Copy the final outputs of a staged run to the project and check every file by sha256')
+    p_stage_copy.add_argument('source', type=Path)
+    p_stage_copy.add_argument('destination', type=Path)
+    p_stage_copy.add_argument('--record', type=Path, required=True, help='JSON record of the verified copy')
+    p_stage_copy.add_argument('--all-files', action='store_true', help='Copy every file (default: the cut of a regeneration run)')
+    p_stage_remove = subparsers.add_parser('staging-remove', help='Remove a staging folder after an identical verified copy (no junctions)')
+    p_stage_remove.add_argument('folder', type=Path)
+    p_stage_remove.add_argument('--record', type=Path, required=True)
+    p_stage_remove.add_argument('--removed', type=Path, required=True, help='CSV list of the removed files')
+    p_release = subparsers.add_parser('release-panel', help='Deliver a new version of the wide panel from a configuration (previous panel, runs, gaps, locks)')
+    p_release.add_argument('config', type=Path)
+    p_deliver = subparsers.add_parser('deliver-panel', help='Deliver the wide panel from the previous panel, a reintegrated run and the gap cells')
+    p_deliver.add_argument('previous_panel', type=Path)
+    p_deliver.add_argument('run', type=Path)
+    p_deliver.add_argument('gap_cells', type=Path)
+    p_deliver.add_argument('output', type=Path)
 
     p_ref = subparsers.add_parser("reference", help="Reconcile external XLSX; dry run by default, no downloads")
     p_ref.add_argument("path", type=Path)
@@ -379,11 +427,55 @@ def main() -> None:
     )
 
     args = parser.parse_args()
+    code = ensure_research_environment(args.command)
+    if code is not None:
+        sys.exit(code)
+    if args.command and args.command not in LEGACY_COMMANDS:
+        setup_logging(stream=sys.stderr)  # research commands print JSON on stdout: logs go to stderr and to the log file
+    if args.command == 'staging-copy':
+        import json
+        from marketdata.utils import staging
+        record = staging.copy_verified(args.source, args.destination, staging.all_files if args.all_files else staging.regeneration_selection)
+        args.record.parent.mkdir(parents=True, exist_ok=True)
+        args.record.write_text(json.dumps(record, ensure_ascii=False, indent=1), encoding='utf-8')
+        print(json.dumps({k: v for k, v in record.items() if k != 'arquivos_conferidos'}, ensure_ascii=False))
+        sys.exit(0 if record['identica'] else 1)
+    if args.command == 'staging-remove':
+        import csv
+        import json
+        from marketdata.utils import staging
+        removed = staging.remove_staging(args.folder, json.loads(args.record.read_text(encoding='utf-8')))
+        args.removed.parent.mkdir(parents=True, exist_ok=True)
+        with args.removed.open('w', newline='', encoding='utf-8') as handle:
+            writer = csv.DictWriter(handle, fieldnames=['arquivo', 'bytes']); writer.writeheader(); writer.writerows(removed)
+        print(json.dumps({'removidos': len(removed), 'bytes': sum(r['bytes'] for r in removed)}, ensure_ascii=False))
+        return
+    if args.command == 'release-panel':
+        from marketdata.services.panel_release import main as release_main
+        release_main([str(args.config)])
+        return
+    if args.command == 'formation':
+        from marketdata.services.formation_panel import main as formation_main
+        formation_main([str(args.config)])
+        return
+    if args.command == 'reintegrate':
+        from marketdata.services.reintegrate_panel import main as reintegrate_main
+        reintegrate_main([str(args.config)])
+        return
+    if args.command == 'deliver-panel':
+        from marketdata.services.panel_delivery import main as deliver_main
+        deliver_main([str(args.previous_panel), str(args.run), str(args.gap_cells), str(args.output)])
+        return
     if args.command == 'audit-continuity':
         import json
         from marketdata.services.fundamental_continuity import run_configured
         result = run_configured(args.config, args.output, resume=not args.no_resume)
         print(json.dumps(result, ensure_ascii=False, indent=2))
+        return
+    if args.command == 'audit-gaps':
+        import json
+        from marketdata.services.gap_diagnostics import run_configured as run_gaps
+        print(json.dumps(run_gaps(args.config, args.output), ensure_ascii=False, indent=2))
         return
     if args.command == 'reported-query':
         import json
@@ -424,6 +516,11 @@ def main() -> None:
     if args.command == 'prepare-research':
         from marketdata.services.research_preparation import ResearchPreparation
         ResearchPreparation(args.config).execute()
+        return
+    if args.command == 'prepare-estimation':
+        from marketdata.services.estimation_preparation import execute
+        import json
+        print(json.dumps(execute(args.config)['summary'],ensure_ascii=False,default=str))
         return
     if args.command == "research":
         import json

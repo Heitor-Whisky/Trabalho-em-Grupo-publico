@@ -1,12 +1,65 @@
 # Comece aqui
 
+## Quero iniciar os exercícios de regressão em painel
+
+**Base atual: [base didática v11.3.1 para Gretl](data/exports/mestrado_didatico_v11_3_1_20261016/base_gretl.csv).** Os dados são os da v11.3 descrita a seguir; só o dicionário de variáveis foi corrigido ([LEIA_ME da v11.3.1](data/exports/mestrado_didatico_v11_3_1_20261016/LEIA_ME_BASE_DIDATICA_V11_3_1.md)).
+
+Base v11.3: [base didática v11.3 para Gretl](data/exports/mestrado_didatico_v11_3_20261006/base_gretl.csv). É a v11.2 com os ajustes da auditoria independente de 06/10/2026 ([LEIA_ME da v11.3](data/exports/mestrado_didatico_v11_3_20261006/LEIA_ME_BASE_DIDATICA_V11_3.md)): 9.211 observações de 307 companhias, amostra comum de 9.023 / 304. A janela da Smiles S.A. de 30/06/2017, posterior à incorporação, sai da principal pela identidade do emissor e fica na sensibilidade `com_continuidade_economica_smiles`. **Para ler e apresentar a base, abra [BASE_ESTUDO_MESTRADO_v11_3.xlsx](BASE_ESTUDO_MESTRADO_v11_3.xlsx)**, com a apresentação, o dicionário, os critérios, a base, as descritivas, os cenários e os resultados.
+
+Base anterior: **[base didática v11.2 para Gretl](data/exports/mestrado_didatico_v11_2_20261005/base_gretl.csv).** É a v11.1 concluída pela reavaliação independente de 05/10/2026 ([LEIA_ME da v11.2](data/exports/mestrado_didatico_v11_2_20261005/LEIA_ME_BASE_DIDATICA_V11_2.md), [revisão v11.2](data/audits/revisao_v11_2_20261005/LEIA_ME.md)). São 9.212 observações de 307 companhias, com amostra comum de 9.024 e construção/teste de 4.058/5.154. Entram 13 linhas e nenhuma sai: 6 da Smiles S.A. original (CVM 023140, companhia autônoma) e 7 das conversões PN → ON de Ultrapar (2), Eletropaulo (3) e GPA (2). Uma candidata segue pendente (Eletropaulo, 30/06/2018). A comparação do modelo básico com o ampliado na mesma amostra não mostra ganho. O cenário sem a hipótese de continuidade contábil tem 1.412 linhas, e não zero. Os critérios não mudaram: lucro obrigatório, financeiras fora, recuperação judicial dentro e mínimo de 20 só como cenário.
+
+Base anterior: a [v11.1](data/exports/mestrado_didatico_v11_1_20261004/LEIA_ME_BASE_DIDATICA_V11_1.md), abaixo.
+
+**Base v11.1: [base didática v11.1 para Gretl](data/exports/mestrado_didatico_v11_1_20261004/base_gretl.csv).** É a v11 com os ajustes finais da auditoria independente de 04/10/2026 ([LEIA_ME da v11.1](data/exports/mestrado_didatico_v11_1_20261004/LEIA_ME_BASE_DIDATICA_V11_1.md), [revisão v11.1](data/audits/revisao_v11_1_20261004/LEIA_ME.md)). São 9.199 observações de 306 companhias, com amostra comum de 9.011 e construção/teste de 4.046/5.153. As mudanças:
+- quatro janelas materiais corrigidas ou suspensas (CVCB3, IFCM3, ONCO3, VVEO3);
+- triagem de 114 janelas com quebra da série B3;
+- seis sucessões de código ligadas na liquidez (Celesc, Suzano, Santos Brasil, Cambuci, Metal Leve, GPA);
+- retirada dos papéis de outro emissor da AES Tietê Energia;
+- alertas refeitos por instrumento e pela decisão final;
+- marcas e cenários das hipóteses contábeis;
+- NA no Gretl para os originais não admissíveis.
+
+A v11, descrita a seguir, continua disponível. **Base v11: [base didática v11 para Gretl](data/exports/mestrado_didatico_v11_20261004/base_gretl.csv).** São 9.203 observações de 306 companhias em 54 datas de formação comuns (fim de cada trimestre, de março de 2013 a junho de 2026), derivadas do [painel contábil v11](data/exports/v11_20261004/LEIA_ME_V11.md). A v11 é a revisão completa da v9 ([plano](docs/pesquisa/PLANO_V11.md)): 32 companhias novas e o regime Atom da Fictor, retornos conferidos e corrigidos só com fonte primária e verificação independente (série B3, reconstrução documental, preço de OPA em dinheiro ou suspensão), liquidez medida nos negócios da B3, regressoras com a informação conhecida até a formação, winsorização só com valores admissíveis, alertas de comparabilidade por evento societário e cenários de mínimo de observações. A amostra comum tem 9.015 linhas e a divisão é construção 4.049 / teste 5.154. Das 8.679 linhas da v9, 8.636 continuam; toda diferença tem causa registrada. A partir da v11, o painel, a formação e a base têm o mesmo número ([correspondência das versões](docs/pesquisa/VERSOES.md)). Veja o [LEIA_ME](data/exports/mestrado_didatico_v11_20261004/LEIA_ME_BASE_DIDATICA_V11.md).
+
+Base anterior: a [base didática v9 para Gretl](data/exports/mestrado_didatico_v9_20261003/base_gretl.csv). São 8.679 observações de 277 companhias (as 230 da v8 e 47 das companhias recuperadas na [round14](data/research/round14/LEIA_ME.md)) em 54 datas de formação comuns (fim de cada trimestre, de março de 2013 a junho de 2026), derivadas do painel v10g. As regras da v8 continuam: a demonstração mais recente recebida pela CVM até a data, o papel ON da companhia (PN quando a ON não passa na liquidez, Unit por último), o retorno dos 3 meses seguintes, a série de retorno total da B3 para os papéis sem Yahoo (`price_source`, 1.342 linhas), os modelos básico (ROA, PL/ativo, tamanho) e ampliado (+ FCO/ativo, crescimento da receita, dívida/ativo), a amostra comum (`complete_expanded`, 8.504 linhas), a divisão temporal (`split`: construção 3.857, teste 4.822) e o macrossetor. A v9 acrescenta retornos conferidos entre o Yahoo e a B3, winsorização sobre as companhias conhecidas na formação, a data em que o retorno fica conhecido (`return_known_date`), alertas por janela, o período comparado do crescimento da receita e a cobertura por companhia. As recuperadas (`recovered_company`) estão muitas vezes em recuperação judicial e aumentam a dispersão dos indicadores; o cenário `sem_recuperadas` volta às 230 companhias (7.398 linhas). Veja o [LEIA_ME](data/exports/mestrado_didatico_v9_20261003/LEIA_ME_BASE_DIDATICA_V9.md) e o da [v6](data/exports/mestrado_didatico_v6_classe_on_20261002/LEIA_ME_BASE_DIDATICA_V6.md), que descreve as regras.
+
+Base anterior: a [v8](data/exports/mestrado_didatico_v8_20261002/LEIA_ME_BASE_DIDATICA_V8.md), sobre o painel v10f e sem as companhias recuperadas (7.380 observações, 230 companhias). Todas as linhas dela estão na v9.
+
+Base anterior: a [v7](data/exports/mestrado_didatico_v7_20261002/LEIA_ME_BASE_DIDATICA_V7.md), sobre o painel v10d e sem os papéis que saíram da bolsa (6.378 observações, 187 companhias).
+
+Base anterior: a [v6](data/exports/mestrado_didatico_v6_classe_on_20261002/LEIA_ME_BASE_DIDATICA_V6.md), até março de 2026 (6.209 observações).
+
+Base anterior: a [v5](data/exports/mestrado_didatico_v5_datas_comuns_20261002/LEIA_ME_BASE_DIDATICA_V5.md), com o papel escolhido por volume (5.344 observações).
+
+Base anterior: a [v4 sobre a v10d](data/exports/mestrado_didatico_v4_sobre_v10d_20261002/LEIA_ME_BASE_DIDATICA_V4.md), com datas de evento (5.336 observações).
+
+Antes dela, a [v3 sobre a v10b](data/exports/mestrado_didatico_v3_sobre_v10b_20261001/LEIA_ME_BASE_DIDATICA_V3.md).
+
+Bases anteriores: a base didática v2 (4.499 observações de 177 companhias, derivada da v9) e a primeira entrega didática foram aposentadas na limpeza de 01/10/2026. Ficaram a base principal da v2 (`data/exports/mestrado_didatico_v2_20260927/base_principal.parquet`) e os registros de validação. O [guia de reprodução da v2](docs/pesquisa/BASE_DIDATICA_V2.md) e o [registro da limpeza](data/maintenance/limpeza_20261001/LEIA_ME.md) dizem o que foi retirado.
+
+## Quero usar a interface ou rodar etapas da pesquisa
+
+Abra `abrir_interface.cmd`. A página inicial, **Entrega atual**, lê o catálogo da entrega e mostra a base, o painel, as planilhas e a última auditoria. Em **Explorar base e painel** você filtra e exporta recortes; em **Resultados do estudo** vê estimação, comparação básico × ampliado, cenários e funil; em **Tarefas** roda em segundo plano a base didática, a formação, a auditoria de lacunas, as travas e a estimação, com log e cancelamento. Pela linha de comando: `python -m marketdata formation|prepare-estimation|release-panel|staging-copy|staging-remove ...`. As melhorias de 16/10/2026 e o relatório de impacto das alternativas do projeto Fama 3 Fatores estão em [data/audits/melhorias_20261016](data/audits/melhorias_20261016/LEIA_ME.md).
+
 ## Quero consultar os dados do mestrado
 
-**Abra [PAINEL_FUNDAMENTOS_MESTRADO_v9.xlsx](PAINEL_FUNDAMENTOS_MESTRADO_v9.xlsx) e use a aba Painel.** Há uma única tabela com 277 companhias e 14.106 observações. TTM recuperados, herança individual, indicadores, liquidez e retornos estão incorporados. Não é necessário combinar versões ou outras abas de dados.
+**Painel atual: [v11.2](data/exports/v11_2_20261005/LEIA_ME_V11_2.md).** É o painel v11 mais a Smiles S.A. original: 18.591 observações de 369 companhias. As 368 da v11 saem idênticas. Excel: [PAINEL_FUNDAMENTOS_MESTRADO_v11_2.xlsx](PAINEL_FUNDAMENTOS_MESTRADO_v11_2.xlsx), aba Painel.
+
+Painel anterior: a [v11](data/exports/v11_20261004/LEIA_ME_V11.md). É a v10g refeita numa rodada contábil única com as correções da revisão v11, mais 33 companhias: 18.572 observações de 368 companhias. Nas chaves da v10g, só mudam os campos da política de escopo e os valores de 17 companhias com mudança documentada. Para consultar no Excel, **abra [PAINEL_FUNDAMENTOS_MESTRADO_v11.xlsx](PAINEL_FUNDAMENTOS_MESTRADO_v11.xlsx) e use a aba Painel**.
+
+Painel anterior: a [v10g](data/exports/v10g_20261003/LEIA_ME_V10G.md). É a v10f mais as 58 companhias recuperadas na [round14](data/research/round14/LEIA_ME.md): 17.801 observações de 335 companhias, 3.236 delas novas. Todas as colunas das 14.565 observações das 277 são idênticas às da v10f. As recuperadas não têm mapeamentos contábeis curados, e os controles contábeis delas são os automáticos. Para consultar no Excel, **abra [PAINEL_FUNDAMENTOS_MESTRADO_v10g.xlsx](PAINEL_FUNDAMENTOS_MESTRADO_v10g.xlsx) e use a aba Painel**; o da v10f continua disponível.
+
+Painel anterior: a v10f, que é a v10d com os ITR de 2026 (14.565 observações de 277 companhias; os valores point-in-time até 2025 são idênticos aos da v10d). Veja o [LEIA_ME da v10f](data/exports/v10f_20261002/LEIA_ME_V10F.md).
+
+A [v10d](PAINEL_FUNDAMENTOS_MESTRADO_v10d.xlsx) continua disponível. Receita, EBIT, lucros e FCO são os da v10b. A v10d amplia EBITDA (61%), Capex e FCL (48%), arrendamentos e dívida líquida sem arrendamentos, com as hipóteses rotuladas, e traz crescimentos de EBIT, lucro e FCO; mantém as colunas reapresentadas (`*_restated`) e o ICPC 09 da v10c. Veja o [LEIA_ME da v10d](data/exports/v10d_20261001/LEIA_ME_V10D.md).
+
+A v10a está documentada no [LEIA_ME da v10a](data/exports/v10a_20260930/LEIA_ME_V10A.md); o Excel dela foi aposentado na limpeza de 01/10/2026. São as mesmas 277 companhias e 14.106 observações da v9, com menos lacunas e nenhuma lacuna interna silenciosa. As lacunas internas das quatro variáveis obrigatórias caíram de 528 para 335 no trimestral e de 991 para 649 no TTM. Cada variável principal tem colunas `__gap` e `__gap_cause`. Há também o crescimento TTM entre observações (`*_ttm_yoy_panel`). Leia o [LEIA_ME da v10a](data/exports/v10a_20260930/LEIA_ME_V10A.md) e as [definições de lacuna](docs/pesquisa/LACUNAS_INTERNAS.md).
+
+A v9, descrita abaixo, continua disponível: **[PAINEL_FUNDAMENTOS_MESTRADO_v9.xlsx](PAINEL_FUNDAMENTOS_MESTRADO_v9.xlsx)**, aba Painel. Há uma única tabela com 277 companhias e 14.106 observações. TTM recuperados, herança individual, indicadores, liquidez e retornos estão incorporados. Não é necessário combinar versões ou outras abas de dados.
 
 Consulte o [diagnóstico e alternativas para as lacunas](data/exports/ttm_integrado_20260926/LEIA_ME_TTM.md), o [Parquet canônico](data/exports/ttm_integrado_20260926/painel_fundamentos.parquet) e a [configuração de exportação](data/exports/ttm_integrado_20260926/exportacao_documentada.json). A v9 incorpora a soma dos quatro trimestres aceitos quando faltava TTM. Os alertas de escopo e disponibilidade temporal permanecem explícitos. Variantes distintas ocupam colunas identificadas na mesma linha.
 
-As versões anteriores permanecem em [Histórico](ENTREGA_FINAL/HISTORICO/LEIA_ME.md). O [atalho da entrega atual](ENTREGA_FINAL/ATUAL/LEIA_ME.md) abre a v9.
+As versões anteriores permanecem em [Histórico](ENTREGA_FINAL/HISTORICO/LEIA_ME.md). O [atalho da entrega atual](ENTREGA_FINAL/ATUAL/LEIA_ME.md) abre o Excel da v11.
 
 ## Quero usar o programa para outra extração
 

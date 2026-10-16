@@ -1,0 +1,82 @@
+{
+  "replaced": [
+    {
+      "company_id": "BR_CVM_019569",
+      "old": {
+        "ticker": "GOLL4",
+        "isin": "BRGOLLACNPR4",
+        "provider_symbol": "GOLL4.B3",
+        "valid_from": "2011-01-03",
+        "valid_to": "2025-06-11"
+      },
+      "new": {
+        "ticker": "GOLL54",
+        "isin": "BRGOLLA01PR5",
+        "provider_symbol": "GOLL54.B3",
+        "valid_from": "2011-01-03",
+        "valid_to": "2026-03-27",
+        "predecessor_ticker": "GOLL4"
+      }
+    },
+    {
+      "company_id": "BR_CVM_024112",
+      "old": {
+        "ticker": "AZUL4",
+        "isin": "BRAZULACNPR4",
+        "provider_symbol": "AZUL4.B3",
+        "valid_from": "2017-04-11",
+        "valid_to": "2025-12-22"
+      },
+      "new": {
+        "ticker": "AZUL3",
+        "isin": "BRAZULACNOR7",
+        "provider_symbol": "AZUL3.B3",
+        "valid_from": "2017-04-11",
+        "valid_to": "",
+        "predecessor_ticker": "AZUL4>AZUL54>AZUL53"
+      }
+    }
+  ],
+  "identity_before_succession": {
+    "GOLL54.B3": {
+      "compared_bars": 3827,
+      "identical_to": "GOLL4.B3",
+      "until": "2025-06-11"
+    },
+    "AZUL3.B3": {
+      "compared_bars": 2162,
+      "identical_to": "AZUL4.B3",
+      "until": "2025-12-22"
+    }
+  },
+  "appended": [
+    {
+      "company_id": "BR_CVM_015423",
+      "ticker": "ATOM3",
+      "isin": "BRATOMACNOR1",
+      "provider_symbol": "ATOM3.B3",
+      "valid_from": "2017-03-23",
+      "valid_to": "2024-12-18"
+    }
+  ],
+  "candidates": 645,
+  "supplementary_symbols": 190,
+  "supplementary_bars": 243523,
+  "supplementary_bars_added": 2670,
+  "inputs": {
+    "data\\audits\\formacao_v11_20261004\\candidatos\\candidatos_v11.csv": "95551f4244f78524d7dc91ddac1ad0aead96b17356af5a18e71a66becbd1de29",
+    "data\\audits\\formacao_v11_20261004\\candidatos\\series_b3_sem_yahoo_v11.parquet": "7f0c8e0d6225ef1d6571b40308fce4c9034ceaa8d1e42f67a3b7d3e6873e7498",
+    "data\\research\\serie_b3_sucessoes_v11_20261004\\series_b3.parquet": "e0afa6c9967e1ff88bd1b8836c641100f6eb72738499f143ffa93a2e6040b400",
+    "data\\audits\\revisao_v11_20261004\\evidencias\\E09_instrumentos_gol_azul\\candidatos_propostos.csv": "a51c2012b3f8e3a26134cec0011efb298b271609ee3cbaf735ad7e53da5680af",
+    "data\\audits\\revisao_v11_20261004\\evidencias\\E09_instrumentos_gol_azul\\sucessoes.csv": "853f6f310aa025ca0ed5129030f4b5ca4576d0c394c0bddacc1046aff346be8e",
+    "data\\audits\\formacao_v11_20261004\\candidatos\\fictor\\candidatos_fictor.csv": "7bcd3fafd165f43884d75ccd48cf79ffb84e4be9993cf54c3672f80beb3b3abb",
+    "data\\audits\\formacao_v11_20261004\\candidatos\\fictor\\series_b3_fictor.parquet": "bd280fdf5ba4110cf919f970fad181ba08a0d68fa965d4fabb7a0ea2a81f2947"
+  },
+  "outputs": {
+    "candidatos_formacao_v11.csv": "3717a2d03612d6abae3cb11f83f89d9a199dd8a7a67ed57ef3dd5b985355f9cf",
+    "series_b3_formacao_v11.parquet": "7ae443f106a588211559040ccf3c1b760acdd3d8806ce788530562a6034ceb6c"
+  },
+  "code": {
+    "data\\audits\\formacao_v11_20261004\\candidatos\\aplicar_sucessoes_v11.py": "1b237ae881398f180c4a21216d23b82a2bd03a0cae570266053eb1ce85ca43de"
+  }
+}

@@ -1,0 +1,2532 @@
+{
+  "a": "base",
+  "b": "base_repeticao",
+  "runs": {
+    "pit": {
+      "only_a": [],
+      "only_b": [],
+      "files": {
+        "lacunas/taxonomia.parquet": {
+          "rows": [
+            628,
+            628
+          ],
+          "columns": {
+            "primary_cause": {
+              "cells": 195,
+              "examples": [
+                {
+                  "variable": "cfo_quarter"
+                },
+                {
+                  "variable": "cfo_quarter"
+                },
+                {
+                  "variable": "cfo_quarter"
+                }
+              ]
+            },
+            "quarter": {
+              "cells": 301,
+              "examples": [
+                {
+                  "variable": "cfo_quarter"
+                },
+                {
+                  "variable": "cfo_quarter"
+                },
+                {
+                  "variable": "cfo_quarter"
+                }
+              ]
+            },
+            "companies": {
+              "cells": 52,
+              "examples": [
+                {
+                  "variable": "cfo_ttm"
+                },
+                {
+                  "variable": "cfo_ttm"
+                },
+                {
+                  "variable": "cfo_ttm"
+                }
+              ]
+            }
+          },
+          "identical": false
+        },
+        "regeneracao/analytical_wide.parquet": {
+          "rows": [
+            1123,
+            1123
+          ],
+          "columns": {
+            "company_id": {
+              "cells": 1067,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_013986",
+                  "reference_date": "2021-06-30"
+                }
+              ]
+            },
+            "reference_date": {
+              "cells": 1106,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "debt_short": {
+              "cells": 1119,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "debt_long": {
+              "cells": 1115,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "lease_inside_short": {
+              "cells": 702,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                },
+                {
+                  "company_id": "BR_CVM_013986",
+                  "reference_date": "2021-06-30"
+                }
+              ]
+            },
+            "lease_inside_long": {
+              "cells": 716,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                },
+                {
+                  "company_id": "BR_CVM_013986",
+                  "reference_date": "2021-06-30"
+                }
+              ]
+            },
+            "cash": {
+              "cells": 1121,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "equity": {
+              "cells": 1121,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "loans_short": {
+              "cells": 1057,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "loans_long": {
+              "cells": 1056,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "debentures_short": {
+              "cells": 852,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "debentures_long": {
+              "cells": 833,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "lease_inside": {
+              "cells": 720,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                },
+                {
+                  "company_id": "BR_CVM_013986",
+                  "reference_date": "2021-06-30"
+                }
+              ]
+            },
+            "gross_debt_reported": {
+              "cells": 1119,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "gross_debt_without_leases": {
+              "cells": 1116,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "lease_outside": {
+              "cells": 516,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                },
+                {
+                  "company_id": "BR_CVM_013986",
+                  "reference_date": "2021-06-30"
+                }
+              ]
+            },
+            "lease_total": {
+              "cells": 959,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "gross_debt_with_leases": {
+              "cells": 1119,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "eligible_cash": {
+              "cells": 1119,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "net_debt_with_leases": {
+              "cells": 1119,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "net_debt_without_leases": {
+              "cells": 1119,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "net_debt": {
+              "cells": 1119,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "invested_capital": {
+              "cells": 1118,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "invested_capital_prior_year": {
+              "cells": 1108,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "invested_capital_average": {
+              "cells": 1082,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "ebit_quarter": {
+              "cells": 1119,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "revenue_quarter": {
+              "cells": 1120,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "cfo_quarter": {
+              "cells": 1120,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "profit_before_tax_quarter": {
+              "cells": 1120,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "income_tax_quarter": {
+              "cells": 1118,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "dda_dva_quarter": {
+              "cells": 1119,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "dda_dfc_candidate_quarter": {
+              "cells": 987,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "dda_rou_candidate_quarter": {
+              "cells": 18,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002437",
+                  "reference_date": "2022-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_023574",
+                  "reference_date": "2021-06-30"
+                },
+                {
+                  "company_id": "BR_CVM_023574",
+                  "reference_date": "2022-06-30"
+                }
+              ]
+            },
+            "discontinued_profit_quarter": {
+              "cells": 244,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                },
+                {
+                  "company_id": "BR_CVM_020788",
+                  "reference_date": "2018-09-30"
+                }
+              ]
+            },
+            "capex_quarter": {
+              "cells": 881,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_009415",
+                  "reference_date": "2015-03-31"
+                },
+                {
+                  "company_id": "BR_CVM_023574",
+                  "reference_date": "2025-09-30"
+                }
+              ]
+            },
+            "capex_ppe_quarter": {
+              "cells": 834,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                },
+                {
+                  "company_id": "BR_CVM_009415",
+                  "reference_date": "2015-03-31"
+                },
+                {
+                  "company_id": "BR_CVM_023221",
+                  "reference_date": "2018-03-31"
+                }
+              ]
+            },
+            "capex_intangible_quarter": {
+              "cells": 763,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_013986",
+                  "reference_date": "2021-06-30"
+                },
+                {
+                  "company_id": "BR_CVM_009415",
+                  "reference_date": "2015-03-31"
+                },
+                {
+                  "company_id": "BR_CVM_023221",
+                  "reference_date": "2018-03-31"
+                }
+              ]
+            },
+            "capex_extended_quarter": {
+              "cells": 807,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_009415",
+                  "reference_date": "2015-03-31"
+                },
+                {
+                  "company_id": "BR_CVM_023574",
+                  "reference_date": "2025-09-30"
+                }
+              ]
+            },
+            "fcf_quarter": {
+              "cells": 881,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_009415",
+                  "reference_date": "2015-03-31"
+                },
+                {
+                  "company_id": "BR_CVM_023574",
+                  "reference_date": "2025-09-30"
+                }
+              ]
+            },
+            "dda_income_quarter": {
+              "cells": 949,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                },
+                {
+                  "company_id": "BR_CVM_013986",
+                  "reference_date": "2021-06-30"
+                }
+              ]
+            },
+            "ebitda_quarter": {
+              "cells": 949,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                },
+                {
+                  "company_id": "BR_CVM_013986",
+                  "reference_date": "2021-06-30"
+                }
+              ]
+            },
+            "ebit_ttm": {
+              "cells": 1103,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "revenue_ttm": {
+              "cells": 1111,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "cfo_ttm": {
+              "cells": 1117,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "profit_before_tax_ttm": {
+              "cells": 1108,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "income_tax_ttm": {
+              "cells": 1116,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "dda_dva_ttm": {
+              "cells": 1117,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "dda_dfc_candidate_ttm": {
+              "cells": 956,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "discontinued_profit_ttm": {
+              "cells": 365,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                },
+                {
+                  "company_id": "BR_CVM_023574",
+                  "reference_date": "2025-09-30"
+                }
+              ]
+            },
+            "capex_ttm": {
+              "cells": 834,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_009415",
+                  "reference_date": "2015-03-31"
+                }
+              ]
+            },
+            "capex_ppe_ttm": {
+              "cells": 771,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                },
+                {
+                  "company_id": "BR_CVM_009415",
+                  "reference_date": "2015-03-31"
+                }
+              ]
+            },
+            "capex_intangible_ttm": {
+              "cells": 704,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_009415",
+                  "reference_date": "2015-03-31"
+                },
+                {
+                  "company_id": "BR_CVM_023221",
+                  "reference_date": "2018-03-31"
+                }
+              ]
+            },
+            "capex_extended_ttm": {
+              "cells": 739,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_023574",
+                  "reference_date": "2025-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_023221",
+                  "reference_date": "2018-03-31"
+                }
+              ]
+            },
+            "fcf_ttm": {
+              "cells": 824,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_009415",
+                  "reference_date": "2015-03-31"
+                }
+              ]
+            },
+            "dda_income_ttm": {
+              "cells": 836,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                },
+                {
+                  "company_id": "BR_CVM_013986",
+                  "reference_date": "2021-06-30"
+                }
+              ]
+            },
+            "ebitda_ttm": {
+              "cells": 819,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                },
+                {
+                  "company_id": "BR_CVM_013986",
+                  "reference_date": "2021-06-30"
+                }
+              ]
+            },
+            "ebitda": {
+              "cells": 819,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                },
+                {
+                  "company_id": "BR_CVM_013986",
+                  "reference_date": "2021-06-30"
+                }
+              ]
+            },
+            "capex": {
+              "cells": 834,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_009415",
+                  "reference_date": "2015-03-31"
+                }
+              ]
+            },
+            "fcf": {
+              "cells": 824,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_009415",
+                  "reference_date": "2015-03-31"
+                }
+              ]
+            },
+            "ebitda_margin": {
+              "cells": 810,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                },
+                {
+                  "company_id": "BR_CVM_013986",
+                  "reference_date": "2021-06-30"
+                }
+              ]
+            },
+            "net_debt_ebitda_with_leases": {
+              "cells": 719,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                },
+                {
+                  "company_id": "BR_CVM_013986",
+                  "reference_date": "2021-06-30"
+                }
+              ]
+            },
+            "net_debt_ebitda_without_leases": {
+              "cells": 719,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                },
+                {
+                  "company_id": "BR_CVM_013986",
+                  "reference_date": "2021-06-30"
+                }
+              ]
+            },
+            "net_debt_ebitda": {
+              "cells": 719,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                },
+                {
+                  "company_id": "BR_CVM_013986",
+                  "reference_date": "2021-06-30"
+                }
+              ]
+            },
+            "tax_rate_proxy": {
+              "cells": 925,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "nopat_proxy": {
+              "cells": 909,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "roic_proxy": {
+              "cells": 110,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_023574",
+                  "reference_date": "2017-03-31"
+                },
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2021-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014869",
+                  "reference_date": "2017-06-30"
+                }
+              ]
+            },
+            "capex_partial_ppe_quarter": {
+              "cells": 834,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                },
+                {
+                  "company_id": "BR_CVM_009415",
+                  "reference_date": "2015-03-31"
+                },
+                {
+                  "company_id": "BR_CVM_023221",
+                  "reference_date": "2018-03-31"
+                }
+              ]
+            },
+            "capex_partial_ppe_ttm": {
+              "cells": 771,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                },
+                {
+                  "company_id": "BR_CVM_009415",
+                  "reference_date": "2015-03-31"
+                }
+              ]
+            },
+            "ebitda_disclosed_ttm": {
+              "cells": 2,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_014869",
+                  "reference_date": "2016-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_013986",
+                  "reference_date": "2023-12-31"
+                }
+              ]
+            },
+            "ebitda_adjusted_disclosed_ttm": {
+              "cells": 2,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_014869",
+                  "reference_date": "2016-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_013986",
+                  "reference_date": "2023-12-31"
+                }
+              ]
+            },
+            "financial_debt_identified": {
+              "cells": 1119,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "lease_liabilities_identified": {
+              "cells": 959,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "net_debt_identified": {
+              "cells": 1119,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "net_debt_ebitda_identified": {
+              "cells": 719,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                },
+                {
+                  "company_id": "BR_CVM_013986",
+                  "reference_date": "2021-06-30"
+                }
+              ]
+            },
+            "invested_capital_research": {
+              "cells": 1119,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "invested_capital_research_average": {
+              "cells": 1084,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "research_tax_rate": {
+              "cells": 925,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "nopat_research": {
+              "cells": 909,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "roic_research": {
+              "cells": 832,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "dda_estimated_quarter": {
+              "cells": 1084,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "ebitda_estimated_quarter": {
+              "cells": 1081,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "dda_estimated_ttm": {
+              "cells": 1042,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                },
+                {
+                  "company_id": "BR_CVM_013986",
+                  "reference_date": "2021-06-30"
+                }
+              ]
+            },
+            "ebitda_estimated_ttm": {
+              "cells": 1018,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                },
+                {
+                  "company_id": "BR_CVM_013986",
+                  "reference_date": "2021-06-30"
+                }
+              ]
+            },
+            "ebitda_margin_estimated": {
+              "cells": 1008,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                },
+                {
+                  "company_id": "BR_CVM_013986",
+                  "reference_date": "2021-06-30"
+                }
+              ]
+            },
+            "net_debt_ebitda_estimated_identified": {
+              "cells": 949,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                },
+                {
+                  "company_id": "BR_CVM_013986",
+                  "reference_date": "2021-06-30"
+                }
+              ]
+            },
+            "net_debt_ebitda_estimated_with_leases": {
+              "cells": 949,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                },
+                {
+                  "company_id": "BR_CVM_013986",
+                  "reference_date": "2021-06-30"
+                }
+              ]
+            },
+            "net_debt_ebitda_estimated_without_leases": {
+              "cells": 949,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                },
+                {
+                  "company_id": "BR_CVM_013986",
+                  "reference_date": "2021-06-30"
+                }
+              ]
+            },
+            "round7__revenue_quarter": {
+              "cells": 1120,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "round7__revenue_ttm": {
+              "cells": 1111,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "revenue_ttm_prior_year_at_current_cutoff": {
+              "cells": 1012,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "revenue_quarter_same_doc": {
+              "cells": 1046,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "revenue_quarter_same_doc_prior_year": {
+              "cells": 1046,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "revenue_ytd_same_doc": {
+              "cells": 1121,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "revenue_ytd_same_doc_prior_year": {
+              "cells": 1121,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "round7__ebit_quarter": {
+              "cells": 1119,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "round7__ebit_ttm": {
+              "cells": 1103,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "ebit_ttm_prior_year_at_current_cutoff": {
+              "cells": 992,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "ebit_quarter_same_doc": {
+              "cells": 1045,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "ebit_quarter_same_doc_prior_year": {
+              "cells": 1046,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "ebit_ytd_same_doc": {
+              "cells": 1121,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "ebit_ytd_same_doc_prior_year": {
+              "cells": 1121,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "net_income_total_quarter": {
+              "cells": 1120,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "net_income_total_ttm": {
+              "cells": 1110,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "net_income_total_ttm_prior_year_at_current_cutoff": {
+              "cells": 1071,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "net_income_total_quarter_same_doc": {
+              "cells": 1045,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "net_income_total_quarter_same_doc_prior_year": {
+              "cells": 1046,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "net_income_total_ytd_same_doc": {
+              "cells": 1121,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "net_income_total_ytd_same_doc_prior_year": {
+              "cells": 1121,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "net_income_owners_quarter": {
+              "cells": 1071,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "net_income_owners_ttm": {
+              "cells": 1040,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                },
+                {
+                  "company_id": "BR_CVM_013986",
+                  "reference_date": "2021-06-30"
+                }
+              ]
+            },
+            "net_income_owners_ttm_prior_year_at_current_cutoff": {
+              "cells": 937,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "round7__cfo_quarter": {
+              "cells": 1120,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "round7__cfo_ttm": {
+              "cells": 1117,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "cfo_ttm_prior_year_at_current_cutoff": {
+              "cells": 992,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "cfo_quarter_same_doc": {
+              "cells": 506,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                },
+                {
+                  "company_id": "BR_CVM_013986",
+                  "reference_date": "2021-06-30"
+                },
+                {
+                  "company_id": "BR_CVM_009415",
+                  "reference_date": "2015-03-31"
+                }
+              ]
+            },
+            "cfo_quarter_same_doc_prior_year": {
+              "cells": 508,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                },
+                {
+                  "company_id": "BR_CVM_013986",
+                  "reference_date": "2021-06-30"
+                },
+                {
+                  "company_id": "BR_CVM_009415",
+                  "reference_date": "2015-03-31"
+                }
+              ]
+            },
+            "cfo_ytd_same_doc": {
+              "cells": 1121,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "cfo_ytd_same_doc_prior_year": {
+              "cells": 1121,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "assets": {
+              "cells": 1121,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "assets_prior_year_at_current_cutoff": {
+              "cells": 1116,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "assets_average": {
+              "cells": 1114,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "equity_total": {
+              "cells": 1121,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "equity_total_prior_year_at_current_cutoff": {
+              "cells": 1116,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "equity_total_average": {
+              "cells": 1107,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "ebit_margin_ttm": {
+              "cells": 1097,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "net_margin_ttm": {
+              "cells": 1098,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "revenue_ttm_yoy": {
+              "cells": 995,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "roa_ttm": {
+              "cells": 1099,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "asset_turnover_ttm": {
+              "cells": 1100,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "roe_total_ttm": {
+              "cells": 1091,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "cfo_assets_ttm": {
+              "cells": 1106,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "ebit_ttm_yoy": {
+              "cells": 873,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "net_income_total_ttm_yoy": {
+              "cells": 887,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "cfo_ttm_yoy": {
+              "cells": 909,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "revenue_quarter_yoy_same_doc": {
+              "cells": 1036,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "revenue_ytd_yoy_same_doc": {
+              "cells": 1121,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "ebit_quarter_yoy_same_doc": {
+              "cells": 957,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "ebit_ytd_yoy_same_doc": {
+              "cells": 1085,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "net_income_total_quarter_yoy_same_doc": {
+              "cells": 862,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                },
+                {
+                  "company_id": "BR_CVM_013986",
+                  "reference_date": "2021-06-30"
+                }
+              ]
+            },
+            "net_income_total_ytd_yoy_same_doc": {
+              "cells": 1022,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "cfo_quarter_yoy_same_doc": {
+              "cells": 342,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_023221",
+                  "reference_date": "2018-03-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2022-03-31"
+                },
+                {
+                  "company_id": "BR_CVM_023574",
+                  "reference_date": "2017-03-31"
+                }
+              ]
+            },
+            "cfo_ytd_yoy_same_doc": {
+              "cells": 1049,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_002453",
+                  "reference_date": "2018-12-31"
+                },
+                {
+                  "company_id": "BR_CVM_021490",
+                  "reference_date": "2012-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_014826",
+                  "reference_date": "2022-03-31"
+                }
+              ]
+            },
+            "source_consolidated": {
+              "cells": 264,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_009415",
+                  "reference_date": "2015-03-31"
+                },
+                {
+                  "company_id": "BR_CVM_024929",
+                  "reference_date": "2022-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_023574",
+                  "reference_date": "2014-09-30"
+                }
+              ]
+            },
+            "scope_inherited": {
+              "cells": 264,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_009415",
+                  "reference_date": "2015-03-31"
+                },
+                {
+                  "company_id": "BR_CVM_024929",
+                  "reference_date": "2022-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_023574",
+                  "reference_date": "2014-09-30"
+                }
+              ]
+            },
+            "scope_reason": {
+              "cells": 264,
+              "examples": [
+                {
+                  "company_id": "BR_CVM_009415",
+                  "reference_date": "2015-03-31"
+                },
+                {
+                  "company_id": "BR_CVM_024929",
+                  "reference_date": "2022-09-30"
+                },
+                {
+                  "company_id": "BR_CVM_023574",
+                  "reference_date": "2014-09-30"
+                }
+              ]
+            }
+          },
+          "identical": false
+        }
+      },
+      "compared": 113,
+      "identical": false
+    }
+  },
+  "identical": false
+}

@@ -1,0 +1,22 @@
+{
+  "simulacao": false,
+  "arquivos": 4391,
+  "bytes": 27489065514,
+  "por_alvo": {
+    "v11_20261004": {
+      "arquivos": 4210,
+      "bytes": 26643352493
+    },
+    "v11_piloto": {
+      "arquivos": 181,
+      "bytes": 845713021
+    }
+  },
+  "erros": [],
+  "alvos_restantes": [],
+  "copia_conferida": {
+    "arquivo": "data\\audits\\v11_20261004\\copia_para_o_projeto.json",
+    "arquivos": 1896,
+    "bytes": 13173850942
+  }
+}

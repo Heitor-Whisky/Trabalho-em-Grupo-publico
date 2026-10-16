@@ -1,0 +1,225 @@
+{
+  "release": "v10g",
+  "created_at": "2026-10-04T07:14:12.565253+00:00",
+  "rows": 17801,
+  "companies": 335,
+  "columns": 398,
+  "recovered_companies": 58,
+  "recovered_companies_with_rows": 58,
+  "new_rows": 3236,
+  "new_rows_by_year": [
+    {
+      "year": "2011",
+      "len": 216
+    },
+    {
+      "year": "2012",
+      "len": 216
+    },
+    {
+      "year": "2013",
+      "len": 217
+    },
+    {
+      "year": "2014",
+      "len": 220
+    },
+    {
+      "year": "2015",
+      "len": 220
+    },
+    {
+      "year": "2016",
+      "len": 221
+    },
+    {
+      "year": "2017",
+      "len": 224
+    },
+    {
+      "year": "2018",
+      "len": 222
+    },
+    {
+      "year": "2019",
+      "len": 211
+    },
+    {
+      "year": "2020",
+      "len": 216
+    },
+    {
+      "year": "2021",
+      "len": 213
+    },
+    {
+      "year": "2022",
+      "len": 208
+    },
+    {
+      "year": "2023",
+      "len": 195
+    },
+    {
+      "year": "2024",
+      "len": 192
+    },
+    {
+      "year": "2025",
+      "len": 172
+    },
+    {
+      "year": "2026",
+      "len": 73
+    }
+  ],
+  "new_rows_null_external_columns": [
+    "selection_knowledge_date",
+    "instrument_id",
+    "ticker",
+    "isin",
+    "selection_status",
+    "selection_reason",
+    "calculable_candidates",
+    "candidate_count",
+    "presence",
+    "calculable",
+    "full_history",
+    "coverage_fraction",
+    "mean_daily_volume",
+    "effective_calendar_days",
+    "max_no_trade_run",
+    "total_volume",
+    "total_trades",
+    "cutoff",
+    "liquidity_50",
+    "liquidity_80",
+    "liquidity_95",
+    "provider_symbol",
+    "occurrence_start",
+    "occurrence_end",
+    "return_yahoo_adj_3m",
+    "entry_3m",
+    "target_3m",
+    "exit_3m",
+    "entry_adjusted_3m",
+    "exit_adjusted_3m",
+    "return_status_3m",
+    "elapsed_calendar_days_3m",
+    "return_extreme_review_3m",
+    "quality_alerts_3m",
+    "reasons_3m",
+    "price_primary_3m",
+    "primary_3m",
+    "technical_available_3m",
+    "off_calendar_rows_in_path_3m",
+    "entry_b3_business_observed_3m",
+    "exit_b3_business_observed_3m",
+    "return_yahoo_adj_6m",
+    "entry_6m",
+    "target_6m",
+    "exit_6m",
+    "entry_adjusted_6m",
+    "exit_adjusted_6m",
+    "return_status_6m",
+    "elapsed_calendar_days_6m",
+    "return_extreme_review_6m",
+    "quality_alerts_6m",
+    "reasons_6m",
+    "price_primary_6m",
+    "primary_6m",
+    "technical_available_6m",
+    "off_calendar_rows_in_path_6m",
+    "entry_b3_business_observed_6m",
+    "exit_b3_business_observed_6m",
+    "return_yahoo_adj_12m",
+    "entry_12m",
+    "target_12m",
+    "exit_12m",
+    "entry_adjusted_12m",
+    "exit_adjusted_12m",
+    "return_status_12m",
+    "elapsed_calendar_days_12m",
+    "return_extreme_review_12m",
+    "quality_alerts_12m",
+    "reasons_12m",
+    "price_primary_12m",
+    "primary_12m",
+    "technical_available_12m",
+    "off_calendar_rows_in_path_12m",
+    "entry_b3_business_observed_12m",
+    "exit_b3_business_observed_12m",
+    "window_start",
+    "window_end",
+    "effective_start",
+    "effective_end",
+    "expected_sessions",
+    "covered_sessions",
+    "traded_sessions"
+  ],
+  "restated_rows": 19121,
+  "late_refiled_documents": 68,
+  "previous_keys_identical_to_v10f": true,
+  "previous_keys_changed_columns": {},
+  "observation_metadata_refreshed_from_lineage": {
+    "comparability_policy": 0,
+    "comparability_policy_version": 0,
+    "comparability_policy_sha256": 0,
+    "same_day_multiple_documents_alert": 0
+  },
+  "inputs": {
+    "painel_v10f": "b26bad4be6f5d7203f610d91ec1be55bd2bc23887cc08bec4fd5bc5ef166982a",
+    "pit_manifest": "399f733c6b816d13cf970ba85e0d05b1910f7930e083347b9e3e6e63c0d9dac7",
+    "restated_manifest": "b4b4a3fba1a71cdc519dab12e8e0ee580e7cef5422e1e1e7af14290968ab3593",
+    "icpc09_manifest": "1ca71fa5132ac6784c3b3b4c79153d7281ad97914be7f5bb8c1e4686c37b4ee7",
+    "lacunas_pit": "f4bc18bbc8a67945c52acd44b70f236ce100435d1b077b86cefd889ac9c220fa",
+    "lacunas_reapresentado": "0375557a6d435b9c8b5d48700bae2891cd97dab559840b1475b4db298025cbb8",
+    "documents": "78ba67cf7fd89fb6789fe945dd593cdecdb8871db17d007c54c816b21af5e897",
+    "selecao_335": "53d27729242d3c72790e21d9c934292a7a7680a0a234609cfcbdfc89ba78e6e8"
+  },
+  "runs_folder": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v10g_20261003",
+  "code": {
+    "marketdata/services/panel_delivery.py": "95351d1536833af743580a66c639eeae8dc86a5dfd6479e894c968ecacf156bd",
+    "marketdata/services/gap_diagnostics.py": "1b89bd0cc06a602f40f1acf89f69922875b9a2c18f615c2cefc23debd8b124ab",
+    "data/exports/v10d_20261001/entregar.py": "a9f937b30cd7b2496742cadbfdb3030f36a077e1dfc4a4923be19cd85772eae9",
+    "data/exports/v10f_20261002/entregar.py": "c6451374072d4556667c01675eeb8abfe79af322066fd6403db1955d8cc9532b",
+    "data\\exports\\v10g_20261003\\entregar.py": "be8c18016fbb090d5fdfaa71e8e5f40339e80ffa4bf341f19c46226f8b9d9ffb"
+  },
+  "files": {
+    "painel_fundamentos.parquet": "ca811ef7f155c444e8462f7ad77f6889b87dbe0f5ff97acb3007dbd05f7eee29",
+    "painel_fundamentos.csv": "d1d86f3ac92684d8ba74285ff042de10b557dd0e4a801742efa0f13f18497e36",
+    "cobertura_recuperadas_vs_277.parquet": "d9cabf6a669d9da98e8d44907cc4dc1b7b57fd52385d9a57adbbae7f30407312",
+    "cobertura_variavel.parquet": "3a99d8cfddabe5b1f2ac5e3b87fb07a23988b7ebdf6823ae6210e5d2e672ffc8",
+    "comparacao_v10f.parquet": "5c900c2639ade84243b78af70bc1e1f751003cba2f735e4e711e6307bc82a600",
+    "crescimento_base_unica_resumo.parquet": "b7b905b2ff925538de1354a536bca4b05890a70dfcfd11d04fcae23b0b013151",
+    "dicionario.parquet": "d392cf4184c783a0e79bae716f468343372c1dd169ef67cc405ea55fe2dfd36f",
+    "disponibilidade_temporal.parquet": "6822cff2f529b6dacb0eb1aa33e084f2b5c597423e90e108b4c12e526f083a93",
+    "empresas_v10g.parquet": "74ee7c3d9dd95f200ae1302afd50af165a84c6590f3377bfe6a8fe1c35d1343a",
+    "icpc09_concordancia.parquet": "8dd07f4e82ea935c2978e8fc1b85ede02ff7c66bc34ec566d4cba72e2bc4aab9",
+    "lacunas_internas.parquet": "57a4df4da2e16c98a1d333d17610d3792c09536c3c9dc53b8e83ee3fd125c9d7",
+    "lacunas_taxonomia.parquet": "5b270c60708b26e5fda44d399b84b3e176205d6003768018c2c442ca9e0bf62c",
+    "painel_reapresentado.parquet": "6f9a291aa4bd7bfa38fbd8b8cf4b3308717a399bd45c05a652496c32ae0bea29",
+    "pit_vs_reapresentado.parquet": "bf8936c0fde9fcc6f9008b0061dabc757aa86bc83b91870eb6cb61c990680571",
+    "pit_vs_reapresentado_resumo.parquet": "aac95d64690d9452e72d4101b778b62afb703473dd1de0bf427a75e77e1db305",
+    "trava_vs_v10f.parquet": "747d7513ab68b14fc656981ddb6731a56e5a3c6169a70db7b047e9f27ce93877"
+  },
+  "internal_gaps": {
+    "v10f": 23468,
+    "v10g": 30717,
+    "v10g_277": 23468,
+    "v10g_recuperadas": 7249,
+    "v10g_unmapped": 0
+  },
+  "gate_failures": [
+    {
+      "failure": "internal_count_increased_for_cause",
+      "classe": "contagem_por_causa_das_recuperadas",
+      "len": 88
+    },
+    {
+      "failure": "key_universe_changed",
+      "classe": "companhia_recuperada",
+      "len": 58320
+    }
+  ]
+}

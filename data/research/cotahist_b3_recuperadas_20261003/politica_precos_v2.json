@@ -1,0 +1,61 @@
+{
+  "markets": [
+    "010"
+  ],
+  "bdi": {
+    "02": {
+      "definition": "Lote padrao",
+      "source": "https://www.b3.com.br/data/files/33/67/B9/50/D84057102C784E47AC094EA8/SeriesHistoricas_Layout.pdf",
+      "decision": "allow",
+      "reason": "Status does not change equity identity; require validated instrument interval"
+    },
+    "05": {
+      "definition": "Sancionadas pelos regulamentos",
+      "source": "https://www.b3.com.br/data/files/33/67/B9/50/D84057102C784E47AC094EA8/SeriesHistoricas_Layout.pdf",
+      "decision": "allow",
+      "reason": "Status does not change equity identity; require validated instrument interval"
+    },
+    "06": {
+      "definition": "Concordatarias",
+      "source": "https://www.b3.com.br/data/files/33/67/B9/50/D84057102C784E47AC094EA8/SeriesHistoricas_Layout.pdf",
+      "decision": "allow",
+      "reason": "Status does not change equity identity; require validated instrument interval"
+    },
+    "07": {
+      "definition": "Recuperacao extrajudicial",
+      "source": "https://www.b3.com.br/data/files/33/67/B9/50/D84057102C784E47AC094EA8/SeriesHistoricas_Layout.pdf",
+      "decision": "allow",
+      "reason": "Status does not change equity identity; require validated instrument interval"
+    },
+    "08": {
+      "definition": "Recuperacao judicial",
+      "source": "https://www.b3.com.br/data/files/33/67/B9/50/D84057102C784E47AC094EA8/SeriesHistoricas_Layout.pdf",
+      "decision": "allow",
+      "reason": "Status does not change equity identity; require validated instrument interval"
+    },
+    "10": {
+      "definition": "Direitos e recibos",
+      "source": "https://www.b3.com.br/data/files/33/67/B9/50/D84057102C784E47AC094EA8/SeriesHistoricas_Layout.pdf",
+      "decision": "quarantine",
+      "reason": "Different instrument category or insufficient subtype evidence for equity study"
+    },
+    "22": {
+      "definition": "Bonus privados",
+      "source": "https://www.b3.com.br/data/files/33/67/B9/50/D84057102C784E47AC094EA8/SeriesHistoricas_Layout.pdf",
+      "decision": "quarantine",
+      "reason": "Different instrument category or insufficient subtype evidence for equity study"
+    },
+    "58": {
+      "definition": "Outros",
+      "source": "https://www.b3.com.br/data/files/33/67/B9/50/D84057102C784E47AC094EA8/SeriesHistoricas_Layout.pdf",
+      "decision": "allow_with_alert",
+      "reason": "Mesmo ticker, ISIN e espécie, com preços contínuos: tratado como o mesmo papel, com alerta (decisão do pesquisador em 03/10/2026; data/research/round14/LEIA_ME.md). Só para os papéis das 58 companhias recuperadas; as 277 seguem a política v1 do round5.",
+      "scope": "recovered_round14_tickers_only"
+    }
+  },
+  "version": "price_policy_v2_20261003",
+  "base": {
+    "file": "data\\research\\round5\\research_policy_v1.json",
+    "sha256": "01155135b8414b6bf4474d4cabbaecbb2b0d9d31da3ef9f30a74c62be30db760"
+  }
+}

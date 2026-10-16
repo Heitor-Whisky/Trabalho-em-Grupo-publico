@@ -1,0 +1,6 @@
+C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo\data\research\eventos_b3_fictor_v11_20261004\coletar_eventos.py:102: DeprecationWarning: In Polars 2.0, the default behavior for `empty_as_null` will change to `False`. To keep the current behavior, explicitly set `empty_as_null=True`.
+  .select("company_id", pl.col("predecessor_ticker").str.split(">").alias("ticker")).explode("ticker"),
+ATOM candidato nome_cotahist ATOMPAR | dinheiro: 3 | ações: 0
+FASA auxiliar_mesmo_emissor ok FASA | dinheiro: 3 | ações: 0
+FICT auxiliar_mesmo_emissor nome_cotahist FASA | dinheiro: 3 | ações: 0
+{"codes": 3, "cash_events": 9, "stock_events": 0, "issuers_by_status": [{"status": "nome_cotahist", "len": 2}, {"status": "ok", "len": 1}], "issuers_without_cash_records": []}

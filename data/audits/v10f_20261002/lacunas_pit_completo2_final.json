@@ -1,0 +1,5 @@
+{
+  "partitions": "pit_completo2/reintegrado/partitions",
+  "documents": "documents_v10f.parquet",
+  "baseline": "../v10d_20261001/pit_completo/lacunas_final/celulas.parquet"
+}

@@ -1,0 +1,9 @@
+grupo,classe,len,fracao
+controle_volume_nos_dois,ambos_sem_variacao,61459,0.0701
+controle_volume_nos_dois,variacao_confere,788462,0.8996
+controle_volume_nos_dois,variacao_diverge,24876,0.0284
+controle_volume_nos_dois,yahoo_parado_b3_mexeu,1705,0.0019
+yahoo_volume_zero_cotahist_negocio,ambos_sem_variacao,3022,0.2244
+yahoo_volume_zero_cotahist_negocio,variacao_confere,3440,0.2555
+yahoo_volume_zero_cotahist_negocio,variacao_diverge,409,0.0304
+yahoo_volume_zero_cotahist_negocio,yahoo_parado_b3_mexeu,6594,0.4897

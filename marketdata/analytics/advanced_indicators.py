@@ -101,15 +101,63 @@ class AdvancedIndicators:
         if rule.get('nonnegative'):cell=nonnegative(cell,'unexpected_component_sign:'+name)
         return cell
 
+    def absent_in_documents(self,anchor,policy,end):
+        """Opt-in absence evidence: no line matching ``policy['pattern']`` in the
+        documents that supply ``anchor`` (same statement group). Returns the
+        labeled zero cell, or None when the absence is not established."""
+        import re
+        from marketdata.analytics.account_labels import normalized_label
+        if not policy.get('enabled') or anchor.value is None or not anchor.origins:
+            return None
+        history=getattr(self.engine,'history_by_origin',None) or {r['canonical_id']:r for r in self.engine.rows}
+        if any(i not in history for i in anchor.origins):return None
+        # Same document and exact window as each row that supplies the anchor.
+        windows={(history[i]['document_key'],history[i].get('start_date') or '',history[i]['end_date']) for i in anchor.origins}
+        docs=sorted({w[0] for w in windows})
+        rows=getattr(self.engine,'history',self.engine.rows)
+        pattern=re.compile(policy['pattern'])
+        hits=[r for r in rows if (r['document_key'],r.get('start_date') or '',r['end_date']) in windows and r['statement_type'] in policy['statements']
+              and r['account_code'].startswith(policy['prefix'])
+              and not any(r['account_code'].startswith(p) for p in policy.get('exclude_prefixes',[]))
+              and pattern.search(normalized_label(r['account_name'],'nfd_lower_accent_whitespace_v2'))]
+        if hits:return None
+        assumption={'hypothesis':policy['hypothesis'],'version':policy['version'],'documents':docs,'period_end':end,
+                    'statements':policy['statements'],'prefix':policy['prefix'],'pattern':policy['pattern'],
+                    'not_performed':['notes_review_of_unlabeled_or_aggregated_lines']}
+        return Cell(Decimal(0),formula=policy['hypothesis'],calculation={'method':policy['hypothesis'],'scope_assumption':assumption})
+
     def capex(self,end,ttm):
         ppe=self.component('capex_ppe',end,ttm);intang=self.component('capex_intangible',end,ttm)
         total=self.component('capex_combined',end,ttm)
+        if not intang.origins and not total.origins:
+            zero=self.absent_in_documents(ppe,self.dictionary.get('capex_intangible_absence') or {},end)
+            if zero is not None:intang=zero
         parts=arithmetic([ppe,intang],[1,1],'cash_ppe_plus_intangibles')
         if total.origins:
             if total.value is not None and parts.value is not None and abs(total.value-parts.value)>self.comparison_limit([total,parts]):
                 total=unavailable('capex_total_components_disagree',[total,parts])
             return total,ppe,intang
         return parts,ppe,intang
+
+    def capex_extended(self,end,ttm,main):
+        """Separate, labeled scope: PPE + intangible + investment property,
+        biological assets and concession/contract assets. Never replaces capex."""
+        policy=self.dictionary.get('capex_extended') or {}
+        if not policy.get('enabled'):
+            return unavailable('capex_extended_not_configured')
+        items=self.component('capex_extended_items',end,ttm)
+        combined=self.component('capex_extended_combined',end,ttm)
+        if combined.origins:
+            if main.origins:
+                return unavailable('capex_extended_overlapping_lines',[combined,main])
+            cells=[combined]+([items] if items.origins else [])
+            return arithmetic(cells,[1]*len(cells),'extended_combined_line_plus_separate_items')
+        if not items.origins:
+            zero=self.absent_in_documents(main,policy.get('absence') or {},end)
+            if zero is None:
+                return unavailable('capex_extended_items_unresolved',[main,items])
+            items=zero
+        return arithmetic([main,items],[1,1],'capex_plus_extended_items')
 
     def stocks(self,end):
         names=['debt_short','debt_long','lease_inside_short','lease_inside_long','cash','equity','loans_short','loans_long','debentures_short','debentures_long']
@@ -123,6 +171,11 @@ class AdvancedIndicators:
             attestations=self.dictionary.get('no_outside_leases',[])
             valid=[a for a in attestations if a['company_id']==self.engine.observation['company_id'] and a['start']<=end<=a['end'] and a.get('source')]
             if valid:outside=Cell(Decimal(0),formula='external_no_outside_leases_evidence',calculation={'evidence':valid})
+            else:
+                # Opt-in, labeled: no lease-like line anywhere in the liabilities
+                # (outside the debt parents) of the document supplying the debt.
+                zero=self.absent_in_documents(out['gross_debt_reported'],self.dictionary.get('lease_outside_absence') or {},end)
+                if zero is not None:outside=zero
         out['lease_outside']=outside
         out['lease_total']=arithmetic([out['lease_inside'],outside],[1,1],'inside_plus_outside_leases')
         out['gross_debt_with_leases']=arithmetic([out['gross_debt_reported'],outside],[1,1],'reported_parents_plus_external_leases_only')
@@ -152,6 +205,8 @@ class AdvancedIndicators:
                 out[name+'_'+suffix]=self.component(name,end,ttm)
             cap,ppe,intang=self.capex(end,ttm)
             out['capex_'+suffix]=cap;out['capex_ppe_'+suffix]=ppe;out['capex_intangible_'+suffix]=intang
+            if (self.dictionary.get('capex_extended') or {}).get('enabled'):
+                out['capex_extended_'+suffix]=self.capex_extended(end,ttm,cap)
             out['fcf_'+suffix]=arithmetic([out['cfo_'+suffix],cap],[1,-1],'FCF_after_cash_capex_not_FCFF_or_FCFE')
             dda=out['dda_dva_'+suffix];discontinued=out['discontinued_profit_'+suffix]
             dfc=out['dda_dfc_candidate_'+suffix];rou=out['dda_rou_candidate_'+suffix]

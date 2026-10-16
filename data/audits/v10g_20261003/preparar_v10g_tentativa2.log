@@ -1,0 +1,270 @@
+round5 dfp_2011.parquet 96078
+round5 dfp_2012.parquet 99148
+round5 dfp_2013.parquet 101816
+round5 dfp_2014.parquet 105412
+round5 dfp_2015.parquet 104696
+round5 dfp_2016.parquet 106530
+round5 dfp_2017.parquet 106978
+round5 dfp_2018.parquet 105366
+round5 dfp_2019.parquet 105116
+round5 dfp_2020.parquet 105780
+round5 dfp_2021.parquet 103542
+round5 dfp_2022.parquet 98316
+round5 dfp_2023.parquet 97186
+round5 dfp_2024.parquet 96198
+round5 dfp_2025.parquet 79356
+round5 itr_2011.parquet 289292
+round5 itr_2012.parquet 299558
+round5 itr_2013.parquet 307118
+round5 itr_2014.parquet 316664
+round5 itr_2015.parquet 319932
+round5 itr_2016.parquet 322558
+round5 itr_2017.parquet 329064
+round5 itr_2018.parquet 313176
+round5 itr_2019.parquet 313848
+round5 itr_2020.parquet 324598
+round5 itr_2021.parquet 322174
+round5 itr_2022.parquet 317830
+round5 itr_2023.parquet 295694
+round5 itr_2024.parquet 291858
+round5 itr_2025.parquet 266096
+Literal-quote fallback with validated column counts: dfp_cia_aberta_DRA_con_2010.csv
+Literal-quote fallback with validated column counts: dfp_cia_aberta_DRA_ind_2010.csv
+dfp_2010 94814 linhas, 54 companhias
+itr_2026 142630 linhas, 37 companhias
+Leitura dfp_2011.parquet
+Leitura dfp_2012.parquet
+Leitura dfp_2013.parquet
+Leitura dfp_2014.parquet
+Leitura dfp_2015.parquet
+Leitura dfp_2016.parquet
+Leitura dfp_2017.parquet
+Leitura dfp_2018.parquet
+Leitura dfp_2019.parquet
+Leitura dfp_2020.parquet
+Leitura dfp_2021.parquet
+Leitura dfp_2022.parquet
+Leitura dfp_2023.parquet
+Leitura dfp_2024.parquet
+Leitura dfp_2025.parquet
+Leitura itr_2011.parquet
+Leitura itr_2012.parquet
+Leitura itr_2013.parquet
+Leitura itr_2014.parquet
+Leitura itr_2015.parquet
+Leitura itr_2016.parquet
+Leitura itr_2017.parquet
+Leitura itr_2018.parquet
+Leitura itr_2019.parquet
+Leitura itr_2020.parquet
+Leitura itr_2021.parquet
+Leitura itr_2022.parquet
+Leitura itr_2023.parquet
+Leitura itr_2024.parquet
+Leitura itr_2025.parquet
+conferência conferencia_2011_2025 basic 5828 5828 True
+Componentes dfp_2011.parquet
+Componentes dfp_2012.parquet
+Componentes dfp_2013.parquet
+Componentes dfp_2014.parquet
+Componentes dfp_2015.parquet
+Componentes dfp_2016.parquet
+Componentes dfp_2017.parquet
+Componentes dfp_2018.parquet
+Componentes dfp_2019.parquet
+Componentes dfp_2020.parquet
+Componentes dfp_2021.parquet
+Componentes dfp_2022.parquet
+Componentes dfp_2023.parquet
+Componentes dfp_2024.parquet
+Componentes dfp_2025.parquet
+Componentes itr_2011.parquet
+Componentes itr_2012.parquet
+Componentes itr_2013.parquet
+Componentes itr_2014.parquet
+Componentes itr_2015.parquet
+Componentes itr_2016.parquet
+Componentes itr_2017.parquet
+Componentes itr_2018.parquet
+Componentes itr_2019.parquet
+Componentes itr_2020.parquet
+Componentes itr_2021.parquet
+Componentes itr_2022.parquet
+Componentes itr_2023.parquet
+Componentes itr_2024.parquet
+Componentes itr_2025.parquet
+conferência conferencia_2011_2025 legacy 14020 14020 True
+Componentes dfp_2011.parquet
+Componentes dfp_2012.parquet
+Componentes dfp_2013.parquet
+Componentes dfp_2014.parquet
+Componentes dfp_2015.parquet
+Componentes dfp_2016.parquet
+Componentes dfp_2017.parquet
+Componentes dfp_2018.parquet
+Componentes dfp_2019.parquet
+Componentes dfp_2020.parquet
+Componentes dfp_2021.parquet
+Componentes dfp_2022.parquet
+Componentes dfp_2023.parquet
+Componentes dfp_2024.parquet
+Componentes dfp_2025.parquet
+Componentes itr_2011.parquet
+Componentes itr_2012.parquet
+Componentes itr_2013.parquet
+Componentes itr_2014.parquet
+Componentes itr_2015.parquet
+Componentes itr_2016.parquet
+Componentes itr_2017.parquet
+Componentes itr_2018.parquet
+Componentes itr_2019.parquet
+Componentes itr_2020.parquet
+Componentes itr_2021.parquet
+Componentes itr_2022.parquet
+Componentes itr_2023.parquet
+Componentes itr_2024.parquet
+Componentes itr_2025.parquet
+conferência conferencia_2011_2025 current 19812 19812 True
+Leitura dfp_2010.parquet
+conferência conferencia_dfp_2010 basic 4804 4804 True
+Componentes dfp_2010.parquet
+conferência conferencia_dfp_2010 legacy 12187 12187 True
+Componentes dfp_2010.parquet
+conferência conferencia_dfp_2010 current 18751 18751 True
+Leitura itr_2026.parquet
+conferência conferencia_itr_2026 basic 14090 14090 True
+Componentes itr_2026.parquet
+conferência conferencia_itr_2026 legacy 37918 37918 True
+Componentes itr_2026.parquet
+conferência conferencia_itr_2026 current 52400 52400 True
+Leitura dfp_2011.parquet
+Leitura dfp_2012.parquet
+Leitura dfp_2013.parquet
+Leitura dfp_2014.parquet
+Leitura dfp_2015.parquet
+Leitura dfp_2016.parquet
+Leitura dfp_2017.parquet
+Leitura dfp_2018.parquet
+Leitura dfp_2019.parquet
+Leitura dfp_2020.parquet
+Leitura dfp_2021.parquet
+Leitura dfp_2022.parquet
+Leitura dfp_2023.parquet
+Leitura dfp_2024.parquet
+Leitura dfp_2025.parquet
+Leitura itr_2011.parquet
+Leitura itr_2012.parquet
+Leitura itr_2013.parquet
+Leitura itr_2014.parquet
+Leitura itr_2015.parquet
+Leitura itr_2016.parquet
+Leitura itr_2017.parquet
+Leitura itr_2018.parquet
+Leitura itr_2019.parquet
+Leitura itr_2020.parquet
+Leitura itr_2021.parquet
+Leitura itr_2022.parquet
+Leitura itr_2023.parquet
+Leitura itr_2024.parquet
+Leitura itr_2025.parquet
+projeção 2011_2025 basic 97258
+Componentes dfp_2011.parquet
+Componentes dfp_2012.parquet
+Componentes dfp_2013.parquet
+Componentes dfp_2014.parquet
+Componentes dfp_2015.parquet
+Componentes dfp_2016.parquet
+Componentes dfp_2017.parquet
+Componentes dfp_2018.parquet
+Componentes dfp_2019.parquet
+Componentes dfp_2020.parquet
+Componentes dfp_2021.parquet
+Componentes dfp_2022.parquet
+Componentes dfp_2023.parquet
+Componentes dfp_2024.parquet
+Componentes dfp_2025.parquet
+Componentes itr_2011.parquet
+Componentes itr_2012.parquet
+Componentes itr_2013.parquet
+Componentes itr_2014.parquet
+Componentes itr_2015.parquet
+Componentes itr_2016.parquet
+Componentes itr_2017.parquet
+Componentes itr_2018.parquet
+Componentes itr_2019.parquet
+Componentes itr_2020.parquet
+Componentes itr_2021.parquet
+Componentes itr_2022.parquet
+Componentes itr_2023.parquet
+Componentes itr_2024.parquet
+Componentes itr_2025.parquet
+projeção 2011_2025 legacy 237732
+Componentes dfp_2011.parquet
+Componentes dfp_2012.parquet
+Componentes dfp_2013.parquet
+Componentes dfp_2014.parquet
+Componentes dfp_2015.parquet
+Componentes dfp_2016.parquet
+Componentes dfp_2017.parquet
+Componentes dfp_2018.parquet
+Componentes dfp_2019.parquet
+Componentes dfp_2020.parquet
+Componentes dfp_2021.parquet
+Componentes dfp_2022.parquet
+Componentes dfp_2023.parquet
+Componentes dfp_2024.parquet
+Componentes dfp_2025.parquet
+Componentes itr_2011.parquet
+Componentes itr_2012.parquet
+Componentes itr_2013.parquet
+Componentes itr_2014.parquet
+Componentes itr_2015.parquet
+Componentes itr_2016.parquet
+Componentes itr_2017.parquet
+Componentes itr_2018.parquet
+Componentes itr_2019.parquet
+Componentes itr_2020.parquet
+Componentes itr_2021.parquet
+Componentes itr_2022.parquet
+Componentes itr_2023.parquet
+Componentes itr_2024.parquet
+Componentes itr_2025.parquet
+projeção 2011_2025 current 344730
+Leitura dfp_2010.parquet
+projeção dfp_2010 basic 1250
+Componentes dfp_2010.parquet
+projeção dfp_2010 legacy 3160
+Componentes dfp_2010.parquet
+projeção dfp_2010 current 4838
+Leitura itr_2026.parquet
+projeção itr_2026 basic 2222
+Componentes itr_2026.parquet
+projeção itr_2026 legacy 5818
+Componentes itr_2026.parquet
+projeção itr_2026 current 7974
+basic + 100730
+legacy + 246710
+current + 357542
+Traceback (most recent call last):
+  File "C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo\data\audits\v10g_20261003\preparar_v10g.py", line 336, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo\data\audits\v10g_20261003\preparar_v10g.py", line 281, in main
+    changed = treated.filter((pl.col("quality_status") != pl.col("raw_quality_status"))
+                             | (pl.col("analytic_value") != pl.col("raw_analytic_value")).fill_null(False))
+  File "C:\Users\hcarr\anaconda3\envs\P314\Lib\site-packages\polars\dataframe\frame.py", line 5563, in filter
+    ._collect_eager(optimizations=QueryOptFlags._eager())
+     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hcarr\anaconda3\envs\P314\Lib\site-packages\polars\lazyframe\frame.py", line 2240, in _collect_eager
+    return _eager_engine().collect(
+           ~~~~~~~~~~~~~~~~~~~~~~~^
+        self, optimizations=optimizations, background=False
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\hcarr\anaconda3\envs\P314\Lib\site-packages\polars\lazyframe\engine.py", line 443, in collect
+    return wrap_df(ldf.collect(self.name, callback))
+                   ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+polars.exceptions.ColumnNotFoundError: unable to find column "quality_status"; valid columns: ["canonical_id", "company_id", "raw_analytic_value", "raw_quality_status", "treatment_timeline"]
+
+Did you mean "raw_quality_status"?

@@ -1,7 +1,15 @@
 """Explicit scope inheritance from the known document inventory, not account gaps."""
 import hashlib
 import json
+from datetime import date
 from pathlib import Path
+
+
+def _iso_date(value):
+    try:
+        return isinstance(value, str) and date.fromisoformat(value).isoformat() == value
+    except ValueError:
+        return False
 
 
 class ScopePolicy:
@@ -12,6 +20,15 @@ class ScopePolicy:
         if (self.settings.get('schema_version') != 1 or not self.settings.get('version')
                 or self.settings.get('mode') not in self.MODES):
             raise ValueError('Invalid scope policy: schema_version=1, version and explicit mode required')
+        # Documents whose consolidated statements exist only as zero-filled templates, with the absence of
+        # subsidiaries documented in the filing itself; each counts as without consolidated from its
+        # evidence_available_date on (reviewed list; individual equivalent to consolidated in the windows used).
+        absence = self.settings.get('documented_consolidated_absence', [])
+        if (not isinstance(absence, list) or any(not isinstance(a, dict) or not a.get('document_key')
+                or not _iso_date(a.get('evidence_available_date')) for a in absence)
+                or len({a['document_key'] for a in absence}) != len(absence)):
+            raise ValueError('documented_consolidated_absence: unique document_key and evidence_available_date (YYYY-MM-DD) required')
+        self.documented_absence = {a['document_key']: a['evidence_available_date'] for a in absence}
         self.digest = hashlib.sha256(json.dumps(self.settings, sort_keys=True).encode()).hexdigest()
 
     @classmethod
@@ -35,14 +52,23 @@ class ScopePolicy:
             return resolution
         # A missing mapped account is never evidence of missing consolidated filings.
         # Unknown inventory is not an empty, successfully checked inventory.
+        documented = sorted(d['document_key'] for d in known if d['document_key'] in self.documented_absence
+                            and self.documented_absence[d['document_key']] <= cutoff)
+        regimes = {d['document_key']: [s for s in d['regimes'] if s is not True] if d['document_key'] in documented else d['regimes']
+                   for d in known if d.get('regimes')}
         if not known or any(not d.get('regimes') or any(type(s) is not bool for s in d['regimes']) for d in known):
             resolution['reason'] = 'scope_inventory_unavailable'
-        elif any(True in d['regimes'] for d in known):
+        elif any(True in regimes[d['document_key']] for d in known):
             resolution['reason'] = 'consolidated_present_at_period'
         else:
             selected = next((d for d in known if d['document_key'] == observation.get('document_key')), None)
             if not selected or False not in selected['regimes']:
                 resolution['reason'] = 'selected_document_individual_not_available'
+            elif documented:
+                resolution.update(effective_consolidated=False, inherited=True,
+                    reason='documented_consolidated_absence_individual_inherited',
+                    hypothesis='documented_absence_of_subsidiaries_individual_equivalent',
+                    documented_consolidated_absence={k: self.documented_absence[k] for k in documented})
             else:
                 resolution.update(effective_consolidated=False, inherited=True,
                     reason='no_consolidated_in_known_inventory_individual_inherited',

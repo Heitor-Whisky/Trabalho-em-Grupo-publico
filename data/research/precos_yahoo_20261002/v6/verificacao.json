@@ -1,0 +1,61 @@
+{
+  "simbolos_v6": 413,
+  "observados_v6": 281,
+  "capturas_v5_reaproveitadas": 220,
+  "simbolos_v5_no_pedido_v6": 305,
+  "ibovespa": {
+    "barras": 4153,
+    "primeira": "2010-01-04",
+    "ultima": "2026-10-01",
+    "dias_do_calendario_sem_barra": 1
+  },
+  "calendario_dias": 4146,
+  "cobertura_por_classe": [
+    {
+      "share_class": "ON",
+      "candidatos": 332,
+      "observados": 243
+    },
+    {
+      "share_class": "PN",
+      "candidatos": 104,
+      "observados": 54
+    },
+    {
+      "share_class": "PNA",
+      "candidatos": 29,
+      "observados": 13
+    },
+    {
+      "share_class": "PNB",
+      "candidatos": 22,
+      "observados": 10
+    },
+    {
+      "share_class": "PNC",
+      "candidatos": 1,
+      "observados": 1
+    },
+    {
+      "share_class": "UNT",
+      "candidatos": 12,
+      "observados": 6
+    }
+  ],
+  "linhagens": 51,
+  "linhagens_sem_serie": 14,
+  "linhagens_serie_comeca_mais_de_30_dias_depois": [
+    {
+      "ticker": "RAIL3",
+      "predecessor_ticker": "ALLL3>RUMO3",
+      "valid_from": "2011-01-03",
+      "primeira_barra": "2015-04-02"
+    },
+    {
+      "ticker": "VBBR3",
+      "predecessor_ticker": "BRDT3",
+      "valid_from": "2017-12-15",
+      "primeira_barra": "2018-03-14"
+    }
+  ]
+}

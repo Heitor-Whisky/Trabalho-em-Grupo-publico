@@ -1,0 +1,5 @@
+provider_symbol,date,source_ticker,break_reason,events,ex_marks,cash_per_share,previous_close,close,log_gross,adjustment_segment
+ATOM3.B3,2016-06-03,ATOM3,unrecorded_stock_event,,G,0.0,0.17,0.91,1.6776461624606338,1
+ATOM3.B3,2016-07-26,ATOM3,unrecorded_stock_event,,G,0.0,0.72,2.04,1.0414538748281612,2
+ATOM3.B3,2022-05-02,ATOM3,unrecorded_stock_event,DIVIDENDO,DB,0.06897999492,2.97,2.61,-0.10571217970643125,3
+ATOM3.B3,2024-12-11,ATOM3,spinoff_or_subscription,,C,0.0,3.85,2.85,-0.3007541540191337,4

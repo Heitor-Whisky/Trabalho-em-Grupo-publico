@@ -1,0 +1,9 @@
+ticker,verificacao,calculo,resultado,referencia,confere
+CPFE3,ações implícitas = total / valor por ação (inteiro mais próximo),"3.219.602.566,81 / 2,794176750",1152254440.170973,"1152254440 ações ON, tesouraria 0 (CVM ITR composição do capital 2026-03-31, arquivo local data/raw/cvm/itr/itr_cia_aberta_2026.zip)",true
+CPFE3,"valor por ação = total / ações, arredondado a 9 casas","3.219.602.566,81 / 1152254440",2.7941767504146,"2,794176750 (aviso) e 2,79417675 (cache B3)",true
+TAEE11,ações totais 31/12/2014 (ON+PN) = 1.033.496.721,640.714.069 + 392.782.652,1033496721,1033496721 (também 31/12/2013: 691.553.133 + 341.943.588),true
+TAEE11,valor por ação = 400.000.000 / ações totais,400.000.000 / 1.033.496.721,0.38703557725173,"0,38703557725 (aviso 26/09/2014 e cache B3 ON/PN, 11 casas); 0,38703 (DF 2014 = truncamento a 5 casas)",true
+TAEE11,valor por Unit = 3 x valor por ação (Unit = 1 ON + 2 PN),"3 x 0,38703557725",1.16110673175,"1,16110673175 (aviso 26/09/2014 e cache B3 UNT)",true
+TAEE11,Unit = 1 ON + 2 PN (25.419.532 Units de 25.419.532 ON + 50.839.064 PN),50.839.064 / 25.419.532,2,2 PN por Unit,true
+MEAL3,"ações implícitas (100.000.000 / valor por ação), valor final","100.000.000 / 0,6313917",158380289.1,entre ações em circulação de 31/12/2018 (157.974.000 = 166.531.600 - 8.557.600) e o capital total,true
+MEAL3,"ações implícitas, valor inicial (22/01/2019)","100.000.000 / 0,6328581",158013305.0,"menor que no valor final (tesouraria diminuiu, comunicado 28/01/2019)",true

@@ -1,0 +1,19 @@
+amostra_id,variavel,classe_manual,motivo
+5,ebitda_ttm,definicao,EBIT igual ao nosso; o D&A implícito do site (EBITDA − EBIT) difere do D&A da DVA: definição/ajuste de EBITDA do site.
+7,ebitda_ttm,definicao,EBIT igual ao nosso; o D&A implícito do site (EBITDA − EBIT) difere do D&A da DVA: definição/ajuste de EBITDA do site.
+13,cfo_ttm,definicao,Período: o site rotula como 2020 o exercício jul/2020–jun/2021 (exercício encerrado em junho); igual ao nosso TTM de 30/06/2021.
+13,ebit_ttm,definicao,Período: o site rotula como 2020 o exercício jul/2020–jun/2021 (exercício encerrado em junho); igual ao nosso TTM de 30/06/2021.
+13,ebitda_ttm,definicao,"Exercício jul/2020–jun/2021 rotulado como 2020 pelo site; alinhado ao fim do exercício, o EBIT bate e o D&A implícito do site (51.500) difere do D&A da DVA (31.077): definição de EBITDA do site."
+13,net_income_owners_ttm,definicao,Período: o site rotula como 2020 o exercício jul/2020–jun/2021 (exercício encerrado em junho); igual ao nosso TTM de 30/06/2021.
+13,net_income_total_ttm,definicao,Período: o site rotula como 2020 o exercício jul/2020–jun/2021 (exercício encerrado em junho); igual ao nosso TTM de 30/06/2021.
+13,revenue_ttm,definicao,Período: o site rotula como 2020 o exercício jul/2020–jun/2021 (exercício encerrado em junho); igual ao nosso TTM de 30/06/2021.
+15,ebitda_ttm,definicao,EBIT igual ao nosso; o D&A implícito do site (EBITDA − EBIT) difere do D&A da DVA: definição/ajuste de EBITDA do site.
+18,ebitda_ttm,definicao,EBIT igual ao nosso; o D&A implícito do site (EBITDA − EBIT) difere do D&A da DVA: definição/ajuste de EBITDA do site.
+19,ebitda_ttm,definicao,EBIT igual ao nosso; o D&A implícito do site (EBITDA − EBIT) difere do D&A da DVA: definição/ajuste de EBITDA do site.
+20,cfo_ttm,escopo,"O site mostra o FCO individual (−43.000), igual ao nosso individual (−42.997); o painel usa o consolidado (−34.415)."
+22,cfo_ttm,definicao,Período: o site rotula como 2017 o exercício abr/2017–mar/2018 (exercício encerrado em março); igual ao nosso TTM de 31/03/2018.
+22,ebit_ttm,definicao,Período: o site rotula como 2017 o exercício abr/2017–mar/2018 (exercício encerrado em março); igual ao nosso TTM de 31/03/2018.
+22,net_income_owners_ttm,definicao,Período: o site rotula como 2017 o exercício abr/2017–mar/2018 (exercício encerrado em março); igual ao nosso TTM de 31/03/2018.
+22,net_income_total_ttm,definicao,Período: o site rotula como 2017 o exercício abr/2017–mar/2018 (exercício encerrado em março); igual ao nosso TTM de 31/03/2018.
+22,revenue_ttm,definicao,Período: o site rotula como 2017 o exercício abr/2017–mar/2018 (exercício encerrado em março); igual ao nosso TTM de 31/03/2018.
+28,ebitda_ttm,definicao,EBIT igual ao nosso; o D&A implícito do site (EBITDA − EBIT) difere do D&A da DVA: definição/ajuste de EBITDA do site.

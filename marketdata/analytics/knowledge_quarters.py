@@ -62,6 +62,10 @@ class KnowledgeQuarters:
     """
     def __init__(self, rows, documents, observation, consolidated=True, tolerance="0.01", breaks=(), precision_evidence=None, documentary_evidence=None, comparability_policy=None, allow_individual_fallback=False, scope_policy=None):
         self.cutoff = observation["filing_date"]
+        # As-restated variant: no document is pinned to the observation; at a
+        # fixed snapshot cutoff the newest filing of each exact window wins,
+        # including comparatives restated in later filings.
+        self.latest_known = observation.get("vintage_mode") == "latest_known"
         if any(r.get('treatment_timeline') for r in rows):
             from marketdata.services.accounting_controls import AccountingControls
             rows = AccountingControls.at_cutoff(rows,self.cutoff)
@@ -106,7 +110,7 @@ class KnowledgeQuarters:
         self.breaks = tuple(breaks)
         self.history = [r for r in rows if r['consolidated'] == self.consolidated and r.get('filing_date')
                         and self.cutoff and r['filing_date'] <= self.cutoff
-                        and (r['reference_date'] != observation['reference_date'] or
+                        and (self.latest_known or r['reference_date'] != observation['reference_date'] or
                              (r['filing_date'], r['filing_version']) <= (observation['filing_date'], observation['filing_version']))]
         self.basis_cache = {}
         self.history_by_origin = {r['canonical_id']: r for r in self.history}
@@ -116,7 +120,7 @@ class KnowledgeQuarters:
                 allowed[(d["reference_date"], d["document_type"])].append(d)
         ids = set()
         for key, candidates in allowed.items():
-            if key[0] == observation["reference_date"]:
+            if key[0] == observation["reference_date"] and not self.latest_known:
                 candidates = [d for d in candidates if d["document_key"] == observation["document_key"]]
             if candidates:
                 rank = max((d["filing_date"], d["filing_version"]) for d in candidates)
@@ -132,6 +136,34 @@ class KnowledgeQuarters:
                 if r["start_date"] == annual_start:
                     self.regular_annual_ids.add(r["document_key"])
         self.cache = {}
+
+    def pins(self, end):
+        """Point-in-time pinning: the observation's own date comes only from its own document."""
+        return end == self.observation["reference_date"] and not self.latest_known
+
+    def candidate_rank(self, row):
+        """Order between documents publishing the same window.
+
+        Point-in-time: the latest filing known at the cutoff. As-restated: the
+        latest statement (reference date) first, so a late refiling of an older
+        statement does not displace the comparative of a later one.
+        """
+        if self.latest_known:
+            return (row["reference_date"], row["filing_date"])
+        return (row["filing_date"], row["reference_date"])
+
+    def same_document(self, mapping, start, end):
+        """Exact window published in the observation's own document (current or comparative column)."""
+        if self.latest_known:
+            return Cell(reasons={"same_document_growth_undefined_in_restated_mode"})
+        doc = self.observation["document_key"]
+        candidates = [r for statement in mapping["statements"]
+                      for r in self.index.get((statement, mapping["code"], start, end), []) if r["document_key"] == doc]
+        if not candidates:
+            return Cell(reasons={"same_document_window_not_published"})
+        cell = self.evaluate_reported(mapping, start, end, candidates)
+        cell.calculation = {"method": "same_document_exact_window", "document": doc, "window": [start, end], "reported": cell.calculation}
+        return cell
 
     def apply_observation_restriction(self, cell):
         """A filing-level ambiguity is resolved only for equivalent selected rows.
@@ -208,7 +240,8 @@ class KnowledgeQuarters:
         key = mapping['variable']
         if key not in self.basis_cache:
             self.basis_cache[key] = AccountingBasis(self.history, mapping, self.tolerance,
-                self.precision_evidence, self.cutoff, self.comparability_policy.settings.get('comparison_allowance'))
+                self.precision_evidence, self.cutoff, self.comparability_policy.settings.get('comparison_allowance'),
+                statement_order=self.latest_known, rows_normalized=True)
         reasons, evidence = self.basis_cache[key].check(set().union(*(c.origins for c in cells)))
         if self.documentary_evidence is not None:
             reasons, evidence = self.documentary_evidence.check(mapping, cells, result, self, reasons, evidence)
@@ -268,13 +301,13 @@ class KnowledgeQuarters:
 
     def evaluate_reported(self, mapping, start, end, candidates):
         """Shared quality/availability checks, also for explicitly curated concepts."""
-        if end == self.observation["reference_date"]:
+        if self.pins(end):
             candidates = [r for r in candidates if r["document_key"] == self.observation["document_key"]]
         if not candidates:
             return Cell(reasons={"account_period_not_available_at_cutoff"})
         # Never use ingestion order to choose between contemporaneous candidates.
-        rank = max((r["filing_date"], r["reference_date"]) for r in candidates)
-        candidates = [r for r in candidates if (r["filing_date"], r["reference_date"]) == rank]
+        rank = max(self.candidate_rank(r) for r in candidates)
+        candidates = [r for r in candidates if self.candidate_rank(r) == rank]
         # A reviewed source may explicitly lack a serialized placeholder
         # window. It is not a conflicting reported value. Keep its evidence,
         # without selecting an older document or treating a raw zero as absent
@@ -366,6 +399,11 @@ class KnowledgeQuarters:
             return result
         d = date.fromisoformat(end)
         if d.month not in (3, 6, 9, 12) or d.day != calendar.monthrange(d.year, d.month)[1]:
+            if (self.comparability_policy.settings.get('fiscal_calendar') == 'document_derived'
+                    and d.day == calendar.monthrange(d.year, d.month)[1] and mapping["kind"] == "flow"):
+                result = self.noncalendar_quarter(mapping, end)
+                self.cache[key] = result
+                return result
             return Cell(reasons={"non_calendar_or_irregular_period"})
         if mapping["kind"] == "stock":
             result = self.reported(mapping, None, end)
@@ -380,36 +418,7 @@ class KnowledgeQuarters:
                 derived = combine([current, previous], [1, -1], "annual_minus_nine_months" if d.month == 12 else "compatible_ytd_difference")
                 derived.calculation.update(window_start=start, window_end=end)
                 derived = self.check_basis(mapping, [current, previous], derived)
-                # A restricted candidate is evidence, not an absent method to bypass.
-                if direct.origins and derived.origins and current.origins and previous.origins:
-                    if direct.value is not None and not direct.reasons and (derived.value is None or derived.reasons):
-                        # A coherent directly reported quarter remains usable;
-                        # a stale subtraction is not evidence against that row.
-                        result = Cell(direct.value, set(direct.reasons), set(direct.origins), set(direct.signatures),
-                            'reported_with_incompatible_derivation_rejected', {'reported': direct.calculation, 'rejected_derivation': derived.calculation})
-                    elif direct.value is None or derived.value is None:
-                        result = combine([direct, derived], [1, 0], "direct_and_derived_restriction")
-                    elif direct.signatures != derived.signatures:
-                        result = Cell(None, {'valid_routes_incompatible_dimensions'}, direct.origins | derived.origins,
-                            direct.signatures | derived.signatures, 'direct_versus_difference',
-                            {'method': 'comparison_failed_dimensions', 'inputs': [direct.calculation, derived.calculation]})
-                    elif abs(direct.value - derived.value) > self.tolerance:
-                        from marketdata.analytics.precision import comparison_bound
-                        bound, reason, sources = self.comparison_bound([direct, current, previous])
-                        difference = direct.value - derived.value
-                        metadata = {"reported": str(direct.value), "derived": str(derived.value), "difference": str(difference), "tolerance": str(bound) if bound is not None else None, "precision_reason": reason, "precision_sources": sources}
-                        if bound is not None and abs(difference) <= bound:
-                            route = 'reported_accepted_research_allowance' if reason.startswith('research_source_scale_allowance:') else 'reported_accepted_documented_precision'
-                            result = combine([direct, derived], [1, 0], route)
-                            result.calculation.update(metadata)
-                        else:
-                            result = Cell(None, {"direct_derived_disagreement"}, direct.origins | derived.origins, direct.signatures | derived.signatures, "direct_versus_difference", {"method": "comparison_failed", "inputs": [direct.calculation, derived.calculation], **metadata})
-                    else:
-                        result = combine([direct, derived], [1, 0], "reported_checked_against_difference")
-                elif direct.origins:
-                    result = direct
-                else:
-                    result = derived
+                result = self.resolve_quarter(direct, current, previous, derived)
             # A fiscal year can start outside January while still publishing
             # accumulations whose difference is an exact calendar quarter. The
             # fallback is allowed only when the January *current* operand is
@@ -424,6 +433,77 @@ class KnowledgeQuarters:
                 and result.calculation is not direct.calculation):
             result.calculation['unselected_direct_placeholder_evidence']=direct.calculation
         self.cache[key] = result
+        return result
+
+    def resolve_quarter(self, direct, current, previous, derived):
+        """Choose between a directly reported quarter and its YTD difference."""
+        # A restricted candidate is evidence, not an absent method to bypass.
+        if direct.origins and derived.origins and current.origins and previous.origins:
+            if direct.value is not None and not direct.reasons and (derived.value is None or derived.reasons):
+                # A coherent directly reported quarter remains usable;
+                # a stale subtraction is not evidence against that row.
+                result = Cell(direct.value, set(direct.reasons), set(direct.origins), set(direct.signatures),
+                    'reported_with_incompatible_derivation_rejected', {'reported': direct.calculation, 'rejected_derivation': derived.calculation})
+            elif direct.value is None or derived.value is None:
+                result = combine([direct, derived], [1, 0], "direct_and_derived_restriction")
+            elif direct.signatures != derived.signatures:
+                result = Cell(None, {'valid_routes_incompatible_dimensions'}, direct.origins | derived.origins,
+                    direct.signatures | derived.signatures, 'direct_versus_difference',
+                    {'method': 'comparison_failed_dimensions', 'inputs': [direct.calculation, derived.calculation]})
+            elif abs(direct.value - derived.value) > self.tolerance:
+                from marketdata.analytics.precision import comparison_bound
+                bound, reason, sources = self.comparison_bound([direct, current, previous])
+                difference = direct.value - derived.value
+                metadata = {"reported": str(direct.value), "derived": str(derived.value), "difference": str(difference), "tolerance": str(bound) if bound is not None else None, "precision_reason": reason, "precision_sources": sources}
+                if bound is not None and abs(difference) <= bound:
+                    route = 'reported_accepted_research_allowance' if reason.startswith('research_source_scale_allowance:') else 'reported_accepted_documented_precision'
+                    result = combine([direct, derived], [1, 0], route)
+                    result.calculation.update(metadata)
+                else:
+                    result = Cell(None, {"direct_derived_disagreement"}, direct.origins | derived.origins, direct.signatures | derived.signatures, "direct_versus_difference", {"method": "comparison_failed", "inputs": [direct.calculation, derived.calculation], **metadata})
+            else:
+                result = combine([direct, derived], [1, 0], "reported_checked_against_difference")
+        elif direct.origins:
+            result = direct
+        else:
+            result = derived
+        return result
+
+    def fiscal_year_end_month(self, end):
+        """Month of the latest DFP known at the cutoff (fiscal years not ending in December)."""
+        ends = [d['reference_date'] for d in self.document_metadata.values()
+                if d.get('document_type') == 'DFP' and d.get('filing_date') and self.cutoff
+                and d['filing_date'] <= self.cutoff and d['reference_date'] <= end]
+        return int(max(ends)[5:7]) if ends else None
+
+    @staticmethod
+    def fiscal_start(end, year_end_month):
+        d, first = date.fromisoformat(end), year_end_month % 12 + 1
+        return date(d.year if d.month >= first else d.year - 1, first, 1).isoformat()
+
+    def noncalendar_quarter(self, mapping, end):
+        """Opt-in quarter for a fiscal year ending outside December (policy ``fiscal_calendar``).
+
+        Same routes and controls as the calendar case, with the fiscal year
+        start taken from the latest DFP reference month known at the cutoff.
+        """
+        d, year_end = date.fromisoformat(end), self.fiscal_year_end_month(end)
+        if year_end is None or year_end in (3, 6, 9, 12) or (d.month - year_end) % 3:
+            return Cell(reasons={"non_calendar_or_irregular_period"})
+        start, fiscal = quarter_start(end), self.fiscal_start(end, year_end)
+        direct = self.reported(mapping, start, end)
+        if start == fiscal:
+            result = direct
+        else:
+            current = self.reported(mapping, fiscal, end)
+            previous = self.reported(mapping, fiscal, quarter_end(end, -1))
+            formula = 'fiscal_annual_minus_nine_months_noncalendar' if d.month == year_end else 'fiscal_ytd_difference_noncalendar'
+            derived = combine([current, previous], [1, -1], formula)
+            derived.calculation.update(window_start=start, window_end=end, fiscal_start=fiscal)
+            derived = self.check_basis(mapping, [current, previous], derived)
+            result = self.resolve_quarter(direct, current, previous, derived)
+        result.calculation['fiscal_calendar'] = {'mode': 'document_derived', 'fiscal_start': fiscal,
+            'fiscal_year_end_month': year_end, 'source': 'latest DFP reference month known at cutoff'}
         return result
 
     def fiscal_quarter_difference(self, mapping, end, unavailable):
@@ -504,12 +584,24 @@ class KnowledgeQuarters:
         Missing quarters are not operands of this route.
         """
         d = date.fromisoformat(end)
-        if mapping['kind'] != 'flow' or d.month not in (3, 6, 9):
-            return Cell(reasons={'accumulated_ttm_route_not_applicable'})
-        annual_end = f'{d.year-1}-12-31'
         prior_end = quarter_end(end, -4)
-        periods = [(f'{d.year-1}-01-01', annual_end),
-                   (f'{d.year}-01-01', end), (f'{d.year-1}-01-01', prior_end)]
+        fiscal_calendar = None
+        if (mapping['kind'] == 'flow' and d.month not in (3, 6, 9, 12)
+                and self.comparability_policy.settings.get('fiscal_calendar') == 'document_derived'):
+            year_end = self.fiscal_year_end_month(end)
+            if year_end is None or year_end in (3, 6, 9, 12) or (d.month - year_end) % 3 or d.month == year_end:
+                return Cell(reasons={'accumulated_ttm_route_not_applicable'})
+            fiscal = self.fiscal_start(end, year_end)
+            prior_fiscal = str(int(fiscal[:4]) - 1) + fiscal[4:]
+            annual_end = (date.fromisoformat(fiscal) - timedelta(days=1)).isoformat()
+            periods = [(prior_fiscal, annual_end), (fiscal, end), (prior_fiscal, prior_end)]
+            fiscal_calendar = {'mode': 'document_derived', 'fiscal_start': fiscal, 'fiscal_year_end_month': year_end}
+        elif mapping['kind'] != 'flow' or d.month not in (3, 6, 9):
+            return Cell(reasons={'accumulated_ttm_route_not_applicable'})
+        else:
+            annual_end = f'{d.year-1}-12-31'
+            periods = [(f'{d.year-1}-01-01', annual_end),
+                       (f'{d.year}-01-01', end), (f'{d.year-1}-01-01', prior_end)]
         cells = [self.reported(mapping, start, finish) for start, finish in periods]
         result = combine(cells, [1, 1, -1], 'prior_annual_plus_current_ytd_minus_prior_ytd')
         result.calculation['component_periods'] = [list(p) for p in periods]
@@ -517,6 +609,8 @@ class KnowledgeQuarters:
         result.calculation['component_values'] = [str(c.value) if c.value is not None else None for c in cells]
         result.calculation['window_start'] = (date.fromisoformat(prior_end)+timedelta(days=1)).isoformat()
         result.calculation['window_end'] = end
+        if fiscal_calendar:
+            result.calculation['fiscal_calendar'] = fiscal_calendar
         result = self.check_basis(mapping, cells, result)
         return result
 

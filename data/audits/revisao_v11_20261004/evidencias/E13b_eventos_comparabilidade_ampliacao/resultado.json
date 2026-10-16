@@ -1,0 +1,1527 @@
+{
+  "tema": "E13b",
+  "resumo": {
+    "eventos_empresa": 69,
+    "eventos_materiais": 66,
+    "eventos_por_grupo": {
+      "1_aquisicao_no_trimestre_do_salto": 25,
+      "2_reorganizacao_ou_desinvestimento": 13,
+      "3_companhia_nova_v11": 31
+    },
+    "eventos_materiais_por_grupo": {
+      "1_aquisicao_no_trimestre_do_salto": 25,
+      "2_reorganizacao_ou_desinvestimento": 12,
+      "3_companhia_nova_v11": 29
+    },
+    "pares_evento_linha": 380,
+    "pares_sobre_alertas_existentes": 1,
+    "linhas_sobrepostas": 1,
+    "alertas_novos": 305,
+    "alertas_novos_v11a": 188,
+    "alertas_novos_v11a_incluidos_v9": 133,
+    "alertas_novos_projecao_v11": 117,
+    "alertas_novos_por_grupo": {
+      "1_aquisicao_no_trimestre_do_salto": 132,
+      "2_reorganizacao_ou_desinvestimento": 57,
+      "3_companhia_nova_v11": 117
+    },
+    "alertas_novos_incluidos_v9_por_grupo": {
+      "1_aquisicao_no_trimestre_do_salto": 92,
+      "2_reorganizacao_ou_desinvestimento": 41,
+      "3_companhia_nova_v11": 0
+    },
+    "crescimento": 290,
+    "nivel": 206,
+    "evento_desconhecido_na_formacao": 0,
+    "nao_alertar": 48,
+    "limitacoes": 7,
+    "saltos_pendentes": 267,
+    "saltos_pendentes_com_incluidas_v9": 58,
+    "saltos_pendentes_sem_reversao_com_incluidas_v9": 56,
+    "incluidas_v9_distintas_em_pendencias": 185,
+    "incluidas_v9_distintas_em_pendencias_sem_reversao": 181,
+    "companhias_novas_sem_projecao": [],
+    "projecao_v11_linhas": 609,
+    "projecao_companhias": 33
+  },
+  "itens": [
+    {
+      "id": "E13b-PADT-2020|BR_CVM_018414",
+      "grupo": "1_aquisicao_no_trimestre_do_salto",
+      "empresa": "PADTEC HOLDING S.A.",
+      "company_id": "BR_CVM_018414",
+      "evento": "Padtec Holding (Ideiasnet): incorporação de ações da Padtec S.A. (01/06/2020)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2020-06-01 (incorporação de ações da Padtec S.A. aprovada na AGE de 27/04/2020 e 'implementada na data de hoje' (fato relevante de 01/06/2020)); |Δln ativo| no trimestre = 1.692 (corte 0,10); ativo 63.0 -> 341.9 mi; 7 linhas atingidas (7 novas, 0 já alertadas), 7 novas na base v9. Caso mais forte da verificação do E13: ativo 63 -> 342 mi; receita do 1S20 passa a incluir a Padtec S.A.",
+      "evidencias": [
+        "fontes/PADT_2020_FR_conclusao_incorporacao.bin (sha256 d224771eac5c5564, disponível em 2020-06-01)",
+        "fontes/PADT_2020_FR_aprovacao_AGE.bin (sha256 f1f3f566bfcddcfe, disponível em 2020-04-27)"
+      ]
+    },
+    {
+      "id": "E13b-OIBR-2014|BR_CVM_011312",
+      "grupo": "1_aquisicao_no_trimestre_do_salto",
+      "empresa": "OI S.A. - EM RECUPERAÇÃO JUDICIAL",
+      "company_id": "BR_CVM_011312",
+      "evento": "Oi: aporte da PT Portugal na oferta de ações (05/05/2014)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2014-05-05 (oferta pública encerrada em 05/05/2014 com R$ 5,71 bi em ativos aportados pela Portugal Telecom (fato relevante de 05/05/2014; comunicado de 16/05/2014)); |Δln ativo| no trimestre = 0.438 (corte 0,10); ativo 69568.4 -> 107832.0 mi; 8 linhas atingidas (8 novas, 0 já alertadas), 8 novas na base v9. A venda posterior da PT Portugal (2015) não foi curada.",
+      "evidencias": [
+        "fontes/OIBR_2014_FR_conclusao_oferta.bin (sha256 5dd3753a7e9b1572, disponível em 2014-05-05)",
+        "fontes/OIBR_2014_CM_calendario_combinacao.bin (sha256 d08089c2b0faede8, disponível em 2014-05-16)"
+      ]
+    },
+    {
+      "id": "E13b-UNIP-2013|BR_CVM_011592",
+      "grupo": "1_aquisicao_no_trimestre_do_salto",
+      "empresa": "UNIPAR CARBOCLORO S.A.",
+      "company_id": "BR_CVM_011592",
+      "evento": "Unipar: aquisição dos 50% restantes da Carbocloro (03/05/2013)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2013-05-03 (aquisição concluída 'nesta data' (fato relevante de 03/05/2013), após a aprovação do CADE); |Δln ativo| no trimestre = 0.759 (corte 0,10); ativo 649.4 -> 1387.4 mi; 7 linhas atingidas (7 novas, 0 já alertadas), 7 novas na base v9.",
+      "evidencias": [
+        "fontes/UNIP_2013_FR_conclusao_carbocloro.bin (sha256 355bc9863cb455c4, disponível em 2013-05-03)"
+      ]
+    },
+    {
+      "id": "E13b-UNIP-2016|BR_CVM_011592",
+      "grupo": "1_aquisicao_no_trimestre_do_salto",
+      "empresa": "UNIPAR CARBOCLORO S.A.",
+      "company_id": "BR_CVM_011592",
+      "evento": "Unipar: aquisição da Solvay Indupa (27/12/2016)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2016-12-27 (aquisição concluída 'nesta data' (fato relevante de 27/12/2016); enterprise value de US$ 202 mi); |Δln ativo| no trimestre = 0.717 (corte 0,10); ativo 1706.2 -> 3494.7 mi; 4 linhas atingidas (4 novas, 0 já alertadas), 1 novas na base v9.",
+      "evidencias": [
+        "fontes/UNIP_2016_FR_conclusao_indupa.bin (sha256 4f03a56afbd81511, disponível em 2016-12-27)"
+      ]
+    },
+    {
+      "id": "E13b-ANIM-2021|BR_CVM_023248",
+      "grupo": "1_aquisicao_no_trimestre_do_salto",
+      "empresa": "ANIMA HOLDING S.A.",
+      "company_id": "BR_CVM_023248",
+      "evento": "Ânima: aquisição dos ativos da Laureate no Brasil (28/05/2021)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2021-05-28 (fechamento 'nesta data' (fato relevante de 28/05/2021); resultados consolidados a partir de junho); |Δln ativo| no trimestre = 0.716 (corte 0,10); ativo 4982.4 -> 10192.3 mi; 7 linhas atingidas (7 novas, 0 já alertadas), 7 novas na base v9.",
+      "evidencias": [
+        "fontes/ANIM_2021_FR_fechamento_laureate.bin (sha256 46c19e4d9f7a6cbf, disponível em 2021-05-28)"
+      ]
+    },
+    {
+      "id": "E13b-ENGI-2018a|BR_CVM_015253",
+      "grupo": "1_aquisicao_no_trimestre_do_salto",
+      "empresa": "ENERGISA S.A.",
+      "company_id": "BR_CVM_015253",
+      "evento": "Energisa: aquisição da Ceron (30/10/2018)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2018-10-30 (condições do edital cumpridas 'nesta data' e transferência do controle da Ceron (fato relevante de 30/10/2018)); |Δln ativo| no trimestre = 0.402 (corte 0,10); ativo 24354.9 -> 36418.0 mi; 6 linhas atingidas (6 novas, 0 já alertadas), 6 novas na base v9.",
+      "evidencias": [
+        "fontes/ENGI_2018_FR_conclusao_ceron.bin (sha256 9cb9e07098cafd9b, disponível em 2018-10-30)"
+      ]
+    },
+    {
+      "id": "E13b-ENGI-2018b|BR_CVM_015253",
+      "grupo": "1_aquisicao_no_trimestre_do_salto",
+      "empresa": "ENERGISA S.A.",
+      "company_id": "BR_CVM_015253",
+      "evento": "Energisa: aquisição da Eletroacre (06/12/2018)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2018-12-06 (condições do edital cumpridas 'nesta data' e transferência do controle da Eletroacre (fato relevante de 06/12/2018)); |Δln ativo| no trimestre = 0.402 (corte 0,10); ativo 24354.9 -> 36418.0 mi; 6 linhas atingidas (6 novas, 0 já alertadas), 6 novas na base v9.",
+      "evidencias": [
+        "fontes/ENGI_2018_FR_conclusao_eletroacre.bin (sha256 86afe8b2bf90bb6d, disponível em 2018-12-06)"
+      ]
+    },
+    {
+      "id": "E13b-TECN-2013|BR_CVM_022519",
+      "grupo": "1_aquisicao_no_trimestre_do_salto",
+      "empresa": "TECHNOS S.A.",
+      "company_id": "BR_CVM_022519",
+      "evento": "Technos: aquisição da Dumont Saab (25/03/2013)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2013-03-25 (a controlada 'adquiriu' a Dumont Saab por R$ 182,1 mi (fato relevante de 25/03/2013; ratificação posterior em assembleia)); |Δln ativo| no trimestre = 0.426 (corte 0,10); ativo 505.3 -> 773.9 mi; 8 linhas atingidas (8 novas, 0 já alertadas), 6 novas na base v9. Preço de R$ 182,1 mi = 36% do ativo de 31/12/2012.",
+      "evidencias": [
+        "fontes/TECN_2013_FR_aquisicao_dumont.bin (sha256 835ebdce34f27a23, disponível em 2013-03-25)"
+      ]
+    },
+    {
+      "id": "E13b-NATU-2017|BR_CVM_019550",
+      "grupo": "1_aquisicao_no_trimestre_do_salto",
+      "empresa": "NATURA COSMÉTICOS S.A.",
+      "company_id": "BR_CVM_019550",
+      "evento": "Natura: aquisição da The Body Shop (07/09/2017)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2017-09-07 (fechamento implementado 'nesta data, em Londres' (fato relevante de 07/09/2017); apresentação de fechamento de 11/09/2017); |Δln ativo| no trimestre = 0.651 (corte 0,10); ativo 7737.9 -> 14844.1 mi; 6 linhas atingidas (6 novas, 0 já alertadas), 5 novas na base v9.",
+      "evidencias": [
+        "fontes/NATU_2017_FR_reorg_0907.bin (sha256 a8248344c9c45434, disponível em 2017-09-07)",
+        "fontes/NATU_2017_CM_conclusao_tbs.bin (sha256 ea701632f2d35752, disponível em 2017-09-11)"
+      ]
+    },
+    {
+      "id": "E13b-MYPK-2012a|BR_CVM_011932",
+      "grupo": "1_aquisicao_no_trimestre_do_salto",
+      "empresa": "IOCHPE MAXION S.A.",
+      "company_id": "BR_CVM_011932",
+      "evento": "Iochpe-Maxion: aquisição do Grupo Galaz (23/01/2012)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2012-01-23 (aquisição concluída 'nesta data' (fato relevante de 23/01/2012)); |Δln ativo| no trimestre = 0.778 (corte 0,10); ativo 2492.6 -> 5429.1 mi; 8 linhas atingidas (8 novas, 0 já alertadas), 5 novas na base v9.",
+      "evidencias": [
+        "fontes/MYPK_2012_FR_conclusao_galaz.bin (sha256 2bac9d9b4da6aeb1, disponível em 2012-01-23)"
+      ]
+    },
+    {
+      "id": "E13b-MYPK-2012b|BR_CVM_011932",
+      "grupo": "1_aquisicao_no_trimestre_do_salto",
+      "empresa": "IOCHPE MAXION S.A.",
+      "company_id": "BR_CVM_011932",
+      "evento": "Iochpe-Maxion: aquisição da Hayes Lemmerz (01/02/2012)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2012-02-01 (aquisição concluída 'nesta data' (fato relevante de 01/02/2012)); |Δln ativo| no trimestre = 0.778 (corte 0,10); ativo 2492.6 -> 5429.1 mi; 8 linhas atingidas (8 novas, 0 já alertadas), 5 novas na base v9.",
+      "evidencias": [
+        "fontes/MYPK_2012_FR_conclusao_hayes.bin (sha256 be7e09da1ef2dfbc, disponível em 2012-02-01)"
+      ]
+    },
+    {
+      "id": "E13b-ARZZ-2020|BR_CVM_022349",
+      "grupo": "1_aquisicao_no_trimestre_do_salto",
+      "empresa": "AZZAS 2154 S.A.",
+      "company_id": "BR_CVM_022349",
+      "evento": "Arezzo&Co: incorporação do Grupo Reserva (04/12/2020)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2020-12-04 (homologação e consumação da incorporação de ações da VQV, que se torna subsidiária integral (fato relevante de 04/12/2020)); |Δln ativo| no trimestre = 0.460 (corte 0,10); ativo 1788.3 -> 2832.5 mi; 5 linhas atingidas (5 novas, 0 já alertadas), 5 novas na base v9.",
+      "evidencias": [
+        "fontes/ARZZ_2020_FR_conclusao_reserva.bin (sha256 ae6508bf3222b63f, disponível em 2020-12-04)"
+      ]
+    },
+    {
+      "id": "E13b-LCAM-2017|BR_CVM_022691",
+      "grupo": "1_aquisicao_no_trimestre_do_salto",
+      "empresa": "Companhia de Locação das Américas",
+      "company_id": "BR_CVM_022691",
+      "evento": "Locamerica: combinação com a Ricci (11/05/2017)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2017-05-11 (combinação concluída 'nesta data' com a AGE que aprovou a incorporação das ações da Ricci (fato relevante de 11/05/2017)); |Δln ativo| no trimestre = 0.465 (corte 0,10); ativo 1335.8 -> 2125.6 mi; 7 linhas atingidas (7 novas, 0 já alertadas), 3 novas na base v9.",
+      "evidencias": [
+        "fontes/LCAM_2017_FR_conclusao_ricci.bin (sha256 d99c30cae0c6c9fd, disponível em 2017-05-11)"
+      ]
+    },
+    {
+      "id": "E13b-LCAM-2018|BR_CVM_022691",
+      "grupo": "1_aquisicao_no_trimestre_do_salto",
+      "empresa": "Companhia de Locação das Américas",
+      "company_id": "BR_CVM_022691",
+      "evento": "Locamerica: combinação com a Unidas (12/03/2018)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2018-03-12 (combinação concluída 'nesta data' (fato relevante conjunto de 12/03/2018)); |Δln ativo| no trimestre = 0.972 (corte 0,10); ativo 2394.6 -> 6329.8 mi; 7 linhas atingidas (7 novas, 0 já alertadas), 5 novas na base v9. Unidas S.A. fora do painel v10g; materialidade pelo Δln do ativo.",
+      "evidencias": [
+        "fontes/LCAM_2018_FR_conclusao_unidas.bin (sha256 7ad95eeb01daa9d5, disponível em 2018-03-12)"
+      ]
+    },
+    {
+      "id": "E13b-HAPV-2019a|BR_CVM_024392",
+      "grupo": "1_aquisicao_no_trimestre_do_salto",
+      "empresa": "HAPVIDA PARTICIPAÇÕES E INVESTIMENTOS S.A.",
+      "company_id": "BR_CVM_024392",
+      "evento": "Hapvida: aquisição do Grupo São Francisco (01/11/2019)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2019-11-01 (aquisição concluída 'nesta data' (comunicado de 01/11/2019); o fato relevante de 08/08/2019 só tratava da incorporação); |Δln ativo| no trimestre = 0.134 (corte 0,10); ativo 10896.1 -> 12453.7 mi; 5 linhas atingidas (5 novas, 0 já alertadas), 4 novas na base v9. Correção da verificação do E13: o salto do 3T19 coincide com o follow-on de julho/2019 (fato relevante de 12/07/2019); a aquisição é do 4T19.",
+      "evidencias": [
+        "fontes/HAPV_2019_CM_conclusao_sf.bin (sha256 e3a8e82e647c840d, disponível em 2019-11-01)",
+        "fontes/HAPV_2019_FR_incorporacao_sf.bin (sha256 b5dc7edc0b593017, disponível em 2019-08-08)",
+        "fontes/HAPV_2019_FR_follow_on.bin (sha256 355fe55b41a07d79, disponível em 2019-07-12)"
+      ]
+    },
+    {
+      "id": "E13b-HAPV-2019b|BR_CVM_024392",
+      "grupo": "1_aquisicao_no_trimestre_do_salto",
+      "empresa": "HAPVIDA PARTICIPAÇÕES E INVESTIMENTOS S.A.",
+      "company_id": "BR_CVM_024392",
+      "evento": "Hapvida: aquisição do Grupo América (02/12/2019)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2019-12-02 (aquisição concluída em 02/12/2019 (comunicado de 02/12/2019)); |Δln ativo| no trimestre = 0.134 (corte 0,10); ativo 10896.1 -> 12453.7 mi; 5 linhas atingidas (5 novas, 0 já alertadas), 4 novas na base v9.",
+      "evidencias": [
+        "fontes/HAPV_2019_CM_conclusao_america.bin (sha256 ee16a6bebd92a0b7, disponível em 2019-12-02)"
+      ]
+    },
+    {
+      "id": "E13b-CASH-2022|BR_CVM_025232",
+      "grupo": "1_aquisicao_no_trimestre_do_salto",
+      "empresa": "MÉLIUZ S.A.",
+      "company_id": "BR_CVM_025232",
+      "evento": "Méliuz: incorporação de ações da Acessopar/Bankly (30/05/2022)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2022-05-30 (incorporação de ações aprovada nas assembleias de 30/05/2022; Acessopar e Bankly passam a fazer parte do grupo (comunicado de 30/05/2022)); |Δln ativo| no trimestre = 0.427 (corte 0,10); ativo 863.5 -> 1323.0 mi; 7 linhas atingidas (7 novas, 0 já alertadas), 4 novas na base v9.",
+      "evidencias": [
+        "fontes/CASH_2022_CM_incorporacao_acessopar.bin (sha256 ab31ece7e609c69b, disponível em 2022-05-30)",
+        "fontes/CASH_2022_FR_incorporacao_acessopar.bin (sha256 46e3533b7306049b, disponível em 2022-04-28)"
+      ]
+    },
+    {
+      "id": "E13b-RDOR-2022|BR_CVM_024821",
+      "grupo": "1_aquisicao_no_trimestre_do_salto",
+      "empresa": "Rede D'Or São Luiz S.A.",
+      "company_id": "BR_CVM_024821",
+      "evento": "Rede D'Or: incorporação da SulAmérica (20/12/2022)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2022-12-20 (conselhos autorizaram 'nesta data' a imediata consumação da incorporação (fato relevante conjunto de 20/12/2022)); |Δln ativo| no trimestre = 0.500 (corte 0,10); ativo 56125.4 -> 92490.7 mi; 3 linhas atingidas (3 novas, 0 já alertadas), 3 novas na base v9. SulAmérica fora do painel v10g; materialidade pelo Δln do ativo.",
+      "evidencias": [
+        "fontes/RDOR_2022_FR_consumacao_sulamerica.bin (sha256 2e724454d1ea8a67, disponível em 2022-12-20)"
+      ]
+    },
+    {
+      "id": "E13b-TOKY-2024|BR_CVM_025461",
+      "grupo": "1_aquisicao_no_trimestre_do_salto",
+      "empresa": "GRUPO TOKY S.A.",
+      "company_id": "BR_CVM_025461",
+      "evento": "Grupo Toky (Mobly): controle da Tok&Stok (08/11/2024)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2024-11-08 (fechamento consumado 'nesta data'; 'a partir da data de hoje' a Mobly assume o controle (fato relevante de 08/11/2024)); |Δln ativo| no trimestre = 1.115 (corte 0,10); ativo 666.0 -> 2031.0 mi; 3 linhas atingidas (3 novas, 0 já alertadas), 3 novas na base v9.",
+      "evidencias": [
+        "fontes/TOKY_2024_FR_conclusao_tokstok.bin (sha256 46b456ade90ef90e, disponível em 2024-11-08)"
+      ]
+    },
+    {
+      "id": "E13b-BRPR-2012|BR_CVM_019925",
+      "grupo": "1_aquisicao_no_trimestre_do_salto",
+      "empresa": "BR PROPERTIES S.A.",
+      "company_id": "BR_CVM_019925",
+      "evento": "BR Properties: incorporação da One Properties (29/03/2012)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2012-03-29 (AGEs de 29/03/2012 aprovaram a incorporação (fato relevante e aviso de 29/03/2012)); |Δln ativo| no trimestre = 0.764 (corte 0,10); ativo 6439.4 -> 13823.5 mi; 8 linhas atingidas (8 novas, 0 já alertadas), 3 novas na base v9.",
+      "evidencias": [
+        "fontes/BRPR_2012_FR_incorporacao_one.bin (sha256 4afdc8085da5f261, disponível em 2012-03-29)",
+        "fontes/BRPR_2012_AV_incorporacao_one.bin (sha256 aa88d8d86c735141, disponível em 2012-03-29)"
+      ]
+    },
+    {
+      "id": "E13b-ABRE-2013|BR_CVM_022551",
+      "grupo": "1_aquisicao_no_trimestre_do_salto",
+      "empresa": "SOMOS EDUCAÇÃO S.A.",
+      "company_id": "BR_CVM_022551",
+      "evento": "Abril Educação: aquisição da Wise Up (30/04/2013)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2013-04-30 (fechamento da operação 'nesta data' (fato relevante de 30/04/2013)); |Δln ativo| no trimestre = 0.414 (corte 0,10); ativo 1906.9 -> 2884.7 mi; 7 linhas atingidas (7 novas, 0 já alertadas), 3 novas na base v9.",
+      "evidencias": [
+        "fontes/ABRE_2013_FR_conclusao_wiseup.bin (sha256 6b3c19c76306d2ae, disponível em 2013-04-30)"
+      ]
+    },
+    {
+      "id": "E13b-LLIS-2014|BR_CVM_021440",
+      "grupo": "1_aquisicao_no_trimestre_do_salto",
+      "empresa": "VESTE S.A. ESTILO",
+      "company_id": "BR_CVM_021440",
+      "evento": "Restoque: incorporação de ações da Dudalina (21/11/2014)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2014-11-21 (incorporação de ações consumada na AGE concluída 'nesta data' (comunicado de 21/11/2014)); |Δln ativo| no trimestre = 1.057 (corte 0,10); ativo 1174.8 -> 3381.7 mi; 5 linhas atingidas (5 novas, 0 já alertadas), 2 novas na base v9.",
+      "evidencias": [
+        "fontes/LLIS_2014_CM_consumacao_dudalina.bin (sha256 da2a5f9ba72c9d95, disponível em 2014-11-21)",
+        "fontes/LLIS_2014_FR_incorporacao.bin (sha256 5d3a384618600420, disponível em 2014-10-03)"
+      ]
+    },
+    {
+      "id": "E13b-RRRP-2021|BR_CVM_025291",
+      "grupo": "1_aquisicao_no_trimestre_do_salto",
+      "empresa": "Brava Energia S.A.",
+      "company_id": "BR_CVM_025291",
+      "evento": "3R Petroleum: aquisição da Duna Energia (01/11/2021)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2021-11-01 (condições suspensivas implementadas em 01/11/2021; Duna vira subsidiária integral (fato relevante de 03/11/2021)); |Δln ativo| no trimestre = 0.400 (corte 0,10); ativo 3655.3 -> 5453.5 mi; 5 linhas atingidas (5 novas, 0 já alertadas), 2 novas na base v9.",
+      "evidencias": [
+        "fontes/RRRP_2021_FR_conclusao_duna.bin (sha256 dcb2792ddf155a84, disponível em 2021-11-03)"
+      ]
+    },
+    {
+      "id": "E13b-LWSA-2021|BR_CVM_024910",
+      "grupo": "1_aquisicao_no_trimestre_do_salto",
+      "empresa": "LWSA S/A",
+      "company_id": "BR_CVM_024910",
+      "evento": "Locaweb: aquisição da Vindi (12/01/2021)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2021-01-12 (aquisição definitiva concluída 'na presente data' (fato relevante de 12/01/2021); Vindi avaliada em R$ 180 mi (fato relevante de 29/10/2020)); |Δln ativo| no trimestre = 0.987 (corte 0,10); ativo 1452.4 -> 3897.4 mi; 8 linhas atingidas (8 novas, 0 já alertadas), 5 novas na base v9. O Δln do 1T21 inclui o follow-on de jan./fev. de 2021; a materialidade se sustenta pelo preço (R$ 180 mi = 12% do ativo de 1.452 mi).",
+      "evidencias": [
+        "fontes/LWSA_2021_FR_vindi.bin (sha256 6296b9cc87654783, disponível em 2021-01-12)",
+        "fontes/LWSA_2020_FR_proposta_vindi.bin (sha256 ac677af3d72d4799, disponível em 2020-10-29)",
+        "fontes/LWSA_2020_FR_aceite_vindi.bin (sha256 f2ef987e9eb9bee4, disponível em 2020-12-07)",
+        "fontes/LWSA_2021_FR_follow_on.bin (sha256 2e926c6eafbfcdf4, disponível em 2021-01-30)"
+      ]
+    },
+    {
+      "id": "E13b-PCAR-2019b|BR_CVM_014826",
+      "grupo": "1_aquisicao_no_trimestre_do_salto",
+      "empresa": "CIA BRASILEIRA DE DISTRIBUICAO",
+      "company_id": "BR_CVM_014826",
+      "evento": "GPA: aquisição do controle do Éxito (27/11/2019)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2019-11-27 (liquidação da OPA do Éxito 'nesta data' (fato relevante de 27/11/2019)); |Δln ativo| no trimestre = 0.325 (corte 0,10); ativo 42248.0 -> 58475.0 mi; 4 linhas atingidas (4 novas, 0 já alertadas), 1 novas na base v9. Achado na leitura do GPA, fora da triagem (Δln de 0,325 no 4T19 < 0,40). Comparativo do 1T20 igual ao original (12.709 mi).",
+      "evidencias": [
+        "fontes/PCAR_2019_FR_liquidacao_opa_exito.bin (sha256 fd7b295f14849b20, disponível em 2019-11-27)"
+      ]
+    },
+    {
+      "id": "E13b-CSAN-2021|BR_CVM_019836",
+      "grupo": "2_reorganizacao_ou_desinvestimento",
+      "empresa": "COSAN S.A.",
+      "company_id": "BR_CVM_019836",
+      "evento": "Cosan: incorporação da Cosan Logística e da Cosan Limited (01/03/2021)",
+      "decisao": "alertar",
+      "achado": "reorganizacao_sem_reapresentacao; data econômica 2021-03-01 (AGEs de 22/01/2021; eficácia do aumento de capital em 01/03/2021; 'resultados do segmento de Logística consolidados a partir de 1º de março de 2021' (ITR 1T21, nota 4)); ativo da contraparte / ativo antes do evento = 1.303 (corte 0,10); ativo 35760.8 -> 76957.3 mi; 8 linhas atingidas (8 novas, 0 já alertadas), 8 novas na base v9. Reorganização sob controle comum sem reapresentação: receita comparativa do 1T21 = 3.506 mi = original do 1T20.",
+      "evidencias": [
+        "fontes/CSAN_2021_FR_atualizacao_reorg.bin (sha256 24ce4b04bb5143cd, disponível em 2021-03-01)",
+        "fontes/CSAN_2021_FR_aprovacao_reorg.bin (sha256 9c59a3e60db2ff22, disponível em 2021-01-22)",
+        "fontes/CSAN_019836_ITR_2021-03-31_v2_104366.bin (sha256 2b4c11fd6ab4cdf5, disponível em 2021-05-14)"
+      ]
+    },
+    {
+      "id": "E13b-CSAN-2021|BR_CVM_023485",
+      "grupo": "2_reorganizacao_ou_desinvestimento",
+      "empresa": "COSAN LOGISTICA S.A.",
+      "company_id": "BR_CVM_023485",
+      "evento": "Cosan Logística incorporada pela Cosan (01/03/2021)",
+      "decisao": "nao_alertar",
+      "achado": "predecessora; data econômica 2021-03-01 (Cosan Logística incorporada pela Cosan); sem quebra: predecessora/adquirida (demonstrações próprias sem quebra); ativo 46607.6 -> None mi; 0 linhas atingidas (0 novas, 0 já alertadas), 0 novas na base v9. Demonstrações próprias sem quebra.",
+      "evidencias": [
+        "fontes/CSAN_2021_FR_atualizacao_reorg.bin (sha256 24ce4b04bb5143cd, disponível em 2021-03-01)"
+      ]
+    },
+    {
+      "id": "E13b-VIVT-2011|BR_CVM_017671",
+      "grupo": "2_reorganizacao_ou_desinvestimento",
+      "empresa": "TELEFÔNICA BRASIL S.A",
+      "company_id": "BR_CVM_017671",
+      "evento": "Telefônica Brasil (Telesp): incorporação de ações da Vivo Participações (27/04/2011)",
+      "decisao": "alertar",
+      "achado": "reorganizacao_sem_reapresentacao; data econômica 2011-04-27 (incorporação de ações aprovada nas AGEs de 27/04/2011; recesso encerrado em 30/05/2011 sem reconsideração; TLPP3/TLPP4 a partir de 08/06/2011); |Δln ativo| no trimestre = 1.188 (corte 0,10); ativo 20556.5 -> 67408.7 mi; 7 linhas atingidas (7 novas, 0 já alertadas), 1 novas na base v9. Comparativo do 1S11 (7.789 mi) na base só da Telesp (o 1T10 comparativo do ITR 1T11 é 3.894 mi): sem reapresentação. Vivo Participações fora do painel v10g.",
+      "evidencias": [
+        "fontes/VIVT_2011_AV_recesso.bin (sha256 7b21bac833bcdd16, disponível em 2011-04-27)",
+        "fontes/VIVT_2011_CM_encerramento_recesso.bin (sha256 8882fd74ec70c9a1, disponível em 2011-06-03)",
+        "fontes/VIVT_2011_FR_reorganizacao.bin (sha256 3972896e1f81b593, disponível em 2011-03-25)"
+      ]
+    },
+    {
+      "id": "E13b-TIET-2015|BR_CVM_018970",
+      "grupo": "2_reorganizacao_ou_desinvestimento",
+      "empresa": "AES TIETE ENERGIA SA",
+      "company_id": "BR_CVM_018970",
+      "evento": "AES Tietê Energia: cisão da Brasiliana e incorporação da AES Tietê (31/12/2015)",
+      "decisao": "alertar",
+      "achado": "cisao_com_reapresentacao; data econômica 2015-12-31 (condições suspensivas implementadas; 'todas as operações tornar-se-ão efetivas no dia 31 de dezembro de 2015' (comunicado de 28/12/2015)); |Δln ativo| no trimestre = 1.437 (corte 0,10); ativo 19504.1 -> 4636.8 mi; 4 linhas atingidas (4 novas, 0 já alertadas), 0 novas na base v9. DFP 2015 com comparativo reapresentado (receita 2014 de 3.205 contra 11.765 mi originais): verificado documento a documento pela regra do E13.",
+      "evidencias": [
+        "fontes/TIET_2015_CM_condicoes_suspensivas.bin (sha256 2330d774a9e65055, disponível em 2015-12-28)",
+        "fontes/TIET_2015_FR_cisao_parcial.bin (sha256 b68a8ecc26ee9ffd, disponível em 2015-10-26)",
+        "fontes/TIET_2015_FR_incorporacao_tiete.bin (sha256 7cacd4e9d9eb3dfa, disponível em 2015-10-26)"
+      ]
+    },
+    {
+      "id": "E13b-OIBR-2022a|BR_CVM_011312",
+      "grupo": "2_reorganizacao_ou_desinvestimento",
+      "empresa": "OI S.A. - EM RECUPERAÇÃO JUDICIAL",
+      "company_id": "BR_CVM_011312",
+      "evento": "Oi: alienação da UPI Ativos Móveis (20/04/2022)",
+      "decisao": "alertar",
+      "achado": "reorganizacao_com_predecessora; data econômica 2022-04-20 (fechamento da alienação da UPI Ativos Móveis (fato relevante de 20/04/2022; ITR 2T22, nota de ativos mantidos para venda)); |Δln ativo| no trimestre = 0.437 (corte 0,10); ativo 78696.8 -> 50814.5 mi; 4 linhas atingidas (4 novas, 0 já alertadas), 4 novas na base v9. UPI Ativos Móveis e UPI InfraCo classificadas como mantidas para venda e operação descontinuada: receita nos dois períodos em operações continuadas; ativo 78.697 -> 50.815 mi.",
+      "evidencias": [
+        "fontes/OIBR_2022_FR_fechamento_upi_moveis.bin (sha256 1ffaab4dd663b867, disponível em 2022-04-20)",
+        "fontes/OIBR_011312_ITR_2022-06-30_v1_119687.bin (sha256 7d8aba0ccdf343c3, disponível em 2022-08-11)"
+      ]
+    },
+    {
+      "id": "E13b-OIBR-2022b|BR_CVM_011312",
+      "grupo": "2_reorganizacao_ou_desinvestimento",
+      "empresa": "OI S.A. - EM RECUPERAÇÃO JUDICIAL",
+      "company_id": "BR_CVM_011312",
+      "evento": "Oi: alienação do controle da UPI InfraCo (09/06/2022)",
+      "decisao": "alertar",
+      "achado": "reorganizacao_com_predecessora; data econômica 2022-06-09 (fechamento da alienação parcial da UPI InfraCo (fato relevante de 09/06/2022)); |Δln ativo| no trimestre = 0.437 (corte 0,10); ativo 78696.8 -> 50814.5 mi; 4 linhas atingidas (4 novas, 0 já alertadas), 4 novas na base v9.",
+      "evidencias": [
+        "fontes/OIBR_2022_FR_fechamento_infraco.bin (sha256 6c647695a2c28d3a, disponível em 2022-06-09)",
+        "fontes/OIBR_011312_ITR_2022-06-30_v1_119687.bin (sha256 7d8aba0ccdf343c3, disponível em 2022-08-11)"
+      ]
+    },
+    {
+      "id": "E13b-PCAR-2019a|BR_CVM_014826",
+      "grupo": "2_reorganizacao_ou_desinvestimento",
+      "empresa": "CIA BRASILEIRA DE DISTRIBUICAO",
+      "company_id": "BR_CVM_014826",
+      "evento": "GPA: venda da Via Varejo (14/06/2019)",
+      "decisao": "alertar",
+      "achado": "reorganizacao_com_predecessora; data econômica 2019-06-14 (alienação 'nesta data' em leilão na B3, liquidação em 18/06/2019 (fato relevante de 14/06/2019)); |Δln ativo| no trimestre = 0.562 (corte 0,10); ativo 57672.0 -> 32866.0 mi; 4 linhas atingidas (4 novas, 0 já alertadas), 1 novas na base v9. Receita já sem a Via Varejo antes da venda (comparativo do 1S19 = 23.118 mi = original do 1S18); ativo 57.672 -> 32.866 mi.",
+      "evidencias": [
+        "fontes/PCAR_2019_FR_alienacao_via.bin (sha256 0396132f19f66e3b, disponível em 2019-06-14)"
+      ]
+    },
+    {
+      "id": "E13b-PCAR-2023|BR_CVM_014826",
+      "grupo": "2_reorganizacao_ou_desinvestimento",
+      "empresa": "CIA BRASILEIRA DE DISTRIBUICAO",
+      "company_id": "BR_CVM_014826",
+      "evento": "GPA: segregação do Éxito (08/08/2023)",
+      "decisao": "alertar",
+      "achado": "reorganizacao_com_predecessora; data econômica 2023-08-08 ('A Companhia deixou de exercer o controle sobre o Éxito nesta data' (08/08/2023), consolidando até 31/07/2023 (ITR 3T23, nota 1.2); fato relevante de 08/08/2023); |Δln ativo| no trimestre = 0.671 (corte 0,10); ativo 44398.0 -> 22685.0 mi; 4 linhas atingidas (4 novas, 0 já alertadas), 4 novas na base v9. Éxito em operações descontinuadas desde a DFP 2022 (receita de 2022 = 17.321 mi nos dois documentos); ativo 44.398 -> 22.685 mi.",
+      "evidencias": [
+        "fontes/PCAR_2023_FR_segregacao_exito.bin (sha256 d766cf7e0be1c0eb, disponível em 2023-08-08)",
+        "fontes/PCAR_014826_ITR_2023-09-30_v1_131681.bin (sha256 fcf0ae12767ffa48, disponível em 2023-10-30)"
+      ]
+    },
+    {
+      "id": "E13b-MMXM-2014|BR_CVM_017914",
+      "grupo": "2_reorganizacao_ou_desinvestimento",
+      "empresa": "MASSA FALIDA DA MMX MINERACAO E METALICOS S.A.",
+      "company_id": "BR_CVM_017914",
+      "evento": "MMX: perda de controle da Porto Sudeste (27/02/2014)",
+      "decisao": "alertar",
+      "achado": "reorganizacao_sem_reapresentacao; data econômica 2014-02-27 (investimento de Trafigura e Mubadala concluído 'na presente data' (fato relevante de 27/02/2014); Porto Sudeste passa a coligada (ITR 1T14, nota 1)); |Δln ativo| no trimestre = 0.410 (corte 0,10); ativo 7246.0 -> 4807.7 mi; 8 linhas atingidas (8 novas, 0 já alertadas), 7 novas na base v9. Comparativo do 1T14 igual ao original (237,0 mi): sem reapresentação. A marca de crescimento segue a regra do E13; o efeito na receita pode ser pequeno se o terminal da Porto Sudeste ainda não operava (não verificado).",
+      "evidencias": [
+        "fontes/MMXM_2014_FR_conclusao_porto_sudeste.bin (sha256 9eba49a4a5b9c512, disponível em 2014-02-27)",
+        "fontes/MMXM_017914_ITR_2014-03-31_v1_39474.bin (sha256 aa91247493d35e9d, disponível em 2014-06-24)"
+      ]
+    },
+    {
+      "id": "E13b-RNEW-2017|BR_CVM_021636",
+      "grupo": "2_reorganizacao_ou_desinvestimento",
+      "empresa": "RENOVA ENERGIA S.A.",
+      "company_id": "BR_CVM_021636",
+      "evento": "Renova: venda do Complexo Alto Sertão II (03/08/2017)",
+      "decisao": "alertar",
+      "achado": "reorganizacao_sem_reapresentacao; data econômica 2017-08-03 (venda à AES Tietê concluída 'na presente data' (fato relevante de 03/08/2017; ITR 3T17)); |Δln ativo| no trimestre = 0.408 (corte 0,10); ativo 5653.3 -> 3761.1 mi; 6 linhas atingidas (6 novas, 0 já alertadas), 6 novas na base v9. Comparativo do 9M17 igual ao original (352,4 mi): sem reapresentação. A venda das ações da TerraForm Global (03/07/2017) é ativo financeiro, sem mudança de perímetro.",
+      "evidencias": [
+        "fontes/RNEW_2017_FR_alto_sertao.bin (sha256 464a57ddef0c8c45, disponível em 2017-08-03)",
+        "fontes/RNEW_021636_ITR_2017-09-30_v2_69786.bin (sha256 88534170372fe40f, disponível em 2017-11-13)"
+      ]
+    },
+    {
+      "id": "E13b-IGBR-2021|BR_CVM_006815",
+      "grupo": "2_reorganizacao_ou_desinvestimento",
+      "empresa": "IGB ELETRONICA S.A - EM RECUPERACAO JUDICIAL",
+      "company_id": "BR_CVM_006815",
+      "evento": "IGB: venda da RJS (09/02/2021)",
+      "decisao": "alertar",
+      "achado": "reorganizacao_sem_reapresentacao; data econômica 2021-02-09 (venda da RJS ao BTG Pactual implementada 'nesta data' (fato relevante de 09/02/2021)); |Δln ativo| no trimestre = 0.595 (corte 0,10); ativo 79.7 -> 144.4 mi; 7 linhas atingidas (7 novas, 0 já alertadas), 5 novas na base v9. Comparativo do 1T21 igual ao original (1,7 mi): sem reapresentação.",
+      "evidencias": [
+        "fontes/IGBR_2021_FR_venda_rjs.bin (sha256 eab25fba51bc64d3, disponível em 2021-02-09)"
+      ]
+    },
+    {
+      "id": "E13b-AZEV-2025a|BR_CVM_011975",
+      "grupo": "2_reorganizacao_ou_desinvestimento",
+      "empresa": "AZEVEDO E TRAVASSOS S.A.",
+      "company_id": "BR_CVM_011975",
+      "evento": "Azevedo & Travassos: cisão parcial para a AZTE (13/02/2025)",
+      "decisao": "alertar",
+      "achado": "cisao_com_reapresentacao; data econômica 2025-02-13 (eficácia da cisão parcial em 13/02/2025 (fato relevante conjunto de 30/01/2025)); |Δln ativo| no trimestre = 0.646 (corte 0,10); ativo 688.2 -> 1312.9 mi; 4 linhas atingidas (4 novas, 0 já alertadas), 4 novas na base v9. Reapresentação do comparativo verificada documento a documento pela regra do E13.",
+      "evidencias": [
+        "fontes/AZEV_2025_FR_cisao.bin (sha256 30120e1d34288acd, disponível em 2025-01-30)"
+      ]
+    },
+    {
+      "id": "E13b-AZEV-2025b|BR_CVM_011975",
+      "grupo": "2_reorganizacao_ou_desinvestimento",
+      "empresa": "AZEVEDO E TRAVASSOS S.A.",
+      "company_id": "BR_CVM_011975",
+      "evento": "Azevedo & Travassos: incorporação de ações da MKS e da Congem (20/02/2025)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2025-02-20 (incorporação de ações finalizada, com aumento de capital de R$ 751 mi (comunicado de 20/02/2025)); |Δln ativo| no trimestre = 0.646 (corte 0,10); ativo 688.2 -> 1312.9 mi; 5 linhas atingidas (5 novas, 0 já alertadas), 5 novas na base v9. Aumento de capital de R$ 751 mi = 109% do ativo de 31/12/2024.",
+      "evidencias": [
+        "fontes/AZEV_2025_CM_conclusao_incorporacoes.bin (sha256 93c638e91f4f599b, disponível em 2025-02-20)",
+        "fontes/AZEV_2025_FR_cisao.bin (sha256 30120e1d34288acd, disponível em 2025-01-30)"
+      ]
+    },
+    {
+      "id": "E13b-MATD-2021|BR_CVM_025690",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "HOSPITAL MATER DEI S.A.",
+      "company_id": "BR_CVM_025690",
+      "evento": "Mater Dei: aquisição do Grupo Porto Dias (31/10/2021)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2021-10-31 (operação concluída 'na data de hoje' (comunicado datado de 31/10/2021, entregue em 01/11/2021); A3Data (50,1%) em 01/11/2021); |Δln ativo| no trimestre = 0.491 (corte 0,10); ativo 2504.3 -> 4090.8 mi; 5 linhas atingidas (5 novas, 0 já alertadas), 0 novas na base v9.",
+      "evidencias": [
+        "fontes/MATD_2021_CM_fechamento_porto_dias.bin (sha256 06f105eb7d68ee6c, disponível em 2021-11-01)",
+        "fontes/MATD_2021_CM_fechamento_a3.bin (sha256 ed25d87fdee0c8bd, disponível em 2021-11-01)"
+      ]
+    },
+    {
+      "id": "E13b-ONCO-2021a|BR_CVM_026123",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "ONCOCLÍNICAS DO BRASIL SERVIÇOS MÉDICOS S.A.",
+      "company_id": "BR_CVM_026123",
+      "evento": "Oncoclínicas: aquisição do UMC (01/10/2021)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2021-10-01 (aquisição concluída 'na presente data' (fato relevante de 01/10/2021)); |Δln ativo| no trimestre = 0.194 (corte 0,10); ativo 4970.3 -> 6032.4 mi; 5 linhas atingidas (5 novas, 0 já alertadas), 0 novas na base v9.",
+      "evidencias": [
+        "fontes/ONCO_2021_FR_conclusao_umc.bin (sha256 ce04ba5f7fb9492c, disponível em 2021-10-01)"
+      ]
+    },
+    {
+      "id": "E13b-ONCO-2021b|BR_CVM_026123",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "ONCOCLÍNICAS DO BRASIL SERVIÇOS MÉDICOS S.A.",
+      "company_id": "BR_CVM_026123",
+      "evento": "Oncoclínicas: Cancer Center com a Unimed-Rio (28/12/2021)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2021-12-28 (operação concluída 'na presente data' (fato relevante de 28/12/2021)); |Δln ativo| no trimestre = 0.194 (corte 0,10); ativo 4970.3 -> 6032.4 mi; 5 linhas atingidas (5 novas, 0 já alertadas), 0 novas na base v9.",
+      "evidencias": [
+        "fontes/ONCO_2021_FR_cancer_center.bin (sha256 60adfbd2b20053ca, disponível em 2021-12-28)"
+      ]
+    },
+    {
+      "id": "E13b-ONCO-2022|BR_CVM_026123",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "ONCOCLÍNICAS DO BRASIL SERVIÇOS MÉDICOS S.A.",
+      "company_id": "BR_CVM_026123",
+      "evento": "Oncoclínicas: incorporação de ações da Unity (26/07/2022)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2022-07-26 (condições suspensivas satisfeitas e data de eficácia da incorporação de ações = 26/07/2022 (comunicado de 26/07/2022, entregue em 27/07/2022)); |Δln ativo| no trimestre = 0.126 (corte 0,10); ativo 6414.2 -> 7274.5 mi; 6 linhas atingidas (6 novas, 0 já alertadas), 0 novas na base v9.",
+      "evidencias": [
+        "fontes/ONCO_2022_CM_eficacia_incorporacao.bin (sha256 bd94f20d3743fd9a, disponível em 2022-07-27)"
+      ]
+    },
+    {
+      "id": "E13b-IFCM-2021a|BR_CVM_025747",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "INFRACOMMERCE CXAAS S.A.",
+      "company_id": "BR_CVM_025747",
+      "evento": "Infracommerce: aquisição da Tatix (10/08/2021)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2021-08-10 (aquisição concluída 'na data de hoje' por R$ 124 mi (fato relevante de 10/08/2021)); |Δln ativo| no trimestre = 0.103 (corte 0,10); ativo 1356.3 -> 1503.5 mi; 6 linhas atingidas (6 novas, 0 já alertadas), 0 novas na base v9. Preço de R$ 124 mi = 9% do ativo de 30/06/2021; material pela regra do E13 (Δln).",
+      "evidencias": [
+        "fontes/IFCM_2021_FR_conclusao_tatix.bin (sha256 811b3ebafe73cb41, disponível em 2021-08-10)"
+      ]
+    },
+    {
+      "id": "E13b-IFCM-2021b|BR_CVM_025747",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "INFRACOMMERCE CXAAS S.A.",
+      "company_id": "BR_CVM_025747",
+      "evento": "Infracommerce: incorporação da Synapcom (26/11/2021)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2021-11-26 (aquisição e incorporação de ações concluídas em 26/11/2021 (fato relevante de 29/11/2021)); |Δln ativo| no trimestre = 0.608 (corte 0,10); ativo 1503.5 -> 2761.5 mi; 4 linhas atingidas (4 novas, 0 já alertadas), 0 novas na base v9.",
+      "evidencias": [
+        "fontes/IFCM_2021_FR_conclusao_synapcom.bin (sha256 54b843aa0b84339b, disponível em 2021-11-29)"
+      ]
+    },
+    {
+      "id": "E13b-DESK-2021a|BR_CVM_026026",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "DESKTOP S.A.",
+      "company_id": "BR_CVM_026026",
+      "evento": "Desktop: aquisição da Net Barretos (05/11/2021)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2021-11-05 (fechamento 'nesta data' (fato relevante de 05/11/2021)); |Δln ativo| no trimestre = 0.409 (corte 0,10); ativo 1437.7 -> 2164.7 mi; 5 linhas atingidas (5 novas, 0 já alertadas), 0 novas na base v9.",
+      "evidencias": [
+        "fontes/DESK_2021_FR_fechamento_netbarretos.bin (sha256 d200abe4d73aabfb, disponível em 2021-11-05)"
+      ]
+    },
+    {
+      "id": "E13b-DESK-2021b|BR_CVM_026026",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "DESKTOP S.A.",
+      "company_id": "BR_CVM_026026",
+      "evento": "Desktop: aquisição da LP Net (02/12/2021)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2021-12-02 (fechamento 'nesta data' (fato relevante de 02/12/2021)); |Δln ativo| no trimestre = 0.409 (corte 0,10); ativo 1437.7 -> 2164.7 mi; 5 linhas atingidas (5 novas, 0 já alertadas), 0 novas na base v9.",
+      "evidencias": [
+        "fontes/DESK_2021_FR_fechamento_lpnet.bin (sha256 f5a22dd4f721f36d, disponível em 2021-12-02)"
+      ]
+    },
+    {
+      "id": "E13b-DESK-2022|BR_CVM_026026",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "DESKTOP S.A.",
+      "company_id": "BR_CVM_026026",
+      "evento": "Desktop: aquisição da Infolog (03/01/2022)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2022-01-03 (fechamento 'nesta data' (fato relevante de 03/01/2022)); |Δln ativo| no trimestre = 0.102 (corte 0,10); ativo 2164.7 -> 2397.5 mi; 8 linhas atingidas (8 novas, 0 já alertadas), 0 novas na base v9.",
+      "evidencias": [
+        "fontes/DESK_2022_FR_fechamento_infolog.bin (sha256 a31e9ede44093621, disponível em 2022-01-03)"
+      ]
+    },
+    {
+      "id": "E13b-DESK-2023|BR_CVM_026026",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "DESKTOP S.A.",
+      "company_id": "BR_CVM_026026",
+      "evento": "Desktop: aquisição da Fasternet (03/03/2023)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2023-03-03 (fechamento 'nesta data' (fato relevante de 03/03/2023)); |Δln ativo| no trimestre = 0.139 (corte 0,10); ativo 2520.9 -> 2896.2 mi; 8 linhas atingidas (8 novas, 0 já alertadas), 0 novas na base v9.",
+      "evidencias": [
+        "fontes/DESK_2023_FR_conclusao_fasternet.bin (sha256 fbd14cf0ec885c60, disponível em 2023-03-03)"
+      ]
+    },
+    {
+      "id": "E13b-FIQE-2022|BR_CVM_026050",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "Unifique Telecomunicações S.A.",
+      "company_id": "BR_CVM_026050",
+      "evento": "Unifique: aquisição da Sygo (15/08/2022)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2022-08-15 (aquisição concluída 'nesta data' (fato relevante de 15/08/2022)); |Δln ativo| no trimestre = 0.118 (corte 0,10); ativo 1688.4 -> 1899.4 mi; 6 linhas atingidas (6 novas, 0 já alertadas), 0 novas na base v9.",
+      "evidencias": [
+        "fontes/FIQE_2022_FR_conclusao_sygo.bin (sha256 ad6a407d06c761b8, disponível em 2022-08-15)"
+      ]
+    },
+    {
+      "id": "E13b-RAIZ-2021a|BR_CVM_025917",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "RAÍZEN S.A.",
+      "company_id": "BR_CVM_025917",
+      "evento": "Raízen: contribuição da Raízen Energia (01/06/2021)",
+      "decisao": "alertar",
+      "achado": "reorganizacao_sem_reapresentacao; data econômica 2021-06-01 (contribuição das ações da RESA 'nesta data', pelo valor patrimonial contábil (fato relevante de 01/06/2021; ITR 2T21, nota 1)); |Δln ativo| no trimestre = 0.875 (corte 0,10); ativo 31392.2 -> 75284.6 mi; 8 linhas atingidas (8 novas, 0 já alertadas), 0 novas na base v9. Exercício de abril a março: o crescimento usa a duração do acumulado de cada documento. Comparativos do ITR 2T21 só da Raízen Combustíveis (sem reapresentação).",
+      "evidencias": [
+        "fontes/RAIZ_2021_FR_contribuicao_raizen_energia.bin (sha256 84c3e6a7c6df8bd9, disponível em 2021-06-01)",
+        "fontes/RAIZ_025917_ITR_2021-06-30_v1_107733.bin (sha256 99ee62ae7635f83c, disponível em 2021-08-12)"
+      ]
+    },
+    {
+      "id": "E13b-RAIZ-2021b|BR_CVM_025917",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "RAÍZEN S.A.",
+      "company_id": "BR_CVM_025917",
+      "evento": "Raízen: aquisição da Biosev (10/08/2021)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2021-08-10 (aquisição concluída 'nesta data' (fato relevante de 10/08/2021)); ativo da contraparte / ativo antes do evento = 0.157 (corte 0,10); ativo 75284.6 -> 105378.8 mi; 7 linhas atingidas (7 novas, 0 já alertadas), 0 novas na base v9.",
+      "evidencias": [
+        "fontes/RAIZ_2021_FR_conclusao_biosev.bin (sha256 a072a11e7dcb4d52, disponível em 2021-08-10)"
+      ]
+    },
+    {
+      "id": "E13b-RAIZ-2021b|BR_CVM_022845",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "BIOSEV S.A.",
+      "company_id": "BR_CVM_022845",
+      "evento": "Biosev adquirida pela Raízen (10/08/2021)",
+      "decisao": "nao_alertar",
+      "achado": "predecessora; data econômica 2021-08-10 (Biosev adquirida pela Raízen); sem quebra: predecessora/adquirida (demonstrações próprias sem quebra); ativo 11839.7 -> None mi; 0 linhas atingidas (0 novas, 0 já alertadas), 0 novas na base v9. Demonstrações próprias sem quebra.",
+      "evidencias": [
+        "fontes/RAIZ_2021_FR_conclusao_biosev.bin (sha256 a072a11e7dcb4d52, disponível em 2021-08-10)"
+      ]
+    },
+    {
+      "id": "E13b-ECOM-2021|BR_CVM_026077",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "TC S.A.",
+      "company_id": "BR_CVM_026077",
+      "evento": "TC: aquisição da RIWeb (01/10/2021)",
+      "decisao": "nao_alertar",
+      "achado": "aquisicao; data econômica 2021-10-01 (aquisição da RIWeb finalizada em 01/10/2021 (comunicado de 04/10/2021); a Economatica foi só contratada em 01/10/2021); |Δln ativo| no trimestre = 0.044 (corte 0,10); ativo 675.3 -> 646.6 mi; 0 linhas atingidas (0 novas, 0 já alertadas), 0 novas na base v9. O salto do 3T21 é o IPO de julho de 2021.",
+      "evidencias": [
+        "fontes/ECOM_2021_CM_conclusao_riweb.bin (sha256 a0e802d1776462f3, disponível em 2021-10-04)",
+        "fontes/ECOM_2021_FR_economatica.bin (sha256 b4d4543ce360ebc7, disponível em 2021-10-01)"
+      ]
+    },
+    {
+      "id": "E13b-ARML-2021|BR_CVM_026069",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "ARMAC LOCAÇÃO, LOGÍSTICA E SERVIÇOS S.A.",
+      "company_id": "BR_CVM_026069",
+      "evento": "Armac: aquisição da Bauko (03/11/2021)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2021-11-03 (assinatura e fechamento 'nesta mesma data' (fato relevante de 03/11/2021); preço de R$ 213,2 mi); |Δln ativo| no trimestre = 0.516 (corte 0,10); ativo 1959.0 -> 3281.5 mi; 5 linhas atingidas (5 novas, 0 já alertadas), 0 novas na base v9. Preço de R$ 213,2 mi = 11% do ativo de 30/09/2021.",
+      "evidencias": [
+        "fontes/ARML_2021_FR_aquisicao.bin (sha256 50bfdfb53d224797, disponível em 2021-11-03)"
+      ]
+    },
+    {
+      "id": "E13b-VIGR-2013|BR_CVM_022772",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "VIGOR ALIMENTOS S.A.",
+      "company_id": "BR_CVM_022772",
+      "evento": "Vigor: aquisição do controle da Itambé (28/06/2013)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2013-06-28 (fechamento 'nesta data' (comunicado de 28/06/2013); controle a partir de 28/06/2013 e balanço de 30/06/2013 consolidado (ITR 2T13, nota 5)); |Δln ativo| no trimestre = 0.721 (corte 0,10); ativo 1926.3 -> 3963.5 mi; 6 linhas atingidas (6 novas, 0 já alertadas), 0 novas na base v9. Resultado da Itambé consolidado a partir de 01/07/2013.",
+      "evidencias": [
+        "fontes/VIGR_2013_CM_conclusao_investimento.bin (sha256 65aa918c66f7d1db, disponível em 2013-06-28)",
+        "fontes/VIGR_022772_ITR_2013-06-30_v2_31725.bin (sha256 fc63e2d8ef704d95, disponível em 2013-10-07)"
+      ]
+    },
+    {
+      "id": "E13b-PTPA-2011|BR_CVM_013412",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "ÉVORA SA",
+      "company_id": "BR_CVM_013412",
+      "evento": "Évora (Petropar): aquisição dos não tecidos da Fiberweb (30/12/2011)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2011-12-30 ('em 30 de dezembro de 2011 foi finalizada a aquisição' dos 50% restantes da FitesaFiberweb e de seis unidades (DFP 2011, versão 3); contratos assinados em 10/11/2011); |Δln ativo| no trimestre = 0.717 (corte 0,10); ativo 908.6 -> 1861.7 mi; 1 linhas atingidas (1 novas, 0 já alertadas), 0 novas na base v9. data_conhecimento = recebimento da DFP 2011 versão 3 (única sobrevivente); o fato relevante de 10/11/2011 só previa o fechamento.",
+      "evidencias": [
+        "fontes/PTPA_013412_DFP_2011-12-31_v3_22784.bin (sha256 3f29ec8a0ac0d55e, disponível em 2012-11-14)",
+        "fontes/PTPA_2011_FR_aquisicao.bin (sha256 8d0558deb7bce506, disponível em 2011-11-10)"
+      ]
+    },
+    {
+      "id": "E13b-JALL-2022|BR_CVM_025496",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "Jalles Machado S.A.",
+      "company_id": "BR_CVM_025496",
+      "evento": "Jalles Machado: aquisição da Santa Vitória (03/10/2022)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2022-10-03 (consumação da transação 'nesta data' (fato relevante de 03/10/2022)); |Δln ativo| no trimestre = 0.104 (corte 0,10); ativo 5303.5 -> 5886.6 mi; 6 linhas atingidas (6 novas, 0 já alertadas), 0 novas na base v9. Exercício de abril a março.",
+      "evidencias": [
+        "fontes/JALL_2022_FR_closing_santa_vitoria.bin (sha256 946d772ecb0bd40e, disponível em 2022-10-03)"
+      ]
+    },
+    {
+      "id": "E13b-AESB-2022|BR_CVM_025640",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "Auren Participações S.A.",
+      "company_id": "BR_CVM_025640",
+      "evento": "AES Brasil: aquisição de complexos eólicos (30/11/2022)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2022-11-30 (aquisição concluída 'na presente data' (fato relevante de 30/11/2022)); |Δln ativo| no trimestre = 0.226 (corte 0,10); ativo 15104.7 -> 18932.4 mi; 5 linhas atingidas (4 novas, 1 já alertadas), 0 novas na base v9.",
+      "evidencias": [
+        "fontes/AESB_2022_FR_conclusao_eolicos.bin (sha256 2a657d8c957831c2, disponível em 2022-11-30)"
+      ]
+    },
+    {
+      "id": "E13b-DOTZ-2022|BR_CVM_025836",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "Dotz S.A.",
+      "company_id": "BR_CVM_025836",
+      "evento": "Dotz: incorporação de ações da Noverde (01/08/2022)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2022-08-01 (AGE e fechamento 'nesta data' (fato relevante de 01/08/2022)); |Δln ativo| no trimestre = 0.190 (corte 0,10); ativo 348.7 -> 421.8 mi; 6 linhas atingidas (6 novas, 0 já alertadas), 0 novas na base v9.",
+      "evidencias": [
+        "fontes/DOTZ_2022_FR_incorporacao_noverde.bin (sha256 d505ec5cbe2d260f, disponível em 2022-08-01)"
+      ]
+    },
+    {
+      "id": "E13b-VVEO-2021a|BR_CVM_025682",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "CM Hospitalar S.A",
+      "company_id": "BR_CVM_025682",
+      "evento": "CM Hospitalar (Viveo): aquisição da Daviso (31/05/2021)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2021-05-31 (compra concluída 'nessa data' (fato relevante de 31/05/2021)); |Δln ativo| no trimestre = 0.171 (corte 0,10); ativo 4510.7 -> 5353.5 mi; 7 linhas atingidas (7 novas, 0 já alertadas), 0 novas na base v9.",
+      "evidencias": [
+        "fontes/VVEO_2021_FR_conclusao_daviso.bin (sha256 f0507ffc563f7c22, disponível em 2021-05-31)"
+      ]
+    },
+    {
+      "id": "E13b-VVEO-2021b|BR_CVM_025682",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "CM Hospitalar S.A",
+      "company_id": "BR_CVM_025682",
+      "evento": "CM Hospitalar (Viveo): aquisições do 4T21 (01/11 a 03/12/2021)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2021-11-01 (fechamentos em 01/11 (FW, Tecno4, Pointmed), 01/12 (Apijã, Macromed), 02/12 (Mafra) e 03/12/2021 (Laborsys); data do primeiro); |Δln ativo| no trimestre = 0.192 (corte 0,10); ativo 5691.7 -> 6897.2 mi; 5 linhas atingidas (5 novas, 0 já alertadas), 0 novas na base v9. Sete aquisições no mesmo trimestre, tratadas como um evento.",
+      "evidencias": [
+        "fontes/VVEO_2021_FR_conclusao_fw_tecno4_pointmed.bin (sha256 082a086950ea56df, disponível em 2021-11-01)",
+        "fontes/VVEO_2021_FR_conclusao_apija_macromed.bin (sha256 2ecc5648d9dcfde9, disponível em 2021-12-01)",
+        "fontes/VVEO_2021_FR_conclusao_mafra.bin (sha256 ddace81b26e73a63, disponível em 2021-12-02)",
+        "fontes/VVEO_2021_FR_conclusao_laborsys.bin (sha256 9128370da83ceb76, disponível em 2021-12-03)"
+      ]
+    },
+    {
+      "id": "E13b-VVEO-2022a|BR_CVM_025682",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "CM Hospitalar S.A",
+      "company_id": "BR_CVM_025682",
+      "evento": "CM Hospitalar (Viveo): aquisições do 3T22 (29/07 a 30/09/2022)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2022-07-29 (fechamentos em 29/07 (FAMAP), 31/08 (Life) e 30/09/2022 (Pro Infusion); data do primeiro); |Δln ativo| no trimestre = 0.154 (corte 0,10); ativo 7079.3 -> 8257.1 mi; 6 linhas atingidas (6 novas, 0 já alertadas), 0 novas na base v9.",
+      "evidencias": [
+        "fontes/VVEO_2022_FR_conclusao_famap.bin (sha256 4ba6ff0c87f40787, disponível em 2022-07-29)",
+        "fontes/VVEO_2022_FR_conclusao_life.bin (sha256 4190fe5b6f955715, disponível em 2022-08-31)",
+        "fontes/VVEO_2022_FR_conclusao_proinfusion.bin (sha256 eebcfd507b1be94e, disponível em 2022-09-30)"
+      ]
+    },
+    {
+      "id": "E13b-VVEO-2022b|BR_CVM_025682",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "CM Hospitalar S.A",
+      "company_id": "BR_CVM_025682",
+      "evento": "CM Hospitalar (Viveo): aquisições do 4T22 (31/10 e 29/11/2022)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2022-10-31 (fechamentos em 31/10 (PHD) e 29/11/2022 (Nutrifica, R$ 16,9 mi); data do primeiro); |Δln ativo| no trimestre = 0.146 (corte 0,10); ativo 8257.1 -> 9559.6 mi; 5 linhas atingidas (5 novas, 0 já alertadas), 0 novas na base v9.",
+      "evidencias": [
+        "fontes/VVEO_2022_FR_conclusao_phd.bin (sha256 622dd36c8ac9b78a, disponível em 2022-10-31)",
+        "fontes/VVEO_2022_FR_conclusao_nutrifica.bin (sha256 3de32eae40f4a8f4, disponível em 2022-11-29)"
+      ]
+    },
+    {
+      "id": "E13b-GGPS-2021|BR_CVM_025712",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "GPS PARTICIPAÇÕES E EMPREENDIMENTOS S.A.",
+      "company_id": "BR_CVM_025712",
+      "evento": "GPS: aquisições do 4T21 (18/10 a 15/12/2021)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2021-10-18 (aquisições concluídas em 18/10 (Unicacorp), 22/11 (Rudder) e 15/12/2021 (Comau); data da primeira); |Δln ativo| no trimestre = 0.173 (corte 0,10); ativo 5554.1 -> 6602.9 mi; 5 linhas atingidas (5 novas, 0 já alertadas), 0 novas na base v9.",
+      "evidencias": [
+        "fontes/GGPS_2021_FR_conclusao_unicacorp.bin (sha256 1282977295d795d3, disponível em 2021-10-18)",
+        "fontes/GGPS_2021_FR_conclusao_rudder.bin (sha256 2cef69664cd24449, disponível em 2021-11-23)",
+        "fontes/GGPS_2021_FR_conclusao_comau.bin (sha256 8dbf2523f03fe881, disponível em 2021-12-15)"
+      ]
+    },
+    {
+      "id": "E13b-GGPS-2024|BR_CVM_025712",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "GPS PARTICIPAÇÕES E EMPREENDIMENTOS S.A.",
+      "company_id": "BR_CVM_025712",
+      "evento": "GPS: aquisição do Grupo GRSA (31/05/2024)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2024-05-31 (aquisição concluída em 31/05/2024 (fato relevante de 03/06/2024)); |Δln ativo| no trimestre = 0.255 (corte 0,10); ativo 10526.1 -> 13589.9 mi; 7 linhas atingidas (7 novas, 0 já alertadas), 0 novas na base v9.",
+      "evidencias": [
+        "fontes/GGPS_2024_FR_conclusao_grsa.bin (sha256 b9bb30614045bc73, disponível em 2024-06-03)"
+      ]
+    },
+    {
+      "id": "E13b-KRSA-2022|BR_CVM_025879",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "Kora Saúde Participações S.A.",
+      "company_id": "BR_CVM_025879",
+      "evento": "Kora Saúde: aquisição do IDE (01/04/2022)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2022-04-01 (aquisição concluída em 01/04/2022 (comunicado de 03/04/2022)); |Δln ativo| no trimestre = 0.126 (corte 0,10); ativo 4336.7 -> 4917.8 mi; 7 linhas atingidas (7 novas, 0 já alertadas), 0 novas na base v9.",
+      "evidencias": [
+        "fontes/KRSA_2022_CM_closing_ide.bin (sha256 e23d319b75fe64c8, disponível em 2022-04-03)"
+      ]
+    },
+    {
+      "id": "E13b-MATD-2024|BR_CVM_025690",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "HOSPITAL MATER DEI S.A.",
+      "company_id": "BR_CVM_025690",
+      "evento": "Mater Dei: venda do Centro Saúde Norte (16/09/2024)",
+      "decisao": "alertar",
+      "achado": "cisao_com_reapresentacao; data econômica 2024-09-16 (alienação concluída 'nesta data' (fato relevante de 16/09/2024)); |Δln ativo| no trimestre = 0.110 (corte 0,10); ativo 4928.9 -> 4413.6 mi; 4 linhas atingidas (4 novas, 0 já alertadas), 0 novas na base v9. Reapresentação do comparativo verificada documento a documento pela regra do E13 (o desinvestimento foi anunciado em 30/05/2024, depois dos documentos de 2023).",
+      "evidencias": [
+        "fontes/MATD_2024_FR_desinvestimento_csn.bin (sha256 beba5640a70de7d3, disponível em 2024-09-16)"
+      ]
+    },
+    {
+      "id": "E13b-SRNA-2024|BR_CVM_026441",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "SERENA ENERGIA S.A.",
+      "company_id": "BR_CVM_026441",
+      "evento": "Serena: permuta com a EDFR (28/03/2024)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2024-03-28 (permuta concluída 'na presente data' (comunicado de 28/03/2024)); |Δln ativo| no trimestre = 0.100 (corte 0,10); ativo 17190.0 -> 19000.4 mi; 6 linhas atingidas (6 novas, 0 já alertadas), 0 novas na base v9.",
+      "evidencias": [
+        "fontes/SRNA_2024_CM_conclusao_permuta.bin (sha256 339e4807babe2888, disponível em 2024-03-28)"
+      ]
+    },
+    {
+      "id": "E13b-FICT-2024|BR_CVM_015423",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "FICTOR ALIMENTOS S.A.",
+      "company_id": "BR_CVM_015423",
+      "evento": "Atom (Fictor): aquisição do Cebrac (12/01/2024)",
+      "decisao": "alertar",
+      "achado": "aquisicao; data econômica 2024-01-12 ('a implementação da Operação ocorre após trânsito em julgado da decisão do CADE, realizada nesta data de hoje' (fato relevante de 12/01/2024)); |Δln ativo| no trimestre = 0.712 (corte 0,10); ativo 25.9 -> 52.9 mi; 2 linhas atingidas (2 novas, 0 já alertadas), 0 novas na base v9. Regime Atom (2020-06-30 a 2024-12-10).",
+      "evidencias": [
+        "fontes/FICT_2024_FR_cebrac.bin (sha256 6596341133fcb148, disponível em 2024-01-12)"
+      ]
+    },
+    {
+      "id": "N-MOVI-2021",
+      "grupo": "1_aquisicao_no_trimestre_do_salto",
+      "empresa": "MOVIDA PARTICIPACOES SA",
+      "company_id": "BR_CVM_023825",
+      "evento": "Movida: aquisição da Vox Frotas (19/03/2021)",
+      "decisao": "nao_alertar",
+      "achado": "não material pela fonte primária: enterprise value de R$ 89 mi ≈ 1% do ativo de 8.503 mi; o Δln de 0,428 do 1T21 não é do evento",
+      "evidencias": [
+        "fontes/MOVI_2021_FR_conclusao_vox.bin"
+      ]
+    },
+    {
+      "id": "N-RADL-2019",
+      "grupo": "1_aquisicao_no_trimestre_do_salto",
+      "empresa": "Raia Drogasil S.A.",
+      "company_id": "BR_CVM_005258",
+      "evento": "Raia Drogasil: contrato de compra da Drogaria Onofre (27/02/2019)",
+      "decisao": "nao_alertar",
+      "achado": "o fato relevante de 27/02/2019 é de assinatura (fechamento previsto em até 120 dias, após o CADE); sem conclusão no trimestre. O salto do 1T19 coincide com a adoção do CPC 06 (R2) em 01/01/2019 (não verificado na fonte)",
+      "evidencias": [
+        "fontes/RADL_2019_FR_onofre.bin"
+      ]
+    },
+    {
+      "id": "N-LINX-2019",
+      "grupo": "1_aquisicao_no_trimestre_do_salto",
+      "empresa": "LINX S.A.",
+      "company_id": "BR_CVM_023035",
+      "evento": "Linx: aquisições da Hiper (02/04/2019) e da Millennium (27/06/2019)",
+      "decisao": "nao_alertar",
+      "achado": "não material pela fonte: R$ 17,7 mi + até R$ 32,3 mi (Hiper) e R$ 65,0 mi + até R$ 44,6 mi (Millennium), no máximo 3% e 6% do ativo de 1.749 mi; o salto do 2T19 coincide com a oferta de ações (ADS) de junho de 2019",
+      "evidencias": [
+        "fontes/LINX_2019_FR_hiper.bin",
+        "fontes/LINX_2019_FR_millennium.bin"
+      ]
+    },
+    {
+      "id": "N-SQIA-2021",
+      "grupo": "1_aquisicao_no_trimestre_do_salto",
+      "empresa": "Sinqia S.A.",
+      "company_id": "BR_CVM_022799",
+      "evento": "Sinqia: contrato de compra do negócio da Mercer Brasil (27/07/2021)",
+      "decisao": "nao_alertar",
+      "achado": "assinatura sujeita a aprovação; preço de até R$ 35 mi ≈ 5% do ativo de 716 mi: não material",
+      "evidencias": [
+        "fontes/SQIA_2021_FR_mercer.bin"
+      ]
+    },
+    {
+      "id": "N-ALPA-2021",
+      "grupo": "1_aquisicao_no_trimestre_do_salto",
+      "empresa": "ALPARGATAS S.A.",
+      "company_id": "BR_CVM_010456",
+      "evento": "Alpargatas: 49,9% da Rothy's (20/12/2021) e proposta de venda da Osklen (01/11/2021)",
+      "decisao": "nao_alertar",
+      "achado": "sem mudança de perímetro consolidado no trimestre: Rothy's com 49,9% (sem controle) e a venda da Osklen ainda dependia de contratos definitivos",
+      "evidencias": [
+        "fontes/ALPA_2021_FR_rothys.bin",
+        "fontes/ALPA_2021_FR_osklen.bin"
+      ]
+    },
+    {
+      "id": "N-PADT-2016",
+      "grupo": "1_aquisicao_no_trimestre_do_salto",
+      "empresa": "PADTEC HOLDING S.A.",
+      "company_id": "BR_CVM_018414",
+      "evento": "Ideiasnet: contratos de venda da Tectotal (23/12/2016) e da Officer (27/12/2016)",
+      "decisao": "limitacao",
+      "achado": "contratos assinados, com conclusão sujeita ao CADE; a data de perda de controle não está na fonte baixada",
+      "evidencias": [
+        "fontes/PADT_2016_FR_venda_tectotal.bin",
+        "fontes/PADT_2016_FR_venda_officer.bin"
+      ]
+    },
+    {
+      "id": "N-SEQL-2024",
+      "grupo": "1_aquisicao_no_trimestre_do_salto",
+      "empresa": "SEQUOIA LOGÍSTICA E TRANSPORTES S.A.",
+      "company_id": "BR_CVM_025160",
+      "evento": "Sequoia: venda da logtech (05/12/2024)",
+      "decisao": "nao_alertar",
+      "achado": "não material: valor líquido de R$ 31,5 mi e receita anual de 14,3 mi (2023) contra ativo de 1.905 mi",
+      "evidencias": [
+        "fontes/SEQL_2024_CM_venda_logtech.bin"
+      ]
+    },
+    {
+      "id": "N-GSHP-2019",
+      "grupo": "1_aquisicao_no_trimestre_do_salto",
+      "empresa": "GENERAL SHOPPING E OUTLETS DO BRASIL BRASIL S.A.",
+      "company_id": "BR_CVM_021008",
+      "evento": "General Shopping: extinção dos usufrutos do Parking Partners (18/04/2019)",
+      "decisao": "nao_alertar",
+      "achado": "operação imobiliária (extinção de usufrutos), não é aquisição nem perda de controle de sociedade",
+      "evidencias": [
+        "fontes/GSHP_2019_FR_conclusao_operacao.bin"
+      ]
+    },
+    {
+      "id": "N-MYPK-2012",
+      "grupo": "1_aquisicao_no_trimestre_do_salto",
+      "empresa": "IOCHPE MAXION S.A.",
+      "company_id": "BR_CVM_011932",
+      "evento": "Iochpe-Maxion: comunicado de negócios da AmstedMaxion (10/01/2012)",
+      "decisao": "nao_alertar",
+      "achado": "comunicado comercial (vendas de vagões), sem mudança de perímetro",
+      "evidencias": [
+        "fontes/MYPK_2012_CM_amstedmaxion.bin"
+      ]
+    },
+    {
+      "id": "N-IGTA-2013",
+      "grupo": "2_reorganizacao_ou_desinvestimento",
+      "empresa": "IGUATEMI S.A.",
+      "company_id": "BR_CVM_008672",
+      "evento": "Jereissati: fim da consolidação proporcional (CPC 19 R2) e reorganização da CTX",
+      "decisao": "nao_alertar",
+      "achado": "o salto do 1T13 é mudança de norma: o CPC 19 (R2) eliminou a consolidação proporcional, com reapresentação do 31/12/2012 e do 1T12 (ITR 1T13); a reorganização da CTX foi aprovada em 02/04/2013, depois do trimestre. Fora do escopo de evento societário (como o CPC 06 R2)",
+      "evidencias": [
+        "fontes/IGTA_008672_ITR_2013-03-31_v1_27450.bin",
+        "fontes/IGTA_2013_FR_reorg_ctx.bin",
+        "fontes/IGTA_2013_FR_aprovacao_reorg_ctx.bin"
+      ]
+    },
+    {
+      "id": "N-CCXC-2016",
+      "grupo": "2_reorganizacao_ou_desinvestimento",
+      "empresa": "CCX CARVÃO DA COLÔMBIA S.A. - EM LIQUIDAÇÃO",
+      "company_id": "BR_CVM_020184",
+      "evento": "CCX: venda dos ativos de mineração à Yildirim (19/09/2016)",
+      "decisao": "nao_alertar",
+      "achado": "venda de ativos (Asset Purchase Agreement da CCX Colômbia), não de participação societária: fora do escopo de evento societário por definição do E13",
+      "evidencias": [
+        "fontes/CCXC_2016_FR_fechamento_yildirim.bin"
+      ]
+    },
+    {
+      "id": "N-RRRP-2023",
+      "grupo": "2_reorganizacao_ou_desinvestimento",
+      "empresa": "Brava Energia S.A.",
+      "company_id": "BR_CVM_025291",
+      "evento": "3R: conclusão da aquisição do Polo Potiguar (07/06/2023)",
+      "decisao": "nao_alertar",
+      "achado": "compra de ativos (concessões), fora do escopo de evento societário por definição do E13 (decisão do pesquisador)",
+      "evidencias": []
+    },
+    {
+      "id": "N-PRIO-2019",
+      "grupo": "2_reorganizacao_ou_desinvestimento",
+      "empresa": "PRIO S.A.",
+      "company_id": "BR_CVM_022187",
+      "evento": "PRIO: aquisição de participação no Campo de Frade (25/03/2019)",
+      "decisao": "nao_alertar",
+      "achado": "compra de ativo (campo de petróleo), fora do escopo de evento societário por definição do E13 (decisão do pesquisador)",
+      "evidencias": []
+    },
+    {
+      "id": "N-BRAP-2021",
+      "grupo": "2_reorganizacao_ou_desinvestimento",
+      "empresa": "BRADESPAR S.A.",
+      "company_id": "BR_CVM_018724",
+      "evento": "Bradespar: redução de capital com entrega de ações da Vale",
+      "decisao": "nao_alertar",
+      "achado": "sem mudança de perímetro consolidado (Vale é coligada por equivalência); redução de capital não é evento societário pelo critério do E13",
+      "evidencias": []
+    },
+    {
+      "id": "N-FIQE-2021",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "Unifique Telecomunicações S.A.",
+      "company_id": "BR_CVM_026050",
+      "evento": "Unifique: aquisição do Grupo TKNET (01/08/2021)",
+      "decisao": "nao_alertar",
+      "achado": "não material pela fonte: contraprestação de R$ 21,7 mi (ITR 3T21, nota de combinação de negócios) = 3% do ativo de 656 mi; o Δln de 0,89 do 3T21 é do IPO de julho de 2021",
+      "evidencias": [
+        "fontes/FIQE_2021_CM_conclusao_tknet.bin",
+        "fontes/FIQE_026050_ITR_2021-09-30_v1_109782.bin"
+      ]
+    },
+    {
+      "id": "N-DESK-2021",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "DESKTOP S.A.",
+      "company_id": "BR_CVM_026026",
+      "evento": "Desktop: aquisição da Starnet (02/08/2021)",
+      "decisao": "nao_alertar",
+      "achado": "não material pela fonte: preço base de R$ 51,5 mi e ativo da Starnet de 19,0 mi (ITR 3T21) contra ativo de 798 mi; o Δln de 0,59 do 3T21 é do IPO de julho de 2021",
+      "evidencias": [
+        "fontes/DESK_2021_FR_aquisicao_starnet.bin",
+        "fontes/DESK_026026_ITR_2021-09-30_v1_110206.bin"
+      ]
+    },
+    {
+      "id": "N-ONCO-2021",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "ONCOCLÍNICAS DO BRASIL SERVIÇOS MÉDICOS S.A.",
+      "company_id": "BR_CVM_026123",
+      "evento": "Oncoclínicas: aquisição do Cebrom (01/09/2021)",
+      "decisao": "nao_alertar",
+      "achado": "não material pela fonte: Cebrom e CTR adquiridas por R$ 185,7 mi (ITR 3T21) = 6% do ativo de 3.114 mi; o Δln de 0,47 do 3T21 é do IPO de agosto de 2021",
+      "evidencias": [
+        "fontes/ONCO_2021_FR_conclusao_cebrom.bin",
+        "fontes/ONCO_026123_ITR_2021-09-30_v1_110170.bin"
+      ]
+    },
+    {
+      "id": "N-KRSA-2021",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "Kora Saúde Participações S.A.",
+      "company_id": "BR_CVM_025879",
+      "evento": "Kora Saúde: aquisição da Gastroclínica (31/08/2021)",
+      "decisao": "limitacao",
+      "achado": "materialidade ambígua: o Δln do 3T21 inclui o IPO de agosto de 2021 e a fonte não dá o tamanho da adquirida",
+      "evidencias": [
+        "fontes/KRSA_2021_CM_conclusao_gastroclinica.bin"
+      ]
+    },
+    {
+      "id": "N-ECOM-2024",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "TC S.A.",
+      "company_id": "BR_CVM_026077",
+      "evento": "TC: fechamento da aquisição da Dibran DTVM (04/11/2024)",
+      "decisao": "nao_alertar",
+      "achado": "o Δln do 4T24 é negativo (-0,17) e não pode ser explicado pela compra de uma DTVM pequena: materialidade não atribuível ao evento",
+      "evidencias": [
+        "fontes/ECOM_2024_FR_fechamento_dibran.bin"
+      ]
+    },
+    {
+      "id": "N-ECOM-2025",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "TC S.A.",
+      "company_id": "BR_CVM_026077",
+      "evento": "TC: alienação de 49,9% da Economatica (22/05/2025)",
+      "decisao": "nao_alertar",
+      "achado": "a primeira etapa vende 49,9% e mantém o controle (50,1%): sem mudança de perímetro; a segunda etapa e o comunicado de 19/01/2026 (liquidação da compradora) não concluem a perda de controle",
+      "evidencias": [
+        "fontes/ECOM_2025_FR_alienacao_economatica.bin",
+        "fontes/ECOM_2026_FR_economatica_desdobramentos.bin"
+      ]
+    },
+    {
+      "id": "N-ONCO-2025",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "ONCOCLÍNICAS DO BRASIL SERVIÇOS MÉDICOS S.A.",
+      "company_id": "BR_CVM_026123",
+      "evento": "Oncoclínicas: vendas do Hospital Marcos Moraes, do UMC e do Vila da Serra (ago. a nov./2025)",
+      "decisao": "limitacao",
+      "achado": "MOU, contrato e proposta vinculante assinados; fechamentos sujeitos a condições, sem data de conclusão nas fontes baixadas",
+      "evidencias": [
+        "fontes/ONCO_2025_FR_venda_marcos_moraes.bin",
+        "fontes/ONCO_2025_FR_venda_umc.bin",
+        "fontes/ONCO_2025_FR_venda_vila_da_serra.bin"
+      ]
+    },
+    {
+      "id": "N-RAIZ-2025",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "RAÍZEN S.A.",
+      "company_id": "BR_CVM_025917",
+      "evento": "Raízen: venda da usina Continental (10/11/2025)",
+      "decisao": "nao_alertar",
+      "achado": "venda de ativos (usina) com contrato assinado; fora do escopo de evento societário e sem conclusão na fonte",
+      "evidencias": [
+        "fontes/RAIZ_2025_CM_venda_continental.bin"
+      ]
+    },
+    {
+      "id": "N-ARML-2025",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "ARMAC LOCAÇÃO, LOGÍSTICA E SERVIÇOS S.A.",
+      "company_id": "BR_CVM_026069",
+      "evento": "Armac: contrato de compra de 60% da Engelog Fornecedora (06/11/2025)",
+      "decisao": "limitacao",
+      "achado": "contrato assinado; fechamento não informado na fonte baixada",
+      "evidencias": [
+        "fontes/ARML_2025_CM_engelog.bin"
+      ]
+    },
+    {
+      "id": "N-ARML-2021",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "ARMAC LOCAÇÃO, LOGÍSTICA E SERVIÇOS S.A.",
+      "company_id": "BR_CVM_026069",
+      "evento": "Armac: incorporação da subsidiária integral RCB (23/12/2021)",
+      "decisao": "nao_alertar",
+      "achado": "incorporação de subsidiária integral: sem mudança de perímetro",
+      "evidencias": [
+        "fontes/ARML_2021_FR_reorg.bin"
+      ]
+    },
+    {
+      "id": "N-TEMP-2014",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "TEMPO PARTICIPAÇOES S/A",
+      "company_id": "BR_CVM_019917",
+      "evento": "Tempo Participações: incorporação da Tempo Saúde (AGE de 26/12/2014)",
+      "decisao": "limitacao",
+      "achado": "a incorporação de subsidiária integral não muda o perímetro; a queda do ativo (616 -> 347 mi) não tem conclusão de operação no índice IPE (há restituição de capital em 16/12/2014), sem fonte que a explique",
+      "evidencias": [
+        "fontes/TEMP_2014_FR_reorganizacao.bin"
+      ]
+    },
+    {
+      "id": "N-TEMP-2015",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "TEMPO PARTICIPAÇOES S/A",
+      "company_id": "BR_CVM_019917",
+      "evento": "Tempo Participações: AGE de cancelamento de registro e pagamento da transação com a Qualicorp (08/09/2015)",
+      "decisao": "nao_alertar",
+      "achado": "sem conclusão de aquisição ou venda de controlada no trimestre na fonte baixada",
+      "evidencias": [
+        "fontes/TEMP_2015_FR_qualicorp.bin"
+      ]
+    },
+    {
+      "id": "N-FICT-2021",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "FICTOR ALIMENTOS S.A.",
+      "company_id": "BR_CVM_015423",
+      "evento": "Atom (Fictor): venda da Takion (25/01/2021) e troca de acionista (31/03/2021)",
+      "decisao": "nao_alertar",
+      "achado": "Takion vendida por R$ 100 mil (≈ 0,3% do ativo de 32 mi): não material; a compra de 34,78% das ações pela Exame é troca de acionista, sem mudança de perímetro",
+      "evidencias": [
+        "fontes/FICT_2021_FR_takion.bin",
+        "fontes/FICT_2021_FR_alienacao.bin"
+      ]
+    },
+    {
+      "id": "N-SRNA-2022",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "SERENA ENERGIA S.A.",
+      "company_id": "BR_CVM_026441",
+      "evento": "Omega (Serena): fato relevante 'Aquisição' de 07/03/2022",
+      "decisao": "limitacao",
+      "achado": "o corpo do fato relevante está em imagem (sem texto extraível); sem data de conclusão verificável",
+      "evidencias": [
+        "fontes/SRNA_2022_FR_aquisicao.bin"
+      ]
+    },
+    {
+      "id": "N-LAND-2021",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "Terra Santa Propriedades Agrícolas S.A.",
+      "company_id": "BR_CVM_026000",
+      "evento": "Terra Santa Propriedades Agrícolas: combinação SLC/Terra Santa (data de corte 30/07/2021)",
+      "decisao": "limitacao",
+      "achado": "a companhia é a entidade remanescente da operação (fazendas arrendadas à SLC); o Δln de 0,11 não tem mudança de perímetro identificada na fonte",
+      "evidencias": [
+        "fontes/LAND_2021_CM_combinacao_slc.bin"
+      ]
+    },
+    {
+      "id": "N-PETRO-2021",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "PETRORECÔNCAVO S.A.",
+      "company_id": "BR_CVM_025780",
+      "evento": "PetroRecôncavo: closing dos polos Miranga e Remanso (dez./2021)",
+      "decisao": "nao_alertar",
+      "achado": "compra de ativos (polos de concessão), fora do escopo de evento societário por definição do E13",
+      "evidencias": []
+    },
+    {
+      "id": "N-SMLS-2021",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "SMILES FIDELIDADE S.A.",
+      "company_id": "BR_CVM_024252",
+      "evento": "Smiles: incorporada pela GOL (2021)",
+      "decisao": "nao_alertar",
+      "achado": "a Smiles é a incorporada (papel de predecessora): demonstrações próprias sem quebra",
+      "evidencias": []
+    },
+    {
+      "id": "N-BOAS-2023",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "Boa Vista Serviços S.A.",
+      "company_id": "BR_CVM_025135",
+      "evento": "Boa Vista: combinação com a Equifax (aprovada em 29/06/2023)",
+      "decisao": "nao_alertar",
+      "achado": "a Boa Vista é a adquirida (papel de predecessora); Δln de -0,11 sem mudança de perímetro própria",
+      "evidencias": []
+    },
+    {
+      "id": "N-WSON-2021",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "Wilson Sons S.A.",
+      "company_id": "BR_CVM_026247",
+      "evento": "Wilson Sons: ativo de 5,2 mi entre 5.069 e 5.090 mi",
+      "decisao": "nao_alertar",
+      "achado": "artefato de escala que se reverte no trimestre seguinte",
+      "evidencias": []
+    },
+    {
+      "id": "N-IPO-025518-2021-03",
+      "grupo": "1_aquisicao_no_trimestre_do_salto",
+      "empresa": "WESTWING COMÉRCIO VAREJISTA S.A.",
+      "company_id": "BR_CVM_025518",
+      "evento": "Westwing: salto do ativo no trimestre de oferta de ações",
+      "decisao": "nao_alertar",
+      "achado": "IPO, follow-on ou aumento de capital, sem evento societário concluído no índice IPE no trimestre",
+      "evidencias": []
+    },
+    {
+      "id": "N-IPO-025500-2021-03",
+      "grupo": "1_aquisicao_no_trimestre_do_salto",
+      "empresa": "BEMOBI MOBILE TECH S.A.",
+      "company_id": "BR_CVM_025500",
+      "evento": "Bemobi: salto do ativo no trimestre de oferta de ações",
+      "decisao": "nao_alertar",
+      "achado": "IPO, follow-on ou aumento de capital, sem evento societário concluído no índice IPE no trimestre",
+      "evidencias": []
+    },
+    {
+      "id": "N-IPO-025569-2021-03",
+      "grupo": "1_aquisicao_no_trimestre_do_salto",
+      "empresa": "ELETROMIDIA S.A.",
+      "company_id": "BR_CVM_025569",
+      "evento": "Eletromidia: salto do ativo no trimestre de oferta de ações",
+      "decisao": "nao_alertar",
+      "achado": "IPO, follow-on ou aumento de capital, sem evento societário concluído no índice IPE no trimestre",
+      "evidencias": []
+    },
+    {
+      "id": "N-IPO-025534-2021-03",
+      "grupo": "1_aquisicao_no_trimestre_do_salto",
+      "empresa": "Oceanpact Serviços Maritimos S.A.",
+      "company_id": "BR_CVM_025534",
+      "evento": "Oceanpact: salto do ativo no trimestre de oferta de ações",
+      "decisao": "nao_alertar",
+      "achado": "IPO, follow-on ou aumento de capital, sem evento societário concluído no índice IPE no trimestre",
+      "evidencias": []
+    },
+    {
+      "id": "N-IPO-025550-2021-03",
+      "grupo": "1_aquisicao_no_trimestre_do_salto",
+      "empresa": "Orizon Valorização de Resíduos S.A.",
+      "company_id": "BR_CVM_025550",
+      "evento": "Orizon: salto do ativo no trimestre de oferta de ações",
+      "decisao": "nao_alertar",
+      "achado": "IPO, follow-on ou aumento de capital, sem evento societário concluído no índice IPE no trimestre",
+      "evidencias": []
+    },
+    {
+      "id": "N-IPO-024902-2020-03",
+      "grupo": "1_aquisicao_no_trimestre_do_salto",
+      "empresa": "Mitre Realty Empreendimentos e Participações S.A.",
+      "company_id": "BR_CVM_024902",
+      "evento": "Mitre: salto do ativo no trimestre de oferta de ações",
+      "decisao": "nao_alertar",
+      "achado": "IPO, follow-on ou aumento de capital, sem evento societário concluído no índice IPE no trimestre",
+      "evidencias": []
+    },
+    {
+      "id": "N-IPO-024236-2020-03",
+      "grupo": "1_aquisicao_no_trimestre_do_salto",
+      "empresa": "PRINER SERVIÇOS INDUSTRIAIS S.A.",
+      "company_id": "BR_CVM_024236",
+      "evento": "Priner: salto do ativo no trimestre de oferta de ações",
+      "decisao": "nao_alertar",
+      "achado": "IPO, follow-on ou aumento de capital, sem evento societário concluído no índice IPE no trimestre",
+      "evidencias": []
+    },
+    {
+      "id": "N-IPO-024910-2020-03",
+      "grupo": "1_aquisicao_no_trimestre_do_salto",
+      "empresa": "LWSA S/A",
+      "company_id": "BR_CVM_024910",
+      "evento": "Locaweb: salto do ativo no trimestre de oferta de ações",
+      "decisao": "nao_alertar",
+      "achado": "IPO, follow-on ou aumento de capital, sem evento societário concluído no índice IPE no trimestre",
+      "evidencias": []
+    },
+    {
+      "id": "N-IPO-025461-2021-03",
+      "grupo": "1_aquisicao_no_trimestre_do_salto",
+      "empresa": "GRUPO TOKY S.A.",
+      "company_id": "BR_CVM_025461",
+      "evento": "Grupo Toky (Mobly): salto do ativo no trimestre de oferta de ações",
+      "decisao": "nao_alertar",
+      "achado": "IPO, follow-on ou aumento de capital, sem evento societário concluído no índice IPE no trimestre",
+      "evidencias": []
+    },
+    {
+      "id": "N-IPO-024392-2019-09",
+      "grupo": "1_aquisicao_no_trimestre_do_salto",
+      "empresa": "HAPVIDA PARTICIPAÇÕES E INVESTIMENTOS S.A.",
+      "company_id": "BR_CVM_024392",
+      "evento": "Hapvida (follow-on de julho de 2019): salto do ativo no trimestre de oferta de ações",
+      "decisao": "nao_alertar",
+      "achado": "IPO, follow-on ou aumento de capital, sem evento societário concluído no índice IPE no trimestre",
+      "evidencias": []
+    },
+    {
+      "id": "N-IPO-026093-2021-09",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "CLEAR SALE S.A.",
+      "company_id": "BR_CVM_026093",
+      "evento": "Clear Sale: salto do ativo no trimestre de oferta de ações",
+      "decisao": "nao_alertar",
+      "achado": "IPO, follow-on ou aumento de capital, sem evento societário concluído no índice IPE no trimestre",
+      "evidencias": []
+    },
+    {
+      "id": "N-IPO-025836-2021-06",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "Dotz S.A.",
+      "company_id": "BR_CVM_025836",
+      "evento": "Dotz: salto do ativo no trimestre de oferta de ações",
+      "decisao": "nao_alertar",
+      "achado": "IPO, follow-on ou aumento de capital, sem evento societário concluído no índice IPE no trimestre",
+      "evidencias": []
+    },
+    {
+      "id": "N-IPO-025747-2021-06",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "INFRACOMMERCE CXAAS S.A.",
+      "company_id": "BR_CVM_025747",
+      "evento": "Infracommerce: salto do ativo no trimestre de oferta de ações",
+      "decisao": "nao_alertar",
+      "achado": "IPO, follow-on ou aumento de capital, sem evento societário concluído no índice IPE no trimestre",
+      "evidencias": []
+    },
+    {
+      "id": "N-IPO-025879-2021-06",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "Kora Saúde Participações S.A.",
+      "company_id": "BR_CVM_025879",
+      "evento": "Kora Saúde: salto do ativo no trimestre de oferta de ações",
+      "decisao": "nao_alertar",
+      "achado": "IPO, follow-on ou aumento de capital, sem evento societário concluído no índice IPE no trimestre",
+      "evidencias": []
+    },
+    {
+      "id": "N-IPO-025895-2021-09",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "LIVETECH DA BAHIA INDÚSTRIA E COMÉRCIO S.A.",
+      "company_id": "BR_CVM_025895",
+      "evento": "Livetech: salto do ativo no trimestre de oferta de ações",
+      "decisao": "nao_alertar",
+      "achado": "IPO, follow-on ou aumento de capital, sem evento societário concluído no índice IPE no trimestre",
+      "evidencias": []
+    },
+    {
+      "id": "N-IPO-025780-2021-06",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "PETRORECÔNCAVO S.A.",
+      "company_id": "BR_CVM_025780",
+      "evento": "PetroRecôncavo: salto do ativo no trimestre de oferta de ações",
+      "decisao": "nao_alertar",
+      "achado": "IPO, follow-on ou aumento de capital, sem evento societário concluído no índice IPE no trimestre",
+      "evidencias": []
+    },
+    {
+      "id": "N-IPO-025011-2020-09",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "GRUPO DE MODA SOMA S.A.",
+      "company_id": "BR_CVM_025011",
+      "evento": "Grupo Soma: salto do ativo no trimestre de oferta de ações",
+      "decisao": "nao_alertar",
+      "achado": "IPO, follow-on ou aumento de capital, sem evento societário concluído no índice IPE no trimestre",
+      "evidencias": []
+    },
+    {
+      "id": "N-IPO-026077-2021-06",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "TC S.A.",
+      "company_id": "BR_CVM_026077",
+      "evento": "TC (pré-IPO): salto do ativo no trimestre de oferta de ações",
+      "decisao": "nao_alertar",
+      "achado": "IPO, follow-on ou aumento de capital, sem evento societário concluído no índice IPE no trimestre",
+      "evidencias": []
+    },
+    {
+      "id": "N-IPO-026077-2021-09",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "TC S.A.",
+      "company_id": "BR_CVM_026077",
+      "evento": "TC: salto do ativo no trimestre de oferta de ações",
+      "decisao": "nao_alertar",
+      "achado": "IPO, follow-on ou aumento de capital, sem evento societário concluído no índice IPE no trimestre",
+      "evidencias": []
+    },
+    {
+      "id": "N-IPO-025712-2021-06",
+      "grupo": "3_companhia_nova_v11",
+      "empresa": "GPS PARTICIPAÇÕES E EMPREENDIMENTOS S.A.",
+      "company_id": "BR_CVM_025712",
+      "evento": "GPS: salto do ativo no trimestre de oferta de ações",
+      "decisao": "nao_alertar",
+      "achado": "IPO, follow-on ou aumento de capital, sem evento societário concluído no índice IPE no trimestre",
+      "evidencias": []
+    },
+    {
+      "id": "N-IPO-022799-2019-09",
+      "grupo": "1_aquisicao_no_trimestre_do_salto",
+      "empresa": "Sinqia S.A.",
+      "company_id": "BR_CVM_022799",
+      "evento": "Sinqia (oferta restrita de set./2019): salto do ativo no trimestre de oferta de ações",
+      "decisao": "nao_alertar",
+      "achado": "IPO, follow-on ou aumento de capital, sem evento societário concluído no índice IPE no trimestre",
+      "evidencias": []
+    },
+    {
+      "id": "N-IPO-011975-2021-09",
+      "grupo": "1_aquisicao_no_trimestre_do_salto",
+      "empresa": "AZEVEDO E TRAVASSOS S.A.",
+      "company_id": "BR_CVM_011975",
+      "evento": "Azevedo & Travassos (aumento de capital privado de ago./2021): salto do ativo no trimestre de oferta de ações",
+      "decisao": "nao_alertar",
+      "achado": "IPO, follow-on ou aumento de capital, sem evento societário concluído no índice IPE no trimestre",
+      "evidencias": []
+    }
+  ]
+}

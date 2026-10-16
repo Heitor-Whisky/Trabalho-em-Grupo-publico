@@ -1,0 +1,158 @@
+{
+ "companhia": "BR_CVM_015423",
+ "periodo_company_periods": [
+  "2020-06-30",
+  "2024-12-10"
+ ],
+ "pregoes_necessarios_desde": "2019-06-28",
+ "linhas_da_aba": [
+  {
+   "ticker": "ATOM3",
+   "isin": "BRATOMACNOR1",
+   "classe_b3": "ON",
+   "primeiro_pregao": "2017-03-23",
+   "ultimo_pregao": "2024-12-18",
+   "nome_emissor_b3": "ATOMPAR"
+  },
+  {
+   "ticker": "FICT3",
+   "isin": "BRFICTACNOR3",
+   "classe_b3": "ON",
+   "primeiro_pregao": "2024-12-19",
+   "ultimo_pregao": "2025-12-30",
+   "nome_emissor_b3": "FICTORALIMEN"
+  },
+  {
+   "ticker": "INET3",
+   "isin": "BRINETACNOR3",
+   "classe_b3": "ON",
+   "primeiro_pregao": "2011-01-03",
+   "ultimo_pregao": "2014-08-29",
+   "nome_emissor_b3": "INEPAR TEL"
+  }
+ ],
+ "brutos": 3,
+ "candidatos": 1,
+ "candidato": [
+  {
+   "company_id": "BR_CVM_015423",
+   "ticker": "ATOM3",
+   "isin": "BRATOMACNOR1",
+   "share_class": "ON",
+   "valid_from": "2017-03-23",
+   "valid_to": "2024-12-18",
+   "left_censored": false,
+   "provider_symbol": "ATOM3.SA",
+   "predecessor_ticker": null,
+   "issuer_name": "ATOMPAR"
+  }
+ ],
+ "instrument_id": [
+  "8a312f056f166da8a856df6277b6d39ea712c3266f81fc84a0a46695276679f7"
+ ],
+ "descartados_normalize": [],
+ "fora_do_periodo": [
+  {
+   "ticker": "FICT3",
+   "isin": "BRFICTACNOR3",
+   "discard_reason": "fora_do_periodo_da_companhia",
+   "note": "FICT3 (Fictor Alimentos, ISIN BRFICTACNOR3) negociado desde 2024-12-19: posterior ao end de 2024-12-10; regime Fictor/FASA fora da continuidade (E12-06)"
+  },
+  {
+   "ticker": "INET3",
+   "isin": "BRINETACNOR3",
+   "discard_reason": "fora_do_periodo_da_companhia",
+   "note": "INET3 (Inepar Telecom) negociado até 2014-08-29 no BDI 02 (2015-10-13 no BDI 08): anterior ao período da companhia (company_periods 2020-06-30 a 2024-12-10, E12-01)"
+  }
+ ],
+ "sucessoes": [
+  {
+   "company_id": "BR_CVM_015423",
+   "old_ticker": "ATOM3",
+   "new_ticker": "FICT3",
+   "old_last_trade": "2024-12-18",
+   "new_first_trade": "2024-12-19",
+   "sessions_between": 1,
+   "log_jump": -0.0235,
+   "same_cnpj_in_sheet": true,
+   "aceita": "nao",
+   "motivo": "troca de código e ISIN em 19/12/2024, depois do end do company_periods (2024-12-10); o FICT3 é o regime Fictor, fora da continuidade (E12-06); a janela da formação de 2024-09-30, a única que a atravessaria, já sai pelo end (E12-05)"
+  }
+ ],
+ "pregoes_fora_das_janelas_da_aba_2011_2025": 630,
+ "pregoes_fora_das_janelas_por_ticker_bdi": [
+  {
+   "ticker": "INET3",
+   "isin": "BRINETACNOR3",
+   "bdi_code": "08",
+   "pregoes": 274,
+   "primeiro": "2014-09-02",
+   "ultimo": "2015-10-13"
+  },
+  {
+   "ticker": "ATOM3",
+   "isin": "BRATOMACNOR1",
+   "bdi_code": "08",
+   "pregoes": 356,
+   "primeiro": "2015-10-14",
+   "ultimo": "2017-03-22"
+  }
+ ],
+ "pregoes_fora_das_janelas_no_periodo": 0,
+ "codigos_isin_no_periodo": [
+  {
+   "ticker": "ATOM3",
+   "isin": "BRATOMACNOR1",
+   "bdi_code": "02",
+   "pregoes": 1366,
+   "primeiro": "2019-06-28",
+   "ultimo": "2024-12-18"
+  }
+ ],
+ "codigos_depois_do_periodo": [
+  {
+   "ticker": "ATED3",
+   "isin": "BRATEDACNOR1",
+   "bdi_code": "02",
+   "pregoes": 442,
+   "primeiro": "2024-12-11",
+   "ultimo": "2026-10-01",
+   "relacao": "outro_emissor_cisao_sem_linhagem"
+  },
+  {
+   "ticker": "FICT3",
+   "isin": "BRFICTACNOR3",
+   "bdi_code": "02",
+   "pregoes": 294,
+   "primeiro": "2024-12-19",
+   "ultimo": "2026-02-26",
+   "relacao": "depois_do_periodo_sem_linhagem"
+  },
+  {
+   "ticker": "FICT3",
+   "isin": "BRFICTACNOR3",
+   "bdi_code": "08",
+   "pregoes": 126,
+   "primeiro": "2026-02-27",
+   "ultimo": "2026-08-28",
+   "relacao": "depois_do_periodo_sem_linhagem"
+  },
+  {
+   "ticker": "FASA3",
+   "isin": "BRFASAACNOR6",
+   "bdi_code": "08",
+   "pregoes": 23,
+   "primeiro": "2026-08-31",
+   "ultimo": "2026-10-01",
+   "relacao": "depois_do_periodo_sem_linhagem"
+  }
+ ],
+ "politica_bdi_v1": [
+  "02",
+  "05",
+  "06",
+  "07",
+  "08"
+ ],
+ "code_sha256": "217d456184ffa1f8abdd66f08866a5d9369b760d13e864ec4afa2d0f4794f215"
+}

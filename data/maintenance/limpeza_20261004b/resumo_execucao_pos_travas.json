@@ -1,0 +1,27 @@
+{
+  "simulacao": false,
+  "grupos": [
+    "D_travas_saidas"
+  ],
+  "arquivos": 326,
+  "gb_por_grupo": {
+    "D_travas_saidas": 0.832
+  },
+  "gb_total": 0.832,
+  "erros": 0,
+  "links_encontrados": 0,
+  "pastas_negadas": 0,
+  "ficam_intactos": true,
+  "ficam_sha256": {
+    "data\\audits\\v10f_20261002\\pit_completo2\\lacunas_final\\celulas.parquet": "f1aa00d7f9640d8c9d98fa821519223aaab44d638f59e084d3ca3a98fd86c512",
+    "data\\audits\\v10f_20261002\\pit_completo2\\reintegrado\\manifest.json": "b0a12dd9bd5cbc3f30df57060f66639a5a225cdd862acc6d28d3b1c53eedcf60",
+    "data\\audits\\v10f_20261002\\restated_completo2\\reintegrado\\manifest.json": "cc8eb7753819bcd1879827b5d0b9fada8492986d8559f36b585d19292c190bd4",
+    "data\\audits\\v10f_20261002\\pit_completo2\\regeneracao\\regeneration_manifest.json": "6e0b2a1b60e0858b4afe55ea5377f3a4cc1dc45fee34eda9ff0b7d633bab139c",
+    "data\\audits\\v10f_20261002\\restated_completo2\\regeneracao\\regeneration_manifest.json": "231ff417953614de35fc3d955984e834f38e815a135ddea5ff46f89919c6be17",
+    "data\\audits\\v10f_20261002\\documents_v10f.parquet": "e4d3ddea3b229e62464f9e26b3d203744c5e0ac84ef1a66e6ed15ec298aec079",
+    "data\\audits\\didatico_v8_20261002\\metadados_v10f.parquet": "63cff4f358f3ba341c863be75c9b23903713110bbeef0271ce6ef7ac9042116f",
+    "data\\research\\round14\\universo_v9.parquet": "85bae12f6793cae3b1a451033bc5f0ebb0b7317a435d7efe87c9dc33f9ae7f56",
+    "data\\research\\cotahist_b3_recuperadas_20261003\\cotacoes.parquet": "50e06b88a8e45e7a2b41b0a7ff6004968873a8c66fca620b66d37aaee3d6a2f0",
+    "data\\research\\cotahist_b3_20261002\\cotacoes.parquet": "b7c141167259b255b23eabb3b195d34c7db8efee9fcb5aa116bfbd43a63c25d0"
+  }
+}

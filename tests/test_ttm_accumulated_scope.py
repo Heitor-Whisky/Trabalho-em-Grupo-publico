@@ -57,7 +57,7 @@ def test_valid_ttm_routes_divergence_is_visible():
 
 
 def annual_scope(construction=0,discontinued=0):
-    d=json.loads(Path('data/research/round10/indicator_dictionary_v1.json').read_text(encoding='utf8'))
+    d=json.loads(Path('tests/fixtures/indicator_dictionary_round10_current.json').read_text(encoding='utf8'))
     # Reuse account definitions, not research numbers or company identities.
     values={'dda_dva':-5,'dva_own_construction':construction,'dva_gross':100,'dva_retained':-5,'dva_net':95,
             'discontinued_profit':discontinued,'net_profit':10,'continuing_profit':10-discontinued,'ebit':20}

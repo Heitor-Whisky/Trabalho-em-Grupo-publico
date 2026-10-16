@@ -49,3 +49,22 @@ def test_reintegration_ui_exposes_same_contract(tmp_path):
     assert not at.exception
     assert any('disponibilidade' in x.value for x in at.info)
     assert at.button(key='reintegrate_run')
+
+
+def test_memory_budget_changes_only_the_order(tmp_path):
+    source = tmp_path / 'source'; source.mkdir()
+    for company, size in [('A', 1), ('B', 300), ('C', 30)]:
+        rows = [dict(company_id=company, reference_date=d, variable=v, value=1.0, knowledge_date=d, consolidated=True,
+                     unit='BRL', comparability_policy_sha256='B', canonical_components=[d], component_documents=[d],
+                     calculation_json='{"pad": "' + 'x' * size + '"}', reasons=[], hypotheses_json='[]', pending_checks=[])
+                for d in ['2023-03-31', '2023-06-30'] for v in ['f_quarter', 'f_ttm']]
+        pl.DataFrame(rows).write_parquet(source / f'{company}.parquet')
+    (tmp_path / 'contract.json').write_text(json.dumps(dict(schema_version=1, version='v1')), 'utf8')
+    plain = tmp_path / 'plain.json'
+    plain.write_text(json.dumps(dict(source_partitions='source', output='plain', contract='contract.json', workers=1)), 'utf8')
+    bounded = tmp_path / 'bounded.json'
+    bounded.write_text(json.dumps(dict(source_partitions='source', output='bounded', contract='contract.json', workers=2,
+                                       memory_budget_gb=1e-12, max_tasks_per_child=1)), 'utf8')
+    reintegrate(plain); reintegrate(bounded)
+    for name in ['analytical_long.parquet', 'analytical_wide.parquet', 'partitions/A.parquet', 'partitions/B.parquet']:
+        assert pl.read_parquet(tmp_path / 'plain' / name).equals(pl.read_parquet(tmp_path / 'bounded' / name)), name

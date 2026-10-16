@@ -1,0 +1,17 @@
+{
+  "codigo": "após todas as mudanças da v5",
+  "identicos": {
+    "base_principal": true,
+    "base_gretl": true,
+    "dicionario": true,
+    "limites_winsorizacao": true,
+    "sensibilidade": true,
+    "filtros_perdas": true,
+    "observacoes_auditadas": true,
+    "lacunas_amostra": true,
+    "cobertura_variaveis": true,
+    "descritivas": true,
+    "correlacoes": true,
+    "cobertura_horizontes": true
+  }
+}

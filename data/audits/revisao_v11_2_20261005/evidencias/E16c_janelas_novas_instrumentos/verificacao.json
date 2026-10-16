@@ -1,0 +1,27 @@
+{
+ "tema": "E16c",
+ "verificador": "independente",
+ "data": "2026-10-06",
+ "itens": [
+  {
+   "id": "BR_CVM_014826|2020-03-31",
+   "veredito": "confirmado",
+   "decisao_final": "b3_series",
+   "valor_final": {
+    "return": 0.11977158445056624
+   },
+   "rotulo_final": "corrigido_para_b3",
+   "motivo": "Conferido de forma independente. Documentos: sha256 dos 17 arquivos de fontes/ iguais ao fontes.json; aviso aos acionistas de 23/04/2020 (IPE 756003) diz R$ 0,582024107 por acao ordinaria (R$ 155.869.933,33; 155.869.933,33/0,582024107 = 267,8 mi acoes), posicao de 30/04/2020, ex a partir de 04/05/2020. B3 (eventos_dinheiro): unico DIVIDENDO/JCP de PCAR com data com entre 04/2020 e 03/2021 e o de 30/04/2020 (0,582024107; 0,8789% do fechamento de R$ 66,22); proximo so em 05/05/2021. COTAHIST: dist_number da PCAR3 muda 162->163 so em 04/05/2020 (R$ 66,22 -> 66,20); pontas brutas 01/04/2020 R$ 63,95 (1.353.000 acoes, 8.950 negocios) e 30/06/2020 R$ 70,98 (1.659.700 acoes, 8.929 negocios), mercado 010. Yahoo: barra bruta = COTAHIST / 7,55232 (mediana; k=1 so a partir de 01/03/2021), fator de provento em 04/05/2020 = 1,063173 (adj 0,881196 -> 0,936863), equivalente a R$ 0,5210 na escala do Yahoo = R$ 3,9347 bruto, 6,76 vezes o aviso (6,32% do fechamento contra 0,88%); nao confere em nenhuma escala. Retorno do Yahoo 18,0047%; bruto 10,9930%. Serie B3 PCAR3.B3: segmento de ajuste 0 nas duas pontas, sem quebra na janela, unico evento DIVIDENDO 0,582024 em 04/05/2020; retorno adjusted_close 70,98/63,3879 - 1 = 11,977158%. Recalculo proprio: 70,98/63,95 x 66,22/(66,22-0,582024107) - 1 = 11,977158% (igual); convencao E03b (provento somado na saida) 11,9031%; bruto 10,9930%. Diferenca entre convencoes < 1 pp, todas longe dos 18,00% do Yahoo. apply_return_corrections(strict=True) sobre retornos_formacao.parquet (csv e parquet): linha aplicada com return 0,119772 e return_original 0,180047, tipo b3_series, provider PCAR3.SA, nenhuma outra linha alterada."
+  },
+  {
+   "id": "BR_CVM_014826|2020-12-31",
+   "veredito": "confirmado",
+   "decisao_final": "documental",
+   "valor_final": {
+    "return": 0.4252230656545479
+   },
+   "rotulo_final": "corrigido_documental",
+   "motivo": "Conferido de forma independente. Documentos: FR de 14/12/2020 (IPE 816022), FR conjunto de 31/12/2020 (819946), FR conjunto de 19/02/2021 (833669) e comunicado (833673) dizem uma acao ordinaria da Sendas para cada acao ordinaria do GPA (cisao parcial, sem relacao de substituicao), corte apos o pregao de 26/02/2021, PCAR3 'ex direito' e ASAI3 em negociacao a partir de 01/03/2021, liquidacao no Brasil em 03/03/2021. Todas as acoes do GPA eram ON apos a ligacao PN->ON de 02/03/2020 (PCAR3 e a ON, ISIN BRPCARACNOR3), entao a razao 1:1 vale para o instrumento da janela. Confirmacao independente na B3 (eventos_acoes): CIS RED CAP, ativo emitido BRASAIACNOR0 (ISIN da ASAI3 na COTAHIST), fator 100%, aprovado 31/12/2020, ultimo dia com direito 26/02/2021. COTAHIST: PCAR3 04/01/2021 R$ 75,09 (829.800 acoes, 6.278 negocios) e 31/03/2021 R$ 33,18 (8.195.900 acoes, 37.168 negocios); PCAR3 26/02/2021 R$ 83,00 e 01/03/2021 R$ 23,33 (dist_number 163->164, so ai); ASAI3 (BRASAIACNOR0) estreia 01/03/2021 R$ 71,40 (28.592 negocios) e 31/03/2021 R$ 73,84 (3.853 negocios, R$ 53,76 mi), dist_number 100 constante nos 23 pregoes de marco (primeiro DIVIDENDO ASAI3 com ex em 29/04/2021, depois da saida). Sem provento em dinheiro da PCAR3 com data com na janela (B3; os de 05/05/2021 sao posteriores). Yahoo: barra bruta antes de 01/03/2021 = COTAHIST/7,5523 (entrada 9,9426 contra 75,09; saida 33,18 sem escala), sem fator na cisao (adj 0,936863 constante na virada), logo +233,71% e artefato (a razao 33,18/9,9426 mistura duas escalas); o retorno bruto da COTAHIST e -55,81%. Recalculo proprio: (33,18 + 1 x 73,84)/75,09 - 1 = +42,5223% (regra do E02, ativo mantido ate a saida); 1o pregao (71,40) +39,2729%; reinvestido na ex (1 + 71,40/23,33) +79,4184%; formula do projeto g=P/(P_ant-D) daria ~+216% (inutilizavel: D=71,40 contra P_ant=83,00, e a soma ex-dia 23,33+71,40=94,73 supera o fechamento com direito em 14%, porque o GPA tambem recebeu a participacao no Exito pela cisao da Sendas). Convencao: a regra do E02 (reconstruir.py, LEIA_ME, verificacao independente E02 de 04/10/2026) avalia o ativo distribuido no fechamento da data de saida, e e a que esta aplicada na base v11.2: a linha PCAR3 2023-06-30 (EXCO32, -6,645%) em correcoes_v11_2.parquet usa exit_adjusted = 3,36 + 13,92. Os precedentes CSAN3/RLOG3 2014 e MRVE3/LOGG3 2018 NAO foram corrigidos no E02 (ficaram com a v9, convencao de fator do Yahoo; manter-ate-a-saida so como sensibilidade): o precedente aplicado da regra sao os 7 'corrigir' (PCAR3 2023, VAMO3, AZEV3, AXIA3, CYRE3, RENT3, GFSA3), todos casos em que o Yahoo ignorou ou aplicou fator errado, como aqui. Saida vs 1o pregao: muda 3,25 pp (42,52 vs 39,27), mesmo sinal e mesma ordem de grandeza, ambos a ~190 pp do Yahoo; a data de saida e preferivel porque e a riqueza efetiva da posicao no fechamento da saida (o 1o pregao equivale a vender a ASAI3 no dia 1 e deixar o caixa parado) e e a convencao ja aplicada na linha PCAR3 2023; nao ha vazamento (razao publicada em 14/12/2020, ASAI3 com 3.853 negocios na saida, retorno conhecido em 31/03/2021). apply_return_corrections(strict=True): linha aplicada com return 0,425223 e return_original 2,337142, tipo documental, PCAR3.SA, volumes positivos nas duas pontas, nenhuma outra linha alterada (csv e parquet)."
+  }
+ ]
+}

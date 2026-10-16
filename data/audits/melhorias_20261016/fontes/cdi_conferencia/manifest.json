@@ -1,0 +1,14 @@
+{
+  "obtained_at": "2026-10-16T14:57:09.739697+00:00",
+  "requests_this_run": 2,
+  "retries_this_run": [],
+  "files": {
+    "12_2025.json": "161d2fcdb7102e22ec73dce80dd75f79d5be1fe0318422f080dd0cda8f5db675",
+    "12_2026.json": "554bf02c96643eca76e4837de39b19810ea16411ee922418627bb88383d2eb97"
+  },
+  "source": "Banco Central do Brasil, SGS série 12",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.12/dados",
+  "rows": 440,
+  "first": "2025-01-02",
+  "last": "2026-10-01"
+}

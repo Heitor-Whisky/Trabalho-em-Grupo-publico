@@ -1,0 +1,38 @@
+{
+  "analytical_long.parquet": {
+    "rows": [
+      127750,
+      127750
+    ],
+    "same_schema": true,
+    "equal": true
+  },
+  "analytical_wide.parquet": {
+    "rows": [
+      875,
+      875
+    ],
+    "same_schema": true,
+    "equal": true
+  },
+  "integration_recipe_changes.parquet": {
+    "rows": [
+      24074,
+      24074
+    ],
+    "same_schema": true,
+    "equal": true
+  },
+  "integration_partitions": {
+    "files": 16,
+    "equal": true,
+    "same_names": true
+  },
+  "result": {
+    "observations": 875,
+    "variables": 146,
+    "rows": 127750
+  },
+  "code_sha256": "a4c9427360172315292c696a44d94ffc284e8281a97c0c945165175398a37930",
+  "all_equal": true
+}

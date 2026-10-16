@@ -1,0 +1,185 @@
+[
+  {
+    "url": "https://ri.cpfl.com.br/Download.aspx?Arquivo=tqtsPI2j%2FA7+YCs%2FiPE2Jw%3D%3D&linguagem=pt",
+    "arquivo": "fontes/CPFE3_CPFL_aviso_acionistas_dividendos_20250429.pdf",
+    "bytes": 81070,
+    "sha256": "ff4051b1520011c5d3900245a08d8afdcd966b256a3d3372b2f4b9dc5aa385d4",
+    "consultado_em": "2026-10-04T11:10:15Z",
+    "data_disponibilidade": "2025-04-29",
+    "descricao": "CPFL Energia - Aviso aos Acionistas de 29/04/2025 (site de RI; arquivo 'CPFL Energia_Aviso aos Acionistas_Dividendos_29 Abril de 2025.pdf'): R$ 2,794176750 por ON, posição 29/04/2025, ex 30/04/2025.",
+    "http": {
+      "content-type": "application/pdf",
+      "content-length": "81070",
+      "content-disposition": "inline; filename=\"CPFL Energia_Aviso aos Acionistas_Dividendos_29 Abril de 2025.pdf\"",
+      "status": 200,
+      "url_final": "https://ri.cpfl.com.br/Download.aspx?Arquivo=tqtsPI2j%2FA7+YCs%2FiPE2Jw%3D%3D&linguagem=pt"
+    },
+    "ticker": "CPFE3",
+    "tipo": "fonte_principal_auditoria_0410",
+    "base_data_disponibilidade": "data do documento (Campinas, 29/04/2025) = Data_Entrega do mesmo aviso no IPE/CVM (protocolo 018660IPE290420250143511397-27)",
+    "origem_url": "data/audits/revisao_periodos_v9_20261004/mercado/fontes_primarias.json"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1367234&numSequencia=891960&numVersao=1",
+    "arquivo": "fontes/CPFE3_RAD_IPE_1367234_aviso_acionistas_20250429.pdf",
+    "bytes": 193531,
+    "sha256": "d0852812af44d98811ff8eeb2c0819127544a795455153755b628a8e293b53e6",
+    "consultado_em": "2026-10-04T11:13:39Z",
+    "data_disponibilidade": "2025-04-29",
+    "descricao": "CPFL Energia - Aviso aos Acionistas de 29/04/2025 (RAD/CVM, IPE; versão PT+EN): dividendos R$ 3.219.602.566,81, R$ 2,794176750 por ON; posição 29/04/2025, ex 30/04/2025.",
+    "http": {
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=018660000101011.pdf",
+      "status": 200,
+      "url_final": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1367234&numSequencia=891960&numVersao=1"
+    },
+    "ticker": "CPFE3",
+    "tipo": "fonte_contemporanea_rad_cvm",
+    "base_data_disponibilidade": "Data_Entrega no IPE/CVM 2025 (Categoria 'Aviso aos Acionistas', Protocolo_Entrega '018660IPE290420250143511397-27', Data_Referencia 2025-04-29)"
+  },
+  {
+    "url": "https://ri.internationalmealcompany.com/Download.aspx?Arquivo=yIF2XpiO2Ppz1wjV24VowA%3D%3D&linguagem=pt",
+    "arquivo": "fontes/MEAL3_IMC_DFP_2018.pdf",
+    "bytes": 1848279,
+    "sha256": "abb03640eb5dcbde222773f6c90b1f78f170dcea8ed6dab8ebf229647ad18f58",
+    "consultado_em": "2026-10-04T11:10:16Z",
+    "data_disponibilidade": "2019-03-29",
+    "descricao": "IMC - DFP 31/12/2018 (formulário CVM, versão 1; site de RI, arquivo 'DFP 2018.pdf'): nota 35 Eventos Subsequentes, página impressa 88 de 98 (página 89 do PDF): redução de capital R$ 100.000 mil, pagamento em 08/02/2019 de R$ 0,6313917 por ação.",
+    "http": {
+      "content-type": "application/pdf",
+      "content-length": "1848279",
+      "content-disposition": "inline; filename=\"DFP 2018.pdf\"",
+      "status": 200,
+      "url_final": "https://ri.internationalmealcompany.com/Download.aspx?Arquivo=yIF2XpiO2Ppz1wjV24VowA%3D%3D&linguagem=pt"
+    },
+    "ticker": "MEAL3",
+    "tipo": "fonte_principal_auditoria_0410",
+    "base_data_disponibilidade": "recebimento da DFP 31/12/2018 na CVM (documento 81735, versão 1; documents_v10g); relatório dos auditores de 28/03/2019",
+    "origem_url": "data/audits/revisao_periodos_v9_20261004/mercado/fontes_primarias.json"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=661695&numSequencia=192109&numVersao=1",
+    "arquivo": "fontes/MEAL3_RAD_IPE_661695_comunicado_homologacao_reducao_capital_20190122.pdf",
+    "bytes": 991845,
+    "sha256": "6d93232f1de6c854b4b7e99cf2b5dd2497a8f9ac24c8941c483414326a085e00",
+    "consultado_em": "2026-10-04T11:13:39Z",
+    "data_disponibilidade": "2019-01-22",
+    "descricao": "IMC - Comunicado ao Mercado de 22/01/2019 (RAD/CVM, IPE): homologação da redução de capital de R$ 100 milhões sem cancelamento de ações; R$ 0,6328581 por ação (valor inicial); data de referência 28/01/2019, ex 29/01/2019, pagamento 08/02/2019.",
+    "http": {
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=023574000101011.pdf",
+      "status": 200,
+      "url_final": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=661695&numSequencia=192109&numVersao=1"
+    },
+    "ticker": "MEAL3",
+    "tipo": "fonte_contemporanea_rad_cvm",
+    "base_data_disponibilidade": "Data_Entrega no IPE/CVM 2019 (Categoria 'Comunicado ao Mercado', Protocolo_Entrega '023574IPE220120190104348712-11', Data_Referencia 2019-01-22)"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=662123&numSequencia=192429&numVersao=1",
+    "arquivo": "fontes/MEAL3_RAD_IPE_662123_comunicado_alteracao_preco_reducao_capital_20190128.pdf",
+    "bytes": 592915,
+    "sha256": "9ac427fd63fa452010e831563690bda1aaa2057c7f723d3dc8f1fec471f0e3b5",
+    "consultado_em": "2026-10-04T11:13:39Z",
+    "data_disponibilidade": "2019-01-28",
+    "descricao": "IMC - Comunicado ao Mercado de 28/01/2019 (RAD/CVM, IPE): valor por ação da restituição de capital atualizado para R$ 0,6313917 (antes R$ 0,6328581); prazos do comunicado de 22/01/2019 inalterados.",
+    "http": {
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=023574000101011.pdf",
+      "status": 200,
+      "url_final": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=662123&numSequencia=192429&numVersao=1"
+    },
+    "ticker": "MEAL3",
+    "tipo": "fonte_contemporanea_rad_cvm",
+    "base_data_disponibilidade": "Data_Entrega no IPE/CVM 2019 (Categoria 'Comunicado ao Mercado', Protocolo_Entrega '023574IPE280120190104349304-68', Data_Referencia 2019-01-28)"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=440454&numSequencia=0&numVersao=0",
+    "arquivo": "fontes/TAEE11_RAD_IPE_440454_aviso_acionistas_20140926.pdf",
+    "bytes": 200644,
+    "sha256": "32ca6a442226678cf5806a508afdf49e982cac97148acb39d86b9afa59b0d010",
+    "consultado_em": "2026-10-04T11:13:38Z",
+    "data_disponibilidade": "2014-09-26",
+    "descricao": "Taesa - Aviso aos Acionistas de 26/09/2014 (RAD/CVM, IPE): dividendos intercalares R$ 400 milhões, R$ 0,38703557725 por ação e R$ 1,16110673175 por Unit TAEE11; posição 26/09/2014, ex 29/09/2014, pagamento 06/10/2014.",
+    "http": {
+      "content-type": "text/html",
+      "content-disposition": "attachment; filename=020257000101010.pdf",
+      "status": 200,
+      "url_final": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=440454&numSequencia=0&numVersao=0"
+    },
+    "ticker": "TAEE11",
+    "tipo": "fonte_contemporanea_rad_cvm",
+    "base_data_disponibilidade": "Data_Entrega no IPE/CVM 2014 (Categoria 'Aviso aos Acionistas', Protocolo_Entrega '', Data_Referencia 2014-09-26)"
+  },
+  {
+    "url": "https://ri.taesa.com.br/wp-content/uploads/2019/03/TAEE11_DFs_2014_pt.pdf",
+    "arquivo": "fontes/TAEE11_Taesa_DFs_2014_pt.pdf",
+    "bytes": 2307702,
+    "sha256": "17d4f33a0bfda85e3d3b46a01ae0ed99dc5ac31eb3c1c4bb19e68c3046b0a263",
+    "consultado_em": "2026-10-04T11:10:19Z",
+    "data_disponibilidade": "2015-03-12",
+    "descricao": "Taesa - Demonstrações financeiras 2014 (site de RI): nota 18 p. 109 (dividendos intercalares aprovados 26/09/2014, R$ 400.000 mil, R$ 0,38703 por ação ON e PN, pagos 06/10/2014); capital e Units nas p. 105-107.",
+    "http": {
+      "content-type": "application/pdf",
+      "last-modified": "Thu, 14 Mar 2019 20:18:40 GMT",
+      "content-length": "2307702",
+      "status": 200,
+      "url_final": "https://ri.taesa.com.br/wp-content/uploads/2019/03/TAEE11_DFs_2014_pt.pdf"
+    },
+    "ticker": "TAEE11",
+    "tipo": "fonte_principal_auditoria_0410",
+    "base_data_disponibilidade": "recebimento da DFP 31/12/2014 na CVM (documento 44926, versão 1; documents_v10g); relatório dos auditores de 10/03/2015; a cópia do RI tem Last-Modified 14/03/2019 (data de upload no site, não de publicação)",
+    "origem_url": "data/audits/revisao_periodos_v9_20261004/mercado/fontes_primarias.json"
+  },
+  {
+    "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2014.zip",
+    "arquivo": "fontes/ipe_cia_aberta_2014.zip",
+    "bytes": 957778,
+    "sha256": "ec6ac4b2ef19cf69058a4a16fc64efd14bca6c40b50d1ae63ce5647c2ed208bd",
+    "consultado_em": "2026-10-04T11:12:33Z",
+    "data_disponibilidade": null,
+    "descricao": "CVM dados abertos - IPE (documentos eventuais) 2014: metadados com Data_Entrega, Protocolo e Link_Download do RAD; usado para localizar e datar os anúncios.",
+    "http": {
+      "content-type": "application/zip",
+      "content-length": "957778",
+      "last-modified": "Sun, 19 Sep 2021 23:25:42 GMT",
+      "status": 200,
+      "url_final": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2014.zip"
+    },
+    "tipo": "metadados"
+  },
+  {
+    "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2019.zip",
+    "arquivo": "fontes/ipe_cia_aberta_2019.zip",
+    "bytes": 1847419,
+    "sha256": "1ece808881dc17f09dfaaa5cd81ee5ff9f96cb705f23787f269ebce24450ee55",
+    "consultado_em": "2026-10-04T11:12:55Z",
+    "data_disponibilidade": null,
+    "descricao": "CVM dados abertos - IPE (documentos eventuais) 2019: metadados com Data_Entrega, Protocolo e Link_Download do RAD; usado para localizar e datar os anúncios.",
+    "http": {
+      "content-type": "application/zip",
+      "content-length": "1847419",
+      "last-modified": "Tue, 28 Jun 2022 02:32:33 GMT",
+      "status": 200,
+      "url_final": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2019.zip"
+    },
+    "tipo": "metadados"
+  },
+  {
+    "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2025.zip",
+    "arquivo": "fontes/ipe_cia_aberta_2025.zip",
+    "bytes": 2267896,
+    "sha256": "2a9f9eed8f21094855bca7d285a3252a154b2154c99a85bb3b9ecd352214f475",
+    "consultado_em": "2026-10-04T11:12:56Z",
+    "data_disponibilidade": null,
+    "descricao": "CVM dados abertos - IPE (documentos eventuais) 2025: metadados com Data_Entrega, Protocolo e Link_Download do RAD; usado para localizar e datar os anúncios.",
+    "http": {
+      "content-type": "application/zip",
+      "content-length": "2267896",
+      "last-modified": "Sun, 04 Oct 2026 10:01:28 GMT",
+      "status": 200,
+      "url_final": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2025.zip"
+    },
+    "tipo": "metadados"
+  }
+]

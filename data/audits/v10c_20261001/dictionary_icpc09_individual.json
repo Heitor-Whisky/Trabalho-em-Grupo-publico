@@ -1,0 +1,55 @@
+{
+ "version": "1.0-scale4-accents-estimated-v1-icpc09-individual-net-income",
+ "created_before_computation": true,
+ "policy": {
+  "regime": "consolidated_only_no_fallback",
+  "unit": "BRL normalized by round5, originals retained",
+  "sign": "as reported, no abs",
+  "hierarchy": "exact statement+code+documented account name; no subtotals added",
+  "periods": "exact calendar quarters; other fiscal patterns unavailable",
+  "temporal": "first stored original receipt per company/reference; history rebuilt at its cutoff; same-day no intraday inference",
+  "missing": "NULL with inherited reasons, never zero",
+  "negative": "preserved numerators; denominator and both averaged stock endpoints strictly positive",
+  "extremes": "flag ratios abs>10 for review, never exclude",
+  "source_definition": "https://dados.cvm.gov.br/dataset/cia_aberta-doc-itr",
+  "ratio_definition": "Research operational conventions, not CVM standardized ratios"
+ },
+ "accounts": [
+  {
+   "variable": "net_income_total",
+   "kind": "flow",
+   "statements": [
+    "DRE"
+   ],
+   "code": "3.11",
+   "names": [
+    "Lucro/Prejuízo Consolidado do Período",
+    "Lucro ou Prejuízo Líquido Consolidado do Período"
+   ],
+   "formula": "direct quarter or compatible cumulative difference; TTM=sum4",
+   "unit": "BRL",
+   "source": "https://dados.cvm.gov.br/dataset/cia_aberta-doc-itr",
+   "scope": "consolidated total",
+   "denominator": null,
+   "rules": "inherit global policy; no fallback to alternate code/description",
+   "description_equivalence": {
+    "id": "CELGPAR-104589-description-equivalence-20260919-3.11",
+    "version": "1",
+    "status": "validated",
+    "canonical_description": "Lucro/Prejuízo Consolidado do Período",
+    "aliases": [
+     "Lucro ou Prejuízo Líquido Consolidado do Período"
+    ],
+    "source_sha256": "1dc839967e6be4b26da97437aa81285dd17ea27964a5cc81c00b8c889ab3d958",
+    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=104589",
+    "available_date": "2021-05-19",
+    "reviewed_at": "2026-09-19",
+    "scope": "Somente equivalência semântica; não aprova continuidade entre documentos, não inventa participação não controladora ausente, não altera valores.",
+    "locator": "Formulário p13, anexo1 pp4/37; mesma conta, conceito e regime."
+   },
+   "description_normalization": "nfd_lower_accent_whitespace_v2"
+  }
+ ],
+ "ratios": [],
+ "source_mapping_revision": "continuity-complete-exact-layouts-v3"
+}
