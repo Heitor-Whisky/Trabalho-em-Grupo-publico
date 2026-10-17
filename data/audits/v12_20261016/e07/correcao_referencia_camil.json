@@ -1,0 +1,19 @@
+{
+ "document_key": "BR_CVM_024228|DFP|2024-02-28|1|136924",
+ "field": "reference_date",
+ "from": "2024-02-28",
+ "to": "2024-02-29",
+ "applies_to": [
+  "documents",
+  "candidate_accounts"
+ ],
+ "evidence_available_date": "2024-05-09",
+ "source": {
+  "uri": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=136924",
+  "local_file": "data\\audits\\revisao_v11_20261004\\evidencias\\E07_lucros_nulos\\fontes\\136924_anexo0.pdf",
+  "sha256": "cffeb7eaef7210af89fa45d26fd368dd8d6c007e35114271714a9c34e953c694",
+  "locator": "anexo0 (relatório da administração) p.1: 'exercícios findos em 29 de fevereiro de 2024 (\"2023\") e 28 de fevereiro de 2023'; p.13: 'demonstrações financeiras do exercício findo em 29 de fevereiro de 2024 foram auditadas'; anexo1 (notas) pp.1-6: 'Em 29 de fevereiro de 2024 e em 28 de fevereiro de 2023' (fim do exercício 29/02/2024, não 28/02/2024)",
+  "availability_basis": "Anexo incluído no pacote oficial do mesmo protocolo e versão; data de recebimento CVM (documents_v10g.filing_date)"
+ },
+ "reason": "O exercício da Camil terminou em 29/02/2024 (ano bissexto), como declaram o relatório e as notas do próprio DFP; o formulário traz 2024-02-28. A data de referência do documento e das suas linhas passa a 2024-02-29; os períodos das janelas mudam pelas regras de metadados."
+}

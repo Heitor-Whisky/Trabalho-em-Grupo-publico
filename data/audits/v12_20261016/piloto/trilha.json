@@ -1,0 +1,36 @@
+{
+ "pit": {
+  "A": {
+   "texto_da_trilha_mb": 6828.6,
+   "painel_longo_mb": 155.1,
+   "particoes_current_mb": 75.6
+  },
+  "B": {
+   "texto_da_trilha_mb": 5900.3,
+   "painel_longo_mb": 141.2,
+   "particoes_current_mb": 65.9
+  },
+  "reducao": {
+   "texto_da_trilha_mb": "14%",
+   "painel_longo_mb": "9%",
+   "particoes_current_mb": "13%"
+  }
+ },
+ "restated": {
+  "A": {
+   "texto_da_trilha_mb": 8998.4,
+   "painel_longo_mb": 199.3,
+   "particoes_current_mb": 102.5
+  },
+  "B": {
+   "texto_da_trilha_mb": 6523.6,
+   "painel_longo_mb": 154.2,
+   "particoes_current_mb": 73.3
+  },
+  "reducao": {
+   "texto_da_trilha_mb": "28%",
+   "painel_longo_mb": "23%",
+   "particoes_current_mb": "28%"
+  }
+ }
+}

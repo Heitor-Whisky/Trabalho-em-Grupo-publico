@@ -117,8 +117,38 @@ def _integrate_company(long_path, company, contract, destination):
     return changes
 
 
+def _company_frame(sources, company, renames, schema):
+    """One company's rows of the integrated long frame, built from the per-company stage files: the same rows, order,
+    columns and dtypes as filtering the concatenation of the whole stage files (``combined`` in integrate_analytical)."""
+    frames = []
+    for label, directory in sources.items():
+        path = Path(directory) / f'{company}.parquet'
+        if not path.exists():
+            continue
+        part = pl.read_parquet(path)
+        if label == 'current':
+            part = part.with_columns(pl.lit('current').alias('integration_source'))
+        else:
+            part = part.with_columns(pl.col('variable').alias('original_variable'), pl.col('variable').replace_strict(renames[label]).alias('variable'),
+                                     pl.lit(label).alias('integration_source'), pl.lit('preserved_legacy').alias('definition_kind'),
+                                     pl.concat_str(pl.lit(label + ':'), pl.col('variable')).alias('definition_id'))
+        frames.append(part)
+    frame = pl.concat(frames, how='diagonal_relaxed') if frames else pl.DataFrame()
+    missing = [pl.lit(None, dtype=t).alias(c) for c, t in schema.items() if c not in frame.columns]
+    return frame.with_columns(missing).select(list(schema)).cast(dict(schema))
+
+
+def _integrate_company_from_parts(sources, company, renames, schema, contract, destination):
+    """``_integrate_company`` reading the company's stage files instead of the integrated long file."""
+    from marketdata.services.analytical_contract import apply_contract_to_parquet
+    destination = Path(destination); temporary = destination.with_suffix('.partial.parquet')
+    _, changes = apply_contract_to_parquet(_company_frame(sources, company, renames, schema), contract, temporary)
+    replace_file(temporary, destination)
+    return changes
+
+
 def integrate_analytical(current, previous, long_output, wide_output, dependency_contract=None, workers=1, executor=None,
-                         memory_budget_gb=None, memory_factor=3.0):
+                         memory_budget_gb=None, memory_factor=3.0, company_sources=None):
     """Join observations only with matching cutoff/document; namespace collisions.
 
     previous is a mapping {external_scenario_label: parquet_path}. No values
@@ -128,6 +158,10 @@ def integrate_analytical(current, previous, long_output, wide_output, dependency
     ``executor`` pool (a ProcessPoolExecutor by default), optionally heaviest first within
     ``memory_budget_gb`` (estimated as ``memory_factor`` x the company's uncompressed rows).
     Results are assembled in company order, so outputs do not depend on the worker count.
+
+    ``company_sources`` (v12, with a dependency contract): {'current': <dir>, <label>: <dir>} folders of per-company stage
+    files. Each company's contract pass then reads its own files (same rows, columns and dtypes as the integrated frame),
+    and the intermediate long file is not written: only the final one, from the partitions.
     """
     keys=['company_id','reference_date'];contract=keys+['knowledge_date','observation_document','consolidated']
     inputs=[Path(current),*[Path(p) for p in previous.values()]]
@@ -151,7 +185,7 @@ def integrate_analytical(current, previous, long_output, wide_output, dependency
     if mainkeys.is_duplicated().any():raise ValueError('Current analytical key is not unique')
     observations=main.select(contract).unique().collect()
     if observations.select(keys).is_duplicated().any():raise ValueError('Current observation has inconsistent cutoffs/documents')
-    occupied=set(mainkeys['variable']);frames=[main.with_columns(pl.lit('current').alias('integration_source'))];catalog=[]
+    occupied=set(mainkeys['variable']);frames=[main.with_columns(pl.lit('current').alias('integration_source'))];catalog=[];renames={}
     for label,path in previous.items():
         old=pl.scan_parquet(path);oldkeys=old.select(*keys,'variable').collect()
         if any((c in old.collect_schema().names()) != (c in scope_present) for c in scope_fields):
@@ -164,7 +198,7 @@ def integrate_analytical(current, previous, long_output, wide_output, dependency
             raise ValueError('Previous observation cutoff/document/regime does not match current data')
         rename={v:(label+'__'+v if v in occupied else v) for v in set(oldkeys['variable'])}
         if len(set(rename.values()))!=len(rename) or set(rename.values())&occupied:raise ValueError('Analytical namespace collision')
-        occupied.update(rename.values())
+        occupied.update(rename.values());renames[label]=rename
         for oldname,newname in rename.items():catalog.append(dict(source=label,source_file=str(path),original_variable=oldname,variable=newname))
         old=old.with_columns(pl.col('variable').alias('original_variable'),pl.col('variable').replace_strict(rename).alias('variable'),
             pl.lit(label).alias('integration_source'),pl.lit('preserved_legacy').alias('definition_kind'),
@@ -173,22 +207,32 @@ def integrate_analytical(current, previous, long_output, wide_output, dependency
     combined=pl.concat(frames,how='diagonal_relaxed')
     for p in outputs:p.parent.mkdir(parents=True,exist_ok=True)
     companies=observations['company_id'].unique().sort().to_list()
-    temporary=outputs[0].with_suffix('.partial.parquet');_write_by_company(combined,companies,temporary);replace_file(temporary,outputs[0])
+    from_parts=bool(company_sources) and bool(dependency_contract)
+    if from_parts:
+        if set(company_sources)!={'current',*previous}:raise ValueError('company_sources must name current and every previous label')
+        schema=dict(combined.collect_schema())
+    else:
+        temporary=outputs[0].with_suffix('.partial.parquet');_write_by_company(combined,companies,temporary);replace_file(temporary,outputs[0])
     if dependency_contract:
         from marketdata.services.analytical_contract import apply_contract
         directory=outputs[0].parent/'integration_partitions'
         directory.mkdir(exist_ok=True)
         contract=str(dependency_contract) if isinstance(dependency_contract,(str,Path)) else dependency_contract
-        tasks=[(str(outputs[0]),company,contract,str(directory/(company+'.parquet'))) for company in companies]
+        sources={k:str(v) for k,v in (company_sources or {}).items()}
+        tasks=([(sources,company,renames,schema,contract,str(directory/(company+'.parquet'))) for company in companies] if from_parts
+               else [(str(outputs[0]),company,contract,str(directory/(company+'.parquet'))) for company in companies])
+        function=_integrate_company_from_parts if from_parts else _integrate_company
         if workers>1:
             from concurrent.futures import ProcessPoolExecutor
-            from marketdata.services.bounded_pool import run_bounded, parquet_uncompressed_gb_by
-            sizes=parquet_uncompressed_gb_by(outputs[0],'company_id') if memory_budget_gb is not None else None
+            from marketdata.services.bounded_pool import run_bounded, parquet_uncompressed_gb, parquet_uncompressed_gb_by
+            if memory_budget_gb is None:sizes=None
+            elif from_parts:sizes={c:sum(parquet_uncompressed_gb(Path(d)/f'{c}.parquet') for d in sources.values() if (Path(d)/f'{c}.parquet').exists()) for c in companies}
+            else:sizes=parquet_uncompressed_gb_by(outputs[0],'company_id')
             weights=[memory_factor*(sizes or {}).get(company,0.0) for company in companies] if sizes else None
             with (executor or ProcessPoolExecutor)(max_workers=workers) as pool:
-                done={task[1]:changes for task,changes in run_bounded(pool,_integrate_company,tasks,weights,memory_budget_gb if weights else None)}
+                done={task[1]:changes for task,changes in run_bounded(pool,function,tasks,weights,memory_budget_gb if weights else None)}
         else:
-            done={task[1]:_integrate_company(*task) for task in tasks}
+            done={task[1]:function(*task) for task in tasks}
         # Bounded pages: one company's lineage can exceed the 2 GiB Parquet page limit.
         receipts=[done[company] for company in companies];partitions=[directory/(company+'.parquet') for company in companies]
         temporary=outputs[0].with_suffix('.partial.parquet')

@@ -2,14 +2,14 @@
 from decimal import Decimal
 
 
-def configured_comparison_bound(cells, evidence, cutoff, rows=(), settings=None):
+def configured_comparison_bound(cells, evidence, cutoff, rows=(), settings=None, ordered=False):
     """Opt-in research allowance, distinct from documented printing precision.
 
     One comparison receives at most N units of its coarsest source scale, not
     N per operand. Source values remain unchanged. This convention cannot waive
     dimensions, missing components, quality restrictions or late publication.
     """
-    bound, reason, sources = comparison_bound(cells, evidence, cutoff)
+    bound, reason, sources = comparison_bound(cells, evidence, cutoff, ordered=ordered)
     policy = settings or {}
     if not policy:
         return bound, reason, sources
@@ -136,7 +136,7 @@ def _derived_linear_bound(cell,evidence,cutoff):
     return bound,sources
 
 
-def comparison_bound(cells, evidence, cutoff):
+def comparison_bound(cells, evidence, cutoff, ordered=False):
     """Triangle bound for reported - current YTD + preceding YTD.
 
     Evidence is keyed by canonical row ID, hence version-specific. Each quantum
@@ -151,7 +151,8 @@ def comparison_bound(cells, evidence, cutoff):
         linear=_derived_linear_bound(cell,evidence,cutoff)
         if linear is not None:
             bounds.append(linear[0]);sources.extend(linear[1]);continue
-        entries = [evidence.get(origin) for origin in cell.origins]
+        # ordered (v12, deterministic_basis): the first failing origin, hence the reason text, must not follow the hash order
+        entries = [evidence.get(origin) for origin in (sorted(cell.origins) if ordered else cell.origins)]
         if not entries or any(not e for e in entries):
             return None, 'precision_not_documented', []
         quanta = set()

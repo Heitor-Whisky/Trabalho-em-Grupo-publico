@@ -1,6 +1,7 @@
 """Explicit scope inheritance from the known document inventory, not account gaps."""
 import hashlib
 import json
+from collections import defaultdict
 from datetime import date
 from pathlib import Path
 
@@ -29,6 +30,25 @@ class ScopePolicy:
                 or len({a['document_key'] for a in absence}) != len(absence)):
             raise ValueError('documented_consolidated_absence: unique document_key and evidence_available_date (YYYY-MM-DD) required')
         self.documented_absence = {a['document_key']: a['evidence_available_date'] for a in absence}
+        # v12 (operand level, revision v11 theme E06): documents whose consolidated comparative windows are zero-filled
+        # templates, with the individual of the same document documented as equivalent (no subsidiaries in that window).
+        # In the listed windows only, a consolidated observation reads the individual rows of the same document in place
+        # of the restricted consolidated ones, labeled scope_operand_individual_equivalent. Absent key: nothing changes.
+        operands = self.settings.get('operand_level_individual_equivalent', [])
+        def window_ok(w):
+            return (isinstance(w, dict) and _iso_date(w.get('end_date')) and (w.get('start_date') is None or _iso_date(w['start_date']))
+                    and isinstance(w.get('exercise_order'), str) and isinstance(w.get('statements'), str)
+                    and all(part.split(':')[0] for part in w['statements'].split(',')))
+        if (not isinstance(operands, list) or any(not isinstance(o, dict) or not o.get('document_key') or not o.get('company_id')
+                or not _iso_date(o.get('evidence_available_date')) or o.get('equivalence') != 'equivalente'
+                or not isinstance(o.get('restricted_windows'), list) or not o['restricted_windows']
+                or not all(window_ok(w) for w in o['restricted_windows']) for o in operands)
+                or len({o['document_key'] for o in operands}) != len(operands)):
+            raise ValueError('operand_level_individual_equivalent: unique document_key, company_id, evidence_available_date, '
+                             "equivalence 'equivalente' and restricted_windows (exercise_order, start_date, end_date, statements) required")
+        self.operand_equivalents = {o['document_key']: {**o, 'windows': [
+            {**w, 'statement_types': frozenset(part.split(':')[0] for part in w['statements'].split(','))} for w in o['restricted_windows']]}
+            for o in operands}
         self.digest = hashlib.sha256(json.dumps(self.settings, sort_keys=True).encode()).hexdigest()
 
     @classmethod
@@ -74,6 +94,65 @@ class ScopePolicy:
                     reason='no_consolidated_in_known_inventory_individual_inherited',
                     hypothesis='absence_of_consolidated_assumed_absence_of_subsidiaries')
         return resolution
+
+
+    def substitute_operands(self, rows, cutoff):
+        """Rows of a consolidated observation with the listed windows read from the individual of the same document.
+
+        Per (document, window) known at the cutoff: the consolidated rows are dropped and each individual row gets a
+        consolidated copy (same canonical_id, so lineage and precision evidence point to the published individual row)
+        carrying ``scope_operand_equivalence``. A window whose consolidated rows hold an available non-zero value, or that
+        has no individual row, is left untouched and logged as refused. Original individual rows are kept.
+        """
+        known = {k: e for k, e in self.operand_equivalents.items() if cutoff and e['evidence_available_date'] <= cutoff}
+        if not known:
+            return rows, []
+        def window(r):
+            entry = known.get(r.get('document_key'))
+            if entry is None or type(r.get('consolidated')) is not bool:
+                return None
+            for i, w in enumerate(entry['windows']):
+                if (r.get('end_date') == w['end_date'] and r.get('start_date') == w['start_date']
+                        and r.get('statement_type') in w['statement_types'] and r.get('exercise_order') == w['exercise_order']):
+                    return i
+            return None
+        groups = defaultdict(lambda: {True: [], False: []})
+        located = []
+        for r in rows:
+            i = window(r)
+            located.append(i)
+            if i is not None:
+                groups[(r['document_key'], i)][r['consolidated']].append(r)
+        accepted, log = {}, []
+        for (key, i), part in sorted(groups.items()):
+            entry = known[key]
+            w = {k: entry['windows'][i][k] for k in ('exercise_order', 'start_date', 'end_date', 'statements')}
+            live = sorted(r['canonical_id'] for r in part[True] if r.get('quality_status') == 'available'
+                          and r.get('analytic_value') is not None and r['analytic_value'] != 0)
+            if live or not part[False]:
+                log.append({'document_key': key, 'window': w, 'status': 'refused',
+                            'reason': 'consolidated_window_has_available_nonzero_value' if live else 'individual_window_absent',
+                            **({'consolidated_origins': live} if live else {})})
+                continue
+            accepted[(key, i)] = {'hypothesis': 'scope_operand_individual_equivalent', 'policy_version': self.settings['version'],
+                'policy_sha256': self.digest, 'document_key': key, 'window': w, 'source_consolidated': False,
+                'evidence_available_date': entry['evidence_available_date'], 'basis': entry.get('basis'),
+                'comparability_alert': entry.get('comparability_alert'),
+                'source_url': (entry.get('evidence') or {}).get('source_url'), 'source_sha256': (entry.get('evidence') or {}).get('source_sha256'),
+                'not_performed': ['consolidated_statement_for_the_window', 'independent_proof_of_absence_of_subsidiaries_beyond_the_listed_evidence']}
+            log.append({'document_key': key, 'window': w, 'status': 'substituted',
+                        'replaced_consolidated': len(part[True]), 'individual_rows': len(part[False])})
+        if not accepted:
+            return rows, log
+        output = []
+        for r, i in zip(rows, located):
+            evidence = accepted.get((r.get('document_key'), i)) if i is not None else None
+            if evidence is None:
+                output.append(r)
+            elif r['consolidated'] is False:
+                output.append(r)
+                output.append({**r, 'consolidated': True, 'scope_operand_equivalence': evidence})
+        return output, log
 
 
 def scope_result_metadata(engine):

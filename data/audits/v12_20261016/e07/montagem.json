@@ -1,0 +1,1797 @@
+{
+ "entradas": {
+  "data\\audits\\v11_20261004\\documentary_control_rules_v3.json": "27ad9186aed4a14378e7b8141584bc2b66408abaefe226f82b2ab4895c0f7c89",
+  "data\\audits\\v11_20261004\\documentary_metadata_v3.json": "95394046179c7c1d72e68668a96e247bbbaad0edfb48e6454fd10945c3dcb1cc",
+  "data\\audits\\revisao_v11_20261004\\evidencias\\E07_lucros_nulos\\fontes\\109865_anexo1.pdf": "6bc78e4ba5dcbd829ea0492c4fbb35671be0fe47aeb941be770ef26ac17f2963",
+  "data\\audits\\revisao_v11_20261004\\evidencias\\E07_lucros_nulos\\regras_propostas.json": "906f4b401bff432495960ffa35af3114f05303e5614bff817a4bf70d0a1d46ef"
+ },
+ "saidas": {
+  "regras_controle_e07_v12.json": "ba016977ce46b9307ef8a4d8297457cfa010ec395eae4de959ce0d92f3d63433",
+  "documentary_metadata_v4.json": "81166c4253fcf51be729ceca46dea02583e128a314f2dd693d622c51210d3553",
+  "correcao_referencia_camil.json": "65aee41c8599159df112db2a07cbfb3d86bb0dc637c5d811c61f3776190d98c0"
+ },
+ "cemig_regras": 4,
+ "camil_linhas_fim_2024_02_28": 52,
+ "camil_regras_novas": 22,
+ "e2_regras": 408,
+ "e2_por_status": {
+  "redatada": 197,
+  "mantida": 211
+ },
+ "e2_redatadas": [
+  {
+   "rule_id": "dfp-annual-start-f01936049bdf7a9817e0",
+   "document_key": "BR_CVM_023485|DFP|2017-12-31|3|72680",
+   "status": "redatada",
+   "antes": "2018-11-08",
+   "depois": "2018-03-26",
+   "documento_9m": "BR_CVM_023485|ITR|2017-09-30|1|69588",
+   "receita_9m": "4354227000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-d20be1c7aacad689f383",
+   "document_key": "BR_CVM_016101|DFP|2017-12-31|2|72149",
+   "status": "redatada",
+   "antes": "2018-11-08",
+   "depois": "2018-03-09",
+   "documento_9m": "BR_CVM_016101|ITR|2017-09-30|1|69655",
+   "receita_9m": "444117000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-3944339864b99fbd7baf",
+   "document_key": "BR_CVM_011975|DFP|2019-12-31|1|94285",
+   "status": "redatada",
+   "antes": "2020-11-16",
+   "depois": "2020-06-26",
+   "documento_9m": "BR_CVM_011975|ITR|2019-09-30|2|94315",
+   "receita_9m": "587000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-a6db70fcbf2e035e875f",
+   "document_key": "BR_CVM_011975|DFP|2019-12-31|1|94285",
+   "status": "redatada",
+   "antes": "2020-11-16",
+   "depois": "2020-06-26",
+   "documento_9m": "BR_CVM_011975|ITR|2019-09-30|2|94315",
+   "receita_9m": "587000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-9ba2625871fa6103cc92",
+   "document_key": "BR_CVM_020451|DFP|2017-12-31|2|72315",
+   "status": "redatada",
+   "antes": "2018-11-07",
+   "depois": "2018-03-15",
+   "documento_9m": "BR_CVM_020451|ITR|2017-09-30|1|69623",
+   "receita_9m": "216761000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-0997729616c08869969e",
+   "document_key": "BR_CVM_015458|DFP|2016-12-31|1|63520",
+   "status": "redatada",
+   "antes": "2017-11-20",
+   "depois": "2017-03-24",
+   "documento_9m": "BR_CVM_015458|ITR|2016-09-30|1|61407",
+   "receita_9m": "116178000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-7254d7cd3433ec8e33d4",
+   "document_key": "BR_CVM_014664|DFP|2018-12-31|2|81565",
+   "status": "redatada",
+   "antes": "2019-11-13",
+   "depois": "2019-03-27",
+   "documento_9m": "BR_CVM_014664|ITR|2018-09-30|2|79178",
+   "receita_9m": "522318000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-e39d9c99da5e71847309",
+   "document_key": "BR_CVM_016101|DFP|2017-12-31|2|72149",
+   "status": "redatada",
+   "antes": "2018-11-08",
+   "depois": "2018-03-09",
+   "documento_9m": "BR_CVM_016101|ITR|2017-09-30|1|69655",
+   "receita_9m": "327706000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-85d80d6db5ac777cee1b",
+   "document_key": "BR_CVM_015458|DFP|2016-12-31|1|63520",
+   "status": "redatada",
+   "antes": "2017-11-20",
+   "depois": "2017-03-24",
+   "documento_9m": "BR_CVM_015458|ITR|2016-09-30|1|61407",
+   "receita_9m": "62799000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-971a11a91e6b53917f0d",
+   "document_key": "BR_CVM_011975|DFP|2018-12-31|1|87187",
+   "status": "redatada",
+   "antes": "2020-06-26",
+   "depois": "2019-09-06",
+   "documento_9m": "BR_CVM_011975|ITR|2018-09-30|1|87181",
+   "receita_9m": "20473000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-e2883c35ff978e94cb7c",
+   "document_key": "BR_CVM_016101|DFP|2017-12-31|2|72149",
+   "status": "redatada",
+   "antes": "2018-11-08",
+   "depois": "2018-03-09",
+   "documento_9m": "BR_CVM_016101|ITR|2017-09-30|1|69655",
+   "receita_9m": "444117000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-486913fae5cc808042be",
+   "document_key": "BR_CVM_011975|DFP|2019-12-31|1|94285",
+   "status": "redatada",
+   "antes": "2020-11-16",
+   "depois": "2020-06-26",
+   "documento_9m": "BR_CVM_011975|ITR|2019-09-30|2|94315",
+   "receita_9m": "1327000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-177f396851c0c55e8405",
+   "document_key": "BR_CVM_020451|DFP|2017-12-31|2|72315",
+   "status": "redatada",
+   "antes": "2018-11-07",
+   "depois": "2018-03-15",
+   "documento_9m": "BR_CVM_020451|ITR|2017-09-30|1|69623",
+   "receita_9m": "5270000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-ebe33244c5dccd933576",
+   "document_key": "BR_CVM_016101|DFP|2017-12-31|2|72149",
+   "status": "redatada",
+   "antes": "2018-11-08",
+   "depois": "2018-03-09",
+   "documento_9m": "BR_CVM_016101|ITR|2017-09-30|1|69655",
+   "receita_9m": "327706000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-a698c65c0853f6057248",
+   "document_key": "BR_CVM_016101|DFP|2017-12-31|2|72149",
+   "status": "redatada",
+   "antes": "2018-11-08",
+   "depois": "2018-03-09",
+   "documento_9m": "BR_CVM_016101|ITR|2017-09-30|1|69655",
+   "receita_9m": "444117000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-cbe1ca2fa58a5caeba5d",
+   "document_key": "BR_CVM_015458|DFP|2016-12-31|1|63520",
+   "status": "redatada",
+   "antes": "2017-11-20",
+   "depois": "2017-03-24",
+   "documento_9m": "BR_CVM_015458|ITR|2016-09-30|1|61407",
+   "receita_9m": "62799000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-6f6589fc18066533a498",
+   "document_key": "BR_CVM_014664|DFP|2018-12-31|2|81565",
+   "status": "redatada",
+   "antes": "2019-11-13",
+   "depois": "2019-03-27",
+   "documento_9m": "BR_CVM_014664|ITR|2018-09-30|2|79178",
+   "receita_9m": "522318000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-eb1bbe2e4a5d5c96d40a",
+   "document_key": "BR_CVM_011975|DFP|2018-12-31|1|87187",
+   "status": "redatada",
+   "antes": "2020-06-26",
+   "depois": "2019-09-06",
+   "documento_9m": "BR_CVM_011975|ITR|2018-09-30|1|87181",
+   "receita_9m": "20473000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-ea4a3d28146b6b080faf",
+   "document_key": "BR_CVM_011975|DFP|2019-12-31|1|94285",
+   "status": "redatada",
+   "antes": "2020-11-16",
+   "depois": "2020-06-26",
+   "documento_9m": "BR_CVM_011975|ITR|2019-09-30|2|94315",
+   "receita_9m": "587000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-f6a08a4fa195ef05c85d",
+   "document_key": "BR_CVM_011975|DFP|2019-12-31|1|94285",
+   "status": "redatada",
+   "antes": "2020-11-16",
+   "depois": "2020-06-26",
+   "documento_9m": "BR_CVM_011975|ITR|2019-09-30|2|94315",
+   "receita_9m": "587000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-5b7de2b93a95bf86ee8d",
+   "document_key": "BR_CVM_015458|DFP|2016-12-31|1|63520",
+   "status": "redatada",
+   "antes": "2017-11-20",
+   "depois": "2017-03-24",
+   "documento_9m": "BR_CVM_015458|ITR|2016-09-30|1|61407",
+   "receita_9m": "62799000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-d26ae6d900093d229850",
+   "document_key": "BR_CVM_016101|DFP|2017-12-31|2|72149",
+   "status": "redatada",
+   "antes": "2018-11-08",
+   "depois": "2018-03-09",
+   "documento_9m": "BR_CVM_016101|ITR|2017-09-30|1|69655",
+   "receita_9m": "444117000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-ab70daf2e35c84c19143",
+   "document_key": "BR_CVM_020451|DFP|2017-12-31|2|72315",
+   "status": "redatada",
+   "antes": "2018-11-07",
+   "depois": "2018-03-15",
+   "documento_9m": "BR_CVM_020451|ITR|2017-09-30|1|69623",
+   "receita_9m": "216761000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-785dc2c2d188e1d68f18",
+   "document_key": "BR_CVM_011975|DFP|2018-12-31|1|87187",
+   "status": "redatada",
+   "antes": "2020-06-26",
+   "depois": "2019-09-06",
+   "documento_9m": "BR_CVM_011975|ITR|2018-09-30|1|87181",
+   "receita_9m": "47832000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-45328ed6bdc32587ff21",
+   "document_key": "BR_CVM_011975|DFP|2018-12-31|1|87187",
+   "status": "redatada",
+   "antes": "2020-06-26",
+   "depois": "2019-09-06",
+   "documento_9m": "BR_CVM_011975|ITR|2018-09-30|1|87181",
+   "receita_9m": "20473000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-6af063c50d83cfd1bc80",
+   "document_key": "BR_CVM_014664|DFP|2018-12-31|2|81565",
+   "status": "redatada",
+   "antes": "2019-11-13",
+   "depois": "2019-03-27",
+   "documento_9m": "BR_CVM_014664|ITR|2018-09-30|2|79178",
+   "receita_9m": "696081000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-fdc2a101b1223e63bcd9",
+   "document_key": "BR_CVM_011975|DFP|2018-12-31|1|87187",
+   "status": "redatada",
+   "antes": "2020-06-26",
+   "depois": "2019-09-06",
+   "documento_9m": "BR_CVM_011975|ITR|2018-09-30|1|87181",
+   "receita_9m": "47832000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-b4a4cb66243a0b7c2474",
+   "document_key": "BR_CVM_011975|DFP|2019-12-31|1|94285",
+   "status": "redatada",
+   "antes": "2020-11-16",
+   "depois": "2020-06-26",
+   "documento_9m": "BR_CVM_011975|ITR|2019-09-30|2|94315",
+   "receita_9m": "587000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-a64d41cccc61aa285e22",
+   "document_key": "BR_CVM_020451|DFP|2017-12-31|2|72315",
+   "status": "redatada",
+   "antes": "2018-11-07",
+   "depois": "2018-03-15",
+   "documento_9m": "BR_CVM_020451|ITR|2017-09-30|1|69623",
+   "receita_9m": "5270000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-e39371f13377d0cc833a",
+   "document_key": "BR_CVM_014664|DFP|2018-12-31|2|81565",
+   "status": "redatada",
+   "antes": "2019-11-13",
+   "depois": "2019-03-27",
+   "documento_9m": "BR_CVM_014664|ITR|2018-09-30|2|79178",
+   "receita_9m": "696081000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-323fb38fb8186909afa5",
+   "document_key": "BR_CVM_011975|DFP|2018-12-31|1|87187",
+   "status": "redatada",
+   "antes": "2020-06-26",
+   "depois": "2019-09-06",
+   "documento_9m": "BR_CVM_011975|ITR|2018-09-30|1|87181",
+   "receita_9m": "47832000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-f83046349f101aa85df7",
+   "document_key": "BR_CVM_020451|DFP|2017-12-31|2|72315",
+   "status": "redatada",
+   "antes": "2018-11-07",
+   "depois": "2018-03-15",
+   "documento_9m": "BR_CVM_020451|ITR|2017-09-30|1|69623",
+   "receita_9m": "216761000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-6bd836b40428e946828a",
+   "document_key": "BR_CVM_011975|DFP|2019-12-31|1|94285",
+   "status": "redatada",
+   "antes": "2020-11-16",
+   "depois": "2020-06-26",
+   "documento_9m": "BR_CVM_011975|ITR|2019-09-30|2|94315",
+   "receita_9m": "1327000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-1b613cac68f2ac4bb2c1",
+   "document_key": "BR_CVM_015458|DFP|2016-12-31|1|63520",
+   "status": "redatada",
+   "antes": "2017-11-20",
+   "depois": "2017-03-24",
+   "documento_9m": "BR_CVM_015458|ITR|2016-09-30|1|61407",
+   "receita_9m": "116178000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-d1da3b682f372f3e73de",
+   "document_key": "BR_CVM_011975|DFP|2018-12-31|1|87187",
+   "status": "redatada",
+   "antes": "2020-06-26",
+   "depois": "2019-09-06",
+   "documento_9m": "BR_CVM_011975|ITR|2018-09-30|1|87181",
+   "receita_9m": "47832000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-d038749325e555a2b676",
+   "document_key": "BR_CVM_020451|DFP|2017-12-31|2|72315",
+   "status": "redatada",
+   "antes": "2018-11-07",
+   "depois": "2018-03-15",
+   "documento_9m": "BR_CVM_020451|ITR|2017-09-30|1|69623",
+   "receita_9m": "216761000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-5a4b9c5f9a93b715837f",
+   "document_key": "BR_CVM_014664|DFP|2018-12-31|2|81565",
+   "status": "redatada",
+   "antes": "2019-11-13",
+   "depois": "2019-03-27",
+   "documento_9m": "BR_CVM_014664|ITR|2018-09-30|2|79178",
+   "receita_9m": "696081000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-aad4653508ff368a31c9",
+   "document_key": "BR_CVM_011975|DFP|2019-12-31|1|94285",
+   "status": "redatada",
+   "antes": "2020-11-16",
+   "depois": "2020-06-26",
+   "documento_9m": "BR_CVM_011975|ITR|2019-09-30|2|94315",
+   "receita_9m": "587000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-29557477a38dc5a3f907",
+   "document_key": "BR_CVM_015458|DFP|2016-12-31|1|63520",
+   "status": "redatada",
+   "antes": "2017-11-20",
+   "depois": "2017-03-24",
+   "documento_9m": "BR_CVM_015458|ITR|2016-09-30|1|61407",
+   "receita_9m": "116178000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-79e8b1668d398af76abd",
+   "document_key": "BR_CVM_011975|DFP|2019-12-31|1|94285",
+   "status": "redatada",
+   "antes": "2020-11-16",
+   "depois": "2020-06-26",
+   "documento_9m": "BR_CVM_011975|ITR|2019-09-30|2|94315",
+   "receita_9m": "1327000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-8d74c3aa57562d857404",
+   "document_key": "BR_CVM_014664|DFP|2018-12-31|2|81565",
+   "status": "redatada",
+   "antes": "2019-11-13",
+   "depois": "2019-03-27",
+   "documento_9m": "BR_CVM_014664|ITR|2018-09-30|2|79178",
+   "receita_9m": "522318000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-73671a10dba437791631",
+   "document_key": "BR_CVM_014664|DFP|2018-12-31|2|81565",
+   "status": "redatada",
+   "antes": "2019-11-13",
+   "depois": "2019-03-27",
+   "documento_9m": "BR_CVM_014664|ITR|2018-09-30|2|79178",
+   "receita_9m": "696081000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-ec501ad2e4eadf4e13ff",
+   "document_key": "BR_CVM_023485|DFP|2017-12-31|3|72680",
+   "status": "redatada",
+   "antes": "2018-11-08",
+   "depois": "2018-03-26",
+   "documento_9m": "BR_CVM_023485|ITR|2017-09-30|1|69588",
+   "receita_9m": "4354227000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-550bb978309315a62937",
+   "document_key": "BR_CVM_011975|DFP|2019-12-31|1|94285",
+   "status": "redatada",
+   "antes": "2020-11-16",
+   "depois": "2020-06-26",
+   "documento_9m": "BR_CVM_011975|ITR|2019-09-30|2|94315",
+   "receita_9m": "1327000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-6f1310f18f92b20a34ef",
+   "document_key": "BR_CVM_020451|DFP|2017-12-31|2|72315",
+   "status": "redatada",
+   "antes": "2018-11-07",
+   "depois": "2018-03-15",
+   "documento_9m": "BR_CVM_020451|ITR|2017-09-30|1|69623",
+   "receita_9m": "5270000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-c3dc7ca8def0e0bd7009",
+   "document_key": "BR_CVM_011975|DFP|2018-12-31|1|87187",
+   "status": "redatada",
+   "antes": "2020-06-26",
+   "depois": "2019-09-06",
+   "documento_9m": "BR_CVM_011975|ITR|2018-09-30|1|87181",
+   "receita_9m": "47832000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-55dffe9870c3ba52b83e",
+   "document_key": "BR_CVM_011975|DFP|2018-12-31|1|87187",
+   "status": "redatada",
+   "antes": "2020-06-26",
+   "depois": "2019-09-06",
+   "documento_9m": "BR_CVM_011975|ITR|2018-09-30|1|87181",
+   "receita_9m": "20473000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-e554ef3993c993f6c61e",
+   "document_key": "BR_CVM_016101|DFP|2017-12-31|2|72149",
+   "status": "redatada",
+   "antes": "2018-11-08",
+   "depois": "2018-03-09",
+   "documento_9m": "BR_CVM_016101|ITR|2017-09-30|1|69655",
+   "receita_9m": "444117000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-67abb5312e4c76ce5657",
+   "document_key": "BR_CVM_015458|DFP|2016-12-31|1|63520",
+   "status": "redatada",
+   "antes": "2017-11-20",
+   "depois": "2017-03-24",
+   "documento_9m": "BR_CVM_015458|ITR|2016-09-30|1|61407",
+   "receita_9m": "116178000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-5fdaa7da5bc5d7b613ac",
+   "document_key": "BR_CVM_015458|DFP|2016-12-31|1|63520",
+   "status": "redatada",
+   "antes": "2017-11-20",
+   "depois": "2017-03-24",
+   "documento_9m": "BR_CVM_015458|ITR|2016-09-30|1|61407",
+   "receita_9m": "116178000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-ebfa9e2c4c78f089de5f",
+   "document_key": "BR_CVM_020451|DFP|2017-12-31|2|72315",
+   "status": "redatada",
+   "antes": "2018-11-07",
+   "depois": "2018-03-15",
+   "documento_9m": "BR_CVM_020451|ITR|2017-09-30|1|69623",
+   "receita_9m": "216761000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-93851bce046e9c8b2216",
+   "document_key": "BR_CVM_020451|DFP|2017-12-31|2|72315",
+   "status": "redatada",
+   "antes": "2018-11-07",
+   "depois": "2018-03-15",
+   "documento_9m": "BR_CVM_020451|ITR|2017-09-30|1|69623",
+   "receita_9m": "216761000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-f8846fcbce538e1af7c5",
+   "document_key": "BR_CVM_011975|DFP|2018-12-31|1|87187",
+   "status": "redatada",
+   "antes": "2020-06-26",
+   "depois": "2019-09-06",
+   "documento_9m": "BR_CVM_011975|ITR|2018-09-30|1|87181",
+   "receita_9m": "20473000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-9148e45fb0146b43455c",
+   "document_key": "BR_CVM_016101|DFP|2017-12-31|2|72149",
+   "status": "redatada",
+   "antes": "2018-11-08",
+   "depois": "2018-03-09",
+   "documento_9m": "BR_CVM_016101|ITR|2017-09-30|1|69655",
+   "receita_9m": "444117000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-61c676bb5536f8f155bd",
+   "document_key": "BR_CVM_016101|DFP|2017-12-31|2|72149",
+   "status": "redatada",
+   "antes": "2018-11-08",
+   "depois": "2018-03-09",
+   "documento_9m": "BR_CVM_016101|ITR|2017-09-30|1|69655",
+   "receita_9m": "327706000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-f39df423a3e8ce922e60",
+   "document_key": "BR_CVM_016101|DFP|2017-12-31|2|72149",
+   "status": "redatada",
+   "antes": "2018-11-08",
+   "depois": "2018-03-09",
+   "documento_9m": "BR_CVM_016101|ITR|2017-09-30|1|69655",
+   "receita_9m": "327706000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-136b4ecd0ed0ca5cfce9",
+   "document_key": "BR_CVM_020451|DFP|2017-12-31|2|72315",
+   "status": "redatada",
+   "antes": "2018-11-07",
+   "depois": "2018-03-15",
+   "documento_9m": "BR_CVM_020451|ITR|2017-09-30|1|69623",
+   "receita_9m": "5270000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-991afaff599ee4868824",
+   "document_key": "BR_CVM_014664|DFP|2018-12-31|2|81565",
+   "status": "redatada",
+   "antes": "2019-11-13",
+   "depois": "2019-03-27",
+   "documento_9m": "BR_CVM_014664|ITR|2018-09-30|2|79178",
+   "receita_9m": "522318000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-517eca640abe8daaced1",
+   "document_key": "BR_CVM_014664|DFP|2018-12-31|2|81565",
+   "status": "redatada",
+   "antes": "2019-11-13",
+   "depois": "2019-03-27",
+   "documento_9m": "BR_CVM_014664|ITR|2018-09-30|2|79178",
+   "receita_9m": "522318000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-e7ef3f7c14424af85b36",
+   "document_key": "BR_CVM_016101|DFP|2017-12-31|2|72149",
+   "status": "redatada",
+   "antes": "2018-11-08",
+   "depois": "2018-03-09",
+   "documento_9m": "BR_CVM_016101|ITR|2017-09-30|1|69655",
+   "receita_9m": "444117000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-a6ef3ccfad772e5511ef",
+   "document_key": "BR_CVM_015458|DFP|2016-12-31|1|63520",
+   "status": "redatada",
+   "antes": "2017-11-20",
+   "depois": "2017-03-24",
+   "documento_9m": "BR_CVM_015458|ITR|2016-09-30|1|61407",
+   "receita_9m": "62799000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-7959f5c9ca0b7e9bb4fe",
+   "document_key": "BR_CVM_020451|DFP|2017-12-31|2|72315",
+   "status": "redatada",
+   "antes": "2018-11-07",
+   "depois": "2018-03-15",
+   "documento_9m": "BR_CVM_020451|ITR|2017-09-30|1|69623",
+   "receita_9m": "5270000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-8ab4bf0524ec8616fd56",
+   "document_key": "BR_CVM_016101|DFP|2017-12-31|2|72149",
+   "status": "redatada",
+   "antes": "2018-11-08",
+   "depois": "2018-03-09",
+   "documento_9m": "BR_CVM_016101|ITR|2017-09-30|1|69655",
+   "receita_9m": "327706000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-2258e2bdd322a0fc41d5",
+   "document_key": "BR_CVM_011975|DFP|2019-12-31|1|94285",
+   "status": "redatada",
+   "antes": "2020-11-16",
+   "depois": "2020-06-26",
+   "documento_9m": "BR_CVM_011975|ITR|2019-09-30|2|94315",
+   "receita_9m": "1327000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-d27fc1bba40b61c8c985",
+   "document_key": "BR_CVM_015458|DFP|2016-12-31|1|63520",
+   "status": "redatada",
+   "antes": "2017-11-20",
+   "depois": "2017-03-24",
+   "documento_9m": "BR_CVM_015458|ITR|2016-09-30|1|61407",
+   "receita_9m": "62799000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-a7b2f53bf6357321277e",
+   "document_key": "BR_CVM_011975|DFP|2018-12-31|1|87187",
+   "status": "redatada",
+   "antes": "2020-06-26",
+   "depois": "2019-09-06",
+   "documento_9m": "BR_CVM_011975|ITR|2018-09-30|1|87181",
+   "receita_9m": "20473000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-10d3f160dde3755ce6d5",
+   "document_key": "BR_CVM_011975|DFP|2018-12-31|1|87187",
+   "status": "redatada",
+   "antes": "2020-06-26",
+   "depois": "2019-09-06",
+   "documento_9m": "BR_CVM_011975|ITR|2018-09-30|1|87181",
+   "receita_9m": "47832000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-d779ed2730dde51b934a",
+   "document_key": "BR_CVM_023485|DFP|2017-12-31|3|72680",
+   "status": "redatada",
+   "antes": "2018-11-08",
+   "depois": "2018-03-26",
+   "documento_9m": "BR_CVM_023485|ITR|2017-09-30|1|69588",
+   "receita_9m": "4354227000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-1f52a9f62f883bcc5fe4",
+   "document_key": "BR_CVM_011975|DFP|2019-12-31|1|94285",
+   "status": "redatada",
+   "antes": "2020-11-16",
+   "depois": "2020-06-26",
+   "documento_9m": "BR_CVM_011975|ITR|2019-09-30|2|94315",
+   "receita_9m": "1327000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-4880ec6ced64f586f3b4",
+   "document_key": "BR_CVM_011975|DFP|2019-12-31|1|94285",
+   "status": "redatada",
+   "antes": "2020-11-16",
+   "depois": "2020-06-26",
+   "documento_9m": "BR_CVM_011975|ITR|2019-09-30|2|94315",
+   "receita_9m": "1327000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-eeb190d157c1454d15ec",
+   "document_key": "BR_CVM_015458|DFP|2016-12-31|1|63520",
+   "status": "redatada",
+   "antes": "2017-11-20",
+   "depois": "2017-03-24",
+   "documento_9m": "BR_CVM_015458|ITR|2016-09-30|1|61407",
+   "receita_9m": "116178000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-c30e2189f82da799fc9b",
+   "document_key": "BR_CVM_011975|DFP|2019-12-31|1|94285",
+   "status": "redatada",
+   "antes": "2020-11-16",
+   "depois": "2020-06-26",
+   "documento_9m": "BR_CVM_011975|ITR|2019-09-30|2|94315",
+   "receita_9m": "587000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-3cd7b8a7dd60323cd86e",
+   "document_key": "BR_CVM_011975|DFP|2018-12-31|1|87187",
+   "status": "redatada",
+   "antes": "2020-06-26",
+   "depois": "2019-09-06",
+   "documento_9m": "BR_CVM_011975|ITR|2018-09-30|1|87181",
+   "receita_9m": "20473000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-fdfa97f7c783539cf457",
+   "document_key": "BR_CVM_011975|DFP|2019-12-31|1|94285",
+   "status": "redatada",
+   "antes": "2020-11-16",
+   "depois": "2020-06-26",
+   "documento_9m": "BR_CVM_011975|ITR|2019-09-30|2|94315",
+   "receita_9m": "587000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-095a565a38594347c267",
+   "document_key": "BR_CVM_015458|DFP|2016-12-31|1|63520",
+   "status": "redatada",
+   "antes": "2017-11-20",
+   "depois": "2017-03-24",
+   "documento_9m": "BR_CVM_015458|ITR|2016-09-30|1|61407",
+   "receita_9m": "116178000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-00c97009571a13b074e0",
+   "document_key": "BR_CVM_023485|DFP|2017-12-31|3|72680",
+   "status": "redatada",
+   "antes": "2018-11-08",
+   "depois": "2018-03-26",
+   "documento_9m": "BR_CVM_023485|ITR|2017-09-30|1|69588",
+   "receita_9m": "4354227000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-b8f26476d72afe602914",
+   "document_key": "BR_CVM_016101|DFP|2017-12-31|2|72149",
+   "status": "redatada",
+   "antes": "2018-11-08",
+   "depois": "2018-03-09",
+   "documento_9m": "BR_CVM_016101|ITR|2017-09-30|1|69655",
+   "receita_9m": "327706000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-fcef26932b786cfd4537",
+   "document_key": "BR_CVM_014664|DFP|2018-12-31|2|81565",
+   "status": "redatada",
+   "antes": "2019-11-13",
+   "depois": "2019-03-27",
+   "documento_9m": "BR_CVM_014664|ITR|2018-09-30|2|79178",
+   "receita_9m": "522318000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-202de37c2d0f59864761",
+   "document_key": "BR_CVM_016101|DFP|2017-12-31|2|72149",
+   "status": "redatada",
+   "antes": "2018-11-08",
+   "depois": "2018-03-09",
+   "documento_9m": "BR_CVM_016101|ITR|2017-09-30|1|69655",
+   "receita_9m": "327706000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-f721703a29951a81a511",
+   "document_key": "BR_CVM_011975|DFP|2018-12-31|1|87187",
+   "status": "redatada",
+   "antes": "2020-06-26",
+   "depois": "2019-09-06",
+   "documento_9m": "BR_CVM_011975|ITR|2018-09-30|1|87181",
+   "receita_9m": "47832000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-54d8c602c744964e3e90",
+   "document_key": "BR_CVM_016101|DFP|2017-12-31|2|72149",
+   "status": "redatada",
+   "antes": "2018-11-08",
+   "depois": "2018-03-09",
+   "documento_9m": "BR_CVM_016101|ITR|2017-09-30|1|69655",
+   "receita_9m": "327706000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-79281b4b3423ca0cee9e",
+   "document_key": "BR_CVM_014664|DFP|2018-12-31|2|81565",
+   "status": "redatada",
+   "antes": "2019-11-13",
+   "depois": "2019-03-27",
+   "documento_9m": "BR_CVM_014664|ITR|2018-09-30|2|79178",
+   "receita_9m": "696081000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-f216e0547e7a2e6e00b0",
+   "document_key": "BR_CVM_015458|DFP|2016-12-31|1|63520",
+   "status": "redatada",
+   "antes": "2017-11-20",
+   "depois": "2017-03-24",
+   "documento_9m": "BR_CVM_015458|ITR|2016-09-30|1|61407",
+   "receita_9m": "62799000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-974dbf28d63f729619fc",
+   "document_key": "BR_CVM_020451|DFP|2017-12-31|2|72315",
+   "status": "redatada",
+   "antes": "2018-11-07",
+   "depois": "2018-03-15",
+   "documento_9m": "BR_CVM_020451|ITR|2017-09-30|1|69623",
+   "receita_9m": "216761000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-12b8c226835f0dcfc33f",
+   "document_key": "BR_CVM_014664|DFP|2018-12-31|2|81565",
+   "status": "redatada",
+   "antes": "2019-11-13",
+   "depois": "2019-03-27",
+   "documento_9m": "BR_CVM_014664|ITR|2018-09-30|2|79178",
+   "receita_9m": "696081000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-a9763deb6cd8345c1d4f",
+   "document_key": "BR_CVM_015458|DFP|2016-12-31|1|63520",
+   "status": "redatada",
+   "antes": "2017-11-20",
+   "depois": "2017-03-24",
+   "documento_9m": "BR_CVM_015458|ITR|2016-09-30|1|61407",
+   "receita_9m": "116178000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-873d7f21fe1af81221de",
+   "document_key": "BR_CVM_014664|DFP|2018-12-31|2|81565",
+   "status": "redatada",
+   "antes": "2019-11-13",
+   "depois": "2019-03-27",
+   "documento_9m": "BR_CVM_014664|ITR|2018-09-30|2|79178",
+   "receita_9m": "696081000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-15ea1c7cc4a4fe6a8490",
+   "document_key": "BR_CVM_020451|DFP|2017-12-31|2|72315",
+   "status": "redatada",
+   "antes": "2018-11-07",
+   "depois": "2018-03-15",
+   "documento_9m": "BR_CVM_020451|ITR|2017-09-30|1|69623",
+   "receita_9m": "216761000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-d758abf246d3165f79b3",
+   "document_key": "BR_CVM_014664|DFP|2018-12-31|2|81565",
+   "status": "redatada",
+   "antes": "2019-11-13",
+   "depois": "2019-03-27",
+   "documento_9m": "BR_CVM_014664|ITR|2018-09-30|2|79178",
+   "receita_9m": "696081000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-964ae23a90c0ab3c0fef",
+   "document_key": "BR_CVM_014664|DFP|2018-12-31|2|81565",
+   "status": "redatada",
+   "antes": "2019-11-13",
+   "depois": "2019-03-27",
+   "documento_9m": "BR_CVM_014664|ITR|2018-09-30|2|79178",
+   "receita_9m": "522318000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-f2acdbc51b76f113fdff",
+   "document_key": "BR_CVM_011975|DFP|2018-12-31|1|87187",
+   "status": "redatada",
+   "antes": "2020-06-26",
+   "depois": "2019-09-06",
+   "documento_9m": "BR_CVM_011975|ITR|2018-09-30|1|87181",
+   "receita_9m": "47832000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-a557d708a33e9b799d3c",
+   "document_key": "BR_CVM_023485|DFP|2017-12-31|3|72680",
+   "status": "redatada",
+   "antes": "2018-11-08",
+   "depois": "2018-03-26",
+   "documento_9m": "BR_CVM_023485|ITR|2017-09-30|1|69588",
+   "receita_9m": "4354227000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-224e7d43de5161df8aed",
+   "document_key": "BR_CVM_014664|DFP|2018-12-31|2|81565",
+   "status": "redatada",
+   "antes": "2019-11-13",
+   "depois": "2019-03-27",
+   "documento_9m": "BR_CVM_014664|ITR|2018-09-30|2|79178",
+   "receita_9m": "522318000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-e8763af9034ecf8ebe5e",
+   "document_key": "BR_CVM_023485|DFP|2017-12-31|3|72680",
+   "status": "redatada",
+   "antes": "2018-11-08",
+   "depois": "2018-03-26",
+   "documento_9m": "BR_CVM_023485|ITR|2017-09-30|1|69588",
+   "receita_9m": "4354227000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-5a2ee3eb16ad20c2374c",
+   "document_key": "BR_CVM_014664|DFP|2018-12-31|2|81565",
+   "status": "redatada",
+   "antes": "2019-11-13",
+   "depois": "2019-03-27",
+   "documento_9m": "BR_CVM_014664|ITR|2018-09-30|2|79178",
+   "receita_9m": "696081000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-2ea7ef0326839d7f8644",
+   "document_key": "BR_CVM_020451|DFP|2017-12-31|2|72315",
+   "status": "redatada",
+   "antes": "2018-11-07",
+   "depois": "2018-03-15",
+   "documento_9m": "BR_CVM_020451|ITR|2017-09-30|1|69623",
+   "receita_9m": "5270000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-cf53a7d105a91ba0fab8",
+   "document_key": "BR_CVM_016101|DFP|2017-12-31|2|72149",
+   "status": "redatada",
+   "antes": "2018-11-08",
+   "depois": "2018-03-09",
+   "documento_9m": "BR_CVM_016101|ITR|2017-09-30|1|69655",
+   "receita_9m": "444117000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-9c933033276bb92020dd",
+   "document_key": "BR_CVM_023485|DFP|2017-12-31|3|72680",
+   "status": "redatada",
+   "antes": "2018-11-08",
+   "depois": "2018-03-26",
+   "documento_9m": "BR_CVM_023485|ITR|2017-09-30|1|69588",
+   "receita_9m": "4354227000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-978e6801b6b0d5f60f15",
+   "document_key": "BR_CVM_014664|DFP|2018-12-31|2|81565",
+   "status": "redatada",
+   "antes": "2019-11-13",
+   "depois": "2019-03-27",
+   "documento_9m": "BR_CVM_014664|ITR|2018-09-30|2|79178",
+   "receita_9m": "522318000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-f80b3c0593df504235b1",
+   "document_key": "BR_CVM_015458|DFP|2016-12-31|1|63520",
+   "status": "redatada",
+   "antes": "2017-11-20",
+   "depois": "2017-03-24",
+   "documento_9m": "BR_CVM_015458|ITR|2016-09-30|1|61407",
+   "receita_9m": "116178000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-ecafbc8fe5774635bd9e",
+   "document_key": "BR_CVM_020451|DFP|2017-12-31|2|72315",
+   "status": "redatada",
+   "antes": "2018-11-07",
+   "depois": "2018-03-15",
+   "documento_9m": "BR_CVM_020451|ITR|2017-09-30|1|69623",
+   "receita_9m": "216761000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-fc677aa9c5ad711de8c6",
+   "document_key": "BR_CVM_014664|DFP|2018-12-31|2|81565",
+   "status": "redatada",
+   "antes": "2019-11-13",
+   "depois": "2019-03-27",
+   "documento_9m": "BR_CVM_014664|ITR|2018-09-30|2|79178",
+   "receita_9m": "696081000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-46a365ce5c1a0882bf7a",
+   "document_key": "BR_CVM_011975|DFP|2019-12-31|1|94285",
+   "status": "redatada",
+   "antes": "2020-11-16",
+   "depois": "2020-06-26",
+   "documento_9m": "BR_CVM_011975|ITR|2019-09-30|2|94315",
+   "receita_9m": "1327000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-cd25a384c4acecb37736",
+   "document_key": "BR_CVM_016101|DFP|2017-12-31|2|72149",
+   "status": "redatada",
+   "antes": "2018-11-08",
+   "depois": "2018-03-09",
+   "documento_9m": "BR_CVM_016101|ITR|2017-09-30|1|69655",
+   "receita_9m": "327706000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-59e12d1b24f720643f3e",
+   "document_key": "BR_CVM_020451|DFP|2017-12-31|2|72315",
+   "status": "redatada",
+   "antes": "2018-11-07",
+   "depois": "2018-03-15",
+   "documento_9m": "BR_CVM_020451|ITR|2017-09-30|1|69623",
+   "receita_9m": "5270000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-4a09f6a255901b8a9810",
+   "document_key": "BR_CVM_011975|DFP|2018-12-31|1|87187",
+   "status": "redatada",
+   "antes": "2020-06-26",
+   "depois": "2019-09-06",
+   "documento_9m": "BR_CVM_011975|ITR|2018-09-30|1|87181",
+   "receita_9m": "20473000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-09303c6d2504418a5390",
+   "document_key": "BR_CVM_015458|DFP|2016-12-31|1|63520",
+   "status": "redatada",
+   "antes": "2017-11-20",
+   "depois": "2017-03-24",
+   "documento_9m": "BR_CVM_015458|ITR|2016-09-30|1|61407",
+   "receita_9m": "116178000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-412d927f745a39cce97d",
+   "document_key": "BR_CVM_011975|DFP|2019-12-31|1|94285",
+   "status": "redatada",
+   "antes": "2020-11-16",
+   "depois": "2020-06-26",
+   "documento_9m": "BR_CVM_011975|ITR|2019-09-30|2|94315",
+   "receita_9m": "1327000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-bd87b83b35a837e435cb",
+   "document_key": "BR_CVM_015458|DFP|2016-12-31|1|63520",
+   "status": "redatada",
+   "antes": "2017-11-20",
+   "depois": "2017-03-24",
+   "documento_9m": "BR_CVM_015458|ITR|2016-09-30|1|61407",
+   "receita_9m": "62799000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-1409869e5e610e879c2c",
+   "document_key": "BR_CVM_023485|DFP|2017-12-31|3|72680",
+   "status": "redatada",
+   "antes": "2018-11-08",
+   "depois": "2018-03-26",
+   "documento_9m": "BR_CVM_023485|ITR|2017-09-30|1|69588",
+   "receita_9m": "4354227000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-f441b538ee0d48680425",
+   "document_key": "BR_CVM_020451|DFP|2017-12-31|2|72315",
+   "status": "redatada",
+   "antes": "2018-11-07",
+   "depois": "2018-03-15",
+   "documento_9m": "BR_CVM_020451|ITR|2017-09-30|1|69623",
+   "receita_9m": "216761000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-2878095808ef9735d432",
+   "document_key": "BR_CVM_020451|DFP|2017-12-31|2|72315",
+   "status": "redatada",
+   "antes": "2018-11-07",
+   "depois": "2018-03-15",
+   "documento_9m": "BR_CVM_020451|ITR|2017-09-30|1|69623",
+   "receita_9m": "216761000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-da1f853e0a678d0b4874",
+   "document_key": "BR_CVM_011975|DFP|2019-12-31|1|94285",
+   "status": "redatada",
+   "antes": "2020-11-16",
+   "depois": "2020-06-26",
+   "documento_9m": "BR_CVM_011975|ITR|2019-09-30|2|94315",
+   "receita_9m": "1327000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-6b545d62cd19514e17cf",
+   "document_key": "BR_CVM_020451|DFP|2017-12-31|2|72315",
+   "status": "redatada",
+   "antes": "2018-11-07",
+   "depois": "2018-03-15",
+   "documento_9m": "BR_CVM_020451|ITR|2017-09-30|1|69623",
+   "receita_9m": "5270000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-f8818e245e049bb7b250",
+   "document_key": "BR_CVM_014664|DFP|2018-12-31|2|81565",
+   "status": "redatada",
+   "antes": "2019-11-13",
+   "depois": "2019-03-27",
+   "documento_9m": "BR_CVM_014664|ITR|2018-09-30|2|79178",
+   "receita_9m": "522318000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-4d71927e10be3b472bf2",
+   "document_key": "BR_CVM_015458|DFP|2016-12-31|1|63520",
+   "status": "redatada",
+   "antes": "2017-11-20",
+   "depois": "2017-03-24",
+   "documento_9m": "BR_CVM_015458|ITR|2016-09-30|1|61407",
+   "receita_9m": "62799000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-e5739a92be2e637269cc",
+   "document_key": "BR_CVM_016101|DFP|2017-12-31|2|72149",
+   "status": "redatada",
+   "antes": "2018-11-08",
+   "depois": "2018-03-09",
+   "documento_9m": "BR_CVM_016101|ITR|2017-09-30|1|69655",
+   "receita_9m": "444117000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-593f7c88df398b788beb",
+   "document_key": "BR_CVM_015458|DFP|2016-12-31|1|63520",
+   "status": "redatada",
+   "antes": "2017-11-20",
+   "depois": "2017-03-24",
+   "documento_9m": "BR_CVM_015458|ITR|2016-09-30|1|61407",
+   "receita_9m": "62799000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-6d15ebc16dad692da1cf",
+   "document_key": "BR_CVM_015458|DFP|2016-12-31|1|63520",
+   "status": "redatada",
+   "antes": "2017-11-20",
+   "depois": "2017-03-24",
+   "documento_9m": "BR_CVM_015458|ITR|2016-09-30|1|61407",
+   "receita_9m": "116178000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-a1a05d00646a4e702cf2",
+   "document_key": "BR_CVM_011975|DFP|2019-12-31|1|94285",
+   "status": "redatada",
+   "antes": "2020-11-16",
+   "depois": "2020-06-26",
+   "documento_9m": "BR_CVM_011975|ITR|2019-09-30|2|94315",
+   "receita_9m": "1327000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-534dc7896be7fc4bb835",
+   "document_key": "BR_CVM_023485|DFP|2017-12-31|3|72680",
+   "status": "redatada",
+   "antes": "2018-11-08",
+   "depois": "2018-03-26",
+   "documento_9m": "BR_CVM_023485|ITR|2017-09-30|1|69588",
+   "receita_9m": "4354227000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-bbcffddcf5b380996f71",
+   "document_key": "BR_CVM_014664|DFP|2018-12-31|2|81565",
+   "status": "redatada",
+   "antes": "2019-11-13",
+   "depois": "2019-03-27",
+   "documento_9m": "BR_CVM_014664|ITR|2018-09-30|2|79178",
+   "receita_9m": "522318000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-e29db095385b7abc8860",
+   "document_key": "BR_CVM_014664|DFP|2018-12-31|2|81565",
+   "status": "redatada",
+   "antes": "2019-11-13",
+   "depois": "2019-03-27",
+   "documento_9m": "BR_CVM_014664|ITR|2018-09-30|2|79178",
+   "receita_9m": "522318000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-e56f9926faa97e362576",
+   "document_key": "BR_CVM_015458|DFP|2016-12-31|1|63520",
+   "status": "redatada",
+   "antes": "2017-11-20",
+   "depois": "2017-03-24",
+   "documento_9m": "BR_CVM_015458|ITR|2016-09-30|1|61407",
+   "receita_9m": "62799000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-16d91d7f48cbba163252",
+   "document_key": "BR_CVM_020451|DFP|2017-12-31|2|72315",
+   "status": "redatada",
+   "antes": "2018-11-07",
+   "depois": "2018-03-15",
+   "documento_9m": "BR_CVM_020451|ITR|2017-09-30|1|69623",
+   "receita_9m": "5270000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-c40f82cdf2b7d8f597c2",
+   "document_key": "BR_CVM_015458|DFP|2016-12-31|1|63520",
+   "status": "redatada",
+   "antes": "2017-11-20",
+   "depois": "2017-03-24",
+   "documento_9m": "BR_CVM_015458|ITR|2016-09-30|1|61407",
+   "receita_9m": "116178000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-8bafd1ed53c6e40cf69d",
+   "document_key": "BR_CVM_016101|DFP|2017-12-31|2|72149",
+   "status": "redatada",
+   "antes": "2018-11-08",
+   "depois": "2018-03-09",
+   "documento_9m": "BR_CVM_016101|ITR|2017-09-30|1|69655",
+   "receita_9m": "327706000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-a1a18ad3ca14674e1f07",
+   "document_key": "BR_CVM_011975|DFP|2018-12-31|1|87187",
+   "status": "redatada",
+   "antes": "2020-06-26",
+   "depois": "2019-09-06",
+   "documento_9m": "BR_CVM_011975|ITR|2018-09-30|1|87181",
+   "receita_9m": "47832000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-af4643902a6bb16ae7a7",
+   "document_key": "BR_CVM_015458|DFP|2016-12-31|1|63520",
+   "status": "redatada",
+   "antes": "2017-11-20",
+   "depois": "2017-03-24",
+   "documento_9m": "BR_CVM_015458|ITR|2016-09-30|1|61407",
+   "receita_9m": "116178000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-3dd3685ce38a4b1a1e3d",
+   "document_key": "BR_CVM_014664|DFP|2018-12-31|2|81565",
+   "status": "redatada",
+   "antes": "2019-11-13",
+   "depois": "2019-03-27",
+   "documento_9m": "BR_CVM_014664|ITR|2018-09-30|2|79178",
+   "receita_9m": "696081000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-4329cd77d4ed7812ea3b",
+   "document_key": "BR_CVM_016101|DFP|2017-12-31|2|72149",
+   "status": "redatada",
+   "antes": "2018-11-08",
+   "depois": "2018-03-09",
+   "documento_9m": "BR_CVM_016101|ITR|2017-09-30|1|69655",
+   "receita_9m": "327706000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-30e46129aee77c2842f3",
+   "document_key": "BR_CVM_011975|DFP|2018-12-31|1|87187",
+   "status": "redatada",
+   "antes": "2020-06-26",
+   "depois": "2019-09-06",
+   "documento_9m": "BR_CVM_011975|ITR|2018-09-30|1|87181",
+   "receita_9m": "47832000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-26351e46f1e361dfec65",
+   "document_key": "BR_CVM_011975|DFP|2018-12-31|1|87187",
+   "status": "redatada",
+   "antes": "2020-06-26",
+   "depois": "2019-09-06",
+   "documento_9m": "BR_CVM_011975|ITR|2018-09-30|1|87181",
+   "receita_9m": "47832000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-22fd96d2323183d61eb6",
+   "document_key": "BR_CVM_016101|DFP|2017-12-31|2|72149",
+   "status": "redatada",
+   "antes": "2018-11-08",
+   "depois": "2018-03-09",
+   "documento_9m": "BR_CVM_016101|ITR|2017-09-30|1|69655",
+   "receita_9m": "327706000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-ed01958d1bdcf92c9dd3",
+   "document_key": "BR_CVM_023485|DFP|2017-12-31|3|72680",
+   "status": "redatada",
+   "antes": "2018-11-08",
+   "depois": "2018-03-26",
+   "documento_9m": "BR_CVM_023485|ITR|2017-09-30|1|69588",
+   "receita_9m": "4354227000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-6dafa65dbe4a9542592d",
+   "document_key": "BR_CVM_015458|DFP|2016-12-31|1|63520",
+   "status": "redatada",
+   "antes": "2017-11-20",
+   "depois": "2017-03-24",
+   "documento_9m": "BR_CVM_015458|ITR|2016-09-30|1|61407",
+   "receita_9m": "62799000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-dbbf66af0f778c15a4ae",
+   "document_key": "BR_CVM_020451|DFP|2017-12-31|2|72315",
+   "status": "redatada",
+   "antes": "2018-11-07",
+   "depois": "2018-03-15",
+   "documento_9m": "BR_CVM_020451|ITR|2017-09-30|1|69623",
+   "receita_9m": "216761000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-782821acb59e1b3dd31a",
+   "document_key": "BR_CVM_023485|DFP|2017-12-31|3|72680",
+   "status": "redatada",
+   "antes": "2018-11-08",
+   "depois": "2018-03-26",
+   "documento_9m": "BR_CVM_023485|ITR|2017-09-30|1|69588",
+   "receita_9m": "4354227000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-5a16d886a323b95aea1f",
+   "document_key": "BR_CVM_014664|DFP|2018-12-31|2|81565",
+   "status": "redatada",
+   "antes": "2019-11-13",
+   "depois": "2019-03-27",
+   "documento_9m": "BR_CVM_014664|ITR|2018-09-30|2|79178",
+   "receita_9m": "696081000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-bc773fb7d797b4d74eb1",
+   "document_key": "BR_CVM_020451|DFP|2017-12-31|2|72315",
+   "status": "redatada",
+   "antes": "2018-11-07",
+   "depois": "2018-03-15",
+   "documento_9m": "BR_CVM_020451|ITR|2017-09-30|1|69623",
+   "receita_9m": "5270000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-8179223c07dec51784e6",
+   "document_key": "BR_CVM_011975|DFP|2019-12-31|1|94285",
+   "status": "redatada",
+   "antes": "2020-11-16",
+   "depois": "2020-06-26",
+   "documento_9m": "BR_CVM_011975|ITR|2019-09-30|2|94315",
+   "receita_9m": "587000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-79bfd5879ec704db3f0e",
+   "document_key": "BR_CVM_011975|DFP|2019-12-31|1|94285",
+   "status": "redatada",
+   "antes": "2020-11-16",
+   "depois": "2020-06-26",
+   "documento_9m": "BR_CVM_011975|ITR|2019-09-30|2|94315",
+   "receita_9m": "1327000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-5e7f95b78cec00c4a3a4",
+   "document_key": "BR_CVM_015458|DFP|2016-12-31|1|63520",
+   "status": "redatada",
+   "antes": "2017-11-20",
+   "depois": "2017-03-24",
+   "documento_9m": "BR_CVM_015458|ITR|2016-09-30|1|61407",
+   "receita_9m": "116178000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-45203445f25978bc19e2",
+   "document_key": "BR_CVM_023485|DFP|2017-12-31|3|72680",
+   "status": "redatada",
+   "antes": "2018-11-08",
+   "depois": "2018-03-26",
+   "documento_9m": "BR_CVM_023485|ITR|2017-09-30|1|69588",
+   "receita_9m": "4354227000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-7868e286353aace72077",
+   "document_key": "BR_CVM_014664|DFP|2018-12-31|2|81565",
+   "status": "redatada",
+   "antes": "2019-11-13",
+   "depois": "2019-03-27",
+   "documento_9m": "BR_CVM_014664|ITR|2018-09-30|2|79178",
+   "receita_9m": "696081000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-90f4ec61a337b3db8757",
+   "document_key": "BR_CVM_015458|DFP|2016-12-31|1|63520",
+   "status": "redatada",
+   "antes": "2017-11-20",
+   "depois": "2017-03-24",
+   "documento_9m": "BR_CVM_015458|ITR|2016-09-30|1|61407",
+   "receita_9m": "116178000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-34ed582d51da2b8c4810",
+   "document_key": "BR_CVM_020451|DFP|2017-12-31|2|72315",
+   "status": "redatada",
+   "antes": "2018-11-07",
+   "depois": "2018-03-15",
+   "documento_9m": "BR_CVM_020451|ITR|2017-09-30|1|69623",
+   "receita_9m": "216761000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-3e5d35cc5a8a99b1c2e8",
+   "document_key": "BR_CVM_016101|DFP|2017-12-31|2|72149",
+   "status": "redatada",
+   "antes": "2018-11-08",
+   "depois": "2018-03-09",
+   "documento_9m": "BR_CVM_016101|ITR|2017-09-30|1|69655",
+   "receita_9m": "327706000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-594719c843eb70378f06",
+   "document_key": "BR_CVM_014664|DFP|2018-12-31|2|81565",
+   "status": "redatada",
+   "antes": "2019-11-13",
+   "depois": "2019-03-27",
+   "documento_9m": "BR_CVM_014664|ITR|2018-09-30|2|79178",
+   "receita_9m": "696081000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-3e2afe77b934dd83ec97",
+   "document_key": "BR_CVM_020451|DFP|2017-12-31|2|72315",
+   "status": "redatada",
+   "antes": "2018-11-07",
+   "depois": "2018-03-15",
+   "documento_9m": "BR_CVM_020451|ITR|2017-09-30|1|69623",
+   "receita_9m": "5270000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-3639da3ea43b4fc10a00",
+   "document_key": "BR_CVM_023485|DFP|2017-12-31|3|72680",
+   "status": "redatada",
+   "antes": "2018-11-08",
+   "depois": "2018-03-26",
+   "documento_9m": "BR_CVM_023485|ITR|2017-09-30|1|69588",
+   "receita_9m": "4354227000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-e3e3ad1e47db37280e29",
+   "document_key": "BR_CVM_016101|DFP|2017-12-31|2|72149",
+   "status": "redatada",
+   "antes": "2018-11-08",
+   "depois": "2018-03-09",
+   "documento_9m": "BR_CVM_016101|ITR|2017-09-30|1|69655",
+   "receita_9m": "444117000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-1c1f4964441e2a8af357",
+   "document_key": "BR_CVM_015458|DFP|2016-12-31|1|63520",
+   "status": "redatada",
+   "antes": "2017-11-20",
+   "depois": "2017-03-24",
+   "documento_9m": "BR_CVM_015458|ITR|2016-09-30|1|61407",
+   "receita_9m": "62799000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-66e801c1228afd2321fb",
+   "document_key": "BR_CVM_016101|DFP|2017-12-31|2|72149",
+   "status": "redatada",
+   "antes": "2018-11-08",
+   "depois": "2018-03-09",
+   "documento_9m": "BR_CVM_016101|ITR|2017-09-30|1|69655",
+   "receita_9m": "327706000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-5f32d4560163d291daa2",
+   "document_key": "BR_CVM_015458|DFP|2016-12-31|1|63520",
+   "status": "redatada",
+   "antes": "2017-11-20",
+   "depois": "2017-03-24",
+   "documento_9m": "BR_CVM_015458|ITR|2016-09-30|1|61407",
+   "receita_9m": "116178000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-283b9f127859bae7b105",
+   "document_key": "BR_CVM_011975|DFP|2018-12-31|1|87187",
+   "status": "redatada",
+   "antes": "2020-06-26",
+   "depois": "2019-09-06",
+   "documento_9m": "BR_CVM_011975|ITR|2018-09-30|1|87181",
+   "receita_9m": "47832000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-6da4dacbf3ec284922cf",
+   "document_key": "BR_CVM_015458|DFP|2016-12-31|1|63520",
+   "status": "redatada",
+   "antes": "2017-11-20",
+   "depois": "2017-03-24",
+   "documento_9m": "BR_CVM_015458|ITR|2016-09-30|1|61407",
+   "receita_9m": "62799000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-ca63fad3829eaaf91d0e",
+   "document_key": "BR_CVM_011975|DFP|2019-12-31|1|94285",
+   "status": "redatada",
+   "antes": "2020-11-16",
+   "depois": "2020-06-26",
+   "documento_9m": "BR_CVM_011975|ITR|2019-09-30|2|94315",
+   "receita_9m": "587000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-338ebe2b7a5d22255b51",
+   "document_key": "BR_CVM_016101|DFP|2017-12-31|2|72149",
+   "status": "redatada",
+   "antes": "2018-11-08",
+   "depois": "2018-03-09",
+   "documento_9m": "BR_CVM_016101|ITR|2017-09-30|1|69655",
+   "receita_9m": "444117000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-0bc9bae4036ab30d4600",
+   "document_key": "BR_CVM_016101|DFP|2017-12-31|2|72149",
+   "status": "redatada",
+   "antes": "2018-11-08",
+   "depois": "2018-03-09",
+   "documento_9m": "BR_CVM_016101|ITR|2017-09-30|1|69655",
+   "receita_9m": "444117000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-05fdf383abb0665a1db1",
+   "document_key": "BR_CVM_011975|DFP|2019-12-31|1|94285",
+   "status": "redatada",
+   "antes": "2020-11-16",
+   "depois": "2020-06-26",
+   "documento_9m": "BR_CVM_011975|ITR|2019-09-30|2|94315",
+   "receita_9m": "587000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-8fcbaf5a3c8e0395f1d6",
+   "document_key": "BR_CVM_011975|DFP|2019-12-31|1|94285",
+   "status": "redatada",
+   "antes": "2020-11-16",
+   "depois": "2020-06-26",
+   "documento_9m": "BR_CVM_011975|ITR|2019-09-30|2|94315",
+   "receita_9m": "1327000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-29dce687ef65eb1b3237",
+   "document_key": "BR_CVM_011975|DFP|2019-12-31|1|94285",
+   "status": "redatada",
+   "antes": "2020-11-16",
+   "depois": "2020-06-26",
+   "documento_9m": "BR_CVM_011975|ITR|2019-09-30|2|94315",
+   "receita_9m": "587000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-fe7b3a024d77f8c06f1d",
+   "document_key": "BR_CVM_011975|DFP|2018-12-31|1|87187",
+   "status": "redatada",
+   "antes": "2020-06-26",
+   "depois": "2019-09-06",
+   "documento_9m": "BR_CVM_011975|ITR|2018-09-30|1|87181",
+   "receita_9m": "47832000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-2370a3d18e61ab8a0820",
+   "document_key": "BR_CVM_011975|DFP|2019-12-31|1|94285",
+   "status": "redatada",
+   "antes": "2020-11-16",
+   "depois": "2020-06-26",
+   "documento_9m": "BR_CVM_011975|ITR|2019-09-30|2|94315",
+   "receita_9m": "1327000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-6d25527e27e6ffd05328",
+   "document_key": "BR_CVM_011975|DFP|2018-12-31|1|87187",
+   "status": "redatada",
+   "antes": "2020-06-26",
+   "depois": "2019-09-06",
+   "documento_9m": "BR_CVM_011975|ITR|2018-09-30|1|87181",
+   "receita_9m": "47832000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-ac3aba19aea8ad2fb99a",
+   "document_key": "BR_CVM_014664|DFP|2018-12-31|2|81565",
+   "status": "redatada",
+   "antes": "2019-11-13",
+   "depois": "2019-03-27",
+   "documento_9m": "BR_CVM_014664|ITR|2018-09-30|2|79178",
+   "receita_9m": "522318000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-d82a609699fac642ae8c",
+   "document_key": "BR_CVM_020451|DFP|2017-12-31|2|72315",
+   "status": "redatada",
+   "antes": "2018-11-07",
+   "depois": "2018-03-15",
+   "documento_9m": "BR_CVM_020451|ITR|2017-09-30|1|69623",
+   "receita_9m": "5270000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-cb0835c603f20156c5f9",
+   "document_key": "BR_CVM_015458|DFP|2016-12-31|1|63520",
+   "status": "redatada",
+   "antes": "2017-11-20",
+   "depois": "2017-03-24",
+   "documento_9m": "BR_CVM_015458|ITR|2016-09-30|1|61407",
+   "receita_9m": "116178000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-9cf0b253ab2c46069e78",
+   "document_key": "BR_CVM_011975|DFP|2018-12-31|1|87187",
+   "status": "redatada",
+   "antes": "2020-06-26",
+   "depois": "2019-09-06",
+   "documento_9m": "BR_CVM_011975|ITR|2018-09-30|1|87181",
+   "receita_9m": "20473000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-61ce7a41f4652a4ee6a7",
+   "document_key": "BR_CVM_014664|DFP|2018-12-31|2|81565",
+   "status": "redatada",
+   "antes": "2019-11-13",
+   "depois": "2019-03-27",
+   "documento_9m": "BR_CVM_014664|ITR|2018-09-30|2|79178",
+   "receita_9m": "522318000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-f7e48af39827b220d432",
+   "document_key": "BR_CVM_015458|DFP|2016-12-31|1|63520",
+   "status": "redatada",
+   "antes": "2017-11-20",
+   "depois": "2017-03-24",
+   "documento_9m": "BR_CVM_015458|ITR|2016-09-30|1|61407",
+   "receita_9m": "62799000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-f600c3184a38fccd9a46",
+   "document_key": "BR_CVM_020451|DFP|2017-12-31|2|72315",
+   "status": "redatada",
+   "antes": "2018-11-07",
+   "depois": "2018-03-15",
+   "documento_9m": "BR_CVM_020451|ITR|2017-09-30|1|69623",
+   "receita_9m": "216761000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-c9df576e27b495c036bd",
+   "document_key": "BR_CVM_014664|DFP|2018-12-31|2|81565",
+   "status": "redatada",
+   "antes": "2019-11-13",
+   "depois": "2019-03-27",
+   "documento_9m": "BR_CVM_014664|ITR|2018-09-30|2|79178",
+   "receita_9m": "522318000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-b4cc1617209b1b366287",
+   "document_key": "BR_CVM_023485|DFP|2017-12-31|3|72680",
+   "status": "redatada",
+   "antes": "2018-11-08",
+   "depois": "2018-03-26",
+   "documento_9m": "BR_CVM_023485|ITR|2017-09-30|1|69588",
+   "receita_9m": "4354227000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-14143e79600c10b8ca7b",
+   "document_key": "BR_CVM_016101|DFP|2017-12-31|2|72149",
+   "status": "redatada",
+   "antes": "2018-11-08",
+   "depois": "2018-03-09",
+   "documento_9m": "BR_CVM_016101|ITR|2017-09-30|1|69655",
+   "receita_9m": "444117000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-6b04124eb5c27bcac787",
+   "document_key": "BR_CVM_011975|DFP|2019-12-31|1|94285",
+   "status": "redatada",
+   "antes": "2020-11-16",
+   "depois": "2020-06-26",
+   "documento_9m": "BR_CVM_011975|ITR|2019-09-30|2|94315",
+   "receita_9m": "1327000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-53f0df180ee669e70a9a",
+   "document_key": "BR_CVM_011975|DFP|2019-12-31|1|94285",
+   "status": "redatada",
+   "antes": "2020-11-16",
+   "depois": "2020-06-26",
+   "documento_9m": "BR_CVM_011975|ITR|2019-09-30|2|94315",
+   "receita_9m": "587000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-4340c2a242630a83edbe",
+   "document_key": "BR_CVM_023485|DFP|2017-12-31|3|72680",
+   "status": "redatada",
+   "antes": "2018-11-08",
+   "depois": "2018-03-26",
+   "documento_9m": "BR_CVM_023485|ITR|2017-09-30|1|69588",
+   "receita_9m": "4354227000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-4450925b383968d70c2a",
+   "document_key": "BR_CVM_016101|DFP|2017-12-31|2|72149",
+   "status": "redatada",
+   "antes": "2018-11-08",
+   "depois": "2018-03-09",
+   "documento_9m": "BR_CVM_016101|ITR|2017-09-30|1|69655",
+   "receita_9m": "444117000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-f5570d7b3220098577e8",
+   "document_key": "BR_CVM_011975|DFP|2018-12-31|1|87187",
+   "status": "redatada",
+   "antes": "2020-06-26",
+   "depois": "2019-09-06",
+   "documento_9m": "BR_CVM_011975|ITR|2018-09-30|1|87181",
+   "receita_9m": "20473000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-26d148b4b89dd453f34b",
+   "document_key": "BR_CVM_020451|DFP|2017-12-31|2|72315",
+   "status": "redatada",
+   "antes": "2018-11-07",
+   "depois": "2018-03-15",
+   "documento_9m": "BR_CVM_020451|ITR|2017-09-30|1|69623",
+   "receita_9m": "5270000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-3bd9b142e5566c707123",
+   "document_key": "BR_CVM_015458|DFP|2016-12-31|1|63520",
+   "status": "redatada",
+   "antes": "2017-11-20",
+   "depois": "2017-03-24",
+   "documento_9m": "BR_CVM_015458|ITR|2016-09-30|1|61407",
+   "receita_9m": "62799000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-29f9219dcc8c0a64f92a",
+   "document_key": "BR_CVM_011975|DFP|2018-12-31|1|87187",
+   "status": "redatada",
+   "antes": "2020-06-26",
+   "depois": "2019-09-06",
+   "documento_9m": "BR_CVM_011975|ITR|2018-09-30|1|87181",
+   "receita_9m": "47832000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-45cfd934126fa750afe3",
+   "document_key": "BR_CVM_016101|DFP|2017-12-31|2|72149",
+   "status": "redatada",
+   "antes": "2018-11-08",
+   "depois": "2018-03-09",
+   "documento_9m": "BR_CVM_016101|ITR|2017-09-30|1|69655",
+   "receita_9m": "444117000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-d67a02757b920f502000",
+   "document_key": "BR_CVM_016101|DFP|2017-12-31|2|72149",
+   "status": "redatada",
+   "antes": "2018-11-08",
+   "depois": "2018-03-09",
+   "documento_9m": "BR_CVM_016101|ITR|2017-09-30|1|69655",
+   "receita_9m": "327706000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-0978734273d2a93e19b9",
+   "document_key": "BR_CVM_014664|DFP|2018-12-31|2|81565",
+   "status": "redatada",
+   "antes": "2019-11-13",
+   "depois": "2019-03-27",
+   "documento_9m": "BR_CVM_014664|ITR|2018-09-30|2|79178",
+   "receita_9m": "696081000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-dfd65bb6df63264992fa",
+   "document_key": "BR_CVM_016101|DFP|2017-12-31|2|72149",
+   "status": "redatada",
+   "antes": "2018-11-08",
+   "depois": "2018-03-09",
+   "documento_9m": "BR_CVM_016101|ITR|2017-09-30|1|69655",
+   "receita_9m": "444117000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-7760442580847e0e7723",
+   "document_key": "BR_CVM_011975|DFP|2018-12-31|1|87187",
+   "status": "redatada",
+   "antes": "2020-06-26",
+   "depois": "2019-09-06",
+   "documento_9m": "BR_CVM_011975|ITR|2018-09-30|1|87181",
+   "receita_9m": "20473000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-a867f1104ddad68d2c5d",
+   "document_key": "BR_CVM_011975|DFP|2018-12-31|1|87187",
+   "status": "redatada",
+   "antes": "2020-06-26",
+   "depois": "2019-09-06",
+   "documento_9m": "BR_CVM_011975|ITR|2018-09-30|1|87181",
+   "receita_9m": "20473000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-c65659a42359384707a2",
+   "document_key": "BR_CVM_011975|DFP|2018-12-31|1|87187",
+   "status": "redatada",
+   "antes": "2020-06-26",
+   "depois": "2019-09-06",
+   "documento_9m": "BR_CVM_011975|ITR|2018-09-30|1|87181",
+   "receita_9m": "20473000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-1100e722f4ee610938ab",
+   "document_key": "BR_CVM_011975|DFP|2019-12-31|1|94285",
+   "status": "redatada",
+   "antes": "2020-11-16",
+   "depois": "2020-06-26",
+   "documento_9m": "BR_CVM_011975|ITR|2019-09-30|2|94315",
+   "receita_9m": "587000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-a40708297209781c9f19",
+   "document_key": "BR_CVM_011975|DFP|2018-12-31|1|87187",
+   "status": "redatada",
+   "antes": "2020-06-26",
+   "depois": "2019-09-06",
+   "documento_9m": "BR_CVM_011975|ITR|2018-09-30|1|87181",
+   "receita_9m": "20473000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-091104dc398a5e13a7cf",
+   "document_key": "BR_CVM_011975|DFP|2019-12-31|1|94285",
+   "status": "redatada",
+   "antes": "2020-11-16",
+   "depois": "2020-06-26",
+   "documento_9m": "BR_CVM_011975|ITR|2019-09-30|2|94315",
+   "receita_9m": "1327000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-57d58cadf6330557bd64",
+   "document_key": "BR_CVM_015458|DFP|2016-12-31|1|63520",
+   "status": "redatada",
+   "antes": "2017-11-20",
+   "depois": "2017-03-24",
+   "documento_9m": "BR_CVM_015458|ITR|2016-09-30|1|61407",
+   "receita_9m": "62799000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-d1635a9d2c93e78fa780",
+   "document_key": "BR_CVM_014664|DFP|2018-12-31|2|81565",
+   "status": "redatada",
+   "antes": "2019-11-13",
+   "depois": "2019-03-27",
+   "documento_9m": "BR_CVM_014664|ITR|2018-09-30|2|79178",
+   "receita_9m": "696081000.0000000000"
+  },
+  {
+   "rule_id": "dfp-annual-start-b07e9990d85d08f91383",
+   "document_key": "BR_CVM_011975|DFP|2018-12-31|1|87187",
+   "status": "redatada",
+   "antes": "2020-06-26",
+   "depois": "2019-09-06",
+   "documento_9m": "BR_CVM_011975|ITR|2018-09-30|1|87181",
+   "receita_9m": "47832000.0000000000"
+  }
+ ],
+ "e2_sem_9m": []
+}

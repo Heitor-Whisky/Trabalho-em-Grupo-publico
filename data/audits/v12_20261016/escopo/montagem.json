@@ -1,0 +1,590 @@
+{
+ "entradas": {
+  "data\\audits\\v11_20261004\\scope_policy_v11.json": "276d35d329a87b4f6537a40dd4e0d2aafa5814ea7bda1e9bef8f87d9430c1002",
+  "data\\audits\\revisao_v11_20261004\\evidencias\\E06_escopo_tenda_rni_schulz\\escopo_proposto.json": "78f41128eefe50402b5fab4690d0e2416cf226c314b8be44a510270d7d37815c",
+  "data\\audits\\v11_2_20261005\\documents_v11_2.parquet": "341190e80bef523c124f0c09be818b7eeaa4835ab22baa296c78d58a8caf9511",
+  "data\\audits\\v11_2_20261005\\current_candidate_accounts_v11_2.parquet": "a99d8ede3584dbb1cf58894c79e22514417881b54dcba13d817773cae0cefbb7"
+ },
+ "saida": {
+  "arquivo": "data\\audits\\v12_20261016\\escopo\\scope_policy_v12.json",
+  "sha256": "cf3b67f8523c59f474c5c8e2a0e394180a457cd0d5d5928c23e9defb31b28499",
+  "policy_digest": "0a531ae2a5136731c5b1dc52d55140fe2f5add284db9f0b82413eb14524a6015"
+ },
+ "documentos": 39,
+ "companhias": 17,
+ "janelas": 56,
+ "janelas_conferidas": [
+  {
+   "document_key": "BR_CVM_005258|DFP|2011-12-31|1|15392",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": null,
+   "end_date": "2010-12-31",
+   "statements": "BPA:71,BPP:111",
+   "consolidadas": 10,
+   "consolidadas_nao_zero": 0,
+   "individuais": 10
+  },
+  {
+   "document_key": "BR_CVM_005258|DFP|2011-12-31|1|15392",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2010-01-01",
+   "end_date": "2010-12-31",
+   "statements": "DFC_MI:37,DMPL:208,DRA:5,DRE:36,DVA:40",
+   "consolidadas": 14,
+   "consolidadas_nao_zero": 0,
+   "individuais": 14
+  },
+  {
+   "document_key": "BR_CVM_005258|DFP|2015-12-31|1|53458",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": null,
+   "end_date": "2014-12-31",
+   "statements": "BPA:72,BPP:111",
+   "consolidadas": 10,
+   "consolidadas_nao_zero": 0,
+   "individuais": 10
+  },
+  {
+   "document_key": "BR_CVM_005258|DFP|2015-12-31|1|53458",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2014-01-01",
+   "end_date": "2014-12-31",
+   "statements": "DFC_MI:40,DMPL:208,DRA:5,DRE:36,DVA:40",
+   "consolidadas": 14,
+   "consolidadas_nao_zero": 0,
+   "individuais": 14
+  },
+  {
+   "document_key": "BR_CVM_005258|ITR|2016-06-30|2|58482",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2015-01-01",
+   "end_date": "2015-06-30",
+   "statements": "DFC_MI:36,DRE:37,DVA:40",
+   "consolidadas": 14,
+   "consolidadas_nao_zero": 0,
+   "individuais": 14
+  },
+  {
+   "document_key": "BR_CVM_005258|ITR|2016-06-30|2|58482",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2015-04-01",
+   "end_date": "2015-06-30",
+   "statements": "DRE:37",
+   "consolidadas": 7,
+   "consolidadas_nao_zero": 0,
+   "individuais": 7
+  },
+  {
+   "document_key": "BR_CVM_005258|ITR|2016-09-30|1|60212",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2015-07-01",
+   "end_date": "2015-09-30",
+   "statements": "DRE:36",
+   "consolidadas": 7,
+   "consolidadas_nao_zero": 0,
+   "individuais": 7
+  },
+  {
+   "document_key": "BR_CVM_011592|DFP|2016-12-31|4|64774",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2015-01-01",
+   "end_date": "2015-12-31",
+   "statements": "DRE:40",
+   "consolidadas": 7,
+   "consolidadas_nao_zero": 0,
+   "individuais": 7
+  },
+  {
+   "document_key": "BR_CVM_014443|ITR|2024-03-31|1|136948",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2023-01-01",
+   "end_date": "2023-03-31",
+   "statements": "DRE:41",
+   "consolidadas": 7,
+   "consolidadas_nao_zero": 0,
+   "individuais": 7
+  },
+  {
+   "document_key": "BR_CVM_014443|ITR|2024-06-30|2|140663",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2023-01-01",
+   "end_date": "2023-06-30",
+   "statements": "DRE:42",
+   "consolidadas": 7,
+   "consolidadas_nao_zero": 0,
+   "individuais": 7
+  },
+  {
+   "document_key": "BR_CVM_014443|ITR|2024-06-30|2|140663",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2023-04-01",
+   "end_date": "2023-06-30",
+   "statements": "DRE:42",
+   "consolidadas": 7,
+   "consolidadas_nao_zero": 0,
+   "individuais": 7
+  },
+  {
+   "document_key": "BR_CVM_016993|ITR|2011-06-30|1|10847",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2010-01-01",
+   "end_date": "2010-06-30",
+   "statements": "DRE:32",
+   "consolidadas": 7,
+   "consolidadas_nao_zero": 0,
+   "individuais": 7
+  },
+  {
+   "document_key": "BR_CVM_016993|ITR|2011-06-30|1|10847",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2010-04-01",
+   "end_date": "2010-06-30",
+   "statements": "DRE:32",
+   "consolidadas": 7,
+   "consolidadas_nao_zero": 0,
+   "individuais": 7
+  },
+  {
+   "document_key": "BR_CVM_016993|ITR|2011-09-30|1|12724",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2010-01-01",
+   "end_date": "2010-09-30",
+   "statements": "DRE:33",
+   "consolidadas": 7,
+   "consolidadas_nao_zero": 0,
+   "individuais": 7
+  },
+  {
+   "document_key": "BR_CVM_016993|ITR|2011-09-30|1|12724",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2010-07-01",
+   "end_date": "2010-09-30",
+   "statements": "DRE:33",
+   "consolidadas": 7,
+   "consolidadas_nao_zero": 0,
+   "individuais": 7
+  },
+  {
+   "document_key": "BR_CVM_018368|ITR|2016-03-31|1|56199",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2015-01-01",
+   "end_date": "2015-03-31",
+   "statements": "DFC_MI:49,DRA:7,DRE:51,DVA:52",
+   "consolidadas": 16,
+   "consolidadas_nao_zero": 0,
+   "individuais": 15
+  },
+  {
+   "document_key": "BR_CVM_020044|ITR|2024-03-31|1|136781",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2023-01-01",
+   "end_date": "2023-03-31",
+   "statements": "DFC_MI:38,DRA:5,DRE:28,DVA:40",
+   "consolidadas": 16,
+   "consolidadas_nao_zero": 0,
+   "individuais": 16
+  },
+  {
+   "document_key": "BR_CVM_020044|ITR|2024-06-30|1|140536",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2023-01-01",
+   "end_date": "2023-06-30",
+   "statements": "DFC_MI:37,DRA:5,DRE:28,DVA:40",
+   "consolidadas": 16,
+   "consolidadas_nao_zero": 0,
+   "individuais": 16
+  },
+  {
+   "document_key": "BR_CVM_020044|ITR|2024-06-30|1|140536",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2023-04-01",
+   "end_date": "2023-06-30",
+   "statements": "DRA:5,DRE:28",
+   "consolidadas": 7,
+   "consolidadas_nao_zero": 0,
+   "individuais": 7
+  },
+  {
+   "document_key": "BR_CVM_020044|ITR|2024-09-30|1|142642",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2023-01-01",
+   "end_date": "2023-09-30",
+   "statements": "DFC_MI:38,DRA:5,DRE:28,DVA:40",
+   "consolidadas": 16,
+   "consolidadas_nao_zero": 0,
+   "individuais": 16
+  },
+  {
+   "document_key": "BR_CVM_020044|ITR|2024-09-30|1|142642",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2023-07-01",
+   "end_date": "2023-09-30",
+   "statements": "DRA:5,DRE:28",
+   "consolidadas": 7,
+   "consolidadas_nao_zero": 0,
+   "individuais": 7
+  },
+  {
+   "document_key": "BR_CVM_021393|ITR|2024-03-31|1|137231",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2023-01-01",
+   "end_date": "2023-03-31",
+   "statements": "DFC_MD:21,DRA:5,DRE:29,DVA:40",
+   "consolidadas": 14,
+   "consolidadas_nao_zero": 0,
+   "individuais": 16
+  },
+  {
+   "document_key": "BR_CVM_022675|ITR|2012-03-31|1|17827",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2011-01-01",
+   "end_date": "2011-03-31",
+   "statements": "DFC_MI:28,DRA:6,DRE:32,DVA:40",
+   "consolidadas": 15,
+   "consolidadas_nao_zero": 0,
+   "individuais": 15
+  },
+  {
+   "document_key": "BR_CVM_022691|ITR|2017-06-30|1|67276",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2016-01-01",
+   "end_date": "2016-06-30",
+   "statements": "DRE:30",
+   "consolidadas": 7,
+   "consolidadas_nao_zero": 0,
+   "individuais": 7
+  },
+  {
+   "document_key": "BR_CVM_022691|ITR|2017-06-30|1|67276",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2016-04-01",
+   "end_date": "2016-06-30",
+   "statements": "DRE:30",
+   "consolidadas": 7,
+   "consolidadas_nao_zero": 0,
+   "individuais": 7
+  },
+  {
+   "document_key": "BR_CVM_022691|ITR|2017-09-30|1|69260",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2016-01-01",
+   "end_date": "2016-09-30",
+   "statements": "DRE:30",
+   "consolidadas": 7,
+   "consolidadas_nao_zero": 0,
+   "individuais": 7
+  },
+  {
+   "document_key": "BR_CVM_022691|ITR|2017-09-30|1|69260",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2016-07-01",
+   "end_date": "2016-09-30",
+   "statements": "DRE:30",
+   "consolidadas": 7,
+   "consolidadas_nao_zero": 0,
+   "individuais": 7
+  },
+  {
+   "document_key": "BR_CVM_022691|DFP|2017-12-31|3|72888",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2016-01-01",
+   "end_date": "2016-12-31",
+   "statements": "DRE:30",
+   "consolidadas": 7,
+   "consolidadas_nao_zero": 0,
+   "individuais": 7
+  },
+  {
+   "document_key": "BR_CVM_022691|ITR|2018-03-31|2|77086",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2017-01-01",
+   "end_date": "2017-03-31",
+   "statements": "DFC_MI:45,DRA:5,DRE:30,DVA:40",
+   "consolidadas": 14,
+   "consolidadas_nao_zero": 0,
+   "individuais": 14
+  },
+  {
+   "document_key": "BR_CVM_022780|ITR|2013-09-30|2|38137",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2012-01-01",
+   "end_date": "2012-09-30",
+   "statements": "DFC_MI:40,DRA:5,DRE:29,DVA:40",
+   "consolidadas": 16,
+   "consolidadas_nao_zero": 0,
+   "individuais": 16
+  },
+  {
+   "document_key": "BR_CVM_022780|ITR|2013-09-30|2|38137",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2012-07-01",
+   "end_date": "2012-09-30",
+   "statements": "DRA:5,DRE:29",
+   "consolidadas": 7,
+   "consolidadas_nao_zero": 0,
+   "individuais": 7
+  },
+  {
+   "document_key": "BR_CVM_024236|DFP|2016-12-31|1|68951",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2015-01-01",
+   "end_date": "2015-12-31",
+   "statements": "DRE:30",
+   "consolidadas": 7,
+   "consolidadas_nao_zero": 0,
+   "individuais": 7
+  },
+  {
+   "document_key": "BR_CVM_024929|DFP|2020-12-31|1|100058",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2019-01-01",
+   "end_date": "2019-12-31",
+   "statements": "DRE:30",
+   "consolidadas": 7,
+   "consolidadas_nao_zero": 0,
+   "individuais": 7
+  },
+  {
+   "document_key": "BR_CVM_024929|DFP|2022-12-31|1|123456",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2021-01-01",
+   "end_date": "2021-12-31",
+   "statements": "DRE:31",
+   "consolidadas": 7,
+   "consolidadas_nao_zero": 0,
+   "individuais": 7
+  },
+  {
+   "document_key": "BR_CVM_024929|ITR|2023-03-31|1|125935",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2022-01-01",
+   "end_date": "2022-03-31",
+   "statements": "DRE:30",
+   "consolidadas": 7,
+   "consolidadas_nao_zero": 0,
+   "individuais": 7
+  },
+  {
+   "document_key": "BR_CVM_025089|ITR|2021-09-30|1|109529",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2020-01-01",
+   "end_date": "2020-09-30",
+   "statements": "DRE:32",
+   "consolidadas": 7,
+   "consolidadas_nao_zero": 0,
+   "individuais": 7
+  },
+  {
+   "document_key": "BR_CVM_025089|ITR|2021-09-30|1|109529",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2020-07-01",
+   "end_date": "2020-09-30",
+   "statements": "DRE:32",
+   "consolidadas": 7,
+   "consolidadas_nao_zero": 0,
+   "individuais": 7
+  },
+  {
+   "document_key": "BR_CVM_025089|DFP|2021-12-31|2|113174",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2020-01-01",
+   "end_date": "2020-12-31",
+   "statements": "DRE:32",
+   "consolidadas": 7,
+   "consolidadas_nao_zero": 0,
+   "individuais": 7
+  },
+  {
+   "document_key": "BR_CVM_025089|ITR|2022-03-31|2|116827",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2021-01-01",
+   "end_date": "2021-03-31",
+   "statements": "DFC_MI:42,DRA:6,DRE:31,DVA:40",
+   "consolidadas": 15,
+   "consolidadas_nao_zero": 0,
+   "individuais": 15
+  },
+  {
+   "document_key": "BR_CVM_025089|ITR|2022-06-30|1|119485",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2021-01-01",
+   "end_date": "2021-06-30",
+   "statements": "DFC_MI:45,DRA:6,DRE:32,DVA:40",
+   "consolidadas": 15,
+   "consolidadas_nao_zero": 0,
+   "individuais": 15
+  },
+  {
+   "document_key": "BR_CVM_025089|ITR|2022-06-30|1|119485",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2021-04-01",
+   "end_date": "2021-06-30",
+   "statements": "DRA:6,DRE:32",
+   "consolidadas": 7,
+   "consolidadas_nao_zero": 0,
+   "individuais": 7
+  },
+  {
+   "document_key": "BR_CVM_025232|ITR|2020-09-30|1|98612",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2019-01-01",
+   "end_date": "2019-09-30",
+   "statements": "DRE:38",
+   "consolidadas": 7,
+   "consolidadas_nao_zero": 0,
+   "individuais": 7
+  },
+  {
+   "document_key": "BR_CVM_025232|ITR|2020-09-30|1|98612",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2019-07-01",
+   "end_date": "2019-09-30",
+   "statements": "DRE:38",
+   "consolidadas": 7,
+   "consolidadas_nao_zero": 0,
+   "individuais": 7
+  },
+  {
+   "document_key": "BR_CVM_025232|DFP|2020-12-31|1|102488",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2019-01-01",
+   "end_date": "2019-12-31",
+   "statements": "DRE:36",
+   "consolidadas": 7,
+   "consolidadas_nao_zero": 0,
+   "individuais": 7
+  },
+  {
+   "document_key": "BR_CVM_025232|ITR|2021-03-31|1|104391",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2020-01-01",
+   "end_date": "2020-03-31",
+   "statements": "DFC_MI:37,DRA:5,DRE:40,DVA:42",
+   "consolidadas": 16,
+   "consolidadas_nao_zero": 0,
+   "individuais": 15
+  },
+  {
+   "document_key": "BR_CVM_025232|ITR|2021-06-30|2|107957",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2020-01-01",
+   "end_date": "2020-06-30",
+   "statements": "DFC_MD:17,DRA:6,DRE:38,DVA:40",
+   "consolidadas": 15,
+   "consolidadas_nao_zero": 0,
+   "individuais": 12
+  },
+  {
+   "document_key": "BR_CVM_025232|ITR|2021-06-30|2|107957",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2020-04-01",
+   "end_date": "2020-06-30",
+   "statements": "DRA:6,DRE:38",
+   "consolidadas": 7,
+   "consolidadas_nao_zero": 0,
+   "individuais": 7
+  },
+  {
+   "document_key": "BR_CVM_025372|DFP|2019-12-31|3|99878",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2018-01-01",
+   "end_date": "2018-12-31",
+   "statements": "DRE:35",
+   "consolidadas": 7,
+   "consolidadas_nao_zero": 0,
+   "individuais": 7
+  },
+  {
+   "document_key": "BR_CVM_025500|DFP|2020-12-31|1|102392",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2019-01-01",
+   "end_date": "2019-12-31",
+   "statements": "DRE:29",
+   "consolidadas": 7,
+   "consolidadas_nao_zero": 0,
+   "individuais": 7
+  },
+  {
+   "document_key": "BR_CVM_025500|ITR|2021-03-31|1|104115",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2020-01-01",
+   "end_date": "2020-03-31",
+   "statements": "DFC_MI:32,DRA:5,DRE:29,DVA:40",
+   "consolidadas": 15,
+   "consolidadas_nao_zero": 0,
+   "individuais": 15
+  },
+  {
+   "document_key": "BR_CVM_025500|ITR|2021-06-30|1|108065",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2020-01-01",
+   "end_date": "2020-06-30",
+   "statements": "DFC_MI:38,DRA:5,DRE:29,DVA:40",
+   "consolidadas": 15,
+   "consolidadas_nao_zero": 0,
+   "individuais": 15
+  },
+  {
+   "document_key": "BR_CVM_025500|ITR|2021-06-30|1|108065",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2020-04-01",
+   "end_date": "2020-06-30",
+   "statements": "DRA:5,DRE:29",
+   "consolidadas": 7,
+   "consolidadas_nao_zero": 0,
+   "individuais": 7
+  },
+  {
+   "document_key": "BR_CVM_025500|ITR|2021-09-30|1|109845",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2020-01-01",
+   "end_date": "2020-09-30",
+   "statements": "DRA:5,DRE:29,DVA:40",
+   "consolidadas": 12,
+   "consolidadas_nao_zero": 0,
+   "individuais": 12
+  },
+  {
+   "document_key": "BR_CVM_025500|ITR|2021-09-30|1|109845",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2020-07-01",
+   "end_date": "2020-09-30",
+   "statements": "DRA:5,DRE:29",
+   "consolidadas": 7,
+   "consolidadas_nao_zero": 0,
+   "individuais": 7
+  },
+  {
+   "document_key": "BR_CVM_025704|DFP|2022-12-31|1|124603",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2021-01-01",
+   "end_date": "2021-12-31",
+   "statements": "DRE:28",
+   "consolidadas": 7,
+   "consolidadas_nao_zero": 0,
+   "individuais": 7
+  },
+  {
+   "document_key": "BR_CVM_025704|ITR|2023-03-31|1|126389",
+   "exercise_order": "PENÚLTIMO",
+   "start_date": "2022-01-01",
+   "end_date": "2022-03-31",
+   "statements": "DFC_MI:35,DRA:5,DRE:28",
+   "consolidadas": 10,
+   "consolidadas_nao_zero": 0,
+   "individuais": 11
+  }
+ ],
+ "documented_consolidated_absence": 10,
+ "mills_10588": {
+  "document_key": "BR_CVM_022012|ITR|2011-06-30|1|10588",
+  "decisao": "fora da lista",
+  "motivo": "o consolidado de 2011 do ITR 2T11 não é modelo zerado: há controlada pequena consolidada. Não cabe a ausência documentada de consolidado (nível da observação) nem o operando individual equivalente (a janela que falta é o exercício 2010 consolidado, e a DFP 2010 só tem individual). A formação de 30/09/2011 fica fora das datas da base e conta só para a maturação",
+  "pares_consolidado_individual_2011": 21,
+  "pares_iguais": 8,
+  "receita_6m11_consolidada_mil": "308985.0000000000",
+  "receita_6m11_individual_mil": "308843.0000000000",
+  "lucro_6m11_consolidado_mil": "44755.0000000000",
+  "lucro_6m11_individual_mil": "44755.0000000000"
+ }
+}

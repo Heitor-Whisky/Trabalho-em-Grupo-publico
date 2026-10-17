@@ -47,7 +47,11 @@ EQUATION_ACCOUNT_LABELS = {
                    'Lucro ou Prejuízo Líquido do Período', 'Lucro ou Prejuízo Líquido Consolidado do Período'},
     ('DRE','3.11.01'): {'Atribuído a Sócios da Empresa Controladora', 'Atribuído aos Sócios da Empresa Controladora'},
     ('DRE','3.11.02'): {'Atribuído a Sócios Não Controladores', 'Atribuído aos Sócios Não Controladores'},
+    ('BPP','2.03.09'): {'Participação dos Acionistas Não Controladores'},
 }
+# v12 (policy key owners_total_without_nci): the same document's balance line proving the absence of non-controlling interests.
+NCI_EQUITY = ('BPP', '2.03.09')
+NCI_KEY = ['company_id', 'document_id', 'filing_version', 'consolidated', 'currency', 'end_date']
 
 
 def normalize_account_label(value):
@@ -79,6 +83,13 @@ class AccountingControls:
     def __init__(self, rules=None, policy=None):
         self.policy={'absolute_tolerance_brl':'0.01','scale_ratio_min':500,'scale_ratio_max':2000,'scale_min_accounts':3}|(policy or {})
         self.rules=(rules or {}).get('rules',[])
+        # v12 owners_total_without_nci ({'version': ...}): with 3.11.01 and 3.11.02 both reported as zero against a
+        # non-zero 3.11, and the non-controlling equity of the same document at the window end reported as zero, the
+        # attribution divergence is resolved as owners = total (hypothesis owners_equal_total_no_nci_proven, labeled on
+        # the three rows). Without the key nothing changes. The NCI rows must be in the transformed source.
+        rule=self.policy.get('owners_total_without_nci')
+        if rule is not None and (not isinstance(rule,dict) or not rule.get('version')):raise ValueError('owners_total_without_nci requires a version')
+        self._nci={}
         self.rules_by_key=defaultdict(list)
         ids=set()
         for rule in self.rules:
@@ -188,7 +199,20 @@ class AccountingControls:
         # so neither a later version nor another window can supply evidence.
         by_check={c['control']:c for c in checks}
         attribution=by_check.get('income_attribution')
-        if attribution and attribution['status']=='divergence':
+        rule=self.policy.get('owners_total_without_nci')
+        if rule and attribution and attribution['status']=='divergence':
+            owners,minority,total=index[('DRE','3.11.01')],index[('DRE','3.11.02')],index[('DRE','3.11')]
+            zero_attribution=(len(owners)==len(minority)==len(total)==1 and owners[0]['analytic_value']==0 and minority[0]['analytic_value']==0
+                              and total[0]['analytic_value'] is not None and total[0]['analytic_value']!=0)
+            nci=[r for r in self._nci.get(tuple(rows[0].get(k) for k in NCI_KEY),[]) if (r.get('filing_date') or '')<=cutoff] if zero_attribution else []
+            if len(nci)==1 and nci[0]['raw_quality_status']=='available' and nci[0]['raw_analytic_value']==0:
+                for r in (total[0],owners[0],minority[0]):
+                    invalid[r['canonical_id']]=[n for n in invalid[r['canonical_id']] if n!='income_attribution']
+                    r['control_warnings'].append('owners_equal_total_no_nci_proven')
+                owners[0]['analytic_value']=total[0]['analytic_value']
+                attribution.update(resolution='owners_equal_total_no_nci_proven',hypothesis_version=rule['version'],
+                                   supporting_canonical_ids=[nci[0]['canonical_id']],restriction_scope=[])
+        if attribution and attribution['status']=='divergence' and not attribution.get('resolution'):
             bridge_names=['continuing_income','total_income','income_tax_discontinued']
             bridges=[by_check.get(n) for n in bridge_names]
             bridge_ids={cid for c in bridges if c for cid in c['canonical_ids']}
@@ -247,6 +271,13 @@ class AccountingControls:
             keys=['company_id','document_type','reference_date']
             source=source.filter(pl.col('filing_version')==pl.col('filing_version').max().over(keys))
         result=[];checks=[];applications=[]
+        self._nci={}
+        if self.policy.get('owners_total_without_nci'):
+            nci=source.filter((pl.col('statement_type')==NCI_EQUITY[0])&(pl.col('account_code')==NCI_EQUITY[1])&pl.col('equity_column').is_null())
+            for r in nci.to_dicts():
+                if equation_account_is_applicable(r):
+                    r['raw_analytic_value']=decimal(r.get('raw_analytic_value',r['analytic_value']));r['raw_quality_status']=r.get('raw_quality_status',r['quality_status'])
+                    self._nci.setdefault(tuple(r.get(k) for k in NCI_KEY),[]).append(r)
         for group in source.partition_by(GROUP):
             originals=group.to_dicts()
             for r in originals:

@@ -1,0 +1,367 @@
+{
+ "empresas": 30,
+ "documentos_escopo": 2488,
+ "por_classe": [
+  {
+   "classe": "consistente",
+   "marcado_no_portao": false,
+   "len": 2182
+  },
+  {
+   "classe": "consistente",
+   "marcado_no_portao": true,
+   "len": 136
+  },
+  {
+   "classe": "sem_evidencia",
+   "marcado_no_portao": false,
+   "len": 76
+  },
+  {
+   "classe": "sem_evidencia",
+   "marcado_no_portao": true,
+   "len": 40
+  },
+  {
+   "classe": "x0_001",
+   "marcado_no_portao": false,
+   "len": 15
+  },
+  {
+   "classe": "x0_001",
+   "marcado_no_portao": true,
+   "len": 9
+  },
+  {
+   "classe": "x1000",
+   "marcado_no_portao": true,
+   "len": 30
+  }
+ ],
+ "x1000_ou_x0_001": [
+  {
+   "company_id": "BR_CVM_003549",
+   "document_key": "BR_CVM_003549|ITR|2020-06-30|1|97736",
+   "consolidated": false,
+   "classe": "x0_001"
+  },
+  {
+   "company_id": "BR_CVM_003549",
+   "document_key": "BR_CVM_003549|DFP|2025-12-31|1|154621",
+   "consolidated": false,
+   "classe": "x0_001"
+  },
+  {
+   "company_id": "BR_CVM_003549",
+   "document_key": "BR_CVM_003549|ITR|2020-06-30|1|97736",
+   "consolidated": true,
+   "classe": "x0_001"
+  },
+  {
+   "company_id": "BR_CVM_003549",
+   "document_key": "BR_CVM_003549|DFP|2025-12-31|1|154621",
+   "consolidated": true,
+   "classe": "x0_001"
+  },
+  {
+   "company_id": "BR_CVM_006815",
+   "document_key": "BR_CVM_006815|ITR|2011-03-31|1|9734",
+   "consolidated": false,
+   "classe": "x1000"
+  },
+  {
+   "company_id": "BR_CVM_006815",
+   "document_key": "BR_CVM_006815|ITR|2011-09-30|4|59830",
+   "consolidated": false,
+   "classe": "x0_001"
+  },
+  {
+   "company_id": "BR_CVM_006815",
+   "document_key": "BR_CVM_006815|ITR|2012-03-31|2|30128",
+   "consolidated": false,
+   "classe": "x0_001"
+  },
+  {
+   "company_id": "BR_CVM_006815",
+   "document_key": "BR_CVM_006815|ITR|2011-03-31|1|9734",
+   "consolidated": true,
+   "classe": "x1000"
+  },
+  {
+   "company_id": "BR_CVM_006815",
+   "document_key": "BR_CVM_006815|ITR|2012-03-31|2|30128",
+   "consolidated": true,
+   "classe": "x0_001"
+  },
+  {
+   "company_id": "BR_CVM_007811",
+   "document_key": "BR_CVM_007811|ITR|2019-03-31|1|97474",
+   "consolidated": false,
+   "classe": "x1000"
+  },
+  {
+   "company_id": "BR_CVM_007811",
+   "document_key": "BR_CVM_007811|ITR|2019-06-30|1|97657",
+   "consolidated": false,
+   "classe": "x1000"
+  },
+  {
+   "company_id": "BR_CVM_007811",
+   "document_key": "BR_CVM_007811|ITR|2019-09-30|1|97899",
+   "consolidated": false,
+   "classe": "x1000"
+  },
+  {
+   "company_id": "BR_CVM_007811",
+   "document_key": "BR_CVM_007811|ITR|2019-03-31|1|97474",
+   "consolidated": true,
+   "classe": "x1000"
+  },
+  {
+   "company_id": "BR_CVM_007811",
+   "document_key": "BR_CVM_007811|ITR|2019-06-30|1|97657",
+   "consolidated": true,
+   "classe": "x1000"
+  },
+  {
+   "company_id": "BR_CVM_007811",
+   "document_key": "BR_CVM_007811|ITR|2019-09-30|1|97899",
+   "consolidated": true,
+   "classe": "x1000"
+  },
+  {
+   "company_id": "BR_CVM_011215",
+   "document_key": "BR_CVM_011215|ITR|2016-03-31|1|56288",
+   "consolidated": false,
+   "classe": "x0_001"
+  },
+  {
+   "company_id": "BR_CVM_011215",
+   "document_key": "BR_CVM_011215|ITR|2017-03-31|1|65497",
+   "consolidated": false,
+   "classe": "x1000"
+  },
+  {
+   "company_id": "BR_CVM_014362",
+   "document_key": "BR_CVM_014362|DFP|2019-12-31|1|91014",
+   "consolidated": false,
+   "classe": "x1000"
+  },
+  {
+   "company_id": "BR_CVM_018414",
+   "document_key": "BR_CVM_018414|DFP|2024-12-31|1|145753",
+   "consolidated": false,
+   "classe": "x1000"
+  },
+  {
+   "company_id": "BR_CVM_018414",
+   "document_key": "BR_CVM_018414|DFP|2025-12-31|1|154916",
+   "consolidated": false,
+   "classe": "x1000"
+  },
+  {
+   "company_id": "BR_CVM_018414",
+   "document_key": "BR_CVM_018414|DFP|2024-12-31|1|145753",
+   "consolidated": true,
+   "classe": "x1000"
+  },
+  {
+   "company_id": "BR_CVM_018414",
+   "document_key": "BR_CVM_018414|DFP|2025-12-31|1|154916",
+   "consolidated": true,
+   "classe": "x1000"
+  },
+  {
+   "company_id": "BR_CVM_019771",
+   "document_key": "BR_CVM_019771|ITR|2018-03-31|3|74543",
+   "consolidated": false,
+   "classe": "x0_001"
+  },
+  {
+   "company_id": "BR_CVM_019771",
+   "document_key": "BR_CVM_019771|ITR|2019-03-31|1|83356",
+   "consolidated": false,
+   "classe": "x1000"
+  },
+  {
+   "company_id": "BR_CVM_019771",
+   "document_key": "BR_CVM_019771|ITR|2018-03-31|3|74543",
+   "consolidated": true,
+   "classe": "x0_001"
+  },
+  {
+   "company_id": "BR_CVM_019771",
+   "document_key": "BR_CVM_019771|ITR|2019-03-31|1|83356",
+   "consolidated": true,
+   "classe": "x1000"
+  },
+  {
+   "company_id": "BR_CVM_020125",
+   "document_key": "BR_CVM_020125|ITR|2020-06-30|1|95106",
+   "consolidated": false,
+   "classe": "x0_001"
+  },
+  {
+   "company_id": "BR_CVM_020125",
+   "document_key": "BR_CVM_020125|ITR|2021-06-30|1|106749",
+   "consolidated": false,
+   "classe": "x1000"
+  },
+  {
+   "company_id": "BR_CVM_020125",
+   "document_key": "BR_CVM_020125|ITR|2020-06-30|1|95106",
+   "consolidated": true,
+   "classe": "x0_001"
+  },
+  {
+   "company_id": "BR_CVM_020125",
+   "document_key": "BR_CVM_020125|ITR|2021-06-30|1|106749",
+   "consolidated": true,
+   "classe": "x1000"
+  },
+  {
+   "company_id": "BR_CVM_022608",
+   "document_key": "BR_CVM_022608|ITR|2013-03-31|1|27833",
+   "consolidated": false,
+   "classe": "x0_001"
+  },
+  {
+   "company_id": "BR_CVM_022608",
+   "document_key": "BR_CVM_022608|ITR|2014-03-31|1|37801",
+   "consolidated": false,
+   "classe": "x1000"
+  },
+  {
+   "company_id": "BR_CVM_022845",
+   "document_key": "BR_CVM_022845|DFP|2012-03-31|1|19708",
+   "consolidated": false,
+   "classe": "x1000"
+  },
+  {
+   "company_id": "BR_CVM_022845",
+   "document_key": "BR_CVM_022845|DFP|2012-03-31|1|19708",
+   "consolidated": true,
+   "classe": "x1000"
+  },
+  {
+   "company_id": "BR_CVM_022845",
+   "document_key": "BR_CVM_022845|ITR|2012-06-30|1|24248",
+   "consolidated": true,
+   "classe": "x0_001"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "document_key": "BR_CVM_023426|ITR|2022-06-30|1|119861",
+   "consolidated": false,
+   "classe": "x0_001"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "document_key": "BR_CVM_023426|ITR|2022-09-30|1|121833",
+   "consolidated": false,
+   "classe": "x0_001"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "document_key": "BR_CVM_023426|ITR|2023-03-31|1|126072",
+   "consolidated": false,
+   "classe": "x0_001"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "document_key": "BR_CVM_023426|DFP|2025-12-31|1|155549",
+   "consolidated": false,
+   "classe": "x0_001"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "document_key": "BR_CVM_023426|ITR|2022-06-30|1|119861",
+   "consolidated": true,
+   "classe": "x0_001"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "document_key": "BR_CVM_023426|ITR|2022-09-30|1|121833",
+   "consolidated": true,
+   "classe": "x0_001"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "document_key": "BR_CVM_023426|ITR|2023-03-31|1|126072",
+   "consolidated": true,
+   "classe": "x0_001"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "document_key": "BR_CVM_023426|DFP|2025-12-31|1|155549",
+   "consolidated": true,
+   "classe": "x0_001"
+  },
+  {
+   "company_id": "BR_CVM_024317",
+   "document_key": "BR_CVM_024317|DFP|2016-12-31|1|70549",
+   "consolidated": false,
+   "classe": "x1000"
+  },
+  {
+   "company_id": "BR_CVM_024317",
+   "document_key": "BR_CVM_024317|DFP|2016-12-31|1|70549",
+   "consolidated": true,
+   "classe": "x1000"
+  },
+  {
+   "company_id": "BR_CVM_024716",
+   "document_key": "BR_CVM_024716|DFP|2018-12-31|1|80868",
+   "consolidated": false,
+   "classe": "x1000"
+  },
+  {
+   "company_id": "BR_CVM_024716",
+   "document_key": "BR_CVM_024716|DFP|2018-12-31|1|80868",
+   "consolidated": true,
+   "classe": "x1000"
+  },
+  {
+   "company_id": "BR_CVM_025399",
+   "document_key": "BR_CVM_025399|ITR|2020-06-30|1|97711",
+   "consolidated": false,
+   "classe": "x0_001"
+  },
+  {
+   "company_id": "BR_CVM_025399",
+   "document_key": "BR_CVM_025399|ITR|2021-06-30|1|107648",
+   "consolidated": false,
+   "classe": "x1000"
+  },
+  {
+   "company_id": "BR_CVM_025399",
+   "document_key": "BR_CVM_025399|ITR|2020-06-30|1|97711",
+   "consolidated": true,
+   "classe": "x0_001"
+  },
+  {
+   "company_id": "BR_CVM_025399",
+   "document_key": "BR_CVM_025399|ITR|2021-06-30|1|107648",
+   "consolidated": true,
+   "classe": "x1000"
+  },
+  {
+   "company_id": "BR_CVM_025518",
+   "document_key": "BR_CVM_025518|DFP|2019-12-31|1|98998",
+   "consolidated": false,
+   "classe": "x1000"
+  },
+  {
+   "company_id": "BR_CVM_026247",
+   "document_key": "BR_CVM_026247|ITR|2021-03-31|1|106245",
+   "consolidated": false,
+   "classe": "x1000"
+  },
+  {
+   "company_id": "BR_CVM_026247",
+   "document_key": "BR_CVM_026247|ITR|2021-03-31|1|106245",
+   "consolidated": true,
+   "classe": "x1000"
+  }
+ ]
+}

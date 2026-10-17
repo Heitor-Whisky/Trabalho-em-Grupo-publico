@@ -91,7 +91,7 @@ def matching_rows(engine, attribute, mapping):
 
 class AccountingBasis:
     def __init__(self, rows, mapping, tolerance, precision_evidence=None, cutoff=None, comparison_allowance=None, statement_order=False,
-                 rows_normalized=False):
+                 rows_normalized=False, deterministic=False, evidence_scope='accumulated'):
         # Callers select the historical rows; cutoff governs documentary
         # precision here, as in the existing public contract.
         # statement_order (as-restated variant): documents are ordered by the
@@ -101,6 +101,17 @@ class AccountingBasis:
         # content (a subset's scale groups are never more mixed, and converted rows
         # are recomputed from unchanged fields), and no row is modified here, so it
         # is skipped instead of being repeated for every flow variable.
+        # deterministic (v12, policy key deterministic_basis): overlapping periods are compared in sorted order, one
+        # comparison per unordered pair of origin sets, and precision bounds read origins in sorted order, so the lineage
+        # no longer depends on PYTHONHASHSEED. evidence_scope (v12, policy key basis_evidence_scope = 'consulted'): each
+        # check embeds only the comparisons it consulted and those about its documents, instead of the list accumulated by
+        # every check of the variable (about half of the lineage bytes). Both default to the earlier behaviour.
+        if evidence_scope not in ('accumulated', 'consulted'):
+            raise ValueError('Unsupported basis evidence scope: ' + str(evidence_scope))
+        self.deterministic = deterministic
+        self.evidence_scope = evidence_scope
+        self._comparison_items = []
+        self._consulted = None
         if not rows_normalized:
             rows = normalize_dimension_rows(rows)
         self.tolerance = tolerance
@@ -173,18 +184,25 @@ class AccountingBasis:
         if not self.cutoff or not (self.precision_evidence or self.comparison_allowance):
             return self.tolerance
         key = (frozenset(a[1]), frozenset(b[1]))
+        if self.deterministic:
+            key = frozenset(key)  # the same pair compared in either direction is one comparison
+        if self._consulted is not None:
+            self._consulted.add(key)
         if key in self.precision_cache:
             return self.precision_cache[key]
         from marketdata.analytics.precision import configured_comparison_bound
         from types import SimpleNamespace
         cells = [SimpleNamespace(value=v, origins=ids) for v, ids in (a, b)]
-        bound, reason, sources = configured_comparison_bound(cells, self.precision_evidence, self.cutoff, self.rows, self.comparison_allowance)
+        bound, reason, sources = configured_comparison_bound(cells, self.precision_evidence, self.cutoff, self.rows, self.comparison_allowance,
+                                                             ordered=self.deterministic)
         if bound is None or bound <= self.tolerance:
             self.precision_cache[key] = self.tolerance
             return self.tolerance
-        self.precision_comparisons.append({'origins': sorted(a[1] | b[1]),
+        entry = {'origins': sorted(a[1] | b[1]),
             'difference': str(a[0]-b[0]), 'tolerance': str(bound),
-            'reason': reason, 'sources': sources, 'accepted': abs(a[0]-b[0]) <= bound})
+            'reason': reason, 'sources': sources, 'accepted': abs(a[0]-b[0]) <= bound}
+        self.precision_comparisons.append(entry)
+        self._comparison_items.append((key, entry))
         self.precision_cache[key] = bound
         return bound
 
@@ -196,9 +214,24 @@ class AccountingBasis:
                 and m['statement'] == row['statement_type'] and m['code'] == row['account_code']
                 and label_matches(row['account_name'],[m['description']],mapping) and m['start'] <= row['end_date'] <= m['end']
                 and m['status'] == 'validated' and m.get('source') and m.get('justification') for m in members)
-        return row['statement_type'] in mapping['statements'] and row['account_code'] == mapping['code'] and label_matches(row['account_name'],scope_account_names(mapping,row['consolidated']),mapping)
+        scope = False if row.get('scope_operand_equivalence') else row['consolidated']  # v12 operand scope: published individual line
+        return row['statement_type'] in mapping['statements'] and row['account_code'] == mapping['code'] and label_matches(row['account_name'],scope_account_names(mapping,scope),mapping)
 
     def check(self, origins):
+        if self.evidence_scope == 'accumulated':
+            return self._check(origins)
+        self._consulted = set()
+        try:
+            reasons, evidence = self._check(origins)
+        finally:
+            consulted, self._consulted = self._consulted, None
+        docs = set(evidence.get('documents', [])) | set(evidence.get('bridge_documents', [])) | set(evidence.get('unconnected_documents', []))
+        about = lambda entry: {self.rows[o]['document_key'] for o in entry['origins'] if o in self.rows} & docs
+        return reasons, {**evidence, 'basis_evidence_scope': 'consulted_comparisons_and_check_documents',
+                         'precision_comparisons': [entry for key, entry in self._comparison_items if key in consulted or about(entry)],
+                         'reported_candidate_reconciliations': [r for r in self.reported_candidate_reconciliations if r['document'] in docs]}
+
+    def _check(self, origins):
         used = [self.rows[o] for o in origins if o in self.rows]
         docs = sorted({r['document_key'] for r in used})
         evidence = dict(documents=docs, scope='known_structured_periods_only', revisions=[],
@@ -226,6 +259,8 @@ class AccountingBasis:
             shared = pa.keys() & pb.keys()
             if not shared:
                 return 'unknown'
+            if self.deterministic:
+                shared = sorted(shared)  # any() stops at the first conflict: the comparisons made must not follow the hash order
             if any(self.profile_dimensions[a][k]!=self.profile_dimensions[b][k] or len(self.profile_dimensions[a][k])!=1 for k in shared):
                 return 'conflict'
             if any(pa[k][0] is None or pb[k][0] is None or abs(pa[k][0]-pb[k][0]) > self.comparison_tolerance(pa[k], pb[k]) for k in shared):

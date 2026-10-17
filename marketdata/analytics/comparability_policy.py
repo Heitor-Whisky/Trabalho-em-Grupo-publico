@@ -26,6 +26,24 @@ class ComparabilityPolicy:
             raise ValueError('Invalid operand revision action')
         if s.get('fiscal_calendar', 'calendar_only') not in {'calendar_only', 'document_derived'}:
             raise ValueError('Invalid fiscal calendar mode')
+        if not isinstance(s.get('deterministic_basis', False), bool):
+            raise ValueError('deterministic_basis must be true or false')
+        if s.get('basis_evidence_scope', 'accumulated') not in {'accumulated', 'consulted'}:
+            raise ValueError('Invalid basis_evidence_scope')
+        # v12 (E07): accumulated TTM over fiscal years ending in March, June or September at calendar quarter ends.
+        if not isinstance(s.get('fiscal_quarter_end_years', False), bool) or (
+                s.get('fiscal_quarter_end_years') and s.get('fiscal_calendar') != 'document_derived'):
+            raise ValueError('fiscal_quarter_end_years must be true or false and requires fiscal_calendar document_derived')
+        # v12 (E07): immaterial route differences accepted within an explicit fraction of the larger compared value and,
+        # optionally, a cap in units of the coarsest source scale.
+        relative = s.get('route_relative_tolerance')
+        if relative is not None:
+            valid = isinstance(relative, dict) and relative.get('version')
+            fraction = Decimal(str(relative.get('fraction', 'x'))) if valid else None
+            units = relative.get('max_source_units') if valid else None
+            if (fraction is None or not fraction.is_finite() or not Decimal(0) < fraction <= Decimal('0.01')
+                    or (units is not None and (type(units) is not int or not 1 <= units <= 10))):
+                raise ValueError('route_relative_tolerance requires a version, 0 < fraction <= 0.01 and, if given, 1 <= max_source_units <= 10')
         allowance = s.get('comparison_allowance', {})
         if allowance:
             units = Decimal(str(allowance.get('source_units', 0)))
@@ -230,7 +248,8 @@ def selected_evidence(calculation):
             continue
         if key == 'operand_status':
             continue
-        if key in {'external_documentary_evidence', 'continuity_assumption', 'account_controls'}:
+        # rejected_scope_operand_alternatives (v12): contradicted routes stay in the lineage, outside the dependencies.
+        if key in {'external_documentary_evidence', 'continuity_assumption', 'account_controls', 'rejected_scope_operand_alternatives'}:
             continue
         if isinstance(value, dict):
             yield from selected_evidence(value)
@@ -250,9 +269,13 @@ def result_metadata(cell, engine):
     # the DFC add-back, absent intangible capex line taken as zero).
     scopes = {json.dumps(n['scope_assumption'], sort_keys=True): n['scope_assumption']
               for n in nodes if 'scope_assumption' in n}
+    # v12: attribution resolved by the controls layer (owners_equal_total_no_nci_proven) and immaterial route
+    # differences accepted under route_relative_tolerance.
+    controls = {json.dumps(n[k], sort_keys=True): n[k] for n in nodes for k in ('control_assumption', 'tolerance_assumption') if k in n}
     continuity = bool(hypotheses)
     hypotheses.update(estimates)
     hypotheses.update(scopes)
+    hypotheses.update(controls)
     scope = getattr(engine, 'scope_resolution', None)
     if scope and scope['inherited']:
         assumption = {**scope, 'not_performed': scope['not_performed']}
@@ -268,6 +291,8 @@ def result_metadata(cell, engine):
         kind = 'continuity_hypothesis'
     elif scopes:
         kind = 'scope_hypothesis'
+    elif controls:
+        kind = 'control_hypothesis'
     elif any(n.get('method') == 'externally_disclosed_exact_period' for n in nodes):
         kind = 'externally_reported'
     elif cell.formula in {'reported', 'reported_exact_twelve_months', 'reported_with_incompatible_derivation_rejected',
@@ -288,6 +313,14 @@ def result_metadata(cell, engine):
             warnings.add('operands_postdate_restatement')
         if node.get('rejected_hypothetical_alternatives'):
             warnings.add('hypothetical_route_contradicted_by_valid_reported_window')
+        if node.get('scope_assumption', {}).get('hypothesis') == 'scope_operand_individual_equivalent':
+            warnings.add('scope_operand_individual_equivalent')
+        if node.get('control_assumption', {}).get('hypothesis') == 'owners_equal_total_no_nci_proven':
+            warnings.add('owners_equal_total_no_nci_proven')
+        if node.get('rejected_scope_operand_alternatives'):
+            warnings.add('scope_operand_route_contradicted_by_consolidated_route')
+        if node.get('tolerance_assumption'):
+            warnings.add('route_difference_accepted_relative_immaterial')
         rejected = node.get('rejected_derivation', {}).get('accounting_basis', {})
         if rejected.get('continuity_not_applied'):
             warnings.add('rejected_derivation:' + rejected['continuity_not_applied'])

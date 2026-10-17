@@ -227,16 +227,22 @@ class ResearchIndicators(AdvancedIndicators):
         # is still blocking unless an externally reviewed scope explains it.
         dfc=self.component('dda_dfc_candidate',end,ttm);rou=self.component('dda_rou_candidate',end,ttm)
         comparison='DFC_not_available_as_independent_confirmation'
+        # v12 operand scope: a DFC read from an individual-equivalent operand is not an independent confirmation that can
+        # block a DVA built from consolidated rows only; the divergent DFC stays in the lineage.
+        operand_scope=getattr(self.engine,'operand_scope_dependent',lambda cell:False)
+        rejected_dfc=None
         if dfc.value is not None:
             if abs(dda.value-dfc.value)<=self.comparison_limit([dda,dfc]):comparison='DFC_within_comparison_limit'
             elif rou.value is not None and abs(dda.value-dfc.value-rou.value)<=self.comparison_limit([dda,dfc,rou]):comparison='DFC_plus_separate_ROU_within_limit'
+            elif operand_scope(dfc) and not operand_scope(dda):
+                comparison='DFC_scope_operand_divergence_not_independent_confirmation';rejected_dfc=dfc
             else:return unavailable('known_DVA_DFC_scope_divergence',[dda,dfc,rou])
         elif dfc.origins:
             # Do not hide known disagreements in available YTD source values
             # behind a missing quarter in the redundant DFC time series.
             for offset in range(4 if ttm else 1):
                 e=quarter_end(end,-offset);fiscal=e[:4]+'-01-01'
-                candidates=[];candidate_cells=[]
+                candidates=[];candidate_cells=[];substituted=[]
                 for concept in ['dda_dva','dda_dfc_candidate','dda_rou_candidate']:
                     r=self.rules[concept];rows=[x for x in self.engine.rows if x['start_date']==fiscal and x['end_date']==e
                         and x['statement_type'] in r['statements'] and label_matches(x['account_name'],r['names'],r)
@@ -251,9 +257,12 @@ class ResearchIndicators(AdvancedIndicators):
                         if any(x['quality_status']!='available' for x in rows):
                             return unavailable('secondary_DDA_source_quality_conflict',[dda,dfc])
                     values={x['analytic_value']*r.get('sign',1) for x in rows if x['analytic_value'] is not None and x['quality_status']=='available'}
+                    substituted.append(any(x.get('scope_operand_equivalence') for x in rows))
                     candidates.append(next(iter(values)) if len(values)==1 else None)
                     candidate_cells.append(Cell(candidates[-1],origins={x['canonical_id'] for x in rows}))
                 a,b,c=candidates
+                if substituted[1] and not substituted[0]:
+                    continue  # v12 operand scope: the individual-equivalent DFC does not confirm or block the consolidated DVA
                 if a is not None and b is not None and abs(a-b)>self.comparison_limit(candidate_cells[:2]) and (c is None or abs(a-b-c)>self.comparison_limit(candidate_cells)):
                     return unavailable('known_YTD_DVA_DFC_scope_divergence',[dda,dfc,rou])
             comparison='DFC_temporal_series_incomplete_DVA_primary_validated'
@@ -267,6 +276,9 @@ class ResearchIndicators(AdvancedIndicators):
             reported_subperiod_checks=annual_checks)
         if reconciliation_waived:
             dda.calculation['dda_fallback'] = 'direct_dda_dva_structural_reconciliation_waived'
+        if rejected_dfc is not None:
+            dda.calculation['rejected_scope_operand_alternatives']=[{'concept':'dda_dfc_candidate','value':str(rejected_dfc.value),
+                'rejection':'scope_operand_route_contradicted_by_consolidated_route','calculation':rejected_dfc.calculation}]
         return dda
 
     def calculate(self,end):

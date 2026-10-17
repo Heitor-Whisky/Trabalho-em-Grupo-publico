@@ -270,11 +270,16 @@ def regenerate(config_path, policy_path=None, scope_policy_path=None):
             'recomputed': len(selected) - reused, 'sha256': compute_file_sha256(dest)})
         del accounts
     integration = cfg['integration']
+    # v12 (integration.company_partitions_input): the contract pass reads each company's stage files, without an intermediate long file.
+    sources = ({'current': root / integration['current'] / 'companies',
+                **{label: root / name / 'companies' for label, name in integration['additional'].items()}}
+               if integration.get('company_partitions_input') else None)
     result = integrate_analytical(finished[integration['current']],
         {label: finished[name] for label, name in integration['additional'].items()},
         root / 'analytical_long.parquet', root / 'analytical_wide.parquet', integration.get('dependency_contract'),
         workers=int(integration.get('workers', 1)), executor=ProcessPoolExecutor,
-        memory_budget_gb=integration.get('memory_budget_gb'), memory_factor=float(integration.get('memory_factor', 3.0)))
+        memory_budget_gb=integration.get('memory_budget_gb'), memory_factor=float(integration.get('memory_factor', 3.0)),
+        company_sources=sources)
     for p, h in hashes.items():
         if compute_file_sha256(Path(p)) != h:
             raise ValueError(f'Frozen input changed during execution: {p}')

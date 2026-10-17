@@ -73,6 +73,11 @@ class KnowledgeQuarters:
             from marketdata.services.documentary_metadata import DocumentaryMetadata
             rows = DocumentaryMetadata.apply_at_cutoff(rows, self.cutoff)
         rows = [r for r in rows if not r.get('available_date') or (self.cutoff and r['available_date'] <= self.cutoff)]
+        # v12 operand-level scope (policy key operand_level_individual_equivalent): before any scope filter, the listed
+        # consolidated windows read the individual rows of the same document, labeled in each reported cell.
+        self.scope_operand_log = []
+        if scope_policy is not None and consolidated is True and getattr(scope_policy, 'operand_equivalents', None):
+            rows, self.scope_operand_log = scope_policy.substitute_operands(rows, self.cutoff)
         # Only available rows establish a normalized comparison dimension.
         # Raw scale/value fields remain untouched for export and precision.
         rows = normalize_dimension_rows([r for r in rows if r.get('filing_date') and self.cutoff and r['filing_date'] <= self.cutoff])
@@ -224,7 +229,58 @@ class KnowledgeQuarters:
     def comparison_bound(self, cells):
         from marketdata.analytics.precision import configured_comparison_bound
         return configured_comparison_bound(cells, self.precision_evidence, self.cutoff,
-            self.history_by_origin, self.comparability_policy.settings.get('comparison_allowance'))
+            self.history_by_origin, self.comparability_policy.settings.get('comparison_allowance'),
+            ordered=bool(self.comparability_policy.settings.get('deterministic_basis')))
+
+    def operand_scope_dependent(self, cell):
+        """True when the cell's selected evidence reads a v12 operand-scope (individual equivalent) row."""
+        if not any(e['status'] == 'substituted' for e in self.scope_operand_log):
+            return False
+        from marketdata.analytics.comparability_policy import selected_evidence
+        return any(n.get('scope_assumption', {}).get('hypothesis') == 'scope_operand_individual_equivalent'
+                   for n in selected_evidence(cell.calculation))
+
+    def routes_disagree(self, a, b):
+        if a.signatures != b.signatures:
+            return True
+        diff = abs(a.value - b.value)
+        if diff <= self.tolerance:
+            return False
+        bound, _, _ = self.comparison_bound([a, b])
+        return bound is None or diff > max(self.tolerance, bound)
+
+    def without_contradicted_operand_scope(self, cells):
+        """Valid routes minus those resting on the operand-scope hypothesis that a consolidated-only route contradicts.
+
+        Like a continuity hypothesis contradicted by a reported window, an individual-equivalent operand is not a second
+        proven measurement that can invalidate a route built from consolidated rows only. Returns (kept, rejected)."""
+        hypothetical = [c for c in cells if self.operand_scope_dependent(c)]
+        proven = [c for c in cells if not any(c is h for h in hypothetical)]
+        if not hypothetical or not proven:
+            return cells, []
+        rejected = [h for h in hypothetical if any(self.routes_disagree(p, h) for p in proven)]
+        return [c for c in cells if not any(c is r for r in rejected)], rejected
+
+    def relative_route_acceptance(self, cells, difference):
+        """v12 route_relative_tolerance: the labeled assumption when an immaterial difference fits the explicit fraction."""
+        policy = self.comparability_policy.settings.get('route_relative_tolerance')
+        if not policy or any(c.value is None for c in cells):
+            return None
+        relative_bound = Decimal(str(policy['fraction'])) * max(abs(c.value) for c in cells)
+        units_bound = None
+        if policy.get('max_source_units') is not None:
+            factors = {'UNIDADE': Decimal(1), 'MIL': Decimal(1000), 'MILHAO': Decimal(1000000)}
+            scales = [factors.get(self.history_by_origin[o].get('scale')) for c in cells for o in c.origins if o in self.history_by_origin]
+            if not scales or any(f is None for f in scales):
+                return None
+            units_bound = policy['max_source_units'] * max(scales)
+        bound = relative_bound if units_bound is None else min(relative_bound, units_bound)
+        if abs(difference) > bound:
+            return None
+        return {'hypothesis': 'immaterial_route_difference_accepted', 'version': policy['version'], 'fraction': str(policy['fraction']),
+                'max_source_units': policy.get('max_source_units'), 'difference': str(difference), 'relative_bound': str(relative_bound),
+                'units_bound': None if units_bound is None else str(units_bound), 'bound': str(bound), 'values': [str(c.value) for c in cells],
+                'not_performed': ['identification_of_the_correct_figure', 'notes_review_of_the_difference']}
 
     def reconciliation_limit(self, cells):
         if not self.comparability_policy.settings.get('comparison_allowance'):
@@ -242,7 +298,9 @@ class KnowledgeQuarters:
             # The basis keeps only the history rows that match the mapping, in order: give it those rows.
             self.basis_cache[key] = AccountingBasis(matching_rows(self, 'history', mapping), mapping, self.tolerance,
                 self.precision_evidence, self.cutoff, self.comparability_policy.settings.get('comparison_allowance'),
-                statement_order=self.latest_known, rows_normalized=True)
+                statement_order=self.latest_known, rows_normalized=True,
+                deterministic=bool(self.comparability_policy.settings.get('deterministic_basis')),
+                evidence_scope=self.comparability_policy.settings.get('basis_evidence_scope', 'accumulated'))
         reasons, evidence = self.basis_cache[key].check(set().union(*(c.origins for c in cells)))
         if self.documentary_evidence is not None:
             reasons, evidence = self.documentary_evidence.check(mapping, cells, result, self, reasons, evidence)
@@ -332,14 +390,17 @@ class KnowledgeQuarters:
                     description_evidence.append({'origin': r['canonical_id'], 'warning': 'external_accounting_break_crossed'})
             if r["quality_status"] != "available":
                 reasons.add(r["quality_status"])
-            valid_names = scope_account_names(mapping,self.consolidated)
+            # A v12 operand-scope row is the published individual line: its label is checked as individual and its
+            # signature takes the mapping's canonical name, like the individual scope does.
+            individual_label = not self.consolidated or bool(r.get('scope_operand_equivalence'))
+            valid_names = scope_account_names(mapping, False if r.get('scope_operand_equivalence') else self.consolidated)
             if not label_matches(r['account_name'],valid_names,mapping):
                 reasons.add("account_definition_not_verified")
             if r["analytic_value"] is None:
                 reasons.add("null_analytical_value")
             else:
                 values.add(r["analytic_value"])
-            signature_name = mapping['names'][0] if (not self.consolidated and r['account_name'] in valid_names) else r['account_name']
+            signature_name = mapping['names'][0] if (individual_label and r['account_name'] in valid_names) else r['account_name']
             if enabled(mapping):
                 signature_name=normalized_label(signature_name, mapping['description_normalization'])
                 description_evidence.append({'origin':r['canonical_id'],'original_description':r['account_name'],
@@ -380,7 +441,22 @@ class KnowledgeQuarters:
             reasons.add("incompatible_account_regime_currency_scale_or_method")
         value = next(iter(values)) if not reasons and values else None
         origins = {r["canonical_id"] for r in selected_candidates}
+        substituted = [r['scope_operand_equivalence'] for r in selected_candidates if r.get('scope_operand_equivalence')]
+        scope_operand = ({'scope_assumption': {'hypothesis': 'scope_operand_individual_equivalent',
+            'version': substituted[0]['policy_version'], 'origins': sorted(r['canonical_id'] for r in selected_candidates if r.get('scope_operand_equivalence')),
+            'documents': sorted({s['document_key'] for s in substituted}),
+            'windows': sorted({json.dumps(s['window'], sort_keys=True) for s in substituted}),
+            'evidence': list({json.dumps(s, sort_keys=True): s for s in substituted}.values()),
+            'not_performed': sorted({v for s in substituted for v in s['not_performed']})}} if substituted else {})
+        owners_rule = [r for r in selected_candidates if 'owners_equal_total_no_nci_proven' in (r.get('control_warnings') or [])]
+        if owners_rule:
+            # v12 owners_total_without_nci: the zero attribution was resolved by the controls layer as owners = total.
+            scope_operand = {**scope_operand, 'control_assumption': {'hypothesis': 'owners_equal_total_no_nci_proven',
+                'origins': sorted(r['canonical_id'] for r in owners_rule), 'documents': sorted({r['document_key'] for r in owners_rule}),
+                'evidence': 'income attribution reported as zero for owners and non-controlling interests; non-controlling equity of the same document reported as zero',
+                'not_performed': ['attribution_reported_by_the_issuer', 'notes_review_of_non_controlling_interests']}}
         return Cell(value, reasons, origins, signatures, "reported", {"method": "reported", "equivalent_candidates": sorted(origins),
+            **scope_operand,
             **({'normalized_dimension_evidence':[{ 'origin':r['canonical_id'], **r['dimension_normalization_evidence']} for r in selected_candidates if r.get('dimension_normalization_evidence')]} if any(r.get('dimension_normalization_evidence') for r in selected_candidates) else {}),
             **({'excluded_source_placeholders':excluded_evidence} if excluded_evidence else {}),
             **({'reported_candidate_reconciliation': candidate_reconciliation} if candidate_reconciliation else {}),
@@ -440,6 +516,14 @@ class KnowledgeQuarters:
         """Choose between a directly reported quarter and its YTD difference."""
         # A restricted candidate is evidence, not an absent method to bypass.
         if direct.origins and derived.origins and current.origins and previous.origins:
+            valid = [c for c in (direct, derived) if c.value is not None and not c.reasons]
+            kept, rejected = self.without_contradicted_operand_scope(valid) if len(valid) == 2 else (valid, [])
+            if rejected:
+                # v12 operand scope: keep the route from consolidated rows only; the contradicted one stays in the lineage.
+                chosen = kept[0]
+                label = 'reported_operand_scope_derivation_rejected' if chosen is direct else 'derived_operand_scope_report_rejected'
+                return Cell(chosen.value, set(chosen.reasons), set(chosen.origins), set(chosen.signatures), label,
+                            {'selected': chosen.calculation, 'rejected_scope_operand_alternatives': [r.calculation for r in rejected]})
             if direct.value is not None and not direct.reasons and (derived.value is None or derived.reasons):
                 # A coherent directly reported quarter remains usable;
                 # a stale subtraction is not evidence against that row.
@@ -456,10 +540,14 @@ class KnowledgeQuarters:
                 bound, reason, sources = self.comparison_bound([direct, current, previous])
                 difference = direct.value - derived.value
                 metadata = {"reported": str(direct.value), "derived": str(derived.value), "difference": str(difference), "tolerance": str(bound) if bound is not None else None, "precision_reason": reason, "precision_sources": sources}
+                relative = None if bound is not None and abs(difference) <= bound else self.relative_route_acceptance([direct, derived], difference)
                 if bound is not None and abs(difference) <= bound:
                     route = 'reported_accepted_research_allowance' if reason.startswith('research_source_scale_allowance:') else 'reported_accepted_documented_precision'
                     result = combine([direct, derived], [1, 0], route)
                     result.calculation.update(metadata)
+                elif relative:
+                    result = combine([direct, derived], [1, 0], 'reported_accepted_relative_immaterial')
+                    result.calculation.update(metadata, tolerance_assumption=relative)
                 else:
                     result = Cell(None, {"direct_derived_disagreement"}, direct.origins | derived.origins, direct.signatures | derived.signatures, "direct_versus_difference", {"method": "comparison_failed", "inputs": [direct.calculation, derived.calculation], **metadata})
             else:
@@ -597,6 +685,16 @@ class KnowledgeQuarters:
             annual_end = (date.fromisoformat(fiscal) - timedelta(days=1)).isoformat()
             periods = [(prior_fiscal, annual_end), (fiscal, end), (prior_fiscal, prior_end)]
             fiscal_calendar = {'mode': 'document_derived', 'fiscal_start': fiscal, 'fiscal_year_end_month': year_end}
+        elif (mapping['kind'] == 'flow' and self.comparability_policy.settings.get('fiscal_quarter_end_years')
+              and self.fiscal_year_end_month(end) in (3, 6, 9) and d.month != self.fiscal_year_end_month(end)):
+            # v12 (E07): a fiscal year ending in March, June or September, at a calendar quarter end: prior fiscal annual +
+            # current fiscal YTD - prior fiscal YTD (the January windows of the calendar route are never published).
+            year_end = self.fiscal_year_end_month(end)
+            fiscal = self.fiscal_start(end, year_end)
+            prior_fiscal = str(int(fiscal[:4]) - 1) + fiscal[4:]
+            annual_end = (date.fromisoformat(fiscal) - timedelta(days=1)).isoformat()
+            periods = [(prior_fiscal, annual_end), (fiscal, end), (prior_fiscal, prior_end)]
+            fiscal_calendar = {'mode': 'document_derived_quarter_end_year', 'fiscal_start': fiscal, 'fiscal_year_end_month': year_end}
         elif mapping['kind'] != 'flow' or d.month not in (3, 6, 9):
             return Cell(reasons={'accumulated_ttm_route_not_applicable'})
         else:
@@ -637,6 +735,17 @@ class KnowledgeQuarters:
                      "reported_route": evidence(direct), "quarter_sum_route": evidence(derived),
                      "accumulated_route": evidence(accumulated)}
         alternatives = [c for c in (derived, accumulated) if c.value is not None]
+        if direct.value is not None and not direct.reasons:
+            alternatives, rejected_scope = self.without_contradicted_operand_scope(alternatives + [direct])
+            alternatives = [c for c in alternatives if c is not direct]
+            if rejected_scope and not any(r is direct for r in rejected_scope):
+                selection['rejected_scope_operand_alternatives'] = [evidence(c) | {
+                    'rejection': 'scope_operand_route_contradicted_by_consolidated_route'} for c in rejected_scope]
+        elif len([c for c in alternatives if not c.reasons]) == 2:
+            alternatives, rejected_scope = self.without_contradicted_operand_scope(alternatives)
+            if rejected_scope:
+                selection['rejected_scope_operand_alternatives'] = [evidence(c) | {
+                    'rejection': 'scope_operand_route_contradicted_by_consolidated_route'} for c in rejected_scope]
         if direct.value is not None:
             from marketdata.analytics.comparability_policy import selected_evidence
             rejected = [c for c in alternatives
@@ -664,7 +773,10 @@ class KnowledgeQuarters:
                         b, reason, sources = self.comparison_bound([direct, c])
                         selection.setdefault('route_comparison_checks', []).append({'difference':str(diff),'bound':str(b) if b is not None else None,'reason':reason,'sources':sources})
                         effective_bound = max(self.tolerance, b or self.tolerance)
-                        if diff > effective_bound:
+                        relative = self.relative_route_acceptance([direct, c], direct.value - c.value) if diff > effective_bound else None
+                        if relative:
+                            selection.setdefault('tolerance_assumption', relative)
+                        elif diff > effective_bound:
                             disagreements.append(c)
                 if disagreements:
                     reasons.add("direct_derived_disagreement")
@@ -716,7 +828,11 @@ class KnowledgeQuarters:
                     selection['route_precision_check'] = {'difference': str(diff), 'bound': str(bound) if bound is not None else None,
                         'reason': precision_reason, 'sources': sources}
                     if bound is None or diff > max(self.tolerance, bound):
-                        reasons.add('valid_ttm_routes_disagree')
+                        relative = self.relative_route_acceptance([derived, accumulated], derived.value - accumulated.value)
+                        if relative:
+                            selection['tolerance_assumption'] = relative
+                        else:
+                            reasons.add('valid_ttm_routes_disagree')
             selection['selected_route'] = chosen.formula
             selection['comparison'] = ('conflict' if reasons and alternatives else
                                        'reconciled' if len(alternatives)==2 else 'single_valid_route' if alternatives else 'no_valid_route')
