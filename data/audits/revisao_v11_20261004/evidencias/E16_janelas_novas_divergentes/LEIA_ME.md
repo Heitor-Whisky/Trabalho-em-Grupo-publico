@@ -135,7 +135,7 @@ O `baixar_documentos.py` não baixa de novo o que já está em `fontes.json`.
 
 ## Pendências
 
-- **Verificação independente.** A v9 exigia consenso com uma verificação independente, e o E16 ainda não tem a sua. Base de cada decisão:
+- **Verificação independente.** Feita depois deste texto: [verificacao.json](verificacao.json), 17 itens (17 confirmado). Nota de 17/10/2026 (v12): o texto original dizia que ela faltava. Base de cada decisão:
   - regra da v9 e conferência das pontas, que concordam: E16-01, 05, 07, 08, 14 e 16;
   - só a conferência das pontas, com a regra da v9 inconclusiva: E16-09 e E16-11;
   - documento: E16-02, 03, 04, 06, 15 e 17;

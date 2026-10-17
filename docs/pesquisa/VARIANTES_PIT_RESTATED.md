@@ -46,7 +46,7 @@ Por isso o painel oferece crescimentos que nunca misturam bases:
 
 ## Onde está cada coisa
 
-- **Painel PIT com colunas reapresentadas:** `data/exports/v10d_20261001/painel_fundamentos.parquet` e a aba Painel do Excel v10d.
+- **Painel PIT com colunas reapresentadas:** o painel vigente, `data/exports/v12_20261017/painel_fundamentos.parquet`, e a aba Painel do [Excel v12](../../PAINEL_FUNDAMENTOS_MESTRADO_v12.xlsx). Desde a v10d, as colunas `*_restated` são as mesmas; o painel reapresentado completo fica em `painel_reapresentado.parquet`, só em Parquet desde a v12.
 - **Painel reapresentado completo:** `painel_reapresentado.parquet`, com 2010 e trimestres publicados só como comparativos.
 - **Comparação célula a célula:** `pit_vs_reapresentado.parquet`, com `restated_available_from` e os documentos de origem; o resumo está na aba PIT x reapresentado.
 - **Implementação:** `vintage_mode = latest_known` em `marketdata/analytics/knowledge_quarters.py`, com `candidate_rank`, `pins` e `same_document`. A dispensa por reapresentação está em `comparability_policy.py`; as observações reapresentadas, em `services/quarterly_research.py` (`restated_observations`).

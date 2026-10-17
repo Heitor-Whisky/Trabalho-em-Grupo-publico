@@ -124,7 +124,7 @@ O `baixar_documentos.py` não baixa de novo o que já está em `fontes.json`. O 
 
 ## Limitações
 
-- **Verificação independente.** As decisões não passaram por uma verificação independente, como a da v9.
+- **Verificação independente.** Feita depois deste texto: [verificacao.json](verificacao.json), 74 itens (74 confirmado). Nota de 17/10/2026 (v12): o texto original dizia que ela faltava.
 - **Proventos conferidos com documento.** Só nas 4 janelas corrigidas e nas que precisaram de diagnóstico (CMIG3 2021, TRIS3 2025). Nas concordantes, os proventos são os da B3. Um erro da B3 compensado por um erro igual do Yahoo passaria despercebido.
 - **Convenção.** A documental soma os proventos em caixa até a saída, sem desconto nem reinvestimento (E03b). Na CMIG3 2022 a diferença para a convenção reinvestida é de 0,2 pp.
 - **Fechamentos oficiais.** A CPFE3 2015 também usa os fechamentos oficiais nas pontas. Parte da correção (cerca de 0,9 pp) vem das barras do Yahoo fora da COTAHIST, e não só da bonificação omitida.

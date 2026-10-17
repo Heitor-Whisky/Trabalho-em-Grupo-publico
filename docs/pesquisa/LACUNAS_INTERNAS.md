@@ -126,3 +126,8 @@ Por linha:
 | `core_internal_gap_count` | número de células internas da linha |
 | `core_internal_gap_variables` | quais variáveis estão com lacuna interna |
 | `knowledge_date_after_next_observation` | algum valor da linha ficou disponível só depois do corte da observação seguinte |
+
+## Situação na v12 (17/10/2026)
+
+O painel v12 tem 30.359 lacunas internas, contra 31.812 na v11.2, e nenhuma com causa não mapeada. As companhias novas têm 487 delas. A trava das lacunas contra a v11.2 ([trava_vs_v11_2](../../data/exports/v12_20261017/trava_vs_v11_2.csv)) não tem falha inesperada: as falhas são das companhias novas ou das companhias com mudança documentada, ou aumentos de contagem por causa explicados por essas companhias. As lacunas por divergência de identidade contábil (977 células em 144 empresas) estão no [portão de qualidade](../../data/exports/v12_20261017/qualidade/qualidade.json).
+

@@ -183,6 +183,6 @@ python data/audits/revisao_v11_1_20261004/evidencias/E17b_quebras_proventos/deci
   - A triagem atribui um único grupo por janela, então o E17a (grupo ações) não tem esta chave.
   - As correções já gravadas na v11.1 foram conferidas sem chave em comum.
   - Rótulo sugerido: `corrigido_documental`.
-- **Verificação independente.** Como no E16, este tema não tem verificação própria.
+- **Verificação independente.** Feita depois deste texto: [verificacao.json](verificacao.json), 30 itens (30 confirmado). Nota de 17/10/2026 (v12): o texto original dizia que ela faltava.
 - **Limite por evento.** Duas conferências do Yahoo ficam no limite de 1e-4 (FRAS3 23/06/2017 e 06/05/2019). Elas não mudam a decisão, porque as janelas diferem em 0,00 e +0,17 pp.
 - **TOTS3.** A ata dá R$ 0,13 por ação (arredondado; total de R$ 24.816.612,56). A B3 registra R$ 0,13014413, que confere dentro da tolerância. A série ligada usa o valor do documento, e o efeito é inferior a 0,001 pp.

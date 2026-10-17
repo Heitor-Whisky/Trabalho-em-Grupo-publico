@@ -91,7 +91,7 @@ Junto com as 307 correções da v11, não há chave repetida, e as 314 são apli
 - **Direitos a debêntures (VIVR11, IFCM11 e IFCM12).** A unidade é uma debênture por direito, com fator de cotação 1 na COTAHIST, como no precedente SEQL3 2024-03-31 da verificação do E10. O aviso da IFCM não diz o código de cada série; a ligação foi feita pela ordem do ISIN (D01 para a 1ª série, D02 para a 2ª). Como os dois fecham no preço mínimo, a banda não depende dessa ligação.
 - **JALL3.** A diferença de +0,73 pp inclui a convenção do E10 para proventos: caixa, sem reinvestimento, contra o Yahoo, que reinveste.
 - **CVCB3.** A mudança do número de distribuição em 29/06/2023 (114 para 115) não tem efeito financeiro, segundo o CE 061/2023-VNC da B3. O fato relevante foi baixado do RAD/CVM, e não da cópia do site de RI usada pela auditoria.
-- **Verificação.** Falta a verificação independente do E17c.
+- **Verificação independente.** Feita depois deste texto: [verificacao.json](verificacao.json), 11 itens (11 confirmado). Nota de 17/10/2026 (v12): o texto original dizia que ela faltava.
 - **Fora desta pasta.** Nada foi aplicado na formação, e nada foi alterado fora daqui.
 
 ## Como rodar (da raiz, P314)

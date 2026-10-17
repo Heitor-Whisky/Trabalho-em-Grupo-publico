@@ -123,7 +123,7 @@ O `baixar_documentos.py` não baixa de novo o que já está em `fontes.json`.
 
 ## Pendências
 
-- **Verificação independente.** Como no E16, falta a verificação adversarial: o `verificacao.json` que `retornos/montar_correcoes_v11_1.py` e `alertas/montar_alertas_janela_v11_1.py` exigem.
+- **Verificação independente.** Feita depois deste texto: [verificacao.json](verificacao.json), 3 itens (3 confirmado). Nota de 17/10/2026 (v12): o texto original dizia que ela faltava.
 - **Base das decisões.** As três repousam em documento (aviso e ata), como os proventos do E16 (E16-02, 03, 04 e 06).
   - A regra da v9 fica `divergente_inconclusivo` nas três. Na BRKM3 de 31/03/2014, a leitura estrita dá `corrigir_para_b3`.
   - O teste do movimento bruto não separa as fontes nesses dias: o ruído do papel tem p95 de 4 a 6%.

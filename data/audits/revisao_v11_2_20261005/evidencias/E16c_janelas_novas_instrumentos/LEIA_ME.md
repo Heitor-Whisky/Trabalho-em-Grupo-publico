@@ -84,7 +84,7 @@ Os índices IPE são `https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ip
 
 ## Pendências
 
-- **Verificação independente.** Falta o `verificacao.json` que `retornos/montar_correcoes_v11_2.py` e `alertas/montar_alertas_janela_v11_2.py` exigem. A decisão da janela 1 repousa no documento (como E16-02, 03, 04 e 06); a da janela 2, na regra do E02.
+- **Verificação independente.** Feita depois deste texto: [verificacao.json](verificacao.json), 2 itens (2 confirmado). Nota de 17/10/2026 (v12): o texto original dizia que ela faltava.
 - **Valor do ativo distribuído** (ver acima): 1º pregão (+39,27%) ou data de saída (+42,52%, usada).
 - **Alertas** (`alertas_sugeridos` em `resultado.json` e `rotulo_sugerido` em `decisoes.csv`): 2020-03-31 → `corrigido_para_b3`; 2020-12-31 → `corrigido_documental`.
 - As janelas vizinhas da GPA (2020-06-30, 2020-09-30 e 2021-03-31) têm as duas pontas do mesmo lado da cisão e não foram alteradas; a de 2020-09-30 (saída em 04/01/2021) e a de 2020-12-31 (entrada em 04/01/2021) ficam consistentes entre si.
