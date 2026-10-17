@@ -50,7 +50,8 @@ CORRECTION_COLUMNS = ["return_original", "entry_adjusted_original", "exit_adjust
 # Only with a ``correction_type`` column in the corrections (v11); earlier corrections keep the columns above.
 TYPED_CORRECTION_COLUMNS = ["return_correction_type", "return_suspension"]
 CORRECTION_TYPES = {"b3_series": B3_SOURCE, "documental": DOCUMENTAL_SOURCE, "opa_cash_exit": OPA_SOURCE, "suspend": None,
-                    "succession_documental": SUCCESSION_SOURCE}  # v11.1: window crossing a documented code succession
+                    "succession_documental": SUCCESSION_SOURCE,  # v11.1: window crossing a documented code succession
+                    "succession_documental_rights": SUCCESSION_SOURCE}  # v12.1: the same, with subscription rights in the exit value
 SUSPENDED_STATUS = "suspended_by_review"
 REASONS = ["on_selected", "pn_fallback", "unit_fallback", "below_threshold", "history_incomplete", "no_yahoo_series", "no_listed_candidate"]
 
@@ -288,7 +289,9 @@ def _apply_typed(returns, corrections, source=None, strict=True):
     offer for the delisted share (held until the window's exit); B3 volume is required at entry only.
     ``succession_documental`` (v11.1): a window whose instrument code is succeeded inside it (documented
     conversion of the same company's share); entry on the old code, exit on the new one times the documented
-    ratio, cash events added, B3 volume at both ends.
+    ratio, cash events added, B3 volume at both ends. ``succession_documental_rights`` (v12.1): the same window with subscription
+    rights distributed inside it, valued in the exit at their observed price (e.g. Contax 31/12/2019, LIQO3 > ATMP3 and LIQO1); same
+    source and checks as ``succession_documental``, its own type label.
     Every typed row must carry the window's own entry and exit dates and its evidence; the provider return
     need not exist. Replaced rows take the type's price source and are marked traded and observed.
     """
@@ -324,7 +327,7 @@ def _apply_typed(returns, corrections, source=None, strict=True):
         positive = pl.all_horizontal([p.is_finite() & (p > 0) for p in [pl.col("_c_entry_adjusted"), pl.col("_c_exit_adjusted")]])
         checks |= {"preços positivos": ~replace | positive,
                    "volume B3 na entrada": ~replace | (pl.col("_c_entry_volume") > 0),
-                   "volume B3 na saída": ~kind.is_in(["documental", "succession_documental"]) | (pl.col("_c_exit_volume") > 0)}
+                   "volume B3 na saída": ~kind.is_in(["documental", "succession_documental", "succession_documental_rights"]) | (pl.col("_c_exit_volume") > 0)}
         if "_c_return" in rows.columns:
             ratio = pl.col("_c_exit_adjusted") / pl.col("_c_entry_adjusted") - 1
             checks["retorno igual à razão dos valores"] = ~replace | ((pl.col("_c_return") - ratio).abs() <= 1e-9 * (1 + ratio.abs()))

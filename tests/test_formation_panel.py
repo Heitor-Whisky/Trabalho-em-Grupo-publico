@@ -566,3 +566,14 @@ def test_a_plain_succession_may_be_followed_by_a_listed_conversion_of_its_succes
         liquidity_successions(candidates, prices, sx.with_columns(pl.lit("false").alias("successor_listed_before")))
     with pytest.raises(ValueError, match="encadeada"):
         liquidity_successions(candidates, prices, sx.with_columns(pl.lit("true").alias("successor_listed_before")))
+
+
+def test_typed_succession_with_rights_uses_the_succession_source_with_its_own_label():
+    """v12.1 (Contax 31/12/2019): code succession inside the window plus subscription rights in the exit value."""
+    returns = returns_with_benchmark()
+    key = (pl.col("company_id") == "A") & (pl.col("formation_date") == date(2022, 3, 31))
+    row = apply_return_corrections(returns, typed("succession_documental_rights")).filter(key).row(0, named=True)
+    assert row["entry_price_source"] == row["exit_price_source"] == "documental_code_succession"
+    assert row["return_correction_type"] == "succession_documental_rights" and row["return_status"] == "observed"
+    with pytest.raises(ValueError, match="volume B3 na saída"):
+        apply_return_corrections(returns, typed("succession_documental_rights", exit_volume=0.0))

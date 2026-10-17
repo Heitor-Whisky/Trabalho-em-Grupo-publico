@@ -22,7 +22,7 @@ import polars as pl
 
 KEY = ["company_id", "formation_date"]
 LABEL = {"b3_series": "corrigido_para_b3", "documental": "corrigido_documental", "opa_cash_exit": "saida_opa_dinheiro",
-         "succession_documental": "corrigido_documental"}
+         "succession_documental": "corrigido_documental", "succession_documental_rights": "corrigido_documental"}
 NEUTRAL = ["concordante", "corrigido_para_b3", "yahoo_confirmado", "somente_b3", "somente_yahoo", "repeticao", "codigo_duplo",
            "corrigido_documental", "saida_opa_dinheiro"]
 SPECIAL_BDI = ["05", "06", "07", "08", "58"]
