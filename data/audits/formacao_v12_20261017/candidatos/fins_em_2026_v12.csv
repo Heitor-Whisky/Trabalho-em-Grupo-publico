@@ -1,0 +1,2 @@
+company_id,ticker,isin,last_session,last_name_cotahist,next_ticker_same_name,next_isin,next_first_session,next_last_session,document,document_sha256,decision
+BR_CVM_027570,CCTY3,BRCCTYACNOR7,2026-09-28,RDVC CITY,,,,,,,"registrado; sem linhagem (troca posterior à aba 2011-2025, fora da regra das sucessões da aba)"

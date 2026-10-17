@@ -1,0 +1,1064 @@
+{
+  "inputs": {
+    "data\\research\\cotahist_vista_v11_20261004\\manifest.json": "007f9f63181a438bd1b6e3f7e329313e4ecb0fe1ddd99b26eb4a89009f05c724",
+    "data\\research\\round5\\research_policy_v1.json": "01155135b8414b6bf4474d4cabbaecbb2b0d9d31da3ef9f30a74c62be30db760",
+    "data\\research\\eventos_b3_v12_20261017\\eventos_dinheiro.parquet": "415777050f5bb1b46257018ad61ee2d6a610254d8af385f087ec985ce689eb54",
+    "data\\research\\eventos_b3_v12_20261017\\eventos_acoes.parquet": "4b8ddc70e1930401851cd814c9e5dbff7f9c0b85d71183aa31a266a480513a22",
+    "data\\research\\eventos_b3_20261002\\eventos_dinheiro.parquet": "fb1235f89602e4c5b853d20906efccd86105f6d02166bc0b4f4be584cb8a5801",
+    "data\\research\\eventos_b3_20261002\\eventos_acoes.parquet": "4523bd42ccd3f97b66ae8c7b473c37333b822aabca3e06b33319f08403999046",
+    "data\\audits\\formacao_v12_20261017\\candidatos\\candidatos_novas_base.csv": "c502e4123a84208aacf29bea8744a58346347b316e0f9f88c29afe417b477fc7",
+    "data\\research\\round17\\janelas_ticker_v12.csv": "e726f48a535f06c737b1fe78340db7b123899fd6ce915f1f3c22cff1d9238673",
+    "data\\research\\precos_yahoo_v12_20261017\\precos.parquet": "95e827d516b02d5ef12d4c2d089e27cbbe1da7d815ed1271a828ff46e4a084de",
+    "data\\audits\\formacao_v11_2_20261005\\resultado\\calendario.parquet": "487f5e66cb77695a9ef2f3095a4cb69118b1d6126ebd20cc697c6b7eed67dea4"
+  },
+  "code": {
+    "marketdata\\services\\b3_total_return.py": "d95b35ae9678d70a3834a7cd03c626464c8c6f4534e231257f9d44b669d7f770",
+    "data\\research\\serie_b3_v12_20261017\\construir.py": "8cc613606f04b51ddbcace07306b29befe27f5a605ab97601ddfaf9c2fb6ec56"
+  },
+  "cotacoes": {
+    "tickers_requested": 87,
+    "tickers_found": 87,
+    "missing_tickers": [],
+    "rows": 37718,
+    "first": "2010-01-04",
+    "last": "2026-10-01",
+    "markets": [
+      "010"
+    ],
+    "allowed_bdi": [
+      "02",
+      "05",
+      "06",
+      "07",
+      "08"
+    ],
+    "ticker_days_with_more_than_one_record": 0,
+    "rows_by_bdi_all_codes": [
+      {
+        "bdi_code": "02",
+        "rows": 36940,
+        "allowed": true,
+        "tickers": [
+          "AEDU3",
+          "AMBV3",
+          "AMCE3",
+          "AMIL3",
+          "AMOB3",
+          "AMPI3",
+          "ATED3",
+          "AUTM3",
+          "AZTE3",
+          "BEMA3",
+          "BHGR3",
+          "BRIT3",
+          "BRST3",
+          "CAFE3",
+          "CAFE4",
+          "CCIM3",
+          "CCTY3",
+          "CIQU3",
+          "CIQU4",
+          "CLAN4",
+          "CNFB3",
+          "CNFB4",
+          "CRUZ3",
+          "CTPC3",
+          "DHBI3",
+          "DHBI4",
+          "DOCA3",
+          "DOCA4",
+          "DOMO3",
+          "DUQE3",
+          "DUQE4",
+          "DXTG4",
+          "EBTP3",
+          "EBTP4",
+          "FFTL3",
+          "FFTL4",
+          "FTRX3",
+          "FTRX4",
+          "GETI4",
+          "GNDI3",
+          "IGUA3",
+          "IGUA5",
+          "IGUA6",
+          "ILMD3",
+          "ILMD4",
+          "IMBI3",
+          "IMBI4",
+          "IMCH3",
+          "MOSI3",
+          "MRSL3",
+          "MRSL4",
+          "NETC3",
+          "NETC4",
+          "PMET5",
+          "PMET6",
+          "PNOR5",
+          "PNOR6",
+          "POWE3",
+          "PRTX3",
+          "PRVI3",
+          "RAIA3",
+          "RDTR3",
+          "REEM4",
+          "RHDS3",
+          "RJCP3",
+          "RSIP3",
+          "RSIP4",
+          "RVEE3",
+          "SGEN3",
+          "SGEN4",
+          "TAMM3",
+          "TAMM4",
+          "TMAR3",
+          "TMAR5",
+          "TMAR6",
+          "TNCP3",
+          "TNCP4",
+          "TNLP3",
+          "TNLP4",
+          "UCOP4",
+          "UOLL4",
+          "VINE3",
+          "VINE5",
+          "VINE6",
+          "VIVO3",
+          "VIVO4",
+          "VTRU3"
+        ]
+      },
+      {
+        "bdi_code": "05",
+        "rows": 131,
+        "allowed": true,
+        "tickers": [
+          "IMBI3",
+          "IMBI4"
+        ]
+      },
+      {
+        "bdi_code": "08",
+        "rows": 647,
+        "allowed": true,
+        "tickers": [
+          "DUQE4",
+          "FTRX3",
+          "FTRX4"
+        ]
+      }
+    ],
+    "rows_by_year": {
+      "2010": 8506,
+      "2011": 9116,
+      "2012": 6181,
+      "2013": 4316,
+      "2014": 3092,
+      "2015": 1352,
+      "2016": 181,
+      "2018": 170,
+      "2019": 248,
+      "2020": 249,
+      "2021": 800,
+      "2022": 381,
+      "2023": 248,
+      "2024": 414,
+      "2025": 1387,
+      "2026": 1077
+    },
+    "source_files_sha256": {
+      "COTAHIST_VISTA_2010.parquet": "2c92c6db0f16323ef4e99533d360c5d3d0778495e51c21d7f83ee12d1698aaa3",
+      "COTAHIST_VISTA_2011.parquet": "74d13c2a0148ac8251f76977d34521d9c1e32a76319283c164cfb1d2c9d59e9f",
+      "COTAHIST_VISTA_2012.parquet": "19104b02aca1b861a891416255a1443030f8e0b6cfdea3f70f9e2e96617ccaeb",
+      "COTAHIST_VISTA_2013.parquet": "0fd3bb8f589c9fecadcc4025895f899abb8573c7fcc031c99dfb19072f74f851",
+      "COTAHIST_VISTA_2014.parquet": "884ad56e427263d3cf1cdfaaa63b5071d86d2dfbe9db299f93a121b4ba8819a0",
+      "COTAHIST_VISTA_2015.parquet": "a18965e23a590dd3fccc3e7afa513ac975a073b720d915639c3c92d9e0e1815a",
+      "COTAHIST_VISTA_2016.parquet": "ea2ef86c96502919335cfd41927b6f0831808443c290049b3a6056c0edc4112a",
+      "COTAHIST_VISTA_2017.parquet": "7612472346b6dd23958ded85e5c7c059a4d5418e78a004071f299fbc002363ad",
+      "COTAHIST_VISTA_2018.parquet": "7aedbed4e5efacf151a624865e0786d91b0d0de253146a1bc74ab3d890d3391c",
+      "COTAHIST_VISTA_2019.parquet": "83c61669898006589d354736a626feb2c3ddea2e1b39676b28ae0336bf73329a",
+      "COTAHIST_VISTA_2020.parquet": "12e6680939db35d755f14417270de8cf99a613dd3f01c9e14662fdf3e76b56b0",
+      "COTAHIST_VISTA_2021.parquet": "4b97c84a840ea528b5bbdc5721c6424dbda30c024ea08aa2a719e41dc216ab40",
+      "COTAHIST_VISTA_2022.parquet": "c9af851197324b78686c62469b3a4c1267c84291307e8cc973461b53fc20a5d8",
+      "COTAHIST_VISTA_2023.parquet": "669920b2ea604cad8e52c647b9c5587332fc6c6c16be47dfa62ee591e3a08052",
+      "COTAHIST_VISTA_2024.parquet": "feb0a6e4917d7dba0b2a7cd10e78b6910129ca1298fc1ef9ba5d289812d9c61f",
+      "COTAHIST_VISTA_2025.parquet": "204005ea3774dbf52841d70f43c3ad2bfebcd644b472286396fb360ea6a94d3c",
+      "COTAHIST_VISTA_2026.parquet": "36e93556bd8133036bc0e47c75f9b499b34e7b3126003ee996b88fe2f6cb8d9a"
+    }
+  },
+  "symbols": 86,
+  "bars": 37718,
+  "bars_by_symbol": {
+    "AEDU3.B3": [
+      885,
+      "2010-12-06",
+      "2014-07-03"
+    ],
+    "AMBV3.B3": [
+      958,
+      "2010-01-04",
+      "2013-11-08"
+    ],
+    "AMCE3.B3": [
+      52,
+      "2010-01-06",
+      "2012-07-17"
+    ],
+    "AMIL3.B3": [
+      828,
+      "2010-01-04",
+      "2013-05-08"
+    ],
+    "AMOB3.B3": [
+      447,
+      "2024-12-16",
+      "2026-10-01"
+    ],
+    "AMPI3.B3": [
+      25,
+      "2010-01-13",
+      "2012-04-17"
+    ],
+    "ATED3.B3": [
+      442,
+      "2024-12-11",
+      "2026-10-01"
+    ],
+    "AUTM3.B3": [
+      913,
+      "2011-02-07",
+      "2014-10-13"
+    ],
+    "AZTE3.B3": [
+      407,
+      "2025-02-14",
+      "2026-10-01"
+    ],
+    "BEMA3.B3": [
+      1442,
+      "2010-01-04",
+      "2015-10-27"
+    ],
+    "BHGR3.B3": [
+      1297,
+      "2010-01-13",
+      "2015-06-08"
+    ],
+    "BRST3.B3": [
+      1293,
+      "2021-07-29",
+      "2026-10-01"
+    ],
+    "CAFE3.B3": [
+      15,
+      "2010-01-19",
+      "2012-12-06"
+    ],
+    "CAFE4.B3": [
+      244,
+      "2010-01-06",
+      "2012-12-20"
+    ],
+    "CCIM3.B3": [
+      696,
+      "2010-01-04",
+      "2012-10-18"
+    ],
+    "CCTY3.B3": [
+      78,
+      "2025-04-29",
+      "2026-09-28"
+    ],
+    "CIQU3.B3": [
+      50,
+      "2010-01-14",
+      "2015-03-09"
+    ],
+    "CIQU4.B3": [
+      337,
+      "2010-01-06",
+      "2015-03-20"
+    ],
+    "CLAN4.B3": [
+      41,
+      "2010-01-04",
+      "2013-02-07"
+    ],
+    "CNFB3.B3": [
+      19,
+      "2010-02-03",
+      "2012-05-03"
+    ],
+    "CNFB4.B3": [
+      586,
+      "2010-01-04",
+      "2012-05-11"
+    ],
+    "CRUZ3.B3": [
+      1464,
+      "2010-01-04",
+      "2015-11-30"
+    ],
+    "CTPC3.B3": [
+      441,
+      "2010-01-04",
+      "2012-01-04"
+    ],
+    "DHBI3.B3": [
+      8,
+      "2011-02-21",
+      "2014-07-24"
+    ],
+    "DHBI4.B3": [
+      144,
+      "2010-01-14",
+      "2015-12-30"
+    ],
+    "DOCA3.B3": [
+      23,
+      "2010-01-22",
+      "2014-01-31"
+    ],
+    "DOCA4.B3": [
+      74,
+      "2010-02-03",
+      "2014-03-31"
+    ],
+    "DOMO3.B3": [
+      4,
+      "2011-05-17",
+      "2011-06-21"
+    ],
+    "DUQE3.B3": [
+      1,
+      "2011-07-11",
+      "2011-07-11"
+    ],
+    "DUQE4.B3": [
+      170,
+      "2010-01-05",
+      "2014-12-19"
+    ],
+    "DXTG4.B3": [
+      242,
+      "2010-01-04",
+      "2011-07-21"
+    ],
+    "EBTP3.B3": [
+      671,
+      "2010-01-04",
+      "2015-01-15"
+    ],
+    "EBTP4.B3": [
+      846,
+      "2010-01-04",
+      "2015-01-20"
+    ],
+    "FFTL3.B3": [
+      22,
+      "2010-01-15",
+      "2011-12-21"
+    ],
+    "FFTL4.B3": [
+      492,
+      "2010-01-04",
+      "2011-12-23"
+    ],
+    "FTRX3.B3": [
+      412,
+      "2010-01-06",
+      "2013-07-10"
+    ],
+    "FTRX4.B3": [
+      778,
+      "2010-01-04",
+      "2013-07-08"
+    ],
+    "GETI4.B3": [
+      1484,
+      "2010-01-04",
+      "2015-12-30"
+    ],
+    "GNDI3.B3": [
+      944,
+      "2018-04-23",
+      "2022-02-11"
+    ],
+    "IGUA3.B3": [
+      85,
+      "2010-01-06",
+      "2014-09-23"
+    ],
+    "IGUA5.B3": [
+      109,
+      "2010-01-04",
+      "2014-09-30"
+    ],
+    "IGUA6.B3": [
+      118,
+      "2010-01-04",
+      "2014-10-02"
+    ],
+    "ILMD3.B3": [
+      8,
+      "2010-12-13",
+      "2011-11-04"
+    ],
+    "ILMD4.B3": [
+      230,
+      "2010-01-04",
+      "2011-11-18"
+    ],
+    "IMBI3.B3": [
+      380,
+      "2010-01-11",
+      "2016-11-22"
+    ],
+    "IMBI4.B3": [
+      1048,
+      "2010-01-04",
+      "2016-11-22"
+    ],
+    "IMCH3.B3": [
+      1005,
+      "2011-03-09",
+      "2015-03-30"
+    ],
+    "MOSI3.B3": [
+      277,
+      "2021-02-05",
+      "2022-03-18"
+    ],
+    "MRSL3.B3": [
+      3,
+      "2011-01-21",
+      "2011-12-07"
+    ],
+    "MRSL4.B3": [
+      454,
+      "2010-01-04",
+      "2012-07-02"
+    ],
+    "NETC3.B3": [
+      71,
+      "2010-01-05",
+      "2014-10-16"
+    ],
+    "NETC4.B3": [
+      1163,
+      "2010-01-04",
+      "2015-01-27"
+    ],
+    "PMET5.B3": [
+      5,
+      "2010-10-29",
+      "2013-11-01"
+    ],
+    "PMET6.B3": [
+      785,
+      "2010-01-04",
+      "2013-11-29"
+    ],
+    "PNOR5.B3": [
+      256,
+      "2010-01-04",
+      "2011-05-16"
+    ],
+    "PNOR6.B3": [
+      76,
+      "2010-01-04",
+      "2011-05-11"
+    ],
+    "POWE3.B3": [
+      271,
+      "2021-02-08",
+      "2022-03-11"
+    ],
+    "PRTX3.B3": [
+      426,
+      "2010-12-03",
+      "2012-08-17"
+    ],
+    "PRVI3.B3": [
+      1413,
+      "2010-01-04",
+      "2015-10-29"
+    ],
+    "RAIA3.B3": [
+      248,
+      "2010-12-20",
+      "2011-12-16"
+    ],
+    "RDTR3.B3": [
+      773,
+      "2010-08-25",
+      "2016-01-18"
+    ],
+    "REEM4.B3": [
+      85,
+      "2010-02-09",
+      "2012-10-18"
+    ],
+    "RHDS3.B3": [
+      1074,
+      "2010-01-04",
+      "2014-10-16"
+    ],
+    "RJCP3.B3": [
+      907,
+      "2011-06-28",
+      "2016-04-05"
+    ],
+    "RSIP3.B3": [
+      742,
+      "2010-01-04",
+      "2013-07-04"
+    ],
+    "RSIP4.B3": [
+      717,
+      "2010-01-04",
+      "2013-07-12"
+    ],
+    "RVEE3.B3": [
+      235,
+      "2025-05-12",
+      "2026-10-01"
+    ],
+    "SGEN3.B3": [
+      5,
+      "2010-02-23",
+      "2011-04-13"
+    ],
+    "SGEN4.B3": [
+      340,
+      "2010-01-06",
+      "2013-04-04"
+    ],
+    "TAMM3.B3": [
+      412,
+      "2010-01-07",
+      "2012-07-11"
+    ],
+    "TAMM4.B3": [
+      632,
+      "2010-01-04",
+      "2012-07-18"
+    ],
+    "TMAR3.B3": [
+      214,
+      "2010-01-05",
+      "2012-04-05"
+    ],
+    "TMAR5.B3": [
+      562,
+      "2010-01-04",
+      "2012-04-05"
+    ],
+    "TMAR6.B3": [
+      14,
+      "2010-08-24",
+      "2012-03-09"
+    ],
+    "TNCP3.B3": [
+      49,
+      "2010-02-01",
+      "2013-01-04"
+    ],
+    "TNCP4.B3": [
+      111,
+      "2010-01-20",
+      "2012-12-21"
+    ],
+    "TNLP3.B3": [
+      562,
+      "2010-01-04",
+      "2012-04-05"
+    ],
+    "TNLP4.B3": [
+      562,
+      "2010-01-04",
+      "2012-04-05"
+    ],
+    "UCOP4.B3": [
+      151,
+      "2010-01-06",
+      "2012-08-07"
+    ],
+    "UOLL4.B3": [
+      505,
+      "2010-01-04",
+      "2012-01-18"
+    ],
+    "VINE3.B3": [
+      23,
+      "2010-07-13",
+      "2013-11-04"
+    ],
+    "VINE5.B3": [
+      54,
+      "2010-03-04",
+      "2013-11-28"
+    ],
+    "VINE6.B3": [
+      17,
+      "2010-07-06",
+      "2013-11-27"
+    ],
+    "VIVO3.B3": [
+      332,
+      "2010-01-04",
+      "2011-06-07"
+    ],
+    "VIVO4.B3": [
+      354,
+      "2010-01-04",
+      "2011-06-07"
+    ],
+    "VTRU3.B3": [
+      580,
+      "2024-06-10",
+      "2026-10-01"
+    ]
+  },
+  "cash_events": 1197,
+  "cash_events_source_repeats": 12,
+  "cash_events_by_action": [
+    {
+      "action": "DIVIDENDO",
+      "len": 688
+    },
+    {
+      "action": "JRS CAP PROPRIO",
+      "len": 426
+    },
+    {
+      "action": "RENDIMENTO",
+      "len": 76
+    },
+    {
+      "action": "REST CAP DIN",
+      "len": 7
+    }
+  ],
+  "stock_events": 8,
+  "stock_events_by_label": [
+    {
+      "label": "DESDOBRAMENTO",
+      "breaks_series": false,
+      "len": 2
+    },
+    {
+      "label": "GRUPAMENTO",
+      "breaks_series": false,
+      "len": 3
+    },
+    {
+      "label": "INCORPORACAO",
+      "breaks_series": true,
+      "len": 1
+    },
+    {
+      "label": "RESG TOTAL RV",
+      "breaks_series": true,
+      "len": 2
+    }
+  ],
+  "bound_events": [
+    {
+      "kind": "cash",
+      "label": "DIVIDENDO",
+      "len": 186
+    },
+    {
+      "kind": "cash",
+      "label": "JRS CAP PROPRIO",
+      "len": 79
+    },
+    {
+      "kind": "cash",
+      "label": "RENDIMENTO",
+      "len": 19
+    },
+    {
+      "kind": "cash",
+      "label": "REST CAP DIN",
+      "len": 1
+    },
+    {
+      "kind": "stock",
+      "label": "DESDOBRAMENTO",
+      "len": 2
+    },
+    {
+      "kind": "stock",
+      "label": "GRUPAMENTO",
+      "len": 2
+    }
+  ],
+  "codes_shared_by_companies": [],
+  "segment_breaks": 53,
+  "symbols_with_breaks": 25,
+  "segment_breaks_by_reason": [
+    {
+      "break_reason": "spinoff_or_subscription",
+      "len": 32
+    },
+    {
+      "break_reason": "unrecorded_cash_event",
+      "len": 8
+    },
+    {
+      "break_reason": "unrecorded_stock_event",
+      "len": 13
+    }
+  ],
+  "distribution_changes_without_bound_event": 65,
+  "cash_marked_bars_without_cash_event": 8,
+  "cash_marked_bars_without_cash_event_by_mark": [
+    {
+      "ex_marks": "J",
+      "len": 4
+    },
+    {
+      "ex_marks": "D",
+      "len": 4
+    }
+  ],
+  "issuer_identity": {
+    "codes": 43,
+    "codes_checked": 18,
+    "minimum_equal_share_checked": 1.0,
+    "records_matched": 237,
+    "records_equal": 237
+  },
+  "issuer_identity_by_com_date": {
+    "codes_with_match": 29,
+    "records_matched": 174,
+    "records_equal": 174,
+    "by_code": [
+      {
+        "code": "AEDU",
+        "records": 11,
+        "matched": 5,
+        "equal": 5,
+        "equal_share": 1.0
+      },
+      {
+        "code": "AMBV",
+        "records": 82,
+        "matched": 12,
+        "equal": 12,
+        "equal_share": 1.0
+      },
+      {
+        "code": "AMIL",
+        "records": 6,
+        "matched": 3,
+        "equal": 3,
+        "equal_share": 1.0
+      },
+      {
+        "code": "AUTM",
+        "records": 10,
+        "matched": 10,
+        "equal": 10,
+        "equal_share": 1.0
+      },
+      {
+        "code": "BEMA",
+        "records": 21,
+        "matched": 17,
+        "equal": 17,
+        "equal_share": 1.0
+      },
+      {
+        "code": "BRIT",
+        "records": 3,
+        "matched": 3,
+        "equal": 3,
+        "equal_share": 1.0
+      },
+      {
+        "code": "CCIM",
+        "records": 5,
+        "matched": 2,
+        "equal": 2,
+        "equal_share": 1.0
+      },
+      {
+        "code": "CIQU",
+        "records": 44,
+        "matched": 1,
+        "equal": 1,
+        "equal_share": 1.0
+      },
+      {
+        "code": "CNFB",
+        "records": 72,
+        "matched": 7,
+        "equal": 7,
+        "equal_share": 1.0
+      },
+      {
+        "code": "CRUZ",
+        "records": 106,
+        "matched": 33,
+        "equal": 33,
+        "equal_share": 1.0
+      },
+      {
+        "code": "EBTP",
+        "records": 25,
+        "matched": 5,
+        "equal": 5,
+        "equal_share": 1.0
+      },
+      {
+        "code": "FFTL",
+        "records": 59,
+        "matched": 1,
+        "equal": 1,
+        "equal_share": 1.0
+      },
+      {
+        "code": "GETI",
+        "records": 118,
+        "matched": 25,
+        "equal": 25,
+        "equal_share": 1.0
+      },
+      {
+        "code": "GNDI",
+        "records": 4,
+        "matched": 4,
+        "equal": 4,
+        "equal_share": 1.0
+      },
+      {
+        "code": "ILMD",
+        "records": 20,
+        "matched": 1,
+        "equal": 1,
+        "equal_share": 1.0
+      },
+      {
+        "code": "IMCH",
+        "records": 2,
+        "matched": 2,
+        "equal": 2,
+        "equal_share": 1.0
+      },
+      {
+        "code": "MOSI",
+        "records": 1,
+        "matched": 1,
+        "equal": 1,
+        "equal_share": 1.0
+      },
+      {
+        "code": "MRSL",
+        "records": 54,
+        "matched": 3,
+        "equal": 3,
+        "equal_share": 1.0
+      },
+      {
+        "code": "PNOR",
+        "records": 17,
+        "matched": 2,
+        "equal": 2,
+        "equal_share": 1.0
+      },
+      {
+        "code": "POWE",
+        "records": 1,
+        "matched": 1,
+        "equal": 1,
+        "equal_share": 1.0
+      },
+      {
+        "code": "PRVI",
+        "records": 11,
+        "matched": 8,
+        "equal": 8,
+        "equal_share": 1.0
+      },
+      {
+        "code": "RAIA",
+        "records": 1,
+        "matched": 1,
+        "equal": 1,
+        "equal_share": 1.0
+      },
+      {
+        "code": "RDTR",
+        "records": 6,
+        "matched": 3,
+        "equal": 3,
+        "equal_share": 1.0
+      },
+      {
+        "code": "RSIP",
+        "records": 20,
+        "matched": 3,
+        "equal": 3,
+        "equal_share": 1.0
+      },
+      {
+        "code": "TAMM",
+        "records": 14,
+        "matched": 7,
+        "equal": 7,
+        "equal_share": 1.0
+      },
+      {
+        "code": "TNCP",
+        "records": 23,
+        "matched": 2,
+        "equal": 2,
+        "equal_share": 1.0
+      },
+      {
+        "code": "TNLP",
+        "records": 46,
+        "matched": 4,
+        "equal": 4,
+        "equal_share": 1.0
+      },
+      {
+        "code": "VIVO",
+        "records": 13,
+        "matched": 6,
+        "equal": 6,
+        "equal_share": 1.0
+      },
+      {
+        "code": "VTRU",
+        "records": 2,
+        "matched": 2,
+        "equal": 2,
+        "equal_share": 1.0
+      }
+    ]
+  },
+  "cash_events_repeated_in_source": 12,
+  "junction_threshold_log": 0.3,
+  "jump_threshold_log": 0.4,
+  "jumps": 132,
+  "jumps_unexplained": 124,
+  "jumps_unexplained_below_one_real": 83,
+  "lineage_junctions": [
+    {
+      "provider_symbol": "BRST3.B3",
+      "date": "2024-12-05",
+      "source_ticker": "BRST3",
+      "close": 3.06,
+      "log_gross": 0.0,
+      "events": null,
+      "break_reason": null
+    }
+  ],
+  "yahoo_vs_b3_quarterly_windows": {
+    "janelas": 37,
+    "papeis": 6,
+    "ate_0.001": 37,
+    "ate_0.01": 37,
+    "ate_0.05": 37,
+    "correlacao": 0.9999999999999881,
+    "maiores_diferencas": [
+      {
+        "symbol": "VTRU3.SA",
+        "entry": "2025-03-31",
+        "exit": "2025-06-30",
+        "ret_b3": 0.42940457773532836,
+        "ret_yahoo": 0.4294047254381923,
+        "abs_diff": 1.4770286393961385e-07
+      },
+      {
+        "symbol": "VTRU3.SA",
+        "entry": "2025-06-30",
+        "exit": "2025-09-30",
+        "ret_b3": 0.25654450261780126,
+        "ret_yahoo": 0.25654443085709255,
+        "abs_diff": 7.176070870862361e-08
+      },
+      {
+        "symbol": "ATED3.SA",
+        "entry": "2025-06-30",
+        "exit": "2025-09-30",
+        "ret_b3": 0.2631578947368425,
+        "ret_yahoo": 0.2631579607807706,
+        "abs_diff": 6.60439281041647e-08
+      },
+      {
+        "symbol": "VTRU3.SA",
+        "entry": "2025-12-30",
+        "exit": "2026-03-31",
+        "ret_b3": -0.03729767769176584,
+        "ret_yahoo": -0.03729761807268139,
+        "abs_diff": 5.96190844470712e-08
+      },
+      {
+        "symbol": "RVEE3.SA",
+        "entry": "2026-03-31",
+        "exit": "2026-06-30",
+        "ret_b3": -0.18867924528301905,
+        "ret_yahoo": -0.18867918799126038,
+        "abs_diff": 5.729175867053016e-08
+      },
+      {
+        "symbol": "VTRU3.SA",
+        "entry": "2026-06-30",
+        "exit": "2026-09-30",
+        "ret_b3": 0.14687975646879758,
+        "ret_yahoo": 0.14687970327810662,
+        "abs_diff": 5.319069096287876e-08
+      },
+      {
+        "symbol": "BRST3.SA",
+        "entry": "2026-06-30",
+        "exit": "2026-09-30",
+        "ret_b3": 0.035971223021583176,
+        "ret_yahoo": 0.035971274849026624,
+        "abs_diff": 5.182744344800483e-08
+      },
+      {
+        "symbol": "VTRU3.SA",
+        "entry": "2024-09-30",
+        "exit": "2024-12-30",
+        "ret_b3": -0.3404710920770876,
+        "ret_yahoo": -0.340471142820271,
+        "abs_diff": 5.074318343289974e-08
+      },
+      {
+        "symbol": "VTRU3.SA",
+        "entry": "2024-06-28",
+        "exit": "2024-09-30",
+        "ret_b3": -0.26630007855459525,
+        "ret_yahoo": -0.26630002900766825,
+        "abs_diff": 4.954692700565033e-08
+      },
+      {
+        "symbol": "AZTE3.SA",
+        "entry": "2025-06-30",
+        "exit": "2025-09-30",
+        "ret_b3": -0.22222222222222288,
+        "ret_yahoo": -0.2222222712795422,
+        "abs_diff": 4.905731931792445e-08
+      }
+    ]
+  },
+  "outputs_sha256": {
+    "cotacoes.parquet": "36de61ea98596e4e0f0c42558c4bbd6a22ee67bc11cd38c0f0359feace78b2ae",
+    "series_b3.parquet": "2c9b411b3c1956d9c81353ab483d0e1c26eae9e161e5ad25cd041546d5b2c82c",
+    "eventos_vinculados.parquet": "5a9ac7349cfeb241351cfc0eaf7f317e6da9e729ccd2fdb536195c80af513650",
+    "quebras.csv": "2802b85b2eafd5e39856303afe9cbb8e4685dccf9615a50546e96de789f3be20",
+    "saltos_nao_explicados.csv": "a01b38e3fa535178b93b410faea055c07e58936a2cc27f1b0c193dbd6d0f47f8",
+    "proventos_sem_registro.csv": "b00ea96497b4bcf7305cdd1a5c52a2a5b8847194821d955b6e3cd29646a28080",
+    "proventos_repetidos.csv": "9f69c8ed539d465119cfda396ee0aa3383383225553c659b26692010e93891ad",
+    "juncoes_linhagem.csv": "5336a9dbc9000140c53417079ac69b4744af8c51603a088a6af5d4982dcac1a4",
+    "identidade_emissores.csv": "7f9a80612f0e3ae6ac0ac2d277a883c228ab0872ca05a3e46feb4bc8a8a01c19",
+    "identidade_emissores_data_com.csv": "8a41c7c2a50856a20d9ca636c6c979e230b782324a46d20ea6e709b358f96060",
+    "validacao_yahoo_trimestral.csv": "639c87ce01c03ed861063ab240d2dd584d11148a239d95776f99e5d5cae32824"
+  }
+}

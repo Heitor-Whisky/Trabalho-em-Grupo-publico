@@ -1,0 +1,2 @@
+company_id,old_ticker,new_ticker,new_isin,provider_symbol,still_listed,method,validated,note
+BR_CVM_026085,BRIT3,BRST3,BRBRSTACNOR9,BRST3.SA,sim,planilha_sucessao,sim,

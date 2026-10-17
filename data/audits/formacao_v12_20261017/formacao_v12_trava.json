@@ -1,0 +1,60 @@
+{
+  "inputs": {
+    "panel": "../../exports/v11_2_20261005/painel_fundamentos.parquet",
+    "prices": "../../research/precos_yahoo_v12_20261017/precos.parquet",
+    "sources": "../../research/precos_yahoo_v12_20261017/fontes.csv",
+    "candidates": "candidatos/candidatos_v12.csv",
+    "supplementary_prices": "candidatos/series_b3_formacao_v12.parquet",
+    "risk_free": "../../research/cdi_bcb_20261002/cdi_diario.parquet",
+    "liquidity_volumes": "volumes_liquidez_v12.parquet",
+    "liquidity_successions": "../formacao_v11_2_20261005/sucessoes_liquidez_v11_2.csv",
+    "return_corrections": "correcoes_retorno_v12.parquet"
+  },
+  "output": "resultado_trava",
+  "formation_start": "2011-06-30",
+  "formation_end": "2026-06-30",
+  "maximum_statement_age_days": 200,
+  "minimum_symbols_per_day": 20,
+  "benchmark_symbol": "^BVSP",
+  "instrument_policy": {
+    "mode": "share_class_priority",
+    "class_priority": [
+      [
+        "ON"
+      ],
+      [
+        "PN",
+        "PNA",
+        "PNB",
+        "PNC",
+        "PND"
+      ],
+      [
+        "UNT"
+      ]
+    ],
+    "tie_break": [
+      "mean_daily_volume",
+      "presence",
+      "ticker"
+    ],
+    "minimum_presence": 0.95,
+    "minimum_coverage": 1.0,
+    "left_censored_uses_yahoo_first_bar": true,
+    "alternative_class_priority": [
+      [
+        "ON",
+        "PN",
+        "PNA",
+        "PNB",
+        "PNC",
+        "PND",
+        "UNT"
+      ]
+    ]
+  },
+  "flag_beyond_panel_horizon": true,
+  "risk_free_rate_column": "cdi_pct_dia",
+  "statement_fallback": true,
+  "liquidity_volume_basis_label": true
+}
