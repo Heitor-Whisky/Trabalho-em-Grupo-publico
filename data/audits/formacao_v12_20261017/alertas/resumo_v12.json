@@ -21,10 +21,10 @@
     "somente_yahoo": 11,
     "yahoo_confirmado": 11
   },
-  "teste_provento_aplicado": 149,
+  "teste_provento_aplicado": 507,
   "provento_repetido_na_janela": {
-    "codigo_duplo": 25,
-    "inconclusivo": 13
+    "codigo_duplo": 33,
+    "inconclusivo": 15
   },
   "subscricoes_incertas": 5,
   "inputs": {
@@ -33,7 +33,8 @@
     "data\\audits\\revisao_v11_2_20261005\\retornos\\correcoes_v11_2.parquet": "ed7a959b27ac61d88d3c3792dfd62f91ba158d1c1f58bfaa7852e3721f419c78",
     "data\\audits\\formacao_v12_20261017\\correcoes_retorno_v12.parquet": "11abc6e0ee55839bb3499ed236828063628fc28ae35486ccb3e4629ad86554ff",
     "data\\audits\\formacao_v12_20261017\\resultado\\retornos_formacao.parquet": "04bc531edcab59993b46d14ab87b5b7a66eb63615ac0796b9a99de82aedb4bf6",
-    "data\\audits\\formacao_v12_20261017\\pendencias\\provento_repetido_nao_testado\\resultado_teste.parquet": "913c6c99bef8ab67ec3278b1d03e9b765e02882e7d5c7e02087878d1642de431"
+    "data\\audits\\formacao_v12_20261017\\pendencias\\provento_repetido_nao_testado\\resultado_teste.parquet": "913c6c99bef8ab67ec3278b1d03e9b765e02882e7d5c7e02087878d1642de431",
+    "data\\audits\\formacao_v12_20261017\\pendencias\\provento_repetido_v12\\resultado_teste_v12.parquet": "d86b16fcace0810d33467a82e145f8d68bf57e51c6353a5c43aac9ed4552ac15"
   },
   "series": [
     "data\\research\\serie_b3_20261002\\series_b3.parquet",
@@ -44,7 +45,7 @@
     "data\\research\\serie_b3_smiles_v11_2_20261005\\series_b3.parquet",
     "data\\research\\serie_b3_v12_20261017\\series_b3.parquet"
   ],
-  "output_sha256": "a3999271dbc282f323d705d13c0a7ceb04bb5e2d9fdc1c4df5b7134fc4e58edb",
+  "output_sha256": "2a7297723590a1be49090470c4f52c4cd3b1f1e2a4654d77a0c2dbeacea42552",
   "code": "ca556b8a74b7022eef247512fb4d0f9deaffc45a229b37fccae7aa2e88c9bb3c",
   "modulo": "5f76a8082b2321f509c891d66814cf16e3b665ff43f4ce7cbccb958173cb5396"
 }

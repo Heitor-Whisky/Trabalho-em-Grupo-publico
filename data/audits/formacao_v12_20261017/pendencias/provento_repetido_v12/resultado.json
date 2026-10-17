@@ -1,0 +1,650 @@
+{
+  "executado_em": "2026-10-17",
+  "janelas": 358,
+  "selecao": {
+    "janelas_3m": 18299,
+    "janelas_b3_sem_retorno": 164,
+    "janelas_b3_com_correcao_nao_b3": {
+      "documental": 27,
+      "opa_cash_exit": 12,
+      "succession_documental": 6
+    },
+    "janelas_serie_b3_com_retorno": 2204,
+    "por_return_cross_check": {
+      "corrigido_para_b3": 116,
+      "somente_b3": 2088
+    },
+    "companhias_novas": 59,
+    "companhias_novas_com_janela_b3": 26,
+    "ja_testadas_na_v9": 1697,
+    "ja_testadas_nas_149": 149,
+    "janelas_b3_da_v9_testadas": 1788,
+    "janelas_b3_da_v9_ausentes_da_v12_como_b3": 91,
+    "das_149_ausentes_da_v12_como_b3": 0,
+    "antigas_nao_testadas_mas_identicas_a_janela_nao_b3_da_v9": 77,
+    "por_grupo": {
+      "antiga_nao_testada": 166,
+      "nova_v12": 192
+    }
+  },
+  "por_grupo": [
+    {
+      "grupo": "antiga_nao_testada",
+      "len": 166
+    },
+    {
+      "grupo": "nova_v12",
+      "len": 192
+    }
+  ],
+  "por_grupo_e_classe": [
+    {
+      "grupo": "antiga_nao_testada",
+      "provento_repetido_estado_novo": "codigo_duplo",
+      "len": 6
+    },
+    {
+      "grupo": "antiga_nao_testada",
+      "provento_repetido_estado_novo": "inconclusivo",
+      "len": 2
+    },
+    {
+      "grupo": "antiga_nao_testada",
+      "provento_repetido_estado_novo": "sem_repeticao",
+      "len": 158
+    },
+    {
+      "grupo": "nova_v12",
+      "provento_repetido_estado_novo": "codigo_duplo",
+      "len": 2
+    },
+    {
+      "grupo": "nova_v12",
+      "provento_repetido_estado_novo": "sem_repeticao",
+      "len": 190
+    }
+  ],
+  "por_grupo_e_return_cross_check": [
+    {
+      "grupo": "antiga_nao_testada",
+      "return_cross_check": "corrigido_para_b3",
+      "len": 83
+    },
+    {
+      "grupo": "antiga_nao_testada",
+      "return_cross_check": "somente_b3",
+      "len": 83
+    },
+    {
+      "grupo": "nova_v12",
+      "return_cross_check": "somente_b3",
+      "len": 192
+    }
+  ],
+  "por_construcao": [
+    {
+      "construcao_serie": "277",
+      "len": 91
+    },
+    {
+      "construcao_serie": "fictor",
+      "len": 4
+    },
+    {
+      "construcao_serie": "recuperadas",
+      "len": 12
+    },
+    {
+      "construcao_serie": "smiles",
+      "len": 8
+    },
+    {
+      "construcao_serie": "sucessoes",
+      "len": 9
+    },
+    {
+      "construcao_serie": "v11_32",
+      "len": 59
+    },
+    {
+      "construcao_serie": "v12",
+      "len": 175
+    }
+  ],
+  "por_grupo_e_construcao": [
+    {
+      "grupo": "antiga_nao_testada",
+      "construcao_serie": "277",
+      "len": 74
+    },
+    {
+      "grupo": "antiga_nao_testada",
+      "construcao_serie": "fictor",
+      "len": 4
+    },
+    {
+      "grupo": "antiga_nao_testada",
+      "construcao_serie": "recuperadas",
+      "len": 12
+    },
+    {
+      "grupo": "antiga_nao_testada",
+      "construcao_serie": "smiles",
+      "len": 8
+    },
+    {
+      "grupo": "antiga_nao_testada",
+      "construcao_serie": "sucessoes",
+      "len": 9
+    },
+    {
+      "grupo": "antiga_nao_testada",
+      "construcao_serie": "v11_32",
+      "len": 59
+    },
+    {
+      "grupo": "nova_v12",
+      "construcao_serie": "277",
+      "len": 17
+    },
+    {
+      "grupo": "nova_v12",
+      "construcao_serie": "v12",
+      "len": 175
+    }
+  ],
+  "antigas_por_motivo_e_estado_na_base_v11_4": [
+    {
+      "motivo_nao_testada": "chave_fora_dos_alertas_da_v9",
+      "return_cross_check": "corrigido_para_b3",
+      "estado_na_base_v11_4": null,
+      "len": 6
+    },
+    {
+      "motivo_nao_testada": "chave_fora_dos_alertas_da_v9",
+      "return_cross_check": "somente_b3",
+      "estado_na_base_v11_4": null,
+      "len": 74
+    },
+    {
+      "motivo_nao_testada": "chave_na_v9_com_outra_janela",
+      "return_cross_check": "somente_b3",
+      "estado_na_base_v11_4": null,
+      "len": 9
+    },
+    {
+      "motivo_nao_testada": "identica_a_janela_nao_b3_da_v9",
+      "return_cross_check": "corrigido_para_b3",
+      "estado_na_base_v11_4": null,
+      "len": 23
+    },
+    {
+      "motivo_nao_testada": "identica_a_janela_nao_b3_da_v9",
+      "return_cross_check": "corrigido_para_b3",
+      "estado_na_base_v11_4": "sem_repeticao",
+      "len": 54
+    }
+  ],
+  "simbolos_por_grupo": {
+    "nova_v12": 26,
+    "antiga_nao_testada": 68
+  },
+  "companhias_por_grupo": {
+    "nova_v12": 26,
+    "antiga_nao_testada": 67
+  },
+  "com_ret_alt_prov_rep_pct": 2,
+  "eventos_por_classe": [
+    {
+      "grupo": "antiga_nao_testada",
+      "classe": "codigo_duplo",
+      "len": 12
+    },
+    {
+      "grupo": "antiga_nao_testada",
+      "classe": "inconclusivo",
+      "len": 2
+    },
+    {
+      "grupo": "nova_v12",
+      "classe": "codigo_duplo",
+      "len": 2
+    }
+  ],
+  "janelas_com_repeticao": [
+    {
+      "company_id": "BR_CVM_002437",
+      "formation_date": "2012-03-31",
+      "grupo": "antiga_nao_testada",
+      "b3_symbol": "AXIA3.B3",
+      "return_cross_check": "corrigido_para_b3",
+      "motivo_nao_testada": "identica_a_janela_nao_b3_da_v9",
+      "estado_na_base_v11_4": null,
+      "provento_repetido_na_janela": "codigo_duplo",
+      "retorno_usado_pct": -10.584726039947178,
+      "ret_alt_prov_rep_pct": null,
+      "ret_uma_vez_pct": null
+    },
+    {
+      "company_id": "BR_CVM_002461",
+      "formation_date": "2021-12-31",
+      "grupo": "antiga_nao_testada",
+      "b3_symbol": "CLSC4.B3",
+      "return_cross_check": "corrigido_para_b3",
+      "motivo_nao_testada": "identica_a_janela_nao_b3_da_v9",
+      "estado_na_base_v11_4": "sem_repeticao",
+      "provento_repetido_na_janela": "inconclusivo",
+      "retorno_usado_pct": -8.952405063409119,
+      "ret_alt_prov_rep_pct": -8.952405063409119,
+      "ret_uma_vez_pct": -9.643168487274323
+    },
+    {
+      "company_id": "BR_CVM_005770",
+      "formation_date": "2011-09-30",
+      "grupo": "antiga_nao_testada",
+      "b3_symbol": "EUCA4.B3",
+      "return_cross_check": "corrigido_para_b3",
+      "motivo_nao_testada": "identica_a_janela_nao_b3_da_v9",
+      "estado_na_base_v11_4": null,
+      "provento_repetido_na_janela": "inconclusivo",
+      "retorno_usado_pct": 6.571987457712236,
+      "ret_alt_prov_rep_pct": 11.29155657871459,
+      "ret_uma_vez_pct": 6.571987457712258
+    },
+    {
+      "company_id": "BR_CVM_015423",
+      "formation_date": "2021-03-31",
+      "grupo": "antiga_nao_testada",
+      "b3_symbol": "ATOM3.B3",
+      "return_cross_check": "somente_b3",
+      "motivo_nao_testada": "chave_fora_dos_alertas_da_v9",
+      "estado_na_base_v11_4": null,
+      "provento_repetido_na_janela": "codigo_duplo",
+      "retorno_usado_pct": -32.740528467276306,
+      "ret_alt_prov_rep_pct": null,
+      "ret_uma_vez_pct": null
+    },
+    {
+      "company_id": "BR_CVM_020125",
+      "formation_date": "2014-03-31",
+      "grupo": "antiga_nao_testada",
+      "b3_symbol": "SAUD3.B3",
+      "return_cross_check": "corrigido_para_b3",
+      "motivo_nao_testada": "identica_a_janela_nao_b3_da_v9",
+      "estado_na_base_v11_4": "sem_repeticao",
+      "provento_repetido_na_janela": "codigo_duplo",
+      "retorno_usado_pct": 6.391767253263958,
+      "ret_alt_prov_rep_pct": null,
+      "ret_uma_vez_pct": null
+    },
+    {
+      "company_id": "BR_CVM_020125",
+      "formation_date": "2025-03-31",
+      "grupo": "antiga_nao_testada",
+      "b3_symbol": "SAUD3.B3",
+      "return_cross_check": "corrigido_para_b3",
+      "motivo_nao_testada": "identica_a_janela_nao_b3_da_v9",
+      "estado_na_base_v11_4": "sem_repeticao",
+      "provento_repetido_na_janela": "codigo_duplo",
+      "retorno_usado_pct": 15.13843039849676,
+      "ret_alt_prov_rep_pct": null,
+      "ret_uma_vez_pct": null
+    },
+    {
+      "company_id": "BR_CVM_020257",
+      "formation_date": "2014-06-30",
+      "grupo": "antiga_nao_testada",
+      "b3_symbol": "TAEE11.B3",
+      "return_cross_check": "corrigido_para_b3",
+      "motivo_nao_testada": "identica_a_janela_nao_b3_da_v9",
+      "estado_na_base_v11_4": "sem_repeticao",
+      "provento_repetido_na_janela": "codigo_duplo",
+      "retorno_usado_pct": 4.196489396786851,
+      "ret_alt_prov_rep_pct": null,
+      "ret_uma_vez_pct": null
+    },
+    {
+      "company_id": "BR_CVM_020257",
+      "formation_date": "2015-09-30",
+      "grupo": "antiga_nao_testada",
+      "b3_symbol": "TAEE11.B3",
+      "return_cross_check": "corrigido_para_b3",
+      "motivo_nao_testada": "identica_a_janela_nao_b3_da_v9",
+      "estado_na_base_v11_4": "sem_repeticao",
+      "provento_repetido_na_janela": "codigo_duplo",
+      "retorno_usado_pct": -10.937309669520356,
+      "ret_alt_prov_rep_pct": null,
+      "ret_uma_vez_pct": null
+    },
+    {
+      "company_id": "BR_CVM_026085",
+      "formation_date": "2023-03-31",
+      "grupo": "nova_v12",
+      "b3_symbol": "BRST3.B3",
+      "return_cross_check": "somente_b3",
+      "motivo_nao_testada": null,
+      "estado_na_base_v11_4": null,
+      "provento_repetido_na_janela": "codigo_duplo",
+      "retorno_usado_pct": 35.50571926180395,
+      "ret_alt_prov_rep_pct": null,
+      "ret_uma_vez_pct": null
+    },
+    {
+      "company_id": "BR_CVM_026085",
+      "formation_date": "2024-03-31",
+      "grupo": "nova_v12",
+      "b3_symbol": "BRST3.B3",
+      "return_cross_check": "somente_b3",
+      "motivo_nao_testada": null,
+      "estado_na_base_v11_4": null,
+      "provento_repetido_na_janela": "codigo_duplo",
+      "retorno_usado_pct": -9.621737567406862,
+      "ret_alt_prov_rep_pct": null,
+      "ret_uma_vez_pct": null
+    }
+  ],
+  "janelas_com_alternativo_diferente_mais_de_1pp": [
+    {
+      "company_id": "BR_CVM_005770",
+      "formation_date": "2011-09-30",
+      "grupo": "antiga_nao_testada",
+      "b3_symbol": "EUCA4.B3",
+      "provento_repetido_na_janela": "inconclusivo",
+      "retorno_usado_pct": 6.571987457712236,
+      "ret_alt_prov_rep_pct": 11.29155657871459,
+      "dif_alt_menos_usado_pp": 4.719569121002355
+    }
+  ],
+  "conferencias": {
+    "residuo_reproducao_max_abs": 0.0,
+    "retorno_alternativo_reproducao_max_abs": 2.220446049250313e-16,
+    "eventos_vinculados_refeitos": {
+      "sucessoes": {
+        "eventos": 4,
+        "por_simbolo_tipo_rotulo": [
+          {
+            "provider_symbol": "AZUL3.B3",
+            "kind": "stock",
+            "label": "GRUPAMENTO",
+            "len": 2
+          },
+          {
+            "provider_symbol": "GOLL54.B3",
+            "kind": "cash",
+            "label": "DIVIDENDO",
+            "len": 2
+          }
+        ],
+        "pregoes_conferidos": 6380,
+        "pregoes_diferentes": 0
+      },
+      "v12": {
+        "eventos": 289,
+        "iguais_ao_gravado": true,
+        "por_tipo": [
+          {
+            "kind": "cash",
+            "len": 285
+          },
+          {
+            "kind": "stock",
+            "len": 4
+          }
+        ]
+      }
+    },
+    "retorno_usado_igual_ao_da_serie_b3_max_abs": 2.220446049250313e-16,
+    "serie_da_formacao_v12": {
+      "simbolos_na_serie_da_formacao": 43,
+      "simbolos_fora": [
+        "ABEV3.B3",
+        "AXIA3.B3",
+        "BRAP3.B3",
+        "BRAP4.B3",
+        "CLSC4.B3",
+        "CMIG3.B3",
+        "CPFE3.B3",
+        "CPLE3.B3",
+        "CSNA3.B3",
+        "CTKA4.B3",
+        "CYRE3.B3",
+        "DXCO3.B3",
+        "EGIE3.B3",
+        "EUCA4.B3",
+        "EVEN3.B3",
+        "GFSA3.B3",
+        "GRND3.B3",
+        "GSHP3.B3",
+        "HBOR3.B3",
+        "HYPE3.B3",
+        "INEP3.B3",
+        "JFEN3.B3",
+        "JHSF3.B3",
+        "KEPL3.B3",
+        "KLBN4.B3",
+        "LEVE3.B3",
+        "LIGT3.B3",
+        "LPSB3.B3",
+        "LREN3.B3",
+        "LUPA3.B3",
+        "MEAL3.B3",
+        "MNPR3.B3",
+        "MOTV3.B3",
+        "MOVI3.B3",
+        "MULT3.B3",
+        "NATU3.B3",
+        "PETR3.B3",
+        "PNVL3.B3",
+        "POMO3.B3",
+        "RADL3.B3",
+        "RCSL4.B3",
+        "SAPR4.B3",
+        "SAUD3.B3",
+        "SHUL4.B3",
+        "SLCE3.B3",
+        "TAEE11.B3",
+        "TPIS3.B3",
+        "VALE3.B3",
+        "VIVR3.B3",
+        "VIVT3.B3",
+        "WHRL4.B3"
+      ],
+      "pregoes_conferidos": 47976,
+      "pregoes_diferentes": 0
+    },
+    "proventos_repetidos_da_construcao_v12": {
+      "listados_na_construcao": 10,
+      "dentro_de_janela_testada": 2,
+      "encontrados_pelo_teste": 2,
+      "listados_nao_encontrados": 0,
+      "encontrados_nao_listados": 0,
+      "ok": true
+    },
+    "simbolos_das_novas_na_construcao_esperada": true,
+    "regras": {
+      "VALUE_TOLERANCE": 1e-08,
+      "NOISE_SESSIONS": 250,
+      "NOISE_MIN_BARS": 20,
+      "SEVERITY": [
+        "parcelas",
+        "inconclusivo",
+        "repeticao",
+        "codigo_duplo"
+      ]
+    }
+  },
+  "reproducao_v9": {
+    "A_insumos_v9_duas_construcoes": {
+      "janelas": 1788,
+      "classes_v9": {
+        "codigo_duplo": 24,
+        "inconclusivo": 13
+      },
+      "classes_refeitas": {
+        "codigo_duplo": 24,
+        "inconclusivo": 13
+      },
+      "janelas_com_classe_diferente": 0,
+      "janelas_com_ret_alt": 13,
+      "janelas_com_ret_alt_diferente_1e-9": 0,
+      "ret_alt_max_dif_abs_pp": 0.0,
+      "eventos_v9": 45,
+      "eventos_refeitos": 45,
+      "eventos_diferentes": 0,
+      "eventos_e_p_max_dif_abs": 0.0,
+      "residuo_reproducao_max_abs": 0.0,
+      "retorno_alternativo_reproducao_max_abs": 2.220446049250313e-15,
+      "eventos_vinculados_refeitos": {},
+      "ok": true
+    },
+    "B_insumos_v12_sete_construcoes": {
+      "janelas": 1788,
+      "classes_v9": {
+        "codigo_duplo": 24,
+        "inconclusivo": 13
+      },
+      "classes_refeitas": {
+        "codigo_duplo": 24,
+        "inconclusivo": 13
+      },
+      "janelas_com_classe_diferente": 0,
+      "janelas_com_ret_alt": 13,
+      "janelas_com_ret_alt_diferente_1e-9": 0,
+      "ret_alt_max_dif_abs_pp": 0.0,
+      "eventos_v9": 45,
+      "eventos_refeitos": 45,
+      "eventos_diferentes": 0,
+      "eventos_e_p_max_dif_abs": 0.0,
+      "residuo_reproducao_max_abs": 0.0,
+      "retorno_alternativo_reproducao_max_abs": 2.220446049250313e-15,
+      "eventos_vinculados_refeitos": {
+        "sucessoes": {
+          "eventos": 4,
+          "por_simbolo_tipo_rotulo": [
+            {
+              "provider_symbol": "AZUL3.B3",
+              "kind": "stock",
+              "label": "GRUPAMENTO",
+              "len": 2
+            },
+            {
+              "provider_symbol": "GOLL54.B3",
+              "kind": "cash",
+              "label": "DIVIDENDO",
+              "len": 2
+            }
+          ],
+          "pregoes_conferidos": 6380,
+          "pregoes_diferentes": 0
+        },
+        "v12": {
+          "eventos": 289,
+          "iguais_ao_gravado": true,
+          "por_tipo": [
+            {
+              "kind": "cash",
+              "len": 285
+            },
+            {
+              "kind": "stock",
+              "len": 4
+            }
+          ]
+        }
+      },
+      "ok": true
+    }
+  },
+  "refeitas_as_149": {
+    "insumos_da_rodada_anterior": {
+      "janelas": 149,
+      "identico_celula_a_celula": true,
+      "janelas_com_classe_ou_alternativo_diferente": 0,
+      "eventos": 1,
+      "estado_novo": {
+        "codigo_duplo": 1,
+        "sem_repeticao": 148
+      },
+      "simbolos_fora_da_construcao_esperada": {}
+    },
+    "insumos_da_v12": {
+      "janelas": 149,
+      "identico_celula_a_celula": true,
+      "janelas_com_classe_ou_alternativo_diferente": 0,
+      "eventos": 1,
+      "estado_novo": {
+        "codigo_duplo": 1,
+        "sem_repeticao": 148
+      },
+      "simbolos_fora_da_construcao_esperada": {}
+    },
+    "ok": true
+  },
+  "inputs_sha256": {
+    "data/audits/formacao_v12_20261017/resultado/retornos_formacao.parquet": "04bc531edcab59993b46d14ab87b5b7a66eb63615ac0796b9a99de82aedb4bf6",
+    "data/audits/formacao_v12_20261017/resultado/painel_formacao.parquet": "fa849c8a180509f933cd2235cf80d8be747a4027c7c6ff4afc2a103c1333c2da",
+    "data/audits/formacao_v12_20261017/resultado/calendario.parquet": "baa5a16f364f8c9ddf0f6cec2f97e7be7c164e2b37dd748d815bba6842f755b2",
+    "data/research/precos_yahoo_v12_20261017/precos.parquet": "95e827d516b02d5ef12d4c2d089e27cbbe1da7d815ed1271a828ff46e4a084de",
+    "data/audits/formacao_v12_20261017/correcoes_retorno_v12.parquet": "11abc6e0ee55839bb3499ed236828063628fc28ae35486ccb3e4629ad86554ff",
+    "data/audits/formacao_v12_20261017/alertas/alertas_janela_v12.parquet": "a3999271dbc282f323d705d13c0a7ceb04bb5e2d9fdc1c4df5b7134fc4e58edb",
+    "data/audits/formacao_v12_20261017/candidatos/series_b3_formacao_v12.parquet": "4cde0ef7ceacf33aac63503e16e0a2cda858755638c367cdda26504a47463fcd",
+    "data/research/round17/universo_v12.parquet": "8fbdb88abadf74932b8c1e9f7ef58ca9dc864c08ca21c7e32192b88b8f331df1",
+    "data/audits/formacao_v9_20261003/resultado/retornos_formacao.parquet": "ef64e15c72a16731b428e3b4986240c624f0a03077ed7bae0dbd0321736f5b73",
+    "data/audits/formacao_v12_20261017/pendencias/provento_repetido_nao_testado/resultado_teste.parquet": "913c6c99bef8ab67ec3278b1d03e9b765e02882e7d5c7e02087878d1642de431",
+    "data/exports/mestrado_didatico_v11_4_20261016/base_principal.parquet": "1de20d4cb23d6041adcd5bef3cab967cf7659ac3bcace12be97552e3c904ec8e",
+    "data/audits/formacao_v11_2_20261005/resultado/retornos_formacao.parquet": "005b5e3d1d319906f4a995fdad37360c1aade9b01d2fe8cc3f10f8b30780b427",
+    "data/audits/formacao_v11_2_20261005/resultado/calendario.parquet": "487f5e66cb77695a9ef2f3095a4cb69118b1d6126ebd20cc697c6b7eed67dea4",
+    "data/research/precos_yahoo_v11_20261004/precos.parquet": "1b3cd66615a6cc2e6a7e44b96d8bbc7a32624a01ec46f2a89b508dba0afaeca7",
+    "data/research/precos_yahoo_20261003/precos.parquet": "294be9d7bdaea24a809414ed7948634de65e5b3616df6db617c752df815f4b99",
+    "data/audits/formacao_v9_20261003/resultado_sem_correcoes/calendario.parquet": "fbb92157803cf917b5486e3043dd43188ea3ad77a023f1c9e8f51cfcb40d1e0b",
+    "data/audits/formacao_v9_20261003/resultado_sem_correcoes/retornos_formacao.parquet": "5bd7690d325e9999c6ce9fcbd4a57d056fecb2a4ebae4c44578b6783dfa16923",
+    "data/audits/formacao_v9_20261003/resultado_sem_correcoes/painel_formacao.parquet": "db6a8fb6ab6ddb84b5fcf9edeaedae1783ec8dae1e2256aaf48bf4294fc077f1",
+    "data/audits/revisao_v9_20261003/proventos/alertas_janela.parquet": "baf3980363cc23ebd86f1c8bc3c2d728fa8842a7fbe7ad9c22612e2f78e3c097",
+    "data/audits/revisao_v9_20261003/proventos/proventos_repetidos_janelas.csv": "ddca69b7aaeebfd73acdcc20b55da7793b41e0b64ce04bd67fc2735346873586",
+    "data/audits/revisao_v9_20261003/retornos/janelas_comparadas.parquet": "dbb22b3de04f11c0cce877507ff21e27d1929a0c850f5820a980f78f868ef97d",
+    "data/research/serie_b3_20261002/series_b3.parquet": "5113dbeb3ea11aa1a7880b99486bc78a964028daed730f7c64ab8290ae622246",
+    "data/research/serie_b3_20261002/eventos_vinculados.parquet": "442e98495c270a100dea95c0df028d7e915ca2955200082c5ccaa2f2bf075f0a",
+    "data/audits/formacao_v6_20261002/candidatos/candidatos.csv": "a20ef505ca71ad650b315d1a81ea351a3f427339f04a9ae3924265b5a21d3096",
+    "data/research/eventos_b3_20261002/eventos_dinheiro.parquet": "fb1235f89602e4c5b853d20906efccd86105f6d02166bc0b4f4be584cb8a5801",
+    "data/research/eventos_b3_20261002/eventos_acoes.parquet": "4523bd42ccd3f97b66ae8c7b473c37333b822aabca3e06b33319f08403999046",
+    "data/research/serie_b3_recuperadas_20261003/series_b3.parquet": "2488527cb4c8b29664d064271ca8f23a2791977cb05d93cde75f3fe3c056860b",
+    "data/research/serie_b3_recuperadas_20261003/eventos_vinculados.parquet": "5c1d97529db7a1eeac3944dc7fe1c1541f4ca08ba418f7529a5051d8e1094cc5",
+    "data/audits/formacao_v9_20261003/candidatos/candidatos_recuperadas_base.csv": "6c10d412af4068818bc714920f9c74725a06553c5df4929a0acce2c47173e1af",
+    "data/research/eventos_b3_recuperadas_20261003/eventos_dinheiro.parquet": "48e8c34c158991f52bfa9fbe073a7c1685ade52dad5d5c9af5167b0e50b0f70f",
+    "data/research/eventos_b3_recuperadas_20261003/eventos_acoes.parquet": "67f3d0fdb16ff863c4763e19d38dd2c8a2a7f64be7b223bc780fbbab6b6da539",
+    "data/research/serie_b3_v11_20261004/series_b3.parquet": "4ab8f5e2433daec324f5be922fc267f47a666b1a36084a086ba2e77d0402c6c3",
+    "data/research/serie_b3_v11_20261004/eventos_vinculados.parquet": "146d19e8bef5d934bef00fa63b13f1780140cc8b3eb6b269d50f460eaaa7cb3f",
+    "data/audits/formacao_v11_20261004/candidatos/candidatos_novas_base.csv": "099af9a10092663bf688a5e04de10bab2103a46a95c90a1c4c743e5b9796aad8",
+    "data/research/eventos_b3_v11_20261004/eventos_dinheiro.parquet": "84a0f627ad5257e377f657166da60c072d922309395966fc05253c1b572de488",
+    "data/research/eventos_b3_v11_20261004/eventos_acoes.parquet": "c66b948ccb0020c4444494cd1002926864a01a0d1f181d12ec03a6761cdb3d56",
+    "data/research/serie_b3_fictor_v11_20261004/series_b3.parquet": "8a689e1dab4e649755a09519d017fe8be6dc26d3ecdcc59928fe60384e732db5",
+    "data/research/serie_b3_fictor_v11_20261004/eventos_vinculados.parquet": "0ecfa8807e0b72f9644a077457a4e45c570e9e2151b0c824b48f9314ba3e2ab8",
+    "data/audits/formacao_v11_20261004/candidatos/fictor/candidatos_fictor_base.csv": "a94dba39ae728094492b4fbd972377178be6d79e7699fd8477ed7679b4023ee6",
+    "data/research/eventos_b3_fictor_v11_20261004/eventos_dinheiro.parquet": "c1fb0a056769af6e45f8ba5959046554819034b4ea295822eb6cb6c0c687513b",
+    "data/research/eventos_b3_fictor_v11_20261004/eventos_acoes.parquet": "5e95ec456fbf2629be5f479dca44804a0827a1eb8c593433c21b658f80ff1c83",
+    "data/research/eventos_b3_fictor_v11_20261004/emissores.parquet": "3938a160e8565db981fd643df007c0e0ef3fdcdfa66ffc6b0c92d2705daa5525",
+    "data/research/serie_b3_sucessoes_v11_20261004/series_b3.parquet": "e0afa6c9967e1ff88bd1b8836c641100f6eb72738499f143ffa93a2e6040b400",
+    "data/research/serie_b3_sucessoes_v11_20261004/manifest.json": "3d27dab3cb3387c311cbcf2639380a6eeee4f64232c6081f08f51943c857b5cc",
+    "data/research/serie_b3_smiles_v11_2_20261005/series_b3.parquet": "6c5d303cf93fe56d3446391645ec32542d130053f75e9bd3c22bc0dc635cc486",
+    "data/research/serie_b3_smiles_v11_2_20261005/eventos_vinculados.parquet": "913b6d0c5ddc5f452a33e850023784b266e713d1b9644c50ce2afd63345cbaea",
+    "data/audits/revisao_v11_2_20261005/evidencias/E21_smiles_sa/candidato_smle3.csv": "410fa945ec20c7af7bb30e3fa47f28f9edf94ac4d9af0a9266131f39615a3212",
+    "data/audits/revisao_v11_2_20261005/evidencias/E21_smiles_sa/proventos_documentados.parquet": "772d1b49c51fa8ee5baf764857130e8a5ea782e98320ffb314ecb76d0a30a3b9",
+    "data/research/serie_b3_v12_20261017/series_b3.parquet": "2c9b411b3c1956d9c81353ab483d0e1c26eae9e161e5ad25cd041546d5b2c82c",
+    "data/research/serie_b3_v12_20261017/eventos_vinculados.parquet": "5a9ac7349cfeb241351cfc0eaf7f317e6da9e729ccd2fdb536195c80af513650",
+    "data/audits/formacao_v12_20261017/candidatos/candidatos_novas_base.csv": "c502e4123a84208aacf29bea8744a58346347b316e0f9f88c29afe417b477fc7",
+    "data/research/eventos_b3_v12_20261017/eventos_dinheiro.parquet": "415777050f5bb1b46257018ad61ee2d6a610254d8af385f087ec985ce689eb54",
+    "data/research/eventos_b3_v12_20261017/eventos_acoes.parquet": "4b8ddc70e1930401851cd814c9e5dbff7f9c0b85d71183aa31a266a480513a22",
+    "data/research/round17/janelas_ticker_v12.csv": "e726f48a535f06c737b1fe78340db7b123899fd6ce915f1f3c22cff1d9238673"
+  },
+  "code_sha256": {
+    "data/audits/formacao_v12_20261017/pendencias/provento_repetido_v12/testar_v12.py": "75518e89ae3fd335b8219daf85c39705599867eb6e8ab46aad8f57f4b247256a",
+    "data/audits/formacao_v12_20261017/pendencias/provento_repetido_nao_testado/testar.py": "8372de1897b0575ced27a505f9c7a6ab975d967a4fc030e2e0817a769c8dc286",
+    "data/audits/revisao_v9_20261003/comum.py": "f48b770b8a27fcf3aa81030035065efed2076278027f2c40dbf6dd0d43c57d1c",
+    "data/audits/revisao_v9_20261003/proventos/classificar.py": "50c6a30e1fcad68d0b142916500320d9d9ea4101a054aa2c4a74017983aa2ddf",
+    "marketdata/services/b3_total_return.py": "d95b35ae9678d70a3834a7cd03c626464c8c6f4534e231257f9d44b669d7f770"
+  },
+  "outputs_sha256": {
+    "resultado_teste_v12.parquet": "d86b16fcace0810d33467a82e145f8d68bf57e51c6353a5c43aac9ed4552ac15",
+    "proventos_repetidos_janelas_v12.csv": "6b2c596f2700f8b5ef5639654790781ba7315cf0630c43f4462d7e0208a9d275"
+  }
+}
