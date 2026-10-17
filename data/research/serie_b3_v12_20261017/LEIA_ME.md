@@ -36,7 +36,11 @@ O script [construir.py](construir.py) é uma cópia adaptada do da [v11](../seri
   - 83 são de papéis cotados abaixo de R$ 1.
   - RJCP3 sozinho tem 55, com mediana de R$ 0,02. Seguem CCTY3 (7), FTRX3 (6), CAFE3 (5) e TNCP3 (5).
   - Ficam registrados, como nas 277 e na v11. Não viram quebra porque não há evento que os explique.
-  - O efeito na base depende da seleção por liquidez (presença de 95%), que esses papéis raramente atingem. Ele é medido na formação v12 com o painel v12 (fase 4) e na conferência de janelas (`return_crosscheck`).
+  - **Medido na formação de trava** (`resultado_trava/candidatos_liquidez.parquet`): com presença de 95%, 35 símbolos das novas passam no filtro de liquidez em pelo menos uma data. Dos símbolos com saltos, só três passam: RJCP3 em 7 datas, RHDS3 em 5 e FTRX4 em 2. CCTY3, CAFE3, TNCP3 e FTRX3 nunca passam.
+  - Só o RJCP3 tem salto dentro de uma janela que passa no filtro: 52 saltos em 4 janelas, de 30/09/2012 a 30/09/2013.
+    - São oscilações de um tique entre R$ 0,01 e R$ 0,03 (ln ±0,41 e ±0,69), preços reais no tique mínimo, não erro de dado.
+    - O retorno dessas janelas é dominado pela discretização do preço. A base winsoriza o retorno.
+    - Se o RJCP3 tiver linha na base v12, essas janelas entram na leitura da fase 5.
 - **Yahoo × B3** ([validacao_yahoo_trimestral.csv](validacao_yahoo_trimestral.csv)): 37 janelas trimestrais de 6 papéis, todas com diferença até 0,1 pp; a correlação é de 1,0000.
 
 ## Uso na formação
