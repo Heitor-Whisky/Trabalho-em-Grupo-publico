@@ -4,8 +4,10 @@
    da regeneração (etapas por companhia, fundamentos, integração e painéis longo e largo) devem ser iguais.
 2. B contra B2 (as mesmas chaves e insumos da v12, com PYTHONHASHSEED 0 e 12345): todas iguais.
 3. B contra A: diferenças célula a célula do painel largo, cada uma com a causa lida da trilha de B (painel longo):
-   escopo_operando, controladores, tolerancia_relativa, rota_fiscal_marco, escala, cemig, camil, datacao_e2, ou, quando a célula
-   não traz marca mas outra célula da mesma observação traz, "derivada:<causa>". As colunas de identificação das políticas
+   escopo_operando, controladores, tolerancia_relativa, rota_fiscal_marco, escala, cemig, camil, mills_consistencia, datacao_e2;
+   sem marca na célula: a origem corrigida nos controles v8, "derivada:<causa>" quando outra célula da mesma observação traz a
+   marca, "base_contabil:<causa>" quando a célula era NA em A só pela base contábil e a trilha de A cita um documento corrigido,
+   ou "trilha_cita_corrigida:<causa>" quando a trilha de A ou de B cita o canonical_id de uma linha corrigida da companhia. As colunas de identificação das políticas
    (versão e sha256 das políticas de escopo e de comparabilidade) são esperadas em todas as linhas. "outra" deve ser zero.
 Saída nesta pasta: comparacao_piloto.json e diferencas_B_contra_A.csv.
 """
@@ -28,7 +30,8 @@ CONTROLS_V8 = ROOT / "data/audits/v12_20261016/account_controls_reviewed_v8.parq
 MARKS = [("escopo_operando", ("scope_operand_individual_equivalent", "scope_operand_route_contradicted_by_consolidated_route")),
          ("controladores", ("owners_equal_total_no_nci_proven",)), ("tolerancia_relativa", ("immaterial_route_difference_accepted",)),
          ("rota_fiscal_marco", ("document_derived_quarter_end_year",)), ("escala", ("V12-SCALE-",)), ("cemig", ("V12-E07-109865",)),
-         ("camil", ("v12-e07-period-136924", "e07-period-136924"))]
+         ("camil", ("v12-e07-period-136924", "e07-period-136924")),
+         ("mills_consistencia", ("individual_equivalent_for_series_consistency",))]
 
 
 def tables(folder):
@@ -93,6 +96,7 @@ def explain(run):
     lineage = (long.select(KEYS + ["variable", "calculation_warnings", "hypotheses_json", "calculation_json", "component_documents", "canonical_components"])
                .join(wanted.lazy(), on=KEYS + ["variable"], how="inner").collect())
     causes = {(r["company_id"], r["reference_date"], r["variable"]): cause(r) for r in lineage.iter_rows(named=True)}
+    b_text = {(r["company_id"], r["reference_date"], r["variable"]): r["calculation_json"] or "" for r in lineage.iter_rows(named=True)}
     by_obs = {}
     for (c, ref, _), found in causes.items():
         by_obs.setdefault((c, ref), set()).update(found)
@@ -100,14 +104,34 @@ def explain(run):
     # restatement or conflict between documents) that B can compute, with no mark in its own trail, is a consequence of
     # those corrected rows (comparisons that pass are not recorded in the trail).
     ORIG = corrected_origins()
-    owner = dict(pl.read_parquet(CONTROLS_V8, columns=["canonical_id", "company_id"]).filter(
-        pl.col("canonical_id").is_in(list(ORIG))).iter_rows())
-    company_causes = {}
-    for cid, c in ORIG.items():
-        company_causes.setdefault(owner[cid], set()).add(c)
-    reasons_a = dict((((r["company_id"], r["reference_date"], r["variable"]), r["reasons"]) for r in pl.scan_parquet(
-        EXEC / f"{run}_A/regeneracao/analytical_long.parquet").select(KEYS + ["variable", "reasons"]).join(
-        wanted.lazy(), on=KEYS + ["variable"], how="inner").collect().iter_rows(named=True)))
+    # documents of the corrected rows (candidate accounts of the v12): the evidence that a basis reason in A came from them
+    docs = pl.concat([pl.scan_parquet(ROOT / f"data/audits/v12_20261016/{n}_candidate_accounts_v12.parquet").select("canonical_id", "document_key")
+                      .filter(pl.col("canonical_id").is_in(list(ORIG))) for n in ("basic", "legacy", "current")]).unique("canonical_id").collect()
+    corrected_docs = {}
+    for cid, key in docs.iter_rows():
+        corrected_docs.setdefault(key, set()).add(ORIG[cid])
+    a_rows = {(r["company_id"], r["reference_date"], r["variable"]): r for r in pl.scan_parquet(
+        EXEC / f"{run}_A/regeneracao/analytical_long.parquet").select(KEYS + ["variable", "reasons", "calculation_json"]).join(
+        wanted.lazy(), on=KEYS + ["variable"], how="inner").collect().iter_rows(named=True)}
+
+    by_company = {}
+    for cid, co in pl.read_parquet(CONTROLS_V8, columns=["canonical_id", "company_id"]).filter(
+            pl.col("canonical_id").is_in(list(ORIG))).iter_rows():
+        by_company.setdefault(co, set()).add(cid)
+
+    def cited(key):
+        """Causes of the corrected rows of the company whose canonical_id appears in A's or B's trail (e.g. an overlapping
+        context that A restricted and B accepted: the comparison that passes is not recorded, the context row is)."""
+        text = ((a_rows.get(key) or {}).get("calculation_json") or "") + b_text.get(key, "")
+        return {ORIG[c] for c in by_company.get(key[0], ()) if c in text}
+
+    def basis_cause(key):
+        """Causes of the corrected documents cited in A's trail, when A failed only on the accounting basis."""
+        row = a_rows.get(key)
+        if not row or not set(row["reasons"] or []) & basis:
+            return set()
+        text = row["calculation_json"] or ""
+        return {c for k, cs in corrected_docs.items() if k.startswith(key[0] + "|") and k in text for c in cs}
     basis = {"accounting_basis_unproven_after_restatement", "accounting_basis_context_insufficient", "accounting_basis_conflict",
              "restricted_overlapping_context", "direct_derived_disagreement", "valid_ttm_routes_disagree"}
     labels = []
@@ -119,9 +143,10 @@ def explain(run):
             labels.append("derivada:" + "+".join(sorted(by_obs[(r["company_id"], r["reference_date"])])))
         elif r["company_id"] == "BR_CVM_024228" and r["reference_date"] == "2024-02-29":
             labels.append("camil")
-        elif (set(reasons_a.get((r["company_id"], r["reference_date"], r["coluna"])) or []) & basis
-              and company_causes.get(r["company_id"])):
-            labels.append("base_contabil:" + "+".join(sorted(company_causes[r["company_id"]])))
+        elif basis_cause((r["company_id"], r["reference_date"], r["coluna"])):
+            labels.append("base_contabil:" + "+".join(sorted(basis_cause((r["company_id"], r["reference_date"], r["coluna"])))))
+        elif cited((r["company_id"], r["reference_date"], r["coluna"])):
+            labels.append("trilha_cita_corrigida:" + "+".join(sorted(cited((r["company_id"], r["reference_date"], r["coluna"])))))
         else:
             labels.append("outra")
     variables = variables.with_columns(pl.Series("causa", labels, dtype=pl.String))

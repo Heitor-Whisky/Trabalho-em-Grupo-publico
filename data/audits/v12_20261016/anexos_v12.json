@@ -50,8 +50,8 @@
   "insumos": {
     "data\\audits\\v12_20261016\\escala\\documentary_control_rules_v4.json": "49f1417748015f23dd3cf39bcd3a979d963da0fb17cbd801c3f0c9e1f46c9aae",
     "data\\audits\\v12_20261016\\e07\\documentary_metadata_v4.json": "81166c4253fcf51be729ceca46dea02583e128a314f2dd693d622c51210d3553",
-    "data\\audits\\v12_20261016\\escopo\\scope_policy_v12.json": "cf3b67f8523c59f474c5c8e2a0e394180a457cd0d5d5928c23e9defb31b28499",
-    "data\\audits\\v12_20261016\\policy_B_v12.json": "7b367702270e18ebe49361359721d78dc9e8f14d1d120b17b86665adf0e11832"
+    "data\\audits\\v12_20261016\\escopo\\scope_policy_v12.json": "d4237288a98ed81e878aa45a0edbff6550fb52e63004a3313114babc6680b219",
+    "data\\audits\\v12_20261016\\policy_B_v12.json": "e15758a29493f0b9e19229b1eafca332d24fad486acce7063e706a4275edf3e2"
   },
   "selecao": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\round16\\selecao_v11_2.parquet"
 }

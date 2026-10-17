@@ -22,7 +22,7 @@
   "fiscal_quarter_end_years": true,
   "route_relative_tolerance": {
     "version": "immaterial-route-difference-v12-20261016",
-    "fraction": "0.001",
-    "authorization": "Plano v12 aprovado em 2026-10-16 (item 1.5, E07): diferenças entre rotas aceitas só até 0,1% do maior valor comparado; marcadas como hipótese."
+    "fraction": "0.005",
+    "authorization": "Plano v12 aprovado em 2026-10-16 (item 1.5, E07); limite de 0,5% do maior valor comparado escolhido pelo pesquisador em 2026-10-17; cada aceitação é hipótese marcada."
   }
 }

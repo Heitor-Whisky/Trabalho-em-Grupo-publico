@@ -44,8 +44,8 @@ CAMIL = json.loads((OUT / "e07/correcao_referencia_camil.json").read_text("utf8"
 SCALE_DOCS = json.loads((OUT / "escala/montagem.json").read_text("utf8"))["documentos_para_controles"]
 OWNERS_RULE = {"version": "owners-total-without-nci-v12-20261016"}
 POLICY_KEYS = {"deterministic_basis": True, "basis_evidence_scope": "consulted", "fiscal_quarter_end_years": True,
-               "route_relative_tolerance": {"version": "immaterial-route-difference-v12-20261016", "fraction": "0.001",
-                                            "authorization": "Plano v12 aprovado em 2026-10-16 (item 1.5, E07): diferenças entre rotas aceitas só até 0,1% do maior valor comparado; marcadas como hipótese."}}
+               "route_relative_tolerance": {"version": "immaterial-route-difference-v12-20261016", "fraction": "0.005",
+                                            "authorization": "Plano v12 aprovado em 2026-10-16 (item 1.5, E07); limite de 0,5% do maior valor comparado escolhido pelo pesquisador em 2026-10-17; cada aceitação é hipótese marcada."}}
 CEMIG = "BR_CVM_002453"
 log = P.log
 
@@ -241,10 +241,11 @@ def anexos():
     CONFIGS.mkdir(exist_ok=True)
     for run in ["pit", "restated", "icpc09"]:
         base = json.loads((PERF / f"configs/run_{run}_v11_2.json").read_text(encoding="utf8"))
-        cfg = rewrite(base, replacements) | {"output": str(EXEC / run / "regeneracao")}
-        cfg["integration"] = cfg["integration"] | {"company_partitions_input": True}
+        # 2 processos na regeneração e na integração: com 3 o vigia de memória de 4 GB por processo dispara nesta máquina
+        cfg = rewrite(base, replacements) | {"output": str(EXEC / run / "regeneracao"), "workers": 2}
+        cfg["integration"] = cfg["integration"] | {"company_partitions_input": True, "workers": 2}
         changed = {k for k, v in flat(cfg).items() if flat(base).get(k) != v}
-        allowed = {"output", "documents", "scope_policy", "comparability_policy", "integration.company_partitions_input"} | {
+        allowed = {"output", "documents", "scope_policy", "comparability_policy", "workers", "integration.company_partitions_input", "integration.workers"} | {
             k for k in changed if k.startswith("stages[") and k.endswith((".config", ".accounts"))}
         if not changed <= allowed:
             raise ValueError(f"run_{run}_v12: chaves inesperadas {changed - allowed}")
@@ -265,6 +266,7 @@ def anexos():
 # Piloto da fase 1: o da v11.2 (GATE e as duas Smiles) e as companhias de cada item da v12.
 PILOT = sorted({*P.GATE, "BR_CVM_023140", "BR_CVM_024252",
                 "BR_CVM_005258", "BR_CVM_014443", "BR_CVM_020044", "BR_CVM_022691", "BR_CVM_024929", "BR_CVM_025089", "BR_CVM_025704",  # 1.4 escopo
+                "BR_CVM_022012",  # 1.4 Mills (individual por consistência da série)
                 CEMIG, "BR_CVM_024228", "BR_CVM_019836", "BR_CVM_020516", "BR_CVM_014133", "BR_CVM_019925", "BR_CVM_020990",  # 1.5 E07
                 "BR_CVM_004693", "BR_CVM_004146",  # 1.6 controladores
                 "BR_CVM_003549", "BR_CVM_023426", "BR_CVM_007811", "BR_CVM_020125"})  # 1.7 escala

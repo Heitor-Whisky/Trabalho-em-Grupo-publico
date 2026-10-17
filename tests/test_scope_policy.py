@@ -152,3 +152,30 @@ def test_policy_without_documented_list_resolves_as_before():
 def test_documented_absence_validation(entries):
     with pytest.raises(ValueError):
         ScopePolicy({**DOCUMENTED, 'documented_consolidated_absence': entries})
+
+
+def test_series_consistency_reads_the_individual_with_its_own_hypothesis():
+    a = row('2011-06-30', '2011-01-01', 10, '2011-08-08', consolidated=False)
+    d = inventory([a]); d[0]['regimes'] = [False, True]  # real consolidated, immaterially different
+    key = d[0]['document_key']
+    entry = {'document_key': key, 'evidence_available_date': '2011-08-08', 'basis': 'série só individual; receita consolidada 0,05% maior'}
+    p = ScopePolicy({**DOCUMENTED, 'individual_for_series_consistency': [entry]})
+    r = p.resolve(d, d[0])
+    assert r['effective_consolidated'] is False and r['hypothesis'] == 'individual_equivalent_for_series_consistency'
+    assert r['individual_for_series_consistency'] == {key: '2011-08-08'}
+    assert ScopePolicy(DOCUMENTED).resolve(d, d[0])['reason'] == 'consolidated_present_at_period'
+    late = ScopePolicy({**DOCUMENTED, 'individual_for_series_consistency': [{**entry, 'evidence_available_date': '2011-08-09'}]})
+    assert late.resolve(d, d[0])['reason'] == 'consolidated_present_at_period'
+    e = KnowledgeQuarters([a], d, d[0], scope_policy=p)
+    metadata = result_metadata(e.quarter(M, a['end_date']), e)
+    assert 'individual_equivalent_for_series_consistency' in metadata['hypotheses_json'] and metadata['scope_inherited']
+
+
+@pytest.mark.parametrize('entries', [[{'document_key': 'k', 'evidence_available_date': '2011-08-08'}],
+                                     [{'document_key': 'k', 'basis': 'x', 'evidence_available_date': '2011-8-8'}]])
+def test_series_consistency_validation(entries):
+    with pytest.raises(ValueError):
+        ScopePolicy({**DOCUMENTED, 'individual_for_series_consistency': entries})
+    with pytest.raises(ValueError):
+        ScopePolicy({**DOCUMENTED, 'documented_consolidated_absence': [{'document_key': 'k', 'evidence_available_date': '2011-08-08'}],
+                     'individual_for_series_consistency': [{'document_key': 'k', 'basis': 'x', 'evidence_available_date': '2011-08-08'}]})

@@ -1123,5 +1123,19 @@
     "mechanical": "E06 a_escopo/janelas_restritas.csv e cons_vs_ind_18.csv"
    }
   }
+ ],
+ "individual_for_series_consistency": [
+  {
+   "document_key": "BR_CVM_022012|ITR|2011-06-30|1|10588",
+   "company_id": "BR_CVM_022012",
+   "empresa": "MILLS LOCAÇÃO, SERVIÇOS E LOGÍSTICA S.A.",
+   "evidence_available_date": "2011-08-08",
+   "basis": "Série da Mills em 2010–2011 só individual (DFP 2010, ITR 1T11 e 3T11, DFP 2011); o ITR 2T11 traz também consolidado, com receita do 6M11 de 308985 mil contra 308843 mil no individual e lucro igual (44755 mil); comparativos consolidados de 2010 zerados",
+   "decision": "pesquisador, 2026-10-17 (plano v12, item 1.4)",
+   "evidence": {
+    "mechanical": "data/audits/v12_20261016/escopo/montagem.json (mills_10588)",
+    "source": "dados abertos da CVM, ITR 2011"
+   }
+  }
  ]
 }

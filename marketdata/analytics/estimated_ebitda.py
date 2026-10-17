@@ -23,6 +23,10 @@ def estimate_dda(calculator, end, ttm, validated, policy):
         selected.formula='estimated_variant_uses_validated_DDA'
         return selected
     candidates = {n: calculator.component(n, end, ttm) for n in order}
+    # v12 operand scope: a source read from an individual-equivalent operand never competes with a consolidated-only source
+    operand_scope = getattr(engine, 'operand_scope_dependent', lambda cell: False)
+    if any(operand_scope(c) for c in candidates.values()) and any(c.value is not None and not operand_scope(c) for c in candidates.values()):
+        candidates = {n: c for n, c in candidates.items() if not operand_scope(c)}
     known_source_divergences = {'known_DVA_DFC_scope_divergence',
         'known_YTD_DVA_DFC_scope_divergence', 'secondary_DDA_source_quality_conflict'}
     if validated.reasons & known_source_divergences:
@@ -48,6 +52,8 @@ def estimate_dda(calculator, end, ttm, validated, policy):
         b=calculator.component('dda_dfc_candidate',finish,annual)
         if a.value is None or b.value is None:
             checks.append({'end':finish,'ttm':annual,'comparison':'not_verifiable'});continue
+        if operand_scope(a) != operand_scope(b):
+            checks.append({'end':finish,'ttm':annual,'comparison':'scope_operand_side_not_compared'});continue
         delta=a.value-b.value;limit=engine.reconciliation_limit([a,b])
         if abs(delta)>limit:
             rou=calculator.component('dda_rou_candidate',finish,annual)

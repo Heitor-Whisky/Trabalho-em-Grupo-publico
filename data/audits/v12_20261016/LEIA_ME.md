@@ -20,19 +20,19 @@ Toda mudança fica atrás de uma chave desligada por padrão. Com as chaves desl
 
 - **Política:** `scope_policy_v12.json` = a v11 mais os 39 documentos de 17 companhias do tema E06 (56 janelas). O `montar_politica_escopo_v12.py` confere que cada janela listada tem o consolidado zerado ou restrito e linhas individuais (`montagem.json`).
 - **Mecanismo:** antes de qualquer filtro de escopo, as linhas consolidadas da janela saem e cada linha individual ganha uma cópia consolidada com o mesmo `canonical_id` (a trilha aponta para a linha individual publicada) e a evidência. O nome da conta é conferido como individual e a assinatura usa o nome canônico. Uma janela com consolidado disponível diferente de zero, ou sem individual, não é trocada (fica no registro como recusada).
-- **Uma rota com o operando individual nunca anula uma rota só com consolidado:** quando as duas discordam, fica a consolidada e a outra vai para a trilha (`rejected_scope_operand_alternatives`, aviso `scope_operand_route_contradicted_by_consolidated_route`). Vale para o trimestre (direto contra diferença), o TTM e a conferência DVA × DFC da D&A. É o mesmo princípio já usado para a hipótese de continuidade contrariada por janela publicada.
-- **Mills, ITR 2T11 (doc. 10588):** fica de fora. O consolidado de 2011 não é modelo zerado: a receita do 6M11 é 308.985 mil no consolidado e 308.843 mil no individual, e só o lucro coincide (44.755 mil). Não cabe a ausência documentada de consolidado nem o operando individual (a janela que falta é o exercício de 2010 consolidado, e a DFP de 2010 só tem individual). A formação de 30/09/2011 fica fora das datas da base e conta só para a maturação.
+- **Uma rota com o operando individual nunca anula uma rota só com consolidado:** quando as duas discordam, fica a consolidada e a outra vai para a trilha (`rejected_scope_operand_alternatives`, aviso `scope_operand_route_contradicted_by_consolidated_route`). Vale para o trimestre (direto contra diferença), o TTM, a conferência DVA × DFC da D&A e a estimativa da D&A (`estimated_ebitda`). Na estimativa, a fonte lida pelo operando sai quando há outra consolidada, e a conferência por período não compara um lado do operando com um consolidado. A revisão do piloto achou o caso que motivou isso: a D&A estimada da LCAM em 30/06/2017, no reapresentado. É o mesmo princípio já usado para a hipótese de continuidade contrariada por janela publicada.
+- **Mills, ITR 2T11 (doc. 10588):** o consolidado de 2011 não é modelo zerado. A receita do 6M11 é 308.985 mil no consolidado e 308.843 mil no individual, e só o lucro coincide (44.755 mil). Por isso não cabe nem a ausência documentada de consolidado nem o operando individual (a janela que falta é o exercício de 2010 consolidado, e a DFP de 2010 só tem individual). O plano previa a inclusão; a conferência mostrou essa diferença. Por decisão do pesquisador (17/10/2026), a observação lê o individual por consistência da série: os outros documentos da Mills de 2010 a 2011 são só individuais. A chave nova é `individual_for_series_consistency` (política de escopo), com a hipótese `individual_equivalent_for_series_consistency`. A formação de 30/09/2011 fica fora das datas da base e conta só para a maturação.
 - **Sondagem** (PIT das 7 companhias do efeito esperado, `sondar_escopo.py`, contra a v11.2): 589 células passam de NA para valor em 38 observações; nenhum valor da v11.2 muda ou se perde (`sondagem_d.json`). O lucro TTM passa a existir na Raia 30/06/2016, na Sabesp 1T24, na CSU 1T24 a 3T24 e na Petz 1T22. O ROA da Raia passa a existir em 2011 e 2015. As sondagens `_b` e `_c` mostram os dois ajustes que levaram a esse resultado: a conferência do nome da conta individual e a regra de rota contrariada.
 
 ### 1.5 Tarefas do E07
 
 - **Rota fiscal:** com `fiscal_quarter_end_years`, um exercício que termina em março, junho ou setembro tem TTM acumulado no fim de trimestre civil: exercício fiscal anterior + acumulado fiscal atual − acumulado fiscal do ano anterior. Afeta Cosan, São Martinho e Tereos em 2011 (só maturação).
-- **Tolerância relativa** (`route_relative_tolerance`, 0,1%): uma diferença entre rotas é aceita quando fica dentro de 0,1% do maior valor comparado; cada aceitação é hipótese rotulada (`immaterial_route_difference_accepted`). Casos do E07:
-  - aceitos: BR Properties (0,008%) e Americanas (0,013%);
-  - restritos: Tec Toy (0,44%), Embpar (0,39%), Bradespar (1,1%), Braskem (1,2%), Dexxos (28%) e Recrusul (24%). Todos são de 2011 e contam só para a maturação.
-  - A primeira versão combinava 0,5% com um teto de 10 unidades da escala da fonte, para separar a Tec Toy (7 mil, julgada imaterial no E07) da Embpar (60 mil, reapresentação embutida). O piloto mostrou o defeito do teto: em companhia grande ele recusa diferenças irrisórias. Na Cosan, as rotas do TTM de 2011–2012 diferem 27 a 29 mil em valores de 0,9 a 4,8 bilhões (0,003%). A regra ficou só relativa e mais estrita; o teto continua como opção (`max_source_units`), desligado na v12.
+- **Tolerância relativa** (`route_relative_tolerance`, 0,5%, decisão do pesquisador em 17/10/2026): uma diferença entre rotas é aceita quando fica dentro de 0,5% do maior valor comparado; cada aceitação é hipótese rotulada (`immaterial_route_difference_accepted`). Casos do E07, todos de 2011 e só para a maturação:
+  - aceitos: BR Properties (0,008%), Americanas (0,013%), Embpar (0,39%, reapresentação embutida) e Tec Toy (0,44%);
+  - restritos: Bradespar (1,1%), Braskem (1,2%), Dexxos (28%) e Recrusul (24%).
+  - Opções apresentadas: 0,1%, 0,5% e 0,5% com teto de 10 unidades da escala da fonte. O teto recusaria diferenças irrisórias em companhia grande: na Cosan, as rotas do TTM de 2011–2012 diferem 27 a 29 mil em 0,9 a 4,8 bilhões (0,003%). Ele continua como opção (`max_source_units`), desligado na v12.
 - **Cemig, ITR 3T21 (doc. 109865):** os comparativos de 9M20 e 3T20 tinham o erro já corrigido no 9M21 (3.11 com a parcela dos não controladores e 3.11.01 zerado). Quatro regras com os valores do anexo 1 do mesmo protocolo: lucro 1.592.816 e 579.299 mil, controladores 1.592.047 e 578.987 mil (p.4 e p.5; a p.5 está em `e07/paginas/`). O 3.11.02 do formulário confere (769 e 312).
-- **Camil, DFP 136924:** o exercício terminou em 29/02/2024 e o formulário traz 28/02/2024. A data de referência do documento e das suas linhas passa a 29/02/2024 (`e07/correcao_referencia_camil.json`, aplicada pelo `preparar_v12.py`), e entram 22 regras de período para as linhas que terminavam em 28/02 e não estavam nas 30 do E07.
+- **Camil, DFP 136924:** o exercício terminou em 29/02/2024 e o formulário traz 28/02/2024. A data de referência do documento e das suas linhas passa a 29/02/2024 (`e07/correcao_referencia_camil.json`, aplicada pelo `preparar_v12.py`), e entram 22 regras de período para as linhas que terminavam em 28/02 e não estavam nas 30 do E07. A chave do documento (`BR_CVM_024228|DFP|2024-02-28|1|136924`) não muda, para que as regras de metadados e de controle continuem a casar. Os leitores da chave usam só a companhia e a versão, nunca a data (`documentary_accounts`, `documentary_metadata`, `reported_fundamentals`), e a preparação da base usa a coluna `reference_date`.
 - **Datação E2:** o gerador do catálogo de datas da v10b datava a evidência pelo 9M da versão mais recente, contra a própria docstring. Em `e07/documentary_metadata_v4.json`, cada regra E2 é datada por max(recebimento do DFP, primeiro recebimento de um 9M do mesmo exercício que satisfaz E2). Mudam 197 regras de 13 janelas em 7 documentos, todas para mais cedo, como o E07 previa.
 
 ### 1.6 Controladores
@@ -68,42 +68,50 @@ Nos dados liberados de 2011 a 2025 há 1.612 janelas consolidadas com 3.11.01 e 
 
 ### Piloto da fase 1 (`piloto/`)
 
-**Companhias (25):** as 5 do piloto da v11.2 e as afetadas por cada item:
-- 1.4: as 7 do escopo por operando;
+**Companhias (26):** as 5 do piloto da v11.2 e as afetadas por cada item:
+- 1.4: as 7 do escopo por operando e a Mills;
 - 1.5: Cemig, Camil, Cosan, São Martinho, Tec Toy, BR Properties e Americanas;
 - 1.6: 2 com atribuição zerada;
 - 1.7: 4 de escala.
 
-**Rodadas** (`rodar_piloto.sh`, depois `rodar_piloto_2.sh`, que refez A, B e B2 com a tolerância final). São PIT e reapresentado, com 2 processos e insumos e configurações em `configs/run_*_piloto_*.json`:
+**Rodadas.** São PIT e reapresentado, com insumos e configurações em `configs/run_*_piloto_*.json`:
 - **A0:** o código do commit beaf48e (cópia em C:/motor_execucoes/v12_codigo_base, posta antes no `sys.path`), com os insumos da v11.2;
 - **A:** o código novo com os mesmos insumos e as chaves desligadas;
 - **B:** os insumos e as chaves da v12;
 - **B2:** B com `PYTHONHASHSEED=12345`. Esta rodada chama `regenerate` direto, porque o CLI reexecuta com a semente 0.
 
+**Passagens:**
+- `rodar_piloto.sh` e `rodar_piloto_2.sh`: as duas primeiras passagens, com a tolerância provisória;
+- `rodar_piloto_final.sh`: a final, com as decisões de 17/10 e o ajuste da D&A, e com o B2 também no reapresentado. Em 17/10, o computador travou durante a última rodada (restated_B2). As 7 anteriores tinham terminado, e todas as 110 tabelas de cada uma foram conferidas como legíveis. `rodar_piloto_final_b2.sh` refez só essa rodada, com 1 processo; o número de processos não muda os resultados.
+
 **Resultados** (`comparar_piloto.py`, `comparacao_piloto.json`, `diferencas_B_contra_A_{pit,restated}.csv`):
 
 | Comparação | PIT | Reapresentado |
 |---|---|---|
-| A contra A0 (106 tabelas Parquet) | idênticas | idênticas |
-| B contra B2, sementes 0 e 12345 | idênticas | — |
-| B contra A: células de variável diferentes | 4.322 | 4.099 |
-| NA → valor / valor → NA / valor alterado | 2.652 / 183 / 1.487 | 2.541 / 302 / 1.256 |
+| A contra A0 (todas as tabelas Parquet) | idênticas | idênticas |
+| B contra B2, sementes 0 e 12345 | idênticas | idênticas |
+| B contra A: células de variável diferentes | 4.636 | 4.287 |
+| NA → valor / valor → NA / valor alterado | 2.935 / 180 / 1.521 | 2.716 / 299 / 1.272 |
 | Sem causa ("outra") | 0 | 0 |
 
-**Causas das diferenças.** Cada diferença tem causa lida da trilha de B:
-- marca da hipótese (escopo por operando, controladores, tolerância relativa, rota fiscal);
+**Causas das diferenças.** Cada diferença tem causa lida das trilhas:
+- marca da hipótese (escopo por operando, Mills, controladores, tolerância relativa, rota fiscal);
 - regra aplicada na linha (escala, Cemig, Camil);
 - origem corrigida nos controles v8;
 - "derivada": outra célula da mesma observação traz a marca;
-- "base_contabil": a célula era NA em A só pela base contábil, por reapresentação aparente ou conflito, e a companhia tem linhas corrigidas.
+- "base_contabil": a célula era NA em A só pela base contábil, e a trilha de A cita um documento corrigido da companhia;
+- "trilha_cita_corrigida": a trilha de A ou de B cita o `canonical_id` de uma linha corrigida da companhia. Um exemplo é o contexto sobreposto que A restringia e B aceita; a comparação que passa não fica gravada, mas a linha de contexto fica.
 
-**Perdas (valor → NA).** São as rotas do TTM que passam a existir na escala certa e discordam:
-- BR_CVM_003549: em A, o EBIT TTM de 30/06/2021 era −300.266 reais, a soma de −300.000 da DFP em MIL com −266 dos trimestres em UNIDADE. Era valor errado da v11.2. Em B as rotas dão −566 mil e −345 mil (a companhia reapresentou trimestres de 2020) e a célula fica restrita;
+As duas últimas exigem prova na trilha. Uma versão anterior, que bastava a companhia ter linhas corrigidas, foi trocada depois da revisão, porque podia absorver diferença sem causa. Com a prova exigida, as 39 células que ela absorvia (LCAM, Americanas e São Martinho pelos controladores; Odontoprev pela escala) citam linhas corrigidas.
+
+**Perdas (valor → NA).** São rotas que passam a existir e discordam:
+- BR_CVM_003549 (159 no PIT): em A, o EBIT TTM de 30/06/2021 era −300.266 reais, a soma de −300.000 da DFP em MIL com −266 dos trimestres em UNIDADE. Era valor errado da v11.2. Em B as rotas dão −566 mil e −345 mil (a companhia reapresentou trimestres de 2020) e a célula fica restrita;
 - BR_CVM_023426: a D&A da DVA e da DFC passam a divergir na escala certa;
-- 1 da BR Properties: duas rotas do lucro dos controladores.
+- Cosan (63, só no reapresentado): a rota fiscal discorda acima de 0,5%;
+- casos isolados: 1 da BR Properties (duas rotas do lucro dos controladores), 1 da Mills e, no reapresentado, 2 da Cemig, 1 da BR_CVM_007811 e 1 da LCAM.
 
 **Trilha (1.2, `medir_trilha.py`, `trilha.json`):**
-- texto de `calculation_json` −14% no PIT e −28% no reapresentado;
-- painel longo −9% e −23%;
+- texto de `calculation_json` −13% no PIT e −27% no reapresentado;
+- painel longo −9% e −22%;
 - partições da etapa current −13% e −28%.
 - **Desvio do plano:** o plano previa gravar `precision_comparisons` uma vez por companhia, com referência por sha256. O que foi feito é o escopo por consulta, mais simples e sem leitor novo. A redução é menor do que a fatia dessas comparações sugeria.

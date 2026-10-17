@@ -6,7 +6,10 @@ Saídas nesta pasta: scope_policy_v12.json e montagem.json (sha256 das entradas,
 Conferências antes de gravar:
 - cada documento da lista existe em documents_v11_2 e a evidência não é anterior à entrega do documento;
 - em cada janela listada, as linhas consolidadas do documento são zero ou restritas e há linhas individuais;
-- o ITR 2T11 da Mills (doc. 10588) fica fora: o consolidado de 2011 não é modelo zerado (ver montagem.json).
+- o ITR 2T11 da Mills (doc. 10588): o consolidado de 2011 não é modelo zerado (ver montagem.json), por isso não entra em nenhuma
+  das duas listas do E06. Por decisão do pesquisador (17/10/2026), entra em individual_for_series_consistency: a série da Mills em
+  2010–2011 é só individual e o consolidado do 2T11 difere do individual em 0,05% da receita (lucro igual); a observação lê o
+  individual, com a hipótese individual_equivalent_for_series_consistency.
 """
 import hashlib
 import json
@@ -56,10 +59,12 @@ def main():
     par = m.filter(pl.col("consolidated")).join(m.filter(~pl.col("consolidated")), on=["statement_type", "account_code", "start_date", "end_date"], suffix="_ind")
     receita = par.filter(pl.col("statement_type") == "DRE", pl.col("account_code") == "3.01", pl.col("start_date") == "2011-01-01").row(0, named=True)
     lucro = par.filter(pl.col("statement_type") == "DRE", pl.col("account_code") == "3.11", pl.col("start_date") == "2011-01-01").row(0, named=True)
-    mills = {"document_key": MILLS, "decisao": "fora da lista",
+    mills = {"document_key": MILLS, "decisao": "individual_for_series_consistency (decisão do pesquisador, 2026-10-17)",
              "motivo": ("o consolidado de 2011 do ITR 2T11 não é modelo zerado: há controlada pequena consolidada. Não cabe a ausência documentada "
-                        "de consolidado (nível da observação) nem o operando individual equivalente (a janela que falta é o exercício 2010 "
-                        "consolidado, e a DFP 2010 só tem individual). A formação de 30/09/2011 fica fora das datas da base e conta só para a maturação"),
+                        "de consolidado nem o operando individual equivalente (a janela que falta é o exercício 2010 consolidado, e a DFP 2010 "
+                        "só tem individual). Os demais documentos da Mills de 2010 a 2011 são só individuais; a observação lê o individual "
+                        "por consistência da série. A formação de 30/09/2011 fica fora das datas da base e conta só para a maturação"),
+             "outros_documentos_2010_2011": sorted(k for k, v in docs.items() if k.startswith("BR_CVM_022012|") and k[17:21] in ("2010", "2011") and k != MILLS),
              "pares_consolidado_individual_2011": par.height,
              "pares_iguais": par.filter(pl.col("analytic_value") == pl.col("analytic_value_ind")).height,
              "receita_6m11_consolidada_mil": str(receita["analytic_value"] / 1000), "receita_6m11_individual_mil": str(receita["analytic_value_ind"] / 1000),
@@ -72,7 +77,16 @@ def main():
                     "janelas listadas, o comparativo consolidado é modelo zerado e o individual do mesmo documento é equivalente (sem controladas "
                     "naquela janela, conforme as notas citadas em evidence); uma observação consolidada lê ali o individual, com a marca "
                     "scope_operand_individual_equivalent. Fora da lista, os escopos nunca se misturam."),
-                "operand_level_individual_equivalent": [{k: d[k] for k in campos} for d in lista]}
+                "operand_level_individual_equivalent": [{k: d[k] for k in campos} for d in lista],
+                "individual_for_series_consistency": [{
+                    "document_key": MILLS, "company_id": "BR_CVM_022012", "empresa": "MILLS LOCAÇÃO, SERVIÇOS E LOGÍSTICA S.A.",
+                    "evidence_available_date": docs[MILLS][:10],
+                    "basis": (f"Série da Mills em 2010–2011 só individual (DFP 2010, ITR 1T11 e 3T11, DFP 2011); o ITR 2T11 traz também "
+                              f"consolidado, com receita do 6M11 de {mills['receita_6m11_consolidada_mil'].split('.')[0]} mil contra "
+                              f"{mills['receita_6m11_individual_mil'].split('.')[0]} mil no individual e lucro igual "
+                              f"({mills['lucro_6m11_consolidado_mil'].split('.')[0]} mil); comparativos consolidados de 2010 zerados"),
+                    "decision": "pesquisador, 2026-10-17 (plano v12, item 1.4)",
+                    "evidence": {"mechanical": "data/audits/v12_20261016/escopo/montagem.json (mills_10588)", "source": "dados abertos da CVM, ITR 2011"}}]}
     destino = HERE / "scope_policy_v12.json"
     destino.write_text(json.dumps(politica, ensure_ascii=False, indent=1), encoding="utf8")
     from marketdata.analytics.scope_policy import ScopePolicy

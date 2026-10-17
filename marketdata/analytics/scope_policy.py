@@ -30,6 +30,16 @@ class ScopePolicy:
                 or len({a['document_key'] for a in absence}) != len(absence)):
             raise ValueError('documented_consolidated_absence: unique document_key and evidence_available_date (YYYY-MM-DD) required')
         self.documented_absence = {a['document_key']: a['evidence_available_date'] for a in absence}
+        # v12 (researcher decision, 2026-10-17): documents whose consolidated statements are real but immaterially different
+        # from the individual ones, inside a series published only as individual; the observation reads the individual for
+        # series consistency, from evidence_available_date on, labeled individual_equivalent_for_series_consistency.
+        consistency = self.settings.get('individual_for_series_consistency', [])
+        if (not isinstance(consistency, list) or any(not isinstance(a, dict) or not a.get('document_key') or not a.get('basis')
+                or not _iso_date(a.get('evidence_available_date')) for a in consistency)
+                or len({a['document_key'] for a in consistency}) != len(consistency)
+                or {a['document_key'] for a in consistency} & set(self.documented_absence)):
+            raise ValueError('individual_for_series_consistency: unique document_key (not also a documented absence), basis and evidence_available_date required')
+        self.series_consistency = {a['document_key']: a['evidence_available_date'] for a in consistency}
         # v12 (operand level, revision v11 theme E06): documents whose consolidated comparative windows are zero-filled
         # templates, with the individual of the same document documented as equivalent (no subsidiaries in that window).
         # In the listed windows only, a consolidated observation reads the individual rows of the same document in place
@@ -74,7 +84,9 @@ class ScopePolicy:
         # Unknown inventory is not an empty, successfully checked inventory.
         documented = sorted(d['document_key'] for d in known if d['document_key'] in self.documented_absence
                             and self.documented_absence[d['document_key']] <= cutoff)
-        regimes = {d['document_key']: [s for s in d['regimes'] if s is not True] if d['document_key'] in documented else d['regimes']
+        consistent = sorted(d['document_key'] for d in known if d['document_key'] in self.series_consistency
+                            and self.series_consistency[d['document_key']] <= cutoff)
+        regimes = {d['document_key']: [s for s in d['regimes'] if s is not True] if d['document_key'] in documented + consistent else d['regimes']
                    for d in known if d.get('regimes')}
         if not known or any(not d.get('regimes') or any(type(s) is not bool for s in d['regimes']) for d in known):
             resolution['reason'] = 'scope_inventory_unavailable'
@@ -84,6 +96,12 @@ class ScopePolicy:
             selected = next((d for d in known if d['document_key'] == observation.get('document_key')), None)
             if not selected or False not in selected['regimes']:
                 resolution['reason'] = 'selected_document_individual_not_available'
+            elif consistent:
+                resolution.update(effective_consolidated=False, inherited=True,
+                    reason='individual_for_series_consistency_immaterial_consolidated_difference',
+                    hypothesis='individual_equivalent_for_series_consistency',
+                    individual_for_series_consistency={k: self.series_consistency[k] for k in consistent},
+                    **({'documented_consolidated_absence': {k: self.documented_absence[k] for k in documented}} if documented else {}))
             elif documented:
                 resolution.update(effective_consolidated=False, inherited=True,
                     reason='documented_consolidated_absence_individual_inherited',

@@ -7,8 +7,8 @@
  },
  "saida": {
   "arquivo": "data\\audits\\v12_20261016\\escopo\\scope_policy_v12.json",
-  "sha256": "cf3b67f8523c59f474c5c8e2a0e394180a457cd0d5d5928c23e9defb31b28499",
-  "policy_digest": "0a531ae2a5136731c5b1dc52d55140fe2f5add284db9f0b82413eb14524a6015"
+  "sha256": "d4237288a98ed81e878aa45a0edbff6550fb52e63004a3313114babc6680b219",
+  "policy_digest": "eb7e1c39dc84b152ad46b741c4f955dd501ec3e6c002662de01605b8758a9140"
  },
  "documentos": 39,
  "companhias": 17,
@@ -578,8 +578,9 @@
  "documented_consolidated_absence": 10,
  "mills_10588": {
   "document_key": "BR_CVM_022012|ITR|2011-06-30|1|10588",
-  "decisao": "fora da lista",
-  "motivo": "o consolidado de 2011 do ITR 2T11 não é modelo zerado: há controlada pequena consolidada. Não cabe a ausência documentada de consolidado (nível da observação) nem o operando individual equivalente (a janela que falta é o exercício 2010 consolidado, e a DFP 2010 só tem individual). A formação de 30/09/2011 fica fora das datas da base e conta só para a maturação",
+  "decisao": "individual_for_series_consistency (decisão do pesquisador, 2026-10-17)",
+  "motivo": "o consolidado de 2011 do ITR 2T11 não é modelo zerado: há controlada pequena consolidada. Não cabe a ausência documentada de consolidado nem o operando individual equivalente (a janela que falta é o exercício 2010 consolidado, e a DFP 2010 só tem individual). Os demais documentos da Mills de 2010 a 2011 são só individuais; a observação lê o individual por consistência da série. A formação de 30/09/2011 fica fora das datas da base e conta só para a maturação",
+  "outros_documentos_2010_2011": [],
   "pares_consolidado_individual_2011": 21,
   "pares_iguais": 8,
   "receita_6m11_consolidada_mil": "308985.0000000000",

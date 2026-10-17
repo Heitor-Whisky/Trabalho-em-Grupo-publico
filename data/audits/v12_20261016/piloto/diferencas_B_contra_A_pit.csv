@@ -84,6 +84,7 @@ BR_CVM_003549,2026-06-30,cash,121.0,121000.0,escala
 BR_CVM_007811,2019-03-31,cash,12101.0,12101000.0,escala
 BR_CVM_007811,2019-06-30,cash,9297.0,9297000.0,escala
 BR_CVM_007811,2019-09-30,cash,9725.0,9725000.0,escala
+BR_CVM_022012,2011-06-30,cash,179039000.0,178831000.0,mills_consistencia
 BR_CVM_023426,2024-06-30,cash,47879.0,47879000.0,escala
 BR_CVM_023426,2025-06-30,cash,850172.0,850172000.0,escala
 BR_CVM_023426,2026-03-31,cash,1260853.0,1260853000.0,escala
@@ -329,6 +330,7 @@ BR_CVM_003549,2026-06-30,eligible_cash,121.0,121000.0,escala
 BR_CVM_007811,2019-03-31,eligible_cash,12101.0,12101000.0,escala
 BR_CVM_007811,2019-06-30,eligible_cash,9297.0,9297000.0,escala
 BR_CVM_007811,2019-09-30,eligible_cash,9725.0,9725000.0,escala
+BR_CVM_022012,2011-06-30,eligible_cash,179039000.0,178831000.0,mills_consistencia
 BR_CVM_023426,2024-06-30,eligible_cash,47879.0,47879000.0,escala
 BR_CVM_023426,2025-06-30,eligible_cash,850172.0,850172000.0,escala
 BR_CVM_023426,2026-03-31,eligible_cash,1260853.0,1260853000.0,escala
@@ -355,6 +357,7 @@ BR_CVM_007811,2019-03-31,net_debt_with_leases,625053.0,625053000.0,escala
 BR_CVM_007811,2019-06-30,net_debt_with_leases,609506.0,609506000.0,escala
 BR_CVM_007811,2019-09-30,net_debt_with_leases,593233.0,593233000.0,escala
 BR_CVM_020125,2021-06-30,net_debt_with_leases,,12358000.0,escala
+BR_CVM_022012,2011-06-30,net_debt_with_leases,217724000.0,217932000.0,mills_consistencia
 BR_CVM_023426,2023-06-30,net_debt_with_leases,,4792169000.0,escala
 BR_CVM_023426,2023-09-30,net_debt_with_leases,,4699883000.0,escala
 BR_CVM_023426,2024-03-31,net_debt_with_leases,,6112226000.0,escala
@@ -386,6 +389,7 @@ BR_CVM_003549,2026-06-30,net_debt_without_leases,27035.0,27035000.0,escala
 BR_CVM_007811,2019-03-31,net_debt_without_leases,625053.0,625053000.0,escala
 BR_CVM_007811,2019-06-30,net_debt_without_leases,609506.0,609506000.0,escala
 BR_CVM_007811,2019-09-30,net_debt_without_leases,593233.0,593233000.0,escala
+BR_CVM_022012,2011-06-30,net_debt_without_leases,217724000.0,217932000.0,mills_consistencia
 BR_CVM_023426,2023-06-30,net_debt_without_leases,,4637395000.0,escala
 BR_CVM_023426,2023-09-30,net_debt_without_leases,,4546849000.0,escala
 BR_CVM_023426,2024-03-31,net_debt_without_leases,,5921746000.0,escala
@@ -418,6 +422,7 @@ BR_CVM_007811,2019-03-31,net_debt,625053.0,625053000.0,escala
 BR_CVM_007811,2019-06-30,net_debt,609506.0,609506000.0,escala
 BR_CVM_007811,2019-09-30,net_debt,593233.0,593233000.0,escala
 BR_CVM_020125,2021-06-30,net_debt,,12358000.0,escala
+BR_CVM_022012,2011-06-30,net_debt,217724000.0,217932000.0,mills_consistencia
 BR_CVM_023426,2023-06-30,net_debt,,4792169000.0,escala
 BR_CVM_023426,2023-09-30,net_debt,,4699883000.0,escala
 BR_CVM_023426,2024-03-31,net_debt,,6112226000.0,escala
@@ -450,6 +455,7 @@ BR_CVM_007811,2019-03-31,invested_capital,667116.0,667116000.0,escala
 BR_CVM_007811,2019-06-30,invested_capital,434975.0,434975000.0,escala
 BR_CVM_007811,2019-09-30,invested_capital,349454.0,349454000.0,escala
 BR_CVM_020125,2021-06-30,invested_capital,,1105025000.0,escala
+BR_CVM_022012,2011-06-30,invested_capital,915221000.0,915429000.0,mills_consistencia
 BR_CVM_023426,2023-06-30,invested_capital,,8926281000.0,escala
 BR_CVM_023426,2023-09-30,invested_capital,,8966485000.0,escala
 BR_CVM_023426,2024-03-31,invested_capital,,10811000000.0,escala
@@ -533,6 +539,7 @@ BR_CVM_007811,2019-06-30,ebit_quarter,-185952.0,-185952000.0,escala
 BR_CVM_007811,2019-09-30,ebit_quarter,-56142.0,-56142000.0,escala
 BR_CVM_007811,2019-12-31,ebit_quarter,-290606276.0,-16157000.0,escala
 BR_CVM_020125,2021-06-30,ebit_quarter,,120839000.0,escala
+BR_CVM_022012,2011-06-30,ebit_quarter,40747000.0,40732000.0,mills_consistencia
 BR_CVM_023426,2023-06-30,ebit_quarter,,97843000.0,escala
 BR_CVM_023426,2023-09-30,ebit_quarter,,268374000.0,escala
 BR_CVM_023426,2023-12-31,ebit_quarter,,308607000.0,escala
@@ -558,6 +565,7 @@ BR_CVM_007811,2019-06-30,revenue_quarter,17274.0,17274000.0,escala
 BR_CVM_007811,2019-09-30,revenue_quarter,48689.0,48689000.0,escala
 BR_CVM_007811,2019-12-31,revenue_quarter,174682097.0,100853000.0,escala
 BR_CVM_020125,2021-06-30,revenue_quarter,,454602000.0,escala
+BR_CVM_022012,2011-06-30,revenue_quarter,163995000.0,163853000.0,mills_consistencia
 BR_CVM_023426,2023-06-30,revenue_quarter,,555069000.0,escala
 BR_CVM_023426,2023-09-30,revenue_quarter,,767955000.0,escala
 BR_CVM_023426,2023-12-31,revenue_quarter,,877705000.0,escala
@@ -571,6 +579,7 @@ BR_CVM_023426,2025-09-30,revenue_quarter,,1750830000.0,escala
 BR_CVM_023426,2025-12-31,revenue_quarter,,1719285000.0,escala
 BR_CVM_023426,2026-03-31,revenue_quarter,1466168.0,1466168000.0,escala
 BR_CVM_023426,2026-06-30,revenue_quarter,1672781.0,1672781000.0,escala
+BR_CVM_024228,2023-11-30,revenue_quarter,,3003559000.0,tolerancia_relativa
 BR_CVM_024228,2024-02-29,revenue_quarter,,2682331000.0,camil
 BR_CVM_003549,2020-09-30,cfo_quarter,-2272266.0,-2538000.0,escala
 BR_CVM_003549,2020-12-31,cfo_quarter,112266.0,378000.0,escala
@@ -600,6 +609,7 @@ BR_CVM_007811,2019-09-30,cfo_quarter,15117.0,15117000.0,escala
 BR_CVM_007811,2019-12-31,cfo_quarter,154141625.0,60860000.0,escala
 BR_CVM_020125,2021-06-30,cfo_quarter,,460807000.0,escala
 BR_CVM_020125,2021-09-30,cfo_quarter,,283313000.0,escala
+BR_CVM_022012,2011-06-30,cfo_quarter,,61487000.0,mills_consistencia
 BR_CVM_023426,2023-06-30,cfo_quarter,,167906000.0,escala
 BR_CVM_023426,2023-09-30,cfo_quarter,,88836000.0,escala
 BR_CVM_023426,2023-12-31,cfo_quarter,,34138000.0,escala
@@ -639,6 +649,7 @@ BR_CVM_007811,2019-03-31,profit_before_tax_quarter,-56345.0,-56345000.0,escala
 BR_CVM_007811,2019-06-30,profit_before_tax_quarter,-215922.0,-215922000.0,escala
 BR_CVM_007811,2019-09-30,profit_before_tax_quarter,-79672.0,-79672000.0,escala
 BR_CVM_007811,2019-12-31,profit_before_tax_quarter,-399782061.0,-48195000.0,escala
+BR_CVM_022012,2011-06-30,profit_before_tax_quarter,33796000.0,33781000.0,mills_consistencia
 BR_CVM_023426,2023-06-30,profit_before_tax_quarter,,-37582000.0,escala
 BR_CVM_023426,2023-09-30,profit_before_tax_quarter,,160320000.0,escala
 BR_CVM_023426,2023-12-31,profit_before_tax_quarter,,197981000.0,escala
@@ -657,6 +668,7 @@ BR_CVM_007811,2019-03-31,income_tax_quarter,-1257.0,-1257000.0,escala
 BR_CVM_007811,2019-06-30,income_tax_quarter,-1103.0,-1103000.0,escala
 BR_CVM_007811,2019-09-30,income_tax_quarter,2018.0,2018000.0,escala
 BR_CVM_007811,2019-12-31,income_tax_quarter,4125342.0,4467000.0,escala
+BR_CVM_022012,2011-06-30,income_tax_quarter,-11239000.0,-11224000.0,mills_consistencia
 BR_CVM_023426,2023-06-30,income_tax_quarter,,-14681000.0,escala
 BR_CVM_023426,2023-09-30,income_tax_quarter,,-27829000.0,escala
 BR_CVM_023426,2023-12-31,income_tax_quarter,,-17520000.0,escala
@@ -681,6 +693,7 @@ BR_CVM_007811,2019-09-30,dda_dva_quarter,386.0,386000.0,escala
 BR_CVM_007811,2019-12-31,dda_dva_quarter,1495879.0,376000.0,escala
 BR_CVM_020125,2021-06-30,dda_dva_quarter,,6727000.0,escala
 BR_CVM_020125,2021-09-30,dda_dva_quarter,,7515000.0,escala
+BR_CVM_022012,2011-06-30,dda_dva_quarter,,17204000.0,mills_consistencia
 BR_CVM_023426,2023-06-30,dda_dva_quarter,,103547000.0,escala
 BR_CVM_023426,2023-09-30,dda_dva_quarter,,103902000.0,escala
 BR_CVM_023426,2023-12-31,dda_dva_quarter,,104156000.0,escala
@@ -761,6 +774,7 @@ BR_CVM_003549,2021-09-30,dda_income_quarter,8.0,8000.0,escala
 BR_CVM_003549,2021-12-31,dda_income_quarter,23976.0,0.0,escala
 BR_CVM_007811,2019-03-31,dda_income_quarter,355.0,355000.0,escala
 BR_CVM_007811,2019-12-31,dda_income_quarter,1495879.0,376000.0,escala
+BR_CVM_022012,2011-06-30,dda_income_quarter,,17204000.0,mills_consistencia
 BR_CVM_023426,2023-06-30,dda_income_quarter,,103547000.0,escala
 BR_CVM_023426,2023-09-30,dda_income_quarter,,103902000.0,escala
 BR_CVM_023426,2023-12-31,dda_income_quarter,,104156000.0,escala
@@ -797,6 +811,7 @@ BR_CVM_003549,2026-03-31,ebitda_quarter,-174.0,-174000.0,escala
 BR_CVM_003549,2026-06-30,ebitda_quarter,-107.0,-107000.0,escala
 BR_CVM_007811,2019-03-31,ebitda_quarter,-32275.0,-32275000.0,escala
 BR_CVM_007811,2019-12-31,ebitda_quarter,-289110397.0,-15781000.0,escala
+BR_CVM_022012,2011-06-30,ebitda_quarter,,57936000.0,mills_consistencia
 BR_CVM_023426,2023-06-30,ebitda_quarter,,201390000.0,escala
 BR_CVM_023426,2023-09-30,ebitda_quarter,,372276000.0,escala
 BR_CVM_023426,2023-12-31,ebitda_quarter,,412763000.0,escala
@@ -825,6 +840,9 @@ BR_CVM_003549,2025-09-30,ebit_ttm,-189453.0,,escala
 BR_CVM_003549,2026-03-31,ebit_ttm,-278574.0,,escala
 BR_CVM_003549,2026-06-30,ebit_ttm,-278510.0,,escala
 BR_CVM_004146,2026-06-30,ebit_ttm,,77055000.0,tolerancia_relativa
+BR_CVM_004693,2016-06-30,ebit_ttm,,62159000.0,tolerancia_relativa
+BR_CVM_004693,2016-09-30,ebit_ttm,,66901000.0,tolerancia_relativa
+BR_CVM_004693,2017-03-31,ebit_ttm,,51391000.0,tolerancia_relativa
 BR_CVM_005258,2016-06-30,ebit_ttm,,608541000.0,escopo_operando
 BR_CVM_005258,2022-06-30,ebit_ttm,,1536361000.0,tolerancia_relativa
 BR_CVM_005258,2022-09-30,ebit_ttm,,1673174000.0,tolerancia_relativa
@@ -838,8 +856,10 @@ BR_CVM_007811,2019-09-30,ebit_ttm,-237864724.0,-512314000.0,escala
 BR_CVM_007811,2020-03-31,ebit_ttm,-308873370.0,-276276000.0,escala
 BR_CVM_007811,2020-06-30,ebit_ttm,-337971418.0,-119608000.0,escala
 BR_CVM_007811,2020-09-30,ebit_ttm,-366951276.0,-92502000.0,derivada:escala
+BR_CVM_014133,2011-09-30,ebit_ttm,,4407000.0,tolerancia_relativa
 BR_CVM_014133,2012-03-31,ebit_ttm,,-6865000.0,tolerancia_relativa
 BR_CVM_014133,2012-06-30,ebit_ttm,,-10114000.0,tolerancia_relativa
+BR_CVM_014133,2014-06-30,ebit_ttm,,-5900000.0,tolerancia_relativa
 BR_CVM_014133,2014-09-30,ebit_ttm,,-9445000.0,tolerancia_relativa
 BR_CVM_014133,2015-03-31,ebit_ttm,,-21780000.0,tolerancia_relativa
 BR_CVM_014443,2024-03-31,ebit_ttm,,6615562000.0,escopo_operando
@@ -854,6 +874,9 @@ BR_CVM_020044,2024-09-30,ebit_ttm,,131042000.0,escopo_operando
 BR_CVM_020125,2021-06-30,ebit_ttm,,515578000.0,escala
 BR_CVM_020516,2011-06-30,ebit_ttm,,250377000.0,rota_fiscal_marco
 BR_CVM_020516,2011-09-30,ebit_ttm,,283331000.0,rota_fiscal_marco
+BR_CVM_022012,2011-06-30,ebit_ttm,,151311000.0,mills_consistencia
+BR_CVM_022012,2011-09-30,ebit_ttm,,139099000.0,tolerancia_relativa
+BR_CVM_022012,2012-03-31,ebit_ttm,,186695000.0,tolerancia_relativa
 BR_CVM_023426,2021-09-30,ebit_ttm,,558622000.0,tolerancia_relativa
 BR_CVM_023426,2022-03-31,ebit_ttm,,1189904000.0,tolerancia_relativa
 BR_CVM_023426,2023-06-30,ebit_ttm,,672690000.0,escala+tolerancia_relativa
@@ -868,6 +891,8 @@ BR_CVM_023426,2026-03-31,ebit_ttm,,643045000.0,escala+tolerancia_relativa
 BR_CVM_023426,2026-06-30,ebit_ttm,734585649.0,689279000.0,escala
 BR_CVM_024228,2024-02-29,ebit_ttm,,652098000.0,camil
 BR_CVM_025089,2022-03-31,ebit_ttm,,158949000.0,escopo_operando
+BR_CVM_025704,2025-06-30,ebit_ttm,,154289000.0,tolerancia_relativa
+BR_CVM_025704,2025-09-30,ebit_ttm,,177316000.0,tolerancia_relativa
 BR_CVM_003549,2020-09-30,revenue_ttm,76205.0,281000.0,escala
 BR_CVM_003549,2021-03-31,revenue_ttm,209016.0,225000.0,escala
 BR_CVM_003549,2021-06-30,revenue_ttm,209056.0,,escala
@@ -882,6 +907,8 @@ BR_CVM_005258,2016-06-30,revenue_ttm,,10042060000.0,escopo_operando
 BR_CVM_005258,2022-06-30,revenue_ttm,,26379957000.0,tolerancia_relativa
 BR_CVM_005258,2022-09-30,revenue_ttm,,27704961000.0,tolerancia_relativa
 BR_CVM_005258,2023-03-31,revenue_ttm,,30436222000.0,tolerancia_relativa
+BR_CVM_007811,2011-06-30,revenue_ttm,,445641000.0,tolerancia_relativa
+BR_CVM_007811,2011-09-30,revenue_ttm,,491047000.0,tolerancia_relativa
 BR_CVM_007811,2019-03-31,revenue_ttm,71581940.0,79514000.0,escala
 BR_CVM_007811,2019-06-30,revenue_ttm,56370214.0,81559000.0,escala
 BR_CVM_007811,2019-09-30,revenue_ttm,8172903.0,82002000.0,escala
@@ -907,6 +934,9 @@ BR_CVM_020516,2011-06-30,revenue_ttm,,1338543000.0,rota_fiscal_marco
 BR_CVM_020516,2011-09-30,revenue_ttm,,1397913000.0,rota_fiscal_marco
 BR_CVM_021393,2025-03-31,revenue_ttm,,32339000.0,tolerancia_relativa
 BR_CVM_021393,2025-06-30,revenue_ttm,,33196000.0,tolerancia_relativa
+BR_CVM_022012,2011-06-30,revenue_ttm,,611941000.0,mills_consistencia
+BR_CVM_022012,2011-09-30,revenue_ttm,,638119000.0,tolerancia_relativa
+BR_CVM_022012,2012-03-31,revenue_ttm,,731600000.0,tolerancia_relativa
 BR_CVM_023426,2023-06-30,revenue_ttm,,2494480000.0,escala
 BR_CVM_023426,2023-09-30,revenue_ttm,,2594690000.0,escala
 BR_CVM_023426,2024-03-31,revenue_ttm,,2809952000.0,escala
@@ -917,7 +947,10 @@ BR_CVM_023426,2025-06-30,revenue_ttm,3766834966.0,4733832000.0,escala
 BR_CVM_023426,2025-09-30,revenue_ttm,,5533389000.0,escala
 BR_CVM_023426,2026-03-31,revenue_ttm,,6174865000.0,escala
 BR_CVM_023426,2026-06-30,revenue_ttm,5707108859.0,6609064000.0,escala
-BR_CVM_024228,2024-02-29,revenue_ttm,,11249647000.0,camil
+BR_CVM_024228,2023-11-30,revenue_ttm,,11082652000.0,tolerancia_relativa
+BR_CVM_024228,2024-02-29,revenue_ttm,,11249647000.0,camil+tolerancia_relativa
+BR_CVM_024228,2024-05-31,revenue_ttm,,11498332000.0,camil+tolerancia_relativa
+BR_CVM_024228,2024-08-31,revenue_ttm,,11847066000.0,camil+tolerancia_relativa
 BR_CVM_025089,2022-03-31,revenue_ttm,,2275678000.0,escopo_operando
 BR_CVM_003549,2020-09-30,cfo_ttm,223734.0,-42000.0,escala
 BR_CVM_003549,2021-03-31,cfo_ttm,-2816439.0,-3255000.0,escala
@@ -953,6 +986,7 @@ BR_CVM_020125,2021-06-30,cfo_ttm,,728213000.0,escala
 BR_CVM_020125,2022-06-30,cfo_ttm,,783580000.0,derivada:escala
 BR_CVM_020516,2011-06-30,cfo_ttm,,546097000.0,rota_fiscal_marco
 BR_CVM_020516,2011-09-30,cfo_ttm,,540028000.0,rota_fiscal_marco
+BR_CVM_022012,2011-06-30,cfo_ttm,,158042000.0,mills_consistencia
 BR_CVM_022691,2018-03-31,cfo_ttm,,103334000.0,escopo_operando
 BR_CVM_023426,2023-06-30,cfo_ttm,,439118000.0,escala
 BR_CVM_023426,2023-09-30,cfo_ttm,,472014000.0,escala
@@ -978,11 +1012,14 @@ BR_CVM_003549,2022-09-30,profit_before_tax_ttm,-448674.0,,escala
 BR_CVM_003549,2023-03-31,profit_before_tax_ttm,-246051.0,,escala
 BR_CVM_003549,2023-06-30,profit_before_tax_ttm,-246057.0,,escala
 BR_CVM_003549,2023-09-30,profit_before_tax_ttm,-246076.0,,escala
-BR_CVM_003549,2024-03-31,profit_before_tax_ttm,-54029.0,,escala
+BR_CVM_003549,2024-03-31,profit_before_tax_ttm,-54029.0,29887000.0,escala+tolerancia_relativa
 BR_CVM_003549,2025-09-30,profit_before_tax_ttm,-189451.0,,escala
 BR_CVM_003549,2026-03-31,profit_before_tax_ttm,-278572.0,,escala
 BR_CVM_003549,2026-06-30,profit_before_tax_ttm,-278509.0,,escala
 BR_CVM_004146,2026-06-30,profit_before_tax_ttm,,68677000.0,tolerancia_relativa
+BR_CVM_004693,2016-06-30,profit_before_tax_ttm,,27313000.0,tolerancia_relativa
+BR_CVM_004693,2016-09-30,profit_before_tax_ttm,,55052000.0,tolerancia_relativa
+BR_CVM_004693,2017-03-31,profit_before_tax_ttm,,38890000.0,tolerancia_relativa
 BR_CVM_005258,2016-06-30,profit_before_tax_ttm,,530827000.0,escopo_operando
 BR_CVM_005258,2023-09-30,profit_before_tax_ttm,,1214496000.0,tolerancia_relativa
 BR_CVM_005258,2024-03-31,profit_before_tax_ttm,,1293381000.0,tolerancia_relativa
@@ -993,6 +1030,7 @@ BR_CVM_007811,2019-09-30,profit_before_tax_ttm,-244042939.0,-595630000.0,escala
 BR_CVM_007811,2020-03-31,profit_before_tax_ttm,-443903655.0,-387615000.0,escala
 BR_CVM_007811,2020-06-30,profit_before_tax_ttm,-471516733.0,-199522000.0,escala
 BR_CVM_007811,2020-09-30,profit_before_tax_ttm,-496129061.0,-144542000.0,derivada:escala
+BR_CVM_014133,2011-09-30,profit_before_tax_ttm,,3101000.0,tolerancia_relativa
 BR_CVM_014133,2012-03-31,profit_before_tax_ttm,,-9545000.0,tolerancia_relativa
 BR_CVM_014133,2012-06-30,profit_before_tax_ttm,,-14462000.0,tolerancia_relativa
 BR_CVM_014443,2024-03-31,profit_before_tax_ttm,,4944899000.0,escopo_operando
@@ -1006,6 +1044,9 @@ BR_CVM_020044,2024-06-30,profit_before_tax_ttm,,126835000.0,escopo_operando
 BR_CVM_020044,2024-09-30,profit_before_tax_ttm,,128496000.0,escopo_operando
 BR_CVM_020516,2011-06-30,profit_before_tax_ttm,,221525000.0,rota_fiscal_marco
 BR_CVM_020516,2011-09-30,profit_before_tax_ttm,,231139000.0,rota_fiscal_marco
+BR_CVM_022012,2011-06-30,profit_before_tax_ttm,,141681000.0,mills_consistencia
+BR_CVM_022012,2011-09-30,profit_before_tax_ttm,,117594000.0,tolerancia_relativa
+BR_CVM_022012,2012-03-31,profit_before_tax_ttm,,146656000.0,tolerancia_relativa
 BR_CVM_023426,2023-06-30,profit_before_tax_ttm,,163301000.0,escala+tolerancia_relativa
 BR_CVM_023426,2023-09-30,profit_before_tax_ttm,,230701000.0,escala+tolerancia_relativa
 BR_CVM_023426,2024-03-31,profit_before_tax_ttm,,715085000.0,escala+tolerancia_relativa
@@ -1034,6 +1075,10 @@ BR_CVM_020044,2024-06-30,income_tax_ttm,,-32411000.0,escopo_operando
 BR_CVM_020044,2024-09-30,income_tax_ttm,,-35617000.0,escopo_operando
 BR_CVM_020516,2011-06-30,income_tax_ttm,,-60345000.0,rota_fiscal_marco
 BR_CVM_020516,2011-09-30,income_tax_ttm,,-62968000.0,rota_fiscal_marco
+BR_CVM_020990,2025-03-31,income_tax_ttm,,-4123000000.0,tolerancia_relativa
+BR_CVM_022012,2011-06-30,income_tax_ttm,,-38410000.0,mills_consistencia
+BR_CVM_022012,2011-09-30,income_tax_ttm,,-24901000.0,tolerancia_relativa
+BR_CVM_022012,2012-03-31,income_tax_ttm,,-44012000.0,tolerancia_relativa
 BR_CVM_023426,2023-06-30,income_tax_ttm,,-47573000.0,escala
 BR_CVM_023426,2023-09-30,income_tax_ttm,,-56695000.0,escala
 BR_CVM_023426,2024-03-31,income_tax_ttm,,-204661000.0,escala
@@ -1068,6 +1113,7 @@ BR_CVM_020125,2021-06-30,dda_dva_ttm,,26161000.0,escala
 BR_CVM_020125,2022-06-30,dda_dva_ttm,,58273000.0,derivada:escala
 BR_CVM_020516,2011-06-30,dda_dva_ttm,,361369000.0,rota_fiscal_marco
 BR_CVM_020516,2011-09-30,dda_dva_ttm,,393827000.0,rota_fiscal_marco
+BR_CVM_022012,2011-06-30,dda_dva_ttm,,60742000.0,mills_consistencia
 BR_CVM_022691,2018-03-31,dda_dva_ttm,,179578000.0,escopo_operando
 BR_CVM_023426,2023-06-30,dda_dva_ttm,,413014000.0,escala
 BR_CVM_023426,2023-09-30,dda_dva_ttm,,414181000.0,escala
@@ -1115,6 +1161,7 @@ BR_CVM_020044,2024-06-30,discontinued_profit_ttm,,0.0,escopo_operando
 BR_CVM_020044,2024-09-30,discontinued_profit_ttm,,0.0,escopo_operando
 BR_CVM_020516,2011-06-30,discontinued_profit_ttm,,0.0,rota_fiscal_marco
 BR_CVM_020516,2011-09-30,discontinued_profit_ttm,,0.0,rota_fiscal_marco
+BR_CVM_022012,2011-06-30,discontinued_profit_ttm,,0.0,mills_consistencia
 BR_CVM_024228,2024-02-29,discontinued_profit_ttm,,0.0,camil
 BR_CVM_025089,2022-03-31,discontinued_profit_ttm,,0.0,escopo_operando
 BR_CVM_005258,2016-06-30,capex_ttm,,449424000.0,escopo_operando
@@ -1218,6 +1265,7 @@ BR_CVM_003549,2022-06-30,dda_income_ttm,23984.0,8000.0,escala
 BR_CVM_003549,2022-09-30,dda_income_ttm,23976.0,0.0,escala
 BR_CVM_007811,2020-03-31,dda_income_ttm,,1480000.0,escala
 BR_CVM_007811,2020-09-30,dda_income_ttm,2580879.0,1461000.0,derivada:escala
+BR_CVM_022012,2011-06-30,dda_income_ttm,,60742000.0,mills_consistencia
 BR_CVM_022691,2018-03-31,dda_income_ttm,,179578000.0,escopo_operando
 BR_CVM_023426,2023-06-30,dda_income_ttm,,413014000.0,escala
 BR_CVM_023426,2023-09-30,dda_income_ttm,,414181000.0,escala
@@ -1245,6 +1293,9 @@ BR_CVM_003549,2025-09-30,ebitda_ttm,-189453.0,,escala
 BR_CVM_003549,2026-03-31,ebitda_ttm,-278574.0,,escala
 BR_CVM_003549,2026-06-30,ebitda_ttm,-278510.0,,escala
 BR_CVM_004146,2026-06-30,ebitda_ttm,,99038000.0,tolerancia_relativa
+BR_CVM_004693,2016-06-30,ebitda_ttm,,69541000.0,tolerancia_relativa
+BR_CVM_004693,2016-09-30,ebitda_ttm,,74246000.0,tolerancia_relativa
+BR_CVM_004693,2017-03-31,ebitda_ttm,,58661000.0,tolerancia_relativa
 BR_CVM_005258,2022-06-30,ebitda_ttm,,2930479000.0,tolerancia_relativa
 BR_CVM_005258,2022-09-30,ebitda_ttm,,3107643000.0,tolerancia_relativa
 BR_CVM_005258,2023-03-31,ebitda_ttm,,3512115000.0,tolerancia_relativa
@@ -1253,10 +1304,14 @@ BR_CVM_005258,2024-03-31,ebitda_ttm,,3878180000.0,tolerancia_relativa
 BR_CVM_005258,2024-06-30,ebitda_ttm,,3925622000.0,tolerancia_relativa
 BR_CVM_007811,2020-03-31,ebitda_ttm,,-274796000.0,escala
 BR_CVM_007811,2020-09-30,ebitda_ttm,-364370397.0,-91041000.0,derivada:escala
+BR_CVM_014133,2011-09-30,ebitda_ttm,,5285000.0,tolerancia_relativa
 BR_CVM_014133,2012-03-31,ebitda_ttm,,-5816000.0,tolerancia_relativa
 BR_CVM_014133,2012-06-30,ebitda_ttm,,-9078000.0,tolerancia_relativa
 BR_CVM_014133,2014-09-30,ebitda_ttm,,-8667000.0,tolerancia_relativa
 BR_CVM_014133,2015-03-31,ebitda_ttm,,-21029000.0,tolerancia_relativa
+BR_CVM_022012,2011-06-30,ebitda_ttm,,212053000.0,mills_consistencia
+BR_CVM_022012,2011-09-30,ebitda_ttm,,207060000.0,tolerancia_relativa
+BR_CVM_022012,2012-03-31,ebitda_ttm,,271534000.0,tolerancia_relativa
 BR_CVM_022691,2018-03-31,ebitda_ttm,,437054000.0,escopo_operando
 BR_CVM_023426,2021-09-30,ebitda_ttm,,936633000.0,tolerancia_relativa
 BR_CVM_023426,2022-03-31,ebitda_ttm,,1593758000.0,tolerancia_relativa
@@ -1286,6 +1341,9 @@ BR_CVM_003549,2025-09-30,ebitda,-189453.0,,escala
 BR_CVM_003549,2026-03-31,ebitda,-278574.0,,escala
 BR_CVM_003549,2026-06-30,ebitda,-278510.0,,escala
 BR_CVM_004146,2026-06-30,ebitda,,99038000.0,tolerancia_relativa
+BR_CVM_004693,2016-06-30,ebitda,,69541000.0,tolerancia_relativa
+BR_CVM_004693,2016-09-30,ebitda,,74246000.0,tolerancia_relativa
+BR_CVM_004693,2017-03-31,ebitda,,58661000.0,tolerancia_relativa
 BR_CVM_005258,2022-06-30,ebitda,,2930479000.0,tolerancia_relativa
 BR_CVM_005258,2022-09-30,ebitda,,3107643000.0,tolerancia_relativa
 BR_CVM_005258,2023-03-31,ebitda,,3512115000.0,tolerancia_relativa
@@ -1294,10 +1352,14 @@ BR_CVM_005258,2024-03-31,ebitda,,3878180000.0,tolerancia_relativa
 BR_CVM_005258,2024-06-30,ebitda,,3925622000.0,tolerancia_relativa
 BR_CVM_007811,2020-03-31,ebitda,,-274796000.0,escala
 BR_CVM_007811,2020-09-30,ebitda,-364370397.0,-91041000.0,derivada:escala
+BR_CVM_014133,2011-09-30,ebitda,,5285000.0,tolerancia_relativa
 BR_CVM_014133,2012-03-31,ebitda,,-5816000.0,tolerancia_relativa
 BR_CVM_014133,2012-06-30,ebitda,,-9078000.0,tolerancia_relativa
 BR_CVM_014133,2014-09-30,ebitda,,-8667000.0,tolerancia_relativa
 BR_CVM_014133,2015-03-31,ebitda,,-21029000.0,tolerancia_relativa
+BR_CVM_022012,2011-06-30,ebitda,,212053000.0,mills_consistencia
+BR_CVM_022012,2011-09-30,ebitda,,207060000.0,tolerancia_relativa
+BR_CVM_022012,2012-03-31,ebitda,,271534000.0,tolerancia_relativa
 BR_CVM_022691,2018-03-31,ebitda,,437054000.0,escopo_operando
 BR_CVM_023426,2021-09-30,ebitda,,936633000.0,tolerancia_relativa
 BR_CVM_023426,2022-03-31,ebitda,,1593758000.0,tolerancia_relativa
@@ -1387,6 +1449,9 @@ BR_CVM_003549,2022-09-30,ebitda_margin,-3.3224624624624624,,escala
 BR_CVM_004146,2017-03-31,ebitda_margin,,0.04055877705013671,tolerancia_relativa
 BR_CVM_004146,2017-06-30,ebitda_margin,,0.054408809790976224,tolerancia_relativa
 BR_CVM_004146,2026-06-30,ebitda_margin,,0.12781768576141078,tolerancia_relativa
+BR_CVM_004693,2016-06-30,ebitda_margin,,0.18061565313150937,tolerancia_relativa
+BR_CVM_004693,2016-09-30,ebitda_margin,,0.18627067276814388,tolerancia_relativa
+BR_CVM_004693,2017-03-31,ebitda_margin,,0.16110259748106404,tolerancia_relativa
 BR_CVM_005258,2022-06-30,ebitda_margin,,0.11108733043044763,tolerancia_relativa
 BR_CVM_005258,2022-09-30,ebitda_margin,,0.11216918876009246,tolerancia_relativa
 BR_CVM_005258,2023-03-31,ebitda_margin,,0.11539260687479544,tolerancia_relativa
@@ -1395,6 +1460,7 @@ BR_CVM_005258,2024-03-31,ebitda_margin,,0.11035446154217385,tolerancia_relativa
 BR_CVM_005258,2024-06-30,ebitda_margin,,0.10788278931510174,tolerancia_relativa
 BR_CVM_007811,2020-03-31,ebitda_margin,,-1.5371482911002965,escala
 BR_CVM_007811,2020-09-30,ebitda_margin,-1.808235097720145,-0.7130571676966094,derivada:escala
+BR_CVM_014133,2011-09-30,ebitda_margin,,0.057319176165634526,tolerancia_relativa
 BR_CVM_014133,2012-03-31,ebitda_margin,,-0.050370678306658354,tolerancia_relativa
 BR_CVM_014133,2012-06-30,ebitda_margin,,-0.07293851085882325,tolerancia_relativa
 BR_CVM_014133,2014-09-30,ebitda_margin,,-0.07106195270735627,tolerancia_relativa
@@ -1403,6 +1469,9 @@ BR_CVM_019836,2021-09-30,ebitda_margin,,0.44570473324597765,tolerancia_relativa
 BR_CVM_019836,2022-03-31,ebitda_margin,,0.40706750719291573,tolerancia_relativa
 BR_CVM_019836,2022-06-30,ebitda_margin,,0.37872365643191014,tolerancia_relativa
 BR_CVM_020125,2026-03-31,ebitda_margin,,0.3331076232524155,tolerancia_relativa
+BR_CVM_022012,2011-06-30,ebitda_margin,,0.3465252369100943,mills_consistencia
+BR_CVM_022012,2011-09-30,ebitda_margin,,0.324484931493969,tolerancia_relativa
+BR_CVM_022012,2012-03-31,ebitda_margin,,0.3711509021323127,tolerancia_relativa
 BR_CVM_022691,2018-03-31,ebitda_margin,,0.33427254607725715,escopo_operando
 BR_CVM_023426,2021-09-30,ebitda_margin,,0.5800271115655165,tolerancia_relativa
 BR_CVM_023426,2022-03-31,ebitda_margin,,0.8243086961738821,tolerancia_relativa
@@ -1416,14 +1485,24 @@ BR_CVM_023426,2025-06-30,ebitda_margin,0.5147430156885721,,escala+tolerancia_rel
 BR_CVM_023426,2025-09-30,ebitda_margin,,0.29120634750240765,escala+tolerancia_relativa
 BR_CVM_023426,2026-03-31,ebitda_margin,,0.19359710698128624,escala+tolerancia_relativa
 BR_CVM_023426,2026-06-30,ebitda_margin,0.22530702195600086,0.18801376412756785,escala
-BR_CVM_024228,2024-02-29,ebitda_margin,,0.0812509939200759,camil
+BR_CVM_024228,2023-11-30,ebitda_margin,,0.07373289353486873,tolerancia_relativa
+BR_CVM_024228,2024-02-29,ebitda_margin,,0.0812509939200759,camil+tolerancia_relativa
+BR_CVM_024228,2024-05-31,ebitda_margin,,0.08436188831562699,camil+tolerancia_relativa
+BR_CVM_024228,2024-08-31,ebitda_margin,,0.08822420673608132,camil+tolerancia_relativa
 BR_CVM_004146,2026-06-30,net_debt_ebitda_with_leases,,4.1262242775500315,tolerancia_relativa
+BR_CVM_004693,2016-06-30,net_debt_ebitda_with_leases,,1.8215153650364533,tolerancia_relativa
+BR_CVM_004693,2016-09-30,net_debt_ebitda_with_leases,,1.7234463809498155,tolerancia_relativa
+BR_CVM_004693,2017-03-31,net_debt_ebitda_with_leases,,1.9473585516782872,tolerancia_relativa
 BR_CVM_005258,2022-06-30,net_debt_ebitda_with_leases,,1.8117215649728253,tolerancia_relativa
 BR_CVM_005258,2022-09-30,net_debt_ebitda_with_leases,,1.810989550601533,tolerancia_relativa
 BR_CVM_005258,2023-03-31,net_debt_ebitda_with_leases,,1.6085299029217437,tolerancia_relativa
 BR_CVM_005258,2023-09-30,net_debt_ebitda_with_leases,,1.74177222239344,tolerancia_relativa
 BR_CVM_005258,2024-03-31,net_debt_ebitda_with_leases,,1.6855032515252,tolerancia_relativa
 BR_CVM_005258,2024-06-30,net_debt_ebitda_with_leases,,1.8367374647890193,tolerancia_relativa
+BR_CVM_014133,2011-09-30,net_debt_ebitda_with_leases,,2.714664143803217,tolerancia_relativa
+BR_CVM_022012,2011-06-30,net_debt_ebitda_with_leases,,1.0277242010252154,mills_consistencia
+BR_CVM_022012,2011-09-30,net_debt_ebitda_with_leases,,1.5939148073022313,tolerancia_relativa
+BR_CVM_022012,2012-03-31,net_debt_ebitda_with_leases,,1.41573062673551,tolerancia_relativa
 BR_CVM_022691,2018-03-31,net_debt_ebitda_with_leases,,6.565012561376855,escopo_operando
 BR_CVM_023426,2021-09-30,net_debt_ebitda_with_leases,,5.530826908725189,tolerancia_relativa
 BR_CVM_023426,2022-03-31,net_debt_ebitda_with_leases,,3.0486014815298184,tolerancia_relativa
@@ -1439,12 +1518,19 @@ BR_CVM_023426,2026-03-31,net_debt_ebitda_with_leases,,4.829708993204153,escala+t
 BR_CVM_023426,2026-06-30,net_debt_ebitda_with_leases,0.004571969687817055,4.731127197518097,escala
 BR_CVM_024228,2024-02-29,net_debt_ebitda_with_leases,,3.2318299427271087,camil
 BR_CVM_004146,2026-06-30,net_debt_ebitda_without_leases,,4.0328661725802215,tolerancia_relativa
+BR_CVM_004693,2016-06-30,net_debt_ebitda_without_leases,,1.8215153650364533,tolerancia_relativa
+BR_CVM_004693,2016-09-30,net_debt_ebitda_without_leases,,1.7234463809498155,tolerancia_relativa
+BR_CVM_004693,2017-03-31,net_debt_ebitda_without_leases,,1.9473585516782872,tolerancia_relativa
 BR_CVM_005258,2022-06-30,net_debt_ebitda_without_leases,,0.5291875492027072,tolerancia_relativa
 BR_CVM_005258,2022-09-30,net_debt_ebitda_without_leases,,0.6094152384942543,tolerancia_relativa
 BR_CVM_005258,2023-03-31,net_debt_ebitda_without_leases,,0.5424460759399963,tolerancia_relativa
 BR_CVM_005258,2023-09-30,net_debt_ebitda_without_leases,,0.678800506299821,tolerancia_relativa
 BR_CVM_005258,2024-03-31,net_debt_ebitda_without_leases,,0.6258907528789277,tolerancia_relativa
 BR_CVM_005258,2024-06-30,net_debt_ebitda_without_leases,,0.776707742110677,tolerancia_relativa
+BR_CVM_014133,2011-09-30,net_debt_ebitda_without_leases,,2.714664143803217,tolerancia_relativa
+BR_CVM_022012,2011-06-30,net_debt_ebitda_without_leases,,1.0277242010252154,mills_consistencia
+BR_CVM_022012,2011-09-30,net_debt_ebitda_without_leases,,1.5939148073022313,tolerancia_relativa
+BR_CVM_022012,2012-03-31,net_debt_ebitda_without_leases,,1.41573062673551,tolerancia_relativa
 BR_CVM_022691,2018-03-31,net_debt_ebitda_without_leases,,6.565012561376855,escopo_operando
 BR_CVM_023426,2021-09-30,net_debt_ebitda_without_leases,,5.399540695234953,tolerancia_relativa
 BR_CVM_023426,2022-03-31,net_debt_ebitda_without_leases,,2.97269848998405,tolerancia_relativa
@@ -1460,12 +1546,19 @@ BR_CVM_023426,2026-03-31,net_debt_ebitda_without_leases,,4.639725589659338,escal
 BR_CVM_023426,2026-06-30,net_debt_ebitda_without_leases,0.004396590987594766,4.549643286831188,escala
 BR_CVM_024228,2024-02-29,net_debt_ebitda_without_leases,,2.9383432981964783,camil
 BR_CVM_004146,2026-06-30,net_debt_ebitda,,4.0328661725802215,tolerancia_relativa
+BR_CVM_004693,2016-06-30,net_debt_ebitda,,1.8215153650364533,tolerancia_relativa
+BR_CVM_004693,2016-09-30,net_debt_ebitda,,1.7234463809498155,tolerancia_relativa
+BR_CVM_004693,2017-03-31,net_debt_ebitda,,1.9473585516782872,tolerancia_relativa
 BR_CVM_005258,2022-06-30,net_debt_ebitda,,0.5291875492027072,tolerancia_relativa
 BR_CVM_005258,2022-09-30,net_debt_ebitda,,0.6094152384942543,tolerancia_relativa
 BR_CVM_005258,2023-03-31,net_debt_ebitda,,0.5424460759399963,tolerancia_relativa
 BR_CVM_005258,2023-09-30,net_debt_ebitda,,0.678800506299821,tolerancia_relativa
 BR_CVM_005258,2024-03-31,net_debt_ebitda,,0.6258907528789277,tolerancia_relativa
 BR_CVM_005258,2024-06-30,net_debt_ebitda,,0.776707742110677,tolerancia_relativa
+BR_CVM_014133,2011-09-30,net_debt_ebitda,,2.714664143803217,tolerancia_relativa
+BR_CVM_022012,2011-06-30,net_debt_ebitda,,1.0277242010252154,mills_consistencia
+BR_CVM_022012,2011-09-30,net_debt_ebitda,,1.5939148073022313,tolerancia_relativa
+BR_CVM_022012,2012-03-31,net_debt_ebitda,,1.41573062673551,tolerancia_relativa
 BR_CVM_022691,2018-03-31,net_debt_ebitda,,6.565012561376855,escopo_operando
 BR_CVM_023426,2021-09-30,net_debt_ebitda,,5.530826908725189,tolerancia_relativa
 BR_CVM_023426,2022-03-31,net_debt_ebitda,,3.0486014815298184,tolerancia_relativa
@@ -1481,7 +1574,11 @@ BR_CVM_023426,2026-03-31,net_debt_ebitda,,4.829708993204153,escala+tolerancia_re
 BR_CVM_023426,2026-06-30,net_debt_ebitda,0.004571969687817055,4.731127197518097,escala
 BR_CVM_024228,2024-02-29,net_debt_ebitda,,3.2318299427271087,camil
 BR_CVM_002453,2021-09-30,tax_rate_proxy,,0.2353596266877046,derivada:cemig
+BR_CVM_003549,2024-03-31,tax_rate_proxy,,0.0,escala+tolerancia_relativa
 BR_CVM_004146,2026-06-30,tax_rate_proxy,,0.12880585931243357,tolerancia_relativa
+BR_CVM_004693,2016-06-30,tax_rate_proxy,,0.015230842455973346,tolerancia_relativa
+BR_CVM_004693,2016-09-30,tax_rate_proxy,,0.097053694688658,tolerancia_relativa
+BR_CVM_004693,2017-03-31,tax_rate_proxy,,0.11385960401131397,tolerancia_relativa
 BR_CVM_005258,2016-06-30,tax_rate_proxy,,0.23057606338788345,escopo_operando
 BR_CVM_005258,2023-09-30,tax_rate_proxy,,0.09687722314441546,tolerancia_relativa
 BR_CVM_005258,2024-03-31,tax_rate_proxy,,0.16297285950543575,tolerancia_relativa
@@ -1497,6 +1594,10 @@ BR_CVM_020044,2024-06-30,tax_rate_proxy,,0.25553672093665,escopo_operando
 BR_CVM_020044,2024-09-30,tax_rate_proxy,,0.2771837255634417,escopo_operando
 BR_CVM_020516,2011-06-30,tax_rate_proxy,,0.2724071775194673,rota_fiscal_marco
 BR_CVM_020516,2011-09-30,tax_rate_proxy,,0.27242481796667806,rota_fiscal_marco
+BR_CVM_020990,2025-03-31,tax_rate_proxy,,0.36015024458420686,tolerancia_relativa
+BR_CVM_022012,2011-06-30,tax_rate_proxy,,0.2711019826229346,mills_consistencia
+BR_CVM_022012,2011-09-30,tax_rate_proxy,,0.21175400105447556,tolerancia_relativa
+BR_CVM_022012,2012-03-31,tax_rate_proxy,,0.3001036439013747,tolerancia_relativa
 BR_CVM_023426,2023-06-30,tax_rate_proxy,,0.29132093496059425,escala+tolerancia_relativa
 BR_CVM_023426,2023-09-30,tax_rate_proxy,,0.24575099371047374,escala+tolerancia_relativa
 BR_CVM_023426,2024-03-31,tax_rate_proxy,,0.2862051364523099,escala+tolerancia_relativa
@@ -1510,6 +1611,9 @@ BR_CVM_023426,2026-06-30,tax_rate_proxy,0.4302946465213638,0.5318409580986954,es
 BR_CVM_025089,2022-03-31,tax_rate_proxy,,0.2557911247212471,escopo_operando
 BR_CVM_002453,2021-09-30,nopat_proxy,,5338046202.937932,derivada:cemig
 BR_CVM_004146,2026-06-30,nopat_proxy,,67129864.51068044,tolerancia_relativa
+BR_CVM_004693,2016-06-30,nopat_proxy,,61212266.06377915,tolerancia_relativa
+BR_CVM_004693,2016-09-30,nopat_proxy,,60408010.771634094,tolerancia_relativa
+BR_CVM_004693,2017-03-31,nopat_proxy,,45539641.09025457,tolerancia_relativa
 BR_CVM_005258,2016-06-30,nopat_proxy,,468226011.809874,escopo_operando
 BR_CVM_005258,2022-06-30,nopat_proxy,,1269288514.6036065,tolerancia_relativa
 BR_CVM_005258,2022-09-30,nopat_proxy,,1418238054.761963,tolerancia_relativa
@@ -1529,6 +1633,9 @@ BR_CVM_020044,2024-09-30,nopat_proxy,,94719290.23471548,escopo_operando
 BR_CVM_020125,2021-06-30,nopat_proxy,,356909266.1887115,escala
 BR_CVM_020516,2011-06-30,nopat_proxy,,182172508.11420834,rota_fiscal_marco
 BR_CVM_020516,2011-09-30,nopat_proxy,,206144603.90068313,rota_fiscal_marco
+BR_CVM_022012,2011-06-30,nopat_proxy,,110290287.90734114,mills_consistencia
+BR_CVM_022012,2011-09-30,nopat_proxy,,109644230.2073235,tolerancia_relativa
+BR_CVM_022012,2012-03-31,nopat_proxy,,130667150.20183286,tolerancia_relativa
 BR_CVM_023426,2022-03-31,nopat_proxy,,724092978.4685584,tolerancia_relativa
 BR_CVM_023426,2023-06-30,nopat_proxy,,476721320.26135784,escala+tolerancia_relativa
 BR_CVM_023426,2023-09-30,nopat_proxy,,556505281.5635823,escala+tolerancia_relativa
@@ -1620,6 +1727,7 @@ BR_CVM_003549,2026-06-30,net_debt_identified,27035.0,27035000.0,escala
 BR_CVM_007811,2019-03-31,net_debt_identified,625053.0,625053000.0,escala
 BR_CVM_007811,2019-06-30,net_debt_identified,609506.0,609506000.0,escala
 BR_CVM_007811,2019-09-30,net_debt_identified,593233.0,593233000.0,escala
+BR_CVM_022012,2011-06-30,net_debt_identified,217724000.0,217932000.0,mills_consistencia
 BR_CVM_023426,2023-06-30,net_debt_identified,,4792169000.0,escala
 BR_CVM_023426,2023-09-30,net_debt_identified,,4699883000.0,escala
 BR_CVM_023426,2024-03-31,net_debt_identified,,6112226000.0,escala
@@ -1631,12 +1739,19 @@ BR_CVM_023426,2025-09-30,net_debt_identified,,5990060000.0,escala
 BR_CVM_023426,2026-03-31,net_debt_identified,5773608.0,5773608000.0,escala
 BR_CVM_023426,2026-06-30,net_debt_identified,5878875.0,5878875000.0,escala
 BR_CVM_004146,2026-06-30,net_debt_ebitda_identified,,4.0328661725802215,tolerancia_relativa
+BR_CVM_004693,2016-06-30,net_debt_ebitda_identified,,1.8215153650364533,tolerancia_relativa
+BR_CVM_004693,2016-09-30,net_debt_ebitda_identified,,1.7234463809498155,tolerancia_relativa
+BR_CVM_004693,2017-03-31,net_debt_ebitda_identified,,1.9473585516782872,tolerancia_relativa
 BR_CVM_005258,2022-06-30,net_debt_ebitda_identified,,0.5291875492027072,tolerancia_relativa
 BR_CVM_005258,2022-09-30,net_debt_ebitda_identified,,0.6094152384942543,tolerancia_relativa
 BR_CVM_005258,2023-03-31,net_debt_ebitda_identified,,0.5424460759399963,tolerancia_relativa
 BR_CVM_005258,2023-09-30,net_debt_ebitda_identified,,0.678800506299821,tolerancia_relativa
 BR_CVM_005258,2024-03-31,net_debt_ebitda_identified,,0.6258907528789277,tolerancia_relativa
 BR_CVM_005258,2024-06-30,net_debt_ebitda_identified,,0.776707742110677,tolerancia_relativa
+BR_CVM_014133,2011-09-30,net_debt_ebitda_identified,,2.714664143803217,tolerancia_relativa
+BR_CVM_022012,2011-06-30,net_debt_ebitda_identified,,1.0277242010252154,mills_consistencia
+BR_CVM_022012,2011-09-30,net_debt_ebitda_identified,,1.5939148073022313,tolerancia_relativa
+BR_CVM_022012,2012-03-31,net_debt_ebitda_identified,,1.41573062673551,tolerancia_relativa
 BR_CVM_022691,2018-03-31,net_debt_ebitda_identified,,6.565012561376855,escopo_operando
 BR_CVM_023426,2021-09-30,net_debt_ebitda_identified,,5.530826908725189,tolerancia_relativa
 BR_CVM_023426,2022-03-31,net_debt_ebitda_identified,,3.0486014815298184,tolerancia_relativa
@@ -1673,6 +1788,7 @@ BR_CVM_007811,2019-03-31,invested_capital_research,667116.0,667116000.0,escala
 BR_CVM_007811,2019-06-30,invested_capital_research,434975.0,434975000.0,escala
 BR_CVM_007811,2019-09-30,invested_capital_research,349454.0,349454000.0,escala
 BR_CVM_020125,2021-06-30,invested_capital_research,,1072185000.0,escala
+BR_CVM_022012,2011-06-30,invested_capital_research,915221000.0,915429000.0,mills_consistencia
 BR_CVM_023426,2023-06-30,invested_capital_research,,8926281000.0,escala
 BR_CVM_023426,2023-09-30,invested_capital_research,,8966485000.0,escala
 BR_CVM_023426,2024-03-31,invested_capital_research,,10811000000.0,escala
@@ -1703,7 +1819,11 @@ BR_CVM_023426,2025-09-30,invested_capital_research_average,,11150236000.0,escala
 BR_CVM_023426,2026-03-31,invested_capital_research_average,,11003991500.0,escala
 BR_CVM_023426,2026-06-30,invested_capital_research_average,11039104.5,11039104500.0,escala
 BR_CVM_002453,2021-09-30,research_tax_rate,,0.2353596266877046,derivada:cemig
+BR_CVM_003549,2024-03-31,research_tax_rate,,0.0,escala+tolerancia_relativa
 BR_CVM_004146,2026-06-30,research_tax_rate,,0.12880585931243357,tolerancia_relativa
+BR_CVM_004693,2016-06-30,research_tax_rate,,0.015230842455973346,tolerancia_relativa
+BR_CVM_004693,2016-09-30,research_tax_rate,,0.097053694688658,tolerancia_relativa
+BR_CVM_004693,2017-03-31,research_tax_rate,,0.11385960401131397,tolerancia_relativa
 BR_CVM_005258,2016-06-30,research_tax_rate,,0.23057606338788345,escopo_operando
 BR_CVM_005258,2023-09-30,research_tax_rate,,0.09687722314441546,tolerancia_relativa
 BR_CVM_005258,2024-03-31,research_tax_rate,,0.16297285950543575,tolerancia_relativa
@@ -1719,6 +1839,10 @@ BR_CVM_020044,2024-06-30,research_tax_rate,,0.25553672093665,escopo_operando
 BR_CVM_020044,2024-09-30,research_tax_rate,,0.2771837255634417,escopo_operando
 BR_CVM_020516,2011-06-30,research_tax_rate,,0.2724071775194673,rota_fiscal_marco
 BR_CVM_020516,2011-09-30,research_tax_rate,,0.27242481796667806,rota_fiscal_marco
+BR_CVM_020990,2025-03-31,research_tax_rate,,0.36015024458420686,tolerancia_relativa
+BR_CVM_022012,2011-06-30,research_tax_rate,,0.2711019826229346,mills_consistencia
+BR_CVM_022012,2011-09-30,research_tax_rate,,0.21175400105447556,tolerancia_relativa
+BR_CVM_022012,2012-03-31,research_tax_rate,,0.3001036439013747,tolerancia_relativa
 BR_CVM_023426,2023-06-30,research_tax_rate,,0.29132093496059425,escala+tolerancia_relativa
 BR_CVM_023426,2023-09-30,research_tax_rate,,0.24575099371047374,escala+tolerancia_relativa
 BR_CVM_023426,2024-03-31,research_tax_rate,,0.2862051364523099,escala+tolerancia_relativa
@@ -1732,6 +1856,9 @@ BR_CVM_023426,2026-06-30,research_tax_rate,0.4302946465213638,0.5318409580986954
 BR_CVM_025089,2022-03-31,research_tax_rate,,0.2557911247212471,escopo_operando
 BR_CVM_002453,2021-09-30,nopat_research,,5338046202.937932,derivada:cemig
 BR_CVM_004146,2026-06-30,nopat_research,,67129864.51068044,tolerancia_relativa
+BR_CVM_004693,2016-06-30,nopat_research,,61212266.06377915,tolerancia_relativa
+BR_CVM_004693,2016-09-30,nopat_research,,60408010.771634094,tolerancia_relativa
+BR_CVM_004693,2017-03-31,nopat_research,,45539641.09025457,tolerancia_relativa
 BR_CVM_005258,2016-06-30,nopat_research,,468226011.809874,escopo_operando
 BR_CVM_005258,2022-06-30,nopat_research,,1269288514.6036065,tolerancia_relativa
 BR_CVM_005258,2022-09-30,nopat_research,,1418238054.761963,tolerancia_relativa
@@ -1751,6 +1878,9 @@ BR_CVM_020044,2024-09-30,nopat_research,,94719290.23471548,escopo_operando
 BR_CVM_020125,2021-06-30,nopat_research,,356909266.1887115,escala
 BR_CVM_020516,2011-06-30,nopat_research,,182172508.11420834,rota_fiscal_marco
 BR_CVM_020516,2011-09-30,nopat_research,,206144603.90068313,rota_fiscal_marco
+BR_CVM_022012,2011-06-30,nopat_research,,110290287.90734114,mills_consistencia
+BR_CVM_022012,2011-09-30,nopat_research,,109644230.2073235,tolerancia_relativa
+BR_CVM_022012,2012-03-31,nopat_research,,130667150.20183286,tolerancia_relativa
 BR_CVM_023426,2022-03-31,nopat_research,,724092978.4685584,tolerancia_relativa
 BR_CVM_023426,2023-06-30,nopat_research,,476721320.26135784,escala+tolerancia_relativa
 BR_CVM_023426,2023-09-30,nopat_research,,556505281.5635823,escala+tolerancia_relativa
@@ -1765,6 +1895,9 @@ BR_CVM_023426,2026-06-30,nopat_research,418497376.8238784,322692196.2426894,esca
 BR_CVM_025089,2022-03-31,nopat_research,,118291256.51668249,escopo_operando
 BR_CVM_002453,2021-09-30,roic_research,,0.17005818908672427,derivada:cemig
 BR_CVM_004146,2026-06-30,roic_research,,0.14087848185591548,tolerancia_relativa
+BR_CVM_004693,2016-06-30,roic_research,,0.2207092146157352,tolerancia_relativa
+BR_CVM_004693,2016-09-30,roic_research,,0.2140128311724119,tolerancia_relativa
+BR_CVM_004693,2017-03-31,roic_research,,0.16754495803158717,tolerancia_relativa
 BR_CVM_005258,2015-12-31,roic_research,,0.15179350743870315,escopo_operando
 BR_CVM_005258,2022-06-30,roic_research,,0.20141886531006797,tolerancia_relativa
 BR_CVM_005258,2022-09-30,roic_research,,0.21639461108597638,tolerancia_relativa
@@ -1776,6 +1909,7 @@ BR_CVM_019925,2012-03-31,roic_research,,0.11712593595937093,tolerancia_relativa
 BR_CVM_019925,2012-06-30,roic_research,,0.13969725765165783,tolerancia_relativa
 BR_CVM_020125,2021-06-30,roic_research,,0.3157586514551252,escala
 BR_CVM_020125,2022-06-30,roic_research,,0.35420951332096806,escala
+BR_CVM_022012,2012-03-31,roic_research,,0.1318877715273182,tolerancia_relativa
 BR_CVM_023426,2022-03-31,roic_research,,0.08101745964652038,tolerancia_relativa
 BR_CVM_023426,2023-06-30,roic_research,,0.0535118749080725,escala+tolerancia_relativa
 BR_CVM_023426,2023-09-30,roic_research,,0.062229561899496834,escala+tolerancia_relativa
@@ -1795,6 +1929,7 @@ BR_CVM_007811,2019-03-31,dda_estimated_quarter,355.0,355000.0,escala
 BR_CVM_007811,2019-12-31,dda_estimated_quarter,1495879.0,376000.0,escala
 BR_CVM_020125,2021-06-30,dda_estimated_quarter,,6727000.0,escala
 BR_CVM_020125,2021-09-30,dda_estimated_quarter,,7515000.0,escala
+BR_CVM_022012,2011-06-30,dda_estimated_quarter,,17204000.0,mills_consistencia
 BR_CVM_023426,2023-06-30,dda_estimated_quarter,,103547000.0,escala
 BR_CVM_023426,2023-09-30,dda_estimated_quarter,,103902000.0,escala
 BR_CVM_023426,2023-12-31,dda_estimated_quarter,,104156000.0,escala
@@ -1833,6 +1968,7 @@ BR_CVM_007811,2019-03-31,ebitda_estimated_quarter,-32275.0,-32275000.0,escala
 BR_CVM_007811,2019-12-31,ebitda_estimated_quarter,-289110397.0,-15781000.0,escala
 BR_CVM_020125,2021-06-30,ebitda_estimated_quarter,,127566000.0,escala
 BR_CVM_020125,2021-09-30,ebitda_estimated_quarter,,136816000.0,escala
+BR_CVM_022012,2011-06-30,ebitda_estimated_quarter,,57936000.0,mills_consistencia
 BR_CVM_023426,2023-06-30,ebitda_estimated_quarter,,201390000.0,escala
 BR_CVM_023426,2023-09-30,ebitda_estimated_quarter,,372276000.0,escala
 BR_CVM_023426,2023-12-31,ebitda_estimated_quarter,,412763000.0,escala
@@ -1857,6 +1993,7 @@ BR_CVM_007811,2020-03-31,dda_estimated_ttm,,1480000.0,escala
 BR_CVM_007811,2020-09-30,dda_estimated_ttm,2580879.0,1461000.0,derivada:escala
 BR_CVM_020125,2021-06-30,dda_estimated_ttm,,26161000.0,escala
 BR_CVM_020125,2022-06-30,dda_estimated_ttm,,58273000.0,derivada:escala
+BR_CVM_022012,2011-06-30,dda_estimated_ttm,,60742000.0,mills_consistencia
 BR_CVM_022691,2018-03-31,dda_estimated_ttm,,179578000.0,escopo_operando
 BR_CVM_023426,2023-06-30,dda_estimated_ttm,,413014000.0,escala
 BR_CVM_023426,2023-09-30,dda_estimated_ttm,,414181000.0,escala
@@ -1884,6 +2021,9 @@ BR_CVM_003549,2025-09-30,ebitda_estimated_ttm,-189453.0,,escala
 BR_CVM_003549,2026-03-31,ebitda_estimated_ttm,-278574.0,,escala
 BR_CVM_003549,2026-06-30,ebitda_estimated_ttm,-278510.0,,escala
 BR_CVM_004146,2026-06-30,ebitda_estimated_ttm,,99038000.0,tolerancia_relativa
+BR_CVM_004693,2016-06-30,ebitda_estimated_ttm,,69541000.0,tolerancia_relativa
+BR_CVM_004693,2016-09-30,ebitda_estimated_ttm,,74246000.0,tolerancia_relativa
+BR_CVM_004693,2017-03-31,ebitda_estimated_ttm,,58661000.0,tolerancia_relativa
 BR_CVM_005258,2016-06-30,ebitda_estimated_ttm,,856667000.0,escopo_operando
 BR_CVM_005258,2022-06-30,ebitda_estimated_ttm,,2930479000.0,tolerancia_relativa
 BR_CVM_005258,2022-09-30,ebitda_estimated_ttm,,3107643000.0,tolerancia_relativa
@@ -1893,13 +2033,18 @@ BR_CVM_005258,2024-03-31,ebitda_estimated_ttm,,3878180000.0,tolerancia_relativa
 BR_CVM_005258,2024-06-30,ebitda_estimated_ttm,,3925622000.0,tolerancia_relativa
 BR_CVM_007811,2020-03-31,ebitda_estimated_ttm,,-274796000.0,escala
 BR_CVM_007811,2020-09-30,ebitda_estimated_ttm,-364370397.0,-91041000.0,derivada:escala
+BR_CVM_014133,2011-09-30,ebitda_estimated_ttm,,5285000.0,tolerancia_relativa
 BR_CVM_014133,2012-03-31,ebitda_estimated_ttm,,-5816000.0,tolerancia_relativa
 BR_CVM_014133,2012-06-30,ebitda_estimated_ttm,,-9078000.0,tolerancia_relativa
+BR_CVM_014133,2014-06-30,ebitda_estimated_ttm,,-5106000.0,tolerancia_relativa
 BR_CVM_014133,2014-09-30,ebitda_estimated_ttm,,-8667000.0,tolerancia_relativa
 BR_CVM_014133,2015-03-31,ebitda_estimated_ttm,,-21029000.0,tolerancia_relativa
 BR_CVM_014443,2024-03-31,ebitda_estimated_ttm,,10179933000.0,escopo_operando
 BR_CVM_020125,2021-06-30,ebitda_estimated_ttm,,541739000.0,escala
 BR_CVM_020125,2022-06-30,ebitda_estimated_ttm,,624500000.0,derivada:escala
+BR_CVM_022012,2011-06-30,ebitda_estimated_ttm,,212053000.0,mills_consistencia
+BR_CVM_022012,2011-09-30,ebitda_estimated_ttm,,207060000.0,tolerancia_relativa
+BR_CVM_022012,2012-03-31,ebitda_estimated_ttm,,271534000.0,tolerancia_relativa
 BR_CVM_022691,2018-03-31,ebitda_estimated_ttm,,437054000.0,escopo_operando
 BR_CVM_023426,2021-09-30,ebitda_estimated_ttm,,936633000.0,tolerancia_relativa
 BR_CVM_023426,2022-03-31,ebitda_estimated_ttm,,1593758000.0,tolerancia_relativa
@@ -1914,6 +2059,8 @@ BR_CVM_023426,2025-09-30,ebitda_estimated_ttm,,1611358000.0,escala+tolerancia_re
 BR_CVM_023426,2026-03-31,ebitda_estimated_ttm,,1195436000.0,escala+tolerancia_relativa
 BR_CVM_023426,2026-06-30,ebitda_estimated_ttm,1285851701.0,1242595000.0,escala
 BR_CVM_024228,2024-02-29,ebitda_estimated_ttm,,914045000.0,camil
+BR_CVM_025704,2025-06-30,ebitda_estimated_ttm,,211104000.0,tolerancia_relativa
+BR_CVM_025704,2025-09-30,ebitda_estimated_ttm,,230185000.0,tolerancia_relativa
 BR_CVM_003549,2021-03-31,ebitda_margin_estimated,-1.354527883032878,-1.7066666666666668,escala
 BR_CVM_003549,2021-06-30,ebitda_margin_estimated,-1.3549001224552273,,escala
 BR_CVM_003549,2021-09-30,ebitda_margin_estimated,-1.3551835910007133,,escala
@@ -1923,6 +2070,9 @@ BR_CVM_003549,2022-09-30,ebitda_margin_estimated,-3.3224624624624624,,escala
 BR_CVM_004146,2017-03-31,ebitda_margin_estimated,,0.04055877705013671,tolerancia_relativa
 BR_CVM_004146,2017-06-30,ebitda_margin_estimated,,0.054408809790976224,tolerancia_relativa
 BR_CVM_004146,2026-06-30,ebitda_margin_estimated,,0.12781768576141078,tolerancia_relativa
+BR_CVM_004693,2016-06-30,ebitda_margin_estimated,,0.18061565313150937,tolerancia_relativa
+BR_CVM_004693,2016-09-30,ebitda_margin_estimated,,0.18627067276814388,tolerancia_relativa
+BR_CVM_004693,2017-03-31,ebitda_margin_estimated,,0.16110259748106404,tolerancia_relativa
 BR_CVM_005258,2016-06-30,ebitda_margin_estimated,,0.08530789499365668,escopo_operando
 BR_CVM_005258,2022-06-30,ebitda_margin_estimated,,0.11108733043044763,tolerancia_relativa
 BR_CVM_005258,2022-09-30,ebitda_margin_estimated,,0.11216918876009246,tolerancia_relativa
@@ -1932,8 +2082,10 @@ BR_CVM_005258,2024-03-31,ebitda_margin_estimated,,0.11035446154217385,tolerancia
 BR_CVM_005258,2024-06-30,ebitda_margin_estimated,,0.10788278931510174,tolerancia_relativa
 BR_CVM_007811,2020-03-31,ebitda_margin_estimated,,-1.5371482911002965,escala
 BR_CVM_007811,2020-09-30,ebitda_margin_estimated,-1.808235097720145,-0.7130571676966094,derivada:escala
+BR_CVM_014133,2011-09-30,ebitda_margin_estimated,,0.057319176165634526,tolerancia_relativa
 BR_CVM_014133,2012-03-31,ebitda_margin_estimated,,-0.050370678306658354,tolerancia_relativa
 BR_CVM_014133,2012-06-30,ebitda_margin_estimated,,-0.07293851085882325,tolerancia_relativa
+BR_CVM_014133,2014-06-30,ebitda_margin_estimated,,-0.03944136322204885,tolerancia_relativa
 BR_CVM_014133,2014-09-30,ebitda_margin_estimated,,-0.07106195270735627,tolerancia_relativa
 BR_CVM_014133,2015-03-31,ebitda_margin_estimated,,-0.27329200618607613,tolerancia_relativa
 BR_CVM_014443,2024-03-31,ebitda_margin_estimated,,0.3851085269831016,escopo_operando
@@ -1945,6 +2097,9 @@ BR_CVM_020125,2022-06-30,ebitda_margin_estimated,,0.33763692001600326,derivada:e
 BR_CVM_020125,2026-03-31,ebitda_margin_estimated,,0.3331076232524155,tolerancia_relativa
 BR_CVM_021393,2025-03-31,ebitda_margin_estimated,,-0.0465691579826216,tolerancia_relativa
 BR_CVM_021393,2025-06-30,ebitda_margin_estimated,,-0.022231594167972046,tolerancia_relativa
+BR_CVM_022012,2011-06-30,ebitda_margin_estimated,,0.3465252369100943,mills_consistencia
+BR_CVM_022012,2011-09-30,ebitda_margin_estimated,,0.324484931493969,tolerancia_relativa
+BR_CVM_022012,2012-03-31,ebitda_margin_estimated,,0.3711509021323127,tolerancia_relativa
 BR_CVM_022691,2018-03-31,ebitda_margin_estimated,,0.33427254607725715,escopo_operando
 BR_CVM_023426,2021-09-30,ebitda_margin_estimated,,0.5800271115655165,tolerancia_relativa
 BR_CVM_023426,2022-03-31,ebitda_margin_estimated,,0.8243086961738821,tolerancia_relativa
@@ -1958,8 +2113,16 @@ BR_CVM_023426,2025-06-30,ebitda_margin_estimated,0.5147430156885721,,escala+tole
 BR_CVM_023426,2025-09-30,ebitda_margin_estimated,,0.29120634750240765,escala+tolerancia_relativa
 BR_CVM_023426,2026-03-31,ebitda_margin_estimated,,0.19359710698128624,escala+tolerancia_relativa
 BR_CVM_023426,2026-06-30,ebitda_margin_estimated,0.22530702195600086,0.18801376412756785,escala
-BR_CVM_024228,2024-02-29,ebitda_margin_estimated,,0.0812509939200759,camil
+BR_CVM_024228,2023-11-30,ebitda_margin_estimated,,0.07373289353486873,tolerancia_relativa
+BR_CVM_024228,2024-02-29,ebitda_margin_estimated,,0.0812509939200759,camil+tolerancia_relativa
+BR_CVM_024228,2024-05-31,ebitda_margin_estimated,,0.08436188831562699,camil+tolerancia_relativa
+BR_CVM_024228,2024-08-31,ebitda_margin_estimated,,0.08822420673608132,camil+tolerancia_relativa
+BR_CVM_025704,2025-06-30,ebitda_margin_estimated,,0.10877618037438702,tolerancia_relativa
+BR_CVM_025704,2025-09-30,ebitda_margin_estimated,,0.09818357088168364,tolerancia_relativa
 BR_CVM_004146,2026-06-30,net_debt_ebitda_estimated_identified,,4.0328661725802215,tolerancia_relativa
+BR_CVM_004693,2016-06-30,net_debt_ebitda_estimated_identified,,1.8215153650364533,tolerancia_relativa
+BR_CVM_004693,2016-09-30,net_debt_ebitda_estimated_identified,,1.7234463809498155,tolerancia_relativa
+BR_CVM_004693,2017-03-31,net_debt_ebitda_estimated_identified,,1.9473585516782872,tolerancia_relativa
 BR_CVM_005258,2016-06-30,net_debt_ebitda_estimated_identified,,0.3112539644926208,escopo_operando
 BR_CVM_005258,2022-06-30,net_debt_ebitda_estimated_identified,,0.5291875492027072,tolerancia_relativa
 BR_CVM_005258,2022-09-30,net_debt_ebitda_estimated_identified,,0.6094152384942543,tolerancia_relativa
@@ -1967,9 +2130,13 @@ BR_CVM_005258,2023-03-31,net_debt_ebitda_estimated_identified,,0.542446075939996
 BR_CVM_005258,2023-09-30,net_debt_ebitda_estimated_identified,,0.678800506299821,tolerancia_relativa
 BR_CVM_005258,2024-03-31,net_debt_ebitda_estimated_identified,,0.6258907528789277,tolerancia_relativa
 BR_CVM_005258,2024-06-30,net_debt_ebitda_estimated_identified,,0.776707742110677,tolerancia_relativa
+BR_CVM_014133,2011-09-30,net_debt_ebitda_estimated_identified,,2.714664143803217,tolerancia_relativa
 BR_CVM_014443,2024-03-31,net_debt_ebitda_estimated_identified,,1.965132383484253,escopo_operando
 BR_CVM_020125,2021-06-30,net_debt_ebitda_estimated_identified,,-0.037807874271558815,escala
 BR_CVM_020125,2022-06-30,net_debt_ebitda_estimated_identified,,-0.03136108887109688,derivada:escala
+BR_CVM_022012,2011-06-30,net_debt_ebitda_estimated_identified,,1.0277242010252154,mills_consistencia
+BR_CVM_022012,2011-09-30,net_debt_ebitda_estimated_identified,,1.5939148073022313,tolerancia_relativa
+BR_CVM_022012,2012-03-31,net_debt_ebitda_estimated_identified,,1.41573062673551,tolerancia_relativa
 BR_CVM_022691,2018-03-31,net_debt_ebitda_estimated_identified,,6.565012561376855,escopo_operando
 BR_CVM_023426,2021-09-30,net_debt_ebitda_estimated_identified,,5.530826908725189,tolerancia_relativa
 BR_CVM_023426,2022-03-31,net_debt_ebitda_estimated_identified,,3.0486014815298184,tolerancia_relativa
@@ -1984,7 +2151,12 @@ BR_CVM_023426,2025-09-30,net_debt_ebitda_estimated_identified,,3.717398616570619
 BR_CVM_023426,2026-03-31,net_debt_ebitda_estimated_identified,,4.829708993204153,escala+tolerancia_relativa
 BR_CVM_023426,2026-06-30,net_debt_ebitda_estimated_identified,0.004571969687817055,4.731127197518097,escala
 BR_CVM_024228,2024-02-29,net_debt_ebitda_estimated_identified,,3.2318299427271087,camil
+BR_CVM_025704,2025-06-30,net_debt_ebitda_estimated_identified,,3.580770615431257,tolerancia_relativa
+BR_CVM_025704,2025-09-30,net_debt_ebitda_estimated_identified,,4.520107739426983,tolerancia_relativa
 BR_CVM_004146,2026-06-30,net_debt_ebitda_estimated_with_leases,,4.1262242775500315,tolerancia_relativa
+BR_CVM_004693,2016-06-30,net_debt_ebitda_estimated_with_leases,,1.8215153650364533,tolerancia_relativa
+BR_CVM_004693,2016-09-30,net_debt_ebitda_estimated_with_leases,,1.7234463809498155,tolerancia_relativa
+BR_CVM_004693,2017-03-31,net_debt_ebitda_estimated_with_leases,,1.9473585516782872,tolerancia_relativa
 BR_CVM_005258,2016-06-30,net_debt_ebitda_estimated_with_leases,,0.3112539644926208,escopo_operando
 BR_CVM_005258,2022-06-30,net_debt_ebitda_estimated_with_leases,,1.8117215649728253,tolerancia_relativa
 BR_CVM_005258,2022-09-30,net_debt_ebitda_estimated_with_leases,,1.810989550601533,tolerancia_relativa
@@ -1992,9 +2164,13 @@ BR_CVM_005258,2023-03-31,net_debt_ebitda_estimated_with_leases,,1.60852990292174
 BR_CVM_005258,2023-09-30,net_debt_ebitda_estimated_with_leases,,1.74177222239344,tolerancia_relativa
 BR_CVM_005258,2024-03-31,net_debt_ebitda_estimated_with_leases,,1.6855032515252,tolerancia_relativa
 BR_CVM_005258,2024-06-30,net_debt_ebitda_estimated_with_leases,,1.8367374647890193,tolerancia_relativa
+BR_CVM_014133,2011-09-30,net_debt_ebitda_estimated_with_leases,,2.714664143803217,tolerancia_relativa
 BR_CVM_014443,2024-03-31,net_debt_ebitda_estimated_with_leases,,1.965132383484253,escopo_operando
 BR_CVM_020125,2021-06-30,net_debt_ebitda_estimated_with_leases,,0.02281172298837632,escala
 BR_CVM_020125,2022-06-30,net_debt_ebitda_estimated_with_leases,,0.029101681345076062,derivada:escala
+BR_CVM_022012,2011-06-30,net_debt_ebitda_estimated_with_leases,,1.0277242010252154,mills_consistencia
+BR_CVM_022012,2011-09-30,net_debt_ebitda_estimated_with_leases,,1.5939148073022313,tolerancia_relativa
+BR_CVM_022012,2012-03-31,net_debt_ebitda_estimated_with_leases,,1.41573062673551,tolerancia_relativa
 BR_CVM_022691,2018-03-31,net_debt_ebitda_estimated_with_leases,,6.565012561376855,escopo_operando
 BR_CVM_023426,2021-09-30,net_debt_ebitda_estimated_with_leases,,5.530826908725189,tolerancia_relativa
 BR_CVM_023426,2022-03-31,net_debt_ebitda_estimated_with_leases,,3.0486014815298184,tolerancia_relativa
@@ -2009,7 +2185,12 @@ BR_CVM_023426,2025-09-30,net_debt_ebitda_estimated_with_leases,,3.71739861657061
 BR_CVM_023426,2026-03-31,net_debt_ebitda_estimated_with_leases,,4.829708993204153,escala+tolerancia_relativa
 BR_CVM_023426,2026-06-30,net_debt_ebitda_estimated_with_leases,0.004571969687817055,4.731127197518097,escala
 BR_CVM_024228,2024-02-29,net_debt_ebitda_estimated_with_leases,,3.2318299427271087,camil
+BR_CVM_025704,2025-06-30,net_debt_ebitda_estimated_with_leases,,3.896411247536759,tolerancia_relativa
+BR_CVM_025704,2025-09-30,net_debt_ebitda_estimated_with_leases,,4.833546929643547,tolerancia_relativa
 BR_CVM_004146,2026-06-30,net_debt_ebitda_estimated_without_leases,,4.0328661725802215,tolerancia_relativa
+BR_CVM_004693,2016-06-30,net_debt_ebitda_estimated_without_leases,,1.8215153650364533,tolerancia_relativa
+BR_CVM_004693,2016-09-30,net_debt_ebitda_estimated_without_leases,,1.7234463809498155,tolerancia_relativa
+BR_CVM_004693,2017-03-31,net_debt_ebitda_estimated_without_leases,,1.9473585516782872,tolerancia_relativa
 BR_CVM_005258,2016-06-30,net_debt_ebitda_estimated_without_leases,,0.3112539644926208,escopo_operando
 BR_CVM_005258,2022-06-30,net_debt_ebitda_estimated_without_leases,,0.5291875492027072,tolerancia_relativa
 BR_CVM_005258,2022-09-30,net_debt_ebitda_estimated_without_leases,,0.6094152384942543,tolerancia_relativa
@@ -2017,9 +2198,13 @@ BR_CVM_005258,2023-03-31,net_debt_ebitda_estimated_without_leases,,0.54244607593
 BR_CVM_005258,2023-09-30,net_debt_ebitda_estimated_without_leases,,0.678800506299821,tolerancia_relativa
 BR_CVM_005258,2024-03-31,net_debt_ebitda_estimated_without_leases,,0.6258907528789277,tolerancia_relativa
 BR_CVM_005258,2024-06-30,net_debt_ebitda_estimated_without_leases,,0.776707742110677,tolerancia_relativa
+BR_CVM_014133,2011-09-30,net_debt_ebitda_estimated_without_leases,,2.714664143803217,tolerancia_relativa
 BR_CVM_014443,2024-03-31,net_debt_ebitda_estimated_without_leases,,1.9097207221304895,escopo_operando
 BR_CVM_020125,2021-06-30,net_debt_ebitda_estimated_without_leases,,-0.037807874271558815,escala
 BR_CVM_020125,2022-06-30,net_debt_ebitda_estimated_without_leases,,-0.03136108887109688,derivada:escala
+BR_CVM_022012,2011-06-30,net_debt_ebitda_estimated_without_leases,,1.0277242010252154,mills_consistencia
+BR_CVM_022012,2011-09-30,net_debt_ebitda_estimated_without_leases,,1.5939148073022313,tolerancia_relativa
+BR_CVM_022012,2012-03-31,net_debt_ebitda_estimated_without_leases,,1.41573062673551,tolerancia_relativa
 BR_CVM_022691,2018-03-31,net_debt_ebitda_estimated_without_leases,,6.565012561376855,escopo_operando
 BR_CVM_023426,2021-09-30,net_debt_ebitda_estimated_without_leases,,5.399540695234953,tolerancia_relativa
 BR_CVM_023426,2022-03-31,net_debt_ebitda_estimated_without_leases,,2.97269848998405,tolerancia_relativa
@@ -2034,6 +2219,8 @@ BR_CVM_023426,2025-09-30,net_debt_ebitda_estimated_without_leases,,3.58199853787
 BR_CVM_023426,2026-03-31,net_debt_ebitda_estimated_without_leases,,4.639725589659338,escala+tolerancia_relativa
 BR_CVM_023426,2026-06-30,net_debt_ebitda_estimated_without_leases,0.004396590987594766,4.549643286831188,escala
 BR_CVM_024228,2024-02-29,net_debt_ebitda_estimated_without_leases,,2.9383432981964783,camil
+BR_CVM_025704,2025-06-30,net_debt_ebitda_estimated_without_leases,,3.580770615431257,tolerancia_relativa
+BR_CVM_025704,2025-09-30,net_debt_ebitda_estimated_without_leases,,4.520107739426983,tolerancia_relativa
 BR_CVM_003549,2020-09-30,round7__revenue_quarter,205.0,205000.0,escala
 BR_CVM_003549,2020-12-31,round7__revenue_quarter,208795.0,4000.0,escala
 BR_CVM_003549,2021-03-31,round7__revenue_quarter,16.0,16000.0,escala
@@ -2045,6 +2232,7 @@ BR_CVM_007811,2019-06-30,round7__revenue_quarter,17274.0,17274000.0,escala
 BR_CVM_007811,2019-09-30,round7__revenue_quarter,48689.0,48689000.0,escala
 BR_CVM_007811,2019-12-31,round7__revenue_quarter,174682097.0,100853000.0,escala
 BR_CVM_020125,2021-06-30,round7__revenue_quarter,,454602000.0,escala
+BR_CVM_022012,2011-06-30,round7__revenue_quarter,163995000.0,163853000.0,mills_consistencia
 BR_CVM_023426,2023-06-30,round7__revenue_quarter,,555069000.0,escala
 BR_CVM_023426,2023-09-30,round7__revenue_quarter,,767955000.0,escala
 BR_CVM_023426,2023-12-31,round7__revenue_quarter,,877705000.0,escala
@@ -2058,6 +2246,7 @@ BR_CVM_023426,2025-09-30,round7__revenue_quarter,,1750830000.0,escala
 BR_CVM_023426,2025-12-31,round7__revenue_quarter,,1719285000.0,escala
 BR_CVM_023426,2026-03-31,round7__revenue_quarter,1466168.0,1466168000.0,escala
 BR_CVM_023426,2026-06-30,round7__revenue_quarter,1672781.0,1672781000.0,escala
+BR_CVM_024228,2023-11-30,round7__revenue_quarter,,3003559000.0,tolerancia_relativa
 BR_CVM_024228,2024-02-29,round7__revenue_quarter,,2682331000.0,camil
 BR_CVM_003549,2020-09-30,round7__revenue_ttm,76205.0,281000.0,escala
 BR_CVM_003549,2021-03-31,round7__revenue_ttm,209016.0,225000.0,escala
@@ -2073,6 +2262,8 @@ BR_CVM_005258,2016-06-30,round7__revenue_ttm,,10042060000.0,escopo_operando
 BR_CVM_005258,2022-06-30,round7__revenue_ttm,,26379957000.0,tolerancia_relativa
 BR_CVM_005258,2022-09-30,round7__revenue_ttm,,27704961000.0,tolerancia_relativa
 BR_CVM_005258,2023-03-31,round7__revenue_ttm,,30436222000.0,tolerancia_relativa
+BR_CVM_007811,2011-06-30,round7__revenue_ttm,,445641000.0,tolerancia_relativa
+BR_CVM_007811,2011-09-30,round7__revenue_ttm,,491047000.0,tolerancia_relativa
 BR_CVM_007811,2019-03-31,round7__revenue_ttm,71581940.0,79514000.0,escala
 BR_CVM_007811,2019-06-30,round7__revenue_ttm,56370214.0,81559000.0,escala
 BR_CVM_007811,2019-09-30,round7__revenue_ttm,8172903.0,82002000.0,escala
@@ -2098,6 +2289,9 @@ BR_CVM_020516,2011-06-30,round7__revenue_ttm,,1338543000.0,rota_fiscal_marco
 BR_CVM_020516,2011-09-30,round7__revenue_ttm,,1397913000.0,rota_fiscal_marco
 BR_CVM_021393,2025-03-31,round7__revenue_ttm,,32339000.0,tolerancia_relativa
 BR_CVM_021393,2025-06-30,round7__revenue_ttm,,33196000.0,tolerancia_relativa
+BR_CVM_022012,2011-06-30,round7__revenue_ttm,,611941000.0,mills_consistencia
+BR_CVM_022012,2011-09-30,round7__revenue_ttm,,638119000.0,tolerancia_relativa
+BR_CVM_022012,2012-03-31,round7__revenue_ttm,,731600000.0,tolerancia_relativa
 BR_CVM_023426,2023-06-30,round7__revenue_ttm,,2494480000.0,escala
 BR_CVM_023426,2023-09-30,round7__revenue_ttm,,2594690000.0,escala
 BR_CVM_023426,2024-03-31,round7__revenue_ttm,,2809952000.0,escala
@@ -2108,7 +2302,10 @@ BR_CVM_023426,2025-06-30,round7__revenue_ttm,3766834966.0,4733832000.0,escala
 BR_CVM_023426,2025-09-30,round7__revenue_ttm,,5533389000.0,escala
 BR_CVM_023426,2026-03-31,round7__revenue_ttm,,6174865000.0,escala
 BR_CVM_023426,2026-06-30,round7__revenue_ttm,5707108859.0,6609064000.0,escala
-BR_CVM_024228,2024-02-29,round7__revenue_ttm,,11249647000.0,camil
+BR_CVM_024228,2023-11-30,round7__revenue_ttm,,11082652000.0,tolerancia_relativa
+BR_CVM_024228,2024-02-29,round7__revenue_ttm,,11249647000.0,camil+tolerancia_relativa
+BR_CVM_024228,2024-05-31,round7__revenue_ttm,,11498332000.0,camil+tolerancia_relativa
+BR_CVM_024228,2024-08-31,round7__revenue_ttm,,11847066000.0,camil+tolerancia_relativa
 BR_CVM_025089,2022-03-31,round7__revenue_ttm,,2275678000.0,escopo_operando
 BR_CVM_003549,2021-03-31,revenue_ttm_prior_year_at_current_cutoff,401214.0,,escala
 BR_CVM_003549,2021-09-30,revenue_ttm_prior_year_at_current_cutoff,,281000.0,escala
@@ -2126,6 +2323,9 @@ BR_CVM_005258,2015-12-31,revenue_ttm_prior_year_at_current_cutoff,,7351456000.0,
 BR_CVM_005258,2023-06-30,revenue_ttm_prior_year_at_current_cutoff,,26379957000.0,tolerancia_relativa
 BR_CVM_005258,2023-09-30,revenue_ttm_prior_year_at_current_cutoff,,27704961000.0,tolerancia_relativa
 BR_CVM_005258,2024-03-31,revenue_ttm_prior_year_at_current_cutoff,,30436222000.0,tolerancia_relativa
+BR_CVM_007811,2012-06-30,revenue_ttm_prior_year_at_current_cutoff,,445641000.0,tolerancia_relativa
+BR_CVM_007811,2012-09-30,revenue_ttm_prior_year_at_current_cutoff,,491047000.0,tolerancia_relativa
+BR_CVM_007811,2013-03-31,revenue_ttm_prior_year_at_current_cutoff,,672014000.0,tolerancia_relativa
 BR_CVM_007811,2021-03-31,revenue_ttm_prior_year_at_current_cutoff,,178770000.0,base_contabil:escala
 BR_CVM_007811,2021-06-30,revenue_ttm_prior_year_at_current_cutoff,,175383000.0,base_contabil:escala
 BR_CVM_007811,2021-09-30,revenue_ttm_prior_year_at_current_cutoff,,127677000.0,base_contabil:escala
@@ -2156,6 +2356,9 @@ BR_CVM_023426,2025-06-30,revenue_ttm_prior_year_at_current_cutoff,,2913785000.0,
 BR_CVM_023426,2025-09-30,revenue_ttm_prior_year_at_current_cutoff,,3097103000.0,escala
 BR_CVM_023426,2026-03-31,revenue_ttm_prior_year_at_current_cutoff,,4154152000.0,escala
 BR_CVM_023426,2026-06-30,revenue_ttm_prior_year_at_current_cutoff,3766834966.0,4733832000.0,escala
+BR_CVM_024228,2024-11-30,revenue_ttm_prior_year_at_current_cutoff,,11082652000.0,tolerancia_relativa
+BR_CVM_024228,2025-05-31,revenue_ttm_prior_year_at_current_cutoff,,11498332000.0,camil+tolerancia_relativa
+BR_CVM_024228,2025-08-31,revenue_ttm_prior_year_at_current_cutoff,,11847066000.0,camil+tolerancia_relativa
 BR_CVM_024929,2020-12-31,revenue_ttm_prior_year_at_current_cutoff,,17377194000.0,escopo_operando
 BR_CVM_024929,2022-12-31,revenue_ttm_prior_year_at_current_cutoff,,18058027000.0,escopo_operando
 BR_CVM_024929,2023-03-31,revenue_ttm_prior_year_at_current_cutoff,,18445458000.0,escopo_operando
@@ -2177,6 +2380,7 @@ BR_CVM_007811,2019-03-31,revenue_quarter_same_doc,7940.0,7940000.0,escala
 BR_CVM_007811,2019-06-30,revenue_quarter_same_doc,17274.0,17274000.0,escala
 BR_CVM_007811,2019-09-30,revenue_quarter_same_doc,48689.0,48689000.0,escala
 BR_CVM_020125,2021-06-30,revenue_quarter_same_doc,,454602000.0,escala
+BR_CVM_022012,2011-06-30,revenue_quarter_same_doc,163995000.0,163853000.0,mills_consistencia
 BR_CVM_023426,2023-06-30,revenue_quarter_same_doc,,555069000.0,escala
 BR_CVM_023426,2023-09-30,revenue_quarter_same_doc,,767955000.0,escala
 BR_CVM_023426,2024-03-31,revenue_quarter_same_doc,,609223000.0,escala
@@ -2205,6 +2409,7 @@ BR_CVM_020044,2024-06-30,revenue_quarter_same_doc_prior_year,,129356000.0,escopo
 BR_CVM_020044,2024-09-30,revenue_quarter_same_doc_prior_year,,132356000.0,escopo_operando
 BR_CVM_020125,2021-06-30,revenue_quarter_same_doc_prior_year,,432958000.0,escala
 BR_CVM_021393,2024-03-31,revenue_quarter_same_doc_prior_year,,3801000.0,escopo_operando
+BR_CVM_022012,2011-06-30,revenue_quarter_same_doc_prior_year,0.0,131283000.0,mills_consistencia
 BR_CVM_022691,2017-06-30,revenue_quarter_same_doc_prior_year,,191306000.0,escopo_operando
 BR_CVM_022691,2017-09-30,revenue_quarter_same_doc_prior_year,,201707000.0,escopo_operando
 BR_CVM_022691,2018-03-31,revenue_quarter_same_doc_prior_year,,204902000.0,escopo_operando
@@ -2231,6 +2436,7 @@ BR_CVM_007811,2019-03-31,revenue_ytd_same_doc,7940.0,7940000.0,escala
 BR_CVM_007811,2019-06-30,revenue_ytd_same_doc,25214.0,25214000.0,escala
 BR_CVM_007811,2019-09-30,revenue_ytd_same_doc,73903.0,73903000.0,escala
 BR_CVM_020125,2021-06-30,revenue_ytd_same_doc,,906007000.0,escala
+BR_CVM_022012,2011-06-30,revenue_ytd_same_doc,308985000.0,308843000.0,mills_consistencia
 BR_CVM_023426,2023-06-30,revenue_ytd_same_doc,,1108198000.0,escala
 BR_CVM_023426,2023-09-30,revenue_ytd_same_doc,,1876153000.0,escala
 BR_CVM_023426,2024-03-31,revenue_ytd_same_doc,,609223000.0,escala
@@ -2261,6 +2467,7 @@ BR_CVM_020044,2024-06-30,revenue_ytd_same_doc_prior_year,,262198000.0,escopo_ope
 BR_CVM_020044,2024-09-30,revenue_ytd_same_doc_prior_year,,394555000.0,escopo_operando
 BR_CVM_020125,2021-06-30,revenue_ytd_same_doc_prior_year,,888020000.0,escala
 BR_CVM_021393,2024-03-31,revenue_ytd_same_doc_prior_year,,3801000.0,escopo_operando
+BR_CVM_022012,2011-06-30,revenue_ytd_same_doc_prior_year,0.0,246786000.0,mills_consistencia
 BR_CVM_022691,2017-06-30,revenue_ytd_same_doc_prior_year,,364146000.0,escopo_operando
 BR_CVM_022691,2017-09-30,revenue_ytd_same_doc_prior_year,,565853000.0,escopo_operando
 BR_CVM_022691,2017-12-31,revenue_ytd_same_doc_prior_year,,754714000.0,escopo_operando
@@ -2310,6 +2517,7 @@ BR_CVM_007811,2019-06-30,round7__ebit_quarter,-185952.0,-185952000.0,escala
 BR_CVM_007811,2019-09-30,round7__ebit_quarter,-56142.0,-56142000.0,escala
 BR_CVM_007811,2019-12-31,round7__ebit_quarter,-290606276.0,-16157000.0,escala
 BR_CVM_020125,2021-06-30,round7__ebit_quarter,,120839000.0,escala
+BR_CVM_022012,2011-06-30,round7__ebit_quarter,40747000.0,40732000.0,mills_consistencia
 BR_CVM_023426,2023-06-30,round7__ebit_quarter,,97843000.0,escala
 BR_CVM_023426,2023-09-30,round7__ebit_quarter,,268374000.0,escala
 BR_CVM_023426,2023-12-31,round7__ebit_quarter,,308607000.0,escala
@@ -2339,6 +2547,9 @@ BR_CVM_003549,2025-09-30,round7__ebit_ttm,-189453.0,,escala
 BR_CVM_003549,2026-03-31,round7__ebit_ttm,-278574.0,,escala
 BR_CVM_003549,2026-06-30,round7__ebit_ttm,-278510.0,,escala
 BR_CVM_004146,2026-06-30,round7__ebit_ttm,,77055000.0,tolerancia_relativa
+BR_CVM_004693,2016-06-30,round7__ebit_ttm,,62159000.0,tolerancia_relativa
+BR_CVM_004693,2016-09-30,round7__ebit_ttm,,66901000.0,tolerancia_relativa
+BR_CVM_004693,2017-03-31,round7__ebit_ttm,,51391000.0,tolerancia_relativa
 BR_CVM_005258,2016-06-30,round7__ebit_ttm,,608541000.0,escopo_operando
 BR_CVM_005258,2022-06-30,round7__ebit_ttm,,1536361000.0,tolerancia_relativa
 BR_CVM_005258,2022-09-30,round7__ebit_ttm,,1673174000.0,tolerancia_relativa
@@ -2352,8 +2563,10 @@ BR_CVM_007811,2019-09-30,round7__ebit_ttm,-237864724.0,-512314000.0,escala
 BR_CVM_007811,2020-03-31,round7__ebit_ttm,-308873370.0,-276276000.0,escala
 BR_CVM_007811,2020-06-30,round7__ebit_ttm,-337971418.0,-119608000.0,escala
 BR_CVM_007811,2020-09-30,round7__ebit_ttm,-366951276.0,-92502000.0,derivada:escala
+BR_CVM_014133,2011-09-30,round7__ebit_ttm,,4407000.0,tolerancia_relativa
 BR_CVM_014133,2012-03-31,round7__ebit_ttm,,-6865000.0,tolerancia_relativa
 BR_CVM_014133,2012-06-30,round7__ebit_ttm,,-10114000.0,tolerancia_relativa
+BR_CVM_014133,2014-06-30,round7__ebit_ttm,,-5900000.0,tolerancia_relativa
 BR_CVM_014133,2014-09-30,round7__ebit_ttm,,-9445000.0,tolerancia_relativa
 BR_CVM_014133,2015-03-31,round7__ebit_ttm,,-21780000.0,tolerancia_relativa
 BR_CVM_014443,2024-03-31,round7__ebit_ttm,,6615562000.0,escopo_operando
@@ -2368,6 +2581,9 @@ BR_CVM_020044,2024-09-30,round7__ebit_ttm,,131042000.0,escopo_operando
 BR_CVM_020125,2021-06-30,round7__ebit_ttm,,515578000.0,escala
 BR_CVM_020516,2011-06-30,round7__ebit_ttm,,250377000.0,rota_fiscal_marco
 BR_CVM_020516,2011-09-30,round7__ebit_ttm,,283331000.0,rota_fiscal_marco
+BR_CVM_022012,2011-06-30,round7__ebit_ttm,,151311000.0,mills_consistencia
+BR_CVM_022012,2011-09-30,round7__ebit_ttm,,139099000.0,tolerancia_relativa
+BR_CVM_022012,2012-03-31,round7__ebit_ttm,,186695000.0,tolerancia_relativa
 BR_CVM_023426,2021-09-30,round7__ebit_ttm,,558622000.0,tolerancia_relativa
 BR_CVM_023426,2022-03-31,round7__ebit_ttm,,1189904000.0,tolerancia_relativa
 BR_CVM_023426,2023-06-30,round7__ebit_ttm,,672690000.0,escala+tolerancia_relativa
@@ -2382,6 +2598,8 @@ BR_CVM_023426,2026-03-31,round7__ebit_ttm,,643045000.0,escala+tolerancia_relativ
 BR_CVM_023426,2026-06-30,round7__ebit_ttm,734585649.0,689279000.0,escala
 BR_CVM_024228,2024-02-29,round7__ebit_ttm,,652098000.0,camil
 BR_CVM_025089,2022-03-31,round7__ebit_ttm,,158949000.0,escopo_operando
+BR_CVM_025704,2025-06-30,round7__ebit_ttm,,154289000.0,tolerancia_relativa
+BR_CVM_025704,2025-09-30,round7__ebit_ttm,,177316000.0,tolerancia_relativa
 BR_CVM_003549,2021-06-30,ebit_ttm_prior_year_at_current_cutoff,,-295000.0,escala
 BR_CVM_003549,2021-09-30,ebit_ttm_prior_year_at_current_cutoff,,-225000.0,escala
 BR_CVM_003549,2022-03-31,ebit_ttm_prior_year_at_current_cutoff,-300110.0,-410000.0,escala
@@ -2406,7 +2624,9 @@ BR_CVM_005258,2025-06-30,ebit_ttm_prior_year_at_current_cutoff,,2186423000.0,tol
 BR_CVM_007811,2021-03-31,ebit_ttm_prior_year_at_current_cutoff,,-276276000.0,base_contabil:escala
 BR_CVM_007811,2021-06-30,ebit_ttm_prior_year_at_current_cutoff,,-119608000.0,base_contabil:escala
 BR_CVM_007811,2021-09-30,ebit_ttm_prior_year_at_current_cutoff,,-92502000.0,base_contabil:escala
+BR_CVM_014133,2012-09-30,ebit_ttm_prior_year_at_current_cutoff,,4407000.0,tolerancia_relativa
 BR_CVM_014133,2013-03-31,ebit_ttm_prior_year_at_current_cutoff,,-6865000.0,tolerancia_relativa
+BR_CVM_014133,2015-06-30,ebit_ttm_prior_year_at_current_cutoff,,-5900000.0,tolerancia_relativa
 BR_CVM_014133,2015-09-30,ebit_ttm_prior_year_at_current_cutoff,,-9445000.0,tolerancia_relativa
 BR_CVM_014133,2016-03-31,ebit_ttm_prior_year_at_current_cutoff,,-21780000.0,tolerancia_relativa
 BR_CVM_014443,2025-03-31,ebit_ttm_prior_year_at_current_cutoff,,6615562000.0,escopo_operando
@@ -2428,6 +2648,7 @@ BR_CVM_023426,2025-06-30,ebit_ttm_prior_year_at_current_cutoff,,1198006000.0,esc
 BR_CVM_023426,2025-09-30,ebit_ttm_prior_year_at_current_cutoff,,1176604000.0,escala
 BR_CVM_023426,2026-03-31,ebit_ttm_prior_year_at_current_cutoff,,1002139000.0,escala
 BR_CVM_023426,2026-06-30,ebit_ttm_prior_year_at_current_cutoff,1429597746.0,1101667000.0,escala+tolerancia_relativa
+BR_CVM_024252,2019-03-31,ebit_ttm_prior_year_at_current_cutoff,,487537000.0,tolerancia_relativa
 BR_CVM_024929,2020-12-31,ebit_ttm_prior_year_at_current_cutoff,,4586760000.0,escopo_operando
 BR_CVM_024929,2022-12-31,ebit_ttm_prior_year_at_current_cutoff,,3756031000.0,escopo_operando
 BR_CVM_024929,2023-03-31,ebit_ttm_prior_year_at_current_cutoff,,3858438000.0,escopo_operando
@@ -2463,6 +2684,7 @@ BR_CVM_007811,2019-03-31,ebit_quarter_same_doc,-32630.0,-32630000.0,escala
 BR_CVM_007811,2019-06-30,ebit_quarter_same_doc,-185952.0,-185952000.0,escala
 BR_CVM_007811,2019-09-30,ebit_quarter_same_doc,-56142.0,-56142000.0,escala
 BR_CVM_020125,2021-06-30,ebit_quarter_same_doc,,120839000.0,escala
+BR_CVM_022012,2011-06-30,ebit_quarter_same_doc,40747000.0,40732000.0,mills_consistencia
 BR_CVM_023426,2023-06-30,ebit_quarter_same_doc,,97843000.0,escala
 BR_CVM_023426,2023-09-30,ebit_quarter_same_doc,,268374000.0,escala
 BR_CVM_023426,2024-03-31,ebit_quarter_same_doc,,516737000.0,escala
@@ -2502,6 +2724,7 @@ BR_CVM_020044,2024-06-30,ebit_quarter_same_doc_prior_year,,27384000.0,escopo_ope
 BR_CVM_020044,2024-09-30,ebit_quarter_same_doc_prior_year,,30870000.0,escopo_operando
 BR_CVM_020125,2021-06-30,ebit_quarter_same_doc_prior_year,,170569000.0,escala
 BR_CVM_021393,2024-03-31,ebit_quarter_same_doc_prior_year,,4443000.0,escopo_operando
+BR_CVM_022012,2011-06-30,ebit_quarter_same_doc_prior_year,0.0,39881000.0,mills_consistencia
 BR_CVM_022691,2017-06-30,ebit_quarter_same_doc_prior_year,,37292000.0,escopo_operando
 BR_CVM_022691,2017-09-30,ebit_quarter_same_doc_prior_year,,38480000.0,escopo_operando
 BR_CVM_022691,2018-03-31,ebit_quarter_same_doc_prior_year,,41671000.0,escopo_operando
@@ -2539,6 +2762,7 @@ BR_CVM_007811,2019-03-31,ebit_ytd_same_doc,-32630.0,-32630000.0,escala
 BR_CVM_007811,2019-06-30,ebit_ytd_same_doc,-218582.0,-218582000.0,escala
 BR_CVM_007811,2019-09-30,ebit_ytd_same_doc,-274724.0,-274724000.0,escala
 BR_CVM_020125,2021-06-30,ebit_ytd_same_doc,,277118000.0,escala
+BR_CVM_022012,2011-06-30,ebit_ytd_same_doc,77571000.0,77556000.0,mills_consistencia
 BR_CVM_023426,2023-06-30,ebit_ytd_same_doc,,199625000.0,escala
 BR_CVM_023426,2023-09-30,ebit_ytd_same_doc,,467999000.0,escala
 BR_CVM_023426,2024-03-31,ebit_ytd_same_doc,,516737000.0,escala
@@ -2579,6 +2803,7 @@ BR_CVM_020044,2024-06-30,ebit_ytd_same_doc_prior_year,,54819000.0,escopo_operand
 BR_CVM_020044,2024-09-30,ebit_ytd_same_doc_prior_year,,85689000.0,escopo_operando
 BR_CVM_020125,2021-06-30,ebit_ytd_same_doc_prior_year,,276403000.0,escala
 BR_CVM_021393,2024-03-31,ebit_ytd_same_doc_prior_year,,4443000.0,escopo_operando
+BR_CVM_022012,2011-06-30,ebit_ytd_same_doc_prior_year,0.0,73708000.0,mills_consistencia
 BR_CVM_022691,2017-06-30,ebit_ytd_same_doc_prior_year,,73489000.0,escopo_operando
 BR_CVM_022691,2017-09-30,ebit_ytd_same_doc_prior_year,,111970000.0,escopo_operando
 BR_CVM_022691,2017-12-31,ebit_ytd_same_doc_prior_year,,150325000.0,escopo_operando
@@ -2651,11 +2876,15 @@ BR_CVM_003549,2022-09-30,net_income_total_ttm,-448674.0,,controladores+escala
 BR_CVM_003549,2023-03-31,net_income_total_ttm,-246051.0,,controladores+escala
 BR_CVM_003549,2023-06-30,net_income_total_ttm,-246057.0,,controladores+escala
 BR_CVM_003549,2023-09-30,net_income_total_ttm,-246076.0,,controladores+escala
-BR_CVM_003549,2024-03-31,net_income_total_ttm,-54029.0,,controladores+escala
+BR_CVM_003549,2024-03-31,net_income_total_ttm,-54029.0,29887000.0,controladores+escala+tolerancia_relativa
 BR_CVM_003549,2025-09-30,net_income_total_ttm,-189451.0,,controladores+escala
 BR_CVM_003549,2026-03-31,net_income_total_ttm,-278572.0,,controladores+escala
 BR_CVM_003549,2026-06-30,net_income_total_ttm,-278509.0,,controladores+escala
 BR_CVM_004146,2026-06-30,net_income_total_ttm,,59831000.0,controladores+tolerancia_relativa
+BR_CVM_004693,2014-06-30,net_income_total_ttm,,22099000.0,tolerancia_relativa
+BR_CVM_004693,2016-06-30,net_income_total_ttm,,26897000.0,tolerancia_relativa
+BR_CVM_004693,2016-09-30,net_income_total_ttm,,49709000.0,tolerancia_relativa
+BR_CVM_004693,2017-03-31,net_income_total_ttm,,34462000.0,tolerancia_relativa
 BR_CVM_005258,2016-06-30,net_income_total_ttm,,408431000.0,escopo_operando
 BR_CVM_005258,2023-09-30,net_income_total_ttm,,1096839000.0,tolerancia_relativa
 BR_CVM_005258,2024-03-31,net_income_total_ttm,,1082595000.0,tolerancia_relativa
@@ -2666,6 +2895,7 @@ BR_CVM_007811,2019-09-30,net_income_total_ttm,-234876281.0,-586805000.0,escala
 BR_CVM_007811,2020-03-31,net_income_total_ttm,-448242398.0,-390698000.0,escala
 BR_CVM_007811,2020-06-30,net_income_total_ttm,-477597373.0,-203245000.0,escala
 BR_CVM_007811,2020-09-30,net_income_total_ttm,-502706719.0,-150778000.0,derivada:escala
+BR_CVM_014133,2011-09-30,net_income_total_ttm,,3427000.0,tolerancia_relativa
 BR_CVM_014133,2012-03-31,net_income_total_ttm,,-9222000.0,tolerancia_relativa
 BR_CVM_014133,2012-06-30,net_income_total_ttm,,-14127000.0,tolerancia_relativa
 BR_CVM_014443,2024-03-31,net_income_total_ttm,,3599614000.0,controladores+escopo_operando
@@ -2682,6 +2912,7 @@ BR_CVM_020516,2011-09-30,net_income_total_ttm,,168171000.0,rota_fiscal_marco
 BR_CVM_020990,2011-09-30,net_income_total_ttm,,-74608000.0,tolerancia_relativa
 BR_CVM_020990,2012-03-31,net_income_total_ttm,,-130387000.0,tolerancia_relativa
 BR_CVM_020990,2012-06-30,net_income_total_ttm,,-148459000.0,tolerancia_relativa
+BR_CVM_022012,2011-06-30,net_income_total_ttm,,103271000.0,mills_consistencia
 BR_CVM_023426,2023-06-30,net_income_total_ttm,,115728000.0,escala+tolerancia_relativa
 BR_CVM_023426,2023-09-30,net_income_total_ttm,,174006000.0,escala+tolerancia_relativa
 BR_CVM_023426,2024-03-31,net_income_total_ttm,,510424000.0,controladores+escala+tolerancia_relativa
@@ -2705,7 +2936,8 @@ BR_CVM_003549,2023-09-30,net_income_total_ttm_prior_year_at_current_cutoff,-4486
 BR_CVM_003549,2024-03-31,net_income_total_ttm_prior_year_at_current_cutoff,-246051.0,,controladores+escala
 BR_CVM_003549,2024-06-30,net_income_total_ttm_prior_year_at_current_cutoff,-246057.0,,controladores+escala
 BR_CVM_003549,2024-09-30,net_income_total_ttm_prior_year_at_current_cutoff,-246076.0,,controladores+escala
-BR_CVM_003549,2025-03-31,net_income_total_ttm_prior_year_at_current_cutoff,-54029.0,,controladores+escala
+BR_CVM_003549,2025-03-31,net_income_total_ttm_prior_year_at_current_cutoff,-54029.0,29887000.0,controladores+escala+tolerancia_relativa
+BR_CVM_004693,2015-06-30,net_income_total_ttm_prior_year_at_current_cutoff,,22099000.0,tolerancia_relativa
 BR_CVM_005258,2011-12-31,net_income_total_ttm_prior_year_at_current_cutoff,,89015000.0,escopo_operando
 BR_CVM_005258,2015-12-31,net_income_total_ttm_prior_year_at_current_cutoff,,221386000.0,escopo_operando
 BR_CVM_005258,2024-09-30,net_income_total_ttm_prior_year_at_current_cutoff,,1096839000.0,tolerancia_relativa
@@ -2714,6 +2946,7 @@ BR_CVM_005258,2025-06-30,net_income_total_ttm_prior_year_at_current_cutoff,,1068
 BR_CVM_007811,2021-03-31,net_income_total_ttm_prior_year_at_current_cutoff,,-390698000.0,base_contabil:escala
 BR_CVM_007811,2021-06-30,net_income_total_ttm_prior_year_at_current_cutoff,,-203245000.0,base_contabil:escala
 BR_CVM_007811,2021-09-30,net_income_total_ttm_prior_year_at_current_cutoff,,-150778000.0,base_contabil:escala
+BR_CVM_014133,2012-09-30,net_income_total_ttm_prior_year_at_current_cutoff,,3427000.0,tolerancia_relativa
 BR_CVM_014133,2013-03-31,net_income_total_ttm_prior_year_at_current_cutoff,,-9222000.0,tolerancia_relativa
 BR_CVM_014133,2013-06-30,net_income_total_ttm_prior_year_at_current_cutoff,,-14127000.0,tolerancia_relativa
 BR_CVM_014443,2025-03-31,net_income_total_ttm_prior_year_at_current_cutoff,,3599614000.0,controladores+escopo_operando
@@ -2739,6 +2972,7 @@ BR_CVM_023426,2025-06-30,net_income_total_ttm_prior_year_at_current_cutoff,,5165
 BR_CVM_023426,2025-09-30,net_income_total_ttm_prior_year_at_current_cutoff,,483901000.0,controladores+escala
 BR_CVM_023426,2026-03-31,net_income_total_ttm_prior_year_at_current_cutoff,,365653000.0,escala
 BR_CVM_023426,2026-06-30,net_income_total_ttm_prior_year_at_current_cutoff,684197739.0,452171000.0,escala
+BR_CVM_024252,2019-03-31,net_income_total_ttm_prior_year_at_current_cutoff,,615143000.0,tolerancia_relativa
 BR_CVM_024929,2020-12-31,net_income_total_ttm_prior_year_at_current_cutoff,,3860162000.0,escopo_operando
 BR_CVM_024929,2022-12-31,net_income_total_ttm_prior_year_at_current_cutoff,,2957174000.0,escopo_operando
 BR_CVM_024929,2023-03-31,net_income_total_ttm_prior_year_at_current_cutoff,,3085650000.0,escopo_operando
@@ -2813,6 +3047,7 @@ BR_CVM_020044,2024-06-30,net_income_total_quarter_same_doc_prior_year,,20485000.
 BR_CVM_020044,2024-09-30,net_income_total_quarter_same_doc_prior_year,,23695000.0,escopo_operando
 BR_CVM_020125,2021-06-30,net_income_total_quarter_same_doc_prior_year,,115827000.0,escala
 BR_CVM_021393,2024-03-31,net_income_total_quarter_same_doc_prior_year,,11007000.0,escopo_operando
+BR_CVM_022012,2011-06-30,net_income_total_quarter_same_doc_prior_year,0.0,26085000.0,mills_consistencia
 BR_CVM_022691,2017-06-30,net_income_total_quarter_same_doc_prior_year,,7578000.0,escopo_operando
 BR_CVM_022691,2017-09-30,net_income_total_quarter_same_doc_prior_year,,8028000.0,escopo_operando
 BR_CVM_022691,2018-03-31,net_income_total_quarter_same_doc_prior_year,,12442000.0,escopo_operando
@@ -2889,6 +3124,7 @@ BR_CVM_020044,2024-03-31,net_income_total_ytd_same_doc_prior_year,,20201000.0,es
 BR_CVM_020044,2024-06-30,net_income_total_ytd_same_doc_prior_year,,40686000.0,escopo_operando
 BR_CVM_020044,2024-09-30,net_income_total_ytd_same_doc_prior_year,,64381000.0,escopo_operando
 BR_CVM_021393,2024-03-31,net_income_total_ytd_same_doc_prior_year,,11007000.0,escopo_operando
+BR_CVM_022012,2011-06-30,net_income_total_ytd_same_doc_prior_year,0.0,44767000.0,mills_consistencia
 BR_CVM_022691,2017-06-30,net_income_total_ytd_same_doc_prior_year,,13082000.0,escopo_operando
 BR_CVM_022691,2017-09-30,net_income_total_ytd_same_doc_prior_year,,21110000.0,escopo_operando
 BR_CVM_022691,2017-12-31,net_income_total_ytd_same_doc_prior_year,,28907000.0,escopo_operando
@@ -3036,6 +3272,7 @@ BR_CVM_020990,2024-06-30,net_income_owners_quarter,,-1865000000.0,controladores
 BR_CVM_021393,2021-06-30,net_income_owners_quarter,,38360000.0,controladores
 BR_CVM_021393,2021-09-30,net_income_owners_quarter,,2792000.0,controladores
 BR_CVM_021393,2021-12-31,net_income_owners_quarter,,85289000.0,controladores
+BR_CVM_022012,2011-06-30,net_income_owners_quarter,22557000.0,,mills_consistencia
 BR_CVM_022691,2022-06-30,net_income_owners_quarter,,-49904000.0,controladores
 BR_CVM_022691,2022-12-31,net_income_owners_quarter,,156968000.0,controladores
 BR_CVM_022691,2023-06-30,net_income_owners_quarter,,-67602000.0,controladores
@@ -3149,6 +3386,7 @@ BR_CVM_007811,2020-03-31,net_income_owners_ttm,-424986389.0,-370430000.0,escala
 BR_CVM_007811,2020-06-30,net_income_owners_ttm,-453693967.0,-197917000.0,escala
 BR_CVM_007811,2020-09-30,net_income_owners_ttm,-478198569.0,-148098000.0,derivada:escala
 BR_CVM_009512,2014-09-30,net_income_owners_ttm,,11294227000.0,tolerancia_relativa
+BR_CVM_014133,2011-09-30,net_income_owners_ttm,,-4976000.0,tolerancia_relativa
 BR_CVM_014133,2012-03-31,net_income_owners_ttm,,-9208000.0,tolerancia_relativa
 BR_CVM_014133,2012-06-30,net_income_owners_ttm,,-14115000.0,tolerancia_relativa
 BR_CVM_014443,2023-12-31,net_income_owners_ttm,,3523531000.0,controladores
@@ -3229,6 +3467,7 @@ BR_CVM_025089,2025-06-30,net_income_owners_ttm,,-16171000.0,controladores
 BR_CVM_025089,2025-12-31,net_income_owners_ttm,,40042000.0,controladores
 BR_CVM_025089,2026-03-31,net_income_owners_ttm,,48497000.0,controladores
 BR_CVM_025704,2024-06-30,net_income_owners_ttm,,301540000.0,tolerancia_relativa
+BR_CVM_025704,2025-03-31,net_income_owners_ttm,,100158000.0,tolerancia_relativa
 BR_CVM_003549,2022-12-31,net_income_owners_ttm_prior_year_at_current_cutoff,,-449000.0,controladores+escala
 BR_CVM_003549,2023-12-31,net_income_owners_ttm_prior_year_at_current_cutoff,,-246000.0,controladores+escala
 BR_CVM_003549,2024-12-31,net_income_owners_ttm_prior_year_at_current_cutoff,,-84000.0,controladores+escala
@@ -3245,6 +3484,7 @@ BR_CVM_004693,2025-12-31,net_income_owners_ttm_prior_year_at_current_cutoff,,367
 BR_CVM_007811,2021-03-31,net_income_owners_ttm_prior_year_at_current_cutoff,,-370430000.0,base_contabil:escala
 BR_CVM_007811,2021-06-30,net_income_owners_ttm_prior_year_at_current_cutoff,,-197917000.0,base_contabil:escala
 BR_CVM_007811,2021-09-30,net_income_owners_ttm_prior_year_at_current_cutoff,,-148098000.0,base_contabil:escala
+BR_CVM_014133,2012-09-30,net_income_owners_ttm_prior_year_at_current_cutoff,,-4976000.0,tolerancia_relativa
 BR_CVM_014133,2013-03-31,net_income_owners_ttm_prior_year_at_current_cutoff,,-9208000.0,tolerancia_relativa
 BR_CVM_014133,2013-06-30,net_income_owners_ttm_prior_year_at_current_cutoff,,-14115000.0,tolerancia_relativa
 BR_CVM_014443,2024-12-31,net_income_owners_ttm_prior_year_at_current_cutoff,,3523531000.0,controladores
@@ -3267,12 +3507,13 @@ BR_CVM_020990,2012-09-30,net_income_owners_ttm_prior_year_at_current_cutoff,,-74
 BR_CVM_020990,2013-03-31,net_income_owners_ttm_prior_year_at_current_cutoff,,-130387000.0,tolerancia_relativa
 BR_CVM_020990,2013-06-30,net_income_owners_ttm_prior_year_at_current_cutoff,,-148460000.0,tolerancia_relativa
 BR_CVM_020990,2022-12-31,net_income_owners_ttm_prior_year_at_current_cutoff,,-6237362000.0,controladores
-BR_CVM_022691,2024-03-31,net_income_owners_ttm_prior_year_at_current_cutoff,,345341000.0,base_contabil:controladores
-BR_CVM_022691,2024-09-30,net_income_owners_ttm_prior_year_at_current_cutoff,,560036000.0,base_contabil:controladores
+BR_CVM_022691,2024-03-31,net_income_owners_ttm_prior_year_at_current_cutoff,,345341000.0,trilha_cita_corrigida:controladores
+BR_CVM_022691,2024-09-30,net_income_owners_ttm_prior_year_at_current_cutoff,,560036000.0,trilha_cita_corrigida:controladores
 BR_CVM_023426,2023-12-31,net_income_owners_ttm_prior_year_at_current_cutoff,,55306000.0,controladores+escala
 BR_CVM_023426,2024-12-31,net_income_owners_ttm_prior_year_at_current_cutoff,,203021000.0,controladores+escala
 BR_CVM_023426,2025-06-30,net_income_owners_ttm_prior_year_at_current_cutoff,,516551000.0,controladores+escala
 BR_CVM_023426,2026-06-30,net_income_owners_ttm_prior_year_at_current_cutoff,,452169000.0,escala
+BR_CVM_024252,2019-03-31,net_income_owners_ttm_prior_year_at_current_cutoff,,615143000.0,tolerancia_relativa
 BR_CVM_024929,2023-12-31,net_income_owners_ttm_prior_year_at_current_cutoff,,1670755000.0,controladores
 BR_CVM_025089,2022-12-31,net_income_owners_ttm_prior_year_at_current_cutoff,,75036000.0,controladores
 BR_CVM_025089,2023-12-31,net_income_owners_ttm_prior_year_at_current_cutoff,,50590000.0,controladores
@@ -3306,6 +3547,7 @@ BR_CVM_007811,2019-09-30,round7__cfo_quarter,15117.0,15117000.0,escala
 BR_CVM_007811,2019-12-31,round7__cfo_quarter,154141625.0,60860000.0,escala
 BR_CVM_020125,2021-06-30,round7__cfo_quarter,,460807000.0,escala
 BR_CVM_020125,2021-09-30,round7__cfo_quarter,,283313000.0,escala
+BR_CVM_022012,2011-06-30,round7__cfo_quarter,,61487000.0,mills_consistencia
 BR_CVM_023426,2023-06-30,round7__cfo_quarter,,167906000.0,escala
 BR_CVM_023426,2023-09-30,round7__cfo_quarter,,88836000.0,escala
 BR_CVM_023426,2023-12-31,round7__cfo_quarter,,34138000.0,escala
@@ -3354,6 +3596,7 @@ BR_CVM_020125,2021-06-30,round7__cfo_ttm,,728213000.0,escala
 BR_CVM_020125,2022-06-30,round7__cfo_ttm,,783580000.0,derivada:escala
 BR_CVM_020516,2011-06-30,round7__cfo_ttm,,546097000.0,rota_fiscal_marco
 BR_CVM_020516,2011-09-30,round7__cfo_ttm,,540028000.0,rota_fiscal_marco
+BR_CVM_022012,2011-06-30,round7__cfo_ttm,,158042000.0,mills_consistencia
 BR_CVM_022691,2018-03-31,round7__cfo_ttm,,103334000.0,escopo_operando
 BR_CVM_023426,2023-06-30,round7__cfo_ttm,,439118000.0,escala
 BR_CVM_023426,2023-09-30,round7__cfo_ttm,,472014000.0,escala
@@ -3392,7 +3635,7 @@ BR_CVM_020044,2025-03-31,cfo_ttm_prior_year_at_current_cutoff,,156146000.0,escop
 BR_CVM_020044,2025-06-30,cfo_ttm_prior_year_at_current_cutoff,,159370000.0,escopo_operando
 BR_CVM_020044,2025-09-30,cfo_ttm_prior_year_at_current_cutoff,,154700000.0,escopo_operando
 BR_CVM_020125,2022-06-30,cfo_ttm_prior_year_at_current_cutoff,,728213000.0,escala
-BR_CVM_020125,2023-06-30,cfo_ttm_prior_year_at_current_cutoff,,783580000.0,base_contabil:escala
+BR_CVM_020125,2023-06-30,cfo_ttm_prior_year_at_current_cutoff,,783580000.0,trilha_cita_corrigida:escala
 BR_CVM_022691,2019-03-31,cfo_ttm_prior_year_at_current_cutoff,,103334000.0,escopo_operando
 BR_CVM_023426,2023-06-30,cfo_ttm_prior_year_at_current_cutoff,,140024000.0,escala
 BR_CVM_023426,2023-09-30,cfo_ttm_prior_year_at_current_cutoff,,159853000.0,escala
@@ -3449,6 +3692,7 @@ BR_CVM_007811,2019-03-31,cfo_ytd_same_doc,5276.0,5276000.0,escala
 BR_CVM_007811,2019-06-30,cfo_ytd_same_doc,78258.0,78258000.0,escala
 BR_CVM_007811,2019-09-30,cfo_ytd_same_doc,93375.0,93375000.0,escala
 BR_CVM_020125,2021-06-30,cfo_ytd_same_doc,,466907000.0,escala
+BR_CVM_022012,2011-06-30,cfo_ytd_same_doc,92764000.0,92590000.0,mills_consistencia
 BR_CVM_023426,2023-06-30,cfo_ytd_same_doc,,230779000.0,escala
 BR_CVM_023426,2023-09-30,cfo_ytd_same_doc,,319615000.0,escala
 BR_CVM_023426,2024-03-31,cfo_ytd_same_doc,,301788000.0,escala
@@ -3489,6 +3733,7 @@ BR_CVM_020044,2024-06-30,cfo_ytd_same_doc_prior_year,,73952000.0,escopo_operando
 BR_CVM_020044,2024-09-30,cfo_ytd_same_doc_prior_year,,119247000.0,escopo_operando
 BR_CVM_020125,2021-06-30,cfo_ytd_same_doc_prior_year,,43961000.0,escala
 BR_CVM_021393,2024-03-31,cfo_ytd_same_doc_prior_year,,-116000.0,escopo_operando
+BR_CVM_022012,2011-06-30,cfo_ytd_same_doc_prior_year,0.0,56173000.0,mills_consistencia
 BR_CVM_022691,2018-03-31,cfo_ytd_same_doc_prior_year,,51737000.0,escopo_operando
 BR_CVM_023426,2023-06-30,cfo_ytd_same_doc_prior_year,,3417000.0,escala
 BR_CVM_023426,2023-09-30,cfo_ytd_same_doc_prior_year,,59357000.0,escala
@@ -3525,6 +3770,7 @@ BR_CVM_007811,2019-03-31,assets,1787857.0,1787857000.0,escala
 BR_CVM_007811,2019-06-30,assets,1553230.0,1553230000.0,escala
 BR_CVM_007811,2019-09-30,assets,1480879.0,1480879000.0,escala
 BR_CVM_020125,2021-06-30,assets,,2020126000.0,escala
+BR_CVM_022012,2011-06-30,assets,1211347000.0,1211281000.0,mills_consistencia
 BR_CVM_023426,2023-06-30,assets,,12266888000.0,escala
 BR_CVM_023426,2023-09-30,assets,,12453805000.0,escala
 BR_CVM_023426,2024-03-31,assets,,12748574000.0,escala
@@ -3686,6 +3932,9 @@ BR_CVM_004146,2016-09-30,ebit_margin_ttm,,0.028819479093902804,tolerancia_relati
 BR_CVM_004146,2017-03-31,ebit_margin_ttm,,0.015697173098436695,tolerancia_relativa
 BR_CVM_004146,2017-06-30,ebit_margin_ttm,,0.027863312544035908,tolerancia_relativa
 BR_CVM_004146,2026-06-30,ebit_margin_ttm,,0.09944659399771306,tolerancia_relativa
+BR_CVM_004693,2016-06-30,ebit_margin_ttm,,0.161442722753505,tolerancia_relativa
+BR_CVM_004693,2016-09-30,ebit_margin_ttm,,0.16784330844572898,tolerancia_relativa
+BR_CVM_004693,2017-03-31,ebit_margin_ttm,,0.14113676185454327,tolerancia_relativa
 BR_CVM_005258,2016-06-30,ebit_margin_ttm,,0.06059921968201743,escopo_operando
 BR_CVM_005258,2022-06-30,ebit_margin_ttm,,0.058239708275491124,tolerancia_relativa
 BR_CVM_005258,2022-09-30,ebit_margin_ttm,,0.0603925773438194,tolerancia_relativa
@@ -3699,8 +3948,10 @@ BR_CVM_007811,2019-09-30,ebit_margin_ttm,-29.10406791809471,-6.247579327333479,e
 BR_CVM_007811,2020-03-31,ebit_margin_ttm,-1.654365088419485,-1.5454270850813896,escala
 BR_CVM_007811,2020-06-30,ebit_margin_ttm,-1.6850396795090612,-0.6819817200070702,escala
 BR_CVM_007811,2020-09-30,ebit_margin_ttm,-1.8210430426827233,-0.7245001057355671,derivada:escala
+BR_CVM_014133,2011-09-30,ebit_margin_ttm,,0.04779670943461709,tolerancia_relativa
 BR_CVM_014133,2012-03-31,ebit_margin_ttm,,-0.059455761103027784,tolerancia_relativa
 BR_CVM_014133,2012-06-30,ebit_margin_ttm,,-0.08126240348382224,tolerancia_relativa
+BR_CVM_014133,2014-06-30,ebit_margin_ttm,,-0.04557462651979793,tolerancia_relativa
 BR_CVM_014133,2014-09-30,ebit_margin_ttm,,-0.07744088419533633,tolerancia_relativa
 BR_CVM_014133,2015-03-31,ebit_margin_ttm,,-0.2830519708370697,tolerancia_relativa
 BR_CVM_014443,2024-03-31,ebit_margin_ttm,,0.2502677902679106,escopo_operando
@@ -3722,6 +3973,9 @@ BR_CVM_020516,2011-06-30,ebit_margin_ttm,,0.18705189149694854,rota_fiscal_marco
 BR_CVM_020516,2011-09-30,ebit_margin_ttm,,0.2026814258111914,rota_fiscal_marco
 BR_CVM_021393,2025-03-31,ebit_margin_ttm,,-0.10365193728934104,tolerancia_relativa
 BR_CVM_021393,2025-06-30,ebit_margin_ttm,,-0.0784733100373539,tolerancia_relativa
+BR_CVM_022012,2011-06-30,ebit_margin_ttm,,0.24726403362415658,mills_consistencia
+BR_CVM_022012,2011-09-30,ebit_margin_ttm,,0.21798285272809617,tolerancia_relativa
+BR_CVM_022012,2012-03-31,ebit_margin_ttm,,0.25518726079825044,tolerancia_relativa
 BR_CVM_023426,2021-09-30,ebit_margin_ttm,,0.34593688789200455,tolerancia_relativa
 BR_CVM_023426,2022-03-31,ebit_margin_ttm,,0.6154310847770408,tolerancia_relativa
 BR_CVM_023426,2023-06-30,ebit_margin_ttm,,0.2696714345274366,escala+tolerancia_relativa
@@ -3734,8 +3988,13 @@ BR_CVM_023426,2025-06-30,ebit_margin_ttm,0.37952226707667236,0.23272203153808585
 BR_CVM_023426,2025-09-30,ebit_margin_ttm,,0.19226915006336984,escala+tolerancia_relativa
 BR_CVM_023426,2026-03-31,ebit_margin_ttm,,0.104139118830938,escala+tolerancia_relativa
 BR_CVM_023426,2026-06-30,ebit_margin_ttm,0.12871414706617568,0.10429298309110034,escala
-BR_CVM_024228,2024-02-29,ebit_margin_ttm,,0.05796608551361656,camil
+BR_CVM_024228,2023-11-30,ebit_margin_ttm,,0.049990291132483454,tolerancia_relativa
+BR_CVM_024228,2024-02-29,ebit_margin_ttm,,0.05796608551361656,camil+tolerancia_relativa
+BR_CVM_024228,2024-05-31,ebit_margin_ttm,,0.06157797496193361,camil+tolerancia_relativa
+BR_CVM_024228,2024-08-31,ebit_margin_ttm,,0.06603508412969085,camil+tolerancia_relativa
 BR_CVM_025089,2022-03-31,ebit_margin_ttm,,0.0698468764034279,escopo_operando
+BR_CVM_025704,2025-06-30,ebit_margin_ttm,,0.0795009478445875,tolerancia_relativa
+BR_CVM_025704,2025-09-30,ebit_margin_ttm,,0.07563272174319186,tolerancia_relativa
 BR_CVM_002453,2021-09-30,net_margin_ttm,,0.13363160732895274,cemig
 BR_CVM_003549,2021-03-31,net_margin_ttm,-4.4649213457342976,-5.213333333333333,escala
 BR_CVM_003549,2021-06-30,net_margin_ttm,-4.466052158273381,,controladores+escala
@@ -3747,6 +4006,10 @@ BR_CVM_004146,2016-09-30,net_margin_ttm,,-0.27339586867578086,tolerancia_relativ
 BR_CVM_004146,2017-03-31,net_margin_ttm,,-0.18467658438232248,tolerancia_relativa
 BR_CVM_004146,2017-06-30,net_margin_ttm,,-0.16061363221210304,tolerancia_relativa
 BR_CVM_004146,2026-06-30,net_margin_ttm,,0.07721743125659815,controladores+tolerancia_relativa
+BR_CVM_004693,2014-06-30,net_margin_ttm,,0.06531035644518263,tolerancia_relativa
+BR_CVM_004693,2016-06-30,net_margin_ttm,,0.06985834575686584,tolerancia_relativa
+BR_CVM_004693,2016-09-30,net_margin_ttm,,0.12471148442517663,tolerancia_relativa
+BR_CVM_004693,2017-03-31,net_margin_ttm,,0.09464410280070966,tolerancia_relativa
 BR_CVM_005258,2016-06-30,net_margin_ttm,,0.04067203342740434,escopo_operando
 BR_CVM_005258,2022-06-30,net_margin_ttm,,0.03189993827510788,tolerancia_relativa
 BR_CVM_005258,2022-09-30,net_margin_ttm,,0.03259401808939561,tolerancia_relativa
@@ -3760,6 +4023,7 @@ BR_CVM_007811,2019-09-30,net_margin_ttm,-28.73841534641975,-7.155984000390235,es
 BR_CVM_007811,2020-03-31,net_margin_ttm,-2.4008433436674452,-2.1854785478547853,escala
 BR_CVM_007811,2020-06-30,net_margin_ttm,-2.3811792402347156,-1.1588637439204483,escala
 BR_CVM_007811,2020-09-30,net_margin_ttm,-2.4947469405851277,-1.1809331359602748,derivada:escala
+BR_CVM_014133,2011-09-30,net_margin_ttm,,0.03716798802641996,tolerancia_relativa
 BR_CVM_014133,2012-03-31,net_margin_ttm,,-0.07986905009353565,tolerancia_relativa
 BR_CVM_014133,2012-06-30,net_margin_ttm,,-0.11350543543760697,tolerancia_relativa
 BR_CVM_014133,2014-06-30,net_margin_ttm,,-0.09940675740394568,tolerancia_relativa
@@ -3787,6 +4051,9 @@ BR_CVM_020990,2012-03-31,net_margin_ttm,,-0.031010677869677476,tolerancia_relati
 BR_CVM_020990,2012-06-30,net_margin_ttm,,-0.03518936395139919,tolerancia_relativa
 BR_CVM_021393,2025-03-31,net_margin_ttm,,1.0176566993413525,tolerancia_relativa
 BR_CVM_021393,2025-06-30,net_margin_ttm,,1.1493553440173514,tolerancia_relativa
+BR_CVM_022012,2011-06-30,net_margin_ttm,,0.16875973337298858,mills_consistencia
+BR_CVM_022012,2011-09-30,net_margin_ttm,,0.1452597399544599,tolerancia_relativa
+BR_CVM_022012,2012-03-31,net_margin_ttm,,0.14030071077091308,tolerancia_relativa
 BR_CVM_023426,2023-06-30,net_margin_ttm,,0.04639363715082903,escala+tolerancia_relativa
 BR_CVM_023426,2023-09-30,net_margin_ttm,,0.06706234656163164,escala+tolerancia_relativa
 BR_CVM_023426,2024-03-31,net_margin_ttm,,0.18164865449658926,controladores+escala+tolerancia_relativa
@@ -3797,7 +4064,10 @@ BR_CVM_023426,2025-06-30,net_margin_ttm,0.18163730165395306,0.09551902137633951,
 BR_CVM_023426,2025-09-30,net_margin_ttm,,0.0729406517416361,controladores+escala
 BR_CVM_023426,2026-03-31,net_margin_ttm,,0.0034462291888162737,controladores+escala
 BR_CVM_023426,2026-06-30,net_margin_ttm,0.017810011252844756,0.009132306783532433,controladores+escala
-BR_CVM_024228,2024-02-29,net_margin_ttm,,0.03204198318400568,camil
+BR_CVM_024228,2023-11-30,net_margin_ttm,,0.024336954728886192,tolerancia_relativa
+BR_CVM_024228,2024-02-29,net_margin_ttm,,0.03204198318400568,camil+tolerancia_relativa
+BR_CVM_024228,2024-05-31,net_margin_ttm,,0.03260794696135057,camil+tolerancia_relativa
+BR_CVM_024228,2024-08-31,net_margin_ttm,,0.03771710227663119,camil+tolerancia_relativa
 BR_CVM_025089,2022-03-31,net_margin_ttm,,0.03064932736529509,controladores+escopo_operando
 BR_CVM_003549,2021-03-31,revenue_ttm_yoy,-0.4790411102304506,,escala
 BR_CVM_003549,2021-06-30,revenue_ttm_yoy,0.3148176100628931,,escala
@@ -3820,6 +4090,8 @@ BR_CVM_005258,2023-03-31,revenue_ttm_yoy,,0.21407569209707747,tolerancia_relativ
 BR_CVM_005258,2023-06-30,revenue_ttm_yoy,,0.20166139770432528,tolerancia_relativa
 BR_CVM_005258,2023-09-30,revenue_ttm_yoy,,0.18699748395242283,tolerancia_relativa
 BR_CVM_005258,2024-03-31,revenue_ttm_yoy,,0.15464192632055318,tolerancia_relativa
+BR_CVM_007811,2012-09-30,revenue_ttm_yoy,,0.46828511323763305,tolerancia_relativa
+BR_CVM_007811,2013-03-31,revenue_ttm_yoy,,-0.06602392212067011,tolerancia_relativa
 BR_CVM_007811,2021-03-31,revenue_ttm_yoy,,-0.8971359847849192,base_contabil:escala
 BR_CVM_007811,2021-06-30,revenue_ttm_yoy,,-1.0148246979467794,base_contabil:escala
 BR_CVM_007811,2021-09-30,revenue_ttm_yoy,,-1.083139484793659,base_contabil:escala
@@ -3840,6 +4112,7 @@ BR_CVM_020044,2026-03-31,revenue_ttm_yoy,,0.10536203955048108,tolerancia_relativ
 BR_CVM_020125,2021-06-30,revenue_ttm_yoy,,-0.006968330679977436,escala
 BR_CVM_020125,2022-06-30,revenue_ttm_yoy,,0.03717494006981341,escala
 BR_CVM_020125,2026-03-31,revenue_ttm_yoy,,0.05729164641383354,tolerancia_relativa
+BR_CVM_022012,2012-03-31,revenue_ttm_yoy,,0.26274873958137357,tolerancia_relativa
 BR_CVM_022691,2017-12-31,revenue_ttm_yoy,,0.45036927895865186,escopo_operando
 BR_CVM_022691,2018-03-31,revenue_ttm_yoy,,0.6618173406407923,escopo_operando
 BR_CVM_022691,2018-06-30,revenue_ttm_yoy,,1.113587577497959,escopo_operando
@@ -3854,7 +4127,13 @@ BR_CVM_023426,2025-06-30,revenue_ttm_yoy,,0.6246332519386296,escala
 BR_CVM_023426,2025-09-30,revenue_ttm_yoy,,0.7866338316807675,escala
 BR_CVM_023426,2026-03-31,revenue_ttm_yoy,,0.4864321286269737,escala
 BR_CVM_023426,2026-06-30,revenue_ttm_yoy,0.5150939477076097,0.39613404108975564,escala
-BR_CVM_024228,2024-02-29,revenue_ttm_yoy,,0.10231348074682955,camil
+BR_CVM_024228,2023-11-30,revenue_ttm_yoy,,0.11266512296224189,tolerancia_relativa
+BR_CVM_024228,2024-02-29,revenue_ttm_yoy,,0.10231348074682955,camil+tolerancia_relativa
+BR_CVM_024228,2024-05-31,revenue_ttm_yoy,,0.09896328834576298,camil+tolerancia_relativa
+BR_CVM_024228,2024-08-31,revenue_ttm_yoy,,0.10935831746292748,camil+tolerancia_relativa
+BR_CVM_024228,2024-11-30,revenue_ttm_yoy,,0.07809231941957574,camil+tolerancia_relativa
+BR_CVM_024228,2025-05-31,revenue_ttm_yoy,,0.04803461928217067,camil+tolerancia_relativa
+BR_CVM_024228,2025-08-31,revenue_ttm_yoy,,-0.006609822212520804,camil+tolerancia_relativa
 BR_CVM_024929,2020-12-31,revenue_ttm_yoy,,-0.00629457206957579,escopo_operando
 BR_CVM_024929,2022-12-31,revenue_ttm_yoy,,0.19231192865089858,escopo_operando
 BR_CVM_024929,2023-03-31,revenue_ttm_yoy,,0.2167635523064811,escopo_operando
@@ -3878,11 +4157,15 @@ BR_CVM_003549,2022-09-30,roa_ttm,-23.906329923273656,,controladores+escala
 BR_CVM_003549,2023-03-31,roa_ttm,-13.144101071075616,,controladores+escala
 BR_CVM_003549,2023-06-30,roa_ttm,-13.154259442409986,,controladores+escala
 BR_CVM_003549,2023-09-30,roa_ttm,-13.159144385026737,,controladores+escala
-BR_CVM_003549,2024-03-31,roa_ttm,-1.0408106259812562,,controladores+escala
+BR_CVM_003549,2024-03-31,roa_ttm,-1.0408106259812562,0.5757409387310852,controladores+escala+tolerancia_relativa
 BR_CVM_003549,2025-09-30,roa_ttm,-3.6177209146894542,,controladores+escala
 BR_CVM_003549,2026-03-31,roa_ttm,-5.260690983598818,,controladores+escala
 BR_CVM_003549,2026-06-30,roa_ttm,-5.276240634265092,,controladores+escala
 BR_CVM_004146,2026-06-30,roa_ttm,,0.08020311168931096,controladores+tolerancia_relativa
+BR_CVM_004693,2014-06-30,roa_ttm,,0.0644778227100584,tolerancia_relativa
+BR_CVM_004693,2016-06-30,roa_ttm,,0.06857718343255613,tolerancia_relativa
+BR_CVM_004693,2016-09-30,roa_ttm,,0.12355771859791108,tolerancia_relativa
+BR_CVM_004693,2017-03-31,roa_ttm,,0.08908466041352427,tolerancia_relativa
 BR_CVM_005258,2011-12-31,roa_ttm,,0.03361976232820867,escopo_operando
 BR_CVM_005258,2015-12-31,roa_ttm,,0.07767854795513283,escopo_operando
 BR_CVM_005258,2023-09-30,roa_ttm,,0.061088217149082864,tolerancia_relativa
@@ -3946,6 +4229,7 @@ BR_CVM_020125,2022-06-30,asset_turnover_ttm,,0.9103309585219684,escala
 BR_CVM_020125,2026-03-31,asset_turnover_ttm,,1.1223738208236778,tolerancia_relativa
 BR_CVM_021393,2025-03-31,asset_turnover_ttm,,0.03848930174986536,tolerancia_relativa
 BR_CVM_021393,2025-06-30,asset_turnover_ttm,,0.03885470160499788,tolerancia_relativa
+BR_CVM_022012,2012-03-31,asset_turnover_ttm,,0.6466787882109291,tolerancia_relativa
 BR_CVM_023426,2023-06-30,asset_turnover_ttm,,0.2022102335330079,escala
 BR_CVM_023426,2023-09-30,asset_turnover_ttm,,0.2076593851147255,escala
 BR_CVM_023426,2024-03-31,asset_turnover_ttm,,0.22304516622705114,escala
@@ -3956,9 +4240,16 @@ BR_CVM_023426,2025-06-30,asset_turnover_ttm,276.4041934268394,0.3473608553569325
 BR_CVM_023426,2025-09-30,asset_turnover_ttm,,0.39893071302896643,escala
 BR_CVM_023426,2026-03-31,asset_turnover_ttm,,0.40948003817432105,escala
 BR_CVM_023426,2026-06-30,asset_turnover_ttm,383.8123106173393,0.44447025412133895,escala
-BR_CVM_024228,2024-02-29,asset_turnover_ttm,,1.1343091958710454,camil
+BR_CVM_024228,2023-11-30,asset_turnover_ttm,,1.1731411366552276,tolerancia_relativa
+BR_CVM_024228,2024-02-29,asset_turnover_ttm,,1.1343091958710454,camil+tolerancia_relativa
+BR_CVM_024228,2024-05-31,asset_turnover_ttm,,1.0649588053541115,camil+tolerancia_relativa
+BR_CVM_024228,2024-08-31,asset_turnover_ttm,,1.0476512871394823,camil+tolerancia_relativa
 BR_CVM_002453,2021-09-30,roe_total_ttm,,0.2194893977566328,cemig
 BR_CVM_004146,2026-06-30,roe_total_ttm,,0.9148331065274231,controladores+tolerancia_relativa
+BR_CVM_004693,2014-06-30,roe_total_ttm,,0.20039082513069065,tolerancia_relativa
+BR_CVM_004693,2016-06-30,roe_total_ttm,,0.2090386259423331,tolerancia_relativa
+BR_CVM_004693,2016-09-30,roe_total_ttm,,0.4027498703655691,tolerancia_relativa
+BR_CVM_004693,2017-03-31,roe_total_ttm,,0.2546102015485549,tolerancia_relativa
 BR_CVM_005258,2011-12-31,roe_total_ttm,,0.049072234320347484,escopo_operando
 BR_CVM_005258,2015-12-31,roe_total_ttm,,0.13289112556673352,escopo_operando
 BR_CVM_005258,2023-09-30,roe_total_ttm,,0.2011826950149075,tolerancia_relativa
@@ -4024,6 +4315,9 @@ BR_CVM_023426,2026-03-31,cfo_assets_ttm,,0.01410903435168327,escala
 BR_CVM_023426,2026-06-30,cfo_assets_ttm,-31.14191366028672,0.0029450828995575885,escala
 BR_CVM_024228,2024-02-29,cfo_assets_ttm,,0.05594628832049869,camil
 BR_CVM_004146,2026-06-30,ebit_ttm_yoy,,-0.21938791016198803,tolerancia_relativa
+BR_CVM_004693,2016-06-30,ebit_ttm_yoy,,0.6757157491777646,tolerancia_relativa
+BR_CVM_004693,2016-09-30,ebit_ttm_yoy,,0.6489044438419639,tolerancia_relativa
+BR_CVM_004693,2017-03-31,ebit_ttm_yoy,,-0.17943764070957544,tolerancia_relativa
 BR_CVM_005258,2011-12-31,ebit_ttm_yoy,,-0.3019601305583828,escopo_operando
 BR_CVM_005258,2015-12-31,ebit_ttm_yoy,,0.4612431257567138,escopo_operando
 BR_CVM_005258,2022-06-30,ebit_ttm_yoy,,0.17860129216767187,tolerancia_relativa
@@ -4036,6 +4330,7 @@ BR_CVM_005258,2024-06-30,ebit_ttm_yoy,,0.09672705858629838,tolerancia_relativa
 BR_CVM_005258,2024-09-30,ebit_ttm_yoy,,0.1310858067265964,tolerancia_relativa
 BR_CVM_005258,2025-03-31,ebit_ttm_yoy,,0.05932886695847963,tolerancia_relativa
 BR_CVM_005258,2025-06-30,ebit_ttm_yoy,,0.0828449023816526,tolerancia_relativa
+BR_CVM_014133,2012-09-30,ebit_ttm_yoy,,-3.146811890174722,tolerancia_relativa
 BR_CVM_014133,2015-03-31,ebit_ttm_yoy,,-257.2352941176471,tolerancia_relativa
 BR_CVM_014443,2025-03-31,ebit_ttm_yoy,,1.523187145702814,escopo_operando
 BR_CVM_019925,2012-03-31,ebit_ttm_yoy,,0.18751874012020864,tolerancia_relativa
@@ -4046,6 +4341,7 @@ BR_CVM_020044,2025-06-30,ebit_ttm_yoy,,-0.01269409847964234,escopo_operando
 BR_CVM_020044,2025-09-30,ebit_ttm_yoy,,-0.03894171334381343,escopo_operando
 BR_CVM_020125,2021-06-30,ebit_ttm_yoy,,0.1637751624072845,escala
 BR_CVM_020125,2022-06-30,ebit_ttm_yoy,,0.0982373181167544,escala
+BR_CVM_022012,2012-03-31,ebit_ttm_yoy,,0.24082812707696397,tolerancia_relativa
 BR_CVM_022691,2017-12-31,ebit_ttm_yoy,,0.48871445202062197,escopo_operando
 BR_CVM_022691,2018-03-31,ebit_ttm_yoy,,0.6526271197319606,escopo_operando
 BR_CVM_022691,2018-06-30,ebit_ttm_yoy,,1.1525391129783564,escopo_operando
@@ -4060,6 +4356,7 @@ BR_CVM_023426,2025-09-30,ebit_ttm_yoy,,-0.0957875376932256,escala+tolerancia_rel
 BR_CVM_023426,2026-03-31,ebit_ttm_yoy,,-0.3583275373975067,escala+tolerancia_relativa
 BR_CVM_023426,2026-06-30,ebit_ttm_yoy,-0.4861592003377431,-0.3743309003537367,escala+tolerancia_relativa
 BR_CVM_024228,2024-02-29,ebit_ttm_yoy,,-0.04912596895833698,camil
+BR_CVM_024252,2019-03-31,ebit_ttm_yoy,,0.4842914486490256,tolerancia_relativa
 BR_CVM_024929,2020-12-31,ebit_ttm_yoy,,-0.3862951189946716,escopo_operando
 BR_CVM_024929,2022-12-31,ebit_ttm_yoy,,-0.1587087540012316,escopo_operando
 BR_CVM_024929,2023-03-31,ebit_ttm_yoy,,-0.1591079084334127,escopo_operando
@@ -4072,7 +4369,12 @@ BR_CVM_025089,2023-03-31,ebit_ttm_yoy,,-0.11694946177704799,escopo_operando
 BR_CVM_025704,2022-12-31,ebit_ttm_yoy,,0.3038731188357577,escopo_operando
 BR_CVM_025704,2023-03-31,ebit_ttm_yoy,,0.3428623222674107,escopo_operando
 BR_CVM_025704,2024-03-31,ebit_ttm_yoy,,0.5587196046364493,escopo_operando
+BR_CVM_025704,2025-06-30,ebit_ttm_yoy,,-0.3487497467414061,tolerancia_relativa
+BR_CVM_025704,2025-09-30,ebit_ttm_yoy,,-0.03742467835622387,tolerancia_relativa
 BR_CVM_004146,2026-06-30,net_income_total_ttm_yoy,,-0.4958925577358936,controladores+tolerancia_relativa
+BR_CVM_004693,2014-06-30,net_income_total_ttm_yoy,,0.5409664598005718,tolerancia_relativa
+BR_CVM_004693,2015-06-30,net_income_total_ttm_yoy,,-1.0451604144983937,tolerancia_relativa
+BR_CVM_004693,2017-03-31,net_income_total_ttm_yoy,,0.6390963139120095,tolerancia_relativa
 BR_CVM_005258,2011-12-31,net_income_total_ttm_yoy,,-0.22826489917429646,escopo_operando
 BR_CVM_005258,2015-12-31,net_income_total_ttm_yoy,,0.5348079824379138,escopo_operando
 BR_CVM_005258,2023-09-30,net_income_total_ttm_yoy,,0.21463960771459198,tolerancia_relativa
@@ -4081,6 +4383,7 @@ BR_CVM_005258,2024-06-30,net_income_total_ttm_yoy,,0.018610239636873374,toleranc
 BR_CVM_005258,2024-09-30,net_income_total_ttm_yoy,,0.03858451422679172,tolerancia_relativa
 BR_CVM_005258,2025-03-31,net_income_total_ttm_yoy,,0.0928842272502644,tolerancia_relativa
 BR_CVM_005258,2025-06-30,net_income_total_ttm_yoy,,0.15843495421209414,tolerancia_relativa
+BR_CVM_014133,2012-09-30,net_income_total_ttm_yoy,,-5.264954770936679,tolerancia_relativa
 BR_CVM_014443,2025-03-31,net_income_total_ttm_yoy,,1.8442935825896887,controladores+escopo_operando
 BR_CVM_019925,2012-03-31,net_income_total_ttm_yoy,,-0.07944274075952958,tolerancia_relativa
 BR_CVM_019925,2012-06-30,net_income_total_ttm_yoy,,-0.025022263462388762,tolerancia_relativa
@@ -4104,6 +4407,7 @@ BR_CVM_023426,2025-09-30,net_income_total_ttm_yoy,,-0.16592650149514054,controla
 BR_CVM_023426,2026-03-31,net_income_total_ttm_yoy,,-0.9418027474135314,controladores+escala
 BR_CVM_023426,2026-06-30,net_income_total_ttm_yoy,-0.8514410860980645,-0.8665195246930918,controladores+escala
 BR_CVM_024228,2024-02-29,net_income_total_ttm_yoy,,0.019161172119745308,camil
+BR_CVM_024252,2019-03-31,net_income_total_ttm_yoy,,0.028611233485547262,tolerancia_relativa
 BR_CVM_024929,2020-12-31,net_income_total_ttm_yoy,,-0.5223801488124074,escopo_operando
 BR_CVM_024929,2022-12-31,net_income_total_ttm_yoy,,-0.43501633654292915,controladores+escopo_operando
 BR_CVM_024929,2023-03-31,net_income_total_ttm_yoy,,-0.4562487644418518,controladores+escopo_operando
@@ -4137,7 +4441,7 @@ BR_CVM_020044,2025-03-31,cfo_ttm_yoy,,0.009657628117274858,escopo_operando
 BR_CVM_020044,2025-06-30,cfo_ttm_yoy,,0.028436970571625777,escopo_operando
 BR_CVM_020044,2025-09-30,cfo_ttm_yoy,,0.18890756302521008,escopo_operando
 BR_CVM_020125,2022-06-30,cfo_ttm_yoy,,0.07603132599939853,escala
-BR_CVM_020125,2023-06-30,cfo_ttm_yoy,,-0.443185124684142,base_contabil:escala
+BR_CVM_020125,2023-06-30,cfo_ttm_yoy,,-0.443185124684142,trilha_cita_corrigida:escala
 BR_CVM_022691,2019-03-31,cfo_ttm_yoy,,-2.976609828323688,escopo_operando
 BR_CVM_023426,2023-06-30,cfo_ttm_yoy,,2.136019539507513,escala
 BR_CVM_023426,2023-09-30,cfo_ttm_yoy,,1.952800385354044,escala
@@ -4158,6 +4462,7 @@ BR_CVM_020044,2024-06-30,revenue_quarter_yoy_same_doc,,0.09619963511549522,escop
 BR_CVM_020044,2024-09-30,revenue_quarter_yoy_same_doc,,0.06394118891474508,escopo_operando
 BR_CVM_020125,2021-06-30,revenue_quarter_yoy_same_doc,,0.04999099219785753,escala
 BR_CVM_021393,2024-03-31,revenue_quarter_yoy_same_doc,,1.19468560905025,escopo_operando
+BR_CVM_022012,2011-06-30,revenue_quarter_yoy_same_doc,,0.2480900040370802,mills_consistencia
 BR_CVM_022691,2017-06-30,revenue_quarter_yoy_same_doc,,0.37528880432396267,escopo_operando
 BR_CVM_022691,2017-09-30,revenue_quarter_yoy_same_doc,,0.512272752061158,escopo_operando
 BR_CVM_022691,2018-03-31,revenue_quarter_yoy_same_doc,,1.0388576002186412,escopo_operando
@@ -4182,6 +4487,7 @@ BR_CVM_020044,2024-06-30,revenue_ytd_yoy_same_doc,,0.07180070023417418,escopo_op
 BR_CVM_020044,2024-09-30,revenue_ytd_yoy_same_doc,,0.06915892587852138,escopo_operando
 BR_CVM_020125,2021-06-30,revenue_ytd_yoy_same_doc,,0.020255174433008265,escala
 BR_CVM_021393,2024-03-31,revenue_ytd_yoy_same_doc,,1.19468560905025,escopo_operando
+BR_CVM_022012,2011-06-30,revenue_ytd_yoy_same_doc,,0.2514607797849149,mills_consistencia
 BR_CVM_022691,2017-06-30,revenue_ytd_yoy_same_doc,,0.28520703234416966,escopo_operando
 BR_CVM_022691,2017-09-30,revenue_ytd_yoy_same_doc,,0.36614809853442504,escopo_operando
 BR_CVM_022691,2017-12-31,revenue_ytd_yoy_same_doc,,0.45036927895865186,escopo_operando
@@ -4211,6 +4517,7 @@ BR_CVM_020044,2024-06-30,ebit_quarter_yoy_same_doc,,0.20756646216768918,escopo_o
 BR_CVM_020044,2024-09-30,ebit_quarter_yoy_same_doc,,0.04965986394557823,escopo_operando
 BR_CVM_020125,2021-06-30,ebit_quarter_yoy_same_doc,,-0.29155356483300016,escala
 BR_CVM_021393,2024-03-31,ebit_quarter_yoy_same_doc,,0.4310150799009678,escopo_operando
+BR_CVM_022012,2011-06-30,ebit_quarter_yoy_same_doc,,0.02133848198390211,mills_consistencia
 BR_CVM_022691,2017-06-30,ebit_quarter_yoy_same_doc,,0.28368014587579105,escopo_operando
 BR_CVM_022691,2017-09-30,ebit_quarter_yoy_same_doc,,0.7393191268191268,escopo_operando
 BR_CVM_022691,2018-03-31,ebit_quarter_yoy_same_doc,,0.8083559309831777,escopo_operando
@@ -4234,6 +4541,7 @@ BR_CVM_020044,2024-06-30,ebit_ytd_yoy_same_doc,,0.2194494609533191,escopo_operan
 BR_CVM_020044,2024-09-30,ebit_ytd_yoy_same_doc,,0.1582583528807665,escopo_operando
 BR_CVM_020125,2021-06-30,ebit_ytd_yoy_same_doc,,0.00258680260344497,escala
 BR_CVM_021393,2024-03-31,ebit_ytd_yoy_same_doc,,0.4310150799009678,escopo_operando
+BR_CVM_022012,2011-06-30,ebit_ytd_yoy_same_doc,,0.05220600206219135,mills_consistencia
 BR_CVM_022691,2017-06-30,ebit_ytd_yoy_same_doc,,0.21844085509395963,escopo_operando
 BR_CVM_022691,2017-09-30,ebit_ytd_yoy_same_doc,,0.39743681343216936,escopo_operando
 BR_CVM_022691,2017-12-31,ebit_ytd_yoy_same_doc,,0.48871445202062197,escopo_operando
@@ -4263,6 +4571,7 @@ BR_CVM_020044,2024-06-30,net_income_total_quarter_yoy_same_doc,,0.09616792775201
 BR_CVM_020044,2024-09-30,net_income_total_quarter_yoy_same_doc,,-0.0652036294576915,controladores+escopo_operando
 BR_CVM_020125,2021-06-30,net_income_total_quarter_yoy_same_doc,,-0.2440795324060884,escala
 BR_CVM_021393,2024-03-31,net_income_total_quarter_yoy_same_doc,,-0.006268738075769964,escopo_operando
+BR_CVM_022012,2011-06-30,net_income_total_quarter_yoy_same_doc,,-0.13525014376078207,mills_consistencia
 BR_CVM_022691,2017-06-30,net_income_total_quarter_yoy_same_doc,,0.3019266297176036,escopo_operando
 BR_CVM_022691,2017-09-30,net_income_total_quarter_yoy_same_doc,,0.8982311908320877,escopo_operando
 BR_CVM_022691,2018-03-31,net_income_total_quarter_yoy_same_doc,,0.4668863526764186,escopo_operando
@@ -4284,6 +4593,7 @@ BR_CVM_020044,2024-03-31,net_income_total_ytd_yoy_same_doc,,0.19954457700113856,
 BR_CVM_020044,2024-06-30,net_income_total_ytd_yoy_same_doc,,0.1474954529813695,controladores+escopo_operando
 BR_CVM_020044,2024-09-30,net_income_total_ytd_yoy_same_doc,,0.06916636895978627,controladores+escopo_operando
 BR_CVM_021393,2024-03-31,net_income_total_ytd_yoy_same_doc,,-0.006268738075769964,escopo_operando
+BR_CVM_022012,2011-06-30,net_income_total_ytd_yoy_same_doc,,-0.000268054593785601,mills_consistencia
 BR_CVM_022691,2017-06-30,net_income_total_ytd_yoy_same_doc,,0.7052438465066504,escopo_operando
 BR_CVM_022691,2017-09-30,net_income_total_ytd_yoy_same_doc,,0.778635717669351,escopo_operando
 BR_CVM_022691,2017-12-31,net_income_total_ytd_yoy_same_doc,,1.0963088525270697,escopo_operando
@@ -4312,6 +4622,7 @@ BR_CVM_020044,2024-03-31,cfo_ytd_yoy_same_doc,,0.10773879195361624,escopo_operan
 BR_CVM_020044,2024-06-30,cfo_ytd_yoy_same_doc,,0.09711704889658157,escopo_operando
 BR_CVM_020044,2024-09-30,cfo_ytd_yoy_same_doc,,0.021065519467995,escopo_operando
 BR_CVM_020125,2021-06-30,cfo_ytd_yoy_same_doc,,9.620936739382635,escala
+BR_CVM_022012,2011-06-30,cfo_ytd_yoy_same_doc,,0.64830078507468,mills_consistencia
 BR_CVM_022691,2018-03-31,cfo_ytd_yoy_same_doc,,-0.8588824245704235,escopo_operando
 BR_CVM_023426,2023-06-30,cfo_ytd_yoy_same_doc,,66.53848405033655,escala
 BR_CVM_023426,2023-09-30,cfo_ytd_yoy_same_doc,,4.38462186431255,escala
@@ -4321,3 +4632,6 @@ BR_CVM_023426,2025-03-31,cfo_ytd_yoy_same_doc,,-3.521886224767055,escala
 BR_CVM_023426,2025-09-30,cfo_ytd_yoy_same_doc,,-4.096234236363716,escala
 BR_CVM_025089,2022-03-31,cfo_ytd_yoy_same_doc,,-1.9584576339106816,escopo_operando
 BR_CVM_025089,2022-06-30,cfo_ytd_yoy_same_doc,,-0.5831184056271981,escopo_operando
+BR_CVM_022012,2011-06-30,source_consolidated,True,False,derivada:mills_consistencia
+BR_CVM_022012,2011-06-30,scope_inherited,False,True,derivada:mills_consistencia
+BR_CVM_022012,2011-06-30,scope_reason,consolidated_present_at_period,individual_for_series_consistency_immaterial_consolidated_difference,derivada:mills_consistencia

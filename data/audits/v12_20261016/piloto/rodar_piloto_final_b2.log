@@ -1,0 +1,13 @@
+[2026-10-17T05:50:37-03:00] início restated_B2
+basic 10 / 26
+basic 20 / 26
+basic 26 / 26
+legacy 10 / 26
+legacy 20 / 26
+legacy 26 / 26
+current 10 / 26
+current 20 / 26
+current 26 / 26
+{"stages": [{"stage": "basic", "companies": 26, "reused": 0, "recomputed": 26, "sha256": "c26e142275387dab756650575b7ca344755da8d36432dfe53e651affcd73e48b"}, {"stage": "legacy", "companies": 26, "reused": 0, "recomputed": 26, "sha256": "f7b19ccb9bc12c1071fe375835811cd4e22cf188c259da0487f8df52431d5348"}, {"stage": "current", "companies": 26, "reused": 0, "recomputed": 26, "sha256": "6d28eb219b8ebb9653ff8d356290463d02a8d976cc31c67c374c600673ce11a7"}], "integration": {"observations": 1446, "variables": 146, "rows": 211116}}
+[2026-10-17T05:59:44-03:00] fim restated_B2
+[2026-10-17T05:59:44-03:00] piloto concluído

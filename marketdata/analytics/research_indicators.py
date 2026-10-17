@@ -263,6 +263,10 @@ class ResearchIndicators(AdvancedIndicators):
                 a,b,c=candidates
                 if substituted[1] and not substituted[0]:
                     continue  # v12 operand scope: the individual-equivalent DFC does not confirm or block the consolidated DVA
+                if substituted[0] and not substituted[1] and a is not None and b is not None and abs(a-b)>self.comparison_limit(candidate_cells[:2]):
+                    # v12 operand scope: the individual-equivalent DVA is contradicted by the consolidated DFC; the DVA result
+                    # falls, but this is not a known source divergence that would also block a consolidated-only estimate
+                    return unavailable('scope_operand_DVA_contradicted_by_consolidated_DFC',[dda,dfc,rou])
                 if a is not None and b is not None and abs(a-b)>self.comparison_limit(candidate_cells[:2]) and (c is None or abs(a-b-c)>self.comparison_limit(candidate_cells)):
                     return unavailable('known_YTD_DVA_DFC_scope_divergence',[dda,dfc,rou])
             comparison='DFC_temporal_series_incomplete_DVA_primary_validated'
