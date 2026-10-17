@@ -1,5 +1,7 @@
 # Pendências para a próxima versão (registradas em 16/10/2026)
 
+> **Situação em 17/10/2026:** a v12 executou o pacote das seções 1 a 3. O que foi feito e o que fica aberto está na [seção 4](#4-situação-depois-da-v12-17102026).
+
 Itens guardados para serem executados juntos, numa só versão nova do painel e da base, por decisão do pesquisador em 16/10/2026. Nada aqui foi aplicado. A base vigente continua a [v11.4](../../data/exports/mestrado_didatico_v11_4_20261016/LEIA_ME_BASE_DIDATICA_V11_4.md).
 
 ## 1. Da revisão de desempenho e qualidade (16/10/2026)
@@ -88,3 +90,51 @@ Entram todos numa só versão nova do painel e da base, a ser planejada antes da
 - as coletas novas (COTAHIST e Yahoo das 75, fatores do NEFIN posteriores a 03/07/2026);
 - a ordem das rodadas (motor e painel, formação, base);
 - as travas contra a v11.4, com a diferença de amostra explicada por causa.
+
+## 4. Situação depois da v12 (17/10/2026)
+
+Registro da execução: [v12](../../data/audits/v12_20261016/LEIA_ME.md); entregas: [painel](../../data/exports/v12_20261017/LEIA_ME_V12.md), [formação](../../data/audits/formacao_v12_20261017/LEIA_ME.md) e [base](../../data/exports/mestrado_didatico_v12_20261017/LEIA_ME_BASE_DIDATICA_V12.md).
+
+**Feito na v12:**
+- **Correções do painel:**
+  - escala: 59 linhas de escala suspeita explicadas, 3 delas ainda com erro (ver abaixo);
+  - lucro dos controladores;
+  - dicionário completo;
+  - B2 (`return_crosscheck`);
+  - B6 (portão no `release-panel`);
+  - `csv_outputs`;
+  - trilha determinística, com a evidência por verificação;
+  - integração a partir das partições por companhia.
+- **Mercado:** valor de mercado, B/M, momento, beta e retornos ajustados por CAPM e FF3, como regressoras e dependentes alternativas.
+- **Pendências de retorno:**
+  - Eletropaulo 2018 corrigida;
+  - as 16 do FF3, com a Contax corrigida na formação;
+  - as 149 janelas testadas, e mais 358 nunca testadas;
+  - as 10 do E03 confirmadas por fonte primária;
+  - a marca da Fictor;
+  - as três sensibilidades.
+- **Motor:** escopo por operando (com a Mills) e as tarefas do E07: rota fiscal, tolerância de 0,5%, Camil, Cemig e datação E2.
+- **Comparabilidade:** curadoria dos 56 saltos de ativo, com 8 quebras documentadas.
+- **Universo:** sem o requisito de 5 anos, com 59 companhias novas.
+- **Documentação:** variantes, lacunas, LEIA_ME da pesquisa e as notas dos temas E16 e E17.
+
+**Fica aberto, com o motivo:**
+- **Sergen (BR_CVM_010596), ITR de 2012:** erro de escala de cerca de 1000 vezes sem regra. A companhia nunca tem papel líquido, então não há efeito na base. A regra exige uma nova rodada contábil.
+- **Contax 31/12/2019:** a correção está na formação, mas a linha fica fora da base. A janela termina no código sucessor, e a base só aceita isso nas correções de sucessão ou de OPA. Pede um tipo de correção de sucessão com direito de subscrição.
+- **Somos (ABRE11 → ABRE3) e Sinqia (SNSL3M → SNSL3):** pedem mudar a linhagem dos candidatos de companhias antigas; seriam até +5 e +2 linhas. Ficaram registradas como sensibilidade ([ff3_conferencias](../../data/audits/formacao_v12_20261017/pendencias/ff3_conferencias/LEIA_ME.md)).
+- **Azul 30/09/2025:** foi mantida a decisão do E09 (só em cenário, a −92,62%). Reverter, pondo a linha na principal com um cenário que a retira, é decisão do pesquisador.
+- **Decisões do pesquisador na curadoria dos saltos:**
+  - mudança de base contábil (IFRS 16, Bradespar 2T11, General Shopping 4T14, IGB 4T14): 20 linhas da base sem alerta, pelo precedente da Jereissati;
+  - OSX 3T21 sem evidência;
+  - a desconsolidação da OGX Maranhão no 1T14 fica fora da faixa triada.
+- **Teste de provento:** a EUCA4 de 30/09/2011 fica `inconclusivo` (+4,7 pp na alternativa), como os 13 casos da v9.
+- **Capitalização do FF3:** 8 pares documento-classe diferem da composição do capital da CVM sem evento registrado. São curadoria do próprio FF3 em classes PN, e o efeito na base não foi medido.
+- **NEFIN:** os fatores vão até 03/07/2026, então 210 janelas de 30/06/2026 não têm retorno ajustado. Atualizar quando o NEFIN publicar.
+- **D1:** 6 linhas da Ambev S.A. e da IMC saem da base pela maturação, consequência da identidade do emissor.
+- **Itens da seção 2 que o pacote não incluiu:**
+  - Rumo 2015–2017 (instrumentos);
+  - manutenção da série B3 (falsas quebras, Fras-le, erros latentes);
+  - pendências do E06 e da Padtec no E05;
+  - regra de predominância para os "Sem Setor Principal";
+  - A7, CI e o exercício do orçamento de memória.
+
