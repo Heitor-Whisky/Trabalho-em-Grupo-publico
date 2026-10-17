@@ -1,0 +1,50 @@
+{
+  "janelas": 11499,
+  "herdadas_da_v11_2": 11293,
+  "refeitas_ou_novas": 206,
+  "refeitas_por_classe": {
+    "concordante": 12,
+    "corrigido_documental": 2,
+    "somente_b3": 192
+  },
+  "novas_sem_linha_na_v11_2": 206,
+  "janelas_para_revisao": 0,
+  "return_cross_check": {
+    "concordante": 8856,
+    "corrigido_documental": 106,
+    "corrigido_para_b3": 116,
+    "divergencia_1_5pp": 133,
+    "divergente_inconclusivo": 1,
+    "saida_opa_dinheiro": 13,
+    "sem_comparacao_b3_quebra": 164,
+    "somente_b3": 2088,
+    "somente_yahoo": 11,
+    "yahoo_confirmado": 11
+  },
+  "teste_provento_aplicado": 149,
+  "provento_repetido_na_janela": {
+    "codigo_duplo": 25,
+    "inconclusivo": 13
+  },
+  "subscricoes_incertas": 5,
+  "inputs": {
+    "data\\audits\\revisao_v11_2_20261005\\alertas\\alertas_janela_v11_2.parquet": "e7af42bf571f6d78471f38204348e3f9ce582cc3ab77c026e7d8b61e691eacba",
+    "data\\audits\\formacao_v11_2_20261005\\resultado\\retornos_formacao.parquet": "005b5e3d1d319906f4a995fdad37360c1aade9b01d2fe8cc3f10f8b30780b427",
+    "data\\audits\\revisao_v11_2_20261005\\retornos\\correcoes_v11_2.parquet": "ed7a959b27ac61d88d3c3792dfd62f91ba158d1c1f58bfaa7852e3721f419c78",
+    "data\\audits\\formacao_v12_20261017\\correcoes_retorno_v12.parquet": "11abc6e0ee55839bb3499ed236828063628fc28ae35486ccb3e4629ad86554ff",
+    "data\\audits\\formacao_v12_20261017\\resultado\\retornos_formacao.parquet": "04bc531edcab59993b46d14ab87b5b7a66eb63615ac0796b9a99de82aedb4bf6",
+    "data\\audits\\formacao_v12_20261017\\pendencias\\provento_repetido_nao_testado\\resultado_teste.parquet": "913c6c99bef8ab67ec3278b1d03e9b765e02882e7d5c7e02087878d1642de431"
+  },
+  "series": [
+    "data\\research\\serie_b3_20261002\\series_b3.parquet",
+    "data\\research\\serie_b3_recuperadas_20261003\\series_b3.parquet",
+    "data\\research\\serie_b3_v11_20261004\\series_b3.parquet",
+    "data\\research\\serie_b3_sucessoes_v11_20261004\\series_b3.parquet",
+    "data\\research\\serie_b3_fictor_v11_20261004\\series_b3.parquet",
+    "data\\research\\serie_b3_smiles_v11_2_20261005\\series_b3.parquet",
+    "data\\research\\serie_b3_v12_20261017\\series_b3.parquet"
+  ],
+  "output_sha256": "a3999271dbc282f323d705d13c0a7ceb04bb5e2d9fdc1c4df5b7134fc4e58edb",
+  "code": "ca556b8a74b7022eef247512fb4d0f9deaffc45a229b37fccae7aa2e88c9bb3c",
+  "modulo": "5f76a8082b2321f509c891d66814cf16e3b665ff43f4ce7cbccb958173cb5396"
+}
