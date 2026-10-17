@@ -32,7 +32,7 @@
     "previous_sample": "../data/exports/mestrado_didatico_v11_4_20261016/base_principal.parquet",
     "window_alerts": "../data/audits/formacao_v12_20261017/alertas/alertas_janela_v12.parquet",
     "documents": "../data/audits/v12_20261016/documents_v12.parquet",
-    "comparability_alerts": "../data/audits/didatico_v12_20261017/comparabilidade/alertas_comparabilidade_v12.csv",
+    "comparability_alerts": "../data/audits/didatico_v12_20261017/comparabilidade/alertas_comparabilidade_v12_com_curadoria.csv",
     "fallback_panel": "../data/audits/formacao_v12_20261017/resultado/demonstracoes_anteriores.parquet",
     "row_flags": "../data/audits/didatico_v12_20261017/marcas_v12.csv",
     "scale_panel": "../data/exports/v12_20261017/painel_fundamentos.parquet",
