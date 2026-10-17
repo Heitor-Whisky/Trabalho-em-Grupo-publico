@@ -1,5 +1,7 @@
 # Próxima etapa depois da v12 (preparação de 17/10/2026)
 
+> **Situação em 17/10/2026:** a v12.1 executou o bloco A. Entregas: [formação v12.1](../../data/audits/formacao_v12_1_20261017/LEIA_ME.md) e [base v12.1](../../data/exports/mestrado_didatico_v12_1_20261017/LEIA_ME_BASE_DIDATICA_V12_1.md), com 9.317 observações de 320 companhias. O que foi feito e o que fica aberto está na [seção 5 das pendências](PENDENCIAS_PROXIMA_VERSAO.md#5-situação-depois-da-v121-17102026). Os blocos B a E continuam como abaixo.
+
 Ponto de partida:
 - **Entrega vigente:** v12 ([painel](../../data/exports/v12_20261017/LEIA_ME_V12.md), [formação](../../data/audits/formacao_v12_20261017/LEIA_ME.md), [base](../../data/exports/mestrado_didatico_v12_20261017/LEIA_ME_BASE_DIDATICA_V12.md)).
 - **Commit:** `df1e2e2` no `master`, sem push. O repositório está limpo.
