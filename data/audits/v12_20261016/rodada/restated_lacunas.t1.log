@@ -1,0 +1,65 @@
+{
+  "contract": "gap-diagnostics-v1",
+  "created_at": "2026-10-17T15:02:14.861702+00:00",
+  "config": {
+    "partitions": "C:\\motor_execucoes\\v12_20261016\\restated\\reintegrado\\partitions",
+    "documents": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v12_20261016\\documents_v12.parquet"
+  },
+  "code_sha256": "1b89bd0cc06a602f40f1acf89f69922875b9a2c18f615c2cefc23debd8b124ab",
+  "causes": [
+    "source_refiled_after_cutoff",
+    "source_first_filed_after_cutoff",
+    "source_window_never_published",
+    "source_document_absent",
+    "source_value_null_or_conflict",
+    "documentary_restriction_reviewed",
+    "account_identity_divergence",
+    "account_label_not_verified",
+    "basis_operand_restated",
+    "basis_restatement_unbridged",
+    "basis_context_unwaived",
+    "basis_incompatible_overlap",
+    "route_disagreement",
+    "dimension_or_scale_mismatch",
+    "scope_transition_blocked",
+    "non_calendar_fiscal_period",
+    "ambiguous_original_documents",
+    "external_break_crossed",
+    "indicator_scope_unresolved",
+    "ratio_undefined_nonpositive_denominator",
+    "unmapped"
+  ],
+  "imputation": false,
+  "files": {
+    "celulas.parquet": {
+      "sha256": "03a6061aed545ee9ca91cc4931d93143115023897728414dddb05dacbca714c7",
+      "rows": 376848
+    },
+    "operandos.parquet": {
+      "sha256": "ccde68892ec5f3762db316155a81adc3580c3f081b41677bc15b7e45de587816",
+      "rows": 166721
+    },
+    "taxonomia.parquet": {
+      "sha256": "6e2bc8fb8476909a621748ea4222456bd357a44fcafc7da8896a808fe61ec1e2",
+      "rows": 1348
+    },
+    "taxonomia.csv": {
+      "sha256": "3820afe54b35409846e95d294af28b62bc9cfdc2d598775c34f47adf86d8ef9b",
+      "rows": 1348
+    },
+    "sinalizacao_painel.parquet": {
+      "sha256": "49fe595c6f065a5e1f6d618dec625f66b65f113ff7944c93f6dd1944af6e8026",
+      "rows": 20936
+    },
+    "resumo.parquet": {
+      "sha256": "67be199ab54764e60695b4fdf1073d3213c787a85a6ca1a6b8358c894900b8a5",
+      "rows": 82
+    },
+    "resumo.csv": {
+      "sha256": "5dccdca8abdb1aed91ff9e3d09209badd1d8bf8f75b6cc474fe32f1506899b34",
+      "rows": 82
+    }
+  },
+  "internal_gaps": 37379,
+  "internal_unmapped": 0
+}

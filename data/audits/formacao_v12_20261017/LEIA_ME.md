@@ -42,7 +42,10 @@ O script é uma cópia adaptada do da v11. A ordem de execução está no docstr
   - A regra é a da v11: COTAHIST à vista, mercado 010, BDI v2, até 01/10/2026.
   - A junção BRIT3 > BRST3 tem ln 0.
 - **Sucessões de liquidez:** as da v11.2, sem acréscimo. Nenhuma companhia nova troca de código entre candidatos.
-- **Correções de retorno:** `correcoes_retorno_v12.parquet` tem 329 linhas, as da v11.2 menos a da Ambev S.A. de 31/03/2014. Essa janela deixa de existir pelo D1 ([correcoes_retiradas_d1.csv](correcoes_retiradas_d1.csv)). As correções das pendências de retorno entram depois, por anexação.
+- **Correções de retorno:** `correcoes_retorno_v12.parquet` tem 330 linhas.
+  - Parte das da v11.2, menos a da Ambev S.A. de 31/03/2014, cuja janela deixa de existir pelo D1 ([correcoes_retiradas_d1.csv](correcoes_retiradas_d1.csv)).
+  - As 10 omissões do E03 ganham a evidência da fonte primária, com os mesmos números.
+  - Entram a Eletropaulo 30/06/2018 (documental, com o direito pelo preço observado) e a Contax 31/12/2019 (documental, no lugar da suspensão do E10). Ver [pendências](#pendências-de-retorno-pendencias).
 
 ## Trava contra a formação v11.2 ([comparar_trava.py](comparar_trava.py), [trava.json](trava.json))
 
@@ -52,6 +55,63 @@ A trava roda a formação com [formacao_v12_trava.json](formacao_v12_trava.json)
   - Em 8 linhas a companhia perde o instrumento (`no_instrument`), porque o ticker da sucessora ainda não tem um ano de liquidez: Ambev S.A. de 31/12/2013 a 30/09/2014, e IMC de 31/03/2015 a 31/12/2015.
   - Nas 97 mudam `occurrence_start` e `predecessor_ticker`: o início passa a ser o do próprio ISIN, sem antecessor.
 - **Base v11.4:** nenhuma linha perde o instrumento, porque as linhas dessas companhias começam em 06/2015 e 03/2016. Nas 82 linhas da base dessas duas companhias só mudam as duas colunas descritivas da linhagem.
+  - Efeito que esta trava não mede: na base v12, 6 dessas linhas (Ambev S.A. em 2015 e IMC em 2016) saem pela maturação. As formações anteriores perdem o instrumento, e a contagem de quatro formações utilizáveis não fecha ([trava_v12.json](../didatico_v12_20261017/trava_v12.json)).
 - **Companhias novas:** não têm linha, porque não estão no painel v11.2.
 
 O script falha em qualquer diferença fora disso.
+
+
+## Formação v12 ([formacao_v12.json](formacao_v12.json), [comparar_formacao_v12.py](comparar_formacao_v12.py), [trava_formacao_v12.json](trava_formacao_v12.json))
+
+A formação v12 roda sobre o painel contábil v12 (`data/exports/v12_20261017`), com os insumos acima e o bloco `market_signals` ligado. O resultado tem **18.299 linhas de 427 companhias**, com 11.362 retornos observados; a v11.2 tinha 11.167. A versão sem correções (`formacao_v12_sem_correcoes.json`) também foi gravada.
+
+**Sinais de mercado** (`marketdata/services/market_signals.py`):
+- momento 12-1;
+- betas CAPM e FF3, de 24 a 60 meses até o mês anterior à formação, com os fatores diários do NEFIN;
+- valor de mercado do mês, da [capitalização congelada do FF3](../../research/ff3_capitalizacao_20261016);
+- retornos ajustados da janela.
+
+Os sinais respeitam os segmentos de ajuste da série B3 e não usam histórico de outro emissor. Números:
+- beta CAPM mediano de 0,99;
+- 210 janelas com `nefin_sem_cobertura`, porque os fatores acabam em 03/07/2026;
+- contra a medição de 16/10, que usava o painel mensal do projeto FF3: correlação de 0,93 nos betas e de 0,995 no retorno ajustado pelo CAPM.
+
+A capitalização do FF3 foi conferida contra a composição do capital da CVM desde 2020 ([sinais](sinais/conferencia_capitalizacao_2020.json)):
+- 12.605 pares documento-classe;
+- 99,2% iguais;
+- 195 diferenças pelos ajustes por evento, fluxo ou conversão do próprio FF3;
+- 8 sem evento registrado, todas curadoria do FF3 em classes PN.
+
+**Trava contra a formação v11.2:**
+- as linhas novas são só das companhias novas (591);
+- nenhuma linha da v11.2 some.
+
+Cada célula diferente tem causa:
+
+| Causa | Células |
+|---|---:|
+| `painel_v12` (a célula é o valor do próprio painel na demonstração selecionada) | 36.833 |
+| Identificação das políticas | 70.832 |
+| D1 | 466 |
+| Correções novas ou trocadas (13 janelas) | 94 |
+| Demonstração selecionada (data da Camil) | 1 |
+
+## Alertas de janela v12 ([alertas](alertas/resumo_v12.json))
+
+Os alertas saem pelo módulo `return_crosscheck`, cuja [trava](alertas/trava_return_crosscheck.json) reproduz as 11.301 janelas da v11.2.
+- **Janelas:** 11.499. São 11.293 herdadas e 206 novas ou refeitas, nenhuma para revisão.
+- **Teste de provento repetido:** aplicado às 507 janelas que nenhuma versão tinha testado ([provento_repetido_nao_testado](pendencias/provento_repetido_nao_testado/LEIA_ME.md) e [provento_repetido_v12](pendencias/provento_repetido_v12/LEIA_ME.md)).
+  - O método da v9 foi reproduzido exatamente nas 1.788 janelas dela.
+  - Resultado: 33 `codigo_duplo` e 15 `inconclusivo` no total; a EUCA4 de 30/09/2011 é a única nova com retorno alternativo distante (+4,7 pp).
+
+## Pendências de retorno ([pendencias](pendencias))
+
+| Pendência | Decisão | Efeito na base |
+|---|---|---|
+| Eletropaulo 30/06/2018 | Corrigida (documental, direito pelo preço observado), −33,28% | +1 linha |
+| Contax 31/12/2019 (das 16 do FF3) | Corrigida na formação (ATMP3 mais o direito), −38,64% | Fora da base: a janela termina no código sucessor e a correção não é de sucessão |
+| 10 omissões do E03 | Já na série B3 desde a v11; confirmadas por fonte primária | Nenhum |
+| 149 janelas `nao_testado` | 148 `sem_repeticao` e 1 `codigo_duplo` | Nenhum |
+| Outras 15 do FF3 | 13 sem efeito; Somos e Sinqia registradas como sensibilidade (exigiriam mudar a linhagem dos candidatos antigos) | Nenhum |
+| Fictor 30/06/2024 | Marca `ir_diferido_revertido` e cenário | −1 linha só no cenário |
+| Três sensibilidades | E14 (+44 na v11.4; marca refeita na formação v12), direito no preço mínimo (12) e Azul (linha fixa só em cenário) | Só em cenário |

@@ -127,3 +127,20 @@ As duas últimas exigem prova na trilha. Uma versão anterior, que bastava a com
   - 54.598 linhas de controle, calculadas com o catálogo v4 e a regra dos controladores (213 linhas liberadas por ela);
   - as configurações das rodadas passam a usar a seleção v12.
 - **Piloto das novas** (`piloto_novas/`, PIT, as 10 novas com mais meses de preço e o GATE): o GATE é idêntico ao piloto B da fase 1 nas três etapas. As novas têm de 15 a 19 observações, e o lucro TTM existe em 11 a 19 delas.
+
+
+## Fase 4 — rodada contábil completa e painel v12 (17/10/2026)
+
+- **Rodada** ([rodar_v12.sh](rodar_v12.sh), [log](rodar_v12.log), registros das etapas em [rodada/](rodada/)): PIT, reapresentado e ICPC 09 das 428 companhias, com as chaves da fase 1. Levou 2 h 17 min, com 2 processos na regeneração, sem interrupção.
+- **Cópia** ([copiar_para_o_projeto.py](copiar_para_o_projeto.py), [copia_para_o_projeto.json](copia_para_o_projeto.json)): 491 arquivos (4,0 GB) com sha256 idêntico, no recorte que a v11.2 guardou. O staging foi removido com registro ([staging_v12_20261017](../../maintenance/staging_v12_20261017/LEIA_ME.md)).
+- **Comparador** ([comparar_v12_v11_2.py](comparar_v12_v11_2.py), [comparacao_v12_v11_2.json](comparacao_v12_v11_2.json)): nenhuma diferença sem causa.
+  - PIT: 11.068 células; reapresentado: 9.307.
+  - São as regras do piloto, mais duas: `ano_anterior`, para o crescimento do painel cujo TTM de um ano antes mudou, e `regeneracao`, para o preenchimento em cascata da reintegração.
+  - A primeira versão do comparador lia as trilhas inteiras e chegou a 19 GB de memória, com a máquina perto de travar. A versão final lê uma companhia por vez e tem um vigia de memória.
+- **Painel v12** ([LEIA_ME_V12.md](../../exports/v12_20261017/LEIA_ME_V12.md)): sai pelo `release-panel`, com chaves novas:
+  - `renamed_keys`, para a Camil;
+  - `allowed_columns`, para a identificação das políticas;
+  - `dictionary_supplement`;
+  - `csv_outputs`;
+  - `quality_gate` com `scale_explanations`.
+  - O diagnóstico de escala da v12 ([escala/diagnostico_escala_v12.py](escala/diagnostico_escala_v12.py)) explica as 59 linhas de escala suspeita.
