@@ -21,8 +21,11 @@ A formação v12 é a v11.2 com as companhias novas da v12 (as 56 e as 3 anteces
 Configurações:
 - formacao_v12_trava.json: os insumos da v12 com o painel contábil da v11.2 e as chaves novas desligadas. Serve para a trava contra a
   formação v11.2 (as companhias novas não têm linha no painel v11.2; as diferenças esperadas são só as do D1 na Ambev S.A. e na IMC);
-- a configuração final (painel v12, sinais de mercado) é gravada na fase 4, quando o painel v12 existir.
-Saídas: volumes_liquidez_v12.parquet, formacao_v12_trava.json e preparar_formacao_v12.json.
+- formacao_v12.json e formacao_v12_sem_correcoes.json (depois do painel v12 da fase 4): os mesmos insumos com o painel contábil v12
+  (data/exports/v12_20261017) e o bloco market_signals ligado (momento 12-1, betas CAPM e FF3 de 24 a 60 meses, valor de mercado da
+  capitalização documental do FF3 e retornos ajustados), com os fatores diários do NEFIN e a capitalização congelados; a versão sem
+  correções não lê inputs.return_corrections, como na v11.2.
+Saídas: volumes_liquidez_v12.parquet, formacao_v12_trava.json, formacao_v12.json, formacao_v12_sem_correcoes.json e preparar_formacao_v12.json.
 """
 import json
 import math
@@ -40,6 +43,10 @@ F112 = ROOT / "data/audits/formacao_v11_2_20261005"
 CANDIDATES = O / "candidatos/candidatos_v12.csv"
 SERIES = O / "candidatos/series_b3_formacao_v12.parquet"
 YAHOO = ROOT / "data/research/precos_yahoo_v12_20261017"
+PANEL_V12 = ROOT / "data/exports/v12_20261017/painel_fundamentos.parquet"
+FACTORS = ROOT / "data/research/nefin_20261016/nefin_factors.csv"
+CAPITALIZATION = ROOT / "data/research/ff3_capitalizacao_20261016/capitalizacao_documental_contemporanea.parquet"
+SIGNALS = {"beta_min_months": 24, "beta_max_months": 60}
 VISTA = ROOT / "data/research/cotahist_vista_v11_20261004/anos"
 CUTOFF = "2026-10-01"
 BDI_V2 = ["02", "05", "06", "07", "08", "58"]
@@ -140,11 +147,20 @@ def main():
                "return_corrections": k.name}
     trava = {**cfg, "inputs": inputs, "output": "resultado_trava"}
     (O / "formacao_v12_trava.json").write_text(json.dumps(trava, ensure_ascii=False, indent=2), encoding="utf8")
+    finals = []
+    if PANEL_V12.exists():
+        signals = {**inputs, "panel": rel(PANEL_V12), "market_factors": rel(FACTORS), "market_capitalization": rel(CAPITALIZATION)}
+        full = {**cfg, "inputs": signals, "output": "resultado", "market_signals": SIGNALS}
+        plain = {**cfg, "inputs": {k: v for k, v in signals.items() if k != "return_corrections"}, "output": "resultado_sem_correcoes",
+                 "market_signals": SIGNALS}
+        for name, conf in [("formacao_v12.json", full), ("formacao_v12_sem_correcoes.json", plain)]:
+            (O / name).write_text(json.dumps(conf, ensure_ascii=False, indent=2), encoding="utf8")
+            finals.append(O / name)
     summary = {"candidatos": c.height, "companhias": c["company_id"].n_unique(), "volumes": vs, "correcoes": ks,
                "inputs": {rel(p): compute_file_sha256(p) for p in [CANDIDATES, SERIES, YAHOO / "precos.parquet", YAHOO / "fontes.csv",
                                                                   F112 / "volumes_liquidez_v11_2.parquet", F112 / "formacao_v11_2.json", CORRECTIONS]},
                "code_sha256": compute_file_sha256(Path(__file__)),
-               "saidas": {p.name: compute_file_sha256(p) for p in (v, k, O / "correcoes_retiradas_d1.csv", O / "formacao_v12_trava.json")}}
+               "saidas": {p.name: compute_file_sha256(p) for p in [v, k, O / "correcoes_retiradas_d1.csv", O / "formacao_v12_trava.json"] + finals}}
     (O / "preparar_formacao_v12.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf8")
     print(json.dumps({k: v for k, v in summary.items() if k != "inputs"}, ensure_ascii=False, indent=1))
 

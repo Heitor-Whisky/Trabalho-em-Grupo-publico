@@ -48,11 +48,13 @@
     "../formacao_v11_2_20261005/formacao_v11_2.json": "5f30e150651a2825ba007655ccb2a159e7e9f52700e0bb083738c08d094a43e4",
     "../revisao_v11_2_20261005/retornos/correcoes_v11_2.parquet": "ed7a959b27ac61d88d3c3792dfd62f91ba158d1c1f58bfaa7852e3721f419c78"
   },
-  "code_sha256": "b1f9035e9f150c1078ee413a5d8c4c2d9c603cb68effd69c37ce7c6a6ca0c98c",
+  "code_sha256": "d5a91eed8f3d7386ac766478c45c3d02594ffce27b1c036deebb6bc56d4662a3",
   "saidas": {
     "volumes_liquidez_v12.parquet": "679a0a4399c91405c24d838dabe57eab52d6eddaabce2742a52161c620ce7be2",
     "correcoes_retorno_v12.parquet": "11abc6e0ee55839bb3499ed236828063628fc28ae35486ccb3e4629ad86554ff",
     "correcoes_retiradas_d1.csv": "12c3d03555fe7455bb416677c73cecc99023d4317b60b437c5885516d9160d79",
-    "formacao_v12_trava.json": "cce05e42750340df26b580bcc74e7d7cf844f27ef1a4471af8853158d5bd56aa"
+    "formacao_v12_trava.json": "cce05e42750340df26b580bcc74e7d7cf844f27ef1a4471af8853158d5bd56aa",
+    "formacao_v12.json": "8f45803002abf8ddd5d2953ea66660bfb474ba2da821822442ee9efe4b9e97e3",
+    "formacao_v12_sem_correcoes.json": "203a9537d49b38ab394b521a966bb844d2cb5ae080e3e9083b57b7b33d6dc0cb"
   }
 }
