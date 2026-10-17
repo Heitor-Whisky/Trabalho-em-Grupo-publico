@@ -4,6 +4,7 @@ Até a v9, três numerações corriam em paralelo: o painel contábil (v10a a v1
 
 | Conjunto | Painel contábil | Formação | Base didática | Data |
 |---|---|---|---|---|
+| v12 | [v12](../../data/exports/v12_20261017/LEIA_ME_V12.md) (428 companhias) | [v12](../../data/audits/formacao_v12_20261017/LEIA_ME.md) | [v12](../../data/exports/mestrado_didatico_v12_20261017/LEIA_ME_BASE_DIDATICA_V12.md) | 16 e 17/10/2026 |
 | v11.4 | v11.2 (o mesmo) | v11.2 (a mesma) | [v11.4](../../data/exports/mestrado_didatico_v11_4_20261016/LEIA_ME_BASE_DIDATICA_V11_4.md) | 16/10/2026 |
 | v11.3.1 | v11.2 (o mesmo) | v11.2 (a mesma) | [v11.3.1](../../data/exports/mestrado_didatico_v11_3_1_20261016/LEIA_ME_BASE_DIDATICA_V11_3_1.md) | 16/10/2026 |
 | v11.3 | v11.2 (o mesmo) | v11.2 (a mesma) | [v11.3](../../data/exports/mestrado_didatico_v11_3_20261006/LEIA_ME_BASE_DIDATICA_V11_3.md) | 06/10/2026 |
@@ -42,3 +43,14 @@ Correções posteriores pequenas recebem v11.1, v11.2 e assim por diante. O plan
   - o portão de qualidade na própria preparação.
 - **Verificação:** a trava v11.3.1 → v11.4 mostra as mesmas linhas, as colunas antigas idênticas e só acréscimos; a estimação sai idêntica.
 - **Registros da revisão:** [desempenho](../../data/audits/desempenho_20261016/LEIA_ME.md) e [qualidade](../../data/audits/qualidade_20261016/LEIA_ME.md).
+
+**v12** (16 e 17/10/2026): é a nova versão do painel, da formação e da base numa rodada só, pelas decisões do pesquisador de 16/10/2026 ([pendências](PENDENCIAS_PROXIMA_VERSAO.md), [plano](../../data/audits/v12_20261016/PLANO_FASES_2_A_6.md), [execução](../../data/audits/v12_20261016/LEIA_ME.md)).
+- **Painel contábil:** são 19.211 observações de 428 companhias, com as correções de escala, do lucro dos controladores, do escopo por operando, da tolerância de 0,5%, da rota fiscal de março, da Cemig, da Camil e da Mills. O universo perde o requisito de 5 anos, com 59 companhias novas.
+- **Formação:** 18.299 linhas.
+  - Os candidatos seguem o D1, com cada período de ticker num emissor só.
+  - Entram os sinais de mercado e as pendências de retorno fechadas.
+  - A conferência de janelas passa para o pacote (`return_crosscheck`).
+- **Base:** 9.293 observações de 320 companhias, com as regressoras de mercado, os retornos ajustados por CAPM e FF3 e os cenários por hipótese.
+
+As travas contra a v11.2 (painel e formação) e a v11.4 (base) não têm diferença sem causa.
+

@@ -2,7 +2,15 @@
 
 ## Quero iniciar os exercícios de regressão em painel
 
-**Base atual: [base didática v11.4 para Gretl](data/exports/mestrado_didatico_v11_4_20261016/base_gretl.csv)** ([LEIA_ME da v11.4](data/exports/mestrado_didatico_v11_4_20261016/LEIA_ME_BASE_DIDATICA_V11_4.md)).
+**Base atual: [base v12 para Gretl](data/exports/mestrado_didatico_v12_20261017/base_gretl.csv)** ([LEIA_ME da v12](data/exports/mestrado_didatico_v12_20261017/LEIA_ME_BASE_DIDATICA_V12.md)).
+- **Tamanho:** 9.293 observações de 320 companhias e comum de 9.108. O universo ficou sem o requisito de 5 anos: 13 companhias novas com linhas.
+- **Correções contábeis da v12:** cada uma tem marca e cenário `sem_<correção>`.
+- **Regressoras de mercado:** `ln_me`, `bm`, `mom_pct` e `beta_capm`, no conjunto `mercado`.
+- **Dependentes alternativas:** `ret_capm_pct` e `ret_ff3_pct`.
+- **Pendências de retorno:** fechadas.
+- **Para ler e apresentar:** abra [BASE_ESTUDO_MESTRADO_v12.xlsx](BASE_ESTUDO_MESTRADO_v12.xlsx). O painel v12 está em [PAINEL_FUNDAMENTOS_MESTRADO_v12.xlsx](PAINEL_FUNDAMENTOS_MESTRADO_v12.xlsx).
+
+Base anterior: **[base didática v11.4 para Gretl](data/exports/mestrado_didatico_v11_4_20261016/base_gretl.csv)** ([LEIA_ME da v11.4](data/exports/mestrado_didatico_v11_4_20261016/LEIA_ME_BASE_DIDATICA_V11_4.md)).
 - **Mesmas linhas da v11.3.1:** 9.211 observações de 307 companhias e comum de 9.023 / 304, com os mesmos valores e os mesmos resultados de estimação.
 - **Marcas de qualidade por linha:** papéis de centavos, volume baixo, PL negativo, salto do ativo, entrega atrasada, receita negativa e primeira versão ausente. Cada uma tem cenário próprio.
 - **Outras novidades:**
@@ -54,7 +62,9 @@ Abra `abrir_interface.cmd`. A página inicial, **Entrega atual**, lê o catálog
 
 ## Quero consultar os dados do mestrado
 
-**Painel atual: [v11.2](data/exports/v11_2_20261005/LEIA_ME_V11_2.md).** É o painel v11 mais a Smiles S.A. original: 18.591 observações de 369 companhias. As 368 da v11 saem idênticas. Excel: [PAINEL_FUNDAMENTOS_MESTRADO_v11_2.xlsx](PAINEL_FUNDAMENTOS_MESTRADO_v11_2.xlsx), aba Painel.
+**Painel atual: [v12](data/exports/v12_20261017/LEIA_ME_V12.md).** São 19.211 observações de 428 companhias. Excel: [PAINEL_FUNDAMENTOS_MESTRADO_v12.xlsx](PAINEL_FUNDAMENTOS_MESTRADO_v12.xlsx), aba Painel.
+
+Painel anterior: [v11.2](data/exports/v11_2_20261005/LEIA_ME_V11_2.md). É o painel v11 mais a Smiles S.A. original: 18.591 observações de 369 companhias. As 368 da v11 saem idênticas. Excel: [PAINEL_FUNDAMENTOS_MESTRADO_v11_2.xlsx](PAINEL_FUNDAMENTOS_MESTRADO_v11_2.xlsx), aba Painel.
 
 Painel anterior: a [v11](data/exports/v11_20261004/LEIA_ME_V11.md). É a v10g refeita numa rodada contábil única com as correções da revisão v11, mais 33 companhias: 18.572 observações de 368 companhias. Nas chaves da v10g, só mudam os campos da política de escopo e os valores de 17 companhias com mudança documentada. Para consultar no Excel, **abra [PAINEL_FUNDAMENTOS_MESTRADO_v11.xlsx](PAINEL_FUNDAMENTOS_MESTRADO_v11.xlsx) e use a aba Painel**.
 

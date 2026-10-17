@@ -1,4 +1,17 @@
-# Entrega atual — painel único v11.2
+# Entrega atual — v12 (painel, formação e base)
+
+O painel atual é o [v12](../../data/exports/v12_20261017/LEIA_ME_V12.md), com 19.211 observações de 428 companhias ([Excel v12](../../PAINEL_FUNDAMENTOS_MESTRADO_v12.xlsx), aba **Painel**). É o painel v11.2 refeito com as correções contábeis da v12, mais as 59 companhias do universo sem o requisito de 5 anos. Toda célula alterada nas 369 companhias antigas tem a causa provada na trilha.
+
+A base vigente é a [v12](../../data/exports/mestrado_didatico_v12_20261017/LEIA_ME_BASE_DIDATICA_V12.md), com 9.293 observações de 320 companhias e a comum (ampliado) de 9.108. Traz as regressoras de mercado (tamanho de mercado, book-to-market, momento e beta), os retornos ajustados por CAPM e Fama-French 3 e os cenários de cada hipótese ou correção da v12. A trava contra a v11.4 não tem diferença sem causa. A planilha de leitura é a [BASE_ESTUDO_MESTRADO_v12.xlsx](../../BASE_ESTUDO_MESTRADO_v12.xlsx).
+
+Registros da versão:
+- [execução](../../data/audits/v12_20261016/LEIA_ME.md) e [plano](../../data/audits/v12_20261016/PLANO_FASES_2_A_6.md);
+- [formação v12](../../data/audits/formacao_v12_20261017/LEIA_ME.md);
+- [estimação](../../data/audits/estimacao_v12_20261017).
+
+O que vem abaixo descreve a entrega anterior (v11.2 e v11.4), que continua disponível.
+
+## Entrega anterior — painel único v11.2
 
 O painel atual é a [v11.2](../../data/exports/v11_2_20261005/LEIA_ME_V11_2.md): a v11 mais a Smiles S.A. original (CVM 023140), com 18.591 observações de 369 companhias e as 368 da v11 idênticas ([Excel v11.2](../../PAINEL_FUNDAMENTOS_MESTRADO_v11_2.xlsx), aba **Painel**). A base didática vigente é a [v11.4](../../data/exports/mestrado_didatico_v11_4_20261016/LEIA_ME_BASE_DIDATICA_V11_4.md): as mesmas 9.211 observações de 307 companhias da [v11.3.1](../../data/exports/mestrado_didatico_v11_3_1_20261016/LEIA_ME_BASE_DIDATICA_V11_3_1.md), sobre o painel e a formação v11.2, com marcas de qualidade, cenários novos, o dicionário completo e o [portão de qualidade](../../data/audits/qualidade_20261016/LEIA_ME.md). A planilha de leitura é a [BASE_ESTUDO_MESTRADO_v11_4.xlsx](../../BASE_ESTUDO_MESTRADO_v11_4.xlsx). A [v11.2](../../data/exports/mestrado_didatico_v11_2_20261005/LEIA_ME_BASE_DIDATICA_V11_2.md) (9.212 observações; [revisão v11.2](../../data/audits/revisao_v11_2_20261005/LEIA_ME.md)) continua disponível.
 
