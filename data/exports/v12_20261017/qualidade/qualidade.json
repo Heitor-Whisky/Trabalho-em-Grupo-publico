@@ -1,0 +1,83 @@
+{
+  "base": null,
+  "painel": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\exports\\v12_20261017",
+  "checagens": {
+    "painel": [
+      {
+        "checagem": "chaves_painel",
+        "situacao": "ok",
+        "descricao": "Uma linha por companhia e data de referência",
+        "repetidas": 0
+      },
+      {
+        "checagem": "escala_suspeita",
+        "situacao": "alerta",
+        "descricao": "Ativo mais de 200 vezes acima ou abaixo da mediana da companhia (erro de escala de cerca de 1000x em ITR)",
+        "linhas": 59,
+        "empresas": 18,
+        "por_documento": [
+          {
+            "document_type": "DFP",
+            "len": 13
+          },
+          {
+            "document_type": "ITR",
+            "len": 46
+          }
+        ]
+      },
+      {
+        "checagem": "escala_transicoes",
+        "situacao": "alerta",
+        "descricao": "Mudanças de cerca de 1000x em várias contas do balanço entre documentos consecutivos (AccountingControls.scale_alerts)",
+        "transicoes": 74,
+        "empresas": 18,
+        "contas": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v12_20261016\\current_candidate_accounts_v12.parquet"
+      },
+      {
+        "checagem": "identidade_contabil",
+        "situacao": "alerta",
+        "descricao": "Contas restritas (NA) por divergência de identidade contábil nos controles; o valor não entra no painel",
+        "contas": 3875,
+        "empresas": 216,
+        "por_controle": {
+          "income_attribution": 3601,
+          "balance_assets_liabilities_equity": 98,
+          "continuing_income": 69,
+          "income_tax_discontinued": 68,
+          "total_income": 42,
+          "gross_profit": 34,
+          "balance_totals": 19
+        }
+      },
+      {
+        "checagem": "lacunas_identidade",
+        "situacao": "alerta",
+        "descricao": "Células do painel vazias por divergência de identidade contábil",
+        "celulas": 977,
+        "empresas": 144
+      },
+      {
+        "checagem": "dicionario_painel",
+        "situacao": "ok",
+        "descricao": "Colunas do painel sem entrada no dicionário (colunas de lacuna fora)",
+        "quantidade": 0,
+        "colunas": []
+      }
+    ]
+  },
+  "situacao": "alerta",
+  "falhas": [],
+  "alertas": [
+    "escala_suspeita",
+    "escala_transicoes",
+    "identidade_contabil",
+    "lacunas_identidade"
+  ],
+  "tabelas": [
+    "painel_escala_suspeita.parquet",
+    "painel_escala_transicoes.parquet",
+    "painel_identidade_contabil.parquet",
+    "painel_lacunas_identidade.parquet"
+  ]
+}

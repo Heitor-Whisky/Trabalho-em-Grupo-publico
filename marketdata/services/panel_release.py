@@ -14,8 +14,13 @@ Run: python -m marketdata release-panel <config.json> (see examples/release_pane
 Optional v12 keys, absent by default (the v11.2 release is unchanged without them):
 - ``dictionary_supplement``: CSV with the dictionary's columns appended to the previous dictionary (no variable may repeat);
 - ``csv_outputs``: {"parquet_only": [table names]} writes those tables only in Parquet (e.g. the restated panel);
+- ``allowed_columns``: {column: cause} changes of a column documented for every company (e.g. policy identifiers);
+- ``renamed_keys``: [{"company_id", "from", "to", "motivo"}] previous keys whose reference date changed (documented), mapped before the
+  locks;
 - ``quality_gate``: runs marketdata.validation.research_gate on the delivery (``accounts``, ``controls`` optional; the PIT gap cells
-  are passed), writes qualidade/ and fails on a ``falha`` or when a check listed in ``require_ok`` is not ``ok``.
+  are passed), writes qualidade/ and fails on a ``falha`` or when a check listed in ``require_ok`` is not ``ok``; with
+  ``scale_explanations`` (CSV with company_id, reference_date and explicacao), the suspected-scale check counts as ok when every
+  flagged row, and only those, has an explanation.
 """
 from __future__ import annotations
 
@@ -263,8 +268,10 @@ def refresh_observation_metadata(base: pl.DataFrame, pit: Path):
     return refreshed, changed
 
 
-def compare_previous(old: pl.DataFrame, panel: pl.DataFrame, allowed: dict) -> pl.DataFrame:
-    """Every column of the previous keys against the previous panel (exact; floats within 1e-9 relative), by company."""
+def compare_previous(old: pl.DataFrame, panel: pl.DataFrame, allowed: dict, allowed_columns: dict | None = None) -> pl.DataFrame:
+    """Every column of the previous keys against the previous panel (exact; floats within 1e-9 relative), by company. ``allowed_columns``
+    (v12) documents a change of a column in every company (e.g. the policy identifiers of a new policy version)."""
+    allowed_columns = allowed_columns or {}
     common = panel.join(old.select(KEY), on=KEY, how="semi")
     if common.height != old.height:
         raise ValueError(f"chaves anteriores: {common.height} na nova, {old.height} na anterior")
@@ -281,7 +288,8 @@ def compare_previous(old: pl.DataFrame, panel: pl.DataFrame, allowed: dict) -> p
         else:
             diff = a.cast(pl.String).ne_missing(b.cast(pl.String))
         for r in both.filter(diff).group_by("company_id").len().iter_rows(named=True):
-            rows.append(dict(coluna=c, company_id=r["company_id"], linhas=r["len"], causa=allowed.get(r["company_id"], "INESPERADA")))
+            rows.append(dict(coluna=c, company_id=r["company_id"], linhas=r["len"],
+                             causa=allowed_columns.get(c) or allowed.get(r["company_id"], "INESPERADA")))
     return pl.DataFrame(rows, schema={"coluna": pl.String, "company_id": pl.String, "linhas": pl.UInt32, "causa": pl.String})
 
 
@@ -323,6 +331,14 @@ def deliver(config_path) -> dict:
     expected = cfg.get("expected_previous") or {}
     if expected and (previous.height != expected["rows"] or previous["company_id"].n_unique() != expected["companies"]):
         raise ValueError(f"painel anterior com {previous.height} linhas e {previous['company_id'].n_unique()} companhias; esperado {expected}")
+    renamed = cfg.get("renamed_keys") or []
+    for r in renamed:  # v12: a documented change of a previous key's reference date (e.g. a corrected document period)
+        hit = (pl.col("company_id") == r["company_id"]) & (pl.col("reference_date").cast(pl.String) == r["from"])
+        if previous.filter(hit).height != 1 or previous.filter((pl.col("company_id") == r["company_id"])
+                                                              & (pl.col("reference_date").cast(pl.String) == r["to"])).height:
+            raise ValueError(f"chave renomeada ausente ou já existente no painel anterior: {r}")
+        previous = previous.with_columns(pl.when(hit).then(pl.lit(r["to"]).cast(previous.schema["reference_date"]))
+                                         .otherwise(pl.col("reference_date")).alias("reference_date")).sort(KEY)
     wide = pl.read_parquet(pit / "analytical_wide.parquet")
     base = previous.select([c for c in previous.columns if c not in _derived_columns(previous) and not delivery_column(c)])
     lost = base.select(KEY).join(wide.select(KEY).with_columns(pl.col("reference_date").cast(base.schema["reference_date"])), on=KEY, how="anti")
@@ -355,7 +371,7 @@ def deliver(config_path) -> dict:
     if not set(previous.columns) <= set(panel.columns):
         raise ValueError(f"colunas do painel anterior ausentes: {sorted(set(previous.columns) - set(panel.columns))}")
     panel = panel.select(previous.columns + [c for c in panel.columns if c not in previous.columns])
-    changes = compare_previous(previous, panel, allowed)
+    changes = compare_previous(previous, panel, allowed, cfg.get("allowed_columns"))
     save(out, f"mudancas_vs_{prev}", changes.sort("causa", "coluna", "company_id"))
     unexpected_changes = changes.filter(pl.col("causa") == "INESPERADA")
     hashes = write_delivery(panel, out)
@@ -432,6 +448,7 @@ def deliver(config_path) -> dict:
                            "restated_manifest": compute_file_sha256(restated / "manifest.json"), "icpc09_manifest": compute_file_sha256(icpc09 / "regeneration_manifest.json"),
                            "lacunas_pit": compute_file_sha256(pit_gaps / "celulas.parquet"), "lacunas_reapresentado": compute_file_sha256(restated_gaps / "celulas.parquet"),
                            "documents": compute_file_sha256(documents), "selection": compute_file_sha256(selection_path)},
+                "renamed_previous_keys": renamed,
                 "runs": {k: str(v) for k, v in runs.items()}, "config": cfg, "code": code_identity("marketdata.services.panel_release"),
                 "files": {**hashes, **{p.name: compute_file_sha256(p) for p in sorted(out.glob("*.parquet"))}},
                 "internal_gaps": {prev: previous_cells.filter(pl.col("gap_state") == "internal").height,
@@ -445,9 +462,21 @@ def deliver(config_path) -> dict:
         quality = run_gate(panel=out, output=out / "qualidade", accounts=at(gate_cfg["accounts"]) if gate_cfg.get("accounts") else None,
                            controls=at(gate_cfg["controls"]) if gate_cfg.get("controls") else None, gaps=pit_gaps / "celulas.parquet")
         situations = {c["checagem"]: c["situacao"] for c in quality["checagens"]["painel"]}
+        scale_explained = None
+        if gate_cfg.get("scale_explanations"):
+            # every suspected-scale row of this delivery must carry a documented explanation (and the list must be exactly those rows)
+            suspect = pl.read_parquet(out / "qualidade" / "painel_escala_suspeita.parquet").select(KEY)
+            notes = pl.read_csv(at(gate_cfg["scale_explanations"]), infer_schema_length=0).select(KEY + ["explicacao"])
+            joined = suspect.join(notes, on=KEY, how="full", coalesce=True)
+            scale_explained = {"linhas": suspect.height, "sem_explicacao": joined.filter(pl.col("explicacao").is_null()).height,
+                               "explicadas_fora_do_portao": notes.join(suspect, on=KEY, how="anti").height,
+                               "por_explicacao": dict(notes.group_by("explicacao").len().sort("explicacao").iter_rows())}
+            if not scale_explained["sem_explicacao"] and not scale_explained["explicadas_fora_do_portao"]:
+                situations["escala_suspeita"] = "ok"
         not_ok = [c for c in gate_cfg.get("require_ok", []) if situations.get(c) != "ok"]
         manifest["quality_gate"] = {"situacao": quality["situacao"], "falhas": quality["falhas"], "alertas": quality["alertas"],
-                                    "require_ok": gate_cfg.get("require_ok", []), "require_ok_not_ok": not_ok}
+                                    "require_ok": gate_cfg.get("require_ok", []), "require_ok_not_ok": not_ok,
+                                    "scale_explanations": scale_explained}
     (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2, default=str), encoding="utf8")
     if gate_cfg is not None and (manifest["quality_gate"]["falhas"] or manifest["quality_gate"]["require_ok_not_ok"]):
         raise ValueError(f"portão de qualidade do painel: falhas {manifest['quality_gate']['falhas']}, "
