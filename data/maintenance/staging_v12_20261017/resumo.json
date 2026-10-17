@@ -1,0 +1,50 @@
+{
+  "alvos": [
+    {
+      "alvo": "v12_20261016",
+      "motivo": "Rodada contábil completa da v12 (PIT, reapresentado e ICPC 09, 428 companhias): recorte guardado copiado para o projeto com sha256 idêntico; comparador v12 × v11.2 e release do painel v12 feitos a partir da cópia. Ficam de fora o painel longo da regeneração, as etapas por companhia e as partições (o mesmo recorte da v11.2)",
+      "registros": [
+        "data/audits/v12_20261016/copia_para_o_projeto.json",
+        "data/audits/v12_20261016/comparacao_v12_v11_2.json",
+        "data/exports/v12_20261017/manifest.json"
+      ],
+      "arquivos": 4857,
+      "gb": 23.35,
+      "situacao": "removido"
+    },
+    {
+      "alvo": "v12_piloto",
+      "motivo": "Piloto da fase 1 (A0, A, B e B2, PIT e reapresentado, 26 companhias); comparações e medição da trilha registradas",
+      "registros": [
+        "data/audits/v12_20261016/piloto/comparacao_piloto.json",
+        "data/audits/v12_20261016/piloto/trilha.json"
+      ],
+      "arquivos": 944,
+      "gb": 4.87,
+      "situacao": "removido"
+    },
+    {
+      "alvo": "v12_piloto_novas",
+      "motivo": "Piloto das companhias novas da fase 2 (GATE idêntico ao piloto B); configuração e registro no projeto",
+      "registros": [
+        "data/audits/v12_20261016/piloto_novas/regeneracao.log",
+        "data/audits/v12_20261016/piloto_novas/run_pit_piloto_novas.json"
+      ],
+      "arquivos": 66,
+      "gb": 0.14,
+      "situacao": "removido"
+    },
+    {
+      "alvo": "v12_codigo_base",
+      "motivo": "Cópia do commit beaf48e (git archive) usada como código anterior (A0) do piloto; recuperável pelo git",
+      "registros": [
+        "data/audits/v12_20261016/piloto/comparacao_piloto.json"
+      ],
+      "arquivos": 177,
+      "gb": 0.0,
+      "situacao": "removido"
+    }
+  ],
+  "arquivos": 6044,
+  "gb": 28.37
+}
