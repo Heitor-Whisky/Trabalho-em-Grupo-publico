@@ -1,0 +1,28 @@
+{
+  "janelas": 11301,
+  "herdadas": 11275,
+  "refeitas_ou_novas": 26,
+  "iguais_aos_da_v11_2": true,
+  "return_cross_check": {
+    "concordante": 8850,
+    "corrigido_documental": 105,
+    "corrigido_para_b3": 116,
+    "divergencia_1_5pp": 133,
+    "divergente_inconclusivo": 1,
+    "saida_opa_dinheiro": 13,
+    "sem_comparacao_b3_quebra": 165,
+    "somente_b3": 1896,
+    "somente_yahoo": 11,
+    "yahoo_confirmado": 11
+  },
+  "inputs": {
+    "data\\audits\\revisao_v11_1_20261004\\alertas\\alertas_janela_v11_1.parquet": "c936e3e77927243b01281e39a79dbd5860cc71b75cf784fc252bc4cedf3ce3d6",
+    "data\\audits\\formacao_v11_1_20261004\\resultado\\retornos_formacao.parquet": "27b50b04c108e6399999f44b5d29a7a8b1053969b1f0a8d3aea6c33bc8a15053",
+    "data\\audits\\revisao_v11_1_20261004\\retornos\\correcoes_v11_1.parquet": "98693cbf02e1a11f1c174c8ba3e73f98305c6a53f58eb1bd69399a370dda4db5",
+    "data\\audits\\revisao_v11_2_20261005\\retornos\\correcoes_v11_2.parquet": "ed7a959b27ac61d88d3c3792dfd62f91ba158d1c1f58bfaa7852e3721f419c78",
+    "data\\audits\\formacao_v11_2_20261005\\resultado\\retornos_formacao.parquet": "005b5e3d1d319906f4a995fdad37360c1aade9b01d2fe8cc3f10f8b30780b427",
+    "data\\audits\\revisao_v11_2_20261005\\alertas\\alertas_janela_v11_2.parquet": "e7af42bf571f6d78471f38204348e3f9ce582cc3ab77c026e7d8b61e691eacba"
+  },
+  "modulo_sha256": "5f76a8082b2321f509c891d66814cf16e3b665ff43f4ce7cbccb958173cb5396",
+  "code_sha256": "8c48158c3eafe8da65018c3a0bd56adb6872a1786b035382934665d178ca35a8"
+}
