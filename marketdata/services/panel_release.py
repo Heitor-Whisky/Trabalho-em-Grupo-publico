@@ -293,6 +293,28 @@ def compare_previous(old: pl.DataFrame, panel: pl.DataFrame, allowed: dict, allo
     return pl.DataFrame(rows, schema={"coluna": pl.String, "company_id": pl.String, "linhas": pl.UInt32, "causa": pl.String})
 
 
+def rename_previous_keys(previous: pl.DataFrame, renamed: list) -> pl.DataFrame:
+    """v12 renamed_keys: each documented change of a previous key's reference date ({company_id, from, to}); the old key must exist
+    once and the new one must not exist in the previous panel."""
+    for r in renamed:
+        hit = (pl.col("company_id") == r["company_id"]) & (pl.col("reference_date").cast(pl.String) == r["from"])
+        if previous.filter(hit).height != 1 or previous.filter((pl.col("company_id") == r["company_id"])
+                                                              & (pl.col("reference_date").cast(pl.String) == r["to"])).height:
+            raise ValueError(f"chave renomeada ausente ou já existente no painel anterior: {r}")
+        previous = previous.with_columns(pl.when(hit).then(pl.lit(r["to"]).cast(previous.schema["reference_date"]))
+                                         .otherwise(pl.col("reference_date")).alias("reference_date")).sort(KEY)
+    return previous
+
+
+def scale_explanations(suspect: pl.DataFrame, notes: pl.DataFrame) -> dict:
+    """v12 quality_gate.scale_explanations: suspected-scale rows of the delivery against the explanation file (KEY, explicacao)."""
+    suspect, notes = suspect.select(KEY), notes.select(KEY + ["explicacao"])
+    joined = suspect.join(notes, on=KEY, how="full", coalesce=True)
+    return {"linhas": suspect.height, "sem_explicacao": joined.filter(pl.col("explicacao").is_null()).height,
+            "explicadas_fora_do_portao": notes.join(suspect, on=KEY, how="anti").height,
+            "por_explicacao": dict(notes.group_by("explicacao").len().sort("explicacao").iter_rows())}
+
+
 def classify_gate(gate: pl.DataFrame, explained_ids: list, cells: pl.DataFrame) -> pl.DataFrame:
     """Gap lock: keys and gaps of the new companies (or with documented changes) are expected; a per-(variable, cause) increase
     of the internal-gap count is expected only up to those companies' internal gaps."""
@@ -332,13 +354,7 @@ def deliver(config_path) -> dict:
     if expected and (previous.height != expected["rows"] or previous["company_id"].n_unique() != expected["companies"]):
         raise ValueError(f"painel anterior com {previous.height} linhas e {previous['company_id'].n_unique()} companhias; esperado {expected}")
     renamed = cfg.get("renamed_keys") or []
-    for r in renamed:  # v12: a documented change of a previous key's reference date (e.g. a corrected document period)
-        hit = (pl.col("company_id") == r["company_id"]) & (pl.col("reference_date").cast(pl.String) == r["from"])
-        if previous.filter(hit).height != 1 or previous.filter((pl.col("company_id") == r["company_id"])
-                                                              & (pl.col("reference_date").cast(pl.String) == r["to"])).height:
-            raise ValueError(f"chave renomeada ausente ou já existente no painel anterior: {r}")
-        previous = previous.with_columns(pl.when(hit).then(pl.lit(r["to"]).cast(previous.schema["reference_date"]))
-                                         .otherwise(pl.col("reference_date")).alias("reference_date")).sort(KEY)
+    previous = rename_previous_keys(previous, renamed)
     wide = pl.read_parquet(pit / "analytical_wide.parquet")
     base = previous.select([c for c in previous.columns if c not in _derived_columns(previous) and not delivery_column(c)])
     lost = base.select(KEY).join(wide.select(KEY).with_columns(pl.col("reference_date").cast(base.schema["reference_date"])), on=KEY, how="anti")
@@ -465,12 +481,8 @@ def deliver(config_path) -> dict:
         scale_explained = None
         if gate_cfg.get("scale_explanations"):
             # every suspected-scale row of this delivery must carry a documented explanation (and the list must be exactly those rows)
-            suspect = pl.read_parquet(out / "qualidade" / "painel_escala_suspeita.parquet").select(KEY)
-            notes = pl.read_csv(at(gate_cfg["scale_explanations"]), infer_schema_length=0).select(KEY + ["explicacao"])
-            joined = suspect.join(notes, on=KEY, how="full", coalesce=True)
-            scale_explained = {"linhas": suspect.height, "sem_explicacao": joined.filter(pl.col("explicacao").is_null()).height,
-                               "explicadas_fora_do_portao": notes.join(suspect, on=KEY, how="anti").height,
-                               "por_explicacao": dict(notes.group_by("explicacao").len().sort("explicacao").iter_rows())}
+            scale_explained = scale_explanations(pl.read_parquet(out / "qualidade" / "painel_escala_suspeita.parquet"),
+                                                 pl.read_csv(at(gate_cfg["scale_explanations"]), infer_schema_length=0))
             if not scale_explained["sem_explicacao"] and not scale_explained["explicadas_fora_do_portao"]:
                 situations["escala_suspeita"] = "ok"
         not_ok = [c for c in gate_cfg.get("require_ok", []) if situations.get(c) != "ok"]

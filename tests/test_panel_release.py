@@ -26,3 +26,26 @@ def test_agreement_and_delivery_columns():
     frame = pl.DataFrame(dict(icpc=[None, 1.0, 1000.0, 1000.0], owners=[1.0, None, 4500.0, 9000.0]))
     assert frame.select(pr.agreement(pl.col("icpc"), pl.col("owners")).alias("a"))["a"].to_list() == ["sem_icpc09", "sem_oficial", "concorda", "diverge"]
     assert pr.delivery_column("revenue_ttm_restated") and pr.delivery_column("lease_regime") and not pr.delivery_column("revenue_ttm")
+
+
+def test_v12_renamed_keys_allowed_columns_and_scale_explanations():
+    old = pl.DataFrame(dict(company_id=["A", "A", "B"], reference_date=["2024-02-28", "2024-05-31", "2024-03-31"], x=[1.0, 2.0, 3.0],
+                            policy=["v11", "v11", "v11"]))
+    renamed = pr.rename_previous_keys(old, [{"company_id": "A", "from": "2024-02-28", "to": "2024-02-29"}])
+    assert renamed["reference_date"].to_list() == ["2024-02-29", "2024-05-31", "2024-03-31"]
+    for bad in ({"company_id": "A", "from": "2023-12-31", "to": "2024-01-31"}, {"company_id": "A", "from": "2024-02-28", "to": "2024-05-31"}):
+        try:
+            pr.rename_previous_keys(old, [bad])
+            raise AssertionError("chave renomeada inválida aceita")
+        except ValueError:
+            pass
+    new = renamed.with_columns(pl.lit("v12").alias("policy"))
+    changes = pr.compare_previous(renamed, new, {}, {"policy": "nova versão da política"})
+    assert set(changes["causa"]) == {"nova versão da política"} and changes["linhas"].sum() == 3
+    suspect = pl.DataFrame(dict(company_id=["A", "B"], reference_date=["2024-02-29", "2024-03-31"], assets=[1.0, 2.0]))
+    notes = pl.DataFrame(dict(company_id=["A"], reference_date=["2024-02-29"], explicacao=["valor_confirmado_pela_companhia"]))
+    out = pr.scale_explanations(suspect, notes)
+    assert out["sem_explicacao"] == 1 and out["explicadas_fora_do_portao"] == 0
+    extra = pl.concat([notes, pl.DataFrame(dict(company_id=["B", "C"], reference_date=["2024-03-31", "2020-01-31"], explicacao=["x", "y"]))])
+    out = pr.scale_explanations(suspect, extra)
+    assert out["sem_explicacao"] == 0 and out["explicadas_fora_do_portao"] == 1

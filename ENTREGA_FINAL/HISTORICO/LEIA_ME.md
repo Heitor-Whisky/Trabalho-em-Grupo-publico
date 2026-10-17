@@ -2,6 +2,7 @@
 
 ## Preservados
 
+- v11.2 e base v11.4: painel de 18.591 observações de 369 companhias e base de 9.211 de 307, substituídos pela v12 em 17/10/2026. [Painel](../../data/exports/v11_2_20261005/LEIA_ME_V11_2.md), [base](../../data/exports/mestrado_didatico_v11_4_20261016/LEIA_ME_BASE_DIDATICA_V11_4.md), Excel `PAINEL_FUNDAMENTOS_MESTRADO_v11_2.xlsx`.
 - v10f: v10d + ITR 2026 (14.565 observações de 277 companhias); as colunas dessas observações são idênticas na v10g. Excel retirado em 16/10/2026 (refazível pela exportação documentada). [Relatório](../../data/exports/v10f_20261002/LEIA_ME_V10F.md).
 - v10d: v10c + EBITDA (D&A da DVA confirmado pela DFC), Capex e FCL, arrendamentos e crescimentos novos; até 2025. Excel retirado em 16/10/2026 (refazível pela exportação documentada). [Relatório](../../data/exports/v10d_20261001/LEIA_ME_V10D.md).
 - v10c: v10b + variante reapresentada e ICPC 09; EBITDA, Capex e arrendamentos ainda sem as regras da v10d. [Relatório](../../data/exports/v10c_20261001/LEIA_ME_V10C.md).

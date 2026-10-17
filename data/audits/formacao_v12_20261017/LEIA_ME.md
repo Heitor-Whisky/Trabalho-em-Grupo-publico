@@ -60,6 +60,8 @@ A trava roda a formação com [formacao_v12_trava.json](formacao_v12_trava.json)
 
 O script falha em qualquer diferença fora disso.
 
+**Atenção:** esta trava rodou antes da entrada das correções das pendências de retorno, com o arquivo de 329 correções. O sha256 do arquivo está nos insumos de `resultado_trava/manifest.json`. Hoje `formacao_v12_trava.json` aponta para o arquivo de 330 correções (Eletropaulo, Contax e a evidência do E03), e refazer esta trava daria diferenças fora do D1. A trava que cobre essas correções é a da formação final ([comparar_formacao_v12.py](comparar_formacao_v12.py), causa `correcao_v12`).
+
 
 ## Formação v12 ([formacao_v12.json](formacao_v12.json), [comparar_formacao_v12.py](comparar_formacao_v12.py), [trava_formacao_v12.json](trava_formacao_v12.json))
 

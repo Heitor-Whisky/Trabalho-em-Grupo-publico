@@ -1,0 +1,41 @@
+"""v12: extra_row_scenarios.fixed_rows adds documented observations with the scenario's return (e.g. Azul 30/09/2025 in v12)."""
+import pandas as pd
+import pytest
+
+from marketdata.services.estimation_preparation import extra_row_scenarios
+
+KEEP = ["estimation_id", "company_id", "name", "sector", "formation_date", "reference_date", "signal_period", "signal_period_id", "firm_id", "cvm_code",
+        "observation_document", "provider_symbol", "entry_date", "exit_date", "primary_exclusion"]
+
+
+def frame(rows):
+    out = pd.DataFrame(rows)
+    for c in KEEP:
+        if c not in out:
+            out[c] = None
+    out["x"] = 1.0
+    return out
+
+
+CFG = {"features": [{"name": "x"}], "winsorization": {"by": None}, "feature_sets": {}, "horizon_months": 3}
+SAMPLE = frame([{"company_id": "A", "formation_date": "2025-06-30", "reference_date": "2025-03-31", "return_future_pct": 2.0}])
+AUDIT = frame([{"company_id": "A", "formation_date": "2025-06-30", "reference_date": "2025-03-31"},
+               {"company_id": "B", "formation_date": "2025-09-30", "reference_date": "2025-06-30", "primary_exclusion": "return_suspended"}])
+
+
+def run(rows):
+    spec = {"fixed_rows": [{"label": "incluir_b", "note": "janela suspensa incluída", "rows": rows}]}
+    return extra_row_scenarios(spec, AUDIT, SAMPLE, None, [], CFG, {})
+
+
+def test_fixed_row_enters_only_its_scenario_with_the_fixed_return():
+    table, lines = run([{"company_id": "B", "formation_date": "2025-09-30", "return_pct": -92.623}])
+    assert table.scenario.tolist() == ["incluir_b"] and table.return_future_pct.tolist() == [-92.623]
+    assert lines[0]["observations"] == 2 and lines[0]["added_rows"] == 1 and lines[0]["mean_return_pct"] == pytest.approx((2.0 - 92.623) / 2)
+
+
+def test_fixed_row_must_exist_in_the_audit_and_be_outside_the_main_sample():
+    with pytest.raises(ValueError, match="ausente da auditoria"):
+        run([{"company_id": "C", "formation_date": "2025-09-30", "return_pct": 1.0}])
+    with pytest.raises(ValueError, match="já na amostra principal"):
+        run([{"company_id": "A", "formation_date": "2025-06-30", "return_pct": 1.0}])

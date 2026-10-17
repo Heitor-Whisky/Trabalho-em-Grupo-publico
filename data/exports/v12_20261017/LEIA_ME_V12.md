@@ -22,7 +22,9 @@ O plano está em [PLANO_FASES_2_A_6.md](../../audits/v12_20261016/PLANO_FASES_2_
 
 ## Conferências
 
-- **Comparador v12 × v11.2** ([comparacao_v12_v11_2.json](../../audits/v12_20261016/comparacao_v12_v11_2.json), uma companhia por vez): toda célula diferente das 369 companhias antigas tem a causa provada na trilha da v12.
+- **Comparador v12 × v11.2** ([comparacao_v12_v11_2.json](../../audits/v12_20261016/comparacao_v12_v11_2.json), uma companhia por vez): toda célula diferente do painel largo das rodadas PIT e reapresentada, nas 369 companhias antigas, tem a causa provada na trilha da v12. Limites da prova:
+  - a rodada ICPC 09 não foi comparada célula a célula;
+  - nas colunas montadas na entrega (`__route_class`, crescimento de base única, lacunas e ICPC 09), a causa é por companhia, pela lista `allowed_changes` do release. Ela foi provada célula a célula só nas 42 alterações das 9 companhias fora dessa lista.
   - PIT: 11.068 células, sendo 8.341 de NA para valor, 242 de valor para NA e 2.485 com valor alterado.
   - Reapresentado: 9.307 células.
   - Nenhuma diferença ficou sem causa. As causas mais frequentes são escala, controladores, tolerância, escopo por operando e rota fiscal.
