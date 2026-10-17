@@ -11,6 +11,11 @@ other with importlib and patched module globals (paths of the runs). The rules a
 - gap lock against the previous gaps: only the new companies' keys, and internal-count increases up to their own internal gaps;
 - coverage, PIT x restated comparison, ICPC 09 agreement, dictionary, guide, documented-export configuration and manifest.
 Run: python -m marketdata release-panel <config.json> (see examples/release_panel_v11_2.json for the keys).
+Optional v12 keys, absent by default (the v11.2 release is unchanged without them):
+- ``dictionary_supplement``: CSV with the dictionary's columns appended to the previous dictionary (no variable may repeat);
+- ``csv_outputs``: {"parquet_only": [table names]} writes those tables only in Parquet (e.g. the restated panel);
+- ``quality_gate``: runs marketdata.validation.research_gate on the delivery (``accounts``, ``controls`` optional; the PIT gap cells
+  are passed), writes qualidade/ and fails on a ``falha`` or when a check listed in ``require_ok`` is not ``ok``.
 """
 from __future__ import annotations
 
@@ -51,11 +56,17 @@ HYPOTHESIS_RULES = {
     "lease_liabilities_identified": ("outside", "no_lease_line_outside_debt_in_document_assumed_zero", "zero_por_ausencia_de_linha", "reportado")}
 
 
-def save(folder: Path, name: str, frame: pl.DataFrame) -> None:
-    """Parquet plus CSV (lists of strings joined by ';', other nested columns dropped), as every delivery since v10d."""
+def _save(folder: Path, name: str, frame: pl.DataFrame, parquet_only=()) -> None:
+    """Parquet plus CSV (lists of strings joined by ';', other nested columns dropped), as every delivery since v10d; tables named in
+    ``parquet_only`` (v12 ``csv_outputs``) get no CSV."""
     frame.write_parquet(folder / f"{name}.parquet", compression="zstd")
+    if name in parquet_only:
+        return
     flat = frame.with_columns([pl.col(c).list.join(";") for c, t in frame.schema.items() if t.is_nested() and t.inner == pl.String])
     flat.drop([c for c, t in flat.schema.items() if t.is_nested()]).write_csv(folder / f"{name}.csv")
+
+
+save = _save
 
 
 def agreement(icpc, owners):
@@ -301,6 +312,8 @@ def deliver(config_path) -> dict:
     previous_dir = at(cfg["previous_delivery"])
     documents, selection_path, universe_path = at(cfg["documents"]), at(cfg["selection"]), at(cfg["universe"])
     labels = cfg["labels"]  # names of files, columns and groups of this release (e.g. previous "v11", current "v11_2")
+    parquet_only = set((cfg.get("csv_outputs") or {}).get("parquet_only", []))
+    save = lambda folder, name, frame: _save(folder, name, frame, parquet_only)
     prev, cur = labels["previous"], labels["current"]
     sel = pl.read_parquet(selection_path)
     universe = pl.read_parquet(universe_path)
@@ -374,7 +387,14 @@ def deliver(config_path) -> dict:
                               for w, label in [("quarter", "trimestre"), ("ttm", "ttm")]]).sort("janela", "classe")  # group_by has no row order
     save(out, "icpc09_concordancia", icpc_summary)
     save(out, "crescimento_base_unica_resumo", growth_summary)
-    save(out, "dicionario", pl.read_parquet(previous_dir / "dicionario.parquet"))
+    dictionary = pl.read_parquet(previous_dir / "dicionario.parquet")
+    if cfg.get("dictionary_supplement"):
+        supplement = pl.read_csv(at(cfg["dictionary_supplement"]), infer_schema_length=0).select(dictionary.columns).cast(dictionary.schema)
+        repeated = sorted(set(supplement["variable"].to_list()) & set(dictionary["variable"].to_list()))
+        if repeated or supplement["variable"].is_duplicated().any():
+            raise ValueError(f"suplemento do dicionário com variável repetida: {repeated[:5]}")
+        dictionary = pl.concat([dictionary, supplement])
+    save(out, "dicionario", dictionary)
     guide = json.loads((previous_dir / "orientacoes.json").read_text(encoding="utf8"))
     if cfg.get("guide"):
         guide[:0] = [{"assunto": cfg["guide"]["assunto"], "orientacao": cfg["guide"]["orientacao"].format(
@@ -419,7 +439,19 @@ def deliver(config_path) -> dict:
                                   f"{cur}_nova": pit_cells.filter(pl.col("company_id").is_in(new_ids) & (pl.col("gap_state") == "internal")).height,
                                   f"{cur}_unmapped": pit_cells.filter((pl.col("gap_state") == "internal") & (pl.col("primary_cause") == "unmapped")).height},
                 "gate_failures": gate.group_by("failure", "classe").len().sort("failure", "classe").to_dicts() if gate.height else []}
+    gate_cfg = cfg.get("quality_gate")
+    if gate_cfg is not None:
+        from marketdata.validation.research_gate import run as run_gate
+        quality = run_gate(panel=out, output=out / "qualidade", accounts=at(gate_cfg["accounts"]) if gate_cfg.get("accounts") else None,
+                           controls=at(gate_cfg["controls"]) if gate_cfg.get("controls") else None, gaps=pit_gaps / "celulas.parquet")
+        situations = {c["checagem"]: c["situacao"] for c in quality["checagens"]["painel"]}
+        not_ok = [c for c in gate_cfg.get("require_ok", []) if situations.get(c) != "ok"]
+        manifest["quality_gate"] = {"situacao": quality["situacao"], "falhas": quality["falhas"], "alertas": quality["alertas"],
+                                    "require_ok": gate_cfg.get("require_ok", []), "require_ok_not_ok": not_ok}
     (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2, default=str), encoding="utf8")
+    if gate_cfg is not None and (manifest["quality_gate"]["falhas"] or manifest["quality_gate"]["require_ok_not_ok"]):
+        raise ValueError(f"portão de qualidade do painel: falhas {manifest['quality_gate']['falhas']}, "
+                         f"checagens exigidas sem ok {manifest['quality_gate']['require_ok_not_ok']} (ver qualidade/qualidade.json)")
     if unexpected_changes.height:
         raise ValueError(f"colunas das chaves anteriores mudaram sem causa permitida: ver mudancas_vs_{prev}")
     if unexpected.height:

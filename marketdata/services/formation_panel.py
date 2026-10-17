@@ -12,6 +12,9 @@ instead of the provider volume (``b3_liquidity_prices``); prices and returns are
 Optional v11.1 keys, absent by default: ``inputs.liquidity_successions`` (documented code
 successions of the same company measured across the change, ``liquidity_successions``) and
 ``liquidity_volume_basis_label`` (labels volume_basis by the B3 volume actually used).
+Optional v12 block, absent by default: ``market_signals`` (with ``inputs.market_factors``, the NEFIN daily factors, and
+``inputs.market_capitalization``, the frozen documental capitalization) adds momentum 12-1, CAPM and Fama-French 3 betas, the
+market value of the formation month and the factor-adjusted returns of the 3-month window (marketdata.services.market_signals).
 """
 import argparse
 from datetime import date, timedelta
@@ -794,7 +797,7 @@ def execute(config_path):
     if (out / "manifest.json").exists():
         raise ValueError("Output exists; choose a new directory")
     inputs = {k: resolve(cfg["inputs"][k]) for k in ["panel", "prices", "sources", "candidates", "risk_free", "supplementary_prices", "return_corrections",
-                                                     "liquidity_volumes", "liquidity_successions"]
+                                                     "liquidity_volumes", "liquidity_successions", "market_factors", "market_capitalization"]
               if k in cfg["inputs"]}
     panel = pl.read_parquet(inputs["panel"])
     prices = pl.read_parquet(inputs["prices"])
@@ -822,6 +825,12 @@ def execute(config_path):
                                          successions=(pl.read_csv(inputs["liquidity_successions"], infer_schema_length=0)
                                                       if "liquidity_successions" in inputs else None),
                                          label_volume_basis=bool(cfg.get("liquidity_volume_basis_label")))
+    if cfg.get("market_signals") is not None:
+        from marketdata.services.market_signals import add_market_signals, load_factors
+        if "market_factors" not in inputs or "market_capitalization" not in inputs:
+            raise ValueError("market_signals requer inputs.market_factors e inputs.market_capitalization")
+        capitalization = pl.read_parquet(inputs["market_capitalization"], columns=["company_id", "ano_mes", "d", "finalidade", "me_documental"])
+        merged = add_market_signals(merged, extras["prices"], load_factors(inputs["market_factors"]), capitalization, cfg["market_signals"])
     final = out
     out = begin_output(final)  # written in <out>.partial, published at the end (one rerun rule for every command)
     merged.write_parquet(out / "painel_formacao.parquet", compression="zstd")
@@ -872,6 +881,10 @@ def execute(config_path):
                **({"return_corrections_applied": int(merged["return_correction_3m"].is_not_null().sum())} if corrections is not None else {}),
                **({"liquidity_volume_source": "b3_cotahist_financial_volume (inputs.liquidity_volumes)"} if "liquidity_volumes" in inputs else {}),
                **({"liquidity_successions": extras["successions"]} if "successions" in extras else {}),
+               **({"market_signals": {"options": cfg["market_signals"],
+                                      "filled": {c: int(merged[c].is_not_null().sum()) for c in ["mom_12_1", "beta_capm", "market_value", "ret_capm_3m", "ret_ff3_3m"]},
+                                      "factor_status_3m": merged.filter(pl.col("provider_symbol").is_not_null()).group_by("factor_status_3m").len()
+                                      .sort("factor_status_3m").to_dicts()}} if cfg.get("market_signals") is not None else {}),
                **({"return_corrections_by_type": merged.filter(pl.col("return_correction_type_3m").is_not_null()).group_by("return_correction_type_3m").len()
                    .sort("return_correction_type_3m").to_dicts()} if corrections is not None and "correction_type" in corrections.columns else {}),
                "config": cfg, "inputs": {str(p): compute_file_sha256(p) for p in inputs.values()}, "code": compute_file_sha256(Path(__file__)),
