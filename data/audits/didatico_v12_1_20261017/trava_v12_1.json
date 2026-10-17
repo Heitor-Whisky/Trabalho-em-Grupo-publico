@@ -1,0 +1,259 @@
+{
+  "linhas": {
+    "v12": 9293,
+    "v12_1": 9317,
+    "companhias_v12": 320,
+    "companhias_v12_1": 320
+  },
+  "linhas_novas": [
+    {
+      "cause": "contax_tipo",
+      "linhas": 1,
+      "companhias": [
+        "BR_CVM_019100"
+      ]
+    },
+    {
+      "cause": "linhagem_sinqia",
+      "linhas": 2,
+      "companhias": [
+        "BR_CVM_022799"
+      ]
+    },
+    {
+      "cause": "linhagem_somos",
+      "linhas": 4,
+      "companhias": [
+        "BR_CVM_022551"
+      ]
+    },
+    {
+      "cause": "maturacao_antecessora",
+      "linhas": 12,
+      "companhias": [
+        "BR_CVM_018970",
+        "BR_CVM_023264",
+        "BR_CVM_023574"
+      ]
+    },
+    {
+      "cause": "rumo_d1",
+      "linhas": 8,
+      "companhias": [
+        "BR_CVM_017450"
+      ]
+    }
+  ],
+  "linhas_que_saem": [
+    {
+      "cause": "rumo_d1",
+      "linhas": 3,
+      "companhias": [
+        "BR_CVM_017450"
+      ]
+    }
+  ],
+  "linhas_novas_lista": [
+    {
+      "company_id": "BR_CVM_017450",
+      "formation_date": "2013-03-31",
+      "cause": "rumo_d1",
+      "provider_symbol": "ALLL3.B3"
+    },
+    {
+      "company_id": "BR_CVM_017450",
+      "formation_date": "2013-06-30",
+      "cause": "rumo_d1",
+      "provider_symbol": "ALLL3.B3"
+    },
+    {
+      "company_id": "BR_CVM_017450",
+      "formation_date": "2013-09-30",
+      "cause": "rumo_d1",
+      "provider_symbol": "ALLL3.B3"
+    },
+    {
+      "company_id": "BR_CVM_017450",
+      "formation_date": "2013-12-31",
+      "cause": "rumo_d1",
+      "provider_symbol": "ALLL3.B3"
+    },
+    {
+      "company_id": "BR_CVM_017450",
+      "formation_date": "2014-03-31",
+      "cause": "rumo_d1",
+      "provider_symbol": "ALLL3.B3"
+    },
+    {
+      "company_id": "BR_CVM_017450",
+      "formation_date": "2014-06-30",
+      "cause": "rumo_d1",
+      "provider_symbol": "ALLL3.B3"
+    },
+    {
+      "company_id": "BR_CVM_017450",
+      "formation_date": "2014-09-30",
+      "cause": "rumo_d1",
+      "provider_symbol": "ALLL3.B3"
+    },
+    {
+      "company_id": "BR_CVM_017450",
+      "formation_date": "2014-12-31",
+      "cause": "rumo_d1",
+      "provider_symbol": "ALLL3.B3"
+    },
+    {
+      "company_id": "BR_CVM_018970",
+      "formation_date": "2017-03-31",
+      "cause": "maturacao_antecessora",
+      "provider_symbol": "TIET11.B3"
+    },
+    {
+      "company_id": "BR_CVM_018970",
+      "formation_date": "2017-06-30",
+      "cause": "maturacao_antecessora",
+      "provider_symbol": "TIET4.B3"
+    },
+    {
+      "company_id": "BR_CVM_018970",
+      "formation_date": "2017-09-30",
+      "cause": "maturacao_antecessora",
+      "provider_symbol": "TIET3.B3"
+    },
+    {
+      "company_id": "BR_CVM_018970",
+      "formation_date": "2017-12-31",
+      "cause": "maturacao_antecessora",
+      "provider_symbol": "TIET3.B3"
+    },
+    {
+      "company_id": "BR_CVM_019100",
+      "formation_date": "2019-12-31",
+      "cause": "contax_tipo",
+      "provider_symbol": "LIQO3.B3"
+    },
+    {
+      "company_id": "BR_CVM_022551",
+      "formation_date": "2014-09-30",
+      "cause": "linhagem_somos",
+      "provider_symbol": "SEDU3.B3"
+    },
+    {
+      "company_id": "BR_CVM_022551",
+      "formation_date": "2014-12-31",
+      "cause": "linhagem_somos",
+      "provider_symbol": "SEDU3.B3"
+    },
+    {
+      "company_id": "BR_CVM_022551",
+      "formation_date": "2015-03-31",
+      "cause": "linhagem_somos",
+      "provider_symbol": "SEDU3.B3"
+    },
+    {
+      "company_id": "BR_CVM_022551",
+      "formation_date": "2015-06-30",
+      "cause": "linhagem_somos",
+      "provider_symbol": "SEDU3.B3"
+    },
+    {
+      "company_id": "BR_CVM_022799",
+      "formation_date": "2016-03-31",
+      "cause": "linhagem_sinqia",
+      "provider_symbol": "SQIA3.B3"
+    },
+    {
+      "company_id": "BR_CVM_022799",
+      "formation_date": "2016-06-30",
+      "cause": "linhagem_sinqia",
+      "provider_symbol": "SQIA3.B3"
+    },
+    {
+      "company_id": "BR_CVM_023264",
+      "formation_date": "2014-12-31",
+      "cause": "maturacao_antecessora",
+      "provider_symbol": "ABEV3.SA"
+    },
+    {
+      "company_id": "BR_CVM_023264",
+      "formation_date": "2015-03-31",
+      "cause": "maturacao_antecessora",
+      "provider_symbol": "ABEV3.SA"
+    },
+    {
+      "company_id": "BR_CVM_023264",
+      "formation_date": "2015-06-30",
+      "cause": "maturacao_antecessora",
+      "provider_symbol": "ABEV3.SA"
+    },
+    {
+      "company_id": "BR_CVM_023264",
+      "formation_date": "2015-09-30",
+      "cause": "maturacao_antecessora",
+      "provider_symbol": "ABEV3.SA"
+    },
+    {
+      "company_id": "BR_CVM_023574",
+      "formation_date": "2016-03-31",
+      "cause": "maturacao_antecessora",
+      "provider_symbol": "MEAL3.SA"
+    },
+    {
+      "company_id": "BR_CVM_023574",
+      "formation_date": "2016-06-30",
+      "cause": "maturacao_antecessora",
+      "provider_symbol": "MEAL3.SA"
+    },
+    {
+      "company_id": "BR_CVM_023574",
+      "formation_date": "2016-09-30",
+      "cause": "maturacao_antecessora",
+      "provider_symbol": "MEAL3.SA"
+    },
+    {
+      "company_id": "BR_CVM_023574",
+      "formation_date": "2016-12-31",
+      "cause": "maturacao_antecessora",
+      "provider_symbol": "MEAL3.SA"
+    }
+  ],
+  "linhas_que_saem_lista": [
+    {
+      "company_id": "BR_CVM_017450",
+      "formation_date": "2017-06-30",
+      "cause": "rumo_d1",
+      "provider_symbol": "RAIL3.SA"
+    },
+    {
+      "company_id": "BR_CVM_017450",
+      "formation_date": "2017-09-30",
+      "cause": "rumo_d1",
+      "provider_symbol": "RAIL3.SA"
+    },
+    {
+      "company_id": "BR_CVM_017450",
+      "formation_date": "2017-12-31",
+      "cause": "rumo_d1",
+      "provider_symbol": "RAIL3.SA"
+    }
+  ],
+  "celulas_por_causa": {
+    "contagem_da_companhia": 216,
+    "curadoria_cur09": 62,
+    "insumo_v12_1": 6548,
+    "linhagem_sinqia": 217,
+    "linhagem_somos": 74,
+    "rumo_d1": 416,
+    "winsorizacao": 2972
+  },
+  "colunas_novas": {
+    "transicao_ifrs16": 666,
+    "maturity_via_predecessor": 12
+  },
+  "outra": 0,
+  "inputs": {
+    "data\\exports\\mestrado_didatico_v12_20261017\\base_principal.parquet": "da9434bb00cb5a8f2af17c042c1c26875707e91c6db3a88e7d2df685d3449b88",
+    "data\\exports\\mestrado_didatico_v12_1_20261017\\base_principal.parquet": "7ef16b1a907c2a3818314cde8c1846ff33cffdf38948e75536d44da7875b2801"
+  },
+  "code_sha256": "eb20c8fc8966b907f707bdeee29cd22a6426c3d27ca5c598c86a1b38890d75c2"
+}

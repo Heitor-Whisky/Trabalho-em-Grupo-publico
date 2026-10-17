@@ -1,8 +1,22 @@
-# Entrega atual — v12 (painel, formação e base)
+# Entrega atual — v12 (painel) e v12.1 (formação e base)
+
+A base vigente é a [v12.1](../../data/exports/mestrado_didatico_v12_1_20261017/LEIA_ME_BASE_DIDATICA_V12_1.md), com 9.317 observações de 320 companhias e a comum (ampliado) de 9.132. Ela usa o painel v12 e a [formação v12.1](../../data/audits/formacao_v12_1_20261017/LEIA_ME.md), sem rodada contábil.
+
+Mudanças em relação à v12:
+- a Rumo pela identidade do emissor;
+- as sucessões de liquidez da Somos e da Sinqia;
+- a Contax pelo tipo de correção de sucessão com direitos;
+- a maturação que conta a antecessora do D1;
+- a marca e o cenário da transição do IFRS 16;
+- o CUR09 (OGX Maranhão).
+
+A trava v12 → v12.1 não tem diferença sem causa. A planilha de leitura é a [BASE_ESTUDO_MESTRADO_v12_1.xlsx](../../BASE_ESTUDO_MESTRADO_v12_1.xlsx); a estimação está em [estimacao_v12_1](../../data/audits/estimacao_v12_1_20261017). O plano e as decisões estão em [PROXIMA_ETAPA_V12.md](../../docs/pesquisa/PROXIMA_ETAPA_V12.md).
+
+A base v12, descrita abaixo, continua disponível.
 
 O painel atual é o [v12](../../data/exports/v12_20261017/LEIA_ME_V12.md), com 19.211 observações de 428 companhias ([Excel v12](../../PAINEL_FUNDAMENTOS_MESTRADO_v12.xlsx), aba **Painel**). É o painel v11.2 refeito com as correções contábeis da v12, mais as 59 companhias do universo sem o requisito de 5 anos. Nas 369 companhias antigas, cada célula alterada do painel largo das rodadas (PIT e reapresentado) tem a causa provada na trilha, célula a célula. Nas colunas montadas na entrega, a causa é por companhia, a das 276 companhias com mudança documentada; ela foi provada célula a célula nas 42 alterações das outras 9 companhias. O ICPC 09 não entrou no comparador. Ver [LEIA_ME do painel](../../data/exports/v12_20261017/LEIA_ME_V12.md).
 
-A base vigente é a [v12](../../data/exports/mestrado_didatico_v12_20261017/LEIA_ME_BASE_DIDATICA_V12.md), com 9.293 observações de 320 companhias e a comum (ampliado) de 9.108. Traz as regressoras de mercado (tamanho de mercado, book-to-market, momento e beta), os retornos ajustados por CAPM e Fama-French 3 e os cenários de cada hipótese ou correção da v12. A trava contra a v11.4 não tem diferença sem causa. A planilha de leitura é a [BASE_ESTUDO_MESTRADO_v12.xlsx](../../BASE_ESTUDO_MESTRADO_v12.xlsx).
+A base v12 é a [v12](../../data/exports/mestrado_didatico_v12_20261017/LEIA_ME_BASE_DIDATICA_V12.md), com 9.293 observações de 320 companhias e a comum (ampliado) de 9.108. Traz as regressoras de mercado (tamanho de mercado, book-to-market, momento e beta), os retornos ajustados por CAPM e Fama-French 3 e os cenários de cada hipótese ou correção da v12. A trava contra a v11.4 não tem diferença sem causa. A planilha de leitura é a [BASE_ESTUDO_MESTRADO_v12.xlsx](../../BASE_ESTUDO_MESTRADO_v12.xlsx).
 
 Registros da versão:
 - [execução](../../data/audits/v12_20261016/LEIA_ME.md) e [plano](../../data/audits/v12_20261016/PLANO_FASES_2_A_6.md);

@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=411071&numSequencia=0&numVersao=0",
+    "arquivo": "fontes/OGPAR_2014_FR_conclusao_PGN.bin",
+    "sha256": "931b4e669ba32230399f63c4e1c0eaeb7a250cc8f6db2ac01ed3f0198156c5f7",
+    "bytes": 224120,
+    "consultado_em": "2026-10-17T18:01:22Z",
+    "data_disponibilidade": "2014-02-19",
+    "descricao": "RAD/CVM ÓLEO E GÁS PARTICIPAÇÕES S/A (CVM 20168): Fato Relevante | assunto: Conclusão do Investimento da E.ON e Cambuhy na Parnaíba Gás Natural S.A | entregue em 2014-02-19 | numProtocolo 411071 | OGX Maranhão 1T14",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=916908&numSequencia=441642&numVersao=1",
+    "arquivo": "fontes/OSXB_2021_ITR3T21_DF_parecer.bin",
+    "sha256": "9695458002896731585ea2f5c04a017d1c0be7082adafde2945b1b629e385b06",
+    "bytes": 2048795,
+    "consultado_em": "2026-10-17T18:01:25Z",
+    "data_disponibilidade": "2021-11-12",
+    "descricao": "RAD/CVM OSX BRASIL S.A. (CVM 21342): Dados Econômico-Financeiros | assunto: Demonstrações Financeiras Intermediárias OSX 3º ITR 2021 com parecer assinado pela BKR | entregue em 2021-11-12 | protocolo 021342IPE300920210104451211-94 | OSX 3T21",
+    "content_type": "text/html"
+  }
+]

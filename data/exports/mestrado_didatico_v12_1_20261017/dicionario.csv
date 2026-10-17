@@ -1,0 +1,346 @@
+﻿variable,definition,formula,unit,limitation,gretl_name
+return_future_pct,Retorno futuro percentual absoluto (não relativo a benchmark) com Adjusted Close Yahoo,100 × (preço ajustado de saída / entrada − 1),pontos percentuais,Não é retorno total auditado nem garantia de execução,ret3m_pct
+signal_period_id,"Trimestre civil do recebimento CVM, usado como índice temporal da estimação; não altera referência fiscal",ano do sinal × 4 + trimestre − 1,inteiro,Sinais em dias diferentes do mesmo trimestre não têm janelas idênticas,time_id
+roa_pct,Rentabilidade pelo lucro líquido total TTM sobre ativo médio,100 × lucro líquido total TTM / ((ativo atual + ativo de doze meses antes) / 2),pontos percentuais,Prejuízos e zeros preservados; sem substituição pelo ativo final.,roa_pct
+equity_assets_pct,Patrimônio líquido total sobre ativo total,100 × patrimônio líquido total / ativo total,pontos percentuais,Patrimônio negativo preservado; ativo total precisa ser positivo.,eq_assets_pct
+ln_assets,Tamanho pelo logaritmo natural do ativo total positivo,ln(ativo total em reais),log de reais nominais,Sem deflacionamento; considerar efeitos temporais na estimação,ln_assets
+cfo_assets_pct,Geração de caixa operacional TTM sobre ativo médio,100 × FCO TTM / ((ativo atual + ativo de doze meses antes) / 2),pontos percentuais,Não substitui ativo médio pelo final; caixa operacional negativo permitido,cfo_assets_pct
+revenue_growth_pct,"Variação anual da receita líquida acumulada no ano, no mesmo documento","100 × (receita acumulada no ano / receita acumulada do mesmo período do ano anterior, comparativo do mesmo documento − 1)",pontos percentuais,Mesma base contábil por construção (período atual e comparativo do mesmo arquivo). No 1º trimestre a janela é de três meses. Só definido com comparativo positivo; nulo em caso contrário.,growth_pct
+debt_assets_pct,Dívida financeira identificada de curto e longo prazo sobre ativo total,100 × financial_debt_identified / assets,pontos percentuais,Não é passivo total; abrangência de arrendamentos depende dos componentes identificados. Não se presume cobertura uniforme. Não limitado a 100%.,debt_assets_pct
+cash_assets_pct,Caixa e equivalentes sobre ativo total,100 × caixa e equivalentes / ativo total,pontos percentuais,Conta reportada; zeros são valores divulgados.,cash_assets_pct
+asset_turnover,Giro do ativo: receita líquida TTM sobre ativo médio,receita líquida TTM / ((ativo atual + ativo de doze meses antes) / 2),vezes,"Razão, não percentual; ativo médio precisa ser positivo.",turnover
+ln_me,Tamanho de mercado: logaritmo natural do valor de mercado da companhia no mês da formação,ln(valor de mercado em reais),log de reais nominais,"Capitalização documental do FF3 v2.23, variante contemporânea (ações em circulação do documento disponível na data); conferida contra a composição do capital da CVM desde 2020 (data/audits/formacao_v12_20261017/sinais).",ln_me
+bm,Book-to-market: patrimônio líquido total da demonstração da linha sobre o valor de mercado no mês da formação,patrimônio líquido total / valor de mercado,razão,Patrimônio da linhagem contábil (conhecido na formação) e valor de mercado do FF3; patrimônio negativo preservado.,bm
+mom_pct,Momento 12-1: retorno do papel do fim do mês m-12 ao fim do mês m-1 (m = mês da formação),100 × (P(m-1) / P(m-12) − 1),pontos percentuais,"Preços ajustados do papel selecionado na formação, mesmo segmento de ajuste nas duas pontas e sem histórico de outro emissor.",mom_pct
+beta_capm,Beta CAPM do papel contra o mercado do NEFIN,"MQO dos excessos mensais de retorno sobre Rm − Rf, de 24 a 60 meses até o mês anterior à formação",coeficiente,Fatores diários do NEFIN compostos entre as datas das barras mensais; nulo com menos de 24 meses.,beta_capm
+return_future_pct_winsor,Versão tratada de return_future_pct,"min(max(original, p1(t)), p99(t)) dentro de cada signal_date",pontos percentuais,"Limites calculados só com as observações da mesma data (signal_date); com poucas companhias por data, os percentis cortam cerca de uma observação por lado. Original preservado. Retorno: limites nas linhas com retorno realizado, conhecido só na saída da janela.",ret3m_w
+roa_pct_winsor,Versão tratada de roa_pct,"min(max(original, p1(t)), p99(t)) dentro de cada signal_date, percentis da população elegível na formação",pontos percentuais,"Limites calculados, em cada data (signal_date), sobre as linhas que passam em todos os filtros de informação da formação, inclusive a maturação, sem exigir retorno observado. Original preservado. Limites só com valores admissíveis (finitos, conhecidos na formação, consistentes e sem escopo misto). Valores não admissíveis ficam NA na cópia winsorizada.",roa_w
+equity_assets_pct_winsor,Versão tratada de equity_assets_pct,"min(max(original, p1(t)), p99(t)) dentro de cada signal_date, percentis da população elegível na formação",pontos percentuais,"Limites calculados, em cada data (signal_date), sobre as linhas que passam em todos os filtros de informação da formação, inclusive a maturação, sem exigir retorno observado. Original preservado. Limites só com valores admissíveis (finitos, conhecidos na formação, consistentes e sem escopo misto). Valores não admissíveis ficam NA na cópia winsorizada.",eq_assets_w
+debt_assets_pct_winsor,Versão tratada de debt_assets_pct,"min(max(original, p1(t)), p99(t)) dentro de cada signal_date, percentis da população elegível na formação",pontos percentuais,"Limites calculados, em cada data (signal_date), sobre as linhas que passam em todos os filtros de informação da formação, inclusive a maturação, sem exigir retorno observado. Original preservado. Limites só com valores admissíveis (finitos, conhecidos na formação, consistentes e sem escopo misto). Valores não admissíveis ficam NA na cópia winsorizada.",debt_assets_w
+revenue_growth_pct_winsor,Versão tratada de revenue_growth_pct,"min(max(original, p1(t)), p99(t)) dentro de cada signal_date, percentis da população elegível na formação",pontos percentuais,"Limites calculados, em cada data (signal_date), sobre as linhas que passam em todos os filtros de informação da formação, inclusive a maturação, sem exigir retorno observado. Original preservado. Limites só com valores admissíveis (finitos, conhecidos na formação, consistentes e sem escopo misto). Valores não admissíveis ficam NA na cópia winsorizada.",growth_w
+cfo_assets_pct_winsor,Versão tratada de cfo_assets_pct,"min(max(original, p1(t)), p99(t)) dentro de cada signal_date, percentis da população elegível na formação",pontos percentuais,"Limites calculados, em cada data (signal_date), sobre as linhas que passam em todos os filtros de informação da formação, inclusive a maturação, sem exigir retorno observado. Original preservado. Limites só com valores admissíveis (finitos, conhecidos na formação, consistentes e sem escopo misto). Valores não admissíveis ficam NA na cópia winsorizada.",cfo_assets_w
+cash_assets_pct_winsor,Versão tratada de cash_assets_pct,"min(max(original, p1(t)), p99(t)) dentro de cada signal_date, percentis da população elegível na formação",pontos percentuais,"Limites calculados, em cada data (signal_date), sobre as linhas que passam em todos os filtros de informação da formação, inclusive a maturação, sem exigir retorno observado. Original preservado. Limites só com valores admissíveis (finitos, conhecidos na formação, consistentes e sem escopo misto). Valores não admissíveis ficam NA na cópia winsorizada.",cash_assets_w
+asset_turnover_winsor,Versão tratada de asset_turnover,"min(max(original, p1(t)), p99(t)) dentro de cada signal_date, percentis da população elegível na formação",vezes,"Limites calculados, em cada data (signal_date), sobre as linhas que passam em todos os filtros de informação da formação, inclusive a maturação, sem exigir retorno observado. Original preservado. Limites só com valores admissíveis (finitos, conhecidos na formação, consistentes e sem escopo misto). Valores não admissíveis ficam NA na cópia winsorizada.",turnover_w
+excess_return_pct_winsor,Versão tratada de excess_return_pct,"min(max(original, p1(t)), p99(t)) dentro de cada signal_date",pontos percentuais,"Limites calculados só com as observações da mesma data (signal_date); com poucas companhias por data, os percentis cortam cerca de uma observação por lado. Original preservado. Retorno: limites nas linhas com retorno realizado, conhecido só na saída da janela.",exc3m_w
+return_volume_first_pct_winsor,Versão tratada de return_volume_first_pct,"min(max(original, p1(t)), p99(t)) dentro de cada signal_date",pontos percentuais,"Limites calculados só com as observações da mesma data (signal_date); com poucas companhias por data, os percentis cortam cerca de uma observação por lado. Original preservado. Retorno: limites nas linhas com retorno realizado, conhecido só na saída da janela.",ret3m_vol_w
+excess_rf_pct_winsor,Versão tratada de excess_rf_pct,"min(max(original, p1(t)), p99(t)) dentro de cada signal_date",pontos percentuais,"Limites calculados só com as observações da mesma data (signal_date); com poucas companhias por data, os percentis cortam cerca de uma observação por lado. Original preservado. Retorno: limites nas linhas com retorno realizado, conhecido só na saída da janela.",exccdi3m_w
+bm_winsor,Versão tratada de bm,"min(max(original, p1(t)), p99(t)) dentro de cada signal_date, percentis da população elegível na formação",razão,"Limites calculados, em cada data (signal_date), sobre as linhas que passam em todos os filtros de informação da formação, inclusive a maturação, sem exigir retorno observado. Original preservado. Limites só com valores admissíveis (finitos, conhecidos na formação, consistentes e sem escopo misto). Valores não admissíveis ficam NA na cópia winsorizada.",bm_w
+mom_pct_winsor,Versão tratada de mom_pct,"min(max(original, p1(t)), p99(t)) dentro de cada signal_date, percentis da população elegível na formação",pontos percentuais,"Limites calculados, em cada data (signal_date), sobre as linhas que passam em todos os filtros de informação da formação, inclusive a maturação, sem exigir retorno observado. Original preservado. Limites só com valores admissíveis (finitos, conhecidos na formação, consistentes e sem escopo misto). Valores não admissíveis ficam NA na cópia winsorizada.",mom_w
+beta_capm_winsor,Versão tratada de beta_capm,"min(max(original, p1(t)), p99(t)) dentro de cada signal_date, percentis da população elegível na formação",coeficiente,"Limites calculados, em cada data (signal_date), sobre as linhas que passam em todos os filtros de informação da formação, inclusive a maturação, sem exigir retorno observado. Original preservado. Limites só com valores admissíveis (finitos, conhecidos na formação, consistentes e sem escopo misto). Valores não admissíveis ficam NA na cópia winsorizada.",beta_w
+ret_capm_pct_winsor,Versão tratada de ret_capm_pct,"min(max(original, p1(t)), p99(t)) dentro de cada signal_date",pontos percentuais,"Limites calculados só com as observações da mesma data (signal_date); com poucas companhias por data, os percentis cortam cerca de uma observação por lado. Original preservado. Retorno: limites nas linhas com retorno realizado, conhecido só na saída da janela.",ret_capm_w
+ret_ff3_pct_winsor,Versão tratada de ret_ff3_pct,"min(max(original, p1(t)), p99(t)) dentro de cada signal_date",pontos percentuais,"Limites calculados só com as observações da mesma data (signal_date); com poucas companhias por data, os percentis cortam cerca de uma observação por lado. Original preservado. Retorno: limites nas linhas com retorno realizado, conhecido só na saída da janela.",ret_ff3_w
+return_future_pct_winsor_w25,Versão tratada de return_future_pct,"min(max(original, p2.5(t)), p97.5(t)) dentro de cada signal_date",pontos percentuais,"Limites calculados só com as observações da mesma data (signal_date); com poucas companhias por data, os percentis cortam cerca de uma observação por lado. Original preservado. Retorno: limites nas linhas com retorno realizado, conhecido só na saída da janela.",ret3m_w25
+roa_pct_winsor_w25,Versão tratada de roa_pct,"min(max(original, p2.5(t)), p97.5(t)) dentro de cada signal_date, percentis da população elegível na formação",pontos percentuais,"Limites calculados, em cada data (signal_date), sobre as linhas que passam em todos os filtros de informação da formação, inclusive a maturação, sem exigir retorno observado. Original preservado. Limites só com valores admissíveis (finitos, conhecidos na formação, consistentes e sem escopo misto). Valores não admissíveis ficam NA na cópia winsorizada.",roa_w25
+equity_assets_pct_winsor_w25,Versão tratada de equity_assets_pct,"min(max(original, p2.5(t)), p97.5(t)) dentro de cada signal_date, percentis da população elegível na formação",pontos percentuais,"Limites calculados, em cada data (signal_date), sobre as linhas que passam em todos os filtros de informação da formação, inclusive a maturação, sem exigir retorno observado. Original preservado. Limites só com valores admissíveis (finitos, conhecidos na formação, consistentes e sem escopo misto). Valores não admissíveis ficam NA na cópia winsorizada.",eq_assets_w25
+debt_assets_pct_winsor_w25,Versão tratada de debt_assets_pct,"min(max(original, p2.5(t)), p97.5(t)) dentro de cada signal_date, percentis da população elegível na formação",pontos percentuais,"Limites calculados, em cada data (signal_date), sobre as linhas que passam em todos os filtros de informação da formação, inclusive a maturação, sem exigir retorno observado. Original preservado. Limites só com valores admissíveis (finitos, conhecidos na formação, consistentes e sem escopo misto). Valores não admissíveis ficam NA na cópia winsorizada.",debt_assets_w25
+revenue_growth_pct_winsor_w25,Versão tratada de revenue_growth_pct,"min(max(original, p2.5(t)), p97.5(t)) dentro de cada signal_date, percentis da população elegível na formação",pontos percentuais,"Limites calculados, em cada data (signal_date), sobre as linhas que passam em todos os filtros de informação da formação, inclusive a maturação, sem exigir retorno observado. Original preservado. Limites só com valores admissíveis (finitos, conhecidos na formação, consistentes e sem escopo misto). Valores não admissíveis ficam NA na cópia winsorizada.",growth_w25
+cfo_assets_pct_winsor_w25,Versão tratada de cfo_assets_pct,"min(max(original, p2.5(t)), p97.5(t)) dentro de cada signal_date, percentis da população elegível na formação",pontos percentuais,"Limites calculados, em cada data (signal_date), sobre as linhas que passam em todos os filtros de informação da formação, inclusive a maturação, sem exigir retorno observado. Original preservado. Limites só com valores admissíveis (finitos, conhecidos na formação, consistentes e sem escopo misto). Valores não admissíveis ficam NA na cópia winsorizada.",cfo_assets_w25
+cash_assets_pct_winsor_w25,Versão tratada de cash_assets_pct,"min(max(original, p2.5(t)), p97.5(t)) dentro de cada signal_date, percentis da população elegível na formação",pontos percentuais,"Limites calculados, em cada data (signal_date), sobre as linhas que passam em todos os filtros de informação da formação, inclusive a maturação, sem exigir retorno observado. Original preservado. Limites só com valores admissíveis (finitos, conhecidos na formação, consistentes e sem escopo misto). Valores não admissíveis ficam NA na cópia winsorizada.",cash_assets_w25
+asset_turnover_winsor_w25,Versão tratada de asset_turnover,"min(max(original, p2.5(t)), p97.5(t)) dentro de cada signal_date, percentis da população elegível na formação",vezes,"Limites calculados, em cada data (signal_date), sobre as linhas que passam em todos os filtros de informação da formação, inclusive a maturação, sem exigir retorno observado. Original preservado. Limites só com valores admissíveis (finitos, conhecidos na formação, consistentes e sem escopo misto). Valores não admissíveis ficam NA na cópia winsorizada.",turnover_w25
+excess_return_pct_winsor_w25,Versão tratada de excess_return_pct,"min(max(original, p2.5(t)), p97.5(t)) dentro de cada signal_date",pontos percentuais,"Limites calculados só com as observações da mesma data (signal_date); com poucas companhias por data, os percentis cortam cerca de uma observação por lado. Original preservado. Retorno: limites nas linhas com retorno realizado, conhecido só na saída da janela.",exc3m_w25
+return_volume_first_pct_winsor_w25,Versão tratada de return_volume_first_pct,"min(max(original, p2.5(t)), p97.5(t)) dentro de cada signal_date",pontos percentuais,"Limites calculados só com as observações da mesma data (signal_date); com poucas companhias por data, os percentis cortam cerca de uma observação por lado. Original preservado. Retorno: limites nas linhas com retorno realizado, conhecido só na saída da janela.",ret3m_vol_w25
+excess_rf_pct_winsor_w25,Versão tratada de excess_rf_pct,"min(max(original, p2.5(t)), p97.5(t)) dentro de cada signal_date",pontos percentuais,"Limites calculados só com as observações da mesma data (signal_date); com poucas companhias por data, os percentis cortam cerca de uma observação por lado. Original preservado. Retorno: limites nas linhas com retorno realizado, conhecido só na saída da janela.",exccdi3m_w25
+bm_winsor_w25,Versão tratada de bm,"min(max(original, p2.5(t)), p97.5(t)) dentro de cada signal_date, percentis da população elegível na formação",razão,"Limites calculados, em cada data (signal_date), sobre as linhas que passam em todos os filtros de informação da formação, inclusive a maturação, sem exigir retorno observado. Original preservado. Limites só com valores admissíveis (finitos, conhecidos na formação, consistentes e sem escopo misto). Valores não admissíveis ficam NA na cópia winsorizada.",""
+mom_pct_winsor_w25,Versão tratada de mom_pct,"min(max(original, p2.5(t)), p97.5(t)) dentro de cada signal_date, percentis da população elegível na formação",pontos percentuais,"Limites calculados, em cada data (signal_date), sobre as linhas que passam em todos os filtros de informação da formação, inclusive a maturação, sem exigir retorno observado. Original preservado. Limites só com valores admissíveis (finitos, conhecidos na formação, consistentes e sem escopo misto). Valores não admissíveis ficam NA na cópia winsorizada.",""
+beta_capm_winsor_w25,Versão tratada de beta_capm,"min(max(original, p2.5(t)), p97.5(t)) dentro de cada signal_date, percentis da população elegível na formação",coeficiente,"Limites calculados, em cada data (signal_date), sobre as linhas que passam em todos os filtros de informação da formação, inclusive a maturação, sem exigir retorno observado. Original preservado. Limites só com valores admissíveis (finitos, conhecidos na formação, consistentes e sem escopo misto). Valores não admissíveis ficam NA na cópia winsorizada.",""
+ret_capm_pct_winsor_w25,Versão tratada de ret_capm_pct,"min(max(original, p2.5(t)), p97.5(t)) dentro de cada signal_date",pontos percentuais,"Limites calculados só com as observações da mesma data (signal_date); com poucas companhias por data, os percentis cortam cerca de uma observação por lado. Original preservado. Retorno: limites nas linhas com retorno realizado, conhecido só na saída da janela.",""
+ret_ff3_pct_winsor_w25,Versão tratada de ret_ff3_pct,"min(max(original, p2.5(t)), p97.5(t)) dentro de cada signal_date",pontos percentuais,"Limites calculados só com as observações da mesma data (signal_date); com poucas companhias por data, os percentis cortam cerca de uma observação por lado. Original preservado. Retorno: limites nas linhas com retorno realizado, conhecido só na saída da janela.",""
+firm_id,Identificador numérico estável: código CVM validado como unívoco,"",inteiro,"",firm_id
+company_id,Chave congelada da companhia,"",texto,"",company_id
+estimation_id,Companhia e trimestre do sinal,"",texto,"",""
+cvm_code,Código CVM cadastral,"",identificador,"",cvm_code
+cnpj_digits,"CNPJ sem pontuação, preservar zeros à esquerda","",texto,"",""
+name,Denominação da companhia,"",texto,"",company_name
+sector,Setor da referência congelada,"",categoria,"",sector
+reference_date,"Data contábil original, inclusive fiscal não civil","",data,"",ref_date
+entry_date,Primeiro pregão B3 estritamente posterior ao sinal,"",data,"",entry_date
+target_date,Entrada mais três meses de calendário,"",data,"",target_date
+exit_date,Primeiro pregão na data-alvo ou após,"",data,"",exit_date
+horizon_months,"Horizonte futuro, sem encurtamento","",meses,"",horizon_months
+scope_inherited,Demonstração individual herdada segundo convenção didática,"",booleano,"",scope_inherited
+first_version_missing_alert,Primeira versão não disponível no acervo,"",booleano,Não significa por si só informação futura,""
+presence,Fração dos pregões do ano anterior à formação com volume positivo na série do papel (Yahoo ou B3),pregões com volume > 0 / pregões do calendário,fração,"Volume em quantidade de papéis; na série da B3, quantidade negociada da COTAHIST.",presence
+expected_sessions,Pregões elegíveis esperados na janela anterior,"",contagem,"",""
+traded_sessions,Pregões com negociação na janela anterior,"",contagem,"",""
+window_start,Início da janela histórica de liquidez,"",data,"",""
+window_end,"Fim da janela de liquidez, anterior ao sinal","",data,"",""
+model_available_from,Máxima disponibilidade entre regressoras e componentes obrigatórios,"",data,"",available_from
+model_all_known_at_signal,Todos os campos obrigatórios conhecidos até o sinal,"",booleano,"",known_at_signal
+model_any_mixed_scope,Mistura de escopos entre componentes obrigatórios,"",booleano,"",""
+b3_both_endpoints,Negócio B3 observado nos dois extremos,"",booleano,"",""
+return_extreme_review,"Alerta de magnitude, não filtro","",booleano,"",extreme_flag
+entry_adjusted_close,Fechamento ajustado usado na entrada (Yahoo ou série de retorno total da B3; ver price_source),"",moeda do instrumento,"",price_in
+exit_adjusted_close,Fechamento ajustado usado na saída (Yahoo ou série de retorno total da B3; ver price_source),"",moeda do instrumento,"",price_out
+signal_period,Trimestre civil do sinal de divulgação,"",anoQtrimestre,"",signal_period
+accounting_year,Ano da referência contábil,"",ano,"",ref_year
+signal_year,Ano do sinal,"",ano,"",formation_year
+ticker,Ticker do instrumento escolhido previamente,"",texto,"",ticker
+provider_symbol,Símbolo da série de preços: <ticker>.SA no Yahoo ou <ticker>.B3 na série da B3,"",texto,"",yahoo_symbol
+return_raw,"Retorno futuro absoluto original, sem multiplicar por 100","",razão,"",return_raw
+statement_age_days,Dias entre referência e sinal; limite de 365,"",dias,"",statement_age
+roa_pct_available_from,Disponibilidade máxima do ROA e dos componentes conferidos,"",data,"",""
+debt_assets_pct_available_from,Disponibilidade máxima da dívida e do ativo usados,"",data,"",""
+ebit_margin_pct_known_at_signal,Margem EBIT complementar conhecida no sinal,"",booleano,"",""
+ebit_margin_pct_mixed_scope,Mistura de escopos na margem EBIT complementar; não filtra o modelo principal,"",booleano,"",""
+formation_date,Data de formação: fim do trimestre civil em que a carteira é formada,"",data,A informação usada é a mais recente recebida pela CVM até esta data.,formation_date
+signal_date,Igual à data de formação,"",data,"",""
+knowledge_date,"Data de recebimento, pela CVM, da demonstração usada","",data,Sempre anterior ou igual à data de formação.,filing_date
+split,"Divisão temporal fixa: construção até 2019-12-31, teste a partir de 2020","",categoria,A coluna formation_date permite também a janela crescente.,split
+complete_basico,"Linha completa para o modelo básico (ROA, PL/ativo, log do ativo)","",booleano,"",complete_basic
+complete_ampliado,"Linha completa para o modelo ampliado (básico + FCO/ativo, crescimento da receita, dívida/ativo)","",booleano,Amostra comum aos dois modelos.,complete_expanded
+complete_opcional,Linha completa também para caixa/ativo e giro do ativo,"",booleano,"",complete_optional
+net_income_total_ttm,Lucro/prejuízo líquido total TTM canônico,"",BRL nominal,"Não é apenas lucro atribuível aos controladores; obrigatório, sem log ou winsorização",net_income_total_ttm
+equity_total,Patrimônio líquido total na data reportada,"",BRL nominal,Pode ser negativo.,equity_total
+financial_debt_identified,Dívida financeira identificada de curto e longo prazo,"",BRL nominal,Não é passivo total; zeros são valores reportados.,financial_debt
+cash,Caixa e equivalentes de caixa reportados,"",BRL nominal,"",cash
+assets,Ativo total na data reportada,"",BRL nominal,"",assets
+assets_average,Média do ativo atual e de doze meses antes,(assets + assets_prior_year_at_current_cutoff) / 2,BRL nominal,"",assets_average
+revenue_ttm_yoy,Crescimento da receita TTM no corte (robustez),"",razão,Nulo quando a base contábil entre os TTM não é comprovada.,""
+share_class,"Classe do papel usado: ON, PN (PNA, PNB...) ou UNT","",categoria,"Regra: ON quando tem série (Yahoo ou, sem Yahoo, B3) e passa na liquidez; senão PN; Unit por último.",share_class
+selection_reason,Motivo da escolha do papel na data de formação,"",categoria,"on_selected, pn_fallback, unit_fallback; nas linhas excluídas: below_threshold, history_incomplete, no_yahoo_series (sem série no Yahoo nem na B3), no_listed_candidate.",""
+predecessor_ticker,"Tickers anteriores do mesmo papel (renomeações validadas), em ordem","",texto,"",""
+best_other_class_volume_ratio,Volume financeiro do papel elegível mais negociado de outra classe sobre o do papel escolhido,"",razão,Só quando há outra classe elegível.,""
+mean_daily_volume,Volume financeiro médio diário no ano anterior à formação,média de fechamento × volume da série do papel,R$,No Yahoo não é o volume financeiro oficial; na série da B3 é o da COTAHIST.,""
+endpoints_observed,Volume positivo na série do papel nos dois extremos da janela,"",booleano,"",endpoints_traded
+benchmark_return_pct,Retorno do Ibovespa (^BVSP) nas mesmas datas de entrada e saída,100 × (índice na saída / índice na entrada − 1),pontos percentuais,Índice de retorno total do Yahoo; sem barra em 02/01/2012.,ibov3m_pct
+excess_return_pct,Retorno em excesso ao Ibovespa,return_future_pct − benchmark_return_pct,pontos percentuais,Alternativa à dependente oficial (retorno bruto).,exc3m_pct
+macro_sector,Macrossetor: agrupamento explícito do setor de atividade CVM,"",categoria,Holdings de um setor entram no grupo do setor; mapeamento em config_used.json.,macro_sector
+return_volume_first_pct,Retorno de 3 meses do papel mais negociado da companhia entre os que passam na liquidez (sensibilidade à regra ON),100 × (ajustado de saída / entrada − 1) do papel de maior volume financeiro,pontos percentuais,Mesmas linhas e datas da base; difere do retorno principal quando o papel mais negociado não é a ON (alt_differs).,ret3m_vol_pct
+alt_differs,O papel mais negociado é diferente do papel escolhido pela regra ON > PN > Unit,"",booleano,"",vol_differs
+beyond_panel_reference_horizon,O trimestre encerrado antes da data de formação não está no painel contábil,"",booleano,"Com o ITR 2026 no painel (v10f), nenhuma data de formação até 30/06/2026 fica além do horizonte.",beyond_horizon
+price_source,Fonte do preço da janela de retorno,"",categoria,"yahoo_chart_adjusted_close ou b3_cotahist_total_return (papéis sem série no Yahoo, quase todos de empresas que saíram da bolsa).",price_source
+risk_free_pct,CDI acumulado na janela de retorno,"100 × (∏(1 + CDI diário) − 1), taxas datadas da entrada até a véspera da saída",pontos percentuais,Série SGS 12 do Banco Central.,cdi3m_pct
+excess_rf_pct,Retorno em excesso ao CDI,return_future_pct − risk_free_pct,pontos percentuais,Alternativa à dependente oficial (retorno bruto).,exccdi3m_pct
+return_cross_check,Conferência do retorno da janela entre o Yahoo e a série de retorno total da B3,"",categoria,"concordante (até 1 pp), divergencia_1_5pp, corrigido_para_b3, yahoo_confirmado, divergente_inconclusivo, corrigir_nao_aplicado, sem_comparacao_b3_quebra, somente_b3, somente_yahoo (data/audits/revisao_v9_20261003).",return_cross_check
+restituicao_capital_na_janela,Restituição de capital em dinheiro com data ex na janela de retorno,"",booleano,Evento REST CAP DIN da B3; o Yahoo deixou de ajustar vários desses casos.,restituicao_capital_na_janela
+provento_repetido_na_janela,Provento em dinheiro repetido na fonte da B3 numa janela com retorno da B3,"",categoria,"parcelas, repeticao, inconclusivo ou codigo_duplo, pelo teste do movimento bruto no dia ex.",provento_repetido_na_janela
+ret_alt_prov_rep_pct,Retorno alternativo da B3 contando as parcelas repetidas,"",pontos percentuais,Só nas janelas com provento repetido.,ret_alt_prov_rep_pct
+marca_x_sem_fator_na_janela,Marca ex 'X' da COTAHIST sem fator registrado na janela,"",booleano,Bonificação ou grupamento que a B3 pode não registrar.,marca_x_sem_fator_na_janela
+situacao_especial_na_janela,"Pregões em situação especial (BDI 05, 06, 07, 08 ou 58) na janela de retorno","",booleano,"Recuperação judicial ou extrajudicial, sancionada, concordatária ou 'Outros'; nas 277 só 05 a 08 (a extração delas exclui o 58).",situacao_especial_na_janela
+dias_situacao_especial,Número de pregões em situação especial na janela de retorno,"",pregões,"",dias_situacao_especial
+bdi58_na_janela,Pregões BDI 58 ('Outros') na janela de retorno,"",booleano,"Só nas recuperadas, cuja política de preços v2 aceita o BDI 58 com alerta.",bdi58_na_janela
+return_original_3m,Retorno da janela pelo provedor antes da correção ou da suspensão,"",fração,Só nas janelas corrigidas ou suspensas.,ret3m_orig
+return_correction_3m,Correção aplicada ao retorno (corrigido menos original),"",fração,Nula nas suspensões.,ret3m_corr
+return_correction_type_3m,Tipo da correção do retorno,"",categoria,"b3_series (série de retorno total da B3), documental (reconstrução com fonte primária), opa_cash_exit (preço de OPA em dinheiro) ou suspend.",ret3m_corr_type
+return_correction_evidence_3m,Evidência da correção ou da suspensão do retorno,"",texto,Fonte primária e regra aplicada.,""
+entry_price_source_3m,Fonte dos preços da janela de retorno,"",categoria,"Yahoo, série B3, reconstrução documental ou OPA.",ret3m_source
+janela_reorganizacao_gol,"Janela da GOL de 30/06/2025, durante a reorganização (saltos sem evento)","",booleano,Incluída com alerta (D7); cenário sem_gol_20250630.,janela_reorganizacao_gol
+subscricao_banda_maior_1pp,Janela de subscrição reconstruída pelo preço observado do direito com um tique acima de 1 pp do retorno,"",booleano,Temas E10 e E17c; cenário sem_subscricoes_incertas.,subscricao_banda_maior_1pp
+individual_presumido,Alguma regressora usa o individual porque o inventário não tem consolidado: ausência de controladas presumida (hipótese declarada),"",booleano,Marca por linha (inputs.row_flags); não exclui. Cenário sem_individual_presumido.,individual_presumido
+ttm_trimestres_aceitos,O lucro TTM do ROA soma quatro trimestres aceitos de cortes ou versões diferentes (rota sum_four_accepted_observation_quarters),"",booleano,Marca por linha (inputs.row_flags); não exclui. Cenário sem_ttm_trimestres_aceitos.,ttm_trimestres_aceitos
+individual_documentado,O individual é equivalente ao consolidado por documento (regra documented_consolidated_absence da v11),"",booleano,Marca por linha (inputs.row_flags); não exclui. Sem cenário.,individual_documentado
+continuidade_sem_ponte,O lucro TTM do ROA depende da hipótese de continuidade contábil entre documentos sem ponte,"",booleano,Marca por linha (inputs.row_flags); não exclui. Cenário sem_continuidade_sem_ponte.,continuidade_sem_ponte
+janela_apos_cancelamento_registro,"A janela de retorno começa depois do cancelamento do registro do emissor na CVM, com o papel ainda negociado","",booleano,"Marca por linha (inputs.row_flags). Só a Smiles S.A. em 30/06/2017, que na v11.3 fica fora da principal pela identidade do emissor (company_periods): na base é sempre 0. Sensibilidade com_continuidade_economica_smiles.",janela_apos_cancel
+new_v11_2,"Companhia nova na v11.2 (Smiles S.A. original, CVM 023140)","",booleano,Cenário sem_novas_v11_2.,new_v11_2
+roa_ttm,"ROA TTM — lucro total. Medida calculada segundo a variante explicitada, não valor automaticamente divulgado pela companhia.","Lucro total TTM ÷ [(ativo atual + ativo 12 meses antes, conhecido no corte) ÷ 2]. Sem fallback para saldo final.",razão adimensional (base 1),Do dicionário do painel de fundamentos v11.2.,""
+assets_prior_year_at_current_cutoff,"Ativo total — ano anterior no corte atual. Conta ou componente identificado nas demonstrações, sujeito à qualidade e à disponibilidade temporal.",Valor reportado de Ativo total. ,reais (R$),Do dicionário do painel de fundamentos v11.2.,""
+cfo_assets_ttm,"FCO TTM / ativo médio. Medida calculada segundo a variante explicitada, não valor automaticamente divulgado pela companhia.",FCO TTM ÷ ativo total médio dos extremos separados por 12 meses.,razão adimensional (base 1),Do dicionário do painel de fundamentos v11.2.,""
+revenue_ytd_yoy_same_doc,"Crescimento acumulado no ano — receita, no mesmo documento.","",razão adimensional (base 1),Do dicionário do painel de fundamentos v11.2.,""
+revenue_ytd_same_doc,Receita acumulado no ano (documento da observação).,"",R$,Do dicionário do painel de fundamentos v11.2.,""
+revenue_ytd_same_doc_prior_year,Receita acumulado no ano do ano anterior (comparativo do mesmo documento).,"",R$,Do dicionário do painel de fundamentos v11.2.,""
+asset_turnover_ttm,"Giro do ativo TTM. Medida calculada segundo a variante explicitada, não valor automaticamente divulgado pela companhia.",Receita líquida TTM ÷ ativo total médio dos extremos separados por 12 meses.,vezes,Do dicionário do painel de fundamentos v11.2.,""
+cfo_ttm,"Fluxo de caixa operacional — TTM. Conta ou componente identificado nas demonstrações, sujeito à qualidade e à disponibilidade temporal.","Caixa Líquido Atividades Operacionais na janela solicitada. Priorizar total reportado para os doze meses exatos; alternativamente somar quatro trimestres compatíveis ou anual anterior + acumulado atual − acumulado comparável anterior, com ligação documental comprovada.",reais (R$),Do dicionário do painel de fundamentos v11.2.,cfo_ttm
+revenue_ttm,"Receita líquida — TTM. Conta ou componente identificado nas demonstrações, sujeito à qualidade e à disponibilidade temporal.","Receita de Venda de Bens e/ou Serviços na janela solicitada. Priorizar total reportado para os doze meses exatos; alternativamente somar quatro trimestres compatíveis ou anual anterior + acumulado atual − acumulado comparável anterior, com ligação documental comprovada.",reais (R$),Do dicionário do painel de fundamentos v11.2.,revenue_ttm
+non_civil_accounting_end,Encerramento contábil fora de fim de trimestre civil,"",booleano,"Referência fora de 31/03, 30/06, 30/09 e 31/12 (exercício social não civil).",""
+observation_document,Chave do documento CVM da observação (companhia|tipo|referência|versão|identificador),"",texto,"",""
+document_type,Tipo do documento da observação: DFP (anual) ou ITR (trimestral),"",categoria,"",""
+filing_version,Versão do documento entregue à CVM usada na observação,"",inteiro,Os dados abertos guardam só a versão sobrevivente; ver primeira_versao_ausente.,""
+source_scope_label,Escopo das demonstrações usadas: Consolidado ou Individual herdado,"",categoria,"Individual herdado: sem consolidado localizado, pela política de herança de escopo (individual_presumido, individual_documentado).",""
+comparability_policy,Política de comparabilidade do motor contábil,"",categoria,"B: continuidade entre documentos assumida, com a hipótese rotulada na linhagem.",""
+instrument_id,Identificador interno do papel usado no retorno,"",texto,"",""
+isin,Código ISIN do papel usado no retorno,"",texto,"",""
+occurrence_start,Primeiro dia da série de preços do papel na fonte,"",data,"",""
+occurrence_end,Último dia da série de preços do papel na fonte,"",data,O retorno só usa preços dentro desse intervalo.,""
+return_source,Fonte e método do retorno da janela,"",texto,"Yahoo (fechamento ajustado), série de retorno total da B3 ou reconstrução documental.",""
+return_direction,Direção do retorno em relação ao sinal,"",categoria,future: janela que começa depois da formação.,""
+covered_sessions,Pregões da janela de liquidez cobertos pela série de negociação,"",contagem,"",""
+coverage_fraction,Fração dos pregões esperados da janela de liquidez cobertos pela série,"",fração,A amostra exige o mínimo de minimum_liquidity_coverage.,""
+full_history,A série de negociação cobre a janela de liquidez desde o início,"",booleano,Exigido na amostra.,""
+return_status_3m,Situação do retorno da janela de 3 meses no painel de formação,"",categoria,observed em toda a amostra principal.,""
+entry_adjusted_3m,Preço ajustado de entrada da janela de 3 meses no painel de formação,"",reais (R$),Igual a entry_adjusted_close quando a fonte é o Yahoo.,""
+exit_adjusted_3m,Preço ajustado de saída da janela de 3 meses no painel de formação,"",reais (R$),"",""
+candidate_count,Classes de ação da companhia candidatas na formação,"",contagem,"",""
+eligible_count,Classes candidatas que passam nos filtros de liquidez,"",contagem,A escolha segue ON > PN > Unit entre as elegíveis.,""
+best_other_class_ticker,Outra classe de ação da companhia com maior volume,"",texto,Nulo quando a companhia tem uma classe só.,""
+yahoo_first_bar,Primeira data com preço do papel no Yahoo,"",data,"",""
+v10d_ticker,"Papel escolhido pela regra da v10d, para comparação","",texto,Nulo nas companhias que não estavam na v10d.,""
+v10d_provider_symbol,Símbolo no Yahoo do papel escolhido pela regra da v10d,"",texto,"",""
+benchmark_entry_adjusted_3m,Nível do Ibovespa (^BVSP) na entrada da janela,"",pontos,"",""
+benchmark_exit_adjusted_3m,Nível do Ibovespa (^BVSP) na saída da janela,"",pontos,"",""
+alt_ticker,Papel alternativo pela regra de volume (o de maior volume entre as classes),"",texto,Cenário papel_por_volume_disponivel.,""
+alt_share_class,Classe do papel alternativo pela regra de volume,"",categoria,"",vol_share_class
+alt_provider_symbol,Símbolo no Yahoo do papel alternativo,"",texto,"",""
+alt_return_status_3m,Situação do retorno do papel alternativo na janela,"",categoria,"",""
+alt_entry_traded_3m,O papel alternativo negociou no pregão de entrada,"",booleano,"",""
+alt_exit_traded_3m,O papel alternativo negociou no pregão de saída,"",booleano,"",""
+last_component_available_from,"Data de disponibilidade do componente mais tardio, quando posterior ao corte da demonstração","",data,Conhecimento diferido: a regressora entra a partir dessa data.,""
+variables_mixed_scope,Variáveis da observação que misturam escopos individual e consolidado,"",lista,"",""
+feature_internal_gap,Alguma variável configurada está em lacuna interna da série,"",booleano,"internal_gap_policy; com mode exclude, a linha sai da amostra.",""
+feature_internal_gap_causes,Causas das lacunas internas (variável:causa),"",texto,"",""
+next_formation_date,Próxima data de formação (fim da janela de 3 meses),"",data,"",""
+instrument_carried_from,"Referência da demonstração de onde veio o papel, quando a atual não teve papel selecionado","",data,Nulo quando o papel é o da própria demonstração.,""
+benchmark_symbol,Símbolo do índice de referência,"",texto,^BVSP.,""
+benchmark_available,Retorno do índice de referência disponível na mesma janela,"",booleano,"",ibov_available
+complete_mercado,"Linha completa no conjunto mercado (ampliado + ln_me, bm, mom_pct e beta_capm)","",booleano,"Todas as regressoras do conjunto finitas, conhecidas na formação e consistentes.",complete_market
+ret_capm_pct,Retorno da janela ajustado pelo CAPM: retorno menos Rf e beta × (Rm − Rf) da janela,"",pontos percentuais,Beta CAPM estimado antes da formação; fatores do NEFIN compostos entre a entrada e a saída. Nulo sem beta ou quando a saída passa de 03/07/2026 (fim do NEFIN).,ret_capm_pct
+ret_ff3_pct,"Retorno da janela ajustado por Fama-French 3: retorno menos Rf e os betas × MKT, SMB e HML da janela","",pontos percentuais,Betas FF3 estimados antes da formação (24 a 60 meses); mesma cobertura do NEFIN que ret_capm_pct.,ret_ff3_pct
+market_value,Valor de mercado da companhia no mês da formação (capitalização documental do FF3),"",reais (R$),Soma das classes; ver ln_me.,market_value
+market_value_date,Último pregão do mês usado no valor de mercado,"",data,Anterior ou igual à formação.,""
+mom_12_1,Momento 12-1 em fração,"",fração,Ver mom_pct.,""
+mom_start_date,Data do preço inicial do momento (fim do mês m-12),"",data,"",""
+mom_end_date,Data do preço final do momento (fim do mês m-1),"",data,Anterior à formação.,""
+beta_ff3_mkt,Beta de mercado do modelo Fama-French 3,"",coeficiente,"",""
+beta_ff3_smb,Beta do fator tamanho (SMB) do modelo Fama-French 3,"",coeficiente,"",""
+beta_ff3_hml,Beta do fator valor (HML) do modelo Fama-French 3,"",coeficiente,"",""
+beta_months,Meses de retorno usados na estimação dos betas,"",contagem,Mínimo de 24 para haver beta.,beta_months
+ret_capm_3m,"Retorno ajustado pelo CAPM da janela de 3 meses, em fração (formação)","",fração,"",""
+ret_ff3_3m,"Retorno ajustado por Fama-French 3 da janela de 3 meses, em fração (formação)","",fração,"",""
+factor_rf_3m,Taxa livre de risco do NEFIN composta na janela,"",fração,"",""
+factor_mkt_3m,Excesso de retorno do mercado (NEFIN) composto na janela,"",fração,"",""
+factor_smb_3m,Fator SMB do NEFIN composto na janela,"",fração,"",""
+factor_hml_3m,Fator HML do NEFIN composto na janela,"",fração,"",""
+factor_status_3m,Situação do retorno ajustado por fatores,"",categoria,"ok, sem_retorno, sem_beta, nefin_sem_cobertura ou fator_sem_data.",factor_status
+ir_diferido_revertido,"Lucro da linha inclui IR/CS diferido revertido na DFP seguinte (Fictor, 2024)","",booleano,Só marca e cenário; o valor publicado na formação fica.,deferred_tax_rev
+ponta_sem_negocio_cotahist,Ponta da janela sem negócio na COTAHIST (regra completa do E14),"",booleano,Cenário regra_completa_cotahist.,endpoint_no_trade_b3
+direito_no_preco_minimo_ate_1pp,Janela de subscrição com o direito no preço mínimo e banda de um tique até 1 pp,"",booleano,Cenário sem_direito_no_preco_minimo.,right_floor_1pp
+v12_escopo_operando,Escopo por operando: algum operando das regressoras usa o individual equivalente do mesmo documento (hipótese rotulada),"",booleano,Marca por presença da hipótese na trilha de alguma regressora; cenário sem_escopo_operando.,v12_escopo_operando
+v12_mills,Mills 2T11: individual pela consistência da série (decisão do pesquisador de 17/10/2026),"",booleano,Marca por presença da hipótese na trilha de alguma regressora; cenário sem_mills.,v12_mills
+v12_controladores,Lucro dos controladores igual ao total com a ausência de não controladores provada no documento (hipótese rotulada),"",booleano,Marca por presença da hipótese na trilha de alguma regressora; cenário sem_controladores.,v12_controladores
+v12_tolerancia,"Rotas aceitas com diferença relativa imaterial de até 0,5% do valor (tolerância da v12)","",booleano,Marca por presença da hipótese na trilha de alguma regressora; cenário sem_tolerancia.,v12_tolerancia
+v12_rota_fiscal,Rota TTM do exercício que termina em março (DFP de março mais o acumulado do ano),"",booleano,Marca por presença da hipótese na trilha de alguma regressora; cenário sem_rota_fiscal.,v12_rota_fiscal
+v12_escala,Correção de escala documental da v12 (regras V12-SCALE do catálogo v4),"",booleano,Marca por presença da hipótese na trilha de alguma regressora; cenário sem_escala.,v12_escala
+v12_cemig,Regras documentais da Cemig de 2020 (E07),"",booleano,Marca por presença da hipótese na trilha de alguma regressora; cenário sem_cemig.,v12_cemig
+v12_camil,Data de referência da Camil corrigida (E07),"",booleano,Marca por presença da hipótese na trilha de alguma regressora; cenário sem_camil.,v12_camil
+v12_datacao_e2,"Documentos redatados pelo recebimento correto (E07, E2)","",booleano,Marca por presença da hipótese na trilha de alguma regressora; cenário sem_datacao_e2.,v12_datacao_e2
+transicao_ifrs16,A demonstração da formação e a de 12 meses antes da mesma companhia estão em regimes de arrendamento diferentes (adoção do CPC 06 (R2)/IFRS 16),"",booleano,Mesma regra para todas as companhias (lease_regime do painel). O ativo médio e o ativo de 12 meses antes misturam as duas bases; só marca e cenário sem_transicao_ifrs16.,ifrs16_transition
+maturity_via_predecessor,"A linha só completa as quatro formações anteriores utilizáveis contando as da antecessora do D1 (Ambev antiga, IMC Holdings, AES Tietê SA)","",booleano,"Decisão do pesquisador de 17/10/2026 (continuidade econômica); cenário sem_maturacao_antecessora, a configuração sem maturity_predecessors.",matur_pred
+return_known_date,Data em que o retorno da janela fica conhecido (saída),"",data,"Na janela expansiva, a data t só usa linhas com return_known_date ≤ formation_date(t).",ret_known_date
+previous_window_exit_date,Saída da janela formada na data anterior,"",data,Primeiro pregão na data de formação ou depois dela.,""
+previous_window_known_at_formation,O retorno da janela anterior já é conhecido na data de formação,"",booleano,Falso quando a formação cai fora de pregão (todo 31/12 e fins de trimestre em fim de semana); nulo na primeira data.,prev_window_known
+formation_is_trading_day,A data de formação é pregão,"",booleano,"Em pregão, o retorno entre o fechamento da formação e o do pregão seguinte fica fora das duas janelas.",formation_trading_day
+janela_com_alerta,Janela de retorno com algum alerta de fonte ou de provento,"",booleano,Alertas da tabela inputs.window_alerts; não exclui linhas (cenário sem_janelas_com_alerta).,window_alert
+recovered_company,Companhia recuperada na revisão do universo (round14),"",booleano,Sem mapeamentos curados; ver o cenário sem_recuperadas.,recovered
+new_v11,"Companhia nova na v11 (round15: 12 por correção da contagem de DFP, 20 pela safra 2025)","",booleano,Marca por companhia; não exclui. Cenário em company_flags.,new_v11
+new_v12,Companhia nova na v12 (universo sem o requisito de 5 anos e antecessoras do D1),"",booleano,Marca por companhia; não exclui. Cenário em company_flags.,new_v12
+quebra_comparabilidade_crescimento,O crescimento compara períodos de antes e depois de um evento societário,"",booleano,Marcado enquanto o comparativo acumulado atravessa a data econômica do evento.,comp_break_growth
+quebra_comparabilidade_nivel,"ROA, giro e FCO sobre ativo misturam a base de antes e depois de um evento societário","",booleano,Marcado por quatro documentos a partir do evento (TTM e ativo médio).,comp_break_level
+evento_conhecido_na_formacao,Alerta da janela de retorno (tabela inputs.window_alerts),"",booleano,"",""
+data_evento_economico,"Data econômica do evento societário (fechamento), distinta da troca de ticker na B3","",data,"",""
+evento_societario,Evento societário que motiva o alerta de comparabilidade,"",texto,"",""
+evento_ids,Alerta da janela de retorno (tabela inputs.window_alerts),"",categoria,"",""
+datas_eventos_economicos,Alerta da janela de retorno (tabela inputs.window_alerts),"",categoria,"",""
+data_conhecimento_evento,Alerta da janela de retorno (tabela inputs.window_alerts),"",categoria,"",""
+nota_crescimento,Alerta da janela de retorno (tabela inputs.window_alerts),"",categoria,"",""
+origem,Alerta da janela de retorno (tabela inputs.window_alerts),"",categoria,"",""
+quebra_comparabilidade,"Quebra de comparabilidade por evento societário (fusão, aquisição de controle, cisão)","",booleano,Alerta de inputs.comparability_alerts; não exclui (cenário sem_quebra_comparabilidade).,comp_break
+revenue_growth_document,Documento do qual vem a receita acumulada comparada,"",texto,"Documento componente da linhagem ou, na falta, o da observação.",""
+revenue_growth_months,Meses do período acumulado atual no crescimento da receita,"",meses,"Pelos inícios econômicos do documento (3, 6, 9 ou 12 no padrão).",growth_months
+revenue_growth_comparative_months,Meses do período comparativo do ano anterior,"",meses,Pelos inícios e fins econômicos do mesmo documento.,growth_comp_months
+revenue_growth_expected_months,Meses esperados pelo ano fiscal da companhia,"",meses,"Ano fiscal pelo mês da DFP mais recente com referência até a da observação (segue mudanças de encerramento); sem DFP anterior, o mês mais frequente das DFP; sem DFP, dezembro.",""
+revenue_growth_period_irregular,Período comparado irregular no crescimento da receita,"",booleano,"Meses fora de 3/6/9/12, diferentes entre atual e comparativo ou do esperado pelo ano fiscal vigente na referência. Alerta, não exclui.",growth_irregular
+revenue_growth_prior_base_assets_pct,"Receita comparativa do ano anterior, anualizada, sobre o ativo","",pontos percentuais,100 × receita comparativa × 12 / meses comparativos / ativo.,growth_base_assets
+revenue_growth_small_base,Base do crescimento da receita pequena,"",booleano,Base anualizada abaixo do corte configurado (padrão 1% do ativo); substitui o alerta sobre a receita TTM. Ver cenário crescimento_sem_base_pequena.,growth_small_base
+revenue_current_zero,Receita acumulada atual igual a zero,"",booleano,Conferida pela rota da linhagem; zero por ausência vira correção documentada (revenue_growth_correction).,revenue_zero
+revenue_growth_correction,Correção aplicada ao crescimento da receita,"",texto,receita_atual_zero_por_ausencia: crescimento anulado no painel e na linhagem usada.,""
+same_statement_as_previous_date,Mesma demonstração da data de formação anterior,"",booleano,A companhia não divulgou demonstração nova no trimestre; os indicadores se repetem.,same_statement
+value_corrections,Correções documentadas de valor do painel (variável:motivo),"",texto,Só NA com motivo e evidência (inputs.value_corrections); nenhum valor é imputado.,""
+return_suspension_3m,Alerta da janela de retorno (tabela inputs.window_alerts),"",categoria,"",""
+company_rows_main,Linhas da companhia na amostra principal,"",contagem,"Contada na amostra final inteira: informação ex post, só para os cenários de mínimo de observações.",n_firm_main
+company_rows_common,Linhas da companhia na amostra comum,"",contagem,"Idem, contada na amostra comum.",n_firm_common
+escala_suspeita,Ativo total da demonstração mais de 200 vezes acima ou abaixo da mediana da companhia no painel (erro de escala de cerca de 1000x),"",booleano,Marca de qualidade; não exclui. Cenário sem_escala_suspeita. Regra do portão de qualidade sobre o painel de fundamentos v11.2 (70 linhas de 21 empresas); nenhuma está na amostra principal: fica como trava.,scale_alert
+preco_abaixo_1,Fechamento bruto de entrada abaixo de R$ 1 (papel de centavos),"",booleano,"Marca de qualidade; não exclui. Cenário sem_preco_abaixo_1. Preço do primeiro pregão da janela, já posterior à formação; o tique mínimo pesa no retorno.",price_lt_1
+volume_baixo,Volume financeiro médio diário abaixo de R$ 100 mil na janela de liquidez,"",booleano,Marca de qualidade; não exclui. Cenário sem_volume_baixo.,low_volume
+patrimonio_negativo,Patrimônio líquido total negativo (companhia em passivo a descoberto),"",booleano,Marca de qualidade; não exclui. Cenário sem_patrimonio_negativo. Razões sobre o PL perdem sentido; o ROA (sobre o ativo) não muda.,neg_equity
+salto_ativo,Ativo mais de 3 vezes maior ou menor que o do ano anterior sem quebra de comparabilidade documentada,"",booleano,Marca de qualidade; não exclui. Cenário sem_salto_ativo. As 21 linhas com salto e evento societário documentado já estão em quebra_comparabilidade.,asset_jump
+entrega_atrasada,Demonstração nova com mais de 180 dias entre a referência e a formação (entrega atrasada),"",booleano,"Marca de qualidade; não exclui. Cenário sem_entrega_atrasada. Linhas que só repetem a demonstração da data anterior ficam fora (a idade delas cresce por repetição, não por atraso).",late_filing
+receita_negativa,"Receita líquida dos últimos 12 meses negativa (distratos em incorporadoras, estornos)","",booleano,Marca de qualidade; não exclui. Cenário sem_receita_negativa. Admissível na amostra; o crescimento da receita sobre base negativa não tem leitura direta.,neg_revenue
+primeira_versao_ausente,A primeira versão entregue do documento não está nos dados abertos (a CVM guarda só a versão sobrevivente),"",booleano,Marca de qualidade; não exclui. Cenário sem_primeira_versao_ausente. O valor usado pode ser de uma reapresentação posterior à formação; cenário sem essas linhas.,first_missing
+setor_fca_na_data,Setor de atividade declarado no FCA vigente na data de formação,"",categoria,Último FCA recebido pela CVM até a data (dados abertos fca_cia_aberta); nulo sem FCA até a data. sector continua o setor do cadastro atual.,""
+macrossetor_fca_na_data,Macrossetor do setor do FCA vigente na data de formação,"",categoria,"Mesmo agrupamento de macro_sector (sector_groups), com as holdings de um setor no macrossetor do setor; para efeitos de setor sem informação posterior à data.",macro_fca
+provento_repetido_estado,Estado do teste de provento repetido da v9 na janela,"",categoria,"nao_se_aplica: retorno fora da série B3 (o teste só vale para ela); sem_repeticao: janela testada na v9 sem repetição; codigo_duplo, inconclusivo, repeticao ou parcelas: classe encontrada; nao_testado: janela da série B3 posterior à v9, sem o teste.",""
+source_entry_snapshot,Proveniência do preço de entrada na tabela de retornos da formação: snapshot,"",texto,Conferida contra o painel na preparação (junção congelada).,""
+source_exit_snapshot,Proveniência do preço de saída na tabela de retornos da formação: snapshot,"",texto,Conferida contra o painel na preparação (junção congelada).,""
+source_entry_chart_sha256,Proveniência do preço de entrada na tabela de retornos da formação: chart_sha256,"",texto,Conferida contra o painel na preparação (junção congelada).,""
+source_exit_chart_sha256,Proveniência do preço de saída na tabela de retornos da formação: chart_sha256,"",texto,Conferida contra o painel na preparação (junção congelada).,""
+source_entry_price_source,Proveniência do preço de entrada na tabela de retornos da formação: price_source,"",texto,Conferida contra o painel na preparação (junção congelada).,""
+source_exit_price_source,Proveniência do preço de saída na tabela de retornos da formação: price_source,"",texto,Conferida contra o painel na preparação (junção congelada).,""
+roa_pct_known_at_signal,roa_pct conhecida na data do sinal (formação),"",booleano,Regra feature_knowledge da configuração; falso exclui a linha quando a regressora é obrigatória.,""
+roa_pct_cutoff_mark,roa_pct conhecida no corte da própria demonstração,"",booleano,"Marca anterior à regra available_by_signal, mantida para comparação.",""
+roa_pct_routes,Rotas de cálculo dos componentes de roa_pct,"",texto,Rotas da linhagem separadas por ponto e vírgula.,""
+roa_pct_mixed_scope,roa_pct mistura escopos individual e consolidado,"",booleano,Componentes de escopos diferentes; ver exclude_mixed_scope_features.,""
+roa_pct_components_consistent,roa_pct confere com os componentes da definição configurada,"",booleano,Checagens components/component_units da regressora.,""
+equity_assets_pct_available_from,Data a partir da qual todos os componentes de equity_assets_pct estão disponíveis,"",data,Maior data de disponibilidade entre os componentes (metadados da linhagem).,""
+equity_assets_pct_known_at_signal,equity_assets_pct conhecida na data do sinal (formação),"",booleano,Regra feature_knowledge da configuração; falso exclui a linha quando a regressora é obrigatória.,""
+equity_assets_pct_cutoff_mark,equity_assets_pct conhecida no corte da própria demonstração,"",booleano,"Marca anterior à regra available_by_signal, mantida para comparação.",""
+equity_assets_pct_routes,Rotas de cálculo dos componentes de equity_assets_pct,"",texto,Rotas da linhagem separadas por ponto e vírgula.,""
+equity_assets_pct_mixed_scope,equity_assets_pct mistura escopos individual e consolidado,"",booleano,Componentes de escopos diferentes; ver exclude_mixed_scope_features.,""
+equity_assets_pct_components_consistent,equity_assets_pct confere com os componentes da definição configurada,"",booleano,Checagens components/component_units da regressora.,""
+ln_assets_available_from,Data a partir da qual todos os componentes de ln_assets estão disponíveis,"",data,Maior data de disponibilidade entre os componentes (metadados da linhagem).,""
+ln_assets_known_at_signal,ln_assets conhecida na data do sinal (formação),"",booleano,Regra feature_knowledge da configuração; falso exclui a linha quando a regressora é obrigatória.,""
+ln_assets_cutoff_mark,ln_assets conhecida no corte da própria demonstração,"",booleano,"Marca anterior à regra available_by_signal, mantida para comparação.",""
+ln_assets_routes,Rotas de cálculo dos componentes de ln_assets,"",texto,Rotas da linhagem separadas por ponto e vírgula.,""
+ln_assets_mixed_scope,ln_assets mistura escopos individual e consolidado,"",booleano,Componentes de escopos diferentes; ver exclude_mixed_scope_features.,""
+ln_assets_components_consistent,ln_assets confere com os componentes da definição configurada,"",booleano,Checagens components/component_units da regressora.,""
+cfo_assets_pct_available_from,Data a partir da qual todos os componentes de cfo_assets_pct estão disponíveis,"",data,Maior data de disponibilidade entre os componentes (metadados da linhagem).,""
+cfo_assets_pct_known_at_signal,cfo_assets_pct conhecida na data do sinal (formação),"",booleano,Regra feature_knowledge da configuração; falso exclui a linha quando a regressora é obrigatória.,cfo_known
+cfo_assets_pct_cutoff_mark,cfo_assets_pct conhecida no corte da própria demonstração,"",booleano,"Marca anterior à regra available_by_signal, mantida para comparação.",""
+cfo_assets_pct_routes,Rotas de cálculo dos componentes de cfo_assets_pct,"",texto,Rotas da linhagem separadas por ponto e vírgula.,""
+cfo_assets_pct_mixed_scope,cfo_assets_pct mistura escopos individual e consolidado,"",booleano,Componentes de escopos diferentes; ver exclude_mixed_scope_features.,""
+cfo_assets_pct_components_consistent,cfo_assets_pct confere com os componentes da definição configurada,"",booleano,Checagens components/component_units da regressora.,""
+revenue_growth_pct_available_from,Data a partir da qual todos os componentes de revenue_growth_pct estão disponíveis,"",data,Maior data de disponibilidade entre os componentes (metadados da linhagem).,""
+revenue_growth_pct_known_at_signal,revenue_growth_pct conhecida na data do sinal (formação),"",booleano,Regra feature_knowledge da configuração; falso exclui a linha quando a regressora é obrigatória.,growth_known
+revenue_growth_pct_cutoff_mark,revenue_growth_pct conhecida no corte da própria demonstração,"",booleano,"Marca anterior à regra available_by_signal, mantida para comparação.",""
+revenue_growth_pct_routes,Rotas de cálculo dos componentes de revenue_growth_pct,"",texto,Rotas da linhagem separadas por ponto e vírgula.,""
+revenue_growth_pct_mixed_scope,revenue_growth_pct mistura escopos individual e consolidado,"",booleano,Componentes de escopos diferentes; ver exclude_mixed_scope_features.,""
+revenue_growth_pct_components_consistent,revenue_growth_pct confere com os componentes da definição configurada,"",booleano,Checagens components/component_units da regressora.,""
+debt_assets_pct_known_at_signal,debt_assets_pct conhecida na data do sinal (formação),"",booleano,Regra feature_knowledge da configuração; falso exclui a linha quando a regressora é obrigatória.,debt_known
+debt_assets_pct_cutoff_mark,debt_assets_pct conhecida no corte da própria demonstração,"",booleano,"Marca anterior à regra available_by_signal, mantida para comparação.",""
+debt_assets_pct_routes,Rotas de cálculo dos componentes de debt_assets_pct,"",texto,Rotas da linhagem separadas por ponto e vírgula.,""
+debt_assets_pct_mixed_scope,debt_assets_pct mistura escopos individual e consolidado,"",booleano,Componentes de escopos diferentes; ver exclude_mixed_scope_features.,""
+debt_assets_pct_components_consistent,debt_assets_pct confere com os componentes da definição configurada,"",booleano,Checagens components/component_units da regressora.,""
+cash_assets_pct_available_from,Data a partir da qual todos os componentes de cash_assets_pct estão disponíveis,"",data,Maior data de disponibilidade entre os componentes (metadados da linhagem).,""
+cash_assets_pct_known_at_signal,cash_assets_pct conhecida na data do sinal (formação),"",booleano,Regra feature_knowledge da configuração; falso exclui a linha quando a regressora é obrigatória.,cash_known
+cash_assets_pct_cutoff_mark,cash_assets_pct conhecida no corte da própria demonstração,"",booleano,"Marca anterior à regra available_by_signal, mantida para comparação.",""
+cash_assets_pct_routes,Rotas de cálculo dos componentes de cash_assets_pct,"",texto,Rotas da linhagem separadas por ponto e vírgula.,""
+cash_assets_pct_mixed_scope,cash_assets_pct mistura escopos individual e consolidado,"",booleano,Componentes de escopos diferentes; ver exclude_mixed_scope_features.,""
+cash_assets_pct_components_consistent,cash_assets_pct confere com os componentes da definição configurada,"",booleano,Checagens components/component_units da regressora.,""
+asset_turnover_available_from,Data a partir da qual todos os componentes de asset_turnover estão disponíveis,"",data,Maior data de disponibilidade entre os componentes (metadados da linhagem).,""
+asset_turnover_known_at_signal,asset_turnover conhecida na data do sinal (formação),"",booleano,Regra feature_knowledge da configuração; falso exclui a linha quando a regressora é obrigatória.,turnover_known
+asset_turnover_cutoff_mark,asset_turnover conhecida no corte da própria demonstração,"",booleano,"Marca anterior à regra available_by_signal, mantida para comparação.",""
+asset_turnover_routes,Rotas de cálculo dos componentes de asset_turnover,"",texto,Rotas da linhagem separadas por ponto e vírgula.,""
+asset_turnover_mixed_scope,asset_turnover mistura escopos individual e consolidado,"",booleano,Componentes de escopos diferentes; ver exclude_mixed_scope_features.,""
+asset_turnover_components_consistent,asset_turnover confere com os componentes da definição configurada,"",booleano,Checagens components/component_units da regressora.,""
+ln_me_available_from,Data a partir da qual todos os componentes de ln_me estão disponíveis,"",data,Maior data de disponibilidade entre os componentes (metadados da linhagem).,""
+ln_me_known_at_signal,ln_me conhecida na data do sinal (formação),"",booleano,Regra feature_knowledge da configuração; falso exclui a linha quando a regressora é obrigatória.,""
+ln_me_cutoff_mark,ln_me conhecida no corte da própria demonstração,"",booleano,"Marca anterior à regra available_by_signal, mantida para comparação.",""
+ln_me_routes,Rotas de cálculo dos componentes de ln_me,"",texto,Rotas da linhagem separadas por ponto e vírgula.,""
+ln_me_mixed_scope,ln_me mistura escopos individual e consolidado,"",booleano,Componentes de escopos diferentes; ver exclude_mixed_scope_features.,""
+ln_me_components_consistent,ln_me confere com os componentes da definição configurada,"",booleano,Checagens components/component_units da regressora.,""
+bm_available_from,Data a partir da qual todos os componentes de bm estão disponíveis,"",data,Maior data de disponibilidade entre os componentes (metadados da linhagem).,""
+bm_known_at_signal,bm conhecida na data do sinal (formação),"",booleano,Regra feature_knowledge da configuração; falso exclui a linha quando a regressora é obrigatória.,""
+bm_cutoff_mark,bm conhecida no corte da própria demonstração,"",booleano,"Marca anterior à regra available_by_signal, mantida para comparação.",""
+bm_routes,Rotas de cálculo dos componentes de bm,"",texto,Rotas da linhagem separadas por ponto e vírgula.,""
+bm_mixed_scope,bm mistura escopos individual e consolidado,"",booleano,Componentes de escopos diferentes; ver exclude_mixed_scope_features.,""
+bm_components_consistent,bm confere com os componentes da definição configurada,"",booleano,Checagens components/component_units da regressora.,""
+mom_pct_available_from,Data a partir da qual todos os componentes de mom_pct estão disponíveis,"",data,Maior data de disponibilidade entre os componentes (metadados da linhagem).,""
+mom_pct_known_at_signal,mom_pct conhecida na data do sinal (formação),"",booleano,Regra feature_knowledge da configuração; falso exclui a linha quando a regressora é obrigatória.,""
+mom_pct_cutoff_mark,mom_pct conhecida no corte da própria demonstração,"",booleano,"Marca anterior à regra available_by_signal, mantida para comparação.",""
+mom_pct_routes,Rotas de cálculo dos componentes de mom_pct,"",texto,Rotas da linhagem separadas por ponto e vírgula.,""
+mom_pct_mixed_scope,mom_pct mistura escopos individual e consolidado,"",booleano,Componentes de escopos diferentes; ver exclude_mixed_scope_features.,""
+mom_pct_components_consistent,mom_pct confere com os componentes da definição configurada,"",booleano,Checagens components/component_units da regressora.,""
+beta_capm_available_from,Data a partir da qual todos os componentes de beta_capm estão disponíveis,"",data,Maior data de disponibilidade entre os componentes (metadados da linhagem).,""
+beta_capm_known_at_signal,beta_capm conhecida na data do sinal (formação),"",booleano,Regra feature_knowledge da configuração; falso exclui a linha quando a regressora é obrigatória.,""
+beta_capm_cutoff_mark,beta_capm conhecida no corte da própria demonstração,"",booleano,"Marca anterior à regra available_by_signal, mantida para comparação.",""
+beta_capm_routes,Rotas de cálculo dos componentes de beta_capm,"",texto,Rotas da linhagem separadas por ponto e vírgula.,""
+beta_capm_mixed_scope,beta_capm mistura escopos individual e consolidado,"",booleano,Componentes de escopos diferentes; ver exclude_mixed_scope_features.,""
+beta_capm_components_consistent,beta_capm confere com os componentes da definição configurada,"",booleano,Checagens components/component_units da regressora.,""
+roa_pct_admissible,Valor de roa_pct admissível para estimação,"",booleano,"Finito, conhecido na formação, consistente com os componentes e sem escopo misto; não admissível fica NA na cópia winsorizada.",roa_pct_ok
+equity_assets_pct_admissible,Valor de equity_assets_pct admissível para estimação,"",booleano,"Finito, conhecido na formação, consistente com os componentes e sem escopo misto; não admissível fica NA na cópia winsorizada.",eq_assets_pct_ok
+debt_assets_pct_admissible,Valor de debt_assets_pct admissível para estimação,"",booleano,"Finito, conhecido na formação, consistente com os componentes e sem escopo misto; não admissível fica NA na cópia winsorizada.",debt_assets_pct_ok
+revenue_growth_pct_admissible,Valor de revenue_growth_pct admissível para estimação,"",booleano,"Finito, conhecido na formação, consistente com os componentes e sem escopo misto; não admissível fica NA na cópia winsorizada.",growth_pct_ok
+cfo_assets_pct_admissible,Valor de cfo_assets_pct admissível para estimação,"",booleano,"Finito, conhecido na formação, consistente com os componentes e sem escopo misto; não admissível fica NA na cópia winsorizada.",cfo_assets_pct_ok
+cash_assets_pct_admissible,Valor de cash_assets_pct admissível para estimação,"",booleano,"Finito, conhecido na formação, consistente com os componentes e sem escopo misto; não admissível fica NA na cópia winsorizada.",cash_assets_pct_ok
+asset_turnover_admissible,Valor de asset_turnover admissível para estimação,"",booleano,"Finito, conhecido na formação, consistente com os componentes e sem escopo misto; não admissível fica NA na cópia winsorizada.",turnover_ok
+bm_admissible,Valor de bm admissível para estimação,"",booleano,"Finito, conhecido na formação, consistente com os componentes e sem escopo misto; não admissível fica NA na cópia winsorizada.",bm_ok
+mom_pct_admissible,Valor de mom_pct admissível para estimação,"",booleano,"Finito, conhecido na formação, consistente com os componentes e sem escopo misto; não admissível fica NA na cópia winsorizada.",mom_pct_ok
+beta_capm_admissible,Valor de beta_capm admissível para estimação,"",booleano,"Finito, conhecido na formação, consistente com os componentes e sem escopo misto; não admissível fica NA na cópia winsorizada.",beta_capm_ok

@@ -2,7 +2,12 @@
 
 ## Quero iniciar os exercícios de regressão em painel
 
-**Base atual: [base v12 para Gretl](data/exports/mestrado_didatico_v12_20261017/base_gretl.csv)** ([LEIA_ME da v12](data/exports/mestrado_didatico_v12_20261017/LEIA_ME_BASE_DIDATICA_V12.md)).
+**Base atual: [base v12.1 para Gretl](data/exports/mestrado_didatico_v12_1_20261017/base_gretl.csv)** ([LEIA_ME da v12.1](data/exports/mestrado_didatico_v12_1_20261017/LEIA_ME_BASE_DIDATICA_V12_1.md)).
+- **v12.1 (17/10/2026):** a v12 com a Rumo pela identidade do emissor, as linhagens da Somos e da Sinqia, a Contax, a maturação pela antecessora do D1 e a marca da transição do IFRS 16.
+  - São 9.317 observações de 320 companhias e comum de 9.132.
+  - Planilha: [BASE_ESTUDO_MESTRADO_v12_1.xlsx](BASE_ESTUDO_MESTRADO_v12_1.xlsx).
+
+Base v12 (a anterior, sobre o mesmo painel): [base v12 para Gretl](data/exports/mestrado_didatico_v12_20261017/base_gretl.csv) ([LEIA_ME da v12](data/exports/mestrado_didatico_v12_20261017/LEIA_ME_BASE_DIDATICA_V12.md)).
 - **Tamanho:** 9.293 observações de 320 companhias e comum de 9.108. O universo ficou sem o requisito de 5 anos: 13 companhias novas com linhas.
 - **Correções contábeis da v12:** cada uma tem marca e cenário `sem_<correção>`.
 - **Regressoras de mercado:** `ln_me`, `bm`, `mom_pct` e `beta_capm`, no conjunto `mercado`.

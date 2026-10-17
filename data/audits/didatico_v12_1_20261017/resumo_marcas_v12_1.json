@@ -1,0 +1,81 @@
+{
+  "variaveis": [
+    "asset_turnover_ttm",
+    "assets",
+    "assets_average",
+    "assets_prior_year_at_current_cutoff",
+    "cash",
+    "cfo_assets_ttm",
+    "equity_total",
+    "financial_debt_identified",
+    "net_income_total_ttm",
+    "revenue_ytd_same_doc",
+    "revenue_ytd_same_doc_prior_year",
+    "revenue_ytd_yoy_same_doc",
+    "roa_ttm"
+  ],
+  "linhas_da_formacao": 18299,
+  "linhas_com_marca": 15073,
+  "marcas_na_formacao": {
+    "individual_presumido": 2794,
+    "individual_documentado": 10,
+    "ttm_trimestres_aceitos": 729,
+    "continuidade_sem_ponte": 14093,
+    "janela_apos_cancelamento_registro": 1,
+    "v12_escopo_operando": 34,
+    "v12_mills": 1,
+    "v12_controladores": 1322,
+    "v12_tolerancia": 470,
+    "v12_rota_fiscal": 224,
+    "v12_escala": 85,
+    "v12_cemig": 1,
+    "v12_camil": 4,
+    "v12_datacao_e2": 26,
+    "ir_diferido_revertido": 8,
+    "ponta_sem_negocio_cotahist": 82,
+    "direito_no_preco_minimo_ate_1pp": 12
+  },
+  "marcadas_sem_mudanca_de_valor_contra_v11_2": {
+    "v12_escopo_operando": 0,
+    "v12_mills": 0,
+    "v12_controladores": 1248,
+    "v12_tolerancia": 421,
+    "v12_rota_fiscal": 209,
+    "v12_escala": 22,
+    "v12_cemig": 1,
+    "v12_camil": 1,
+    "v12_datacao_e2": 22
+  },
+  "chaves_extras_fora_da_formacao": [],
+  "inputs": {
+    "data\\audits\\v12_20261016\\pit\\reintegrado\\analytical_long.parquet": "5af3e0a8ad8053b0bbbae833e9986b3277bd51634f4cec6e51d79dbe20143bbc",
+    "data\\audits\\formacao_v12_1_20261017\\resultado\\painel_formacao.parquet": "d0049427a2840f794e0b46480ff6cdd0f19ab640b42d1a0082e8444b5711c084",
+    "examples\\prepare_didactic_panel_v12.json": "0902077bb5abd36c4b750d9f738d8565bca9b90f9d4571d3bd7ea7c1a6313b15",
+    "data\\audits\\didatico_v12_20261017\\metadados_v12.parquet": "2031f3e843d1711a09fb3ea66c2508ec6705364f5472f7c91ae17577a39562c5",
+    "data\\audits\\didatico_v11_2_20261005\\metadados_v11_2.parquet": "9abc8929998f4915482909413a4dd44fd9fbb025fd0d6660d9fed9a1b0a30f84",
+    "data\\audits\\formacao_v12_20261017\\pendencias\\fictor_20240630\\marca_fictor_row_flags.csv": "01646fc9c6bacea6ca506a4c4cf313a9bd00903a47cd6e877b871a84a8458caa",
+    "data\\audits\\didatico_v12_1_20261017\\cenarios\\marcas_cenarios.csv": "cb655fd3927ef64f9aff3f6591d7c65e30b72a68998eb6fbf62cda7ad04a293e"
+  },
+  "output_sha256": "1589fefe0767d79e4d1cfe023b948d1fd7fbbdf500f6dcd8323c5ed3b2a7867e",
+  "code": "6300faca12a8730287ed07598c6c2ef044d2e00c0f41cd45c724c235057abda0",
+  "v12_1": {
+    "linhas": 15293,
+    "transicao_ifrs16": {
+      "linhas_da_formacao": 1115,
+      "companhias": 286,
+      "por_ano_da_referencia": {
+        "2019": 1109,
+        "2020": 6
+      },
+      "sem_regime_de_12_meses_antes": 1436
+    },
+    "direito_no_preco_minimo_ate_1pp": 13,
+    "contax_20191231": "direito_no_preco_minimo_ate_1pp"
+  },
+  "inputs_v12_1": {
+    "data\\audits\\formacao_v12_1_20261017\\resultado\\painel_formacao.parquet": "d0049427a2840f794e0b46480ff6cdd0f19ab640b42d1a0082e8444b5711c084",
+    "data\\exports\\v12_20261017\\painel_fundamentos.parquet": "7ccf868992fd286237c313d7fff7d0b2a5405b34e5f6daf90d42eb5b3acdd2e0",
+    "data\\audits\\didatico_v12_1_20261017\\cenarios\\marcas_cenarios.csv": "cb655fd3927ef64f9aff3f6591d7c65e30b72a68998eb6fbf62cda7ad04a293e"
+  },
+  "code_v12_1": "31b3ae5ecff7692239f542fcf4893074ac85cdb89b451a5d53dbf14cb70c1cf8"
+}

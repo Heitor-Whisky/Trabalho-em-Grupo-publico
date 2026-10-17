@@ -1,0 +1,57 @@
+{
+  "cur09": {
+    "linhas_de_alerta": 8,
+    "crescimento": 8,
+    "nivel": 4,
+    "formacoes": [
+      "2014-06-30",
+      "2014-09-30",
+      "2014-12-31",
+      "2015-03-31",
+      "2015-06-30",
+      "2015-09-30",
+      "2015-12-31",
+      "2016-03-31"
+    ],
+    "tratamento": "reorganizacao_sem_reapresentacao",
+    "caracterizacao": {
+      "referencia_pre": "2013-12-31 00:00:00",
+      "ativo_pre_mi": 5389.639,
+      "referencia_pos": "2014-03-31 00:00:00",
+      "ativo_pos_mi": 4752.942,
+      "dln_ativo_trimestre": -0.1257146120585144,
+      "ativo_contraparte_pre_mi": "nan",
+      "razao_contraparte": "nan",
+      "comparativo_receita_pos_sobre_original": 1.0,
+      "origem_contabil": "painel v12",
+      "quebra_contabil_material": true,
+      "criterio_materialidade": "|Δln ativo| no trimestre = 0.126 (corte 0,10)"
+    }
+  },
+  "osx_3t21": {
+    "decisao": "crescimento_real_sem_quebra",
+    "classe_causa": "variacao_economica",
+    "alerta": false
+  },
+  "alertas_curadoria": {
+    "v12": 41,
+    "v12_1": 45,
+    "cur09_juntas_a_linhas_existentes": [
+      "2014-12-31",
+      "2015-03-31",
+      "2015-06-30",
+      "2015-09-30"
+    ]
+  },
+  "inputs": {
+    "data\\exports\\v12_20261017\\painel_fundamentos.parquet": "7ccf868992fd286237c313d7fff7d0b2a5405b34e5f6daf90d42eb5b3acdd2e0",
+    "data\\audits\\formacao_v12_1_20261017\\resultado\\painel_formacao.parquet": "d0049427a2840f794e0b46480ff6cdd0f19ab640b42d1a0082e8444b5711c084",
+    "data\\exports\\mestrado_didatico_v12_20261017\\observacoes_auditadas.parquet": "3090646ef92b2f820708d39330ad37f657b04c8b923432d67903d17d1ce0fc21",
+    "data\\audits\\didatico_v12_20261017\\comparabilidade\\curadoria_saltos\\alertas_curadoria_v12.csv": "18e6ee6afd1398a3e51cc36cafdfdff580ea0ff61100ddfe13eb144ba246ac90",
+    "data\\audits\\didatico_v12_1_20261017\\comparabilidade\\curadoria_v12_1\\fontes.json": "16bb300a78db892dbd2ec74dcad5f0f032cef5a2a93b6913ae84749304eb4c96"
+  },
+  "code_sha256": {
+    "data\\audits\\didatico_v12_1_20261017\\comparabilidade\\curadoria_v12_1\\montar_curadoria_v12_1.py": "564e3b634ce7dd57265c77fa6f49e80c62877574abc37cf146ff2df81d657fb6",
+    "data\\audits\\didatico_v12_20261017\\comparabilidade\\curadoria_saltos\\montar_curadoria.py": "0de256c053825c0c69d375bd17b05c07a61916a209ea2b52503fed1f7dc226e6"
+  }
+}

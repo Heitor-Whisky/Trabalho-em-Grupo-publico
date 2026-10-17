@@ -4,6 +4,7 @@ Até a v9, três numerações corriam em paralelo: o painel contábil (v10a a v1
 
 | Conjunto | Painel contábil | Formação | Base didática | Data |
 |---|---|---|---|---|
+| v12.1 | v12 (o mesmo) | [v12.1](../../data/audits/formacao_v12_1_20261017/LEIA_ME.md) | [v12.1](../../data/exports/mestrado_didatico_v12_1_20261017/LEIA_ME_BASE_DIDATICA_V12_1.md) | 17/10/2026 |
 | v12 | [v12](../../data/exports/v12_20261017/LEIA_ME_V12.md) (428 companhias) | [v12](../../data/audits/formacao_v12_20261017/LEIA_ME.md) | [v12](../../data/exports/mestrado_didatico_v12_20261017/LEIA_ME_BASE_DIDATICA_V12.md) | 16 e 17/10/2026 |
 | v11.4 | v11.2 (o mesmo) | v11.2 (a mesma) | [v11.4](../../data/exports/mestrado_didatico_v11_4_20261016/LEIA_ME_BASE_DIDATICA_V11_4.md) | 16/10/2026 |
 | v11.3.1 | v11.2 (o mesmo) | v11.2 (a mesma) | [v11.3.1](../../data/exports/mestrado_didatico_v11_3_1_20261016/LEIA_ME_BASE_DIDATICA_V11_3_1.md) | 16/10/2026 |
@@ -53,4 +54,10 @@ Correções posteriores pequenas recebem v11.1, v11.2 e assim por diante. O plan
 - **Base:** 9.293 observações de 320 companhias, com as regressoras de mercado, os retornos ajustados por CAPM e FF3 e os cenários por hipótese.
 
 As travas contra a v11.2 (painel e formação) e a v11.4 (base) não têm diferença sem causa.
+
+**v12.1** (17/10/2026): formação e base refeitas sem rodada contábil, pelas decisões do pesquisador de 17/10/2026 ([plano](PROXIMA_ETAPA_V12.md), [pendências, seção 5](PENDENCIAS_PROXIMA_VERSAO.md#5-situação-depois-da-v121-17102026)).
+- **Formação:** a Rumo pela identidade do emissor (ALLL3 próprio, RAIL3 desde o próprio ISIN), as sucessões de liquidez da Somos e da Sinqia e o tipo de correção `succession_documental_rights` (Contax). São 11.375 retornos observados.
+- **Base:** 9.317 observações de 320 companhias.
+  - Inclui a maturação pela antecessora do D1 (`maturity_predecessors`), a marca e o cenário da transição do IFRS 16 e o CUR09 (OGX Maranhão).
+  - A trava v12 → v12.1 não tem diferença sem causa, e a estimação praticamente não muda.
 

@@ -1,0 +1,121 @@
+{
+  "janelas": 20,
+  "selecao": {
+    "janelas_b3_com_retorno": 2224,
+    "ja_testadas": 2295,
+    "pendentes": 20
+  },
+  "por_simbolo": [
+    {
+      "b3_symbol": "ALLL3.B3",
+      "construcao_serie": "v12_1",
+      "len": 14
+    },
+    {
+      "b3_symbol": "SEDU3.B3",
+      "construcao_serie": "277",
+      "len": 4
+    },
+    {
+      "b3_symbol": "SQIA3.B3",
+      "construcao_serie": "277",
+      "len": 2
+    }
+  ],
+  "por_classe": [
+    {
+      "provento_repetido_estado_novo": "sem_repeticao",
+      "len": 20
+    }
+  ],
+  "janelas_com_repeticao": [],
+  "conferencias": {
+    "residuo_reproducao_max_abs": null,
+    "retorno_alternativo_reproducao_max_abs": null,
+    "eventos_vinculados_refeitos": {
+      "sucessoes": {
+        "eventos": 4,
+        "por_simbolo_tipo_rotulo": [
+          {
+            "provider_symbol": "AZUL3.B3",
+            "kind": "stock",
+            "label": "GRUPAMENTO",
+            "len": 2
+          },
+          {
+            "provider_symbol": "GOLL54.B3",
+            "kind": "cash",
+            "label": "DIVIDENDO",
+            "len": 2
+          }
+        ],
+        "pregoes_conferidos": 6380,
+        "pregoes_diferentes": 0
+      },
+      "v12": {
+        "eventos": 289,
+        "iguais_ao_gravado": true,
+        "por_tipo": [
+          {
+            "kind": "cash",
+            "len": 285
+          },
+          {
+            "kind": "stock",
+            "len": 4
+          }
+        ]
+      },
+      "v12_1": {
+        "eventos": 5,
+        "iguais_ao_gravado": true,
+        "por_tipo": [
+          {
+            "kind": "cash",
+            "len": 5
+          }
+        ]
+      }
+    },
+    "retorno_usado_igual_ao_da_serie_b3_max_abs": 0.0
+  },
+  "reproducao_v9_oito_construcoes": {
+    "janelas": 1788,
+    "classes_v9": {
+      "codigo_duplo": 24,
+      "inconclusivo": 13
+    },
+    "classes_refeitas": {
+      "codigo_duplo": 24,
+      "inconclusivo": 13
+    },
+    "janelas_com_classe_diferente": 0,
+    "janelas_com_ret_alt": 13,
+    "janelas_com_ret_alt_diferente_1e-9": 0,
+    "ret_alt_max_dif_abs_pp": 0.0,
+    "eventos_v9": 45,
+    "eventos_refeitos": 45,
+    "eventos_diferentes": 0,
+    "eventos_e_p_max_dif_abs": 0.0,
+    "residuo_reproducao_max_abs": 0.0,
+    "retorno_alternativo_reproducao_max_abs": 2.220446049250313e-15,
+    "ok": true
+  },
+  "inputs_sha256": {
+    "data/audits/formacao_v12_1_20261017/resultado/retornos_formacao.parquet": "dc7c56f8b8af4d9f193069f5afdefa2dce2326ed258385c0dcfd9a70a5d13650",
+    "data/audits/formacao_v12_1_20261017/resultado/painel_formacao.parquet": "d0049427a2840f794e0b46480ff6cdd0f19ab640b42d1a0082e8444b5711c084",
+    "data/audits/formacao_v12_1_20261017/resultado/calendario.parquet": "baa5a16f364f8c9ddf0f6cec2f97e7be7c164e2b37dd748d815bba6842f755b2",
+    "data/research/serie_b3_v12_1_20261017/series_b3.parquet": "723e7e110661c902710760a186a581609f9dad363a706d7a4f859532861f449f",
+    "data/research/serie_b3_v12_1_20261017/eventos_vinculados.parquet": "46d8dbf7418dded160df94dd0599e188d1b065af69a29a2f41bbf5b93be6ea3c",
+    "data/audits/formacao_v12_20261017/pendencias/provento_repetido_nao_testado/resultado_teste.parquet": "913c6c99bef8ab67ec3278b1d03e9b765e02882e7d5c7e02087878d1642de431",
+    "data/audits/formacao_v12_20261017/pendencias/provento_repetido_v12/resultado_teste_v12.parquet": "d86b16fcace0810d33467a82e145f8d68bf57e51c6353a5c43aac9ed4552ac15"
+  },
+  "code_sha256": {
+    "data/audits/formacao_v12_1_20261017/pendencias/provento_repetido_v12_1/testar_v12_1.py": "d3d1969a2d40deb30de3bc10eb8fecc9270d43c19dff8864453eba14a45f47d1",
+    "data/audits/formacao_v12_20261017/pendencias/provento_repetido_v12/testar_v12.py": "75518e89ae3fd335b8219daf85c39705599867eb6e8ab46aad8f57f4b247256a"
+  },
+  "outputs_sha256": {
+    "resultado_teste_v12_1.parquet": "b4d4c8c1159058cfc9dcddd0dfca265b5497e7e582ee047594b2ba84f7d3e1b5",
+    "proventos_repetidos_janelas_v12_1.csv": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+  }
+}

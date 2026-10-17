@@ -42,6 +42,10 @@ Optional keys of v11.4 (data-quality marks; the main sample does not change), ab
 - quality_gate: true or {"require": true}: runs marketdata.validation.research_gate on the delivery (qualidade/), with the panel of
   inputs.scale_panel; with require, a failing check stops the delivery before it is published.
 
+Optional key of v12.1, absent by default: maturity_predecessors (list of {company_id, predecessor}): with maturity_basis
+formation_eligible (other maturity rules ignore it), a successor's row also counts its predecessor issuer's earlier formation-eligible dates (issuer identity, D1);
+the rows that mature only that way carry maturity_via_predecessor (the scenario without them is the same configuration without the key).
+
 Optional keys of the v11.2 review, absent by default: minimum_observation_scenarios.gretl_common (ready Gretl restrictions for the
 minimum counted in the main sample and cut to the common one, and counted inside the common one) and gretl_restrictions_note
 (comment lines at the top of restricoes_gretl.inp).
@@ -225,6 +229,27 @@ def return_steps(cfg):
 
 def needs_formation_mask(cfg):
     return (cfg.get('winsorization') or {}).get('population')=='formation_eligible' or cfg.get('maturity_basis')=='formation_eligible' or bool(cfg.get('company_coverage'))
+
+
+def predecessor_maturity(d,pool,mature,minimum,pairs):
+    """Rows of each successor (v12.1, ``maturity_predecessors``: list of {company_id, predecessor}) that reach ``minimum`` earlier
+    formation-eligible dates only when the predecessor issuer's dates are counted with the successor's own (distinct dates, all
+    before the row's signal date). The predecessor is economically the same business under another issuer (issuer identity, D1);
+    its rows are not touched. Returns a boolean Series, True only on those rows."""
+    via=pd.Series(False,index=d.index)
+    seen=set()
+    for p in pairs:
+        succ,pred=p['company_id'],p['predecessor']
+        if succ==pred or succ in seen:raise ValueError('maturity_predecessors: par repetido ou companhia antecessora de si mesma: '+succ)
+        seen.add(succ)
+        for c in (succ,pred):
+            if not d.company_id.eq(c).any():raise ValueError('maturity_predecessors: companhia ausente do painel: '+c)
+        dates=np.unique(d.loc[pool&d.company_id.isin([succ,pred]),'signal_date'].to_numpy())
+        rows=d.index[pool&~mature&d.company_id.eq(succ)]
+        if len(rows):
+            count=np.searchsorted(dates,d.loc[rows,'signal_date'].to_numpy(),side='left')
+            via.loc[rows]=count>=minimum
+    return via
 
 
 def _prior_count(d,rows,reference):
@@ -498,6 +523,12 @@ def prepare_frame(panel, metadata, cfg):
     # Earlier dates on which the company already passed every formation-information filter, whether or
     # not their return was later observed: nothing known after the formation date.
     mature=_prior_count(d,pool,pool).ge(minimum) if minimum and needs_formation_mask(cfg) else pool
+    via=None
+    # v12.1: a successor's maturity also counts its predecessor issuer's formation dates; only under the formation_eligible rule
+    # (a scenario with another maturity rule, e.g. maturacao_v8, keeps that rule as it was)
+    if cfg.get('maturity_predecessors') and minimum and basis=='formation_eligible':
+        via=predecessor_maturity(d,pool,mature,minimum,cfg['maturity_predecessors'])
+        mature=mature|via
     if minimum and basis=='formation_eligible':apply('insufficient_prior_history',pool&~mature)
     elif minimum:
         prior=d.loc[active].groupby('company_id').signal_date.rank(method='first')-1
@@ -506,6 +537,7 @@ def prepare_frame(panel, metadata, cfg):
     # Rows eligible on formation-time information, maturity included. The mask never depends on realized
     # returns: its maturity is the formation-eligible count whatever maturity_basis selects for the sample.
     if needs_formation_mask(cfg):d['formation_eligible']=pool&mature
+    if via is not None:d['maturity_via_predecessor']=via
     d['exclusion_reasons']=reasons;d['primary_exclusion']=[a[0] if a else 'included' for a in reasons]
     d['included_main']=active
     d['estimation_id']=d.company_id+'|'+d.signal_period.fillna('unknown')
@@ -1156,6 +1188,7 @@ def execute(config_path):
             new_columns+=['statement_fallback_used']
         else:panel['statement_fallback_used']=False
     audit,sample,losses=prepare_frame(panel,meta,cfg)
+    if cfg.get('maturity_predecessors'):new_columns+=['maturity_via_predecessor']  # v12.1
     names=['return_future_pct']+[f['name'] for f in cfg['features']]
     population=audit.loc[audit.formation_eligible] if population_rule=='formation_eligible' else None
     bounds,winsor_notes=winsorize(sample,cfg,names,population=population)

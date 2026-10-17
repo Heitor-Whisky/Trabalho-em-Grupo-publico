@@ -1,6 +1,6 @@
 # Pendências para a próxima versão (registradas em 16/10/2026)
 
-> **Situação em 17/10/2026:** a v12 executou o pacote das seções 1 a 3. O que foi feito e o que fica aberto está na [seção 4](#4-situação-depois-da-v12-17102026).
+> **Situação em 17/10/2026:** a v12 executou o pacote das seções 1 a 3. O que foi feito e o que fica aberto está na [seção 4](#4-situação-depois-da-v12-17102026); a v12.1 fechou o bloco sem rodada contábil ([seção 5](#5-situação-depois-da-v121-17102026)).
 
 Itens guardados para serem executados juntos, numa só versão nova do painel e da base, por decisão do pesquisador em 16/10/2026. Nada aqui foi aplicado. A base vigente continua a [v11.4](../../data/exports/mestrado_didatico_v11_4_20261016/LEIA_ME_BASE_DIDATICA_V11_4.md).
 
@@ -138,3 +138,27 @@ Registro da execução: [v12](../../data/audits/v12_20261016/LEIA_ME.md); entreg
   - regra de predominância para os "Sem Setor Principal";
   - A7, CI e o exercício do orçamento de memória.
 
+
+## 5. Situação depois da v12.1 (17/10/2026)
+
+Plano e decisões: [PROXIMA_ETAPA_V12.md](PROXIMA_ETAPA_V12.md). Entregas: [formação v12.1](../../data/audits/formacao_v12_1_20261017/LEIA_ME.md) e [base v12.1](../../data/exports/mestrado_didatico_v12_1_20261017/LEIA_ME_BASE_DIDATICA_V12_1.md). Sem rodada contábil: o painel continua o v12.
+
+**Feito na v12.1:**
+- **Contax 31/12/2019:** tipo de correção `succession_documental_rights`; a linha entra na base (+1), com a marca de direito no preço mínimo.
+- **Somos e Sinqia:** sucessões de liquidez ABRE11 > SEDU3 e SNSL3M > SQIA3 (+4 e +2 linhas).
+- **D1 e maturação:** a sucessora conta as formações da antecessora (decisão do pesquisador). São +12 linhas: Ambev S.A., IMC e AES Tietê Energia, esta última não prevista. Têm a marca `maturity_via_predecessor` e o cenário `sem_maturacao_antecessora`.
+- **Rumo 2015–2017:** a conferência dos instrumentos achou um caso de D1 (o RUMO3 era da Rumo Logística, CVM 23450). Aplicada a regra (decisão do pesquisador): ALLL3 próprio até 2015 e RAIL3 desde o próprio ISIN, +8 −3 linhas.
+- **IFRS 16:** marca `transicao_ifrs16` pelo mecanismo, com a mesma regra para todas as companhias (666 linhas), e o cenário `sem_transicao_ifrs16`. A principal não muda.
+- **Azul 30/09/2025:** mantida só em cenário (decisão do pesquisador).
+- **OGX Maranhão 1T14:** CUR09, perda de controle da Parnaíba Gás Natural em 19/02/2014 (Fato Relevante baixado). Gera 8 formações de alerta, 4 delas juntas às do CUR01.
+- **OSX 3T21:** documentada (reavaliação a valor justo da propriedade para investimento, nota 9 do ITR). É crescimento sem quebra, sem alerta.
+- **Capitalização do FF3:** efeito medido. Os 8 pares alcançam 7 linhas da base; nas 3 com preço da classe, nenhuma muda de lado na mediana de tamanho. A Telefônica 12/2020 favorece o FF3 (unificação das classes em ON). Nada mudou.
+- **Manutenção da série B3:** medida. Nenhuma linha da base usa a série B3 dessas companhias numa janela com o pregão problemático. Nada mudou.
+
+**Fica aberto, com o motivo:**
+- **Rumo Logística (CVM 23450) como antecessora da Rumo S.A.:** exige pôr a companhia no painel contábil (rodada nova).
+- **Itens com rodada contábil** (bloco B do plano): Sergen 2012, E06, Padtec no E05 e A7.
+- **NEFIN depois de 03/07/2026** e o ITR do 3T26: dependem de calendário.
+- **"Sem Setor Principal":** a regra de predominância não foi decidida.
+- **Bradespar, General Shopping, IGB e Porto do Açu:** mudança de política contábil de uma companhia só; seguem sem alerta, pelo precedente da Jereissati.
+- **EUCA4 30/09/2011:** continua `inconclusivo` no teste de provento.

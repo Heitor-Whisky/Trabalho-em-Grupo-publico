@@ -1,0 +1,13 @@
+company_id,formation_date,origem,banda_um_tick_pp,direito_no_piso,in_base_v11_4,ticker,direito,decisao_tema,correcao_tipo_formacao,status_formacao,retorno_formacao_pct
+BR_CVM_011312,2018-09-30,E10_verificacao_ressalva_b,0.5927244444444445,false,true,OIBR3,OIBR1,corrigir,documental,observed,-43.40727555555556
+BR_CVM_018414,2015-03-31,E10_verificacao_ressalva_b,0.46735099276168,false,true,PDTC3,IDNT1,corrigir,documental,observed,-49.13264900723833
+BR_CVM_019569,2014-03-31,E10_verificacao_ressalva_b,0.002225148773841962,false,true,GOLL4,GOLL2,corrigir,documental,observed,9.175703804541335
+BR_CVM_019569,2022-03-31,E10_verificacao_ressalva_b,0.009265980620287571,false,true,GOLL4,GOLL2,corrigir,documental,observed,-50.777494735603256
+BR_CVM_019569,2023-06-30,E10_verificacao_ressalva_b,0.3439301932874525,false,true,GOLL4,GOLL14,corrigir,documental,observed,-51.36709642268214
+BR_CVM_020354,2014-09-30,E10_verificacao_ressalva_b,0.19855033538461542,false,true,TESA3,VAGR1,corrigir,documental,observed,-48.00657786974358
+BR_CVM_021482,2013-09-30,E10_verificacao_ressalva_b,0.9517993652439024,false,true,PRML3,LLXL1,corrigir,documental,observed,-39.292103073780495
+BR_CVM_022500,2014-03-31,E10_verificacao_ressalva_b,0.11429723186813187,false,true,BPHA3,BPHA1,corrigir,documental,observed,1.487923605494501
+BR_CVM_025747,2025-12-31,E17c_E17c-09,0.108606,false,true,IFCM3,IFCM1; IFCM1,manter,,observed,-24.063509206759527
+BR_CVM_026123,2024-03-31,E17c_E17c-10,0.026644,false,true,ONCO3,ONCO1,manter,,observed,-30.399066787196773
+BR_CVM_026123,2025-09-30,E17c_E17c-11,0.303204,false,true,ONCO3,ONCO1,documental,documental,observed,-19.69679571061469
+BR_CVM_027740,2021-09-30,E10_verificacao_ressalva_b,0.8149435101265822,false,true,DMMO3,DMMO1,corrigir,documental,observed,-37.15974003417721

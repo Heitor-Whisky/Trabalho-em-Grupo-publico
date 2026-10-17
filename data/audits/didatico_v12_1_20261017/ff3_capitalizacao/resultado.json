@@ -1,0 +1,60 @@
+{
+  "pares": 8,
+  "linhas_da_base_afetadas": 7,
+  "linhas_par_x_linha": 8,
+  "sem_preco_da_classe_no_mes": 5,
+  "companhias": 5,
+  "linhas_por_par": [
+    {
+      "company_id": "BR_CVM_002437",
+      "classe": "PN",
+      "doc": "152697",
+      "len": 1
+    },
+    {
+      "company_id": "BR_CVM_014311",
+      "classe": "PN",
+      "doc": "153073",
+      "len": 2
+    },
+    {
+      "company_id": "BR_CVM_014460",
+      "classe": "PN",
+      "doc": "153167",
+      "len": 1
+    },
+    {
+      "company_id": "BR_CVM_014460",
+      "classe": "PN",
+      "doc": "155491",
+      "len": 2
+    },
+    {
+      "company_id": "BR_CVM_017671",
+      "classe": "ON",
+      "doc": "97896",
+      "len": 1
+    },
+    {
+      "company_id": "BR_CVM_019739",
+      "classe": "PN",
+      "doc": "153247",
+      "len": 1
+    }
+  ],
+  "com_a_classe_na_cvm": {
+    "linhas": 4,
+    "dif_ln_me_max_abs": 1.0872083433154316,
+    "lado_da_mediana_muda": 0
+  },
+  "cvm_sem_a_classe_limite": {
+    "linhas": 4
+  },
+  "linhas_da_base": 9317,
+  "inputs": {
+    "data\\audits\\formacao_v12_20261017\\sinais\\conferencia_capitalizacao_2020.json": "f6600e366e0cf43b0ea571967e7b2aec1a62dd229b2eb5e43e89d319e835e0de",
+    "data\\research\\ff3_capitalizacao_20261016\\capitalizacao_documental_contemporanea.parquet": "e2ffad9d9a31dd373e7f7252e1a1bfffd4d0877b5ea0727c46263a604f976d0e",
+    "data\\exports\\mestrado_didatico_v12_1_20261017\\base_principal.parquet": "7ef16b1a907c2a3818314cde8c1846ff33cffdf38948e75536d44da7875b2801"
+  },
+  "code_sha256": "e3d20af6658c000cd6e5df14132fa7f506a4b2b3644292a73fb9fa7c3823b500"
+}
