@@ -140,8 +140,12 @@ def main():
     alerts = O / "comparabilidade/alertas_comparabilidade_v12.csv"
     if curated.exists():  # comparability alerts plus the curated asset jumps (same schema)
         merged = pl.concat([pl.read_csv(alerts, infer_schema_length=0), pl.read_csv(curated, infer_schema_length=0)], how="vertical")
-        if merged.select(KEY).is_duplicated().any():
-            merged = merged.unique(KEY, keep="first")
+        flags = ["quebra_comparabilidade_crescimento", "quebra_comparabilidade_nivel", "evento_conhecido_na_formacao"]
+        texts = [c for c in merged.columns if c not in KEY + flags]
+        # same key in both files: the flags join by "or" (as the comparability builder joins its themes) and the texts are kept side by side
+        merged = merged.group_by(KEY, maintain_order=True).agg(
+            *[(pl.col(c) == "true").any().cast(pl.String).str.to_lowercase().alias(c) for c in flags],
+            *[pl.col(c).filter(pl.col(c).fill_null("") != "").unique(maintain_order=True).str.join(" | ").alias(c) for c in texts]).select(merged.columns)
         alerts = O / "comparabilidade/alertas_comparabilidade_v12_com_curadoria.csv"
         merged.write_csv(alerts)
     mapping = base["sector_groups"]["mapping"]

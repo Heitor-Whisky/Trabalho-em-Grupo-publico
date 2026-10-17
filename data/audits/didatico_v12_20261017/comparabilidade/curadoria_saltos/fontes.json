@@ -1,0 +1,402 @@
+[
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=434818&numSequencia=0&numVersao=0",
+    "arquivo": "fontes/OGPAR_2014_CM_leilao_PGN.bin",
+    "sha256": "3e3ae397797f390f23ab2db81da33ce6d6a6a38e8e8086fa2471880dc25aa35f",
+    "bytes": 215017,
+    "consultado_em": "2026-10-17T16:27:24Z",
+    "data_disponibilidade": "2014-08-07",
+    "descricao": "RAD/CVM ÓLEO E GÁS PARTICIPAÇÕES S/A (CVM ): Comunicado ao Mercado | assunto: Conclusão do Leilão das Ações da Parnaíba Gás Natural S.A. | entregue em 2014-08-07 | protocolo nan | salto S14",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=446310&numSequencia=0&numVersao=0",
+    "arquivo": "fontes/OGPAR_2014_FR_resultados_3T14.bin",
+    "sha256": "07454ed21215335d19b6a6481c0ced7b3f3bbec513ccce3ec711ec76b650112f",
+    "bytes": 255567,
+    "consultado_em": "2026-10-17T16:27:28Z",
+    "data_disponibilidade": "2014-11-14",
+    "descricao": "RAD/CVM ÓLEO E GÁS PARTICIPAÇÕES S/A (CVM ): Fato Relevante | assunto: Resultados do Terceiro Trimestre de 2014 | entregue em 2014-11-14 | protocolo nan | salto S14",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=442782&numSequencia=0&numVersao=0",
+    "arquivo": "fontes/OGPAR_2014_FR_capitalizacao_creditos.bin",
+    "sha256": "ea2dd5894285ac9d2e3749b54ede6d96c6e54836016e30c0ff6448fe36fab8a1",
+    "bytes": 271455,
+    "consultado_em": "2026-10-17T16:27:30Z",
+    "data_disponibilidade": "2014-10-16",
+    "descricao": "RAD/CVM ÓLEO E GÁS PARTICIPAÇÕES S/A (CVM ): Fato Relevante | assunto: Capitalização de Créditos Concursais e Extraconcursais | entregue em 2014-10-16 | protocolo nan | salto S14",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=917703&numSequencia=442437&numVersao=1",
+    "arquivo": "fontes/AZEV_2021_FR_heftos_proposta.bin",
+    "sha256": "e606eb4b002cfdf2226dcd191c624d78ed3ff1ee5f48ee69e986005ae8b41339",
+    "bytes": 221837,
+    "consultado_em": "2026-10-17T16:27:32Z",
+    "data_disponibilidade": "2021-11-16",
+    "descricao": "RAD/CVM AZEVEDO & TRAVASSOS SA (CVM ): Fato Relevante | assunto: Aquisição da UPI Heftos - \"Confirmação da proposta âncora (stalking horse) apresentada pela Companhia\" | entregue em 2021-11-16 | protocolo 011975IPE161120210104451611-70 | salto S26",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=918436&numSequencia=443170&numVersao=1",
+    "arquivo": "fontes/AZEV_2021_CM_heftos_homologacao.bin",
+    "sha256": "0a0da08a3a5ddef47f7695ab6c40092994dd54b52536db0a3a449800c6fcb562",
+    "bytes": 210675,
+    "consultado_em": "2026-10-17T16:27:34Z",
+    "data_disponibilidade": "2021-11-18",
+    "descricao": "RAD/CVM AZEVEDO & TRAVASSOS SA (CVM ): Comunicado ao Mercado | assunto: Aquisição da UPI Heftos - Homologação Judicial da Proposta Âncora | entregue em 2021-11-18 | protocolo 011975IPE181120210104451805-76 | salto S26",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=925957&numSequencia=450691&numVersao=1",
+    "arquivo": "fontes/AZEV_2021_FR_reorganizacao.bin",
+    "sha256": "848c481c5810c3e18f7e1edbac4d2ccfe1a4276740936510a84d68e8479214b7",
+    "bytes": 79462,
+    "consultado_em": "2026-10-17T16:27:36Z",
+    "data_disponibilidade": "2021-12-14",
+    "descricao": "RAD/CVM AZEVEDO & TRAVASSOS SA (CVM ): Fato Relevante | assunto: Reorganização Societária - Incorporação, Cisão ou Fusão da Companhia | entregue em 2021-12-14 | protocolo 011975IPE141220210104454411-77 | salto S26",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1143986&numSequencia=668714&numVersao=1",
+    "arquivo": "fontes/EMBPAR_2023_FR_20230918.bin",
+    "sha256": "fd0f1faf1cab2086c8dc748cfb6ae86486b60fdd9abf117196827bd98f61e994",
+    "bytes": 115507,
+    "consultado_em": "2026-10-17T16:27:38Z",
+    "data_disponibilidade": "2023-09-18",
+    "descricao": "RAD/CVM EMBPAR PARTICIPAÇÕES S/A (CVM ): Fato Relevante | assunto: Fato Relevante | entregue em 2023-09-18 | protocolo 015458IPE180920230104518710-61 | salto S27",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1426095&numSequencia=950807&numVersao=1",
+    "arquivo": "fontes/AZEV_2025_FR_mudanca_controle.bin",
+    "sha256": "5287ece6bac44531f0db371878cd884611b67204a53d19305fcb1c8f45c28a1c",
+    "bytes": 95256,
+    "consultado_em": "2026-10-17T16:27:39Z",
+    "data_disponibilidade": "2025-09-23",
+    "descricao": "RAD/CVM AZEVEDO & TRAVASSOS SA (CVM ): Fato Relevante | assunto: Mudança de Controle da Companhia | entregue em 2025-09-23 | protocolo 011975IPE230920250174295105-37 | salto S40",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=872787&numSequencia=397524&numVersao=1",
+    "arquivo": "fontes/AMBP_2021_FR_centro_oeste.bin",
+    "sha256": "10a9e6bf419f23b77229156f98cc9cc16cf9de833e28bfa39ae6a2cfabcf9a0f",
+    "bytes": 72304,
+    "consultado_em": "2026-10-17T16:27:41Z",
+    "data_disponibilidade": "2021-06-01",
+    "descricao": "RAD/CVM AMBIPAR PARTICIPAÇÕES E EMPREENDIMENTOS S.A. (CVM ): Fato Relevante | assunto: Fato Relevante: Aquisição da Centro Oeste Resíduos | entregue em 2021-06-01 | protocolo 024961IPE010620210104434811-90 | salto S43",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=879249&numSequencia=403986&numVersao=2",
+    "arquivo": "fontes/AMBP_2021_FR_disal.bin",
+    "sha256": "e335d354ef70dfee0e3d8b930e0411155d6e413dd49b871806b3c80b0653b51e",
+    "bytes": 438824,
+    "consultado_em": "2026-10-17T16:27:43Z",
+    "data_disponibilidade": "2021-06-28",
+    "descricao": "RAD/CVM AMBIPAR PARTICIPAÇÕES E EMPREENDIMENTOS S.A. (CVM ): Fato Relevante | assunto: Fato Relevante: Aquisição de 100% da empresa Disal Ambiental Holding S.A. | entregue em 2021-06-28 | protocolo 024961IPE270620210204437413-49 | salto S43",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=879817&numSequencia=404554&numVersao=1",
+    "arquivo": "fontes/AMBP_2021_FR_ems.bin",
+    "sha256": "ae7fae7410cf27a2ca79f327b80b5f8ab19e3456262dadf5ce7d3ff15ef11584",
+    "bytes": 239587,
+    "consultado_em": "2026-10-17T16:27:45Z",
+    "data_disponibilidade": "2021-06-29",
+    "descricao": "RAD/CVM AMBIPAR PARTICIPAÇÕES E EMPREENDIMENTOS S.A. (CVM ): Fato Relevante | assunto: Fato relevante: aquisição de 100% da EMS Environmental, Inc. (\"EMS\") | entregue em 2021-06-29 | protocolo 024961IPE290620210104437611-34 | salto S43",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1358524&numSequencia=883250&numVersao=1",
+    "arquivo": "fontes/INEPAR_2025_FR_upi_iom_iog.bin",
+    "sha256": "dc4a6d637e7ff1546b2de14d3d66dc58f10f3657360049ff90e3c41de57a76f0",
+    "bytes": 1010257,
+    "consultado_em": "2026-10-17T16:27:47Z",
+    "data_disponibilidade": "2025-04-07",
+    "descricao": "RAD/CVM INEPAR S.A. INDUSTRIA E CONSTRUCOES EM RECUPERACAO JUDICIAL (CVM ): Fato Relevante | assunto: Manifestação da Inepar sobre a venda da UPI IOM IOG | entregue em 2025-04-07 | protocolo 007595IPE070420250104575411-22 | salto S45",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1363617&numSequencia=888343&numVersao=1",
+    "arquivo": "fontes/INEPAR_2025_FR_inhauma_fii.bin",
+    "sha256": "0ff7ae8172d190cde42c6dbebe45fee84abc23fd7b3a183184b81775e5652efc",
+    "bytes": 110779,
+    "consultado_em": "2026-10-17T16:27:48Z",
+    "data_disponibilidade": "2025-04-22",
+    "descricao": "RAD/CVM INEPAR S.A. INDUSTRIA E CONSTRUCOES EM RECUPERACAO JUDICIAL (CVM ): Fato Relevante | assunto: Venda de Participação no Inhaúma FII, através de sua controlada CBD Administração e Participações S.A. | entregue em 2025-04-22 | protocolo 007595IPE220420250158665868-49 | salto S45",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1388457&numSequencia=913169&numVersao=1",
+    "arquivo": "fontes/INEPAR_2025_FR_prazo_upi.bin",
+    "sha256": "3356054c892c35e177eb3f7188e8153a8fe530f2058749458114345f1e260172",
+    "bytes": 491177,
+    "consultado_em": "2026-10-17T16:27:50Z",
+    "data_disponibilidade": "2025-06-09",
+    "descricao": "RAD/CVM INEPAR S.A. INDUSTRIA E CONSTRUCOES EM RECUPERACAO JUDICIAL (CVM ): Fato Relevante | assunto: Inepar Fato Relevante de 09.06.2025 - Decisão prazo de 90 dias para a Euroinvest realizar o pagamento da UPI IPM IOG | entregue em 2025-06-09 | protocolo 007595IPE090620250114883925-93 | salto S45",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1287739&numSequencia=812465&numVersao=1",
+    "arquivo": "fontes/NEXPE_2024_CM_cisao_parcial.bin",
+    "sha256": "8686fee44c0963a038325123aff4a5e710eba9fe87c04cac8fbc8281f3383545",
+    "bytes": 70331,
+    "consultado_em": "2026-10-17T16:27:52Z",
+    "data_disponibilidade": "2024-10-02",
+    "descricao": "RAD/CVM NEXPE PARTICIPAÇÕES S.A. - EM RECUPERAÇÃO JUDICIAL (CVM ): Comunicado ao Mercado | assunto: Aprovação da Cisão Parcial da Companhia e incorporação do acervo cindido pela CDMR Participações Ltda. | entregue em 2024-10-02 | protocolo 021180IPE021020240104556712-26 | salto S53",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=939161&numSequencia=463895&numVersao=1",
+    "arquivo": "fontes/NEXPE_2022_CM_incorporacoes.bin",
+    "sha256": "49a531bf7e322b5e4d7d48d855514c5799f1c1c809a78f965d234002639663df",
+    "bytes": 208290,
+    "consultado_em": "2026-10-17T16:27:54Z",
+    "data_disponibilidade": "2022-02-04",
+    "descricao": "RAD/CVM NEXPE PARTICIPAÇÕES S.A. (CVM ): Comunicado ao Mercado | assunto: Incorporações | entregue em 2022-02-04 | protocolo 021180IPE040220220104459612-20 | salto S07",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=936054&numSequencia=460788&numVersao=1",
+    "arquivo": "fontes/NEXPE_2022_FR_aumento_capital.bin",
+    "sha256": "84fa1ee538c3ad6b0cb3368610b145441dbc686c73605a98b979f793dcfe9a50",
+    "bytes": 192980,
+    "consultado_em": "2026-10-17T16:27:55Z",
+    "data_disponibilidade": "2022-01-27",
+    "descricao": "RAD/CVM NEXPE PARTICIPAÇÕES S.A. (CVM ): Fato Relevante | assunto: Aumento de Capital | entregue em 2022-01-27 | protocolo 021180IPE270120220104458813-52 | salto S07",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=319272&numSequencia=0&numVersao=0",
+    "arquivo": "fontes/BPHA_2012_FR_big_ben.bin",
+    "sha256": "afa2d84bc49481b54f4cf9a2f8e219860ca5037f5dd8e0f3986227389541bebf",
+    "bytes": 57856,
+    "consultado_em": "2026-10-17T16:27:57Z",
+    "data_disponibilidade": "2012-02-06",
+    "descricao": "RAD/CVM MASSA FALIDA DA BRASIL PHARMA SA (CVM ): Fato Relevante | assunto: Assinatura do Acordo de Investimentos que prevê a aquisição da totalidade das ações da Big Ben pela Guararapes | entregue em 2012-02-06 | protocolo nan | salto S54",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=320519&numSequencia=0&numVersao=0",
+    "arquivo": "fontes/BPHA_2012_FR_reorganizacao_fev.bin",
+    "sha256": "2d58d48f6effb321ac5ea70157ccc583a5c1e165244feb9b773fc6ba3a446b11",
+    "bytes": 220399,
+    "consultado_em": "2026-10-17T16:27:59Z",
+    "data_disponibilidade": "2012-02-13",
+    "descricao": "RAD/CVM MASSA FALIDA DA BRASIL PHARMA SA (CVM ): Fato Relevante | assunto: Reorganização Societária - Incorporação, Cisão ou Fusão da Companhia | entregue em 2012-02-13 | protocolo nan | salto S54",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=324366&numSequencia=0&numVersao=0",
+    "arquivo": "fontes/BPHA_2012_FR_reorganizacao_mar14.bin",
+    "sha256": "934bf93b0d64dd5da8134c378cf6ea4752949515e7ea2cef52c0b9a509e484ff",
+    "bytes": 178457,
+    "consultado_em": "2026-10-17T16:28:01Z",
+    "data_disponibilidade": "2012-03-14",
+    "descricao": "RAD/CVM MASSA FALIDA DA BRASIL PHARMA SA (CVM ): Fato Relevante | assunto: Reorganização Societária - Incorporação, Cisão ou Fusão da Companhia | entregue em 2012-03-14 | protocolo nan | salto S54",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=327251&numSequencia=0&numVersao=0",
+    "arquivo": "fontes/BPHA_2012_FR_reorganizacao_mar29.bin",
+    "sha256": "3edc58fac2fca9be9a7cc796137784fa23e2de3c8334150756144930a6d9c0be",
+    "bytes": 29196,
+    "consultado_em": "2026-10-17T16:28:02Z",
+    "data_disponibilidade": "2012-03-29",
+    "descricao": "RAD/CVM MASSA FALIDA DA BRASIL PHARMA SA (CVM ): Fato Relevante | assunto: Reorganização Societária - Incorporação, Cisão ou Fusão da Companhia | entregue em 2012-03-29 | protocolo nan | salto S54",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=446293&numSequencia=0&numVersao=0",
+    "arquivo": "fontes/IMCH_2014_FR_incorporacao.bin",
+    "sha256": "edf6e713157dc27d14632e5db780ff71cc338348cb7f2b1ef5fc9230fa3ea87f",
+    "bytes": 126464,
+    "consultado_em": "2026-10-17T16:28:04Z",
+    "data_disponibilidade": "2014-11-13",
+    "descricao": "RAD/CVM INTERNATIONAL MEAL COMPANY HOLDINGS, SA (CVM 22438): Fato Relevante | assunto: Reorganização Societária - Incorporação, Cisão ou Fusão da Companhia | entregue em 2014-11-13 | protocolo nan | salto S56",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=447749&numSequencia=0&numVersao=0",
+    "arquivo": "fontes/IMCH_2014_AGE_incorporacao.bin",
+    "sha256": "ec873b8fb483a763dfa523307b0b20c622c4e7288c7b302f6b955ea6c56cb94c",
+    "bytes": 67072,
+    "consultado_em": "2026-10-17T16:28:06Z",
+    "data_disponibilidade": "2014-12-01",
+    "descricao": "RAD/CVM INTERNATIONAL MEAL COMPANY HOLDINGS, SA (CVM 22438): Assembleia | assunto: (i) a aprovação dos termos e condições do Instrumento de Justificação e Protocolo de Incorporação (\"Protocolo da Incorporação\"), celebrado em 11 de novembro de 2014 entre as administrações da Cia||(ii) a ratificação da contratação da empresa especializada para a avaliação do patrimônio líquido da Companhia para fins da Incorporação||(iii) a aprovação do laudo de avaliação para fins da Incorporação||(iv) a aprovação da Incorporação, nos termos do Protocolo da Incorporação, com a consequente extinção da Companhia | entregue em 2014-12-01 | protocolo nan | salto S56",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=486212&numSequencia=28959&numVersao=1",
+    "arquivo": "fontes/LPS_2015_FR_aquisicao_participacao_controlada.bin",
+    "sha256": "52547e80ac8818a188afcc685abcc269c1b1143a4aecd8b9e15111141366343f",
+    "bytes": 204291,
+    "consultado_em": "2026-10-17T16:28:07Z",
+    "data_disponibilidade": "2015-10-01",
+    "descricao": "RAD/CVM LPS BRASIL CONSULTORIA DE IMOVEIS S/A (CVM ): Fato Relevante | assunto: Aquisição de Participação Societária em Controlada | entregue em 2015-10-01 | protocolo 020370IPE011020150104227812-14 | salto S16",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=464999&numSequencia=7746&numVersao=1",
+    "arquivo": "fontes/MMX_2015_FR_contrato.bin",
+    "sha256": "7292a9caa0c2c6ceb76011d6f7a010c97af9a57846b28e46d5f392212f4d4782",
+    "bytes": 58922,
+    "consultado_em": "2026-10-17T16:28:09Z",
+    "data_disponibilidade": "2015-04-13",
+    "descricao": "RAD/CVM MMX MINERAÃ+O E MET-LICOS S.A - FALIDA (CVM ): Fato Relevante | assunto: Celebração ou Extinção de Contrato | entregue em 2015-04-13 | protocolo 017914IPE130420150104210710-51 | salto S05",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=492101&numSequencia=34849&numVersao=1",
+    "arquivo": "fontes/MMX_2015_FR_diluicao_porto_sudeste.bin",
+    "sha256": "07af1cd6ad5163065a753200ef23336f5be7941cad993cd81d940b81cf180cea",
+    "bytes": 414301,
+    "consultado_em": "2026-10-17T16:28:11Z",
+    "data_disponibilidade": "2015-11-19",
+    "descricao": "RAD/CVM MMX MINERAÃ+O E MET-LICOS S.A - FALIDA (CVM ): Fato Relevante | assunto: Diluição da Porto Sudeste S.A. | entregue em 2015-11-19 | protocolo 017914IPE181120150104232704-33 | salto S01",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=506717&numSequencia=49465&numVersao=1",
+    "arquivo": "fontes/OGPAR_2016_FR_pgn_eneva.bin",
+    "sha256": "f39ccbf23e1bd13952f3907697101340782369a8a6ce4b29a66a704705b842a3",
+    "bytes": 238036,
+    "consultado_em": "2026-10-17T16:28:13Z",
+    "data_disponibilidade": "2016-03-28",
+    "descricao": "RAD/CVM ÓLEO E GÁS PARTICIPAÇÕES S/A (CVM ): Fato Relevante | assunto: Celebração de acordos para contribuição de participação detida na PGN na ENEVA | entregue em 2016-03-28 | protocolo 020168IPE280320160104245705-60 | salto S02",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=887711&numSequencia=412448&numVersao=2",
+    "arquivo": "fontes/MELIUZ_2021_FR_alter.bin",
+    "sha256": "78d6c9a47b9218221cc3f44d9fe00e0ce40ad6a1bf8dc855b04a0cd9b4a3c8b6",
+    "bytes": 691627,
+    "consultado_em": "2026-10-17T16:28:15Z",
+    "data_disponibilidade": "2021-07-30",
+    "descricao": "RAD/CVM MELIUZ S.A. (CVM ): Fato Relevante | assunto: Fato Relevante - Aquisição Alter Pagamentos Ltda. | entregue em 2021-07-30 | protocolo 025232IPE290720210204440614-04 | salto S49",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=47486",
+    "arquivo": "fontes/MMX_ITR_2015-03-31_v1_47486.bin",
+    "sha256": "b6e1b41a88707b626490443b9205c9f7da0c9b90d1a8324be2d8bc59dcbf2e52",
+    "bytes": 5320987,
+    "consultado_em": "2026-10-17T16:30:33Z",
+    "data_disponibilidade": "2015-05-15",
+    "descricao": "RAD/CVM ITR/DFP 2015-03-31 versão 1 da companhia CVM 017914 (documento 47486), recebido em 2015-05-15; pacote ENET com XML e PDF das informações trimestrais (notas explicativas) | salto S05",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=50199",
+    "arquivo": "fontes/MMX_ITR_2015-06-30_v1_50199.bin",
+    "sha256": "3d1b520145d44cec44b901f0c60a63cd2972f56bcd944ed6743fea6aa9b81a20",
+    "bytes": 5078467,
+    "consultado_em": "2026-10-17T16:30:55Z",
+    "data_disponibilidade": "2015-08-14",
+    "descricao": "RAD/CVM ITR/DFP 2015-06-30 versão 1 da companhia CVM 017914 (documento 50199), recebido em 2015-08-14; pacote ENET com XML e PDF das informações trimestrais (notas explicativas) | salto S08",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=52126",
+    "arquivo": "fontes/IGBR_DFP_2014-12-31_v2_52126.bin",
+    "sha256": "957540ebf090bc4643e656e3223638bb65053c0d00926cdcf199d096e3bf6b4d",
+    "bytes": 6155663,
+    "consultado_em": "2026-10-17T16:31:09Z",
+    "data_disponibilidade": "2015-11-21",
+    "descricao": "RAD/CVM ITR/DFP 2014-12-31 versão 2 da companhia CVM 006815 (documento 52126), recebido em 2015-11-21; pacote ENET com XML e PDF das informações trimestrais (notas explicativas) | salto S44",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=83231",
+    "arquivo": "fontes/OSXB_ITR_2019-03-31_v1_83231.bin",
+    "sha256": "0636cf3742d7c5510e8461ca73ba888339b2b4d038f2edc10c0e9eab3dd5c028",
+    "bytes": 6137692,
+    "consultado_em": "2026-10-17T16:31:50Z",
+    "data_disponibilidade": "2019-05-10",
+    "descricao": "RAD/CVM ITR/DFP 2019-03-31 versão 1 da companhia CVM 021342 (documento 83231), recebido em 2019-05-10; pacote ENET com XML e PDF das informações trimestrais (notas explicativas) | salto S33",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=92133",
+    "arquivo": "fontes/OSXB_DFP_2019-12-31_v1_92133.bin",
+    "sha256": "aa78cdaf70ef7e927b3eba5adb3705f24f2ef70c40c7e9ff8e4622e6b469b4f3",
+    "bytes": 8014902,
+    "consultado_em": "2026-10-17T16:32:32Z",
+    "data_disponibilidade": "2020-03-31",
+    "descricao": "RAD/CVM ITR/DFP 2019-12-31 versão 1 da companhia CVM 021342 (documento 92133), recebido em 2020-03-31; pacote ENET com XML e PDF das informações trimestrais (notas explicativas) | salto S34",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=83726",
+    "arquivo": "fontes/DMMO_ITR_2019-03-31_v1_83726.bin",
+    "sha256": "7aa463494a6be6d083a51d9a0a2ea54dfb8508c4caf3704f83e2d7ec6f670ef8",
+    "bytes": 9957840,
+    "consultado_em": "2026-10-17T16:32:59Z",
+    "data_disponibilidade": "2019-05-15",
+    "descricao": "RAD/CVM ITR/DFP 2019-03-31 versão 1 da companhia CVM 023493 (documento 83726), recebido em 2019-05-15; pacote ENET com XML e PDF das informações trimestrais (notas explicativas) | salto S11",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=153356",
+    "arquivo": "fontes/AZEV_ITR_2025-09-30_v1_153356.bin",
+    "sha256": "bc9250bfc5198d96cf293ddaf3e55d7e6b76d2b913e4e7f030faf46347d0ea0e",
+    "bytes": 8950102,
+    "consultado_em": "2026-10-17T16:33:28Z",
+    "data_disponibilidade": "2025-11-14",
+    "descricao": "RAD/CVM ITR/DFP 2025-09-30 versão 1 da companhia CVM 011975 (documento 153356), recebido em 2025-11-14; pacote ENET com XML e PDF das informações trimestrais (notas explicativas) | salto S40",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=132696",
+    "arquivo": "fontes/EMBPAR_ITR_2023-09-30_v1_132696.bin",
+    "sha256": "a68f9eca953b805d0979e24acb0281d4afa63831a0e7bbc5bbd2248d759a7465",
+    "bytes": 7787405,
+    "consultado_em": "2026-10-17T16:33:58Z",
+    "data_disponibilidade": "2023-11-16",
+    "descricao": "RAD/CVM ITR/DFP 2023-09-30 versão 1 da companhia CVM 015458 (documento 132696), recebido em 2023-11-16; pacote ENET com XML e PDF das informações trimestrais (notas explicativas) | salto S27",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=10951",
+    "arquivo": "fontes/BRAP_ITR_2011-06-30_v1_10951.bin",
+    "sha256": "85bd0751796feeba96ad5678e2c310b2dd8280dc1e4ea95b3932d83cfbdeecd0",
+    "bytes": 4915669,
+    "consultado_em": "2026-10-17T16:34:12Z",
+    "data_disponibilidade": "2011-08-12",
+    "descricao": "RAD/CVM ITR/DFP 2011-06-30 versão 1 da companhia CVM 018724 (documento 10951), recebido em 2011-08-12; pacote ENET com XML e PDF das informações trimestrais (notas explicativas) | salto S50",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=45609",
+    "arquivo": "fontes/GSHP_DFP_2014-12-31_v1_45609.bin",
+    "sha256": "8ef0ead9aeed5ddd7d4b86539b43bb82ebd25fa3053e41686e412ebafe969906",
+    "bytes": 7002873,
+    "consultado_em": "2026-10-17T16:34:29Z",
+    "data_disponibilidade": "2015-03-30",
+    "descricao": "RAD/CVM ITR/DFP 2014-12-31 versão 1 da companhia CVM 021008 (documento 45609), recebido em 2015-03-30; pacote ENET com XML e PDF das informações trimestrais (notas explicativas) | salto S47",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1426101&numSequencia=950813&numVersao=1",
+    "arquivo": "fontes/AZEV_2025_FR_mou_jive.bin",
+    "sha256": "52ab8f436acc545f5b180ddd5e33d4a4e337cef814fd76392cd00242189da61c",
+    "bytes": 186612,
+    "consultado_em": "2026-10-17T16:40:35Z",
+    "data_disponibilidade": "2025-09-23",
+    "descricao": "RAD/CVM AZEVEDO & TRAVASSOS SA (CVM ): Fato Relevante | assunto: Assinatura de Memorando de Entendimento (MoU) com a Jive Investments Gestão de Recursos | entregue em 2025-09-23 | protocolo 011975IPE230920250170949499-16 | salto S40",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1336965&numSequencia=861691&numVersao=1",
+    "arquivo": "fontes/NEXPE_2025_CM_homologacao_upis.bin",
+    "sha256": "0a7cc34e16940bcdb0ce52d7349050b175863b84b7bbef8d2131d99411840bb1",
+    "bytes": 81068,
+    "consultado_em": "2026-10-17T16:40:37Z",
+    "data_disponibilidade": "2025-02-19",
+    "descricao": "RAD/CVM NEXPE PARTICIPAÇÕES S.A. - EM RECUPERAÇÃO JUDICIAL (CVM ): Comunicado ao Mercado | assunto: Homologação de Propostas Vencedoras das UPIs | entregue em 2025-02-19 | protocolo 021180IPE190220250104570713-41 | salto S53",
+    "content_type": "text/html"
+  }
+]

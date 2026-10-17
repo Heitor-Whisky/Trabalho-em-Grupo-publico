@@ -1,5 +1,5 @@
 {
-  "signature": "9b46b5972704792df013f8708306e1286371a672b2887a5cda865d7c630cf303",
+  "signature": "6d7b464f04cda95dcb72ad7b13e4ceb0aa623aa249bfb4cb43359cea3b3ef185",
   "inputs": {
     "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\formacao_v12_20261017\\resultado\\painel_formacao.parquet": "fa849c8a180509f933cd2235cf80d8be747a4027c7c6ff4afc2a103c1333c2da",
     "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\didatico_v12_20261017\\metadados_v12.parquet": "2031f3e843d1711a09fb3ea66c2508ec6705364f5472f7c91ae17577a39562c5",
@@ -9,7 +9,7 @@
     "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\exports\\mestrado_didatico_v11_4_20261016\\base_principal.parquet": "1de20d4cb23d6041adcd5bef3cab967cf7659ac3bcace12be97552e3c904ec8e",
     "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\formacao_v12_20261017\\alertas\\alertas_janela_v12.parquet": "2a7297723590a1be49090470c4f52c4cd3b1f1e2a4654d77a0c2dbeacea42552",
     "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v12_20261016\\documents_v12.parquet": "a5e9efa065c1d571d788103c53d4f8e15e45a3e3dca21296ce3eaacc14084af2",
-    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\didatico_v12_20261017\\comparabilidade\\alertas_comparabilidade_v12.csv": "369751d70b3d2183f5bb2dd97bf2dba7e08fe793a65167017807d9e5310cc7a7",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\didatico_v12_20261017\\comparabilidade\\alertas_comparabilidade_v12_com_curadoria.csv": "8ad36ce28f67dca9174e706f9bb2466e089c0431f353d03dafb3ce8f0fdd0003",
     "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\revisao_v11_20261004\\correcoes\\correcoes_valor.csv": "850e89bf5b520d242fde2dd6c538b12deb0e3f0fb422feb58b50a75d7307f9db",
     "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\formacao_v12_20261017\\resultado\\demonstracoes_anteriores.parquet": "bd398080f8eaf8a9caebd501ddff2164ef426b451fd2a9cfec484388db7bd815",
     "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\didatico_v12_20261017\\marcas_v12.csv": "1d549a494a5de0cd941654cea1c8e9bfa44b6bd7e5f6ffa4c53caf97a6d33862",
@@ -35,7 +35,7 @@
     "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\didatico_v12_20261017\\janelas_testadas_provento_retornos.parquet": "9fa25d92c7b1ac13c22c0a8ceeb8b789165277d10d71b1bfe90b5c7ff93222e4",
     "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\revisao_v11_20261004\\evidencias\\E10_subscricoes_direitos\\reconstrucoes.csv": "70ea485ac290cfffed08c5f8a4bb6c4f5c96da90676b1ea503b85f7394ddb8f1"
   },
-  "configuration_sha256": "35cabf11650885197f5468671629f1801aead4c85e01cbf3352eef963488c75f",
+  "configuration_sha256": "0902077bb5abd36c4b750d9f738d8565bca9b90f9d4571d3bd7ea7c1a6313b15",
   "code_sha256": "19102c1a712d20142d7451892a99f75788b5a814f80e909072d8d35b1607bb14",
   "summary": {
     "observations": 9293,
@@ -208,7 +208,7 @@
       },
       {
         "scenario": "sem_quebra_comparabilidade",
-        "observations": 8956,
+        "observations": 8930,
         "companies": 316,
         "reference_first": "2012-09-30",
         "reference_last": "2026-03-31"
@@ -422,7 +422,7 @@
       },
       {
         "scenario": "sem_salto_ativo",
-        "observations": 9230,
+        "observations": 9239,
         "companies": 320,
         "reference_first": "2012-09-30",
         "reference_last": "2026-03-31"
@@ -510,7 +510,7 @@
     "company_periods_rows_outside": 48,
     "window_alert_rows": 735,
     "feature_knowledge": "available_by_signal",
-    "comparability_alert_rows": 262,
+    "comparability_alert_rows": 280,
     "overlap_report": {
       "shared_endpoints": 3752,
       "strict_overlaps": 0
@@ -589,10 +589,10 @@
     }
   },
   "outputs": {
-    "base_gretl.csv": "beec633ab971661aefdaa2f98dc1e46163a41037a0af2093dffbca560f07fd11",
-    "base_gretl.parquet": "47e6fc101df7d5bee23b4346ab624cfc4d3dd36dde3c5bb330d09fed6fd4c6a0",
-    "base_principal.csv": "c1285acac35b097a99117a0d81a27f60c749a954db5f96e12ca5dd64d1048884",
-    "base_principal.parquet": "498a0cea8e8f36ef524231b176cd430601d9a7294823474cddd4de900fbbe9d3",
+    "base_gretl.csv": "84f2d3f1ac6e3eb64348aac40c69e23d01158c4badf7a4cc75fab2413b918613",
+    "base_gretl.parquet": "fe24d02f5bd66be9c6b49f2854b5296d44188d9fa04e6be546b5982c7060fef4",
+    "base_principal.csv": "cc15e08ea15f60e0e18f2943e0e5edf70bb46ef8890b24e520669b8c315ac099",
+    "base_principal.parquet": "da9434bb00cb5a8f2af17c042c1c26875707e91c6db3a88e7d2df685d3449b88",
     "cenarios_linhas_adicionais.csv": "16385a4687012d1a04185a19b8fc2f2e6bf3c0620955a397c20639d6d2da6175",
     "cenarios_linhas_adicionais.parquet": "61064c1d55ec19da8f18a4c1c3394b9749742fc0c86afd700f94983528fbdaa5",
     "cobertura_empresas.csv": "0ceb6d985909bb4126a8814d2e90b59ef6dd9c85e63193d8305bc9d7a514134f",
@@ -607,7 +607,7 @@
     "composicao_macrossetor.parquet": "d44c4c398d65eb1c17fda2705be62273596127c7d6c3c1292bb46ee800f13363",
     "composicao_setorial.csv": "b1afdbe3ca9b9334d4252780ea68618c784934db23b887a508ef14ba938ffec3",
     "composicao_setorial.parquet": "34fa6b4f12eab5f617715fc035af3d1987712410285c99ea2fc9b3a6284bf14e",
-    "config_used.json": "e3d9e38a12f7625ed0cb652540189e890b7e37513059820c755699f27dac6191",
+    "config_used.json": "c325180e6a850ff6e115bd0fe39a0395983a1b7c888ab5982b4bd24595190def",
     "correlacoes.csv": "f7927a1305082e7905db153e4cb1d70a6892d2bed3fbe79ee2b894fd9ed60bce",
     "correlacoes.parquet": "4ae132a9d32aff6e38c1083fb171dc16608ab7238bd56dbe4942f6e4e327cfea",
     "crescimento_extremos.csv": "aace47d4b62ce3741902e5f051b5e91aaf5f09400488029be19acc1d0139e777",
@@ -641,7 +641,7 @@
     "metadados_regressoras.parquet": "0faca29386c8fded038dd0ba9c332b96e559a9aa74d64bad8e010058f56610db",
     "mudancas_winsorizacao.csv": "d06e0ab19c921e1df391ad5991b46045412cabd877f08f6a4aa80eaa32b4c474",
     "mudancas_winsorizacao.parquet": "3a0978e42cc67bb565f5bd872024356006700583d4a8c61aac34ef5c1d8c5a23",
-    "observacoes_auditadas.parquet": "3ca0ac89932dbeacf823540ca3959c5ecad36f2b68a66514efcda90eafaec821",
+    "observacoes_auditadas.parquet": "3090646ef92b2f820708d39330ad37f657b04c8b923432d67903d17d1ce0fc21",
     "por_ano.csv": "57fe179e7ed6c5b11810e3ef1d61b224af6ea35a2a353fb278de77a0fca10f03",
     "por_ano.parquet": "d02cd6850801af1eaa688a59b2cda854e5b90f4d1b6745fca7f7420ffb9afcbb",
     "por_ano_sinal.csv": "d19f91194f9ae005289684af3c49f8b68a6b01c18bdd4ca456123f529442dad4",
@@ -651,11 +651,11 @@
     "qualidade/painel_escala_suspeita.parquet": "3e78b8cb2bcd91ece84671b53eb3d73fff4f36bb123de32eb5f774f9fd93a1b1",
     "qualidade/qualidade.json": "135a9d97765925672135d4fd27f635dc8601601b71b0cd084037d41fafe194d9",
     "restricoes_gretl.inp": "cccbc1cfef99fdb211b9fd01165e90acaa1628e39194c60b2638bcf83d3d0f7e",
-    "sensibilidade.csv": "bed0e74fcdf613c962fa53372c9e57e1ea748608f5d37d0a7b39b1fe75a73219",
-    "sensibilidade.parquet": "8df2ade0297712e473218189f8fce4b0587eede9cd4a78eb52626886bb655529",
+    "sensibilidade.csv": "78d90b53d268cef03dac0daef30c2e5bd136bc1c2310b59d0b486b4d75b43260",
+    "sensibilidade.parquet": "9e172b0099dce5697b0878cb167a239a6d12e37fac7d5e2a8db7dcefb66ed0a3",
     "sobreposicoes.csv": "d9d54d9921a6a719e21714ace2b42b8e62a09ecb8e7151929ef2899165c4f467",
     "sobreposicoes.parquet": "257c4afab8e8ee570f07c44bdd27a175263b5b65b7eb6f8eec809086e0088f0b",
-    "summary.json": "0168bdf388ff9e102a900d96c23335bd99d2d0b91c9cbd4d489f7e336925839a",
+    "summary.json": "0050061b00cdc705cbeab910a910b71d0b7baa0c0e80c34bf87506ba2cdc9985",
     "universo_amostra.csv": "7481c4cb665cd1120fc9646113895685a1a8e7a58723632cb2e6468cd5ba0483",
     "universo_amostra.parquet": "19399eb26107e238d7a19a87fb10617e948e38978cf65c135f68b594fca8a5b9",
     "variacao_interna.csv": "5e7175c72623c09acb3dbdd2c0ccea971309c4633955bb8eb149bd555c3c5248",

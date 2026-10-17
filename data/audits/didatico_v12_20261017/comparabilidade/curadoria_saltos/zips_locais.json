@@ -1,0 +1,194 @@
+[
+  {
+    "arquivo": "dfp_cia_aberta_2010.zip",
+    "caminho": "data/raw/cvm/dfp/dfp_cia_aberta_2010.zip",
+    "sha256": "c6a9c95c2510e8a71bb583084492e9c52c3f423a3be56f1c5d2dd4f6960677ff",
+    "bytes": 8900829
+  },
+  {
+    "arquivo": "dfp_cia_aberta_2011.zip",
+    "caminho": "data/research/round3/raw/dfp_cia_aberta_2011.zip",
+    "sha256": "858423fba40124d7a30abea4e70248f7251e1d2c792e9fcece5a57afd3115f34",
+    "bytes": 9225478
+  },
+  {
+    "arquivo": "dfp_cia_aberta_2012.zip",
+    "caminho": "data/research/round3/raw/dfp_cia_aberta_2012.zip",
+    "sha256": "3aff7a726d324d29924887eed45bbc58bc30b66cd9079bafe701d55efdfe0849",
+    "bytes": 9201737
+  },
+  {
+    "arquivo": "dfp_cia_aberta_2013.zip",
+    "caminho": "data/research/round3/raw/dfp_cia_aberta_2013.zip",
+    "sha256": "ef379ac9aab9567434ca6d36053d8bd1f0a2a47a0c65a2e1d218259da530e224",
+    "bytes": 9171449
+  },
+  {
+    "arquivo": "dfp_cia_aberta_2014.zip",
+    "caminho": "data/research/round3/raw/dfp_cia_aberta_2014.zip",
+    "sha256": "b8795dba134754475a485c0f88b6542face6613bb418d261caa011d90e032f28",
+    "bytes": 9079931
+  },
+  {
+    "arquivo": "dfp_cia_aberta_2015.zip",
+    "caminho": "data/research/round3/raw/dfp_cia_aberta_2015.zip",
+    "sha256": "39a7001be9eaa91a6acc83831c816794df4f92441d7702b80da6c4b234352b4e",
+    "bytes": 8987623
+  },
+  {
+    "arquivo": "dfp_cia_aberta_2016.zip",
+    "caminho": "data/research/round3/raw/dfp_cia_aberta_2016.zip",
+    "sha256": "772f06a73c5fe80534b61365ea5d03f9d8fcce21b87823bd5c9d48699bcf71d5",
+    "bytes": 9832691
+  },
+  {
+    "arquivo": "dfp_cia_aberta_2017.zip",
+    "caminho": "data/research/round3/raw/dfp_cia_aberta_2017.zip",
+    "sha256": "1ff8185d61759e49b406c55c5d0b593587c2e76e9032c95f836f7fea02fc9d58",
+    "bytes": 10150935
+  },
+  {
+    "arquivo": "dfp_cia_aberta_2018.zip",
+    "caminho": "data/research/round3/raw/dfp_cia_aberta_2018.zip",
+    "sha256": "280dcf5acd7bdb529acc186c9a1195092a1e06cf1e33ddcdca0b11c31261296f",
+    "bytes": 10237924
+  },
+  {
+    "arquivo": "dfp_cia_aberta_2019.zip",
+    "caminho": "data/research/round3/raw/dfp_cia_aberta_2019.zip",
+    "sha256": "bc82a1162b44686e8953b521e3424a5938b6661ff4655f832db4ea9488296a0d",
+    "bytes": 11185526
+  },
+  {
+    "arquivo": "dfp_cia_aberta_2020.zip",
+    "caminho": "data/raw/cvm/dfp/dfp_cia_aberta_2020.zip",
+    "sha256": "8fb97d1887aed1e1e2d85e54cb133baf9f65b9f46f60fa8720f09c1f7a74362e",
+    "bytes": 12637854
+  },
+  {
+    "arquivo": "dfp_cia_aberta_2021.zip",
+    "caminho": "data/research/round3/raw/dfp_cia_aberta_2021.zip",
+    "sha256": "64b8693b709538a0357c5179ae02231cb380d0000956ee57a873a21d4efda2e4",
+    "bytes": 13283026
+  },
+  {
+    "arquivo": "dfp_cia_aberta_2022.zip",
+    "caminho": "data/research/round3/raw/dfp_cia_aberta_2022.zip",
+    "sha256": "0938723d8459507c8d31ce84cdc958b175ea019249d437145975f2bd22543932",
+    "bytes": 13448919
+  },
+  {
+    "arquivo": "dfp_cia_aberta_2023.zip",
+    "caminho": "data/raw/cvm/dfp/dfp_cia_aberta_2023.zip",
+    "sha256": "d7ecbeb48b132d9e7480236d410d3587f4bd15efdf738e0b857647e178d3a261",
+    "bytes": 13563384
+  },
+  {
+    "arquivo": "dfp_cia_aberta_2024.zip",
+    "caminho": "data/research/round3/raw/dfp_cia_aberta_2024.zip",
+    "sha256": "0dd854dc8766f0c6d13d876316e3583a14779388c3ba214e276b057cef43f0bb",
+    "bytes": 13396371
+  },
+  {
+    "arquivo": "dfp_cia_aberta_2025.zip",
+    "caminho": "data/research/round3/raw/dfp_cia_aberta_2025.zip",
+    "sha256": "37b26bb7ee8354f3f25abb66ae00a75bc98115cce5c5dcf6decce0990b1e520e",
+    "bytes": 12753312
+  },
+  {
+    "arquivo": "itr_cia_aberta_2011.zip",
+    "caminho": "data/research/round3/raw/itr_cia_aberta_2011.zip",
+    "sha256": "11f0d8cc47bad618a6e705a4615f8444d652967cc210dd29af8d18cad11b2a9a",
+    "bytes": 24581120
+  },
+  {
+    "arquivo": "itr_cia_aberta_2012.zip",
+    "caminho": "data/research/round3/raw/itr_cia_aberta_2012.zip",
+    "sha256": "f1d642a1a644e2528ae96c7963e6319a87537d083d003f965cee637ff9d39842",
+    "bytes": 24650791
+  },
+  {
+    "arquivo": "itr_cia_aberta_2013.zip",
+    "caminho": "data/research/round3/raw/itr_cia_aberta_2013.zip",
+    "sha256": "a336c9d5d5f2e4650bf2c16a80600daf3a423d7bbcd594f1d8dd94bf12f148ea",
+    "bytes": 24514311
+  },
+  {
+    "arquivo": "itr_cia_aberta_2014.zip",
+    "caminho": "data/research/round3/raw/itr_cia_aberta_2014.zip",
+    "sha256": "c10271ea978a7da9c0fb2ef57d6b485dc9eb8032c0634479d8f4afa90ba0ead9",
+    "bytes": 24468760
+  },
+  {
+    "arquivo": "itr_cia_aberta_2015.zip",
+    "caminho": "data/research/round3/raw/itr_cia_aberta_2015.zip",
+    "sha256": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
+    "bytes": 24295580
+  },
+  {
+    "arquivo": "itr_cia_aberta_2016.zip",
+    "caminho": "data/research/round3/raw/itr_cia_aberta_2016.zip",
+    "sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
+    "bytes": 23803768
+  },
+  {
+    "arquivo": "itr_cia_aberta_2017.zip",
+    "caminho": "data/research/round3/raw/itr_cia_aberta_2017.zip",
+    "sha256": "f2e626260461ec4e04614d32212ca8dc5a1be7c5b56c261343eb8866c9ed5f26",
+    "bytes": 24127956
+  },
+  {
+    "arquivo": "itr_cia_aberta_2018.zip",
+    "caminho": "data/research/round3/raw/itr_cia_aberta_2018.zip",
+    "sha256": "a551278c83e5c0584edd2a29b6035e34e833176176827e3f04a28f8373df536b",
+    "bytes": 23460448
+  },
+  {
+    "arquivo": "itr_cia_aberta_2019.zip",
+    "caminho": "data/research/round3/raw/itr_cia_aberta_2019.zip",
+    "sha256": "dbfe1e32296563a9efdcb993ed5811876e3d50b778bc547fe004af15b9a75021",
+    "bytes": 24435666
+  },
+  {
+    "arquivo": "itr_cia_aberta_2020.zip",
+    "caminho": "data/raw/cvm/itr/itr_cia_aberta_2020.zip",
+    "sha256": "4ca11b431eb21aa98f813a3c18086ca600f234f5eb0dcec0c51a8641fccbca0a",
+    "bytes": 27151708
+  },
+  {
+    "arquivo": "itr_cia_aberta_2021.zip",
+    "caminho": "data/research/round3/raw/itr_cia_aberta_2021.zip",
+    "sha256": "c8723d5ccd4a6e99e9bc1566f2a558139cee1c2d96e4b940c4bcbedcb46a173a",
+    "bytes": 31230595
+  },
+  {
+    "arquivo": "itr_cia_aberta_2022.zip",
+    "caminho": "data/research/round3/raw/itr_cia_aberta_2022.zip",
+    "sha256": "f12fabc4842f57f894e339f0e8d8d7a7d5beffecff3cc752b1fdf2d2028ba604",
+    "bytes": 32324776
+  },
+  {
+    "arquivo": "itr_cia_aberta_2023.zip",
+    "caminho": "data/raw/cvm/itr/itr_cia_aberta_2023.zip",
+    "sha256": "44e00d81aba47d2a4872f88811d8724d987c91a9e497fc177ba2ba5f3a24abcf",
+    "bytes": 32350688
+  },
+  {
+    "arquivo": "itr_cia_aberta_2024.zip",
+    "caminho": "data/research/round3/raw/itr_cia_aberta_2024.zip",
+    "sha256": "5082a00a99a2779e2d61e5bfc6c70393d4c6b321468bd54843b71be90b627719",
+    "bytes": 32723961
+  },
+  {
+    "arquivo": "itr_cia_aberta_2025.zip",
+    "caminho": "data/research/round3/raw/itr_cia_aberta_2025.zip",
+    "sha256": "1eecb6aeccf0333bd8cdf67ea98ee23a4f484dc772b4eed2ccbf12e517b36386",
+    "bytes": 31660221
+  },
+  {
+    "arquivo": "itr_cia_aberta_2026.zip",
+    "caminho": "data/raw/cvm/itr/itr_cia_aberta_2026.zip",
+    "sha256": "8d055a5ab316a47dba67d306ab4742b643810b14beb783192c3ed5edb329c23b",
+    "bytes": 19597776
+  }
+]

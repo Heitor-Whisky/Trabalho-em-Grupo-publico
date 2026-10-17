@@ -15,6 +15,7 @@ Compara base_principal de data/exports/mestrado_didatico_v12_20261017 com a de d
   - teste_provento_v12: provento_repetido_estado, pelo teste das janelas que a v11.4 não testara;
   - d1: occurrence_start e predecessor_ticker da Ambev S.A. e da IMC;
   - correcao_v12: janela cuja correção de retorno mudou na v12 (tipo, retorno ou evidência: Eletropaulo, Contax e as 10 do E03);
+  - curadoria_saltos_v12: linha com alerta de comparabilidade novo da curadoria dos 56 saltos de ativo (comparabilidade/curadoria_saltos);
   - painel_v12: qualquer outra coluna, em companhia com mudança documentada no painel v12;
   - outra: o resto. Tem de ser zero.
 Saídas: trava_v12.json e trava_v12_diferencas.csv (coluna, causa, células) nesta pasta.
@@ -35,6 +36,7 @@ RELEASE = ROOT / "data/audits/v12_20261016/painel/release_panel_v12.json"
 CORR_A = ROOT / "data/audits/revisao_v11_2_20261005/retornos/correcoes_v11_2.parquet"
 CORR_B = ROOT / "data/audits/formacao_v12_20261017/correcoes_retorno_v12.parquet"
 KEY = ["company_id", "formation_date"]
+CURATED = ROOT / "data/audits/didatico_v12_20261017/comparabilidade/curadoria_saltos/alertas_curadoria_v12.csv"
 D1 = {"BR_CVM_023264", "BR_CVM_023574"}
 INPUT_COLUMNS = {"source_entry_snapshot", "source_exit_snapshot", "source_entry_chart_sha256", "source_exit_chart_sha256"}
 
@@ -50,6 +52,7 @@ def main():
     changed_corr = (corr_b.join(corr_a.select(KEY + ["correction_type", "return", "evidence"]), on=KEY, how="left", suffix="_a")
                     .filter(~pl.col("correction_type").eq_missing(pl.col("correction_type_a")) | ~pl.col("return").eq_missing(pl.col("return_a"))
                             | ~pl.col("evidence").eq_missing(pl.col("evidence_a"))).select(KEY).with_columns(pl.col("formation_date").cast(pl.Datetime("ms"))))
+    curated = pl.read_csv(CURATED, infer_schema_length=0).select("company_id", pl.col("formation_date").str.to_datetime().cast(pl.Datetime("ms")))
     key = lambda df: set(map(tuple, df.select(KEY).rows()))
     corr_keys = key(new_corr)
     only_b, only_a = b.join(a, on=KEY, how="anti"), a.join(b, on=KEY, how="anti")
@@ -92,9 +95,11 @@ def main():
         if c == "provento_repetido_estado":
             rows.append({"coluna": c, "causa": "teste_provento_v12", "celulas": d.height})
             continue
-        d = d.join(changed_corr.with_columns(pl.lit(True).alias("_corr")), on=KEY, how="left")
+        d = d.join(changed_corr.with_columns(pl.lit(True).alias("_corr")), on=KEY, how="left").join(
+            curated.with_columns(pl.lit(True).alias("_cur")), on=KEY, how="left")
         labelled = d.with_columns(pl.when(pl.col("company_id").is_in(sorted(D1)) & pl.lit(c in {"occurrence_start", "predecessor_ticker"})).then(pl.lit("d1"))
                                   .when(pl.col("_corr").fill_null(False)).then(pl.lit("correcao_v12"))
+                                  .when(pl.col("_cur").fill_null(False)).then(pl.lit("curadoria_saltos_v12"))
                                   .when(pl.col("company_id").is_in(sorted(documented))).then(pl.lit("painel_v12")).otherwise(pl.lit("outra")).alias("causa"))
         for cause, n in labelled.group_by("causa").len().iter_rows():
             rows.append({"coluna": c, "causa": cause, "celulas": n})

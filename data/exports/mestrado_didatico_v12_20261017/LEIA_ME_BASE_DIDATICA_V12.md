@@ -49,6 +49,11 @@ O portão de qualidade é exigido e passou sem falha ([qualidade](qualidade/qual
   - **Azul 30/09/2025:** entra só no cenário `incluir_azul_20250930`, a −92,623%, em `cenarios_linhas_adicionais`. É a decisão registrada no E09.
   - **Teste de provento repetido:** feito nas janelas que a v11.4 não testara, 507 delas. O estado (`provento_repetido_estado`) passa a considerar testadas só as janelas da série B3 da v9.
 
+- **Curadoria dos 56 saltos de ativo** ([curadoria_saltos](../../audits/didatico_v12_20261017/comparabilidade/curadoria_saltos/LEIA_ME.md)): são os saltos sem curadoria que alcançavam linhas da base. A decisão de cada um tem documento.
+  - 8 são quebras de comparabilidade documentadas e entram nos alertas de comparabilidade, que passam de 262 para 280 linhas da base.
+  - 47 são crescimento real sem quebra.
+  - 1 fica sem evidência (OSX 3T21).
+
 ## Trava v11.4 → v12 ([trava_v12.json](../../audits/didatico_v12_20261017/trava_v12.json))
 
 Toda diferença tem causa classificada.
@@ -67,8 +72,9 @@ Toda diferença tem causa classificada.
 | Causa | Células |
 |---|---:|
 | Insumos da v12 (arquivos de preço, mesmo retorno) | 6.380 |
+| Curadoria dos saltos de ativo (alertas de comparabilidade novos) | 211 |
 | Winsorização, porque os limites por data mudam com a população | 4.843 |
-| Painel v12 | 648 |
+| Painel v12 | 643 |
 | Contagens por companhia | 606 |
 | Teste de provento | 154 |
 | D1 | 152 |

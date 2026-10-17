@@ -169,7 +169,7 @@
     },
     {
       "scenario": "sem_quebra_comparabilidade",
-      "observations": 8956,
+      "observations": 8930,
       "companies": 316,
       "reference_first": "2012-09-30",
       "reference_last": "2026-03-31"
@@ -383,7 +383,7 @@
     },
     {
       "scenario": "sem_salto_ativo",
-      "observations": 9230,
+      "observations": 9239,
       "companies": 320,
       "reference_first": "2012-09-30",
       "reference_last": "2026-03-31"
@@ -471,7 +471,7 @@
   "company_periods_rows_outside": 48,
   "window_alert_rows": 735,
   "feature_knowledge": "available_by_signal",
-  "comparability_alert_rows": 262,
+  "comparability_alert_rows": 280,
   "overlap_report": {
     "shared_endpoints": 3752,
     "strict_overlaps": 0

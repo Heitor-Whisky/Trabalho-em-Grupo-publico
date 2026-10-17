@@ -1,0 +1,133 @@
+{
+  "origem": {
+    "fonte": "E13b triagem_saltos_e13b.csv: situacao pendente, painel v10g |Δln| >= 0,40",
+    "pendentes_v10g": 245,
+    "sem_reversao_com_incluidas_v9": 56,
+    "incluidas_v9_distintas": 181,
+    "reproduzido_em": "reproduzir_saltos.py (asserts 245/56/181)"
+  },
+  "dados_v12": {
+    "painel": "data/exports/v12_20261017/painel_fundamentos.parquet",
+    "formacao": "data/audits/formacao_v12_20261017/resultado/painel_formacao.parquet",
+    "base": "data/exports/mestrado_didatico_v11_4_20261016/base_principal.parquet (v11.4; a base v12 ainda não existe)",
+    "ativos_v12_iguais_aos_v10g": true,
+    "linhas_alcance_formacao_v12": 322,
+    "linhas_base_v11_4_distintas": 190
+  },
+  "saltos_por_decisao": {
+    "crescimento_real_sem_quebra": 47,
+    "quebra_comparabilidade": 8,
+    "sem_evidencia": 1
+  },
+  "saltos_por_classe_causa": {
+    "crescimento_real_sem_quebra / aumento_capital": 8,
+    "crescimento_real_sem_quebra / mudanca_base_contabil": 6,
+    "crescimento_real_sem_quebra / outro": 3,
+    "crescimento_real_sem_quebra / variacao_economica": 30,
+    "quebra_comparabilidade / evento_societario": 8,
+    "sem_evidencia / outro": 1
+  },
+  "linhas_base_v11_4_por_decisao_do_salto": {
+    "quebra_comparabilidade": 22,
+    "crescimento_real_sem_quebra": 168,
+    "sem_evidencia": 5
+  },
+  "linhas_base_v11_4_distintas_por_decisao_com_precedencia": {
+    "quebra_comparabilidade": 22,
+    "sem_evidencia": 5,
+    "crescimento_real_sem_quebra": 163,
+    "linhas_base_v11_4_com_alerta_v12_existente": 7
+  },
+  "alertas": {
+    "arquivo": "alertas_curadoria_v12.csv",
+    "linhas": 41,
+    "crescimento": 37,
+    "nivel": 30,
+    "linhas_na_base_v11_4": 21,
+    "evento_conhecido_na_formacao_falso": 0,
+    "por_evento": {
+      "CUR01": 4,
+      "CUR02": 4,
+      "CUR03": 6,
+      "CUR04": 3,
+      "CUR05": 7,
+      "CUR06": 4,
+      "CUR07": 8,
+      "CUR08": 5
+    },
+    "sobrepostas_a_alertas_comparabilidade_v12": [
+      "BR_CVM_011975 2025-12-31",
+      "BR_CVM_011975 2026-03-31",
+      "BR_CVM_011975 2026-06-30"
+    ],
+    "esquema_igual_a_alertas_comparabilidade_v12": true,
+    "chaves_no_painel_formacao_v12": true
+  },
+  "tratamento_por_evento": {
+    "S14": {
+      "trat_aplicado": "reorganizacao_com_predecessora",
+      "criterio_materialidade": "ativo da contraparte / ativo antes do evento = 2.684 (corte 0,10)",
+      "comparativo_receita_pos_sobre_original": 0.0
+    },
+    "S26": {
+      "trat_aplicado": "aquisicao",
+      "criterio_materialidade": "|Δln ativo| no trimestre = 0.901 (corte 0,10)",
+      "comparativo_receita_pos_sobre_original": 1.0
+    },
+    "S27": {
+      "trat_aplicado": "reorganizacao_sem_reapresentacao",
+      "criterio_materialidade": "|Δln ativo| no trimestre = 0.560 (corte 0,10)",
+      "comparativo_receita_pos_sobre_original": 1.0
+    },
+    "S40": {
+      "trat_aplicado": "reorganizacao_sem_reapresentacao",
+      "criterio_materialidade": "|Δln ativo| no trimestre = 0.740 (corte 0,10)",
+      "comparativo_receita_pos_sobre_original": 1.0
+    },
+    "S43": {
+      "trat_aplicado": "aquisicao",
+      "criterio_materialidade": "|Δln ativo| no trimestre = 0.638 (corte 0,10)",
+      "comparativo_receita_pos_sobre_original": 1.0
+    },
+    "S53": {
+      "trat_aplicado": "reorganizacao_sem_reapresentacao",
+      "criterio_materialidade": "|Δln ativo| no trimestre = 1.088 (corte 0,10)",
+      "comparativo_receita_pos_sobre_original": 1.0
+    },
+    "S54": {
+      "trat_aplicado": "aquisicao",
+      "criterio_materialidade": "|Δln ativo| no trimestre = 0.792 (corte 0,10)",
+      "comparativo_receita_pos_sobre_original": 1.0
+    },
+    "S56": {
+      "trat_aplicado": "incorporacao_da_controladora",
+      "criterio_materialidade": "ativo da contraparte / ativo antes do evento = 4.526 (corte 0,10)",
+      "comparativo_receita_pos_sobre_original": 1.0
+    }
+  },
+  "mudanca_base_contabil_linhas_base": [
+    "BR_CVM_027740 2019-06-30",
+    "BR_CVM_027740 2019-09-30",
+    "BR_CVM_027740 2019-12-31",
+    "BR_CVM_027740 2020-03-31",
+    "BR_CVM_027740 2020-06-30",
+    "BR_CVM_027740 2020-09-30",
+    "BR_CVM_027740 2020-12-31",
+    "BR_CVM_027740 2021-03-31",
+    "BR_CVM_021342 2020-06-30",
+    "BR_CVM_021342 2020-09-30",
+    "BR_CVM_021342 2020-12-31",
+    "BR_CVM_021342 2021-03-31",
+    "BR_CVM_006815 2016-03-31",
+    "BR_CVM_006815 2016-06-30",
+    "BR_CVM_021008 2015-03-31",
+    "BR_CVM_021008 2015-06-30",
+    "BR_CVM_021008 2015-09-30",
+    "BR_CVM_021008 2015-12-31",
+    "BR_CVM_021008 2016-03-31",
+    "BR_CVM_018724 2013-03-31"
+  ],
+  "fontes_baixadas": 40,
+  "meses_de_crescimento": "revenue_growth_months de data/exports/mestrado_didatico_v11_4_20261016/observacoes_auditadas.parquet; fora da v11.4, o mês da referência (m13.meses_crescimento)",
+  "nota_contagens": "Para os saltos com quebra, formacoes_base_v11_4 é o alcance do alerta com a data econômica real (21 linhas na base); n_linhas_base_v11_4_no_alcance_do_salto usa a data de referência do salto (22). A diferença é OGPar 2015-12-31: referência e ativo de 12 meses antes já são posteriores à desconsolidação."
+}
