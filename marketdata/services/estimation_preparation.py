@@ -20,6 +20,15 @@ return_suspended.
 Optional key of v11.3.1, absent by default: dictionary_fixes = true (winsorized copies take the unit of their original variable
 instead of "pontos percentuais"; company_flags columns are described by their own explanation instead of the window-alert text).
 
+Optional keys of v12, absent by default (earlier configurations reproduce their outputs):
+- market_columns: {column: date column or null} panel columns measured on the market at formation (formation_panel market_signals:
+  market value, momentum, betas), without accounting lineage. A feature dependency listed there is read from the panel only: its
+  availability is the date column (null: known at the signal by construction, e.g. betas estimated up to the month before the
+  formation) and it has no scope; it never enters the lineage metadata;
+- transform "ratio": source / denominator with a positive denominator (e.g. book-to-market = equity / market value), not in percent;
+- extra_row_scenarios.fixed_rows: [{"label", "note", "rows": [{"company_id", "formation_date", "return_pct"}]}] documented
+  observations added in a scenario with the scenario's return (e.g. a suspended window at its observed price-only return).
+
 Optional keys of v11.4 (data-quality marks; the main sample does not change), absent by default:
 - quality_flags: flags (boolean marks per row, each with its scenario sem_<name> and a Gretl alias; rules in
   services/quality_flags.py), fca_sector (sector and macro-sector of the FCA in force at the formation date; inputs.fca_archives) and
@@ -175,6 +184,12 @@ def feature_dependencies(feature):
     return list(dict.fromkeys([feature['source']]+([feature['denominator']] if 'denominator' in feature else [])+feature.get('dependencies',[])))
 
 
+def lineage_dependencies(feature,cfg):
+    """Dependencies that carry accounting lineage (v12: market_columns are read from the panel only)."""
+    market=cfg.get('market_columns') or {}
+    return [v for v in feature_dependencies(feature) if v not in market]
+
+
 def _scopes(row):
     values=row.get('accepted_series_source_scopes')
     values=set(str(v) for v in values if v is not None) if isinstance(values,(list,np.ndarray)) else set()
@@ -312,7 +327,8 @@ def prepare_frame(panel, metadata, cfg):
     missing=pd.Series(False,index=d.index);late=missing.copy();mixed=missing.copy()
     dates=[];inconsistent=missing.copy()
     lookup=pd.MultiIndex.from_frame(d[KEY]);metadata_cache={}
-    for v in dict.fromkeys(v for f in features for v in feature_dependencies(f)):
+    market=cfg.get('market_columns') or {}
+    for v in dict.fromkeys(v for f in features for v in lineage_dependencies(f,cfg)):
         m=metadata.loc[metadata.variable.eq(v)].set_index(KEY).reindex(lookup).reset_index(drop=True)
         raw=pd.to_numeric(d[v],errors='coerce')
         if not np.isclose(raw,m.value,rtol=1e-12,atol=1e-8,equal_nan=True).all():raise ValueError('Panel/metadata mismatch: '+v)
@@ -329,10 +345,18 @@ def prepare_frame(panel, metadata, cfg):
         elif operation=='ratio_percent':
             denominator=pd.to_numeric(d[f['denominator']],errors='coerce')
             d[name]=100*raw.where(_finite(raw))/denominator.where(_finite(denominator)&denominator.gt(0))
+        elif operation=='ratio':  # v12 (e.g. book-to-market)
+            denominator=pd.to_numeric(d[f['denominator']],errors='coerce')
+            d[name]=raw.where(_finite(raw))/denominator.where(_finite(denominator)&denominator.gt(0))
         else:raise ValueError('Unknown feature transform: '+operation)
         available=[];known=pd.Series(True,index=d.index);absent=~_finite(d[name]);scope_sets=[set() for _ in d.index]
         mark=pd.Series(True,index=d.index);routes=[set() for _ in d.index]
         for dep in feature_dependencies(f):
+            if dep in market:  # v12: measured on the market at formation, known by its own date (or by construction)
+                av=_date(d[market[dep]]) if market[dep] else d.signal_date
+                av=av.where(_finite(d[dep]))
+                available.append(av);known &= av.notna()&av.le(d.signal_date);absent |= ~_finite(d[dep])
+                continue
             m=metadata_cache[dep];av=_date(m.result_available_from);available.append(av)
             mark &= m.result_known_at_observation_cutoff.eq(True)
             known &= (m.result_known_at_observation_cutoff.eq(True) if knowledge_rule=='cutoff_and_signal' else True)&av.notna()&av.le(d.signal_date)
@@ -348,6 +372,7 @@ def prepare_frame(panel, metadata, cfg):
         d[name+'_mixed_scope']=[len(s)>1 for s in scope_sets]
         bad=pd.Series(False,index=d.index)
         for component,unit in f.get('component_units',{}).items():
+            if component in market:continue
             m=metadata_cache[component]
             bad |= _finite(d[component])&~m['unit'].eq(unit)
         for rule in f.get('checks',[]):
@@ -923,6 +948,14 @@ def extra_row_scenarios(spec,audit,sample,state,bounds,cfg,inputs,groups=None):
         both=rows.loc[rows.e10_lower_pct.notna()&rows.e10_upper_pct.notna()]
         add('e10_limite_inferior',both,both.e10_lower_pct.to_numpy(),'subscrição do E10 suspensa: direitos sem valor (retorno_sem_direito)')
         add('e10_limite_superior',both,both.e10_upper_pct.to_numpy(),'subscrição do E10 suspensa: direitos pelo preço observado ou a um tique (retorno_reconstruido)')
+    for fixed in spec.get('fixed_rows') or []:  # v12: documented observations with the scenario's return
+        keys=pd.DataFrame(fixed['rows'])[['company_id','formation_date','return_pct']]
+        keys['_fd']=pd.to_datetime(keys.pop('formation_date'))
+        rows=audit.assign(_fd=pd.to_datetime(audit.formation_date)).merge(keys,on=['company_id','_fd'],how='inner',validate='one_to_one')
+        if len(rows)!=len(keys):raise ValueError(f"extra_row_scenarios.fixed_rows {fixed['label']}: observação ausente da auditoria")
+        main=sample[['company_id']].assign(_fd=pd.to_datetime(sample.formation_date))
+        if len(rows.merge(main,on=['company_id','_fd'])):raise ValueError(f"extra_row_scenarios.fixed_rows {fixed['label']}: observação já na amostra principal")
+        add(fixed['label'],rows.drop(columns=['_fd']),rows.return_pct.to_numpy(dtype=float),fixed.get('note',''))
     return (pd.concat(tables,ignore_index=True) if tables else pd.DataFrame(columns=['scenario'])),lines
 
 
@@ -1024,10 +1057,10 @@ def execute(config_path):
     parquet_only=set((cfg.get('csv_outputs') or {}).get('parquet_only',[]))  # v11.4: large audit tables only in Parquet
     def save(name,df):table(out,name,pl.from_pandas(df) if isinstance(df,pd.DataFrame) else df,csv=name not in parquet_only)
     panel=pl.read_parquet(inputs['panel']).to_pandas()
-    variables=list(dict.fromkeys(v for f in cfg['features'] for v in feature_dependencies(f)))
+    variables=list(dict.fromkeys(v for f in cfg['features'] for v in lineage_dependencies(f,cfg)))
     # Scenario feature sets need their own lineage; the main sample uses only its features.
     scenario_features=[f for _,patch in cfg.get('sensitivity_scenarios',[]) for f in patch.get('features',[])]
-    lineage_variables=list(dict.fromkeys(variables+[v for f in scenario_features for v in feature_dependencies(f)]))
+    lineage_variables=list(dict.fromkeys(variables+[v for f in scenario_features for v in lineage_dependencies(f,cfg)]))
     growth_spec=cfg.get('revenue_growth_period')
     if growth_spec:
         gs={**GROWTH_DEFAULTS,**(growth_spec if isinstance(growth_spec,dict) else {})}
