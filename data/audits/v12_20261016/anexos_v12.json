@@ -1,23 +1,30 @@
 {
   "etapas": {
     "basic": {
-      "linhas": 571962,
+      "linhas": 591523,
+      "linhas_v11_2": 571962,
+      "anexadas": 19561,
       "camil": 26,
-      "sha256": "2672042bf04a8f182840530df9235b639cc93b135e1685ec0ae2c8e01ba1f24c"
+      "sha256": "e8122659d53ebea5bb2e1b9c04438bc16147dd56b34848e902b628d876bfd54c"
     },
     "legacy": {
-      "linhas": 1425519,
+      "linhas": 1471232,
+      "linhas_v11_2": 1425519,
+      "anexadas": 45713,
       "camil": 72,
-      "sha256": "7cc65dbacf067ef19e02fe7db364af8b7479789f25740e1f902292dffc61e5ef"
+      "sha256": "e81f5911dc0c3876ef48e04f389cc3010b51b0d85d9f2aeb246228f450cccda8"
     },
     "current": {
-      "linhas": 2059036,
+      "linhas": 2126703,
+      "linhas_v11_2": 2059036,
+      "anexadas": 67667,
       "camil": 98,
-      "sha256": "3e6f834ee444ed113065b7ec4eafbf50cbcda52ab43a4145d4e24ab00f41b170"
+      "sha256": "678314c63a4080fe1fcb9d8ed9cb2b0be76ebd919e496f0fb148344940886375"
     }
   },
-  "documentos": 18862,
-  "documentos_sha256": "a6091944351164d7d95415f1caa71ac96c6f6478183b3d559ac142fca39184b7",
+  "documentos_anexados": 668,
+  "documentos": 19530,
+  "documentos_sha256": "a5e9efa065c1d571d788103c53d4f8e15e45a3e3dca21296ce3eaacc14084af2",
   "controles": {
     "companhias_recalculadas": 150,
     "linhas_recalculadas": 730602,
@@ -31,7 +38,12 @@
       "controladores": 4353,
       "escala": 92707
     },
-    "sha256": "d6b311643e5381e27d27ca0513ed51cf45888d124daacb40993684bed15c94d1"
+    "companhias_novas": {
+      "linhas": 54598,
+      "companhias": 59,
+      "controladores": 213
+    },
+    "sha256": "95da483047eb31c290629a99a9d32af874b73395a200b6aa714f17d400d4d0c1"
   },
   "configuracoes": {
     "account_controls_reviewed_v7.parquet": "account_controls_reviewed_v8.parquet",
@@ -45,7 +57,8 @@
     "legacy_candidate_accounts_v11_2.parquet": "legacy_candidate_accounts_v12.parquet",
     "current_candidate_accounts_v11_2.parquet": "current_candidate_accounts_v12.parquet",
     "scope_policy_v11.json": "scope_policy_v12.json",
-    "policy_B_v10a.json": "policy_B_v12.json"
+    "policy_B_v10a.json": "policy_B_v12.json",
+    "selecao_v11_2.parquet": "selecao_v12.parquet"
   },
   "insumos": {
     "data\\audits\\v12_20261016\\escala\\documentary_control_rules_v4.json": "49f1417748015f23dd3cf39bcd3a979d963da0fb17cbd801c3f0c9e1f46c9aae",
@@ -53,5 +66,6 @@
     "data\\audits\\v12_20261016\\escopo\\scope_policy_v12.json": "d4237288a98ed81e878aa45a0edbff6550fb52e63004a3313114babc6680b219",
     "data\\audits\\v12_20261016\\policy_B_v12.json": "e15758a29493f0b9e19229b1eafca332d24fad486acce7063e706a4275edf3e2"
   },
-  "selecao": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\round16\\selecao_v11_2.parquet"
+  "selecao": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\round17\\selecao_v12.parquet",
+  "companhias_novas": 59
 }

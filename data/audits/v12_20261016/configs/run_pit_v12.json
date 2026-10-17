@@ -1,6 +1,6 @@
 {
   "output": "C:\\motor_execucoes\\v12_20261016\\pit\\regeneracao",
-  "selection": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\round16\\selecao_v11_2.parquet",
+  "selection": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\round17\\selecao_v12.parquet",
   "documents": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v12_20261016\\documents_v12.parquet",
   "stages": [
     {

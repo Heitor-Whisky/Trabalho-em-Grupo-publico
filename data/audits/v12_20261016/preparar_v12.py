@@ -1,6 +1,8 @@
 """Painel contábil v12: insumos e configurações das rodadas, a partir dos da v11.2 (nada da v11.2 é editado).
 
 Executar da raiz, um passo por vez:
+    python data/audits/v12_20261016/preparar_v12.py fontes    # ZIPs da CVM das 59 companhias novas (round17), com a conferência do GATE
+    python data/audits/v12_20261016/preparar_v12.py projecao  # projeção por etapa das novas, depois de conferir o código no GATE
     python data/audits/v12_20261016/preparar_v12.py anexos    # correções da v12 nas companhias da v11.2 e configurações
     python data/audits/v12_20261016/preparar_v12.py piloto    # configurações do piloto da fase 1 (A, A0, B e B com outra semente)
 
@@ -18,6 +20,11 @@ Passo "anexos" (as companhias novas do universo v12 entram na fase 2, anexadas d
 - configurações das rodadas PIT, reapresentada e ICPC 09 em configs/, com a integração a partir das partições por companhia
   (integration.company_partitions_input) e saída em C:/motor_execucoes/v12_20261016.
 Recibo: anexos_v12.json.
+
+Passos "fontes" e "projecao" (fase 2): o método da v11 (preparar_v11.fontes e .projecao, importados sem mudança de regra) para as
+companhias novas da seleção v12 (data/research/round17, montar_universo_v12.py): as 56 da aba excluídas só pelos 5 anos e as 3
+antecessoras da decisão D1 (Ambev antiga, AES Tietê SA e IMC Holdings), que não estão na aba e entram na referência em memória a partir
+de round17/companies_reference_v12.parquet, como a Smiles na v11.2. Saídas em round17/contabil_{2011_2025,dfp_2010,itr_2026}.
 """
 import importlib.util
 import json
@@ -48,6 +55,84 @@ POLICY_KEYS = {"deterministic_basis": True, "basis_evidence_scope": "consulted",
                                             "authorization": "Plano v12 aprovado em 2026-10-16 (item 1.5, E07); limite de 0,5% do maior valor comparado escolhido pelo pesquisador em 2026-10-17; cada aceitação é hipótese marcada."}}
 CEMIG = "BR_CVM_002453"
 log = P.log
+P.EXEC, P.OUT = EXEC, OUT  # staging e recibos da projeção da v11 vão para a v12
+ROUND17 = ROOT / "data/research/round17"
+DIRS17 = {"2011_2025": ROUND17 / "contabil_2011_2025", "dfp_2010": ROUND17 / "contabil_dfp_2010", "itr_2026": ROUND17 / "contabil_itr_2026"}
+
+
+def new_companies():
+    sel = pl.read_parquet(ROUND17 / "selecao_v12.parquet")
+    old = set(pl.read_parquet(ROOT / "data/research/round16/selecao_v11_2.parquet")["company_id"])
+    ids = sorted(set(sel["company_id"]) - old)
+    if len(ids) != 59:
+        raise ValueError(f"esperadas 59 companhias novas, há {len(ids)}")
+    return ids
+
+
+def reference_v12(ids):
+    """The round5 reference with the new companies and the GATE selected; the D1 predecessors supplemented in memory."""
+    supplements = pl.read_parquet(ROUND17 / "companies_reference_v12.parquet").filter(pl.col("source_sheet") == "supplement_v12")
+    extra = set(supplements["internal_company_id"])
+    ref = P.reference((set(ids) - extra) | set(P.GATE))
+    keys = set(ref["Empresas"][0])
+    for row in supplements.iter_rows(named=True):
+        if any(c.get("internal_company_id") == row["internal_company_id"] or c.get("codigo_cvm") == row["codigo_cvm"] for c in ref["Empresas"]):
+            raise ValueError(f"{row['internal_company_id']} já está na referência: o complemento v12 não se aplica")
+        ref["Empresas"].append({k: v for k, v in row.items() if k in keys} | {"selected": True})
+    return ref
+
+
+def fontes():
+    ids = new_companies()
+    ref = reference_v12(ids)
+    receipt = {"companhias": ids, "conferencia": {}, "arquivos": {}, "linhas": {}}
+    tasks = [(k, y, "2011_2025") for y in range(2011, 2026) for k in ("dfp", "itr")] + [("dfp", 2010, "dfp_2010"), ("itr", 2026, "itr_2026")]
+    for kind, year, group in tasks:
+        name = f"{kind}_{year}.parquet"
+        target = DIRS17[group] / "accounting_released" / name
+        path = P.archive(kind, year)
+        receipt["arquivos"][str(path.relative_to(ROOT))] = P.compute_file_sha256(path)
+        start, end = (f"{year}-01-01", f"{year}-12-31") if group != "2011_2025" else (P.POLICY["start"], P.POLICY["end"])
+        canonical = P.treat(path, kind, year, ref, start, end)
+        if canonical is None:
+            raise ValueError(f"{name}: nenhuma linha")
+        frozen = {"2011_2025": P.ROUND5 / "canonical" / name, "dfp_2010": P.ROUND12 / "accounting_released/dfp_2010.parquet",
+                  "itr_2026": P.ROUND13 / "accounting_released/itr_2026.parquet"}[group]
+        old = pl.read_parquet(frozen).filter(pl.col("company_id").is_in(P.GATE))
+        new = canonical.filter(pl.col("company_id").is_in(P.GATE)).select(old.columns)
+        same = new.sort("canonical_id").equals(old.sort("canonical_id"))
+        receipt["conferencia"][name] = dict(linhas=old.height, identicas=same)
+        if not same:
+            raise ValueError(f"{name}: o método de hoje não reproduz o congelado para as companhias da conferência")
+        part = canonical.filter(pl.col("company_id").is_in(ids))
+        receipt["linhas"][name] = dict(linhas=part.height, companhias=part["company_id"].n_unique())
+        if part.height:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            if target.exists() and not pl.read_parquet(target).sort("canonical_id").equals(part.sort("canonical_id")):
+                raise ValueError(f"{target} existe com conteúdo diferente")
+            if not target.exists():
+                P.atomic_write_parquet(target, part)
+        log(name, "conferência", old.height, same, "| novas:", part.height, part["company_id"].n_unique())
+        del canonical
+    present = sorted({c for f in DIRS17.values() for q in (f / "accounting_released").glob("*.parquet")
+                      for c in pl.read_parquet(q, columns=["company_id"])["company_id"].unique().to_list()})
+    receipt["companhias_com_linhas"] = len(present)
+    receipt["companhias_sem_linhas"] = sorted(set(ids) - set(present))
+    (OUT / "fontes_v12.json").write_text(json.dumps(receipt, ensure_ascii=False, indent=2), encoding="utf8")
+    log(json.dumps({"companhias_com_linhas": len(present), "sem_linhas": receipt["companhias_sem_linhas"]}, ensure_ascii=False))
+
+
+def projecao():
+    """Projection of the new companies by stage after checking the projection code on the GATE (preparar_v11.projecao)."""
+    ref_dir = ROUND17 / "projecao_ref"
+    ref_dir.mkdir(parents=True, exist_ok=True)
+    pl.read_parquet(ROUND17 / "selecao_v12.parquet").filter(pl.col("company_id").is_in(new_companies())).write_parquet(
+        ref_dir / "selecao_v11.parquet")  # nome esperado por preparar_v11.projecao, que filtra as companhias presentes nas pastas
+    dirs = {k: v for k, v in DIRS17.items() if (v / "accounting_released").exists()}
+    P.ROUND15, P.ALL_DIRS, P.DIRS = ref_dir, dirs, dirs
+    P.projecao()
+    (OUT / "projecao_v12.json").write_text((OUT / "projecao_v11.json").read_text("utf8"), encoding="utf8")
+    (OUT / "projecao_v11.json").unlink()
 
 
 def _helpers():
@@ -190,27 +275,64 @@ def controls_v8(controls_old, basic_cfg, run):
     return controls, receipt
 
 
+def new_company_controls(columns, basic_cfg, run, dirs):
+    """Controls of the new companies: catalog v4 and the controllers rule over their released rows (equation codes and 2.03.09)."""
+    from marketdata.services.accounting_controls import AccountingControls, EQUATIONS
+    codes = sorted({c for terms in EQUATIONS.values() for _, c, _ in terms} | {"1.01", "1.02", "1.01.01", "1.01.02", "2.03.09"})
+    policy = {"precision_evidence": basic_cfg.get("precision_evidence", {}),
+              "comparison_allowance": json.loads(Path(run["comparability_policy"]).read_text(encoding="utf8"))["comparison_allowance"],
+              "owners_total_without_nci": OWNERS_RULE}
+    catalog = json.loads(CATALOG_V4.read_text("utf8"))
+    parts = []
+    for folder in dirs.values():
+        frame = pl.concat([pl.read_parquet(q) for q in sorted((folder / "accounting_released").glob("*.parquet"))])
+        parts.append(AccountingControls(catalog, policy).transform(frame.filter(pl.col("account_code").is_in(codes)))["accounts"])
+    return pl.concat(parts, how="diagonal_relaxed").select(columns)
+
+
 def anexos():
     flat, rewrite = _helpers()
     run_pit = json.loads((PERF / "configs/run_pit_v11_2.json").read_text(encoding="utf8"))
     receipt = {"etapas": {}}
     accounts = {}
+    ids = new_companies()
+    dirs = {k: v for k, v in DIRS17.items() if (v / "accounting_released").exists()}
     for stage in run_pit["stages"]:
         old = pl.read_parquet(V11_2 / f"{stage['name']}_candidate_accounts_v11_2.parquet")
-        new = camil(old)
+        corrected = camil(old)
+        # companhias novas da v12 (fase 2): projetadas pelo mesmo código e anexadas depois das linhas da v11.2, que ficam intactas
+        added = [P.project(folder, stage, g)[0].select(old.columns) for g, folder in dirs.items()]
+        new = pl.concat([corrected] + added, how="vertical_relaxed")
+        if (new.schema != old.schema or not new.head(corrected.height).equals(corrected) or new["canonical_id"].is_duplicated().any()
+                or not set(pl.concat(added)["company_id"]) <= set(ids)):
+            raise ValueError(f"{stage['name']}: linhas da v11.2 alteradas, canonical_id repetido ou companhia fora das novas")
         target = OUT / f"{stage['name']}_candidate_accounts_v12.parquet"
         P.atomic_write_parquet(target, new)
         accounts[stage["name"]] = target
-        receipt["etapas"][stage["name"]] = dict(linhas=new.height, camil=old.filter(pl.col("document_key") == CAMIL["document_key"]).height,
+        receipt["etapas"][stage["name"]] = dict(linhas=new.height, linhas_v11_2=old.height, anexadas=new.height - old.height,
+                                                camil=old.filter(pl.col("document_key") == CAMIL["document_key"]).height,
                                                 sha256=P.compute_file_sha256(target))
-        log(stage["name"], new.height)
-    documents = camil(pl.read_parquet(V11_2 / "documents_v11_2.parquet"))
+        log(stage["name"], old.height, "+", new.height - old.height)
+    documents_old = camil(pl.read_parquet(V11_2 / "documents_v11_2.parquet"))
+    basic = next(st for st in run_pit["stages"] if st["engine"] == "basic")
+    docs_new = pl.concat([P.project(folder, basic, g)[1].select(documents_old.columns).cast(documents_old.schema) for g, folder in dirs.items()]
+                         ).sort("company_id", "reference_date", "filing_version", maintain_order=True)
+    documents = pl.concat([documents_old, docs_new])
+    if documents["document_key"].is_duplicated().any() or set(docs_new["company_id"]) != set(ids):
+        raise ValueError("documentos: chave repetida ou companhia nova sem documento")
+    receipt.update(documentos_anexados=docs_new.height)
     docs_path = OUT / "documents_v12.parquet"
     P.atomic_write_parquet(docs_path, documents)
     receipt.update(documentos=documents.height, documentos_sha256=P.compute_file_sha256(docs_path))
     basic_cfg = json.loads(Path(run_pit["stages"][0]["config"]).read_text(encoding="utf8"))
     controls_old = pl.read_parquet(basic_cfg["account_controls"])
     controls, control_receipt = controls_v8(controls_old, basic_cfg, run_pit)
+    added_controls = new_company_controls(controls_old.columns, basic_cfg, run_pit, dirs)
+    if added_controls["canonical_id"].is_in(controls["canonical_id"].implode()).any():
+        raise ValueError("controle de companhia nova já existe")
+    controls = pl.concat([controls, added_controls]).sort("canonical_id")
+    control_receipt["companhias_novas"] = dict(linhas=added_controls.height, companhias=added_controls["company_id"].n_unique(),
+                                               controladores=int(added_controls["treatment_timeline"].str.contains("owners_equal_total_no_nci_proven").sum()))
     controls_path = OUT / "account_controls_reviewed_v8.parquet"
     P.atomic_write_parquet(controls_path, controls)
     receipt.update(controles=control_receipt | {"sha256": P.compute_file_sha256(controls_path)})
@@ -237,7 +359,8 @@ def anexos():
         target.write_text(json.dumps(new, ensure_ascii=False, indent=2), encoding="utf8")
         stage_configs[str(path)] = str(target)
     replacements |= stage_configs | {s["accounts"]: str(accounts[s["name"]]) for s in run_pit["stages"]} | {
-        run_pit["scope_policy"]: str(SCOPE_V12), run_pit["comparability_policy"]: str(policy_path)}
+        run_pit["scope_policy"]: str(SCOPE_V12), run_pit["comparability_policy"]: str(policy_path),
+        run_pit["selection"]: str(ROUND17 / "selecao_v12.parquet")}
     CONFIGS.mkdir(exist_ok=True)
     for run in ["pit", "restated", "icpc09"]:
         base = json.loads((PERF / f"configs/run_{run}_v11_2.json").read_text(encoding="utf8"))
@@ -245,7 +368,8 @@ def anexos():
         cfg = rewrite(base, replacements) | {"output": str(EXEC / run / "regeneracao"), "workers": 2}
         cfg["integration"] = cfg["integration"] | {"company_partitions_input": True, "workers": 2}
         changed = {k for k, v in flat(cfg).items() if flat(base).get(k) != v}
-        allowed = {"output", "documents", "scope_policy", "comparability_policy", "workers", "integration.company_partitions_input", "integration.workers"} | {
+        allowed = {"output", "documents", "selection", "scope_policy", "comparability_policy", "workers", "integration.company_partitions_input",
+                   "integration.workers"} | {
             k for k in changed if k.startswith("stages[") and k.endswith((".config", ".accounts"))}
         if not changed <= allowed:
             raise ValueError(f"run_{run}_v12: chaves inesperadas {changed - allowed}")
@@ -258,7 +382,7 @@ def anexos():
                 {"partitions": str(EXEC / run / "reintegrado/partitions"), "documents": str(docs_path)}, ensure_ascii=False, indent=2), encoding="utf8")
     receipt.update(configuracoes={Path(k).name: Path(v).name for k, v in replacements.items()},
                    insumos={str(p.relative_to(ROOT)): P.compute_file_sha256(p) for p in (CATALOG_V4, METADATA_V4, SCOPE_V12, policy_path)},
-                   selecao=run_pit["selection"])
+                   selecao=str(ROUND17 / "selecao_v12.parquet"), companhias_novas=len(ids))
     (OUT / "anexos_v12.json").write_text(json.dumps(receipt, ensure_ascii=False, indent=2, default=str), encoding="utf8")
     log(json.dumps({k: v for k, v in receipt.items() if k not in ("configuracoes", "etapas")}, ensure_ascii=False, default=str))
 
@@ -293,4 +417,4 @@ def piloto():
 
 
 if __name__ == "__main__":
-    {"anexos": anexos, "piloto": piloto}[sys.argv[1]]()
+    {"fontes": fontes, "projecao": projecao, "anexos": anexos, "piloto": piloto}[sys.argv[1]]()

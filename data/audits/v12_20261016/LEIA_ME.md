@@ -115,3 +115,15 @@ As duas últimas exigem prova na trilha. Uma versão anterior, que bastava a com
 - painel longo −9% e −22%;
 - partições da etapa current −13% e −28%.
 - **Desvio do plano:** o plano previa gravar `precision_comparisons` uma vez por companhia, com referência por sha256. O que foi feito é o escopo por consulta, mais simples e sem leitor novo. A redução é menor do que a fatia dessas comparações sugeria.
+
+## Fase 2 — universo e insumos contábeis das companhias novas
+
+- **Universo** (`data/research/round17`, ver o LEIA_ME de lá): 59 companhias novas, 56 sem o requisito de 5 anos e 3 antecessoras pela decisão D1 do pesquisador (17/10). Ficam fora 21 candidatas, com motivo. A seleção v12 tem 428 companhias.
+- **`preparar_v12.py fontes`:** as ZIPs da CVM (DFP 2010–2025 e ITR 2011–2026), com o método da v11. A conferência do GATE (3 companhias) reproduz o congelado nos 32 arquivos. As 59 têm linhas (`fontes_v12.json`).
+- **`preparar_v12.py projecao`:** a conferência do código no GATE é idêntica nas três etapas (5.828, 14.020 e 19.812 linhas). As novas, em 2011–2025, têm 18.182 linhas no basic, 42.280 no legacy e 62.520 no current (`projecao_v12.json`).
+- **`preparar_v12.py anexos`:** as novas entram depois das linhas da v11.2, que ficam intactas:
+  - contas candidatas: 19.561 no basic, 45.713 no legacy e 67.667 no current;
+  - 668 documentos;
+  - 54.598 linhas de controle, calculadas com o catálogo v4 e a regra dos controladores (213 linhas liberadas por ela);
+  - as configurações das rodadas passam a usar a seleção v12.
+- **Piloto das novas** (`piloto_novas/`, PIT, as 10 novas com mais meses de preço e o GATE): o GATE é idêntico ao piloto B da fase 1 nas três etapas. As novas têm de 15 a 19 observações, e o lucro TTM existe em 11 a 19 delas.

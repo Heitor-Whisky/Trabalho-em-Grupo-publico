@@ -1,0 +1,127 @@
+{
+  "companhias": [
+    "BR_CVM_000140",
+    "BR_CVM_001686",
+    "BR_CVM_002062",
+    "BR_CVM_002909",
+    "BR_CVM_003174",
+    "BR_CVM_003182",
+    "BR_CVM_003336",
+    "BR_CVM_004057",
+    "BR_CVM_004650",
+    "BR_CVM_005150",
+    "BR_CVM_005827",
+    "BR_CVM_005991",
+    "BR_CVM_008486",
+    "BR_CVM_008648",
+    "BR_CVM_009784",
+    "BR_CVM_010596",
+    "BR_CVM_012181",
+    "BR_CVM_012220",
+    "BR_CVM_012840",
+    "BR_CVM_014028",
+    "BR_CVM_014559",
+    "BR_CVM_014621",
+    "BR_CVM_014931",
+    "BR_CVM_016195",
+    "BR_CVM_016390",
+    "BR_CVM_017604",
+    "BR_CVM_017647",
+    "BR_CVM_017655",
+    "BR_CVM_017710",
+    "BR_CVM_018112",
+    "BR_CVM_018279",
+    "BR_CVM_018350",
+    "BR_CVM_018490",
+    "BR_CVM_018678",
+    "BR_CVM_018961",
+    "BR_CVM_019887",
+    "BR_CVM_020214",
+    "BR_CVM_020486",
+    "BR_CVM_020656",
+    "BR_CVM_020907",
+    "BR_CVM_020974",
+    "BR_CVM_021172",
+    "BR_CVM_021776",
+    "BR_CVM_022128",
+    "BR_CVM_022284",
+    "BR_CVM_022306",
+    "BR_CVM_022330",
+    "BR_CVM_022381",
+    "BR_CVM_022438",
+    "BR_CVM_024384",
+    "BR_CVM_025470",
+    "BR_CVM_025488",
+    "BR_CVM_026085",
+    "BR_CVM_027057",
+    "BR_CVM_027570",
+    "BR_CVM_027626",
+    "BR_CVM_027650",
+    "BR_CVM_027677",
+    "BR_CVM_027707"
+  ],
+  "conferencia": {
+    "basic": {
+      "projetadas": 5828,
+      "congeladas": 5828,
+      "identicas": true
+    },
+    "legacy": {
+      "projetadas": 14020,
+      "congeladas": 14020,
+      "identicas": true
+    },
+    "current": {
+      "projetadas": 19812,
+      "congeladas": 19812,
+      "identicas": true
+    }
+  },
+  "projecao": {
+    "2011_2025/basic": {
+      "linhas": 18182,
+      "companhias": 59,
+      "documentos": 611
+    },
+    "2011_2025/legacy": {
+      "linhas": 42280,
+      "companhias": 59,
+      "documentos": 14777
+    },
+    "2011_2025/current": {
+      "linhas": 62520,
+      "companhias": 59,
+      "documentos": 14777
+    },
+    "dfp_2010/basic": {
+      "linhas": 1049,
+      "companhias": 47,
+      "documentos": 47
+    },
+    "dfp_2010/legacy": {
+      "linhas": 2609,
+      "companhias": 47,
+      "documentos": 14777
+    },
+    "dfp_2010/current": {
+      "linhas": 3987,
+      "companhias": 47,
+      "documentos": 14777
+    },
+    "itr_2026/basic": {
+      "linhas": 330,
+      "companhias": 5,
+      "documentos": 10
+    },
+    "itr_2026/legacy": {
+      "linhas": 824,
+      "companhias": 5,
+      "documentos": 14777
+    },
+    "itr_2026/current": {
+      "linhas": 1160,
+      "companhias": 5,
+      "documentos": 14777
+    }
+  }
+}
