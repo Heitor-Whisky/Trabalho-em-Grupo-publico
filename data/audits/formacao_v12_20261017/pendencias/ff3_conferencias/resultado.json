@@ -1,0 +1,274 @@
+{
+ "data": "2026-10-17",
+ "fonte_da_pendencia": "data/audits/melhorias_20261016/impacto/resultados.json (D_correcoes_de_insumo_ff3)",
+ "reproducao_contra_base_v11_4": {
+  "ligacoes_ff3": 110,
+  "de_empresas_da_base_v11_4": 90,
+  "ja_conhecidas_na_formacao": 78,
+  "continuidades_a_examinar": 12,
+  "codigos_eventos_ff3": 88,
+  "codigos_fora_das_coletas": 32,
+  "janelas_com_provento": 2,
+  "meses_juncao_sem_razao": 26,
+  "janelas_com_juncao": 2
+ },
+ "vereditos": {
+  "corrigir": {
+   "n": 1,
+   "linhas_base_afetadas_max": 1
+  },
+  "marcar": {
+   "n": 2,
+   "linhas_base_afetadas_max": 7
+  },
+  "sem_efeito": {
+   "n": 13,
+   "linhas_base_afetadas_max": 0
+  }
+ },
+ "por_tipo": [
+  {
+   "tipo": "continuidade",
+   "veredito": "corrigir",
+   "len": 1
+  },
+  {
+   "tipo": "continuidade",
+   "veredito": "marcar",
+   "len": 2
+  },
+  {
+   "tipo": "continuidade",
+   "veredito": "sem_efeito",
+   "len": 9
+  },
+  {
+   "tipo": "juncao",
+   "veredito": "sem_efeito",
+   "len": 2
+  },
+  {
+   "tipo": "provento",
+   "veredito": "sem_efeito",
+   "len": 2
+  }
+ ],
+ "itens": [
+  {
+   "id": "P1",
+   "tipo": "provento",
+   "company_id": "BR_CVM_019100",
+   "ticker": "CTAX11",
+   "formation_date": "2014-09-30",
+   "retorno_base": -0.13907262115100694,
+   "retorno_recalculado": -0.13907262115100705,
+   "retorno_proposto": null,
+   "linhas_base_afetadas": 0,
+   "veredito": "sem_efeito"
+  },
+  {
+   "id": "P2",
+   "tipo": "provento",
+   "company_id": "BR_CVM_019100",
+   "ticker": "CTAX11",
+   "formation_date": "2015-03-31",
+   "retorno_base": -0.2840350361528965,
+   "retorno_recalculado": -0.2840350361528957,
+   "retorno_proposto": null,
+   "linhas_base_afetadas": 0,
+   "veredito": "sem_efeito"
+  },
+  {
+   "id": "J1",
+   "tipo": "juncao",
+   "company_id": "BR_CVM_021440",
+   "ticker": "VSTE3",
+   "formation_date": "2022-12-31",
+   "retorno_base": 0.08108112156792413,
+   "retorno_recalculado": 0.08108107980711066,
+   "retorno_proposto": null,
+   "linhas_base_afetadas": 0,
+   "veredito": "sem_efeito"
+  },
+  {
+   "id": "J2",
+   "tipo": "juncao",
+   "company_id": "BR_CVM_024112",
+   "ticker": "AZUL3",
+   "formation_date": "2026-03-31",
+   "retorno_base": -0.32553079706694077,
+   "retorno_recalculado": -0.32553079706694077,
+   "retorno_proposto": null,
+   "linhas_base_afetadas": 0,
+   "veredito": "sem_efeito"
+  },
+  {
+   "id": "C1",
+   "tipo": "continuidade",
+   "company_id": "BR_CVM_006505",
+   "ticker": "GLOB3",
+   "formation_date": null,
+   "retorno_base": null,
+   "retorno_recalculado": null,
+   "retorno_proposto": null,
+   "linhas_base_afetadas": 0,
+   "veredito": "sem_efeito"
+  },
+  {
+   "id": "C2",
+   "tipo": "continuidade",
+   "company_id": "BR_CVM_008672",
+   "ticker": "MLFT3",
+   "formation_date": null,
+   "retorno_base": null,
+   "retorno_recalculado": null,
+   "retorno_proposto": null,
+   "linhas_base_afetadas": 0,
+   "veredito": "sem_efeito"
+  },
+  {
+   "id": "C3",
+   "tipo": "continuidade",
+   "company_id": "BR_CVM_014176",
+   "ticker": "ELPL6",
+   "formation_date": null,
+   "retorno_base": null,
+   "retorno_recalculado": null,
+   "retorno_proposto": null,
+   "linhas_base_afetadas": 0,
+   "veredito": "sem_efeito"
+  },
+  {
+   "id": "C4",
+   "tipo": "continuidade",
+   "company_id": "BR_CVM_015423",
+   "ticker": "ATOM3",
+   "formation_date": null,
+   "retorno_base": null,
+   "retorno_recalculado": null,
+   "retorno_proposto": null,
+   "linhas_base_afetadas": 0,
+   "veredito": "sem_efeito"
+  },
+  {
+   "id": "C5",
+   "tipo": "continuidade",
+   "company_id": "BR_CVM_015423",
+   "ticker": "FICT3",
+   "formation_date": null,
+   "retorno_base": null,
+   "retorno_recalculado": null,
+   "retorno_proposto": null,
+   "linhas_base_afetadas": 0,
+   "veredito": "sem_efeito"
+  },
+  {
+   "id": "C6",
+   "tipo": "continuidade",
+   "company_id": "BR_CVM_015423",
+   "ticker": "INET3",
+   "formation_date": null,
+   "retorno_base": null,
+   "retorno_recalculado": null,
+   "retorno_proposto": null,
+   "linhas_base_afetadas": 0,
+   "veredito": "sem_efeito"
+  },
+  {
+   "id": "C7",
+   "tipo": "continuidade",
+   "company_id": "BR_CVM_015539",
+   "ticker": "NEOE3B",
+   "formation_date": null,
+   "retorno_base": null,
+   "retorno_recalculado": null,
+   "retorno_proposto": null,
+   "linhas_base_afetadas": 0,
+   "veredito": "sem_efeito"
+  },
+  {
+   "id": "C8",
+   "tipo": "continuidade",
+   "company_id": "BR_CVM_018309",
+   "ticker": "CELP6",
+   "formation_date": null,
+   "retorno_base": null,
+   "retorno_recalculado": null,
+   "retorno_proposto": null,
+   "linhas_base_afetadas": 0,
+   "veredito": "sem_efeito"
+  },
+  {
+   "id": "C9",
+   "tipo": "continuidade",
+   "company_id": "BR_CVM_019100",
+   "ticker": "LIQO3",
+   "formation_date": "2019-12-31",
+   "retorno_base": null,
+   "retorno_recalculado": null,
+   "retorno_proposto": -0.3863904183053811,
+   "linhas_base_afetadas": 1,
+   "veredito": "corrigir"
+  },
+  {
+   "id": "C10",
+   "tipo": "continuidade",
+   "company_id": "BR_CVM_021334",
+   "ticker": "NUTR3M",
+   "formation_date": null,
+   "retorno_base": null,
+   "retorno_recalculado": null,
+   "retorno_proposto": null,
+   "linhas_base_afetadas": 0,
+   "veredito": "sem_efeito"
+  },
+  {
+   "id": "C11",
+   "tipo": "continuidade",
+   "company_id": "BR_CVM_022551",
+   "ticker": "ABRE11",
+   "formation_date": null,
+   "retorno_base": null,
+   "retorno_recalculado": null,
+   "retorno_proposto": 0.110952244781241,
+   "linhas_base_afetadas": 5,
+   "veredito": "marcar"
+  },
+  {
+   "id": "C12",
+   "tipo": "continuidade",
+   "company_id": "BR_CVM_022799",
+   "ticker": "SNSL3M",
+   "formation_date": null,
+   "retorno_base": null,
+   "retorno_recalculado": null,
+   "retorno_proposto": null,
+   "linhas_base_afetadas": 2,
+   "veredito": "marcar"
+  }
+ ],
+ "correcao_proposta": {
+  "company_id": "BR_CVM_019100",
+  "formation_date": "2019-12-31",
+  "entrada": 8.92,
+  "saida_atmp3": 5.4,
+  "direitos_por_acao": 7.3397468716,
+  "direito_ultimo": 0.01,
+  "direito_ultimo_dia": "2020-02-05",
+  "retorno_proposto": -0.3863904183053811,
+  "retorno_sem_direito": -0.3946188340807174,
+  "retorno_atual": null,
+  "estado_atual_v11_4": "return_suspended",
+  "demais_filtros_v11_4": {
+   "has_statement": true,
+   "accounting_usable": true,
+   "security_eligible": true,
+   "formation_eligible": true
+  },
+  "bdi_entrada": "07",
+  "bdi_saida": "07",
+  "documento": "data/audits/revisao_v11_20261004/evidencias/E08_saidas_opa/fontes/LIQO3_2020-03-17_comunicado_746095.pdf",
+  "documento_sha256": "2ce68e4a32755bc1c8b090700656e74a3def9bdd6ff1db37b2a55f46ff76e16a"
+ },
+ "nota_codigos": "Inferência: os 'códigos fora das coletas' (88 na v11.3.1, 32 hoje, depois das coletas v11 e v12) devem ser, em boa parte, códigos atuais de emissor, como ATMP (Contax), que a coleta daqui consulta pelo código histórico. Só foi conferido o emissor com provento em janela da base."
+}

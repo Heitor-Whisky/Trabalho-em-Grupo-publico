@@ -1,0 +1,317 @@
+{
+  "linhas": 10,
+  "falhas": [],
+  "aprovado": true,
+  "itens": [
+    {
+      "ticker": "VALE3",
+      "formation_date": "2011-09-30",
+      "entrada": "2011-10-03",
+      "saida": "2012-01-02",
+      "fechamento_entrada": 41.37,
+      "fechamento_saida": 40.9,
+      "cotahist_entrada": "COTAHIST_A2011.ZIP linha 226601",
+      "cotahist_saida": "COTAHIST_A2012.ZIP linha 964",
+      "proventos": [
+        {
+          "data_ex": "2011-10-17",
+          "D": 1.023664003,
+          "pregao_anterior": "2011-10-14",
+          "fechamento_anterior": 44.02,
+          "especificacao_ex": "ON  EDJ N1"
+        }
+      ],
+      "retorno_documento": 0.012176796780376975,
+      "retorno_linha": 0.012176796780377197,
+      "dif": -2.220446049250313e-16,
+      "retorno_documento_igual_linha": true,
+      "razao_ajustados_igual_linha": true,
+      "volumes_pontas": true,
+      "uma_linha_v11_2": true,
+      "uma_linha_v12": true,
+      "mesmos_valores_v11_2": true,
+      "mesmos_valores_v12": true,
+      "evidencia_estende_vigente": true,
+      "painel_v11_2_igual": true
+    },
+    {
+      "ticker": "KEPL3",
+      "formation_date": "2012-09-30",
+      "entrada": "2012-10-01",
+      "saida": "2013-01-02",
+      "fechamento_entrada": 9.02,
+      "fechamento_saida": 12.2,
+      "cotahist_entrada": "COTAHIST_A2012.ZIP linha 248275",
+      "cotahist_saida": "COTAHIST_A2013.ZIP linha 729",
+      "proventos": [
+        {
+          "data_ex": "2012-10-30",
+          "D": 0.21,
+          "pregao_anterior": "2012-10-29",
+          "fechamento_anterior": 10.47,
+          "especificacao_ex": "ON  EJ"
+        }
+      ],
+      "retorno_documento": 0.3802336587959183,
+      "retorno_linha": 0.3802336587959194,
+      "dif": -1.1102230246251565e-15,
+      "retorno_documento_igual_linha": true,
+      "razao_ajustados_igual_linha": true,
+      "volumes_pontas": true,
+      "uma_linha_v11_2": true,
+      "uma_linha_v12": true,
+      "mesmos_valores_v11_2": true,
+      "mesmos_valores_v12": true,
+      "evidencia_estende_vigente": true,
+      "painel_v11_2_igual": true
+    },
+    {
+      "ticker": "LEVE3",
+      "formation_date": "2013-03-31",
+      "entrada": "2013-04-01",
+      "saida": "2013-07-01",
+      "fechamento_entrada": 28.0,
+      "fechamento_saida": 24.66,
+      "cotahist_entrada": "COTAHIST_A2013.ZIP linha 88000",
+      "cotahist_saida": "COTAHIST_A2013.ZIP linha 188467",
+      "proventos": [
+        {
+          "data_ex": "2013-04-22",
+          "D": 0.45631019268,
+          "pregao_anterior": "2013-04-19",
+          "fechamento_anterior": 28.5,
+          "especificacao_ex": "ON  EDJ NM"
+        }
+      ],
+      "retorno_documento": -0.10495525676847928,
+      "retorno_linha": -0.10495525676847928,
+      "dif": 0.0,
+      "retorno_documento_igual_linha": true,
+      "razao_ajustados_igual_linha": true,
+      "volumes_pontas": true,
+      "uma_linha_v11_2": true,
+      "uma_linha_v12": true,
+      "mesmos_valores_v11_2": true,
+      "mesmos_valores_v12": true,
+      "evidencia_estende_vigente": true,
+      "painel_v11_2_igual": true
+    },
+    {
+      "ticker": "LEVE3",
+      "formation_date": "2013-09-30",
+      "entrada": "2013-10-01",
+      "saida": "2014-01-02",
+      "fechamento_entrada": 27.2,
+      "fechamento_saida": 26.87,
+      "cotahist_entrada": "COTAHIST_A2013.ZIP linha 289122",
+      "cotahist_saida": "COTAHIST_A2014.ZIP linha 675",
+      "proventos": [
+        {
+          "data_ex": "2013-12-09",
+          "D": 0.6618107927,
+          "pregao_anterior": "2013-12-06",
+          "fechamento_anterior": 27.17,
+          "especificacao_ex": "ON  EDJ NM"
+        }
+      ],
+      "retorno_documento": 0.012531024306887018,
+      "retorno_linha": 0.012531024306886795,
+      "dif": 2.220446049250313e-16,
+      "retorno_documento_igual_linha": true,
+      "razao_ajustados_igual_linha": true,
+      "volumes_pontas": true,
+      "uma_linha_v11_2": true,
+      "uma_linha_v12": true,
+      "mesmos_valores_v11_2": true,
+      "mesmos_valores_v12": true,
+      "evidencia_estende_vigente": true,
+      "painel_v11_2_igual": true
+    },
+    {
+      "ticker": "SAPR4",
+      "formation_date": "2012-03-31",
+      "entrada": "2012-04-02",
+      "saida": "2012-07-02",
+      "fechamento_entrada": 7.25,
+      "fechamento_saida": 7.65,
+      "cotahist_entrada": "COTAHIST_A2012.ZIP linha 80938",
+      "cotahist_saida": "COTAHIST_A2012.ZIP linha 162926",
+      "proventos": [
+        {
+          "data_ex": "2012-07-02",
+          "D": 0.163471869265,
+          "pregao_anterior": "2012-06-29",
+          "fechamento_anterior": 7.85,
+          "especificacao_ex": "PN  EJ"
+        }
+      ],
+      "retorno_documento": 0.07761310534406607,
+      "retorno_linha": 0.07761310534336574,
+      "dif": 7.003286839335487e-13,
+      "retorno_documento_igual_linha": true,
+      "razao_ajustados_igual_linha": true,
+      "volumes_pontas": true,
+      "uma_linha_v11_2": true,
+      "uma_linha_v12": true,
+      "mesmos_valores_v11_2": true,
+      "mesmos_valores_v12": true,
+      "evidencia_estende_vigente": true,
+      "painel_v11_2_igual": true
+    },
+    {
+      "ticker": "SAPR4",
+      "formation_date": "2012-09-30",
+      "entrada": "2012-10-01",
+      "saida": "2013-01-02",
+      "fechamento_entrada": 8.47,
+      "fechamento_saida": 9.1,
+      "cotahist_entrada": "COTAHIST_A2012.ZIP linha 248667",
+      "cotahist_saida": "COTAHIST_A2013.ZIP linha 1199",
+      "proventos": [
+        {
+          "data_ex": "2013-01-02",
+          "D": 0.150519396232,
+          "pregao_anterior": "2012-12-28",
+          "fechamento_anterior": 9.05,
+          "especificacao_ex": "PN  EJ"
+        }
+      ],
+      "retorno_documento": 0.09255145651433128,
+      "retorno_linha": 0.09255145651408347,
+      "dif": 2.4780177909633494e-13,
+      "retorno_documento_igual_linha": true,
+      "razao_ajustados_igual_linha": true,
+      "volumes_pontas": true,
+      "uma_linha_v11_2": true,
+      "uma_linha_v12": true,
+      "mesmos_valores_v11_2": true,
+      "mesmos_valores_v12": true,
+      "evidencia_estende_vigente": true,
+      "painel_v11_2_igual": true
+    },
+    {
+      "ticker": "BRAP4",
+      "formation_date": "2012-09-30",
+      "entrada": "2012-10-01",
+      "saida": "2013-01-02",
+      "fechamento_entrada": 28.3,
+      "fechamento_saida": 34.23,
+      "cotahist_entrada": "COTAHIST_A2012.ZIP linha 247712",
+      "cotahist_saida": "COTAHIST_A2013.ZIP linha 172",
+      "proventos": [
+        {
+          "data_ex": "2012-11-01",
+          "D": 0.65020045,
+          "pregao_anterior": "2012-10-31",
+          "fechamento_anterior": 30.0,
+          "especificacao_ex": "PN  EJ  N1"
+        }
+      ],
+      "retorno_documento": 0.23633618074478746,
+      "retorno_linha": 0.23633618074478702,
+      "dif": 4.440892098500626e-16,
+      "retorno_documento_igual_linha": true,
+      "razao_ajustados_igual_linha": true,
+      "volumes_pontas": true,
+      "uma_linha_v11_2": true,
+      "uma_linha_v12": true,
+      "mesmos_valores_v11_2": true,
+      "mesmos_valores_v12": true,
+      "evidencia_estende_vigente": true,
+      "painel_v11_2_igual": true
+    },
+    {
+      "ticker": "MULT3",
+      "formation_date": "2013-06-30",
+      "entrada": "2013-07-01",
+      "saida": "2013-09-30",
+      "fechamento_entrada": 51.9,
+      "fechamento_saida": 53.0,
+      "cotahist_entrada": "COTAHIST_A2013.ZIP linha 188528",
+      "cotahist_saida": "COTAHIST_A2013.ZIP linha 287823",
+      "proventos": [
+        {
+          "data_ex": "2013-09-27",
+          "D": 0.23940828,
+          "pregao_anterior": "2013-09-26",
+          "fechamento_anterior": 53.69,
+          "especificacao_ex": "ON  EJ  N2"
+        }
+      ],
+      "retorno_documento": 0.025768594484088192,
+      "retorno_linha": 0.025768594484087526,
+      "dif": 6.661338147750939e-16,
+      "retorno_documento_igual_linha": true,
+      "razao_ajustados_igual_linha": true,
+      "volumes_pontas": true,
+      "uma_linha_v11_2": true,
+      "uma_linha_v12": true,
+      "mesmos_valores_v11_2": true,
+      "mesmos_valores_v12": true,
+      "evidencia_estende_vigente": true,
+      "painel_v11_2_igual": true
+    },
+    {
+      "ticker": "DXCO3",
+      "formation_date": "2013-12-31",
+      "entrada": "2014-01-02",
+      "saida": "2014-03-31",
+      "fechamento_entrada": 12.58,
+      "fechamento_saida": 11.55,
+      "cotahist_entrada": "COTAHIST_A2014.ZIP linha 388",
+      "cotahist_saida": "COTAHIST_A2014.ZIP linha 91239",
+      "proventos": [
+        {
+          "data_ex": "2014-02-18",
+          "D": 0.104625244,
+          "pregao_anterior": "2014-02-17",
+          "fechamento_anterior": 11.71,
+          "especificacao_ex": "ON  EJ  NM"
+        }
+      ],
+      "retorno_documento": -0.07359888495552447,
+      "retorno_linha": -0.07359888495552402,
+      "dif": -4.440892098500626e-16,
+      "retorno_documento_igual_linha": true,
+      "razao_ajustados_igual_linha": true,
+      "volumes_pontas": true,
+      "uma_linha_v11_2": true,
+      "uma_linha_v12": true,
+      "mesmos_valores_v11_2": true,
+      "mesmos_valores_v12": true,
+      "evidencia_estende_vigente": true,
+      "painel_v11_2_igual": true
+    },
+    {
+      "ticker": "ABEV3",
+      "formation_date": "2025-06-30",
+      "entrada": "2025-07-01",
+      "saida": "2025-09-30",
+      "fechamento_entrada": 13.38,
+      "fechamento_saida": 12.09,
+      "cotahist_entrada": "COTAHIST_A2025.ZIP linha 1467702",
+      "cotahist_saida": "COTAHIST_A2025.ZIP linha 1581535",
+      "proventos": [
+        {
+          "data_ex": "2025-08-08",
+          "D": 0.1283,
+          "pregao_anterior": "2025-08-07",
+          "fechamento_anterior": 12.54,
+          "especificacao_ex": "ON  ED"
+        }
+      ],
+      "retorno_documento": -0.08707215392853518,
+      "retorno_linha": -0.08707215392853496,
+      "dif": -2.220446049250313e-16,
+      "retorno_documento_igual_linha": true,
+      "razao_ajustados_igual_linha": true,
+      "volumes_pontas": true,
+      "uma_linha_v11_2": true,
+      "uma_linha_v12": true,
+      "mesmos_valores_v11_2": true,
+      "mesmos_valores_v12": true,
+      "evidencia_estende_vigente": true,
+      "painel_v11_2_igual": true
+    }
+  ]
+}

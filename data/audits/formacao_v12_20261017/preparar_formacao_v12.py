@@ -13,7 +13,11 @@ A formação v12 é a v11.2 com as companhias novas da v12 (as 56 e as 3 anteces
   BRST3 fica dentro do candidato);
 - correcoes_retorno_v12.parquet: as da v11.2, sem as janelas que deixam de existir pelo D1 (D1_DROPPED_CORRECTIONS: a Ambev S.A. só
   tem o ABEV3 desde 11/11/2013 e fica sem histórico de um ano de liquidez nas formações de 2014 antes de dezembro), com registro em
-  correcoes_retiradas_d1.csv. As correções das pendências de retorno da fase 3 entram depois, por anexação.
+  correcoes_retiradas_d1.csv; as 10 omissões do E03 trocadas pelas mesmas correções com a evidência da fonte primária
+  (pendencias/e03_omissoes/correcoes_propostas.parquet: mesmos números, só a evidência muda) e a da Eletropaulo 30/06/2018 anexada
+  (pendencias/eletropaulo_20180630/correcao_proposta.parquet: documental, direito de subscrição pelo preço observado, como no E10); a da
+  Contax 31/12/2019 (pendencias/ff3_conferencias/correcoes_propostas.parquet: documental, saída no ATMP3 da renomeação 1:1 mais o direito
+  LIQO1) substitui a suspensão do E10 da mesma janela.
 Configurações:
 - formacao_v12_trava.json: os insumos da v12 com o painel contábil da v11.2 e as chaves novas desligadas. Serve para a trava contra a
   formação v11.2 (as companhias novas não têm linha no painel v11.2; as diferenças esperadas são só as do D1 na Ambev S.A. e na IMC);
@@ -40,6 +44,7 @@ VISTA = ROOT / "data/research/cotahist_vista_v11_20261004/anos"
 CUTOFF = "2026-10-01"
 BDI_V2 = ["02", "05", "06", "07", "08", "58"]
 RENAME_JUMP = 0.105
+KEY = ["company_id", "formation_date"]
 CORRECTIONS = ROOT / "data/audits/revisao_v11_2_20261005/retornos/correcoes_v11_2.parquet"
 D1_DROPPED_CORRECTIONS = {("BR_CVM_023264", "2014-03-31"): "D1: ABEV3 da Ambev S.A. desde 11/11/2013 (janelas_ticker_v12.csv); sem histórico de liquidez de um ano"
                                                            " na formação de 31/03/2014, a companhia fica sem instrumento e a janela deixa de existir"}
@@ -98,11 +103,28 @@ def corrections():
     if dropped.height != len(D1_DROPPED_CORRECTIONS):
         raise ValueError("correção a retirar pelo D1 ausente")
     out = base.join(keys, on=["company_id", "formation_date"], how="anti")
+    pend = O / "pendencias"
+    e03 = pl.read_parquet(pend / "e03_omissoes/correcoes_propostas.parquet").select(out.columns).cast(out.schema)
+    old = out.join(e03.select(KEY), on=KEY, how="inner")
+    numbers = [c for c in out.columns if c != "evidence"]
+    if old.height != e03.height or not old.select(numbers).sort(KEY).equals(e03.select(numbers).sort(KEY)):
+        raise ValueError("correções do E03 com a fonte primária diferentes das vigentes fora da evidência")
+    out = pl.concat([out.join(e03.select(KEY), on=KEY, how="anti"), e03])
+    elpl = pl.read_parquet(pend / "eletropaulo_20180630/correcao_proposta.parquet").select(out.columns).cast(out.schema)
+    if elpl.height != 1 or out.join(elpl.select(KEY), on=KEY, how="semi").height:
+        raise ValueError("correção da Eletropaulo repetida ou ausente")
+    out = pl.concat([out, elpl])
+    ctax = pl.read_parquet(pend / "ff3_conferencias/correcoes_propostas.parquet").select(out.columns).cast(out.schema)
+    replaced = out.join(ctax.select(KEY), on=KEY, how="inner")
+    if ctax.height != 1 or replaced.height != 1 or replaced["correction_type"][0] != "suspend":
+        raise ValueError("correção da Contax sem a suspensão do E10 a substituir")
+    out = pl.concat([out.join(ctax.select(KEY), on=KEY, how="anti"), ctax]).sort(KEY)
     target = O / "correcoes_retorno_v12.parquet"
     out.write_parquet(target, compression="zstd")
     dropped.select("company_id", "formation_date", "entry", "exit", "provider_symbol", "correction_type", "return", "evidence", "motivo").write_csv(
         O / "correcoes_retiradas_d1.csv")
-    return target, {"v11_2": base.height, "v12": out.height, "retiradas_d1": dropped.height}
+    return target, {"v11_2": base.height, "v12": out.height, "retiradas_d1": dropped.height, "e03_evidencia_trocada": e03.height,
+                    "eletropaulo_20180630": elpl.height, "contax_20191231_suspensao_substituida": ctax.height}
 
 
 def main():

@@ -1,0 +1,58 @@
+{
+ "company_id": "BR_CVM_014176",
+ "formation_date": "2018-06-30",
+ "provider_symbol": "ELPL3.B3",
+ "entrada": "2018-07-02",
+ "saida": "2018-10-01",
+ "status_trava_v12": "adjustment_break_in_window",
+ "decisao": "corrigir (documental, regra E10)",
+ "retorno": -0.33283418851211743,
+ "retorno_sem_direito": -0.3330849478390462,
+ "entry_adjusted": 40.26,
+ "exit_adjusted": 26.86009557050215,
+ "fechamento_saida": 26.85,
+ "valor_direitos_por_acao": 0.01009557050215,
+ "direito": {
+  "ticker": "ELPL1",
+  "isin": "BRELPLD02OR2",
+  "ultimo_pregao": "2018-08-23",
+  "fechamento": 0.05,
+  "pregoes": 16,
+  "negocios": 374
+ },
+ "subscricao": {
+  "proporcao": 0.201911410043,
+  "preco": 45.22,
+  "data_com": "2018-07-31",
+  "data_ex": "2018-08-01",
+  "percentual_b3": 20.1911410043
+ },
+ "condicoes": {
+  "1_direito_negociou_ate_a_saida": true,
+  "2_fora_do_piso": true,
+  "3_proporcao_em_documento_cvm": true,
+  "4_tique_x_proporcao_menor_que_p95": true,
+  "5_sem_outra_quebra": true
+ },
+ "ruido_p95": 0.08366607072905739,
+ "ruido_n": 250,
+ "tick_x_prop_sobre_vespera": 6.938536427594502e-05,
+ "banda_um_tick_pp": 0.005015186538574267,
+ "segmentos_na_janela": [
+  0,
+  1
+ ],
+ "proventos_janela": 0.0,
+ "acoes_por_acao_inicial": 1.0,
+ "entradas": {
+  "data/audits/formacao_v12_20261017/resultado_trava/retornos_formacao.parquet": "492223519b31e8091df29580b100709a0526f26ff9fe00737b4ff85ddfcccac6",
+  "data/audits/formacao_v12_20261017/candidatos/series_b3_formacao_v12.parquet": "4cde0ef7ceacf33aac63503e16e0a2cda858755638c367cdda26504a47463fcd",
+  "data/research/serie_b3_20261002/series_b3.parquet": "5113dbeb3ea11aa1a7880b99486bc78a964028daed730f7c64ab8290ae622246",
+  "data/research/precos_yahoo_20261003/precos.parquet": "294be9d7bdaea24a809414ed7948634de65e5b3616df6db617c752df815f4b99",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2018.parquet": "7aedbed4e5efacf151a624865e0786d91b0d0de253146a1bc74ab3d890d3391c",
+  "data/research/eventos_b3_20261002/respostas/supplement_ELPL.json": "051dd031d09c6487e566801ce09d6229a651d7677efa319f1a9a9b82090cbe15",
+  "data/research/eventos_b3_20261002/respostas/cash_ELPL_1.json": "7e0e7dd50811de914d6275884eeaf5221b5618cc0cafc254ac4c5c36824fb715",
+  "data/audits/revisao_v11_2_20261005/retornos/correcoes_v11_2.parquet": "ed7a959b27ac61d88d3c3792dfd62f91ba158d1c1f58bfaa7852e3721f419c78",
+  "data/audits/formacao_v12_20261017/pendencias/eletropaulo_20180630/fontes/CVM_ELETROPAULO_2018-07-27_Aviso_aumento_capital_outros.pdf": "2050af16e8bd777edbac413ce2fe453e7df29bc331e312127aca232f552ba301"
+ }
+}

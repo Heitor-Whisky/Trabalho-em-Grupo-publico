@@ -1,0 +1,69 @@
+{
+ "esquema_igual_v11_2": true,
+ "esquema_igual_v12": true,
+ "uma_linha": true,
+ "chave_na_v12_como_suspend": true,
+ "recalculo": {
+  "entrada": 8.92,
+  "entrada_volume": 224969.0,
+  "saida": 5.4,
+  "saida_volume": 32564.0,
+  "proporcao_do_texto": 7.3397468716,
+  "direito_ultimo": 0.01,
+  "direito_ultimo_dia": "2020-02-05",
+  "troca_de_codigo": [
+   {
+    "date": "2020-03-20",
+    "ticker": "LIQO3",
+    "isin": "BRLIQOACNOR2",
+    "bdi_code": "07",
+    "close_raw": 4.5
+   },
+   {
+    "date": "2020-03-23",
+    "ticker": "LIQO3",
+    "isin": "BRLIQOACNOR2",
+    "bdi_code": "07",
+    "close_raw": 4.3
+   },
+   {
+    "date": "2020-03-24",
+    "ticker": "ATMP3",
+    "isin": "BRATMPACNOR8",
+    "bdi_code": "07",
+    "close_raw": 4.4
+   },
+   {
+    "date": "2020-03-25",
+    "ticker": "ATMP3",
+    "isin": "BRATMPACNOR8",
+    "bdi_code": "07",
+    "close_raw": 4.6
+   },
+   {
+    "date": "2020-03-26",
+    "ticker": "ATMP3",
+    "isin": "BRATMPACNOR8",
+    "bdi_code": "07",
+    "close_raw": 4.79
+   }
+  ],
+  "retorno": -0.3863904183053811
+ },
+ "retorno_igual": true,
+ "volumes_iguais": true,
+ "retorno_igual_razao": true,
+ "aplicacao": {
+  "status_antes": "suspended_by_review",
+  "return_status": "observed",
+  "return_yahoo_adj": -0.3863904183053811,
+  "return_correction_type": "documental",
+  "technical_available": true,
+  "benchmark_return": -0.3841768362106044,
+  "excess_return": -0.0022135820947767337
+ },
+ "aplicacao_ok": true,
+ "outras_janelas_iguais": true,
+ "chaves_unicas": true,
+ "tudo_ok": true
+}

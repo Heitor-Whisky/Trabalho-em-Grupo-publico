@@ -1,0 +1,162 @@
+{
+  "documentos_classe": 12605,
+  "companhias": 350,
+  "emitidas": {
+    "diferente": 199,
+    "igual": 11472,
+    "sem_documento_nos_dados_abertos": 931,
+    "sem_valor_no_ff3": 3
+  },
+  "tesouraria": {
+    "diferente": 85,
+    "igual": 11586,
+    "sem_documento_nos_dados_abertos": 931,
+    "sem_valor_no_ff3": 3
+  },
+  "por_classe_emitidas": {
+    "ON": {
+      "diferente": 149,
+      "igual": 5711,
+      "sem_documento_nos_dados_abertos": 469,
+      "sem_valor_no_ff3": 2
+    },
+    "PN": {
+      "diferente": 50,
+      "igual": 5761,
+      "sem_documento_nos_dados_abertos": 462,
+      "sem_valor_no_ff3": 1
+    }
+  },
+  "mesma_versao": {
+    "null": 931,
+    "true": 11674
+  },
+  "diferencas": {
+    "ajuste_por_evento_no_ff3": 195,
+    "sem_evento_registrado": 8
+  },
+  "sem_evento_registrado": [
+    {
+      "company_id": "BR_CVM_002437",
+      "classe": "PN",
+      "doc": "152697",
+      "ref": "2025-09-30",
+      "emitidas_ff3": 1879622662.678813,
+      "emitidas_cvm": 280088000.0,
+      "tesouraria_ff3": 7367000.0,
+      "tesouraria_cvm": 7367000.0,
+      "meses": 2
+    },
+    {
+      "company_id": "BR_CVM_014311",
+      "classe": "PN",
+      "doc": "153073",
+      "ref": "2025-09-30",
+      "emitidas_ff3": 1682463291.0,
+      "emitidas_cvm": 1682463291.0,
+      "tesouraria_ff3": 0.0,
+      "tesouraria_cvm": 7352900.0,
+      "meses": 2
+    },
+    {
+      "company_id": "BR_CVM_014460",
+      "classe": "PN",
+      "doc": "153167",
+      "ref": "2025-09-30",
+      "emitidas_ff3": 72799999.99871999,
+      "emitidas_cvm": 0.0,
+      "tesouraria_ff3": 0.0,
+      "tesouraria_cvm": 0.0,
+      "meses": 2
+    },
+    {
+      "company_id": "BR_CVM_014460",
+      "classe": "PN",
+      "doc": "155491",
+      "ref": "2025-12-31",
+      "emitidas_ff3": 72799999.99871999,
+      "emitidas_cvm": 0.0,
+      "tesouraria_ff3": 0.0,
+      "tesouraria_cvm": 0.0,
+      "meses": 2
+    },
+    {
+      "company_id": "BR_CVM_017671",
+      "classe": "ON",
+      "doc": "97896",
+      "ref": "2020-09-30",
+      "emitidas_ff3": 1690985000.0,
+      "emitidas_cvm": 571644000.0,
+      "tesouraria_ff3": 2291000.0,
+      "tesouraria_cvm": 2290000.0,
+      "meses": 3
+    },
+    {
+      "company_id": "BR_CVM_019739",
+      "classe": "PN",
+      "doc": "153247",
+      "ref": "2025-09-30",
+      "emitidas_ff3": 41638624.99997681,
+      "emitidas_cvm": 0.0,
+      "tesouraria_ff3": 0.0,
+      "tesouraria_cvm": 0.0,
+      "meses": 2
+    },
+    {
+      "company_id": "BR_CVM_025275",
+      "classe": "ON",
+      "doc": "96111",
+      "ref": "2020-06-30",
+      "emitidas_ff3": 1259892934.0,
+      "emitidas_cvm": 1259892934.0,
+      "tesouraria_ff3": 22402.0,
+      "tesouraria_cvm": 0.0,
+      "meses": 3
+    },
+    {
+      "company_id": "BR_CVM_026077",
+      "classe": "ON",
+      "doc": "110066",
+      "ref": "2021-09-30",
+      "emitidas_ff3": 281647138.0,
+      "emitidas_cvm": 281647138.0,
+      "tesouraria_ff3": 1989.0,
+      "tesouraria_cvm": 0.0,
+      "meses": 1
+    }
+  ],
+  "diferentes_na_mesma_versao": 203,
+  "meses_afetados_por_diferenca": 457,
+  "arquivos": {
+    "dfp_2020": "data\\raw\\cvm\\dfp\\dfp_cia_aberta_2020.zip",
+    "dfp_2021": "data\\research\\round3\\raw\\dfp_cia_aberta_2021.zip",
+    "dfp_2022": "data\\research\\round3\\raw\\dfp_cia_aberta_2022.zip",
+    "dfp_2023": "data\\raw\\cvm\\dfp\\dfp_cia_aberta_2023.zip",
+    "dfp_2024": "data\\research\\round3\\raw\\dfp_cia_aberta_2024.zip",
+    "dfp_2025": "data\\research\\round3\\raw\\dfp_cia_aberta_2025.zip",
+    "itr_2020": "data\\raw\\cvm\\itr\\itr_cia_aberta_2020.zip",
+    "itr_2021": "data\\research\\round3\\raw\\itr_cia_aberta_2021.zip",
+    "itr_2022": "data\\research\\round3\\raw\\itr_cia_aberta_2022.zip",
+    "itr_2023": "data\\raw\\cvm\\itr\\itr_cia_aberta_2023.zip",
+    "itr_2024": "data\\research\\round3\\raw\\itr_cia_aberta_2024.zip",
+    "itr_2025": "data\\research\\round3\\raw\\itr_cia_aberta_2025.zip",
+    "itr_2026": "data\\raw\\cvm\\itr\\itr_cia_aberta_2026.zip"
+  },
+  "inputs": {
+    "data\\research\\ff3_capitalizacao_20261016\\capitalizacao_documental_contemporanea.parquet": "e2ffad9d9a31dd373e7f7252e1a1bfffd4d0877b5ea0727c46263a604f976d0e",
+    "data\\raw\\cvm\\dfp\\dfp_cia_aberta_2020.zip": "8fb97d1887aed1e1e2d85e54cb133baf9f65b9f46f60fa8720f09c1f7a74362e",
+    "data\\research\\round3\\raw\\dfp_cia_aberta_2021.zip": "64b8693b709538a0357c5179ae02231cb380d0000956ee57a873a21d4efda2e4",
+    "data\\research\\round3\\raw\\dfp_cia_aberta_2022.zip": "0938723d8459507c8d31ce84cdc958b175ea019249d437145975f2bd22543932",
+    "data\\raw\\cvm\\dfp\\dfp_cia_aberta_2023.zip": "d7ecbeb48b132d9e7480236d410d3587f4bd15efdf738e0b857647e178d3a261",
+    "data\\research\\round3\\raw\\dfp_cia_aberta_2024.zip": "0dd854dc8766f0c6d13d876316e3583a14779388c3ba214e276b057cef43f0bb",
+    "data\\research\\round3\\raw\\dfp_cia_aberta_2025.zip": "37b26bb7ee8354f3f25abb66ae00a75bc98115cce5c5dcf6decce0990b1e520e",
+    "data\\raw\\cvm\\itr\\itr_cia_aberta_2020.zip": "4ca11b431eb21aa98f813a3c18086ca600f234f5eb0dcec0c51a8641fccbca0a",
+    "data\\research\\round3\\raw\\itr_cia_aberta_2021.zip": "c8723d5ccd4a6e99e9bc1566f2a558139cee1c2d96e4b940c4bcbedcb46a173a",
+    "data\\research\\round3\\raw\\itr_cia_aberta_2022.zip": "f12fabc4842f57f894e339f0e8d8d7a7d5beffecff3cc752b1fdf2d2028ba604",
+    "data\\raw\\cvm\\itr\\itr_cia_aberta_2023.zip": "44e00d81aba47d2a4872f88811d8724d987c91a9e497fc177ba2ba5f3a24abcf",
+    "data\\research\\round3\\raw\\itr_cia_aberta_2024.zip": "5082a00a99a2779e2d61e5bfc6c70393d4c6b321468bd54843b71be90b627719",
+    "data\\research\\round3\\raw\\itr_cia_aberta_2025.zip": "1eecb6aeccf0333bd8cdf67ea98ee23a4f484dc772b4eed2ccbf12e517b36386",
+    "data\\raw\\cvm\\itr\\itr_cia_aberta_2026.zip": "8d055a5ab316a47dba67d306ab4742b643810b14beb783192c3ed5edb329c23b"
+  },
+  "code_sha256": "05a1afeb5bf8a1aecf1c0e5fe63be07d18369a57882ec1bbcff03af6230ec318"
+}
