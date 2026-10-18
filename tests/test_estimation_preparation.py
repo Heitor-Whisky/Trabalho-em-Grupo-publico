@@ -276,3 +276,19 @@ def test_exclusion_flag_values_and_column_lists(inputs):
     audit,s,_=prepare_frame(d,m,{**cfg,'exclusion_flags':[flag]})
     assert len(s)==6 and set(audit.index[audit.primary_exclusion.eq('accepted_series')])=={0,3}
     with pytest.raises(ValueError,match='repetidos'):prepare_frame(d,m,{**cfg,'exclusion_flags':[flag,flag]})
+
+
+def test_v13_labels_split_the_liquidity_step_by_cause_with_the_same_rows(inputs):
+    d,m,cfg=inputs
+    d['selection_reason']='on_selected'
+    d.loc[0,'selection_reason']='no_yahoo_series';d.loc[0,'presence']=np.nan;d.loc[0,'calculable']=False
+    d.loc[1,'full_history']=False
+    d.loc[2,'presence']=.5
+    d.loc[3,'selection_reason']='no_listed_candidate'
+    d['window_end']=pd.to_datetime(d.knowledge_date)-pd.Timedelta(days=1);d.loc[3,'window_end']=pd.NaT
+    old,s_old,_=prepare_frame(d,m,cfg)
+    new,s_new,_=prepare_frame(d,m,{**cfg,'diagnostic_labels':'v13'})
+    assert len(s_old)==len(s_new) and old.included_main.equals(new.included_main)
+    assert list(new.primary_exclusion.iloc[:4])==['no_provider_price_series','liquidity_history_incomplete','liquidity_below_threshold','no_listed_candidate']
+    assert old.primary_exclusion.iloc[:3].eq('liquidity_unavailable_or_below_threshold').all()
+    assert old.primary_exclusion.iloc[3]=='invalid_liquidity_timing'

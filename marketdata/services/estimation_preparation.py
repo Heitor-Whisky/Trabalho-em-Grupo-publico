@@ -34,6 +34,10 @@ Optional keys of v12, absent by default (earlier configurations reproduce their 
 Optional key of v12.4, absent by default: diagnostic_labels = "v12.4": the exclusion step no_listed_candidate (no listed instrument in
 the lineage at the date) is split from invalid_liquidity_timing, which it used to be counted as, and endpoint_not_observed says that the
 B3 trades are checked too when the formation uses endpoint_b3_trades. The rows removed are the same; only the labels change.
+diagnostic_labels = "v13" does the same and also splits liquidity_unavailable_or_below_threshold by the formation's selection reason:
+no_provider_price_series (no price series of the instrument at the provider: an unavailable instrument, not an absence of trades),
+liquidity_history_incomplete (the liquidity window is not complete) and liquidity_below_threshold (presence or coverage below the
+minimum, or unknown). Same rows, same order of the steps.
 
 Optional key of v12.3, absent by default: sector_periods = [{"company_id", "start", "end", "sector", "sector_evidence"}], the sector of
 a company over periods of formation dates by the predominance (> 50% of net revenue) of a segment in its statements, for the issuers
@@ -116,10 +120,14 @@ RETURN_SOURCES = {'b3_cotahist_total_return':'B3 COTAHIST close with B3 cash and
                   'documental_reconstruction':'Documented reconstruction: B3 COTAHIST closes and observed value of distributed assets or rights (total return)',
                   'opa_cash_exit':'Cash tender offer (OPA) price paid at delisting, held to the window exit; B3 COTAHIST entry',
                   'documental_code_succession':'Documented code succession inside the window: B3 COTAHIST entry on the old code, exit on the new code times the documented ratio, cash events added'}
-LIQUIDITY_STEPS = {'invalid_liquidity_timing','liquidity_unavailable_or_below_threshold','no_listed_candidate'}
+LIQUIDITY_STEPS = {'invalid_liquidity_timing','liquidity_unavailable_or_below_threshold','no_listed_candidate',
+                   'no_provider_price_series','liquidity_history_incomplete','liquidity_below_threshold'}
 # v12.4 diagnostic_labels: separate "no listed instrument" from a liquidity window dated wrongly, and say what the endpoint test checks
 V12_4_LABELS = {'no_listed_candidate':'Nenhum instrumento listado elegível na data (a linhagem da companhia não tem candidato válido); não é data de liquidez inválida',
                 'endpoint_not_observed':'Negociação não observada em pelo menos um extremo, nem no provedor nem na B3 quando a formação usa endpoint_b3_trades'}
+V13_LABELS = {'no_provider_price_series':'Instrumento sem série de preços no provedor na data (instrumento indisponível; não é ausência de negócios)',
+              'liquidity_history_incomplete':'Janela de liquidez incompleta (histórico do instrumento menor que a janela exigida)',
+              'liquidity_below_threshold':'Presença ou cobertura de liquidez abaixo do mínimo, ou desconhecida'}
 MATURITY_STEP = 'insufficient_prior_history'
 MATURITY_BASES = {'usable_rows','formation_eligible'}
 GROWTH_DEFAULTS = dict(current='revenue_ytd_same_doc',prior='revenue_ytd_same_doc_prior_year',growth='revenue_ytd_yoy_same_doc',assets='assets',
@@ -521,7 +529,8 @@ def prepare_frame(panel, metadata, cfg):
         for column in ([flag['column']] if isinstance(flag['column'],str) else flag['column']):
             if column not in d:raise ValueError('Coluna de exclusão ausente no painel: '+column)
     if len(set(f['code'] for f in flags))!=len(flags):raise ValueError('Códigos de exclusão repetidos')
-    labels={**LABELS,**(V12_4_LABELS if cfg.get('diagnostic_labels')=='v12.4' else {}),**{f['code']:f['explanation'] for f in flags}}
+    labels={**LABELS,**(V12_4_LABELS if cfg.get('diagnostic_labels') in ('v12.4','v13') else {}),**(V13_LABELS if cfg.get('diagnostic_labels')=='v13' else {}),
+            **{f['code']:f['explanation'] for f in flags}}
     def flagged(flag):
         hit=pd.Series(False,index=d.index)
         for column in ([flag['column']] if isinstance(flag['column'],str) else flag['column']):
@@ -545,12 +554,19 @@ def prepare_frame(panel, metadata, cfg):
     bad=pd.Series(False,index=d.index);bad.loc[candidates.index]=candidates.duplicated(['company_id','signal_period'],keep='first')
     apply('another_signal_in_quarter',bad)
     apply('stale_statement',stale)
-    if cfg.get('diagnostic_labels')=='v12.4' and 'selection_reason' in d:  # v12.4: same rows, the right label
+    if cfg.get('diagnostic_labels') in ('v12.4','v13') and 'selection_reason' in d:  # v12.4: same rows, the right label
         unlisted=d.selection_reason.eq('no_listed_candidate').fillna(False)
         apply('no_listed_candidate',unlisted)
         if 'window_end' in d:apply('invalid_liquidity_timing',~unlisted&(_date(d.window_end).isna()|_date(d.window_end).ge(d.signal_date)))
     elif 'window_end' in d:apply('invalid_liquidity_timing',_date(d.window_end).isna()|_date(d.window_end).ge(d.signal_date))
-    apply('liquidity_unavailable_or_below_threshold',liquidity)
+    if cfg.get('diagnostic_labels')=='v13':  # v13: the liquidity step by its cause (same rows)
+        reason=d.selection_reason if 'selection_reason' in d else pd.Series(None,index=d.index,dtype=object)
+        unavailable=liquidity&reason.eq('no_yahoo_series').fillna(False)
+        incomplete=liquidity&~unavailable&~d.full_history.eq(True)
+        apply('no_provider_price_series',unavailable)
+        apply('liquidity_history_incomplete',incomplete)
+        apply('liquidity_below_threshold',liquidity&~unavailable&~incomplete)
+    else:apply('liquidity_unavailable_or_below_threshold',liquidity)
     if f'return_suspension_{h}m' in d:apply('return_suspended',d[f'return_suspension_{h}m'].notna())
     apply('instrument_or_return_unavailable',~d.return_available)
     if bench and bench.get('require'):apply('benchmark_unavailable',~d.benchmark_available)

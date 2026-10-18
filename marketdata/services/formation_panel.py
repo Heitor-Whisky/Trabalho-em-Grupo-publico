@@ -875,8 +875,14 @@ def execute(config_path):
             if "liquidity_successions" not in inputs:
                 raise ValueError("market_signals.signal_successions requer inputs.liquidity_successions")
             signal_successions = pl.read_csv(inputs["liquidity_successions"], infer_schema_length=0)
+        signal_trades = None
+        if (cfg["market_signals"] or {}).get("signal_b3_trades"):  # v13: B3 trades also prove the monthly bars of momentum and betas
+            if "liquidity_volumes" not in inputs:
+                raise ValueError("market_signals.signal_b3_trades requer inputs.liquidity_volumes")
+            signal_trades = pl.read_parquet(inputs["liquidity_volumes"], columns=["provider_symbol", "date", "quantity"]).filter(
+                pl.col("quantity") > 0).select("provider_symbol", "date")
         merged = add_market_signals(merged, extras["prices"], load_factors(inputs["market_factors"]), capitalization, cfg["market_signals"],
-                                    reference=reference, successions=signal_successions)
+                                    reference=reference, successions=signal_successions, trades=signal_trades)
     final = out
     out = begin_output(final)  # written in <out>.partial, published at the end (one rerun rule for every command)
     merged.write_parquet(out / "painel_formacao.parquet", compression="zstd")

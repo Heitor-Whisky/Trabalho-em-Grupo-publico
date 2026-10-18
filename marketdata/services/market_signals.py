@@ -36,6 +36,10 @@ window's whole return, known only at its exit; with the key, a formation uses on
 Optional v12.4 key of the market_signals block, false by default: ``signal_successions`` (with the formation's
 ``inputs.liquidity_successions``): the predecessor's monthly returns enter the successor's betas before the succession (splice_successions);
 column ``beta_months_predecessor``. Momentum is unchanged (it would need a price bridge across the conversion).
+Optional v13 key of the market_signals block, false by default: ``signal_b3_trades`` (with the formation's ``inputs.liquidity_volumes``):
+a bar counts as traded with positive provider volume or a B3 trade of the same symbol in the session (COTAHIST quantity > 0), as the
+ends of the return window with ``endpoint_b3_trades``. The provider's volume, adjusted for later reverse splits, rounds to zero in whole
+years of some symbols (PDG Realty 2011-2016), which left their monthly series empty; the price is still the provider's adjusted close.
 Columns added only with the option: ``mom_adjustment`` (b3_mensal, janela_corrigida, restrito or null), ``beta_months_replaced``,
 ``beta_months_excluded`` and ``signal_adjusted`` (any of the above). The factor-adjusted returns follow the new betas.
 """
@@ -77,10 +81,16 @@ def factor_span(frame, factors, start, end, prefix, exact=True):
     return out.sort("_r").drop([c for c in out.columns if c.startswith("_c_") or c.startswith("_d_")] + ["_r", "_rm"])
 
 
-def monthly_prices(prices, symbols):
-    """Last traded bar of each calendar month per symbol: provider_symbol, month (first day), date, adjusted_close, segment."""
-    p = prices.filter(pl.col("provider_symbol").is_in(sorted(symbols)) & (pl.col("volume") > 0) & pl.col("adjusted_close").is_not_null()
-                      & (pl.col("adjusted_close") > 0))
+def monthly_prices(prices, symbols, trades=None):
+    """Last traded bar of each calendar month per symbol: provider_symbol, month (first day), date, adjusted_close, segment.
+    ``trades`` (v13 signal_b3_trades): sessions with a B3 trade of the symbol (provider_symbol, date), also counted as traded."""
+    p = prices.filter(pl.col("provider_symbol").is_in(sorted(symbols)))
+    traded = pl.col("volume") > 0
+    if trades is not None:
+        t = trades.select("provider_symbol", pl.col("date").cast(p.schema["date"])).unique().with_columns(pl.lit(True).alias("_b3_trade"))
+        p = p.join(t, on=["provider_symbol", "date"], how="left")
+        traded = traded.fill_null(False) | pl.col("_b3_trade").fill_null(False)
+    p = p.filter(traded & pl.col("adjusted_close").is_not_null() & (pl.col("adjusted_close") > 0))
     seg = pl.col("adjustment_segment") if "adjustment_segment" in p.columns else pl.lit(0)
     p = p.select("provider_symbol", "date", "adjusted_close", seg.cast(pl.Int64).alias("segment"))
     return (p.with_columns(pl.col("date").dt.truncate("1mo").alias("month")).sort("provider_symbol", "date")
@@ -319,7 +329,7 @@ def factor_adjusted(formation, betas, factors):
 EVENT_COLUMNS = ["mom_adjustment", "beta_months_replaced", "beta_months_excluded", "signal_adjusted"]
 
 
-def add_market_signals(merged, prices, factors, capitalization, options=None, reference=None, successions=None):
+def add_market_signals(merged, prices, factors, capitalization, options=None, reference=None, successions=None, trades=None):
     """The signals above joined to the formation panel (one row per KEY, nothing else changes). ``reference`` (v12.2): B3 series prices
     for ``options["event_corrections"]``."""
     options = options or {}
@@ -329,7 +339,9 @@ def add_market_signals(merged, prices, factors, capitalization, options=None, re
         symbols |= set(successions["predecessor_symbol"].to_list())
     else:
         successions = None
-    monthly = monthly_prices(prices, symbols)
+    if options.get("signal_b3_trades") and trades is None:
+        raise ValueError("market_signals.signal_b3_trades requer os negócios da B3 (inputs.liquidity_volumes)")
+    monthly = monthly_prices(prices, symbols, trades if options.get("signal_b3_trades") else None)
     event = options.get("event_corrections")
     corrections = None
     if event is not None:

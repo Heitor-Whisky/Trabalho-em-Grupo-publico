@@ -109,3 +109,23 @@ def test_market_value_must_be_known_at_formation_and_rows_unchanged(tmp_path):
         ms.add_market_signals(formation(date(2020, 6, 30)), prices_from(f, 1.0), f, bad)
     with pytest.raises(ValueError, match="já existem"):
         ms.add_market_signals(formation(date(2020, 6, 30)).with_columns(pl.lit(1.0).alias("beta_capm")), prices_from(f, 1.0), f, CAP)
+
+
+def test_b3_trades_prove_the_monthly_bars_only_with_signal_b3_trades(tmp_path):
+    """v13: provider volume rounded to zero (later reverse splits) leaves the monthly series empty; a B3 trade proves the bar."""
+    f = factors(tmp_path / "f.csv")
+    p = prices_from(f, beta=1.2).with_columns(pl.lit(0.0).alias("volume"))
+    fd = date(2020, 6, 30)
+    row = formation(fd, entry=date(2020, 7, 1), exit=date(2020, 9, 30))
+    off = ms.add_market_signals(row, p, f, CAP).row(0, named=True)
+    assert off["mom_12_1"] is None and off["beta_months"] == 0
+    trades = p.select("provider_symbol", "date")
+    on = ms.add_market_signals(row, p, f, CAP, {"signal_b3_trades": True}, trades=trades).row(0, named=True)
+    ref = ms.add_market_signals(row, prices_from(f, beta=1.2), f, CAP).row(0, named=True)
+    assert on["mom_12_1"] == pytest.approx(ref["mom_12_1"]) and on["beta_months"] == 60 and on["beta_capm"] == pytest.approx(ref["beta_capm"])
+    # a month whose only B3 trade is missing keeps no bar: the B3 does not invent trades
+    sparse = trades.filter(~((pl.col("date").dt.year() == 2019) & (pl.col("date").dt.month() == 6)))
+    gap = ms.add_market_signals(row, p, f, CAP, {"signal_b3_trades": True}, trades=sparse).row(0, named=True)
+    assert gap["mom_12_1"] is None
+    with pytest.raises(ValueError):
+        ms.add_market_signals(row, p, f, CAP, {"signal_b3_trades": True})

@@ -26,6 +26,17 @@ def cash_flow_family(statement, code):
     return "DFC" if statement in CASH_FLOW_METHODS and code in CASH_FLOW_TOTALS else statement
 
 
+def method_invariance_for(setting, company_id, consolidated, allow_individual_fallback=False):
+    """The stage key for one engine: true/false, or {"exclude": [{"company_id", "consolidated"}, ...]} with the scopes in which the
+    company published some window under both methods with different totals (the methods are then not shown to be equivalent and
+    the totals stay separated by method, as without the key). An excluded individual scope also excludes an engine that may fall
+    back to it."""
+    if isinstance(setting, dict):
+        scopes = {bool(consolidated)} | ({False} if allow_individual_fallback else set())
+        return not any(e["company_id"] == company_id and bool(e["consolidated"]) in scopes for e in setting.get("exclude", []))
+    return bool(setting)
+
+
 def method_invariant_mapping(mapping, enabled_flag):
     """True for a flow mapping of one cash-flow total read from the DFC statements, when the stage key is on."""
     return bool(enabled_flag and mapping.get("kind") == "flow" and mapping.get("code") in CASH_FLOW_TOTALS
@@ -80,7 +91,8 @@ class KnowledgeQuarters:
     """
     def __init__(self, rows, documents, observation, consolidated=True, tolerance="0.01", breaks=(), precision_evidence=None, documentary_evidence=None, comparability_policy=None, allow_individual_fallback=False, scope_policy=None, method_invariant=False):
         self.cutoff = observation["filing_date"]
-        self.method_invariant = bool(method_invariant)  # v13: cash-flow totals comparable across DFC_MI and DFC_MD
+        # v13: cash-flow totals comparable across DFC_MI and DFC_MD (except in the excluded company scopes)
+        self.method_invariant = method_invariance_for(method_invariant, observation.get("company_id"), consolidated, allow_individual_fallback)
         # As-restated variant: no document is pinned to the observation; at a
         # fixed snapshot cutoff the newest filing of each exact window wins,
         # including comparatives restated in later filings.

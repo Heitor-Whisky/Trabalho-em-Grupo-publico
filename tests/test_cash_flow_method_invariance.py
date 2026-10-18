@@ -39,3 +39,12 @@ def test_annual_by_direct_method_and_quarters_by_indirect_method():
     assert {"incompatible_account_regime_currency_scale_or_method", "incompatible_comparative_accounting_basis"} <= old.reasons
     assert new.reasons == baseline.reasons and new.calculation["component_values"] == ["100", "30", "20"]
     assert engine(True).reported(CFO, "2022-01-01", "2022-12-31").signatures == {("DFC", "6.01", "Defined total", True, "REAL", "MIL")}
+
+
+def test_excluded_company_scopes_keep_the_methods_separated():
+    from marketdata.analytics.knowledge_quarters import method_invariance_for
+    setting = {"exclude": [{"company_id": "X", "consolidated": True}, {"company_id": "Y", "consolidated": False}]}
+    assert method_invariance_for(True, "X", True) and not method_invariance_for(False, "X", True)
+    assert not method_invariance_for(setting, "X", True) and method_invariance_for(setting, "X", False)
+    assert method_invariance_for(setting, "Y", True) and not method_invariance_for(setting, "Y", True, allow_individual_fallback=True)
+    assert method_invariance_for(setting, "Z", True)
