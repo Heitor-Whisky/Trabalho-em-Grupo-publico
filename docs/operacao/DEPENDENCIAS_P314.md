@@ -37,3 +37,7 @@ O plano e o recibo da instalação (`.test_runs/p314_conflicts_plan.json` e `.te
 ## Uso
 
 Siga os comandos de instalação e atualização no [README](../../README.md#instalação-e-execução). A configuração local do VS Code indica o P314 como interpretador padrão; uma seleção explícita anterior no editor pode exigir **Python: Select Interpreter**. O inicializador já estava configurado para o P314 e foi preservado.
+
+## MKL
+
+Neste ambiente, o numpy com MKL aborta no `lstsq` (Windows fatal 0xc06d007f, código de saída 127) quando o MKL usa várias threads. Defina `MKL_THREADING_LAYER=sequential` antes da suíte de testes, das estimações (`estimar*.py`, `comparar_mesma_amostra*.py`) e das rodadas; o CI (`.github/workflows/testes.yml`) e as tarefas da interface (`marketdata.services.job_runner`) já a definem.

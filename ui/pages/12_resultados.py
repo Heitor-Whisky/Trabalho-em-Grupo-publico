@@ -6,9 +6,17 @@ from ui.utils.delivery import didactic_base, estimation_folders, read_json
 
 MODELS = {"mqo_efeito_data": "MQO com efeito de data", "efeitos_fixos_companhia_data": "Efeitos fixos de empresa e data", "fama_macbeth": "Fama-MacBeth",
           "mqo_agrupado": "MQO agrupado", "efeitos_fixos": "Efeitos fixos"}
-SETS = {"basico": "básico", "ampliado": "ampliado"}
-DEPENDENT = {"retorno": "retorno de 3 meses", "excesso_ibov": "excesso sobre o Ibovespa"}
-SAMPLES = {"completa": "amostra completa", "sem_novas_v11": "sem as companhias novas da v11"}
+SETS = {"basico": "básico", "ampliado": "ampliado", "mercado": "mercado (ampliado + ln ME, B/M, momento e beta)"}
+DEPENDENT = {"retorno": "retorno de 3 meses", "excesso_ibov": "excesso sobre o Ibovespa", "capm": "retorno ajustado pelo CAPM",
+             "ff3": "retorno ajustado por Fama-French 3"}
+SAMPLES = {"completa": "amostra completa", "sem_novas_v11": "sem as companhias novas da v11", "sem_novas_v12": "sem as companhias novas da v12",
+           "sem_sinal_mercado_ajustado": "sem os sinais de mercado ajustados (v12.2)", "sem_capitalizacao_pos_documento": "sem capitalização posterior ao documento (v12.2)",
+           "sem_preco_abaixo_1": "sem papéis abaixo de R$ 1 (v12.3)", "sem_direitos_economicos": "sem as ON pela razão de direitos econômicos (v12.3)",
+           "sem_capitalizacao_corrigida": "sem as quantidades corrigidas (v12.3)"}
+WINSOR = {"1_99": "1%/99% por data (principal)", "2_5_97_5": "2,5%/97,5% por data (robustez)"}
+VARIANTS = {"base": "base", "mesmas_linhas_mercado": "básico e ampliado nas linhas do conjunto mercado", "bm_com_pl_negativo": "B/M com patrimônio negativo (regra da v12.2)",
+            "convencao_ff3": "ON ao preço da PN (convenção do FF3)", "limiar_3pp": "reconstrução pela B3 com 3 pp", "limiar_5pp_recalculado": "reconstrução pela B3 com 5 pp (recalculada)",
+            "limiar_10pp": "reconstrução pela B3 com 10 pp"}
 APPLICATION = {"so_teste": "só no teste", "treino_e_teste": "no treino e no teste"}
 
 
@@ -40,6 +48,11 @@ with inside_tab:
     if frame is None:
         st.info("Resultados da estimação não encontrados (estimar.py da pasta data/audits/estimacao_*).")
     else:
+        c4, c5 = st.columns(2)
+        with c4:
+            frame = pick(frame, "winsorizacao", WINSOR, "res_in_winsor", "Winsorização")  # v12.3: dimensões de robustez
+        with c5:
+            frame = pick(frame, "variante", VARIANTS, "res_in_variant", "Variante")
         c1, c2, c3 = st.columns(3)
         with c1:
             frame = pick(frame, "amostra", SAMPLES, "res_in_sample", "Amostra")
@@ -55,6 +68,11 @@ with outside_tab:
     if frame is None:
         st.info("Resultados fora da amostra não encontrados.")
     else:
+        c4, c5 = st.columns(2)
+        with c4:
+            frame = pick(frame, "winsorizacao", WINSOR, "res_out_winsor", "Winsorização")
+        with c5:
+            frame = pick(frame, "variante", VARIANTS, "res_out_variant", "Variante")
         c1, c2 = st.columns(2)
         with c1:
             frame = pick(frame, "amostra", SAMPLES, "res_out_sample", "Amostra")

@@ -42,7 +42,9 @@ A GUI também pode ser iniciada com:
 & $projectPython -m streamlit run ui/app.py --server.address 127.0.0.1
 ```
 
-Validação desta atualização: **709 testes aprovados**. Veja as [versões e verificações do ambiente P314](docs/operacao/DEPENDENCIAS_P314.md).
+Validação da atualização de dependências: **709 testes aprovados** naquela data; em 18/10/2026 (v12.3), a suíte completa tinha **1.014 testes aprovados** e 4 pulados, e as travas lentas (`MARKETDATA_RUN_SLOW=1`) passaram. Veja as [versões e verificações do ambiente P314](docs/operacao/DEPENDENCIAS_P314.md).
+
+**Neste computador, defina `MKL_THREADING_LAYER=sequential`** antes da suíte, das estimações e das rodadas (`$env:MKL_THREADING_LAYER = "sequential"`). Sem ela, o `lstsq` do numpy aborta (Windows fatal 0xc06d007f, código 127). O CI e as tarefas da interface já a definem.
 
 ## Configuração
 

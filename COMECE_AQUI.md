@@ -2,7 +2,14 @@
 
 ## Quero iniciar os exercícios de regressão em painel
 
-**Base atual: [base v12.2 para Gretl](data/exports/mestrado_didatico_v12_2_20261017/base_gretl.csv)** ([LEIA_ME da v12.2](data/exports/mestrado_didatico_v12_2_20261017/LEIA_ME_BASE_DIDATICA_V12_2.md)).
+**Base atual: [base v12.3 para Gretl](data/exports/mestrado_didatico_v12_3_20261018/base_gretl.csv)** ([LEIA_ME da v12.3](data/exports/mestrado_didatico_v12_3_20261018/LEIA_ME_BASE_DIDATICA_V12_3.md)).
+- **v12.3 (18/10/2026):** as mesmas 9.317 observações da v12.2, com o núcleo básico e ampliado idêntico (salvo o setor de 6 companhias reclassificadas).
+  - Correções necessárias: erros de quantidade de ações na capitalização do FF3, corrigidos com evidência ou restritos.
+  - Escolhas do pesquisador: B/M nulo com patrimônio <= 0, ON de Gol, Azul e Track & Field pela razão de direitos econômicos e setor por predominância dos "Sem Setor Principal". O conjunto mercado tem 8.005 linhas.
+  - Robustez: winsorização 2,5%/97,5%, sem papéis abaixo de R$ 1, mesmas linhas do mercado e limiares de 3 e 10 pp ([estimação v12.3](data/audits/estimacao_v12_3_20261018)).
+  - Planilha: [BASE_ESTUDO_MESTRADO_v12_3.xlsx](BASE_ESTUDO_MESTRADO_v12_3.xlsx).
+
+Base v12.2 (a anterior): [base v12.2 para Gretl](data/exports/mestrado_didatico_v12_2_20261017/base_gretl.csv) ([LEIA_ME da v12.2](data/exports/mestrado_didatico_v12_2_20261017/LEIA_ME_BASE_DIDATICA_V12_2.md)).
 - **v12.2 (18/10/2026):** as mesmas 9.317 observações da v12.1, com o núcleo básico e ampliado idêntico.
   - Mudanças: as correções de eventos no momento e nos betas, a capitalização da Copel corrigida e a contagem ex ante do histórico (`prior_eligible_formations`).
   - Planilha: [BASE_ESTUDO_MESTRADO_v12_2.xlsx](BASE_ESTUDO_MESTRADO_v12_2.xlsx).
@@ -76,9 +83,9 @@ Abra `abrir_interface.cmd`. A página inicial, **Entrega atual**, lê o catálog
 
 Painel anterior: [v11.2](data/exports/v11_2_20261005/LEIA_ME_V11_2.md). É o painel v11 mais a Smiles S.A. original: 18.591 observações de 369 companhias. As 368 da v11 saem idênticas. Excel: [PAINEL_FUNDAMENTOS_MESTRADO_v11_2.xlsx](PAINEL_FUNDAMENTOS_MESTRADO_v11_2.xlsx), aba Painel.
 
-Painel anterior: a [v11](data/exports/v11_20261004/LEIA_ME_V11.md). É a v10g refeita numa rodada contábil única com as correções da revisão v11, mais 33 companhias: 18.572 observações de 368 companhias. Nas chaves da v10g, só mudam os campos da política de escopo e os valores de 17 companhias com mudança documentada. Para consultar no Excel, **abra [PAINEL_FUNDAMENTOS_MESTRADO_v11.xlsx](PAINEL_FUNDAMENTOS_MESTRADO_v11.xlsx) e use a aba Painel**.
+Painel anterior: a [v11](data/exports/v11_20261004/LEIA_ME_V11.md). É a v10g refeita numa rodada contábil única com as correções da revisão v11, mais 33 companhias: 18.572 observações de 368 companhias. Nas chaves da v10g, só mudam os campos da política de escopo e os valores de 17 companhias com mudança documentada. O Excel da v11 saiu na [limpeza de 16/10/2026](data/maintenance/limpeza_20261016/LEIA_ME.md); o painel continua em Parquet e o Excel pode ser refeito com `python -m marketdata.exporting.documented data/exports/v11_20261004/exportacao_documentada.json`.
 
-Painel anterior: a [v10g](data/exports/v10g_20261003/LEIA_ME_V10G.md). É a v10f mais as 58 companhias recuperadas na [round14](data/research/round14/LEIA_ME.md): 17.801 observações de 335 companhias, 3.236 delas novas. Todas as colunas das 14.565 observações das 277 são idênticas às da v10f. As recuperadas não têm mapeamentos contábeis curados, e os controles contábeis delas são os automáticos. Para consultar no Excel, **abra [PAINEL_FUNDAMENTOS_MESTRADO_v10g.xlsx](PAINEL_FUNDAMENTOS_MESTRADO_v10g.xlsx) e use a aba Painel**; o da v10f continua disponível.
+Painel anterior: a [v10g](data/exports/v10g_20261003/LEIA_ME_V10G.md). É a v10f mais as 58 companhias recuperadas na [round14](data/research/round14/LEIA_ME.md): 17.801 observações de 335 companhias, 3.236 delas novas. Todas as colunas das 14.565 observações das 277 são idênticas às da v10f. As recuperadas não têm mapeamentos contábeis curados, e os controles contábeis delas são os automáticos. O Excel da v10g saiu na [limpeza de 16/10/2026](data/maintenance/limpeza_20261016/LEIA_ME.md); o painel continua em Parquet e o Excel pode ser refeito pela configuração de exportação da pasta.
 
 Painel anterior: a v10f, que é a v10d com os ITR de 2026 (14.565 observações de 277 companhias; os valores point-in-time até 2025 são idênticos aos da v10d). Veja o [LEIA_ME da v10f](data/exports/v10f_20261002/LEIA_ME_V10F.md).
 

@@ -1,9 +1,11 @@
-# Entrega atual — v12 (painel) e v12.2 (formação e base)
+# Entrega atual — v12 (painel) e v12.3 (formação e base)
 
-A base vigente é a [v12.2](../../data/exports/mestrado_didatico_v12_2_20261017/LEIA_ME_BASE_DIDATICA_V12_2.md), revista pela [auditoria independente da v12.1](../../data/audits/auditoria_independente_v12_1_20261017/RELATORIO_AUDITORIA_V12_1.md).
-- Tem as mesmas 9.317 observações e o núcleo básico e ampliado idêntico ao da v12.1.
-- O momento e os betas passam a usar as correções de eventos, e a capitalização da Copel em 03/2026 é corrigida; o conjunto mercado tem 8.530 linhas.
-- A planilha é a [BASE_ESTUDO_MESTRADO_v12_2.xlsx](../../BASE_ESTUDO_MESTRADO_v12_2.xlsx).
+A base vigente é a [v12.3](../../data/exports/mestrado_didatico_v12_3_20261018/LEIA_ME_BASE_DIDATICA_V12_3.md), que aplica as correções da auditoria geral de 18/10/2026 ([formação v12.3](../../data/audits/formacao_v12_3_20261018/LEIA_ME.md)).
+- Tem as mesmas 9.317 observações e o núcleo básico e ampliado idêntico ao da v12.2; só o setor de 6 companhias muda, pela regra de predominância.
+- A capitalização do FF3 tem os erros de quantidade corrigidos ou restritos com evidência. O B/M é nulo com patrimônio <= 0, e as ON de Gol, Azul e Track & Field seguem a razão de direitos econômicos. O conjunto mercado tem 8.005 linhas.
+- A planilha é a [BASE_ESTUDO_MESTRADO_v12_3.xlsx](../../BASE_ESTUDO_MESTRADO_v12_3.xlsx), e a estimação está em [estimacao_v12_3](../../data/audits/estimacao_v12_3_20261018). O atalho `ABRIR_EXCEL.cmd` abre o Excel do painel v12 e essa planilha.
+
+A base v12.2 continua disponível: [v12.2](../../data/exports/mestrado_didatico_v12_2_20261017/LEIA_ME_BASE_DIDATICA_V12_2.md), revista pela [auditoria independente da v12.1](../../data/audits/auditoria_independente_v12_1_20261017/RELATORIO_AUDITORIA_V12_1.md). Tem o momento e os betas com as correções de eventos e a capitalização da Copel em 03/2026 corrigida; o conjunto mercado tinha 8.530 linhas; planilha [BASE_ESTUDO_MESTRADO_v12_2.xlsx](../../BASE_ESTUDO_MESTRADO_v12_2.xlsx).
 
 A base anterior, que continua disponível, é a [v12.1](../../data/exports/mestrado_didatico_v12_1_20261017/LEIA_ME_BASE_DIDATICA_V12_1.md), com 9.317 observações de 320 companhias e a comum (ampliado) de 9.132. Ela usa o painel v12 e a [formação v12.1](../../data/audits/formacao_v12_1_20261017/LEIA_ME.md), sem rodada contábil.
 
@@ -74,4 +76,4 @@ A v10d mantém receita, EBIT, lucros, FCO, ativo, PL e dívida identificada da v
 
 **Lacunas.** Toda lacuna interna das variáveis principais está sinalizada (`__gap`, `__gap_cause`). Antes do uso preditivo, consulte os avisos de disponibilidade posterior ao corte (`has_values_known_after_cutoff`, `knowledge_date_after_next_observation`) e de transição de escopo.
 
-**Status.** Esta é a entrega de consulta atual, não uma aprovação de completude econômica ou estatística. A [v9](../../PAINEL_FUNDAMENTOS_MESTRADO_v9.xlsx) e as demais [versões anteriores](../HISTORICO/LEIA_ME.md) estão preservadas. O atalho `ABRIR_EXCEL.cmd` abre o Excel da v10g; o [da v10f](../../PAINEL_FUNDAMENTOS_MESTRADO_v10f.xlsx) e o [da v10d](../../PAINEL_FUNDAMENTOS_MESTRADO_v10d.xlsx) continuam disponíveis. Os Excel da v10c e da v10b saíram na [limpeza de 02/10/2026](../../data/maintenance/limpeza_20261002b/LEIA_ME.md), mas os painéis em Parquet e as configurações de exportação continuam; a v10a está documentada no [LEIA_ME](../../data/exports/v10a_20260930/LEIA_ME_V10A.md).
+**Status.** Esta é a entrega de consulta atual, não uma aprovação de completude econômica ou estatística. A v9 e as demais [versões anteriores](../HISTORICO/LEIA_ME.md) estão preservadas em Parquet; os Excel da v9, da v10d, da v10f e da v10g saíram nas limpezas registradas em [data/maintenance](../../data/maintenance/README.md), e cada um pode ser refeito pela configuração de exportação da sua pasta. O atalho `ABRIR_EXCEL.cmd` abre o Excel do painel v12 e a planilha da base v12.3. Os Excel da v10c e da v10b saíram na [limpeza de 02/10/2026](../../data/maintenance/limpeza_20261002b/LEIA_ME.md), mas os painéis em Parquet e as configurações de exportação continuam; a v10a está documentada no [LEIA_ME](../../data/exports/v10a_20260930/LEIA_ME_V10A.md).

@@ -4,6 +4,7 @@ Até a v9, três numerações corriam em paralelo: o painel contábil (v10a a v1
 
 | Conjunto | Painel contábil | Formação | Base didática | Data |
 |---|---|---|---|---|
+| v12.3 | v12 (o mesmo) | [v12.3](../../data/audits/formacao_v12_3_20261018/LEIA_ME.md) | [v12.3](../../data/exports/mestrado_didatico_v12_3_20261018/LEIA_ME_BASE_DIDATICA_V12_3.md) | 18/10/2026 |
 | v12.2 | v12 (o mesmo) | [v12.2](../../data/audits/formacao_v12_2_20261017/LEIA_ME.md) | [v12.2](../../data/exports/mestrado_didatico_v12_2_20261017/LEIA_ME_BASE_DIDATICA_V12_2.md) | 17 e 18/10/2026 |
 | v12.1 | v12 (o mesmo) | [v12.1](../../data/audits/formacao_v12_1_20261017/LEIA_ME.md) | [v12.1](../../data/exports/mestrado_didatico_v12_1_20261017/LEIA_ME_BASE_DIDATICA_V12_1.md) | 17/10/2026 |
 | v12 | [v12](../../data/exports/v12_20261017/LEIA_ME_V12.md) (428 companhias) | [v12](../../data/audits/formacao_v12_20261017/LEIA_ME.md) | [v12](../../data/exports/mestrado_didatico_v12_20261017/LEIA_ME_BASE_DIDATICA_V12.md) | 16 e 17/10/2026 |
@@ -68,3 +69,9 @@ As travas contra a v11.2 (painel e formação) e a v11.4 (base) não têm difere
   - a dupla contagem da capitalização da Copel em 03/2026 é corrigida.
 - **Escolhas documentadas:** históricos curtos (contagem ex ante `prior_eligible_formations`) e a Rumo Logística (avaliada, não incluída).
 - **Base:** as mesmas 9.317 linhas, com o núcleo básico e ampliado idêntico; o conjunto mercado tem 8.530 linhas.
+
+**v12.3** (18/10/2026): correções da auditoria geral de 18/10/2026, sem rodada contábil.
+- **Correção necessária:** a capitalização do FF3, com 7 linhas de quantidade corrigida por potência de 10 e 14 com valor de mercado restrito, cada uma com evidência.
+- **Escolhas do pesquisador:** B/M nulo com patrimônio <= 0; ON de Gol, Azul e Track & Field pela razão de direitos econômicos; setor por predominância dos "Sem Setor Principal".
+- **Robustez:** winsorização 2,5%/97,5%, sem papéis abaixo de R$ 1, mesmas linhas do conjunto mercado, B/M com PL negativo, convenção do FF3 e limiares de 3 e 10 pp.
+- **Base:** as mesmas 9.317 linhas, com o núcleo básico e ampliado idêntico (salvo o setor de 6 companhias); o conjunto mercado tem 8.005 linhas.

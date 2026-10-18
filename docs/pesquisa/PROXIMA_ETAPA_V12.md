@@ -1,6 +1,6 @@
 # Próxima etapa depois da v12 (preparação de 17/10/2026)
 
-> **Situação em 17/10/2026:** a v12.1 executou o bloco A. Entregas: [formação v12.1](../../data/audits/formacao_v12_1_20261017/LEIA_ME.md) e [base v12.1](../../data/exports/mestrado_didatico_v12_1_20261017/LEIA_ME_BASE_DIDATICA_V12_1.md), com 9.317 observações de 320 companhias. O que foi feito e o que fica aberto está na [seção 5 das pendências](PENDENCIAS_PROXIMA_VERSAO.md#5-situação-depois-da-v121-17102026). Os blocos B a E continuam como abaixo.
+> **Situação em 18/10/2026:** o bloco A foi executado pela v12.1, e a v12.2 e a v12.3 fecharam as revisões sem rodada contábil. A base vigente é a [v12.3](../../data/exports/mestrado_didatico_v12_3_20261018/LEIA_ME_BASE_DIDATICA_V12_3.md), com 9.317 observações de 320 companhias e o conjunto mercado de 8.005. A lista vigente do que fica aberto está na [seção 7 das pendências](PENDENCIAS_PROXIMA_VERSAO.md#7-situação-depois-da-v123-18102026). Os blocos B a D continuam como abaixo, e o bloco E passa a usar a v12.3.
 
 Ponto de partida:
 - **Entrega vigente:** v12 ([painel](../../data/exports/v12_20261017/LEIA_ME_V12.md), [formação](../../data/audits/formacao_v12_20261017/LEIA_ME.md), [base](../../data/exports/mestrado_didatico_v12_20261017/LEIA_ME_BASE_DIDATICA_V12.md)).
@@ -40,20 +40,20 @@ Vale juntar esses itens numa versão só, quando houver motivo para outra rodada
 
 ## D. Infraestrutura
 
-- **CI** (`.github/workflows/testes.yml`): conferir a primeira execução depois do primeiro envio ao GitHub. Nada foi enviado desde a v11.4.
+- **CI** (`.github/workflows/testes.yml`): conferir a primeira execução depois do primeiro envio ao GitHub. Nada foi enviado desde a v11.4; o envio precisa de autorização e da decisão sobre o rastreio de `data/`.
 - **Orçamento de memória da regeneração** (`memory_budget_gb` com `memory_weights`): exercitar numa rodada real.
 - **Comparador por companhia:** passa a ser a regra para todo script de painel inteiro (lição do 17/10, na memória do projeto).
 
 ## E. Etapa de pesquisa (análise e texto da dissertação)
 
-A base v12 já serve para os exercícios de regressão em painel.
-- **Leitura:** [BASE_ESTUDO_MESTRADO_v12.xlsx](../../BASE_ESTUDO_MESTRADO_v12.xlsx).
-- **Gretl:** `abrir_no_gretl.inp`.
-- **Estimação:** [estimacao_v12_20261017](../../data/audits/estimacao_v12_20261017).
+A base v12.3 serve para os exercícios de regressão em painel.
+- **Leitura:** [BASE_ESTUDO_MESTRADO_v12_3.xlsx](../../BASE_ESTUDO_MESTRADO_v12_3.xlsx).
+- **Gretl:** `abrir_no_gretl.inp` da [entrega v12.3](../../data/exports/mestrado_didatico_v12_3_20261018).
+- **Estimação:** [estimacao_v12_3_20261018](../../data/audits/estimacao_v12_3_20261018), com as dimensões de robustez (winsorização, preço baixo, mesmas linhas do mercado, B/M com PL negativo, convenção do FF3 e limiares).
 
 Resultados até aqui:
-- dentro da amostra, o ROA segue significativo, e o momento e o tamanho de mercado aparecem;
-- fora da amostra, nada supera a média histórica, e as variáveis de mercado pioram a previsão.
+- dentro da amostra, o ROA segue significativo no básico e no ampliado; no conjunto mercado da v12.3, o momento continua positivo, e o B/M sem patrimônio negativo passa a ter o sinal esperado no MQO e nos efeitos fixos;
+- fora da amostra, nada supera a média histórica na principal; o conjunto mercado melhora com o B/M novo, mas continua abaixo da média.
 
 O que essa etapa pediria:
 - definir as especificações finais;

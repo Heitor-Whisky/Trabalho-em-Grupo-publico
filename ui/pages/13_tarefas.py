@@ -3,6 +3,7 @@
 Cada tarefa roda fora do Streamlit (marketdata.services.job_runner), com MKL_THREADING_LAYER=sequential e PYTHONHASHSEED=0;
 fechar ou recarregar a aba não a interrompe. O status, o código de saída e o log ficam em data/jobs/<tarefa>.
 """
+import re
 from pathlib import Path
 
 import streamlit as st
@@ -25,8 +26,14 @@ def existing(text, kind="file"):
     return path if ok else None
 
 
+def version_key(text):
+    """Order by the version number in the name (v9 < v11_4 < v12 < v12_3), then by the name; a plain sort put v9 after v12."""
+    m = re.search(r"_v(\d+)[a-z]*((?:_\d{1,2})*)(?:_|\.|$)", Path(text).name)  # the 8-digit date suffix is not a version part
+    return ((int(m.group(1)), *(int(x) for x in m.group(2).split("_") if x)) if m else (), text)
+
+
 def options(pattern):
-    return sorted(str(p.relative_to(ROOT)) for p in ROOT.glob(pattern))
+    return sorted((str(p.relative_to(ROOT)) for p in ROOT.glob(pattern)), key=version_key)
 
 
 kind = st.selectbox("Etapa", ["Base didática (prepare-estimation)", "Formação (formation)", "Auditoria de lacunas (audit-gaps)",
@@ -68,8 +75,12 @@ elif kind.startswith("Travas"):
     if script:
         argv, name = job_runner.script_command(ROOT / script), f"Trava {Path(script).stem}"
 else:
-    estimation = ROOT / "data/audits/estimacao_v11_20261004"
-    script = estimation / ("estimar.py" if kind.startswith("Estimação") else "comparar_mesma_amostra.py")
+    # the estimation script of each version (estimar_v12_3.py imports the rules of estimar.py of v11; comparar_mesma_amostra_v12.py those of v11)
+    pattern = "data/audits/estimacao_v*/estimar*.py" if kind.startswith("Estimação") else "data/audits/estimacao_v*/comparar_mesma_amostra*.py"
+    scripts = sorted(options(pattern), key=lambda t: version_key(Path(t).parent.name + "/"))
+    chosen = st.selectbox("Script", scripts, index=len(scripts) - 1 if scripts else None, key="job_est_script")
+    script = ROOT / chosen if chosen else ROOT / "data/audits/estimacao_v11_20261004/estimar.py"
+    estimation = script.parent
     bases = options("data/exports/mestrado_didatico_*")
     base = st.selectbox("Base didática", bases, index=len(bases) - 1 if bases else None, key="job_base")
     suffix = "" if kind.startswith("Estimação") else "_mesma_amostra"

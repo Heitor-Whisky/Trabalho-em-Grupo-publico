@@ -1,8 +1,8 @@
 # Pendências para a próxima versão (registradas em 16/10/2026)
 
-> **Situação em 17/10/2026:** a v12 executou o pacote das seções 1 a 3. O que foi feito e o que fica aberto está na [seção 4](#4-situação-depois-da-v12-17102026); a v12.1 fechou o bloco sem rodada contábil ([seção 5](#5-situação-depois-da-v121-17102026)).
+> **Situação em 18/10/2026:** a base vigente é a [v12.3](../../data/exports/mestrado_didatico_v12_3_20261018/LEIA_ME_BASE_DIDATICA_V12_3.md). A v12 executou o pacote das seções 1 a 3 ([seção 4](#4-situação-depois-da-v12-17102026)); a v12.1, a v12.2 e a v12.3 fecharam os blocos sem rodada contábil ([seções 5](#5-situação-depois-da-v121-17102026), [6](#6-situação-depois-da-v122-18102026) e [7](#7-situação-depois-da-v123-18102026)). **A lista vigente do que fica aberto é a da seção 7**; as seções anteriores são o registro de cada versão.
 
-Itens guardados para serem executados juntos, numa só versão nova do painel e da base, por decisão do pesquisador em 16/10/2026. Nada aqui foi aplicado. A base vigente continua a [v11.4](../../data/exports/mestrado_didatico_v11_4_20261016/LEIA_ME_BASE_DIDATICA_V11_4.md).
+As seções 1 a 3 guardaram, em 16/10/2026, os itens para uma versão nova do painel e da base (a v12); o texto delas é o daquela data.
 
 ## 1. Da revisão de desempenho e qualidade (16/10/2026)
 
@@ -182,3 +182,44 @@ Origem: [auditoria independente da v12.1](../../data/audits/auditoria_independen
 - **Meses antes de 2010** nos betas de 60 meses: não há série B3 de referência.
 - **Limiares de 5 pp e de 1%:** são escolhas e não têm cenário de limiar alternativo. O cenário `sem_sinal_mercado_ajustado` retira todas as linhas afetadas.
 - **Os demais itens da seção 5:** bloco B, NEFIN e 3T26, "Sem Setor Principal" e a Rumo Logística como antecessora.
+
+## 7. Situação depois da v12.3 (18/10/2026)
+
+Origem: auditoria geral de 18/10/2026 (inventário dos registros, auditoria de dados da v12.2 e de código e documentação) e o plano aprovado no mesmo dia. Entregas: [formação v12.3](../../data/audits/formacao_v12_3_20261018/LEIA_ME.md), [base v12.3](../../data/exports/mestrado_didatico_v12_3_20261018/LEIA_ME_BASE_DIDATICA_V12_3.md) e [estimação v12.3](../../data/audits/estimacao_v12_3_20261018/estimar_v12_3.py).
+
+**Correções feitas:**
+- **Capitalização do FF3:** o detector sistemático e a classificação de todos os 167 sinais. Há 7 linhas com a quantidade corrigida por potência de 10 (CSN Mineração 03/2026, Iguatemi 12/2021 e outras) e 14 com o valor de mercado restrito, com evidência.
+- **Documentação, interface e atalho:**
+  - catálogo apontando para a v12.3;
+  - página Tarefas com as versões ordenadas por número e o script de estimação da versão;
+  - página Resultados com o conjunto mercado, CAPM, FF3, as amostras e as dimensões novas;
+  - `ABRIR_EXCEL.cmd` abrindo o Excel do painel v12 e a planilha v12.3;
+  - links mortos e os README de `data/audits`, `data/exports` e `data/maintenance` atualizados.
+- **Reprodutibilidade:** "Como rodar" na formação e na base v12.3 e `MKL_THREADING_LAYER=sequential` nas docstrings.
+- **Testes novos:** `positive_numerator`, `sector_periods` e `prior_eligible_count` pelo `execute()`, e o k das janelas .B3.
+
+**Escolhas do pesquisador aplicadas:**
+- B/M nulo com patrimônio menor ou igual a zero;
+- ON de Gol, Azul e Track & Field pela razão de direitos econômicos;
+- setor por predominância acima de 50% (6 companhias reclassificadas; OSX, GPS e RJ Capital continuam sem setor principal);
+- papéis abaixo de R$ 1 na principal, com a amostra de robustez;
+- winsorização 1%/99%, com a de 2,5%/97,5% como robustez.
+
+**Fica aberto, com o motivo** (lista consolidada; cada item uma vez):
+
+| Item | Categoria | Motivo |
+|---|---|---|
+| Sergen 2012, E06 (CelgT, Bemobi, ITR 2026 da TIM, giro da Padtec), Padtec no E05, A7 | rodada contábil | Exigem uma rodada contábil completa (v13). Nenhum tem efeito relevante na base. |
+| Rumo Logística (CVM 23450) como emissora ou antecessora | rodada contábil e regra nova | Teto de 3 linhas, avaliado na v12.2. |
+| NEFIN depois de 03/07/2026; ITR do 3T26 | calendário | Dependem de dado ainda não publicado. |
+| Ponte do momento nas janelas .B3 (25 momentos nulos) | melhoria possível | `provider_return_from_series` não tem efeito: as janelas atravessam uma quebra de segmento da própria série. Uma ponte composta pelos trechos de cada segmento pediria uma regra nova. |
+| Erros de quantidade sem sinal (nível errado e estável) | limite do método | O detector só vê saltos, resíduos, níveis extremos e repetições. |
+| Quantidade em milhares nos primeiros documentos da Enjoei e da Livetech | fora da base | Antes da primeira linha da base; sem efeito. |
+| Razão de direitos econômicos de outras companhias | limite documentado | Só Gol, Azul e Track & Field têm a razão documentada; as demais ON seguem a convenção do FF3, que é a mesma economia da PN. |
+| Meses antes de 2010 nos betas de 60 meses | limite do método | Sem série B3 de referência. |
+| Bradespar, General Shopping, IGB e Porto do Açu (política contábil de uma companhia só); EUCA4 30/09/2011 (teste de provento inconclusivo) | sem ação | Pelo precedente da Jereissati; seguem sem alerta. |
+| Higiene de código: um só ponto para o símbolo B3 (`ticker + ".B3"`), uma só lógica de antecessora (`predecessor_maturity` e `prior_eligible_formations`) e uma proteção contra símbolo repetido entre arquivos de referência | manutenção | Mexem no código que as formações v12.2 e v12.3 usam; ficam para quando houver motivo para nova formação, com a trava. |
+| Teste da leitura de `inputs.signal_reference_series` pela formação | teste | Exige uma formação sintética com fatores e capitalização; o caminho do código está coberto pelos testes de `add_market_signals`. |
+| Envio ao GitHub e primeira execução do CI | publicação | Precisa de autorização do pesquisador e da decisão sobre o rastreio de `data/` (os parquets de previsões têm de 14 a 17 MB por versão). |
+
+Esta é a lista consolidada do que fica aberto. O inventário da auditoria geral também contava os itens já decididos e as duplicatas entre seções, que aqui não se repetem.
