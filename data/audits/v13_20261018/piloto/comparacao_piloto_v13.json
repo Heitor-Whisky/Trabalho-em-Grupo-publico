@@ -1,0 +1,681 @@
+{
+ "A_contra_A0_pit": {
+  "so_em_pit_A0": [],
+  "so_em_pit_A": [],
+  "diferentes": [],
+  "iguais": true,
+  "tabelas": 166
+ },
+ "pit": {
+  "celulas_diferentes": 4529,
+  "por_variavel_e_sentido": {
+   "asset_turnover_ttm|na_para_valor": 12,
+   "asset_turnover_ttm|valor_para_na": 1,
+   "assets|na_para_valor": 4,
+   "assets_average|na_para_valor": 8,
+   "assets_prior_year_at_current_cutoff|na_para_valor": 4,
+   "capex|na_para_valor": 4,
+   "capex_extended_quarter|na_para_valor": 1,
+   "capex_extended_ttm|na_para_valor": 4,
+   "capex_intangible_quarter|na_para_valor": 1,
+   "capex_intangible_ttm|na_para_valor": 6,
+   "capex_partial_ppe_quarter|na_para_valor": 1,
+   "capex_partial_ppe_ttm|na_para_valor": 6,
+   "capex_ppe_quarter|na_para_valor": 1,
+   "capex_ppe_ttm|na_para_valor": 6,
+   "capex_quarter|na_para_valor": 1,
+   "capex_ttm|na_para_valor": 4,
+   "cfo_assets_ttm|na_para_valor": 63,
+   "cfo_quarter|na_para_valor": 38,
+   "cfo_ttm|na_para_valor": 69,
+   "cfo_ttm_prior_year_at_current_cutoff|na_para_valor": 109,
+   "cfo_ttm_prior_year_at_current_cutoff|valor_alterado": 1,
+   "cfo_ttm_yoy|na_para_valor": 83,
+   "cfo_ytd_same_doc|na_para_valor": 1,
+   "cfo_ytd_same_doc_prior_year|na_para_valor": 3,
+   "cfo_ytd_yoy_same_doc|na_para_valor": 3,
+   "comparability_policy_sha256|valor_alterado": 1642,
+   "comparability_policy_version|valor_alterado": 1642,
+   "dda_dfc_candidate_quarter|na_para_valor": 4,
+   "dda_dfc_candidate_ttm|na_para_valor": 8,
+   "dda_dva_quarter|na_para_valor": 4,
+   "dda_dva_ttm|na_para_valor": 12,
+   "dda_estimated_quarter|na_para_valor": 3,
+   "dda_estimated_ttm|na_para_valor": 6,
+   "dda_estimated_ttm|valor_para_na": 1,
+   "dda_income_quarter|na_para_valor": 4,
+   "dda_income_ttm|na_para_valor": 10,
+   "dda_rou_candidate_ttm|na_para_valor": 1,
+   "discontinued_profit_quarter|na_para_valor": 4,
+   "discontinued_profit_ttm|na_para_valor": 7,
+   "discontinued_profit_ttm|valor_para_na": 1,
+   "ebit_margin_ttm|na_para_valor": 6,
+   "ebit_margin_ttm|valor_para_na": 3,
+   "ebit_quarter|na_para_valor": 2,
+   "ebit_ttm|na_para_valor": 6,
+   "ebit_ttm|valor_para_na": 3,
+   "ebit_ttm_prior_year_at_current_cutoff|na_para_valor": 39,
+   "ebit_ttm_prior_year_at_current_cutoff|valor_alterado": 1,
+   "ebit_ttm_prior_year_at_current_cutoff|valor_para_na": 6,
+   "ebit_ttm_yoy|na_para_valor": 29,
+   "ebit_ttm_yoy|valor_para_na": 2,
+   "ebit_ytd_same_doc|na_para_valor": 1,
+   "ebit_ytd_same_doc_prior_year|na_para_valor": 3,
+   "ebit_ytd_yoy_same_doc|na_para_valor": 3,
+   "ebitda|na_para_valor": 8,
+   "ebitda_estimated_quarter|na_para_valor": 3,
+   "ebitda_estimated_ttm|na_para_valor": 4,
+   "ebitda_estimated_ttm|valor_para_na": 2,
+   "ebitda_margin|na_para_valor": 8,
+   "ebitda_margin_estimated|na_para_valor": 4,
+   "ebitda_margin_estimated|valor_para_na": 2,
+   "ebitda_quarter|na_para_valor": 4,
+   "ebitda_ttm|na_para_valor": 8,
+   "fcf|na_para_valor": 11,
+   "fcf_quarter|na_para_valor": 5,
+   "fcf_ttm|na_para_valor": 11,
+   "income_tax_quarter|na_para_valor": 6,
+   "income_tax_ttm|na_para_valor": 12,
+   "income_tax_ttm|valor_para_na": 2,
+   "net_debt_ebitda|na_para_valor": 8,
+   "net_debt_ebitda_estimated_identified|na_para_valor": 4,
+   "net_debt_ebitda_estimated_identified|valor_para_na": 1,
+   "net_debt_ebitda_estimated_with_leases|na_para_valor": 4,
+   "net_debt_ebitda_estimated_with_leases|valor_para_na": 1,
+   "net_debt_ebitda_estimated_without_leases|na_para_valor": 4,
+   "net_debt_ebitda_estimated_without_leases|valor_para_na": 1,
+   "net_debt_ebitda_identified|na_para_valor": 8,
+   "net_debt_ebitda_with_leases|na_para_valor": 2,
+   "net_debt_ebitda_without_leases|na_para_valor": 8,
+   "net_income_owners_quarter|na_para_valor": 1,
+   "net_income_owners_ttm|na_para_valor": 6,
+   "net_income_owners_ttm|valor_para_na": 1,
+   "net_income_owners_ttm_prior_year_at_current_cutoff|na_para_valor": 26,
+   "net_income_owners_ttm_prior_year_at_current_cutoff|valor_para_na": 5,
+   "net_income_total_quarter|na_para_valor": 6,
+   "net_income_total_quarter_same_doc|na_para_valor": 2,
+   "net_income_total_quarter_same_doc_prior_year|na_para_valor": 2,
+   "net_income_total_quarter_yoy_same_doc|na_para_valor": 2,
+   "net_income_total_ttm|na_para_valor": 12,
+   "net_income_total_ttm|valor_para_na": 2,
+   "net_income_total_ttm_prior_year_at_current_cutoff|na_para_valor": 39,
+   "net_income_total_ttm_prior_year_at_current_cutoff|valor_alterado": 3,
+   "net_income_total_ttm_prior_year_at_current_cutoff|valor_para_na": 5,
+   "net_income_total_ttm_yoy|na_para_valor": 31,
+   "net_income_total_ttm_yoy|valor_alterado": 2,
+   "net_income_total_ttm_yoy|valor_para_na": 2,
+   "net_income_total_ytd_same_doc|na_para_valor": 3,
+   "net_income_total_ytd_same_doc_prior_year|na_para_valor": 5,
+   "net_income_total_ytd_yoy_same_doc|na_para_valor": 4,
+   "net_margin_ttm|na_para_valor": 12,
+   "net_margin_ttm|valor_para_na": 3,
+   "nopat_proxy|na_para_valor": 11,
+   "nopat_proxy|valor_para_na": 2,
+   "nopat_research|na_para_valor": 11,
+   "nopat_research|valor_para_na": 2,
+   "profit_before_tax_quarter|na_para_valor": 5,
+   "profit_before_tax_ttm|na_para_valor": 9,
+   "profit_before_tax_ttm|valor_para_na": 3,
+   "research_tax_rate|na_para_valor": 11,
+   "research_tax_rate|valor_para_na": 2,
+   "revenue_quarter|na_para_valor": 1,
+   "revenue_ttm|na_para_valor": 4,
+   "revenue_ttm|valor_para_na": 1,
+   "revenue_ttm_prior_year_at_current_cutoff|na_para_valor": 32,
+   "revenue_ttm_prior_year_at_current_cutoff|valor_alterado": 1,
+   "revenue_ttm_prior_year_at_current_cutoff|valor_para_na": 7,
+   "revenue_ttm_yoy|na_para_valor": 34,
+   "revenue_ttm_yoy|valor_para_na": 3,
+   "revenue_ytd_same_doc|na_para_valor": 1,
+   "revenue_ytd_same_doc_prior_year|na_para_valor": 3,
+   "revenue_ytd_yoy_same_doc|na_para_valor": 3,
+   "roa_ttm|na_para_valor": 18,
+   "roa_ttm|valor_para_na": 2,
+   "roe_total_ttm|na_para_valor": 11,
+   "roe_total_ttm|valor_para_na": 2,
+   "roic_proxy|na_para_valor": 1,
+   "roic_proxy|valor_para_na": 2,
+   "roic_research|na_para_valor": 10,
+   "roic_research|valor_para_na": 2,
+   "round7__cfo_quarter|na_para_valor": 38,
+   "round7__cfo_ttm|na_para_valor": 75,
+   "round7__ebit_quarter|na_para_valor": 2,
+   "round7__ebit_ttm|na_para_valor": 6,
+   "round7__ebit_ttm|valor_para_na": 3,
+   "round7__revenue_quarter|na_para_valor": 1,
+   "round7__revenue_ttm|na_para_valor": 4,
+   "round7__revenue_ttm|valor_para_na": 1,
+   "tax_rate_proxy|na_para_valor": 11,
+   "tax_rate_proxy|valor_para_na": 2
+  },
+  "nucleo_por_companhia": {
+   "BR_CVM_004693|cfo_assets_ttm|na_para_valor": 1,
+   "BR_CVM_004693|cfo_ttm|na_para_valor": 2,
+   "BR_CVM_011312|ebit_ttm|na_para_valor": 1,
+   "BR_CVM_011312|net_income_total_ttm|na_para_valor": 1,
+   "BR_CVM_011312|roa_ttm|na_para_valor": 1,
+   "BR_CVM_013773|cfo_assets_ttm|na_para_valor": 3,
+   "BR_CVM_013773|cfo_ttm|na_para_valor": 6,
+   "BR_CVM_014451|cfo_assets_ttm|na_para_valor": 1,
+   "BR_CVM_014451|cfo_ttm|na_para_valor": 1,
+   "BR_CVM_015253|cfo_assets_ttm|na_para_valor": 7,
+   "BR_CVM_015253|cfo_ttm|na_para_valor": 10,
+   "BR_CVM_017329|cfo_assets_ttm|na_para_valor": 3,
+   "BR_CVM_017329|cfo_ttm|na_para_valor": 3,
+   "BR_CVM_017892|cfo_assets_ttm|na_para_valor": 3,
+   "BR_CVM_017892|cfo_ttm|na_para_valor": 3,
+   "BR_CVM_017892|ebit_ttm|na_para_valor": 1,
+   "BR_CVM_017892|ebit_ttm|valor_para_na": 2,
+   "BR_CVM_017892|net_income_total_ttm|na_para_valor": 1,
+   "BR_CVM_017892|net_income_total_ttm|valor_para_na": 2,
+   "BR_CVM_017892|roa_ttm|na_para_valor": 1,
+   "BR_CVM_017892|roa_ttm|valor_para_na": 2,
+   "BR_CVM_018678|cfo_assets_ttm|na_para_valor": 2,
+   "BR_CVM_018678|cfo_ttm|na_para_valor": 2,
+   "BR_CVM_019909|asset_turnover_ttm|na_para_valor": 2,
+   "BR_CVM_019909|assets_average|na_para_valor": 2,
+   "BR_CVM_019909|cfo_assets_ttm|na_para_valor": 2,
+   "BR_CVM_019909|roa_ttm|na_para_valor": 2,
+   "BR_CVM_020036|cfo_assets_ttm|na_para_valor": 2,
+   "BR_CVM_020036|cfo_ttm|na_para_valor": 2,
+   "BR_CVM_020036|net_income_total_ttm|na_para_valor": 3,
+   "BR_CVM_020036|roa_ttm|na_para_valor": 3,
+   "BR_CVM_020346|asset_turnover_ttm|na_para_valor": 2,
+   "BR_CVM_020346|assets_average|na_para_valor": 2,
+   "BR_CVM_020346|cfo_assets_ttm|na_para_valor": 2,
+   "BR_CVM_020346|roa_ttm|na_para_valor": 2,
+   "BR_CVM_021342|cfo_assets_ttm|na_para_valor": 2,
+   "BR_CVM_021342|cfo_ttm|na_para_valor": 2,
+   "BR_CVM_021881|asset_turnover_ttm|na_para_valor": 2,
+   "BR_CVM_021881|assets_average|na_para_valor": 2,
+   "BR_CVM_021881|cfo_assets_ttm|na_para_valor": 2,
+   "BR_CVM_021881|roa_ttm|na_para_valor": 2,
+   "BR_CVM_022330|cfo_assets_ttm|na_para_valor": 3,
+   "BR_CVM_022330|cfo_ttm|na_para_valor": 3,
+   "BR_CVM_022349|cfo_ttm|na_para_valor": 3,
+   "BR_CVM_023310|cfo_assets_ttm|na_para_valor": 2,
+   "BR_CVM_023310|cfo_ttm|na_para_valor": 2,
+   "BR_CVM_024228|revenue_ytd_yoy_same_doc|na_para_valor": 1,
+   "BR_CVM_024953|cfo_assets_ttm|na_para_valor": 12,
+   "BR_CVM_024953|cfo_ttm|na_para_valor": 15,
+   "BR_CVM_025232|asset_turnover_ttm|valor_para_na": 1,
+   "BR_CVM_025232|cfo_assets_ttm|na_para_valor": 1,
+   "BR_CVM_025232|cfo_ttm|na_para_valor": 1,
+   "BR_CVM_025232|ebit_ttm|valor_para_na": 1,
+   "BR_CVM_025232|revenue_ttm|valor_para_na": 1,
+   "BR_CVM_025496|asset_turnover_ttm|na_para_valor": 4,
+   "BR_CVM_025496|cfo_assets_ttm|na_para_valor": 4,
+   "BR_CVM_025496|cfo_ttm|na_para_valor": 4,
+   "BR_CVM_025496|ebit_ttm|na_para_valor": 4,
+   "BR_CVM_025496|net_income_total_ttm|na_para_valor": 4,
+   "BR_CVM_025496|revenue_ttm|na_para_valor": 4,
+   "BR_CVM_025496|revenue_ytd_yoy_same_doc|na_para_valor": 2,
+   "BR_CVM_025496|roa_ttm|na_para_valor": 4,
+   "BR_CVM_025640|cfo_assets_ttm|na_para_valor": 6,
+   "BR_CVM_025640|cfo_ttm|na_para_valor": 6,
+   "BR_CVM_025747|cfo_assets_ttm|na_para_valor": 3,
+   "BR_CVM_025747|cfo_ttm|na_para_valor": 4,
+   "BR_CVM_025763|asset_turnover_ttm|na_para_valor": 2,
+   "BR_CVM_025763|assets_average|na_para_valor": 2,
+   "BR_CVM_025763|cfo_assets_ttm|na_para_valor": 2,
+   "BR_CVM_025763|roa_ttm|na_para_valor": 1,
+   "BR_CVM_025780|net_income_total_ttm|na_para_valor": 3,
+   "BR_CVM_025780|roa_ttm|na_para_valor": 2
+  }
+ },
+ "esperados": [
+  {
+   "caso": "Allpark: DFC direto no DFP e indireto nos ITRs",
+   "company_id": "BR_CVM_024953",
+   "variable": "cfo_ttm",
+   "esperado": 298742000,
+   "datas_B": [
+    "2022-03-31"
+   ],
+   "A_nessas_datas": [
+    null
+   ],
+   "ok": true
+  },
+  {
+   "caso": "Allpark: DFC direto no DFP e indireto nos ITRs",
+   "company_id": "BR_CVM_024953",
+   "variable": "cfo_ttm",
+   "esperado": 328876000,
+   "datas_B": [
+    "2022-06-30"
+   ],
+   "A_nessas_datas": [
+    null
+   ],
+   "ok": true
+  },
+  {
+   "caso": "Allpark: DFC direto no DFP e indireto nos ITRs",
+   "company_id": "BR_CVM_024953",
+   "variable": "cfo_ttm",
+   "esperado": 355207000,
+   "datas_B": [
+    "2022-09-30"
+   ],
+   "A_nessas_datas": [
+    null
+   ],
+   "ok": true
+  },
+  {
+   "caso": "Allpark: DFC direto no DFP e indireto nos ITRs",
+   "company_id": "BR_CVM_024953",
+   "variable": "cfo_ttm",
+   "esperado": 418381000,
+   "datas_B": [
+    "2023-03-31"
+   ],
+   "A_nessas_datas": [
+    null
+   ],
+   "ok": true
+  },
+  {
+   "caso": "Allpark: DFC direto no DFP e indireto nos ITRs",
+   "company_id": "BR_CVM_024953",
+   "variable": "cfo_ttm",
+   "esperado": 434541000,
+   "datas_B": [
+    "2023-06-30"
+   ],
+   "A_nessas_datas": [
+    null
+   ],
+   "ok": true
+  },
+  {
+   "caso": "Allpark: DFC direto no DFP e indireto nos ITRs",
+   "company_id": "BR_CVM_024953",
+   "variable": "cfo_ttm",
+   "esperado": 443101000,
+   "datas_B": [
+    "2023-09-30"
+   ],
+   "A_nessas_datas": [
+    null
+   ],
+   "ok": true
+  },
+  {
+   "caso": "Allpark: DFC direto no DFP e indireto nos ITRs",
+   "company_id": "BR_CVM_024953",
+   "variable": "cfo_ttm",
+   "esperado": 418423000,
+   "datas_B": [
+    "2024-03-31"
+   ],
+   "A_nessas_datas": [
+    null
+   ],
+   "ok": true
+  },
+  {
+   "caso": "Allpark: DFC direto no DFP e indireto nos ITRs",
+   "company_id": "BR_CVM_024953",
+   "variable": "cfo_ttm",
+   "esperado": 427565000,
+   "datas_B": [
+    "2025-03-31"
+   ],
+   "A_nessas_datas": [
+    null
+   ],
+   "ok": true
+  },
+  {
+   "caso": "Allpark: DFC direto no DFP e indireto nos ITRs",
+   "company_id": "BR_CVM_024953",
+   "variable": "cfo_ttm",
+   "esperado": 556060000,
+   "datas_B": [
+    "2026-03-31"
+   ],
+   "A_nessas_datas": [
+    null
+   ],
+   "ok": true
+  },
+  {
+   "caso": "Auren: DFC direto no DFP consolidado",
+   "company_id": "BR_CVM_025640",
+   "variable": "cfo_ttm",
+   "esperado": -225859000,
+   "datas_B": [
+    "2023-03-31"
+   ],
+   "A_nessas_datas": [
+    null
+   ],
+   "ok": true
+  },
+  {
+   "caso": "Auren: DFC direto no DFP consolidado",
+   "company_id": "BR_CVM_025640",
+   "variable": "cfo_ttm",
+   "esperado": 1416067000,
+   "datas_B": [
+    "2023-06-30"
+   ],
+   "A_nessas_datas": [
+    null
+   ],
+   "ok": true
+  },
+  {
+   "caso": "Auren: DFC direto no DFP consolidado",
+   "company_id": "BR_CVM_025640",
+   "variable": "cfo_ttm",
+   "esperado": 2721557000,
+   "datas_B": [
+    "2023-09-30"
+   ],
+   "A_nessas_datas": [
+    null
+   ],
+   "ok": true
+  },
+  {
+   "caso": "Engie 12/2023: operando reapresentado anterior aos usados (waiver)",
+   "company_id": "BR_CVM_017329",
+   "variable": "cfo_ttm",
+   "esperado": 4361421000,
+   "datas_B": [
+    "2023-09-30"
+   ],
+   "A_nessas_datas": [
+    null
+   ],
+   "ok": true
+  },
+  {
+   "caso": "Santos Brasil 12/2023: waiver",
+   "company_id": "BR_CVM_017892",
+   "variable": "net_income_total_ttm",
+   "esperado": 414819000,
+   "datas_B": [
+    "2023-09-30"
+   ],
+   "A_nessas_datas": [
+    null
+   ],
+   "ok": true
+  },
+  {
+   "caso": "BrasilAgro 06/2023: sinal do IR/CS no ITR 115809",
+   "company_id": "BR_CVM_020036",
+   "variable": "net_income_total_ttm",
+   "esperado": 56939000,
+   "datas_B": [
+    "2023-03-31"
+   ],
+   "A_nessas_datas": [
+    null
+   ],
+   "ok": true
+  },
+  {
+   "caso": "Jalles 03/2022: início das janelas anuais",
+   "company_id": "BR_CVM_025496",
+   "variable": "net_income_total_ttm",
+   "esperado": 346102000,
+   "datas_B": [
+    "2021-12-31"
+   ],
+   "A_nessas_datas": [
+    null
+   ],
+   "ok": true
+  },
+  {
+   "caso": "PetroRecôncavo 09 e 12/2022: 3.09 marcador zero",
+   "company_id": "BR_CVM_025780",
+   "variable": "net_income_total_ttm",
+   "esperado": 628092000,
+   "datas_B": [
+    "2022-06-30"
+   ],
+   "A_nessas_datas": [
+    null
+   ],
+   "ok": true
+  },
+  {
+   "caso": "PetroRecôncavo 09 e 12/2022: 3.09 marcador zero",
+   "company_id": "BR_CVM_025780",
+   "variable": "net_income_total_ttm",
+   "esperado": 817049000,
+   "datas_B": [
+    "2022-09-30"
+   ],
+   "A_nessas_datas": [
+    null
+   ],
+   "ok": true
+  },
+  {
+   "caso": "Fleury: equação do balanço pelo código vigente",
+   "company_id": "BR_CVM_021881",
+   "variable": "assets_average",
+   "esperado": 9158523500,
+   "datas_B": [
+    "2023-09-30"
+   ],
+   "A_nessas_datas": [
+    null
+   ],
+   "ok": true
+  },
+  {
+   "caso": "Vittia: equação do balanço pelo código vigente",
+   "company_id": "BR_CVM_025763",
+   "variable": "assets_average",
+   "esperado": 939842000,
+   "datas_B": [
+    "2023-09-30"
+   ],
+   "A_nessas_datas": [
+    null
+   ],
+   "ok": true
+  }
+ ],
+ "restated": {
+  "celulas_diferentes": 4330,
+  "por_variavel_e_sentido": {
+   "asset_turnover_ttm|na_para_valor": 11,
+   "asset_turnover_ttm|valor_alterado": 1,
+   "assets|na_para_valor": 4,
+   "assets_average|na_para_valor": 8,
+   "assets_prior_year_at_current_cutoff|na_para_valor": 4,
+   "capex|na_para_valor": 4,
+   "capex|valor_para_na": 1,
+   "capex_extended_quarter|na_para_valor": 1,
+   "capex_extended_ttm|na_para_valor": 4,
+   "capex_extended_ttm|valor_para_na": 1,
+   "capex_intangible_quarter|na_para_valor": 1,
+   "capex_intangible_ttm|na_para_valor": 4,
+   "capex_intangible_ttm|valor_para_na": 1,
+   "capex_partial_ppe_quarter|na_para_valor": 1,
+   "capex_partial_ppe_ttm|na_para_valor": 4,
+   "capex_partial_ppe_ttm|valor_para_na": 1,
+   "capex_ppe_quarter|na_para_valor": 1,
+   "capex_ppe_ttm|na_para_valor": 4,
+   "capex_ppe_ttm|valor_para_na": 1,
+   "capex_quarter|na_para_valor": 1,
+   "capex_ttm|na_para_valor": 4,
+   "capex_ttm|valor_para_na": 1,
+   "cfo_assets_ttm|na_para_valor": 43,
+   "cfo_assets_ttm|valor_alterado": 2,
+   "cfo_quarter|na_para_valor": 46,
+   "cfo_quarter|valor_alterado": 2,
+   "cfo_ttm|na_para_valor": 52,
+   "cfo_ttm|valor_alterado": 2,
+   "cfo_ttm_prior_year_at_current_cutoff|na_para_valor": 46,
+   "cfo_ttm_prior_year_at_current_cutoff|valor_alterado": 1,
+   "cfo_ttm_yoy|na_para_valor": 35,
+   "cfo_ttm_yoy|valor_para_na": 1,
+   "comparability_policy_sha256|valor_alterado": 1799,
+   "comparability_policy_version|valor_alterado": 1799,
+   "dda_dfc_candidate_quarter|na_para_valor": 2,
+   "dda_dfc_candidate_ttm|na_para_valor": 8,
+   "dda_dva_quarter|na_para_valor": 1,
+   "dda_dva_ttm|na_para_valor": 4,
+   "dda_estimated_quarter|valor_para_na": 1,
+   "dda_income_quarter|na_para_valor": 2,
+   "dda_income_quarter|valor_para_na": 1,
+   "dda_income_ttm|na_para_valor": 6,
+   "dda_income_ttm|valor_para_na": 1,
+   "discontinued_profit_quarter|na_para_valor": 5,
+   "discontinued_profit_quarter|valor_alterado": 1,
+   "discontinued_profit_ttm|na_para_valor": 8,
+   "discontinued_profit_ttm|valor_alterado": 4,
+   "ebit_margin_ttm|na_para_valor": 4,
+   "ebit_margin_ttm|valor_alterado": 4,
+   "ebit_quarter|na_para_valor": 1,
+   "ebit_quarter|valor_alterado": 1,
+   "ebit_ttm|na_para_valor": 4,
+   "ebit_ttm|valor_alterado": 4,
+   "ebit_ttm_prior_year_at_current_cutoff|na_para_valor": 4,
+   "ebit_ttm_prior_year_at_current_cutoff|valor_alterado": 4,
+   "ebit_ttm_yoy|na_para_valor": 7,
+   "ebit_ttm_yoy|valor_para_na": 1,
+   "ebitda|na_para_valor": 6,
+   "ebitda|valor_para_na": 1,
+   "ebitda_estimated_quarter|valor_para_na": 1,
+   "ebitda_margin|na_para_valor": 6,
+   "ebitda_margin|valor_para_na": 1,
+   "ebitda_quarter|na_para_valor": 2,
+   "ebitda_quarter|valor_para_na": 1,
+   "ebitda_ttm|na_para_valor": 6,
+   "ebitda_ttm|valor_para_na": 1,
+   "fcf|na_para_valor": 6,
+   "fcf|valor_para_na": 1,
+   "fcf_quarter|na_para_valor": 6,
+   "fcf_ttm|na_para_valor": 6,
+   "fcf_ttm|valor_para_na": 1,
+   "income_tax_quarter|na_para_valor": 5,
+   "income_tax_quarter|valor_alterado": 1,
+   "income_tax_ttm|na_para_valor": 9,
+   "income_tax_ttm|valor_alterado": 4,
+   "net_debt_ebitda|na_para_valor": 6,
+   "net_debt_ebitda|valor_para_na": 1,
+   "net_debt_ebitda_identified|na_para_valor": 6,
+   "net_debt_ebitda_identified|valor_para_na": 1,
+   "net_debt_ebitda_with_leases|valor_para_na": 1,
+   "net_debt_ebitda_without_leases|na_para_valor": 6,
+   "net_debt_ebitda_without_leases|valor_para_na": 1,
+   "net_income_owners_quarter|na_para_valor": 1,
+   "net_income_owners_ttm|na_para_valor": 4,
+   "net_income_owners_ttm_prior_year_at_current_cutoff|na_para_valor": 4,
+   "net_income_total_quarter|na_para_valor": 5,
+   "net_income_total_ttm|na_para_valor": 9,
+   "net_income_total_ttm_prior_year_at_current_cutoff|na_para_valor": 9,
+   "net_income_total_ttm_yoy|na_para_valor": 16,
+   "net_margin_ttm|na_para_valor": 9,
+   "net_margin_ttm|valor_alterado": 4,
+   "nopat_proxy|na_para_valor": 9,
+   "nopat_proxy|valor_alterado": 1,
+   "nopat_research|na_para_valor": 9,
+   "nopat_research|valor_alterado": 1,
+   "profit_before_tax_quarter|na_para_valor": 5,
+   "profit_before_tax_quarter|valor_alterado": 1,
+   "profit_before_tax_ttm|na_para_valor": 8,
+   "profit_before_tax_ttm|valor_alterado": 4,
+   "research_tax_rate|na_para_valor": 9,
+   "research_tax_rate|valor_alterado": 1,
+   "revenue_quarter|na_para_valor": 1,
+   "revenue_quarter|valor_alterado": 1,
+   "revenue_ttm|na_para_valor": 4,
+   "revenue_ttm|valor_alterado": 4,
+   "revenue_ttm_prior_year_at_current_cutoff|na_para_valor": 4,
+   "revenue_ttm_prior_year_at_current_cutoff|valor_alterado": 4,
+   "revenue_ttm_yoy|na_para_valor": 7,
+   "revenue_ttm_yoy|valor_para_na": 1,
+   "roa_ttm|na_para_valor": 14,
+   "roe_total_ttm|na_para_valor": 7,
+   "roic_research|na_para_valor": 7,
+   "round7__cfo_quarter|na_para_valor": 30,
+   "round7__cfo_quarter|valor_alterado": 1,
+   "round7__cfo_ttm|na_para_valor": 50,
+   "round7__cfo_ttm|valor_alterado": 1,
+   "round7__ebit_quarter|na_para_valor": 1,
+   "round7__ebit_quarter|valor_alterado": 1,
+   "round7__ebit_ttm|na_para_valor": 4,
+   "round7__ebit_ttm|valor_alterado": 4,
+   "round7__revenue_quarter|na_para_valor": 1,
+   "round7__revenue_quarter|valor_alterado": 1,
+   "round7__revenue_ttm|na_para_valor": 4,
+   "round7__revenue_ttm|valor_alterado": 4,
+   "tax_rate_proxy|na_para_valor": 9,
+   "tax_rate_proxy|valor_alterado": 1
+  },
+  "nucleo_por_companhia": {
+   "BR_CVM_004057|cfo_assets_ttm|na_para_valor": 2,
+   "BR_CVM_004057|cfo_ttm|na_para_valor": 2,
+   "BR_CVM_004693|cfo_assets_ttm|na_para_valor": 1,
+   "BR_CVM_004693|cfo_ttm|na_para_valor": 2,
+   "BR_CVM_013773|cfo_assets_ttm|na_para_valor": 1,
+   "BR_CVM_013773|cfo_ttm|na_para_valor": 4,
+   "BR_CVM_015253|cfo_assets_ttm|na_para_valor": 1,
+   "BR_CVM_015253|cfo_ttm|na_para_valor": 2,
+   "BR_CVM_019909|asset_turnover_ttm|na_para_valor": 1,
+   "BR_CVM_019909|assets_average|na_para_valor": 2,
+   "BR_CVM_019909|cfo_assets_ttm|na_para_valor": 2,
+   "BR_CVM_019909|roa_ttm|na_para_valor": 1,
+   "BR_CVM_020036|net_income_total_ttm|na_para_valor": 1,
+   "BR_CVM_020036|roa_ttm|na_para_valor": 1,
+   "BR_CVM_020346|asset_turnover_ttm|na_para_valor": 2,
+   "BR_CVM_020346|assets_average|na_para_valor": 2,
+   "BR_CVM_020346|cfo_assets_ttm|na_para_valor": 2,
+   "BR_CVM_020346|roa_ttm|na_para_valor": 2,
+   "BR_CVM_021342|cfo_assets_ttm|na_para_valor": 2,
+   "BR_CVM_021342|cfo_ttm|na_para_valor": 2,
+   "BR_CVM_021393|cfo_assets_ttm|na_para_valor": 2,
+   "BR_CVM_021393|cfo_ttm|na_para_valor": 2,
+   "BR_CVM_021881|asset_turnover_ttm|na_para_valor": 2,
+   "BR_CVM_021881|assets_average|na_para_valor": 2,
+   "BR_CVM_021881|cfo_assets_ttm|na_para_valor": 2,
+   "BR_CVM_021881|roa_ttm|na_para_valor": 2,
+   "BR_CVM_022330|cfo_assets_ttm|na_para_valor": 2,
+   "BR_CVM_022330|cfo_assets_ttm|valor_alterado": 1,
+   "BR_CVM_022330|cfo_ttm|na_para_valor": 3,
+   "BR_CVM_022330|cfo_ttm|valor_alterado": 1,
+   "BR_CVM_022349|cfo_assets_ttm|na_para_valor": 1,
+   "BR_CVM_022349|cfo_ttm|na_para_valor": 1,
+   "BR_CVM_023310|cfo_assets_ttm|na_para_valor": 2,
+   "BR_CVM_023310|cfo_ttm|na_para_valor": 4,
+   "BR_CVM_024953|cfo_assets_ttm|na_para_valor": 12,
+   "BR_CVM_024953|cfo_ttm|na_para_valor": 15,
+   "BR_CVM_025496|asset_turnover_ttm|na_para_valor": 4,
+   "BR_CVM_025496|asset_turnover_ttm|valor_alterado": 1,
+   "BR_CVM_025496|cfo_assets_ttm|na_para_valor": 4,
+   "BR_CVM_025496|cfo_assets_ttm|valor_alterado": 1,
+   "BR_CVM_025496|cfo_ttm|na_para_valor": 4,
+   "BR_CVM_025496|cfo_ttm|valor_alterado": 1,
+   "BR_CVM_025496|ebit_ttm|na_para_valor": 4,
+   "BR_CVM_025496|ebit_ttm|valor_alterado": 4,
+   "BR_CVM_025496|net_income_total_ttm|na_para_valor": 4,
+   "BR_CVM_025496|revenue_ttm|na_para_valor": 4,
+   "BR_CVM_025496|revenue_ttm|valor_alterado": 4,
+   "BR_CVM_025496|roa_ttm|na_para_valor": 4,
+   "BR_CVM_025640|cfo_assets_ttm|na_para_valor": 4,
+   "BR_CVM_025640|cfo_ttm|na_para_valor": 7,
+   "BR_CVM_025704|cfo_ttm|na_para_valor": 1,
+   "BR_CVM_025747|cfo_assets_ttm|na_para_valor": 1,
+   "BR_CVM_025747|cfo_ttm|na_para_valor": 1,
+   "BR_CVM_025763|asset_turnover_ttm|na_para_valor": 2,
+   "BR_CVM_025763|assets_average|na_para_valor": 2,
+   "BR_CVM_025763|cfo_assets_ttm|na_para_valor": 2,
+   "BR_CVM_025763|roa_ttm|na_para_valor": 2,
+   "BR_CVM_025780|net_income_total_ttm|na_para_valor": 4,
+   "BR_CVM_025780|roa_ttm|na_para_valor": 2,
+   "BR_CVM_027650|cfo_ttm|na_para_valor": 2
+  }
+ }
+}
