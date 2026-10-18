@@ -135,65 +135,65 @@
   ],
   "t_por_variante": {
     "efeitos_fixos_companhia_data|bm_winsor": {
-      "copel_valor_v12_1": -0.734,
-      "sem_as_7_linhas": -0.732,
-      "v12_2": -0.734,
-      "valores_dos_documentos_cvm": -0.734
+      "copel_valor_v12_1": -0.806,
+      "sem_as_7_linhas": -0.805,
+      "v12_2": -0.806,
+      "valores_dos_documentos_cvm": -0.806
     },
     "efeitos_fixos_companhia_data|ln_me": {
-      "copel_valor_v12_1": -7.84,
-      "sem_as_7_linhas": -7.853,
-      "v12_2": -7.84,
-      "valores_dos_documentos_cvm": -7.842
+      "copel_valor_v12_1": -7.826,
+      "sem_as_7_linhas": -7.835,
+      "v12_2": -7.827,
+      "valores_dos_documentos_cvm": -7.826
     },
     "efeitos_fixos_companhia_data|roa_pct_winsor": {
-      "copel_valor_v12_1": 1.57,
-      "sem_as_7_linhas": 1.585,
-      "v12_2": 1.571,
-      "valores_dos_documentos_cvm": 1.572
+      "copel_valor_v12_1": 1.464,
+      "sem_as_7_linhas": 1.473,
+      "v12_2": 1.465,
+      "valores_dos_documentos_cvm": 1.464
     },
     "fama_macbeth|bm_winsor": {
-      "copel_valor_v12_1": -0.927,
-      "sem_as_7_linhas": -0.927,
-      "v12_2": -0.927,
-      "valores_dos_documentos_cvm": -0.927
+      "copel_valor_v12_1": -0.97,
+      "sem_as_7_linhas": -0.97,
+      "v12_2": -0.97,
+      "valores_dos_documentos_cvm": -0.97
     },
     "fama_macbeth|ln_me": {
-      "copel_valor_v12_1": -1.575,
-      "sem_as_7_linhas": -1.579,
-      "v12_2": -1.576,
-      "valores_dos_documentos_cvm": -1.576
+      "copel_valor_v12_1": -1.694,
+      "sem_as_7_linhas": -1.697,
+      "v12_2": -1.695,
+      "valores_dos_documentos_cvm": -1.694
     },
     "fama_macbeth|roa_pct_winsor": {
-      "copel_valor_v12_1": 1.327,
-      "sem_as_7_linhas": 1.331,
-      "v12_2": 1.327,
-      "valores_dos_documentos_cvm": 1.327
+      "copel_valor_v12_1": 1.176,
+      "sem_as_7_linhas": 1.179,
+      "v12_2": 1.176,
+      "valores_dos_documentos_cvm": 1.176
     },
     "mqo_efeito_data|bm_winsor": {
-      "copel_valor_v12_1": -0.2,
-      "sem_as_7_linhas": -0.199,
-      "v12_2": -0.2,
-      "valores_dos_documentos_cvm": -0.2
+      "copel_valor_v12_1": -0.188,
+      "sem_as_7_linhas": -0.188,
+      "v12_2": -0.188,
+      "valores_dos_documentos_cvm": -0.188
     },
     "mqo_efeito_data|ln_me": {
-      "copel_valor_v12_1": -2.249,
-      "sem_as_7_linhas": -2.263,
-      "v12_2": -2.25,
-      "valores_dos_documentos_cvm": -2.251
+      "copel_valor_v12_1": -2.406,
+      "sem_as_7_linhas": -2.413,
+      "v12_2": -2.407,
+      "valores_dos_documentos_cvm": -2.405
     },
     "mqo_efeito_data|roa_pct_winsor": {
-      "copel_valor_v12_1": 2.063,
-      "sem_as_7_linhas": 2.071,
-      "v12_2": 2.064,
-      "valores_dos_documentos_cvm": 2.064
+      "copel_valor_v12_1": 1.906,
+      "sem_as_7_linhas": 1.91,
+      "v12_2": 1.906,
+      "valores_dos_documentos_cvm": 1.906
     }
   },
-  "maior_dif_coef_ln_me": 0.032742756129649386,
-  "maior_dif_coef_bm": 0.00018391701332899635,
+  "maior_dif_coef_ln_me": 0.022683268306478155,
+  "maior_dif_coef_bm": 8.103890414867809e-05,
   "inputs": {
     "data\\exports\\mestrado_didatico_v12_1_20261017\\base_principal.parquet": "7ef16b1a907c2a3818314cde8c1846ff33cffdf38948e75536d44da7875b2801",
-    "data\\exports\\mestrado_didatico_v12_2_20261017\\base_principal.parquet": "15ea2510b6308037b459f252bc8e2adb04f313792f219260ac60ba1325992cab",
+    "data\\exports\\mestrado_didatico_v12_2_20261017\\base_principal.parquet": "7bc703640c49cb56784efd4a22c60f91d34d4815ecea64d219c2dd7815b165be",
     "data\\audits\\didatico_v12_1_20261017\\ff3_capitalizacao\\efeito_capitalizacao_ff3.csv": "686f76801f0431dc45f6487ffc299aabe43e8511963ddd3e2f44263cfa6f3137",
     "data\\audits\\formacao_v12_20261017\\sinais\\conferencia_capitalizacao_2020.csv": "9ca1d3cb7106c7e617d51792f09b321d4e96154d52cd54252ffa1a5105c2a198",
     "data\\research\\ff3_capitalizacao_v12_2_20261017\\capitalizacao_documental_contemporanea.parquet": "a7db782e601cbd72650dd703579f05a8a4fc099952828c34cb32727b5ac18924"

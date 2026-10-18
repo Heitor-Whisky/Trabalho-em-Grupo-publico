@@ -64,7 +64,7 @@ As travas contra a v11.2 (painel e formação) e a v11.4 (base) não têm difere
 
 **v12.2** (17 e 18/10/2026): revisão pela [auditoria independente da v12.1](../../data/audits/auditoria_independente_v12_1_20261017/RELATORIO_AUDITORIA_V12_1.md).
 - **Correções:**
-  - as correções de eventos passam a valer também no momento e nos betas (série B3 nos meses divergentes, meses de janelas corrigidas fora do beta);
+  - as correções de eventos passam a valer também no momento e nos betas (série B3 nos meses divergentes e nas janelas corrigidas para a B3; os meses das demais janelas corrigidas ficam fora do beta);
   - a dupla contagem da capitalização da Copel em 03/2026 é corrigida.
 - **Escolhas documentadas:** históricos curtos (contagem ex ante `prior_eligible_formations`) e a Rumo Logística (avaliada, não incluída).
-- **Base:** as mesmas 9.317 linhas, com o núcleo básico e ampliado idêntico; o conjunto mercado tem 8.598 linhas.
+- **Base:** as mesmas 9.317 linhas, com o núcleo básico e ampliado idêntico; o conjunto mercado tem 8.530 linhas.

@@ -21,7 +21,7 @@ As regras de seleção também continuam as mesmas: lucro obrigatório, financei
 |---|---:|---:|
 | Modelo básico | 9.317 | 9.317 |
 | Modelo ampliado (amostra comum) | 9.132 | 9.132 |
-| Conjunto mercado | 8.757 | 8.598 |
+| Conjunto mercado | 8.757 | 8.530 |
 
 ## Correções necessárias
 
@@ -30,18 +30,18 @@ As regras de seleção também continuam as mesmas: lucro obrigatório, financei
 **O erro:** o momento e os betas liam a série de preços do provedor sem as correções que já valiam para o retorno trimestral. O caso documentado é o GPA, na cisão de março de 2021. Não era um caso isolado: cerca de 2.000 linhas tinham uma janela corrigida no histórico do beta.
 
 **A regra:**
-- quando o Yahoo diverge mais de 5 pp da série B3 do mesmo ticker nas mesmas datas, vale o mês da B3; o mesmo vale para os meses de janelas corrigidas;
-- os meses de janelas corrigidas ou suspensas sem reconstrução saem do beta;
+- quando o Yahoo diverge mais de 5 pp da série B3 do mesmo ticker nas mesmas datas, vale o mês da B3; o mesmo vale para os meses de janelas corrigidas para a própria série B3;
+- os meses das outras janelas corrigidas ou suspensas (documentais, de sucessão, de OPA e as suspensões) saem do beta. Neles a B3 não é evidência suficiente: a conferência mostra até 4,8 pp de diferença contra a reconstrução documental;
 - o momento recebe o fator da janela corrigida, ou fica nulo quando a janela é cortada pelo intervalo do momento.
 
 O detalhe está no [LEIA_ME da formação v12.2](../../audits/formacao_v12_2_20261017/LEIA_ME.md).
 
 **Na base:**
 - 2.416 linhas mudam de momento ou beta (marca `sinal_mercado_ajustado`, cenário `sem_sinal_mercado_ajustado`);
-- 164 momentos e 7 betas ficam nulos, e o conjunto mercado perde 159 linhas;
+- 233 momentos e 9 betas ficam nulos, e o conjunto mercado perde 227 linhas;
 - os retornos ajustados por CAPM e FF3 seguem os betas novos; o retorno da janela não muda.
 
-**GPA, formação de 30/06/2021:** o momento passa de 341% para 88% e o beta CAPM de 1,06 para 0,56.
+**GPA, formação de 30/06/2021:** o momento passa de 341% para 88% e o beta CAPM de 1,06 para 0,57.
 
 ### 2. Capitalização conciliada ([ff3_capitalizacao](../../audits/didatico_v12_2_20261017/ff3_capitalizacao/conciliacao.csv))
 
@@ -111,10 +111,10 @@ Os modelos são os da v12. Há duas amostras a mais: `sem_sinal_mercado_ajustado
 **Básico e ampliado:** idênticos à v12.1 com o retorno e o excesso; o ROA tem t de 2,87 no MQO e de 2,54 no Fama-MacBeth. Com CAPM e FF3, mudam só na segunda casa, porque os betas mudaram.
 
 **Conjunto mercado, dependente retorno:**
-- o momento continua positivo (t de 3,44 no MQO; era 3,52);
-- o tamanho de mercado fica mais negativo (t de −2,25 no MQO e −7,84 nos efeitos fixos; eram −1,75 e −7,26);
+- o momento continua positivo (t de 3,33 no MQO; era 3,52);
+- o tamanho de mercado fica mais negativo (t de −2,41 no MQO e −7,83 nos efeitos fixos; eram −1,75 e −7,26);
 - o beta continua sem significância;
-- o ROA tem t de 2,06 no MQO (era 2,37).
+- o ROA tem t de 1,91 no MQO (era 2,37).
 
 **Fora da amostra:**
 - nenhuma especificação da amostra completa supera a média histórica;

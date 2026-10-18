@@ -72,3 +72,31 @@ def test_divergent_month_takes_the_b3_return(tmp_path):
     assert out["beta_months_replaced"] == 1 and out["beta_months_excluded"] == 0
     assert out["beta_capm"] == pytest.approx(ref["beta_capm"], abs=1e-9)
     assert out["mom_adjustment"] == "b3_mensal" and out["mom_12_1"] == pytest.approx(ref["mom_12_1"], rel=1e-9)
+
+
+def test_documental_window_is_restricted_even_when_the_b3_series_is_comparable(tmp_path):
+    f = factors(tmp_path / "f.csv")
+    true = prices_from(f, beta=1.2)
+    p = jump(true, date(2020, 2, 14), 3.0)
+    b3 = true.with_columns(pl.lit("AAAA3.B3").alias("provider_symbol"))
+    w0 = true.filter(pl.col("date") == date(2020, 1, 2))["adjusted_close"][0]
+    w1 = true.filter(pl.col("date") == date(2020, 3, 31))["adjusted_close"][0]
+    corrected = w1 / w0 - 1
+    frame = with_window(date(2020, 1, 2), date(2020, 3, 31), "documental", 3.0 * (1 + corrected) - 1, corrected)
+    out = ms.add_market_signals(frame, p, f, CAP, {"event_corrections": {}}, reference=b3).filter(pl.col("formation_date") == FD).row(0, named=True)
+    assert out["beta_months_excluded"] == 3 and out["mom_adjustment"] == "janela_corrigida"
+
+
+def test_b3_series_window_is_rebuilt_from_the_b3_months(tmp_path):
+    f = factors(tmp_path / "f.csv")
+    true = prices_from(f, beta=1.2)
+    p = jump(true, date(2020, 2, 14), 3.0)
+    b3 = true.with_columns(pl.lit("AAAA3.B3").alias("provider_symbol"))
+    w0 = true.filter(pl.col("date") == date(2020, 1, 2))["adjusted_close"][0]
+    w1 = true.filter(pl.col("date") == date(2020, 3, 31))["adjusted_close"][0]
+    corrected = w1 / w0 - 1
+    frame = with_window(date(2020, 1, 2), date(2020, 3, 31), "b3_series", 3.0 * (1 + corrected) - 1, corrected)
+    out = ms.add_market_signals(frame, p, f, CAP, {"event_corrections": {}}, reference=b3).filter(pl.col("formation_date") == FD).row(0, named=True)
+    ref = ms.add_market_signals(frame, true, f, CAP).filter(pl.col("formation_date") == FD).row(0, named=True)
+    assert out["beta_months_excluded"] == 0 and out["beta_months_replaced"] >= 3
+    assert out["beta_capm"] == pytest.approx(ref["beta_capm"], abs=1e-9) and out["mom_12_1"] == pytest.approx(ref["mom_12_1"], rel=1e-9)

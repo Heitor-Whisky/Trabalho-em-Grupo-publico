@@ -22,10 +22,12 @@ Optional v12.2 option, absent by default: ``event_corrections`` ({"divergence": 
 return corrections, and the B3 series of ``reference`` (inputs.signal_reference_series), into the monthly series of momentum and
 betas, which otherwise read the provider bars as they are (the audit of v12.1 found the GPA spin-off of March 2021 in them):
 - reconstruction: a month of a Yahoo symbol whose B3 series (<ticker>.B3) has the same two bar dates in one adjustment segment takes
-  the B3 monthly return when the two differ by more than ``divergence`` (5 pp), and also when the month lies in a corrected window;
-- restriction: a month of a window of the same symbol that the formation corrected or suspended, with |ln k| > ``material_log`` or k
-  unknown (k = (1 + corrected) / (1 + provider) over the window), and without a B3 reconstruction, leaves the beta regression; momentum
-  is multiplied by k when the whole window lies inside [m-12, m-1] and k is known, else it is null.
+  the B3 monthly return when the two differ by more than ``divergence`` (5 pp), and also when the month lies only in windows that the
+  formation corrected to the B3 series (``b3_series``: the correction is that same series);
+- restriction: any other month of a window of the same symbol that the formation corrected or suspended (documental, succession, tender
+  offer, suspension), with |ln k| > ``material_log`` or k unknown (k = (1 + corrected) / (1 + provider) over the window), leaves the beta
+  regression, whatever the B3 series says (the correction exists because the series missed the event); momentum is multiplied by k when
+  the whole window lies inside [m-12, m-1] and k is known, else it is null.
 Columns added only with the option: ``mom_adjustment`` (b3_mensal, janela_corrigida, restrito or null), ``beta_months_replaced``,
 ``beta_months_excluded`` and ``signal_adjusted`` (any of the above). The factor-adjusted returns follow the new betas.
 """
@@ -115,17 +117,18 @@ def corrected_returns(r, reference, windows, divergence=0.05):
         out = out.drop("_b3_date", "_b3_prev")
     else:
         out = out.with_columns(pl.lit(None, pl.Float64).alias("ret_b3"))
-    mat = windows.filter(pl.col("w_material")).select("provider_symbol", "w_entry", "w_exit")
+    mat = windows.filter(pl.col("w_material")).select("provider_symbol", "w_entry", "w_exit", (pl.col("w_type") == "b3_series").alias("_b3_type"))
     hit = (out.select("provider_symbol", "date", "prev_date").join(mat, on="provider_symbol", how="inner")
-           .filter((pl.col("w_entry") < pl.col("date")) & (pl.col("prev_date") < pl.col("w_exit"))).select("provider_symbol", "date").unique()
-           .with_columns(pl.lit(True).alias("_in_window")))
-    out = out.join(hit, on=["provider_symbol", "date"], how="left").with_columns(pl.col("_in_window").fill_null(False))
+           .filter((pl.col("w_entry") < pl.col("date")) & (pl.col("prev_date") < pl.col("w_exit")))
+           .group_by("provider_symbol", "date").agg(pl.col("_b3_type").all().alias("_b3_only")).with_columns(pl.lit(True).alias("_in_window")))
+    out = out.join(hit, on=["provider_symbol", "date"], how="left").with_columns(pl.col("_in_window").fill_null(False), pl.col("_b3_only").fill_null(False))
     comparable = pl.col("ret_b3").is_not_null()
-    replaced = comparable & (((pl.col("ret") - pl.col("ret_b3")).abs() > divergence) | pl.col("_in_window"))
-    excluded = pl.col("_in_window") & ~comparable
+    by_b3 = pl.col("_in_window") & pl.col("_b3_only") & comparable
+    replaced = (comparable & ~pl.col("_in_window") & ((pl.col("ret") - pl.col("ret_b3")).abs() > divergence)) | by_b3
+    excluded = pl.col("_in_window") & ~by_b3
     return out.with_columns(replaced.alias("replaced"), excluded.alias("excluded")).with_columns(
         pl.when(pl.col("excluded")).then(None).when(pl.col("replaced")).then(pl.col("ret_b3")).otherwise(pl.col("ret")).alias("ret_used")
-    ).drop("_b3", "_in_window")
+    ).drop("_b3", "_in_window", "_b3_only")
 
 
 def momentum_and_beta(formation, monthly, factors, min_months=24, max_months=60, corrections=None):

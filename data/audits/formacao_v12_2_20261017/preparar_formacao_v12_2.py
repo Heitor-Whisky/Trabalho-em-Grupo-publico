@@ -5,9 +5,9 @@ Achado 3 da auditoria independente da v12.1 (data/audits/auditoria_independente_
 de retorno valiam para a janela trimestral, mas o momento e os betas liam a série do provedor sem elas (GPA, março de 2021). A v12.2 liga
 market_signals.event_corrections (marketdata/services/market_signals.py) com:
 - divergence = 0,05: um mês do Yahoo com a série B3 do mesmo ticker nas mesmas duas datas e num só segmento usa o retorno da B3 quando os
-  dois diferem mais de 5 pp, e também quando o mês está numa janela corrigida;
-- material_log = 0,01: janelas corrigidas ou suspensas com |ln k| > 1% (ou k desconhecido) e sem reconstrução pela B3 saem do beta; o momento
-  recebe k quando a janela está inteira em [m-12, m-1], senão fica nulo.
+  dois diferem mais de 5 pp, e também quando o mês está só em janelas corrigidas para a série B3 (b3_series);
+- material_log = 0,01: os demais meses de janelas corrigidas ou suspensas com |ln k| > 1% (ou k desconhecido) saem do beta, qualquer que seja a
+  B3; o momento recebe k quando a janela está inteira em [m-12, m-1], senão fica nulo.
 Os dois limiares são escolhas metodológicas, documentadas no LEIA_ME.
 Capitalização (inputs.market_capitalization): data/research/ff3_capitalizacao_v12_2_20261017, a cópia congelada do FF3 com a dupla contagem
 das PN convertidas da Copel em 02 e 03/2026 corrigida (corrigir.py daquela pasta); nenhuma outra linha muda.

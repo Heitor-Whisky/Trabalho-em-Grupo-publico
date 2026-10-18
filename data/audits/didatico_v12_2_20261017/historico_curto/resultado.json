@@ -119,7 +119,7 @@
     "ex_ante_16_formacoes|ampliado|fama_macbeth": -0.02128
   },
   "inputs": {
-    "data\\exports\\mestrado_didatico_v12_2_20261017\\base_principal.parquet": "15ea2510b6308037b459f252bc8e2adb04f313792f219260ac60ba1325992cab"
+    "data\\exports\\mestrado_didatico_v12_2_20261017\\base_principal.parquet": "7bc703640c49cb56784efd4a22c60f91d34d4815ecea64d219c2dd7815b165be"
   },
   "code_sha256": "07a79e67267779a36df6490725808af6ed07d2fcd9fe284ec0012693105e8ac0"
 }

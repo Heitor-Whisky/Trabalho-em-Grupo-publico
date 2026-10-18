@@ -171,7 +171,7 @@ Origem: [auditoria independente da v12.1](../../data/audits/auditoria_independen
 - **Sinais de mercado:** as correções de eventos passam a valer no momento e nos betas (`event_corrections`, com 5 pp e 1%):
   - 2.416 linhas da base mudam de sinal;
   - o caso do GPA está resolvido;
-  - 164 momentos e 7 betas ficam nulos por falta de reconstrução.
+  - 233 momentos e 9 betas ficam nulos por falta de reconstrução.
 - **Capitalização:** as 7 linhas foram conciliadas: 5 explicadas, 1 sem efeito e 1 corrigida (dupla contagem da Copel em 03/2026). A sensibilidade da regressão não muda o t de `ln_me` nem o de B/M de forma relevante.
 
 **Escolhas documentadas:**

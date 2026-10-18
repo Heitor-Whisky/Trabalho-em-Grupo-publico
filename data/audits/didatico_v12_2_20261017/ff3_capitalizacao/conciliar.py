@@ -1,6 +1,7 @@
 """Conciliação das diferenças de capitalização da v12.1 (item 2 da revisão da auditoria independente) e sensibilidade da regressão.
 
-Executar da raiz, depois da base v12.2: python data/audits/didatico_v12_2_20261017/ff3_capitalizacao/conciliar.py
+Executar da raiz, depois da base v12.2 (com MKL_THREADING_LAYER=sequential; sem ele o lstsq do numpy aborta neste ambiente):
+    python data/audits/didatico_v12_2_20261017/ff3_capitalizacao/conciliar.py
 As 7 linhas da base que a medição da v12.1 achou (data/audits/didatico_v12_1_20261017/ff3_capitalizacao/efeito_capitalizacao_ff3.csv: pares
 documento-classe em que o FF3 difere da composição do capital da CVM sem evento registrado no FF3). Para cada linha:
 - valor de mercado do FF3 na v12.1, o da v12.2 (igual, salvo a Copel de 31/03/2026, corrigida em data/research/ff3_capitalizacao_v12_2_20261017)

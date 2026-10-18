@@ -1,7 +1,7 @@
 gretl versão 2026b
 Copyright Ramu Ramanathan, Allin Cottrell e Riccardo "Jack" Lucchetti
 Este software é livre e TOTALMENTE SEM GARANTIA
-Sessão atual: 2026-10-17 23:51
+Sessão atual: 2026-10-18 00:14
 ? run abrir_no_gretl.inp
  C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo\data\exports\mestrado_didatico_v12_2_20261017\abrir_no_gretl.inp
 # Executar a partir da pasta desta entrega (base v12.2: a v12.1 com as correções de eventos propagadas ao momento e aos betas, a
@@ -131,17 +131,17 @@ O escalar endpoint_no_trade_b3_rows foi gerado = 0
 ? scalar right_floor_1pp_rows = sum(right_floor_1pp)
 O escalar right_floor_1pp_rows foi gerado = 13
 ? scalar market_rows = sum(complete_market)
-O escalar market_rows foi gerado = 8598
+O escalar market_rows foi gerado = 8530
 ? scalar ln_me_rows = sum(!missing(ln_me))
 O escalar ln_me_rows foi gerado = 9256
 ? scalar mom_rows = sum(!missing(mom_w))
-O escalar mom_rows foi gerado = 8883
+O escalar mom_rows foi gerado = 8814
 ? scalar beta_rows = sum(!missing(beta_w))
-O escalar beta_rows foi gerado = 9216
+O escalar beta_rows foi gerado = 9214
 ? scalar ret_capm_rows = sum(!missing(ret_capm_w))
-O escalar ret_capm_rows foi gerado = 9008
+O escalar ret_capm_rows foi gerado = 9006
 ? scalar ret_ff3_rows = sum(!missing(ret_ff3_w))
-O escalar ret_ff3_rows foi gerado = 9008
+O escalar ret_ff3_rows foi gerado = 9006
 NEW_V12_ROWS=78
 V12_OPERAND_SCOPE_ROWS=1
 V12_MILLS_ROWS=0
@@ -155,12 +155,12 @@ V12_E2_DATING_ROWS=15
 DEFERRED_TAX_REVERSED_ROWS=1
 ENDPOINT_NO_TRADE_B3_ROWS=0
 RIGHT_AT_FLOOR_1PP_ROWS=13
-MARKET_SET_ROWS=8598
+MARKET_SET_ROWS=8530
 LN_ME_ROWS=9256
-MOMENTUM_ROWS=8883
-BETA_ROWS=9216
-RET_CAPM_ROWS=9008
-RET_FF3_ROWS=9008
+MOMENTUM_ROWS=8814
+BETA_ROWS=9214
+RET_CAPM_ROWS=9006
+RET_FF3_ROWS=9006
 # v12.1: linhas na transição do IFRS 16 (regimes de arrendamento diferentes na demonstração e na de 12 meses antes) e linhas que só
 # completam a maturação com as formações da antecessora do D1 (Ambev antiga, IMC Holdings, AES Tietê SA).
 ? scalar ifrs16_rows = sum(ifrs16_transition)
@@ -206,14 +206,14 @@ turnover_w         0,62845     0,53542     0,43806      0,0000      3,2586
               Média     Mediana        D.P.         Mín         Máx
 ln_me        21,606      21,783      2,0267      12,266      27,225
 bm_w       0,014888     0,72981      10,635     -392,83      39,933
-mom_w        10,283      1,5522      53,465     -92,057      575,68
-beta_w       1,0508      1,0058     0,54880    -0,68910      3,5010
+mom_w        10,305      1,5350      53,402     -92,170      578,44
+beta_w       1,0526      1,0066     0,55132    -0,68910      3,5018
 
 ? summary ret_capm_w ret_ff3_w --simple
 
                   Média     Mediana        D.P.         Mín         Máx
-ret_capm_w     -0,22526     -2,2634      23,592     -73,906      343,94
-ret_ff3_w      -0,16307     -1,6932      23,773     -98,593      349,26
+ret_capm_w     -0,22133     -2,2466      23,602     -73,965      343,94
+ret_ff3_w      -0,14713     -1,6980      23,765     -98,019      349,26
 
 # Alternativas: excesso ao Ibovespa e ao CDI, winsorização 2,5/97,5 e papel mais negociado.
 ? summary exc3m_w exccdi3m_w cdi3m_pct ibov3m_pct ret3m_w25 \

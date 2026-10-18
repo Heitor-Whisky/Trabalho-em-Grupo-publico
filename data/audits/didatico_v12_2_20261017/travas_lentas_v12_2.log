@@ -16,4 +16,4 @@ tests/test_regression_locks.py::test_base_reproduces_the_official_output[base_v1
     return left.join_asof(right, on="_asof", by="company_id", strategy="backward").drop("_asof")
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-================== 4 passed, 1 warning in 185.06s (0:03:05) ===================
+================== 4 passed, 1 warning in 203.17s (0:03:23) ===================

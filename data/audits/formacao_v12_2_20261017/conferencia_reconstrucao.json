@@ -1,0 +1,59 @@
+{
+  "janelas_materiais_com_meses_na_serie": 311,
+  "por_tipo_e_situacao": [
+    {
+      "w_type": "b3_series",
+      "situacao": "misto",
+      "len": 5
+    },
+    {
+      "w_type": "b3_series",
+      "situacao": "restrito",
+      "len": 2
+    },
+    {
+      "w_type": "b3_series",
+      "situacao": "todos_reconstruidos",
+      "len": 95
+    },
+    {
+      "w_type": "documental",
+      "situacao": "restrito",
+      "len": 95
+    },
+    {
+      "w_type": "opa_cash_exit",
+      "situacao": "restrito",
+      "len": 13
+    },
+    {
+      "w_type": "succession_documental",
+      "situacao": "restrito",
+      "len": 6
+    },
+    {
+      "w_type": "succession_documental_rights",
+      "situacao": "restrito",
+      "len": 1
+    },
+    {
+      "w_type": "suspend",
+      "situacao": "restrito",
+      "len": 94
+    }
+  ],
+  "com_mes_reconstruido_e_retorno_corrigido": [
+    {
+      "w_type": "b3_series",
+      "janelas": 100,
+      "mediana_abs": 0.0,
+      "max_abs": 6.661338147750937e-16,
+      "acima_2pct": 0,
+      "acima_5pct": 0
+    }
+  ],
+  "inputs": {
+    "data\\audits\\formacao_v12_2_20261017\\resultado\\painel_formacao.parquet": "c4b7251c7d33fea4840bcefc8d0294e2837971e8af5e7600bfad44252114a5b3"
+  },
+  "code_sha256": "46ffff37669867a7a8d94a0cbd165b51a496d73c87f10e360adb9895af3c0559"
+}

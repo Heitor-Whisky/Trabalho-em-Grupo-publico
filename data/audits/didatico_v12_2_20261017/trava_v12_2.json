@@ -4,7 +4,7 @@
   "celulas_por_causa": {
     "capitalizacao_copel": 5,
     "insumo_formacao_v12_2": 3388,
-    "sinais_mercado_v12_2": 39119
+    "sinais_mercado_v12_2": 39658
   },
   "colunas_por_causa": {
     "capitalizacao_copel": [
@@ -51,7 +51,7 @@
   "outra": [],
   "complete_mercado": {
     "v12_1": 8757,
-    "v12_2": 8598
+    "v12_2": 8530
   },
   "sinal_mercado_ajustado": 2416,
   "mom_adjustment": [
@@ -61,22 +61,22 @@
     },
     {
       "mom_adjustment": "b3_mensal",
-      "len": 392
+      "len": 317
     },
     {
       "mom_adjustment": "janela_corrigida",
-      "len": 147
+      "len": 153
     },
     {
       "mom_adjustment": "restrito",
-      "len": 164
+      "len": 233
     }
   ],
-  "beta_nulo_novo": 7,
-  "momento_nulo_novo": 164,
+  "beta_nulo_novo": 9,
+  "momento_nulo_novo": 233,
   "inputs": {
     "data\\exports\\mestrado_didatico_v12_1_20261017\\base_principal.parquet": "7ef16b1a907c2a3818314cde8c1846ff33cffdf38948e75536d44da7875b2801",
-    "data\\exports\\mestrado_didatico_v12_2_20261017\\base_principal.parquet": "15ea2510b6308037b459f252bc8e2adb04f313792f219260ac60ba1325992cab"
+    "data\\exports\\mestrado_didatico_v12_2_20261017\\base_principal.parquet": "7bc703640c49cb56784efd4a22c60f91d34d4815ecea64d219c2dd7815b165be"
   },
   "code_sha256": "3db00dca5f38d59242ceb6d304d527337791bbd1cdbcf0f95867fb4f32883818"
 }
