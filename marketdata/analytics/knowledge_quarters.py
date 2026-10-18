@@ -14,6 +14,24 @@ from marketdata.analytics.normalized_dimensions import comparison_scale, normali
 from marketdata.analytics.account_labels import enabled, label_matches, normalized_label, scope_account_names
 
 
+# v13 stage key method_invariant_cash_flow_totals: the totals of the cash flow statement are the same economic quantity under the
+# direct (DFC_MD) and the indirect (DFC_MI) method (the net operating, investing, financing cash and the net change in cash), so a
+# company that publishes its annual DFC by one method and its ITRs by the other still has a comparable series. Only these codes.
+CASH_FLOW_METHODS = frozenset({"DFC_MI", "DFC_MD"})
+CASH_FLOW_TOTALS = frozenset({"6.01", "6.02", "6.03", "6.05"})
+
+
+def cash_flow_family(statement, code):
+    """'DFC' for a cash-flow total under either method, else the statement itself."""
+    return "DFC" if statement in CASH_FLOW_METHODS and code in CASH_FLOW_TOTALS else statement
+
+
+def method_invariant_mapping(mapping, enabled_flag):
+    """True for a flow mapping of one cash-flow total read from the DFC statements, when the stage key is on."""
+    return bool(enabled_flag and mapping.get("kind") == "flow" and mapping.get("code") in CASH_FLOW_TOTALS
+                and mapping.get("statements") and set(mapping["statements"]) <= CASH_FLOW_METHODS)
+
+
 def quarter_end(end, offset=0):
     d = date.fromisoformat(end)
     n = d.year * 12 + d.month - 1 + offset * 3
@@ -60,8 +78,9 @@ class KnowledgeQuarters:
     including missing accounts. The observation's own document is pinned, rather
     than backdating a later filing. Comparatives compete only after this selection.
     """
-    def __init__(self, rows, documents, observation, consolidated=True, tolerance="0.01", breaks=(), precision_evidence=None, documentary_evidence=None, comparability_policy=None, allow_individual_fallback=False, scope_policy=None):
+    def __init__(self, rows, documents, observation, consolidated=True, tolerance="0.01", breaks=(), precision_evidence=None, documentary_evidence=None, comparability_policy=None, allow_individual_fallback=False, scope_policy=None, method_invariant=False):
         self.cutoff = observation["filing_date"]
+        self.method_invariant = bool(method_invariant)  # v13: cash-flow totals comparable across DFC_MI and DFC_MD
         # As-restated variant: no document is pinned to the observation; at a
         # fixed snapshot cutoff the newest filing of each exact window wins,
         # including comparatives restated in later filings.
@@ -296,7 +315,8 @@ class KnowledgeQuarters:
         key = mapping['variable']
         if key not in self.basis_cache:
             # The basis keeps only the history rows that match the mapping, in order: give it those rows.
-            self.basis_cache[key] = AccountingBasis(matching_rows(self, 'history', mapping), mapping, self.tolerance,
+            basis_mapping = mapping | {'method_invariant': True} if method_invariant_mapping(mapping, self.method_invariant) else mapping
+            self.basis_cache[key] = AccountingBasis(matching_rows(self, 'history', mapping), basis_mapping, self.tolerance,
                 self.precision_evidence, self.cutoff, self.comparability_policy.settings.get('comparison_allowance'),
                 statement_order=self.latest_known, rows_normalized=True,
                 deterministic=bool(self.comparability_policy.settings.get('deterministic_basis')),
@@ -421,7 +441,9 @@ class KnowledgeQuarters:
                                                  'mapping_evidence':equivalence})
                 else:
                     reasons.add('description_equivalence_not_validated_at_cutoff')
-            signatures.add((r["statement_type"], r["account_code"], signature_name, r["consolidated"], r["currency"], comparison_scale(r)))
+            statement_key = (cash_flow_family(r["statement_type"], r["account_code"]) if method_invariant_mapping(mapping, self.method_invariant)
+                             else r["statement_type"])
+            signatures.add((statement_key, r["account_code"], signature_name, r["consolidated"], r["currency"], comparison_scale(r)))
         candidate_reconciliation = None
         selected_candidates = candidates
         if len(values) > 1:

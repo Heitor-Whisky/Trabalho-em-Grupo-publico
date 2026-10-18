@@ -44,7 +44,13 @@ def replaced_windows(cell, later, engine):
         if not row or not engine.cutoff or row["filing_date"] <= engine.cutoff:
             continue
         key = (row["statement_type"], row["account_code"], row["start_date"], row["end_date"])
-        for old in engine.index.get(key, []):
+        olds = list(engine.index.get(key, []))
+        if getattr(engine, "method_invariant", False):  # v13: a late filing under the other DFC method replaces the same total
+            from marketdata.analytics.knowledge_quarters import CASH_FLOW_METHODS, cash_flow_family
+            if cash_flow_family(row["statement_type"], row["account_code"]) == "DFC":
+                for other in sorted(CASH_FLOW_METHODS - {row["statement_type"]}):
+                    olds += engine.index.get((other, row["account_code"], row["start_date"], row["end_date"]), [])
+        for old in olds:
             if (old["analytic_value"] is None or row["analytic_value"] is None
                     or abs(old["analytic_value"] - row["analytic_value"]) > engine.tolerance):
                 replaced.append({"origin": origin, "replaced_origin": old["canonical_id"], "period": [key[2], key[3]],

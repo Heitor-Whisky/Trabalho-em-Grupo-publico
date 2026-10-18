@@ -131,7 +131,11 @@ class AccountingBasis:
             if row.get('quality_status') != 'available' or not row.get('start_date'):
                 continue
             self.rows[row['canonical_id']] = row
-            dimension=(row['company_id'],row['consolidated'],row['statement_type'],row['currency'],
+            statement_key=row['statement_type']
+            if mapping.get('method_invariant'):  # v13 method_invariant_cash_flow_totals: DFC_MI and DFC_MD totals share one dimension
+                from marketdata.analytics.knowledge_quarters import cash_flow_family
+                statement_key=cash_flow_family(row['statement_type'],row['account_code'])
+            dimension=(row['company_id'],row['consolidated'],statement_key,row['currency'],
                 comparison_scale(row),(normalized_label(row['account_name'], mapping['description_normalization']) if enabled(mapping) else row['account_name']) if mapping.get('require_same_description') else None,
                 row.get('equity_column') or '')
             self.dimensions[row['canonical_id']]=dimension

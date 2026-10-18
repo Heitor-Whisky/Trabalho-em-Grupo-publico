@@ -305,7 +305,7 @@ class QuarterlyResearch:
         allow_fallback = self.cfg.get('allow_individual_fallback', False)
         def factory(rows, docs, obs):
             rows = drop_superseded_warmup(rows, obs.get("filing_date"), self.cfg.get("observation_start"))
-            return KnowledgeQuarters(rows, docs, obs, self.cfg.get("consolidated", True), self.cfg.get("tolerance_brl", "0.01"), [b["date"] for b in breaks], self.cfg.get("precision_evidence", {}), self.documentary_evidence, self.comparability_policy, allow_individual_fallback=allow_fallback, scope_policy=getattr(self,'scope_policy',None))
+            return KnowledgeQuarters(rows, docs, obs, self.cfg.get("consolidated", True), self.cfg.get("tolerance_brl", "0.01"), [b["date"] for b in breaks], self.cfg.get("precision_evidence", {}), self.documentary_evidence, self.comparability_policy, allow_individual_fallback=allow_fallback, scope_policy=getattr(self,'scope_policy',None), method_invariant=self.cfg.get("method_invariant_cash_flow_totals", False))
         engine = factory(rows, docs, obs)
         end = obs["reference_date"]
         compute = lambda e: self.basic_cells(e, end, breaks)

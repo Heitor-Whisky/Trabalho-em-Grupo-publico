@@ -76,13 +76,23 @@ class AdvancedIndicators:
             if not label_matches(label,target_names,rule):continue
             definitions.setdefault((statement,code),set()).add(label)
         published=row_keys(self.engine,'rows') if definitions else None
+        groups={}
+        from marketdata.analytics.knowledge_quarters import CASH_FLOW_METHODS,CASH_FLOW_TOTALS
         for (statement,code),labels in definitions.items():
-            if not any((statement,code,label,end) in published for label in labels):
+            # v13 method_invariant_cash_flow_totals: a cash-flow total read from both DFC methods is one mapping (either method may
+            # publish the observation's window; the temporal engine then compares the methods under one family signature)
+            invariant=(getattr(self.engine,'method_invariant',False) and rule['kind']=='flow' and statement in CASH_FLOW_METHODS and code in CASH_FLOW_TOTALS)
+            group=groups.setdefault(('DFC',code) if invariant else (statement,code),{'statements':set(),'labels':set()})
+            group['statements'].add(statement);group['labels'] |= labels
+        for (family,code),group in groups.items():
+            statements=sorted(group['statements']);labels=group['labels']
+            if not any((statement,code,label,end) in published for statement in statements for label in labels):
                 continue
             # Approved synonyms share one code; the temporal engine still checks
             # definition changes between quarters through its signatures.
-            mapping=dict(variable=hashlib.sha256(json.dumps([statement,code,sorted(labels)]).encode()).hexdigest(),
-                concept=name,kind=rule['kind'],statements=[statement],code=code,names=sorted(labels))
+            key=[statements[0],code,sorted(labels)] if len(statements)==1 else [statements,code,sorted(labels)]
+            mapping=dict(variable=hashlib.sha256(json.dumps(key).encode()).hexdigest(),
+                concept=name,kind=rule['kind'],statements=statements,code=code,names=sorted(labels))
             if rule.get('description_normalization'):
                 mapping['description_normalization']=rule['description_normalization']
             if rule.get('description_equivalence'):
