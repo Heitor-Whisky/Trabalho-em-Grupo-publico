@@ -21,6 +21,7 @@ Na v12.2, eram 156 linhas da base com algum sinal, de 59 companhias (113 no conj
 | Regra | Tipo | Meses do FF3 | Companhias | Linhas da base |
 |---|---|---:|---:|---:|
 | 0. `direitos_economicos_classe` | escolha metodológica | 286 | 3 | 77 |
+| 0b. `classe_pela_unit` | correção necessária (achado E1 da auditoria independente) | 9 | 1 | 3 |
 | 1. `escala_potencia_10` | correção necessária | 30 (mês e classe) | 12 | 7 |
 | 2. `transitorio_sem_evidencia` | restrição | 10 | 5 | 10 |
 | 3. `caso_examinado` | restrição | 4 | 3 | 4 |
@@ -40,6 +41,16 @@ Sem a regra, o valor de mercado ficava de 3 a 15 vezes maior. Exemplos:
 
 A convenção do FF3 fica como variante da estimação (`convencao_ff3`) e como cenário (`sem_direitos_economicos`).
 
+**Regra 0b: PN pela unit (Iguatemi, 12/2021 a 08/2022).** A PN não tem negociação própria nesses meses (IGTI4 só negocia desde 09/2022), e o FF3 a avaliava ao preço da ON. A unit IGTI11 é 1 ON + 2 PN; a composição foi conferida quando as três negociam (12/2022: 2,65 + 2 × 8,16 = 18,97 contra 18,50; 28/12/2023: 24,40 contra 24,38). O preço da PN passa a ser (IGTI11 − IGTI3) / 2, pelo último pregão do mês.
+
+| Formação | Valor de mercado antes | Depois |
+|---|---:|---:|
+| 12/2021 | R$ 3,07 bilhões | R$ 4,86 bilhões |
+| 03/2022 | R$ 2,97 bilhões | R$ 5,24 bilhões |
+| 06/2022 | R$ 2,59 bilhões | R$ 4,60 bilhões |
+
+O salto sem evento de 09/2022 (para R$ 5,22 bilhões, quando a IGTI4 começa a negociar) desaparece.
+
 **Regra 1: erros de escala.** A quantidade de uma classe muda por uma potência exata de 10 e volta ao nível anterior. Foram corrigidos dois padrões:
 - o salto e a volta são potências exatas, dentro de 3 meses;
 - só a volta é exata, sem evento nem movimento do preço, depois de um nível que começou com um salto de 3 vezes ou mais no sentido oposto. É o caso da Iguatemi em 12/2021: a reorganização multiplicou as ações por 9,2, mas o documento traz 92.
@@ -54,10 +65,14 @@ Sem uma das duas causas, o salto é de preço real e a linha fica. Exemplo: a Re
 
 Na Cosan Logística, a subscrição documentada no E10 (direito de 0,2586 por ação) explica a passagem de 368 milhões para 463 milhões de ações em dezembro de 2017. Não explica os 1,055 bilhão de maio a setembro, que voltam em outubro.
 
-**Regra 3: casos examinados.** Quantidade incoerente com o preço:
-- Odontoprev 06/2026: o ITR 1T26 traz 2,92 bilhões de ON contra 545 milhões antes, sem evento, sem o preço acompanhar e sem mudança do ativo;
-- Veste 03/2023: grupamento visível no preço, com a quantidade só no documento seguinte;
-- Infracommerce 12/2025 e 03/2026: o mesmo padrão.
+**Regra 3: casos examinados.**
+- **Odontoprev 06/2026:** houve incorporação com a Bradesco Saúde em maio de 2026. Na COTAHIST, o nome passa de ODONTOPREV a BRADSAUDE em 04/05/2026 e o ticker de ODPV3 a SAUD3, com ISIN novo, em 05/05/2026. O ITR 2T26 traz ativo de R$ 41,7 bilhões.
+  - Os 2,92 bilhões de ações e o valor de mercado de R$ 42 bilhões são os da companhia combinada.
+  - Os fundamentos da linha são do ITR 1T26, anterior à incorporação, por isso o valor de mercado fica nulo nessa linha.
+  - A primeira versão desta pasta dizia "sem evento". A auditoria independente da v12.3 corrigiu a evidência (achado E2).
+  - As formações de 03/2026 (janela que atravessa o evento) e de 06/2026 têm a marca `evento_societario_sem_alerta` na base.
+- **Veste 03/2023:** grupamento visível no preço, com a quantidade só no documento seguinte.
+- **Infracommerce 12/2025 e 03/2026:** o mesmo padrão.
 
 Nas regras 2 e 3, o valor de mercado do mês fica nulo. `ln_me` e B/M ficam nulos só nessas linhas, que saem só do conjunto mercado.
 
@@ -65,9 +80,9 @@ Nas regras 2 e 3, o valor de mercado do mês fica nulo. `ln_me` e B/M ficam nulo
 
 | Destino | Sinais |
 |---|---:|
-| corrigido | 29 |
+| corrigido | 30 |
 | restrito | 15 |
-| resolvido pela correção do mês vizinho | 14 |
+| resolvido pela correção do mês vizinho | 13 |
 | mantido com motivo | 109 |
 
 Motivos dos 109 sinais mantidos:
@@ -100,7 +115,7 @@ A opção fica ligada; a trava mostra zero efeito. Uma ponte (o momento composto
 ## 3. Trava contra a v12.2 ([comparar_formacao_v12_3.py](comparar_formacao_v12_3.py), [trava_formacao_v12_3.json](trava_formacao_v12_3.json))
 
 - Os retornos são idênticos.
-- Só muda o `market_value`: 118 linhas da formação, 14 delas nulas.
+- Só muda o `market_value`: 120 linhas da formação, 14 delas nulas.
 - Todas as mudanças estão em meses da tabela de correções, com o valor da capitalização v12.3.
 - Nenhum sinal de mercado muda.
 

@@ -350,7 +350,21 @@
     },
     {
       "scenario": "sem_capitalizacao_corrigida",
-      "observations": 9309,
+      "observations": 9307,
+      "companies": 320,
+      "reference_first": "2012-09-30",
+      "reference_last": "2026-03-31"
+    },
+    {
+      "scenario": "sem_capitalizacao_restrita",
+      "observations": 9303,
+      "companies": 320,
+      "reference_first": "2012-09-30",
+      "reference_last": "2026-03-31"
+    },
+    {
+      "scenario": "sem_evento_societario_sem_alerta",
+      "observations": 9315,
       "companies": 320,
       "reference_first": "2012-09-30",
       "reference_last": "2026-03-31"
@@ -546,7 +560,9 @@
     "sinal_mercado_ajustado": 2416,
     "capitalizacao_pos_documento": 5,
     "capitalizacao_direitos_economicos": 77,
-    "capitalizacao_corrigida": 7
+    "capitalizacao_corrigida": 9,
+    "capitalizacao_restrita": 14,
+    "evento_societario_sem_alerta": 2
   },
   "gretl_inadmissible_originals_na": {
     "roa_pct": 0,

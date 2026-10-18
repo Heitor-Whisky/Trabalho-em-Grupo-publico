@@ -1,7 +1,7 @@
 gretl versão 2026b
 Copyright Ramu Ramanathan, Allin Cottrell e Riccardo "Jack" Lucchetti
 Este software é livre e TOTALMENTE SEM GARANTIA
-Sessão atual: 2026-10-18 12:14
+Sessão atual: 2026-10-18 13:31
 ? run abrir_no_gretl.inp
  C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo\data\exports\mestrado_didatico_v12_3_20261018\abrir_no_gretl.inp
 # Executar a partir da pasta desta entrega (base v12.3: a v12.2 com a capitalização corrigida do FF3, o B/M nulo com patrimônio
@@ -19,7 +19,7 @@ O escalar usable foi gerado = 9317
 ? scalar common = sum(complete_expanded)
 O escalar common foi gerado = 9132
 ? series b3 = (price_source == "b3_cotahist_total_return")
-A série b3 (ID 183) foi gerada
+A série b3 (ID 185) foi gerada
 ? scalar b3_rows = sum(b3)
 O escalar b3_rows foi gerado = 1580
 ? scalar b3_common = sum(b3 && complete_expanded)
@@ -185,12 +185,18 @@ PRIOR_ELIGIBLE_BELOW_8_ROWS=1226
 ? scalar cap_econ_rows = sum(cap_econ_rights)
 O escalar cap_econ_rows foi gerado = 77
 ? scalar cap_fixed_rows = sum(cap_fixed)
-O escalar cap_fixed_rows foi gerado = 7
+O escalar cap_fixed_rows foi gerado = 9
+? scalar cap_restricted_rows = sum(cap_restricted)
+O escalar cap_restricted_rows foi gerado = 14
+? scalar event_no_alert_rows = sum(event_no_alert)
+O escalar event_no_alert_rows foi gerado = 2
 ? scalar bm_missing_rows = sum(ok(ln_me) && missing(bm_w))
 O escalar bm_missing_rows foi gerado = 690
 CAP_ECONOMIC_RIGHTS_ROWS=77
-CAP_FIXED_ROWS=7
+CAP_FIXED_ROWS=9
 LN_ME_WITHOUT_BM_ROWS=690
+CAP_RESTRICTED_ROWS=14
+EVENT_NO_ALERT_ROWS=2
 # Modelo básico e ampliado; a amostra comum aos dois é complete_expanded == 1.
 ? summary ret3m_w roa_w eq_assets_w ln_assets --simple
 
@@ -215,8 +221,8 @@ turnover_w         0,62845     0,53542     0,43806      0,0000      3,2586
 ? summary ln_me bm_w mom_w beta_w --simple
 
               Média     Mediana        D.P.         Mín         Máx
-ln_me        21,589      21,771      2,0179      12,266      27,225
-bm_w         1,2260     0,79538      1,5903    0,013427      43,304
+ln_me        21,589      21,772      2,0180      12,266      27,225
+bm_w         1,2259     0,79466      1,5903    0,013427      43,304
 mom_w        10,305      1,5350      53,402     -92,170      578,44
 beta_w       1,0526      1,0066     0,55132    -0,68910      3,5018
 
@@ -795,12 +801,25 @@ Intervalo completo dos dados: 1:01 - 320:54 (n = 17280)
 # v12.3: sem as linhas com quantidade de ações corrigida (cenário sem_capitalizacao_corrigida).
 ? smpl cap_fixed == 0 --restrict
 Conjunto de dados completo: 17280 observações
-Amostra atual: 9310 observações
+Amostra atual: 9308 observações
 ? summary ret3m_w roa_w --simple
 
                Média     Mediana        D.P.         Mín         Máx
-ret3m_w       2,4878     0,29590      27,063     -73,110      363,21
-roa_w         2,4348      3,6230      13,240     -98,786      172,19
+ret3m_w       2,4874     0,29590      27,065     -73,110      363,21
+roa_w         2,4343      3,6205      13,241     -98,786      172,19
+
+? smpl full
+Intervalo completo dos dados: 1:01 - 320:54 (n = 17280)
+
+# v12.3: sem as linhas com evento societário sem alerta de comparabilidade (cenário sem_evento_societario_sem_alerta).
+? smpl event_no_alert == 0 --restrict
+Conjunto de dados completo: 17280 observações
+Amostra atual: 9315 observações
+? summary ret3m_w roa_w --simple
+
+               Média     Mediana        D.P.         Mín         Máx
+ret3m_w       2,4921     0,29577      27,068     -73,110      363,21
+roa_w         2,4225      3,6188      13,255     -98,786      172,19
 
 ? smpl full
 Intervalo completo dos dados: 1:01 - 320:54 (n = 17280)

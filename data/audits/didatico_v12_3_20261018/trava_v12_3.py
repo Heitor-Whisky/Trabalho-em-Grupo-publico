@@ -11,7 +11,7 @@ Compara base_principal das duas entregas na chave company_id, formation_date. Ex
   - complete_mercado: só pelas duas causas acima (nunca passa de falso a verdadeiro sem um ln_me ou bm que passou a existir);
   - sector e macro_sector: só nas companhias de sector_periods (setor_predominancia/periodos_setor.json);
   - a identificação do arquivo de origem (source_entry/exit_snapshot);
-- colunas novas: capitalizacao_direitos_economicos e capitalizacao_corrigida.
+- colunas novas: capitalizacao_direitos_economicos, capitalizacao_corrigida, capitalizacao_restrita e evento_societario_sem_alerta.
 Qualquer outra diferença faz o script falhar. Saídas: trava_v12_3.json e trava_v12_3_diferencas.csv.
 """
 import json
@@ -28,7 +28,7 @@ B = ROOT / "data/exports/mestrado_didatico_v12_3_20261018"
 FIXES = ROOT / "data/research/ff3_capitalizacao_v12_3_20261018/correcoes_capitalizacao.csv"
 PERIODS = O / "setor_predominancia/periodos_setor.json"
 KEY = ["company_id", "formation_date"]
-NEW = {"capitalizacao_direitos_economicos", "capitalizacao_corrigida"}
+NEW = {"capitalizacao_direitos_economicos", "capitalizacao_corrigida", "capitalizacao_restrita", "evento_societario_sem_alerta"}
 CAP = ("market_value", "ln_me")
 BM = ("bm",)
 WINSOR = {"bm_winsor", "bm_winsor_w25"}

@@ -1,0 +1,353 @@
+{
+ "inputs": {
+  "BASE_ESTUDO_MESTRADO_v12_3.xlsx": "9e568f9f407a178fd8273036d4a2e1276fffe5dfa70df00efc0cbc6861392724",
+  "ENTREGA_FINAL\\catalogo.json": "6c60f7a7bea520b5fcb71f72c3c27f8287e71cb0ca38799ec9add1cca14b0160",
+  "data\\exports\\mestrado_didatico_v12_3_20261018\\base_principal.parquet": "8d8a06bfaf3eb4fcaccc1c2de8541afb98a53b233b260b22c85cb7849a35519b",
+  "data\\exports\\mestrado_didatico_v12_3_20261018\\abrir_no_gretl.inp": "5884461eb2ce4594a9c437b749423cf3ba12dc3055bdd0860dcf4740c8434537"
+ },
+ "excel_abas": [
+  "Apresentação",
+  "Números-chave",
+  "Critérios",
+  "Dicionário",
+  "Base",
+  "Descritivas",
+  "Correlações",
+  "Cenários",
+  "Qualidade",
+  "Empresas",
+  "Resultados",
+  "Limitações"
+ ],
+ "excel_linhas": 9317,
+ "excel_colunas": 78,
+ "excel_colunas_fora_da_base": [],
+ "excel_tem_colunas_v12_3": true,
+ "excel_tem_market_value": false,
+ "excel_chaves_iguais": true,
+ "excel_celulas_comparadas": 708092,
+ "excel_colunas_com_divergencia": [],
+ "excel_apresentacao_linha_versao": [
+  "Base didática v12.3 · 17/10/2026 · a v12.2 com a capitalização do FF3 corrigida (escala, direitos econômicos das ON, restrições com evidência), o B/M nulo com patrimônio <= 0 e o setor por predominância; núcleo básico e ampliado idêntico ao da v12.2 · painel contábil v12 e formação v12.3"
+ ],
+ "excel_resultados_amostra": [
+  [
+   "Observações por conjunto e dependente (dentro da amostra)"
+  ],
+  [
+   "Conjunto",
+   "N: Retorno",
+   "N: Excesso s/ Ibovespa",
+   "N: Ajustado CAPM",
+   "N: Ajustado FF3"
+  ],
+  [
+   "básico",
+   9317,
+   9317,
+   9006,
+   9006
+  ],
+  [
+   "ampliado",
+   9132,
+   9132,
+   8827,
+   8827
+  ],
+  [
+   "mercado",
+   8005,
+   8005,
+   7818,
+   7818
+  ],
+  []
+ ],
+ "excel_numeros_chave_cita_8005": false,
+ "excel_numeros_chave_total": [],
+ "abrir_no_gretl_existe": true,
+ "saida_gretl_existe": true,
+ "gretl_codigo_saida": 0,
+ "gretl_contagens": {
+  "INPUT_ROWS": "9317",
+  "USABLE_ROWS": "9317",
+  "COMMON_SAMPLE_ROWS": "9132",
+  "PRICE_BELOW_1_ROWS": "173",
+  "MARKET_SET_ROWS": "8005",
+  "CAP_ECONOMIC_RIGHTS_ROWS": "77",
+  "LN_ME_WITHOUT_BM_ROWS": "690"
+ },
+ "gretl_erros": 0,
+ "gretl_mapeamento_mercado": [
+  {
+   "original": "sector",
+   "alias": "sector",
+   "divergencias": 0
+  },
+  {
+   "original": "macro_sector",
+   "alias": "macro_sector",
+   "divergencias": 0
+  },
+  {
+   "original": "ln_me",
+   "alias": "ln_me",
+   "divergencias": 0
+  },
+  {
+   "original": "bm",
+   "alias": "bm",
+   "divergencias": 0
+  },
+  {
+   "original": "bm_winsor",
+   "alias": "bm_w",
+   "divergencias": 0
+  },
+  {
+   "original": "complete_mercado",
+   "alias": "complete_market",
+   "divergencias": 0
+  },
+  {
+   "original": "market_value",
+   "alias": "market_value",
+   "divergencias": 0
+  },
+  {
+   "original": "capitalizacao_direitos_economicos",
+   "alias": "cap_econ_rights",
+   "divergencias": 0
+  },
+  {
+   "original": "capitalizacao_corrigida",
+   "alias": "cap_fixed",
+   "divergencias": 0
+  }
+ ],
+ "catalogo": {
+  "didactic_base": {
+   "valor": "data/exports/mestrado_didatico_v12_3_20261018",
+   "existe": true,
+   "contem_v12_3": true
+  },
+  "estimation_results": {
+   "valor": "data/audits/estimacao_v12_3_20261018/v12_3",
+   "existe": true,
+   "contem_v12_3": true
+  },
+  "same_sample_comparison": {
+   "valor": "data/audits/estimacao_v12_3_20261018/v12_3_mesma_amostra",
+   "existe": true,
+   "contem_v12_3": true
+  },
+  "study_workbook": {
+   "valor": "BASE_ESTUDO_MESTRADO_v12_3.xlsx",
+   "existe": true,
+   "contem_v12_3": true
+  },
+  "formation_panel": {
+   "valor": "data/audits/formacao_v12_3_20261018/resultado",
+   "existe": true,
+   "contem_v12_3": true
+  }
+ },
+ "catalogo_status": "current_v12_3",
+ "manifesto_arquivos": 71,
+ "manifesto_divergentes": [],
+ "manifesto_summary": {
+  "observations": 9317,
+  "companies": 320
+ },
+ "csv_parquet_linhas": 9317,
+ "csv_parquet_divergencias": {
+  "sector": 0,
+  "ln_me": 0,
+  "bm": 0,
+  "market_value": 0,
+  "bm_winsor": 0,
+  "complete_mercado": 0,
+  "capitalizacao_direitos_economicos": 0,
+  "capitalizacao_corrigida": 0
+ },
+ "numeros_recalculados": {
+  "linhas": 9317,
+  "companhias": 320,
+  "ampliado": 9132,
+  "mercado": 8005,
+  "preco_abaixo_1": 173,
+  "capitalizacao_corrigida": 7,
+  "capitalizacao_direitos_economicos": 77,
+  "direitos_no_mercado": 15,
+  "sinais_classificados": 167,
+  "sinais_por_destino": {
+   "mantido": 109,
+   "corrigido": 29,
+   "restrito": 15,
+   "resolvido": 14
+  },
+  "motivos_mantidos": {
+   "nivel_do_negocio": 52,
+   "mesmo_preco_bruto": 23,
+   "mudanca_de_capital_documentada": 17,
+   "evento_registrado": 13,
+   "caso examinado": 4
+  }
+ },
+ "leia_me_cita": {
+  "9.317": true,
+  "320": true,
+  "9.132": true,
+  "8.005": true,
+  "8.530": true,
+  "173": true,
+  "77": true,
+  "15 linhas da Track": true,
+  "167 sinais": true,
+  "29 corrigidos": true,
+  "691": true
+ },
+ "fora_colunas_r2": [
+  "r2_fora"
+ ],
+ "fora_principal_completa_max_r2": -0.0013339974451513,
+ "fora_mercado_retorno_v12_3": [
+  {
+   "modelo": "mqo_agrupado",
+   "minimo_treino": 0,
+   "r2_fora": -0.0096
+  },
+  {
+   "modelo": "efeitos_fixos",
+   "minimo_treino": 0,
+   "r2_fora": -0.1666
+  },
+  {
+   "modelo": "fama_macbeth",
+   "minimo_treino": 0,
+   "r2_fora": -0.0133
+  },
+  {
+   "modelo": "mqo_agrupado",
+   "minimo_treino": 16,
+   "r2_fora": -0.0097
+  },
+  {
+   "modelo": "efeitos_fixos",
+   "minimo_treino": 16,
+   "r2_fora": -0.074
+  },
+  {
+   "modelo": "fama_macbeth",
+   "minimo_treino": 16,
+   "r2_fora": -0.0134
+  },
+  {
+   "modelo": "mqo_agrupado",
+   "minimo_treino": 20,
+   "r2_fora": -0.0114
+  },
+  {
+   "modelo": "efeitos_fixos",
+   "minimo_treino": 20,
+   "r2_fora": -0.0667
+  },
+  {
+   "modelo": "fama_macbeth",
+   "minimo_treino": 20,
+   "r2_fora": -0.0139
+  }
+ ],
+ "fora_mercado_retorno_v12_2": [
+  {
+   "modelo": "mqo_agrupado",
+   "minimo_treino": 0,
+   "r2_fora": -0.0452
+  },
+  {
+   "modelo": "efeitos_fixos",
+   "minimo_treino": 0,
+   "r2_fora": -0.1904
+  },
+  {
+   "modelo": "fama_macbeth",
+   "minimo_treino": 0,
+   "r2_fora": -0.0147
+  },
+  {
+   "modelo": "mqo_agrupado",
+   "minimo_treino": 16,
+   "r2_fora": -0.0342
+  },
+  {
+   "modelo": "efeitos_fixos",
+   "minimo_treino": 16,
+   "r2_fora": -0.1193
+  },
+  {
+   "modelo": "fama_macbeth",
+   "minimo_treino": 16,
+   "r2_fora": -0.0283
+  },
+  {
+   "modelo": "mqo_agrupado",
+   "minimo_treino": 20,
+   "r2_fora": -0.0278
+  },
+  {
+   "modelo": "efeitos_fixos",
+   "minimo_treino": 20,
+   "r2_fora": -0.1007
+  },
+  {
+   "modelo": "fama_macbeth",
+   "minimo_treino": 20,
+   "r2_fora": -0.024
+  }
+ ],
+ "fora_r2_positivos": [
+  {
+   "modelo": "fama_macbeth",
+   "amostra": "completa",
+   "winsorizacao": "1_99",
+   "variante": "mesmas_linhas_mercado",
+   "r2_fora": 0.0013
+  },
+  {
+   "modelo": "fama_macbeth",
+   "amostra": "completa",
+   "winsorizacao": "2_5_97_5",
+   "variante": "base",
+   "r2_fora": 0.0019
+  },
+  {
+   "modelo": "fama_macbeth",
+   "amostra": "sem_preco_abaixo_1",
+   "winsorizacao": "1_99",
+   "variante": "base",
+   "r2_fora": 0.0007
+  },
+  {
+   "modelo": "fama_macbeth",
+   "amostra": "sem_sinal_mercado_ajustado",
+   "winsorizacao": "1_99",
+   "variante": "base",
+   "r2_fora": 0.0055
+  },
+  {
+   "modelo": "mqo_agrupado",
+   "amostra": "completa",
+   "winsorizacao": "1_99",
+   "variante": "mesmas_linhas_mercado",
+   "r2_fora": 0.0009
+  },
+  {
+   "modelo": "mqo_agrupado",
+   "amostra": "completa",
+   "winsorizacao": "2_5_97_5",
+   "variante": "base",
+   "r2_fora": 0.0003
+  }
+ ]
+}

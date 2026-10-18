@@ -7,8 +7,12 @@ formação v12.3 são os da v12.2 (trava da formação v12.3). Acrescenta, nas l
 (correcoes_capitalizacao.csv):
 1. capitalizacao_direitos_economicos: valor das ON de Gol, Azul e Track & Field pela razão de direitos econômicos (escolha metodológica de
    18/10/2026); cenário sem_direitos_economicos e variante convencao_ff3 da estimação;
-2. capitalizacao_corrigida: quantidade corrigida por potência de 10 (erro com evidência); cenário sem_capitalizacao_corrigida.
-As linhas restritas (valor de mercado nulo) não precisam de marca: saem do conjunto mercado pelo ln_me nulo.
+2. capitalizacao_corrigida: quantidade corrigida por potência de 10 ou PN pela unit (erros com evidência); cenário sem_capitalizacao_corrigida;
+3. capitalizacao_restrita: valor de mercado restrito (nulo) pelas regras 2 e 3 da correção (achado R1 da auditoria independente da v12.3);
+   cenário sem_capitalizacao_restrita;
+4. evento_societario_sem_alerta: linhas cujo retorno ou fundamento atravessa um evento societário sem alerta de comparabilidade (achado E2
+   da auditoria independente: Odontoprev, incorporação com a Bradesco Saúde em maio de 2026; formações de 31/03/2026, janela que atravessa
+   o evento, e 30/06/2026, fundamentos anteriores ao evento); cenário sem_evento_societario_sem_alerta.
 Saídas: marcas_v12_3.csv e resumo_marcas_v12_3.json.
 """
 import json
@@ -24,7 +28,9 @@ V122 = ROOT / "data/audits/didatico_v12_2_20261017/marcas_v12_2.csv"
 FIXES = ROOT / "data/research/ff3_capitalizacao_v12_3_20261018/correcoes_capitalizacao.csv"
 FORMATION = ROOT / "data/audits/formacao_v12_3_20261018/resultado/painel_formacao.parquet"
 KEY = ["company_id", "formation_date"]
-TYPES = {"capitalizacao_direitos_economicos": "direitos_economicos_classe", "capitalizacao_corrigida": "escala_potencia_10"}
+TYPES = {"capitalizacao_direitos_economicos": ["direitos_economicos_classe"], "capitalizacao_corrigida": ["escala_potencia_10", "classe_pela_unit"],
+         "capitalizacao_restrita": ["transitorio_sem_evidencia", "caso_examinado"]}
+EVENTS = [("BR_CVM_020125", "2026-03-31"), ("BR_CVM_020125", "2026-06-30")]
 
 
 def main():
@@ -35,11 +41,14 @@ def main():
     out = marks
     counts = {}
     for name, kind in TYPES.items():
-        hit = rows.join(fixes.filter(pl.col("tipo") == kind).select("company_id", "ano_mes").unique(), on=["company_id", "ano_mes"], how="semi").select(
+        hit = rows.join(fixes.filter(pl.col("tipo").is_in(kind)).select("company_id", "ano_mes").unique(), on=["company_id", "ano_mes"], how="semi").select(
             KEY).with_columns(pl.lit("true").alias(name))
         counts[name] = hit.height
         out = out.join(hit, on=KEY, how="full", coalesce=True)
-    out = out.with_columns([pl.col(c).fill_null("false") for c in flags + list(TYPES)]).sort(KEY)
+    ev = pl.DataFrame({"company_id": [c for c, _ in EVENTS], "formation_date": [d for _, d in EVENTS], "evento_societario_sem_alerta": ["true"] * len(EVENTS)})
+    counts["evento_societario_sem_alerta"] = ev.height
+    out = out.join(ev, on=KEY, how="full", coalesce=True)
+    out = out.with_columns([pl.col(c).fill_null("false") for c in flags + list(TYPES) + ["evento_societario_sem_alerta"]]).sort(KEY)
     if out.select(KEY).is_duplicated().any():
         raise SystemExit("chave repetida")
     same = out.select(marks.columns).join(marks, on=marks.columns, how="semi").height

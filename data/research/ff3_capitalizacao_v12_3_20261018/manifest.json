@@ -8,6 +8,10 @@
       "meses": 4,
       "companhias": 3
     },
+    "classe_pela_unit": {
+      "meses": 9,
+      "companhias": 1
+    },
     "direitos_economicos_classe": {
       "meses": 286,
       "companhias": 3
@@ -21,6 +25,6 @@
       "companhias": 5
     }
   },
-  "code_sha256": "e7eddd685706114b9bb03e0b4781aacd6f361551818fdbb97e8f7b29f6045931",
-  "saida_sha256": "e211f177d605b1e9dcd85e5843b9c0b338a9128fa2233b845c3a389c283daff5"
+  "code_sha256": "f63ac0e9838343112221df4bd8a3f9c177dddce274010faa4b7dc4a93fe4140e",
+  "saida_sha256": "2d4325ddfa2b49a05161e058faee2c96454e6bd98d2d76bd10f93f6c8baf1e3b"
 }

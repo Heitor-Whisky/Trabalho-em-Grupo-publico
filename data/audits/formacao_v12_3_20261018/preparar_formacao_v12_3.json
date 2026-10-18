@@ -5,7 +5,7 @@
     "provider_return_from_series": true
   },
   "capitalization": {
-    "../../research/ff3_capitalizacao_v12_3_20261018/capitalizacao_documental_contemporanea.parquet": "e211f177d605b1e9dcd85e5843b9c0b338a9128fa2233b845c3a389c283daff5"
+    "../../research/ff3_capitalizacao_v12_3_20261018/capitalizacao_documental_contemporanea.parquet": "2d4325ddfa2b49a05161e058faee2c96454e6bd98d2d76bd10f93f6c8baf1e3b"
   },
   "base": {
     "../formacao_v12_2_20261017/formacao_v12_2.json": "27d3aa19e03c5685d1bdfb97d8568a5590fb7c53cf8fd7f48b38c3b7f33d1b09"

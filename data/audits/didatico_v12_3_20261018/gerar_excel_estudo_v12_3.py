@@ -31,7 +31,7 @@ BASE = ROOT / "data/exports/mestrado_didatico_v12_3_20261018"
 EST = ROOT / "data/audits/estimacao_v12_3_20261018"
 AUD = ROOT / "data/audits/didatico_v12_3_20261018"
 OUT = ROOT / "BASE_ESTUDO_MESTRADO_v12_3.xlsx"
-DELIVERY = "17/10/2026"
+DELIVERY = "18/10/2026"
 
 NAVY, MID, LIGHT, BAND, GRID, TEXT, MUTED = "1F3864", "2F5597", "D9E1F2", "F3F5F9", "BFC7D5", "222222", "595959"
 FONT = "Calibri"
@@ -85,7 +85,8 @@ BASE_COLUMNS = [
     ("sinal_mercado_ajustado", "v12.2: sinal de mercado ajustado", "@"), ("capitalizacao_pos_documento", "v12.2: capitalização posterior ao documento", "@"),
     ("prior_eligible_formations", "Formações anteriores elegíveis na data (ex ante)", "0"),
     # v12.3: capitalização corrigida do FF3
-    ("capitalizacao_direitos_economicos", "v12.3: ON pela razão de direitos econômicos", "@"), ("capitalizacao_corrigida", "v12.3: quantidade corrigida (10^k)", "@"),
+    ("capitalizacao_direitos_economicos", "v12.3: ON pela razão de direitos econômicos", "@"), ("capitalizacao_corrigida", "v12.3: capitalização corrigida", "@"),
+    ("capitalizacao_restrita", "v12.3: valor de mercado restrito", "@"), ("evento_societario_sem_alerta", "v12.3: evento societário sem alerta", "@"),
 ]
 EXTRA_DEFINITIONS = {
     "firm_id": ("Identificador numérico da companhia usado como unidade do painel no Gretl", "", "inteiro"),
@@ -828,7 +829,7 @@ def main():
                                   "documento, 1 sem efeito e 1 corrigida (Copel 31/03/2026, dupla contagem das PN convertidas). A sensibilidade "
                                   "da regressão muda o t de ln_me e B/M só na terceira casa; cenário sem_capitalizacao_pos_documento."),
         ("Capitalização (v12.3)", f"O detector sistemático achou erros de quantidade de ações no FF3: {br(int(b.capitalizacao_corrigida.sum()))} linhas corrigidas "
-                                  "por potência de 10 (CSN Mineração 03/2026, Iguatemi 12/2021 e outras) e 14 com valor de mercado restrito (saltos que revertem "
+                                  "por potência de 10 ou pela unit da Iguatemi (CSN Mineração 03/2026, Iguatemi 2021-2022 e outras) e 14 com valor de mercado restrito (saltos que revertem "
                                   "com quantidade sem evento ou preço repetido de classe ilíquida, e casos examinados). Escolha metodológica: as ON de Gol (1/35), "
                                   f"Azul (1/75) e Track & Field (1/10) pela razão de direitos econômicos ({br(int(b.capitalizacao_direitos_economicos.sum()))} linhas); "
                                   "a convenção do FF3 é a variante convencao_ff3 da estimação."),

@@ -27,7 +27,13 @@ classes alteradas, e o restante do esquema fica igual:
    uma das duas, o salto é de preço real (por exemplo, a PN e a ON da Recrusul em 2025, com preços diferentes), e a linha fica. O valor de
    mercado dos meses dessas formações até a volta fica nulo: ln_me e bm ficam nulos só nessas linhas, que saem só do conjunto mercado.
    Casos: preço de classe ilíquida (Schulz), quantidades que não são potência de 10 (Usiminas 2016, Marisa 2017, Cosan Logística 2017, TPI).
-3. caso_examinado (restrição): linhas da base com a quantidade incoerente com o preço, examinadas uma a uma (EXAMINED, com a evidência).
+0b. classe_pela_unit (correção, achado E1 da auditoria independente da v12.3): a PN da Iguatemi S.A. não tem negociação própria de
+   12/2021 a 08/2022 (IGTI4 só negocia desde 09/2022), e o FF3 a avaliava ao preço da ON (preço da classe mais líquida). A unit IGTI11 é
+   1 ON + 2 PN (composição conferida quando as três negociam: 12/2022, 2,65 + 2 × 8,16 = 18,97 contra 18,50; 28/12/2023, 3,00 + 2 × 10,70 =
+   24,40 contra 24,38), então o preço da PN nesses meses é (IGTI11 − IGTI3) / 2, pelos fechamentos brutos do último pregão do mês na
+   COTAHIST. O valor da PN (e p_PN) passa a esse preço; aplicada antes da regra 1, que depois divide a quantidade de 12/2021 e 01/2022 por 10.
+3. caso_examinado (restrição): linhas da base examinadas uma a uma (EXAMINED, com a evidência): quantidade de antes de um grupamento ao
+   preço de depois dele (Veste, Infracommerce), ou valor de mercado posterior a uma incorporação contra fundamentos anteriores a ela (Odontoprev).
 O conteúdo da saída é reproduzível (mesmas linhas, na ordem da origem, e mesmos valores), mas os bytes do parquet mudam a cada gravação; a
 conferência é pelo conteúdo, e o manifesto da formação v12.3 registra o arquivo que ela usou.
 Saídas: capitalizacao_documental_contemporanea.parquet (mesmo esquema), correcoes_capitalizacao.csv (uma linha por mês e classe corrigidos
@@ -55,7 +61,7 @@ ECONOMIC_RATIO = {
 }
 # (company_id, ano_mes): evidência da restrição
 EXAMINED = {
-    ("BR_CVM_020125", "2026-06"): "Odontoprev: o ITR 1T26 (documento 157625) traz 2,92 bilhões de ON contra 545 milhões no documento anterior (×5,36), sem evento registrado, sem o preço acompanhar (R$ 15,25 → 13,56) e sem mudança do ativo (R$ 1,95 → 2,12 bilhões); o valor de mercado iria a 20 vezes o ativo",
+    ("BR_CVM_020125", "2026-06"): "Odontoprev: incorporação com a Bradesco Saúde em maio de 2026 (COTAHIST: nome ODONTOPREV → BRADSAUDE em 04/05/2026, ODPV3 → SAUD3 com ISIN novo BRSAUDACNOR9 em 05/05/2026, preço contínuo; o ITR 2T26 traz ativo de R$ 41,7 bilhões e patrimônio de R$ 18,7 bilhões, contra R$ 2,1 e 1,4 bilhões antes). Os 2,92 bilhões de ações do documento 157625 são os da companhia combinada e o valor de mercado de R$ 42 bilhões é plausível, mas a linha de 06/2026 tem os fundamentos do ITR 1T26, anterior à incorporação: valor de mercado e patrimônio de entidades diferentes. O valor de mercado fica nulo nessa linha (B/M e ln_me sem sentido); a marca evento_societario_sem_alerta e o cenário sem_evento_societario_sem_alerta cobrem as linhas cujo retorno ou fundamento atravessa o evento (achado E2 da auditoria independente da v12.3)",
     ("BR_CVM_021440", "2023-03"): "Veste: o preço bruto vai de R$ 2,09 a 15,10 em fevereiro de 2023 (fator 7,2 sobre o retorno ajustado, grupamento), e a quantidade só muda no documento de maio (127001); entre os dois, quantidade antes do grupamento ao preço depois dele",
     ("BR_CVM_025747", "2025-12"): "Infracommerce: o preço bruto vai de R$ 0,11 a 1,82 em novembro de 2025 (fator 20 sobre o retorno ajustado, grupamento), e o documento usado (ITR 3T25, 153420) é anterior; quantidade antes do grupamento ao preço depois dele",
     ("BR_CVM_025747", "2026-03"): "Infracommerce: mesma situação de 12/2025 (documento 153420 ainda vigente em março de 2026)",
@@ -77,6 +83,42 @@ def class_value(cap, cls, keys_factor):
     new = pl.col(f"me_{cls}") / pl.col("_f")
     return out.with_columns(pl.when(hit).then(pl.col("me_documental") - pl.col(f"me_{cls}") + new).otherwise(pl.col("me_documental")).alias("me_documental"),
                             pl.when(hit).then(new).otherwise(pl.col(f"me_{cls}")).alias(f"me_{cls}")).drop("_f")
+
+
+UNIT_PRICED = {
+    # company_id: (unit, ON ticker, PN-per-unit, ON-per-unit, first month, last month, evidence)
+    "BR_CVM_008672": ("IGTI11", "IGTI3", 2, 1, "2021-12", "2022-08",
+                      "Iguatemi: PN sem negociação própria (IGTI4 só desde 09/2022); unit IGTI11 = 1 ON + 2 PN, composição conferida em 12/2022 e 12/2023; "
+                      "preço da PN = (IGTI11 − IGTI3) / 2 no último pregão do mês (COTAHIST)"),
+}
+COTAHIST = ROOT / "data/research/cotahist_vista_v11_20261004/anos"
+
+
+def unit_priced(cap):
+    """Rule 0b: the PN without its own price takes the price implied by the unit (unit − n_ON × ON) / n_PN, month-end raw closes."""
+    import glob
+    files = sorted(glob.glob(str(COTAHIST / "*.parquet")))
+    rows = []
+    for cid, (unit, on, n_pn, n_on, first, last, ev) in UNIT_PRICED.items():
+        q = (pl.scan_parquet(files).filter(pl.col("ticker").is_in([unit, on]) & (pl.col("bdi_code") == "02")).select("ticker", "date", "close_per_unit")
+             .collect().with_columns(pl.col("date").str.slice(0, 7).alias("ano_mes")).sort("date").group_by("ticker", "ano_mes").agg(pl.col("close_per_unit").last()))
+        w = q.pivot(on="ticker", index="ano_mes", values="close_per_unit").filter((pl.col("ano_mes") >= first) & (pl.col("ano_mes") <= last))
+        m = cap.filter((pl.col("finalidade") == "mensal") & (pl.col("company_id") == cid) & (pl.col("ano_mes") >= first) & (pl.col("ano_mes") <= last)
+                       & pl.col("p_PN").is_null() & (pl.col("q_PN") > 0)).select("company_id", "ano_mes", "p_ON", "q_PN", "me_PN")
+        m = m.join(w, on="ano_mes", how="left")
+        if m.filter(pl.col(unit).is_null() | (((pl.col(on) / pl.col("p_ON")) - 1).abs() > 1e-9)).height:
+            raise SystemExit(f"{cid}: unit sem pregão no mês ou ON da COTAHIST diferente do preço do FF3")
+        rows.append(m.with_columns(((pl.col(unit) - n_on * pl.col(on)) / n_pn).alias("p_PN_unit"), pl.lit(ev).alias("evidencia")))
+    return pl.concat(rows).with_columns((pl.col("q_PN") * pl.col("p_PN_unit")).alias("me_PN_unit"))
+
+
+def apply_unit(cap, priced):
+    f = priced.select("company_id", "ano_mes", "p_PN_unit", "me_PN_unit")
+    out = cap.join(f, on=["company_id", "ano_mes"], how="left")
+    hit = (pl.col("finalidade") == "mensal") & pl.col("p_PN_unit").is_not_null()
+    return out.with_columns(pl.when(hit).then(pl.col("me_documental") - pl.col("me_PN") + pl.col("me_PN_unit")).otherwise(pl.col("me_documental")).alias("me_documental"),
+                            pl.when(hit).then(pl.col("me_PN_unit")).otherwise(pl.col("me_PN")).alias("me_PN"),
+                            pl.when(hit).then(pl.col("p_PN_unit")).otherwise(pl.col("p_PN")).alias("p_PN")).drop("p_PN_unit", "me_PN_unit")
 
 
 def economic_ratio(cap):
@@ -212,7 +254,8 @@ def main():
     hit = pl.col("finalidade") == "mensal"
     me0 = cap.filter(hit).select("company_id", "ano_mes", pl.col("me_documental").alias("me_antes_mes"))
     ratio = economic_ratio(cap)
-    step0 = class_value(cap, "ON", ratio.select("company_id", "ano_mes", "factor"))
+    priced = unit_priced(cap)
+    step0 = apply_unit(class_value(cap, "ON", ratio.select("company_id", "ano_mes", "factor")), priced)
     fixes = scale_errors(step0)
     step1 = apply_scale(step0, fixes)
     restrict = transitory(step1)
@@ -232,6 +275,9 @@ def main():
         ratio.join(me0, on=["company_id", "ano_mes"]).join(me1, on=["company_id", "ano_mes"]).join(q0, on=["company_id", "ano_mes"]).select(
             "company_id", "ano_mes", pl.lit("ON").alias("classe"), pl.lit("direitos_economicos_classe").alias("tipo"), pl.format("1/{}", pl.col("factor").cast(pl.Int64)).alias("fator"),
             "q_antes", pl.col("q_antes").alias("q_depois"), "me_antes_mes", "me_depois_mes", "evidencia"),
+        priced.join(me0, on=["company_id", "ano_mes"]).join(me1, on=["company_id", "ano_mes"]).select(
+            "company_id", "ano_mes", pl.lit("PN").alias("classe"), pl.lit("classe_pela_unit").alias("tipo"), pl.format("p_PN={}", pl.col("p_PN_unit").round(4)).alias("fator"),
+            pl.col("q_PN").alias("q_antes"), pl.col("q_PN").alias("q_depois"), "me_antes_mes", "me_depois_mes", "evidencia"),
         fixes.join(me0, on=["company_id", "ano_mes"]).join(me1, on=["company_id", "ano_mes"]).select(
             "company_id", "ano_mes", "classe", pl.lit("escala_potencia_10").alias("tipo"), pl.format("10^{}", pl.col("k")).alias("fator"), "q_antes", "q_depois",
             "me_antes_mes", "me_depois_mes", pl.format("quantidade fora por 10^{}; {}", pl.col("k"), pl.col("referencia")).alias("evidencia")),

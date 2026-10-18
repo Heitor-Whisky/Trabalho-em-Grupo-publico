@@ -1183,7 +1183,9 @@
       "beta_months_replaced": "beta_months_b3",
       "beta_months_excluded": "beta_months_excl",
       "capitalizacao_direitos_economicos": "cap_econ_rights",
-      "capitalizacao_corrigida": "cap_fixed"
+      "capitalizacao_corrigida": "cap_fixed",
+      "capitalizacao_restrita": "cap_restricted",
+      "evento_societario_sem_alerta": "event_no_alert"
     },
     "booleans_as_integers": true,
     "inadmissible_originals_as_na": true
@@ -2599,11 +2601,27 @@
     },
     {
       "variable": "capitalizacao_corrigida",
-      "definition": "A quantidade de ações do FF3 no mês da formação foi corrigida por potência de 10 (v12.3)",
+      "definition": "A capitalização do FF3 no mês da formação foi corrigida: quantidade por potência de 10 ou PN pela unit (v12.3)",
       "formula": "",
       "unit": "booleano",
-      "limitation": "Erro do documento com evidência (fator exato e documento vizinho); data/research/ff3_capitalizacao_v12_3_20261018; cenário sem_capitalizacao_corrigida.",
+      "limitation": "Erro com evidência (fator exato e documento vizinho; composição da unit IGTI11); data/research/ff3_capitalizacao_v12_3_20261018; cenário sem_capitalizacao_corrigida.",
       "gretl_name": "cap_fixed"
+    },
+    {
+      "variable": "capitalizacao_restrita",
+      "definition": "O valor de mercado do FF3 no mês da formação foi restrito (nulo) na v12.3",
+      "formula": "",
+      "unit": "booleano",
+      "limitation": "Salto que reverte com quantidade sem evento ou preço repetido de classe ilíquida, ou caso examinado; ln_me e B/M nulos; cenário sem_capitalizacao_restrita.",
+      "gretl_name": "cap_restricted"
+    },
+    {
+      "variable": "evento_societario_sem_alerta",
+      "definition": "O retorno ou o fundamento da linha atravessa um evento societário sem alerta de comparabilidade (v12.3)",
+      "formula": "",
+      "unit": "booleano",
+      "limitation": "Odontoprev: incorporação com a Bradesco Saúde em maio de 2026 (ODPV3 → SAUD3); cenário sem_evento_societario_sem_alerta.",
+      "gretl_name": "event_no_alert"
     }
   ],
   "horizon_alternatives": [
@@ -2889,7 +2907,17 @@
     [
       "sem_capitalizacao_corrigida",
       "capitalizacao_corrigida",
-      "Sem as linhas cuja quantidade de ações do FF3 foi corrigida por potência de 10 (erro com evidência, v12.3)"
+      "Sem as linhas cuja quantidade de ações do FF3 foi corrigida por potência de 10 ou cuja PN foi avaliada pela unit (erros com evidência, v12.3)"
+    ],
+    [
+      "sem_capitalizacao_restrita",
+      "capitalizacao_restrita",
+      "Sem as linhas cujo valor de mercado foi restrito (nulo) na v12.3; elas já ficam fora do conjunto mercado"
+    ],
+    [
+      "sem_evento_societario_sem_alerta",
+      "evento_societario_sem_alerta",
+      "Sem as linhas cujo retorno ou fundamento atravessa um evento societário sem alerta de comparabilidade (Odontoprev e Bradesco Saúde, 2026)"
     ]
   ],
   "overlap_report": "split",

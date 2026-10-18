@@ -188,7 +188,11 @@ Origem: [auditoria independente da v12.1](../../data/audits/auditoria_independen
 Origem: auditoria geral de 18/10/2026 (inventário dos registros, auditoria de dados da v12.2 e de código e documentação) e o plano aprovado no mesmo dia. Entregas: [formação v12.3](../../data/audits/formacao_v12_3_20261018/LEIA_ME.md), [base v12.3](../../data/exports/mestrado_didatico_v12_3_20261018/LEIA_ME_BASE_DIDATICA_V12_3.md) e [estimação v12.3](../../data/audits/estimacao_v12_3_20261018/estimar_v12_3.py).
 
 **Correções feitas:**
-- **Capitalização do FF3:** o detector sistemático e a classificação de todos os 167 sinais. Há 7 linhas com a quantidade corrigida por potência de 10 (CSN Mineração 03/2026, Iguatemi 12/2021 e outras) e 14 com o valor de mercado restrito, com evidência.
+- **Capitalização do FF3:** o detector sistemático e a classificação de todos os 167 sinais.
+  - 7 linhas têm a quantidade corrigida por potência de 10 (CSN Mineração 03/2026, Iguatemi 12/2021 e outras).
+  - 3 linhas da Iguatemi têm a PN avaliada pela unit IGTI11 (achado E1 da [auditoria independente da v12.3](../../data/audits/auditoria_independente_v12_3_20261018/RELATORIO_AUDITORIA_V12_3.md)).
+  - 14 linhas têm o valor de mercado restrito com evidência (marca `capitalizacao_restrita`).
+  - A Odontoprev 06/2026 é a incorporação com a Bradesco Saúde (achado E2), marcada como `evento_societario_sem_alerta`.
 - **Documentação, interface e atalho:**
   - catálogo apontando para a v12.3;
   - página Tarefas com as versões ordenadas por número e o script de estimação da versão;
@@ -215,7 +219,9 @@ Origem: auditoria geral de 18/10/2026 (inventário dos registros, auditoria de d
 | Ponte do momento nas janelas .B3 (25 momentos nulos) | melhoria possível | `provider_return_from_series` não tem efeito: as janelas atravessam uma quebra de segmento da própria série. Uma ponte composta pelos trechos de cada segmento pediria uma regra nova. |
 | Erros de quantidade sem sinal (nível errado e estável) | limite do método | O detector só vê saltos, resíduos, níveis extremos e repetições. |
 | Quantidade em milhares nos primeiros documentos da Enjoei e da Livetech | fora da base | Antes da primeira linha da base; sem efeito. |
-| Razão de direitos econômicos de outras companhias | limite documentado | Só Gol, Azul e Track & Field têm a razão documentada; as demais ON seguem a convenção do FF3, que é a mesma economia da PN. |
+| Classes sem preço próprio avaliadas ao preço de outra classe (38 companhias, 540 linhas, 353 no conjunto mercado; achado R3) | limite documentado | Só Gol, Azul e Track & Field (razão de direitos econômicos) e Iguatemi (unit) foram tratadas. As demais seguem a convenção do FF3; em alguns casos, a razão entre as classes fica longe de 1. |
+| B/M com patrimônio total, inclusive não controladores (achado R4) | limite do painel | O painel não tem o patrimônio dos controladores. |
+| Coeficientes do conjunto mercado que mudam de sinal entre estimadores (achado R6) | interpretação | É assunto da etapa de pesquisa: a especificação final e a leitura dos resultados. |
 | Meses antes de 2010 nos betas de 60 meses | limite do método | Sem série B3 de referência. |
 | Bradespar, General Shopping, IGB e Porto do Açu (política contábil de uma companhia só); EUCA4 30/09/2011 (teste de provento inconclusivo) | sem ação | Pelo precedente da Jereissati; seguem sem alerta. |
 | Higiene de código: um só ponto para o símbolo B3 (`ticker + ".B3"`), uma só lógica de antecessora (`predecessor_maturity` e `prior_eligible_formations`) e uma proteção contra símbolo repetido entre arquivos de referência | manutenção | Mexem no código que as formações v12.2 e v12.3 usam; ficam para quando houver motivo para nova formação, com a trava. |

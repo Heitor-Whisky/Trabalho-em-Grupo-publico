@@ -2,10 +2,10 @@
   "linhas": 9317,
   "companhias": 320,
   "celulas_por_causa": {
-    "bm_pl_nao_positivo_ou_capitalizacao": 1454,
-    "capitalizacao_v12_3": 224,
+    "bm_pl_nao_positivo_ou_capitalizacao": 1456,
+    "capitalizacao_v12_3": 228,
     "conjunto_mercado": 525,
-    "limites_bm_por_data": 2156,
+    "limites_bm_por_data": 2160,
     "setor_por_predominancia": 360
   },
   "colunas_por_causa": {
@@ -40,10 +40,10 @@
     "passa_a_verdadeiro": 0
   },
   "linhas_pl_nao_positivo": 691,
-  "linhas_com_capitalizacao_corrigida": 98,
+  "linhas_com_capitalizacao_corrigida": 100,
   "market_value_nulo_novo": 14,
   "capitalizacao_direitos_economicos": 77,
-  "capitalizacao_corrigida": 7,
+  "capitalizacao_corrigida": 9,
   "setor_alterado": [
     {
       "company_id": "BR_CVM_013781",
@@ -90,9 +90,9 @@
   ],
   "inputs": {
     "data\\exports\\mestrado_didatico_v12_2_20261017\\base_principal.parquet": "7bc703640c49cb56784efd4a22c60f91d34d4815ecea64d219c2dd7815b165be",
-    "data\\exports\\mestrado_didatico_v12_3_20261018\\base_principal.parquet": "8d8a06bfaf3eb4fcaccc1c2de8541afb98a53b233b260b22c85cb7849a35519b",
-    "data\\research\\ff3_capitalizacao_v12_3_20261018\\correcoes_capitalizacao.csv": "6af26244a9a48faa85e7972ec090cdd9c97629c98ab22b807284276ad4f1cfe3",
+    "data\\exports\\mestrado_didatico_v12_3_20261018\\base_principal.parquet": "d93273237a90eb5bcdb0fcccd566d490a33c83b5437494d9bbb70eeee72ff6d9",
+    "data\\research\\ff3_capitalizacao_v12_3_20261018\\correcoes_capitalizacao.csv": "d2c4ecc12da909020befcab221da8d2eac3a02c4afdad8fb57803065163dbb12",
     "data\\audits\\didatico_v12_3_20261018\\setor_predominancia\\periodos_setor.json": "845549b2aaa10dcebb61dd9ce351e28c14d53529676be7e021987136cd4b3f4d"
   },
-  "code_sha256": "874f673e3d88bc3de4fdca33792a0c0682e06f2e44e4da34b547aeb0c82d78ff"
+  "code_sha256": "0418d8602099313ce172bb8593285a8bdf88f181c49306b6042cadddf281d396"
 }

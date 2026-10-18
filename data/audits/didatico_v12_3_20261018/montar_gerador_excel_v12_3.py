@@ -15,6 +15,7 @@ SRC = ROOT / "data/audits/didatico_v12_2_20261017/gerar_excel_estudo_v12_2.py"
 DST = ROOT / "data/audits/didatico_v12_3_20261018/gerar_excel_estudo_v12_3.py"
 
 EDITS = [
+    ('DELIVERY = "17/10/2026"', 'DELIVERY = "18/10/2026"'),  # achado R8 da auditoria independente da v12.3
     ('"""Planilha didática da base v12.2 para o leitor do estudo (fundamentos financeiros e retornos futuros trimestrais).\n\n'
      'Gerado por data/audits/didatico_v12_2_20261017/montar_gerador_excel_v12_2.py a partir do gerador da v12.1; não editar à mão. Entradas:\n'
      'data/exports/mestrado_didatico_v12_2_20261017, data/audits/estimacao_v12_2_20261017/v12_2*, trava_v12_2.json; saída BASE_ESTUDO_MESTRADO_v12_2.xlsx.\n',
@@ -29,7 +30,8 @@ EDITS = [
     ('    ("prior_eligible_formations", "Formações anteriores elegíveis na data (ex ante)", "0"),\n]',
      '    ("prior_eligible_formations", "Formações anteriores elegíveis na data (ex ante)", "0"),\n'
      '    # v12.3: capitalização corrigida do FF3\n'
-     '    ("capitalizacao_direitos_economicos", "v12.3: ON pela razão de direitos econômicos", "@"), ("capitalizacao_corrigida", "v12.3: quantidade corrigida (10^k)", "@"),\n]'),
+     '    ("capitalizacao_direitos_economicos", "v12.3: ON pela razão de direitos econômicos", "@"), ("capitalizacao_corrigida", "v12.3: capitalização corrigida", "@"),\n'
+     '    ("capitalizacao_restrita", "v12.3: valor de mercado restrito", "@"), ("evento_societario_sem_alerta", "v12.3: evento societário sem alerta", "@"),\n]'),
     ('    "sem_maturacao_antecessora": "Sem contar as formações da antecessora do D1 na maturação da sucessora (Ambev, IMC e AES Tietê; v12.1)",',
      '    "sem_maturacao_antecessora": "Sem contar as formações da antecessora do D1 na maturação da sucessora (Ambev, IMC e AES Tietê; v12.1)",\n'
      '    "bm_com_pl_negativo": "B/M também com patrimônio <= 0, como na v12.2 (a principal da v12.3 deixa o B/M nulo; só o conjunto mercado muda)",'),
@@ -81,7 +83,7 @@ EDITS = [
      '                    "patrimônio <= 0), o conjunto mercado e o setor das 6 companhias reclassificadas por predominância.", ncols=6, height=44)'),
     ('        ("Históricos curtos", f"A regra exige 4 formações anteriores elegíveis',
      '        ("Capitalização (v12.3)", f"O detector sistemático achou erros de quantidade de ações no FF3: {br(int(b.capitalizacao_corrigida.sum()))} linhas corrigidas "\n'
-     '                                  "por potência de 10 (CSN Mineração 03/2026, Iguatemi 12/2021 e outras) e 14 com valor de mercado restrito (saltos que revertem "\n'
+     '                                  "por potência de 10 ou pela unit da Iguatemi (CSN Mineração 03/2026, Iguatemi 2021-2022 e outras) e 14 com valor de mercado restrito (saltos que revertem "\n'
      '                                  "com quantidade sem evento ou preço repetido de classe ilíquida, e casos examinados). Escolha metodológica: as ON de Gol (1/35), "\n'
      '                                  f"Azul (1/75) e Track & Field (1/10) pela razão de direitos econômicos ({br(int(b.capitalizacao_direitos_economicos.sum()))} linhas); "\n'
      '                                  "a convenção do FF3 é a variante convencao_ff3 da estimação."),\n'

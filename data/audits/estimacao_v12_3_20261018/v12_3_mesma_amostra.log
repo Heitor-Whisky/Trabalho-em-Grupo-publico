@@ -2,28 +2,28 @@
 0         retorno   basico_x_ampliado   mqo_agrupado  4506       -0.00133       -0.00442  -0.00309  0.10728  0.74814
 1         retorno   basico_x_ampliado  efeitos_fixos  4506       -0.15675       -0.15934  -0.00259  0.30744  0.26003
 2         retorno   basico_x_ampliado   fama_macbeth  4506        0.00037       -0.00153  -0.00190  0.38209  0.77058
-15        retorno  ampliado_x_mercado   mqo_agrupado  4506       -0.00442       -0.00965  -0.00523  0.68915  0.24397
-16        retorno  ampliado_x_mercado  efeitos_fixos  4506       -0.15934       -0.16656  -0.00722  0.84295  0.01689
-17        retorno  ampliado_x_mercado   fama_macbeth  4506       -0.00153       -0.01331  -0.01178  0.09765  0.90095
+15        retorno  ampliado_x_mercado   mqo_agrupado  4506       -0.00442       -0.00966  -0.00524  0.68865  0.24432
+16        retorno  ampliado_x_mercado  efeitos_fixos  4506       -0.15934       -0.16655  -0.00721  0.84318  0.01695
+17        retorno  ampliado_x_mercado   fama_macbeth  4506       -0.00153       -0.01331  -0.01178  0.09776  0.90086
 30   excesso_ibov   basico_x_ampliado   mqo_agrupado  4506       -0.00120       -0.00363  -0.00242  0.02117  0.96740
 31   excesso_ibov   basico_x_ampliado  efeitos_fixos  4506       -0.14992       -0.15091  -0.00098  0.50523  0.46360
 32   excesso_ibov   basico_x_ampliado   fama_macbeth  4506       -0.00120       -0.00449  -0.00329  0.06161  0.95034
-45   excesso_ibov  ampliado_x_mercado   mqo_agrupado  4506       -0.00363       -0.00730  -0.00367  0.64327  0.24322
-46   excesso_ibov  ampliado_x_mercado  efeitos_fixos  4506       -0.15091       -0.15550  -0.00460  0.84596  0.04913
-47   excesso_ibov  ampliado_x_mercado   fama_macbeth  4506       -0.00449       -0.01735  -0.01286  0.09124  0.88873
+45   excesso_ibov  ampliado_x_mercado   mqo_agrupado  4506       -0.00363       -0.00731  -0.00368  0.64254  0.24363
+46   excesso_ibov  ampliado_x_mercado  efeitos_fixos  4506       -0.15091       -0.15553  -0.00462  0.84491  0.04938
+47   excesso_ibov  ampliado_x_mercado   fama_macbeth  4506       -0.00449       -0.01734  -0.01286  0.09130  0.88868
 60           capm   basico_x_ampliado   mqo_agrupado  4319       -0.00001       -0.00206  -0.00206  0.01292  0.97656
 61           capm   basico_x_ampliado  efeitos_fixos  4319       -0.15394       -0.15487  -0.00092  0.61046  0.43996
 62           capm   basico_x_ampliado   fama_macbeth  4319        0.00047       -0.00236  -0.00283  0.09350  0.91794
-75           capm  ampliado_x_mercado   mqo_agrupado  4319       -0.00206       -0.00532  -0.00325  0.62724  0.23961
-76           capm  ampliado_x_mercado  efeitos_fixos  4319       -0.15487       -0.16434  -0.00947  0.69342  0.07280
-77           capm  ampliado_x_mercado   fama_macbeth  4319       -0.00236       -0.01431  -0.01194  0.12062  0.85525
+75           capm  ampliado_x_mercado   mqo_agrupado  4319       -0.00206       -0.00533  -0.00326  0.62617  0.24017
+76           capm  ampliado_x_mercado  efeitos_fixos  4319       -0.15487       -0.16437  -0.00950  0.69223  0.07314
+77           capm  ampliado_x_mercado   fama_macbeth  4319       -0.00236       -0.01431  -0.01194  0.12060  0.85526
 90            ff3   basico_x_ampliado   mqo_agrupado  4319       -0.00114       -0.00422  -0.00308  0.03978  0.95352
 91            ff3   basico_x_ampliado  efeitos_fixos  4319       -0.19405       -0.19347   0.00058  0.62865  0.20886
 92            ff3   basico_x_ampliado   fama_macbeth  4319       -0.00175       -0.00551  -0.00376  0.01507  0.98666
-105           ff3  ampliado_x_mercado   mqo_agrupado  4319       -0.00422       -0.00368   0.00054  0.89532  0.19823
-106           ff3  ampliado_x_mercado  efeitos_fixos  4319       -0.19347       -0.20015  -0.00668  0.68236  0.11144
-107           ff3  ampliado_x_mercado   fama_macbeth  4319       -0.00551       -0.01140  -0.00589  0.46818  0.61755
+105           ff3  ampliado_x_mercado   mqo_agrupado  4319       -0.00422       -0.00368   0.00054  0.89597  0.19856
+106           ff3  ampliado_x_mercado  efeitos_fixos  4319       -0.19347       -0.20017  -0.00671  0.68094  0.11197
+107           ff3  ampliado_x_mercado   fama_macbeth  4319       -0.00551       -0.01140  -0.00589  0.46856  0.61729
 
-real	5m38.006s
+real	5m37.483s
 user	0m0.000s
-sys	0m0.016s
+sys	0m0.015s

@@ -73,8 +73,11 @@ printf "SIGNAL_ADJUSTED_ROWS=%.0f\nCAP_AFTER_DOCUMENT_ROWS=%.0f\nPRIOR_ELIGIBLE_
 # B/M nulo por patrimônio menor ou igual a zero (convenção de Fama-French).
 scalar cap_econ_rows = sum(cap_econ_rights)
 scalar cap_fixed_rows = sum(cap_fixed)
+scalar cap_restricted_rows = sum(cap_restricted)
+scalar event_no_alert_rows = sum(event_no_alert)
 scalar bm_missing_rows = sum(ok(ln_me) && missing(bm_w))  # valor de mercado sem B/M: patrimônio <= 0
 printf "CAP_ECONOMIC_RIGHTS_ROWS=%.0f\nCAP_FIXED_ROWS=%.0f\nLN_ME_WITHOUT_BM_ROWS=%.0f\n", cap_econ_rows, cap_fixed_rows, bm_missing_rows
+printf "CAP_RESTRICTED_ROWS=%.0f\nEVENT_NO_ALERT_ROWS=%.0f\n", cap_restricted_rows, event_no_alert_rows
 # Modelo básico e ampliado; a amostra comum aos dois é complete_expanded == 1.
 summary ret3m_w roa_w eq_assets_w ln_assets --simple
 summary cfo_assets_w growth_w debt_assets_w cash_assets_w turnover_w --simple
@@ -240,6 +243,10 @@ summary ret3m_w roa_w --simple
 smpl full
 # v12.3: sem as linhas com quantidade de ações corrigida (cenário sem_capitalizacao_corrigida).
 smpl cap_fixed == 0 --restrict
+summary ret3m_w roa_w --simple
+smpl full
+# v12.3: sem as linhas com evento societário sem alerta de comparabilidade (cenário sem_evento_societario_sem_alerta).
+smpl event_no_alert == 0 --restrict
 summary ret3m_w roa_w --simple
 smpl full
 # v12.2: sem as linhas com sinal de mercado ajustado (cenário sem_sinal_mercado_ajustado).

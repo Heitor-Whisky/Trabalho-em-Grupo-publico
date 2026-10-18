@@ -1,0 +1,512 @@
+{
+ "objeto": "data/exports/mestrado_didatico_v12_3_20261018",
+ "data": "2026-10-18",
+ "parecer": {
+  "nucleo_basico_ampliado": "íntegro e idêntico à v12.2",
+  "conjunto_mercado_interpretavel": "sim, com ressalvas (R1-R7) e cautela com a instabilidade dos sinais entre estimadores",
+  "erros_de_origem_remanescentes": [
+   "E1 Iguatemi: PN avaliada ao preço da ON em 3 linhas do mercado (ME subestimado em 37-44%)",
+   "E2 Odontoprev 06/2026: evidência da restrição falsa; operação com a Bradesco Saúde não marcada"
+  ],
+  "impacto_numerico": "max |Δt| 0,006 (E1) e 0,007 (E2); nenhum muda conclusões"
+ },
+ "contagem": {
+  "erro": 2,
+  "ressalva": 8,
+  "conforme": 18
+ },
+ "achados": [
+  {
+   "id": "C1",
+   "classe": "conforme",
+   "evidencia": "mesmas 9.317 chaves e 320 companhias; 191 colunas protegidas sem diferença (resultado_estrutura.json)",
+   "script": "auditar_estrutura.py"
+  },
+  {
+   "id": "C2",
+   "classe": "conforme",
+   "evidencia": "13 colunas diferem, todas permitidas: bm_winsor_w25 1.207, bm_winsor 949, bm 722, bm_admissible 704, complete_mercado 525, sector/macro_sector 180, market_value/ln_me 98, metadados ln_me/bm 14 (estrutura_colunas_diferentes.csv)",
+   "script": "auditar_estrutura.py"
+  },
+  {
+   "id": "C3",
+   "classe": "conforme",
+   "evidencia": "painel_formacao v12.3 x v12.2: só market_value difere (118 linhas); retornos_formacao idêntico",
+   "script": "auditar_estrutura.py"
+  },
+  {
+   "id": "R1",
+   "classe": "ressalva",
+   "evidencia": "14 linhas com market_value restrito (9 no mercado da v12.2) sem marca nem cenário próprios (estrutura_market_value_restrito.csv)",
+   "script": "auditar_estrutura.py"
+  },
+  {
+   "id": "C4",
+   "classe": "conforme",
+   "evidencia": "CSN Mineração 03/2026: CMIN3 R$ 4,95 x 5.426,7 mi = R$ 26,86 bi = base (era 268,6 bi) (cap_cotahist_conferencia.csv)",
+   "script": "auditar_capitalizacao.py"
+  },
+  {
+   "id": "C5",
+   "classe": "conforme",
+   "evidencia": "razão de direitos só onde a ON não tem preço: Gol 122 meses/35, Azul 92/75, T&F 72/10, 0 meses com p_ON; sem GOLL3/TFCO3 na COTAHIST; AZUL3 só desde 20/04/2026; Gol 2018-05: 34,0 ON por PN convertida; base = COTAHIST (razão 1,000); Gol/Azul todas com PL<=0, T&F 15 no mercado",
+   "script": "auditar_capitalizacao.py"
+  },
+  {
+   "id": "C6",
+   "classe": "conforme",
+   "evidencia": "restrições confirmadas: Veste (LLIS3 1,73 -> VSTE3 12,93 em 09/02/2023), Infracommerce (IFCM3 x20,2 em 07/11/2025), Usiminas 09/2016 (documento só com 197,5 mi ON); anuladas em vez de corrigidas (conservador)",
+   "script": "auditar_capitalizacao.py"
+  },
+  {
+   "id": "E1",
+   "classe": "erro",
+   "evidencia": "Iguatemi 12/2021, 03/2022, 06/2022 (3 linhas no mercado): PN sem preço avaliada ao preço da ON (2,73); pela unit IGTI11=1ON+2PN, ME 4,86/5,24/4,60 bi contra 3,07/2,97/2,59 na base (razão 0,63/0,57/0,56); salto para 5,22 bi em 09/2022 sem evento; impacto max |Δt| 0,006",
+   "script": "auditar_capitalizacao.py; auditar_estimacao.py"
+  },
+  {
+   "id": "E2",
+   "classe": "erro",
+   "evidencia": "Odontoprev 06/2026: evidência 'sem evento' é falsa: COTAHIST ODONTOPREV->BRADSAUDE (04/05/2026), ODPV3->SAUD3 com ISIN novo (05/05/2026), ativo 2,12->41,71 bi e PL 1,43->18,71 bi no ITR 2T26; restrição defensável por descasamento ME pós-operação x PL anterior; a linha 06/2026 fica no básico sem marca de evento; impacto max |Δt| 0,007",
+   "script": "auditar_capitalizacao.py; auditar_estimacao.py"
+  },
+  {
+   "id": "C7",
+   "classe": "conforme",
+   "evidencia": "detector próprio na v12.3: saltos que revertem 16->1 (fora do mercado), ME>10x ativo 22->5 (0 no mercado), resíduo>1 no mercado 39->9, todos 'mantido' com motivo documentado (cap_sinais_v12_3.csv)",
+   "script": "auditar_capitalizacao.py"
+  },
+  {
+   "id": "R2",
+   "classe": "ressalva",
+   "evidencia": "20 linhas do mercado com B/M positivo < 0,05 sem destino na classificação oficial (Bombril, Telebras, Ecorodovias, Suzano...), sem resíduo de ln ME (cap_sinais_mercado_sem_destino.csv)",
+   "script": "auditar_capitalizacao.py"
+  },
+  {
+   "id": "R3",
+   "classe": "ressalva",
+   "evidencia": "preço emprestado entre classes: 38 companhias, 540 linhas, 353 no mercado; ON ao preço da PN fora das 3: 24 companhias, 247 linhas, 152 no mercado; razões de preço longe de 1 (Schulz 0,21, Dohler 0,60, EMAE 0,63, Eletrobras PNA 1,78) (cap_classes_preco_emprestado.csv)",
+   "script": "auditar_capitalizacao.py"
+  },
+  {
+   "id": "C8",
+   "classe": "conforme",
+   "evidencia": "Enjoei e Livetech sem sinal nas linhas da base (ME/ativo 0,36-0,91 e 0,10-0,19)",
+   "script": "auditar_capitalizacao.py"
+  },
+  {
+   "id": "C9",
+   "classe": "conforme",
+   "evidencia": "bm nulo em 765 = esperado (711 PL<0, 75 ME nulo); bm=PL/ME no resto; winsor confere com os limites gravados nas 54 datas (1/99 e 2,5/97,5); complete_mercado refeito sem diferença",
+   "script": "auditar_bm.py"
+  },
+  {
+   "id": "C10",
+   "classe": "conforme",
+   "evidencia": "mercado 8.530 -> 8.005: saem 516 por PL<=0 (49 companhias) e 9 por ME restrito; entram 0; variância de bm_winsor 84,3 -> 2,27",
+   "script": "auditar_bm.py"
+  },
+  {
+   "id": "R4",
+   "classe": "ressalva",
+   "evidencia": "B/M usa PL total, com os minoritários (sem PL dos controladores no painel); ex.: Metalúrgica Gerdau 12/2015 B/M 51,5 (ME confere com a COTAHIST)",
+   "script": "auditar_bm.py"
+  },
+  {
+   "id": "C11",
+   "classe": "conforme",
+   "evidencia": "CSU 2025 62,63%, Dexxos 2019 64,68%, Embpar 2020 71,25% conferidos nos textos; setor só em 6 companhias/180 linhas dentro dos períodos; setor_fca_na_data inalterado",
+   "script": "auditar_setor.py"
+  },
+  {
+   "id": "R5",
+   "classe": "ressalva",
+   "evidencia": "evidência por 3 exercícios por companhia; anos intermediários inferidos",
+   "script": "auditar_setor.py"
+  },
+  {
+   "id": "C12",
+   "classe": "conforme",
+   "evidencia": "57 t do principal reproduzidos (max |Δt| 9e-12): básico ROA 2,87/2,54; mercado ROA 2,60/1,63/0,36, ln_me -1,61/-5,15/-2,12, B/M 1,71/1,71/-1,92, momento 3,38/2,34/2,19",
+   "script": "auditar_estimacao.py"
+  },
+  {
+   "id": "C13",
+   "classe": "conforme",
+   "evidencia": "básico e ampliado idênticos à v12.2 (540 coeficientes, Δt = 0)",
+   "script": "auditar_estimacao.py"
+  },
+  {
+   "id": "C14",
+   "classe": "conforme",
+   "evidencia": "grade completa: 7 variantes + w25 nos 3 conjuntos, sem t nulo; n 8.005/8.521; variantes x base max |Δt| 0,07; DM p 0,689 (4.506 previsões); fora da amostra -4,52% -> -0,96%",
+   "script": "auditar_estimacao.py; auditar_entregaveis.py"
+  },
+  {
+   "id": "R6",
+   "classe": "ressalva",
+   "evidencia": "sinais instáveis no mercado: B/M +1,71 (MQO/EF) x -1,92 (FM); ROA FM 0,36; ln_assets +2,25 x ln_me -2,12 no FM",
+   "script": "auditar_estimacao.py"
+  },
+  {
+   "id": "R7",
+   "classe": "ressalva",
+   "evidencia": "LEIA_ME: 'R² positivos só no Fama-MacBeth' vale para o retorno; com CAPM, o MQO agrupado também é positivo (até 0,09%); sem_preco_abaixo_1 tem +0,07% não citado",
+   "script": "auditar_entregaveis.py"
+  },
+  {
+   "id": "C15",
+   "classe": "conforme",
+   "evidencia": "Excel Base: 9.317 x 78, 708.092 células sem divergência",
+   "script": "auditar_entregaveis.py"
+  },
+  {
+   "id": "C16",
+   "classe": "conforme",
+   "evidencia": "gretlcli rodado de novo: saída 0; INPUT 9.317, COMMON 9.132, MARKET_SET 8.005, PRICE_BELOW_1 173, CAP_ECONOMIC_RIGHTS 77; mapeamento Gretl sem divergência",
+   "script": "auditar_entregaveis.py"
+  },
+  {
+   "id": "C17",
+   "classe": "conforme",
+   "evidencia": "catálogo: 5 chaves apontam para caminhos v12.3 que existem (status current_v12_3); 71 hashes do manifesto conferem; CSV = parquet",
+   "script": "auditar_entregaveis.py"
+  },
+  {
+   "id": "C18",
+   "classe": "conforme",
+   "evidencia": "números do LEIA_ME conferem (9.317/320/9.132/8.005/8.530/173/77/15/7; 167 = 29+15+14+109)",
+   "script": "auditar_entregaveis.py"
+  },
+  {
+   "id": "R8",
+   "classe": "ressalva",
+   "evidencia": "aba Apresentação datada de 17/10/2026; a base é de 18/10/2026",
+   "script": "auditar_entregaveis.py"
+  }
+ ],
+ "resultados": {
+  "resultado_bm": {
+   "inputs": {
+    "data\\exports\\mestrado_didatico_v12_3_20261018\\base_principal.parquet": "8d8a06bfaf3eb4fcaccc1c2de8541afb98a53b233b260b22c85cb7849a35519b",
+    "data\\exports\\mestrado_didatico_v12_2_20261017\\base_principal.parquet": "7bc703640c49cb56784efd4a22c60f91d34d4815ecea64d219c2dd7815b165be"
+   },
+   "linhas_pl_nao_positivo": 711,
+   "linhas_pl_igual_zero": 0,
+   "linhas_pl_nulo": 0,
+   "linhas_me_nulo": 75,
+   "bm_nulo": 765,
+   "bm_nulo_esperado": 765,
+   "bm_nulo_sem_motivo": 0,
+   "bm_presente_com_motivo_de_nulo": 0,
+   "bm_difere_de_pl_sobre_me": 0,
+   "bm_winsor_nulo_onde_bm_presente": 0,
+   "bm_winsor_presente_onde_bm_nulo": 0,
+   "bm_admissible_igual_bm_presente": true,
+   "v12_2_bm_presente_com_pl_nao_positivo": 691,
+   "bm_winsor_recalculado_na_base_max_dif": 16.081549750224156,
+   "bm_winsor_recalculado_na_base_linhas_dif": 217,
+   "bm_winsor_w25_recalculado_na_base_max_dif": 8.01307164087823,
+   "bm_winsor_w25_recalculado_na_base_linhas_dif": 457,
+   "complete_mercado_reconstruido_difere": 0,
+   "complete_basico_igual_v12_2": true,
+   "complete_ampliado_igual_v12_2": true,
+   "mercado_v12_2": 8530,
+   "mercado_v12_3": 8005,
+   "mercado_entram": 0,
+   "mercado_saem": 525,
+   "mercado_saem_por_causa": {
+    "pl_nao_positivo": 516,
+    "me_restrito": 9
+   },
+   "mercado_saem_companhias_pl_nao_positivo": 49,
+   "pl_nao_positivo_ja_fora_do_mercado_v12_2": 195,
+   "bm_winsor_v12_2_negativos_no_mercado": 516
+  },
+  "resultado_capitalizacao": {
+   "inputs": {
+    "data\\exports\\mestrado_didatico_v12_3_20261018\\base_principal.parquet": "8d8a06bfaf3eb4fcaccc1c2de8541afb98a53b233b260b22c85cb7849a35519b",
+    "data\\exports\\mestrado_didatico_v12_2_20261017\\base_principal.parquet": "7bc703640c49cb56784efd4a22c60f91d34d4815ecea64d219c2dd7815b165be",
+    "data\\research\\ff3_capitalizacao_v12_3_20261018\\capitalizacao_documental_contemporanea.parquet": "e211f177d605b1e9dcd85e5843b9c0b338a9128fa2233b845c3a389c283daff5",
+    "data\\research\\ff3_capitalizacao_v12_2_20261017\\capitalizacao_documental_contemporanea.parquet": "a7db782e601cbd72650dd703579f05a8a4fc099952828c34cb32727b5ac18924",
+    "data\\research\\ff3_capitalizacao_v12_3_20261018\\correcoes_capitalizacao.csv": "6af26244a9a48faa85e7972ec090cdd9c97629c98ab22b807284276ad4f1cfe3",
+    "data\\audits\\didatico_v12_3_20261018\\capitalizacao\\classificacao.csv": "e0993aa13e73d789e4117cdacd426d86f919af8a4b242e0f33059550fd89face"
+   },
+   "saltos_que_revertem_v12_2": 16,
+   "sinais_v12_3_no_mercado_linhas": 81,
+   "sinais_v12_3_no_mercado_companhias": 33,
+   "direitos_economicos_ff3": {
+    "BR_CVM_019569": {
+     "razao_esperada": 35,
+     "meses_corrigidos": 122,
+     "primeiro": "2016-04",
+     "ultimo": "2026-05",
+     "razoes_distintas": [
+      35.0
+     ],
+     "corrigidos_com_preco_proprio_ON": 0,
+     "on_sem_preco_com_pn_nao_corrigidos": [
+      "2011-05",
+      "2011-06",
+      "2011-07",
+      "2011-08",
+      "2011-09",
+      "2011-10",
+      "2011-11",
+      "2011-12",
+      "2012-01",
+      "2012-02",
+      "2012-03",
+      "2012-04",
+      "2012-05",
+      "2012-06",
+      "2012-07",
+      "2012-08",
+      "2012-09",
+      "2012-10",
+      "2012-11",
+      "2012-12",
+      "2013-01",
+      "2013-02",
+      "2013-03",
+      "2013-04",
+      "2013-05",
+      "2013-06",
+      "2013-07",
+      "2013-08",
+      "2013-09",
+      "2013-10",
+      "2013-11",
+      "2013-12",
+      "2014-01",
+      "2014-02",
+      "2014-03",
+      "2014-04",
+      "2014-05",
+      "2014-06",
+      "2014-07",
+      "2014-08",
+      "2014-09",
+      "2014-10",
+      "2014-11",
+      "2014-12",
+      "2015-01",
+      "2015-02",
+      "2015-03",
+      "2015-04",
+      "2015-05",
+      "2015-06",
+      "2015-07",
+      "2015-08",
+      "2015-09",
+      "2015-10",
+      "2015-11",
+      "2015-12",
+      "2016-01",
+      "2016-02",
+      "2016-03"
+     ],
+     "on_avaliada_ao_preco_da_pn_no_v12_2": 122
+    },
+    "BR_CVM_024112": {
+     "razao_esperada": 75,
+     "meses_corrigidos": 92,
+     "primeiro": "2018-05",
+     "ultimo": "2025-12",
+     "razoes_distintas": [
+      75.0
+     ],
+     "corrigidos_com_preco_proprio_ON": 0,
+     "on_sem_preco_com_pn_nao_corrigidos": [],
+     "on_avaliada_ao_preco_da_pn_no_v12_2": 92
+    },
+    "BR_CVM_025208": {
+     "razao_esperada": 10,
+     "meses_corrigidos": 72,
+     "primeiro": "2020-11",
+     "ultimo": "2026-10",
+     "razoes_distintas": [
+      10.0
+     ],
+     "corrigidos_com_preco_proprio_ON": 0,
+     "on_sem_preco_com_pn_nao_corrigidos": [],
+     "on_avaliada_ao_preco_da_pn_no_v12_2": 72
+    }
+   }
+  },
+  "resultado_entregaveis": {
+   "inputs": {
+    "BASE_ESTUDO_MESTRADO_v12_3.xlsx": "9e568f9f407a178fd8273036d4a2e1276fffe5dfa70df00efc0cbc6861392724",
+    "ENTREGA_FINAL\\catalogo.json": "6c60f7a7bea520b5fcb71f72c3c27f8287e71cb0ca38799ec9add1cca14b0160",
+    "data\\exports\\mestrado_didatico_v12_3_20261018\\base_principal.parquet": "8d8a06bfaf3eb4fcaccc1c2de8541afb98a53b233b260b22c85cb7849a35519b",
+    "data\\exports\\mestrado_didatico_v12_3_20261018\\abrir_no_gretl.inp": "5884461eb2ce4594a9c437b749423cf3ba12dc3055bdd0860dcf4740c8434537"
+   },
+   "excel_linhas": 9317,
+   "excel_colunas": 78,
+   "excel_tem_colunas_v12_3": true,
+   "excel_tem_market_value": false,
+   "excel_chaves_iguais": true,
+   "excel_celulas_comparadas": 708092,
+   "excel_numeros_chave_cita_8005": false,
+   "abrir_no_gretl_existe": true,
+   "saida_gretl_existe": true,
+   "gretl_codigo_saida": 0,
+   "gretl_contagens": {
+    "INPUT_ROWS": "9317",
+    "USABLE_ROWS": "9317",
+    "COMMON_SAMPLE_ROWS": "9132",
+    "PRICE_BELOW_1_ROWS": "173",
+    "MARKET_SET_ROWS": "8005",
+    "CAP_ECONOMIC_RIGHTS_ROWS": "77",
+    "LN_ME_WITHOUT_BM_ROWS": "690"
+   },
+   "gretl_erros": 0,
+   "catalogo": {
+    "didactic_base": {
+     "valor": "data/exports/mestrado_didatico_v12_3_20261018",
+     "existe": true,
+     "contem_v12_3": true
+    },
+    "estimation_results": {
+     "valor": "data/audits/estimacao_v12_3_20261018/v12_3",
+     "existe": true,
+     "contem_v12_3": true
+    },
+    "same_sample_comparison": {
+     "valor": "data/audits/estimacao_v12_3_20261018/v12_3_mesma_amostra",
+     "existe": true,
+     "contem_v12_3": true
+    },
+    "study_workbook": {
+     "valor": "BASE_ESTUDO_MESTRADO_v12_3.xlsx",
+     "existe": true,
+     "contem_v12_3": true
+    },
+    "formation_panel": {
+     "valor": "data/audits/formacao_v12_3_20261018/resultado",
+     "existe": true,
+     "contem_v12_3": true
+    }
+   },
+   "catalogo_status": "current_v12_3",
+   "manifesto_arquivos": 71,
+   "csv_parquet_linhas": 9317,
+   "numeros_recalculados": {
+    "linhas": 9317,
+    "companhias": 320,
+    "ampliado": 9132,
+    "mercado": 8005,
+    "preco_abaixo_1": 173,
+    "capitalizacao_corrigida": 7,
+    "capitalizacao_direitos_economicos": 77,
+    "direitos_no_mercado": 15,
+    "sinais_classificados": 167,
+    "sinais_por_destino": {
+     "mantido": 109,
+     "corrigido": 29,
+     "restrito": 15,
+     "resolvido": 14
+    },
+    "motivos_mantidos": {
+     "nivel_do_negocio": 52,
+     "mesmo_preco_bruto": 23,
+     "mudanca_de_capital_documentada": 17,
+     "evento_registrado": 13,
+     "caso examinado": 4
+    }
+   },
+   "fora_principal_completa_max_r2": -0.0013339974451513
+  },
+  "resultado_estimacao": {
+   "inputs": {
+    "data\\exports\\mestrado_didatico_v12_3_20261018\\base_principal.parquet": "8d8a06bfaf3eb4fcaccc1c2de8541afb98a53b233b260b22c85cb7849a35519b",
+    "data\\audits\\estimacao_v12_3_20261018\\v12_3\\dentro_da_amostra.csv": "c9d21cb44fc8fb0602b7ca74d9c865ea084c39cdafcb54789f6ff1594229da67",
+    "data\\audits\\estimacao_v12_2_20261017\\v12_2\\dentro_da_amostra.csv": "eb637e23e41c78f7a9c704bdcdb018e34b6d46d580a201b89c84b8f44bc705d7",
+    "data\\audits\\estimacao_v12_3_20261018\\v12_3_mesma_amostra\\comparacao_mesma_amostra.csv": "68650ec807efacb5471c2989605d63033daeb401e6add60c30d37623b3ae6617"
+   },
+   "max_abs_dif_t_vs_oficial": 8.82427464432567e-12,
+   "max_dif_coef_relativa_vs_oficial": 9.157878527928255e-12,
+   "n_confere": true,
+   "basico_sem_preco_abaixo_1_linhas": 9144,
+   "bm_com_pl_negativo_linhas": 8521,
+   "sensibilidade_iguatemi_unit_linhas": 3,
+   "sensibilidade_iguatemi_unit_max_abs_dif_t": 0.0058162036215625434,
+   "sensibilidade_odontoprev_2026_06_max_abs_dif_t_basico": 0.0065843599072530345,
+   "basico_ampliado_linhas_comparadas_v12_2": 540,
+   "basico_ampliado_linhas_v12_3_sem_par": 324,
+   "basico_ampliado_max_abs_dif_t": 0.0,
+   "basico_ampliado_max_abs_dif_coef": 0.0,
+   "grade_t_nulos": 0
+  },
+  "resultado_estrutura": {
+   "inputs": {
+    "data\\exports\\mestrado_didatico_v12_3_20261018\\base_principal.parquet": "8d8a06bfaf3eb4fcaccc1c2de8541afb98a53b233b260b22c85cb7849a35519b",
+    "data\\exports\\mestrado_didatico_v12_2_20261017\\base_principal.parquet": "7bc703640c49cb56784efd4a22c60f91d34d4815ecea64d219c2dd7815b165be"
+   },
+   "linhas_v12_3": 9317,
+   "linhas_v12_2": 9317,
+   "companhias_v12_3": 320,
+   "companhias_v12_2": 320,
+   "chave_duplicada_v12_3": 0,
+   "chaves_so_v12_3": 0,
+   "chaves_so_v12_2": 0,
+   "colunas_protegidas_verificadas": 191,
+   "ln_me_difere_fora_de_market_value": 0,
+   "market_value_difere_fora_de_ln_me": 0,
+   "market_value_linhas_alteradas": 98,
+   "market_value_novos_nulos": 14,
+   "bm_difere": 722,
+   "bm_difere_sem_pl_nao_positivo_nem_market_value": 0,
+   "marca_capitalizacao_corrigida": 7,
+   "marca_capitalizacao_direitos_economicos": 77,
+   "market_value_alterado_sem_marca_nem_nulo_novo": 0,
+   "marcas_sem_alteracao_market_value": 0,
+   "restritas_nulo_sem_marca_propria": 14,
+   "restritas_no_mercado_v12_2": 9,
+   "corrigidas_no_mercado_v12_2": 5,
+   "complete_mercado_v12_3": 8005,
+   "complete_mercado_v12_2": 8530,
+   "complete_mercado_entra": 0,
+   "complete_mercado_sai": 525,
+   "setor_companhias_alteradas": 6,
+   "setor_linhas_alteradas": 180,
+   "setor_origem_sempre_sem_setor_principal": true,
+   "formacao": {
+    "linhas_v12_3": 18299,
+    "linhas_v12_2": 18299,
+    "chaves_iguais": true,
+    "colunas_so_v12_3": [],
+    "colunas_so_v12_2": [],
+    "colunas_diferentes": {
+     "market_value": 118
+    },
+    "retornos_formacao_conteudo_igual": true
+   }
+  },
+  "resultado_setor": {
+   "inputs": {
+    "data\\exports\\mestrado_didatico_v12_3_20261018\\base_principal.parquet": "8d8a06bfaf3eb4fcaccc1c2de8541afb98a53b233b260b22c85cb7849a35519b",
+    "data\\exports\\mestrado_didatico_v12_2_20261017\\base_principal.parquet": "7bc703640c49cb56784efd4a22c60f91d34d4815ecea64d219c2dd7815b165be",
+    "data\\audits\\didatico_v12_3_20261018\\setor_predominancia\\periodos_setor.json": "845549b2aaa10dcebb61dd9ce351e28c14d53529676be7e021987136cd4b3f4d",
+    "data\\audits\\didatico_v12_3_20261018\\setor_predominancia\\textos\\BR_CVM_020044_2025_DF.txt": "a0b11924a4707324e66b62b0ac6bce91f3eeb5d101605709f9b91c1e3332a20a",
+    "data\\audits\\didatico_v12_3_20261018\\setor_predominancia\\textos\\BR_CVM_016632_2019_DF.txt": "3d4a4b31b3f5fd2242e9557b7c66c1fc807867ca2a1ae35bcad7bf61ccf2c4f3",
+    "data\\audits\\didatico_v12_3_20261018\\setor_predominancia\\textos\\BR_CVM_015458_2020_DF.txt": "ca934937d36c9f9801cfeb29cdf256a84a63659f381e1b35291a4f3fefb515de",
+    "data\\audits\\didatico_v12_3_20261018\\setor_predominancia\\textos\\BR_CVM_013781_2019_DF.txt": "7af298c75b31ec33ba0ed5db735e8bdc6c44b5bf3fb89c6d0a554581950f5daf"
+   },
+   "linhas_alteradas": 180,
+   "linhas_alteradas_fora_dos_periodos": 0,
+   "linhas_nos_periodos_sem_setor_aplicado": 0,
+   "setor_fca_na_data_alterado": 0,
+   "macrossetor_fca_na_data_alterado": 0,
+   "macro_sector_por_setor_consistente": true
+  }
+ },
+ "scripts": {
+  "auditar_bm.py": "765e34143207f99c473e959c4ada790ce22c3f0a21afd0e380c965157363bd6f",
+  "auditar_capitalizacao.py": "f48368f1cd3ddce866049168f8ee48cf8baa5a33d25702bee5da2fb4610f74da",
+  "auditar_entregaveis.py": "f7c87735369f6e923f67b162bf1178bfce8b96ac697a494c18d215f4a2b2cebb",
+  "auditar_estimacao.py": "08a926718c28ab746485ca373105714d5fa89fd49f3c2892ffaac5f8f8d4a66e",
+  "auditar_estrutura.py": "2dfdd2d39bcf457cc83bc44b1c5f6b4c6365387d8212ec4f59b37ef175a73b40",
+  "auditar_setor.py": "8e97fafe022137fced5d394c831a4cf7a410f29c3d1900bdcaf1e9c6cd0e87cd"
+ }
+}

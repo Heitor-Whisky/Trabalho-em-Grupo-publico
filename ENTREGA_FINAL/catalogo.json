@@ -70,7 +70,7 @@
   "didactic_base_review": "data/exports/mestrado_didatico_v12_3_20261018/LEIA_ME_BASE_DIDATICA_V12_3.md",
   "previous_v11": "data/exports/v11_20261004",
   "study_workbook": "BASE_ESTUDO_MESTRADO_v12_3.xlsx",
-  "latest_audit": "data/audits/auditoria_independente_v12_1_20261017/RELATORIO_AUDITORIA_V12_1.md",
+  "latest_audit": "data/audits/auditoria_independente_v12_3_20261018/RELATORIO_AUDITORIA_V12_3.md",
   "estimation_results": "data/audits/estimacao_v12_3_20261018/v12_3",
   "same_sample_comparison": "data/audits/estimacao_v12_3_20261018/v12_3_mesma_amostra",
   "quality_gate_record": "data/audits/qualidade_20261016/LEIA_ME.md",
@@ -84,5 +84,6 @@
   "market_capitalization_source": "data/research/ff3_capitalizacao_20261016/capitalizacao_documental_contemporanea.parquet",
   "capitalization_corrections": "data/research/ff3_capitalizacao_v12_3_20261018/correcoes_capitalizacao.csv",
   "sector_predominance": "data/audits/didatico_v12_3_20261018/setor_predominancia/periodos_setor.json",
-  "v12_3_formation_record": "data/audits/formacao_v12_3_20261018/LEIA_ME.md"
+  "v12_3_formation_record": "data/audits/formacao_v12_3_20261018/LEIA_ME.md",
+  "previous_audit": "data/audits/auditoria_independente_v12_1_20261017/RELATORIO_AUDITORIA_V12_1.md"
 }

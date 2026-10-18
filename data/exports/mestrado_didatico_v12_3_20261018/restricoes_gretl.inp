@@ -100,8 +100,14 @@ smpl full
 # Cenário sem_direitos_economicos: Sem as linhas em que o valor das ON de Gol, Azul e Track & Field segue a razão de direitos econômicos (escolha metodológica da v12.3).
 smpl cap_econ_rights == 0 --restrict
 smpl full
-# Cenário sem_capitalizacao_corrigida: Sem as linhas cuja quantidade de ações do FF3 foi corrigida por potência de 10 (erro com evidência, v12.3).
+# Cenário sem_capitalizacao_corrigida: Sem as linhas cuja quantidade de ações do FF3 foi corrigida por potência de 10 ou cuja PN foi avaliada pela unit (erros com evidência, v12.3).
 smpl cap_fixed == 0 --restrict
+smpl full
+# Cenário sem_capitalizacao_restrita: Sem as linhas cujo valor de mercado foi restrito (nulo) na v12.3; elas já ficam fora do conjunto mercado.
+smpl cap_restricted == 0 --restrict
+smpl full
+# Cenário sem_evento_societario_sem_alerta: Sem as linhas cujo retorno ou fundamento atravessa um evento societário sem alerta de comparabilidade (Odontoprev e Bradesco Saúde, 2026).
+smpl event_no_alert == 0 --restrict
 smpl full
 # Cenário sem_escala_suspeita: Ativo total da demonstração mais de 200 vezes acima ou abaixo da mediana da companhia no painel (erro de escala de cerca de 1000x).
 smpl scale_alert == 0 --restrict

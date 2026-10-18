@@ -33,14 +33,18 @@ def main():
              "# v12.3: valor das ON pela razão de direitos econômicos (Gol, Azul, Track & Field), quantidade corrigida por potência de 10 e",
              "# B/M nulo por patrimônio menor ou igual a zero (convenção de Fama-French).",
              "scalar cap_econ_rows = sum(cap_econ_rights)", "scalar cap_fixed_rows = sum(cap_fixed)",
+             "scalar cap_restricted_rows = sum(cap_restricted)", "scalar event_no_alert_rows = sum(event_no_alert)",
              "scalar bm_missing_rows = sum(ok(ln_me) && missing(bm_w))  # valor de mercado sem B/M: patrimônio <= 0",
-             r'printf "CAP_ECONOMIC_RIGHTS_ROWS=%.0f\nCAP_FIXED_ROWS=%.0f\nLN_ME_WITHOUT_BM_ROWS=%.0f\n", cap_econ_rows, cap_fixed_rows, bm_missing_rows']
+             r'printf "CAP_ECONOMIC_RIGHTS_ROWS=%.0f\nCAP_FIXED_ROWS=%.0f\nLN_ME_WITHOUT_BM_ROWS=%.0f\n", cap_econ_rows, cap_fixed_rows, bm_missing_rows',
+             r'printf "CAP_RESTRICTED_ROWS=%.0f\nEVENT_NO_ALERT_ROWS=%.0f\n", cap_restricted_rows, event_no_alert_rows']
     text = swap(text, anchor, "\n".join(block))
     anchor = "# v12.2: sem as linhas com sinal de mercado ajustado (cenário sem_sinal_mercado_ajustado)."
     filters = ["# v12.3: sem as linhas com o valor das ON pela razão de direitos econômicos (cenário sem_direitos_economicos).",
                "smpl cap_econ_rights == 0 --restrict", "summary ret3m_w roa_w --simple", "smpl full",
                "# v12.3: sem as linhas com quantidade de ações corrigida (cenário sem_capitalizacao_corrigida).",
-               "smpl cap_fixed == 0 --restrict", "summary ret3m_w roa_w --simple", "smpl full", anchor]
+               "smpl cap_fixed == 0 --restrict", "summary ret3m_w roa_w --simple", "smpl full",
+               "# v12.3: sem as linhas com evento societário sem alerta de comparabilidade (cenário sem_evento_societario_sem_alerta).",
+               "smpl event_no_alert == 0 --restrict", "summary ret3m_w roa_w --simple", "smpl full", anchor]
     text = swap(text, anchor, "\n".join(filters))
     DST.write_text(text, encoding="utf8")
     OUT.write_text(text, encoding="utf8")
