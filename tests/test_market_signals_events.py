@@ -119,3 +119,36 @@ def test_b3_provider_window_takes_k_from_its_own_series(tmp_path):
     assert new["beta_months_excluded"] == 3 and new["beta_capm"] == old["beta_capm"]
     w = ms.correction_windows(frame, 0.01, p).row(0, named=True)
     assert w["w_k_source"] == "serie_do_papel" and w["w_k"] == pytest.approx(1 / 3.0, rel=1e-9)
+
+
+def test_window_still_open_at_the_formation_is_not_used_with_known_at_formation(tmp_path):
+    """v12.4 known_at_formation: a corrected window whose exit is after the formation date is not known at that formation, so it
+    neither excludes months from the beta nor restricts the momentum; windows already closed are still used."""
+    f = factors(tmp_path / "f.csv")
+    p = prices_from(f, beta=1.0)
+    frame = with_window(date(2020, 4, 1), date(2020, 7, 2), "suspend", 0.4, None)  # exit 02/07/2020, after the 30/06/2020 formation
+    old = ms.add_market_signals(frame, p, f, CAP, {"event_corrections": {}}).filter(pl.col("formation_date") == FD).row(0, named=True)
+    new = ms.add_market_signals(frame, p, f, CAP, {"event_corrections": {"known_at_formation": True}}).filter(pl.col("formation_date") == FD).row(0, named=True)
+    assert old["mom_12_1"] is None and old["mom_adjustment"] == "restrito" and old["beta_months_excluded"] > 0
+    assert new["mom_12_1"] is not None and new["mom_adjustment"] is None and new["beta_months_excluded"] == 0
+    closed = with_window(date(2020, 4, 1), date(2020, 6, 30), "suspend", 0.4, None)  # exit on the formation date: known
+    kept = ms.add_market_signals(closed, p, f, CAP, {"event_corrections": {"known_at_formation": True}}).filter(pl.col("formation_date") == FD).row(0, named=True)
+    assert kept["mom_12_1"] is None and kept["mom_adjustment"] == "restrito"
+
+
+def test_predecessor_months_enter_the_successor_beta_only_with_signal_successions(tmp_path):
+    """v12.4 signal_successions: a successor listed in 2019 has fewer than 24 own months at 06/2020; with the documented succession its
+    predecessor's monthly returns before the succession fill the beta series (beta_months_predecessor), and momentum is unchanged."""
+    f = factors(tmp_path / "f.csv")
+    full = prices_from(f, beta=1.2)
+    d = date(2019, 1, 15)
+    pred = full.filter(pl.col("date") < d).with_columns(pl.lit("AAAA4.B3").alias("provider_symbol"))
+    succ = full.filter(pl.col("date") >= d)
+    frame = with_window(date(2018, 1, 2), date(2018, 3, 29), "documental", 0.1, 0.1).with_columns(pl.lit("2015-01-02").alias("occurrence_start"))
+    p = pl.concat([pred, succ])
+    s = pl.DataFrame({"provider_symbol": ["AAAA3.SA"], "predecessor_symbol": ["AAAA4.B3"], "succession_date": ["2019-01-15"]})
+    plain = ms.add_market_signals(frame, p, f, CAP, {"event_corrections": {}}).filter(pl.col("formation_date") == FD).row(0, named=True)
+    spliced = ms.add_market_signals(frame, p, f, CAP, {"event_corrections": {}, "signal_successions": True}, successions=s).filter(pl.col("formation_date") == FD).row(0, named=True)
+    assert plain["beta_capm"] is None and plain["beta_months"] < 24
+    assert spliced["beta_months_predecessor"] > 0 and spliced["beta_months"] >= 24 and spliced["beta_capm"] == pytest.approx(1.2, abs=0.05)
+    assert spliced["mom_12_1"] == plain["mom_12_1"]

@@ -1,0 +1,32 @@
+{
+  "url": "https://nefin.com.br/nefindata/risk-factors/nefin_factors.csv",
+  "consultado_em": "2026-10-18T18:53:00",
+  "sha256": "6d6b60351c119238aa8767da05ad4566966442d511e73210b58c04007c64e813",
+  "bytes": 852012,
+  "linhas": 6367,
+  "primeira_data": "2001-01-02",
+  "ultima_data": "2026-09-08",
+  "comparacao_com_nefin_20261016": {
+    "Rm_minus_Rf": {
+      "dias_diferentes": 1151,
+      "maior_diferenca": 0.13853195581313987,
+      "correlacao": 0.9877735007899232
+    },
+    "SMB": {
+      "dias_diferentes": 6321,
+      "maior_diferenca": 0.2360734798651013,
+      "correlacao": 0.7234646781026104
+    },
+    "HML": {
+      "dias_diferentes": 6321,
+      "maior_diferenca": 0.07890509300842735,
+      "correlacao": 0.5607400928221012
+    },
+    "Risk_Free": {
+      "dias_diferentes": 0,
+      "maior_diferenca": 1.0001765041178778e-16,
+      "correlacao": 1.0
+    }
+  },
+  "decisao_v12_4": "Usado a partir da v12.4 por decisão do pesquisador de 18/10/2026 (trocar pela safra nova). A safra vai até 08/09/2026 e não cobre a saída das janelas de 30/06/2026 (30/09/2026); revisa toda a história do SMB e do HML e o Rm−Rf desde 11/2021, então mudam todos os betas e retornos ajustados em relação à v12.3. A safra de 16/10/2026 tinha SMB de +23,4% em 12/06/2025, ausente da nova."
+}

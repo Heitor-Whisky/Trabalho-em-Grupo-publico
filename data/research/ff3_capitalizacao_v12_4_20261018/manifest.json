@@ -1,0 +1,15 @@
+{
+  "origem": {
+    "data\\research\\ff3_capitalizacao_v12_3_20261018\\capitalizacao_documental_contemporanea.parquet": "2d4325ddfa2b49a05161e058faee2c96454e6bd98d2d76bd10f93f6c8baf1e3b"
+  },
+  "meses": 179,
+  "por_companhia": {
+    "BR_CVM_017892": 63,
+    "BR_CVM_020257": 60,
+    "BR_CVM_021490": 28,
+    "BR_CVM_022551": 28
+  },
+  "code_sha256": "1e20504b0db0d60a652660f95c69527f5558d373e57a61d7fc63498d9378baf1",
+  "saida_sha256": "6e12f8a5a6d0c5aa10c99e0fddbad3f4d801aa83f98a3f7b457079b95f39d63e",
+  "nota": "conteúdo reproduzível; os bytes do parquet mudam a cada gravação"
+}

@@ -15,6 +15,9 @@ successions of the same company measured across the change, ``liquidity_successi
 Optional v12.2 keys, absent by default: ``market_signals.event_corrections`` with ``inputs.signal_reference_series`` (list of B3
 series files): the return corrections and the B3 monthly returns enter momentum and betas (marketdata.services.market_signals).
 
+Optional v12.4 key, absent by default: ``endpoint_b3_trades`` (with ``inputs.liquidity_volumes``): an end of the return window also
+counts as traded when the B3 records a trade of the same symbol that session (build_returns); new columns entry/exit_traded_b3_3m.
+
 Optional v12 block, absent by default: ``market_signals`` (with ``inputs.market_factors``, the NEFIN daily factors, and
 ``inputs.market_capitalization``, the frozen documental capitalization) adds momentum 12-1, CAPM and Fama-French 3 betas, the
 market value of the formation month and the factor-adjusted returns of the 3-month window (marketdata.services.market_signals).
@@ -165,7 +168,7 @@ def risk_free_between(frame, rates, start, end, name):
     return out.sort("_r").drop("_r", "_cum_" + start, "_cum_" + end)
 
 
-def build_returns(formation, prices, calendar, sources=None, label="3m", months=3, benchmark=None, risk_free=None):
+def build_returns(formation, prices, calendar, sources=None, label="3m", months=3, benchmark=None, risk_free=None, trades=None):
     """Quarter-ahead returns: entry on the first trading day after formation, exit on
     the first trading day on or after the next formation date. Both ends need an
     adjusted close and positive provider volume; otherwise the return is unavailable.
@@ -175,7 +178,12 @@ def build_returns(formation, prices, calendar, sources=None, label="3m", months=
 
     Prices with ``price_source`` and ``adjustment_segment`` columns (supplementary series)
     carry each symbol's source into the endpoint price sources, and a return whose ends lie
-    in different adjustment segments is unavailable (``adjustment_break_in_window``)."""
+    in different adjustment segments is unavailable (``adjustment_break_in_window``).
+
+    ``trades`` (v12.4, key ``endpoint_b3_trades``): sessions with a B3 trade of the symbol (provider_symbol, date), from the COTAHIST
+    volumes of the candidate's lineage. An end then counts as traded when the provider volume is positive or the B3 has a trade of the
+    same symbol that session (``entry_traded_b3``/``exit_traded_b3``: the end has no positive provider volume and the B3 proves the trade): a provider volume of zero is not a
+    proof of no trading (Yahoo divides old volumes by later reverse-split factors and rounds them to zero). Prices are unchanged."""
     segmented = "adjustment_segment" in prices.columns
     bars = prices.select("provider_symbol", "date", "adjusted_close", "close", "volume", *(["adjustment_segment"] if segmented else []))
     f = formation.select(KEY + ["next_formation_date", "instrument_id", "provider_symbol"]).with_columns(
@@ -186,12 +194,22 @@ def build_returns(formation, prices, calendar, sources=None, label="3m", months=
         f = f.join(bars.rename({"date": end, "adjusted_close": end + "_adjusted", "close": end + "_close", "volume": end + "_volume",
                                 **({"adjustment_segment": end + "_segment"} if segmented else {})}),
                    on=["provider_symbol", end], how="left")
+    if trades is not None:
+        t = trades.select("provider_symbol", "date").unique().with_columns(pl.lit(True).alias("_b3"))
+        for end in ["entry", "exit"]:
+            f = f.join(t.rename({"date": end, "_b3": end + "_traded_b3"}), on=["provider_symbol", end], how="left").with_columns(
+                pl.col(end + "_traded_b3").fill_null(False))
+    provider_traded = lambda end: (pl.col(end + "_volume") > 0).fill_null(False)
+    traded = (lambda end: provider_traded(end) | pl.col(end + "_traded_b3")) if trades is not None else provider_traded
+    if trades is not None:  # entry/exit_traded_b3: the end is proven only by the B3 (no positive provider volume)
+        f = f.with_columns(*[(pl.col(e + "_traded_b3") & ~provider_traded(e)).alias(e + "_proved_b3") for e in ["entry", "exit"]])
     adjusted_ok = (pl.col("entry_adjusted") > 0) & (pl.col("exit_adjusted") > 0) & pl.col("entry_adjusted").is_finite() & pl.col("exit_adjusted").is_finite()
     same_segment = (pl.col("entry_segment") == pl.col("exit_segment")).fill_null(False) if segmented else pl.lit(True)
     f = f.with_columns(
         pl.col("next_formation_date").alias("target"),
-        (pl.col("entry_volume") > 0).fill_null(False).alias("entry_traded"),
-        (pl.col("exit_volume") > 0).fill_null(False).alias("exit_traded"),
+        traded("entry").alias("entry_traded"),
+        traded("exit").alias("exit_traded"),
+        *([pl.col("entry_proved_b3").alias("entry_traded_b3"), pl.col("exit_proved_b3").alias("exit_traded_b3")] if trades is not None else []),
         adjusted_ok.fill_null(False).alias("_adjusted_ok"),
         (adjusted_ok & same_segment).fill_null(False).alias("technical_available"))
     f = f.with_columns(
@@ -204,7 +222,7 @@ def build_returns(formation, prices, calendar, sources=None, label="3m", months=
         .otherwise(pl.lit("observed")).alias("return_status"),
         pl.lit(months).alias("horizon_months"),
         pl.lit(PRIMARY_SOURCE).alias("entry_price_source"),
-        pl.lit(PRIMARY_SOURCE).alias("exit_price_source")).drop("_after", "entry_volume", "exit_volume", "_adjusted_ok")
+        pl.lit(PRIMARY_SOURCE).alias("exit_price_source")).drop("_after", "entry_volume", "exit_volume", "_adjusted_ok", "entry_proved_b3", "exit_proved_b3", strict=False)
     if "price_source" in prices.columns:
         source = prices.select("provider_symbol", "price_source").unique()
         if source["provider_symbol"].is_duplicated().any():
@@ -219,6 +237,8 @@ def build_returns(formation, prices, calendar, sources=None, label="3m", months=
             pl.col("entry_snapshot").alias("exit_snapshot"), pl.col("entry_chart_sha256").alias("exit_chart_sha256"))
     names = ["entry", "target", "exit", "return_yahoo_adj", "entry_adjusted", "exit_adjusted", "entry_close", "exit_close",
              "technical_available", "entry_traded", "exit_traded", "return_status"]
+    if trades is not None:
+        names += ["entry_traded_b3", "exit_traded_b3"]
     if "price_source" in prices.columns:
         names += ["entry_price_source"]
     if benchmark is not None:
@@ -723,7 +743,7 @@ def _liquidity_successions_plain(candidates, prices, s):
 
 def assemble(panel, prices, dates, maximum_age_days, minimum_symbols, sources=None, candidates=None, policy=None, benchmark_symbol=None, extras=None,
              flag_horizon=False, risk_free=None, supplementary=None, corrections=None, correction_source=None, liquidity_volumes=None,
-             successions=None, label_volume_basis=False):
+             successions=None, label_volume_basis=False, endpoint_b3_trades=False):
     benchmark = None
     if benchmark_symbol:
         benchmark = prices.filter(pl.col("provider_symbol") == benchmark_symbol)
@@ -774,7 +794,12 @@ def assemble(panel, prices, dates, maximum_age_days, minimum_symbols, sources=No
         formation = formation.join(span, on="provider_symbol", how="left").rename(
             {"occurrence_start": "cotahist_occurrence_start", "occurrence_end": "cotahist_occurrence_end"}).rename(
             {"_first": "occurrence_start", "_last": "occurrence_end"})
-    returns, renames = build_returns(formation, prices, calendar, sources, benchmark=benchmark, risk_free=risk_free)
+    trades = None
+    if endpoint_b3_trades:
+        if liquidity_volumes is None:
+            raise ValueError("endpoint_b3_trades requer inputs.liquidity_volumes")
+        trades = liquidity_volumes.filter(pl.col("quantity") > 0).select("provider_symbol", "date")
+    returns, renames = build_returns(formation, prices, calendar, sources, benchmark=benchmark, risk_free=risk_free, trades=trades)
     if corrections is not None:
         returns = apply_return_corrections(returns, corrections, correction_source)
         typed = TYPED_CORRECTION_COLUMNS if "correction_type" in corrections.columns else []
@@ -782,7 +807,7 @@ def assemble(panel, prices, dates, maximum_age_days, minimum_symbols, sources=No
     merged = formation.join(returns.select(KEY + list(renames)).rename(renames), on=KEY, how="left", validate="1:1")
     if alternative is not None:
         frame = formation.select(KEY + ["next_formation_date"]).join(alternative.select(KEY + ["instrument_id", "provider_symbol"]), on=KEY, how="left")
-        alt_returns, alt_names = build_returns(frame, prices, calendar, benchmark=benchmark)
+        alt_returns, alt_names = build_returns(frame, prices, calendar, benchmark=benchmark, trades=trades)
         if corrections is not None:
             # Same window of the same security: the alternative carries the corrected return too.
             main = formation.select(KEY + [pl.col("provider_symbol").alias("_main")])
@@ -830,7 +855,8 @@ def execute(config_path):
                                          liquidity_volumes=pl.read_parquet(inputs["liquidity_volumes"]) if "liquidity_volumes" in inputs else None,
                                          successions=(pl.read_csv(inputs["liquidity_successions"], infer_schema_length=0)
                                                       if "liquidity_successions" in inputs else None),
-                                         label_volume_basis=bool(cfg.get("liquidity_volume_basis_label")))
+                                         label_volume_basis=bool(cfg.get("liquidity_volume_basis_label")),
+                                         endpoint_b3_trades=bool(cfg.get("endpoint_b3_trades")))
     if cfg.get("market_signals") is not None:
         from marketdata.services.market_signals import add_market_signals, load_factors
         if "market_factors" not in inputs or "market_capitalization" not in inputs:
@@ -844,8 +870,13 @@ def execute(config_path):
                                    .with_columns(pl.col("adjustment_segment").cast(pl.Int64), pl.col("volume").cast(pl.Float64)) for x in paths]
                                   ).unique(["provider_symbol", "date"], keep="first", maintain_order=True)
             inputs |= {f"signal_reference_series_{i}": x for i, x in enumerate(paths)}
+        signal_successions = None
+        if (cfg["market_signals"] or {}).get("signal_successions"):  # v12.4: predecessor months in the successors' betas
+            if "liquidity_successions" not in inputs:
+                raise ValueError("market_signals.signal_successions requer inputs.liquidity_successions")
+            signal_successions = pl.read_csv(inputs["liquidity_successions"], infer_schema_length=0)
         merged = add_market_signals(merged, extras["prices"], load_factors(inputs["market_factors"]), capitalization, cfg["market_signals"],
-                                    reference=reference)
+                                    reference=reference, successions=signal_successions)
     final = out
     out = begin_output(final)  # written in <out>.partial, published at the end (one rerun rule for every command)
     merged.write_parquet(out / "painel_formacao.parquet", compression="zstd")

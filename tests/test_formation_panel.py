@@ -577,3 +577,20 @@ def test_typed_succession_with_rights_uses_the_succession_source_with_its_own_la
     assert row["return_correction_type"] == "succession_documental_rights" and row["return_status"] == "observed"
     with pytest.raises(ValueError, match="volume B3 na saída"):
         apply_return_corrections(returns, typed("succession_documental_rights", exit_volume=0.0))
+
+
+def test_b3_trade_proves_an_endpoint_with_zero_provider_volume():
+    """v12.4 endpoint_b3_trades: Yahoo volume 0 at the entry of AAA3 on 03/10/2022 is not proof of no trading; a B3 trade of the
+    same symbol that session makes the end traded (entry_traded_b3), and without that trade the end stays untraded."""
+    p = prices()
+    calendar = market_calendar(p, minimum_symbols=2)
+    formation = select_statements(panel(), [date(2022, 9, 30)], 365)
+    trades = pl.DataFrame({"provider_symbol": ["AAA3.SA"], "date": [date(2022, 10, 3)]})
+    out, names = build_returns(formation, p, calendar, trades=trades)
+    a = out.filter(pl.col("company_id") == "A").row(0, named=True)
+    assert a["return_status"] == "observed" and a["entry_traded"] and a["entry_traded_b3"] and not a["exit_traded_b3"]
+    assert names["entry_traded_b3"] == "entry_traded_b3_3m"
+    other = build_returns(formation, p, calendar, trades=trades.with_columns(pl.lit("BBB3.SA").alias("provider_symbol")))[0]
+    assert other.filter(pl.col("company_id") == "A")["return_status"][0] == "observed_without_volume_at_endpoint"
+    plain = build_returns(formation, p, calendar)[0]
+    assert "entry_traded_b3" not in plain.columns

@@ -31,6 +31,11 @@ betas, which otherwise read the provider bars as they are (the audit of v12.1 fo
 Optional v12.3 key of the same block, false by default: ``provider_return_from_series``. The supplementary B3 series (<ticker>.B3) is its
 own provider, so its corrected windows have no provider return and k was always unknown (momentum null over them); with the key, k uses
 the symbol's own return between the window's two bars (same adjustment segment; still unknown without both bars).
+Optional v12.4 key of the same block, false by default: ``known_at_formation``. The window diagnostics (k and materiality) use the
+window's whole return, known only at its exit; with the key, a formation uses only the windows that ended on or before its date.
+Optional v12.4 key of the market_signals block, false by default: ``signal_successions`` (with the formation's
+``inputs.liquidity_successions``): the predecessor's monthly returns enter the successor's betas before the succession (splice_successions);
+column ``beta_months_predecessor``. Momentum is unchanged (it would need a price bridge across the conversion).
 Columns added only with the option: ``mom_adjustment`` (b3_mensal, janela_corrigida, restrito or null), ``beta_months_replaced``,
 ``beta_months_excluded`` and ``signal_adjusted`` (any of the above). The factor-adjusted returns follow the new betas.
 """
@@ -159,7 +164,43 @@ def corrected_returns(r, reference, windows, divergence=0.05):
     ).drop("_b3", "_in_window", "_b3_only")
 
 
-def momentum_and_beta(formation, monthly, factors, min_months=24, max_months=60, corrections=None):
+def momentum_and_beta(formation, monthly, factors, min_months=24, max_months=60, corrections=None, successions=None):
+    """mom_12_1 and betas; with ``corrections["known_at_formation"]`` (v12.4) each formation date sees only the corrected or suspended
+    windows already closed on that date (``w_exit <= formation_date``): the diagnostic of a window is known only after its exit, so a
+    window still open at the formation cannot replace or exclude months of that formation's series (the earlier rule used every window
+    of the symbol, including the one that ends just after the formation)."""
+    if corrections is not None and corrections.get("known_at_formation"):
+        parts = []
+        for (fd,), g in formation.partition_by("formation_date", as_dict=True, maintain_order=True).items():
+            symbols = set(g["provider_symbol"].drop_nulls().to_list())
+            if successions is not None:
+                symbols |= set(successions.filter(pl.col("provider_symbol").is_in(list(symbols)))["predecessor_symbol"].to_list())
+            known = {**corrections, "known_at_formation": False, "windows": corrections["windows"].filter(pl.col("w_exit") <= fd)}
+            parts.append(_momentum_and_beta(g, monthly.filter(pl.col("provider_symbol").is_in(list(symbols))), factors, min_months, max_months, known, successions))
+        return pl.concat(parts)
+    return _momentum_and_beta(formation, monthly, factors, min_months, max_months, corrections, successions)
+
+
+def splice_successions(r, successions):
+    """v12.4 ``signal_successions``: the monthly returns of a documented succession's predecessor (same company, class unification or
+    code change with a documented conversion; the formation's liquidity successions) enter the successor's beta series for the months
+    before the succession and before the successor's first own monthly return. Each month keeps its own bar dates (so the factors are
+    compounded over the same dates); the month across the succession has no return (no price bridge). ``spliced`` marks those months."""
+    r = r.with_columns(pl.lit(False).alias("spliced"))
+    if successions is None or successions.height == 0:
+        return r
+    extra = []
+    for row in successions.iter_rows(named=True):
+        own = r.filter(pl.col("provider_symbol") == row["provider_symbol"])
+        first = own["date"].min() if own.height else None
+        pred = r.filter((pl.col("provider_symbol") == row["predecessor_symbol"]) & (pl.col("date") < row["succession_date"]))
+        if first is not None:
+            pred = pred.filter(pl.col("date") < first)
+        extra.append(pred.with_columns(pl.lit(row["provider_symbol"]).alias("provider_symbol"), pl.lit(True).alias("spliced")))
+    return pl.concat([r, *extra], how="vertical_relaxed") if extra else r
+
+
+def _momentum_and_beta(formation, monthly, factors, min_months=24, max_months=60, corrections=None, successions=None):
     """mom_12_1 and the betas of each (company, formation date) on its selected symbol (formation month m; prices up to m-1).
     ``corrections`` (v12.2): {"reference": B3 monthly prices or None, "windows": correction_windows(...), "divergence": 0.05}."""
     m = monthly.with_columns(_index("month").alias("_i"))
@@ -173,6 +214,8 @@ def momentum_and_beta(formation, monthly, factors, min_months=24, max_months=60,
         win = {k[0]: g for k, g in corrections["windows"].filter(pl.col("w_material")).partition_by("provider_symbol", as_dict=True).items()}
     else:
         r = factor_span(r, factors, "prev_date", "date", "f_", exact=False).drop_nulls(["ret", "f_rf", "f_mkt", "f_smb", "f_hml"])
+    if successions is not None:
+        r = splice_successions(r, successions)
     bars = {k[0]: g.sort("_i") for k, g in m.partition_by("provider_symbol", as_dict=True).items()}
     rets = {k[0]: g.sort("_i") for k, g in r.partition_by("provider_symbol", as_dict=True).items()}
     rows = []
@@ -198,6 +241,8 @@ def momentum_and_beta(formation, monthly, factors, min_months=24, max_months=60,
                 out |= {"beta_months_replaced": int(h["replaced"].sum()), "beta_months_excluded": int(h["excluded"].sum())}
                 h = h.filter(~pl.col("excluded"))
             out["beta_months"] = h.height
+            if successions is not None:
+                out["beta_months_predecessor"] = int(h["spliced"].sum())
             if h.height >= min_months:
                 y = (h["ret"] - h["f_rf"]).to_numpy()
                 x = np.column_stack([np.ones(h.height), h["f_mkt"].to_numpy(), h["f_smb"].to_numpy(), h["f_hml"].to_numpy()])
@@ -211,6 +256,8 @@ def momentum_and_beta(formation, monthly, factors, min_months=24, max_months=60,
               "beta_capm": pl.Float64, "beta_ff3_mkt": pl.Float64, "beta_ff3_smb": pl.Float64, "beta_ff3_hml": pl.Float64, "beta_months": pl.Int64}
     if corrections is not None:
         schema |= {"mom_adjustment": pl.String, "beta_months_replaced": pl.Int64, "beta_months_excluded": pl.Int64}
+    if successions is not None:
+        schema |= {"beta_months_predecessor": pl.Int64}
     return pl.DataFrame(rows, schema=schema)
 
 
@@ -272,11 +319,16 @@ def factor_adjusted(formation, betas, factors):
 EVENT_COLUMNS = ["mom_adjustment", "beta_months_replaced", "beta_months_excluded", "signal_adjusted"]
 
 
-def add_market_signals(merged, prices, factors, capitalization, options=None, reference=None):
+def add_market_signals(merged, prices, factors, capitalization, options=None, reference=None, successions=None):
     """The signals above joined to the formation panel (one row per KEY, nothing else changes). ``reference`` (v12.2): B3 series prices
     for ``options["event_corrections"]``."""
     options = options or {}
     symbols = set(merged["provider_symbol"].drop_nulls().to_list())
+    if options.get("signal_successions") and successions is not None:  # v12.4: predecessor bars for the successors' betas
+        successions = successions.select("provider_symbol", "predecessor_symbol", pl.col("succession_date").cast(pl.String).str.to_date())
+        symbols |= set(successions["predecessor_symbol"].to_list())
+    else:
+        successions = None
     monthly = monthly_prices(prices, symbols)
     event = options.get("event_corrections")
     corrections = None
@@ -284,14 +336,16 @@ def add_market_signals(merged, prices, factors, capitalization, options=None, re
         b3 = {x.removesuffix(".SA") + ".B3" for x in symbols if x.endswith(".SA")}
         corrections = {"reference": monthly_prices(reference, b3) if reference is not None else None,
                        "windows": correction_windows(merged, event.get("material_log", 0.01), prices if event.get("provider_return_from_series") else None),
-                       "divergence": event.get("divergence", 0.05)}
+                       "divergence": event.get("divergence", 0.05), "known_at_formation": bool(event.get("known_at_formation"))}
     betas = momentum_and_beta(merged.select(KEY + ["provider_symbol", "occurrence_start"]), monthly, factors,
-                              options.get("beta_min_months", 24), options.get("beta_max_months", 60), corrections=corrections)
+                              options.get("beta_min_months", 24), options.get("beta_max_months", 60), corrections=corrections, successions=successions)
     columns = list(COLUMNS)
     if event is not None:
         betas = betas.with_columns((pl.col("mom_adjustment").is_not_null() | (pl.col("beta_months_replaced").fill_null(0) > 0)
                                     | (pl.col("beta_months_excluded").fill_null(0) > 0)).alias("signal_adjusted"))
         columns += EVENT_COLUMNS
+    if successions is not None:
+        columns += ["beta_months_predecessor"]
     value = market_value(merged, capitalization)
     adjusted = factor_adjusted(merged, betas, factors)
     signals = betas.join(value, on=KEY, how="left", validate="1:1").join(adjusted, on=KEY, how="left", validate="1:1")

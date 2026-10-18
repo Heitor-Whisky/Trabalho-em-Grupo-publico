@@ -1,0 +1,18 @@
+{
+  "chaves_novas": {
+    "endpoint_b3_trades": true,
+    "known_at_formation": true,
+    "signal_successions": true
+  },
+  "capitalization": {
+    "../../../../research/ff3_capitalizacao_v12_4_20261018/capitalizacao_documental_contemporanea.parquet": "6e12f8a5a6d0c5aa10c99e0fddbad3f4d801aa83f98a3f7b457079b95f39d63e"
+  },
+  "factors": {
+    "../../../../research/nefin_20261018/nefin_factors.csv": "6d6b60351c119238aa8767da05ad4566966442d511e73210b58c04007c64e813"
+  },
+  "base": {
+    "../../../formacao_v12_3_20261018/formacao_v12_3.json": "54fffdcaedeeec31cc13dd6f13dbcadf32da628f735719061dca39935e9bf750"
+  },
+  "code_sha256": "a616b0ff3b1e69ddc97d796b347933eec1a8bc61b0db2a354513fe728fa29490",
+  "saida": "34a36d00e6f6f9f74c62920bc1b7b780da6c39a279f449fd6d2f2d5de0d61b14"
+}

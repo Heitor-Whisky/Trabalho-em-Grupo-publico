@@ -31,6 +31,10 @@ Optional keys of v12, absent by default (earlier configurations reproduce their 
 - extra_row_scenarios.fixed_rows: [{"label", "note", "rows": [{"company_id", "formation_date", "return_pct"}]}] documented
   observations added in a scenario with the scenario's return (e.g. a suspended window at its observed price-only return).
 
+Optional key of v12.4, absent by default: diagnostic_labels = "v12.4": the exclusion step no_listed_candidate (no listed instrument in
+the lineage at the date) is split from invalid_liquidity_timing, which it used to be counted as, and endpoint_not_observed says that the
+B3 trades are checked too when the formation uses endpoint_b3_trades. The rows removed are the same; only the labels change.
+
 Optional key of v12.3, absent by default: sector_periods = [{"company_id", "start", "end", "sector", "sector_evidence"}], the sector of
 a company over periods of formation dates by the predominance (> 50% of net revenue) of a segment in its statements, for the issuers
 registered as "Emp. Adm. Part. - Sem Setor Principal"; several periods per company, applied after company_periods, no row removed.
@@ -112,7 +116,10 @@ RETURN_SOURCES = {'b3_cotahist_total_return':'B3 COTAHIST close with B3 cash and
                   'documental_reconstruction':'Documented reconstruction: B3 COTAHIST closes and observed value of distributed assets or rights (total return)',
                   'opa_cash_exit':'Cash tender offer (OPA) price paid at delisting, held to the window exit; B3 COTAHIST entry',
                   'documental_code_succession':'Documented code succession inside the window: B3 COTAHIST entry on the old code, exit on the new code times the documented ratio, cash events added'}
-LIQUIDITY_STEPS = {'invalid_liquidity_timing','liquidity_unavailable_or_below_threshold'}
+LIQUIDITY_STEPS = {'invalid_liquidity_timing','liquidity_unavailable_or_below_threshold','no_listed_candidate'}
+# v12.4 diagnostic_labels: separate "no listed instrument" from a liquidity window dated wrongly, and say what the endpoint test checks
+V12_4_LABELS = {'no_listed_candidate':'Nenhum instrumento listado elegível na data (a linhagem da companhia não tem candidato válido); não é data de liquidez inválida',
+                'endpoint_not_observed':'Negociação não observada em pelo menos um extremo, nem no provedor nem na B3 quando a formação usa endpoint_b3_trades'}
 MATURITY_STEP = 'insufficient_prior_history'
 MATURITY_BASES = {'usable_rows','formation_eligible'}
 GROWTH_DEFAULTS = dict(current='revenue_ytd_same_doc',prior='revenue_ytd_same_doc_prior_year',growth='revenue_ytd_yoy_same_doc',assets='assets',
@@ -514,7 +521,7 @@ def prepare_frame(panel, metadata, cfg):
         for column in ([flag['column']] if isinstance(flag['column'],str) else flag['column']):
             if column not in d:raise ValueError('Coluna de exclusão ausente no painel: '+column)
     if len(set(f['code'] for f in flags))!=len(flags):raise ValueError('Códigos de exclusão repetidos')
-    labels={**LABELS,**{f['code']:f['explanation'] for f in flags}}
+    labels={**LABELS,**(V12_4_LABELS if cfg.get('diagnostic_labels')=='v12.4' else {}),**{f['code']:f['explanation'] for f in flags}}
     def flagged(flag):
         hit=pd.Series(False,index=d.index)
         for column in ([flag['column']] if isinstance(flag['column'],str) else flag['column']):
@@ -538,7 +545,11 @@ def prepare_frame(panel, metadata, cfg):
     bad=pd.Series(False,index=d.index);bad.loc[candidates.index]=candidates.duplicated(['company_id','signal_period'],keep='first')
     apply('another_signal_in_quarter',bad)
     apply('stale_statement',stale)
-    if 'window_end' in d:apply('invalid_liquidity_timing',_date(d.window_end).isna()|_date(d.window_end).ge(d.signal_date))
+    if cfg.get('diagnostic_labels')=='v12.4' and 'selection_reason' in d:  # v12.4: same rows, the right label
+        unlisted=d.selection_reason.eq('no_listed_candidate').fillna(False)
+        apply('no_listed_candidate',unlisted)
+        if 'window_end' in d:apply('invalid_liquidity_timing',~unlisted&(_date(d.window_end).isna()|_date(d.window_end).ge(d.signal_date)))
+    elif 'window_end' in d:apply('invalid_liquidity_timing',_date(d.window_end).isna()|_date(d.window_end).ge(d.signal_date))
     apply('liquidity_unavailable_or_below_threshold',liquidity)
     if f'return_suspension_{h}m' in d:apply('return_suspended',d[f'return_suspension_{h}m'].notna())
     apply('instrument_or_return_unavailable',~d.return_available)

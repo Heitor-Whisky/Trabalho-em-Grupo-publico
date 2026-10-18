@@ -1,0 +1,54 @@
+{
+  "linhas": {
+    "v12_3": 9317,
+    "v12_4": 9361,
+    "novas": 44,
+    "que_saem": 0
+  },
+  "companhias": {
+    "v12_3": 320,
+    "v12_4": 320
+  },
+  "conjuntos": {
+    "complete_basico": {
+      "v12_3": 9317,
+      "v12_4": 9361
+    },
+    "complete_ampliado": {
+      "v12_3": 9132,
+      "v12_4": 9176
+    },
+    "complete_mercado": {
+      "v12_3": 8005,
+      "v12_4": 8090
+    }
+  },
+  "novas_por_companhia": {
+    "PDG REALTY S.A. EMPREEND E PARTICIPACOES": 38,
+    "VIVER INCORPORADORA E CONSTRUTORA S.A.": 3,
+    "FICA EMPREENDIMENTOS IMOBILIÁRIOS S.A.": 2,
+    "INEPAR S.A. INDUSTRIA E CONSTRUCOES EM RECUPERACAO JUDICIAL": 1
+  },
+  "novas_nos_conjuntos": {
+    "complete_basico": 44,
+    "complete_ampliado": 44,
+    "complete_mercado": 2
+  },
+  "novas_fora_da_regra": 0,
+  "celulas_por_causa": {
+    "capitalizacao_units": 272,
+    "conjunto_mercado": 83,
+    "contagens_da_companhia": 184,
+    "limites_bm_por_data": 255,
+    "limites_dos_retornos_nas_datas_com_linhas_novas": 1928,
+    "sinais_de_mercado_v12_4": 151989
+  },
+  "outra": [],
+  "inputs": {
+    "data\\exports\\mestrado_didatico_v12_3_20261018\\base_principal.parquet": "d93273237a90eb5bcdb0fcccd566d490a33c83b5437494d9bbb70eeee72ff6d9",
+    "data\\exports\\mestrado_didatico_v12_4_20261018\\base_principal.parquet": "f224c7c2c827637f2514df878e3b7c7d597cc210857a784e3d910cfcfdc2b834",
+    "data\\audits\\formacao_v12_4_20261018\\resultado\\painel_formacao.parquet": "be12dff71771f07656de110b589bf3fcaf527bdeffaec4f175fd6afdc7b04a6b",
+    "data\\research\\ff3_capitalizacao_v12_4_20261018\\correcoes_capitalizacao_v12_4.csv": "aa7c32185671fcb0f553bd05e62cc604bda40190cf1826941ef13b4827467041"
+  },
+  "code_sha256": "6358287f4aa96f768d6b59cf96280f2d10d6cbe1e0f9bdd7c61b1bc022ec2935"
+}
