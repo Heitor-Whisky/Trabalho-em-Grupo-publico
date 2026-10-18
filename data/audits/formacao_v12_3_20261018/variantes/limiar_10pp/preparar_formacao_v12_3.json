@@ -1,0 +1,15 @@
+{
+  "event_corrections": {
+    "divergence": 0.1,
+    "material_log": 0.01,
+    "provider_return_from_series": true
+  },
+  "capitalization": {
+    "../../../../research/ff3_capitalizacao_v12_3_20261018/capitalizacao_documental_contemporanea.parquet": "e211f177d605b1e9dcd85e5843b9c0b338a9128fa2233b845c3a389c283daff5"
+  },
+  "base": {
+    "../../../formacao_v12_2_20261017/formacao_v12_2.json": "27d3aa19e03c5685d1bdfb97d8568a5590fb7c53cf8fd7f48b38c3b7f33d1b09"
+  },
+  "code_sha256": "c782fc20f0cce91e863042e759def2a237e63df48d9c19385d596713b0b2c3e6",
+  "saida": "8590dc82d033bfd49a99863e846c2e4a524205f8f18afdd79bdfc237606b6655"
+}

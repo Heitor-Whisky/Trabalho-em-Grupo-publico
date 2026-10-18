@@ -1,0 +1,129 @@
+# Restrições prontas para os cenários; executar depois de abrir base_gretl.csv e definir o painel.
+# Os filtros abaixo (smpl ... --restrict) só retiram as linhas marcadas: não refazem a maturação (quatro observações anteriores).
+# Os cenários de sensibilidade.csv refazem a maturação e por isso têm menos linhas (ex.: sem_quebra_comparabilidade, sem_individual_presumido).
+# Mínimo de 20 na amostra comum: minimo_20_obs_principal_na_comum conta o mínimo na principal e recorta a comum; minimo_20_obs_comum conta dentro da comum.
+# v11.3: a janela da Smiles S.A. de 30/06/2017 (posterior à incorporação) não está nesta base; a sensibilidade com_continuidade_economica_smiles
+# está em sensibilidade.csv e a linha está na base v11.2.
+# Cenário crescimento_sem_base_pequena: retira o crescimento sobre base do ano anterior pequena.
+smpl growth_small_base == 0 --restrict
+smpl full
+# Cenário sem_janelas_com_alerta: retira as janelas com alerta de fonte ou de provento.
+smpl window_alert == 0 --restrict
+smpl full
+# Cenário sem_recuperadas: retira as companhias recuperadas na round14.
+smpl recovered == 0 --restrict
+smpl full
+# Cenário sem_quebra_comparabilidade: retira os indicadores com quebra de comparabilidade por evento societário.
+smpl comp_break == 0 --restrict
+smpl full
+# Cenário sem_demonstracao_repetida: retira as linhas que repetem a demonstração da data anterior.
+smpl same_statement == 0 --restrict
+smpl full
+# Cenário sem_novas_v11: Companhia nova na v11 (round15: 12 por correção da contagem de DFP, 20 pela safra 2025).
+smpl new_v11 == 0 --restrict
+smpl full
+# Cenário sem_novas_v11_2: Companhia nova na v11.2 (Smiles S.A. original, CVM 023140).
+smpl new_v11_2 == 0 --restrict
+smpl full
+# Cenário sem_novas_v12: Companhia nova na v12 (universo sem o requisito de 5 anos e antecessoras do D1).
+smpl new_v12 == 0 --restrict
+smpl full
+# Cenário minimo_20_obs: mantém as companhias com pelo menos 20 linhas na amostra principal (contagem ex post).
+smpl n_firm_main >= 20 --restrict
+smpl full
+# Cenário minimo_20_obs_principal_na_comum: amostra comum das companhias com pelo menos 20 linhas na principal (contagem na principal, depois o recorte da comum).
+smpl complete_expanded == 1 && n_firm_main >= 20 --restrict
+smpl full
+# Cenário minimo_20_obs_comum: amostra comum das companhias com pelo menos 20 linhas dentro da própria amostra comum (cenário minimo_20_obs_comum).
+smpl complete_expanded == 1 && n_firm_common >= 20 --restrict
+smpl full
+# Cenário minimo_16_obs: mantém as companhias com pelo menos 16 linhas na amostra principal (contagem ex post).
+smpl n_firm_main >= 16 --restrict
+smpl full
+# Cenário minimo_16_obs_principal_na_comum: amostra comum das companhias com pelo menos 16 linhas na principal (contagem na principal, depois o recorte da comum).
+smpl complete_expanded == 1 && n_firm_main >= 16 --restrict
+smpl full
+# Cenário minimo_16_obs_comum: amostra comum das companhias com pelo menos 16 linhas dentro da própria amostra comum (cenário minimo_16_obs_comum).
+smpl complete_expanded == 1 && n_firm_common >= 16 --restrict
+smpl full
+# Cenário sem_individual_presumido: Sem as linhas em que alguma regressora usa o individual por ausência de consolidado no inventário (ausência de controladas presumida).
+smpl individual_presumido == 0 --restrict
+smpl full
+# Cenário sem_ttm_trimestres_aceitos: Sem as linhas em que o lucro TTM do ROA soma quatro trimestres aceitos de cortes ou versões diferentes.
+smpl ttm_trimestres_aceitos == 0 --restrict
+smpl full
+# Cenário sem_continuidade_sem_ponte: Sem as linhas cujo lucro TTM depende da hipótese de continuidade contábil entre documentos sem ponte (hipótese de toda série TTM; só sensibilidade).
+smpl continuidade_sem_ponte == 0 --restrict
+smpl full
+# Cenário sem_escopo_operando: Sem as linhas com a marca: Escopo por operando: algum operando das regressoras usa o individual equivalente do mesmo documento (hipótese rotulada).
+smpl v12_escopo_operando == 0 --restrict
+smpl full
+# Cenário sem_mills: Sem as linhas com a marca: Mills 2T11: individual pela consistência da série (decisão do pesquisador de 17/10/2026).
+smpl v12_mills == 0 --restrict
+smpl full
+# Cenário sem_controladores: Sem as linhas com a marca: Lucro dos controladores igual ao total com a ausência de não controladores provada no documento (hipótese rotulada).
+smpl v12_controladores == 0 --restrict
+smpl full
+# Cenário sem_tolerancia: Sem as linhas com a marca: Rotas aceitas com diferença relativa imaterial de até 0,5% do valor (tolerância da v12).
+smpl v12_tolerancia == 0 --restrict
+smpl full
+# Cenário sem_rota_fiscal: Sem as linhas com a marca: Rota TTM do exercício que termina em março (DFP de março mais o acumulado do ano).
+smpl v12_rota_fiscal == 0 --restrict
+smpl full
+# Cenário sem_escala: Sem as linhas com a marca: Correção de escala documental da v12 (regras V12-SCALE do catálogo v4).
+smpl v12_escala == 0 --restrict
+smpl full
+# Cenário sem_cemig: Sem as linhas com a marca: Regras documentais da Cemig de 2020 (E07).
+smpl v12_cemig == 0 --restrict
+smpl full
+# Cenário sem_camil: Sem as linhas com a marca: Data de referência da Camil corrigida (E07).
+smpl v12_camil == 0 --restrict
+smpl full
+# Cenário sem_datacao_e2: Sem as linhas com a marca: Documentos redatados pelo recebimento correto (E07, E2).
+smpl v12_datacao_e2 == 0 --restrict
+smpl full
+# Cenário sem_ir_diferido_revertido: Sem as linhas da Fictor com lucro inflado por IR/CS diferido revertido na DFP seguinte.
+smpl deferred_tax_rev == 0 --restrict
+smpl full
+# Cenário sem_direito_no_preco_minimo: Sem as janelas de subscrição em que o direito fecha no preço mínimo com banda de um tique até 1 pp (ressalva b do E10 e E17c).
+smpl right_floor_1pp == 0 --restrict
+smpl full
+# Cenário sem_transicao_ifrs16: Sem as linhas em que a demonstração da formação e a de 12 meses antes estão em regimes de arrendamento diferentes (adoção do CPC 06 (R2)/IFRS 16).
+smpl ifrs16_transition == 0 --restrict
+smpl full
+# Cenário sem_sinal_mercado_ajustado: Sem as linhas cujo momento ou beta mudou pela propagação das correções de eventos (mês da B3, mês excluído do beta ou momento ajustado).
+smpl signal_adjusted == 0 --restrict
+smpl full
+# Cenário sem_capitalizacao_pos_documento: Sem as linhas cujo valor de mercado do FF3 inclui um evento de capital posterior ao documento da CVM (diferenças explicadas).
+smpl cap_after_doc == 0 --restrict
+smpl full
+# Cenário sem_direitos_economicos: Sem as linhas em que o valor das ON de Gol, Azul e Track & Field segue a razão de direitos econômicos (escolha metodológica da v12.3).
+smpl cap_econ_rights == 0 --restrict
+smpl full
+# Cenário sem_capitalizacao_corrigida: Sem as linhas cuja quantidade de ações do FF3 foi corrigida por potência de 10 (erro com evidência, v12.3).
+smpl cap_fixed == 0 --restrict
+smpl full
+# Cenário sem_escala_suspeita: Ativo total da demonstração mais de 200 vezes acima ou abaixo da mediana da companhia no painel (erro de escala de cerca de 1000x).
+smpl scale_alert == 0 --restrict
+smpl full
+# Cenário sem_preco_abaixo_1: Fechamento bruto de entrada abaixo de R$ 1 (papel de centavos).
+smpl price_lt_1 == 0 --restrict
+smpl full
+# Cenário sem_volume_baixo: Volume financeiro médio diário abaixo de R$ 100 mil na janela de liquidez.
+smpl low_volume == 0 --restrict
+smpl full
+# Cenário sem_patrimonio_negativo: Patrimônio líquido total negativo (companhia em passivo a descoberto).
+smpl neg_equity == 0 --restrict
+smpl full
+# Cenário sem_salto_ativo: Ativo mais de 3 vezes maior ou menor que o do ano anterior sem quebra de comparabilidade documentada.
+smpl asset_jump == 0 --restrict
+smpl full
+# Cenário sem_entrega_atrasada: Demonstração nova com mais de 180 dias entre a referência e a formação (entrega atrasada).
+smpl late_filing == 0 --restrict
+smpl full
+# Cenário sem_receita_negativa: Receita líquida dos últimos 12 meses negativa (distratos em incorporadoras, estornos).
+smpl neg_revenue == 0 --restrict
+smpl full
+# Cenário sem_primeira_versao_ausente: A primeira versão entregue do documento não está nos dados abertos (a CVM guarda só a versão sobrevivente).
+smpl first_missing == 0 --restrict
+smpl full

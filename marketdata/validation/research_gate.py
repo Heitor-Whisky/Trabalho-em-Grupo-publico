@@ -102,7 +102,8 @@ def recompute_feature(frame: pd.DataFrame, feature: dict) -> pd.Series:
     if op in ("ratio_percent", "ratio"):
         den = pd.to_numeric(frame[feature["denominator"]], errors="coerce")
         finite = lambda s: np.isfinite(s)
-        return (100 if op == "ratio_percent" else 1) * raw.where(finite(raw)) / den.where(finite(den) & den.gt(0))
+        num = raw.where(finite(raw) & raw.gt(0)) if feature.get("positive_numerator") else raw.where(finite(raw))  # v12.3
+        return (100 if op == "ratio_percent" else 1) * num / den.where(finite(den) & den.gt(0))
     raise ValueError("Transformação desconhecida: " + op)
 
 

@@ -1,0 +1,2884 @@
+Financial Statements
+
+CSU Cardsystem S.A.
+
+December 31, 2012
+with Independent Auditor’s Report
+CSU Cardsystem S.A.
+
+Financial statements
+December 31, 2012 and 2011
+
+Contents
+
+Independent auditor’s report on financial statements ........................................................ 1
+Audited financial statements
+Balance sheets ................................................................................................................. 4
+Income statements…….. .................................................................................................. 6
+Statements of comprehensive income .............................................................................. 7
+Statements of changes in equity ....................................................................................... 8
+Cash flow statements........................................................................................................ 9
+Statements of value added ............................................................................................. 10
+Notes to financial statements .......................................................................................... 11
+A free translation from Portuguese into English of independent auditor's report on financial
+statements in accordance with accounting practices adopted in Brazil
+
+Independent auditor´s report on financial statements
+
+The Shareholders, Board of Directors and Officers
+CSU Cardsystem S.A.
+São Paulo - SP
+
+We have audited the accompanying financial statements of CSU Cardsystem S.A.
+(Company), which comprise the balance sheets as of December 31, 2012 and the related
+income statements, statements of comprehensive income, changes in equity and cash
+flow statements for the year then ended, and a summary of significant accounting
+practices and other explanatory information.
+
+Management's responsibility for the financial statements
+
+Management is responsible for the preparation and fair presentation of these financial
+statements, in accordance with accounting practices adopted in Brazil, and the
+International Financial Reporting Standards (IFRS), issued by the International Accounting
+Standards Board (IASB), and for such internal controls as management determines is
+necessary to enable the preparation of financial statements that are free from material
+misstatement, whether due to fraud or error.
+
+Auditor’s responsibility
+
+Our responsibility is to express an opinion on these financial statements based on our
+audit. We conducted our audit in accordance with the Brazilian and international standards
+on auditing. Those standards require that we comply with ethical requirements and plan
+and perform the audit to obtain reasonable assurance about whether the financial
+statements are free from material misstatement.
+
+An audit involves performing procedures to obtain audit evidence about the amounts and
+disclosures in the financial statements. The procedures selected depend on the auditor's
+judgment, including the assessment of the risks of material misstatement in the financial
+statements, whether due to fraud or error. In making those risk assessments, the auditor
+considers internal controls relevant to the preparation and fair presentation of the
+Company’s financial statements in order to design audit procedures that are appropriate in
+the circumstances, but not for the purpose of expressing an opinion on the effectiveness of
+the Company's internal control. An audit also includes evaluating the appropriateness of
+accounting practices used and the reasonableness of accounting estimates made by
+management, as well as evaluating the overall presentation of the financial statements.
+
+1
+We believe that the audit evidence we have obtained is sufficient and appropriate to
+provide a basis for our opinion.
+
+Opinion
+
+In our opinion, the financial statements referred to above present fairly, in all material
+respects, the financial position of In our opinion, the financial statements above present
+fairly, in all material respects, the financial position of CSU Cardsystem S.A. as of
+December 31, 2012, its financial performance and its cash flows for the year then ended,
+in accordance with accounting practices adopted in Brazil and the International Financial
+Reporting Standards (IFRS) issued by the International Accounting Standards Board
+(IASB).
+
+Emphasis of a matter
+
+As described in Note 9 to the financial statements, expenses were incurred with license
+and customization of specific software programs regarding the Federal Savings Bank
+(CAIXA) project, recognized in intangible assets, which are not being used as a court
+investigation is expected to be conducted, according to the injunctive relief for taking of
+evidence in advance, filed by the Company on August 20, 2007, which seeks to ensure the
+possibility of collecting amounts due including, among others, such assets in the amount of
+R$ 18,707 thousand (R$18,707 thousand at December 31, 2011). In addition to the
+referred to injunctive relief, there are other ongoing legal disputes involving claims for
+damages and fines claimed by the Company and compensation sought by CAIXA. Based
+on the opinion of its legal advisors, management believes that the outcome of these suits
+will be favorable to the Company and, particularly in connection with the aforementioned
+assets, that they will be recovered based on the contractual right to charge from CAIXA or,
+still, the capacity of realization of the investments made, through use in the provision of
+services to other clients. The financial statements as at December 31, 2012 do not include
+provisions for losses regarding the mentioned assets or any other adjustment arising from
+these uncertainties. Our opinion is not qualified in relation to this matter.
+
+Other matters
+
+Statements of value added
+
+We have also audited the statements of value added (SVA) for the year ended December
+31, 2012, prepared under the responsibility of the Company’s management, the
+presentation of which is required by Brazilian Corporation Law for publicly-held companies,
+and as supplementary information under IFRS, whereby no SVA presentation is required.
+These statements have been subject to the same auditing procedures previously
+described and, in our opinion, are presented fairly, in all material respects, in relation to the
+overall financial statements.
+
+2
+Audit of prior year corresponding figures
+
+The corresponding figures for the year ended December 31, 2011, presented for
+comparison purposes, were reviewed by other independent auditors, who issued a report
+dated March 5, 2012 with no qualification and with the same emphasis presented above.
+
+São Paulo, March 6, 2013
+
+ERNST & YOUNG TERCO
+Auditores Independentes S.S.
+CRC-2SP015199/O-6
+
+Leonardo Amaral Donato             Thiago Ribeiro Cavalcanti
+Accountant CRC-1RJ090794/O-0’S’SP  Accountant CRC-1SP242980/O-3
+
+3
+A free translation from Portuguese into English of financial statements in accordance with
+accounting practices adopted in Brazil
+
+CSU Cardsystem S.A.
+
+Balance sheets
+December 31, 2012 and 2011
+(In thousands of reais)
+
+Assets                                          Note   2012      2011
+Current assets
+                                                  4    19,580    25,968
+ Cash and cash equivalents                        4                2,750
+ Short-term investments                           5    47,651
+ Trade accounts receivable                        6      1,380   41,894
+ Inventories                                     12      7,681     1,063
+ Taxes recoverable                                       2,595     5,196
+ Other                                            5                3,938
+                                                 13    78,887
+Noncurrent assets                                15              80,809
+Long-term receivables                                    1,128
+                                                  8      7,342     1,224
+ Trade accounts receivable                        9    65,725      7,566
+ Deferred income and social contribution taxes           1,886   52,767
+ Judicial deposits                                     76,081
+ Other                                                               499
+                                                       36,626    62,056
+ Fixed assets                                         145,665
+ Intangible assets                                    182,291    44,505
+                                                                143,567
+                                                      258,372   188,072
+
+                                                                250,128
+
+Total assets                                          337,259   330,937
+
+4
+Liabilities and equity              Note     2012      2011
+Current liabilities
+                                     10    15,578    15,730
+  Trade accounts payable             10      5,261     4,772
+  Loans and financing                11      8,661
+  Lease                              12              11,629
+  Payroll and related charges        14    28,397    27,976
+  Taxes payable                      18      2,994
+  Tax Recovery Program (REFIS)               5,260     3,118
+  Dividends and interest on equity   10      6,563     4,918
+  Other                              10        937     6,448
+                                     15
+Noncurrent liabilities               12    73,651        597
+  Loans and financing                14              75,188
+  Lease                                    33,174
+  Litigation                         17    13,802    32,040
+  Taxes payable                            50,596    20,200
+  Tax Recovery Program (REFIS)                       43,635
+                                               335
+Equity                                       4,384       335
+  Capital                                 102,291      8,475
+  Capital reserve                                   104,685
+  Treasury shares                         129,232
+  Income reserves                              278  129,232
+                                                         216
+Total liabilities and equity               (8,871)
+                                           40,678    (4,367)
+See accompanying notes.                   161,317    25,983
+                                                    151,064
+                                          337,259
+                                                    330,937
+
+5
+CSU Cardsystem S.A.
+
+Income statements
+December 31, 2012 and 2011
+(In thousands of reais, except earnings per share stated in reais)
+
+Net service revenue                                  Note      2012         2011
+Cost of services rendered                             22
+Gross profit                                          23    372,976      397,603
+                                                      23   (280,429)   (294,294)
+Operating expenses                                    23
+Selling expenses                                      25     92,547      103,309
+General and administrative expenses
+Other operating income                                24      (4,597)     (2,959)
+Other operating expenses                                    (51,490)    (56,062)
+Restructuring costs                                   13
+                                                                 801        1,595
+Operating income before financial income (expenses)   26         195      (4,199)
+                                                              (1,665)     (2,518)
+Financial income (expenses)                                 (56,756)    (64,143)
+Financial income
+Financial expenses                                           35,791       39,166
+
+Income before income and social contribution taxes             5,488        7,937
+                                                            (11,868)     (14,879)
+Income and social contribution taxes
+Current                                                       (6,380)      (6,942)
+Deferred
+                                                             29,411       32,224
+Net income for the year
+                                                              (6,992)      (7,635)
+Earnings per share - basic and diluted                          (224)      (1,943)
+                                                                           (9,578)
+Number of shares outstanding at the year end (in              (7,216)
+ thousands)                                                               22,646
+                                                             22,195
+                                                                          0.4863
+                                                             0.5145
+                                                                          45,666
+                                                             44,609
+
+See accompanying notes.
+
+6
+CSU Cardsystem S.A.                   2012    2011
+                                    22,195  22,646
+Statements of comprehensive income
+December 31, 2012 and 2011          22,195  22,646
+(In thousands of reais)
+
+Net income for the year
+Other comprehensive income
+Total comprehensive income
+
+See accompanying notes.
+
+7
+CSU Cardsystem S.A.
+
+Statements of changes in equity
+December 31, 2012 and 2011
+(In thousands of reais, except where otherwise indicated)
+
+                                                     Capital  Capital  Treasury  Retained  Legal reserve     Retained      Total
+                                                     129,232  reserve   shares    profits                    earnings
+                                                               220     (6,483)                            (accumulated  152,571
+                                                     129,232                                                  losses)    22,646
+                                                                 50    (8,795)
+At January 1, 2011                                   129,232    (54)   10,911    27,595    2,007                               50
+  Net income for the year                                                                                                 (8,795)
+                                                               216     (4,367)                            22,646
+  Options granted and recognized (Note 20)                       62                                                              -
+  Treasury shares acquired (Note 17)                                             (10,857)  1,132          (14,042)        (7,936)
+  Write-off of treasury shares with use of reserves            278                (7,936)  3,139           (1,132)
+  Dividends proposed (R$0.0562 per share)                                        14,042                    (7,472)               -
+  Allocation of net income                                                                                         -             -
+                                                                                 22,844                   22,195          (7,472)
+    Retained profits                                                                                                    151,064
+    Legal reserve                                                                                                        22,195
+    Interest on equity (R$0.17 per share)
+At December 31, 2011                                                   (4,504)                                                 62
+  Net income for the year                                                                                                 (4,504)
+                                                                                 13,585                   (13,585)
+  Options granted and recognized (Note 20)                                                                 (1,110)               -
+  Treasury shares acquired (Note 17)                                   (8,871)   36,429    1,110           (7,500)               -
+  Allocation of net income (Note 18)                                                       4,249                          (7,500)
+                                                                                                                   -
+    Retained profits                                                                                                    161,317
+    Legal reserve
+    Interest on equity (R$0.17 per share)
+
+At December 31, 2012
+
+See accompanying notes.
+
+8
+CSU Cardsystem S.A.
+
+Cash flow statements
+December 31, 2012 and 2011
+(In thousands of reais)
+
+Cash flow from operating activities                              Note     2012       2011
+  Net income for the year
+                                                                8 and 9   22,195     22,646
+  Adjustments to reconcile net income with cash generated from  8 and 9
+  operating activities                                                    28,099     23,903
+                                                                   20         160    (1,053)
+    Depreciation and amortization                                   5          62
+    Net book value of assets disposed of                                       85         50
+    Equity instrument for share-based payment                       5         224     3,570
+    Allowance for doubtful accounts                                 6                 1,943
+    Deferred income and social contribution taxes                  15      8,070
+    Interest and monetary and exchange variations on loans,        11     36,700      5,747
+                                                                   15                34,160
+      contingencies and judicial deposits                                 (5,745)
+                                                                   13        (317)    6,038
+  Changes in assets and liabilities                                                      248
+    Trade accounts receivable                                       8     (9,938)
+    Inventories                                                     9     (2,304)    (9,322)
+    Judicial deposits                                                                    430
+    Other assets                                                   10        (152)
+    Trade accounts payable                                         10         (37)    1,457
+    Payroll and related charges                                    17                    952
+    Provision for contingencies                                    18      3,334
+    Other liabilities                                                      1,556      5,671
+                                                                         (13,603)    (3,772)
+  Cash generated by operating activities                                              1,702
+                                                                          45,292
+  Interest paid                                                                      58,508
+  Income and social contribution taxes paid                               (6,305)
+                                                                          (6,693)    (7,784)
+Net cash generated from operating activities                                         (3,319)
+                                                                          32,294
+Cash flow from investing activities                                                  47,405
+  Acquisition of fixed assets                                             (1,222)
+  Acquisition of intangible assets                                       (19,271)    (5,508)
+  Redemption of short-term investments                                              (22,724)
+                                                                           2,917
+Net cash used in investing activities                                    (17,576)   (28,232)
+
+Cash flow from financing activities                                        6,000     24,690
+                                                                         (16,154)   (24,294)
+  Loans and financing obtained
+  Amortization of loans and financing                                     (4,504)    (8,795)
+  Acquisition of treasury shares                                          (6,448)   (14,886)
+  Dividends paid and interest on equity                                  (21,106)   (23,285)
+Net cash used in financing activities
+                                                                          (6,388)    (4,112)
+Net increase in cash and cash equivalents
+                                                                          25,968     30,080
+Cash and cash equivalents at beginning of year
+                                                                          19,580     25,968
+Cash and cash equivalents at end of year
+
+9
+See accompanying notes.
+
+10
+CSU Cardsystem S.A.                                   2012        2011
+
+Statements of value added                           405,663      427,610
+December 31, 2012 and 2011                                801       1,596
+(In thousands of reais)                                    (74)    (3,570)
+
+Revenues                                            406,390      425,636
+  Services rendered
+  Other revenues                                     (73,932)    (66,462)
+  Allowance for doubtful accounts                    (30,092)    (33,194)
+                                                    (104,024)    (99,656)
+Inputs and services acquired from third parties
+  Cost of service                                   302,366      325,980
+  Supplies, energy, third-party services and other   (28,099)    (24,038)
+                                                    274,267      301,942
+Gross value added
+  Depreciation and amortization                         5,488       7,937
+                                                    279,755      309,879
+Net value added generated by the entity
+                                                    160,913      168,923
+Value added received in transfer                    122,616      124,786
+    Financial income
+                                                      26,835      32,239
+Total value added for distribution                    11,462      11,898
+
+Distribution of value added                           58,003      74,488
+  Personnel and charges                               49,168      63,743
+    Direct compensation
+    Benefits                                                57        503
+    FGTS                                                8,778     10,242
+
+  Taxes, fees and contributions                       38,644      43,822
+    Federal                                           11,868      14,879
+    State                                             26,776      28,943
+    Local
+                                                      22,195      22,646
+  Return on borrowed capital                            7,500       7,472
+    Interest
+    Rent                                              14,695      15,174
+
+  Return on equity                                  279,755      309,879
+    Dividends and interest on equity
+    Retained profits
+
+Value added distributed
+
+See accompanying notes.
+
+11
+CSU Cardsystem S.A.
+
+Notes to financial statements
+December 31, 2012 and 2011
+(In thousands of reais)
+
+1. General information
+
+     CSU Cardsystem S.A. ("CSU" or the "Company") (CSU) is engaged in rendering
+     services in connection with credit card and multiple-use card processing, with the
+     management and operation of contact centers, with collection and credit rating
+     analysis, and with the development and operation of customer relationship, loyalty and
+     acquisition programs, as well as rendering services to companies operating with the
+     accreditation of entities to conduct electronic transactions, including the
+     implementation, deployment and management of capture networks for electronic
+     payment transactions. The Company is based in the City of Barueri, State of São
+     Paulo.
+
+     Authorization to issue these financial statements was granted at the Executive Board
+     meeting held on March 1, 2013.
+
+2. Summary of significant accounting policies
+
+     The significant accounting policies used in the preparation of these financial
+     statements are defined below, and were applied consistently in the years reported
+     herein.
+
+     2.1. Basis of preparation
+
+             The financial statements were prepared on a historical cost basis, and are
+             presented pursuant to the accounting practices adopted in Brazil, which
+             comprise the standards of the Brazilian Securities and Exchange Commission
+             (CVM) and the pronouncements issued by the Brazilian FASB (CPC), which, in
+             relation to the Company’s operations, are also in accordance with the
+             International Financial Reporting Standards (IFRS), issued by the International
+             Accounting Standards Board (IASB).
+
+             The Company adopted all pronouncements, revised pronouncements and
+             interpretations issued by CPC and IASB in force at December 31, 2012. In
+             connection with IAS 12 (R) – Income Taxes, IFRS 1(R) – First-time Adoption of
+             IFRS and IFRS 7 (R) – Financial Instruments - Disclosure, revised by IASB and
+             adopted for the first time in 2012, these will have no impact on the Company’s
+             financial statements as at December 31, 2012.
+
+11
+CSU Cardsystem S.A.
+
+Notes to financial statements (Continued)
+December 31, 2012 and 2011
+(In thousands of reais)
+
+2. Summary of significant accounting practices (Continued)
+
+     2.1. Basis of preparation (Continued)
+
+             In applying the accounting policies to prepare the financial statements,
+             management must make judgments and use certain accounting estimates. The
+             accounting estimates and judgments are continually reviewed. They are based
+             on historical experience and other factors, including expectations of future
+             events that are considered reasonable under the circumstances. Actual results
+             could differ from those estimates, and the differences are recorded in the
+             income statement for the period.
+
+             The principal estimates and judgments adopted include: evaluation of the
+             realization of trade accounts receivable in order to determine the allowance for
+             doubtful accounts; evaluation of the risk of losses on lawsuits in which the
+             Company is a defendant in order to measure the provision for litigation;
+             measuring the percentage of completion of unbilled services for revenue
+             recognition purposes; projection of future taxable profits in order to identify the
+             recoverability of deferred tax credits; and determination of the useful lives of
+             fixed assets and intangible assets and their recoverability in operations. These
+             accounting estimates and judgments are detailed in Note 3.
+
+     2.2. Segment reporting
+
+             Information per operating segment is consistent with the internal reports
+             provided to the chief operating decision maker. The chief operating and strategic
+             decision maker, responsible for allocating resources to and assessing the
+             performance of operating segments, is represented by the Company’s Board of
+             Directors.
+
+     2.3. Functional and reporting currency
+
+             Items included in the financial statements are measured and reported using the
+             currency of the primary economic environment in which the Company operates
+             ("the functional currency"), namely the Brazilian real.
+
+     2.4. Statement of value added
+
+             The statements of value added were prepared and are presented pursuant to
+             CVM Rule No. 557, of November 12, 2008, which approved accounting
+             pronouncement CPC 09 – Statement of Value Added, issued by the Brazilian
+             FASB (CPC).
+
+12
+CSU Cardsystem S.A.
+
+Notes to financial statements (Continued)
+December 31, 2012 and 2011
+(In thousands of reais)
+
+2. Summary of significant accounting practices (Continued)
+
+     2.5. Cash and cash equivalents
+
+             Cash and cash equivalents comprise bank deposits and highly liquid
+             investments with original maturities of three months or less, held at financial
+             institutions, readily convertible into known amounts of cash and subject to an
+             insignificant risk of change in value.
+
+     2.6. Financial assets and liabilities – classification, recognition and
+             measurement
+
+             The Company classified all its financial assets into two categories: measured at
+             fair value through profit or loss, and loans and receivables. Classification
+             depends on the purpose for which the financial assets were acquired, and is
+             determined upon initial recognition.
+
+             Purchases or sales of financial assets are usually recognized on the trade date.
+             A financial asset is derecognized when the rights to receive cash flows have
+             expired or have been transferred, and, in the latter case, when the Company
+             has significantly transferred all of the underlying risks and rewards.
+
+             a) Financial assets at fair value through profit or loss
+
+                   Financial assets at fair value through profit or loss include financial assets
+                   held for trading. Financial assets are classified as held for trading if they are
+                   primarily acquired for the purpose of selling in the short term. Assets in this
+                   category are classified as current assets.
+
+             b) Receivables
+
+                   These are non-derivative financial assets with fixed or determinable
+                   payments that are not quoted in an active market. They are included in
+                   current assets, except for those maturing after 12 months from the balance
+                   sheet date, which are classified as noncurrent assets.
+
+                   Receivables comprise trade accounts receivable and other accounts
+                   receivable, which are initially recognized at fair value and subsequently
+                   measured at amortized cost, using the effective interest rate method.
+
+13
+CSU Cardsystem S.A.
+
+Notes to financial statements (Continued)
+December 31, 2012 and 2011
+(In thousands of reais)
+
+2. Summary of significant accounting practices (Continued)
+
+     2.6. Financial assets and liabilities – classification, recognition and
+             measurement (Continued)
+
+             b) Receivables (Continued)
+
+                   The Company assesses at each balance sheet date whether there is any
+                   objective evidence that a financial asset or group of financial assets is
+                   impaired. Where such evidence is identified, a provision is recorded and
+                   recognized in the income statement.
+
+             c) Loans and financing
+
+                   The Company determines the classification of financial liabilities upon initial
+                   recognition. The Company’s financial liabilities are initially classified at fair
+                   value and, in the case of loans and financing, they include directly related
+                   transaction costs. After initial recognition, loans and financing subject to
+                   interest are subsequently measured at amortized cost using the effective
+                   interest rate method. Gains and losses are stated in P&L upon write-off of
+                   liabilities, and also during the process of amortization by the effective
+                   interest rate method. The Company’s financial liabilities include trade
+                   accounts payable, other payables and loans and financing.
+
+     2.7. Impairment of financial assets
+
+             a) Assets recorded at amortized cost
+
+                   The Company assesses at each reporting date whether there is objective
+                   evidence that the financial asset or group of financial assets is impaired. A
+                   financial asset or group of financial assets is impaired and impairment
+                   losses are incurred if, and only if, there is objective evidence of impairment
+                   as a result of one or more events occurring after the initial recognition of the
+                   asset (an incurred "loss event") and that loss event has an impact on the
+                   estimated future cash flows of the financial asset and may be estimated
+                   reliably.
+
+                   The criteria used by the Company to determine if there is objective evidence
+                   of impairment loss include:
+
+                   (i) Significant financial difficulties of the issuer or debtor;
+
+14
+CSU Cardsystem S.A.
+
+Notes to financial statements (Continued)
+December 31, 2012 and 2011
+(In thousands of reais)
+
+2. Summary of significant accounting practices (Continued)
+
+     2.7. Impairment of financial assets (Continued)
+
+             a) Assets recorded at amortized cost (Continued)
+
+                   (ii) breach of contract, such as default or late payment of interest or
+                         principal;
+
+                   (iii) the Company, for economic or legal reasons relating to the borrower’s
+                         financial difficulty, granting to the borrower a concession that the lender
+                         would not otherwise consider;
+
+                   (iv) it becomes probable that the borrower will file for bankruptcy or undergo
+                         another financial reorganization;
+
+                   (v) disappearance of an active market for that financial asset because of
+                         financial difficulties.
+
+                   The Company first assesses whether there is objective evidence of
+                   impairment.
+
+                   The impairment loss amount is measured as the difference between the
+                   asset’s carrying amount and the present value of estimated future cash
+                   flows (excluding future expected credit losses not yet incurred), discounted
+                   at the financial asset’s original effective interest rate. The carrying amount
+                   of the asset is reduced and the amount of the loss is recognized in the
+                   income statement. If a loan or an investment held to maturity has a variable
+                   interest rate, the discount rate for measuring any impairment loss is the
+                   current effective interest rate defined under the contractual arrangement. As
+                   a practical expedient, the Company may measure impairment on the basis
+                   of an instrument’s fair value using an observable market price.
+
+                   If, in a subsequent period, the amount of the impairment loss decreases and
+                   the decrease can be related objectively to an event occurring after the
+                   impairment was recognized (such as an improvement in the debtor’s credit
+                   rating), the previously recognized impairment loss is recorded in the income
+                   statement.
+
+15
+CSU Cardsystem S.A.
+
+Notes to financial statements (Continued)
+December 31, 2012 and 2011
+(In thousands of reais)
+
+2. Summary of significant accounting practices (Continued)
+
+     2.8. Derivative financial instruments and hedge activities
+
+             In the years ended December 31, 2012 and 2011, the Company did not engage
+             in transactions involving derivative financial instruments.
+     2.9. Trade accounts receivable
+
+             Trade accounts receivable comprise amounts stemming from service rendering
+             activities in the Company’s regular course of business. If collection is expected
+             within one year or earlier, accounts receivable are classified in current assets;
+             otherwise they are stated in noncurrent assets.
+
+             Trade accounts receivable are initially measured at fair value and subsequently
+             at amortized cost using the effective interest rate method, less allowance for
+             doubtful accounts. An allowance for doubtful accounts is established when there
+             is objective evidence that the Company will be unable to collect all amounts
+             owed by its customers. The assessment of impairment is based on individual
+             analyses of customers in default, considering their paying ability, guarantees
+             offered and the evaluation of legal advisors and firms specializing in collection
+             procedures.
+
+             The fair value of trade accounts receivable classified in noncurrent assets, as
+             well as those of a significant amount classified in current assets, are initially
+             recorded at the present value of these assets based on the effective interest rate
+             for credit sales. This interest rate is consistent with the nature, the term and risks
+             of similar transactions under regular market conditions
+     2.10. Inventories
+
+             The Company's inventories comprise materials used in service rendering and
+             are stated at cost or net realizable value, whichever is lower. Cost is determined
+             using the weighted average cost method.
+
+16
+CSU Cardsystem S.A.
+
+Notes to financial statements (Continued)
+December 31, 2012 and 2011
+(In thousands of reais)
+
+2. Summary of significant accounting practices (Continued)
+
+     2.11. Fixed assets
+
+             Fixed assets are measured at historical cost less accumulated depreciation. The
+             historical cost includes costs directly attributable to the acquisition of the assets
+             and may also include financing costs related to the acquisition of qualifying
+             assets.
+
+             Subsequent costs are included in the asset’s carrying amount or recognized as
+             a separate asset, as applicable, only to the extent that it is probable that future
+             economic benefits will flow in connection with the asset and the cost can be
+             measured reliably. Repair and maintenance costs are charged to the income
+             statement as incurred.
+
+             Depreciation of fixed assets is calculated and recorded on a straight-line basis
+             as the related asset becomes operational, using rates that consider the related
+             annual economic useful lives, as shown in Note 3.5, which are reviewed
+             annually and adjusted as appropriate.
+
+             Gains and losses on asset disposals are determined by comparing the disposal
+             proceeds with the asset’s carrying amount, and are recognized in the income
+             statement as "Other operating expenses, net" upon disposal.
+
+             Where the carrying amount of an asset exceeds its estimated recoverable
+             amount, the asset is written down to its recoverable amount.
+     2.12. Intangible assets
+
+             Intangible assets are stated at acquisition cost less amortization and provision
+             for impairment losses, if applicable.
+
+             a) Goodwill
+
+                   assets with indefinite useful lives, such as goodwill, are not subject to
+                   amortization but to annual impairment tests, as described in Note 2.13.
+
+17
+CSU Cardsystem S.A.
+
+Notes to financial statements (Continued)
+December 31, 2012 and 2011
+(In thousands of reais)
+
+2. Summary of significant accounting practices (Continued)
+
+     2.12. Intangible assets (Continued)
+
+             a) Goodwill (Continued)
+
+                   For impairment testing purposes, goodwill is allocated to the cash
+                   generating unit that would benefit from the business combination that gave
+                   rise to goodwill, CSU CardSystem in this case, identified according to the
+                   operating segment.
+
+             b) Computer software
+
+                   Capitalization of software licenses is based on the costs directly attributable
+                   to their acquisition and to bring them to use. These costs are amortized over
+                   the estimated annual useful life of the software, as shown in Note 3.5.
+
+                   Costs associated with software maintenance are recognized as expenses
+                   as incurred. Development costs directly associated with identifiable and
+                   unique software applications controlled by the Company that have probable
+                   economic benefits exceeding the costs beyond one year are recognized as
+                   intangible assets. Direct costs include compensation of software
+                   development staff and an appropriate portion of directly attributable general
+                   expenses.
+
+     2.13. Impairment of non-financial assets
+
+             Assets with indefinite useful lives, such as goodwill, are not subject to
+             amortization but to annual impairment tests. Assets that are subject to
+             amortization, depreciation and other non-financial assets are tested for
+             impairment when events or changes in circumstances indicate that the carrying
+             value may be impaired. An impairment loss is recognized when the asset's
+             carrying amount exceeds its recoverable amount. An asset’s recoverable
+             amount is the higher of an asset's fair value less costs to sell and its value in
+             use. For purposes of impairment testing, assets are grouped at the lowest levels
+             for which there are separately identifiable cash flows (cash-generating units).
+             Non-financial assets other than goodwill that suffered impairment are
+             subsequently reviewed for possible reversal of the impairment at the balance
+             sheet date.
+
+18
+CSU Cardsystem S.A.
+
+Notes to financial statements (Continued)
+December 31, 2012 and 2011
+(In thousands of reais)
+
+2. Summary of significant accounting practices (Continued)
+
+     2.14. Lease
+
+             Leases that transfer to the Company substantially all the risks and benefits
+             incidental to ownership of the leased item are classified as finance leases and
+             capitalized at the commencement of the lease at the fair value of the leased
+             property or, if lower, at the present value of the minimum lease payments.
+             Finance leases are depreciated over their estimated useful lives. Lease
+             payments are apportioned between finance charges and reduction of the lease
+             liability so as to achieve a constant rate of interest on the remaining balance of
+             current and non-current liabilities. Finance charges are recognized in the income
+             statement over the lease term.
+
+             Leases in which a significant part of the risks and benefits of ownership are
+             retained by the lessor are classified as operating leases. Payments made in
+             connection with operating leases are recognized in the income statement on a
+             straight-line basis over the lease term.
+
+     2.15. Trade accounts payable
+
+             Liabilities for trade accounts payable represent obligations to pay for goods or
+             services that have been acquired in the regular course of business. These are
+             classified as current liabilities if payment is due within one year, or otherwise
+             classified as noncurrent liabilities. Trade accounts payable are initially
+             recognized at fair value, and subsequently measured at amortized cost using
+             the effective interest rate method. In practice, these are usually recognized at
+             the amount of the related invoice, in view of the low days purchases
+             outstanding.
+
+     2.16. Loans and financing
+
+             Loans and financing obtained by the Company are recognized initially at fair
+             value, upon receipt of funds, net of attributable transaction costs. These are
+             subsequently stated at amortized cost, i.e. plus charges and interest recognized
+             in the income statement as financial expenses on a time-proportion basis.
+
+             Loans and financing are classified as current liabilities, unless the Company has
+             an unconditional right to defer settlement of the liability for at least 12 months
+             after the balance sheet date, in which case these are classified as noncurrent
+             liabilities.
+
+19
+CSU Cardsystem S.A.
+
+Notes to financial statements (Continued)
+December 31, 2012 and 2011
+(In thousands of reais)
+
+2. Summary of significant accounting practices (Continued)
+
+     2.17. Provisions
+
+             Provisions are recognized when the Company has a present obligation (legal or
+             constructive) as a result of a past event, it is probable that an outflow of
+             resources embodying economic benefits will be required to settle the obligation
+             and a reliable estimate can be made of the amount of the obligation, measured
+             at the present value of the amount required to settle the obligation. A
+             subsequent increase in the liability due to the passage of time is recognized as
+             financial expenses.
+
+     2.18. Income and social contribution taxes
+
+             Income tax and social contribution tax expenses for the period comprise current
+             and deferred taxes. Income taxes (IRPJ and CSLL) are recognized in the
+             income statement, except to the extent that they refer to items directly
+             recognized in equity or in comprehensive income. In this case, the related taxes
+             are also recognized in equity or in comprehensive income.
+
+             Current income and social contribution taxes are calculated by reference to tax
+             legislation in effect. Deferred income and social contribution taxes are calculated
+             on IRPJ and CSLL tax losses and the related temporary differences between the
+             tax bases of assets and liabilities and their carrying amounts in the financial
+             statements, using the liability method. The tax rates currently defined for
+             purposes of determining the related deferred tax credits are 25% for income tax
+             and 9% for social contribution tax, which are the rates expected to be in force
+             when the related deferred tax asset is realized or when the deferred tax liability
+             is settled.
+
+             The tax rates currently defined for purposes of determining the related deferred
+             tax credits are 25% for income tax and 9% for social contribution tax, which are
+             the rates expected to be in force when the related deferred tax asset is realized
+             or when the deferred tax liability is settled.
+
+20
+CSU Cardsystem S.A.
+
+Notes to financial statements (Continued)
+December 31, 2012 and 2011
+(In thousands of reais)
+
+2. Summary of significant accounting practices (Continued)
+
+     2.18. Income and social contribution taxes (Continued)
+
+             Deferred tax assets and deferred tax liabilities are offset if a legally enforceable
+             right exists to offset current tax assets against current income tax liabilities, and
+             the deferred taxes relate to the same taxable entity and the same taxation
+             authority, and there is an intention to settle the balances on a net basis.
+     2.19. Employee benefits
+
+             The Company does not grant post-employment, termination or long-term
+             benefits to its employees.
+
+             a) Management bonus
+
+                   These expenses and related current liabilities are monthly recognized on
+                   the basis of estimated percentages of earnings before interest, taxes,
+                   depreciation and amortization (EBITDA) or net income for the period,
+                   whichever is less, as approved by the Board of Directors.
+
+             b) Share-based compensation
+
+                   In 2007 and 2008, the Company offered its management members and
+                   executive officers equity-settled share-based compensation plans. The
+                   Company received services as consideration for stock options. The fair
+                   value of options granted is recognized as an expense over the vesting
+                   period considering specific conditions that must be met. The matching entry
+                   is posted as a credit to "Capital reserve - stock options".
+     2.20. Capital
+
+             Common shares issued by the Company are classified in equity.
+
+             Amounts paid for acquiring shares issued by the Company include any
+             additional directly attributable costs, net of income taxes. Such amounts are
+             deducted from equity until the shares are cancelled or sold.
+
+21
+CSU Cardsystem S.A.
+
+Notes to financial statements (Continued)
+December 31, 2012 and 2011
+(In thousands of reais)
+
+2. Summary of significant accounting practices (Continued)
+
+     2.21. Dividends and interest on equity
+
+             Dividends and interest on equity distributed to the Company’s shareholders are
+             recognized as liabilities in the financial statements when approved as defined in
+             the Company’s bylaws. Any dividend amount in excess of minimum mandatory
+             dividends is accrued only on the date of the related approval by the
+             shareholders at the Annual General Meeting.
+
+             According to the Company’s bylaws, the Board of Directors may approve the
+             credit of interest on equity to shareholders, which must be included in statutory
+             dividends, thus characterizing a related legal obligation. The tax benefit of
+             interest on equity is recognized in the income statement.
+
+     2.22. Revenue recognition
+
+             a) Sales of services
+
+                   Revenue is determined on the accrual basis of accounting. Revenue from
+                   services rendered is recognized on the basis of services performed until the
+                   balance sheet date, measured according to contractual criteria agreed upon
+                   with customers, to the extent that all the service-related costs can be
+                   measured reliably and it is probable that future economic benefits will flow
+                   to the Company. Initial measurements will be reviewed if circumstances
+                   subsequently arise that could change the original amounts of revenues and
+                   costs. These reviews may result in increases or decreases in revenue and
+                   costs as originally stated, and will be reflected in income for the period in
+                   which the facts that give rise to that revision become known to
+                   management.
+
+                   Revenue is stated net of taxes, rebates and discounts.
+
+             b) Financial income
+
+                   Financial income is recognized on an accrual basis, using the effective
+                   interest rate method.
+
+22
+CSU Cardsystem S.A.
+
+Notes to financial statements (Continued)
+December 31, 2012 and 2011
+(In thousands of reais)
+
+2. Summary of significant accounting practices (Continued)
+
+     2.23. Adjustment to present value
+
+             Noncurrent monetary assets and liabilities are discounted to present value as at
+             the date of the related transaction, considering their realization terms, based on
+             the Company’s estimated cost of capital. When the effect on financial
+             statements is considered significant, current monetary assets and liabilities are
+             also taken into consideration. Accordingly, the interest embedded in revenue,
+             expenses and costs associated with these assets and liabilities is discounted in
+             order to recognize them in conformity with the accrual method of accounting.
+             This interest is subsequently transferred to financial income and expenses in the
+             income statement using the effective interest rate method over the related
+             transaction term.
+
+     2.24. New standards, amendments to and interpretations of existing standards
+             that are not yet effective
+
+             The adoption of accounting pronouncements IAS 1 (R) – Presentation of
+             Financial Statements, IAS 19 (R) – Employee Benefits, IAS 32 (R) – Offsetting
+             Financial Assets and Financial Liabilities, IFRS 1 (R) – First-Time Adoption of
+             IFRS, IFRS 7 (R) – Financial Instruments: Disclosure, IFRS 9 – Financial
+             Instruments: Classification and Measurement, IFRS 10 – Consolidated Financial
+             Statements, IFRS 11 – Joint Arrangements, IFRS 12 – Disclosure of Interests in
+             Other Entities, IFRS 13 – Fair Value Measurement, IAS 27 (R) – Consolidated
+             and Separate Financial Statements and IAS 28 (R) – Investments in Associates
+             and Joint Ventures, issued (new pronouncements) and/or revised by IASB prior
+             to 2012 and effective for years beginning on or after January 1, 2013, should not
+             significantly impact the financial statements, according to assessment made by
+             the Company.
+
+3. Critical accounting estimates and judgments
+
+     The accounting estimates and judgments are continually reviewed and are based on
+     historical experience and other aspects, including expectations of future events that
+     are believed to be reasonable under the circumstances.
+
+     Based on assumptions, the Company makes estimates concerning the future. By
+     definition, the resulting accounting estimates will often differ from the related actual
+     results.
+
+23
+CSU Cardsystem S.A.
+
+Notes to financial statements (Continued)
+December 31, 2012 and 2011
+(In thousands of reais)
+
+3. Critical accounting estimates and judgments (Continued)
+
+     3.1. Allowance for doubtful accounts
+
+             An allowance for doubtful accounts is recognized at an amount considered
+             sufficient to cover probable losses on the realization of accounts receivable. In
+             order to determine the sufficiency of the allowance for doubtful accounts, each
+             receivable is reviewed considering the related amount and characteristics as
+             well as its probable realization. Where there are significant delays in the
+             realization of unsecured receivables and, considering that the probability of
+             collecting the amounts decreases, an allowance is recorded in the balance
+             sheet for an amount sufficient to cover probable losses.
+     3.2. Provisions for litigation
+
+             The provisions for litigation refer to legal proceedings, and they are recognized
+             based on the probability of favorable or unfavorable outcomes. The Company
+             accounts for provisions only for those legal cases expected to have a probable
+             unfavorable outcome and the related losses can be reasonably estimated. The
+             lawsuits for which an unfavorable outcome is considered possible are disclosed
+             in the notes to the financial statements. These decisions are made by
+             management based on the opinion of the Company's legal advisors, in order to
+             ensure that litigation and contingencies are adequately reflected in the financial
+             statements.
+     3.3. Revenue from unbilled services
+
+             The Company's revenue derives mainly from service rendering, under the terms
+             of commercial agreements entered into with its customers. Before the services
+             are billed, the related revenue is recognized considering the stage of
+             completion, to the extent that all the service-related costs can be reliably
+             measured, in accordance with the conditions established in the agreements.
+
+24
+CSU Cardsystem S.A.
+
+Notes to financial statements (Continued)
+December 31, 2012 and 2011
+(In thousands of reais)
+
+3. Critical accounting estimates and judgments (Continued)
+
+    3.4. Recovery of deferred income and social contribution taxes on IRPJ and
+           CSLL tax losses and temporary differences
+
+    Deferred income tax and social contribution tax credits in connection with
+    income tax and social contribution tax losses and temporary differences that will
+    be used to offset the future tax burden are recognized on the basis of the
+    Company’s historical profits and expected generation of taxable profits over the
+    next years. The Company’s management prepares, at each year-end, a
+    technical study supported by the projection of future taxable profits, also
+    considering their discount to present value, showing the potential realization of
+    these credits in a period not exceeding 10 years. These estimates are regularly
+    reviewed to reflect possible changes in the expected recovery of these credits in
+    the financial statements on a timely basis.
+
+    3.5. Useful life of noncurrent assets
+
+    Fixed assets and intangible assets, except for goodwill, are depreciated and
+    amortized using the straight-line method, considering rates that approximate the
+    useful lives of the assets, reviewed annually, for 2012 and 2011, as follows:
+
+                            Fixed assets    Economic useful
+                                                life (years)
+    Furniture and fixtures
+    Facilities                                          9
+    Equipment                                          15
+    Vehicles
+    Leasehold improvements                              9
+    Computers and peripherals                           6
+                                                   2 to 7
+                                                        4
+
+                         Intangible assets  Economic useful
+                                                life (years)
+    Data processing system
+    Customization systems                             19
+    ERP system                                        24
+    Vision Plus software                              19
+    Assignment of software license rights             24
+    Other                                             10
+
+                                                        5
+
+25
+CSU Cardsystem S.A.
+
+Notes to financial statements (Continued)
+December 31, 2012 and 2011
+(In thousands of reais)
+
+3. Critical accounting estimates and judgments (Continued)
+
+     3.6. Impairment of assets
+
+             Fixed assets, intangible assets and other assets, including goodwill on
+             investment acquisition, are annually reviewed for impairment or when events or
+             changes in circumstances indicate that an asset may be impaired. In such case,
+             the recoverable amount is calculated to determine whether there is an
+             impairment loss. An impairment loss, if any, is recognized as the amount by
+             which the carrying amount of the asset exceeds its recoverable amount, which is
+             the higher of an asset’s fair value less costs to sell and its value in use. For
+             purposes of impairment testing, assets are grouped at the lowest levels for
+             which there are separately identifiable cash flows. Impairment tests of fixed
+             assets and intangible assets are performed considering their recoverable
+             amounts based on the value in use, using the discounted cash flow model of
+             each cash generating unit, on the basis of growth assumptions and projections
+             included in the Company's business plan.
+
+4. Cash and cash equivalents and short-term investments
+
+    At December 31, 2012, cash and cash equivalents comprise demand deposits and
+    investments in fixed-income securities, subject to the CDI (Interbank Deposit
+    Certificate) rate, measured at fair value through profit or loss, and readily convertible
+    into known cash amounts, held in first-tier financial institutions with an insignificant risk
+    of change in value
+
+    The short-term investment balance at December 31, 2011, totaling R$2,750, assigned
+    in trust, was released in the third quarter of 2012 based on court order, dismissing the
+    proceeding to which the Company was party.
+
+    Demand deposits                              2012     2011
+     Banks - local currency
+                                                    814   2,123
+    Short-term investments                          814   2,123
+     Fixed income – CDB (repurchase agreement)  18,766
+                                                18,766   26,595
+    Cash and cash equivalents                   19,580   26,595
+    Short-term investments - current
+                                                         25,968
+                                                          2,750
+
+26
+CSU Cardsystem S.A.
+
+Notes to financial statements (Continued)
+December 31, 2012 and 2011
+(In thousands of reais)
+
+5. Trade accounts receivable – current and noncurrent
+
+    Trade accounts receivable mainly comprise the amount of invoices issued for services
+    rendered, to be substantially received in the subsequent month, as well as the
+    proportional appropriation of revenue for services rendered until the end of the month
+    of accrual and which will be billed as defined in the related service agreements.
+
+    a) Breakdown of trade accounts receivable
+
+    Accounts receivable - current               2012       2011
+      (-) Allowance for doubtful accounts
+                                               47,755     41,914
+    Accounts receivable – noncurrent               (104)       (20)
+      (-) Allowance for doubtful accounts
+                                               47,651     41,894
+
+                                               14,497     14,593
+                                               (13,369)   (13,369)
+
+                                                 1,128      1,224
+
+    At the balance sheet date, the records in noncurrent assets an allowance for
+    R$11,052 (R$11,052 in 2011), in connection with the amount owed by the Federal
+    Savings Bank (Caixa Econômica Federal – CAIXA) for services rendered in the
+    first phase of the service agreement executed between the parties in 2005, which
+    is under collection in the courts, as described in Note 9 (c).
+
+    Recognition of and eliminations from the allowance for doubtful accounts are
+    recorded in the income statement as "Other expenses".
+
+    b) Aging list
+
+    Falling due                                2012       2011
+      Up to one month
+                                               40,164     34,999
+    Overdue
+      Up to one month                          40,164     34,999
+      1 to 2 months
+      2 to 3 months                                 703     3,787
+      3 to 4 months                              2,956         316
+      After 4 months                                           421
+      Allowance for doubtful accounts               159
+                                                    481     1,354
+                                               17,789     15,630
+                                               (13,473)   (13,389)
+
+                                                 8,615      8,119
+
+                                               48,779     43,118
+
+27
+CSU Cardsystem S.A.
+
+Notes to financial statements (Continued)
+December 31, 2012 and 2011
+(In thousands of reais)
+
+5. Trade accounts receivable – current and noncurrent (Continued)
+
+    c) Changes in allowance for doubtful accounts
+
+                                                         2012          2011
+                                                                     (9,819)
+    January 1                                            (13,389)    (3,724)
+
+     Recognition of allowance                                (296)        154
+     Trade accounts receivable written off in the                   (13,389)
+                                                               212
+       period as uncollectible                           (13,743)        (20)
+     Unused amounts reversed                                        (13,369)
+    December 31
+
+    Current assets                                           (104)
+    Noncurrent assets                                    (13,369)
+
+6. Inventories                                           2012       2011
+
+       Cards                                             1,056        776
+       Additional supplies                                 270        276
+       Other                                                 54
+                                                                        11
+                                                         1,380
+                                                                    1,063
+
+7. Related parties
+
+    7.1. Transactions with related parties only comprise donations to Instituto CSU
+           in order to support its continuing professional training activities, with a
+           view to promoting social inclusion by means of free computer courses
+
+           Entity           2012                   2011
+    Instituto CSU           159                    120
+
+28
+CSU Cardsystem S.A.
+
+Notes to financial statements (Continued)
+December 31, 2012 and 2011
+(In thousands of reais)
+
+7. Related parties (Continued)
+
+    7.2. Management compensation
+
+    The global annual compensation limit for services rendered by key management
+    personnel, including Board members and executive officers, was set at R$5,880
+    (R$ 5,875 in 2011) for 2012, as approved in the Annual General Meeting held on
+    April 17, 2012.
+
+    Fees                                    2012    2011
+    Share-based payment
+    Bonus and fringe benefits              3,495   3,998
+                                               29      22
+
+                                           1,642   1,443
+
+                                           5,166   5,463
+
+29
+CSU Cardsystem S.A.
+
+Notes to financial statements (Continued)
+December 31, 2012 and 2011
+(In thousands of reais)
+
+8. Fixed assets                       Furniture and  Facilities  Equipment   Vehicles     Leasehold Computers and     Total
+                                          fixtures                                      improvements peripherals
+       At December 31, 2010                            8,278        4,081     2,168                                38,034
+          Acquisition                      6,826         842        6,410        273    6,528      10,153          17,611
+          Disposal and write-off           1,277                                  (18)  5,617       3,192
+          Transfers                                       (36)        (162)      298                   (20)             (61)
+          Depreciation                         28     (1,039)      (1,115)      (598)       (23)      (571)            (470)
+                                          (1,631)                                           (27)   (3,162)         (10,609)
+       At December 31, 2011                            8,045        9,214     2,123     (3,064)
+                                           6,500                                                                   44,505
+       At December 31, 2011                                       13,938                9,031      9,592
+          Total cost                                               (4,724)
+          Accumulated depreciation    17,755         15,200                  4,844      17,831     50,466          120,034
+                                      (11,255)       (7,155)        9,214    (2,721)     (8,800)   (40,874)        (75,529)
+          Book balance, net
+                                        6,500         8,045         9,214    2,123        9,031      9,592          44,505
+       At December 31, 2011                                            825
+          Acquisition                   6,500         8,045            (33)  2,123        9,031      9,592          44,505
+          Disposal and write-off           257           280            34      740          370        639           3,111
+          Transfers                          (5)           (4)                 (146)                      (4)          (192)
+          Depreciation                                             (1,427)                      1                         35
+                                       (1,650)       (1,048)                   (638)     (2,804)    (3,266)
+       Balances at December 31, 2012                                8,613                                          (10,833)
+                                        5,102         7,273                  2,079        6,598      6,961
+          Total cost                                              14,753                                            36,626
+          Accumulated depreciation    17,973         15,454        (6,140)   4,967      18,203     51,101
+                                      (12,871)       (8,181)                 (2,888)    (11,605)   (44,140)        122,451
+          Book balance, net                                         8,613                                          (85,825)
+                                        5,102         7,273                  2,079        6,598      6,961
+                                                                                                                    36,626
+
+30
+CSU Cardsystem S.A.
+
+Notes to financial statements (Continued)
+December 31, 2012 and 2011
+(In thousands of reais)
+
+8. Fixed assets (Continued)
+
+     Depreciation for the year was allocated as follows: R$9,425 (R$8,563 in 2011) to cost
+     of services, R$1,336 (R$1,911 in 2011) to operating expenses and R$72 (R$135 in
+     2011) to restructuring costs, as described in Note 25.
+     Of total fixed asset acquisitions in the year, the amount of R$1,889 (R$12,103 in
+     2011) was made by means of finance lease. At December 31, 2012, net book value of
+     assets acquired through finance lease, given as collateral for such transactions,
+     totaled R$ 17,710 (R$ 25 in 2011).
+
+31
+CSU Cardsystem S.A.
+
+Notes to financial statements (Continued)
+December 31, 2012 and 2011
+(In thousands of reais)
+
+9. Intangible assets
+
+                                                                 Finite useful life                                       Indefinite useful
+                                                                                                                                   life
+
+                                 Data     Customization  ERP system                       Assignment  Card 24   Other     Goodwill Rail      Total
+                             processing       systems                Vision Plus of software          software                Sul and
+
+                               system                                 software license rights          4,140              Marketsystem
+
+At December 31, 2010               218     58,780        1,979       12,285          29,410            4,140    26        25,895             132,733
+   Acquisition                        2    13,702          104        1,231           9,611
+   Disposal and write-off                                                                (15)                                                24,650
+   Transfers                        (13)      (977)       (121)          (83)            748
+   Amortization                               (195)                  (1,537)         (6,199)                                                 (992)
+                                   207     (5,417)
+At December 31, 2011                                                                                                                         470
+
+At December 31, 2011                                                                                            (7)                          (13,294)
+   Total cost
+   Accumulated amortization                65,893        1,962       11,896          33,555                     19        25,895             143,567
+
+   Book balance, net          9,167        106,503       2,453       31,838          83,615           4,142     3,103      36,845             277,666
+                             (8,960)       (40,610)       (491)      (19,942)        (50,060)             (2)   (3,084)   (10,950)           (134,099)
+At December 31, 2011                                                 11,896
+   Acquisition                  207         65,893       1,962                       33,555           4,140          19    25,895             143,567
+   Disposal and write-off                                            11,896                           4,140                25,895
+   Transfers                    207         65,893       1,962         2,947         33,555                          19                       143,567
+   Amortization                 178         12,118           11                        4,073          4,140          40    25,895               19,367
+                                                                      (2,821)              32         4,142                36,845                     32
+At December 31, 2012             (42)          (277)      (125)      12,022               284                       (15)  (10,950)                  (35)
+                                 (23)        (6,441)     1,848                        (7,841)             (2)        44    25,895
+   Total cost                                                        34,784                           4,140                                   (17,266)
+   Accumulated amortization     320         71,293       2,464       (22,762)        30,103                     3,143
+                                                          (616)      12,022                                     (3,099)                       145,665
+    Book balance, net         9,346        118,028                                   88,143
+                             (9,026)       (46,735)      1,848                       (58,040)                        44                       296,895
+                                                                                                                                             (151,230)
+                                320         71,293                                   30,103
+                                                                                                                                              145,665
+
+32
+CSU Cardsystem S.A.
+
+Notes to financial statements (Continued)
+December 31, 2012 and 2011
+(In thousands of reais)
+
+9. Intangible assets (Continued)
+
+     Amortization for the year was allocated as follows: R$16,329 (R$13,273 in 2011) to
+     cost of services, R$319 (R$21 in 2011) to operating expenses and R$618 (not
+     recorded in 2011) to restructuring costs, as described in Note 25.
+
+     Of total intangible asset acquisition for the year, the amount of R$96 (R$1,926 in
+     2011) refers to finance lease.
+
+     a) Account "Customization systems" records the costs incurred in the customization
+           of systems (substantially Vision Plus and Card 24 systems - see below) used in
+           service rendering.
+
+     b) Card 24 Software - Federal Savings Bank (CAIXA) Project
+
+           This refers to the agreement executed by and between the Company and the
+           Federal Savings Bank (CAIXA) in May 2005, comprising two phases, namely: the
+           implementation of an integrated card processing solution in the computer
+           environment of CAIXA, and the rendering of card processing services in
+           connection with this solution, for a period of 24 months.
+
+           The Company completed the first phase in accordance with the contractual
+           conditions and arrangements agreed upon with CAIXA, which, however, did not
+           acknowledge this completion. After various unsuccessful attempts to reach an
+           understanding between the parties, the Company filed judicial proceedings in
+           2007, and CAIXA terminated the agreement using administrative proceedings in
+           2008.
+
+           In August 2007, the Company filed an injunctive relief for taking of evidence in
+           advance in order to prove the services provided in connection with the first phase
+           and to ensure the possibility of collecting amounts due. In December 2007, the
+           Company filed an ordinary claim for damages resulting from CAIXA’s failure to
+           acknowledge completion of the first phase of the services. CAIXA also seeks
+           compensation from the Company.
+
+           The aforementioned injunctive relief was granted in 2009, and the parties have
+           complied with the legal requirements. Expert investigations are yet to be
+           conducted.
+
+33
+CSU Cardsystem S.A.
+
+Notes to financial statements (Continued)
+December 31, 2012 and 2011
+(In thousands of reais)
+
+9. Intangible assets (Continued)
+
+    b) Card 24 Software - Federal Savings Bank (CAIXA) Project (Continued)
+
+    Based on the opinion of its legal advisors, management believes that the outcome
+    of these suits will be favorable to the Company.
+
+    At December 31, 2012 and 2011, the amounts relating to CAIXA Project are
+    summarized below:
+
+    Intangible assets - customization systems   14,567
+    Intangible assets - Card 24 software         4,140
+
+    Total – customization systems and software  18,707
+
+    c) Goodwill on investment acquisition refers to the merger of the net assets of Global
+         Investments do Brasil Participações Ltda., Marketsystem Ltda. and Rail Sul S.A.,
+         amortized through the end of 2008, as permitted by accounting practices effective
+         then, and annually tested by management for impairment as of January 2009.
+
+    Impairment tests of assets with indefinite useful lives were carried out in 2012 and
+    2011, considering their recovery for the value in use, based on the discounted
+    cash flow model of each cash generating unit, using growth rates included in the
+    Company projections, as approved by the Board of Directors. The growth rates
+    used in the projections are consistent with the rates adopted by the market in
+    which the Company operates, considering an improvement in the productivity of
+    the assets of the CSU Contact unit, and the discount rate used ranged from
+    11.3% p.a. to 11.5% p.a. (12% p.a. in 2011). The results of the tests did not
+    indicate any impairment loss requiring recognition
+
+10. Loans, financing and lease                  2012    2011
+
+       Current liabilities                       8,661  11,629
+          Finance lease (i)                      5,261   4,772
+          Loans and financing (i)               13,922
+                                                        16,401
+       Noncurrent liabilities                   13,802
+          Finance lease (i)                     33,174  20,200
+          Loans and financing (i)               46,976  32,040
+                                                        52,240
+                                                60,898
+                                                        68,641
+
+34
+CSU Cardsystem S.A.
+
+Notes to financial statements (Continued)
+December 31, 2012 and 2011
+(In thousands of reais)
+
+10. Loans, financing and lease (Continued)
+
+    (i) Transactions indexed to the Interbank Deposit Certificate (CDI), plus spread ranging from 1.33% to
+        4.76% p.a. The final maturity of contracts obtained until December 31, 2012 will be until October 20,
+        2017.
+
+    Lease agreements used in the first months of 2012 and still in effect are expected to
+    be settled by December 31, 2016.
+
+    a) Breakdown of noncurrent liabilities by maturity:
+
+          Year   2012                       2011
+
+    2013        17,693                     12,935
+    2014        16,395                     16,639
+    2015        10,981                     13,604
+    2016
+    2017         1,907                      9,062
+
+                46,976                     52,240
+
+    b) Loans and financing are guaranteed by receivables in the amount of R$11,298
+         (R$11,157 in 2011) or promissory notes that vary between 100% and 120% of the
+         agreement amounts. Lease agreements are guaranteed by promissory notes that
+         vary between 100% and 120% of the agreement amounts or by the leased
+         assets, as shown in Note 8.
+
+    c) Liabilities under lease agreements are payable between 36 and 60 months and
+         are recorded at present value. Financial charges, referring substantially to the CDI
+         variation, are posted to the income statement over the lease term.
+
+    d) For three of the financing agreements totaling R$8,951 at December 31, 2012
+         (R$11,157 in 2011), the Company is subject to maintenance of the net debt ratio
+         divided by EBITDA at least 3.1 times lower and EBITDA index divided by financial
+         expenses at least 1.9 times higher. Should these ratios not be complied with, the
+         debt is subject to advanced settlement. At December 31, 2012, the Company is
+         compliant with the mentioned covenants.
+
+35
+CSU Cardsystem S.A.
+
+Notes to financial statements (Continued)
+December 31, 2012 and 2011
+(In thousands of reais)
+
+10. Loans, financing and lease (Continued)
+
+     e) In December 2012, the Company raised funds through working capital agreement
+           in the amount of R$6,000. Such funding was conducted with observance of
+           management’s debt management guidelines, having the following main
+           objectives: (a) sustain the Company’s growth plan; (b) make investments in new
+           business lines under implementation feasible; (c) cover mismatches and
+           insufficient generation of operating cash in view of the maturities of new business
+           initiatives; and (d) optimize the short/long term relationship of the Company’s
+           overall debt. The funding matures in five years, with a two-year grace period for
+           principal amortization, not having security interest or covenants.
+
+11. Payroll and related charges
+
+    Payroll and related charges are broken down as follows:
+
+    Salaries payable                          2012            2011
+    Social charges
+    Accrued vacation pay                      6,455           5,644
+    Provision for management bonus            3,611           4,499
+    Other                                    13,034          13,530
+                                              3,500           2,925
+                                              1,797           1,378
+
+                                             28,397          27,976
+
+12. Taxes recoverable and payable
+
+    Income and social contributions taxes recoverable and payable are broken down as
+    follows:
+
+    Recoverable                              2012            2011
+     Current assets
+       Income and social contribution taxes  4,760           2,609
+         Income tax                          1,502             873
+         Social contribution tax             6,262
+                                                             3,482
+
+36
+CSU Cardsystem S.A.
+
+Notes to financial statements (Continued)
+December 31, 2012 and 2011
+(In thousands of reais)
+
+12. Taxes recoverable and payable (Continued)
+
+    Other taxes recoverable                     2012     2011
+     PIS and COFINS
+     INSS                                         839      861
+     Other                                        580      346
+                                                1,419      507
+                                                         1,714
+    Payable                                       993
+     Current liabilities                          588    1,084
+       Other taxes payable                      1,255      795
+         IRRF                                     158
+         ISSQN                                           1,126
+         PIS and COFINS                         2,994      113
+         Other
+                                                         3,118
+    Noncurrent liabilities
+                                                           335
+    ISSQN                                       335        335
+
+                                                335
+
+13. Deferred income and social contribution taxes
+
+    a) Breakdown and changes in balances
+
+                                                2012       Charged        2011
+                                                         (credited) to
+                                                                         1,063
+                                                            income
+                                                          statement     13,470
+                                                                         4,073
+    Deferred tax credits                        15,944     1,063         1,727
+                                                 4,102
+     Income and social contribution tax losses   2,201   (2,474)             83
+                                                             (29)       20,416
+     Temporary differences                          105
+       Provision for contingencies              22,352     (474)
+       Allowance for doubtful accounts
+       Other provisions                                      (22)
+                                                         (1,936)
+       Transition Tax Regime (RTT)
+         Stock option plan
+
+37
+CSU Cardsystem S.A.
+
+Notes to financial statements (Continued)
+December 31, 2012 and 2011
+(In thousands of reais)
+
+13. Deferred income and social contribution taxes (Continued)
+
+    a) Breakdown and changes in balances (Continued)
+
+                                           2012         Charged                   2011
+                                                      (credited) to
+
+                                                         income
+                                                       statement
+
+    Deferred tax debits                     (5,011)   1,253           (3,758)
+                                            (9,999)     907           (9,092)
+       Transition Tax Regime (RTT)
+         Goodwill amortization             (15,010)   2,160          (12,850)
+         Finance lease
+                                              7,342     224             7,566
+
+    b) Expected realization period
+
+    The Company’s management expects deferred tax credits on temporary
+    differences, in the amount of R$22,352, will be realized by means of results
+    forecast for the next three years, as follows:
+
+    2013  Credits
+    2014
+    2015    2,471
+            2,137
+          17,744
+
+          22,352
+
+    The expected recovery of tax credits was based on projections of taxable profits,
+    taking into consideration several financial and business assumptions, as
+    approved by the Company's management. Accordingly, these expectations may
+    not be realized, and actual results may differ from those expected.
+
+38
+CSU Cardsystem S.A.
+
+Notes to financial statements (Continued)
+December 31, 2012 and 2011
+(In thousands of reais)
+
+13. Deferred income and social contribution taxes (Continued)
+
+    c) Reconciliation of income and social contribution taxes
+
+    Income before income and social contribution taxes         2012       2011
+                                                                          32,224
+    Income and social contribution taxes calculated at         29,411
+     statutory rates (25% and 9%, respectively)                          (10,956)
+                                                               (9,999)
+    Adjustment for calculation at the effective rate                         (805)
+     Non-deductible expenses (including donations):               (890)        24
+     10% surtax – IRPJ tax base                                     24
+     Tax incentive – Workers’ Meal Program                                    129
+                                                                   147     2,541
+    Tax incentive – Technological innovation (i)                   926       (511)
+     Interest on equity                                         2,549     (9,578)
+     Other                                                                (7,635)
+                                                                    27    (1,943)
+    Income and social contribution taxes per income statement             (9,578)
+                                                               (7,216)    29.7%
+     Current
+     Deferred                                                  (6,992)
+                                                                  (224)
+    Effective rate - %
+                                                               (7,216)
+
+                                                               24.5%
+
+    (i) Current Brazilian tax legislation provides for a mechanism to promote technological development in the
+         country, governed by Law No. 11196 of November 21, 2005, granting tax incentives to companies that
+         develop technological innovation research and development activities. As part of its business, the Company
+         develops new products and processes, in addition to aggregating new features or characteristics to products
+         or processes, involving incremental improvements and effective gain in quality or productivity, thus leading to
+         higher market competitiveness, in its software and technology environment. Expenditures in 2011 regarding
+         projects with technological innovation features were included in the tax benefit program for being stated in
+         the report issued in December 2012 by the Ministry of Science, Technology and Innovation (MCTI). The tax
+         benefit granted to the Company corresponded to exclusion of the amount representing 60% of total
+         expenditures with such projects, classified as operating expenses, from the income and social contribution
+         tax bases.
+
+39
+CSU Cardsystem S.A.
+
+Notes to financial statements (Continued)
+December 31, 2012 and 2011
+(In thousands of reais)
+
+14. Tax Recovery Program (REFIS)
+
+    In November 2009, the Company formally adhered to the program for tax reduction
+    and installment payment established by Law No. 11941, of May 27, 2009 and by Joint
+    Ordinance PGFN/RFB No. 6, of July 22, 2009. Under the new tax installment payment
+    program, the Company is required to make such payments with no delay in excess of
+    three months, as well as to withdraw lawsuits and to waive any claim of rights on
+    which the suits are based, subject to immediate cancellation of the installment
+    program, and consequent loss of aforementioned benefits.
+
+    Current and noncurrent liability balances to be amortized in a period of 60 months
+    were consolidated by Brazil’s IRS (RFB) in June 2011, and 22 installment payments
+    were outstanding at December 31, 2012.
+
+    Changes in amounts due are shown below:
+
+    At January 1              2012            2011
+     Addition
+     Monetary restatement    13,393          15,793
+     Reversal (i)                338          1,492
+     Payments made                               831
+                              1,030          (1,320)
+    At December 31                           (3,403)
+                             (5,117)
+     Current liabilities                     13,393
+     Noncurrent liabilities   9,644
+                                              4,918
+                              5,260           8,475
+                              4,384
+                                             13,393
+                              9,644
+
+    (i) The reversal of the provision in 2011, amounting to R$1,320, was recognized in the third quarter and referred to
+         various tax debts initially included in REFIS IV by the Company, whose enforceability, however, was not
+         recognized upon consolidation by the Brazilian IRS in June 2011. Said amount was reversed in P&L for the year in
+         view of the expiry of the statute of limitations.
+
+40
+CSU Cardsystem S.A.
+
+Notes to financial statements (Continued)
+December 31, 2012 and 2011
+(In thousands of reais)
+
+15 Liabilities and judicial deposits
+
+    15.1. Company litigation at the financial statements reporting date:
+
+    Tax                                    2012     2011
+    Labor and social security
+    Civil suits                            41,864   35,920
+                                            8,531    7,565
+                                               201      150
+
+                                           50,596   43,635
+
+    15.2. Amounts recorded as judicial deposits, whether or not related to
+           contingency provisions, classified in noncurrent assets:
+
+    Tax                                    2012     2011
+    Labor and social security
+    Civil suits                            40,569   35,389
+                                           24,283   16,526
+
+                                               873      852
+
+                                           65,725   52,767
+
+    15.3. Changes in legal liabilities for 2012 and 2011 are as follows:
+
+    At January 1                            2012     2011
+     Additions
+     Write-offs                            43,635   35,483
+     Transfer to REFIS                      9,756   10,908
+     Monetary restatement                  (6,414)  (3,857)
+                                                    (1,365)
+    At December 31                          3,619
+                                                     2,466
+                                           50,596
+                                                    43,635
+
+    15.4. Nature of litigation
+
+    In the ordinary course of business, the Company is a party to labor, civil, tax and
+    other lawsuits in progress, which are being discussed at the administrative and
+    judicial levels, and, where applicable, are supported by judicial deposits. The
+    provisions for probable losses arising from these lawsuits are estimated and
+    regularly updated by management, supported by the opinion of external legal
+    advisors.
+
+41
+CSU Cardsystem S.A.
+
+Notes to financial statements (Continued)
+December 31, 2012 and 2011
+(In thousands of reais)
+
+15 Liabilities and judicial deposits (Continued)
+
+    15.4. Nature of litigation (Continued)
+
+    (a) Tax suits – these relate to different interpretations of the legislation,
+         especially regarding the introduction of the noncumulative taxation method
+         for Social Contribution Tax on Gross Revenue for Social Security Financing
+         (COFINS), for which the disputed amount of R$ 38,780 (R$ 33,794 in
+         December 2011) is fully deposited in court.
+
+    (b) Labor and social security contingencies – these consider the procedural
+         stages of cases in progress, in case of expected probable losses.
+
+    (c) Civil suits – these relate to ordinary events in litigation referring to service
+         rendering activities.
+
+    15.5. Possible losses
+
+    The Company is a party to tax, civil and labor lawsuits involving loss risks
+    classified by management as possible, based on the evaluation of the legal
+    advisors, and for which no provision is established, as follows:
+
+    Tax                     2012             2011
+    Civil
+    Labor                   3,261            3,087
+                                19              643
+
+                           30,301           26,768
+
+                           33,581           30,498
+
+16. Commitments
+
+     In order to be able to perform its activities, the Company entered into rental and bank
+     guarantee agreements, classified and characterized as follows:
+
+     a) Rental agreements
+
+           The remaining life of rental agreements in effect at December 31, 2012 is seven
+           years, and these may be renewed. The estimated future annual rental payments
+           are as follows
+
+42
+CSU Cardsystem S.A.
+
+Notes to financial statements (Continued)
+December 31, 2012 and 2011
+(In thousands of reais)
+
+16. Commitments (Continued)
+
+    a) Rental agreements (Continued)
+
+        Year    2012               2011
+                                   15,779
+    2012       16,087              13,071
+    2013       15,759
+    2014       16,526               2,137
+    2015       17,353
+    2016       17,924              30,987
+    2017       14,365
+    2018
+    2019         6,033
+
+              104,047
+
+    In September 2012, the amendment to the rental agreement regarding the
+    "Alphaview" operation site, located in the municipality of Barueri, was signed,
+    extending the rental term to August 2019.
+
+    b) Bank guarantees
+
+    Based on the existing agreements, bank guarantees are broken down as follows:
+
+                             Type           2012    2011
+
+    Bank guarantees for                    15,848  19,129
+     Rental agreements (i)                  9,708   9,634
+     Legal proceedings (ii)                 6,402   2,484
+     Service agreements (iii)
+                                           31,958  31,247
+
+    (i) Guarantees granted by financial institutions to ensure the payment of property rental agreements.
+
+    (ii) Guarantees provided by financial institutions in lieu of judicial deposits made in connection with lawsuits filed
+         against the Company.
+
+    (iii) Guarantees provided by financial institutions to ensure the performance of service agreements.
+
+43
+CSU Cardsystem S.A.
+
+Notes to financial statements (Continued)
+December 31, 2012 and 2011
+(In thousands of reais)
+
+17. Equity
+
+     17.1. Capital
+             At December 31, 2012 and 2011, subscribed and paid-up capital is represented
+             by 46,571,000 common shares with no par value.
+
+     17.2. Legal and retained profits reserves
+             The legal reserve is recognized at each year-end in an amount equivalent to 5%
+             of net income for the year, limited, however to 20% of total capital. The purpose
+             of the legal reserve is to ensure the adequacy of capital, and may only be used
+             to offset losses and increase capital.
+             The retained profits reserve has been recognized as of 2009 with a view to
+             supporting the annual programs for investments and for debt reduction included
+             in the Company's capital budget, as well as the balance of treasury shares, in
+             accordance with article 196 of Law No. 6404/76.
+
+     17.3. Treasury shares
+             In 2012 and 2011, Company share buyback programs were in place, authorized
+             by the Board of Directors, to be held in treasury and subsequently cancelled, for
+             the purpose of creating value to shareholders in view of the Company’s share
+             price at the Stock Exchange in the related periods when approved and, also, as
+             a way to ensure adequate management of the Stock Option Plan (Note 20), thus
+             fully meeting the requirements set forth by CVM Ruling No. 10/80, as amended.
+             Information on such programs is shown below:
+
+44
+CSU Cardsystem S.A.
+
+Notes to financial statements (Continued)
+December 31, 2012 and 2011
+(In thousands of reais)
+
+17. Equity (Continued)
+
+     17.3. Treasury shares (Continued)
+
+                                                     Number of shares                   Acquisition cost per share – in reais
+
+                                     Authorized for                          Treasury   Weighted
+                                      acquisition                            balance
+                      Effectiveness                  Acquired   Cancelled               average   Minimum Maximum
+    Concluded
+                                       800,000         800,000  (2,000,597)    798,500  5.90      4.78                           7.14
+        Before 2011                     629,705        629,705               1,598,500  4.42      3.92                           4.97
+        11/03/2010 to 11/03/2011                                             2,228,205  5.45
+        06/14/2011 to 06/13/2011     1,800,000       1,550,600                          4.42      3.59                           4.96
+        Cancelled shares (i)                                                   227,608
+        11/11/2011 to 11/09/2012                                             1,778,208
+
+    Effective                        250,000         183,800                 183,800    4.24      4.11                           4.38
+        11/13/2012 to 11/12/2013
+                                                                             1,962,008
+    At December 31, 2012
+
+    (i) The Company’s Board of Directors, at a meeting held on November 10, 2011, decided for the cancellation of 2,000,597
+          common shares that were held in treasury, with no change in share capital. This decision was submitted to approval of
+          shareholders at the Special General Meeting held on November 28, 2011, when the referred to number of shares
+          representing the Company capital was recorded and confirmed as the number of shares representing the Company’s
+          capital as a result of the cancellation, i.e. 46,571,000 shares, with the required amendment to the bylaws.
+
+    Considering the balance sheet as at December 31, 2012, the maximum amount
+    for treasury shares is R$36,428 (R$22,843 in 2011).
+
+    The market value of treasury shares, based on the latest Stock Exchange
+    quotation before the balance sheet date, is R$8,221 (R$4,001 in 2011).
+
+18. Dividends and interest on equity
+
+     Pursuant to the Company's bylaws, shareholders are assured minimum annual
+     dividends equivalent to 25% of net income, adjusted in accordance with the terms of
+     Brazilian Corporation Law, subject to approval at the General Shareholders’ Meeting.
+
+45
+CSU Cardsystem S.A.
+
+Notes to financial statements (Continued)
+December 31, 2012 and 2011
+(In thousands of reais)
+
+18. Dividends and interest on equity (Continued)
+
+    At the General Shareholders’ Meeting held on April 17, 2012, approval was given to
+    the payment of dividends for 2011 at a rate of 35% of net income for the year after
+    recognition of the legal reserve, in the gross amount of R$ 7,472, including interest on
+    equity previously approved by the Board of Directors on December 14, 2011 and
+    already made available to shareholders on January 13, 2012, with no supplementary
+    dividends.
+
+    At the Board Meeting held on December 20, 2012, approval was given to credit
+    interest on equity to shareholders, in the gross amount of R$7,500. According to
+    article 36 of the Company’s bylaws, interest on equity will be included as part of
+    statutory dividends, characterizing the legal obligation, with payment available on
+    January 7, 2013.
+
+    Management’s proposal for allocation of net income for the year, to be approved at the
+    General Shareholders' Meeting in April 2013 is as follows:
+
+    Net income for 2012                               22,195
+
+    Allocation                                         1,110
+     Legal reserve - 5%                               13,585
+     Retained profits reserve
+     Dividends proposed – 35%, by interest on equity   7,500
+     already approved                                 22,195
+
+19. Financial risk management
+
+     The Company’s main financial instruments involving assets and liabilities as at
+     December 31, 2012 and 2011 are described below, as well as their valuation criteria:
+
+     a) Cash and cash equivalents, short-term investments, trade accounts receivable,
+           loans, financing and finance lease, other current receivables and payables
+
+           The related carrying amounts approximate fair values.
+
+46
+CSU Cardsystem S.A.
+
+Notes to financial statements (Continued)
+December 31, 2012 and 2011
+(In thousands of reais)
+
+19. Financial risk management (Continued)
+
+    b) Credit risk
+
+    The Company’s sales policy is directly associated with the credit risk level to
+    which it is willing to be subject in the course of its businesses. The diversification
+    of its receivables portfolio, the selectivity of its customers, as well as the
+    monitoring of sales financing terms per business segment and individual position
+    limits, are procedures adopted in order to minimize possible default problems in
+    accounts receivable.
+
+    c) Liquidity risk
+
+    This is the risk of the Company not having sufficient net funds to meet its financial
+    commitments as a result of mismatch of terms or volume between expected
+    receivables and payables.
+
+    In order to manage cash liquidity in local and foreign currency, assumptions are
+    established for future disbursements and receipts, which are monitored daily, in
+    addition to a policy for active negotiations of operating limits available from
+    financial institutions, equivalent to, at least, 1.2 times average monthly billings.
+
+    The table below shows the Company's non-derivative financial liabilities per
+    maturity year, corresponding to the remaining period on the balance sheet to the
+    contractual maturity date. The amounts below refer to contractual undiscounted
+    cash flows.
+
+    Trade accounts payable                  2013    2014    2015   2016   2017
+    Loans and financing                                                   1,541
+    Lease                                  15,578  10,994  12,417  8,362
+    Tax Recovery Program (REFIS)           7,494   10,575  6,823   3,699
+                                           11,499  4,920
+                                           5,520
+
+    The above figures represent the contractual future nominal (undiscounted) cash
+    flows, which do not reconcile to the amounts reported in the balance sheet as
+    loans and financing, leases and Tax Recovery Program (REFIS).
+
+    The maturity analysis applies to financial instruments only and, therefore, does
+    not include liabilities arising from legislation.
+
+47
+CSU Cardsystem S.A.
+
+Notes to financial statements (Continued)
+December 31, 2012 and 2011
+(In thousands of reais)
+
+19. Financial risk management (Continued)
+
+     d) Market risk
+
+           The Company is exposed to market risks rising from its activities. These risks
+           mainly involve the possibility of fluctuations in interest rates, which could
+           adversely impact the value of financial assets and liabilities or future cash flows,
+           as well as the Company’s results of operations. The market risk represents the
+           potential loss arising from adverse variations in interest rates and market prices.
+
+     e) Interest rate risk
+
+           The Company’s exposure to interest rate risks is mainly associated with changes
+           in the CDI (Interbank Deposit Certificate) rate over loans and financing and lease
+           agreements. The interest rates to which these contracts are subject and their
+           maturities are shown in Note 10. The risk of interest volatility is basically linked to
+           changes in the CDI rate.
+
+           The estimated fair value was calculated based on the present value of future cash
+           disbursements, using the interest rates available to the Company for financing
+           under similar maturities and conditions. The fair value of such financing
+           arrangements approximates the carrying amounts.
+
+     f) Capital management
+
+           The primary objective of the Company’s capital management is to ensure its
+           ability to continue as a going concern, in order to generate returns to shareholders
+           and benefits to other stakeholders and to maintain an ideal capital structure to
+           reduce the cost of capital.
+
+           In order to maintain or adjust its capital structure, the Company may revise the
+           policy for payment of dividends, return capital to shareholders, issue new shares,
+           or sell assets to reduce its indebtedness level, for example.
+
+           The Company monitors capital based on the financial leverage index. This index,
+           presented in the table below, corresponds to net debt divided by total capital. The
+           net debt represents total loans (including current and noncurrent) less cash and
+           cash equivalents; total capital represents the sum of equity, as shown in the
+           balance sheet, and net debt.
+
+48
+CSU Cardsystem S.A.
+
+Notes to financial statements (Continued)
+December 31, 2012 and 2011
+(In thousands of reais)
+
+19. Financial risk management (Continued)
+
+    f) Capital management (Continued)
+
+    Financial leverage ratio                2012         2011
+                                           0.22         0.22
+
+    g) Derivatives
+
+    In the years ended December 31, 2012 and 2011, the Company did not engage in
+    transactions involving derivative financial instruments.
+
+    h) Sensitivity analysis of financial assets and liabilities
+
+    The risk associated with significant transactions carried out by the Company is
+    linked to changes in the CDI rate, which reflects the yield index of short-term
+    investments, financing and finance lease, all with fixed spreads.
+
+    In an attempt to check the sensitivity of the above financial items index to which
+    the Company was exposed at December 31, 2012, three different scenarios were
+    defined: (a) probable scenario - considering the projection of the CDI average
+    annual rate over the next twelve months; (b) scenario II - considering a 25%
+    increase on the probable scenario; and (c) scenario III - considering a 50%
+    increase on the probable scenario. For short-term investments, scenarios II and III
+    consider a decrease in the rates.
+
+    In order to determine sensitivity to each scenario, the related gross proceeds from
+    financial income or expenses on these financial assets and liabilities, respectively,
+    were calculated over the next twelve months, as follows:
+
+                              Financial assets                           Financial income (expenses)
+                                  (liabilities)                        Probable
+                                                                       scenario Scenario II Scenario III
+                              2012                2011           Risk
+
+    Short-term investments                 18,766 26,595 CDI           1,304       988      663
+    Finance lease                                                         7%    5.25%      3.5%
+
+                              (22,463) (31,829) CDI                    (2,991)  (3,260)    (3,520)
+                                                                            7%  8.75%       10.5%
+
+    Financing                 (38,435) (36,812) CDI                    (3,833)  (4,380)    (4,911)
+                                                                            7%  8.75%       10.5%
+
+49
+CSU Cardsystem S.A.
+
+Notes to financial statements (Continued)
+December 31, 2012 and 2011
+(In thousands of reais)
+
+20. Stock option plan
+
+     The Special Shareholders’ Meeting held on April 2, 2007 approved the Stock Option
+     Plan, as detailed on the Company’s website - www.csu.com.br, to be managed by the
+     Board of Directors. Under this plan, the following programs were issued by December
+     31, 2012:
+
+     a) 2007 program
+
+           The 2007 Stock Option Program currently comprises 9 beneficiaries, which, in
+           total, are entitled to a total grant representing up to 0.09% of subscribed and paid-
+           up capital, corresponding to a reserve of 42.7 thousand common shares. The
+           options may be exercisable as of May 29, 2010, considering the following grace
+           period: 50% of the share options granted have a vesting period of two years and
+           the other 50% of three years.
+
+     b) 2008 program
+
+           The 2008 Stock Option Program currently comprises 13 beneficiaries, which, in
+           total, are entitled to a total grant representing up to 0.30% of subscribed and paid-
+           up capital, corresponding to a reserve of 142 thousand common shares. The
+           options may be exercisable as of April 27, 2011, considering the grace period
+           detailed above.
+
+           The grant price under either program was based on the average market price of
+           the Company's shares in the 40 trading sessions of the São Paulo Stock
+           Exchange (BOVESPA) prior to the date of approval of nominated beneficiaries,
+           and will be adjusted by reference to changes in the Extended Consumer Price
+           Index (IPCA) from the grant date to the month prior to the options exercise.
+
+           The beneficiaries may or may not, at their discretion, exercise their options as
+           they become exercisable, or defer the exercise to a more appropriate occasion,
+           provided that they do not exceed the maximum period of six years from the grant
+           date.
+
+50
+CSU Cardsystem S.A.
+
+Notes to financial statements (Continued)
+December 31, 2012 and 2011
+(In thousands of reais)
+
+20. Stock option plan (Continued)
+
+    b) 2008 Program (Continued)
+
+    The following table summarizes the transactions involving common shares,
+    considering that there were no new options granted or exercised under either
+    program.
+
+    Options granted – 2007 Program         Number of   Price on the
+    Options granted – 2008 Program          common     grant date (in
+                                             shares
+    Options outstanding on December 1                       reais)
+    Options cancelled                        58,285
+    Options outstanding at December 31      207,000            4.78
+                                            265,285            4.73
+
+                                              2012          2011
+
+                                            189,688       194,688
+                                                            (5,000)
+                                              (5,000)
+                                                          189,688
+                                            184,688
+
+    The following table shows the position of the common share options outstanding
+    at December 31, 2012:
+
+        Program  Strike price (in reais)    Number     Remaining period
+                                                           (in months) Strike price in reais
+    2007                   11.78            42,688
+    2008                    4.71           142,000     17              11.78
+
+                                                       28                         4.71
+
+    In 2011, expenses in the amount of R$62 (R$50 in 2011) were recognized in the
+    income statement in connection with the Stock Option Plan.
+
+21. Insurance
+
+     The Company has a risk management program to limit risks, seeking market coverage
+     that is consistent with its size and operations. The insurance coverage is considered
+     sufficient by management to cover possible losses, considering the nature of the
+     activities, the risks involved in the operations and the advice of its insurance brokers.
+
+51
+CSU Cardsystem S.A.
+
+Notes to financial statements (Continued)
+December 31, 2012 and 2011
+(In thousands of reais)
+
+21. Insurance (Continued)
+
+    The Company’s major insurance policies obtained from third parties at the balance
+    sheet date were as follows:
+
+                                              Sum insured
+
+                                       Lines  2012       2011
+
+    Corporate comprehensive insurance         149,108    151,131
+    Services provision insurance                 1,470      1,470
+    Civil liability
+    Vehicles                                   30,644     22,119
+                                                 2,243      4,500
+
+                                              183,465    179,220
+
+22. Net revenue
+
+    Gross service revenue                       2012       2011
+                                              405,663    427,610
+    Deductions from gross revenue
+     ISSQN                                      (8,219)    (9,661)
+     PIS and COFINS                           (19,383)   (20,346)
+     Employer contribution to INSS
+                                                (5,085)  397,603
+    Net service revenue                       372,976
+
+    In April 2012, Law No. 12546/11 became effective, temporarily changing the system
+    for payment of the Employer contribution to INSS (National Social Security Institute),
+    from April 2012 to December 2014, for certain sectors of the economy, among other
+    provisions. The Company falls under the scope of this Law, as it provides information
+    technology (IT) services, information technology and communication (ITC) services
+    and Call Center services, in addition to other activities that do not fall under the Law
+    scope.
+
+52
+CSU Cardsystem S.A.
+
+Notes to financial statements (Continued)
+December 31, 2012 and 2011
+(In thousands of reais)
+
+22. Net revenue (Continued)
+
+     Under said Law, considering the amendments, inclusions and subsequent regulations,
+     the Company will no longer pay the contribution tax at the rate of 20% on payroll; the
+     amount payable now corresponds to the sum of: 1) 2.5% until July 2012 and 2% from
+     August 2012 to December 2014, on gross revenue, excluding canceled sales and
+     unconditional discounts granted regarding IT, ITC and call center activities; and 2)
+     20% on payroll, less the amount calculated at the percentage resulting from the ratio
+     between gross revenue from activities not related to IT, ITC and call center services
+     and total gross revenue. As this new calculation system was introduced in 2012, the
+     Company classified the portion of the contribution tax that began to be calculated
+     based on gross revenue as a deduction therefrom.
+
+23. Costs of services, selling and general and administrative expenses
+
+                                                       Selling, general and
+
+                                   Cost of services    administrative expenses
+
+                                   2012      2011      2012     2011
+
+    Labor                          150,281   172,130   27,554   29,492
+    Use of cards                      5,870     3,174
+    Awards used and delivered                              556      574
+    Operational supplies            12,130    12,201       169      255
+    Shipping                          1,649     1,382   1,341       980
+    Communications                                      7,793    8,430
+    Services purchased              30,386    24,609       330      352
+    Equipment/furniture               7,896     8,586      672   1,320
+    Software rental/maintenance       5,588     6,211   1,654    1,931
+    Depreciation and amortization     4,751     4,231   5,466    5,408
+    Occupancy                         3,774     3,939   4,597    2,959
+    Advertising/relationship                            5,955    7,320
+    Other                           25,754    21,838
+                                    28,411    31,448   56,087   59,021
+
+                                        229       286
+                                      3,710     4,259
+
+                                   280,429   294,294
+
+53
+CSU Cardsystem S.A.
+
+Notes to financial statements (Continued)
+December 31, 2012 and 2011
+(In thousands of reais)
+
+24. Financial income (expenses)                       2012       2011
+
+       Financial income                               1,666      1,391
+         Interest income                              3,822      6,546
+         Interest and late-payment fine receivable    5,488      7,937
+
+       Financial expenses                            (6,721)    (8,389)
+         Interest on loans, financing and lease         (316)      (887)
+         IOF
+         Monetary variation loss                     (3,757)    (3,648)
+         Bank charges                                   (748)      (779)
+         Interest and late-payment fine payable         (260)      (214)
+         Other                                           (66)      (962)
+
+                                                    (11,868)   (14,879)
+                                                     (6,380)    (6,942)
+
+25. Restructuring costs
+
+     Restructuring costs in 2012, conducted between March and July in the amount of R$
+     1,665, refer to decommissioning of the contact center operating site, located in São
+     Paulo, aiming to improve profitability of the CSU Contact business unit.
+
+     The amount of R$2,518 recognized in 2011 refers to decommissioning of the contact
+     center located in Rio de Janeiro, aiming to concentrate the CSU Contact business
+     operations in places that offer more attractive profit margins.
+
+26. Earnings per share
+
+     a) Basic
+
+           Basic earnings per share are calculated by dividing net profit attributable to the
+           Company’s shareholders by the weighted average number of common shares
+           outstanding during the period, excluding common shares purchased by the
+           Company and held in treasury (Note 17.3).
+
+54
+CSU Cardsystem S.A.
+
+Notes to financial statements (Continued)
+December 31, 2012 and 2011
+(In thousands of reais)
+
+26. Earnings per share (Continued)
+
+    b) Diluted
+
+    Diluted earnings per share are calculated by adjusting the weighted average
+    number of common shares outstanding to assume conversion of all dilutive
+    potential common shares.
+
+    At December 31, 2012 and 2011, the share purchase options did not impact the
+    diluted earnings per share calculation, as the strike prices to purchase shares are
+    higher than the market prices of Company shares.
+
+    Basic and diluted earnings per share                        2012       2011
+    Numerator (in thousands of reais)
+    Net income attributable to common shares                    22,195     22,646
+                                                                43,134     46,571
+    Denominator (in thousands of shares)                        0.5145     0.4863
+    Weighted average number of common shares (excluding
+    treasury shares)
+
+    Basic and diluted earnings per share in reais
+
+27. Segment information
+
+    Management defined the Company’s operating segments based on the reports used
+    to make strategic decisions, as reviewed by the Board of Directors. The Company's
+    segment information, segregated into CSU CardSystem and CSU Contact, is
+    summarized below:
+
+                                                           CSU CardSystem        CSU Contact
+
+                                                     2012       2011       2012       2011
+
+    Gross service revenue                            219,157    221,309    186,506    206,301
+    Deductions from gross revenue                     (19,218)   (17,027)   (13,469)   (12,980)
+    Net service revenue                              199,939    204,282    173,037    193,321
+    Cost of services                                 (124,224)  (109,923)  (156,205)  (184,371)
+
+    Gross profit                                     75,715     94,359     16,832       8,950
+    Operating expenses                               (30,771)   (33,308)   (24,320)   (28,318)
+    Restructuring costs
+                                                                            (1,665)    (2,518)
+    Operating income (loss) before financial income
+    (expenses)                                       44,944     61,051     (9,153)    (21,886)
+
+55
+CSU Cardsystem S.A.
+
+Notes to financial statements (Continued)
+December 31, 2012 and 2011
+(In thousands of reais)
+
+28. Subsequent events
+
+     Continuing the implementation of the debt management guidelines mentioned in Note
+     10, the amount of R$30,000 was raised in January 2013, through working capital
+     agreements. Consistent with the loan signed in December 2012, these borrowings
+     have maturities of five years, with a two-year grace period for repayment of principal
+     and contractual interest of CDI plus 1.86% p.a., with no security interest nor subject to
+     covenants.
+
+56
+                                   CSU CARDSYSTEM S/A
+                    Corporate Taxpayer ID (CNPJ) 01.896.779/0001-38
+
+                            Company Registry NIRE 35300149769
+                                PUBLICY HELD COMPANY
+
+                                 FISCAL COUNCIL REPORT
+
+The Fiscal Council of CSU Cardsystem S.A., in the performance of its legal and
+statutory duties, in compliance with the provisions of Law 6,404/1976 and further
+amendments, examined the Management report and the financial statements referring
+to the fiscal year ended December 31, 2012 which comprised the balance sheet and
+the corresponding income statement, comprehensive income, changes in shareholders’
+equity and cash flow, value-added statements, as well as the notes to the financial
+statements and a statement drafted by Management for the allocation of income,
+capital budget and technical feasibility study on the realization of deferred fiscal
+assets (item II of Article 2 of CVM Instruction no. 371/2002).
+Based on documents examined and analyses made, the clarifications provided by the
+Management and the report, with no exceptions, on the present date, of Ernst &
+Young Terco Independent Auditors, this Fiscal Council approves these documents to
+be submitted for deliberation at the General Shareholders’ Meeting.
+
+                                   São Paulo, March 04, 2013.
+
+                                      Jorge Michel Lepeltier
+
+                                    Luciano Carvalho Ventura
+
+                                        Sérgio Tuffy Sayeg
+
+                                                                                                       1
+                                           Capital Expenditures Budget
+
+According to paragraph 2 of Article 196 of Law 6404/76, we submit for your deliberations the Capital Expenditures
+Budget of the CSU CardSystem SA for the year of 2013, totaling R$ 50.377 million, to be funded as follows:
+
+INVESTMENTS:
+
+Description                            Amount – R$ Thousand
+
+INVESTMENTS                            YEAR 2013
+CSU CardSystem                              16,721
+
+    Technology (HW/SW/Customizations)
+
+CSU Contact                             6,729
+    Premises                            6,852
+    Technology (HW/SW/Customizations)
+                                        6,800
+New Businesses                         12,095
+    Premises
+    Technology (HW/SW/Customizations)
+
+Other / Corporate                      1,181
+Total                                  50,377
+
+1. Investments in technology (hardware, software and customizations) in CSU CardSystem business unit represent
+management's estimates of the amounts to be spent on new projects and upgrading of current applications of the
+company.
+
+2. Investments in technology and premises are related mostly to disbursements for implementing operations of
+customer care of CSU Contact business unit.
+
+3. New businesses include additional investments in the recent launched products – OPTe+ and C360, as well as
+the start up of the IT infrastructure outsourcing sevices.
+
+USE AND SOURCE OF FUNDS:                                                  R$/thousand  68,239
+                                                                          R$/thousand
+    Uses                                                                               50,377
+                                                                                        7,500
+    Investment plan
+    Paymento of interest on equity                                                        298
+    Profit retention as collateral for shares held in treasury that may                10,064
+
+         be purchased in 2013 (66,200 shares) - price of R$ 4.50 / share               68,239
+    Working capital
+
+    Sources – cash generation and debt
+
+                                                                                               1
+                                                                        CSU CardSystem S/A
+
+                                                                                Public Company CNPJ nº 01.896.779/0001-38
+
+                               2012 Management Report
+
+Dear Shareholders,
+
+The Management of CSU CardSystem S.A. (“CSU”) submits for your consideration the
+Company’s Management Report and Financial Statements, along with the Independent
+Auditor’s report and the opinion of the Fiscal Council, for the fiscal year ended on December
+31st, 2012.
+
+Company Profile
+CSU CardSystem S.A. is the most complete solutions’ provider for managing and generating
+electronic transactions and means of payment, relationship marketing and contact center
+operations. Over its 20 years history, the Company created a unique and innovative
+business model, with technological solutions that integrates and connects banks, financing
+companies, retailers, service companies and consumers throughout the country.
+The CSU CardSystem business unit, specialized in the management and processing of
+payment means, also consolidates two divisions into its results: CSU Acquirer, which renders
+services to the acquirers of electronic payment transactions and CSU MarketSystem, which
+provides and integrates direct marketing solutions for customer engagement actions. The
+other business unit, CSU Contact, plays in the contact center segment, managing multiple
+online and off-line interaction channels, making it possible to acquire, recover, collect and
+customer care. This contributes to the Company’s flexibility to customize its services, access
+new markets and leads it to introduce groundbreaking products and solutions.
+Also as part of its mission, the Company invests in social responsibility programs through the
+CSU Institute in a manner that contributes to develop the communities near its facilities.
+As a pioneer, CSU was the first in its segment do its IPO in the BM&F Bovespa, in 2006,
+already accredited to join the Novo Mercado segment under the CARD3 ticker symbol.
+It has 7,000 employees in São Paulo, Barueri, Belo Horizonte and Recife.
+
+Message from Management
+In 2012, the year the Company completed 20 years since its establishment, CSU renewed
+itself. In a constant changing world, innovate is a key factor for success. Technology is in
+CSU’s DNA as is sensitivity for recognizing changes in consumer habits, markets and
+business cycles. Anticipating the aspirations of clients and finding solutions is what drives us
+and makes us proud.
+Reinventing ourselves is part of our history. In 1992, when it was founded, the Company
+introduced a new business model for processing electronic means of payment. We were the
+first independent processor in the country and, today, we have the widest range of solutions
+to offer in the full-service model, which comprehends contact centers, credit & collections,
+Business Process Outsourcing (BPO) and a loyalty program processing platform, with dozens
+of value-added services. Brazil changed over the past 20 years, presenting the Company
+with both victories and challenges in all business lines.
+
+In the means of payment segment, the extremely high banking concentration encouraged
+CSU to seek business in new market segments and regions of the country, leading us to
+become reference for retail solutions and making it possible to plant CSU’s flag from the
+north down the south of Brazil with a customized model for regional issuers and acquirers
+through the CSU Acquirer platform. As a result of this effort, CSU was the winner of all of
+the important means of payment tenders in 2012.
+
+The contact center segment represented an important diversification of the Companys’
+businesses. In the past few years, we faced the challenge of operating in a market that
+grew by commoditizing its services. In response, CSU was able to create a distinctive
+operating model with a higher potential for profitability, investing and betting on technology,
+people and operating excellence.
+
+Now we are announcing a new era for the Company’s businesses through the introduction
+of solutions and the entry into technology-intensive, high profitability markets that, because
+of our trailblazing talent, we will help develop. CSU is expanding its strategic positioning
+and, through CSU MarketSystem, is innovating again by launching the OPTe+ — a complete
+e-commerce platform, an online corporate shopping center that will allow our clients to
+create additional revenue sources and boost the attractiveness of their loyalty awards
+programs. In addition, through C360, a multichannel integrated platform for consumer
+relations, CSU Contact make available for the market a new solution, increasing contact
+efficiencies along with cost reductions.
+
+With effective synergies between all units, CSU is well positioned for the future. We have
+tradition, reliability, a solid standing and investment capacity. We have reached a stage of
+technological excellence and competence in the corporate market, allowing us to render
+complete business solutions to our clients. Our human capital is formed by 7,000
+professionals, who jointly customize our different products. We know what needs to be
+done. And we execute speedily, which makes it possible for us to take advantage of the
+opportunities. We are a company with vision and determination, which believes that
+challenges are an inherent part of our dreams and will lead us into the future.
+
+CSU in 2012
+
+On the economic scene, there was a significant decrease in interest rates in Brazil in 2012.
+As a result of the uncertain international environment, low GDP growth and reduced
+industrial activity, the Selic rate ended the year at 7.25% p.a., after successive cuts.
+Inflation as measured by the National Consumer Price Index (IPCA) reached 5.84%, higher
+than the target, which had stipulated 4.5%. In this situation, the GDP ended 2012 with a
+growth of 0.9%, also distant from a forecast of between 4.0% and 4.5%. The average
+
+                                                                                                       2
+unemployment rate in 2012 was 5.5%, the lowest level since the beginning of this series
+(March 2002) as reported by the IBGE.
+
+In the electronic means of payment sector, the families’ share using cards to pay for their
+expenses continues to increase. At the end of 2011, 26.8% of these expenses were paid
+through cards, whether credit, debit, store or retail chain cards, as estimated by the
+Brazilian Association of Credit Card and Services Companies (ABECS), it is expected to reach
+41% of such expenses by 2015. For the upcoming years, is expected for the pre-paid card
+market to grow, leading to greater financial inclusion. Furthermore, mobile payment is
+beginning to gain space in Brazil, becoming yet another option. The market is expected to
+have a greater number of issuers and new segments will start accepting cards, expanding
+the establishment network available to users of electronic means of payment.
+
+In the contact center market, the payroll tax exemptions introduced by Law 12.546/11
+benefited the entire industry, highly dependent on labor. The companies began to withhold
+taxes of between 2.0% and 2.5% of sales instead of 20% of the overall payroll. This cost
+reduction was fundamental to have new investments in attracting, trainning and developing
+qualified professionals. Our estimate is that the call center industry in Brazil should have
+ended 2012 with sales of R$ 10.8 billion, representing a 10% increase over 2011.
+
+During the course of the year, CSU worked diligently to diversify its revenue sources, with
+special attention on its competitiveness. The Company is expanding its solutions and
+services supply to new addressable markets, seeking new activity segments and boosting
+existing assets.
+
+The commercial achievements in 2012 were positive. CSU continues on its successful
+initiatives, focused on medium-sized issuers. Besides being the winner of the two public
+tenders that took place in the year, by Banco do Nordeste and Banpará, the CSU
+CardSystem business unit signed a new contract to migrate cards issued by Banco Fibra to
+its client base. The CSU Acquirer platform grew significantly its revenue during the year,
+driven by the effective start of Banrisul in the acquiring market, once it was approved by the
+Visa and MasterCard brands, and is now speeding up on the strategy of affiliating retailers
+within the Banricompras network.
+
+CSU is positioned as a complete solutions’ provider for managing and generating electronic
+transactions, maximizing potential synergies of its various activities. Therefore,
+understanding that CSU’s core business is derived from electronic transactions - and not
+only from means of payment - a new family of products (OPTe+) was developed, fully
+integrated in the web. OPTe+ is a true e-marketplace, with a wide range of suppliers
+(products, travel, collective purchases, entertainment, auctions and services) integrated into
+a single platform that makes it possible for client companies to develop relationship
+programs, awards, promotions and virtual shopping experiences that are customized to their
+needs. These solutions are part of the scope expansion of CSU MarketSystem’s activities,
+CSU’s traditional processor and manager of loyalty programs business unit. Now with 10
+years track record, CSU MarketSystem operates in the customer engagement segment, a R$
+4 billion market in Brazil.
+
+For its part, in line with its focus on prioritizing higher added value and more complex
+operations, CSU Contact signed with many new clients. At the same time, the
+
+                                                                                                       3
+discontinuance of the contact center sites in Rio de Janeiro and São Paulo, at the end of
+2011 and the first half of 2012, respectively, represented a successful step for this business
+unit to achieve higher profitability.
+Furthermore, it was developed a solution called C360: a platform that merges a database
+(BI, analytics and statistical modeling), a campaign manager and multiple online and off-line
+interaction channels, making it possible to develop acquisition, recovery, collections and
+client relationship programs more efficiently and at reduced costs. This is an innovative
+solution, unique in the Brazilian market: a more profitable and greater value added call
+center business model. Companies from different segments and of different sizes can benefit
+from this solution, either for boosting sales or having a closer relationship with current or
+potential clients. Just collections and telephone sales part, together represent R$ 7.5 billion
+annual market in Brazil.
+The entry of CSU into the business of IT infrastructure and services outsourcing should also
+be mentioned, which will permit the Company to offer hosting, collocation and full
+outsourcing services. Investments are being made in achieving high quality and availability
+standards to reach international Tier III certification, ideal for processing high volumes of
+data in critical mission processes. A fast growth market in Brazil, estimated at about R$ 10
+billion for 2013, and that has been increasing annually more than 15% over the past few
+years. Strategically, CSU is transferring its contingency data center currently located at
+Avenida Brigadeiro Faria Lima in the city of São Paulo to its Alphaview site in Barueri, which
+should guarantee high availability levels in the processing environment for its current and
+future clients.
+These moves are part of a plan to lead the Company back to growth, already taking into
+consideration the termination of the HSBC card processing contract at the end of 2012.
+Losango, the HSBC Group’s financing arm, continues processing its cards with CSU. The
+migration temporarily impacts the electronic means of payment business’ results until the
+startup of the new clients along with the organic growth of the client base help to
+recompose the previous levels of income generation. To accelerate this process, one must
+consider the outlook for positive results, mentioned previously, that will strengthen CSU in
+markets with high potential for growth.
+
+Revenue, EBITDA and Profit Margin
+
+In 2012, the CSU CardSystem business unit continued to increase its share on the
+Company's revenue mix closing the year representing 54% of sales, with the 46% difference
+belonging to CSU Contact. Gross revenue totaled R$ 405.7 million, less than the amount
+generated in 2011, mainly due to the shutting down of the operations of two contact center
+sites, one of the most successful initiatives implemented to recover the profitability of this
+
+                                                                                                       4
+business unit, which ended the year with 3,900 workstations. Over 2012, CSU CardSystem's
+registered card base reached an average of 19.9 million plastics.
+
+During the year, total gross income generated by the Company was R$ 92.5 million,
+equivalent to a gross margin of 24.8%. The EBITDA margin (earnings before interest, taxes,
+depreciation and amortization, calculated pursuant to ICVM 527) reached 17.4% during this
+period, totaling R$ 64.8 million, similar to that generated in 2011. Therefore, net income was
+R$ 22.2 million, with a net margin of 6.0%.
+
+                Profitability Margins (% of Net Revenues)
+
+ 26.0%                     24.8%
+16.5%                      17.4%
+
+ 5.7%       EBITDA Margin   6.0%
+ 2011                      2012
+Net Margin                 Gross Margin
+
+                                         5
+Considering the shares of free float, deducting the average number of CARD3 shares held in
+treasury, earnings per share during the year was R$ 0.5145, equivalent to 12.3% over the
+price of the stock at the end of the period.
+
+Indebtedness and Cash
+During 2012, CSU continued to take credit lines with longer maturities, which allowed it to
+reduce its short-term debt by 15.1%. At the closing of the year, the debt concentrated in
+the short-term represented 22.9% of total gross debt.
+Total debt ended the year at R$ 60.9 million, an 11.3% reduction of indebtedness Y-o-Y.
+CSU does not have foreign currency-denominated debt and does not use derivative financial
+instruments.
+The cash flow balance at the end of the period was R$ 19.6 million and continues to be
+invested in Bank Certificates of Deposit (CDBs) in top-tier institutions. As a result, net debt
+at the close of 2012 stood at R$ 41.3 million.
+
+Capital Expenditures
+During 2012, CSU’s Capex totaled R$ 22.4 million, predominantly invested in the CSU
+CardSystem business unit, equivalent to 6% of the year's net revenue. The Capex reduction
+compared to the previous year was in line with the new strategy of very selective growth for
+the CSU Contact unit that makes operational profitability a priority.
+The CSU means of payment unit continued to invest to improve and customize its platform
+to process and manage cards, including the volumes linked to the startup of the operations
+of new clients. At the same time, new projects were developed, including recently
+introduced solutions: OPTe+ and C360.
+
+Human Resources
+CSU is, at the same time, both a company that requires extremely qualified professionals
+and executives and a labor intensive employer. This challenges the personnel management
+area to attract, train, develop and retain talented individuals at the top and at the base of
+the organizational employment pyramid.
+CSU’s 7,000 employees comprise the organization's human capital. The personnel
+management area operates in a manner that is fully integrated with all of the business units
+to develop talents, stimulate them to create innovative and efficient solutions and, finally, to
+return to society an important portion of the Company's success.
+
+                                                                                                       6
+In the CSU Contact workplace, all workstations and office spaces are compliant with NR-17,
+the Brazilian government’s regulation that sets forth guidelines regarding the physical and
+mental comfort of professionals who work for service-providing companies.
+
+Also in 2012, to attract and select qualified professionals, CSU intensified the use of on-line
+channels to find those people, advertising in different media, the posting of opportunities at
+Worker Support Centers, partnerships with city governments, profile studies on social
+networks and internal invitations through the Indicate a Friend campaign, as part of its
+effort to recruit personnel and, especially, people over 35 years old.
+
+At CSU Contact, based on a project aimed directly at training and developing talented
+people and considering the expansion of its investments in motivational benefits, the
+Company was able to mitigate the impacts of high absenteeism and turnover rates among
+its teams. CSU regularly implements incentive programs designed to improve employee
+welfare and quality of life.
+
+One novelty in 2012 was the CSU Internship Program. Besides learning about the
+Company's day-to-day routines, each intern is encouraged to diagnose critical areas and
+seek new solutions to enhance the workflow, engaging in an improvement project. The
+Company believes it is developing its future leaders through this program, tracking and
+retaining young entrepreneurs who seek to be involved in an open and innovative
+workplace.
+
+Social and Environmental Responsibility
+
+CSU believes that offering support and training as a start into the job market is an efficient
+way to bring social and economic development to the community. In 2003, the Company
+established the CSU Institute, a non-profit organization that already trained more than
+18,000 persons, including youths, women, retirees and impaired people with special needs.
+
+Located within the Alphaview site in Barueri, the Institute offers courses leading to digital
+inclusion. All of its activities are free and are based on special methodology, use latest
+generation equipment and feature qualified teachers.
+
+CSU also collaborates to improve the environment. Because it is a technology company, its
+activities are in a non-polluting production cycle. Additionally, the Company seeks to
+continuously implement sustainable projects at its service sites — such as waste recycling,
+conscientious waste disposal and the reutilization of water.
+
+It is Company policy to not contract services or purchase products from polluting companies,
+from companies deemed to be deforesters or that use raw materials from illegal sources or
+take advantage on child or slave labor.
+
+                                                                                                       7
+During the year, CSU participates in solidarity actions and in-house campaigns with its
+employees to collect school materials, food, clothing and toys to be distributed to
+communities near its service facilities, thereby benefiting thousands of poor families.
+
+Corporate Governance
+
+Enhancing corporate governance practices is one of the continuous goals of Management,
+which believes that a more open relationship with its various stakeholders contributes to the
+improvement not only of the Company's image but also and especially to its performance.
+
+According to the Company’s Bylaws, the Board of Directors may be composed of between
+five to nine members. It is the practice of the Company to maintain a majority of
+independent members on the Board. At the end of 2012, two members - Alvaro Antonio
+Cardoso de Souza and Antonio Kandir - presented letters of resignation to the Company's
+Board of Directors. As a result, at an Extraordinary Shareholders Meeting held on January
+30, 2013 shareholders decided to revise the number of seats from seven down to five until
+the next General Shareholders Meeting was held.
+The Fiscal Council is non-permanent, according to the Bylaws. It has been constituted
+annually since 2008 and is comprised by three members and three substitutes, all imbued
+with a consistent professional history and market recognition.
+As a publicly held company, CSU also has an Investor Relations Department whose job is to
+oversee the information quality provided to shareholders, always pursuant to international
+full disclosure rules, as well as to support the Company in developing its corporate
+governance. As part of its capital markets relationship policy, the Company complies with an
+annual calendar of events and meetings. In 2012, more than 600 contacts were made with
+investors and analysts, both in Brazil or abroad, including roadshows in São Paulo, Rio de
+Janeiro, New York, Boston and Santiago de Chile along with participation in conferences.
+Furthermore, a public hearing was held in São Paulo and meetings were organized with
+investors in Curitiba and Porto Alegre. The objective is to ensure that the capital markets are
+given detailed information not only about the financial statements, but also the Company's
+business operations and vision.
+
+Arbitration Panel
+
+The Company is subject to arbitration through the Market Arbitration Panel, a forum created
+by the BM&FBOVESPA to resolve corporate and capital market disputes. This has its own
+mechanisms, which provide greater flexibility and savings in matters to be decided. Any
+interested person, investor or company, whether or not a public company, can make use of
+this structure.
+
+                                                                                                       8
+Ownership Breakdown and Shareholder Remuneration
+Its founder, Marcos Ribeiro Leite, through 56.5% of the Company’s capital stock, controls
+CSU directly and indirectly. The free float is equivalent to 39.3% of the outstanding stock,
+including the balance of 4.2% of CARD3 held in treasury. CSU has been conducting
+successive share buyback programs to demonstrate Management's confidence in the
+Company's operational and financial performance.
+Management believes that the acquisition of its own shares plays a fundamental role in
+preserving shareholder equity. The CARD3 shares’ price ended the year at R$ 4.19, which is
+equivalent to a market cap of R$ 195.1 million, a little more than its shareholders equity
+value of R$ 161.3 million.
+For the 2012 fiscal year, the Board of Directors approved the distribution of R$ 7.5 million in
+the form of interest on shareholders equity, around to R$ 0.17 per share. Adding this to the
+R$ 4.5 million invested in the repurchase of shares during the course of the year, the total
+payout delivered to the shareholders was the equivalent to 56.9% of adjusted net income
+for 2012.
+
+Relationship with Independent Auditors
+The policy regarding hiring outside auditing firms assures that there are no conflicts of
+interest, loss of objectivity or independence of the auditors in their relationship with CSU. In
+compliance with the Brazilian Securities Exchange Commission (CVM) Instruction 381/03,
+the Company reported that during 2012 it did not contract services from Ernst & Young
+Terco Auditores Independentes S.S. that were unrelated to auditing its financial statements
+in an amount exceeding 5% in auditing fees.
+
+Statement of the Board
+Pursuant to CVM Instruction 480/09, the directors of CSU CardSystem S.A. declare that they
+discussed, reviewed and agreed with the views expressed in the independent auditors’
+report and the financial statements for the fiscal year ended December 31, 2012.
+
+Acknowledgements
+CSU CardSystem S.A. Management hereby thanks its shareholders, clients, partners,
+suppliers and society for the support and confidence they have placed in the Company in
+2012. In particular, expressions of thanks are also due to the Company’s employees, whose
+efforts contributed directly to the quality, excellence and success of our services.
+
+                                                                                                       9
+

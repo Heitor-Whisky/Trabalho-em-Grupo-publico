@@ -1,0 +1,2852 @@
+         RELATÓRIO DO AUDITOR INDEPENDENTE SOBRE AS
+                        DEMONSTRAÇÕES CONTÁBEIS
+
+Aos Administradores e Acionistas da
+EMBPAR PARTICIPAÇÕES S.A.
+São José dos Pinhais -PR
+
+Opinião
+
+Examinamos as demonstrações contábeis individuais da EMBPAR PARTICIPAÇÕES S.A.
+(Companhia) que compreendem o balanço patrimonial, em 31 de dezembro de 2023, e as
+respectivas demonstrações do resultado, do resultado abrangente, das mutações do
+patrimônio líquido e dos fluxos de caixa para o exercício findo nessa data, assim como
+as demonstrações contábeis consolidadas da EMBPAR PARTICIPAÇÕES S.A. e suas
+controladas (consolidado), que compreendem o balanço patrimonial consolidado em 31
+de dezembro de 2023 e as respectivas demonstrações consolidadas do resultado, do
+resultado abrangente, das mutações do patrimônio líquido e dos fluxos de caixa para
+o exercício findo nessa data, bem como as correspondentes notas explicativas, incluindo
+o resumo das principais políticas contábeis.
+
+Em nossa opinião, as demonstrações contábeis individuais e consolidadas acima referidas
+apresentam adequadamente, em todos os aspectos relevantes, a posição patrimonial e
+financeira da EMBPAR PARTICIPAÇÕES S.A. (Companhia) e da EMBPAR
+PARTICIPAÇÕES S.A. e suas controladas (Consolidado) em 31 de dezembro de 2023, o
+desempenho individual e consolidado de suas operações e os seus fluxos de caixa
+individual e consolidado para o exercício findo nessa data, de acordo com as práticas
+contábeis adotadas no Brasil e com as normas internacionais de relatório financeiro (IFRS)
+emitidas pelo International Accounting Standards Board (IASB).
+
+Base para opinião
+
+Nossa auditoria foi conduzida de acordo com as normas brasileiras e internacionais de
+auditoria. Nossas responsabilidades, em conformidade com tais normas, estão descritas
+na seção a seguir, intitulada “Responsabilidades do auditor pela auditoria das
+demonstrações contábeis individuais e consolidadas”. Somos independentes em relação à
+Companhia e sua controlada, de acordo com os princípios éticos relevantes previstos no
+Código de Ética Profissional do Contador e nas normas profissionais emitidas pelo
+Conselho Federal de Contabilidade, e cumprimos com as demais responsabilidades éticas
+de acordo com essas normas. Acreditamos que a evidência de auditoria obtida é suficiente
+e apropriada para fundamentar nossa opinião.
+
+                                                                                                                                           1
+
+         VGA AUDITORES INDEPENDENTES – CNPJ 83.280.859/0001-29 – Av. Hercílio Luz, 639 - sala 411 - Centro, Florianópolis - SC, 88020-000
+
+                   +55 (48) 3028-7776 – CVM 368-9 – CRC/SC 618/O-2
+
+                   www.vgaauditores.com.br - auditores@vgaauditores.com.br  GUILHERME
+
+                                                                                 LUIS    Assinado digitalmente por GUILHERME LUIS SILVA:81246749904
+                                                                            SILVA:81246  ND: C=BR, O=ICP-Brasil, OU=Secretaria da Receita Federal do
+                                                                                         Brasil - RFB, OU=RFB e-CPF A3, OU=EM BRANCO, OU=
+                                                                                         80672587000114, OU=PRESENCIAL, CN=GUILHERME LUIS
+                                                                                         SILVA:81246749904
+                                                                                         Razão: motivo da sua assinatura aqui
+                                                                                         Localização: sua localização de assinatura aqui
+                                                                                         Data: 2024.03.28 15:17:53-03'00'
+                                                                                         Foxit PDF Reader Versão: 2024.1.0
+
+                                                                            749904
+Principais assuntos de auditoria
+
+Principais assuntos de auditoria (“PAA”) são aqueles que, em nosso julgamento
+profissional, foram os mais significativos em nossa auditoria do exercício corrente. Esses
+assuntos foram tratados no contexto de nossa auditoria das demonstrações contábeis
+individuais e consolidadas como um todo e na formação de nossa opinião sobre essas
+demonstrações contábeis individuais e consolidadas e, portanto, não expressamos uma
+opinião separada sobre esses assuntos. Para cada assunto abaixo, a descrição de como
+nossa auditoria tratou o assunto, incluindo quaisquer comentários sobre os resultados
+de nossos procedimentos, é apresentado no contexto das demonstrações contábeis
+tomadas em conjunto.
+
+Nós cumprimos as responsabilidades descritas na seção intitulada “Responsabilidades
+do auditor pela auditoria das demonstrações contábeis individuais e consolidadas”,
+incluindo aquelas em relação a esses principais assuntos de auditoria. Dessa forma, nossa
+auditoria incluiu a condução de procedimentos planejados para responder a nossa
+avaliação de riscos de distorções significativas nas demonstrações financeiras. Os
+resultados de nossos procedimentos, incluindo aqueles executados para tratar os
+assuntos abaixo, fornecem a base para nossa opinião de auditoria sobre as
+demonstrações contábeis individuais e consolidadas da Companhia.
+
+Estoques, custos de produção e ociosidade
+
+Conforme a nota explicativa n. 6 - Estoques, a Companhia mantinha, em 31 de dezembro
+de 2023, saldo de estoques de produtos acabados, em elaboração, matérias primas,
+revenda, devolução esperada de clientes e outros estoques no montante de R$ 21.447 mil
+(R$ 69.441 mil em 31.12.2022) no Consolidado.
+
+Como nossa auditoria conduziu esse assunto
+
+Nossos procedimentos de auditoria incluíram a avaliação detalhada dos procedimentos de
+reconhecimento, mensuração e divulgação dos estoques que estão registrados pelo menor
+valor entre o custo e o valor líquido realizável. Para avaliarmos se os itens estão valorados
+corretamente, testamos o cálculo do custo médio dos estoques, do custo de produção do
+período, do custo do produto vendido e o cálculo da ociosidade do período, bem como,
+avaliamos os apontamentos de produção e os critérios de rateio dos gastos indiretos.
+Efetuamos ainda, acompanhamento dos procedimentos de inventário, bem como inspeção
+in loco para avaliação da acuracidade dos itens. Consideramos também a adequação das
+divulgações efetuadas em relação aos estoques.
+
+                                                                                                                                  2
+
+VGA AUDITORES INDEPENDENTES – CNPJ 83.280.859/0001-29 – Av. Hercílio Luz, 639 - sala 411 - Centro, Florianópolis - SC, 88020-000
+
++55 (48) 3028-7776 – CVM 368-9 – CRC/SC 618/O-2
+
+www.vgaauditores.com.br - auditores@vgaauditores.com.br  GUILHERME
+
+                                                              LUIS    Assinado digitalmente por GUILHERME LUIS SILVA:81246749904
+                                                         SILVA:81246  ND: C=BR, O=ICP-Brasil, OU=Secretaria da Receita Federal do
+                                                                      Brasil - RFB, OU=RFB e-CPF A3, OU=EM BRANCO, OU=
+                                                                      80672587000114, OU=PRESENCIAL, CN=GUILHERME LUIS
+                                                                      SILVA:81246749904
+                                                                      Razão: motivo da sua assinatura aqui
+                                                                      Localização: sua localização de assinatura aqui
+                                                                      Data: 2024.03.28 15:17:53-03'00'
+                                                                      Foxit PDF Reader Versão: 2024.1.0
+
+                                                         749904
+Com base nas evidências obtidas, consideramos que os critérios e premissas adotados pela
+Companhia para mensuração dos valores dos estoques são adequados em todos os
+aspectos relevantes no contexto das demonstrações contábeis.
+
+Investimentos
+
+A gestão dos investimentos assume um papel crucial nas demonstrações contábeis de
+2023 da Companhia. Conforme destacado na nota explicativa nº 10, a empresa detém uma
+carteira de investimentos significativa, tais como investimentos em empresas controladas,
+avaliadas pelo método de equivalência patrimonial. Em 31 de dezembro de 2023, o saldo
+dos investimentos totalizou R$ 71.156 mil (R$ 122.503 mil em 31/12/2022) nas
+demonstrações individuais da controladora, refletindo uma diminuição em relação ao ano
+anterior, reflexo da reestruturação societária ocorrida.
+
+Como nossa auditoria conduziu esse assunto:
+
+Nossa auditoria conduziu uma análise dos procedimentos de reconhecimento,
+mensuração e divulgação desses investimentos, assegurando sua adequada classificação e
+avaliação conforme os padrões contábeis vigentes. Realizamos testes substantivos para
+verificar a precisão e a validade dos valores registrados, incluindo a avaliação da
+documentação societária dos mesmos e relatórios financeiros das entidades investidas.
+Além disso, analisamos a adequação das divulgações feitas nas demonstrações contábeis
+em relação aos investimentos. Com base nas evidências obtidas, consideramos que os
+critérios e premissas adotados pela Companhia para a mensuração dos investimentos são
+apropriados e refletem fielmente sua situação financeira e patrimonial.
+
+Provisão para riscos tributários, trabalhistas e cíveis
+
+Conforme a nota explicativa n. 17 - Provisão para riscos tributários, trabalhistas e cíveis.
+A Companhia e suas empresas controladas são partes em processos administrativos e
+judiciais de natureza tributária, trabalhista e cível. Para aqueles processos nos quais as
+chances de não se obter êxito são maiores que as chances de se obter êxito, conforme
+opinião corroborada junto aos consultores jurídicos da Companhia, é registrada provisão
+em montante suficiente para cobrir perdas esperadas. Em 31 de dezembro de 2023, a
+Companhia possui constituída provisão sobre processos em andamento de natureza
+trabalhista, tributária e cível, cuja estimativa de perda provável é de R$ 1.324mil (R$ 1.327
+mil em 31.12.2022), na Controladora e R$ 2.237 mil (R$ 3.821 mil em 31.12.2022) no
+Consolidado.
+
+                                                                                                                                  3
+
+VGA AUDITORES INDEPENDENTES – CNPJ 83.280.859/0001-29 – Av. Hercílio Luz, 639 - sala 411 - Centro, Florianópolis - SC, 88020-000
+
++55 (48) 3028-7776 – CVM 368-9 – CRC/SC 618/O-2
+
+www.vgaauditores.com.br - auditores@vgaauditores.com.br  GUILHERME
+
+                                                              LUIS    Assinado digitalmente por GUILHERME LUIS SILVA:81246749904
+                                                         SILVA:81246  ND: C=BR, O=ICP-Brasil, OU=Secretaria da Receita Federal do
+                                                                      Brasil - RFB, OU=RFB e-CPF A3, OU=EM BRANCO, OU=
+                                                                      80672587000114, OU=PRESENCIAL, CN=GUILHERME LUIS
+                                                                      SILVA:81246749904
+                                                                      Razão: motivo da sua assinatura aqui
+                                                                      Localização: sua localização de assinatura aqui
+                                                                      Data: 2024.03.28 15:17:53-03'00'
+                                                                      Foxit PDF Reader Versão: 2024.1.0
+
+                                                         749904
+A Companhia e sua controlada são parte de processos de natureza tributária, cível e
+trabalhista classificados como perda possível, os quais não são provisionados no passivo,
+mas devem ser divulgados nas demonstrações contábeis. Em 31 de dezembro de 2023, os
+montantes de R$ 5.874 mil (R$ 5.110 mil em 31.12.2022), atendiam tais critérios e estão
+sendo divulgados em nota explicativa. A determinação da probabilidade de êxito nos
+processos em andamento envolve incertezas, incluindo, mas não limitado a decisões das
+cortes e tribunais, acordos entre as partes envolvidas e ações governamentais.
+Consideramos esse tema foco de auditoria, dada a relevância dos valores envolvidos e a
+subjetividade no processo de classificação de riscos de perda.
+
+Como nossa auditoria conduziu esse assunto
+
+Nossos procedimentos de auditoria incluíram, entre outros, o entendimento e a avaliação
+do processo e dos controles internos estabelecidos pela diretoria para identificação,
+mensuração, reconhecimento e divulgação dos processos nas demonstrações contábeis.
+Adicionalmente, incluíram a obtenção de confirmações dos assessores jurídicos internos
+e externos contemplando os prognósticos de perda para os processos, bem como a sua
+respectiva quantificação para cada perspectiva de risco de perda envolvida e das
+estimativas e critérios utilizados pela diretoria para os principais processos em
+andamento, considerando, também, a evolução dessas causas, quando aplicável.
+
+Consideramos que os critérios e premissas adotados pela diretoria para a determinação
+dos passivos contingentes e as consequentes divulgações em notas explicativas estão
+consistentes com os dados e informações recebidas ao longo da nossa auditoria.
+
+Ênfase:
+
+Enfatizamos a nota explicativa nº 1 - Contexto Operacional, que versa sobre os seguintes
+assuntos: “Aumento e reduçao de Capital de Controladas; Operaçao de reestruturaçao;
+Alteraçao da razao social da controladora “Battistella Administraçao e Participaçoes S.A.”
+para Embpar Participaçoes S.A.; Alteraçao da razao social da controlada “Florestal Rio
+Preto Ltda” para Battistella Internacional Comercio e Logística Ltda.; Aumento de capital
+na controlada Jaspe Imoveis S.A.; Constituiçao da empresa Cotrasa participaçoes S.A.;
+Reduçao de Capital da Controladora”. Nossa opiniao nao esta ressalvada em razao destes
+assuntos.
+
+Outros assuntos
+Demonstrações do valor adicionado
+
+As demonstrações individual e consolidada do valor adicionado (DVA) referentes ao
+
+                                                                                                                                           4
+
+         VGA AUDITORES INDEPENDENTES – CNPJ 83.280.859/0001-29 – Av. Hercílio Luz, 639 - sala 411 - Centro, Florianópolis - SC, 88020-000
+
+         +55 (48) 3028-7776 – CVM 368-9 – CRC/SC 618/O-2
+
+         www.vgaauditores.com.br - auditores@vgaauditores.com.br  GUILHERME
+
+                                                                       LUIS    Assinado digitalmente por GUILHERME LUIS SILVA:81246749904
+                                                                  SILVA:81246  ND: C=BR, O=ICP-Brasil, OU=Secretaria da Receita Federal do
+                                                                               Brasil - RFB, OU=RFB e-CPF A3, OU=EM BRANCO, OU=
+                                                                               80672587000114, OU=PRESENCIAL, CN=GUILHERME LUIS
+                                                                               SILVA:81246749904
+                                                                               Razão: motivo da sua assinatura aqui
+                                                                               Localização: sua localização de assinatura aqui
+                                                                               Data: 2024.03.28 15:17:53-03'00'
+                                                                               Foxit PDF Reader Versão: 2024.1.0
+
+                                                                  749904
+exercício findo em 31 de dezembro de 2023, elaboradas sob a responsabilidade da
+administração da Companhia, e apresentadas como informação suplementar para fins
+de IFRS, foram submetidas a procedimentos de auditoria executados em conjunto com
+a auditoria das demonstrações contábeis da Companhia. Para a formação de nossa
+opinião, avaliamos se essas demonstrações estão conciliadas com as demonstrações
+contábeis e registros contábeis, conforme aplicável, e se a sua forma e conteúdo estão
+de acordo com os critérios definidos na NBC TG 09 - Demonstração do Valor
+Adicionado. Em nossa opinião, essas demonstrações do valor adicionado foram
+adequadamente elaboradas, em todos os aspectos relevantes, segundo os critérios
+definidos na norma citada e são consistentes em relação às demonstrações contábeis
+individuais e consolidadas tomadas em conjunto.
+
+Demonstrações contábeis individuais e consolidadas comparativas de 31 de
+dezembro de 2022
+
+As demonstrações contábeis individuais e consolidadas da EMBPAR PARTICIPAÇÕES S.A.
+do exercício findo em 31 de dezembro de 2022, apresentadas comparativamente, foram
+auditadas por outros auditores, que emitiram relatório dos auditores independentes sem
+modificação de opinião datado de 13 de março de 2023.
+
+Outras informações que acompanham as demonstrações contábeis individuais e
+consolidadas e o relatório do auditor
+
+A administração da Companhia é responsável por essas outras informações que
+compreendem o Relatório da administração. Nossa opinião sobre as demonstrações
+contábeis individuais e consolidadas não abrange o Relatório da administração e não
+expressamos qualquer forma de conclusão de auditoria sobre esse relatório. Em
+conexão com a auditoria das demonstrações contábeis individuais e consolidadas, nossa
+responsabilidade é a de ler o Relatório da administração e, ao fazê-lo, considerar se
+esse relatório está, de forma relevante, inconsistente com as demonstrações contábeis
+ou com nosso conhecimento obtido na auditoria ou, de outra forma, aparenta estar
+distorcido de forma relevante. Se, com base no trabalho realizado, concluirmos que
+há distorção relevante no Relatório da administração, somos requeridos a comunicar
+esse fato. Não temos nada a relatar a este respeito.
+
+Responsabilidades da administração e da governança pelas demonstrações
+contábeis individuais e consolidadas
+
+A administração é responsável pela elaboração e adequada apresentação das
+
+                                                                                                                                  5
+
+VGA AUDITORES INDEPENDENTES – CNPJ 83.280.859/0001-29 – Av. Hercílio Luz, 639 - sala 411 - Centro, Florianópolis - SC, 88020-000
+
++55 (48) 3028-7776 – CVM 368-9 – CRC/SC 618/O-2
+
+www.vgaauditores.com.br - auditores@vgaauditores.com.br  GUILHERME
+
+                                                              LUIS    Assinado digitalmente por GUILHERME LUIS SILVA:81246749904
+                                                         SILVA:81246  ND: C=BR, O=ICP-Brasil, OU=Secretaria da Receita Federal do
+                                                                      Brasil - RFB, OU=RFB e-CPF A3, OU=EM BRANCO, OU=
+                                                                      80672587000114, OU=PRESENCIAL, CN=GUILHERME LUIS
+                                                                      SILVA:81246749904
+                                                                      Razão: motivo da sua assinatura aqui
+                                                                      Localização: sua localização de assinatura aqui
+                                                                      Data: 2024.03.28 15:17:53-03'00'
+                                                                      Foxit PDF Reader Versão: 2024.1.0
+
+                                                         749904
+demonstrações contábeis individuais e consolidadas de acordo com as práticas
+contábeis adotadas no Brasil e com as normas internacionais de relatório financeiro
+(IFRS), emitidas pelo International Accounting Standards Board (IASB), e pelos
+controles internos que ela determinou como necessários para permitir a elaboração
+de demonstrações contábeis livres de distorção relevante, independentemente se
+causada por fraude ou erro.
+
+Na elaboração das demonstrações contábeis individuais e consolidadas, a
+administração é responsável pela avaliação da capacidade de a Companhia continuar
+operando, divulgando, quando aplicável, os assuntos relacionados com a sua
+continuidade operacional e o uso dessa base contábil na elaboração das demonstrações
+financeiras, a não ser que a administração pretenda liquidar a Companhia ou de suas
+controladas ou cessar suas operações ou de suas controladas, ou não tenha nenhuma
+alternativa realista para evitar o encerramento das operações.
+
+Os responsáveis pela governança da Companhia e suas controladas são aqueles com
+responsabilidade pela supervisão do processo de elaboração das demonstrações
+contábeis.
+
+Responsabilidades do auditor pela auditoria das demonstrações contábeis
+individuais e consolidadas
+
+Nossos objetivos são obter segurança razoável de que as demonstrações contábeis
+individuais e consolidadas, tomadas em conjunto, estão livres de distorção relevante,
+independentemente se causada por fraude ou erro, e emitir relatório de auditoria
+contendo nossa opinião. Segurança razoável e um alto nível de segurança, mas não uma
+garantia de que a auditoria realizada de acordo com as normas brasileiras e internacionais
+de auditoria sempre detectam as eventuais distorções relevantes existentes. As distorções
+podem ser decorrentes de fraude ou erro e são consideradas relevantes quando,
+individualmente ou em conjunto, possam influenciar, dentro de uma perspectiva razoável,
+as decisões econômicas dos usuários tomadas com base nas referidas demonstrações
+contábeis.
+
+Como parte da auditoria realizada de acordo com as normas brasileiras e internacionais
+de auditoria, exercemos julgamento profissional e mantivemos ceticismo profissional ao
+longo da auditoria. Além disso:
+
+• Identificamos e avaliamos os riscos de distorção relevante nas demonstrações contábeis
+individuais e consolidadas, independentemente se causada por fraude ou erro, planejamos
+e executamos procedimentos de auditoria em resposta a tais riscos, bem como obtivemos
+evidência de auditoria apropriada e suficiente para fundamentar nossa opinião. O risco
+
+                                                                                                                                  6
+
+VGA AUDITORES INDEPENDENTES – CNPJ 83.280.859/0001-29 – Av. Hercílio Luz, 639 - sala 411 - Centro, Florianópolis - SC, 88020-000
+
++55 (48) 3028-7776 – CVM 368-9 – CRC/SC 618/O-2
+
+www.vgaauditores.com.br - auditores@vgaauditores.com.br  GUILHERME
+
+                                                              LUIS    Assinado digitalmente por GUILHERME LUIS SILVA:81246749904
+                                                         SILVA:81246  ND: C=BR, O=ICP-Brasil, OU=Secretaria da Receita Federal do
+                                                                      Brasil - RFB, OU=RFB e-CPF A3, OU=EM BRANCO, OU=
+                                                                      80672587000114, OU=PRESENCIAL, CN=GUILHERME LUIS
+                                                                      SILVA:81246749904
+                                                                      Razão: motivo da sua assinatura aqui
+                                                                      Localização: sua localização de assinatura aqui
+                                                                      Data: 2024.03.28 15:17:53-03'00'
+                                                                      Foxit PDF Reader Versão: 2024.1.0
+
+                                                         749904
+de não detecção de distorção relevante resultante de fraude é maior do que o proveniente
+de erro, já que a fraude pode envolver o ato de burlar os controles internos, conluio,
+falsificação, omissão ou representações falsas intencionais.
+
+• Obtivemos entendimento dos controles internos relevantes para a auditoria para
+planejarmos procedimentos de auditoria apropriados às circunstâncias, mas, não, com o
+objetivo de expressarmos opinião sobre a eficácia dos controles internos da Companhia
+e suas controladas.
+
+• Avaliamos a adequação das políticas contábeis utilizadas e a razoabilidade das
+estimativas contábeis e respectivas divulgações feitas pela administração.
+
+• Concluímos sobre a adequação do uso, pela administração, da base contábil de
+continuidade operacional e, com base nas evidências de auditoria obtidas, se existe
+incerteza relevante em relação a eventos ou condições que possam levantar dúvida
+significativa em relação à capacidade de continuidade operacional da Companhia e suas
+controladas. Se concluirmos que existe incerteza relevante, devemos chamar atenção em
+nosso relatório de auditoria para as respectivas divulgações nas demonstrações contábeis
+individuais e consolidadas ou incluir modificação em nossa opinião, se as divulgações
+forem inadequadas. Nossas conclusões estão fundamentadas nas evidências de auditoria
+obtidas até a data de nosso relatório. Todavia, eventos ou condições futuras podem levar
+a Companhia e suas controladas a não mais se manterem em continuidade operacional.
+
+• Avaliamos a apresentação geral, a estrutura e o conteúdo das demonstrações contábeis,
+inclusive as divulgações e se as demonstrações contábeis individuais e consolidadas
+representam as correspondentes transações e os eventos de maneira compatível com o
+objetivo de apresentação adequada.
+
+Comunicamo-nos com os responsáveis pela governança a respeito, entre outros aspectos,
+do alcance, da época dos trabalhos de auditoria planejados e das constatações
+significativas de auditoria, inclusive as deficiências significativas nos controles internos
+que eventualmente tenham sido identificadas durante nossos trabalhos.
+
+Fornecemos também aos responsáveis pela governança declaração de que cumprimos
+com as exigências éticas relevantes, incluindo os requisitos aplicáveis de independência,
+e comunicamos todos os eventuais relacionamentos ou assuntos que poderiam afetar,
+consideravelmente, nossa independência, incluindo, quando aplicável, as respectivas
+salvaguardas.
+
+Dos assuntos que foram objeto de comunicação com os responsáveis pela governança,
+determinamos aqueles que foram considerados como mais significativos na auditoria das
+
+                                                                                                                                  7
+
+VGA AUDITORES INDEPENDENTES – CNPJ 83.280.859/0001-29 – Av. Hercílio Luz, 639 - sala 411 - Centro, Florianópolis - SC, 88020-000
+
++55 (48) 3028-7776 – CVM 368-9 – CRC/SC 618/O-2
+
+www.vgaauditores.com.br - auditores@vgaauditores.com.br  GUILHERME
+
+                                                              LUIS    Assinado digitalmente por GUILHERME LUIS SILVA:81246749904
+                                                         SILVA:81246  ND: C=BR, O=ICP-Brasil, OU=Secretaria da Receita Federal do
+                                                                      Brasil - RFB, OU=RFB e-CPF A3, OU=EM BRANCO, OU=
+                                                                      80672587000114, OU=PRESENCIAL, CN=GUILHERME LUIS
+                                                                      SILVA:81246749904
+                                                                      Razão: motivo da sua assinatura aqui
+                                                                      Localização: sua localização de assinatura aqui
+                                                                      Data: 2024.03.28 15:17:53-03'00'
+                                                                      Foxit PDF Reader Versão: 2024.1.0
+
+                                                         749904
+demonstrações contábeis do exercício corrente e que, dessa maneira, constituem os
+principais assuntos de auditoria.
+
+Descrevemos esses assuntos em nosso relatório de auditoria, a menos que lei ou
+regulamento tenha proibido divulgação pública do assunto, ou quando, em circunstâncias
+extremamente raras, determinarmos que o assunto não deve ser comunicado em nosso
+relatório porque as consequências adversas de tal comunicação podem, dentro de uma
+perspectiva razoável, superar os benefícios da comunicação para o interesse público.
+
+Florianópolis, 28 de março de 2024.
+
+VGA AUDITORES INDEPENDENTES
+   CRC/SC 618/O-2 CVM 368-9
+
+GUILHERME Assinado digitalmente por GUILHERME
+                                                        LUIS SILVA:81246749904
+       ND: C=BR, O=ICP-Brasil, OU=Secretaria
+
+LUIS   da Receita Federal do Brasil - RFB, OU=
+       RFB e-CPF A3, OU=EM BRANCO, OU=
+
+                                                         80672587000114, OU=PRESENCIAL, CN=
+
+SILVA:812467 GUILHERME LUIS SILVA:81246749904
+                                                         Razão: Eu sou o autor deste documento
+       Localização:
+49904  Data: 2024.03.28 15:19:35-03'00'
+       Foxit PDF Reader Versão: 2024.1.0
+
+GUILHERME LUIS SILVA
+
+      Diretor
+
+CRC/SC 19.408/O-2
+
+                                                                                                  8
+
+VGA AUDITORES INDEPENDENTES – CNPJ 83.280.859/0001-29 – Av. Hercílio Luz, 639 - sala 411 - Centro, Florianópolis - SC, 88020-000
+                                                  +55 (48) 3028-7776 – CVM 368-9 – CRC/SC 618/O-2
+
+                                         www.vgaauditores.com.br - auditores@vgaauditores.com.br
+Embpar Participações S.A.
+
+                           EMBPAR PARTICIPAÇÕES S.A
+                                 COMPANHIA ABERTA
+
+                               CNPJ: 42.331.462/0001-31
+
+                           Relatório do Desempenho 2023
+
+A Diretoria da companhia Embpar Participações S.A., (Bovespa EPAR3), com sede a Alameda Bom Pastor, nº 3700,
+bairro Barro Preto, São José dos Pinhais/PR, apresenta e submete à apreciação o Relatório do Desempenho de 30 de
+setembro de 2023, da Controladora e do Consolidado.
+
+As Demonstrações Financeiras consolidadas da Companhia são apresentadas em conformidade com o International
+Financial Reporting Standards (IFRS) emitidas pelo International Accounting Standards Board (IASB) e também
+com base nas práticas contábeis adotadas no Brasil e normas da Comissão de Valores Mobiliários (CVM).
+
+A Companhia realizou em 18 de setembro de 2023, a 830ª Reunião do Conselho de Administração, onde promoveu
+a redução do capital social da Companhia em R$ 11.339.881,46 (onze milhões, trezentos e trinta e nove mil,
+oitocentos e oitenta e um reais e quarenta e seis centavos), em conformidade com o artigo 173 da Lei nº 6.404, de 15
+de dezembro de 1976, conforme alterada (“Lei das Sociedades por Ações” e “Proposta da Administração”). Nos
+termos da Proposta da Administração, a redução de capital deverá: (i) manter-se inalterado o número de ações da
+Companhia; (ii) mediante a entrega de ações de emissão da COTRASA PARTICIPAÇÕES S.A., companhia
+fechada, registrada no Cadastro Nacional das Pessoas Jurídicas do Ministério da Fazenda (“CNPJ/MF”) sob o nº
+51.224.056/0001-60 (“Cotrasa Participações”), atualmente tituladas pela Companhia, aos seus acionistas, na
+proporção de suas respectivas participações no capital social da Companhia; e (iii) com a consequente alteração do
+artigo 5º do Estatuto Social da Companhia (“Redução de Capital”).
+Permanecendo o montante de R$ 33.660.118,54 (trinta e três milhões, seiscentos e sessenta mil, cento e dezoito reais
+e cinquenta centavos) como capital social da Companhia.
+
+A Companhia, através de sua subsidiária Battistella Indústria e Comércio Ltda., atua no segmento de industrialização
+e comércio de madeiras e seus derivados.
+
+DESEMPENHO ECONÔMICO-FINANCEIRO
+
+Resultado – Consolidado                   31/12/2023 31/12/2022 Variação %
+
+ Resultado Consolidado do período          457.470    1.086.530    -58%
+                                          (377.147)    (902.556)   -58%
+ Receita Líquida de Vendas                              183.974    -56%
+ (-) Custos dos Bens e Serviços vendidos    80.323                 -59%
+ Lucro Bruto                               (24.368)     (59.813)   -29%
+ Despesas com Vendas                       (39.581)     (56.118)   -62%
+ Despesas Gerais e Administrativas          11.036        29.378   -51%
+ Outras receitas (despesas) operacionais                           -74%
+ Despesas financeiras líquidas               (4.390)      (8.887)  -70%
+ Resultado antes do IR/CSLL                 23.020        88.534
+ Imposto Renda e Contribuição Social         (7.466)    (25.084)   -75%
+ Lucro (Prejuízo) do período
+                                            15.554        63.450
+Embpar Participações S.A.          31/12/2023          31/12/2022    Variação %
+                                         5.346
+         DESPESAS OPERACIONAIS                             11.400        -53%
+                                       15.826              43.973        -64%
+Comercial                                3.196                           -28%
+                                                             4.440       -59%
+Despesas com Vendas                    24.368              59.813
+Salários, encargos e comissões
+Entregas                                 5,33%         4,77%
+Outras
+Total
+
+Percentual sobre a ROL
+
+Gerais e Administrativas
+
+Despesas Gerais e Administrativas  31/12/2023          31/12/2022    Variação %
+
+Salários e encargos                     14.287              20.106       -29%
+Honorários de administradores             1.511               2.540      -41%
+Aluguel e arrendamento                    3.926               6.068      -35%
+Manutenção e conservação                  3.629               3.712       -2%
+Depreciação e amortização                   699                 766       -9%
+Guarda e segurança                          901               1.208      -25%
+Impostos, taxas e contribuições           1.202                 512      135%
+Honorários serviços profissionais         5.086               7.248      -30%
+Comunicações                                511                 803      -36%
+Viagens                                     763               1.051      -27%
+Propaganda e publicidade                  3.838               6.819      -44%
+Outras                                    3.228               5.285      -39%
+Total                                                                    -29%
+                                        39.581              56.118
+
+Percentual sobre a ROL                          8,65%  5,16%
+
+EBITDA – Earning Before Interest, Taxes, Depreciation and Amortization
+LAJIDA - Lucro antes dos Juros, Impostos, Depreciação e Amortização
+
+Consolidado                        31/12/2023     % 31/12/2022      %    2023 - 2022
+                                                s/Rol             s/Rol
+                    EBITDA             15.554   3,40% 63.450      5,84%      (47.896)
+                                         7.466                    2,31%      (17.618)
+( = ) Lucro (Prej.) do Exercício         4.390  1,63% 25.084      0,82%
+(+) IR e CSLL                            4.625                    0,63%        (4.497)
+(+/-) Resultado Financeiro                      0,96%  8.887      9,60%        (2.209)
+(+) Depreciação e amortização          32.035                                (72.220)
+EBITDA                                          1,01%  6.834
+
+                                                7,00% 104.255
+
+Rol - Receita Operacional Líquida  457.470             1.086.530         (629.060)
+Embpar Participações S.A.
+
+ENDIVIDAMENTO LÍQUIDO
+
+             Endividamento líquido       31/12/2023       31/12/2022          2023 - 2022
+Disponibilidades                               6.896
+Caixa e Equivalentes de Caixa                  6.896          33.542              (26.646)
+                                                              33.542              (26.646)
+Endividamento                                    617
+Empréstimos bancários                            617      90.996              (90.379)
+Financiamento por arrendamento - CPC 06                   81.988              (81.371)
+                                                   -
+Endividamento líquido                                      9.008               (9.008)
+Endividamento líquido                         (6.279)
+Financiamento por arrendamento - CPC 06       (6.279)     57.454              (63.733)
+                                                          48.446              (54.725)
+                                                   -
+                                                           9.008               (9.008)
+
+ESTRUTURA SOCIETÁRIA E DESEMPENHO ECONÔMICO POR SETORES
+
+ EMBPAR PARTICIPAÇÕES                    100%         BATTISTELLA IND.COM.
+                S.A.                                               (BIC)
+
+Participações em sociedades                            Derivados de madeiras
+  São José dos Pinhais - PR
+                                                           Rio Negrinho - SC
+
+                           99%                        1%                        100%
+
+                           JASPE IMÓVEIS S.A.                                       BATTISTELLA
+                                                                              INTERNACIONAL COM
+                           Adm de propriedade
+                                 imobiliária                                        E LOG. LTDA
+
+                                                                                 Participações em
+                                                                                      sociedades
+
+                           São José dos Pinhais - PR                          Rio Negrinho - SC
+
+         MERCADO E SEGMENTO
+
+FLORESTAL
+Battistella Indústria e Comércio Ltda.
+O segmento florestal é dedicado à industrialização e comercialização de derivados de madeira e toras de pinus.
+Embpar Participações S.A.
+
+Evolução Segmento Madeiras                                               31/12/2023    31/12/2022 Var %
+ Receita Bruta de Vendas e Serviços                                                       222.539 -55%
+                                                                             99.259       173.227 -71%
+                  Receita bruta venda produto acabado                        49.665        27.752 51%
+                  Receita bruta revenda de mercadorias                       41.788          1.812 -51%
+                  Receita bruta prestação de serviços                                      19.748 -65%
+                  Outras Receitas                                                896      (14.547) -74%
+ Deduções das Vendas e Serviços                                                6.910        (5.696) -92%
+                  Cancelamentos, abatimentos, etc                             (3.730)       (8.851) -63%
+                  Impostos s/vendas                                             (451)
+                                                                              (3.279)   207.992    -54%
+ Receita Líquida Vendas e Serviços                                                     (133.624)   -41%
+                  ( - ) Custo das Vendas                                     95.529    (101.591)   -54%
+                                    ( - ) Custo venda produtos acabados     (78.941)                3%
+                                    ( - ) Custo revenda de mercadorias      (47.120)    (30.367)   -58%
+                                    ( - ) Custo prestação de serviços       (31.127)      (1.666)
+
+ Lucro Bruto                                                                    (694)  74.368 -78%
+
+                                                                             16.588
+
+No dia 12 de julho de 2023, a controladora EMBPAR PARTICIPAÇÕES S.A. (“Companhia”), em atendimento
+ao disposto no parágrafo 4º do Art. 157 da Lei nº 6.404/76 e na Instrução CVM nº 44/2021, publicou como fato
+relevante a seus acionistas, ao mercado em geral e aos demais interessados que, resolveu adequar as atividades
+industriais reduzindo parcialmente a estrutura da sua controlada Battistella Indústria e Comércio Ltda. (“BIC”),
+Esta estratégia permitirá que a BIC continue atendendo seus clientes dentro do volume que eles estão
+demandando.
+
+São José dos Pinhais, 20 de março de 2024.
+
+Conselho de Administração: Diretoria:
+
+Presidente:                Diretor Administrativo Financeiro
+
+Maurício Valente Battistella e de Relações com Investidores:
+
+Conselheiros:              Luciano Ribas Battistella
+
+Luciano Ribas Battistella Diretor:
+
+Melissa Telma Figueiredo Cristiano Locatelli
+
+               Contadora:
+
+Daiane Pedroso Guillarducci - CRC: PR 070304/O-7
+EMBPAR PARTICIPAÇÕES S.A. (CONTROLADORA E CONSOLIDADO)
+
+BALANÇO PATRIMONIAL EM
+(valores expressos em milhares de reais)
+
+ATIVO                                     Nota              Controladora                             Consolidado
+
+Circulante                                      31/12/2023     31/12/2022                            31/12/2023  31/12/2022
+    Caixa e equivalentes de caixa
+    Contas a receber de clientes          4     4.644                             -                   6.895        33.542
+    Estoques                                                                      -                   1.131        93.101
+    Impostos a recuperar                  5                 -                     -                  21.447        69.441
+    Adiantamentos diversos                                                     15                     1.131        17.886
+    Outras contas a receber               6                 -                     -
+    Dividendos a receber                                                          -                       14         3.377
+    Transações com partes relacionadas    7                 -             13.974                             -       8.326
+    Despesas antecipadas                                                       43                            -       6.530
+                                                            -
+Total Ativo Circulante                                                    14.032                      1.240                -
+                                          8                 -                                                -         237
+Não circulante                                                                                                    232.440
+    Depósitos judiciais                   9                 -                                        31.858
+    Impostos a recuperar
+    Impostos Diferidos                    9     2.685
+    Outras contas a receber
+                                                7.329
+
+                                          17    703                                           703       1.415        1.592
+                                                                                                  -     1.106        2.059
+                                          7                 -                                     -     6.904        9.570
+                                                                                                        7.957        7.096
+                                          23                -                               4.478     17.382       20.317
+                                                                                            5.181
+                                          8     4.664                                                         -            -
+                                                                                                      15.623       17.684
+                                                5.367                                                 36.700       36.700
+
+    Investimentos                         10    71.156                    122.503                             -      8.511
+    Imobilizado                                                                    4                          -          29
+    Propriedades para investimentos       11    6.200                              -                  52.323
+    Direito de uso em arrendamento                                                 -                               62.924
+    Intangível                            12                -                      -                  69.705
+                                                                                                                   83.241
+Total Ativo Não circulante                                  -             122.507                    101.563
+Total do ATIVO                                                                                                    315.681
+                                                            -             127.688
+
+                                                77.356                    141.720
+
+                                                82.723
+                                                90.052
+
+As notas explicativas da administração são parte integrante das demonstrações financeiras.
+EMBPAR PARTICIPAÇÕES S.A. (CONTROLADORA E CONSOLIDADO)
+
+BALANÇO PATRIMONIAL EM
+(valores expressos em milhares de reais)
+
+                                                               Controladora                                 Consolidado
+
+PASSIVO E PATRIMÔNIO LÍQUIDO                             Nota  31/12/2023                      31/12/2022   31/12/2023   31/12/2022
+
+Circulante                                               13    12                                        -       130      48.297
+  Fornecedores                                                                                           -       416      56.212
+  Empréstimos e financiamentos                           14                                 -            -
+  Instrumentos financeiros derivativos                                                                   -            -     2.677
+  Financiamento por arrendamento                         15                                 -           2             -     6.574
+  Obrigações sociais e trabalhistas                                                                 402          274        6.543
+  Parcelamentos federais - PAES, REFIS e PERT            -                                  -     1.278          509        1.918
+  Parcelamentos obrigações sociais                                                                    15           60       3.413
+  Obrigações tributárias                                 20                                 -     1.714          255        2.773
+  Credores diversos                                                                                 317        1.075        1.199
+  Dividendos mínimos obrigatórios                        18    359                              18.462         4.669
+  Dividendos propostos                                                                                   -       195          317
+  Adiantamento de clientes                               20    54                               22.190                -   24.991
+                                                                                                               7.583
+Total Passivo Circulante                                 19    60                                        -                  2.113
+                                                                                                         -            -  157.027
+                                                         16    912                                       -       201
+                                                                                                  1.327                            -
+                                                         21    4.669                                     -            -   23.099
+                                                                                                         -     2.237
+                                                         21    195                                1.609                     2.434
+                                                                                                         -       198        3.821
+                                                         16                                 -     1.729          115
+                                                                                                  4.665        1.300          969
+                                                               6.261                                           9.023               -
+                                                                                                45.000           827
+Não circulante                                                                                  69.865       13.901         2.600
+                                                                                                                            9.023
+Fornecedores                                             13          -                                   -   33.660         1.843
+                                                                     -                                   -   46.419       43.789
+Empréstimos e financiamentos                             14          -                                   -
+                                                               1.327                                                  -   45.000
+Financiamento por arrendamento                           0       198                           114.865                -   69.865
+                                                                   60                                                 -
+Provisão para riscos tributários, trabalhistas e cíveis  17    1.300                           141.720                             -
+                                                                     -                                       80.079                -
+Obrigações sociais e trabalhistas                        20      827                                                               -
+                                                               3.712                                        101.563
+Obrigações tributárias                                   19                                                              114.865
+
+Parcelamentos federais - PAES, REFIS e PERT              18                                                              315.681
+
+Impostos Diferidos                                       23
+
+Credores diversos                                        16
+
+Total Passivo Não Circulante
+
+Patrimônio líquido                                       21
+  Capital social                                                                33.660
+  Reserva de Lucros                                                             46.419
+  Ajuste de avaliação patrimonial
+  Ajustes iniciais CPCs 47 e 48                                                          -
+  Prejuízos acumulados                                                                   -
+
+Patrimônio líquido atribuído a participação                                     80.079
+dos acionistas controladores
+
+Total do passivo e do patrimônio líquido                       90.052
+
+As notas explicativas da administração são parte integrante das demonstrações financeiras.
+EMBPAR PARTICIPAÇÕES S.A. (CONTROLADORA E CONSOLIDADO)
+
+DEMONSTRAÇÕES DE RESULTADOS DOS PERÍODOS FINDOS EM
+(valores expressos em milhares de reais, exceto quando indicado de outra forma)
+
+                                                                                            Controladora                   Consolidado
+
+                                                                  Nota           31/12/2023              31/12/2022        31/12/2023   31/12/2022
+
+Receita líquida de vendas                                         25                         -                          -    457.471    1.086.530
+Custo dos produtos vendidos e serviços prestados                                                                        -  (377.147)    (902.556)
+Lucro bruto                                                       26                         -                          -
+                                                                                                                              80.324      183.974
+Receitas (despesas) operacionais                                                             -                          -
+   Com vendas                                                                                                  (2.226)
+   Gerais e administrativas                                       26                         -                  59.486     (24.374)     (59.813)
+   Resultado da Equivalência Patrimonial                                                                                   (39.579)     (56.098)
+   Outras receitas (despesas) operacionais                        26                        (2.143)              2.520
+                                                                                                                59.780               -            -
+Resultado financeiro, líquido                                     10                        17.603                           11.040       29.362
+   Receitas financeiras                                                                                             109    (52.913)     (86.549)
+   Despesas financeiras                                           27                         36
+   Variação cambial, líquida                                                                                        109       4.052       19.730
+                                                                                            15.496                          (4.481)     (28.620)
+                                                                                                                59.889      (3.962)
+                                                                  28                         185                            (4.391)      (6.441)
+                                                                                                                    (15)                (15.331)
+                                                                  28                        (119)                       -    23.020
+                                                                                                                                          82.094
+                                                                                             66                  3.576
+                                                                                                                63.450
+Lucro (prejuízo) antes do imposto de renda e contribuição social                             15.562
+                                                                                                                63.450
+Imposto de renda e contribuição social                            24                               (8)
+                                                                                                      -       4,2699
+Corrente                                                                                              -                    (4.981)      (15.362)
+                                                                                                          ON               (2.485)         9.460
+Diferido                                                                                     15.554           14.860                              -
+                                                                                                              14.860               -
+Crédito IRPJ e CSLL - Base Negativa e Prejuízo Fiscal                                        15.554                        15.554         76.192
+
+Lucro líquido (prejuízo) do período                               29                        1,0467                         15.554         76.192
+
+Lucro líquido (prejuízo) atribuído aos:
+   acionistas controladores
+
+Lucro líquido (prejuízo) por ação
+Lucro líquido (prejuízo) básico/diluído por ação ON - R$ 1
+
+As notas explicativas da administração são parte integrante das demonstrações financeiras.
+
+Total de ações                                                                   ON
+TOTAL                                                                                14.860
+                                                                                     14.860
+EMBPAR PARTICIPAÇÕES S.A. (CONTROLADORA E CONSOLIDADO)              Controladora                      Consolidado
+
+DEMONSTRAÇÕES DE RESULTADOS ABRANGENTES EM              31/12/2023  31/12/2022            31/12/2023  31/12/2022
+(valores expressos em milhares de reais)
+                                                        15.554                    63.450  15.554                   76.192
+Resultado do período
+Resultado abrangente do exercício                       15.554                    63.450  15.554                   76.192
+Atribuído a sócios da Companhia Controladora
+                                                        15.554                    63.450  15.554                   76.192
+EMBPAR PARTICIPAÇÕES S.A. (CONTROLADORA E CONSOLIDADO)
+
+DEMONSTRAÇÃO DAS MUTAÇÕES NO PATRIMÔNIO LÍQUIDO  Capital          Reserva                          Lucros à              Lucro (Prejuízo)          Ajuste de Avaliação Controladora/Con
+(valores expressos em milhares de reais)          Social           Legal                    Disposição da AGO               Acumulado
+                                                                          2.065                                                                 -  Patrimonial     solidado
+Em 31 de dezembro de 2021                            45.000                        -                        28.721                    63.450
+Lucro líquido do exercício                                     -          3.887                                       -               (3.887)      14.283          90.069
+Reserva Legal                                                  -                   -                                  -             (18.462)
+Dividendo mínimo obrigatório                                   -                   -                                                  14.283                    -  63.450
+Baixa ajuste avaliação patrimonial (Nota 23d)                  -                   -                       (20.192)                 (55.384)
+Lucros à disposição da AGO                                     -          5.952                                       -                         -               -            -
+Em 31 de dezembro de 2022                                                          -                                                  15.554
+Lucro líquido do exercício                           45.000                  778                            55.384                       (778)                  -  (38.654)
+Reserva Legal                                                  -                   -                        63.913                              -
+Redução de capital conforme AGE de 18.10.2023                  -                   -                                                  (3.694)      (14.283)                  -
+Dividendo mínimo obrigatório                                                       -                                  -             (35.305)
+Dividendos adicionais distribuidos                 (11.340)                        -                                  -               24.223                    -            -
+Lucros à disposição da AGO                                     -          6.730                                       -                         -
+Em 31 de dezembro de 2023                                      -                                                      -                                         -  114.865
+                                                               -                                                      -
+                                                                                                           (24.223)                                             -  15.554
+                                                     33.660                                                 39.690
+                                                                                                                                                                -            -
+
+                                                                                                                                                                -  (11.340)
+
+                                                                                                                                                                -  (3.694)
+
+                                                                                                                                                                -  (35.305)
+
+                                                                                                                                                                -            -
+
+                                                                                                                                                                -  80.080
+
+As notas explicativas da administração são parte integrante das demonstrações financeiras.
+EMBPAR PARTICIPAÇÕES S.A. (CONTROLADORA E CONSOLIDADO)
+
+DEMONSTRAÇÕES DOS FLUXOS DE CAIXA EM
+Método Indireto
+(valores expressos em milhares de reais)
+
+                                                                                           Controladora                Consolidado
+
+                                                                               Notas       31/12/2023   31/12/2022     31/12/2023   31/12/2022
+
+FLUXO DE CAIXA DAS ATIVIDADES OPERACIONAIS
+
+Lucro (prejuízo) antes do imposto de renda e da contribuição social                        15.562        63.450        23.020        82.094
+   Ajustes para reconciliar o lucro (prejuízo) antes do imposto de renda e da
+   contribuição social                                                                                                                 6.852
+                                                                                                                                             2
+Depreciação e amortização                                                                            -            1     23.153
+                                                                                                     -             -          28       5.733
+Impairment de ativos                                                                                 -             -                          -
+                                                                                           (17.603)      (59.486)       (1.194)
+Encargos financeiros e variação cambial sobre financiamentos e empréstimos     28                    -             -             -   (8.241)
+                                                                                                     -             -             -       (25)
+Equivalência patrimonial                                                       10                    -             -                          -
+                                                                                                     -             -          (1)          (5)
+Ajuste valor justo de propriedade p/investimento                                                     -             -             -
+Ajuste a valor presente - fornecedores                                                          (81)      (2.509)                       (269)
+                                                                                                     -             -       (147)     (2.753)
+Provisão perda impostos a recuperar                                            7                     -             -       (801)     (2.396)
+                                                                                                     -             -    (1.666)      (1.928)
+Provisão para credito de liquidação duvidosa                                   5            (2.122)         1.456       (1.176)
+                                                                                                                                       2.475
+Constituição (reversão) da provisão para obsolescência de estoques             6                     -             -             -   81.539
+                                                                                                     -             -             -
+Constituição provisão para riscos tributários, trabalhistas e cíveis           18                    -        (15)      41.216      (44.536)
+                                                                                            (4.664)       (4.478)                   (36.961)
+Movimentação CPC 47 e 48                                                                             -             -    91.716
+                                                                                                     -             -   (47.193)      (3.955)
+Movimentação CPC 06                                                                                  -      6.821                   (13.549)
+                                                                                                                        20.373
+Instrumentos Financeiros Derivativos                                                              12         (112)      13.335           (17)
+                                                                                               (258)      (2.780)                      4.364
+(Aumento) redução nos ativos operacionais:                                                                                   237
+                                                                                                     -        (15)        3.363               -
+Contas a receber de clientes                                                   5                     -             -
+                                                                                                     -             -             -   14.270
+Estoques                                                                       6            (6.851)                                 (14.201)
+                                                                                                     -        (89)     (48.166)     (15.362)
+Impostos a recuperar                                                           7           (13.883)                -   (15.505)
+                                                                                                                                     (1.988)
+Outras contas a receber                                                        8                               788      (4.981)      (3.830)
+                                                                                                                        (2.097)
+Despesas antecipadas                                                                                                    (9.008)        1.879
+                                                                                                                       (27.643)      (3.747)
+Adiantamentos                                                                                                           (1.734)     (36.094)
+                                                                                                                        13.913
+Dividendos a receber
+
+Aumento (redução) nos passivos operacionais:                                      13
+Fornecedores                                                                   20 e 21
+Obrigações tributárias e sociais
+Imposto de renda e contribuição social                                            17
+Adiantamento de clientes
+Financiamento por arrendamento
+Outras contas a pagar
+Juros sobre empréstimos pagos
+Caixa gerado pelas (aplicado nas) atividades operacionais
+
+Alienação de propriedades para investimento                                    12                    -             -             -            -
+                                                                                                     -             -             -            -
+Aquisição de propriedade para investimentos                                                          -         267     (25.001)        2.455
+                                                                                            (6.391)                -       (723)     (2.064)
+Alienação de ativo imobilizado                                                 27          (11.440)                -             -            -
+                                                                                            (2.642)            769               -            -
+Aquisição de ativo imobilizado e intangível                                    11           39.000        12.459                 -            -
+                                                                                                     -             -
+Redução de Capital em Investida                                                10                                      (25.724)           391
+                                                                                            18.527        13.495
+Operações com empresas ligadas líquido                                                                                           -   39.846
+                                                                                                     -             -   (14.836)     (15.802)
+Dividendos recebidos controlada                                                                      -             -                (14.283)
+                                                                                                     -   (14.283)                -
+(Aplicação) resgate de titulos e valores mobiliários                                                 -   (14.283)      (14.836)        9.761
+
+Caixa líquido gerado pelas (aplicado nas) atividades de investimento                                                                (25.942)
+
+FLUXO DE CAIXA DAS ATIVIDADES DE FINANCIAMENTO                                                                                       59.484
+                                                                                                                                     33.542
+Captação de empréstimos e financiamentos - terceiros                           14                                                   (25.942)
+
+Pagamento de empréstimos e financiamentos - terceiros                          14
+
+Ajuste avaliação patrimonial
+
+Caixa líquido aplicado nas atividades de financiamento
+
+(REDUÇÃO) AUMENTO LÍQUIDO DO SALDO DE CAIXA                                                4.644                    -  (26.647)
+E EQUIVALENTES DE CAIXA
+                                                                                                 -                  -  33.542
+   Saldo inicial de caixa e equivalentes de caixa                                          4.644
+   Saldo final de caixa e equivalentes de caixa                                            4.644                    -  6.895
+
+                                                                                                                    -  (26.647)
+
+As notas explicativas da administração são parte integrante das demonstrações financeiras
+
+                                                                                           -             -             -            -
+EMBPAR PARTICIPAÇÕES S.A. (CONTROLADORA E CONSOLIDADO)
+
+DEMONSTRAÇÃO DO VALOR ADICIONADO EM
+(valores expressos em milhares de reais)
+
+                                                                          Nota              Controladora             Consolidado
+                                                                      explicativa
+                                                                                            31/12/2023 31/12/2022 31/12/2023 31/12/2022
+                                                                            25
+  RECEITAS                                                                                  -             -          457.471 1.086.530
+1 Vendas de mercadoria, produtos e serviços
+2 Outras receitas                                                                           36            2.520      19.400       48.552
+4 Provisão créditos de liquidação duvidosa
+                                                                                            -             -          (147)        (5)
+
+                                                                                            36            2.520      476.724 1.135.077
+
+INSUMOS ADQUIRIDOS DE TERCEIROS
+
+5 Custos produtos, mercadorias e serviços vendidos                    26                    -             - (377.147)            (902.556)
+
+6 Materiais - energia serviços terceiros - outros                                           -             - (158.999)            (125.144)
+
+Outros
+
+                                                                                            -             - (536.146) (1.027.700)
+
+VALOR ADICIONADO BRUTO                                                                      36            2.520 (59.422)         107.377
+
+7 DEPRECIAÇÃO, AMORTIZAÇÃO E EXAUSTÃO                                                       -             - (23.153)             (6.852)
+
+VALOR ADICIONADO LÍQUIDO PRODUZIDO                                                               36       2.520 (82.575)         100.525
+PELA ENTIDADE
+                                                                                            17.603                                        -
+VALOR ADICIONADO RECEBIDO (CEDIDO) EM TRANSFERÊNCIA                                             185                               19.730
+                                                                                                                                  12.742
+8 Resultado de equivalência patrimonial e empreendimento em conjunto  10                      (127)       59.486              -   32.472
+                                                                                            17.661            109       9.843    132.997
+9 Receitas Financeiras                                                28                    17.697                   129.021
+                                                                                                           3.561     138.864     132.997
+Outros                                                                                      17.697        63.156
+                                                                                                                      56.289      40.447
+  VALOR ADICIONADO TOTAL A DISTRIBUIR (RECEBER)                                                     -     65.676                    9.756
+                                                                                                    -                 56.289        3.226
+  DISTRIBUIÇÃO DO VALOR ADICIONADO                                                                  -     65.676
+                                                                                                                      23.355
+# Remuneração direta                                                                                              -     7.395
+# Benefícios                                                                                                      -     6.272
+# FGTS                                                                                                            -
+
+   Impostos, taxas e contribuições:                                                         2.143         2.226      1.576          447
+# Federais                                                                                        -             -      712          833
+# Estaduais                                                                                       -             -      734          639
+# Municipais
+                                                                                                  -             -      209          240
+   Remuneração de capitais de terceiros:                                                          -             -      482        1.218
+# Juros
+# Aluguéis                                                                                  15.554        63.450     15.554       76.192
+
+   Remuneração de capitais próprios:
+# Lucro (prejuízo) do período
+
+As notas explicativas da administração são parte integrante das demonstrações financeiras.
+ Embpar Participações S.A.
+
+ Notas Explicativas da administração às demonstrações financeiras
+
+                                  do exercício findo em 31 de dezembro de 2023
+                       (Em milhares de reais, exceto quando indicado de outra forma)
+
+1 Contexto operacional
+
+a. Atividades
+
+       A Embpar Participações S.A. (“Companhia” ou “Grupo”) é uma sociedade por ações com sede em
+       São José dos Pinhais, Paraná e está registrada na Bolsa de Valores de São Paulo (“B3”) que figura,
+       nessas demonstrações financeiras, como Controladora.
+
+       O acionista controlador da Companhia é a Aliança Battistella e Agropecuária e Administração de
+       Bens S.A.
+
+       A Embpar Participações S.A. e suas controladas, tem como principais atividades preponderantes:
+
+      · Comércio de caminhões e ônibus da marca SCANIA, seus acessórios e a prestação de serviços
+           de assistência técnica, através de concessionárias autorizadas;
+
+      · Industrialização e comércio de madeiras e seus derivados;
+      · Participação em outras sociedades.
+
+b. Aumento e redução de Capital de Controladas
+
+    b.1 - Aumento de Capital na Cotrasa Veículos e Serviços Ltda
+       Em Assembleia Geral Extraordinária realizada em 01 de março de 2022 foi aprovada o aumento do
+       capital social da controlada, no valor de R$ 6.802, através da absorção das reservas de lucros a
+       realizar, com base nas demonstrações financeiras encerradas em 31 de dezembro de 2021. Após o
+       referido aumento, o capital social da controlada passa de R$ 11.081 para R$ 17.883.
+
+   b.2 - Redução de Capital na Cotrasa Veículos e Serviços Ltda
+       Em Assembleia Geral Extraordinária realizada em 31 de março de 2022 foi aprovada a redução do
+       capital social da controlada, no valor de R$ 9.783, através da transferência de cessão de direito da
+       propriedade para investimento imóvel de Itapoá/SC, Após a referida redução, o capital social da
+       controlada passa de R$ 17.883 para R$ 8.010.
+
+c. Operação de reestruturação
+
+       c.1 – Incorporação da empresa “Battistella Máquinas Indústria e Comércio Ltda.”
+
+       Em 30 de abril de 2020, foi aprovada a incorporação da controlada Battistella Máquinas Indústria
+       e Comércio Ltda. pela controlada Battistella Indústria e Comércio Ltda. A incorporação não
+       implicou em alterações no capital social da Controladora uma vez que a mesma já detinha ações
+       representativas de 100% do capital social das empresas envolvidas na operação.
+
+       c.2 – Reversão da Incorporação da empresa “Battistella Máquinas Indústria e Comércio
+       Ltda.” na Battistella Indústria e Comércio Ltda.
+    Embpar Participações S.A.
+
+          Em 30 de outubro de 2020 houve a reversão da incorporação da controlada Battistella Máquinas
+          Indústria e Comércio Ltda. pela controlada Battistella Indústria e Comércio Ltda., devido à
+          reestruturação societária realizada entre as empresas ligadas.
+
+          c.3 – Incorporação da empresa “Battistella Máquinas Indústria e Comércio Ltda” pela
+          Cotrasa Veículos e Serviços Ltda.
+
+          Em 30 de outubro de 2020, foi aprovada a incorporação total da controlada Battistella Máquinas
+          Indústria e Comércio Ltda. pela controlada Cotrasa Veículos e Serviços Ltda. A incorporação não
+          implicou em alterações no capital social da Controladora uma vez que a mesma já detinha ações
+          representativas de 100% do capital social das empresas envolvidas na operação.
+
+d. Alteração da razão social da controladora “Battistella Administração e Participações S.A.”
+          para Embpar Participações S.A.
+
+          d.1 – Em 30 de abril de 2021, foi aprovada a alteração contratual da razão social da controladora
+          Battistella Administração e Participações S.A. para Embpar Participações S.A.
+
+e. Alteração da razão social da controlada “Florestal Rio Preto Ltda” para Battistella
+          Internacional Comércio e Logística Ltda.
+
+          e.1 – Em 10 de junho de 2021, foi aprovada a alteração contratual da razão social da controlada
+          Florestal Rio Preto Ltda para Battistella Internacional Comércio e Logística Ltda.
+
+f. Aumento de capital na controlada Jaspe Imóveis S.A.
+
+          f.1 – Em 26 de março de 2022, foi registrada a 1ª Alteração contratual da controlada, onde aprova
+          o aumento de capital no valor de R$ 377.360 através dos imóveis cedidos pela controlada Battistella
+          Indústria e Comércio no valor de R$ 110.011 e pela controladora Embpar Participações S.A no
+          valor de R$ 267.348, totalizando o capital da controlada Jaspe Imóveis S.A. em R$ 387.360.
+
+          f.2 – Em 31 de março de 2022, foi assinada a 2ª Alteração contratual da controlada, onde aprova o
+          aumento de capital no valor de R$ 387.360 através do imóvel cedidos pela controladora Embpar
+          Participações S.A no valor de R$ 9.783, totalizando o capital da controlada Jaspe Imóveis S.A. em
+          R$ 10.170.
+
+g. Constituição da empresa Cotrasa participações S.A.
+
+           g.1 – Em 28 de junho de 2023, foi registrada a através de Escritura Pública de Constituição de
+          Sociedade por ações Subsidiária integral a controladora Embpar Participações S.A a qual subscreve
+          no valor de R$ 10.000 correspondente a 10.000 ações ordinárias, nominativas e escriturais.
+          Sociedade anônima de capital fechado aberta para futura reestruturação societária.
+
+h. Redução de Capital da Controladora.
+
+         h.1 – A Companhia realizou em 18 de setembro de 2023, a 830ª Reunião do Conselho de
+          Administração, onde promoveu a redução do capital social da Companhia em R$ 11.339.881,46 (onze
+          milhões, trezentos e trinta e nove mil, oitocentos e oitenta e um reais e quarenta e seis centavos), em
+          conformidade com o artigo 173 da Lei nº 6.404, de 15 de dezembro de 1976, conforme alterada (“Lei
+          das Sociedades por Ações” e “Proposta da Administração”). Nos termos da Proposta da
+   Embpar Participações S.A.
+
+   Administração, a redução de capital deverá: (i) manter-se inalterado o número de ações da Companhia;
+   (ii) mediante a entrega de ações de emissão da COTRASA PARTICIPAÇÕES S.A., companhia
+   fechada, registrada no Cadastro Nacional das Pessoas Jurídicas do Ministério da Fazenda
+   (“CNPJ/MF”) sob o nº 51.224.056/0001-60 (“Cotrasa Participações”), atualmente tituladas pela
+   Companhia, aos seus acionistas, na proporção de suas respectivas participações no capital social da
+   Companhia; e (iii) com a consequente alteração do artigo 5º do Estatuto Social da Companhia
+   (“Redução de Capital”).
+   Permanecendo o montante de R$ 33.660.118,54 (trinta e três milhões, seiscentos e sessenta mil, cento
+   e dezoito reais e cinquenta centavos) como capital social da Companhia, sem participação na Cotrasa
+   Veículos e Serviços Ltda.
+
+2  Base de preparação e principais políticas contábeis
+
+2.1 Base de preparação
+
+   As demonstrações financeiras foram preparadas conforme as práticas contábeis adotadas no Brasil
+   incluindo os pronunciamentos emitidos pelo Comitê de Pronunciamentos Contábeis (CPC) e as
+   normas internacionais de relatório financeiro (International Financial Reporting Standards (IFRS),
+   emitidas pelo International Accounting Standards Board (IASB)), e evidenciam todas as
+   informações relevantes próprias das demonstrações financeiras, e somente elas, as quais estão
+   consistentes com as utilizadas pela administração na sua gestão.
+
+   As demonstrações financeiras foram preparadas considerando o custo histórico como base de valor,
+   que, no caso de outros ativos e passivos financeiros e propriedades para investimento é ajustado
+   para refletir a mensuração ao valor justo.
+
+   A apresentação da Demonstração do Valor Adicionado (DVA), individual e consolidada, é
+   requerida pela legislação societária brasileira e pelas práticas contábeis adotadas no Brasil
+   aplicáveis a companhias abertas. A DVA foi preparada de acordo com os critérios definidos no
+   Pronunciamento Técnico CPC 09 – “Demonstração do Valor Adicionado”. As IFRS não requerem
+   a apresentação dessa demonstração. Como consequência, pelas IFRS, essa demonstração está
+   apresentada como informação suplementar, sem prejuízo do conjunto das demonstrações
+   financeiras.
+
+(a) Demonstrações financeiras individuais
+
+         As demonstrações financeiras individuais da Controladora foram preparadas conforme as práticas
+         contábeis adotadas no Brasil emitidas pelo Comitê de Pronunciamentos Contábeis (CPC). Pelo fato
+         de que as práticas contábeis adotadas no Brasil aplicadas nas demonstrações financeiras
+         individuais, a partir de 2014, não diferem do IFRS aplicável às demonstrações financeiras
+         separadas, uma vez que ele passou a permitir a aplicação do método de equivalência patrimonial
+         em controladas, coligadas e joint ventures nas demonstrações separadas, elas também estão em
+         conformidade com as normas internacionais de relatório financeiro (International Financial
+         Reporting Standards (IFRS), emitidas pelo International Accounting Standards Board (IASB)).
+         Essas demonstrações individuais são divulgadas em conjunto com as demonstrações financeiras
+         consolidadas.
+
+(b) Demonstrações financeiras consolidadas
+
+         As demonstrações financeiras consolidadas foram preparadas e estão sendo apresentadas conforme
+         as práticas contábeis adotadas no Brasil, incluindo os pronunciamentos emitidos pelo Comitê de
+Embpar Participações S.A.
+
+Pronunciamentos Contábeis (CPC) e conforme as normas internacionais de relatório financeiro
+(International Financial Reporting Standards (IFRS), emitidas pelo International Accounting
+Standards Board (IASB)).
+
+O quadro de participações está demonstrado a seguir:
+
+Controladas                        Atividade Principal           Local de      Participação e capital votante
+                                                              constituição e               detidos - %
+Battistella Ind.e Com. Ltda.
+Jaspe Imóveis S.A.                                               Operação
+Battistella Internacional Ltda. *
+                                                                               30/09/2023  31/12/2022
+
+                                   Com.atacadista de madeira  Rio Negrinho/SC  100,00%     100,00%
+                                       e produtos derivados
+
+                                   Gestão e administração da São José dos      98,82%      -
+
+                                   propriedade imobiliária    Pinhais/PR
+
+                                   Participações em           Rio Negrinho/SC  100,00%     100,00%
+                                      sociedades
+
+* a Embpar Participações S.A. possui o controle indireto através da controlada Battistella Indústria e
+Comércio Ltda.
+
+As demonstrações financeiras foram aprovadas e autorizadas a preparação pela Diretoria em 31 de
+dezembro de 2023.
+
+2.2 Moeda funcional e moeda de apresentação
+
+         Os itens incluídos nas demonstrações financeiras são mensurados usando a moeda do principal
+         ambiente econômico, no qual a Companhia atua ("a moeda funcional"). As demonstrações
+         financeiras são elaboradas em reais, que é a moeda funcional da Companhia e apresentadas em
+         milhares de reais.
+
+2.3 Reconhecimento de receita
+
+         A receita é mensurada pelo valor justo da contrapartida recebida ou a receber, deduzida de
+         quaisquer estimativas de devoluções, descontos comerciais e/ou bonificações concedidos ao
+         comprador e outras deduções similares.
+
+         Vendas de produtos
+         A receita de vendas de produtos é reconhecida quando todas as seguintes condições forem
+         satisfeitas:
+
+        · A Companhia transferiu ao comprador os riscos e benefícios significativos relacionados à
+             propriedade dos produtos;
+
+        · A Companhia não mantém envolvimento continuado na gestão dos produtos vendidos em grau
+             normalmente associado à propriedade nem controle efetivo sobre tais produtos;
+
+        · O valor da receita pode ser mensurado com confiabilidade;
+        · É provável que os benefícios econômicos associados à transação fluirão para a Companhia; e
+        · Os custos incorridos ou a serem incorridos relacionados à transação podem ser mensurados
+
+             com confiabilidade.
+   Embpar Participações S.A.
+
+         Mais especificamente, no caso da venda de caminhões e ônibus, a receita de vendas é reconhecida
+         quando tais produtos são entregues aos clientes, e a titularidade legal do ativo é transferida.
+         As receitas decorrentes das vendas de outros produtos são reconhecidas quando da entrega e
+         transferência legal da titularidade dos mesmos.
+
+         Serviços
+         As receitas por serviços de assistência técnica prestados são reconhecidas no resultado do exercício
+         por ocasião da conclusão total da prestação do serviço, não havendo qualquer incerteza sobre a sua
+         aceitação pelo cliente.
+
+         Uma receita não é reconhecida se há uma incerteza significativa de sua realização.
+
+         Receita financeira
+         A receita financeira é reconhecida conforme o prazo decorrido pelo regime de competência, usando
+         o método da taxa efetiva de juros.
+
+2.4 Caixa e equivalentes de caixa
+
+         Caixa e equivalentes de caixa incluem o caixa, os depósitos bancários, outros investimentos de
+         curto prazo de alta liquidez, com vencimentos originais de três meses, ou menos e com risco
+         insignificante de mudança de valor, sendo o saldo apresentado líquido de saldos de contas
+         garantidas na demonstração dos fluxos de caixa. As contas garantidas são demonstradas no balanço
+         patrimonial como "Empréstimos", no passivo circulante.
+
+2.5 Contas a receber
+
+         As contas a receber de clientes e outras contas a receber correspondem aos valores a receber pela
+         venda de mercadorias ou prestação de serviços no decurso normal das atividades da Companhia.
+         As contas a receber de clientes, inicialmente, são reconhecidas pelo valor justo e,
+         subsequentemente, mensuradas pelo custo amortizado com o uso do método da taxa de juros efetiva
+         menos a provisão para impairment (perdas no recebimento de créditos e perdas esperadas).
+         Normalmente na prática são reconhecidas ao valor faturado ajustado a valor presente quando
+         relevante e ajustado pela provisão para impairment e devoluções se necessária.
+
+2.6 Imposto de renda e contribuição social
+
+         A despesa com imposto de renda e contribuição social representa a soma dos impostos correntes e
+         diferidos.
+
+         Impostos correntes
+         A provisão para imposto de renda e contribuição social está baseada no lucro tributável do
+         exercício. O lucro tributável difere do lucro apresentado na demonstração do resultado, porque
+         exclui receitas ou despesas tributáveis ou dedutíveis em outros exercícios, além de excluir itens não
+         tributáveis ou não dedutíveis de forma permanente. A provisão para imposto de renda e
+         contribuição social é calculada individualmente por cada empresa da Companhia com base nas
+         alíquotas vigentes no fim do exercício.
+
+         Impostos diferidos
+   Embpar Participações S.A.
+
+         O imposto de renda e contribuição social diferido (“imposto diferido”) é reconhecido sobre as
+         diferenças temporárias no final de cada período de relatório entre os saldos de ativos e passivos
+         reconhecidos nas demonstrações financeiras e as bases fiscais correspondentes usadas na apuração
+         do lucro tributável, incluindo saldo de prejuízos fiscais, quando aplicável. Os impostos diferidos
+         passivos são geralmente reconhecidos sobre todas as diferenças temporárias tributáveis e os
+         impostos diferidos ativos são reconhecidos sobre todas as diferenças temporárias dedutíveis, na
+         medida em que for provável que a empresa apresentará lucro tributável futuro em montante
+         suficiente para que tais diferenças temporárias dedutíveis possam ser utilizadas.
+
+2.7 Investimentos
+
+         São representados por investimentos em empresas controladas, avaliadas pelo método de
+         equivalência patrimonial, em decorrência da participação da Companhia nestas empresas.
+
+         As Demonstrações Financeiras das controladas são elaboradas para o mesmo período de divulgação
+         que o da controladora. Quando necessário, são efetuados ajustes para que as políticas contábeis
+         estejam de acordo com as mesmas adotadas pela Companhia.
+
+         Os ganhos e perdas não realizados, resultantes de transações entre a Companhia e as controladas,
+         são eliminados para fins de equivalência patrimonial, no balanço individual, e para fins de
+         consolidação. A Companhia determina, em cada data de fechamento do balanço patrimonial, se há
+         evidência objetiva de que o investimento nas controladas sofreu perda por desvalorização. Se assim
+         for, a Companhia calcula o montante da perda por desvalorização e reconhece o montante na
+         demonstração do resultado.
+
+2.8 Imobilizado
+
+         Reconhecimento e mensuração
+         Terrenos, edificações, imobilizações em andamento, móveis, utensílios, equipamentos e veículos
+         estão demonstrados ao valor de custo, deduzidos de depreciação e perda por redução ao valor
+         recuperável acumulado. A depreciação desses ativos inicia-se quando eles estão prontos para o uso
+         pretendido na mesma base dos outros ativos imobilizados. Os terrenos não sofrem depreciação.
+
+         Um item do imobilizado é baixado após alienação ou quando não há benefícios econômicos futuros
+         resultantes do uso contínuo do ativo. Quaisquer ganhos ou perdas na venda ou baixa de um item do
+         imobilizado são determinados pela diferença entre os valores recebidos na venda e o valor contábil
+         do ativo e são reconhecidos no resultado.
+
+         Depreciação
+         A depreciação é reconhecida com base na vida útil estimada de cada ativo pelo método linear,
+         conforme descrito na nota explicativa 12, de modo que o valor do custo menos o seu valor residual
+         após sua vida útil seja integralmente baixado (exceto para terrenos e construções em andamento).
+
+         Na vida útil estimada, os valores residuais e os métodos de depreciação são revisados no final da
+         data do balanço patrimonial e o efeito de quaisquer mudanças nas estimativas é contabilizado
+         prospectivamente.
+
+         A Companhia efetua anualmente a revisão da vida útil dos imobilizados ou apresenta carta de
+         conforto caso não haja indícios de variação na vida útil, conforme requerido pelo pronunciamento
+         contábil CPC 27/IAS 16 - ativo imobilizado, o qual exige que a vida útil e o valor residual do
+         imobilizado sejam revisados no mínimo a cada exercício.
+Embpar Participações S.A.
+
+A vida útil dos itens utilizada no cálculo da depreciação em média é como segue:
+
+                                      Anos
+
+Imóveis                               60
+
+Máquinas, equipamentos e instalações  10
+
+Veículos                              5
+
+Móveis, utensílios e ferramentas      10
+
+Computadores e periféricos            5
+
+Benfeitorias em imóveis de terceiros  10
+
+2.8.1 Direito de Uso
+
+         O custo do ativo de direito de uso corresponde ao valor da mensuração inicial do passivo de
+         arrendamento, mais os custos diretos iniciais incorridos, menos quaisquer incentivos de
+         arrendamento recebidos.
+
+         A depreciação é calculada pelo método linear desde a data de início do contrato até o que ocorrer
+         primeiro entre o fim da vida útil do ativo de direito de uso ou o fim do prazo de arrendamento.
+
+2.9 Propriedades para investimentos
+
+         As propriedades para investimentos são propriedades mantidas para obter renda com aluguéis e/ou
+         valorização do capital. As propriedades para investimentos são mensuradas ao seu valor justo o
+         qual é revisado anualmente.
+
+         A Companhia possui terreno situado no município de Itapoá – SC; imóvel comercial. Esse imóvel
+         é de propriedade da Jaspe Imóveis S/A.
+
+         O Grupo contrata avaliadores externos, independentes e qualificados para determinar o valor justo
+         das propriedades para investimento ao final de cada exercício. Mudanças no valor justo são
+         apresentadas na demonstração do resultado como “Outras receitas (despesas) operacionais”.
+
+2.10 Mensuração do Valor Justo
+
+         A mensuração do valor justo é baseada na presunção de que a transação para vender o ativo ou
+         transferir o passivo ocorrerá:
+
+         - No mercado principal para o ativo ou passivo; e
+         - Na ausência de um mercado principal, no mercado mais vantajoso para o ativo ou o passivo. O
+         mercado principal ou mais vantajoso deve ser acessível pela Companhia.
+
+         O valor justo de um ativo ou passivo é mensurado com base nas premissas que os participantes do
+         mercado utilizariam ao definir o preço de um ativo ou passivo, presumindo que os participantes do
+         mercado atuam em seu melhor interesse econômico
+
+         A mensuração do valor justo de um ativo não financeiro leva em consideração a capacidade do
+         participante do mercado de gerar benefícios econômicos utilizando o ativo em seu melhor uso
+         possível ou vendendo-o a outro participante do mercado que utilizaria o ativo em seu melhor uso.
+   Embpar Participações S.A.
+
+         A Companhia determina as políticas e os procedimentos para mensuração do valor justo das
+         propriedades para investimento. Os avaliadores externos estão envolvidos na avaliação de ativos
+         significativos.
+
+         O envolvimento de avaliadores externos é decidido anualmente. Os critérios de seleção incluem
+         conhecimentos de mercado, reputação, independência e verificação se as normas profissionais são
+         cumpridas.
+
+         Em conjunto com os avaliadores externos a Companhia compara cada movimentação no valor justo
+         de cada ativo e passivo com as respectivas fontes externas com o objetivo de determinar se a
+         movimentação é aceitável.
+
+2.11 Redução ao valor recuperável de ativos tangíveis e intangíveis
+
+         No fim de cada exercício, a Companhia revisa o valor contábil de seus ativos tangíveis e intangíveis
+         para determinar se há alguma indicação de que tais ativos sofreram alguma perda por redução ao
+         valor recuperável. Se houver tal indicação, o montante recuperável do ativo é estimado com a
+         finalidade de mensurar o montante dessa perda, se houver. Quando não for possível estimar o
+         montante recuperável de um ativo individualmente, a Companhia calcula o montante recuperável
+         da unidade geradora de caixa à qual pertence o ativo. Quando uma base de alocação razoável e
+         consistente pode ser identificada, os ativos corporativos também são alocados às unidades
+         geradoras de caixa individuais ou ao menor grupo de unidades geradoras de caixa para o qual uma
+         base de alocação razoável e consistente possa ser identificada.
+
+         O montante recuperável é o maior valor entre o valor justo menos os custos na venda ou o valor em
+         uso. Na avaliação do valor em uso, os fluxos de caixa futuros estimados são descontados ao valor
+         presente pela taxa de desconto, antes dos impostos, que reflita uma avaliação atual de mercado do
+         valor da moeda no tempo e os riscos específicos do ativo para o qual a estimativa de fluxos de caixa
+         futuros não foi ajustada.
+
+         Se o montante recuperável de um ativo (ou unidade geradora de caixa) calculado for menor que seu
+         valor contábil, o valor contábil do ativo (ou unidade geradora de caixa) é reduzido ao seu valor
+         recuperável. A perda por redução ao valor recuperável é reconhecida imediatamente no resultado.
+         Quando a perda por redução ao valor recuperável é revertida subsequentemente, exceto o ágio por
+         expectativa de rentabilidade futura, ocorre o aumento do valor contábil do ativo (ou unidade
+         geradora de caixa) para a estimativa revisada de seu valor recuperável, desde que não exceda o
+         valor contábil que teria sido determinado, caso nenhuma perda por redução ao valor recuperável
+         tivesse sido reconhecida para o ativo (ou unidade geradora de caixa) em exercícios anteriores. A
+         reversão da perda por redução ao valor recuperável é reconhecida imediatamente no resultado.
+
+2.12 Estoques
+
+         Os estoques são apresentados pelo menor valor entre o valor de custo e o valor líquido realizável.
+         Os custos dos estoques são determinados pelo método do custo médio. O valor líquido realizável
+         corresponde ao preço de venda estimado dos estoques, deduzido de todos os custos estimados para
+         conclusão, custos necessários para realizar a venda e ajustado pela provisão de devoluções se
+         necessária.
+
+2.13 Empréstimos
+   Embpar Participações S.A.
+
+         Os empréstimos são reconhecidos, inicialmente, pelo valor justo, líquido dos custos incorridos na
+         transação e são, subsequentemente, demonstrados pelo custo amortizado. Qualquer diferença entre
+         os valores captados (líquidos dos custos da transação) e o valor total a pagar é reconhecida na
+         demonstração do resultado durante o período em que os empréstimos estejam em aberto, utilizando
+         o método da taxa efetiva de juros.
+
+         A taxa efetiva de juros é a taxa que desconta exatamente os fluxos de caixa futuros estimados ao
+         longo da vida estimada do passivo financeiro ou, quando apropriado, por um período menor, para
+         o reconhecimento inicial do valor contábil líquido.
+
+         A mensuração das operações de arrendamentos corresponde ao total dos pagamentos futuros de
+         aluguéis fixos, conforme período previsto no contrato firmado entre o arrendador e a Companhia.
+         Esses fluxos de pagamentos são ajustados a valor presente, considerando a taxa real de desconto.
+         Os encargos financeiros são reconhecidos como despesa financeira e apropriados com base na taxa
+         real de desconto, de acordo com o prazo remanescente dos contratos.
+
+2.14 Provisões
+
+         As provisões são reconhecidas para obrigações presentes (legal ou não formalizada) resultante de
+         eventos passados, em que seja possível estimar os valores de forma confiável e cuja liquidação seja
+         provável.
+
+         O valor reconhecido como provisão é a melhor estimativa das considerações requeridas para
+         liquidar a obrigação no final de cada período de relatório, considerando-se os riscos e as incertezas
+         relativos à obrigação. Quando a provisão é mensurada com base nos fluxos de caixa estimados para
+         liquidar a obrigação, seu valor contábil corresponde ao valor presente desses fluxos de caixa (em
+         que o efeito do valor temporal do dinheiro é relevante).
+
+2.15 Capital social
+
+         As ações ordinárias são classificadas no patrimônio líquido. Em 2019, buscando melhorar sua
+         governança, a Companhia passou a ter somente ações ordinárias.
+
+2.16 Lucro básico e diluído por ação
+
+         A Companhia apura o saldo de lucro por ação do período com base na atribuição do resultado do
+         exercício as ações ordinárias emitidas pela Companhia, ponderando as quantidades em circulação
+         durante o período.
+
+2.17 Ativos Financeiros
+
+         A Companhia classifica seus ativos financeiros como subsequentemente mensurados ao custo
+         amortizado, ao valor justo por meio de outros resultados abrangentes ou ao valor justo por meio do
+         resultado. A classificação depende da finalidade para a qual os ativos financeiros foram adquiridos.
+         A administração determina a classificação de seus ativos financeiros no reconhecimento inicial.
+
+         a. Ativos financeiros mensurados ao custo amortizado
+         São ativos financeiros mantidos dentro do modelo de negócios cujo objetivo seja mantê-los para
+         recebimentos de fluxos de caixa contratuais. Os termos contratuais dos ativos financeiros tiveram
+Embpar Participações S.A.
+
+      origem, em datas especificadas, a fluxos de caixa que constituam, exclusivamente, pagamentos de
+      principal e juros sobre o valor do principal em aberto.
+
+      b. Ativos financeiros mensurados ao valor justo por meio de outros resultados abrangentes
+      São ativos financeiros mantidos dentro de modelo de negócios cujo objetivo seja atingido tanto
+      pelo recebimento de fluxos de caixa contratuais quanto pela venda de ativos financeiros, e que os
+      termos contratuais do ativo financeiro tiverem origem, em datas especificadas, a fluxos de caixa
+      que constituam exclusivamente pagamentos de principal e juros sobre o valor do principal em
+      aberto.
+
+      c. Ativos financeiros mensurados ao valor justo por meio do resultado
+      Os ativos financeiros são mensurados ao valor justo por meio do resultado, a menos que sejam
+      mensurados ao custo amortizado ou ao valor justo por meio de outros resultados abrangentes. Um
+      ativo financeiro é classificado nessa categoria se foi adquirido, principalmente, para fins de venda
+      no curto prazo. Os ativos financeiros dessa categoria são classificados como ativos circulantes.
+
+ Reconhecimento e mensuração:
+      As compras e as vendas regulares de ativos financeiros são reconhecidas na data de negociação-
+      data na qual a Companhia se compromete a comprar ou vender o ativo. Os investimentos são,
+      inicialmente, reconhecidos pelo valor justo. Todos os outros ativos financeiros são reconhecidos
+      inicialmente na data da negociação na qual a Companhia se torna uma das partes das disposições
+      contratuais do instrumento.
+      Os ativos financeiros são baixados quando os direitos de receber fluxos de caixa dos investimentos
+      tenham vencido ou tenham sido transferidos; neste último caso, desde que a Companhia tenha
+      transferido, significativamente, todos os riscos e os benefícios da propriedade. Os ativos financeiros
+      mensurados ao valor justo por meio do resultado são subsequentemente, contabilizados pelo valor
+      justo.
+
+      Os empréstimos e recebíveis são contabilizados pelo custo amortizado, usando o método da taxa
+      de juros efetiva.
+
+      Os ganhos ou as perdas decorrentes de variações no valor justo de ativos financeiros mensurados
+      ao valor justo através do resultado são apresentados na demonstração do resultado no período em
+      que ocorrem.
+
+3 Uso de estimativas e julgamentos
+
+      A Administração deve fazer julgamentos e elaborar estimativas a respeito dos valores contábeis
+      dos ativos e passivos para os quais não são facilmente obtidos de outras fontes. As estimativas e as
+      respectivas premissas estão baseadas na experiência histórica e em outros fatores considerados
+      relevantes. Os resultados efetivos podem diferir dessas estimativas.
+      As estimativas e premissas são revisadas continuamente. Os efeitos decorrentes das revisões feitas
+      às estimativas contábeis são reconhecidos no período em que as estimativas são revistas, se a
+      revisão afetar apenas este período, ou também em períodos posteriores se a revisão afetar tanto o
+      período presente como períodos futuros.
+
+      Principais julgamentos, estimativas e premissas contábeis significativas
+      As estimativas e os julgamentos contábeis são continuamente avaliados e baseiam-se na experiência
+      histórica e em outros fatores, incluindo expectativas de eventos futuros, consideradas razoáveis
+      para as circunstâncias.
+Embpar Participações S.A.
+
+     Estimativas e premissas contábeis críticas
+     Com base em premissas, a Companhia faz estimativas com relação ao futuro. Por definição, as
+     estimativas contábeis resultantes raramente serão iguais aos respectivos resultados reais. As
+     estimativas e premissas que apresentam um risco significativo, com probabilidade de causar um
+     ajuste relevante nos valores contábeis de ativos e passivos para o próximo exercício são:
+
+     (a) Imposto de Renda, contribuição social e outros impostos
+     (b) Valor justo de propriedade para investimentos
+     (c) Provisão para crédito de liquidação duvidosa
+     (d) Provisão de perda nos estoques
+     (e) Impairment dos ativos
+Embpar Participações S.A.
+
+4 Caixa e equivalentes de caixa
+
+Instituição Financeira              Tipo de Aplicação Indexador              Consolidado
+                                                                       31/12/2023 31/12/2022
+
+Caixa e bancos                                                                  52     25.483
+
+Total Aplicações Financeiras        CDB               100% CDI            6.844         8.059
+Banco Itaú S.A.                     CDB               100% CDI            2.194         5.844
+Banco do Brasil S.A.                CDB               100% CDI
+Banco Mercantil de Descontos S.A.   CDB               100% CDI                 5             -
+Banco Bradesco S.A.                 CDB               100% CDI                -               1
+Caixa Econômica Federal                                                   4.645             70
+Total caixa e equivalente de caixa                                            -         2.144
+                                                                          6.896        33.542
+
+5 Contas a receber de clientes
+
+                                                      Consolidado
+
+Descrição                                             31/12/2023 31/12/2022
+
+Clientes mercado interno                              1.093               66.591
+Clientes do mercado externo                             586               30.357
+Títulos de crédito                                       -
+(-) Provisão para créditos de liquidação duvidosa      (147)                   41
+(-) Provisão p/perdas esperadas de clientes (CPC 48)     -                   (123)
+(-) Provisão p/devol. esperadas de clientes (CPC 47)     -                (2.510)
+Total clientes                                                            (1.255)
+Valor a receber em Reais
+Valor a receber em Dólares                            1.532               93.101
+Total clientes                                          946               62.744
+                                                        586               30.357
+
+                                                      1.532               93.101
+
+Abaixo, a movimentação da provisão para créditos de liquidação duvidosa:
+
+                                                      Consolidado
+
+Descrição                                             31/12/2023 31/12/2022
+Saldo Inicial
+(+) Constituição                                      (123)                     (41)
+(-) Reversão
+Total clientes                                                   (24)           (82)
+
+                                                      (147)                     (123)
+
+A seguir, demonstramos os saldos de contas a receber, por idade de vencimento:
+Embpar Participações S.A.
+
+                                                                         Consolidado
+
+                                                           31/12/2023 31/12/2022
+
+A vencer                                                                 1.035  83.713
+Vencidos até 30 dias
+Vencidos de 31 a 60 dias                                                    -   8.746
+Vencidos de 61 a 90 dias
+Vencidos de 91 a 360 dias                                                   -   2.339
+Vencidos a mais de 361 dias
+( - ) Provisão para créditos de liquidação duvidosa                         -   1.028
+( - ) Provisão para perdas esperadas de clientes (CPC 48)
+( - ) Provisão para devol. esperadas de clientes (CPC 47)                   -   1.065
+Total clientes
+                                                                         644               98
+
+                                                                         (147)             (123)
+
+                                                                            -   (2.510)
+
+                                                                            -   (1.255)
+
+                                                                         1.532  93.101
+
+6 Estoques                                                 Consolidado
+
+  Descrição                                                31/12/2023        31/12/2022
+  Produtos acabados
+  Mercadorias para revenda                                     20.314            14.839
+  Estoques em elaboração                                         1.100           49.096
+  Matérias primas                                                  166
+  Outros estoques                                                    60            2.252
+  Devoluções esperadas de clientes (CPC 47)                        607             2.652
+  Provisão para obsolescência dos estoques (a)                        1
+  Total Geral                                                     (801)              889
+                                                                                      -
+                                                               21.447               (287)
+                                                                                 69.441
+
+(a) Provisão para obsolescência dos estoques é calculada com base nos estoques sem movimentação
+    acima de um ano e que não podem ser utilizados em outros processos de fabricação ou sem
+    movimentação.
+
+7 Impostos a recuperar                          Controladora                               Consolidado
+
+    Descrição                             31/12/2023 31/12/2022                 31/12/2023 31/12/2022
+    ICMS (e)
+    IPI                                                 -             -                        711      15.039
+    IR e CSLL                                           -             -                      1.003          988
+    INSS (a)                                            -           15
+    Cofins e finsocial (b)                        3.071         3.072                          218        1.786
+    ISS                                                 -             -                      3.071        3.082
+    PIS (b)                                             -             -                                   2.608
+    PIS e Cofins extemporâneos (d)                      -             -                        305
+    (-) Provisão para não realização (c)                -             -                            -           4
+    Total Impostos a recuperar                  (3.071)       (3.072)                              -        521
+    Total circulante                                                                               -
+    Total não circulante                                                                                        -
+                                                                                           (3.071)      (4.083)
+
+                                                -                        15                2.237        19.945
+                                                                                           1.235        17.108
+                                                -                        15                1.002
+                                                                                                         2.837
+                                                -                        -
+
+(a) Valor referente INSS ganho no processo sobre pró-labore de 2003 da Battistella Trading S.A.,
+    incorporada na Controladora. A Companhia vem estudando medidas para que o crédito possa
+Embpar Participações S.A.
+
+          ser utilizado, entre elas a possibilidade de transferência de colaboradores entre as empresas
+          ligadas e a possibilidade de compensação de outros impostos.
+
+     (b) Os créditos de Pis, Cofins e Finsocial referem-se, principalmente, a créditos extemporâneos dos
+          anos de 2006 a 2011 e ainda não utilizados pela Companhia. Há pedido de restituição desses
+          créditos.
+
+     (c) Os estudos efetuados pela Administração indicaram a necessidade de constituição de provisão
+          para perdas no montante de R$ 3.072 na Controladora, para cobrir eventuais perdas pela
+          realização desse ativo, em caso não existir possibilidade de compensação ou restituição.
+
+8 Outras contas a receber
+
+                                      Controladora                   Consolidado
+
+Descrição                             31/12/2023      31/12/2022     31/12/2023  31/12/2022
+SDMO do Brasil Ltda (a)
+Rio Negrinho Participações S.A. (b)   1.957           1.771          1.957        1.771
+Precatório FNT (c)
+Outros (d)                            -               -              2.883        2.617
+Total outras contas a receber
+Total circulante                      2.707           2.707          2.707        2.707
+Total não circulante
+                                      1.983           -              -            8.318
+
+                                      6.647           4.478          7.547        15.413
+
+                                      1.280           -              -            8.318
+
+                                      5.367           4.478          7.547        7.095
+
+(a) Refere-se ao valor a receber da SDMO do Brasil pela venda da empresa Battistella
+      Distribuidora, O valor permanece em uma conta de escrow, que deverá ser mantida por um
+      período mínimo de seis anos a partir de 29 de fevereiro de 2012, como garantia das obrigações
+      de indenização, quando ocorrerem.
+
+(b) Refere-se a saldo a receber da Companhia Rio Negrinho Participações S.A. pela venda das
+     ações da companhia Modo Battistella Reflorestamento S.A. - Mobasa, depositado em uma
+     conta controlada e que serão movimentados e liberados nos termos do contrato de venda e
+     compra, sob administração do depositário.
+
+(c) Refere-se a saldo a receber decorrente de Contribuições ao Fundo Nacional de
+     Telecomunicações – FNT, da Embpar Participações S.A. Em agosto de 2020 o processo teve
+     andamento, sendo transferido para conta única do tesouro nacional. Em fevereiro de 2021 foi
+     emitido novo precatório.
+
+(d) R$ 8.318 refere-se a créditos com a Scania Latin América Ltda que foram compensados em
+     períodos subsequentes.
+
+9 Transações com partes relacionadas (Controladora)
+
+Ativo                                 31/12/2023      31/12/2022
+Battistella Industria e Comércio (a)               -             43
+Battistella Industria e Comércio (b)
+Total Ativo                                  1.405           7.444
+                                             1.405         14.017
+
+Ativo Circulante                      1.405                14.017
+Total Ativo                           1.405                14.017
+Embpar Participações S.A.
+
+(a) Refere-se ao Convênio de compartilhamento de recursos, esforços e rateio de despesas comuns
+    entre si que celebram as empresas do Grupo, foi firmado em 01 de janeiro de 2019. Estabelece
+    critérios e parâmetros para as controladas reembolsarem a Controladora relativamente aos
+    recursos e esforços despendidos por esta com a finalidade de viabilizar a realização das
+    atividades administrativas de forma centralizada, bem como a implementação de atividades ou
+    empreendimentos comuns. Os valores rateados foram baseados nos custos efetivamente
+    incorridos e tem como base substancialmente o volume do faturamento.
+
+(b) O saldo refere-se a dividendos a serem recebidos das controladas.
+
+As transações com partes relacionadas, podem ser resumidas como segue:
+
+   Remuneração                                     Controladora                    Consolidado
+Diretoria
+                                   31/12/2023                      31/12/2022      31/12/2023     31/12/2022
+                                                -                               -         1.511          2.540
+                                                -                               -         1.511          2.540
+
+    Benefícios                                     Controladora                    Consolidado
+Diretoria
+                                   31/12/2023                      31/12/2022      31/12/2023     Consolidado
+                                                -                               -             79               132
+                                                -                               -             79               132
+
+A remuneração da Administração é fixada pelo Conselho de Administração em Assembleia Geral
+Ordinária - AGO de acordo com a legislação societária brasileira e o estatuto da Companhia. Em 2023
+a remuneração fixada para a Controladora corresponde até o limite de R$ 3.000 (R$ 3.000 em 2022).
+
+A remuneração da Administração (benefícios de curto prazo) contempla os honorários dos respectivos
+conselheiros e honorários dos diretores. Os referidos montantes estão registrados na rubrica "Honorários
+dos Administradores".
+
+A Companhia não possui plano de previdência ou remuneração sob a forma de pagamento baseado em
+ações. Os benefícios referem-se a gastos com plano médico e despesas com conduções.
+
+10 Investimentos em controladas
+
+                      Controladas  Ativo Total     Patrimônio      Resultado do    (%) Particip.  Equivalência        Investimento
+                                                     Líquido          Período                     Patrimonial
+Battistella Ind. e Com. Ltda.              47.730          43.796                                                               43.796
+Jaspe Imóveis S/A                          36.710          27.687  1.418           100,0%                      1.418            27.360
+Total                                                                                                        17.309             71.156
+                                                                   17.516          98,82%                    18.727
+Embpar Participações S.A.
+
+Movimentação                                            Investimento         Total
+
+Em 31 de dezembro de 2022                                        122.503       122.503
+Redução de capital da Controladora                               (11.340)      (11.340)
+Redução de capital da controlada Battistella Ind e Com           (19.000)      (19.000)
+Dividendos Distribuídos                                          (39.779)      (39.779)
+Equivalência Patrimonial                                           18.727       18.727
+Ajuste de saldo Battistella Ind e Com
+Em 31 de dezembro de 2023                                                45           45
+                                                                   71.156       71.156
+
+Abaixo demonstramos as informações financeiras das empresas investidas em 31 de dezembro de 2023:
+
+                                          Controladas
+
+                                          Battistella    Jaspe
+                                          Ind.e Com.    Imóveis
+
+                                              Ltda.
+
+Ativo circulante                          26.374           10
+Ativo não circulante
+Passivo circulante                        21.356 36.700
+Passivo não circulante
+Patrimônio líquido                        2.766         -
+
+Receita líquida                           1.168 9.023
+Custo dos produtos vendidos
+Rec (Desp) gerais e administrativas       43.796 27.687
+Resultado financeiro
+IR e CS corrente e diferido               95.529           -
+Resultado do exercício
+                                          (78.941)         -
+
+                                          (14.386)      -
+
+                                          (2.063)          -
+
+                                          (1.557)       -
+
+                                          (1.418)       -
+
+11 Imobilizado
+
+11. - Controladora
+
+                        Terrenos          Total
+
+Em 31/12/2020                                 271
+                                              271
+Custo                                271      271
+                                              271
+Valor Líquido Contábil               271
+                                                 4
+Em 31/12/2021                        271         4
+
+Valor Líquido Contábil               271         4
+                                                 4
+Em 31/12/2022
+
+Custo                                4
+
+Valor Líquido Contábil               4
+
+Em 31/12/2023
+
+Custo                                4
+
+Valor Líquido Contábil               4
+Embpar Participações S.A.
+
+No 1º trimestre de 2022 a controladora repassou o imóvel localizado na cidade de Quatro Barras/PR, no
+valor de R$ 267 para a controlada Jaspe Imóveis S/A através da 1ª Assembléia Geral Extraordinária
+aumentando seu investimento.
+
+Em dezembro de 2022 através do aditivo contrato de permuta realizado com IPA Participações a
+Companhia vendeu o imóvel de Quatro Barras matrículas 12.922 e 12.923, o que reduziu o imobilizado
+da controladora.
+Embpar Participações S.A.
+
+11.b - Consolidado
+
+                           Terrenos/    Imóveis    Máquinas e      Móveis ,   Computadores e  Veículos  Imobilizações em Benfeitorias em      Outras     Total
+                           Edifícios              Equipamentos  Utensílios e    Periféricos                           Bem de              Imobilizações
+                                                                Ferramentas                             Andamento                                               77.156
+                                2.412                                                                                 Terceiros                                (57.411)
+                                    -                                                                                                                          19.745
+Em 31/12/2021                            13.987    38.767        3.545        1.350            6.806               -          842         9.447
+Cus to                         2.412    (10.556)  (33.336)      (2.856)       (423)           (3.809)                                                             2.064
+Dep.Acumulada                                                                  927            2.997                -  (217)               (6.214)                (2.455)
+Valor Líquido Contábil              -    3.431     5.431          689
+                                 (378)                                                                             -          625         3.233                       -
+(+) Adições                                                                                                                                                      (2.401)
+(-) Baixas                          -        -       936         360           118               615                             2        33
+(+/-) Transferências (a)            -   (1.082)    (995)                                                                                                            731
+(-) Depreciação                     -                           (137)         (249)            (384)               -          (42)        (889)                       -
+(+) Baixas da Depreciação           -        -     (700)          -             -                 -
+(-) Prov. Desvalorização       2.034         -       995                                                           -             -        -                    17.684
+Saldo Final                               (264)                 912           796             3.228
+                                             -        -                                                            -          585         2.377                 76.765
+Em 31/12/2022                           2.085     5.667                                                                                                        (59.081)
+Cus to                                                                                                                                                         17.684
+Dep.Acumulada              2.034         12.905    38.708        3.905         1.468           7.421               -          844         9.480
+Valor Líquido Contábil         -        (10.820)  (33.041)      (2.993)         (672)         (4.193)                                                               723
+                                                                                796           3.228                -  (259)               (7.103)              (25.001)
+(+) Adições                2.034         2.085     5.667          912
+(-) Baixas                                                                         -             502               -          585         2.377                    (213)
+(+/-) Transferências (a)       -              -       190           31        (1.205)         (1.007)                                                              (751)
+(-) Depreciação                -              -   (14.865)      (2.120)                                            -             -        -                     23.153
+(+) Baixas da Depreciação      -              -                                    -            (502)
+(-) Prov. Desvalorização       -           (249)     (288)          75             -           3.976               -  (844)               (4.960)                     -
+Saldo Final                    -              -         -            -           499                                                                           15.595
+                               -              -                  1.268             -               -               -             -        -
+Em 31/12/2023              2.034         1.836     13.821            -            90          6.197                                                             52.487
+Cus to                                                  -         166                                              -             -        -                    (36.892)
+Dep.Acumulada                                                                                                                                                  15.595
+Valor Líquido Contábil                             4.525                                                           -          259         3.330
+
+                                                                                                                   -             -        -
+
+                                                                                                                   -             -        747
+
+                           2.034        12.905    24.033        1.816         263             6.916                -             -        4.520
+
+                           -            (11.069)  (19.508)      (1.650)       (173)           (719)                -             -        (3.773)
+
+                           2.034        1.836     4.525         166           90              6.197                -             -        747
+Embpar Participações S.A.
+
+(*) Devido à existência de maquinário desativado a controlada Battistella Indústria e Comércio Ltda.
+elaborou estudos com base em suas análises dos fluxos de caixa, de acordo com o pronunciamento contábil
+CPC 01 (R1) - Redução ao Valor Recuperável de Ativos. Em 2020 foi feita uma nova avaliação e concluiu-
+se pela necessidade de reversão do valor da provisão para impairment de R$ 155. Em 2021 foi realizada
+constituição de R$ 6.
+
+Os valores do ativo imobilizado dados em garantia estão divulgados na nota explicativa 14.
+
+12 Propriedades para investimentos  31/12/2023        31/12/2022
+
+    Saldo inicial                   Terrenos e imóveis
+    Adição de Investimentos
+    Adições (Baixas) Valor Justo    10.160               9.783
+    Saldo final ajustado                    -               377
+
+    Custo                           26.540              26.540
+    Valor Justo                     36.700              36.700
+
+                                    10.160              10.160
+                                    26.540              26.540
+
+O valor do imóvel para 31 de dezembro de 2023 está demonstrado na tabela abaixo:
+
+Descrição                           Valor contábil     Ajuste ao                   Total
+Imóvel JASPE (Itapoá)                                 valor justo
+                                              10.160                              36.700
+                                              10.160     26.540                   36.700
+                                                         26.540
+
+Para elaboração do laudo utilizado para cálculo do valor justo dos imóveis a empresa especializada utilizou
+o método comparativo direto, auferindo o valor de venda aplicável ao terreno por comparação de suas
+características com amostras semelhantes, através da homogeneização dos dados pesquisados. A empresa
+especializada também realizou ampla pesquisa junto ao mercado imobiliário, através de contatos com
+corretores, imobiliárias atuantes, proprietários e pessoas afins, identificando elementos comparativos
+válidos.
+
+A análise resultou numa faixa de valores, que, aplicada à área dos imóveis conduz ao valor de venda médio.
+
+Para os imóveis avaliados, considerou-se, como premissa, para efeito de avaliação, o bem livre de hipotecas,
+arrestos, usufrutos, penhores, passivos ambientais ou quaisquer ônus ou problemas que prejudiquem o seu
+bom uso ou comercialização.
+
+Em 2021 a Companhia realizou a contratação de um especialista para avaliar a valor justo dos imóveis os
+quais apresentaram variações em relação ao valor registrado.
+A Companhia possuía um imóvel na cidade de Tubarão/SC, classificado como propriedade para
+investimento, no mês de junho de 2021 realizou a venda para a empresa Fruts Indústria de Concentrados da
+Amazônia Ltda no valor de R$ 7.400.
+Embpar Participações S.A.
+
+No mês de agosto de 2021, a Companhia vendeu um imóvel na cidade de Lages/SC, classificado como
+propriedade para investimento, para a empresa Zapellini Reflorestamento Ltda no valor de R$ 8.000.
+
+A Companhia realizou uma permuta do imóvel de Lages/SC matrícula 26.651 para um imóvel em Itapoá/SC
+conforme contrato firmado em 04 de janeiro de 2022 com a IPA Participações S/A pelo mesmo valor
+contábil registrado R$ 24.543.
+
+No mês de junho de 2022, a Companhia realizou a contratação de um especialista para avaliar a valor justo
+do imóvel de Itapoá, o qual apresentou variação em relação ao valor registrado, o que resultou em uma
+avaliação de mercado de R$ 9.783, gerando a diferença entre valor original e valor justo de R$ 6.882 e perda
+no valor total do imóvel de R$ 14.760.
+
+Ainda no mês de junho de 2022, foi realizado um contrato de cessão transferindo este imóvel de Itapoá/SC
+da Cotrasa Veículos e Serviços para a controladora Embpar Participações S/A através de redução de capital,
+na sequência ainda no mês de junho de 2022, a controladora Embpar Participações transferiu este imóvel
+de Itapoá/SC através de Aporte de Capital para a empresa Jaspe Imóveis S/A.
+
+No mês de dezembro de 2022 foi realizado um aditivo de contrato de permuta onde a IPA Participações
+substitui os direitos possessórios do imóvel de Itapoá por outro na mesma cidade com registro de matrícula
+48.185, neste mesmo aditivo a Companhia incluiu o imóvel de Quatro Barras matrículas 12.922 e 12.923
+como complemento de permuta.
+
+Ainda no mês de dezembro de 2022, a Companhia realizou a contratação de um especialista para avaliar a
+valor justo do imóvel de Itapoá, o qual apresentou variação em relação ao valor registrado, o que resultou
+em uma avaliação de mercado de R$ 36.700, gerando a diferença entre valor original e valor justo de R$
+26.540 resultando em ganho no valor total do imóvel.
+
+13 Fornecedores                  Controladora      Consolidado
+
+    Mercado interno         31/12/2023 31/12/2022  31/12/2023 31/12/2022
+    AVP - fornecedores
+                                 12            -   131  48.322
+    Passivo circulante
+    Passivo não circulante       -             -   (1)          (25)
+
+                                 12            -   130  48.297
+
+                                 12            -   130  48.297
+
+                                 -             -   -            -
+
+14 Empréstimos e financiamentos
+Embpar Participações S.A.
+
+                Descrição                                      Taxa de Juros Anual                    Vencimento Final         Consolidado
+
+Moeda Nacional                          Moeda        Indexador             Modalidade                                   31/12/2023 31/12/2022
+Financiamentos
+Banco ABC Brasil S/A                     R$                 4,00%     CDI  Capital de Giro            28.03.2023               -    10.013
+Banco Itaú S/A                           R$          De 2,29% a 9,9%                                  16/09/2024
+Banco Itaú S.A.                         USD                           CDI  Capital de Giro            19/11/2025               -            4.936
+Banco Caixa Econômica Federal            R$                 2,29%                                     30/09/2025
+Banco Volvo                                                 2,06%          Capital de Giro                                     -    58.337
+                                         R$                                                           26/08/2025
+                                                          10,9% aa    CDI  Capital de Giro                                     -            6.887
+
+                                                                      CDI Cédula de Crédito Bancário                           617          1.816
+
+                                                                                                                               617  81.988
+
+TOTAL EMPRÉSTIMOS                                                                                                              617  81.988
+Circulante
+Não Circulante                                                                                                                 416  58.889
+
+O montante apresenta a seguinte composição de vencimento:                                                                      201  23.099
+
+2023   31/12/2023                              31/12/2022
+2024                -                               58.889
+2025                                                12.901
+Total           416                                 10.198
+                201                                 81.988
+                617
+
+As garantias reais sobre as operações de empréstimos são conforme quadro abaixo:
+
+                  Empresa               Instituição  Vcto Inicial Prazo Negociado Carência Valor                    Garantia
+Battistella Indústria e Comércio Ltda.                                                                            Aval Embpar
+                                        Volvo        Ago/2020  60 meses    0        R$ 1.595
+
+Abaixo, demonstramos o quadro de movimentação dos empréstimos:
+Embpar Participações S.A.
+
+Saldo em 31/12/2020                                   Consolidado
+Captações                                                            29.666
+Juros e atualizações                                                 45.882
+(-) Pagamento do principal                                            2.063
+(-) Pagamento de juros
+(-) Variação Cambial                                               (18.266)
+Saldo em 31/12/2021                                                 (3.557)
+Captações                                                              (264)
+Juros e atualizações                                                 55.524
+(-) Pagamento do principal                                           39.846
+(-) Pagamento de juros                                                5.733
+(+) Variação Cambial
+Saldo em 31/12/2022                                                (15.802)
+Captações                                                           (3.747)
+Juros e atualizações                                                     434
+(-) Pagamento do principal                                           81.988
+(-) Pagamento de juros                                                       -
+(-) Variação Cambial                                                     676
+Baixa saldo controlada Cotrasa
+Saldo em 31/12/2023                                                (14.836)
+                                                                    (1.734)
+                                                                    (1.194)
+
+                                                                   (64.283)
+                                                                         617
+
+Não existem cláusulas contratuais restritivas incluindo covenants ou outras obrigações para os contratos
+relativos aos empréstimos apresentados anteriormente.
+
+15 Instrumentos financeiros derivativos
+
+ No 4° trimestre de 2021 a Companhia efetuou a contratação de capital de giro em moeda estrangeira e
+ visando proteger a variação cambial futura efetuou a trava com a contratação de operações de swap,
+ trocando as oscilações na taxa de câmbio pelo pagamento em CDI mais uma taxa fixa.
+
+Produto Vencimento Valor da                 Recebido     A pagar                  Valor Base Valor Base Variação Variação
+                             Operação US D                                      (Recebido) R$ (A Pagar) R$ 31/12/2021 31/12/2020
+
+Swap 19/11/2025  3.650 USD + 3,6815% 100% CDI + 3,2116%                         20.407  20.608  202        -
+
+No 4º trimestre de 2022 a Companhia efetuou uma nova contratação de capital de giro em moeda estrangeira
+também visando proteger a variação cambial futura predeterminou uma taxa fixa.
+
+Produto Vencimento Valor da                 Re ce bido   Taxa futura            Valor Base Valor Base Variação Variação
+                              Operação EUR  EUR + 6,80%     5,70%
+                                                                                (Recebido) R$ (A Pagar) R$ 31/12/2022 31/12/2021
+
+NDF 24/04/2023   5.357                                                          29.401  29.401       -301                         -
+
+No mês de abril de 2023 o empréstimo EUR+6,80% foi liquidado de acordo com o prazo acordado e valores
+atualizados com a cotação da data de quitação.
+Embpar Participações S.A.
+
+16 Adiantamentos de clientes e credores diversos
+
+                           Controladora                           Consolidado
+
+                           31/12/2023 31/12/2022                  31/12/2023 31/12/2022
+
+Adiantamentos de clientes           -                          -  16           2.113
+Credores diversos (a)
+                           1.739                      2.641       1.885        3.040
+Passivo circulante
+Passivo não circulante     1.739                      2.641       1.901        5.153
+
+                           912                        912         1.074        3.310
+
+                           827                        1.729       827          1.843
+
+       (a) O saldo de Credores Diversos é composto, no Consolidado, principalmente por:
+
+        Saldo a pagar, pela controladora, para a empresa Cocamar Máquinas, no montante de R$ 1.729,
+            referente a aquisição de créditos de ICMS.
+
+        Saldo a pagar, pela controlada Battistella Indústria e Comércio, para a empresa Modo Battistella
+            Reflorestamento, no montante de R$ 145 (R$ 251 em 31 de dezembro de 2022), referente a saldo
+            devedor de mútuo anterior a venda.
+
+17 Provisão para riscos tributários, trabalhistas e cíveis
+
+  A Companhia e suas empresas controladas são partes em processos administrativos e judiciais de natureza
+  tributária, trabalhista e cível. Para aqueles processos nos quais as chances de não se obter êxito são maiores
+  que as chances de se obter êxito, conforme opinião corroborada junto aos consultores jurídicos da
+  Companhia, é registrada provisão em montante suficiente para cobrir perdas esperadas.
+
+As provisões constituídas e os depósitos judiciais, vinculados às mencionadas provisões para riscos
+trabalhistas e cíveis, compõem-se conforme demonstrativo a seguir:
+
+                           Provisões
+
+Controladora               31/12/2023 31/12/2022
+Tributárias
+Trabalhistas               -                          -
+Cíveis
+                           (1.324)                    (1.244)
+Depósitos judiciais
+                           -                          (83)
+
+                           (1.324)                    (1.327)
+
+                           703                        703
+
+                           Provisões
+
+Consolidado                31/12/2023 31/12/2022
+Tributárias
+Trabalhistas               -                          (85)
+Cíveis
+Total                      (1.324)                    (1.244)
+Depósitos judiciais
+                           (912)                      (2.492)
+
+                           (2.236)                    (3.821)
+
+                           1.415                      1.592
+
+Movimentação das contingências e depósitos judiciais
+Embpar Participações S.A.
+
+Contingências        31/12/2021 Adições Reversão       31/12/2022      Adições Reversão     31/12/2023
+                                                                    -                                    -
+Controladora         3.836      - (3.836)                                     -          -
+Tributárias                                                   1.244                                1.325
+Trabalhistas               -    1.244         -                   83          81         -               -
+Cíveis
+Saldo                      -    83            -               1.327               (83)             1.325
+
+Depósitos judiciais  3.836      1.327         -                               -          -
+
+                           703  -             -        703                    -          -  703
+
+Consolidado          31/12/2021 Adições Reversão       31/12/2022      Adições Reversão     31/12/2023
+Tributárias                                                       85                                     -
+Trabalhistas (a)     3.836      - (3.751)                                     -   (85)
+Cíveis                                                        1.244                                1.325
+Saldo                      302  942           -               2.492           81         -           911
+Depósitos judiciais                                           3.821
+                     2.436      56            -               1.592           - (1.581)            2.236
+                                                                                                   1.592
+                     6.574      998 (3.751)                                   81 (1.666)
+
+                           858  734           734
+
+    (a) As ações trabalhistas têm caráter de indenizações, horas extras, equiparação e outros.
+
+A Companhia e suas controladas estão envolvidas em outros processos tributários, cíveis e trabalhistas,
+surgidos no curso normal dos seus negócios, cujos riscos de perda relacionados foram considerados como
+possível na opinião de seus assessores legais, para os quais nenhuma provisão para perdas foi constituída,
+de acordo com as práticas contábeis adotadas no Brasil. O valor total de tais processos, em 31 de dezembro
+de 2023 é: (i) tributário: R$ 2.529 (R$ 2.562 em 31 de dezembro de 2022), (ii) cíveis: R$ 3.336 (R$ 2.525
+em 31 de dezembro de 2022) e (iii) trabalhistas: R$ 9 (R$ 23 em 31 de dezembro de 2022).
+
+18 Parcelamento especial e programas de recuperação fiscal – REFIS
+
+                                Controladora           Consolidado
+
+Parcelamento                    31/12/2023 31/12/2022  31/12/2023 31/12/2022
+REFIS
+                                1.659         1.832                    1.659      1.832
+Circulante                      1.659         1.832                    1.659      1.832
+Não Circulante
+                                  359           310                      359        310
+                                1.300         1.522                    1.300      1.522
+
+A controladora aderiu ao REFIS Reabertura Lei 11.941/2009, onde estão incorporadas dívidas federais e
+previdenciárias.
+Embpar Participações S.A.
+
+19 Obrigações tributárias
+
+                             Controladora                Consolidado
+
+                             31/12/2023 31/12/2022       31/12/2023 31/12/2022
+
+Impostos retidos na fonte             1         1               21    582
+IRPJ e CSLL
+PIS e COFINS                          -         15              -     1.576
+ICMS e IPI
+ISS                                   1         1               54    311
+Parcelamentos federais
+Parcelamentos estaduais (a)           -         -               -         15
+Parcelamentos municipais
+                                      44        -               44    212
+Passivo circulante
+Passivo não circulante                76        179             210   2.081
+
+                                      -         -               192   483
+
+                                      -         -               -         42
+
+                                      122       196             521   5.302
+
+                                      62        110             406   3.258
+
+                                      60        86              115   2.044
+
+20 Obrigações sociais e trabalhistas
+
+                                           Controladora              Consolidado
+
+                                      31/12/2023 31/12/2022     31/12/2023 31/12/2022
+
+INSS                                       -             -            36          1.033
+FGTS
+Contribuição Sindical                      -             -            10          306
+Ordenados, férias, 13° e encargos
+Parcelamento Obrigações sociais (a)        -             -            -           53
+
+Passivo circulante                         -             -           228          5.151
+Passivo não circulante
+                                           253           1.277       258          4.381
+
+                                           253           1.277       532          10.924
+
+                                           55            1.277       334          9.957
+
+                                           198           -           198          967
+
+a) Refere-se a parcelamentos de INSS parte empresa, ordinário e simplificado. O saldo da
+    controladora diminui consideravelmente devido ao parcelamento realizado através do QuitaPGFN
+    no mês de dezembro de 2022, onde foi possível liquidar dívidas que estavam sendo discutidas
+    judicialmente com 30% de entrada e o restante com prejuízos fiscais e base negativa.
+
+21 Patrimônio líquido
+
+a. Capital social
+
+O capital social em 31 de dezembro de 2023, no montante de R$ 33.660.118,54 (trinta e três milhões,
+seiscentos e sessenta mil, cento e dezoito reais e cinquenta centavos), subscrito e integralizado, é
+composto de 14.860.568 ações ordinárias.
+
+b. Dividendos
+
+Os dividendos obrigatórios são calculados com base no percentual de 25% sobre o lucro líquido, após
+a compensação de prejuízos acumulados e a constituição da reserva legal.
+  Embpar Participações S.A.
+
+        A Companhia provisionou, em 31 de dezembro de 2021, o montante de R$ 9.809 referente aos
+        dividendos mínimos obrigatórios, conforme o previsto em Estatuto Social.
+
+        Em maio de 2022, a Companhia pagou dividendos no montante de R$ 26.581. Em setembro de 2022,
+        a Companhia pagou dividendos no montante de R$ 257.
+
+        Em 31 de dezembro de 2022, a Companhia provisionou o montante de R$ 18.462 dividendos mínimos
+        obrigatórios, conforme o previsto em Estatuto Social.
+
+        Em 31 de dezembro de 2023, a Companhia provisionou obteve o lucro de R$ 15.553.782,04,
+        distribuindo desta forma, 5% para reserva legal, o que equivale a R$ 777.689,10, distribuiu ainda, 25%
+        como dividendos obrigatórios, equivalente a R$ 3.694.023,23. A Companhia optou ou distribuir o
+        restante do seu lucro e complementou com saldo de reservas de lucros a realizar o montante R$
+        35.305.976,77, totalizando distribuição de R$ 39.000.000,00.
+
+        c. Reserva legal
+
+        A Reserva legal é constituída na proporção de 5% do lucro do exercício e limitada a 20% do Capital
+        Social ou, quando acrescido das Reservas de Capital limitado a 30% do Capital Social.
+
+        d. Ajuste de avaliação patrimonial
+
+        O valor classificado em ajuste de avaliação patrimonial refere-se ao registro inicial do valor justo das
+        propriedades para investimento conforme descrito no CPC 28 / IAS 40.
+
+22 Gestão de risco financeiro
+
+        Fatores de risco financeiro
+
+        As atividades da Companhia a expõem a diversos riscos financeiros: risco de mercado, risco de crédito,
+        risco de liquidez e risco cambial. O programa de gestão de risco da Companhia se concentra na
+        imprevisibilidade dos mercados financeiros e busca minimizar potenciais efeitos adversos no
+        desempenho financeiro da Companhia.
+
+       22.1 Gestão do risco de capital
+
+        A Companhia administra seu capital para assegurar que as empresas controladas possam continuar com
+        suas atividades normais, ao mesmo tempo em que maximizam o retorno a todas as partes interessadas
+        ou envolvidas em suas operações, por meio da otimização do saldo das dívidas e do patrimônio.
+
+        A estrutura de capital da Companhia é formada pelo endividamento líquido (empréstimos detalhados
+        na nota explicativa 15, deduzidos pelo caixa e equivalentes de caixa e títulos e valores mobiliários), e
+        pelo patrimônio líquido da Companhia.
+
+        A Companhia revisa periodicamente a sua estrutura de capital.
+
+        Endividamento
+Embpar Participações S.A.
+
+O endividamento no final do período de relatório é o seguinte:
+
+                                   Controladora                          Consolidado
+
+                                   31/12/2023  31/12/2022                31/12/2023  31/12/2022
+
+Dívida (a)                         -                            -            617      54.834
+Financ. por arrendamento - CPC 06
+Caixa e equivalentes de caixa      -                            -            -        7.722
+Dívida líquida
+Patrimônio líquido                 (4.644)                      -        (6.896)      (45.797)
+
+                                   (4.644)                      -        (6.279)      16.759
+
+                                   80.079                       114.865  80.079       114.865
+
+(a) A dívida é definida como o total de empréstimos de curto e longo prazo.
+
+22.2 Risco de mercado
+
+O risco associado é oriundo da possibilidade de a Companhia incorrer em perdas por causa de flutuações
+nas taxas de juros que aumentem as despesas financeiras relativas a empréstimos e financiamentos captados
+no mercado.
+
+A Companhia monitora continuamente as taxas de juros de mercado com o objetivo de avaliar a eventual
+necessidade de contratação de operações para proteger-se contra o risco de volatilidade dessas taxas.
+
+22.3 Risco de crédito
+
+A Companhia e suas controladas estão sujeitas a riscos de crédito em suas contas a receber de clientes.
+
+As contas a receber de clientes estão compostas por um grande número de clientes em diferentes segmentos
+e áreas geográficas. Uma avaliação contínua do crédito é realizada na condição financeira dos clientes.
+
+Os procedimentos adotados para minimizar os riscos comerciais incluem a seletividade dos clientes,
+mediante adequada análise de crédito, estabelecimento de limites de venda e prazos curtos de vencimento
+dos títulos. As perdas com estes devedores são provisionadas.
+
+22.4 Risco de liquidez
+
+A Companhia gerencia o risco de liquidez através do monitoramento contínuo dos fluxos de caixa previstos
+e reais, e pela combinação dos perfis de vencimento dos ativos e passivos financeiros.
+
+Análise dos vencimentos
+As tabelas a seguir mostram em detalhes o prazo de vencimento contratual restante dos passivos financeiros
+não derivativos da Companhia e os prazos de amortização contratuais. As tabelas foram elaboradas de
+acordo com os fluxos de caixa não descontados dos passivos financeiros com base na data mais próxima em
+que a Companhia deve quitar as respectivas obrigações. As tabelas incluem os fluxos de caixa dos juros que
+serão auferidos neste período e do principal. Na medida em que os fluxos de juros são pós-fixados, o valor
+não descontado foi obtido com base nas curvas de juros no encerramento do exercício. O vencimento
+contratual baseia-se na data mais recente em que a Companhia deve quitar as respectivas obrigações.
+Embpar Participações S.A.
+
+Passivo                   Menos de De um a      De três  De um a     Total
+Consolidado                          três      meses a    cinco
+                           um mês              um ano     anos
+                                     meses
+
+31 de dezembro de 2023     84              12  22                 -  118
+Fornecedores
+Empréstimos (*)            33              86  297       201         617
+
+                           117             98  319       201         735
+
+31 de dezembro de 2022     29.705    12.745        184          - 48.297
+Fornecedores                4.907     9.814    44.168    23.099 81.988
+Empréstimos (*)
+Instrumentos financeiros          -         -   2.677           - 2.677
+derivativos
+Arrendamento Mercantil         548    1.096     4.930     2.434 9.008
+                           35.160    23.655    51.959    25.533 141.970
+
+(*) Empréstimos contempla os saldos de: Empréstimos, financiamentos, derivativos
+
+22.5 Risco Cambial
+
+Decorre da possibilidade de oscilações das taxas de câmbio das moedas estrangeiras utilizadas pela
+Companhia para os valores a pagar e a receber em moedas estrangeiras.
+22.6 Derivativos e Riscos Associados
+
+A Companhia possuí operações com características de instrumentos financeiros derivativos na forma
+definida pela deliberação CVM nº 604 de 19 de novembro de 2009.
+
+Análise de sensibilidade dos Instrumentos Financeiros
+
+A análise de sensibilidade foi determinada com base na exposição às taxas de juros dos instrumentos
+financeiros derivativos e não derivativos no final do período de relatório. Para os passivos com taxas pós-
+fixadas, a análise é preparada assumindo que o valor do passivo em aberto no final do período de relatório
+esteve em aberto durante todo o exercício. Um aumento ou uma redução de 10% é utilizado para apresentar
+internamente os riscos de taxa de juros ao pessoal-chave da Administração e corresponde à avaliação da
+Administração das possíveis mudanças nas taxas de juros.
+
+A Companhia avalia seus instrumentos financeiros considerando os possíveis efeitos no resultado e
+patrimônio líquido frente aos riscos avaliados pela Administração da Companhia na data das Demonstrações
+Financeiras, conforme sugerido pelo CPC 48 e IFRS 9.
+
+     Análise de Sensibilidade de Variações nas Taxas de Juros variáveis
+
+Apresentamos a seguir, quadro demonstrativo de análise de sensibilidade dos instrumentos financeiros,
+realizado com base no relatório de acompanhamento de pesquisa de mercado FOCUS, onde descreve os
+Embpar Participações S.A.
+
+riscos que podem gerar prejuízos materiais para a Companhia, com cenário mais provável (Cenário I),
+segundo avaliação efetuada pela Administração, considerando o período até o término das operações.
+
+Adicionalmente, dois outros cenários são demonstrados a fim de apresentar 25% e 50% de deterioração na
+variável de risco considerada, respectivamente (Cenários II e III):
+
+Risco             Instrumento/operação                           Cenário I          Cenário II                  Cenário III
+                                                                                                        80.378                      96.177
+De taxa de juros  Empréstimos - moeda nacional CDI                          66.776
+
+Ganho (perda) dos cenários no resultado e no patrimônio líquido
+
+       Análise de Sensibilidade da Exposição Cambial
+
+Apresentamos a seguir, quadro demonstrativo de análise de sensibilidade de contas a receber de clientes –
+mercado estrangeiro, da controlada Battistella Indústria e Comércio Ltda, onde descreve os riscos que
+podem gerar prejuízos materiais para a Companhia, com cenário mais provável (Cenário I), segundo
+avaliação efetuada pela Administração, considerando o período até o término das operações.
+
+Risco             Instrumento/operação                                              Cenário I   Cenário II      Cenário III
+                                                                                           586          440              293
+De taxa cambial   Contas a Receber de Clientes
+                                                                                                      (147)            (147)
+Ganho (perda) dos cenários no resultado e no patrimônio líquido
+
+22.7 Instrumentos financeiros, por categoria
+
+23 Imposto de Renda e Contribuição Social
+
+   DIFERIDOS
+Embpar Participações S.A.
+
+Composição e movimentação dos saldos de imposto de renda e contribuição social diferidos:
+
+                          Ativo                                         Consolidado
+
+                                                                        Embpar Adm.e
+
+                                                        Battistella     Partic            Total
+                                                                                               12.801
+                                                        Ind.e Comércio (controladora)              277
+                                                                                                       -
+             Saldo em 31/12/2021                        12.801                         -       13.078
+                                                                                                       -
+Constituição (Realização) de imposto diferido sobre os  277                            -               -
+reflexos dos ajustes ao CPC 47 e 48                                                            (6.175)
+                                                                                                 6.903
+Constituição (Realização) de imposto diferido sobre os               -                 -
+arrendamentos (CPC 06)
+
+             Saldo em 31/12/2022                        13.078                         -
+
+Constituição (Realização) de imposto diferido sobre os                                 -
+reflexos dos ajustes ao CPC 47 e 48
+
+Constituição (Realização) de imposto diferido sobre os               -                 -
+arrendamentos (CPC 06)
+
+Constituição (Realização) de imposto diferido sobre os  (6.175)                        -
+prejuízos fiscais e bases negativas (a)
+
+             Saldo em 31/12/2023                        6.903                          -
+
+(a) A companhia registrou, em 31 de dezembro de 2021, os impostos diferidos sobre os prejuízos fiscais
+de suas controladas, de acordo com as premissas do CPC 32 – Tributos sobre o Lucro. A Companhia possui
+projeções econômicas-financeiras que demonstram as expectativas de lucros futuros que subsidiam a
+contabilização dos impostos diferidos sobre prejuízos fiscais e base de cálculo negativa. Abaixo a estimativa
+de utilização do valor registrado.
+
+Ano          Prev. Util.
+
+       2022   5.633
+       2023   2.564
+       2024   2.364
+       2025   2.617
+       2026   2.833
+
+Totais       16.011
+
+Em 30 de junho de 2022, foi reconhecido os impostos diferidos no montante de R$ 7.358 na controlada
+Cotrasa Veículos e Serviços Ltda conforme a transferência do imóvel de Itapoá/SC para a controladora
+Embpar Participações S/A e posterior transferência via aumento de capital para a empresa Jaspe Imóveis
+S/A.
+
+Em 31 de dezembro de 2023, os prejuízos fiscais e bases negativas de contribuição social consolidados
+somam, R$ 235.087 e R$ 273.657, respectivamente. Os prejuízos fiscais e bases negativas de contribuição
+social da Controladora somam R$ 118.374 e 144.297, respectivamente. Os prejuízos fiscais e bases
+negativas não expiram, conforme legislação tributária brasileira.
+Embpar Participações S.A.
+
+                              Passivo                           Consolidado
+
+                     Saldo em 31/12/2021                                                      Embpar Adm.e
+Constituição (Realização) de Imposto diferido
+referente avaliação do valor justo das propriedades          Battistella Jaspe Imóveis        Partic
+
+                     Saldo em 31/12/2022                     Ind.e Comércio   S/A             (controladora)     Total
+Constituição (Realização) de Imposto diferido                                                                             -
+referente avaliação do valor justo das propriedades                        -           -                      -
+para investimento                                                                                                         -
+                                                                                       -                      -
+                     Saldo em 31/12/2023                                                                                  -
+                                                                                                              -           -
+
+                                                                           -           -                      -
+
+                                                                                       9.023                  - 9.023
+
+                                                                           -           9.023                  - 9.023
+
+Reconciliação da alíquota efetiva do imposto de renda e contribuição social corrente e diferido.
+
+                                                             31/12/2023                       31/12/2022
+
+                                                             Controladora Consolidado  Controladora    Consolidado
+
+Resultado antes do IRPJ e da CSLL das operações continuadas  15.561           23.020          23.530             36.522
+
+Alíquiota nominal                                            34%              34%             34%                34%
+
+Imposto de Renda e Contribuição Social à alíquota nominal    (5.291)          (7.827)         (8.000)            (12.417)
+
+Ajustes de impostos por:                                     17.602               -           24.726                  -
+Equivalência Patrimonial                                          81              808             -                1.602
+Provisões não dedutíveis                                         -                -               -
+Ajuste a valor presente - CPC 06                                 -                -               -                   551
+Ganhos avaliação a valor justo                                   -            12.000              -               (6.881)
+Outros efeitos líquidos                                                       12.808                               2.289
+                                                             17.683            4.981          24.726              (2.439)
+Imposto de renda e contribuição social                           -                                -              (14.856)
+
+ Corrente                                                               8     (4.981)             -              (14.856)
+ Diferido                                                                                         -                1.852
+Receita (Despesas) contabilizadas no resultado               -                2.485               -
+Alíquota efetiva                                                                                   0%            (13.004)
+                                                                        8     (2.496)                                -36%
+
+                                                                0%            -11%
+
+24 Receitas operacionais líquidas
+
+                                                           Consolidado
+
+                                        31/12/2023           31/12/2022
+
+Receita operacional bruta                       468.656      1.163.713
+Vendas                                           28.976          36.561
+Prestação de serviços                              7.650         20.650
+Outras receitas (a)
+                                                505.282      1.220.924
+Deduções sobre vendas/serviços
+Impostos sobre vendas/serviços                  (44.650)     (116.923)
+Devoluções e abatimentos                         (3.162)      (17.471)
+
+                                                (47.812)     (134.394)
+
+Receita operacional líquida                     457.470      1.086.530
+Embpar Participações S.A.
+
+ (a) Referem-se a receita de locação de imóveis e venda de resíduos do processo de beneficiamento de
+        madeira.
+
+25 Informação sobre a natureza das despesas reconhecidas na demonstração do resultado
+
+A Companhia apresentou a demonstração do resultado utilizando uma classificação das despesas baseada
+na sua função. As informações referentes à natureza dessas despesas reconhecidas na demonstração do
+resultado, é apresentada a seguir:
+
+                                                     Consolidado
+
+                                                     31/12/2023  31/12/2022
+
+Custos variáveis (matérias primas e materiais        377.147      902.556
+de consumo)
+Alugueis                                                 223           285
+Depreciação, amortização, exaustão                    4.405         6.592
+Despesas de pessoal                                  26.546        41.576
+Despesas tributárias                                  1.302
+Fretes e carretos                                    15.849            703
+Honorários assessores jurídicos e terceiros           5.311        44.196
+Outros                                               10.311
+                                                                    8.014
+                                                                   14.545
+
+Total                                                441.094     1.018.467
+
+                                                     Consolidado
+
+Classificados como:                                  31/12/2023  31/12/2022
+
+Custo dos serviços prestados e produtos              377.147       902.556
+vendidos
+Despesas comerciais                                   16.788         59.813
+Despesas gerais e administrativas                     47.159         56.098
+Total de despesas                                    441.094     1.018.467
+
+26 Outras receitas e despesas operacionais
+
+                                                     Controladora            Consolidado
+
+                                                     31/12/2023 31/12/2022 31/12/2023 31/12/2022
+
+Provisão/Reversão p/ contingências                            3   2.508       2.597     4.497
+Resultado baixa e/ou alienação do ativo imob/invest                           9.188     4.645
+Recuperação de custos e despesas (a)                 -             -
+Receitas com locação                                                             949       758
+Ganhos (Perdas) extraordinárias (b()a)               -             -             -         242
+Ganho avaliacao a valor justo                                                (1.716)    7.330
+Outras receitas e (despesas) operacionais            -             -             -     26.540
+Total                                                                             22  (14.650)
+                                                              2       11     11.040    29.362
+
+                                                     -             -
+
+                                                        31         -
+
+                                                        36        2.519
+     Embpar Participações S.A.
+
+27 Resultado financeiro                        Controladora           Consolidado
+
+   Receitas Financeiras                        31/12/2023 31/12/2022  31/12/2023          31/12/2022
+                                                                                  -               782
+   Correção monetária (a)                      -             -
+   Variação cambial ativa
+   Juros ativos                                -             -        5.791               14.419
+   Juros s/operações de mútuos
+   Rendimento de aplicações financeiras        185           109      651                 275
+   Descontos obtidos
+   Ajuste a valor presente - CPC 06            -             -        -                   144
+   Total
+                                               -             -        3.321               3.883
+                                                                          61                186
+                                               -             -            19                  41
+
+                                               -             -
+
+                                               185           109      9.843               19.730
+
+(a)  Refere-se a atualização dos créditos extemporâneos de PIS e COFINS dos anos de 2003 a 2014 em
+
+     virtude do Trânsito em Julgado da ação no Supremo Tribunal de Justiça, reconhecidos na Battistella
+
+     Indústria e Comércio Ltda.
+
+     Despesas financeiras                      Controladora           Consolidado
+
+                                               31/12/2023 31/12/2022 31/12/2023 31/12/2022
+
+     Variação cambial passiva                      -         -        (9.753)             (20.859)
+     Juros sobre empréstimos e financiamentos      -                                       (3.722)
+     Juros passivos sobre parcelamentos         (79)         -        (2.391)              (1.612)
+     IOF                                           -                                          (394)
+     Juros de mora                              (39)         -        (849)                   (417)
+     Juros de mútuos                               -                                          (144)
+     Despesas bancárias                            -         -        (79)                    (280)
+     Descontos concedidos                          -                                          (459)
+     Ajuste valor presente - CPC 06                -         -        (117)                   (709)
+     Outras despesas financeiras                   -                                           (24)
+                                                             -        (1)
+     Total                                     (118)                                      (28.620)
+                                                             -        (149)
+
+                                                             -        (578)
+
+                                                             -        (272)
+
+                                                             -        (43)
+
+                                                             -        (14.232)
+
+     Variação cambial líquida                  Controladora           Consolidado
+
+     Variação cambial Ativa                    31/12/2023 31/12/2022 31/12/2023 31/12/2022
+     Variação cambial Passiva
+     Total                                            -           -   5.791               14.418
+
+                                                      -           -   (9.753)             (20.859)
+
+                                                      -           -   (3.962)             (6.441)
+
+28 Informações por segmento
+
+  Os segmentos e produtos estabelecidos pela Companhia são:
+
+       (a) Florestal - Industrialização e comércio de madeiras e seus derivados;
+       (b) Administração de imóveis – Gestão e administração da propriedade imobiliária.
+Embpar Participações S.A.               Florestal         Jaspe Imóveis     Outros não alocados  Combinado   Eliminações  Consolidado
+                                                                               aos segmentos
+                            31/12/2023           26.374
+                                                 21.356        10            7.329                33.713      (1.445)      32.268
+Ativo Circulante                                 (2.766)  36.700            82.722               140.778     (71.483)      69.295
+Ativo Não Circulante                             (1.168)                    (6.263)                                        (7.584)
+Passivo Circulante                                            -             (3.709)                (9.029)     1.445      (13.900)
+Passivo Não Circulante                           95.529   (9.023)                                (13.900)         -
+                                                (78.941)
+Receita Líquida                                  16.588   -                 -                     95.529          -        93.935
+Custo dos Serviços Prestados                    (14.386)                                         (78.941)         -       (75.067)
+Lucro Bruto                                               -                 -                     16.588          -
+Despesas operacionais                                -                                                            -        (7.132)
+Equivalencia Patrimonial                         (2.063)  -                 -                     (7.132)    (17.602)          -
+Resultado financeiro                             (1.557)                                          17.602      19.020
+Imposto de renda e contribuição social           (1.418)  -                 7.254                 (3.899)         -        15.121
+Lucro (prejuízo) líquido do exercício                                                             (1.557)      1.418       (1.557)
+                                                          -                 17.602                21.602                   23.020
+                            31/12/2023
+                                                          -                 (1.836)
+Ativo Circulante
+Ativo Não Circulante                                      -
+Passivo Circulante
+Passivo Não Circulante                                    -                 23.020
+
+Receita Líquida                         Florestal         Veículos Pesados  Outros não alocados  Combinado   Eliminações  Consolidado
+Custo dos Serviços Prestados                                                   aos segmentos
+Lucro Bruto                                      81.270
+Despesas operacionais                            31.248    91.770            21.670               194.647    (21.607)     173.040
+Equivalencia Patrimonial                        (39.077)   52.864            90.548               174.660    (89.572)      85.088
+Resultado financeiro                            (22.693)  (63.878)          (12.302)             (115.257)    21.607      (93.650)
+Imposto de renda e contribuição social                    (41.229)          (10.487)              (74.409)                (74.409)
+Lucro (prejuízo) líquido do exercício                                                                             -
+
+                                         183.360           759.887              -                 943.247         -        943.247
+                                        (114.085)         (672.753)             -                (786.838)        -       (786.838)
+                                                                                -                156.409          -        156.409
+                                          69.275            87.134           3.517                                -
+                                         (36.826)          (45.247)         74.172                (78.556)   (74.172)      (78.556)
+                                                                            (3.795)                74.172         -              -
+                                               -                 -              -                   (4.016)       -
+                                            3.892            (4.113)        73.894                           (74.172)        (4.016)
+                                            4.241            (4.184)                                     57                       57
+                                          40.582            33.590                               148.066
+                                                                                                                            73.894
+Embpar Participações S.A.
+
+29 Lucro (prejuízo) por ação                                                                 Consolidado
+
+     DENOMINADOR                                                          31/12/2023         Média em    31/12/2022   Média em
+     Ações ON - R$ 1                                                                         relação ao               relação ao
+     Total de ações no final do período
+     Total de ações ponderadas                                                                   total                    total
+     NUMERADOR
+     Lucro (prejuízo) de operações continuadas atribuído para classes de       14.860.568    100%         14.860.568  100%
+     ações - em R$ 1                                                           14.860.568                 14.860.568
+     Resultado de operações continuadas por ação básico e diluído
+                                                                               14.860.568                 14.860.568
+
+                                                                                     23.020                  23.518
+                                                                               0,00154907                 0,001583
+
+      30 Evento subsequente
+31 a
+
+        No dia 12 de julho de 2023, a controladora EMBPAR PARTICIPAÇÕES S.A. (“Companhia”), em
+        atendimento ao disposto no parágrafo 4º do Art. 157 da Lei nº 6.404/76 e na Instrução CVM nº 44/2021,
+        comunicou através de Fato Relevante seus acionistas, ao mercado em geral e aos demais interessados
+        que, resolveu adequar as atividades industriais reduzindo parcialmente a estrutura da sua controlada
+        Battistella Indústria e Comércio Ltda. (“BIC”), diante do seu alto volume de estoque e da recessão do
+        mercado global que atinge o mercado madeireiro.
+        Esta estratégia permitirá que a BIC continue atendendo seus clientes dentro do volume que eles estão
+        demandando.
+
+                                                                          ***
+ DECLARAÇÃO DA DIRETORIA SOBRE AS DEMONSTRAÇÕES FINANCEIRAS DE 31 DE DEZEMBRO
+                                              DE 2023 E DE 2022.
+
+Declaro, na qualidade de diretor da EMBPAR PARTICIPAÇÕES S.A., sociedade por ações com sede
+na Cidade de São José dos Pinhais, Estado do Paraná, na Alameda Bom Pastor, n°. 3.700, Barro
+Preto - CEP 83.015-140, inscrita no CNPJ sob o nº42.331.462/0001-31, que revimos, discu mos
+e concordamos com o conjunto das Demonstrações Financeiras, do exercício social encerrado
+em 31 de dezembro de 2023.
+
+Luciano Ribas Ba stella
+Diretor Presidente e Diretor de Relação com Inves dores
+
+Cris ano Locatelli
+Diretor
+DECLARAÇÃO DA DIRETORIA SOBRE O RELATÓRIO DOS AUDITORES INDEPENDENTES DE 31 DE
+DEZEMBRO DE 2023 E DE 2022.
+
+Declaro, na qualidade de Diretor da EMBPAR PARTICIPAÇÕES S.A, sociedade por ações com sede
+na Cidade de São José dos Pinhais, Estado do Paraná, na Alameda Bom Pastor, n°. 3.700, Barro
+Preto - CEP 83.015-140, inscrita no CNPJ sob o nº 42.331.462/0001-31, que revimos, discu mos
+e concordamos com as opiniões expressas no relatório dos auditores independentes referente
+às demonstrações ﬁnanceiras do exercício social encerrado em 31 de dezembro de 2023, datado
+de 20 de março de 2024.
+
+Luciano Ribas Ba stella
+Diretor Presidente e Diretor de Relação com Inves dores
+
+Cris ano Locatelli
+Diretor
+

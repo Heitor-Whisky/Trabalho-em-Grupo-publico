@@ -464,3 +464,27 @@ def test_v11_4_quality_keys_add_columns_scenarios_and_rows_without_changing_the_
     assert (folder / "qualidade" / "qualidade.json").exists() and "qualidade/qualidade.json" in result["outputs"] and result["quality_gate"]["situacao"] in ("ok", "alerta", "falha")
     assert "restricoes_gretl" not in old or True
     assert "scale_alert == 0" in (folder / "restricoes_gretl.inp").read_text("utf8")
+
+
+def test_sector_periods_and_prior_eligible_count_through_execute(formation):
+    """v12.3 sector_periods (sector by segment predominance, several periods, no row removed) and v12.2 prior_eligible_count through
+    execute(): the column prior_eligible_formations is exported only with the key and never exceeds the earlier formation dates."""
+    plain = preparation_config(formation, "formacao", output="base_sem_chaves_v12_3")
+    estimation_preparation.execute(plain)
+    base0 = tables(formation / "base_sem_chaves_v12_3")["base_principal"]
+    b_dates = sorted(base0.filter(pl.col("company_id") == "B")["formation_date"].cast(pl.Date).to_list())
+    assert len(b_dates) >= 2 and "prior_eligible_formations" not in base0.columns
+    cut = b_dates[len(b_dates) // 2 - 1]
+    periods = [dict(company_id="B", end=str(cut), sector="Alimentos", sector_evidence="segmento com mais de 50% da receita"),
+               dict(company_id="B", start=str(b_dates[len(b_dates) // 2]), sector="Energia Elétrica", sector_evidence="idem, período seguinte")]
+    keyed = preparation_config(formation, "formacao", output="base_chaves_v12_3", sector_periods=periods, prior_eligible_count=True)
+    estimation_preparation.execute(keyed)
+    base = tables(formation / "base_chaves_v12_3")["base_principal"]
+    assert base.height == base0.height
+    b = base.filter(pl.col("company_id") == "B").with_columns(pl.col("formation_date").cast(pl.Date))
+    assert set(b.filter(pl.col("formation_date") <= cut)["sector"]) == {"Alimentos"} and set(b.filter(pl.col("formation_date") > cut)["sector"]) == {"Energia Elétrica"}
+    assert set(b.filter(pl.col("formation_date") <= cut)["macro_sector"]) == {"Consumo"}
+    other = base.filter(pl.col("company_id") != "B").select("company_id", "formation_date", "sector")
+    assert other.equals(base0.filter(pl.col("company_id") != "B").select("company_id", "formation_date", "sector"))
+    counts = base.sort("company_id", "formation_date").with_columns(pl.int_range(pl.len()).over("company_id").alias("_rank"))
+    assert "prior_eligible_formations" in base.columns and (counts["prior_eligible_formations"] >= counts["_rank"]).all()

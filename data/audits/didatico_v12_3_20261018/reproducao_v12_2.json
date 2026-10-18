@@ -1,0 +1,12 @@
+{
+  "data": "2026-10-18",
+  "objetivo": "A formação e a base v12.2 se reproduzem com o código da v12.3 (opções novas desligadas).",
+  "formacao": {"config": "data/audits/formacao_v12_2_20261017/formacao_v12_2.json (saída temporária reproducao_codigo_v12_3)",
+               "painel_formacao": true, "retornos_formacao": true, "calendario": true, "demonstracoes_anteriores": true,
+               "nota": "conteúdo idêntico, sem as colunas de identificação dos arquivos de origem (snapshots e sha256 dos gráficos)"},
+  "base": {"config": "extends examples/prepare_didactic_panel_v12_2.json com saída temporária em data/work/ativo",
+           "base_principal": true, "sensibilidade": true, "base_gretl": true, "linhas": 9317},
+  "travas_lentas": "tests/test_regression_locks.py com MARKETDATA_RUN_SLOW=1: 4 passaram (travas_lentas_v12_3.log)",
+  "suite": "1.014 passaram, 4 pularam (python -m pytest -q, com MKL_THREADING_LAYER=sequential)",
+  "limpeza": "as pastas temporárias de reprodução foram removidas depois da conferência"
+}

@@ -100,3 +100,22 @@ def test_b3_series_window_is_rebuilt_from_the_b3_months(tmp_path):
     ref = ms.add_market_signals(frame, true, f, CAP).filter(pl.col("formation_date") == FD).row(0, named=True)
     assert out["beta_months_excluded"] == 0 and out["beta_months_replaced"] >= 3
     assert out["beta_capm"] == pytest.approx(ref["beta_capm"], abs=1e-9) and out["mom_12_1"] == pytest.approx(ref["mom_12_1"], rel=1e-9)
+
+
+def test_b3_provider_window_takes_k_from_its_own_series(tmp_path):
+    """v12.3 provider_return_from_series: a .B3 symbol is its own provider, so its corrected window has no provider return; k comes from
+    the symbol's bars at the window's two dates, and momentum is adjusted instead of null."""
+    f = factors(tmp_path / "f.csv")
+    true = prices_from(f, beta=1.2).with_columns(pl.lit("AAAA3.B3").alias("provider_symbol"))
+    p = jump(true, date(2020, 2, 14), 3.0)  # the series misses a documented event inside the window
+    w0 = true.filter(pl.col("date") == date(2020, 1, 2))["adjusted_close"][0]
+    w1 = true.filter(pl.col("date") == date(2020, 3, 31))["adjusted_close"][0]
+    frame = with_window(date(2020, 1, 2), date(2020, 3, 31), "documental", None, w1 / w0 - 1).with_columns(pl.lit("AAAA3.B3").alias("provider_symbol"))
+    old = ms.add_market_signals(frame, p, f, CAP, {"event_corrections": {}}).filter(pl.col("formation_date") == FD).row(0, named=True)
+    new = ms.add_market_signals(frame, p, f, CAP, {"event_corrections": {"provider_return_from_series": True}}).filter(pl.col("formation_date") == FD).row(0, named=True)
+    ref = ms.add_market_signals(frame, true, f, CAP).filter(pl.col("formation_date") == FD).row(0, named=True)
+    assert old["mom_12_1"] is None and old["mom_adjustment"] == "restrito"
+    assert new["mom_adjustment"] == "janela_corrigida" and new["mom_12_1"] == pytest.approx(ref["mom_12_1"], rel=1e-9)
+    assert new["beta_months_excluded"] == 3 and new["beta_capm"] == old["beta_capm"]
+    w = ms.correction_windows(frame, 0.01, p).row(0, named=True)
+    assert w["w_k_source"] == "serie_do_papel" and w["w_k"] == pytest.approx(1 / 3.0, rel=1e-9)

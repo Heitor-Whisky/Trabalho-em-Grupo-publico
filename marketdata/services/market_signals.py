@@ -28,6 +28,9 @@ betas, which otherwise read the provider bars as they are (the audit of v12.1 fo
   offer, suspension), with |ln k| > ``material_log`` or k unknown (k = (1 + corrected) / (1 + provider) over the window), leaves the beta
   regression, whatever the B3 series says (the correction exists because the series missed the event); momentum is multiplied by k when
   the whole window lies inside [m-12, m-1] and k is known, else it is null.
+Optional v12.3 key of the same block, false by default: ``provider_return_from_series``. The supplementary B3 series (<ticker>.B3) is its
+own provider, so its corrected windows have no provider return and k was always unknown (momentum null over them); with the key, k uses
+the symbol's own return between the window's two bars (same adjustment segment; still unknown without both bars).
 Columns added only with the option: ``mom_adjustment`` (b3_mensal, janela_corrigida, restrito or null), ``beta_months_replaced``,
 ``beta_months_excluded`` and ``signal_adjusted`` (any of the above). The factor-adjusted returns follow the new betas.
 """
@@ -92,13 +95,38 @@ def monthly_returns(monthly):
             .with_columns((pl.col("adjusted_close") / pl.col("prev_adjusted_close") - 1).alias("ret")))
 
 
-def correction_windows(formation, material_log=0.01):
+def series_returns(prices, windows):
+    """Return of each window on the symbol's own bars (v12.3): adjusted close at ``w_exit`` over the one at ``w_entry``, both bars in the
+    same adjustment segment; null otherwise."""
+    seg = pl.col("adjustment_segment") if "adjustment_segment" in prices.columns else pl.lit(0)
+    bars = prices.filter(pl.col("adjusted_close").is_not_null() & (pl.col("adjusted_close") > 0)).select(
+        "provider_symbol", "date", "adjusted_close", seg.cast(pl.Int64).alias("segment"))
+    if bars.select("provider_symbol", "date").is_duplicated().any():
+        raise ValueError("Pregão repetido na série de preços do papel")
+    side = lambda name: bars.rename({"date": "w_" + name, "adjusted_close": "_p_" + name, "segment": "_s_" + name})
+    w = windows.join(side("entry"), on=["provider_symbol", "w_entry"], how="left").join(side("exit"), on=["provider_symbol", "w_exit"], how="left")
+    return w.with_columns(pl.when(pl.col("_s_entry") == pl.col("_s_exit")).then(pl.col("_p_exit") / pl.col("_p_entry") - 1).alias("w_series_return")).drop(
+        "_p_entry", "_s_entry", "_p_exit", "_s_exit")
+
+
+def correction_windows(formation, material_log=0.01, prices=None):
     """Windows of the formation's selected symbols that the formation corrected or suspended (v12.2): provider_symbol, w_entry, w_exit,
     w_k = (1 + corrected) / (1 + provider) over the window (null when unknown: suspensions, missing provider return) and ``w_material``
-    (k unknown or |ln k| > material_log)."""
+    (k unknown or |ln k| > material_log). With ``prices`` (v12.3, ``event_corrections.provider_return_from_series``), a corrected window
+    without the provider return (the supplementary B3 series, whose provider is the series itself) takes it from the symbol's own bars
+    (``series_returns``); ``w_k_source`` says where k came from (formacao, serie_do_papel or null)."""
     w = formation.filter(pl.col("return_correction_type_3m").is_not_null() & pl.col("provider_symbol").is_not_null()).select(
         "provider_symbol", pl.col("entry_3m").alias("w_entry"), pl.col("exit_3m").alias("w_exit"), pl.col("return_correction_type_3m").alias("w_type"),
-        pl.when(pl.col("return_correction_type_3m") != "suspend").then((1 + pl.col("return_yahoo_adj_3m")) / (1 + pl.col("return_original_3m"))).alias("w_k"))
+        "return_yahoo_adj_3m", "return_original_3m")
+    original = pl.col("return_original_3m")
+    source = pl.when(original.is_not_null()).then(pl.lit("formacao"))
+    if prices is not None:
+        w = series_returns(prices, w)
+        source = source.when(pl.col("w_series_return").is_not_null()).then(pl.lit("serie_do_papel"))
+        original = pl.coalesce(original, pl.col("w_series_return"))
+    w = w.with_columns(pl.when(pl.col("w_type") != "suspend").then((1 + pl.col("return_yahoo_adj_3m")) / (1 + original)).alias("w_k"),
+                       pl.when(pl.col("w_type") != "suspend").then(source).alias("w_k_source"))
+    w = w.drop([c for c in ["return_yahoo_adj_3m", "return_original_3m", "w_series_return"] if c in w.columns])
     w = w.with_columns(pl.when(pl.col("w_k").is_finite() & (pl.col("w_k") > 0)).then(pl.col("w_k")).alias("w_k"))
     return w.with_columns((pl.col("w_k").is_null() | (pl.col("w_k").log().abs() > material_log)).alias("w_material")).filter(
         pl.col("w_entry").is_not_null() & pl.col("w_exit").is_not_null())
@@ -255,7 +283,8 @@ def add_market_signals(merged, prices, factors, capitalization, options=None, re
     if event is not None:
         b3 = {x.removesuffix(".SA") + ".B3" for x in symbols if x.endswith(".SA")}
         corrections = {"reference": monthly_prices(reference, b3) if reference is not None else None,
-                       "windows": correction_windows(merged, event.get("material_log", 0.01)), "divergence": event.get("divergence", 0.05)}
+                       "windows": correction_windows(merged, event.get("material_log", 0.01), prices if event.get("provider_return_from_series") else None),
+                       "divergence": event.get("divergence", 0.05)}
     betas = momentum_and_beta(merged.select(KEY + ["provider_symbol", "occurrence_start"]), monthly, factors,
                               options.get("beta_min_months", 24), options.get("beta_max_months", 60), corrections=corrections)
     columns = list(COLUMNS)

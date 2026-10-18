@@ -1,0 +1,14 @@
+column,cause,celulas,fora_do_permitido
+sector,setor_por_predominancia,180,0
+ln_me,capitalizacao_v12_3,98,0
+bm,bm_pl_nao_positivo_ou_capitalizacao,722,0
+market_value,capitalizacao_v12_3,98,0
+ln_me_available_from,capitalizacao_v12_3,14,0
+ln_me_known_at_signal,capitalizacao_v12_3,14,0
+bm_available_from,bm_pl_nao_positivo_ou_capitalizacao,14,0
+bm_known_at_signal,bm_pl_nao_positivo_ou_capitalizacao,14,0
+bm_winsor,limites_bm_por_data,949,0
+bm_admissible,bm_pl_nao_positivo_ou_capitalizacao,704,0
+bm_winsor_w25,limites_bm_por_data,1207,0
+complete_mercado,conjunto_mercado,525,0
+macro_sector,setor_por_predominancia,180,0

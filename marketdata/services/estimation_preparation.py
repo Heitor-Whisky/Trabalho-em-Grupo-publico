@@ -26,8 +26,14 @@ Optional keys of v12, absent by default (earlier configurations reproduce their 
   availability is the date column (null: known at the signal by construction, e.g. betas estimated up to the month before the
   formation) and it has no scope; it never enters the lineage metadata;
 - transform "ratio": source / denominator with a positive denominator (e.g. book-to-market = equity / market value), not in percent;
+  v12.3 feature key ``positive_numerator`` (false by default): the value is also missing when the source is not positive (book-to-market
+  missing with equity <= 0, the Fama-French convention);
 - extra_row_scenarios.fixed_rows: [{"label", "note", "rows": [{"company_id", "formation_date", "return_pct"}]}] documented
   observations added in a scenario with the scenario's return (e.g. a suspended window at its observed price-only return).
+
+Optional key of v12.3, absent by default: sector_periods = [{"company_id", "start", "end", "sector", "sector_evidence"}], the sector of
+a company over periods of formation dates by the predominance (> 50% of net revenue) of a segment in its statements, for the issuers
+registered as "Emp. Adm. Part. - Sem Setor Principal"; several periods per company, applied after company_periods, no row removed.
 
 Optional keys of v11.4 (data-quality marks; the main sample does not change), absent by default:
 - quality_flags: flags (boolean marks per row, each with its scenario sem_<name> and a Gretl alias; rules in
@@ -301,6 +307,23 @@ def return_timing(d):
     d['formation_is_trading_day']=previous.eq(formation).astype('boolean').mask(previous.isna())
 
 
+def apply_sector_periods(panel,periods,signal_column):
+    """v12.3 ``sector_periods``: sector of a company over a period of formation dates (``start``/``end``, both optional, inclusive),
+    by the predominance of a segment in the documents; several periods per company, never overlapping, each with ``sector_evidence``.
+    Applied after ``company_periods`` and before the macro-sector; rows are never removed."""
+    if not periods:return
+    day=pd.to_datetime(panel[signal_column]);seen={}
+    for p in periods:
+        if not p.get('company_id') or not p.get('sector') or not p.get('sector_evidence'):raise ValueError('sector_periods requer company_id, sector e sector_evidence')
+        lo=pd.Timestamp(p['start']) if p.get('start') else pd.Timestamp.min;hi=pd.Timestamp(p['end']) if p.get('end') else pd.Timestamp.max
+        if lo>hi:raise ValueError('sector_periods com início depois do fim: '+p['company_id'])
+        for a,b in seen.get(p['company_id'],[]):
+            if lo<=b and a<=hi:raise ValueError('sector_periods sobrepostos: '+p['company_id'])
+        seen.setdefault(p['company_id'],[]).append((lo,hi))
+        inside=panel.company_id.eq(p['company_id'])&day.ge(lo)&day.le(hi)
+        panel.loc[inside,'sector']=p['sector']
+
+
 def outside_company_period(d,periods):
     """Rows outside a company's reliable period: formation date before ``start`` or return window
     (exit; target when the exit is unknown; else the formation date) ending after ``end``."""
@@ -387,7 +410,8 @@ def prepare_frame(panel, metadata, cfg):
             d[name]=100*raw.where(_finite(raw))/denominator.where(_finite(denominator)&denominator.gt(0))
         elif operation=='ratio':  # v12 (e.g. book-to-market)
             denominator=pd.to_numeric(d[f['denominator']],errors='coerce')
-            d[name]=raw.where(_finite(raw))/denominator.where(_finite(denominator)&denominator.gt(0))
+            numerator=raw.where(_finite(raw)&raw.gt(0)) if f.get('positive_numerator') else raw.where(_finite(raw))  # v12.3
+            d[name]=numerator/denominator.where(_finite(denominator)&denominator.gt(0))
         else:raise ValueError('Unknown feature transform: '+operation)
         available=[];known=pd.Series(True,index=d.index);absent=~_finite(d[name]);scope_sets=[set() for _ in d.index]
         mark=pd.Series(True,index=d.index);routes=[set() for _ in d.index]
@@ -1125,6 +1149,7 @@ def execute(config_path):
             if p.get('start'):inside&=day.ge(pd.Timestamp(p['start']))
             if p.get('end'):inside&=day.le(pd.Timestamp(p['end']))
             panel.loc[inside,'sector']=p['sector']
+    apply_sector_periods(panel,cfg.get('sector_periods'),cfg['signal_column'])
     groups=cfg.get('sector_groups')
     if groups:panel[groups['column']]=sector_groups(panel.sector,groups)
     if cfg.get('gretl_export'):

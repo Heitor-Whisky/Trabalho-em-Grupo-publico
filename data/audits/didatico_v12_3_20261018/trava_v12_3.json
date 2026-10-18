@@ -1,0 +1,98 @@
+{
+  "linhas": 9317,
+  "companhias": 320,
+  "celulas_por_causa": {
+    "bm_pl_nao_positivo_ou_capitalizacao": 1454,
+    "capitalizacao_v12_3": 224,
+    "conjunto_mercado": 525,
+    "limites_bm_por_data": 2156,
+    "setor_por_predominancia": 360
+  },
+  "colunas_por_causa": {
+    "bm_pl_nao_positivo_ou_capitalizacao": [
+      "bm",
+      "bm_available_from",
+      "bm_known_at_signal",
+      "bm_admissible"
+    ],
+    "capitalizacao_v12_3": [
+      "ln_me",
+      "market_value",
+      "ln_me_available_from",
+      "ln_me_known_at_signal"
+    ],
+    "conjunto_mercado": [
+      "complete_mercado"
+    ],
+    "limites_bm_por_data": [
+      "bm_winsor",
+      "bm_winsor_w25"
+    ],
+    "setor_por_predominancia": [
+      "sector",
+      "macro_sector"
+    ]
+  },
+  "outra": [],
+  "complete_mercado": {
+    "v12_2": 8530,
+    "v12_3": 8005,
+    "passa_a_verdadeiro": 0
+  },
+  "linhas_pl_nao_positivo": 691,
+  "linhas_com_capitalizacao_corrigida": 98,
+  "market_value_nulo_novo": 14,
+  "capitalizacao_direitos_economicos": 77,
+  "capitalizacao_corrigida": 7,
+  "setor_alterado": [
+    {
+      "company_id": "BR_CVM_013781",
+      "sector": "Emp. Adm. Part. - Sem Setor Principal",
+      "sector__b": "Emp. Adm. Part. - Const. Civil, Mat. Const. e Decoração",
+      "macro_sector__b": "Construção e imobiliário",
+      "linhas": 51
+    },
+    {
+      "company_id": "BR_CVM_015423",
+      "sector": "Emp. Adm. Part. - Sem Setor Principal",
+      "sector__b": "Emp. Adm. Part. - Educação",
+      "macro_sector__b": "Saúde e educação",
+      "linhas": 13
+    },
+    {
+      "company_id": "BR_CVM_015458",
+      "sector": "Emp. Adm. Part. - Sem Setor Principal",
+      "sector__b": "Emp. Adm. Part. - Comércio (Atacado e Varejo)",
+      "macro_sector__b": "Consumo",
+      "linhas": 4
+    },
+    {
+      "company_id": "BR_CVM_016632",
+      "sector": "Emp. Adm. Part. - Sem Setor Principal",
+      "sector__b": "Emp. Adm. Part. - Petroquímicos e Borracha",
+      "macro_sector__b": "Commodities e insumos",
+      "linhas": 26
+    },
+    {
+      "company_id": "BR_CVM_019925",
+      "sector": "Emp. Adm. Part. - Sem Setor Principal",
+      "sector__b": "Emp. Adm. Part. - Const. Civil, Mat. Const. e Decoração",
+      "macro_sector__b": "Construção e imobiliário",
+      "linhas": 38
+    },
+    {
+      "company_id": "BR_CVM_020044",
+      "sector": "Emp. Adm. Part. - Sem Setor Principal",
+      "sector__b": "Emp. Adm. Part. - Comunicação e Informática",
+      "macro_sector__b": "Tecnologia e telecom",
+      "linhas": 48
+    }
+  ],
+  "inputs": {
+    "data\\exports\\mestrado_didatico_v12_2_20261017\\base_principal.parquet": "7bc703640c49cb56784efd4a22c60f91d34d4815ecea64d219c2dd7815b165be",
+    "data\\exports\\mestrado_didatico_v12_3_20261018\\base_principal.parquet": "8d8a06bfaf3eb4fcaccc1c2de8541afb98a53b233b260b22c85cb7849a35519b",
+    "data\\research\\ff3_capitalizacao_v12_3_20261018\\correcoes_capitalizacao.csv": "6af26244a9a48faa85e7972ec090cdd9c97629c98ab22b807284276ad4f1cfe3",
+    "data\\audits\\didatico_v12_3_20261018\\setor_predominancia\\periodos_setor.json": "845549b2aaa10dcebb61dd9ce351e28c14d53529676be7e021987136cd4b3f4d"
+  },
+  "code_sha256": "874f673e3d88bc3de4fdca33792a0c0682e06f2e44e4da34b547aeb0c82d78ff"
+}
