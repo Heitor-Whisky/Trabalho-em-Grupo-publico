@@ -1,0 +1,836 @@
+gretl versão 2026b
+Copyright Ramu Ramanathan, Allin Cottrell e Riccardo "Jack" Lucchetti
+Este software é livre e TOTALMENTE SEM GARANTIA
+Sessão atual: 2026-10-17 23:51
+? run abrir_no_gretl.inp
+ C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo\data\exports\mestrado_didatico_v12_2_20261017\abrir_no_gretl.inp
+# Executar a partir da pasta desta entrega (base v12.2: a v12.1 com as correções de eventos propagadas ao momento e aos betas, a
+# capitalização da Copel corrigida e a contagem ex ante de formações anteriores); não estima regressão.
+? open "base_gretl.csv" --quiet
+Lido o arquivo de dados C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo\data\exports\mestrado_didatico_v12_2_20261017\base_gretl.csv
+? scalar input_rows = $nobs
+O escalar input_rows foi gerado = 9317
+? setobs firm_id time_id --panel-vars
+pad_panel_dataset: n*T = 320*54 = 17280 but dset->n = 9317
+Intervalo completo dos dados: 1:01 - 320:54 (n = 17280)
+
+? scalar usable = sum(!missing(ret3m_w))
+O escalar usable foi gerado = 9317
+? scalar common = sum(complete_expanded)
+O escalar common foi gerado = 9132
+? series b3 = (price_source == "b3_cotahist_total_return")
+A série b3 (ID 181) foi gerada
+? scalar b3_rows = sum(b3)
+O escalar b3_rows foi gerado = 1580
+? scalar b3_common = sum(b3 && complete_expanded)
+O escalar b3_common foi gerado = 1506
+? scalar vol_diff = sum(vol_differs)
+O escalar vol_diff foi gerado = 1120
+? scalar recovered_rows = sum(recovered)
+O escalar recovered_rows foi gerado = 1343
+? scalar new_rows = sum(new_v11)
+O escalar new_rows foi gerado = 263
+? scalar new_v11_2_rows = sum(new_v11_2)
+O escalar new_v11_2_rows foi gerado = 5
+? scalar alert_rows = sum(window_alert)
+O escalar alert_rows foi gerado = 736
+? scalar comp_rows = sum(comp_break)
+O escalar comp_rows foi gerado = 284
+? scalar small_base_rows = sum(growth_small_base)
+O escalar small_base_rows foi gerado = 221
+? scalar corrected_rows = sum(!missing(ret3m_corr))
+O escalar corrected_rows foi gerado = 155
+# v11.1: marcas das hipóteses contábeis declaradas e originais não admissíveis (NA no Gretl).
+? scalar presumed_rows = sum(individual_presumido)
+O escalar presumed_rows foi gerado = 581
+? scalar documented_rows = sum(individual_documentado)
+O escalar documented_rows foi gerado = 5
+? scalar accepted_ttm_rows = sum(ttm_trimestres_aceitos)
+O escalar accepted_ttm_rows foi gerado = 277
+# v11.2: continuidade contábil entre documentos sem ponte (hipótese de toda série TTM; só sensibilidade) e janela após o cancelamento do registro.
+? scalar continuity_rows = sum(continuidade_sem_ponte)
+O escalar continuity_rows foi gerado = 7048
+? scalar after_cancel_rows = sum(janela_apos_cancel)
+O escalar after_cancel_rows foi gerado = 0
+? scalar cfo_original_rows = sum(!missing(cfo_assets_pct))
+O escalar cfo_original_rows foi gerado = 9285
+? scalar turnover_original_rows = sum(!missing(turnover))
+O escalar turnover_original_rows foi gerado = 9307
+INPUT_ROWS=9317
+USABLE_ROWS=9317
+COMMON_SAMPLE_ROWS=9132
+B3_SOURCED_ROWS=1580
+B3_SOURCED_COMMON_ROWS=1506
+VOLUME_FIRST_DIFFERENT_ROWS=1120
+RECOVERED_ROWS=1343
+NEW_V11_ROWS=263
+NEW_V11_2_ROWS=5
+WINDOW_ALERT_ROWS=736
+COMPARABILITY_BREAK_ROWS=284
+GROWTH_SMALL_BASE_ROWS=221
+CORRECTED_RETURN_ROWS=155
+PRESUMED_INDIVIDUAL_ROWS=581
+DOCUMENTED_INDIVIDUAL_ROWS=5
+ACCEPTED_QUARTERS_TTM_ROWS=277
+UNBRIDGED_CONTINUITY_ROWS=7048
+AFTER_REGISTRY_CANCELLATION_ROWS=0
+CFO_ORIGINAL_ROWS=9285
+TURNOVER_ORIGINAL_ROWS=9307
+PANEL_ROWS=17280
+# v11.4: marcas de qualidade. Não excluem linhas; cada uma tem o cenário sem_<marca> em sensibilidade.csv e em restricoes_gretl.inp.
+? scalar scale_alert_rows = sum(scale_alert)
+O escalar scale_alert_rows foi gerado = 0
+? scalar price_lt_1_rows = sum(price_lt_1)
+O escalar price_lt_1_rows foi gerado = 173
+? scalar low_volume_rows = sum(low_volume)
+O escalar low_volume_rows foi gerado = 514
+? scalar neg_equity_rows = sum(neg_equity)
+O escalar neg_equity_rows foi gerado = 711
+? scalar asset_jump_rows = sum(asset_jump)
+O escalar asset_jump_rows foi gerado = 34
+? scalar late_filing_rows = sum(late_filing)
+O escalar late_filing_rows foi gerado = 48
+? scalar neg_revenue_rows = sum(neg_revenue)
+O escalar neg_revenue_rows foi gerado = 12
+? scalar first_missing_rows = sum(first_missing)
+O escalar first_missing_rows foi gerado = 1099
+SCALE_ALERT_ROWS=0
+PRICE_BELOW_1_ROWS=173
+LOW_VOLUME_ROWS=514
+NEGATIVE_EQUITY_ROWS=711
+ASSET_JUMP_ROWS=34
+LATE_FILING_ROWS=48
+NEGATIVE_REVENUE_ROWS=12
+FIRST_VERSION_MISSING_ROWS=1099
+# v12: companhias novas, marcas das hipóteses e correções da v12 (uma por nome; cenário sem_<marca> em sensibilidade.csv), da Fictor,
+# da regra completa do E14 e do direito no preço mínimo; regressoras de mercado (opcionais: não tiram linhas da amostra principal).
+? scalar new_v12_rows = sum(new_v12)
+O escalar new_v12_rows foi gerado = 78
+? scalar v12_escopo_operando_rows = sum(v12_escopo_operando)
+O escalar v12_escopo_operando_rows foi gerado = 1
+? scalar v12_mills_rows = sum(v12_mills)
+O escalar v12_mills_rows foi gerado = 0
+? scalar v12_controladores_rows = sum(v12_controladores)
+O escalar v12_controladores_rows foi gerado = 755
+? scalar v12_tolerancia_rows = sum(v12_tolerancia)
+O escalar v12_tolerancia_rows foi gerado = 231
+? scalar v12_rota_fiscal_rows = sum(v12_rota_fiscal)
+O escalar v12_rota_fiscal_rows foi gerado = 138
+? scalar v12_escala_rows = sum(v12_escala)
+O escalar v12_escala_rows foi gerado = 10
+? scalar v12_cemig_rows = sum(v12_cemig)
+O escalar v12_cemig_rows foi gerado = 1
+? scalar v12_camil_rows = sum(v12_camil)
+O escalar v12_camil_rows foi gerado = 4
+? scalar v12_datacao_e2_rows = sum(v12_datacao_e2)
+O escalar v12_datacao_e2_rows foi gerado = 15
+? scalar deferred_tax_rev_rows = sum(deferred_tax_rev)
+O escalar deferred_tax_rev_rows foi gerado = 1
+? scalar endpoint_no_trade_b3_rows = sum(endpoint_no_trade_b3)
+O escalar endpoint_no_trade_b3_rows foi gerado = 0
+? scalar right_floor_1pp_rows = sum(right_floor_1pp)
+O escalar right_floor_1pp_rows foi gerado = 13
+? scalar market_rows = sum(complete_market)
+O escalar market_rows foi gerado = 8598
+? scalar ln_me_rows = sum(!missing(ln_me))
+O escalar ln_me_rows foi gerado = 9256
+? scalar mom_rows = sum(!missing(mom_w))
+O escalar mom_rows foi gerado = 8883
+? scalar beta_rows = sum(!missing(beta_w))
+O escalar beta_rows foi gerado = 9216
+? scalar ret_capm_rows = sum(!missing(ret_capm_w))
+O escalar ret_capm_rows foi gerado = 9008
+? scalar ret_ff3_rows = sum(!missing(ret_ff3_w))
+O escalar ret_ff3_rows foi gerado = 9008
+NEW_V12_ROWS=78
+V12_OPERAND_SCOPE_ROWS=1
+V12_MILLS_ROWS=0
+V12_OWNERS_ROWS=755
+V12_TOLERANCE_ROWS=231
+V12_FISCAL_ROUTE_ROWS=138
+V12_SCALE_ROWS=10
+V12_CEMIG_ROWS=1
+V12_CAMIL_ROWS=4
+V12_E2_DATING_ROWS=15
+DEFERRED_TAX_REVERSED_ROWS=1
+ENDPOINT_NO_TRADE_B3_ROWS=0
+RIGHT_AT_FLOOR_1PP_ROWS=13
+MARKET_SET_ROWS=8598
+LN_ME_ROWS=9256
+MOMENTUM_ROWS=8883
+BETA_ROWS=9216
+RET_CAPM_ROWS=9008
+RET_FF3_ROWS=9008
+# v12.1: linhas na transição do IFRS 16 (regimes de arrendamento diferentes na demonstração e na de 12 meses antes) e linhas que só
+# completam a maturação com as formações da antecessora do D1 (Ambev antiga, IMC Holdings, AES Tietê SA).
+? scalar ifrs16_rows = sum(ifrs16_transition)
+O escalar ifrs16_rows foi gerado = 666
+? scalar matur_pred_rows = sum(matur_pred)
+O escalar matur_pred_rows foi gerado = 12
+IFRS16_TRANSITION_ROWS=666
+MATURITY_VIA_PREDECESSOR_ROWS=12
+# v12.2: sinal de mercado ajustado pelas correções de eventos, capitalização com evento posterior ao documento da CVM e histórico
+# ex ante curto (menos de 8 formações anteriores elegíveis na data).
+? scalar signal_adj_rows = sum(signal_adjusted)
+O escalar signal_adj_rows foi gerado = 2416
+? scalar cap_after_doc_rows = sum(cap_after_doc)
+O escalar cap_after_doc_rows foi gerado = 5
+? scalar short_ex_ante_rows = sum(prior_eligible < 8)
+O escalar short_ex_ante_rows foi gerado = 1226
+SIGNAL_ADJUSTED_ROWS=2416
+CAP_AFTER_DOCUMENT_ROWS=5
+PRIOR_ELIGIBLE_BELOW_8_ROWS=1226
+# Modelo básico e ampliado; a amostra comum aos dois é complete_expanded == 1.
+? summary ret3m_w roa_w eq_assets_w ln_assets --simple
+
+                   Média     Mediana        D.P.         Mín         Máx
+ret3m_w           2,4914     0,29577      27,065     -73,110      363,21
+roa_w             2,4278      3,6222      13,259     -98,786      172,19
+eq_assets_w       31,190      39,918      52,326     -462,47      90,956
+ln_assets         22,423      22,344      1,7115      16,241      27,851
+
+? summary cfo_assets_w growth_w debt_assets_w cash_assets_w \
+  turnover_w --simple
+
+                     Média     Mediana        D.P.         Mín         Máx
+cfo_assets_w        6,8244      6,9188      9,1288     -79,005      60,678
+growth_w            13,092      8,7492      44,140     -100,00      1252,6
+debt_assets_w       31,489      29,863      23,119      0,0000      234,60
+cash_assets_w       8,2173      6,2342      7,6138  0,00012283      46,713
+turnover_w         0,62845     0,53542     0,43806      0,0000      3,2586
+
+# v12: regressoras de mercado (conjunto mercado = ampliado + estas; amostra complete_market == 1) e retornos ajustados por CAPM e FF3
+# (nulos sem beta ou com a janela depois de 03/07/2026, fim dos fatores do NEFIN).
+? summary ln_me bm_w mom_w beta_w --simple
+
+              Média     Mediana        D.P.         Mín         Máx
+ln_me        21,606      21,783      2,0267      12,266      27,225
+bm_w       0,014888     0,72981      10,635     -392,83      39,933
+mom_w        10,283      1,5522      53,465     -92,057      575,68
+beta_w       1,0508      1,0058     0,54880    -0,68910      3,5010
+
+? summary ret_capm_w ret_ff3_w --simple
+
+                  Média     Mediana        D.P.         Mín         Máx
+ret_capm_w     -0,22526     -2,2634      23,592     -73,906      343,94
+ret_ff3_w      -0,16307     -1,6932      23,773     -98,593      349,26
+
+# Alternativas: excesso ao Ibovespa e ao CDI, winsorização 2,5/97,5 e papel mais negociado.
+? summary exc3m_w exccdi3m_w cdi3m_pct ibov3m_pct ret3m_w25 \
+  ret3m_vol_w --simple
+
+                   Média     Mediana        D.P.         Mín         Máx
+exc3m_w         -0,35415     -2,4333      23,606     -69,096      339,04
+exccdi3m_w      0,067258     -2,1347      27,150     -74,107      362,74
+cdi3m_pct         2,4242      2,6758     0,90506     0,47164      3,6475
+ibov3m_pct        2,8456      4,7926      11,920     -38,418      33,944
+ret3m_w25         2,2231     0,28474      25,093     -69,359      183,73
+ret3m_vol_w       2,3266     0,20703      26,457     -73,110      205,76
+
+# Os indicadores winsorizados só existem nos valores admissíveis (<variável>_ok == 1). Na v11.1 os originais não admissíveis
+# também ficam ausentes no Gretl (base_principal os guarda com a marca).
+? summary roa_pct_ok eq_assets_pct_ok cfo_assets_pct_ok growth_pct_ok \
+  debt_assets_pct_ok cash_assets_pct_ok turnover_ok --simple
+
+                         Média     Mediana        D.P.         Mín         Máx
+roa_pct_ok              1,0000      1,0000      0,0000      1,0000      1,0000
+eq_assets_pct_ok        1,0000      1,0000      0,0000      1,0000      1,0000
+cfo_assets_pct_ok      0,99657      1,0000    0,058508      0,0000      1,0000
+growth_pct_ok          0,98304      1,0000     0,12912      0,0000      1,0000
+debt_assets_pct_~       1,0000      1,0000      0,0000      1,0000      1,0000
+cash_assets_pct_~      0,99989      1,0000    0,010360      0,0000      1,0000
+turnover_ok            0,99893      1,0000    0,032746      0,0000      1,0000
+
+# Sensibilidade: sem os retornos da série B3 (papéis sem série no Yahoo).
+? smpl b3 == 0 --restrict
+Conjunto de dados completo: 17280 observações
+Amostra atual: 7737 observações
+? summary ret3m_w --simple
+
+Estatísticas descritivas, usando as observações 1 - 7737
+para a variável 'ret3m_w' (7737 observações válidas)
+
+  Média                 2,37820
+  Mínimo               -73,1095
+  Máximo                363,214
+  Desvio padrão         26,7586
+  Obs. ausentes               0
+
+? smpl full
+Intervalo completo dos dados: 1:01 - 320:54 (n = 17280)
+
+# Sensibilidade: sem as companhias recuperadas na round14.
+? smpl recovered == 0 --restrict
+Conjunto de dados completo: 17280 observações
+Amostra atual: 7974 observações
+? summary ret3m_w --simple
+
+Estatísticas descritivas, usando as observações 1 - 7974
+para a variável 'ret3m_w' (7974 observações válidas)
+
+  Média                 3,08715
+  Mínimo               -73,1095
+  Máximo                363,214
+  Desvio padrão         24,9023
+  Obs. ausentes               0
+
+? smpl full
+Intervalo completo dos dados: 1:01 - 320:54 (n = 17280)
+
+# Sensibilidade: sem as companhias novas da v11 (round15) e sem a companhia nova da v11.2 (Smiles S.A., CVM 023140).
+? smpl new_v11 == 0 --restrict
+Conjunto de dados completo: 17280 observações
+Amostra atual: 9054 observações
+? summary ret3m_w --simple
+
+Estatísticas descritivas, usando as observações 1 - 9054
+para a variável 'ret3m_w' (9054 observações válidas)
+
+  Média                 2,60643
+  Mínimo               -73,1095
+  Máximo                363,214
+  Desvio padrão         26,9965
+  Obs. ausentes               0
+
+? smpl full
+Intervalo completo dos dados: 1:01 - 320:54 (n = 17280)
+
+? smpl new_v11_2 == 0 --restrict
+Conjunto de dados completo: 17280 observações
+Amostra atual: 9312 observações
+? summary ret3m_w --simple
+
+Estatísticas descritivas, usando as observações 1 - 9312
+para a variável 'ret3m_w' (9312 observações válidas)
+
+  Média                 2,48528
+  Mínimo               -73,1095
+  Máximo                363,214
+  Desvio padrão         27,0645
+  Obs. ausentes               0
+
+? smpl full
+Intervalo completo dos dados: 1:01 - 320:54 (n = 17280)
+
+# Sensibilidade: sem as janelas com alerta de fonte, de provento ou de situação especial.
+? smpl window_alert == 0 --restrict
+Conjunto de dados completo: 17280 observações
+Amostra atual: 8581 observações
+? summary ret3m_w --simple
+
+Estatísticas descritivas, usando as observações 1 - 8581
+para a variável 'ret3m_w' (8581 observações válidas)
+
+  Média                 2,54467
+  Mínimo               -73,1095
+  Máximo                363,214
+  Desvio padrão         25,6644
+  Obs. ausentes               0
+
+? smpl full
+Intervalo completo dos dados: 1:01 - 320:54 (n = 17280)
+
+# Sensibilidade: sem os indicadores com quebra de comparabilidade por evento societário (curadoria parcial; ver o LEIA_ME).
+# Os filtros smpl ... --restrict só retiram as linhas marcadas e NÃO refazem a maturação (quatro observações anteriores utilizáveis);
+# os cenários de sensibilidade.csv refazem a maturação e por isso têm menos linhas. Para reproduzir um cenário use sensibilidade.csv.
+? smpl comp_break == 0 --restrict
+Conjunto de dados completo: 17280 observações
+Amostra atual: 9033 observações
+? summary roa_w growth_w --simple
+
+                Média     Mediana        D.P.         Mín         Máx
+roa_w          2,4998      3,7014      13,247     -98,786      172,19
+growth_w       11,855      8,3434      41,264     -100,00      1252,6
+
+? smpl full
+Intervalo completo dos dados: 1:01 - 320:54 (n = 17280)
+
+# Sensibilidade: sem a janela da GOL de 30/06/2025 e sem as subscrições reconstruídas com tique acima de 1 pp (E10 e E17c).
+? smpl janela_reorganizacao_gol == 0 && subscricao_banda_maior_1pp == \
+  0 --restrict
+Conjunto de dados completo: 17280 observações
+Amostra atual: 9311 observações
+? summary ret3m_w --simple
+
+Estatísticas descritivas, usando as observações 1 - 9311
+para a variável 'ret3m_w' (9311 observações válidas)
+
+  Média                 2,47889
+  Mínimo               -73,1095
+  Máximo                363,214
+  Desvio padrão         27,0199
+  Obs. ausentes               0
+
+? smpl full
+Intervalo completo dos dados: 1:01 - 320:54 (n = 17280)
+
+# Sensibilidade: sem o crescimento da receita sobre base pequena do ano anterior.
+? smpl growth_small_base == 0 --restrict
+Conjunto de dados completo: 17280 observações
+Amostra atual: 9096 observações
+? summary growth_w --simple
+
+Estatísticas descritivas, usando as observações 1 - 9096
+para a variável 'growth_w' (9092 observações válidas)
+
+  Média                 11,9861
+  Mínimo               -100,000
+  Máximo                1252,55
+  Desvio padrão         34,9045
+  Obs. ausentes               4
+
+? smpl full
+Intervalo completo dos dados: 1:01 - 320:54 (n = 17280)
+
+# v11.1, hipóteses contábeis declaradas: sem o individual presumido e sem o TTM de trimestres aceitos de cortes diferentes.
+? smpl individual_presumido == 0 --restrict
+Conjunto de dados completo: 17280 observações
+Amostra atual: 8736 observações
+? summary ret3m_w roa_w --simple
+
+               Média     Mediana        D.P.         Mín         Máx
+ret3m_w       2,3805     0,23491      27,132     -73,110      363,21
+roa_w         2,3259      3,5626      13,094     -98,786      172,19
+
+? smpl full
+Intervalo completo dos dados: 1:01 - 320:54 (n = 17280)
+
+? smpl ttm_trimestres_aceitos == 0 --restrict
+Conjunto de dados completo: 17280 observações
+Amostra atual: 9040 observações
+? summary ret3m_w roa_w --simple
+
+               Média     Mediana        D.P.         Mín         Máx
+ret3m_w       2,5918     0,39580      26,854     -73,110      363,21
+roa_w         2,5168      3,6692      13,106     -98,786      172,19
+
+? smpl full
+Intervalo completo dos dados: 1:01 - 320:54 (n = 17280)
+
+# v11.2: sem a hipótese de continuidade contábil entre documentos sem ponte (reduz muito a amostra e muda a composição; não a anula)
+# v11.3: a janela da Smiles S.A. de 30/06/2017 começa depois da incorporação (01/07/2017) e não está nesta base (identidade do
+# emissor; AFTER_REGISTRY_CANCELLATION_ROWS = 0). A sensibilidade com continuidade econômica está em sensibilidade.csv
+# (com_continuidade_economica_smiles: 9.212 linhas) e a linha está na base v11.2.
+? smpl continuidade_sem_ponte == 0 --restrict
+Conjunto de dados completo: 17280 observações
+Amostra atual: 2269 observações
+? summary ret3m_w roa_w --simple
+
+               Média     Mediana        D.P.         Mín         Máx
+ret3m_w       4,4273     0,59202      29,959     -67,565      196,82
+roa_w         2,6475      3,7861      12,875     -98,786      83,310
+
+? smpl full
+Intervalo completo dos dados: 1:01 - 320:54 (n = 17280)
+
+# Sensibilidade: mínimo de 20 e de 16 linhas por companhia (contagem ex post). n_firm_main conta na amostra principal;
+# n_firm_common conta dentro da amostra comum (complete_expanded == 1). São duas contagens, com amostras diferentes:
+# na comum, 'principal' recorta a comum das companhias com o mínimo na principal e 'comum' exige o mínimo dentro da própria comum.
+? smpl n_firm_main >= 20 --restrict
+Conjunto de dados completo: 17280 observações
+Amostra atual: 7835 observações
+? summary ret3m_w --simple
+
+Estatísticas descritivas, usando as observações 1 - 7835
+para a variável 'ret3m_w' (7835 observações válidas)
+
+  Média                 2,81534
+  Mínimo               -73,1095
+  Máximo                363,214
+  Desvio padrão         26,8615
+  Obs. ausentes               0
+
+? smpl full
+Intervalo completo dos dados: 1:01 - 320:54 (n = 17280)
+
+? smpl n_firm_main >= 16 --restrict
+Conjunto de dados completo: 17280 observações
+Amostra atual: 8179 observações
+? summary ret3m_w --simple
+
+Estatísticas descritivas, usando as observações 1 - 8179
+para a variável 'ret3m_w' (8179 observações válidas)
+
+  Média                 2,87021
+  Mínimo               -73,1095
+  Máximo                363,214
+  Desvio padrão         27,0383
+  Obs. ausentes               0
+
+? smpl full
+Intervalo completo dos dados: 1:01 - 320:54 (n = 17280)
+
+? smpl complete_expanded == 1 && n_firm_main >= 20 --restrict
+Conjunto de dados completo: 17280 observações
+Amostra atual: 7706 observações
+? summary ret3m_w --simple
+
+Estatísticas descritivas, usando as observações 1 - 7706
+para a variável 'ret3m_w' (7706 observações válidas)
+
+  Média                 2,81690
+  Mínimo               -73,1095
+  Máximo                363,214
+  Desvio padrão         26,7814
+  Obs. ausentes               0
+
+? smpl full
+Intervalo completo dos dados: 1:01 - 320:54 (n = 17280)
+
+? smpl complete_expanded == 1 && n_firm_common >= 20 --restrict
+Conjunto de dados completo: 17280 observações
+Amostra atual: 7683 observações
+? summary ret3m_w --simple
+
+Estatísticas descritivas, usando as observações 1 - 7683
+para a variável 'ret3m_w' (7683 observações válidas)
+
+  Média                 2,83628
+  Mínimo               -73,1095
+  Máximo                363,214
+  Desvio padrão         26,7392
+  Obs. ausentes               0
+
+? smpl full
+Intervalo completo dos dados: 1:01 - 320:54 (n = 17280)
+
+# v11.4: sem cada marca de qualidade (como acima, o smpl não refaz a maturação; os cenários de sensibilidade.csv refazem).
+# Sem: papel de centavos (fechamento bruto de entrada abaixo de R$ 1).
+? smpl price_lt_1 == 0 --restrict
+Conjunto de dados completo: 17280 observações
+Amostra atual: 9144 observações
+? summary ret3m_w roa_w --simple
+
+               Média     Mediana        D.P.         Mín         Máx
+ret3m_w       2,4002     0,33646      26,744     -73,110      363,21
+roa_w         2,7033      3,7206      12,844     -98,786      172,19
+
+? smpl full
+Intervalo completo dos dados: 1:01 - 320:54 (n = 17280)
+
+# Sem: volume médio diário abaixo de R$ 100 mil.
+? smpl low_volume == 0 --restrict
+Conjunto de dados completo: 17280 observações
+Amostra atual: 8803 observações
+? summary ret3m_w roa_w --simple
+
+               Média     Mediana        D.P.         Mín         Máx
+ret3m_w       2,4052     0,45662      26,346     -73,110      363,21
+roa_w         2,8390      3,7415      12,803     -98,786      172,19
+
+? smpl full
+Intervalo completo dos dados: 1:01 - 320:54 (n = 17280)
+
+# Sem: patrimônio líquido negativo.
+? smpl neg_equity == 0 --restrict
+Conjunto de dados completo: 17280 observações
+Amostra atual: 8606 observações
+? summary ret3m_w roa_w --simple
+
+               Média     Mediana        D.P.         Mín         Máx
+ret3m_w       2,6007     0,72152      25,234     -73,110      196,82
+roa_w         3,8587      4,0086      9,6510     -98,786      107,35
+
+? smpl full
+Intervalo completo dos dados: 1:01 - 320:54 (n = 17280)
+
+# Sem: ativo mais de 3 vezes maior ou menor que o do ano anterior sem evento societário documentado.
+? smpl asset_jump == 0 --restrict
+Conjunto de dados completo: 17280 observações
+Amostra atual: 9283 observações
+? summary ret3m_w roa_w --simple
+
+               Média     Mediana        D.P.         Mín         Máx
+ret3m_w       2,5176     0,34407      27,033     -73,110      363,21
+roa_w         2,4553      3,6268      12,792     -98,786      172,19
+
+? smpl full
+Intervalo completo dos dados: 1:01 - 320:54 (n = 17280)
+
+# Sem: demonstração nova com mais de 180 dias entre a referência e a formação.
+? smpl late_filing == 0 --restrict
+Conjunto de dados completo: 17280 observações
+Amostra atual: 9269 observações
+? summary ret3m_w roa_w --simple
+
+               Média     Mediana        D.P.         Mín         Máx
+ret3m_w       2,4857     0,29707      26,917     -73,110      363,21
+roa_w         2,5497      3,6500      13,051     -98,786      172,19
+
+? smpl full
+Intervalo completo dos dados: 1:01 - 320:54 (n = 17280)
+
+# Sem: receita dos últimos 12 meses negativa.
+? smpl neg_revenue == 0 --restrict
+Conjunto de dados completo: 17280 observações
+Amostra atual: 9305 observações
+? summary ret3m_w roa_w --simple
+
+               Média     Mediana        D.P.         Mín         Máx
+ret3m_w       2,4885     0,29337      27,051     -73,110      363,21
+roa_w         2,4765      3,6317      13,196     -98,786      172,19
+
+? smpl full
+Intervalo completo dos dados: 1:01 - 320:54 (n = 17280)
+
+# Sem: primeira versão do documento ausente nos dados abertos.
+? smpl first_missing == 0 --restrict
+Conjunto de dados completo: 17280 observações
+Amostra atual: 8218 observações
+? summary ret3m_w roa_w --simple
+
+               Média     Mediana        D.P.         Mín         Máx
+ret3m_w       2,4312     0,29211      27,129     -73,110      363,21
+roa_w         2,4223      3,6115      13,350     -98,786      172,19
+
+? smpl full
+Intervalo completo dos dados: 1:01 - 320:54 (n = 17280)
+
+# v12: sem as companhias novas e sem cada marca da v12 (o smpl não refaz a maturação; os cenários de sensibilidade.csv refazem).
+? smpl new_v12 == 0 --restrict
+Conjunto de dados completo: 17280 observações
+Amostra atual: 9239 observações
+? summary ret3m_w roa_w --simple
+
+               Média     Mediana        D.P.         Mín         Máx
+ret3m_w       2,5106     0,32886      27,148     -73,110      363,21
+roa_w         2,3782      3,6037      13,271     -98,786      172,19
+
+? smpl full
+Intervalo completo dos dados: 1:01 - 320:54 (n = 17280)
+
+# Sem: escopo por operando (individual equivalente do mesmo documento).
+? smpl v12_escopo_operando == 0 --restrict
+Conjunto de dados completo: 17280 observações
+Amostra atual: 9316 observações
+? summary ret3m_w roa_w --simple
+
+               Média     Mediana        D.P.         Mín         Máx
+ret3m_w       2,4896     0,29457      27,066     -73,110      363,21
+roa_w         2,4272      3,6205      13,259     -98,786      172,19
+
+? smpl full
+Intervalo completo dos dados: 1:01 - 320:54 (n = 17280)
+
+# Sem: Mills 2T11 pelo individual (consistência da série).
+? smpl v12_mills == 0 --restrict
+Conjunto de dados completo: 17280 observações
+Amostra atual: 9317 observações
+? summary ret3m_w roa_w --simple
+
+               Média     Mediana        D.P.         Mín         Máx
+ret3m_w       2,4914     0,29577      27,065     -73,110      363,21
+roa_w         2,4278      3,6222      13,259     -98,786      172,19
+
+? smpl full
+Intervalo completo dos dados: 1:01 - 320:54 (n = 17280)
+
+# Sem: lucro dos controladores igual ao total, sem não controladores provado.
+? smpl v12_controladores == 0 --restrict
+Conjunto de dados completo: 17280 observações
+Amostra atual: 8562 observações
+? summary ret3m_w roa_w --simple
+
+               Média     Mediana        D.P.         Mín         Máx
+ret3m_w       2,7244     0,46394      26,929     -73,110      363,21
+roa_w         2,6082      3,7615      13,199     -98,786      172,19
+
+? smpl full
+Intervalo completo dos dados: 1:01 - 320:54 (n = 17280)
+
+# Sem: rotas aceitas com diferença imaterial de até 0,5%.
+? smpl v12_tolerancia == 0 --restrict
+Conjunto de dados completo: 17280 observações
+Amostra atual: 9086 observações
+? summary ret3m_w roa_w --simple
+
+               Média     Mediana        D.P.         Mín         Máx
+ret3m_w       2,5063     0,28780      27,115     -73,110      363,21
+roa_w         2,4472      3,6133      13,178     -98,786      172,19
+
+? smpl full
+Intervalo completo dos dados: 1:01 - 320:54 (n = 17280)
+
+# Sem: rota TTM de exercício que termina em março.
+? smpl v12_rota_fiscal == 0 --restrict
+Conjunto de dados completo: 17280 observações
+Amostra atual: 9179 observações
+? summary ret3m_w roa_w --simple
+
+               Média     Mediana        D.P.         Mín         Máx
+ret3m_w       2,5144     0,29707      27,166     -73,110      363,21
+roa_w         2,4103      3,6188      13,327     -98,786      172,19
+
+? smpl full
+Intervalo completo dos dados: 1:01 - 320:54 (n = 17280)
+
+# Sem: correção de escala documental.
+? smpl v12_escala == 0 --restrict
+Conjunto de dados completo: 17280 observações
+Amostra atual: 9307 observações
+? summary ret3m_w roa_w --simple
+
+               Média     Mediana        D.P.         Mín         Máx
+ret3m_w       2,4944     0,29577      27,075     -73,110      363,21
+roa_w         2,4226      3,6239      13,260     -98,786      172,19
+
+? smpl full
+Intervalo completo dos dados: 1:01 - 320:54 (n = 17280)
+
+# Sem: regras documentais da Cemig de 2020.
+? smpl v12_cemig == 0 --restrict
+Conjunto de dados completo: 17280 observações
+Amostra atual: 9316 observações
+? summary ret3m_w roa_w --simple
+
+               Média     Mediana        D.P.         Mín         Máx
+ret3m_w       2,4899     0,29457      27,066     -73,110      363,21
+roa_w         2,4273      3,6205      13,259     -98,786      172,19
+
+? smpl full
+Intervalo completo dos dados: 1:01 - 320:54 (n = 17280)
+
+# Sem: data de referência da Camil corrigida.
+? smpl v12_camil == 0 --restrict
+Conjunto de dados completo: 17280 observações
+Amostra atual: 9313 observações
+? summary ret3m_w roa_w --simple
+
+               Média     Mediana        D.P.         Mín         Máx
+ret3m_w       2,4952     0,29577      27,064     -73,110      363,21
+roa_w         2,4273      3,6222      13,262     -98,786      172,19
+
+? smpl full
+Intervalo completo dos dados: 1:01 - 320:54 (n = 17280)
+
+# Sem: documentos redatados pelo recebimento correto.
+? smpl v12_datacao_e2 == 0 --restrict
+Conjunto de dados completo: 17280 observações
+Amostra atual: 9302 observações
+? summary ret3m_w roa_w --simple
+
+               Média     Mediana        D.P.         Mín         Máx
+ret3m_w       2,4843     0,28780      27,066     -73,110      363,21
+roa_w         2,4408      3,6273      13,258     -98,786      172,19
+
+? smpl full
+Intervalo completo dos dados: 1:01 - 320:54 (n = 17280)
+
+# Sem: lucro com IR/CS diferido revertido na DFP seguinte (Fictor).
+? smpl deferred_tax_rev == 0 --restrict
+Conjunto de dados completo: 17280 observações
+Amostra atual: 9316 observações
+? summary ret3m_w roa_w --simple
+
+               Média     Mediana        D.P.         Mín         Máx
+ret3m_w       2,4887     0,29457      27,065     -73,110      363,21
+roa_w         2,4235      3,6205      13,253     -98,786      172,19
+
+? smpl full
+Intervalo completo dos dados: 1:01 - 320:54 (n = 17280)
+
+# Sem: ponta da janela sem negócio na COTAHIST (regra completa do E14).
+? smpl endpoint_no_trade_b3 == 0 --restrict
+Conjunto de dados completo: 17280 observações
+Amostra atual: 9317 observações
+? summary ret3m_w roa_w --simple
+
+               Média     Mediana        D.P.         Mín         Máx
+ret3m_w       2,4914     0,29577      27,065     -73,110      363,21
+roa_w         2,4278      3,6222      13,259     -98,786      172,19
+
+? smpl full
+Intervalo completo dos dados: 1:01 - 320:54 (n = 17280)
+
+# Sem: subscrição com o direito no preço mínimo e banda até 1 pp.
+? smpl right_floor_1pp == 0 --restrict
+Conjunto de dados completo: 17280 observações
+Amostra atual: 9304 observações
+? summary ret3m_w roa_w --simple
+
+               Média     Mediana        D.P.         Mín         Máx
+ret3m_w       2,5395     0,32629      27,044     -73,110      363,21
+roa_w         2,4361      3,6294      13,240     -98,786      172,19
+
+? smpl full
+Intervalo completo dos dados: 1:01 - 320:54 (n = 17280)
+
+# v12.1: sem a transição do IFRS 16 (cenário sem_transicao_ifrs16).
+? smpl ifrs16_transition == 0 --restrict
+Conjunto de dados completo: 17280 observações
+Amostra atual: 8651 observações
+? summary ret3m_w roa_w --simple
+
+               Média     Mediana        D.P.         Mín         Máx
+ret3m_w       1,8861    -0,11854      25,684     -67,565      363,21
+roa_w         2,4734      3,5872      13,433     -98,786      172,19
+
+? smpl full
+Intervalo completo dos dados: 1:01 - 320:54 (n = 17280)
+
+# v12.2: sem as linhas com sinal de mercado ajustado (cenário sem_sinal_mercado_ajustado).
+? smpl signal_adjusted == 0 --restrict
+Conjunto de dados completo: 17280 observações
+Amostra atual: 6901 observações
+? summary ret3m_w roa_w --simple
+
+               Média     Mediana        D.P.         Mín         Máx
+ret3m_w       2,8830     0,68027      26,685     -73,110      363,21
+roa_w         3,3089      3,9868      11,400     -92,870      172,19
+
+? smpl full
+Intervalo completo dos dados: 1:01 - 320:54 (n = 17280)
+
+# v12.2: sem as linhas com capitalização posterior ao documento da CVM (cenário sem_capitalizacao_pos_documento).
+? smpl cap_after_doc == 0 --restrict
+Conjunto de dados completo: 17280 observações
+Amostra atual: 9312 observações
+? summary ret3m_w roa_w --simple
+
+               Média     Mediana        D.P.         Mín         Máx
+ret3m_w       2,4895     0,29457      27,069     -73,110      363,21
+roa_w         2,4272      3,6205      13,262     -98,786      172,19
+
+? smpl full
+Intervalo completo dos dados: 1:01 - 320:54 (n = 17280)
+
+# v12.2: histórico ex ante de pelo menos 8 formações anteriores elegíveis (conhecido na formação).
+? smpl prior_eligible >= 8 --restrict
+Conjunto de dados completo: 17280 observações
+Amostra atual: 8091 observações
+? summary ret3m_w roa_w --simple
+
+               Média     Mediana        D.P.         Mín         Máx
+ret3m_w       2,8758     0,74087      27,398     -73,110      363,21
+roa_w         2,3668      3,6523      13,433     -98,786      172,19
+
+? smpl full
+Intervalo completo dos dados: 1:01 - 320:54 (n = 17280)
+
+# v12.1: sem as linhas que só amadurecem pela antecessora do D1 (cenário sem_maturacao_antecessora).
+? smpl matur_pred == 0 --restrict
+Conjunto de dados completo: 17280 observações
+Amostra atual: 9305 observações
+? summary ret3m_w roa_w --simple
+
+               Média     Mediana        D.P.         Mín         Máx
+ret3m_w       2,4901     0,29337      27,076     -73,110      363,21
+roa_w         2,4217      3,6181      13,262     -98,786      172,19
+
+? smpl full
+Intervalo completo dos dados: 1:01 - 320:54 (n = 17280)
+
+# v12: a janela da Azul de 30/09/2025 (suspensa pelo E09) entra só no cenário incluir_azul_20250930, com o retorno só de preço de
+# -92,623%, em cenarios_linhas_adicionais.csv (como as outras linhas adicionais).
+# v11.4: macro_fca é o macrossetor do FCA vigente na data de formação (macro_sector é o do cadastro atual). Para efeitos de
+# setor só com a informação da data, use macro_fca no lugar de macro_sector.
+# v11.4: os cenários que acrescentam linhas (deslistagem a -30% e -100%; limites inferior e superior das subscrições suspensas do
+# E10) estão em cenarios_linhas_adicionais.csv, fora de base_gretl.csv, com os nomes de base_principal (o nome no Gretl de cada
+# coluna está em dicionario.csv, gretl_name). O retorno dessas linhas é a hipótese do cenário, sem winsorização; as regressoras
+# estão winsorizadas com os limites desta base. Para estimar um cenário, renomeie as colunas e junte as linhas às desta base.
+# Estimação por janela expansiva: na data t, use só linhas com ret_known_date <= data de formação de t
+# (prev_window_known == 0 marca as datas em que a janela anterior ainda não terminou).
+# Avaliação preditiva (estimar.py): o mínimo de observações histórico define quais companhias têm previsão avaliada (linhas de teste);
+# o treino e os coeficientes usam todo o treino elegível, sem o mesmo corte. A versão que também restringe o treino está em
+# comparacao_mesma_amostra.csv (minimo_historico = treino_e_teste).
+Feito

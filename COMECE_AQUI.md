@@ -2,7 +2,12 @@
 
 ## Quero iniciar os exercícios de regressão em painel
 
-**Base atual: [base v12.1 para Gretl](data/exports/mestrado_didatico_v12_1_20261017/base_gretl.csv)** ([LEIA_ME da v12.1](data/exports/mestrado_didatico_v12_1_20261017/LEIA_ME_BASE_DIDATICA_V12_1.md)).
+**Base atual: [base v12.2 para Gretl](data/exports/mestrado_didatico_v12_2_20261017/base_gretl.csv)** ([LEIA_ME da v12.2](data/exports/mestrado_didatico_v12_2_20261017/LEIA_ME_BASE_DIDATICA_V12_2.md)).
+- **v12.2 (18/10/2026):** as mesmas 9.317 observações da v12.1, com o núcleo básico e ampliado idêntico.
+  - Mudanças: as correções de eventos no momento e nos betas, a capitalização da Copel corrigida e a contagem ex ante do histórico (`prior_eligible_formations`).
+  - Planilha: [BASE_ESTUDO_MESTRADO_v12_2.xlsx](BASE_ESTUDO_MESTRADO_v12_2.xlsx).
+
+Base v12.1 (a anterior): [base v12.1 para Gretl](data/exports/mestrado_didatico_v12_1_20261017/base_gretl.csv) ([LEIA_ME da v12.1](data/exports/mestrado_didatico_v12_1_20261017/LEIA_ME_BASE_DIDATICA_V12_1.md)).
 - **v12.1 (17/10/2026):** a v12 com a Rumo pela identidade do emissor, as linhagens da Somos e da Sinqia, a Contax, a maturação pela antecessora do D1 e a marca da transição do IFRS 16.
   - São 9.317 observações de 320 companhias e comum de 9.132.
   - Planilha: [BASE_ESTUDO_MESTRADO_v12_1.xlsx](BASE_ESTUDO_MESTRADO_v12_1.xlsx).

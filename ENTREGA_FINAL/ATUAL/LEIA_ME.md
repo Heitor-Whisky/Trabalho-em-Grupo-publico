@@ -1,6 +1,11 @@
-# Entrega atual — v12 (painel) e v12.1 (formação e base)
+# Entrega atual — v12 (painel) e v12.2 (formação e base)
 
-A base vigente é a [v12.1](../../data/exports/mestrado_didatico_v12_1_20261017/LEIA_ME_BASE_DIDATICA_V12_1.md), com 9.317 observações de 320 companhias e a comum (ampliado) de 9.132. Ela usa o painel v12 e a [formação v12.1](../../data/audits/formacao_v12_1_20261017/LEIA_ME.md), sem rodada contábil.
+A base vigente é a [v12.2](../../data/exports/mestrado_didatico_v12_2_20261017/LEIA_ME_BASE_DIDATICA_V12_2.md), revista pela [auditoria independente da v12.1](../../data/audits/auditoria_independente_v12_1_20261017/RELATORIO_AUDITORIA_V12_1.md).
+- Tem as mesmas 9.317 observações e o núcleo básico e ampliado idêntico ao da v12.1.
+- O momento e os betas passam a usar as correções de eventos, e a capitalização da Copel em 03/2026 é corrigida; o conjunto mercado tem 8.598 linhas.
+- A planilha é a [BASE_ESTUDO_MESTRADO_v12_2.xlsx](../../BASE_ESTUDO_MESTRADO_v12_2.xlsx).
+
+A base anterior, que continua disponível, é a [v12.1](../../data/exports/mestrado_didatico_v12_1_20261017/LEIA_ME_BASE_DIDATICA_V12_1.md), com 9.317 observações de 320 companhias e a comum (ampliado) de 9.132. Ela usa o painel v12 e a [formação v12.1](../../data/audits/formacao_v12_1_20261017/LEIA_ME.md), sem rodada contábil.
 
 Mudanças em relação à v12:
 - a Rumo pela identidade do emissor;

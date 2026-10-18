@@ -162,3 +162,23 @@ Plano e decisões: [PROXIMA_ETAPA_V12.md](PROXIMA_ETAPA_V12.md). Entregas: [form
 - **"Sem Setor Principal":** a regra de predominância não foi decidida.
 - **Bradespar, General Shopping, IGB e Porto do Açu:** mudança de política contábil de uma companhia só; seguem sem alerta, pelo precedente da Jereissati.
 - **EUCA4 30/09/2011:** continua `inconclusivo` no teste de provento.
+
+## 6. Situação depois da v12.2 (18/10/2026)
+
+Origem: [auditoria independente da v12.1](../../data/audits/auditoria_independente_v12_1_20261017/RELATORIO_AUDITORIA_V12_1.md). Entregas: [formação v12.2](../../data/audits/formacao_v12_2_20261017/LEIA_ME.md) e [base v12.2](../../data/exports/mestrado_didatico_v12_2_20261017/LEIA_ME_BASE_DIDATICA_V12_2.md).
+
+**Correções feitas:**
+- **Sinais de mercado:** as correções de eventos passam a valer no momento e nos betas (`event_corrections`, com 5 pp e 1%):
+  - 2.416 linhas da base mudam de sinal;
+  - o caso do GPA está resolvido;
+  - 164 momentos e 7 betas ficam nulos por falta de reconstrução.
+- **Capitalização:** as 7 linhas foram conciliadas: 5 explicadas, 1 sem efeito e 1 corrigida (dupla contagem da Copel em 03/2026). A sensibilidade da regressão não muda o t de `ln_me` nem o de B/M de forma relevante.
+
+**Escolhas documentadas:**
+- **Históricos curtos:** não há mínimo de observações finais. A contagem ex ante `prior_eligible_formations` foi exportada e há uma comparação com os mínimos ex post e ex ante. O ROA perde significância só com o mínimo ex ante de 16 formações.
+- **Rumo Logística:** avaliada e não incluída (teto de 3 linhas).
+
+**Fica aberto, com o motivo:**
+- **Meses antes de 2010** nos betas de 60 meses: não há série B3 de referência.
+- **Limiares de 5 pp e de 1%:** são escolhas e não têm cenário de limiar alternativo. O cenário `sem_sinal_mercado_ajustado` retira todas as linhas afetadas.
+- **Os demais itens da seção 5:** bloco B, NEFIN e 3T26, "Sem Setor Principal" e a Rumo Logística como antecessora.

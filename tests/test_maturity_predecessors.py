@@ -29,3 +29,12 @@ def test_dates_outside_the_pool_do_not_count_and_bad_pairs_fail():
         predecessor_maturity(d, pool, mature, 4, [{"company_id": "NEW", "predecessor": "NONE"}])
     with pytest.raises(ValueError, match="repetido"):
         predecessor_maturity(d, pool, mature, 4, [{"company_id": "NEW", "predecessor": "OLD"}, {"company_id": "NEW", "predecessor": "OLD"}])
+
+
+def test_prior_eligible_formations_counts_earlier_pool_dates_and_the_predecessor():
+    from marketdata.services.estimation_preparation import prior_eligible_formations
+    d, pool, _ = frame()
+    own = prior_eligible_formations(d, pool)
+    assert own.tolist() == [0, 1, 2, 0, 1, 2, 3, 4]
+    joined = prior_eligible_formations(d, pool, [{"company_id": "NEW", "predecessor": "OLD"}])
+    assert joined.tolist() == [0, 1, 2, 3, 4, 5, 6, 7]

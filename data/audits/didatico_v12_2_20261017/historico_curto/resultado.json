@@ -1,0 +1,125 @@
+{
+  "companhias": 320,
+  "linhas": 9317,
+  "companhias_menos_de_20_obs": 134,
+  "companhias_menos_de_8_obs": 31,
+  "linhas_de_companhias_com_menos_de_20_obs": 1482,
+  "distribuicao": [
+    {
+      "observacoes_finais": "menos_de_8",
+      "companhias": 31,
+      "linhas": 134
+    },
+    {
+      "observacoes_finais": "8_a_19",
+      "companhias": 103,
+      "linhas": 1348
+    },
+    {
+      "observacoes_finais": "20_ou_mais",
+      "companhias": 186,
+      "linhas": 7835
+    }
+  ],
+  "distribuicao_ex_ante": [
+    {
+      "formacoes_anteriores_na_data": "menos_de_8",
+      "linhas": 1226,
+      "companhias": 317
+    },
+    {
+      "formacoes_anteriores_na_data": "8_a_15",
+      "linhas": 2220,
+      "companhias": 305
+    },
+    {
+      "formacoes_anteriores_na_data": "16_ou_mais",
+      "linhas": 5871,
+      "companhias": 250
+    }
+  ],
+  "t_do_roa": {
+    "ampliado|efeitos_fixos_companhia_data": {
+      "ex_ante_16_formacoes": -0.24,
+      "ex_ante_8_formacoes": -0.01,
+      "ex_post_20_obs": 0.27,
+      "ex_post_8_obs": 0.4,
+      "principal": 0.32
+    },
+    "ampliado|fama_macbeth": {
+      "ex_ante_16_formacoes": 1.39,
+      "ex_ante_8_formacoes": 2.45,
+      "ex_post_20_obs": 2.28,
+      "ex_post_8_obs": 2.54,
+      "principal": 2.57
+    },
+    "ampliado|mqo_efeito_data": {
+      "ex_ante_16_formacoes": 1.52,
+      "ex_ante_8_formacoes": 2.76,
+      "ex_post_20_obs": 2.43,
+      "ex_post_8_obs": 2.79,
+      "principal": 2.8
+    },
+    "basico|efeitos_fixos_companhia_data": {
+      "ex_ante_16_formacoes": -0.97,
+      "ex_ante_8_formacoes": -0.87,
+      "ex_post_20_obs": -0.58,
+      "ex_post_8_obs": -0.65,
+      "principal": -0.73
+    },
+    "basico|fama_macbeth": {
+      "ex_ante_16_formacoes": 1.41,
+      "ex_ante_8_formacoes": 2.4,
+      "ex_post_20_obs": 2.34,
+      "ex_post_8_obs": 2.68,
+      "principal": 2.54
+    },
+    "basico|mqo_efeito_data": {
+      "ex_ante_16_formacoes": 1.42,
+      "ex_ante_8_formacoes": 2.69,
+      "ex_post_20_obs": 2.17,
+      "ex_post_8_obs": 2.89,
+      "principal": 2.87
+    }
+  },
+  "linhas_por_amostra": {
+    "ampliado": {
+      "ex_ante_16_formacoes": 5759,
+      "ex_ante_8_formacoes": 7937,
+      "ex_post_20_obs": 7706,
+      "ex_post_8_obs": 9004,
+      "principal": 9132
+    },
+    "basico": {
+      "ex_ante_16_formacoes": 5871,
+      "ex_ante_8_formacoes": 8091,
+      "ex_post_20_obs": 7835,
+      "ex_post_8_obs": 9183,
+      "principal": 9317
+    }
+  },
+  "fora_da_amostra_r2": {
+    "principal|basico|mqo_agrupado": -0.00505,
+    "principal|basico|efeitos_fixos": -0.11299,
+    "principal|basico|fama_macbeth": -0.00329,
+    "principal|ampliado|mqo_agrupado": -0.00701,
+    "principal|ampliado|efeitos_fixos": -0.12587,
+    "principal|ampliado|fama_macbeth": -0.00459,
+    "ex_ante_8_formacoes|basico|mqo_agrupado": -0.00599,
+    "ex_ante_8_formacoes|basico|efeitos_fixos": -0.09567,
+    "ex_ante_8_formacoes|basico|fama_macbeth": -0.00481,
+    "ex_ante_8_formacoes|ampliado|mqo_agrupado": -0.00916,
+    "ex_ante_8_formacoes|ampliado|efeitos_fixos": -0.10317,
+    "ex_ante_8_formacoes|ampliado|fama_macbeth": -0.00663,
+    "ex_ante_16_formacoes|basico|mqo_agrupado": -0.00887,
+    "ex_ante_16_formacoes|basico|efeitos_fixos": -0.11688,
+    "ex_ante_16_formacoes|basico|fama_macbeth": -0.00936,
+    "ex_ante_16_formacoes|ampliado|mqo_agrupado": -0.01531,
+    "ex_ante_16_formacoes|ampliado|efeitos_fixos": -0.12564,
+    "ex_ante_16_formacoes|ampliado|fama_macbeth": -0.02128
+  },
+  "inputs": {
+    "data\\exports\\mestrado_didatico_v12_2_20261017\\base_principal.parquet": "15ea2510b6308037b459f252bc8e2adb04f313792f219260ac60ba1325992cab"
+  },
+  "code_sha256": "07a79e67267779a36df6490725808af6ed07d2fcd9fe284ec0012693105e8ac0"
+}

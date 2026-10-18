@@ -46,6 +46,9 @@ Optional key of v12.1, absent by default: maturity_predecessors (list of {compan
 formation_eligible (other maturity rules ignore it), a successor's row also counts its predecessor issuer's earlier formation-eligible dates (issuer identity, D1);
 the rows that mature only that way carry maturity_via_predecessor (the scenario without them is the same configuration without the key).
 
+Optional key of v12.2, absent by default: prior_eligible_count = true exports prior_eligible_formations, the count of earlier
+formation-eligible dates of the company known at the formation (the maturity count), for history thresholds without ex post information.
+
 Optional keys of the v11.2 review, absent by default: minimum_observation_scenarios.gretl_common (ready Gretl restrictions for the
 minimum counted in the main sample and cut to the common one, and counted inside the common one) and gretl_restrictions_note
 (comment lines at the top of restricoes_gretl.inp).
@@ -250,6 +253,18 @@ def predecessor_maturity(d,pool,mature,minimum,pairs):
             count=np.searchsorted(dates,d.loc[rows,'signal_date'].to_numpy(),side='left')
             via.loc[rows]=count>=minimum
     return via
+
+
+def prior_eligible_formations(d,pool,pairs=None):
+    """Earlier formation dates on which the company already passed every formation-information filter (the count behind the maturity
+    rule, known at the formation date; v12.2, ``prior_eligible_count``). For the successors of ``maturity_predecessors`` the predecessor's
+    dates count too (distinct dates). Null on rows outside the pool."""
+    count=_prior_count(d,pool,pool)
+    for p in pairs or []:
+        dates=np.unique(d.loc[pool&d.company_id.isin([p['company_id'],p['predecessor']]),'signal_date'].to_numpy())
+        rows=d.index[pool&d.company_id.eq(p['company_id'])]
+        if len(rows):count.loc[rows]=np.searchsorted(dates,d.loc[rows,'signal_date'].to_numpy(),side='left')
+    return count.astype('Int64')
 
 
 def _prior_count(d,rows,reference):
@@ -538,6 +553,7 @@ def prepare_frame(panel, metadata, cfg):
     # returns: its maturity is the formation-eligible count whatever maturity_basis selects for the sample.
     if needs_formation_mask(cfg):d['formation_eligible']=pool&mature
     if via is not None:d['maturity_via_predecessor']=via
+    if cfg.get('prior_eligible_count'):d['prior_eligible_formations']=prior_eligible_formations(d,pool,cfg.get('maturity_predecessors'))  # v12.2
     d['exclusion_reasons']=reasons;d['primary_exclusion']=[a[0] if a else 'included' for a in reasons]
     d['included_main']=active
     d['estimation_id']=d.company_id+'|'+d.signal_period.fillna('unknown')
@@ -1189,6 +1205,7 @@ def execute(config_path):
         else:panel['statement_fallback_used']=False
     audit,sample,losses=prepare_frame(panel,meta,cfg)
     if cfg.get('maturity_predecessors'):new_columns+=['maturity_via_predecessor']  # v12.1
+    if cfg.get('prior_eligible_count'):new_columns+=['prior_eligible_formations']  # v12.2
     names=['return_future_pct']+[f['name'] for f in cfg['features']]
     population=audit.loc[audit.formation_eligible] if population_rule=='formation_eligible' else None
     bounds,winsor_notes=winsorize(sample,cfg,names,population=population)

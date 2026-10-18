@@ -12,6 +12,9 @@ instead of the provider volume (``b3_liquidity_prices``); prices and returns are
 Optional v11.1 keys, absent by default: ``inputs.liquidity_successions`` (documented code
 successions of the same company measured across the change, ``liquidity_successions``) and
 ``liquidity_volume_basis_label`` (labels volume_basis by the B3 volume actually used).
+Optional v12.2 keys, absent by default: ``market_signals.event_corrections`` with ``inputs.signal_reference_series`` (list of B3
+series files): the return corrections and the B3 monthly returns enter momentum and betas (marketdata.services.market_signals).
+
 Optional v12 block, absent by default: ``market_signals`` (with ``inputs.market_factors``, the NEFIN daily factors, and
 ``inputs.market_capitalization``, the frozen documental capitalization) adds momentum 12-1, CAPM and Fama-French 3 betas, the
 market value of the formation month and the factor-adjusted returns of the 3-month window (marketdata.services.market_signals).
@@ -833,7 +836,16 @@ def execute(config_path):
         if "market_factors" not in inputs or "market_capitalization" not in inputs:
             raise ValueError("market_signals requer inputs.market_factors e inputs.market_capitalization")
         capitalization = pl.read_parquet(inputs["market_capitalization"], columns=["company_id", "ano_mes", "d", "finalidade", "me_documental"])
-        merged = add_market_signals(merged, extras["prices"], load_factors(inputs["market_factors"]), capitalization, cfg["market_signals"])
+        reference = None
+        if (cfg["market_signals"] or {}).get("event_corrections") is not None and cfg["inputs"].get("signal_reference_series"):
+            # v12.2: B3 total-return series used to reconstruct the monthly series of momentum and betas (first file wins per bar)
+            paths = [resolve(x) for x in cfg["inputs"]["signal_reference_series"]]
+            reference = pl.concat([pl.read_parquet(x, columns=["provider_symbol", "date", "adjusted_close", "volume", "adjustment_segment"])
+                                   .with_columns(pl.col("adjustment_segment").cast(pl.Int64), pl.col("volume").cast(pl.Float64)) for x in paths]
+                                  ).unique(["provider_symbol", "date"], keep="first", maintain_order=True)
+            inputs |= {f"signal_reference_series_{i}": x for i, x in enumerate(paths)}
+        merged = add_market_signals(merged, extras["prices"], load_factors(inputs["market_factors"]), capitalization, cfg["market_signals"],
+                                    reference=reference)
     final = out
     out = begin_output(final)  # written in <out>.partial, published at the end (one rerun rule for every command)
     merged.write_parquet(out / "painel_formacao.parquet", compression="zstd")

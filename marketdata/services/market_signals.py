@@ -17,6 +17,17 @@ date, and the factor-adjusted returns over the formation's own 3-month window:
   MKT_w + b_smb * SMB_w + b_hml * HML_w), with R the formation return after corrections and each factor compounded from the daily
   NEFIN series between the entry and exit dates (both on the factor calendar). ``factor_status_3m`` says why a value is missing:
   sem_retorno, sem_beta or nefin_sem_cobertura (exit after the last NEFIN day).
+
+Optional v12.2 option, absent by default: ``event_corrections`` ({"divergence": 0.05, "material_log": 0.01}) carries the formation's
+return corrections, and the B3 series of ``reference`` (inputs.signal_reference_series), into the monthly series of momentum and
+betas, which otherwise read the provider bars as they are (the audit of v12.1 found the GPA spin-off of March 2021 in them):
+- reconstruction: a month of a Yahoo symbol whose B3 series (<ticker>.B3) has the same two bar dates in one adjustment segment takes
+  the B3 monthly return when the two differ by more than ``divergence`` (5 pp), and also when the month lies in a corrected window;
+- restriction: a month of a window of the same symbol that the formation corrected or suspended, with |ln k| > ``material_log`` or k
+  unknown (k = (1 + corrected) / (1 + provider) over the window), and without a B3 reconstruction, leaves the beta regression; momentum
+  is multiplied by k when the whole window lies inside [m-12, m-1] and k is known, else it is null.
+Columns added only with the option: ``mom_adjustment`` (b3_mensal, janela_corrigida, restrito or null), ``beta_months_replaced``,
+``beta_months_excluded`` and ``signal_adjusted`` (any of the above). The factor-adjusted returns follow the new betas.
 """
 import numpy as np
 import polars as pl
@@ -70,14 +81,67 @@ def _index(column):
     return pl.col(column).dt.year() * 12 + pl.col(column).dt.month() - 1
 
 
-def momentum_and_beta(formation, monthly, factors, min_months=24, max_months=60):
-    """mom_12_1 and the betas of each (company, formation date) on its selected symbol (formation month m; prices up to m-1)."""
+def monthly_returns(monthly):
+    """Consecutive-month returns in one adjustment segment: P(m) / P(m-1) - 1, with both bar dates."""
     m = monthly.with_columns(_index("month").alias("_i"))
-    r = (m.sort("provider_symbol", "month").with_columns(
+    return (m.sort("provider_symbol", "month").with_columns(
             *[pl.col(c).shift(1).over("provider_symbol").alias("prev_" + c) for c in ["date", "adjusted_close", "segment", "_i"]])
-         .filter((pl.col("prev__i") == pl.col("_i") - 1) & (pl.col("prev_segment") == pl.col("segment")))
-         .with_columns((pl.col("adjusted_close") / pl.col("prev_adjusted_close") - 1).alias("ret")))
-    r = factor_span(r, factors, "prev_date", "date", "f_", exact=False).drop_nulls(["ret", "f_rf", "f_mkt", "f_smb", "f_hml"])
+            .filter((pl.col("prev__i") == pl.col("_i") - 1) & (pl.col("prev_segment") == pl.col("segment")))
+            .with_columns((pl.col("adjusted_close") / pl.col("prev_adjusted_close") - 1).alias("ret")))
+
+
+def correction_windows(formation, material_log=0.01):
+    """Windows of the formation's selected symbols that the formation corrected or suspended (v12.2): provider_symbol, w_entry, w_exit,
+    w_k = (1 + corrected) / (1 + provider) over the window (null when unknown: suspensions, missing provider return) and ``w_material``
+    (k unknown or |ln k| > material_log)."""
+    w = formation.filter(pl.col("return_correction_type_3m").is_not_null() & pl.col("provider_symbol").is_not_null()).select(
+        "provider_symbol", pl.col("entry_3m").alias("w_entry"), pl.col("exit_3m").alias("w_exit"), pl.col("return_correction_type_3m").alias("w_type"),
+        pl.when(pl.col("return_correction_type_3m") != "suspend").then((1 + pl.col("return_yahoo_adj_3m")) / (1 + pl.col("return_original_3m"))).alias("w_k"))
+    w = w.with_columns(pl.when(pl.col("w_k").is_finite() & (pl.col("w_k") > 0)).then(pl.col("w_k")).alias("w_k"))
+    return w.with_columns((pl.col("w_k").is_null() | (pl.col("w_k").log().abs() > material_log)).alias("w_material")).filter(
+        pl.col("w_entry").is_not_null() & pl.col("w_exit").is_not_null())
+
+
+def corrected_returns(r, reference, windows, divergence=0.05):
+    """Monthly returns of ``r`` with the v12.2 reconstruction and restriction (see the module text): adds ``ret_used`` (null when the month
+    leaves the beta regression), ``replaced`` (B3 month used) and ``excluded``."""
+    out = r.with_columns(pl.when(pl.col("provider_symbol").str.ends_with(".SA")).then(pl.col("provider_symbol").str.replace(r"\.SA$", ".B3"))
+                         .alias("_b3"))
+    if reference is not None:
+        ref = monthly_returns(reference).select(pl.col("provider_symbol").alias("_b3"), "month", pl.col("date").alias("_b3_date"),
+                                                pl.col("prev_date").alias("_b3_prev"), pl.col("ret").alias("ret_b3"))
+        out = out.join(ref, on=["_b3", "month"], how="left").with_columns(
+            pl.when((pl.col("_b3_date") == pl.col("date")) & (pl.col("_b3_prev") == pl.col("prev_date"))).then(pl.col("ret_b3")).alias("ret_b3"))
+        out = out.drop("_b3_date", "_b3_prev")
+    else:
+        out = out.with_columns(pl.lit(None, pl.Float64).alias("ret_b3"))
+    mat = windows.filter(pl.col("w_material")).select("provider_symbol", "w_entry", "w_exit")
+    hit = (out.select("provider_symbol", "date", "prev_date").join(mat, on="provider_symbol", how="inner")
+           .filter((pl.col("w_entry") < pl.col("date")) & (pl.col("prev_date") < pl.col("w_exit"))).select("provider_symbol", "date").unique()
+           .with_columns(pl.lit(True).alias("_in_window")))
+    out = out.join(hit, on=["provider_symbol", "date"], how="left").with_columns(pl.col("_in_window").fill_null(False))
+    comparable = pl.col("ret_b3").is_not_null()
+    replaced = comparable & (((pl.col("ret") - pl.col("ret_b3")).abs() > divergence) | pl.col("_in_window"))
+    excluded = pl.col("_in_window") & ~comparable
+    return out.with_columns(replaced.alias("replaced"), excluded.alias("excluded")).with_columns(
+        pl.when(pl.col("excluded")).then(None).when(pl.col("replaced")).then(pl.col("ret_b3")).otherwise(pl.col("ret")).alias("ret_used")
+    ).drop("_b3", "_in_window")
+
+
+def momentum_and_beta(formation, monthly, factors, min_months=24, max_months=60, corrections=None):
+    """mom_12_1 and the betas of each (company, formation date) on its selected symbol (formation month m; prices up to m-1).
+    ``corrections`` (v12.2): {"reference": B3 monthly prices or None, "windows": correction_windows(...), "divergence": 0.05}."""
+    m = monthly.with_columns(_index("month").alias("_i"))
+    r = monthly_returns(monthly)
+    win = {}
+    if corrections is not None:
+        r = corrected_returns(r, corrections["reference"], corrections["windows"], corrections.get("divergence", 0.05))
+        r = r.with_columns(pl.col("ret").alias("ret_provider"), pl.col("ret_used").alias("ret"))
+        r = factor_span(r, factors, "prev_date", "date", "f_", exact=False).drop_nulls(["f_rf", "f_mkt", "f_smb", "f_hml"])
+        r = r.filter(pl.col("ret").is_not_null() | pl.col("excluded"))
+        win = {k[0]: g for k, g in corrections["windows"].filter(pl.col("w_material")).partition_by("provider_symbol", as_dict=True).items()}
+    else:
+        r = factor_span(r, factors, "prev_date", "date", "f_", exact=False).drop_nulls(["ret", "f_rf", "f_mkt", "f_smb", "f_hml"])
     bars = {k[0]: g.sort("_i") for k, g in m.partition_by("provider_symbol", as_dict=True).items()}
     rets = {k[0]: g.sort("_i") for k, g in r.partition_by("provider_symbol", as_dict=True).items()}
     rows = []
@@ -92,11 +156,16 @@ def momentum_and_beta(formation, monthly, factors, min_months=24, max_months=60)
                     and (start is None or start_bar["date"][0] >= start)):
                 out |= {"mom_12_1": end_bar["adjusted_close"][0] / start_bar["adjusted_close"][0] - 1, "mom_start_date": start_bar["date"][0],
                         "mom_end_date": end_bar["date"][0]}
+                if corrections is not None:
+                    out |= _corrected_momentum(out, rets.get(symbol), win.get(symbol))
         h = rets.get(symbol)
         if h is not None:
             h = h.filter((pl.col("_i") <= i - 1) & (pl.col("_i") > i - 1 - max_months))
             if start is not None:
                 h = h.filter(pl.col("prev_date") >= start)
+            if corrections is not None:
+                out |= {"beta_months_replaced": int(h["replaced"].sum()), "beta_months_excluded": int(h["excluded"].sum())}
+                h = h.filter(~pl.col("excluded"))
             out["beta_months"] = h.height
             if h.height >= min_months:
                 y = (h["ret"] - h["f_rf"]).to_numpy()
@@ -109,7 +178,34 @@ def momentum_and_beta(formation, monthly, factors, min_months=24, max_months=60)
         rows.append(out)
     schema = {"company_id": pl.String, "formation_date": pl.Date, "mom_12_1": pl.Float64, "mom_start_date": pl.Date, "mom_end_date": pl.Date,
               "beta_capm": pl.Float64, "beta_ff3_mkt": pl.Float64, "beta_ff3_smb": pl.Float64, "beta_ff3_hml": pl.Float64, "beta_months": pl.Int64}
+    if corrections is not None:
+        schema |= {"mom_adjustment": pl.String, "beta_months_replaced": pl.Int64, "beta_months_excluded": pl.Int64}
     return pl.DataFrame(rows, schema=schema)
+
+
+def _corrected_momentum(out, h, windows):
+    """v12.2 momentum: the provider price ratio times, over the months of [mom_start_date, mom_end_date], (1 + B3) / (1 + provider) for
+    each reconstructed month and k for each restricted corrected window wholly inside the span; null when such a window is cut by the
+    span or has no k."""
+    s, e = out["mom_start_date"], out["mom_end_date"]
+    factor, label, excluded = 1.0, None, None
+    if h is not None:
+        span = h.filter((pl.col("prev_date") >= s) & (pl.col("date") <= e))
+        for r in span.filter(pl.col("replaced")).iter_rows(named=True):
+            factor *= (1 + r["ret"]) / (1 + r["ret_provider"])
+            label = "b3_mensal"
+        excluded = span.filter(pl.col("excluded"))
+    if windows is not None and excluded is not None and excluded.height:
+        for w in windows.iter_rows(named=True):
+            if not excluded.filter((pl.col("prev_date") < w["w_exit"]) & (pl.col("date") > w["w_entry"])).height:
+                continue
+            if w["w_k"] is None or not (w["w_entry"] > s and w["w_exit"] <= e):
+                return {"mom_12_1": None, "mom_adjustment": "restrito"}
+            factor *= w["w_k"]
+            label = "janela_corrigida"
+    if label is None:
+        return {"mom_adjustment": None}
+    return {"mom_12_1": (1 + out["mom_12_1"]) * factor - 1, "mom_adjustment": label}
 
 
 def market_value(formation, capitalization):
@@ -142,20 +238,35 @@ def factor_adjusted(formation, betas, factors):
     return f.select(KEY + ["ret_capm_3m", "ret_ff3_3m", "factor_rf_3m", "factor_mkt_3m", "factor_smb_3m", "factor_hml_3m", "factor_status_3m"])
 
 
-def add_market_signals(merged, prices, factors, capitalization, options=None):
-    """The signals above joined to the formation panel (one row per KEY, nothing else changes)."""
+EVENT_COLUMNS = ["mom_adjustment", "beta_months_replaced", "beta_months_excluded", "signal_adjusted"]
+
+
+def add_market_signals(merged, prices, factors, capitalization, options=None, reference=None):
+    """The signals above joined to the formation panel (one row per KEY, nothing else changes). ``reference`` (v12.2): B3 series prices
+    for ``options["event_corrections"]``."""
     options = options or {}
     symbols = set(merged["provider_symbol"].drop_nulls().to_list())
     monthly = monthly_prices(prices, symbols)
+    event = options.get("event_corrections")
+    corrections = None
+    if event is not None:
+        b3 = {x.removesuffix(".SA") + ".B3" for x in symbols if x.endswith(".SA")}
+        corrections = {"reference": monthly_prices(reference, b3) if reference is not None else None,
+                       "windows": correction_windows(merged, event.get("material_log", 0.01)), "divergence": event.get("divergence", 0.05)}
     betas = momentum_and_beta(merged.select(KEY + ["provider_symbol", "occurrence_start"]), monthly, factors,
-                              options.get("beta_min_months", 24), options.get("beta_max_months", 60))
+                              options.get("beta_min_months", 24), options.get("beta_max_months", 60), corrections=corrections)
+    columns = list(COLUMNS)
+    if event is not None:
+        betas = betas.with_columns((pl.col("mom_adjustment").is_not_null() | (pl.col("beta_months_replaced").fill_null(0) > 0)
+                                    | (pl.col("beta_months_excluded").fill_null(0) > 0)).alias("signal_adjusted"))
+        columns += EVENT_COLUMNS
     value = market_value(merged, capitalization)
     adjusted = factor_adjusted(merged, betas, factors)
     signals = betas.join(value, on=KEY, how="left", validate="1:1").join(adjusted, on=KEY, how="left", validate="1:1")
-    clash = [c for c in COLUMNS if c in merged.columns]
+    clash = [c for c in columns if c in merged.columns]
     if clash:
         raise ValueError("Colunas de sinais de mercado já existem no painel de formação: " + ", ".join(clash))
-    out = merged.join(signals.select(KEY + COLUMNS), on=KEY, how="left", validate="1:1")
+    out = merged.join(signals.select(KEY + columns), on=KEY, how="left", validate="1:1")
     if out.height != merged.height:
         raise ValueError("Sinais de mercado mudaram o número de linhas")
     return out

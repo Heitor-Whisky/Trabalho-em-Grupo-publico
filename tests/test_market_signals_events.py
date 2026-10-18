@@ -1,0 +1,74 @@
+"""v12.2: return corrections and B3 monthly returns propagated to momentum and betas (market_signals event_corrections)."""
+from datetime import date
+
+import polars as pl
+import pytest
+
+from marketdata.services import market_signals as ms
+from tests.test_market_signals import CAP, factors, prices_from
+
+FD = date(2020, 6, 30)
+
+
+def with_window(entry, exit, kind, original, corrected):
+    """Formation rows: the formation itself (2020-06-30) and an earlier window of the same symbol with a correction."""
+    rows = [{"company_id": "A", "formation_date": FD, "provider_symbol": "AAAA3.SA", "occurrence_start": "2015-01-02", "entry_3m": date(2020, 7, 1),
+             "exit_3m": date(2020, 9, 30), "return_yahoo_adj_3m": 0.05, "return_original_3m": 0.05, "return_correction_type_3m": None},
+            {"company_id": "A", "formation_date": date(2019, 12, 31), "provider_symbol": "AAAA3.SA", "occurrence_start": "2015-01-02", "entry_3m": entry,
+             "exit_3m": exit, "return_yahoo_adj_3m": corrected, "return_original_3m": original, "return_correction_type_3m": kind}]
+    return pl.DataFrame(rows, schema={"company_id": pl.String, "formation_date": pl.Date, "provider_symbol": pl.String, "occurrence_start": pl.String,
+                                      "entry_3m": pl.Date, "exit_3m": pl.Date, "return_yahoo_adj_3m": pl.Float64, "return_original_3m": pl.Float64,
+                                      "return_correction_type_3m": pl.String})
+
+
+def jump(p, day, factor):
+    """An artificial provider jump: every bar from ``day`` on multiplied by ``factor`` (like the Yahoo spin-off artifact)."""
+    return p.with_columns(pl.when(pl.col("date") >= day).then(pl.col("adjusted_close") * factor).otherwise(pl.col("adjusted_close")).alias("adjusted_close"))
+
+
+def test_without_the_option_nothing_changes(tmp_path):
+    f = factors(tmp_path / "f.csv")
+    p = prices_from(f, beta=1.2)
+    frame = with_window(date(2020, 1, 2), date(2020, 3, 31), "documental", 1.0, 0.0)
+    plain = ms.add_market_signals(frame, p, f, CAP)
+    assert "signal_adjusted" not in plain.columns
+
+
+def test_restricted_window_leaves_beta_and_momentum_takes_k(tmp_path):
+    f = factors(tmp_path / "f.csv")
+    true = prices_from(f, beta=1.2)
+    p = jump(true, date(2020, 2, 14), 3.0)  # provider error inside the window 2020-01-02..2020-03-31
+    w0 = true.filter(pl.col("date") == date(2020, 1, 2))["adjusted_close"][0]
+    w1 = true.filter(pl.col("date") == date(2020, 3, 31))["adjusted_close"][0]
+    corrected = w1 / w0 - 1
+    original = 3.0 * (1 + corrected) - 1
+    frame = with_window(date(2020, 1, 2), date(2020, 3, 31), "documental", original, corrected)
+    opts = {"event_corrections": {"divergence": 0.05, "material_log": 0.01}}
+    out = ms.add_market_signals(frame, p, f, CAP, opts).filter(pl.col("formation_date") == FD).row(0, named=True)
+    ref = ms.add_market_signals(frame, true, f, CAP).filter(pl.col("formation_date") == FD).row(0, named=True)
+    assert out["beta_months_excluded"] == 3 and out["beta_months"] == 57
+    assert out["beta_capm"] == pytest.approx(1.2, abs=0.02)
+    assert out["mom_adjustment"] == "janela_corrigida"
+    assert out["mom_12_1"] == pytest.approx(ref["mom_12_1"], rel=1e-9)
+    assert out["signal_adjusted"]
+
+
+def test_window_cut_by_the_momentum_span_makes_momentum_null(tmp_path):
+    f = factors(tmp_path / "f.csv")
+    p = prices_from(f, beta=1.0)
+    frame = with_window(date(2020, 4, 1), date(2020, 6, 30), "suspend", 0.4, None)  # suspended, overlaps the end of the span (May 2020)
+    out = ms.add_market_signals(frame, p, f, CAP, {"event_corrections": {}}).filter(pl.col("formation_date") == FD).row(0, named=True)
+    assert out["mom_12_1"] is None and out["mom_adjustment"] == "restrito"
+
+
+def test_divergent_month_takes_the_b3_return(tmp_path):
+    f = factors(tmp_path / "f.csv")
+    true = prices_from(f, beta=1.1)
+    p = jump(true, date(2019, 10, 15), 1.5)  # provider error with no correction; the B3 series is right
+    b3 = true.with_columns(pl.lit("AAAA3.B3").alias("provider_symbol"))
+    frame = with_window(date(2018, 1, 2), date(2018, 3, 29), "documental", 0.1, 0.1)  # immaterial window (k = 1)
+    out = ms.add_market_signals(frame, p, f, CAP, {"event_corrections": {}}, reference=b3).filter(pl.col("formation_date") == FD).row(0, named=True)
+    ref = ms.add_market_signals(frame, true, f, CAP).filter(pl.col("formation_date") == FD).row(0, named=True)
+    assert out["beta_months_replaced"] == 1 and out["beta_months_excluded"] == 0
+    assert out["beta_capm"] == pytest.approx(ref["beta_capm"], abs=1e-9)
+    assert out["mom_adjustment"] == "b3_mensal" and out["mom_12_1"] == pytest.approx(ref["mom_12_1"], rel=1e-9)

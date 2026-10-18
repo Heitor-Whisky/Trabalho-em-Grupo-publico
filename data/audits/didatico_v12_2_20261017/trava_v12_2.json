@@ -1,0 +1,82 @@
+{
+  "linhas": 9317,
+  "companhias": 320,
+  "celulas_por_causa": {
+    "capitalizacao_copel": 5,
+    "insumo_formacao_v12_2": 3388,
+    "sinais_mercado_v12_2": 39119
+  },
+  "colunas_por_causa": {
+    "capitalizacao_copel": [
+      "ln_me",
+      "bm",
+      "market_value",
+      "bm_winsor",
+      "bm_winsor_w25"
+    ],
+    "insumo_formacao_v12_2": [
+      "source_entry_snapshot",
+      "source_exit_snapshot"
+    ],
+    "sinais_mercado_v12_2": [
+      "mom_pct",
+      "beta_capm",
+      "mom_12_1",
+      "beta_ff3_mkt",
+      "beta_ff3_smb",
+      "beta_ff3_hml",
+      "beta_months",
+      "ret_capm_3m",
+      "ret_ff3_3m",
+      "factor_status_3m",
+      "mom_pct_available_from",
+      "mom_pct_known_at_signal",
+      "beta_capm_available_from",
+      "beta_capm_known_at_signal",
+      "mom_pct_winsor",
+      "mom_pct_admissible",
+      "beta_capm_winsor",
+      "beta_capm_admissible",
+      "ret_capm_pct_winsor",
+      "ret_ff3_pct_winsor",
+      "mom_pct_winsor_w25",
+      "beta_capm_winsor_w25",
+      "ret_capm_pct_winsor_w25",
+      "ret_ff3_pct_winsor_w25",
+      "complete_mercado",
+      "ret_capm_pct",
+      "ret_ff3_pct"
+    ]
+  },
+  "outra": [],
+  "complete_mercado": {
+    "v12_1": 8757,
+    "v12_2": 8598
+  },
+  "sinal_mercado_ajustado": 2416,
+  "mom_adjustment": [
+    {
+      "mom_adjustment": null,
+      "len": 8614
+    },
+    {
+      "mom_adjustment": "b3_mensal",
+      "len": 392
+    },
+    {
+      "mom_adjustment": "janela_corrigida",
+      "len": 147
+    },
+    {
+      "mom_adjustment": "restrito",
+      "len": 164
+    }
+  ],
+  "beta_nulo_novo": 7,
+  "momento_nulo_novo": 164,
+  "inputs": {
+    "data\\exports\\mestrado_didatico_v12_1_20261017\\base_principal.parquet": "7ef16b1a907c2a3818314cde8c1846ff33cffdf38948e75536d44da7875b2801",
+    "data\\exports\\mestrado_didatico_v12_2_20261017\\base_principal.parquet": "15ea2510b6308037b459f252bc8e2adb04f313792f219260ac60ba1325992cab"
+  },
+  "code_sha256": "3db00dca5f38d59242ceb6d304d527337791bbd1cdbcf0f95867fb4f32883818"
+}

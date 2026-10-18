@@ -1,0 +1,13 @@
+{
+  "linhas": 15810,
+  "linhas_v12_1": 15293,
+  "linhas_v12_1_intactas": 15293,
+  "sinal_mercado_ajustado": 2838,
+  "capitalizacao_pos_documento": 5,
+  "inputs": {
+    "data\\audits\\didatico_v12_1_20261017\\marcas_v12_1.csv": "1589fefe0767d79e4d1cfe023b948d1fd7fbbdf500f6dcd8323c5ed3b2a7867e",
+    "data\\audits\\formacao_v12_2_20261017\\resultado\\painel_formacao.parquet": "4a964372f81e276272c196f52132eb8620702f4983cdd47f9b18091a998549b8"
+  },
+  "code_sha256": "15171c4098a8992dcb02801a2de7f839c746465be52dae74e2bd1d1871d6db06",
+  "output_sha256": "1765b9a1b90d6549f1d55d00b8d24a2bd3f54cf410441c78fa6385928171bd59"
+}
