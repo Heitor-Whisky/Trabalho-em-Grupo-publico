@@ -154,9 +154,21 @@ class KnowledgeQuarters:
         for d in documents:
             if d["filing_date"] and self.cutoff and d["filing_date"] <= self.cutoff:
                 allowed[(d["reference_date"], d["document_type"])].append(d)
+        # v14.1 (deferred_knowledge.same_reference_documents): in a deferred retry, later documents of the observation's
+        # own reference may supply windows absent from the pinned document; the pinned document keeps precedence.
+        self.supplement_docs = set()
+        if observation.get("same_reference_supplement") and not self.latest_known:
+            original = observation.get("original_filing_date") or observation["filing_date"]
+            self.supplement_docs = {d["document_key"] for d in documents if d.get("reference_date") == observation["reference_date"]
+                                    and d["document_key"] != observation["document_key"] and d.get("filing_date")
+                                    and original < d["filing_date"] <= self.cutoff}
         ids = set()
         for key, candidates in allowed.items():
             if key[0] == observation["reference_date"] and not self.latest_known:
+                extra = [d for d in candidates if d["document_key"] in self.supplement_docs]
+                if extra:
+                    rank = max((d["filing_date"], d["filing_version"]) for d in extra)
+                    ids.update(d["document_key"] for d in extra if (d["filing_date"], d["filing_version"]) == rank)
                 candidates = [d for d in candidates if d["document_key"] == observation["document_key"]]
             if candidates:
                 rank = max((d["filing_date"], d["filing_version"]) for d in candidates)
@@ -176,6 +188,14 @@ class KnowledgeQuarters:
     def pins(self, end):
         """Point-in-time pinning: the observation's own date comes only from its own document."""
         return end == self.observation["reference_date"] and not self.latest_known
+
+    def pinned(self, rows, key=lambda r: r):
+        """Rows of the pinned document; when it has none and a deferred retry admits later documents of the same
+        reference (v14.1), the rows of those documents."""
+        own = [x for x in rows if key(x)["document_key"] == self.observation["document_key"]]
+        if own or not self.supplement_docs:
+            return own
+        return [x for x in rows if key(x)["document_key"] in self.supplement_docs]
 
     def candidate_rank(self, row):
         """Order between documents publishing the same window.
@@ -393,7 +413,7 @@ class KnowledgeQuarters:
     def evaluate_reported(self, mapping, start, end, candidates):
         """Shared quality/availability checks, also for explicitly curated concepts."""
         if self.pins(end):
-            candidates = [r for r in candidates if r["document_key"] == self.observation["document_key"]]
+            candidates = self.pinned(candidates)
         if not candidates:
             return Cell(reasons={"account_period_not_available_at_cutoff"})
         # Never use ingestion order to choose between contemporaneous candidates.

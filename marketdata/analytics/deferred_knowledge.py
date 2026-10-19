@@ -14,12 +14,18 @@ and never when one of its operands comes from a late filing that replaces a
 window already known (with another value) at the original cutoff. Values valid
 at the original cutoff are never replaced. Recovered values carry
 ``result_available_from`` = the deferred cutoff.
+
+v14.1 key ``same_reference_documents`` (False by default): a later document of the observation's own reference
+(e.g. the DFP received after an ITR of the same date) is also a candidate cutoff, and a cell whose account is
+absent from every document known at the cutoff (``mapping_or_source_unavailable:``) is also retried. The
+observation document stays pinned; the value carries the receipt date of the later document.
 """
 from marketdata.analytics.knowledge_quarters import quarter_end
 
 HYPOTHESIS = "operand_surviving_version_filed_after_cutoff"
 ABSENT = "account_period_not_available_at_cutoff"
-DEFAULTS = {"enabled": False, "lookback_quarters": 9, "max_candidates": 4}
+ACCOUNT_ABSENT = "mapping_or_source_unavailable:"
+DEFAULTS = {"enabled": False, "lookback_quarters": 9, "max_candidates": 4, "same_reference_documents": False}
 
 
 def settings_of(config):
@@ -28,12 +34,17 @@ def settings_of(config):
         raise ValueError("deferred_knowledge.lookback_quarters deve estar entre 1 e 12")
     if not isinstance(settings["max_candidates"], int) or not 1 <= settings["max_candidates"] <= 8:
         raise ValueError("deferred_knowledge.max_candidates deve estar entre 1 e 8")
+    if not isinstance(settings["same_reference_documents"], bool):
+        raise ValueError("deferred_knowledge.same_reference_documents deve ser verdadeiro ou falso")
     return settings
 
 
-def deferrable(cell):
-    """Null with at least one operand absent at the cutoff (other reasons may coexist)."""
-    return cell.value is None and ABSENT in cell.reasons
+def deferrable(cell, same_reference=False):
+    """Null with at least one operand absent at the cutoff (other reasons may coexist); with same_reference, also
+    a mapped account absent from every document known at the cutoff."""
+    if cell.value is not None:
+        return False
+    return ABSENT in cell.reasons or (same_reference and any(r.startswith(ACCOUNT_ABSENT) for r in cell.reasons))
 
 
 def replaced_windows(cell, later, engine):
@@ -58,13 +69,14 @@ def replaced_windows(cell, later, engine):
     return replaced
 
 
-def candidate_cutoffs(docs, obs, lookback):
+def candidate_cutoffs(docs, obs, lookback, same_reference=False):
     cutoff, end = obs.get("filing_date"), obs["reference_date"]
     if not cutoff:
         return []
     lower = quarter_end(end, -lookback)
     return sorted({d["filing_date"] for d in docs if d.get("filing_date") and d["filing_date"] > cutoff
-                   and lower <= d["reference_date"] < end})
+                   and (lower <= d["reference_date"] < end or (same_reference and d["reference_date"] == end
+                                                              and d["document_key"] != obs.get("document_key")))})
 
 
 def admitted(docs, rows, obs):
@@ -84,13 +96,15 @@ def recover(factory, compute, rows, docs, obs, engine, cells, config):
     audit = {"attempted": [], "rejected": None}
     if not settings["enabled"] or obs.get("observation_restriction") or not obs.get("filing_date"):
         return {}, audit
-    pending = {name for name, cell in cells.items() if deferrable(cell)}
+    same = settings["same_reference_documents"]
+    pending = {name for name, cell in cells.items() if deferrable(cell, same)}
     if not pending:
         return {}, audit
     docs2, rows2 = admitted(docs, rows, obs)
     recovered = {}
-    for cutoff in candidate_cutoffs(docs, obs, settings["lookback_quarters"])[:settings["max_candidates"]]:
-        later = factory(rows2, docs2, {**obs, "filing_date": cutoff})
+    for cutoff in candidate_cutoffs(docs, obs, settings["lookback_quarters"], same)[:settings["max_candidates"]]:
+        later = factory(rows2, docs2, {**obs, "filing_date": cutoff, **({"same_reference_supplement": True, "original_filing_date": obs["filing_date"]}
+                                                                        if same else {})})
         audit["attempted"].append(cutoff)
         if later.consolidated != engine.consolidated:
             audit["rejected"] = {"cutoff": cutoff, "reason": "deferred_cutoff_changed_scope"}
@@ -114,6 +128,9 @@ def recover(factory, compute, rows, docs, obs, engine, cells, config):
             cell.calculation["continuity_assumption"] = {
                 "hypothesis": HYPOTHESIS, "cutoff_original": obs["filing_date"], "cutoff_deferred": cutoff,
                 "observation_document": obs["document_key"], "late_documents": late,
+                **({"same_reference_documents": sorted(d["document_key"] for d in docs2 if d["reference_date"] == obs["reference_date"]
+                                                       and d["document_key"] != obs["document_key"] and d.get("filing_date")
+                                                       and obs["filing_date"] < d["filing_date"] <= cutoff)} if same else {}),
                 "scope": "documents of periods up to the observation; later-period comparatives not admitted",
                 "not_performed": ["first_version_values_from_RAD_ENET", "proof_of_availability_before_original_cutoff"]}
             recovered[name] = (cell, later, cutoff)

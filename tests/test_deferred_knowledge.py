@@ -92,3 +92,34 @@ def test_record_fields_mark_availability():
                                                     "result_known_at_observation_cutoff": False}
     assert record_fields(recovered, "q2", True) == {"deferred_cutoff": None}
     assert record_fields(recovered, "q4", False) == {}
+
+
+def _same_reference_case():
+    """Sinqia-like (v14.1): an ITR of 31/12 without the cash-flow total (received 17/03) and the DFP of the same
+    reference with the annual total (18/03); a sibling account keeps the ITR alive at the cutoff."""
+    from marketdata.analytics.advanced_indicators import unavailable
+    itr = [dict(r, document_type="ITR") for r in [row("2023-12-31", "2023-01-01", 7, "2024-03-17", account_code="y")]]
+    dfp = [dict(r, document_key="dfp", document_id="dfp", canonical_id="dfp|x") for r in [row("2023-12-31", "2023-01-01", 100, "2024-03-18")]]
+    rows = itr + dfp
+    documents = docs(rows)
+    obs = next(d for d in documents if d["document_type"] == "ITR")
+    factory = lambda r, d, o: KnowledgeQuarters(r, d, o, comparability_policy=POLICY)
+
+    def compute(e):
+        cell = e.ttm(M, "2023-12-31")
+        return {"cfo": cell if cell.origins else unavailable("mapping_or_source_unavailable:cfo")}
+    engine = factory(rows, documents, obs)
+    return factory, compute, rows, documents, obs, engine
+
+
+def test_same_reference_document_supplies_an_absent_account_at_its_receipt_date():
+    factory, compute, rows, documents, obs, engine = _same_reference_case()
+    cells = compute(engine)
+    assert cells["cfo"].value is None and "mapping_or_source_unavailable:cfo" in cells["cfo"].reasons
+    assert recover(factory, compute, rows, documents, obs, engine, cells, ON)[0] == {}  # off by default
+    recovered, _ = recover(factory, compute, rows, documents, obs, engine, cells, {"enabled": True, "same_reference_documents": True})
+    cell, _, cutoff = recovered["cfo"]
+    assert cell.value == Decimal(100) and cutoff == "2024-03-18"
+    assert cell.calculation["continuity_assumption"]["same_reference_documents"] == ["dfp"]
+    assert record_fields(recovered, "cfo", True)["result_available_from"] == "2024-03-18"
+    assert candidate_cutoffs(documents, obs, 9) == [] and candidate_cutoffs(documents, obs, 9, True) == ["2024-03-18"]

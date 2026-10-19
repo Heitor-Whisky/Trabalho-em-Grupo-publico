@@ -249,7 +249,7 @@ class ResearchIndicators(AdvancedIndicators):
                         and (not r.get('code') or x['account_code']==r['code'])
                         and (not r.get('prefix') or x['account_code'].startswith(r['prefix']))]
                     if (self.engine.pins(e) if hasattr(self.engine,'pins') else e==self.engine.observation['reference_date']):
-                        rows=[x for x in rows if x['document_key']==self.engine.observation['document_key']]
+                        rows=self.engine.pinned(rows) if hasattr(self.engine,'pinned') else [x for x in rows if x['document_key']==self.engine.observation['document_key']]
                     if rows:
                         order=getattr(self.engine,'candidate_rank',lambda x:(x['filing_date'],x['reference_date']))
                         rank=max(order(x) for x in rows)

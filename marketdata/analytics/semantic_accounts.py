@@ -19,7 +19,7 @@ class SemanticKnowledgeQuarters(KnowledgeQuarters):
         # BEFORE judging semantic ambiguity in source candidates. An obsolete
         # comparative cannot poison the newer document available at the cutoff.
         if self.pins(end):
-            matched_rows=[(r,m) for r,m in matched_rows if r['document_key']==self.observation['document_key']]
+            matched_rows=self.pinned(matched_rows,key=lambda x:x[0]) if hasattr(self,'pinned') else [(r,m) for r,m in matched_rows if r['document_key']==self.observation['document_key']]
         if matched_rows:
             rank=max(self.candidate_rank(r) for r,m in matched_rows)
             matched_rows=[(r,m) for r,m in matched_rows if self.candidate_rank(r)==rank]
