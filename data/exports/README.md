@@ -2,10 +2,13 @@
 
 | Pasta | Conteúdo |
 |---|---|
-| `mestrado_didatico_v14_20261019` | **Base didática vigente** (11.124 observações de 346 companhias; ampliado 10.890, mercado 9.001): a v13 depois da avaliação dos gaps (correções, sem maturação na principal, liquidez flexível e ativo anterior individual, com cenários). [LEIA_ME](mestrado_didatico_v14_20261019/LEIA_ME_BASE_DIDATICA_V14.md) |
+| `mestrado_didatico_v14_1_20261019` | **Base didática vigente** (11.124 observações de 346 companhias; ampliado 10.891, mercado 9.002): a v14 consolidada depois da auditoria independente. [LEIA_ME](mestrado_didatico_v14_1_20261019/LEIA_ME_BASE_DIDATICA_V14_1.md) |
+| `mestrado_didatico_v14_1_criterios_anteriores_20261019` | Cenário conjunto dos critérios anteriores (9.399 observações de 320 companhias), entrega própria com os próprios limites de winsorização; ver o LEIA_ME da v14.1 |
+| `mestrado_didatico_v14_20261019` | Base didática v14 (11.124 observações de 346 companhias; ampliado 10.890, mercado 9.001): a v13 depois da avaliação dos gaps (correções, sem maturação na principal, liquidez flexível e ativo anterior individual, com cenários). [LEIA_ME](mestrado_didatico_v14_20261019/LEIA_ME_BASE_DIDATICA_V14.md) |
 | `mestrado_didatico_v13_20261018` | Base didática v13 (9.368 observações de 320 companhias; ampliado 9.197, mercado 8.121): perdas evitáveis da v12.3 corrigidas (v12.4 e rodada contábil v13). [LEIA_ME](mestrado_didatico_v13_20261018/LEIA_ME_BASE_DIDATICA_V13.md) |
 | `mestrado_didatico_v12_4_20261018` | Base v12.4 (9.361 observações): pontas comprovadas na B3, sinais com janelas encerradas e sucessões. [LEIA_ME](mestrado_didatico_v12_4_20261018/LEIA_ME_BASE_DIDATICA_V12_4.md) |
-| `v14_20261019` | **Painel contábil vigente** (19.211 observações de 428 companhias; Excel `PAINEL_FUNDAMENTOS_MESTRADO_v14.xlsx` na raiz); registro em [data/audits/v14_20261019](../audits/v14_20261019/LEIA_ME.md) |
+| `v14_1_20261019` | **Painel contábil vigente** (19.211 observações de 428 companhias; Excel `PAINEL_FUNDAMENTOS_MESTRADO_v14_1.xlsx` na raiz); registro em [data/audits/v14_1_20261019](../audits/v14_1_20261019/LEIA_ME.md) |
+| `v14_20261019` | Painel contábil v14 (19.211 observações de 428 companhias; Excel `PAINEL_FUNDAMENTOS_MESTRADO_v14.xlsx` na raiz); registro em [data/audits/v14_20261019](../audits/v14_20261019/LEIA_ME.md) |
 | `v13_20261018` | Painel contábil v13 (19.211 observações de 428 companhias; Excel `PAINEL_FUNDAMENTOS_MESTRADO_v13.xlsx` na raiz); registro em [data/audits/v13_20261018](../audits/v13_20261018/LEIA_ME.md) |
 | `mestrado_didatico_v12_3_20261018` | Base didática v12.3 (9.317 observações de 320 companhias): a v12.2 com a capitalização do FF3 corrigida, o B/M nulo com patrimônio <= 0 e o setor por predominância; núcleo básico e ampliado idêntico ao da v12.2. [LEIA_ME](mestrado_didatico_v12_3_20261018/LEIA_ME_BASE_DIDATICA_V12_3.md) |
 | `mestrado_didatico_v12_2_20261017`, `mestrado_didatico_v12_1_20261017`, `mestrado_didatico_v12_20261017` | Bases anteriores da v12 (9.317, 9.317 e 9.293 observações de 320 companhias), cada uma com o seu LEIA_ME |

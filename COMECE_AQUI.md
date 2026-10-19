@@ -2,10 +2,16 @@
 
 ## Quero iniciar os exercícios de regressão em painel
 
-**Base atual: [base v14 para Gretl](data/exports/mestrado_didatico_v14_20261019/base_gretl.csv)** ([LEIA_ME da v14](data/exports/mestrado_didatico_v14_20261019/LEIA_ME_BASE_DIDATICA_V14.md)).
+**Base atual: [base v14.1 para Gretl](data/exports/mestrado_didatico_v14_1_20261019/base_gretl.csv)** ([LEIA_ME da v14.1](data/exports/mestrado_didatico_v14_1_20261019/LEIA_ME_BASE_DIDATICA_V14_1.md)).
+- **v14.1 (19/10/2026):** 11.124 observações de 346 companhias (ampliado 10.891, mercado 9.002), a v14 consolidada depois da [auditoria independente](data/audits/auditoria_independente_v14_20261019/RELATORIO_AUDITORIA_V14.md):
+  - FCO da Sinqia de 03/2022 pela regra uniforme do documento posterior da mesma referência (disponível em 18/03/2022), capitalização por units marcada (52 linhas; Alupar ~10% abaixo do valor das classes) e redação correta da liquidez (90% **e** 182 dias);
+  - cenário conjunto dos critérios anteriores como entrega própria: [9.399 observações de 320 companhias](data/exports/mestrado_didatico_v14_1_criterios_anteriores_20261019), estimado com os próprios limites; a escolha da amostra do texto é do pesquisador;
+  - estimação em [estimacao_v14_1](data/audits/estimacao_v14_1_20261019); planilha [BASE_ESTUDO_MESTRADO_v14_1.xlsx](BASE_ESTUDO_MESTRADO_v14_1.xlsx).
+
+Base v14 (anterior à auditoria): [base v14 para Gretl](data/exports/mestrado_didatico_v14_20261019/base_gretl.csv) ([LEIA_ME da v14](data/exports/mestrado_didatico_v14_20261019/LEIA_ME_BASE_DIDATICA_V14.md)).
 - **v14 (19/10/2026):** 11.124 observações de 346 companhias; ampliado 10.890; conjunto mercado 9.001. A [avaliação dos gaps da v13](data/audits/avaliacao_gaps_v13_20261019/RELATORIO_GAPS_V13.md) revisou cada política que corta observações:
   - correções: JSL pela série B3, candidatos de 2011 e 2026 corrigidos e linha restrita do mesmo período que deixa de bloquear rota válida ([painel v14](data/audits/v14_20261019/LEIA_ME.md));
-  - escolhas do pesquisador: sem regra de maturação na principal (cenário `com_maturacao_4`), liquidez flexível (90% ou 6 meses) só quando nenhum papel passa na regra da v13 (cenário `liquidez_v13`) e ativo anterior no escopo individual como hipótese marcada;
+  - escolhas do pesquisador: sem regra de maturação na principal (cenário `com_maturacao_4`), liquidez flexível (90% e 182 dias) só quando nenhum papel passa na regra da v13 (cenário `liquidez_v13`) e ativo anterior no escopo individual como hipótese marcada;
   - estimação em [estimacao_v14](data/audits/estimacao_v14_20261019); planilha [BASE_ESTUDO_MESTRADO_v14.xlsx](BASE_ESTUDO_MESTRADO_v14.xlsx).
 
 Base v13 (anterior à avaliação dos gaps): [base v13 para Gretl](data/exports/mestrado_didatico_v13_20261018/base_gretl.csv) ([LEIA_ME da v13](data/exports/mestrado_didatico_v13_20261018/LEIA_ME_BASE_DIDATICA_V13.md)).

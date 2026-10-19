@@ -1,6 +1,6 @@
 # Pendências para a próxima versão (registradas em 16/10/2026)
 
-> **Situação em 19/10/2026 (v14):** a base vigente é a [v14](../../data/exports/mestrado_didatico_v14_20261019/LEIA_ME_BASE_DIDATICA_V14.md); a lista do que fica aberto é a da [seção 9](#9-situação-depois-da-v14-19102026). Registro anterior: a base vigente é a [v13](../../data/exports/mestrado_didatico_v13_20261018/LEIA_ME_BASE_DIDATICA_V13.md); a lista do que fica aberto é a da [seção 8](#8-situação-depois-da-v124-e-da-v13-19102026). Registro anterior: a base era a [v12.3](../../data/exports/mestrado_didatico_v12_3_20261018/LEIA_ME_BASE_DIDATICA_V12_3.md). A v12 executou o pacote das seções 1 a 3 ([seção 4](#4-situação-depois-da-v12-17102026)); a v12.1, a v12.2 e a v12.3 fecharam os blocos sem rodada contábil ([seções 5](#5-situação-depois-da-v121-17102026), [6](#6-situação-depois-da-v122-18102026) e [7](#7-situação-depois-da-v123-18102026)). **A lista vigente do que fica aberto é a da seção 7**; as seções anteriores são o registro de cada versão.
+> **Situação em 19/10/2026 (v14.1):** a base vigente é a [v14.1](../../data/exports/mestrado_didatico_v14_1_20261019/LEIA_ME_BASE_DIDATICA_V14_1.md); a lista do que fica aberto é a da [seção 10](#10-situação-depois-da-v141-19102026). Registro anterior: a base vigente é a [v14](../../data/exports/mestrado_didatico_v14_20261019/LEIA_ME_BASE_DIDATICA_V14.md); a lista do que fica aberto é a da [seção 9](#9-situação-depois-da-v14-19102026). Registro anterior: a base vigente é a [v13](../../data/exports/mestrado_didatico_v13_20261018/LEIA_ME_BASE_DIDATICA_V13.md); a lista do que fica aberto é a da [seção 8](#8-situação-depois-da-v124-e-da-v13-19102026). Registro anterior: a base era a [v12.3](../../data/exports/mestrado_didatico_v12_3_20261018/LEIA_ME_BASE_DIDATICA_V12_3.md). A v12 executou o pacote das seções 1 a 3 ([seção 4](#4-situação-depois-da-v12-17102026)); a v12.1, a v12.2 e a v12.3 fecharam os blocos sem rodada contábil ([seções 5](#5-situação-depois-da-v121-17102026), [6](#6-situação-depois-da-v122-18102026) e [7](#7-situação-depois-da-v123-18102026)). **A lista vigente do que fica aberto é a da seção 7**; as seções anteriores são o registro de cada versão.
 
 As seções 1 a 3 guardaram, em 16/10/2026, os itens para uma versão nova do painel e da base (a v12); o texto delas é o daquela data.
 
@@ -258,3 +258,16 @@ A [avaliação dos gaps da v13](../../data/audits/avaliacao_gaps_v13_20261019/RE
 - Beta com menos de 24 meses (67 linhas): antecessoras não emendadas (AMBV3, IMCH3, JPSA, ALLL3).
 - Referência ambígua da Eletropar 2014-06.
 - As pendências justificadas da seção 8 continuam.
+
+## 10. Situação depois da v14.1 (19/10/2026)
+
+A v14.1 respondeu à [auditoria independente da v14](../../data/audits/auditoria_independente_v14_20261019/RELATORIO_AUDITORIA_V14.md) ([LEIA_ME](../../data/exports/mestrado_didatico_v14_1_20261019/LEIA_ME_BASE_DIDATICA_V14_1.md)).
+
+**Resolvido:** FCO da Sinqia de 03/2022 (regra uniforme do documento posterior da mesma referência); capitalização por units marcada e testada (sem efeito relevante nos coeficientes); cenário conjunto dos critérios anteriores como entrega própria e estimado; redação da liquidez e de `full_history`; cobertura de 2011 registrada e cenário `sem_formacoes_2011`; NEFIN conferido (sem safra nova).
+
+**Decisão do pesquisador pendente:** qual amostra o texto do trabalho usa como principal (v14.1 com 11.124 linhas ou o cenário conjunto com 9.399). As duas estão prontas.
+
+**Fica aberto:**
+- Fatores NEFIN para as 213 linhas com saída depois de 08/09/2026 (renovar a safra quando o NEFIN publicar).
+- Eventos não registrados na série B3 (JBS e outros), pontas sem negócio, beta com menos de 24 meses e sucessões não verificadas (seção 9).
+- Limite registrado do motor: na regra da mesma referência, um documento posterior com versão maior que a do documento fixado não passa pela conferência de janela substituída (não ocorre nesta entrega).

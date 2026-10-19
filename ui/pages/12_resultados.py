@@ -17,7 +17,9 @@ SAMPLES = {"completa": "amostra completa", "sem_novas_v11": "sem as companhias n
            "sem_liquidez_flexivel": "sem os papéis do nível flexível da liquidez (regra da v13; v14)",
            "sem_historico_curto": "sem papéis com menos de um ano de listagem (v14)",
            "sem_ativo_anterior_individual": "sem o ativo anterior no escopo individual (v14)",
-           "sem_contexto_restrito_superado": "sem as rotas antes bloqueadas por linha restrita (v14)"}
+           "sem_contexto_restrito_superado": "sem as rotas antes bloqueadas por linha restrita (v14)",
+           "sem_capitalizacao_unit": "sem o valor de mercado pela unit (v14.1)",
+           "sem_capitalizacao_unit_alupar": "sem a Alupar com valor de mercado pela unit (v14.1)"}
 WINSOR = {"1_99": "1%/99% por data (principal)", "2_5_97_5": "2,5%/97,5% por data (robustez)"}
 VARIANTS = {"base": "base", "mesmas_linhas_mercado": "básico e ampliado nas linhas do conjunto mercado", "bm_com_pl_negativo": "B/M com patrimônio negativo (regra da v12.2)",
             "convencao_ff3": "ON ao preço da PN (convenção do FF3)", "limiar_3pp": "reconstrução pela B3 com 3 pp", "limiar_5pp_recalculado": "reconstrução pela B3 com 5 pp (recalculada)",

@@ -4,6 +4,7 @@ Até a v9, três numerações corriam em paralelo: o painel contábil (v10a a v1
 
 | Conjunto | Painel contábil | Formação | Base didática | Data |
 |---|---|---|---|---|
+| v14.1 | [v14.1](../../data/audits/v14_1_20261019/LEIA_ME.md) (428 companhias) | [v14.1](../../data/audits/formacao_v14_1_20261019/LEIA_ME.md) | [v14.1](../../data/exports/mestrado_didatico_v14_1_20261019/LEIA_ME_BASE_DIDATICA_V14_1.md) | 19/10/2026 |
 | v14 | [v14](../../data/audits/v14_20261019/LEIA_ME.md) (428 companhias) | [v14](../../data/audits/formacao_v14_20261019/LEIA_ME.md) | [v14](../../data/exports/mestrado_didatico_v14_20261019/LEIA_ME_BASE_DIDATICA_V14.md) | 19/10/2026 |
 | v13 | [v13](../../data/audits/v13_20261018/LEIA_ME.md) (428 companhias) | [v13](../../data/audits/formacao_v13_20261018/LEIA_ME.md) | [v13](../../data/exports/mestrado_didatico_v13_20261018/LEIA_ME_BASE_DIDATICA_V13.md) | 18 e 19/10/2026 |
 | v12.4 | v12 (o mesmo) | [v12.4](../../data/audits/formacao_v12_4_20261018/LEIA_ME.md) | [v12.4](../../data/exports/mestrado_didatico_v12_4_20261018/LEIA_ME_BASE_DIDATICA_V12_4.md) | 18/10/2026 |
@@ -77,6 +78,12 @@ As travas contra a v11.2 (painel e formação) e a v11.4 (base) não têm difere
 - **Correções:** pontas do retorno comprovadas na B3 (+44 linhas), sinais só com janelas encerradas, units na capitalização.
 - **Escolhas:** sucessões documentadas no beta e safra NEFIN de 18/10/2026.
 - **Base:** 9.361 linhas, ampliado 9.176, mercado 8.090.
+
+**v14.1** (19/10/2026): resposta à auditoria independente da v14 ([relatório](../../data/audits/auditoria_independente_v14_20261019/RELATORIO_AUDITORIA_V14.md)).
+- **Correções:** FCO da Sinqia de 03/2022 pela regra uniforme do documento posterior da mesma referência (data real de disponibilidade; a primeira forma da regra foi descartada por admitir refilings de referências anteriores); redação da liquidez (90% e 182 dias).
+- **Hipóteses explicitadas:** capitalização por units marcada (52 linhas; Alupar ~10% abaixo do valor das classes), com cenários; três medidas de histórico separadas.
+- **Robustez:** cenário conjunto dos critérios anteriores como entrega própria (9.399 linhas de 320 companhias), estimado com os próprios limites.
+- **Base:** 11.124 linhas de 346 companhias, ampliado 10.891, mercado 9.002 (as mesmas linhas da v14).
 
 **v14** (19/10/2026): avaliação dos gaps da v13 e revisão das políticas que cortam observações ([relatório](../../data/audits/avaliacao_gaps_v13_20261019/RELATORIO_GAPS_V13.md)).
 - **Correções:** JSL 2011-2020 pela série B3, censura de 2011 e fim de cobertura de 2026 nos candidatos, linha restrita do mesmo período que deixa de bloquear rota de operandos válidos.

@@ -18,7 +18,9 @@ at the original cutoff are never replaced. Recovered values carry
 v14.1 key ``same_reference_documents`` (False by default): a later document of the observation's own reference
 (e.g. the DFP received after an ITR of the same date) is also a candidate cutoff, and a cell whose account is
 absent from every document known at the cutoff (``mapping_or_source_unavailable:``) is also retried. The
-observation document stays pinned; the value carries the receipt date of the later document.
+observation document stays pinned; the value carries the receipt date of the later document. Known limit:
+``replaced_windows`` reads the engine history, which leaves out same-reference rows of a version above the
+observation's; a later same-reference document of a higher version is not checked for replaced windows.
 """
 from marketdata.analytics.knowledge_quarters import quarter_end
 
