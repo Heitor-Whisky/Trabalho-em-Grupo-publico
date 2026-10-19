@@ -8,8 +8,9 @@ Compara base_principal das duas entregas na chave company_id, formation_date:
   formações elegíveis anteriores que a v13 acrescenta;
 - linha que sai: o mesmo, no sentido inverso;
 - linhas comuns: as colunas contábeis e derivadas só mudam nas companhias com mudança documentada no painel v13 (allowed_changes); os
-  sinais de mercado, também nos papéis com barra mensal comprovada só pela B3 (trava da formação v13); as cópias winsorizadas, os
-  conjuntos (complete_*) e as contagens por companhia, nas datas e companhias com linhas alteradas;
+  sinais de mercado, também nos papéis com barra mensal comprovada só pela B3 (trava da formação v13); as cópias winsorizadas nas
+  datas em que algum valor da mesma variável mudou ou alguma linha entrou ou saiu (os limites são por data); os conjuntos (complete_*) e
+  as contagens por companhia, nas companhias com linhas alteradas;
 - colunas: as mesmas.
 Saídas: trava_v13.json, trava_v13_diferencas.csv e mudancas_de_linhas_v13.csv (justificativa de cada linha nova e de cada uma que sai).
 """
@@ -47,6 +48,18 @@ def audit(folder):
     a = pl.read_parquet(folder / "observacoes_auditadas.parquet", columns=KEY + ["reference_date", "exclusion_reasons", "included_main"])
     return a.with_columns(pl.col("formation_date").cast(pl.Date), pl.col("reference_date").cast(pl.String).str.slice(0, 10),
                           pl.col("exclusion_reasons").list.join("|").alias("motivos"))
+
+
+def audit_dates(raw):
+    """Formation dates where the raw variable changed in any audited observation (the winsorization population of the date)."""
+    cols = KEY + [raw]
+    try:
+        x = pl.read_parquet(A / "observacoes_auditadas.parquet", columns=cols).with_columns(pl.col("formation_date").cast(pl.Date))
+        y = pl.read_parquet(B / "observacoes_auditadas.parquet", columns=cols).with_columns(pl.col("formation_date").cast(pl.Date))
+    except Exception:
+        return set()
+    k = x.join(y, on=KEY, how="full", suffix="__b", coalesce=True)
+    return set(k.filter(differs(pl.col(raw), pl.col(raw + "__b"), x.schema[raw]))["formation_date"].to_list())
 
 
 def main():
@@ -97,7 +110,15 @@ def main():
         if c.startswith(SIGNAL_PREFIX):
             cause, ok = "sinais_de_mercado_v13", pl.lit(True)
         elif "winsor" in c:
-            cause, ok = "limites_de_winsorizacao_por_data", pl.col("formation_date").is_in(list(changed_dates)) | documented
+            # the limits are by date: they move where some value of the same variable changed (any row) or a row entered or left
+            raw = c.replace("_winsor_w25", "").replace("_winsor", "")
+            dates = set(changed_dates)
+            if raw in a.columns:
+                dates |= set(j.filter(differs(pl.col(raw), pl.col(raw + "__b"), a.schema[raw]))["formation_date"].to_list())
+                dates |= audit_dates(raw)
+            for flag in ("complete_basico", "complete_ampliado", "complete_mercado"):  # the population of the limits is the set's rows
+                dates |= set(j.filter(pl.col(flag).ne_missing(pl.col(flag + "__b")))["formation_date"].to_list())
+            cause, ok = "limites_de_winsorizacao_por_data", pl.col("formation_date").is_in(list(dates)) | documented
         elif c in COUNTS or c.startswith("complete_"):
             cause, ok = "conjuntos_e_contagens", documented | pl.lit(c.startswith("complete_"))
         else:

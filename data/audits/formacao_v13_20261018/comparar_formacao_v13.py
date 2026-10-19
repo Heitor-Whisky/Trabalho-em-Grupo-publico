@@ -7,6 +7,7 @@ Compara painel_formacao.parquet e retornos_formacao.parquet de resultado/ com os
 - painel: as mesmas linhas e colunas; cada coluna diferente é
   - sinal de mercado (momento, betas, retornos ajustados, factor_status_3m e marcas de ajuste), só em papéis com algum pregão de fim de mês
     sem volume positivo no Yahoo e com negócio na B3 (signal_b3_trades); ou
+  - a identificação da política de comparabilidade, em todas as linhas (allowed_columns do release); ou
   - qualquer outra coluna, só nas companhias com mudança documentada no painel v13 (allowed_changes de release_panel_v13.json).
 Qualquer outra diferença faz o script falhar. Saídas: trava_formacao_v13.json e sinais_alterados_v13.csv.
 """
@@ -24,6 +25,7 @@ B = O / "resultado"
 RELEASE = ROOT / "data/audits/v13_20261018/painel/release_panel_v13.json"
 CFG = O / "formacao_v13.json"
 KEY = ["company_id", "formation_date"]
+POLICY = {"comparability_policy", "comparability_policy_version", "comparability_policy_sha256"}
 SIGNALS = {"mom_12_1", "mom_start_date", "mom_end_date", "beta_capm", "beta_ff3_mkt", "beta_ff3_smb", "beta_ff3_hml", "beta_months", "ret_capm_3m",
            "ret_ff3_3m", "factor_status_3m", "mom_adjustment", "beta_months_replaced", "beta_months_excluded", "signal_adjusted", "beta_months_predecessor"}
 
@@ -59,7 +61,9 @@ def main():
         hit = j.filter(differs(pl.col(c), pl.col(c + "__b"), pa.schema[c]))
         if not hit.height:
             continue
-        if c in SIGNALS:
+        if c in POLICY:
+            outside = hit.head(0)  # the comparability policy B v13 identifies every row (allowed_columns of the release)
+        elif c in SIGNALS:
             outside = hit.filter(~pl.col("provider_symbol").is_in(list(symbols)) & ~pl.col("company_id").is_in(list(allowed)))
         else:
             outside = hit.filter(~pl.col("company_id").is_in(list(allowed)))

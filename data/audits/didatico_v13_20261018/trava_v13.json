@@ -1,0 +1,56 @@
+{
+  "linhas": {
+    "v12_4": 9361,
+    "v13": 9368,
+    "novas": 7,
+    "que_saem": 0
+  },
+  "companhias": {
+    "v12_4": 320,
+    "v13": 320
+  },
+  "conjuntos": {
+    "complete_basico": {
+      "v12_4": 9361,
+      "v13": 9368
+    },
+    "complete_ampliado": {
+      "v12_4": 9176,
+      "v13": 9197
+    },
+    "complete_mercado": {
+      "v12_4": 8090,
+      "v13": 8121
+    }
+  },
+  "companhias_por_conjunto": {
+    "complete_basico": {
+      "v12_4": 320,
+      "v13": 320
+    },
+    "complete_ampliado": {
+      "v12_4": 316,
+      "v13": 316
+    },
+    "complete_mercado": {
+      "v12_4": 301,
+      "v13": 302
+    }
+  },
+  "novas_por_causa": {
+    "controles_v9": 2,
+    "controles_v9+controles_v9+waiver": 1,
+    "maturacao": 3,
+    "waiver": 1
+  },
+  "saem_por_causa": {},
+  "linhas_sem_causa": 0,
+  "colunas_fora_do_permitido": [],
+  "inputs": {
+    "data\\exports\\mestrado_didatico_v12_4_20261018\\base_principal.parquet": "f224c7c2c827637f2514df878e3b7c7d597cc210857a784e3d910cfcfdc2b834",
+    "data\\exports\\mestrado_didatico_v13_20261018\\base_principal.parquet": "1165e1005cc20c941c1f399d9c4ecd6f5f2d1c8590ebe784cca8570f5f50b5e6",
+    "data\\audits\\v13_20261018\\painel\\release_panel_v13.json": "6cea3f72e54f77bb6e3b38c0453428ec7d980ebbbe85fa31736fdbfba41db38a",
+    "data\\audits\\v13_20261018\\diferencas_v13_v12_pit.csv": "f8dc2fb23c1d409480e1e235f7304a7a995cf6d2c1b7245cadebb694cf31ad5a"
+  },
+  "code_sha256": "2a50c01012fc332c86e7da780c58a3d8c55d77c83c44fa40236df9652b43d7ab"
+}

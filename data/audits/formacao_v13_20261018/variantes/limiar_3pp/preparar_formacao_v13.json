@@ -1,0 +1,13 @@
+{
+  "chaves_novas": {
+    "market_signals.signal_b3_trades": true
+  },
+  "painel": {
+    "../../../../exports/v13_20261018/painel_fundamentos.parquet": "e0fdab995e95c5480f83db28c7634ccef33aa7ec917fe2177f9c47328b827d11"
+  },
+  "base": {
+    "../../../formacao_v12_4_20261018/variantes/limiar_3pp/formacao.json": "34a36d00e6f6f9f74c62920bc1b7b780da6c39a279f449fd6d2f2d5de0d61b14"
+  },
+  "code_sha256": "fba3c67746b117e6d67000b2d5ead0c71ba9538205664cb51c3cdff7b4fc8554",
+  "saida": "20869eec1cad024a3e0119c192658af6e766a869a92194a70cec84faab3c236a"
+}

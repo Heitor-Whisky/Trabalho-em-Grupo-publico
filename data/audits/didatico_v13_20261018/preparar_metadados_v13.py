@@ -20,6 +20,7 @@ PIT = ROOT / "data/audits/v13_20261018/pit/reintegrado/analytical_long.parquet"
 PREVIOUS = ROOT / "data/audits/didatico_v12_20261017/metadados_v12.parquet"
 RELEASE = ROOT / "data/audits/v13_20261018/painel/release_panel_v13.json"
 KEY = ["company_id", "reference_date", "variable"]
+MARKET = {"beta_capm", "market_value", "mom_12_1", "beta_ff3_mkt", "beta_ff3_smb", "beta_ff3_hml"}
 
 
 def main():
@@ -33,7 +34,8 @@ def main():
         needed |= {v for f in features for v in lineage_dependencies(f, cfg)}
     needed = sorted(needed | set(previous["variable"].unique().to_list()))
     meta = pl.scan_parquet(PIT).filter(pl.col("variable").is_in(needed)).select(previous.columns).collect(engine="streaming")
-    missing = sorted(set(needed) - set(meta["variable"].unique()))
+    # the market columns of the v12.x configurations come from the formation, not from the accounting lineage
+    missing = sorted(set(needed) - set(meta["variable"].unique()) - MARKET)
     if missing:
         raise ValueError("Variáveis sem linhagem PIT: " + ", ".join(missing))
     if meta.select(KEY).is_duplicated().any():

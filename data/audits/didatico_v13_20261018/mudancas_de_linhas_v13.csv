@@ -1,0 +1,8 @@
+company_id,formation_date,motivos_antes,reference_date,motivos_depois,causa_contabil,variaveis,tipo,causa,motivos_contabeis
+BR_CVM_017892,2023-12-31,core_internal_gap_in_feature|missing_or_invalid_feature|feature_not_known_at_signal,2023-09-30,"",waiver,cfo_assets_ttm|cfo_ttm|net_income_total_ttm|roa_ttm,nova,waiver,true
+BR_CVM_020036,2023-06-30,core_internal_gap_in_feature|missing_or_invalid_feature|feature_not_known_at_signal,2023-03-31,"",controles_v9+controles_v9+waiver,cfo_assets_ttm|cfo_ttm|net_income_total_ttm|roa_ttm,nova,controles_v9+controles_v9+waiver,true
+BR_CVM_021881,2023-12-31,missing_or_invalid_feature|feature_not_known_at_signal|invalid_denominator,2023-09-30,"",controles_v9,assets_average|cfo_assets_ttm|roa_ttm,nova,controles_v9,true
+BR_CVM_025496,2023-03-31,insufficient_prior_history,2022-12-31,"",,,nova,maturacao,true
+BR_CVM_025763,2023-12-31,missing_or_invalid_feature|feature_not_known_at_signal|invalid_denominator,2023-09-30,"",controles_v9,assets_average|cfo_assets_ttm|roa_ttm,nova,controles_v9,true
+BR_CVM_025780,2023-06-30,insufficient_prior_history,2023-03-31,"",,,nova,maturacao,true
+BR_CVM_025780,2023-09-30,insufficient_prior_history,2023-06-30,"",,,nova,maturacao,true
