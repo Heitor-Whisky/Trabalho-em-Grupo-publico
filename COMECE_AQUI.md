@@ -2,7 +2,13 @@
 
 ## Quero iniciar os exercícios de regressão em painel
 
-**Base atual: [base v12.3 para Gretl](data/exports/mestrado_didatico_v12_3_20261018/base_gretl.csv)** ([LEIA_ME da v12.3](data/exports/mestrado_didatico_v12_3_20261018/LEIA_ME_BASE_DIDATICA_V12_3.md)).
+**Base atual: [base v13 para Gretl](data/exports/mestrado_didatico_v13_20261018/base_gretl.csv)** ([LEIA_ME da v13](data/exports/mestrado_didatico_v13_20261018/LEIA_ME_BASE_DIDATICA_V13.md)).
+- **v13 (19/10/2026):** 9.368 observações de 320 companhias; ampliado 9.197; conjunto mercado 8.121. A revisão das ausências da v12.3 corrigiu perdas evitáveis:
+  - v12.4: pontas do retorno comprovadas por negócio na B3 quando o volume do Yahoo é zero por artefato (+44 linhas: PDG, Viver, FICA, Inepar), sinais só com janelas encerradas, sucessões no beta, units na capitalização e a safra NEFIN de 18/10;
+  - v13: nova rodada contábil ([painel v13](data/audits/v13_20261018/LEIA_ME.md)) com FCO, lucro, ROA e crescimento recuperados por evidência documental (Allpark, Auren, Camil, Engie, Santos Brasil, BrasilAgro, Jalles, PetroRecôncavo, Fleury, Vittia) e barras mensais do momento e do beta comprovadas pela B3.
+  - Cada linha recuperada e cada pendência que ficou estão no LEIA_ME; estimação em [estimacao_v13](data/audits/estimacao_v13_20261018); planilha [BASE_ESTUDO_MESTRADO_v13.xlsx](BASE_ESTUDO_MESTRADO_v13.xlsx).
+
+Base v12.3 (anterior à revisão): [base v12.3 para Gretl](data/exports/mestrado_didatico_v12_3_20261018/base_gretl.csv) ([LEIA_ME da v12.3](data/exports/mestrado_didatico_v12_3_20261018/LEIA_ME_BASE_DIDATICA_V12_3.md)).
 - **v12.3 (18/10/2026):** as mesmas 9.317 observações da v12.2, com o núcleo básico e ampliado idêntico (salvo o setor de 6 companhias reclassificadas).
   - Correções necessárias: erros de quantidade de ações na capitalização do FF3, corrigidos com evidência ou restritos.
   - Escolhas do pesquisador: B/M nulo com patrimônio <= 0, ON de Gol, Azul e Track & Field pela razão de direitos econômicos e setor por predominância dos "Sem Setor Principal". O conjunto mercado tem 8.005 linhas.

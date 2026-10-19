@@ -4,6 +4,8 @@ Até a v9, três numerações corriam em paralelo: o painel contábil (v10a a v1
 
 | Conjunto | Painel contábil | Formação | Base didática | Data |
 |---|---|---|---|---|
+| v13 | [v13](../../data/audits/v13_20261018/LEIA_ME.md) (428 companhias) | [v13](../../data/audits/formacao_v13_20261018/LEIA_ME.md) | [v13](../../data/exports/mestrado_didatico_v13_20261018/LEIA_ME_BASE_DIDATICA_V13.md) | 18 e 19/10/2026 |
+| v12.4 | v12 (o mesmo) | [v12.4](../../data/audits/formacao_v12_4_20261018/LEIA_ME.md) | [v12.4](../../data/exports/mestrado_didatico_v12_4_20261018/LEIA_ME_BASE_DIDATICA_V12_4.md) | 18/10/2026 |
 | v12.3 | v12 (o mesmo) | [v12.3](../../data/audits/formacao_v12_3_20261018/LEIA_ME.md) | [v12.3](../../data/exports/mestrado_didatico_v12_3_20261018/LEIA_ME_BASE_DIDATICA_V12_3.md) | 18/10/2026 |
 | v12.2 | v12 (o mesmo) | [v12.2](../../data/audits/formacao_v12_2_20261017/LEIA_ME.md) | [v12.2](../../data/exports/mestrado_didatico_v12_2_20261017/LEIA_ME_BASE_DIDATICA_V12_2.md) | 17 e 18/10/2026 |
 | v12.1 | v12 (o mesmo) | [v12.1](../../data/audits/formacao_v12_1_20261017/LEIA_ME.md) | [v12.1](../../data/exports/mestrado_didatico_v12_1_20261017/LEIA_ME_BASE_DIDATICA_V12_1.md) | 17/10/2026 |
@@ -69,6 +71,16 @@ As travas contra a v11.2 (painel e formação) e a v11.4 (base) não têm difere
   - a dupla contagem da capitalização da Copel em 03/2026 é corrigida.
 - **Escolhas documentadas:** históricos curtos (contagem ex ante `prior_eligible_formations`) e a Rumo Logística (avaliada, não incluída).
 - **Base:** as mesmas 9.317 linhas, com o núcleo básico e ampliado idêntico; o conjunto mercado tem 8.530 linhas.
+
+**v12.4** (18/10/2026): revisão das ausências da v12.3, sem rodada contábil.
+- **Correções:** pontas do retorno comprovadas na B3 (+44 linhas), sinais só com janelas encerradas, units na capitalização.
+- **Escolhas:** sucessões documentadas no beta e safra NEFIN de 18/10/2026.
+- **Base:** 9.361 linhas, ampliado 9.176, mercado 8.090.
+
+**v13** (18 e 19/10/2026): rodada contábil da revisão das ausências.
+- **Correções:** datas de janela (Camil, Jalles), valores com evidência (BrasilAgro, PetroRecôncavo), controles do balanço pelo código vigente (Fleury, Vittia).
+- **Escolhas:** totais do DFC comparáveis entre métodos (Allpark, Auren; salvo 13 escopos divergentes), waiver do operando reapresentado (Engie, Santos Brasil), barras mensais pela B3, rótulos de liquidez por causa.
+- **Base:** 9.368 linhas de 320 companhias, ampliado 9.197, mercado 8.121.
 
 **v12.3** (18/10/2026): correções da auditoria geral de 18/10/2026, sem rodada contábil.
 - **Correção necessária:** a capitalização do FF3, com 7 linhas de quantidade corrigida por potência de 10 e 14 com valor de mercado restrito, cada uma com evidência.

@@ -12,7 +12,8 @@ DEPENDENT = {"retorno": "retorno de 3 meses", "excesso_ibov": "excesso sobre o I
 SAMPLES = {"completa": "amostra completa", "sem_novas_v11": "sem as companhias novas da v11", "sem_novas_v12": "sem as companhias novas da v12",
            "sem_sinal_mercado_ajustado": "sem os sinais de mercado ajustados (v12.2)", "sem_capitalizacao_pos_documento": "sem capitalização posterior ao documento (v12.2)",
            "sem_preco_abaixo_1": "sem papéis abaixo de R$ 1 (v12.3)", "sem_direitos_economicos": "sem as ON pela razão de direitos econômicos (v12.3)",
-           "sem_capitalizacao_corrigida": "sem as quantidades corrigidas (v12.3)"}
+           "sem_capitalizacao_corrigida": "sem as quantidades corrigidas (v12.3)",
+           "sem_preco_bruto_abaixo_1": "sem papéis com fechamento bruto da COTAHIST abaixo de R$ 1 (v12.4)"}
 WINSOR = {"1_99": "1%/99% por data (principal)", "2_5_97_5": "2,5%/97,5% por data (robustez)"}
 VARIANTS = {"base": "base", "mesmas_linhas_mercado": "básico e ampliado nas linhas do conjunto mercado", "bm_com_pl_negativo": "B/M com patrimônio negativo (regra da v12.2)",
             "convencao_ff3": "ON ao preço da PN (convenção do FF3)", "limiar_3pp": "reconstrução pela B3 com 3 pp", "limiar_5pp_recalculado": "reconstrução pela B3 com 5 pp (recalculada)",

@@ -1,9 +1,13 @@
-# Entrega atual — v12 (painel) e v12.3 (formação e base)
+# Entrega atual — v13 (painel, formação e base)
+
+A base vigente é a [v13](../../data/exports/mestrado_didatico_v13_20261018/LEIA_ME_BASE_DIDATICA_V13.md): 9.368 observações de 320 companhias, ampliado 9.197 e conjunto mercado 8.121, sobre o [painel contábil v13](../../data/audits/v13_20261018/LEIA_ME.md) (19.211 observações de 428 companhias; Excel `PAINEL_FUNDAMENTOS_MESTRADO_v13.xlsx`) e a [formação v13](../../data/audits/formacao_v13_20261018/LEIA_ME.md). Ela corrige as perdas evitáveis apontadas na investigação das ausências da v12.3 (passo intermediário: [base v12.4](../../data/exports/mestrado_didatico_v12_4_20261018/LEIA_ME_BASE_DIDATICA_V12_4.md)). A planilha é a [BASE_ESTUDO_MESTRADO_v13.xlsx](../../BASE_ESTUDO_MESTRADO_v13.xlsx), e a estimação está em [estimacao_v13](../../data/audits/estimacao_v13_20261018). O atalho `ABRIR_EXCEL.cmd` abre o Excel do painel v13 e essa planilha.
+
+## Entrega anterior — v12 (painel) e v12.3 (formação e base)
 
 A base vigente é a [v12.3](../../data/exports/mestrado_didatico_v12_3_20261018/LEIA_ME_BASE_DIDATICA_V12_3.md), que aplica as correções da auditoria geral de 18/10/2026 ([formação v12.3](../../data/audits/formacao_v12_3_20261018/LEIA_ME.md)).
 - Tem as mesmas 9.317 observações e o núcleo básico e ampliado idêntico ao da v12.2; só o setor de 6 companhias muda, pela regra de predominância.
 - A capitalização do FF3 tem os erros de quantidade corrigidos ou restritos com evidência. O B/M é nulo com patrimônio <= 0, e as ON de Gol, Azul e Track & Field seguem a razão de direitos econômicos. O conjunto mercado tem 8.005 linhas.
-- A planilha é a [BASE_ESTUDO_MESTRADO_v12_3.xlsx](../../BASE_ESTUDO_MESTRADO_v12_3.xlsx), e a estimação está em [estimacao_v12_3](../../data/audits/estimacao_v12_3_20261018). O atalho `ABRIR_EXCEL.cmd` abre o Excel do painel v12 e essa planilha.
+- A planilha é a [BASE_ESTUDO_MESTRADO_v12_3.xlsx](../../BASE_ESTUDO_MESTRADO_v12_3.xlsx), e a estimação está em [estimacao_v12_3](../../data/audits/estimacao_v12_3_20261018). (O atalho `ABRIR_EXCEL.cmd` passou a abrir a v13.)
 
 A base v12.2 continua disponível: [v12.2](../../data/exports/mestrado_didatico_v12_2_20261017/LEIA_ME_BASE_DIDATICA_V12_2.md), revista pela [auditoria independente da v12.1](../../data/audits/auditoria_independente_v12_1_20261017/RELATORIO_AUDITORIA_V12_1.md). Tem o momento e os betas com as correções de eventos e a capitalização da Copel em 03/2026 corrigida; o conjunto mercado tinha 8.530 linhas; planilha [BASE_ESTUDO_MESTRADO_v12_2.xlsx](../../BASE_ESTUDO_MESTRADO_v12_2.xlsx).
 

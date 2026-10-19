@@ -1,6 +1,6 @@
 # Pendências para a próxima versão (registradas em 16/10/2026)
 
-> **Situação em 18/10/2026:** a base vigente é a [v12.3](../../data/exports/mestrado_didatico_v12_3_20261018/LEIA_ME_BASE_DIDATICA_V12_3.md). A v12 executou o pacote das seções 1 a 3 ([seção 4](#4-situação-depois-da-v12-17102026)); a v12.1, a v12.2 e a v12.3 fecharam os blocos sem rodada contábil ([seções 5](#5-situação-depois-da-v121-17102026), [6](#6-situação-depois-da-v122-18102026) e [7](#7-situação-depois-da-v123-18102026)). **A lista vigente do que fica aberto é a da seção 7**; as seções anteriores são o registro de cada versão.
+> **Situação em 19/10/2026:** a base vigente é a [v13](../../data/exports/mestrado_didatico_v13_20261018/LEIA_ME_BASE_DIDATICA_V13.md); a lista do que fica aberto é a da [seção 8](#8-situação-depois-da-v124-e-da-v13-19102026). Registro anterior: a base era a [v12.3](../../data/exports/mestrado_didatico_v12_3_20261018/LEIA_ME_BASE_DIDATICA_V12_3.md). A v12 executou o pacote das seções 1 a 3 ([seção 4](#4-situação-depois-da-v12-17102026)); a v12.1, a v12.2 e a v12.3 fecharam os blocos sem rodada contábil ([seções 5](#5-situação-depois-da-v121-17102026), [6](#6-situação-depois-da-v122-18102026) e [7](#7-situação-depois-da-v123-18102026)). **A lista vigente do que fica aberto é a da seção 7**; as seções anteriores são o registro de cada versão.
 
 As seções 1 a 3 guardaram, em 16/10/2026, os itens para uma versão nova do painel e da base (a v12); o texto delas é o daquela data.
 
@@ -229,3 +229,17 @@ Origem: auditoria geral de 18/10/2026 (inventário dos registros, auditoria de d
 | Envio ao GitHub e primeira execução do CI | publicação | Precisa de autorização do pesquisador e da decisão sobre o rastreio de `data/` (os parquets de previsões têm de 14 a 17 MB por versão). |
 
 Esta é a lista consolidada do que fica aberto. O inventário da auditoria geral também contava os itens já decididos e as duplicatas entre seções, que aqui não se repetem.
+
+## 8. Situação depois da v12.4 e da v13 (19/10/2026)
+
+A revisão das ausências da v12.3 ([relatório](../../data/audits/ausencias_v12_3_20261018/RELATORIO_AUSENCIAS_V12_3.md), [catálogo](../../data/audits/ausencias_v12_3_20261018/PENDENCIAS_CASO_A_CASO.csv)) foi executada em duas versões: a v12.4 (retornos e mercado) e a v13 (rodada contábil). Base v13: 9.368 linhas de 320 companhias, ampliado 9.197, mercado 8.121 ([LEIA_ME](../../data/exports/mestrado_didatico_v13_20261018/LEIA_ME_BASE_DIDATICA_V13.md)).
+
+**Resolvido:** pontas e barras mensais comprovadas pela B3; FCO de Allpark e Auren; crescimento da Camil; FCO da Engie e lucro da Santos Brasil (waiver); lucro e ROA de BrasilAgro 06/2023, Jalles, PetroRecôncavo, Fleury e Vittia; rótulos de liquidez; fatores NEFIN até 08/09/2026; sucessões no beta; units na capitalização.
+
+**Fica aberto (ausências justificadas ou que exigem fonte nova):**
+- Sinqia 03/2022: o ITR 112664 não traz o total do FCO ([conferência](../../data/audits/contabilidade_v13_20261018/sinqia/CONFERENCIA_SINQIA.md)).
+- ROA tardios (191 casos), Profarma 09/2023, BrasilAgro 12/2022 e 03/2023, Grupo Mateus 12/2025: a primeira versão só existe nos metadados da CVM; só a transcrição do RAD (`documentary_accounts`) recuperaria.
+- GPA 12/2020, Equatorial 2011-2013, Braskem/Dexxos/BHG 2011, TIM, Locação, Armac, Padtec, Alupar, Unipar, Telefônica, RJ Capital, Oi e Americanas: reapresentação sem ponte, escopo misto ou total ausente.
+- Invariância do DFC fora de 13 escopos de companhia com totais divergentes entre métodos (dfc_metodos_divergentes.csv).
+- Janelas com saída em 30/09/2026 sem fatores NEFIN (a safra termina em 08/09/2026).
+- Itens antigos das seções 1 a 7 que não dependiam da revisão (deduplicação da trilha, A6/A7, CI) seguem como estavam.
