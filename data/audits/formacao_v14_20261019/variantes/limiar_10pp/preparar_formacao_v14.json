@@ -1,0 +1,18 @@
+{
+  "politica": {
+    "fallback_minimum_presence": 0.9,
+    "fallback_minimum_history_days": 182
+  },
+  "correcoes": {},
+  "insumos": {
+    "../../candidatos_v14.csv": "3aa7a9dbbaaf972c0838c7b7527e9aae8a684050d3dbd2e7ebb2afe594955103",
+    "../../series_b3_formacao_v14.parquet": "92c4d26ad6836d557ead7569ff2371a9f0f11414f1737da75058b1ec4d7f2646",
+    "../../volumes_liquidez_v14.parquet": "18725d923935d13334c9f3612755c0e0507124c7dfeac58201e946d0aa916719",
+    "../../../../exports/v14_20261019/painel_fundamentos.parquet": "c0ca0692f6b1e75eeb1b5d727d73f620c40b359ccfc5a7f7db2fdd903fadf80b"
+  },
+  "base": {
+    "../../../formacao_v13_20261018/variantes/limiar_10pp/formacao.json": "bf11b6af0e66eeac71f935ecafeed8adda12faa987afdb483352ebd30576424e"
+  },
+  "code_sha256": "faa994fa80c11d983ed3c6854256142d0a718440cd206bcffa5d12d31123a436",
+  "saida": "0cb524698b1799d3782b715a2017fc9878d807afc41f308117ca7a8f5c300e7c"
+}

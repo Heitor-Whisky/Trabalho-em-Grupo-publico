@@ -1,0 +1,818 @@
+{
+  "variaveis": [
+    "asset_turnover_ttm",
+    "assets",
+    "assets_average",
+    "assets_prior_year_at_current_cutoff",
+    "beta_capm",
+    "cash",
+    "cfo_assets_ttm",
+    "equity_total",
+    "financial_debt_identified",
+    "market_value",
+    "mom_12_1",
+    "net_income_total_ttm",
+    "revenue_ttm_yoy",
+    "revenue_ytd_same_doc",
+    "revenue_ytd_same_doc_prior_year",
+    "revenue_ytd_yoy_same_doc",
+    "roa_ttm"
+  ],
+  "configuracoes": [
+    "examples\\prepare_didactic_panel_v9.json",
+    "examples\\prepare_didactic_panel_v11.json",
+    "examples\\prepare_didactic_panel_v11_1.json",
+    "examples\\prepare_didactic_panel_v11_2.json",
+    "examples\\prepare_didactic_panel_v11_3.json",
+    "examples\\prepare_didactic_panel_v11_3_1.json",
+    "examples\\prepare_didactic_panel_v11_4.json",
+    "examples\\prepare_didactic_panel_v12.json",
+    "examples\\prepare_didactic_panel_v12_1.json",
+    "examples\\prepare_didactic_panel_v12_2.json",
+    "examples\\prepare_didactic_panel_v12_3.json",
+    "examples\\prepare_didactic_panel_v12_4.json",
+    "examples\\prepare_didactic_panel_v13.json"
+  ],
+  "linhas": 268954,
+  "chaves_v13": 268954,
+  "chaves_v13_ausentes": 0,
+  "chaves_novas": 0,
+  "chaves_v13_alteradas": 841,
+  "colunas_alteradas": {
+    "value": 800,
+    "result_available_from": 768,
+    "result_known_at_observation_cutoff": 768,
+    "unit": 140,
+    "component_documents": 75,
+    "calculation_route": 155,
+    "reasons": 768
+  },
+  "alteradas_por_companhia": [
+    {
+      "company_id": "BR_CVM_000701",
+      "linhas": 20,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_002577",
+      "linhas": 15,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): contexto_restrito, escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_003204",
+      "linhas": 15,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): contexto_restrito, escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_003549",
+      "linhas": 14,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_004448",
+      "linhas": 19,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): contexto_restrito, escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_004693",
+      "linhas": 14,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_005207",
+      "linhas": 10,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_005258",
+      "linhas": 30,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_005380",
+      "linhas": 13,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): contexto_restrito, escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_008818",
+      "linhas": 10,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_011207",
+      "linhas": 14,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): contexto_restrito, escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_011258",
+      "linhas": 12,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_011398",
+      "linhas": 15,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "net_income_total_ttm",
+        "revenue_ttm_yoy",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): contexto_restrito"
+    },
+    {
+      "company_id": "BR_CVM_011592",
+      "linhas": 20,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_011762",
+      "linhas": 7,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "revenue_ttm_yoy"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): contexto_restrito"
+    },
+    {
+      "company_id": "BR_CVM_011975",
+      "linhas": 13,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "net_income_total_ttm",
+        "revenue_ttm_yoy",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): contexto_restrito"
+    },
+    {
+      "company_id": "BR_CVM_012319",
+      "linhas": 15,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_013366",
+      "linhas": 15,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_013439",
+      "linhas": 15,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_014443",
+      "linhas": 19,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_014451",
+      "linhas": 4,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "net_income_total_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): contexto_restrito"
+    },
+    {
+      "company_id": "BR_CVM_015423",
+      "linhas": 15,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): contexto_restrito, escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_016705",
+      "linhas": 20,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_018368",
+      "linhas": 18,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_019305",
+      "linhas": 2,
+      "variaveis": [
+        "revenue_ttm_yoy"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): contexto_restrito"
+    },
+    {
+      "company_id": "BR_CVM_020036",
+      "linhas": 13,
+      "variaveis": [
+        "net_income_total_ttm",
+        "revenue_ttm_yoy",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): contexto_restrito"
+    },
+    {
+      "company_id": "BR_CVM_020044",
+      "linhas": 20,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_020184",
+      "linhas": 18,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_021334",
+      "linhas": 13,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_021393",
+      "linhas": 18,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "net_income_total_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): contexto_restrito, escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_021440",
+      "linhas": 15,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_022012",
+      "linhas": 13,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_022284",
+      "linhas": 5,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_022330",
+      "linhas": 13,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_022608",
+      "linhas": 14,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_022675",
+      "linhas": 10,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): contexto_restrito, escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_022691",
+      "linhas": 18,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): contexto_restrito, escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_022780",
+      "linhas": 15,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_023140",
+      "linhas": 14,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_023264",
+      "linhas": 5,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_024236",
+      "linhas": 5,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): contexto_restrito, escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_024252",
+      "linhas": 15,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_024783",
+      "linhas": 10,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): contexto_restrito, escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_024929",
+      "linhas": 40,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_025089",
+      "linhas": 19,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_025135",
+      "linhas": 15,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_025232",
+      "linhas": 14,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): contexto_restrito, escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_025372",
+      "linhas": 5,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_025470",
+      "linhas": 5,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_025500",
+      "linhas": 21,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "net_income_total_ttm",
+        "revenue_ttm_yoy",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): contexto_restrito, escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_025640",
+      "linhas": 20,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_025690",
+      "linhas": 15,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): contexto_restrito, escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_025704",
+      "linhas": 13,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_025950",
+      "linhas": 13,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): contexto_restrito, escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_026026",
+      "linhas": 5,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_026069",
+      "linhas": 23,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_026441",
+      "linhas": 10,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): contexto_restrito, escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_027570",
+      "linhas": 8,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_027626",
+      "linhas": 9,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "cfo_assets_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): escopo_ano_anterior"
+    },
+    {
+      "company_id": "BR_CVM_027650",
+      "linhas": 8,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "assets_average",
+        "assets_prior_year_at_current_cutoff",
+        "roa_ttm"
+      ],
+      "motivo": "v14 (comparador v14 × v13, causas lidas das trilhas): escopo_ano_anterior"
+    }
+  ],
+  "companhias_inesperadas": [],
+  "com_valor": [
+    {
+      "variable": "asset_turnover_ttm",
+      "n": 17850
+    },
+    {
+      "variable": "assets",
+      "n": 19203
+    },
+    {
+      "variable": "assets_average",
+      "n": 17894
+    },
+    {
+      "variable": "assets_prior_year_at_current_cutoff",
+      "n": 17917
+    },
+    {
+      "variable": "cash",
+      "n": 19207
+    },
+    {
+      "variable": "cfo_assets_ttm",
+      "n": 17791
+    },
+    {
+      "variable": "equity_total",
+      "n": 19202
+    },
+    {
+      "variable": "financial_debt_identified",
+      "n": 19208
+    },
+    {
+      "variable": "net_income_total_ttm",
+      "n": 19071
+    },
+    {
+      "variable": "revenue_ttm_yoy",
+      "n": 14712
+    },
+    {
+      "variable": "revenue_ytd_same_doc",
+      "n": 19188
+    },
+    {
+      "variable": "revenue_ytd_same_doc_prior_year",
+      "n": 19152
+    },
+    {
+      "variable": "revenue_ytd_yoy_same_doc",
+      "n": 18253
+    },
+    {
+      "variable": "roa_ttm",
+      "n": 17858
+    }
+  ]
+}

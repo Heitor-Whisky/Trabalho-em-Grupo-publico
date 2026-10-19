@@ -3,7 +3,8 @@ regressora que muda, a causa contábil (comparador v14 × v13) ou de mercado, e 
 
 Executar da raiz, depois de trava_v14.py: python data/audits/didatico_v14_20261019/conjuntos_v14.py
 Para cada linha com complete_* diferente (ou linha nova), compara as regressoras e confere que a regressora recuperada é conhecida na
-formação (<regressora>_available_from <= formation_date e <regressora>_known_at_signal verdadeiro). Saídas: mudancas_de_conjunto_v14.csv e
+formação (<regressora>_available_from <= formation_date e <regressora>_known_at_signal verdadeiro), nas regressoras dos conjuntos em que
+a linha fica completa (feature_sets: uma regressora conhecida depois só fecha o conjunto que a usa; ex.: FCO tardio numa linha só do básico). Saídas: mudancas_de_conjunto_v14.csv e
 resumo_conjuntos_v14.json. Falha se alguma regressora recuperada não estiver disponível na formação.
 """
 import json
@@ -19,6 +20,9 @@ DIFFS = ROOT / "data/audits/v14_20261019/diferencas_v14_v13_pit.csv"
 KEY = ["company_id", "formation_date"]
 SETS = ["complete_basico", "complete_ampliado", "complete_mercado"]
 FEATURES = ["roa_pct", "equity_assets_pct", "ln_assets", "cfo_assets_pct", "debt_assets_pct", "revenue_growth_pct", "ln_me", "bm", "mom_pct", "beta_capm"]
+BASIC = ["roa_pct", "equity_assets_pct", "ln_assets"]
+EXPANDED = BASIC + ["cfo_assets_pct", "revenue_growth_pct", "debt_assets_pct"]
+SET_FEATURES = {"complete_basico": BASIC, "complete_ampliado": EXPANDED, "complete_mercado": EXPANDED + ["ln_me", "bm", "mom_pct", "beta_capm"]}
 SOURCE = {"roa_pct": ["net_income_total_ttm", "roa_ttm", "assets_average"], "cfo_assets_pct": ["cfo_ttm", "cfo_assets_ttm", "assets_average"],
           "revenue_growth_pct": ["revenue_ytd_yoy_same_doc", "revenue_ytd_same_doc", "revenue_ytd_same_doc_prior_year"],
           "equity_assets_pct": ["equity", "assets"], "ln_assets": ["assets"], "debt_assets_pct": ["assets", "debt_short", "debt_long"]}
@@ -42,7 +46,8 @@ def main():
         causes = sorted(set(d["causa"].to_list()))
         available = {f: (str(r.get(f + "_available_from"))[:10] if r.get(f + "_available_from") is not None else None) for f in accounting}
         known = {f: r.get(f + "_known_at_signal") for f in accounting}
-        late = [f for f in accounting if r[f] is not None and (known.get(f) is False or (available[f] and available[f] > str(r["formation_date"])))]
+        used = {f for st in SETS if r[st] for f in SET_FEATURES[st]}
+        late = [f for f in accounting if f in used and r[f] is not None and (known.get(f) is False or (available[f] and available[f] > str(r["formation_date"])))]
         rows.append({"company_id": r["company_id"], "nome": r["name"], "formacao": str(r["formation_date"]), "referencia": ref,
                      "linha_nova": r.get("company_rows_main__a") is None,
                      **{s.replace("complete_", "") + "_antes": r[s + "__a"] for s in SETS}, **{s.replace("complete_", "") + "_depois": r[s] for s in SETS},

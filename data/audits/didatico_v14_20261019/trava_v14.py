@@ -11,7 +11,8 @@ Compara base_principal das duas entregas na chave company_id, formation_date. Ca
   regressoras da data de referência da linha.
 Linhas comuns: as colunas contábeis e derivadas só mudam nas companhias com mudança documentada no painel v14 ou com a linha alterada na
 formação; os sinais, nas linhas alteradas na formação; as cópias winsorizadas, nas datas com valores, linhas ou conjuntos novos;
-conjuntos e contagens, nas companhias com linhas novas ou alteradas. Colunas novas: as três marcas da v14.
+conjuntos e contagens, nas companhias com linhas novas ou alteradas; a proveniência (source_*), em todas as linhas (formação v14);
+maturity_via_predecessor, só para false (a maturação sai da base principal). Colunas novas: as quatro marcas da v14.
 Saídas: trava_v14.json, trava_v14_diferencas.csv e mudancas_de_linhas_v14.csv.
 """
 import json
@@ -29,7 +30,7 @@ RELEASE = ROOT / "data/audits/v14_20261019/painel/release_panel_v14.json"
 DIFFS = ROOT / "data/audits/v14_20261019/diferencas_v14_v13_pit.csv"
 FORMATION = ROOT / "data/audits/formacao_v14_20261019/mudancas_formacao_v14.csv"
 KEY = ["company_id", "formation_date"]
-NEW = {"historico_menor_que_um_ano", "ativo_anterior_individual", "contexto_restrito_superado"}
+NEW = {"liquidez_flexivel", "historico_menor_que_um_ano", "ativo_anterior_individual", "contexto_restrito_superado"}
 LIQ_RET = {"no_listed_candidate", "no_provider_price_series", "liquidity_history_incomplete", "liquidity_below_threshold", "invalid_liquidity_timing",
            "return_suspended", "instrument_or_return_unavailable", "invalid_prices_or_dates", "endpoint_not_observed"}
 FEATURE = {"missing_or_invalid_feature", "feature_not_known_at_signal", "invalid_denominator", "core_internal_gap_in_feature", "mixed_scope_feature"}
@@ -94,7 +95,11 @@ def main():
         if not hit.height:
             continue
         documented = pl.col("company_id").is_in(list(allowed)) | pl.col("_form")
-        if c.startswith(SIGNAL_PREFIX):
+        if c.startswith("source_"):
+            cause, ok = "proveniencia_formacao_v14", pl.lit(True)  # snapshot and sha256 of the v14 formation inputs, every row
+        elif c == "maturity_via_predecessor":
+            cause, ok = "maturacao", ~pl.col(c + "__b")  # no maturity rule in v14: no row matures through the predecessor
+        elif c.startswith(SIGNAL_PREFIX):
             cause, ok = "sinais_de_mercado", pl.col("_form") | pl.lit(True)
         elif "winsor" in c:
             cause, ok = "limites_de_winsorizacao_por_data", pl.lit(True)  # the population of every date gains the new rows

@@ -16,8 +16,12 @@ Correções necessárias (insumos derivados; os da v12.1 não são editados):
 - series_b3_formacao_v14.parquet: as séries da v12.1 mais JSLG3.B3;
 - volumes_liquidez_v14.parquet: os da v12.1 mais os pregões de JSLG3 até 2020-09-17 com o símbolo JSLG3.B3 (mesma COTAHIST).
 Escolhas metodológicas (decisões do pesquisador de 19/10/2026):
-- instrument_policy.minimum_presence = 0,90 (era 0,95);
-- instrument_policy.minimum_history_days = 182: listagem de pelo menos 6 meses basta, medida na janela que o papel tem.
+- liquidez em dois níveis: a regra principal da v13 continua (presença de 0,95 e um ano de histórico); só quando nenhum papel da
+  companhia passa nela, vale o nível flexível (instrument_policy.fallback_minimum_presence = 0,90 e fallback_minimum_history_days = 182:
+  6 meses de listagem bastam, com a presença medida na janela que o papel tem). Coluna selection_tier (main ou fallback).
+  A leitura sem níveis (minimum_presence 0,90 para todos) foi testada e descartada: trocava o papel de 134 linhas já selecionadas
+  (34 companhias, PN -> ON menos negociada), tirava o retorno observado de 17 e deixava 5 correções auditadas sem efeito;
+  ver selecao_sem_niveis_v14.csv.
 Painel: data/exports/v14_20261019/painel_fundamentos.parquet. Com o argumento limiar (3 ou 10), a variante da v13 com as mesmas mudanças.
 Saídas: formacao_v14.json (ou variantes/limiar_<n>pp/formacao.json), insumos e preparar_formacao_v14.json.
 """
@@ -40,7 +44,7 @@ PANEL = ROOT / "data/exports/v14_20261019/painel_fundamentos.parquet"
 B3 = ROOT / "data/research/serie_b3_20261002/series_b3.parquet"
 VISTA = ROOT / "data/research/cotahist_vista_v11_20261004/anos"
 JSL, JSL_TICKER, JSL_TO = "BR_CVM_022020", "JSLG3", "2020-09-17"
-POLICY = {"minimum_presence": 0.90, "minimum_history_days": 182}
+POLICY = {"fallback_minimum_presence": 0.90, "fallback_minimum_history_days": 182}
 
 
 def traded(year):

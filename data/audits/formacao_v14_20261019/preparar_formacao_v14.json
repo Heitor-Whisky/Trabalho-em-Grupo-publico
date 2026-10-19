@@ -1,0 +1,407 @@
+{
+  "politica": {
+    "fallback_minimum_presence": 0.9,
+    "fallback_minimum_history_days": 182
+  },
+  "correcoes": {
+    "candidates": {
+      "jsl": 1,
+      "censura_2011": [
+        {
+          "company_id": "BR_CVM_000094",
+          "ticker": "PATI4"
+        },
+        {
+          "company_id": "BR_CVM_001562",
+          "ticker": "BALM3"
+        },
+        {
+          "company_id": "BR_CVM_001694",
+          "ticker": "BMKS3"
+        },
+        {
+          "company_id": "BR_CVM_002461",
+          "ticker": "CLSC3"
+        },
+        {
+          "company_id": "BR_CVM_002577",
+          "ticker": "CESP5"
+        },
+        {
+          "company_id": "BR_CVM_003050",
+          "ticker": "CBEE3"
+        },
+        {
+          "company_id": "BR_CVM_003077",
+          "ticker": "CEDO3"
+        },
+        {
+          "company_id": "BR_CVM_003654",
+          "ticker": "MSPA3"
+        },
+        {
+          "company_id": "BR_CVM_004146",
+          "ticker": "CTKA3"
+        },
+        {
+          "company_id": "BR_CVM_004537",
+          "ticker": "CGRA3"
+        },
+        {
+          "company_id": "BR_CVM_005207",
+          "ticker": "DOHL4"
+        },
+        {
+          "company_id": "BR_CVM_006505",
+          "ticker": "GLOB3"
+        },
+        {
+          "company_id": "BR_CVM_008192",
+          "ticker": "LUXM4"
+        },
+        {
+          "company_id": "BR_CVM_009040",
+          "ticker": "NAFG4"
+        },
+        {
+          "company_id": "BR_CVM_009539",
+          "ticker": "PTNT3"
+        },
+        {
+          "company_id": "BR_CVM_010880",
+          "ticker": "SOND5"
+        },
+        {
+          "company_id": "BR_CVM_011592",
+          "ticker": "UNIP5"
+        },
+        {
+          "company_id": "BR_CVM_012530",
+          "ticker": "ITEC3"
+        },
+        {
+          "company_id": "BR_CVM_013854",
+          "ticker": "MAPT4"
+        },
+        {
+          "company_id": "BR_CVM_014320",
+          "ticker": "USIM6"
+        },
+        {
+          "company_id": "BR_CVM_014346",
+          "ticker": "WHRL3"
+        },
+        {
+          "company_id": "BR_CVM_014451",
+          "ticker": "CEBR5"
+        },
+        {
+          "company_id": "BR_CVM_014451",
+          "ticker": "CEBR6"
+        },
+        {
+          "company_id": "BR_CVM_015253",
+          "ticker": "ENGI3"
+        },
+        {
+          "company_id": "BR_CVM_015636",
+          "ticker": "CGAS3"
+        },
+        {
+          "company_id": "BR_CVM_016861",
+          "ticker": "CASN4"
+        },
+        {
+          "company_id": "BR_CVM_017485",
+          "ticker": "EKTR4"
+        },
+        {
+          "company_id": "BR_CVM_018139",
+          "ticker": "CSRN6"
+        },
+        {
+          "company_id": "BR_CVM_018368",
+          "ticker": "GEPA4"
+        },
+        {
+          "company_id": "BR_CVM_018708",
+          "ticker": "PEAB3"
+        },
+        {
+          "company_id": "BR_CVM_019313",
+          "ticker": "AELP3"
+        },
+        {
+          "company_id": "BR_CVM_020036",
+          "ticker": "AGRO3"
+        },
+        {
+          "company_id": "BR_CVM_022179",
+          "ticker": "AFLT3"
+        },
+        {
+          "company_id": "BR_CVM_003158",
+          "ticker": "CTNM3"
+        },
+        {
+          "company_id": "BR_CVM_003549",
+          "ticker": "SCLO3"
+        },
+        {
+          "company_id": "BR_CVM_004774",
+          "ticker": "LIXC3"
+        },
+        {
+          "company_id": "BR_CVM_004782",
+          "ticker": "MEND5"
+        },
+        {
+          "company_id": "BR_CVM_004782",
+          "ticker": "MEND6"
+        },
+        {
+          "company_id": "BR_CVM_007544",
+          "ticker": "TXRX4"
+        },
+        {
+          "company_id": "BR_CVM_011223",
+          "ticker": "TEKA3"
+        },
+        {
+          "company_id": "BR_CVM_011991",
+          "ticker": "MWET3"
+        },
+        {
+          "company_id": "BR_CVM_011991",
+          "ticker": "MWET4"
+        },
+        {
+          "company_id": "BR_CVM_012190",
+          "ticker": "BOBR4"
+        },
+        {
+          "company_id": "BR_CVM_014605",
+          "ticker": "CMGR4"
+        },
+        {
+          "company_id": "BR_CVM_013412",
+          "ticker": "PTPA4"
+        },
+        {
+          "company_id": "BR_CVM_001686",
+          "ticker": "PMET6"
+        },
+        {
+          "company_id": "BR_CVM_003174",
+          "ticker": "IMBI4"
+        },
+        {
+          "company_id": "BR_CVM_003182",
+          "ticker": "DOCA4"
+        },
+        {
+          "company_id": "BR_CVM_003336",
+          "ticker": "IGUA3"
+        },
+        {
+          "company_id": "BR_CVM_003336",
+          "ticker": "IGUA5"
+        },
+        {
+          "company_id": "BR_CVM_003336",
+          "ticker": "IGUA6"
+        },
+        {
+          "company_id": "BR_CVM_009784",
+          "ticker": "PNOR5"
+        },
+        {
+          "company_id": "BR_CVM_009784",
+          "ticker": "PNOR6"
+        },
+        {
+          "company_id": "BR_CVM_014621",
+          "ticker": "NETC3"
+        },
+        {
+          "company_id": "BR_CVM_014931",
+          "ticker": "DXTG4"
+        },
+        {
+          "company_id": "BR_CVM_017604",
+          "ticker": "TNCP3"
+        },
+        {
+          "company_id": "BR_CVM_018678",
+          "ticker": "TMAR3"
+        }
+      ],
+      "reabertos_2026": [
+        {
+          "company_id": "BR_CVM_001562",
+          "ticker": "BALM3",
+          "valid_to": "2025-12-18"
+        },
+        {
+          "company_id": "BR_CVM_003077",
+          "ticker": "CEDO3",
+          "valid_to": "2025-12-08"
+        },
+        {
+          "company_id": "BR_CVM_003654",
+          "ticker": "MSPA3",
+          "valid_to": "2025-11-28"
+        },
+        {
+          "company_id": "BR_CVM_003654",
+          "ticker": "MSPA4",
+          "valid_to": "2025-12-11"
+        },
+        {
+          "company_id": "BR_CVM_004146",
+          "ticker": "CTKA3",
+          "valid_to": "2025-12-03"
+        },
+        {
+          "company_id": "BR_CVM_005207",
+          "ticker": "DOHL3",
+          "valid_to": "2025-11-17"
+        },
+        {
+          "company_id": "BR_CVM_006629",
+          "ticker": "HETA4",
+          "valid_to": "2025-12-09"
+        },
+        {
+          "company_id": "BR_CVM_008427",
+          "ticker": "ESTR3",
+          "valid_to": "2025-12-04"
+        },
+        {
+          "company_id": "BR_CVM_008427",
+          "ticker": "ESTR4",
+          "valid_to": "2025-12-17"
+        },
+        {
+          "company_id": "BR_CVM_009083",
+          "ticker": "NORD3",
+          "valid_to": "2025-12-18"
+        },
+        {
+          "company_id": "BR_CVM_009415",
+          "ticker": "AHEB3",
+          "valid_to": "2025-12-23"
+        },
+        {
+          "company_id": "BR_CVM_010880",
+          "ticker": "SOND3",
+          "valid_to": "2025-11-11"
+        },
+        {
+          "company_id": "BR_CVM_010880",
+          "ticker": "SOND5",
+          "valid_to": "2025-12-23"
+        },
+        {
+          "company_id": "BR_CVM_010880",
+          "ticker": "SOND6",
+          "valid_to": "2025-12-23"
+        },
+        {
+          "company_id": "BR_CVM_011231",
+          "ticker": "TKNO3",
+          "valid_to": "2025-12-09"
+        },
+        {
+          "company_id": "BR_CVM_011231",
+          "ticker": "TKNO4",
+          "valid_to": "2025-12-18"
+        },
+        {
+          "company_id": "BR_CVM_013285",
+          "ticker": "JOPA3",
+          "valid_to": "2025-12-17"
+        },
+        {
+          "company_id": "BR_CVM_013471",
+          "ticker": "PLAS3",
+          "valid_to": "2025-12-23"
+        },
+        {
+          "company_id": "BR_CVM_013854",
+          "ticker": "MAPT3",
+          "valid_to": "2025-11-17"
+        },
+        {
+          "company_id": "BR_CVM_013854",
+          "ticker": "MAPT4",
+          "valid_to": "2025-12-19"
+        },
+        {
+          "company_id": "BR_CVM_014320",
+          "ticker": "USIM6",
+          "valid_to": "2025-11-07"
+        },
+        {
+          "company_id": "BR_CVM_014524",
+          "ticker": "CEEB5",
+          "valid_to": "2025-12-22"
+        },
+        {
+          "company_id": "BR_CVM_014869",
+          "ticker": "COCE3",
+          "valid_to": "2025-11-28"
+        },
+        {
+          "company_id": "BR_CVM_018597",
+          "ticker": "DTCY3",
+          "valid_to": "2025-12-03"
+        },
+        {
+          "company_id": "BR_CVM_020648",
+          "ticker": "CEED3",
+          "valid_to": "2025-12-08"
+        },
+        {
+          "company_id": "BR_CVM_021393",
+          "ticker": "GPAR3",
+          "valid_to": "2025-11-27"
+        },
+        {
+          "company_id": "BR_CVM_007544",
+          "ticker": "TXRX3",
+          "valid_to": "2025-12-19"
+        },
+        {
+          "company_id": "BR_CVM_011991",
+          "ticker": "MWET3",
+          "valid_to": "2025-12-05"
+        },
+        {
+          "company_id": "BR_CVM_014605",
+          "ticker": "ENMT4",
+          "valid_to": "2025-12-22"
+        }
+      ]
+    },
+    "supplementary_prices": {
+      "barras_jslg3_b3": 4046,
+      "de": "2010-04-22",
+      "ate": "2026-10-01"
+    },
+    "liquidity_volumes": {
+      "pregoes_jslg3_b3": 2578
+    }
+  },
+  "insumos": {
+    "candidatos_v14.csv": "3aa7a9dbbaaf972c0838c7b7527e9aae8a684050d3dbd2e7ebb2afe594955103",
+    "series_b3_formacao_v14.parquet": "92c4d26ad6836d557ead7569ff2371a9f0f11414f1737da75058b1ec4d7f2646",
+    "volumes_liquidez_v14.parquet": "18725d923935d13334c9f3612755c0e0507124c7dfeac58201e946d0aa916719",
+    "../../exports/v14_20261019/painel_fundamentos.parquet": "c0ca0692f6b1e75eeb1b5d727d73f620c40b359ccfc5a7f7db2fdd903fadf80b"
+  },
+  "base": {
+    "../formacao_v13_20261018/formacao_v13.json": "09e25787c3b32909c94a7f817b834703864de12ff9b677f16ffa3bf4b4fd98f0"
+  },
+  "code_sha256": "faa994fa80c11d983ed3c6854256142d0a718440cd206bcffa5d12d31123a436",
+  "saida": "94e30c03c37e53d0faff98df9d6cd37eaf11c11a7ce5cd0cfa59edd6cad5d953"
+}
