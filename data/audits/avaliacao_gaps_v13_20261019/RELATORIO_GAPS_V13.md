@@ -102,3 +102,38 @@ Das 8.931 linhas excluídas, só 1.517 saem por um único motivo. Delas, 1.267 s
 | Eventos da série B3 | correção (com evidência) | até +45 |
 | Zeros-marcador | correção | crescimento e ativo médio (alguns ficam ausentes por outra rota) |
 | `restricted_overlapping_context` | correção | +4 a 8 |
+
+## 4. O que a v14 fez (19/10/2026)
+
+Resultado: base v14 com 11.124 linhas de 346 companhias (v13: 9.368 de 320); ampliado 10.890, mercado 9.001. Nenhuma linha sai ([LEIA_ME da base v14](../../exports/mestrado_didatico_v14_20261019/LEIA_ME_BASE_DIDATICA_V14.md)).
+
+### Correções necessárias
+
+| Grupo | Feito | Efeito na base |
+|---|---|---:|
+| JSL 2012–2020 | Série JSLG3.B3 ligada ao intervalo de 2011 a 2020, com a identidade conferida. NATU3 e MOVI3 ficam no Yahoo (o retorno existente não muda) | +33 linhas |
+| Rótulos e candidatos | Censura de 2011 (57 candidatos), fim de cobertura de 2026 (29) e rótulo do histórico pela razão da formação | +68 linhas |
+| `restricted_overlapping_context` | Chave `restricted_context_action`: 1.163 células no PIT recuperadas com marca. 17 células passam a NA por rotas divergentes, fora das variáveis dos modelos | 12 linhas com a marca, nenhuma linha nova só por isso |
+| Zeros-marcador | No ativo: tratados como ausentes na hipótese de escopo, com o saldo individual. Na receita comparativa: mantidos como ausência justificada (o crescimento é definição do mesmo documento) | incluído na hipótese de escopo |
+| Quebra de ajuste na série B3 | **Não feito.** Os proventos da JBS de 2020 a 2025 não estão na API da B3 (só 10 registros, de 2008 a 2019). Sem evidência, a quebra continua | — |
+
+### Escolhas metodológicas
+
+| Regra | Feito | Efeito na base |
+|---|---|---:|
+| Maturação | Fora da principal; cenário `com_maturacao_4` (9.838 linhas) | +1.267 linhas |
+| Liquidez | Em dois níveis: a regra da v13 e, só quando nenhum papel passa nela, presença de 0,90 ou 6 meses. A leitura direta trocava o papel de 134 linhas já selecionadas e foi descartada (ponto para o pesquisador confirmar). Cenário `liquidez_v13` (10.712) | +342 linhas |
+| Ativo do ano anterior com troca de escopo | Hipótese marcada; cenário `sem_ativo_anterior_individual` | +52 linhas (46 só por isso) |
+
+### Mantidas sem mudança
+
+- Ponta sem negócio: o cenário de tolerância de 5 pregões não foi implementado.
+- Beta com menos de 24 meses.
+- Referência ambígua da Eletropar.
+
+As três seguem na [seção 9 das pendências](../../../docs/pesquisa/PENDENCIAS_PROXIMA_VERSAO.md).
+
+### Efeito na estimação
+
+- O t do ROA no modelo básico sobe de 2,66 para 4,20 (MQO com efeito de data) e de 2,54 para 2,86 (Fama-MacBeth). Com a maturação da v13 sobre a base v14, fica em 3,31 e 2,21: parte do ganho vem das linhas que só entram sem a regra de maturação.
+- Fora da amostra, nenhum modelo bate a média de forma relevante: o maior R² é +0,0013.

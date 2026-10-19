@@ -2,7 +2,13 @@
 
 ## Quero iniciar os exercícios de regressão em painel
 
-**Base atual: [base v13 para Gretl](data/exports/mestrado_didatico_v13_20261018/base_gretl.csv)** ([LEIA_ME da v13](data/exports/mestrado_didatico_v13_20261018/LEIA_ME_BASE_DIDATICA_V13.md)).
+**Base atual: [base v14 para Gretl](data/exports/mestrado_didatico_v14_20261019/base_gretl.csv)** ([LEIA_ME da v14](data/exports/mestrado_didatico_v14_20261019/LEIA_ME_BASE_DIDATICA_V14.md)).
+- **v14 (19/10/2026):** 11.124 observações de 346 companhias; ampliado 10.890; conjunto mercado 9.001. A [avaliação dos gaps da v13](data/audits/avaliacao_gaps_v13_20261019/RELATORIO_GAPS_V13.md) revisou cada política que corta observações:
+  - correções: JSL pela série B3, candidatos de 2011 e 2026 corrigidos e linha restrita do mesmo período que deixa de bloquear rota válida ([painel v14](data/audits/v14_20261019/LEIA_ME.md));
+  - escolhas do pesquisador: sem regra de maturação na principal (cenário `com_maturacao_4`), liquidez flexível (90% ou 6 meses) só quando nenhum papel passa na regra da v13 (cenário `liquidez_v13`) e ativo anterior no escopo individual como hipótese marcada;
+  - estimação em [estimacao_v14](data/audits/estimacao_v14_20261019); planilha [BASE_ESTUDO_MESTRADO_v14.xlsx](BASE_ESTUDO_MESTRADO_v14.xlsx).
+
+Base v13 (anterior à avaliação dos gaps): [base v13 para Gretl](data/exports/mestrado_didatico_v13_20261018/base_gretl.csv) ([LEIA_ME da v13](data/exports/mestrado_didatico_v13_20261018/LEIA_ME_BASE_DIDATICA_V13.md)).
 - **v13 (19/10/2026):** 9.368 observações de 320 companhias; ampliado 9.197; conjunto mercado 8.121. A revisão das ausências da v12.3 corrigiu perdas evitáveis:
   - v12.4: pontas do retorno comprovadas por negócio na B3 quando o volume do Yahoo é zero por artefato (+44 linhas: PDG, Viver, FICA, Inepar), sinais só com janelas encerradas, sucessões no beta, units na capitalização e a safra NEFIN de 18/10;
   - v13: nova rodada contábil ([painel v13](data/audits/v13_20261018/LEIA_ME.md)) com FCO, lucro, ROA e crescimento recuperados por evidência documental (Allpark, Auren, Camil, Engie, Santos Brasil, BrasilAgro, Jalles, PetroRecôncavo, Fleury, Vittia) e barras mensais do momento e do beta comprovadas pela B3.

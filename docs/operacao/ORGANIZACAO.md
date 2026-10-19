@@ -3,7 +3,7 @@
 | Pasta/arquivo | Responsabilidade | Regra |
 |---|---|---|
 | `COMECE_AQUI.md` | Entrada para o pesquisador | Aponta à entrega vigente |
-| `ENTREGA_FINAL/ATUAL` | Consulta e reprodução da entrega vigente (painel v13 e base v13; caminhos em `ENTREGA_FINAL/catalogo.json`) | Links, sem duplicar bases |
+| `ENTREGA_FINAL/ATUAL` | Consulta e reprodução da entrega vigente (painel v14 e base v14; caminhos em `ENTREGA_FINAL/catalogo.json`) | Links, sem duplicar bases |
 | `ENTREGA_FINAL/HISTORICO` | Comparadores e histórico | Não confundir com a versão atual |
 | `marketdata/` e `ui/` | Código produtivo e interface | Manter caminhos do pacote |
 | `tests/` | Testes automatizados | Executar isoladamente, sem dados reais novos |
@@ -13,7 +13,7 @@
 | `data/raw`, `data/generations`, `data/current.json` | Fontes e geração operacional | Ponteiro define a geração ativa |
 | `data/research` | Rodadas da pesquisa e insumos compartilhados | Não apagar por idade |
 | `data/exports` | Entregas operacionais e derivados | Bases canônicas com manifestos |
-| `data/audits` | Evidências, correções e candidatas; uma pasta por release e etapa (`v13_20261018`, `formacao_v13_20261018`, `didatico_v13_20261018`, `estimacao_v13_20261018`, `v12_20261016`, `formacao_v12_3_20261018`, `didatico_v12_3_20261018`, `estimacao_v12_3_20261018` e as anteriores) com configurações, rodadas e travas | [Índice](../../data/audits/README.md) distingue entrega atual e histórico |
+| `data/audits` | Evidências, correções e candidatas; uma pasta por release e etapa (`v14_20261019`, `formacao_v14_20261019`, `didatico_v14_20261019`, `estimacao_v14_20261019`, `avaliacao_gaps_v13_20261019`, `v13_20261018`, `formacao_v13_20261018`, `didatico_v13_20261018`, `estimacao_v13_20261018`, `v12_20261016`, `formacao_v12_3_20261018`, `didatico_v12_3_20261018`, `estimacao_v12_3_20261018` e as anteriores) com configurações, rodadas e travas | [Índice](../../data/audits/README.md) distingue entrega atual e histórico |
 | `data/maintenance` | Limpezas, mudanças de localização, inventários | Registro de cada manutenção |
 | `data/work/ativo` | Novos rascunhos e trabalhos temporários | Um diretório identificado por tarefa |
 | `data/work/arquivo` | Rascunhos e auxiliares retirados da raiz | Não é rotina produtiva nem checkpoint atual |

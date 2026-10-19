@@ -4,6 +4,7 @@ Até a v9, três numerações corriam em paralelo: o painel contábil (v10a a v1
 
 | Conjunto | Painel contábil | Formação | Base didática | Data |
 |---|---|---|---|---|
+| v14 | [v14](../../data/audits/v14_20261019/LEIA_ME.md) (428 companhias) | [v14](../../data/audits/formacao_v14_20261019/LEIA_ME.md) | [v14](../../data/exports/mestrado_didatico_v14_20261019/LEIA_ME_BASE_DIDATICA_V14.md) | 19/10/2026 |
 | v13 | [v13](../../data/audits/v13_20261018/LEIA_ME.md) (428 companhias) | [v13](../../data/audits/formacao_v13_20261018/LEIA_ME.md) | [v13](../../data/exports/mestrado_didatico_v13_20261018/LEIA_ME_BASE_DIDATICA_V13.md) | 18 e 19/10/2026 |
 | v12.4 | v12 (o mesmo) | [v12.4](../../data/audits/formacao_v12_4_20261018/LEIA_ME.md) | [v12.4](../../data/exports/mestrado_didatico_v12_4_20261018/LEIA_ME_BASE_DIDATICA_V12_4.md) | 18/10/2026 |
 | v12.3 | v12 (o mesmo) | [v12.3](../../data/audits/formacao_v12_3_20261018/LEIA_ME.md) | [v12.3](../../data/exports/mestrado_didatico_v12_3_20261018/LEIA_ME_BASE_DIDATICA_V12_3.md) | 18/10/2026 |
@@ -76,6 +77,11 @@ As travas contra a v11.2 (painel e formação) e a v11.4 (base) não têm difere
 - **Correções:** pontas do retorno comprovadas na B3 (+44 linhas), sinais só com janelas encerradas, units na capitalização.
 - **Escolhas:** sucessões documentadas no beta e safra NEFIN de 18/10/2026.
 - **Base:** 9.361 linhas, ampliado 9.176, mercado 8.090.
+
+**v14** (19/10/2026): avaliação dos gaps da v13 e revisão das políticas que cortam observações ([relatório](../../data/audits/avaliacao_gaps_v13_20261019/RELATORIO_GAPS_V13.md)).
+- **Correções:** JSL 2011-2020 pela série B3, censura de 2011 e fim de cobertura de 2026 nos candidatos, linha restrita do mesmo período que deixa de bloquear rota de operandos válidos.
+- **Escolhas do pesquisador:** sem regra de maturação na principal (cenário com_maturacao_4), liquidez flexível (90% ou 6 meses) só quando nenhum papel passa na regra da v13 (cenário liquidez_v13), ativo anterior no escopo individual como hipótese marcada.
+- **Base:** 11.124 linhas de 346 companhias, ampliado 10.890, mercado 9.001.
 
 **v13** (18 e 19/10/2026): rodada contábil da revisão das ausências.
 - **Correções:** datas de janela (Camil, Jalles), valores com evidência (BrasilAgro, PetroRecôncavo), controles do balanço pelo código vigente (Fleury, Vittia).

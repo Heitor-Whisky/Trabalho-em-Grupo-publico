@@ -1,6 +1,6 @@
 # Pendências para a próxima versão (registradas em 16/10/2026)
 
-> **Situação em 19/10/2026:** a base vigente é a [v13](../../data/exports/mestrado_didatico_v13_20261018/LEIA_ME_BASE_DIDATICA_V13.md); a lista do que fica aberto é a da [seção 8](#8-situação-depois-da-v124-e-da-v13-19102026). Registro anterior: a base era a [v12.3](../../data/exports/mestrado_didatico_v12_3_20261018/LEIA_ME_BASE_DIDATICA_V12_3.md). A v12 executou o pacote das seções 1 a 3 ([seção 4](#4-situação-depois-da-v12-17102026)); a v12.1, a v12.2 e a v12.3 fecharam os blocos sem rodada contábil ([seções 5](#5-situação-depois-da-v121-17102026), [6](#6-situação-depois-da-v122-18102026) e [7](#7-situação-depois-da-v123-18102026)). **A lista vigente do que fica aberto é a da seção 7**; as seções anteriores são o registro de cada versão.
+> **Situação em 19/10/2026 (v14):** a base vigente é a [v14](../../data/exports/mestrado_didatico_v14_20261019/LEIA_ME_BASE_DIDATICA_V14.md); a lista do que fica aberto é a da [seção 9](#9-situação-depois-da-v14-19102026). Registro anterior: a base vigente é a [v13](../../data/exports/mestrado_didatico_v13_20261018/LEIA_ME_BASE_DIDATICA_V13.md); a lista do que fica aberto é a da [seção 8](#8-situação-depois-da-v124-e-da-v13-19102026). Registro anterior: a base era a [v12.3](../../data/exports/mestrado_didatico_v12_3_20261018/LEIA_ME_BASE_DIDATICA_V12_3.md). A v12 executou o pacote das seções 1 a 3 ([seção 4](#4-situação-depois-da-v12-17102026)); a v12.1, a v12.2 e a v12.3 fecharam os blocos sem rodada contábil ([seções 5](#5-situação-depois-da-v121-17102026), [6](#6-situação-depois-da-v122-18102026) e [7](#7-situação-depois-da-v123-18102026)). **A lista vigente do que fica aberto é a da seção 7**; as seções anteriores são o registro de cada versão.
 
 As seções 1 a 3 guardaram, em 16/10/2026, os itens para uma versão nova do painel e da base (a v12); o texto delas é o daquela data.
 
@@ -243,3 +243,18 @@ A revisão das ausências da v12.3 ([relatório](../../data/audits/ausencias_v12
 - Invariância do DFC fora de 13 escopos de companhia com totais divergentes entre métodos (dfc_metodos_divergentes.csv).
 - Janelas com saída em 30/09/2026 sem fatores NEFIN (a safra termina em 08/09/2026).
 - Itens antigos das seções 1 a 7 que não dependiam da revisão (deduplicação da trilha, A6/A7, CI) seguem como estavam.
+
+## 9. Situação depois da v14 (19/10/2026)
+
+A [avaliação dos gaps da v13](../../data/audits/avaliacao_gaps_v13_20261019/RELATORIO_GAPS_V13.md) revisou cada política que corta observações. Base v14: 11.124 linhas de 346 companhias, ampliado 10.890, mercado 9.001 ([LEIA_ME](../../data/exports/mestrado_didatico_v14_20261019/LEIA_ME_BASE_DIDATICA_V14.md)).
+
+**Resolvido:** JSL pela série B3; censura de 2011 e fim de cobertura de 2026; linha restrita do mesmo período (`restricted_context_action`); ativo anterior na passagem ao consolidado (hipótese marcada); maturação fora da principal; liquidez flexível; rótulo do histórico incompleto.
+
+**Para o pesquisador confirmar:** a liquidez flexível foi implementada em dois níveis (só quando nenhum papel passa na regra da v13). A leitura direta trocava o papel de 134 linhas já selecionadas ([formação v14](../../data/audits/formacao_v14_20261019/LEIA_ME.md)).
+
+**Fica aberto:**
+- Eventos não registrados na série B3 (JBS, LAME3, BRPR3, BLUT3; 45 linhas): os proventos da JBS de 2020 a 2025 não estão na API da B3; falta outra fonte (RI) com evidência.
+- Cenário com tolerância de 5 pregões na ponta sem negócio (54 linhas; 51 com negócio na B3 perto da ponta).
+- Beta com menos de 24 meses (67 linhas): antecessoras não emendadas (AMBV3, IMCH3, JPSA, ALLL3).
+- Referência ambígua da Eletropar 2014-06.
+- As pendências justificadas da seção 8 continuam.
