@@ -346,14 +346,18 @@ class QuarterlyResearch:
 
     def prior_year_individual_balance(self, engine, mapping, end, current, prior):
         """v14 stage key prior_year_balance_after_scope_transition = "individual_hypothesis": when the consolidated balance of twelve
-        months earlier does not exist (no consolidated row of the account and window filed by the cutoff) because the company only
-        started to consolidate afterwards, the individual balance of the same period stands in for it in the average stock, labeled
-        with the hypothesis prior_year_balance_individual_scope. Returns (prior cell, average cell) or None (rule not applicable)."""
+        months earlier does not exist because the company only started to consolidate afterwards, the individual balance of the same
+        period stands in for it in the average stock, labeled with the hypothesis prior_year_balance_individual_scope. "Does not exist":
+        no consolidated row of the account and window filed by the cutoff, or only consolidated rows equal to zero (the comparative
+        column of the first consolidated statement filled with 0, a placeholder: label zero_comparative_placeholder) while the
+        individual balance of the period is not zero. Returns (prior cell, average cell) or None (rule not applicable)."""
         if self.cfg.get("prior_year_balance_after_scope_transition") != "individual_hypothesis":
             return None
-        if engine.consolidated is not True or current.value is None or current.reasons or prior.value is not None:
+        if engine.consolidated is not True or current.value is None or current.reasons:
             return None
-        if "account_period_not_available_at_cutoff" not in prior.reasons:
+        absent = prior.value is None and "account_period_not_available_at_cutoff" in prior.reasons
+        zero = prior.value is not None and prior.value == 0 and not prior.reasons
+        if not (absent or zero):
             return None
         rows, docs, breaks = getattr(self, "_scope_transition_context", (None, None, None))
         if rows is None:
@@ -363,7 +367,9 @@ class QuarterlyResearch:
         statements = set(mapping.get("statements") or [])
         same = lambda r: (r.get("account_code") == mapping.get("code") and r.get("end_date") == prior_end
                           and (not statements or r.get("statement_type") in statements) and r.get("filing_date") and r["filing_date"] <= cutoff)
-        if any(r.get("consolidated") is True and same(r) for r in rows) or not any(r.get("consolidated") is False and same(r) for r in rows):
+        nonzero = lambda r: r.get("analytic_value") is not None and r["analytic_value"] != 0
+        if (any(r.get("consolidated") is True and same(r) and (absent or nonzero(r)) for r in rows)
+                or not any(r.get("consolidated") is False and same(r) and nonzero(r) for r in rows)):
             return None
         obs = engine.observation
         admitted = [r for r in rows if r.get("reference_date") and r["reference_date"] <= obs["reference_date"]]
@@ -374,7 +380,9 @@ class QuarterlyResearch:
         if ind.value is None or ind.reasons:
             return None
         hypothesis = {"hypothesis": "prior_year_balance_individual_scope", "period_end": prior_end,
-                      "reason": "consolidated balance of the period not published (company consolidated only afterwards)",
+                      "reason": ("consolidated comparative reported as zero (placeholder of the first consolidated statement)" if zero
+                                 else "consolidated balance of the period not published (company consolidated only afterwards)"),
+                      **({"zero_comparative_placeholder": True} if zero else {}),
                       "not_performed": ["proof_that_individual_and_consolidated_balances_coincide_at_period"]}
         ind_cell = Cell(ind.value, set(), set(ind.origins), set(ind.signatures), ind.formula, {**ind.calculation, "scope_assumption": hypothesis})
         reasons = set()

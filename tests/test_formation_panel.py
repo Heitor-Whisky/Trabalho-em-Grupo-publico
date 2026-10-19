@@ -594,3 +594,18 @@ def test_b3_trade_proves_an_endpoint_with_zero_provider_volume():
     assert other.filter(pl.col("company_id") == "A")["return_status"][0] == "observed_without_volume_at_endpoint"
     plain = build_returns(formation, p, calendar)[0]
     assert "entry_traded_b3" not in plain.columns
+
+
+def test_minimum_history_days_accepts_a_shorter_listing_measured_on_its_own_window():
+    """v14: with minimum_history_days, a listing of at least that age passes the history rule; presence uses the shorter window."""
+    p = v6_prices().filter(pl.col("provider_symbol") != "^BVSP")
+    cal = market_calendar(p, 1)
+    candidates = v6_candidates(on_from=date(2021, 9, 1))
+    policy = {"minimum_presence": 0.95, "minimum_coverage": 1.0}
+    off = yahoo_liquidity(candidates, p, cal, [date(2022, 3, 31)], policy).filter(pl.col("ticker") == "AAA3").row(0, named=True)
+    on = yahoo_liquidity(candidates, p, cal, [date(2022, 3, 31)], policy | {"minimum_history_days": 182}).filter(pl.col("ticker") == "AAA3").row(0, named=True)
+    assert not off["full_history"] and not off["liquidity_95"]
+    assert on["full_history"] and on["liquidity_95"] and on["history_days"] == 211 and on["presence"] == 1.0
+    assert on["expected_sessions"] == cal.filter(pl.col("date").is_between(date(2021, 9, 1), date(2022, 3, 30))).height
+    young = yahoo_liquidity(v6_candidates(on_from=date(2022, 1, 3)), p, cal, [date(2022, 3, 31)], policy | {"minimum_history_days": 182})
+    assert not young.filter(pl.col("ticker") == "AAA3")["full_history"][0]

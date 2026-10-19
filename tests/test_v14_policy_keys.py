@@ -46,3 +46,10 @@ def test_individual_prior_balance_only_with_the_key_and_labeled():
 def test_not_applied_when_a_consolidated_prior_balance_exists():
     rows = balance_rows() + [row("2022-03-31", None, 410, "2023-05-10", ref="2023-03-31", statement_type="BPA", account_code="1")]
     assert run("individual_hypothesis", rows) is None
+
+
+def test_zero_consolidated_comparative_is_a_placeholder_when_the_individual_balance_exists():
+    rows = balance_rows() + [row("2022-03-31", None, 0, "2023-05-10", ref="2023-03-31", statement_type="BPA", account_code="1")]
+    prior, average = run("individual_hypothesis", rows)
+    assert prior.value == 400 and average.value == 500
+    assert average.calculation["scope_assumption"]["zero_comparative_placeholder"] is True

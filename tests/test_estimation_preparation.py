@@ -292,3 +292,15 @@ def test_v13_labels_split_the_liquidity_step_by_cause_with_the_same_rows(inputs)
     assert list(new.primary_exclusion.iloc[:4])==['no_provider_price_series','liquidity_history_incomplete','liquidity_below_threshold','no_listed_candidate']
     assert old.primary_exclusion.iloc[:3].eq('liquidity_unavailable_or_below_threshold').all()
     assert old.primary_exclusion.iloc[3]=='invalid_liquidity_timing'
+
+
+def test_v14_history_label_follows_the_formation_reason(inputs):
+    d,m,cfg=inputs
+    d['selection_reason']='on_selected'
+    d.loc[0,'selection_reason']='below_threshold';d.loc[0,'full_history']=False;d.loc[0,'presence']=.5
+    d.loc[1,'selection_reason']='history_incomplete';d.loc[1,'full_history']=False
+    v13,_,_=prepare_frame(d,m,{**cfg,'diagnostic_labels':'v13'})
+    v14,_,_=prepare_frame(d,m,{**cfg,'diagnostic_labels':'v14'})
+    assert list(v13.primary_exclusion.iloc[:2])==['liquidity_history_incomplete','liquidity_history_incomplete']
+    assert list(v14.primary_exclusion.iloc[:2])==['liquidity_below_threshold','liquidity_history_incomplete']
+    assert v13.included_main.equals(v14.included_main)

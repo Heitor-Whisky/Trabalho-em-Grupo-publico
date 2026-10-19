@@ -37,7 +37,8 @@ B3 trades are checked too when the formation uses endpoint_b3_trades. The rows r
 diagnostic_labels = "v13" does the same and also splits liquidity_unavailable_or_below_threshold by the formation's selection reason:
 no_provider_price_series (no price series of the instrument at the provider: an unavailable instrument, not an absence of trades),
 liquidity_history_incomplete (the liquidity window is not complete) and liquidity_below_threshold (presence or coverage below the
-minimum, or unknown). Same rows, same order of the steps.
+minimum, or unknown). Same rows, same order of the steps. diagnostic_labels = "v14": as "v13", with liquidity_history_incomplete
+taken from the formation's selection_reason (history_incomplete) instead of the best candidate's full_history flag.
 
 Optional key of v12.3, absent by default: sector_periods = [{"company_id", "start", "end", "sector", "sector_evidence"}], the sector of
 a company over periods of formation dates by the predominance (> 50% of net revenue) of a segment in its statements, for the issuers
@@ -529,7 +530,7 @@ def prepare_frame(panel, metadata, cfg):
         for column in ([flag['column']] if isinstance(flag['column'],str) else flag['column']):
             if column not in d:raise ValueError('Coluna de exclusão ausente no painel: '+column)
     if len(set(f['code'] for f in flags))!=len(flags):raise ValueError('Códigos de exclusão repetidos')
-    labels={**LABELS,**(V12_4_LABELS if cfg.get('diagnostic_labels') in ('v12.4','v13') else {}),**(V13_LABELS if cfg.get('diagnostic_labels')=='v13' else {}),
+    labels={**LABELS,**(V12_4_LABELS if cfg.get('diagnostic_labels') in ('v12.4','v13','v14') else {}),**(V13_LABELS if cfg.get('diagnostic_labels') in ('v13','v14') else {}),
             **{f['code']:f['explanation'] for f in flags}}
     def flagged(flag):
         hit=pd.Series(False,index=d.index)
@@ -554,15 +555,18 @@ def prepare_frame(panel, metadata, cfg):
     bad=pd.Series(False,index=d.index);bad.loc[candidates.index]=candidates.duplicated(['company_id','signal_period'],keep='first')
     apply('another_signal_in_quarter',bad)
     apply('stale_statement',stale)
-    if cfg.get('diagnostic_labels') in ('v12.4','v13') and 'selection_reason' in d:  # v12.4: same rows, the right label
+    if cfg.get('diagnostic_labels') in ('v12.4','v13','v14') and 'selection_reason' in d:  # v12.4: same rows, the right label
         unlisted=d.selection_reason.eq('no_listed_candidate').fillna(False)
         apply('no_listed_candidate',unlisted)
         if 'window_end' in d:apply('invalid_liquidity_timing',~unlisted&(_date(d.window_end).isna()|_date(d.window_end).ge(d.signal_date)))
     elif 'window_end' in d:apply('invalid_liquidity_timing',_date(d.window_end).isna()|_date(d.window_end).ge(d.signal_date))
-    if cfg.get('diagnostic_labels')=='v13':  # v13: the liquidity step by its cause (same rows)
+    if cfg.get('diagnostic_labels') in ('v13','v14'):  # v13: the liquidity step by its cause (same rows)
         reason=d.selection_reason if 'selection_reason' in d else pd.Series(None,index=d.index,dtype=object)
         unavailable=liquidity&reason.eq('no_yahoo_series').fillna(False)
-        incomplete=liquidity&~unavailable&~d.full_history.eq(True)
+        # v14: the history label follows the formation's selection reason (the measures are those of the best candidate, which may
+        # lack history while another class with history failed only on presence: below_threshold)
+        incomplete=liquidity&~unavailable&(reason.eq('history_incomplete').fillna(False) if cfg.get('diagnostic_labels')=='v14' and 'selection_reason' in d
+                                           else ~d.full_history.eq(True))
         apply('no_provider_price_series',unavailable)
         apply('liquidity_history_incomplete',incomplete)
         apply('liquidity_below_threshold',liquidity&~unavailable&~incomplete)

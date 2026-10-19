@@ -492,8 +492,12 @@ def yahoo_liquidity(candidates, prices, calendar, dates, policy, volume_basis="y
     ``liquidity_alias*`` columns (v11.2, conversions whose successor was already listed) measure the row on
     another symbol's bars from ``liquidity_alias_from`` on, with its own history start and censoring; the
     instrument identity of the row (``provider_symbol``) never changes.
+    Optional v14 policy key ``minimum_history_days`` (absent by default: a full year is required): the history is also sufficient
+    when the listing (effective_from) started at least that many days before the formation date; presence and coverage are then
+    measured on the shorter window that the instrument has (the window is already clipped to the listing). Column ``history_days``.
     """
     minimum_presence, minimum_coverage = policy.get("minimum_presence", 0.95), policy.get("minimum_coverage", 1.0)
+    minimum_history_days = policy.get("minimum_history_days")
     days = calendar.select("date").sort("date").with_row_index("idx").with_columns(pl.col("idx").cast(pl.Int64))
     alias = "liquidity_alias" in candidates.columns
     bars = prices.select(pl.col("provider_symbol").alias("_lsym"), "date", "adjusted_close", "close", "volume")
@@ -549,7 +553,10 @@ def yahoo_liquidity(candidates, prices, calendar, dates, policy, volume_basis="y
         pl.when(pl.col("expected_sessions") > 0).then(pl.col("traded_sessions") / pl.col("expected_sessions")).alias("presence"),
         pl.when(pl.col("expected_sessions") > 0).then(pl.col("covered_sessions") / pl.col("expected_sessions")).alias("coverage_fraction"),
         pl.when(pl.col("expected_sessions") > 0).then(pl.col("_fin_sum") / pl.col("expected_sessions")).alias("mean_daily_volume"),
-        (pl.col("effective_from") <= pl.col("window_start")).alias("full_history"),
+        ((pl.col("effective_from") <= pl.col("window_start"))
+         | (pl.lit(minimum_history_days is not None)
+            & ((pl.col("formation_date") - pl.col("effective_from")).dt.total_days() >= (minimum_history_days or 0)))).alias("full_history"),
+        (pl.col("formation_date") - pl.col("effective_from")).dt.total_days().alias("history_days"),
         (measured & (pl.col("window_start") >= pl.lit(calendar_start))).alias("calculable"))
     rows = rows.with_columns(
         (pl.col("calculable") & pl.col("full_history") & (pl.col("presence") >= minimum_presence)
