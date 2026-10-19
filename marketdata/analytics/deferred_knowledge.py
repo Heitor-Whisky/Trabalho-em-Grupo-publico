@@ -91,52 +91,67 @@ def recover(factory, compute, rows, docs, obs, engine, cells, config):
 
     ``factory(rows, docs, observation)`` builds an engine like the original one;
     ``compute(engine)`` returns the same cell dictionary as the original run.
+    With ``same_reference_documents`` (v14.1) a second pass runs after the original one, only for the cells still
+    missing and only at the receipt dates of later documents of the observation's own reference; there a cell is
+    accepted only if it uses a row of such a document (the original pass is unchanged).
     """
     settings = settings_of(config)
     audit = {"attempted": [], "rejected": None}
     if not settings["enabled"] or obs.get("observation_restriction") or not obs.get("filing_date"):
         return {}, audit
     same = settings["same_reference_documents"]
-    pending = {name for name, cell in cells.items() if deferrable(cell, same)}
-    if not pending:
+    pending = {name for name, cell in cells.items() if deferrable(cell)}
+    extra = {name for name, cell in cells.items() if deferrable(cell, True)} - pending if same else set()
+    if not pending and not extra:
         return {}, audit
     docs2, rows2 = admitted(docs, rows, obs)
     recovered = {}
-    for cutoff in candidate_cutoffs(docs, obs, settings["lookback_quarters"], same)[:settings["max_candidates"]]:
-        later = factory(rows2, docs2, {**obs, "filing_date": cutoff, **({"same_reference_supplement": True, "original_filing_date": obs["filing_date"]}
-                                                                        if same else {})})
-        audit["attempted"].append(cutoff)
-        if later.consolidated != engine.consolidated:
-            audit["rejected"] = {"cutoff": cutoff, "reason": "deferred_cutoff_changed_scope"}
-            break
-        retried = compute(later)
-        # Other variables may legitimately change with a later comparative; they
-        # keep their original values. Record it, but judge each cell separately.
-        changed = sorted(n for n, c in cells.items() if c.value is not None and n in retried and retried[n].value != c.value)
-        if changed:
-            audit.setdefault("values_changed_at_deferred_cutoff_not_applied", {})[cutoff] = changed[:20]
-        late = sorted(d["document_key"] for d in docs2 if d.get("filing_date") and obs["filing_date"] < d["filing_date"] <= cutoff)
-        for name in sorted(pending):
-            cell = retried.get(name)
-            if cell is None or cell.value is None or cell.reasons:
-                continue
-            replaced = replaced_windows(cell, later, engine)
-            if replaced:
-                audit.setdefault("rejected_cells", {})[name] = {"cutoff": cutoff, "reason": "deferred_cutoff_changed_existing_operand",
-                                                               "replaced_windows": replaced[:10]}
-                continue
-            cell.calculation["continuity_assumption"] = {
-                "hypothesis": HYPOTHESIS, "cutoff_original": obs["filing_date"], "cutoff_deferred": cutoff,
-                "observation_document": obs["document_key"], "late_documents": late,
-                **({"same_reference_documents": sorted(d["document_key"] for d in docs2 if d["reference_date"] == obs["reference_date"]
-                                                       and d["document_key"] != obs["document_key"] and d.get("filing_date")
-                                                       and obs["filing_date"] < d["filing_date"] <= cutoff)} if same else {}),
-                "scope": "documents of periods up to the observation; later-period comparatives not admitted",
-                "not_performed": ["first_version_values_from_RAD_ENET", "proof_of_availability_before_original_cutoff"]}
-            recovered[name] = (cell, later, cutoff)
-        pending -= recovered.keys()
-        if not pending:
-            break
+    passes = [(candidate_cutoffs(docs, obs, settings["lookback_quarters"])[:settings["max_candidates"]], False)]
+    if same:
+        own = sorted({d["filing_date"] for d in docs if d.get("filing_date") and d["filing_date"] > obs["filing_date"]
+                      and d["reference_date"] == obs["reference_date"] and d["document_key"] != obs["document_key"]})
+        passes.append((own[:settings["max_candidates"]], True))
+    for cutoffs, supplement in passes:
+        if supplement:
+            pending = (pending | extra) - recovered.keys()
+        for cutoff in cutoffs:
+            if not pending:
+                break
+            later = factory(rows2, docs2, {**obs, "filing_date": cutoff, **({"same_reference_supplement": True, "original_filing_date": obs["filing_date"]}
+                                                                            if supplement else {})})
+            audit["attempted"].append(cutoff)
+            if later.consolidated != engine.consolidated:
+                audit["rejected"] = {"cutoff": cutoff, "reason": "deferred_cutoff_changed_scope"}
+                break
+            retried = compute(later)
+            # Other variables may legitimately change with a later comparative; they
+            # keep their original values. Record it, but judge each cell separately.
+            changed = sorted(n for n, c in cells.items() if c.value is not None and n in retried and retried[n].value != c.value)
+            if changed:
+                audit.setdefault("values_changed_at_deferred_cutoff_not_applied", {})[cutoff] = changed[:20]
+            late = sorted(d["document_key"] for d in docs2 if d.get("filing_date") and obs["filing_date"] < d["filing_date"] <= cutoff)
+            own_docs = sorted(getattr(later, "supplement_docs", set())) if supplement else []
+            origin_docs = {r["canonical_id"]: r["document_key"] for r in later.rows} if supplement else {}
+            for name in sorted(pending):
+                cell = retried.get(name)
+                if cell is None or cell.value is None or cell.reasons:
+                    continue
+                if supplement and not any(origin_docs.get(o) in later.supplement_docs for o in cell.origins):
+                    audit.setdefault("rejected_cells", {})[name] = {"cutoff": cutoff, "reason": "same_reference_cutoff_without_same_reference_operand"}
+                    continue
+                replaced = replaced_windows(cell, later, engine)
+                if replaced:
+                    audit.setdefault("rejected_cells", {})[name] = {"cutoff": cutoff, "reason": "deferred_cutoff_changed_existing_operand",
+                                                                   "replaced_windows": replaced[:10]}
+                    continue
+                cell.calculation["continuity_assumption"] = {
+                    "hypothesis": HYPOTHESIS, "cutoff_original": obs["filing_date"], "cutoff_deferred": cutoff,
+                    "observation_document": obs["document_key"], "late_documents": late,
+                    **({"same_reference_documents": own_docs} if supplement else {}),
+                    "scope": "documents of periods up to the observation; later-period comparatives not admitted",
+                    "not_performed": ["first_version_values_from_RAD_ENET", "proof_of_availability_before_original_cutoff"]}
+                recovered[name] = (cell, later, cutoff)
+            pending -= recovered.keys()
     return recovered, audit
 
 

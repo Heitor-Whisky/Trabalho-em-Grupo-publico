@@ -123,3 +123,26 @@ def test_same_reference_document_supplies_an_absent_account_at_its_receipt_date(
     assert cell.calculation["continuity_assumption"]["same_reference_documents"] == ["dfp"]
     assert record_fields(recovered, "cfo", True)["result_available_from"] == "2024-03-18"
     assert candidate_cutoffs(documents, obs, 9) == [] and candidate_cutoffs(documents, obs, 9, True) == ["2024-03-18"]
+
+
+def test_same_reference_pass_rejects_a_cell_completed_only_by_an_earlier_reference_refiling():
+    """v14.1: a cell absent from the pinned document and completed at a same-reference cutoff only by rows of an earlier
+    reference is not accepted (the rule is the later document of the same reference)."""
+    from marketdata.analytics.advanced_indicators import unavailable
+    itr = [dict(r, document_type="ITR") for r in [row("2023-12-31", "2023-01-01", 7, "2024-03-17", account_code="y")]]
+    # the "later document of the same reference" carries only another account; the 9M of the account comes from a Q3 refiling
+    dfp = [dict(r, document_key="dfp", document_id="dfp", canonical_id="dfp|z") for r in [row("2023-12-31", "2023-01-01", 5, "2024-03-18", account_code="z")]]
+    q3 = [row("2023-09-30", "2023-01-01", 60, "2024-03-18", version=2)]
+    rows = itr + dfp + q3
+    documents = docs(rows)
+    obs = next(d for d in documents if d["document_type"] == "ITR" and d["reference_date"] == "2023-12-31")
+    factory = lambda r, d, o: KnowledgeQuarters(r, d, o, comparability_policy=POLICY)
+
+    def compute(e):
+        cell = e.reported(M, "2023-01-01", "2023-09-30")
+        return {"nine_months": cell if cell.origins else unavailable("mapping_or_source_unavailable:x")}
+    engine = factory(rows, documents, obs)
+    cells = compute(engine)
+    recovered, audit = recover(factory, compute, rows, documents, obs, engine, cells, {"enabled": True, "same_reference_documents": True})
+    assert "nine_months" not in recovered
+    assert audit["rejected_cells"]["nine_months"]["reason"] == "same_reference_cutoff_without_same_reference_operand"
