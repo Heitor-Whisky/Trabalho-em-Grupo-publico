@@ -21,7 +21,11 @@ O = Path(__file__).resolve().parent
 V14 = O.parent
 V13 = ROOT / "data/audits/v13_20261018"
 BASE_CFG = V13 / "painel/release_panel_v13.json"
-DELIVERY_CHANGES = {}
+DELIVERY_CHANGES = {
+    # rodada individual (icpc09/regeneracao), fora do comparador pit/restated: lucro TTM de 2022-09-30 NA -> 2.782.5 milhões, trilha com
+    # restricted_context_superseded (a mesma chave da política B v14); conferido célula a célula em 19/10/2026
+    "BR_CVM_025585": "ICPC 09 2022-09-30 (net_income_owners_icpc09_ttm, icpc09_agreement_ttm): contexto_restrito na rodada individual",
+}
 
 
 def rel(p):

@@ -1,0 +1,63 @@
+pit {
+ "linhas_A": 19211,
+ "linhas_B": 19211,
+ "observacoes_so_em_A": 0,
+ "observacoes_so_em_B": 0,
+ "celulas_de_politica": 0,
+ "celulas_de_variavel": 1617,
+ "por_sentido": {
+  "na_para_valor": 1456,
+  "valor_alterado": 144,
+  "valor_para_na": 17
+ },
+ "por_causa": {
+  "escopo_ano_anterior": 1185,
+  "contexto_restrito": 396,
+  "derivada:contexto_restrito": 24,
+  "contexto_restrito+escopo_ano_anterior": 12
+ },
+ "variaveis_dos_modelos": {
+  "asset_turnover_ttm|na_para_valor": 164,
+  "asset_turnover_ttm|valor_alterado": 5,
+  "assets_average|na_para_valor": 163,
+  "cfo_assets_ttm|na_para_valor": 126,
+  "cfo_ttm|na_para_valor": 3,
+  "net_income_total_ttm|na_para_valor": 5,
+  "roa_ttm|na_para_valor": 165
+ },
+ "companhias": 112,
+ "outra": 0
+}
+restated {
+ "linhas_A": 20888,
+ "linhas_B": 20888,
+ "observacoes_so_em_A": 0,
+ "observacoes_so_em_B": 0,
+ "celulas_de_politica": 0,
+ "celulas_de_variavel": 2154,
+ "por_sentido": {
+  "na_para_valor": 1869,
+  "valor_alterado": 257,
+  "valor_para_na": 28
+ },
+ "por_causa": {
+  "escopo_ano_anterior": 1219,
+  "contexto_restrito": 876,
+  "derivada:contexto_restrito": 41,
+  "contexto_restrito+escopo_ano_anterior": 18
+ },
+ "variaveis_dos_modelos": {
+  "asset_turnover_ttm|na_para_valor": 163,
+  "asset_turnover_ttm|valor_alterado": 9,
+  "assets_average|na_para_valor": 165,
+  "cfo_assets_ttm|na_para_valor": 161,
+  "cfo_ttm|na_para_valor": 3,
+  "net_income_total_ttm|na_para_valor": 11,
+  "net_income_total_ttm|valor_alterado": 4,
+  "net_income_total_ttm|valor_para_na": 1,
+  "roa_ttm|na_para_valor": 166,
+  "roa_ttm|valor_alterado": 3
+ },
+ "companhias": 119,
+ "outra": 0
+}
