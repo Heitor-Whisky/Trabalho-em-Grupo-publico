@@ -53,7 +53,7 @@ As listas `excluded_companies` e `excluidas_60` foram retiradas na limpeza de 01
 
 ## Universo de 335: as 58 recuperadas (03/10/2026)
 
-O painel [v10g](../../data/exports/v10g_20261003/LEIA_ME_V10G.md) e a base didática [v9](../../data/exports/mestrado_didatico_v9_20261003/LEIA_ME_BASE_DIDATICA_V9.md) usam 335 companhias: as 277, sem mudança, mais 58 das 60 excluídas na round5. A reavaliação está na [round14](../../data/research/round14/LEIA_ME.md), etapa 7a do [plano da base v9](PLANO_BASE_V9_ADIADO.md).
+O painel [v10g](../historico/entregas_removidas/v10g_20261003/LEIA_ME_V10G.md) e a base didática [v9](../historico/entregas_removidas/mestrado_didatico_v9_20261003/LEIA_ME_BASE_DIDATICA_V9.md) usam 335 companhias: as 277, sem mudança, mais 58 das 60 excluídas na round5. A reavaliação está na [round14](../../data/research/round14/LEIA_ME.md), etapa 7a do [plano da base v9](PLANO_BASE_V9_ADIADO.md).
 
 **Por que as 60 tinham sido excluídas.** Os "intervalos" da aba Tickers da `Base_Referencia_B3_CVM_2011_2025_revisada.xlsx` não são a vigência da listagem. São janelas contínuas de negociação BDI 02 (lote padrão), em que um hiato de mais de 365 dias abre uma nova linha; a regra recalculada sobre a COTAHIST reproduz 713 das 715 linhas da aba para as 337. Os pregões do mesmo ticker e ISIN em situação especial ficam fora dessas janelas, embora sejam o mesmo papel:
 - BDI 05 (sancionadas), 06 (concordatárias), 07 (recuperação extrajudicial) e 08 (recuperação judicial);

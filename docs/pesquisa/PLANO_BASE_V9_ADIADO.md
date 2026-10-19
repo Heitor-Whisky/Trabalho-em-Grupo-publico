@@ -1,8 +1,8 @@
 # Plano: base didática v9 — revisão da v8 (retornos, tempo da informação, proventos, crescimento, cobertura) e recuperação das 60 excluídas
 
 > **Plano executado em 03/10/2026**, na ordem revista: o ponto 7 primeiro, depois os pontos 1 a 6. A v9 e a v10g passaram a ser as versões oficiais. Resultados:
-> - [base didática v9](../../data/exports/mestrado_didatico_v9_20261003/LEIA_ME_BASE_DIDATICA_V9.md);
-> - [rodadas da v10g](../../data/audits/v10g_20261003/LEIA_ME.md) (painel em [v10g_20261003](../../data/exports/v10g_20261003/LEIA_ME_V10G.md));
+> - [base didática v9](../historico/entregas_removidas/mestrado_didatico_v9_20261003/LEIA_ME_BASE_DIDATICA_V9.md);
+> - [rodadas da v10g](../../data/audits/v10g_20261003/LEIA_ME.md) (painel em [v10g_20261003](../historico/entregas_removidas/v10g_20261003/LEIA_ME_V10G.md));
 > - [revisão dos retornos e alertas por janela](../../data/audits/revisao_v9_20261003/LEIA_ME.md);
 > - [formação v9](../../data/audits/formacao_v9_20261003/LEIA_ME.md);
 > - [preparação, travas e comparação v8 × v9](../../data/audits/didatico_v9_20261003/LEIA_ME.md).

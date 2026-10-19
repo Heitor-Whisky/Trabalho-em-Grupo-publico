@@ -47,7 +47,7 @@ Vale juntar esses itens numa versão só, quando houver motivo para outra rodada
 ## E. Etapa de pesquisa (análise e texto da dissertação)
 
 A base v12.3 serve para os exercícios de regressão em painel.
-- **Leitura:** [BASE_ESTUDO_MESTRADO_v12_3.xlsx](../../BASE_ESTUDO_MESTRADO_v12_3.xlsx).
+- **Leitura:** BASE_ESTUDO_MESTRADO_v12_3.xlsx (removido na [limpeza de 19/10/2026](../../data/maintenance/limpeza_20261019/LEIA_ME.md)).
 - **Gretl:** `abrir_no_gretl.inp` da [entrega v12.3](../../data/exports/mestrado_didatico_v12_3_20261018).
 - **Estimação:** [estimacao_v12_3_20261018](../../data/audits/estimacao_v12_3_20261018), com as dimensões de robustez (winsorização, preço baixo, mesmas linhas do mercado, B/M com PL negativo, convenção do FF3 e limiares).
 

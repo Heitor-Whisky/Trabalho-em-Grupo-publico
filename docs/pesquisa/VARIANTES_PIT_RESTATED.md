@@ -46,8 +46,8 @@ Por isso o painel oferece crescimentos que nunca misturam bases:
 
 ## Onde está cada coisa
 
-- **Painel PIT com colunas reapresentadas:** o painel vigente, `data/exports/v12_20261017/painel_fundamentos.parquet`, e a aba Painel do [Excel v12](../../PAINEL_FUNDAMENTOS_MESTRADO_v12.xlsx). Desde a v10d, as colunas `*_restated` são as mesmas; o painel reapresentado completo fica em `painel_reapresentado.parquet`, só em Parquet desde a v12.
+- **Painel PIT com colunas reapresentadas:** o painel vigente, `data/exports/v12_20261017/painel_fundamentos.parquet`, e a aba Painel do Excel v12 (removido na [limpeza de 19/10/2026](../../data/maintenance/limpeza_20261019/LEIA_ME.md)). Desde a v10d, as colunas `*_restated` são as mesmas; o painel reapresentado completo fica em `painel_reapresentado.parquet`, só em Parquet desde a v12.
 - **Painel reapresentado completo:** `painel_reapresentado.parquet`, com 2010 e trimestres publicados só como comparativos.
 - **Comparação célula a célula:** `pit_vs_reapresentado.parquet`, com `restated_available_from` e os documentos de origem; o resumo está na aba PIT x reapresentado.
 - **Implementação:** `vintage_mode = latest_known` em `marketdata/analytics/knowledge_quarters.py`, com `candidate_rank`, `pins` e `same_document`. A dispensa por reapresentação está em `comparability_policy.py`; as observações reapresentadas, em `services/quarterly_research.py` (`restated_observations`).
-- **Histórico de decisões:** [LEIA_ME da v10c](../../data/exports/v10c_20261001/LEIA_ME_V10C.md) e [LEIA_ME da v10d](../../data/exports/v10d_20261001/LEIA_ME_V10D.md).
+- **Histórico de decisões:** [LEIA_ME da v10c](../historico/entregas_removidas/v10c_20261001/LEIA_ME_V10C.md) e [LEIA_ME da v10d](../historico/entregas_removidas/v10d_20261001/LEIA_ME_V10D.md).

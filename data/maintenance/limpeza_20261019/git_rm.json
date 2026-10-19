@@ -1,0 +1,1567 @@
+[
+ {
+  "arquivo": "data/exports/mestrado_didatico_v3_20260930/LEIA_ME_BASE_DIDATICA_V3.md",
+  "bytes": 3193,
+  "sha256": "ac44ce30ceb87628fca1ee7cebdbf62dd756f47e74cb4b1641883c5b768a417e"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v3_20260930/abrir_no_gretl.inp",
+  "bytes": 372,
+  "sha256": "b65357becef299155c9db53c1fc59713ebceb7371549640514699cb8c97fc37f"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v3_20260930/manifest.json",
+  "bytes": 10058,
+  "sha256": "33686ef277895ac36982af84e2b8ca3bd331acb8d80a14913cbbdd8a3ac1fe93"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v3_20260930/summary.json",
+  "bytes": 2410,
+  "sha256": "d3f20a052e7f86743b330869e2a16e43b99bb1c025d5eb39ac7696e8d634474d"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v3_sobre_v10b_20261001/LEIA_ME_BASE_DIDATICA_V3.md",
+  "bytes": 1987,
+  "sha256": "e236907f28904d9b0b8b1f86b713cd93612a9717eb89f87b72eee929efc4cc78"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v3_sobre_v10b_20261001/abrir_no_gretl.inp",
+  "bytes": 372,
+  "sha256": "b65357becef299155c9db53c1fc59713ebceb7371549640514699cb8c97fc37f"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v3_sobre_v10b_20261001/manifest.json",
+  "bytes": 10060,
+  "sha256": "28ccd84f743dfaf90c7d322a392c60c949750582fad5b60664f81e7fc4d56704"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v3_sobre_v10b_20261001/summary.json",
+  "bytes": 2411,
+  "sha256": "4f8c00525a9a8915e4b228e581002a924d595bc651bb25f65515d933fbd76918"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v4_sobre_v10d_20261002/LEIA_ME_BASE_DIDATICA_V4.md",
+  "bytes": 7400,
+  "sha256": "146937b9cbe041ff3eb368dc838bc214dedc772b8e3495671a78e01ea6942483"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v4_sobre_v10d_20261002/abrir_no_gretl.inp",
+  "bytes": 520,
+  "sha256": "c40a37c48ab94e12ec89d1cebb8294bc35b4765fa3e1fa104de958753df9244a"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v4_sobre_v10d_20261002/manifest.json",
+  "bytes": 10920,
+  "sha256": "bc2a9d1fbc12ce5b2477a9510753f3690725bc0ddf2306ba3542a56e2fe2d99b"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v4_sobre_v10d_20261002/summary.json",
+  "bytes": 3222,
+  "sha256": "5eeebcfc4b9e317868567e6fb33855c991b33f55084e85d0c9751e57557394cc"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v5_datas_comuns_20261002/LEIA_ME_BASE_DIDATICA_V5.md",
+  "bytes": 11311,
+  "sha256": "f10c26611ae7be0d87dca16b802818cd3507a63017148f367927a4d722edfbde"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v5_datas_comuns_20261002/abrir_no_gretl.inp",
+  "bytes": 572,
+  "sha256": "bcefeb1881aa89f3eeb9af1e254c51352d1bf2fd791e3e6ddcd0e81c3cb27504"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v5_datas_comuns_20261002/base_gretl.csv",
+  "bytes": 4186980,
+  "sha256": "55d1adfb54dfa8c980edb247d58b88d6825c60602855333ecb9893468734c9f9"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v5_datas_comuns_20261002/base_principal.parquet",
+  "bytes": 1621840,
+  "sha256": "430f145f5ffd3f2e78f109d29d9dacb073b3f0e49b7443102d2730f2e322bc9f"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v5_datas_comuns_20261002/config_used.json",
+  "bytes": 36215,
+  "sha256": "f5631ac7f863b943def824e89a478d2db877935d6babfd5ee0fd03a213f78dd1"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v5_datas_comuns_20261002/dicionario.csv",
+  "bytes": 10661,
+  "sha256": "e41850973a284f0dbc9c16b8a9ad7c8e93fb7009f4d07c367490b63c34ddfbe6"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v5_datas_comuns_20261002/filtros_perdas.csv",
+  "bytes": 1845,
+  "sha256": "4482d7be1f87c7e88537fbc41565615617f731dbce58494a1fe180de50ed531a"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v5_datas_comuns_20261002/lacunas_amostra.csv",
+  "bytes": 26889,
+  "sha256": "8ca20e2f9c7c60a5e53b4f3ac96f5c5be857dbf1703590c30b60f84e9fc18f35"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v5_datas_comuns_20261002/limites_winsorizacao.csv",
+  "bytes": 47973,
+  "sha256": "eed33ad90f67a086aa69acd8ab315edfb93f07626fca0f5003c636932510e0be"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v5_datas_comuns_20261002/manifest.json",
+  "bytes": 10216,
+  "sha256": "1159378e6adc4c1c80163863dd86711f6d6360d046859c139161ce3034ece0b7"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v5_datas_comuns_20261002/por_ano.csv",
+  "bytes": 215,
+  "sha256": "dcf3351e44b2b9273d6bd1b12944784ad5623f0fce4e691052819aacf1be8182"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v5_datas_comuns_20261002/sensibilidade.csv",
+  "bytes": 430,
+  "sha256": "33a684e883b88ad4eb169524ace53dcf2169d95ad987f066e5546cdffad96748"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v5_datas_comuns_20261002/summary.json",
+  "bytes": 2944,
+  "sha256": "50184cad503ab789a9cf8b59c2914f7a02d265baf06e90e7b8c83b8faedd9b9f"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v5_datas_comuns_20261002/universo_amostra.csv",
+  "bytes": 176905,
+  "sha256": "58ac14f089c1bfdaad45ec00689b9f500856c869160540043ac48b70a179bc1b"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v6_classe_on_20261002/LEIA_ME_BASE_DIDATICA_V6.md",
+  "bytes": 10823,
+  "sha256": "9e122bdcbe7f000a1ef9c7a0955c271c1fd5507ce100fc93a1eb4871b3462f8c"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v6_classe_on_20261002/abrir_no_gretl.inp",
+  "bytes": 790,
+  "sha256": "03716e6e2b2d7da649873330cfec78a8c4ed103eb79e775304fb04672d9a8bf9"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v6_classe_on_20261002/base_gretl.csv",
+  "bytes": 6392166,
+  "sha256": "0c6253f4150387da7f529ad8e471030b6ceb2258fc224eecfc05c62041c0989a"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v6_classe_on_20261002/base_principal.parquet",
+  "bytes": 2371438,
+  "sha256": "5af057a45e2db0a3c523a180e0f2df3779397d2d89bf801361030f8a9af7a14c"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v6_classe_on_20261002/composicao_macrossetor.csv",
+  "bytes": 284,
+  "sha256": "6fef1a0be228faa60bc2d3faaef0b3daf48652298ae4b1fad2c8e834d0945144"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v6_classe_on_20261002/config_used.json",
+  "bytes": 42581,
+  "sha256": "c7a7f97ae86dc2d347b23fb137c8ac87ddd9332be4ca1d00ee816fb46a8dcc58"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v6_classe_on_20261002/dicionario.csv",
+  "bytes": 15443,
+  "sha256": "a00108e3ae6ebaeec5d14cf06b1ec3b5255dce72579b4c9625650fc512f0dd38"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v6_classe_on_20261002/filtros_perdas.csv",
+  "bytes": 1843,
+  "sha256": "a4cdf5f862e774919cbd4a31a70e28dc07123d76f91ab5942372376e3b2a5cb2"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v6_classe_on_20261002/lacunas_amostra.csv",
+  "bytes": 25849,
+  "sha256": "520d52240e63570e1511f651dd2d3364e4b9458ac8ec23f2b8d4fc5dc9752b15"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v6_classe_on_20261002/limites_winsorizacao.csv",
+  "bytes": 54192,
+  "sha256": "e895d72f1d49319d1a25ba37a948d4126929e9019af095da098e244a037c4ce5"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v6_classe_on_20261002/limites_winsorizacao_w25.csv",
+  "bytes": 54401,
+  "sha256": "cc54b2de131e32ec745618d6a2888f6d6a3626845e9312366ae0a3fb9540079c"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v6_classe_on_20261002/manifest.json",
+  "bytes": 10790,
+  "sha256": "0e1176063bcf6c2605b60312a813bb13a1e0bff053fe334fb568abeba349c71b"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v6_classe_on_20261002/por_ano.csv",
+  "bytes": 219,
+  "sha256": "219a3634f5b4c2670edb486e385a039174267b20b8a3f8c9d15294cf8dbaf49a"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v6_classe_on_20261002/sensibilidade.csv",
+  "bytes": 430,
+  "sha256": "ef7b84bf3c70fa5ba15510b0363c081a824bc8d8bf28316ec4c7e33f38db434e"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v6_classe_on_20261002/summary.json",
+  "bytes": 2898,
+  "sha256": "90e0c13d7ec1a941ec2223873f7de21ff5afa93d7b7661372cb7d0d68683b64e"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v6_classe_on_20261002/universo_amostra.csv",
+  "bytes": 176909,
+  "sha256": "b78643ee7a11abfab86ec6597c26a5f8b11dc8e428b660c227e97f71d5d20c09"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v7_20261002/LEIA_ME_BASE_DIDATICA_V7.md",
+  "bytes": 4454,
+  "sha256": "36d359fb14eb4eb15c05944bc43389f9387ec73fafce45e6afa502ba0cc49998"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v7_20261002/abrir_no_gretl.inp",
+  "bytes": 862,
+  "sha256": "17bdf1a3e2f95b5af4edb6be249cc560389c8d424f2c02756e038129782bdd34"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v7_20261002/base_gretl.csv",
+  "bytes": 6972182,
+  "sha256": "fba7dd32f36f31879a46d07ffd65abfd1abab4ad61ecb1aeb3414497ae611849"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v7_20261002/base_principal.parquet",
+  "bytes": 2541365,
+  "sha256": "a8f67f7f7e31d10b0ff18c3dab6648dfa595d95550d147b05eb160a112fe245d"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v7_20261002/composicao_macrossetor.csv",
+  "bytes": 284,
+  "sha256": "9e6427a934d974e196461bf942a2b1d4a8953b9a1b68758fe832e87df73f19c1"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v7_20261002/config_used.json",
+  "bytes": 45415,
+  "sha256": "d732b454b8c3d94320ed596a868db17d1d4bc5f780e0a0ee0b1832540fa26861"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v7_20261002/dicionario.csv",
+  "bytes": 16937,
+  "sha256": "e7c0e829e89ae7791f3be2c0679cb74db5c6122ff1bafc09ddc321b580a27f43"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v7_20261002/filtros_perdas.csv",
+  "bytes": 1843,
+  "sha256": "d0bdae68606fd70c1f78fd497b7455bc5d6cb1e98c65c9910ffd7a6652500423"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v7_20261002/lacunas_amostra.csv",
+  "bytes": 26029,
+  "sha256": "a9cffc864f0d2e438c31d1c3f1f36050479aaf37ed9609d08803851048b76d78"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v7_20261002/limites_winsorizacao.csv",
+  "bytes": 61878,
+  "sha256": "69bbbeadf9214073b7b539c50b6082c7cbf9b6623902d13ea7992ec976eee366"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v7_20261002/limites_winsorizacao_w25.csv",
+  "bytes": 62113,
+  "sha256": "94034776c874c23d2b378c307628a66b79ef164eb4b24f0640742ee05388a615"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v7_20261002/manifest.json",
+  "bytes": 11206,
+  "sha256": "8571679a77953beaa13e1e2b50326ee71e663138d949688394ff46ad437c9a32"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v7_20261002/por_ano.csv",
+  "bytes": 219,
+  "sha256": "f52f01245f207cb0b772791d3d32e8326fe6bec9d9af4a0d56dadc814ed14ae1"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v7_20261002/sensibilidade.csv",
+  "bytes": 545,
+  "sha256": "f8689fe38faae8486fa5ad4a5f043b61611cea04bb053de9552c39775a0d0fe7"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v7_20261002/summary.json",
+  "bytes": 3289,
+  "sha256": "036ca430bcd6c8ddf8c8993250455e80ec8572968829c372f79a724ffd5adc53"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v7_20261002/universo_amostra.csv",
+  "bytes": 176912,
+  "sha256": "3fa1af484965daa3ab50d71141a4d14823dd4cd6e6609c19079a50f04788d1c3"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v8_20261002/LEIA_ME_BASE_DIDATICA_V8.md",
+  "bytes": 9851,
+  "sha256": "48fa5f3199e5d648689e6f72b5806211e69c3b96a0c5629f7265e4654d65f5a0"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v8_20261002/abrir_no_gretl.inp",
+  "bytes": 1161,
+  "sha256": "60af64d6cf128e4f380dc1fe34676101a80bbf5aaed2f93e643245447e9ffe34"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v8_20261002/base_gretl.csv",
+  "bytes": 8817862,
+  "sha256": "88db5220dcc02fc2e4686547f8d8edf68804667d97a932a7d375e20a2c9e2054"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v8_20261002/base_principal.parquet",
+  "bytes": 3163047,
+  "sha256": "55d3b23395af94b02f869cf9c9c339eaeaed950fed186c4453990951b3e3f3df"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v8_20261002/composicao_macrossetor.csv",
+  "bytes": 286,
+  "sha256": "7226355d701b717b92480ac899f5471730bc3e3c958e932503fc0912856f698c"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v8_20261002/config_used.json",
+  "bytes": 47246,
+  "sha256": "84de5275c5959881495adad926007371967e37dd25e67bcf02f18b495fe35313"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v8_20261002/dicionario.csv",
+  "bytes": 18349,
+  "sha256": "5fcbfcd82d1e6c562e8064ef21213f158e8df840b45c57004ce29c98fa8a0344"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v8_20261002/filtros_perdas.csv",
+  "bytes": 1845,
+  "sha256": "09db53d058a0cdf6b0ab2626b6f433e7abd97dd5ccdec526661f385ee361e380"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v8_20261002/lacunas_amostra.csv",
+  "bytes": 38875,
+  "sha256": "c67b6566d3fef8955a3e8018553d7627a00e6869114d6242bef0fd583d38b563"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v8_20261002/limites_winsorizacao.csv",
+  "bytes": 68127,
+  "sha256": "2e09dcdc77252fbfd9e8e54a7cc292a775611dc04714fabdcb40782f503f3614"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v8_20261002/limites_winsorizacao_w25.csv",
+  "bytes": 68459,
+  "sha256": "73a61545dcb54b1d452616a113fdca27888c464bc5cef647e2d4ff5bb9d784f7"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v8_20261002/manifest.json",
+  "bytes": 11464,
+  "sha256": "20f970a1d2824112149ed0282fe838bc75bec89bf52393b1a49967832f03ad5b"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v8_20261002/por_ano.csv",
+  "bytes": 235,
+  "sha256": "36201aea3ed5cfe9ef393c55a4b7c71a9a79482af699d11c21eb428d2f09b349"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v8_20261002/saida_gretl.txt",
+  "bytes": 3768,
+  "sha256": "37d32d278a77a1895af838fe12656d5a474837b3f14032a2dc1d778b1b177e55"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v8_20261002/sensibilidade.csv",
+  "bytes": 592,
+  "sha256": "0070aba0360097d998a744125a5a84b2f64cedc4c77482abf8250053edb71eb9"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v8_20261002/summary.json",
+  "bytes": 3539,
+  "sha256": "ee6e71bfc91f9ea172c10cd07ce839694704dcdaf3632da2dd28cbd065917321"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v8_20261002/universo_amostra.csv",
+  "bytes": 176906,
+  "sha256": "2de1839045fd130ec440b3c01d3101d032beffa1a5b14f4b7eb22852a81e23c8"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v9_20261003/LEIA_ME_BASE_DIDATICA_V9.md",
+  "bytes": 10359,
+  "sha256": "0b1a9e972f9756a9982ed521968bbde3a4b2d8249134dc767020defc6a257dd2"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v9_20261003/abrir_no_gretl.inp",
+  "bytes": 2066,
+  "sha256": "c2a31daccf411888ebb837dfbc42e1e91a8471b20930127afd58d317962acd2e"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v9_20261003/base_gretl.csv",
+  "bytes": 11193488,
+  "sha256": "b9ce56992bd58d86ec9ed8882f0700e96519f2f7eff705099c463de2b0bc2313"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v9_20261003/base_principal.parquet",
+  "bytes": 3842474,
+  "sha256": "564fd5699cdf7a92f6fdc122d0ffb98bbf0e6c620c9de9723417bd4e86e82b9f"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v9_20261003/cobertura_empresas.csv",
+  "bytes": 88518,
+  "sha256": "2c9ec20869926dfce16209cb703698e085771bed3f6e02d9907052b40521b397"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v9_20261003/composicao_macrossetor.csv",
+  "bytes": 287,
+  "sha256": "bb5dda14fed2320c0be7f3e34c4b149e42ccab0004fef703f60e39f9472f8b42"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v9_20261003/config_used.json",
+  "bytes": 51077,
+  "sha256": "73e7e3cab992b0b89ce4f1ee6a7d96b59da68e99dc38d03465bb067d42dc13bd"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v9_20261003/crescimento_extremos.csv",
+  "bytes": 32088,
+  "sha256": "814e285d62161ef2b1ccd5b5156311510c0df664f7b5b72b48f868442f846680"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v9_20261003/dicionario.csv",
+  "bytes": 24903,
+  "sha256": "2fd5c970ecc7070d221e41eaee8e683c012cbfe5160de894cf5f67dd215d13ef"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v9_20261003/filtros_perdas.csv",
+  "bytes": 1984,
+  "sha256": "bf38ed3f0fa0178d6cc473dc3c4a8362d4ad8064ee340d77ce4dd8649a64ec23"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v9_20261003/lacunas_amostra.csv",
+  "bytes": 54636,
+  "sha256": "cb5fc5f2ddfe5bbefca99cadfaf5988d6068714c6b22b97c84880ce08d92f025"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v9_20261003/limites_winsorizacao.csv",
+  "bytes": 94752,
+  "sha256": "6afabb6dfbb413fa7c6a514f8fa76ea9a56685a9019c8c26646223dc46023fe1"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v9_20261003/limites_winsorizacao_w25.csv",
+  "bytes": 95449,
+  "sha256": "a3ddfda09fcfe082ad238aba6036d181b0badea48d584dfc0f99509df1534c32"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v9_20261003/manifest.json",
+  "bytes": 14305,
+  "sha256": "5f3f58ab2e988796146bbf2e55ebc6bb5384516320031fc2d672b853c9387ffe"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v9_20261003/mudancas_winsorizacao.csv",
+  "bytes": 179805,
+  "sha256": "967dc02b533c267e9ee3fbc0de4b1613b4ba5b26357acfda05a84a119b7c1799"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v9_20261003/por_ano.csv",
+  "bytes": 235,
+  "sha256": "95682cba126dc57463ad3eb1e5cecd843df1c2aa2c156141cb4af26177cc422a"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v9_20261003/restricoes_gretl.inp",
+  "bytes": 506,
+  "sha256": "5fdef8f839fe6084b8b597b0e1aa23028c3ea61a4d8b099c237a37cd69dddd1b"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v9_20261003/saida_gretl.txt",
+  "bytes": 6197,
+  "sha256": "62a5cd42520b568ef309b8a6f297998711aa614453c20440a907276fc698d4dd"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v9_20261003/sensibilidade.csv",
+  "bytes": 797,
+  "sha256": "2b119049fb92b3d3df91dc842d6578c3c69572a6691a97bbcf27e04a85f8c1ca"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v9_20261003/summary.json",
+  "bytes": 4889,
+  "sha256": "c7543a0916b6fd7566759b56d92ed02c83661933f6442d32bd2e02d4ed8078c9"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v9_20261003/universo_amostra.csv",
+  "bytes": 191990,
+  "sha256": "2a1c60f1535f3d6b4477acb39349a5a2426f9a8ef95c0ed6b8bcffa8c3eaedc2"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_20261004/LEIA_ME_BASE_DIDATICA_V11.md",
+  "bytes": 10200,
+  "sha256": "6e5d7a300d669c2bef7f619e50489c9cf8c71cc51cff80d937e473f810e50389"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_20261004/abrir_no_gretl.inp",
+  "bytes": 3315,
+  "sha256": "6104eba1a1d1000fdd42e067e696a5b05b85fa9465760d83fa87095654d22ac0"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_20261004/base_gretl.csv",
+  "bytes": 12435962,
+  "sha256": "5e68340d4d21e0c752b173dbe89e56654e8f5d4d0811ec3690a78a0ec9d1191c"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_20261004/base_principal.parquet",
+  "bytes": 4132890,
+  "sha256": "f5a4f1cb1b80a913ed81a82ca26fd69f67baba23409a1e756802331b93fea718"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_20261004/cobertura_empresas.csv",
+  "bytes": 102324,
+  "sha256": "2e3dbf9e7595594ec9f14c46758931bc0edd9ca36959a52368e5e285b7d65dbf"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_20261004/composicao_macrossetor.csv",
+  "bytes": 287,
+  "sha256": "5d4b0c64fa8123573e59f27598671fcdca39d284df2cf6cd4c82585f62f3a4f2"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_20261004/config_used.json",
+  "bytes": 56329,
+  "sha256": "3ffeb98dcecff99c29574b8fe58a1d5f4dd8bb7f624ad5d9786266c556638324"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_20261004/crescimento_extremos.csv",
+  "bytes": 31308,
+  "sha256": "aace47d4b62ce3741902e5f051b5e91aaf5f09400488029be19acc1d0139e777"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_20261004/dicionario.csv",
+  "bytes": 30535,
+  "sha256": "966e201265b91ea16506dfb82a1ec91701986128eb7d87ba0e06dd5d386856a1"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_20261004/filtros_perdas.csv",
+  "bytes": 2118,
+  "sha256": "c11cc9505f9c8eaac678011d703d269d5d571dd8ff5a8e43663eed98cee2fcfa"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_20261004/lacunas_amostra.csv",
+  "bytes": 58387,
+  "sha256": "62af62ed30d209e2bf840dc9d27bcaf8ad4a178896cd353efe9a3c8a81174da6"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_20261004/limites_winsorizacao.csv",
+  "bytes": 94832,
+  "sha256": "665cdf270fd7e78610a0a1218d2640245e8fe4095b96fa87ef8b6b67341c84f1"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_20261004/limites_winsorizacao_w25.csv",
+  "bytes": 95485,
+  "sha256": "613bf8fad67d9aa5732dd3c3ed726bffe993e64cb0b59bb356f4ed385ba7ef37"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_20261004/manifest.json",
+  "bytes": 17708,
+  "sha256": "845d8bbe28d45ce38641021afc1ab5d7d8b8121fd8c78e7d2ab548f001ab737a"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_20261004/mudancas_winsorizacao.csv",
+  "bytes": 180484,
+  "sha256": "c4caf215064a79165ef4aee6bf6b83e75ac1ad6961ab1163bd761bcf0c227fde"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_20261004/por_ano.csv",
+  "bytes": 237,
+  "sha256": "13f06c1d06443cf7cb4a143697e9faa33decb998762bf1a49a74e0801e49f67f"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_20261004/restricoes_gretl.inp",
+  "bytes": 1298,
+  "sha256": "e080bee91d9e711c73731582d71eeaefa4047cfba815c325edb102c1a53e949d"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_20261004/saida_gretl.txt",
+  "bytes": 10100,
+  "sha256": "f769bf577d39bbedb4877786bf580dec57fa1811ad5479db699092b7c47b04ec"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_20261004/sensibilidade.csv",
+  "bytes": 1412,
+  "sha256": "7295cebda4fc1988fa30d580f6e8b81c9fcf2c6b17640c2969c5b03a4e951404"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_20261004/summary.json",
+  "bytes": 7364,
+  "sha256": "962d8f5d600e336b541e554f0d8b0755c68016b397b9cd1003b4f339301135ce"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_20261004/trava_v11a.json",
+  "bytes": 6114,
+  "sha256": "4657dffc9e287ea61a84632e922d0c3ebf40cbd2eff7de60a69d531801ded8f1"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_20261004/trava_v11a_linhas.csv",
+  "bytes": 37475,
+  "sha256": "35c0af4c5251de42195adc8fe7a2f7ee2101e19d3a9552d2cb4d836901a80fb9"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_20261004/universo_amostra.csv",
+  "bytes": 213228,
+  "sha256": "700fbe57d63e6498e34b687a35ffdabd8c4b8dfe641cc689cd23e3124d3ecdea"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_1_20261004/LEIA_ME_BASE_DIDATICA_V11_1.md",
+  "bytes": 17981,
+  "sha256": "aa2c7958c40d6dadc4d24b028307213b35d304754b2612ae7197524340aa3edd"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_1_20261004/abrir_no_gretl.inp",
+  "bytes": 4460,
+  "sha256": "2f21931ee79799bd6f2ccf9cc11d5202c9a0f0708274ae490f77eea1f182ba32"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_1_20261004/base_gretl.csv",
+  "bytes": 12484751,
+  "sha256": "8c13be3a1e520d4dd91e78faeaae1373b815ba80db2f3dec2de7d6558fa5e342"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_1_20261004/base_principal.parquet",
+  "bytes": 4138633,
+  "sha256": "b0fd166bd91981360397fd4f7514e383c791a083af1dc5081fb1f809cf078064"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_1_20261004/cobertura_empresas.csv",
+  "bytes": 102320,
+  "sha256": "a6cb9429fd229856f070152ea96d2b0561b2508f6e47d07ef9cfbde6faafc3ad"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_1_20261004/composicao_macrossetor.csv",
+  "bytes": 287,
+  "sha256": "71119d581d9e8485a968d78eca6a2d06ca44cdc3440ac397c30c943f25aaa5b6"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_1_20261004/config_used.json",
+  "bytes": 58169,
+  "sha256": "33bdcb9e3471efd3a2160b08a5aae0511da9366d6004116afd5167c6e8c206fa"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_1_20261004/crescimento_extremos.csv",
+  "bytes": 31308,
+  "sha256": "aace47d4b62ce3741902e5f051b5e91aaf5f09400488029be19acc1d0139e777"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_1_20261004/dicionario.csv",
+  "bytes": 31314,
+  "sha256": "c62070c77f8bcabbcb67ad5651736ed3b3ee1eec8e24c5cbf9e55fa7c3826e32"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_1_20261004/filtros_perdas.csv",
+  "bytes": 2118,
+  "sha256": "1cba5bfb622362cb370f2bdb7c585cf27a56c5caeafb037d05fbf59fae48d97c"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_1_20261004/lacunas_amostra.csv",
+  "bytes": 57367,
+  "sha256": "ebead62756aa1569f3637bdf32e7929ab64ba13fa5cfb1a3f4608c26b9ac72f6"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_1_20261004/limites_winsorizacao.csv",
+  "bytes": 94831,
+  "sha256": "5b36d9d8de19ec8de5ac7e81554c71398ceb8b73bef80f986481b22e24c83931"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_1_20261004/limites_winsorizacao_w25.csv",
+  "bytes": 95520,
+  "sha256": "c817de9df7a42efbab1427b06e3cab5ae4bbab03fcbbde69a271734b86eeb26f"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_1_20261004/manifest.json",
+  "bytes": 18908,
+  "sha256": "5690c1b3a98fbc7872398b036a24f6b58a36235c3d7b58f90dd7b1aba8fa2348"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_1_20261004/mudancas_winsorizacao.csv",
+  "bytes": 180562,
+  "sha256": "0fe5209ccabcce4f3da24015b082df7e48647c15c0349e9a6661b5f333fa62dd"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_1_20261004/por_ano.csv",
+  "bytes": 237,
+  "sha256": "fad51762ede339206f4c2c909a39727687a17b12cb6ade357b6e96f1911b5835"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_1_20261004/restricoes_gretl.inp",
+  "bytes": 1729,
+  "sha256": "32dea5eb11fd2522e6e058c085a2f8ea31c9679171d5ba9b84cb063a2adbcdfc"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_1_20261004/saida_gretl.txt",
+  "bytes": 12093,
+  "sha256": "944c491f2e2d3db9d57104e141f75d7adf5fe054d217ff2bad0e461cf3e38968"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_1_20261004/sensibilidade.csv",
+  "bytes": 1530,
+  "sha256": "72babe4883b9d563319512e27697cef5429d6cbc385b9b3ad489d250f7e542c0"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_1_20261004/sobreposicoes.csv",
+  "bytes": 1135555,
+  "sha256": "c64c6cfa30e7697d00cdcbc990dbfc8ffd389ef2e5cf567e3bd3a9e1cdce105a"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_1_20261004/summary.json",
+  "bytes": 8234,
+  "sha256": "e90ac7f278803c7bac1cdcb868505cf88cb97e2bcb9a13f3b181cf549ec1ccc9"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_1_20261004/trava_v11.json",
+  "bytes": 3847,
+  "sha256": "7f421d6026122c2ca1410a8685fa3e1eebb1bff026ee886841d2047ffd1a33f9"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_1_20261004/trava_v11_linhas.csv",
+  "bytes": 2839,
+  "sha256": "879c678d1555cd347a24be1f9b54e19a8a8a82e4c9f282ec94748b685a658988"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_1_20261004/universo_amostra.csv",
+  "bytes": 213228,
+  "sha256": "b09ec79ac7049d2ee1d541fdc54733727c0b7de8911039879283c89cad71898a"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_2_20261005/LEIA_ME_BASE_DIDATICA_V11_2.md",
+  "bytes": 17188,
+  "sha256": "e1ede95a78bf18d2facb95274a3dccf0b07b5c0a74ee4d8d58ef5f16be9fe91c"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_2_20261005/abrir_no_gretl.inp",
+  "bytes": 6473,
+  "sha256": "c093f8b06c7a35497848b953c7da9e57b5d7c90417590d6b9cff40a987ff6ab2"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_2_20261005/base_gretl.csv",
+  "bytes": 12557197,
+  "sha256": "f4e90d75f35de41c7ec66f7ef312051f5db4267fe648ba7a42b883e7f9d695a5"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_2_20261005/base_principal.parquet",
+  "bytes": 4147991,
+  "sha256": "982ed378fc3e0722c7cc9ac4d397e83cefc80746a9503f0d70b0ab65189cb8f6"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_2_20261005/cobertura_empresas.csv",
+  "bytes": 102799,
+  "sha256": "610a1cddbf1b9999ae0f438a5713687f457820718842abce1a34924b07256127"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_2_20261005/composicao_macrossetor.csv",
+  "bytes": 287,
+  "sha256": "ccf08f2ee455b736fdc845aeabf25c1f39f9dfff58550650b7ab8fe5a4075e41"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_2_20261005/config_used.json",
+  "bytes": 60635,
+  "sha256": "eabeb92c4eac55223e853d4ab717628e4c7753f6c7163853747bf70328d81e2e"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_2_20261005/crescimento_extremos.csv",
+  "bytes": 31308,
+  "sha256": "aace47d4b62ce3741902e5f051b5e91aaf5f09400488029be19acc1d0139e777"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_2_20261005/dicionario.csv",
+  "bytes": 31968,
+  "sha256": "9fbf47c1dd06ebb6b76b88bf309b0c7ea1c35e59e91260f41ecb19096cf9858a"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_2_20261005/filtros_perdas.csv",
+  "bytes": 2118,
+  "sha256": "3b8f572381cc75fd7d3f4dea9be4ad4d7c9bd70fddf215aec6599e0b75444efd"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_2_20261005/lacunas_amostra.csv",
+  "bytes": 56932,
+  "sha256": "0cbe32f4a2ea860a1edb16ea9000a6cfbf76e6d00dce6ec5330c571c38b0a912"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_2_20261005/limites_winsorizacao.csv",
+  "bytes": 94840,
+  "sha256": "2f03f70e45c1bfe8915472ae9edd2a958305359a329fc1e939994a3ee12a75be"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_2_20261005/limites_winsorizacao_w25.csv",
+  "bytes": 95503,
+  "sha256": "cdbe3f9cfbda2546c37c5682a90c177b5c84a8984708ef831d9c9412433a811c"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_2_20261005/manifest.json",
+  "bytes": 19703,
+  "sha256": "8b86ee06bd84b73856dabec1c5352c9b70e254604f7988d43bd45715f69c62b4"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_2_20261005/mudancas_winsorizacao.csv",
+  "bytes": 180527,
+  "sha256": "780caf9da035339edeb038c59ebca41cfebf6959319e328658d3e9877832f9eb"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_2_20261005/por_ano.csv",
+  "bytes": 237,
+  "sha256": "99829d840ae21342c8a6f5c8e494a5aeebdfb8c509ba020ffc4989762b2d14ef"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_2_20261005/restricoes_gretl.inp",
+  "bytes": 3842,
+  "sha256": "1c89b147ecf064cc25ae460db77a19dcb5ee2cc290dc51f4ee0c28580d56d1d6"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_2_20261005/saida_gretl.txt",
+  "bytes": 16148,
+  "sha256": "259557fad189e1aac28f57d19438fe8a47d05b3840e55549b9e37520b31abf09"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_2_20261005/sensibilidade.csv",
+  "bytes": 1702,
+  "sha256": "2a67a2dfce658fe40ee882cb74ed01edcfcf7c6d272c3f6138ce3ee46fe4d6c6"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_2_20261005/sobreposicoes.csv",
+  "bytes": 1137145,
+  "sha256": "1c59636a0cd7f88311343fb356ea141d7a432130374101ad64cd0c747735966d"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_2_20261005/summary.json",
+  "bytes": 8956,
+  "sha256": "311009217d9b5237590b756cbaefa86996209f7b91436d740e30f18494a4dfc3"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_2_20261005/trava_v11_2.json",
+  "bytes": 1712,
+  "sha256": "c88432989603c9611d0f8aac8d52fc21034d18d0b68c9a8429e1ca95306f6336"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_2_20261005/trava_v11_2_linhas.csv",
+  "bytes": 1036,
+  "sha256": "6453fc4ede7d1536910cb121709acd8063c876c0b7d153e7d6b3c4f9bbfa819e"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_2_20261005/universo_amostra.csv",
+  "bytes": 216097,
+  "sha256": "ec6cd9de7634c01a90f2bc628692a60385b796c8075f817765e5185b2f41dd86"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_3_20261006/LEIA_ME_BASE_DIDATICA_V11_3.md",
+  "bytes": 9445,
+  "sha256": "d105ac994be66c889cc0dbdcdb392d6be2467a3341faa44bc487773a2be14dec"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_3_20261006/abrir_no_gretl.inp",
+  "bytes": 6645,
+  "sha256": "af20e465de3be7d67a2632667fd2c924eaffa719f85ad6fb4d17df774052f2ae"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_3_20261006/base_gretl.csv",
+  "bytes": 12555930,
+  "sha256": "3dd331e54b58a52f2e29e2fe2ba0446c6343264b547dc6e4454a1602d9ac64b5"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_3_20261006/base_principal.parquet",
+  "bytes": 4148039,
+  "sha256": "598a8918e29c93f7fd652d11c38398f632b29a2c73123010138e60486c63bc5b"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_3_20261006/cobertura_empresas.csv",
+  "bytes": 102797,
+  "sha256": "9a933cab6947e5e2b7735ce4a89981f74e3dc71b233feb565ee9585539d8fb5a"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_3_20261006/composicao_macrossetor.csv",
+  "bytes": 287,
+  "sha256": "c03755cf73c5c09ed61995ad7479d3ed52ea2ddb952e8e81c0c9b03480948c98"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_3_20261006/config_used.json",
+  "bytes": 62825,
+  "sha256": "42c8f71d40339f5f384c7957176bda5e2fc876f5ebba93002b8731d65a1de930"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_3_20261006/crescimento_extremos.csv",
+  "bytes": 31308,
+  "sha256": "aace47d4b62ce3741902e5f051b5e91aaf5f09400488029be19acc1d0139e777"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_3_20261006/dicionario.csv",
+  "bytes": 32070,
+  "sha256": "1dfe3e7bdb37f692ca16a3dfbba709fe7462fbc10133b2ba80a02e16d6838f71"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_3_20261006/filtros_perdas.csv",
+  "bytes": 2118,
+  "sha256": "7f255da54c49843cc31e8d8b8fc14ccb874f84733e8b4d9d2905d0be273e8221"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_3_20261006/lacunas_amostra.csv",
+  "bytes": 56932,
+  "sha256": "0cbe32f4a2ea860a1edb16ea9000a6cfbf76e6d00dce6ec5330c571c38b0a912"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_3_20261006/limites_winsorizacao.csv",
+  "bytes": 94839,
+  "sha256": "68a7c6a6c41859db94a52f3910e78e306f38bf0778e82264e84440783310c383"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_3_20261006/limites_winsorizacao_w25.csv",
+  "bytes": 95502,
+  "sha256": "4168c1f4c16c11c6992e0687502cc019769bde1222cca3ce60281545c2223fb4"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_3_20261006/manifest.json",
+  "bytes": 19708,
+  "sha256": "4eacdc9faa7ab4a44a58997286d976cc8b56170b668875e27bac034aeeee7fba"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_3_20261006/mudancas_winsorizacao.csv",
+  "bytes": 180523,
+  "sha256": "02231d22368670a282f38eee6facb256bf69b13bf9f7b2141e6c03ce343c4828"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_3_20261006/por_ano.csv",
+  "bytes": 237,
+  "sha256": "81764a45b6970ff23b78c2f0b0335f9da0da5479f6eff547803c98986ee57861"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_3_20261006/restricoes_gretl.inp",
+  "bytes": 3694,
+  "sha256": "c39b9054f6f39f59519d2ff108d08cd9d62037f7e61929ff2a7597298e8da225"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_3_20261006/saida_gretl.txt",
+  "bytes": 15892,
+  "sha256": "9257f6bd0b008505efd102c3afc0f599d345ee36976a530e59bdbbaffa1fdf4e"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_3_20261006/sensibilidade.csv",
+  "bytes": 1707,
+  "sha256": "89670ccc2d0bab6c45e83900126e4afaa964abb8b008f7a529e72705695a0b38"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_3_20261006/sobreposicoes.csv",
+  "bytes": 1137020,
+  "sha256": "6d8a47424018ab9c30fdd4e9f12fc79fc15f58ba87a924fd3df706b5b2474f2a"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_3_20261006/summary.json",
+  "bytes": 8961,
+  "sha256": "20688dc552d0c4f7dade27b5c3cbaac88eee313e0528fa08378c0eed2353735e"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_3_20261006/trava_v11_3.json",
+  "bytes": 5029,
+  "sha256": "5ea87778f44e7d7c307366ed3b21dbd3d097839c997ba632251244843b822ae1"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_3_20261006/trava_v11_3_linhas.csv",
+  "bytes": 170,
+  "sha256": "6caa012a959e28363197382cc2ae1fa55ae6cd3e5a57b1ae6cde1a88aa9f133d"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_3_20261006/universo_amostra.csv",
+  "bytes": 216097,
+  "sha256": "36c80e0d9d7b954dbae7251f5398b3de250607a80bfe9caddf8bf635eac4c89d"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_3_1_20261016/LEIA_ME_BASE_DIDATICA_V11_3_1.md",
+  "bytes": 2441,
+  "sha256": "8a0f9134767bdef584dd3ee92588c19b07c1758d4ed3bc3d882cf94cf6549928"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_3_1_20261016/abrir_no_gretl.inp",
+  "bytes": 6686,
+  "sha256": "23221de367a7ad841cfd86a0f5bd7de6b6e62af1e939782c254593708dd148f5"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_3_1_20261016/base_gretl.csv",
+  "bytes": 12555930,
+  "sha256": "3dd331e54b58a52f2e29e2fe2ba0446c6343264b547dc6e4454a1602d9ac64b5"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_3_1_20261016/base_principal.parquet",
+  "bytes": 4148039,
+  "sha256": "598a8918e29c93f7fd652d11c38398f632b29a2c73123010138e60486c63bc5b"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_3_1_20261016/config_used.json",
+  "bytes": 62851,
+  "sha256": "13c875e259501e6b5d0404e82097a2a5b13dfb05d6f3f87fc7447a88fe630886"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_3_1_20261016/dicionario.csv",
+  "bytes": 32136,
+  "sha256": "8336b7097c8b933e8787c4d513febc77660bbfb1487f9ecad046fdfd1dace4d5"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_3_1_20261016/dicionario.parquet",
+  "bytes": 12927,
+  "sha256": "cb47dc002a4cbed24ebc792427877cd06e5fe25fe4d2f329f7ccb0f3ba76567a"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_3_1_20261016/manifest.json",
+  "bytes": 19708,
+  "sha256": "13b8a16d4e374d35a067cc8a6b8052bca3aa2d89d900f411f4a724fd7616f859"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_3_1_20261016/restricoes_gretl.inp",
+  "bytes": 3694,
+  "sha256": "c39b9054f6f39f59519d2ff108d08cd9d62037f7e61929ff2a7597298e8da225"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_3_1_20261016/saida_gretl.txt",
+  "bytes": 15937,
+  "sha256": "86249049760cdc4f51febdec58f9d4f4837f141977b24b3793a760f033eb50bd"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_3_1_20261016/sensibilidade.csv",
+  "bytes": 1707,
+  "sha256": "89670ccc2d0bab6c45e83900126e4afaa964abb8b008f7a529e72705695a0b38"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_3_1_20261016/summary.json",
+  "bytes": 8961,
+  "sha256": "20688dc552d0c4f7dade27b5c3cbaac88eee313e0528fa08378c0eed2353735e"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_3_1_20261016/trava_v11_3_1.json",
+  "bytes": 1094,
+  "sha256": "12fc952a82400470ca8a0f38a1986b0c9fc8f58f315293fcbcf2f7c4b4b5918d"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_4_20261016/LEIA_ME_BASE_DIDATICA_V11_4.md",
+  "bytes": 10157,
+  "sha256": "26fb630e971a894e17b2af4670f64afae3195c2b0f58edeefadcc618c6e0d6fa"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_4_20261016/abrir_no_gretl.inp",
+  "bytes": 9418,
+  "sha256": "3793ec1d022c1b5c34d3074bb46d8dba35bba682eae9fcbef35c39c8eab9fd14"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_4_20261016/base_gretl.csv",
+  "bytes": 12871804,
+  "sha256": "d9e075b65a18fe13cded9f71b579ea17c96bfb37cb53098c97aa38c069737e28"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_4_20261016/base_principal.parquet",
+  "bytes": 4156109,
+  "sha256": "1de20d4cb23d6041adcd5bef3cab967cf7659ac3bcace12be97552e3c904ec8e"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_4_20261016/cenarios_linhas_adicionais.csv",
+  "bytes": 117355,
+  "sha256": "4f78e790ddf1819956356eaa1e5d2956f985a304f3e7ee6163c8f7bcab02a5d4"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_4_20261016/config_used.json",
+  "bytes": 84859,
+  "sha256": "afe9ba0927d2342a0aeb471d984c8d90299fa553c172c5cdeaff8bff0c3477a3"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_4_20261016/dicionario.csv",
+  "bytes": 53613,
+  "sha256": "1481d754df432191294205439ca4c824eefd456a6b69aa33f6fc574f493fb963"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_4_20261016/dicionario.parquet",
+  "bytes": 17792,
+  "sha256": "d00756ee324bb3edae67d3baa0b10286a654e7e65bde73f6230bc206602019df"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_4_20261016/manifest.json",
+  "bytes": 28432,
+  "sha256": "1cdfeb5c19dc89826ae631fa2c15c7090a2f4624335f2e2a3b97ca197cb9e321"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_4_20261016/qualidade/qualidade.json",
+  "bytes": 11854,
+  "sha256": "2e60b9fa144ad741af412002c255ee688d0789cef52c74c03f3af20fe7e34e86"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_4_20261016/restricoes_gretl.inp",
+  "bytes": 5070,
+  "sha256": "b33bcde59e3ca88acecddd7551e023958bd562e7e669d8098c14d998c387e495"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_4_20261016/saida_gretl.txt",
+  "bytes": 21309,
+  "sha256": "64c62ef35e390a2f3e3a004e6533c86559e2c25ff84f2a71abdd6aaa7f89f958"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_4_20261016/sensibilidade.csv",
+  "bytes": 2548,
+  "sha256": "35300955b00b07a4e3f4c651ed8f0dd15072384bf0215d3cc9d9015a074783df"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_4_20261016/summary.json",
+  "bytes": 11521,
+  "sha256": "dee3b2ac71b31e6f8dd89f7c30f70d5b656a0196ae3a240ca4e1f49c1740e510"
+ },
+ {
+  "arquivo": "data/exports/mestrado_didatico_v11_4_20261016/trava_v11_4.json",
+  "bytes": 2802,
+  "sha256": "e38edf373118ab8582acb3d80bc9b70a037f32cebd3a36fe85d275b712d328b9"
+ },
+ {
+  "arquivo": "data/exports/v10a_20260930/LEIA_ME_V10A.md",
+  "bytes": 8058,
+  "sha256": "527bb620d4342aa7a86e0ab6343ddf4b3c40df7e830c14b3a4aad7b787173d1c"
+ },
+ {
+  "arquivo": "data/exports/v10a_20260930/entregar.py",
+  "bytes": 11839,
+  "sha256": "3d83c7bd785991954ac8dda3ead0278b0f8407da6b728fdbf86d3d2801db46f7"
+ },
+ {
+  "arquivo": "data/exports/v10a_20260930/exportacao_documentada.json",
+  "bytes": 53462,
+  "sha256": "814461644695f260c6efcbf1888b1c7da94e5cb44cff4cd78708daf5b3e7e9e9"
+ },
+ {
+  "arquivo": "data/exports/v10a_20260930/manifest.json",
+  "bytes": 1855,
+  "sha256": "757b7e77a024b4fcd0a94336fa53aa3e70a84c46caf3be0c437daf1fddb843bb"
+ },
+ {
+  "arquivo": "data/exports/v10a_20260930/orientacoes.json",
+  "bytes": 3610,
+  "sha256": "6ef4ee9d0458d6f22f14391cf026c5499fe1cc2928fba263c18406a82d52ab51"
+ },
+ {
+  "arquivo": "data/exports/v10b_20260930/LEIA_ME_V10B.md",
+  "bytes": 6564,
+  "sha256": "c47aa228351d75f6d2ea7e29b0e4b3a6556951d2f78be8aeed363f808bb4c694"
+ },
+ {
+  "arquivo": "data/exports/v10b_20260930/entregar.py",
+  "bytes": 13003,
+  "sha256": "e0044c89e1f5968beccc57ca7a69c8cfdd864134077742a7021364b6c3531c78"
+ },
+ {
+  "arquivo": "data/exports/v10b_20260930/exportacao_documentada.json",
+  "bytes": 52060,
+  "sha256": "89a65edef86ce65af51bc65da04fd3aea4d262724033b7374da96765390b477b"
+ },
+ {
+  "arquivo": "data/exports/v10b_20260930/manifest.json",
+  "bytes": 2111,
+  "sha256": "62bd0f205d8f5ec5978ec87dd3737cca0fb19a418635fc6264adb47fd503fe91"
+ },
+ {
+  "arquivo": "data/exports/v10b_20260930/orientacoes.json",
+  "bytes": 4019,
+  "sha256": "9d349c38fcaed075c6bae6c980dbb6894890628117c541574c8e8239011b5848"
+ },
+ {
+  "arquivo": "data/exports/v10c_20261001/LEIA_ME_V10C.md",
+  "bytes": 14120,
+  "sha256": "d2e8c79658e0f1bd205fcc606ebf99994c72a0173fd4758fd32e0ea7fcd67426"
+ },
+ {
+  "arquivo": "data/exports/v10c_20261001/entregar.py",
+  "bytes": 19762,
+  "sha256": "1f532b5e6da868b6849ab02c3be901e5b048d78faf2c83bd469c3de72a56e2d5"
+ },
+ {
+  "arquivo": "data/exports/v10c_20261001/exportacao_documentada.json",
+  "bytes": 63781,
+  "sha256": "7eebf7efbd401c506b217af8f369bf3f54727356c517f2b61bee51a1943806ea"
+ },
+ {
+  "arquivo": "data/exports/v10c_20261001/manifest.json",
+  "bytes": 1230,
+  "sha256": "c3ea70fee6fafd59ab5a0bf042ac3fb66eab80342036156f8e6bee1fb161a4ac"
+ },
+ {
+  "arquivo": "data/exports/v10c_20261001/orientacoes.json",
+  "bytes": 5377,
+  "sha256": "4e0ad8ac1527fed07b9a4dfc978381deb4911dbcb662c84ee17e3080e96d9b2e"
+ },
+ {
+  "arquivo": "data/exports/v10d_20261001/LEIA_ME_V10D.md",
+  "bytes": 12252,
+  "sha256": "e1750079acd809dd4f7d1bd1aa3df69c2f86678ae856acf7668e6e40db769a56"
+ },
+ {
+  "arquivo": "data/exports/v10d_20261001/entregar.py",
+  "bytes": 31191,
+  "sha256": "a9f937b30cd7b2496742cadbfdb3030f36a077e1dfc4a4923be19cd85772eae9"
+ },
+ {
+  "arquivo": "data/exports/v10d_20261001/exportacao_documentada.json",
+  "bytes": 81281,
+  "sha256": "6f9b1ea5bc27ff8a7e6f323a9a2201b4eb44e339dde2c161608c78deca28bd1f"
+ },
+ {
+  "arquivo": "data/exports/v10d_20261001/manifest.json",
+  "bytes": 2715,
+  "sha256": "bb1fddfa27a50e4a236332102ee0c31b30dcbb376eb324ce386fa22c22cf3e7c"
+ },
+ {
+  "arquivo": "data/exports/v10d_20261001/orientacoes.json",
+  "bytes": 5368,
+  "sha256": "fcb95bfe81afcc3a9b0681eefcbc43d71aacf653a6afc604fe59d8c661d3a8ff"
+ },
+ {
+  "arquivo": "data/exports/v10f_20261002/LEIA_ME_V10F.md",
+  "bytes": 5759,
+  "sha256": "46f627ff50eb49648c10242f3813ad6e81e439ec58f33437b93f6ca9522e92da"
+ },
+ {
+  "arquivo": "data/exports/v10f_20261002/cobertura_2026.csv",
+  "bytes": 7763,
+  "sha256": "f3093fa3f1364f59c764eab5047b61ce1c72b184c204e9efdbb21889c640dbda"
+ },
+ {
+  "arquivo": "data/exports/v10f_20261002/entregar.py",
+  "bytes": 21068,
+  "sha256": "c6451374072d4556667c01675eeb8abfe79af322066fd6403db1955d8cc9532b"
+ },
+ {
+  "arquivo": "data/exports/v10f_20261002/exportacao_documentada.json",
+  "bytes": 81281,
+  "sha256": "8b236e6ad8c7b5a62f0327cac50ec53b31fa0fc4fcd04ae6155fa8689877b861"
+ },
+ {
+  "arquivo": "data/exports/v10f_20261002/manifest.json",
+  "bytes": 15427,
+  "sha256": "62aa6fee53ab9217c744e86d78daed3fc27cb9f37f555cb788771f203db70c77"
+ },
+ {
+  "arquivo": "data/exports/v10f_20261002/orientacoes.json",
+  "bytes": 5916,
+  "sha256": "3136dec0a32c27b28948fc3f1146035c855039c3926a60ea840b3fddb5d42db0"
+ },
+ {
+  "arquivo": "data/exports/v10f_20261002/trava_vs_v10d.csv",
+  "bytes": 984505,
+  "sha256": "a1f59d04a2e7c2140f853c03b7e6a13006a06af965c4edf6c4feaa98f66d420d"
+ },
+ {
+  "arquivo": "data/exports/v10g_20261003/LEIA_ME_V10G.md",
+  "bytes": 4088,
+  "sha256": "390e5a85b2da7ac60e625a2fcdc4d806d067eac1d16d9a15891c141ea5a7ca27"
+ },
+ {
+  "arquivo": "data/exports/v10g_20261003/cobertura_recuperadas_vs_277.csv",
+  "bytes": 17330,
+  "sha256": "08a838264e8b4396bfc9d5d0226358431c40053791a5e286d8d87d4719e3c6c8"
+ },
+ {
+  "arquivo": "data/exports/v10g_20261003/empresas_v10g.parquet",
+  "bytes": 15136,
+  "sha256": "74ee7c3d9dd95f200ae1302afd50af165a84c6590f3377bfe6a8fe1c35d1343a"
+ },
+ {
+  "arquivo": "data/exports/v10g_20261003/empresas_v10g.py",
+  "bytes": 2668,
+  "sha256": "ccc2ca9474d7dbcf8eecbe1c92bf35f25c6dd87332b9891cb64039d016c86a41"
+ },
+ {
+  "arquivo": "data/exports/v10g_20261003/entregar.py",
+  "bytes": 18283,
+  "sha256": "be8c18016fbb090d5fdfaa71e8e5f40339e80ffa4bf341f19c46226f8b9d9ffb"
+ },
+ {
+  "arquivo": "data/exports/v10g_20261003/entregar_v10g.log",
+  "bytes": 496,
+  "sha256": "96c1be8db5121eeb240c0110eea66e694135e3da750baaa8498608b3045fb17a"
+ },
+ {
+  "arquivo": "data/exports/v10g_20261003/excel_v10g.log",
+  "bytes": 2868,
+  "sha256": "e78f1b2b12cc12a1876ec9667d0f9dcf65ae32956fcc9c1510c143c1192764a3"
+ },
+ {
+  "arquivo": "data/exports/v10g_20261003/exportacao_documentada.json",
+  "bytes": 81204,
+  "sha256": "36a8c91671f6025598ccb2de41f0da94343e4895865d3572e3c75e4d2333645f"
+ },
+ {
+  "arquivo": "data/exports/v10g_20261003/manifest.json",
+  "bytes": 7234,
+  "sha256": "c55c1cdce7e8d53e63aa1ee3398a239c9851191e7142584e42734a94a75af9f0"
+ },
+ {
+  "arquivo": "data/exports/v10g_20261003/orientacoes.json",
+  "bytes": 6545,
+  "sha256": "1548bedce62d2d432ad0817f56a1d8f2d2e233dbf5a6bf9c3cbba2db349e3147"
+ },
+ {
+  "arquivo": "data/exports/v10g_20261003/trava_vs_v10f.csv",
+  "bytes": 6633634,
+  "sha256": "b92c0ac24588b56d1410dc995ff93d75ee153b185da45f710fa3a471fbbcb27d"
+ },
+ {
+  "arquivo": "data/exports/v11_20261004/LEIA_ME_V11.md",
+  "bytes": 5314,
+  "sha256": "b8b77479f32ba8025714558a390ef589db44a7e0c7db19c144ff16cdb957150b"
+ },
+ {
+  "arquivo": "data/exports/v11_20261004/cobertura_novas_vs_v10g.csv",
+  "bytes": 17512,
+  "sha256": "b18231d0d67ab0c14b78d2ce65d0a9b13e80414ff91823d113e6341403d51190"
+ },
+ {
+  "arquivo": "data/exports/v11_20261004/empresas_v11.parquet",
+  "bytes": 16156,
+  "sha256": "762b0372eaa0e8bea7c09163d70fe4bf014a9bc251f2a2b4bd0990b7fba53db3"
+ },
+ {
+  "arquivo": "data/exports/v11_20261004/empresas_v11.py",
+  "bytes": 3363,
+  "sha256": "af0bda8d3016982771e36d9cf3889779cdad8b6195ed2cd69281d6ec1daed6a5"
+ },
+ {
+  "arquivo": "data/exports/v11_20261004/entregar.py",
+  "bytes": 21369,
+  "sha256": "c20388d4ab66e695958432d066682c0bc93f23e9cd94058f97ebe822b64150fc"
+ },
+ {
+  "arquivo": "data/exports/v11_20261004/entregar_v11.log",
+  "bytes": 1824,
+  "sha256": "6ceb87e375ca54225b2ca5ec2c676441ab43ae696212c104993028aae1deb57d"
+ },
+ {
+  "arquivo": "data/exports/v11_20261004/excel_v11.log",
+  "bytes": 2859,
+  "sha256": "b0061b33da3bedfa7f9f1a4a60f55562df50e855af3d7a9e8308f1c0c9d10bf8"
+ },
+ {
+  "arquivo": "data/exports/v11_20261004/exportacao_documentada.json",
+  "bytes": 81199,
+  "sha256": "8d4a2d6ebef2172fb7283cf232778925821fdd0002d92cd26bb265624997af72"
+ },
+ {
+  "arquivo": "data/exports/v11_20261004/manifest.json",
+  "bytes": 9480,
+  "sha256": "f62d45061db2d602eda2c1e2f581b0cae7aa152a386cda61f6a137e00bbcc533"
+ },
+ {
+  "arquivo": "data/exports/v11_20261004/mudancas_vs_v10g.csv",
+  "bytes": 222284,
+  "sha256": "2d2b9cd7efbfc1e4f5e0dc91604cbd660b5acba3adfc74f8d6d1e5035c989baa"
+ },
+ {
+  "arquivo": "data/exports/v11_20261004/orientacoes.json",
+  "bytes": 7213,
+  "sha256": "42351c56e89696c422244188a37024393d33a123e723edeadc0cb8bb974cb0fd"
+ },
+ {
+  "arquivo": "data/exports/v11_20261004/trava_vs_v10g.csv",
+  "bytes": 1917290,
+  "sha256": "461415938ff1ccfa4e4dd5598e417048bf7d54343ba60b4ce41d0721eebf3719"
+ },
+ {
+  "arquivo": "data/exports/v11_2_20261005/LEIA_ME_V11_2.md",
+  "bytes": 3735,
+  "sha256": "cd25f7a021f2e5c5c08793fdf915a935af1d6b751ff230afc65a3a908051cca0"
+ },
+ {
+  "arquivo": "data/exports/v11_2_20261005/comparacao_v11.csv",
+  "bytes": 21582,
+  "sha256": "6fc5cc378e7478f3c4852a4ea3564391e8554c615d0daa1f4b55a24849e990ab"
+ },
+ {
+  "arquivo": "data/exports/v11_2_20261005/empresas_v11_2.parquet",
+  "bytes": 16195,
+  "sha256": "459f75d55efe823e58f5ce7b2db2703061bff498953a8f26e1548c3fa3e626ff"
+ },
+ {
+  "arquivo": "data/exports/v11_2_20261005/empresas_v11_2.py",
+  "bytes": 3449,
+  "sha256": "02f5d19dbdd1fa3ffcd8518bd3841600e4987c43502ea6f43926ae7a5927eda4"
+ },
+ {
+  "arquivo": "data/exports/v11_2_20261005/entregar.py",
+  "bytes": 20173,
+  "sha256": "c8e889735fad1b65c817ad1b818aa783c34b8dd2f729af331a2b5e55ff07eb6b"
+ },
+ {
+  "arquivo": "data/exports/v11_2_20261005/entregar_v11_2.log",
+  "bytes": 490,
+  "sha256": "8c956ab59b08a8fac76678d4bf80b8b0e357e9214350339516045ecc948a95bc"
+ },
+ {
+  "arquivo": "data/exports/v11_2_20261005/excel_v11_2.log",
+  "bytes": 2876,
+  "sha256": "2aa163c38a6f3fd7b1b8acb4e0b06c54c4ca47d33c1f051cece362ef761c39bc"
+ },
+ {
+  "arquivo": "data/exports/v11_2_20261005/exportacao_documentada.json",
+  "bytes": 81203,
+  "sha256": "7847cfd58aa228651b8788e92dea27a99660c85862bb03817dc9f1452091cde4"
+ },
+ {
+  "arquivo": "data/exports/v11_2_20261005/manifest.json",
+  "bytes": 7015,
+  "sha256": "017a2d96f801902e2d5aece8c94d162c0eb521cafabb1f83e0b8e516d2fb2d48"
+ },
+ {
+  "arquivo": "data/exports/v11_2_20261005/mudancas_vs_v11.csv",
+  "bytes": 31,
+  "sha256": "0f37a7b1fa4a9e3fe62d4d3d9150cded15e9ba36102ebdce79b2c224e0e39dd3"
+ },
+ {
+  "arquivo": "data/exports/v11_2_20261005/orientacoes.json",
+  "bytes": 7757,
+  "sha256": "59c15a1911f1e014f98425fe8acaae41fb03600983a4ac873a72ae27a4e8f2d6"
+ },
+ {
+  "arquivo": "data/exports/v11_2_20261005/trava_vs_v11.csv",
+  "bytes": 47494,
+  "sha256": "61d283f3a05f66f5444842ec6b287ed0142728c4434a9d9b8fa9982336df45d4"
+ },
+ {
+  "arquivo": "BASE_ESTUDO_MESTRADO_v11_3.xlsx",
+  "bytes": 2690586,
+  "sha256": "64b58456c772cbcbccda2d711a86b4129fa560981a2175d8ec0277fcc01fe7e1"
+ },
+ {
+  "arquivo": "BASE_ESTUDO_MESTRADO_v11_4.xlsx",
+  "bytes": 2976282,
+  "sha256": "c742f5a6a86ce01dfc8dff9bdde03196c234a9aaacb8e2b68cf9f381eba9c013"
+ },
+ {
+  "arquivo": "BASE_ESTUDO_MESTRADO_v12.xlsx",
+  "bytes": 4270647,
+  "sha256": "f04ac71f27c6b23d7fbe2ba934cfc350cbaad277835309767b3fa013967237d6"
+ },
+ {
+  "arquivo": "BASE_ESTUDO_MESTRADO_v12_1.xlsx",
+  "bytes": 4347219,
+  "sha256": "57d4b8f182f35c2a04300d034e54156d1fa198edb31a741f50ef404c9dc81bd6"
+ },
+ {
+  "arquivo": "BASE_ESTUDO_MESTRADO_v12_2.xlsx",
+  "bytes": 4505303,
+  "sha256": "097c9bf7ee1d78d591827802c51de024eff6dfff5e5a3291c6cf30384e8a6231"
+ },
+ {
+  "arquivo": "BASE_ESTUDO_MESTRADO_v12_3.xlsx",
+  "bytes": 4617217,
+  "sha256": "a1c12b47519fbe6247efbf2c817b77b93a941cc477866547429a8aae29beb0b8"
+ },
+ {
+  "arquivo": "BASE_ESTUDO_MESTRADO_v13.xlsx",
+  "bytes": 4751361,
+  "sha256": "69650e0ef9693d710915461fa533520996057190249524a255d143874b64df71"
+ },
+ {
+  "arquivo": "BASE_ESTUDO_MESTRADO_v14.xlsx",
+  "bytes": 5729732,
+  "sha256": "84060b9449e8eb292c373fbdcb1c54c6cf74dc946108e2b54650688d8fc7f1fd"
+ },
+ {
+  "arquivo": "PAINEL_FUNDAMENTOS_MESTRADO.manifest.json",
+  "bytes": 2579,
+  "sha256": "f0f7803bbdf6a695a17447451e2dfc5909e50e2344888d53b7d712beb4deabdb"
+ },
+ {
+  "arquivo": "PAINEL_FUNDAMENTOS_MESTRADO_v10a.manifest.json",
+  "bytes": 2282,
+  "sha256": "71828799e3775937661d3bfe2d9793d80d73cd25e6af48611a1f64e5bc8845c6"
+ },
+ {
+  "arquivo": "PAINEL_FUNDAMENTOS_MESTRADO_v10b.manifest.json",
+  "bytes": 2279,
+  "sha256": "9434b1b7079bf029cc983f43b55387b86b9629f12e971fc3262809ea9fb5041f"
+ },
+ {
+  "arquivo": "PAINEL_FUNDAMENTOS_MESTRADO_v10c.manifest.json",
+  "bytes": 2550,
+  "sha256": "47f0521a532beba5187403788927b81657255ba9633f6fa7376756dd8a2f6181"
+ },
+ {
+  "arquivo": "PAINEL_FUNDAMENTOS_MESTRADO_v10d.manifest.json",
+  "bytes": 2553,
+  "sha256": "b0c59e3cbb9c08bff51fe25a4fba87e3fd9bd2d8db755b77ef4f480012373f4a"
+ },
+ {
+  "arquivo": "PAINEL_FUNDAMENTOS_MESTRADO_v10f.manifest.json",
+  "bytes": 2553,
+  "sha256": "3d8e425015a86906a38056bc18cc671cbfa751a0366783044a6097a81cfa1a9a"
+ },
+ {
+  "arquivo": "PAINEL_FUNDAMENTOS_MESTRADO_v10g.manifest.json",
+  "bytes": 2508,
+  "sha256": "42274cebb52a89f76dc614854aceb0d7ed97c4cc0775097e55d4be32240345ce"
+ },
+ {
+  "arquivo": "PAINEL_FUNDAMENTOS_MESTRADO_v11.manifest.json",
+  "bytes": 2499,
+  "sha256": "d06cfdcc075f58613c087eb3cae065853fb1e4e474db7799ff80a4fc432746ae"
+ },
+ {
+  "arquivo": "PAINEL_FUNDAMENTOS_MESTRADO_v11_2.manifest.json",
+  "bytes": 2516,
+  "sha256": "d6ca3ab0795880a0a82c1a87f176d020525921bc162f85289bc7cb472dff5569"
+ },
+ {
+  "arquivo": "PAINEL_FUNDAMENTOS_MESTRADO_v12.manifest.json",
+  "bytes": 2500,
+  "sha256": "f2e8309edea575067e24d7a66c7ac37d75d72a0712b7ab034f5cbd606afef053"
+ },
+ {
+  "arquivo": "PAINEL_FUNDAMENTOS_MESTRADO_v13.manifest.json",
+  "bytes": 2498,
+  "sha256": "522049aa6a92817810414633407a85c7c3718d30c186acb793656f7a22a7f8ce"
+ },
+ {
+  "arquivo": "PAINEL_FUNDAMENTOS_MESTRADO_v14.manifest.json",
+  "bytes": 2498,
+  "sha256": "b28e7ac3ab534e107b1e9718daee4529bde3f5098d0f544566aeffa3d2102b80"
+ },
+ {
+  "arquivo": "PAINEL_FUNDAMENTOS_MESTRADO_v3.manifest.json",
+  "bytes": 5464,
+  "sha256": "bb88b954740de0fca60e686e4fcedd14c8282e2f8bedc08c3249e3775fdbb001"
+ },
+ {
+  "arquivo": "PAINEL_FUNDAMENTOS_MESTRADO_v4.manifest.json",
+  "bytes": 6623,
+  "sha256": "3d8111f622914a3e3abcb525d25131a174b25779db39a763d05cd7e6c069a443"
+ },
+ {
+  "arquivo": "PAINEL_FUNDAMENTOS_MESTRADO_v5.manifest.json",
+  "bytes": 6745,
+  "sha256": "33c3bdb1f3e756211238e67bf2629fbad466e6d9116ce2e822af67b2c4a7569b"
+ },
+ {
+  "arquivo": "PAINEL_FUNDAMENTOS_MESTRADO_v6.manifest.json",
+  "bytes": 6371,
+  "sha256": "018b7aa918de67442d7c6e818901c21791596a4cdd0fceeb63c146280935a37b"
+ },
+ {
+  "arquivo": "PAINEL_FUNDAMENTOS_MESTRADO_v7.manifest.json",
+  "bytes": 7831,
+  "sha256": "cb5f0776a7f502a2a5afb6606ed6bdbb5788ead8a943da3ae4febfbba6f538e3"
+ },
+ {
+  "arquivo": "PAINEL_FUNDAMENTOS_MESTRADO_v8.manifest.json",
+  "bytes": 2371,
+  "sha256": "3e4aa94d03ffdd9805ab784d50697fd8e6ec5e6c134d8b22bf20396f6ed5b94c"
+ },
+ {
+  "arquivo": "PAINEL_FUNDAMENTOS_MESTRADO_v9.manifest.json",
+  "bytes": 2347,
+  "sha256": "829f0ea6b77ac158dd12bd9472bbcd96f46808123bf7da016e1592dca82ec5f2"
+ },
+ {
+  "arquivo": "data/audits/didatico_v12_3_20261018/__pycache__/gerar_excel_estudo_v12_3.cpython-314.pyc",
+  "bytes": 113598,
+  "sha256": "05f565269c550ecfb7603c37578d772b0a1301c698eeffb2a2d8bef64cce92cc"
+ },
+ {
+  "arquivo": "data/audits/didatico_v12_3_20261018/setor_predominancia/__pycache__/baixar.cpython-314.pyc",
+  "bytes": 12527,
+  "sha256": "28bfe2123c500001e5e9c417a578d2afdfecab12ca5e8a055854d02d5cc6952d"
+ },
+ {
+  "arquivo": "data/audits/estimacao_v12_20261017/__pycache__/estimar_v12.cpython-314.pyc",
+  "bytes": 2341,
+  "sha256": "a2f118c49f94b5cc0bfa621cdc2e6ba6954d96b488ba2b96461c7edefef4455f"
+ },
+ {
+  "arquivo": "data/audits/estimacao_v12_3_20261018/__pycache__/estimar_v12_3.cpython-314.pyc",
+  "bytes": 15828,
+  "sha256": "0454cd398c74265d70a88dd98cee042c38a890c05effa7c92d9be5abd554cc1b"
+ },
+ {
+  "arquivo": "data/audits/formacao_v12_20261017/pendencias/eletropaulo_20180630/__pycache__/baixar.cpython-314.pyc",
+  "bytes": 6138,
+  "sha256": "f72331e49c0d7938ac848d4c643785a36b204493c3e7df599d9ec4efa4b97174"
+ }
+]

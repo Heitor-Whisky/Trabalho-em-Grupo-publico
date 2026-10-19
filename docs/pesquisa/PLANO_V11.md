@@ -2,7 +2,7 @@
 
 > Aprovado em 04/10/2026, com os contrapontos como propostos. A execução e as evidências ficam em `data/audits/revisao_v11_20261004`.
 >
-> **Executado em 04/10/2026.** Resultado: painel contábil v11 (18.572 observações, 368 companhias), base didática v11 (9.203 observações, 306 companhias; amostra comum 9.015; construção 4.049, teste 5.154). A faixa estimada abaixo (cerca de 8.990 a 9.050) não incluía a regra de liquidez pela COTAHIST (E14), adotada na principal depois da medição. Ver [a base](../../data/exports/mestrado_didatico_v11_20261004/LEIA_ME_BASE_DIDATICA_V11.md) e [a revisão](../../data/audits/revisao_v11_20261004/LEIA_ME.md).
+> **Executado em 04/10/2026.** Resultado: painel contábil v11 (18.572 observações, 368 companhias), base didática v11 (9.203 observações, 306 companhias; amostra comum 9.015; construção 4.049, teste 5.154). A faixa estimada abaixo (cerca de 8.990 a 9.050) não incluía a regra de liquidez pela COTAHIST (E14), adotada na principal depois da medição. Ver [a base](../historico/entregas_removidas/mestrado_didatico_v11_20261004/LEIA_ME_BASE_DIDATICA_V11.md) e [a revisão](../../data/audits/revisao_v11_20261004/LEIA_ME.md).
 
 ## Contexto
 

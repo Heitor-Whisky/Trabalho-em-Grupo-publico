@@ -1,9 +1,0 @@
-# Executar a partir da pasta desta entrega; não estima regressão.
-open "base_gretl.csv" --quiet
-scalar input_rows = $nobs
-setobs firm_id time_id --panel-vars
-scalar usable = sum(!missing(ret3m_w))
-printf "INPUT_ROWS=%.0f\nUSABLE_ROWS=%.0f\nPANEL_ROWS=%.0f\n", input_rows, usable, $nobs
-summary ret3m_w roa_w debt_assets_w ln_assets growth_w cfo_assets_w --simple
-# Crescimentos em base única: informativos, fora do modelo principal (ver LEIA_ME).
-summary growth_sb_pct ebit_g_sb_pct ni_g_sb_pct cfo_g_sb_pct --simple

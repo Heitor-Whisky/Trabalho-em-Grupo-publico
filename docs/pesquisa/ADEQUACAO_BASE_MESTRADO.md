@@ -2,7 +2,7 @@
 
 **Objetivo do trabalho:** avaliar se indicadores contábeis adicionais ao lucro e ao patrimônio líquido melhoram a explicação e a previsão dos retornos futuros das ações de empresas brasileiras não financeiras, e se o ganho permanece em períodos posteriores.
 
-**Ponto de partida:** a base didática oficial [v4](../../data/exports/mestrado_didatico_v4_sobre_v10d_20261002/LEIA_ME_BASE_DIDATICA_V4.md), sobre o painel [v10d](../../data/exports/v10d_20261001/LEIA_ME_V10D.md):
+**Ponto de partida:** a base didática oficial [v4](../historico/entregas_removidas/mestrado_didatico_v4_sobre_v10d_20261002/LEIA_ME_BASE_DIDATICA_V4.md), sobre o painel [v10d](../historico/entregas_removidas/v10d_20261001/LEIA_ME_V10D.md):
 - 5.336 observações de 178 companhias;
 - regressoras: ROA, dívida/ativo, log do ativo, crescimento da receita e FCO/ativo.
 
@@ -10,11 +10,11 @@ As medições abaixo usam só arquivos existentes. Nenhuma rodada foi refeita.
 
 ## Resultado (02/10/2026)
 
-As decisões foram tomadas no mesmo dia: caminho A para os preços, crescimento do mesmo documento, maturação de 4 trimestres, divisão fixa e janela crescente, caixa e giro incluídos. A base resultante é a [v5, com datas de formação comuns](../../data/exports/mestrado_didatico_v5_datas_comuns_20261002/LEIA_ME_BASE_DIDATICA_V5.md): 5.344 observações de 175 companhias em 53 datas (31/03/2013 a 31/03/2026), amostra comum de 5.264 linhas, construção até 2019 (2.135) e teste de 2020 em diante (3.209). A tabela abaixo descreve a situação antes dela.
+As decisões foram tomadas no mesmo dia: caminho A para os preços, crescimento do mesmo documento, maturação de 4 trimestres, divisão fixa e janela crescente, caixa e giro incluídos. A base resultante é a [v5, com datas de formação comuns](../historico/entregas_removidas/mestrado_didatico_v5_datas_comuns_20261002/LEIA_ME_BASE_DIDATICA_V5.md): 5.344 observações de 175 companhias em 53 datas (31/03/2013 a 31/03/2026), amostra comum de 5.264 linhas, construção até 2019 (2.135) e teste de 2020 em diante (3.209). A tabela abaixo descreve a situação antes dela.
 
 ## Segunda rodada (02/10/2026): base v6
 
-A reavaliação dos objetivos levou a mais quatro ajustes, aprovados pelo pesquisador, que formam a [base v6](../../data/exports/mestrado_didatico_v6_classe_on_20261002/LEIA_ME_BASE_DIDATICA_V6.md):
+A reavaliação dos objetivos levou a mais quatro ajustes, aprovados pelo pesquisador, que formam a [base v6](../historico/entregas_removidas/mestrado_didatico_v6_classe_on_20261002/LEIA_ME_BASE_DIDATICA_V6.md):
 - **Papel por classe:** ação ON primeiro, PN quando a ON não passa na liquidez, Unit por último, com a liquidez medida no ano anterior à data de formação (antes era o papel de maior volume, medido antes da entrega do documento).
 - **Renomeações:** 51 linhagens de tickers validadas, para que o histórico guardado pelo Yahoo sob o ticker novo cubra o período antigo.
 - **Ibovespa:** retorno do índice nas mesmas datas e retorno em excesso, como alternativa à dependente.
@@ -24,13 +24,13 @@ Resultado: 6.209 observações de 187 companhias (12 a mais, nenhuma perdida), a
 
 ## Terceira rodada (02/10/2026): base v7
 
-A [v7](../../data/exports/mestrado_didatico_v7_20261002/LEIA_ME_BASE_DIDATICA_V7.md) acrescenta à v6 a data de formação de 30/06/2026 (marcada, porque o painel ainda não tem os ITR de 2026) e o retorno do papel mais negociado como sensibilidade à regra ON. Resultado: 6.378 observações, 187 companhias, teste de 2020 em diante com 3.798 linhas. Ficam para as próximas etapas, a pedido do pesquisador: série livre de risco (CDI/Selic), COTAHIST completa para as companhias deslistadas, ITR de 2026 no painel e o script de estimação e avaliação fora da amostra.
+A [v7](../historico/entregas_removidas/mestrado_didatico_v7_20261002/LEIA_ME_BASE_DIDATICA_V7.md) acrescenta à v6 a data de formação de 30/06/2026 (marcada, porque o painel ainda não tem os ITR de 2026) e o retorno do papel mais negociado como sensibilidade à regra ON. Resultado: 6.378 observações, 187 companhias, teste de 2020 em diante com 3.798 linhas. Ficam para as próximas etapas, a pedido do pesquisador: série livre de risco (CDI/Selic), COTAHIST completa para as companhias deslistadas, ITR de 2026 no painel e o script de estimação e avaliação fora da amostra.
 
 ## Quarta rodada (03/10/2026): base v8
 
-A [v8](../../data/exports/mestrado_didatico_v8_20261002/LEIA_ME_BASE_DIDATICA_V8.md) executa os itens que tinham ficado para depois, exceto o script de estimação:
+A [v8](../historico/entregas_removidas/mestrado_didatico_v8_20261002/LEIA_ME_BASE_DIDATICA_V8.md) executa os itens que tinham ficado para depois, exceto o script de estimação:
 - **CDI:** retorno livre de risco da janela e retorno em excesso ao CDI.
-- **ITR de 2026 no painel** ([v10f](../../data/exports/v10f_20261002/LEIA_ME_V10F.md)): os valores point-in-time até 2025 ficam idênticos aos da v10d. Em 30/06/2026 a informação usada passa a ser o 1º trimestre de 2026 em 166 das 168 linhas, com idade mediana de 91 dias, contra 181 antes.
+- **ITR de 2026 no painel** ([v10f](../historico/entregas_removidas/v10f_20261002/LEIA_ME_V10F.md)): os valores point-in-time até 2025 ficam idênticos aos da v10d. Em 30/06/2026 a informação usada passa a ser o 1º trimestre de 2026 em 166 das 168 linhas, com idade mediana de 91 dias, contra 181 antes.
 - **Viés de sobrevivência:** os 132 papéis sem série no Yahoo, quase todos de empresas que saíram da bolsa, ganham uma série de retorno total da B3 (COTAHIST + proventos da B3); 64 deles têm algum retorno observado na formação, e 56 (de 47 companhias) entram na base final. Contra o Yahoo, nas janelas da v7 com as duas fontes, a correlação é de 0,9987, e 97,2% das janelas diferem até 1 ponto percentual. Eventos sem valor conhecido interrompem a série (sem imputação).
 
 **Resultado:** 7.380 observações de 230 companhias. A amostra comum aos dois modelos tem 7.269 linhas, e o teste de 2020 em diante tem 4.128. São 982 linhas com retorno da B3, de 47 companhias, das quais 43 não estavam na v7.
@@ -43,8 +43,8 @@ A [v8](../../data/exports/mestrado_didatico_v8_20261002/LEIA_ME_BASE_DIDATICA_V8
 
 ## Quinta rodada (03/10/2026): base v9
 
-A [v9](../../data/exports/mestrado_didatico_v9_20261003/LEIA_ME_BASE_DIDATICA_V9.md) revisa a v8 nos sete pontos do [plano aprovado pelo pesquisador](PLANO_BASE_V9_ADIADO.md) e mantém as regras da v8 (datas comuns, papel ON > PN > Unit, modelos básico e ampliado, winsorização 1/99 por data, divisão em construção e teste):
-- **Universo (ponto 7):** as 60 companhias excluídas na round5 por limites de intervalo de cotação foram reavaliadas na [round14](../../data/research/round14/LEIA_ME.md), e 58 voltam. A contabilidade delas vem do painel [v10g](../../data/exports/v10g_20261003/LEIA_ME_V10G.md): 17.801 observações de 335 companhias, com as 277 idênticas à v10f. Detalhes em [o universo](UNIVERSO_277.md).
+A [v9](../historico/entregas_removidas/mestrado_didatico_v9_20261003/LEIA_ME_BASE_DIDATICA_V9.md) revisa a v8 nos sete pontos do [plano aprovado pelo pesquisador](PLANO_BASE_V9_ADIADO.md) e mantém as regras da v8 (datas comuns, papel ON > PN > Unit, modelos básico e ampliado, winsorização 1/99 por data, divisão em construção e teste):
+- **Universo (ponto 7):** as 60 companhias excluídas na round5 por limites de intervalo de cotação foram reavaliadas na [round14](../../data/research/round14/LEIA_ME.md), e 58 voltam. A contabilidade delas vem do painel [v10g](../historico/entregas_removidas/v10g_20261003/LEIA_ME_V10G.md): 17.801 observações de 335 companhias, com as 277 idênticas à v10f. Detalhes em [o universo](UNIVERSO_277.md).
 - **Retornos (ponto 1):** as janelas em que o Yahoo e a B3 diferem mais de 5 pp foram diagnosticadas dia a dia. Só se corrige para a B3 quando a regra mecânica e uma verificação independente concordam: 23 correções, 20 nas 277 e 3 nas recuperadas. A faixa de 1 a 5 pp fica marcada, sem diagnóstico ([revisão](../../data/audits/revisao_v9_20261003/LEIA_ME.md)).
 - **Winsorização (ponto 2):** os limites dos indicadores passam a ser calculados sobre as companhias elegíveis com a informação da formação, sem depender do retorno futuro. Os retornos continuam winsorizados sobre a amostra realizada.
 - **Tempo do retorno (ponto 3):** `return_known_date` e as marcas da janela anterior. A maturação conta as datas elegíveis na formação, sem exigir retorno observado (18 linhas a mais). Numa janela expansiva, a data t só usa linhas com `return_known_date` até a formação de t.
@@ -175,7 +175,7 @@ A [v9](../../data/exports/mestrado_didatico_v9_20261003/LEIA_ME_BASE_DIDATICA_V9
 ## 6. Comparação justa e temporal
 
 **Hoje (não atende):**
-- A winsorização (1% e 99%) é calculada sobre a amostra inteira, de 2012 a 2025 ([limites](../../data/exports/mestrado_didatico_v4_sobre_v10d_20261002/limites_winsorizacao.csv)), e por isso usa informação futura.
+- A winsorização (1% e 99%) é calculada sobre a amostra inteira, de 2012 a 2025 (limites (removido na [limpeza de 19/10/2026](../../data/maintenance/limpeza_20261019/LEIA_ME.md))), e por isso usa informação futura.
 - Não existe marca de amostra comum aos dois modelos nem divisão temporal.
 
 **Ajustes:**

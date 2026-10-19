@@ -240,7 +240,7 @@ def render_analytical_export():
     if path and Path(path).is_file() and Path(path).stat().st_size>500_000_000:
         st.caption('Arquivo grande: escolha companhias e indicadores antes de exportar; a leitura é feita só do recorte.')
     if not path or not Path(path).is_file():
-        st.info('Informe o arquivo analytical_long.parquet da rodada desejada (ex.: data/audits/v11_2_20261005/pit/reintegrado/analytical_long.parquet). As contas CVM completas continuam na opção Contas contábeis.')
+        st.info('Informe o arquivo analytical_long.parquet da rodada desejada (ex.: data/audits/v14_1_20261019/pit/reintegrado/analytical_long.parquet). As contas CVM completas continuam na opção Contas contábeis.')
         return
     try:
         schema=pl.scan_parquet(path)
