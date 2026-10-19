@@ -1,0 +1,19 @@
+{
+  "politica": {
+    "restricted_context_action": "ignore_when_operands_valid",
+    "restricted_context_authorization": "Revisão dos gaps de 19/10/2026: uma linha restrita (inválida ou nula) do mesmo período não bloqueia a continuidade quando os operandos selecionados são válidos e do mesmo documento ou de um posterior; a célula leva a marca restricted_context_superseded."
+  },
+  "etapa_basica": {
+    "prior_year_balance_after_scope_transition": "individual_hypothesis"
+  },
+  "configuracoes": {
+    "basic_config_v13.json": "basic_config_v14.json",
+    "legacy_config_v13.json": "legacy_config_v14.json",
+    "current_config_v13.json": "current_config_v14.json",
+    "individual_config_icpc09_v13.json": "individual_config_icpc09_v14.json",
+    "policy_B_v13.json": "policy_B_v14.json"
+  },
+  "insumos": {
+    "data\\audits\\v14_20261019\\policy_B_v14.json": "dfb5b6c9a421cdec768e8b1b004d23973811114031818cc9d1a6df941f9e9e27"
+  }
+}
