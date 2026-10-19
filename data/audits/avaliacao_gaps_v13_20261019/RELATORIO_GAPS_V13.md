@@ -133,6 +133,11 @@ Resultado: base v14 com 11.124 linhas de 346 companhias (v13: 9.368 de 320); amp
 
 As três seguem na [seção 9 das pendências](../../../docs/pesquisa/PENDENCIAS_PROXIMA_VERSAO.md).
 
+**Conferência das regras da v13 sobre a base v14:** filtrando a base v14 por `prior_eligible_formations >= 4` e sem as três marcas novas (`liquidez_flexivel`, `ativo_anterior_individual`, `contexto_restrito_superado`), ficam 9.589 linhas:
+- 9.361 das 9.368 da v13. As 7 que faltam são linhas da v13 que agora têm a marca `contexto_restrito_superado`;
+- 27 da JSL;
+- 201 de maturação em cadeia: as formações anteriores admitidas pelas regras novas entram na contagem ex ante. O cenário `com_maturacao_4` refaz a contagem de forma completa.
+
 ### Efeito na estimação
 
 - O t do ROA no modelo básico sobe de 2,66 para 4,20 (MQO com efeito de data) e de 2,54 para 2,86 (Fama-MacBeth). Com a maturação da v13 sobre a base v14, fica em 3,31 e 2,21: parte do ganho vem das linhas que só entram sem a regra de maturação.

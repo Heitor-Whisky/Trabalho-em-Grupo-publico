@@ -40,6 +40,11 @@ Nenhuma linha sai da base nem de nenhum conjunto. A [trava](../../audits/didatic
 - A proveniência (`source_*`) aponta para a formação v14.
 - `maturity_via_predecessor` passa a falso: sem regra de maturação, nenhuma linha amadurece pela antecessora.
 
+**Conferência das regras da v13 sobre a base v14:** filtrando a base v14 por `prior_eligible_formations >= 4` e sem as três marcas novas (`liquidez_flexivel`, `ativo_anterior_individual`, `contexto_restrito_superado`), ficam 9.589 linhas:
+- 9.361 das 9.368 da v13. As 7 que faltam são linhas da v13 que agora têm a marca `contexto_restrito_superado`;
+- 27 da JSL;
+- 201 de maturação em cadeia: as formações anteriores admitidas pelas regras novas entram na contagem ex ante. O cenário `com_maturacao_4` refaz a contagem de forma completa.
+
 Cada mudança de conjunto tem a regressora e a data de disponibilidade conferidas ([mudancas_de_conjunto_v14.csv](../../audits/didatico_v14_20261019/mudancas_de_conjunto_v14.csv)). Regressora conhecida depois da formação: nenhuma, nos conjuntos em que a linha fica completa.
 
 ## Correções necessárias (erros de origem ou de código)
