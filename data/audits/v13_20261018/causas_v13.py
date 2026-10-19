@@ -11,9 +11,13 @@ longos) são lidas uma companhia por vez. Causas, na ordem de precedência:
 - waiver_rota_exposta: A rejeitou uma derivação por operand_period_restated e, com o waiver, essa rota passa a valer e diverge da que A
   aceitou (B nulo por rotas divergentes ou base não provada) ou a substitui;
 - waiver_adiada: A obteve o valor no corte adiado (conhecimento tardio) e B não, com reapresentação de operando na trilha;
+- waiver_operando_aceito: A era nula por accounting_basis_unproven_after_restatement com operando reapresentado na trilha
+  (operand_period_restated) e B é válida;
 - invariancia_dfc: um componente de A ou de B é total do DFC pelo método direto (com a chave, os dois métodos formam uma série);
 - derivada:<causas>: outra célula da mesma observação tem causa (indicadores montados de células alteradas);
 - ano_anterior:<causas>: variável de crescimento ou do ano anterior, com causa na observação de um ano antes;
+- trimestre_aceito:<causas>: o valor de B vem da rota dos trimestres aceitos nas observações anteriores (accepted_quarter_* na trilha), e a
+  companhia tem célula com causa numa das quatro observações anteriores (o trimestre aceito lá passou a existir ou mudou);
 - outra: nenhuma das anteriores (o comparador falha).
 """
 import json
@@ -90,9 +94,24 @@ def cell_cause(ra, rb, refs):
         found.append("waiver_rota_exposta")
     elif ra.get("deferred_cutoff") and not rb.get("deferred_cutoff") and "operand_period_restated" in text:
         found.append("waiver_adiada")
+    elif ("accounting_basis_unproven_after_restatement" in (ra.get("reasons") or []) and not rb.get("reasons")
+          and "operand_period_restated" in (ra.get("calculation_json") or "")):
+        found.append("waiver_operando_aceito")  # A null by a restated operand, B valid: the policy change is the only one that lifts it
     if comps & refs["md"]:
         found.append("invariancia_dfc")
     return found
+
+
+def _accepted(ra, rb):
+    return any(w.startswith("accepted_quarter") for r in (ra or {}, rb or {}) for w in (r.get("calculation_warnings") or []))
+
+
+def _earlier(by_obs, ref):
+    """Causes found in the four previous reference dates (the window of a TTM of accepted quarters)."""
+    import datetime as dt
+    end = dt.date.fromisoformat(ref)
+    start = end.replace(year=end.year - 1)
+    return {c for r, cs in by_obs.items() if start <= dt.date.fromisoformat(r) < end for c in cs}
 
 
 def classify(diffs, long_a, long_b, refs):
@@ -108,6 +127,19 @@ def classify(diffs, long_a, long_b, refs):
         by_obs = {}
         for (ref, _), f in direct.items():
             by_obs.setdefault(ref, set()).update(f)
+        for _ in range(3):  # derived causes feed the observation map (a growth over a TTM changed by an accepted quarter)
+            causes = label(g, direct, by_obs, la, lb)
+            before = {k: set(v) for k, v in by_obs.items()}
+            for r, c in zip(g.iter_rows(named=True), causes):
+                if c not in ("outra", "politica"):
+                    by_obs.setdefault(r["reference_date"], set()).update(x.split(":")[-1] for x in c.split("+"))
+            if by_obs == before:
+                break
+        out.append(g.with_columns(pl.Series("causa", causes, dtype=pl.String)))
+    return pl.concat(out) if out else diffs.with_columns(pl.lit(None, pl.String).alias("causa"))
+
+
+def label(g, direct, by_obs, la, lb):
         causes = []
         for r in g.iter_rows(named=True):
             key = (r["reference_date"], r["variable"])
@@ -119,7 +151,8 @@ def classify(diffs, long_a, long_b, refs):
                 causes.append("derivada:" + "+".join(sorted(by_obs[r["reference_date"]])))
             elif ("_yoy" in r["variable"] or "prior_year" in r["variable"]) and by_obs.get(_prior(r["reference_date"])):
                 causes.append("ano_anterior:" + "+".join(sorted(by_obs[_prior(r["reference_date"])])))
+            elif _accepted(la.get(key), lb.get(key)) and _earlier(by_obs, r["reference_date"]):
+                causes.append("trimestre_aceito:" + "+".join(sorted(_earlier(by_obs, r["reference_date"]))))
             else:
                 causes.append("outra")
-        out.append(g.with_columns(pl.Series("causa", causes, dtype=pl.String)))
-    return pl.concat(out) if out else diffs.with_columns(pl.lit(None, pl.String).alias("causa"))
+        return causes

@@ -1,0 +1,12 @@
+[
+  {
+    "url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=112664",
+    "arquivo": "fontes/112664.zip",
+    "sha256": "5562f13fc4ae80cd33858105f917050a263ea2d240bed159fdb96deb31afdd99",
+    "bytes": 11185944,
+    "consultado_em": "2026-10-19T00:19:30Z",
+    "data_disponibilidade": "2022-03-17",
+    "descricao": "ITR 2021-12-31 v1 da Sinqia (BR_CVM_022799), pacote do RAD: conferência da linha 6.01 do DFC consolidado",
+    "content_type": "text/html"
+  }
+]
