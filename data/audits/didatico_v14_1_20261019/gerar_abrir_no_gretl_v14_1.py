@@ -21,7 +21,7 @@ NEW = ("# Executar a partir da pasta desta entrega (base v14.1: a v14 com o FCO 
 NEW_JOINT = ("# Executar a partir da pasta desta entrega (cenário conjunto da v14.1, critérios anteriores: maturação de 4 formações elegíveis\n"
              "# anteriores, presença de 95% e um ano, sem o ativo anterior individual; correções da v14 e da v14.1 mantidas); não estima regressão.")
 ANCHOR = "# Modelo básico e ampliado; a amostra comum aos dois é complete_expanded == 1.\n"
-V141 = """# v14.1: valor de mercado pela unit (preço de cada ação = unit / ações por unit; Santos Brasil, Taesa, Alupar, Somos). Afeta ln_me e B/M;
+V141 = r"""# v14.1: valor de mercado pela unit (preço de cada ação = unit / ações por unit; Santos Brasil, Taesa, Alupar, Somos). Afeta ln_me e B/M;
 # na Alupar a convenção fica cerca de 10% abaixo do valor das classes. Cenários sem_capitalizacao_unit e sem_capitalizacao_unit_alupar.
 scalar cap_unit_rows = sum(cap_unit)
 scalar cap_unit_alupar_rows = sum(cap_unit_alupar)

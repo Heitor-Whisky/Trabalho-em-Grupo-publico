@@ -1,0 +1,86 @@
+{
+  "linhas": 18299,
+  "individual_presumido": 2794,
+  "individual_documentado": 10,
+  "ttm_trimestres_aceitos": 729,
+  "continuidade_sem_ponte": 14093,
+  "janela_apos_cancelamento_registro": 1,
+  "v12_escopo_operando": 34,
+  "v12_mills": 1,
+  "v12_controladores": 1322,
+  "v12_tolerancia": 470,
+  "v12_rota_fiscal": 224,
+  "v12_escala": 85,
+  "v12_cemig": 1,
+  "v12_camil": 4,
+  "v12_datacao_e2": 26,
+  "ir_diferido_revertido": 8,
+  "ponta_sem_negocio_cotahist": 82,
+  "direito_no_preco_minimo_ate_1pp": 13,
+  "transicao_ifrs16": 1115,
+  "sinal_mercado_ajustado": 2838,
+  "capitalizacao_pos_documento": 5,
+  "capitalizacao_direitos_economicos": 94,
+  "capitalizacao_corrigida": 12,
+  "capitalizacao_restrita": 14,
+  "evento_societario_sem_alerta": 2,
+  "preco_bruto_abaixo_1": 527,
+  "liquidez_flexivel": 565,
+  "historico_menor_que_um_ano": 196,
+  "ativo_anterior_individual": 146,
+  "contexto_restrito_superado": 21,
+  "capitalizacao_unit": 58,
+  "capitalizacao_unit_alupar": 9,
+  "unit_por_companhia_na_formacao": {
+    "BR_CVM_017892": 21,
+    "BR_CVM_020257": 19,
+    "BR_CVM_021490": 9,
+    "BR_CVM_022551": 9
+  },
+  "auditoria_chaves_na_formacao": true,
+  "razao_classes_alupar": [
+    {
+      "formation_date": "2014-06-30",
+      "razao_classes_alupar": 1.1092885474165701
+    },
+    {
+      "formation_date": "2014-09-30",
+      "razao_classes_alupar": 1.1092885474165701
+    },
+    {
+      "formation_date": "2014-12-31",
+      "razao_classes_alupar": 1.1092885474165701
+    },
+    {
+      "formation_date": "2015-03-31",
+      "razao_classes_alupar": 1.1092885474165701
+    },
+    {
+      "formation_date": "2015-06-30",
+      "razao_classes_alupar": 1.1092885456882984
+    },
+    {
+      "formation_date": "2015-09-30",
+      "razao_classes_alupar": 1.1092885456882984
+    },
+    {
+      "formation_date": "2015-12-31",
+      "razao_classes_alupar": 1.1092885456882984
+    },
+    {
+      "formation_date": "2016-03-31",
+      "razao_classes_alupar": 1.1092885456882984
+    },
+    {
+      "formation_date": "2016-06-30",
+      "razao_classes_alupar": 1.105952816032585
+    }
+  ],
+  "inputs": {
+    "data\\audits\\formacao_v14_1_20261019\\resultado\\painel_formacao.parquet": "30df8e9570e5663c5e6312f62d36f0347abafce48287a806ddcf122fb14abcda",
+    "data\\audits\\v14_1_20261019\\pit\\reintegrado\\analytical_long.parquet": "893e5c3278654efa87fca0f0f5b4ba291f6bc8a563f7321f570ae45c67860159",
+    "data\\research\\ff3_capitalizacao_v12_4_20261018\\correcoes_capitalizacao_v12_4.csv": "aa7c32185671fcb0f553bd05e62cc604bda40190cf1826941ef13b4827467041",
+    "data\\audits\\auditoria_independente_v14_20261019\\capitalizacao_por_unit_caso_a_caso.csv": "43906861da3f18f4152456491db2e308b87b81248ab275ffaf25a6c73518226d"
+  },
+  "code_sha256": "2b1589b4e3f80cbf50e45b7b63099f7002c7b26bd56b2d93cd5df767e3a7e0f9"
+}

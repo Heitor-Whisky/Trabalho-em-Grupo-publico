@@ -65,8 +65,10 @@ REWRITE = {
     "prior_eligible_formations": dict(limitation="Conhecida na formação; com a antecessora documentada (maturity_predecessors). É o histórico "
                                                  "disponível na formação, diferente do tempo de listagem (occurrence_start) e das observações "
                                                  "finais da companhia (company_rows_main, ex post)."),
-    "company_rows_main": dict(limitation="Contagem ex post (no fim da amostra): descreve o painel, não seleciona linhas."),
 }
+# entries without a definition in the inherited dictionary (v14.1 writes them)
+CREATE = {"company_rows_main": dict(definition="Observações da companhia na amostra principal inteira", formula="", unit="contagem",
+                                    limitation="Contagem ex post (no fim da amostra): descreve o painel, não seleciona linhas.")}
 
 
 def main():
@@ -75,8 +77,9 @@ def main():
     for e in base["dictionary"]:
         entries.append({**e, **REWRITE.get(e["variable"], {})})
     missing = set(REWRITE) - {e["variable"] for e in entries}
-    if missing:
-        raise SystemExit(f"entradas do dicionário ausentes: {missing}")
+    if missing or set(CREATE) & {e["variable"] for e in entries}:
+        raise SystemExit(f"entradas do dicionário ausentes ({missing}) ou já existentes ({set(CREATE)})")
+    entries += [dict(variable=v, **d) for v, d in CREATE.items()]
     entries += [dict(variable=v, definition=d, formula="", unit=u, limitation=l, gretl_name=GRETL[v]) for v, (d, u, l) in NEW_DICTIONARY.items()]
     scenarios = list(base["sensitivity_scenarios"]) + [
         ["criterios_anteriores", JOINT_PATCH],
@@ -105,7 +108,9 @@ def main():
     TARGET.write_text(json.dumps(cfg, ensure_ascii=False, indent=2), encoding="utf8")
     joint = {"extends": TARGET.name, "method_version": "didactic-panel-14.1-criterios-anteriores",
              "output": "../data/exports/mestrado_didatico_v14_1_criterios_anteriores_20261019", **JOINT_PATCH,
-             "sensitivity_scenarios": [s for s in scenarios if s[0] in ("main", "sem_formacoes_2011")]}
+             "sensitivity_scenarios": [s for s in scenarios if s[0] in ("main", "sem_formacoes_2011")],
+             # the marks the scenario already excludes would repeat an exclusion code (and change nothing)
+             "scenario_flags": [f for f in cfg["scenario_flags"] if f[1] not in {"liquidez_flexivel", "ativo_anterior_individual", "historico_menor_que_um_ano"}]}
     JOINT.write_text(json.dumps(joint, ensure_ascii=False, indent=2), encoding="utf8")
     print(json.dumps({"principal": str(TARGET.relative_to(ROOT)), "conjunto": str(JOINT.relative_to(ROOT)),
                       "cenarios_novos": [s[0] for s in scenarios[-2:]] + [f[0] for f in FLAGS]}, ensure_ascii=False))

@@ -1,0 +1,12 @@
+{
+  "base": {
+    "data\\audits\\formacao_v14_20261019\\variantes\\limiar_10pp\\formacao.json": "0cb524698b1799d3782b715a2017fc9878d807afc41f308117ca7a8f5c300e7c"
+  },
+  "painel": {
+    "de": "data\\exports\\v14_20261019\\painel_fundamentos.parquet",
+    "para": "data\\exports\\v14_1_20261019\\painel_fundamentos.parquet",
+    "sha256": "c18a97679805e03a0ecd378baf64ded86646a06296c2bc42132f31825e4ef4cf"
+  },
+  "saida": "19431e0ca6fe132ae33c3b5f1900f80c4912a8f4a534ddfd9a48283ea699f6ac",
+  "code_sha256": "9503e7abe070fbad9c6d85185594ffd5f26b78cc3698f92224b422d487542cdc"
+}

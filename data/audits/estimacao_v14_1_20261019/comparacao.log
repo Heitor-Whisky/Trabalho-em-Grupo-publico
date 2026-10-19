@@ -1,0 +1,27 @@
+{
+ "chaves": {
+  "criterios_anteriores": 9399,
+  "companhias": 320,
+  "auditoria": 9399,
+  "so_na_entrega": [],
+  "so_na_auditoria": [],
+  "contidas_na_principal": 9399,
+  "ampliado": 9229,
+  "mercado": 8149
+ },
+ "sinais_opostos_entre_principal_e_conjunto_com_t_significativo": [],
+ "fora_da_amostra": {
+  "v14_1": {
+   "max": 0.0013228031337063628,
+   "min": -0.15235072145362172,
+   "positivos": 1,
+   "especificacoes": 108
+  },
+  "criterios_anteriores": {
+   "max": -9.264225971672424e-05,
+   "min": -0.16245906046484992,
+   "positivos": 0,
+   "especificacoes": 108
+  }
+ }
+}

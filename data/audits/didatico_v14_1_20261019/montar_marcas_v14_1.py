@@ -46,7 +46,7 @@ def main():
         pl.col("formation_date").cast(pl.Date).cast(pl.String), pl.col("market_value_date").cast(pl.String).str.slice(0, 7).alias("ano_mes"))
     hit = f.join(units.select("company_id", "ano_mes", "q_ON", "q_PN").unique(["company_id", "ano_mes"]), on=["company_id", "ano_mes"], how="inner")
     hit = hit.with_columns(((1.18 * pl.col("q_ON") + 0.91 * pl.col("q_PN")) / (pl.col("q_ON") + pl.col("q_PN"))).alias("razao_classes_alupar"))
-    flags = hit.select(KEY, pl.lit("true").alias("capitalizacao_unit"),
+    flags = hit.select(*KEY, pl.lit("true").alias("capitalizacao_unit"),
                        pl.when(pl.col("company_id") == ALUPAR).then(pl.lit("true")).otherwise(pl.lit("false")).alias("capitalizacao_unit_alupar"))
     out = marks.join(flags, on=KEY, how="left").with_columns(pl.col("capitalizacao_unit").fill_null("false"),
                                                              pl.col("capitalizacao_unit_alupar").fill_null("false"))

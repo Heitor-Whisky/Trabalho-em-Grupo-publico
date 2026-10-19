@@ -1,0 +1,165 @@
+{
+  "chaves": {
+    "criterios_anteriores": 9399,
+    "companhias": 320,
+    "auditoria": 9399,
+    "so_na_entrega": [],
+    "so_na_auditoria": [],
+    "contidas_na_principal": 9399,
+    "ampliado": 9229,
+    "mercado": 8149
+  },
+  "retorno_t_significativo_em_alguma": [
+    {
+      "conjunto": "ampliado",
+      "modelo": "efeitos_fixos_companhia_data",
+      "variavel": "ln_assets",
+      "t_v14_1": -4.000841314966867,
+      "t_criterios_anteriores": -3.3856721705779043,
+      "t_v14": -4.001401360710987
+    },
+    {
+      "conjunto": "ampliado",
+      "modelo": "fama_macbeth",
+      "variavel": "roa_pct_winsor",
+      "t_v14_1": 3.0632514923258505,
+      "t_criterios_anteriores": 2.598992550206945,
+      "t_v14": 3.06386511493716
+    },
+    {
+      "conjunto": "ampliado",
+      "modelo": "mqo_efeito_data",
+      "variavel": "cfo_assets_pct_winsor",
+      "t_v14_1": 2.057478573900361,
+      "t_criterios_anteriores": 1.9697500495768172,
+      "t_v14": 2.0567550094416753
+    },
+    {
+      "conjunto": "ampliado",
+      "modelo": "mqo_efeito_data",
+      "variavel": "roa_pct_winsor",
+      "t_v14_1": 3.8330564313140387,
+      "t_criterios_anteriores": 2.614091170848875,
+      "t_v14": 3.8336611464563246
+    },
+    {
+      "conjunto": "basico",
+      "modelo": "efeitos_fixos_companhia_data",
+      "variavel": "ln_assets",
+      "t_v14_1": -4.787023328525365,
+      "t_criterios_anteriores": -3.989529902671243,
+      "t_v14": -4.787023328525365
+    },
+    {
+      "conjunto": "basico",
+      "modelo": "fama_macbeth",
+      "variavel": "roa_pct_winsor",
+      "t_v14_1": 2.8568055736800586,
+      "t_criterios_anteriores": 2.552840057800924,
+      "t_v14": 2.8568055736800586
+    },
+    {
+      "conjunto": "basico",
+      "modelo": "mqo_efeito_data",
+      "variavel": "roa_pct_winsor",
+      "t_v14_1": 4.196467457330433,
+      "t_criterios_anteriores": 2.663532498254443,
+      "t_v14": 4.196467457330433
+    },
+    {
+      "conjunto": "mercado",
+      "modelo": "efeitos_fixos_companhia_data",
+      "variavel": "bm_winsor",
+      "t_v14_1": 2.2729386020924007,
+      "t_criterios_anteriores": 2.383354190384447,
+      "t_v14": 2.2729053218933126
+    },
+    {
+      "conjunto": "mercado",
+      "modelo": "efeitos_fixos_companhia_data",
+      "variavel": "ln_me",
+      "t_v14_1": -4.932821784798591,
+      "t_criterios_anteriores": -4.421511393181416,
+      "t_v14": -4.932914193786523
+    },
+    {
+      "conjunto": "mercado",
+      "modelo": "efeitos_fixos_companhia_data",
+      "variavel": "mom_pct_winsor",
+      "t_v14_1": 2.654487978143977,
+      "t_criterios_anteriores": 2.5455772599563753,
+      "t_v14": 2.6545594043701506
+    },
+    {
+      "conjunto": "mercado",
+      "modelo": "fama_macbeth",
+      "variavel": "bm_winsor",
+      "t_v14_1": -1.9969190712816398,
+      "t_criterios_anteriores": -1.9916786892966993,
+      "t_v14": -1.994896500645507
+    },
+    {
+      "conjunto": "mercado",
+      "modelo": "fama_macbeth",
+      "variavel": "ln_assets",
+      "t_v14_1": 2.1453857646376333,
+      "t_criterios_anteriores": 2.1476365043649404,
+      "t_v14": 2.14587683001674
+    },
+    {
+      "conjunto": "mercado",
+      "modelo": "fama_macbeth",
+      "variavel": "ln_me",
+      "t_v14_1": -2.1548378880632444,
+      "t_criterios_anteriores": -2.0224040112905337,
+      "t_v14": -2.154868849072906
+    },
+    {
+      "conjunto": "mercado",
+      "modelo": "fama_macbeth",
+      "variavel": "mom_pct_winsor",
+      "t_v14_1": 2.5940484298466564,
+      "t_criterios_anteriores": 2.1897351289279925,
+      "t_v14": 2.5951568301998753
+    },
+    {
+      "conjunto": "mercado",
+      "modelo": "mqo_efeito_data",
+      "variavel": "bm_winsor",
+      "t_v14_1": 2.2974872916623283,
+      "t_criterios_anteriores": 2.4093786728134643,
+      "t_v14": 2.2973866843318405
+    },
+    {
+      "conjunto": "mercado",
+      "modelo": "mqo_efeito_data",
+      "variavel": "mom_pct_winsor",
+      "t_v14_1": 4.191007514060926,
+      "t_criterios_anteriores": 3.6713917288857285,
+      "t_v14": 4.191137423539577
+    },
+    {
+      "conjunto": "mercado",
+      "modelo": "mqo_efeito_data",
+      "variavel": "roa_pct_winsor",
+      "t_v14_1": 2.653927528424341,
+      "t_criterios_anteriores": 2.117178009976952,
+      "t_v14": 2.654673064240199
+    }
+  ],
+  "sinais_opostos_entre_principal_e_conjunto_com_t_significativo": [],
+  "fora_da_amostra": {
+    "v14_1": {
+      "max": 0.0013228031337063628,
+      "min": -0.15235072145362172,
+      "positivos": 1,
+      "especificacoes": 108
+    },
+    "criterios_anteriores": {
+      "max": -9.264225971672424e-05,
+      "min": -0.16245906046484992,
+      "positivos": 0,
+      "especificacoes": 108
+    }
+  }
+}

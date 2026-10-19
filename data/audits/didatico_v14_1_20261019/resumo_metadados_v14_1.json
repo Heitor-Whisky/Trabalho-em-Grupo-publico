@@ -1,0 +1,130 @@
+{
+  "variaveis": [
+    "asset_turnover_ttm",
+    "assets",
+    "assets_average",
+    "assets_prior_year_at_current_cutoff",
+    "beta_capm",
+    "cash",
+    "cfo_assets_ttm",
+    "equity_total",
+    "financial_debt_identified",
+    "market_value",
+    "mom_12_1",
+    "net_income_total_ttm",
+    "revenue_ttm_yoy",
+    "revenue_ytd_same_doc",
+    "revenue_ytd_same_doc_prior_year",
+    "revenue_ytd_yoy_same_doc",
+    "roa_ttm"
+  ],
+  "configuracoes": [
+    "examples\\prepare_didactic_panel_v9.json",
+    "examples\\prepare_didactic_panel_v11.json",
+    "examples\\prepare_didactic_panel_v11_1.json",
+    "examples\\prepare_didactic_panel_v11_2.json",
+    "examples\\prepare_didactic_panel_v11_3.json",
+    "examples\\prepare_didactic_panel_v11_3_1.json",
+    "examples\\prepare_didactic_panel_v11_4.json",
+    "examples\\prepare_didactic_panel_v12.json",
+    "examples\\prepare_didactic_panel_v12_1.json",
+    "examples\\prepare_didactic_panel_v12_2.json",
+    "examples\\prepare_didactic_panel_v12_3.json",
+    "examples\\prepare_didactic_panel_v12_4.json",
+    "examples\\prepare_didactic_panel_v13.json",
+    "examples\\prepare_didactic_panel_v14.json"
+  ],
+  "linhas": 268954,
+  "chaves_v13": 268954,
+  "chaves_v13_ausentes": 0,
+  "chaves_novas": 0,
+  "chaves_v13_alteradas": 5,
+  "colunas_alteradas": {
+    "value": 2,
+    "result_available_from": 2,
+    "result_known_at_observation_cutoff": 2,
+    "component_documents": 5,
+    "calculation_route": 1,
+    "reasons": 5
+  },
+  "alteradas_por_companhia": [
+    {
+      "company_id": "BR_CVM_008427",
+      "linhas": 4,
+      "variaveis": [
+        "asset_turnover_ttm",
+        "cfo_assets_ttm",
+        "net_income_total_ttm",
+        "roa_ttm"
+      ],
+      "motivo": "v14.1 (comparador v14.1 × v14, causas lidas das trilhas): documento_mesma_referencia"
+    },
+    {
+      "company_id": "BR_CVM_022799",
+      "linhas": 1,
+      "variaveis": [
+        "cfo_assets_ttm"
+      ],
+      "motivo": "v14.1 (comparador v14.1 × v14, causas lidas das trilhas): documento_mesma_referencia"
+    }
+  ],
+  "companhias_inesperadas": [],
+  "com_valor": [
+    {
+      "variable": "asset_turnover_ttm",
+      "n": 17850
+    },
+    {
+      "variable": "assets",
+      "n": 19203
+    },
+    {
+      "variable": "assets_average",
+      "n": 17894
+    },
+    {
+      "variable": "assets_prior_year_at_current_cutoff",
+      "n": 17917
+    },
+    {
+      "variable": "cash",
+      "n": 19207
+    },
+    {
+      "variable": "cfo_assets_ttm",
+      "n": 17792
+    },
+    {
+      "variable": "equity_total",
+      "n": 19202
+    },
+    {
+      "variable": "financial_debt_identified",
+      "n": 19208
+    },
+    {
+      "variable": "net_income_total_ttm",
+      "n": 19072
+    },
+    {
+      "variable": "revenue_ttm_yoy",
+      "n": 14712
+    },
+    {
+      "variable": "revenue_ytd_same_doc",
+      "n": 19188
+    },
+    {
+      "variable": "revenue_ytd_same_doc_prior_year",
+      "n": 19152
+    },
+    {
+      "variable": "revenue_ytd_yoy_same_doc",
+      "n": 18253
+    },
+    {
+      "variable": "roa_ttm",
+      "n": 17858
+    }
+  ]
+}

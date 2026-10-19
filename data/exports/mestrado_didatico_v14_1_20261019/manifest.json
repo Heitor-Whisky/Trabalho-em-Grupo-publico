@@ -1,0 +1,822 @@
+{
+  "signature": "db7d93aaa459f099da86e129dd1e8bf461a0697aa1d51acdfa059a7dc06504e4",
+  "inputs": {
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\formacao_v14_1_20261019\\resultado\\painel_formacao.parquet": "30df8e9570e5663c5e6312f62d36f0347abafce48287a806ddcf122fb14abcda",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\didatico_v14_1_20261019\\metadados_v14_1.parquet": "fcb57b1acd82f2e98ebf0b477a804b7d42b8ef37efb8eefc7360342cb14b8edc",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\formacao_v14_1_20261019\\resultado\\retornos_formacao.parquet": "3a50373efb667f7495ab2f3f20e4a6c4903a90d1b6fc1e22142bfd528038a88f",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\round17\\universo_v12.parquet": "8fbdb88abadf74932b8c1e9f7ef58ca9dc864c08ca21c7e32192b88b8f331df1",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\round17\\companies_reference_v12.parquet": "a08230de001e954bb02b8a1aa397e5d1b1a372a561010737783724cf5643d713",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\exports\\mestrado_didatico_v14_20261019\\base_principal.parquet": "75b635adaeb020112ebd7dd34d782f98c74a7bd6dc77d9cc5e2df1aa5638a7c0",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\formacao_v12_1_20261017\\alertas\\alertas_janela_v12_1.parquet": "09017f068e0ad34657ed93df174673311c702a5bd2d776eed99d7768bb420b8b",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v12_20261016\\documents_v12.parquet": "a5e9efa065c1d571d788103c53d4f8e15e45a3e3dca21296ce3eaacc14084af2",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\didatico_v12_1_20261017\\comparabilidade\\alertas_comparabilidade_v12_1_com_curadoria.csv": "c532cef9ae89450bb472d3e61940d8ea974cd32f05b6c937233ba7c64d9b24c2",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\revisao_v11_20261004\\correcoes\\correcoes_valor.csv": "850e89bf5b520d242fde2dd6c538b12deb0e3f0fb422feb58b50a75d7307f9db",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\formacao_v14_1_20261019\\resultado\\demonstracoes_anteriores.parquet": "8735fda2a498ebf866ef8504f891bfc02d633cd93b35291956879417b53d0b7b",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\didatico_v14_1_20261019\\marcas_v14_1.csv": "349116db64bb6f36daa8706183de33b483cfd443bd529cc5e68a42a8d7b1fc1e",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\exports\\v14_1_20261019\\painel_fundamentos.parquet": "c18a97679805e03a0ecd378baf64ded86646a06296c2bc42132f31825e4ef4cf",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\revisao_v11_1_20261004\\universo_486_conciliacao\\fontes\\fca_cia_aberta_2010.zip": "9a9b933fa02c96f7cf632dbb1f7b004bb78696c81c989792b1eb60f70b001021",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\revisao_v11_1_20261004\\universo_486_conciliacao\\fontes\\fca_cia_aberta_2011.zip": "f5c7aaa2a4464b4232a05d77c288d33bca5474edd72199a9295d6fa2a34012e8",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\revisao_v11_1_20261004\\universo_486_conciliacao\\fontes\\fca_cia_aberta_2012.zip": "ba68b8e8c12b74fc56bf76a75ae582aa53e5adef1d61d940d5191c55b9be2e06",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\revisao_v11_1_20261004\\universo_486_conciliacao\\fontes\\fca_cia_aberta_2013.zip": "d62ef489d8c1208ef3d41cfd25a093b8fcb5f6b47640e59288aece45d4962cce",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\revisao_v11_1_20261004\\universo_486_conciliacao\\fontes\\fca_cia_aberta_2014.zip": "1f70b5e3a544535affb47b04a0c60a618bef872bc783e6909940d2e7dad89e3f",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\revisao_v11_1_20261004\\universo_486_conciliacao\\fontes\\fca_cia_aberta_2015.zip": "74326a566c405d703b56af257c9fade687f112f372ae68b8624719becc8215f2",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\revisao_v11_20261004\\evidencias\\E12_fictor_atom\\fontes\\fca_cia_aberta_2016.zip": "229b2cfc8c0ac5e60083932381364bbdb6666f028422c13a1ac5f6dccc9e3e6c",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\revisao_v11_20261004\\evidencias\\E12_fictor_atom\\fontes\\fca_cia_aberta_2017.zip": "48127cf15d8baf4d31b9544b266f9511962db158d591fc9803e335a8ab081d45",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\revisao_v11_20261004\\evidencias\\E12_fictor_atom\\fontes\\fca_cia_aberta_2018.zip": "b20056b00927c5261ba587b668e52e4cdfe2d989e7d794491b2bb127fbd0a8cd",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\revisao_v11_20261004\\evidencias\\E12_fictor_atom\\fontes\\fca_cia_aberta_2019.zip": "09f84e5f5485217c8b36f8379c36f718dbdcd6d6908b4e96b68861394e76fe97",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\revisao_v11_20261004\\evidencias\\E12_fictor_atom\\fontes\\fca_cia_aberta_2020.zip": "ccf2ac081747da9ccefa50349a5494c263763d5dd8bb961565fd2ae64c264b20",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\revisao_v11_20261004\\evidencias\\E12_fictor_atom\\fontes\\fca_cia_aberta_2021.zip": "65ba4b0225e9b2106901cdf348215933be8affba79925fc71361e2f6818c7999",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\revisao_v11_20261004\\evidencias\\E12_fictor_atom\\fontes\\fca_cia_aberta_2022.zip": "af329d61aa555dd0b2c766d60e91c8c7bbd4521519e69e0ea907de8e5966dd91",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\revisao_v11_20261004\\evidencias\\E12_fictor_atom\\fontes\\fca_cia_aberta_2023.zip": "8cd5dbe13c0dc316c69ab1ced8d5b6167ceda8bee57d51bab18693d955a48f9a",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\revisao_v11_20261004\\evidencias\\E12_fictor_atom\\fontes\\fca_cia_aberta_2024.zip": "3828c976a0f9ae0393a86c18376f88ad1efb1553e8a1aa883af4f454ebe12e60",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\revisao_v11_20261004\\evidencias\\E12_fictor_atom\\fontes\\fca_cia_aberta_2025.zip": "b8728d571587ebee9dc603d3150ffcf1146a38962a621862116e96d40185a7ef",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\revisao_v11_20261004\\evidencias\\E12_fictor_atom\\fontes\\fca_cia_aberta_2026.zip": "21d4bb18fb6923cf2253c2a1d76496ef71366287fbde5ca725d76f303a2069b8",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\didatico_v12_1_20261017\\janelas_testadas_provento_alertas.parquet": "3d79977f2003da973808da59e815ba601fdfbb1fa6dadd93628cdcc36404f952",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\didatico_v12_1_20261017\\janelas_testadas_provento_retornos.parquet": "aa17e4236d704677aa68e847c510a77af77cd551fb47172bb50b9af5033e0eb8",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\revisao_v11_20261004\\evidencias\\E10_subscricoes_direitos\\reconstrucoes.csv": "70ea485ac290cfffed08c5f8a4bb6c4f5c96da90676b1ea503b85f7394ddb8f1"
+  },
+  "configuration_sha256": "68ae402127aa8865218ea4f23b0cce3ed96aeb72586a3ac91402c46d6569d056",
+  "code_sha256": "2901ddf87cd4f778dcc73614df536ec31ad7a3c5a6bb59fb34833f8338194a6f",
+  "summary": {
+    "observations": 11124,
+    "companies": 346,
+    "reference_start": "2011-03-31",
+    "reference_end": "2026-03-31",
+    "signal_start": "2011-06-30",
+    "signal_end": "2026-06-30",
+    "original_companies": 429,
+    "operational_companies": 427,
+    "additional_companies": 0,
+    "operational_observations": 18299,
+    "median_observations_per_company": 29.0,
+    "min_observations_per_company": 1,
+    "max_observations_per_company": 58,
+    "single_observation_companies": 8,
+    "overlapping_windows": 4812,
+    "inherited_individual": 706,
+    "first_version_missing": 1403,
+    "non_civil_references": 32,
+    "sample_gap_companies": 189,
+    "sample_gap_positions": 1190,
+    "sample_gap_reasons": {
+      "liquidity_below_threshold": 514,
+      "no_disclosure_in_signal_quarter": 199,
+      "feature_not_known_at_signal": 147,
+      "endpoint_not_observed": 97,
+      "return_suspended": 78,
+      "instrument_or_return_unavailable": 55,
+      "no_listed_candidate": 51,
+      "mixed_scope_feature": 19,
+      "missing_or_invalid_feature": 17,
+      "liquidity_history_incomplete": 9,
+      "core_internal_gap_in_feature": 3,
+      "invalid_prices_or_dates": 1
+    },
+    "internal_gap_policy": {
+      "mode": "exclude",
+      "variables": [
+        "net_income_total_ttm"
+      ]
+    },
+    "by_year": {
+      "2011": 140,
+      "2012": 635,
+      "2013": 682,
+      "2014": 693,
+      "2015": 632,
+      "2016": 612,
+      "2017": 668,
+      "2018": 704,
+      "2019": 745,
+      "2020": 781,
+      "2021": 908,
+      "2022": 968,
+      "2023": 935,
+      "2024": 916,
+      "2025": 893,
+      "2026": 212
+    },
+    "sensitivity": [
+      {
+        "scenario": "main",
+        "observations": 11124,
+        "companies": 346,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "crescimento_ttm_no_corte",
+        "observations": 11124,
+        "companies": 346,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "ampliado_obrigatorio",
+        "observations": 10891,
+        "companies": 341,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "sem_exigencia_negociacao_nos_extremos",
+        "observations": 11245,
+        "companies": 348,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "idade_maxima_120_dias",
+        "observations": 10620,
+        "companies": 345,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "referencias_2012_2024",
+        "observations": 9879,
+        "companies": 339,
+        "reference_first": "2012-03-31",
+        "reference_last": "2024-12-31"
+      },
+      {
+        "scenario": "sem_datas_alem_do_painel",
+        "observations": 11124,
+        "companies": 346,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "papel_por_volume_disponivel",
+        "observations": 11120,
+        "companies": 346,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "sem_retornos_b3",
+        "observations": 9045,
+        "companies": 277,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "com_continuidade_economica_smiles",
+        "observations": 11125,
+        "companies": 346,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "regra_completa_cotahist",
+        "observations": 11172,
+        "companies": 348,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "bm_com_pl_negativo",
+        "observations": 11124,
+        "companies": 346,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "com_maturacao_4",
+        "observations": 9838,
+        "companies": 331,
+        "reference_first": "2012-09-30",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "com_maturacao_4_sem_antecessora",
+        "observations": 9826,
+        "companies": 331,
+        "reference_first": "2012-09-30",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "liquidez_v13",
+        "observations": 10712,
+        "companies": 340,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "criterios_anteriores",
+        "observations": 9399,
+        "companies": 320,
+        "reference_first": "2012-09-30",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "sem_formacoes_2011",
+        "observations": 11119,
+        "companies": 346,
+        "reference_first": "2011-12-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "sem_janelas_com_alerta",
+        "observations": 10286,
+        "companies": 343,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "crescimento_sem_base_pequena",
+        "observations": 10833,
+        "companies": 339,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "sem_recuperadas",
+        "observations": 9454,
+        "companies": 296,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "sem_quebra_comparabilidade",
+        "observations": 10718,
+        "companies": 345,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "sem_novas_v11",
+        "observations": 10715,
+        "companies": 316,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "sem_novas_v11_2",
+        "observations": 11112,
+        "companies": 345,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "sem_novas_v12",
+        "observations": 10967,
+        "companies": 321,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "sem_gol_20250630",
+        "observations": 11123,
+        "companies": 346,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "sem_subscricoes_incertas",
+        "observations": 11119,
+        "companies": 346,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "sem_individual_presumido",
+        "observations": 10422,
+        "companies": 332,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "sem_ttm_trimestres_aceitos",
+        "observations": 10783,
+        "companies": 346,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "sem_continuidade_sem_ponte",
+        "observations": 2717,
+        "companies": 336,
+        "reference_first": "2011-03-31",
+        "reference_last": "2025-12-31"
+      },
+      {
+        "scenario": "sem_escopo_operando",
+        "observations": 11108,
+        "companies": 346,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "sem_mills",
+        "observations": 11124,
+        "companies": 346,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "sem_controladores",
+        "observations": 10222,
+        "companies": 335,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "sem_tolerancia",
+        "observations": 10837,
+        "companies": 346,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "sem_rota_fiscal",
+        "observations": 10960,
+        "companies": 346,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "sem_escala",
+        "observations": 11106,
+        "companies": 346,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "sem_cemig",
+        "observations": 11123,
+        "companies": 346,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "sem_camil",
+        "observations": 11120,
+        "companies": 346,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "sem_datacao_e2",
+        "observations": 11106,
+        "companies": 346,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "sem_ir_diferido_revertido",
+        "observations": 11123,
+        "companies": 346,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "sem_direito_no_preco_minimo",
+        "observations": 11111,
+        "companies": 346,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "sem_transicao_ifrs16",
+        "observations": 10380,
+        "companies": 346,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "sem_sinal_mercado_ajustado",
+        "observations": 8504,
+        "companies": 345,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "sem_capitalizacao_pos_documento",
+        "observations": 11119,
+        "companies": 346,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "sem_direitos_economicos",
+        "observations": 11037,
+        "companies": 345,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "sem_capitalizacao_corrigida",
+        "observations": 11114,
+        "companies": 346,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "sem_capitalizacao_restrita",
+        "observations": 11110,
+        "companies": 346,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "sem_evento_societario_sem_alerta",
+        "observations": 11122,
+        "companies": 346,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "sem_preco_bruto_abaixo_1",
+        "observations": 10713,
+        "companies": 344,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "sem_historico_curto",
+        "observations": 10983,
+        "companies": 344,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "sem_ativo_anterior_individual",
+        "observations": 11072,
+        "companies": 346,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "sem_contexto_restrito_superado",
+        "observations": 11112,
+        "companies": 346,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "sem_capitalizacao_unit",
+        "observations": 11072,
+        "companies": 346,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "sem_capitalizacao_unit_alupar",
+        "observations": 11116,
+        "companies": 346,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "minimo_20_obs",
+        "observations": 9621,
+        "companies": 223,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "minimo_20_obs_comum",
+        "observations": 9396,
+        "companies": 218,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "minimo_16_obs",
+        "observations": 10459,
+        "companies": 271,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "minimo_16_obs_comum",
+        "observations": 10165,
+        "companies": 262,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "minimo_8_obs",
+        "observations": 10999,
+        "companies": 314,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "minimo_8_obs_comum",
+        "observations": 10774,
+        "companies": 310,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "demonstracao_anterior_R1",
+        "observations": 11144,
+        "companies": 346,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31",
+        "substituted_rows": 960,
+        "rows_with_fallback": 20
+      },
+      {
+        "scenario": "demonstracao_anterior_R2",
+        "observations": 11156,
+        "companies": 346,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31",
+        "substituted_rows": 1014,
+        "rows_with_fallback": 32
+      },
+      {
+        "scenario": "sem_escala_suspeita",
+        "observations": 11124,
+        "companies": 346,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "sem_preco_abaixo_1",
+        "observations": 10887,
+        "companies": 340,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "sem_volume_baixo",
+        "observations": 10326,
+        "companies": 331,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "sem_patrimonio_negativo",
+        "observations": 10216,
+        "companies": 331,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "sem_salto_ativo",
+        "observations": 11055,
+        "companies": 345,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "sem_entrega_atrasada",
+        "observations": 11063,
+        "companies": 346,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "sem_receita_negativa",
+        "observations": 11110,
+        "companies": 346,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "sem_primeira_versao_ausente",
+        "observations": 9721,
+        "companies": 346,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31"
+      },
+      {
+        "scenario": "deslistagem_menos_30",
+        "observations": 11191,
+        "companies": 346,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31",
+        "added_rows": 67,
+        "mean_return_pct": 2.1983326401060976
+      },
+      {
+        "scenario": "deslistagem_menos_100",
+        "observations": 11191,
+        "companies": 346,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31",
+        "added_rows": 67,
+        "mean_return_pct": 1.7792458739547259
+      },
+      {
+        "scenario": "e10_limite_inferior",
+        "observations": 11163,
+        "companies": 346,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31",
+        "added_rows": 39,
+        "mean_return_pct": 2.5725324954279998
+      },
+      {
+        "scenario": "e10_limite_superior",
+        "observations": 11163,
+        "companies": 346,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31",
+        "added_rows": 39,
+        "mean_return_pct": 2.6197677177995584
+      },
+      {
+        "scenario": "incluir_azul_20250930",
+        "observations": 11125,
+        "companies": 346,
+        "reference_first": "2011-03-31",
+        "reference_last": "2026-03-31",
+        "added_rows": 1,
+        "mean_return_pct": 2.3837229281283
+      }
+    ],
+    "complete_by_feature_set": {
+      "basico": 11124,
+      "ampliado": 10891,
+      "opcional": 10883,
+      "mercado": 9002
+    },
+    "split": {
+      "test": 5814,
+      "construction": 5310
+    },
+    "maturity_basis": "formation_eligible",
+    "winsorization_population": "formation_eligible",
+    "company_periods_rows_outside": 48,
+    "window_alert_rows": 838,
+    "feature_knowledge": "available_by_signal",
+    "comparability_alert_rows": 406,
+    "overlap_report": {
+      "shared_endpoints": 4812,
+      "strict_overlaps": 0
+    },
+    "row_flags": {
+      "individual_presumido": 702,
+      "individual_documentado": 5,
+      "ttm_trimestres_aceitos": 341,
+      "continuidade_sem_ponte": 8407,
+      "janela_apos_cancelamento_registro": 0,
+      "v12_escopo_operando": 16,
+      "v12_mills": 0,
+      "v12_controladores": 902,
+      "v12_tolerancia": 287,
+      "v12_rota_fiscal": 164,
+      "v12_escala": 18,
+      "v12_cemig": 1,
+      "v12_camil": 4,
+      "v12_datacao_e2": 18,
+      "ir_diferido_revertido": 1,
+      "ponta_sem_negocio_cotahist": 0,
+      "direito_no_preco_minimo_ate_1pp": 13,
+      "transicao_ifrs16": 744,
+      "sinal_mercado_ajustado": 2620,
+      "capitalizacao_pos_documento": 5,
+      "capitalizacao_direitos_economicos": 87,
+      "capitalizacao_corrigida": 10,
+      "capitalizacao_restrita": 14,
+      "evento_societario_sem_alerta": 2,
+      "preco_bruto_abaixo_1": 411,
+      "liquidez_flexivel": 412,
+      "historico_menor_que_um_ano": 141,
+      "ativo_anterior_individual": 52,
+      "contexto_restrito_superado": 12,
+      "capitalizacao_unit": 52,
+      "capitalizacao_unit_alupar": 8
+    },
+    "gretl_inadmissible_originals_na": {
+      "roa_pct": 0,
+      "equity_assets_pct": 0,
+      "cfo_assets_pct": 11,
+      "revenue_growth_pct": 0,
+      "debt_assets_pct": 0,
+      "cash_assets_pct": 0,
+      "asset_turnover": 5,
+      "bm": 0,
+      "mom_pct": 0,
+      "beta_capm": 0
+    },
+    "value_corrections_rows": 2,
+    "return_suspended_rows": 95,
+    "rows_by_price_source": {
+      "yahoo_chart_adjusted_close": 8930,
+      "b3_cotahist_total_return": 2079,
+      "documental_reconstruction": 97,
+      "opa_cash_exit": 13,
+      "documental_code_succession": 5
+    },
+    "new_v11": {
+      "companies": 30,
+      "rows": 409
+    },
+    "new_v11_2": {
+      "companies": 1,
+      "rows": 12
+    },
+    "new_v12": {
+      "companies": 25,
+      "rows": 157
+    },
+    "recovered": {
+      "companies": 50,
+      "rows": 1670
+    },
+    "revenue_growth": {
+      "small_base": 291,
+      "period_irregular": 6,
+      "current_zero": 165,
+      "same_statement": 411,
+      "corrections": 0,
+      "extremes": {
+        "sem_causa_mecanica": 110,
+        "base_anterior_pequena": 40,
+        "receita_atual_zero": 13,
+        "periodo_irregular": 1
+      }
+    },
+    "company_coverage": {
+      "companies": 429,
+      "without_rows": 83
+    }
+  },
+  "outputs": {
+    "base_gretl.csv": "071eae601dfd3b06d0f22ed7dc257e95a31a97ebda58b0be07a2268896a7f105",
+    "base_gretl.parquet": "55a8053ad8c7f04cd87b970d2a24154a4440e27fea2a4adcf1cc2fd41a84d5f9",
+    "base_principal.csv": "6dd44a864f3a1e3b69ec7bea3fd6b58154b32f9335947a0b0dc04296a678bc73",
+    "base_principal.parquet": "bed2ac55e95faacad4f607ab3abaccda64bff082350d56787ede03cc86196689",
+    "cenarios_linhas_adicionais.csv": "3334a1d736ac1a76ed172137e35eb9d627c523e8bc6f46e33356ea6eab953758",
+    "cenarios_linhas_adicionais.parquet": "8c0b02bc3a455c74216aaf0ffe5af286fe023e6476494a494b40addebca90bea",
+    "cobertura_empresas.csv": "31ec3dcf8673606bdd562b668e551a96e6c28d5892df1f70d4ef144eea782199",
+    "cobertura_empresas.parquet": "84b34eb35dff11598b6aafccd8912cf21ad0281c5d349ad52d841c6561a06bd3",
+    "cobertura_horizontes.csv": "68a49aad2a9b254acfa4f39febbb9130d9ad3bc3e6c0c9208f8b12c7a98aec17",
+    "cobertura_horizontes.parquet": "83ee2e480ee5d9ef543f7ff107b2bcb1e917cb0efa2570e97b1da8a734cf3919",
+    "cobertura_variaveis.csv": "dfed295b39f4c863266e7cead1c6c0bfa0548aa2dede42938ae1ed77fd1d7bba",
+    "cobertura_variaveis.parquet": "dbe4f02c7948d2ee5c7e271d299e48a61fac300ad55cf6c163f9dae792d7785b",
+    "colinearidade.csv": "2c121eea068bc5f63f4987bbb1505796a2b2c99e50223efb92a755c3a8eeeab8",
+    "colinearidade.parquet": "da254dfb94f4b71a83caedb92944daa89f0e1e79d5d3c1e9d633968919c50e98",
+    "composicao_macrossetor.csv": "4867f1c29f6525e32d4de1d72a3dec2c3e9175751afe86bc34c10f535f4b281a",
+    "composicao_macrossetor.parquet": "811354feade721ba9310bfafb271d7848759ba5d8bd27e5eea26f7631ede2ccc",
+    "composicao_setorial.csv": "7420947da186bc2e93e63b790ebfbfc5412b08b509966496c455f998d1724f90",
+    "composicao_setorial.parquet": "632e24acc66a31c4c67e1d7f8110c256dd5a31f5829a924bec825d50b28bca29",
+    "config_used.json": "518a6b220c22870c5583af279074407b5cc6a33f75c4fbff57f3444671670fab",
+    "correlacoes.csv": "18660195e50bf97c9aac72f52de260c8ae701e38053acf0e1fe5ccd99303a920",
+    "correlacoes.parquet": "183e4d3eaf70d647d892c3e2f504d660b58d39a4b0441cd2dea892d49245dd12",
+    "crescimento_extremos.csv": "724ec36ca4be73dbd2b2682bd5e1ea51700208c6b17b224b7c393922ad839ea8",
+    "crescimento_extremos.parquet": "d8666af43eafd9e0161c409160f5eb34b4dbceb0a203892fd56dee23c99d00db",
+    "descritivas.csv": "b5db941c8f1274772f9ec5ef7b16e8501f7508ec5f16bb7ac20fdf4f3883dfb2",
+    "descritivas.parquet": "ae77f683514b6510c9bc059c8253ac2af0b3b987e6107a76caf6b205037ec436",
+    "descritivas_originais.csv": "4904c0f701704bc810298c1cb36959fc83c2fe219714e91d9239cc2d3138f39e",
+    "descritivas_originais.parquet": "a022f77011ed60155367c8d812b29f5b6055e9f8d93dda633ab9ccf9ee3c36d4",
+    "descritivas_w25.csv": "4073a707d3e354b45df36fe1412b62ca14495bcc20c632d778016c31332993ce",
+    "descritivas_w25.parquet": "1ea33469ed09d904535fe5d4838a678d943d178bf602383f8f3e4caad41b7722",
+    "dicionario.csv": "3d736ec72e6123064b5e5bc700a9bd3d9c937ad6705e319884d30174b244cfbc",
+    "dicionario.parquet": "573cf0a02103d2f5f53f6149f580568f94508abbcc2ed0de43ddc9b02b42c9f9",
+    "estado_empresa_data.parquet": "ab97e1e93232ce0221d294f73f15cd71de8548e6c221d224db94c3431c8e94ca",
+    "estado_horizonte_3.csv": "f5cfc6454a40fa63758c18f9b32884cc3a1bbeee83195eea3ec425efed0c1c3b",
+    "estado_horizonte_3.parquet": "d828c4fbf835139f4d4aab3209a409692b324469cf461da7d23051306efb076c",
+    "extremos_inspecao.csv": "0b0d13a926b9192e9c78ef20403959eb13c832754787dadb76ecaf5d41254d42",
+    "extremos_inspecao.parquet": "a1ca9f56a0421261573a1df0e57b6bfbc214df17a4f4a6638916314a240cd31c",
+    "filtros_perdas.csv": "dea8c31d48c157111db66db0cfb997bf7b1a22631a2f7e6dd1a6e163fe63e181",
+    "filtros_perdas.parquet": "980915a8e4914e6d7402ee9a274d9434f070b3691d9570e80fb11a2187b7bc22",
+    "identificadores_empresas.csv": "fe38647bc68c2ae7037a6fcf12b5237c3e3746782e7bf6a4809a601d853cba26",
+    "identificadores_empresas.parquet": "1b31d5b836a4b66d54fcee0239a4b423087cb0e107b5779d3f247231706688e4",
+    "janelas_removidas.csv": "6eb1b5f92ed1085269f638e121a7c1592e08d74e9208d4a2b98172f13d28f5ab",
+    "janelas_removidas.parquet": "2d0af59432324095029bedb52cbe683f50646b7217ba2c9f62c7afbc3774adaa",
+    "lacunas_amostra.csv": "f9dc5366a60588d5e43b97736dac2c97c504cde96c7d998d4f26259d3ed13d80",
+    "lacunas_amostra.parquet": "5aa007822b46b0d312224ec741c0df93d148f1b6c189a078e5ef5d8ff1b65d9d",
+    "limites_winsorizacao.csv": "25f018c2f658d5fa78495a51c95692dfe606c7714452ac48b39e81faf77f3a4d",
+    "limites_winsorizacao.parquet": "d86c848f2725ec4a19d751fdf790fdaca9aa7704898bd2444d222bb1724a155d",
+    "limites_winsorizacao_w25.csv": "3dfbee46067000f5ded88b137d4434a964441207a73c4dd94f98a122b914c416",
+    "limites_winsorizacao_w25.parquet": "058b364140f53d5ce1ee9a6684934c7b75f01fe886aa6bb90e37ec3da22a4b74",
+    "metadados_regressoras.csv": "d26f80c76cbe40fd6e28cb71fd5c98a7d50426eae8b817979c2890c2f66421f4",
+    "metadados_regressoras.parquet": "c7c091bee7b7d9ee0e58dcb011f747af5ec7d1639f81c3b23a963dcc42f703db",
+    "mudancas_winsorizacao.csv": "edfceb16f40ac9eb3a448f7406fa399a7da3660196b50e86a24248b12f9ce315",
+    "mudancas_winsorizacao.parquet": "1bfb8668374138d307935fd6ae2bd71cfbd2bb8a7c68c8eaf5f27065a19ee6a6",
+    "observacoes_auditadas.parquet": "cc327d2843b122d59c0d36507095a646fac9824c7edf6a29e964666fdd346926",
+    "por_ano.csv": "f8fcdcb344c331b430f34bf762954a100a2b136a23e694a54bd432f315b3dff6",
+    "por_ano.parquet": "efc160df29172c51fd86d504d86e39da31dd1b27446a0965e2646b0054cd097c",
+    "por_ano_sinal.csv": "4d39f311a9df8f8cee0f565a2bf221346f6f4403fedbb52200335e6fb879e7b0",
+    "por_ano_sinal.parquet": "942c6042d8cd5f6b62472b5e660787f1af51c05454cddf5ba11b56d15e957124",
+    "por_empresa.csv": "3dd1477e4ab50ea476e06fe713a8dc681b322bc3db92d2946492a192da5e43c3",
+    "por_empresa.parquet": "e826c12d98740081659221a5241f98858bcc334820df99d947fad7e9682a5266",
+    "qualidade/painel_escala_suspeita.parquet": "3e78b8cb2bcd91ece84671b53eb3d73fff4f36bb123de32eb5f774f9fd93a1b1",
+    "qualidade/qualidade.json": "beac1de235967c7646dfe64d4d3a817dc02b1c6e5a89c86576cd819bb37a5095",
+    "restricoes_gretl.inp": "e81963fc13766eb990d708f8271a9d65b33bff35e305300da04bcd00734e52ac",
+    "sensibilidade.csv": "7452ba03f64566e887257df7f4c097a957c229a9099b01f442767b3f3f9d19be",
+    "sensibilidade.parquet": "3e467ff9e94dcacff73647102bb79d759e1621346ff33f8488bf1c3395adcf38",
+    "sobreposicoes.csv": "e015cf66a49394690099b989636797087803c1a881b6bda6be3493e25b0b890f",
+    "sobreposicoes.parquet": "fbe9cadd0c9ff8637e4fff4e9db3cfb346f024332ed29365afdc9c1092807dd9",
+    "summary.json": "f53df7c5b9a5d33f2b02f5e70b042df3b214d205a60c9f6bc705e21ca556b170",
+    "universo_amostra.csv": "6e2b5875da4c3e136603063b63b67cdf8447f694a7431366ed57d0436d12acdc",
+    "universo_amostra.parquet": "349f6f0d6148e4f693e0b834d6837d915b429afade38ab28c15a6db8235ca463",
+    "variacao_interna.csv": "b8039f42b05f9798c986e0b094805da750b7b94b96e9956f266aebc79d24730d",
+    "variacao_interna.parquet": "1dac66666cab77891834d2f21bb4ce68b65ba3929b691f2db0e96cc1b2a66263"
+  },
+  "quality_gate": {
+    "situacao": "alerta",
+    "falhas": [],
+    "alertas": [
+      "escala_suspeita",
+      "fontes_retorno"
+    ]
+  }
+}

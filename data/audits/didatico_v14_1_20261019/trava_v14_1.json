@@ -1,0 +1,45 @@
+{
+  "linhas": {
+    "v14": 11124,
+    "v14_1": 11124,
+    "novas": 0,
+    "que_saem": 0
+  },
+  "companhias": {
+    "v14": 346,
+    "v14_1": 346
+  },
+  "conjuntos": {
+    "complete_basico": {
+      "v14": 11124,
+      "v14_1": 11124
+    },
+    "complete_ampliado": {
+      "v14": 10890,
+      "v14_1": 10891
+    },
+    "complete_mercado": {
+      "v14": 9001,
+      "v14_1": 9002
+    }
+  },
+  "linhas_com_valor_bruto_alterado": [
+    {
+      "company_id": "BR_CVM_022799",
+      "formation_date": "2022-03-31"
+    }
+  ],
+  "marcas_novas": {
+    "capitalizacao_unit": 52,
+    "capitalizacao_unit_alupar": 8
+  },
+  "colunas_fora_do_permitido": [],
+  "novas_por_causa": {},
+  "linhas_sem_causa": 0,
+  "inputs": {
+    "data\\exports\\mestrado_didatico_v14_20261019\\base_principal.parquet": "75b635adaeb020112ebd7dd34d782f98c74a7bd6dc77d9cc5e2df1aa5638a7c0",
+    "data\\exports\\mestrado_didatico_v14_1_20261019\\base_principal.parquet": "bed2ac55e95faacad4f607ab3abaccda64bff082350d56787ede03cc86196689",
+    "data\\audits\\v14_1_20261019\\painel\\release_panel_v14_1.json": "7722a640bf6f88abd195fc1614fcc434b18c814f4948c3b08b55f62e3fb336f1"
+  },
+  "code_sha256": "c861d495d2f7f4172956e0cabf584fd7f2c28e4d0f1305679f89c9ecb42da983"
+}
