@@ -24,6 +24,10 @@ class ComparabilityPolicy:
             raise ValueError('Invalid non-operand revision action')
         if s.get('operand_revision_action', 'block') not in {'block', 'waive_if_operands_postdate_revision'}:
             raise ValueError('Invalid operand revision action')
+        # v14: a restricted (invalid or null) history row of a period that the selected operands cover with valid rows from the same
+        # document or a later one no longer blocks continuity (hypothesis restricted_context_superseded); default 'block' as before.
+        if s.get('restricted_context_action', 'block') not in {'block', 'ignore_when_operands_valid'}:
+            raise ValueError('Invalid restricted_context_action')
         if s.get('fiscal_calendar', 'calendar_only') not in {'calendar_only', 'document_derived'}:
             raise ValueError('Invalid fiscal calendar mode')
         if not isinstance(s.get('deterministic_basis', False), bool):
@@ -134,9 +138,19 @@ class ComparabilityPolicy:
         periods = {(r['start_date'], r['end_date']) for r in selected}
         # AccountingBasis excludes invalid source rows from its graph. They
         # cannot become apparent "no conflicts" when B inspects local history.
-        bad = [r['canonical_id'] for r in matching_rows(engine, 'history', mapping)
-               if (r['start_date'], r['end_date']) in periods
-               and (r.get('quality_status') != 'available' or r.get('analytic_value') is None)]
+        bad_rows = [r for r in matching_rows(engine, 'history', mapping)
+                    if (r['start_date'], r['end_date']) in periods
+                    and (r.get('quality_status') != 'available' or r.get('analytic_value') is None)]
+        superseded = []
+        if bad_rows and self.settings.get('restricted_context_action') == 'ignore_when_operands_valid':
+            rank = lambda r: (r.get('filing_date') or '', r.get('filing_version') or 0)
+            newest = {}
+            for r in selected:
+                key = (r['start_date'], r['end_date'])
+                newest[key] = max(newest.get(key, ('', 0)), rank(r))
+            superseded = [r for r in bad_rows if rank(r) <= newest[(r['start_date'], r['end_date'])]]
+            bad_rows = [r for r in bad_rows if r not in superseded]
+        bad = [r['canonical_id'] for r in bad_rows]
         if bad:
             return reasons, evidence | {'continuity_not_applied': 'restricted_overlapping_context',
                                         'restricted_context_origins': sorted(bad)}
@@ -214,7 +228,8 @@ class ComparabilityPolicy:
             'notes_status': 'not_consulted_outside_explicit_catalog_scope',
             'positive_evidence_of_continuity': False,
             **({'waived_non_operand_revisions': waived_revisions} if waived_revisions else {}),
-            **({'waived_operand_revisions_all_operands_postdate': waived_operand_revisions} if waived_operand_revisions else {})}
+            **({'waived_operand_revisions_all_operands_postdate': waived_operand_revisions} if waived_operand_revisions else {}),
+            **({'superseded_restricted_context_origins': sorted(r['canonical_id'] for r in superseded)} if superseded else {})}
         return set(), evidence | {'strict_status': evidence['status'],
             'status': 'continuity_assumed_experimental', 'compatibility': 'assumed_not_proven',
             'unselected_period_reconciliations': unused_reconciliations,
@@ -311,6 +326,10 @@ def result_metadata(cell, engine):
             warnings.add('non_operand_comparative_revision_continuity_assumed')
         if node.get('continuity_assumption', {}).get('waived_operand_revisions_all_operands_postdate'):
             warnings.add('operands_postdate_restatement')
+        if node.get('continuity_assumption', {}).get('superseded_restricted_context_origins'):
+            warnings.add('restricted_context_superseded')
+        if node.get('scope_assumption', {}).get('hypothesis') == 'prior_year_balance_individual_scope':
+            warnings.add('prior_year_balance_individual_scope')
         if node.get('rejected_hypothetical_alternatives'):
             warnings.add('hypothetical_route_contradicted_by_valid_reported_window')
         if node.get('scope_assumption', {}).get('hypothesis') == 'scope_operand_individual_equivalent':

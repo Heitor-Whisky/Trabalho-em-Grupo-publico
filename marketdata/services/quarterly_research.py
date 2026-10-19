@@ -308,6 +308,7 @@ class QuarterlyResearch:
             return KnowledgeQuarters(rows, docs, obs, self.cfg.get("consolidated", True), self.cfg.get("tolerance_brl", "0.01"), [b["date"] for b in breaks], self.cfg.get("precision_evidence", {}), self.documentary_evidence, self.comparability_policy, allow_individual_fallback=allow_fallback, scope_policy=getattr(self,'scope_policy',None), method_invariant=self.cfg.get("method_invariant_cash_flow_totals", False))
         engine = factory(rows, docs, obs)
         end = obs["reference_date"]
+        self._scope_transition_context = (rows, docs, breaks)  # v14 prior_year_balance_after_scope_transition
         compute = lambda e: self.basic_cells(e, end, breaks)
         cells = compute(engine)
         from marketdata.analytics.deferred_knowledge import recover, record_fields
@@ -343,6 +344,47 @@ class QuarterlyResearch:
             record.update(restated_fields(record, engine))
         return output
 
+    def prior_year_individual_balance(self, engine, mapping, end, current, prior):
+        """v14 stage key prior_year_balance_after_scope_transition = "individual_hypothesis": when the consolidated balance of twelve
+        months earlier does not exist (no consolidated row of the account and window filed by the cutoff) because the company only
+        started to consolidate afterwards, the individual balance of the same period stands in for it in the average stock, labeled
+        with the hypothesis prior_year_balance_individual_scope. Returns (prior cell, average cell) or None (rule not applicable)."""
+        if self.cfg.get("prior_year_balance_after_scope_transition") != "individual_hypothesis":
+            return None
+        if engine.consolidated is not True or current.value is None or current.reasons or prior.value is not None:
+            return None
+        if "account_period_not_available_at_cutoff" not in prior.reasons:
+            return None
+        rows, docs, breaks = getattr(self, "_scope_transition_context", (None, None, None))
+        if rows is None:
+            return None
+        prior_end = quarter_end(end, -4)
+        cutoff = engine.cutoff
+        statements = set(mapping.get("statements") or [])
+        same = lambda r: (r.get("account_code") == mapping.get("code") and r.get("end_date") == prior_end
+                          and (not statements or r.get("statement_type") in statements) and r.get("filing_date") and r["filing_date"] <= cutoff)
+        if any(r.get("consolidated") is True and same(r) for r in rows) or not any(r.get("consolidated") is False and same(r) for r in rows):
+            return None
+        obs = engine.observation
+        admitted = [r for r in rows if r.get("reference_date") and r["reference_date"] <= obs["reference_date"]]
+        individual = KnowledgeQuarters(admitted, docs, obs, False, self.cfg.get("tolerance_brl", "0.01"), [b["date"] for b in breaks],
+                                       self.cfg.get("precision_evidence", {}), self.documentary_evidence, self.comparability_policy,
+                                       allow_individual_fallback=False, scope_policy=None)
+        ind = individual.quarter(mapping, prior_end)
+        if ind.value is None or ind.reasons:
+            return None
+        hypothesis = {"hypothesis": "prior_year_balance_individual_scope", "period_end": prior_end,
+                      "reason": "consolidated balance of the period not published (company consolidated only afterwards)",
+                      "not_performed": ["proof_that_individual_and_consolidated_balances_coincide_at_period"]}
+        ind_cell = Cell(ind.value, set(), set(ind.origins), set(ind.signatures), ind.formula, {**ind.calculation, "scope_assumption": hypothesis})
+        reasons = set()
+        if current.value <= 0 or ind.value <= 0:
+            reasons.add("nonpositive_stock_endpoint")
+        average = Cell(None if reasons else (current.value + ind.value) / 2, reasons, current.origins | ind.origins, current.signatures,
+                       "mean_current_and_twelve_month_earlier_stock",
+                       {"method": "mean", "inputs": [current.calculation, ind_cell.calculation], "scope_assumption": hypothesis})
+        return ind_cell, average
+
     def basic_cells(self, engine, end, breaks):
         cells = {}
         # Opt-in: growth inside the observation's own document (current column vs
@@ -364,6 +406,9 @@ class QuarterlyResearch:
             else:
                 cells[name + "_prior_year_at_current_cutoff"] = engine.quarter(m, quarter_end(end, -4))
                 cells[name + "_average"] = mean_stock(cells[name], cells[name + "_prior_year_at_current_cutoff"])
+                transition = self.prior_year_individual_balance(engine, m, end, cells[name], cells[name + "_prior_year_at_current_cutoff"])
+                if transition is not None:
+                    cells[name + "_prior_year_at_current_cutoff"], cells[name + "_average"] = transition
                 if any(quarter_end(end, -4) < b["date"] <= end for b in breaks):
                     if self.comparability_policy.settings.get('mode') != 'continuity_hypothesis':
                         cells[name + "_average"].value = None
