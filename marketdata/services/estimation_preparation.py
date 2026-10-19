@@ -608,6 +608,7 @@ def prepare_frame(panel, metadata, cfg):
     # returns: its maturity is the formation-eligible count whatever maturity_basis selects for the sample.
     if needs_formation_mask(cfg):d['formation_eligible']=pool&mature
     if via is not None:d['maturity_via_predecessor']=via
+    elif cfg.get('maturity_predecessors') and not minimum:d['maturity_via_predecessor']=False  # v14: no maturity rule, no row matures that way
     if cfg.get('prior_eligible_count'):d['prior_eligible_formations']=prior_eligible_formations(d,pool,cfg.get('maturity_predecessors'))  # v12.2
     d['exclusion_reasons']=reasons;d['primary_exclusion']=[a[0] if a else 'included' for a in reasons]
     d['included_main']=active
@@ -999,7 +1000,8 @@ def company_coverage(audit,universe,cfg):
 def auto_scenarios(cfg,labels):
     """Sensitivity scenarios implied by the new keys, unless the configuration already names them."""
     flags=cfg.get('exclusion_flags',[]);out=[]
-    if cfg.get('maturity_basis')=='formation_eligible':out.append(('maturacao_v8',{'maturity_basis':'usable_rows'}))
+    # v14: without a maturity rule (minimum_prior_usable_quarters null) the other basis changes nothing, so no scenario
+    if cfg.get('maturity_basis')=='formation_eligible' and cfg.get('minimum_prior_usable_quarters'):out.append(('maturacao_v8',{'maturity_basis':'usable_rows'}))
     if 'window_alerts' in cfg['inputs']:
         out.append(('sem_janelas_com_alerta',{'exclusion_flags':flags+[dict(column='janela_com_alerta',code='janela_com_alerta',return_dependent=True,
                     explanation='Janela de retorno com alerta de fonte ou de provento')]}))

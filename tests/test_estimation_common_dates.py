@@ -173,8 +173,11 @@ def test_maturity_basis_counts_formation_eligible_dates_without_requiring_return
     assert b2.formation_eligible.tolist() == [False, False, True, True, True, True]
     with pytest.raises(ValueError, match="maturity_basis"):
         prepare_frame(d, m, config(maturity_basis="observed"))
-    assert ep.auto_scenarios(dict(inputs={}, maturity_basis="formation_eligible"), set()) == [("maturacao_v8", {"maturity_basis": "usable_rows"})]
-    assert ep.auto_scenarios(dict(inputs={}, maturity_basis="formation_eligible"), {"maturacao_v8"}) == []
+    rule = dict(inputs={}, maturity_basis="formation_eligible", minimum_prior_usable_quarters=4)
+    assert ep.auto_scenarios(rule, set()) == [("maturacao_v8", {"maturity_basis": "usable_rows"})]
+    assert ep.auto_scenarios(rule, {"maturacao_v8"}) == []
+    # v14: without a maturity rule the other basis changes nothing, so the scenario is not generated
+    assert ep.auto_scenarios(dict(rule, minimum_prior_usable_quarters=None), set()) == []
 
 
 def test_formation_eligible_mask_never_uses_realized_returns():
@@ -504,3 +507,14 @@ def test_code_succession_window_may_exit_after_the_old_code_occurrence():
         audit, s, _ = prepare_frame(d, m, config())
         assert (audit.primary_exclusion.iloc[0] == "included") is kept
     assert s.loc[s.price_source.eq("documental_code_succession"), "return_source"].str.startswith("Documented code succession").all()
+
+
+def test_no_maturity_rule_keeps_the_predecessor_column_false():
+    """v14: minimum_prior_usable_quarters null with maturity_predecessors configured: no maturity step, and the export column
+    maturity_via_predecessor exists with every row False (nothing matures through the predecessor)."""
+    d, m = rows_and_metadata()
+    pairs = [{"company_id": "B", "predecessor": "A"}]
+    audit, sample, losses = prepare_frame(d, m, config(minimum_prior_usable_quarters=None, maturity_basis="formation_eligible", maturity_predecessors=pairs))
+    _, matured, _ = prepare_frame(d, m, config(minimum_prior_usable_quarters=2, maturity_basis="formation_eligible", maturity_predecessors=pairs))
+    assert "insufficient_prior_history" not in set(losses.step) and len(sample) > len(matured)
+    assert "maturity_via_predecessor" in sample.columns and not sample.maturity_via_predecessor.any()

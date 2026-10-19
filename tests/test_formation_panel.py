@@ -609,3 +609,30 @@ def test_minimum_history_days_accepts_a_shorter_listing_measured_on_its_own_wind
     assert on["expected_sessions"] == cal.filter(pl.col("date").is_between(date(2021, 9, 1), date(2022, 3, 30))).height
     young = yahoo_liquidity(v6_candidates(on_from=date(2022, 1, 3)), p, cal, [date(2022, 3, 31)], policy | {"minimum_history_days": 182})
     assert not young.filter(pl.col("ticker") == "AAA3")["full_history"][0]
+
+
+def test_fallback_tier_adds_rows_without_changing_a_main_choice():
+    """v14: fallback_minimum_presence / fallback_minimum_history_days apply only where no candidate passes the main rule. An ON at
+    ~92% presence does not displace a PN that passes 95%; alone, it is selected by the fallback tier (selection_tier)."""
+    p = v6_prices().filter(pl.col("provider_symbol") != "^BVSP")
+    quiet = pl.col("date").is_between(date(2021, 6, 1), date(2021, 6, 28)) & (pl.col("provider_symbol") == "AAA3.SA")
+    p = p.with_columns(pl.when(quiet).then(0).otherwise(pl.col("volume")).alias("volume"))
+    cal = market_calendar(p, 1)
+    d = [date(2022, 3, 31)]
+    keys = pl.DataFrame({"company_id": ["A"], "formation_date": d})
+    strict = {"minimum_presence": 0.95, "minimum_coverage": 1.0}
+    tiered = strict | {"fallback_minimum_presence": 0.90, "fallback_minimum_history_days": 182}
+    m = yahoo_liquidity(v6_candidates(), p, cal, d, tiered)
+    a3 = m.filter(pl.col("ticker") == "AAA3").row(0, named=True)
+    assert 0.90 <= a3["presence"] < 0.95 and not a3["liquidity_95"] and a3["liquidity_fallback"]
+    main = select_instruments(m, keys, tiered).row(0, named=True)
+    assert main["ticker"] == "AAA4" and main["selection_reason"] == "pn_fallback" and main["selection_tier"] == "main"
+    plain = select_instruments(yahoo_liquidity(v6_candidates(), p, cal, d, strict), keys, strict)
+    assert plain["ticker"][0] == "AAA4" and "selection_tier" not in plain.columns
+    alone = select_instruments(m.filter(pl.col("ticker") == "AAA3"), keys, tiered).row(0, named=True)
+    assert alone["ticker"] == "AAA3" and alone["selection_tier"] == "fallback" and alone["selection_status"] == "selected"
+    young = yahoo_liquidity(v6_candidates(on_from=date(2021, 9, 1)), v6_prices().filter(pl.col("provider_symbol") != "^BVSP"), cal, d, tiered)
+    y = select_instruments(young.filter(pl.col("ticker") == "AAA3"), keys, tiered).row(0, named=True)
+    assert y["ticker"] == "AAA3" and y["selection_tier"] == "fallback" and y["full_history"]
+    both = select_instruments(young.filter(pl.col("ticker").is_in(["AAA3", "AAA4"])), keys, tiered).row(0, named=True)
+    assert both["ticker"] == "AAA4" and both["selection_tier"] == "main"  # the young ON does not displace a PN with a full year

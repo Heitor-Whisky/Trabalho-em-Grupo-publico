@@ -495,9 +495,13 @@ def yahoo_liquidity(candidates, prices, calendar, dates, policy, volume_basis="y
     Optional v14 policy key ``minimum_history_days`` (absent by default: a full year is required): the history is also sufficient
     when the listing (effective_from) started at least that many days before the formation date; presence and coverage are then
     measured on the shorter window that the instrument has (the window is already clipped to the listing). Column ``history_days``.
+    Optional v14 fallback tier (``fallback_minimum_presence``, ``fallback_minimum_history_days``, both absent by default): columns
+    ``liquidity_fallback`` and ``full_history_fallback`` with the relaxed thresholds; ``select_instruments`` uses them only for a
+    company and date where no candidate passes the main rule, so the relaxation adds observations without changing any choice.
     """
     minimum_presence, minimum_coverage = policy.get("minimum_presence", 0.95), policy.get("minimum_coverage", 1.0)
     minimum_history_days = policy.get("minimum_history_days")
+    fallback = "fallback_minimum_presence" in policy or "fallback_minimum_history_days" in policy
     days = calendar.select("date").sort("date").with_row_index("idx").with_columns(pl.col("idx").cast(pl.Int64))
     alias = "liquidity_alias" in candidates.columns
     bars = prices.select(pl.col("provider_symbol").alias("_lsym"), "date", "adjusted_close", "close", "volume")
@@ -561,10 +565,16 @@ def yahoo_liquidity(candidates, prices, calendar, dates, policy, volume_basis="y
     rows = rows.with_columns(
         (pl.col("calculable") & pl.col("full_history") & (pl.col("presence") >= minimum_presence)
          & (pl.col("coverage_fraction") >= minimum_coverage)).fill_null(False).alias("liquidity_95"),
+        *([(pl.col("full_history") | (pl.col("history_days") >= policy.get("fallback_minimum_history_days", 366))).fill_null(False)
+           .alias("full_history_fallback")] if fallback else []),
         pl.lit(volume_basis).alias("volume_basis"),
         pl.col("effective_from").cast(pl.String).alias("occurrence_start"),
         pl.when(pl.col("valid_to").is_null()).then(pl.col("yahoo_last_bar")).otherwise(pl.col("valid_to")).cast(pl.String).alias("occurrence_end"),
         pl.col("window_start").cast(pl.String), pl.col("window_end").cast(pl.String))
+    if fallback:
+        rows = rows.with_columns(
+            (pl.col("calculable") & pl.col("full_history_fallback") & (pl.col("presence") >= policy.get("fallback_minimum_presence", minimum_presence))
+             & (pl.col("coverage_fraction") >= minimum_coverage)).fill_null(False).alias("liquidity_fallback"))
     alias_columns = [c for c in ("liquidity_alias", "liquidity_alias_from", "liquidity_alias_start", "liquidity_alias_censored") if c in rows.columns]
     return rows.drop([c for c in rows.columns if c.startswith("_")] + alias_columns).sort(["company_id", "formation_date", "ticker"])
 
@@ -581,9 +591,19 @@ def select_instruments(measures, keys, policy):
     priority (default ON, then PN classes, then units), then financial volume, presence and
     ticker. Eligible = liquidity passes at the formation date. Rows without an eligible
     candidate keep the measures of the best listed candidate, with a null identity.
+    With the v14 fallback tier (``liquidity_fallback`` in the measures), a company and date with no candidate passing the main rule
+    is judged by the relaxed rule (its liquidity_95 and full_history become the fallback ones); column ``selection_tier``
+    (main, fallback or null when nothing is selected).
     """
     priority = policy.get("class_priority", DEFAULT_CLASS_PRIORITY)
     pk = ["company_id", "formation_date"]
+    tiered = "liquidity_fallback" in measures.columns
+    if tiered:
+        main = pl.col("liquidity_95").any().over(pk)
+        measures = measures.with_columns(
+            pl.when(main).then(pl.lit("main")).otherwise(pl.lit("fallback")).alias("_tier"),
+            pl.when(main).then(pl.col("liquidity_95")).otherwise(pl.col("liquidity_fallback")).alias("liquidity_95"),
+            pl.when(main).then(pl.col("full_history")).otherwise(pl.col("full_history_fallback")).alias("full_history"))
     m = measures.with_columns(pl.col("share_class").map_elements(lambda c: _class_rank(c, priority), return_dtype=pl.Int64).alias("class_rank"),
                               (~pl.col("liquidity_95")).alias("_not_eligible"), (-pl.col("mean_daily_volume").fill_null(-1.0)).alias("_volume"),
                               (-pl.col("presence").fill_null(-1.0)).alias("_presence"))
@@ -610,6 +630,9 @@ def select_instruments(measures, keys, policy):
     extras = ["share_class", "class_rank", "predecessor_ticker", "selection_reason", "candidate_count", "eligible_count", "best_other_class_ticker",
               "best_other_class_volume_ratio", "volume_basis", "yahoo_first_bar", "yahoo_last_bar", "candidate_ticker", "candidate_share_class",
               "candidate_provider_symbol"]
+    if tiered:
+        chosen = chosen.with_columns(pl.when(pl.col("liquidity_95")).then(pl.col("_tier")).otherwise(None).alias("selection_tier"))
+        extras = extras + ["selection_tier"]
     out = keys.select(KEY).join(chosen.select(KEY + [c for c in MARKET_TYPES if c != "selection_status"] + ["selection_status"] + extras), on=KEY, how="left")
     out = out.with_columns(pl.col("selection_reason").fill_null("no_listed_candidate"), pl.col("selection_status").fill_null("unavailable"),
                            pl.col("candidate_count").fill_null(0), pl.col("eligible_count").fill_null(0))
@@ -927,6 +950,7 @@ def execute(config_path):
                **({"selection_reason": merged.group_by("selection_reason").len().sort("len", descending=True).to_dicts(),
                    "selected_share_class": merged.filter(pl.col("selection_status") == "selected").group_by("share_class").len().sort("share_class").to_dicts(),
                    "candidates_without_yahoo_series": missing.height} if policy else {}),
+               **({"selection_tier": merged.group_by("selection_tier").len().sort("selection_tier").to_dicts()} if "selection_tier" in merged.columns else {}),
                **({"supplementary_symbols": supplementary["provider_symbol"].n_unique(),
                    "selected_rows_by_price_source": merged.filter(pl.col("selection_status") == "selected").group_by("entry_price_source_3m").len().sort("entry_price_source_3m").to_dicts(),
                    "observed_returns_by_price_source": merged.filter(pl.col("return_status_3m") == "observed").group_by("entry_price_source_3m").len().sort("entry_price_source_3m").to_dicts()}
