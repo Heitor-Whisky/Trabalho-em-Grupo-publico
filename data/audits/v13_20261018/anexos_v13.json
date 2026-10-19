@@ -9,11 +9,12 @@
   },
   "regras_de_controle": {
     "brasilagro": 3,
+    "brasilagro_restritas": 2,
     "petro_janelas": {
       "109704": 4,
       "119487": 4
     },
-    "regras": 11
+    "regras": 13
   },
   "controles": {
     "documentos_recalculados": 19,
@@ -24,9 +25,9 @@
     "por_causa": {
       "balanco_codigo_vigente": 8,
       "consequencia:balanco_codigo_vigente": 8,
-      "consequencia:regra_v13": 34,
+      "consequencia:regra_v13": 32,
       "mantido_v8_so_aviso": 2,
-      "regra_v13": 11
+      "regra_v13": 13
     },
     "por_companhia": {
       "BR_CVM_019909": 2,
@@ -36,7 +37,7 @@
       "BR_CVM_025763": 6,
       "BR_CVM_025780": 40
     },
-    "sha256": "a6c5498ef04fab2a26685c6ce1e0c8f8fb7deb3e87cb6292043e3d94f3a81565"
+    "sha256": "b6fa5f7a9fb835ecc2769656962d88a3d53ee7cdae1d904eb89f298719d1fc30"
   },
   "dfc_excluidos": [
     {
@@ -103,8 +104,8 @@
   },
   "insumos": {
     "data\\audits\\v13_20261018\\documentary_metadata_v5.json": "d899f05123cbccc2ff1ae65b60324cc9ce1e320fc2da477c3b9118e6bc691b01",
-    "data\\audits\\v13_20261018\\documentary_control_rules_v5.json": "dcaf148f700db0b54073583fcf4bdef8f8e8e066becb01a6602e75ee6ca7a8eb",
-    "data\\audits\\v13_20261018\\account_controls_reviewed_v9.parquet": "a6c5498ef04fab2a26685c6ce1e0c8f8fb7deb3e87cb6292043e3d94f3a81565",
+    "data\\audits\\v13_20261018\\documentary_control_rules_v5.json": "46b28518ae511e733fe37501492e8f2a78d3e5539a067b2168cc2f09f7b2aa7b",
+    "data\\audits\\v13_20261018\\account_controls_reviewed_v9.parquet": "b6fa5f7a9fb835ecc2769656962d88a3d53ee7cdae1d904eb89f298719d1fc30",
     "data\\audits\\v13_20261018\\policy_B_v13.json": "a1acfb4383ece56549dd53b2ebb5dfd12f6396af756c8507c06db678bff08805"
   },
   "chaves_das_etapas": {

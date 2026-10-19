@@ -1,0 +1,205 @@
+{
+ "A_contra_A0": true,
+ "esperados_ok": [
+  [
+   "Allpark: DFC direto no DFP e indireto nos ITRs",
+   298742000,
+   true,
+   [
+    "2022-03-31"
+   ]
+  ],
+  [
+   "Allpark: DFC direto no DFP e indireto nos ITRs",
+   328876000,
+   true,
+   [
+    "2022-06-30"
+   ]
+  ],
+  [
+   "Allpark: DFC direto no DFP e indireto nos ITRs",
+   355207000,
+   true,
+   [
+    "2022-09-30"
+   ]
+  ],
+  [
+   "Allpark: DFC direto no DFP e indireto nos ITRs",
+   418381000,
+   true,
+   [
+    "2023-03-31"
+   ]
+  ],
+  [
+   "Allpark: DFC direto no DFP e indireto nos ITRs",
+   434541000,
+   true,
+   [
+    "2023-06-30"
+   ]
+  ],
+  [
+   "Allpark: DFC direto no DFP e indireto nos ITRs",
+   443101000,
+   true,
+   [
+    "2023-09-30"
+   ]
+  ],
+  [
+   "Allpark: DFC direto no DFP e indireto nos ITRs",
+   418423000,
+   true,
+   [
+    "2024-03-31"
+   ]
+  ],
+  [
+   "Allpark: DFC direto no DFP e indireto nos ITRs",
+   427565000,
+   true,
+   [
+    "2025-03-31"
+   ]
+  ],
+  [
+   "Allpark: DFC direto no DFP e indireto nos ITRs",
+   556060000,
+   true,
+   [
+    "2026-03-31"
+   ]
+  ],
+  [
+   "Auren: DFC direto no DFP consolidado",
+   -225859000,
+   true,
+   [
+    "2023-03-31"
+   ]
+  ],
+  [
+   "Auren: DFC direto no DFP consolidado",
+   1416067000,
+   true,
+   [
+    "2023-06-30"
+   ]
+  ],
+  [
+   "Auren: DFC direto no DFP consolidado",
+   2721557000,
+   true,
+   [
+    "2023-09-30"
+   ]
+  ],
+  [
+   "Engie 12/2023: operando reapresentado anterior aos usados (waiver)",
+   4361421000,
+   true,
+   [
+    "2023-09-30"
+   ]
+  ],
+  [
+   "Santos Brasil 12/2023: waiver",
+   414819000,
+   true,
+   [
+    "2023-09-30"
+   ]
+  ],
+  [
+   "BrasilAgro 06/2023: sinal do IR/CS no ITR 115809",
+   56939000,
+   true,
+   [
+    "2023-03-31"
+   ]
+  ],
+  [
+   "Jalles 03/2022: início das janelas anuais",
+   346102000,
+   true,
+   [
+    "2021-12-31"
+   ]
+  ],
+  [
+   "PetroRecôncavo 09 e 12/2022: 3.09 marcador zero",
+   628092000,
+   true,
+   [
+    "2022-06-30"
+   ]
+  ],
+  [
+   "PetroRecôncavo 09 e 12/2022: 3.09 marcador zero",
+   817049000,
+   true,
+   [
+    "2022-09-30"
+   ]
+  ],
+  [
+   "Fleury: equação do balanço pelo código vigente",
+   9158523500,
+   true,
+   [
+    "2023-09-30"
+   ]
+  ],
+  [
+   "Vittia: equação do balanço pelo código vigente",
+   939842000,
+   true,
+   [
+    "2023-09-30"
+   ]
+  ],
+  [
+   "Camil 06/2025: fim da janela comparativa do DFP 147180",
+   0.09007322629767844,
+   true,
+   [
+    "2025-02-28"
+   ]
+  ]
+ ],
+ "pit": {
+  "celulas_diferentes": 4527,
+  "outra": 0,
+  "por_causa": {
+   "politica": 3284,
+   "waiver": 485,
+   "invariancia_dfc": 276,
+   "metadados_v5": 201,
+   "controles_v9": 183,
+   "waiver_rota_exposta": 41,
+   "waiver+invariancia_dfc": 25,
+   "metadados_v5+waiver": 16,
+   "controles_v9+waiver": 14,
+   "ano_anterior:controles_v9": 2
+  }
+ },
+ "restated": {
+  "celulas_diferentes": 4330,
+  "outra": 0,
+  "por_causa": {
+   "politica": 3598,
+   "invariancia_dfc": 246,
+   "metadados_v5+waiver": 175,
+   "controles_v9": 144,
+   "metadados_v5": 108,
+   "waiver+invariancia_dfc": 38,
+   "controles_v9+waiver": 10,
+   "derivada:controles_v9": 5,
+   "derivada:controles_v9+waiver": 4,
+   "ano_anterior:controles_v9": 2
+  }
+ }
+}

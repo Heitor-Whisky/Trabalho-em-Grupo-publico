@@ -18,7 +18,8 @@ Passo "anexos" (correções necessárias):
 - regras de controle v5 (documentary_control_rules_v5.json) = v4 + correções de valor:
   - BrasilAgro, ITR 115809 v2 (2022-03-31), consolidado, janela 2021-07-01 a 2022-03-31: o IR/CS (3.08) veio com o sinal trocado
     (+126.403 mil); corrigidos 3.08 = -126.403 mil e 3.09 = 3.11 = 488.989 mil, como a própria companhia republicou no comparativo do
-    ITR 126049 (2023-03-31, recebido em 2023-05-09: data da evidência; o individual do mesmo ITR já dava 488.989 mil);
+    ITR 126049 (2023-03-31, recebido em 2023-05-09: data da evidência; o individual do mesmo ITR já dava 488.989 mil); as linhas de
+    atribuição da mesma janela (3.11.01 = 0 e 3.11.02 = todo o lucro, marcador trocado) ficam restritas por regra, como estavam;
   - PetroRecôncavo, ITRs 109704 (2021-09-30) e 119487 (2022-06-30): 3.09 informado como zero (marcador) com 3.11 = 3.07 + 3.08 e
     3.10 = 0 no mesmo documento; corrigido 3.09 = 3.07 + 3.08 (evidência do próprio documento, data de recebimento);
 - controles v9 (account_controls_reviewed_v8 com linhas substituídas): os documentos dessas regras e os documentos com linhas
@@ -209,6 +210,23 @@ def control_rules():
             "Sinal do IR/CS trocado no consolidado do ITR 115809 (janela 2021-07-01 a 2022-03-31): 3.08 = +126.403 mil levava 3.09 e 3.11 a 741.795 mil. A companhia republicou a janela no comparativo do ITR 126049 (2023-03-31) com 3.08 = -126.403 mil e 3.09 = 3.11 = 488.989 mil (= 3.07 615.392 - 126.403); o lucro individual do próprio ITR 115809 é 488.989 mil. Valor corrigido pelo comparativo republicado.",
             f"itr_cia_aberta_DRE_con_2023.csv, ITR BR_CVM_020036|ITR|2023-03-31|1|126049, coluna PENÚLTIMO 2021-07-01..2022-03-31, conta {code} = {good[code]['analytic_value']:.0f} (linha {good[code]['source_row']})",
             "2023-05-09", good[code], "source_value_inconsistency"))
+    # BrasilAgro, same window: the attribution lines are a placeholder swap (owners 3.11.01 = 0 and non-controlling 3.11.02 = the whole
+    # profit, with no material non-controlling interest; the parent's own profit in the same ITR is 488,989 thousand). With 3.11
+    # corrected they would pass the attribution equation; they stay restricted, as in the v8 controls.
+    att = [r for r in P12.released([BRASILAGRO]) for r in r.filter((pl.col("document_id").cast(pl.String) == "115809") & pl.col("consolidated")
+           & pl.col("account_code").is_in(["3.11.01", "3.11.02"]) & (pl.col("start_date") == "2021-07-01") & (pl.col("end_date") == "2022-03-31")
+           & pl.col("equity_column").is_null()).iter_rows(named=True)]
+    att = {r["account_code"]: r for r in att}
+    if sorted(att) != ["3.11.01", "3.11.02"] or att["3.11.01"]["analytic_value"] != 0 or att["3.11.02"]["analytic_value"] != expected["3.11"]:
+        raise ValueError("BrasilAgro: linhas de atribuição diferentes das esperadas")
+    for code, r in sorted(att.items()):
+        rule = control_rule(
+            r, 0, f"V13-BRASILAGRO-115809-{code}-restrita",
+            "Atribuição do lucro do consolidado do ITR 115809 com marcador trocado: controladores (3.11.01) = 0 e não controladores (3.11.02) = todo o lucro, sem participação de não controladores relevante (o lucro individual do mesmo ITR é 488.989 mil). Com o 3.11 corrigido, as duas linhas passariam na equação de atribuição; ficam restritas, como nos controles v8.",
+            f"{r['source_csv']}, {bad['3.11']['document_key']}, janela 2021-07-01..2022-03-31: 3.11.01 = 0, 3.11.02 = {att['3.11.02']['analytic_value']:.0f}; individual 3.11 = {ind['3.11']['analytic_value']:.0f}",
+            "2023-05-09", r, "source_value_inconsistency")
+        rule.pop("corrected_value")
+        rules.append(rule | {"action": "restrict"})
     # PetroRecôncavo: 3.09 reported as zero while 3.11 = 3.07 + 3.08 and 3.10 = 0 in the same document
     petro = {}
     for doc in ("109704", "119487"):
@@ -235,7 +253,7 @@ def control_rules():
     CATALOG_V5.write_text(json.dumps(catalog, ensure_ascii=False, indent=1), encoding="utf8")
     from marketdata.services.accounting_controls import AccountingControls
     AccountingControls(catalog)
-    return catalog, rules, {"brasilagro": 3, "petro_janelas": {d: len(k) for d, k in petro.items()}, "regras": len(rules)}
+    return catalog, rules, {"brasilagro": 3, "brasilagro_restritas": 2, "petro_janelas": {d: len(k) for d, k in petro.items()}, "regras": len(rules)}
 
 
 def controls_v9(catalog, new_rules, basic_cfg, run):
