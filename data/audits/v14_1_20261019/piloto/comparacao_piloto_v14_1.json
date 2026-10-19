@@ -1,0 +1,54 @@
+{
+ "A_contra_A0_pit": {
+  "so_em_pit_A0": [],
+  "so_em_pit_A": [],
+  "diferentes": [],
+  "iguais": true,
+  "tabelas": 118
+ },
+ "pit": {
+  "celulas_diferentes": 9,
+  "outra": 0,
+  "por_causa": {
+   "documento_mesma_referencia": 5,
+   "derivada:documento_mesma_referencia": 4
+  },
+  "por_variavel_e_sentido": {
+   "cfo_assets_ttm|na_para_valor": 1,
+   "cfo_quarter|na_para_valor": 1,
+   "cfo_ttm|na_para_valor": 1,
+   "cfo_ttm_yoy|na_para_valor": 1,
+   "fcf|na_para_valor": 1,
+   "fcf_quarter|na_para_valor": 1,
+   "fcf_ttm|na_para_valor": 1,
+   "round7__cfo_quarter|na_para_valor": 1,
+   "round7__cfo_ttm|na_para_valor": 1
+  },
+  "nucleo_por_companhia": {
+   "BR_CVM_022799|cfo_assets_ttm|na_para_valor": 1,
+   "BR_CVM_022799|cfo_ttm|na_para_valor": 1
+  }
+ },
+ "esperados": [
+  {
+   "caso": "Sinqia 12/2021: FCO do DFP 112710 (mesma referência, recebido em 2022-03-18)",
+   "company_id": "BR_CVM_022799",
+   "variable": "cfo_ttm",
+   "esperado": 50115000,
+   "datas_B": [
+    "2021-12-31"
+   ],
+   "A_nessas_datas": [
+    null
+   ],
+   "ok": true
+  }
+ ],
+ "sinqia_disponibilidade": [
+  {
+   "value": 50115000.0,
+   "result_available_from": "2022-03-18",
+   "knowledge_date": "2022-03-17"
+  }
+ ]
+}

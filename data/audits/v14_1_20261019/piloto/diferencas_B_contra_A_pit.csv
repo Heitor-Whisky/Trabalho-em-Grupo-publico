@@ -1,0 +1,10 @@
+company_id,reference_date,a,b,variable,sentido,causa
+BR_CVM_022799,2021-12-31,,0.05296141103613719,cfo_assets_ttm,na_para_valor,derivada:documento_mesma_referencia
+BR_CVM_022799,2021-12-31,,34888000.0,cfo_quarter,na_para_valor,documento_mesma_referencia
+BR_CVM_022799,2021-12-31,,50115000.0,cfo_ttm,na_para_valor,documento_mesma_referencia
+BR_CVM_022799,2021-12-31,,0.6859545836837678,cfo_ttm_yoy,na_para_valor,documento_mesma_referencia
+BR_CVM_022799,2021-12-31,,33653000.0,fcf,na_para_valor,derivada:documento_mesma_referencia
+BR_CVM_022799,2021-12-31,,30741000.0,fcf_quarter,na_para_valor,derivada:documento_mesma_referencia
+BR_CVM_022799,2021-12-31,,33653000.0,fcf_ttm,na_para_valor,derivada:documento_mesma_referencia
+BR_CVM_022799,2021-12-31,,34888000.0,round7__cfo_quarter,na_para_valor,documento_mesma_referencia
+BR_CVM_022799,2021-12-31,,50115000.0,round7__cfo_ttm,na_para_valor,documento_mesma_referencia
