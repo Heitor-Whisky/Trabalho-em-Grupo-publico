@@ -1,0 +1,28 @@
+{
+ "A_contra_A0": true,
+ "esperados_ok": [
+  [
+   "Sinqia 12/2021: FCO do DFP 112710 (mesma referência, recebido em 2022-03-18)",
+   50115000,
+   true,
+   [
+    "2021-12-31"
+   ]
+  ]
+ ],
+ "pit": {
+  "celulas_diferentes": 9,
+  "outra": 0,
+  "por_causa": {
+   "documento_mesma_referencia": 5,
+   "derivada:documento_mesma_referencia": 4
+  }
+ },
+ "sinqia": [
+  {
+   "value": 50115000.0,
+   "result_available_from": "2022-03-18",
+   "knowledge_date": "2022-03-17"
+  }
+ ]
+}

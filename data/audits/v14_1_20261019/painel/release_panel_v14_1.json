@@ -1,0 +1,56 @@
+{
+  "release": "v14.1",
+  "output": "../../../exports/v14_1_20261019",
+  "previous_delivery": "../../../exports/v14_20261019",
+  "previous_gap_cells": "../../v14_20261019/pit/lacunas_final/celulas.parquet",
+  "expected_previous": {
+    "rows": 19211,
+    "companies": 428
+  },
+  "runs": {
+    "pit": "../pit/reintegrado",
+    "restated": "../restated/reintegrado",
+    "pit_gaps": "../pit/lacunas_final",
+    "restated_gaps": "../restated/lacunas",
+    "icpc09": "../icpc09/regeneracao"
+  },
+  "documents": "../../v12_20261016/documents_v12.parquet",
+  "selection": "../../../research/round17/selecao_v12.parquet",
+  "universe": "../../../research/round17/universo_v12.parquet",
+  "new_flag": "new_v12",
+  "allowed_changes": {
+    "BR_CVM_008427": "v14.1 (comparador v14.1 × v14, causas lidas das trilhas): documento_mesma_referencia",
+    "BR_CVM_022799": "v14.1 (comparador v14.1 × v14, causas lidas das trilhas): documento_mesma_referencia"
+  },
+  "labels": {
+    "previous": "v14",
+    "current": "v14.1",
+    "previous_text": "v14",
+    "current_text": "v14.1",
+    "new_group": "nova_v12",
+    "previous_group": "428_v14"
+  },
+  "workbook": "../../../PAINEL_FUNDAMENTOS_MESTRADO_v14_1.xlsx",
+  "companies_sheet": "empresas_v14_1.parquet",
+  "guide": {
+    "assunto": "O que muda na v14.1",
+    "orientacao": "O painel v14 com a regra uniforme da auditoria independente de 19/10/2026: um documento posterior da mesma referência, recebido depois do documento fixado da observação, supre uma conta ausente dele, com a data de recebimento real (Sinqia, FCO de 2021). Cada célula alterada tem a causa lida na trilha. {rows} observações, {companies} companhias."
+  },
+  "allowed_columns": {},
+  "renamed_keys": [],
+  "csv_outputs": {
+    "parquet_only": [
+      "painel_reapresentado"
+    ]
+  },
+  "quality_gate": {
+    "accounts": "../../v12_20261016/current_candidate_accounts_v12.parquet",
+    "controls": "../../v13_20261018/account_controls_reviewed_v9.parquet",
+    "require_ok": [
+      "chaves_painel",
+      "dicionario_painel",
+      "escala_suspeita"
+    ],
+    "scale_explanations": "../../v12_20261016/escala/explicacao_escala_suspeita_v12.csv"
+  }
+}
