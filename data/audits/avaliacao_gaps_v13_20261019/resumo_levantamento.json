@@ -1,0 +1,34 @@
+{
+  "base": {
+    "linhas": 9368,
+    "excluidas": 8931
+  },
+  "um_motivo_so": {
+    "mixed_scope_feature": 3,
+    "feature_not_known_at_signal": 192,
+    "endpoint_not_observed": 54,
+    "insufficient_prior_history": 1267,
+    "fora_do_periodo_confiavel_da_companhia": 1
+  },
+  "familias": {
+    "liquidez+retorno": 5649,
+    "maturacao": 1267,
+    "feature+liquidez+retorno": 870,
+    "feature": 793,
+    "retorno": 219,
+    "maturacao+retorno": 57,
+    "liquidez+periodo+retorno": 36,
+    "feature+retorno": 27,
+    "feature+liquidez+periodo+retorno": 8,
+    "periodo+retorno": 3,
+    "periodo": 1,
+    "ambiguous_reference+feature+liquidez+retorno": 1
+  },
+  "prior_eligible_dos_excluidos_por_maturacao": {
+    "0": 322,
+    "1": 314,
+    "2": 316,
+    "3": 315
+  },
+  "grupos": 38
+}

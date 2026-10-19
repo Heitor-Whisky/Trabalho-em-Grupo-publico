@@ -1,0 +1,39 @@
+grupo,linhas_ou_celulas,companhias,avaliacao,acao,regra,exemplos
+base:no_listed_candidate,1548,215,"real: antes do IPO, depois da deslistagem ou sem negócio entre intervalos",justificada; corrigir fim de cobertura 2025-12-30,"instrument_candidates.normalize_candidates (coverage_end, listed_tolerance_days)",YARA BRASIL FERTILIZANTES 2011-12-31; YARA BRASIL FERTILIZANTES 2012-03-31; BAUMER S.A. 2011-12-31; BAUMER S.A. 2012-03-31
+base:liquidity_below_threshold,4019,171,presença real pela B3 (sem artefato do Yahoo),"decisão do pesquisador: presença 0,90",estimation_preparation.py:516; formation_panel.yahoo_liquidity,PANATLANTICA S.A. 2011-06-30; PANATLANTICA S.A. 2011-09-30; PANATLANTICA S.A. 2011-12-31; PANATLANTICA S.A. 2012-03-31
+base:liquidity_history_incomplete,948,226,IPOs com menos de 12 meses; parte líquida na janela disponível,decisão: 6 meses; corrigir rótulo e censura de 2011,formation_panel.yahoo_liquidity (full_history); estimation_preparation.py:565,YARA BRASIL FERTILIZANTES 2011-09-30; BARDELLA S.A. INDUSTRIAS MEC 2013-06-30; BARDELLA S.A. INDUSTRIAS MEC 2013-09-30; BARDELLA S.A. INDUSTRIAS MEC 2013-12-31
+base:insufficient_prior_history,1267,337,regra de desenho (4 formações elegíveis anteriores),decisão: fora da principal (cenário),estimation_preparation.py:585-602,BIOMA EDUCAÇÃO S.A. 2022-09-30; BARDELLA S.A. INDUSTRIAS MEC 2020-09-30; BARDELLA S.A. INDUSTRIAS MEC 2020-12-31; BARDELLA S.A. INDUSTRIAS MEC 2021-03-31
+base:missing_or_invalid_feature,586,199,"sobretudo ativo do ano anterior ausente (2011 T1-T3, sem ITR de 2010; troca de escopo)",justificada; parte pela hipótese de escopo,quarterly_research.py:365 (assets t-4); scope_policy_v12,BRASMOTOR SA 2011-06-30; BRASMOTOR SA 2011-09-30; BRASMOTOR SA 2011-12-31; CAMBUCI S.A. 2011-06-30
+base:feature_not_known_at_signal,193,75,ROA conhecido depois da formação (versão 1 do documento só nos metadados da CVM),justificada,estimation_preparation.py:437-441,BRASKEM S.A. 2024-06-30; FRASLE MOBILITY S.A. 2012-06-30; FRASLE MOBILITY S.A. 2012-12-31; Grupo Casas Bahia S.A. 2016-09-30
+base:endpoint_not_observed,82,50,ponta sem negócio no Yahoo nem na B3 no pregão,mantida; cenário com tolerância,formation_panel.build_returns; estimation_preparation.py:574,BARDELLA S.A. INDUSTRIAS MEC 2021-09-30; CESP - CIA ENERGETICA DE SAO 2014-12-31; REDE ENERGIA PARTICIPAÇÕES S 2018-06-30; REDE ENERGIA PARTICIPAÇÕES S 2018-09-30
+base:return_suspended,95,54,"eventos sem ajuste confiável (E10, E17c, E08)",justificada,inputs.return_corrections,TAURUS ARMAS S.A. 2015-06-30; IGB ELETRONICA S.A - EM RECU 2020-09-30; IGB ELETRONICA S.A - EM RECU 2023-03-31; JOAO FORTES ENGENHARIA S.A.  2024-03-31
+base:instrument_or_return_unavailable,125,79,fecho ausente na ponta (deslistagem) ou quebra de ajuste na série B3,deslistagem justificada; quebras: corrigir eventos com evidência,formation_panel.build_returns (adjustment_break_in_window),CESP - CIA ENERGETICA DE SAO 2021-12-31; SOUZA CRUZ SA 2015-09-30; CONFAB INDUSTRIAL SA 2012-03-31; FRASLE MOBILITY S.A. 2011-09-30
+base:fora_do_periodo_confiavel_da_companhia,48,3,"identidade do emissor (Smiles, PRIO Forte, Atom/Fictor)",justificada,company_periods,FICTOR ALIMENTOS S.A. 2011-06-30; FICTOR ALIMENTOS S.A. 2011-09-30; FICTOR ALIMENTOS S.A. 2011-12-31; FICTOR ALIMENTOS S.A. 2012-03-31
+base:ambiguous_reference,1,1,data de referência ambígua (lista pendente desde a v11.3),verificar,ambiguous_references,ELETROBRÁS PARTICIPAÇÕES S.A 2014-06-30
+base:mixed_scope_feature,3,2,"ROA com escopos misturados (TIM, Armac)",justificada,exclude_mixed_scope_features,"TIM S.A. 2022-09-30; TIM S.A. 2022-12-31; ARMAC LOCAÇÃO, LOGÍSTICA E S 2023-09-30"
+formacao:presenca_0_90_a_0_95,229,72,presença real entre 90% e 95%,"decisão: limite 0,90",instrument_policy.minimum_presence,BIOMA EDUCAÇÃO S.A. 2022-03-31; BIOMA EDUCAÇÃO S.A. 2022-06-30; BIOMA EDUCAÇÃO S.A. 2022-12-31; BIOMA EDUCAÇÃO S.A. 2023-03-31
+formacao:historico_incompleto_liquido,355,98,IPO líquido na janela disponível,decisão: 6 meses,full_history,BAUMER S.A. 2012-12-31; TREVISA INVESTIMENTOS S.A. 2011-12-31; FICTOR ALIMENTOS S.A. 2017-03-31; FICTOR ALIMENTOS S.A. 2017-06-30
+formacao:JSL_sem_cobertura_yahoo,44,1,erro: JSLG3.SA só começa em 2020-09; JSLG3.B3 existe e não foi ligada,correção (série B3),inputs.supplementary_prices,JSL S.A. 2011-09-30; JSL S.A. 2011-12-31; JSL S.A. 2012-03-31; JSL S.A. 2012-06-30
+formacao:quebra_de_ajuste_serie_b3,62,32,eventos não registrados na série B3 (JBS e outros),correção com evidência dos eventos,series_b3 (eventos),FRASLE MOBILITY S.A. 2011-09-30; FRASLE MOBILITY S.A. 2011-12-31; FRASLE MOBILITY S.A. 2012-03-31; FRASLE MOBILITY S.A. 2012-09-30
+mercado:bm_nulo,759,64,PL <= 0 (convenção Fama-French) ou valor de mercado ausente,justificada salvo correções da série B3,market_signals,BRASKEM S.A. 2020-06-30; BRASKEM S.A. 2020-09-30; BRASKEM S.A. 2020-12-31; BRASKEM S.A. 2021-03-31
+mercado:mom_12_1_nulo,461,98,série B3 com quebra ou janela corrigida restrita,justificada salvo correções da série B3,market_signals,CIA ENERGETICA DE MINAS GERA 2014-06-30; CIA ENERGETICA DE MINAS GERA 2014-12-31; CIA ENERGETICA DE MINAS GERA 2018-12-31; CIA ENERGETICA DE MINAS GERA 2022-06-30
+mercado:beta_capm_nulo,67,36,menos de 24 meses (antecessoras não emendadas),justificada salvo correções da série B3,market_signals,IGUATEMI S.A. 2019-03-31; IGUATEMI S.A. 2019-06-30; IGUATEMI S.A. 2019-09-30; IGUATEMI S.A. 2019-12-31
+mercado:market_value_nulo,41,14,capitalização documental ausente,justificada salvo correções da série B3,market_signals,IGB ELETRONICA S.A - EM RECU 2016-03-31; IGB ELETRONICA S.A - EM RECU 2016-06-30; IGB ELETRONICA S.A - EM RECU 2016-12-31; IGB ELETRONICA S.A - EM RECU 2017-03-31
+painel:net_income_total_ttm:source_document_absent,69,,ver relatório,"",gap_diagnostics.CAUSES,""
+painel:net_income_total_ttm:source_window_never_published,34,,ver relatório,"",gap_diagnostics.CAUSES,""
+painel:net_income_total_ttm:route_disagreement,28,,ver relatório,"",gap_diagnostics.CAUSES,""
+painel:net_income_total_ttm:basis_context_unwaived,15,,ver relatório,"",gap_diagnostics.CAUSES,""
+painel:net_income_total_ttm:source_value_null_or_conflict,10,,ver relatório,"",gap_diagnostics.CAUSES,""
+painel:net_income_total_ttm:source_refiled_after_cutoff,8,,ver relatório,"",gap_diagnostics.CAUSES,""
+painel:net_income_total_ttm:basis_operand_restated,5,,ver relatório,"",gap_diagnostics.CAUSES,""
+painel:net_income_total_ttm:documentary_restriction_reviewed,3,,ver relatório,"",gap_diagnostics.CAUSES,""
+painel:cfo_ttm:source_document_absent,65,,ver relatório,"",gap_diagnostics.CAUSES,""
+painel:cfo_ttm:basis_context_unwaived,49,,ver relatório,"",gap_diagnostics.CAUSES,""
+painel:cfo_ttm:source_window_never_published,38,,ver relatório,"",gap_diagnostics.CAUSES,""
+painel:cfo_ttm:basis_operand_restated,32,,ver relatório,"",gap_diagnostics.CAUSES,""
+painel:cfo_ttm:account_label_not_verified,10,,ver relatório,"",gap_diagnostics.CAUSES,""
+painel:cfo_ttm:source_refiled_after_cutoff,7,,ver relatório,"",gap_diagnostics.CAUSES,""
+painel:cfo_ttm:documentary_restriction_reviewed,3,,ver relatório,"",gap_diagnostics.CAUSES,""
+painel:cfo_ttm:source_value_null_or_conflict,2,,ver relatório,"",gap_diagnostics.CAUSES,""
+painel:zero_marcador_ativo_ano_anterior,36,,erro: ativo comparativo zero,correção (restrição do zero),accounting_controls,""
+painel:zero_marcador_receita_comparativa,60,,erro: receita comparativa zero com receita original não nula,correção (restrição do zero),accounting_controls,""

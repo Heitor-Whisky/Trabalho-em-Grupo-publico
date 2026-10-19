@@ -1,0 +1,24 @@
+step,explanation,removed,remaining,companies
+outside_reference_period,Referência contábil fora do período configurado,0,18299,427
+invalid_signal_date,Data do sinal ausente ou anterior à referência,0,18299,427
+ambiguous_reference,Data contábil ambígua identificada na auditoria,1,18298,427
+fora_do_periodo_confiavel_da_companhia,Data de formação ou janela de retorno fora do período confiável da companhia,48,18250,427
+repeated_investment_window,Mesma janela de retorno: mantida referência contábil mais recente,0,18250,427
+another_signal_in_quarter,Mais de um sinal no trimestre: mantida divulgação mais recente,0,18250,427
+stale_statement,Demonstração ultrapassa a defasagem máxima configurada,0,18250,427
+no_listed_candidate,Nenhum instrumento listado elegível na data (a linhagem da companhia não tem candidato válido); não é data de liquidez inválida,1548,16702,422
+invalid_liquidity_timing,Data final da janela de liquidez ausente ou não anterior ao sinal,0,16702,422
+no_provider_price_series,Instrumento sem série de preços no provedor na data (instrumento indisponível; não é ausência de negócios),4,16698,422
+liquidity_history_incomplete,Janela de liquidez incompleta (histórico do instrumento menor que a janela exigida),948,15750,414
+liquidity_below_threshold,"Presença ou cobertura de liquidez abaixo do mínimo, ou desconhecida",4019,11731,352
+return_suspended,Retorno da janela suspenso na revisão (evento sem ajuste confiável; linha mantida na auditoria),95,11636,352
+instrument_or_return_unavailable,Instrumento ou retorno tecnicamente indisponível,125,11511,351
+invalid_prices_or_dates,"Extremos inválidos, datas incompatíveis ou vínculo fora da ocorrência",1,11510,351
+endpoint_not_observed,"Negociação não observada em pelo menos um extremo, nem no provedor nem na B3 quando a formação usa endpoint_b3_trades",82,11428,350
+core_internal_gap_in_feature,Variável configurada em lacuna interna da série (causa mapeada no painel),11,11417,350
+missing_or_invalid_feature,Regressora ausente ou transformação numericamente inválida,586,10831,341
+feature_not_known_at_signal,Regressora sem comprovação de disponibilidade até o sinal,193,10638,340
+mixed_scope_feature,Regressora utilizada mistura escopos individual/consolidado,3,10635,340
+invalid_denominator,Denominador necessário não positivo ou não finito,0,10635,340
+inconsistent_feature_components,Indicador canônico diverge dos componentes da definição configurada,0,10635,340
+insufficient_prior_history,Companhia ainda sem o mínimo de observações anteriores utilizáveis,1267,9368,320
