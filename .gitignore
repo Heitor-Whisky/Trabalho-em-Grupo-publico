@@ -72,3 +72,7 @@ data/update.lock
 
 # Ferramenta de planilhas de outra sessão: dependências reinstaladas por ela, não fazem parte do projeto
 .audit_coleta_work/node_modules/
+
+# v13: insumos grandes regenerados por data/audits/v13_20261018/preparar_v13.py anexos (como os da v12)
+data/audits/v13_20261018/documentary_control_rules_v5.json
+data/audits/v13_20261018/account_controls_reviewed_v9.parquet
