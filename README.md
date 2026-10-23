@@ -9,7 +9,7 @@ A aplicação trabalha com **a cobertura efetivamente baixada**. Ter um ticker n
 
 ## Instalação e execução
 
-Python 3.12 ou superior. Ambiente de referência atualizado em 27/09/2026: Windows, Anaconda **P314 / Python 3.14.7**, Plotly 7.1.0, Streamlit 1.64.0, pandas 3.0.6, DuckDB 1.5.5 e Polars 1.44.2.
+Python 3.12 ou superior. Ambiente de referência atualizado em 23/10/2026: Windows, Anaconda **P314 / Python 3.14.7**, Polars 2.0.0, DuckDB 2.0.0, pandas 3.1.0, NumPy 2.5.4, PyArrow 26.0.0, Streamlit 1.66.1 e Plotly 7.1.0 ([registro](docs/operacao/DEPENDENCIAS_P314.md)).
 
 No PowerShell, na pasta do projeto, instale as versões registradas:
 
@@ -24,7 +24,7 @@ Se o ambiente ainda não tiver pip, execute `conda install -n P314 pip` primeiro
 
 No Windows, `abrir_interface.cmd` abre a interface no navegador. O inicializador respeita `MARKETDATA_PYTHON`, depois uma `.venv` local, e usa o P314 como padrão quando não há essas substituições. Mantenha a janela aberta durante o uso.
 
-`requirements.lock` fixa as 66 dependências de execução, testes e Yahoo do projeto. Não inclui pacotes alheios ao projeto presentes no ambiente Conda. O arquivo foi resolvido para Windows/Python 3.14.7; em outro sistema ou versão do Python, instale pelo `pyproject.toml` e valide a suíte.
+`requirements.lock` fixa as 65 dependências de execução, testes, Yahoo e coletores do projeto (gerado por `data/maintenance/dependencias_20261023/gerar_lock.py`). Não inclui pacotes alheios ao projeto presentes no ambiente Conda. O arquivo foi resolvido para Windows/Python 3.14.7; em outro sistema ou versão do Python, instale pelo `pyproject.toml` e valide a suíte.
 
 Para atualizar futuramente dentro das faixas de compatibilidade declaradas:
 

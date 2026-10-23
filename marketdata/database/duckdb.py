@@ -9,6 +9,7 @@ import polars as pl
 
 from marketdata.config import AppConfig, load_config
 from marketdata.database.views import create_all_views
+from marketdata.utils.duckdb_results import to_arrow
 
 logger = logging.getLogger(__name__)
 
@@ -43,7 +44,7 @@ class DatabaseManager:
         if len(statements) != 1 or statements[0].type.name != "SELECT":
             raise ValueError("Only a single SELECT query is allowed")
         try:
-            arrow_table = conn.execute(sql, parameters).arrow().read_all()
+            arrow_table = to_arrow(conn.sql(sql, params=parameters))  # relation: no extra copy of the rows (DuckDB 2.0)
             return pl.from_arrow(arrow_table)
         except Exception as e:
             logger.error("Error executing query: %s\nSQL: %s", e, sql)

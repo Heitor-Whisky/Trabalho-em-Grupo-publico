@@ -1,0 +1,67 @@
+{
+ "dentro_da_amostra.csv": {
+  "coef": {
+   "max_rel": 2.5269705934040563e-13,
+   "nulos_iguais": true
+  },
+  "ep": {
+   "max_rel": 2.0142628527975713e-11,
+   "nulos_iguais": true
+  },
+  "t": {
+   "max_rel": 7.089188502968697e-11,
+   "nulos_iguais": true
+  },
+  "p": {
+   "max_rel": 2.2145730196858617e-11,
+   "nulos_iguais": true
+  },
+  "r2": {
+   "max_rel": 7.736671693194715e-16,
+   "nulos_iguais": true
+  }
+ },
+ "fora_da_amostra.csv": {
+  "r2_fora": {
+   "max_rel": 1.056476687151422e-15,
+   "nulos_iguais": true
+  },
+  "eqm": {
+   "max_rel": 9.256175823152153e-16,
+   "nulos_iguais": true
+  },
+  "eam": {
+   "max_rel": 5.608712642817614e-16,
+   "nulos_iguais": true
+  }
+ },
+ "fora_da_amostra_por_ano.csv": {
+  "r2_fora": {
+   "max_rel": 2.693467541172449e-15,
+   "nulos_iguais": true
+  },
+  "eqm": {
+   "max_rel": 2.6078072045317615e-15,
+   "nulos_iguais": true
+  },
+  "eam": {
+   "max_rel": 1.4149827919179313e-15,
+   "nulos_iguais": true
+  }
+ },
+ "previsoes.parquet": {
+  "mqo_agrupado": {
+   "max_rel": 2.3735037277013666e-13,
+   "nulos_iguais": true
+  },
+  "efeitos_fixos": {
+   "max_rel": 1.0505264311117008e-12,
+   "nulos_iguais": true
+  },
+  "fama_macbeth": {
+   "max_rel": 1.610844895879471e-13,
+   "nulos_iguais": true
+  }
+ },
+ "t_max_dif_abs": 2.123046183299948e-10
+}

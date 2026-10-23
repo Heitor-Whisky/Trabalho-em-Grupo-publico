@@ -16,6 +16,7 @@ import openpyxl
 import polars as pl
 
 from marketdata.api import MarketData
+from marketdata.utils.duckdb_results import to_polars
 
 
 def boolean(value):
@@ -511,7 +512,7 @@ class ReferenceService:
                 ORDER BY q.ticker,q.date"""
             if evidence_only:
                 sql = "SELECT reference_row_id,count(*) AS rows FROM (" + sql + ") GROUP BY reference_row_id"
-            return con.execute(sql, [start,end]).pl()
+            return to_polars(con.sql(sql, params=[start,end]))
 
     def extract_raw(self, reference, start, end, document_types=None):
         """Read only matching years from existing ZIPs; never download or publish.

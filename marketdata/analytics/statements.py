@@ -6,6 +6,7 @@ Per-share figures are never differenced or summed. Missing predecessors stay nul
 
 import duckdb
 import polars as pl
+from marketdata.utils.duckdb_results import to_polars
 
 
 LATEST_SQL = """
@@ -66,7 +67,7 @@ def select_periods(df, frequency: str = "annual", destination=None, basis_histor
                     str(destination), compression="zstd", row_group_size=100000
                 )
                 return destination
-            return con.execute(sql).pl()
+            return to_polars(con.sql(sql))
 
         con.execute("CREATE VIEW latest AS " + LATEST_SQL)
         con.execute(

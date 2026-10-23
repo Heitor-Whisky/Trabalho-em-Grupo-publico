@@ -17,6 +17,7 @@ from marketdata.sources.cvm.parser_statements import FinancialStatementsParser
 from marketdata.sources.cvm.validation import package_validator
 from marketdata.sources.b3.cotahist import CotahistParser
 from marketdata.utils.files import atomic_write_bytes, atomic_write_parquet, compute_file_sha256, verify_zip_file
+from marketdata.utils.duckdb_results import to_polars
 
 
 def now():
@@ -246,14 +247,14 @@ class ResearchRun:
                 ids=[x["internal_company_id"] for x in self.reference["Empresas"] if x["external_company_id"] in case["company_ids"]]
                 result={**case,"financial":[],"quotes":[]}
                 if financial:
-                    result["financial"]=con.execute("""SELECT company_id,reference_date,document_type,list(DISTINCT filing_version) AS versions,
+                    result["financial"]=to_polars(con.sql("""SELECT company_id,reference_date,document_type,list(DISTINCT filing_version) AS versions,
                         list(DISTINCT filing_date) AS filing_dates,list(DISTINCT statement_type) AS statements,
                         list(DISTINCT consolidated) AS regimes,count(*) AS rows FROM financial
-                        WHERE company_id IN (SELECT unnest(?)) AND source_archive_year IN (SELECT unnest(?)) GROUP BY ALL ORDER BY company_id,reference_date""",[ids,case["years"]]).pl().to_dicts()
+                        WHERE company_id IN (SELECT unnest(?)) AND source_archive_year IN (SELECT unnest(?)) GROUP BY ALL ORDER BY company_id,reference_date""", params=[ids,case["years"]])).to_dicts()
                 if quotes:
-                    result["quotes"]=con.execute("""SELECT external_company_id,ticker,isin,reference_row_id,min(date) AS first,max(date) AS last,count(*) AS rows
+                    result["quotes"]=to_polars(con.sql("""SELECT external_company_id,ticker,isin,reference_row_id,min(date) AS first,max(date) AS last,count(*) AS rows
                         FROM matched WHERE external_company_id IN (SELECT unnest(?)) AND cast(substr(date,1,4) AS INTEGER) IN (SELECT unnest(?))
-                        GROUP BY ALL ORDER BY ticker,first""",[case["company_ids"],case["years"]]).pl().to_dicts()
+                        GROUP BY ALL ORDER BY ticker,first""", params=[case["company_ids"],case["years"]])).to_dicts()
                 cases.append(result)
                 for eid in case.get("events",[]):
                     event=next(x for x in self.reference["Eventos"] if x["event_id"]==eid)
@@ -263,12 +264,11 @@ class ResearchRun:
                         if link["event_id"]!=eid:continue
                         obs=[]
                         if quotes or outside:
-                            obs=con.execute("""SELECT ticker,isin,min(date) AS observed_first,max(date) AS observed_last,
+                            obs=to_polars(con.sql("""SELECT ticker,isin,min(date) AS observed_first,max(date) AS observed_last,
                                 max(date) FILTER (WHERE date < ?) AS last_before_effect,
                                 min(date) FILTER (WHERE date >= ?) AS first_on_or_after_effect,
                                 count(*) AS rows,count(*) FILTER (WHERE date < ? OR date > ?) AS outside_declared_interval
-                                FROM observed WHERE ticker=? AND date BETWEEN ? AND ? GROUP BY ticker,isin""",
-                                [effect.isoformat(),effect.isoformat(),link["primeiro_pregao"],link["ultimo_pregao"],link["ticker"],lo,hi]).pl().to_dicts()
+                                FROM observed WHERE ticker=? AND date BETWEEN ? AND ? GROUP BY ticker,isin""", params=[effect.isoformat(),effect.isoformat(),link["primeiro_pregao"],link["ultimo_pregao"],link["ticker"],lo,hi])).to_dicts()
                         windows.append({"event_id":eid,"ticker":link["ticker"],"declared_isin":link["isin"],"company_id":link["external_company_id"],
                                         "declared_start":link["primeiro_pregao"],"declared_end":link["ultimo_pregao"],"window_start":lo,"window_end":hi,
                                         "rule":link["regra_no_evento"],"observations":obs})
@@ -430,7 +430,7 @@ class ResearchRun:
                      "financial_distinct_documents":len(periods.filter(pl.col("current_exercise_records")>0)) if len(periods) else 0,
                      "financial_rows":int(periods["records"].sum()) if len(periods) else 0,
                      "price_intervals_with_records":sum(x["rows"]>0 for x in prices_coverage),
-                     "price_rows":con.sql("SELECT count(*) FROM prices").fetchone()[0] if price_files else 0,
+                     "price_rows":con.execute("SELECT count(*) FROM prices").fetchone()[0] if price_files else 0,
                      "eligibility_proposals":dict(frame(eligibility).group_by("proposal").len().iter_rows()),
                      "source_gaps":sum(x["local_status"]!="valid" or x.get('validation')=='content_partial' for x in files),"stage":stage,"updated_at":now()}
             save_json(root/"summary.json",summary)

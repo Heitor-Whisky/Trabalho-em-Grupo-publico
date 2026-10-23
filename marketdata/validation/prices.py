@@ -134,7 +134,7 @@ def validate_prices_parquet(path):
             for c in ["date", "ticker", "market_type_code", "isin", "dist_number"]
             if c in columns
         ]
-        report.total_records = con.sql("SELECT count(*) FROM prices").fetchone()[0]
+        report.total_records = con.execute("SELECT count(*) FROM prices").fetchone()[0]
         if not all(c in columns for c in numeric):
             report.missing_values = report.total_records
             return report
@@ -153,9 +153,9 @@ def validate_prices_parquet(path):
             + ",".join("count(*) FILTER(WHERE " + p + ")" for p in predicates.values())
             + " FROM prices"
         )
-        for name, count in zip(predicates, con.sql(query).fetchone()):
+        for name, count in zip(predicates, con.execute(query).fetchone()):
             setattr(report, name, count)
-        unique_count = con.sql(
+        unique_count = con.execute(
             "SELECT count(*) FROM (SELECT DISTINCT " + ",".join(keys) + " FROM prices)"
         ).fetchone()[0]
         report.duplicate_keys = report.total_records - unique_count

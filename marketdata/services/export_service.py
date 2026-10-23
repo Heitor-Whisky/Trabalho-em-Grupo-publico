@@ -12,6 +12,7 @@ from marketdata.analytics.metrics import calculate_financial_ratios
 from marketdata.api import MarketData
 from marketdata.config import AppConfig, load_config
 from marketdata.utils.identifiers import clean_ticker
+from marketdata.utils.duckdb_results import to_polars
 
 logger = logging.getLogger(__name__)
 
@@ -248,7 +249,7 @@ class ExportService:
             import duckdb
             with duckdb.connect() as con:
                 con.register("financial_statements", stored_frame.to_arrow())
-                result = con.execute(sql, params).pl()
+                result = to_polars(con.sql(sql, params=params))
         else:
             result = self.md.query(sql, params).data
         return result.with_columns(pl.lit(version_mode).alias("export_version_mode"),

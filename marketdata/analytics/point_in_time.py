@@ -3,6 +3,7 @@
 import polars as pl
 from datetime import date
 from marketdata.analytics.statements import LATEST_SQL
+from marketdata.utils.duckdb_results import to_polars
 
 
 def _query(conn, ticker=None, company_id=None, as_of_date=None):
@@ -21,12 +22,9 @@ def _query(conn, ticker=None, company_id=None, as_of_date=None):
         filters.append("try_cast(fs.filing_date AS DATE)<=cast(? AS DATE)")
         params.append(str(as_of_date))
     where = " WHERE " + " AND ".join(filters) if filters else ""
-    return conn.execute(
-        "SELECT fs.* FROM financial_statements fs"
+    return to_polars(conn.sql("SELECT fs.* FROM financial_statements fs"
         + where
-        + " QUALIFY filing_version=max(filing_version) OVER (PARTITION BY fs.company_id,reference_date,period_type) ORDER BY reference_date,account_code",
-        params,
-    ).pl()
+        + " QUALIFY filing_version=max(filing_version) OVER (PARTITION BY fs.company_id,reference_date,period_type) ORDER BY reference_date,account_code", params=params))
 
 
 def query_as_reported(conn, as_of_date, ticker=None, company_id=None):

@@ -1,5 +1,47 @@
 # Dependências do projeto no P314
 
+## Atualização de 23/10/2026
+
+Todas as dependências do projeto passaram às últimas versões estáveis. Pela regra do ambiente, a instalação foi pelo Conda (conda-forge) quando a versão estava lá, e pelo pip quando não estava. O registro completo, com o estado anterior para reverter e as conferências, está em [data/maintenance/dependencias_20261023](../../data/maintenance/dependencias_20261023/LEIA_ME.md).
+
+| Pacote | Antes | Agora | Origem |
+|---|---|---|---|
+| polars (+ polars-runtime-32) | 1.44.2 | **2.0.0** | conda-forge |
+| duckdb | 1.5.5 | **2.0.0** | pip (o conda-forge só tem até 1.5.6; o pacote do Conda foi removido) |
+| pandas | 3.0.6 | 3.1.0 | conda-forge |
+| numpy | 2.5.3 | 2.5.4 | conda-forge |
+| pyarrow | 25.0.1 | **26.0.0** | pip |
+| pydantic (+ core) | 2.13.5 | 2.14.1 | pip |
+| streamlit | 1.64.0 | 1.66.1 | pip |
+| pillow | 12.3.0 | **13.0.0** | conda-forge |
+| python-dateutil | 2.9.0 | **3.0.0** | conda-forge |
+| websockets | 16.1.1 | **17.3** | pip |
+| soupsieve | 2.8.3 | **3.0.4** | pip |
+| demais transitivas | | última | conda-forge ou pip |
+
+Ficaram como estavam, por já serem as últimas: plotly 7.1.0, yfinance 1.7.0, httpx 0.28.1, openpyxl 3.1.5, psutil 7.2.2, pyyaml 6.0.3, requests 2.34.2 e pytest 9.1.1.
+
+`pyproject.toml`:
+- passou a exigir as versões novas como mínimo;
+- aceita as séries novas: DuckDB e Polars `<3`, PyArrow `<27`.
+
+`requirements.lock` tem 65 pacotes (saíram `httptools` e `toml`, que nada mais exige).
+
+**Código ajustado para o DuckDB 2.0** (compatível também com o 1.x):
+- a conexão devolvida por `execute` não tem mais `pl()`, `arrow()` nem `fetchone()` em relações;
+- as consultas que viram Polars ou Arrow usam `con.sql(sql, params=...)` (relação, sem cópia extra das linhas), com `marketdata/utils/duckdb_results.py`;
+- os `fetchone()` de relação passaram a `con.execute(...).fetchone()`.
+
+**Conferência dos resultados**, com as bibliotecas novas contra as atuais:
+- motor contábil (piloto de 28 companhias): 118 tabelas idênticas;
+- base v14.1: `base_principal` e `base_gretl` idênticas; nas tabelas auxiliares, diferenças de até 4×10⁻¹⁵ relativos;
+- formação v14.1: papéis, seleção e retornos idênticos; betas e retornos ajustados com diferença de até 2×10⁻¹⁴ (arredondamento do mínimo quadrado);
+- estimação v14.1: coeficientes, t e R² fora da amostra iguais até 10⁻¹⁰ relativos, com os mesmos nulos.
+
+Suíte completa no P314: 1.032 aprovados, 4 pulados, 14 avisos (eram 54).
+
+## Atualização de 27/09/2026
+
 Atualização: 27/09/2026. Interpretador: `C:\Users\hcarr\anaconda3\envs\P314\python.exe` (Python 3.14.7).
 
 ## Resultado
