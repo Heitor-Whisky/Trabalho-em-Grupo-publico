@@ -27,11 +27,14 @@ CORE_VARIABLES = ["revenue_quarter", "ebit_quarter", "net_income_total_quarter",
                   "revenue_ttm_yoy_panel", "ebit_ttm_yoy_panel", "net_income_total_ttm_yoy_panel", "cfo_ttm_yoy_panel",
                   "ebit_ttm_yoy", "net_income_total_ttm_yoy", "cfo_ttm_yoy"]
 # Precedence order: the first cause present is the cell's primary cause.
+# scope_transition_blocked precedes the basis causes: when a scope transition blocks the operands, the basis evidence is computed
+# from empty or partial origins and basis_context_unwaived would hide the real cause (41 cfo_ttm cells of v14.1).
+# source_filed_under_predecessor: the quarter is missing under this company code but was filed by its declared predecessor issuer.
 CAUSES = ["source_refiled_after_cutoff", "source_first_filed_after_cutoff", "source_window_never_published",
-          "source_document_absent", "source_value_null_or_conflict", "documentary_restriction_reviewed",
-          "account_identity_divergence", "account_label_not_verified", "basis_operand_restated",
+          "source_filed_under_predecessor", "source_document_absent", "source_value_null_or_conflict", "documentary_restriction_reviewed",
+          "account_identity_divergence", "account_label_not_verified", "scope_transition_blocked", "basis_operand_restated",
           "basis_restatement_unbridged", "basis_context_unwaived", "basis_incompatible_overlap",
-          "route_disagreement", "dimension_or_scale_mismatch", "scope_transition_blocked",
+          "route_disagreement", "dimension_or_scale_mismatch",
           "non_calendar_fiscal_period", "ambiguous_original_documents", "external_break_crossed",
           "indicator_scope_unresolved", "ratio_undefined_nonpositive_denominator", "unmapped"]
 RANK = {c: n for n, c in enumerate(CAUSES)}
@@ -282,8 +285,15 @@ def gap_states(light, variables):
     return cells.join(grid.select("company_id", "reference_date", "variable", "row_absent"), on=CELL_KEY, how="left")
 
 
-def diagnose(partitions, documents_path, variables=None):
-    """Return (cells, operands) for every expected cell of the selected variables."""
+def diagnose(partitions, documents_path, variables=None, predecessors=None):
+    """Return (cells, operands) for every expected cell of the selected variables.
+
+    ``predecessors``: optional list of {company_id, predecessor} (the shape of the base's ``maturity_predecessors``); a quarter
+    missing under the successor's code but filed by the predecessor issuer is labelled ``source_filed_under_predecessor``.
+    """
+    chain = defaultdict(list)
+    for pair in predecessors or []:
+        chain[pair["company_id"]].append(pair["predecessor"])
     files = sorted(glob.glob(str(Path(partitions) / "*.parquet")))
     if not files:
         raise GapDiagnosticsError(f"Nenhuma partição encontrada em {partitions}")
@@ -305,13 +315,13 @@ def diagnose(partitions, documents_path, variables=None):
             "company_id", "reference_date", "variable", "calculation_json").collect().iter_rows()} if missing.height else {})
         cells = gap_states(light, variables).join(light, on=CELL_KEY, how="left")
         company_records = []
-        _classify_company(cells, calculations, documents, company_records, operand_rows)
+        _classify_company(cells, calculations, documents, company_records, operand_rows, chain)
         _inherit_component_causes(company_records)
         records.extend(company_records)
     return _frames(records, operand_rows)
 
 
-def _classify_company(cells, calculations, documents, records, operand_rows):
+def _classify_company(cells, calculations, documents, records, operand_rows, chain=None):
     for row in cells.iter_rows(named=True):
         record = {k: row[k] for k in CELL_KEY + ["gap_state", "row_absent"]}
         record["knowledge_date"] = row.get("knowledge_date")
@@ -320,7 +330,9 @@ def _classify_company(cells, calculations, documents, records, operand_rows):
             record.update(primary_cause=None, causes=[], primary_operand=None, route_class=route_class(row))
         elif row["row_absent"]:
             docs = documents.get((row["company_id"], row["reference_date"]), [])
-            cause = "source_window_never_published" if docs else "source_document_absent"
+            elsewhere = any(documents.get((p, row["reference_date"])) for p in (chain or {}).get(row["company_id"], []))
+            cause = ("source_window_never_published" if docs else
+                     "source_filed_under_predecessor" if elsewhere else "source_document_absent")
             record.update(primary_cause=cause, causes=[cause], primary_operand="observation_row", route_class=None)
         else:
             causes, operand, operands = classify(row, calculations.get((row["company_id"], row["reference_date"], row["variable"])), documents)
@@ -444,7 +456,7 @@ def run_configured(config_path, output_directory):
                 "inputs": {"documents": {"path": str(documents), "sha256": compute_file_sha256(documents)},
                            "partitions": {"path": str(partitions), "sha256": {p.name: compute_file_sha256(p) for p in sorted(partitions.glob("*.parquet"))}}},
                 "causes": CAUSES, "imputation": False, "files": {}}
-    cells, operands = diagnose(partitions, documents, config.get("variables"))
+    cells, operands = diagnose(partitions, documents, config.get("variables"), config.get("predecessors"))
     _write(output, "celulas", cells, manifest)
     _write(output, "operandos", operands, manifest)
     _write(output, "taxonomia", taxonomy(cells), manifest, csv=True)

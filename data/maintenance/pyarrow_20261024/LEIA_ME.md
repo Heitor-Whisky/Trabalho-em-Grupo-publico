@@ -59,3 +59,17 @@ Outras 16 bibliotecas do Jupyter, fora do projeto, têm uma pasta `dist-info` an
 - `pip check` não acusa conflito.
 
 Ficaram como estavam.
+
+## Ocorrência posterior: pacote homônimo do PyPI (24/10/2026, 08:57)
+
+Depois do reparo, uma atualização em massa instalou o `marketData` 0.2.0 do PyPI. É um pacote sem relação com o projeto, de outro autor, mas o nome normalizado é igual ao do projeto (`marketdata`), e ele substituiu a instalação editável.
+- Sintoma: os 3 testes do `job_runner` falhavam com a tarefa "interrompida", porque o supervisor não importava `marketdata` fora da pasta do projeto.
+- Correção:
+  - `pip uninstall -y marketData`, que também removeu a pasta `market/` trazida por ele (um cliente HTTP de uma API de cotações; li o código e não vi efeitos ao importar);
+  - `pip install -e . --no-deps`.
+- Estado antes da correção: [P314_antes_reinstalacao_projeto_pip_freeze.txt](P314_antes_reinstalacao_projeto_pip_freeze.txt).
+- Depois: suíte completa com 1.049 aprovados.
+
+Não mexi em nada fora do projeto. Fica registrado:
+- o `PySide6` 6.12 do pip está por cima do 6.11.2 do conda, a mesma sobreposição que quebrou o pyarrow;
+- `pip check` acusa `py-rattler` 0.28 contra `conda-rattler-solver` (exige menos que 0.28) e `lance-namespace` 0.13 contra `pylance` (exige menos que 0.12).

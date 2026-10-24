@@ -14,6 +14,8 @@ from typing import Any, Optional
 import polars as pl
 import streamlit as st
 
+from marketdata.utils.dates import date_expr
+
 DEFAULT_ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -234,7 +236,9 @@ def file_sha256(path: Path) -> str:
 
 @st.cache_data(show_spinner=False)
 def _date_bounds(path: str, mtime: float, column: str) -> tuple:
-    return pl.scan_parquet(path).select(pl.col(column).cast(pl.Date).min().alias("lo"), pl.col(column).cast(pl.Date).max().alias("hi")).collect().row(0)
+    frame = pl.scan_parquet(path)
+    value = date_expr(column, frame.collect_schema()[column])
+    return frame.select(value.min().alias("lo"), value.max().alias("hi")).collect().row(0)
 
 
 def date_bounds(path: Path, column: str) -> tuple:

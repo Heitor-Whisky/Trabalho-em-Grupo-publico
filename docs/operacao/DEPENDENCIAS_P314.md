@@ -1,5 +1,25 @@
 # Dependências do projeto no P314
 
+## Atenção: nome do projeto coincide com um pacote do PyPI (24/10/2026)
+
+O projeto é instalado em modo editável com o nome de distribuição `marketdata`. Existe no PyPI um pacote **sem relação**, `marketData`, de outro autor (github.com/bhajian/market-data), cujo nome normalizado é o mesmo.
+
+**O que aconteceu em 24/10:** uma atualização em massa (por exemplo, `pip install -U` sobre a lista de `pip list --outdated`) instalou o `marketData` 0.2.0 no lugar do projeto.
+- A instalação editável sumiu, junto com a pasta `market/` que ele traz.
+- Fora da pasta do projeto, `import marketdata` falhava.
+- As tarefas em segundo plano da interface morriam como "interrompidas".
+
+**Correção:**
+
+```powershell
+& $py -m pip uninstall -y marketData
+& $py -m pip install -e . --no-deps
+```
+
+**Para não repetir:** ao atualizar em massa, exclua `marketdata` da lista. A atualização não é necessária: o projeto é o próprio código desta pasta.
+
+Registro e estado anterior: [data/maintenance/pyarrow_20261024](../../data/maintenance/pyarrow_20261024/LEIA_ME.md).
+
 ## Reparo do pyarrow (24/10/2026)
 
 **Sintoma:** `import pyarrow` falhava com `ImportError: DLL load failed while importing lib: Não foi possível encontrar o procedimento especificado`. A interface, o Polars com Arrow, o pandas com Parquet e as exportações dependem dele.

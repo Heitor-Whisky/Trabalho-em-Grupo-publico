@@ -4,6 +4,7 @@ import io
 import polars as pl
 import streamlit as st
 
+from marketdata.utils.dates import date_expr
 from ui.utils import tables
 from ui.utils.delivery import catalog_file, date_bounds, didactic_base, display_path, distinct, parquet_schema, research_scenarios
 
@@ -55,7 +56,7 @@ with st.container(border=True):
         if bounds[0] is not None:
             period = right.date_input("Período", (bounds[0], bounds[1]), min_value=bounds[0], max_value=bounds[1], format="DD/MM/YYYY", key="explore_period")
             if isinstance(period, (tuple, list)) and len(period) == 2:  # while picking, the widget may hold only the start
-                filters.append(pl.col(date_column).cast(pl.Date).is_between(period[0], period[1]))
+                filters.append(date_expr(date_column, schema[date_column]).is_between(period[0], period[1]))
     flags = [c for c in ("complete_ampliado", "complete_basico") if c in schema]
     if flags:
         sample = st.segmented_control("Amostra", ["Todas as linhas"] + [f"Só {c}" for c in flags], default="Todas as linhas", required=True,

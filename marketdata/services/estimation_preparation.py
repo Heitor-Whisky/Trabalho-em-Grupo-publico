@@ -634,8 +634,10 @@ def sample_gaps(audit,sample):
             if p in present:continue
             found=candidates.loc[candidates.signal_period_id.eq(p)]
             first=found.iloc[0] if len(found) else None
+            # inside the span a statement was already known, so a quarter without a formation row means that statement
+            # passed the age limit with nothing newer known (v15; it was labelled no_disclosure_in_signal_quarter before)
             rows.append(dict(company_id=company,signal_period_id=p,signal_period=f'{p//4}Q{p%4+1}',
-                reason=first.primary_exclusion if first is not None else 'no_disclosure_in_signal_quarter',
+                reason=first.primary_exclusion if first is not None else 'latest_statement_older_than_limit',
                 reference_date=first.reference_date if first is not None else None,
                 feature_internal_gap_causes=first.get('feature_internal_gap_causes') if first is not None else None))
     return pd.DataFrame(rows,columns=['company_id','signal_period_id','signal_period','reason','reference_date','feature_internal_gap_causes'])
@@ -967,7 +969,11 @@ def company_coverage(audit,universe,cfg):
     state=grid.merge(a[['company_id','signal_date']+stage+['primary_exclusion']+extra].rename(columns={'signal_date':'formation_date'}),
                      on=['company_id','formation_date'],how='left',validate='one_to_one')
     for c in stage:state[c]=state[c].fillna(False).astype(bool)
-    state['primary_exclusion']=state.primary_exclusion.fillna('sem_demonstracao')
+    # no formation row: before the company's first statement there is none (sem_demonstracao); after it, the latest known
+    # statement passed the age limit with nothing newer known (demonstracao_defasada, v15)
+    seen=state.groupby('company_id').has_statement.cummax().groupby(state.company_id).shift(fill_value=False).astype(bool)
+    state['primary_exclusion']=state.primary_exclusion.where(state.primary_exclusion.notna(),
+                                                             np.where(seen,'demonstracao_defasada','sem_demonstracao'))
     order={d:i for i,d in enumerate(dates)}
     rows=[]
     for company,g in state.groupby('company_id',sort=False):

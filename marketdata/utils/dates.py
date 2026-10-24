@@ -71,3 +71,17 @@ def quarter_end_date(year: int, quarter: int) -> date:
         return date(year, 9, 30)
     else:
         return date(year, 12, 31)
+
+
+def date_expr(name: str, dtype) -> "pl.Expr":
+    """Polars expression turning column ``name`` into a Date whatever its type: Polars 2.0 no longer casts strings to Date.
+
+    ``dtype`` is the column type in the frame's schema (``frame.collect_schema()[name]``) or its name (``"String"``). Text is read as ISO ``YYYY-MM-DD``
+    (the first 10 characters, so ``2020-03-31 00:00:00`` also works); invalid text becomes null.
+    """
+    import polars as pl
+
+    column = pl.col(name)
+    if dtype == pl.String or str(dtype) in ("String", "Utf8"):
+        return column.str.slice(0, 10).str.to_date("%Y-%m-%d", strict=False)
+    return column.cast(pl.Date)

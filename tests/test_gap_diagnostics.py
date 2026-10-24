@@ -142,3 +142,22 @@ def test_rejected_january_route_and_ambiguous_definitions_are_mapped():
                 "rejected_january_route_json": json.dumps(q4_missing_nine_months())}
     assert gd.absent_operands(fallback, "2016-12-31") == [("YTD9M_ITR", ("2016-01-01", "2016-09-30"))]
     assert gd._reason_cause("ambiguous_total_components_or_definitions:revenue") == "account_label_not_verified"
+
+
+def test_absent_quarter_filed_by_the_predecessor_issuer(tmp_path):
+    """A quarter missing under the successor's code but filed by its declared predecessor (IMC 023574 <- 022438 in v14.1)."""
+    parts, docs = write_partition(tmp_path)
+    frame = pl.read_parquet(docs)
+    predecessor = frame.head(1).with_columns(pl.lit("P|ITR|2017-03-31").alias("document_key"), pl.lit("P").alias("company_id"),
+                                             pl.lit("2017-03-31").alias("reference_date"))
+    pl.concat([frame, predecessor]).write_parquet(docs)
+    plain = {r["reference_date"]: r for r in gd.diagnose(parts, docs, ["revenue_quarter"])[0].to_dicts()}
+    assert plain["2017-03-31"]["primary_cause"] == "source_document_absent"
+    linked = {r["reference_date"]: r for r in gd.diagnose(parts, docs, ["revenue_quarter"], [{"company_id": "A", "predecessor": "P"}])[0].to_dicts()}
+    assert linked["2017-03-31"]["primary_cause"] == "source_filed_under_predecessor"
+
+
+def test_scope_transition_precedes_basis_context():
+    """When both apply, the blocked scope transition is the cause; the basis evidence was computed from empty origins."""
+    assert gd.RANK["scope_transition_blocked"] < gd.RANK["basis_context_unwaived"]
+    assert gd.RANK["source_filed_under_predecessor"] < gd.RANK["source_document_absent"]

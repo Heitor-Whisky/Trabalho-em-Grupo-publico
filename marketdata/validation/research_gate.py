@@ -33,6 +33,8 @@ import numpy as np
 import pandas as pd
 import polars as pl
 
+from marketdata.utils.dates import date_expr
+
 OK, ALERT, FAIL = "ok", "alerta", "falha"
 SCALE_RATIO = 200.0
 SUFFIXES = ("_available_from", "_known_at_signal", "_cutoff_mark", "_routes", "_mixed_scope", "_components_consistent", "_admissible")
@@ -123,7 +125,8 @@ def return_sources(base: pd.DataFrame, ff3_daily: Optional[Path] = None) -> tupl
     table = None
     if ff3_daily is not None:
         tickers = sorted(base.ticker.dropna().unique().tolist())
-        daily = pl.scan_parquet(ff3_daily).filter(pl.col("ticker").is_in(tickers)).select("ticker", pl.col("data").cast(pl.Date), "ret_ajustado").collect()
+        scan = pl.scan_parquet(ff3_daily)
+        daily = scan.filter(pl.col("ticker").is_in(tickers)).select("ticker", date_expr("data", scan.collect_schema()["data"]).alias("data"), "ret_ajustado").collect()
         w = pl.from_pandas(base[["company_id", "formation_date", "ticker", "entry_date", "exit_date", "return_future_pct", "return_cross_check"]].assign(
             entry_date=_date(base.entry_date).dt.date, exit_date=_date(base.exit_date).dt.date, formation_date=_date(base.formation_date).dt.date))
         j = w.join(daily, on="ticker").filter((pl.col("data") > pl.col("entry_date")) & (pl.col("data") <= pl.col("exit_date")))

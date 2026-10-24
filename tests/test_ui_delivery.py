@@ -174,3 +174,23 @@ def test_job_status_component(tmp_path, monkeypatch):
     app = AppTest.from_string(script.format(path=str(job("running")))).run(timeout=30)
     assert not app.exception, [e.message for e in app.exception]
     assert app.status and len(app.code) == 1 and "linha 2" in app.code[0].value and not app.success
+
+
+def test_explore_filters_the_panel_by_a_text_reference_date(delivery):
+    """The accounting panel stores reference_date as text; Polars 2.0 no longer casts text to Date (regression of 23/10/2026)."""
+    app = run("11_explorar.py")
+    app.selectbox(key="explore_dataset").set_value("Painel contábil (point-in-time)").run(timeout=30)
+    assert not app.exception, [e.message for e in app.exception]
+    assert app.selectbox(key="explore_date_column").value == "reference_date"
+    assert "1 linhas" in " ".join(m.value for m in app.markdown)
+
+
+def test_date_expr_reads_text_and_datetime_columns():
+    from datetime import date, datetime
+    import polars as pl
+    from marketdata.utils.dates import date_expr
+    frame = pl.DataFrame({"t": ["2020-03-31", "2020-06-30 00:00:00", "x"], "d": [datetime(2020, 3, 31), datetime(2020, 6, 30), None]})
+    out = frame.select(date_expr("t", frame.schema["t"]), date_expr("d", frame.schema["d"]))
+    assert out["t"].to_list() == [date(2020, 3, 31), date(2020, 6, 30), None]
+    assert out["d"].to_list() == [date(2020, 3, 31), date(2020, 6, 30), None]
+    assert frame.select(date_expr("t", "String"))["t"].to_list() == [date(2020, 3, 31), date(2020, 6, 30), None]

@@ -518,3 +518,19 @@ def test_no_maturity_rule_keeps_the_predecessor_column_false():
     _, matured, _ = prepare_frame(d, m, config(minimum_prior_usable_quarters=2, maturity_basis="formation_eligible", maturity_predecessors=pairs))
     assert "insufficient_prior_history" not in set(losses.step) and len(sample) > len(matured)
     assert "maturity_via_predecessor" in sample.columns and not sample.maturity_via_predecessor.any()
+
+
+def test_company_coverage_labels_a_stale_statement_inside_the_span():
+    """A date without a formation row after the company's first statement: the last known statement passed the age limit."""
+    d, m = rows_and_metadata()
+    audit, s, _ = prepare_frame(d, m, config(minimum_prior_usable_quarters=2, maturity_basis="formation_eligible", company_coverage=True))
+    audit["return_status_3m"] = "observed"
+    dates = sorted(audit.loc[audit.company_id.eq("A"), "signal_date"].unique())
+    first, middle = dates[0], dates[2]
+    audit = audit.loc[~(audit.company_id.eq("A") & audit.signal_date.isin([first, middle]))]
+    universe = pd.DataFrame(dict(company_id=["A", "B", "C"], name=["a", "b", "c"], included=[True, True, False],
+                                 reasons=[[], [], []], recovered=[False, False, False]))
+    _, state = ep.company_coverage(audit, universe, dict(company_coverage=dict(short_series_thresholds=[4]), horizon_months=3))
+    a = state.loc[state.company_id.eq("A")].set_index("formation_date").primary_exclusion
+    assert a.loc[first] == "sem_demonstracao" and a.loc[middle] == "demonstracao_defasada"
+    assert state.loc[state.company_id.eq("C"), "primary_exclusion"].eq("sem_demonstracao").all()

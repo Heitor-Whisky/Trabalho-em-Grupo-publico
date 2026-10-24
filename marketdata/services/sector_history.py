@@ -15,6 +15,8 @@ from typing import Iterable
 
 import polars as pl
 
+from marketdata.utils.dates import date_expr
+
 
 def _read(archive: zipfile.ZipFile, prefix: str) -> pl.DataFrame:
     name = next(n for n in archive.namelist() if n.startswith(prefix) and n.endswith(".csv"))
@@ -45,7 +47,7 @@ def sector_history(archives: Iterable[Path]) -> pl.DataFrame:
 
 def sector_as_of(rows: pl.DataFrame, history: pl.DataFrame, date_column: str = "formation_date") -> pl.DataFrame:
     """Rows with fca_sector, fca_reference_date and fca_received_date of the latest FCA received up to the row's date."""
-    left = rows.with_columns(pl.col(date_column).cast(pl.Date).alias("_asof")).sort("_asof")
+    left = rows.with_columns(date_expr(date_column, rows.schema[date_column]).alias("_asof")).sort("_asof")
     right = history.select("company_id", pl.col("received_date").alias("_asof"), pl.col("sector").alias("fca_sector"),
                            pl.col("reference_date").alias("fca_reference_date"), pl.col("received_date").alias("fca_received_date"),
                            pl.col("issuer_situation").alias("fca_issuer_situation")).sort("_asof")
