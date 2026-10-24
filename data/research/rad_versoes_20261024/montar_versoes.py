@@ -15,7 +15,7 @@ Saídas (pasta --saida, padrão C:/motor_execucoes/rad_versoes_20261024/contabil
 - accounting_released/rad_{dfp,itr}_{ano}.parquet: as linhas das versões anteriores, no esquema das partições publicadas;
 - conferencia.parquet e montagem.json (recibo: pacotes, linhas, conferência).
 
-Uso: python montar_versoes.py [--coleta PASTA] [--saida PASTA]
+Uso: python montar_versoes.py [--coleta PASTA] [--saida PASTA] [--registro ARQUIVO]
 """
 import argparse
 import json
@@ -101,10 +101,13 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--coleta", type=Path, default=COLLECTION)
     parser.add_argument("--saida", type=Path)
+    parser.add_argument("--registro", type=Path, help="cópia do registro (a coleta em andamento regrava o dela)")
     args = parser.parse_args()
     out = args.saida or args.coleta / "contabil"
     (out / "accounting_released").mkdir(parents=True, exist_ok=True)
-    registry = pl.read_parquet(args.coleta / "registro.parquet").filter(pl.col("error").is_null())
+    for old in (out / "accounting_released").glob("rad_*.parquet"):
+        old.unlink()  # a partition of an earlier assembly not rebuilt now would stay behind
+    registry = pl.read_parquet(args.registro or args.coleta / "registro.parquet").filter(pl.col("error").is_null())
     cnpj = dict(pl.read_parquet(DOCUMENTS, columns=["cd_cvm", "cnpj"]).unique("cd_cvm").iter_rows())
     schema = pl.read_parquet_schema(RELEASED / "dfp_2015.parquet")
     checks, parts = [], {}

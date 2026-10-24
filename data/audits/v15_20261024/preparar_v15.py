@@ -2,12 +2,30 @@
 
 Executar da raiz, um passo por vez:
     python data/audits/v15_20261024/preparar_v15.py fontes   # DFP 2026 (A7) das companhias da seleção, com a conferência do método
+    python data/audits/v15_20261024/preparar_v15.py anexos   # versões do RAD, regras, controles, políticas e configurações das rodadas
 
 Passo "fontes" (A7): o arquivo dfp_cia_aberta_2026.zip dos dados abertos da CVM (baixado em 24/10/2026; até então só existia o ITR
 2026) tratado pelo caminho do round5 (preparar_v11.treat: parser, identidade histórica, AccountingTreatment), com a referência da v12
 (preparar_v12.reference_v12) e só as companhias da seleção v12. Antes, o mesmo código trata o ITR 2026 e tem de reproduzir o congelado
 do round13 nas três companhias da conferência (GATE). Saída: data/research/round18/contabil_dfp_2026/accounting_released/dfp_2026.parquet.
 Recibo: fontes_v15.json.
+
+Passo "anexos" (depois da coleta e da montagem das versões do RAD, data/research/rad_versoes_20261024):
+- versões anteriores do RAD (C1): as partições montadas (rad_{dfp,itr}_<ano>.parquet) das companhias da seleção vão para
+  data/research/round18/contabil_rad_versoes, sem os documentos que o catálogo documental revisado já traz (mesma document_key);
+- regras v6 e metadados v6: as regras de controle v5 e de metadados v5 de um documento valem também para as versões anteriores do
+  mesmo documento quando a linha da versão anterior é a mesma (demonstração, conta, escopo, janela, ordem) e tem o mesmo valor bruto
+  da linha corrigida (o mesmo erro da fonte, por exemplo a escala); cada regra copiada aponta a de origem (cloned_from). Uma linha da
+  versão anterior com outro valor não recebe a regra e passa pelos controles como qualquer linha;
+- contas candidatas e documentos v15: os da v12 mais a projeção, por etapa, das duas pastas novas (DFP 2026 e versões do RAD), pelo
+  mesmo código (preparar_v11.project); nenhuma linha da v12 muda (conferido);
+- controles v10: os v9 mais os controles das linhas novas (catálogo v6, mesma política) e, nos documentos com linhas restritas pela
+  equação do balanço, a regra B4 (equity_supported_by_subaccounts): só as linhas cujo tratamento passa a ter a marca da regra são
+  substituídas;
+- política B v15 = B v14 + route_disagreement_action (B5); dicionário básico v15 = v10d + same_document_growth.
+  zero_comparative_from_prior_document (B11); configurações das etapas e das rodadas PIT, reapresentada e ICPC 09 (PIT e ICPC 09 com o
+  conhecimento adiado da v14.1), reintegração e lacunas (com as antecessoras de maturidade da base), saída em C:/motor_execucoes/v15_20261024.
+Recibo: anexos_v15.json.
 """
 import importlib.util
 import json
@@ -27,6 +45,24 @@ P = P12.P
 log = P.log
 ROUND18 = ROOT / "data/research/round18"
 SELECTION = ROOT / "data/research/round17/selecao_v12.parquet"
+V13, V14, V141 = (ROOT / f"data/audits/{d}" for d in ("v13_20261018", "v14_20261019", "v14_1_20261019"))
+EXEC = Path("C:/motor_execucoes/v15_20261024")
+CONFIGS = OUT / "configs"
+RAD_BUILD = Path("C:/motor_execucoes/rad_versoes_20261024/contabil")
+RAD_DIR, DFP26_DIR = ROUND18 / "contabil_rad_versoes", ROUND18 / "contabil_dfp_2026"
+CATALOG_V5, CATALOG_V6 = V13 / "documentary_control_rules_v5.json", OUT / "documentary_control_rules_v6.json"
+METADATA_V5, METADATA_V6 = V13 / "documentary_metadata_v5.json", OUT / "documentary_metadata_v6.json"
+CONTROLS_V9, CONTROLS_V10 = V13 / "account_controls_reviewed_v9.parquet", OUT / "account_controls_reviewed_v10.parquet"
+DOCS_V12, DOCS_V15 = V12 / "documents_v12.parquet", OUT / "documents_v15.parquet"
+POLICY_V14, POLICY_V15 = V14 / "policy_B_v14.json", OUT / "policy_B_v15.json"
+DICT_BASIC, DICT_V15 = ROOT / "data/audits/v10d_20261001/basic_dictionary_v10d.json", OUT / "basic_dictionary_v15.json"
+BASE_CONFIG = ROOT / "data/exports/mestrado_didatico_v14_1_20261019/config_used.json"
+AUTH = "Plano v15 aprovado pelo pesquisador em 24/10/2026 (regras B1-B11 adotadas como recomendado); cada aplicação é hipótese marcada."
+EQUITY_RULE = {"version": "equity-supported-by-subaccounts-v15-20261024"}
+ROUTE_RULE = {"version": "current-document-route-v15-20261024", "prefer": "current_document_route", "authorization": AUTH}
+ZERO_RULE = {"version": "zero-comparative-prior-document-v15-20261024", "authorization": AUTH}
+MATCH = ["company_id", "statement_type", "account_code", "consolidated", "start_date", "end_date", "currency", "scale", "equity_column",
+         "exercise_order"]
 
 
 def fontes():
@@ -67,5 +103,228 @@ def fontes():
     log(json.dumps({"linhas": part.height, "companhias": len(present)}, ensure_ascii=False))
 
 
+def rad_folder(selection, documentary_keys):
+    """The RAD build of the selection's companies, without the documents the reviewed documentary catalog already carries."""
+    target = RAD_DIR / "accounting_released"
+    target.mkdir(parents=True, exist_ok=True)
+    receipt = {}
+    key = pl.concat_str([pl.col("company_id"), pl.col("document_type"), pl.col("reference_date"), pl.col("filing_version").cast(pl.String),
+                         pl.col("document_id")], separator="|")
+    for path in sorted((RAD_BUILD / "accounting_released").glob("rad_*.parquet")):
+        f = pl.read_parquet(path).filter(pl.col("company_id").is_in(selection))
+        covered = key.is_in(sorted(documentary_keys))
+        dropped = f.filter(covered).select("document_id").n_unique()
+        f = f.filter(~covered)
+        if f.height:
+            P.atomic_write_parquet(target / path.name, f)
+        receipt[path.name] = dict(linhas=f.height, documentos=f.select("document_id").n_unique(), fora_por_catalogo_documental=dropped)
+    present = sorted({c for q in target.glob("*.parquet") for c in pl.read_parquet(q, columns=["company_id"])["company_id"].unique().to_list()})
+    shutil.copyfile(P.ROUND5 / "delivery_manifest.json", RAD_DIR / "delivery_manifest.json")
+    included = pl.read_parquet(P.ROUND5 / "included_companies.parquet")
+    (pl.read_parquet(SELECTION).filter(pl.col("company_id").is_in(present)).select(included.columns).cast(included.schema).sort("company_id")
+     .write_parquet(RAD_DIR / "included_companies.parquet"))
+    return {"particoes": receipt, "companhias": len(present), "montagem": json.loads((RAD_BUILD / "montagem.json").read_text("utf8"))}
+
+
+def rad_rows():
+    return pl.concat([pl.read_parquet(q) for q in sorted((RAD_DIR / "accounting_released").glob("*.parquet"))])
+
+
+def prior_rows_for(surviving, rad, docs):
+    """Rows of earlier RAD versions with the same line and the same raw value as ``surviving`` rows (company_id, document_id, MATCH
+    fields, value_original_canonical, canonical_id); the surviving document_id and canonical_id come as ``_from`` and ``_from_canonical``."""
+    ident = docs.select("company_id", pl.col("document_id").cast(pl.String), "document_type", "reference_date")
+    s = surviving.join(ident, on=["company_id", "document_id"], how="inner").rename(
+        {"document_id": "_from", "value_original_canonical": "_value", "canonical_id": "_from_canonical"})
+    r = rad.select(MATCH + ["document_type", "reference_date", "document_id", "filing_version", "canonical_id", "value_original_canonical"])
+    j = s.join(r, on=MATCH + ["document_type", "reference_date"], how="inner", nulls_equal=True)
+    return j.filter(pl.col("value_original_canonical") == pl.col("_value"))
+
+
+def _copy(rule, row, match):
+    import copy
+    c = copy.deepcopy(rule)
+    c["rule_id"] = f"{rule['rule_id']}-RAD{row['document_id']}"
+    c["match"] = match
+    c["cloned_from"] = rule["rule_id"]
+    c["reason"] = rule["reason"] + " | v15: mesma linha e mesmo valor bruto na versão anterior do mesmo documento (RAD); regra copiada."
+    return c
+
+
+def _released_lines(companies, keep):
+    frames = P12.released(sorted(companies))
+    return pl.concat([keep(f.with_columns(pl.col("document_id").cast(pl.String))).select(MATCH + ["document_id", "canonical_id", "value_original_canonical"])
+                      for f in frames], how="vertical_relaxed").unique("canonical_id")
+
+
+def clone_rules(rad, docs):
+    """Control rules v6 and metadata v6 (see the module docstring); returns the receipt and the documents with a copied control rule."""
+    catalog = json.loads(CATALOG_V5.read_text("utf8"))
+    rules = catalog["rules"]
+    targets = pl.DataFrame(sorted({(r["match"]["company_id"], str(r["match"]["document_id"])) for r in rules}), schema=["company_id", "document_id"], orient="row")
+    prior = prior_rows_for(_released_lines(set(targets["company_id"]), lambda f: f.join(targets, on=["company_id", "document_id"], how="semi")), rad, docs)
+    index = {}
+    for row in prior.iter_rows(named=True):
+        index.setdefault((row["_from"],) + tuple(row[k] for k in MATCH), []).append(row)
+    cloned = []
+    for r in rules:
+        m = r["match"]
+        for row in index.get((str(m["document_id"]),) + tuple(m.get(k) for k in MATCH), []):
+            cloned.append(_copy(r, row, m | {"document_id": row["document_id"], "filing_version": int(row["filing_version"])}))
+    v6 = catalog | {"version": catalog["version"] + "+v15-rad-20261024", "rules": rules + cloned, "v15_base_catalog": str(CATALOG_V5.relative_to(ROOT)),
+                    "v15_base_catalog_sha256": P.compute_file_sha256(CATALOG_V5), "v15_cloned_rules": len(cloned)}
+    CATALOG_V6.write_text(json.dumps(v6, ensure_ascii=False, indent=1), encoding="utf8")
+    from marketdata.services.accounting_controls import AccountingControls
+    AccountingControls(v6)
+    meta = json.loads(METADATA_V5.read_text("utf8"))
+    by_canonical = {r["match"]["canonical_id"]: r for r in meta["rules"]}
+    mprior = prior_rows_for(_released_lines({r["match"]["company_id"] for r in meta["rules"]},
+                                            lambda f: f.filter(pl.col("canonical_id").is_in(list(by_canonical)))), rad, docs)
+    mcloned = []
+    for row in mprior.iter_rows(named=True):
+        r = by_canonical[row["_from_canonical"]]
+        key = r["match"]["document_key"].split("|")
+        mcloned.append(_copy(r, row, r["match"] | {"canonical_id": row["canonical_id"], "filing_version": int(row["filing_version"]),
+                                                    "document_key": "|".join(key[:3] + [str(row["filing_version"]), row["document_id"]])}))
+    m6 = meta | {"version": meta["version"] + "+v15-rad-20261024", "rules": meta["rules"] + mcloned, "v15_cloned_rules": len(mcloned)}
+    METADATA_V6.write_text(json.dumps(m6, ensure_ascii=False, indent=1), encoding="utf8")
+    from marketdata.services.documentary_metadata import DocumentaryMetadata
+    DocumentaryMetadata(METADATA_V6)
+    rule_docs = {(c["match"]["company_id"], c["match"]["document_id"]) for c in cloned}
+    return {"regras_de_controle_copiadas": len(cloned), "documentos_com_regra_copiada": len(rule_docs), "regras_de_metadados_copiadas": len(mcloned),
+            "linhas_anteriores_iguais_controle": prior.height, "linhas_anteriores_iguais_metadados": mprior.height}, rule_docs
+
+
+def controls_v10(policy, new_frames, rule_docs):
+    """Controls v9 + the new rows' controls + the B4 rule over the documents with balance-equation restrictions (module docstring)."""
+    from marketdata.services.accounting_controls import AccountingControls, EQUATIONS
+    old = pl.read_parquet(CONTROLS_V9)
+    catalog = json.loads(CATALOG_V6.read_text("utf8"))
+    codes = sorted({c for terms in EQUATIONS.values() for _, c, _ in terms} | {"1.01", "1.02", "1.01.01", "1.01.02", "2.03.09"})
+    # the equity subaccounts (2.03.xx) are the evidence of the B4 rule: without them the rule never sees the equity's own sum
+    accounts = pl.col("account_code").is_in(codes) | pl.col("account_code").str.contains(r"^2\.03\.\d+$")
+    docs = pl.DataFrame(sorted(rule_docs), schema=["company_id", "document_id"], orient="row") if rule_docs else None
+    added = []
+    for f in new_frames:
+        part = f.filter(accounts)
+        if docs is not None:  # documents with a copied rule: every account, as the scale documents of v12
+            part = pl.concat([part, f.join(docs, on=["company_id", "document_id"], how="semi")]).unique("canonical_id")
+        added.append(AccountingControls(catalog, policy).transform(part)["accounts"])
+    added = pl.concat(added, how="diagonal_relaxed").select(old.columns)
+    if added["canonical_id"].is_in(old["canonical_id"].implode()).any():
+        raise ValueError("controle de linha nova já existe nos v9")
+    balance = old.filter(pl.col("treatment_timeline").str.contains("balance_assets_liabilities_equity"))
+    frames = P12.released(sorted(set(balance["company_id"])))
+    ids = balance["canonical_id"].implode()
+    target = set()
+    for f in frames:
+        target |= {(c, str(d)) for c, d in f.filter(pl.col("canonical_id").is_in(ids)).select("company_id", "document_id").unique().iter_rows()}
+    tf = pl.DataFrame(sorted(target), schema=["company_id", "document_id"], orient="row")
+    recalculated = []
+    for f in frames:
+        part = (f.with_columns(pl.col("document_id").cast(pl.String)).join(tf, on=["company_id", "document_id"], how="semi")
+                .filter(accounts))
+        if part.height:
+            recalculated.append(AccountingControls(catalog, policy).transform(part)["accounts"])
+    new = pl.concat(recalculated, how="diagonal_relaxed").select(old.columns)
+    replaced = new.filter(pl.col("treatment_timeline").str.contains("equity_supported_by_subaccounts"))
+    fresh = replaced.filter(~pl.col("canonical_id").is_in(old["canonical_id"].implode())).height
+    controls = pl.concat([old.filter(~pl.col("canonical_id").is_in(replaced["canonical_id"].implode())), replaced, added]).sort("canonical_id")
+    if controls["canonical_id"].is_duplicated().any() or controls.height != old.height + added.height + fresh:
+        raise ValueError("controles v10: linhas repetidas, a mais ou a menos")
+    P.atomic_write_parquet(CONTROLS_V10, controls)
+    return {"linhas_v9": old.height, "linhas_novas": added.height, "documentos_balanco_recalculados": len(target),
+            "linhas_b4": replaced.height, "companhias_b4": sorted(set(replaced["company_id"])), "sha256": P.compute_file_sha256(CONTROLS_V10)}
+
+
+def anexos():
+    flat, rewrite = P12._helpers()
+    selection = pl.read_parquet(SELECTION)["company_id"].to_list()
+    run_pit = json.loads((V141 / "configs/run_pit_v14_1.json").read_text("utf8"))
+    basic_cfg = json.loads(Path(run_pit["stages"][0]["config"]).read_text("utf8"))
+    documentary = json.loads(Path(basic_cfg["documentary_accounts"]).read_text("utf8"))
+    receipt = {"rad": rad_folder(selection, {r["document_key"] for r in documentary["records"]})}
+    log(json.dumps(receipt["rad"]["particoes"], ensure_ascii=False))
+    docs_v12 = pl.read_parquet(DOCS_V12)
+    rad = rad_rows()
+    receipt["regras"], rule_docs = clone_rules(rad, docs_v12)
+    log(json.dumps(receipt["regras"], ensure_ascii=False))
+    # projection of the two new folders by stage (preparar_v11.project), appended after the v12 rows
+    P.EXEC = EXEC
+    accounts, receipt["projecao"], new_docs = {}, {}, []
+    for stage in run_pit["stages"]:
+        old = pl.read_parquet(stage["accounts"])
+        added = []
+        for tag, folder in (("dfp_2026", DFP26_DIR), ("rad_versoes", RAD_DIR)):
+            cache, docs = P.project(folder, stage, tag)
+            added.append(cache.select(old.columns))
+            if stage["engine"] == "basic":
+                new_docs.append(docs)
+        new = pl.concat([old] + added, how="vertical_relaxed")
+        if new.schema != old.schema or new["canonical_id"].is_duplicated().any() or not new.head(old.height).equals(old):
+            raise ValueError(f"{stage['name']}: linhas da v12 alteradas ou canonical_id repetido")
+        target = OUT / f"{stage['name']}_candidate_accounts_v15.parquet"
+        P.atomic_write_parquet(target, new)
+        accounts[stage["name"]] = target
+        receipt["projecao"][stage["name"]] = dict(linhas=new.height, anexadas=new.height - old.height, sha256=P.compute_file_sha256(target))
+        log(stage["name"], old.height, "+", new.height - old.height)
+    added_docs = pl.concat([d.select(docs_v12.columns).cast(docs_v12.schema) for d in new_docs])
+    documents = pl.concat([docs_v12, added_docs])
+    if documents["document_key"].is_duplicated().any():
+        raise ValueError("documentos: chave repetida")
+    P.atomic_write_parquet(DOCS_V15, documents)
+    receipt["documentos"] = dict(v12=docs_v12.height, anexados=added_docs.height, sha256=P.compute_file_sha256(DOCS_V15))
+    policy = json.loads(POLICY_V14.read_text("utf8"))
+    policy_v15 = policy | {"route_disagreement_action": ROUTE_RULE, "version": policy["version"] + "+v15-20261024"}
+    POLICY_V15.write_text(json.dumps(policy_v15, ensure_ascii=False, indent=2), encoding="utf8")
+    from marketdata.analytics.comparability_policy import ComparabilityPolicy
+    ComparabilityPolicy(policy_v15)
+    control_policy = {"precision_evidence": basic_cfg.get("precision_evidence", {}), "comparison_allowance": policy["comparison_allowance"],
+                      "owners_total_without_nci": P12.OWNERS_RULE, "equity_supported_by_subaccounts": EQUITY_RULE}
+    dfp26 = [pl.read_parquet(q) for q in sorted((DFP26_DIR / "accounting_released").glob("*.parquet"))]
+    receipt["controles"] = controls_v10(control_policy, dfp26 + [rad], rule_docs)
+    log(json.dumps(receipt["controles"], ensure_ascii=False))
+    dictionary = json.loads(DICT_BASIC.read_text("utf8"))
+    dictionary["same_document_growth"] = dictionary["same_document_growth"] | {"zero_comparative_from_prior_document": ZERO_RULE}
+    dictionary["version"] = dictionary["version"] + "+v15-20261024"
+    DICT_V15.write_text(json.dumps(dictionary, ensure_ascii=False, indent=2), encoding="utf8")
+    replacements = {str(CONTROLS_V9): str(CONTROLS_V10), str(METADATA_V5): str(METADATA_V6), str(DOCS_V12): str(DOCS_V15), str(DICT_BASIC): str(DICT_V15)}
+    stage_configs = {}
+    for path in [Path(s["config"]) for s in run_pit["stages"]] + [V14 / "individual_config_icpc09_v14.json"]:
+        cfg = json.loads(path.read_text("utf8"))
+        new = rewrite(cfg, replacements)
+        changed = {k for k, v in flat(new).items() if flat(cfg).get(k) != v}
+        if not changed <= {"account_controls", "documentary_metadata_catalog", "documents", "dictionary"}:
+            raise ValueError(f"{path.name}: chaves alteradas além das previstas: {changed}")
+        target = OUT / path.name.replace("_v14.json", "_v15.json")
+        target.write_text(json.dumps(new, ensure_ascii=False, indent=2), encoding="utf8")
+        stage_configs[str(path)] = str(target)
+    replacements |= stage_configs | {s["accounts"]: str(accounts[s["name"]]) for s in run_pit["stages"]} | {run_pit["comparability_policy"]: str(POLICY_V15)}
+    CONFIGS.mkdir(exist_ok=True)
+    predecessors = json.loads(BASE_CONFIG.read_text("utf8"))["maturity_predecessors"]
+    for run, source in (("pit", V141 / "configs/run_pit_v14_1.json"), ("restated", V14 / "configs/run_restated_v14.json"),
+                        ("icpc09", V141 / "configs/run_icpc09_v14_1.json")):
+        base = json.loads(source.read_text("utf8"))
+        cfg = rewrite(base, replacements) | {"output": str(EXEC / run / "regeneracao")}
+        changed = {k for k, v in flat(cfg).items() if flat(base).get(k) != v}
+        allowed = {"output", "comparability_policy", "documents"} | {k for k in changed if k.startswith("stages[") and k.endswith((".config", ".accounts"))}
+        if not changed <= allowed or "comparability_policy" not in changed:
+            raise ValueError(f"run_{run}_v15: chaves inesperadas {changed - allowed}")
+        (CONFIGS / f"run_{run}_v15.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=2), encoding="utf8")
+        if run != "icpc09":
+            reint = json.loads((V14 / f"configs/reintegrar_{run}_v14.json").read_text("utf8"))
+            reint.update(source_partitions=str(EXEC / run / "regeneracao/integration_partitions"), output=str(EXEC / run / "reintegrado"))
+            (CONFIGS / f"reintegrar_{run}_v15.json").write_text(json.dumps(reint, ensure_ascii=False, indent=2), encoding="utf8")
+            gaps = json.loads((V14 / f"configs/lacunas_{run}_v14.json").read_text("utf8"))
+            gaps.update(partitions=str(EXEC / run / "reintegrado/partitions"), documents=str(DOCS_V15), predecessors=predecessors)
+            (CONFIGS / f"lacunas_{run}_v15.json").write_text(json.dumps(gaps, ensure_ascii=False, indent=2), encoding="utf8")
+    receipt.update(configuracoes={Path(k).name: Path(v).name for k, v in replacements.items()},
+                   insumos={str(p.relative_to(ROOT)): P.compute_file_sha256(p) for p in (CATALOG_V6, METADATA_V6, CONTROLS_V10, POLICY_V15, DICT_V15, DOCS_V15)},
+                   regras_novas={"route_disagreement_action": ROUTE_RULE, "zero_comparative_from_prior_document": ZERO_RULE,
+                                 "equity_supported_by_subaccounts": EQUITY_RULE}, antecessoras_lacunas=predecessors)
+    (OUT / "anexos_v15.json").write_text(json.dumps(receipt, ensure_ascii=False, indent=2, default=str), encoding="utf8")
+    log(json.dumps({k: v for k, v in receipt.items() if k not in ("configuracoes", "rad")}, ensure_ascii=False, default=str)[:3000])
+
+
 if __name__ == "__main__":
-    {"fontes": fontes}[sys.argv[1]]()
+    {"fontes": fontes, "anexos": anexos}[sys.argv[1]]()
