@@ -245,3 +245,27 @@ def test_previous_selection_months_fill_the_beta_after_a_class_switch(tmp_path):
     assert new["beta_months_previous_selection"] > 0 and new["beta_months"] >= 24 and new["beta_capm"] == pytest.approx(1.2, abs=0.05)
     assert new["mom_12_1"] == plain["mom_12_1"]  # momentum is unchanged
     assert first["beta_months_previous_selection"] == 0  # nothing selected before the first formation
+
+
+def test_momentum_is_chained_across_a_break_covered_by_a_documented_window(tmp_path):
+    """v15 chain_documented_segments (B7): an unrecorded event inside a documented corrected window splits the series into two adjustment
+    segments, so the momentum was null; chained through the window's corrected return it equals the momentum of the true series."""
+    f = factors(tmp_path / "f.csv")
+    true = prices_from(f, beta=1.0)
+    d = date(2020, 2, 14)
+    broken = jump(prices_from(f, beta=1.0, segment_break=d), d, 0.5)  # an unadjusted event: new segment and a level jump
+    px = lambda p, day: p.filter(pl.col("date") <= day)["adjusted_close"][-1]
+    entry, exit = date(2020, 1, 2), date(2020, 3, 31)
+    corrected = px(true, exit) / px(true, entry) - 1
+    frame = with_window(entry, exit, "documental", px(broken, exit) / px(broken, entry) - 1, corrected)
+    base = {"known_at_formation": True}
+    old = ms.add_market_signals(frame, broken, f, CAP, {"event_corrections": base}).filter(pl.col("formation_date") == FD).row(0, named=True)
+    new = ms.add_market_signals(frame, broken, f, CAP, {"event_corrections": base | {"chain_documented_segments": True}}).filter(
+        pl.col("formation_date") == FD).row(0, named=True)
+    ref = ms.add_market_signals(frame, true, f, CAP).filter(pl.col("formation_date") == FD).row(0, named=True)
+    assert old["mom_12_1"] is None
+    assert new["mom_adjustment"] == "segmentos_encadeados" and new["mom_12_1"] == pytest.approx(ref["mom_12_1"], rel=1e-9)
+    susp = with_window(entry, exit, "suspend", None, None)
+    kept = ms.add_market_signals(susp, broken, f, CAP, {"event_corrections": base | {"chain_documented_segments": True}}).filter(
+        pl.col("formation_date") == FD).row(0, named=True)
+    assert kept["mom_12_1"] is None  # a suspended window has no return to chain through

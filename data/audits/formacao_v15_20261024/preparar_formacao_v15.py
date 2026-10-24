@@ -11,7 +11,8 @@ Parte de data/audits/formacao_v14_1_20261019/formacao_v14_1.json. Muda:
   - B2: endpoint_roll_sessions = 3 (ponta sem negócio rolada até 3 pregões, entrada para frente e saída para trás);
   - A1 e A2: market_signals.event_corrections.event_dates_in_span e known_at_rolled_exit;
   - A3: market_signals.signal_successions_by_date;
-  - B6: market_signals.signal_previous_selection (beta com os meses dos papéis selecionados antes pela companhia).
+  - B6: market_signals.signal_previous_selection (beta com os meses dos papéis selecionados antes pela companhia);
+  - B7: market_signals.event_corrections.chain_documented_segments (momentum encadeado pela janela documentada que cobre a quebra).
 Saídas: formacao_v15.json e preparar_formacao_v15.json.
 """
 import json
@@ -29,7 +30,7 @@ REPLACED = {ROOT / "data/research/serie_b3_20261002/series_b3.parquet": SERIES /
             ROOT / "data/research/serie_b3_v11_20261004/series_b3.parquet": SERIES / "serie_b3_v11_20261004/series_b3.parquet"}
 POLICY = {"presence_sessions": "provider_or_b3_trade"}
 SIGNALS = {"signal_successions_by_date": True, "signal_previous_selection": True}
-EVENTS = {"event_dates_in_span": True, "known_at_rolled_exit": True}
+EVENTS = {"event_dates_in_span": True, "known_at_rolled_exit": True, "chain_documented_segments": True}
 
 
 def main():

@@ -54,7 +54,9 @@ Optional v15 keys of the ``event_corrections`` block, false by default:
 - ``known_at_rolled_exit``: with ``known_at_formation``, the window of the previous quarter's formation is also known when it closed on
   the first session after this formation date (the formation date was not a session). Before, the same window was used when the date was
   a session and ignored when it was not, so the momentum was restricted in one case and uncorrected in the other.
-Columns added only with the option: ``mom_adjustment`` (b3_mensal, janela_corrigida, evento_fora_do_periodo, restrito or null), ``beta_months_replaced``,
+- ``chain_documented_segments`` (B7): a momentum null only because its two bars lie in adjacent adjustment segments is chained across the
+  break through the one documented corrected window that covers it (``chained_momentum``), labeled segmentos_encadeados.
+Columns added only with the option: ``mom_adjustment`` (b3_mensal, janela_corrigida, evento_fora_do_periodo, segmentos_encadeados, restrito or null), ``beta_months_replaced``,
 ``beta_months_excluded`` and ``signal_adjusted`` (any of the above). The factor-adjusted returns follow the new betas.
 """
 import re
@@ -159,7 +161,8 @@ def correction_windows(formation, material_log=0.01, prices=None):
         source = source.when(pl.col("w_series_return").is_not_null()).then(pl.lit("serie_do_papel"))
         original = pl.coalesce(original, pl.col("w_series_return"))
     w = w.with_columns(pl.when(pl.col("w_type") != "suspend").then((1 + pl.col("return_yahoo_adj_3m")) / (1 + original)).alias("w_k"),
-                       pl.when(pl.col("w_type") != "suspend").then(source).alias("w_k_source"))
+                       pl.when(pl.col("w_type") != "suspend").then(source).alias("w_k_source"),
+                       pl.when(pl.col("w_type") != "suspend").then(pl.col("return_yahoo_adj_3m")).alias("w_return"))
     w = w.drop([c for c in ["return_yahoo_adj_3m", "return_original_3m", "w_series_return"] if c in w.columns])
     w = w.with_columns(pl.when(pl.col("w_k").is_finite() & (pl.col("w_k") > 0)).then(pl.col("w_k")).alias("w_k"))
     return w.with_columns((pl.col("w_k").is_null() | (pl.col("w_k").log().abs() > material_log)).alias("w_material")).filter(
@@ -410,6 +413,58 @@ def _corrected_momentum(out, h, windows, dates_in_span=False):
     return {"mom_12_1": (1 + out["mom_12_1"]) * factor - 1, "mom_adjustment": label}
 
 
+def chained_momentum(betas, formation, prices, windows):
+    """v15 ``event_corrections.chain_documented_segments`` (B7 of the v15 plan): a momentum left null because its two month-end bars lie in
+    adjacent adjustment segments is chained across the break when one documented corrected window of the symbol (not a suspension) covers it:
+    its entry bar is in the start segment, its exit bar in the end segment, and it lies inside the span. Then
+    mom = P(w_entry) / P(start) x (1 + corrected window return) x P(end) / P(w_exit) - 1 (adjusted closes of the same series), labeled
+    segmentos_encadeados. Any other corrected or suspended window overlapping the span leaves the momentum null."""
+    seg = pl.col("adjustment_segment") if "adjustment_segment" in prices.columns else pl.lit(0)
+    daily = prices.filter((pl.col("adjusted_close") > 0) & pl.col("adjusted_close").is_finite()).select(
+        "provider_symbol", "date", "adjusted_close", seg.cast(pl.Int64).alias("segment"))
+    monthly = monthly_prices(prices, set(formation["provider_symbol"].drop_nulls().to_list())).with_columns(_index("month").alias("_i"))
+    todo = (betas.filter(pl.col("mom_12_1").is_null() & pl.col("mom_adjustment").is_null())
+            .join(formation.select(KEY + ["provider_symbol"]), on=KEY, how="inner").filter(pl.col("provider_symbol").is_not_null())
+            .with_columns(_index("formation_date").alias("_i")))
+    if todo.height == 0:
+        return betas
+    end = monthly.select("provider_symbol", (pl.col("_i") + 1).alias("_i"), pl.col("date").alias("_d_end"), pl.col("adjusted_close").alias("_p_end"),
+                         pl.col("segment").alias("_s_end"))
+    start = monthly.select("provider_symbol", (pl.col("_i") + 12).alias("_i"), pl.col("date").alias("_d_start"),
+                           pl.col("adjusted_close").alias("_p_start"), pl.col("segment").alias("_s_start"))
+    todo = todo.join(end, on=["provider_symbol", "_i"], how="inner").join(start, on=["provider_symbol", "_i"], how="inner").filter(
+        pl.col("_s_end") == pl.col("_s_start") + 1)
+    by_symbol = {k[0]: g for k, g in windows.partition_by("provider_symbol", as_dict=True).items()} if windows.height else {}
+    bars = {k[0]: g for k, g in daily.partition_by("provider_symbol", as_dict=True).items()}
+    found = []
+    for r in todo.iter_rows(named=True):
+        w = by_symbol.get(r["provider_symbol"])
+        if w is None:
+            continue
+        overlapping = w.filter((pl.col("w_entry") < r["_d_end"]) & (pl.col("w_exit") > r["_d_start"]))
+        if overlapping.height != 1:
+            continue
+        x = overlapping.row(0, named=True)
+        if x["w_type"] == "suspend" or x["w_return"] is None or not (r["_d_start"] <= x["w_entry"] and x["w_exit"] <= r["_d_end"]):
+            continue
+        b = bars.get(r["provider_symbol"])
+        at = lambda d: b.filter(pl.col("date") == d)
+        pe, px = at(x["w_entry"]), at(x["w_exit"])
+        if not pe.height or not px.height or pe["segment"][0] != r["_s_start"] or px["segment"][0] != r["_s_end"]:
+            continue
+        mom = pe["adjusted_close"][0] / r["_p_start"] * (1 + x["w_return"]) * r["_p_end"] / px["adjusted_close"][0] - 1
+        found.append({"company_id": r["company_id"], "formation_date": r["formation_date"], "_mom": mom, "_s": r["_d_start"], "_e": r["_d_end"]})
+    if not found:
+        return betas
+    f = pl.DataFrame(found, schema={"company_id": pl.String, "formation_date": pl.Date, "_mom": pl.Float64, "_s": pl.Date, "_e": pl.Date})
+    hit = pl.col("_mom").is_not_null()
+    return betas.join(f, on=KEY, how="left").with_columns(
+        pl.when(hit).then(pl.col("_mom")).otherwise(pl.col("mom_12_1")).alias("mom_12_1"),
+        pl.when(hit).then(pl.col("_s")).otherwise(pl.col("mom_start_date")).alias("mom_start_date"),
+        pl.when(hit).then(pl.col("_e")).otherwise(pl.col("mom_end_date")).alias("mom_end_date"),
+        pl.when(hit).then(pl.lit("segmentos_encadeados")).otherwise(pl.col("mom_adjustment")).alias("mom_adjustment")).drop("_mom", "_s", "_e")
+
+
 def market_value(formation, capitalization):
     """me_documental of the company in the formation month (FF3 frozen capitalization, monthly rows) and its date."""
     cap = capitalization.filter(pl.col("finalidade") == "mensal").select(
@@ -469,6 +524,8 @@ def add_market_signals(merged, prices, factors, capitalization, options=None, re
                               options.get("beta_min_months", 24), options.get("beta_max_months", 60), corrections=corrections, successions=successions,
                               successions_by_date=bool(options.get("signal_successions_by_date")), previous=previous)
     columns = list(COLUMNS)
+    if event is not None and event.get("chain_documented_segments"):  # v15 B7
+        betas = chained_momentum(betas, merged, prices, corrections["windows"])
     if event is not None:
         betas = betas.with_columns((pl.col("mom_adjustment").is_not_null() | (pl.col("beta_months_replaced").fill_null(0) > 0)
                                     | (pl.col("beta_months_excluded").fill_null(0) > 0)).alias("signal_adjusted"))
