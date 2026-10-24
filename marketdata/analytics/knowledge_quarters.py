@@ -221,6 +221,22 @@ class KnowledgeQuarters:
         cell.calculation = {"method": "same_document_exact_window", "document": doc, "window": [start, end], "reported": cell.calculation}
         return cell
 
+    def prior_document_window(self, mapping, start, end):
+        """v15 (B11): the exact window [start, end] as published in its own period's document (reference date ``end``), filed by the
+        cutoff; used only to replace a zero placeholder in the current document's comparative column."""
+        if self.latest_known:
+            return Cell(reasons={"same_document_growth_undefined_in_restated_mode"})
+        doc = self.observation["document_key"]
+        candidates = [r for statement in mapping["statements"]
+                      for r in self.index.get((statement, mapping["code"], start, end), [])
+                      if r["document_key"] != doc and r.get("reference_date") == end]
+        if not candidates:
+            return Cell(reasons={"prior_document_window_not_published"})
+        cell = self.evaluate_reported(mapping, start, end, candidates)
+        cell.calculation = {"method": "prior_document_exact_window", "documents": sorted({r["document_key"] for r in candidates}),
+                            "window": [start, end], "reported": cell.calculation}
+        return cell
+
     def apply_observation_restriction(self, cell):
         """A filing-level ambiguity is resolved only for equivalent selected rows.
 
@@ -332,6 +348,15 @@ class KnowledgeQuarters:
                 'max_source_units': policy.get('max_source_units'), 'difference': str(difference), 'relative_bound': str(relative_bound),
                 'units_bound': None if units_bound is None else str(units_bound), 'bound': str(bound), 'values': [str(c.value) for c in cells],
                 'not_performed': ['identification_of_the_correct_figure', 'notes_review_of_the_difference']}
+
+    def route_preference(self, kept, other, difference):
+        """v15 route_disagreement_action: the labeled assumption keeping ``kept`` (the route of the current document) over ``other``."""
+        policy = self.comparability_policy.settings.get('route_disagreement_action')
+        if not policy or kept.value is None or other.value is None or kept.signatures != other.signatures:
+            return None
+        return {'hypothesis': 'current_document_route_preferred', 'version': policy['version'], 'kept_route': kept.formula,
+                'other_route': other.formula, 'kept_value': str(kept.value), 'other_value': str(other.value), 'difference': str(difference),
+                'not_performed': ['identification_of_the_revised_quarter', 'notes_review_of_the_difference']}
 
     def reconciliation_limit(self, cells):
         if not self.comparability_policy.settings.get('comparison_allowance'):
@@ -832,7 +857,11 @@ class KnowledgeQuarters:
                             selection.setdefault('tolerance_assumption', relative)
                         elif diff > effective_bound:
                             disagreements.append(c)
-                if disagreements:
+                preferred = [self.route_preference(direct, c, direct.value - c.value) for c in disagreements]
+                if disagreements and all(preferred):
+                    selection['route_preference_assumption'] = preferred[0]
+                    selection['comparison'] = 'conflict_current_document_preferred'
+                elif disagreements:
                     reasons.add("direct_derived_disagreement")
                     selection['comparison'] = 'conflict'
                 else:
@@ -883,12 +912,18 @@ class KnowledgeQuarters:
                         'reason': precision_reason, 'sources': sources}
                     if bound is None or diff > max(self.tolerance, bound):
                         relative = self.relative_route_acceptance([derived, accumulated], derived.value - accumulated.value)
+                        preferred = None if relative else self.route_preference(accumulated, derived, accumulated.value - derived.value)
                         if relative:
                             selection['tolerance_assumption'] = relative
+                        elif preferred:
+                            selection['route_preference_assumption'] = preferred
+                            chosen = accumulated
+                            reasons = set(accumulated.reasons) | (reasons - set(derived.reasons))
                         else:
                             reasons.add('valid_ttm_routes_disagree')
             selection['selected_route'] = chosen.formula
             selection['comparison'] = ('conflict' if reasons and alternatives else
+                                       'conflict_current_document_preferred' if 'route_preference_assumption' in selection else
                                        'reconciled' if len(alternatives)==2 else 'single_valid_route' if alternatives else 'no_valid_route')
             origins = chosen.origins if not reasons or len(alternatives)<2 else derived.origins | accumulated.origins
             result = Cell(None if reasons else chosen.value, reasons, set(origins),

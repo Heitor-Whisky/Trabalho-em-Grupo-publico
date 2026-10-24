@@ -48,6 +48,14 @@ class ComparabilityPolicy:
             if (fraction is None or not fraction.is_finite() or not Decimal(0) < fraction <= Decimal('0.01')
                     or (units is not None and (type(units) is not int or not 1 <= units <= 10))):
                 raise ValueError('route_relative_tolerance requires a version, 0 < fraction <= 0.01 and, if given, 1 <= max_source_units <= 10')
+        # v15 (B5 of the v14.1 review): when the two valid twelve-month routes disagree beyond every tolerance, the route anchored on the
+        # current document wins (the exact reported twelve months, else YTD_t + annual_t-1 - YTD_t-1 with the comparative of the same
+        # document) instead of nulling the cell; the quarter sum rests on earlier ITRs whose quarters the current YTD already revised.
+        # Labeled hypothesis current_document_route_preferred (route_preference_assumption). Absent by default.
+        preference = s.get('route_disagreement_action')
+        if preference is not None and (not isinstance(preference, dict) or not preference.get('version')
+                                       or preference.get('prefer') != 'current_document_route'):
+            raise ValueError('route_disagreement_action requires a version and prefer = current_document_route')
         allowance = s.get('comparison_allowance', {})
         if allowance:
             units = Decimal(str(allowance.get('source_units', 0)))
@@ -286,7 +294,8 @@ def result_metadata(cell, engine):
               for n in nodes if 'scope_assumption' in n}
     # v12: attribution resolved by the controls layer (owners_equal_total_no_nci_proven) and immaterial route
     # differences accepted under route_relative_tolerance.
-    controls = {json.dumps(n[k], sort_keys=True): n[k] for n in nodes for k in ('control_assumption', 'tolerance_assumption') if k in n}
+    controls = {json.dumps(n[k], sort_keys=True): n[k] for n in nodes
+                for k in ('control_assumption', 'tolerance_assumption', 'route_preference_assumption') if k in n}
     continuity = bool(hypotheses)
     hypotheses.update(estimates)
     hypotheses.update(scopes)

@@ -101,3 +101,24 @@ def test_relative_tolerance_without_unit_cap():
     big.ttm_accumulated = lambda mapping, end: Cell(Decimal(101), origins=old.origins, signatures=old.signatures, formula="independent_valid_route")
     cell = big.ttm(M, "2023-09-30")
     assert cell.value == Decimal(100) and cell.calculation["tolerance_assumption"]["units_bound"] is None
+
+
+def test_route_disagreement_keeps_the_current_document_route_when_configured():
+    """v15 route_disagreement_action (B5 of the v14.1 review): 79 of 84 conflicts were the sum of earlier ITR quarters against the YTD
+    of the current document; with the key the accumulated route of the current document is kept, labeled, instead of a null cell."""
+    from tests.test_ttm_reported_routes import intermediate_rows
+    r = intermediate_rows()
+    d = docs(r)
+    policy = B | {"route_disagreement_action": {"version": "teste", "prefer": "current_document_route"}}
+    e = KnowledgeQuarters(r, d, d[-1], comparability_policy=ComparabilityPolicy(policy))
+    old = e.ttm(M, "2023-09-30")
+    e.ttm_accumulated = lambda mapping, end: Cell(Decimal(130), origins=old.origins, signatures=old.signatures, formula="independent_valid_route")
+    cell = e.ttm(M, "2023-09-30")
+    assert cell.value == Decimal(130) and not cell.reasons
+    assumption = cell.calculation["route_preference_assumption"]
+    assert assumption["hypothesis"] == "current_document_route_preferred" and assumption["kept_route"] == "independent_valid_route"
+    assert cell.calculation["comparison"] == "conflict_current_document_preferred"
+    assert result_metadata(cell, e)["hypothesis_dependent"]
+    assert "valid_ttm_routes_disagree" in relative_engine().ttm(M, "2023-09-30").reasons  # without the key: unchanged
+    with pytest.raises(ValueError, match="route_disagreement_action"):
+        ComparabilityPolicy(B | {"route_disagreement_action": {"version": "x", "prefer": "quarter_sum"}})

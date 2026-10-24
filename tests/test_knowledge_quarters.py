@@ -206,3 +206,27 @@ def test_policy_b_preserves_reported_flow_and_ttm_with_break_warning():
     assert q.value == Decimal(100)
     assert not q.reasons
     assert any(x.get('warning') == 'external_accounting_break_crossed' for x in q.calculation.get('description_equivalence', []))
+
+
+def test_zero_comparative_is_replaced_by_the_prior_period_document_when_configured():
+    """v15 same_document_growth.zero_comparative_from_prior_document (B11 of the v14.1 review, e.g. Unipar 2014): the current ITR reports
+    its prior-year comparative as 0 while the prior ITR published 80 for the same window; the 0 is a placeholder."""
+    rows = [row("2022-06-30", "2022-01-01", 80, "2022-08-01"),  # the prior period's own document
+            row("2023-06-30", "2023-01-01", 100, "2023-08-01"),
+            row("2022-06-30", "2022-01-01", 0, "2023-08-01", ref="2023-06-30")]  # the comparative column of the current document
+    e = engine(rows)
+    assert e.same_document(M, "2022-01-01", "2022-06-30").value == 0
+    assert e.prior_document_window(M, "2022-01-01", "2022-06-30").value == 80
+
+    class Fake:
+        dictionary = {"same_document_growth": {"variables": ["flow"], "zero_comparative_from_prior_document": {"version": "teste"}}}
+    current, comparative = e.same_document(M, "2023-01-01", "2023-06-30"), e.same_document(M, "2022-01-01", "2022-06-30")
+    out = QuarterlyResearch.zero_comparative_from_prior_document(Fake(), e, M, "2022-01-01", "2022-06-30", current, comparative)
+    assert out.value == 80 and out.calculation["control_assumption"]["hypothesis"] == "zero_comparative_replaced_by_prior_document"
+    Fake.dictionary = {"same_document_growth": {"variables": ["flow"]}}
+    assert QuarterlyResearch.zero_comparative_from_prior_document(Fake(), e, M, "2022-01-01", "2022-06-30", current, comparative) is None
+    Fake.dictionary = {"same_document_growth": {"zero_comparative_from_prior_document": {"version": "teste"}}}
+    genuine = [r for r in rows if r["document_key"] != rows[0]["document_key"]] + [row("2022-06-30", "2022-01-01", 0, "2022-08-01")]
+    g = engine(genuine)
+    assert QuarterlyResearch.zero_comparative_from_prior_document(Fake(), g, M, "2022-01-01", "2022-06-30", g.same_document(M, "2023-01-01", "2023-06-30"),
+                                                                  g.same_document(M, "2022-01-01", "2022-06-30")) is None  # really zero before

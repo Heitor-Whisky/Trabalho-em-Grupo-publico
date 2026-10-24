@@ -393,6 +393,26 @@ class QuarterlyResearch:
                        {"method": "mean", "inputs": [current.calculation, ind_cell.calculation], "scope_assumption": hypothesis})
         return ind_cell, average
 
+    def zero_comparative_from_prior_document(self, engine, mapping, start, end, current, comparative):
+        """v15 dictionary key same_document_growth.zero_comparative_from_prior_document ({"version": ...}; B11 of the v14.1 review): a
+        prior-year comparative reported as zero in the current document, against a positive current column, is a placeholder when the
+        prior period's own document published a non-zero value for the same window by the cutoff; that value replaces it, labeled with the
+        hypothesis zero_comparative_replaced_by_prior_document. The external accounting breaks still null the growth across a break.
+        Returns the replacement cell or None (rule not applicable)."""
+        rule = (self.dictionary.get("same_document_growth") or {}).get("zero_comparative_from_prior_document")
+        if not rule or comparative.value is None or comparative.value != 0 or comparative.reasons:
+            return None
+        if current.value is None or current.reasons or current.value <= 0:
+            return None
+        prior = engine.prior_document_window(mapping, start, end)
+        if prior.value is None or prior.reasons or prior.value == 0:
+            return None
+        hypothesis = {"hypothesis": "zero_comparative_replaced_by_prior_document", "version": rule["version"], "window": [start, end],
+                      "not_performed": ["proof_that_the_comparative_zero_is_a_placeholder_and_not_a_restatement"]}
+        return Cell(prior.value, set(), set(prior.origins), set(prior.signatures), prior.formula,
+                    {"method": "prior_document_window_for_zero_comparative", "replaced": comparative.calculation, "source": prior.calculation,
+                     "control_assumption": hypothesis})
+
     def basic_cells(self, engine, end, breaks):
         cells = {}
         # Opt-in: growth inside the observation's own document (current column vs
@@ -411,6 +431,10 @@ class QuarterlyResearch:
                                                       ("ytd", engine.fiscal_start(end, year_end), engine.fiscal_start(prior, year_end))]:
                         cells[f"{name}_{label}_same_doc"] = engine.same_document(m, start, end)
                         cells[f"{name}_{label}_same_doc_prior_year"] = engine.same_document(m, prior_start, prior)
+                        replaced = self.zero_comparative_from_prior_document(engine, m, prior_start, prior, cells[f"{name}_{label}_same_doc"],
+                                                                             cells[f"{name}_{label}_same_doc_prior_year"])
+                        if replaced is not None:
+                            cells[f"{name}_{label}_same_doc_prior_year"] = replaced
             else:
                 cells[name + "_prior_year_at_current_cutoff"] = engine.quarter(m, quarter_end(end, -4))
                 cells[name + "_average"] = mean_stock(cells[name], cells[name + "_prior_year_at_current_cutoff"])

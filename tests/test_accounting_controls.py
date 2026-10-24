@@ -149,3 +149,23 @@ def test_scale_rounding_tolerance_preserves_balance_and_revenue():
     assert r_strict['accounts'].filter(pl.col('account_code') == '1')['analytic_value'][0] is None
     r_tol = AccountingControls(policy={'scale_rounding_tolerance': True}).transform(pl.DataFrame(rows))
     assert r_tol['accounts'].filter(pl.col('account_code') == '1')['analytic_value'][0] == Decimal('1385365000')
+
+
+def test_equity_supported_by_its_subaccounts_survives_a_liabilities_divergence():
+    """v15 equity_supported_by_subaccounts (B4 of the v14.1 review, e.g. BR_CVM_019909 2021-09-30): Ativo = Passivo Total passes,
+    Ativo = PC + PNC + PL fails and the PL equals the sum of its 2.03.xx; the error is in the liabilities, so the PL is kept."""
+    rows = [row('1', 1000, 'BPA'), row('2', 1000, 'BPP'), row('2.01', 300, 'BPP'), row('2.02', 250, 'BPP'), row('2.03', 400, 'BPP'),
+            row('2.03.01', 350, 'BPP'), row('2.03.02', 50, 'BPP')]  # PC + PNC + PL = 950: the liabilities miss 50
+    strict = run(rows)['accounts']
+    assert strict.filter(pl.col('account_code') == '2.03')['analytic_value'][0] is None
+    out = AccountingControls(policy={'equity_supported_by_subaccounts': {'version': 'v15'}}).transform(pl.DataFrame(rows))
+    a = {r['account_code']: r for r in out['accounts'].to_dicts()}
+    assert a['2.03']['analytic_value'] == 400 and 'equity_supported_by_subaccounts' in a['2.03']['control_warnings']
+    assert a['2.01']['analytic_value'] is None and a['2.02']['analytic_value'] is None and a['1']['analytic_value'] == 1000
+    check = out['controls'].filter(pl.col('control') == 'balance_assets_liabilities_equity').row(0, named=True)
+    assert check['status'] == 'divergence' and check['resolution'] == 'equity_supported_by_subaccounts'
+    wrong = [r for r in rows if r['account_code'] != '2.03.02'] + [row('2.03.02', 80, 'BPP')]  # the PL itself disagrees with its parts
+    kept = AccountingControls(policy={'equity_supported_by_subaccounts': {'version': 'v15'}}).transform(pl.DataFrame(wrong))['accounts']
+    assert kept.filter(pl.col('account_code') == '2.03')['analytic_value'][0] is None
+    with pytest.raises(ValueError, match='requires a version'):
+        AccountingControls(policy={'equity_supported_by_subaccounts': True})

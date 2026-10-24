@@ -636,3 +636,51 @@ def test_fallback_tier_adds_rows_without_changing_a_main_choice():
     assert y["ticker"] == "AAA3" and y["selection_tier"] == "fallback" and y["full_history"]
     both = select_instruments(young.filter(pl.col("ticker").is_in(["AAA3", "AAA4"])), keys, tiered).row(0, named=True)
     assert both["ticker"] == "AAA4" and both["selection_tier"] == "main"  # the young ON does not displace a PN with a full year
+
+
+def test_b3_trade_sessions_count_when_the_provider_has_no_bar():
+    """v15 presence_sessions = provider_or_b3_trade (B1 of the v14.1 review): Natura 2019 lost presence and coverage on 22 sessions with
+    large B3 trades but no Yahoo bar. With the key, a session with a B3 trade counts as covered and traded; prices are untouched."""
+    from marketdata.services.formation_panel import b3_liquidity_prices
+    p = v6_prices().filter(pl.col("provider_symbol") != "^BVSP")
+    cal = market_calendar(p, 1)
+    gap = [d for d in cal["date"].to_list() if date(2021, 6, 1) <= d <= date(2021, 6, 30)]
+    yahoo = p.filter(~((pl.col("provider_symbol") == "AAA3.SA") & pl.col("date").is_in(gap)))  # the provider misses a month of bars
+    b3 = p.select("provider_symbol", "date", (pl.col("close") * pl.col("volume")).cast(pl.Float64).alias("financial_volume"),
+                  pl.lit(10, pl.Int64).alias("quantity"))
+    policy, dates = {"minimum_presence": 0.95, "minimum_coverage": 1.0}, [date(2022, 3, 31)]
+    old = yahoo_liquidity(v6_candidates(), b3_liquidity_prices(yahoo, b3), cal, dates, policy).filter(pl.col("ticker") == "AAA3").row(0, named=True)
+    new_prices = b3_liquidity_prices(yahoo, b3, b3_sessions=True)
+    new = yahoo_liquidity(v6_candidates(), new_prices, cal, dates, policy).filter(pl.col("ticker") == "AAA3").row(0, named=True)
+    assert not old["liquidity_95"] and old["coverage_fraction"] < 1.0
+    assert new["liquidity_95"] and new["presence"] == 1.0 and new["coverage_fraction"] == 1.0
+    assert new_prices.filter(pl.col("provider_symbol") == "AAA3.SA").height == p.filter(pl.col("provider_symbol") == "AAA3.SA").height
+    no_trade = b3.with_columns(pl.when((pl.col("provider_symbol") == "AAA3.SA") & pl.col("date").is_in(gap)).then(0).otherwise(pl.col("quantity")).alias("quantity"))
+    still = yahoo_liquidity(v6_candidates(), b3_liquidity_prices(yahoo, no_trade, b3_sessions=True), cal, dates, policy).filter(pl.col("ticker") == "AAA3").row(0, named=True)
+    assert not still["liquidity_95"]  # no bar and no B3 trade: still missing
+
+
+KEY = ["company_id", "formation_date"]
+
+
+def test_untraded_end_rolls_to_the_nearest_traded_session():
+    """v15 endpoint_roll_sessions (B2): AAA3 has no trade on 2022-10-03, the entry session of the 2022-09-30 formation; with roll = 3 the
+    entry moves forward to the next traded session and the return is observed. Exits roll backward, so windows never overlap."""
+    p = prices()
+    calendar = market_calendar(p, minimum_symbols=2)
+    formation = select_statements(panel(), [date(2022, 3, 31), date(2022, 6, 30), date(2022, 9, 30)], 365)
+    plain = build_returns(formation, p, calendar)[0]
+    rolled, renames = build_returns(formation, p, calendar, roll=3)
+    a3 = rolled.filter((pl.col("company_id") == "A") & (pl.col("formation_date") == date(2022, 9, 30))).row(0, named=True)
+    assert a3["entry"] == date(2022, 10, 4) and a3["entry_roll_sessions"] == 1 and a3["return_status"] == "observed"
+    assert a3["return_yahoo_adj"] == pytest.approx(a3["exit_adjusted"] / a3["entry_adjusted"] - 1, rel=1e-12)
+    same = rolled.filter(pl.col("entry_roll_sessions") == 0).drop("entry_roll_sessions", "exit_roll_sessions")
+    assert same.sort(KEY).equals(plain.join(same.select(KEY), on=KEY, how="semi").sort(KEY).select(same.columns))
+    assert renames["entry_roll_sessions"] == "entry_roll_sessions_3m"
+    # an untraded exit moves backward: the last traded session before the exit, after the entry
+    gap = p.with_columns(pl.when((pl.col("provider_symbol") == "AAA3.SA") & (pl.col("date") == date(2022, 6, 30))).then(0).otherwise(pl.col("volume")).alias("volume"))
+    back = build_returns(formation, gap, market_calendar(gap, 2), roll=3)[0]
+    a1 = back.filter((pl.col("company_id") == "A") & (pl.col("formation_date") == date(2022, 3, 31))).row(0, named=True)
+    assert a1["exit"] == date(2022, 6, 29) and a1["exit_roll_sessions"] == 1 and a1["return_status"] == "observed"
+    tight = build_returns(formation, p, calendar, roll=0)[0]
+    assert tight.filter((pl.col("company_id") == "A") & (pl.col("formation_date") == date(2022, 9, 30)))["return_status"][0] == "observed_without_volume_at_endpoint"

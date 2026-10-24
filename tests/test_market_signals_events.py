@@ -152,3 +152,76 @@ def test_predecessor_months_enter_the_successor_beta_only_with_signal_succession
     assert plain["beta_capm"] is None and plain["beta_months"] < 24
     assert spliced["beta_months_predecessor"] > 0 and spliced["beta_months"] >= 24 and spliced["beta_capm"] == pytest.approx(1.2, abs=0.05)
     assert spliced["mom_12_1"] == plain["mom_12_1"]
+
+
+def evidence_window(entry, exit, kind, original, corrected, evidence, window_formation=date(2019, 12, 31)):
+    return with_window(entry, exit, kind, original, corrected).with_columns(
+        pl.when(pl.col("formation_date") == FD).then(None).otherwise(pl.lit(evidence)).alias("return_correction_evidence_3m"),
+        pl.when(pl.col("formation_date") == FD).then(pl.col("formation_date")).otherwise(pl.lit(window_formation)).alias("formation_date"))
+
+
+def test_event_dates_reads_iso_brazilian_and_yearless_dates_inside_the_window():
+    text = "Aviso de 20/12/2012: JCP; ex em 02/01/2013; data com 2012-12-28; bonificação com ex em 27/12; 12,85 %"
+    assert ms.event_dates(text, date(2012, 10, 1), date(2013, 1, 2)) == [date(2012, 12, 20), date(2012, 12, 27), date(2012, 12, 28), date(2013, 1, 2)]
+    assert ms.event_dates(None, date(2012, 10, 1), date(2013, 1, 2)) == []
+
+
+def test_window_cut_at_the_span_start_with_its_event_before_the_span_is_ignored(tmp_path):
+    """v15 event_dates_in_span (A1 of the v14.1 review): the window of a formation one year earlier reaches the momentum span only by
+    its rolled exit session; its event (ex-date) is before the span start, so the span's price ratio is untouched."""
+    f = factors(tmp_path / "f.csv")
+    p = prices_from(f, beta=1.0)
+    # span of the 2020-06-30 formation: last bar of 2019-06 to last bar of 2020-05; the window ends on 2019-07-01
+    frame = evidence_window(date(2019, 4, 1), date(2019, 7, 1), "documental", 0.4, 0.1, "desdobramento com ex em 02/05/2019",
+                            window_formation=date(2019, 3, 31))
+    old = ms.add_market_signals(frame, p, f, CAP, {"event_corrections": {}}).filter(pl.col("formation_date") == FD).row(0, named=True)
+    new = ms.add_market_signals(frame, p, f, CAP, {"event_corrections": {"event_dates_in_span": True}}).filter(pl.col("formation_date") == FD).row(0, named=True)
+    ref = ms.add_market_signals(frame, p, f, CAP).filter(pl.col("formation_date") == FD).row(0, named=True)
+    assert old["mom_12_1"] is None and old["mom_adjustment"] == "restrito"
+    assert new["mom_adjustment"] == "evento_fora_do_periodo" and new["mom_12_1"] == pytest.approx(ref["mom_12_1"], rel=1e-12)
+    inside = evidence_window(date(2019, 4, 1), date(2019, 7, 1), "documental", 0.4, 0.1, "ex no pregão de saída, 01/07/2019",
+                             window_formation=date(2019, 3, 31))
+    kept = ms.add_market_signals(inside, p, f, CAP, {"event_corrections": {"event_dates_in_span": True}}).filter(pl.col("formation_date") == FD).row(0, named=True)
+    assert kept["mom_adjustment"] == "janela_corrigida"  # every event inside the span and k known: momentum takes k
+    unknown = evidence_window(date(2019, 4, 1), date(2019, 7, 1), "suspend", 0.4, None, "", window_formation=date(2019, 3, 31))
+    still = ms.add_market_signals(unknown, p, f, CAP, {"event_corrections": {"event_dates_in_span": True}}).filter(pl.col("formation_date") == FD).row(0, named=True)
+    assert still["mom_12_1"] is None and still["mom_adjustment"] == "restrito"  # no date in the evidence: unchanged
+
+
+def test_previous_quarter_window_with_a_rolled_exit_is_known_at_the_formation(tmp_path):
+    """v15 known_at_rolled_exit (A2): the previous quarter's window was due on the formation date and closed on the next session; it is
+    known like a window that closed on the formation date itself, instead of being silently ignored."""
+    f = factors(tmp_path / "f.csv")
+    true = prices_from(f, beta=1.2)
+    p = jump(true, date(2020, 5, 15), 3.0)  # provider error inside the span, documented in the window
+    frame = evidence_window(date(2020, 4, 1), date(2020, 7, 2), "documental", 3.0 * 1.05 - 1, 0.05, "evento com ex em 15/05/2020",
+                            window_formation=date(2020, 3, 31))
+    base = {"known_at_formation": True, "event_dates_in_span": True}
+    ignored = ms.add_market_signals(frame, p, f, CAP, {"event_corrections": base}).filter(pl.col("formation_date") == FD).row(0, named=True)
+    known = ms.add_market_signals(frame, p, f, CAP, {"event_corrections": base | {"known_at_rolled_exit": True}}).filter(pl.col("formation_date") == FD).row(0, named=True)
+    assert ignored["mom_adjustment"] is None  # the window is not seen: momentum carries the provider error
+    assert known["mom_adjustment"] == "janela_corrigida"
+    ref = ms.add_market_signals(frame, true, f, CAP).filter(pl.col("formation_date") == FD).row(0, named=True)
+    assert known["mom_12_1"] == pytest.approx((1 + ignored["mom_12_1"]) * (1.05 / (3.0 * 1.05)) - 1, rel=1e-12)
+    assert abs(known["mom_12_1"] - ref["mom_12_1"]) < abs(ignored["mom_12_1"] - ref["mom_12_1"])
+
+
+def test_listed_successor_uses_the_predecessor_up_to_the_succession_date(tmp_path):
+    """v15 signal_successions_by_date (A3, PCAR4 -> PCAR3): the successor already traded thinly before the class unification; its own
+    sparse months used to block the predecessor's months, so the beta had too few months. Up to the succession date the predecessor is
+    the instrument, as in the liquidity alias."""
+    f = factors(tmp_path / "f.csv")
+    full = prices_from(f, beta=1.2)
+    d = date(2019, 9, 16)
+    pred = full.filter(pl.col("date") < d).with_columns(pl.lit("AAAA4.B3").alias("provider_symbol"))
+    early = full.filter((pl.col("date") >= date(2016, 1, 1)) & (pl.col("date") < date(2016, 4, 1)))  # a short traded stretch long before
+    succ = pl.concat([early, full.filter(pl.col("date") >= d)])
+    frame = with_window(date(2018, 1, 2), date(2018, 3, 29), "documental", 0.1, 0.1).with_columns(pl.lit("2015-01-02").alias("occurrence_start"))
+    p = pl.concat([pred, succ])
+    s = pl.DataFrame({"provider_symbol": ["AAAA3.SA"], "predecessor_symbol": ["AAAA4.B3"], "succession_date": [d.isoformat()]})
+    opts = {"event_corrections": {}, "signal_successions": True}
+    old = ms.add_market_signals(frame, p, f, CAP, opts, successions=s).filter(pl.col("formation_date") == FD).row(0, named=True)
+    new = ms.add_market_signals(frame, p, f, CAP, opts | {"signal_successions_by_date": True}, successions=s).filter(pl.col("formation_date") == FD).row(0, named=True)
+    assert old["beta_months"] < 24 and old["beta_capm"] is None
+    assert new["beta_months"] >= 24 and new["beta_months_predecessor"] > old["beta_months_predecessor"]
+    assert new["beta_capm"] == pytest.approx(1.2, abs=0.05)

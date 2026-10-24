@@ -89,6 +89,12 @@ class AccountingControls:
         # the three rows). Without the key nothing changes. The NCI rows must be in the transformed source.
         rule=self.policy.get('owners_total_without_nci')
         if rule is not None and (not isinstance(rule,dict) or not rule.get('version')):raise ValueError('owners_total_without_nci requires a version')
+        # v15 equity_supported_by_subaccounts ({'version': ...}): with Ativo = Passivo Total passing and Ativo = PC + PNC + PL failing,
+        # an equity (2.03) equal to the sum of its own direct subaccounts (2.03.xx) of the same document is preserved: the divergence is
+        # located in the liabilities (PC/PNC), which stay restricted (warning equity_supported_by_subaccounts). Without the key nothing changes.
+        equity_rule=self.policy.get('equity_supported_by_subaccounts')
+        if equity_rule is not None and (not isinstance(equity_rule,dict) or not equity_rule.get('version')):
+            raise ValueError('equity_supported_by_subaccounts requires a version')
         self._nci={}
         self.rules_by_key=defaultdict(list)
         ids=set()
@@ -246,6 +252,25 @@ class AccountingControls:
                 invalid[cid_p] = [n for n in invalid[cid_p] if n != 'balance_assets_liabilities_equity']
                 bpa[0]['control_warnings'].append('balance_subtotals_unresolved_totals_supported')
                 bpp[0]['control_warnings'].append('balance_subtotals_unresolved_totals_supported')
+        if (self.policy.get('equity_supported_by_subaccounts') and balance_totals and balance_totals['status'] == 'passed'
+                and balance_ale and balance_ale['status'] == 'divergence'):
+            equity = index.get(('BPP', '2.03'), [])
+            children = [r for (st, code), found in index.items() if st == 'BPP' and re.fullmatch(r'2\.03\.\d+', code or '') for r in found]
+            usable = (len(equity) == 1 and equity[0]['analytic_value'] is not None and equity[0]['quality_status'] == 'available' and children
+                      and all(r['analytic_value'] is not None and r['quality_status'] == 'available' for r in children)
+                      and len({r['account_code'] for r in children}) == len(children))
+            if usable:
+                quantum = {'MIL': Decimal(1000), 'MIL_REAIS': Decimal(1000), 'MILHAO': Decimal(1000000), 'MILHOES': Decimal(1000000)}
+                half = sum((quantum.get(r.get('scale'), Decimal(1)) / 2 for r in [equity[0], *children]), Decimal(0))
+                tolerance = max(decimal(self.policy['absolute_tolerance_brl']), half)
+                gap = equity[0]['analytic_value'] - sum((r['analytic_value'] for r in children), Decimal(0))
+                if abs(gap) <= tolerance:
+                    cid = equity[0]['canonical_id']
+                    invalid[cid] = [n for n in invalid[cid] if n != 'balance_assets_liabilities_equity']
+                    equity[0]['control_warnings'].append('equity_supported_by_subaccounts')
+                    balance_ale['resolution'] = 'equity_supported_by_subaccounts'
+                    balance_ale['hypothesis_version'] = self.policy['equity_supported_by_subaccounts']['version']
+                    balance_ale['supporting_canonical_ids'] = [r['canonical_id'] for r in children]
         if balance_ale and balance_ale['status'] == 'passed' and balance_totals and balance_totals['status'] == 'divergence':
             bpa = index.get(('BPA', '1'), [])
             if len(bpa) == 1:
