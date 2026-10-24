@@ -141,10 +141,41 @@ def test_no_deprecated_width_flags():
 
 def test_page_titles_match_navigation(ui_environment):
     from ui import navigation
-    redesigned = {navigation.RESEARCH_TOOLS} | {"pages/6_atualizacao.py"}
+    redesigned = {navigation.RESEARCH_TOOLS, navigation.EXTRACTOR} | {"pages/6_atualizacao.py"}
     for spec in navigation.PAGES:
         if spec.group not in redesigned and spec.file not in redesigned:
             continue
         app = AppTest.from_file(str(ROOT / "ui" / spec.file)).run(timeout=30)
         assert not app.exception, (spec.file, [e.message for e in app.exception])
         assert app.title[0].value == spec.title, spec.file
+
+
+def test_extractor_page_keeps_sources_offline_default_and_three_export_formats(tmp_path):
+    """The generic extractor (docs/EXTRACTOR_GUIDE.md › Interface): CVM, B3 and Yahoo filters, local files only by default,
+    a filter change invalidates the export, and the ZIP is offered in Parquet, CSV and Excel."""
+    import io
+    import zipfile
+    from tests.test_extraction_service import cvm_archive
+    cvm_archive(tmp_path)
+    at = AppTest.from_file(str(ROOT / "ui/pages/0_extrair.py"), default_timeout=60).run()
+    assert at.checkbox(key="extract_offline").value is True
+    at.text_input(key="extract_ids_cvm").set_value("123")
+    at.date_input(key="extract_start").set_value(__import__("datetime").date(2023, 1, 1))
+    at.text_input(key="extract_workspace").set_value(str(tmp_path / "workspace"))
+    at.text_area(key="extract_raw").set_value(str(tmp_path)).run()
+    at.button[0].click().run()
+    assert not at.exception, [e.message for e in at.exception]
+    for fmt in ("parquet", "csv", "xlsx"):
+        at.segmented_control(key="extract_format").set_value(fmt).run()
+        assert not at.exception and len(at.get("download_button")) == 1, fmt
+    bundle = at.session_state["extract_result"][1]
+    with zipfile.ZipFile(io.BytesIO(bundle.export_bytes("csv"))) as z:
+        assert "manifest.json" in z.namelist()
+    at.text_input(key="extract_ids_cvm").set_value("456").run()
+    assert not at.get("download_button")
+    at.radio(key="extract_product").set_value("Cotações").run()
+    for source in ("B3", "Yahoo"):
+        at.selectbox(key="extract_source").set_value(source).run()
+        assert not at.exception, source
+        assert at.checkbox(key="extract_offline").value is True
+    assert any(t.label.startswith("Símbolos Yahoo") for t in at.text_input)
