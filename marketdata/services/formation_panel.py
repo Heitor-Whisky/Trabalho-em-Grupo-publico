@@ -200,7 +200,8 @@ def _roll_endpoints(f, bars, calendar, trades, roll):
     return f.drop("_rr", "_ientry", "_iexit", "_entry_t", "_ientry_t", "_exit_t", "_iexit_t")
 
 
-def build_returns(formation, prices, calendar, sources=None, label="3m", months=3, benchmark=None, risk_free=None, trades=None, roll=0):
+def build_returns(formation, prices, calendar, sources=None, label="3m", months=3, benchmark=None, risk_free=None, trades=None, roll=0,
+                  fixed=None):
     """Quarter-ahead returns: entry on the first trading day after formation, exit on
     the first trading day on or after the next formation date. Both ends need an
     adjusted close and positive provider volume; otherwise the return is unavailable.
@@ -218,7 +219,8 @@ def build_returns(formation, prices, calendar, sources=None, label="3m", months=
     proof of no trading (Yahoo divides old volumes by later reverse-split factors and rounds them to zero). Prices are unchanged.
 
     ``roll`` (v15, key ``endpoint_roll_sessions``): an end without a trade moves to the nearest traded session within that many sessions
-    (``_roll_endpoints``); 0 keeps the exact sessions."""
+    (``_roll_endpoints``); 0 keeps the exact sessions. ``fixed`` (KEY rows): windows with a reviewed return correction, priced on the
+    scheduled sessions, keep them (the correction checks its own entry and exit dates)."""
     segmented = "adjustment_segment" in prices.columns
     bars = prices.select("provider_symbol", "date", "adjusted_close", "close", "volume", *(["adjustment_segment"] if segmented else []))
     f = formation.select(KEY + ["next_formation_date", "instrument_id", "provider_symbol"]).with_columns(
@@ -226,7 +228,17 @@ def build_returns(formation, prices, calendar, sources=None, label="3m", months=
     f = _asof_forward(f, "_after", calendar, "entry")
     f = _asof_forward(f, "next_formation_date", calendar, "exit")
     if roll:
+        scheduled = f.select(KEY + [pl.col("entry").alias("_entry0"), pl.col("exit").alias("_exit0")])
         f = _roll_endpoints(f, bars, calendar, trades, roll)
+        if fixed is not None and fixed.height:
+            keep = (f.join(fixed.select(KEY).unique().with_columns(pl.lit(True).alias("_fixed")), on=KEY, how="left")
+                    .join(scheduled, on=KEY, how="left"))
+            hold = pl.col("_fixed").fill_null(False)
+            f = keep.with_columns(pl.when(hold).then(pl.col("_entry0")).otherwise(pl.col("entry")).alias("entry"),
+                                  pl.when(hold).then(pl.col("_exit0")).otherwise(pl.col("exit")).alias("exit"),
+                                  pl.when(hold).then(0).otherwise(pl.col("entry_roll_sessions")).alias("entry_roll_sessions"),
+                                  pl.when(hold).then(0).otherwise(pl.col("exit_roll_sessions")).alias("exit_roll_sessions")).drop(
+                                      "_fixed", "_entry0", "_exit0")
     for end in ["entry", "exit"]:
         f = f.join(bars.rename({"date": end, "adjusted_close": end + "_adjusted", "close": end + "_close", "volume": end + "_volume",
                                 **({"adjustment_segment": end + "_segment"} if segmented else {})}),
@@ -886,8 +898,9 @@ def assemble(panel, prices, dates, maximum_age_days, minimum_symbols, sources=No
         if liquidity_volumes is None:
             raise ValueError("endpoint_b3_trades requer inputs.liquidity_volumes")
         trades = liquidity_volumes.filter(pl.col("quantity") > 0).select("provider_symbol", "date")
+    fixed = corrections.select(KEY) if corrections is not None else None
     returns, renames = build_returns(formation, prices, calendar, sources, benchmark=benchmark, risk_free=risk_free, trades=trades,
-                                     roll=endpoint_roll_sessions)
+                                     roll=endpoint_roll_sessions, fixed=fixed)
     if corrections is not None:
         returns = apply_return_corrections(returns, corrections, correction_source)
         typed = TYPED_CORRECTION_COLUMNS if "correction_type" in corrections.columns else []
@@ -895,7 +908,8 @@ def assemble(panel, prices, dates, maximum_age_days, minimum_symbols, sources=No
     merged = formation.join(returns.select(KEY + list(renames)).rename(renames), on=KEY, how="left", validate="1:1")
     if alternative is not None:
         frame = formation.select(KEY + ["next_formation_date"]).join(alternative.select(KEY + ["instrument_id", "provider_symbol"]), on=KEY, how="left")
-        alt_returns, alt_names = build_returns(frame, prices, calendar, benchmark=benchmark, trades=trades, roll=endpoint_roll_sessions)
+        alt_returns, alt_names = build_returns(frame, prices, calendar, benchmark=benchmark, trades=trades, roll=endpoint_roll_sessions,
+                                               fixed=fixed)
         if corrections is not None:
             # Same window of the same security: the alternative carries the corrected return too.
             main = formation.select(KEY + [pl.col("provider_symbol").alias("_main")])

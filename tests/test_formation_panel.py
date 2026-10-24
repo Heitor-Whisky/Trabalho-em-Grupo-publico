@@ -684,3 +684,18 @@ def test_untraded_end_rolls_to_the_nearest_traded_session():
     assert a1["exit"] == date(2022, 6, 29) and a1["exit_roll_sessions"] == 1 and a1["return_status"] == "observed"
     tight = build_returns(formation, p, calendar, roll=0)[0]
     assert tight.filter((pl.col("company_id") == "A") & (pl.col("formation_date") == date(2022, 9, 30)))["return_status"][0] == "observed_without_volume_at_endpoint"
+
+
+def test_window_with_a_reviewed_correction_keeps_its_scheduled_endpoints():
+    """v15 endpoint_roll_sessions with a reviewed return correction: the correction was priced on the scheduled sessions and checks its
+    own entry and exit dates, so that window is not rolled (the other windows still are)."""
+    p = prices()
+    calendar = market_calendar(p, minimum_symbols=2)
+    formation = select_statements(panel(), [date(2022, 3, 31), date(2022, 6, 30), date(2022, 9, 30)], 365)
+    fixed = pl.DataFrame({"company_id": ["A"], "formation_date": [date(2022, 9, 30)]})
+    kept = build_returns(formation, p, calendar, roll=3, fixed=fixed)[0]
+    rolled = build_returns(formation, p, calendar, roll=3)[0]
+    a3 = kept.filter((pl.col("company_id") == "A") & (pl.col("formation_date") == date(2022, 9, 30))).row(0, named=True)
+    assert a3["entry"] == date(2022, 10, 3) and a3["entry_roll_sessions"] == 0 and a3["return_status"] == "observed_without_volume_at_endpoint"
+    other = pl.col("formation_date") != date(2022, 9, 30)
+    assert kept.filter(other).sort(KEY).equals(rolled.filter(other).sort(KEY))

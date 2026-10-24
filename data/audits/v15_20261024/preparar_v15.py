@@ -12,7 +12,8 @@ Recibo: fontes_v15.json.
 
 Passo "anexos" (depois da coleta e da montagem das versões do RAD, data/research/rad_versoes_20261024):
 - versões anteriores do RAD (C1): as partições montadas (rad_{dfp,itr}_<ano>.parquet) das companhias da seleção vão para
-  data/research/round18/contabil_rad_versoes, sem os documentos que o catálogo documental revisado já traz (mesma document_key);
+  data/research/round18/contabil_rad_versoes, sem os documentos que o catálogo documental revisado já traz (mesma document_key), e só
+  se a conferência da montagem (versão sobrevivente da amostra contra as partições publicadas) for 100% idêntica, inclusive as datas;
 - regras v6 e metadados v6: as regras de controle v5 e de metadados v5 de um documento valem também para as versões anteriores do
   mesmo documento quando a linha da versão anterior é a mesma (demonstração, conta, escopo, janela, ordem) e tem o mesmo valor bruto
   da linha corrigida (o mesmo erro da fonte, por exemplo a escala); cada regra copiada aponta a de origem (cloned_from). Uma linha da
@@ -107,6 +108,12 @@ def rad_folder(selection, documentary_keys):
     """The RAD build of the selection's companies, without the documents the reviewed documentary catalog already carries."""
     target = RAD_DIR / "accounting_released"
     target.mkdir(parents=True, exist_ok=True)
+    for old in target.glob("rad_*.parquet"):
+        old.unlink()  # a partition of an earlier assembly not rebuilt now would stay behind
+    build = json.loads((RAD_BUILD / "montagem.json").read_text("utf8"))
+    check = build["conferencia"]
+    if not check["documentos"] or check["identicos"] != check["documentos"] or check["datas_iguais"] != check["documentos"]:
+        raise ValueError(f"conferência da montagem do RAD não é 100% idêntica: {check}")
     receipt = {}
     key = pl.concat_str([pl.col("company_id"), pl.col("document_type"), pl.col("reference_date"), pl.col("filing_version").cast(pl.String),
                          pl.col("document_id")], separator="|")
@@ -123,7 +130,7 @@ def rad_folder(selection, documentary_keys):
     included = pl.read_parquet(P.ROUND5 / "included_companies.parquet")
     (pl.read_parquet(SELECTION).filter(pl.col("company_id").is_in(present)).select(included.columns).cast(included.schema).sort("company_id")
      .write_parquet(RAD_DIR / "included_companies.parquet"))
-    return {"particoes": receipt, "companhias": len(present), "montagem": json.loads((RAD_BUILD / "montagem.json").read_text("utf8"))}
+    return {"particoes": receipt, "companhias": len(present), "montagem": build}
 
 
 def rad_rows():
