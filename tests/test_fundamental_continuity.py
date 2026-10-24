@@ -272,7 +272,7 @@ def test_ui_uses_same_service_and_invalidates_changed_configuration(tmp_path, in
     config = configured_files(tmp_path)
     output = tmp_path / "ui"
     at = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "ui/app.py"), default_timeout=30).run()
-    at.switch_page("pages/10_derivados.py").run()
+    at.switch_page("app_pages/10_derivados.py").run()
     at.text_input(key="continuity_config").set_value(str(config))
     at.text_input(key="continuity_output").set_value(str(output)).run()
     at.button(key="continuity_run").click().run()

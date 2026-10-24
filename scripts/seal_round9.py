@@ -26,7 +26,7 @@ def main():
  status=subprocess.check_output(['git','status','--short'],text=True,encoding='utf8');(root/'git_final.txt').write_text(status,encoding='utf8')
  code=['marketdata/analytics/advanced_indicators.py','marketdata/analytics/knowledge_quarters.py','marketdata/services/advanced_research.py',
        'marketdata/services/analytical_export.py','marketdata/services/quarterly_research.py','marketdata/services/cotahist_audit.py',
-       'marketdata/services/liquidity.py','marketdata/services/structured_events.py','ui/pages/5_exportacao.py',
+       'marketdata/services/liquidity.py','marketdata/services/structured_events.py','ui/app_pages/5_exportacao.py',
        'tests/test_advanced_indicators.py','tests/test_analytical_export.py','tests/test_ui.py','docs/ADVANCED_RESEARCH.md']
  code+= [str(p) for p in Path('scripts').glob('*round9*.py')]
  files={str(p.relative_to(root)):sha(p) for p in sorted(root.rglob('*')) if p.is_file() and 'pdf_env' not in p.parts and p not in (root/'manifest.json',root/'seal_execution.log') and not p.name.endswith('.partial')}

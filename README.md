@@ -42,6 +42,15 @@ A GUI também pode ser iniciada com:
 & $projectPython -m streamlit run ui/app.py --server.address 127.0.0.1
 ```
 
+### Interface
+
+A interface tem dois modos, escolhidos pela presença do catálogo da pesquisa (`ENTREGA_FINAL/catalogo.json`):
+
+- **Com o catálogo** (o pesquisador): a página inicial, **Entrega atual**, resume a entrega vigente; seguem os grupos **Pesquisa** (explorar a base e o painel, resultados do estudo, tarefas em segundo plano), **Ferramentas da pesquisa** (exportação, cenários de comparabilidade, liquidez e eventos, referência externa), **Extrator de dados** e **Dados locais** (geração local, empresa, demonstrações e cotações).
+- **Sem o catálogo** (instalação isolada do extrator): a página inicial é a entrada do extrator, o grupo **Extrator de dados** vem primeiro e as páginas de pesquisa saem do menu. A pesquisa não é requisito para usar o extrator.
+
+O tema claro ou escuro segue o do sistema (Configurações › Aparência do navegador permite trocar) e vem de `.streamlit/config.toml`, com as fontes do sistema: a interface não depende de internet. Os campos de arquivo listam os arquivos do projeto e aceitam qualquer outro caminho em **Outro caminho**. As tarefas longas mostram o andamento ao vivo na própria página. `python -m marketdata gui` e `abrir_interface.cmd` rodam a partir da raiz do projeto, em 127.0.0.1, para aplicar essa configuração.
+
 Validação da atualização de dependências: **709 testes aprovados** naquela data; em 18/10/2026 (v12.3), a suíte completa tinha **1.014 testes aprovados** e 4 pulados, e as travas lentas (`MARKETDATA_RUN_SLOW=1`) passaram. Veja as [versões e verificações do ambiente P314](docs/operacao/DEPENDENCIAS_P314.md).
 
 **Neste computador, defina `MKL_THREADING_LAYER=sequential`** antes da suíte, das estimações e das rodadas (`$env:MKL_THREADING_LAYER = "sequential"`). Sem ela, o `lstsq` do numpy aborta (Windows fatal 0xc06d007f, código 127). O CI e as tarefas da interface já a definem.
@@ -187,8 +196,8 @@ Consulte [o relatório de implementação](docs/IMPLEMENTATION.md) e [as evidên
 A metodologia da aplicação e sua validação local não substituem a leitura das demonstrações e notas explicativas para decisões financeiras.
 # Extração independente e Yahoo opcional
 
-Use **Extrair e exportar**, a nova página inicial, para CVM, B3 ou Yahoo sem uma
-planilha de pesquisa. Consulte o [guia de instalação, interface e CLI](docs/EXTRACTOR_GUIDE.md)
+Use **Extrair e exportar** (grupo **Extrator de dados**; sem o catálogo da pesquisa, a página inicial
+leva a ela) para CVM, B3 ou Yahoo sem uma planilha de pesquisa. Consulte o [guia de instalação, interface e CLI](docs/EXTRACTOR_GUIDE.md)
 e as consultas parametrizadas de `examples/extract_*.json`.
 Yahoo é opcional (`pip install -e ".[yahoo]"`); as fontes e os tratamentos de preço
 permanecem separados. Todas as contas CVM e os modos `all/latest/as_of` estão disponíveis.

@@ -17,6 +17,9 @@ from ui.utils.session import init_session_state, set_selected_ticker
 
 
 def millions(value):
+    """Short enough for a card: R$ mi below one billion, R$ bi above."""
+    if value is not None and abs(value) >= 1e9:
+        return format_currency(value / 1e9, decimals=1, scale_label="bi")
     return format_currency(value / 1_000_000.0 if value is not None else None, decimals=1, scale_label="mi")
 
 
@@ -67,20 +70,20 @@ def render_company_page() -> None:
         dict(label="Receita de intermediação" if metrics.get("financial_profile") == "financial_institution" else "Receita líquida",
              value=millions(metrics.get("net_revenue")), delta=change(metrics.get("net_revenue_yoy")), help="Variação: contra o ano anterior"),
         dict(label="EBITDA", value=millions(metrics.get("ebitda")), delta=change(metrics.get("ebitda_yoy")), help="Variação: contra o ano anterior"),
-        dict(label="Lucro líquido total (3.11)", value=millions(metrics.get("net_income")), delta=change(metrics.get("net_income_yoy")),
-             help="Variação: contra o ano anterior"),
+        dict(label="Lucro líquido", value=millions(metrics.get("net_income")), delta=change(metrics.get("net_income_yoy")),
+             help="Lucro líquido total (conta 3.11). Variação: contra o ano anterior"),
         dict(label="ROE", value=format_percent(roe, is_fraction=True, show_sign=False) if roe is not None else "N/D",
              delta=f"{roe_delta:+.1f} p.p.".replace(".", ",", 1) if roe_delta is not None else None, help="Retorno sobre o patrimônio"),
-        dict(label="Dívida líquida / EBITDA", value=format_multiple(metrics.get("net_debt_ebitda"), decimals=2), help="Alavancagem financeira"),
+        dict(label="Alavancagem", value=format_multiple(metrics.get("net_debt_ebitda"), decimals=2), help="Dívida líquida / EBITDA"),
     ])
 
     with st.container(horizontal=True):
         if st.button("Ver demonstrações detalhadas", type="primary", icon=":material/receipt_long:"):
             set_selected_ticker(active_tk)
-            st.switch_page("pages/3_demonstracoes.py")
+            st.switch_page("app_pages/3_demonstracoes.py")
         if st.button("Ver cotações", icon=":material/candlestick_chart:"):
             set_selected_ticker(active_tk)
-            st.switch_page("pages/4_cotacoes.py")
+            st.switch_page("app_pages/4_cotacoes.py")
 
     statement = st.segmented_control("Demonstração sintética", ["DRE", "BPA"], default="DRE", required=True, key="company_statement",
                                      format_func={"DRE": "Resultado (DRE)", "BPA": "Balanço patrimonial (ativo)"}.get)

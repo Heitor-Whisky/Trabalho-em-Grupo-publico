@@ -15,7 +15,7 @@ def main():
     def uploaded(*args,**kwargs):
         return io.BytesIO(raw) if kwargs.get('key')=='controls_source' else io.BytesIO(rulebytes) if kwargs.get('key')=='controls_rules' else None
     with patch('streamlit.file_uploader',side_effect=uploaded):
-        app=AppTest.from_file(str(Path('ui/pages/9_controles_contabeis.py').resolve())).run(timeout=60)
+        app=AppTest.from_file(str(Path('ui/app_pages/9_controles_contabeis.py').resolve())).run(timeout=60)
         app.button(key='controls_run').click().run(timeout=60)
         assert not app.exception and not app.error
         result=app.session_state['controls_result']

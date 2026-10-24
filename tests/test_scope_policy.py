@@ -108,7 +108,7 @@ def test_interface_passes_scope_policy_to_shared_service(tmp_path,monkeypatch,in
     config=tmp_path/'run.json';config.write_text(json.dumps({'output':str(tmp_path/'out'),'scope_policy':str(path)}))
     calls=[]
     monkeypatch.setattr(service,'regenerate',lambda config,policy=None,scope=None:(calls.append((config,policy,scope)) or {'selection_count':1}))
-    app=AppTest.from_file(str(Path('ui/pages/10_derivados.py').resolve())).run()
+    app=AppTest.from_file(str(Path('ui/app_pages/10_derivados.py').resolve())).run()
     app.text_input(key='derived_config').set_value(str(config)).run()
     assert not app.exception and any('Herança de escopo' in x.value for x in app.info)
     app.button(key='derived_run').click().run()

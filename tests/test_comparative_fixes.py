@@ -239,7 +239,7 @@ def test_old_yahoo_snapshot_export_cli_ui_idempotent(tmp_path,monkeypatch,capsys
         reloaded=tmp_path/'reloaded';z.extractall(reloaded)
     assert ExtractionBundle.load(reloaded).tables['prices'].equals(p)
     at=AppTest.from_file(str(Path(__file__).resolve().parents[1]/'ui/app.py')).run()
-    at.switch_page('pages/0_extrair.py').run()  # the default page is now Entrega atual
+    at.switch_page('app_pages/0_extrair.py').run()  # the default page is now Entrega atual
     at.radio(key='extract_mode').set_value('Snapshot local').run()
     at.text_input(key='extract_snapshot_path').set_value(str(root)).run();at.button[0].click().run()
     assert not at.exception

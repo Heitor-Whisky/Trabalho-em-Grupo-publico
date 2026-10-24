@@ -7,6 +7,10 @@ maxUploadSize = 2048
 [browser]
 gatherUsageStats = false
 
+[client]
+# sem o botão Deploy: a interface é local
+toolbarMode = "minimal"
+
 [theme]
 font = "sans-serif"
 codeFont = "monospace"

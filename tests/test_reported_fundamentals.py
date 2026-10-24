@@ -111,7 +111,7 @@ def test_ui_uses_same_reported_service(tmp_path):
     cvm_archive(tmp_path)
     b=ExtractionService(tmp_path/'out',[tmp_path]).run(dict(source='cvm',identifiers=['123'],start='2023-01-01',end='2023-12-31'),offline=True)
     from pathlib import Path
-    app=AppTest.from_file(str(Path('ui/pages/0_extrair.py').resolve()),default_timeout=60).run()
+    app=AppTest.from_file(str(Path('ui/app_pages/0_extrair.py').resolve()),default_timeout=60).run()
     app.radio[0].set_value('Snapshot local').run()
     app.text_input[0].set_value(str(b.path)).run();app.button[0].click().run()
     selector=next(x for x in app.selectbox if x.label=='Amostra da tabela')

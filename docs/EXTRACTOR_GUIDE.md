@@ -15,13 +15,21 @@ Sem Yahoo: `pip install -e .`. Não é necessário instalar o extra para ler sna
 Yahoo já obtidos. Não execute com outro Python depois da instalação. O atalho
 `abrir_interface.cmd` prefere `.venv`; `MARKETDATA_PYTHON` permite escolher outro
 ambiente. O fallback antigo para Anaconda permanece. Para mudar a porta:
-`python -m marketdata gui --port 8511`.
+`python -m marketdata gui --port 8511`. O `gui` roda a partir da raiz do projeto, em
+127.0.0.1, e aplica `.streamlit/config.toml` (tema claro ou escuro pelo sistema, fontes do
+sistema, limite de upload); nada é carregado da internet.
 
 No Linux/macOS, use `.venv/bin/python`. Não são necessários Excel de pesquisa,
 execução de rodadas ou banco previamente preenchido para a página **Extrair e exportar**.
+Sem o catálogo da pesquisa (`ENTREGA_FINAL/catalogo.json`), a página inicial é a entrada do
+extrator, o grupo **Extrator de dados** vem primeiro no menu e as páginas de
+pesquisa ficam ocultas.
 Os painéis analíticos antigos continuam dependendo da geração local correspondente.
 
 ## Interface
+
+As páginas do extrator ficam no grupo **Extrator de dados**: **Extrair e
+exportar** e **Consistência das contas CVM**. A geração local fica em **Dados locais**.
 
 1. Abra **Extrair e exportar**, escolha fundamentos ou cotações e a fonte.
 2. CVM: códigos CVM, datas de referência, documentos, demonstrações, regime e versões.
@@ -34,8 +42,9 @@ Os painéis analíticos antigos continuam dependendo da geração local correspo
 5. Exporte ZIP com tabelas CSV, Parquet ou Excel e manifesto. Excel não é truncado:
    acima de 1.048.575 linhas de dados por tabela, escolha Parquet/CSV.
 
-**Snapshot local** abre o diretório indicado pela execução (contém `manifest.json`)
-e permite exportar novamente sem acesso à rede. Os hashes das tabelas são verificados.
+**Snapshot local** abre o diretório indicado pela execução (contém `manifest.json`),
+escolhido na lista dos snapshots do projeto ou informado em **Outro caminho**, e permite
+exportar novamente sem acesso à rede. Os hashes das tabelas são verificados.
 Yahoo inclui as respostas públicas originais na exportação; o cache de cookies da
 biblioteca não é exportado. Não altere os snapshots manualmente.
 

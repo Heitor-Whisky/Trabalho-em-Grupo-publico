@@ -82,7 +82,7 @@ def test_cli_and_interface_export_same_treated_and_original_values(tmp_path,monk
     monkeypatch.setattr(st,'download_button',download)
     from pathlib import Path
     app=AppTest.from_file(str(Path('ui/app.py').resolve()),default_timeout=60).run()
-    app.switch_page('pages/9_controles_contabeis.py').run()
+    app.switch_page('app_pages/9_controles_contabeis.py').run()
     next(b for b in app.button if b.label=='Validar e preparar exportação').click().run()
     assert not app.exception and not app.error
     with zipfile.ZipFile(io.BytesIO(captured['zip'])) as z:

@@ -19,7 +19,7 @@ conferidos continuam iguais aos registrados no manifesto da geração atual.
   composta, participantes, regra temporal, ambiguidade e conflitos; amplia os
   diagnósticos e exporta estatísticas observadas em tabela separada.
 - `marketdata/cli.py`: `--details` inclui o diagnóstico dos vínculos individuais.
-- `ui/pages/7_referencia.py`: apresenta os vínculos por ocorrência e a revisão
+- `ui/app_pages/7_referencia.py`: apresenta os vínculos por ocorrência e a revisão
   externa em um novo expansor.
 - `tests/test_reference_occurrences.py`: 22 novos casos sintéticos.
 - `tests/test_reference_service.py`: ajusta expectativas das antigas regras

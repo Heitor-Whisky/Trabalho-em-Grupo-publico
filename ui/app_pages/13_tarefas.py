@@ -81,5 +81,7 @@ with st.container(border=True):
     if st.button("Iniciar em segundo plano", type="primary", disabled=not argv, key="job_start", icon=":material/play_arrow:"):
         status.launch(name, argv, key="tasks_last_job")
 
-st.subheader("Tarefas registradas", icon=":material/list_alt:")
-status.job_list()
+with st.container(horizontal=True, vertical_alignment="center"):
+    st.subheader("Tarefas registradas", icon=":material/list_alt:")
+    show_all = st.toggle("Mostrar até 100", key="tasks_show_all", help="Por padrão, as 10 mais recentes.")
+status.job_list(limit=100 if show_all else 10)

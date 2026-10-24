@@ -99,7 +99,7 @@ B continua sendo derivação sob hipótese explícita de continuidade apenas na 
 '''
     (root/'RELATORIO_FECHAMENTO_AB.md').write_text(report,encoding='utf8')
     (root/'git_after.txt').write_text(subprocess.check_output(['git','status','--short'],text=True,encoding='utf8'),encoding='utf8')
-    extra=[Path(x) for x in ['marketdata/analytics/knowledge_quarters.py','marketdata/exporting/documented.mjs','ui/documented_export.py','ui/pages/5_exportacao.py',
+    extra=[Path(x) for x in ['marketdata/analytics/knowledge_quarters.py','marketdata/exporting/documented.mjs','ui/documented_export.py','ui/app_pages/5_exportacao.py',
         'tests/test_evidence_route_priority.py','tests/test_documented_export_ui.py','docs/COMPARABILITY_POLICIES.md']]
     extra+=list(Path('scripts').glob('*evidence_closure.py'))+[Path('scripts/close_policy_evidence.py'),Path('scripts/document_policy_closure.py'),Path('scripts/verify_closure_interfaces.py')]
     files={str(p):{'sha256':sha(p),'bytes':p.stat().st_size} for p in [*root.rglob('*'),*extra] if p.is_file() and p.name not in ['MANIFESTO_FECHAMENTO.json','finalize.log']}

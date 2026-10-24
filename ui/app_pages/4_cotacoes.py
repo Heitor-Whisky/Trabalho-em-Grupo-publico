@@ -91,10 +91,10 @@ def render_prices_page() -> None:
              delta=format_currency(d_chg, decimals=2) if d_chg is not None else None, help="Contra a barra anterior"),
         dict(label="Retorno no período", value=format_percent(summary.get("period_return_pct"), decimals=2),
              help=f"{summary.get('count_bars')} barras"),
-        dict(label="Faixa de preço", value=f"{format_currency(summary.get('min_price'), decimals=2)} a {format_currency(summary.get('max_price'), decimals=2)}",
+        dict(label="Faixa (R$)", value=f"{format_brazilian_number(summary.get('min_price'), decimals=2)}–{format_brazilian_number(summary.get('max_price'), decimals=2)}",
              help="Mínima e máxima do período"),
-        dict(label="Volume médio por barra", value=f"R$ {format_brazilian_number(summary.get('avg_volume', 0) / 1_000_000.0, decimals=1)} mi",
-             help="Giro financeiro"),
+        dict(label="Volume médio", value=f"R$ {format_brazilian_number(summary.get('avg_volume', 0) / 1_000_000.0, decimals=1)} mi",
+             help="Giro financeiro médio por barra"),
     ])
 
     render_candlestick_chart(

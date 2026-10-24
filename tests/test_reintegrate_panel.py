@@ -44,7 +44,7 @@ def test_reintegration_ui_exposes_same_contract(tmp_path):
     from streamlit.testing.v1 import AppTest
     (tmp_path/'contract.json').write_text(json.dumps(dict(version='v2',accepted_quarters={'mode':'accepted_series_complete'})),'utf8')
     config=tmp_path/'cfg.json';config.write_text(json.dumps(dict(contract='contract.json',output='out',source_partitions='source')),'utf8')
-    at=AppTest.from_file(str(Path(__file__).resolve().parents[1]/'ui/pages/10_derivados.py'),default_timeout=20).run()
+    at=AppTest.from_file(str(Path(__file__).resolve().parents[1]/'ui/app_pages/10_derivados.py'),default_timeout=20).run()
     at.text_input(key='reintegrate_config').set_value(str(config)).run()
     assert not at.exception
     assert any('disponibilidade' in x.value for x in at.info)

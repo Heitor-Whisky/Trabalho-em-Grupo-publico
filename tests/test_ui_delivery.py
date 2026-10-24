@@ -45,7 +45,7 @@ def delivery(tmp_path, monkeypatch):
 
 
 def run(page):
-    return AppTest.from_file(str(ROOT / "ui/pages" / page)).run(timeout=30)
+    return AppTest.from_file(str(ROOT / "ui/app_pages" / page)).run(timeout=30)
 
 
 def test_delivery_page_lists_the_catalog_with_counts(delivery):

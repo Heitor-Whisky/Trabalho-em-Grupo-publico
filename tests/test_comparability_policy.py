@@ -198,7 +198,7 @@ def test_cli_and_interface_use_same_regeneration_service(tmp_path, monkeypatch, 
     monkeypatch.setattr(sys,'argv',['marketdata','regenerate-derived',str(c),'--policy',str(p)])
     main()
     from streamlit.testing.v1 import AppTest
-    app=AppTest.from_file(str(Path('ui/pages/10_derivados.py').resolve())).run()
+    app=AppTest.from_file(str(Path('ui/app_pages/10_derivados.py').resolve())).run()
     app.text_input(key='derived_config').input(str(c)).run()
     assert not app.exception and len(app.warning)==1
     app.text_input(key='derived_policy').input(str(p)).run()

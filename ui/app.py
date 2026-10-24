@@ -24,11 +24,11 @@ st.set_page_config(
 init_session_state()
 
 sections, files = navigation.build(has_catalog)
-pg = st.navigation(sections)
+pg = st.navigation(sections, expanded=True)  # todos os grupos abertos (sem "View more")
 
 with st.sidebar:
     st.caption("Painel do mestrado · CVM, B3 e Yahoo" if has_catalog else "Extrator de dados · CVM, B3 e Yahoo")
-    if files.get(pg.url_path) in navigation.TICKER_PAGES:
+    if files.get(getattr(pg, "title", None)) in navigation.TICKER_PAGES:
         with st.container(border=True):
             st.metric("Ativo em foco", get_selected_ticker())
 

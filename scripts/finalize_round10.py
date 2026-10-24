@@ -212,7 +212,7 @@ Motor genérico: `semantic_accounts.py`, `research_indicators.py` e serviço
 `research_conventions.py`. Ajustes pequenos em `knowledge_quarters.py` e
 `advanced_research.py` reutilizam a validação temporal e preservam o regime configurado.
 `analytical_export.py` verifica chaves e metadados, integra cenários sem sobrescrever
-definições e oferece filtros também na página `ui/pages/5_exportacao.py`.
+definições e oferece filtros também na página `ui/app_pages/5_exportacao.py`.
 
 **78 testes automatizados passaram**, cobrindo equivalência, conflito, corte,
 moeda/regime, não duplicação, D&A, tributos inválidos, exportação e UI.

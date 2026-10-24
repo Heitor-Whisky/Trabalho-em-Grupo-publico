@@ -132,7 +132,7 @@ def test_cli_ui_same_small_bundle(tmp_path,monkeypatch):
     (bundle/'market_bundle.json').write_text(json.dumps(dict(coverage_start='2022-01-01',coverage_end='2024-12-31',allowed_bdi=['02'])))
     monkeypatch.setenv('MARKETDATA_MARKET_BUNDLE',str(bundle))
     from pathlib import Path
-    app=AppTest.from_file(str(Path(__file__).resolve().parents[1] / 'ui/pages/8_liquidez_eventos.py')).run(timeout=20)
+    app=AppTest.from_file(str(Path(__file__).resolve().parents[1] / 'ui/app_pages/8_liquidez_eventos.py')).run(timeout=20)
     assert not app.exception
     app.button[0].click().run(timeout=20);assert not app.exception
     expected=calculate_liquidity(bundle,{},['C'])[1].to_pandas()

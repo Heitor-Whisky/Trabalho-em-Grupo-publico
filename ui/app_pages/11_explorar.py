@@ -5,7 +5,7 @@ import polars as pl
 import streamlit as st
 
 from ui.utils import tables
-from ui.utils.delivery import catalog_file, date_bounds, distinct, parquet_schema, research_scenarios, didactic_base
+from ui.utils.delivery import catalog_file, date_bounds, didactic_base, display_path, distinct, parquet_schema, research_scenarios
 
 PAGE_ROWS = 500
 MAX_EXPORT_ROWS = 300_000
@@ -36,7 +36,7 @@ with st.container(border=True):
     label = st.selectbox("Conjunto", list(datasets), key="explore_dataset")
     path = datasets[label]
     schema = dict(parquet_schema(path))
-    st.caption(f"{path} · {len(schema)} colunas")
+    st.caption(f"{display_path(path)} · {len(schema)} colunas")
 
     filters = []
     left, right = st.columns(2)

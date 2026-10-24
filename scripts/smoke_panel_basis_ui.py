@@ -9,7 +9,7 @@ def main(root=None):
     root=(root or Path('data/exports/mestrado_20260916_200025/painel_corrigido_v2')).resolve();tmp=root/'ui_smoke';tmp.mkdir(exist_ok=True)
     cfg=AppConfig(storage=StorageConfig(base_dir=tmp/'data',raw_dir=tmp/'data/raw',bronze_dir=tmp/'data/bronze',silver_dir=tmp/'data/silver',gold_dir=tmp/'data/gold',database_path=tmp/'db.duckdb',logs_dir=tmp/'logs'));cfg.ensure_directories()
     config=tmp/'config.yaml';config.write_text(yaml.safe_dump(cfg.model_dump(mode='json')),encoding='utf8');os.environ['MARKETDATA_CONFIG']=str(config)
-    app=AppTest.from_file(str(Path('ui/pages/5_exportacao.py').resolve()));app.session_state['export_kind']='Pesquisa: indicadores e componentes';app.run(timeout=30)
+    app=AppTest.from_file(str(Path('ui/app_pages/5_exportacao.py').resolve()));app.session_state['export_kind']='Pesquisa: indicadores e componentes';app.run(timeout=30)
     app.text_input(key='analytical_path').set_value(str(root/'indicadores_restricoes_longos.parquet')).run(timeout=30)
     app.multiselect(key='analytical_companies').select('BR_CVM_014826')
     app.multiselect(key='analytical_variables').select('revenue_ttm_yoy')

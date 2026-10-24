@@ -124,6 +124,7 @@ def render_candlestick_chart(
         height=520,
         legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
     )
+    fig.update_xaxes(tickformat="%m/%Y", hoverformat="%d/%m/%Y")  # numeric dates: the month names of Plotly are in English
 
     if show_volume and "volume" in df.columns:
         fig.update_yaxes(title_text="Preço (R$)", row=1, col=1)
@@ -168,6 +169,7 @@ def render_statement_evolution_chart(
         margin=dict(l=30, r=30, t=40, b=30),
         height=350,
         yaxis_title=y_label,
+        xaxis_type="category",  # periods are labels (2020, 2023, 1T24), not a numeric axis
     )
 
     st.plotly_chart(fig, width="stretch")

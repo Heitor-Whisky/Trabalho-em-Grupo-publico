@@ -14,7 +14,7 @@ def run(root):
         subprocess.run([sys.executable,'-B','-X','utf8','-m','marketdata.services.analytical_export',str(source),str(dest),
             '--policy',policy,'--company','BR_CVM_005410','--variable','revenue_ttm','--variable','ebit_ttm',
             '--start','2023-01-01','--end','2023-12-31'],check=True)
-        app=AppTest.from_file(str(ROOT/'ui/pages/5_exportacao.py'),default_timeout=60)
+        app=AppTest.from_file(str(ROOT/'ui/app_pages/5_exportacao.py'),default_timeout=60)
         app.session_state['export_kind']='Pesquisa: indicadores e componentes'
         app.session_state['analytical_path']=str(source)
         app.run();assert not app.exception
@@ -27,7 +27,7 @@ def run(root):
         result=app.session_state['analytical_result'];actual=pl.read_parquet(dest)
         assert result[2]==8 and result[1].equals(actual)
         checks.append({'policy':policy,'cli_ui_same_rows':8,'policy_explicit':True,'passed':True})
-    app=AppTest.from_file(str(ROOT/'ui/pages/5_exportacao.py'),default_timeout=60)
+    app=AppTest.from_file(str(ROOT/'ui/app_pages/5_exportacao.py'),default_timeout=60)
     app.session_state['export_kind']='Base documentada (Excel)'
     app.session_state['documented_config']=str(root/'comparison/compartilhamento_config.json')
     app.run();assert not app.exception

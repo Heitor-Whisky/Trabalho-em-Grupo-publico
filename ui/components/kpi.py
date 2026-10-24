@@ -6,9 +6,14 @@ from typing import Any, Iterable, Optional
 import streamlit as st
 
 
+def _plain(text: Any) -> Any:
+    """st.metric renders Markdown: two "R$" in one value would become a formula, so the dollar signs are escaped."""
+    return text.replace("$", "\\$") if isinstance(text, str) else text
+
+
 def metric(label: str, value: Any, delta: Any = None, help: Optional[str] = None, delta_color: str = "normal",
            delta_description: Optional[str] = None) -> None:
-    st.metric(label, value, delta, help=help, delta_color=delta_color, delta_description=delta_description,
+    st.metric(_plain(label), _plain(value), _plain(delta), help=help, delta_color=delta_color, delta_description=delta_description,
               border=True, height="stretch")
 
 

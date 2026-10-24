@@ -11,7 +11,7 @@ from dataclasses import dataclass
 HOME = ""
 RESEARCH = "Pesquisa"
 RESEARCH_TOOLS = "Ferramentas da pesquisa"
-EXTRACTOR = "Extrator de dados (CVM, B3, Yahoo)"
+EXTRACTOR = "Extrator de dados"  # CVM, B3 e Yahoo; a legenda da barra lateral diz as fontes
 LOCAL = "Dados locais"
 
 
@@ -24,28 +24,28 @@ class PageSpec:
 
 
 PAGES = (
-    PageSpec("pages/00_entrega.py", "Entrega atual", ":material/home:", HOME),
-    PageSpec("pages/11_explorar.py", "Explorar base e painel", ":material/dataset:", RESEARCH),
-    PageSpec("pages/12_resultados.py", "Resultados do estudo", ":material/query_stats:", RESEARCH),
-    PageSpec("pages/13_tarefas.py", "Tarefas em segundo plano", ":material/schedule:", RESEARCH),
-    PageSpec("pages/5_exportacao.py", "Exportação de dados", ":material/download:", RESEARCH_TOOLS),
-    PageSpec("pages/10_derivados.py", "Cenários de comparabilidade", ":material/science:", RESEARCH_TOOLS),
-    PageSpec("pages/8_liquidez_eventos.py", "Liquidez e eventos", ":material/waves:", RESEARCH_TOOLS),
-    PageSpec("pages/7_referencia.py", "Referência externa", ":material/menu_book:", RESEARCH_TOOLS),
-    PageSpec("pages/0_extrair.py", "Extrair e exportar", ":material/cloud_download:", EXTRACTOR),
-    PageSpec("pages/9_controles_contabeis.py", "Consistência das contas CVM", ":material/fact_check:", EXTRACTOR),
-    PageSpec("pages/6_atualizacao.py", "Atualização da geração local", ":material/sync:", LOCAL),
-    PageSpec("pages/1_dashboard.py", "Painel da geração local", ":material/dashboard:", LOCAL),
-    PageSpec("pages/2_empresa.py", "Empresa", ":material/business:", LOCAL),
-    PageSpec("pages/3_demonstracoes.py", "Demonstrações contábeis", ":material/receipt_long:", LOCAL),
-    PageSpec("pages/4_cotacoes.py", "Cotações", ":material/candlestick_chart:", LOCAL),
+    PageSpec("app_pages/00_entrega.py", "Entrega atual", ":material/home:", HOME),
+    PageSpec("app_pages/11_explorar.py", "Explorar base e painel", ":material/dataset:", RESEARCH),
+    PageSpec("app_pages/12_resultados.py", "Resultados do estudo", ":material/query_stats:", RESEARCH),
+    PageSpec("app_pages/13_tarefas.py", "Tarefas em segundo plano", ":material/schedule:", RESEARCH),
+    PageSpec("app_pages/5_exportacao.py", "Exportação de dados", ":material/download:", RESEARCH_TOOLS),
+    PageSpec("app_pages/10_derivados.py", "Cenários de comparabilidade", ":material/science:", RESEARCH_TOOLS),
+    PageSpec("app_pages/8_liquidez_eventos.py", "Liquidez e eventos", ":material/waves:", RESEARCH_TOOLS),
+    PageSpec("app_pages/7_referencia.py", "Referência externa", ":material/menu_book:", RESEARCH_TOOLS),
+    PageSpec("app_pages/0_extrair.py", "Extrair e exportar", ":material/cloud_download:", EXTRACTOR),
+    PageSpec("app_pages/9_controles_contabeis.py", "Consistência das contas CVM", ":material/fact_check:", EXTRACTOR),
+    PageSpec("app_pages/6_atualizacao.py", "Atualização da geração local", ":material/sync:", LOCAL),
+    PageSpec("app_pages/1_dashboard.py", "Painel da geração local", ":material/dashboard:", LOCAL),
+    PageSpec("app_pages/2_empresa.py", "Empresa", ":material/business:", LOCAL),
+    PageSpec("app_pages/3_demonstracoes.py", "Demonstrações contábeis", ":material/receipt_long:", LOCAL),
+    PageSpec("app_pages/4_cotacoes.py", "Cotações", ":material/candlestick_chart:", LOCAL),
 )
 
 # sem o catálogo, a página inicial é a entrada do extrator
 EXTRACTOR_HOME_TITLE = "Extrator de dados CVM e B3"
 
 # páginas da geração local que mostram o ativo em foco na barra lateral
-TICKER_PAGES = frozenset({"pages/1_dashboard.py", "pages/2_empresa.py", "pages/3_demonstracoes.py", "pages/4_cotacoes.py"})
+TICKER_PAGES = frozenset({"app_pages/1_dashboard.py", "app_pages/2_empresa.py", "app_pages/3_demonstracoes.py", "app_pages/4_cotacoes.py"})
 
 GROUP_ORDER = {True: (HOME, RESEARCH, RESEARCH_TOOLS, EXTRACTOR, LOCAL), False: (HOME, EXTRACTOR, LOCAL, RESEARCH, RESEARCH_TOOLS)}
 
@@ -55,7 +55,7 @@ def spec(file: str) -> PageSpec:
 
 
 def build(has_catalog: bool) -> tuple[dict, dict]:
-    """Seções para st.navigation e o mapa url_path → arquivo (st.navigation devolve outra instância da página); sem catálogo, as páginas de pesquisa ficam ocultas no menu."""
+    """Seções para st.navigation e o mapa título → arquivo (st.navigation devolve outra instância da página; url_path não existe fora do servidor); sem catálogo, as páginas de pesquisa ficam ocultas no menu."""
     import streamlit as st
 
     sections: dict[str, list] = {}
@@ -67,5 +67,5 @@ def build(has_catalog: bool) -> tuple[dict, dict]:
             page = st.Page(p.file, title=title, icon=p.icon if has_catalog or p.group != HOME else ":material/cloud_download:", default=p.group == HOME,
                            visibility="hidden" if group in hidden else "visible")
             sections.setdefault(group, []).append(page)
-            files[page.url_path] = p.file
+            files[title] = p.file
     return sections, files

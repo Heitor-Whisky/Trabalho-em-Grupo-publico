@@ -145,7 +145,7 @@ def test_export_service_respects_explicit_config(tmp_path):
 
 def test_ui_filter_change_invalidates_download(tmp_path):
     from streamlit.testing.v1 import AppTest
-    at = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "ui/pages/0_extrair.py")).run()
+    at = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "ui/app_pages/0_extrair.py")).run()
     at.text_input(key="extract_ids_cvm").set_value("000123")
     at.text_input(key="extract_workspace").set_value(str(tmp_path / "workspace"))
     at.text_area(key="extract_raw").set_value(str(tmp_path / "no-files"))

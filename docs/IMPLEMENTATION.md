@@ -76,7 +76,7 @@ python scripts/validate_local_data.py
 python -m marketdata status
 ```
 
-**Limite da revisão de UI:** não houve inspeção por screenshots em navegador real, porque a ferramenta de navegação desta sessão não disponibilizou nenhum navegador. AppTest verifica renderização funcional, widgets e execução, mas não certifica aparência, contraste e comportamento em diferentes resoluções.
+**Revisão visual da UI (23/10/2026):** as 15 páginas foram inspecionadas em navegador real (Chrome sem janela), nos temas claro e escuro, com e sem o catálogo da pesquisa; capturas e correções em [data/maintenance/interface_20261023](../data/maintenance/interface_20261023/LEIA_ME.md). AppTest continua verificando renderização funcional, widgets e execução; telas estreitas não foram conferidas.
 
 ## Base publicada e conflitos de origem
 

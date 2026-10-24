@@ -14,7 +14,16 @@ LABELS = {"queued": "na fila", "running": "em execução", "finished": "concluí
           "lost": "interrompida (o processo terminou sem registrar o fim)"}
 ICONS = {"queued": ":material/hourglass_top:", "running": ":material/progress_activity:", "finished": ":material/check_circle:",
          "failed": ":material/error:", "cancelled": ":material/cancel:", "lost": ":material/warning:"}
+COLORS = {"queued": "blue", "running": "blue", "finished": "green", "failed": "red", "cancelled": "gray", "lost": "orange"}
 ACTIVE = ("queued", "running")
+
+
+def when(stamp) -> str:
+    """'2026-10-16T21:19:40...' → '16/10/2026 21:19'; other values unchanged."""
+    text = str(stamp or "—")
+    if len(text) >= 16 and text[4] == "-" and text[10] == "T":
+        return f"{text[8:10]}/{text[5:7]}/{text[:4]} {text[11:16]}"
+    return text
 
 
 def launch(name: str, argv: Sequence[str], key: str) -> Path:
@@ -84,9 +93,10 @@ def _render_list(jobs: list[dict], limit: int) -> None:
     for job in jobs[:limit]:
         path = Path(job["path"])
         active = job["status"] in ACTIVE
-        with st.expander(f"{job['name']} · {LABELS.get(job['status'], job['status'])} · {job['created_at']}", expanded=active,
+        label = LABELS.get(job["status"], job["status"]).split(" (")[0]
+        with st.expander(f"{job['name']} · :{COLORS.get(job['status'], 'gray')}[{label}] · {when(job['created_at'])}", expanded=active,
                          icon=ICONS.get(job["status"])):
-            st.caption(f"Início: {job.get('started_at') or '—'} · fim: {job.get('finished_at') or '—'} · código de saída: {job.get('returncode')}")
+            st.caption(f"Início: {when(job.get('started_at'))} · fim: {when(job.get('finished_at'))} · código de saída: {job.get('returncode')}")
             st.code(" ".join(job["argv"]), language="text", wrap_lines=True)
             st.code(job_runner.tail(path, 80) or "(sem saída)", language="text", height=260)
             if active and st.button("Cancelar", key=f"cancel_{job['path']}", icon=":material/stop_circle:"):

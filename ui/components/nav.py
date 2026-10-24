@@ -9,7 +9,7 @@ from ui import navigation
 
 
 def link(page_file: str, label: Optional[str] = None, icon: Optional[str] = None) -> None:
-    """st.page_link para pages/<arquivo>.py; sem a navegação registrada, o nome da página em texto."""
+    """st.page_link para app_pages/<arquivo>.py; sem a navegação registrada, o nome da página em texto."""
     spec = navigation.spec(page_file)
     label, icon = label or spec.title, icon or spec.icon
     try:

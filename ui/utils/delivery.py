@@ -118,6 +118,16 @@ def criteria_comparison() -> Optional[Path]:
     return path if path is not None and path.is_file() else None
 
 
+def display_path(path: Optional[Path]) -> str:
+    """Path relative to the project root when inside it (shorter on screen), else the absolute path."""
+    if path is None:
+        return "—"
+    try:
+        return str(Path(path).relative_to(project_root())).replace("\\", "/")
+    except ValueError:
+        return str(path)
+
+
 def delivery_items() -> list[dict[str, Any]]:
     """Main deliverables with their status and headline counts from manifest/summary files."""
     catalog = load_catalog() or {}
@@ -139,7 +149,7 @@ def delivery_items() -> list[dict[str, Any]]:
     for key, label in (("excel", "Excel do painel"), ("study_workbook", "Planilha de leitura do estudo")):
         path = resolve(catalog.get(key))
         if path is not None:
-            items.append(dict(name=label, path=path, exists=path.is_file(), detail=f"{path.stat().st_size / 1e6:.1f} MB" if path.is_file() else "", readme=None))
+            items.append(dict(name=label, path=path, exists=path.is_file(), detail=f"{path.stat().st_size / 1e6:.1f} MB".replace(".", ",") if path.is_file() else "", readme=None))
     audit = resolve(catalog.get("latest_audit"))
     if audit is not None:
         items.append(dict(name="Última auditoria independente", path=audit, exists=audit.is_file(), detail="", readme=audit))

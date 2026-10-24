@@ -5,7 +5,7 @@ Só lê arquivos JSON pequenos e cacheados: a página abre rápido mesmo com a e
 import streamlit as st
 
 from ui.components import kpi, nav
-from ui.utils.delivery import catalog_path, delivery_items, didactic_base, load_catalog, read_json, resolve, sandbox_generation
+from ui.utils.delivery import catalog_path, delivery_items, didactic_base, display_path, load_catalog, read_json, resolve, sandbox_generation
 from ui.utils.labels import version_label
 
 
@@ -28,9 +28,9 @@ def extractor_home() -> None:
             "5. Exporte o ZIP com as tabelas em CSV, Parquet ou Excel e o manifesto. **Snapshot local** reabre uma extração anterior sem rede."
         )
     st.subheader("Páginas do extrator")
-    nav.link("pages/0_extrair.py")
-    nav.link("pages/9_controles_contabeis.py")
-    nav.link("pages/6_atualizacao.py")
+    nav.link("app_pages/0_extrair.py")
+    nav.link("app_pages/9_controles_contabeis.py")
+    nav.link("app_pages/6_atualizacao.py")
     st.info(f"Catálogo da pesquisa não encontrado em {catalog_path()}. As páginas de pesquisa (entrega, base didática, resultados) "
             "aparecem no menu quando existe ENTREGA_FINAL/catalogo.json; o extrator funciona sem elas.", icon=":material/info:")
 
@@ -40,7 +40,7 @@ def research_home(catalog: dict) -> None:
     st.title("Entrega atual")
     with st.container(horizontal=True, vertical_alignment="center"):
         st.badge(f"Base {version_label(base)}" if base else "Base não indicada", icon=":material/verified:", color="primary")
-        st.caption(f"Situação do catálogo: {catalog.get('status', '—')} · {catalog_path()}")
+        st.caption(f"Situação do catálogo: {catalog.get('status', '—')} · {display_path(catalog_path())}")
 
     summary = (read_json(base / "summary.json") or {}) if base is not None else {}
     panel_path = resolve(catalog.get("panel"))
@@ -50,12 +50,12 @@ def research_home(catalog: dict) -> None:
         kpi.metric_row([
             dict(label="Observações", value=number(summary.get("observations")), help="Linhas da amostra principal da base didática.") if summary else None,
             dict(label="Empresas", value=number(summary.get("companies"))) if summary else None,
-            dict(label="Completas no ampliado", value=number((summary.get("complete_by_feature_set") or {}).get("ampliado")),
+            dict(label="Completas", value=number((summary.get("complete_by_feature_set") or {}).get("ampliado")),
                  help="Observações com todas as regressoras do conjunto ampliado.") if summary else None,
-            dict(label="Linhas do painel contábil", value=number(manifest.get("rows")),
-                 help=f"{number(manifest.get('companies'))} empresas · {number(manifest.get('columns'))} colunas") if manifest else None,
-            dict(label="Período dos sinais", value=f"{start[:4]}–{end[:4]}" if start and end else "—",
-                 help=f"De {start} a {end}" if start and end else None) if summary else None,
+            dict(label="Linhas do painel", value=number(manifest.get("rows")),
+                 help=f"Painel contábil: {number(manifest.get('companies'))} empresas · {number(manifest.get('columns'))} colunas") if manifest else None,
+            dict(label="Período", value=f"{start[:4]}–{end[:4]}" if start and end else "—",
+                 help=f"Datas dos sinais: de {start} a {end}" if start and end else None) if summary else None,
         ])
 
     st.subheader("Arquivos da entrega")
@@ -68,7 +68,7 @@ def research_home(catalog: dict) -> None:
                 st.markdown(item["detail"] or "Disponível")
             else:
                 st.warning("Arquivo ou pasta não encontrado.", icon=":material/warning:")
-            st.caption(str(item["path"]))
+            st.caption(display_path(item["path"]))
             readme = item.get("readme")
             if readme is not None and readme.is_file() and readme.suffix.lower() in (".md", ".txt"):
                 with st.expander("Ler a documentação", icon=":material/description:"):
@@ -81,14 +81,14 @@ def research_home(catalog: dict) -> None:
     st.subheader("Onde continuar")
     left, right = st.columns(2)
     with left:
-        nav.link("pages/11_explorar.py")
+        nav.link("app_pages/11_explorar.py")
         st.caption("Filtra a amostra principal, o painel contábil ou o reapresentado por empresa, data e variável, e exporta o recorte.")
-        nav.link("pages/12_resultados.py")
+        nav.link("app_pages/12_resultados.py")
         st.caption("Estimação dentro e fora da amostra, básico × ampliado nas mesmas observações, cenários, funil de exclusões e critérios anteriores.")
     with right:
-        nav.link("pages/13_tarefas.py")
+        nav.link("app_pages/13_tarefas.py")
         st.caption("Refaz etapas da pesquisa (formação, base didática, travas, estimação) fora da interface, com o log ao vivo.")
-        nav.link("pages/5_exportacao.py")
+        nav.link("app_pages/5_exportacao.py")
         st.caption("Exporta cotações, fundamentos e indicadores com dicionário e manifesto.")
     st.caption("Gretl: abra base_gretl.csv ou execute abrir_no_gretl.inp a partir da pasta da base didática.")
 

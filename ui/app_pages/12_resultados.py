@@ -5,7 +5,7 @@ import streamlit as st
 
 from ui.components import nav
 from ui.utils import tables
-from ui.utils.delivery import criteria_comparison, didactic_base, estimation_folders, read_csv, read_json, research_scenarios
+from ui.utils.delivery import criteria_comparison, didactic_base, display_path, estimation_folders, read_csv, read_json, research_scenarios
 from ui.utils.labels import APPLICATION, DEPENDENT, MODELS, SAMPLES, SETS, VARIANTS, WINSOR, version_label
 
 PAIRS = {"basico_x_ampliado": "básico × ampliado", "ampliado_x_mercado": "ampliado × mercado"}
@@ -52,10 +52,10 @@ estimation = folders.get("Estimação")
 if base is None and not folders:
     st.info("Nenhuma base didática nem estimação encontrada no catálogo. As etapas da pesquisa podem ser refeitas em Tarefas em segundo plano.",
             icon=":material/info:")
-    nav.link("pages/13_tarefas.py")
+    nav.link("app_pages/13_tarefas.py")
     st.stop()
 
-st.caption(f"{scenarios.get(scenario, {}).get('label', 'Amostra principal')} · base {version_label(base)}: {base if base else 'não encontrada no catálogo'}. "
+st.caption(f"{scenarios.get(scenario, {}).get('label', 'Amostra principal')} · base {version_label(base)}: {display_path(base) if base else 'não encontrada no catálogo'}. "
            "Resultados descritivos, sem ajuste para múltiplos testes nem custos de transação.")
 summary = read_json(estimation / "resumo.json") if estimation else None
 if summary:

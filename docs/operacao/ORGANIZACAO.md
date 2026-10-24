@@ -5,7 +5,7 @@
 | `COMECE_AQUI.md` | Entrada para o pesquisador | Aponta à entrega vigente |
 | `ENTREGA_FINAL/ATUAL` | Consulta e reprodução da entrega vigente (painel v14.1 e base v14.1; caminhos em `ENTREGA_FINAL/catalogo.json`) | Links, sem duplicar bases |
 | `ENTREGA_FINAL/HISTORICO` | Comparadores e histórico | Não confundir com a versão atual |
-| `marketdata/` e `ui/` | Código produtivo e interface | Manter caminhos do pacote |
+| `marketdata/` e `ui/` | Código produtivo e interface (`ui/app.py` e `ui/navigation.py`: entrada e registro das páginas; `ui/app_pages/`: páginas; `ui/components/`: cartões, seletores de arquivo, links e status das tarefas; `ui/utils/`: leituras cacheadas, rótulos e tabelas; tema em `.streamlit/config.toml`) | Manter caminhos do pacote |
 | `tests/` | Testes automatizados | Executar isoladamente, sem dados reais novos |
 | `config/`, `config.yaml`, `examples/` | Configuração genérica e exemplos | Pesquisa usa receitas externas próprias |
 | `docs/` | Contratos e índices temáticos | Catálogo identifica relatórios históricos |

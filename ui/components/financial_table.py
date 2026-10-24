@@ -40,7 +40,7 @@ def render_financial_table(
     config = {"Código": st.column_config.TextColumn(width="small"), "Conta": st.column_config.TextColumn(width="large")}
     for p in periods:
         display[p] = df[p].astype(float)
-        config[p] = st.column_config.NumberColumn(f"{p} ({scale_label})", format="localized")
+        config[p] = st.column_config.NumberColumn(f"{p} · {scale_label}" if scale_label else str(p), format="localized")
     if yoy_col and yoy_col in df.columns:
         display[yoy_col] = df[yoy_col].astype(float)
         config[yoy_col] = st.column_config.NumberColumn(yoy_col, format="%+.2f%%", help="Variação percentual entre os dois últimos períodos")

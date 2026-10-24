@@ -58,7 +58,7 @@ def render_dashboard_page() -> None:
                 for tk in sample_tickers:
                     if st.button(tk, key=f"btn_quick_{tk}", icon=":material/show_chart:"):
                         set_selected_ticker(tk)
-                        st.switch_page("pages/2_empresa.py")
+                        st.switch_page("app_pages/2_empresa.py")
 
         active_tk, active_cia = render_company_selector(
             key="dashboard_search_box",
@@ -67,7 +67,7 @@ def render_dashboard_page() -> None:
         )
         if st.button("Abrir a empresa selecionada", type="primary", icon=":material/arrow_forward:"):
             set_selected_ticker(active_tk)
-            st.switch_page("pages/2_empresa.py")
+            st.switch_page("app_pages/2_empresa.py")
 
     st.subheader("Camadas de dados", icon=":material/layers:")
     col_t1, col_t2 = st.columns(2)

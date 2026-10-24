@@ -23,7 +23,7 @@ with tempfile.TemporaryDirectory(prefix='round10_ui_') as directory:
     pl.DataFrame(schema={**{name:pl.String for name in ['security_id','company_id','ticker','isin','share_class','security_type','listing_segment','start_date','end_date','source']},
                          'active':pl.Boolean}).write_parquet(config.storage.silver_dir/'securities.parquet')
     os.environ['MARKETDATA_CONFIG']=str(path)
-    app=AppTest.from_file('ui/pages/5_exportacao.py').run(timeout=60)
+    app=AppTest.from_file('ui/app_pages/5_exportacao.py').run(timeout=60)
     assert not app.exception,[e.message for e in app.exception]
     app.selectbox(key='export_kind').select('Pesquisa: indicadores e componentes').run(timeout=60)
     app.text_input(key='analytical_path').set_value(str(source)).run(timeout=60)

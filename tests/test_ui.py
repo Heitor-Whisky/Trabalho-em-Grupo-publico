@@ -21,7 +21,7 @@ def ui_environment(populated_env, monkeypatch):
 
 
 @pytest.mark.parametrize(
-    "page", sorted((ROOT / "ui/pages").glob("*.py")), ids=lambda p: p.stem
+    "page", sorted((ROOT / "ui/app_pages").glob("*.py")), ids=lambda p: p.stem
 )
 def test_pages_render(page, ui_environment):
     app = AppTest.from_file(str(page)).run(timeout=30)
@@ -29,7 +29,7 @@ def test_pages_render(page, ui_environment):
 
 
 def test_export_prices_and_persist_download(ui_environment):
-    app = AppTest.from_file(str(ROOT / "ui/pages/5_exportacao.py")).run(timeout=30)
+    app = AppTest.from_file(str(ROOT / "ui/app_pages/5_exportacao.py")).run(timeout=30)
     app.selectbox(key="export_kind").select("Cotações").run(timeout=30)
     app.button(key="generate_export").click().run(timeout=30)
     assert not app.exception
@@ -41,13 +41,13 @@ def test_export_prices_and_persist_download(ui_environment):
 
 
 def test_price_chart_hide_volume(ui_environment):
-    app = AppTest.from_file(str(ROOT / "ui/pages/4_cotacoes.py")).run(timeout=30)
+    app = AppTest.from_file(str(ROOT / "ui/app_pages/4_cotacoes.py")).run(timeout=30)
     next(c for c in app.checkbox if c.label == "Volume").uncheck().run(timeout=30)
     assert not app.exception
 
 
 def test_export_filters_follow_content(ui_environment):
-    app = AppTest.from_file(str(ROOT / "ui/pages/5_exportacao.py")).run(timeout=30)
+    app = AppTest.from_file(str(ROOT / "ui/app_pages/5_exportacao.py")).run(timeout=30)
     assert any(s.label == "Regime contábil" for s in app.selectbox)
     app.selectbox(key="export_kind").select("Cotações").run(timeout=30)
     assert not any(s.label == "Regime contábil" for s in app.selectbox)
@@ -60,7 +60,7 @@ def test_export_filters_follow_content(ui_environment):
 def test_reference_preview_export_and_stale_download(ui_environment, tmp_path):
     from test_reference_service import workbook
     path = workbook(tmp_path)
-    app = AppTest.from_file(str(ROOT / "ui/pages/7_referencia.py")).run(timeout=30)
+    app = AppTest.from_file(str(ROOT / "ui/app_pages/7_referencia.py")).run(timeout=30)
     app.text_input(key="reference_path").set_value(str(path)).run(timeout=30)
     next(b for b in app.button if b.label == "Importar e executar dry run").click().run(timeout=30)
     assert not app.exception
@@ -78,7 +78,7 @@ def test_analytical_export_preserves_restrictions_and_invalidates_download(ui_en
     path=tmp_path/'analytics.parquet'
     pl.DataFrame(dict(company_id=['C'],reference_date=['2023-12-31'],variable=['roic'],value=[None],
         status=['unavailable_disclosure'],reasons=[['operating_tax_not_disclosed']])).write_parquet(path)
-    app=AppTest.from_file(str(ROOT/'ui/pages/5_exportacao.py')).run(timeout=30)
+    app=AppTest.from_file(str(ROOT/'ui/app_pages/5_exportacao.py')).run(timeout=30)
     app.selectbox(key='export_kind').select('Pesquisa: indicadores e componentes').run(timeout=30)
     app.text_input(key='analytical_path').set_value(str(path)).run(timeout=30)
     app.selectbox(key='analytical_format').select('csv').run(timeout=30)
@@ -103,7 +103,7 @@ def test_navigation_registers_every_page(ui_environment, monkeypatch, tmp_path, 
     from ui.navigation import PAGES
     _catalog_mode(monkeypatch, tmp_path, has_catalog)
     registered = {p.file for p in PAGES}
-    assert registered == {f"pages/{p.name}" for p in (ROOT / "ui/pages").glob("*.py")}
+    assert registered == {f"app_pages/{p.name}" for p in (ROOT / "ui/app_pages").glob("*.py")}
     at = AppTest.from_file(str(ROOT / "ui/app.py")).run(timeout=30)
     assert not at.exception, [e.message for e in at.exception]
     for page in sorted(registered):
@@ -138,6 +138,9 @@ def test_no_deprecated_width_flags_nor_embedded_html():
     """Appearance comes from .streamlit/config.toml: no use_container_width, no raw HTML/CSS and no emoji icons in the UI code."""
     import re
     emoji = re.compile("[🌀-🫿☀-➿]")
+    # a ui/pages folder next to app.py turns on Streamlit's old page discovery: a fresh session opened on a page URL (or F5)
+    # would run that page alone, without app.py, its navigation and its layout
+    assert not (ROOT / "ui" / "pages").exists()
     for path in (ROOT / "ui").rglob("*.py"):
         text = path.read_text(encoding="utf-8")
         assert "use_container_width" not in text, path
@@ -162,7 +165,7 @@ def test_extractor_page_keeps_sources_offline_default_and_three_export_formats(t
     import zipfile
     from tests.test_extraction_service import cvm_archive
     cvm_archive(tmp_path)
-    at = AppTest.from_file(str(ROOT / "ui/pages/0_extrair.py"), default_timeout=60).run()
+    at = AppTest.from_file(str(ROOT / "ui/app_pages/0_extrair.py"), default_timeout=60).run()
     assert at.checkbox(key="extract_offline").value is True
     at.text_input(key="extract_ids_cvm").set_value("123")
     at.date_input(key="extract_start").set_value(__import__("datetime").date(2023, 1, 1))
@@ -184,3 +187,10 @@ def test_extractor_page_keeps_sources_offline_default_and_three_export_formats(t
         assert not at.exception, source
         assert at.checkbox(key="extract_offline").value is True
     assert any(t.label.startswith("Símbolos Yahoo") for t in at.text_input)
+
+
+def test_app_runs_without_the_streamlit_server():
+    """After an AppTest of ui/app.py, multiprocessing (spawn) re-runs it as __mp_main__ in each worker, without a server:
+    it must not raise there, or the process pools of later tests break (BrokenProcessPool)."""
+    import runpy
+    runpy.run_path(str(ROOT / "ui/app.py"), run_name="__mp_main__")

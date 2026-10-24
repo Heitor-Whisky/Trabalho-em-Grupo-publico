@@ -18,7 +18,7 @@ def main(config):
         ('compare_comparability_policies','.py'),('verify_policy_samples','.py'),('document_policy_comparison','.py'),
         ('report_policy_evaluation','.py'),('render_documented_saved','.mjs'),('finalize_policy_manifest','.py'),('verify_documented_workbook','.py')]]
     files.extend(scripts+[Path('docs/COMPARABILITY_POLICIES.md'),Path('marketdata/cli.py'),Path('ui/app.py'),
-        Path('ui/pages/5_exportacao.py'),Path('ui/pages/10_derivados.py'),Path('tests/test_comparability_policy.py'),Path('tests/test_documented_delivery.py')])
+        Path('ui/app_pages/5_exportacao.py'),Path('ui/app_pages/10_derivados.py'),Path('tests/test_comparability_policy.py'),Path('tests/test_documented_delivery.py')])
     status=subprocess.check_output(['git','--no-optional-locks','status','--short'],text=True,encoding='utf8')
     (root/'git_after.txt').write_text(status,encoding='utf8');files.append(root/'git_after.txt')
     hashes={str(p):{'sha256':digest(p),'bytes':p.stat().st_size} for p in sorted(set(files))}

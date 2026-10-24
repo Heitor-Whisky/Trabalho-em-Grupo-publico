@@ -13,7 +13,7 @@ LABELS = {
     "winsorizacao": "Winsorização", "variante": "Variante",
     "scenario": "Cenário", "observations": "Observações", "companies": "Empresas", "diferenca_para_principal": "Diferença para a principal",
     "step": "Etapa", "explanation": "Explicação", "removed": "Removidas", "remaining": "Restantes",
-    "company_id": "Empresa", "name": "Nome", "ticker": "Papel", "formation_date": "Data de formação", "reference_date": "Data de referência",
+    "company_id": "Empresa", "name": "Nome", "ticker": "Papel", "sector": "Setor", "macro_sector": "Macrossetor", "split": "Divisão", "formation_date": "Data de formação", "reference_date": "Data de referência",
     "rows": "Linhas", "count": "Quantidade", "status": "Situação",
 }
 
