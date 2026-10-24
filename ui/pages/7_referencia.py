@@ -1,39 +1,58 @@
-"""External reference workflow; all reconciliation lives in the service."""
+"""Referência externa (planilha de empresas, instrumentos e eventos): diagnóstico sem downloads e exportação dos dados locais.
+Toda a reconciliação fica no serviço (marketdata.services.reference_service), o mesmo da CLI."""
 from datetime import date
-import hashlib
-import json
-from pathlib import Path
 import streamlit as st
 from marketdata.services.reference_service import ReferenceService, frame
 from marketdata.services.export_service import ExportService
 from marketdata.config import load_config
+from ui.components.pickers import absolute, path_picker
+from ui.utils import tables as ui_tables
+from ui.utils.delivery import file_sha256
+
+
+def digest(text):
+    """SHA-256 of the file named by `text` (cached by path, modification time and size); None when the file does not exist."""
+    path = absolute(text)
+    return file_sha256(path) if path is not None and path.is_file() else None
 
 
 def render_reference_page():
-    st.title("Referência histórica e exportação de pesquisa")
-    st.caption("Importe companhias, instrumentos e eventos. O diagnóstico não inicia downloads nem altera o cadastro.")
-    path = st.text_input("Caminho do arquivo XLSX", key="reference_path")
-    historical_path = st.text_input("Identificadores CVM históricos — JSON opcional", key="reference_historical_path")
-    raw_manifest = st.text_input("Manifesto de arquivos locais — JSON opcional", key="reference_raw_manifest")
-    treated = st.checkbox("Incluir camada contábil tratada e restrições")
-    start = st.date_input("Data inicial da pesquisa", value=date(load_config().period.start_year, 1, 1))
-    end = st.date_input("Data final da pesquisa", value=date.today())
-    mode = st.selectbox("Versões das demonstrações", ["all", "latest", "as_of"],
-                        format_func=lambda x: {"all": "Todas as versões armazenadas", "latest": "Última versão armazenada", "as_of": "Versão disponível no corte de conhecimento"}[x])
-    cutoff = st.date_input("Data de conhecimento", value=date.today()) if mode == "as_of" else None
-    if mode == 'as_of':
-        st.caption('O corte usa a data de recebimento CVM disponível nos arquivos, até o fim do dia. Não há horário de divulgação nem reconstrução de versões ausentes.')
-    fmt = st.selectbox("Formato da pesquisa", ["Parquet", "CSV internacional", "Excel"])
-    from_raw = st.checkbox("Extrair dos ZIPs locais (inclui instrumentos fora da geração atual)")
-    documents = st.multiselect('Documentos CVM', ['ITR','DFP'], default=['ITR','DFP'])
+    st.title("Referência externa")
+    st.caption("Importe empresas, instrumentos e eventos de uma planilha de referência. O diagnóstico não inicia downloads nem altera o cadastro.")
+    with st.container(border=True):
+        st.subheader("Planilha e período", icon=":material/menu_book:")
+        path = path_picker("Planilha de referência (XLSX)", ["Base_Referencia*.xlsx", "data/reference/*.xlsx"], key="reference_pick",
+                           text_key="reference_path", text_label="Caminho do arquivo XLSX")
+        path = str(absolute(path)) if path else path
+        with st.expander("Arquivos opcionais", icon=":material/attach_file:"):
+            historical_path = st.text_input("Identificadores CVM históricos (JSON)", key="reference_historical_path")
+            raw_manifest = st.text_input("Manifesto de arquivos locais (JSON)", key="reference_raw_manifest")
+        left, right = st.columns(2)
+        start = left.date_input("Data inicial da pesquisa", value=date(load_config().period.start_year, 1, 1), format="DD/MM/YYYY")
+        end = right.date_input("Data final da pesquisa", value=date.today(), format="DD/MM/YYYY")
+        left, right = st.columns(2)
+        mode = left.selectbox("Versões das demonstrações", ["all", "latest", "as_of"],
+                              format_func=lambda x: {"all": "Todas as versões armazenadas", "latest": "Última versão armazenada", "as_of": "Versão disponível no corte de conhecimento"}[x])
+        cutoff = right.date_input("Data de conhecimento", value=date.today(), format="DD/MM/YYYY") if mode == "as_of" else None
+        if mode == 'as_of':
+            st.caption('O corte usa a data de recebimento CVM disponível nos arquivos, até o fim do dia. Não há horário de divulgação nem reconstrução de versões ausentes.')
+        left, right = st.columns(2)
+        fmt = left.selectbox("Formato da pesquisa", ["Parquet", "CSV internacional", "Excel"])
+        documents = right.multiselect('Documentos CVM', ['ITR', 'DFP'], default=['ITR', 'DFP'])
+        treated = st.checkbox("Incluir camada contábil tratada e restrições")
+        from_raw = st.checkbox("Extrair dos ZIPs locais (inclui instrumentos fora da geração atual)")
     service = ReferenceService()
     try:
-        fingerprint = hashlib.sha256(Path(path).read_bytes()).hexdigest() if path and Path(path).is_file() else None
-        historical_hash = hashlib.sha256(Path(historical_path).read_bytes()).hexdigest() if historical_path else None
-        raw_hash = hashlib.sha256(Path(raw_manifest).read_bytes()).hexdigest() if raw_manifest else None
+        fingerprint = digest(path)
+        historical_hash = digest(historical_path) if historical_path else None
+        raw_hash = digest(raw_manifest) if raw_manifest else None
+        if historical_path and historical_hash is None:
+            raise OSError(f"Arquivo não encontrado: {historical_path}")
+        if raw_manifest and raw_hash is None:
+            raise OSError(f"Arquivo não encontrado: {raw_manifest}")
         signature = (path, (fingerprint, historical_hash, raw_hash, tuple(documents)), str(start), str(end), mode, str(cutoff), fmt, from_raw, treated,
                      str(service.md.config.storage.silver_dir))
-        if st.button("Importar e executar dry run", disabled=not fingerprint or start > end):
+        if st.button("Importar e executar dry run", disabled=not fingerprint or start > end, type="primary", icon=":material/fact_check:"):
             reference = service.load(path, historical_path=historical_path or None, raw_manifest_path=raw_manifest or None)
             st.session_state["reference_preview"] = (signature, reference, service.plan(reference, str(start), str(end), documents))
             st.session_state.pop("reference_export", None)
@@ -41,11 +60,11 @@ def render_reference_page():
         # Changing version/format retains the reconciliation, but invalidates any download.
         if preview and preview[0][:4] == signature[:4] and preview[0][-1] == signature[-1]:
             reference, plan = preview[1:]
-            st.write({'Companhias selecionadas': plan['companies_selected'], 'Companhias reconciliadas': plan['companies_resolved'],
-                      'Intervalos solicitados': plan['instrument_intervals'], 'Conflitos de instrumentos': plan['blocking_instrument_intervals']})
+            ui_tables.kv({'Empresas selecionadas': plan['companies_selected'], 'Empresas reconciliadas': plan['companies_resolved'],
+                       'Intervalos solicitados': plan['instrument_intervals'], 'Conflitos de instrumentos': plan['blocking_instrument_intervals']})
             with st.expander('Diagnóstico técnico completo'):
                 st.json({k: v for k, v in plan.items() if k not in {'tasks', 'issues', 'company_diagnostics', 'instrument_diagnostics', 'event_link_diagnostics'}})
-            with st.expander("Companhias e instrumentos reconciliados"):
+            with st.expander("Empresas e instrumentos reconciliados"):
                 st.dataframe(frame(reference["Empresas"]), hide_index=True)
                 st.dataframe(frame(reference["Tickers"]), hide_index=True)
                 st.dataframe(frame(reference.get('Identificadores_CVM', [])), hide_index=True)
@@ -55,10 +74,10 @@ def render_reference_page():
                 st.dataframe(frame(reference.get("Vinculos_Eventos", [])), hide_index=True)
                 st.dataframe(frame(reference.get("Revisao", [])), hide_index=True)
                 st.caption("Sem vínculo explícito, a ocorrência e a regra permanecem não verificadas. Cadastro não comprova cotações disponíveis.")
-            with st.expander("Tarefas planejadas — nenhum download iniciado"):
+            with st.expander("Tarefas planejadas (nenhum download iniciado)"):
                 st.json(plan["tasks"])
             st.caption("A exportação consulta os dados locais nos intervalos reconciliados. Eventos são contexto de identidade; não emendam séries nem ajustam preços.")
-            if st.button("Exportar dados locais da referência"):
+            if st.button("Exportar dados locais da referência", icon=":material/output:"):
                 tables = service.export(reference, str(start), str(end), mode, str(cutoff) if cutoff else None, from_raw, treated=treated, document_types=documents)
                 if fmt == "Excel":
                     payload, extension = ExportService.build_multisheet_excel(tables), "xlsx"
@@ -67,8 +86,8 @@ def render_reference_page():
                 st.session_state["reference_export"] = (signature, payload, extension, {k:len(v) for k,v in tables.items()})
         result = st.session_state.get("reference_export")
         if result and result[0] == signature:
-            st.write(result[3])
-            st.download_button("Baixar pesquisa", result[1], file_name="pesquisa." + result[2], on_click="ignore")
+            ui_tables.kv(result[3], key_label="Tabela", value_label="Linhas")
+            st.download_button("Baixar pesquisa", result[1], file_name="pesquisa." + result[2], on_click="ignore", type="primary", icon=":material/download:")
     except (OSError, ValueError) as exc:
         st.error(str(exc))
     finally:

@@ -35,7 +35,7 @@ with st.container(border=True):
         if config:
             argv, name = job_runner.research_command("formation", config), f"Formação {config.stem}"
     elif kind.startswith("Auditoria"):
-        config = existing(path_picker("Configuração (JSON)", ["data/audits/configs/lacunas_*.json", "data/audits/*/lacunas_*.json"],
+        config = existing(path_picker("Configuração (JSON)", ["data/audits/*/configs/lacunas_*.json", "data/audits/*/lacunas_*.json"],
                                       key="job_gaps_pick", text_key="job_gaps_config"))
         output = st.text_input("Pasta de saída", key="job_gaps_output")
         if config and output:

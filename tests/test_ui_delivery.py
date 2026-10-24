@@ -150,3 +150,27 @@ def test_tasks_page_builds_the_quality_gate_command(delivery, monkeypatch, tmp_p
     assert not app.exception, [e.message for e in app.exception]
     command = " ".join(c.value for c in app.code)
     assert "quality-gate" in command and "--base" in command and "mestrado_didatico_" in command and "--saida" in command
+
+
+def test_job_status_component(tmp_path, monkeypatch):
+    """A finished job shows exactly one success; a running one shows a live status with the end of the log."""
+    import json as _json
+
+    def job(status):
+        folder = tmp_path / status
+        folder.mkdir()
+        (folder / "job.json").write_text(_json.dumps(dict(name="exemplo", argv=["python"], cwd=str(tmp_path), env={}, created_at="t", started_at="t",
+                                                          finished_at=None, pid=None, supervisor_pid=None, status=status, returncode=None)), encoding="utf-8")
+        (folder / "log.txt").write_text("linha 1\nlinha 2\n", encoding="utf-8")
+        return folder
+
+    from marketdata.services import job_runner
+    monkeypatch.setattr(job_runner, "status", lambda path: _json.loads((path / "job.json").read_text(encoding="utf-8")))
+    monkeypatch.setattr(job_runner, "tail", lambda path, lines=40: "linha 1\nlinha 2")
+    script = "import streamlit as st\nfrom ui.components import status\nst.session_state['k'] = {path!r}\nstatus.job_status('k')"
+    app = AppTest.from_string(script.format(path=str(job("finished")))).run(timeout=30)
+    assert not app.exception, [e.message for e in app.exception]
+    assert len(app.success) == 1 and not app.get("status")
+    app = AppTest.from_string(script.format(path=str(job("running")))).run(timeout=30)
+    assert not app.exception, [e.message for e in app.exception]
+    assert app.status and len(app.code) == 1 and "linha 2" in app.code[0].value and not app.success

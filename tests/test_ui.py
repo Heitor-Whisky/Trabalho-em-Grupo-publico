@@ -137,3 +137,14 @@ def test_gui_command_runs_from_project_root(monkeypatch):
 def test_no_deprecated_width_flags():
     offenders = [str(p.relative_to(ROOT)) for p in (ROOT / "ui").rglob("*.py") if "use_container_width" in p.read_text(encoding="utf-8")]
     assert not offenders
+
+
+def test_page_titles_match_navigation(ui_environment):
+    from ui import navigation
+    redesigned = {navigation.RESEARCH_TOOLS} | {"pages/6_atualizacao.py"}
+    for spec in navigation.PAGES:
+        if spec.group not in redesigned and spec.file not in redesigned:
+            continue
+        app = AppTest.from_file(str(ROOT / "ui" / spec.file)).run(timeout=30)
+        assert not app.exception, (spec.file, [e.message for e in app.exception])
+        assert app.title[0].value == spec.title, spec.file
