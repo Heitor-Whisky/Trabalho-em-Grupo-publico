@@ -5,6 +5,7 @@ anterior e trimestre aceito, uma companhia por vez) com as causas próprias da v
   ser conhecido no corte);
 - dfp_2026: um componente vem da DFP 2026 (A7, round18/contabil_dfp_2026);
 - pl_subcontas: um componente é linha de controle com a regra B4 (equity_supported_by_subaccounts);
+- escala_no_documento: um componente vem de documento cuja regra de escala passou à data de recebimento (C2, Wilson Sons 1T21);
 - rota_documento_corrente: a trilha de B traz current_document_route_preferred (B5);
 - comparativo_zero: a trilha de B traz zero_comparative_replaced_by_prior_document (B11);
 - outra: nenhuma (o comparador falha).
@@ -31,7 +32,10 @@ def references():
     dfp26 = {k for k in new if "|DFP|2026-" in k}
     controls = pl.read_parquet(OUT / "account_controls_reviewed_v10.parquet", columns=["canonical_id", "treatment_timeline"])
     b4 = set(controls.filter(pl.col("treatment_timeline").str.contains("equity_supported_by_subaccounts"))["canonical_id"].to_list())
-    return {"rad_docs": new - dfp26, "dfp26_docs": dfp26, "b4": b4}
+    spec = json.loads((OUT / "c2/escala_evidencia_no_documento.json").read_text("utf8"))
+    ids = {(d["company_id"], d["document_id"]) for d in spec["documentos"]}
+    redated = {k for k in docs.to_list() if (k.split("|")[0], k.split("|")[-1]) in ids}
+    return {"rad_docs": new - dfp26, "dfp26_docs": dfp26, "b4": b4, "redated_docs": redated}
 
 
 def cell_cause(ra, rb, refs):
@@ -46,6 +50,9 @@ def cell_cause(ra, rb, refs):
         found.append("dfp_2026")
     if comps & refs["b4"]:
         found.append("pl_subcontas")
+    docs_a = set(ra.get("component_documents") or [])
+    if (docs_a | docs_b) & refs["redated_docs"]:
+        found.append("escala_no_documento")
     if "current_document_route_preferred" in tb:
         found.append("rota_documento_corrente")
     if "zero_comparative_replaced_by_prior_document" in tb:

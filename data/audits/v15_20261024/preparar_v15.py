@@ -17,7 +17,8 @@ Passo "anexos" (depois da coleta e da montagem das versões do RAD, data/researc
 - regras v6 e metadados v6: as regras de controle v5 e de metadados v5 de um documento valem também para as versões anteriores do
   mesmo documento quando a linha da versão anterior é a mesma (demonstração, conta, escopo, janela, ordem) e tem o mesmo valor bruto
   da linha corrigida (o mesmo erro da fonte, por exemplo a escala); cada regra copiada aponta a de origem (cloned_from). Uma linha da
-  versão anterior com outro valor não recebe a regra e passa pelos controles como qualquer linha;
+  versão anterior com outro valor não recebe a regra e passa pelos controles como qualquer linha. Antes, as regras de escala da v12 cuja
+  prova está no próprio documento (c2/escala_evidencia_no_documento.json: Wilson Sons, ITR 1T21) passam à data de recebimento;
 - contas candidatas e documentos v15: os da v12 mais a projeção, por etapa, das duas pastas novas (DFP 2026 e versões do RAD), pelo
   mesmo código (preparar_v11.project); nenhuma linha da v12 muda (conferido);
 - controles v10: os v9 mais os controles das linhas novas (catálogo v6, mesma política) e, nos documentos com linhas restritas pela
@@ -165,10 +166,32 @@ def _released_lines(companies, keep):
                       for f in frames], how="vertical_relaxed").unique("canonical_id")
 
 
+def redate_scale_rules(rules):
+    """C2 (c2/escala_evidencia_no_documento.json): v12 scale rules whose proof is in the document itself (its notes state thousands) take
+    the document's receipt as evidence date and its PDF as source; the correction itself is unchanged. Edits ``rules`` in place."""
+    import hashlib
+    spec = json.loads((OUT / "c2/escala_evidencia_no_documento.json").read_text("utf8"))
+    counts = {}
+    for d in spec["documentos"]:
+        if hashlib.sha256((ROOT / d["source_path"]).read_bytes()).hexdigest() != d["source_sha256"]:
+            raise ValueError(f"evidência de escala com hash diferente: {d['source_path']}")
+        hit = [r for r in rules if r["match"]["company_id"] == d["company_id"] and str(r["match"]["document_id"]) == d["document_id"]
+               and r.get("category") == "documented_scale_correction_v12"]
+        if not hit or any(r["evidence_available_date"] != d["data_anterior"] for r in hit):
+            raise ValueError(f"regras de escala de {d['document_id']} ausentes ou com outra data")
+        for r in hit:
+            r.update(evidence_available_date=d["evidence_available_date"], source_url=d["source_url"], source_path=d["source_path"],
+                     source_sha256=d["source_sha256"], source_location=d["source_location"], availability_basis=d["availability_basis"],
+                     reason=r["reason"] + " | v15 (C2): prova no próprio documento; evidência na data de recebimento.")
+        counts[d["document_id"]] = len(hit)
+    return counts
+
+
 def clone_rules(rad, docs):
     """Control rules v6 and metadata v6 (see the module docstring); returns the receipt and the documents with a copied control rule."""
     catalog = json.loads(CATALOG_V5.read_text("utf8"))
     rules = catalog["rules"]
+    redated = redate_scale_rules(rules)
     targets = pl.DataFrame(sorted({(r["match"]["company_id"], str(r["match"]["document_id"])) for r in rules}), schema=["company_id", "document_id"], orient="row")
     prior = prior_rows_for(_released_lines(set(targets["company_id"]), lambda f: f.join(targets, on=["company_id", "document_id"], how="semi")), rad, docs)
     index = {}
@@ -199,11 +222,12 @@ def clone_rules(rad, docs):
     from marketdata.services.documentary_metadata import DocumentaryMetadata
     DocumentaryMetadata(METADATA_V6)
     rule_docs = {(c["match"]["company_id"], c["match"]["document_id"]) for c in cloned}
-    return {"regras_de_controle_copiadas": len(cloned), "documentos_com_regra_copiada": len(rule_docs), "regras_de_metadados_copiadas": len(mcloned),
+    return {"regras_de_escala_redatadas": redated, "regras_de_controle_copiadas": len(cloned), "documentos_com_regra_copiada": len(rule_docs),
+            "regras_de_metadados_copiadas": len(mcloned),
             "linhas_anteriores_iguais_controle": prior.height, "linhas_anteriores_iguais_metadados": mprior.height}, rule_docs
 
 
-def controls_v10(policy, new_frames, rule_docs):
+def controls_v10(policy, new_frames, rule_docs, redated_docs=()):
     """Controls v9 + the new rows' controls + the B4 rule over the documents with balance-equation restrictions (module docstring)."""
     from marketdata.services.accounting_controls import AccountingControls, EQUATIONS
     old = pl.read_parquet(CONTROLS_V9)
@@ -236,13 +260,23 @@ def controls_v10(policy, new_frames, rule_docs):
             recalculated.append(AccountingControls(catalog, policy).transform(part)["accounts"])
     new = pl.concat(recalculated, how="diagonal_relaxed").select(old.columns)
     replaced = new.filter(pl.col("treatment_timeline").str.contains("equity_supported_by_subaccounts"))
+    b4 = replaced.select("canonical_id", "company_id")
+    scaled = replaced.head(0)
+    if redated_docs:  # C2: every account of a document whose scale rules were re-dated, recalculated with catalog v6
+        rd = pl.DataFrame(sorted(redated_docs), schema=["company_id", "document_id"], orient="row")
+        parts = [f.with_columns(pl.col("document_id").cast(pl.String)).join(rd, on=["company_id", "document_id"], how="semi")
+                 for f in P12.released(sorted(set(rd["company_id"])))]
+        parts = [AccountingControls(catalog, policy).transform(p)["accounts"] for p in parts if p.height]
+        scaled = pl.concat(parts, how="diagonal_relaxed").select(old.columns)
+        replaced = pl.concat([replaced.filter(~pl.col("canonical_id").is_in(scaled["canonical_id"].implode())), scaled])
     fresh = replaced.filter(~pl.col("canonical_id").is_in(old["canonical_id"].implode())).height
     controls = pl.concat([old.filter(~pl.col("canonical_id").is_in(replaced["canonical_id"].implode())), replaced, added]).sort("canonical_id")
     if controls["canonical_id"].is_duplicated().any() or controls.height != old.height + added.height + fresh:
         raise ValueError("controles v10: linhas repetidas, a mais ou a menos")
     P.atomic_write_parquet(CONTROLS_V10, controls)
     return {"linhas_v9": old.height, "linhas_novas": added.height, "documentos_balanco_recalculados": len(target),
-            "linhas_b4": replaced.height, "companhias_b4": sorted(set(replaced["company_id"])), "sha256": P.compute_file_sha256(CONTROLS_V10)}
+            "linhas_b4": b4.height, "companhias_b4": sorted(set(b4["company_id"])), "linhas_escala_redatada": scaled.height,
+            "linhas_substituidas": replaced.height, "sha256": P.compute_file_sha256(CONTROLS_V10)}
 
 
 def anexos():
@@ -294,7 +328,8 @@ def anexos():
     control_policy = {"precision_evidence": basic_cfg.get("precision_evidence", {}), "comparison_allowance": policy["comparison_allowance"],
                       "owners_total_without_nci": P12.OWNERS_RULE, "equity_supported_by_subaccounts": EQUITY_RULE}
     dfp26 = [pl.read_parquet(q) for q in sorted((DFP26_DIR / "accounting_released").glob("*.parquet"))]
-    receipt["controles"] = controls_v10(control_policy, dfp26 + [rad], rule_docs)
+    redated = {(d["company_id"], d["document_id"]) for d in json.loads((OUT / "c2/escala_evidencia_no_documento.json").read_text("utf8"))["documentos"]}
+    receipt["controles"] = controls_v10(control_policy, dfp26 + [rad], rule_docs, redated)
     log(json.dumps(receipt["controles"], ensure_ascii=False))
     dictionary = json.loads(DICT_BASIC.read_text("utf8"))
     dictionary["same_document_growth"] = dictionary["same_document_growth"] | {"zero_comparative_from_prior_document": ZERO_RULE}

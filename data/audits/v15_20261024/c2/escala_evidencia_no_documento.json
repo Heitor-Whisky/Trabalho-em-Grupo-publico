@@ -1,0 +1,17 @@
+{
+ "descricao": "v15, C2: documentos com regra de escala da v12 cuja prova está no próprio documento. A regra (fator 1000, escala corrigida MIL) não muda; muda a data da evidência, que passa a ser o recebimento do documento, e a fonte, que passa a ser o PDF do mesmo protocolo e versão no RAD.",
+ "documentos": [
+  {
+   "company_id": "BR_CVM_026247",
+   "document_id": "106245",
+   "documento": "Wilson Sons S.A., ITR de 31/03/2021, versão 1, recebido em 01/07/2021",
+   "data_anterior": "2022-05-13",
+   "evidence_available_date": "2021-07-01",
+   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=106245",
+   "source_path": "data/audits/v15_20261024/c2/evidencias/106245_wilson_sons_itr_1t21.pdf",
+   "source_sha256": "0564b55d9f6d144c43b9e5916f307b9e8997c71f296bad0c75c94d0b948c836b",
+   "source_location": "Notas explicativas, p. 24: '(Em milhares de reais, exceto quando indicado de outra forma)'; p. 54: receita por segmento com total 507.086, o mesmo valor da conta 3.01 do formulário estruturado, que declara 'Reais Unidade'",
+   "availability_basis": "nota explicativa no próprio protocolo e versão do documento recebido pela CVM em 01/07/2021"
+  }
+ ]
+}
