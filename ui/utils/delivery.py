@@ -148,6 +148,12 @@ def delivery_items() -> list[dict[str, Any]]:
 
 def sandbox_generation() -> Optional[dict]:
     """The local generation (data/current.json) behind the pages of the Dados locais group; flagged when it is a small sample."""
+    return _sandbox_generation(os.environ.get("MARKETDATA_CONFIG", ""))
+
+
+@st.cache_data(ttl=60, show_spinner=False)
+def _sandbox_generation(config_env: str) -> Optional[dict]:
+    """Cached for 60 s per configuration: loading the configuration takes about 1.5 s and the home page reads it on every rerun."""
     try:
         from marketdata.config import load_config
         cfg = load_config()

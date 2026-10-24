@@ -55,6 +55,7 @@ def test_delivery_page_lists_the_catalog_with_counts(delivery):
     assert "Base didática" in text and "Painel contábil" in text
     assert "6 observações · 2 empresas · comum 3" in " ".join(m.value for m in app.markdown)
     assert any("não encontrado" in w.value for w in app.warning)  # the Excel listed in the catalog is missing
+    assert len(app.metric) >= 4 and app.metric[0].value == "6"
 
 
 def test_explore_filters_rows_and_exports_the_cut(delivery):
@@ -63,7 +64,7 @@ def test_explore_filters_rows_and_exports_the_cut(delivery):
     assert "6 linhas" in " ".join(m.value for m in app.markdown)
     app.multiselect(key="explore_companies").select("A").run(timeout=30)
     assert "3 linhas" in " ".join(m.value for m in app.markdown)
-    app.radio(key="explore_sample").set_value("Só complete_ampliado").run(timeout=30)
+    app.segmented_control(key="explore_sample").set_value("Só complete_ampliado").run(timeout=30)
     assert "2 linhas" in " ".join(m.value for m in app.markdown)
     app.button(key="explore_export").click().run(timeout=30)
     assert not app.exception and app.get("download_button")
@@ -76,6 +77,51 @@ def test_results_page_shows_estimation_comparison_scenarios_and_funnel(delivery)
     assert not app.exception, [e.message for e in app.exception]
     assert len(app.dataframe) == 5
     assert any("todas passam" in s.value for s in app.success)
+
+
+def add_previous_criteria(root):
+    """The joint scenario of the previous criteria, as the catalog of v14.1 lists it."""
+    base = root / "data/exports/mestrado_didatico_vt_criterios_anteriores_20261016"
+    base.mkdir(parents=True)
+    pl.DataFrame(dict(company_id=["A"], formation_date=[date(2020, 3, 28)], complete_ampliado=[True])).write_parquet(base / "base_principal.parquet")
+    pl.DataFrame(dict(scenario=["main"], observations=[4], companies=[1])).write_csv(base / "sensibilidade.csv")
+    est = root / "data/audits/estimacao_vt/criterios_anteriores"
+    est.mkdir(parents=True)
+    pl.DataFrame(dict(modelo=["fama_macbeth"], variavel=["roa_pct_winsor"], coef=[0.2], ep=[0.1], t=[2.0], p=[0.05], n=[4], companhias=[1], r2=[None],
+                      amostra=["completa"], dependente=["retorno"], conjunto=["ampliado"])).write_csv(est / "dentro_da_amostra.csv")
+    pl.DataFrame(dict(dependente=["retorno"], conjunto=["ampliado"], modelo=["fama_macbeth"], variavel=["roa_pct_winsor"], coef_v14_1=[0.1], t_v14_1=[2.5],
+                      n_v14_1=[6], coef_criterios_anteriores=[0.2], t_criterios_anteriores=[2.0], n_criterios_anteriores=[4], coef_v14=[0.1], t_v14=[2.5],
+                      n_v14=[6])).write_csv(est.parent / "comparacao_criterios_anteriores.csv")
+    catalog = root / "ENTREGA_FINAL/catalogo.json"
+    data = json.loads(catalog.read_text(encoding="utf8"))
+    data.update(joint_previous_criteria_base="data/exports/mestrado_didatico_vt_criterios_anteriores_20261016",
+                joint_previous_criteria_estimation="data/audits/estimacao_vt/criterios_anteriores",
+                joint_previous_criteria_comparison="data/audits/estimacao_vt/comparacao_criterios_anteriores.csv")
+    catalog.write_text(json.dumps(data), encoding="utf8")
+
+
+def test_results_page_switches_scenario_and_compares_criteria(delivery):
+    add_previous_criteria(delivery)
+    app = run("12_resultados.py")
+    assert not app.exception, [e.message for e in app.exception]
+    assert len(app.dataframe) == 6  # the five tabs of the main sample and the comparison with the previous criteria
+    assert "Amostra principal" in app.caption[0].value
+    app.segmented_control(key="res_scenario").set_value("criterios_anteriores").run(timeout=30)
+    assert not app.exception, [e.message for e in app.exception]
+    assert "Critérios anteriores" in app.caption[0].value
+    assert app.dataframe[0].value["coef"].to_list() == [0.2]
+    explore = run("11_explorar.py")
+    assert "Base didática (critérios anteriores)" in explore.selectbox(key="explore_dataset").options
+
+
+def test_navigation_titles_match_pages(delivery):
+    from ui.navigation import PAGES, RESEARCH
+    for spec in PAGES:
+        if spec.group not in ("", RESEARCH):
+            continue  # the other pages need the local configuration (tests/test_ui.py::test_page_titles_match_navigation)
+        app = run(spec.file.split("/")[-1])
+        assert not app.exception, (spec.file, [e.message for e in app.exception])
+        assert app.title[0].value == spec.title, spec.file
 
 
 def test_research_pages_degrade_without_a_catalog(tmp_path, monkeypatch):

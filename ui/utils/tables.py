@@ -53,6 +53,8 @@ def column_config(frame: Any, *, labels: Optional[Mapping[str, str]] = None, for
                 fmt = "%.3f"
             elif name in PERCENT:
                 fmt = "percent"
+            elif "_pct" in name or name.endswith("pct"):
+                fmt = "%.2f"
             elif name in COUNTS or lowered.startswith(("int", "uint")):
                 fmt = "localized"
             else:
