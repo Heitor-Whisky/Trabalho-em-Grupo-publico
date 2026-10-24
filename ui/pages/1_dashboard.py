@@ -1,155 +1,82 @@
-"""Home Dashboard Page: System overview, quick access, and database diagnostics."""
+"""Painel da geração local: visão geral do catálogo DuckDB, acesso rápido às empresas e camadas de dados."""
 
 import streamlit as st
 
-from marketdata.services.company_service import CompanyService
-from marketdata.services.update_service import UpdateService
+from ui.components import kpi
 from ui.components.company_selector import render_company_selector
-from ui.components.metric_card import render_metric_card
-from ui.styles import apply_custom_styles
+from ui.utils import local_data
 from ui.utils.formatting import format_brazilian_number
 from ui.utils.session import init_session_state, set_selected_ticker
 
 
-def _generation_stamp() -> str:
-    """Current generation and manifest mtime: the overview is recomputed only when the generation changes."""
-    from marketdata.config import load_config
-
-    manifest = load_config().storage.gold_dir.parent / "manifest.json"
-    try:
-        return f"{manifest}:{manifest.stat().st_mtime}"
-    except OSError:
-        return str(manifest)
-
-
-@st.cache_data(show_spinner="Lendo a geração local…", ttl=600)
-def _cached_overview(stamp: str) -> dict:
-    return UpdateService().get_system_overview()
+def layer_table(datasets: list[dict], label: str) -> None:
+    if not datasets:
+        st.info(f"Nenhum arquivo na camada {label}.")
+        return
+    st.dataframe(
+        [{"Conjunto": d["name"], "Linhas": d["rows"], "Tamanho (MB)": d["size_mb"]} for d in datasets],
+        hide_index=True,
+        column_config={"Linhas": st.column_config.NumberColumn(format="localized"),
+                       "Tamanho (MB)": st.column_config.NumberColumn(format="%.2f")},
+    )
 
 
 def render_dashboard_page() -> None:
     """Render home dashboard view."""
     init_session_state()
-    apply_custom_styles()
 
-    st.title("🏛️ Terminal de Dados Financeiros — B3 & CVM")
-    st.caption(
-        "Infraestrutura local de alta performance com dados oficiais para análise de ações e demonstrações contábeis."
-    )
+    st.title("Painel da geração local")
+    st.caption("Dados oficiais da CVM e da B3 processados na geração local: visão geral, acesso às empresas e camadas de dados.")
 
-    # 1. Headline System KPIs
-    system_data = _cached_overview(_generation_stamp())
+    system_data = local_data.overview(local_data.generation_stamp())
     if system_data.get("errors"):
-        st.warning(
-            "Alguns conjuntos estão indisponíveis. As contagens abaixo podem estar incompletas; consulte os logs."
-        )
+        st.warning("Alguns conjuntos estão indisponíveis. As contagens abaixo podem estar incompletas; consulte os logs.")
     counts = system_data.get("counts", {})
 
-    col1, col2, col3, col4 = st.columns(4)
-    with col1:
-        render_metric_card(
-            title="Companhias na Base",
-            value=format_brazilian_number(counts.get("companies", 0), decimals=0),
-            subtitle="CVM FCA / Cadastral",
-        )
-    with col2:
-        render_metric_card(
-            title="Linhas Contábeis",
-            value=format_brazilian_number(
-                counts.get("financial_statements", 0), decimals=0
-            ),
-            subtitle="DFP & ITR Padronizadas",
-        )
-    with col3:
-        render_metric_card(
-            title="Cotações Diárias",
-            value=format_brazilian_number(counts.get("prices", 0), decimals=0),
-            subtitle="B3 COTAHIST Lote Padrão",
-        )
-    with col4:
-        db_size = system_data.get("storage", {}).get("database_size_mb", 0.0)
-        render_metric_card(
-            title="Tamanho do Banco",
-            value=f"{format_brazilian_number(db_size, decimals=1)} MB",
-            subtitle="DuckDB Local Catalog",
-        )
-
-    st.markdown("---")
-
+    kpi.metric_row([
+        dict(label="Empresas na base", value=format_brazilian_number(counts.get("companies", 0), decimals=0), help="Cadastro da CVM (FCA e cadastral)"),
+        dict(label="Linhas contábeis", value=format_brazilian_number(counts.get("financial_statements", 0), decimals=0), help="DFP e ITR padronizados"),
+        dict(label="Cotações diárias", value=format_brazilian_number(counts.get("prices", 0), decimals=0), help="COTAHIST da B3, lote padrão"),
+        dict(label="Tamanho do banco", value=f"{format_brazilian_number(system_data.get('storage', {}).get('database_size_mb', 0.0), decimals=1)} MB",
+             help="Catálogo DuckDB local"),
+    ])
     st.info(
-        f"Cobertura local: cotações até {counts.get('prices_max_date')}; demonstrações até {counts.get('financials_max_date')}. A presença na base não garante uma série histórica completa."
-    )
-    # 2. Quick Access Tickers
-    st.subheader("⚡ Acesso Rápido a Empresas Cobertas")
-    from marketdata.config import load_config
-
-    sample_tickers = load_config().sample_tickers
-    cols_sample = st.columns(len(sample_tickers))
-
-    for col, tk in zip(cols_sample, sample_tickers):
-        with col:
-            if st.button(f"📈 {tk}", width="stretch", key=f"btn_quick_{tk}"):
-                set_selected_ticker(tk)
-                st.switch_page("pages/2_empresa.py")
-
-    # 3. Global Search
-    st.subheader("🔍 Buscar Empresa ou Ação")
-    active_tk, active_cia = render_company_selector(
-        key="dashboard_search_box",
-        label="Digite o Ticker, Razão Social ou CNPJ:",
-        show_details=True,
+        f"Cobertura local: cotações até {counts.get('prices_max_date')}; demonstrações até {counts.get('financials_max_date')}. "
+        "A presença na base não garante uma série histórica completa.",
+        icon=":material/calendar_month:",
     )
 
-    if st.button("Explorar Empresa Selecionada ➡️", type="primary"):
-        set_selected_ticker(active_tk)
-        st.switch_page("pages/2_empresa.py")
+    with st.container(border=True):
+        st.subheader("Acesso rápido", icon=":material/bolt:")
+        from marketdata.config import load_config
 
-    st.markdown("---")
+        sample_tickers = load_config().sample_tickers
+        if not sample_tickers:
+            st.caption("A configuração não tem papéis de amostra (sample_tickers); use a busca abaixo.")
+        else:
+            with st.container(horizontal=True, wrap=True):
+                for tk in sample_tickers:
+                    if st.button(tk, key=f"btn_quick_{tk}", icon=":material/show_chart:"):
+                        set_selected_ticker(tk)
+                        st.switch_page("pages/2_empresa.py")
 
-    # 4. Storage & Integrity Summary
-    st.subheader("📊 Cobertura dos Dados na Infraestrutura Local")
+        active_tk, active_cia = render_company_selector(
+            key="dashboard_search_box",
+            label="Buscar por ticker, razão social ou CNPJ",
+            show_details=True,
+        )
+        if st.button("Abrir a empresa selecionada", type="primary", icon=":material/arrow_forward:"):
+            set_selected_ticker(active_tk)
+            st.switch_page("pages/2_empresa.py")
+
+    st.subheader("Camadas de dados", icon=":material/layers:")
     col_t1, col_t2 = st.columns(2)
     with col_t1:
-        st.markdown("##### Camada Prata (Silver — Dados Padronizados)")
-        silver_list = system_data.get("silver_datasets", [])
-        if silver_list:
-            st.dataframe(
-                [
-                    {
-                        "Conjunto": d["name"],
-                        "Linhas": format_brazilian_number(d["rows"], decimals=0),
-                        "Tamanho (MB)": format_brazilian_number(
-                            d["size_mb"], decimals=2
-                        ),
-                    }
-                    for d in silver_list
-                ],
-                width="stretch",
-                hide_index=True,
-            )
-        else:
-            st.info("Nenhum arquivo na camada Silver.")
-
+        st.markdown("**Prata: dados padronizados**")
+        layer_table(system_data.get("silver_datasets", []), "prata")
     with col_t2:
-        st.markdown("##### Camada Ouro (Gold — Indicadores Analíticos)")
-        gold_list = system_data.get("gold_datasets", [])
-        if gold_list:
-            st.dataframe(
-                [
-                    {
-                        "Conjunto": d["name"],
-                        "Linhas": format_brazilian_number(d["rows"], decimals=0),
-                        "Tamanho (MB)": format_brazilian_number(
-                            d["size_mb"], decimals=2
-                        ),
-                    }
-                    for d in gold_list
-                ],
-                width="stretch",
-                hide_index=True,
-            )
-        else:
-            st.info("Nenhum arquivo na camada Gold.")
+        st.markdown("**Ouro: indicadores analíticos**")
+        layer_table(system_data.get("gold_datasets", []), "ouro")
 
 
 render_dashboard_page()

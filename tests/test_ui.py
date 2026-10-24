@@ -134,17 +134,22 @@ def test_gui_command_runs_from_project_root(monkeypatch):
     assert "--server.address=127.0.0.1" in cmd and "--browser.gatherUsageStats=false" in cmd and "--server.headless=true" in cmd
 
 
-def test_no_deprecated_width_flags():
-    offenders = [str(p.relative_to(ROOT)) for p in (ROOT / "ui").rglob("*.py") if "use_container_width" in p.read_text(encoding="utf-8")]
-    assert not offenders
+def test_no_deprecated_width_flags_nor_embedded_html():
+    """Appearance comes from .streamlit/config.toml: no use_container_width, no raw HTML/CSS and no emoji icons in the UI code."""
+    import re
+    emoji = re.compile("[🌀-🫿☀-➿]")
+    for path in (ROOT / "ui").rglob("*.py"):
+        text = path.read_text(encoding="utf-8")
+        assert "use_container_width" not in text, path
+        assert "unsafe_allow_html" not in text and "<style" not in text, path
+        assert not emoji.search(text), (path, emoji.findall(text))
 
 
 def test_page_titles_match_navigation(ui_environment):
     from ui import navigation
-    redesigned = {navigation.RESEARCH_TOOLS, navigation.EXTRACTOR} | {"pages/6_atualizacao.py"}
     for spec in navigation.PAGES:
-        if spec.group not in redesigned and spec.file not in redesigned:
-            continue
+        if spec.group in (navigation.HOME, navigation.RESEARCH):
+            continue  # with the research catalog: tests/test_ui_delivery.py::test_navigation_titles_match_pages
         app = AppTest.from_file(str(ROOT / "ui" / spec.file)).run(timeout=30)
         assert not app.exception, (spec.file, [e.message for e in app.exception])
         assert app.title[0].value == spec.title, spec.file

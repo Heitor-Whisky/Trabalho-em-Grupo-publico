@@ -1,17 +1,9 @@
-"""Session state management and cross-page synchronization."""
+"""Estado de sessão compartilhado entre as páginas: o ativo em foco das páginas de dados locais."""
 
-from typing import Any, Optional
 import streamlit as st
 
 DEFAULT_SESSION_VALUES = {
     "selected_ticker": "PETR4",
-    "selected_statement": "DRE",
-    "selected_frequency": "annual",
-    "selected_scale": "millions",
-    "show_yoy": True,
-    "selected_period": "1A",
-    "price_interval": "daily",
-    "chart_type": "candlestick",
 }
 
 

@@ -1,4 +1,4 @@
-"""Financial Statements Page: DRE, BPA, BPP, and DFC with matrix pivot, scales, and charts."""
+"""Demonstrações contábeis da geração local: DRE, balanço e fluxo de caixa por período, com escala, rastreabilidade e gráfico."""
 
 import streamlit as st
 
@@ -6,43 +6,38 @@ from marketdata.services.financial_service import FinancialService
 from ui.components.charts import render_statement_evolution_chart
 from ui.components.company_selector import render_company_selector
 from ui.components.financial_table import render_financial_table
-from ui.styles import apply_custom_styles
-from ui.utils.session import get_selected_ticker, init_session_state
+from ui.utils.session import init_session_state
 
 
 def render_financials_page() -> None:
     """Render interactive financial statements view."""
     init_session_state()
-    apply_custom_styles()
 
-    st.title("📑 Demonstrações Financeiras (CVM)")
+    st.title("Demonstrações contábeis")
     st.caption(
-        "Acesse dados contábeis padronizados das companhias abertas sem necessidade de SQL."
+        "Dados contábeis padronizados das empresas abertas da geração local. Na DRE consolidada, 3.11 identifica o resultado total e 3.11.01 "
+        "o atribuível aos controladores, quando informado. Trimestres isolados são valores derivados; contas originais e todas as versões estão em Extrair e exportar."
     )
-    st.caption("Na DRE consolidada, 3.11 identifica o resultado total e 3.11.01 o atribuível aos controladores, quando informado. Trimestres standalone são valores derivados; contas originais e todas as versões estão em Extrair e exportar.")
 
-    # 1. Company Selection
-    col_sel, _ = st.columns([3, 2])
-    with col_sel:
+    filters = st.container(border=True)
+    with filters:
         active_tk, active_cia = render_company_selector(
             key="financials_company_selector",
-            label="Empresa Selecionada:",
+            label="Empresa",
             show_details=False,
         )
-
-    # 2. Statement Filters
-    col1, col2, col3, col4 = st.columns(4)
+        col1, col2, col4 = st.columns(3)
 
     with col1:
         stmt_options = {
-            "DRE": "DRE (Demonstração do Resultado)",
-            "BPA": "BPA (Balanço Patrimonial Ativo)",
-            "BPP": "BPP (Balanço Patrimonial Passivo)",
-            "DFC_MI": "DFC (Fluxo de Caixa Indireto)",
-            "DFC_MD": "DFC (Fluxo de Caixa Direto)",
+            "DRE": "DRE (demonstração do resultado)",
+            "BPA": "BPA (balanço patrimonial: ativo)",
+            "BPP": "BPP (balanço patrimonial: passivo e PL)",
+            "DFC_MI": "DFC (fluxo de caixa, método indireto)",
+            "DFC_MD": "DFC (fluxo de caixa, método direto)",
         }
         stmt_type = st.selectbox(
-            "Tipo de Demonstrativo:",
+            "Demonstração",
             options=list(stmt_options.keys()),
             format_func=lambda k: stmt_options[k],
             index=0,
@@ -52,57 +47,59 @@ def render_financials_page() -> None:
     with col2:
         freq_options = {
             "annual": "Anual (DFP)",
-            "quarterly": "Trimestre standalone (inclui Q4)",
+            "quarterly": "Trimestre isolado (inclui Q4)",
         }
         freq = st.selectbox(
-            "Periodicidade:",
+            "Periodicidade",
             options=list(freq_options.keys()),
             format_func=lambda k: freq_options[k],
             index=0,
             key="stmt_freq_selector",
         )
 
-    with col3:
-        scale_options = {
-            "millions": "Milhões (R$ mi)",
-            "thousands": "Milhares (R$ mil)",
-            "billions": "Bilhões (R$ bi)",
-            "units": "Unidades (R$)",
-        }
-        scale = st.selectbox(
-            "Escala dos Valores:",
-            options=list(scale_options.keys()),
-            format_func=lambda k: scale_options[k],
-            index=0,
-            key="stmt_scale_selector",
-        )
 
     with col4:
         account_search = st.text_input(
-            "Filtrar Conta Contábil:",
+            "Filtrar conta",
             placeholder="Ex: Receita, 3.01, Custos",
             key="stmt_account_search",
         )
 
-    st.markdown("---")
-
-    regime = st.selectbox(
-        "Regime contábil", ["Preferir consolidado", "Consolidado", "Individual"]
-    )
+    with filters:
+        scale_options = {
+            "thousands": "R$ mil",
+            "millions": "R$ mi",
+            "billions": "R$ bi",
+            "units": "R$",
+        }
+        left, right = st.columns(2)
+        with left:
+            scale = st.segmented_control(
+                "Escala dos valores",
+                options=list(scale_options.keys()),
+                format_func=lambda k: scale_options[k],
+                default="millions",
+                required=True,
+                key="stmt_scale_selector",
+            )
+        regime = right.selectbox(
+            "Regime contábil", ["Preferir consolidado", "Consolidado", "Individual"], key="stmt_regime"
+        )
     consolidated = {
         "Preferir consolidado": None,
         "Consolidado": True,
         "Individual": False,
     }[regime]
-    use_asof = st.checkbox("Limitar à data de entrega CVM (histórico disponível)")
-    asof = st.date_input("Informações entregues até") if use_asof else None
-    if use_asof:
-        st.caption(
-            "O corte usa filing_date. Versões antigas ausentes dos arquivos não são reconstruídas; não certifica ausência de bias histórico."
-        )
+    with filters:
+        use_asof = st.toggle("Limitar à data de entrega CVM (histórico disponível)", key="stmt_use_asof")
+        asof = st.date_input("Informações entregues até", format="DD/MM/YYYY", key="stmt_asof") if use_asof else None
+        if use_asof:
+            st.caption(
+                "O corte usa filing_date. Versões antigas ausentes dos arquivos não são reconstruídas; não certifica ausência de bias histórico."
+            )
     # 3. Fetch Matrix from Service Layer
     fin_svc = FinancialService()
-    with st.spinner("Carregando demonstrativo contábil..."):
+    with st.spinner("Carregando a demonstração…"):
         matrix = fin_svc.get_statement_matrix(
             ticker=active_tk,
             statement_type=stmt_type,
@@ -121,9 +118,9 @@ def render_financials_page() -> None:
 
     st.caption(
         matrix["consolidation"]
-        + " • Última versão dentro do corte selecionado. Valores por ação permanecem em R$/ação."
+        + " · última versão dentro do corte selecionado. Valores por ação permanecem em R$/ação."
     )
-    with st.expander("Origem dos valores e transformações"):
+    with st.expander("Origem dos valores e transformações", icon=":material/account_tree:"):
         lineage = matrix["lineage"]
         if account_search:
             lineage = lineage[
@@ -135,22 +132,20 @@ def render_financials_page() -> None:
         st.dataframe(lineage, hide_index=True)
         st.download_button(
             "Baixar rastreabilidade (CSV)",
-            lineage.to_csv(index=False).encode("utf-8-sig"),
+            lambda: lineage.to_csv(index=False).encode("utf-8-sig"),
             file_name=f"lineage_{active_tk}_{stmt_type}.csv",
             on_click="ignore",
         )
     # 4. Render Table
-    st.subheader(f"{stmt_options[stmt_type]} — {active_tk}")
+    st.subheader(f"{stmt_options[stmt_type]} · {active_tk}")
     render_financial_table(
         matrix_result=matrix,
         show_export=True,
         account_search=account_search,
     )
 
-    st.markdown("---")
-
     # 5. Account Evolution Chart
-    st.subheader("📊 Evolução Temporal de Linha Contábil")
+    st.subheader("Evolução de uma conta", icon=":material/bar_chart:")
     df = matrix["data"]
     account_choices = [
         f"{r['account_code']} - {r['account_name']}" for _, r in df.iterrows()
@@ -158,7 +153,7 @@ def render_financials_page() -> None:
 
     if account_choices:
         sel_choice = st.selectbox(
-            "Selecione uma conta para visualizar o gráfico:",
+            "Conta",
             options=account_choices,
             index=0,
             key="chart_account_choice",
@@ -176,7 +171,7 @@ def render_financials_page() -> None:
         render_statement_evolution_chart(
             periods=series.get("dates", []),
             values=series.get("values", []),
-            title=f"Evolução: {series.get('account_name')} ({active_tk})",
+            title=f"{series.get('account_name')} ({active_tk})",
             y_label=series.get("scale_label", "R$ Milhões"),
             series_name=sel_code,
         )

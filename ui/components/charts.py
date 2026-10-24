@@ -1,10 +1,13 @@
-"""Reusable Plotly Charts for financial terminal visualizations."""
+"""Gráficos Plotly das páginas da geração local. As cores de fundo, texto e grade seguem o tema da interface
+(st.plotly_chart com o tema do Streamlit, claro ou escuro pelo sistema); só as cores semânticas (alta, baixa, médias) são fixas."""
 
 from typing import Any, Dict, List, Optional
 import pandas as pd
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 import streamlit as st
+
+from ui.utils.formatting import format_brazilian_number
 
 THEME_COLORS = {
     "up": "#10b981",  # Emerald green
@@ -19,13 +22,6 @@ THEME_COLORS = {
 }
 
 
-
-def _plotly_template() -> str:
-    """Plotly template following the active Streamlit theme (light or dark)."""
-    try:
-        return "plotly_dark" if (st.context.theme.type or "dark") == "dark" else "plotly_white"
-    except AttributeError:  # older Streamlit or no browser context (tests)
-        return "plotly_dark"
 
 def render_candlestick_chart(
     df: pd.DataFrame,
@@ -75,7 +71,7 @@ def render_candlestick_chart(
                     x=df["date"],
                     y=df["sma_21"],
                     line=dict(color=THEME_COLORS["sma21"], width=1.5),
-                    name="Média Móvel 21 períodos",
+                    name="Média móvel de 21 períodos",
                 ),
                 row=1,
                 col=1,
@@ -86,7 +82,7 @@ def render_candlestick_chart(
                     x=df["date"],
                     y=df["sma_50"],
                     line=dict(color=THEME_COLORS["sma50"], width=1.5),
-                    name="Média Móvel 50 períodos",
+                    name="Média móvel de 50 períodos",
                 ),
                 row=1,
                 col=1,
@@ -97,7 +93,7 @@ def render_candlestick_chart(
                     x=df["date"],
                     y=df["sma_200"],
                     line=dict(color=THEME_COLORS["sma200"], width=1.5),
-                    name="Média Móvel 200 períodos",
+                    name="Média móvel de 200 períodos",
                 ),
                 row=1,
                 col=1,
@@ -114,7 +110,7 @@ def render_candlestick_chart(
                 x=df["date"],
                 y=df["volume"],
                 marker_color=vol_colors,
-                name="Volume Financeiro",
+                name="Volume financeiro",
                 showlegend=False,
             ),
             row=2,
@@ -122,8 +118,7 @@ def render_candlestick_chart(
         )
 
     fig.update_layout(
-        title=f"Cotações Históricas — {ticker}",
-        template=_plotly_template(),
+        title=f"Cotações de {ticker}",
         xaxis_rangeslider_visible=False,
         margin=dict(l=30, r=30, t=40, b=30),
         height=520,
@@ -162,7 +157,7 @@ def render_statement_evolution_chart(
                 y=values,
                 marker_color=colors,
                 name=series_name,
-                text=[f"{v:,.1f}" if v is not None else "N/D" for v in values],
+                text=[format_brazilian_number(v, decimals=1) if v is not None else "N/D" for v in values],
                 textposition="auto",
             )
         ]
@@ -170,7 +165,6 @@ def render_statement_evolution_chart(
 
     fig.update_layout(
         title=title,
-        template=_plotly_template(),
         margin=dict(l=30, r=30, t=40, b=30),
         height=350,
         yaxis_title=y_label,

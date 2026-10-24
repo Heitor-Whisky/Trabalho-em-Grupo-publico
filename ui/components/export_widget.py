@@ -1,7 +1,6 @@
-"""Reusable Export Widget component offering CSV, Excel, and Parquet downloads."""
+"""Botões de download em CSV, Excel e Parquet; cada arquivo é gerado só quando o botão é clicado."""
 
-import io
-from typing import Optional, Union
+from typing import Union
 import pandas as pd
 import polars as pl
 import streamlit as st
@@ -10,50 +9,38 @@ import streamlit as st
 def render_export_buttons(
     df: Union[pd.DataFrame, pl.DataFrame],
     filename_prefix: str = "dados",
-    label: str = "Exportar dados:",
+    label: str = "Baixar os dados",
 ) -> None:
-    """Render horizontal download buttons for CSV, Excel, and Parquet."""
+    """Render a row of download buttons; the payloads are built lazily (callables), not on every rerun."""
     if df is None or len(df) == 0:
         return
 
-    # Convert to pandas for standardized export buffers
-    pdf = df.to_pandas() if isinstance(df, pl.DataFrame) else df
-
-    # Prepare CSV buffer
-    csv_bytes = pdf.to_csv(index=False, sep=";", decimal=",").encode("utf-8-sig")
-
     from marketdata.services.export_service import ExportService
 
-    excel_bytes = ExportService.build_multisheet_excel({"Dados": pdf})
-    parquet_bytes = ExportService.build_parquet(df)
-
-    col_lbl, col_csv, col_xlsx, col_pq = st.columns([2, 1.5, 1.5, 1.5])
-    with col_lbl:
-        st.markdown(f"**{label}**")
-    with col_csv:
+    pdf = df.to_pandas() if isinstance(df, pl.DataFrame) else df
+    st.caption(label)
+    with st.container(horizontal=True):
         st.download_button(
-            label="📄 Baixar CSV",
-            data=csv_bytes,
+            label="Baixar CSV",
+            data=lambda: pdf.to_csv(index=False, sep=";", decimal=",").encode("utf-8-sig"),
             file_name=f"{filename_prefix}.csv",
             mime="text/csv",
-            width="stretch",
             on_click="ignore",
+            icon=":material/csv:",
         )
-    with col_xlsx:
         st.download_button(
-            label="📊 Baixar Excel",
-            data=excel_bytes,
+            label="Baixar Excel",
+            data=lambda: ExportService.build_multisheet_excel({"Dados": pdf}),
             file_name=f"{filename_prefix}.xlsx",
             mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-            width="stretch",
             on_click="ignore",
+            icon=":material/table_view:",
         )
-    with col_pq:
         st.download_button(
-            label="📦 Baixar Parquet",
-            data=parquet_bytes,
+            label="Baixar Parquet",
+            data=lambda: ExportService.build_parquet(df),
             file_name=f"{filename_prefix}.parquet",
             mime="application/octet-stream",
-            width="stretch",
             on_click="ignore",
+            icon=":material/inventory_2:",
         )

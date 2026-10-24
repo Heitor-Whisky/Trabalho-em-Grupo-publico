@@ -1,11 +1,11 @@
-"""Reusable Financial Table component for displaying accounting statement matrices."""
+"""Tabela das demonstrações contábeis: contas com recuo pela hierarquia e valores numéricos (ordenáveis) na escala escolhida."""
 
 from typing import Any, Dict, Optional
-import pandas as pd
 import streamlit as st
 
 from ui.components.export_widget import render_export_buttons
-from ui.utils.formatting import format_brazilian_number, format_percent
+
+FIGURE_SPACE = " "  # keeps the indentation of the account tree visible in the table
 
 
 def render_financial_table(
@@ -13,7 +13,7 @@ def render_financial_table(
     show_export: bool = True,
     account_search: Optional[str] = None,
 ) -> None:
-    """Format and render pivoted statement matrix with hierarchical indentation and YoY."""
+    """Render the pivoted statement matrix with hierarchical indentation and the year-over-year change."""
     if not matrix_result or matrix_result.get("is_empty"):
         st.info("Nenhum dado contábil disponível para os parâmetros selecionados.")
         return
@@ -23,7 +23,6 @@ def render_financial_table(
     yoy_col = matrix_result.get("yoy_col")
     scale_label = matrix_result.get("scale_label", "")
 
-    # Apply account search filter if provided
     if account_search:
         q = account_search.strip().upper()
         df = df[
@@ -35,34 +34,23 @@ def render_financial_table(
         st.warning("Nenhuma conta contábil corresponde ao termo de busca informado.")
         return
 
-    # Create formatted copy for display
-    display_df = pd.DataFrame()
-
-    # Indent account name based on hierarchy level
-    def format_account_name(row):
-        level = row.get("level", 0)
-        indent = "  " * int(level)
-        return f"{indent}{row['account_name']}"
-
-    display_df["Código"] = df["account_code"]
-    display_df["Descrição da Conta"] = df.apply(format_account_name, axis=1)
-
+    display = df[["account_code"]].rename(columns={"account_code": "Código"})
+    levels = df["level"].fillna(0).astype(int) if "level" in df.columns else [0] * len(df)
+    display["Conta"] = [FIGURE_SPACE * 2 * level + str(name) for level, name in zip(levels, df["account_name"])]
+    config = {"Código": st.column_config.TextColumn(width="small"), "Conta": st.column_config.TextColumn(width="large")}
     for p in periods:
-        display_df[f"{p} ({scale_label})"] = df[p].apply(
-            lambda v: format_brazilian_number(v, decimals=2, parens_for_negative=True)
-        )
-
+        display[p] = df[p].astype(float)
+        config[p] = st.column_config.NumberColumn(f"{p} ({scale_label})", format="localized")
     if yoy_col and yoy_col in df.columns:
-        display_df[yoy_col] = df[yoy_col].apply(
-            lambda v: format_percent(v, decimals=2, show_sign=True)
-        )
+        display[yoy_col] = df[yoy_col].astype(float)
+        config[yoy_col] = st.column_config.NumberColumn(yoy_col, format="%+.2f%%", help="Variação percentual entre os dois últimos períodos")
 
-    # Render interactive dataframe
     st.dataframe(
-        display_df,
-        width="stretch",
+        display,
         hide_index=True,
-        height=min(600, 38 * (len(display_df) + 1)),
+        column_config=config,
+        height=min(600, 38 * (len(display) + 1)),
+        alt=f"Demonstração {matrix_result.get('statement_type', '')} de {matrix_result.get('ticker', '')}",
     )
 
     if show_export:
@@ -71,5 +59,5 @@ def render_financial_table(
         render_export_buttons(
             df=df[matrix_result["ordered_cols"]],
             filename_prefix=f"{ticker}_{stmt}_{matrix_result.get('frequency', 'anual')}",
-            label="Exportar valores numéricos (na escala selecionada):",
+            label="Valores numéricos na escala selecionada:",
         )
