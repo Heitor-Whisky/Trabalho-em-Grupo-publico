@@ -15,7 +15,7 @@ class DocumentaryAccounts:
         c=self.catalog
         if c.get('schema_version')!=1 or not c.get('version'):raise ValueError('Invalid documentary account catalog version')
         self.digest=hashlib.sha256(json.dumps(c,sort_keys=True).encode()).hexdigest()
-        self.source_paths=[];self.rows=[];seen=set()
+        self.source_paths=[];self.rows=[];seen=set();digests={}
         fields=('id','company_id','document_key','filing_version','filing_date','start_date','end_date',
                 'statement_type','account_code','account_name','consolidated','currency','scale',
                 'value_original','factor_to_brl','available_date','reviewed_at','status','definition','source')
@@ -39,9 +39,10 @@ class DocumentaryAccounts:
             if any(not source.get(k) for k in ('uri','local_file','sha256','locator','availability_basis')):
                 raise ValueError('Documentary source hash, locator and availability evidence required')
             p=Path(source['local_file'])
-            with p.open('rb') as f:
-                if hashlib.file_digest(f,'sha256').hexdigest()!=source['sha256']:raise ValueError('Documentary source hash mismatch')
-            self.source_paths.append(p)
+            if str(p) not in digests:  # one hash per source file (v15: the RAD version archive has many accounts per file)
+                with p.open('rb') as f:digests[str(p)]=hashlib.file_digest(f,'sha256').hexdigest()
+                self.source_paths.append(p)
+            if digests[str(p)]!=source['sha256']:raise ValueError('Documentary source hash mismatch')
             cid='documentary:'+hashlib.sha256(json.dumps(r,sort_keys=True).encode()).hexdigest()
             self.rows.append(dict(canonical_id=cid,company_id=r['company_id'],cd_cvm=r.get('cd_cvm'),cnpj=r.get('cnpj'),
                 document_id=key[4],document_key=r['document_key'],document_type=key[1],reference_date=key[2],

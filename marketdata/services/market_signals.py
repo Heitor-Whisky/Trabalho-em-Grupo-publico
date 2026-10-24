@@ -36,7 +36,10 @@ window's whole return, known only at its exit; with the key, a formation uses on
 Optional v12.4 key of the market_signals block, false by default: ``signal_successions`` (with the formation's
 ``inputs.liquidity_successions``): the predecessor's monthly returns enter the successor's betas before the succession (splice_successions);
 column ``beta_months_predecessor``. Momentum is unchanged (it would need a price bridge across the conversion). v15 key
-``signal_successions_by_date``: the predecessor is the instrument up to the succession date (see ``splice_successions``).
+``signal_successions_by_date``: the predecessor is the instrument up to the succession date (see ``splice_successions``). v15 key
+``signal_previous_selection`` (B6 of the v15 plan): the months before the selected instrument's occurrence start come from the instruments
+the company had selected at its earlier formations (a class switch such as SAPR4 > SAPR3, a code change, a change of price source), each
+inside its own occurrence; the month across the change has no return. Column ``beta_months_previous_selection``.
 Optional v13 key of the market_signals block, false by default: ``signal_b3_trades`` (with the formation's ``inputs.liquidity_volumes``):
 a bar counts as traded with positive provider volume or a B3 trade of the same symbol in the session (COTAHIST quantity > 0), as the
 ends of the return window with ``endpoint_b3_trades``. The provider's volume, adjusted for later reverse splits, rounds to zero in whole
@@ -190,26 +193,45 @@ def corrected_returns(r, reference, windows, divergence=0.05):
     ).drop("_b3", "_in_window", "_b3_only")
 
 
-def momentum_and_beta(formation, monthly, factors, min_months=24, max_months=60, corrections=None, successions=None, successions_by_date=False):
+def previous_selections(formation):
+    """v15 ``signal_previous_selection``: for each (company, formation date), the instruments the company had selected at its earlier
+    formations, most recent first, each once and never the current one, with the occurrence start it had when last selected."""
+    out = {}
+    f = formation.filter(pl.col("provider_symbol").is_not_null()).with_columns(
+        pl.col("occurrence_start").cast(pl.String).str.to_date(strict=False).alias("_start")).sort("company_id", "formation_date")
+    for (company,), g in f.partition_by("company_id", as_dict=True, maintain_order=True).items():
+        last = {}
+        for r in g.iter_rows(named=True):
+            chain = [(s, st) for s, (fd, st) in sorted(last.items(), key=lambda x: x[1][0], reverse=True) if s != r["provider_symbol"]]
+            if chain:
+                out[(company, r["formation_date"])] = chain
+            last[r["provider_symbol"]] = (r["formation_date"], r["_start"])
+    return out
+
+
+def momentum_and_beta(formation, monthly, factors, min_months=24, max_months=60, corrections=None, successions=None, successions_by_date=False,
+                      previous=None):
     """mom_12_1 and betas; with ``corrections["known_at_formation"]`` (v12.4) each formation date sees only the corrected or suspended
     windows already closed on that date (``w_exit <= formation_date``): the diagnostic of a window is known only after its exit, so a
     window still open at the formation cannot replace or exclude months of that formation's series (the earlier rule used every window
-    of the symbol, including the one that ends just after the formation)."""
+    of the symbol, including the one that ends just after the formation). ``previous``: see ``previous_selections``."""
     if corrections is not None and corrections.get("known_at_formation"):
         parts = []
         for (fd,), g in formation.partition_by("formation_date", as_dict=True, maintain_order=True).items():
             symbols = set(g["provider_symbol"].drop_nulls().to_list())
             if successions is not None:
                 symbols |= set(successions.filter(pl.col("provider_symbol").is_in(list(symbols)))["predecessor_symbol"].to_list())
+            if previous:
+                symbols |= {s for c in g["company_id"].to_list() for s, _ in previous.get((c, fd), [])}
             closed = pl.col("w_exit") <= fd
             if corrections.get("known_at_rolled_exit") and "w_formation" in corrections["windows"].columns:
                 # the previous quarter's window was due at this formation date and rolled to the next session (v15)
                 closed = closed | (pl.col("w_formation").dt.offset_by("3mo").dt.month_end() == pl.lit(fd).cast(pl.Date))
             known = {**corrections, "known_at_formation": False, "windows": corrections["windows"].filter(closed)}
             parts.append(_momentum_and_beta(g, monthly.filter(pl.col("provider_symbol").is_in(list(symbols))), factors, min_months, max_months, known,
-                                            successions, successions_by_date))
+                                            successions, successions_by_date, previous))
         return pl.concat(parts)
-    return _momentum_and_beta(formation, monthly, factors, min_months, max_months, corrections, successions, successions_by_date)
+    return _momentum_and_beta(formation, monthly, factors, min_months, max_months, corrections, successions, successions_by_date, previous)
 
 
 def splice_successions(r, successions, by_date=False):
@@ -239,7 +261,8 @@ def splice_successions(r, successions, by_date=False):
     return pl.concat([r, *extra], how="vertical_relaxed") if extra else r
 
 
-def _momentum_and_beta(formation, monthly, factors, min_months=24, max_months=60, corrections=None, successions=None, successions_by_date=False):
+def _momentum_and_beta(formation, monthly, factors, min_months=24, max_months=60, corrections=None, successions=None, successions_by_date=False,
+                       previous=None):
     """mom_12_1 and the betas of each (company, formation date) on its selected symbol (formation month m; prices up to m-1).
     ``corrections`` (v12.2): {"reference": B3 monthly prices or None, "windows": correction_windows(...), "divergence": 0.05}."""
     m = monthly.with_columns(_index("month").alias("_i"))
@@ -276,6 +299,9 @@ def _momentum_and_beta(formation, monthly, factors, min_months=24, max_months=60
             h = h.filter((pl.col("_i") <= i - 1) & (pl.col("_i") > i - 1 - max_months))
             if start is not None:
                 h = h.filter(pl.col("prev_date") >= start)
+            if previous is not None:
+                h, borrowed = _previous_months(h, rets, previous.get((f["company_id"], f["formation_date"]), []), start, i, max_months)
+                out["beta_months_previous_selection"] = borrowed
             if corrections is not None:
                 out |= {"beta_months_replaced": int(h["replaced"].sum()), "beta_months_excluded": int(h["excluded"].sum())}
                 h = h.filter(~pl.col("excluded"))
@@ -297,7 +323,32 @@ def _momentum_and_beta(formation, monthly, factors, min_months=24, max_months=60
         schema |= {"mom_adjustment": pl.String, "beta_months_replaced": pl.Int64, "beta_months_excluded": pl.Int64}
     if successions is not None:
         schema |= {"beta_months_predecessor": pl.Int64}
+    if previous is not None:
+        schema |= {"beta_months_previous_selection": pl.Int64}
     return pl.DataFrame(rows, schema=schema)
+
+
+def _previous_months(h, rets, chain, start, i, max_months):
+    """The months before the selected instrument's occurrence start, from the company's earlier selections (``previous_selections``):
+    each earlier instrument covers the months ending before the start of the one selected after it, inside its own occurrence and the
+    beta window. The month across the change has no return (no price bridge). Returns the series and the number of borrowed months."""
+    if start is None or not chain:
+        return h, 0
+    parts, until = [], start
+    for symbol, own_start in chain:
+        g = rets.get(symbol)
+        if g is not None:
+            e = g.filter((pl.col("_i") <= i - 1) & (pl.col("_i") > i - 1 - max_months) & (pl.col("date") < until))
+            if own_start is not None:
+                e = e.filter(pl.col("prev_date") >= own_start)
+            parts.append(e)
+        if own_start is None or own_start >= until:
+            break  # a chain only goes back in time
+        until = own_start
+    borrowed = sum(p.height for p in parts)
+    if not borrowed:
+        return h, 0
+    return pl.concat([h, *[p.select(h.columns) for p in parts]], how="vertical_relaxed").sort("_i"), borrowed
 
 
 DATE_ISO = re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b")
@@ -413,9 +464,10 @@ def add_market_signals(merged, prices, factors, capitalization, options=None, re
                        "windows": correction_windows(merged, event.get("material_log", 0.01), prices if event.get("provider_return_from_series") else None),
                        "divergence": event.get("divergence", 0.05), "known_at_formation": bool(event.get("known_at_formation")),
                        "known_at_rolled_exit": bool(event.get("known_at_rolled_exit")), "event_dates_in_span": bool(event.get("event_dates_in_span"))}
+    previous = previous_selections(merged.select(KEY + ["provider_symbol", "occurrence_start"])) if options.get("signal_previous_selection") else None
     betas = momentum_and_beta(merged.select(KEY + ["provider_symbol", "occurrence_start"]), monthly, factors,
                               options.get("beta_min_months", 24), options.get("beta_max_months", 60), corrections=corrections, successions=successions,
-                              successions_by_date=bool(options.get("signal_successions_by_date")))
+                              successions_by_date=bool(options.get("signal_successions_by_date")), previous=previous)
     columns = list(COLUMNS)
     if event is not None:
         betas = betas.with_columns((pl.col("mom_adjustment").is_not_null() | (pl.col("beta_months_replaced").fill_null(0) > 0)
@@ -423,6 +475,8 @@ def add_market_signals(merged, prices, factors, capitalization, options=None, re
         columns += EVENT_COLUMNS
     if successions is not None:
         columns += ["beta_months_predecessor"]
+    if previous is not None:
+        columns += ["beta_months_previous_selection"]
     value = market_value(merged, capitalization)
     adjusted = factor_adjusted(merged, betas, factors)
     signals = betas.join(value, on=KEY, how="left", validate="1:1").join(adjusted, on=KEY, how="left", validate="1:1")

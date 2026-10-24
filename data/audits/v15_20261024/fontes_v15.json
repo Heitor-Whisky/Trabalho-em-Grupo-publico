@@ -1,0 +1,67 @@
+{
+  "conferencia": {
+    "itr_2026": {
+      "linhas": 10152,
+      "identicas": true
+    }
+  },
+  "arquivos": {
+    "data\\raw\\cvm\\dfp\\dfp_cia_aberta_2026.zip": "b5a805d46cdb3c865eaff362013e2ff7df058b2112874d5be5e88cfe17dc50c6"
+  },
+  "dfp_2026": {
+    "linhas": 13540,
+    "companhias": [
+      "BR_CVM_009539",
+      "BR_CVM_020036",
+      "BR_CVM_020516",
+      "BR_CVM_024228",
+      "BR_CVM_025496",
+      "BR_CVM_025917"
+    ],
+    "documentos": [
+      {
+        "company_id": "BR_CVM_009539",
+        "document_id": "161459",
+        "reference_date": "2026-06-30",
+        "filing_version": 1,
+        "filing_date": "2026-09-24"
+      },
+      {
+        "company_id": "BR_CVM_020036",
+        "document_id": "161221",
+        "reference_date": "2026-06-30",
+        "filing_version": 1,
+        "filing_date": "2026-09-03"
+      },
+      {
+        "company_id": "BR_CVM_020516",
+        "document_id": "157941",
+        "reference_date": "2026-03-31",
+        "filing_version": 1,
+        "filing_date": "2026-05-25"
+      },
+      {
+        "company_id": "BR_CVM_024228",
+        "document_id": "156875",
+        "reference_date": "2026-02-28",
+        "filing_version": 1,
+        "filing_date": "2026-05-07"
+      },
+      {
+        "company_id": "BR_CVM_025496",
+        "document_id": "159112",
+        "reference_date": "2026-03-31",
+        "filing_version": 1,
+        "filing_date": "2026-06-16"
+      },
+      {
+        "company_id": "BR_CVM_025917",
+        "document_id": "159257",
+        "reference_date": "2026-03-31",
+        "filing_version": 1,
+        "filing_date": "2026-06-29"
+      }
+    ],
+    "sha256": "309dfd3379a0d6aee196bc2d8c33ecd90ca3ce4afd8abcaef383903d9161d026"
+  }
+}

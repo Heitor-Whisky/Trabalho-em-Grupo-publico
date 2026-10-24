@@ -225,3 +225,23 @@ def test_listed_successor_uses_the_predecessor_up_to_the_succession_date(tmp_pat
     assert old["beta_months"] < 24 and old["beta_capm"] is None
     assert new["beta_months"] >= 24 and new["beta_months_predecessor"] > old["beta_months_predecessor"]
     assert new["beta_capm"] == pytest.approx(1.2, abs=0.05)
+
+
+def test_previous_selection_months_fill_the_beta_after_a_class_switch(tmp_path):
+    """v15 signal_previous_selection (B6, SAPR4 > SAPR3): the company switched its selected class in 2019; the new class's own months are
+    too few at 06/2020, and the months before its occurrence start come from the class selected at the earlier formation."""
+    from tests.test_market_signals import formation
+    f = factors(tmp_path / "f.csv")
+    full = prices_from(f, beta=1.2)
+    d = date(2019, 9, 16)
+    old_class = full.filter(pl.col("date") < d).with_columns(pl.lit("AAAA4.SA").alias("provider_symbol"))
+    new_class = full.filter(pl.col("date") >= d)
+    p = pl.concat([old_class, new_class])
+    frame = pl.concat([formation(date(2018, 12, 31), symbol="AAAA4.SA"), formation(FD, start=d.isoformat())])
+    plain = ms.add_market_signals(frame, p, f, CAP).filter(pl.col("formation_date") == FD).row(0, named=True)
+    new = ms.add_market_signals(frame, p, f, CAP, {"signal_previous_selection": True}).filter(pl.col("formation_date") == FD).row(0, named=True)
+    first = ms.add_market_signals(frame, p, f, CAP, {"signal_previous_selection": True}).filter(pl.col("formation_date") == date(2018, 12, 31)).row(0, named=True)
+    assert plain["beta_capm"] is None and plain["beta_months"] < 24
+    assert new["beta_months_previous_selection"] > 0 and new["beta_months"] >= 24 and new["beta_capm"] == pytest.approx(1.2, abs=0.05)
+    assert new["mom_12_1"] == plain["mom_12_1"]  # momentum is unchanged
+    assert first["beta_months_previous_selection"] == 0  # nothing selected before the first formation
