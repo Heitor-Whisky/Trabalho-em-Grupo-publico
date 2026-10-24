@@ -33,4 +33,6 @@ for run in pit restated icpc09; do
     etapa "${run}_lacunas" "$PY" -m marketdata audit-gaps "$C/lacunas_${run}_v15.json" "$OUT/$run/lacunas"
   fi
 done
+rm -rf "$OUT/pit/lacunas_final"
+etapa "pit_lacunas_final" "$PY" -m marketdata audit-gaps "$C/lacunas_pit_v15_final.json" "$OUT/pit/lacunas_final"
 echo "== rodada completa fim $(date +%H:%M:%S)"

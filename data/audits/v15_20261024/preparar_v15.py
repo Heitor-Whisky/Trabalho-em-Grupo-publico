@@ -382,6 +382,9 @@ def anexos():
             gaps = json.loads((V14 / f"configs/lacunas_{run}_v14.json").read_text("utf8"))
             gaps.update(partitions=str(EXEC / run / "reintegrado/partitions"), documents=str(DOCS_V15), predecessors=predecessors)
             (CONFIGS / f"lacunas_{run}_v15.json").write_text(json.dumps(gaps, ensure_ascii=False, indent=2), encoding="utf8")
+            if run == "pit":  # final audit against the v14.1 cells (the release-panel's gap gate)
+                final = gaps | {"baseline": str(V141 / "pit/lacunas_final/celulas.parquet")}
+                (CONFIGS / "lacunas_pit_v15_final.json").write_text(json.dumps(final, ensure_ascii=False, indent=2), encoding="utf8")
     receipt.update(configuracoes={Path(k).name: Path(v).name for k, v in replacements.items()},
                    insumos={str(p.relative_to(ROOT)): P.compute_file_sha256(p) for p in (CATALOG_V6, METADATA_V6, CONTROLS_V10, POLICY_V15, DICT_V15, DOCS_V15)},
                    regras_novas={"route_disagreement_action": "desligada (piloto/b5_rota_documento_corrente.json)", "zero_comparative_from_prior_document": ZERO_RULE,
