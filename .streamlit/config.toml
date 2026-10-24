@@ -1,6 +1,55 @@
-# Configuração da interface (abrir_interface.cmd). O tema segue o do sistema; o upload aceita os arquivos de contas da pesquisa.
+# Configuração da interface (abrir_interface.cmd e python -m marketdata gui, que rodam a partir da raiz do projeto).
+# O tema claro ou escuro segue o do sistema; as fontes são as do sistema (sem fontes externas: funciona sem internet).
+# O upload aceita os arquivos de contas da pesquisa.
 [server]
 maxUploadSize = 2048
 
 [browser]
 gatherUsageStats = false
+
+[theme]
+font = "sans-serif"
+codeFont = "monospace"
+baseRadius = "6px"
+buttonRadius = "6px"
+showWidgetBorder = true
+showSidebarBorder = true
+linkUnderline = false
+paddingTop = "1.5rem"
+paddingBottom = "2rem"
+metricValueFontSize = "1.6rem"
+metricValueFontWeight = 600
+
+[theme.light]
+primaryColor = "#1d4ed8"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f3f5f7"
+textColor = "#1f2933"
+borderColor = "#d5dae0"
+linkColor = "#1d4ed8"
+codeBackgroundColor = "#f3f5f7"
+dataframeBorderColor = "#d5dae0"
+chartCategoricalColors = ["#1d4ed8", "#52606d", "#9aa5b1", "#0f766e", "#b45309", "#7e22ce", "#be123c"]
+
+[theme.dark]
+primaryColor = "#2563eb"
+backgroundColor = "#0f141a"
+secondaryBackgroundColor = "#181f27"
+textColor = "#e4e8ee"
+borderColor = "#2a3340"
+linkColor = "#7fb0ff"
+codeBackgroundColor = "#181f27"
+dataframeBorderColor = "#2a3340"
+chartCategoricalColors = ["#60a5fa", "#9aa5b1", "#cbd2d9", "#2dd4bf", "#fbbf24", "#c084fc", "#fb7185"]
+
+[theme.light.sidebar]
+backgroundColor = "#f3f5f7"
+secondaryBackgroundColor = "#e6eaef"
+codeBackgroundColor = "#e6eaef"
+borderColor = "#d5dae0"
+
+[theme.dark.sidebar]
+backgroundColor = "#0b0f14"
+secondaryBackgroundColor = "#181f27"
+codeBackgroundColor = "#181f27"
+borderColor = "#2a3340"

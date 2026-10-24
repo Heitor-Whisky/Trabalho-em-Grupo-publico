@@ -89,3 +89,51 @@ def test_analytical_export_preserves_restrictions_and_invalidates_download(ui_en
     assert app.get('download_button')
     app.text_input(key='analytical_start').set_value('2024-01-01').run(timeout=30)
     assert not app.get('download_button')
+
+
+def _catalog_mode(monkeypatch, tmp_path, has_catalog):
+    if has_catalog:
+        catalog = tmp_path / "catalogo.json"
+        catalog.write_text('{"status": "teste"}', encoding="utf-8")
+        monkeypatch.setenv("MARKETDATA_CATALOG", str(catalog))
+
+
+@pytest.mark.parametrize("has_catalog", [True, False], ids=["com_catalogo", "sem_catalogo"])
+def test_navigation_registers_every_page(ui_environment, monkeypatch, tmp_path, has_catalog):
+    from ui.navigation import PAGES
+    _catalog_mode(monkeypatch, tmp_path, has_catalog)
+    registered = {p.file for p in PAGES}
+    assert registered == {f"pages/{p.name}" for p in (ROOT / "ui/pages").glob("*.py")}
+    at = AppTest.from_file(str(ROOT / "ui/app.py")).run(timeout=30)
+    assert not at.exception, [e.message for e in at.exception]
+    for page in sorted(registered):
+        at.switch_page(page).run(timeout=30)
+        assert not at.exception, (page, [e.message for e in at.exception])
+
+
+def test_navigation_without_catalog_puts_extractor_first(ui_environment):
+    from ui import navigation
+    groups = list(navigation.GROUP_ORDER[False])
+    assert groups.index(navigation.EXTRACTOR) < groups.index(navigation.RESEARCH)
+    at = AppTest.from_file(str(ROOT / "ui/app.py")).run(timeout=30)
+    assert not at.exception, [e.message for e in at.exception]
+    assert at.title[0].value == "Extrator de dados CVM e B3"
+    assert any("Extrair e exportar" in link.value for link in at.page_link)
+
+
+def test_gui_command_runs_from_project_root(monkeypatch):
+    import subprocess
+    import sys
+    from marketdata import cli
+    calls = []
+    monkeypatch.setattr(subprocess, "run", lambda cmd, **kw: calls.append((cmd, kw)))
+    monkeypatch.setattr(sys, "argv", ["marketdata", "gui", "--headless"])
+    cli.main()
+    cmd, kw = calls[0]
+    assert Path(kw["cwd"]).resolve() == ROOT
+    assert "--server.address=127.0.0.1" in cmd and "--browser.gatherUsageStats=false" in cmd and "--server.headless=true" in cmd
+
+
+def test_no_deprecated_width_flags():
+    offenders = [str(p.relative_to(ROOT)) for p in (ROOT / "ui").rglob("*.py") if "use_container_width" in p.read_text(encoding="utf-8")]
+    assert not offenders

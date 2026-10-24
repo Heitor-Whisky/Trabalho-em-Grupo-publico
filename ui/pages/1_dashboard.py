@@ -88,7 +88,7 @@ def render_dashboard_page() -> None:
 
     for col, tk in zip(cols_sample, sample_tickers):
         with col:
-            if st.button(f"📈 {tk}", use_container_width=True, key=f"btn_quick_{tk}"):
+            if st.button(f"📈 {tk}", width="stretch", key=f"btn_quick_{tk}"):
                 set_selected_ticker(tk)
                 st.switch_page("pages/2_empresa.py")
 
@@ -124,7 +124,7 @@ def render_dashboard_page() -> None:
                     }
                     for d in silver_list
                 ],
-                use_container_width=True,
+                width="stretch",
                 hide_index=True,
             )
         else:
@@ -145,7 +145,7 @@ def render_dashboard_page() -> None:
                     }
                     for d in gold_list
                 ],
-                use_container_width=True,
+                width="stretch",
                 hide_index=True,
             )
         else:

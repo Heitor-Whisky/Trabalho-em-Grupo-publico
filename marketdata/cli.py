@@ -234,7 +234,8 @@ def cmd_gui(args: argparse.Namespace) -> None:
     import subprocess
     from pathlib import Path
 
-    app_path = Path(__file__).parent.parent / "ui" / "app.py"
+    root = Path(__file__).resolve().parent.parent
+    app_path = root / "ui" / "app.py"
     if not app_path.exists():
         print(f"Error: GUI entrypoint not found at {app_path}")
         sys.exit(1)
@@ -247,13 +248,16 @@ def cmd_gui(args: argparse.Namespace) -> None:
         "run",
         str(app_path),
         f"--server.port={port}",
+        "--server.address=127.0.0.1",
+        "--browser.gatherUsageStats=false",
     ]
     if args.headless:
         cmd.append("--server.headless=true")
 
     print(f"Launching Streamlit MarketData GUI on http://localhost:{port}...")
     try:
-        subprocess.run(cmd, check=True)
+        # run from the project root so that .streamlit/config.toml (theme, upload limit) applies, as in abrir_interface.cmd
+        subprocess.run(cmd, check=True, cwd=root)
     except KeyboardInterrupt:
         print("\nGUI stopped by user.")
 

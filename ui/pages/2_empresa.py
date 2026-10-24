@@ -171,12 +171,12 @@ def render_company_page() -> None:
     col_a1, col_a2, _ = st.columns([2, 2, 4])
     with col_a1:
         if st.button(
-            "📑 Ver Demonstrações Detalhadas", use_container_width=True, type="primary"
+            "📑 Ver Demonstrações Detalhadas", width="stretch", type="primary"
         ):
             set_selected_ticker(active_tk)
             st.switch_page("pages/3_demonstracoes.py")
     with col_a2:
-        if st.button("📈 Ver Histórico de Cotações", use_container_width=True):
+        if st.button("📈 Ver Histórico de Cotações", width="stretch"):
             set_selected_ticker(active_tk)
             st.switch_page("pages/4_cotacoes.py")
 

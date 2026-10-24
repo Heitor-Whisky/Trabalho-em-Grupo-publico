@@ -66,15 +66,16 @@ def didactic_base() -> Optional[Path]:
     return catalog_file("didactic_base")
 
 
-def estimation_folders(base: Optional[Path] = None) -> dict[str, Path]:
-    """Estimation outputs for the didactic base: catalog keys, else the folder named after the base version."""
+def estimation_folders(base: Optional[Path] = None, scenario: str = "principal") -> dict[str, Path]:
+    """Estimation outputs for a sample: catalog keys of the scenario, else (main sample) the folder named after the base version."""
     catalog = load_catalog() or {}
+    keys = SCENARIO_KEYS.get(scenario, SCENARIO_KEYS["principal"])
     found = {}
-    for key, label in (("estimation_results", "Estimação"), ("same_sample_comparison", "Básico × ampliado na mesma amostra")):
-        path = resolve(catalog.get(key))
+    for key, label in ((keys["estimation"], "Estimação"), (keys.get("same_sample"), "Básico × ampliado na mesma amostra")):
+        path = resolve(catalog.get(key)) if key else None
         if path is not None and path.is_dir():
             found[label] = path
-    if found:
+    if found or scenario != "principal":
         return found
     root = project_root() / "data" / "audits" / "estimacao_v11_20261004"
     if not root.is_dir():
@@ -91,6 +92,30 @@ def estimation_folders(base: Optional[Path] = None) -> dict[str, Path]:
                 found["Básico × ampliado na mesma amostra"] = root / f"{v}_mesma_amostra"
             break
     return found
+
+
+SCENARIO_KEYS = {
+    "principal": dict(label="Amostra principal", base="didactic_base", estimation="estimation_results", same_sample="same_sample_comparison"),
+    "criterios_anteriores": dict(label="Critérios anteriores (cenário conjunto)", base="joint_previous_criteria_base",
+                                 estimation="joint_previous_criteria_estimation", same_sample=None),
+}
+
+
+def research_scenarios() -> dict[str, dict[str, Any]]:
+    """Amostras da entrega com base didática no catálogo: a principal e, quando houver, o cenário conjunto dos critérios anteriores."""
+    catalog = load_catalog() or {}
+    found = {}
+    for name, keys in SCENARIO_KEYS.items():
+        base = resolve(catalog.get(keys["base"]))
+        if base is not None and base.is_dir():
+            found[name] = dict(label=keys["label"], base=base)
+    return found
+
+
+def criteria_comparison() -> Optional[Path]:
+    """CSV da comparação entre a amostra principal e o cenário dos critérios anteriores (mesmas especificações)."""
+    path = catalog_file("joint_previous_criteria_comparison")
+    return path if path is not None and path.is_file() else None
 
 
 def delivery_items() -> list[dict[str, Any]]:
@@ -122,7 +147,7 @@ def delivery_items() -> list[dict[str, Any]]:
 
 
 def sandbox_generation() -> Optional[dict]:
-    """The local generation (data/current.json) behind the pages Visão Geral/Análise; flagged when it is a small sample."""
+    """The local generation (data/current.json) behind the pages of the Dados locais group; flagged when it is a small sample."""
     try:
         from marketdata.config import load_config
         cfg = load_config()
@@ -149,3 +174,53 @@ def _distinct(path: str, mtime: float, columns: tuple[str, ...]) -> pl.DataFrame
 
 def distinct(path: Path, columns: list[str]) -> pl.DataFrame:
     return _distinct(str(path), _mtime(path), tuple(columns))
+
+
+@st.cache_data(show_spinner=False)
+def _read_csv(path: str, mtime: float) -> Optional[pl.DataFrame]:
+    try:
+        return pl.read_csv(path, infer_schema_length=10000)
+    except (OSError, pl.exceptions.PolarsError):
+        return None
+
+
+def read_csv(path: Optional[Path]) -> Optional[pl.DataFrame]:
+    """CSV cached by modification time (None when absent or unreadable)."""
+    if path is None or not path.is_file():
+        return None
+    return _read_csv(str(path), _mtime(path))
+
+
+@st.cache_data(show_spinner=False, max_entries=8)
+def _read_parquet(path: str, mtime: float) -> pl.DataFrame:
+    return pl.read_parquet(path)
+
+
+def read_parquet_small(path: Path) -> pl.DataFrame:
+    """Whole Parquet file cached by modification time; only for small tables (bundles, events, summaries)."""
+    return _read_parquet(str(path), _mtime(path))
+
+
+@st.cache_data(show_spinner=False, max_entries=64)
+def _sha256(path: str, mtime: float, size: int) -> str:
+    import hashlib
+    digest = hashlib.sha256()
+    with open(path, "rb") as handle:
+        for chunk in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def file_sha256(path: Path) -> str:
+    """SHA-256 of a file, computed once per path, modification time and size."""
+    return _sha256(str(path), _mtime(path), path.stat().st_size)
+
+
+@st.cache_data(show_spinner=False)
+def _date_bounds(path: str, mtime: float, column: str) -> tuple:
+    return pl.scan_parquet(path).select(pl.col(column).cast(pl.Date).min().alias("lo"), pl.col(column).cast(pl.Date).max().alias("hi")).collect().row(0)
+
+
+def date_bounds(path: Path, column: str) -> tuple:
+    """(first, last) date of a column, cached by modification time."""
+    return _date_bounds(str(path), _mtime(path), column)

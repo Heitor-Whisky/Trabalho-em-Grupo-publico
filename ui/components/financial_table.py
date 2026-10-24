@@ -60,7 +60,7 @@ def render_financial_table(
     # Render interactive dataframe
     st.dataframe(
         display_df,
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
         height=min(600, 38 * (len(display_df) + 1)),
     )

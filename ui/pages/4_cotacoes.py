@@ -186,7 +186,7 @@ def render_prices_page() -> None:
 
     st.dataframe(
         display_df[cols_to_show],
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
         height=350,
     )

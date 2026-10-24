@@ -34,7 +34,7 @@ with liquidity_tab:
             st.session_state['liquidity_signature']=signature
         except (ValueError,OSError,pl.exceptions.PolarsError) as exc:st.error(str(exc))
     if 'liquidity_result' in st.session_state and st.session_state.get('liquidity_signature')==signature:
-        candidates,selected=st.session_state['liquidity_result'];st.dataframe(selected,use_container_width=True)
+        candidates,selected=st.session_state['liquidity_result'];st.dataframe(selected,width="stretch")
         download('Exportar candidatos e medidas',candidates,'liquidity_candidates.parquet');download('Exportar seleção',selected,'representative.parquet')
 with events_tab:
     st.info('A importação documental não é coleta automática. Ausência de eventos retornados não comprova cobertura completa.')
@@ -42,7 +42,7 @@ with events_tab:
     if Path(path).is_file():
         try:
             records=import_events(json.loads(Path(path).read_text(encoding='utf8')),inst.to_dicts())
-            frame=pl.DataFrame(records,infer_schema_length=None);st.dataframe(frame,use_container_width=True);download('Exportar eventos',frame,'events.parquet')
+            frame=pl.DataFrame(records,infer_schema_length=None);st.dataframe(frame,width="stretch");download('Exportar eventos',frame,'events.parquet')
             ids=sorted({e['instrument_id'] for e in records});sid=st.selectbox('Instrumento do piloto',ids,format_func=lambda x:inst.filter(pl.col('instrument_id')==x)['ticker'][0]+' — '+x[:8])
             start=st.text_input('Início (AAAA-MM-DD)',value='2021-04-20');end=st.text_input('Fim (AAAA-MM-DD)',value='2021-05-05')
             product=st.selectbox('Produto',['Cotações brutas','Preço ajustado por quantidade','Índice de retorno total experimental'])
@@ -56,6 +56,6 @@ with events_tab:
                 cols=['date','ticker','close_per_unit','volume','trades_count']
                 if product=='Preço ajustado por quantidade':cols+=['quantity_adjustment_factor','close_quantity_adjusted']
                 if product=='Índice de retorno total experimental':cols+=['cash_per_old_share','total_return_index']
-                st.dataframe(result.select(cols),use_container_width=True);download('Exportar produto com linhagem e restrições',result,'price_product.parquet')
+                st.dataframe(result.select(cols),width="stretch");download('Exportar produto com linhagem e restrições',result,'price_product.parquet')
         except (ValueError,OSError,pl.exceptions.PolarsError) as exc:st.error(str(exc))
     else:st.caption('Informe um arquivo JSON para consultar/importar eventos documentados.')

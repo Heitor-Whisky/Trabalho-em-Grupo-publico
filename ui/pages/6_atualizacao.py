@@ -122,7 +122,7 @@ def render_update_page() -> None:
 
     st.caption("A atualização roda em segundo plano: a tela continua livre e o log fica em Pesquisa › Tarefas. Recarregue a página ao terminar.")
     if st.button(
-        "🚀 Iniciar Atualização do Pipeline", type="primary", use_container_width=True
+        "🚀 Iniciar Atualização do Pipeline", type="primary", width="stretch"
     ):
         from marketdata.services.job_runner import research_command
         from ui.components.job_launch import launch

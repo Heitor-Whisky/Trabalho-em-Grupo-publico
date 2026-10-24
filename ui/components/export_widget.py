@@ -36,7 +36,7 @@ def render_export_buttons(
             data=csv_bytes,
             file_name=f"{filename_prefix}.csv",
             mime="text/csv",
-            use_container_width=True,
+            width="stretch",
             on_click="ignore",
         )
     with col_xlsx:
@@ -45,7 +45,7 @@ def render_export_buttons(
             data=excel_bytes,
             file_name=f"{filename_prefix}.xlsx",
             mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-            use_container_width=True,
+            width="stretch",
             on_click="ignore",
         )
     with col_pq:
@@ -54,6 +54,6 @@ def render_export_buttons(
             data=parquet_bytes,
             file_name=f"{filename_prefix}.parquet",
             mime="application/octet-stream",
-            use_container_width=True,
+            width="stretch",
             on_click="ignore",
         )
