@@ -1,0 +1,43 @@
+{
+ "descricao": "v15, C2: correções de valor com prova no próprio documento (PDF do mesmo protocolo e versão no RAD), no formato das regras de controle (action correct, valor normalizado esperado e corrigido em reais). Entram no catálogo v6 e os controles dos documentos são recalculados.",
+ "rules": [
+  {
+   "rule_id": "V15-C2-VITTIA-121790-203-CON",
+   "match": {"company_id": "BR_CVM_025763", "document_id": "121790", "filing_version": 1, "statement_type": "BPP", "account_code": "2.03",
+             "consolidated": true, "start_date": null, "end_date": "2022-09-30", "currency": "REAL", "scale": "MIL", "equity_column": null,
+             "exercise_order": "ÚLTIMO"},
+   "action": "correct",
+   "expected_normalized_value": "667859000.0000000000",
+   "corrected_value": "561089000",
+   "review_status": "approved",
+   "reason": "O total 2.03 do formulário estruturado (667.859 mil) não fecha com as próprias subcontas (soma 561.089 mil) nem com o balanço (ativo 963.115 - passivo 402.026 = 561.089 mil); a DMPL consolidada e o balanço do comentário de desempenho do mesmo documento dão 561.089 mil (556.787 dos controladores + 4.302 dos não controladores).",
+   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=121790",
+   "source_path": "data/audits/v15_20261024/c2/evidencias/121790_vittia_itr_3t22.pdf",
+   "source_sha256": "eec16da3263429e4db9e3c0debe76615cab2ba1ae9698acec184f39bc386daee",
+   "source_location": "DMPL consolidada, p. 18: saldos finais 556.787 (controladores) e 4.302 (não controladores), total 561.089; comentário de desempenho, p. 35: patrimônio dos controladores 556.787, não controladores 4.302, total do passivo 402.026, passivo e patrimônio 963.115",
+   "review_date": "2026-10-24",
+   "evidence_available_date": "2022-11-10",
+   "availability_basis": "DMPL e comentário de desempenho no próprio protocolo e versão recebidos pela CVM em 10/11/2022",
+   "category": "documented_equity_total_v15"
+  },
+  {
+   "rule_id": "V15-C2-VITTIA-121790-203-IND",
+   "match": {"company_id": "BR_CVM_025763", "document_id": "121790", "filing_version": 1, "statement_type": "BPP", "account_code": "2.03",
+             "consolidated": false, "start_date": null, "end_date": "2022-09-30", "currency": "REAL", "scale": "MIL", "equity_column": null,
+             "exercise_order": "ÚLTIMO"},
+   "action": "correct",
+   "expected_normalized_value": "663557000.0000000000",
+   "corrected_value": "556787000",
+   "review_status": "approved",
+   "reason": "O total 2.03 individual do formulário estruturado (663.557 mil) não fecha com as próprias subcontas (255.209 - 7.531 + 1.865 + 208.005 + 99.239 = 556.787 mil); a DMPL e o comentário de desempenho do mesmo documento dão 556.787 mil de patrimônio dos controladores.",
+   "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=121790",
+   "source_path": "data/audits/v15_20261024/c2/evidencias/121790_vittia_itr_3t22.pdf",
+   "source_sha256": "eec16da3263429e4db9e3c0debe76615cab2ba1ae9698acec184f39bc386daee",
+   "source_location": "Balanço individual, p. 4: subcontas 2.03.01 a 2.03.05; DMPL, p. 18: saldo final dos controladores 556.787; comentário de desempenho, p. 35: patrimônio dos controladores 556.787",
+   "review_date": "2026-10-24",
+   "evidence_available_date": "2022-11-10",
+   "availability_basis": "DMPL e comentário de desempenho no próprio protocolo e versão recebidos pela CVM em 10/11/2022",
+   "category": "documented_equity_total_v15"
+  }
+ ]
+}

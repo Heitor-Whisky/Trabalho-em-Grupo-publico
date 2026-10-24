@@ -5,7 +5,7 @@ anterior e trimestre aceito, uma companhia por vez) com as causas próprias da v
   ser conhecido no corte);
 - dfp_2026: um componente vem da DFP 2026 (A7, round18/contabil_dfp_2026);
 - pl_subcontas: um componente é linha de controle com a regra B4 (equity_supported_by_subaccounts);
-- escala_no_documento: um componente vem de documento cuja regra de escala passou à data de recebimento (C2, Wilson Sons 1T21);
+- curadoria_c2: um componente vem de documento com regra de escala redatada ou correção de valor da curadoria C2 (c2/);
 - rota_documento_corrente: a trilha de B traz current_document_route_preferred (B5);
 - comparativo_zero: a trilha de B traz zero_comparative_replaced_by_prior_document (B11);
 - outra: nenhuma (o comparador falha).
@@ -34,6 +34,7 @@ def references():
     b4 = set(controls.filter(pl.col("treatment_timeline").str.contains("equity_supported_by_subaccounts"))["canonical_id"].to_list())
     spec = json.loads((OUT / "c2/escala_evidencia_no_documento.json").read_text("utf8"))
     ids = {(d["company_id"], d["document_id"]) for d in spec["documentos"]}
+    ids |= {(r["match"]["company_id"], r["match"]["document_id"]) for r in json.loads((OUT / "c2/regras_valor.json").read_text("utf8"))["rules"]}
     redated = {k for k in docs.to_list() if (k.split("|")[0], k.split("|")[-1]) in ids}
     return {"rad_docs": new - dfp26, "dfp26_docs": dfp26, "b4": b4, "redated_docs": redated}
 
@@ -52,7 +53,7 @@ def cell_cause(ra, rb, refs):
         found.append("pl_subcontas")
     docs_a = set(ra.get("component_documents") or [])
     if (docs_a | docs_b) & refs["redated_docs"]:
-        found.append("escala_no_documento")
+        found.append("curadoria_c2")
     if "current_document_route_preferred" in tb:
         found.append("rota_documento_corrente")
     if "zero_comparative_replaced_by_prior_document" in tb:
