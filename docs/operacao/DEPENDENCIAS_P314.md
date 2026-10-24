@@ -1,5 +1,32 @@
 # Dependências do projeto no P314
 
+## Reparo do pyarrow (24/10/2026)
+
+**Sintoma:** `import pyarrow` falhava com `ImportError: DLL load failed while importing lib: Não foi possível encontrar o procedimento especificado`. A interface, o Polars com Arrow, o pandas com Parquet e as exportações dependem dele.
+
+**Causa:**
+- Na atualização de 23/10, o pyarrow 26.0.0 foi instalado pelo pip por cima do pyarrow 25 do Conda, sem remover o pacote do Conda (o DuckDB foi removido; o pyarrow não).
+- Em 24/10, às 08:28, um `conda update --all` reinstalou o pyarrow 25 do Conda (puxado pela atualização do `pylance` 11 → 13, que depende de pyarrow). A pasta `pyarrow/` ficou com os módulos do 25 e as DLLs do 26, e o Windows carregava as DLLs incompatíveis.
+
+**Correção:**
+- `conda remove -n P314 --force pyarrow pyarrow-core` (só esses dois; o `pylance` e o `libarrow` do Conda ficaram);
+- `pip uninstall pyarrow` dos restos e `pip install --no-deps pyarrow==26.0.0`.
+
+O pyarrow agora é só do pip, como o DuckDB. O conda-forge ainda não tem o pyarrow 26 (só o `libarrow` 26), e o projeto exige `pyarrow>=26` (o Streamlit 1.66 recusa o 25). Registro, estado anterior e conferência em [data/maintenance/pyarrow_20261024](../../data/maintenance/pyarrow_20261024/LEIA_ME.md).
+
+**Se voltar a acontecer** (por exemplo, depois de um `conda update --all` que atualize o `pylance`):
+
+```powershell
+$py = "$env:USERPROFILE\anaconda3\envs\P314\python.exe"
+conda remove -n P314 --force -y pyarrow pyarrow-core
+& $py -m pip uninstall -y pyarrow
+& $py -m pip install --no-deps pyarrow==26.0.0
+& $py data/maintenance/pyarrow_20261024/conferir_pyarrow.py
+& $py -m pip check
+```
+
+O `abrir_interface.cmd` passou a testar `pyarrow.parquet` antes de abrir a interface e indica esta seção quando o import falha.
+
 ## Atualização de 23/10/2026
 
 Todas as dependências do projeto passaram às últimas versões estáveis. Pela regra do ambiente, a instalação foi pelo Conda (conda-forge) quando a versão estava lá, e pelo pip quando não estava. O registro completo, com o estado anterior para reverter e as conferências, está em [data/maintenance/dependencias_20261023](../../data/maintenance/dependencias_20261023/LEIA_ME.md).

@@ -10,10 +10,11 @@ if not exist "%MARKETDATA_PYTHON%" (
     pause
     exit /b 1
 )
-"%MARKETDATA_PYTHON%" -B -c "import streamlit, duckdb, polars"
+"%MARKETDATA_PYTHON%" -B -c "import streamlit, duckdb, polars, pyarrow.parquet"
 if errorlevel 1 (
-    echo O ambiente escolhido nao possui as dependencias necessarias.
-    echo Consulte a secao de execucao no README.md.
+    echo O ambiente escolhido nao possui as dependencias necessarias ou uma delas esta quebrada.
+    echo Se o erro acima cita pyarrow, consulte docs\operacao\DEPENDENCIAS_P314.md, secao Reparo do pyarrow.
+    echo Consulte tambem a secao de execucao no README.md.
     pause
     exit /b 1
 )
