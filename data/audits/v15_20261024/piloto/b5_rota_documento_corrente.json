@@ -1,0 +1,16 @@
+{
+ "regra": "B5 do plano v15: route_disagreement_action = current_document_route (preferir a rota acumulada do documento corrente quando as rotas válidas do TTM divergem além das tolerâncias)",
+ "data": "2026-10-24",
+ "piloto": "23 companhias (configs/run_pit_piloto_v15.json), regeneração e reintegração em C:/motor_execucoes/v15_piloto, contra o PIT reintegrado da v14.1",
+ "celulas_com_a_marca": {"valor_alterado": 523, "na_para_valor": 147, "valor_para_na": 8},
+ "valor_alterado": {
+  "o_que_era": "na v14.1 a célula era preenchida na reintegração pela rota dos trimestres aceitos (accepted_quarters_route_selection), porque as duas rotas da regeneração divergiam; na v15 a rota do documento corrente passa a valer já na regeneração",
+  "variacao_relativa": {"mediana": 0.095, "p90": 1.19, "maxima": 99.7},
+  "conferencia_contra_o_reapresentado_v14": {"celulas_com_reapresentado": 520, "v14_1_mais_perto": 456, "v15_mais_perto": 64,
+                                               "v14_1_igual_ao_reapresentado": 408, "v15_igual_ao_reapresentado": 30}
+ },
+ "na_para_valor": {"celulas_com_reapresentado": 11, "iguais": 5, "mediana_do_erro_relativo": 0.063},
+ "leitura": "A rota acumulada do documento corrente (YTD_t + anual_t-1 - YTD_t-1) soma o anual da DFP anterior, na base original, com o comparativo reapresentado do documento corrente: mistura bases. A soma dos trimestres aceitos coincide com os números finais (reapresentado) em 408 de 520 células.",
+ "decisao": "Regra desligada na v15 (o código e a chave ficam, desligados por padrão). Volta a ser decisão do pesquisador: a recomendação aprovada partia de 79 lacunas e não previa a substituição de valores preenchidos.",
+ "alternativa_possivel": "aplicar a rota do documento corrente só quando o comparativo YTD_t-1 do documento corrente for igual ao publicado no ITR do ano anterior (sem reapresentação entre os dois), o que impede a mistura de bases; não implementada"
+}

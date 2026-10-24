@@ -23,7 +23,8 @@ Passo "anexos" (depois da coleta e da montagem das versões do RAD, data/researc
 - controles v10: os v9 mais os controles das linhas novas (catálogo v6, mesma política) e, nos documentos com linhas restritas pela
   equação do balanço, a regra B4 (equity_supported_by_subaccounts): só as linhas cujo tratamento passa a ter a marca da regra são
   substituídas;
-- política B v15 = B v14 + route_disagreement_action (B5); dicionário básico v15 = v10d + same_document_growth.
+- política B v15 = B v14 (a regra B5, route_disagreement_action, fica desligada: o piloto mostrou que a rota do documento corrente se
+  afasta do reapresentado; ver piloto/b5_rota_documento_corrente.json); dicionário básico v15 = v10d + same_document_growth.
   zero_comparative_from_prior_document (B11); configurações das etapas e das rodadas PIT, reapresentada e ICPC 09 (PIT e ICPC 09 com o
   conhecimento adiado da v14.1), reintegração e lacunas (com as antecessoras de maturidade da base), saída em C:/motor_execucoes/v15_20261024.
 Recibo: anexos_v15.json.
@@ -282,7 +283,11 @@ def anexos():
     P.atomic_write_parquet(DOCS_V15, documents)
     receipt["documentos"] = dict(v12=docs_v12.height, anexados=added_docs.height, sha256=P.compute_file_sha256(DOCS_V15))
     policy = json.loads(POLICY_V14.read_text("utf8"))
-    policy_v15 = policy | {"route_disagreement_action": ROUTE_RULE, "version": policy["version"] + "+v15-20261024"}
+    # B5 (route_disagreement_action) stays off: in the pilot of 24/10/2026 the current document's route replaced 520 values that v14.1
+    # had filled with the accepted quarters, and the v14.1 value was the closer one to the restated run in 456 (identical in 408; the
+    # current document's route in 30). That route mixes the prior DFP's annual figure (original basis) with the current document's
+    # restated comparative; see data/audits/v15_20261024/piloto/b5_rota_documento_corrente.json.
+    policy_v15 = policy | {"version": policy["version"] + "+v15-20261024"}
     POLICY_V15.write_text(json.dumps(policy_v15, ensure_ascii=False, indent=2), encoding="utf8")
     from marketdata.analytics.comparability_policy import ComparabilityPolicy
     ComparabilityPolicy(policy_v15)
@@ -327,7 +332,7 @@ def anexos():
             (CONFIGS / f"lacunas_{run}_v15.json").write_text(json.dumps(gaps, ensure_ascii=False, indent=2), encoding="utf8")
     receipt.update(configuracoes={Path(k).name: Path(v).name for k, v in replacements.items()},
                    insumos={str(p.relative_to(ROOT)): P.compute_file_sha256(p) for p in (CATALOG_V6, METADATA_V6, CONTROLS_V10, POLICY_V15, DICT_V15, DOCS_V15)},
-                   regras_novas={"route_disagreement_action": ROUTE_RULE, "zero_comparative_from_prior_document": ZERO_RULE,
+                   regras_novas={"route_disagreement_action": "desligada (piloto/b5_rota_documento_corrente.json)", "zero_comparative_from_prior_document": ZERO_RULE,
                                  "equity_supported_by_subaccounts": EQUITY_RULE}, antecessoras_lacunas=predecessors)
     (OUT / "anexos_v15.json").write_text(json.dumps(receipt, ensure_ascii=False, indent=2, default=str), encoding="utf8")
     log(json.dumps({k: v for k, v in receipt.items() if k not in ("configuracoes", "rad")}, ensure_ascii=False, default=str)[:3000])
