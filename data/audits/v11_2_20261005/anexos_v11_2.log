@@ -1,4 +1,0 @@
-basic + 492
-legacy + 1225
-current + 1773
-{"companhia": "BR_CVM_023140", "documentos_anexados": 19, "documentos_sha256": "341190e80bef523c124f0c09be818b7eeaa4835ab22baa296c78d58a8caf9511", "controles_anexados": 1349, "controles_sha256": "30b291c1d9b1146a5d3cefce77e33b2acba90b94a7a98eb151a1afd8aa0d5fa2", "selecao": "data\\research\\round16\\selecao_v11_2.parquet", "selecao_sha256": "4d0256ba86b568f0f8793bfc3e074c60d4d781c6b63366d090ea5dd29e1889bf"}

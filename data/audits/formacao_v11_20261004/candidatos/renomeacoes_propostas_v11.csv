@@ -1,6 +1,0 @@
-company_id,old_ticker,old_isin,share_class,issuer_name,last_b3_session,method,candidate_symbol,candidate_name,new_ticker,validated,observed_in_yahoo
-BR_CVM_025879,KRSA3,BRKRSAACNOR0,ON,KORA SAUDE,2025-04-14,,,,,nao,false
-BR_CVM_026077,TRAD3,BRTRADACNOR3,ON,TC,listado em 2025-12-30,isin,ECOM3.SA,Economatica S.A.,ECOM3,sim,false
-BR_CVM_026093,CLSA3,BRCLSAACNOR0,ON,CLEARSALE,2025-04-01,,,,,nao,false
-BR_CVM_026247,PORT3,BRPORTACNOR8,ON,WILSON SONS,2025-12-03,,,,,nao,false
-BR_CVM_026441,SRNA3,BRSRNAACNOR4,ON,SERENA,2025-11-13,nome,0P0001PY8U.SA,Enduro Serena FIM,0P0001PY8U,nao,false

@@ -9,7 +9,7 @@ A aplicação trabalha com **a cobertura efetivamente baixada**. Ter um ticker n
 
 ## Instalação e execução
 
-Python 3.12 ou superior. Ambiente de referência atualizado em 23/10/2026: Windows, Anaconda **P314 / Python 3.14.7**, Polars 2.0.0, DuckDB 2.0.0, pandas 3.1.0, NumPy 2.5.4, PyArrow 26.0.0, Streamlit 1.66.1 e Plotly 7.1.0 ([registro](docs/operacao/DEPENDENCIAS_P314.md)).
+Python 3.12 ou superior. Ambiente de referência: Windows, Anaconda **P314 / Python 3.14.9**, Polars 2.0.0, DuckDB 2.0.0, pandas 3.1.0, NumPy 2.5.4, PyArrow 26.0.0, Streamlit 1.66.1 e Plotly 7.1.0 ([registro](docs/operacao/DEPENDENCIAS_P314.md)).
 
 No PowerShell, na pasta do projeto, instale as versões registradas:
 
@@ -24,7 +24,7 @@ Se o ambiente ainda não tiver pip, execute `conda install -n P314 pip` primeiro
 
 No Windows, `abrir_interface.cmd` abre a interface no navegador. O inicializador respeita `MARKETDATA_PYTHON`, depois uma `.venv` local, e usa o P314 como padrão quando não há essas substituições. Mantenha a janela aberta durante o uso.
 
-`requirements.lock` fixa as 65 dependências de execução, testes, Yahoo e coletores do projeto (gerado por `data/maintenance/dependencias_20261023/gerar_lock.py`). Não inclui pacotes alheios ao projeto presentes no ambiente Conda. O arquivo foi resolvido para Windows/Python 3.14.7; em outro sistema ou versão do Python, instale pelo `pyproject.toml` e valide a suíte.
+`requirements.lock` fixa as 65 dependências de execução, testes, Yahoo e coletores do projeto (gerado por `scripts/gerar_lock.py`). Não inclui pacotes alheios ao projeto presentes no ambiente Conda. O arquivo foi resolvido no Windows, com o Python 3.14 do P314 (a versão exata está no cabeçalho); em outro sistema ou versão do Python, instale pelo `pyproject.toml` e valide a suíte.
 
 Para atualizar futuramente dentro das faixas de compatibilidade declaradas:
 
@@ -34,7 +34,7 @@ Para atualizar futuramente dentro das faixas de compatibilidade declaradas:
 & $projectPython -m pytest
 ```
 
-Após uma atualização, regenere o lock das dependências do projeto e execute os testes antes de adotá-lo. Não use `pip freeze` de todo o Conda como lock do projeto. Novas versões principais exigem revisão das faixas em `pyproject.toml`; o adaptador Yahoo exige exatamente yfinance 1.7.0 por usar detalhes internos dessa biblioteca.
+Após uma atualização, regenere o lock das dependências do projeto (`python scripts/gerar_lock.py`) e execute os testes antes de adotá-lo. Em atualizações em massa, exclua o próprio projeto da lista: o PyPI tem um pacote homônimo sem relação ([dependências do P314](docs/operacao/DEPENDENCIAS_P314.md)). Não use `pip freeze` de todo o Conda como lock do projeto. Novas versões principais exigem revisão das faixas em `pyproject.toml`; o adaptador Yahoo exige exatamente yfinance 1.7.0 por usar detalhes internos dessa biblioteca.
 
 A GUI também pode ser iniciada com:
 
@@ -51,7 +51,7 @@ A interface tem dois modos, escolhidos pela presença do catálogo da pesquisa (
 
 O tema claro ou escuro segue o do sistema (o menu ⋮ › Settings, no canto superior direito, permite fixar um deles) e vem de `.streamlit/config.toml`, com as fontes do sistema: a interface não depende de internet. Os campos de arquivo listam os arquivos do projeto e aceitam qualquer outro caminho em **Outro caminho**. As tarefas longas mostram o andamento ao vivo na própria página. `python -m marketdata gui` e `abrir_interface.cmd` rodam a partir da raiz do projeto, em 127.0.0.1, para aplicar essa configuração.
 
-Validação da atualização de dependências: **709 testes aprovados** naquela data; em 18/10/2026 (v12.3), a suíte completa tinha **1.014 testes aprovados** e 4 pulados, e as travas lentas (`MARKETDATA_RUN_SLOW=1`) passaram. Veja as [versões e verificações do ambiente P314](docs/operacao/DEPENDENCIAS_P314.md).
+Para validar o ambiente, rode a suíte completa (`python -m pytest`). Versões, reparos e riscos do ambiente estão em [dependências do P314](docs/operacao/DEPENDENCIAS_P314.md).
 
 **Neste computador, defina `MKL_THREADING_LAYER=sequential`** antes da suíte, das estimações e das rodadas (`$env:MKL_THREADING_LAYER = "sequential"`). Sem ela, o `lstsq` do numpy aborta (Windows fatal 0xc06d007f, código 127). O CI e as tarefas da interface já a definem.
 
@@ -161,7 +161,7 @@ finally:
 
 Consultas recebem parâmetros e a API SQL aceita somente um SELECT. Identificadores de tabela e fórmulas não são executados a partir de texto livre. Fórmulas YAML aceitam apenas nomes de métricas, soma, subtração e `abs`.
 
-A Central de Exportação distingue contas contábeis, indicadores calculados, cotações e pacote completo. Mostra apenas os filtros aplicáveis. Excel usa uma aba por tabela; múltiplas tabelas CSV/Parquet são entregues em ZIP, sem misturar esquemas.
+A página **Exportação de dados** (Ferramentas da pesquisa) distingue contas contábeis, indicadores calculados, cotações e pacote completo. Mostra apenas os filtros aplicáveis. Excel usa uma aba por tabela; múltiplas tabelas CSV/Parquet são entregues em ZIP, sem misturar esquemas.
 
 Na exportação, `tickers=None` significa todas as empresas; `tickers=[]` significa nenhuma. A GUI valida seleções vazias, mantém o arquivo pronto entre reruns e exige gerar novamente quando os filtros mudam. Tabelas contábeis exportam números na escala escolhida, e não strings formatadas como moeda. Excel preserva rótulos começando com `=` como texto.
 
@@ -169,7 +169,7 @@ Na exportação, `tickers=None` significa todas as empresas; `tickers=[]` signif
 
 ### Referência histórica externa e exportação de pesquisa
 
-O fluxo opcional **Referência e pesquisa** importa um XLSX parametrizável com
+O fluxo opcional **Referência externa** (Ferramentas da pesquisa) importa um XLSX parametrizável com
 Empresas, Tickers e Eventos, reconcilia identificadores oficiais e mostra um dry run.
 Exporta tabelas separadas, sem multiplicar contas por ticker, com modos explícitos
 `all`, `latest` e `as_of`. Também permite extrair o recorte dos ZIPs locais sem
@@ -183,9 +183,17 @@ python scripts/validate_local_data.py
 
 A suíte usa dados isolados e inclui parser, versões, trimestre/Q4, regime, EPS, identidade, corte temporal, valores nulos, CAPEX, exportações, downloads interrompidos/inválidos, publicação de gerações e interações Streamlit. O script complementar requer os arquivos locais de amostra e reconcilia valores originais, API, exportação e serviço utilizado pela GUI.
 
-Consulte [o relatório de implementação](docs/IMPLEMENTATION.md) e [as evidências de reconciliação](docs/validation_results.json).
+O script grava as evidências da reconciliação em `docs/validation_results.json`.
 
 **Limitações remanescentes:** ingestão histórica legada completa, Market Cap/valuation histórico, universo histórico investível e coleta automática completa de eventos corporativos. TTM e variantes de EBITDA/ROIC já existem na camada analítica de pesquisa, com cobertura condicionada aos componentes e controles; não são contas reportadas nem fórmulas universais do extrator. O motor de preços ajustados depende de eventos documentados; produtos ajustados Yahoo são separados. Não use nulos como zero nem cobertura técnica como certificação econômica.
+
+## Extração independente e Yahoo opcional
+
+Use **Extrair e exportar** (grupo **Extrator de dados**; sem o catálogo da pesquisa, a página inicial
+leva a ela) para CVM, B3 ou Yahoo sem uma planilha de pesquisa. Consulte o [guia de instalação, interface e CLI](docs/EXTRACTOR_GUIDE.md)
+e as consultas parametrizadas de `examples/extract_*.json`.
+Yahoo é opcional (`pip install -e ".[yahoo]"`); as fontes e os tratamentos de preço
+permanecem separados. Todas as contas CVM e os modos `all/latest/as_of` estão disponíveis.
 
 ## Fontes oficiais
 
@@ -194,10 +202,3 @@ Consulte [o relatório de implementação](docs/IMPLEMENTATION.md) e [as evidên
 - [Layout oficial COTAHIST B3](https://b3.com.br/data/files/C8/F3/08/B4/297BE410F816C9E492D828A8/SeriesHistoricas_Layout.pdf)
 
 A metodologia da aplicação e sua validação local não substituem a leitura das demonstrações e notas explicativas para decisões financeiras.
-# Extração independente e Yahoo opcional
-
-Use **Extrair e exportar** (grupo **Extrator de dados**; sem o catálogo da pesquisa, a página inicial
-leva a ela) para CVM, B3 ou Yahoo sem uma planilha de pesquisa. Consulte o [guia de instalação, interface e CLI](docs/EXTRACTOR_GUIDE.md)
-e as consultas parametrizadas de `examples/extract_*.json`.
-Yahoo é opcional (`pip install -e ".[yahoo]"`); as fontes e os tratamentos de preço
-permanecem separados. Todas as contas CVM e os modos `all/latest/as_of` estão disponíveis.

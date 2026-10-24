@@ -3,10 +3,12 @@
 Serviço opcional separado dos fluxos de extração e exportação existentes. Não altera a geração ativa, preços ou modos `all/latest/as_of`.
 
 ```powershell
-& C:/Users/hcarr/anaconda3/python.exe -B -m marketdata.services.quarterly_research CAMINHO_CONFIG.json
+& C:/Users/hcarr/anaconda3/envs/P314/python.exe -B -m marketdata.services.quarterly_research CAMINHO_CONFIG.json
 # Subconjunto explícito para piloto, sem downloads:
-& C:/Users/hcarr/anaconda3/python.exe -B -m marketdata.services.quarterly_research CAMINHO_CONFIG.json --companies IDENTIFICADOR_INTERNO
+& C:/Users/hcarr/anaconda3/envs/P314/python.exe -B -m marketdata.services.quarterly_research CAMINHO_CONFIG.json --companies IDENTIFICADOR_INTERNO
 ```
+
+Na regeneração completa, o serviço é a etapa de motor `basic` (ver [DOCUMENTED_DELIVERY.md](DOCUMENTED_DELIVERY.md)); a configuração vigente dessa etapa é `data/audits/v15_20261024/basic_config_v15.json`.
 
 Configuração: `input` aponta para uma camada tratada com `accounting_released/*.parquet`, `included_companies.parquet` e manifesto de entrega; `output` é uma pasta separada; `dictionary` contém contas exatas e fórmulas; `consolidated` escolhe o regime sem fallback; `tolerance_brl` define a tolerância documentada de reconciliação. `accounting_breaks` é JSON externo opcional com `company_id`, `date`, `event_id` e proveniência. Não descobre sucessões.
 
@@ -20,4 +22,4 @@ Saídas: documentos, candidatos selecionados, partições por companhia, fundame
 
 Checkpoint completo exige hash de saída, código, configuração, dicionário e entradas compatíveis. Arquivo parcial nunca é checkpoint. Alterações invalidam os resultados afetados pela assinatura; repetição sem mudanças reutiliza as partições, sem append. Para versionar uma pesquisa, usar nova pasta de saída e guardar configuração/manifestações anteriores.
 
-O histórico atualmente reconstruído é o último comparativo disponível **no corte de cada observação**, não uma série global da última versão. O relatório da rodada inclui uma comparação separada com a série conhecida na divulgação original. Não usar retrospectivamente a coluna original quando sua data for posterior ao corte em análise.
+O histórico atualmente reconstruído é o último comparativo disponível **no corte de cada observação**, não uma série global da última versão. Não usar retrospectivamente a coluna original quando sua data for posterior ao corte em análise.

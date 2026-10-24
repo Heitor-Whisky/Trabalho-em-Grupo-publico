@@ -82,7 +82,7 @@ Para uma exportação analítica já reprocessada:
 python -m marketdata.services.analytical_export CAMINHO/indicadores_restricoes_longos.parquet destino.csv --company ID_INTERNO --variable revenue_ttm_yoy --format csv
 ```
 
-Na interface, use **Exportação → Pesquisa: indicadores e componentes**, informe o Parquet reprocessado, configure filtros e gere a exportação. A interface e a CLI utilizam o mesmo serviço. Mudar um filtro invalida o download preparado anteriormente.
+Na interface, use **Ferramentas da pesquisa → Exportação de dados → Pesquisa: indicadores e componentes**, informe o Parquet reprocessado, configure filtros e gere a exportação. A interface e a CLI utilizam o mesmo serviço. Mudar um filtro invalida o download preparado anteriormente.
 
 ### DFP com exercício curto e janela reportada exata
 

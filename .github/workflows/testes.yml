@@ -1,5 +1,4 @@
-# Suíte rápida de testes a cada envio e pull request. As travas lentas (MARKETDATA_RUN_SLOW=1) e os testes que leem saídas fora do git
-# pulam sozinhos quando os arquivos não existem; num checkout limpo de 16/10/2026, 924 testes passaram assim.
+# Suíte de testes a cada envio e pull request. Os testes que leem saídas fora do git pulam sozinhos quando os arquivos não existem.
 name: testes
 
 on:

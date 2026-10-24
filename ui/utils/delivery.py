@@ -68,8 +68,8 @@ def didactic_base() -> Optional[Path]:
     return catalog_file("didactic_base")
 
 
-def estimation_folders(base: Optional[Path] = None, scenario: str = "principal") -> dict[str, Path]:
-    """Estimation outputs for a sample: catalog keys of the scenario, else (main sample) the folder named after the base version."""
+def estimation_folders(scenario: str = "principal") -> dict[str, Path]:
+    """Estimation outputs of a sample, from the catalog keys of the scenario."""
     catalog = load_catalog() or {}
     keys = SCENARIO_KEYS.get(scenario, SCENARIO_KEYS["principal"])
     found = {}
@@ -77,22 +77,6 @@ def estimation_folders(base: Optional[Path] = None, scenario: str = "principal")
         path = resolve(catalog.get(key)) if key else None
         if path is not None and path.is_dir():
             found[label] = path
-    if found or scenario != "principal":
-        return found
-    root = project_root() / "data" / "audits" / "estimacao_v11_20261004"
-    if not root.is_dir():
-        return {}
-    name = (base or didactic_base() or Path("")).name  # e.g. mestrado_didatico_v11_3_1_20261016
-    version = "_".join(name.replace("mestrado_didatico_", "").split("_")[:-1]) if name.startswith("mestrado_didatico_") else ""
-    candidates = [version]
-    if version.count("_") >= 2:  # v11_3_1 has the data (and results) of v11_3
-        candidates.append("_".join(version.split("_")[:2]))
-    for v in candidates:
-        if v and (root / v).is_dir():
-            found["Estimação"] = root / v
-            if (root / f"{v}_mesma_amostra").is_dir():
-                found["Básico × ampliado na mesma amostra"] = root / f"{v}_mesma_amostra"
-            break
     return found
 
 

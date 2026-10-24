@@ -1,2 +1,0 @@
-A_v11_rodadas 10.342 GiB
-{"simulacao": false, "grupos": ["A_v11_rodadas"], "arquivos": 1473, "gib_total": 10.342, "gb_total": 11.104, "erros": 0, "links_encontrados": 0, "pastas_negadas": 0, "ficam_intactos": true, "pastas_ficam_arquivos": {"data\\audits\\v11_20261004\\icpc09": 375, "data\\audits\\v11_20261004\\pit\\lacunas_final": 10, "data\\audits\\v11_2_20261005\\pit": 767, "data\\audits\\v11_2_20261005\\restated": 757, "data\\audits\\v11_2_20261005\\icpc09": 376, "data\\audits\\v10g_20261003\\pit\\reintegrado\\partitions": 335}}

@@ -1,6 +1,0 @@
-A_v11_2_particoes 8.9 GB
-B_rodadas_superadas 3.488 GB
-C_reproducoes_20261016 0.772 GB
-D_excel_antigos_e_caches 0.237 GB
-E_round11_env 0.684 GB
-{"simulacao": false, "grupos": ["A_v11_2_particoes", "B_rodadas_superadas", "C_reproducoes_20261016", "D_excel_antigos_e_caches", "E_round11_env"], "arquivos": 19111, "gb_por_grupo": {"A_v11_2_particoes": 8.9, "B_rodadas_superadas": 3.488, "C_reproducoes_20261016": 0.772, "D_excel_antigos_e_caches": 0.237, "E_round11_env": 0.684}, "gb_total": 14.08, "erros": 0, "links_encontrados": 0, "pastas_negadas": 0, "ficam_intactos": true, "pastas_ficam_arquivos": {"data\\audits\\v11_2_20261005\\icpc09": 376, "data\\audits\\v11_2_20261005\\pit\\lacunas_final": 10, "data\\audits\\formacao_v11_2_20261005\\resultado": 10, "data\\research\\round5": 66, "data\\research\\round3": 81, "data\\generations\\20260913T165537_8473f323": 24, "data\\exports\\mestrado_didatico_v11_4_20261016": 76, "data\\audits\\revisao_v11_20261004\\evidencias": 3752}}

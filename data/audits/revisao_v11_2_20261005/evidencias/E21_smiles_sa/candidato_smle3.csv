@@ -1,2 +1,0 @@
-company_id,ticker,isin,share_class,valid_from,valid_to,left_censored,provider_symbol,predecessor_ticker,issuer_name,instrument_id,price_source
-BR_CVM_023140,SMLE3,BRSMLEACNOR1,ON,2013-04-29,2017-10-20,false,SMLE3.B3,,SMILES,fa42fc14c1911e686d7fe1c2004aa345b234f7df36752df76a431fefabfcba0e,b3_cotahist_total_return

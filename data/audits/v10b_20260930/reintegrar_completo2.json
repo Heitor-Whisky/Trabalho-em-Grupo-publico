@@ -1,6 +1,0 @@
-{
-  "source_partitions": "completo2/regeneracao/integration_partitions",
-  "output": "completo2/reintegrado",
-  "contract": "../v10a_20260929/dependency_contract_v10a.json",
-  "workers": 4
-}

@@ -1,8 +1,7 @@
 # Cenário flexível de fundamentos
 
-As opções são externas e optativas. A ausência das opções conserva o contrato
-anterior. O cenário não sobrescreve a candidata v4 nem converte hipóteses em
-comprovação documental.
+As opções são externas e optativas. Sem elas, os serviços mantêm o contrato
+padrão. O cenário não converte hipóteses em comprovação documental.
 
 ## Conciliação proporcional à escala
 

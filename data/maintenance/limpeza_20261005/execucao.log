@@ -1,5 +1,0 @@
-scripts do rascunho guardados: 122
-A_v10g_rodadas 10.224 GiB
-B_exportador_caches 0.084 GiB
-C_rascunho_sessao 0.495 GiB
-{"simulacao": false, "grupos": ["A_v10g_rodadas", "B_exportador_caches", "C_rascunho_sessao"], "arquivos": 2272, "gib_por_grupo": {"A_v10g_rodadas": 10.224, "B_exportador_caches": 0.084, "C_rascunho_sessao": 0.495}, "gb_por_grupo": {"A_v10g_rodadas": 10.978, "B_exportador_caches": 0.09, "C_rascunho_sessao": 0.531}, "gib_total": 10.803, "gb_total": 11.599, "erros": 0, "links_encontrados": 0, "pastas_negadas": 0, "ficam_intactos": true, "pastas_ficam_arquivos": {"data\\audits\\v10g_20261003\\pit\\reintegrado\\partitions": 335, "data\\audits\\v10g_20261003\\icpc09": 342, "data\\audits\\v11_20261004\\pit": 765, "data\\audits\\v11_20261004\\restated": 755}}

@@ -14,17 +14,19 @@ python -m venv .venv
 Sem Yahoo: `pip install -e .`. Não é necessário instalar o extra para ler snapshots
 Yahoo já obtidos. Não execute com outro Python depois da instalação. O atalho
 `abrir_interface.cmd` prefere `.venv`; `MARKETDATA_PYTHON` permite escolher outro
-ambiente. O fallback antigo para Anaconda permanece. Para mudar a porta:
+ambiente. Sem `.venv` nem `MARKETDATA_PYTHON`, o atalho usa o Anaconda P314
+(`%USERPROFILE%\anaconda3\envs\P314\python.exe`), o ambiente de referência do
+projeto nesta máquina. Para mudar a porta:
 `python -m marketdata gui --port 8511`. O `gui` roda a partir da raiz do projeto, em
 127.0.0.1, e aplica `.streamlit/config.toml` (tema claro ou escuro pelo sistema, fontes do
 sistema, limite de upload); nada é carregado da internet.
 
 No Linux/macOS, use `.venv/bin/python`. Não são necessários Excel de pesquisa,
-execução de rodadas ou banco previamente preenchido para a página **Extrair e exportar**.
+execuções da pesquisa ou banco previamente preenchido para a página **Extrair e exportar**.
 Sem o catálogo da pesquisa (`ENTREGA_FINAL/catalogo.json`), a página inicial é a entrada do
 extrator, o grupo **Extrator de dados** vem primeiro no menu e as páginas de
 pesquisa ficam ocultas.
-Os painéis analíticos antigos continuam dependendo da geração local correspondente.
+As páginas do grupo **Dados locais** dependem de uma geração local construída.
 
 ## Interface
 
@@ -51,7 +53,9 @@ biblioteca não é exportado. Não altere os snapshots manualmente.
 ## CLI: o mesmo serviço da interface
 
 Os arquivos de `examples/` são consultas genéricas editáveis; não são uma seleção
-de pesquisa. As datas finais são inclusivas para o usuário.
+de pesquisa. As datas finais são inclusivas para o usuário. Os comandos abaixo usam a
+instalação isolada; no ambiente do projeto, troque `.venv\Scripts\python.exe` por
+`C:/Users/hcarr/anaconda3/envs/P314/python.exe`.
 
 ```powershell
 # Todas as contas disponíveis de ITR/DFP, ambos os regimes, todas as versões.
@@ -120,8 +124,8 @@ identificados; não são novos documentos originais.
 
 Na DRE consolidada, 3.11 e 3.11.01 permanecem separados: resultado total e resultado
 atribuível aos controladores, conforme descrição reportada. Trimestre isolado, TTM,
-margem líquida e indicadores existentes ficam nas páginas analíticas e nas suas
-exportações, não são rotulados como contas originais. Nenhuma fórmula nova nesta entrega.
+margem líquida e indicadores ficam nas páginas analíticas e nas suas
+exportações, não são rotulados como contas originais.
 As exportações analíticas preservam `variable`, `definition_id`, `definition_kind`,
 `research_tax_method`, status e restrições, quando presentes no arquivo. Não combine
 automaticamente ROIC estrito, proxy e pesquisa ou variantes de dívida.
@@ -185,5 +189,3 @@ Cada execução tem query hash, ID/data UTC, parâmetros, versão do programa, h
 adaptador/tabelas, esquema, fontes e diagnósticos. Manifesto é escrito por último;
 pastas de execução interrompida sem manifesto não são resultados válidos.
 Snapshots diferentes não devem ser concatenados sem escolher uma revisão explicitamente.
-O ambiente validado e os pilotos estão documentados em `data/research/round11`;
-o extrator produtivo não conhece esse caminho.

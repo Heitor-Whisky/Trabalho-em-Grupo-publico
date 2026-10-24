@@ -1,2 +1,0 @@
-company_id,ticker,isin,last_session,last_name_cotahist,next_ticker_same_name,next_isin,next_first_session,next_last_session,document,document_sha256,decision
-BR_CVM_026077,TRAD3,BRTRADACNOR3,2026-07-06,ECONOMATICA,ECOM3,BRECOMACNOR9,2026-07-07,2026-10-01,data/audits/revisao_v11_20261004/evidencias/E11_universo_cadastro_hbts/fontes/tc_fr_20260629_ticker_ecom3.pdf,73b3e52e480726206d9fe28b527927e89921f501150a2c3d9e1979fa0edc9517,"registrado; linhagem yahoo_isin aplicada no passo renomeacoes (regra das 277, como ODPV3 -> SAUD3)"

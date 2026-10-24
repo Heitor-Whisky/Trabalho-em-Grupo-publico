@@ -1,5 +1,0 @@
-company_id,ticker,formation_date,presenca_recalculada,pregoes_negociados,pregoes_esperados,v9_presence,v9_traded,v9_expected,entrada,saida,retorno_recalculado,v9_return_raw,v9_status
-BR_CVM_024112,AZUL4,2025-06-30,1.0,248,248,1.0,248.0,248.0,2025-07-01,2025-09-30,0.27659574468085113,0.27659574468084935,observed
-BR_CVM_024112,AZUL4,2024-09-30,1.0,249,249,1.0,249.0,249.0,2024-10-01,2025-01-02,-0.388235294117647,-0.3882352941176469,observed
-BR_CVM_019569,GOLL4,2025-03-31,1.0,250,250,1.0,250.0,250.0,2025-04-01,2025-06-30,,,adjusted_close_missing_at_endpoint
-BR_CVM_019569,GOLL4,2024-12-31,1.0,251,251,1.0,251.0,251.0,2025-01-02,2025-03-31,0.007299270072992581,0.007299270072992359,observed

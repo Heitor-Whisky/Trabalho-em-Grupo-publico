@@ -1,6 +1,0 @@
-ticker,isin,bdi_code,pregoes,primeiro,ultimo,nomes,relacao
-ATOM3,BRATOMACNOR1,02,1366,2019-06-28,2024-12-18,ATOMPAR,no_periodo
-ATED3,BRATEDACNOR1,02,442,2024-12-11,2026-10-01,ATOM EDUC,outro_emissor_cisao_sem_linhagem
-FICT3,BRFICTACNOR3,02,294,2024-12-19,2026-02-26,FICTORALIMEN,depois_do_periodo_sem_linhagem
-FICT3,BRFICTACNOR3,08,126,2026-02-27,2026-08-28,FASA|FICTORALIMEN,depois_do_periodo_sem_linhagem
-FASA3,BRFASAACNOR6,08,23,2026-08-31,2026-10-01,FASA,depois_do_periodo_sem_linhagem

@@ -21,7 +21,7 @@ def delivery(tmp_path, monkeypatch):
     (base / "LEIA_ME_BASE.md").write_text("# Base de teste", encoding="utf8")
     pl.DataFrame(dict(scenario=["main", "sem_x"], observations=[6, 4], companies=[2, 2])).write_csv(base / "sensibilidade.csv")
     pl.DataFrame(dict(step=["a", "b"], explanation=["x", "y"], removed=[3, 2], remaining=[8, 6], companies=[2, 2])).write_csv(base / "filtros_perdas.csv")
-    est = tmp_path / "data/audits/estimacao_v11_20261004"
+    est = tmp_path / "data/audits/estimacao_vt_20261016"
     (est / "vt").mkdir(parents=True)
     (est / "vt_mesma_amostra").mkdir()
     pl.DataFrame(dict(modelo=["fama_macbeth"], variavel=["roa_pct_winsor"], coef=[0.1], ep=[0.04], t=[2.5], p=[0.01], n=[6], companhias=[2], r2=[None],
@@ -38,7 +38,9 @@ def delivery(tmp_path, monkeypatch):
     catalog = tmp_path / "ENTREGA_FINAL/catalogo.json"
     catalog.parent.mkdir()
     catalog.write_text(json.dumps(dict(status="teste", didactic_base="data/exports/mestrado_didatico_vt_20261016",
-                                       panel="data/exports/painel/painel_fundamentos.parquet", excel="nao_existe.xlsx")), encoding="utf8")
+                                       panel="data/exports/painel/painel_fundamentos.parquet", excel="nao_existe.xlsx",
+                                       estimation_results="data/audits/estimacao_vt_20261016/vt",
+                                       same_sample_comparison="data/audits/estimacao_vt_20261016/vt_mesma_amostra")), encoding="utf8")
     monkeypatch.setenv("MARKETDATA_PROJECT_ROOT", str(tmp_path))
     monkeypatch.setenv("MARKETDATA_CATALOG", str(catalog))
     return tmp_path

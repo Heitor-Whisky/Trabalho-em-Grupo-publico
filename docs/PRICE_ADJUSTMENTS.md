@@ -1,6 +1,6 @@
 # Preços históricos ajustados e exportação
 
-Implementação de 13/09/2026. Complementa o relatório anterior, que descrevia ajustes como funcionalidade futura.
+Ajuste das cotações da geração local por eventos corporativos cadastrados e exportação pela interface.
 
 ## Modalidades
 
@@ -24,11 +24,11 @@ Rejeitamos eventos sem fonte, valores não finitos, fatores não positivos, dupl
 
 `adjustment_coverage=registered_events_only` significa **cobertura parcial**: cálculo apenas pelos eventos registrados. `no_registered_events` resulta em preços/fatores/quantidades ajustados nulos; não significa ausência comprovada de eventos. A GUI avisa quais ativos ficaram sem ajuste. A lista de eventos pode ser consultada na exportação. `adjustment_sources` preserva os componentes e referências documentais usados. O manifesto da geração registra hashes das entradas e saídas.
 
-A carga inicial contém exclusivamente os três componentes da distribuição PETR4 com data-ex **22/08/2023**, anunciada em 03/08/2023: dividendo 0,209176 e JCP 0,365476 pagos em 21/11; dividendo 0,574652 pago em 15/12. Total bruto 1,149304. Não representa todos os eventos de PETR4 em 2023 e não cobre os outros tickers.
+O cadastro atual (`data/raw/b3/corporate_actions/corporate_actions.csv`) contém exclusivamente os três componentes da distribuição PETR4 com data-ex **22/08/2023**, anunciada em 03/08/2023: dividendo 0,209176 e JCP 0,365476 pagos em 21/11; dividendo 0,574652 pago em 15/12. Total bruto 1,149304. Não representa todos os eventos de PETR4 em 2023 e não cobre os outros tickers.
 
 Fonte primária: [comunicado oficial Petrobras](https://agencia.petrobras.com.br/w/petrobras-aprova-remuneracao-aos-acionistas). Contexto de eventos em ações: [B3 — desdobramentos](https://borainvestir.b3.com.br/glossario/desdobramento-de-acoes/).
 
-Validação real: COTAHIST PETR4 em 21/08/2023, 31,30 original; fator 0,9632810223642172; ajustado 30,150696. Em 22/08, 30,61 original e ajustado. API e exportação foram confrontadas. Evidência: [adjustment_validation.json](adjustment_validation.json).
+Exemplo com esse cadastro: o fechamento original de PETR4 no COTAHIST em 21/08/2023 é 31,30; com `D = 1,149304` e `r = 1`, o fator é `1 - 1,149304/31,30 = 0,9632810223642172` e o ajustado, 30,150696. Em 22/08, data-ex, o original (30,61) e o ajustado coincidem.
 
 ## Uso e ampliação do cadastro
 
@@ -54,17 +54,10 @@ O pipeline já ingere `data/raw/b3/corporate_actions/corporate_actions.csv`. Acr
 | cash_value | Valor bruto em BRL por ação antiga; para distribuições em dinheiro |
 | source, source_reference | Identificação e URL/documento primário |
 
-Não há downloader automático de eventos nesta implementação. Cadastros incompletos continuam claramente identificados como parciais.
+O pipeline não baixa eventos automaticamente. Cadastros incompletos continuam claramente identificados como parciais.
 
 ## Exportação
 
-Fluxo: conteúdo → empresas/período → formato → gerar → prévia/download. “Regime contábil” distingue consolidado e individual, enquanto “Contas que entrarão no arquivo” escolhe DRE, ativos, passivos/patrimônio ou DFC. O filtro de regime aplica-se às contas detalhadas; indicadores mantêm a preferência consolidada da camada analítica, explicitada na tela.
+Na página **Exportação de dados**, o fluxo é: conteúdo → empresas/período → formato → gerar → prévia/download. “Regime contábil” distingue consolidado e individual, enquanto “Contas que entrarão no arquivo” escolhe DRE, ativos, passivos/patrimônio ou DFC. O filtro de regime aplica-se às contas detalhadas; indicadores mantêm a preferência consolidada da camada analítica, explicitada na tela.
 
 Excel contém uma aba por tabela. CSV brasileiro usa ponto e vírgula/vírgula decimal/BOM; internacional usa vírgula/ponto decimal. Para múltiplas tabelas, CSV e Parquet são empacotados em ZIP, sem concatenar estruturas incompatíveis. Prévia limitada a 25 registros por tabela; download completo segundo os filtros. Mudanças nos filtros invalidam a apresentação do arquivo anterior.
-
-## Verificação desta entrega
-
-- 84 testes aprovados (suíte completa), incluindo 19 casos de ajustes, integração API/service/exportação e arquivos com múltiplas tabelas, além do novo teste de filtros contextuais na UI.
-- Chrome conectado: inspeção de screenshots da exportação contábil e de cotações, geração do Excel com 1.488 registros e aviso dos cinco ativos sem eventos, acionamento do download, alternância para o gráfico ajustado de PETR4 e inspeção dos cartões. A presença do arquivo no diretório final de downloads do navegador não foi confirmada; os bytes dos formatos foram validados pelos testes de serviço.
-- Corrigida uma falha visual nos cartões: trechos HTML das legendas apareciam como código devido à indentação. Textos agora são escapados e o HTML é renderizado sem blocos de código acidentais.
-- A validação visual foi em desktop. Não foi certificada responsividade em todas as resoluções.

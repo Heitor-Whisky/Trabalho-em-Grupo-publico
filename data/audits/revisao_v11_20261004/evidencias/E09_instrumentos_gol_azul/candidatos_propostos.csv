@@ -1,3 +1,0 @@
-company_id,ticker,isin,share_class,valid_from,valid_to,left_censored,provider_symbol,predecessor_ticker,issuer_name,instrument_id,price_source,substitui
-BR_CVM_019569,GOLL54,BRGOLLA01PR5,PN,2011-01-03,2026-03-27,true,GOLL54.B3,GOLL4,GOL,2470821381a3abd17d1fa969e5c1a8c03fd09e7fde3a9bc5b681f01e85749255,b3_cotahist_total_return,GOLL4 (3f58e7befb478cd2cb378538f0a650482531fa314c9673b3b20d3fc8613d861b)
-BR_CVM_024112,AZUL3,BRAZULACNOR7,ON,2017-04-11,"",false,AZUL3.B3,AZUL4>AZUL54>AZUL53,AZUL,db37840b0b943bcaaa2c122ba1d6e39dd8e49ead7327d4568cbef32fb2fd92f7,b3_cotahist_total_return,AZUL4 (3342f57216940daa3b9059512089d720964559bbc62fb59d4672ddc49e077c82)

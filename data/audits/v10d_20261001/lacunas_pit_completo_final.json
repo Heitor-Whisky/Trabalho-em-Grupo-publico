@@ -1,6 +1,0 @@
-{
-  "partitions": "pit_completo/reintegrado/partitions",
-  "documents": "../v10b_20260930/documents_v10b.parquet",
-  "baseline": "../v10b_20260930/completo2/lacunas_final/celulas.parquet",
-  "reclassifications": "reclassificacoes.csv"
-}

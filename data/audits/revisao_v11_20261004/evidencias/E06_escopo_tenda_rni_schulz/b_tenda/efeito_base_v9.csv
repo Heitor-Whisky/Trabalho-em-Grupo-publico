@@ -1,6 +1,0 @@
-reference_date,formation_date,observation_document,included_main,primary_exclusion,exclusion_reasons,revenue_ytd_same_doc,revenue_ytd_same_doc_prior_year,revenue_growth_pct,revenue_growth_months,revenue_growth_comparative_months,revenue_growth_expected_months,revenue_growth_period_irregular,assets_prior_year_at_current_cutoff,assets_average,roa_pct,asset_turnover
-2022-12-31,2023-03-31,BR_CVM_021148|DFP|2022-12-31|1|124040,true,included,"",2412586000.0,2539954000.0,-5.0145790041866904,12.0,12.0,12.0,false,4441497000.0,4284925500.0,-12.969023615463094,0.5630403609117591
-2023-03-31,2023-06-30,BR_CVM_021148|DFP|2023-03-31|1|125703,false,missing_or_invalid_feature,missing_or_invalid_feature;feature_not_known_at_signal;invalid_denominator,,,,3.0,,12.0,false,,,,
-2023-06-30,2023-09-30,BR_CVM_021148|ITR|2023-06-30|1|129678,true,included,"",710452000.0,626898000.0,13.32816502844163,6.0,6.0,3.0,true,4408936000.0,4357731000.0,-9.777060584969563,0.5888777898406303
-2023-09-30,2023-12-31,BR_CVM_021148|ITR|2023-09-30|1|132126,true,included,"",,,,9.0,9.0,6.0,false,4279922000.0,4420769500.0,-5.40039465979848,0.6286928101544312
-2023-12-31,2024-03-31,BR_CVM_021148|DFP|2023-12-31|1|134774,true,included,"",2903087000.0,2412586000.0,20.330922918395448,12.0,12.0,12.0,false,4128354000.0,4336749500.0,-2.363751929872823,0.669415422772286

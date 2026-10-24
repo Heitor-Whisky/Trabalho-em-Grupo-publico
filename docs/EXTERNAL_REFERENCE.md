@@ -1,13 +1,14 @@
 # Referência externa e exportação de pesquisa
 
-Esta rodada acrescenta um fluxo opcional, independente do cadastro e da geração ativa.
-Não há constantes de quantidade de empresas, período, ticker, nome de arquivo ou
-critério financeiro de elegibilidade. A referência fornece a seleção e as evidências.
-Nenhuma importação ou dry run inicia download.
+Fluxo opcional, independente do cadastro e da geração ativa: uma planilha de
+referência externa fornece a seleção e as evidências. Não há constantes de quantidade
+de empresas, período, ticker, nome de arquivo ou critério financeiro de elegibilidade.
+Nenhuma importação ou dry run inicia download; só a execução de pesquisa
+(`research`, ao final) baixa arquivos.
 
 ## Interface
 
-Abra **Ferramentas → Referência e pesquisa**. Informe o caminho do XLSX, as datas
+Abra **Ferramentas da pesquisa → Referência externa**. Informe o caminho do XLSX, as datas
 da pesquisa e clique **Importar e executar dry run**. Confira companhias,
 instrumentos, pendências e tarefas. Depois escolha o modo de versão e o formato
 e use **Exportar dados locais da referência**.
@@ -42,18 +43,23 @@ python -B -m marketdata reference "C:/caminho/referencia.xlsx" --start 2023-01-0
 python -B -m marketdata reference "C:/caminho/referencia.xlsx" --start 2023-01-01 --end 2023-12-31 --versions as_of --as-of-date 2024-03-10 --output pesquisa_corte.zip
 ```
 
-Use o Python do ambiente em que o projeto está instalado. Nesta máquina os testes
-foram executados com `C:/Users/hcarr/anaconda3/python.exe`.
+Use o Python do ambiente em que o projeto está instalado; nesta máquina,
+`C:/Users/hcarr/anaconda3/envs/P314/python.exe` (ou `python` com o P314 ativo).
 `--format` aceita `Parquet`, `CSV internacional` ou `Excel`.
 Para Excel, indique saída `.xlsx`; os demais pacotes usam `.zip`.
 Arquivos de saída existentes são recusados. A pasta de saída deve existir.
-`--selection-column` permite trocar o nome da coluna booleana de seleção.
-Os comandos antigos continuam disponíveis e não dependem de referência externa.
+`--selection-column` permite trocar o nome da coluna booleana de seleção
+(padrão `incluir_amostra_principal`). `--documents` limita a ITR ou DFP;
+`--treated` inclui valores analíticos canônicos, restrições e linhagem de origem.
+Os demais comandos do programa não dependem de referência externa.
 
 As tarefas planejadas usam os endpoints anuais da configuração, agrupados por ano
-e documento; não criam um download por empresa. Não há executor automático dessas
-tarefas nesta rodada. Para ampliar arquivos brutos, continuam disponíveis os
-downloaders existentes; depois a extração seletiva pode usar `--from-raw`.
+e documento; não criam um download por empresa. O comando `reference` não as
+executa. Para ampliar arquivos brutos, use a execução de pesquisa (seção final) ou
+os downloaders do programa; depois a extração seletiva pode usar `--from-raw`.
+`--raw-manifest CAMINHO/manifest.json` acrescenta ao inventário do dry run e à leitura
+`--from-raw` os arquivos válidos de uma execução `research` cuja partição completa
+consta do manifesto.
 
 ## Contrato do XLSX
 
@@ -136,7 +142,7 @@ diagnosticados com campos e linhas. Quando a ocorrência contraditória é ident
 ela fica bloqueada. Uma contradição em evento legado sem ocorrência identificável
 não bloqueia indiscriminadamente todos os usos históricos do ticker.
 
-Referências antigas continuam aceitas. Eventos sem vínculo explícito recebem
+Referências sem a aba `Vinculos_Eventos` continuam aceitas. Eventos sem vínculo explícito recebem
 `link_coverage=not_provided`; vínculos incompletos recebem `partial`. Candidatos
 legados são apenas diagnóstico em `legacy_candidates_json`, nunca associações
 confirmadas em `instrument_reference_ids`. Ausência de vínculo não comprova
@@ -193,7 +199,7 @@ finally:
 ```
 
 `company_ids=None` significa todas; `[]` significa nenhuma. Não há join com ticker.
-As exportações antigas de demonstrações/fundamentos agora usam no máximo um rótulo
+As exportações gerais de demonstrações/fundamentos usam no máximo um rótulo
 de ticker por companhia, sem multiplicação por classe. Esse rótulo serve apenas
 à compatibilidade; não é uma escolha econômica de instrumento.
 
@@ -211,10 +217,10 @@ percorrido em streaming, retendo apenas linhas selecionadas em lotes. Parquet é
 recomendado para volumes grandes; não se impõe Excel.
 
 Os testes sintéticos estão em `tests/test_reference_service.py`, com integração
-da página em `tests/test_ui.py`. Não contêm a planilha real da pesquisa. A evidência
-da validação real desta rodada está em `docs/reference_round1_validation.json`.
+da página em `tests/test_ui.py`, e os da execução de pesquisa em
+`tests/test_research_run.py`. Não contêm a planilha real da pesquisa.
 
-## Cobertura temporal e segunda rodada
+## Cobertura temporal
 
 O dry run separa companhias reconciliadas, companhias com qualquer instrumento
 interno e companhias com instrumento solicitado correspondente, além de pares,
@@ -223,7 +229,7 @@ geração local. `available_local_raw_years` apenas inventaria arquivos presente
 `unverified_missing_raw_years` explicita lacunas. Presença de arquivo não comprova
 que todas as companhias ou datas estão cobertas.
 
-A seleção externa permanece intacta. Na referência revisada, o crivo é presença
+A seleção externa permanece intacta. Na referência da pesquisa, o crivo é presença
 em pelo menos cinco arquivos anuais ITR e cinco DFP. Isso não significa vinte
 trimestres completos nem cinco anos consecutivos. O código não fixa esse critério,
 as contagens da pesquisa ou seu período.
@@ -235,15 +241,68 @@ negócios, volume, arquivos/hash quando disponíveis e cobertura `partial`,
 `not_verified` ou `full_interval_scanned`. Este último exige varredura dos arquivos
 brutos de todos os anos do intervalo e recorte que o contenha por inteiro. Não se
 rateiam nem se copiam totais de outro intervalo. Os limites documentais e o Excel
-não são alterados. O diagnóstico completo da segunda rodada consta em
-`docs/reference_round2_validation.json`; o resumo legível está em
-`docs/REFERENCE_ROUND2.md`.
+não são alterados.
 
-## Execução retomável com downloads
+O diagnóstico separa a interseção da consulta e o histórico completo: um intervalo
+fora da consulta é `not_applicable`, sem arquivos faltantes para aquele recorte.
 
-A terceira rodada acrescenta `python -B -m marketdata research`, com referência,
-período, diretório separado e piloto externo parametrizados. Consulte
-`docs/REFERENCE_ROUND3.md` para comandos, resultados reais e limitações. O modo
-`reference` continua sem downloads. O diagnóstico agora separa interseção da
-consulta e histórico completo: intervalo fora da consulta é `not_applicable`,
-sem arquivos faltantes para aquele recorte.
+## Execução de pesquisa retomável, com downloads
+
+`research` é a única rota deste fluxo que baixa arquivos. Recebe a referência, o
+período, um diretório de saída próprio e um piloto externo:
+
+```powershell
+python -B -m marketdata research "C:/caminho/referencia.xlsx" `
+  --start 2011-01-01 --end 2025-12-31 `
+  --output PASTA_DA_EXECUCAO --pilot piloto.json
+```
+
+`--no-download` executa somente com os arquivos já existentes;
+`--historical-identifiers` acrescenta aliases CVM históricos validados (JSON externo),
+como em `reference`. O comando roda no ambiente documentado de pesquisa
+(`PYTHONHASHSEED=0`, `MKL_THREADING_LAYER=sequential`): se essas variáveis não
+estiverem definidas, ele se reexecuta com elas.
+
+O piloto é um JSON com os casos a conferir antes da extração completa:
+
+```json
+{
+  "cases": [
+    {"name": "Caso A", "company_ids": ["ID_EXTERNO"], "years": [2023], "events": ["ID_DO_EVENTO"]}
+  ],
+  "transition_window_calendar_days": 14
+}
+```
+
+`company_ids` e `events` são identificadores da própria referência (`company_id` da
+aba Empresas e `event_id` da aba Eventos). A janela de transição tem 14 dias corridos
+antes e depois da `data_referencia_b3` do evento quando não for informada. O serviço
+baixa e processa primeiro os anos dos casos, grava `pilot_validation.json` e só
+prossegue para os demais anos do período se o piloto não tiver falha sistêmica; caso
+contrário, para sem iniciar a extração completa. Os casos ficam no JSON externo, não
+no serviço.
+
+Regras de execução e retomada:
+
+- A saída precisa ficar fora do armazenamento ativo (`raw`, `bronze`, `silver`,
+  `gold`); a geração ativa não é publicada nem alterada.
+- A mesma saída exige os mesmos parâmetros (hash da referência, início, fim e
+  identificadores históricos). Referência ou período novo exige outro diretório.
+- Arquivos anuais válidos já existentes são reutilizados sem sobrescrita; downloads
+  novos ficam em `raw/` da execução, passam por validação de ZIP/CRC (e, nos pacotes
+  CVM, de conteúdo) e recebem hash, tamanho e data de obtenção. Uma falha fica
+  registrada no manifesto (`download_failed` ou, com HTTP 404, `not_found_at_source`);
+  não é convertida em ausência da companhia.
+- Partições íntegras com o mesmo processamento são retomadas sem append. Leia os
+  caminhos das partições `complete` no manifesto, sem juntar por glob resultados de
+  tentativas falhas. Não execute duas instâncias sobre a mesma pasta.
+
+Saídas, na pasta da execução: `manifest.json` (parâmetros, referência, fontes, erros,
+hashes, código e checkpoints), `pilot_validation.json` e as pastas `pilot/` e `full/`,
+cada uma com `demonstracoes/`, `cotacoes/` e `cotacoes_fora_intervalo/` em Parquet,
+as tabelas de cobertura (`cobertura_financeira_periodos`, `cobertura_financeira_anos`,
+`cobertura_precos`, `cobertura_arquivos`, `elegibilidade_observada`,
+`estatisticas_por_bdi`, `comparacao_referencia`, `duplicidades_contabeis_origem`) e
+as tabelas da referência, em Parquet e CSV. Os períodos financeiros são filtrados por
+`DT_REFER`, não pela data de entrega. A execução usa o modo `all` (todas as versões
+presentes nos arquivos), sem preços ajustados nem derivação trimestral.

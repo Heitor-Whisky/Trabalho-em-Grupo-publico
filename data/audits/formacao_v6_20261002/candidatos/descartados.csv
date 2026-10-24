@@ -1,5 +1,0 @@
-company_id,ticker,isin,especi,valid_from,last_session,issuer_name,share_class,discard_reason
-BR_CVM_012319,JBDU11,BRJBDUA03OR3,ON,2019-05-23,2019-08-14,J B DUARTE,ON,isin_nao_e_acao_ou_unit
-BR_CVM_012319,JBDU12,BRJBDUA03PR0,PN,2019-05-20,2019-08-16,J B DUARTE,PN,isin_nao_e_acao_ou_unit
-BR_CVM_016101,GFSA11,BRGFSAA01OR4,ON  P   NM,2023-01-09,2023-01-10,GAFISA,ON,isin_nao_e_acao_ou_unit
-BR_CVM_022020,JSLG11,BRJSLGA02OR1,ON  P   NM,2020-09-10,2020-11-10,JSL,ON,isin_nao_e_acao_ou_unit

@@ -1,4 +1,0 @@
-company_id,ticker,valid_from_v11_2,valid_from_v12,predecessor_ticker_v11_2,left_censored_v11_2,acao
-BR_CVM_023264,ABEV3,2011-01-03,2013-11-11,AMBV3,true,corte no início do próprio ISIN
-BR_CVM_023574,MEAL3,2011-03-09,2015-03-31,IMCH3,false,corte no início do próprio ISIN
-BR_CVM_023264,AMBV4,2011-01-03,,,true,retirado: o ticker é da Ambev antiga (BR_CVM_018112) até 08/11/2013

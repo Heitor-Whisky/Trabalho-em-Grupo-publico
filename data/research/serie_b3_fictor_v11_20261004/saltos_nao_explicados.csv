@@ -1,4 +1,0 @@
-provider_symbol,date,source_ticker,events,ex_marks,ratio_event,break_reason,share_ratio,cash_per_share,close,log_gross,previous_close,previous_date
-ATOM3.B3,2018-09-03,ATOM3,"","",false,,1.0,0.0,3.87,0.4653632496892333,2.43,2018-08-31
-ATOM3.B3,2021-03-31,ATOM3,"","",false,,1.0,0.0,8.84,0.8390364540310683,3.82,2021-03-30
-ATOM3.B3,2024-10-18,ATOM3,"","",false,,1.0,0.0,4.05,0.49045832094155695,2.48,2024-10-17

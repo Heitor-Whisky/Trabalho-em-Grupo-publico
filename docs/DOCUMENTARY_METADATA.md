@@ -18,7 +18,7 @@ São preservados `source_original_start_date`, `source_original_end_date`, `cano
 
 Destinos contraditórios ou a composição de regras que gere um período impossível restringem a linha explicitamente. Não se escolhe a primeira regra. A reaplicação parte sempre das datas originais, inclusive quando a consulta seguinte tem um corte anterior. Restrições de qualidade independentes permanecem.
 
-O caso documental inicial é uma coluna comparativa patrimonial cujo cabeçalho repetia a data atual no formulário CVM. A data correta foi identificada nas notas do mesmo protocolo. O catálogo exato ficou fora do núcleo genérico; não há condição por emissor no serviço.
+Exemplo de caso documental: uma coluna comparativa patrimonial cujo cabeçalho repetia a data atual no formulário CVM. A data correta foi identificada nas notas do mesmo protocolo. O catálogo exato ficou fora do núcleo genérico; não há condição por emissor no serviço.
 
 ## Aplicabilidade das reconciliações
 
@@ -28,14 +28,14 @@ Quando a descrição de um operando não sustenta o conceito da identidade imple
 
 Uma mesma demonstração financeira pode permitir conciliar ativo e passivo total e a atribuição do lucro, sem permitir as identidades industriais de passivo circulante/não circulante ou tributos. A decisão é por equação e operando, nunca por exclusão global da companhia.
 
-## Exceção aprovada: regras geradas por critério verificável (catálogo v2, 01/10/2026)
+## Exceção: regras geradas por critério verificável
 
-O pesquisador aprovou em 01/10/2026 regras de correção de `DT_INI_EXERC` em janelas anuais de DFP geradas por critério explícito, sem revisão manual de PDF. O caso é o de janelas publicadas com início após o início do exercício, por exemplo 2018-12-01 para um exercício encerrado em 2018-12-31.
+Além das regras de curadoria manual, o catálogo aceita regras de correção de `DT_INI_EXERC` em janelas anuais de DFP geradas por critério explícito, sem revisão manual de PDF. O caso é o de janelas publicadas com início após o início do exercício, por exemplo 2018-12-01 para um exercício encerrado em 2018-12-31.
 
 Cada regra registra a evidência estruturada da própria CVM, com o arquivo e o hash do pacote, e a data em que a evidência ficou disponível. Há dois tipos de evidência:
-- **E1:** outro documento publica a janela padrão do mesmo período com valores idênticos.
+- **E1:** outro documento publica a janela padrão do mesmo período, com valores idênticos em todas as contas compartilhadas (pelo menos três).
 - **E2:** vale só para o padrão de digitação, com janela aparente de até 62 dias ou início fora do dia 1. A receita da janela é maior ou igual à receita de 9M do mesmo exercício e no máximo o dobro dela.
 
 Janelas de vários meses que começam no dia 1 podem ser períodos curtos legítimos, como uma transição de exercício. Por isso só são corrigidas com E1.
 
-O gerador é `data/audits/v10b_20260930/gerar_catalogo_datas.py`, e as decisões ficam em `decisoes_datas_inicio.parquet`. O catálogo v1, de curadoria manual, permanece válido e incluído. Para desligar a exceção, as configurações de etapa devem apontar para o v1.
+As regras geradas têm `rule_id` com o prefixo `dfp-annual-start-`; o tipo de evidência, os valores comparados e o documento usado ficam em `source.locator`, e `evidence_available_date` guarda a data de disponibilidade. Elas convivem no mesmo catálogo com as regras de curadoria manual. O catálogo vigente é `data/audits/v15_20261024/documentary_metadata_v6.json`, indicado em `documentary_metadata_catalog` nas configurações de etapa. Um catálogo sem as regras `dfp-annual-start-` desliga a exceção.

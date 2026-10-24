@@ -1,6 +1,0 @@
-{
-  "source_partitions": "pit_completo/regeneracao/integration_partitions",
-  "output": "pit_completo/reintegrado",
-  "contract": "dependency_contract_v10d.json",
-  "workers": 4
-}

@@ -18,7 +18,7 @@ escala, ordem do exercício e intervalo exato:
 4. Nenhum participante dessa cadeia tem conflito adicional ou restrição documental própria.
 
 São utilizadas exclusivamente as contas sintéticas desses controles. Ausência
-não é zero. As tolerâncias e a regra de precisão existentes não foram ampliadas.
+não é zero. Valem as tolerâncias e a regra de precisão gerais, sem ampliação.
 Não se reconstrói um lucro ausente: preserva-se o total reportado, com seu valor
 original e normalizado. A concordância aritmética é evidência estrutural
 adicional, não certificação econômica nem permissão para prevalecer sobre uma
@@ -51,12 +51,13 @@ comparabilidade, Q4 e TTM permanecem independentes.
 ## Utilização genérica
 
 ```powershell
-.test_runs/round11_env/Scripts/python.exe -B -X utf8 -m marketdata.services.accounting_controls CONTAS.parquet SAIDA --rules REGRAS.json --mode all
-.test_runs/round11_env/Scripts/python.exe -B -X utf8 -m marketdata.services.accounting_controls CONTAS.parquet OUTRA_SAIDA --mode as_of --as-of 2023-08-15
-.test_runs/round11_env/Scripts/python.exe -m streamlit run ui/app.py
+$py = 'C:/Users/hcarr/anaconda3/envs/P314/python.exe'
+& $py -B -X utf8 -m marketdata.services.accounting_controls CONTAS.parquet SAIDA --rules REGRAS.json --mode all
+& $py -B -X utf8 -m marketdata.services.accounting_controls CONTAS.parquet OUTRA_SAIDA --mode as_of --as-of 2023-08-15
+& $py -B -m marketdata gui
 ```
 
-Na interface, use **Consistência das contas**, envie as contas e, se aplicável,
+Na interface, use **Extrator de dados → Consistência das contas CVM**, envie as contas e, se aplicável,
 as regras externas. As tabelas Original e tratado, Conciliações e motivos e
 Dados originais usam o mesmo serviço da CLI. O ZIP conserva os valores e
 controles. A assinatura de sessão inclui o código do serviço para impedir a

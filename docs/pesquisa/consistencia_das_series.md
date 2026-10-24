@@ -46,7 +46,9 @@ Para aplicar apenas a integração a partições analíticas congeladas, sem rep
 a extração nem reconstruir os trimestres:
 
 ```powershell
-& .test_runs/round11_env/Scripts/python.exe -B -X utf8 -m marketdata.services.reintegrate_panel caminho/reintegrar.json
+$env:MKL_THREADING_LAYER='sequential'
+$env:PYTHONUTF8='1'
+& C:/Users/hcarr/anaconda3/envs/P314/python.exe -B -m marketdata.services.reintegrate_panel caminho/reintegrar.json
 ```
 
 O JSON declara `source_partitions`, `output`, `contract` e `workers` (1 a 4), com
@@ -63,13 +65,23 @@ As variantes de dívida e de ROIC não são preenchidas entre si. A propagação
 ## Executar e exportar
 
 ```powershell
+$env:MKL_THREADING_LAYER='sequential'
+$env:PYTHONUTF8='1'
 $env:POLARS_MAX_THREADS='2'
-$env:PYTHONPATH='.'
-& .test_runs/round11_env/Scripts/python.exe -B -X utf8 -m marketdata regenerate-derived caminho/execucao.json
-& .test_runs/round11_env/Scripts/python.exe -B -X utf8 -m marketdata.services.analytical_export caminho/analytical_long.parquet consulta.parquet --policy B
-& .test_runs/round11_env/Scripts/python.exe -B -X utf8 -m marketdata.exporting.documented caminho/exportacao_documentada.json
+& C:/Users/hcarr/anaconda3/envs/P314/python.exe -B -m marketdata regenerate-derived caminho/execucao.json
+& C:/Users/hcarr/anaconda3/envs/P314/python.exe -B -m marketdata.services.analytical_export caminho/analytical_long.parquet consulta.parquet --policy B
+& C:/Users/hcarr/anaconda3/envs/P314/python.exe -B -m marketdata.exporting.documented caminho/exportacao_documentada.json
 ```
 
-Na interface, use **Cenários de comparabilidade** com a mesma configuração. A tela identifica a política e a rota adicional. A **Central de Exportação** utiliza os mesmos serviços. Não altere entradas ou código enquanto houver execução assinada em andamento; uma assinatura incompatível exige saída nova.
+Rodadas do painel inteiro ficam fora do OneDrive (`C:\motor_execucoes`), com `REGEN_WORKERS=2` nesta máquina.
 
-Configuração da avaliação de consistência: `data/audits/consistencia_series_B_20260926/run_delivery.json`. A extensão posterior autorizada de herança do individual usa `data/audits/heranca_escopo_final_B_20260926/run_complete.json`, descrita em [Herança de escopo](heranca_de_escopo.md). Consulte o relatório e a validação de cada entrega para distinguir disponibilidade, conferência aritmética e sustentação documental.
+Na interface, use **Cenários de comparabilidade** com a mesma configuração. A tela identifica a política e a rota adicional. A página **Exportação de dados** utiliza os mesmos serviços. Não altere entradas ou código enquanto houver execução assinada em andamento; uma assinatura incompatível exige saída nova.
+
+## Configuração vigente
+
+- **Contrato de dependências com `accepted_quarters` e o modo `accepted_series_complete`:** `data/audits/desempenho_20261003/contratos/dependency_contract_v10d_ref.json`, lido pelas reintegrações da v14.1 e da v15 (`data/audits/v15_20261024/configs/reintegrar_pit_v15.json` e `data/audits/v15_20261024/configs/reintegrar_restated_v15.json`).
+- **`non_operand_revision_action: "warn"`:** na política B da v15, `data/audits/v15_20261024/policy_B_v15.json`.
+- **Rota acumulada do documento corrente no conflito entre rotas do TTM** (`route_disagreement_action`): existe no motor, mas fica desligada na v15; com ela desligada, o conflito é resolvido na reintegração pelos trimestres aceitos. A decisão está nas [pendências](PENDENCIAS_PROXIMA_VERSAO.md).
+- **Herança do individual:** descrita em [Herança de escopo](heranca_de_escopo.md).
+
+Consulte o LEIA_ME de cada entrega para distinguir disponibilidade, conferência aritmética e sustentação documental.

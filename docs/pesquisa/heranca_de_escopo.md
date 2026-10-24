@@ -24,19 +24,29 @@ A escolha vale para o período, sem transferir números entre exercícios. Trime
 Copie `examples/individual_scope_policy.json` para sua configuração versionada. Na configuração de regeneração, informe `scope_policy` com esse caminho, ou use:
 
 ```powershell
-& .test_runs/round11_env/Scripts/python.exe -B -X utf8 -m marketdata regenerate-derived caminho/execucao.json --scope-policy examples/individual_scope_policy.json
+$env:MKL_THREADING_LAYER='sequential'
+$env:PYTHONUTF8='1'
+& C:/Users/hcarr/anaconda3/envs/P314/python.exe -B -m marketdata regenerate-derived caminho/execucao.json --scope-policy examples/individual_scope_policy.json
 ```
 
 Na extração de contas reportadas, escolha `regime: "consolidated_or_individual"` na consulta JSON. As opções anteriores `consolidated`, `individual` e `both` permanecem separadas. A consulta devolve `scope_diagnostics` junto às demonstrações e aos fundamentos reportados, preservando o escopo de cada linha. O modo entra na assinatura do cache.
 
 Na interface, **Extrair e exportar** oferece a seleção do regime com aviso sobre a hipótese; **Cenários de comparabilidade** recebe a configuração de escopo da mesma execução. Ambas utilizam os serviços produtivos compartilhados com a CLI. A exportação analítica rejeita mistura de versões de política de escopo.
 
-## Execução desta pesquisa
+## Política vigente da pesquisa
 
-`data/audits/heranca_escopo_final_B_20260926/run_complete_reviewed.json` reproduz as 277 companhias em uma saída nova. `run_affected.json` recalcula somente as 63 companhias potencialmente afetadas; a integração documentada reutiliza integralmente as partições inalteradas das demais companhias, sem preencher lacunas novas com células antigas. A pasta `heranca_escopo_B_20260926` é a tentativa intermediária anterior à correção da projeção de patrimônio/lucro individuais e do reconhecimento das mesmas descrições no controle de comparabilidade.
+As rodadas da v14.1 e da v15 usam `data/audits/v12_20261016/escopo/scope_policy_v12.json`, no modo
+`individual_if_no_consolidated_at_period`, com três exceções revisadas, cada uma por lista explícita de documentos e com evidência:
+
+- `documented_consolidated_absence`: o consolidado existe só como preenchimento com zeros e a ausência de controladas está
+  documentada no próprio protocolo; o documento conta como sem consolidado a partir de `evidence_available_date`.
+- `operand_level_individual_equivalent`: só nas janelas listadas, o comparativo consolidado é modelo zerado e o individual do mesmo
+  documento é equivalente; a observação consolidada lê ali o individual, com a marca `scope_operand_individual_equivalent`.
+- `individual_for_series_consistency`: o documento traz os dois escopos, mas a série da companhia no período é só individual e a
+  diferença do consolidado é imaterial; a observação usa o individual para manter a série (caso da Mills em 2011).
+
+Fora das listas, os escopos nunca se misturam.
 
 `scope_account_names` compartilha o contrato de nomes dos totais CVM entre preparação dos candidatos, seleção dos reportados e conferência das bases. Assim, a forma individual de `2.03`/`3.11` não desaparece antes do motor, nem chega ao reportado e depois é rejeitada apenas por nomenclatura. Isso não transforma capital social em patrimônio total nem lucro individual em atribuição aos controladores; códigos, escopo e documentos continuam distintos.
 
-Os arquivos `scope_decisions.parquet`, `comparacao_escopo.parquet` e o relatório da entrega distinguem decisão, valores recuperados e resíduos. A seleção de 277 companhias, as datas das observações, os retornos e a liquidez congelados permanecem preservados.
-
-A conferência delimitada posterior à herança aplica regras externas de escala, classificação de receita e janela não apresentada nos protocolos comprovados. `run_complete_reviewed.json` inclui essas regras; `run_affected.json` é o passo anterior às quatro companhias revistas documentalmente. Os originais e a comparação são preservados no diretório da entrega.
+A herança não altera a seleção de companhias nem as datas das observações; ela só escolhe o escopo de cada observação.

@@ -1,2 +1,0 @@
-company_id,formation_date,evento_id,evento_societario,data_evento_economico,quebra_comparabilidade_crescimento,quebra_comparabilidade_nivel,fonte_alerta,evento_ids_existente,evento_societario_existente,data_evento_economico_existente,crescimento_existente,nivel_existente,data_evento_mais_recente,included_main_v9
-BR_CVM_025640,2023-03-31,E13b-AESB-2022,AES Brasil: aquisição de complexos eólicos (30/11/2022),2022-11-30,True,True,E13/alertas_comparabilidade.csv,EVT021,AES Brasil: recebe a AES Tietê (26/03/2021),2021-03-26,True,False,2022-11-30,

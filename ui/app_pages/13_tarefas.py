@@ -1,4 +1,4 @@
-"""Tarefas em segundo plano: etapas da pesquisa (auditoria de lacunas, formação, base didática, portão de qualidade, travas, estimação) e seus logs.
+"""Tarefas em segundo plano: etapas da pesquisa (auditoria de lacunas, formação, base didática, portão de qualidade, estimação) e seus logs.
 
 Cada tarefa roda fora do Streamlit (marketdata.services.job_runner), com MKL_THREADING_LAYER=sequential e PYTHONHASHSEED=0;
 fechar ou recarregar a aba não a interrompe. O status, o código de saída e o log ficam em data/jobs/<tarefa>.
@@ -20,7 +20,7 @@ st.caption("As etapas longas rodam fora da interface: a tela fica livre, e recar
 with st.container(border=True):
     st.subheader("Nova tarefa", icon=":material/add_task:")
     kind = st.selectbox("Etapa", ["Base didática (prepare-estimation)", "Formação (formation)", "Auditoria de lacunas (audit-gaps)",
-                                  "Portão de qualidade (quality-gate)", "Travas de regressão", "Estimação e avaliação fora da amostra",
+                                  "Portão de qualidade (quality-gate)", "Estimação e avaliação fora da amostra",
                                   "Básico × ampliado na mesma amostra"], key="job_kind")
     argv, name = None, None
     if kind.startswith("Base didática"):
@@ -51,14 +51,6 @@ with st.container(border=True):
         if base and output:
             argv = job_runner.research_command("quality-gate", "--base", ROOT / base, "--saida", ROOT / output, *(["--painel", ROOT / panel] if panel else []))
             name = f"Portão de qualidade {Path(base).name}"
-    elif kind.startswith("Travas"):
-        scripts = options("data/audits/desempenho_*/rodar_travas_paralelo.py", "data/audits/**/travas/rodar_travas*.py", "data/audits/**/trava_v*.py",
-                          "data/audits/melhorias_*/rodar_travas*.py")
-        script = st.selectbox("Script da trava", scripts, key="job_trava_script")
-        st.caption("As travas de regressão completas refazem as formações e as bases antigas: a versão paralela (rodar_travas_paralelo.py) leva cerca de 5 minutos; "
-                   "as seriais, dezenas de minutos.")
-        if script:
-            argv, name = job_runner.script_command(ROOT / script), f"Trava {Path(script).stem}"
     else:
         # the estimation script of each version (estimar_v12_3.py imports the rules of estimar.py of v11; comparar_mesma_amostra_v12.py those of v11)
         pattern = "data/audits/estimacao_v*/estimar*.py" if kind.startswith("Estimação") else "data/audits/estimacao_v*/comparar_mesma_amostra*.py"

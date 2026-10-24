@@ -1,6 +1,0 @@
-company_id,name,tema,decisao_v11,motivo,detalhe
-BR_CVM_026085,Brisanet,E11 (quase-aprovada),manter_excluida,"manter_excluida (não aprovada): a sucessão é documentada, mas liga CNPJs diferentes, o que a regra do round5 não aceita",vínculo entre CNPJs diferentes (026085 -> 027693): 5 anos de ITR e 6 de DFP
-BR_CVM_024384,Notre Dame Intermédica,E11 (quase-aprovada),manter_excluida,manter_excluida: não há sucessão de registro nem sucessora de mesmo CNPJ dentro de 2011-2025,nenhuma mudança simples: sem sucessora com histórico CVM próprio; o negócio segue dentro de outro emissor já no universo
-BR_CVM_027057,Vitru,E11 (quase-aprovada),manter_excluida,manter_excluida: falta 1 ano de ITR em 2011-2025; não há antecessora com histórico na CVM,estender a janela (ITR 2026/DFP 2010): 5 anos de ITR e 5 de DFP
-BR_CVM_003298,Habitasul,E11 (medição do HBTS5),registrar,"registrar: não passaria no filtro de presença de 95% em nenhum ano; mesmo reclassificada, rende 0 linhas","presença anual do HBTS5 em 2011-2025 de 6.4% a 84.7%; na janela da liquidez, máximo 92.4%"
-BR_CVM_021725,ADVANCED DIGITAL HEALTH MEDICINA PREVENTIVA S.A.,round14 (continuidade),manter_excluida,"Advanced Digital Health (ex-Steel Brasil, All Ore, Sweet Cosmetics, Vitalyze.me): várias mudanças de atividade e sem 5 anos de ITR e DFP num mesmo negócio.",sem revisão nova na v11

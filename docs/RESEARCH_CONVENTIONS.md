@@ -60,13 +60,15 @@ de lacunas, uso de retornos ou escolha automática da variante mais favorável.
 ## Uso e exportação
 
 ```powershell
-$py = 'C:/Users/hcarr/anaconda3/python.exe'
+$py = 'C:/Users/hcarr/anaconda3/envs/P314/python.exe'
 & $py -B -m marketdata.services.research_conventions CAMINHO_CONFIG.json
 & $py -B -m marketdata.services.research_conventions CAMINHO_CONFIG.json --companies ID_INTERNO
 & $py -B -m marketdata.services.analytical_export ENTRADA.parquet SAIDA.parquet --variable roic_research --tax-method effective_total
 ```
 
-Na página **Exportação**, selecione **Pesquisa: indicadores e componentes**,
+Na regeneração completa, o serviço é a etapa de motor `conventions` (ver [DOCUMENTED_DELIVERY.md](DOCUMENTED_DELIVERY.md)); a configuração vigente dessa etapa é `data/audits/v15_20261024/current_config_v15.json`.
+
+Na página **Ferramentas da pesquisa → Exportação de dados**, selecione **Pesquisa: indicadores e componentes**,
 informe o Parquet longo e escolha variáveis, companhias, datas, natureza da definição
 e método tributário. UI e CLI chamam o mesmo serviço. Filtros de método selecionam
 somente linhas com esse método; não carregam automaticamente todos os componentes.

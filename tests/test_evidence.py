@@ -1,14 +1,11 @@
-"""Evidence package: source registry with sha256 and type checked from the bytes; verifier contract; real verificacao.json files."""
+"""Evidence package: source registry with sha256 and type checked from the bytes; verifier contract."""
 import json
-from pathlib import Path
 
 import httpx
 import pytest
 
 from marketdata.evidence.sources import SourceRegistry, checked_type, rad_url
 from marketdata.evidence.verification import check_verification, load_verification
-
-ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_registry_downloads_once_checks_type_and_verifies(tmp_path):
@@ -39,12 +36,3 @@ def test_verification_contract(tmp_path):
     result = check_verification(path, ["A|2020-03-31", "B|2020-03-31", "C|2020-03-31"])
     assert result["confirmados"] == ["A|2020-03-31"] and result["fora_por_veredito"] == ["B|2020-03-31"] and result["sem_veredito"] == ["C|2020-03-31"]
     assert not result["ok"]
-
-
-def test_real_verification_files_follow_the_contract():
-    files = sorted((ROOT / "data/audits").glob("revisao_v11_2_*/evidencias/*/verificacao.json"))
-    if not files:
-        pytest.skip("evidências locais ausentes")
-    for f in files:
-        data = load_verification(f)
-        assert data["itens"]

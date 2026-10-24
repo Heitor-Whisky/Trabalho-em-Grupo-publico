@@ -1,2 +1,0 @@
-company_id,old_ticker,old_isin,new_ticker,new_isin,share_class,gap_days,new_open,old_last_trade,new_first_trade,sessions_between,log_jump,old_trades_after_new_start,same_cnpj_in_sheet,junction_break_expected,old_name_cotahist,new_name_cotahist,document,document_sha256,aceita,motivo
-BR_CVM_026085,BRIT3,BRBRITACNOR0,BRST3,BRBRSTACNOR9,ON,1,true,2024-12-04,2024-12-05,1,0.0,0,true,false,BRISANET,BRISANET,,,sim,"planilha_sucessao: mesma companhia e classe na aba, até 10 dias corridos"

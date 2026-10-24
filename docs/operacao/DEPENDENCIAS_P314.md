@@ -1,131 +1,112 @@
 # Dependências do projeto no P314
 
-## Atenção: nome do projeto coincide com um pacote do PyPI (24/10/2026)
+O ambiente de referência é o Anaconda **P314** (`C:/Users/hcarr/anaconda3/envs/P314/python.exe`, Python 3.14.9), no Windows.
+- As dependências do projeto (execução, testes, Yahoo e coletores) e as transitivas delas estão fixadas em [requirements.lock](../../requirements.lock), gerado por [scripts/gerar_lock.py](../../scripts/gerar_lock.py).
+- Os outros pacotes do P314, que o projeto não usa, ficam fora do lock.
+- O retrato de um P314 em bom estado (conferido depois do reparo do pyarrow) está em [ambiente_P314/conda_list.txt](ambiente_P314/conda_list.txt) e [ambiente_P314/pip_freeze.txt](ambiente_P314/pip_freeze.txt). Serve de referência para comparar o ambiente depois de uma atualização.
 
-O projeto é instalado em modo editável com o nome de distribuição `marketdata`. Existe no PyPI um pacote **sem relação**, `marketData`, de outro autor (github.com/bhajian/market-data), cujo nome normalizado é o mesmo.
+## Versões atuais
 
-**O que aconteceu em 24/10:** uma atualização em massa (por exemplo, `pip install -U` sobre a lista de `pip list --outdated`) instalou o `marketData` 0.2.0 no lugar do projeto.
-- A instalação editável sumiu, junto com a pasta `market/` que ele traz.
-- Fora da pasta do projeto, `import marketdata` falhava.
-- As tarefas em segundo plano da interface morriam como "interrompidas".
+| Pacote | Versão | Origem |
+|---|---|---|
+| polars (+ polars-runtime-32) | 2.0.0 | conda-forge |
+| duckdb | 2.0.0 | pip (o conda-forge não tem a série 2; o pacote do Conda foi removido) |
+| pandas | 3.1.0 | conda-forge |
+| numpy | 2.5.4 | conda-forge |
+| pyarrow | 26.0.0 | pip (o conda-forge não tem o pacote Python 26, só o `libarrow` 26) |
+| pydantic | 2.14.1 | conda-forge |
+| streamlit | 1.66.1 | pip |
+| plotly | 7.1.0 | pip |
+| pillow | 13.0.0 | conda-forge |
+| python-dateutil | 3.0.0 | conda-forge |
+| websockets | 17.3 | pip |
+| soupsieve | 3.0.4 | pip |
+| yfinance | 1.7.0 | pip (versão exata exigida pelo adaptador Yahoo) |
+| httpx 0.28.1, openpyxl 3.1.5, psutil 7.2.2, pyyaml 6.0.3, requests 2.34.2, pytest 9.1.1 | | |
 
-**Correção:**
+`pyproject.toml` exige as versões atuais das dependências diretas como mínimo e aceita as séries atuais: DuckDB e Polars `<3`, PyArrow `<27`. O Streamlit 1.66 recusa o pyarrow 25.
+
+O código funciona com o DuckDB 1.5 e com o 2.0: as consultas que viram Polars ou Arrow usam `con.sql(sql, params=...)` com [marketdata/utils/duckdb_results.py](../../marketdata/utils/duckdb_results.py), e os `fetchone()` usam `con.execute(...).fetchone()`.
+
+## Nome do projeto e o pacote homônimo do PyPI
+
+Existe no PyPI um pacote **sem relação** com o projeto, `marketData`, de outro autor (github.com/bhajian/market-data). Ele traz uma pasta `market/` (cliente HTTP de uma API de cotações). O nome normalizado dele, `marketdata`, era o nome de distribuição do projeto.
+
+Uma atualização em massa (por exemplo, `pip install -U` sobre a lista de `pip list --outdated`) já trocou duas vezes a instalação editável do projeto por esse pacote:
+- fora da pasta do projeto, `import marketdata` falhava;
+- as tarefas em segundo plano da interface morriam como "interrompidas".
+
+Por isso, a distribuição do projeto agora se chama `marketdata-mestrado` (`pyproject.toml`). O pacote importado e o comando continuam `marketdata`.
+
+**Para não repetir:** numa atualização em massa, exclua `marketdata`, `marketData` e `marketdata-mestrado` da lista. O projeto é o próprio código desta pasta e não se atualiza pelo PyPI.
+
+**Se o `marketData` aparecer em `pip list`:**
 
 ```powershell
+$py = "$env:USERPROFILE\anaconda3\envs\P314\python.exe"
 & $py -m pip uninstall -y marketData
 & $py -m pip install -e . --no-deps
 ```
 
-**Para não repetir:** ao atualizar em massa, exclua `marketdata` da lista. A atualização não é necessária: o projeto é o próprio código desta pasta.
+## Reparo do pyarrow
 
-Registro e estado anterior: [data/maintenance/pyarrow_20261024](../../data/maintenance/pyarrow_20261024/LEIA_ME.md).
+**Sintoma:** `import pyarrow` falha com `ImportError: DLL load failed while importing lib: Não foi possível encontrar o procedimento especificado`. A interface, o Polars com Arrow, o pandas com Parquet e as exportações dependem dele. O `abrir_interface.cmd` testa `pyarrow.parquet` antes de abrir a interface e indica esta seção quando o import falha.
 
-## Reparo do pyarrow (24/10/2026)
+**Causa:** o pyarrow do pip foi instalado por cima do pyarrow do Conda sem remover o pacote do Conda. Depois, um `conda update --all` que atualizou o `pylance` (que depende de pyarrow) regravou o pyarrow do Conda. A pasta `site-packages/pyarrow` ficou com os módulos de uma versão e as DLLs da outra, e o Windows carrega primeiro as DLLs da própria pasta.
 
-**Sintoma:** `import pyarrow` falhava com `ImportError: DLL load failed while importing lib: Não foi possível encontrar o procedimento especificado`. A interface, o Polars com Arrow, o pandas com Parquet e as exportações dependem dele.
+**Regra:** antes de o pip substituir um pacote que veio do Conda, remova o do Conda com `conda remove --force` (só esse pacote). O pyarrow e o DuckDB são só do pip.
 
-**Causa:**
-- Na atualização de 23/10, o pyarrow 26.0.0 foi instalado pelo pip por cima do pyarrow 25 do Conda, sem remover o pacote do Conda (o DuckDB foi removido; o pyarrow não).
-- Em 24/10, às 08:28, um `conda update --all` reinstalou o pyarrow 25 do Conda (puxado pela atualização do `pylance` 11 → 13, que depende de pyarrow). A pasta `pyarrow/` ficou com os módulos do 25 e as DLLs do 26, e o Windows carregava as DLLs incompatíveis.
-
-**Correção:**
-- `conda remove -n P314 --force pyarrow pyarrow-core` (só esses dois; o `pylance` e o `libarrow` do Conda ficaram);
-- `pip uninstall pyarrow` dos restos e `pip install --no-deps pyarrow==26.0.0`.
-
-O pyarrow agora é só do pip, como o DuckDB. O conda-forge ainda não tem o pyarrow 26 (só o `libarrow` 26), e o projeto exige `pyarrow>=26` (o Streamlit 1.66 recusa o 25). Registro, estado anterior e conferência em [data/maintenance/pyarrow_20261024](../../data/maintenance/pyarrow_20261024/LEIA_ME.md).
-
-**Se voltar a acontecer** (por exemplo, depois de um `conda update --all` que atualize o `pylance`):
+**Reparo:**
 
 ```powershell
 $py = "$env:USERPROFILE\anaconda3\envs\P314\python.exe"
 conda remove -n P314 --force -y pyarrow pyarrow-core
 & $py -m pip uninstall -y pyarrow
-& $py -m pip install --no-deps pyarrow==26.0.0
-& $py data/maintenance/pyarrow_20261024/conferir_pyarrow.py
+& $py -m pip install --no-deps --no-cache-dir pyarrow==26.0.0
+& $py scripts/conferir_pyarrow.py
 & $py -m pip check
 ```
 
-O `abrir_interface.cmd` passou a testar `pyarrow.parquet` antes de abrir a interface e indica esta seção quando o import falha.
+O `conda remove` tira só esses dois pacotes; o `pylance`, o `libarrow` e o restante do Conda ficam. [scripts/conferir_pyarrow.py](../../scripts/conferir_pyarrow.py) confere que o pyarrow lê e grava Parquet e calcula, e que Polars, pandas, DuckDB e Streamlit funcionam com ele. Depois, rode a suíte de testes.
 
-## Atualização de 23/10/2026
+Para saber se um `conda update --all` vai reinstalar o pyarrow do Conda, rode antes `conda update -n P314 --all --dry-run` e procure `pyarrow` na transação.
 
-Todas as dependências do projeto passaram às últimas versões estáveis. Pela regra do ambiente, a instalação foi pelo Conda (conda-forge) quando a versão estava lá, e pelo pip quando não estava. O registro completo, com o estado anterior para reverter e as conferências, está em [data/maintenance/dependencias_20261023](../../data/maintenance/dependencias_20261023/LEIA_ME.md).
+**Pastas `dist-info` órfãs.** Trocas de versão pelo Conda ou pelo pip podem deixar em `site-packages` uma pasta `<pacote>-<versão>.dist-info` antiga só com o arquivo de licença, ao lado da pasta da versão nova. Ela quebra a leitura dos metadados (`importlib.metadata`) e gera `DeprecationWarning` nos testes da interface. Apague a pasta antiga quando a versão nova tem a própria pasta.
 
-| Pacote | Antes | Agora | Origem |
-|---|---|---|---|
-| polars (+ polars-runtime-32) | 1.44.2 | **2.0.0** | conda-forge |
-| duckdb | 1.5.5 | **2.0.0** | pip (o conda-forge só tem até 1.5.6; o pacote do Conda foi removido) |
-| pandas | 3.0.6 | 3.1.0 | conda-forge |
-| numpy | 2.5.3 | 2.5.4 | conda-forge |
-| pyarrow | 25.0.1 | **26.0.0** | pip |
-| pydantic (+ core) | 2.13.5 | 2.14.1 | pip |
-| streamlit | 1.64.0 | 1.66.1 | pip |
-| pillow | 12.3.0 | **13.0.0** | conda-forge |
-| python-dateutil | 2.9.0 | **3.0.0** | conda-forge |
-| websockets | 16.1.1 | **17.3** | pip |
-| soupsieve | 2.8.3 | **3.0.4** | pip |
-| demais transitivas | | última | conda-forge ou pip |
+## Riscos abertos no ambiente
 
-Ficaram como estavam, por já serem as últimas: plotly 7.1.0, yfinance 1.7.0, httpx 0.28.1, openpyxl 3.1.5, psutil 7.2.2, pyyaml 6.0.3, requests 2.34.2 e pytest 9.1.1.
+Fora do projeto, o P314 tem hoje:
+- o `PySide6` 6.12 do pip por cima do 6.11.2 do Conda, a mesma sobreposição que quebrou o pyarrow;
+- dois conflitos que `pip check` acusa: `py-rattler` 0.28 contra o `conda-rattler-solver` (exige menos que 0.28) e `lance-namespace` 0.13 contra o `pylance` (exige menos que 0.12).
 
-`pyproject.toml`:
-- passou a exigir as versões novas como mínimo;
-- aceita as séries novas: DuckDB e Polars `<3`, PyArrow `<27`.
+O retrato em `ambiente_P314/` tem as versões do Conda desses pacotes (PySide6 6.11.2, py-rattler 0.27.1, lance-namespace 0.11.1). Nenhum deles é dependência do projeto, mas um `conda update --all` pode esbarrar neles. Corrigir exige a mesma regra do pyarrow: decidir a origem de cada pacote e remover a outra.
 
-`requirements.lock` tem 65 pacotes (saíram `httptools` e `toml`, que nada mais exige).
+## Atualizar as dependências
 
-**Código ajustado para o DuckDB 2.0** (compatível também com o 1.x):
-- a conexão devolvida por `execute` não tem mais `pl()`, `arrow()` nem `fetchone()` em relações;
-- as consultas que viram Polars ou Arrow usam `con.sql(sql, params=...)` (relação, sem cópia extra das linhas), com `marketdata/utils/duckdb_results.py`;
-- os `fetchone()` de relação passaram a `con.execute(...).fetchone()`.
+1. Salve o estado atual: `conda list -n P314 --explicit`, `conda list -n P314` e `pip freeze`.
+2. Teste as versões novas fora do P314. Clonar o P314 pelo Conda falha (ClobberError), porque o P314 contém o próprio conda e o mamba. Use um venv fora do OneDrive, com o Python do P314 e as versões novas pelo pip.
+3. Rode a suíte no venv e ajuste o código mantendo a compatibilidade com as versões atuais.
+4. Compare os resultados com as bibliotecas atuais contra as novas: o piloto do motor contábil, a formação, a base e a estimação da entrega vigente. As diferenças aceitáveis são as de arredondamento de ponto flutuante, dentro da tolerância de 10⁻¹² das travas.
+5. Aplique no P314 pelo Conda (conda-forge) quando a versão estiver lá, e pelo pip quando não estiver, seguindo a regra do `conda remove --force` acima.
+6. Atualize as faixas de `pyproject.toml`, reinstale o projeto (`pip install -e . --no-deps`) e regenere o lock com `python scripts/gerar_lock.py`.
+7. Rode `pip check` e a suíte completa no P314, confira o ambiente contra o lock e apague o venv e as saídas temporárias.
 
-**Conferência dos resultados**, com as bibliotecas novas contra as atuais:
-- motor contábil (piloto de 28 companhias): 118 tabelas idênticas;
-- base v14.1: `base_principal` e `base_gretl` idênticas; nas tabelas auxiliares, diferenças de até 4×10⁻¹⁵ relativos;
-- formação v14.1: papéis, seleção e retornos idênticos; betas e retornos ajustados com diferença de até 2×10⁻¹⁴ (arredondamento do mínimo quadrado);
-- estimação v14.1: coeficientes, t e R² fora da amostra iguais até 10⁻¹⁰ relativos, com os mesmos nulos.
+Os comandos de instalação e atualização dentro das faixas declaradas estão no [README](../../README.md#instalação-e-execução).
 
-Suíte completa no P314: 1.032 aprovados, 4 pulados, 14 avisos (eram 54).
+## Voltar ao estado anterior
 
-## Atualização de 27/09/2026
+O lock e as faixas anteriores à série atual (Polars 1.x, DuckDB 1.5, pyarrow 25) estão no commit `af755db`:
 
-Atualização: 27/09/2026. Interpretador: `C:\Users\hcarr\anaconda3\envs\P314\python.exe` (Python 3.14.7).
+```powershell
+git checkout af755db -- requirements.lock
+& "$env:USERPROFILE\anaconda3\envs\P314\python.exe" -m pip install -r requirements.lock
+```
 
-## Resultado
-
-As 13 dependências diretas de execução, testes e Yahoo estão nas últimas versões estáveis consultadas no PyPI nesta data. O projeto passou a aceitar Plotly 7, com mínimo 7.1.0. As demais faixas mínimas foram alinhadas ao ambiente testado. `requirements.lock` registra 66 pacotes, incluindo dependências transitivas e o extra Yahoo.
-
-Nesta execução foram atualizados Plotly 6.9.0 → 7.1.0, beautifulsoup4 4.14.3 → 4.15.0 e curl_cffi 0.15.0 → 0.16.3. As demais versões diretas já estavam atualizadas no P314. yfinance permanece em 1.7.0, versão exigida pelo adaptador e última estável consultada.
-
-Fontes: [Plotly no PyPI](https://pypi.org/project/plotly/), [yfinance no PyPI](https://pypi.org/project/yfinance/). Todas as versões diretas também foram consultadas pela API JSON do PyPI, e o conjunto completo foi resolvido pelo pip.
-
-## Validação
-
-- Suíte completa: **709 aprovados**, 29 avisos, 49,97 segundos.
-- Teste de falhas de rede do Yahoo: aprovado.
-- Gráficos de candles, volume, média móvel e barras: aprovados via Streamlit AppTest com Plotly 7.1.0. Esta verificação executa os componentes e sua serialização; não substitui inspeção visual no navegador.
-- CLI: `python -m marketdata --help` executado com sucesso.
-- As 66 versões do lock foram comparadas com as distribuições instaladas no P314.
-- Corrigida a leitura UTF-8 do JSON no teste de preservação de resultados, que falhava no Windows quando o caminho incluía acentos.
-- Os dois gráficos reutilizáveis usam `width="stretch"`, substituindo o parâmetro obsoleto `use_container_width`.
-
-As evidências locais ficavam em `.test_runs/`: `p314_before_upgrade.txt`, `p314_upgrade_installed.json`, `p314_lock_resolution.json`, `p314_final_tests.log` e `p314_final_tests.xml`, ignorados pelo Git. Saíram na limpeza de 01/10/2026 (listados em `data/maintenance/limpeza_20261001/removidos.parquet`); os resultados ficam descritos neste documento.
-
-## Conflitos do ambiente resolvidos
-
-Após a atualização do projeto, também foram corrigidos os três conflitos preexistentes do P314:
-
-- Instalado `zstandard 0.25.0`, exigido por `conda-libmamba-solver`.
-- Instalado `tomli-w 1.2.0`, exigido por `menuinst`.
-- Atualizado `httpx2 2.10.0 → 2.13.1`, compatível com `httpcore2 2.13.1` já instalado.
-
-Verificação final: `python -m pip check` retornou **No broken requirements found**. Também passaram a criação de um cliente HTTP sem acesso à rede, a compressão/descompressão com zstandard e a escrita/leitura de TOML. As 66 versões do lock do projeto foram conferidas e permanecem iguais às da suíte de 709 testes aprovada anteriormente; essa suíte não foi repetida após a correção dos pacotes externos.
-
-O plano e o recibo da instalação (`.test_runs/p314_conflicts_plan.json` e `.test_runs/p314_conflicts_installed.json`) também saíram na limpeza de 01/10/2026; os resultados estão acima.
+O `pip install` só serve para os pacotes que vêm do pip. Os que hoje vêm do conda-forge (polars, pandas, numpy, pydantic, pillow, python-dateutil e outros; ver a coluna Origem) voltam pelo Conda, com a versão do lock; não os instale pelo pip por cima do Conda. Reverta as faixas de `pyproject.toml` à mão, mantendo o nome `marketdata-mestrado` (o arquivo daquele commit ainda tem o nome antigo).
 
 ## Uso
 
-Siga os comandos de instalação e atualização no [README](../../README.md#instalação-e-execução). A configuração local do VS Code indica o P314 como interpretador padrão; uma seleção explícita anterior no editor pode exigir **Python: Select Interpreter**. O inicializador já estava configurado para o P314 e foi preservado.
+A configuração local do VS Code indica o P314 como interpretador padrão; uma seleção explícita anterior no editor pode exigir **Python: Select Interpreter**. O `abrir_interface.cmd` usa o P314 quando não há `MARKETDATA_PYTHON` nem `.venv` local.
 
 ## MKL
 

@@ -49,3 +49,13 @@ def test_v12_renamed_keys_allowed_columns_and_scale_explanations():
     extra = pl.concat([notes, pl.DataFrame(dict(company_id=["B", "C"], reference_date=["2024-03-31", "2020-01-31"], explicacao=["x", "y"]))])
     out = pr.scale_explanations(suspect, extra)
     assert out["sem_explicacao"] == 0 and out["explicadas_fora_do_portao"] == 1
+
+
+def test_release_guide_drops_version_history_and_puts_the_new_entry_first():
+    previous = [{"assunto": "O que muda na v14.1", "orientacao": "x"}, {"assunto": "Retornos", "orientacao": "y"},
+                {"assunto": "O que mudou nesta entrega", "orientacao": "z"}]
+    cfg = {"assunto": "Painel v15", "orientacao": "{rows} linhas", "drop_subject_prefixes": ["O que muda na ", "O que mudou nesta entrega"]}
+    guide = pr.release_guide(previous, cfg, rows=3, new_rows=0, companies=1)
+    assert [g["assunto"] for g in guide] == ["Painel v15", "Retornos"] and guide[0]["orientacao"] == "3 linhas"
+    assert pr.release_guide(previous, None) == previous
+    assert len(pr.release_guide(previous, {"assunto": "a", "orientacao": "b"})) == 4  # without prefixes nothing is dropped

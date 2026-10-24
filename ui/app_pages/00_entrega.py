@@ -87,7 +87,7 @@ def research_home(catalog: dict) -> None:
         st.caption("Estimação dentro e fora da amostra, básico × ampliado nas mesmas observações, cenários, funil de exclusões e critérios anteriores.")
     with right:
         nav.link("app_pages/13_tarefas.py")
-        st.caption("Refaz etapas da pesquisa (formação, base didática, travas, estimação) fora da interface, com o log ao vivo.")
+        st.caption("Refaz etapas da pesquisa (formação, base didática, auditoria de lacunas, portão de qualidade, estimação) fora da interface, com o log ao vivo.")
         nav.link("app_pages/5_exportacao.py")
         st.caption("Exporta cotações, fundamentos e indicadores com dicionário e manifesto.")
     st.caption("Gretl: abra base_gretl.csv ou execute abrir_no_gretl.inp a partir da pasta da base didática.")

@@ -56,9 +56,9 @@ python -m marketdata.services.analytical_export saida/analytical_long.parquet co
 python -m marketdata.services.analytical_export saida/analytical_long.parquet consulta.csv --policy B --format csv
 ```
 
-Na interface, **Cenários de comparabilidade** usa a mesma função de regeneração da CLI. Informe o JSON da execução e opcionalmente a política externa; confira a política e a saída antes de executar. Na **Central de Exportação**, escolha a base analítica, arquivo da execução, política e variáveis. Trocar filtros invalida a exportação preparada. Resultados A e B devem permanecer em arquivos separados. A tela não lança downloads nem promove painéis.
+Na interface, **Ferramentas da pesquisa → Cenários de comparabilidade** usa a mesma função de regeneração da CLI. Informe o JSON da execução e opcionalmente a política externa; confira a política e a saída antes de executar. Na **Central de Exportação**, escolha a base analítica, arquivo da execução, política e variáveis. Trocar filtros invalida a exportação preparada. Resultados A e B devem permanecer em arquivos separados. A tela não lança downloads nem promove painéis.
 
-Para cobertura, dicionário e restrições, escolha **Base documentada (Excel)** na Central de Exportação e informe a configuração de compartilhamento da entrega. É possível consultar cada tabela e gerar uma nova saída, sem sobrescrever um Excel existente. A CLI equivalente é `python -m marketdata.exporting.documented compartilhamento_config.json --output nova_consulta.xlsx`. Ambos usam `export_documented`. O extrator genérico continua independente dessas configurações de pesquisa.
+Para cobertura, dicionário e restrições, escolha **Base documentada (Excel)** na página **Exportação de dados** (Ferramentas da pesquisa) e informe a configuração de compartilhamento da entrega. É possível consultar cada tabela e gerar uma nova saída, sem sobrescrever um Excel existente. A CLI equivalente é `python -m marketdata.exporting.documented compartilhamento_config.json --output nova_consulta.xlsx`. Ambos usam `export_documented`. O extrator genérico continua independente dessas configurações de pesquisa.
 
 ## Importação de medidas divulgadas
 

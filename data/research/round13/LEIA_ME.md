@@ -1,1 +1,0 @@
-ITR 2026 (dados abertos CVM, baixado em 02/10/2026, sha256 8d055a5ab316a47dba67d306ab4742b643810b14beb783192c3ed5edb329c23b) tratado com o parser, a identidade histórica e o AccountingTreatment do round5; somente as 277 companhias do painel. Gerado por data/audits/v10f_20261002/preparar_2026.py. Não substitui o round5.

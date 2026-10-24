@@ -1,4 +1,0 @@
-company_id,ticker,isin,share_class,valid_from,valid_to,left_censored,provider_symbol,predecessor_ticker,issuer_name
-BR_CVM_015423,ATOM3,BRATOMACNOR1,ON,2017-03-23,2024-12-18,false,ATOM3.SA,,ATOMPAR
-BR_CVM_015423,FICT3,BRFICTACNOR3,ON,2024-12-19,,false,FICT3.SA,,FICTORALIMEN
-BR_CVM_015423,INET3,BRINETACNOR3,ON,2011-01-03,2014-08-29,true,INET3.SA,,INEPAR TEL

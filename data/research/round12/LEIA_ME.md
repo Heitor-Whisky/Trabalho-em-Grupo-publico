@@ -1,1 +1,0 @@
-DFP 2010 (dados abertos CVM, sha256 c6a9c95c2510e8a71bb583084492e9c52c3f423a3be56f1c5d2dd4f6960677ff) tratado com o parser, a identidade histórica e o AccountingTreatment do round5; somente as 277 companhias do painel. Gerado por data/audits/v10b_20260930/preparar_2010.py. Não substitui o round5.

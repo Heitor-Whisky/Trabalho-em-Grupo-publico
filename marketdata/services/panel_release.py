@@ -268,6 +268,16 @@ def refresh_observation_metadata(base: pl.DataFrame, pit: Path):
     return refreshed, changed
 
 
+def release_guide(previous: list[dict], guide_cfg: dict | None, **counts) -> list[dict]:
+    """Reading guide of the release: the previous one without the subjects named in drop_subject_prefixes (the version-history
+    entries of earlier deliveries), with the new entry first."""
+    if not guide_cfg:
+        return previous
+    drop = tuple(guide_cfg.get("drop_subject_prefixes", []))
+    kept = [g for g in previous if not (drop and g["assunto"].startswith(drop))]
+    return [{"assunto": guide_cfg["assunto"], "orientacao": guide_cfg["orientacao"].format(**counts)}] + kept
+
+
 def compare_previous(old: pl.DataFrame, panel: pl.DataFrame, allowed: dict, allowed_columns: dict | None = None) -> pl.DataFrame:
     """Every column of the previous keys against the previous panel (exact; floats within 1e-9 relative), by company. ``allowed_columns``
     (v12) documents a change of a column in every company (e.g. the policy identifiers of a new policy version)."""
@@ -427,10 +437,8 @@ def deliver(config_path) -> dict:
             raise ValueError(f"suplemento do dicionário com variável repetida: {repeated[:5]}")
         dictionary = pl.concat([dictionary, supplement])
     save(out, "dicionario", dictionary)
-    guide = json.loads((previous_dir / "orientacoes.json").read_text(encoding="utf8"))
-    if cfg.get("guide"):
-        guide[:0] = [{"assunto": cfg["guide"]["assunto"], "orientacao": cfg["guide"]["orientacao"].format(
-            new_rows=added.height, rows=panel.height, companies=panel["company_id"].n_unique())}]
+    guide = release_guide(json.loads((previous_dir / "orientacoes.json").read_text(encoding="utf8")), cfg.get("guide"),
+                          new_rows=added.height, rows=panel.height, companies=panel["company_id"].n_unique())
     (out / "orientacoes.json").write_text(json.dumps(guide, ensure_ascii=False, indent=2), encoding="utf8")
     export = json.loads((previous_dir / "exportacao_documentada.json").read_text(encoding="utf8"))
     export["workbook"] = cfg["workbook"]

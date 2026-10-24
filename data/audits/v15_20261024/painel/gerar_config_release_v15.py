@@ -80,7 +80,7 @@ def main():
         "labels": {"previous": "v14_1", "current": "v15", "previous_text": "v14.1", "current_text": "v15", "new_group": "nova_v12", "previous_group": "428_v14_1"},
         "workbook": "../../../PAINEL_FUNDAMENTOS_MESTRADO_v15.xlsx",
         "companies_sheet": "empresas_v15.parquet",
-        "guide": {"assunto": "O que muda na v15",
+        "guide": {"assunto": "Painel v15", "drop_subject_prefixes": ["O que muda na ", "O que mudou nesta entrega"],
                   "orientacao": ("Painel v15 (plano de 24/10/2026): as versões anteriores dos ITR/DFP reapresentados, baixadas do RAD da CVM, "
                                  "entram com a data de entrega de cada versão (o lucro, a receita e os demais operandos passam a ser conhecidos "
                                  "na data em que foram publicados, e não só na reapresentação); DFP 2026 dos exercícios não civis; PL mantido "

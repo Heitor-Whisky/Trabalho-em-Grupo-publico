@@ -1,3 +1,0 @@
-company_id,empresa,documento,reference_date,formation_date,included_main,revenue_ytd_same_doc,revenue_ytd_same_doc_prior_year,revenue_growth_pct,revenue_growth_months,revenue_growth_comparative_months,revenue_growth_expected_months,revenue_growth_period_irregular,revenue_growth_prior_base_assets_pct,revenue_growth_small_base,meses_comparativo_proposto,irregular_proposto
-BR_CVM_020451,RNI NEGÓCIOS IMOBILIÁRIOS S.A.,BR_CVM_020451|DFP|2018-12-31|1|81209,2018-12-31,2019-03-31,true,182606000.0,289715000.0,-36.97047098010113,12.0,1.0,12.0,true,291.74824212406963,false,12,false
-BR_CVM_014664,SCHULZ S.A.,BR_CVM_014664|DFP|2019-12-31|1|91218,2019-12-31,2020-03-31,true,1060404000.0,946587000.0,12.023934408564664,12.0,11.0,12.0,true,73.90308122410978,false,12,false

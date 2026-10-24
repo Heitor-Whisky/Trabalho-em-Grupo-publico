@@ -8,7 +8,7 @@
 python -m marketdata audit-continuity configuracao.json nova_pasta_de_saida
 ```
 
-Na interface, abra **Ferramentas → Cenários de comparabilidade → Continuidade dos fundamentos**. Informe o JSON e a pasta de saída. **Conferir e exportar continuidade** usa exatamente `run_configured`, também chamado pela CLI. O resumo visível é uma prévia identificada; cada tabela completa pode ser baixada em Parquet/CSV. Alterar a configuração ou a pasta de saída invalida a prévia anterior.
+Na interface, abra **Ferramentas da pesquisa → Cenários de comparabilidade → Continuidade dos fundamentos**. Informe o JSON e a pasta de saída. **Conferir e exportar continuidade** usa exatamente `run_configured`, também chamado pela CLI. O resumo visível é uma prévia identificada; cada tabela completa pode ser baixada em Parquet/CSV. Alterar a configuração ou a pasta de saída invalida a prévia anterior.
 
 Exemplo de configuração, independente da seleção do mestrado:
 

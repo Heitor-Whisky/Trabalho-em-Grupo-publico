@@ -1,2 +1,0 @@
-company_id,ticker,isin,share_class,valid_from,valid_to,left_censored,provider_symbol,predecessor_ticker,issuer_name,instrument_id
-BR_CVM_015423,ATOM3,BRATOMACNOR1,ON,2017-03-23,2024-12-18,false,ATOM3.SA,,ATOMPAR,8a312f056f166da8a856df6277b6d39ea712c3266f81fc84a0a46695276679f7

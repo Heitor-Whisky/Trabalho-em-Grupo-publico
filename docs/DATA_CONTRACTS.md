@@ -47,7 +47,7 @@ Sem valor direto, existem a soma dos quatro trimestres consecutivos compatíveis
 
 ### Compatibilidade comportamental da API trimestral
 
-AUD-01 preservou a assinatura de `select_periods`, mas mudou seu comportamento: diferenças antes numéricas podem retornar `selected_value`/`value_quarter` nulos quando falta evidência positiva. Isso é uma mudança incompatível para consumidores que presumiam resultado numérico sempre que havia dois acumulados. A documentação anterior deste contrato que negava a existência da rota TTM acumulada estava desatualizada; foi corrigida sem mudar a política.
+`select_periods` pode retornar `selected_value`/`value_quarter` nulos quando falta evidência positiva, mesmo havendo dois acumulados: um consumidor não deve presumir resultado numérico nesse caso.
 
 `GoldPipeline.build_quarterly_financials`, API pública, `FinancialService` e `ExportService` compartilham o seletor. Consuma o valor selecionado e o motivo, sem preencher nulos com o acumulado. Q1 reportado, trimestre diretamente reportado (inclusive zero/negativo), estoques e dados brutos continuam disponíveis independentemente de uma derivação restrita. `basis_history` pode fornecer contexto local, mas nunca evidência posterior ao corte. Não há política implícita de continuidade nem liberação por quantidade de anos.
 

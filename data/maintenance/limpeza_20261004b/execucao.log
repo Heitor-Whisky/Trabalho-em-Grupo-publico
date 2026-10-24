@@ -1,7 +1,0 @@
-manifestos das travas guardados: 27
-A_v10f_rodadas 32.367 GB
-B_test_runs_vazias 0.0 GB
-C_exportador_excel 0.121 GB
-D_travas_saidas 1.654 GB
-E_caches 0.092 GB
-{"simulacao": false, "grupos": ["A_v10f_rodadas", "B_test_runs_vazias", "C_exportador_excel", "D_travas_saidas", "E_caches"], "arquivos": 1819, "gb_por_grupo": {"A_v10f_rodadas": 32.367, "B_test_runs_vazias": 0.0, "C_exportador_excel": 0.121, "D_travas_saidas": 1.654, "E_caches": 0.092}, "gb_total": 34.234, "erros": 0, "links_encontrados": 0, "pastas_negadas": 0, "ficam_intactos": true}

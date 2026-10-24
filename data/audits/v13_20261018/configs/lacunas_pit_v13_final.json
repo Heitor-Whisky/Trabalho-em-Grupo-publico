@@ -1,5 +1,0 @@
-{
-  "partitions": "C:/motor_execucoes/v13_20261018/pit/reintegrado/partitions",
-  "documents": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v12_20261016\\documents_v12.parquet",
-  "baseline": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v12_20261016\\pit\\lacunas_final\\celulas.parquet"
-}

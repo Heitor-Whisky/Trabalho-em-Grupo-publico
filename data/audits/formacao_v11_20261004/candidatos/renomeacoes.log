@@ -1,6 +1,0 @@
-KRSA3 -> sem candidato
-TRAD3 -> [('isin', 'ECOM3.SA', 'Economatica S.A.')]
-CLSA3 -> sem candidato
-PORT3 -> sem candidato
-SRNA3 -> [('nome', '0P0001PY8U.SA', 'Enduro Serena FIM')]
-{"sem_serie_negociados_2025": 5, "sem_serie": ["KRSA3", "TRAD3", "CLSA3", "PORT3", "SRNA3"], "propostas": 5, "aceitas_por_isin": [{"old_ticker": "TRAD3", "candidate_symbol": "ECOM3.SA"}], "achados_por_nome": [{"old_ticker": "SRNA3", "candidate_symbol": "0P0001PY8U.SA", "candidate_name": "Enduro Serena FIM"}]}

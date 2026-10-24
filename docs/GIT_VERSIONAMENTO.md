@@ -1,9 +1,7 @@
 # Versionamento do projeto
 
 O Git registra o código produtivo, testes, dependências declaradas, exemplos,
-documentação e configurações selecionadas de reprodução. A consolidação de
-26/09/2026 registra o estado existente após as rodadas de desenvolvimento;
-não tenta atribuir retrospectivamente datas de commit às implementações.
+documentação e configurações selecionadas de reprodução.
 
 ## Dados preservados fora dos commits
 
@@ -15,12 +13,12 @@ Essa exclusão não apaga arquivos nem constitui uma cópia de segurança deles.
 
 Os manifestos dos painéis e o catálogo `ENTREGA_FINAL` identificam as entregas.
 Receitas de execução, evidências externas em configuração e relatórios
-selecionados podem ser incluídos explicitamente, mesmo sob `data/`.
+selecionados podem ser incluídos explicitamente, mesmo sob `data/` (`git add -f`).
 Os hashes nos manifestos permitem conferir as entradas locais correspondentes.
 
 Uma clonagem apenas do código permite instalar e utilizar o extrator genérico.
-Para reproduzir a pesquisa congelada são necessários também seus arquivos
-locais preservados e as configurações indicadas em cada relatório. Alguns
+Para reproduzir a pesquisa são necessários também seus arquivos locais
+preservados e as configurações indicadas em cada pasta de rodada. Alguns
 caminhos dessas receitas são próprios do ambiente original e precisam ser
 relocalizados em outra máquina, mantendo os hashes das entradas.
 

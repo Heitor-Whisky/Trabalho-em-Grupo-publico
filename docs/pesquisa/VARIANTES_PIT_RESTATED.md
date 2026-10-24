@@ -1,6 +1,6 @@
 # Variantes point-in-time e reapresentada
 
-O painel traz, para as mesmas 277 companhias e 14.106 observações, duas leituras dos mesmos documentos da CVM. Elas respondem a perguntas diferentes.
+O painel traz, para as mesmas companhias e observações, duas leituras dos mesmos documentos da CVM. Elas respondem a perguntas diferentes.
 
 | | Point-in-time (PIT) | Reapresentada (*as-restated*) |
 |---|---|---|
@@ -13,10 +13,11 @@ O painel traz, para as mesmas 277 companhias e 14.106 observações, duas leitur
 
 ## Uma versão por documento
 
-Os dados abertos da CVM guardam só a última versão de cada documento (DFP/ITR). Cerca de 17% dos documentos sobreviveram apenas como versão 2 ou posterior.
+Os dados abertos da CVM guardam só a última versão de cada documento (DFP/ITR). Parte dos documentos sobreviveu apenas como versão 2 ou posterior.
 
 - **No PIT:** "o que se sabia" é a versão sobrevivente, datada pelo seu recebimento, e não necessariamente a primeira divulgação. Valores recuperados num recebimento posterior ao corte aparecem marcados (`has_values_known_after_cutoff`, `knowledge_date_after_next_observation`).
 - **No reapresentado:** "o mais recente" é o mais recente sobrevivente. Uma reapresentação dentro do mesmo documento (versão 2 sobre versão 1) não aparece como diferença.
+- **Versões anteriores do RAD (v15):** a v15 acrescenta ao PIT as versões anteriores dos documentos reapresentados, baixadas do RAD da CVM (`data/research/rad_versoes_20261024`). Em cada corte, o PIT passa a usar a versão conhecida naquela data. A montagem só entra quando a versão sobrevivente baixada reproduz 100% dos dados abertos.
 
 ## Como o reapresentado escolhe a fonte
 
@@ -46,8 +47,10 @@ Por isso o painel oferece crescimentos que nunca misturam bases:
 
 ## Onde está cada coisa
 
-- **Painel PIT com colunas reapresentadas:** o painel vigente, `data/exports/v12_20261017/painel_fundamentos.parquet`, e a aba Painel do Excel v12 (removido na [limpeza de 19/10/2026](../../data/maintenance/limpeza_20261019/LEIA_ME.md)). Desde a v10d, as colunas `*_restated` são as mesmas; o painel reapresentado completo fica em `painel_reapresentado.parquet`, só em Parquet desde a v12.
-- **Painel reapresentado completo:** `painel_reapresentado.parquet`, com 2010 e trimestres publicados só como comparativos.
-- **Comparação célula a célula:** `pit_vs_reapresentado.parquet`, com `restated_available_from` e os documentos de origem; o resumo está na aba PIT x reapresentado.
-- **Implementação:** `vintage_mode = latest_known` em `marketdata/analytics/knowledge_quarters.py`, com `candidate_rank`, `pins` e `same_document`. A dispensa por reapresentação está em `comparability_policy.py`; as observações reapresentadas, em `services/quarterly_research.py` (`restated_observations`).
-- **Histórico de decisões:** [LEIA_ME da v10c](../historico/entregas_removidas/v10c_20261001/LEIA_ME_V10C.md) e [LEIA_ME da v10d](../historico/entregas_removidas/v10d_20261001/LEIA_ME_V10D.md).
+Os arquivos ficam na pasta do painel vigente, `data/exports/v14_1_20261019` (a v15 terá a mesma estrutura):
+
+- **Painel PIT com colunas reapresentadas:** `painel_fundamentos.parquet` e a aba Painel de `PAINEL_FUNDAMENTOS_MESTRADO_v14_1.xlsx`, na raiz.
+- **Painel reapresentado completo:** `painel_reapresentado.parquet`, só em Parquet, com 2010 e trimestres publicados só como comparativos.
+- **Comparação célula a célula:** `pit_vs_reapresentado.parquet`, com `restated_available_from` e os documentos de origem; o resumo está em `pit_vs_reapresentado_resumo.parquet` e na aba PIT x reapresentado do Excel.
+- **Corte do reapresentado:** `snapshot_cutoff` da configuração da rodada reapresentada (`data/audits/v15_20261024/configs/run_restated_v15.json`), 24/08/2026, o mesmo da rodada reapresentada que a v14.1 usa.
+- **Implementação:** `vintage_mode = latest_known` em `marketdata/analytics/knowledge_quarters.py`, com `candidate_rank`, `pins` e `same_document`. A dispensa por reapresentação está em `marketdata/analytics/comparability_policy.py`; as observações reapresentadas, em `marketdata/services/quarterly_research.py` (`restated_observations`).

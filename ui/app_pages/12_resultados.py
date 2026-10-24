@@ -46,7 +46,7 @@ if len(scenarios) >= 2:
     scenario = st.segmented_control("Amostra", list(scenarios), format_func=lambda s: scenarios[s]["label"], default="principal",
                                     required=True, key="res_scenario")
 base = scenarios[scenario]["base"] if scenario in scenarios else didactic_base()
-folders = estimation_folders(base, scenario)
+folders = estimation_folders(scenario)
 estimation = folders.get("Estimação")
 
 if base is None and not folders:

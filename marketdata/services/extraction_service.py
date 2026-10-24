@@ -246,7 +246,7 @@ class ExtractionService:
         run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ") + "-" + uuid4().hex[:8]
         path = self.workspace / "snapshots" / query_id / run_id
         path.mkdir(parents=True, exist_ok=False)
-        manifest = {"schema_version": 1, "program_version": version("marketdata"), "query_id": query_id,
+        manifest = {"schema_version": 1, "program_version": version("marketdata-mestrado"), "query_id": query_id,
             "run_id": run_id, "obtained_at": datetime.now(timezone.utc).isoformat(), "query": query,
             "diagnostics": diagnostics, "counts": {k: v.height for k, v in tables.items()}, "table_hashes": {}}
         modules = [Path(__file__), Path(__file__).parent.parent / "sources" / "yahoo.py",

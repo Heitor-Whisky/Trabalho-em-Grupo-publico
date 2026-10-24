@@ -1,6 +1,6 @@
 # Consistência de contas e correções documentadas
 
-Abra **Extração → Consistência das contas**. Carregue uma exportação Parquet de contas CVM e, opcionalmente, regras documentadas JSON e indicadores com `canonical_components`. Não é necessária a planilha da pesquisa. A tela e a CLI usam `AccountingControls`.
+Abra **Extrator de dados → Consistência das contas CVM**. Carregue uma exportação Parquet de contas CVM e, opcionalmente, regras documentadas JSON e indicadores com `canonical_components`. Não é necessária a planilha da pesquisa. A tela e a CLI usam `AccountingControls`.
 
 ```powershell
 python -m marketdata.services.accounting_controls contas.parquet saida_controles --mode all
