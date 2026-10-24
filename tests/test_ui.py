@@ -194,3 +194,18 @@ def test_app_runs_without_the_streamlit_server():
     it must not raise there, or the process pools of later tests break (BrokenProcessPool)."""
     import runpy
     runpy.run_path(str(ROOT / "ui/app.py"), run_name="__mp_main__")
+
+
+def test_folder_picker_lists_snapshot_folders(tmp_path, monkeypatch):
+    """Snapshot local and Liquidez e eventos list the folders that contain the marker file (parent=True, kind='dir')."""
+    run = tmp_path / "data/extractions/snapshots/q1/r1"
+    run.mkdir(parents=True)
+    (run / "manifest.json").write_text("{}", encoding="utf-8")
+    monkeypatch.setenv("MARKETDATA_PROJECT_ROOT", str(tmp_path))
+    script = ("from ui.components.pickers import path_picker\n"
+              "path_picker('Snapshot', ['data/extractions/snapshots/*/*/manifest.json'], key='p', text_key='t', kind='dir', parent=True)")
+    at = AppTest.from_string(script).run(timeout=30)
+    assert not at.exception, [e.message for e in at.exception]
+    assert at.selectbox(key="p").options == ["data/extractions/snapshots/q1/r1"]
+    at.text_input(key="t").set_value("outro").run(timeout=30)
+    assert not at.exception

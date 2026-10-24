@@ -8,8 +8,8 @@ maxUploadSize = 2048
 gatherUsageStats = false
 
 [client]
-# sem o botão Deploy: a interface é local
-toolbarMode = "minimal"
+# sem o botão Deploy (a interface é local); o menu ⋮ mantém as configurações de tema e a limpeza do cache
+toolbarMode = "viewer"
 
 [theme]
 font = "sans-serif"

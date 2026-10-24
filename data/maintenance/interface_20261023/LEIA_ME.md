@@ -29,7 +29,7 @@ Comprovadas nas capturas e corrigidas na fase 6:
 1. **Abrir uma página por endereço direto (ou F5) numa sessão nova rodava a página sozinha.** O menu mostrava os nomes dos arquivos e o layout ficava estreito, sem `app.py`. O defeito era anterior ao redesenho: a pasta `ui/pages/` ativa a descoberta antiga de páginas do Streamlit. A pasta passou a `ui/app_pages/`; um teste impede que `ui/pages/` volte.
 2. **"R$ 21,83 a R$ 40,10" virava fórmula matemática** no cartão de faixa de preço (dois `$` no Markdown do `st.metric`). Os cartões agora escapam o `$`.
 3. **A suíte completa falhava em `test_reintegration_resumes_only_signed_partitions` (BrokenProcessPool)** desde a fase 1. Depois de um `AppTest` de `ui/app.py`, o Streamlit deixa esse arquivo como `__main__`, e o `multiprocessing` (spawn) o reexecuta em cada processo-filho, fora do servidor; ali `Page.url_path` não existe, e o `app.py` novo levantava exceção. O mapa das páginas passou a usar o título; um teste roda `app.py` sem o servidor.
-4. Rótulos e valores cortados nos cartões; menu recolhido ("View 5 more") e nome do grupo do extrator cortado; botão Deploy; caminhos absolutos longos; "38.1 MB" com ponto decimal; cabeçalho "(Milhões (R$ mi))" duplicado; eixo do gráfico de contas tratando anos como números; meses em inglês no candlestick.
+4. Rótulos e valores cortados nos cartões; menu recolhido ("View 5 more") e nome do grupo do extrator cortado; botão Deploy (a barra fica no modo `viewer`: o menu ⋮ mantém a escolha do tema e a limpeza do cache); caminhos absolutos longos; "38.1 MB" com ponto decimal; cabeçalho "(Milhões (R$ mi))" duplicado; eixo do gráfico de contas tratando anos como números; meses em inglês no candlestick.
 
 ## Validação
 
