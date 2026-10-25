@@ -12,6 +12,8 @@ Parte da configuração do release v14.1 (data/audits/v14_1_20261019/painel/rele
 - allowed_new_keys: as observações novas de companhias que não são novas no universo, cada uma com a causa lida do documento da
   observação (só DFP 2026 de exercício não civil, A7; outra causa faz o script falhar);
 - allowed_columns: as colunas de identificação da política de comparabilidade (versão B v15) e do dicionário;
+- quality_gate.scale_explanations: escala/explicacao_escala_suspeita_v15.csv (escala/explicar_escala_v15.py, gerado sobre uma
+  tentativa do release, que grava a lista de escala suspeita mesmo quando o portão para);
 - aba Empresas: empresas_v14_1.parquet copiada como empresas_v15.parquet.
 """
 import json
@@ -112,6 +114,7 @@ def main():
                                  "observações, {companies} companhias.")},
         "allowed_columns": POLICY_COLUMNS,
         "quality_gate": {**cfg["quality_gate"], **{k: at141(v) for k, v in cfg["quality_gate"].items() if isinstance(v, str)},
+                         "scale_explanations": rel(V15 / "escala/explicacao_escala_suspeita_v15.csv"),
                          "controls": rel(V15 / "account_controls_reviewed_v10.parquet"),
                          "accounts": rel(V15 / "current_candidate_accounts_v15.parquet")}})
     target = ROOT / "data/exports/v15_20261024"
