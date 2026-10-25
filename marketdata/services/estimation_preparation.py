@@ -505,7 +505,10 @@ def prepare_frame(panel, metadata, cfg):
         if cfg.get('revenue_growth_period') and col=='revenue_ttm':continue  # replaced by revenue_growth_small_base
         d[col+'_small_warning']=d[col].gt(0)&(d[col]/d.assets).lt(cfg.get('small_denominator_assets_fraction',.001))
     validprices=(_finite(d.entry_adjusted_close)&d.entry_adjusted_close.gt(0)&_finite(d.exit_adjusted_close)&d.exit_adjusted_close.gt(0))
-    validtimes=d.entry_date.gt(d.signal_date)&d.exit_date.ge(d.target_date)&d.target_date.gt(d.entry_date)
+    # v15 endpoint roll (B2): an exit without a trade moved back to the last traded session (the formation bounds the move) may fall
+    # before the target session; it must still come after the entry
+    rolled=pd.to_numeric(d[f'exit_roll_sessions_{h}m'],errors='coerce').fillna(0).gt(0) if f'exit_roll_sessions_{h}m' in d else pd.Series(False,index=d.index)
+    validtimes=d.entry_date.gt(d.signal_date)&(d.exit_date.ge(d.target_date)|rolled&d.exit_date.gt(d.entry_date))&d.target_date.gt(d.entry_date)
     if cfg.get('horizon_mode','calendar_months')=='next_formation_date':
         validtimes &= d.target_date.eq(_date(d.next_formation_date))  # contiguous calendar quarters
     else:

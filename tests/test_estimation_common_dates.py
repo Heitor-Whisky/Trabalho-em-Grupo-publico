@@ -249,6 +249,20 @@ def test_return_timing_reads_the_window_exit_from_exits_that_did_not_roll():
     with pytest.raises(ValueError, match="recuada"):
         prepare_frame(d, m, config(return_timing_columns=True))
 
+
+def test_exit_rolled_back_before_the_target_is_a_valid_window():
+    d, m = rows_and_metadata()
+    d["exit_roll_sessions_3m"] = 0
+    row = d.index[0]
+    base = prepare_frame(d, m, config())[0].set_index(["company_id", "signal_date"]).primary_exclusion
+    d.loc[row, "exit_3m"] = d.loc[row, "target_3m"] - pd.Timedelta(days=1)  # B2: exit moved back one session
+    key = (d.loc[row, "company_id"], pd.Timestamp(d.loc[row, "formation_date"]))
+    unrolled = prepare_frame(d, m, config())[0].set_index(["company_id", "signal_date"]).primary_exclusion
+    assert unrolled.loc[key] == "invalid_prices_or_dates"  # without the roll mark, an exit before the target is invalid
+    d.loc[row, "exit_roll_sessions_3m"] = 1
+    rolled = prepare_frame(d, m, config())[0].set_index(["company_id", "signal_date"]).primary_exclusion
+    assert rolled.loc[key] == base.loc[key]
+
 def test_company_periods_restrict_rows_to_the_reliable_period():
     d, m = rows_and_metadata()
     period = [dict(company_id="A", start="2022-06-30", end="2023-01-06")]
