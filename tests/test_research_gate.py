@@ -76,6 +76,15 @@ def test_each_broken_rule_fails(tmp_path):
     assert result["situacao"] == FAIL
 
 
+
+def test_an_exit_moved_back_by_the_endpoint_roll_needs_its_mark(tmp_path):
+    b = _base()
+    b.loc[1, "exit_date"] = pd.Timestamp("2020-09-29")  # one session before the target
+    (tmp_path / "sem_marca").mkdir(); (tmp_path / "com_marca").mkdir()
+    assert _situations(run(base=_delivery(tmp_path / "sem_marca", base=b)))["datas"] == FAIL
+    b["exit_roll_sessions"] = [0, 1, 0, 0]  # v15 B2: the exit moved back to the last traded session
+    assert _situations(run(base=_delivery(tmp_path / "com_marca", base=b)))["datas"] == OK
+
 def test_scale_rows_and_scale_in_the_base(tmp_path):
     panel = pl.DataFrame({"company_id": ["A"] * 5 + ["B"] * 3, "reference_date": ["2019-12-31", "2020-03-31", "2020-06-30", "2020-09-30", "2020-12-31", "2019-12-31", "2020-03-31", "2020-06-30"],
                           "document_type": ["DFP", "ITR", "ITR", "ITR", "DFP", "DFP", "ITR", "ITR"],

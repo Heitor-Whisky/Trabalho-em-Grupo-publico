@@ -4,7 +4,7 @@ Each check returns a situation: ``ok``, ``alerta`` (to be read; never blocks) or
 
 Base (folder of prepare-estimation, with config_used.json):
 - chaves: one row per company and signal quarter (base_principal) and per numeric firm and period (base_gretl);
-- datas: reference < signal < entry < target <= exit;
+- datas: reference < signal < entry < target <= exit (an exit moved back by the v15 endpoint roll, exit_roll_sessions > 0, only after the entry);
 - sobreposicao_estrita: no return window of a company starts before the previous one ends (sharing the endpoint is allowed);
 - indicadores_recalculados: each configured regressor recomputed from its components (same transform as the preparation);
 - limiares: presence, liquidity coverage and statement age within the configured limits;
@@ -169,7 +169,8 @@ def base_checks(folder: Path, panel: Optional[pl.DataFrame] = None, ff3_daily: O
     # dates
     ref, sig = _date(base.reference_date), _date(base.signal_date)
     entry, target, exit_ = _date(base.entry_date), _date(base.target_date), _date(base.exit_date)
-    wrong = ~((ref < sig) & (sig < entry) & (entry < target) & (target <= exit_))
+    rolled = base.exit_roll_sessions.fillna(0).gt(0) if "exit_roll_sessions" in base else pd.Series(False, index=base.index)
+    wrong = ~((ref < sig) & (sig < entry) & (entry < target) & ((target <= exit_) | (rolled & (entry < exit_))))
     out.append(_check("datas", FAIL if wrong.any() else OK, "Referência < sinal < entrada < alvo <= saída", linhas_fora_de_ordem=int(wrong.sum())))
     # strict overlap of the return windows
     w = base.assign(_entry=entry, _exit=exit_).sort_values(["company_id", "_entry"])

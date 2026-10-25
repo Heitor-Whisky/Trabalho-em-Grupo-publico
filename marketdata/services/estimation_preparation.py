@@ -144,7 +144,7 @@ GRETL_NAMES = {'janela_apos_cancelamento_registro':'janela_apos_cancel','return_
                'revenue_current_zero':'revenue_zero','same_statement_as_previous_date':'same_statement',
                'quebra_comparabilidade':'comp_break','quebra_comparabilidade_crescimento':'comp_break_growth',
                'quebra_comparabilidade_nivel':'comp_break_level','company_rows_main':'n_firm_main','company_rows_common':'n_firm_common',
-               'statement_fallback_used':'stmt_fallback'}
+               'statement_fallback_used':'stmt_fallback','entry_roll_sessions':'entry_roll','exit_roll_sessions':'exit_roll'}
 COMPARABILITY_COLUMNS=['quebra_comparabilidade_crescimento','quebra_comparabilidade_nivel']
 NEW_DICTIONARY = {
  'return_known_date':('Data em que o retorno da janela fica conhecido (saída)','data','Na janela expansiva, a data t só usa linhas com return_known_date ≤ formation_date(t).'),
@@ -172,6 +172,8 @@ NEW_DICTIONARY = {
  'company_rows_main':('Linhas da companhia na amostra principal','contagem','Contada na amostra final inteira: informação ex post, só para os cenários de mínimo de observações.'),
  'company_rows_common':('Linhas da companhia na amostra comum','contagem','Idem, contada na amostra comum.'),
  'statement_fallback_used':('Observação formada com a demonstração anterior (regra de fallback)','booleano','Só nos cenários R1/R2.'),
+ 'entry_roll_sessions':('Pregões que a entrada avançou até o primeiro negócio (rolagem das pontas, B2 da v15)','inteiro','0 quando a entrada está no pregão exato; no máximo 3. Marca da regra, sem mudar o retorno.'),
+ 'exit_roll_sessions':('Pregões que a saída recuou até o último negócio (rolagem das pontas, B2 da v15)','inteiro','0 quando a saída está no pregão exato; no máximo 3. Com saída recuada, exit_date fica antes de target_date.'),
  'setor_fca_na_data':('Setor de atividade declarado no FCA vigente na data de formação','categoria','Último FCA recebido pela CVM até a data (dados abertos fca_cia_aberta); nulo sem FCA até a data. sector continua o setor do cadastro atual.'),
  'macrossetor_fca_na_data':('Macrossetor do setor do FCA vigente na data de formação','categoria','Mesmo agrupamento de macro_sector (sector_groups), com as holdings de um setor no macrossetor do setor; para efeitos de setor sem informação posterior à data.'),
  'provento_repetido_estado':('Estado do teste de provento repetido da v9 na janela','categoria','nao_se_aplica: retorno fora da série B3 (o teste só vale para ela); sem_repeticao: janela testada na v9 sem repetição; codigo_duplo, inconclusivo, repeticao ou parcelas: classe encontrada; nao_testado: janela da série B3 posterior à v9, sem o teste.'),
@@ -1268,6 +1270,9 @@ def execute(config_path):
         if vc is not None:p,m=apply_value_corrections(p,m,vc)
         return p,m
     if f"return_suspension_{cfg['horizon_months']}m" in panel:new_columns+=[f"return_suspension_{cfg['horizon_months']}m"]
+    for c in ('entry_roll_sessions','exit_roll_sessions'):  # v15 endpoint roll (B2): the mark of the rule in the base
+        if f"{c}_{cfg['horizon_months']}m" in panel:
+            panel[c]=pd.to_numeric(panel[f"{c}_{cfg['horizon_months']}m"],errors='coerce').fillna(0).astype('int64');new_columns+=[c]
     fallback=cfg.get('statement_fallback');previous=None
     if fallback:
         previous=pl.read_parquet(inputs['fallback_panel']).to_pandas()
