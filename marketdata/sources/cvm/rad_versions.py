@@ -177,22 +177,35 @@ def _date(text: Optional[str]) -> Optional[str]:
     return text[:10] if text and not text.startswith("0001-") else None
 
 
+def _xml(data: bytes) -> ET.Element:
+    """Parse an XML member of a package. Some packages carry characters XML 1.0 forbids, as character references (&#x1F; inside an
+    account description) or raw control bytes; when the parse fails, they are removed and the parse is retried. Values never hold them."""
+    try:
+        return ET.fromstring(data)
+    except ET.ParseError:
+        def forbidden(m):
+            cp = int(m.group(1)[1:], 16) if m.group(1)[:1] in (b"x", b"X") else int(m.group(1))
+            return b"" if not (cp in (0x9, 0xA, 0xD) or 0x20 <= cp <= 0xD7FF or 0xE000 <= cp <= 0xFFFD or 0x10000 <= cp <= 0x10FFFF) else m.group(0)
+        cleaned = re.sub(rb"[\x00-\x08\x0b\x0c\x0e-\x1f]", b"", re.sub(rb"&#(x[0-9a-fA-F]+|[0-9]+);", forbidden, data))
+        return ET.fromstring(cleaned)
+
+
 def parse_package(reduced: bytes) -> dict:
     """Accounts of a reduced package: {"scale", "periods", "rows", "conflicts"}; one row per account and window."""
     z = zipfile.ZipFile(io.BytesIO(reduced))
     new = _statements_xml(z.namelist())
     if new:
         return _combine(*_parse_new(z.read(new[0])))
-    form = ET.fromstring(z.read(next(n for n in z.namelist() if n.startswith("FormularioDemonstracaoFinanceira"))))
+    form = _xml(z.read(next(n for n in z.namelist() if n.startswith("FormularioDemonstracaoFinanceira"))))
     scale = SCALE.get((form.findtext(".//CodigoEscalaMoeda") or "").strip())
     if scale is None:
         raise ValueError("Escala da moeda desconhecida no formulário")
     periods = {}
-    for p in ET.fromstring(z.read("PeriodoDemonstracaoFinanceira.xml")):
+    for p in _xml(z.read("PeriodoDemonstracaoFinanceira.xml")):
         number = int(p.findtext("NumeroIdentificacaoPeriodo"))
         periods[number] = (_date(p.findtext("DataInicioPeriodo")), _date(p.findtext("DataFimPeriodo")))
     raw = []
-    for item in ET.fromstring(z.read("InfoFinaDFin.xml")):
+    for item in _xml(z.read("InfoFinaDFin.xml")):
         plan = item.find("PlanoConta")
         statement = STATEMENT.get((plan.findtext("VersaoPlanoConta/CodigoTipoDemonstracaoFinanceira") or "").strip())
         scope = (plan.findtext("VersaoPlanoConta/CodigoTipoInformacaoFinanceira") or "").strip()
@@ -253,7 +266,7 @@ def _parse_new(content: bytes) -> tuple[list[dict], str, dict]:
     """Layout from 2024 on: one XML with DadosDFP / DadosITR (dates, scale) and the statements of each scope (Formulario/DfIndividuais,
     Formulario/DfConsolidadas), each account with named value columns. The DFP's third year (AntepenultimoExercicio) is not a window
     of the document in the open data and stays out, as do DMPL and columns not mapped below."""
-    root = ET.fromstring(content)
+    root = _xml(content)
     head, kind = root.find("DadosDFP"), "DFP"
     if head is None:
         head, kind = root.find("DadosITR"), "ITR"

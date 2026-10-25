@@ -14,7 +14,7 @@ def zip_bytes(files):
     return out.getvalue()
 
 
-def legacy_delivery():
+def legacy_delivery(revenue_name="Receita"):
     """ENET layout: a delivery zip whose .dfp is itself a zip of XML files. Periods 1-3 (last, prior, third year)."""
     periods = "".join(f"<PeriodoDemonstracaoFinanceira><NumeroIdentificacaoPeriodo>{k}</NumeroIdentificacaoPeriodo>"
                       f"<DataInicioPeriodo>{y}-01-01T00:00:00</DataInicioPeriodo><DataFimPeriodo>{y}-12-31T00:00:00</DataFimPeriodo>"
@@ -27,7 +27,7 @@ def legacy_delivery():
                 f"<CodigoTipoInformacaoFinanceira>{scope}</CodigoTipoInformacaoFinanceira></VersaoPlanoConta></PlanoConta>"
                 f"<DescricaoConta1>{name}</DescricaoConta1>{cells}</InfoFinaDFin>")
 
-    accounts = (item("4", "2", "3.01", "Receita", ["100.0000000000", "90.0000000000", "80.0000000000"])
+    accounts = (item("4", "2", "3.01", revenue_name, ["100.0000000000", "90.0000000000", "80.0000000000"])
                 + item("2", "2", "1", "Ativo Total", ["500", "450", "0"])
                 + item("8", "2", "5.01", "DMPL", ["1", "1", "1"]))  # DMPL stays out
     inner = zip_bytes({"InfoFinaDFin.xml": f"<ArrayOfInfoFinaDFin>{accounts}</ArrayOfInfoFinaDFin>",
@@ -94,6 +94,13 @@ def test_legacy_package_is_reduced_deterministically_and_parsed_by_period():
     assert ("BPA", "1", None, "2013-12-31") not in w  # a column with only zeros in the statement is a period it does not use
     assert not any(r["statement_type"] == "DMPL" or r["account_code"] == "5.01" for r in parsed["rows"])
 
+
+def test_character_forbidden_by_xml_in_a_description_is_dropped_and_values_kept():
+    # package 51434: "Investimento em controladas - DEB &#x1F;- Pequenas Centrais Hidrelétricas" (a reference XML 1.0 forbids)
+    parsed = rv.parse_package(rv.reduce_package(legacy_delivery("Receita &#x1F;- bruta")))
+    rows = [r for r in parsed["rows"] if r["account_code"] == "3.01"]
+    assert {r["account_name"] for r in rows} == {"Receita - bruta"}
+    assert by_window(parsed)[("DRE", "3.01", "2015-01-01", "2015-12-31")] == Decimal("100")
 
 def test_new_layout_maps_named_columns_to_windows_and_drops_attachments():
     reduced = rv.reduce_package(new_itr_delivery())
