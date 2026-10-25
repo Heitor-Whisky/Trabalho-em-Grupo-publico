@@ -267,6 +267,8 @@ revenue_growth_correction,Correção aplicada ao crescimento da receita,"",texto
 same_statement_as_previous_date,Mesma demonstração da data de formação anterior,"",booleano,A companhia não divulgou demonstração nova no trimestre; os indicadores se repetem.,same_statement
 value_corrections,Correções documentadas de valor do painel (variável:motivo),"",texto,Só NA com motivo e evidência (inputs.value_corrections); nenhum valor é imputado.,""
 return_suspension_3m,Alerta da janela de retorno (tabela inputs.window_alerts),"",categoria,"",""
+entry_roll_sessions,"Pregões que a entrada avançou até o primeiro negócio (rolagem das pontas, B2 da v15)","",inteiro,"0 quando a entrada está no pregão exato; no máximo 3. Marca da regra, sem mudar o retorno.",entry_roll
+exit_roll_sessions,"Pregões que a saída recuou até o último negócio (rolagem das pontas, B2 da v15)","",inteiro,"0 quando a saída está no pregão exato; no máximo 3. Com saída recuada, exit_date fica antes de target_date.",exit_roll
 company_rows_common,Linhas da companhia na amostra comum,"",contagem,"Idem, contada na amostra comum.",n_firm_common
 escala_suspeita,Ativo total da demonstração mais de 200 vezes acima ou abaixo da mediana da companhia no painel (erro de escala de cerca de 1000x),"",booleano,Marca de qualidade; não exclui. Cenário sem_escala_suspeita. Regra do portão de qualidade sobre o painel de fundamentos v11.2 (70 linhas de 21 empresas); nenhuma está na amostra principal: fica como trava.,scale_alert
 preco_abaixo_1,Fechamento bruto de entrada abaixo de R$ 1 (papel de centavos),"",booleano,"Marca de qualidade; não exclui. Cenário sem_preco_abaixo_1. Preço do primeiro pregão da janela, já posterior à formação; o tique mínimo pesa no retorno.",price_lt_1

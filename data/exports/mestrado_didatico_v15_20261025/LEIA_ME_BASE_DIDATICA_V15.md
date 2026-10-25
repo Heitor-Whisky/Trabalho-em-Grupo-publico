@@ -19,23 +19,23 @@ Continuam como antes:
 
 | Amostra | v14.1 | **v15 (principal)** |
 |---|---:|---:|
-| Modelo básico (linhas / companhias) | 11.124 / 346 | **11.646 / 348** |
-| Modelo ampliado, amostra comum | 10.891 | **11.382** |
-| Conjunto mercado | 9.002 | **9.398** |
+| Modelo básico (linhas / companhias) | 11.124 / 346 | **11.720 / 351** |
+| Modelo ampliado, amostra comum | 10.891 | **11.453** |
+| Conjunto mercado | 9.002 | **9.438** |
 | Primeira formação | 30/06/2011 | 30/06/2011 |
 | Painel contábil (observações / companhias) | 19.211 / 428 | 19.217 / 428 |
 | Lacunas internas do painel | 28.304 | 28.627 (todas com causa) |
 
-**Mudanças contra a v14.1** ([trava_v15.json](../../audits/didatico_v15_20261025/trava_v15.json), [linhas](../../audits/didatico_v15_20261025/trava_v15_linhas.csv)): entram 539 linhas e saem 17. Cada linha traz a primeira exclusão na entrega em que não está.
+**Mudanças contra a v14.1** ([trava_v15.json](../../audits/didatico_v15_20261025/trava_v15.json), [linhas](../../audits/didatico_v15_20261025/trava_v15_linhas.csv)): entram 613 linhas e saem 17. Cada linha traz a primeira exclusão na entrega em que não está.
 
 | Entram (causa da exclusão na v14.1) | Linhas |
 |---|---:|
 | Regressora não conhecida no sinal (`feature_not_known_at_signal`) | 196 |
-| Demonstração defasada (`sem_demonstracao`) | 149 |
-| Liquidez abaixo do limiar | 69 |
-| Ponta da janela sem negócio | 54 |
+| Demonstração defasada (`sem_demonstracao`) | 152 |
+| Ponta da janela sem negócio (recuperada pela rolagem B2) | 118 |
+| Liquidez abaixo do limiar | 70 |
 | Regressora ausente ou inválida | 40 |
-| Instrumento ou retorno indisponível | 25 |
+| Instrumento ou retorno indisponível | 31 |
 | Lacuna interna numa regressora | 6 |
 
 | Saem (causa da exclusão na v15) | Linhas |
@@ -55,7 +55,7 @@ As saídas vêm do PIT com as versões originais. Quando uma versão conhecida n
 2. **Regras mal aplicadas corrigidas (A).** Momento na borda da janela e no corte final, beta da PCAR3 pela PCAR4, rótulos de causa das lacunas, antecessoras no detector de lacunas e a DFP 2026, que faltava.
 3. **Regras revistas (B), adotadas por decisão do pesquisador:**
    - B1: a presença de liquidez é medida pelos negócios da B3;
-   - B2: a ponta sem negócio rola até 3 pregões, com a coluna `entry/exit_roll_sessions_3m` na formação;
+   - B2: a ponta sem negócio rola até 3 pregões (a entrada para a frente, a saída para trás), com as marcas `entry_roll_sessions` (64 linhas) e `exit_roll_sessions` (74) na base; com a saída recuada, `exit_date` fica antes de `target_date`;
    - B4: o PL é mantido quando fecha com as subcontas;
    - B6: sucessões documentadas no beta e na liquidez;
    - B7: momento encadeado entre segmentos de ajuste documentados;
@@ -70,9 +70,9 @@ As marcas da v14.1 continuam, recalculadas sobre a formação v15. A marca nova 
 
 | Marca | v14.1 | v15 |
 |---|---:|---:|
-| `liquidez_flexivel` | 412 | 524 |
+| `liquidez_flexivel` | 412 | 550 |
 | `ativo_anterior_individual` | 52 | 59 |
-| `capitalizacao_unit` | 52 | 52 |
+| `capitalizacao_unit` | 52 | 53 |
 | `capitalizacao_quantidade_documental` | — | 2 |
 
 As contagens de todas as marcas e os cenários de exclusão estão em [summary.json](summary.json) e [sensibilidade.csv](sensibilidade.csv).
@@ -83,17 +83,48 @@ Estatística t, retorno de 3 meses, winsorização 1/99, amostra completa (v14.1
 
 | Regressora | Conjunto | MQO com efeito de data | Fama-MacBeth | Efeitos fixos de companhia e data |
 |---|---|---:|---:|---:|
-| ROA | básico | 4,20 → 4,79 | 2,86 → 2,90 | −0,34 → −0,63 |
-| ROA | ampliado | 3,83 → 3,42 | 3,06 → 2,93 | 0,54 → 0,12 |
-| FCO/ativo | ampliado | 2,06 → 2,72 | 0,69 → 1,21 | 0,79 → 0,85 |
-| Tamanho (ln ativo) | básico | 0,86 → 1,04 | 0,61 → 0,51 | −4,79 → −4,98 |
-| Momento | mercado | 4,19 → 4,14 | 2,59 → 3,05 | 2,65 → 2,56 |
-| B/M | mercado | 2,30 → 2,16 | −2,00 → −1,87 | 2,27 → 1,94 |
-| ln valor de mercado | mercado | −1,46 → −1,95 | −2,15 → −2,46 | −4,93 → −5,48 |
+| ROA | básico | 4,20 → 4,74 | 2,86 → 2,87 | −0,34 → −0,64 |
+| ROA | ampliado | 3,83 → 3,38 | 3,06 → 2,94 | 0,54 → 0,09 |
+| FCO/ativo | ampliado | 2,06 → 2,83 | 0,69 → 1,34 | 0,79 → 0,89 |
+| Tamanho (ln ativo) | básico | 0,86 → 0,96 | 0,61 → 0,43 | −4,79 → −4,99 |
+| Momento | mercado | 4,19 → 4,08 | 2,59 → 2,97 | 2,65 → 2,46 |
+| B/M | mercado | 2,30 → 2,16 | −2,00 → −2,03 | 2,27 → 1,93 |
+| ln valor de mercado | mercado | −1,46 → −1,97 | −2,15 → −2,53 | −4,93 → −5,50 |
 
 - **Sinais:** nenhum sinal se inverte numa regressora com t significativo.
 - **Comparação nas mesmas observações:** [v15_mesma_amostra](../../audits/estimacao_v15_20261025/v15_mesma_amostra/resumo.json).
 - **Fora da amostra:** nenhum modelo bate a média histórica de forma relevante. O R² fora da amostra máximo é +0,005 em 2.016 especificações; na v14.1 era +0,006 em 1.980.
+
+## Recontagem das lacunas internas
+
+As três camadas da auditoria que motivou o plano v15, recontadas na v14.1 e na v15 pelo mesmo critério ([recontar_lacunas_v15.py](../../audits/didatico_v15_20261025/recontar_lacunas_v15.py); tabelas por causa em [camada 1](../../audits/didatico_v15_20261025/recontagem_camada_1.csv), [camada 2](../../audits/didatico_v15_20261025/recontagem_camada_2.csv) e [camada 3](../../audits/didatico_v15_20261025/recontagem_camada_3.csv)). A conta da v14.1 reproduz a do plano: 1.190 formações intermediárias, ou 991 nas linhas observadas mais 199 sem demonstração.
+
+| Camada | v14.1 | v15 |
+|---|---:|---:|
+| 1. Lacunas internas do painel contábil (células) | 28.304 | 28.627 |
+| 2. Lacunas internas das variáveis de mercado na base | 654 | 624 |
+| 3. Formações intermediárias excluídas da base | 1.190 | **879** |
+
+**Camada 3, por causa** (classificação do plano: A defeito, B regra por escolha, C recuperação de dados, D ausência justificada):
+
+| Exclusão | v14.1 | v15 | Classe na v15 |
+|---|---:|---:|---|
+| Liquidez abaixo do limiar | 514 | 562 | D (nenhum papel passa; as linhas que deixaram de cair em outras causas chegam a esta) |
+| Retorno suspenso por curadoria | 78 | 80 | D |
+| Demonstração defasada (mais de 200 dias) | 199 | 68 | D (B9 mantida; o rótulo era `sem_demonstracao`) |
+| Sem papel listado | 51 | 52 | D |
+| Instrumento ou retorno indisponível | 55 | 39 | D |
+| Escopo misto | 19 | 25 | B (B3 não implementada) |
+| Regressora ausente ou inválida | 17 | 19 | D |
+| Lacuna interna numa regressora | 3 | 13 | D (lacuna contábil com causa; efeito das versões originais) |
+| Histórico de liquidez incompleto | 9 | 9 | D |
+| Ponta sem negócio | 97 | 7 | D (sem negócio nem em 3 pregões) |
+| Regressora não conhecida no sinal | 147 | 4 | D (entrega tardia de fato) |
+| Preços ou datas inválidos | 1 | 1 | D |
+
+- **Camada 1:** o total sobe 323 células, todas com causa. Somem 693 `source_refiled_after_cutoff`: a versão original do RAD passa a ser conhecida no corte. Sobem `basis_operand_restated` (+329), `source_window_never_published` (+370) e `scope_transition_blocked` (+412, também pela correção A5 do rótulo). Com a versão original, uma reapresentação entre ela e a seguinte invalida a rota que a v14.1 aceitava com o número reapresentado.
+- **Camada 2:** o beta cai de 38 para 4 (B6); o momento de 397 para 389; o B/M sobe de 205 para 218, pelo PL não positivo (D).
+- **O que fica fora de D:** as 25 formações de escopo misto, que dependem da regra B3.
 
 ## Validações
 
@@ -115,7 +146,7 @@ Estatística t, retorno de 3 meses, winsorização 1/99, amostra completa (v14.1
 | B5 (rota acumulada do documento corrente em `route_disagreement`) | Desligada; volta a ser decisão do pesquisador |
 | Viver e CBA (PL ambíguo), Locamerica, CELGPAR, Americanas | Ausências justificadas ([c2/casos_pendentes.json](../../audits/v15_20261024/c2/casos_pendentes.json)) |
 | B3 (teste de equivalência de escopo antes de bloquear o escopo misto) e TIM 1T24 | Não implementada; depende das partições do PIT v15, agora disponíveis |
-| Marcas por linha das regras B1–B11 | As colunas de rolagem (B2) estão na formação; as demais regras ficam nas trilhas do painel e não viram marca na base |
+| Marcas por linha das regras B1–B11 | A rolagem (B2) tem marca na base; as demais regras ficam nas trilhas do painel e não viram marca na base |
 | Fatores NEFIN, B/M com PL não positivo, beta com menos de 24 meses | Como na v14.1 |
 
 ## Como rodar (da raiz, ambiente P314, `MKL_THREADING_LAYER=sequential`)

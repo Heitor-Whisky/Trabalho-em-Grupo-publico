@@ -1,16 +1,19 @@
 {
   "linhas": {
     "v14_1": 11124,
-    "v15": 11646,
-    "novas": 539,
+    "v15": 11720,
+    "novas": 613,
     "que_saem": 17,
     "comuns": 11107
   },
   "companhias": {
     "v14_1": 346,
-    "v15": 348,
+    "v15": 351,
     "novas": [
       "BR_CVM_001686",
+      "BR_CVM_003174",
+      "BR_CVM_013030",
+      "BR_CVM_018597",
       "BR_CVM_022772"
     ],
     "que_saem": []
@@ -18,24 +21,24 @@
   "conjuntos": {
     "complete_basico": {
       "v14_1": 11124,
-      "v15": 11646
+      "v15": 11720
     },
     "complete_ampliado": {
       "v14_1": 10891,
-      "v15": 11382
+      "v15": 11453
     },
     "complete_mercado": {
       "v14_1": 9002,
-      "v15": 9398
+      "v15": 9438
     }
   },
   "novas_por_causa": {
     "v14_1:feature_not_known_at_signal": 196,
-    "v14_1:sem_demonstracao": 149,
-    "v14_1:liquidity_below_threshold": 69,
-    "v14_1:endpoint_not_observed": 54,
+    "v14_1:sem_demonstracao": 152,
+    "v14_1:endpoint_not_observed": 118,
+    "v14_1:liquidity_below_threshold": 70,
     "v14_1:missing_or_invalid_feature": 40,
-    "v14_1:instrument_or_return_unavailable": 25,
+    "v14_1:instrument_or_return_unavailable": 31,
     "v14_1:core_internal_gap_in_feature": 6
   },
   "que_saem_por_causa": {
@@ -131,21 +134,26 @@
       "causa": "v15:core_internal_gap_in_feature"
     }
   ],
-  "linhas_com_referencia_mudada": 214,
+  "linhas_com_referencia_mudada": 221,
   "linhas_sem_causa": 0,
   "celulas_por_causa": {
-    "conjuntos_e_contagens": 16935,
+    "conjuntos_e_contagens": 17676,
     "formacao_ou_painel_v15": 807,
-    "limites_de_winsorizacao_por_data": 21588,
+    "limites_de_winsorizacao_por_data": 21642,
     "painel_contabil_v15": 39603,
     "proveniencia_formacao_v15": 7885
   },
   "colunas_alteradas": 153,
   "tipos_alterados": [],
   "colunas_novas": [
-    "capitalizacao_quantidade_documental"
+    "capitalizacao_quantidade_documental",
+    "entry_roll_sessions",
+    "exit_roll_sessions"
   ],
-  "colunas_novas_inesperadas": [],
+  "colunas_novas_inesperadas": [
+    "entry_roll_sessions",
+    "exit_roll_sessions"
+  ],
   "colunas_retiradas": [],
   "marcas_novas": {
     "capitalizacao_quantidade_documental": 2
@@ -164,9 +172,9 @@
   },
   "inputs": {
     "data\\exports\\mestrado_didatico_v14_1_20261019\\base_principal.parquet": "bed2ac55e95faacad4f607ab3abaccda64bff082350d56787ede03cc86196689",
-    "data\\exports\\mestrado_didatico_v15_20261025\\base_principal.parquet": "14ef13854008477f51d892a30439bbfc5d10fb7421a0984ebc99095b0561f49a",
+    "data\\exports\\mestrado_didatico_v15_20261025\\base_principal.parquet": "90a8edf78ec783d2aa92f006ea04c9afdb2e01d7d1d62f8a30d3d2bfe034ce2c",
     "data\\exports\\mestrado_didatico_v14_1_20261019\\estado_empresa_data.parquet": "ab97e1e93232ce0221d294f73f15cd71de8548e6c221d224db94c3431c8e94ca",
-    "data\\exports\\mestrado_didatico_v15_20261025\\estado_empresa_data.parquet": "bd8686eeca14bc2dd525fc5a0379e54cdc7d650f6dc5648bc6715f61c59b13e2",
+    "data\\exports\\mestrado_didatico_v15_20261025\\estado_empresa_data.parquet": "bd17577b38636c184fb5b68621b79e6a18aeb05e116c64acf624bb052ede75a6",
     "data\\audits\\v15_20261024\\painel\\release_panel_v15.json": "1c822bf2e87464abea16694547ca1dcb3db7296a370854287c40f4f469f2f1db"
   },
   "code_sha256": "c59c3bb91d25e4ee4bf2119d016f0e637b0c1c0816d232791134c6afb070b77b"

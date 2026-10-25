@@ -1,16 +1,19 @@
 {
  "linhas": {
   "v14_1": 11124,
-  "v15": 11646,
-  "novas": 539,
+  "v15": 11720,
+  "novas": 613,
   "que_saem": 17,
   "comuns": 11107
  },
  "companhias": {
   "v14_1": 346,
-  "v15": 348,
+  "v15": 351,
   "novas": [
    "BR_CVM_001686",
+   "BR_CVM_003174",
+   "BR_CVM_013030",
+   "BR_CVM_018597",
    "BR_CVM_022772"
   ],
   "que_saem": []
@@ -18,24 +21,24 @@
  "conjuntos": {
   "complete_basico": {
    "v14_1": 11124,
-   "v15": 11646
+   "v15": 11720
   },
   "complete_ampliado": {
    "v14_1": 10891,
-   "v15": 11382
+   "v15": 11453
   },
   "complete_mercado": {
    "v14_1": 9002,
-   "v15": 9398
+   "v15": 9438
   }
  },
  "novas_por_causa": {
   "v14_1:feature_not_known_at_signal": 196,
-  "v14_1:sem_demonstracao": 149,
-  "v14_1:liquidity_below_threshold": 69,
-  "v14_1:endpoint_not_observed": 54,
+  "v14_1:sem_demonstracao": 152,
+  "v14_1:endpoint_not_observed": 118,
+  "v14_1:liquidity_below_threshold": 70,
   "v14_1:missing_or_invalid_feature": 40,
-  "v14_1:instrument_or_return_unavailable": 25,
+  "v14_1:instrument_or_return_unavailable": 31,
   "v14_1:core_internal_gap_in_feature": 6
  },
  "que_saem_por_causa": {
@@ -44,21 +47,26 @@
   "v15:mixed_scope_feature": 2,
   "v15:feature_not_known_at_signal": 1
  },
- "linhas_com_referencia_mudada": 214,
+ "linhas_com_referencia_mudada": 221,
  "linhas_sem_causa": 0,
  "celulas_por_causa": {
-  "conjuntos_e_contagens": 16935,
+  "conjuntos_e_contagens": 17676,
   "formacao_ou_painel_v15": 807,
-  "limites_de_winsorizacao_por_data": 21588,
+  "limites_de_winsorizacao_por_data": 21642,
   "painel_contabil_v15": 39603,
   "proveniencia_formacao_v15": 7885
  },
  "colunas_alteradas": 153,
  "tipos_alterados": [],
  "colunas_novas": [
-  "capitalizacao_quantidade_documental"
+  "capitalizacao_quantidade_documental",
+  "entry_roll_sessions",
+  "exit_roll_sessions"
  ],
- "colunas_novas_inesperadas": [],
+ "colunas_novas_inesperadas": [
+  "entry_roll_sessions",
+  "exit_roll_sessions"
+ ],
  "colunas_retiradas": [],
  "marcas_novas": {
   "capitalizacao_quantidade_documental": 2

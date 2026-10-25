@@ -1,35 +1,38 @@
 {
-  "linhas": 11646,
-  "companhias": 348,
+  "linhas": 11720,
+  "companhias": 351,
   "por_linha": {
-    "linhas_listagem_menor_que_365_dias": 220,
-    "linhas_com_menos_de_4_formacoes_anteriores": 1313,
-    "linhas_com_menos_de_8_formacoes_anteriores": 2589,
-    "linhas_de_companhias_com_menos_de_8_observacoes": 100
+    "linhas_listagem_menor_que_365_dias": 221,
+    "linhas_com_menos_de_4_formacoes_anteriores": 1328,
+    "linhas_com_menos_de_8_formacoes_anteriores": 2620,
+    "linhas_de_companhias_com_menos_de_8_observacoes": 110
   },
   "companhias_por_observacoes_finais": {
-    "<8": 27,
-    "8-15": 40,
+    "<8": 30,
+    "8-15": 38,
     "16-19": 43,
-    ">=20": 238
+    ">=20": 240
   },
   "companhias_novas": {
-    "total": 28,
+    "total": 31,
     "por_observacoes_finais": {
-      "<8": 21,
+      "<8": 24,
       "8-15": 6,
       ">=20": 1
     },
-    "com_menos_de_8_observacoes": 21,
-    "linhas": 142
+    "com_menos_de_8_observacoes": 24,
+    "linhas": 159
   },
   "companhias_novas_em_relacao_a_v14_1": {
-    "total": 2,
+    "total": 5,
     "companhias": [
       "BR_CVM_001686",
+      "BR_CVM_003174",
+      "BR_CVM_013030",
+      "BR_CVM_018597",
       "BR_CVM_022772"
     ],
-    "linhas": 4
+    "linhas": 7
   },
   "companhias_da_v14_1_que_saem": [],
   "cruzamento": "uma companhia pode ter muitos anos de listagem e poucas linhas finais (prejuízo, liquidez, documentos), e o inverso"
