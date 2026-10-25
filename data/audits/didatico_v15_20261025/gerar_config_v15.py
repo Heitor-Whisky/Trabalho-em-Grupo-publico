@@ -12,7 +12,10 @@ seletor de amostra da interface saem). As regras de seleção da principal são 
   maturação da v14. As marcas liquidez_flexivel e ativo_anterior_individual continuam, com os seus cenários (liquidez_v13 e
   sem_ativo_anterior_individual);
 - marca e cenário novos: capitalizacao_quantidade_documental (Azul 2018-03 e 2026-03, quantidade de ações de documento da CVM fora do
-  acervo do FF3), cenário sem_capitalizacao_quantidade_documental.
+  acervo do FF3), cenário sem_capitalizacao_quantidade_documental;
+- regra B3 (decisão do pesquisador de 25/10/2026): inputs.scope_equivalence = equivalencia_escopo_b3.csv (gerado por
+  equivalencia_escopo_b3.py antes deste script); a regressora que soma trimestres de escopos diferentes provados iguais deixa de ser
+  excluída por mixed_scope_feature, com a marca escopo_equivalente_b3 e o cenário sem_escopo_equivalente_b3.
 """
 import json
 from pathlib import Path
@@ -27,7 +30,9 @@ F = ROOT / "data/audits/formacao_v15_20261024"
 rel = lambda p: "../" + Path(p).relative_to(ROOT).as_posix()
 RETIRED = {"criterios_anteriores"}
 FLAGS = [["sem_capitalizacao_quantidade_documental", "capitalizacao_quantidade_documental",
-          "Sem as linhas cujo valor de mercado usa quantidade de ações de documento da CVM fora do acervo do FF3 (Azul 2018-03 e 2026-03; v15)"]]
+          "Sem as linhas cujo valor de mercado usa quantidade de ações de documento da CVM fora do acervo do FF3 (Azul 2018-03 e 2026-03; v15)"],
+         ["sem_escopo_equivalente_b3", "escopo_equivalente_b3",
+          "Sem as linhas em que alguma regressora soma trimestres de escopos diferentes provados iguais (regra B3 da v15)"]]
 NEW_DICTIONARY = {
     "capitalizacao_quantidade_documental": (
         "Valor de mercado com quantidade de ações de documento da CVM fora do acervo do FF3 (DFP 72141 em 2018-03; atas IPE "
@@ -63,6 +68,8 @@ def main():
             # documents of the v15 panel (the one of its release-panel): the v12 table plus the RAD versions and the DFP 2026 (4.192
             # documents), identical to it in the 19.530 common keys; the growth period of an observation on a RAD version needs its row
             "documents": rel(ROOT / "data/audits/v15_20261024/documents_v15.parquet"),
+            # B3: mixed-scope variables proven equivalent (equivalencia_escopo_b3.py), counted as consolidated in the mixed-scope test
+            "scope_equivalence": rel(O / "equivalencia_escopo_b3.csv"),
         },
         "scenario_flags": base["scenario_flags"] + FLAGS,
         "sensitivity_scenarios": scenarios,

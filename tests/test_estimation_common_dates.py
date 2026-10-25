@@ -263,6 +263,20 @@ def test_exit_rolled_back_before_the_target_is_a_valid_window():
     rolled = prepare_frame(d, m, config())[0].set_index(["company_id", "signal_date"]).primary_exclusion
     assert rolled.loc[key] == base.loc[key]
 
+
+def test_scope_equivalence_b3_lets_a_proven_mixed_variable_in_and_marks_the_row():
+    d, m = rows_and_metadata()
+    hit = m.company_id.eq("A") & m.variable.eq("ratio") & m.reference_date.eq(m.reference_date.iloc[0])
+    m["accepted_series_source_scopes"] = m.accepted_series_source_scopes.astype(object)
+    m.loc[hit, "accepted_series_source_scopes"] = pd.Series([["False", "True"]] * int(hit.sum()), index=m.index[hit])
+    key = ("A", pd.Timestamp(d.loc[d.company_id.eq("A") & d.reference_date.eq(m.loc[hit, "reference_date"].iloc[0]), "formation_date"].iloc[0]))
+    audit = prepare_frame(d, m, config())[0].set_index(["company_id", "signal_date"])
+    assert audit.loc[key, "primary_exclusion"] == "mixed_scope_feature"
+    m["scope_equivalence_b3"] = hit
+    audit = prepare_frame(d, m, config())[0].set_index(["company_id", "signal_date"])
+    assert audit.loc[key, "primary_exclusion"] != "mixed_scope_feature" and bool(audit.loc[key, "escopo_equivalente_b3"])
+    assert int(audit.escopo_equivalente_b3.sum()) == 1
+
 def test_company_periods_restrict_rows_to_the_reliable_period():
     d, m = rows_and_metadata()
     period = [dict(company_id="A", start="2022-06-30", end="2023-01-06")]

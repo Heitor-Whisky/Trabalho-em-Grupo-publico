@@ -144,7 +144,8 @@ GRETL_NAMES = {'janela_apos_cancelamento_registro':'janela_apos_cancel','return_
                'revenue_current_zero':'revenue_zero','same_statement_as_previous_date':'same_statement',
                'quebra_comparabilidade':'comp_break','quebra_comparabilidade_crescimento':'comp_break_growth',
                'quebra_comparabilidade_nivel':'comp_break_level','company_rows_main':'n_firm_main','company_rows_common':'n_firm_common',
-               'statement_fallback_used':'stmt_fallback','entry_roll_sessions':'entry_roll','exit_roll_sessions':'exit_roll'}
+               'statement_fallback_used':'stmt_fallback','entry_roll_sessions':'entry_roll','exit_roll_sessions':'exit_roll',
+               'escopo_equivalente_b3':'escopo_eq_b3'}
 COMPARABILITY_COLUMNS=['quebra_comparabilidade_crescimento','quebra_comparabilidade_nivel']
 NEW_DICTIONARY = {
  'return_known_date':('Data em que o retorno da janela fica conhecido (saída)','data','Na janela expansiva, a data t só usa linhas com return_known_date ≤ formation_date(t).'),
@@ -172,6 +173,7 @@ NEW_DICTIONARY = {
  'company_rows_main':('Linhas da companhia na amostra principal','contagem','Contada na amostra final inteira: informação ex post, só para os cenários de mínimo de observações.'),
  'company_rows_common':('Linhas da companhia na amostra comum','contagem','Idem, contada na amostra comum.'),
  'statement_fallback_used':('Observação formada com a demonstração anterior (regra de fallback)','booleano','Só nos cenários R1/R2.'),
+ 'escopo_equivalente_b3':('Alguma regressora soma trimestres de escopos diferentes provados iguais (regra B3 da v15)','booleano','Catálogo inputs.scope_equivalence (equivalencia_escopo_b3.csv): o trimestre individual tem o consolidado igual, ou o TTM misto é igual ao só individual; sem a regra, a linha sairia por mixed_scope_feature.'),
  'entry_roll_sessions':('Pregões que a entrada avançou até o primeiro negócio (rolagem das pontas, B2 da v15)','inteiro','0 quando a entrada está no pregão exato; no máximo 3. Marca da regra, sem mudar o retorno.'),
  'exit_roll_sessions':('Pregões que a saída recuou até o último negócio (rolagem das pontas, B2 da v15)','inteiro','0 quando a saída está no pregão exato; no máximo 3. Com saída recuada, exit_date fica antes de target_date.'),
  'setor_fca_na_data':('Setor de atividade declarado no FCA vigente na data de formação','categoria','Último FCA recebido pela CVM até a data (dados abertos fca_cia_aberta); nulo sem FCA até a data. sector continua o setor do cadastro atual.'),
@@ -414,6 +416,7 @@ def prepare_frame(panel, metadata, cfg):
     missing=pd.Series(False,index=d.index);late=missing.copy();mixed=missing.copy()
     dates=[];inconsistent=missing.copy()
     lookup=pd.MultiIndex.from_frame(d[KEY]);metadata_cache={}
+    if 'scope_equivalence_b3' in metadata:d['escopo_equivalente_b3']=False
     market=cfg.get('market_columns') or {}
     for v in dict.fromkeys(v for f in features for v in lineage_dependencies(f,cfg)):
         m=metadata.loc[metadata.variable.eq(v)].set_index(KEY).reindex(lookup).reset_index(drop=True)
@@ -449,7 +452,13 @@ def prepare_frame(panel, metadata, cfg):
             mark &= m.result_known_at_observation_cutoff.eq(True)
             known &= (m.result_known_at_observation_cutoff.eq(True) if knowledge_rule=='cutoff_and_signal' else True)&av.notna()&av.le(d.signal_date)
             absent |= ~_finite(d[dep])
-            for i,scope in enumerate(_scope_column(m)):scope_sets[i].update(scope)
+            # v15 B3 (inputs.scope_equivalence): a variable whose individual quarters were proven equal to the consolidated ones
+            # counts as consolidated in the mixed-scope test, and the row is marked
+            equivalent=m['scope_equivalence_b3'].fillna(False).astype(bool).to_numpy() if 'scope_equivalence_b3' in m else None
+            for i,scope in enumerate(_scope_column(m)):
+                if equivalent is not None and equivalent[i] and 'False' in scope:
+                    scope={'True'};d.loc[d.index[i],'escopo_equivalente_b3']=True
+                scope_sets[i].update(scope)
             if knowledge_rule!='cutoff_and_signal' and 'calculation_route' in m:
                 for i,r in enumerate(m.calculation_route):
                     if isinstance(r,str):routes[i].add(r)
@@ -1270,6 +1279,12 @@ def execute(config_path):
         if vc is not None:p,m=apply_value_corrections(p,m,vc)
         return p,m
     if f"return_suspension_{cfg['horizon_months']}m" in panel:new_columns+=[f"return_suspension_{cfg['horizon_months']}m"]
+    if 'scope_equivalence' in inputs:  # v15 B3: catalog (company_id, reference_date, variable) of mixed-scope variables proven equivalent
+        path=inputs['scope_equivalence'];e=(pl.read_csv(path,infer_schema_length=0) if path.suffix.lower()=='.csv' else pl.read_parquet(path)).to_pandas()
+        e=e[KEY+['variable']].drop_duplicates().assign(scope_equivalence_b3=True)
+        e['reference_date']=_date(e.reference_date).dt.strftime('%Y-%m-%d');ref_text=_date(meta.reference_date).dt.strftime('%Y-%m-%d')
+        meta=meta.assign(_ref=ref_text).merge(e.rename(columns={'reference_date':'_ref'}),on=['company_id','_ref','variable'],how='left').drop(columns='_ref')
+        meta['scope_equivalence_b3']=meta.scope_equivalence_b3.fillna(False).astype(bool);new_columns+=['escopo_equivalente_b3']
     for c in ('entry_roll_sessions','exit_roll_sessions'):  # v15 endpoint roll (B2): the mark of the rule in the base
         if f"{c}_{cfg['horizon_months']}m" in panel:
             panel[c]=pd.to_numeric(panel[f"{c}_{cfg['horizon_months']}m"],errors='coerce').fillna(0).astype('int64');new_columns+=[c]

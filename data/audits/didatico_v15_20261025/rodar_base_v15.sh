@@ -24,6 +24,7 @@ done
 
 passo "$D/metadados_v15.log" "$PY" "$D/preparar_metadados_v15.py"
 passo "$D/marcas_v15.log" "$PY" "$D/montar_marcas_v15.py"
+passo "$D/equivalencia_escopo_b3.log" "$PY" "$D/equivalencia_escopo_b3.py"
 passo "$D/config_v15.log" "$PY" "$D/gerar_config_v15.py"
 passo "$D/prepare_estimation_v15.log" "$PY" -m marketdata prepare-estimation examples/prepare_didactic_panel_v15.json
 passo "$D/historico_v15.log" "$PY" "$D/historico_v15.py"
