@@ -66,14 +66,20 @@ def treated(rows, schema):
     return canonical.select(list(schema)).cast(schema)
 
 
-def released_document(record):
-    """The released rows of the document, from round5 or the later rounds' folders (companies added after round5, 2010, 2026)."""
+def released_document(record, cache={}):
+    """The released rows of the document, from round5 or the later rounds' folders (companies added after round5, 2010, 2026). Each
+    released file is read once, keeping only the documents the registry's surviving versions need (``wanted``, set by main)."""
     name = f"{record['document_type'].lower()}_{record['reference_date'][:4]}.parquet"
-    for path in [RELEASED / name, *sorted((ROOT / "data/research").glob(f"round*/**/accounting_released/{name}"))]:
-        if not path.exists():
-            continue
-        rows = pl.scan_parquet(path).filter((pl.col("cd_cvm") == record["cd_cvm"]) & (pl.col("reference_date") == record["reference_date"])
-                                            & (pl.col("document_id") == record["sequence"])).collect()
+    if name not in cache:
+        frames = []
+        for path in [RELEASED / name, *sorted((ROOT / "data/research").glob(f"round*/**/accounting_released/{name}"))]:
+            if path.exists():
+                frames.append(pl.scan_parquet(path).filter(pl.col("document_id").is_in(sorted(released_document.wanted))).collect())
+        cache.clear()  # the registry is sorted by type and date: a file is never needed again once the next one is read
+        cache[name] = frames
+    for frame in cache[name]:
+        rows = frame.filter((pl.col("cd_cvm") == record["cd_cvm"]) & (pl.col("reference_date") == record["reference_date"])
+                            & (pl.col("document_id") == record["sequence"]))
         if rows.height:
             return rows
     return None
@@ -110,7 +116,16 @@ def main():
     registry = pl.read_parquet(args.registro or args.coleta / "registro.parquet").filter(pl.col("error").is_null())
     cnpj = dict(pl.read_parquet(DOCUMENTS, columns=["cd_cvm", "cnpj"]).unique("cd_cvm").iter_rows())
     schema = pl.read_parquet_schema(RELEASED / "dfp_2015.parquet")
-    checks, parts = [], {}
+    checks, lines = [], {}
+    released_document.wanted = set(registry.filter(pl.col("is_surviving"))["sequence"].to_list())
+    pending_key, pending = None, []
+
+    def flush():  # one partition (type and year) at a time: the registry is sorted by type and date, so a key never comes back
+        if pending:
+            atomic_write_parquet(out / "accounting_released" / f"rad_{pending_key[0]}_{pending_key[1]}.parquet",
+                                 pl.concat(pending).sort("company_id", "document_id", "canonical_id"))
+            lines[pending_key] = sum(f.height for f in pending)
+
     for record in registry.sort("document_type", "reference_date", "cd_cvm", "version").iter_rows(named=True):
         package = args.coleta / "pacotes" / f"{record['sequence']}.zip"
         if rv.sha256(package.read_bytes()) != record["reduced_sha256"]:
@@ -125,15 +140,18 @@ def main():
                                "layout": "2024+" if rv._statements_xml(rv.zipfile.ZipFile(rv.io.BytesIO(package.read_bytes())).namelist()) else "ENET",
                                **check(built, released)})
             continue
-        parts.setdefault((record["document_type"].lower(), record["reference_date"][:4]), []).append(built)
-    for (kind, year), frames in sorted(parts.items()):
-        atomic_write_parquet(out / "accounting_released" / f"rad_{kind}_{year}.parquet", pl.concat(frames).sort("company_id", "document_id", "canonical_id"))
+        key = (record["document_type"].lower(), record["reference_date"][:4])
+        if key != pending_key:
+            flush()
+            pending_key, pending = key, []
+        pending.append(built)
+    flush()
     conf = pl.DataFrame(checks, infer_schema_length=None) if checks else pl.DataFrame()
     if checks:
         conf.write_parquet(out / "conferencia.parquet")
     ok = conf.filter((pl.col("absent") == 0) & (pl.col("different") == 0) & (pl.col("extra_nonzero") == 0)).height if checks else 0
     receipt = {"pacotes": registry.height, "versoes_anteriores": int((~registry["is_surviving"]).sum()),
-               "linhas": {f"rad_{k}_{y}": sum(f.height for f in v) for (k, y), v in sorted(parts.items())},
+               "linhas": {f"rad_{k}_{y}": n for (k, y), n in sorted(lines.items())},
                "conferencia": {"documentos": len(checks), "identicos": ok,
                                "datas_iguais": sum(1 for c in checks if c["filing_date_released"] == c["filing_date_rad"])}}
     rv.save_json(out / "montagem.json", receipt)
