@@ -30,3 +30,4 @@ Estas pastas guardam os insumos compartilhados que a cadeia da entrega vigente (
 | `cdi_bcb_20261002` | CDI diário do Banco Central (SGS 12), retorno livre de risco |
 | `nefin_20261018` | Fatores NEFIN (`nefin_factors.csv`) |
 | `ff3_capitalizacao_20261016`, `ff3_capitalizacao_v12_3_20261018`, `ff3_capitalizacao_v12_4_20261018` | Capitalização documental contemporânea e correções de capitalização usadas no Fama-French 3 fatores |
+| `ff3_capitalizacao_v15_20261024` | Capitalização da v12.4 com as quantidades documentais da Azul em 2018-03 e 2026-03, lida pela formação v15. [LEIA_ME](ff3_capitalizacao_v15_20261024/LEIA_ME.md) |

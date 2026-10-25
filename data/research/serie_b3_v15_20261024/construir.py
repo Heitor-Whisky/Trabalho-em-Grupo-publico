@@ -2,8 +2,9 @@
 da própria companhia (data/research/eventos_documentados_v15_20261024/eventos_documentados.csv, cada um com o documento do IPE da CVM,
 o sha256 e o trecho).
 
-Cada série é refeita pelo construtor que a gerou (data/research/serie_b3_20261002/construir.py e serie_b3_v11_20261004/construir.py),
-importado sem mudança de regra: os eventos documentados entram como registros no formato das respostas da B3, ao lado dos da B3
+Cada série é refeita pelo construtor que a gerou (data/research/serie_b3_20261002/construir.py, serie_b3_v11_20261004/construir.py e
+serie_b3_v12_20261017/construir.py; este último e os insumos que a limpeza 25ca24c tirou foram restaurados do commit fc97ac4, com os sha256
+do manifest congelado da v12), importado sem mudança de regra: os eventos documentados entram como registros no formato das respostas da B3, ao lado dos da B3
 (dinheiro: companhia, espécie, data com e valor por ação; ações: ISIN do pregão anterior, rótulo, fator e data com). Antes, o mesmo
 construtor sem os eventos novos tem de reproduzir a série congelada (conferência do método). As quebras que os eventos documentados
 resolvem somem; as demais ficam (subscrições, cisões, eventos sem documento).
@@ -25,7 +26,7 @@ ROOT = Path.cwd()
 O = Path(__file__).resolve().parent
 EVENTS = ROOT / "data/research/eventos_documentados_v15_20261024"
 FORMATION_SERIES = ROOT / "data/audits/formacao_v14_20261019/series_b3_formacao_v14.parquet"
-ORIGINS = ["serie_b3_20261002", "serie_b3_v11_20261004"]
+ORIGINS = ["serie_b3_20261002", "serie_b3_v11_20261004", "serie_b3_v12_20261017"]
 sys.path.insert(0, str(ROOT))
 from marketdata.utils.files import compute_file_sha256  # noqa: E402
 

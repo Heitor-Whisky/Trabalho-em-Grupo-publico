@@ -1,0 +1,193 @@
+{
+ "descricao": "v15, C2: casos documentados que não entram como regra nesta preparação. Cada um traz o diagnóstico, a evidência e o que falta.",
+ "review_date": "2026-10-24",
+ "casos": [
+  {
+   "caso": "TIM S.A. (BR_CVM_024929), FCO TTM de 31/03/2024 (ITR 136514)",
+   "situacao": "aguarda a regra B3 (equivalência de escopo misto)",
+   "resumo": "o TTM misto é igual ao TTM só individual (12.091.034 mil), com as janelas trimestrais 2T23 a 4T23 iguais nos dois escopos; no documento corrente o teste B3 pelo acumulado não se aplica (o consolidado do 1T24 não existe e o comparativo 1T23 difere entre escopos: FCO 1.959.431 x 2.112.329 mil). Recupera 1 linha no conjunto ampliado (2024Q2) quando a B3 existir.",
+   "rascunho": {
+    "nota": "Formato novo: não há catálogo de equivalência B3 no projeto. Rascunho para o pesquisador ou para a regra B3; não altera valor. Só vale se o pesquisador aprovar ou quando a regra B3 existir.",
+    "registro": {
+     "rule_id": "V15-B3-TIM-136514-CFO-TTM",
+     "company_id": "BR_CVM_024929",
+     "observation_document_key": "BR_CVM_024929|ITR|2024-03-31|1|136514",
+     "reference_date": "2024-03-31",
+     "variables": [
+      "cfo_ttm",
+      "cfo_assets_ttm",
+      "fcf_ttm"
+     ],
+     "equivalence": "equivalente",
+     "test": "consolidado e individual do 6.01 nas janelas trimestrais 2023-04-01..2023-06-30, 2023-07-01..2023-09-30 e 2023-10-01..2023-12-31 (derivadas dos acumulados dos ITR 129616, 131793 e da DFP 133877) com diferença 0 em cada uma; TTM misto = TTM só individual = 12091034000 reais",
+     "operand_documents": [
+      "BR_CVM_024929|DFP|2023-12-31|1|133877",
+      "BR_CVM_024929|ITR|2023-03-31|1|125935",
+      "BR_CVM_024929|ITR|2023-06-30|1|129616",
+      "BR_CVM_024929|ITR|2023-09-30|1|131793",
+      "BR_CVM_024929|ITR|2024-03-31|1|136514"
+     ],
+     "mixed_value": "12091034000",
+     "individual_only_value": "12091034000",
+     "basis": "Cozani incorporada com efeito em 01/04/2023; em 31/03/2024 a TIM não tem controladas (I-Systems 49% coligada); 'Não existem saldos consolidados para março 2024'",
+     "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=136514",
+     "source_path": "data/audits/v15_20261024/c2/evidencias/136514_tim_itr_1t24.pdf",
+     "source_sha256": "d0abd742726efbf09ec8b290da946e60423bb7325b30c191ab1e97894b4ab226",
+     "source_location": "DFC consolidada, pp. físicas 20 e 21 ('PÁGINA: 19 de 137' e '20 de 137'): 'Justificativa: Não existem saldos consolidados para março 2024', 6.01 = 0 (1T24) e 1.959.431 (1T23); DFC individual, p. física 9 ('PÁGINA: 8 de 137'): 6.01 = 1.645.687 (1T24) e 2.112.329 (1T23); nota 1, p. física 46 ('PÁGINA: 45 de 137'): I-Systems 49% coligada e 'a TIM S.A, não possui participação societária na Cozani em 31 de março de 2024'; nota 1.2.1, p. física 49 ('PÁGINA: 48 de 137'): incorporação da Cozani eficaz em 1º de abril de 2023",
+     "review_date": "2026-10-24",
+     "evidence_available_date": "2024-05-06",
+     "availability_basis": "PDF do próprio protocolo e versão do ITR 1T24, recebido pela CVM em 06/05/2024; os operandos de 2023 já eram públicos (DFP 2023 recebida em 06/02/2024)",
+     "category": "scope_equivalence_documented_v15"
+    }
+   }
+  },
+  {
+   "caso": "Locamerica / Companhia de Locação das Américas, FCO de 2015",
+   "situacao": "ausência justificada (D)",
+   "resumo": "mistura real de escopo sem ponte documental: incorporação da Locarvel em 07/01/2015 e reclassificação dos juros pagos; o exercício de 2014 reclassificado só é público em 21/03/2016 (diferenças entre escopos em 2014: 150, 88 e 33 mil).",
+   "detalhe": [
+    {
+     "company_id": "BR_CVM_022691",
+     "reference_date": "2015-03-31",
+     "signal_period": "2015Q2",
+     "variable": "cfo_assets_pct (cfo_ttm, cfo_assets_ttm, fcf_ttm)",
+     "cause": "mistura_real_de_escopo_sem_ponte_documental",
+     "detail": "transição de perímetro (Locarvel incorporada em 07/01/2015; consolidado 2014 x individual 2015; escopos de 2014 diferem em 150 mil) e quebra de base (juros pagos reclassificados para financiamento no ITR 1T15; FY14 reclassificado só na DFP 2015, recebida em 21/03/2016)",
+     "evidence_document": "46505",
+     "evidence_available_date": "2015-05-06"
+    },
+    {
+     "company_id": "BR_CVM_022691",
+     "reference_date": "2015-06-30",
+     "signal_period": "2015Q3",
+     "variable": "cfo_assets_pct (cfo_ttm, cfo_assets_ttm, fcf_ttm)",
+     "cause": "mistura_real_de_escopo_sem_ponte_documental",
+     "detail": "idem; escopos de 2014 diferem em 98 mil; 6M14 reclassificado 24.355 (ITR 2T15 50151) contra -18.101 original",
+     "evidence_document": "46505",
+     "evidence_available_date": "2015-05-06"
+    },
+    {
+     "company_id": "BR_CVM_022691",
+     "reference_date": "2015-09-30",
+     "signal_period": "2015Q4",
+     "variable": "cfo_assets_pct (cfo_ttm, cfo_assets_ttm, fcf_ttm)",
+     "cause": "mistura_real_de_escopo_sem_ponte_documental",
+     "detail": "idem; escopos de 2014 diferem em 33 mil; 9M14 reclassificado -26.848 (ITR 3T15 51466) contra -79.591 original",
+     "evidence_document": "46505",
+     "evidence_available_date": "2015-05-06"
+    }
+   ]
+  },
+  {
+   "caso": "Americanas S.A. (BR_CVM_020990), ITR 3T21 (109815), DFC consolidada sem a conta 6.01",
+   "situacao": "ausência justificada (D); opção de código registrada",
+   "resumo": "o formulário estruturado (dados abertos, XML do RAD e PDF) veio sem as linhas 6.01 e 6.01.01 consolidadas nas duas janelas. O valor é dedutível pela identidade da própria DFC (6.01 = 6.05 - 6.02 - 6.03 - 6.04 = -2.317.991 mil no 9M21 e -764.001 mil no 9M20), mas o motor não tem mecanismo para inserir um total ausente; a causa registrada nas lacunas (account_label_not_verified) é imprecisa: a linha da fonte está ausente.",
+   "opcao_de_codigo": {
+    "descricao": "Novo tipo de evidência, 'total documentado ausente no formulário'. Um arquivo novo, data/audits/v15_20261024/c2/linhas_documentadas.json, seria lido por uma função nova de data/audits/v15_20261024/preparar_v15.py (no passo anexos, ao lado de c2_value_rules). Essa função acrescentaria às contas candidatas uma linha com o esquema released, canonical_id próprio e filing_date igual ao recebimento do documento, marcada como documentada. A função só aceitaria a linha se a identidade 6.05 - 6.02 - 6.03 - 6.04 do mesmo documento e da mesma janela reproduzisse o valor exatamente (tolerância 0 em mil). Assim a regra não depende da leitura humana. Hoje não existe nenhuma das duas peças (o arquivo e a função): é uma decisão de código do pesquisador.",
+    "linhas": [
+     {
+      "rule_id": "V15-C2-AMERICANAS-109815-601-CON-ULTIMO",
+      "action": "insert_documented_total (não suportada hoje)",
+      "row": {
+       "company_id": "BR_CVM_020990",
+       "cd_cvm": "020990",
+       "document_id": "109815",
+       "document_type": "ITR",
+       "reference_date": "2021-09-30",
+       "filing_version": 1,
+       "filing_date": "2021-11-11",
+       "statement_type": "DFC_MI",
+       "consolidated": true,
+       "account_code": "6.01",
+       "account_name": "Caixa Líquido Atividades Operacionais",
+       "start_date": "2021-01-01",
+       "end_date": "2021-09-30",
+       "exercise_order": "ÚLTIMO",
+       "equity_column": null,
+       "currency": "REAL",
+       "scale": "MIL",
+       "value_original_canonical": "-2317991",
+       "analytic_value": "-2317991000"
+      },
+      "identity_check": {
+       "formula": "6.05 - 6.02 - 6.03 - 6.04",
+       "operands_mil": {
+        "6.05": -2254364,
+        "6.02": 5572312,
+        "6.03": -5508685,
+        "6.04": 0
+       },
+       "result_mil": -2317991
+      },
+      "reason": "A DFC consolidada do ITR 3T21 foi entregue sem as linhas 6.01 e 6.01.01 (dados abertos, XML do pacote do RAD e PDF do formulário, p. 17). O valor sai sem ambiguidade de duas vias do próprio formulário: a identidade 6.05 - 6.02 - 6.03 - 6.04 e a soma das subcontas analíticas 6.01.01.xx + 6.01.02.xx + 6.01.03, as duas dando -2.317.991 mil. O comentário de desempenho do mesmo protocolo confirma (2.318,0) milhões.",
+      "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=109815",
+      "source_path": "data/audits/v15_20261024/c2/evidencias/109815_americanas_itr_3t21.pdf",
+      "source_sha256": "c4d6b59dc81e338f63607e5609340a51e280704a79d0ca847b1fb8ce03a2f1c3",
+      "source_location": "DFC consolidada, página física 17 (rodapé 'PÁGINA: 16 de 89'): começa em 6.01.01.01, sem 6.01 e 6.01.01; traz 6.02 5.572.312, 6.03 -5.508.685 e 6.05 -2.254.364. Comentário do desempenho, página física 39 (rodapé 'PÁGINA: 38 de 89'), tabela CONSOLIDADO: 'Fluxo de Caixa de Atividades Operacionais (2.318,0)', 'Resultado Líquido Ajustado 1.355,9'.",
+      "review_date": "2026-10-24",
+      "evidence_available_date": "2021-11-11",
+      "availability_basis": "DFC estruturada e comentário de desempenho no próprio protocolo e versão (ITR 3T21 v1), recebidos pela CVM em 11/11/2021",
+      "category": "documented_missing_total_v15"
+     },
+     {
+      "rule_id": "V15-C2-AMERICANAS-109815-601-CON-PENULTIMO",
+      "action": "insert_documented_total (não suportada hoje)",
+      "row": {
+       "company_id": "BR_CVM_020990",
+       "cd_cvm": "020990",
+       "document_id": "109815",
+       "document_type": "ITR",
+       "reference_date": "2021-09-30",
+       "filing_version": 1,
+       "filing_date": "2021-11-11",
+       "statement_type": "DFC_MI",
+       "consolidated": true,
+       "account_code": "6.01",
+       "account_name": "Caixa Líquido Atividades Operacionais",
+       "start_date": "2020-01-01",
+       "end_date": "2020-09-30",
+       "exercise_order": "PENÚLTIMO",
+       "equity_column": null,
+       "currency": "REAL",
+       "scale": "MIL",
+       "value_original_canonical": "-764001",
+       "analytic_value": "-764001000"
+      },
+      "identity_check": {
+       "formula": "6.05 - 6.02 - 6.03 - 6.04",
+       "operands_mil": {
+        "6.05": 1420893,
+        "6.02": -391339,
+        "6.03": 2576233,
+        "6.04": 0
+       },
+       "result_mil": -764001
+      },
+      "reason": "Comparativo 9M20 da mesma DFC consolidada, que também veio sem 6.01. Pela identidade e pela soma das subcontas, o valor é -764.001 mil, e o comentário de desempenho dá (764,0) milhões. O comparativo do mesmo documento é necessário para a evidência de base contábil da rota acumulada do TTM.",
+      "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=109815",
+      "source_path": "data/audits/v15_20261024/c2/evidencias/109815_americanas_itr_3t21.pdf",
+      "source_sha256": "c4d6b59dc81e338f63607e5609340a51e280704a79d0ca847b1fb8ce03a2f1c3",
+      "source_location": "DFC consolidada, página física 17 (rodapé 'PÁGINA: 16 de 89'), coluna 01/01/2020 a 30/09/2020; comentário do desempenho, página física 39 (rodapé 'PÁGINA: 38 de 89'), coluna 30/09/2020: (764,0)",
+      "review_date": "2026-10-24",
+      "evidence_available_date": "2021-11-11",
+      "availability_basis": "mesmo protocolo e versão, recebidos pela CVM em 11/11/2021",
+      "category": "documented_missing_total_v15"
+     }
+    ]
+   }
+  },
+  {
+   "caso": "CELGPAR (BR_CVM_021393), DFP 2022 (124728), identidade patrimonial",
+   "situacao": "ausência justificada (D) nesta preparação",
+   "resumo": "o consolidado do documento não fecha; a correção cabível é de escopo (o individual equivale ao consolidado no balanço de 31/12/2022, sem controladas na data; a Celg T foi controlada até 07/02/2022, então os fluxos de 2022 não equivalem). Sem efeito na base: a CELGPAR nunca passa no filtro de liquidez.",
+   "proposta": {
+    "destino": "NÃO é regra de valor; não acrescentar a regras_valor.json. Proposta para o pesquisador: um arquivo de política de escopo v15 = scope_policy_v12.json + a entrada abaixo em documented_consolidated_absence, com os configs da rodada (run_pit_v15, run_restated_v15, run_icpc09_v15 e os pilotos) apontando para ele.",
+    "entrada": {
+     "document_key": "BR_CVM_021393|DFP|2022-12-31|1|124728",
+     "evidence_available_date": "2023-03-28"
+    },
+    "alternativa_mais_restrita": "operand_level_individual_equivalent só para a janela de balanço {exercise_order ÚLTIMO, start_date null, end_date 2022-12-31, statements BPA,BPP}: recupera ativos, PL e dívida de 31/12/2022 (sem controladas na data) e deixa os fluxos de 2022 nulos (a Celg T foi controlada até 07/02/2022)."
+   }
+  }
+ ]
+}

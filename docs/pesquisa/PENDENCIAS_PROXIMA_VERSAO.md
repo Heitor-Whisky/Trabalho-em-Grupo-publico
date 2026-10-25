@@ -35,19 +35,21 @@ Em ordem. As rodadas pesadas ficam fora do OneDrive (`C:\motor_execucoes`), com 
 - **B3, equivalência de escopo misto:** o escopo misto ainda bloqueia sem testar se os valores dos dois escopos são iguais. Falta
   o catálogo de equivalência (teste pela receita e pelo acumulado no ano do documento corrente), que depende das partições PIT da
   rodada completa.
-- **C2, itens restantes** (a conferir, um a um, com o PDF do RAD como evidência, como nas regras de
-  `data/audits/v15_20261024/c2`): CESP e CELGPAR; erro de escala da Sergen (BR_CVM_010596, ITR de 2012); FCO da Locamerica em 2015
-  e da TIM em 2024-03; rótulo da Americanas (conta 6.01); comparativos de receita da Sabesp e da CSU; `ln_me` da Azul. Já fechados:
-  escala da Wilson Sons no ITR 1T21 e PL da Vittia no ITR 3T22.
+- **C2, curadoria documental: feita em 24/10/2026** (`data/audits/v15_20261024/c2`, com o LEIA_ME da pasta). Entram no passo
+  `anexos`: PL da Viver (ITR 3T21), da CBA (ITR 3T22) e da CESP (ITR 2T22); escala dos três ITR de 2012 da Sergen; comparativos
+  consolidados zerados da Sabesp e da CSU (política de escopo v15). Fora do motor contábil: capitalização da Azul em 2018-03 e
+  2026-03 (`data/research/ff3_capitalizacao_v15_20261024`, já ligada na formação v15; a marca nova está em `marcas_pendentes_v15.md`
+  da pasta, para a etapa da base) e os eventos da FRAS4 (2011-12 e 2013-04) e da BRST3 (2025-01) na série B3 v15. Ficam em
+  `c2/casos_pendentes.json`: TIM 1T24 (entra com a regra B3), Locamerica 2015 e CELGPAR 2022 (ausências justificadas) e
+  Americanas 3T21 (total do FCO ausente do formulário; ausência justificada, com a opção de código registrada).
 
 ## 3. Decisões abertas do pesquisador
 
-- **B5, rota acumulada do documento corrente** (`route_disagreement_action`): está desligada. No piloto, o valor da v14.1 ficou
-  mais perto do reapresentado em 456 de 520 valores, porque a rota acumulada soma o anual da DFP anterior na base original com o
-  comparativo reapresentado. A evidência está em `data/audits/v15_20261024/piloto/b5_rota_documento_corrente.json`. Foi oferecida
-  uma variante guardada, aplicada só quando o comparativo não foi reapresentado.
-- **PL da Viver (2021-09) e da CBA (2022-09):** continuam ambíguos, com três valores diferentes para o PL.
-- **BRST3 2025 e FRAS4 2011-12 e 2013-04:** continuam como quebras da série B3, porque os avisos são PDFs escaneados.
+- **B5, rota acumulada do documento corrente** (`route_disagreement_action`): fica desligada. O pesquisador aprovou uma variante
+  restrita (só preencher lacunas e só com o comparativo do ano anterior igual ao publicado), com a condição de os valores baterem
+  com o reapresentado. No piloto, todas as 151 células passam na guarda, e mesmo assim a rota bate com o reapresentado em 8 de 81
+  (a v14.1 em 55): o acumulado do ano do ITR corrente não fecha com a soma dos trimestres já publicados. Evidência em
+  `data/audits/v15_20261024/piloto/b5_guarda_comparativo.json`. As lacunas dessas células ficam como ausência justificada.
 - **Cenário dos critérios anteriores e seletor de amostra da interface:** saem depois da validação da v15. Já está aprovado e é
   uma etapa, não uma decisão em aberto; com isso, a amostra principal do trabalho passa a ser a base v15.
 

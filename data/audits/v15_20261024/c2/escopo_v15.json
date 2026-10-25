@@ -1,0 +1,93 @@
+{
+ "descricao": "v15, C2: janelas consolidadas zeradas de comparativos em que o individual do mesmo documento é o equivalente (companhia sem controlada no período comparado), no formato operand_level_individual_equivalent da política de escopo v12. A preparação da v15 (anexos) escreve scope_policy_v15.json = v12 + estas entradas.",
+ "review_date": "2026-10-24",
+ "operand_level_individual_equivalent": [
+  {
+   "document_key": "BR_CVM_014443|ITR|2023-09-30|1|132163",
+   "company_id": "BR_CVM_014443",
+   "empresa": "CIA SANEAMENTO BASICO EST SAO PAULO",
+   "restricted_windows": [
+    {
+     "exercise_order": "PENÚLTIMO",
+     "start_date": "2022-01-01",
+     "end_date": "2022-09-30",
+     "statements": "DFC_MI:60,DRA:7,DRE:46,DVA:41"
+    },
+    {
+     "exercise_order": "PENÚLTIMO",
+     "start_date": "2022-07-01",
+     "end_date": "2022-09-30",
+     "statements": "DRA:7,DRE:46"
+    }
+   ],
+   "equivalence": "equivalente",
+   "basis": "Primeiro consolidado da companhia (ITR 3T23); comparativos consolidados 3T22/9M22 zerados; individual do mesmo documento = original do ITR 3T22 (121794): receita 5.987.739 e 16.123.529 mil. Única controlada, SABESP Olímpia S/A, constituída em 11/08/2023; demais SPEs são controladas em conjunto. Em 2022 não havia controlada.; DFC individual 9M22 6.01 = 2.569.167 mil (formulário p.9; consolidado p.20 = 0)",
+   "comparability_alert": "nova controlada (Olímpia) desde 11/08/2023, consolidada a partir do ITR 3T23",
+   "evidence_available_date": "2023-11-09",
+   "evidence": {
+    "rules": "data/audits/v15_20261024/documentary_control_rules_v6.json (REVIEWED_COMPARATIVE_132163_*, category documentary_scope_review, mark_not_reported_window)",
+    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=132163",
+    "source_sha256": "2d144578fe96e3886ab6b397d2133b2c53016e96007ac02bf5bfb57ea8a864b1",
+    "source_location": "Notas explicativas (anexo 2 do pacote RAD): p.2-3 nota 1: SABESP Olímpia S/A constituída em 11/08/2023; 'a Companhia realizou a consolidação da SABESP Olímpia S/A nas informações trimestrais de 30 de setembro de 2023'; p.5 nota 3.1: 100% de participação direta em 30/09/2023; p.24: demais SPEs 'controladas em conjunto'. Formulário: p.17 DFs Consolidadas/DRE: 3.01 6.453.246 | 18.306.152 | 0 | 0 (3T23, 9M23, 3T22, 9M22); p.6 DFs Individuais/DRE: 6.453.246 | 18.306.152 | 5.987.739 | 16.123.529",
+    "local_pdf": "data/audits/v15_20261024/c2/evidencias/132163_sabesp_itr_3t23_notas_explicativas.pdf",
+    "local_pdf_formulario": "data/audits/v15_20261024/c2/evidencias/132163_sabesp_itr_3t23_formulario.pdf",
+    "local_pdf_formulario_sha256": "81863430f355b84093811e7e717d0942bffcd59937f9bb25928067d75a736862",
+    "mechanical": "accounting_released itr_2023 (consolidado PENÚLTIMO: 46 linhas DRE por janela, todas zero) e itr_2022 doc 121794"
+   }
+  },
+  {
+   "document_key": "BR_CVM_014443|DFP|2023-12-31|1|134989",
+   "company_id": "BR_CVM_014443",
+   "empresa": "CIA SANEAMENTO BASICO EST SAO PAULO",
+   "restricted_windows": [
+    {
+     "exercise_order": "PENÚLTIMO",
+     "start_date": "2022-01-01",
+     "end_date": "2022-12-31",
+     "statements": "DFC_MI:54,DRA:6,DRE:41,DVA:40"
+    }
+   ],
+   "equivalence": "equivalente",
+   "basis": "Comparativo consolidado 2022 zerado; individual do mesmo documento = original da DFP 2022 (124536): receita 22.055.720 mil. Única controlada, SABESP Olímpia S/A, constituída em 11/08/2023, operações iniciadas em dezembro de 2023; demais SPEs são controladas em conjunto. Em 2022 não havia controlada.; DFC individual FY22 6.01 = 3.967.599 mil (p.9; consolidado p.19 = 0)",
+   "comparability_alert": "nova controlada (Olímpia) desde 11/08/2023; receita consolidada 2023 25.572.056 mil contra individual 25.568.712 mil",
+   "evidence_available_date": "2024-03-21",
+   "evidence": {
+    "rules": "data/audits/v15_20261024/documentary_control_rules_v6.json (REVIEWED_COMPARATIVE_134989_*, category documentary_scope_review, mark_not_reported_window)",
+    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=134989",
+    "source_sha256": "49b85df7d9229b8f376659343f33b552685228c3ef36f87dc24ab4332c047ff6",
+    "source_location": "Notas explicativas (anexo 2 do pacote RAD): p.3 (F-3) nota 1: 'no dia 11 de agosto de 2023 foi constituída a SABESP Olímpia S/A'; 'As operações foram iniciadas em dezembro de 2023'; p.7 (F-7) nota 3.1: 'Em 31 de dezembro de 2023 a SABESP possuia 100% de participação direta na SABESP Olímpia S/A'; p.49 nota 12: demais SPEs em controle compartilhado 'exceto quanto a SABESP Olímpia'. Formulário: p.17 DFs Consolidadas/DRE: 3.01 Último Exercício 25.572.056 | Penúltimo 0; p.7 DFs Individuais/DRE: 3.01 25.568.712 | 22.055.720",
+    "local_pdf": "data/audits/v15_20261024/c2/evidencias/134989_sabesp_dfp_2023_notas_explicativas.pdf",
+    "local_pdf_formulario": "data/audits/v15_20261024/c2/evidencias/134989_sabesp_dfp_2023_formulario.pdf",
+    "local_pdf_formulario_sha256": "3a88456a69b7304a867721ec5ec33f249f88242f1e3c66bcc7672ba079a304e0",
+    "mechanical": "accounting_released dfp_2023 (consolidado PENÚLTIMO 2022: 41 linhas DRE, todas zero) e dfp_2022 doc 124536"
+   }
+  },
+  {
+   "document_key": "BR_CVM_020044|DFP|2023-12-31|1|134929",
+   "company_id": "BR_CVM_020044",
+   "empresa": "CSU DIGITAL S.A.",
+   "restricted_windows": [
+    {
+     "exercise_order": "PENÚLTIMO",
+     "start_date": "2022-01-01",
+     "end_date": "2022-12-31",
+     "statements": "DFC_MI:38,DRA:5,DRE:30,DVA:40"
+    }
+   ],
+   "equivalence": "equivalente",
+   "basis": "Primeiro consolidado da companhia (DFP 2023); comparativo consolidado 2022 zerado; individual do mesmo documento = DFP 2022 v2 (133295): receita 537.168 mil. Única controlada, CSU International LLC, constituída em 21/12/2022 e sem operações comerciais até 31/12/2022; receita consolidada 2023 = individual (530.233 mil).",
+   "comparability_alert": "controlada CSU International LLC constituída em 21/12/2022, sem operações em 2022, consolidada a partir da DFP 2023",
+   "evidence_available_date": "2024-03-20",
+   "evidence": {
+    "rules": "data/audits/v15_20261024/documentary_control_rules_v6.json (REVIEWED_COMPARATIVE_134929_*, category documentary_scope_review, mark_not_reported_window)",
+    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=134929",
+    "source_sha256": "674096cd7c5f25486c75223a60329810f732dc5088bb8434e41db6537f2e8e2f",
+    "source_location": "Notas explicativas (anexo 2 do pacote RAD): p.8 nota 1: 'controladora da subsidiária integral CSU International LLC, constituída em 21 de dezembro de 2022 [...] Até 31 de dezembro de 2022 a CSU International LLC não realizou operações comerciais'; p.9 nota 2.2: consolidação da 'CSU Digital S.A e sua controlada em 31 de dezembro de 2023'. Formulário: p.21 DFs Consolidadas/DRE: 3.01 530.233 | 0 | 0 (2023, 2022, 2021); p.8 DFs Individuais/DRE: 530.233 | 537.168 | 514.049",
+    "local_pdf": "data/audits/v15_20261024/c2/evidencias/134929_csu_dfp_2023_notas_explicativas.pdf",
+    "local_pdf_formulario": "data/audits/v15_20261024/c2/evidencias/134929_csu_dfp_2023_formulario.pdf",
+    "local_pdf_formulario_sha256": "c44468880843fc1b2842b911b9e3f8245e3e90ef01859e8e20db0d487c85bd1a",
+    "mechanical": "accounting_released dfp_2023 (consolidado PENÚLTIMO 2022: DRE 30, DRA 5, DFC_MI 38, DVA 40 linhas, todas zero) e dfp_2022 doc 133295 v2"
+   }
+  }
+ ]
+}

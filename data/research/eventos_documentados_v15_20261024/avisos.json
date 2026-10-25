@@ -537,5 +537,104 @@
   "arquivo": "documentos/p405005.pdf",
   "sha256": "1de712f8083588833950273f0670b8994f737c84f6b1b5989d3036fa1adedd29",
   "caracteres": 0
+ },
+ "p373801": {
+  "codigo_cvm": "6211",
+  "entrega": "2013-04-04",
+  "categoria": "Assembleia",
+  "assunto": "Aprovados o Relatório dos Administradores, as Demonstrações Financeiras e respectivos pareceres da auditoria independente e do Conselho Fiscal||Destinação dos Resultados||Distribuição de Dividendos/Juros sobre Capital Próprio||Eleição de Membros dos Conselhos de Administração e Fiscal||Remuneração dos Administradores e Conselheiros",
+  "versao": "",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=373801&numSequencia=0&numVersao=0",
+  "arquivo": "documentos/p373801.pdf",
+  "sha256": "58a05ac9747b084b5e59888520b0b0ba61005d9f4a73a0d0db801815b46e500a",
+  "caracteres": 0
+ },
+ "845390": {
+  "codigo_cvm": "27693",
+  "entrega": "2024-12-30",
+  "categoria": "Fato Relevante",
+  "assunto": "Distribuição de Dividendos/Juros sobre Capital Próprio",
+  "versao": "1",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1320664&numSequencia=845390&numVersao=1",
+  "arquivo": "documentos/845390.pdf",
+  "sha256": "808d38f350196bfa28d3af6d17511dc1a0fd9d10dcf0d7dcfa0a7f8e7d32ec52",
+  "caracteres": 0
+ },
+ "845391": {
+  "codigo_cvm": "27693",
+  "entrega": "2024-12-30",
+  "categoria": "Reunião da Administração",
+  "assunto": "Distribuição de Dividendos/Juros sobre Capital Próprio",
+  "versao": "1",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1320665&numSequencia=845391&numVersao=1",
+  "arquivo": "documentos/845391.pdf",
+  "sha256": "e876ada1ea25b3a7411891cd5f52b22ab69aa6b0ba6d5d4507a70a837e6fd495",
+  "caracteres": 0
+ },
+ "845752": {
+  "codigo_cvm": "27693",
+  "entrega": "2025-01-02",
+  "categoria": "Fato Relevante",
+  "assunto": "Distribuição de Dividendos/Juros sobre Capital Próprio",
+  "versao": "2",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1321026&numSequencia=845752&numVersao=2",
+  "arquivo": "documentos/845752.pdf",
+  "sha256": "e7773d45df760d8e63e4b7f85e5bc1f28c2cb0d8c77ff5cf24544534bd086649",
+  "caracteres": 0
+ },
+ "846000": {
+  "codigo_cvm": "27693",
+  "entrega": "2025-01-02",
+  "categoria": "Reunião da Administração",
+  "assunto": "Distribuição de Dividendos/Juros sobre Capital Próprio",
+  "versao": "1",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1321274&numSequencia=846000&numVersao=1",
+  "arquivo": "documentos/846000.pdf",
+  "sha256": "1a322a60b65694ae6959e49d91454f89587040476a5e9b71b290a059d9877d78",
+  "caracteres": 0
+ },
+ "846007": {
+  "codigo_cvm": "27693",
+  "entrega": "2025-01-02",
+  "categoria": "Reunião da Administração",
+  "assunto": "Distribuição de Dividendos/Juros sobre Capital Próprio",
+  "versao": "3",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1321281&numSequencia=846007&numVersao=3",
+  "arquivo": "documentos/846007.pdf",
+  "sha256": "e876ada1ea25b3a7411891cd5f52b22ab69aa6b0ba6d5d4507a70a837e6fd495",
+  "caracteres": 0
+ },
+ "846014": {
+  "codigo_cvm": "27693",
+  "entrega": "2025-01-02",
+  "categoria": "Relatório Proventos",
+  "assunto": "",
+  "versao": "1",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1321288&numSequencia=846014&numVersao=1",
+  "arquivo": "documentos/846014.pdf",
+  "sha256": "3c57d05b3f30ac8484b8ecf2922a8d1ed59a42950349d02b221b75841ee8b637",
+  "caracteres": 0
+ },
+ "889710": {
+  "codigo_cvm": "27693",
+  "entrega": "2025-04-24",
+  "categoria": "Aviso aos Acionistas",
+  "assunto": "Dividendos/Juros sobre Capital Próprio",
+  "versao": "1",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1364984&numSequencia=889710&numVersao=1",
+  "arquivo": "documentos/889710.pdf",
+  "sha256": "b10cf8869615ba98ca141aff687f68998807088e7429fbabb4a53f9a1c489350",
+  "caracteres": 0
+ },
+ "890873": {
+  "codigo_cvm": "27693",
+  "entrega": "2025-04-28",
+  "categoria": "Relatório Proventos",
+  "assunto": "",
+  "versao": "2",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1366147&numSequencia=890873&numVersao=2",
+  "arquivo": "documentos/890873.pdf",
+  "sha256": "89082d048d35ba6b56841143de9b771289b7aecca228837a71d5694ac91f686d",
+  "caracteres": 0
  }
 }

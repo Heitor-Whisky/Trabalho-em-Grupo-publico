@@ -2,9 +2,9 @@
   "origens": {
     "serie_b3_20261002": {
       "conferencia_identica": true,
-      "eventos_dinheiro": 19,
+      "eventos_dinheiro": 22,
       "eventos_acoes": 12,
-      "quebras_resolvidas": 30,
+      "quebras_resolvidas": 32,
       "simbolos": [
         "BLUT3.B3",
         "BRPR3.B3",
@@ -18,20 +18,30 @@
     },
     "serie_b3_v11_20261004": {
       "conferencia_identica": true,
-      "eventos_dinheiro": 19,
+      "eventos_dinheiro": 22,
       "eventos_acoes": 0,
       "quebras_resolvidas": 1,
       "simbolos": [
         "BISA3.B3"
       ]
+    },
+    "serie_b3_v12_20261017": {
+      "conferencia_identica": true,
+      "eventos_dinheiro": 22,
+      "eventos_acoes": 0,
+      "quebras_resolvidas": 1,
+      "simbolos": [
+        "BRST3.B3"
+      ]
     }
   },
   "eventos": "data\\research\\eventos_documentados_v15_20261024\\eventos_documentados.csv",
-  "eventos_sha256": "f5a8b86db0409bcf625a788decb5f3019fe6aa1c8b95971ea6d8cfeb7b333167",
+  "eventos_sha256": "2e1c62cc9cb27f3de3ce761faf16bd2113f96ec8a6e572d4870754efd3c6afe5",
   "simbolos_substituidos": [
     "BISA3.B3",
     "BLUT3.B3",
     "BRPR3.B3",
+    "BRST3.B3",
     "FRAS4.B3",
     "JBSS3.B3",
     "LAME3.B3",
@@ -40,6 +50,6 @@
     "ZAMP3.B3"
   ],
   "series_formacao_v14_sha256": "92c4d26ad6836d557ead7569ff2371a9f0f11414f1737da75058b1ec4d7f2646",
-  "series_formacao_v15_sha256": "fd297edf57e4db97d60bf0586991fb1bcf5e1932e3dfd9123ec75d1b595af50c",
+  "series_formacao_v15_sha256": "411bd032856fd611891b06fe8e0a8978f24eae131877afec8db7efb9e32f7c8b",
   "barras": 285631
 }

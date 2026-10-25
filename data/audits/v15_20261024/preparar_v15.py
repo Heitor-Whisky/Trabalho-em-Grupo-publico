@@ -19,7 +19,9 @@ Passo "anexos" (depois da coleta e da montagem das versões do RAD, data/researc
   da linha corrigida (o mesmo erro da fonte, por exemplo a escala); cada regra copiada aponta a de origem (cloned_from). Uma linha da
   versão anterior com outro valor não recebe a regra e passa pelos controles como qualquer linha. Antes, as regras de escala da v12 cuja
   prova está no próprio documento (c2/escala_evidencia_no_documento.json: Wilson Sons, ITR 1T21) passam à data de recebimento, e entram as
-  correções de valor com prova no PDF do próprio documento (c2/regras_valor.json: PL consolidado e individual da Vittia no ITR 3T22);
+  correções de valor com prova no PDF do próprio documento (c2/regras_valor.json: PL da Vittia no ITR 3T22, da Viver no ITR 3T21, da CBA
+  no ITR 3T22 e da CESP no ITR 2T22) e as regras de escala dos ITR de 2012 da Sergen (c2/regras_escala.json: escala declarada MIL
+  contradita pelo próprio documento; uma regra por linha, geradas aqui e conferidas pelo número de linhas e pelo sha256 revisados);
 - contas candidatas e documentos v15: os da v12 mais a projeção, por etapa, das duas pastas novas (DFP 2026 e versões do RAD), pelo
   mesmo código (preparar_v11.project); nenhuma linha da v12 muda (conferido);
 - controles v10: os v9 mais os controles das linhas novas (catálogo v6, mesma política) e, nos documentos com linhas restritas pela
@@ -27,7 +29,8 @@ Passo "anexos" (depois da coleta e da montagem das versões do RAD, data/researc
   substituídas;
 - política B v15 = B v14 (a regra B5, route_disagreement_action, fica desligada: o piloto mostrou que a rota do documento corrente se
   afasta do reapresentado; ver piloto/b5_rota_documento_corrente.json); dicionário básico v15 = v10d + same_document_growth.
-  zero_comparative_from_prior_document (B11); configurações das etapas e das rodadas PIT, reapresentada e ICPC 09 (PIT e ICPC 09 com o
+  zero_comparative_from_prior_document (B11); política de escopo v15 = v12 + as janelas de c2/escopo_v15.json (comparativos
+  consolidados zerados da Sabesp e da CSU em que o individual do mesmo documento é o equivalente); configurações das etapas e das rodadas PIT, reapresentada e ICPC 09 (PIT e ICPC 09 com o
   conhecimento adiado da v14.1), reintegração e lacunas (com as antecessoras de maturidade da base), saída em C:/motor_execucoes/v15_20261024.
 Recibo: anexos_v15.json.
 """
@@ -60,6 +63,7 @@ CONTROLS_V9, CONTROLS_V10 = V13 / "account_controls_reviewed_v9.parquet", OUT / 
 DOCS_V12, DOCS_V15 = V12 / "documents_v12.parquet", OUT / "documents_v15.parquet"
 POLICY_V14, POLICY_V15 = V14 / "policy_B_v14.json", OUT / "policy_B_v15.json"
 DICT_BASIC, DICT_V15 = ROOT / "data/audits/v10d_20261001/basic_dictionary_v10d.json", OUT / "basic_dictionary_v15.json"
+SCOPE_V12, SCOPE_V15 = V12 / "escopo/scope_policy_v12.json", OUT / "scope_policy_v15.json"
 BASE_CONFIG = ROOT / "data/exports/mestrado_didatico_v14_1_20261019/config_used.json"
 AUTH = "Plano v15 aprovado pelo pesquisador em 24/10/2026 (regras B1-B11 adotadas como recomendado); cada aplicação é hipótese marcada."
 EQUITY_RULE = {"version": "equity-supported-by-subaccounts-v15-20261024"}
@@ -161,8 +165,18 @@ def _copy(rule, row, match):
     return c
 
 
+def released(company_ids):
+    """Released rows of the companies: preparar_v12.released (round5, round12-16) plus the round17 folders of the 59 companies the v12
+    selection added (preparar_v12.DIRS17), which preparar_v12.released does not read."""
+    frames = P12.released(company_ids)
+    for folder in P12.DIRS17.values():
+        part = [pl.read_parquet(q).filter(pl.col("company_id").is_in(company_ids)) for q in sorted((folder / "accounting_released").glob("*.parquet"))]
+        frames += [f for f in part if f.height]
+    return frames
+
+
 def _released_lines(companies, keep):
-    frames = P12.released(sorted(companies))
+    frames = released(sorted(companies))
     return pl.concat([keep(f.with_columns(pl.col("document_id").cast(pl.String))).select(MATCH + ["document_id", "canonical_id", "value_original_canonical"])
                       for f in frames], how="vertical_relaxed").unique("canonical_id")
 
@@ -198,10 +212,58 @@ def c2_value_rules():
     return rules
 
 
+def c2_scale_rules():
+    """C2 (c2/regras_escala.json): documents whose declared scale the document itself contradicts; one rule per released line of the
+    document (factor and corrected scale of the document, the line's current normalized value as expected), checked against the
+    recorded line count and rule sha256 of each document."""
+    import hashlib
+    spec = json.loads((OUT / "c2/regras_escala.json").read_text("utf8"))["documentos"]
+    keys = ["company_id", "document_id", "filing_version", "statement_type", "account_code", "consolidated", "start_date", "end_date", "currency",
+            "scale", "equity_column", "exercise_order", "canonical_id"]
+    shared = ["action", "factor", "corrected_scale", "review_status", "reason", "source_url", "source_path", "source_sha256", "source_location",
+              "review_date", "evidence_available_date", "availability_basis", "category"]
+    rules = []
+    for d in spec:
+        if hashlib.sha256((ROOT / d["source_path"]).read_bytes()).hexdigest() != d["source_sha256"]:
+            raise ValueError(f"evidência de escala com hash diferente: {d['source_path']}")
+        lines = pl.concat([f.with_columns(pl.col("document_id").cast(pl.String)).filter(
+            (pl.col("document_id") == d["document_id"]) & (pl.col("filing_version") == d["filing_version"]))
+            for f in released([d["company_id"]])], how="vertical_relaxed").unique("canonical_id")
+        doc_rules = [{"rule_id": f"V15-SCALE-{d['document_id']}-{row['canonical_id'][:20]}", "match": {k: row[k] for k in keys},
+                      **{k: d[k] for k in shared}, "expected_normalized_value": None if row["analytic_value"] is None else format(row["analytic_value"], "f")}
+                     for row in lines.iter_rows(named=True)]
+        canon = sorted(json.dumps(r, ensure_ascii=False, sort_keys=True) for r in doc_rules)
+        if len(doc_rules) != d["linhas"] or hashlib.sha256("\n".join(canon).encode()).hexdigest() != d["regras_sha256"]:
+            raise ValueError(f"regras de escala de {d['document_id']}: linhas ou conteúdo diferentes dos revisados")
+        rules += doc_rules
+    return rules
+
+
 def c2_documents():
-    """Documents whose controls are recalculated with catalog v6: re-dated scale rules and C2 value rules."""
+    """Documents whose controls are recalculated with catalog v6: re-dated scale rules, C2 scale rules and C2 value rules."""
     scale = json.loads((OUT / "c2/escala_evidencia_no_documento.json").read_text("utf8"))["documentos"]
-    return {(d["company_id"], d["document_id"]) for d in scale} | {(r["match"]["company_id"], r["match"]["document_id"]) for r in c2_value_rules()}
+    new_scale = json.loads((OUT / "c2/regras_escala.json").read_text("utf8"))["documentos"]
+    return ({(d["company_id"], d["document_id"]) for d in scale + new_scale}
+            | {(r["match"]["company_id"], r["match"]["document_id"]) for r in c2_value_rules()})
+
+
+def scope_policy_v15():
+    """Scope policy v15 = v12 + the C2 individual-equivalent windows of c2/escopo_v15.json (document keys not already in v12)."""
+    import hashlib
+    v12 = json.loads(SCOPE_V12.read_text("utf8"))
+    extra = json.loads((OUT / "c2/escopo_v15.json").read_text("utf8"))["operand_level_individual_equivalent"]
+    if {e["document_key"] for e in extra} & {e["document_key"] for e in v12["operand_level_individual_equivalent"]}:
+        raise ValueError("política de escopo v15: documento já presente na v12")
+    for e in extra:
+        for k in ("local_pdf", "local_pdf_formulario"):
+            want = e["evidence"].get(k + "_sha256") or e["evidence"]["source_sha256"]
+            if e["evidence"].get(k) and hashlib.sha256((ROOT / e["evidence"][k]).read_bytes()).hexdigest() != want:
+                raise ValueError(f"evidência de escopo com hash diferente: {e['evidence'][k]}")
+    v15 = v12 | {"version": v12["version"] + "+v15-20261024", "operand_level_individual_equivalent": v12["operand_level_individual_equivalent"] + extra}
+    from marketdata.analytics.scope_policy import ScopePolicy
+    ScopePolicy(v15)
+    SCOPE_V15.write_text(json.dumps(v15, ensure_ascii=False, indent=1), encoding="utf8")
+    return {"entradas_v12": len(v12["operand_level_individual_equivalent"]), "entradas_novas": len(extra), "sha256": P.compute_file_sha256(SCOPE_V15)}
 
 
 def clone_rules(rad, docs):
@@ -209,7 +271,7 @@ def clone_rules(rad, docs):
     catalog = json.loads(CATALOG_V5.read_text("utf8"))
     rules = catalog["rules"]
     redated = redate_scale_rules(rules)
-    rules += c2_value_rules()
+    rules += c2_scale_rules() + c2_value_rules()
     targets = pl.DataFrame(sorted({(r["match"]["company_id"], str(r["match"]["document_id"])) for r in rules}), schema=["company_id", "document_id"], orient="row")
     prior = prior_rows_for(_released_lines(set(targets["company_id"]), lambda f: f.join(targets, on=["company_id", "document_id"], how="semi")), rad, docs)
     index = {}
@@ -264,7 +326,7 @@ def controls_v10(policy, new_frames, rule_docs, redated_docs=()):
     if added["canonical_id"].is_in(old["canonical_id"].implode()).any():
         raise ValueError("controle de linha nova já existe nos v9")
     balance = old.filter(pl.col("treatment_timeline").str.contains("balance_assets_liabilities_equity"))
-    frames = P12.released(sorted(set(balance["company_id"])))
+    frames = released(sorted(set(balance["company_id"])))
     ids = balance["canonical_id"].implode()
     target = set()
     for f in frames:
@@ -283,7 +345,7 @@ def controls_v10(policy, new_frames, rule_docs, redated_docs=()):
     if redated_docs:  # C2: every account of a document with a re-dated scale rule or a C2 value rule, recalculated with catalog v6
         rd = pl.DataFrame(sorted(redated_docs), schema=["company_id", "document_id"], orient="row")
         parts = [f.with_columns(pl.col("document_id").cast(pl.String)).join(rd, on=["company_id", "document_id"], how="semi")
-                 for f in P12.released(sorted(set(rd["company_id"])))]
+                 for f in released(sorted(set(rd["company_id"])))]
         parts = [AccountingControls(catalog, policy).transform(p)["accounts"] for p in parts if p.height]
         scaled = pl.concat(parts, how="diagonal_relaxed").select(old.columns)
         replaced = pl.concat([replaced.filter(~pl.col("canonical_id").is_in(scaled["canonical_id"].implode())), scaled])
@@ -352,7 +414,9 @@ def anexos():
     dictionary["same_document_growth"] = dictionary["same_document_growth"] | {"zero_comparative_from_prior_document": ZERO_RULE}
     dictionary["version"] = dictionary["version"] + "+v15-20261024"
     DICT_V15.write_text(json.dumps(dictionary, ensure_ascii=False, indent=2), encoding="utf8")
-    replacements = {str(CONTROLS_V9): str(CONTROLS_V10), str(METADATA_V5): str(METADATA_V6), str(DOCS_V12): str(DOCS_V15), str(DICT_BASIC): str(DICT_V15)}
+    receipt["escopo"] = scope_policy_v15()
+    replacements = {str(CONTROLS_V9): str(CONTROLS_V10), str(METADATA_V5): str(METADATA_V6), str(DOCS_V12): str(DOCS_V15), str(DICT_BASIC): str(DICT_V15),
+                    str(SCOPE_V12): str(SCOPE_V15)}
     stage_configs = {}
     for path in [Path(s["config"]) for s in run_pit["stages"]] + [V14 / "individual_config_icpc09_v14.json"]:
         cfg = json.loads(path.read_text("utf8"))
@@ -371,11 +435,16 @@ def anexos():
         base = json.loads(source.read_text("utf8"))
         cfg = rewrite(base, replacements) | {"output": str(EXEC / run / "regeneracao")}
         changed = {k for k, v in flat(cfg).items() if flat(base).get(k) != v}
-        allowed = {"output", "comparability_policy", "documents"} | {k for k in changed if k.startswith("stages[") and k.endswith((".config", ".accounts"))}
-        if not changed <= allowed or "comparability_policy" not in changed:
+        allowed = {"output", "comparability_policy", "documents", "scope_policy"} | {k for k in changed if k.startswith("stages[") and k.endswith((".config", ".accounts"))}
+        if not changed <= allowed or not {"comparability_policy", "scope_policy"} <= changed:
             raise ValueError(f"run_{run}_v15: chaves inesperadas {changed - allowed}")
         (CONFIGS / f"run_{run}_v15.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=2), encoding="utf8")
-        if run != "icpc09":
+        if run != "icpc09":  # the pilot (piloto_empresas.parquet) is the same run on the pilot's companies, in C:/motor_execucoes/v15_piloto
+            pilot = cfg | {"selection": str(OUT / "piloto_empresas.parquet"), "output": f"C:/motor_execucoes/v15_piloto/{run}"}
+            (CONFIGS / f"run_{run}_piloto_v15.json").write_text(json.dumps(pilot, ensure_ascii=False, indent=2), encoding="utf8")
+            preint = json.loads((V14 / f"configs/reintegrar_{run}_v14.json").read_text("utf8"))
+            preint.update(source_partitions=f"C:/motor_execucoes/v15_piloto/{run}/integration_partitions", output=f"C:/motor_execucoes/v15_piloto/{run}_reintegrado")
+            (CONFIGS / f"reintegrar_{run}_piloto_v15.json").write_text(json.dumps(preint, ensure_ascii=False, indent=2), encoding="utf8")
             reint = json.loads((V14 / f"configs/reintegrar_{run}_v14.json").read_text("utf8"))
             reint.update(source_partitions=str(EXEC / run / "regeneracao/integration_partitions"), output=str(EXEC / run / "reintegrado"))
             (CONFIGS / f"reintegrar_{run}_v15.json").write_text(json.dumps(reint, ensure_ascii=False, indent=2), encoding="utf8")
@@ -386,7 +455,7 @@ def anexos():
                 final = gaps | {"baseline": str(V141 / "pit/lacunas_final/celulas.parquet")}
                 (CONFIGS / "lacunas_pit_v15_final.json").write_text(json.dumps(final, ensure_ascii=False, indent=2), encoding="utf8")
     receipt.update(configuracoes={Path(k).name: Path(v).name for k, v in replacements.items()},
-                   insumos={str(p.relative_to(ROOT)): P.compute_file_sha256(p) for p in (CATALOG_V6, METADATA_V6, CONTROLS_V10, POLICY_V15, DICT_V15, DOCS_V15)},
+                   insumos={str(p.relative_to(ROOT)): P.compute_file_sha256(p) for p in (CATALOG_V6, METADATA_V6, CONTROLS_V10, POLICY_V15, DICT_V15, DOCS_V15, SCOPE_V15)},
                    regras_novas={"route_disagreement_action": "desligada (piloto/b5_rota_documento_corrente.json)", "zero_comparative_from_prior_document": ZERO_RULE,
                                  "equity_supported_by_subaccounts": EQUITY_RULE}, antecessoras_lacunas=predecessors)
     (OUT / "anexos_v15.json").write_text(json.dumps(receipt, ensure_ascii=False, indent=2, default=str), encoding="utf8")

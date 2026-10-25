@@ -1,0 +1,42 @@
+{
+ "regra": "B5 restrita aprovada em 24/10/2026: preencher só lacunas e só quando o comparativo do ano anterior no documento corrente é igual ao publicado no ITR do ano anterior",
+ "data": "2026-10-24",
+ "piloto": "as mesmas 23 companhias de b5_rota_documento_corrente.json (C:/motor_execucoes/v15_piloto), contra o PIT reintegrado da v14.1 e o reapresentado da v14",
+ "guarda_base_comprovada": {
+  "leitura": "nenhuma das 714 células da regra tem a base contábil da rota acumulada comprovada por períodos sobrepostos: no corte do sinal a DFP do ano anterior e o ITR corrente não têm período em comum, então essa guarda desligaria a regra por completo",
+  "por_status": [
+   {
+    "base_rota": "sem_base",
+    "len": 563
+   },
+   {
+    "base_rota": "missing_exact_period_bridge",
+    "len": 132
+   },
+   {
+    "base_rota": "restatement_without_period_bridge",
+    "len": 19
+   }
+  ]
+ },
+ "guarda_comparativo_igual": {
+  "celulas_com_rota_acumulada_mantida": 151,
+  "passam_na_guarda": 151,
+  "onde_a_v14_1_tinha_valor": {
+   "celulas": 82,
+   "com_reapresentado": 81,
+   "b5_igual_ao_reapresentado": 8,
+   "v14_1_igual_ao_reapresentado": 55,
+   "b5_mais_perto": 15
+  },
+  "onde_a_v14_1_tinha_lacuna": {
+   "celulas": 69,
+   "com_reapresentado": 6,
+   "b5_igual_ao_reapresentado": 4,
+   "v14_1_igual_ao_reapresentado": 0,
+   "b5_mais_perto": 0
+  }
+ },
+ "causa": "a diferença não vem de comparativo reapresentado: o acumulado do ano do ITR corrente não fecha com a soma dos trimestres já publicados do mesmo ano (ex.: CELGPAR 30/09/2016, acumulado de 9 meses 250.845 mil contra 55.479 mil dos três trimestres; Panatlântica 30/09/2015, 9.792 mil contra 9.625 mil), e os números finais (reapresentado) ficam com os trimestres",
+ "decisao": "B5 continua desligada na v15, pelo critério aprovado (entra só se os valores preenchidos baterem com o reapresentado): a guarda não separa os casos (todas as células passam) e a rota erra contra o reapresentado na maioria dos casos conferíveis. As lacunas dessas células ficam como ausência justificada (rotas válidas divergentes sem prova de qual está certa)."
+}
