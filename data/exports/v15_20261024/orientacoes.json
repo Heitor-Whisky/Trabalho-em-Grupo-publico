@@ -1,0 +1,54 @@
+[
+  {
+    "assunto": "Painel v15",
+    "orientacao": "Painel v15 (plano de 24/10/2026): as versões anteriores dos ITR/DFP reapresentados, baixadas do RAD da CVM, entram com a data de entrega de cada versão (o lucro, a receita e os demais operandos passam a ser conhecidos na data em que foram publicados, e não só na reapresentação); DFP 2026 dos exercícios não civis; PL mantido quando fecha com as subcontas; curadoria documental (PL, escala e escopo com prova no próprio documento); comparativo zero substituído pelo documento do próprio período. Cada célula alterada tem a causa lida na trilha. 19217 observações, 428 companhias."
+  },
+  {
+    "assunto": "PIT e reapresentado",
+    "orientacao": "Colunas principais: valor como publicado na época (point-in-time), para regressões de retorno. Colunas *_restated: valor mais recente publicado para a mesma janela, para níveis comparáveis; nunca para prever retornos. Para crescimento, use <var>_ttm_yoy_single_basis (receita, EBIT, lucro total, FCO): nunca compara anos em bases contábeis diferentes."
+  },
+  {
+    "assunto": "Hipóteses rotuladas",
+    "orientacao": "Toda célula recuperada por hipótese traz o rótulo em coluna própria (__dda_scope, __intangible, __extended_items, __outside) e a hipótese completa na linhagem (hypotheses_json)."
+  },
+  {
+    "assunto": "Lacunas sinalizadas",
+    "orientacao": "Nenhuma lacuna interna é silenciosa: para cada variável principal há colunas __gap (estado), __gap_cause (causa) e __gap_operand. A aba Lacunas resume as causas; docs/pesquisa/LACUNAS_INTERNAS.md explica o vocabulário."
+  },
+  {
+    "assunto": "Uma única base",
+    "orientacao": "Use a aba Painel. Cada linha é uma companhia em uma data de referência. São 277 companhias e 14.106 observações; nenhuma foi removida. As outras abas apenas explicam o conteúdo."
+  },
+  {
+    "assunto": "TTM e recuperações incorporados",
+    "orientacao": "Todos os 200,662 casos de quatro trimestres aceitos possuem TTM na base principal. A soma é usada quando falta uma rota disponível; totais anuais válidos continuam prioritários. Taxas e múltiplos são recalculados a partir dos componentes, não somados."
+  },
+  {
+    "assunto": "Presença de 95%",
+    "orientacao": "A coluna de presença95% é um filtro opcional por observação. Há 8.559 observações de 235 companhias nesse cenário. A base completa permanece na mesma aba."
+  },
+  {
+    "assunto": "Variantes na mesma linha",
+    "orientacao": "EBITDA calculado validado e estimado permanecem em colunas diferentes da mesma linha, assim como ROIC estrito, proxy e de pesquisa. Uma ausência no validado não é preenchida silenciosamente pelo estimado."
+  },
+  {
+    "assunto": "Escopo",
+    "orientacao": "Consolidado e individual herdado estão identificados. A herança assume ausência de controladas quando não há consolidado no inventário conhecido no corte; não é uma conclusão societária comprovada."
+  },
+  {
+    "assunto": "Como ler ausências",
+    "orientacao": "Sem quatro trimestres completos, permanecem as rotas anuais e acumuladas existentes e suas restrições. Lacunas de parcelas não são preenchidas. A lista completa de alertas e datas está no analítico longo."
+  },
+  {
+    "assunto": "Retornos",
+    "orientacao": "Retornos futuros de 3, 6 e 12 meses usam Adjusted Close Yahoo. Datas, preços e alertas estão na mesma linha. Não representam auditoria integral dos ajustes nem garantia de execução."
+  },
+  {
+    "assunto": "Fontes e reprodução",
+    "orientacao": "LEIA_ME_TTM.md, reintegrar.json e dependency_contract.json acompanham esta entrega. CLI e interface usam o mesmo serviço. A origem é a candidata final da v7, cujos valores são iguais aos da v8."
+  },
+  {
+    "assunto": "Seleção e exclusões",
+    "orientacao": "Referência de 337 selecionadas; 277 liberadas e 60 mantidas em revisão segundo decisões anteriores. Não houve nova seleção. A relação completa e os motivos das 60 estão preservados nos auxiliares."
+  }
+]

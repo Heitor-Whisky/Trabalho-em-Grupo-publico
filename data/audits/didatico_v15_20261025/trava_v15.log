@@ -1,0 +1,79 @@
+{
+ "linhas": {
+  "v14_1": 11124,
+  "v15": 11646,
+  "novas": 539,
+  "que_saem": 17,
+  "comuns": 11107
+ },
+ "companhias": {
+  "v14_1": 346,
+  "v15": 348,
+  "novas": [
+   "BR_CVM_001686",
+   "BR_CVM_022772"
+  ],
+  "que_saem": []
+ },
+ "conjuntos": {
+  "complete_basico": {
+   "v14_1": 11124,
+   "v15": 11646
+  },
+  "complete_ampliado": {
+   "v14_1": 10891,
+   "v15": 11382
+  },
+  "complete_mercado": {
+   "v14_1": 9002,
+   "v15": 9398
+  }
+ },
+ "novas_por_causa": {
+  "v14_1:feature_not_known_at_signal": 196,
+  "v14_1:sem_demonstracao": 149,
+  "v14_1:liquidity_below_threshold": 69,
+  "v14_1:endpoint_not_observed": 54,
+  "v14_1:missing_or_invalid_feature": 40,
+  "v14_1:instrument_or_return_unavailable": 25,
+  "v14_1:core_internal_gap_in_feature": 6
+ },
+ "que_saem_por_causa": {
+  "v15:core_internal_gap_in_feature": 10,
+  "v15:missing_or_invalid_feature": 4,
+  "v15:mixed_scope_feature": 2,
+  "v15:feature_not_known_at_signal": 1
+ },
+ "linhas_com_referencia_mudada": 214,
+ "linhas_sem_causa": 0,
+ "celulas_por_causa": {
+  "conjuntos_e_contagens": 16935,
+  "formacao_ou_painel_v15": 807,
+  "limites_de_winsorizacao_por_data": 21588,
+  "painel_contabil_v15": 39603,
+  "proveniencia_formacao_v15": 7885
+ },
+ "colunas_alteradas": 153,
+ "tipos_alterados": [],
+ "colunas_novas": [
+  "capitalizacao_quantidade_documental"
+ ],
+ "colunas_novas_inesperadas": [],
+ "colunas_retiradas": [],
+ "marcas_novas": {
+  "capitalizacao_quantidade_documental": 2
+ },
+ "colunas_fora_do_permitido": [],
+ "problemas_estruturais": {
+  "chaves_duplicadas": {
+   "v14_1": 0,
+   "v15": 0
+  },
+  "chaves_nulas": {
+   "v14_1": 0,
+   "v15": 0
+  },
+  "colunas_ausentes": []
+ },
+ "code_sha256": "c59c3bb91d25e4ee4bf2119d016f0e637b0c1c0816d232791134c6afb070b77b"
+}

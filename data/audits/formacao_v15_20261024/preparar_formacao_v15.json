@@ -1,0 +1,36 @@
+{
+  "base": {
+    "data\\audits\\formacao_v14_1_20261019\\formacao_v14_1.json": "5dbf8d2f4fda52dfcd47e360fcef9ad6a338d1a79117dd65c206565e55792c76"
+  },
+  "painel": {
+    "para": "data\\exports\\v15_20261024\\painel_fundamentos.parquet",
+    "sha256": "60de7e259f378b5757aeb603b6da495c8c605d0025b439833be85b8de6ef788f"
+  },
+  "series": {
+    "data\\research\\serie_b3_20261002\\series_b3.parquet": "data\\research\\serie_b3_v15_20261024\\serie_b3_20261002\\series_b3.parquet",
+    "data\\research\\serie_b3_v11_20261004\\series_b3.parquet": "data\\research\\serie_b3_v15_20261024\\serie_b3_v11_20261004\\series_b3.parquet",
+    "data\\research\\serie_b3_v12_20261017\\series_b3.parquet": "data\\research\\serie_b3_v15_20261024\\serie_b3_v12_20261017\\series_b3.parquet"
+  },
+  "capitalizacao": {
+    "de": "data\\research\\ff3_capitalizacao_v12_4_20261018\\capitalizacao_documental_contemporanea.parquet",
+    "para": "data\\research\\ff3_capitalizacao_v15_20261024\\capitalizacao_documental_contemporanea.parquet",
+    "sha256": "5475e41615e5babb3d99c21713fefd61a7b79e90f5164a76d7c1061291321837"
+  },
+  "chaves": {
+    "instrument_policy": {
+      "presence_sessions": "provider_or_b3_trade"
+    },
+    "endpoint_roll_sessions": 3,
+    "market_signals": {
+      "signal_successions_by_date": true,
+      "signal_previous_selection": true
+    },
+    "event_corrections": {
+      "event_dates_in_span": true,
+      "known_at_rolled_exit": true,
+      "chain_documented_segments": true
+    }
+  },
+  "saida": "743d63ea53c64df9d5a96c5920a54a3337e443c40b2a5c8bd7b895d6ee84f1b9",
+  "code_sha256": "651607f8ecaa63de5c768bba184a724e4023ed56bad0f0304962dcfcb41ac862"
+}

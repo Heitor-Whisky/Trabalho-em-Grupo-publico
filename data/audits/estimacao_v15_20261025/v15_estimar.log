@@ -1,0 +1,41 @@
+C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo\data\audits\estimacao_v12_3_20261018\estimar_v12_3.py:125: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  t["mom_v"] = winsor_by_date(t.assign(mom_v=100 * t["mom_12_1"]), "mom_v")
+C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo\data\audits\estimacao_v12_3_20261018\estimar_v12_3.py:125: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  t["mom_v"] = winsor_by_date(t.assign(mom_v=100 * t["mom_12_1"]), "mom_v")
+C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo\data\audits\estimacao_v12_3_20261018\estimar_v12_3.py:126: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  t["beta_v"] = winsor_by_date(t, "beta_capm")
+{
+ "base": "data\\exports\\mestrado_didatico_v15_20261025",
+ "linhas_base": 11646,
+ "inicio_teste": "2020-03-31",
+ "minimos_treino": [
+  0,
+  16,
+  20
+ ],
+ "amostras": {
+  "completa": null,
+  "sem_novas_v11": "new_v11",
+  "sem_novas_v12": "new_v12",
+  "sem_sinal_mercado_ajustado": "sinal_mercado_ajustado",
+  "sem_capitalizacao_pos_documento": "capitalizacao_pos_documento",
+  "sem_preco_abaixo_1": "preco_abaixo_1",
+  "sem_direitos_economicos": "capitalizacao_direitos_economicos",
+  "sem_capitalizacao_corrigida": "capitalizacao_corrigida",
+  "sem_preco_bruto_abaixo_1": "preco_bruto_abaixo_1",
+  "sem_liquidez_flexivel": "liquidez_flexivel",
+  "sem_historico_curto": "historico_menor_que_um_ano",
+  "sem_ativo_anterior_individual": "ativo_anterior_individual",
+  "sem_contexto_restrito_superado": "contexto_restrito_superado",
+  "sem_capitalizacao_unit": "capitalizacao_unit",
+  "sem_capitalizacao_unit_alupar": "capitalizacao_unit_alupar",
+  "sem_capitalizacao_quantidade_documental": "capitalizacao_quantidade_documental"
+ },
+ "complete_mercado_reconstruido_difere": 0,
+ "linhas_mercado": {
+  "base": 9398,
+  "bm_com_pl_negativo": 10141,
+  "limiar_5pp_recalculado": 9398
+ },
+ "linhas_convencao_ff3_alteradas_no_mercado": 15
+}
