@@ -1,7 +1,8 @@
 """Causa de cada célula diferente entre o painel v14.1 (A) e o v15 (B), lida das trilhas: o mecanismo de causas_v13.py (derivada, ano
 anterior e trimestre aceito, uma companhia por vez) com as causas próprias da v15, na ordem:
 - versao_rad: a trilha de B (ou o documento da observação de B) usa um documento das versões anteriores baixadas do RAD (C1: a versão
-  conhecida no corte, que os dados abertos não guardam), ou a de A dependia do conhecimento adiado e a de B não (o operando passou a
+  conhecida no corte, que os dados abertos não guardam), ou cita um deles na evidência da base contábil (uma reapresentação entre a
+  versão do RAD e a seguinte, que muda a rota válida do TTM), ou a de A dependia do conhecimento adiado e a de B não (o operando passou a
   ser conhecido no corte);
 - dfp_2026: um componente vem da DFP 2026 (A7, round18/contabil_dfp_2026);
 - pl_subcontas: um componente é linha de controle com a regra B4 (equity_supported_by_subaccounts);
@@ -12,6 +13,7 @@ anterior e trimestre aceito, uma companhia por vez) com as causas próprias da v
 """
 import importlib.util
 import json
+import re
 from pathlib import Path
 
 import polars as pl
@@ -23,6 +25,7 @@ C13 = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(C13)
 KEYS, POLICY_COLUMNS, differences = C13.KEYS, C13.POLICY_COLUMNS, C13.differences
 C13.LINEAGE = C13.LINEAGE + ["observation_document", "hypotheses_json"]
+DOCUMENT_KEY = re.compile(r"BR_CVM_\d{6}\|(?:DFP|ITR)\|\d{4}-\d{2}-\d{2}\|\d+\|\d+")
 
 
 def references():
@@ -45,7 +48,8 @@ def cell_cause(ra, rb, refs):
     comps = set(ra.get("canonical_components") or []) | set(rb.get("canonical_components") or [])
     tb = (rb.get("calculation_json") or "") + (rb.get("hypotheses_json") or "")
     found = []
-    if docs_b & refs["rad_docs"] or (ra.get("deferred_cutoff") and not rb.get("deferred_cutoff")):
+    cited_b = set(DOCUMENT_KEY.findall(tb))  # documents in B's lineage, as the basis evidence (revisions) cites them
+    if (docs_b | cited_b) & refs["rad_docs"] or (ra.get("deferred_cutoff") and not rb.get("deferred_cutoff")):
         found.append("versao_rad")
     if docs_b & refs["dfp26_docs"]:
         found.append("dfp_2026")
