@@ -232,6 +232,23 @@ def test_return_timing_columns():
         prepare_frame(d.drop(columns="next_formation_date"), m, config(return_timing_columns=True))
 
 
+
+def test_return_timing_reads_the_window_exit_from_exits_that_did_not_roll():
+    d, m = rows_and_metadata()
+    late = d.next_formation_date.eq("2022-12-31")
+    d.loc[late, "exit_3m"] = pd.Timestamp("2023-01-02")
+    d["exit_roll_sessions_3m"] = 0
+    # B2 (v15): one company's exit without a trade moves back one session; the window still exits on 2023-01-02
+    moved = late & d.company_id.eq("A")
+    d.loc[moved, ["exit_3m", "exit_roll_sessions_3m"]] = [pd.Timestamp("2022-12-30"), 1]
+    audit, _, _ = prepare_frame(d, m, config(return_timing_columns=True))
+    a = audit[audit.company_id.eq("A")].set_index(audit[audit.company_id.eq("A")].signal_date.dt.strftime("%Y-%m-%d"))
+    assert a.previous_window_exit_date["2022-12-31"] == pd.Timestamp("2023-01-02")
+    assert a.return_known_date.equals(a.exit_date)
+    d.loc[moved, "exit_3m"] = pd.Timestamp("2023-01-03")  # a moved exit after the window's exit is an error
+    with pytest.raises(ValueError, match="recuada"):
+        prepare_frame(d, m, config(return_timing_columns=True))
+
 def test_company_periods_restrict_rows_to_the_reliable_period():
     d, m = rows_and_metadata()
     period = [dict(company_id="A", start="2022-06-30", end="2023-01-06")]

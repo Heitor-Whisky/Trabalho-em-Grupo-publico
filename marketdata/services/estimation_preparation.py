@@ -308,14 +308,20 @@ def _prior_count(d,rows,reference):
     return count
 
 
-def return_timing(d):
+def return_timing(d,h=3):
     """When each return becomes known (its exit) and whether the window formed at the previous date is
     known at this formation date. That window exits on the first trading day on or after this date, the
-    same for every company: read from the panel's own exits, so the first date stays unknown."""
+    same for every company: read from the panel's own exits, so the first date stays unknown. With the v15
+    endpoint roll (exit_roll_sessions_<h>m > 0: an exit without a trade moved back to the last traded session),
+    the window's exit is read from the rows whose exit did not move; a moved exit is never after it."""
     if 'next_formation_date' not in d or 'formation_date' not in d:raise ValueError('return_timing_columns requer formation_date e next_formation_date')
     day=lambda s:_date(s).dt.strftime('%Y-%m-%d')
-    exits=pd.DataFrame({'date':day(d.next_formation_date),'exit':d.exit_date}).dropna().groupby('date').exit.agg(['min','max'])
+    rolled=pd.to_numeric(d[f'exit_roll_sessions_{h}m'],errors='coerce').fillna(0).gt(0) if f'exit_roll_sessions_{h}m' in d else pd.Series(False,index=d.index)
+    every=pd.DataFrame({'date':day(d.next_formation_date),'exit':d.exit_date,'rolled':rolled}).dropna(subset=['date','exit'])
+    exits=every.loc[~every.rolled].groupby('date').exit.agg(['min','max'])
     if exits['min'].ne(exits['max']).any():raise ValueError('Saídas diferentes para a mesma data de formação')
+    moved=every.loc[every.rolled]
+    if moved.exit.gt(moved.date.map(exits['min'])).any():raise ValueError('Saída recuada depois da saída da janela')
     formation=_date(d.formation_date);previous=day(d.formation_date).map(exits['min'])
     d['return_known_date']=d.exit_date
     d['previous_window_exit_date']=previous
@@ -402,7 +408,7 @@ def prepare_frame(panel, metadata, cfg):
     d.loc[d.target_date.gt(end)&d.target_date.le(asof),'horizon_state']='target_elapsed_outside_market_coverage'
     d.loc[d.target_date.gt(asof),'horizon_state']='horizon_not_matured'
     d.loc[d.return_available,'horizon_state']='observed_window'
-    if cfg.get('return_timing_columns'):return_timing(d)
+    if cfg.get('return_timing_columns'):return_timing(d,h)
     missing=pd.Series(False,index=d.index);late=missing.copy();mixed=missing.copy()
     dates=[];inconsistent=missing.copy()
     lookup=pd.MultiIndex.from_frame(d[KEY]);metadata_cache={}
