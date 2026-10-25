@@ -47,9 +47,9 @@ Por isso o painel oferece crescimentos que nunca misturam bases:
 
 ## Onde está cada coisa
 
-Os arquivos ficam na pasta do painel vigente, `data/exports/v14_1_20261019` (a v15 terá a mesma estrutura):
+Os arquivos ficam na pasta do painel vigente, `data/exports/v15_20261024`:
 
-- **Painel PIT com colunas reapresentadas:** `painel_fundamentos.parquet` e a aba Painel de `PAINEL_FUNDAMENTOS_MESTRADO_v14_1.xlsx`, na raiz.
+- **Painel PIT com colunas reapresentadas:** `painel_fundamentos.parquet` e a aba Painel de `PAINEL_FUNDAMENTOS_MESTRADO_v15.xlsx`, na raiz.
 - **Painel reapresentado completo:** `painel_reapresentado.parquet`, só em Parquet, com 2010 e trimestres publicados só como comparativos.
 - **Comparação célula a célula:** `pit_vs_reapresentado.parquet`, com `restated_available_from` e os documentos de origem; o resumo está em `pit_vs_reapresentado_resumo.parquet` e na aba PIT x reapresentado do Excel.
 - **Corte do reapresentado:** `snapshot_cutoff` da configuração da rodada reapresentada (`data/audits/v15_20261024/configs/run_restated_v15.json`), 24/08/2026, o mesmo da rodada reapresentada que a v14.1 usa.

@@ -20,7 +20,8 @@ SAMPLES = {"completa": "amostra completa", "sem_novas_v11": "sem as empresas nov
            "sem_ativo_anterior_individual": "sem o ativo anterior no escopo individual (v14)",
            "sem_contexto_restrito_superado": "sem as rotas antes bloqueadas por linha restrita (v14)",
            "sem_capitalizacao_unit": "sem o valor de mercado pela unit (v14.1)",
-           "sem_capitalizacao_unit_alupar": "sem a Alupar com valor de mercado pela unit (v14.1)"}
+           "sem_capitalizacao_unit_alupar": "sem a Alupar com valor de mercado pela unit (v14.1)",
+           "sem_capitalizacao_quantidade_documental": "sem a quantidade de ações de documento da CVM fora do acervo do FF3 (Azul; v15)"}
 WINSOR = {"1_99": "1%/99% por data (principal)", "2_5_97_5": "2,5%/97,5% por data (robustez)"}
 VARIANTS = {"base": "base", "mesmas_linhas_mercado": "básico e ampliado nas linhas do conjunto mercado", "bm_com_pl_negativo": "B/M com patrimônio negativo (regra da v12.2)",
             "convencao_ff3": "ON ao preço da PN (convenção do FF3)", "limiar_3pp": "reconstrução pela B3 com 3 pp", "limiar_5pp_recalculado": "reconstrução pela B3 com 5 pp (recalculada)",
@@ -29,7 +30,7 @@ APPLICATION = {"so_teste": "só no teste", "treino_e_teste": "no treino e no tes
 
 
 def version_label(path: Optional[Union[str, Path]]) -> str:
-    """'mestrado_didatico_v14_1_20261019' → 'v14.1'; sem versão no nome, o próprio nome."""
+    """'mestrado_didatico_v15_20261025' → 'v15', 'mestrado_didatico_v14_1_20261019' → 'v14.1'; sem versão no nome, o próprio nome."""
     if not path:
         return "—"
     name = Path(path).name

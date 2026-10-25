@@ -15,7 +15,7 @@
 | `data/audits` | Uma pasta por release e etapa, com configurações, rodadas e travas | [Índice](../../data/audits/README.md) |
 | `data/work/ativo` | Rascunhos e trabalhos temporários | Um diretório identificado por tarefa |
 | `.git`, `.github`, `.streamlit`, `.vscode`, `*.egg-info` | Versionamento, CI, tema e integração do ambiente | Não tratar como lixo |
-| Excel na raiz | `PAINEL_FUNDAMENTOS_MESTRADO_v14_1.xlsx` e `BASE_ESTUDO_MESTRADO_v14_1.xlsx` (entrega vigente); `Base_Referencia_B3_CVM_2011_2025*.xlsx` (planilhas de referência; a revisada é citada pela política do `data/research/round5`) | Caminhos assinados em receitas; acesso amigável pela entrega |
+| Excel na raiz | `PAINEL_FUNDAMENTOS_MESTRADO_v15.xlsx` e `BASE_ESTUDO_MESTRADO_v15.xlsx` (entrega vigente); `PAINEL_FUNDAMENTOS_MESTRADO_v14_1.xlsx` e `BASE_ESTUDO_MESTRADO_v14_1.xlsx` (entrega anterior, preservada); `Base_Referencia_B3_CVM_2011_2025*.xlsx` (planilhas de referência; a revisada é citada pela política do `data/research/round5`) | Caminhos assinados em receitas; acesso amigável pela entrega |
 
 O ambiente Python é o Anaconda P314 ([dependências](DEPENDENCIAS_P314.md)).
 
@@ -52,4 +52,4 @@ Manifestos, configurações, exportações e checkpoints contêm caminhos e hash
 
 Novos trabalhos devem usar `data/work/ativo/<data>_<assunto>/`. Novas entregas usam pastas versionadas e um catálogo atualizado; dados e código não devem ser copiados para a raiz por conveniência.
 
-Uma versão tem um número só para o painel contábil, a formação e a base didática (por exemplo, painel, formação e base v14.1). As pastas seguem `<etapa>_v<versão>_<data>`: `data/audits/v14_1_20261019` (rodada contábil), `formacao_v14_1_20261019`, `didatico_v14_1_20261019`, `estimacao_v14_1_20261019` e `auditoria_independente_v14_1_20261019`; em `data/exports`, `v14_1_20261019` (painel) e `mestrado_didatico_v14_1_20261019` (base).
+Uma versão tem um número só para o painel contábil, a formação e a base didática (por exemplo, painel, formação e base v15). As pastas seguem `<etapa>_v<versão>_<data>`, com a data de cada etapa: `data/audits/v15_20261024` (rodada contábil), `formacao_v15_20261024`, `didatico_v15_20261025` e `estimacao_v15_20261025` (e, quando houver, `auditoria_independente_v<versão>_<data>`); em `data/exports`, `v15_20261024` (painel) e `mestrado_didatico_v15_20261025` (base).

@@ -84,7 +84,7 @@ def research_home(catalog: dict) -> None:
         nav.link("app_pages/11_explorar.py")
         st.caption("Filtra a amostra principal, o painel contábil ou o reapresentado por empresa, data e variável, e exporta o recorte.")
         nav.link("app_pages/12_resultados.py")
-        st.caption("Estimação dentro e fora da amostra, básico × ampliado nas mesmas observações, cenários, funil de exclusões e critérios anteriores.")
+        st.caption("Estimação dentro e fora da amostra, básico × ampliado nas mesmas observações, cenários e funil de exclusões, na amostra principal.")
     with right:
         nav.link("app_pages/13_tarefas.py")
         st.caption("Refaz etapas da pesquisa (formação, base didática, auditoria de lacunas, portão de qualidade, estimação) fora da interface, com o log ao vivo.")

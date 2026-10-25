@@ -68,40 +68,15 @@ def didactic_base() -> Optional[Path]:
     return catalog_file("didactic_base")
 
 
-def estimation_folders(scenario: str = "principal") -> dict[str, Path]:
-    """Estimation outputs of a sample, from the catalog keys of the scenario."""
+def estimation_folders() -> dict[str, Path]:
+    """Estimation outputs of the main sample (catalog keys estimation_results and same_sample_comparison)."""
     catalog = load_catalog() or {}
-    keys = SCENARIO_KEYS.get(scenario, SCENARIO_KEYS["principal"])
     found = {}
-    for key, label in ((keys["estimation"], "Estimação"), (keys.get("same_sample"), "Básico × ampliado na mesma amostra")):
-        path = resolve(catalog.get(key)) if key else None
+    for key, label in (("estimation_results", "Estimação"), ("same_sample_comparison", "Básico × ampliado na mesma amostra")):
+        path = resolve(catalog.get(key))
         if path is not None and path.is_dir():
             found[label] = path
     return found
-
-
-SCENARIO_KEYS = {
-    "principal": dict(label="Amostra principal", base="didactic_base", estimation="estimation_results", same_sample="same_sample_comparison"),
-    "criterios_anteriores": dict(label="Critérios anteriores (cenário conjunto)", base="joint_previous_criteria_base",
-                                 estimation="joint_previous_criteria_estimation", same_sample=None),
-}
-
-
-def research_scenarios() -> dict[str, dict[str, Any]]:
-    """Amostras da entrega com base didática no catálogo: a principal e, quando houver, o cenário conjunto dos critérios anteriores."""
-    catalog = load_catalog() or {}
-    found = {}
-    for name, keys in SCENARIO_KEYS.items():
-        base = resolve(catalog.get(keys["base"]))
-        if base is not None and base.is_dir():
-            found[name] = dict(label=keys["label"], base=base)
-    return found
-
-
-def criteria_comparison() -> Optional[Path]:
-    """CSV da comparação entre a amostra principal e o cenário dos critérios anteriores (mesmas especificações)."""
-    path = catalog_file("joint_previous_criteria_comparison")
-    return path if path is not None and path.is_file() else None
 
 
 def display_path(path: Optional[Path]) -> str:

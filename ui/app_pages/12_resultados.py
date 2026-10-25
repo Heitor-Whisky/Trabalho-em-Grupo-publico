@@ -1,11 +1,11 @@
-"""Resultados do estudo: estimação (dentro e fora da amostra), básico × ampliado na mesma amostra, cenários, funil de exclusões
-e a comparação da amostra principal com o cenário conjunto dos critérios anteriores (chaves joint_previous_criteria_* do catálogo)."""
+"""Resultados do estudo na amostra principal da entrega vigente: estimação (dentro e fora da amostra), básico × ampliado na mesma
+amostra, cenários e funil de exclusões (chaves didactic_base, estimation_results e same_sample_comparison do catálogo)."""
 import polars as pl
 import streamlit as st
 
 from ui.components import nav
 from ui.utils import tables
-from ui.utils.delivery import criteria_comparison, didactic_base, display_path, estimation_folders, read_csv, read_json, research_scenarios
+from ui.utils.delivery import didactic_base, display_path, estimation_folders, read_csv, read_json
 from ui.utils.labels import APPLICATION, DEPENDENT, MODELS, SAMPLES, SETS, VARIANTS, WINSOR, version_label
 
 PAIRS = {"basico_x_ampliado": "básico × ampliado", "ampliado_x_mercado": "ampliado × mercado"}
@@ -40,13 +40,8 @@ def select(frame, columns):
 ROBUSTNESS = [("winsorizacao", WINSOR, "winsor", "Winsorização"), ("variante", VARIANTS, "variant", "Variante")]
 
 st.title("Resultados do estudo")
-scenarios = research_scenarios()
-scenario = "principal"
-if len(scenarios) >= 2:
-    scenario = st.segmented_control("Amostra", list(scenarios), format_func=lambda s: scenarios[s]["label"], default="principal",
-                                    required=True, key="res_scenario")
-base = scenarios[scenario]["base"] if scenario in scenarios else didactic_base()
-folders = estimation_folders(scenario)
+base = didactic_base()
+folders = estimation_folders()
 estimation = folders.get("Estimação")
 
 if base is None and not folders:
@@ -55,7 +50,7 @@ if base is None and not folders:
     nav.link("app_pages/13_tarefas.py")
     st.stop()
 
-st.caption(f"{scenarios.get(scenario, {}).get('label', 'Amostra principal')} · base {version_label(base)}: {display_path(base) if base else 'não encontrada no catálogo'}. "
+st.caption(f"Amostra principal · base {version_label(base)}: {display_path(base) if base else 'não encontrada no catálogo'}. "
            "Resultados descritivos, sem ajuste para múltiplos testes nem custos de transação.")
 summary = read_json(estimation / "resumo.json") if estimation else None
 if summary:
@@ -64,8 +59,8 @@ if summary:
                    "Mínimos de treino": summary.get("minimos_treino"), "Linhas do conjunto mercado": (summary.get("linhas_mercado") or {}).get("base"),
                    "Arquivo da base": summary.get("base")})
 
-inside_tab, outside_tab, same_tab, scenario_tab, funnel_tab, criteria_tab = st.tabs(
-    ["Dentro da amostra", "Fora da amostra", "Básico × ampliado", "Cenários", "Funil de exclusões", "Critérios anteriores × principal"])
+inside_tab, outside_tab, same_tab, scenario_tab, funnel_tab = st.tabs(
+    ["Dentro da amostra", "Fora da amostra", "Básico × ampliado", "Cenários", "Funil de exclusões"])
 
 with inside_tab:
     frame = read_csv(estimation / "dentro_da_amostra.csv") if estimation else None
@@ -93,8 +88,7 @@ with same_tab:
     folder = folders.get("Básico × ampliado na mesma amostra")
     frame = read_csv(folder / "comparacao_mesma_amostra.csv") if folder else None
     if frame is None:
-        st.info("Comparação na mesma amostra não encontrada (comparar_mesma_amostra.py)."
-                + (" O cenário dos critérios anteriores não tem essa comparação." if scenario != "principal" else ""))
+        st.info("Comparação na mesma amostra não encontrada (comparar_mesma_amostra.py).")
     else:
         frame = filters(frame, [("par", PAIRS, "pair", "Par de conjuntos"), ("amostra", SAMPLES, "sample", "Amostra"),
                                 ("dependente", DEPENDENT, "dep", "Variável dependente")], "res_same")
@@ -126,33 +120,3 @@ with funnel_tab:
         if lost.height:
             st.bar_chart(lost.to_pandas(), x="step", y="removed", horizontal=True, x_label="Observações removidas", y_label="")
         tables.show(select(frame, ["step", "explanation", "removed", "remaining", "companies"]), alt="Funil de exclusões da base didática")
-with criteria_tab:
-    path = criteria_comparison()
-    frame = read_csv(path)
-    if frame is None:
-        st.info("Comparação com os critérios anteriores não encontrada no catálogo (joint_previous_criteria_comparison).")
-    else:
-        st.caption("Mesmas especificações estimadas na amostra principal (v14.1), no cenário conjunto dos critérios anteriores e na v14.")
-        frame = filters(frame, [("dependente", DEPENDENT, "dep", "Variável dependente"), ("conjunto", SETS, "set", "Conjunto de regressoras"),
-                                ("modelo", MODELS, "model", "Modelo")], "res_crit")
-        versions = {"v14_1": "v14.1 (principal)", "criterios_anteriores": "critérios anteriores", "v14": "v14"}
-        labels = {f"{m}_{v}": f"{t} · {text}" for v, text in versions.items() for m, t in (("coef", "Coef."), ("t", "t"), ("n", "N"))}
-        formats = {f"coef_{v}": "%.4f" for v in versions} | {f"t_{v}": "%.2f" for v in versions} | {f"n_{v}": "localized" for v in versions}
-        tables.show(select(frame, ["variavel"] + [f"{m}_{v}" for v in versions for m in ("coef", "t", "n")]), labels=labels, formats=formats,
-                    alt="Coeficientes da amostra principal e do cenário dos critérios anteriores")
-        outside = read_csv(path.parent / "comparacao_fora_da_amostra.csv")
-        if outside is not None:
-            st.markdown("**Fora da amostra**")
-            outside = filters(outside, [("dependente", DEPENDENT, "out_dep", "Variável dependente (fora da amostra)")], "res_crit")
-            out_labels = {"r2_v14_1": "R² · v14.1 (principal)", "n_v14_1": "N · v14.1 (principal)",
-                          "r2_criterios_anteriores": "R² · critérios anteriores", "n_criterios_anteriores": "N · critérios anteriores"}
-            tables.show(select(outside.with_columns(pl.col("modelo").replace(MODELS), pl.col("conjunto").replace(SETS)),
-                               ["conjunto", "modelo", "minimo_treino"] + list(out_labels)), labels=out_labels,
-                        formats={"r2_v14_1": "percent", "r2_criterios_anteriores": "percent"}, alt="R² fora da amostra nas duas amostras")
-        keys = (read_json(path.parent / "resumo_comparacao.json") or {}).get("chaves") or {}
-        if keys:
-            with st.expander("Chaves do cenário conjunto", icon=":material/key:"):
-                tables.kv({"Observações (critérios anteriores)": keys.get("criterios_anteriores"), "Empresas": keys.get("companhias"),
-                           "Observações da auditoria": keys.get("auditoria"), "Contidas na amostra principal": keys.get("contidas_na_principal"),
-                           "Completas no ampliado": keys.get("ampliado"), "Completas no mercado": keys.get("mercado"),
-                           "Só na entrega": len(keys.get("so_na_entrega") or []), "Só na auditoria": len(keys.get("so_na_auditoria") or [])})

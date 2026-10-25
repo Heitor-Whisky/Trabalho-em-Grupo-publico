@@ -6,7 +6,7 @@ import streamlit as st
 
 from marketdata.utils.dates import date_expr
 from ui.utils import tables
-from ui.utils.delivery import catalog_file, date_bounds, didactic_base, display_path, distinct, parquet_schema, research_scenarios
+from ui.utils.delivery import catalog_file, date_bounds, didactic_base, display_path, distinct, parquet_schema
 
 PAGE_ROWS = 500
 MAX_EXPORT_ROWS = 300_000
@@ -17,13 +17,10 @@ PREFERRED = ["company_id", "name", "ticker", "sector", "macro_sector", "formatio
 
 st.title("Explorar base e painel")
 datasets = {}
-scenarios = research_scenarios()
-base = scenarios["principal"]["base"] if "principal" in scenarios else didactic_base()
+base = didactic_base()
 if base is not None:
     datasets["Base didática: amostra principal"] = base / "base_principal.parquet"
     datasets["Base didática: arquivo do Gretl"] = base / "base_gretl.parquet"
-if "criterios_anteriores" in scenarios:
-    datasets["Base didática (critérios anteriores)"] = scenarios["criterios_anteriores"]["base"] / "base_principal.parquet"
 for key, label in (("panel", "Painel contábil (point-in-time)"), ("panel_restated", "Painel reapresentado")):
     path = catalog_file(key)
     if path is not None:
