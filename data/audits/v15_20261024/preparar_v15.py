@@ -111,8 +111,36 @@ def fontes():
     log(json.dumps({"linhas": part.height, "companhias": len(present)}, ensure_ascii=False))
 
 
+def scale_only_versions(rad):
+    """RAD versions that differ from the next version of the same document (company, type, reference date) only by the declared
+    scale: every common non-zero line (statement, scope, account, window, order) is exactly 1000 times apart and the declared scales
+    differ. The refiling corrected the scale label, not the figures, so the version carries no figure of its own; in the PIT it would
+    enter with every value 1000 times off until the refiling. Returns {document_id: (scale, next scale, common lines)}."""
+    keys = ["company_id", "document_type", "reference_date"]
+    lines = ["statement_type", "consolidated", "account_code", "start_date", "end_date", "exercise_order"]
+    cols = keys + ["document_id", "filing_version", "scale"] + lines + ["analytic_value"]
+    docs = rad.select(keys).unique()
+    surviving = pl.concat([f.with_columns(pl.col("document_id").cast(pl.String)).join(docs, on=keys, how="semi").select(cols)
+                           for f in released(sorted(set(rad["company_id"])))], how="vertical_relaxed")
+    every = pl.concat([rad.with_columns(pl.col("document_id").cast(pl.String)).select(cols), surviving], how="vertical_relaxed").unique()
+    versions = every.select(keys + ["filing_version", "document_id", "scale"]).unique(keys + ["filing_version"]).sort("filing_version")
+    versions = versions.with_columns(pl.col("filing_version").shift(-1).over(keys).alias("next_version"))
+    rad_ids = set(rad["document_id"].cast(pl.String).to_list())
+    mine = versions.filter(pl.col("document_id").is_in(sorted(rad_ids)) & pl.col("next_version").is_not_null())
+    a = every.join(mine.select("document_id", "next_version"), on="document_id").filter(pl.col("analytic_value") != 0)
+    b = every.select(keys + [pl.col("filing_version").alias("next_version")] + lines
+                     + [pl.col("analytic_value").alias("next_value"), pl.col("scale").alias("next_scale")])
+    j = a.join(b, on=keys + ["next_version"] + lines, how="inner", nulls_equal=True).filter(pl.col("next_value") != 0)
+    ratio = pl.col("next_value").cast(pl.Float64) / pl.col("analytic_value").cast(pl.Float64)
+    s = j.group_by("document_id").agg(pl.len().alias("n"), ((ratio - 1000).abs() < 1e-6).sum().alias("up"),
+                                      ((ratio - 0.001).abs() < 1e-9).sum().alias("down"), pl.col("scale").first(), pl.col("next_scale").first())
+    s = s.filter(((pl.col("up") == pl.col("n")) | (pl.col("down") == pl.col("n"))) & (pl.col("scale") != pl.col("next_scale")))
+    return {r["document_id"]: (r["scale"], r["next_scale"], r["n"]) for r in s.iter_rows(named=True)}
+
+
 def rad_folder(selection, documentary_keys):
-    """The RAD build of the selection's companies, without the documents the reviewed documentary catalog already carries."""
+    """The RAD build of the selection's companies, without the documents the reviewed documentary catalog already carries and
+    without the versions that differ from the next one only by the declared scale (scale_only_versions)."""
     target = RAD_DIR / "accounting_released"
     target.mkdir(parents=True, exist_ok=True)
     for old in target.glob("rad_*.parquet"):
@@ -121,7 +149,7 @@ def rad_folder(selection, documentary_keys):
     check = build["conferencia"]
     if not check["documentos"] or check["identicos"] != check["documentos"] or check["datas_iguais"] != check["documentos"]:
         raise ValueError(f"conferência da montagem do RAD não é 100% idêntica: {check}")
-    receipt = {}
+    receipt, scale_only = {}, {}
     key = pl.concat_str([pl.col("company_id"), pl.col("document_type"), pl.col("reference_date"), pl.col("filing_version").cast(pl.String),
                          pl.col("document_id")], separator="|")
     for path in sorted((RAD_BUILD / "accounting_released").glob("rad_*.parquet")):
@@ -129,15 +157,23 @@ def rad_folder(selection, documentary_keys):
         covered = key.is_in(sorted(documentary_keys))
         dropped = f.filter(covered).select("document_id").n_unique()
         f = f.filter(~covered)
+        only = scale_only_versions(f) if f.height else {}
+        scale_only.update(only)
+        f = f.filter(~pl.col("document_id").cast(pl.String).is_in(sorted(only)))
         if f.height:
             P.atomic_write_parquet(target / path.name, f)
-        receipt[path.name] = dict(linhas=f.height, documentos=f.select("document_id").n_unique(), fora_por_catalogo_documental=dropped)
+        receipt[path.name] = dict(linhas=f.height, documentos=f.select("document_id").n_unique(), fora_por_catalogo_documental=dropped,
+                                  fora_por_escala_trocada=len(only))
     present = sorted({c for q in target.glob("*.parquet") for c in pl.read_parquet(q, columns=["company_id"])["company_id"].unique().to_list()})
     shutil.copyfile(P.ROUND5 / "delivery_manifest.json", RAD_DIR / "delivery_manifest.json")
     included = pl.read_parquet(P.ROUND5 / "included_companies.parquet")
     (pl.read_parquet(SELECTION).filter(pl.col("company_id").is_in(present)).select(included.columns).cast(included.schema).sort("company_id")
      .write_parquet(RAD_DIR / "included_companies.parquet"))
-    return {"particoes": receipt, "companhias": len(present), "montagem": build}
+    (RAD_DIR / "versoes_so_de_escala.json").write_text(json.dumps({
+        "regra": " ".join(scale_only_versions.__doc__.split("Returns")[0].split()),
+        "versoes": {k: {"escala": a, "escala_seguinte": b, "linhas_comuns": n} for k, (a, b, n) in sorted(scale_only.items())}},
+        ensure_ascii=False, indent=1), encoding="utf8")
+    return {"particoes": receipt, "companhias": len(present), "montagem": build, "versoes_so_de_escala": len(scale_only)}
 
 
 def rad_rows():

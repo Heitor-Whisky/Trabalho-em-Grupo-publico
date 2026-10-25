@@ -268,6 +268,16 @@ def refresh_observation_metadata(base: pl.DataFrame, pit: Path):
     return refreshed, changed
 
 
+def unlisted_new_keys(added: pl.DataFrame, new_ids: list[str], allowed: list[dict]) -> list[tuple]:
+    """Keys the run adds for companies not flagged as new in the universe and absent from ``allowed`` (each entry: company_id,
+    reference_date and the documented cause, e.g. a new annual statement of a non-calendar fiscal year)."""
+    if any(not a.get("cause") for a in allowed):
+        raise ValueError("allowed_new_keys sem causa")
+    listed = {(a["company_id"], str(a["reference_date"])[:10]) for a in allowed}
+    keys = added.filter(~pl.col("company_id").is_in(new_ids)).select(KEY).rows()
+    return sorted((c, str(d)[:10]) for c, d in keys if (c, str(d)[:10]) not in listed)
+
+
 def release_guide(previous: list[dict], guide_cfg: dict | None, **counts) -> list[dict]:
     """Reading guide of the release: the previous one without the subjects named in drop_subject_prefixes (the version-history
     entries of earlier deliveries), with the new entry first."""
@@ -371,8 +381,9 @@ def deliver(config_path) -> dict:
     if lost.height:
         raise ValueError(f"chaves anteriores ausentes da rodada: {lost.head(5).rows()}")
     added, null_columns = new_rows(base.select([c for c in base.columns if c not in wide.columns or c in KEY]), wide, sel, pit)
-    if set(added["company_id"].unique().to_list()) - set(new_ids):
-        raise ValueError("chave nova de companhia que não está marcada como nova no universo")
+    unexpected = unlisted_new_keys(added, new_ids, cfg.get("allowed_new_keys") or [])
+    if unexpected:
+        raise ValueError(f"chave nova de companhia que não está marcada como nova no universo nem em allowed_new_keys: {unexpected[:5]}")
     base = pl.concat([base.select(added.columns), added]).sort(KEY)
     base, observation_changed = observation_columns(base, pit)
     base, refreshed = refresh_observation_metadata(base, pit)

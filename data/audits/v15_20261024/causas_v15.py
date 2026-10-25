@@ -2,11 +2,13 @@
 anterior e trimestre aceito, uma companhia por vez) com as causas próprias da v15, na ordem:
 - versao_rad: a trilha de B (ou o documento da observação de B) usa um documento das versões anteriores baixadas do RAD (C1: a versão
   conhecida no corte, que os dados abertos não guardam), ou cita um deles na evidência da base contábil (uma reapresentação entre a
-  versão do RAD e a seguinte, que muda a rota válida do TTM), ou a de A dependia do conhecimento adiado e a de B não (o operando passou a
-  ser conhecido no corte);
+  versão do RAD e a seguinte, que muda a rota válida do TTM), ou usa (em A ou em B) um documento que tem versão anterior baixada do
+  RAD (mesma companhia, tipo e data de referência: a versão anterior entra no conhecimento do corte e na evidência da base contábil
+  mesmo quando a célula não a cita), ou a de A dependia do conhecimento adiado e a de B não (o operando passou a ser conhecido no corte);
 - dfp_2026: um componente vem da DFP 2026 (A7, round18/contabil_dfp_2026);
 - pl_subcontas: um componente é linha de controle com a regra B4 (equity_supported_by_subaccounts);
-- curadoria_c2: um componente vem de documento com regra de escala redatada ou correção de valor da curadoria C2 (c2/);
+- curadoria_c2: um componente vem de documento com regra de escala (redatada ou nova), correção de valor ou janela de escopo da
+  curadoria C2 (c2/);
 - rota_documento_corrente: a trilha de B traz current_document_route_preferred (B5);
 - comparativo_zero: a trilha de B traz zero_comparative_replaced_by_prior_document (B11);
 - outra: nenhuma (o comparador falha).
@@ -38,8 +40,12 @@ def references():
     spec = json.loads((OUT / "c2/escala_evidencia_no_documento.json").read_text("utf8"))
     ids = {(d["company_id"], d["document_id"]) for d in spec["documentos"]}
     ids |= {(r["match"]["company_id"], r["match"]["document_id"]) for r in json.loads((OUT / "c2/regras_valor.json").read_text("utf8"))["rules"]}
+    ids |= {(d["company_id"], d["document_id"]) for d in json.loads((OUT / "c2/regras_escala.json").read_text("utf8"))["documentos"]}
+    ids |= {(e["company_id"], e["document_key"].split("|")[-1])
+            for e in json.loads((OUT / "c2/escopo_v15.json").read_text("utf8"))["operand_level_individual_equivalent"]}
     redated = {k for k in docs.to_list() if (k.split("|")[0], k.split("|")[-1]) in ids}
-    return {"rad_docs": new - dfp26, "dfp26_docs": dfp26, "b4": b4, "redated_docs": redated}
+    rad = new - dfp26
+    return {"rad_docs": rad, "rad_documents": {k.rsplit("|", 2)[0] for k in rad}, "dfp26_docs": dfp26, "b4": b4, "redated_docs": redated}
 
 
 def cell_cause(ra, rb, refs):
@@ -49,7 +55,9 @@ def cell_cause(ra, rb, refs):
     tb = (rb.get("calculation_json") or "") + (rb.get("hypotheses_json") or "")
     found = []
     cited_b = set(DOCUMENT_KEY.findall(tb))  # documents in B's lineage, as the basis evidence (revisions) cites them
-    if (docs_b | cited_b) & refs["rad_docs"] or (ra.get("deferred_cutoff") and not rb.get("deferred_cutoff")):
+    docs_ab = set(ra.get("component_documents") or []) | {ra.get("observation_document")} | docs_b | cited_b
+    earlier = {k.rsplit("|", 2)[0] for k in docs_ab if k} & refs["rad_documents"]  # a used document with an earlier RAD version
+    if (docs_b | cited_b) & refs["rad_docs"] or earlier or (ra.get("deferred_cutoff") and not rb.get("deferred_cutoff")):
         found.append("versao_rad")
     if docs_b & refs["dfp26_docs"]:
         found.append("dfp_2026")

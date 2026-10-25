@@ -59,3 +59,16 @@ def test_release_guide_drops_version_history_and_puts_the_new_entry_first():
     assert [g["assunto"] for g in guide] == ["Painel v15", "Retornos"] and guide[0]["orientacao"] == "3 linhas"
     assert pr.release_guide(previous, None) == previous
     assert len(pr.release_guide(previous, {"assunto": "a", "orientacao": "b"})) == 4  # without prefixes nothing is dropped
+
+
+def test_new_keys_outside_new_companies_need_a_listed_cause():
+    added = pl.DataFrame({"company_id": ["N", "A", "A"], "reference_date": ["2026-03-31", "2026-06-30", "2026-02-28"]})
+    allowed = [{"company_id": "A", "reference_date": "2026-06-30", "cause": "dfp_2026"}]
+    assert pr.unlisted_new_keys(added, ["N"], allowed) == [("A", "2026-02-28")]
+    assert pr.unlisted_new_keys(added, ["N", "A"], []) == []  # a company flagged as new may add keys
+    try:
+        pr.unlisted_new_keys(added, ["N"], [{"company_id": "A", "reference_date": "2026-06-30"}])
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("an allowed key without cause must fail")

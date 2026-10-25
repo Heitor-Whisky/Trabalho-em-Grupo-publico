@@ -9,6 +9,8 @@ Parte da configuração do release v14.1 (data/audits/v14_1_20261019/painel/rele
   reapresentado no painel (*_restated) mudam pelas mesmas causas (controles v10, curadoria C2, DFP 2026, dicionário v15; as versões do
   RAD não entram no reapresentado, que usa a última versão): uma companhia com mudança no reapresentado e sem causa no PIT nem no ICPC 09
   faz o script falhar (reapresentado_sem_causa.csv);
+- allowed_new_keys: as observações novas de companhias que não são novas no universo, cada uma com a causa lida do documento da
+  observação (só DFP 2026 de exercício não civil, A7; outra causa faz o script falhar);
 - allowed_columns: as colunas de identificação da política de comparabilidade (versão B v15) e do dicionário;
 - aba Empresas: empresas_v14_1.parquet copiada como empresas_v15.parquet.
 """
@@ -50,6 +52,25 @@ def restated_changes():
     return changed
 
 
+def new_keys(previous_panel, universe, new_flag):
+    """Keys of the v15 PIT run absent from the previous panel, for companies not flagged as new: each must come from a DFP 2026."""
+    key = ["company_id", "reference_date"]
+    old = pl.read_parquet(previous_panel, columns=key).with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10))
+    new_ids = pl.read_parquet(universe).filter(pl.col(new_flag))["company_id"].to_list()
+    keys = (pl.read_parquet(V15 / "pit/reintegrado/analytical_wide.parquet", columns=key)
+            .with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10))
+            .join(old, on=key, how="anti").filter(~pl.col("company_id").is_in(new_ids)))
+    docs = (pl.scan_parquet(V15 / "pit/reintegrado/analytical_long.parquet").select(*key, "observation_document")
+            .with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10)).join(keys.lazy(), on=key, how="semi")
+            .unique().collect())
+    if docs.group_by(key).len()["len"].max() not in (None, 1) or docs.height != keys.height:
+        raise SystemExit("chave nova sem um documento de observação único")
+    other = docs.filter(~pl.col("observation_document").str.contains(r"\|DFP\|2026-"))
+    if other.height:
+        raise SystemExit(f"chave nova que não vem da DFP 2026: {other.head(5).rows()}")
+    return [{"company_id": c, "reference_date": d, "cause": f"dfp_2026 (A7, exercício não civil): {doc}"} for c, d, doc in docs.sort(key).rows()]
+
+
 def main():
     cfg = json.loads(BASE_CFG.read_text("utf8"))
     causes = defaultdict(set)
@@ -67,6 +88,7 @@ def main():
     prev = ROOT / "data/exports/v14_1_20261019"
     old = pl.read_parquet(prev / "painel_fundamentos.parquet", columns=["company_id"])
     at141 = lambda p: rel((V141 / "painel" / p).resolve())
+    added = new_keys(prev / "painel_fundamentos.parquet", (V141 / "painel" / cfg["universe"]).resolve(), cfg["new_flag"])
     cfg.update({
         "release": "v15",
         "output": rel(ROOT / "data/exports/v15_20261024"),
@@ -77,6 +99,7 @@ def main():
                  "restated_gaps": rel(V15 / "restated/lacunas"), "icpc09": rel(V15 / "icpc09/regeneracao")},
         "documents": rel(V15 / "documents_v15.parquet"), "selection": at141(cfg["selection"]), "universe": at141(cfg["universe"]),
         "allowed_changes": allowed,
+        "allowed_new_keys": added,
         "labels": {"previous": "v14_1", "current": "v15", "previous_text": "v14.1", "current_text": "v15", "new_group": "nova_v12", "previous_group": "428_v14_1"},
         "workbook": "../../../PAINEL_FUNDAMENTOS_MESTRADO_v15.xlsx",
         "companies_sheet": "empresas_v15.parquet",
@@ -84,7 +107,7 @@ def main():
                   "orientacao": ("Painel v15 (plano de 24/10/2026): as versões anteriores dos ITR/DFP reapresentados, baixadas do RAD da CVM, "
                                  "entram com a data de entrega de cada versão (o lucro, a receita e os demais operandos passam a ser conhecidos "
                                  "na data em que foram publicados, e não só na reapresentação); DFP 2026 dos exercícios não civis; PL mantido "
-                                 "quando fecha com as subcontas; curadoria documental (escala da Wilson Sons, PL da Vittia); comparativo zero "
+                                 "quando fecha com as subcontas; curadoria documental (PL, escala e escopo com prova no próprio documento); comparativo zero "
                                  "substituído pelo documento do próprio período. Cada célula alterada tem a causa lida na trilha. {rows} "
                                  "observações, {companies} companhias.")},
         "allowed_columns": POLICY_COLUMNS,
@@ -95,7 +118,8 @@ def main():
     target.mkdir(parents=True, exist_ok=True)
     pl.read_parquet(prev / "empresas_v14_1.parquet").write_parquet(target / "empresas_v15.parquet")
     (O / "release_panel_v15.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=2), encoding="utf8")
-    print(json.dumps({"companhias_com_mudanca_documentada": len(allowed), "expected_previous": cfg["expected_previous"]}, ensure_ascii=False))
+    print(json.dumps({"companhias_com_mudanca_documentada": len(allowed), "chaves_novas_permitidas": len(added),
+                      "expected_previous": cfg["expected_previous"]}, ensure_ascii=False))
 
 
 if __name__ == "__main__":
