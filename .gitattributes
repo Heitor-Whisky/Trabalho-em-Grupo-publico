@@ -1,0 +1,4 @@
+# Entregas e registros de dados: bytes exatos (sem conversão de fim de linha), para os sha256 dos manifestos valerem depois de um checkout.
+data/** -text
+*.xlsx binary
+*.parquet binary
