@@ -4,11 +4,11 @@ return_suspended,78,80,2
 demonstracao_defasada,0,68,68
 no_listed_candidate,51,52,1
 instrument_or_return_unavailable,55,39,-16
-mixed_scope_feature,19,25,6
 missing_or_invalid_feature,17,19,2
 core_internal_gap_in_feature,3,13,10
 liquidity_history_incomplete,9,9,0
 endpoint_not_observed,97,7,-90
+mixed_scope_feature,19,5,-14
 feature_not_known_at_signal,147,4,-143
 invalid_prices_or_dates,1,1,0
 sem_demonstracao,199,0,-199

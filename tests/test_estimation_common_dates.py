@@ -276,6 +276,10 @@ def test_scope_equivalence_b3_lets_a_proven_mixed_variable_in_and_marks_the_row(
     audit = prepare_frame(d, m, config())[0].set_index(["company_id", "signal_date"])
     assert audit.loc[key, "primary_exclusion"] != "mixed_scope_feature" and bool(audit.loc[key, "escopo_equivalente_b3"])
     assert int(audit.escopo_equivalente_b3.sum()) == 1
+    # a variable read in a single (individual) scope is left as it is: the rule never creates a mixture with the other regressors
+    m.loc[hit, "accepted_series_source_scopes"] = pd.Series([["False"]] * int(hit.sum()), index=m.index[hit])
+    audit = prepare_frame(d, m, config())[0].set_index(["company_id", "signal_date"])
+    assert not bool(audit.loc[key, "escopo_equivalente_b3"])
 
 def test_company_periods_restrict_rows_to_the_reliable_period():
     d, m = rows_and_metadata()

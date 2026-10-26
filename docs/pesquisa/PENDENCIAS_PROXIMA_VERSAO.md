@@ -14,28 +14,27 @@ registro do que foi feito fica nos commits e nos LEIA_ME das entregas. A entrega
 - **C1, C2 e C3:** versões originais dos documentos reapresentados no PIT (283 versões com escala trocada ficam fora), curadoria
   documental (PL da Viver, da CBA e da CESP; escala da Sergen; comparativos da Sabesp e da CSU; capitalização da Azul, com a marca
   `capitalizacao_quantidade_documental`) e 34 eventos de provento documentados na série B3 (entre eles os da FRAS4 e da BRST3).
-- **Regras A e B:** as regras mal aplicadas (A) foram corrigidas, e as regras B1, B2, B4, B6, B7, B8 e B11 foram adotadas por decisão
+- **Regras A e B:** as regras mal aplicadas (A) foram corrigidas, e as regras B1, B2, B3, B4, B6, B7, B8 e B11 foram adotadas por decisão
   do pesquisador (ver o LEIA_ME da base).
 - **Recontagem das lacunas** nas três camadas da auditoria ([recontar_lacunas_v15.py](../../data/audits/didatico_v15_20261025/recontar_lacunas_v15.py),
-  seção "Recontagem" do LEIA_ME da base): formações intermediárias excluídas 1.190 → 879, todas em D menos as 25 de escopo misto (B3).
+  seção "Recontagem" do LEIA_ME da base): formações intermediárias excluídas 1.190 → 859, todas ausência justificada (D).
   A recontagem achou que a checagem de datas da preparação e o portão de qualidade rejeitavam a saída recuada pela B2 (89 janelas);
   corrigido, com as marcas `entry_roll_sessions` e `exit_roll_sessions` na base.
+- **B3, equivalência de escopo misto, e TIM 1T24** (25/10/2026): catálogo gerado por
+  [equivalencia_escopo_b3.py](../../data/audits/didatico_v15_20261025/equivalencia_escopo_b3.py) com os documentos conhecidos no corte
+  (275 das 494 somas mistas do PIT), lido pela preparação da base; 24 formações voltam, com a marca `escopo_equivalente_b3` e o cenário
+  `sem_escopo_equivalente_b3`. O FCO TTM da TIM de 31/03/2024 passa (trimestres consolidados iguais aos individuais). Achado à parte, sem
+  tratamento: a TIM de 31/03/2026 usa um trimestre individual de documento que tem o consolidado (fica D).
 - **Cenário dos critérios anteriores e seletor de amostra da interface:** retirados. A amostra principal do trabalho é a base v15; a
   v14.1 e o cenário conjunto ficam preservados ([histórico](../../ENTREGA_FINAL/HISTORICO/LEIA_ME.md)).
 
 ## 2. Cadeia e curadoria que continuam
 
-- **B3, equivalência de escopo misto, e TIM 1T24:** o escopo misto ainda bloqueia sem testar se os valores dos dois escopos são
-  iguais. Falta o catálogo de equivalência (teste pela receita e pelo acumulado no ano do documento corrente). Não foi implementada
-  na v15; dependia das partições PIT da rodada completa, agora disponíveis. O FCO TTM da TIM de 31/03/2024 (ITR 136514) entra com
-  essa regra.
-- **Casos documentados de `data/audits/v15_20261024/c2/casos_pendentes.json`:** TIM 1T24 (aguarda a regra B3), Locamerica 2015 e
+- **Casos documentados de `data/audits/v15_20261024/c2/casos_pendentes.json`:** TIM 1T24 (resolvido pela B3), Locamerica 2015 e
   CELGPAR 2022 (ausências justificadas) e Americanas 3T21 (total do FCO ausente do formulário; ausência justificada, com a opção de
   código registrada). O LEIA_ME da base lista também o PL ambíguo da Viver e da CBA como ausência justificada.
 - **Marcas por linha das regras B1–B11 na base:** a rolagem das pontas (B2) tem marca na base; as demais regras ficam nas trilhas
   do painel e não viram marca na base.
-- **Área de espera da limpeza de 24/10/2026** (`C:\motor_execucoes\limpeza_20261024`): esvaziar o grupo C (intermediários de
-  pesquisa) agora que a cadeia da v15 rodou. Precisa da confirmação do pesquisador.
 
 ## 3. Decisões abertas do pesquisador
 
@@ -52,7 +51,7 @@ registro do que foi feito fica nos commits e nos LEIA_ME das entregas. A entrega
 - ROA tardios, Profarma 09/2023, BrasilAgro 12/2022 e 03/2023 e Grupo Mateus 12/2025: a primeira versão do documento só existia
   nos metadados da CVM; as versões originais do RAD devem recuperá-los.
 - Reapresentação sem ponte, escopo misto ou total ausente: GPA 12/2020, Equatorial 2011-2013, Braskem, Dexxos e BHG 2011, TIM,
-  Locação, Armac, Padtec, Alupar, Unipar, Telefônica, RJ Capital, Oi e Americanas. Parte depende do RAD e parte da regra B3 de escopo misto (seção 2).
+  Locação, Armac, Padtec, Alupar, Unipar, Telefônica, RJ Capital, Oi e Americanas. Parte depende do RAD e parte da regra B3 de escopo misto (feita; ver a recontagem).
 - Beta com menos de 24 meses por antecessoras não emendadas (AMBV3, IMCH3, JPSA, ALLL3): a v15 liga o beta pela seleção anterior
   da companhia e pelas sucessões datadas; conferir quais continuam curtos.
 - Limite registrado do motor: na regra da mesma referência, um documento posterior com versão maior que a do documento fixado não

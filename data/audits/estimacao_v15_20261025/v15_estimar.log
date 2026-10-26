@@ -6,7 +6,7 @@ C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho 
   t["beta_v"] = winsor_by_date(t, "beta_capm")
 {
  "base": "data\\exports\\mestrado_didatico_v15_20261025",
- "linhas_base": 11720,
+ "linhas_base": 11744,
  "inicio_teste": "2020-03-31",
  "minimos_treino": [
   0,
@@ -33,9 +33,9 @@ C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho 
  },
  "complete_mercado_reconstruido_difere": 0,
  "linhas_mercado": {
-  "base": 9438,
-  "bm_com_pl_negativo": 10208,
-  "limiar_5pp_recalculado": 9438
+  "base": 9443,
+  "bm_com_pl_negativo": 10213,
+  "limiar_5pp_recalculado": 9443
  },
  "linhas_convencao_ff3_alteradas_no_mercado": 15
 }

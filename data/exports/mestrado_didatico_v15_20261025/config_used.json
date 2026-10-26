@@ -37,7 +37,8 @@
     ],
     "v9_window_alerts": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\didatico_v12_1_20261017\\janelas_testadas_provento_alertas.parquet",
     "v9_returns": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\didatico_v12_1_20261017\\janelas_testadas_provento_retornos.parquet",
-    "e10_reconstructions": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\revisao_v11_20261004\\evidencias\\E10_subscricoes_direitos\\reconstrucoes.csv"
+    "e10_reconstructions": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\revisao_v11_20261004\\evidencias\\E10_subscricoes_direitos\\reconstrucoes.csv",
+    "scope_equivalence": "../data/audits/didatico_v15_20261025/equivalencia_escopo_b3.csv"
   },
   "observation_key": [
     "company_id",
@@ -3090,6 +3091,11 @@
       "sem_capitalizacao_quantidade_documental",
       "capitalizacao_quantidade_documental",
       "Sem as linhas cujo valor de mercado usa quantidade de ações de documento da CVM fora do acervo do FF3 (Azul 2018-03 e 2026-03; v15)"
+    ],
+    [
+      "sem_escopo_equivalente_b3",
+      "escopo_equivalente_b3",
+      "Sem as linhas em que alguma regressora soma trimestres de escopos diferentes provados iguais (regra B3 da v15)"
     ]
   ],
   "overlap_report": "split",

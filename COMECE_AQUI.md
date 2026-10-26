@@ -3,8 +3,8 @@
 ## Quero iniciar os exercícios de regressão em painel
 
 **Base atual: [base v15 para Gretl](data/exports/mestrado_didatico_v15_20261025/base_gretl.csv)** ([LEIA_ME da v15](data/exports/mestrado_didatico_v15_20261025/LEIA_ME_BASE_DIDATICA_V15.md)).
-- **v15 (25/10/2026):** 11.720 observações de 351 companhias (ampliado 11.453, mercado 9.438), a revisão das lacunas internas da v14.1:
-  - versões originais dos documentos reapresentados recuperadas do RAD, regras mal aplicadas corrigidas, regras B adotadas por decisão do pesquisador (B5 desligada) e curadoria documental e de proventos; contra a v14.1, entram 613 linhas e saem 17, cada uma com a causa;
+- **v15 (25/10/2026):** 11.744 observações de 351 companhias (ampliado 11.458, mercado 9.443), a revisão das lacunas internas da v14.1:
+  - versões originais dos documentos reapresentados recuperadas do RAD, regras mal aplicadas corrigidas, regras B adotadas por decisão do pesquisador (B5 desligada) e curadoria documental e de proventos; contra a v14.1, entram 636 linhas e saem 16, cada uma com a causa;
   - sem o cenário conjunto dos critérios anteriores (decisão do pesquisador); a v14.1 fica preservada no [histórico](ENTREGA_FINAL/HISTORICO/LEIA_ME.md);
   - estimação em [estimacao_v15](data/audits/estimacao_v15_20261025/LEIA_ME.md); planilha [BASE_ESTUDO_MESTRADO_v15.xlsx](BASE_ESTUDO_MESTRADO_v15.xlsx).
 

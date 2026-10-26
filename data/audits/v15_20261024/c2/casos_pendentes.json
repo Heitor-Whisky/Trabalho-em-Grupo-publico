@@ -4,7 +4,7 @@
  "casos": [
   {
    "caso": "TIM S.A. (BR_CVM_024929), FCO TTM de 31/03/2024 (ITR 136514)",
-   "situacao": "aguarda a regra B3 (equivalência de escopo misto)",
+   "situacao": "resolvido pela regra B3 em 25/10/2026 (data/audits/didatico_v15_20261025/equivalencia_escopo_b3.csv, teste C: trimestres consolidados 2T23 a 4T23 iguais aos individuais)",
    "resumo": "o TTM misto é igual ao TTM só individual (12.091.034 mil), com as janelas trimestrais 2T23 a 4T23 iguais nos dois escopos; no documento corrente o teste B3 pelo acumulado não se aplica (o consolidado do 1T24 não existe e o comparativo 1T23 difere entre escopos: FCO 1.959.431 x 2.112.329 mil). Recupera 1 linha no conjunto ampliado (2024Q2) quando a B3 existir.",
    "rascunho": {
     "nota": "Formato novo: não há catálogo de equivalência B3 no projeto. Rascunho para o pesquisador ou para a regra B3; não altera valor. Só vale se o pesquisador aprovar ou quando a regra B3 existir.",

@@ -1,1 +1,1 @@
-{"principal": "examples\\prepare_didactic_panel_v15.json", "cenarios_retirados": ["criterios_anteriores"], "cenarios_novos": ["sem_capitalizacao_quantidade_documental"], "cenarios": 16}
+{"principal": "examples\\prepare_didactic_panel_v15.json", "cenarios_retirados": ["criterios_anteriores"], "cenarios_novos": ["sem_capitalizacao_quantidade_documental", "sem_escopo_equivalente_b3"], "cenarios": 16}

@@ -1,17 +1,17 @@
 {
- "linhas": 11720,
+ "linhas": 11744,
  "companhias": 351,
  "por_linha": {
-  "linhas_listagem_menor_que_365_dias": 221,
+  "linhas_listagem_menor_que_365_dias": 222,
   "linhas_com_menos_de_4_formacoes_anteriores": 1328,
-  "linhas_com_menos_de_8_formacoes_anteriores": 2620,
+  "linhas_com_menos_de_8_formacoes_anteriores": 2619,
   "linhas_de_companhias_com_menos_de_8_observacoes": 110
  },
  "companhias_por_observacoes_finais": {
   "<8": 30,
-  "8-15": 38,
+  "8-15": 37,
   "16-19": 43,
-  ">=20": 240
+  ">=20": 241
  },
  "companhias_novas": {
   "total": 31,

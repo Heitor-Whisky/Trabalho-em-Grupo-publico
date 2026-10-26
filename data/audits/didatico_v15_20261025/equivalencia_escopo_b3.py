@@ -15,7 +15,9 @@ conhecidos no corte, na conta da variável (3.11, 3.01 ou 6.01): a janela trimes
     igual ao individual, e todo comparativo consolidado diferente de zero também.
 Igual: diferença de até 0,5% ou de 4 unidades da escala do documento (a tolerância da v12). Saídas nesta pasta:
 - equivalencia_escopo_b3.csv: o catálogo (company_id, reference_date, variable) das variáveis equivalentes, com a evidência, lido pela
-  preparação da base (inputs.scope_equivalence);
+  preparação da base (inputs.scope_equivalence). As regressoras leem as razões do motor (roa_ttm, asset_turnover_ttm, cfo_assets_ttm),
+  que herdam os escopos do numerador: a razão entra no catálogo quando o numerador é equivalente e o ativo médio (denominador) vem de um
+  só escopo nos metadados da base (metadados_v15.parquet);
 - equivalencia_escopo_b3_teste.csv: todas as variáveis testadas, com o resultado e o motivo da recusa.
 """
 import json
@@ -28,6 +30,10 @@ ROOT = Path.cwd()
 O = Path(__file__).resolve().parent
 V15 = ROOT / "data/audits/v15_20261024"
 LONG = V15 / "pit/reintegrado/analytical_long.parquet"
+LINEAGE = O / "metadados_v15.parquet"
+# the regressors read the engine ratios, which inherit the scopes of their numerator; the ratio is equivalent when its numerator is
+# and its denominator is read in a single scope
+RATIOS = {"net_income_total_ttm": "roa_ttm", "revenue_ttm": "asset_turnover_ttm", "cfo_ttm": "cfo_assets_ttm"}
 FEATURES = {"roa_pct": ("net_income_total_ttm", "3.11", "DRE"), "asset_turnover": ("revenue_ttm", "3.01", "DRE"),
             "cfo_assets_pct": ("cfo_ttm", "6.01", "DFC_MI")}
 RELATIVE, UNITS = 0.005, 4
@@ -152,8 +158,15 @@ def main():
     t = pl.DataFrame(tested, infer_schema_length=None).unique(["company_id", "reference_date", "variable"], keep="first").sort("company_id", "reference_date", "variable")
     t.write_csv(O / "equivalencia_escopo_b3_teste.csv")
     catalog = t.filter(pl.col("equivalente")).select("company_id", "reference_date", "variable", "documento_observacao", "corte", "trimestres_individuais", "evidencia")
+    scopes = pl.read_parquet(LINEAGE, columns=["company_id", "reference_date", "variable", "accepted_series_source_scopes"]).filter(
+        pl.col("variable") == "assets_average").select("company_id", pl.col("reference_date").cast(pl.String).str.slice(0, 10),
+                                                       pl.col("accepted_series_source_scopes").list.unique().list.len().alias("denominador_escopos"))
+    ratios = catalog.join(scopes, on=["company_id", "reference_date"], how="left").filter(pl.col("denominador_escopos") == 1).with_columns(
+        pl.col("variable").replace_strict(RATIOS).alias("variable"),
+        ("razão do motor sobre " + pl.col("variable") + " equivalente, com assets_average num só escopo").alias("evidencia")).drop("denominador_escopos")
+    catalog = pl.concat([catalog, ratios]).sort("company_id", "reference_date", "variable")
     catalog.with_columns(pl.lit("B3-v15").alias("regra")).write_csv(O / "equivalencia_escopo_b3.csv")
-    print(json.dumps({"variaveis_testadas": t.height, "equivalentes": catalog.height,
+    print(json.dumps({"variaveis_testadas": t.height, "equivalentes": t.filter(pl.col("equivalente")).height, "razoes_equivalentes": ratios.height,
                       "por_variavel": {f"{v}|{e}": n for v, e, n in t.group_by("variable", "equivalente").len().sort("variable", "equivalente").iter_rows()},
                       "recusas": dict(t.filter(~pl.col("equivalente")).select(pl.col("motivo").str.split(";").list.eval(pl.element().str.split(":").list.get(0) + ":" + pl.element().str.split(":").list.last()).list.unique()).explode("motivo").group_by("motivo").len().iter_rows())},
                      ensure_ascii=False))

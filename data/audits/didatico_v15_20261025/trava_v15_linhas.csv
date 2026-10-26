@@ -8,6 +8,9 @@ BR_CVM_002453,2016-12-31,entra,sem_demonstracao,,,,included,2016-09-30,on_select
 BR_CVM_002453,2017-03-31,entra,sem_demonstracao,,,,included,2016-09-30,on_selected,observed,v14_1:sem_demonstracao,true,true
 BR_CVM_002461,2012-03-31,entra,missing_or_invalid_feature,2011-09-30,pn_fallback,observed,included,2011-12-31,pn_fallback,observed,v14_1:missing_or_invalid_feature,true,true
 BR_CVM_002577,2014-12-31,entra,endpoint_not_observed,2014-09-30,on_selected,observed_without_volume_at_endpoint,included,2014-09-30,on_selected,observed,v14_1:endpoint_not_observed,false,true
+BR_CVM_002577,2020-06-30,entra,mixed_scope_feature,2020-03-31,on_selected,observed,included,2020-03-31,on_selected,observed,v14_1:mixed_scope_feature,false,true
+BR_CVM_002577,2020-09-30,entra,mixed_scope_feature,2020-06-30,on_selected,observed,included,2020-06-30,on_selected,observed,v14_1:mixed_scope_feature,false,true
+BR_CVM_002577,2020-12-31,entra,mixed_scope_feature,2020-09-30,on_selected,observed,included,2020-09-30,on_selected,observed,v14_1:mixed_scope_feature,false,true
 BR_CVM_003077,2023-12-31,entra,feature_not_known_at_signal,2023-09-30,pn_fallback,observed,included,2023-09-30,pn_fallback,observed,v14_1:feature_not_known_at_signal,false,true
 BR_CVM_003174,2013-03-31,entra,endpoint_not_observed,2012-09-30,pn_fallback,observed_without_volume_at_endpoint,included,2012-09-30,pn_fallback,observed,v14_1:endpoint_not_observed,false,true
 BR_CVM_003190,2018-06-30,entra,endpoint_not_observed,2018-03-31,on_selected,observed_without_volume_at_endpoint,included,2018-03-31,on_selected,observed,v14_1:endpoint_not_observed,false,true
@@ -25,6 +28,7 @@ BR_CVM_004820,2024-06-30,entra,feature_not_known_at_signal,2024-03-31,on_selecte
 BR_CVM_005207,2022-12-31,entra,endpoint_not_observed,2022-09-30,pn_fallback,observed_without_volume_at_endpoint,included,2022-09-30,pn_fallback,observed,v14_1:endpoint_not_observed,false,true
 BR_CVM_005312,2012-03-31,entra,missing_or_invalid_feature,2011-09-30,on_selected,observed,included,2011-12-31,on_selected,observed,v14_1:missing_or_invalid_feature,true,true
 BR_CVM_005380,2012-06-30,entra,endpoint_not_observed,2012-03-31,pn_fallback,observed_without_volume_at_endpoint,included,2012-03-31,pn_fallback,observed,v14_1:endpoint_not_observed,false,true
+BR_CVM_005380,2018-12-31,entra,mixed_scope_feature,2018-09-30,pn_fallback,observed,included,2018-09-30,pn_fallback,observed,v14_1:mixed_scope_feature,false,true
 BR_CVM_006173,2012-12-31,entra,sem_demonstracao,,,,included,2012-09-30,on_selected,observed,v14_1:sem_demonstracao,true,true
 BR_CVM_006173,2013-03-31,entra,sem_demonstracao,,,,included,2012-12-31,on_selected,observed,v14_1:sem_demonstracao,true,true
 BR_CVM_006173,2013-06-30,entra,sem_demonstracao,,,,included,2013-03-31,on_selected,observed,v14_1:sem_demonstracao,true,true
@@ -102,6 +106,9 @@ BR_CVM_011223,2021-09-30,entra,endpoint_not_observed,2021-06-30,pn_fallback,obse
 BR_CVM_011223,2021-12-31,entra,endpoint_not_observed,2021-09-30,pn_fallback,observed_without_volume_at_endpoint,included,2021-09-30,pn_fallback,observed,v14_1:endpoint_not_observed,false,true
 BR_CVM_011258,2012-03-31,entra,missing_or_invalid_feature,2011-09-30,pn_fallback,observed,included,2011-12-31,pn_fallback,observed,v14_1:missing_or_invalid_feature,true,true
 BR_CVM_011258,2012-06-30,entra,sem_demonstracao,,,,included,2012-03-31,pn_fallback,observed,v14_1:sem_demonstracao,true,true
+BR_CVM_011258,2013-09-30,entra,mixed_scope_feature,2013-06-30,pn_fallback,observed,included,2013-06-30,pn_fallback,observed,v14_1:mixed_scope_feature,false,true
+BR_CVM_011258,2013-12-31,entra,mixed_scope_feature,2013-09-30,pn_fallback,observed,included,2013-09-30,pn_fallback,observed,v14_1:mixed_scope_feature,false,true
+BR_CVM_011258,2014-03-31,entra,mixed_scope_feature,2013-09-30,pn_fallback,observed,included,2013-09-30,pn_fallback,observed,v14_1:mixed_scope_feature,false,true
 BR_CVM_011258,2024-12-31,entra,endpoint_not_observed,2024-09-30,pn_fallback,observed_without_volume_at_endpoint,included,2024-09-30,pn_fallback,observed,v14_1:endpoint_not_observed,false,true
 BR_CVM_011258,2025-03-31,entra,endpoint_not_observed,2024-12-31,pn_fallback,observed_without_volume_at_endpoint,included,2024-12-31,pn_fallback,observed,v14_1:endpoint_not_observed,false,true
 BR_CVM_011312,2012-03-31,entra,missing_or_invalid_feature,2011-09-30,on_selected,observed,included,2011-12-31,on_selected,observed,v14_1:missing_or_invalid_feature,true,true
@@ -164,6 +171,7 @@ BR_CVM_014320,2024-12-31,entra,feature_not_known_at_signal,2024-09-30,on_selecte
 BR_CVM_014346,2013-03-31,entra,endpoint_not_observed,2012-09-30,pn_fallback,observed_without_volume_at_endpoint,included,2012-12-31,pn_fallback,observed,v14_1:endpoint_not_observed,true,true
 BR_CVM_014346,2013-06-30,entra,endpoint_not_observed,2013-03-31,pn_fallback,observed_without_volume_at_endpoint,included,2013-03-31,pn_fallback,observed,v14_1:endpoint_not_observed,false,true
 BR_CVM_014346,2017-03-31,entra,endpoint_not_observed,2016-12-31,pn_fallback,observed_without_volume_at_endpoint,included,2016-12-31,pn_fallback,observed,v14_1:endpoint_not_observed,false,true
+BR_CVM_014443,2023-12-31,entra,mixed_scope_feature,2023-09-30,on_selected,observed,included,2023-09-30,on_selected,observed,v14_1:mixed_scope_feature,false,true
 BR_CVM_014451,2022-06-30,entra,feature_not_known_at_signal,2022-03-31,pn_fallback,observed,included,2022-03-31,pn_fallback,observed,v14_1:feature_not_known_at_signal,false,true
 BR_CVM_014451,2022-09-30,entra,feature_not_known_at_signal,2022-06-30,on_selected,observed,included,2022-06-30,on_selected,observed,v14_1:feature_not_known_at_signal,false,true
 BR_CVM_014451,2022-12-31,entra,feature_not_known_at_signal,2022-09-30,on_selected,observed,included,2022-09-30,on_selected,observed,v14_1:feature_not_known_at_signal,false,true
@@ -279,6 +287,7 @@ BR_CVM_020036,2023-03-31,entra,feature_not_known_at_signal,2022-12-31,on_selecte
 BR_CVM_020036,2024-12-31,entra,feature_not_known_at_signal,2024-09-30,on_selected,observed,included,2024-09-30,on_selected,observed,v14_1:feature_not_known_at_signal,false,true
 BR_CVM_020044,2023-06-30,entra,feature_not_known_at_signal,2023-03-31,on_selected,observed,included,2023-03-31,on_selected,observed,v14_1:feature_not_known_at_signal,false,true
 BR_CVM_020044,2023-09-30,entra,feature_not_known_at_signal,2023-06-30,on_selected,observed,included,2023-06-30,on_selected,observed,v14_1:feature_not_known_at_signal,false,true
+BR_CVM_020184,2012-12-31,entra,mixed_scope_feature,2012-09-30,on_selected,observed,included,2012-09-30,on_selected,observed,v14_1:mixed_scope_feature,false,true
 BR_CVM_020184,2018-06-30,entra,endpoint_not_observed,2018-03-31,on_selected,observed_without_volume_at_endpoint,included,2018-03-31,on_selected,observed,v14_1:endpoint_not_observed,false,true
 BR_CVM_020265,2012-03-31,entra,instrument_or_return_unavailable,2011-12-31,on_selected,adjustment_break_in_window,included,2011-12-31,on_selected,observed,v14_1:instrument_or_return_unavailable,false,true
 BR_CVM_020265,2012-09-30,entra,sem_demonstracao,,,,included,2012-06-30,on_selected,observed,v14_1:sem_demonstracao,true,true
@@ -462,12 +471,17 @@ BR_CVM_022551,2014-06-30,entra,instrument_or_return_unavailable,2014-03-31,unit_
 BR_CVM_022551,2016-06-30,entra,endpoint_not_observed,2016-03-31,on_selected,observed_without_volume_at_endpoint,included,2016-03-31,on_selected,observed,v14_1:endpoint_not_observed,false,true
 BR_CVM_022608,2021-03-31,entra,liquidity_below_threshold,2020-12-31,below_threshold,no_instrument,included,2020-12-31,on_selected,observed,v14_1:liquidity_below_threshold,false,true
 BR_CVM_022608,2021-06-30,entra,liquidity_below_threshold,2021-03-31,below_threshold,no_instrument,included,2021-03-31,on_selected,observed,v14_1:liquidity_below_threshold,false,true
+BR_CVM_022691,2017-09-30,entra,mixed_scope_feature,2017-06-30,on_selected,observed,included,2017-06-30,on_selected,observed,v14_1:mixed_scope_feature,false,true
+BR_CVM_022691,2017-12-31,entra,mixed_scope_feature,2017-09-30,on_selected,observed,included,2017-09-30,on_selected,observed,v14_1:mixed_scope_feature,false,true
 BR_CVM_022691,2019-09-30,entra,instrument_or_return_unavailable,2019-06-30,on_selected,adjustment_break_in_window,included,2019-06-30,on_selected,observed,v14_1:instrument_or_return_unavailable,false,true
 BR_CVM_022691,2020-03-31,entra,instrument_or_return_unavailable,2019-12-31,on_selected,adjustment_break_in_window,included,2019-12-31,on_selected,observed,v14_1:instrument_or_return_unavailable,false,true
 BR_CVM_022772,2013-03-31,entra,missing_or_invalid_feature,2012-09-30,on_selected,observed,included,2012-12-31,on_selected,observed,v14_1:missing_or_invalid_feature,true,true
 BR_CVM_022772,2013-06-30,entra,feature_not_known_at_signal,2013-03-31,on_selected,observed,included,2013-03-31,on_selected,observed,v14_1:feature_not_known_at_signal,false,true
 BR_CVM_022772,2013-09-30,entra,feature_not_known_at_signal,2013-03-31,on_selected,observed,included,2013-06-30,on_selected,observed,v14_1:feature_not_known_at_signal,true,true
 BR_CVM_022780,2013-03-31,entra,missing_or_invalid_feature,2012-09-30,on_selected,observed,included,2012-12-31,on_selected,observed,v14_1:missing_or_invalid_feature,true,true
+BR_CVM_022780,2013-06-30,entra,mixed_scope_feature,2013-03-31,on_selected,observed,included,2013-03-31,on_selected,observed,v14_1:mixed_scope_feature,false,true
+BR_CVM_022780,2013-09-30,entra,mixed_scope_feature,2013-06-30,on_selected,observed,included,2013-06-30,on_selected,observed,v14_1:mixed_scope_feature,false,true
+BR_CVM_022780,2013-12-31,entra,mixed_scope_feature,2013-06-30,on_selected,observed,included,2013-09-30,on_selected,observed,v14_1:mixed_scope_feature,true,true
 BR_CVM_022780,2024-06-30,entra,feature_not_known_at_signal,2024-03-31,on_selected,observed,included,2024-03-31,on_selected,observed,v14_1:feature_not_known_at_signal,false,true
 BR_CVM_022780,2024-09-30,entra,feature_not_known_at_signal,2024-06-30,on_selected,observed,included,2024-06-30,on_selected,observed,v14_1:feature_not_known_at_signal,false,true
 BR_CVM_022780,2024-12-31,entra,feature_not_known_at_signal,2024-06-30,on_selected,observed,included,2024-09-30,on_selected,observed,v14_1:feature_not_known_at_signal,true,true
@@ -475,6 +489,7 @@ BR_CVM_022799,2015-06-30,entra,sem_demonstracao,,,,included,2015-03-31,on_select
 BR_CVM_022799,2015-09-30,entra,sem_demonstracao,,,,included,2015-06-30,on_selected,observed,v14_1:sem_demonstracao,true,true
 BR_CVM_022799,2019-06-30,entra,feature_not_known_at_signal,2019-03-31,on_selected,observed,included,2019-03-31,on_selected,observed,v14_1:feature_not_known_at_signal,false,true
 BR_CVM_023035,2021-03-31,entra,instrument_or_return_unavailable,2020-09-30,on_selected,adjusted_close_missing_at_endpoint,included,2020-09-30,on_selected,observed,v14_1:instrument_or_return_unavailable,false,true
+BR_CVM_023140,2014-12-31,entra,mixed_scope_feature,2014-09-30,on_selected,observed,included,2014-09-30,on_selected,observed,v14_1:mixed_scope_feature,false,true
 BR_CVM_023264,2017-06-30,entra,feature_not_known_at_signal,2017-03-31,on_selected,observed,included,2017-03-31,on_selected,observed,v14_1:feature_not_known_at_signal,false,true
 BR_CVM_023264,2017-09-30,entra,feature_not_known_at_signal,2017-06-30,on_selected,observed,included,2017-06-30,on_selected,observed,v14_1:feature_not_known_at_signal,false,true
 BR_CVM_023264,2017-12-31,entra,feature_not_known_at_signal,2017-09-30,on_selected,observed,included,2017-09-30,on_selected,observed,v14_1:feature_not_known_at_signal,false,true
@@ -514,6 +529,9 @@ BR_CVM_024821,2023-12-31,entra,sem_demonstracao,,,,included,2023-09-30,on_select
 BR_CVM_024848,2020-09-30,entra,liquidity_below_threshold,2020-06-30,below_threshold,no_instrument,included,2020-06-30,on_selected,observed,v14_1:liquidity_below_threshold,false,true
 BR_CVM_024902,2020-09-30,entra,liquidity_below_threshold,2020-06-30,below_threshold,no_instrument,included,2020-06-30,on_selected,observed,v14_1:liquidity_below_threshold,false,true
 BR_CVM_024902,2020-12-31,entra,liquidity_below_threshold,2020-09-30,below_threshold,no_instrument,included,2020-09-30,on_selected,observed,v14_1:liquidity_below_threshold,false,true
+BR_CVM_024929,2022-09-30,entra,mixed_scope_feature,2022-06-30,on_selected,observed,included,2022-06-30,on_selected,observed,v14_1:mixed_scope_feature,false,true
+BR_CVM_024929,2022-12-31,entra,mixed_scope_feature,2022-09-30,on_selected,observed,included,2022-09-30,on_selected,observed,v14_1:mixed_scope_feature,false,true
+BR_CVM_024929,2026-06-30,entra,mixed_scope_feature,2026-03-31,on_selected,observed,included,2026-03-31,on_selected,observed,v14_1:mixed_scope_feature,false,true
 BR_CVM_024953,2021-03-31,entra,liquidity_below_threshold,2020-09-30,below_threshold,no_instrument,included,2020-12-31,on_selected,observed,v14_1:liquidity_below_threshold,true,true
 BR_CVM_024961,2021-03-31,entra,missing_or_invalid_feature,2020-09-30,on_selected,observed,included,2020-12-31,on_selected,observed,v14_1:missing_or_invalid_feature,true,true
 BR_CVM_024961,2024-06-30,entra,feature_not_known_at_signal,2024-03-31,on_selected,observed,included,2024-03-31,on_selected,observed,v14_1:feature_not_known_at_signal,false,true
@@ -532,6 +550,7 @@ BR_CVM_025070,2023-06-30,entra,sem_demonstracao,,,,included,2023-03-31,on_select
 BR_CVM_025089,2021-03-31,entra,missing_or_invalid_feature,2020-09-30,on_selected,observed,included,2020-12-31,on_selected,observed,v14_1:missing_or_invalid_feature,true,true
 BR_CVM_025089,2021-06-30,entra,sem_demonstracao,,,,included,2021-03-31,on_selected,observed,v14_1:sem_demonstracao,true,true
 BR_CVM_025089,2021-09-30,entra,sem_demonstracao,,,,included,2021-06-30,on_selected,observed,v14_1:sem_demonstracao,true,true
+BR_CVM_025089,2021-12-31,entra,feature_not_known_at_signal,2021-09-30,on_selected,observed,included,2021-09-30,on_selected,observed,v14_1:feature_not_known_at_signal,false,true
 BR_CVM_025100,2023-06-30,entra,feature_not_known_at_signal,2023-03-31,on_selected,observed,included,2023-03-31,on_selected,observed,v14_1:feature_not_known_at_signal,false,true
 BR_CVM_025119,2021-03-31,entra,liquidity_below_threshold,2020-09-30,below_threshold,no_instrument,included,2020-12-31,on_selected,observed,v14_1:liquidity_below_threshold,true,true
 BR_CVM_025119,2021-06-30,entra,liquidity_below_threshold,2021-03-31,below_threshold,no_instrument,included,2021-03-31,on_selected,observed,v14_1:liquidity_below_threshold,false,true
@@ -577,6 +596,8 @@ BR_CVM_025658,2022-06-30,entra,liquidity_below_threshold,2022-03-31,below_thresh
 BR_CVM_025690,2022-03-31,entra,liquidity_below_threshold,2021-12-31,below_threshold,no_instrument,included,2021-12-31,on_selected,observed,v14_1:liquidity_below_threshold,false,true
 BR_CVM_025704,2021-12-31,entra,liquidity_below_threshold,2021-09-30,below_threshold,no_instrument,included,2021-09-30,on_selected,observed,v14_1:liquidity_below_threshold,false,true
 BR_CVM_025704,2022-03-31,entra,liquidity_below_threshold,2021-12-31,below_threshold,no_instrument,included,2021-12-31,on_selected,observed,v14_1:liquidity_below_threshold,false,true
+BR_CVM_025704,2022-09-30,entra,mixed_scope_feature,2022-06-30,on_selected,observed,included,2022-06-30,on_selected,observed,v14_1:mixed_scope_feature,false,true
+BR_CVM_025704,2022-12-31,entra,mixed_scope_feature,2022-06-30,on_selected,observed,included,2022-09-30,on_selected,observed,v14_1:mixed_scope_feature,true,true
 BR_CVM_025712,2022-03-31,entra,liquidity_below_threshold,2021-12-31,below_threshold,no_instrument,included,2021-12-31,on_selected,observed,v14_1:liquidity_below_threshold,false,true
 BR_CVM_025712,2023-06-30,entra,feature_not_known_at_signal,2023-03-31,on_selected,observed,included,2023-03-31,on_selected,observed,v14_1:feature_not_known_at_signal,false,true
 BR_CVM_025747,2022-03-31,entra,liquidity_below_threshold,2021-09-30,below_threshold,no_instrument,included,2021-12-31,on_selected,observed,v14_1:liquidity_below_threshold,true,true
@@ -585,6 +606,8 @@ BR_CVM_025780,2022-03-31,entra,missing_or_invalid_feature,2021-09-30,on_selected
 BR_CVM_025836,2022-03-31,entra,missing_or_invalid_feature,2021-09-30,on_selected,observed,included,2021-12-31,on_selected,observed,v14_1:missing_or_invalid_feature,true,true
 BR_CVM_025895,2022-03-31,entra,liquidity_below_threshold,2021-12-31,below_threshold,no_instrument,included,2021-12-31,on_selected,observed,v14_1:liquidity_below_threshold,false,true
 BR_CVM_025895,2022-06-30,entra,liquidity_below_threshold,2022-03-31,below_threshold,no_instrument,included,2022-03-31,on_selected,observed,v14_1:liquidity_below_threshold,false,true
+BR_CVM_025950,2022-09-30,entra,mixed_scope_feature,2022-06-30,on_selected,observed,included,2022-06-30,on_selected,observed,v14_1:mixed_scope_feature,false,true
+BR_CVM_025950,2022-12-31,entra,mixed_scope_feature,2022-09-30,on_selected,observed,included,2022-09-30,on_selected,observed,v14_1:mixed_scope_feature,false,true
 BR_CVM_025984,2022-03-31,entra,liquidity_below_threshold,2021-12-31,below_threshold,no_instrument,included,2021-12-31,on_selected,observed,v14_1:liquidity_below_threshold,false,true
 BR_CVM_025984,2022-06-30,entra,liquidity_below_threshold,2022-03-31,below_threshold,no_instrument,included,2022-03-31,on_selected,observed,v14_1:liquidity_below_threshold,false,true
 BR_CVM_025984,2022-12-31,entra,missing_or_invalid_feature,2022-09-30,on_selected,observed,included,2022-09-30,on_selected,observed,v14_1:missing_or_invalid_feature,false,true
@@ -625,7 +648,6 @@ BR_CVM_020702,2022-09-30,sai,included,2022-06-30,on_selected,observed,missing_or
 BR_CVM_022136,2011-09-30,sai,included,2011-03-31,on_selected,observed,missing_or_invalid_feature,2011-06-30,on_selected,observed,v15:missing_or_invalid_feature,true,true
 BR_CVM_023310,2023-03-31,sai,included,2022-12-31,on_selected,observed,core_internal_gap_in_feature,2022-12-31,on_selected,observed,v15:core_internal_gap_in_feature,false,true
 BR_CVM_023485,2018-03-31,sai,included,2017-12-31,on_selected,observed,core_internal_gap_in_feature,2017-12-31,on_selected,observed,v15:core_internal_gap_in_feature,false,true
-BR_CVM_025089,2022-06-30,sai,included,2022-03-31,on_selected,observed,mixed_scope_feature,2022-03-31,on_selected,observed,v15:mixed_scope_feature,false,true
 BR_CVM_025496,2022-06-30,sai,included,2022-03-31,on_selected,observed,missing_or_invalid_feature,2022-03-31,on_selected,observed,v15:missing_or_invalid_feature,false,true
 BR_CVM_025984,2023-03-31,sai,included,2022-12-31,on_selected,observed,core_internal_gap_in_feature,2022-12-31,on_selected,observed,v15:core_internal_gap_in_feature,false,true
 BR_CVM_025984,2023-06-30,sai,included,2023-03-31,on_selected,observed,core_internal_gap_in_feature,2023-03-31,on_selected,observed,v15:core_internal_gap_in_feature,false,true

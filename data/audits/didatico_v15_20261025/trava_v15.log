@@ -1,10 +1,10 @@
 {
  "linhas": {
   "v14_1": 11124,
-  "v15": 11720,
-  "novas": 613,
-  "que_saem": 17,
-  "comuns": 11107
+  "v15": 11744,
+  "novas": 636,
+  "que_saem": 16,
+  "comuns": 11108
  },
  "companhias": {
   "v14_1": 346,
@@ -21,50 +21,53 @@
  "conjuntos": {
   "complete_basico": {
    "v14_1": 11124,
-   "v15": 11720
+   "v15": 11744
   },
   "complete_ampliado": {
    "v14_1": 10891,
-   "v15": 11453
+   "v15": 11458
   },
   "complete_mercado": {
    "v14_1": 9002,
-   "v15": 9438
+   "v15": 9443
   }
  },
  "novas_por_causa": {
-  "v14_1:feature_not_known_at_signal": 196,
+  "v14_1:feature_not_known_at_signal": 197,
   "v14_1:sem_demonstracao": 152,
   "v14_1:endpoint_not_observed": 118,
   "v14_1:liquidity_below_threshold": 70,
   "v14_1:missing_or_invalid_feature": 40,
   "v14_1:instrument_or_return_unavailable": 31,
+  "v14_1:mixed_scope_feature": 22,
   "v14_1:core_internal_gap_in_feature": 6
  },
  "que_saem_por_causa": {
   "v15:core_internal_gap_in_feature": 10,
   "v15:missing_or_invalid_feature": 4,
-  "v15:mixed_scope_feature": 2,
+  "v15:mixed_scope_feature": 1,
   "v15:feature_not_known_at_signal": 1
  },
- "linhas_com_referencia_mudada": 221,
+ "linhas_com_referencia_mudada": 223,
  "linhas_sem_causa": 0,
  "celulas_por_causa": {
-  "conjuntos_e_contagens": 17676,
+  "conjuntos_e_contagens": 18004,
   "formacao_ou_painel_v15": 807,
-  "limites_de_winsorizacao_por_data": 21642,
-  "painel_contabil_v15": 39603,
-  "proveniencia_formacao_v15": 7885
+  "limites_de_winsorizacao_por_data": 21671,
+  "painel_contabil_v15": 39648,
+  "proveniencia_formacao_v15": 7889
  },
- "colunas_alteradas": 153,
+ "colunas_alteradas": 156,
  "tipos_alterados": [],
  "colunas_novas": [
   "capitalizacao_quantidade_documental",
   "entry_roll_sessions",
+  "escopo_equivalente_b3",
   "exit_roll_sessions"
  ],
  "colunas_novas_inesperadas": [
   "entry_roll_sessions",
+  "escopo_equivalente_b3",
   "exit_roll_sessions"
  ],
  "colunas_retiradas": [],

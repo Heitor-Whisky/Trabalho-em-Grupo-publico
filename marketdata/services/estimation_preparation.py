@@ -452,12 +452,14 @@ def prepare_frame(panel, metadata, cfg):
             mark &= m.result_known_at_observation_cutoff.eq(True)
             known &= (m.result_known_at_observation_cutoff.eq(True) if knowledge_rule=='cutoff_and_signal' else True)&av.notna()&av.le(d.signal_date)
             absent |= ~_finite(d[dep])
-            # v15 B3 (inputs.scope_equivalence): a variable whose individual quarters were proven equal to the consolidated ones
-            # counts as consolidated in the mixed-scope test, and the row is marked
+            # v15 B3 (inputs.scope_equivalence): a variable mixing both scopes whose quarters were proven equal across them counts
+            # in the scope of its observation in the mixed-scope test, and the row is marked; a variable read in a single scope is untouched
             equivalent=m['scope_equivalence_b3'].fillna(False).astype(bool).to_numpy() if 'scope_equivalence_b3' in m else None
+            own=list(m['consolidated']) if 'consolidated' in m else None
             for i,scope in enumerate(_scope_column(m)):
-                if equivalent is not None and equivalent[i] and 'False' in scope:
-                    scope={'True'};d.loc[d.index[i],'escopo_equivalente_b3']=True
+                if equivalent is not None and equivalent[i] and {'True','False'}<=scope:
+                    scope={str(own[i] is not False) if own is not None and own[i] is not None and own[i]==own[i] else 'True'}
+                    d.loc[d.index[i],'escopo_equivalente_b3']=True
                 scope_sets[i].update(scope)
             if knowledge_rule!='cutoff_and_signal' and 'calculation_route' in m:
                 for i,r in enumerate(m.calculation_route):
