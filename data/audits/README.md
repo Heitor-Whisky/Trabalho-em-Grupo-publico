@@ -19,10 +19,10 @@ As pastas da v14.1 continuam no projeto como histórico e porque os scripts da v
 
 | Pasta | Conteúdo |
 |---|---|
-| `v14_1_20261019` | Rodada contábil do painel v14.1 (PIT e ICPC 09, com a cópia conferida do reapresentado da v14), comparador contra a v14 e configuração do release do painel. [LEIA_ME](v14_1_20261019/LEIA_ME.md) |
-| `formacao_v14_1_20261019` | Formação v14.1 sobre o painel v14.1, com as variantes de limiar de 3 e 10 pp. [LEIA_ME](formacao_v14_1_20261019/LEIA_ME.md) |
+| `v14_1_20261019` | Rodada contábil do painel v14.1, só o que a v15 lê: PIT reintegrado, lacunas finais e ICPC 09 (lado A do comparador e das causas dos metadados), configurações de rodada (modelos da v15) e configuração do release. [LEIA_ME](v14_1_20261019/LEIA_ME.md) |
+| `formacao_v14_1_20261019` | Configuração da formação v14.1 (de onde a da v15 parte). [LEIA_ME](formacao_v14_1_20261019/LEIA_ME.md) |
 | `didatico_v14_1_20261019` | Base v14.1: metadados, marcas, gerador da configuração (`gerar_config_v14_1.py`), trava contra a v14, Gretl e gerador da planilha de leitura |
-| `estimacao_v14_1_20261019` | Estimação da base v14.1, na mesma amostra e no cenário dos critérios anteriores (`estimar_v14_1.py`, `comparar_v14_1_criterios_anteriores.py`) |
+| `estimacao_v14_1_20261019` | Estimação da base v14.1 (`estimar_v14_1.py`, que a v15 importa, e os resultados da grade principal, comparados no LEIA_ME da base v15) |
 | `auditoria_independente_v14_1_20261019` | Auditoria independente da v14.1 e do cenário conjunto. [Relatório](auditoria_independente_v14_1_20261019/RELATORIO_AUDITORIA_V14_1.md) |
 
 ## Ferramentas vigentes em pastas antigas
