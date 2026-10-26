@@ -10,7 +10,8 @@
     "scale_panel": "../data/exports/v15_20261024/painel_fundamentos.parquet",
     "previous_sample": "../data/exports/mestrado_didatico_v14_1_20261019/base_principal.parquet",
     "row_flags": "../data/audits/didatico_v15_20261025/marcas_v15.csv",
-    "documents": "../data/audits/v15_20261024/documents_v15.parquet"
+    "documents": "../data/audits/v15_20261024/documents_v15.parquet",
+    "scope_equivalence": "../data/audits/didatico_v15_20261025/equivalencia_escopo_b3.csv"
   },
   "scenario_flags": [
     [
@@ -162,6 +163,11 @@
       "sem_capitalizacao_quantidade_documental",
       "capitalizacao_quantidade_documental",
       "Sem as linhas cujo valor de mercado usa quantidade de ações de documento da CVM fora do acervo do FF3 (Azul 2018-03 e 2026-03; v15)"
+    ],
+    [
+      "sem_escopo_equivalente_b3",
+      "escopo_equivalente_b3",
+      "Sem as linhas em que alguma regressora soma trimestres de escopos diferentes provados iguais (regra B3 da v15)"
     ]
   ],
   "sensitivity_scenarios": [
