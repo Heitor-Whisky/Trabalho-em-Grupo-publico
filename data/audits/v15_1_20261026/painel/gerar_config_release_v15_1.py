@@ -64,6 +64,12 @@ def metadata_causes(known):
             diff = diff & ~((x - y).abs() <= 1e-9 * (1 + x.abs())).fill_null(False)
         cells += [r | {"coluna": c} for r in j.filter(diff).select(KEY + [x.cast(pl.String).alias("a"), y.cast(pl.String).alias("b")]).iter_rows(named=True)]
     refs = CMP.references()
+    # the single-basis growth (panel_release.single_basis) marks a restated component as late when it was filed after the following
+    # year's document of the same type, read in the document inventory: taking versions out of the inventory moves documents in or out
+    # of that set without any cell of the lineage citing them
+    from marketdata.services.panel_release import late_refilings
+    moved_late = set(late_refilings(V15 / "documents_v15.parquet")) ^ set(late_refilings(V151 / "documents_v15_1.parquet"))
+    restated_long = V15 / "restated/reintegrado/analytical_long.parquet"
     long_a, long_b = V15 / "pit/reintegrado/analytical_long.parquet", V151 / "pit/reintegrado/analytical_long.parquet"
     variables = sorted(set(pl.scan_parquet(long_b).select("variable").unique().collect()["variable"].to_list()))
     lin = lambda p, company: {(str(k[0])[:10], k[1]): r for k, r in CMP.C._lineage(p, company, variables).items()}
@@ -72,7 +78,13 @@ def metadata_causes(known):
         la, lb = lin(long_a, company), lin(long_b, company)
         for r in g.iter_rows(named=True):
             d, col = r["reference_date"], r["coluna"]
-            if "__" in col:
+            if "_ttm_yoy_single_basis" in col:
+                v = col.split("_ttm_yoy_single_basis")[0] + "_ttm_yoy"
+                docs = pl.scan_parquet(restated_long).filter((pl.col("company_id") == company) & (pl.col("variable") == v)
+                                                             & (pl.col("reference_date").cast(pl.String).str.slice(0, 10) == d)).select("component_documents").collect()
+                cited = set(docs["component_documents"].explode().drop_nulls().to_list()) if docs.height else set()
+                found = {"versao_fora_v15_1"} if cited & moved_late else set()
+            elif "__" in col:
                 found = set(CMP.cell_cause(la.get((d, col.split("__")[0])), lb.get((d, col.split("__")[0])), refs))
             else:
                 found = set().union(*[CMP.cell_cause(la.get(k), lb.get(k), refs) for k in set(la) | set(lb) if k[0] == d] or [set()])

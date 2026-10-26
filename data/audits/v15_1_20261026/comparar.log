@@ -1,0 +1,37 @@
+pit {
+ "linhas_A": 19217,
+ "linhas_B": 19217,
+ "observacoes_so_em_A": 0,
+ "observacoes_so_em_B": 0,
+ "celulas_de_politica": 0,
+ "celulas_de_variavel": 9056,
+ "por_sentido": {
+  "na_para_valor": 2839,
+  "valor_alterado": 5766,
+  "valor_para_na": 451
+ },
+ "por_causa": {
+  "versao_fora_v15_1": 9042,
+  "derivada:versao_fora_v15_1": 14
+ },
+ "companhias": 210,
+ "outra": 0
+}
+icpc09 {
+ "linhas_A": 19217,
+ "linhas_B": 19217,
+ "observacoes_so_em_A": 0,
+ "observacoes_so_em_B": 0,
+ "celulas_de_politica": 0,
+ "celulas_de_variavel": 171,
+ "por_sentido": {
+  "na_para_valor": 70,
+  "valor_alterado": 81,
+  "valor_para_na": 20
+ },
+ "por_causa": {
+  "versao_fora_v15_1": 171
+ },
+ "companhias": 81,
+ "outra": 0
+}

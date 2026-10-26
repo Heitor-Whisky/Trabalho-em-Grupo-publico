@@ -15,7 +15,7 @@
 | `data/audits` | Uma pasta por release e etapa, com configurações, rodadas e travas | [Índice](../../data/audits/README.md) |
 | `data/work/ativo` | Rascunhos e trabalhos temporários | Um diretório identificado por tarefa |
 | `.git`, `.github`, `.streamlit`, `.vscode`, `*.egg-info` | Versionamento, CI, tema e integração do ambiente | Não tratar como lixo |
-| Excel na raiz | `PAINEL_FUNDAMENTOS_MESTRADO_v15.xlsx` e `BASE_ESTUDO_MESTRADO_v15.xlsx` (entrega vigente); `BASE_ESTUDO_MESTRADO_v14_1.xlsx` (planilha de leitura da entrega anterior); `Base_Referencia_B3_CVM_2011_2025*.xlsx` (planilhas de referência; a revisada é citada pela política do `data/research/round5`) | Caminhos assinados em receitas; acesso amigável pela entrega |
+| Excel na raiz | `PAINEL_FUNDAMENTOS_MESTRADO_v15_1.xlsx` e `BASE_ESTUDO_MESTRADO_v15_1.xlsx` (entrega vigente); `PAINEL_FUNDAMENTOS_MESTRADO_v15.xlsx` e `BASE_ESTUDO_MESTRADO_v15.xlsx` (entrega anterior); `BASE_ESTUDO_MESTRADO_v14_1.xlsx` (planilha de leitura da v14.1); `Base_Referencia_B3_CVM_2011_2025*.xlsx` (planilhas de referência; a revisada é citada pela política do `data/research/round5`) | Caminhos assinados em receitas; acesso amigável pela entrega |
 
 O ambiente Python é o Anaconda P314 ([dependências](DEPENDENCIAS_P314.md)).
 

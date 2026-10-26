@@ -2,7 +2,21 @@
 
 Cada pasta registra uma etapa de uma versão: configurações, rodadas, travas e decisões. Painel contábil, formação e base didática têm o mesmo número de versão. Os caminhos canônicos da entrega estão no [catálogo](../../ENTREGA_FINAL/catalogo.json).
 
-## Entrega vigente: v15
+## Entrega vigente: v15.1
+
+A v15.1 responde à auditoria independente da v15 e parte dos produtos da v15, sem editá-los. O que mudou, por ponto da auditoria, está no [LEIA_ME da base v15.1](../exports/mestrado_didatico_v15_1_20261026/LEIA_ME_BASE_DIDATICA_V15_1.md).
+
+| Pasta | Conteúdo |
+|---|---|
+| `v15_1_20261026` | Versões contábeis e painel v15.1: as versões do RAD que saem (`preparar_v15_1.py`, `versoes_fora_v15_1.csv`), a rodada PIT e ICPC 09 (`rodar_v15_1.sh`, `pit/`, `icpc09/`), o comparador v15.1 × v15, a escala, a configuração do release (`painel/`), a cadeia (`cadeia_v15_1.sh`) e a classificação das 116 formações da triagem (`triagem_116_v15_1.py`). [LEIA_ME](v15_1_20261026/LEIA_ME.md) |
+| `formacao_v15_1_20261026` | Formação v15.1, com o corte estrito dos sinais de mercado (`preparar_formacao_v15_1.py`, [formacao_v15_1.json](formacao_v15_1_20261026/formacao_v15_1.json), `resultado/`, `variantes/`) |
+| `didatico_v15_1_20261026` | Base v15.1: metadados, marcas, B3, configuração, rastreabilidade documental, trava contra a v15, cobertura, recontagem, Gretl executado, planilha e o selo da entrega; as comparações com a v15 e com a auditoria. [LEIA_ME](didatico_v15_1_20261026/LEIA_ME.md) |
+| `estimacao_v15_1_20261026` | Estimação da base v15.1 e comparação na mesma amostra (`estimar_v15_1.py`). [LEIA_ME](estimacao_v15_1_20261026/LEIA_ME.md) |
+| `auditoria_independente_v15_20261026` | Auditoria independente da v15, com os arquivos de evidência. [Relatório](auditoria_independente_v15_20261026/RELATORIO_AUDITORIA_V15.md) |
+
+## Entrega anterior preservada: v15
+
+A v15.1 importa os scripts da v15 e lê a rodada reapresentada dela.
 
 | Pasta | Conteúdo |
 |---|---|
@@ -11,7 +25,7 @@ Cada pasta registra uma etapa de uma versão: configurações, rodadas, travas e
 | `didatico_v15_20261025` | Base v15: metadados, marcas, gerador da configuração (`gerar_config_v15.py`), trava contra a v14.1, histórico por companhia, Gretl e gerador da planilha de leitura. [LEIA_ME](didatico_v15_20261025/LEIA_ME.md) |
 | `estimacao_v15_20261025` | Estimação da base v15 e comparação na mesma amostra (`estimar_v15.py`). [LEIA_ME](estimacao_v15_20261025/LEIA_ME.md) |
 
-Não há auditoria independente da v15; a última é a da v14.1 (abaixo).
+A auditoria independente da v15 está na entrega vigente (acima).
 
 ## Entrega anterior preservada: v14.1
 

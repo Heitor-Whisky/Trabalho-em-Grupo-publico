@@ -1,0 +1,23 @@
+== copiar 16:20:27
+{"arquivos": 470, "divergentes": 0}
+== comparar 16:21:32
+ "outra": 0
+}
+== config_release_1 16:23:28
+{"companhias_com_mudanca_documentada": 213, "so_metadados": 0, "celulas_de_metadados": null, "expected_previous": {"rows": 19217, "companies": 428}}
+== release_tentativa 16:23:28
+FileNotFoundError: O sistema não pode encontrar o arquivo especificado. (os error 2): ...Trabalho em Grupo/data/audits/v15_1_20261026/escala/explicacao_escala_suspeita_v15_1.csv (set POLARS_VERBOSE=1 to see full path)
+== escala 16:23:55
+== falhou: escala
+{"linhas": 54, "por_explicacao": {"evidencia_insuficiente_fase_1": 1, "serie_continua_com_os_vizinhos": 7, "null": 3, "correcao_datada_depois_do_corte": 2, "veiculo_pre_operacional": 11, "valor_confirmado_pela_companhia": 30}, "sem_explicacao": 3}
+shape: (3, 5)
+┌───────────────┬────────────────┬─────────────────────────────────┬───────────┬─────────────────┐
+│ company_id    ┆ reference_date ┆ observation_document            ┆ assets    ┆ ratio_to_median │
+│ ---           ┆ ---            ┆ ---                             ┆ ---       ┆ ---             │
+│ str           ┆ str            ┆ str                             ┆ f64       ┆ f64             │
+╞═══════════════╪════════════════╪═════════════════════════════════╪═══════════╪═════════════════╡
+│ BR_CVM_027650 ┆ 2025-06-30     ┆ BR_CVM_027650|ITR|2025-06-30|1… ┆ 1.43686e8 ┆ 11973.833333    │
+│ BR_CVM_027650 ┆ 2026-03-31     ┆ BR_CVM_027650|ITR|2026-03-31|1… ┆ 3.42904e8 ┆ 28575.333333    │
+│ BR_CVM_027650 ┆ 2026-06-30     ┆ BR_CVM_027650|ITR|2026-06-30|1… ┆ 1.43639e8 ┆ 11969.916667    │
+└───────────────┴────────────────┴─────────────────────────────────┴───────────┴─────────────────┘
+linhas de escala suspeita sem explicação

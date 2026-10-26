@@ -1,0 +1,16 @@
+{
+  "extends": "prepare_didactic_panel_v15.json",
+  "method_version": "didactic-panel-15.1",
+  "output": "../data/exports/mestrado_didatico_v15_1_20261026",
+  "inputs": {
+    "panel": "../data/audits/formacao_v15_1_20261026/resultado/painel_formacao.parquet",
+    "returns": "../data/audits/formacao_v15_1_20261026/resultado/retornos_formacao.parquet",
+    "fallback_panel": "../data/audits/formacao_v15_1_20261026/resultado/demonstracoes_anteriores.parquet",
+    "lineage": "../data/audits/didatico_v15_1_20261026/metadados_v15_1.parquet",
+    "scale_panel": "../data/exports/v15_1_20261026/painel_fundamentos.parquet",
+    "previous_sample": "../data/exports/mestrado_didatico_v15_20261025/base_principal.parquet",
+    "row_flags": "../data/audits/didatico_v15_1_20261026/marcas_v15_1.csv",
+    "documents": "../data/audits/v15_1_20261026/documents_v15_1.parquet",
+    "scope_equivalence": "../data/audits/didatico_v15_1_20261026/equivalencia_escopo_b3.csv"
+  }
+}

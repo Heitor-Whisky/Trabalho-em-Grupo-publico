@@ -12,7 +12,9 @@ coluna das linhas comuns, as células alteradas:
 - formacao_ou_painel_v15_1: as demais com alguma célula fora delas (sinais de mercado com o corte estrito; informativo, não falha).
 Falha só por problema estrutural: chave duplicada, chave nula ou coluna da v15 ausente. Colunas novas esperadas: nenhuma. As três
 colunas que a trava da v15 listava como inesperadas (entry_roll_sessions, exit_roll_sessions, escopo_equivalente_b3) são as marcas da
-rolagem das pontas (B2) e da equivalência de escopo (B3), já na v15: aqui são colunas comuns às duas entregas.
+rolagem das pontas (B2) e da equivalência de escopo (B3), já na v15: aqui são colunas comuns às duas entregas, e a trava as valida com a
+quarta coluna nova da v15 (capitalizacao_quantidade_documental): cada uma no dicionário da entrega, com o tipo, o domínio (0 a 3 pregões;
+booleano sem nulo) e a contagem de linhas marcadas (colunas_da_v15_validadas); uma coluna fora disso faz a trava falhar.
 Saídas: trava_v15_1.json, trava_v15_1_diferencas.csv e trava_v15_1_linhas.csv.
 """
 import json
@@ -34,6 +36,27 @@ NEW = set()
 RETIRED = set()
 COUNTS = {"prior_eligible_formations", "company_rows_main", "company_rows_common"}
 STATE = ["primary_exclusion", "reference_date", "selection_reason", "return_status_3m"]
+V15_COLUMNS = {"entry_roll_sessions": "rolagem", "exit_roll_sessions": "rolagem", "escopo_equivalente_b3": "marca",
+               "capitalizacao_quantidade_documental": "marca"}
+
+
+def validate_v15_columns(b):
+    """The columns the v15 added (the v14.1 -> v15 lock listed three of them as unexpected): dictionary, type, domain and count."""
+    words = set(pl.read_csv(DB / "dicionario.csv", infer_schema_length=0)["variable"].to_list())
+    out, bad = {}, []
+    for c, kind in V15_COLUMNS.items():
+        s = b[c] if c in b.columns else None
+        if kind == "rolagem":
+            ok = s is not None and s.dtype.is_integer() and s.null_count() == 0 and s.min() >= 0 and s.max() <= 3
+            marked = int((s > 0).sum()) if s is not None else None
+        else:
+            ok = s is not None and s.dtype == pl.Boolean and s.null_count() == 0
+            marked = int(s.sum()) if s is not None else None
+        ok = ok and c in words
+        out[c] = {"no_dicionario": c in words, "tipo": str(s.dtype) if s is not None else None, "linhas_marcadas": marked, "valida": bool(ok)}
+        if not ok:
+            bad.append(c)
+    return out, bad
 
 
 def differs(x, y, dtype):
@@ -53,7 +76,9 @@ def main():
     problems = {"chaves_duplicadas": {k: int(t.select(KEY).is_duplicated().sum()) for k, t in (("v15", a), ("v15_1", b))},
                 "chaves_nulas": {k: int(t.select(pl.any_horizontal(pl.col(KEY).is_null())).to_series().sum()) for k, t in (("v15", a), ("v15_1", b))},
                 "colunas_ausentes": sorted(set(a.columns) - set(b.columns) - RETIRED)}
-    structural = any(problems["chaves_duplicadas"].values()) or any(problems["chaves_nulas"].values()) or problems["colunas_ausentes"]
+    v15_columns, bad_columns = validate_v15_columns(b)
+    problems["colunas_da_v15_invalidas"] = bad_columns
+    structural = any(problems["chaves_duplicadas"].values()) or any(problems["chaves_nulas"].values()) or problems["colunas_ausentes"] or bad_columns
     allowed = list(json.loads(RELEASE.read_text("utf8"))["allowed_changes"])
     sa, sb = state(SA, "v15"), state(SB, "v15_1")
     new_rows = b.join(a, on=KEY, how="anti").select(KEY).with_columns(pl.lit("entra").alias("sentido"))
@@ -105,6 +130,7 @@ def main():
                "colunas_novas": sorted(set(b.columns) - set(a.columns)), "colunas_novas_inesperadas": sorted(set(b.columns) - set(a.columns) - NEW),
                "colunas_retiradas": sorted(set(a.columns) & RETIRED),
                "marcas_novas": {c: int(b[c].sum()) for c in sorted(NEW) if c in b.columns},
+               "colunas_da_v15_validadas": v15_columns,
                "colunas_fora_do_permitido": [],  # mesmo formato da trava v14.1 (a planilha lê esta chave)
                "problemas_estruturais": problems,
                "inputs": {str(p.relative_to(ROOT)): compute_file_sha256(p) for p in [A, B, SA, SB, RELEASE]}, "code_sha256": compute_file_sha256(Path(__file__))}

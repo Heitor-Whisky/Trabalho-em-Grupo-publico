@@ -1,8 +1,19 @@
 # Pendências e decisões abertas
 
-Lista vigente do que falta depois da v15, entregue em 25/10/2026 no lugar da v14.1. Cada item sai daqui quando é resolvido; o
+Lista vigente do que falta depois da v15.1, entregue em 26/10/2026 no lugar da v15. Cada item sai daqui quando é resolvido; o
 registro do que foi feito fica nos commits e nos LEIA_ME das entregas. A entrega vigente é a
-[v15](../../ENTREGA_FINAL/ATUAL/LEIA_ME.md).
+[v15.1](../../ENTREGA_FINAL/ATUAL/LEIA_ME.md).
+
+## 0. Feito na v15.1 (resposta à auditoria independente da v15)
+
+- **Versões contábeis:** saem 2.824 versões substituídas antes da primeira formação e 1 com erro evidenciado no próprio documento
+  ([version_selection.py](../../marketdata/sources/cvm/version_selection.py)). Iochpe-Maxion e Coelce iguais aos contrafactuais da
+  auditoria; as 116 formações da triagem classificadas ([triagem_116_v15_1.csv](../../data/audits/v15_1_20261026/triagem_116_v15_1.csv)).
+- **Corte estrito dos sinais de mercado:** `known_at_rolled_exit` desligado; as 773 células das 128 observações iguais ao corte
+  estrito da auditoria, sem exclusão de linha.
+- **Rastreabilidade, manifesto, colunas novas e cobertura:** conferidos e descritos no
+  [LEIA_ME da base v15.1](../../data/exports/mestrado_didatico_v15_1_20261026/LEIA_ME_BASE_DIDATICA_V15_1.md).
+- **Aberto:** uma auditoria independente da v15.1 ainda não foi feita.
 
 ## 1. Feito na v15
 

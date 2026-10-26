@@ -31,7 +31,7 @@
 ## Regras de uso
 
 - **Número de versão:** painel contábil, formação e base didática de uma mesma entrega têm o mesmo número (por exemplo, painel,
-  formação e base v15).
+  formação e base v15.1).
 - A seleção de companhias é congelada; ausências de indicador, escopo ou retorno não significam exclusão de companhia.
 - Variantes estimadas não substituem variantes validadas; decisões metodológicas são externas ao extrator.
 - Para reproduzir uma entrega, use os scripts e as configurações da pasta de rodada dela, não scripts de versões anteriores.

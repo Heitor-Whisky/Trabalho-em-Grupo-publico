@@ -1,0 +1,2357 @@
+{
+ "origem": "C:\\motor_execucoes\\v15_1_20261026",
+ "arquivos": 470,
+ "divergentes": [],
+ "lista": [
+  {
+   "arquivo": "pit/reintegrado/analytical_long.parquet",
+   "sha256": "0a1f9774dd8ab77cf0c0cc3707d6baa7f2e2b1cd5cf0fd435e5f80394182a93c",
+   "bytes": 1931338291
+  },
+  {
+   "arquivo": "pit/reintegrado/analytical_wide.parquet",
+   "sha256": "633e1908422a3ef6bb83dd2a4366eefa1f79eef28435a1c6be5b4c2277552751",
+   "bytes": 10051688
+  },
+  {
+   "arquivo": "pit/reintegrado/manifest.json",
+   "sha256": "95d2338f1a8257081563f1aee538311c32232181e034be54c69a08ecd8ab42c3",
+   "bytes": 77462
+  },
+  {
+   "arquivo": "pit/reintegrado/checkpoints.json",
+   "sha256": "357d99eb944956eae216cf9b3290e4b11803e7fe66af175f9fa47204f2896545",
+   "bytes": 131489
+  },
+  {
+   "arquivo": "pit/regeneracao/analytical_wide.parquet",
+   "sha256": "a7e32d3b1831a1286ab38619473c612bf577ccc33fecb043048aa119da174d05",
+   "bytes": 9547655
+  },
+  {
+   "arquivo": "pit/regeneracao/basic_config.json",
+   "sha256": "bf4cd86ab7eef0e56ad7e3bfc3442e38d7da878279ee6e9921ce7d4db74ad62f",
+   "bytes": 854968
+  },
+  {
+   "arquivo": "pit/regeneracao/current_config.json",
+   "sha256": "b256c66523d306f008b5a7fdc491aa4f7277574553f817b6a775ffb369b034e4",
+   "bytes": 855002
+  },
+  {
+   "arquivo": "pit/regeneracao/legacy_config.json",
+   "sha256": "172c95bdb91d0e30d3f52490ff8e509bb0873073a4e09bc5cc2c98d9d21383d6",
+   "bytes": 854847
+  },
+  {
+   "arquivo": "pit/regeneracao/execution_identity.json",
+   "sha256": "2b8d4d709001172048f029a7d02aaa379267024df8c4a6db7fe1110981eaa3f1",
+   "bytes": 23816
+  },
+  {
+   "arquivo": "pit/regeneracao/regeneration_manifest.json",
+   "sha256": "5512929bbde983b82c82d8e76acdf5f97a473bb523b20043578092c711828fa0",
+   "bytes": 36289
+  },
+  {
+   "arquivo": "pit/regeneracao/integration_recipe_changes.parquet",
+   "sha256": "99ff515f769b966a1a4380c30f7e6c9f5832818bf401aa91fefbac31f48e3cbf",
+   "bytes": 3481996
+  },
+  {
+   "arquivo": "pit/lacunas/celulas.parquet",
+   "sha256": "32614db8177b24a591d1bec72fc589c7f64559f48ad128f9c5ae15a48398efde",
+   "bytes": 463555
+  },
+  {
+   "arquivo": "pit/lacunas/manifest.json",
+   "sha256": "1ba400a2253deeffc68945f514c6b06dbed0cc212d1d7b600d6a07b7992a7d8c",
+   "bytes": 46746
+  },
+  {
+   "arquivo": "pit/lacunas/operandos.parquet",
+   "sha256": "2036a629bc703deafbb42884917215fce58041c9006b88d1bc719c51b3d2c5f5",
+   "bytes": 150537
+  },
+  {
+   "arquivo": "pit/lacunas/resumo.csv",
+   "sha256": "ed126fd882e8cfe22a1d42b742dd0e83db73bc7a8fb3ae1739f4d3aa20b6b9ca",
+   "bytes": 2573
+  },
+  {
+   "arquivo": "pit/lacunas/resumo.parquet",
+   "sha256": "38056ece596eb3a1e8c39a634feab95ca28cc529dc3741ec299519c24e2e7cae",
+   "bytes": 1865
+  },
+  {
+   "arquivo": "pit/lacunas/sinalizacao_painel.parquet",
+   "sha256": "00ae4ce01ef23678e23f78636aa111ab7b506a52d60933e1e1a8d1044e04523e",
+   "bytes": 185087
+  },
+  {
+   "arquivo": "pit/lacunas/taxonomia.csv",
+   "sha256": "699f261e71e0c840836c032f62b2e0a40cd915630e164ee4c4debafb41771e3b",
+   "bytes": 75369
+  },
+  {
+   "arquivo": "pit/lacunas/taxonomia.parquet",
+   "sha256": "48f2935c0487437233551e99a0f8704e40944d07542fd3c3538fd68be99740e3",
+   "bytes": 6395
+  },
+  {
+   "arquivo": "pit/lacunas_final/celulas.parquet",
+   "sha256": "32614db8177b24a591d1bec72fc589c7f64559f48ad128f9c5ae15a48398efde",
+   "bytes": 463555
+  },
+  {
+   "arquivo": "pit/lacunas_final/manifest.json",
+   "sha256": "7d40e7790e3d8571a325c7f3d273ff7c37855df49795bc019cefaf20cc10f2f2",
+   "bytes": 47220
+  },
+  {
+   "arquivo": "pit/lacunas_final/operandos.parquet",
+   "sha256": "2036a629bc703deafbb42884917215fce58041c9006b88d1bc719c51b3d2c5f5",
+   "bytes": 150537
+  },
+  {
+   "arquivo": "pit/lacunas_final/resumo.csv",
+   "sha256": "ed126fd882e8cfe22a1d42b742dd0e83db73bc7a8fb3ae1739f4d3aa20b6b9ca",
+   "bytes": 2573
+  },
+  {
+   "arquivo": "pit/lacunas_final/resumo.parquet",
+   "sha256": "38056ece596eb3a1e8c39a634feab95ca28cc529dc3741ec299519c24e2e7cae",
+   "bytes": 1865
+  },
+  {
+   "arquivo": "pit/lacunas_final/sinalizacao_painel.parquet",
+   "sha256": "00ae4ce01ef23678e23f78636aa111ab7b506a52d60933e1e1a8d1044e04523e",
+   "bytes": 185087
+  },
+  {
+   "arquivo": "pit/lacunas_final/taxonomia.csv",
+   "sha256": "699f261e71e0c840836c032f62b2e0a40cd915630e164ee4c4debafb41771e3b",
+   "bytes": 75369
+  },
+  {
+   "arquivo": "pit/lacunas_final/taxonomia.parquet",
+   "sha256": "48f2935c0487437233551e99a0f8704e40944d07542fd3c3538fd68be99740e3",
+   "bytes": 6395
+  },
+  {
+   "arquivo": "pit/lacunas_final/trava.csv",
+   "sha256": "205fb3192ba73805cb1ef161840fa3c13d9f48cbbd5658620ca9962cf6037f9a",
+   "bytes": 27609
+  },
+  {
+   "arquivo": "pit/lacunas_final/trava.parquet",
+   "sha256": "9f1fac7dcbc0d90e22a2fad18b89bd6e9892b59ec47c430ab7b9b66d691f1e4b",
+   "bytes": 6853
+  },
+  {
+   "arquivo": "icpc09/regeneracao/analytical_long.parquet",
+   "sha256": "a0e33ea3118a392467655c4bdf429f0090034c751bf116a89a1379da4e566f7b",
+   "bytes": 49431386
+  },
+  {
+   "arquivo": "icpc09/regeneracao/analytical_wide.parquet",
+   "sha256": "5963f77427e6bd8863e908dc5f90ea76a22ee7cb6bf9e85583fccfda4dd63186",
+   "bytes": 245150
+  },
+  {
+   "arquivo": "icpc09/regeneracao/execution_identity.json",
+   "sha256": "5ff9558d562ce3f63afbe19d6913820d2da87c35f52cf7524ef2d4e6a7590656",
+   "bytes": 20681
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_000094.parquet",
+   "sha256": "a8e31d36c6a53661c4bf25a33287c0fc9102aa523c250b5e093ef9c1f0be9dcd",
+   "bytes": 130673
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_000140.parquet",
+   "sha256": "a374ccb19d367022bd7a2564d81f6650a6304d1f378d12d3a2690af8a476a482",
+   "bytes": 36203
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_000701.parquet",
+   "sha256": "17ffb5897dc274aca63964ca0b9338a69c51553459861dd5ec175cf860e240e8",
+   "bytes": 140083
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_001520.parquet",
+   "sha256": "9e65726e00ebf3b23426cdb01cebe033f62050ac7672ef07cdfb32cffe3bf5d7",
+   "bytes": 151140
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_001562.parquet",
+   "sha256": "61cad5178e2246d64a06eac61d46992cfa7989899bf96451abe51edfc0c122ea",
+   "bytes": 128347
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_001570.parquet",
+   "sha256": "10e9ef507bf1ef4cb3c2f274a76697b85bf64d80d783f8d05cf2d450dcb65a0c",
+   "bytes": 129525
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_001686.parquet",
+   "sha256": "75d8492b5abfcee96ca29b4f2305a1a7211decb1f24903ebe0d715fcb5d609de",
+   "bytes": 52938
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_001694.parquet",
+   "sha256": "643bbd5e6d2f5bb50fdb3235d47927cd8a98624ff887643def993ea2333e4ac3",
+   "bytes": 126000
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_001970.parquet",
+   "sha256": "f35be33ed0b74db667b73eac2c8cf2b7424a4336fe943ceceb41eb2c1ee52a9f",
+   "bytes": 74504
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_002062.parquet",
+   "sha256": "d4970e4500e9cd68e4c031ef74dad1acdea16355bf689b3bc0d085b05fd9727e",
+   "bytes": 35553
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_002100.parquet",
+   "sha256": "5545282724b6ab5893858a96ff85f9b5fcca4add6eddff890fbfac1b8f64ba5a",
+   "bytes": 132643
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_002429.parquet",
+   "sha256": "be3efd5388eb74baa6a08c10db11b34d21b09d8664b3caea443d927b8815a459",
+   "bytes": 129707
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_002437.parquet",
+   "sha256": "630578bc60fa0b9ca499b1cdc5d056d4f418673d9d4e44e84c0f2451faf31024",
+   "bytes": 153141
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_002453.parquet",
+   "sha256": "b66abcba9fd5697baac98a86a55f8b334365317b73ada79f57fc72d63b3cb7fb",
+   "bytes": 142341
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_002461.parquet",
+   "sha256": "ca2b07773c048477e6ce2dac3ce472cf16b01939ae4bbc788fd197bd17ec85a8",
+   "bytes": 136418
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_002577.parquet",
+   "sha256": "0ad4034a0c51ded1e2612f2b92b50a6499066bfe3043632b3db4eaf309f44dbd",
+   "bytes": 137947
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_002909.parquet",
+   "sha256": "fd8288679a8610c8a857b7be34fcb9bdf598cf1cedfc2d6a078d1cd3d6cba390",
+   "bytes": 59640
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_003050.parquet",
+   "sha256": "b7ffa67a194cc09701d9fa8491a4eade47806330d2dfeb7caf3c0876162e09c2",
+   "bytes": 130429
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_003069.parquet",
+   "sha256": "6360f2e5bfe79aff58daa7f2b2d0d1d228792eee8b2b3f06a975b8968c71829b",
+   "bytes": 127170
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_003077.parquet",
+   "sha256": "dda5014d0ea50636d17e2e4cc4950efafc63be719e33e7e227b2ef496139121c",
+   "bytes": 130392
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_003158.parquet",
+   "sha256": "a23a318e9571548016ddbd250dc3518b1d5b635cfaafe464300968a8ec3e47fc",
+   "bytes": 139694
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_003174.parquet",
+   "sha256": "4d2d8ffb6f2ca752dfac98bad357c343a530a774de7f7799020ef2659c2e8fb0",
+   "bytes": 62394
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_003182.parquet",
+   "sha256": "e274050f46c876810b66d97f8b499b723d1d5e10fba220d5857ba74975a7cca7",
+   "bytes": 54184
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_003190.parquet",
+   "sha256": "b4a531ea123320c52b607cd813a5347b1645673e8fc362ec9d4971b6fbd0de9a",
+   "bytes": 158933
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_003204.parquet",
+   "sha256": "82830f812ca22f34a5ba544daa32d838fab46981530c397a99f514e0b40a5df4",
+   "bytes": 157407
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_003336.parquet",
+   "sha256": "8b27688602665339b2f00956da6a2907a0d17fd2f6a8e9598879109157a76c84",
+   "bytes": 59479
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_003549.parquet",
+   "sha256": "65a390271dee2a3f9bdab67424df70a8ea123f1f6b9e1c15ede2c3c9dc166141",
+   "bytes": 146133
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_003654.parquet",
+   "sha256": "5f7a4a6d3b0b2ad59b0040898e15c45b94c78dc40d54710eb85fec48fa2ddcfd",
+   "bytes": 139020
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_003980.parquet",
+   "sha256": "3f94d396d58ed2f0e5dffb0755f98be6faa6de1e28029b9a5faeaa482c66ca7d",
+   "bytes": 128435
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_004030.parquet",
+   "sha256": "32a3b412aee6e6a8aaf8daf1f738a2803399b11a6f5f8d4526d313aa347d73e1",
+   "bytes": 140905
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_004057.parquet",
+   "sha256": "368cb9bc9ed991fc280ce7226505b08e313686a347a69c6797c580bc61ed4304",
+   "bytes": 65273
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_004081.parquet",
+   "sha256": "3eaca5ac535c7bad040bc89439d828f9d7b5e531748425405bdf364a8fabf7a5",
+   "bytes": 132607
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_004146.parquet",
+   "sha256": "538f26db484b5b096f396bec3a97f111ae487679492ddc56725708f566086ab8",
+   "bytes": 133418
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_004170.parquet",
+   "sha256": "6e8e33d8c6daafd3a31f2dad1fa52650d0938c507b9edc34cb6f09b469280e5b",
+   "bytes": 141942
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_004359.parquet",
+   "sha256": "86af82375f360cda1af118cb2bb4823423b07568d73a5c9b6daca88c99f5023b",
+   "bytes": 94474
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_004448.parquet",
+   "sha256": "5cabd5972e26e1a4b42f912563c26fee9bc0d77061661ef5f18e431231ea43e1",
+   "bytes": 147712
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_004537.parquet",
+   "sha256": "7e6dd138d90845198264ce52624d6e710786cff2e44045d331b0b6e318fca135",
+   "bytes": 140517
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_004650.parquet",
+   "sha256": "36be7e40818297e1f2ef51cc8f9ba227948415a83ece296451c9d74df970146a",
+   "bytes": 39901
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_004669.parquet",
+   "sha256": "42628b4f56c71a11d743d0487cf2f8d2e0ad6e66fdedb641b8c762b722a54e16",
+   "bytes": 128380
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_004693.parquet",
+   "sha256": "5c4b1f4b960b467a5c0d161f344d5fef58cb199d3d5f4f6ad830a135cb11cd36",
+   "bytes": 133684
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_004723.parquet",
+   "sha256": "ef2b32d8ce8057131ffbbbf25f40a008839cabcab6786053045b95f08ce2f91f",
+   "bytes": 134410
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_004774.parquet",
+   "sha256": "f09d9afbd288c87f443a1e689412b97e425e3c6a0c057e66bc9a14f06f329e5d",
+   "bytes": 89714
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_004782.parquet",
+   "sha256": "37661a9273638e1f20838ca2f9d3512af09bad42a80093bc8e554f25dfefd7e5",
+   "bytes": 153652
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_004820.parquet",
+   "sha256": "2cc5052d458e84cd77e761ce0e6cb67d450e3fbe43fb42aa444cd830ff701015",
+   "bytes": 149386
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_004863.parquet",
+   "sha256": "7701d4b7422d1c2128f08157679e24d10ef825168a436ad27e1172446a74f5be",
+   "bytes": 117001
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_005150.parquet",
+   "sha256": "db03d59e01075396fbd3dd1fa9e679ce34db7382a638b5446ea864318c920dde",
+   "bytes": 58984
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_005207.parquet",
+   "sha256": "443bf6ac64d4eb7adc87f3d088f46a673cc75f7f329c80e281c38814965be142",
+   "bytes": 127051
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_005258.parquet",
+   "sha256": "bf0d212c7373f070f689a3ba58b5b564b64662b7df977b17e0ff8a148da970fe",
+   "bytes": 128736
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_005312.parquet",
+   "sha256": "d564ab9c23232844ac56ff09cb92a721b97e2b7058c6c94fef52812e1a4a5487",
+   "bytes": 137279
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_005380.parquet",
+   "sha256": "348ac6a8c04c1dc156fe2d7420af607751cf173684898a5cfab62a683f9708a1",
+   "bytes": 132890
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_005410.parquet",
+   "sha256": "9a0c20756c1fc2586a37534f4880597f9b8b48545d3bcb905b8a5f65390b8360",
+   "bytes": 128995
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_005762.parquet",
+   "sha256": "26a5d5937ad87cf383426b8010804a435e865941847d75287e36d1f8f72ef5e3",
+   "bytes": 146904
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_005770.parquet",
+   "sha256": "5587e072e159ef564f16c4ca7f411bf3cf0c9c6df0a4a2ada34d0fe87742e140",
+   "bytes": 140012
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_005827.parquet",
+   "sha256": "37ca86b46d40e2a4f949adae93aa1a180c97001a3c31620ded7616cd0f3fca53",
+   "bytes": 46958
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_005991.parquet",
+   "sha256": "a3ac1f0f1caa7045679b51d38a0c311b869379a6af882509f9e7a7419747c480",
+   "bytes": 50670
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_006017.parquet",
+   "sha256": "373ee00fba135a1dd6a26ce99c4788cd27ea78dac9672875b12e340e7d1de54b",
+   "bytes": 89072
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_006173.parquet",
+   "sha256": "e246bac1779f4e37353371920b5914facef7acde37e8fba11cde13898d11b443",
+   "bytes": 149857
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_006211.parquet",
+   "sha256": "2ebaccdd0396a4ec2c3212b1dbae1d74c1f2b3187951f24fb506100bd2eb48b4",
+   "bytes": 128554
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_006343.parquet",
+   "sha256": "7e8cd60fb1fe80a6cddaad73d0e71a481be042e4c3a252b275709416aa4a30e2",
+   "bytes": 128249
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_006505.parquet",
+   "sha256": "8772f22116a99726e8eb83f387526136c031360a3a500fa8ff78451c3ad3dc6c",
+   "bytes": 162173
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_006629.parquet",
+   "sha256": "9e5ec87782b8f294e793c49be5f9a00feb8857cbfaf383eb2a3ce77e7936f869",
+   "bytes": 134215
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_006700.parquet",
+   "sha256": "0bd2237af6672aaf10a271a432e617a9697b51c7f7b1591b5126bd64ed5784e1",
+   "bytes": 147194
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_006815.parquet",
+   "sha256": "d6b8bff4b1b2089ac386d95f9f379d74314458aa8d7bb9c2b6f2c6469b432efb",
+   "bytes": 133839
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_007510.parquet",
+   "sha256": "42f81d30fce8a9978792ef79ef13766b65ec9f0917aa5a35a735ba90cdde20ba",
+   "bytes": 131162
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_007544.parquet",
+   "sha256": "70841a2225d842fcdec1e6c09500dbe59e4c07f90b27d1a26882a11c2d0dbf20",
+   "bytes": 147465
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_007595.parquet",
+   "sha256": "b1444e48f346b9096da4a8be58941d7d73e43d64ef3608258e3309432059864f",
+   "bytes": 161144
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_007811.parquet",
+   "sha256": "96c2e935350604b3d1eb756152a465f6ca208417d050d0327eb5b6476e58447b",
+   "bytes": 166241
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_007870.parquet",
+   "sha256": "e12227698f7fe5779a84d7af04bcd0406e1ede2bb329cb97be2dc64f323799cf",
+   "bytes": 138806
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_008087.parquet",
+   "sha256": "4fcc717c07b7ad2986875632622991ec88c60b7e70413904bd3ac0ee3c5201f7",
+   "bytes": 106794
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_008117.parquet",
+   "sha256": "7bc028bf692b2c1e6b797a775c0f9c560412844f0ab09c9224e981da3192d063",
+   "bytes": 76815
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_008133.parquet",
+   "sha256": "ff84ed3fb91fde3d577c2750b2a1ab41f6b706294906cfb49bd6f8f26ba5dac9",
+   "bytes": 130681
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_008192.parquet",
+   "sha256": "1271b85e6c9e69b8fd776f7ed2ec4357fecb8e30f800b9dc8d58b1b0ac544398",
+   "bytes": 132254
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_008397.parquet",
+   "sha256": "8b4be8682a43a528bc7a1fcdf7639f76317fcd0cffb7f3033229d15c81992ef0",
+   "bytes": 151283
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_008427.parquet",
+   "sha256": "b47b87f72666e5ffb04030bddd542ae35284013c7be0b02f8a85f6cb674b0942",
+   "bytes": 132776
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_008451.parquet",
+   "sha256": "2d7f817e2591cd810733899b59899fc14b79730b1c3e680a8d9235b77e7e729f",
+   "bytes": 128394
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_008486.parquet",
+   "sha256": "3d8ac99d31b721d9a5f943755c132492bdcb5e29f4d09a1337f3deb71ad7db3b",
+   "bytes": 39873
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_008575.parquet",
+   "sha256": "26cf8692c1cce16c01ee07beb2fd55d6c03b8e089e0159f08600a487cf426a4c",
+   "bytes": 130362
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_008605.parquet",
+   "sha256": "3bbee1c151d93d9de5163ce070e46d0a32cd0203da882421bbf9727947feb7b9",
+   "bytes": 121025
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_008648.parquet",
+   "sha256": "147dcfccfa0991ea584c2d0a18db8585be7bd3b788e45802ffb4f44be9691ba7",
+   "bytes": 57617
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_008656.parquet",
+   "sha256": "b2218dce801da91634bf42616b3e6ce09bdfff3ba4228becade0aeb934036dbf",
+   "bytes": 128201
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_008672.parquet",
+   "sha256": "cea6da742b5f0292cad5966e9fde70a60062e0f028056c7bf1a0e1b97ddb5139",
+   "bytes": 139221
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_008753.parquet",
+   "sha256": "e828a33f1af6e6de032087c8f9e8eb7c2d08e026e305f4b0e8af49facb9b0dac",
+   "bytes": 128053
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_008818.parquet",
+   "sha256": "c968b86e0aa9d5c251f13c715404c63c7634910357ba62a816aaaf0214a16400",
+   "bytes": 129816
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_008893.parquet",
+   "sha256": "3ac1085f81618a8760b77bd6a4380ea41312b33c4cb9ec412dd9711734650441",
+   "bytes": 126030
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_009040.parquet",
+   "sha256": "b32f4e7cdb69d018abd90a64f574c904a773d7e8ea8a5b93e16130325109a3e0",
+   "bytes": 91631
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_009083.parquet",
+   "sha256": "8d96e0898ce7ac3c72cc40bef84942228eb42ebf1d64f9734187ba3680cfd503",
+   "bytes": 126355
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_009342.parquet",
+   "sha256": "0935d1e9e005ceb15216dd4cbae91fb88ca16412b9743906943ecceee37a4180",
+   "bytes": 125843
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_009393.parquet",
+   "sha256": "9a375d2a6ee7702152731c05040f6ecb1017468207a1fd3545ca0c89c300061a",
+   "bytes": 149749
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_009415.parquet",
+   "sha256": "c59b35612fadfd23c6f4f419be81a0b7e64e10af2bd3e13608dc7b59894e532f",
+   "bytes": 137137
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_009512.parquet",
+   "sha256": "63b0792af54b259abbe09a839f57547e9a27bb0149ca1eb211fdda4c1e22c41a",
+   "bytes": 134823
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_009539.parquet",
+   "sha256": "eddda6f63a850c4a6db2b2c94604e3d2c5734af0df0c6aa07f1190d362dbf066",
+   "bytes": 125752
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_009784.parquet",
+   "sha256": "9dde2ad0fdbfac249929182650781e37d32d755084fa67e98c84a553a12cf8d8",
+   "bytes": 29594
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_009989.parquet",
+   "sha256": "882c88a2846daa26314f6020e7ea845836fccb2506497fe4da4a159bab4208cf",
+   "bytes": 138810
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_010456.parquet",
+   "sha256": "165b1707d82ed60f6590d98940854747a77909b30d9385e3a51ca386f2ff73f4",
+   "bytes": 128604
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_010472.parquet",
+   "sha256": "a4113dde6d7ed29651925fca5196793f688c929801a0c4bc07bc6e35de344a02",
+   "bytes": 124256
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_010596.parquet",
+   "sha256": "25a82e64fd52d49e7dd231dfcb729b57d7db6cff1116bd11a7016ee4fd9cfc39",
+   "bytes": 55668
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_010880.parquet",
+   "sha256": "71ac164f9a813bd141f86ce950960dcd6339b392bd1e41c303cf3496991a9cdd",
+   "bytes": 148664
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_010960.parquet",
+   "sha256": "fc250162ff1b9a820b78fc281622d7c331882477e3b70c2a565e6a7c310fa200",
+   "bytes": 101064
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_011070.parquet",
+   "sha256": "347ba116e798300f177d944618aca6c4a11176a59c9ec55ef34b53937b3bd409",
+   "bytes": 132541
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_011207.parquet",
+   "sha256": "a968b35abe436ef628eafbb74a2c6f8906b2bfeb16cc0f546558aa7cc8732776",
+   "bytes": 122883
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_011215.parquet",
+   "sha256": "859cf3ed110771a3de231d12b56857277308c33aee7c1e5ea86f3fab0a658c91",
+   "bytes": 148972
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_011223.parquet",
+   "sha256": "6dea5bf5a9de1594386a8d25bce23f09c3ed89a551cab6e3744b2880ba113e0b",
+   "bytes": 145336
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_011231.parquet",
+   "sha256": "e71c22dadd5b4745b7681ae5883c0ce7475c5f35c15f974a2203dd50c77b4ae7",
+   "bytes": 128977
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_011258.parquet",
+   "sha256": "05bfa6f2418d3f4a1d0f3e413aaea1656c16c6ea79c4742a9bc07c077b5eeb20",
+   "bytes": 138177
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_011312.parquet",
+   "sha256": "1162060eebfe56f13583d281b1d318333d97bb05d0ce0741c994fd9df5fa9806",
+   "bytes": 163218
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_011398.parquet",
+   "sha256": "257d670bbb5e66514373d722bd062460cd9a35f92f6beb5b558cb134e8e764c7",
+   "bytes": 145226
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_011592.parquet",
+   "sha256": "82a815e8b5acf77efea3b7158b6458f3b93e17413be2a5267d850d3ce594056e",
+   "bytes": 130266
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_011762.parquet",
+   "sha256": "770d8445a55ee442c2c1f72da0c9fe9c61fea35cf0d5ef252d7766a9c57e4886",
+   "bytes": 130936
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_011932.parquet",
+   "sha256": "88e482a07ad855d5cd2f7e7dfb08c3ead9971fb003e09cf28224add189226ecb",
+   "bytes": 129275
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_011975.parquet",
+   "sha256": "b46b575195edf29c99e8a48a0cedfd63e8096e23282099daadf76490340c4a84",
+   "bytes": 141714
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_011991.parquet",
+   "sha256": "1a1237f20334a30ded1621f96afd0a067a10d24ba394146d58bd494843710342",
+   "bytes": 151971
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_012181.parquet",
+   "sha256": "745e00c43304c68502fa890f49a187cf214b7c14b42da79f19230db6db9fcd9e",
+   "bytes": 31545
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_012190.parquet",
+   "sha256": "77d55bfafc9006c0319a18332a444dca8a7ad33e32ae24ff67f3a08b5650db48",
+   "bytes": 157278
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_012220.parquet",
+   "sha256": "f145908019698fece30e32d30174b0022a91a644a8912f670ef6146ddad7279b",
+   "bytes": 48148
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_012262.parquet",
+   "sha256": "1ac25a0a5934b4183a4c4664623d9f3a33a1af5c1a5645740a45760249511bb4",
+   "bytes": 74531
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_012319.parquet",
+   "sha256": "239d10456b68c94109926f7e12bc5ec16076899c62cd4eaeee47eedea1880476",
+   "bytes": 106624
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_012530.parquet",
+   "sha256": "1d480ba44a5541f0ad8687784d6e33b7badbcf81fdb4d04693a628ca21843b6e",
+   "bytes": 84032
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_012572.parquet",
+   "sha256": "5b7705f7f872592af28b99bff99658838563bd566b1cd9c7253b543699efdad1",
+   "bytes": 135594
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_012653.parquet",
+   "sha256": "ababa4e9e05b32c0accbe0b139254d3ef651d54fe96a11be6e8b1dc035ed251c",
+   "bytes": 134909
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_012696.parquet",
+   "sha256": "309acc373224781cc1b5a68eca7c539f75f6c7d2856ad691dbd44209bb7c490a",
+   "bytes": 140902
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_012793.parquet",
+   "sha256": "86bf41b21b5ff25619a7e6484dc1250d86eac670b3a1082f7964f9ae262a5b9d",
+   "bytes": 87014
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_012823.parquet",
+   "sha256": "39434f0e119d828acd0a7d0298c6e2a8dfc7092124a1c67ffa99fb4c35a07959",
+   "bytes": 133265
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_012840.parquet",
+   "sha256": "2bdaf71c674264c55ebdfb65c00404fe68814e154f371ecc927b2c2db54a1718",
+   "bytes": 41585
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_013030.parquet",
+   "sha256": "c4879e6017c1bcd957a22d7660162e93c64fb240e6420c8dcca714b756e4b7c7",
+   "bytes": 150943
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_013285.parquet",
+   "sha256": "3309d1a34e1ba5022ba3de3febfb96821c81f0a9e004d45f2441761418529886",
+   "bytes": 127825
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_013366.parquet",
+   "sha256": "e6a4916a54fd12750d405255ce08dff8100c44b7014e8e9954ba1c87d24ab2d4",
+   "bytes": 146534
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_013412.parquet",
+   "sha256": "223427177e968a536de412a8315fc5d9e6c1e233e0078cdb8409577fd10ff031",
+   "bytes": 76240
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_013439.parquet",
+   "sha256": "fb6dca7db5cdaebf2f5a36b9eb892ff44ce99ece45daf9449464c194ab4733b8",
+   "bytes": 132208
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_013471.parquet",
+   "sha256": "3f9ebd8842bd16ee20546e84762a0c2865db3e6094df1afee21a6efdcf33df91",
+   "bytes": 131431
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_013765.parquet",
+   "sha256": "41a35a0d9e97f4105b09ff7c4c6ee0f797a3408b8f3de8576659375ea30e669d",
+   "bytes": 129162
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_013773.parquet",
+   "sha256": "e396c01c587c4285b05d64c0e7adca12359a2151253616c2f1c3b5a07505fd11",
+   "bytes": 129165
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_013781.parquet",
+   "sha256": "10e1f753850a83c55b477bb5511383e8381cae985527194ed645d57137f15e3b",
+   "bytes": 132127
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_013854.parquet",
+   "sha256": "3d3a9bdb31954fe2d3813a23381d549a8ceacbb3e54144a9d6ad0f6cc0746379",
+   "bytes": 136137
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_013986.parquet",
+   "sha256": "d3747846dfc280a07860a6219d8960483d6cc5e454a4f39bb44f757ea65b4aca",
+   "bytes": 130624
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_014028.parquet",
+   "sha256": "6a9d6f0c8252630b12120051821ecdd8346cd91b6e763283471092d851a16c59",
+   "bytes": 36348
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_014109.parquet",
+   "sha256": "1a49c101238e487afd346f0d3a47abcf5271c27c5e3b7fc603b7609138ed485b",
+   "bytes": 131844
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_014133.parquet",
+   "sha256": "5d8e3b787145e342361a9dfebea01e9be8c6eef2274c6751f94b1e8dcfe575df",
+   "bytes": 83310
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_014176.parquet",
+   "sha256": "a798494d2d700e9b1b9867e94db1357ffe6471e906bb44405a7ce492e83a45e1",
+   "bytes": 140822
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_014311.parquet",
+   "sha256": "cae2c56a9077c3aa96cbd2102b6dc1327e417e21b8b0b3b2280b94a82e2653dc",
+   "bytes": 146170
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_014320.parquet",
+   "sha256": "39d5191eb3984243518792fbc74df9aadbad042bf9ca723088d0089c24f2c7c0",
+   "bytes": 130304
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_014346.parquet",
+   "sha256": "e1238b2c68b305c1a4cc7f6962996380563f685f5f81f1d2e69a962e6647cd88",
+   "bytes": 136161
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_014362.parquet",
+   "sha256": "450d4490ddf67ae2bb4bb0d091312f8848a83bbccf402b85299792099feb0368",
+   "bytes": 160255
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_014443.parquet",
+   "sha256": "8eed66440e4944e66ca19a72f830da7e7cd544bb7315988461d65de34bcd8e9c",
+   "bytes": 128545
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_014451.parquet",
+   "sha256": "da105da07e5d348f8d1d1fcf2817c111160e9410fb427f2e4f9c4e64ae2f8518",
+   "bytes": 141493
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_014460.parquet",
+   "sha256": "0aaaaac13d921bf9eec52877c570634e666d828004e7d9332cfe6d3c74a94ea7",
+   "bytes": 127230
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_014524.parquet",
+   "sha256": "6ef9e9c7b54aff5d8e6fb7e90877c219570c9012b3368deafc65a0a43786d573",
+   "bytes": 157048
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_014559.parquet",
+   "sha256": "81631e32d773b9ef4fba91fb14d94a97c02526d4883598c8f135270a5b40e21d",
+   "bytes": 56286
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_014605.parquet",
+   "sha256": "14884267ae2d1fedb6aa0b310f86d26976187a15d2c86cbd6cee1c2325d94c60",
+   "bytes": 154422
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_014621.parquet",
+   "sha256": "d7dd3ee9fde86205da788d2a1e02ee5be178ea06a0f60aed84c7e197830b93f2",
+   "bytes": 57658
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_014664.parquet",
+   "sha256": "0cf61eea2ac73f103b1efec4beb924bb65e856701f7f67f30c7f7fe039ec986f",
+   "bytes": 129193
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_014761.parquet",
+   "sha256": "9afc4e1890170552f276eeb43be66aa5766a9b7a6dfa85ac0f2a2757446a57cf",
+   "bytes": 114891
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_014826.parquet",
+   "sha256": "9301faf62761d2be18e97e3d3ad0c1dd1626871113673c3d120a9d6c5a49e8f7",
+   "bytes": 163133
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_014869.parquet",
+   "sha256": "483f2e61ed9aeacd9909824ffb82e35d0af991e0176bf40b95a8493977f0367b",
+   "bytes": 131037
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_014931.parquet",
+   "sha256": "24557d2432a0ba95f4a80aca423bb962dd4878c3eebddc1ed0d5c834639498cb",
+   "bytes": 29528
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_015253.parquet",
+   "sha256": "886d6f4eff6c64eab01cc30ecc4869d8ec4d4320d326298bc33e36fb8e9df9ec",
+   "bytes": 158449
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_015369.parquet",
+   "sha256": "e149e0196c9b394b270d1eb5593b8972055adabb59f247984e240dbcf6a10e7c",
+   "bytes": 140487
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_015423.parquet",
+   "sha256": "a7c735b9837458dc20a22878fda15a3c3d1f8068eba3886713c7fa46a06e846b",
+   "bytes": 154391
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_015458.parquet",
+   "sha256": "8c86cbb7a1f08b42d53fab9339afb7f0589587b9380c453fa7e5dfd6af3c12f8",
+   "bytes": 134733
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_015539.parquet",
+   "sha256": "ce58f88e57ec916d6d7b54378949117b9502067d92a7506d221b1e52a57d2dc5",
+   "bytes": 178656
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_015636.parquet",
+   "sha256": "c5acf56f9572760c93a0487d0a1dd0ac2205cd5e78014da7dd779bbd5f771f17",
+   "bytes": 136154
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_015784.parquet",
+   "sha256": "fe3c57194bba84dedb4ba268c6b4113d306f7c9f9c3280bf105dcf3845b59ba2",
+   "bytes": 130949
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_016101.parquet",
+   "sha256": "9ad0d9643584f133e25a7c9d0c6e55855decd127f4972456a8c83937fcb08fd3",
+   "bytes": 139446
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_016195.parquet",
+   "sha256": "9c8425c5ca3669c541a091c4547bbed659029f473b3c0e45a0810b68f7b30684",
+   "bytes": 39618
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_016292.parquet",
+   "sha256": "f0f5763f5fa0a37e96bf3ea5c6691a7d571cfc43860ab80f2035e9a28baa7fd1",
+   "bytes": 138281
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_016306.parquet",
+   "sha256": "19bd3aac09f02f5d6954a87ab38a9da2e12183806c8477a813c18c2336079293",
+   "bytes": 160413
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_016390.parquet",
+   "sha256": "2ad9f1432362c251bcbd60c6d7eabe0cf7af6e97bada4341914438a238ecc06d",
+   "bytes": 41515
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_016497.parquet",
+   "sha256": "4083b106b5f7dde1c73de2cbc0e509a91f3a080afcde0ff133a2b24cc1d083b4",
+   "bytes": 104087
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_016616.parquet",
+   "sha256": "6147171a3ec889e6d8b11a7c87eb2e35eb0ec9643524aaf53116b98df5b9f8d0",
+   "bytes": 138735
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_016632.parquet",
+   "sha256": "580c40861edb0edf6137e39d75b26eae04d22150a7d3ef1ca784d408d936ac7c",
+   "bytes": 148375
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_016705.parquet",
+   "sha256": "cd4a9729424c1590abe56fd0539eb2c389785139700ecc725f020105ccbb6b1d",
+   "bytes": 132931
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_016861.parquet",
+   "sha256": "995f7e3919072b16a0af913243cbbbf0f55cfbf65986dcf6c63f33683ffae97e",
+   "bytes": 141334
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_016993.parquet",
+   "sha256": "fb53d607331287d9530798c9db4f116f6ef591b942329e35ef5b8385558631ce",
+   "bytes": 136352
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_017329.parquet",
+   "sha256": "e415e980d821fd4e7c0720002068f611b6e121d40f33dcaed07a81512cd2d523",
+   "bytes": 134883
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_017450.parquet",
+   "sha256": "0a4e3b1d5edad2b9225a8bd02e4d9eb4c68495916fd08f545a7d7d6d0ca23665",
+   "bytes": 149541
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_017485.parquet",
+   "sha256": "109aeffd9d0c39473aa435998c3d6f35541fba1f1f0554da31a7bf99b019a349",
+   "bytes": 142160
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_017604.parquet",
+   "sha256": "94fd22204d216b3b8fa82ec65d18c86d37c558be6dd655cc38e8483bec70c2da",
+   "bytes": 43983
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_017639.parquet",
+   "sha256": "d340f21c982048c1154b3aed82ebcadfba0a35f499fc7035311c6a47499723c3",
+   "bytes": 104572
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_017647.parquet",
+   "sha256": "05af6483806eca81cff859bac72b898bfc9919b6c5fc3315687df474573450f5",
+   "bytes": 57746
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_017655.parquet",
+   "sha256": "14789c06da9d3a5a1c270e6b8f7b9340bc4f90300d571f34aeda01f379819d8d",
+   "bytes": 36184
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_017671.parquet",
+   "sha256": "c6f07e66e50220078a6deccb4fff099b45e2b6abe9e6e45638a7ab6a628f06cd",
+   "bytes": 128960
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_017710.parquet",
+   "sha256": "974f1f5c142c5dd53905dc1e77b7c6c46f9b6680d169c406730f3e11503348c3",
+   "bytes": 31526
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_017892.parquet",
+   "sha256": "b386a249f8bb57f655ff6ed3392d1bed91c92b4c7e68af2316cbadd25193b0ac",
+   "bytes": 137959
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_017914.parquet",
+   "sha256": "9f60844fc5e439db10cab4a15ba0d98e5b46e09ababced66c5c31d2b89c3c357",
+   "bytes": 108652
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_017973.parquet",
+   "sha256": "588681bda7148595fe51b69f0a59f70b32eef3008235171e5036404cdce3adcf",
+   "bytes": 131234
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_018112.parquet",
+   "sha256": "5f11966859f82e3ef12343e4d3e3ccc61e6b5608eb067e3910c57c1972ed604e",
+   "bytes": 49169
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_018139.parquet",
+   "sha256": "af2ffe2e8bd55f95e75d93fd8eecf889c70d06a51c407bcd460087f3b463eae6",
+   "bytes": 155291
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_018279.parquet",
+   "sha256": "5c8b63b788fbc88ea2984d2f9344238f164f9658fcfa2b4c93c49fad27d4cd06",
+   "bytes": 47389
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_018309.parquet",
+   "sha256": "971095af1ac155f70beb9e7de46b614b8cbc803b3e15149cc557c32505d84bac",
+   "bytes": 147122
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_018350.parquet",
+   "sha256": "b217b2ce6c28b0d91656aad632e4ac0caed671acf8a8537a2d1cd0a0e91aff27",
+   "bytes": 64992
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_018368.parquet",
+   "sha256": "f3ec0cc349ee11e84dc75bc3c7b2be7b3b4de0fd939447e0a6ed34e343727dd4",
+   "bytes": 129305
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_018376.parquet",
+   "sha256": "1e4f45f3edfea164cff0cf7e139105d815bd3094b0b919d9d172b8bfe602cb25",
+   "bytes": 144017
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_018414.parquet",
+   "sha256": "26f88ddbd210fabdc34abd97fedb74c8092ae0de3897bfe087e6117d3d9a5996",
+   "bytes": 148973
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_018465.parquet",
+   "sha256": "91ac39c7af5041cc5dca8ab27382491a0fe9d4f980839ad7ca57d41c2a96d92e",
+   "bytes": 137491
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_018490.parquet",
+   "sha256": "82dd56c0cd79ae44ea0472faa9d08055f52e7398f591d4326d5e3929d16a56df",
+   "bytes": 60507
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_018597.parquet",
+   "sha256": "4a0ae2764c008e84da8510c50f7326be06ceb92671059c1ceefdccfb47983f72",
+   "bytes": 144182
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_018627.parquet",
+   "sha256": "8bcb57ca23b0e8aa9c0b40c2cb915fd7453d875e8cd0ef58a686e1893a3d2de8",
+   "bytes": 130934
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_018660.parquet",
+   "sha256": "1f46582c05448f5316217eb4f39b2b287e57f24007326364ae1a570e59f33fc6",
+   "bytes": 140534
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_018678.parquet",
+   "sha256": "0b2f6b719604fe376e3f4f03fac5414c375aa369e253481853772cf355692078",
+   "bytes": 64338
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_018708.parquet",
+   "sha256": "35bed5c54dfecf155f184163de02d1201e90160920e8e83c31ac261e9a2661ad",
+   "bytes": 133419
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_018724.parquet",
+   "sha256": "0c7e52c96a94cc6132a9b0a2d95e30fe8af0089b036ec957a0335989324f9faa",
+   "bytes": 132453
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_018821.parquet",
+   "sha256": "da35bbe19e648427a29005c8b024404d927e4c9b811f5ccc0b32fcd1e06dbf39",
+   "bytes": 128007
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_018961.parquet",
+   "sha256": "7f20cf65809e82e326366ec71c71103945394d020e301d3be0bb0a97d25baa6b",
+   "bytes": 55728
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_018970.parquet",
+   "sha256": "4fee8803a9d21b2649ce500c5ef4e5614926b713a46183ce6290504afd0f6421",
+   "bytes": 109480
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_019100.parquet",
+   "sha256": "7dcc0ff0663cafb3d9f83644086cef905360333eb75516a84b8e66b80527e194",
+   "bytes": 150752
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_019305.parquet",
+   "sha256": "cb1c2f415cca6e0ee8f98123f48f46cece5246336f3624c2591a9b12f4087726",
+   "bytes": 135282
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_019313.parquet",
+   "sha256": "89bf4e892a897355f9a01cb3f043d2492cda7c424e7f7753cfd55afbb3f64d61",
+   "bytes": 88869
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_019330.parquet",
+   "sha256": "39819754cff9afb98bd97e1f4936973911a0b8f0401d00c31027c8b942df2d61",
+   "bytes": 161596
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_019445.parquet",
+   "sha256": "38e8ae734413f463daccd10f1b3935b60a24ead890dce588d8f0baf477536536",
+   "bytes": 137912
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_019453.parquet",
+   "sha256": "1a0d31590579ebcbd271b5c5d49bfddaac1e96fe0670baf98e69bb1614e0798b",
+   "bytes": 138591
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_019550.parquet",
+   "sha256": "1c7b874a5381a186d6664d59c22beb5a68ffcf9647173397a09c94b6d8118153",
+   "bytes": 137029
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_019569.parquet",
+   "sha256": "d06924092616689d94d4cbb7561211a1d72eefbb489f36992ecbbddc55feffdf",
+   "bytes": 157466
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_019615.parquet",
+   "sha256": "c67a152285da2e25a74ffdd589aa21e75e2f829a607d57ba4b20e2ed8a2627cb",
+   "bytes": 137177
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_019623.parquet",
+   "sha256": "b82283e71ca5450634f4a821788e6242a1ce5c8273ac3ac59579c531acbf09c5",
+   "bytes": 129774
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_019658.parquet",
+   "sha256": "5a630d191b71365fbd382501f429320fc9d8c7cfff06e6101235a4f7af07f19d",
+   "bytes": 139988
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_019739.parquet",
+   "sha256": "b300fdad77b0bafde29265616451c8fa9d2c6b544a04db2af88cd0da3df0c8fc",
+   "bytes": 128677
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_019763.parquet",
+   "sha256": "dde951694b04390d51782e984306210da2ad8151da148c5e83a49b210f40e94e",
+   "bytes": 135105
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_019771.parquet",
+   "sha256": "3ec1933648dfa2f719c046c0cd6ff4dc4c9eb1faa892bbc0dc95fc8266c9666a",
+   "bytes": 130028
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_019836.parquet",
+   "sha256": "0b5fcc5e89c8335f3d8f2d97ce1f33b8d7260cdd57fb75fa87c24e91f309cc23",
+   "bytes": 145898
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_019879.parquet",
+   "sha256": "e3cd899e0e3aaa7db79afad77b2d9943e677b37c8096cf333d3fc37e7da17657",
+   "bytes": 150912
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_019887.parquet",
+   "sha256": "b250bba330a3a5aa34c5e63b8f8490c8f0f1b8a615da0e65001b2f93f04753e8",
+   "bytes": 36752
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_019909.parquet",
+   "sha256": "9dde4afb9c5a2997f32d5073965404571a13ff295d4194f07fe6798c70cba1f2",
+   "bytes": 139478
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_019917.parquet",
+   "sha256": "f71dce5dde42a23f7144c20bcd6f36b1f522e48adf6bbc7fe05450acf3c467e8",
+   "bytes": 67313
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_019925.parquet",
+   "sha256": "976b177965edf19b6106d60dc934b482a94ffd8ff0053c5b56f7a5862b811a0e",
+   "bytes": 111515
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_019992.parquet",
+   "sha256": "948f99cbaa8b3674077ce8316fab29a9b2d34b6217979354ff74d355bce0d8be",
+   "bytes": 132895
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020010.parquet",
+   "sha256": "3b7cd5b839bad647e8e335ac40ef87019f19ddb685e63252e5c74d2ab085bc57",
+   "bytes": 139268
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020028.parquet",
+   "sha256": "c18c36cda6da78b8313e90d823a79c4a15e619294bff28d17946e2110c4f2d5a",
+   "bytes": 139291
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020036.parquet",
+   "sha256": "de025fee7972d26800128596100da3a141d3e58f31d7a1c32a1a360fbb0e72a3",
+   "bytes": 139289
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020044.parquet",
+   "sha256": "42232899de422985ea891d819856728706c9e3dc31ffb09dbc0e6722d149a557",
+   "bytes": 129039
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020060.parquet",
+   "sha256": "f440671a63236134945ce9bfa0dbaf7550e9feaeb648274140d0c3de5414f4d8",
+   "bytes": 157136
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020087.parquet",
+   "sha256": "2dc27fe28c33b9dd3405f872d3f2b01a849fff8c72fa5d8bebb7d85e5b2d440c",
+   "bytes": 152212
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020125.parquet",
+   "sha256": "38fb0fcaefa61bbcc16b8bec88a9244cfac23052c0076d2c49933a614cafcb2b",
+   "bytes": 128931
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020141.parquet",
+   "sha256": "af970066c61bd8b507d5533febdfe9523b031c80d75875db1d48c084a6181fc4",
+   "bytes": 87403
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020150.parquet",
+   "sha256": "87d56324c541472d6b333344c23b8ad3f0de67f04a2585f41ab0752e6652cded",
+   "bytes": 80696
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020168.parquet",
+   "sha256": "3ea2d8d54655416247ca821827f4f8c49bf9b373f7128f3b46cbf88585121614",
+   "bytes": 89174
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020184.parquet",
+   "sha256": "77917f134a35268a13baa98f336227acff7c9e74110f1be448fb0d0d14a8d35b",
+   "bytes": 124331
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020214.parquet",
+   "sha256": "78998722441e06caca78e11303c1f1d59f7c599d251d27f0a462ba9543dea271",
+   "bytes": 39859
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020257.parquet",
+   "sha256": "96d417184d6f21aec14adbdaa850859f1e8b8d1712add1b7f9967bd9693187d1",
+   "bytes": 144034
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020265.parquet",
+   "sha256": "71188c6897cd6571591483bac5996884c8ec9571d599d041a97311d95221d3ef",
+   "bytes": 78299
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020338.parquet",
+   "sha256": "cd5a495ce2bbd6c5319843f8534b35024d6fc9cfe330c50a51d81e8c1ce4816f",
+   "bytes": 128790
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020346.parquet",
+   "sha256": "a2d4980bbff0b2bb8eee2397a852c910bc465003dba56a6e96e1f91e02a63f9a",
+   "bytes": 142530
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020354.parquet",
+   "sha256": "cf60d3ba9afd1cb3e857fac0ee7fcce154b219ba3f093c4b6dbcd56fcc87633b",
+   "bytes": 101054
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020362.parquet",
+   "sha256": "6c1a139eb1c837ffd6eab6671c27a9fe50a025642a0af9064012a15fd5d6b293",
+   "bytes": 129904
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020370.parquet",
+   "sha256": "01c8f5bf470808be431be5f75f4836fe1fbe4b951ca49f4e7853db1983b67acc",
+   "bytes": 130125
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020435.parquet",
+   "sha256": "8ec7e5a693872207a2141ffa88cbe67d42963edc75c2c842c5212b10993a4670",
+   "bytes": 131468
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020451.parquet",
+   "sha256": "911bdf89063ffb02accc2e2e2c64b8a389c2908187cb7f57c9e218f77c0ba073",
+   "bytes": 132719
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020478.parquet",
+   "sha256": "9f2959d6dfe3ce8cc725f89f9bab392dce2942d9b46e76ab921e8699416eb0b3",
+   "bytes": 149165
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020486.parquet",
+   "sha256": "232d0b5cf4d93deafdfdcd19d0b0050c1d56dfebfa66ea4a0ccac46bdb00bb4c",
+   "bytes": 41654
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020494.parquet",
+   "sha256": "963da6f40841b6cec44ce40e46089d612484e68145dfa350efbc259b09349238",
+   "bytes": 134881
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020516.parquet",
+   "sha256": "9954e543f789e35d8aed879ea54c32a31a9a33ef73c35b114443b329e919b873",
+   "bytes": 124512
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020524.parquet",
+   "sha256": "2ffd16b2a199a66059a1184a74de8e7e7c51839badce1e7c2270c39e01bd9512",
+   "bytes": 135749
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020540.parquet",
+   "sha256": "e468288090c55b89bed237b26d8cdb33bad922d182f4aff0d02ec2ea37e79c9a",
+   "bytes": 146842
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020575.parquet",
+   "sha256": "10afc58ba75c4bacd824a3b20926ef5fa6364b6989cc408542100e51c5b4cd36",
+   "bytes": 145571
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020605.parquet",
+   "sha256": "08414a49fb7f816250a4f3d0c6c862ad6583ffa917767330820c2ac55cdcbd54",
+   "bytes": 140140
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020613.parquet",
+   "sha256": "d68d8911b3505f0dc18b4b3ff50b7fbee51b496709bfea4042c1a9c8e650da28",
+   "bytes": 131404
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020621.parquet",
+   "sha256": "00d1f5805c1691716d77621460e863924528aa7cc99613c02659aefd14b76052",
+   "bytes": 152163
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020630.parquet",
+   "sha256": "9fcdf82ecf732e106280613e66232a624bcc6bdca7d603c0409e788690681551",
+   "bytes": 130521
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020648.parquet",
+   "sha256": "9e1f06e07aba2f78a1917037920fd62c434a0bfd50aaa0177d267e148160e9d8",
+   "bytes": 140918
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020656.parquet",
+   "sha256": "8ef34faa9065653af8c46895896171b093ef6596b6530552f0a2887371ec68bf",
+   "bytes": 70809
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020702.parquet",
+   "sha256": "11334c7fde24017671b370f39298b37c06d1808b72adc0cb17b7d7b86265cad5",
+   "bytes": 155205
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020710.parquet",
+   "sha256": "16783e453af340c1bc80350c1badc284ffb71b42b060de99238739da5d20a06a",
+   "bytes": 140867
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020745.parquet",
+   "sha256": "452fbf4f165d2b664582b9a9c31484d1e2485c19aa1a17dec7edb40983dfed04",
+   "bytes": 133197
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020770.parquet",
+   "sha256": "74e06a926b3f2eaa228d8e39b6f2ec04cd14706105be9a39804cfe777816baf7",
+   "bytes": 133534
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020788.parquet",
+   "sha256": "be13619a9a2729be35cbb3bd5621acedd61cee704262e5074afde7b1c9a7f69c",
+   "bytes": 139372
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020800.parquet",
+   "sha256": "d2fd9fe0d3392b1bfbefd57b9148fdb70af69ac3ca6c18af4ea82ce92160be4b",
+   "bytes": 136200
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020842.parquet",
+   "sha256": "f9196bd2d7b0141968ac11b3427927c565c8cfe8b71ae529be9bf79321250cea",
+   "bytes": 89100
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020877.parquet",
+   "sha256": "6b3ed18bd631c6d0f3ed18f7a862fd8c6b06bf6269fe0920ae080c11483ef0bf",
+   "bytes": 133576
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020907.parquet",
+   "sha256": "3ab373965e6fc72091eb46927049d0cf26ad39bc400838ef199b5c50752f1e04",
+   "bytes": 61501
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020915.parquet",
+   "sha256": "e126f50bc4c44d68c23393d3bf92078020af632e373d73c5a548c838a1fa23c9",
+   "bytes": 135865
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020931.parquet",
+   "sha256": "0ea24310007df848d4e40ff0c0ceba2729aaa5a39809048a8f5dc1f6faf36b39",
+   "bytes": 132048
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020966.parquet",
+   "sha256": "20fd4bc57cd5da1d23508f5b5a9f3c78b3f3636a605d7d695e2edd84ead963cd",
+   "bytes": 137446
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020974.parquet",
+   "sha256": "fcec3133ea8f97aa655b945e16539f4b9bb7453cec8c1af3d49efe90219e86b2",
+   "bytes": 65737
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020982.parquet",
+   "sha256": "041a9f1617d1b4cc380bc73fe2a39051aa260f96e2b850bb87edfa6f7d91478e",
+   "bytes": 128931
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_020990.parquet",
+   "sha256": "caa483897e1ce15d912ef4f222f893d38f660805cac8dc2a5e2e9e4cc072d781",
+   "bytes": 150081
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_021008.parquet",
+   "sha256": "f160c048e8bd250c106b7c6839a434d586aed75a0e0320fc384893e8abf72b2b",
+   "bytes": 135434
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_021016.parquet",
+   "sha256": "b66ae79d6a2c079c3daf8512d68719574bbc153e9692bdd531fb188628d0d8b0",
+   "bytes": 136032
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_021040.parquet",
+   "sha256": "3a811c6b66728e2639fcc29bbf1a6efeb3644e48bdcda5de506225250bf29186",
+   "bytes": 130752
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_021067.parquet",
+   "sha256": "f48b306e4eea1211f76d6b179c415e4891570f37a30111afbb36389ce3b8ece4",
+   "bytes": 190228
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_021091.parquet",
+   "sha256": "35f17b188c56528e3e23ba5ec8feeb1e24ec379970cdf060a8dcd49ecd7dd6bf",
+   "bytes": 129082
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_021130.parquet",
+   "sha256": "cae453131e0f2229c9b7fbc349b234a16cb183929381bd661046e1c359e023a6",
+   "bytes": 128941
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_021148.parquet",
+   "sha256": "9d39e6efe0eb4781f0877995ecf21545f881c3f46c9c6f7d1154ca695c0133dc",
+   "bytes": 142123
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_021172.parquet",
+   "sha256": "642760dc25039f1c30e0a2d0eacdd71fb150189af741caa3707718b21008f55c",
+   "bytes": 47891
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_021180.parquet",
+   "sha256": "09d591b3a15a33e5060d3c35f83792ced5eea1fbd069a9e6e73a7bf9bd3c80e9",
+   "bytes": 148730
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_021237.parquet",
+   "sha256": "6bd17333b70aa7bce98a90735545860cb798a35d46e1321af0f5060857737def",
+   "bytes": 152400
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_021300.parquet",
+   "sha256": "26ea0ea9b71ada82af3eb3b522ae078a21b2ac25dd23e554a5e7bcdb074615a0",
+   "bytes": 94139
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_021334.parquet",
+   "sha256": "488a77605885cfa509616462c4869dce89b1c418683b44c1779e638d0d1f9187",
+   "bytes": 150583
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_021342.parquet",
+   "sha256": "4d686c8a2e2b988ccdb6fa77c1942e57029c4e2e285955987683171fb7ec66fa",
+   "bytes": 152121
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_021350.parquet",
+   "sha256": "e3df6734374f0899fd134cd1ccb34afc6d23dc73822c77e0f5d7f10609df1a03",
+   "bytes": 131465
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_021393.parquet",
+   "sha256": "dbb5d742c3faf2dbd1c89f13395bb77d55d9b530cbc10fa80846a21f4cc58b62",
+   "bytes": 140457
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_021431.parquet",
+   "sha256": "3bae4072bff24d65f5cfa9c72664bb252b91ff763ba41b77202e8dcd5f528f3d",
+   "bytes": 132311
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_021440.parquet",
+   "sha256": "ba24adb2bb67363de908e292efe9a322f50df47df416955a2714f7feff590cce",
+   "bytes": 149202
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_021482.parquet",
+   "sha256": "b6af6795d7a71487eb7369f39aada6b01ad58ba88d052846ce58069e83d1c651",
+   "bytes": 81076
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_021490.parquet",
+   "sha256": "095b7fc3519efbd180d61be73cc5e1a441ceb2b931cc006875eae4c584ab30e2",
+   "bytes": 151549
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_021636.parquet",
+   "sha256": "7ab90fed3b1c618f99797206f611bdc024a03acd41b57cbd6d837810a1fa91ff",
+   "bytes": 155701
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_021776.parquet",
+   "sha256": "6fbde5fda250b907dfaaec0eaa56d492e6c8499450d6cae35a416bd006b08011",
+   "bytes": 41655
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_021881.parquet",
+   "sha256": "66cae269dd57e3271fe9d1a1b709a34b75ba98612eb3db35cd026e50780e7a85",
+   "bytes": 132235
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_021946.parquet",
+   "sha256": "be8576f27ab12259bc51021d78d0792faff16253d7a691fc037ea238758d5e54",
+   "bytes": 86011
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_022012.parquet",
+   "sha256": "de1e0c7e86b4c343ccd58b2324b024e66dd48c99f75c1a0a8607cce855a3c6bf",
+   "bytes": 127202
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_022020.parquet",
+   "sha256": "d31c6abae69c89be39d45e87e234ddbb018e2131911a1f6af99e1bcf436f8eed",
+   "bytes": 135925
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_022055.parquet",
+   "sha256": "29751cc487b073b680669f197a1dcc356c836726a78a2b12222ff04cc1bef3e6",
+   "bytes": 137119
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_022128.parquet",
+   "sha256": "4174681261c0662ad90e352eaa28219f3afbcefa9ebe83dd63ed1530eea90ee4",
+   "bytes": 69001
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_022136.parquet",
+   "sha256": "c4fed939677815d88bfdcfda555580a52a4406658ef13bc1c016cd8f9e9718d6",
+   "bytes": 64012
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_022179.parquet",
+   "sha256": "e6b488b3eba8ee2a2617cb361b3a24c5077814bd53c63b42294ea875623817c0",
+   "bytes": 141394
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_022187.parquet",
+   "sha256": "1cb87ba43e4cef5a54190b746dca8472a14e0879566205b7c35f92acdae6202f",
+   "bytes": 148371
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_022284.parquet",
+   "sha256": "d5b019bdc83b6f9da154d1e96379fdd4bb8bafbcd46de31562cda166d7af5734",
+   "bytes": 34026
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_022306.parquet",
+   "sha256": "04d7af5a89dc218082ebc57150a18cc9b831b16ebbfe41602b54ace261107f8f",
+   "bytes": 36080
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_022330.parquet",
+   "sha256": "6e83de37d03aa1288741ccd5021d935006a0a9d013e4e7b2edd7f6b404616ebf",
+   "bytes": 59233
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_022349.parquet",
+   "sha256": "29a75901d66d97e3aae114206cb44d221c95127302b0d3290fd069880dde8eca",
+   "bytes": 131737
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_022357.parquet",
+   "sha256": "c3ddc4893bfc2e3237439f5a62dbd46ae4e272d2a1a47804f0a3f1af1956cce1",
+   "bytes": 136713
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_022365.parquet",
+   "sha256": "55827403a873af62f1cc0005b72a352a60d3ea51b187b20784e027852085159c",
+   "bytes": 134027
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_022381.parquet",
+   "sha256": "4e701b3f676ac4b652de4533136ff3d87f220decfd6c25e6c5b101045e789bd0",
+   "bytes": 56706
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_022438.parquet",
+   "sha256": "371644f832909598ba12f3908723394bf2344165f8bbb48abe76707d5e1e2174",
+   "bytes": 58500
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_022454.parquet",
+   "sha256": "f5eab1b8975ddc891d955620547fda4db4c35f9f70ca3ec63051f0e8ce1ee607",
+   "bytes": 132436
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_022470.parquet",
+   "sha256": "3db8a722010611ea5f35650b850f46c000c2e5bc3383c6284d523c3087a6e557",
+   "bytes": 133848
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_022500.parquet",
+   "sha256": "15261ae01ff639579dbd11ee1de3a5a385d0f9a9537bf8eee3a931c6ad1399d1",
+   "bytes": 94239
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_022519.parquet",
+   "sha256": "796b1e3f08d9d4e35de714b13530cbcfa9d702c7ae8bf3256cdfec9e2fa416eb",
+   "bytes": 135707
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_022551.parquet",
+   "sha256": "04ba3074f7ced56180b70e0f3d29c12a4f225653e92b50a965fb77ee9ab171b0",
+   "bytes": 89849
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_022608.parquet",
+   "sha256": "d8674311a0a108f8c405d646eef42a6fba18505e2b8e54208922d58d3f4f2398",
+   "bytes": 134969
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_022675.parquet",
+   "sha256": "39bbfc2a5d41fe1378caf11f13ce7003355c1af38d0c58676c8263831a4b5c9f",
+   "bytes": 127197
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_022691.parquet",
+   "sha256": "135f2234efb6dfd98d9c8c4654450ee255a98cbcbb161758a01597c7ddf4db39",
+   "bytes": 133987
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_022772.parquet",
+   "sha256": "9ab0972f7510971fbe05b48251c0615406ac34f6a5ddc8c295598f0ee3ba4f6d",
+   "bytes": 60661
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_022780.parquet",
+   "sha256": "f4bbcafe631e0ee60d825017974c1be7e138aeac268b1154c712b94485b8d9b4",
+   "bytes": 126396
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_022799.parquet",
+   "sha256": "7730928c043cc5f39790a1bd5799cbf5e29141e1322a1a4fc9c767dc57b54360",
+   "bytes": 123511
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_022845.parquet",
+   "sha256": "794e84b3cff84c9c4b863de15ba4e8f23677851ff8c95bbf539cc1be2f064df7",
+   "bytes": 85584
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_023035.parquet",
+   "sha256": "f1441dd7afb6a5016dbb558ccc7bc38e096de1cdfabf8895f9342636007096a7",
+   "bytes": 96262
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_023140.parquet",
+   "sha256": "74ba8dfd0e9f5a820305dc81e7f930deea8bcb64c4f28e6c580aca8333e081c5",
+   "bytes": 62702
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_023221.parquet",
+   "sha256": "2bcb5f5d94ff967f82bacc0a173da5feeb9aff30b9ae40371398c1baf6570717",
+   "bytes": 120135
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_023248.parquet",
+   "sha256": "83d0ac8943cb6e4ae6ea5a7b1927fa2d3e5e91626b9a5f464b5c43b6e83f8962",
+   "bytes": 115579
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_023264.parquet",
+   "sha256": "6d54a19fb6e4549f06a2cdfa58dcaabb01256976201f7c78f5cc6006422d2240",
+   "bytes": 133992
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_023272.parquet",
+   "sha256": "0ca3975a49804d4f8f5826a35d3d747f3a5ca7633efe9515d53b0f28b7b9d110",
+   "bytes": 118140
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_023310.parquet",
+   "sha256": "a057767999b98916902c0cd92d15a2188263a4570c471ebb7508b03d414b7cd4",
+   "bytes": 120230
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_023426.parquet",
+   "sha256": "6e27c32af814fc15beed8e1b1a5984b5722c28a528edbe5951a6550da827771e",
+   "bytes": 123370
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_023485.parquet",
+   "sha256": "e1f12bb262727e442818ebc20e7f6516bd1f38ea1163556d2a3a8cc964f31221",
+   "bytes": 88982
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_023507.parquet",
+   "sha256": "ba05320d919e1fc2cd1666baa7f0d120ec2a3c5c146d7ad5f01412dcc5c82dbb",
+   "bytes": 105226
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_023574.parquet",
+   "sha256": "3ad0740cfe6b4b2956157d13a5dbf645eef4f0a152f61f8909bcc6d93096e6f5",
+   "bytes": 121317
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_023825.parquet",
+   "sha256": "4de7a1c2f0fec1b417d2f50548d343dbc9d830946701663a6854588c81739ebc",
+   "bytes": 107705
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_024058.parquet",
+   "sha256": "9bca4906935c2dd4a5bfa67af7d5c548e443230a1ca3268963c3994c65a69d6f",
+   "bytes": 95110
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_024090.parquet",
+   "sha256": "85b765505a4d7e5aad24f2f4fa1aa88b5b8d42a7bfa0543805f9d32fab291f87",
+   "bytes": 81105
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_024112.parquet",
+   "sha256": "d5352f5ebea51b2a0dd8873e576ae6c212f447a4b0338bcb5922dce0c0d3175f",
+   "bytes": 109161
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_024171.parquet",
+   "sha256": "33b67a48e8cfa5a75115a45df2cd244361d1893c7c46ef8fcfd8aadc0e2bf9ef",
+   "bytes": 103009
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_024228.parquet",
+   "sha256": "d0726b61ffef52eb4aa176a07b3b5972890afb582a35bd591f7bbc1637f7dd33",
+   "bytes": 87459
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_024236.parquet",
+   "sha256": "b7d2b2e5d2de064ed761b959aae10978c07d849f924b82fe427dd173d22c9f5f",
+   "bytes": 91824
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_024252.parquet",
+   "sha256": "ff650554da853da1362faf76a07f7d19fabd18ac44794eaae62d546aaec01ad3",
+   "bytes": 65486
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_024260.parquet",
+   "sha256": "2b4903ef32b83b54de9aac2cf9615e66cc476763cdbe0d30efd4aa8917693bfa",
+   "bytes": 104377
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_024295.parquet",
+   "sha256": "663f47a8c7de907cac6ec47a5065109ddedce9cd3a8146d4e4732b0e741dbd81",
+   "bytes": 91472
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_024317.parquet",
+   "sha256": "b67b8b159329c2c7d88799af09a0ca3aaa66952c4adb0cd5612eac4561bb9105",
+   "bytes": 100453
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_024384.parquet",
+   "sha256": "aab54ea4fdc2db4d8ac0e74465c6f34f07f355c661af28afbd84fe8dfeca3f81",
+   "bytes": 59422
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_024392.parquet",
+   "sha256": "e8ef6480f3a006b7611a13535c2177b9ac4b6cc7f160f45ebf3c849ba898b8ea",
+   "bytes": 100632
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_024627.parquet",
+   "sha256": "09519fe5d80829cb24c084cd03588347fe17d6d25c14732ee12b65646f8f230e",
+   "bytes": 87223
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_024694.parquet",
+   "sha256": "9dc2902d2506f4c63972951c274e136ea5c850020c511d775ad5c58f42c7db0b",
+   "bytes": 80376
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_024716.parquet",
+   "sha256": "a3109cf17bc6dc61abc0e6b7f52663de93282e4f610895a833972bb8f3d61bc9",
+   "bytes": 81123
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_024783.parquet",
+   "sha256": "a08b4eb44d42100ed2ca4e44158163cba3a8788947449eed4408ab1938f48c25",
+   "bytes": 73344
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_024805.parquet",
+   "sha256": "78d7594129f259f98cddbe617754f2adaa856b07545df2b295821f191aa16b76",
+   "bytes": 83469
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_024821.parquet",
+   "sha256": "084f7f1c513219424cde82702e39d69e7d003eb94c680006aec553da893cc050",
+   "bytes": 83987
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_024848.parquet",
+   "sha256": "eab342e98dc222fce86afeb52c67d46018cba22e2a7b1490686151e840bd7618",
+   "bytes": 78908
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_024902.parquet",
+   "sha256": "9c02377da8f855702fef55db455794317715ad213e95f72fd018bc56785b34d0",
+   "bytes": 81860
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_024910.parquet",
+   "sha256": "e180ed2677fadc049c232b4f362e200194db3799fa91fd70c4f15f9fa1f1c87a",
+   "bytes": 82122
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_024929.parquet",
+   "sha256": "55f772c560ac3201a7a55ac7bad623bca5867046a2ed6e92e65f9340d4fa4a8b",
+   "bytes": 86846
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_024953.parquet",
+   "sha256": "088aa13ba7c011f5e988c21aad325c7d283c3bb6d0685f0d7c13b085b1aaabda",
+   "bytes": 74776
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_024961.parquet",
+   "sha256": "5a3bb83201ea3a817255354751863e49205d3d4b499f14c6e2798c1bd13215ae",
+   "bytes": 76631
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025003.parquet",
+   "sha256": "e904071bea35b29a49f8be86c8f870c1d7487899c7cfd6c23fae5497f835f520",
+   "bytes": 84040
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025011.parquet",
+   "sha256": "715387509c8106c3618de4bbe3463df7d43fb6e02b670a96bc1837fbb4bc98b9",
+   "bytes": 63272
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025038.parquet",
+   "sha256": "55b88320480deba8363a80381acf9a23493193f45bf9bfd1ed770b17b3eafccd",
+   "bytes": 73118
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025046.parquet",
+   "sha256": "3d8697a5033d582b57366f1248c2f8108a5d85f86794949250eb4ee518964a9f",
+   "bytes": 72395
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025062.parquet",
+   "sha256": "aa859a93f60efa0308136a41d4ac1ab50c2587bfa98e2d4ba9f3a8f0e9f1fcff",
+   "bytes": 73466
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025070.parquet",
+   "sha256": "d33309c2589b80ad77de0939a636db79aba080a718124560825d79983bb8c1dd",
+   "bytes": 83173
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025089.parquet",
+   "sha256": "7a6890e1e93bfe393774bf56ed3608393ebb9f0a8090c65e2f25a49e79a1b5c1",
+   "bytes": 77016
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025100.parquet",
+   "sha256": "f272e7d16e8d88901b57a1554154ea7fb2150411da5da7a8e5b80de933ad9d1d",
+   "bytes": 73746
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025119.parquet",
+   "sha256": "035524e5cf65f1fcc9eb800cc1ba159024f2eb9b6d0587082f3a82bd248e7230",
+   "bytes": 74938
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025135.parquet",
+   "sha256": "c7d66e677dfdf6f0a8e252ad6dc54b16426eb1939aa0703a94002491e027d6ea",
+   "bytes": 63931
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025160.parquet",
+   "sha256": "958c2919963141367cedbef058e312560e1262edafa7170392d317cafad6bdff",
+   "bytes": 76014
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025186.parquet",
+   "sha256": "05d882917542c19c41cf85c3c21bf1b8e5cdaacc3d2e7ea989b9fd5064c3a6e8",
+   "bytes": 81925
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025208.parquet",
+   "sha256": "b832448783500c02e451586003c3dd7fb502cc2dc2cabc4e0bc54b270d9b3c6f",
+   "bytes": 72795
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025232.parquet",
+   "sha256": "eda0bf85a0a2f3365dd42e8889bf892a8fe1653a59beee748221c80f35ba4072",
+   "bytes": 73203
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025259.parquet",
+   "sha256": "97062cd54e8acb94910ad800792581459937cc9d586e131622df159fc9e9d5f7",
+   "bytes": 72429
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025275.parquet",
+   "sha256": "d5c093bf8d06b8ac100995973a65ffd3d971e53a172e694286c07a7116fb3cf2",
+   "bytes": 84687
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025283.parquet",
+   "sha256": "c0e761ebb7f9fd47e4771283f1623a66e5eac94ba0d2adb3afba657a57a14513",
+   "bytes": 79168
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025291.parquet",
+   "sha256": "0e4851bdda93d66b2f519b8f871da926bb1c2c4999297b562eb41f02d2547887",
+   "bytes": 75117
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025330.parquet",
+   "sha256": "5ed1909c76ae2e30ab9f653efd874f3c17f46110615d49f0e3ab247edead8e9a",
+   "bytes": 73682
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025372.parquet",
+   "sha256": "bc70c7a1da5f797a8c005b868b5efcfa9924cd985abbb0ce9ae696e03fe29b7f",
+   "bytes": 73822
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025399.parquet",
+   "sha256": "b6bc89af4134503f58e0cf15585032d53fbbf8154f73398ce2032c2ea9d1bf57",
+   "bytes": 72730
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025402.parquet",
+   "sha256": "05fa06a46d7f2fd4bb627f35ee9f846752c160c572700e949c945395798893f5",
+   "bytes": 72985
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025445.parquet",
+   "sha256": "e72a1fbbfe0ec58d732694dd66aad74683e946a3ed626ae64d6340b9a82f9304",
+   "bytes": 74352
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025453.parquet",
+   "sha256": "1203fd2275a2d5f62931c3cb09d6c26330e5705ef5523f24f17fe2bffddfee3a",
+   "bytes": 72866
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025461.parquet",
+   "sha256": "5fea8c724fcf2d3384e0b7e85746bf1a81934ba9fa4d0ac9cbff4be6cf5ef882",
+   "bytes": 74547
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025470.parquet",
+   "sha256": "c3d4305fd416f7f5028f84670830d5a417783373b384ecce1d07b6a6bc584624",
+   "bytes": 44670
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025488.parquet",
+   "sha256": "946fb160276a042fb0e9bd335ad74d84efc6265b1330310d1663ff674c2a8a36",
+   "bytes": 43704
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025496.parquet",
+   "sha256": "c21e44eff05f823870d8d1f393e39a0a2842dc36e9d346b461029b255ef6b5e8",
+   "bytes": 77289
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025500.parquet",
+   "sha256": "ff08d4f2a7ed271fef2e4d08bdc919c59842404cb4c22f307991b984d2158393",
+   "bytes": 74252
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025518.parquet",
+   "sha256": "50b694798335a4eb4d8bcb7bc1fa452dcf9087982841b69d52db7a457ea2fd45",
+   "bytes": 84366
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025526.parquet",
+   "sha256": "8a78cb877fa7ce44ea716c6bcd0c1925462114decfbe1fc107236d11e16b3086",
+   "bytes": 83279
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025534.parquet",
+   "sha256": "1c854388541f2c4138b982b494a41528d4e3e01f100dcbe8f2622520861b1b12",
+   "bytes": 77259
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025550.parquet",
+   "sha256": "8b7077893f7c2d0a3950e90c6f60d3f8258aa2eba9dc853fd64dfb88b22533d2",
+   "bytes": 82350
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025569.parquet",
+   "sha256": "46d567e0f37ee8d6fea8034a550c9e4348e4de451a9861e5b99579b6752e6916",
+   "bytes": 70219
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025585.parquet",
+   "sha256": "543941453c520811e233a1bee55fabf5d93ea93667d1902d4065aea37d315a6c",
+   "bytes": 74403
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025640.parquet",
+   "sha256": "e739a51ea15aad4008872ccd4cabd6437ffc0d1af12707541172f6b0252a9e4d",
+   "bytes": 78814
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025658.parquet",
+   "sha256": "1fa633633c6dce5221159b9c5d77241a28f27e81d23f950275e3059eb667ab05",
+   "bytes": 80098
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025682.parquet",
+   "sha256": "713806ecb934e6f6b59966cc683fdff9f0b33da267c398bf448739c80dcaa084",
+   "bytes": 72787
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025690.parquet",
+   "sha256": "6556e2f38bebbf6a1ac7b9ea7d6720282923fe392cd72583206f01e0a34877fc",
+   "bytes": 71223
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025704.parquet",
+   "sha256": "27dca5b9c10c48ffc7d1f70ad3bc8517cfe60ed273d1397fd8f98514fa62cce8",
+   "bytes": 77863
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025712.parquet",
+   "sha256": "3460242b2b44ef851dd4a67d570bc2c0c6b858902c568b2a80e600f1b516b77b",
+   "bytes": 71787
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025747.parquet",
+   "sha256": "c136afeb880603120e9171275f9e281f4ebbbdf78c5a134e215b5ea5a9c29d7c",
+   "bytes": 76032
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025763.parquet",
+   "sha256": "3061227f0cc956b6c76102375950d68bbb03d7080e75b7a6bd4335e726040620",
+   "bytes": 74926
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025780.parquet",
+   "sha256": "b8a245bbc974fdaa87bdadaf199108f54c97bd0b6046b4b18238bcf6c3c3c3fd",
+   "bytes": 74358
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025836.parquet",
+   "sha256": "73c87f7d1c3394383c3f354d1517c0329ef32a31028d47cbde6bbc4235dce3f1",
+   "bytes": 75132
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025879.parquet",
+   "sha256": "83d5967016283a26f5a3c50b68b261029174183057057e324dbb4b5165d87e8d",
+   "bytes": 72122
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025895.parquet",
+   "sha256": "1e58304664a4c0b73a7deb6b7a8aee8a96ba15ffd94fa4a8d7809dce8c9e25ba",
+   "bytes": 71834
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025917.parquet",
+   "sha256": "0faebb34f47e5b20280df9fd67bddcba07717ca6ec74ed6bfd7bc7b0a861abc5",
+   "bytes": 77971
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025950.parquet",
+   "sha256": "a054b8367c727ccd800db354bb4d35fd37c2469c5753c1b993c051379a608971",
+   "bytes": 71745
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_025984.parquet",
+   "sha256": "4c2cc0586f8f518d479069661ffc7ae0a72c6330b6f4bbdc937ad8e9739e260b",
+   "bytes": 76517
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_026000.parquet",
+   "sha256": "d18d143888c99a4bdf1e69105e00562e76473ccf1817a2b587407fd24e73b7e4",
+   "bytes": 69543
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_026026.parquet",
+   "sha256": "609f056bb8b086df825f816ea7b22453d91fd1ba8b31f01a42fe092fc44e36cb",
+   "bytes": 74809
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_026034.parquet",
+   "sha256": "05eba17a97fec7ba13985b2855eeffd3848f9fdcd1ef1462f96d3e5e39dccbbb",
+   "bytes": 76807
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_026050.parquet",
+   "sha256": "712d8636c2cd0ab94d4c2ece73156c7a6d466097bd57ba4035339d81794c3adc",
+   "bytes": 70778
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_026069.parquet",
+   "sha256": "470782875ea55b27109a25242302b48b3557900a4f0e1e0d62230e67638c036c",
+   "bytes": 73542
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_026077.parquet",
+   "sha256": "53e3c942690c4e995768df397d86093d407dadf922ec3eb2bd97c7982d334a2d",
+   "bytes": 71350
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_026085.parquet",
+   "sha256": "7747f8163a9716e19add2fa5eb71488774ce89d2915928cd97a32f7a3126ccb4",
+   "bytes": 58322
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_026093.parquet",
+   "sha256": "ed47633b77f9d65e5f130463146d6cbb7dc61d3705c605f0ba832e47ebb97b2f",
+   "bytes": 60081
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_026123.parquet",
+   "sha256": "29ef0161ef92d802623e623c24dc4f67e0449d499de6d9d64f083b38acf9b5e9",
+   "bytes": 72620
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_026247.parquet",
+   "sha256": "46e9b67e9dbea04b8db8ab6ce556bc5ef6e397a79546276890f93f29bb11c87d",
+   "bytes": 66166
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_026441.parquet",
+   "sha256": "45619088cc2d2081a4a7d9ed1f4bee17038d08b83e6b52d31ed547743f8cd17c",
+   "bytes": 72977
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_026620.parquet",
+   "sha256": "f914e4cae1ffc00729faf87cf4eca3dc59e7d3284eb17641bf8b4f0d282e948c",
+   "bytes": 71192
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_027057.parquet",
+   "sha256": "8973b4b02a8e57ed31df03ab2e24b5c98a63483d11006e54021749dc2731b3cf",
+   "bytes": 67945
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_027570.parquet",
+   "sha256": "059f870b5166e0bc16fbc09601ea732f174b8cd0500b8c6578a18ee1fa0c5260",
+   "bytes": 42437
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_027626.parquet",
+   "sha256": "56d9bcc555f02b99ab4833d39fe8899780d326389fab00ab40517968441465fb",
+   "bytes": 53744
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_027650.parquet",
+   "sha256": "9536ed40f5a87ab1f5063f65d2be556860bc8982c5297932c21a1c8f7e87392d",
+   "bytes": 48207
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_027677.parquet",
+   "sha256": "50694559f27606a3b6a3e9b5a3d381ff2acc6402d725de6968ac77bd68dbbc2c",
+   "bytes": 47175
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_027707.parquet",
+   "sha256": "3fd41b51c9a2dfdc5e9d06c27addb877815f3bf2e0a84cf0b94d0a3f2e60283b",
+   "bytes": 47611
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/companies/BR_CVM_027740.parquet",
+   "sha256": "5b97172886259e8c09cd26f72a472181657e80aa537e7cd3da6fb0de3684be65",
+   "bytes": 123664
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/full_fundamentals.parquet",
+   "sha256": "a2204ec814edd2f4184a3816f6f1efe5f6a9f54d1927d824310014cf6c05944d",
+   "bytes": 37377923
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual/regeneration_checkpoints.json",
+   "sha256": "7a2726a844b183da30027927f00844a2a1f9e653e7cb36baba68b2edc2e17ef9",
+   "bytes": 120425
+  },
+  {
+   "arquivo": "icpc09/regeneracao/individual_config.json",
+   "sha256": "16d3679957c3e6e9ccd8487f483dbb6bf4b4f4b213e2261440c875660950e9ce",
+   "bytes": 854914
+  },
+  {
+   "arquivo": "icpc09/regeneracao/regeneration_manifest.json",
+   "sha256": "d472b71a7ba89f4c75dc1613e18803499c8d8d1f8f470fdbfa15a73195916393",
+   "bytes": 19500
+  },
+  {
+   "arquivo": "icpc09_regeneracao.t1.log",
+   "sha256": "9a54cd2fc9ff7fa4b64ddb8761cab2948c2a23d748d98935fc7260f2a2c76e4f",
+   "bytes": 15771
+  },
+  {
+   "arquivo": "memoria.log",
+   "sha256": "4da21af9492fd0e4b99c76d7baa76854b2f08a803f17dbb2a7da095e0ffe6ee4",
+   "bytes": 106408
+  },
+  {
+   "arquivo": "pit_lacunas.t1.log",
+   "sha256": "13cc937d421ce7991b36ed51636f8482602cd5ffce6e3469b4414cb37911d6d7",
+   "bytes": 2651
+  },
+  {
+   "arquivo": "pit_lacunas_final.t1.log",
+   "sha256": "e3ca739ff00a6d80e863f323055eddc8483b9e97f4e448846a50cd53bc6da14e",
+   "bytes": 3125
+  },
+  {
+   "arquivo": "pit_regeneracao.t1.log",
+   "sha256": "98a14926d7ec2195a25a5f6a7f8c309abe88fa7c71482751a7f9df99da191c4a",
+   "bytes": 41531
+  },
+  {
+   "arquivo": "pit_reintegracao.t1.log",
+   "sha256": "2d65da2b928ab657862ad221847a52ce6333c41155f323fcbf4258c09bfeea02",
+   "bytes": 13398
+  }
+ ]
+}

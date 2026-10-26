@@ -18,6 +18,7 @@ Os dados abertos da CVM guardam só a última versão de cada documento (DFP/ITR
 - **No PIT:** "o que se sabia" é a versão sobrevivente, datada pelo seu recebimento, e não necessariamente a primeira divulgação. Valores recuperados num recebimento posterior ao corte aparecem marcados (`has_values_known_after_cutoff`, `knowledge_date_after_next_observation`).
 - **No reapresentado:** "o mais recente" é o mais recente sobrevivente. Uma reapresentação dentro do mesmo documento (versão 2 sobre versão 1) não aparece como diferença.
 - **Versões anteriores do RAD (v15):** a v15 acrescenta ao PIT as versões anteriores dos documentos reapresentados, baixadas do RAD da CVM (`data/research/rad_versoes_20261024`). Em cada corte, o PIT passa a usar a versão conhecida naquela data. A montagem só entra quando a versão sobrevivente baixada reproduz 100% dos dados abertos.
+- **Escolha das versões (v15.1):** sai a versão substituída até a primeira formação depois da sua entrega, que nenhuma formação viu como a mais recente, e a de trimestre que não fecha com o próprio acumulado, corrigida pela seguinte com o mesmo acumulado ([regra](../../marketdata/sources/cvm/version_selection.py)). A versão revisada depois da sua primeira formação fica: o valor segue a convenção do primeiro divulgado. O reapresentado não muda.
 
 ## Como o reapresentado escolhe a fonte
 
@@ -47,9 +48,9 @@ Por isso o painel oferece crescimentos que nunca misturam bases:
 
 ## Onde está cada coisa
 
-Os arquivos ficam na pasta do painel vigente, `data/exports/v15_20261024`:
+Os arquivos ficam na pasta do painel vigente, `data/exports/v15_1_20261026`:
 
-- **Painel PIT com colunas reapresentadas:** `painel_fundamentos.parquet` e a aba Painel de `PAINEL_FUNDAMENTOS_MESTRADO_v15.xlsx`, na raiz.
+- **Painel PIT com colunas reapresentadas:** `painel_fundamentos.parquet` e a aba Painel de `PAINEL_FUNDAMENTOS_MESTRADO_v15_1.xlsx`, na raiz.
 - **Painel reapresentado completo:** `painel_reapresentado.parquet`, só em Parquet, com 2010 e trimestres publicados só como comparativos.
 - **Comparação célula a célula:** `pit_vs_reapresentado.parquet`, com `restated_available_from` e os documentos de origem; o resumo está em `pit_vs_reapresentado_resumo.parquet` e na aba PIT x reapresentado do Excel.
 - **Corte do reapresentado:** `snapshot_cutoff` da configuração da rodada reapresentada (`data/audits/v15_20261024/configs/run_restated_v15.json`), 24/08/2026, o mesmo da rodada reapresentada que a v14.1 usa.

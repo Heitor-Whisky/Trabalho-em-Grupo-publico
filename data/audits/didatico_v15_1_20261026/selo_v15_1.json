@@ -1,0 +1,22 @@
+{
+  "base_saidas": {
+    "conferidos": 71,
+    "divergentes": [],
+    "ausentes": []
+  },
+  "base_insumos": {
+    "conferidos": 34,
+    "divergentes": [],
+    "ausentes": []
+  },
+  "painel": {
+    "conferidos": 17,
+    "divergentes": [],
+    "ausentes": []
+  },
+  "tudo_conferido": true,
+  "base_fora_do_manifesto": {
+    "abrir_no_gretl.inp": "1cebee10c8ec06ccb76f832bf2fb455799d7f9117d95da8d9a996cdfa921ce18",
+    "LEIA_ME_BASE_DIDATICA_V15_1.md": "cb938b6120722d68f558449408733c6914f19e13fbd5b44957bd2d09745030c9"
+  }
+}

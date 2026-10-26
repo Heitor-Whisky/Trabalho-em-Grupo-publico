@@ -1,0 +1,114 @@
+{
+ "formacoes": 116,
+ "companhias": 61,
+ "pares": 336,
+ "pares_por_classe": {
+  "revisao_posterior_a_primeira_formacao": 226,
+  "substituida_antes_da_primeira_formacao": 110
+ },
+ "formacoes_por_resultado": {
+  "erro_de_aproveitamento_corrigido": 60,
+  "revisao_legitima_com_outra_versao_corrigida": 27,
+  "revisao_legitima_primeiro_divulgado": 29
+ },
+ "corrigidas_com_lucro_ttm_alterado": 43,
+ "corrigidas_sem_lucro_ttm_alterado": [
+  [
+   "BR_CVM_000701",
+   "2022-12-31",
+   "BR_CVM_000701|ITR|2022-09-30|1|122123"
+  ],
+  [
+   "BR_CVM_006505",
+   "2019-09-30",
+   "BR_CVM_006505|ITR|2019-03-31|1|82333"
+  ],
+  [
+   "BR_CVM_006505",
+   "2019-12-31",
+   "BR_CVM_006505|ITR|2019-03-31|1|82333"
+  ],
+  [
+   "BR_CVM_011207",
+   "2020-09-30",
+   "BR_CVM_011207|ITR|2020-06-30|1|96700"
+  ],
+  [
+   "BR_CVM_011312",
+   "2013-06-30",
+   "BR_CVM_011312|DFP|2012-12-31|1|24328;BR_CVM_011312|ITR|2012-06-30|1|20003;BR_CVM_011312|ITR|2012-09-30|1|22510"
+  ],
+  [
+   "BR_CVM_015539",
+   "2019-12-31",
+   "BR_CVM_015539|ITR|2019-09-30|1|88721"
+  ],
+  [
+   "BR_CVM_015539",
+   "2020-06-30",
+   "BR_CVM_015539|ITR|2019-09-30|1|88721"
+  ],
+  [
+   "BR_CVM_019550",
+   "2012-09-30",
+   "BR_CVM_019550|ITR|2012-06-30|1|19863"
+  ],
+  [
+   "BR_CVM_019569",
+   "2020-09-30",
+   "BR_CVM_019569|ITR|2020-06-30|2|95617"
+  ],
+  [
+   "BR_CVM_020125",
+   "2022-09-30",
+   "BR_CVM_020125|ITR|2022-06-30|1|118716"
+  ],
+  [
+   "BR_CVM_020800",
+   "2012-12-31",
+   "BR_CVM_020800|ITR|2012-09-30|1|22104"
+  ],
+  [
+   "BR_CVM_020982",
+   "2023-12-31",
+   "BR_CVM_020982|ITR|2023-09-30|1|131623"
+  ],
+  [
+   "BR_CVM_020982",
+   "2024-06-30",
+   "BR_CVM_020982|ITR|2023-09-30|1|131623"
+  ],
+  [
+   "BR_CVM_022187",
+   "2020-12-31",
+   "BR_CVM_022187|DFP|2019-12-31|1|91102;BR_CVM_022187|ITR|2019-09-30|1|88950;BR_CVM_022187|ITR|2020-03-31|1|93166"
+  ],
+  [
+   "BR_CVM_024821",
+   "2024-06-30",
+   "BR_CVM_024821|ITR|2023-06-30|1|129930;BR_CVM_024821|ITR|2023-09-30|1|131872;BR_CVM_024821|ITR|2023-09-30|2|131947"
+  ],
+  [
+   "BR_CVM_024821",
+   "2024-09-30",
+   "BR_CVM_024821|ITR|2023-09-30|1|131872;BR_CVM_024821|ITR|2023-09-30|2|131947"
+  ],
+  [
+   "BR_CVM_025070",
+   "2025-06-30",
+   "BR_CVM_025070|ITR|2025-03-31|1|147158"
+  ]
+ ],
+ "corrigidas_que_ainda_citam_o_componente": [],
+ "legitimas_com_lucro_ttm_alterado": [
+  [
+   "BR_CVM_022187",
+   "2020-09-30",
+   "revisao_legitima_com_outra_versao_corrigida",
+   "BR_CVM_022187|ITR|2020-06-30|1|95623"
+  ]
+ ],
+ "nao_classificados": 0,
+ "na_base_v15": 116,
+ "na_base_v15_1": 116
+}
