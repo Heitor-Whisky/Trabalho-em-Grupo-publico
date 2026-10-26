@@ -139,7 +139,7 @@ Medidas em [cobertura_v15_1.json](../../audits/didatico_v15_1_20261026/cobertura
 
 - **Sinais:** em 4.584 especificações, 96 coeficientes trocam de sinal, e nenhum deles é significativo a 5% em qualquer das duas versões.
 - **Significância:** 78 especificações cruzam o limiar de 5%, e a maior mudança absoluta de t é 0,47. Os cruzamentos são de coeficientes que já estavam perto do limiar:
-  - `ln_me` deixa de ser significativo nas especificações de MQO do conjunto mercado (t de −2,00 para −1,83);
+  - `ln_me` deixa de ser significativo sobretudo nas especificações de MQO do conjunto mercado (t de −2,00 para −1,83) e em algumas de Fama-MacBeth da variante `bm_com_pl_negativo` (−2,10 para −1,89);
   - o B/M passa a significativo em parte das de Fama-MacBeth (t de −1,7 a −1,9 para −2,0 a −2,3);
   - os demais são FCO/ativo, ROA e momento em cenários e variantes.
 - **Fora da amostra:** nenhum modelo bate a média histórica de forma relevante. O R² máximo vai de +0,0049 para +0,0047, com 79 de 2.088 especificações positivas (eram 76).
