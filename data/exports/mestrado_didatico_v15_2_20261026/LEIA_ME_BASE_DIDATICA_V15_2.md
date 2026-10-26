@@ -80,7 +80,7 @@ Modelos estáticos não mudam. O cuidado vale para defasagens, diferenças e mé
 - **Impacto:**
   - perdem-se 6 linhas (básico 11.756, ampliado 11.490, mercado igual) e uma companhia, a Pró Metalurgia, que só aparece em 2011;
   - em 228 especificações, nenhuma troca de significância a 5% e nenhuma troca de sinal significativa;
-  - a maior mudança de t é 1,48, no MQO do básico, pela linha da Pró Metalurgia: patrimônio sobre ativo vai de −1,44 a 0,04 e o ROA de 4,85 a 4,26;
+  - a maior mudança de t é 1,48, no MQO do básico, sobretudo pela linha da Pró Metalurgia (as outras cinco têm valores comuns): patrimônio sobre ativo vai de −1,44 a 0,04 e o ROA de 4,85 a 4,26;
   - Fama-MacBeth e conjunto mercado não mudam;
   - fora da amostra (teste desde 2020), as 108 especificações comparáveis têm o mesmo R² máximo (+0,00015) e os mesmos 2 positivos.
 - **Como usar:** cenário `sem_formacoes_2011` em `sensibilidade.csv` (existe desde a v14.1; não foi criado outro), amostra `desde_2012` na estimação e, no Gretl, `smpl ano_2011 == 0 --restrict`.
@@ -114,13 +114,13 @@ Teste em janela expansiva desde 2020, contra a média histórica ([resumo](../..
 - **Selo** ([selo_v15_2.json](../../audits/didatico_v15_2_20261026/selo_v15_2.json)): as 71 saídas e os 34 insumos da base e os 17 arquivos do painel v15.1 conferem byte a byte; os arquivos escritos depois do manifesto (Gretl, calendário, este LEIA_ME) têm o sha256 registrado.
 - **Planilha:** [BASE_ESTUDO_MESTRADO_v15_2.xlsx](../../../BASE_ESTUDO_MESTRADO_v15_2.xlsx), com a convenção, o período, o calendário e as poucas observações nas abas Critérios e Limitações. O painel continua em `PAINEL_FUNDAMENTOS_MESTRADO_v15_1.xlsx`.
 
-## Errata da v15.1 (os arquivos da v15.1 não foram editados)
+## Errata da v15.1 (só a docstring de um script mudou; nenhum dado ou entrega da v15.1 foi editado)
 
 | Onde | O que dizia | Correção |
 |---|---|---|
 | [LEIA_ME da base v15.1](../mestrado_didatico_v15_1_20261026/LEIA_ME_BASE_DIDATICA_V15_1.md), limitações | Trocar pelo número revisado "usaria informação posterior" | Nos casos em que a revisão foi entregue antes da formação, não usaria: é escolha metodológica (seção 1) |
 | [LEIA_ME de v15_1_20261026](../../audits/v15_1_20261026/LEIA_ME.md) | "a versão revisada depois da sua primeira formação fica: é revisão legítima" | A versão fica pela convenção do primeiro divulgado; legítima quer dizer sem erro comprovado, não que a revisão fosse desconhecida |
-| `rastreabilidade_documental_v15_1.py`, docstring | Referências de FCO/ativo "da Vale e da Gerdau" | O documento 73346 (CVM 005410) é da **WEG**. O LEIA_ME da v15.1 já dizia WEG, e a auditoria da v15.1 retificou o seu relatório |
+| `rastreabilidade_documental_v15_1.py`, docstring | Referências de FCO/ativo "da Vale e da Gerdau" | O documento 73346 (CVM 005410) é da **WEG**. A docstring foi corrigida (o script não tem hash registrado e o código não mudou); o LEIA_ME da v15.1 já dizia WEG, e a auditoria da v15.1 retificou o seu relatório |
 | Planilha da v15.1, aba Limitações | Curadoria em `data/audits/v15_1_20261026/c2/` e robustez em `estimacao_v15_1_20261026/v15` | `data/audits/v15_20261024/c2/` e `estimacao_v15_2_20261026/v15_2` (corrigidos na planilha da v15.2) |
 | Planilha da v15.1, leitura | "N especificações superam a média histórica" | R² positivo não é superar a média de forma relevante: o maior é +0,0047 (seção 4) |
 

@@ -10,7 +10,8 @@ MODELS = {"mqo_efeito_data": "MQO com efeito de data", "efeitos_fixos_companhia_
 SETS = {"basico": "básico", "ampliado": "ampliado", "mercado": "mercado (ampliado + ln ME, B/M, momento e beta)"}
 DEPENDENT = {"retorno": "retorno de 3 meses", "excesso_ibov": "excesso sobre o Ibovespa", "capm": "retorno ajustado pelo CAPM",
              "ff3": "retorno ajustado por Fama-French 3"}
-SAMPLES = {"completa": "amostra completa", "sem_novas_v11": "sem as empresas novas da v11", "sem_novas_v12": "sem as empresas novas da v12",
+SAMPLES = {"completa": "amostra completa", "desde_2012": "desde 2012, sem as formações de 2011 (v15.2)",
+           "sem_revisao_conhecida_nao_usada": "sem as linhas com revisão contábil já conhecida e não usada (v15.2)", "sem_novas_v11": "sem as empresas novas da v11", "sem_novas_v12": "sem as empresas novas da v12",
            "sem_sinal_mercado_ajustado": "sem os sinais de mercado ajustados (v12.2)", "sem_capitalizacao_pos_documento": "sem capitalização posterior ao documento (v12.2)",
            "sem_preco_abaixo_1": "sem papéis abaixo de R$ 1 (v12.3)", "sem_direitos_economicos": "sem as ON pela razão de direitos econômicos (v12.3)",
            "sem_capitalizacao_corrigida": "sem as quantidades corrigidas (v12.3)",

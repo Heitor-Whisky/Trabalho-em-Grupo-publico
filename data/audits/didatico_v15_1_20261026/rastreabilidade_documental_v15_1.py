@@ -1,5 +1,6 @@
 """Rastreabilidade documental da base v15.1 (resposta à auditoria independente da v15, item das cinco referências de FCO/ativo da Vale e
-da Gerdau não encontradas nos inventários consultados).
+da WEG não encontradas nos inventários consultados; o relatório da auditoria dizia Gerdau, mas o documento 73346, CVM 005410, é da
+WEG: docstring corrigida em 26/10/2026, na v15.2, sem mudança de código).
 
 Executar da raiz, depois de preparar_metadados_v15_1.py: python data/audits/didatico_v15_1_20261026/rastreabilidade_documental_v15_1.py
 Cada documento citado na linhagem das regressoras da base (metadados_v15_1.parquet: component_documents) tem de estar no inventário do
