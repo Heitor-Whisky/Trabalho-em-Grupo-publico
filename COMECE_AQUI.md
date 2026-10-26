@@ -2,12 +2,17 @@
 
 ## Quero iniciar os exercícios de regressão em painel
 
-**Base atual: [base v15.1 para Gretl](data/exports/mestrado_didatico_v15_1_20261026/base_gretl.csv)** ([LEIA_ME da v15.1](data/exports/mestrado_didatico_v15_1_20261026/LEIA_ME_BASE_DIDATICA_V15_1.md)).
-- **v15.1 (26/10/2026):** 11.762 observações de 351 companhias (ampliado 11.496, mercado 9.501), a resposta à [auditoria independente da v15](data/audits/auditoria_independente_v15_20261026/RELATORIO_AUDITORIA_V15.md):
+**Base atual: [base v15.2 para Gretl](data/exports/mestrado_didatico_v15_2_20261026/base_gretl.csv)**, aberta por [abrir_no_gretl.inp](data/exports/mestrado_didatico_v15_2_20261026/abrir_no_gretl.inp) ([LEIA_ME da v15.2](data/exports/mestrado_didatico_v15_2_20261026/LEIA_ME_BASE_DIDATICA_V15_2.md)).
+- **v15.2 (26/10/2026):** as mesmas 11.762 observações de 351 companhias da v15.1 (nenhuma linha ou valor muda), a consolidação a partir da [auditoria independente da v15.1](data/audits/auditoria_independente_v15_1_20261026/RELATORIO_AUDITORIA_V15_1.md):
+  - **período principal recomendado: desde 2012** (cenário `sem_formacoes_2011`, amostra `desde_2012`; no Gretl, `smpl ano_2011 == 0 --restrict`). A base completa fica;
+  - o Gretl preserva os trimestres civis (2011T4 como período vazio): defasagens e diferenças respeitam a distância correta;
+  - a convenção do primeiro divulgado está descrita e medida (marca `revisao_conhecida_nao_usada`, 347 linhas); o fora da amostra não mostra capacidade preditiva relevante (R² máximo +0,0047);
+  - estimação em [estimacao_v15_2](data/audits/estimacao_v15_2_20261026/LEIA_ME.md); planilha [BASE_ESTUDO_MESTRADO_v15_2.xlsx](BASE_ESTUDO_MESTRADO_v15_2.xlsx).
+- **v15.1 (26/10/2026), preservada; painel e formação vigentes:** 11.762 observações de 351 companhias (ampliado 11.496, mercado 9.501), a resposta à [auditoria independente da v15](data/audits/auditoria_independente_v15_20261026/RELATORIO_AUDITORIA_V15.md):
   - saem as versões do RAD que nenhuma formação viu como a mais recente (2.824) e uma com erro evidenciado no próprio documento; os lucros da Iochpe-Maxion (30/06/2023) e da Coelce (31/12/2021) passam aos valores conhecidos na formação, e as 116 formações da triagem estão classificadas uma a uma;
   - sinais de mercado com o corte estrito (a janela de correção só entra quando sai até a formação), recalculados sem excluir linhas;
   - rastreabilidade documental completa, manifesto conferido e cobertura descrita (2011 residual, companhias com poucas observações e as três medidas de histórico); contra a v15, entram 18 linhas e não sai nenhuma;
-  - estimação em [estimacao_v15_1](data/audits/estimacao_v15_1_20261026/LEIA_ME.md); planilha [BASE_ESTUDO_MESTRADO_v15_1.xlsx](BASE_ESTUDO_MESTRADO_v15_1.xlsx).
+  - base v15.1 em [LEIA_ME](data/exports/mestrado_didatico_v15_1_20261026/LEIA_ME_BASE_DIDATICA_V15_1.md); estimação em [estimacao_v15_1](data/audits/estimacao_v15_1_20261026/LEIA_ME.md); planilha [BASE_ESTUDO_MESTRADO_v15_1.xlsx](BASE_ESTUDO_MESTRADO_v15_1.xlsx).
 - **v15 (25/10/2026), preservada:** 11.744 observações de 351 companhias (ampliado 11.458, mercado 9.443), a revisão das lacunas internas da v14.1:
   - versões originais dos documentos reapresentados recuperadas do RAD, regras mal aplicadas corrigidas, regras B adotadas por decisão do pesquisador (B5 desligada) e curadoria documental e de proventos; contra a v14.1, entram 636 linhas e saem 16, cada uma com a causa;
   - sem o cenário conjunto dos critérios anteriores (decisão do pesquisador); a v14.1 fica preservada no [histórico](ENTREGA_FINAL/HISTORICO/LEIA_ME.md);
@@ -19,7 +24,7 @@ Abra `abrir_interface.cmd`. A página inicial, **Entrega atual**, lê o catálog
 
 ## Quero consultar os dados do mestrado
 
-**Painel atual: v15.1** (descrito no [LEIA_ME da base v15.1](data/exports/mestrado_didatico_v15_1_20261026/LEIA_ME_BASE_DIDATICA_V15_1.md); rodada em `data/audits/v15_1_20261026`, com o reapresentado da v15; Parquet em `data/exports/v15_1_20261026`). São 19.217 observações de 428 companhias. Excel: [PAINEL_FUNDAMENTOS_MESTRADO_v15_1.xlsx](PAINEL_FUNDAMENTOS_MESTRADO_v15_1.xlsx), aba Painel. O atalho `ENTREGA_FINAL/ATUAL/ABRIR_EXCEL.cmd` abre esse Excel e a planilha da base; como ler as colunas está na [entrega atual](ENTREGA_FINAL/ATUAL/LEIA_ME.md).
+**Painel atual: v15.1**, também o da base v15.2 (descrito no [LEIA_ME da base v15.1](data/exports/mestrado_didatico_v15_1_20261026/LEIA_ME_BASE_DIDATICA_V15_1.md); rodada em `data/audits/v15_1_20261026`, com o reapresentado da v15; Parquet em `data/exports/v15_1_20261026`). São 19.217 observações de 428 companhias. Excel: [PAINEL_FUNDAMENTOS_MESTRADO_v15_1.xlsx](PAINEL_FUNDAMENTOS_MESTRADO_v15_1.xlsx), aba Painel. O atalho `ENTREGA_FINAL/ATUAL/ABRIR_EXCEL.cmd` abre esse Excel e a planilha da base; como ler as colunas está na [entrega atual](ENTREGA_FINAL/ATUAL/LEIA_ME.md).
 
 ## Quero usar o programa para outra extração
 

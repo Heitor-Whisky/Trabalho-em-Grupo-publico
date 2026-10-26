@@ -1,0 +1,45 @@
+{
+ "companhias_com_menos_de_20": 108,
+ "linhas": 1279,
+ "menos_de_8": {
+  "companhias": 30,
+  "linhas": 110,
+  "por_classe": {
+   "listada_com_exclusoes": 22,
+   "listagem_curta_no_periodo": 8
+  },
+  "causa_dominante_das_listadas_com_exclusoes": {
+   "demonstracao_defasada": 1,
+   "instrument_or_return_unavailable": 2,
+   "liquidity_below_threshold": 17,
+   "liquidity_history_incomplete": 1,
+   "missing_or_invalid_feature": 1
+  }
+ },
+ "8_a_19": {
+  "companhias": 78,
+  "linhas": 1169,
+  "por_classe": {
+   "listada_com_exclusoes": 78
+  },
+  "causa_dominante_das_listadas_com_exclusoes": {
+   "demonstracao_defasada": 1,
+   "fora_do_periodo_confiavel_da_companhia": 1,
+   "instrument_or_return_unavailable": 1,
+   "liquidity_below_threshold": 23,
+   "liquidity_history_incomplete": 37,
+   "missing_or_invalid_feature": 12,
+   "mixed_scope_feature": 1,
+   "no_provider_price_series": 1,
+   "return_suspended": 1
+  }
+ },
+ "rotulos_das_causas": {
+  "liquidity_below_threshold": "liquidez abaixo do limiar",
+  "demonstracao_defasada": "demonstração defasada (mais de 200 dias)",
+  "sem_demonstracao": "sem demonstração no período",
+  "no_listed_candidate": "sem papel listado",
+  "liquidity_history_incomplete": "histórico de liquidez incompleto",
+  "missing_or_invalid_feature": "regressora ausente ou inválida"
+ }
+}

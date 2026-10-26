@@ -1,0 +1,544 @@
+{
+ "amostra": "sem_revisao_conhecida_nao_usada",
+ "especificacoes_comparadas": 228,
+ "maior_dif_t_absoluta": 0.4944,
+ "troca_de_sinal_significativas": 0,
+ "troca_de_significancia_5pct": 2,
+ "troca_de_significancia": [
+  {
+   "modelo": "mqo_efeito_data",
+   "variavel": "ln_me",
+   "winsorizacao": "1_99",
+   "variante": "base",
+   "dependente": "retorno",
+   "conjunto": "mercado",
+   "t": -1.826,
+   "t_amostra": -2.0219
+  },
+  {
+   "modelo": "mqo_efeito_data",
+   "variavel": "ln_me",
+   "winsorizacao": "1_99",
+   "variante": "base",
+   "dependente": "excesso_ibov",
+   "conjunto": "mercado",
+   "t": -1.8284,
+   "t_amostra": -2.0243
+  }
+ ],
+ "principal_retorno_1_99": [
+  {
+   "modelo": "efeitos_fixos_companhia_data",
+   "conjunto": "ampliado",
+   "variavel": "cfo_assets_pct_winsor",
+   "t": 0.8202,
+   "t_amostra": 0.7026,
+   "n": 11496.0,
+   "n_amostra": 11165.0
+  },
+  {
+   "modelo": "efeitos_fixos_companhia_data",
+   "conjunto": "ampliado",
+   "variavel": "debt_assets_pct_winsor",
+   "t": 1.1776,
+   "t_amostra": 1.2576,
+   "n": 11496.0,
+   "n_amostra": 11165.0
+  },
+  {
+   "modelo": "efeitos_fixos_companhia_data",
+   "conjunto": "ampliado",
+   "variavel": "equity_assets_pct_winsor",
+   "t": 0.5244,
+   "t_amostra": 0.5539,
+   "n": 11496.0,
+   "n_amostra": 11165.0
+  },
+  {
+   "modelo": "efeitos_fixos_companhia_data",
+   "conjunto": "ampliado",
+   "variavel": "ln_assets",
+   "t": -4.193,
+   "t_amostra": -4.1052,
+   "n": 11496.0,
+   "n_amostra": 11165.0
+  },
+  {
+   "modelo": "efeitos_fixos_companhia_data",
+   "conjunto": "ampliado",
+   "variavel": "revenue_growth_pct_winsor",
+   "t": -0.8454,
+   "t_amostra": -0.4491,
+   "n": 11496.0,
+   "n_amostra": 11165.0
+  },
+  {
+   "modelo": "efeitos_fixos_companhia_data",
+   "conjunto": "ampliado",
+   "variavel": "roa_pct_winsor",
+   "t": 0.215,
+   "t_amostra": 0.2438,
+   "n": 11496.0,
+   "n_amostra": 11165.0
+  },
+  {
+   "modelo": "efeitos_fixos_companhia_data",
+   "conjunto": "basico",
+   "variavel": "equity_assets_pct_winsor",
+   "t": -0.1238,
+   "t_amostra": -0.2485,
+   "n": 11762.0,
+   "n_amostra": 11415.0
+  },
+  {
+   "modelo": "efeitos_fixos_companhia_data",
+   "conjunto": "basico",
+   "variavel": "ln_assets",
+   "t": -4.8359,
+   "t_amostra": -4.6626,
+   "n": 11762.0,
+   "n_amostra": 11415.0
+  },
+  {
+   "modelo": "efeitos_fixos_companhia_data",
+   "conjunto": "basico",
+   "variavel": "roa_pct_winsor",
+   "t": -0.5711,
+   "t_amostra": -0.4025,
+   "n": 11762.0,
+   "n_amostra": 11415.0
+  },
+  {
+   "modelo": "efeitos_fixos_companhia_data",
+   "conjunto": "mercado",
+   "variavel": "beta_capm_winsor",
+   "t": 0.2268,
+   "t_amostra": 0.4134,
+   "n": 9501.0,
+   "n_amostra": 9239.0
+  },
+  {
+   "modelo": "efeitos_fixos_companhia_data",
+   "conjunto": "mercado",
+   "variavel": "bm_winsor",
+   "t": 1.9252,
+   "t_amostra": 1.7222,
+   "n": 9501.0,
+   "n_amostra": 9239.0
+  },
+  {
+   "modelo": "efeitos_fixos_companhia_data",
+   "conjunto": "mercado",
+   "variavel": "cfo_assets_pct_winsor",
+   "t": 0.8378,
+   "t_amostra": 0.7075,
+   "n": 9501.0,
+   "n_amostra": 9239.0
+  },
+  {
+   "modelo": "efeitos_fixos_companhia_data",
+   "conjunto": "mercado",
+   "variavel": "debt_assets_pct_winsor",
+   "t": -0.7874,
+   "t_amostra": -0.8731,
+   "n": 9501.0,
+   "n_amostra": 9239.0
+  },
+  {
+   "modelo": "efeitos_fixos_companhia_data",
+   "conjunto": "mercado",
+   "variavel": "equity_assets_pct_winsor",
+   "t": -1.1539,
+   "t_amostra": -1.11,
+   "n": 9501.0,
+   "n_amostra": 9239.0
+  },
+  {
+   "modelo": "efeitos_fixos_companhia_data",
+   "conjunto": "mercado",
+   "variavel": "ln_assets",
+   "t": 0.6516,
+   "t_amostra": 0.7696,
+   "n": 9501.0,
+   "n_amostra": 9239.0
+  },
+  {
+   "modelo": "efeitos_fixos_companhia_data",
+   "conjunto": "mercado",
+   "variavel": "ln_me",
+   "t": -5.4279,
+   "t_amostra": -5.4093,
+   "n": 9501.0,
+   "n_amostra": 9239.0
+  },
+  {
+   "modelo": "efeitos_fixos_companhia_data",
+   "conjunto": "mercado",
+   "variavel": "mom_pct_winsor",
+   "t": 2.5613,
+   "t_amostra": 2.5883,
+   "n": 9501.0,
+   "n_amostra": 9239.0
+  },
+  {
+   "modelo": "efeitos_fixos_companhia_data",
+   "conjunto": "mercado",
+   "variavel": "revenue_growth_pct_winsor",
+   "t": 1.016,
+   "t_amostra": 1.2201,
+   "n": 9501.0,
+   "n_amostra": 9239.0
+  },
+  {
+   "modelo": "efeitos_fixos_companhia_data",
+   "conjunto": "mercado",
+   "variavel": "roa_pct_winsor",
+   "t": 1.57,
+   "t_amostra": 1.537,
+   "n": 9501.0,
+   "n_amostra": 9239.0
+  },
+  {
+   "modelo": "fama_macbeth",
+   "conjunto": "ampliado",
+   "variavel": "cfo_assets_pct_winsor",
+   "t": 1.2153,
+   "t_amostra": 1.2026,
+   "n": 11496.0,
+   "n_amostra": 11165.0
+  },
+  {
+   "modelo": "fama_macbeth",
+   "conjunto": "ampliado",
+   "variavel": "debt_assets_pct_winsor",
+   "t": 0.8079,
+   "t_amostra": 1.0905,
+   "n": 11496.0,
+   "n_amostra": 11165.0
+  },
+  {
+   "modelo": "fama_macbeth",
+   "conjunto": "ampliado",
+   "variavel": "equity_assets_pct_winsor",
+   "t": 1.1012,
+   "t_amostra": 1.1535,
+   "n": 11496.0,
+   "n_amostra": 11165.0
+  },
+  {
+   "modelo": "fama_macbeth",
+   "conjunto": "ampliado",
+   "variavel": "ln_assets",
+   "t": -0.0986,
+   "t_amostra": -0.1501,
+   "n": 11496.0,
+   "n_amostra": 11165.0
+  },
+  {
+   "modelo": "fama_macbeth",
+   "conjunto": "ampliado",
+   "variavel": "revenue_growth_pct_winsor",
+   "t": 1.4704,
+   "t_amostra": 1.6589,
+   "n": 11496.0,
+   "n_amostra": 11165.0
+  },
+  {
+   "modelo": "fama_macbeth",
+   "conjunto": "ampliado",
+   "variavel": "roa_pct_winsor",
+   "t": 2.917,
+   "t_amostra": 2.8779,
+   "n": 11496.0,
+   "n_amostra": 11165.0
+  },
+  {
+   "modelo": "fama_macbeth",
+   "conjunto": "basico",
+   "variavel": "equity_assets_pct_winsor",
+   "t": 0.8393,
+   "t_amostra": 0.6598,
+   "n": 11762.0,
+   "n_amostra": 11415.0
+  },
+  {
+   "modelo": "fama_macbeth",
+   "conjunto": "basico",
+   "variavel": "ln_assets",
+   "t": 0.4002,
+   "t_amostra": 0.3329,
+   "n": 11762.0,
+   "n_amostra": 11415.0
+  },
+  {
+   "modelo": "fama_macbeth",
+   "conjunto": "basico",
+   "variavel": "roa_pct_winsor",
+   "t": 2.9532,
+   "t_amostra": 2.9907,
+   "n": 11762.0,
+   "n_amostra": 11415.0
+  },
+  {
+   "modelo": "fama_macbeth",
+   "conjunto": "mercado",
+   "variavel": "beta_capm_winsor",
+   "t": -0.2409,
+   "t_amostra": -0.0601,
+   "n": 9501.0,
+   "n_amostra": 9239.0
+  },
+  {
+   "modelo": "fama_macbeth",
+   "conjunto": "mercado",
+   "variavel": "bm_winsor",
+   "t": -2.4833,
+   "t_amostra": -2.3911,
+   "n": 9501.0,
+   "n_amostra": 9239.0
+  },
+  {
+   "modelo": "fama_macbeth",
+   "conjunto": "mercado",
+   "variavel": "cfo_assets_pct_winsor",
+   "t": 1.5653,
+   "t_amostra": 1.4316,
+   "n": 9501.0,
+   "n_amostra": 9239.0
+  },
+  {
+   "modelo": "fama_macbeth",
+   "conjunto": "mercado",
+   "variavel": "debt_assets_pct_winsor",
+   "t": -0.8877,
+   "t_amostra": -0.8001,
+   "n": 9501.0,
+   "n_amostra": 9239.0
+  },
+  {
+   "modelo": "fama_macbeth",
+   "conjunto": "mercado",
+   "variavel": "equity_assets_pct_winsor",
+   "t": 1.4286,
+   "t_amostra": 1.5555,
+   "n": 9501.0,
+   "n_amostra": 9239.0
+  },
+  {
+   "modelo": "fama_macbeth",
+   "conjunto": "mercado",
+   "variavel": "ln_assets",
+   "t": 2.4835,
+   "t_amostra": 2.4585,
+   "n": 9501.0,
+   "n_amostra": 9239.0
+  },
+  {
+   "modelo": "fama_macbeth",
+   "conjunto": "mercado",
+   "variavel": "ln_me",
+   "t": -2.552,
+   "t_amostra": -2.5398,
+   "n": 9501.0,
+   "n_amostra": 9239.0
+  },
+  {
+   "modelo": "fama_macbeth",
+   "conjunto": "mercado",
+   "variavel": "mom_pct_winsor",
+   "t": 2.9873,
+   "t_amostra": 3.2224,
+   "n": 9501.0,
+   "n_amostra": 9239.0
+  },
+  {
+   "modelo": "fama_macbeth",
+   "conjunto": "mercado",
+   "variavel": "revenue_growth_pct_winsor",
+   "t": 0.5225,
+   "t_amostra": 0.4107,
+   "n": 9501.0,
+   "n_amostra": 9239.0
+  },
+  {
+   "modelo": "fama_macbeth",
+   "conjunto": "mercado",
+   "variavel": "roa_pct_winsor",
+   "t": 1.3985,
+   "t_amostra": 1.327,
+   "n": 9501.0,
+   "n_amostra": 9239.0
+  },
+  {
+   "modelo": "mqo_efeito_data",
+   "conjunto": "ampliado",
+   "variavel": "cfo_assets_pct_winsor",
+   "t": 2.7068,
+   "t_amostra": 2.7714,
+   "n": 11496.0,
+   "n_amostra": 11165.0
+  },
+  {
+   "modelo": "mqo_efeito_data",
+   "conjunto": "ampliado",
+   "variavel": "debt_assets_pct_winsor",
+   "t": 0.6065,
+   "t_amostra": 0.5479,
+   "n": 11496.0,
+   "n_amostra": 11165.0
+  },
+  {
+   "modelo": "mqo_efeito_data",
+   "conjunto": "ampliado",
+   "variavel": "equity_assets_pct_winsor",
+   "t": 0.2025,
+   "t_amostra": 0.1369,
+   "n": 11496.0,
+   "n_amostra": 11165.0
+  },
+  {
+   "modelo": "mqo_efeito_data",
+   "conjunto": "ampliado",
+   "variavel": "ln_assets",
+   "t": -0.1766,
+   "t_amostra": -0.3035,
+   "n": 11496.0,
+   "n_amostra": 11165.0
+  },
+  {
+   "modelo": "mqo_efeito_data",
+   "conjunto": "ampliado",
+   "variavel": "revenue_growth_pct_winsor",
+   "t": -0.28,
+   "t_amostra": 0.1362,
+   "n": 11496.0,
+   "n_amostra": 11165.0
+  },
+  {
+   "modelo": "mqo_efeito_data",
+   "conjunto": "ampliado",
+   "variavel": "roa_pct_winsor",
+   "t": 3.5215,
+   "t_amostra": 3.4371,
+   "n": 11496.0,
+   "n_amostra": 11165.0
+  },
+  {
+   "modelo": "mqo_efeito_data",
+   "conjunto": "basico",
+   "variavel": "equity_assets_pct_winsor",
+   "t": -1.4414,
+   "t_amostra": -1.7487,
+   "n": 11762.0,
+   "n_amostra": 11415.0
+  },
+  {
+   "modelo": "mqo_efeito_data",
+   "conjunto": "basico",
+   "variavel": "ln_assets",
+   "t": 0.9594,
+   "t_amostra": 0.6922,
+   "n": 11762.0,
+   "n_amostra": 11415.0
+  },
+  {
+   "modelo": "mqo_efeito_data",
+   "conjunto": "basico",
+   "variavel": "roa_pct_winsor",
+   "t": 4.8456,
+   "t_amostra": 4.9114,
+   "n": 11762.0,
+   "n_amostra": 11415.0
+  },
+  {
+   "modelo": "mqo_efeito_data",
+   "conjunto": "mercado",
+   "variavel": "beta_capm_winsor",
+   "t": -0.3511,
+   "t_amostra": -0.1277,
+   "n": 9501.0,
+   "n_amostra": 9239.0
+  },
+  {
+   "modelo": "mqo_efeito_data",
+   "conjunto": "mercado",
+   "variavel": "bm_winsor",
+   "t": 2.1672,
+   "t_amostra": 1.9822,
+   "n": 9501.0,
+   "n_amostra": 9239.0
+  },
+  {
+   "modelo": "mqo_efeito_data",
+   "conjunto": "mercado",
+   "variavel": "cfo_assets_pct_winsor",
+   "t": 2.2148,
+   "t_amostra": 2.2443,
+   "n": 9501.0,
+   "n_amostra": 9239.0
+  },
+  {
+   "modelo": "mqo_efeito_data",
+   "conjunto": "mercado",
+   "variavel": "debt_assets_pct_winsor",
+   "t": 0.0007,
+   "t_amostra": 0.0766,
+   "n": 9501.0,
+   "n_amostra": 9239.0
+  },
+  {
+   "modelo": "mqo_efeito_data",
+   "conjunto": "mercado",
+   "variavel": "equity_assets_pct_winsor",
+   "t": 0.9757,
+   "t_amostra": 1.0666,
+   "n": 9501.0,
+   "n_amostra": 9239.0
+  },
+  {
+   "modelo": "mqo_efeito_data",
+   "conjunto": "mercado",
+   "variavel": "ln_assets",
+   "t": 1.6425,
+   "t_amostra": 1.8076,
+   "n": 9501.0,
+   "n_amostra": 9239.0
+  },
+  {
+   "modelo": "mqo_efeito_data",
+   "conjunto": "mercado",
+   "variavel": "ln_me",
+   "t": -1.826,
+   "t_amostra": -2.0219,
+   "n": 9501.0,
+   "n_amostra": 9239.0
+  },
+  {
+   "modelo": "mqo_efeito_data",
+   "conjunto": "mercado",
+   "variavel": "mom_pct_winsor",
+   "t": 4.1767,
+   "t_amostra": 4.0883,
+   "n": 9501.0,
+   "n_amostra": 9239.0
+  },
+  {
+   "modelo": "mqo_efeito_data",
+   "conjunto": "mercado",
+   "variavel": "revenue_growth_pct_winsor",
+   "t": 0.854,
+   "t_amostra": 0.8563,
+   "n": 9501.0,
+   "n_amostra": 9239.0
+  },
+  {
+   "modelo": "mqo_efeito_data",
+   "conjunto": "mercado",
+   "variavel": "roa_pct_winsor",
+   "t": 2.6675,
+   "t_amostra": 2.6796,
+   "n": 9501.0,
+   "n_amostra": 9239.0
+  }
+ ]
+}

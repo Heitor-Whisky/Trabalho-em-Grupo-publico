@@ -1,0 +1,23 @@
+{
+  "base_saidas": {
+    "conferidos": 71,
+    "divergentes": [],
+    "ausentes": []
+  },
+  "base_insumos": {
+    "conferidos": 34,
+    "divergentes": [],
+    "ausentes": []
+  },
+  "painel_v15_1": {
+    "conferidos": 17,
+    "divergentes": [],
+    "ausentes": []
+  },
+  "tudo_conferido": true,
+  "base_fora_do_manifesto": {
+    "abrir_no_gretl.inp": "fad0c585af19980cc8d7c0a76e43724f7d9861f2cc92384d06b15d8261878571",
+    "calendario_gretl.csv": "55bf162406e3bd09e9143c040c8fc71f99dd014d9b1036d63356e94292c9ee65",
+    "LEIA_ME_BASE_DIDATICA_V15_2.md": "148cb3379f4b06cb3fa6cb5b0443a60f249e8d5b3d6c26afa08f9536df9960d3"
+  }
+}

@@ -2,8 +2,9 @@
 
 | Pasta | Conteúdo |
 |---|---|
-| `v15_1_20261026` | **Painel contábil vigente** (19.217 observações de 428 companhias; Excel `PAINEL_FUNDAMENTOS_MESTRADO_v15_1.xlsx` na raiz); rodada em [data/audits/v15_1_20261026](../audits/v15_1_20261026/LEIA_ME.md) |
-| `mestrado_didatico_v15_1_20261026` | **Base didática vigente** (11.762 observações de 351 companhias; ampliado 11.496, mercado 9.501). [LEIA_ME](mestrado_didatico_v15_1_20261026/LEIA_ME_BASE_DIDATICA_V15_1.md) |
+| `v15_1_20261026` | **Painel contábil vigente**, também o da base v15.2 (19.217 observações de 428 companhias; Excel `PAINEL_FUNDAMENTOS_MESTRADO_v15_1.xlsx` na raiz); rodada em [data/audits/v15_1_20261026](../audits/v15_1_20261026/LEIA_ME.md) |
+| `mestrado_didatico_v15_2_20261026` | **Base didática vigente** (as 11.762 observações da v15.1, com o calendário civil no Gretl, marcas e documentação da v15.2). [LEIA_ME](mestrado_didatico_v15_2_20261026/LEIA_ME_BASE_DIDATICA_V15_2.md) |
+| `mestrado_didatico_v15_1_20261026` | Base didática v15.1, preservada (11.762 observações de 351 companhias; ampliado 11.496, mercado 9.501); a trava da v15.2 compara contra ela. [LEIA_ME](mestrado_didatico_v15_1_20261026/LEIA_ME_BASE_DIDATICA_V15_1.md) |
 | `v15_20261024` | Painel contábil v15, entrega anterior preservada (19.217 observações de 428 companhias); o release e o comparador da v15.1 comparam contra ela; Excel `PAINEL_FUNDAMENTOS_MESTRADO_v15.xlsx` |
 | `mestrado_didatico_v15_20261025` | Base didática v15, entrega anterior preservada (11.744 observações de 351 companhias; ampliado 11.458, mercado 9.443); a trava e a comparação de resultados da v15.1 comparam contra ela. [LEIA_ME](mestrado_didatico_v15_20261025/LEIA_ME_BASE_DIDATICA_V15.md) |
 | `v14_1_20261019` | Painel contábil v14.1 (19.211 observações de 428 companhias); o release e o comparador da v15 comparam contra ela; registro em [data/audits/v14_1_20261019](../audits/v14_1_20261019/LEIA_ME.md) |

@@ -2,7 +2,15 @@
 
 Cada pasta registra uma etapa de uma versão: configurações, rodadas, travas e decisões. Painel contábil, formação e base didática têm o mesmo número de versão. Os caminhos canônicos da entrega estão no [catálogo](../../ENTREGA_FINAL/catalogo.json).
 
-## Entrega vigente: v15.1
+## Entrega vigente: base v15.2 sobre o painel e a formação v15.1
+
+| Pasta | Conteúdo |
+|---|---|
+| `didatico_v15_2_20261026` | Base v15.2: revisões conhecidas na formação, marcas, configuração, trava de igualdade com a v15.1, Gretl com o calendário civil, comparações, período desde 2012, poucas observações, planilha e selo. [LEIA_ME](didatico_v15_2_20261026/LEIA_ME.md) |
+| `estimacao_v15_2_20261026` | Estimação da base v15.2, com as amostras `desde_2012` e `sem_revisao_conhecida_nao_usada`. [LEIA_ME](estimacao_v15_2_20261026/LEIA_ME.md) |
+| `auditoria_independente_v15_1_20261026` | Auditoria independente da v15.1, com os arquivos de evidência. [Relatório](auditoria_independente_v15_1_20261026/RELATORIO_AUDITORIA_V15_1.md) |
+
+### Painel e formação v15.1 (vigentes) e base v15.1 (preservada)
 
 A v15.1 responde à auditoria independente da v15 e parte dos produtos da v15, sem editá-los. O que mudou, por ponto da auditoria, está no [LEIA_ME da base v15.1](../exports/mestrado_didatico_v15_1_20261026/LEIA_ME_BASE_DIDATICA_V15_1.md).
 

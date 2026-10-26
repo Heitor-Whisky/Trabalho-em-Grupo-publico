@@ -1,8 +1,17 @@
 # Pendências e decisões abertas
 
-Lista vigente do que falta depois da v15.1, entregue em 26/10/2026 no lugar da v15. Cada item sai daqui quando é resolvido; o
+Lista vigente do que falta depois da v15.2, entregue em 26/10/2026 sobre o painel e a formação da v15.1. Cada item sai daqui quando é resolvido; o
 registro do que foi feito fica nos commits e nos LEIA_ME das entregas. A entrega vigente é a
-[v15.1](../../ENTREGA_FINAL/ATUAL/LEIA_ME.md).
+[v15.2](../../ENTREGA_FINAL/ATUAL/LEIA_ME.md).
+
+## 0a. Feito na v15.2 (resposta à auditoria independente da v15.1)
+
+- **Revisões contábeis:** convenção do primeiro divulgado descrita e medida; os 226 pares da auditoria classificados (todos escolha
+  metodológica); marca `revisao_conhecida_nao_usada` (347 linhas) e cenário `sem_revisao_conhecida_nao_usada`.
+- **Gretl:** calendário civil preservado (2011T4 vazio), conferido no Gretl.
+- **Período e cobertura:** período desde 2012 recomendado, com o impacto medido; companhias com poucas observações classificadas.
+- **Decisões propostas ao pesquisador:** adotar o período desde 2012 como principal; manter (recomendado) ou trocar a convenção do
+  primeiro divulgado pela última versão disponível em cada formação (exigiria mudar a regra dos trimestres aceitos e refazer a rodada).
 
 ## 0. Feito na v15.1 (resposta à auditoria independente da v15)
 
@@ -13,7 +22,7 @@ registro do que foi feito fica nos commits e nos LEIA_ME das entregas. A entrega
   estrito da auditoria, sem exclusão de linha.
 - **Rastreabilidade, manifesto, colunas novas e cobertura:** conferidos e descritos no
   [LEIA_ME da base v15.1](../../data/exports/mestrado_didatico_v15_1_20261026/LEIA_ME_BASE_DIDATICA_V15_1.md).
-- **Aberto:** uma auditoria independente da v15.1 ainda não foi feita.
+- A auditoria independente da v15.1 foi feita em 26/10/2026; a v15.2 responde a ela.
 
 ## 1. Feito na v15
 

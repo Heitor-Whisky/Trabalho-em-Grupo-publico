@@ -57,6 +57,10 @@ Optional keys of v11.4 (data-quality marks; the main sample does not change), ab
 - quality_gate: true or {"require": true}: runs marketdata.validation.research_gate on the delivery (qualidade/), with the panel of
   inputs.scale_panel; with require, a failing check stops the delivery before it is published.
 
+Optional key of v15.2, absent by default: dictionary_overrides ({variable: {field: text}}) replaces fields (definition, formula,
+unit, limitation) of a dictionary entry already defined, by the program or the configuration, instead of adding a second entry for
+the same variable; an override of an undefined variable or field fails.
+
 Optional key of v12.1, absent by default: maturity_predecessors (list of {company_id, predecessor}): with maturity_basis
 formation_eligible (other maturity rules ignore it), a successor's row also counts its predecessor issuer's earlier formation-eligible dates (issuer identity, D1);
 the rows that mature only that way carry maturity_via_predecessor (the scenario without them is the same configuration without the key).
@@ -1473,6 +1477,16 @@ def execute(config_path):
         for c in list(sample.columns)+[c for c in gretl_aliases if c in sample]:
             entry=None if c in defined else suffix_dictionary_entry(c,defined)
             if entry:dictionary.append(entry);defined.add(c)
+    overrides=cfg.get('dictionary_overrides') or {}  # v15.2: replace fields of an entry already defined
+    if overrides:
+        entries={item['variable']:item for item in dictionary}
+        missing=sorted(set(overrides)-set(entries))
+        if missing:raise ValueError(f'dictionary_overrides of undefined variables: {missing}')
+        for variable,fields in overrides.items():
+            unknown=sorted(set(fields)-{'definition','formula','unit','limitation'})
+            if unknown:raise ValueError(f'dictionary_overrides of {variable}: unknown fields {unknown}')
+            for item in dictionary:
+                if item['variable']==variable:item.update(fields)
     aliases=gretl_aliases
     for item in dictionary:item['gretl_name']=aliases.get(item['variable'],'')
     save('dicionario',pd.DataFrame(dictionary))

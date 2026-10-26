@@ -412,6 +412,24 @@ def test_dictionary_fixes_keep_the_original_unit_and_describe_company_flags_behi
     assert set(old) == set(new) and all(old[k].equals(new[k]) for k in old if k != "dicionario")
 
 
+def test_dictionary_overrides_replace_fields_of_a_defined_entry_without_a_second_entry(formation):
+    """v15.2: dictionary_overrides replaces fields of an entry the program defines (signal_period_id); one entry per variable, the other
+    tables identical; an undefined variable or an unknown field fails."""
+    plain = preparation_config(formation, "formacao", output="base_ovr_sem")
+    estimation_preparation.execute(plain)
+    keyed = preparation_config(formation, "formacao", output="base_ovr_com",
+                               dictionary_overrides={"signal_period_id": {"limitation": "Trimestre sem observação fica como lacuna"}})
+    estimation_preparation.execute(keyed)
+    old, new = tables(formation / "base_ovr_sem"), tables(formation / "base_ovr_com")
+    row = new["dicionario"].filter(pl.col("variable") == "signal_period_id")
+    assert row.height == 1 and row["limitation"].item() == "Trimestre sem observação fica como lacuna"
+    assert row["definition"].item() == old["dicionario"].filter(pl.col("variable") == "signal_period_id")["definition"].item()
+    assert set(old) == set(new) and all(old[k].equals(new[k]) for k in old if k != "dicionario")
+    for i, bad in enumerate(({"nao_existe": {"limitation": "x"}}, {"signal_period_id": {"gretl_name": "x"}})):
+        with pytest.raises(ValueError):
+            estimation_preparation.execute(preparation_config(formation, "formacao", output=f"base_ovr_erro_{i}", dictionary_overrides=bad))
+
+
 def test_v11_4_quality_keys_add_columns_scenarios_and_rows_without_changing_the_sample(formation):
     """v11.4: quality flags, the delisting scenario, the CSV policy, dictionary_complete and the quality gate leave the main sample and
     every old column as they were; only new columns, dictionary rows, scenario lines and files appear."""
