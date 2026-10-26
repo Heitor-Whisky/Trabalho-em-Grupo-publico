@@ -25,6 +25,10 @@ registro do que foi feito fica nos commits e nos LEIA_ME das entregas. A entrega
   (275 das 494 somas mistas do PIT), lido pela preparação da base; 24 formações voltam, com a marca `escopo_equivalente_b3` e o cenário
   `sem_escopo_equivalente_b3`. O FCO TTM da TIM de 31/03/2024 passa (trimestres consolidados iguais aos individuais). Achado à parte, sem
   tratamento: a TIM de 31/03/2026 usa um trimestre individual de documento que tem o consolidado (fica D).
+- **Variantes de limiar da formação v15** (3 e 10 pp): faltavam (a estimação pulava a variante ausente); geradas por
+  [gerar_variantes_v15.py](../../data/audits/formacao_v15_20261024/gerar_variantes_v15.py) e estimadas.
+- **Limpeza de 25/10/2026:** a área de rodadas (28,7 GB) e o material da v14.1 que a v15 não lê (2,38 GB, na área de espera
+  `C:\motor_execucoes\limpeza_20261025`, a apagar com a confirmação do pesquisador).
 - **Cenário dos critérios anteriores e seletor de amostra da interface:** retirados. A amostra principal do trabalho é a base v15; a
   v14.1 e o cenário conjunto ficam preservados ([histórico](../../ENTREGA_FINAL/HISTORICO/LEIA_ME.md)).
 

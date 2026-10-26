@@ -95,8 +95,9 @@ Estatística t, retorno de 3 meses, winsorização 1/99, amostra completa (v14.1
 | ln valor de mercado | mercado | −1,46 → −2,00 | −2,15 → −2,55 | −4,93 → −5,50 |
 
 - **Sinais:** nenhum sinal se inverte numa regressora com t significativo.
+- **Variantes de limiar:** a formação com o limiar de divergência das correções de evento de 3 e de 10 pp, no lugar de 5 pp ([gerar_variantes_v15.py](../../audits/formacao_v15_20261024/gerar_variantes_v15.py)), entra na estimação como `limiar_3pp` e `limiar_10pp`, como na v14.1.
 - **Comparação nas mesmas observações:** [v15_mesma_amostra](../../audits/estimacao_v15_20261025/v15_mesma_amostra/resumo.json).
-- **Fora da amostra:** nenhum modelo bate a média histórica de forma relevante. O R² fora da amostra máximo é +0,005 em 2.016 especificações; na v14.1 era +0,006 em 1.980.
+- **Fora da amostra:** nenhum modelo bate a média histórica de forma relevante. O R² fora da amostra máximo é +0,005 em 2.088 especificações, com as variantes de limiar; na v14.1 era +0,006 em 1.980.
 
 ## Recontagem das lacunas internas
 
@@ -153,7 +154,7 @@ As três camadas da auditoria que motivou o plano v15, recontadas na v14.1 e na 
 
 ## Como rodar (da raiz, ambiente P314, `MKL_THREADING_LAYER=sequential`)
 
-Painel contábil: `sh data/audits/v15_20261024/rodar_v15.sh`, depois `copiar_para_o_projeto.py`, `comparar_v15_v14_1.py pit icpc09`, `escala/explicar_escala_v15.py` (sobre uma tentativa do release), `painel/gerar_config_release_v15.py` e `python -m marketdata release-panel data/audits/v15_20261024/painel/release_panel_v15.json`. Formação: `python data/audits/formacao_v15_20261024/preparar_formacao_v15.py` e `python -m marketdata formation data/audits/formacao_v15_20261024/formacao_v15.json`. Base, estimação, Gretl e planilha:
+Painel contábil: `sh data/audits/v15_20261024/rodar_v15.sh`, depois `copiar_para_o_projeto.py`, `comparar_v15_v14_1.py pit icpc09`, `escala/explicar_escala_v15.py` (sobre uma tentativa do release), `painel/gerar_config_release_v15.py` e `python -m marketdata release-panel data/audits/v15_20261024/painel/release_panel_v15.json`. Formação: `python data/audits/formacao_v15_20261024/preparar_formacao_v15.py` e `python -m marketdata formation data/audits/formacao_v15_20261024/formacao_v15.json` e as variantes de limiar de 3 e 10 pp da estimação, `python data/audits/formacao_v15_20261024/gerar_variantes_v15.py` (a formação recusa pasta de saída existente; a preparação da base também). Base, estimação, Gretl e planilha:
 
 ```
 sh data/audits/didatico_v15_20261025/rodar_base_v15.sh
