@@ -1,8 +1,19 @@
 # Pendências e decisões abertas
 
-Lista vigente do que falta depois da v15.2, entregue em 26/10/2026 sobre o painel e a formação da v15.1. Cada item sai daqui quando é resolvido; o
+Lista vigente do que falta depois da v15.3, entregue em 27/10/2026 sobre o painel da v15.1 e a formação v15.3 (a da v15.1 com só o
+valor de mercado trocado). Cada item sai daqui quando é resolvido; o
 registro do que foi feito fica nos commits e nos LEIA_ME das entregas. A entrega vigente é a
-[v15.2](../../ENTREGA_FINAL/ATUAL/LEIA_ME.md).
+[v15.3](../../ENTREGA_FINAL/ATUAL/LEIA_ME.md).
+
+## 0b. Feito na v15.3 (resposta à auditoria da base v15.2, de 27/10/2026)
+
+- **Escala do valor de mercado:** 8 linhas de 6 companhias com o valor de mercado cerca de 1000 vezes abaixo (ou 100 vezes acima)
+  corrigidas na [capitalização v15.3](../../data/research/ff3_capitalizacao_v15_3_20261027/LEIA_ME.md) (127 meses de 11 companhias);
+  mudam também o `bm_winsor` e o `bm_winsor_w25` das 5 datas afetadas. Checagem nova `escala_valor_mercado` no portão de qualidade.
+- **Inferência:** t agrupado por data e por companhia e data (Cameron, Gelbach e Miller) no MQO com efeito de data e nos efeitos fixos;
+  o t por companhia de antes não muda. Com o agrupamento duplo, 227 dos 861 coeficientes significativos a 5% deixam de ser.
+- **Decisão proposta ao pesquisador:** relatar o t duplo como principal, mantendo o t por companhia para comparar com as versões
+  anteriores. Continuam abertas as duas da v15.2 (período desde 2012; convenção do primeiro divulgado).
 
 ## 0a. Feito na v15.2 (resposta à auditoria independente da v15.1)
 
