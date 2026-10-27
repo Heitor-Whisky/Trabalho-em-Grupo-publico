@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 import polars as pl
 
-from marketdata.validation.research_gate import FAIL, OK, ALERT, documented, run, scale_rows
+from marketdata.validation.research_gate import FAIL, OK, ALERT, documented, market_value_scale_breaks, run, scale_rows
 
 FEATURES = [{"name": "roa_pct", "source": "net_income", "denominator": "assets_average", "transform": "ratio_percent"},
             {"name": "ln_assets", "source": "assets", "transform": "log_positive"}]
@@ -98,6 +98,20 @@ def test_scale_rows_and_scale_in_the_base(tmp_path):
     result = run(base=_delivery(tmp_path), panel=folder)
     assert _situations(result, "painel")["escala_suspeita"] == ALERT
     assert _situations(result)["escala_na_base"] == FAIL  # base row A 2020-03-31 is the suspected one
+
+
+def test_market_value_scale_break_between_neighbor_formations(tmp_path):
+    b = _base().assign(estimation_id=lambda f: f.company_id + "|" + f.signal_period, market_value=[1.0e9, 1.0e9 * 0.98, 5.0e8, 5.0e8 * 1.03])
+    assert market_value_scale_breaks(b).height == 0  # the changes follow the return of the window
+    (tmp_path / "limpa").mkdir(); (tmp_path / "quebra").mkdir()
+    assert _situations(run(base=_delivery(tmp_path / "limpa", base=b)))["escala_valor_mercado"] == OK
+    b.loc[0, "market_value"] = 1.0e6  # shares read in thousands in the first formation of A
+    rows = market_value_scale_breaks(b)
+    assert rows.select("estimation_id", "power_of_ten").rows() == [("A|2020Q2", 3)]
+    b.loc[3, "market_value"] = 5.0e8 * 1.03 * 100  # B 100 times above, beyond its return of 3%
+    result = run(base=_delivery(tmp_path / "quebra", base=b))
+    check = [c for c in result["checagens"]["base"] if c["checagem"] == "escala_valor_mercado"][0]
+    assert check["situacao"] == ALERT and check["quebras"] == 2 and check["linhas"] == ["A|2020Q2", "B|2020Q4"]
 
 
 def test_third_source_compounds_the_window(tmp_path):

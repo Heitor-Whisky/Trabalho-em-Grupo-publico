@@ -12,6 +12,10 @@ Base (folder of prepare-estimation, with config_used.json):
 - contagens: summary.json matches the base;
 - dicionario_gretl (falha) and dicionario_base (alerta): every exported column documented (entry or suffix rule);
 - escala_na_base (with the panel): no base row among the panel rows with a suspected scale error (see below);
+- escala_valor_mercado (alerta; v15.3): no market value of neighbor formations of a company (3 months apart) changing by about 100 or
+  1000 times beyond the return of the window between them (|Δln ME − ln(1 + r) − k·ln 10| < ``MV_SCALE_TOL``, |k| >= 2): the share
+  quantity of the documental capitalization read in thousands, or 100 times off (the 8 rows of the v15.2 audit). A break does not say
+  which side is wrong, so it is an alert with the pairs in a table, never a row mark;
 - fontes_retorno: how many returns are confirmed by a second source (column return_cross_check) and, optionally, by the daily
   returns of the Fama-French project (third source).
 Panel (folder of release-panel):
@@ -37,6 +41,7 @@ from marketdata.utils.dates import date_expr
 
 OK, ALERT, FAIL = "ok", "alerta", "falha"
 SCALE_RATIO = 200.0
+MV_SCALE_TOL, MV_SCALE_MIN_POWER = 0.2, 2
 SUFFIXES = ("_available_from", "_known_at_signal", "_cutoff_mark", "_routes", "_mixed_scope", "_components_consistent", "_admissible")
 PREFIXES = ("source_entry_", "source_exit_")
 SINGLE_SOURCE = ("somente_b3", "somente_yahoo", "sem_comparacao_b3_quebra")
@@ -71,6 +76,27 @@ def scale_rows(panel: pl.DataFrame, ratio: float = SCALE_RATIO) -> pl.DataFrame:
     p = p.with_columns(pl.col("assets").median().over("company_id").alias("company_median_assets"))
     p = p.with_columns((pl.col("assets") / pl.col("company_median_assets")).alias("ratio_to_median"))
     return p.filter((pl.col("ratio_to_median") > ratio) | (pl.col("ratio_to_median") < 1 / ratio)).sort("company_id", "reference_date")
+
+
+def market_value_scale_breaks(base: pd.DataFrame, tolerance: float = MV_SCALE_TOL, minimum_power: int = MV_SCALE_MIN_POWER) -> pl.DataFrame:
+    """Neighbor formations of a company (3 months apart) whose market value changes by about 10^k, |k| >= ``minimum_power``, beyond the
+    return of the window between them (return_future_pct of the earlier row): residual ln(ME_t / ME_t-1) − ln(1 + r_t-1 / 100)."""
+    cols = ["company_id", "formation_date", "market_value", "return_future_pct"] + [c for c in ["estimation_id", "name"] if c in base.columns]
+    b = base[cols].assign(formation_date=_date(base.formation_date)).sort_values(["company_id", "formation_date"])
+    g = b.groupby("company_id")
+    previous = pd.DataFrame({"previous_formation_date": g.formation_date.shift(), "previous_market_value": g.market_value.shift(),
+                             "previous_return_pct": g.return_future_pct.shift()})
+    b = pd.concat([b, previous], axis=1)
+    months = lambda d: d.dt.year * 12 + d.dt.month
+    neighbor = (months(b.formation_date) - months(b.previous_formation_date)) == 3
+    mv, prev = pd.to_numeric(b.market_value, errors="coerce"), pd.to_numeric(b.previous_market_value, errors="coerce")
+    residual = np.log(mv.where(mv > 0) / prev.where(prev > 0)) - np.log1p(pd.to_numeric(b.previous_return_pct, errors="coerce") / 100)
+    b["residual_ln"] = residual.where(neighbor)
+    b["power_of_ten"] = np.round(b.residual_ln / np.log(10))
+    hit = (b.power_of_ten.abs() >= minimum_power) & ((b.residual_ln - b.power_of_ten * np.log(10)).abs() < tolerance)
+    out = b[hit].assign(power_of_ten=lambda f: f.power_of_ten.astype("int64"), formation_date=lambda f: f.formation_date.dt.date,
+                        previous_formation_date=lambda f: f.previous_formation_date.dt.date)
+    return pl.from_pandas(out.reset_index(drop=True))
 
 
 def scale_transitions(accounts: Path) -> pl.DataFrame:
@@ -232,6 +258,14 @@ def base_checks(folder: Path, panel: Optional[pl.DataFrame] = None, ff3_daily: O
                           f"Nenhuma linha da base entre as do painel com ativo mais de {SCALE_RATIO:g} vezes acima ou abaixo da mediana da companhia",
                           linhas_suspeitas_no_painel=suspicious.height, empresas_suspeitas=suspicious["company_id"].n_unique(),
                           linhas_suspeitas_na_base=inside.height, empresas_suspeitas_presentes_na_base=int(base.loc[companies, "company_id"].nunique())))
+    if {"market_value", "return_future_pct", "formation_date"} <= set(base.columns):
+        breaks = market_value_scale_breaks(base)
+        tables["escala_valor_mercado"] = breaks
+        out.append(_check("escala_valor_mercado", ALERT if breaks.height else OK,
+                          "Nenhum valor de mercado de formações vizinhas da companhia muda cerca de 100 ou 1000 vezes além do retorno da janela entre elas "
+                          "(quantidade de ações em milhares ou fora de escala; a quebra não diz qual lado está errado)",
+                          quebras=breaks.height, empresas=breaks["company_id"].n_unique() if breaks.height else 0,
+                          linhas=breaks["estimation_id"].to_list() if "estimation_id" in breaks.columns else []))
     check, table = return_sources(base, ff3_daily)
     out.append(check)
     if table is not None:

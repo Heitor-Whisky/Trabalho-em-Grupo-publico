@@ -1,0 +1,266 @@
+{
+  "origem": {
+    "data/research/ff3_capitalizacao_v15_20261024/capitalizacao_documental_contemporanea.parquet": "5475e41615e5babb3d99c21713fefd61a7b79e90f5164a76d7c1061291321837"
+  },
+  "base_conferida": {
+    "data/exports/mestrado_didatico_v15_2_20261026/base_principal.parquet": "a8661df0567105de3f3f467152ce16fefc7f74809c6c6bb269dcad0c3e3e4c3e"
+  },
+  "receita": "regra 1 da v12.3: git show 2b2b7c3:data/research/ff3_capitalizacao_v12_3_20261018/corrigir.py",
+  "linhas_alteradas": 127,
+  "companhias": 11,
+  "colunas_alteradas": [
+    "q_ON",
+    "me_ON",
+    "me_documental"
+  ],
+  "quebras": [
+    {
+      "company_id": "BR_CVM_009083",
+      "classe": "ON",
+      "quebra": "2015-05",
+      "k": 3,
+      "regra": "nivel_ate_a_quebra",
+      "primeiro_mes": "2010-08",
+      "ultimo_mes": "2015-04",
+      "volta": null,
+      "meses": 57
+    },
+    {
+      "company_id": "BR_CVM_024953",
+      "classe": "ON",
+      "quebra": "2021-05",
+      "k": 3,
+      "regra": "nivel_ate_a_quebra",
+      "primeiro_mes": "2020-07",
+      "ultimo_mes": "2021-04",
+      "volta": null,
+      "meses": 10
+    },
+    {
+      "company_id": "BR_CVM_025038",
+      "classe": "ON",
+      "quebra": "2021-05",
+      "k": 3,
+      "regra": "nivel_ate_a_quebra",
+      "primeiro_mes": "2020-08",
+      "ultimo_mes": "2021-04",
+      "volta": null,
+      "meses": 9
+    },
+    {
+      "company_id": "BR_CVM_025046",
+      "classe": "ON",
+      "quebra": "2021-05",
+      "k": 3,
+      "regra": "nivel_ate_a_quebra",
+      "primeiro_mes": "2020-11",
+      "ultimo_mes": "2021-04",
+      "volta": null,
+      "meses": 6
+    },
+    {
+      "company_id": "BR_CVM_025089",
+      "classe": "ON",
+      "quebra": "2021-03",
+      "k": 3,
+      "regra": "nivel_ate_a_quebra",
+      "primeiro_mes": "2020-09",
+      "ultimo_mes": "2021-02",
+      "volta": null,
+      "meses": 6
+    },
+    {
+      "company_id": "BR_CVM_025259",
+      "classe": "ON",
+      "quebra": "2021-05",
+      "k": 3,
+      "regra": "nivel_ate_a_quebra",
+      "primeiro_mes": "2020-11",
+      "ultimo_mes": "2021-04",
+      "volta": null,
+      "meses": 6
+    },
+    {
+      "company_id": "BR_CVM_025330",
+      "classe": "ON",
+      "quebra": "2022-05",
+      "k": 3,
+      "regra": "nivel_ate_a_quebra",
+      "primeiro_mes": "2021-05",
+      "ultimo_mes": "2022-04",
+      "volta": null,
+      "meses": 12
+    },
+    {
+      "company_id": "BR_CVM_025372",
+      "classe": "ON",
+      "quebra": "2021-05",
+      "k": 3,
+      "regra": "nivel_ate_a_quebra",
+      "primeiro_mes": "2021-03",
+      "ultimo_mes": "2021-04",
+      "volta": null,
+      "meses": 2
+    },
+    {
+      "company_id": "BR_CVM_025895",
+      "classe": "ON",
+      "quebra": "2022-02",
+      "k": 3,
+      "regra": "nivel_ate_a_quebra",
+      "primeiro_mes": "2021-07",
+      "ultimo_mes": "2022-01",
+      "volta": null,
+      "meses": 7
+    },
+    {
+      "company_id": "BR_CVM_026000",
+      "classe": "ON",
+      "quebra": "2022-05",
+      "k": 3,
+      "regra": "nivel_ate_a_quebra",
+      "primeiro_mes": "2021-11",
+      "ultimo_mes": "2022-04",
+      "volta": null,
+      "meses": 6
+    },
+    {
+      "company_id": "BR_CVM_027707",
+      "classe": "ON",
+      "quebra": "2025-11",
+      "k": 2,
+      "regra": "salto_e_volta",
+      "primeiro_mes": "2025-11",
+      "ultimo_mes": "2026-04",
+      "volta": "2026-05",
+      "meses": 6
+    }
+  ],
+  "quebras_sem_correcao": [
+    {
+      "company_id": "BR_CVM_014311",
+      "classe": "PNC",
+      "ano_mes": "2026-05",
+      "k": -3,
+      "q_antes": 1000.0,
+      "q_depois": 1.0
+    }
+  ],
+  "linhas_da_base_v15_2_alcancadas": [
+    "BR_CVM_024953|2021Q1",
+    "BR_CVM_025038|2021Q1",
+    "BR_CVM_025046|2021Q1",
+    "BR_CVM_025330|2021Q4",
+    "BR_CVM_025330|2022Q1",
+    "BR_CVM_026000|2022Q1",
+    "BR_CVM_027707|2025Q4",
+    "BR_CVM_027707|2026Q1"
+  ],
+  "candidatos_sem_quebra_exata": [
+    {
+      "company_id": "BR_CVM_025046",
+      "de": "2020-08",
+      "ate": "2020-08",
+      "meses": 1,
+      "k": [
+        -3
+      ]
+    },
+    {
+      "company_id": "BR_CVM_025291",
+      "de": "2020-11",
+      "ate": "2021-02",
+      "meses": 4,
+      "k": [
+        -3,
+        -2
+      ]
+    },
+    {
+      "company_id": "BR_CVM_025330",
+      "de": "2021-04",
+      "ate": "2021-04",
+      "meses": 1,
+      "k": [
+        -2
+      ]
+    },
+    {
+      "company_id": "BR_CVM_025461",
+      "de": "2021-02",
+      "ate": "2021-02",
+      "meses": 1,
+      "k": [
+        -3
+      ]
+    },
+    {
+      "company_id": "BR_CVM_025526",
+      "de": "2021-02",
+      "ate": "2021-02",
+      "meses": 1,
+      "k": [
+        -3
+      ]
+    },
+    {
+      "company_id": "BR_CVM_025712",
+      "de": "2021-04",
+      "ate": "2021-04",
+      "meses": 1,
+      "k": [
+        -3
+      ]
+    },
+    {
+      "company_id": "BR_CVM_025720",
+      "de": "2025-11",
+      "ate": "2025-12",
+      "meses": 2,
+      "k": [
+        -3
+      ]
+    },
+    {
+      "company_id": "BR_CVM_025836",
+      "de": "2021-05",
+      "ate": "2021-10",
+      "meses": 6,
+      "k": [
+        -3,
+        -2
+      ]
+    },
+    {
+      "company_id": "BR_CVM_026123",
+      "de": "2021-08",
+      "ate": "2021-08",
+      "meses": 1,
+      "k": [
+        -3
+      ]
+    },
+    {
+      "company_id": "BR_CVM_027910",
+      "de": "2025-11",
+      "ate": "2025-12",
+      "meses": 2,
+      "k": [
+        -3
+      ]
+    }
+  ],
+  "notas": [
+    "Allied (BR_CVM_025330) 2021-04: a DFP 2020 (100570) também é de escala indeterminada (874.089), mas a quantidade cai 9,66 vezes para o nível corrigido em 2021-05, com evento registrado pelo FF3; o mês fica como está (não é mês de formação).",
+    "D1000 (BR_CVM_025046) 2020-08 a 2020-10: o ITR 2T20 (96362, 676.666) é de escala indeterminada, mas a quantidade cai 13,4 vezes para o nível corrigido em 2020-11; os meses ficam como estão (a base v15.2 não tem linha da D1000 antes de 2021T1).",
+    "Copel (BR_CVM_014311) PNC 2026-04: 1.000 ações na DFP 2025 contra 1 no FRE seguinte (ação de classe especial); a quebra é para baixo e não é corrigida (regra 3). Efeito de R$ 15.885 num valor de mercado de R$ 47 bilhões (3e-7 em ln).",
+    "Ficam sem correção os meses de escala indeterminada (sem_fre_para_comparar) cujo valor difere do mktcap_serie_v2 por 100 ou 1000 vezes sem quebra exata no primeiro FRE (a listagem trouxe ações novas): listados em candidatos_sem_quebra_exata; nenhum é linha da base v15.2.",
+    "O mktcap_serie_v2 não decide os casos (concorda com o erro na 009083 de 2010 a 2014); é só um diagnóstico."
+  ],
+  "code_sha256": "2d334394639b87d9993e35de263646b96681162522f01ac45dbd66e90b791c5b",
+  "saida_sha256": {
+    "capitalizacao_documental_contemporanea.parquet": "56d2f818cc50670c44158f9b601bac96c8b97ab6a39013751e2008aaff3cba81",
+    "correcoes_capitalizacao_v15_3.csv": "b5db3aa7edfe80fc9c7c7a3f3ea3450b74599b7e5b2a13179430ab2f6d3f520c"
+  },
+  "nota": "conteúdo reproduzível; os bytes do parquet mudam a cada gravação (a conferência de uma nova execução é pelo conteúdo)"
+}
