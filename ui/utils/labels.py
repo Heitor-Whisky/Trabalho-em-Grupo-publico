@@ -14,7 +14,7 @@ SAMPLES = {"completa": "amostra completa", "desde_2012": "desde 2012, sem as for
            "sem_revisao_conhecida_nao_usada": "sem as linhas com revisão contábil já conhecida e não usada (v15.2)", "sem_novas_v11": "sem as empresas novas da v11", "sem_novas_v12": "sem as empresas novas da v12",
            "sem_sinal_mercado_ajustado": "sem os sinais de mercado ajustados (v12.2)", "sem_capitalizacao_pos_documento": "sem capitalização posterior ao documento (v12.2)",
            "sem_preco_abaixo_1": "sem papéis abaixo de R$ 1 (v12.3)", "sem_direitos_economicos": "sem as ON pela razão de direitos econômicos (v12.3)",
-           "sem_capitalizacao_corrigida": "sem as quantidades corrigidas (v12.3)",
+           "sem_capitalizacao_corrigida": "sem as quantidades corrigidas (v12.3 e escala da v15.3)",
            "sem_preco_bruto_abaixo_1": "sem papéis com fechamento bruto da COTAHIST abaixo de R$ 1 (v12.4)",
            "sem_liquidez_flexivel": "sem os papéis do nível flexível da liquidez (regra da v13; v14)",
            "sem_historico_curto": "sem papéis com menos de um ano de listagem (v14)",

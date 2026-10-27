@@ -2,7 +2,15 @@
 
 Cada pasta registra uma etapa de uma versão: configurações, rodadas, travas e decisões. Painel contábil, formação e base didática têm o mesmo número de versão. Os caminhos canônicos da entrega estão no [catálogo](../../ENTREGA_FINAL/catalogo.json).
 
-## Entrega vigente: base v15.2 sobre o painel e a formação v15.1
+## Entrega vigente: base v15.3 sobre o painel v15.1 e a formação v15.3
+
+| Pasta | Conteúdo |
+|---|---|
+| `formacao_v15_3_20261027` | Formação v15.3: o painel da formação v15.1 com o valor de mercado lido da capitalização v15.3, com travas (`formacao_v15_3.py`, `resultado/manifest.json`; o Parquet só existe no Windows). [LEIA_ME](formacao_v15_3_20261027/LEIA_ME.md) |
+| `didatico_v15_3_20261027` | Base v15.3: marcas, configuração, trava contra a v15.2 (só a escala de 8 linhas e o B/M winsorizado das 5 datas afetadas), Gretl com a conferência da escala, comparação dos resultados e dos agrupamentos, planilha e selo. [LEIA_ME](didatico_v15_3_20261027/LEIA_ME.md) |
+| `estimacao_v15_3_20261027` | Estimação da base v15.3, com o t agrupado por data e por companhia e data. [LEIA_ME](estimacao_v15_3_20261027/LEIA_ME.md) |
+
+### Base v15.2 (preservada)
 
 | Pasta | Conteúdo |
 |---|---|
