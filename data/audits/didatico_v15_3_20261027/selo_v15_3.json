@@ -1,0 +1,42 @@
+{
+  "base_saidas": {
+    "conferidos": 72,
+    "divergentes": [],
+    "ausentes": []
+  },
+  "base_insumos": {
+    "conferidos": 34,
+    "divergentes": [],
+    "ausentes": []
+  },
+  "formacao_v15_3_saida": {
+    "conferidos": 1,
+    "divergentes": [],
+    "ausentes": []
+  },
+  "formacao_v15_3_origens": {
+    "conferidos": 4,
+    "divergentes": [],
+    "ausentes": []
+  },
+  "capitalizacao_v15_3_saidas": {
+    "conferidos": 2,
+    "divergentes": [],
+    "ausentes": []
+  },
+  "capitalizacao_v15_3_origem": {
+    "conferidos": 1,
+    "divergentes": [],
+    "ausentes": []
+  },
+  "painel_v15_1": {
+    "conferidos": 17,
+    "divergentes": [],
+    "ausentes": []
+  },
+  "tudo_conferido": true,
+  "base_fora_do_manifesto": {
+    "abrir_no_gretl.inp": "ecd6d9567aff971ebdf99d9853f146d606000ce780c6179c132de61146324a0f",
+    "calendario_gretl.csv": "55bf162406e3bd09e9143c040c8fc71f99dd014d9b1036d63356e94292c9ee65"
+  }
+}

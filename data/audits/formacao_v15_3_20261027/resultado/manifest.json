@@ -1,0 +1,337 @@
+{
+  "origem": {
+    "data/audits/formacao_v15_1_20261026/resultado/painel_formacao.parquet": "563f724bfbd32dd3634a28f01d541e9eb6f9b431d56703afaae9e75efb478102",
+    "data/research/ff3_capitalizacao_v15_20261024/capitalizacao_documental_contemporanea.parquet": "5475e41615e5babb3d99c21713fefd61a7b79e90f5164a76d7c1061291321837",
+    "data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet": "56d2f818cc50670c44158f9b601bac96c8b97ab6a39013751e2008aaff3cba81",
+    "data/research/ff3_capitalizacao_v15_3_20261027/correcoes_capitalizacao_v15_3.csv": "b5db3aa7edfe80fc9c7c7a3f3ea3450b74599b7e5b2a13179430ab2f6d3f520c"
+  },
+  "linhas": 18618,
+  "linhas_alteradas": 39,
+  "companhias_alteradas": 11,
+  "alteradas": [
+    {
+      "company_id": "BR_CVM_009083",
+      "formation_date": "2011-06-30",
+      "market_value_antes": 25294.08034,
+      "market_value_date": "2011-06-30",
+      "market_value_depois": 25294080.34,
+      "k": -3
+    },
+    {
+      "company_id": "BR_CVM_009083",
+      "formation_date": "2011-09-30",
+      "market_value_antes": 33107.435,
+      "market_value_date": "2011-09-30",
+      "market_value_depois": 33107434.999999996,
+      "k": -3
+    },
+    {
+      "company_id": "BR_CVM_009083",
+      "formation_date": "2011-12-31",
+      "market_value_antes": 29796.691499999997,
+      "market_value_date": "2011-12-29",
+      "market_value_depois": 29796691.499999996,
+      "k": -3
+    },
+    {
+      "company_id": "BR_CVM_009083",
+      "formation_date": "2012-03-31",
+      "market_value_antes": 23175.2045,
+      "market_value_date": "2012-03-30",
+      "market_value_depois": 23175204.5,
+      "k": -3
+    },
+    {
+      "company_id": "BR_CVM_009083",
+      "formation_date": "2012-06-30",
+      "market_value_antes": 20129.320480000002,
+      "market_value_date": "2012-06-29",
+      "market_value_depois": 20129320.48,
+      "k": -3
+    },
+    {
+      "company_id": "BR_CVM_009083",
+      "formation_date": "2012-09-30",
+      "market_value_antes": 16553.7175,
+      "market_value_date": "2012-09-28",
+      "market_value_depois": 16553717.499999998,
+      "k": -3
+    },
+    {
+      "company_id": "BR_CVM_009083",
+      "formation_date": "2012-12-31",
+      "market_value_antes": 31120.9889,
+      "market_value_date": "2012-12-28",
+      "market_value_depois": 31120988.9,
+      "k": -3
+    },
+    {
+      "company_id": "BR_CVM_009083",
+      "formation_date": "2013-03-31",
+      "market_value_antes": 31120.9889,
+      "market_value_date": "2013-03-28",
+      "market_value_depois": 31120988.9,
+      "k": -3
+    },
+    {
+      "company_id": "BR_CVM_009083",
+      "formation_date": "2013-06-30",
+      "market_value_antes": 46350.409,
+      "market_value_date": "2013-06-28",
+      "market_value_depois": 46350409.0,
+      "k": -3
+    },
+    {
+      "company_id": "BR_CVM_009083",
+      "formation_date": "2013-09-30",
+      "market_value_antes": 49727.36737,
+      "market_value_date": "2013-09-30",
+      "market_value_depois": 49727367.37,
+      "k": -3
+    },
+    {
+      "company_id": "BR_CVM_009083",
+      "formation_date": "2013-12-31",
+      "market_value_antes": 49661.1525,
+      "market_value_date": "2013-12-30",
+      "market_value_depois": 49661152.5,
+      "k": -3
+    },
+    {
+      "company_id": "BR_CVM_009083",
+      "formation_date": "2014-03-31",
+      "market_value_antes": 49661.1525,
+      "market_value_date": "2014-03-31",
+      "market_value_depois": 49661152.5,
+      "k": -3
+    },
+    {
+      "company_id": "BR_CVM_009083",
+      "formation_date": "2014-06-30",
+      "market_value_antes": 36418.178499999995,
+      "market_value_date": "2014-06-30",
+      "market_value_depois": 36418178.49999999,
+      "k": -3
+    },
+    {
+      "company_id": "BR_CVM_009083",
+      "formation_date": "2014-09-30",
+      "market_value_antes": 36418.178499999995,
+      "market_value_date": "2014-09-30",
+      "market_value_depois": 36418178.49999999,
+      "k": -3
+    },
+    {
+      "company_id": "BR_CVM_009083",
+      "formation_date": "2014-12-31",
+      "market_value_antes": 39728.922,
+      "market_value_date": "2014-12-30",
+      "market_value_depois": 39728922.0,
+      "k": -3
+    },
+    {
+      "company_id": "BR_CVM_009083",
+      "formation_date": "2015-03-31",
+      "market_value_antes": 34431.7324,
+      "market_value_date": "2015-03-31",
+      "market_value_depois": 34431732.4,
+      "k": -3
+    },
+    {
+      "company_id": "BR_CVM_024953",
+      "formation_date": "2020-09-30",
+      "market_value_antes": 1904768.93,
+      "market_value_date": "2020-09-30",
+      "market_value_depois": 1904768930.0,
+      "k": -3
+    },
+    {
+      "company_id": "BR_CVM_024953",
+      "formation_date": "2020-12-31",
+      "market_value_antes": 1802070.3,
+      "market_value_date": "2020-12-30",
+      "market_value_depois": 1802070300.0,
+      "k": -3
+    },
+    {
+      "company_id": "BR_CVM_024953",
+      "formation_date": "2021-03-31",
+      "market_value_antes": 1501725.25,
+      "market_value_date": "2021-03-31",
+      "market_value_depois": 1501725250.0,
+      "k": -3
+    },
+    {
+      "company_id": "BR_CVM_025038",
+      "formation_date": "2020-09-30",
+      "market_value_antes": 2066120.5499999998,
+      "market_value_date": "2020-09-30",
+      "market_value_depois": 2066120549.9999998,
+      "k": -3
+    },
+    {
+      "company_id": "BR_CVM_025038",
+      "formation_date": "2020-12-31",
+      "market_value_antes": 3054699.9,
+      "market_value_date": "2020-12-30",
+      "market_value_depois": 3054699900.0,
+      "k": -3
+    },
+    {
+      "company_id": "BR_CVM_025038",
+      "formation_date": "2021-03-31",
+      "market_value_antes": 2869282.8000000003,
+      "market_value_date": "2021-03-31",
+      "market_value_depois": 2869282800.0000005,
+      "k": -3
+    },
+    {
+      "company_id": "BR_CVM_025046",
+      "formation_date": "2020-12-31",
+      "market_value_antes": 646693.5599999999,
+      "market_value_date": "2020-12-30",
+      "market_value_depois": 646693559.9999999,
+      "k": -3
+    },
+    {
+      "company_id": "BR_CVM_025046",
+      "formation_date": "2021-03-31",
+      "market_value_antes": 449345.76000000007,
+      "market_value_date": "2021-03-31",
+      "market_value_depois": 449345760.00000006,
+      "k": -3
+    },
+    {
+      "company_id": "BR_CVM_025089",
+      "formation_date": "2020-09-30",
+      "market_value_antes": 2490816.9,
+      "market_value_date": "2020-09-30",
+      "market_value_depois": 2490816900.0,
+      "k": -3
+    },
+    {
+      "company_id": "BR_CVM_025089",
+      "formation_date": "2020-12-31",
+      "market_value_antes": 7121549.600000001,
+      "market_value_date": "2020-12-30",
+      "market_value_depois": 7121549600.000001,
+      "k": -3
+    },
+    {
+      "company_id": "BR_CVM_025259",
+      "formation_date": "2020-12-31",
+      "market_value_antes": 1906545.75,
+      "market_value_date": "2020-12-30",
+      "market_value_depois": 1906545750.0,
+      "k": -3
+    },
+    {
+      "company_id": "BR_CVM_025259",
+      "formation_date": "2021-03-31",
+      "market_value_antes": 2052414.0,
+      "market_value_date": "2021-03-31",
+      "market_value_depois": 2052414000.0,
+      "k": -3
+    },
+    {
+      "company_id": "BR_CVM_025330",
+      "formation_date": "2021-06-30",
+      "market_value_antes": 3383234.15,
+      "market_value_date": "2021-06-30",
+      "market_value_depois": 3383234150.0,
+      "k": -3
+    },
+    {
+      "company_id": "BR_CVM_025330",
+      "formation_date": "2021-09-30",
+      "market_value_antes": 1747376.96,
+      "market_value_date": "2021-09-30",
+      "market_value_depois": 1747376960.0,
+      "k": -3
+    },
+    {
+      "company_id": "BR_CVM_025330",
+      "formation_date": "2021-12-31",
+      "market_value_antes": 1584468.0,
+      "market_value_date": "2021-12-30",
+      "market_value_depois": 1584468000.0,
+      "k": -3
+    },
+    {
+      "company_id": "BR_CVM_025330",
+      "formation_date": "2022-03-31",
+      "market_value_antes": 1333749.24,
+      "market_value_date": "2022-03-31",
+      "market_value_depois": 1333749240.0,
+      "k": -3
+    },
+    {
+      "company_id": "BR_CVM_025372",
+      "formation_date": "2021-03-31",
+      "market_value_antes": 19815111.68,
+      "market_value_date": "2021-03-31",
+      "market_value_depois": 19815111680.0,
+      "k": -3
+    },
+    {
+      "company_id": "BR_CVM_025895",
+      "formation_date": "2021-09-30",
+      "market_value_antes": 895840.0,
+      "market_value_date": "2021-09-30",
+      "market_value_depois": 895840000.0,
+      "k": -3
+    },
+    {
+      "company_id": "BR_CVM_025895",
+      "formation_date": "2021-12-31",
+      "market_value_antes": 1101312.48,
+      "market_value_date": "2021-12-30",
+      "market_value_depois": 1101312480.0,
+      "k": -3
+    },
+    {
+      "company_id": "BR_CVM_026000",
+      "formation_date": "2021-12-31",
+      "market_value_antes": 2163182.96,
+      "market_value_date": "2021-12-30",
+      "market_value_depois": 2163182960.0,
+      "k": -3
+    },
+    {
+      "company_id": "BR_CVM_026000",
+      "formation_date": "2022-03-31",
+      "market_value_antes": 2501902.0,
+      "market_value_date": "2022-03-31",
+      "market_value_depois": 2501902000.0,
+      "k": -3
+    },
+    {
+      "company_id": "BR_CVM_027707",
+      "formation_date": "2025-12-31",
+      "market_value_antes": 47168141014.799995,
+      "market_value_date": "2025-12-30",
+      "market_value_depois": 471681410.14799994,
+      "k": 2
+    },
+    {
+      "company_id": "BR_CVM_027707",
+      "formation_date": "2026-03-31",
+      "market_value_antes": 48873013581.6,
+      "market_value_date": "2026-03-31",
+      "market_value_depois": 488730135.816,
+      "k": 2
+    }
+  ],
+  "mantidos_da_v15_1": [
+    "retornos_formacao.parquet",
+    "demonstracoes_anteriores.parquet",
+    "calendario.parquet",
+    "candidatos_liquidez.parquet",
+    "variantes de limiar (limiar_3pp, limiar_10pp)"
+  ],
+  "code_sha256": "e0ecc1407cbe7f9cc48501eb819e890d2f26200453e95b997e9e6ed676518a87",
+  "saida_sha256": {
+    "painel_formacao.parquet": "db573cf581914b1b5c2c4716f65a2d4e8745a98cb2fb868dec22d0fd4106a56e"
+  },
+  "nota": "conteúdo reproduzível; os bytes do parquet mudam a cada gravação (a conferência de uma nova execução é pelo conteúdo)"
+}
