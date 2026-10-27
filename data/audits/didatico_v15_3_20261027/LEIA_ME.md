@@ -33,7 +33,7 @@ As análises de período (desde 2012), de companhias com poucas observações e 
 sh data/audits/didatico_v15_3_20261027/rodar_base_v15_3.sh
 ```
 
-Também aceita `ate_estimacao` ou `depois_da_estimacao`. Depois de escrever o LEIA_ME da entrega, rode o selo de novo.
+Também aceita `ate_estimacao`, `depois_da_estimacao` ou `desde_a_estimacao` (com a entrega já preparada e travada, roda da estimação ao selo). Depois de escrever o LEIA_ME da entrega, rode o selo de novo.
 
 ## Como foi testado antes da rodada no Windows
 

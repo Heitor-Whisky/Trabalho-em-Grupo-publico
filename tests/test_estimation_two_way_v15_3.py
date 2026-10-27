@@ -37,12 +37,30 @@ def _panel(companies=40, dates=12, seed=7):
 
 def test_company_values_are_those_of_v11(module):
     d = _panel()
-    assert module.same_as_v11(d, "y", ["x1", "x2"]) == 6
+    rows, largest = module.same_as_v11(d, "y", ["x1", "x2"])
+    assert rows == 6 and largest < module.REL_TOL
     rows = pd.DataFrame(module.in_sample(d, "y", ["x1", "x2"]))
     panel = rows[rows.modelo != "fama_macbeth"]
     assert panel[["ep_data", "ep_duplo", "t_data", "t_duplo"]].notna().all().all()
     assert rows.loc[rows.modelo == "fama_macbeth", ["ep_data", "ep_duplo"]].isna().all().all()
 
+
+@pytest.mark.parametrize("relative, accepted", [(1e-13, True), (1e-6, False)])
+def test_same_as_v11_tolerates_rounding_noise_only(module, monkeypatch, relative, accepted):
+    d = _panel()
+    original = module.ORIGINAL_IN_SAMPLE
+
+    def shifted(*args):
+        rows = original(*args)
+        rows[0]["ep"] *= 1 + relative
+        return rows
+
+    monkeypatch.setattr(module, "ORIGINAL_IN_SAMPLE", shifted)
+    if accepted:
+        assert module.same_as_v11(d, "y", ["x1", "x2"])[0] == 6
+    else:
+        with pytest.raises(SystemExit, match="difere do da v11"):
+            module.same_as_v11(d, "y", ["x1", "x2"])
 
 def test_cluster_cov_matches_cluster_se_of_v11(module):
     d = _panel()

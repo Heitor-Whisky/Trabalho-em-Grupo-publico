@@ -8,8 +8,10 @@ de 27/10/2026: os t publicados agrupam só por companhia, e os retornos de um me
   seu número de grupos (na interseção companhia × data cada grupo é uma linha). Quando o elemento da diagonal sai menor ou igual a zero,
   usa-se a maior das duas variâncias de um só agrupamento, e ep_duplo_ajustado fica verdadeiro.
 O coef, o ep, o t e o p de antes (agrupados por companhia) não mudam: in_sample abaixo é o da v11 com as colunas novas, e main confere, antes
-da grade, que ele reproduz exatamente o in_sample da v11 numa especificação (conjunto mercado da amostra completa). As colunas novas vêm logo
-depois de r2 em dentro_da_amostra.csv; no Fama-MacBeth (Newey-West com 1 defasagem) ficam vazias. Nada muda fora da amostra.
+da grade, que ele reproduz o in_sample da v11 numa especificação (conjunto mercado da amostra completa): as mesmas chaves, os mesmos inteiros
+e textos e os mesmos números até a tolerância relativa de 1e-9. A tolerância é a da comparação com a v15.2; a MKL do Windows não garante os
+mesmos últimos algarismos em duas chamadas iguais (na primeira rodada, um ep diferiu no 14º algarismo). As colunas novas vêm logo depois de
+r2 em dentro_da_amostra.csv; no Fama-MacBeth (Newey-West com 1 defasagem) ficam vazias. Nada muda fora da amostra.
 Formação: as variantes de limiar continuam as da formação v15.1 (momento e beta não dependem da capitalização), e a de 5 pp lê a formação
 v15.3, que só troca o valor de mercado (data/audits/formacao_v15_3_20261027).
 
@@ -34,6 +36,7 @@ V = V152.V
 E = V.E
 ORIGINAL_IN_SAMPLE = E.in_sample
 V.MAIN_FORMATION = ROOT / "data/audits/formacao_v15_3_20261027/resultado/painel_formacao.parquet"
+REL_TOL = 1e-9  # same_as_v11: the tolerance of comparar_resultados_v15_3_v15_2.py
 
 
 def cluster_cov(X, resid, groups):
@@ -106,16 +109,26 @@ def in_sample(d, y, xs):
 
 
 def same_as_v11(d, y, xs):
-    """The new in_sample reproduces every value of v11's in_sample exactly (same keys, same floats)."""
+    """The new in_sample reproduces every value of v11's in_sample: same keys, same integers and strings, floats equal up to REL_TOL.
+    Returns the number of rows and the largest relative difference of a float."""
     old, new = ORIGINAL_IN_SAMPLE(d, y, xs), in_sample(d, y, xs)
     if len(old) != len(new):
         raise SystemExit("in_sample da v15.3 com outro número de linhas que o da v11")
+    largest = 0.0
     for o, n in zip(old, new):
         for key, value in o.items():
             other = n[key]
-            if not (value == other or (isinstance(value, float) and math.isnan(value) and math.isnan(other))):
-                raise SystemExit(f"in_sample da v15.3 difere do da v11: {o['modelo']} {o['variavel']} {key} {value} != {other}")
-    return len(old)
+            if isinstance(value, float) and not isinstance(value, bool):
+                if math.isnan(value) and math.isnan(other):
+                    continue
+                if value != other:
+                    largest = max(largest, abs(value - other) / max(abs(value), abs(other)))
+                if math.isclose(value, other, rel_tol=REL_TOL, abs_tol=0.0):
+                    continue
+            elif value == other:
+                continue
+            raise SystemExit(f"in_sample da v15.3 difere do da v11: {o['modelo']} {o['variavel']} {key} {value} != {other}")
+    return len(old), largest
 
 
 def main():
@@ -124,7 +137,8 @@ def main():
     b["formation_date"] = pd.to_datetime(b["formation_date"])
     y, xs = E.DEPENDENT["retorno"], E.SETS["mercado"]
     d = b[b["complete_mercado"].astype(bool)].dropna(subset=[y] + xs).copy()
-    print(f"in_sample da v15.3 igual ao da v11 ({same_as_v11(d, y, xs)} linhas, conjunto mercado da amostra completa)")
+    rows, largest = same_as_v11(d, y, xs)
+    print(f"in_sample da v15.3 igual ao da v11 ({rows} linhas, conjunto mercado da amostra completa; maior diferença relativa {largest:.1e})")
     E.in_sample = in_sample
     V.main()
 

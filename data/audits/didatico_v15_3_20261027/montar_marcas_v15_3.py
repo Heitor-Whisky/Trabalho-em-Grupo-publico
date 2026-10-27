@@ -50,7 +50,7 @@ def main():
            "capitalizacao_corrigida_v15_3": int((out["capitalizacao_corrigida"] == "true").sum()),
            "marcadas_pela_capitalizacao_v15_3": hit.height, "ja_marcadas_na_v15_2": int((hit["capitalizacao_corrigida"] == "true").sum()),
            "companhias": sorted(hit["company_id"].unique().to_list()), "linhas_marcadas": [f"{c}|{d}" for c, d in hit.select(FK).sort(FK).rows()]}
-    (O / "resumo_marcas_v15_3.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf8")
+    (O / "resumo_marcas_v15_3.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf8", newline="\n")  # the same bytes on Windows and Linux
     print(json.dumps({k: v for k, v in res.items() if k != "linhas_marcadas"}, ensure_ascii=False))
 
 
