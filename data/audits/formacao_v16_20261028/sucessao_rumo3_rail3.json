@@ -1,0 +1,19 @@
+{
+  "sucessora": {"company_id": "BR_CVM_017450", "papel": "RAIL3", "provider_symbol": "RAIL3.SA", "primeiro_pregao": "2017-03-13"},
+  "antecessora": {"company_id": "BR_CVM_023450", "papel": "RUMO3", "provider_symbol": "RUMO3.B3", "ultimo_pregao": "2017-03-10"},
+  "relacao": "1 ação ordinária da Rumo S.A. para cada 1 ação ordinária da Rumo Logística (item 4.1 do Fato Relevante de 30/11/2016)",
+  "eficacia_da_incorporacao": "2016-12-31",
+  "nota": "As ações da Rumo Logística continuaram a ser negociadas como RUMO3 até a substituição (Aviso aos Acionistas de 30/12/2016); a janela da RUMO3 fica com a Rumo Logística até 10/03/2017. A série RAIL3.B3 da B3 é contínua na passagem (segmento 4), coerente com a relação de 1 para 1. Emenda dos papéis entre emissores: entra pela correção 5 da Fase 1 da v16 (beta com antecessora de outra companhia), como par Rumo S.A. <- Rumo Logística; a sucessão de liquidez (sucessoes_liquidez) exige antecessor da mesma companhia e não se aplica.",
+  "documentos": [
+    {"sequencia": "82500", "codigo_cvm": "23450", "entrega": "2016-11-30", "categoria": "Fato Relevante", "assunto": "Reorganização Societária",
+     "arquivo": "data/research/eventos_documentados_v15_20261024/documentos/82500.pdf", "sha256": "b35b7b721721ae1bb83746cfa705f6737d99c63da795a09c9296870e5618706a"},
+    {"sequencia": "86067", "codigo_cvm": "23450", "entrega": "2016-12-30", "categoria": "Aviso aos Acionistas", "assunto": "Aprovação da Reorganização Societária",
+     "arquivo": "data/research/eventos_documentados_v15_20261024/documentos/86067.pdf", "sha256": "afe483086010943a1264e1a45b8a75f4bb54160ad57f4e7ff1a241389de51eec"},
+    {"sequencia": "93252", "codigo_cvm": "17450", "entrega": "2017-03-07", "categoria": "Comunicado ao Mercado", "assunto": "Substituição de ações RUMO3",
+     "arquivo": "data/research/eventos_documentados_v15_20261024/documentos/93252.pdf", "sha256": "621616997c2e88c59d575e3b37ef73c015dc4aa3c29e33d680e3040101329a09"},
+    {"sequencia": "93361", "codigo_cvm": "23450", "entrega": "2017-03-08", "categoria": "Comunicado ao Mercado", "assunto": "Substituição de ações RUMO3 (os mesmos bytes do 93252)",
+     "arquivo": "data/research/eventos_documentados_v15_20261024/documentos/93361.pdf", "sha256": "621616997c2e88c59d575e3b37ef73c015dc4aa3c29e33d680e3040101329a09"}
+  ],
+  "baixados_em": "2026-10-28",
+  "autorizacao": "pesquisador, 28/10/2026: downloads autorizados para a v16"
+}

@@ -636,5 +636,49 @@
   "arquivo": "documentos/890873.pdf",
   "sha256": "89082d048d35ba6b56841143de9b771289b7aecca228837a71d5694ac91f686d",
   "caracteres": 0
+ },
+ "86067": {
+  "codigo_cvm": "23450",
+  "entrega": "2016-12-30",
+  "categoria": "Aviso aos Acionistas",
+  "assunto": "Aprovação da Reorganização Societária",
+  "versao": "1",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=543319&numSequencia=86067&numVersao=1",
+  "arquivo": "documentos/86067.pdf",
+  "sha256": "afe483086010943a1264e1a45b8a75f4bb54160ad57f4e7ff1a241389de51eec",
+  "caracteres": 0
+ },
+ "82500": {
+  "codigo_cvm": "23450",
+  "entrega": "2016-11-30",
+  "categoria": "Fato Relevante",
+  "assunto": "Reorganização Societária",
+  "versao": "1",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=539752&numSequencia=82500&numVersao=1",
+  "arquivo": "documentos/82500.pdf",
+  "sha256": "b35b7b721721ae1bb83746cfa705f6737d99c63da795a09c9296870e5618706a",
+  "caracteres": 0
+ },
+ "93252": {
+  "codigo_cvm": "17450",
+  "entrega": "2017-03-07",
+  "categoria": "Comunicado ao Mercado",
+  "assunto": "Substituição de ações RUMO3",
+  "versao": "1",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=550504&numSequencia=93252&numVersao=1",
+  "arquivo": "documentos/93252.pdf",
+  "sha256": "621616997c2e88c59d575e3b37ef73c015dc4aa3c29e33d680e3040101329a09",
+  "caracteres": 0
+ },
+ "93361": {
+  "codigo_cvm": "23450",
+  "entrega": "2017-03-08",
+  "categoria": "Comunicado ao Mercado",
+  "assunto": "Substituição de ações RUMO3",
+  "versao": "1",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=550613&numSequencia=93361&numVersao=1",
+  "arquivo": "documentos/93361.pdf",
+  "sha256": "621616997c2e88c59d575e3b37ef73c015dc4aa3c29e33d680e3040101329a09",
+  "caracteres": 0
  }
 }

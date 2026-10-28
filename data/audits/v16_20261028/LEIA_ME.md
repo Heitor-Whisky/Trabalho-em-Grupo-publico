@@ -38,8 +38,14 @@ Resultado em `conferencia_piloto_v16.json`:
 
 - **Cancelamento antes do último pregão.** O registro da companhia na CVM foi cancelado em 19/12/2016 ("elisão por incorporação"),
   mas o ISIN BRRUMOACNOR3 negociou até 10/03/2017. A janela do papel segue o ISIN, como as janelas D1 da v12.
-- **Sem emenda RUMO3 → RAIL3.** Não há documento local da conversão. Na série RAIL3.B3, a passagem em 13/03/2017 é contínua, o que é
-  coerente com uma troca de 1 para 1, mas isso vem dos preços e não de documento. Por isso a RAIL3 continua sem os meses da RUMO3 no
-  beta. Com o documento da CVM, a emenda entraria como sucessão datada.
+- **Conversão RUMO3 → RAIL3, documentada em 28/10/2026.** Os documentos foram baixados do IPE da CVM com autorização do pesquisador:
+  - o fato relevante de 30/11/2016 dá a relação de 1 para 1;
+  - o aviso de 30/12/2016 dá a eficácia em 31/12/2016;
+  - o comunicado de 07/03/2017 dá o último pregão da RUMO3 em 10/03/2017 e a RAIL3 a partir de 13/03/2017.
+
+  A emenda entra no beta da RAIL3 pela correção 5 da Fase 5. Os detalhes estão em
+  [sucessao_rumo3_rail3.json](../formacao_v16_20261028/sucessao_rumo3_rail3.json).
+- **ITR 2026 da TIM.** Os pacotes do RAD dos ITR 156650 e 159696 estão em `tim_itr_2026/`, com `fontes.json`, para a correção 4
+  da Fase 5.
 - **Sem capitalização documental.** A companhia não tem capitalização documental (FF3), então fica com B/M nulo e fora do conjunto
   mercado.

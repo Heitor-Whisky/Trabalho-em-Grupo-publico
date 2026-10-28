@@ -176,8 +176,10 @@ Decisões do pesquisador (28/10/2026, aprovadas como recomendado):
   `data/audits/formacao_v16_20261028`); o piloto do PIT deu o GATE idêntico à v15.1 e a companhia passou pelo motor. Faltam a rodada
   completa e a entrega (Fase 5).
   - O trecho RUMO3 estava dentro da série RAIL3.B3 e não pertencia a nenhuma companhia.
-  - Emenda RUMO3 → RAIL3: só com o documento da conversão, que não existe localmente. Baixar o fato relevante da CVM (IPE) depende de
-    autorização do pesquisador.
+  - Emenda RUMO3 → RAIL3: documentada em 28/10/2026, com o IPE da CVM baixado com autorização: relação de 1 para 1, RUMO3 até
+    10/03/2017 e RAIL3 desde 13/03/2017 (`data/audits/formacao_v16_20261028/sucessao_rumo3_rail3.json`). Entra no beta da RAIL3 pela
+    correção 5, como par Rumo S.A. ← Rumo Logística.
+  - NEFIN conferido em 28/10/2026: o arquivo publicado é idêntico ao de 18/10/2026 (até 08/09/2026). A renovação fica para a Fase 6.
 - Para a Fase 5:
   - os alertas de comparabilidade da Rumo Logística, pelo espelho do EVT023 da Cosan Logística sobre a formação v16;
   - a amostra `sem_novas_v16` na estimação;

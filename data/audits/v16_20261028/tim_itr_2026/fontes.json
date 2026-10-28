@@ -1,0 +1,24 @@
+[
+  {
+    "url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=156650",
+    "arquivo": "fontes/156650.zip",
+    "sha256": "a28bbf457c897f0bacdcb2c081928fcf2c7183e9109d730e42f162198165b714",
+    "bytes": 8107569,
+    "content_type": "text/html",
+    "tipo_conferido": "zip",
+    "consultado_em": "2026-10-28T23:47:56Z",
+    "data_disponibilidade": "2026-05-05",
+    "descricao": "ITR 2026-03-31 v1 da TIM S.A. (BR_CVM_024929), pacote do RAD: conferência dos comparativos de 2025 (receita consolidada zerada) para a correção 4 da Fase 1 da v16"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=159696",
+    "arquivo": "fontes/159696.zip",
+    "sha256": "8ae082a18859b0efd3d3993c07f6ededdcf51c5871d40ff5f8216df72eef5524",
+    "bytes": 9188216,
+    "content_type": "text/html",
+    "tipo_conferido": "zip",
+    "consultado_em": "2026-10-28T23:48:17Z",
+    "data_disponibilidade": "2026-07-27",
+    "descricao": "ITR 2026-06-30 v1 da TIM S.A. (BR_CVM_024929), pacote do RAD: conferência dos comparativos de 2025 (receita consolidada zerada) para a correção 4 da Fase 1 da v16"
+  }
+]

@@ -21,6 +21,22 @@ O precedente é a ALLL3: as linhas ALLL3.B3 dos preços suplementares e dos volu
 trocado. A função `stretch` reproduz a ALLL3.B3 nos dois arquivos, em todas as colunas, inclusive o segmento de ajuste e a origem do
 preço. Só depois ela é aplicada à RUMO3. A série não é reajustada.
 
+## Conversão RUMO3 → RAIL3 (documentada em 28/10/2026)
+
+Os documentos da CVM baixados para esta entrega estão em [sucessao_rumo3_rail3.json](sucessao_rumo3_rail3.json), com os sha256.
+
+**O que eles provam:**
+
+- **Relação de troca:** 1 ação da Rumo S.A. para cada ação da Rumo Logística.
+- **Eficácia da incorporação:** 31/12/2016.
+- **Negociação depois da incorporação:** as ações da Rumo Logística continuaram a ser negociadas como RUMO3 até 10/03/2017. A RAIL3
+  começou em 13/03/2017.
+
+A janela da RUMO3 fica com a Rumo Logística até 10/03/2017.
+
+**Como a emenda entra.** O beta da RAIL3 passa a usar os meses da RUMO3 pela correção 5 da Fase 1 (antecessora de outra companhia),
+como um par Rumo S.A. ← Rumo Logística. Não entra pela sucessão de liquidez, porque ela exige um antecessor da mesma companhia.
+
 ## Alertas de comparabilidade (para a base da Fase 5)
 
 A Rumo Logística é a adquirente direta das ações da ALL. É o mesmo evento (EVT023) que a curadoria registrou para a controladora Cosan
