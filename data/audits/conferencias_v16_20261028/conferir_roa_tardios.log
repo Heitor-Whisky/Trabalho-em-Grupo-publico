@@ -1,0 +1,18 @@
+2026-10-28 10:32:50,885 v14.1: 14 linhas das três companhias fora por ROA não conhecido no sinal; casos conferidos: 14
+2026-10-28 10:32:50,914 BR_CVM_020036 2022-12-31 (BrasilAgro 12/2022): base=True roa=5.7135 conhecido=True desde=2022-11-09 RAD=BR_CVM_020036|DFP|2022-06-30|1|120419 -> ok; não conhecidas no sinal: -
+2026-10-28 10:32:50,918 BR_CVM_020036 2023-03-31 (BrasilAgro 03/2023): base=True roa=-3.1664 conhecido=True desde=2023-02-15 RAD=BR_CVM_020036|DFP|2022-06-30|1|120419 -> ok; não conhecidas no sinal: cfo_assets_pct
+2026-10-28 10:32:50,921 BR_CVM_020036 2024-12-31 (mesma causa na v14.1 (não citada)): base=True roa=8.0444 conhecido=True desde=2024-11-25 RAD=BR_CVM_020036|DFP|2024-06-30|1|141578 -> ok; não conhecidas no sinal: -
+2026-10-28 10:32:50,923 BR_CVM_020346 2012-06-30 (mesma causa na v14.1 (não citada)): base=True roa=3.1426 conhecido=True desde=2012-05-03 RAD=BR_CVM_020346|DFP|2011-12-31|1|14976 -> ok; não conhecidas no sinal: -
+2026-10-28 10:32:50,925 BR_CVM_020346 2012-09-30 (mesma causa na v14.1 (não citada)): base=True roa=3.7647 conhecido=True desde=2012-09-11 RAD=BR_CVM_020346|DFP|2011-12-31|1|14976 -> ok; não conhecidas no sinal: -
+2026-10-28 10:32:50,928 BR_CVM_020346 2012-12-31 (mesma causa na v14.1 (não citada)): base=True roa=4.0583 conhecido=True desde=2012-11-07 RAD=BR_CVM_020346|DFP|2011-12-31|1|14976 -> ok; não conhecidas no sinal: -
+2026-10-28 10:32:50,930 BR_CVM_020346 2018-06-30 (mesma causa na v14.1 (não citada)): base=True roa=-3.3073 conhecido=True desde=2018-05-10 RAD=BR_CVM_020346|ITR|2017-03-31|1|64633;BR_CVM_020346|ITR|2017-06-30|1|68155;BR_CVM_020346|ITR|2017-09-30|1|70114 -> ok; não conhecidas no sinal: -
+2026-10-28 10:32:50,932 BR_CVM_020346 2023-06-30 (mesma causa na v14.1 (não citada)): base=True roa=1.9128 conhecido=True desde=2023-05-10 RAD=BR_CVM_020346|DFP|2022-12-31|1|124202 -> ok; não conhecidas no sinal: -
+2026-10-28 10:32:50,935 BR_CVM_020346 2023-09-30 (Profarma 09/2023): base=True roa=0.7942 conhecido=True desde=2023-08-09 RAD=BR_CVM_020346|DFP|2022-12-31|1|124202 -> ok; não conhecidas no sinal: -
+2026-10-28 10:32:50,937 BR_CVM_025186 2023-06-30 (mesma causa na v14.1 (não citada)): base=True roa=9.1397 conhecido=True desde=2023-05-10 RAD=BR_CVM_025186|DFP|2022-12-31|1|123987 -> ok; não conhecidas no sinal: -
+2026-10-28 10:32:50,939 BR_CVM_025186 2023-09-30 (mesma causa na v14.1 (não citada)): base=True roa=8.7892 conhecido=True desde=2023-08-09 RAD=BR_CVM_025186|DFP|2022-12-31|1|123987 -> ok; não conhecidas no sinal: -
+2026-10-28 10:32:50,941 BR_CVM_025186 2025-06-30 (mesma causa na v14.1 (não citada)): base=True roa=7.7144 conhecido=True desde=2025-05-05 RAD=BR_CVM_025186|DFP|2024-12-31|2|145225 -> ok; não conhecidas no sinal: -
+2026-10-28 10:32:50,943 BR_CVM_025186 2025-09-30 (mesma causa na v14.1 (não citada)): base=True roa=7.6480 conhecido=True desde=2025-08-12 RAD=BR_CVM_025186|DFP|2024-12-31|2|145225 -> ok; não conhecidas no sinal: -
+2026-10-28 10:32:50,945 BR_CVM_025186 2025-12-31 (Grupo Mateus 12/2025): base=True roa=9.1466 conhecido=True desde=2025-11-14 RAD=BR_CVM_025186|DFP|2024-12-31|2|145225 -> ok; não conhecidas no sinal: -
+2026-10-28 10:32:50,957 BrasilAgro DFC 6.01 consolidado FY22 (jul/21-jun/22): v1 120419 = [205178000.0], v2 126821 = [205178000.0]; igual = True
+2026-10-28 10:32:50,958 cfo_ttm dez/22 com o anual da v1 e o comparativo do ITR 12/2022 = 118064000.0 (painel: 118064000); achado lateral -> erro_para_v16
+2026-10-28 10:32:50,963 classificação: [{'classificacao': 'ok', 'len': 14}]

@@ -1,0 +1,219 @@
+{
+ "pergunta": "Totais do FCO invariantes entre DFC_MI e DFC_MD fora dos 13 escopos excluídos; observações e linhas da base v15.5 afetadas",
+ "exclusao_gravada": {
+  "escopos": 13,
+  "pares_v13": 91,
+  "divergentes_v13": 27
+ },
+ "pares_inventario_v15_1": {
+  "pares": 102,
+  "divergentes": 30,
+  "por_codigo": {
+   "6.01": 102
+  },
+  "escopos_divergentes": 13,
+  "escopos_divergentes_iguais_a_exclusao": true,
+  "pares_fora_da_exclusao": 60,
+  "divergentes_fora_da_exclusao": 0,
+  "pares_fora_identicos": 57,
+  "maior_diferenca_relativa_fora": 8.744316194473592e-05
+ },
+ "escopos": {
+  "com_os_dois_metodos": 49,
+  "por_classe": {
+   "excluido": 13,
+   "nao_verificavel": 4,
+   "invariancia_verificada": 32
+  },
+  "nao_verificaveis": [
+   {
+    "company_id": "BR_CVM_022330",
+    "consolidated": true
+   },
+   {
+    "company_id": "BR_CVM_027650",
+    "consolidated": true
+   },
+   {
+    "company_id": "BR_CVM_027740",
+    "consolidated": false
+   },
+   {
+    "company_id": "BR_CVM_027740",
+    "consolidated": true
+   }
+  ]
+ },
+ "linhagem": {
+  "observacoes_lidas": 2408,
+  "extracao_dos_operandos": {
+   "componentes_aceitos": 997,
+   "canonical_components": 357,
+   "rota_com_valor": 1054
+  },
+  "combinam_metodos": {
+   "cfo_quarter|falha_da_exclusao": {
+    "observacoes": 3,
+    "com_valor": 3
+   },
+   "cfo_quarter|invariancia_nao_verificavel": {
+    "observacoes": 3,
+    "com_valor": 3
+   },
+   "cfo_quarter|invariancia_verificada": {
+    "observacoes": 37,
+    "com_valor": 37
+   },
+   "cfo_ttm|falha_da_exclusao": {
+    "observacoes": 16,
+    "com_valor": 16
+   },
+   "cfo_ttm|invariancia_nao_verificavel": {
+    "observacoes": 4,
+    "com_valor": 2
+   },
+   "cfo_ttm|invariancia_verificada": {
+    "observacoes": 131,
+    "com_valor": 125
+   }
+  }
+ },
+ "base_v15_5": {
+  "cfo_ttm_da_base_difere_do_painel": 0,
+  "linhas_com_cfo_ttm_que_combina_metodos": {
+   "falha_da_exclusao": 6,
+   "invariancia_verificada": 58
+  },
+  "linhas_falha_da_exclusao": [
+   {
+    "company_id": "BR_CVM_011258",
+    "reference_date": "2011-12-31",
+    "formation_date": "2012-03-31 00:00:00.000",
+    "value": -8778000.0,
+    "cfo_assets_pct": -1.3045639675508662,
+    "complete_ampliado": false,
+    "complete_mercado": false,
+    "onde_corrigir": "motor",
+    "trimestres_aceitos": "2011-03-31:DFC_MD;2011-06-30:DFC_MD+DFC_MI;2011-09-30:DFC_MI;2011-12-31:DFC_MI"
+   },
+   {
+    "company_id": "BR_CVM_011258",
+    "reference_date": "2012-03-31",
+    "formation_date": "2012-06-30 00:00:00.000",
+    "value": -1945000.0,
+    "cfo_assets_pct": -0.2814054647639124,
+    "complete_ampliado": false,
+    "complete_mercado": false,
+    "onde_corrigir": "motor",
+    "trimestres_aceitos": "2011-06-30:DFC_MD+DFC_MI;2011-09-30:DFC_MI;2011-12-31:DFC_MI;2012-03-31:DFC_MI"
+   },
+   {
+    "company_id": "BR_CVM_022330",
+    "reference_date": "2013-03-31",
+    "formation_date": "2013-06-30 00:00:00.000",
+    "value": -1142416.0,
+    "cfo_assets_pct": -6.0992599545439585,
+    "complete_ampliado": false,
+    "complete_mercado": false,
+    "onde_corrigir": "rota_trimestres_aceitos",
+    "trimestres_aceitos": "2012-06-30:DFC_MD;2012-09-30:DFC_MD;2012-12-31:DFC_MD;2013-03-31:DFC_MI"
+   },
+   {
+    "company_id": "BR_CVM_022330",
+    "reference_date": "2013-06-30",
+    "formation_date": "2013-09-30 00:00:00.000",
+    "value": -836833.0,
+    "cfo_assets_pct": -4.443405613969563,
+    "complete_ampliado": false,
+    "complete_mercado": false,
+    "onde_corrigir": "motor",
+    "trimestres_aceitos": "2012-09-30:DFC_MD;2012-12-31:DFC_MD;2013-03-31:DFC_MI;2013-06-30:DFC_MD+DFC_MI"
+   },
+   {
+    "company_id": "BR_CVM_022330",
+    "reference_date": "2013-09-30",
+    "formation_date": "2013-12-31 00:00:00.000",
+    "value": -488723.0,
+    "cfo_assets_pct": -2.5472302116577286,
+    "complete_ampliado": false,
+    "complete_mercado": false,
+    "onde_corrigir": "motor",
+    "trimestres_aceitos": "2012-12-31:DFC_MD;2013-03-31:DFC_MI;2013-06-30:DFC_MD+DFC_MI;2013-09-30:DFC_MD"
+   },
+   {
+    "company_id": "BR_CVM_022330",
+    "reference_date": "2013-09-30",
+    "formation_date": "2014-03-31 00:00:00.000",
+    "value": -488723.0,
+    "cfo_assets_pct": -2.5472302116577286,
+    "complete_ampliado": false,
+    "complete_mercado": false,
+    "onde_corrigir": "motor",
+    "trimestres_aceitos": "2012-12-31:DFC_MD;2013-03-31:DFC_MI;2013-06-30:DFC_MD+DFC_MI;2013-09-30:DFC_MD"
+   }
+  ]
+ },
+ "limite_do_teste_de_pares": "O teste compara a mesma janela publicada em documentos diferentes (em geral o documento do período e o comparativo do ano seguinte); não separa divergência de método de reapresentação (ex.: Oi e Telemar 2013, diferenças acima de 50%). É conservador: exclui a mais. Fora da exclusão, 'invariância verificada' se apoia em 1 a 4 pares por escopo.",
+ "causa_da_falha": "knowledge_quarters.py, KnowledgeQuarters.__init__: method_invariance_for recebe o escopo pedido (consolidated=True) e allow_individual_fallback=False antes de scope_policy.resolve; quando a política herda o individual (scope_reason no_consolidated_in_known_inventory_individual_inherited), o escopo individual excluído não desliga a invariância.",
+ "classificacao": "erro_para_v16",
+ "correcao": "(1) marketdata/analytics/knowledge_quarters.py, KnowledgeQuarters.__init__: calcular self.method_invariant depois da resolução do escopo, com o escopo efetivo (method_invariance_for(method_invariant, company_id, effective_consolidated) ou incluindo False quando o escopo individual é herdado). (2) marketdata/services/accepted_quarters.py, accept_key: a soma dos trimestres aceitos confere companhia, escopo, política e unidade, mas não o método do DFC; num escopo excluído, bloquear (ou marcar) a soma de trimestres de métodos diferentes. Ambas com teste. Efeito esperado: os trimestres e TTM do FCO desses escopos que combinam os dois métodos ficam sem valor, salvo outra rota de um só método; a confirmar na rodada.",
+ "onde_corrigir": {
+  "cfo_quarter|motor": 3,
+  "cfo_ttm|motor": 15,
+  "cfo_ttm|rota_trimestres_aceitos": 1
+ },
+ "onde_corrigir_linhas_base": {
+  "rota_trimestres_aceitos": 1,
+  "motor": 5
+ },
+ "impacto_base_v15_5": {
+  "linhas": 6,
+  "companhias": 2,
+  "linhas_em_complete_ampliado": 0,
+  "linhas_em_complete_mercado": 0,
+  "efeito_provavel": "cfo_assets_pct provavelmente nulo nessas linhas (limite superior, a confirmar na rodada). Nenhuma está nas amostras ampliado/mercado (já falham por outra regressora): sem efeito nas estimações desses conjuntos; o valor só entra na descritiva e nos limites de winsorização do corte transversal das datas de sinal (população formation_eligible)."
+ },
+ "magnitude_nos_pares_dos_escopos_com_falha": [
+  {
+   "company_id": "BR_CVM_011207",
+   "start_date": "2011-01-01",
+   "end_date": "2011-06-30",
+   "analytic_value": "4300000.0000000000",
+   "analytic_value_md": "1118000.0000000000",
+   "diferenca_relativa": 0.74
+  },
+  {
+   "company_id": "BR_CVM_011207",
+   "start_date": "2011-01-01",
+   "end_date": "2011-09-30",
+   "analytic_value": "9746000.0000000000",
+   "analytic_value_md": "15230000.0000000000",
+   "diferenca_relativa": 0.36007879185817465
+  },
+  {
+   "company_id": "BR_CVM_011258",
+   "start_date": "2011-01-01",
+   "end_date": "2011-03-31",
+   "analytic_value": "-2114000.0000000000",
+   "analytic_value_md": "-1554000.0000000000",
+   "diferenca_relativa": 0.26490066225165565
+  },
+  {
+   "company_id": "BR_CVM_022330",
+   "start_date": "2012-01-01",
+   "end_date": "2012-03-31",
+   "analytic_value": "-346499.0000000000",
+   "analytic_value_md": "-343639.0000000000",
+   "diferenca_relativa": 0.008253992075013204
+  },
+  {
+   "company_id": "BR_CVM_025089",
+   "start_date": "2019-01-01",
+   "end_date": "2019-12-31",
+   "analytic_value": "120108000.0000000000",
+   "analytic_value_md": "135038197.0000000000",
+   "diferenca_relativa": 0.11056276914005302
+  }
+ ],
+ "fora_da_exclusao": "Nenhum par divergente fora dos 13 escopos; as observações que combinam métodos fora deles estão em escopos com pares dentro de 0,5% ou sem par; nenhuma linha da base v15.5 depende de escopo não verificável"
+}

@@ -1,0 +1,383 @@
+{
+ "pergunta": "Lacunas da lista herdada (reapresentação sem ponte, escopo misto ou total ausente) na base v15.5 e sua causa",
+ "fonte_da_lista": "PENDENCIAS_PROXIMA_VERSAO.md §4 (texto da v13); o catálogo caso a caso da revisão de ausências v12.3 não está mais no disco",
+ "formacoes_2011_t1_t3_missing_or_invalid_feature_todas_as_companhias": {
+  "2011-06-30": 189,
+  "2011-03-31": 180,
+  "2011-09-30": 195
+ },
+ "ativo_medio_nulo_no_painel_de_formacao_2011_t1_t3": {
+  "nulos": 943,
+  "linhas": 951
+ },
+ "por_classe": {
+  "ok": 6,
+  "ausencia_justificada": 10,
+  "erro_para_v16": 2,
+  "a_conferir": 0
+ },
+ "casos_por_classe": {
+  "ausencia_justificada": 73,
+  "erro_para_v16": 6,
+  "a_conferir": 0
+ },
+ "nota_classe_ok": "ok = nenhuma lacuna da companhia/período na base v15.5, ou só a ausência estrutural geral das formações de 2011 T1-T3 (ativo médio sem o ITR de 2010)",
+ "varredura_crescimento_transicao_de_escopo_base_inteira": {
+  "linhas_base_com_crescimento_nulo": 234,
+  "com_comparativo_zero_e_atual_positivo": 44,
+  "transicao_de_escopo_no_mesmo_documento": 14,
+  "atual_igual_nos_dois_escopos_recuperavel": 4,
+  "recuperaveis_que_entrariam_no_ampliado": 4,
+  "recuperaveis_que_entrariam_no_mercado": 0,
+  "companhias_recuperaveis": [
+   "BR_CVM_022780",
+   "BR_CVM_024929"
+  ],
+  "limite": "janelas do ano civil (início em 1º de janeiro); exercício não civil não é varrido"
+ },
+ "correcao_crescimento_escopo": "Estender a regra B3 (data/audits/didatico_v15_20261025/equivalencia_escopo_b3.py, critério B) ao crescimento do mesmo documento (revenue_ytd_yoy_same_doc / revenue_growth_pct): quando o comparativo do ano anterior é zero no escopo usado, o outro escopo do mesmo documento tem comparativo positivo e o acumulado corrente é igual nos dois escopos (0,5% ou 4 unidades), usar o crescimento do outro escopo, com a marca escopo_equivalente_b3; alternativa no motor: na B11 (quarterly_research.zero_comparative_from_prior_document), aceitar o comparativo do outro escopo do mesmo documento sob a mesma condição. É extensão de regra adotada (decisão do pesquisador).",
+ "companhias": [
+  {
+   "rotulo": "GPA 12/2020",
+   "company_id": "BR_CVM_014826",
+   "nome": "CIA BRASILEIRA DE DISTRIBUICAO",
+   "periodo_em_foco": [
+    "2020-12-31",
+    "2020-12-31"
+   ],
+   "linhas_base_v15_5": 56,
+   "linhas_base_no_foco": 1,
+   "linhas_no_foco_com_regressora_ampliada_nula": {
+    "cfo_assets_pct": 0,
+    "revenue_growth_pct": 0,
+    "debt_assets_pct": 0
+   },
+   "complete_ampliado_falso_no_foco": 0,
+   "formacoes_excluidas_por_causa_contabil_no_foco": 0,
+   "casos": 0,
+   "classe": "ok",
+   "so_ausencia_estrutural_2011": false
+  },
+  {
+   "rotulo": "Equatorial 2011-2013",
+   "company_id": "BR_CVM_020010",
+   "nome": "EQUATORIAL S.A.",
+   "periodo_em_foco": [
+    "2011-01-01",
+    "2013-12-31"
+   ],
+   "linhas_base_v15_5": 58,
+   "linhas_base_no_foco": 9,
+   "linhas_no_foco_com_regressora_ampliada_nula": {
+    "cfo_assets_pct": 0,
+    "revenue_growth_pct": 0,
+    "debt_assets_pct": 0
+   },
+   "complete_ampliado_falso_no_foco": 0,
+   "formacoes_excluidas_por_causa_contabil_no_foco": 3,
+   "casos": 3,
+   "classe": "ausencia_justificada",
+   "so_ausencia_estrutural_2011": false
+  },
+  {
+   "rotulo": "Equatorial 2011-2013 (Equatorial Pará, conferida à parte)",
+   "company_id": "BR_CVM_018309",
+   "nome": "EQUATORIAL PARÁ DISTRIBUIDORA DE ENERGIA S.A.",
+   "periodo_em_foco": [
+    "2011-01-01",
+    "2013-12-31"
+   ],
+   "linhas_base_v15_5": 30,
+   "linhas_base_no_foco": 0,
+   "linhas_no_foco_com_regressora_ampliada_nula": {
+    "cfo_assets_pct": 0,
+    "revenue_growth_pct": 0,
+    "debt_assets_pct": 0
+   },
+   "complete_ampliado_falso_no_foco": 0,
+   "formacoes_excluidas_por_causa_contabil_no_foco": 0,
+   "casos": 0,
+   "classe": "ok",
+   "so_ausencia_estrutural_2011": false
+  },
+  {
+   "rotulo": "Braskem 2011",
+   "company_id": "BR_CVM_004820",
+   "nome": "BRASKEM S.A.",
+   "periodo_em_foco": [
+    "2011-01-01",
+    "2011-12-31"
+   ],
+   "linhas_base_v15_5": 57,
+   "linhas_base_no_foco": 1,
+   "linhas_no_foco_com_regressora_ampliada_nula": {
+    "cfo_assets_pct": 0,
+    "revenue_growth_pct": 0,
+    "debt_assets_pct": 0
+   },
+   "complete_ampliado_falso_no_foco": 0,
+   "formacoes_excluidas_por_causa_contabil_no_foco": 3,
+   "casos": 3,
+   "classe": "ausencia_justificada",
+   "so_ausencia_estrutural_2011": false
+  },
+  {
+   "rotulo": "Dexxos 2011",
+   "company_id": "BR_CVM_016632",
+   "nome": "DEXXOS PARTICIPAÇÕES S.A.",
+   "periodo_em_foco": [
+    "2011-01-01",
+    "2011-12-31"
+   ],
+   "linhas_base_v15_5": 40,
+   "linhas_base_no_foco": 0,
+   "linhas_no_foco_com_regressora_ampliada_nula": {
+    "cfo_assets_pct": 0,
+    "revenue_growth_pct": 0,
+    "debt_assets_pct": 0
+   },
+   "complete_ampliado_falso_no_foco": 0,
+   "formacoes_excluidas_por_causa_contabil_no_foco": 4,
+   "casos": 4,
+   "classe": "ausencia_justificada",
+   "so_ausencia_estrutural_2011": false
+  },
+  {
+   "rotulo": "BHG 2011",
+   "company_id": "BR_CVM_020907",
+   "nome": "BHG S.A. - BRAZIL HOSPITALITY GROUP",
+   "periodo_em_foco": [
+    "2011-01-01",
+    "2011-12-31"
+   ],
+   "linhas_base_v15_5": 12,
+   "linhas_base_no_foco": 1,
+   "linhas_no_foco_com_regressora_ampliada_nula": {
+    "cfo_assets_pct": 0,
+    "revenue_growth_pct": 0,
+    "debt_assets_pct": 0
+   },
+   "complete_ampliado_falso_no_foco": 0,
+   "formacoes_excluidas_por_causa_contabil_no_foco": 3,
+   "casos": 3,
+   "classe": "ausencia_justificada",
+   "so_ausencia_estrutural_2011": false
+  },
+  {
+   "rotulo": "TIM (TIM Participações)",
+   "company_id": "BR_CVM_017639",
+   "nome": "TIM PARTICIPACOES S.A.",
+   "periodo_em_foco": "todos",
+   "linhas_base_v15_5": 34,
+   "linhas_base_no_foco": 34,
+   "linhas_no_foco_com_regressora_ampliada_nula": {
+    "cfo_assets_pct": 0,
+    "revenue_growth_pct": 0,
+    "debt_assets_pct": 0
+   },
+   "complete_ampliado_falso_no_foco": 0,
+   "formacoes_excluidas_por_causa_contabil_no_foco": 3,
+   "casos": 3,
+   "classe": "ok",
+   "so_ausencia_estrutural_2011": true
+  },
+  {
+   "rotulo": "TIM (TIM S.A.)",
+   "company_id": "BR_CVM_024929",
+   "nome": "TIM S.A.",
+   "periodo_em_foco": "todos",
+   "linhas_base_v15_5": 21,
+   "linhas_base_no_foco": 21,
+   "linhas_no_foco_com_regressora_ampliada_nula": {
+    "cfo_assets_pct": 2,
+    "revenue_growth_pct": 4,
+    "debt_assets_pct": 0
+   },
+   "complete_ampliado_falso_no_foco": 6,
+   "formacoes_excluidas_por_causa_contabil_no_foco": 0,
+   "casos": 6,
+   "classe": "erro_para_v16",
+   "so_ausencia_estrutural_2011": false
+  },
+  {
+   "rotulo": "Locação (Companhia de Locação das Américas)",
+   "company_id": "BR_CVM_022691",
+   "nome": "Companhia de Locação das Américas",
+   "periodo_em_foco": "todos",
+   "linhas_base_v15_5": 38,
+   "linhas_base_no_foco": 38,
+   "linhas_no_foco_com_regressora_ampliada_nula": {
+    "cfo_assets_pct": 3,
+    "revenue_growth_pct": 1,
+    "debt_assets_pct": 0
+   },
+   "complete_ampliado_falso_no_foco": 3,
+   "formacoes_excluidas_por_causa_contabil_no_foco": 0,
+   "casos": 4,
+   "classe": "ausencia_justificada",
+   "so_ausencia_estrutural_2011": false
+  },
+  {
+   "rotulo": "Armac",
+   "company_id": "BR_CVM_026069",
+   "nome": "ARMAC LOCAÇÃO, LOGÍSTICA E SERVIÇOS S.A.",
+   "periodo_em_foco": "todos",
+   "linhas_base_v15_5": 14,
+   "linhas_base_no_foco": 14,
+   "linhas_no_foco_com_regressora_ampliada_nula": {
+    "cfo_assets_pct": 0,
+    "revenue_growth_pct": 1,
+    "debt_assets_pct": 0
+   },
+   "complete_ampliado_falso_no_foco": 2,
+   "formacoes_excluidas_por_causa_contabil_no_foco": 4,
+   "casos": 5,
+   "classe": "ausencia_justificada",
+   "so_ausencia_estrutural_2011": false
+  },
+  {
+   "rotulo": "Padtec",
+   "company_id": "BR_CVM_018414",
+   "nome": "PADTEC HOLDING S.A.",
+   "periodo_em_foco": "todos",
+   "linhas_base_v15_5": 58,
+   "linhas_base_no_foco": 58,
+   "linhas_no_foco_com_regressora_ampliada_nula": {
+    "cfo_assets_pct": 2,
+    "revenue_growth_pct": 9,
+    "debt_assets_pct": 0
+   },
+   "complete_ampliado_falso_no_foco": 11,
+   "formacoes_excluidas_por_causa_contabil_no_foco": 3,
+   "casos": 14,
+   "classe": "ausencia_justificada",
+   "so_ausencia_estrutural_2011": false
+  },
+  {
+   "rotulo": "Alupar",
+   "company_id": "BR_CVM_021490",
+   "nome": "ALUPAR INVESTIMENTO S/A",
+   "periodo_em_foco": "todos",
+   "linhas_base_v15_5": 50,
+   "linhas_base_no_foco": 50,
+   "linhas_no_foco_com_regressora_ampliada_nula": {
+    "cfo_assets_pct": 0,
+    "revenue_growth_pct": 0,
+    "debt_assets_pct": 0
+   },
+   "complete_ampliado_falso_no_foco": 0,
+   "formacoes_excluidas_por_causa_contabil_no_foco": 0,
+   "casos": 0,
+   "classe": "ok",
+   "so_ausencia_estrutural_2011": false
+  },
+  {
+   "rotulo": "Unipar",
+   "company_id": "BR_CVM_011592",
+   "nome": "UNIPAR CARBOCLORO S.A.",
+   "periodo_em_foco": "todos",
+   "linhas_base_v15_5": 58,
+   "linhas_base_no_foco": 58,
+   "linhas_no_foco_com_regressora_ampliada_nula": {
+    "cfo_assets_pct": 2,
+    "revenue_growth_pct": 7,
+    "debt_assets_pct": 0
+   },
+   "complete_ampliado_falso_no_foco": 8,
+   "formacoes_excluidas_por_causa_contabil_no_foco": 3,
+   "casos": 12,
+   "classe": "ausencia_justificada",
+   "so_ausencia_estrutural_2011": false
+  },
+  {
+   "rotulo": "Telefônica",
+   "company_id": "BR_CVM_017671",
+   "nome": "TELEFÔNICA BRASIL S.A",
+   "periodo_em_foco": "todos",
+   "linhas_base_v15_5": 58,
+   "linhas_base_no_foco": 58,
+   "linhas_no_foco_com_regressora_ampliada_nula": {
+    "cfo_assets_pct": 0,
+    "revenue_growth_pct": 0,
+    "debt_assets_pct": 0
+   },
+   "complete_ampliado_falso_no_foco": 0,
+   "formacoes_excluidas_por_causa_contabil_no_foco": 3,
+   "casos": 3,
+   "classe": "ok",
+   "so_ausencia_estrutural_2011": true
+  },
+  {
+   "rotulo": "RJ Capital",
+   "company_id": "BR_CVM_022330",
+   "nome": "RJ CAPITAL PARTNERS S.A.",
+   "periodo_em_foco": "todos",
+   "linhas_base_v15_5": 5,
+   "linhas_base_no_foco": 5,
+   "linhas_no_foco_com_regressora_ampliada_nula": {
+    "cfo_assets_pct": 0,
+    "revenue_growth_pct": 5,
+    "debt_assets_pct": 0
+   },
+   "complete_ampliado_falso_no_foco": 5,
+   "formacoes_excluidas_por_causa_contabil_no_foco": 0,
+   "casos": 8,
+   "classe": "erro_para_v16",
+   "so_ausencia_estrutural_2011": false
+  },
+  {
+   "rotulo": "Oi",
+   "company_id": "BR_CVM_011312",
+   "nome": "OI S.A. - EM RECUPERAÇÃO JUDICIAL",
+   "periodo_em_foco": "todos",
+   "linhas_base_v15_5": 56,
+   "linhas_base_no_foco": 56,
+   "linhas_no_foco_com_regressora_ampliada_nula": {
+    "cfo_assets_pct": 2,
+    "revenue_growth_pct": 0,
+    "debt_assets_pct": 0
+   },
+   "complete_ampliado_falso_no_foco": 2,
+   "formacoes_excluidas_por_causa_contabil_no_foco": 3,
+   "casos": 5,
+   "classe": "ausencia_justificada",
+   "so_ausencia_estrutural_2011": false
+  },
+  {
+   "rotulo": "Americanas (Lojas Americanas)",
+   "company_id": "BR_CVM_008087",
+   "nome": "LOJAS AMERICANAS S.A.",
+   "periodo_em_foco": "todos",
+   "linhas_base_v15_5": 38,
+   "linhas_base_no_foco": 38,
+   "linhas_no_foco_com_regressora_ampliada_nula": {
+    "cfo_assets_pct": 0,
+    "revenue_growth_pct": 0,
+    "debt_assets_pct": 0
+   },
+   "complete_ampliado_falso_no_foco": 0,
+   "formacoes_excluidas_por_causa_contabil_no_foco": 2,
+   "casos": 2,
+   "classe": "ok",
+   "so_ausencia_estrutural_2011": true
+  },
+  {
+   "rotulo": "Americanas (Americanas S.A.)",
+   "company_id": "BR_CVM_020990",
+   "nome": "AMERICANAS S.A. - em Recuperação Judicial",
+   "periodo_em_foco": "todos",
+   "linhas_base_v15_5": 53,
+   "linhas_base_no_foco": 53,
+   "linhas_no_foco_com_regressora_ampliada_nula": {
+    "cfo_assets_pct": 1,
+    "revenue_growth_pct": 0,
+    "debt_assets_pct": 0
+   },
+   "complete_ampliado_falso_no_foco": 1,
+   "formacoes_excluidas_por_causa_contabil_no_foco": 3,
+   "casos": 4,
+   "classe": "ausencia_justificada",
+   "so_ausencia_estrutural_2011": false
+  }
+ ]
+}

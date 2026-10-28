@@ -1,0 +1,464 @@
+formações 2011 T1-T3 com missing_or_invalid_feature (todas as companhias): {'2011-06-30': 189, '2011-03-31': 180, '2011-09-30': 195} ; ativo médio nulo no painel de formação 2011 T1-T3: 943 de 951
+varredura da base (crescimento por transição de escopo): {"linhas_base_com_crescimento_nulo": 234, "com_comparativo_zero_e_atual_positivo": 44, "transicao_de_escopo_no_mesmo_documento": 14, "atual_igual_nos_dois_escopos_recuperavel": 4, "recuperaveis_que_entrariam_no_ampliado": 4, "recuperaveis_que_entrariam_no_mercado": 0, "companhias_recuperaveis": ["BR_CVM_022780", "BR_CVM_024929"], "limite": "janelas do ano civil (início em 1º de janeiro); exercício não civil não é varrido"}
+{
+ "pergunta": "Lacunas da lista herdada (reapresentação sem ponte, escopo misto ou total ausente) na base v15.5 e sua causa",
+ "fonte_da_lista": "PENDENCIAS_PROXIMA_VERSAO.md §4 (texto da v13); o catálogo caso a caso da revisão de ausências v12.3 não está mais no disco",
+ "formacoes_2011_t1_t3_missing_or_invalid_feature_todas_as_companhias": {
+  "2011-06-30": 189,
+  "2011-03-31": 180,
+  "2011-09-30": 195
+ },
+ "ativo_medio_nulo_no_painel_de_formacao_2011_t1_t3": {
+  "nulos": 943,
+  "linhas": 951
+ },
+ "por_classe": {
+  "ok": 6,
+  "ausencia_justificada": 10,
+  "erro_para_v16": 2,
+  "a_conferir": 0
+ },
+ "casos_por_classe": {
+  "ausencia_justificada": 73,
+  "erro_para_v16": 6,
+  "a_conferir": 0
+ },
+ "nota_classe_ok": "ok = nenhuma lacuna da companhia/período na base v15.5, ou só a ausência estrutural geral das formações de 2011 T1-T3 (ativo médio sem o ITR de 2010)",
+ "varredura_crescimento_transicao_de_escopo_base_inteira": {
+  "linhas_base_com_crescimento_nulo": 234,
+  "com_comparativo_zero_e_atual_positivo": 44,
+  "transicao_de_escopo_no_mesmo_documento": 14,
+  "atual_igual_nos_dois_escopos_recuperavel": 4,
+  "recuperaveis_que_entrariam_no_ampliado": 4,
+  "recuperaveis_que_entrariam_no_mercado": 0,
+  "companhias_recuperaveis": [
+   "BR_CVM_022780",
+   "BR_CVM_024929"
+  ],
+  "limite": "janelas do ano civil (início em 1º de janeiro); exercício não civil não é varrido"
+ },
+ "correcao_crescimento_escopo": "Estender a regra B3 (data/audits/didatico_v15_20261025/equivalencia_escopo_b3.py, critério B) ao crescimento do mesmo documento (revenue_ytd_yoy_same_doc / revenue_growth_pct): quando o comparativo do ano anterior é zero no escopo usado, o outro escopo do mesmo documento tem comparativo positivo e o acumulado corrente é igual nos dois escopos (0,5% ou 4 unidades), usar o crescimento do outro escopo, com a marca escopo_equivalente_b3; alternativa no motor: na B11 (quarterly_research.zero_comparative_from_prior_document), aceitar o comparativo do outro escopo do mesmo documento sob a mesma condição. É extensão de regra adotada (decisão do pesquisador).",
+ "companhias": [
+  {
+   "rotulo": "GPA 12/2020",
+   "company_id": "BR_CVM_014826",
+   "nome": "CIA BRASILEIRA DE DISTRIBUICAO",
+   "periodo_em_foco": [
+    "2020-12-31",
+    "2020-12-31"
+   ],
+   "linhas_base_v15_5": 56,
+   "linhas_base_no_foco": 1,
+   "linhas_no_foco_com_regressora_ampliada_nula": {
+    "cfo_assets_pct": 0,
+    "revenue_growth_pct": 0,
+    "debt_assets_pct": 0
+   },
+   "complete_ampliado_falso_no_foco": 0,
+   "formacoes_excluidas_por_causa_contabil_no_foco": 0,
+   "casos": 0,
+   "classe": "ok",
+   "so_ausencia_estrutural_2011": false
+  },
+  {
+   "rotulo": "Equatorial 2011-2013",
+   "company_id": "BR_CVM_020010",
+   "nome": "EQUATORIAL S.A.",
+   "periodo_em_foco": [
+    "2011-01-01",
+    "2013-12-31"
+   ],
+   "linhas_base_v15_5": 58,
+   "linhas_base_no_foco": 9,
+   "linhas_no_foco_com_regressora_ampliada_nula": {
+    "cfo_assets_pct": 0,
+    "revenue_growth_pct": 0,
+    "debt_assets_pct": 0
+   },
+   "complete_ampliado_falso_no_foco": 0,
+   "formacoes_excluidas_por_causa_contabil_no_foco": 3,
+   "casos": 3,
+   "classe": "ausencia_justificada",
+   "so_ausencia_estrutural_2011": false
+  },
+  {
+   "rotulo": "Equatorial 2011-2013 (Equatorial Pará, conferida à parte)",
+   "company_id": "BR_CVM_018309",
+   "nome": "EQUATORIAL PARÁ DISTRIBUIDORA DE ENERGIA S.A.",
+   "periodo_em_foco": [
+    "2011-01-01",
+    "2013-12-31"
+   ],
+   "linhas_base_v15_5": 30,
+   "linhas_base_no_foco": 0,
+   "linhas_no_foco_com_regressora_ampliada_nula": {
+    "cfo_assets_pct": 0,
+    "revenue_growth_pct": 0,
+    "debt_assets_pct": 0
+   },
+   "complete_ampliado_falso_no_foco": 0,
+   "formacoes_excluidas_por_causa_contabil_no_foco": 0,
+   "casos": 0,
+   "classe": "ok",
+   "so_ausencia_estrutural_2011": false
+  },
+  {
+   "rotulo": "Braskem 2011",
+   "company_id": "BR_CVM_004820",
+   "nome": "BRASKEM S.A.",
+   "periodo_em_foco": [
+    "2011-01-01",
+    "2011-12-31"
+   ],
+   "linhas_base_v15_5": 57,
+   "linhas_base_no_foco": 1,
+   "linhas_no_foco_com_regressora_ampliada_nula": {
+    "cfo_assets_pct": 0,
+    "revenue_growth_pct": 0,
+    "debt_assets_pct": 0
+   },
+   "complete_ampliado_falso_no_foco": 0,
+   "formacoes_excluidas_por_causa_contabil_no_foco": 3,
+   "casos": 3,
+   "classe": "ausencia_justificada",
+   "so_ausencia_estrutural_2011": false
+  },
+  {
+   "rotulo": "Dexxos 2011",
+   "company_id": "BR_CVM_016632",
+   "nome": "DEXXOS PARTICIPAÇÕES S.A.",
+   "periodo_em_foco": [
+    "2011-01-01",
+    "2011-12-31"
+   ],
+   "linhas_base_v15_5": 40,
+   "linhas_base_no_foco": 0,
+   "linhas_no_foco_com_regressora_ampliada_nula": {
+    "cfo_assets_pct": 0,
+    "revenue_growth_pct": 0,
+    "debt_assets_pct": 0
+   },
+   "complete_ampliado_falso_no_foco": 0,
+   "formacoes_excluidas_por_causa_contabil_no_foco": 4,
+   "casos": 4,
+   "classe": "ausencia_justificada",
+   "so_ausencia_estrutural_2011": false
+  },
+  {
+   "rotulo": "BHG 2011",
+   "company_id": "BR_CVM_020907",
+   "nome": "BHG S.A. - BRAZIL HOSPITALITY GROUP",
+   "periodo_em_foco": [
+    "2011-01-01",
+    "2011-12-31"
+   ],
+   "linhas_base_v15_5": 12,
+   "linhas_base_no_foco": 1,
+   "linhas_no_foco_com_regressora_ampliada_nula": {
+    "cfo_assets_pct": 0,
+    "revenue_growth_pct": 0,
+    "debt_assets_pct": 0
+   },
+   "complete_ampliado_falso_no_foco": 0,
+   "formacoes_excluidas_por_causa_contabil_no_foco": 3,
+   "casos": 3,
+   "classe": "ausencia_justificada",
+   "so_ausencia_estrutural_2011": false
+  },
+  {
+   "rotulo": "TIM (TIM Participações)",
+   "company_id": "BR_CVM_017639",
+   "nome": "TIM PARTICIPACOES S.A.",
+   "periodo_em_foco": "todos",
+   "linhas_base_v15_5": 34,
+   "linhas_base_no_foco": 34,
+   "linhas_no_foco_com_regressora_ampliada_nula": {
+    "cfo_assets_pct": 0,
+    "revenue_growth_pct": 0,
+    "debt_assets_pct": 0
+   },
+   "complete_ampliado_falso_no_foco": 0,
+   "formacoes_excluidas_por_causa_contabil_no_foco": 3,
+   "casos": 3,
+   "classe": "ok",
+   "so_ausencia_estrutural_2011": true
+  },
+  {
+   "rotulo": "TIM (TIM S.A.)",
+   "company_id": "BR_CVM_024929",
+   "nome": "TIM S.A.",
+   "periodo_em_foco": "todos",
+   "linhas_base_v15_5": 21,
+   "linhas_base_no_foco": 21,
+   "linhas_no_foco_com_regressora_ampliada_nula": {
+    "cfo_assets_pct": 2,
+    "revenue_growth_pct": 4,
+    "debt_assets_pct": 0
+   },
+   "complete_ampliado_falso_no_foco": 6,
+   "formacoes_excluidas_por_causa_contabil_no_foco": 0,
+   "casos": 6,
+   "classe": "erro_para_v16",
+   "so_ausencia_estrutural_2011": false
+  },
+  {
+   "rotulo": "Locação (Companhia de Locação das Américas)",
+   "company_id": "BR_CVM_022691",
+   "nome": "Companhia de Locação das Américas",
+   "periodo_em_foco": "todos",
+   "linhas_base_v15_5": 38,
+   "linhas_base_no_foco": 38,
+   "linhas_no_foco_com_regressora_ampliada_nula": {
+    "cfo_assets_pct": 3,
+    "revenue_growth_pct": 1,
+    "debt_assets_pct": 0
+   },
+   "complete_ampliado_falso_no_foco": 3,
+   "formacoes_excluidas_por_causa_contabil_no_foco": 0,
+   "casos": 4,
+   "classe": "ausencia_justificada",
+   "so_ausencia_estrutural_2011": false
+  },
+  {
+   "rotulo": "Armac",
+   "company_id": "BR_CVM_026069",
+   "nome": "ARMAC LOCAÇÃO, LOGÍSTICA E SERVIÇOS S.A.",
+   "periodo_em_foco": "todos",
+   "linhas_base_v15_5": 14,
+   "linhas_base_no_foco": 14,
+   "linhas_no_foco_com_regressora_ampliada_nula": {
+    "cfo_assets_pct": 0,
+    "revenue_growth_pct": 1,
+    "debt_assets_pct": 0
+   },
+   "complete_ampliado_falso_no_foco": 2,
+   "formacoes_excluidas_por_causa_contabil_no_foco": 4,
+   "casos": 5,
+   "classe": "ausencia_justificada",
+   "so_ausencia_estrutural_2011": false
+  },
+  {
+   "rotulo": "Padtec",
+   "company_id": "BR_CVM_018414",
+   "nome": "PADTEC HOLDING S.A.",
+   "periodo_em_foco": "todos",
+   "linhas_base_v15_5": 58,
+   "linhas_base_no_foco": 58,
+   "linhas_no_foco_com_regressora_ampliada_nula": {
+    "cfo_assets_pct": 2,
+    "revenue_growth_pct": 9,
+    "debt_assets_pct": 0
+   },
+   "complete_ampliado_falso_no_foco": 11,
+   "formacoes_excluidas_por_causa_contabil_no_foco": 3,
+   "casos": 14,
+   "classe": "ausencia_justificada",
+   "so_ausencia_estrutural_2011": false
+  },
+  {
+   "rotulo": "Alupar",
+   "company_id": "BR_CVM_021490",
+   "nome": "ALUPAR INVESTIMENTO S/A",
+   "periodo_em_foco": "todos",
+   "linhas_base_v15_5": 50,
+   "linhas_base_no_foco": 50,
+   "linhas_no_foco_com_regressora_ampliada_nula": {
+    "cfo_assets_pct": 0,
+    "revenue_growth_pct": 0,
+    "debt_assets_pct": 0
+   },
+   "complete_ampliado_falso_no_foco": 0,
+   "formacoes_excluidas_por_causa_contabil_no_foco": 0,
+   "casos": 0,
+   "classe": "ok",
+   "so_ausencia_estrutural_2011": false
+  },
+  {
+   "rotulo": "Unipar",
+   "company_id": "BR_CVM_011592",
+   "nome": "UNIPAR CARBOCLORO S.A.",
+   "periodo_em_foco": "todos",
+   "linhas_base_v15_5": 58,
+   "linhas_base_no_foco": 58,
+   "linhas_no_foco_com_regressora_ampliada_nula": {
+    "cfo_assets_pct": 2,
+    "revenue_growth_pct": 7,
+    "debt_assets_pct": 0
+   },
+   "complete_ampliado_falso_no_foco": 8,
+   "formacoes_excluidas_por_causa_contabil_no_foco": 3,
+   "casos": 12,
+   "classe": "ausencia_justificada",
+   "so_ausencia_estrutural_2011": false
+  },
+  {
+   "rotulo": "Telefônica",
+   "company_id": "BR_CVM_017671",
+   "nome": "TELEFÔNICA BRASIL S.A",
+   "periodo_em_foco": "todos",
+   "linhas_base_v15_5": 58,
+   "linhas_base_no_foco": 58,
+   "linhas_no_foco_com_regressora_ampliada_nula": {
+    "cfo_assets_pct": 0,
+    "revenue_growth_pct": 0,
+    "debt_assets_pct": 0
+   },
+   "complete_ampliado_falso_no_foco": 0,
+   "formacoes_excluidas_por_causa_contabil_no_foco": 3,
+   "casos": 3,
+   "classe": "ok",
+   "so_ausencia_estrutural_2011": true
+  },
+  {
+   "rotulo": "RJ Capital",
+   "company_id": "BR_CVM_022330",
+   "nome": "RJ CAPITAL PARTNERS S.A.",
+   "periodo_em_foco": "todos",
+   "linhas_base_v15_5": 5,
+   "linhas_base_no_foco": 5,
+   "linhas_no_foco_com_regressora_ampliada_nula": {
+    "cfo_assets_pct": 0,
+    "revenue_growth_pct": 5,
+    "debt_assets_pct": 0
+   },
+   "complete_ampliado_falso_no_foco": 5,
+   "formacoes_excluidas_por_causa_contabil_no_foco": 0,
+   "casos": 8,
+   "classe": "erro_para_v16",
+   "so_ausencia_estrutural_2011": false
+  },
+  {
+   "rotulo": "Oi",
+   "company_id": "BR_CVM_011312",
+   "nome": "OI S.A. - EM RECUPERAÇÃO JUDICIAL",
+   "periodo_em_foco": "todos",
+   "linhas_base_v15_5": 56,
+   "linhas_base_no_foco": 56,
+   "linhas_no_foco_com_regressora_ampliada_nula": {
+    "cfo_assets_pct": 2,
+    "revenue_growth_pct": 0,
+    "debt_assets_pct": 0
+   },
+   "complete_ampliado_falso_no_foco": 2,
+   "formacoes_excluidas_por_causa_contabil_no_foco": 3,
+   "casos": 5,
+   "classe": "ausencia_justificada",
+   "so_ausencia_estrutural_2011": false
+  },
+  {
+   "rotulo": "Americanas (Lojas Americanas)",
+   "company_id": "BR_CVM_008087",
+   "nome": "LOJAS AMERICANAS S.A.",
+   "periodo_em_foco": "todos",
+   "linhas_base_v15_5": 38,
+   "linhas_base_no_foco": 38,
+   "linhas_no_foco_com_regressora_ampliada_nula": {
+    "cfo_assets_pct": 0,
+    "revenue_growth_pct": 0,
+    "debt_assets_pct": 0
+   },
+   "complete_ampliado_falso_no_foco": 0,
+   "formacoes_excluidas_por_causa_contabil_no_foco": 2,
+   "casos": 2,
+   "classe": "ok",
+   "so_ausencia_estrutural_2011": true
+  },
+  {
+   "rotulo": "Americanas (Americanas S.A.)",
+   "company_id": "BR_CVM_020990",
+   "nome": "AMERICANAS S.A. - em Recuperação Judicial",
+   "periodo_em_foco": "todos",
+   "linhas_base_v15_5": 53,
+   "linhas_base_no_foco": 53,
+   "linhas_no_foco_com_regressora_ampliada_nula": {
+    "cfo_assets_pct": 1,
+    "revenue_growth_pct": 0,
+    "debt_assets_pct": 0
+   },
+   "complete_ampliado_falso_no_foco": 1,
+   "formacoes_excluidas_por_causa_contabil_no_foco": 3,
+   "casos": 4,
+   "classe": "ausencia_justificada",
+   "so_ausencia_estrutural_2011": false
+  }
+ ]
+}
+Equatorial 2011-2013 | 2011-03-31 | formacao_excluida_contabil | missing_or_invalid_feature | ausencia_justificada | formação de 2011 sem ativo médio (ativo de 12 meses antes não está nos dados abertos: ITR só a partir de 2011)
+Equatorial 2011-2013 | 2011-06-30 | formacao_excluida_contabil | missing_or_invalid_feature | ausencia_justificada | formação de 2011 sem ativo médio (ativo de 12 meses antes não está nos dados abertos: ITR só a partir de 2011)
+Equatorial 2011-2013 | 2011-09-30 | formacao_excluida_contabil | core_internal_gap_in_feature | ausencia_justificada | formação de 2011 sem ativo médio (ativo de 12 meses antes não está nos dados abertos: ITR só a partir de 2011); além disso, lacuna interna ['ebit_ttm', 'net_income_total_ttm'] por ['route_disagreement'] (B5 route_disagreement desligada, decisão do pesquisador)
+Braskem 2011 | 2011-03-31 | formacao_excluida_contabil | missing_or_invalid_feature | ausencia_justificada | formação de 2011 sem ativo médio (ativo de 12 meses antes não está nos dados abertos: ITR só a partir de 2011)
+Braskem 2011 | 2011-06-30 | formacao_excluida_contabil | missing_or_invalid_feature | ausencia_justificada | formação de 2011 sem ativo médio (ativo de 12 meses antes não está nos dados abertos: ITR só a partir de 2011)
+Braskem 2011 | 2011-09-30 | formacao_excluida_contabil | core_internal_gap_in_feature | ausencia_justificada | formação de 2011 sem ativo médio (ativo de 12 meses antes não está nos dados abertos: ITR só a partir de 2011); além disso, lacuna interna ['net_income_total_ttm'] por ['route_disagreement'] (B5 route_disagreement desligada, decisão do pesquisador)
+Dexxos 2011 | 2011-03-31 | formacao_excluida_contabil | missing_or_invalid_feature | ausencia_justificada | formação de 2011 sem ativo médio (ativo de 12 meses antes não está nos dados abertos: ITR só a partir de 2011)
+Dexxos 2011 | 2011-06-30 | formacao_excluida_contabil | missing_or_invalid_feature | ausencia_justificada | formação de 2011 sem ativo médio (ativo de 12 meses antes não está nos dados abertos: ITR só a partir de 2011)
+Dexxos 2011 | 2011-09-30 | formacao_excluida_contabil | core_internal_gap_in_feature | ausencia_justificada | formação de 2011 sem ativo médio (ativo de 12 meses antes não está nos dados abertos: ITR só a partir de 2011); além disso, lacuna interna ['net_income_owners_ttm', 'net_income_total_ttm'] por ['route_disagreement'] (B5 route_disagreement desligada, decisão do pesquisador)
+Dexxos 2011 | 2011-09-30 | formacao_excluida_contabil | core_internal_gap_in_feature | ausencia_justificada | formação de 2011 sem ativo médio (ativo de 12 meses antes não está nos dados abertos: ITR só a partir de 2011); além disso, lacuna interna ['net_income_owners_ttm', 'net_income_total_ttm'] por ['route_disagreement'] (B5 route_disagreement desligada, decisão do pesquisador)
+BHG 2011 | 2011-03-31 | formacao_excluida_contabil | missing_or_invalid_feature | ausencia_justificada | formação de 2011 sem ativo médio (ativo de 12 meses antes não está nos dados abertos: ITR só a partir de 2011)
+BHG 2011 | 2011-06-30 | formacao_excluida_contabil | missing_or_invalid_feature | ausencia_justificada | formação de 2011 sem ativo médio (ativo de 12 meses antes não está nos dados abertos: ITR só a partir de 2011)
+BHG 2011 | 2011-09-30 | formacao_excluida_contabil | core_internal_gap_in_feature | ausencia_justificada | formação de 2011 sem ativo médio (ativo de 12 meses antes não está nos dados abertos: ITR só a partir de 2011); além disso, lacuna interna ['net_income_owners_ttm', 'net_income_total_ttm'] por ['route_disagreement'] (B5 route_disagreement desligada, decisão do pesquisador)
+TIM (TIM Participações) | 2011-03-31 | formacao_excluida_contabil | missing_or_invalid_feature | ausencia_justificada | formação de 2011 sem ativo médio (ativo de 12 meses antes não está nos dados abertos: ITR só a partir de 2011)
+TIM (TIM Participações) | 2011-06-30 | formacao_excluida_contabil | missing_or_invalid_feature | ausencia_justificada | formação de 2011 sem ativo médio (ativo de 12 meses antes não está nos dados abertos: ITR só a partir de 2011)
+TIM (TIM Participações) | 2011-09-30 | formacao_excluida_contabil | missing_or_invalid_feature | ausencia_justificada | formação de 2011 sem ativo médio (ativo de 12 meses antes não está nos dados abertos: ITR só a partir de 2011)
+TIM (TIM S.A.) | 2021-03-31 | linha_base_regressora_nula | revenue_growth_pct | erro_para_v16 | transição de escopo: comparativo zero no escopo usado (consolidado) e 4,215,308,000 no outro escopo do mesmo documento (atual no outro escopo 4,339,763,000 contra 4,339,763,000); a B11 não se aplica (o documento do ano anterior não tem o escopo usado) e o catálogo B3 só cobre TTM somados (roa, giro, FCO), não o crescimento do mesmo documento; o atual é igual nos dois escopos (critério B da B3: até 0,5% ou 4 unidades da escala), então o crescimento do outro escopo no mesmo documento (+2.95%) é recuperável estendendo a B3 a revenue_ytd_yoy_same_doc
+TIM (TIM S.A.) | 2021-06-30 | linha_base_regressora_nula | revenue_growth_pct | erro_para_v16 | transição de escopo: comparativo zero no escopo usado (consolidado) e 8,202,414,000 no outro escopo do mesmo documento (atual no outro escopo 8,746,763,000 contra 8,746,763,000); a B11 não se aplica (o documento do ano anterior não tem o escopo usado) e o catálogo B3 só cobre TTM somados (roa, giro, FCO), não o crescimento do mesmo documento; o atual é igual nos dois escopos (critério B da B3: até 0,5% ou 4 unidades da escala), então o crescimento do outro escopo no mesmo documento (+6.64%) é recuperável estendendo a B3 a revenue_ytd_yoy_same_doc
+TIM (TIM S.A.) | 2021-09-30 | linha_base_regressora_nula | revenue_growth_pct | erro_para_v16 | transição de escopo: comparativo zero no escopo usado (consolidado) e 12,589,783,000 no outro escopo do mesmo documento (atual no outro escopo 13,258,577,000 contra 13,258,577,000); a B11 não se aplica (o documento do ano anterior não tem o escopo usado) e o catálogo B3 só cobre TTM somados (roa, giro, FCO), não o crescimento do mesmo documento; o atual é igual nos dois escopos (critério B da B3: até 0,5% ou 4 unidades da escala), então o crescimento do outro escopo no mesmo documento (+5.31%) é recuperável estendendo a B3 a revenue_ytd_yoy_same_doc
+TIM (TIM S.A.) | 2022-06-30 | linha_base_regressora_nula | cfo_assets_pct | ausencia_justificada | cfo_ttm internal scope_transition_blocked (operando YTD_prior): transição consolidado/individual entre os operandos (escopo misto; B3 não prova a equivalência); motivos ['account_period_not_available_at_cutoff', 'accounting_basis_unproven_after_restatement', 'missing_or_restricted_component']
+TIM (TIM S.A.) | 2022-09-30 | linha_base_regressora_nula | cfo_assets_pct | ausencia_justificada | cfo_ttm internal scope_transition_blocked (operando YTD_prior): transição consolidado/individual entre os operandos (escopo misto; B3 não prova a equivalência); motivos ['account_period_not_available_at_cutoff', 'accounting_basis_unproven_after_restatement', 'missing_or_restricted_component']
+TIM (TIM S.A.) | 2026-03-31 | linha_base_regressora_nula | revenue_growth_pct | ausencia_justificada | transição de escopo: comparativo zero no escopo usado (consolidado) e 6,393,641,000 no outro escopo do mesmo documento (atual no outro escopo 6,766,305,000 contra 6,806,150,000); a B11 não se aplica (o documento do ano anterior não tem o escopo usado) e o catálogo B3 só cobre TTM somados (roa, giro, FCO), não o crescimento do mesmo documento; o atual difere entre os escopos (equivalência não provada)
+Locação (Companhia de Locação das Américas) | 2017-06-30 | linha_base_regressora_nula | cfo_assets_pct | ausencia_justificada | cfo_ttm internal scope_transition_blocked (operando YTD_prior): transição consolidado/individual entre os operandos (escopo misto; B3 não prova a equivalência); motivos ['account_period_not_available_at_cutoff', 'accounting_basis_context_insufficient', 'missing_or_restricted_component']
+Locação (Companhia de Locação das Américas) | 2017-09-30 | linha_base_regressora_nula | cfo_assets_pct | ausencia_justificada | cfo_ttm internal scope_transition_blocked (operando YTD_prior): transição consolidado/individual entre os operandos (escopo misto; B3 não prova a equivalência); motivos ['account_period_not_available_at_cutoff', 'accounting_basis_context_insufficient', 'missing_or_restricted_component']
+Locação (Companhia de Locação das Américas) | 2018-03-31 | linha_base_regressora_nula | cfo_assets_pct | ausencia_justificada | cfo_ttm internal scope_transition_blocked (operando YTD_prior): transição consolidado/individual entre os operandos (escopo misto; B3 não prova a equivalência); motivos ['account_period_not_available_at_cutoff', 'accounting_basis_context_insufficient', 'missing_or_restricted_component']
+Locação (Companhia de Locação das Américas) | 2018-03-31 | linha_base_regressora_nula | revenue_growth_pct | ausencia_justificada | janela do ano anterior não publicada no próprio documento
+Armac | 2023-03-31 | formacao_excluida_contabil | mixed_scope_feature | ausencia_justificada | escopo misto entre os operandos (consolidado diferente do individual de fato; a B3 não prova a equivalência); sem causa de lacuna de TTM
+Armac | 2023-06-30 | formacao_excluida_contabil | mixed_scope_feature | ausencia_justificada | escopo misto entre os operandos (consolidado diferente do individual de fato; a B3 não prova a equivalência); sem causa de lacuna de TTM
+Armac | 2024-06-30 | formacao_excluida_contabil | mixed_scope_feature | ausencia_justificada | escopo misto entre os operandos (consolidado diferente do individual de fato; a B3 não prova a equivalência); scope_transition_blocked
+Armac | 2024-09-30 | formacao_excluida_contabil | mixed_scope_feature | ausencia_justificada | escopo misto entre os operandos (consolidado diferente do individual de fato; a B3 não prova a equivalência); scope_transition_blocked
+Armac | 2022-03-31 | linha_base_regressora_nula | revenue_growth_pct | ausencia_justificada | transição de escopo: comparativo zero no escopo usado (consolidado) e 51,755,000 no outro escopo do mesmo documento (atual no outro escopo 148,148,000 contra 195,416,000); a B11 não se aplica (o documento do ano anterior não tem o escopo usado) e o catálogo B3 só cobre TTM somados (roa, giro, FCO), não o crescimento do mesmo documento; o atual difere entre os escopos (equivalência não provada)
+Padtec | 2011-03-31 | formacao_excluida_contabil | missing_or_invalid_feature | ausencia_justificada | formação de 2011 sem ativo médio (ativo de 12 meses antes não está nos dados abertos: ITR só a partir de 2011)
+Padtec | 2011-06-30 | formacao_excluida_contabil | missing_or_invalid_feature | ausencia_justificada | formação de 2011 sem ativo médio (ativo de 12 meses antes não está nos dados abertos: ITR só a partir de 2011)
+Padtec | 2011-09-30 | formacao_excluida_contabil | missing_or_invalid_feature | ausencia_justificada | formação de 2011 sem ativo médio (ativo de 12 meses antes não está nos dados abertos: ITR só a partir de 2011)
+Padtec | 2017-03-31 | linha_base_regressora_nula | cfo_assets_pct | ausencia_justificada | curadoria documentada (value_corrections): TTM do FCO mistura o acumulado de 2016 original com o anual reapresentado (mesmo defeito dos giros, E06 d);revenue_ttm:operando do giro: mesma mistura de bases; receita TTM negativa
+Padtec | 2017-06-30 | linha_base_regressora_nula | cfo_assets_pct | ausencia_justificada | curadoria documentada (value_corrections): TTM do FCO mistura o acumulado de 2016 original com o anual reapresentado (mesmo defeito dos giros, E06 d);revenue_ttm:operando do giro: mesma mistura de bases; receita TTM negativa
+Padtec | 2019-03-31 | linha_base_regressora_nula | revenue_growth_pct | ausencia_justificada | receita do período publicada como zero (crescimento indefinido)
+Padtec | 2019-06-30 | linha_base_regressora_nula | revenue_growth_pct | ausencia_justificada | receita do período publicada como zero (crescimento indefinido)
+Padtec | 2019-09-30 | linha_base_regressora_nula | revenue_growth_pct | ausencia_justificada | receita do período publicada como zero (crescimento indefinido)
+Padtec | 2019-12-31 | linha_base_regressora_nula | revenue_growth_pct | ausencia_justificada | receita do período publicada como zero (crescimento indefinido)
+Padtec | 2020-03-31 | linha_base_regressora_nula | revenue_growth_pct | ausencia_justificada | receita do período publicada como zero (crescimento indefinido)
+Padtec | 2020-06-30 | linha_base_regressora_nula | revenue_growth_pct | ausencia_justificada | comparativo do ano anterior publicado como zero nos dois escopos (base zero real; a B11 não acha valor não nulo no documento do próprio período)
+Padtec | 2020-09-30 | linha_base_regressora_nula | revenue_growth_pct | ausencia_justificada | comparativo do ano anterior publicado como zero nos dois escopos (base zero real; a B11 não acha valor não nulo no documento do próprio período)
+Padtec | 2020-12-31 | linha_base_regressora_nula | revenue_growth_pct | ausencia_justificada | comparativo do ano anterior publicado como zero nos dois escopos (base zero real; a B11 não acha valor não nulo no documento do próprio período)
+Padtec | 2020-12-31 | linha_base_regressora_nula | revenue_growth_pct | ausencia_justificada | comparativo do ano anterior publicado como zero nos dois escopos (base zero real; a B11 não acha valor não nulo no documento do próprio período)
+Unipar | 2011-03-31 | formacao_excluida_contabil | missing_or_invalid_feature | ausencia_justificada | formação de 2011 sem ativo médio (ativo de 12 meses antes não está nos dados abertos: ITR só a partir de 2011)
+Unipar | 2011-06-30 | formacao_excluida_contabil | missing_or_invalid_feature | ausencia_justificada | formação de 2011 sem ativo médio (ativo de 12 meses antes não está nos dados abertos: ITR só a partir de 2011)
+Unipar | 2011-09-30 | formacao_excluida_contabil | missing_or_invalid_feature | ausencia_justificada | formação de 2011 sem ativo médio (ativo de 12 meses antes não está nos dados abertos: ITR só a partir de 2011)
+Unipar | 2013-03-31 | linha_base_regressora_nula | revenue_growth_pct | ausencia_justificada | receita do período publicada como zero (crescimento indefinido)
+Unipar | 2013-06-30 | linha_base_regressora_nula | cfo_assets_pct | ausencia_justificada | cfo_ttm internal scope_transition_blocked (operando YTD_prior): transição consolidado/individual entre os operandos (escopo misto; B3 não prova a equivalência); motivos ['account_period_not_available_at_cutoff', 'accounting_basis_unproven_after_restatement', 'missing_or_restricted_component']
+Unipar | 2013-09-30 | linha_base_regressora_nula | revenue_growth_pct | ausencia_justificada | receita do período publicada como zero (crescimento indefinido)
+Unipar | 2013-12-31 | linha_base_regressora_nula | revenue_growth_pct | ausencia_justificada | comparativo do ano anterior publicado como zero nos dois escopos (base zero real; a B11 não acha valor não nulo no documento do próprio período)
+Unipar | 2014-03-31 | linha_base_regressora_nula | cfo_assets_pct | ausencia_justificada | cfo_ttm internal basis_operand_restated (operando None): operando de período reapresentado sem ponte (reapresentação sem ponte); motivos ['accounting_basis_unproven_after_restatement', 'missing_or_restricted_component']
+Unipar | 2014-03-31 | linha_base_regressora_nula | revenue_growth_pct | ausencia_justificada | comparativo do ano anterior publicado como zero nos dois escopos (base zero real; a B11 não acha valor não nulo no documento do próprio período)
+Unipar | 2014-06-30 | linha_base_regressora_nula | revenue_growth_pct | ausencia_justificada | comparativo do ano anterior publicado como zero nos dois escopos (base zero real; a B11 não acha valor não nulo no documento do próprio período)
+Unipar | 2014-09-30 | linha_base_regressora_nula | revenue_growth_pct | ausencia_justificada | comparativo do ano anterior publicado como zero nos dois escopos (base zero real; a B11 não acha valor não nulo no documento do próprio período)
+Unipar | 2016-12-31 | linha_base_regressora_nula | revenue_growth_pct | ausencia_justificada | janela do ano anterior não publicada no próprio documento
+Telefônica | 2011-03-31 | formacao_excluida_contabil | missing_or_invalid_feature | ausencia_justificada | formação de 2011 sem ativo médio (ativo de 12 meses antes não está nos dados abertos: ITR só a partir de 2011)
+Telefônica | 2011-06-30 | formacao_excluida_contabil | missing_or_invalid_feature | ausencia_justificada | formação de 2011 sem ativo médio (ativo de 12 meses antes não está nos dados abertos: ITR só a partir de 2011)
+Telefônica | 2011-09-30 | formacao_excluida_contabil | missing_or_invalid_feature | ausencia_justificada | formação de 2011 sem ativo médio (ativo de 12 meses antes não está nos dados abertos: ITR só a partir de 2011)
+RJ Capital | 2012-09-30 | linha_base_regressora_nula | revenue_growth_pct | ausencia_justificada | receita do período publicada como zero (crescimento indefinido)
+RJ Capital | 2013-03-31 | linha_base_regressora_nula | revenue_growth_pct | ausencia_justificada | receita do período publicada como zero (crescimento indefinido)
+RJ Capital | 2013-06-30 | linha_base_regressora_nula | revenue_growth_pct | ausencia_justificada | receita do período publicada como zero (crescimento indefinido)
+RJ Capital | 2013-09-30 | linha_base_regressora_nula | revenue_growth_pct | ausencia_justificada | receita do período publicada como zero (crescimento indefinido)
+RJ Capital | 2013-09-30 | linha_base_regressora_nula | revenue_growth_pct | ausencia_justificada | receita do período publicada como zero (crescimento indefinido)
+RJ Capital | 2013-03-31 | linha_base_valor_a_corrigir | cfo_assets_pct | erro_para_v16 | cfo_ttm soma operandos DFC_MI e DFC_MD num escopo excluído da invariância (falha da exclusão; ver dfc_invariancia.json); 1 linha(s) da base
+RJ Capital | 2013-09-30 | linha_base_valor_a_corrigir | cfo_assets_pct | erro_para_v16 | cfo_ttm soma operandos DFC_MI e DFC_MD num escopo excluído da invariância (falha da exclusão; ver dfc_invariancia.json); 2 linha(s) da base
+RJ Capital | 2013-06-30 | linha_base_valor_a_corrigir | cfo_assets_pct | erro_para_v16 | cfo_ttm soma operandos DFC_MI e DFC_MD num escopo excluído da invariância (falha da exclusão; ver dfc_invariancia.json); 1 linha(s) da base
+Oi | 2011-03-31 | formacao_excluida_contabil | missing_or_invalid_feature | ausencia_justificada | formação de 2011 sem ativo médio (ativo de 12 meses antes não está nos dados abertos: ITR só a partir de 2011)
+Oi | 2011-06-30 | formacao_excluida_contabil | missing_or_invalid_feature | ausencia_justificada | formação de 2011 sem ativo médio (ativo de 12 meses antes não está nos dados abertos: ITR só a partir de 2011)
+Oi | 2011-09-30 | formacao_excluida_contabil | missing_or_invalid_feature | ausencia_justificada | formação de 2011 sem ativo médio (ativo de 12 meses antes não está nos dados abertos: ITR só a partir de 2011)
+Oi | 2014-06-30 | linha_base_regressora_nula | cfo_assets_pct | ausencia_justificada | cfo_ttm internal source_window_never_published (operando YTD_prior): código do painel para o operando do ano anterior; na Oi, escopo excluído da invariância do DFC (métodos separados), a janela existe no outro método: causa provável é a separação dos métodos, a confirmar; motivos ['account_period_not_available_at_cutoff', 'accounting_basis_context_insufficient', 'missing_or_restricted_component']
+Oi | 2014-09-30 | linha_base_regressora_nula | cfo_assets_pct | ausencia_justificada | cfo_ttm internal source_window_never_published (operando YTD_prior): código do painel para o operando do ano anterior; na Oi, escopo excluído da invariância do DFC (métodos separados), a janela existe no outro método: causa provável é a separação dos métodos, a confirmar; motivos ['account_period_not_available_at_cutoff', 'accounting_basis_context_insufficient', 'missing_or_restricted_component']
+Americanas (Lojas Americanas) | 2011-06-30 | formacao_excluida_contabil | missing_or_invalid_feature | ausencia_justificada | formação de 2011 sem ativo médio (ativo de 12 meses antes não está nos dados abertos: ITR só a partir de 2011)
+Americanas (Lojas Americanas) | 2011-09-30 | formacao_excluida_contabil | missing_or_invalid_feature | ausencia_justificada | formação de 2011 sem ativo médio (ativo de 12 meses antes não está nos dados abertos: ITR só a partir de 2011)
+Americanas (Americanas S.A.) | 2011-03-31 | formacao_excluida_contabil | missing_or_invalid_feature | ausencia_justificada | formação de 2011 sem ativo médio (ativo de 12 meses antes não está nos dados abertos: ITR só a partir de 2011)
+Americanas (Americanas S.A.) | 2011-06-30 | formacao_excluida_contabil | missing_or_invalid_feature | ausencia_justificada | formação de 2011 sem ativo médio (ativo de 12 meses antes não está nos dados abertos: ITR só a partir de 2011)
+Americanas (Americanas S.A.) | 2011-09-30 | formacao_excluida_contabil | missing_or_invalid_feature | ausencia_justificada | formação de 2011 sem ativo médio (ativo de 12 meses antes não está nos dados abertos: ITR só a partir de 2011)
+Americanas (Americanas S.A.) | 2021-09-30 | linha_base_regressora_nula | cfo_assets_pct | ausencia_justificada | cfo_ttm internal account_label_not_verified (operando None): total do FCO ausente/descrição não verificada no formulário (caso documentado em c2/casos_pendentes.json); motivos ['mapping_or_source_unavailable:cfo']

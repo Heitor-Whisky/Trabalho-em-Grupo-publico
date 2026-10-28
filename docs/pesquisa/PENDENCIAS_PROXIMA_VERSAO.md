@@ -111,26 +111,39 @@ registro do que foi feito fica nos commits e nos LEIA_ME das entregas. A entrega
 
 ## 4. Itens antigos ainda abertos
 
-**Esperados da v15, a conferir caso a caso (a recontagem por causa está no LEIA_ME da base):**
-- ROA tardios, Profarma 09/2023, BrasilAgro 12/2022 e 03/2023 e Grupo Mateus 12/2025: a primeira versão do documento só existia
-  nos metadados da CVM; as versões originais do RAD devem recuperá-los.
-- Reapresentação sem ponte, escopo misto ou total ausente: GPA 12/2020, Equatorial 2011-2013, Braskem, Dexxos e BHG 2011, TIM,
-  Locação, Armac, Padtec, Alupar, Unipar, Telefônica, RJ Capital, Oi e Americanas. Parte depende do RAD e parte da regra B3 de escopo misto (feita; ver a recontagem).
-- Beta com menos de 24 meses por antecessoras não emendadas (AMBV3, IMCH3, JPSA, ALLL3): a v15 liga o beta pela seleção anterior
-  da companhia e pelas sucessões datadas; conferir quais continuam curtos.
-- Limite registrado do motor: na regra da mesma referência, um documento posterior com versão maior que a do documento fixado não
-  passa pela conferência de janela substituída. Com as versões do RAD no PIT, conferir se o caso passa a ocorrer.
+**Conferidos na Fase 1 da v16 (28/10/2026).** A evidência caso a caso está em
+`data/audits/conferencias_v16_20261028/` ([LEIA_ME](../../data/audits/conferencias_v16_20261028/LEIA_ME.md) e
+`classificacao_v16.csv`).
 
-**Abertos, sem tratamento na v15** (triagem de 28/10/2026: nenhum afeta a base vigente; seguem abertos):
-- Invariância do DFC fora dos 13 escopos de companhia com totais divergentes entre métodos (a conferir).
-- Referência ambígua da Eletropar 2014-06 (a conferir).
-- Rumo Logística (CVM 23450) como antecessora da Rumo S.A.: exigiria pôr a companhia no painel contábil.
-- E06 (CelgT, Bemobi, ITR 2026 da TIM, giro da Padtec) e Padtec no E05: o catálogo de regras documentais vigente
-  (`data/audits/v15_20261024/documentary_control_rules_v6.json`) já tem regras da CelgT, da Bemobi e da Padtec; a conferir se
-  fecham os quatro.
-- Desempenho do motor: deduplicar a trilha de cálculo, integrar sem gravar o painel longo duas vezes e usar grupos de linhas
-  maiores na consolidação (este é o A7 antigo, de desempenho; não confundir com o A7 do plano da v15, a DFP 2026, já feito). A
-  conferir se alguma das três entrou desde a v12.
+Fechados, sem pendência:
+- ROA tardios (Profarma, BrasilAgro, Grupo Mateus): recuperados pela versão 1 do RAD.
+- Reapresentações sem ponte: 6 casos ok e 10 ausências justificadas.
+- Betas curtos AMBV3, JPSA4, ALLL3 (2011) e IMCH3: ausências justificadas. IGTI3 e RAIL3: ok.
+- Eletropar 2014-06: ausência justificada. O ITR veio datado de 30/03 por erro de preenchimento, e a companhia não tem linha na base.
+- E06: CelgT (ausência justificada), Bemobi e Padtec no E05 (ok).
+- Invariância do DFC fora dos 13 escopos: ok, 60 pares e nenhum divergente.
+- Desempenho do motor: a trilha por referência já entrou. Integrar sem o arquivo longo e usar grupos de linhas maiores são
+  otimizações opcionais, sem efeito nos valores.
+
+Correções agendadas para a Fase 5, cada uma atrás de chave nova:
+- Motor contábil:
+  - invariância do DFC pelo escopo efetivo (4 escopos individuais herdados, 19 células);
+  - método do DFC na rota dos trimestres aceitos (RJ Capital 03/2013);
+  - janela substituída por documento de versão maior (JBS 2016-03-31, 2 células de capex);
+  - comparativos do ITR 2026 da TIM na política de escopo, depois de ler o PDF.
+  - Com elas, o comparador v16 × v15.1 passa a ter uma lista fechada de mudanças admitidas.
+- Formação e base:
+  - betas com antecessora de outra companhia (ABEV3, MEAL3, TIET; 19 linhas);
+  - data de conhecimento do FCO da BrasilAgro em 03/2023 (1 linha; o diagnóstico ainda precisa ser concluído).
+
+Decisões do pesquisador, novas:
+- crescimento pelo comparativo individual quando o consolidado vem zero (TIM S.A. 2021 e Unicasa 06/2013, 4 linhas);
+- giro da Padtec 2016-12 como NA (1 linha);
+- data do ITR da Eletropar (recomendação: manter).
+
+**Abertos, com execução no plano da v16:**
+- Rumo Logística (CVM 23450) como antecessora da Rumo S.A.: entra no painel contábil (Fases 4 e 5). A série RUMO3.B3 existe
+  (481 pregões, 2015-04-01 a 2017-03-10).
 - Higiene de código da formação: um só ponto para o símbolo B3 (`ticker + ".B3"`), uma só lógica de antecessora
   (`predecessor_maturity` e `prior_eligible_formations`) e proteção contra símbolo repetido entre arquivos de referência. Estava
   guardada para a próxima formação nova. Conferido em 28/10/2026: o símbolo B3 é montado em 2 pontos e as duas lógicas de

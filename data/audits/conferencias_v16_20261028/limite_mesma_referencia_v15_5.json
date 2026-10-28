@@ -1,0 +1,179 @@
+{
+ "item": "(c) Limite registrado do motor: documento posterior da mesma referência com versão maior",
+ "rodada": {
+  "tolerance_brl": "0.01",
+  "deferred_knowledge": {
+   "enabled": true,
+   "lookback_quarters": 9,
+   "max_candidates": 4,
+   "same_reference_documents": true
+  }
+ },
+ "celulas_adiadas": 1921,
+ "primeira_passagem": 1713,
+ "reensaio_mesma_referencia": 208,
+ "com_documento_mesma_referencia_versao_maior": 190,
+ "observacoes_com_o_caso": 23,
+ "observacoes_do_painel_com_documento_posterior_de_versao_maior": 992,
+ "celulas_do_reensaio_fora_do_motor_yoy_panel": 0,
+ "companhias_com_o_caso": 16,
+ "versoes_observacao_x_mesma_referencia": [
+  {
+   "observation_version": 1,
+   "same_reference_versions": "2",
+   "len": 125
+  },
+  {
+   "observation_version": 2,
+   "same_reference_versions": "3",
+   "len": 50
+  },
+  {
+   "observation_version": 1,
+   "same_reference_versions": "1",
+   "len": 18
+  },
+  {
+   "observation_version": 3,
+   "same_reference_versions": "4",
+   "len": 14
+  },
+  {
+   "observation_version": 1,
+   "same_reference_versions": "2;3",
+   "len": 1
+  }
+ ],
+ "celulas_com_origem_tardia_nao_conferida": 190,
+ "celulas_que_a_conferencia_teria_recusado": 2,
+ "janelas_marcadas": 2,
+ "regras_v6_nas_janelas_marcadas": [],
+ "calibracao": {
+  "checked_origins": 5103,
+  "replica_valida": true,
+  "nota": "Origens tardias que o motor conferiu (primeira passagem e reensaio); a réplica tem de dar zero."
+ },
+ "contas_candidatas_valores_divergentes_entre_arquivos": 0,
+ "origens_sem_linha": 0,
+ "base_v15_5": {
+  "linhas_nas_observacoes_com_o_caso_qualquer_variavel": 10,
+  "variaveis_do_caso_nessas_linhas": [
+   {
+    "company_id": "BR_CVM_020931",
+    "reference_date": "2012-03-31",
+    "variable": [
+     "capex_intangible_quarter",
+     "capex_partial_ppe_quarter",
+     "capex_ppe_quarter",
+     "capex_quarter"
+    ],
+    "in_base_vars": false
+   },
+   {
+    "company_id": "BR_CVM_020575",
+    "reference_date": "2016-03-31",
+    "variable": [
+     "capex_partial_ppe_quarter",
+     "capex_ppe_quarter"
+    ],
+    "in_base_vars": false
+   },
+   {
+    "company_id": "BR_CVM_011592",
+    "reference_date": "2016-12-31",
+    "variable": [
+     "cfo_ttm_prior_year_at_current_cutoff",
+     "ebit_ttm_prior_year_at_current_cutoff",
+     "net_income_total_ttm_prior_year_at_current_cutoff",
+     "revenue_ttm_prior_year_at_current_cutoff"
+    ],
+    "in_base_vars": false
+   },
+   {
+    "company_id": "BR_CVM_020036",
+    "reference_date": "2011-06-30",
+    "variable": [
+     "capex_extended_ttm"
+    ],
+    "in_base_vars": false
+   },
+   {
+    "company_id": "BR_CVM_020575",
+    "reference_date": "2015-12-31",
+    "variable": [
+     "capex_intangible_ttm"
+    ],
+    "in_base_vars": false
+   },
+   {
+    "company_id": "BR_CVM_019445",
+    "reference_date": "2013-03-31",
+    "variable": [
+     "capex_quarter"
+    ],
+    "in_base_vars": false
+   },
+   {
+    "company_id": "BR_CVM_024260",
+    "reference_date": "2022-12-31",
+    "variable": [
+     "net_income_owners_ttm"
+    ],
+    "in_base_vars": false
+   },
+   {
+    "company_id": "BR_CVM_020575",
+    "reference_date": "2014-12-31",
+    "variable": [
+     "capex_ppe_ttm"
+    ],
+    "in_base_vars": false
+   },
+   {
+    "company_id": "BR_CVM_020931",
+    "reference_date": "2011-12-31",
+    "variable": [
+     "capex_intangible_ttm",
+     "capex_ppe_ttm",
+     "capex_ttm"
+    ],
+    "in_base_vars": false
+   },
+   {
+    "company_id": "BR_CVM_022365",
+    "reference_date": "2020-03-31",
+    "variable": [
+     "capex_intangible_quarter",
+     "capex_partial_ppe_quarter",
+     "capex_ppe_quarter",
+     "capex_quarter"
+    ],
+    "in_base_vars": false
+   }
+  ],
+  "linhas_em_observacoes_com_o_caso": 0,
+  "linhas_em_observacoes_com_janela_recusavel": 0,
+  "linhas": []
+ },
+ "painel_celulas_marcadas": [
+  {
+   "company_id": "BR_CVM_020575",
+   "reference_date": "2016-03-31",
+   "variable": "capex_ppe_quarter",
+   "cell_value": 840083000.0,
+   "panel_value": 840083000.0,
+   "panel_carries_cell": true
+  },
+  {
+   "company_id": "BR_CVM_020575",
+   "reference_date": "2016-03-31",
+   "variable": "capex_partial_ppe_quarter",
+   "cell_value": 840083000.0,
+   "panel_value": 840083000.0,
+   "panel_carries_cell": true
+  }
+ ],
+ "classificacao": "erro_para_v16",
+ "conclusao": "O caso ocorre: das 208 células aceitas no reensaio da mesma referência, 190 (23 observações, 16 companhias) usam linhas de um documento da mesma referência com versão maior que a do documento fixado (versões do RAD), e nenhuma dessas linhas passou pela conferência de janela substituída. Pela réplica (calibrada: zero marcas nas 5103 origens que o motor conferiu), 2 células teriam sido recusadas: JBS 2016-03-31, capex_ppe_quarter e capex_partial_ppe_quarter = 840.083 mil do ITR 1T16 v2 (58536, 2016-08-05), quando o v1 fixado (56099) já tinha 6.02.01 do 1T16 = -761.477 mil; na mesma linha, capex_quarter = 761.477 mil vem do v1, e o capex de imobilizado fica maior que o capex total. Nenhuma variável da base usa essas células; as 10 linhas da base nas observações com o caso não dependem de variável adiada pela mesma referência.",
+ "correcao_v16": "marketdata/analytics/deferred_knowledge.py, replaced_windows: resolver a origem por um dicionário de later.rows (que contém as linhas dos supplement_docs) em vez de later.history_by_origin, ou, em knowledge_quarters.py (linhas 147-150), admitir em history as linhas dos supplement_docs. Com isso a conferência alcança o documento posterior de versão maior e o limite sai do docstring. Teste: observação v1 com janela própria conhecida e documento v2 da mesma referência com outro valor na mesma janela. Efeito esperado: as 2 células da JBS voltam a nulo; 0 linhas e 0 valores da base v15.5 mudam."
+}

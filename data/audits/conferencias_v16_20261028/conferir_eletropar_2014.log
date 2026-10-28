@@ -1,0 +1,41 @@
+ambiguous_references na configuração da base v15.5: [{"company_id": "BR_CVM_004863", "reference_date": "2014-03-30", "source": "Audit datas_fora_trimestre.csv; pending verification; no date shifting"}, {"company_id": "BR_CVM_015784", "reference_date": "2014-03-30", "source": "Audit datas_fora_trimestre.csv; pending verification; no date shifting"}]
+Companhias com referência fora de fim de trimestre civil: 3
+   BR_CVM_015784 1 ['2014-03-30'] 
+   BR_CVM_024228 38 ['2017-02-28', '2017-05-31', '2017-08-31', '2017-11-30'] ...
+   BR_CVM_004863 1 ['2014-03-30'] 
+  doc BR_CVM_004863 BR_CVM_004863|ITR|2013-03-31|1|26856 2013-05-08 starts 2012-01-01;2013-01-01 ends 2012-03-31;2012-12-31;2013-03-31
+  doc BR_CVM_004863 BR_CVM_004863|ITR|2013-06-30|3|30373 2013-08-09 starts 2012-01-01;2012-04-01;2013-01-01;2013-04-01 ends 2012-06-30;2012-12-31;2013-06-30
+  doc BR_CVM_004863 BR_CVM_004863|ITR|2013-09-30|1|32532 2013-11-11 starts 2012-01-01;2012-07-01;2013-01-01;2013-07-01 ends 2012-09-30;2012-12-31;2013-09-30
+  doc BR_CVM_004863 BR_CVM_004863|DFP|2013-12-31|1|35600 2014-03-27 starts 2012-01-01;2013-01-01 ends 2012-12-31;2013-12-31
+  doc BR_CVM_004863 BR_CVM_004863|ITR|2014-03-30|1|37404 2014-05-13 starts 2013-01-01;2014-01-01 ends 2013-03-30;2013-12-31;2014-03-30
+  doc BR_CVM_004863 BR_CVM_004863|ITR|2014-03-31|1|37839 2014-05-15 starts 2013-01-01;2014-01-01 ends 2013-03-31;2013-12-31;2014-03-31
+  doc BR_CVM_004863 BR_CVM_004863|ITR|2014-06-30|1|40842 2014-08-15 starts 2013-01-01;2013-04-01;2014-01-01;2014-04-01 ends 2013-06-30;2013-12-31;2014-06-30
+  doc BR_CVM_004863 BR_CVM_004863|ITR|2014-09-30|1|42133 2014-11-07 starts 2013-01-01;2013-07-01;2014-01-01;2014-07-01 ends 2013-09-30;2013-12-31;2014-09-30
+  doc BR_CVM_004863 BR_CVM_004863|DFP|2014-12-31|1|45170 2015-03-24 starts 2013-01-01;2014-01-01 ends 2013-12-31;2014-12-31
+  doc BR_CVM_004863 BR_CVM_004863|ITR|2015-03-31|1|47040 2015-05-13 starts 2014-01-01;2015-01-01 ends 2014-03-31;2014-12-31;2015-03-31
+  doc BR_CVM_004863 BR_CVM_004863|ITR|2015-06-30|1|49645 2015-08-11 starts 2014-01-01;2014-04-01;2015-01-01;2015-04-01 ends 2014-06-30;2014-12-31;2015-06-30
+  doc BR_CVM_004863 BR_CVM_004863|ITR|2015-09-30|1|51448 2015-11-10 starts 2014-01-01;2014-07-01;2015-01-01;2015-07-01 ends 2014-09-30;2014-12-31;2015-09-30
+  doc BR_CVM_004863 BR_CVM_004863|DFP|2015-12-31|1|54345 2016-03-23 starts 2014-01-01;2015-01-01 ends 2014-12-31;2015-12-31
+  doc BR_CVM_015784 BR_CVM_015784|ITR|2013-03-31|1|27708 2013-05-15 starts 2012-01-01;2013-01-01 ends 2012-03-31;2012-12-31;2013-03-31
+  doc BR_CVM_015784 BR_CVM_015784|ITR|2013-06-30|1|30720 2013-08-14 starts 2012-01-01;2012-04-01;2013-01-01;2013-04-01 ends 2012-06-30;2012-12-31;2013-06-30
+  doc BR_CVM_015784 BR_CVM_015784|ITR|2013-09-30|1|33074 2013-11-14 starts 2012-01-01;2012-07-01;2013-01-01;2013-07-01 ends 2012-09-30;2012-12-31;2013-09-30
+  doc BR_CVM_015784 BR_CVM_015784|DFP|2013-12-31|1|35654 2014-03-27 starts 2012-01-01;2013-01-01 ends 2012-12-31;2013-12-31
+  doc BR_CVM_015784 BR_CVM_015784|ITR|2014-03-30|1|37844 2014-05-15 starts 2013-01-01;2014-01-01 ends 2013-03-30;2013-12-31;2014-03-30
+  doc BR_CVM_015784 BR_CVM_015784|ITR|2014-06-30|1|40365 2014-08-12 starts 2013-01-01;2013-04-01;2014-01-01;2014-04-01 ends 2013-06-30;2013-12-31;2014-06-30
+  doc BR_CVM_015784 BR_CVM_015784|ITR|2014-09-30|1|42645 2014-11-14 starts 2013-01-01;2013-07-01;2014-01-01;2014-07-01 ends 2013-09-30;2013-12-31;2014-09-30
+  doc BR_CVM_015784 BR_CVM_015784|DFP|2014-12-31|1|45424 2015-03-27 starts 2013-01-01;2014-01-01 ends 2013-12-31;2014-12-31
+  doc BR_CVM_015784 BR_CVM_015784|ITR|2015-03-31|2|47508 2015-05-15 starts 2014-01-01;2015-01-01 ends 2014-03-31;2014-12-31;2015-03-31
+  doc BR_CVM_015784 BR_CVM_015784|ITR|2015-06-30|1|50114 2015-08-14 starts 2014-01-01;2014-04-01;2015-01-01;2015-04-01 ends 2014-06-30;2014-12-31;2015-06-30
+  doc BR_CVM_015784 BR_CVM_015784|ITR|2015-09-30|1|51654 2015-11-12 starts 2014-01-01;2014-07-01;2015-01-01;2015-07-01 ends 2014-09-30;2014-12-31;2015-09-30
+  doc BR_CVM_015784 BR_CVM_015784|DFP|2015-12-31|1|54769 2016-03-30 starts 2014-01-01;2015-01-01 ends 2014-12-31;2015-12-31
+Linhas do painel de formação v15.5 que a lista retira: [{'company_id': 'BR_CVM_015784', 'reference_date': '2014-03-30', 'formation_date': datetime.date(2014, 6, 30), 'knowledge_date': '2014-05-15', 'observation_document': 'BR_CVM_015784|ITR|2014-03-30|1|37844', 'v10d_presence': 0.10080645161290322, 'v10d_coverage_fraction': 1.0}]
+filtros_perdas, passo ambiguous_reference: [{'step': 'ambiguous_reference', 'explanation': 'Data contábil ambígua identificada na auditoria', 'removed': 1, 'remaining': 18617, 'companies': 428}]
+Companhia irmã no painel de formação (1T14): [{'company_id': 'BR_CVM_004863', 'reference_date': '2014-03-31', 'formation_date': datetime.date(2014, 6, 30), 'knowledge_date': '2014-05-15', 'observation_document': 'BR_CVM_004863|ITR|2014-03-31|1|37839', 'v10d_presence': None, 'v10d_coverage_fraction': None}]
+  painel 2013-12-31 NI_ttm 3363000.0 cfo_q 1825000.0 lacunas 0 None causas NI_ttm/cfo_q: None None None presença 0.10441767068273092
+  painel 2014-03-30 NI_ttm None cfo_q None lacunas 14 ['cfo_quarter', 'cfo_ttm', 'cfo_ttm_yoy', 'cfo_ttm_yoy_panel', 'ebit_quarter', 'ebit_ttm', 'ebit_ttm_yoy', 'ebit_ttm_yoy_panel', 'net_income_total_quarter', 'net_income_total_ttm', 'net_income_total_ttm_yoy', 'net_income_total_ttm_yoy_panel', 'revenue_quarter', 'revenue_ttm'] causas NI_ttm/cfo_q: non_calendar_fiscal_period account_label_not_verified None presença 0.10080645161290322
+  painel 2014-06-30 NI_ttm -8677000.0 cfo_q None lacunas 3 ['cfo_quarter', 'cfo_ttm_yoy', 'cfo_ttm_yoy_panel'] causas NI_ttm/cfo_q: None source_document_absent YTD_prior presença 0.10526315789473684
+  painel 2014-09-30 NI_ttm -4977000.0 cfo_q -43041000.0 lacunas 2 ['cfo_ttm_yoy', 'cfo_ttm_yoy_panel'] causas NI_ttm/cfo_q: None None None presença 0.07692307692307693
+  painel 2015-03-31 NI_ttm 7838000.0 cfo_q -10624000.0 lacunas 5 ['cfo_ttm_yoy_panel', 'ebit_ttm_yoy', 'ebit_ttm_yoy_panel', 'net_income_total_ttm_yoy', 'net_income_total_ttm_yoy_panel'] causas NI_ttm/cfo_q: None None None presença 0.0846774193548387
+Cobertura (perdas não nulas): [{"company_id": "BR_CVM_004863", "statement_dates": 52, "final_rows": 0, "losses_liquidity_below_threshold": 7, "losses_no_listed_candidate": 39, "losses_liquidity_history_incomplete": 6, "name": "CORREA RIBEIRO S.A. COMERCIO E INDUSTRIA"}, {"company_id": "BR_CVM_015784", "statement_dates": 58, "final_rows": 0, "losses_liquidity_below_threshold": 55, "losses_no_listed_candidate": 2, "losses_ambiguous_reference": 1, "name": "ELETROBRÁS PARTICIPAÇÕES S.A. - ELETROPAR"}]
+Linhas da Eletropar na base v15.5: 0 | linhas 1T14 da companhia irmã: 0
+Classificação: ausencia_justificada | linhas afetadas na base v15.5: 0
