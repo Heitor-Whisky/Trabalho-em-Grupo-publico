@@ -93,6 +93,7 @@ O peso da convenção, medido na estimação v15.3, que vale para a v15.4, pela 
 | Dicionário: `net_income_total_ttm`, `revisao_conhecida_nao_usada` | A convenção descrita só para os trimestres do TTM | A convenção por referência, que vale para os trimestres anteriores e para o documento da observação que se repete; a definição da marca diz as duas causas |
 | Cenário `sem_revisao_conhecida_nao_usada` | "usa um trimestre de versão já revisada" | "usa uma versão já revisada, num trimestre anterior do TTM ou no próprio documento da observação" (as mesmas 11.415 linhas) |
 | Planilha, aba Critérios | "Revisões contábeis (v15.2)" com a frase absoluta | "Revisões contábeis (v15.2; v15.4)" com a regra por referência e os 4 casos; o período e os erros-padrão como propostas |
+| Planilha, aba Dicionário | A limitação de `formation_date` com a frase absoluta | A limitação nova. A aba lista só as colunas da aba Base; as outras 4 entradas corrigidas estão em `dicionario.csv` e `dicionario.parquet` desta entrega |
 | [Guia de uso](../../../ENTREGA_FINAL/ATUAL/LEIA_ME.md) e [variantes PIT e reapresentada](../../../docs/pesquisa/VARIANTES_PIT_RESTATED.md) | A frase absoluta, e o período desde 2012 como instrução | A regra por referência e as propostas como propostas |
 
 ### Errata dos arquivos preservados
