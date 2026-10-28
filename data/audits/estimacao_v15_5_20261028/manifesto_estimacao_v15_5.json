@@ -1,0 +1,33 @@
+{
+  "base": {
+    "data/exports/mestrado_didatico_v15_5_20261028/base_principal.parquet": "b3f39678e66e8b8f40a1cb22d930bb14279ae8bd94e677f52b4ece4aa472fee7"
+  },
+  "codigo_sha256_lf": {
+    "estimar_v15_5.py": "19a878ccdec504574a4a8e03b20f85221ac80b02cef7e22b0a7fb0d39fff4f7c",
+    "analises_v15_5.py": "d114fcd36762bc30d5ea8812dc6f016f82facdef52217c2c8467e3dbab7123f0"
+  },
+  "saidas": {
+    "v15_5/dentro_da_amostra.csv": "f0555d2ab0d73f736e080193733d4e1df353f008e05ff3a67dfc92e2bc34d71f",
+    "v15_5/fora_da_amostra.csv": "37de17872a4d84f8eb7968fb2fcc6be1f7e1d79f399e3e0224cb1057f769787c",
+    "v15_5/fora_da_amostra_por_ano.csv": "6f1d6751c15de8c53d621c33d8df089af454bae1a1bb260bb0f91bedbb5513ef",
+    "v15_5/previsoes.parquet": "9bfa219d8f28bdc3209f35ebecd69d7ef16f14ce76bda4344e8db59736d48c99",
+    "v15_5/resumo.json": "5d6bba03cbca29b7787974564733f4e918ac6fa16e9228ae83d610e095460623",
+    "v15_5_mesma_amostra/comparacao_mesma_amostra.csv": "4b32a23f3796216c2a1082a31815e5c258d1e74ad6bde674d0f3794e2dd56b48",
+    "v15_5_mesma_amostra/comparacao_mesma_amostra_por_ano.csv": "f146c5d5eb647084eb7e23ca535a5306aaef8c73b16b5ee9425cfdbefb7ee960",
+    "v15_5_mesma_amostra/previsoes_mesma_amostra.parquet": "b6e8646aa8d818df68b74cf5ee9d4ddb3893718f42f0f499a632c0a77ca3ee49",
+    "v15_5_mesma_amostra/resumo.json": "c9d42cf1c0381d5bb8eaa7ad718724c3ecebd1759524d0396ba9b24c3a06fa15",
+    "analises_v15_5/analises_v15_5.json": "a5af8d5b1b80df3a2e803d81d23f0913fc8ba89bc7c48115ce23703fad0da521",
+    "analises_v15_5/bootstrap_selvagem.csv": "bf7ddb5fa29e7fe0b0f9f6c100ca32182f51480747facb1d2d94066b9afb5209",
+    "analises_v15_5/driscoll_kraay.csv": "d2b467720c55a61ba05dc2736ba2d1757471551023939b13619d645b4075b4b2",
+    "analises_v15_5/fora_da_amostra_testes.csv": "8ca19c4efe938523efe2d55911d258e297a5bb8fe06f4813251e7b2809ba46aa",
+    "analises_v15_5/magnitudes.csv": "5b63d4722ffe0da07b18c1bc8aca9df1cd486c187d5294fb416088d788462d29",
+    "analises_v15_5/quintis.csv": "b4fb98bbff974c9b0aa78922d0542585a2272603132d3c8221acf6bbb70f7acb",
+    "analises_v15_5/tabela_principal.csv": "76ff7bd1b6458690808c5654fbf751b58c2b974ab4f3cadb11657d49146d18c0",
+    "analises_v15_5/vif_por_periodo.csv": "a93aaeac3806d18f15fdb7c2dde6424f571c2d1a6371bb42fad4c8a0f404677a"
+  },
+  "fora_do_git": [
+    "v15_5/previsoes.parquet",
+    "v15_5_mesma_amostra/previsoes_mesma_amostra.parquet"
+  ],
+  "nota": "previsoes*.parquet fora do git desde a v15.5; o sha256 fica aqui e o selo confere o arquivo quando ele existe."
+}

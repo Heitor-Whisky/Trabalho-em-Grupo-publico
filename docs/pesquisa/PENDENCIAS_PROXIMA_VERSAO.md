@@ -1,9 +1,28 @@
 # Pendências e decisões abertas
 
-Lista vigente do que falta depois da v15.4, entregue em 28/10/2026 com os dados da v15.3 (painel da v15.1 e formação v15.3, a da
-v15.1 com só o valor de mercado trocado). Cada item sai daqui quando é resolvido; o
+Lista vigente do que falta depois da v15.5, entregue em 28/10/2026 (painel da v15.1, formação v15.5 refeita com o código
+corrigido). Cada item sai daqui quando é resolvido; o
 registro do que foi feito fica nos commits e nos LEIA_ME das entregas. A entrega vigente é a
-[v15.4](../../ENTREGA_FINAL/ATUAL/LEIA_ME.md).
+[v15.5](../../ENTREGA_FINAL/ATUAL/LEIA_ME.md).
+
+## 0d. Feito na v15.5 (revisão geral do projeto de 28/10/2026)
+
+- **Correções de dados:**
+  - beta das sucessões com o sucessor já listado (ELPL3, PCAR3; 28 linhas): o mês da sucessão contava duas vezes;
+  - crescimento da receita de período irregular fora dos conjuntos (6 linhas);
+  - variantes de limiar com a escala da capitalização v15.3;
+  - coluna bruta do Gretl com disponibilidade posterior (1 célula);
+  - textos do dicionário e colinearidade por conjunto.
+- **Decisões adotadas:** período principal desde 2012; t agrupado por companhia e data com p pela t de Student; primeiro
+  divulgado. A tabela principal e as análises (magnitudes, wild bootstrap, Driscoll-Kraay, Clark-West, IC, quintis) estão em
+  `data/audits/estimacao_v15_5_20261028/analises_v15_5`.
+- **Projeto:**
+  - portão com disponibilidade, meses do beta, limites da winsorização e liquidez flexível;
+  - hash da configuração com LF e fins de trimestre numa função;
+  - configuração achatada, ponto de entrada único e gerador da planilha próprio;
+  - insumos da base no git e previsões fora dele;
+  - teste dos links no CI e 37 testes novos;
+  - relatórios das auditorias no git.
 
 ## 0c. Feito na v15.4 (resposta à validação independente da v15.3, de 27/10/2026)
 
@@ -102,7 +121,7 @@ registro do que foi feito fica nos commits e nos LEIA_ME das entregas. A entrega
 - Limite registrado do motor: na regra da mesma referência, um documento posterior com versão maior que a do documento fixado não
   passa pela conferência de janela substituída. Com as versões do RAD no PIT, conferir se o caso passa a ocorrer.
 
-**Abertos, sem tratamento na v15:**
+**Abertos, sem tratamento na v15** (triagem de 28/10/2026: nenhum afeta a base vigente; seguem abertos):
 - Invariância do DFC fora dos 13 escopos de companhia com totais divergentes entre métodos (a conferir).
 - Referência ambígua da Eletropar 2014-06 (a conferir).
 - Rumo Logística (CVM 23450) como antecessora da Rumo S.A.: exigiria pôr a companhia no painel contábil.
@@ -114,10 +133,13 @@ registro do que foi feito fica nos commits e nos LEIA_ME das entregas. A entrega
   conferir se alguma das três entrou desde a v12.
 - Higiene de código da formação: um só ponto para o símbolo B3 (`ticker + ".B3"`), uma só lógica de antecessora
   (`predecessor_maturity` e `prior_eligible_formations`) e proteção contra símbolo repetido entre arquivos de referência. Estava
-  guardada para a próxima formação nova, que é a v15 (a conferir).
-- Teste da leitura de `inputs.signal_reference_series` pela formação: exige uma formação sintética com fatores e capitalização
-  (a conferir).
-- Envio ao GitHub: os commits desde a v13 são locais; o envio precisa de autorização do pesquisador.
+  guardada para a próxima formação nova. Conferido em 28/10/2026: o símbolo B3 é montado em 2 pontos e as duas lógicas de
+  antecessora continuam em estimation_preparation.
+- Teste da leitura de `inputs.signal_reference_series` pela formação: exige uma formação sintética com fatores e capitalização.
+  Conferido em 28/10/2026: ainda sem teste.
+- Estimação como módulo do pacote (`marketdata/estimation`, com testes), no lugar da cadeia de 10 scripts encadeados: fica para a
+  próxima versão (consolidação leve feita na v15.5, por decisão do pesquisador).
+- Wild cluster bootstrap dos efeitos fixos (exige refazer a dupla projeção a cada réplica); na v15.5 ficaram com Driscoll-Kraay.
 
 **Dependem de calendário:**
 - Fatores do NEFIN para as janelas com saída depois de 08/09/2026: renovar a safra quando o NEFIN publicar.

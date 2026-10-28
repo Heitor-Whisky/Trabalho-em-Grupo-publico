@@ -1,0 +1,729 @@
+{
+ "dentro_da_amostra": {
+  "comuns": 5040,
+  "so_na_v15_3": 0,
+  "so_na_v15_5": 0,
+  "devem_ser_identicas": 342,
+  "maior_diferenca_nas_identicas": {
+   "coef": 4.0245584642661925e-16,
+   "ep": 2.915764851785241e-12,
+   "t": 1.331958987549342e-10,
+   "t_duplo": 5.5290438893962346e-11,
+   "n": 0.0
+  },
+  "podem_mudar": 4698,
+  "maior_diferenca_nas_que_podem_mudar": {
+   "coef": 0.03233421514902002,
+   "ep": 0.0059787646511845205,
+   "t": 0.15478780893469768,
+   "t_duplo": 0.1903285836561724,
+   "n": 6.0
+  },
+  "por_conjunto": {
+   "basico": {
+    "coef": 0.013211594474561661,
+    "ep": 0.0034276794504619623,
+    "t": 0.03529408609070295,
+    "t_duplo": 0.024848132759150765,
+    "n": 3.0
+   },
+   "ampliado": {
+    "coef": 0.03233421514902002,
+    "ep": 0.0034119337750899703,
+    "t": 0.15478780893469768,
+    "t_duplo": 0.1903285836561724,
+    "n": 6.0
+   },
+   "mercado": {
+    "coef": 0.02399319857589835,
+    "ep": 0.0059787646511845205,
+    "t": 0.09913820006614066,
+    "t_duplo": 0.09766700075127921,
+    "n": 4.0
+   }
+  },
+  "ok": true
+ },
+ "fora_da_amostra": {
+  "comuns": 2304,
+  "so_na_v15_3": 0,
+  "so_na_v15_5": 0,
+  "devem_ser_identicas": 342,
+  "maior_diferenca_nas_identicas": {
+   "r2_fora": 0.0,
+   "eqm": 0.0,
+   "eqm_media": 0.0,
+   "acerto_sinal": 0.0,
+   "n": 0.0
+  },
+  "podem_mudar": 1962,
+  "maior_diferenca_nas_que_podem_mudar": {
+   "r2_fora": 0.0015949792790328488,
+   "eqm": 2.0222842110698593,
+   "eqm_media": 1.7627308990192887,
+   "acerto_sinal": 0.00272479564032696,
+   "n": 6.0
+  },
+  "por_conjunto": {
+   "basico": {
+    "r2_fora": 0.0002396554570822662,
+    "eqm": 0.19473977954481825,
+    "eqm_media": 0.09640307573573637,
+    "acerto_sinal": 0.002112251056125558,
+    "n": 0.0
+   },
+   "ampliado": {
+    "r2_fora": 0.0015949792790328488,
+    "eqm": 2.0222842110698593,
+    "eqm_media": 1.7627308990192887,
+    "acerto_sinal": 0.002572163475278666,
+    "n": 6.0
+   },
+   "mercado": {
+    "r2_fora": 0.0010828311071968688,
+    "eqm": 0.7103834473682582,
+    "eqm_media": 0.7037296885843034,
+    "acerto_sinal": 0.00272479564032696,
+    "n": 2.0
+   }
+  },
+  "ok": true
+ },
+ "mesma_amostra": {
+  "comuns": 360,
+  "so_na_v15_3": 0,
+  "so_na_v15_5": 0,
+  "devem_ser_identicas": 0,
+  "maior_diferenca_nas_identicas": {
+   "r2_fora_menor": 0.0,
+   "r2_fora_maior": 0.0,
+   "n": 0.0
+  },
+  "podem_mudar": 360,
+  "maior_diferenca_nas_que_podem_mudar": {
+   "r2_fora_menor": 0.00026575943372675326,
+   "r2_fora_maior": 0.00026877030875871455,
+   "n": 0.0
+  },
+  "ok": true
+ },
+ "mudancas_contra_a_v15_3": {
+  "t": {
+   "especificacoes": 5040,
+   "maior_mudanca": 0.1548,
+   "cruzam_5pc": 5,
+   "trocam_sinal_significativo": 0,
+   "cruzamentos": [
+    "sem_preco_bruto_abaixo_1|base|1_99|ff3|mercado|mqo_efeito_data|roa_pct_winsor: 1.936 -> 1.968",
+    "completa|base|2_5_97_5|retorno|ampliado|fama_macbeth|revenue_growth_pct_winsor_w25: 1.930 -> 1.973",
+    "completa|base|2_5_97_5|excesso_ibov|ampliado|fama_macbeth|revenue_growth_pct_winsor_w25: 1.941 -> 1.984",
+    "completa|bm_com_pl_negativo|1_99|excesso_ibov|mercado|fama_macbeth|roa_pct_winsor: 1.958 -> 1.965",
+    "completa|bm_com_pl_negativo|1_99|excesso_ibov|mercado|fama_macbeth|ln_me: -1.962 -> -1.948"
+   ]
+  },
+  "t_duplo": {
+   "especificacoes": 3360,
+   "maior_mudanca": 0.1903,
+   "cruzam_5pc": 2,
+   "trocam_sinal_significativo": 0,
+   "cruzamentos": [
+    "sem_ativo_anterior_individual|base|1_99|capm|mercado|mqo_efeito_data|roa_pct_winsor: 1.958 -> 1.971",
+    "sem_capitalizacao_quantidade_documental|base|1_99|excesso_ibov|ampliado|mqo_efeito_data|cfo_assets_pct_winsor: 1.960 -> 1.974"
+   ]
+  }
+ },
+ "agrupamento_v15_3": {
+  "coeficientes": 3360,
+  "significativos_5pc": {
+   "companhia": 861,
+   "data": 772,
+   "companhia_e_data": 634
+  },
+  "deixam_de_ser_com_o_duplo": 227,
+  "razao_mediana_t_duplo_sobre_t": 0.8307
+ },
+ "agrupamento_v15_5": {
+  "coeficientes": 3360,
+  "significativos_5pc": {
+   "companhia": 862,
+   "data": 767,
+   "companhia_e_data": 636
+  },
+  "deixam_de_ser_com_o_duplo": 226,
+  "razao_mediana_t_duplo_sobre_t": 0.831,
+  "significativos_5pc_student": {
+   "companhia": 861,
+   "data": 718,
+   "companhia_e_data": 614
+  },
+  "duplo_significativo_pela_normal_e_nao_pela_t": 22,
+  "principais_por_amostra": {
+   "desde_2012": {
+    "coeficientes": 38,
+    "significativos_companhia": 11,
+    "significativos_duplo": 7,
+    "perdem_5pc_com_duplo": [
+     "ampliado|mqo_efeito_data|cfo_assets_pct_winsor",
+     "mercado|efeitos_fixos_companhia_data|mom_pct_winsor",
+     "mercado|mqo_efeito_data|bm_winsor",
+     "mercado|mqo_efeito_data|cfo_assets_pct_winsor"
+    ]
+   },
+   "completa": {
+    "coeficientes": 38,
+    "significativos_companhia": 11,
+    "significativos_duplo": 7,
+    "perdem_5pc_com_duplo": [
+     "ampliado|mqo_efeito_data|cfo_assets_pct_winsor",
+     "mercado|efeitos_fixos_companhia_data|mom_pct_winsor",
+     "mercado|mqo_efeito_data|bm_winsor",
+     "mercado|mqo_efeito_data|cfo_assets_pct_winsor"
+    ]
+   }
+  },
+  "principais": {
+   "coeficientes": 38,
+   "significativos_companhia": 11,
+   "significativos_duplo": 7,
+   "perdem_5pc_com_duplo": [
+    "ampliado|mqo_efeito_data|cfo_assets_pct_winsor",
+    "mercado|efeitos_fixos_companhia_data|mom_pct_winsor",
+    "mercado|mqo_efeito_data|bm_winsor",
+    "mercado|mqo_efeito_data|cfo_assets_pct_winsor"
+   ]
+  }
+ },
+ "resumo_fora_da_amostra_v15_5": {
+  "especificacoes": 2304,
+  "r2_positivos": 76,
+  "quantis_r2": {
+   "p5": -0.11747,
+   "p25": -0.03298,
+   "p50": -0.00728,
+   "p75": -0.00319,
+   "p95": -0.00042
+  },
+  "r2_maximo": 0.00473,
+  "melhor": {
+   "modelo": "fama_macbeth",
+   "amostra": "completa",
+   "winsorizacao": "2_5_97_5",
+   "variante": "base",
+   "dependente": "ff3",
+   "conjunto": "ampliado",
+   "minimo_treino": "20"
+  },
+  "acerto_de_sinal_mediano": 0.4956,
+  "principais": [
+   {
+    "amostra": "completa",
+    "modelo": "efeitos_fixos",
+    "conjunto": "ampliado",
+    "minimo_treino": "0",
+    "r2_fora": -0.07992,
+    "acerto_sinal": 0.5096,
+    "n": 6016
+   },
+   {
+    "amostra": "completa",
+    "modelo": "efeitos_fixos",
+    "conjunto": "ampliado",
+    "minimo_treino": "16",
+    "r2_fora": -0.03377,
+    "acerto_sinal": 0.5052,
+    "n": 4299
+   },
+   {
+    "amostra": "completa",
+    "modelo": "efeitos_fixos",
+    "conjunto": "ampliado",
+    "minimo_treino": "20",
+    "r2_fora": -0.03384,
+    "acerto_sinal": 0.505,
+    "n": 3927
+   },
+   {
+    "amostra": "completa",
+    "modelo": "fama_macbeth",
+    "conjunto": "ampliado",
+    "minimo_treino": "0",
+    "r2_fora": -0.00279,
+    "acerto_sinal": 0.5002,
+    "n": 6016
+   },
+   {
+    "amostra": "completa",
+    "modelo": "fama_macbeth",
+    "conjunto": "ampliado",
+    "minimo_treino": "16",
+    "r2_fora": -0.00548,
+    "acerto_sinal": 0.5085,
+    "n": 4299
+   },
+   {
+    "amostra": "completa",
+    "modelo": "fama_macbeth",
+    "conjunto": "ampliado",
+    "minimo_treino": "20",
+    "r2_fora": -0.00508,
+    "acerto_sinal": 0.5078,
+    "n": 3927
+   },
+   {
+    "amostra": "completa",
+    "modelo": "mqo_agrupado",
+    "conjunto": "ampliado",
+    "minimo_treino": "0",
+    "r2_fora": -0.00128,
+    "acerto_sinal": 0.4967,
+    "n": 6016
+   },
+   {
+    "amostra": "completa",
+    "modelo": "mqo_agrupado",
+    "conjunto": "ampliado",
+    "minimo_treino": "16",
+    "r2_fora": -0.00426,
+    "acerto_sinal": 0.5048,
+    "n": 4299
+   },
+   {
+    "amostra": "completa",
+    "modelo": "mqo_agrupado",
+    "conjunto": "ampliado",
+    "minimo_treino": "20",
+    "r2_fora": -0.00329,
+    "acerto_sinal": 0.5045,
+    "n": 3927
+   },
+   {
+    "amostra": "completa",
+    "modelo": "efeitos_fixos",
+    "conjunto": "basico",
+    "minimo_treino": "0",
+    "r2_fora": -0.07775,
+    "acerto_sinal": 0.5104,
+    "n": 6111
+   },
+   {
+    "amostra": "completa",
+    "modelo": "efeitos_fixos",
+    "conjunto": "basico",
+    "minimo_treino": "16",
+    "r2_fora": -0.03038,
+    "acerto_sinal": 0.506,
+    "n": 4389
+   },
+   {
+    "amostra": "completa",
+    "modelo": "efeitos_fixos",
+    "conjunto": "basico",
+    "minimo_treino": "20",
+    "r2_fora": -0.03058,
+    "acerto_sinal": 0.5049,
+    "n": 3999
+   },
+   {
+    "amostra": "completa",
+    "modelo": "fama_macbeth",
+    "conjunto": "basico",
+    "minimo_treino": "0",
+    "r2_fora": -0.00197,
+    "acerto_sinal": 0.5004,
+    "n": 6111
+   },
+   {
+    "amostra": "completa",
+    "modelo": "fama_macbeth",
+    "conjunto": "basico",
+    "minimo_treino": "16",
+    "r2_fora": -0.00456,
+    "acerto_sinal": 0.5097,
+    "n": 4389
+   },
+   {
+    "amostra": "completa",
+    "modelo": "fama_macbeth",
+    "conjunto": "basico",
+    "minimo_treino": "20",
+    "r2_fora": -0.00526,
+    "acerto_sinal": 0.5069,
+    "n": 3999
+   },
+   {
+    "amostra": "completa",
+    "modelo": "mqo_agrupado",
+    "conjunto": "basico",
+    "minimo_treino": "0",
+    "r2_fora": -0.00123,
+    "acerto_sinal": 0.4922,
+    "n": 6111
+   },
+   {
+    "amostra": "completa",
+    "modelo": "mqo_agrupado",
+    "conjunto": "basico",
+    "minimo_treino": "16",
+    "r2_fora": -0.00191,
+    "acerto_sinal": 0.5019,
+    "n": 4389
+   },
+   {
+    "amostra": "completa",
+    "modelo": "mqo_agrupado",
+    "conjunto": "basico",
+    "minimo_treino": "20",
+    "r2_fora": -0.00209,
+    "acerto_sinal": 0.5004,
+    "n": 3999
+   },
+   {
+    "amostra": "completa",
+    "modelo": "efeitos_fixos",
+    "conjunto": "mercado",
+    "minimo_treino": "0",
+    "r2_fora": -0.13124,
+    "acerto_sinal": 0.5041,
+    "n": 4896
+   },
+   {
+    "amostra": "completa",
+    "modelo": "efeitos_fixos",
+    "conjunto": "mercado",
+    "minimo_treino": "16",
+    "r2_fora": -0.05186,
+    "acerto_sinal": 0.501,
+    "n": 3457
+   },
+   {
+    "amostra": "completa",
+    "modelo": "efeitos_fixos",
+    "conjunto": "mercado",
+    "minimo_treino": "20",
+    "r2_fora": -0.05424,
+    "acerto_sinal": 0.5014,
+    "n": 3259
+   },
+   {
+    "amostra": "completa",
+    "modelo": "fama_macbeth",
+    "conjunto": "mercado",
+    "minimo_treino": "0",
+    "r2_fora": -0.00931,
+    "acerto_sinal": 0.5096,
+    "n": 4896
+   },
+   {
+    "amostra": "completa",
+    "modelo": "fama_macbeth",
+    "conjunto": "mercado",
+    "minimo_treino": "16",
+    "r2_fora": -0.00983,
+    "acerto_sinal": 0.5108,
+    "n": 3457
+   },
+   {
+    "amostra": "completa",
+    "modelo": "fama_macbeth",
+    "conjunto": "mercado",
+    "minimo_treino": "20",
+    "r2_fora": -0.00914,
+    "acerto_sinal": 0.5118,
+    "n": 3259
+   },
+   {
+    "amostra": "completa",
+    "modelo": "mqo_agrupado",
+    "conjunto": "mercado",
+    "minimo_treino": "0",
+    "r2_fora": -0.00583,
+    "acerto_sinal": 0.5108,
+    "n": 4896
+   },
+   {
+    "amostra": "completa",
+    "modelo": "mqo_agrupado",
+    "conjunto": "mercado",
+    "minimo_treino": "16",
+    "r2_fora": -0.00603,
+    "acerto_sinal": 0.5085,
+    "n": 3457
+   },
+   {
+    "amostra": "completa",
+    "modelo": "mqo_agrupado",
+    "conjunto": "mercado",
+    "minimo_treino": "20",
+    "r2_fora": -0.00603,
+    "acerto_sinal": 0.5084,
+    "n": 3259
+   },
+   {
+    "amostra": "desde_2012",
+    "modelo": "efeitos_fixos",
+    "conjunto": "ampliado",
+    "minimo_treino": "0",
+    "r2_fora": -0.07994,
+    "acerto_sinal": 0.5095,
+    "n": 6016
+   },
+   {
+    "amostra": "desde_2012",
+    "modelo": "efeitos_fixos",
+    "conjunto": "ampliado",
+    "minimo_treino": "16",
+    "r2_fora": -0.03378,
+    "acerto_sinal": 0.5054,
+    "n": 4298
+   },
+   {
+    "amostra": "desde_2012",
+    "modelo": "efeitos_fixos",
+    "conjunto": "ampliado",
+    "minimo_treino": "20",
+    "r2_fora": -0.03382,
+    "acerto_sinal": 0.5048,
+    "n": 3926
+   },
+   {
+    "amostra": "desde_2012",
+    "modelo": "fama_macbeth",
+    "conjunto": "ampliado",
+    "minimo_treino": "0",
+    "r2_fora": -0.00278,
+    "acerto_sinal": 0.5002,
+    "n": 6016
+   },
+   {
+    "amostra": "desde_2012",
+    "modelo": "fama_macbeth",
+    "conjunto": "ampliado",
+    "minimo_treino": "16",
+    "r2_fora": -0.00548,
+    "acerto_sinal": 0.5086,
+    "n": 4298
+   },
+   {
+    "amostra": "desde_2012",
+    "modelo": "fama_macbeth",
+    "conjunto": "ampliado",
+    "minimo_treino": "20",
+    "r2_fora": -0.0051,
+    "acerto_sinal": 0.5076,
+    "n": 3926
+   },
+   {
+    "amostra": "desde_2012",
+    "modelo": "mqo_agrupado",
+    "conjunto": "ampliado",
+    "minimo_treino": "0",
+    "r2_fora": -0.00311,
+    "acerto_sinal": 0.4988,
+    "n": 6016
+   },
+   {
+    "amostra": "desde_2012",
+    "modelo": "mqo_agrupado",
+    "conjunto": "ampliado",
+    "minimo_treino": "16",
+    "r2_fora": -0.00774,
+    "acerto_sinal": 0.5051,
+    "n": 4298
+   },
+   {
+    "amostra": "desde_2012",
+    "modelo": "mqo_agrupado",
+    "conjunto": "ampliado",
+    "minimo_treino": "20",
+    "r2_fora": -0.00701,
+    "acerto_sinal": 0.5036,
+    "n": 3926
+   },
+   {
+    "amostra": "desde_2012",
+    "modelo": "efeitos_fixos",
+    "conjunto": "basico",
+    "minimo_treino": "0",
+    "r2_fora": -0.07778,
+    "acerto_sinal": 0.5102,
+    "n": 6111
+   },
+   {
+    "amostra": "desde_2012",
+    "modelo": "efeitos_fixos",
+    "conjunto": "basico",
+    "minimo_treino": "16",
+    "r2_fora": -0.03041,
+    "acerto_sinal": 0.5057,
+    "n": 4388
+   },
+   {
+    "amostra": "desde_2012",
+    "modelo": "efeitos_fixos",
+    "conjunto": "basico",
+    "minimo_treino": "20",
+    "r2_fora": -0.03056,
+    "acerto_sinal": 0.5045,
+    "n": 3998
+   },
+   {
+    "amostra": "desde_2012",
+    "modelo": "fama_macbeth",
+    "conjunto": "basico",
+    "minimo_treino": "0",
+    "r2_fora": -0.00197,
+    "acerto_sinal": 0.5004,
+    "n": 6111
+   },
+   {
+    "amostra": "desde_2012",
+    "modelo": "fama_macbeth",
+    "conjunto": "basico",
+    "minimo_treino": "16",
+    "r2_fora": -0.00456,
+    "acerto_sinal": 0.5098,
+    "n": 4388
+   },
+   {
+    "amostra": "desde_2012",
+    "modelo": "fama_macbeth",
+    "conjunto": "basico",
+    "minimo_treino": "20",
+    "r2_fora": -0.00528,
+    "acerto_sinal": 0.5068,
+    "n": 3998
+   },
+   {
+    "amostra": "desde_2012",
+    "modelo": "mqo_agrupado",
+    "conjunto": "basico",
+    "minimo_treino": "0",
+    "r2_fora": -0.0035,
+    "acerto_sinal": 0.4914,
+    "n": 6111
+   },
+   {
+    "amostra": "desde_2012",
+    "modelo": "mqo_agrupado",
+    "conjunto": "basico",
+    "minimo_treino": "16",
+    "r2_fora": -0.0056,
+    "acerto_sinal": 0.5007,
+    "n": 4388
+   },
+   {
+    "amostra": "desde_2012",
+    "modelo": "mqo_agrupado",
+    "conjunto": "basico",
+    "minimo_treino": "20",
+    "r2_fora": -0.0059,
+    "acerto_sinal": 0.499,
+    "n": 3998
+   },
+   {
+    "amostra": "desde_2012",
+    "modelo": "efeitos_fixos",
+    "conjunto": "mercado",
+    "minimo_treino": "0",
+    "r2_fora": -0.13124,
+    "acerto_sinal": 0.5041,
+    "n": 4896
+   },
+   {
+    "amostra": "desde_2012",
+    "modelo": "efeitos_fixos",
+    "conjunto": "mercado",
+    "minimo_treino": "16",
+    "r2_fora": -0.05186,
+    "acerto_sinal": 0.501,
+    "n": 3457
+   },
+   {
+    "amostra": "desde_2012",
+    "modelo": "efeitos_fixos",
+    "conjunto": "mercado",
+    "minimo_treino": "20",
+    "r2_fora": -0.05424,
+    "acerto_sinal": 0.5014,
+    "n": 3259
+   },
+   {
+    "amostra": "desde_2012",
+    "modelo": "fama_macbeth",
+    "conjunto": "mercado",
+    "minimo_treino": "0",
+    "r2_fora": -0.00931,
+    "acerto_sinal": 0.5096,
+    "n": 4896
+   },
+   {
+    "amostra": "desde_2012",
+    "modelo": "fama_macbeth",
+    "conjunto": "mercado",
+    "minimo_treino": "16",
+    "r2_fora": -0.00983,
+    "acerto_sinal": 0.5108,
+    "n": 3457
+   },
+   {
+    "amostra": "desde_2012",
+    "modelo": "fama_macbeth",
+    "conjunto": "mercado",
+    "minimo_treino": "20",
+    "r2_fora": -0.00914,
+    "acerto_sinal": 0.5118,
+    "n": 3259
+   },
+   {
+    "amostra": "desde_2012",
+    "modelo": "mqo_agrupado",
+    "conjunto": "mercado",
+    "minimo_treino": "0",
+    "r2_fora": -0.00583,
+    "acerto_sinal": 0.5108,
+    "n": 4896
+   },
+   {
+    "amostra": "desde_2012",
+    "modelo": "mqo_agrupado",
+    "conjunto": "mercado",
+    "minimo_treino": "16",
+    "r2_fora": -0.00603,
+    "acerto_sinal": 0.5085,
+    "n": 3457
+   },
+   {
+    "amostra": "desde_2012",
+    "modelo": "mqo_agrupado",
+    "conjunto": "mercado",
+    "minimo_treino": "20",
+    "r2_fora": -0.00603,
+    "acerto_sinal": 0.5084,
+    "n": 3259
+   }
+  ]
+ },
+ "resumo_fora_da_amostra_v15_3": {
+  "especificacoes": 2304,
+  "r2_positivos": 82,
+  "quantis_r2": {
+   "p5": -0.11756,
+   "p25": -0.03294,
+   "p50": -0.00728,
+   "p75": -0.00316,
+   "p95": -0.0004
+  },
+  "r2_maximo": 0.00473,
+  "melhor": {
+   "modelo": "fama_macbeth",
+   "amostra": "completa",
+   "winsorizacao": "2_5_97_5",
+   "variante": "base",
+   "dependente": "ff3",
+   "conjunto": "ampliado",
+   "minimo_treino": "20"
+  },
+  "acerto_de_sinal_mediano": 0.4954
+ },
+ "reproduz_a_v15_3_onde_deve": true
+}

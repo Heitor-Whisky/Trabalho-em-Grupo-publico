@@ -66,6 +66,7 @@
         "situacao": "ok",
         "descricao": "Presença, cobertura de liquidez e idade da demonstração dentro dos limites configurados",
         "presenca_abaixo_do_minimo": 0,
+        "presenca_abaixo_do_nivel_principal_fora_do_flexivel": 0,
         "cobertura_abaixo_do_minimo": 0,
         "idade_acima_do_maximo": 0
       },

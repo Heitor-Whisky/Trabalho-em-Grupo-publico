@@ -144,3 +144,14 @@ def test_availability_beta_months_and_winsor_bounds(tmp_path):
     assert situation(late.assign(roa_pct_winsor=[1.0, np.nan]))["disponibilidade_regressoras"] == OK  # inadmissible: NA, not used
     assert situation(base.assign(beta_months=[BETA_MAX_MONTHS + 1, 48]))["meses_do_beta"] == FAIL
     assert situation(base.assign(roa_pct_winsor=[1.0, 3.5]))["winsorizacao_nos_limites"] == FAIL
+
+
+def test_presence_below_the_main_level_only_in_the_flexible_rows(tmp_path):
+    """v15.5: a row with presence below 0.95 that is not of the flexible liquidity level breaks the rule of the formation."""
+    from marketdata.validation.research_gate import MAIN_PRESENCE
+    b = _base().assign(presence=[0.99, 0.92, 0.97, 0.96], liquidez_flexivel=[False, True, False, False])
+    (tmp_path / "ok").mkdir(); (tmp_path / "falha").mkdir()
+    check = lambda folder, frame: [c for c in run(base=_delivery(folder, base=frame))["checagens"]["base"] if c["checagem"] == "limiares"][0]
+    assert check(tmp_path / "ok", b)["presenca_abaixo_do_nivel_principal_fora_do_flexivel"] == 0
+    bad = check(tmp_path / "falha", b.assign(liquidez_flexivel=[False, False, False, False]))
+    assert bad["presenca_abaixo_do_nivel_principal_fora_do_flexivel"] == 1 and bad["situacao"] == FAIL and MAIN_PRESENCE == 0.95

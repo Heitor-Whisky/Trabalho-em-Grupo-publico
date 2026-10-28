@@ -14,7 +14,7 @@ Todas as companhias selecionadas são transformadas; não há seleção por reap
 
 A identidade da execução inclui hashes do código, das configurações, seleção, metadados documentais, contas, dicionários e controles. A retomada verifica assinatura e hash de cada partição. Código ou entrada diferente exige uma saída nova; uma partição danificada da mesma execução é refeita. A integração usa chaves explícitas e preserva namespaces, sem preencher um nulo com outro cenário.
 
-Exemplo vigente: `data/audits/v15_20261024/configs/run_pit_v15.json`, com as etapas `basic`, `legacy` (motor `advanced`) e `current` (motor `conventions`, com `preserve_stage: "legacy"`). A da entrega anterior, v14.1, é `data/audits/v14_1_20261019/configs/run_pit_v14_1.json`. Os caminhos e a seleção são externos ao serviço.
+Exemplo vigente: `data/audits/v15_1_20261026/configs/run_pit_v15_1.json`, a rodada do painel v15.1 que a base vigente usa, com as etapas `basic`, `legacy` (motor `advanced`) e `current` (motor `conventions`, com `preserve_stage: "legacy"`). A da v15 é `data/audits/v15_20261024/configs/run_pit_v15.json`, e a da v14.1, `data/audits/v14_1_20261019/configs/run_pit_v14_1.json`. Os caminhos e a seleção são externos ao serviço.
 
 ## Exportar tabelas e metadados
 

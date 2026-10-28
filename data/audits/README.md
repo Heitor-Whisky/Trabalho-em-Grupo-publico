@@ -2,15 +2,23 @@
 
 Cada pasta registra uma etapa de uma versão: configurações, rodadas, travas e decisões. Painel contábil, formação e base didática têm o mesmo número de versão. Os caminhos canônicos da entrega estão no [catálogo](../../ENTREGA_FINAL/catalogo.json).
 
-## Entrega vigente: base v15.4 sobre o painel v15.1 e a formação v15.3
+## Entrega vigente: base v15.5 sobre o painel v15.1 e a formação v15.5
+
+| Pasta | Conteúdo |
+|---|---|
+| `formacao_v15_5_20261028` | Formação v15.5: a da v15.1 refeita com o código corrigido (beta das sucessões) e a capitalização v15.3, com a trava contra a v15.3 e as variantes de limiar. [LEIA_ME](formacao_v15_5_20261028/LEIA_ME.md) |
+| `didatico_v15_5_20261028` | Base v15.5: configuração achatada, trava contra a v15.4 (duas causas), Gretl, comparação com a v15.3, planilha, selo e a cadeia inteira (`cadeia_v15_5.json`, para `scripts/rodar_entrega.py`). [LEIA_ME](didatico_v15_5_20261028/LEIA_ME.md) |
+| `estimacao_v15_5_20261028` | Estimação da base v15.5 (p pela t de Student, R² incremental) e as análises da especificação principal (tabela, magnitudes, wild bootstrap, Driscoll-Kraay, testes fora da amostra). [LEIA_ME](estimacao_v15_5_20261028/LEIA_ME.md) |
+
+### Base v15.4 (preservada)
 
 | Pasta | Conteúdo |
 |---|---|
 | `didatico_v15_4_20261028` | Base v15.4: a versão do documento da observação (os 4 casos da base e os 12 da formação), configuração, trava de igualdade com a v15.3, Gretl, planilha e a sua conferência, e selo. A estimação é a da v15.3. [LEIA_ME](didatico_v15_4_20261028/LEIA_ME.md) |
-| `auditoria_independente_v15_3_20261027` | Validação independente da v15.3, com os arquivos de evidência (cópia local, fora do versionamento, como as demais auditorias). Relatório: `RELATORIO_VALIDACAO_V15_3.md` |
+| `auditoria_independente_v15_3_20261027` | Validação independente da v15.3. Os relatórios das auditorias entram no git desde a v15.5; os arquivos de evidência ficam na máquina. [Relatório](auditoria_independente_v15_3_20261027/RELATORIO_VALIDACAO_V15_3.md) |
 | `formacao_v15_3_20261027` | Formação v15.3: o painel da formação v15.1 com o valor de mercado lido da capitalização v15.3, com travas (`formacao_v15_3.py`, `resultado/manifest.json`; o Parquet só existe no Windows). [LEIA_ME](formacao_v15_3_20261027/LEIA_ME.md) |
 | `didatico_v15_3_20261027` | Base v15.3 (preservada): marcas, configuração, trava contra a v15.2 (só a escala de 8 linhas e o B/M winsorizado das 5 datas afetadas), Gretl com a conferência da escala, comparação dos resultados e dos agrupamentos, planilha e selo. [LEIA_ME](didatico_v15_3_20261027/LEIA_ME.md) |
-| `estimacao_v15_3_20261027` | Estimação da base v15.3, que vale para a v15.4 (os mesmos dados), com o t agrupado por data e por companhia e data. [LEIA_ME](estimacao_v15_3_20261027/LEIA_ME.md) |
+| `estimacao_v15_3_20261027` | Estimação da base v15.3, que valia para a v15.4 (os mesmos dados), com o t agrupado por data e por companhia e data. [LEIA_ME](estimacao_v15_3_20261027/LEIA_ME.md) |
 
 ### Base v15.2 (preservada)
 
@@ -20,7 +28,7 @@ Cada pasta registra uma etapa de uma versão: configurações, rodadas, travas e
 | `estimacao_v15_2_20261026` | Estimação da base v15.2, com as amostras `desde_2012` e `sem_revisao_conhecida_nao_usada`. [LEIA_ME](estimacao_v15_2_20261026/LEIA_ME.md) |
 | `auditoria_independente_v15_1_20261026` | Auditoria independente da v15.1, com os arquivos de evidência. [Relatório](auditoria_independente_v15_1_20261026/RELATORIO_AUDITORIA_V15_1.md) |
 
-### Painel e formação v15.1 (vigentes) e base v15.1 (preservada)
+### Painel v15.1 (vigente), formação e base v15.1 (preservadas)
 
 A v15.1 responde à auditoria independente da v15 e parte dos produtos da v15, sem editá-los. O que mudou, por ponto da auditoria, está no [LEIA_ME da base v15.1](../exports/mestrado_didatico_v15_1_20261026/LEIA_ME_BASE_DIDATICA_V15_1.md).
 
@@ -43,9 +51,11 @@ A v15.1 importa os scripts da v15 e lê a rodada reapresentada dela.
 | `didatico_v15_20261025` | Base v15: metadados, marcas, gerador da configuração (`gerar_config_v15.py`), trava contra a v14.1, histórico por companhia, Gretl e gerador da planilha de leitura. [LEIA_ME](didatico_v15_20261025/LEIA_ME.md) |
 | `estimacao_v15_20261025` | Estimação da base v15 e comparação na mesma amostra (`estimar_v15.py`). [LEIA_ME](estimacao_v15_20261025/LEIA_ME.md) |
 
-A auditoria independente da v15 está na entrega vigente (acima).
+A auditoria independente da v15 está na seção da v15.1 (acima), que responde a ela.
 
 ## Entrega anterior preservada: v14.1
+
+Os LEIA_ME da v14 e da v14.1 (formacao_v14*, v14_1_20261019 e as bases mestrado_didatico_v14*) citam scripts que saíram na limpeza de 24/10/2026; eles estão no histórico do git, no commit anterior à limpeza (`git show 25ca24c^:<caminho>`). Esses LEIA_ME ficam como registro, sem edição, e o teste dos links (`tests/test_docs_links.py`) os trata à parte.
 
 As pastas da v14.1 continuam no projeto como histórico e porque os scripts da v15 partem dos scripts e das saídas delas.
 

@@ -1,0 +1,144 @@
+{
+  "descricao": "Cadeia da base v15.5 (revisão geral de 28/10/2026): formação refeita, base, Gretl, estimação, análises, planilha e selo. Painel contábil, capitalização e marcas: os da v15.1 e da v15.3, já prontos.",
+  "passos": [
+    {
+      "nome": "formacao_config",
+      "log": "data/audits/formacao_v15_5_20261028/preparar_formacao_v15_5.log",
+      "comando": [
+        "{python}",
+        "data/audits/formacao_v15_5_20261028/preparar_formacao_v15_5.py"
+      ]
+    },
+    {
+      "nome": "formacao",
+      "log": "data/audits/formacao_v15_5_20261028/formacao_v15_5.log",
+      "comando": [
+        "{python}",
+        "-m",
+        "marketdata",
+        "formation",
+        "data/audits/formacao_v15_5_20261028/formacao_v15_5.json"
+      ]
+    },
+    {
+      "nome": "formacao_trava",
+      "log": "data/audits/formacao_v15_5_20261028/trava_formacao_v15_5.log",
+      "comando": [
+        "{python}",
+        "data/audits/formacao_v15_5_20261028/trava_formacao_v15_5.py"
+      ]
+    },
+    {
+      "nome": "variantes",
+      "log": "data/audits/formacao_v15_5_20261028/variantes_v15_5.log",
+      "comando": [
+        "{python}",
+        "data/audits/formacao_v15_5_20261028/gerar_variantes_v15_5.py"
+      ]
+    },
+    {
+      "nome": "variantes_conferencia",
+      "log": "data/audits/formacao_v15_5_20261028/conferir_variantes_v15_5.log",
+      "comando": [
+        "{python}",
+        "data/audits/formacao_v15_5_20261028/conferir_variantes_v15_5.py"
+      ]
+    },
+    {
+      "nome": "base_config",
+      "log": "data/audits/didatico_v15_5_20261028/config_v15_5.log",
+      "comando": [
+        "{python}",
+        "data/audits/didatico_v15_5_20261028/gerar_config_v15_5.py"
+      ]
+    },
+    {
+      "nome": "base",
+      "log": "data/audits/didatico_v15_5_20261028/prepare_estimation_v15_5.log",
+      "comando": [
+        "{python}",
+        "-m",
+        "marketdata",
+        "prepare-estimation",
+        "examples/prepare_didactic_panel_v15_5.json"
+      ],
+      "requer_ausente": "data/exports/mestrado_didatico_v15_5_20261028"
+    },
+    {
+      "nome": "base_trava",
+      "log": "data/audits/didatico_v15_5_20261028/trava_v15_5.log",
+      "comando": [
+        "{python}",
+        "data/audits/didatico_v15_5_20261028/trava_v15_5.py"
+      ]
+    },
+    {
+      "nome": "gretl",
+      "log": "data/audits/didatico_v15_5_20261028/gretl_v15_5.log.txt",
+      "comando": [
+        "{python}",
+        "data/audits/didatico_v15_5_20261028/gerar_abrir_no_gretl_v15_5.py"
+      ]
+    },
+    {
+      "nome": "estimacao",
+      "log": "data/audits/estimacao_v15_5_20261028/v15_5_estimar.log",
+      "comando": [
+        "{python}",
+        "data/audits/estimacao_v15_5_20261028/estimar_v15_5.py",
+        "data/exports/mestrado_didatico_v15_5_20261028",
+        "data/audits/estimacao_v15_5_20261028/v15_5"
+      ]
+    },
+    {
+      "nome": "mesma_amostra",
+      "log": "data/audits/estimacao_v15_5_20261028/v15_5_mesma_amostra.log",
+      "comando": [
+        "{python}",
+        "data/audits/estimacao_v12_20261017/comparar_mesma_amostra_v12.py",
+        "data/exports/mestrado_didatico_v15_5_20261028",
+        "data/audits/estimacao_v15_5_20261028/v15_5_mesma_amostra"
+      ]
+    },
+    {
+      "nome": "manifesto_estimacao",
+      "log": "data/audits/estimacao_v15_5_20261028/manifesto_estimacao_v15_5.log",
+      "comando": [
+        "{python}",
+        "data/audits/estimacao_v15_5_20261028/manifesto_estimacao_v15_5.py"
+      ]
+    },
+    {
+      "nome": "comparacao",
+      "log": "data/audits/didatico_v15_5_20261028/comparar_resultados_v15_5_v15_3.log",
+      "comando": [
+        "{python}",
+        "data/audits/didatico_v15_5_20261028/comparar_resultados_v15_5_v15_3.py"
+      ]
+    },
+    {
+      "nome": "analises",
+      "log": "data/audits/estimacao_v15_5_20261028/analises_v15_5.log",
+      "comando": [
+        "{python}",
+        "data/audits/estimacao_v15_5_20261028/analises_v15_5.py"
+      ]
+    },
+    {
+      "nome": "planilha",
+      "log": "data/audits/didatico_v15_5_20261028/excel_v15_5.log",
+      "comando": [
+        "{python}",
+        "data/audits/didatico_v15_5_20261028/gerar_excel_estudo_v15_5.py"
+      ]
+    },
+    {
+      "nome": "selo",
+      "log": "data/audits/didatico_v15_5_20261028/selo_v15_5.log",
+      "comando": [
+        "{python}",
+        "data/audits/didatico_v15_5_20261028/selar_entrega_v15_5.py"
+      ]
+    }
+  ]
+}

@@ -1,4 +1,5 @@
-# Suíte de testes a cada envio e pull request. Os testes que leem saídas fora do git pulam sozinhos quando os arquivos não existem.
+# Suíte de testes a cada envio e pull request. Alguns testes leem scripts e saídas de data/ forçados no git (git add -f), como a cadeia
+# de estimação; os que dependem do yfinance pulam sem o pacote (importorskip).
 name: testes
 
 on:

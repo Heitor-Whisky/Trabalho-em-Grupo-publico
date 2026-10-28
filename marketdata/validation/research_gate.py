@@ -7,7 +7,8 @@ Base (folder of prepare-estimation, with config_used.json):
 - datas: reference < signal < entry < target <= exit (an exit moved back by the v15 endpoint roll, exit_roll_sessions > 0, only after the entry);
 - sobreposicao_estrita: no return window of a company starts before the previous one ends (sharing the endpoint is allowed);
 - indicadores_recalculados: each configured regressor recomputed from its components (same transform as the preparation);
-- limiares: presence, liquidity coverage and statement age within the configured limits;
+- limiares: presence, liquidity coverage and statement age within the configured limits; since v15.5 also a presence below the main
+  level (``MAIN_PRESENCE``) only in rows of the flexible level (liquidez_flexivel);
 - valores_finitos: return and required regressors finite;
 - contagens: summary.json matches the base;
 - dicionario_gretl (falha) and dicionario_base (alerta): every exported column documented (entry or suffix rule);
@@ -49,6 +50,7 @@ OK, ALERT, FAIL = "ok", "alerta", "falha"
 SCALE_RATIO = 200.0
 MV_SCALE_TOL, MV_SCALE_MIN_POWER = 0.2, 2
 BETA_MAX_MONTHS = 60
+MAIN_PRESENCE = 0.95  # the main liquidity level of the formation (instrument_policy.minimum_presence); the flexible level goes to 0.90
 SUFFIXES = ("_available_from", "_known_at_signal", "_cutoff_mark", "_routes", "_mixed_scope", "_components_consistent", "_admissible")
 PREFIXES = ("source_entry_", "source_exit_")
 SINGLE_SOURCE = ("somente_b3", "somente_yahoo", "sem_comparacao_b3_quebra")
@@ -230,6 +232,9 @@ def base_checks(folder: Path, panel: Optional[pl.DataFrame] = None, ff3_daily: O
     limits = {}
     if cfg.get("minimum_presence") is not None:
         limits["presenca_abaixo_do_minimo"] = int(pd.to_numeric(base.presence, errors="coerce").lt(cfg["minimum_presence"]).sum())
+    if "liquidez_flexivel" in base and "presence" in base:  # v15.5: below the main level only in the rows of the flexible level
+        low = pd.to_numeric(base.presence, errors="coerce").lt(MAIN_PRESENCE)
+        limits["presenca_abaixo_do_nivel_principal_fora_do_flexivel"] = int((low & ~base.liquidez_flexivel.fillna(False).astype(bool)).sum())
     if cfg.get("minimum_liquidity_coverage") is not None:
         limits["cobertura_abaixo_do_minimo"] = int(pd.to_numeric(base.coverage_fraction, errors="coerce").lt(cfg["minimum_liquidity_coverage"]).sum())
     if cfg.get("maximum_statement_age_days") is not None:

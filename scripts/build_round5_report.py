@@ -150,16 +150,16 @@ Na interface, abrir **Referência e pesquisa**, informar o XLSX, opcionalmente o
 
 ```powershell
 # Preparação ou retomada da saída isolada já configurada
-& C:/Users/hcarr/anaconda3/python.exe -B -m marketdata prepare-research data/research/round5/research_policy_v1.json
+python -B -m marketdata prepare-research data/research/round5/research_policy_v1.json
 
 # Exemplo pequeno: CLI, todos os registros DFP armazenados no período
-& C:/Users/hcarr/anaconda3/python.exe -B -m marketdata reference data/research/round5/validation_reference.xlsx --start 2023-01-01 --end 2023-12-31 --documents DFP --versions all --historical-identifiers data/research/round5/historical_identifiers_v1.json --raw-manifest data/research/round3/manifest.json --from-raw --treated --output NOVO_ARQUIVO.zip
+python -B -m marketdata reference data/research/round5/validation_reference.xlsx --start 2023-01-01 --end 2023-12-31 --documents DFP --versions all --historical-identifiers data/research/round5/historical_identifiers_v1.json --raw-manifest data/research/round3/manifest.json --from-raw --treated --output NOVO_ARQUIVO.zip
 
 # Corte de conhecimento: substituir --versions all por
 # --versions as_of --as-of-date 2024-06-01
 # Para a versão mais recente: --versions latest
 
-& C:/Users/hcarr/anaconda3/python.exe -B scripts/build_round5_report.py
+python -B scripts/build_round5_report.py
 ```
 
 Não reutilize uma saída para outra política, planilha ou conteúdo de complemento: mantenha entradas versionadas e uma nova pasta. A exportação CLI recusa sobrescrever ZIP existente. O mínimo histórico, seleção conservadora e BDI são decisões de pesquisa no JSON; não são constantes do aplicativo.

@@ -63,6 +63,8 @@ data/update.lock
 /PAINEL_FUNDAMENTOS_MESTRADO*_export/
 /Base_Referencia_B3_CVM_2011_2025*.xlsx
 /debug.log
+# cópias locais de planilhas alteradas à mão pelo pesquisador (nunca entram no git)
+/*_alterada_local_*.xlsx
 
 # Local secrets and environment overrides
 .env

@@ -2,8 +2,13 @@
 
 ## Quero iniciar os exercícios de regressão em painel
 
-**Base atual: [base v15.4 para Gretl](data/exports/mestrado_didatico_v15_4_20261028/base_gretl.csv)**, aberta por [abrir_no_gretl.inp](data/exports/mestrado_didatico_v15_4_20261028/abrir_no_gretl.inp) ([LEIA_ME da v15.4](data/exports/mestrado_didatico_v15_4_20261028/LEIA_ME_BASE_DIDATICA_V15_4.md)).
-- **v15.4 (28/10/2026):** os mesmos dados, marcas, cenários e resultados da v15.3, a resposta à validação independente da v15.3 de 27/10/2026, que considerou a base apta para o estudo:
+**Base atual: [base v15.5 para Gretl](data/exports/mestrado_didatico_v15_5_20261028/base_gretl.csv)**, aberta por [abrir_no_gretl.inp](data/exports/mestrado_didatico_v15_5_20261028/abrir_no_gretl.inp) ([LEIA_ME da v15.5](data/exports/mestrado_didatico_v15_5_20261028/LEIA_ME_BASE_DIDATICA_V15_5.md)).
+- **v15.5 (28/10/2026):** a revisão geral do projeto. São 11.762 observações de 351 companhias (ampliado 11.490, mercado 9.498); no período principal, desde 2012, 11.756:
+  - **beta das sucessões corrigido** (ELPL3 e PCAR3, 28 linhas: o mês da sucessão contava duas vezes) e **crescimento da receita de período irregular fora dos conjuntos** (6 linhas);
+  - **especificação principal adotada**: desde 2012, t agrupado por companhia e data com p pela t de Student, primeiro divulgado. Tabela principal, magnitudes, wild bootstrap, Driscoll-Kraay e testes fora da amostra em [estimacao_v15_5](data/audits/estimacao_v15_5_20261028/LEIA_ME.md);
+  - configuração achatada, ponto de entrada único (`scripts/rodar_entrega.py`), insumos da base no git (`scripts/verificar_clone.py`) e portão de qualidade ampliado;
+  - planilha [BASE_ESTUDO_MESTRADO_v15_5.xlsx](BASE_ESTUDO_MESTRADO_v15_5.xlsx).
+- **v15.4 (28/10/2026), preservada:** os mesmos dados, marcas, cenários e resultados da v15.3, a resposta à validação independente da v15.3 de 27/10/2026, que considerou a base apta para o estudo:
   - **descrição da versão do documento da observação corrigida.** Ela é a mais recente entregue até a formação, salvo em 4 linhas em que a referência se repete de uma formação anterior e uma revisão foi entregue entre as duas. Nessas linhas fica a versão da primeira formação, pela convenção do primeiro divulgado; todas já tinham a marca `revisao_conhecida_nao_usada`. Duas são reapresentações (escolha metodológica) e duas não mudam as regressoras; nenhuma é erro comprovado;
   - dicionário, LEIA_ME, guia de uso e planilha harmonizados; o período desde 2012 e o t agrupado por companhia e data apresentados como **propostas metodológicas**, não aplicadas;
   - planilha [BASE_ESTUDO_MESTRADO_v15_4.xlsx](BASE_ESTUDO_MESTRADO_v15_4.xlsx); a estimação continua a [estimacao_v15_3](data/audits/estimacao_v15_3_20261027/LEIA_ME.md).
@@ -32,7 +37,7 @@ Abra `abrir_interface.cmd`. A página inicial, **Entrega atual**, lê o catálog
 
 ## Quero consultar os dados do mestrado
 
-**Painel atual: v15.1**, também o da base v15.4 (descrito no [LEIA_ME da base v15.1](data/exports/mestrado_didatico_v15_1_20261026/LEIA_ME_BASE_DIDATICA_V15_1.md); rodada em `data/audits/v15_1_20261026`, com o reapresentado da v15; Parquet em `data/exports/v15_1_20261026`). São 19.217 observações de 428 companhias. Excel: [PAINEL_FUNDAMENTOS_MESTRADO_v15_1.xlsx](PAINEL_FUNDAMENTOS_MESTRADO_v15_1.xlsx), aba Painel. O atalho `ENTREGA_FINAL/ATUAL/ABRIR_EXCEL.cmd` abre esse Excel e a planilha da base; como ler as colunas está na [entrega atual](ENTREGA_FINAL/ATUAL/LEIA_ME.md).
+**Painel atual: v15.1**, também o da base v15.5 (descrito no [LEIA_ME da base v15.1](data/exports/mestrado_didatico_v15_1_20261026/LEIA_ME_BASE_DIDATICA_V15_1.md); rodada em `data/audits/v15_1_20261026`, com o reapresentado da v15; Parquet em `data/exports/v15_1_20261026`). São 19.217 observações de 428 companhias. Excel: [PAINEL_FUNDAMENTOS_MESTRADO_v15_1.xlsx](PAINEL_FUNDAMENTOS_MESTRADO_v15_1.xlsx), aba Painel. O atalho `ENTREGA_FINAL/ATUAL/ABRIR_EXCEL.cmd` abre esse Excel e a planilha da base; como ler as colunas está na [entrega atual](ENTREGA_FINAL/ATUAL/LEIA_ME.md).
 
 ## Quero usar o programa para outra extração
 

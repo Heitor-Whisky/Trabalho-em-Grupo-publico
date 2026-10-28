@@ -1,5 +1,5 @@
 {
-  "signature": "8e2d5de5f878f91093eeded1474afacb3108c795ffbe77c1f1f3d14c4bdd1dc2",
+  "signature": "385d52325dcf3ba7d39af15bccf2f401f04db8d01a87a8967b7efcd67a6a34d0",
   "inputs": {
     "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\formacao_v15_5_20261028\\resultado\\painel_formacao.parquet": "2c887e8f804f6bd0e0fc6bd690d098ca56fc1493ac26ebda035da6d55b603f73",
     "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\didatico_v15_1_20261026\\metadados_v15_1.parquet": "20dccddfe8409db50679327c00d6d3c7e81c675286b34bf8c7e08b4ecb97cbc1",
@@ -38,7 +38,7 @@
   },
   "configuration_sha256": "c64d2ded07b361b039910b84d0f76c0b0befbe83da3f9adee638d99a5dc7ae94",
   "configuration_sha256_line_endings": "lf",
-  "code_sha256": "2049d1a4256b9e984bd7e1569a767c335f49bcc3daa3d9545a6e0a86864b2b85",
+  "code_sha256": "97b7ce617eb61bf2dbb0b8d517e77cdee64633f6e17852f53ee64eb422b42752",
   "summary": {
     "observations": 11762,
     "companies": 351,
@@ -822,7 +822,7 @@
     "por_empresa.parquet": "845a230280c59d8e89f24b9016ae2320077ffe280fe960d9e5af71986446d6f3",
     "qualidade/base_escala_valor_mercado.parquet": "0092b15a5d86315cdda3980b4e8bd77aeb5717c7ff1c8b71a9236422bc22c593",
     "qualidade/painel_escala_suspeita.parquet": "ad775b344e93319c1810801bc81e154a52b03a093d342d6149a1ec3b3f138f7f",
-    "qualidade/qualidade.json": "d040816422a7847088811f94fbabd5f4cc1f04279b0ca7339a30b97e7f93ccae",
+    "qualidade/qualidade.json": "96063778866775da8b2eb432465fbf85e40063062255403a8df10e30f8094d38",
     "restricoes_gretl.inp": "48f27586ca844f3b57d97a5460d826ec82e09640b2bd3e5424d1bacdea7ee8e1",
     "sensibilidade.csv": "c6315fd329588fc23b445d6d4fb5fbfa054a543a8e54f9b77dacc84126d01c38",
     "sensibilidade.parquet": "dc4b34f3ad07ed210cd91760e2c3e343eb40917288ef330d1ef3cf7e45926ade",

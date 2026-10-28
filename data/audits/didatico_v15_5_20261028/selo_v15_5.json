@@ -1,0 +1,54 @@
+{
+  "base_saidas": {
+    "conferidos": 72,
+    "divergentes": [],
+    "ausentes": []
+  },
+  "base_insumos": {
+    "conferidos": 34,
+    "divergentes": [],
+    "ausentes": []
+  },
+  "formacao_v15_5_insumos": {
+    "conferidos": 19,
+    "divergentes": [],
+    "ausentes": []
+  },
+  "estimacao_v15_5": {
+    "conferidos": 17,
+    "divergentes": [],
+    "ausentes": []
+  },
+  "estimacao_v15_5_base": {
+    "conferidos": 1,
+    "divergentes": [],
+    "ausentes": []
+  },
+  "base_v15_4_saidas": {
+    "conferidos": 72,
+    "divergentes": [],
+    "ausentes": []
+  },
+  "capitalizacao_v15_3_saidas": {
+    "conferidos": 2,
+    "divergentes": [],
+    "ausentes": []
+  },
+  "capitalizacao_v15_3_origem": {
+    "conferidos": 1,
+    "divergentes": [],
+    "ausentes": []
+  },
+  "painel_v15_1": {
+    "conferidos": 17,
+    "divergentes": [],
+    "ausentes": []
+  },
+  "previsoes_fora_do_git_ausentes": [],
+  "tudo_conferido": true,
+  "base_fora_do_manifesto": {
+    "abrir_no_gretl.inp": "1edfe8723457ac4fff53620f3fc15e012b12563fd638a5a6d3887f680d2e8cc2",
+    "calendario_gretl.csv": "55bf162406e3bd09e9143c040c8fc71f99dd014d9b1036d63356e94292c9ee65",
+    "LEIA_ME_BASE_DIDATICA_V15_5.md": "aaade0879481ee73121606c74736929edd3e3881ed695f7da6d6c9a2a09500b0"
+  }
+}
