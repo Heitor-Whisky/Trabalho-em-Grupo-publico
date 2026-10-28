@@ -1,0 +1,84 @@
+{
+  "conferencia_alll3": {
+    "precos_suplementares": true,
+    "volumes": true
+  },
+  "rumo3": {
+    "pregoes": 481,
+    "primeiro": "2015-04-01",
+    "ultimo": "2017-03-10",
+    "segmentos": [
+      {
+        "adjustment_segment": 2,
+        "inicio": "2015-04-01",
+        "pregoes": 83
+      },
+      {
+        "adjustment_segment": 3,
+        "inicio": "2015-08-03",
+        "pregoes": 99
+      },
+      {
+        "adjustment_segment": 4,
+        "inicio": "2015-12-28",
+        "pregoes": 299
+      }
+    ],
+    "quebras": [
+      {
+        "date": "2015-04-01",
+        "break_reason": "lineage_exchange",
+        "ex_marks": ""
+      },
+      {
+        "date": "2015-08-03",
+        "break_reason": "unrecorded_stock_event",
+        "ex_marks": "G"
+      },
+      {
+        "date": "2015-12-28",
+        "break_reason": "spinoff_or_subscription",
+        "ex_marks": "S"
+      }
+    ]
+  },
+  "candidato": {
+    "company_id": "BR_CVM_023450",
+    "ticker": "RUMO3",
+    "isin": "BRRUMOACNOR3",
+    "share_class": "ON",
+    "valid_from": "2015-04-01",
+    "valid_to": "2017-03-10",
+    "left_censored": "false",
+    "provider_symbol": "RUMO3.B3",
+    "predecessor_ticker": null,
+    "issuer_name": "RUMO LOG",
+    "price_source": "b3_cotahist_total_return",
+    "instrument_id": "3ae04700bc7734c3db734d9276bf879d22ff8b53db30b11135e4da214fd28c8f"
+  },
+  "linhas": {
+    "candidatos": [
+      741,
+      742
+    ],
+    "precos": [
+      285631,
+      286112
+    ],
+    "volumes": [
+      1207751,
+      1208232
+    ]
+  },
+  "insumos": {
+    "data\\research\\serie_b3_v15_20261024\\serie_b3_20261002\\series_b3.parquet": "c5b73b245f629125eeff8d6e5b9a9f4901ae9a1f8883b5a94414de4600b5a773",
+    "data\\research\\serie_b3_v15_20261024\\series_b3_formacao_v15.parquet": "411bd032856fd611891b06fe8e0a8978f24eae131877afec8db7efb9e32f7c8b",
+    "data\\audits\\formacao_v14_20261019\\volumes_liquidez_v14.parquet": "18725d923935d13334c9f3612755c0e0507124c7dfeac58201e946d0aa916719",
+    "data\\audits\\formacao_v14_20261019\\candidatos_v14.csv": "3aa7a9dbbaaf972c0838c7b7527e9aae8a684050d3dbd2e7ebb2afe594955103"
+  },
+  "saidas": {
+    "candidatos_v16.csv": "90f53a98b1cc0a5a5e872e6f5b49f30d453f1dffa886db53a05fba856731092a",
+    "series_b3_formacao_v16.parquet": "9c691f2af042e03750f94ee0ff6b1bb42d3225cd05b55ec0a1f2cada0a4e14eb",
+    "volumes_liquidez_v16.parquet": "27c012c3653b6ed68f3669fd173761fccde273865c197ad3df58fcae1556b4ab"
+  }
+}

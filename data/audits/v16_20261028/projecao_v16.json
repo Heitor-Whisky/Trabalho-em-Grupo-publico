@@ -1,0 +1,44 @@
+{
+  "diferencas_v15_v15_1_nas_etapas": {
+    "basic": [
+      "documents"
+    ],
+    "legacy": [
+      "documents"
+    ],
+    "current": [
+      "documents"
+    ]
+  },
+  "conferencia": {
+    "basic": {
+      "projetadas": 5828,
+      "congeladas": 5828,
+      "identicas": true
+    },
+    "legacy": {
+      "projetadas": 14020,
+      "congeladas": 14020,
+      "identicas": true
+    },
+    "current": {
+      "projetadas": 19812,
+      "congeladas": 19812,
+      "identicas": true
+    }
+  },
+  "projecao": {
+    "basic": {
+      "linhas": 396,
+      "documentos": 12
+    },
+    "legacy": {
+      "linhas": 922,
+      "documentos": 20614
+    },
+    "current": {
+      "linhas": 1434,
+      "documentos": 20614
+    }
+  }
+}

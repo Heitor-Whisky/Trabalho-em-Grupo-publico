@@ -1,0 +1,130 @@
+{
+  "companhia": "BR_CVM_023450",
+  "conferencia": {
+    "dfp_2013.parquet": {
+      "linhas": 5902,
+      "identicas": true
+    },
+    "dfp_2014.parquet": {
+      "linhas": 5794,
+      "identicas": true
+    },
+    "dfp_2015.parquet": {
+      "linhas": 5834,
+      "identicas": true
+    },
+    "itr_2014.parquet": {
+      "linhas": 17984,
+      "identicas": true
+    },
+    "itr_2015.parquet": {
+      "linhas": 18238,
+      "identicas": true
+    },
+    "itr_2016.parquet": {
+      "linhas": 18068,
+      "identicas": true
+    }
+  },
+  "arquivos": {
+    "data\\research\\round3\\raw\\dfp_cia_aberta_2013.zip": "ef379ac9aab9567434ca6d36053d8bd1f0a2a47a0c65a2e1d218259da530e224",
+    "data\\research\\round3\\raw\\dfp_cia_aberta_2014.zip": "b8795dba134754475a485c0f88b6542face6613bb418d261caa011d90e032f28",
+    "data\\research\\round3\\raw\\dfp_cia_aberta_2015.zip": "39a7001be9eaa91a6acc83831c816794df4f92441d7702b80da6c4b234352b4e",
+    "data\\research\\round3\\raw\\itr_cia_aberta_2014.zip": "c10271ea978a7da9c0fb2ef57d6b485dc9eb8032c0634479d8f4afa90ba0ead9",
+    "data\\research\\round3\\raw\\itr_cia_aberta_2015.zip": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
+    "data\\research\\round3\\raw\\itr_cia_aberta_2016.zip": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21"
+  },
+  "linhas": {
+    "dfp_2013.parquet": {
+      "linhas": 1862,
+      "documentos": [
+        {
+          "document_id": "40269",
+          "reference_date": "2013-12-31",
+          "filing_version": 1
+        }
+      ]
+    },
+    "dfp_2014.parquet": {
+      "linhas": 1872,
+      "documentos": [
+        {
+          "document_id": "44576",
+          "reference_date": "2014-12-31",
+          "filing_version": 1
+        }
+      ]
+    },
+    "dfp_2015.parquet": {
+      "linhas": 1966,
+      "documentos": [
+        {
+          "document_id": "53657",
+          "reference_date": "2015-12-31",
+          "filing_version": 1
+        }
+      ]
+    },
+    "itr_2014.parquet": {
+      "linhas": 5876,
+      "documentos": [
+        {
+          "document_id": "40270",
+          "reference_date": "2014-03-31",
+          "filing_version": 1
+        },
+        {
+          "document_id": "40507",
+          "reference_date": "2014-06-30",
+          "filing_version": 1
+        },
+        {
+          "document_id": "42067",
+          "reference_date": "2014-09-30",
+          "filing_version": 1
+        }
+      ]
+    },
+    "itr_2015.parquet": {
+      "linhas": 6052,
+      "documentos": [
+        {
+          "document_id": "46542",
+          "reference_date": "2015-03-31",
+          "filing_version": 1
+        },
+        {
+          "document_id": "49741",
+          "reference_date": "2015-06-30",
+          "filing_version": 1
+        },
+        {
+          "document_id": "51329",
+          "reference_date": "2015-09-30",
+          "filing_version": 1
+        }
+      ]
+    },
+    "itr_2016.parquet": {
+      "linhas": 6360,
+      "documentos": [
+        {
+          "document_id": "55575",
+          "reference_date": "2016-03-31",
+          "filing_version": 1
+        },
+        {
+          "document_id": "58732",
+          "reference_date": "2016-06-30",
+          "filing_version": 1
+        },
+        {
+          "document_id": "60583",
+          "reference_date": "2016-09-30",
+          "filing_version": 1
+        }
+      ]
+    }
+  },
+  "documentos": 12
+}

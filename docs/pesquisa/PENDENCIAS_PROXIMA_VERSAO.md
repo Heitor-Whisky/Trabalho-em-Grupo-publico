@@ -28,6 +28,12 @@ registro do que foi feito fica nos commits e nos LEIA_ME das entregas. A entrega
   - Trava: o módulo reproduz a estimação v15.5 (17 saídas, 1e-9 relativo ou 1e-12 absoluto), em
     `data/audits/estimacao_modulo_v16_20261028/`.
 
+- **Fase 4, Rumo Logística:** universo, seleção e referência v16 (`data/research/round19`).
+  - Insumos da rodada contábil, com as conferências do método e da projeção no GATE.
+  - Piloto do PIT idêntico à v15.1 no GATE: 27.900 células.
+  - Candidato, série e volumes da RUMO3 para a formação.
+  - Regra e espelho dos alertas de comparabilidade.
+
 ## 0d. Feito na v15.5 (revisão geral do projeto de 28/10/2026)
 
 - **Correções de dados:**
@@ -166,8 +172,17 @@ Decisões do pesquisador (28/10/2026, aprovadas como recomendado):
 - data do ITR da Eletropar: fica como está, pela regra de não deslocar datas.
 
 **Abertos, com execução no plano da v16:**
-- Rumo Logística (CVM 23450) como antecessora da Rumo S.A.: entra no painel contábil (Fases 4 e 5). A série RUMO3.B3 existe
-  (481 pregões, 2015-04-01 a 2017-03-10).
+- Rumo Logística (CVM 23450) como antecessora da Rumo S.A.: os insumos estão prontos (Fase 4, `data/audits/v16_20261028` e
+  `data/audits/formacao_v16_20261028`); o piloto do PIT deu o GATE idêntico à v15.1 e a companhia passou pelo motor. Faltam a rodada
+  completa e a entrega (Fase 5).
+  - O trecho RUMO3 estava dentro da série RAIL3.B3 e não pertencia a nenhuma companhia.
+  - Emenda RUMO3 → RAIL3: só com o documento da conversão, que não existe localmente. Baixar o fato relevante da CVM (IPE) depende de
+    autorização do pesquisador.
+- Para a Fase 5:
+  - os alertas de comparabilidade da Rumo Logística, pelo espelho do EVT023 da Cosan Logística sobre a formação v16;
+  - a amostra `sem_novas_v16` na estimação;
+  - `new_flag = new_v16` no release-panel;
+  - a marca `new_v16` na base.
 - Formação reproduzível byte a byte (opcional, antes da rodada da Fase 5). As regressões da formação variam no último dígito entre
   rodadas: até 1e-12, com o mesmo código, por causa da ordem de soma. Fixar a ordem permitiria selar a formação pelo sha256. A
   medição está em `data/audits/higiene_formacao_v16_20261028/`.

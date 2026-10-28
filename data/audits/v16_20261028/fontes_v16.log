@@ -1,0 +1,14 @@
+dfp_2013.parquet conferência 5902 True | companhia: 1862 1
+Literal-quote fallback with validated column counts: dfp_cia_aberta_DFC_MI_ind_2014.csv
+dfp_2014.parquet conferência 5794 True | companhia: 1872 1
+Literal-quote fallback with validated column counts: dfp_cia_aberta_DFC_MI_ind_2015.csv
+dfp_2015.parquet conferência 5834 True | companhia: 1966 1
+Literal-quote fallback with validated column counts: itr_cia_aberta_DFC_MI_con_2014.csv
+itr_2014.parquet conferência 17984 True | companhia: 5876 3
+Literal-quote fallback with validated column counts: itr_cia_aberta_DFC_MI_con_2015.csv
+Literal-quote fallback with validated column counts: itr_cia_aberta_DFC_MI_ind_2015.csv
+itr_2015.parquet conferência 18238 True | companhia: 6052 3
+Literal-quote fallback with validated column counts: itr_cia_aberta_DFC_MI_con_2016.csv
+Literal-quote fallback with validated column counts: itr_cia_aberta_DFC_MI_ind_2016.csv
+itr_2016.parquet conferência 18068 True | companhia: 6360 3
+{"documentos": 12, "linhas": 23988}

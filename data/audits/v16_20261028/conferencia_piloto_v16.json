@@ -1,0 +1,42 @@
+{
+ "gate": {
+  "celulas_piloto": 27900,
+  "celulas_v15_1": 27900,
+  "so_no_piloto": 0,
+  "so_na_v15_1": 0,
+  "celulas_comparadas": 27900,
+  "colunas_com_diferenca": {},
+  "identico": true
+ },
+ "rumo_logistica": {
+  "celulas": 1800,
+  "documentos": 12,
+  "referencias": [
+   "2013-12-31",
+   "2014-03-31",
+   "2014-06-30",
+   "2014-09-30",
+   "2014-12-31",
+   "2015-03-31",
+   "2015-06-30",
+   "2015-09-30",
+   "2015-12-31",
+   "2016-03-31",
+   "2016-06-30",
+   "2016-09-30"
+  ],
+  "por_situacao": {
+   "available": 560,
+   "estimated_DDA_scope": 10,
+   "estimated_variant_uses_validated_DDA": 9,
+   "principal": 492,
+   "proxy": 8,
+   "research_estimate": 12,
+   "restricted_quality_or_temporal": 107,
+   "unavailable": 381,
+   "unavailable_disclosure": 74,
+   "unavailable_mapping_or_source": 147
+  },
+  "com_valor": 1091
+ }
+}
