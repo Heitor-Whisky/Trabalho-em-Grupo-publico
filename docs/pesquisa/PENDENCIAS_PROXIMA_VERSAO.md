@@ -19,6 +19,11 @@ registro do que foi feito fica nos commits e nos LEIA_ME das entregas. A entrega
   scripts.
   - Configuração da v15.5 em `examples/estimate_v15_5.json`.
   - Os scripts e os testes deles ficam como registro.
+  - Para a Fase 5:
+    - `compare_tables` admite linhas novas, mas recusa toda célula mudada. A comparação v16 × v15.5 precisa de um modo que
+      classifique as mudanças por causa: especificações cujo n mudou pelas linhas da Rumo ou pelas correções da Fase 1.
+    - O gerador da planilha v16 lê `bootstrap_selvagem.csv` pelo nome das colunas, que agora inclui `modelo`, e o resumo
+      `analises.json`, que substitui `analises_v15_5.json`.
   - Bootstrap selvagem por data também nos efeitos fixos.
   - Trava: o módulo reproduz a estimação v15.5 (17 saídas, 1e-9 relativo ou 1e-12 absoluto), em
     `data/audits/estimacao_modulo_v16_20261028/`.
