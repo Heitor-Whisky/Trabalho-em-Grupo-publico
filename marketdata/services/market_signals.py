@@ -70,6 +70,8 @@ from datetime import date
 import numpy as np
 import polars as pl
 
+from marketdata.utils.identifiers import b3_symbol, b3_symbol_expr
+
 KEY = ["company_id", "formation_date"]
 FACTORS = ["Rm_minus_Rf", "SMB", "HML", "Risk_Free"]
 COLUMNS = ["mom_12_1", "mom_start_date", "mom_end_date", "beta_capm", "beta_ff3_mkt", "beta_ff3_smb", "beta_ff3_hml", "beta_months",
@@ -177,8 +179,7 @@ def correction_windows(formation, material_log=0.01, prices=None):
 def corrected_returns(r, reference, windows, divergence=0.05):
     """Monthly returns of ``r`` with the v12.2 reconstruction and restriction (see the module text): adds ``ret_used`` (null when the month
     leaves the beta regression), ``replaced`` (B3 month used) and ``excluded``."""
-    out = r.with_columns(pl.when(pl.col("provider_symbol").str.ends_with(".SA")).then(pl.col("provider_symbol").str.replace(r"\.SA$", ".B3"))
-                         .alias("_b3"))
+    out = r.with_columns(b3_symbol_expr().alias("_b3"))
     if reference is not None:
         ref = monthly_returns(reference).select(pl.col("provider_symbol").alias("_b3"), "month", pl.col("date").alias("_b3_date"),
                                                 pl.col("prev_date").alias("_b3_prev"), pl.col("ret").alias("ret_b3"))
@@ -532,7 +533,7 @@ def add_market_signals(merged, prices, factors, capitalization, options=None, re
     event = options.get("event_corrections")
     corrections = None
     if event is not None:
-        b3 = {x.removesuffix(".SA") + ".B3" for x in symbols if x.endswith(".SA")}
+        b3 = {s for s in map(b3_symbol, symbols) if s}
         corrections = {"reference": monthly_prices(reference, b3) if reference is not None else None,
                        "windows": correction_windows(merged, event.get("material_log", 0.01), prices if event.get("provider_return_from_series") else None),
                        "divergence": event.get("divergence", 0.05), "known_at_formation": bool(event.get("known_at_formation")),

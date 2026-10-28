@@ -286,11 +286,9 @@ def predecessor_maturity(d,pool,mature,minimum,pairs):
         seen.add(succ)
         for c in (succ,pred):
             if not d.company_id.eq(c).any():raise ValueError('maturity_predecessors: companhia ausente do painel: '+c)
-        dates=np.unique(d.loc[pool&d.company_id.isin([succ,pred]),'signal_date'].to_numpy())
-        rows=d.index[pool&~mature&d.company_id.eq(succ)]
-        if len(rows):
-            count=np.searchsorted(dates,d.loc[rows,'signal_date'].to_numpy(),side='left')
-            via.loc[rows]=count>=minimum
+    for rows,count in _successor_prior_counts(d,pool,pairs):
+        keep=~mature.loc[rows].to_numpy()
+        via.loc[rows[keep]]=count[keep]>=minimum
     return via
 
 
@@ -299,11 +297,17 @@ def prior_eligible_formations(d,pool,pairs=None):
     rule, known at the formation date; v12.2, ``prior_eligible_count``). For the successors of ``maturity_predecessors`` the predecessor's
     dates count too (distinct dates). Null on rows outside the pool."""
     count=_prior_count(d,pool,pool)
-    for p in pairs or []:
+    for rows,n in _successor_prior_counts(d,pool,pairs or []):count.loc[rows]=n
+    return count.astype('Int64')
+
+
+def _successor_prior_counts(d,pool,pairs):
+    """The one predecessor count (v16) behind the two functions above: per pair, the successor's pool rows and, for each, the distinct
+    pool signal dates of successor and predecessor before the row's own. Pairs without pool rows of the successor are skipped."""
+    for p in pairs:
         dates=np.unique(d.loc[pool&d.company_id.isin([p['company_id'],p['predecessor']]),'signal_date'].to_numpy())
         rows=d.index[pool&d.company_id.eq(p['company_id'])]
-        if len(rows):count.loc[rows]=np.searchsorted(dates,d.loc[rows,'signal_date'].to_numpy(),side='left')
-    return count.astype('Int64')
+        if len(rows):yield rows,np.searchsorted(dates,d.loc[rows,'signal_date'].to_numpy(),side='left')
 
 
 def _prior_count(d,rows,reference):

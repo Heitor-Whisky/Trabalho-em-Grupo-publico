@@ -1,0 +1,479 @@
+{
+ "formacao": [
+  {
+   "arquivo": "calendario.parquet",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "candidatos_liquidez.parquet",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "correcoes_retorno.csv",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "demonstracoes_anteriores.parquet",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "instrumentos_sem_yahoo.csv",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "manifest.json",
+   "igual": true,
+   "detalhe": "igual fora dos campos de caminho, código e assinatura"
+  },
+  {
+   "arquivo": "painel_formacao.parquet",
+   "igual": true,
+   "detalhe": "igual dentro de 1e-12 (ruído em beta_capm, beta_ff3_hml, beta_ff3_mkt, beta_ff3_smb, ret_capm_3m, ret_ff3_3m)"
+  },
+  {
+   "arquivo": "por_data.csv",
+   "igual": true,
+   "detalhe": "CSV igual após normalizar caminhos; linhas em outra ordem"
+  },
+  {
+   "arquivo": "retornos_formacao.parquet",
+   "igual": true,
+   "detalhe": "identico"
+  },
+  {
+   "arquivo": "selecao_instrumentos.csv",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  }
+ ],
+ "base": [
+  {
+   "arquivo": "base_gretl.csv",
+   "igual": true,
+   "detalhe": "CSV igual dentro de 1e-12 (ruído em beta_capm, beta_w, ret_capm_pct, ret_capm_w, ret_ff3_pct, ret_ff3_w)"
+  },
+  {
+   "arquivo": "base_gretl.parquet",
+   "igual": true,
+   "detalhe": "igual dentro de 1e-12 (ruído em beta_capm, beta_w, ret_capm_pct, ret_capm_w, ret_ff3_pct, ret_ff3_w)"
+  },
+  {
+   "arquivo": "base_principal.csv",
+   "igual": true,
+   "detalhe": "CSV igual dentro de 1e-12 (ruído em beta_capm, beta_capm_winsor, beta_capm_winsor_w25, beta_ff3_hml, beta_ff3_mkt, beta_ff3_smb, ret_capm_3m, ret_capm_pct, ret_capm_pct_winsor, ret_capm_pct_winsor_w25, ret_ff3_3m, ret_ff3_pct, ret_ff3_pct_winsor, ret_ff3_pct_winsor_w25)"
+  },
+  {
+   "arquivo": "base_principal.parquet",
+   "igual": true,
+   "detalhe": "igual dentro de 1e-12 (ruído em beta_capm, beta_capm_winsor, beta_capm_winsor_w25, beta_ff3_hml, beta_ff3_mkt, beta_ff3_smb, ret_capm_3m, ret_capm_pct, ret_capm_pct_winsor, ret_capm_pct_winsor_w25, ret_ff3_3m, ret_ff3_pct, ret_ff3_pct_winsor, ret_ff3_pct_winsor_w25)"
+  },
+  {
+   "arquivo": "cenarios_linhas_adicionais.csv",
+   "igual": true,
+   "detalhe": "CSV igual dentro de 1e-12 (ruído em beta_capm, beta_capm_winsor)"
+  },
+  {
+   "arquivo": "cenarios_linhas_adicionais.parquet",
+   "igual": true,
+   "detalhe": "igual dentro de 1e-12 (ruído em beta_capm, beta_capm_winsor)"
+  },
+  {
+   "arquivo": "cobertura_empresas.csv",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "cobertura_empresas.parquet",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "cobertura_horizontes.csv",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "cobertura_horizontes.parquet",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "cobertura_variaveis.csv",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "cobertura_variaveis.parquet",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "colinearidade.csv",
+   "igual": true,
+   "detalhe": "CSV igual dentro de 1e-12 (ruído em vif)"
+  },
+  {
+   "arquivo": "colinearidade.parquet",
+   "igual": true,
+   "detalhe": "igual dentro de 1e-12 (ruído em vif)"
+  },
+  {
+   "arquivo": "composicao_macrossetor.csv",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "composicao_macrossetor.parquet",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "composicao_setorial.csv",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "composicao_setorial.parquet",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "config_used.json",
+   "igual": true,
+   "detalhe": "igual fora dos campos de caminho, código e assinatura"
+  },
+  {
+   "arquivo": "correlacoes.csv",
+   "igual": true,
+   "detalhe": "CSV igual dentro de 1e-12 (ruído em asset_turnover_winsor, beta_capm_winsor, bm_winsor, cash_assets_pct_winsor, cfo_assets_pct_winsor, debt_assets_pct_winsor, equity_assets_pct_winsor, ln_assets, ln_me, mom_pct_winsor, ret_capm_pct_winsor, ret_ff3_pct_winsor, return_future_pct_winsor, revenue_growth_pct_winsor, roa_pct_winsor)"
+  },
+  {
+   "arquivo": "correlacoes.parquet",
+   "igual": true,
+   "detalhe": "igual dentro de 1e-12 (ruído em asset_turnover_winsor, beta_capm_winsor, bm_winsor, cash_assets_pct_winsor, cfo_assets_pct_winsor, debt_assets_pct_winsor, equity_assets_pct_winsor, ln_assets, ln_me, mom_pct_winsor, ret_capm_pct_winsor, ret_ff3_pct_winsor, return_future_pct_winsor, revenue_growth_pct_winsor, roa_pct_winsor)"
+  },
+  {
+   "arquivo": "crescimento_extremos.csv",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "crescimento_extremos.parquet",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "descritivas.csv",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "descritivas.parquet",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "descritivas_originais.csv",
+   "igual": true,
+   "detalhe": "CSV igual dentro de 1e-12 (ruído em min)"
+  },
+  {
+   "arquivo": "descritivas_originais.parquet",
+   "igual": true,
+   "detalhe": "igual dentro de 1e-12 (ruído em min)"
+  },
+  {
+   "arquivo": "descritivas_w25.csv",
+   "igual": true,
+   "detalhe": "CSV igual dentro de 1e-12 (ruído em 1%, mean)"
+  },
+  {
+   "arquivo": "descritivas_w25.parquet",
+   "igual": true,
+   "detalhe": "igual dentro de 1e-12 (ruído em 1%, mean)"
+  },
+  {
+   "arquivo": "dicionario.csv",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "dicionario.parquet",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "estado_empresa_data.parquet",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "estado_horizonte_3.csv",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "estado_horizonte_3.parquet",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "extremos_inspecao.csv",
+   "igual": true,
+   "detalhe": "CSV identico"
+  },
+  {
+   "arquivo": "extremos_inspecao.parquet",
+   "igual": true,
+   "detalhe": "identico"
+  },
+  {
+   "arquivo": "filtros_perdas.csv",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "filtros_perdas.parquet",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "identificadores_empresas.csv",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "identificadores_empresas.parquet",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "janelas_removidas.csv",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "janelas_removidas.parquet",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "lacunas_amostra.csv",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "lacunas_amostra.parquet",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "limites_winsorizacao.csv",
+   "igual": true,
+   "detalhe": "CSV igual dentro de 1e-12 (ruído em lower, upper)"
+  },
+  {
+   "arquivo": "limites_winsorizacao.parquet",
+   "igual": true,
+   "detalhe": "igual dentro de 1e-12 (ruído em lower, upper)"
+  },
+  {
+   "arquivo": "limites_winsorizacao_w25.csv",
+   "igual": true,
+   "detalhe": "CSV igual dentro de 1e-12 (ruído em lower, upper)"
+  },
+  {
+   "arquivo": "limites_winsorizacao_w25.parquet",
+   "igual": true,
+   "detalhe": "igual dentro de 1e-12 (ruído em lower, upper)"
+  },
+  {
+   "arquivo": "manifest.json",
+   "igual": true,
+   "detalhe": "igual fora dos campos de caminho, código e assinatura"
+  },
+  {
+   "arquivo": "metadados_regressoras.csv",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "metadados_regressoras.parquet",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "mudancas_winsorizacao.csv",
+   "igual": true,
+   "detalhe": "CSV igual dentro de 1e-12 (ruído em max_abs_change, new_lower, new_upper, old_lower, old_upper)"
+  },
+  {
+   "arquivo": "mudancas_winsorizacao.parquet",
+   "igual": true,
+   "detalhe": "igual dentro de 1e-12 (ruído em max_abs_change, new_lower, new_upper, old_lower, old_upper)"
+  },
+  {
+   "arquivo": "observacoes_auditadas.parquet",
+   "igual": true,
+   "detalhe": "igual dentro de 1e-12 (ruído em beta_capm, beta_ff3_hml, beta_ff3_mkt, beta_ff3_smb, ret_capm_3m, ret_capm_pct, ret_ff3_3m, ret_ff3_pct)"
+  },
+  {
+   "arquivo": "por_ano.csv",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "por_ano.parquet",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "por_ano_sinal.csv",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "por_ano_sinal.parquet",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "por_empresa.csv",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "por_empresa.parquet",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "qualidade/base_escala_valor_mercado.parquet",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "qualidade/painel_escala_suspeita.parquet",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "qualidade/qualidade.json",
+   "igual": true,
+   "detalhe": "igual fora dos campos de caminho, código e assinatura"
+  },
+  {
+   "arquivo": "restricoes_gretl.inp",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "sensibilidade.csv",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "sensibilidade.parquet",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "sobreposicoes.csv",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "sobreposicoes.parquet",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "summary.json",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "universo_amostra.csv",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "universo_amostra.parquet",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "variacao_interna.csv",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  },
+  {
+   "arquivo": "variacao_interna.parquet",
+   "igual": true,
+   "detalhe": "bytes iguais"
+  }
+ ],
+ "insumos_trocados": {
+  "panel": "painel_formacao.parquet",
+  "returns": "retornos_formacao.parquet",
+  "fallback_panel": "demonstracoes_anteriores.parquet"
+ },
+ "formacao_codigo_novo_contra_codigo_anterior": [
+  {
+   "arquivo": "calendario.parquet",
+   "bytes_iguais": true
+  },
+  {
+   "arquivo": "candidatos_liquidez.parquet",
+   "bytes_iguais": true
+  },
+  {
+   "arquivo": "correcoes_retorno.csv",
+   "bytes_iguais": true
+  },
+  {
+   "arquivo": "demonstracoes_anteriores.parquet",
+   "bytes_iguais": true
+  },
+  {
+   "arquivo": "instrumentos_sem_yahoo.csv",
+   "bytes_iguais": true
+  },
+  {
+   "arquivo": "painel_formacao.parquet",
+   "bytes_iguais": false
+  },
+  {
+   "arquivo": "por_data.csv",
+   "bytes_iguais": false
+  },
+  {
+   "arquivo": "retornos_formacao.parquet",
+   "bytes_iguais": true
+  },
+  {
+   "arquivo": "selecao_instrumentos.csv",
+   "bytes_iguais": true
+  }
+ ],
+ "resumo": {
+  "formacao": {
+   "arquivos": 10,
+   "iguais": 10
+  },
+  "base": {
+   "arquivos": 73,
+   "iguais": 73
+  },
+  "formacao_codigo_novo_contra_codigo_anterior": {
+   "arquivos": 9,
+   "bytes_iguais": 7
+  }
+ },
+ "aprovada": true
+}

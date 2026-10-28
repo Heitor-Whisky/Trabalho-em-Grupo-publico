@@ -20,6 +20,8 @@ Every window with a return must end with exactly one classified row.
 """
 import polars as pl
 
+from marketdata.utils.identifiers import b3_symbol_expr
+
 KEY = ["company_id", "formation_date"]
 LABEL = {"b3_series": "corrigido_para_b3", "documental": "corrigido_documental", "opa_cash_exit": "saida_opa_dinheiro",
          "succession_documental": "corrigido_documental", "succession_documental_rights": "corrigido_documental"}
@@ -61,7 +63,7 @@ def lineage(ticker, predecessor_ticker):
 def classify(fresh, panel, bars, vista):
     """Alert rows of windows without an inherited row (the v11 ``new_rows`` rule)."""
     w = fresh.join(panel.select(KEY + ["ticker", "predecessor_ticker"]), on=KEY, how="left").with_columns(
-        pl.when(pl.col("provider_symbol").str.ends_with(".SA")).then(pl.col("ticker") + ".B3").otherwise(pl.col("provider_symbol")).alias("b3_symbol"))
+        pl.coalesce(b3_symbol_expr(), pl.col("provider_symbol")).alias("b3_symbol"))
     out = []
     for r in w.iter_rows(named=True):
         b = bars.filter(pl.col("provider_symbol") == r["b3_symbol"])

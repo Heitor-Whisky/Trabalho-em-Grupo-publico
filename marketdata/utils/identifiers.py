@@ -52,6 +52,23 @@ def clean_ticker(ticker: Optional[str]) -> str:
     return str(ticker).strip().upper()
 
 
+YAHOO_SUFFIX, B3_SUFFIX = ".SA", ".B3"
+
+
+def b3_symbol(provider_symbol: Optional[str]) -> Optional[str]:
+    """Symbol of the B3 series for a Yahoo symbol (``XXXX3.SA`` -> ``XXXX3.B3``); None for any other symbol (v16: the one place)."""
+    if provider_symbol and provider_symbol.endswith(YAHOO_SUFFIX):
+        return provider_symbol.removesuffix(YAHOO_SUFFIX) + B3_SUFFIX
+    return None
+
+
+def b3_symbol_expr(column: str = "provider_symbol"):
+    """Polars expression of :func:`b3_symbol` over ``column`` (null for symbols that are not Yahoo's)."""
+    import polars as pl
+    c = pl.col(column)
+    return pl.when(c.str.ends_with(YAHOO_SUFFIX)).then(c.str.strip_suffix(YAHOO_SUFFIX) + B3_SUFFIX)
+
+
 def clean_isin(isin: Optional[str]) -> str:
     """Normalize ISIN code: stripped, uppercase."""
     if not isin:

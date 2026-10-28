@@ -5,6 +5,17 @@ corrigido). Cada item sai daqui quando é resolvido; o
 registro do que foi feito fica nos commits e nos LEIA_ME das entregas. A entrega vigente é a
 [v15.5](../../ENTREGA_FINAL/ATUAL/LEIA_ME.md).
 
+## 0e. Feito no plano da v16, sem mudar valores (28/10/2026)
+
+- **Fase 1:** conferências antigas classificadas (ver §4).
+- **Fase 2, higiene da formação:**
+  - símbolo B3 num só lugar;
+  - uma só contagem de antecessora;
+  - erro explícito para símbolo em dois arquivos de `signal_reference_series`;
+  - teste de ponta a ponta da leitura pela formação.
+  - Trava: a formação e a base v15.5 refeitas saem iguais, dentro de 1e-12 nas regressões, com o código anterior como controle
+    (`data/audits/higiene_formacao_v16_20261028/`).
+
 ## 0d. Feito na v15.5 (revisão geral do projeto de 28/10/2026)
 
 - **Correções de dados:**
@@ -144,12 +155,9 @@ Decisões do pesquisador, novas:
 **Abertos, com execução no plano da v16:**
 - Rumo Logística (CVM 23450) como antecessora da Rumo S.A.: entra no painel contábil (Fases 4 e 5). A série RUMO3.B3 existe
   (481 pregões, 2015-04-01 a 2017-03-10).
-- Higiene de código da formação: um só ponto para o símbolo B3 (`ticker + ".B3"`), uma só lógica de antecessora
-  (`predecessor_maturity` e `prior_eligible_formations`) e proteção contra símbolo repetido entre arquivos de referência. Estava
-  guardada para a próxima formação nova. Conferido em 28/10/2026: o símbolo B3 é montado em 2 pontos e as duas lógicas de
-  antecessora continuam em estimation_preparation.
-- Teste da leitura de `inputs.signal_reference_series` pela formação: exige uma formação sintética com fatores e capitalização.
-  Conferido em 28/10/2026: ainda sem teste.
+- Formação reproduzível byte a byte (opcional, antes da rodada da Fase 5). As regressões da formação variam no último dígito entre
+  rodadas: até 1e-12, com o mesmo código, por causa da ordem de soma. Fixar a ordem permitiria selar a formação pelo sha256. A
+  medição está em `data/audits/higiene_formacao_v16_20261028/`.
 - Estimação como módulo do pacote (`marketdata/estimation`, com testes), no lugar da cadeia de 10 scripts encadeados: fica para a
   próxima versão (consolidação leve feita na v15.5, por decisão do pesquisador).
 - Wild cluster bootstrap dos efeitos fixos (exige refazer a dupla projeção a cada réplica); na v15.5 ficaram com Driscoll-Kraay.

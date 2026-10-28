@@ -1,0 +1,31 @@
+{"formacao": {"arquivos": 10, "iguais": 10}, "base": {"arquivos": 73, "iguais": 73}, "formacao_codigo_novo_contra_codigo_anterior": {"arquivos": 9, "bytes_iguais": 7}} aprovada: True
+formacao manifest.json | igual fora dos campos de caminho, código e assinatura
+formacao painel_formacao.parquet | igual dentro de 1e-12 (ruído em beta_capm, beta_ff3_hml, beta_ff3_mkt, beta_ff3_smb, ret_capm_3m, ret_ff3_3m)
+formacao por_data.csv | CSV igual após normalizar caminhos; linhas em outra ordem
+formacao retornos_formacao.parquet | identico
+base base_gretl.csv | CSV igual dentro de 1e-12 (ruído em beta_capm, beta_w, ret_capm_pct, ret_capm_w, ret_ff3_pct, ret_ff3_w)
+base base_gretl.parquet | igual dentro de 1e-12 (ruído em beta_capm, beta_w, ret_capm_pct, ret_capm_w, ret_ff3_pct, ret_ff3_w)
+base base_principal.csv | CSV igual dentro de 1e-12 (ruído em beta_capm, beta_capm_winsor, beta_capm_winsor_w25, beta_ff3_hml, beta_ff3_mkt, beta_ff3_smb, ret_capm_3m, ret_capm_pct, ret_capm_pct_winsor, ret_capm_pct_winsor_w25, ret_ff3_3m, ret_ff3_pct, ret_ff3_pct_winsor, ret_ff3_pct_winsor_w25)
+base base_principal.parquet | igual dentro de 1e-12 (ruído em beta_capm, beta_capm_winsor, beta_capm_winsor_w25, beta_ff3_hml, beta_ff3_mkt, beta_ff3_smb, ret_capm_3m, ret_capm_pct, ret_capm_pct_winsor, ret_capm_pct_winsor_w25, ret_ff3_3m, ret_ff3_pct, ret_ff3_pct_winsor, ret_ff3_pct_winsor_w25)
+base cenarios_linhas_adicionais.csv | CSV igual dentro de 1e-12 (ruído em beta_capm, beta_capm_winsor)
+base cenarios_linhas_adicionais.parquet | igual dentro de 1e-12 (ruído em beta_capm, beta_capm_winsor)
+base colinearidade.csv | CSV igual dentro de 1e-12 (ruído em vif)
+base colinearidade.parquet | igual dentro de 1e-12 (ruído em vif)
+base config_used.json | igual fora dos campos de caminho, código e assinatura
+base correlacoes.csv | CSV igual dentro de 1e-12 (ruído em asset_turnover_winsor, beta_capm_winsor, bm_winsor, cash_assets_pct_winsor, cfo_assets_pct_winsor, debt_assets_pct_winsor, equity_assets_pct_winsor, ln_assets, ln_me, mom_pct_winsor, ret_capm_pct_winsor, ret_ff3_pct_winsor, return_future_pct_winsor, revenue_growth_pct_winsor, roa_pct_winsor)
+base correlacoes.parquet | igual dentro de 1e-12 (ruído em asset_turnover_winsor, beta_capm_winsor, bm_winsor, cash_assets_pct_winsor, cfo_assets_pct_winsor, debt_assets_pct_winsor, equity_assets_pct_winsor, ln_assets, ln_me, mom_pct_winsor, ret_capm_pct_winsor, ret_ff3_pct_winsor, return_future_pct_winsor, revenue_growth_pct_winsor, roa_pct_winsor)
+base descritivas_originais.csv | CSV igual dentro de 1e-12 (ruído em min)
+base descritivas_originais.parquet | igual dentro de 1e-12 (ruído em min)
+base descritivas_w25.csv | CSV igual dentro de 1e-12 (ruído em 1%, mean)
+base descritivas_w25.parquet | igual dentro de 1e-12 (ruído em 1%, mean)
+base extremos_inspecao.csv | CSV identico
+base extremos_inspecao.parquet | identico
+base limites_winsorizacao.csv | CSV igual dentro de 1e-12 (ruído em lower, upper)
+base limites_winsorizacao.parquet | igual dentro de 1e-12 (ruído em lower, upper)
+base limites_winsorizacao_w25.csv | CSV igual dentro de 1e-12 (ruído em lower, upper)
+base limites_winsorizacao_w25.parquet | igual dentro de 1e-12 (ruído em lower, upper)
+base manifest.json | igual fora dos campos de caminho, código e assinatura
+base mudancas_winsorizacao.csv | CSV igual dentro de 1e-12 (ruído em max_abs_change, new_lower, new_upper, old_lower, old_upper)
+base mudancas_winsorizacao.parquet | igual dentro de 1e-12 (ruído em max_abs_change, new_lower, new_upper, old_lower, old_upper)
+base observacoes_auditadas.parquet | igual dentro de 1e-12 (ruído em beta_capm, beta_ff3_hml, beta_ff3_mkt, beta_ff3_smb, ret_capm_3m, ret_capm_pct, ret_ff3_3m, ret_ff3_pct)
+base qualidade/qualidade.json | igual fora dos campos de caminho, código e assinatura

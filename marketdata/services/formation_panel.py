@@ -13,7 +13,8 @@ Optional v11.1 keys, absent by default: ``inputs.liquidity_successions`` (docume
 successions of the same company measured across the change, ``liquidity_successions``) and
 ``liquidity_volume_basis_label`` (labels volume_basis by the B3 volume actually used).
 Optional v12.2 keys, absent by default: ``market_signals.event_corrections`` with ``inputs.signal_reference_series`` (list of B3
-series files): the return corrections and the B3 monthly returns enter momentum and betas (marketdata.services.market_signals).
+series files, each symbol in one file only since v16): the return corrections and the B3 monthly returns enter momentum and betas
+(marketdata.services.market_signals).
 
 Optional v12.4 key, absent by default: ``endpoint_b3_trades`` (with ``inputs.liquidity_volumes``): an end of the return window also
 counts as traded when the B3 records a trade of the same symbol that session (build_returns); new columns entry/exit_traded_b3_3m.
@@ -913,6 +914,25 @@ def assemble(panel, prices, dates, maximum_age_days, minimum_symbols, sources=No
     return merged.sort(KEY), returns.sort(KEY), calendar
 
 
+REFERENCE_COLUMNS = ["provider_symbol", "date", "adjusted_close", "volume", "adjustment_segment"]
+
+
+def load_signal_reference_series(paths):
+    """The B3 series of ``inputs.signal_reference_series``, one frame. Each symbol must come from a single file and each bar appear once
+    (v16): two files of one symbol may carry different adjustment bases, and the former "first file wins per bar" would mix them."""
+    frames, owner = [], {}
+    for path in paths:
+        f = pl.read_parquet(path, columns=REFERENCE_COLUMNS).with_columns(pl.col("adjustment_segment").cast(pl.Int64), pl.col("volume").cast(pl.Float64))
+        if f.select(pl.struct("provider_symbol", "date").is_duplicated().any()).item():
+            raise ValueError(f"signal_reference_series: barra repetida (símbolo e data) em {path}")
+        for symbol in f["provider_symbol"].unique().sort().to_list():
+            if symbol in owner:
+                raise ValueError(f"signal_reference_series: o símbolo {symbol} está em dois arquivos ({owner[symbol]} e {path})")
+            owner[symbol] = path
+        frames.append(f)
+    return pl.concat(frames)
+
+
 def execute(config_path):
     config_path = Path(config_path).resolve()
     cfg = load_config_file(config_path)  # resolves "extends" (base configuration plus the keys that change)
@@ -958,11 +978,9 @@ def execute(config_path):
         capitalization = pl.read_parquet(inputs["market_capitalization"], columns=["company_id", "ano_mes", "d", "finalidade", "me_documental"])
         reference = None
         if (cfg["market_signals"] or {}).get("event_corrections") is not None and cfg["inputs"].get("signal_reference_series"):
-            # v12.2: B3 total-return series used to reconstruct the monthly series of momentum and betas (first file wins per bar)
+            # v12.2: B3 total-return series used to reconstruct the monthly series of momentum and betas
             paths = [resolve(x) for x in cfg["inputs"]["signal_reference_series"]]
-            reference = pl.concat([pl.read_parquet(x, columns=["provider_symbol", "date", "adjusted_close", "volume", "adjustment_segment"])
-                                   .with_columns(pl.col("adjustment_segment").cast(pl.Int64), pl.col("volume").cast(pl.Float64)) for x in paths]
-                                  ).unique(["provider_symbol", "date"], keep="first", maintain_order=True)
+            reference = load_signal_reference_series(paths)
             inputs |= {f"signal_reference_series_{i}": x for i, x in enumerate(paths)}
         signal_successions = None
         if (cfg["market_signals"] or {}).get("signal_successions"):  # v12.4: predecessor months in the successors' betas
