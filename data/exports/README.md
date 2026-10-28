@@ -2,8 +2,9 @@
 
 | Pasta | Conteúdo |
 |---|---|
-| `v15_1_20261026` | **Painel contábil vigente**, também o das bases v15.2 e v15.3 (19.217 observações de 428 companhias; Excel `PAINEL_FUNDAMENTOS_MESTRADO_v15_1.xlsx` na raiz); rodada em [data/audits/v15_1_20261026](../audits/v15_1_20261026/LEIA_ME.md) |
-| `mestrado_didatico_v15_3_20261027` | **Base didática vigente** (as 11.762 observações da v15.2, com a escala do valor de mercado de 8 linhas corrigida e o B/M winsorizado das 5 datas afetadas). [LEIA_ME](mestrado_didatico_v15_3_20261027/LEIA_ME_BASE_DIDATICA_V15_3.md) |
+| `v15_1_20261026` | **Painel contábil vigente**, também o das bases v15.2, v15.3 e v15.4 (19.217 observações de 428 companhias; Excel `PAINEL_FUNDAMENTOS_MESTRADO_v15_1.xlsx` na raiz); rodada em [data/audits/v15_1_20261026](../audits/v15_1_20261026/LEIA_ME.md) |
+| `mestrado_didatico_v15_4_20261028` | **Base didática vigente** (os dados da v15.3, com o dicionário e a documentação da versão do documento da observação corrigidos; a estimação é a da v15.3). [LEIA_ME](mestrado_didatico_v15_4_20261028/LEIA_ME_BASE_DIDATICA_V15_4.md) |
+| `mestrado_didatico_v15_3_20261027` | Base didática v15.3, preservada (as 11.762 observações da v15.2, com a escala do valor de mercado de 8 linhas corrigida e o B/M winsorizado das 5 datas afetadas); a trava da v15.4 compara contra ela. [LEIA_ME](mestrado_didatico_v15_3_20261027/LEIA_ME_BASE_DIDATICA_V15_3.md) |
 | `mestrado_didatico_v15_2_20261026` | Base didática v15.2, preservada (as 11.762 observações da v15.1, com o calendário civil no Gretl, marcas e documentação da v15.2); a trava da v15.3 compara contra ela. [LEIA_ME](mestrado_didatico_v15_2_20261026/LEIA_ME_BASE_DIDATICA_V15_2.md) |
 | `mestrado_didatico_v15_1_20261026` | Base didática v15.1, preservada (11.762 observações de 351 companhias; ampliado 11.496, mercado 9.501); a trava da v15.2 compara contra ela. [LEIA_ME](mestrado_didatico_v15_1_20261026/LEIA_ME_BASE_DIDATICA_V15_1.md) |
 | `v15_20261024` | Painel contábil v15, entrega anterior preservada (19.217 observações de 428 companhias); o release e o comparador da v15.1 comparam contra ela; Excel `PAINEL_FUNDAMENTOS_MESTRADO_v15.xlsx` |

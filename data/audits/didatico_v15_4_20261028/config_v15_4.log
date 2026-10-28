@@ -1,0 +1,1 @@
+{"principal": "examples/prepare_didactic_panel_v15_4.json", "dicionario_alterado": ["filing_version", "formation_date", "net_income_total_ttm", "observation_document", "revisao_conhecida_nao_usada"], "cenario_com_texto_novo": "sem_revisao_conhecida_nao_usada"}

@@ -2,13 +2,15 @@
 
 Cada pasta registra uma etapa de uma versão: configurações, rodadas, travas e decisões. Painel contábil, formação e base didática têm o mesmo número de versão. Os caminhos canônicos da entrega estão no [catálogo](../../ENTREGA_FINAL/catalogo.json).
 
-## Entrega vigente: base v15.3 sobre o painel v15.1 e a formação v15.3
+## Entrega vigente: base v15.4 sobre o painel v15.1 e a formação v15.3
 
 | Pasta | Conteúdo |
 |---|---|
+| `didatico_v15_4_20261028` | Base v15.4: a versão do documento da observação (os 4 casos da base e os 12 da formação), configuração, trava de igualdade com a v15.3, Gretl, planilha e a sua conferência, e selo. A estimação é a da v15.3. [LEIA_ME](didatico_v15_4_20261028/LEIA_ME.md) |
+| `auditoria_independente_v15_3_20261027` | Validação independente da v15.3, com os arquivos de evidência (cópia local, fora do versionamento, como as demais auditorias). Relatório: `RELATORIO_VALIDACAO_V15_3.md` |
 | `formacao_v15_3_20261027` | Formação v15.3: o painel da formação v15.1 com o valor de mercado lido da capitalização v15.3, com travas (`formacao_v15_3.py`, `resultado/manifest.json`; o Parquet só existe no Windows). [LEIA_ME](formacao_v15_3_20261027/LEIA_ME.md) |
-| `didatico_v15_3_20261027` | Base v15.3: marcas, configuração, trava contra a v15.2 (só a escala de 8 linhas e o B/M winsorizado das 5 datas afetadas), Gretl com a conferência da escala, comparação dos resultados e dos agrupamentos, planilha e selo. [LEIA_ME](didatico_v15_3_20261027/LEIA_ME.md) |
-| `estimacao_v15_3_20261027` | Estimação da base v15.3, com o t agrupado por data e por companhia e data. [LEIA_ME](estimacao_v15_3_20261027/LEIA_ME.md) |
+| `didatico_v15_3_20261027` | Base v15.3 (preservada): marcas, configuração, trava contra a v15.2 (só a escala de 8 linhas e o B/M winsorizado das 5 datas afetadas), Gretl com a conferência da escala, comparação dos resultados e dos agrupamentos, planilha e selo. [LEIA_ME](didatico_v15_3_20261027/LEIA_ME.md) |
+| `estimacao_v15_3_20261027` | Estimação da base v15.3, que vale para a v15.4 (os mesmos dados), com o t agrupado por data e por companhia e data. [LEIA_ME](estimacao_v15_3_20261027/LEIA_ME.md) |
 
 ### Base v15.2 (preservada)
 

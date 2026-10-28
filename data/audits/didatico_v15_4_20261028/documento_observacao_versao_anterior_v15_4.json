@@ -1,0 +1,86 @@
+{
+ "regra": "uma observação por companhia e referência, a versão entregue primeiro entre as que ficam (quarterly_research.observations); a referência repetida numa formação seguinte mantém essa versão",
+ "linhas_da_formacao": 18618,
+ "casos_na_formacao": 12,
+ "casos_na_base": 4,
+ "casos_na_base_por_conjunto": {
+  "complete_basico": 4,
+  "complete_ampliado": 3,
+  "complete_mercado": 2
+ },
+ "todos_no_padrao_da_referencia_repetida": true,
+ "classes_na_formacao": {
+  "escolha_metodologica_reapresentacao": 6,
+  "sem_diferenca_nas_contas_das_regressoras": 6
+ },
+ "classes_na_base": {
+  "escolha_metodologica_reapresentacao": 2,
+  "sem_diferenca_nas_contas_das_regressoras": 2
+ },
+ "base": [
+  {
+   "estimation_id": "BR_CVM_011207|2012Q2",
+   "name": "TECNOSOLO ENGENHARIA S.A. - EMPRESA FALIDA",
+   "formation_date": "2012-06-30",
+   "observation_document": "BR_CVM_011207|DFP|2011-12-31|1|15860",
+   "first_formation": "2012-03-31",
+   "later_document": "BR_CVM_011207|DFP|2011-12-31|2|16052",
+   "filed_later": "2012-04-09",
+   "next_ref": "2012-03-31",
+   "next_ref_first_filing": "2013-03-28",
+   "classe": "escolha_metodologica_reapresentacao",
+   "contas_alteradas": "ativo total, lucro líquido, patrimônio líquido",
+   "complete_basico": true,
+   "complete_ampliado": true,
+   "complete_mercado": false
+  },
+  {
+   "estimation_id": "BR_CVM_012319|2018Q1",
+   "name": "BLUE TECH SOLUTIONS EQI S.A.",
+   "formation_date": "2018-03-31",
+   "observation_document": "BR_CVM_012319|ITR|2017-09-30|1|70553",
+   "first_formation": "2017-12-31",
+   "later_document": "BR_CVM_012319|ITR|2017-09-30|2|71636",
+   "filed_later": "2018-02-21",
+   "next_ref": "2017-12-31",
+   "next_ref_first_filing": "2018-04-05",
+   "classe": "sem_diferenca_nas_contas_das_regressoras",
+   "contas_alteradas": "",
+   "complete_basico": true,
+   "complete_ampliado": false,
+   "complete_mercado": false
+  },
+  {
+   "estimation_id": "BR_CVM_022055|2024Q2",
+   "name": "MARISA LOJAS S.A.",
+   "formation_date": "2024-06-30",
+   "observation_document": "BR_CVM_022055|DFP|2023-12-31|1|134807",
+   "first_formation": "2024-03-31",
+   "later_document": "BR_CVM_022055|DFP|2023-12-31|2|135845",
+   "filed_later": "2024-04-22",
+   "next_ref": "2024-03-31",
+   "next_ref_first_filing": "2024-09-09",
+   "classe": "escolha_metodologica_reapresentacao",
+   "contas_alteradas": "FCO, ativo total, lucro líquido, patrimônio líquido, receita",
+   "complete_basico": true,
+   "complete_ampliado": true,
+   "complete_mercado": true
+  },
+  {
+   "estimation_id": "BR_CVM_025461|2026Q2",
+   "name": "GRUPO TOKY S.A.",
+   "formation_date": "2026-06-30",
+   "observation_document": "BR_CVM_025461|DFP|2025-12-31|1|155969",
+   "first_formation": "2026-03-31",
+   "later_document": "BR_CVM_025461|DFP|2025-12-31|2|158838",
+   "filed_later": "2026-06-01",
+   "next_ref": "2026-03-31",
+   "next_ref_first_filing": "2026-08-24",
+   "classe": "sem_diferenca_nas_contas_das_regressoras",
+   "contas_alteradas": "",
+   "complete_basico": true,
+   "complete_ampliado": true,
+   "complete_mercado": true
+  }
+ ]
+}

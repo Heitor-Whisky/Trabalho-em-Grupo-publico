@@ -1,9 +1,19 @@
 # Pendências e decisões abertas
 
-Lista vigente do que falta depois da v15.3, entregue em 27/10/2026 sobre o painel da v15.1 e a formação v15.3 (a da v15.1 com só o
-valor de mercado trocado). Cada item sai daqui quando é resolvido; o
+Lista vigente do que falta depois da v15.4, entregue em 28/10/2026 com os dados da v15.3 (painel da v15.1 e formação v15.3, a da
+v15.1 com só o valor de mercado trocado). Cada item sai daqui quando é resolvido; o
 registro do que foi feito fica nos commits e nos LEIA_ME das entregas. A entrega vigente é a
-[v15.3](../../ENTREGA_FINAL/ATUAL/LEIA_ME.md).
+[v15.4](../../ENTREGA_FINAL/ATUAL/LEIA_ME.md).
+
+## 0c. Feito na v15.4 (resposta à validação independente da v15.3, de 27/10/2026)
+
+- **Versão do documento da observação:** a descrição absoluta (sempre a versão mais recente) foi corrigida no dicionário, nos LEIA_ME,
+  no guia de uso, no guia do método e na planilha. Em 4 linhas da base (Tecnosolo, Blue Tech, Marisa e Grupo Toky) a referência se
+  repete de uma formação anterior e fica a versão da primeira formação, pela convenção do primeiro divulgado; todas já tinham a marca
+  `revisao_conhecida_nao_usada`. Duas são reapresentações (escolha metodológica) e duas não mudam as regressoras; nenhuma é erro
+  comprovado ([lista](../../data/audits/didatico_v15_4_20261028/documento_observacao_versao_anterior_v15_4.csv)). Dados iguais aos da v15.3.
+- **Propostas metodológicas ao pesquisador, não aplicadas:** (1) período principal desde 2012; (2) t agrupado por companhia e data
+  como principal; (3) manter a convenção do primeiro divulgado (a alternativa exigiria mudar a regra das observações e refazer a rodada).
 
 ## 0b. Feito na v15.3 (resposta à auditoria da base v15.2, de 27/10/2026)
 

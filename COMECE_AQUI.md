@@ -2,8 +2,12 @@
 
 ## Quero iniciar os exercícios de regressão em painel
 
-**Base atual: [base v15.3 para Gretl](data/exports/mestrado_didatico_v15_3_20261027/base_gretl.csv)**, aberta por [abrir_no_gretl.inp](data/exports/mestrado_didatico_v15_3_20261027/abrir_no_gretl.inp) ([LEIA_ME da v15.3](data/exports/mestrado_didatico_v15_3_20261027/LEIA_ME_BASE_DIDATICA_V15_3.md)).
-- **v15.3 (27/10/2026):** as mesmas 11.762 observações de 351 companhias da v15.2 (ampliado 11.496, mercado 9.501), a resposta à auditoria da base v15.2 de 27/10/2026:
+**Base atual: [base v15.4 para Gretl](data/exports/mestrado_didatico_v15_4_20261028/base_gretl.csv)**, aberta por [abrir_no_gretl.inp](data/exports/mestrado_didatico_v15_4_20261028/abrir_no_gretl.inp) ([LEIA_ME da v15.4](data/exports/mestrado_didatico_v15_4_20261028/LEIA_ME_BASE_DIDATICA_V15_4.md)).
+- **v15.4 (28/10/2026):** os mesmos dados, marcas, cenários e resultados da v15.3, a resposta à validação independente da v15.3 de 27/10/2026, que considerou a base apta para o estudo:
+  - **descrição da versão do documento da observação corrigida.** Ela é a mais recente entregue até a formação, salvo em 4 linhas em que a referência se repete de uma formação anterior e uma revisão foi entregue entre as duas. Nessas linhas fica a versão da primeira formação, pela convenção do primeiro divulgado; todas já tinham a marca `revisao_conhecida_nao_usada`. Duas são reapresentações (escolha metodológica) e duas não mudam as regressoras; nenhuma é erro comprovado;
+  - dicionário, LEIA_ME, guia de uso e planilha harmonizados; o período desde 2012 e o t agrupado por companhia e data apresentados como **propostas metodológicas**, não aplicadas;
+  - planilha [BASE_ESTUDO_MESTRADO_v15_4.xlsx](BASE_ESTUDO_MESTRADO_v15_4.xlsx); a estimação continua a [estimacao_v15_3](data/audits/estimacao_v15_3_20261027/LEIA_ME.md).
+- **v15.3 (27/10/2026), preservada:** as mesmas 11.762 observações de 351 companhias da v15.2 (ampliado 11.496, mercado 9.501), a resposta à auditoria da base v15.2 de 27/10/2026:
   - **escala do valor de mercado corrigida** em 8 linhas de 6 companhias, fora do conjunto mercado, que estavam cerca de 1000 vezes abaixo (ou 100 vezes acima): o FF3 lia em unidades os ITR em milhares anteriores ao primeiro FRE ([capitalização v15.3](data/research/ff3_capitalizacao_v15_3_20261027/LEIA_ME.md), [formação v15.3](data/audits/formacao_v15_3_20261027/LEIA_ME.md)). O B/M winsorizado muda nas 5 datas afetadas, e o portão de qualidade ganhou a checagem `escala_valor_mercado`;
   - **t agrupado por data e por companhia e data** na estimação: o ROA no básico continua significativo (t de 4,85 para 3,18), e o B/M e o FCO/ativo do conjunto mercado deixam de ser a 5%. Básico e ampliado ficam iguais aos da v15.2;
   - estimação em [estimacao_v15_3](data/audits/estimacao_v15_3_20261027/LEIA_ME.md); planilha [BASE_ESTUDO_MESTRADO_v15_3.xlsx](BASE_ESTUDO_MESTRADO_v15_3.xlsx).
@@ -28,7 +32,7 @@ Abra `abrir_interface.cmd`. A página inicial, **Entrega atual**, lê o catálog
 
 ## Quero consultar os dados do mestrado
 
-**Painel atual: v15.1**, também o da base v15.3 (descrito no [LEIA_ME da base v15.1](data/exports/mestrado_didatico_v15_1_20261026/LEIA_ME_BASE_DIDATICA_V15_1.md); rodada em `data/audits/v15_1_20261026`, com o reapresentado da v15; Parquet em `data/exports/v15_1_20261026`). São 19.217 observações de 428 companhias. Excel: [PAINEL_FUNDAMENTOS_MESTRADO_v15_1.xlsx](PAINEL_FUNDAMENTOS_MESTRADO_v15_1.xlsx), aba Painel. O atalho `ENTREGA_FINAL/ATUAL/ABRIR_EXCEL.cmd` abre esse Excel e a planilha da base; como ler as colunas está na [entrega atual](ENTREGA_FINAL/ATUAL/LEIA_ME.md).
+**Painel atual: v15.1**, também o da base v15.4 (descrito no [LEIA_ME da base v15.1](data/exports/mestrado_didatico_v15_1_20261026/LEIA_ME_BASE_DIDATICA_V15_1.md); rodada em `data/audits/v15_1_20261026`, com o reapresentado da v15; Parquet em `data/exports/v15_1_20261026`). São 19.217 observações de 428 companhias. Excel: [PAINEL_FUNDAMENTOS_MESTRADO_v15_1.xlsx](PAINEL_FUNDAMENTOS_MESTRADO_v15_1.xlsx), aba Painel. O atalho `ENTREGA_FINAL/ATUAL/ABRIR_EXCEL.cmd` abre esse Excel e a planilha da base; como ler as colunas está na [entrega atual](ENTREGA_FINAL/ATUAL/LEIA_ME.md).
 
 ## Quero usar o programa para outra extração
 

@@ -1,0 +1,204 @@
+{
+  "extends": "prepare_didactic_panel_v15_3.json",
+  "method_version": "didactic-panel-15.4",
+  "output": "../data/exports/mestrado_didatico_v15_4_20261028",
+  "inputs": {
+    "previous_sample": "../data/exports/mestrado_didatico_v15_3_20261027/base_principal.parquet"
+  },
+  "scenario_flags": [
+    [
+      "sem_gol_20250630",
+      "janela_reorganizacao_gol",
+      "Janela da GOL de 30/06/2025 (reorganização, saltos sem evento)"
+    ],
+    [
+      "sem_subscricoes_incertas",
+      "subscricao_banda_maior_1pp",
+      "Sem as janelas de subscrição reconstruídas (E10 e E17c) em que um tique do direito pesa mais de 1 pp"
+    ],
+    [
+      "sem_individual_presumido",
+      "individual_presumido",
+      "Sem as linhas em que alguma regressora usa o individual por ausência de consolidado no inventário (ausência de controladas presumida)"
+    ],
+    [
+      "sem_ttm_trimestres_aceitos",
+      "ttm_trimestres_aceitos",
+      "Sem as linhas em que o lucro TTM do ROA soma quatro trimestres aceitos de cortes ou versões diferentes"
+    ],
+    [
+      "sem_continuidade_sem_ponte",
+      "continuidade_sem_ponte",
+      "Sem as linhas cujo lucro TTM depende da hipótese de continuidade contábil entre documentos sem ponte (hipótese de toda série TTM; só sensibilidade)"
+    ],
+    [
+      "sem_escopo_operando",
+      "v12_escopo_operando",
+      "Sem as linhas com a marca: Escopo por operando: algum operando das regressoras usa o individual equivalente do mesmo documento (hipótese rotulada)"
+    ],
+    [
+      "sem_mills",
+      "v12_mills",
+      "Sem as linhas com a marca: Mills 2T11: individual pela consistência da série (decisão do pesquisador de 17/10/2026)"
+    ],
+    [
+      "sem_controladores",
+      "v12_controladores",
+      "Sem as linhas com a marca: Lucro dos controladores igual ao total com a ausência de não controladores provada no documento (hipótese rotulada)"
+    ],
+    [
+      "sem_tolerancia",
+      "v12_tolerancia",
+      "Sem as linhas com a marca: Rotas aceitas com diferença relativa imaterial de até 0,5% do valor (tolerância da v12)"
+    ],
+    [
+      "sem_rota_fiscal",
+      "v12_rota_fiscal",
+      "Sem as linhas com a marca: Rota TTM do exercício que termina em março (DFP de março mais o acumulado do ano)"
+    ],
+    [
+      "sem_escala",
+      "v12_escala",
+      "Sem as linhas com a marca: Correção de escala documental da v12 (regras V12-SCALE do catálogo v4)"
+    ],
+    [
+      "sem_cemig",
+      "v12_cemig",
+      "Sem as linhas com a marca: Regras documentais da Cemig de 2020 (E07)"
+    ],
+    [
+      "sem_camil",
+      "v12_camil",
+      "Sem as linhas com a marca: Data de referência da Camil corrigida (E07)"
+    ],
+    [
+      "sem_datacao_e2",
+      "v12_datacao_e2",
+      "Sem as linhas com a marca: Documentos redatados pelo recebimento correto (E07, E2)"
+    ],
+    [
+      "sem_ir_diferido_revertido",
+      "ir_diferido_revertido",
+      "Sem as linhas da Fictor com lucro inflado por IR/CS diferido revertido na DFP seguinte"
+    ],
+    [
+      "sem_direito_no_preco_minimo",
+      "direito_no_preco_minimo_ate_1pp",
+      "Sem as janelas de subscrição em que o direito fecha no preço mínimo com banda de um tique até 1 pp (ressalva b do E10 e E17c)"
+    ],
+    [
+      "sem_transicao_ifrs16",
+      "transicao_ifrs16",
+      "Sem as linhas em que a demonstração da formação e a de 12 meses antes estão em regimes de arrendamento diferentes (adoção do CPC 06 (R2)/IFRS 16)"
+    ],
+    [
+      "sem_sinal_mercado_ajustado",
+      "sinal_mercado_ajustado",
+      "Sem as linhas cujo momento ou beta mudou pela propagação das correções de eventos (mês da B3, mês excluído do beta ou momento ajustado)"
+    ],
+    [
+      "sem_capitalizacao_pos_documento",
+      "capitalizacao_pos_documento",
+      "Sem as linhas cujo valor de mercado do FF3 inclui um evento de capital posterior ao documento da CVM (diferenças explicadas)"
+    ],
+    [
+      "sem_direitos_economicos",
+      "capitalizacao_direitos_economicos",
+      "Sem as linhas em que o valor das ON de Gol, Azul e Track & Field segue a razão de direitos econômicos (escolha metodológica da v12.3)"
+    ],
+    [
+      "sem_capitalizacao_corrigida",
+      "capitalizacao_corrigida",
+      "Sem as linhas cuja quantidade de ações do FF3 foi corrigida por potência de 10 ou cuja PN foi avaliada pela unit (erros com evidência, v12.3 e v15.3)"
+    ],
+    [
+      "sem_capitalizacao_restrita",
+      "capitalizacao_restrita",
+      "Sem as linhas cujo valor de mercado foi restrito (nulo) na v12.3; elas já ficam fora do conjunto mercado"
+    ],
+    [
+      "sem_evento_societario_sem_alerta",
+      "evento_societario_sem_alerta",
+      "Sem as linhas cujo retorno ou fundamento atravessa um evento societário sem alerta de comparabilidade (Odontoprev e Bradesco Saúde, 2026)"
+    ],
+    [
+      "sem_preco_bruto_abaixo_1",
+      "preco_bruto_abaixo_1",
+      "Sem as linhas cujo fechamento bruto da COTAHIST na entrada é menor que R$ 1 (papéis de centavos; v12.4, no lugar da marca pelo fechamento do provedor)"
+    ],
+    [
+      "sem_historico_curto",
+      "historico_menor_que_um_ano",
+      "Sem as linhas cujo papel tem menos de um ano de listagem na formação (entram pela regra de 6 meses da v14)"
+    ],
+    [
+      "sem_ativo_anterior_individual",
+      "ativo_anterior_individual",
+      "Sem as linhas cujo ativo médio usa o saldo individual do ano anterior (passagem ao consolidado; hipótese da v14)"
+    ],
+    [
+      "sem_contexto_restrito_superado",
+      "contexto_restrito_superado",
+      "Sem as linhas cujo lucro, ROA ou FCO usa uma rota antes bloqueada por linha restrita do mesmo período (hipótese da v14)"
+    ],
+    [
+      "sem_capitalizacao_unit",
+      "capitalizacao_unit",
+      "Sem as linhas cujo valor de mercado usa o preço da unit dividido pelas ações da unit (Santos Brasil, Taesa, Alupar, Somos; v14.1)"
+    ],
+    [
+      "sem_capitalizacao_unit_alupar",
+      "capitalizacao_unit_alupar",
+      "Sem as linhas da Alupar com valor de mercado pela unit (convenção cerca de 10% abaixo do valor das classes; v14.1)"
+    ],
+    [
+      "sem_capitalizacao_quantidade_documental",
+      "capitalizacao_quantidade_documental",
+      "Sem as linhas cujo valor de mercado usa quantidade de ações de documento da CVM fora do acervo do FF3 (Azul 2018-03 e 2026-03; v15)"
+    ],
+    [
+      "sem_escopo_equivalente_b3",
+      "escopo_equivalente_b3",
+      "Sem as linhas em que alguma regressora soma trimestres de escopos diferentes provados iguais (regra B3 da v15)"
+    ],
+    [
+      "sem_revisao_conhecida_nao_usada",
+      "revisao_conhecida_nao_usada",
+      "Sem as linhas em que alguma regressora contábil usa uma versão já revisada antes da formação, num trimestre anterior do TTM ou no próprio documento da observação (convenção do primeiro divulgado; v15.2 e v15.4)"
+    ]
+  ],
+  "dictionary_overrides": {
+    "formation_date": {
+      "limitation": "Nenhum dado entregue depois desta data entra. Na formação em que a referência aparece pela primeira vez, o documento da observação é a versão mais recente recebida pela CVM até esta data. Quando a mesma referência se repete numa formação seguinte, porque o período seguinte ainda não foi entregue, a versão continua a da primeira formação, mesmo com uma revisão entregue entre as duas (4 linhas da base; ver filing_version). Os trimestres anteriores do TTM seguem a mesma convenção do primeiro divulgado (ver net_income_total_ttm e revisao_conhecida_nao_usada)."
+    },
+    "net_income_total_ttm": {
+      "limitation": "Não é apenas lucro atribuível aos controladores; obrigatório, sem log ou winsorização. Convenção do primeiro divulgado, por referência: o painel tem uma observação por companhia e referência, com a versão entregue primeiro entre as que ficam depois da seleção de versões, e esse valor vale em todas as formações seguintes. Vale para os trimestres anteriores do TTM e também para o próprio documento da observação quando a companhia não entrega o período seguinte a tempo e a mesma referência volta a ser a observação (Tecnosolo 2012-06-30, Blue Tech 2018-03-31, Marisa 2024-06-30 e Grupo Toky 2026-06-30). Uma versão posterior entregue antes da formação não substitui o valor (marca revisao_conhecida_nao_usada, 347 linhas da base; cenário sem_revisao_conhecida_nao_usada). A alternativa, a última versão disponível em cada formação, também só usa informação conhecida na data: é uma escolha metodológica, não a correção de uma antecipação. Erros comprovados (versão substituída antes da primeira formação, trimestre que não fecha com o próprio acumulado, escala trocada) saem do painel."
+    },
+    "filing_version": {
+      "limitation": "Versão do documento da observação: a entregue primeiro entre as que ficam (v15: versões anteriores recuperadas do RAD; v15.1: sem as substituídas antes da primeira formação). É a mais recente entregue até a formação, salvo quando a referência se repete de uma formação anterior e uma revisão foi entregue entre as duas: 4 linhas da base (Tecnosolo 2012-06-30, Blue Tech 2018-03-31, Marisa 2024-06-30 e Grupo Toky 2026-06-30), todas com revisao_conhecida_nao_usada (data/audits/didatico_v15_4_20261028/documento_observacao_versao_anterior_v15_4.csv). Os trimestres anteriores do TTM podem vir de outra versão (convenção do primeiro divulgado)."
+    },
+    "signal_period_id": {
+      "limitation": "Sinais em dias diferentes do mesmo trimestre não têm janelas idênticas. Código civil contínuo (2011T2 = 8045, 2012T1 = 8048): 2011T4 (8047) não tem observação. No Gretl, abrir_no_gretl.inp acrescenta calendario_gretl.csv antes de setobs, para que 2011T4 exista como período vazio e defasagens e diferenças respeitem a distância civil; posições vazias ficam NA, nunca zero."
+    },
+    "ln_me": {
+      "limitation": "Capitalização documental do FF3 v2.23, variante contemporânea (ações em circulação do documento disponível na data), com as correções de escala da v12.3, da v15 e da v15.3 (data/research/ff3_capitalizacao_v15_3_20261027: quantidade lida em unidades quando o documento estava em milhares, antes do primeiro FRE da companhia, ou 100 vezes fora; 11 companhias, 8 linhas da base v15.2). Conferida contra a composição do capital da CVM desde 2020 (data/audits/formacao_v12_20261017/sinais)."
+    },
+    "market_value": {
+      "limitation": "Soma das classes; ver ln_me. O portão de qualidade alerta formações vizinhas da companhia cujo valor muda cerca de 100 ou 1000 vezes além do retorno da janela (qualidade/, escala_valor_mercado; v15.3)."
+    },
+    "bm": {
+      "limitation": "Patrimônio da linhagem contábil (conhecido na formação) e valor de mercado do FF3 (capitalização corrigida da v12.3 e da v15.3); nulo com patrimônio menor ou igual a zero (convenção de Fama-French, v12.3); o cenário bm_com_pl_negativo mantém o patrimônio negativo, como na v12.2."
+    },
+    "capitalizacao_corrigida": {
+      "definition": "A capitalização do FF3 no mês da formação foi corrigida: quantidade por potência de 10 ou PN pela unit (v12.3; v15.3)",
+      "limitation": "Erro com evidência (fator exato e documento vizinho; composição da unit IGTI11): data/research/ff3_capitalizacao_v12_3_20261018 e data/research/ff3_capitalizacao_v15_3_20261027 (correcoes_capitalizacao_v15_3.csv); cenário sem_capitalizacao_corrigida."
+    },
+    "observation_document": {
+      "limitation": "A versão segue a convenção do primeiro divulgado por referência (ver filing_version e formation_date)."
+    },
+    "revisao_conhecida_nao_usada": {
+      "definition": "Alguma regressora contábil usa uma versão que já tinha versão posterior entregue até a formação: num trimestre anterior do TTM ou, quando a referência se repete de uma formação anterior, no próprio documento da observação",
+      "limitation": "Não exclui. Convenção do primeiro divulgado, por referência: o painel tem uma observação por companhia e referência, com a versão entregue primeiro entre as que ficam depois da seleção de versões, e esse valor vale em todas as formações seguintes. Vale para os trimestres anteriores do TTM e também para o próprio documento da observação quando a companhia não entrega o período seguinte a tempo e a mesma referência volta a ser a observação (Tecnosolo 2012-06-30, Blue Tech 2018-03-31, Marisa 2024-06-30 e Grupo Toky 2026-06-30). Uma versão posterior entregue antes da formação não substitui o valor (marca revisao_conhecida_nao_usada, 347 linhas da base; cenário sem_revisao_conhecida_nao_usada). A alternativa, a última versão disponível em cada formação, também só usa informação conhecida na data: é uma escolha metodológica, não a correção de uma antecipação. Erros comprovados (versão substituída antes da primeira formação, trimestre que não fecha com o próprio acumulado, escala trocada) saem do painel. Detalhe por linha em data/audits/didatico_v15_2_20261026/revisoes_conhecidas_por_linha_v15_2.csv e, para o documento da observação, em data/audits/didatico_v15_4_20261028/documento_observacao_versao_anterior_v15_4.csv."
+    }
+  }
+}

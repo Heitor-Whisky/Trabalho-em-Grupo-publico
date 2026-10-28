@@ -1,0 +1,261 @@
+{
+ "abas_iguais": true,
+ "abas": {
+  "Apresentação": {
+   "linhas": {
+    "v15_3": 36,
+    "v15_4": 36
+   },
+   "trechos_alterados": 4,
+   "alteracoes": [
+    {
+     "tipo": "replace",
+     "v15_3": [
+      "('Base didática v15.3 · 27/10/2026 · a v15.2 (mesmas linhas) com a escala do valor de mercado corrigida em 8 linhas e o t agrupado por empresa, por data e pelos dois nos resultados · amostra principal do estudo', None)"
+     ],
+     "v15_4": [
+      "('Base didática v15.4 · 28/10/2026 · os dados e resultados da v15.3, com a descrição da versão do documento da observação corrigida e as propostas metodológicas separadas · amostra principal do estudo', None)"
+     ]
+    },
+    {
+     "tipo": "replace",
+     "v15_3": [
+      "('Linhas na v15.2 → v15.3', '11.762 → 11.762')"
+     ],
+     "v15_4": [
+      "('Linhas na v15.3 → v15.4', '11.762 → 11.762')"
+     ]
+    },
+    {
+     "tipo": "replace",
+     "v15_3": [
+      "('Qualidade', 'Portão de qualidade, marcas por linha (v11.4 a v15), cenários com linhas adicionais e trava contra a v15.2')"
+     ],
+     "v15_4": [
+      "('Qualidade', 'Portão de qualidade, marcas por linha (v11.4 a v15), cenários com linhas adicionais e trava contra a v15.3')"
+     ]
+    },
+    {
+     "tipo": "replace",
+     "v15_3": [
+      "('data/exports/mestrado_didatico_v15_3_20261027: base_principal.parquet/.csv (todas as colunas), base_gretl.csv e abrir_no_gretl.inp (Gretl), sensibilidade.csv, cenarios_linhas_adicionais.csv, qualidade/qualidade.json e LEIA_ME_BASE_DIDATIC"
+     ],
+     "v15_4": [
+      "('data/exports/mestrado_didatico_v15_4_20261028: base_principal.parquet/.csv (todas as colunas), base_gretl.csv e abrir_no_gretl.inp (Gretl), sensibilidade.csv, cenarios_linhas_adicionais.csv, qualidade/qualidade.json e LEIA_ME_BASE_DIDATIC"
+     ]
+    }
+   ]
+  },
+  "Números-chave": {
+   "linhas": {
+    "v15_3": 91,
+    "v15_4": 91
+   },
+   "trechos_alterados": 3,
+   "alteracoes": [
+    {
+     "tipo": "replace",
+     "v15_3": [
+      "('Mudança em relação à v15.2 (trava)', None, None)"
+     ],
+     "v15_4": [
+      "('Mudança em relação à v15.3 (trava)', None, None)"
+     ]
+    },
+    {
+     "tipo": "replace",
+     "v15_3": [
+      "('Linhas na v15.3', 11762, None)",
+      "('Companhias na v15.2', 351, None)"
+     ],
+     "v15_4": [
+      "('Linhas na v15.4', 11762, None)"
+     ]
+    },
+    {
+     "tipo": "insert",
+     "v15_3": [],
+     "v15_4": [
+      "('Companhias na v15.4', 351, None)"
+     ]
+    }
+   ]
+  },
+  "Critérios": {
+   "linhas": {
+    "v15_3": 49,
+    "v15_4": 50
+   },
+   "trechos_alterados": 1,
+   "alteracoes": [
+    {
+     "tipo": "replace",
+     "v15_3": [
+      "('Revisões contábeis (v15.2)', 'O documento da observação é a versão mais recente entregue até a formação. Cada trimestre anterior do TTM é o valor aceito no documento em que ele foi a observação (convenção do primeiro divulgado), mesmo qua",
+      "('Período principal (v15.2)', 'Recomendado: o recorte contínuo desde 31/03/2012 (amostra desde_2012; cenário sem_formacoes_2011; no Gretl, smpl ano_2011 == 0 --restrict). 2011 tem só 6 linhas e nenhuma em 31/12/2011; o Fama-MacBeth já não u"
+     ],
+     "v15_4": [
+      "('Revisões contábeis (v15.2; v15.4)', 'Convenção do primeiro divulgado, por referência: cada trimestre tem a versão entregue primeiro entre as que ficam, e esse valor vale nas formações seguintes. Vale para os trimestres anteriores do TTM e",
+      "('Período principal (proposta metodológica)', 'Proposta, não aplicada à base: o recorte contínuo desde 31/03/2012 (amostra desde_2012; cenário sem_formacoes_2011; no Gretl, smpl ano_2011 == 0 --restrict). 2011 tem só 6 linhas e nenhuma em 3",
+      "('Erros-padrão (proposta metodológica)', 'Proposta, não aplicada à base: relatar como principal o t agrupado por empresa e por data (t_duplo, Cameron, Gelbach e Miller) no MQO com efeito de data e nos efeitos fixos, e o t por empresa como c"
+     ]
+    }
+   ]
+  },
+  "Dicionário": {
+   "linhas": {
+    "v15_3": 94,
+    "v15_4": 94
+   },
+   "trechos_alterados": 1,
+   "alteracoes": [
+    {
+     "tipo": "replace",
+     "v15_3": [
+      "('Data de formação', 'formation_date', 'formation_date')"
+     ],
+     "v15_4": [
+      "('Data de formação', 'formation_date', 'formation_date')"
+     ]
+    }
+   ]
+  },
+  "Base": {
+   "linhas": {
+    "v15_3": 11764,
+    "v15_4": 11764
+   },
+   "trechos_alterados": 0,
+   "alteracoes": []
+  },
+  "Descritivas": {
+   "linhas": {
+    "v15_3": 49,
+    "v15_4": 49
+   },
+   "trechos_alterados": 0,
+   "alteracoes": []
+  },
+  "Correlações": {
+   "linhas": {
+    "v15_3": 19,
+    "v15_4": 19
+   },
+   "trechos_alterados": 0,
+   "alteracoes": []
+  },
+  "Cenários": {
+   "linhas": {
+    "v15_3": 80,
+    "v15_4": 80
+   },
+   "trechos_alterados": 1,
+   "alteracoes": [
+    {
+     "tipo": "replace",
+     "v15_3": [
+      "('sem_revisao_conhecida_nao_usada', 'Sem as linhas em que alguma regressora contábil usa um trimestre de versão já revisada antes da formação (convenção do primeiro divulgado; v15.2)', 11415)"
+     ],
+     "v15_4": [
+      "('sem_revisao_conhecida_nao_usada', 'Sem as linhas em que alguma regressora contábil usa uma versão já revisada antes da formação, num trimestre anterior do TTM ou no próprio documento da observação (convenção do primeiro divulgado; v15.2 e"
+     ]
+    }
+   ]
+  },
+  "Qualidade": {
+   "linhas": {
+    "v15_3": 80,
+    "v15_4": 78
+   },
+   "trechos_alterados": 3,
+   "alteracoes": [
+    {
+     "tipo": "replace",
+     "v15_3": [
+      "('Portão de qualidade da entrega: alerta · marcas por linha, sem exclusão da amostra principal · trava contra a v15.2', None, None)"
+     ],
+     "v15_4": [
+      "('Portão de qualidade da entrega: alerta · marcas por linha, sem exclusão da amostra principal · trava contra a v15.3', None, None)"
+     ]
+    },
+    {
+     "tipo": "replace",
+     "v15_3": [
+      "('Trava contra a v15.2 (chave empresa × data de formação)', None, None)",
+      "('v15.2: 11.762 linhas de 351 companhias; v15.3: 11.762 linhas de 351 companhias. Entram 0 linhas e saem 0; cada uma com a primeira exclusão na entrega em que não está; células diferentes sem causa nas linhas comuns: 0 (trava_v15_3.json).',",
+      "('A v15.3 usa o painel e as regras da v15.2; a formação é a v15.1 com o valor de mercado lido da capitalização v15.3, que corrige a quantidade de ações de 11 companhias lida em unidades quando o documento estava em milhares (ou 100 vezes fo"
+     ],
+     "v15_4": [
+      "('Trava contra a v15.3 (chave empresa × data de formação)', None, None)",
+      "('v15.3: 11.762 linhas de 351 companhias; v15.4: 11.762 linhas de 351 companhias. Entram 0 linhas e saem 0; cada uma com a primeira exclusão na entrega em que não está; células diferentes nas linhas comuns: 0 (trava_v15_4.json).', None, Non",
+      "('A v15.4 usa o painel, a formação, as marcas e as regras da v15.3: nenhuma linha, valor ou limite de winsorização muda, e a estimação da v15.3 vale para ela. A trava confere a igualdade de cada tabela da entrega e falha com qualquer difere"
+     ]
+    },
+    {
+     "tipo": "delete",
+     "v15_3": [
+      "('Escala do valor de mercado corrigida (capitalização v15.3): market_value, ln_me, bm e capitalizacao_corrigida das 8 linhas', 'escala_valor_mercado', 32)",
+      "('bm_winsor e bm_winsor_w25 nas datas com linha da formação alterada (limites por data)', 'limites_bm_por_data', 59)"
+     ],
+     "v15_4": []
+    }
+   ]
+  },
+  "Empresas": {
+   "linhas": {
+    "v15_3": 354,
+    "v15_4": 354
+   },
+   "trechos_alterados": 0,
+   "alteracoes": []
+  },
+  "Resultados": {
+   "linhas": {
+    "v15_3": 371,
+    "v15_4": 371
+   },
+   "trechos_alterados": 0,
+   "alteracoes": []
+  },
+  "Limitações": {
+   "linhas": {
+    "v15_3": 39,
+    "v15_4": 39
+   },
+   "trechos_alterados": 2,
+   "alteracoes": [
+    {
+     "tipo": "replace",
+     "v15_3": [
+      "('Erros-padrão (v15.3)', 'O t de antes agrupa por empresa. Os retornos de uma mesma data andam juntos: agrupando por data e pelos dois (Cameron, Gelbach e Miller), 634 de 3.360 coeficientes dos modelos em painel são significativos a 5%, con"
+     ],
+     "v15_4": [
+      "('Erros-padrão (v15.3)', 'O t de antes agrupa por empresa. Os retornos de uma mesma data andam juntos: agrupando por data e pelos dois (Cameron, Gelbach e Miller), 634 de 3.360 coeficientes dos modelos em painel são significativos a 5%, con"
+     ]
+    },
+    {
+     "tipo": "replace",
+     "v15_3": [
+      "('Calendário do Gretl (v15.2)', 'time_id é o trimestre civil (2011T2 = 8045). 2011T4 (8047) não tem observação: abrir_no_gretl.inp acrescenta calendario_gretl.csv antes de setobs, e o painel fica com 61 períodos; defasagens e diferenças res",
+      "('Pendências (v15)', 'Ficam fora, com a causa documentada: os eventos não registrados na série B3, as pontas sem negócio além da rolagem de 3 pregões (definição do retorno), casos com reapresentação sem ponte ou escopo misto, os casos pende"
+     ],
+     "v15_4": [
+      "('Calendário do Gretl (v15.2)', 'time_id é o trimestre civil (2011T2 = 8045). 2011T4 (8047) não tem observação: abrir_no_gretl.inp acrescenta calendario_gretl.csv antes de setobs, e o painel fica com 61 períodos; defasagens e diferenças res",
+      "('Pendências (v15)', 'Ficam fora, com a causa documentada: os eventos não registrados na série B3, as pontas sem negócio além da rolagem de 3 pregões (definição do retorno), casos com reapresentação sem ponte ou escopo misto, os casos pende"
+     ]
+    }
+   ]
+  }
+ },
+ "abas_alteradas": [
+  "Apresentação",
+  "Cenários",
+  "Critérios",
+  "Dicionário",
+  "Limitações",
+  "Números-chave",
+  "Qualidade"
+ ],
+ "problemas": [],
+ "ok": true
+}

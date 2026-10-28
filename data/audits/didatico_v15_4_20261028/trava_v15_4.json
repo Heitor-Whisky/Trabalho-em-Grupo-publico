@@ -1,0 +1,978 @@
+{
+ "saidas_conferidas": 72,
+ "ausentes_na_v15_4": [],
+ "arquivos": {
+  "base_gretl.csv": {
+   "linhas": {
+    "v15_3": 11762,
+    "v15_4": 11762
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "companhias": {
+    "v15_3": 351,
+    "v15_4": 351
+   },
+   "ok": true
+  },
+  "base_gretl.parquet": {
+   "linhas": {
+    "v15_3": 11762,
+    "v15_4": 11762
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "companhias": {
+    "v15_3": 351,
+    "v15_4": 351
+   },
+   "ok": true
+  },
+  "base_principal.csv": {
+   "linhas": {
+    "v15_3": 11762,
+    "v15_4": 11762
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "companhias": {
+    "v15_3": 351,
+    "v15_4": 351
+   },
+   "ok": true
+  },
+  "base_principal.parquet": {
+   "linhas": {
+    "v15_3": 11762,
+    "v15_4": 11762
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "companhias": {
+    "v15_3": 351,
+    "v15_4": 351
+   },
+   "ok": true
+  },
+  "cenarios_linhas_adicionais.csv": {
+   "linhas": {
+    "v15_3": 187,
+    "v15_4": 187
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "companhias": {
+    "v15_3": 76,
+    "v15_4": 76
+   },
+   "ok": true
+  },
+  "cenarios_linhas_adicionais.parquet": {
+   "linhas": {
+    "v15_3": 187,
+    "v15_4": 187
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "companhias": {
+    "v15_3": 76,
+    "v15_4": 76
+   },
+   "ok": true
+  },
+  "cobertura_empresas.csv": {
+   "linhas": {
+    "v15_3": 429,
+    "v15_4": 429
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "companhias": {
+    "v15_3": 429,
+    "v15_4": 429
+   },
+   "ok": true
+  },
+  "cobertura_empresas.parquet": {
+   "linhas": {
+    "v15_3": 429,
+    "v15_4": 429
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "companhias": {
+    "v15_3": 429,
+    "v15_4": 429
+   },
+   "ok": true
+  },
+  "cobertura_horizontes.csv": {
+   "linhas": {
+    "v15_3": 1,
+    "v15_4": 1
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "ok": true
+  },
+  "cobertura_horizontes.parquet": {
+   "linhas": {
+    "v15_3": 1,
+    "v15_4": 1
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "ok": true
+  },
+  "cobertura_variaveis.csv": {
+   "linhas": {
+    "v15_3": 12,
+    "v15_4": 12
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "ok": true
+  },
+  "cobertura_variaveis.parquet": {
+   "linhas": {
+    "v15_3": 12,
+    "v15_4": 12
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "ok": true
+  },
+  "colinearidade.csv": {
+   "linhas": {
+    "v15_3": 28,
+    "v15_4": 28
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "ok": true
+  },
+  "colinearidade.parquet": {
+   "linhas": {
+    "v15_3": 28,
+    "v15_4": 28
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "ok": true
+  },
+  "composicao_macrossetor.csv": {
+   "linhas": {
+    "v15_3": 8,
+    "v15_4": 8
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "ok": true
+  },
+  "composicao_macrossetor.parquet": {
+   "linhas": {
+    "v15_3": 8,
+    "v15_4": 8
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "ok": true
+  },
+  "composicao_setorial.csv": {
+   "linhas": {
+    "v15_3": 46,
+    "v15_4": 46
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "ok": true
+  },
+  "composicao_setorial.parquet": {
+   "linhas": {
+    "v15_3": 46,
+    "v15_4": 46
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "ok": true
+  },
+  "config_used.json": {
+   "chaves_so_numa": [],
+   "chaves_diferentes": [
+    "dictionary",
+    "dictionary_overrides",
+    "extends_resolved",
+    "inputs",
+    "method_version",
+    "output",
+    "scenario_flags"
+   ],
+   "previous_sample": {
+    "v15_3": "../data/exports/mestrado_didatico_v15_2_20261026/base_principal.parquet",
+    "v15_4": "../data/exports/mestrado_didatico_v15_3_20261027/base_principal.parquet"
+   },
+   "fora_do_permitido": [],
+   "ok": true
+  },
+  "correlacoes.csv": {
+   "linhas": {
+    "v15_3": 15,
+    "v15_4": 15
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "ok": true
+  },
+  "correlacoes.parquet": {
+   "linhas": {
+    "v15_3": 15,
+    "v15_4": 15
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "ok": true
+  },
+  "crescimento_extremos.csv": {
+   "linhas": {
+    "v15_3": 172,
+    "v15_4": 172
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "companhias": {
+    "v15_3": 40,
+    "v15_4": 40
+   },
+   "ok": true
+  },
+  "crescimento_extremos.parquet": {
+   "linhas": {
+    "v15_3": 172,
+    "v15_4": 172
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "companhias": {
+    "v15_3": 40,
+    "v15_4": 40
+   },
+   "ok": true
+  },
+  "descritivas.csv": {
+   "linhas": {
+    "v15_3": 15,
+    "v15_4": 15
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "ok": true
+  },
+  "descritivas.parquet": {
+   "linhas": {
+    "v15_3": 15,
+    "v15_4": 15
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "ok": true
+  },
+  "descritivas_originais.csv": {
+   "linhas": {
+    "v15_3": 13,
+    "v15_4": 13
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "ok": true
+  },
+  "descritivas_originais.parquet": {
+   "linhas": {
+    "v15_3": 13,
+    "v15_4": 13
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "ok": true
+  },
+  "descritivas_w25.csv": {
+   "linhas": {
+    "v15_3": 15,
+    "v15_4": 15
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "ok": true
+  },
+  "descritivas_w25.parquet": {
+   "linhas": {
+    "v15_3": 15,
+    "v15_4": 15
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "ok": true
+  },
+  "dicionario.csv": {
+   "linhas": {
+    "v15_3": 371,
+    "v15_4": 371
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {
+    "definition": 1,
+    "limitation": 5
+   },
+   "fora_do_permitido": {},
+   "entradas_alteradas": [
+    "filing_version",
+    "formation_date",
+    "net_income_total_ttm",
+    "observation_document",
+    "revisao_conhecida_nao_usada"
+   ],
+   "ok": true
+  },
+  "dicionario.parquet": {
+   "linhas": {
+    "v15_3": 371,
+    "v15_4": 371
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {
+    "definition": 1,
+    "limitation": 5
+   },
+   "fora_do_permitido": {},
+   "entradas_alteradas": [
+    "filing_version",
+    "formation_date",
+    "net_income_total_ttm",
+    "observation_document",
+    "revisao_conhecida_nao_usada"
+   ],
+   "ok": true
+  },
+  "estado_empresa_data.parquet": {
+   "linhas": {
+    "v15_3": 26169,
+    "v15_4": 26169
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "companhias": {
+    "v15_3": 429,
+    "v15_4": 429
+   },
+   "ok": true
+  },
+  "estado_horizonte_3.csv": {
+   "linhas": {
+    "v15_3": 18618,
+    "v15_4": 18618
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "companhias": {
+    "v15_3": 428,
+    "v15_4": 428
+   },
+   "ok": true
+  },
+  "estado_horizonte_3.parquet": {
+   "linhas": {
+    "v15_3": 18618,
+    "v15_4": 18618
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "companhias": {
+    "v15_3": 428,
+    "v15_4": 428
+   },
+   "ok": true
+  },
+  "extremos_inspecao.csv": {
+   "linhas": {
+    "v15_3": 15,
+    "v15_4": 15
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "companhias": {
+    "v15_3": 15,
+    "v15_4": 15
+   },
+   "ok": true
+  },
+  "extremos_inspecao.parquet": {
+   "linhas": {
+    "v15_3": 15,
+    "v15_4": 15
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "companhias": {
+    "v15_3": 15,
+    "v15_4": 15
+   },
+   "ok": true
+  },
+  "filtros_perdas.csv": {
+   "linhas": {
+    "v15_3": 22,
+    "v15_4": 22
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "ok": true
+  },
+  "filtros_perdas.parquet": {
+   "linhas": {
+    "v15_3": 22,
+    "v15_4": 22
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "ok": true
+  },
+  "identificadores_empresas.csv": {
+   "linhas": {
+    "v15_3": 428,
+    "v15_4": 428
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "companhias": {
+    "v15_3": 428,
+    "v15_4": 428
+   },
+   "ok": true
+  },
+  "identificadores_empresas.parquet": {
+   "linhas": {
+    "v15_3": 428,
+    "v15_4": 428
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "companhias": {
+    "v15_3": 428,
+    "v15_4": 428
+   },
+   "ok": true
+  },
+  "janelas_removidas.csv": {
+   "linhas": {
+    "v15_3": 0,
+    "v15_4": 0
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "companhias": {
+    "v15_3": 0,
+    "v15_4": 0
+   },
+   "ok": true
+  },
+  "janelas_removidas.parquet": {
+   "linhas": {
+    "v15_3": 0,
+    "v15_4": 0
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "companhias": {
+    "v15_3": 0,
+    "v15_4": 0
+   },
+   "ok": true
+  },
+  "lacunas_amostra.csv": {
+   "linhas": {
+    "v15_3": 841,
+    "v15_4": 841
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "companhias": {
+    "v15_3": 116,
+    "v15_4": 116
+   },
+   "ok": true
+  },
+  "lacunas_amostra.parquet": {
+   "linhas": {
+    "v15_3": 841,
+    "v15_4": 841
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "companhias": {
+    "v15_3": 116,
+    "v15_4": 116
+   },
+   "ok": true
+  },
+  "limites_winsorizacao.csv": {
+   "linhas": {
+    "v15_3": 970,
+    "v15_4": 970
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "ok": true
+  },
+  "limites_winsorizacao.parquet": {
+   "linhas": {
+    "v15_3": 970,
+    "v15_4": 970
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "ok": true
+  },
+  "limites_winsorizacao_w25.csv": {
+   "linhas": {
+    "v15_3": 970,
+    "v15_4": 970
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "ok": true
+  },
+  "limites_winsorizacao_w25.parquet": {
+   "linhas": {
+    "v15_3": 970,
+    "v15_4": 970
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "ok": true
+  },
+  "metadados_regressoras.csv": {
+   "linhas": {
+    "v15_3": 269038,
+    "v15_4": 269038
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "companhias": {
+    "v15_3": 428,
+    "v15_4": 428
+   },
+   "ok": true
+  },
+  "metadados_regressoras.parquet": {
+   "linhas": {
+    "v15_3": 269038,
+    "v15_4": 269038
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "companhias": {
+    "v15_3": 428,
+    "v15_4": 428
+   },
+   "ok": true
+  },
+  "mudancas_winsorizacao.csv": {
+   "linhas": {
+    "v15_3": 1940,
+    "v15_4": 1940
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "ok": true
+  },
+  "mudancas_winsorizacao.parquet": {
+   "linhas": {
+    "v15_3": 1940,
+    "v15_4": 1940
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "ok": true
+  },
+  "observacoes_auditadas.parquet": {
+   "linhas": {
+    "v15_3": 18618,
+    "v15_4": 18618
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "companhias": {
+    "v15_3": 428,
+    "v15_4": 428
+   },
+   "ok": true
+  },
+  "por_ano.csv": {
+   "linhas": {
+    "v15_3": 16,
+    "v15_4": 16
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "ok": true
+  },
+  "por_ano.parquet": {
+   "linhas": {
+    "v15_3": 16,
+    "v15_4": 16
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "ok": true
+  },
+  "por_ano_sinal.csv": {
+   "linhas": {
+    "v15_3": 16,
+    "v15_4": 16
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "ok": true
+  },
+  "por_ano_sinal.parquet": {
+   "linhas": {
+    "v15_3": 16,
+    "v15_4": 16
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "ok": true
+  },
+  "por_empresa.csv": {
+   "linhas": {
+    "v15_3": 351,
+    "v15_4": 351
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "companhias": {
+    "v15_3": 351,
+    "v15_4": 351
+   },
+   "ok": true
+  },
+  "por_empresa.parquet": {
+   "linhas": {
+    "v15_3": 351,
+    "v15_4": 351
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "companhias": {
+    "v15_3": 351,
+    "v15_4": 351
+   },
+   "ok": true
+  },
+  "qualidade/base_escala_valor_mercado.parquet": {
+   "linhas": {
+    "v15_3": 0,
+    "v15_4": 0
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "companhias": {
+    "v15_3": 0,
+    "v15_4": 0
+   },
+   "ok": true
+  },
+  "qualidade/painel_escala_suspeita.parquet": {
+   "linhas": {
+    "v15_3": 54,
+    "v15_4": 54
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "companhias": {
+    "v15_3": 15,
+    "v15_4": 15
+   },
+   "ok": true
+  },
+  "qualidade/qualidade.json": {
+   "identico": false,
+   "linhas": {
+    "v15_3": 153,
+    "v15_4": 153
+   },
+   "linhas_diferentes": 1,
+   "sem_explicacao": [],
+   "ok": true
+  },
+  "restricoes_gretl.inp": {
+   "identico": false,
+   "linhas": {
+    "v15_3": 168,
+    "v15_4": 168
+   },
+   "linhas_diferentes": 1,
+   "sem_explicacao": [],
+   "ok": true
+  },
+  "sensibilidade.csv": {
+   "linhas": {
+    "v15_3": 76,
+    "v15_4": 76
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "ok": true
+  },
+  "sensibilidade.parquet": {
+   "linhas": {
+    "v15_3": 76,
+    "v15_4": 76
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "ok": true
+  },
+  "sobreposicoes.csv": {
+   "linhas": {
+    "v15_3": 11762,
+    "v15_4": 11762
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "companhias": {
+    "v15_3": 351,
+    "v15_4": 351
+   },
+   "ok": true
+  },
+  "sobreposicoes.parquet": {
+   "linhas": {
+    "v15_3": 11762,
+    "v15_4": 11762
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "companhias": {
+    "v15_3": 351,
+    "v15_4": 351
+   },
+   "ok": true
+  },
+  "summary.json": {
+   "identico": true,
+   "ok": true
+  },
+  "universo_amostra.csv": {
+   "linhas": {
+    "v15_3": 429,
+    "v15_4": 429
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "companhias": {
+    "v15_3": 429,
+    "v15_4": 429
+   },
+   "ok": true
+  },
+  "universo_amostra.parquet": {
+   "linhas": {
+    "v15_3": 429,
+    "v15_4": 429
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "companhias": {
+    "v15_3": 429,
+    "v15_4": 429
+   },
+   "ok": true
+  },
+  "variacao_interna.csv": {
+   "linhas": {
+    "v15_3": 15,
+    "v15_4": 15
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "ok": true
+  },
+  "variacao_interna.parquet": {
+   "linhas": {
+    "v15_3": 15,
+    "v15_4": 15
+   },
+   "colunas_iguais": true,
+   "tipos_iguais": true,
+   "celulas_diferentes": {},
+   "fora_do_permitido": {},
+   "ok": true
+  }
+ },
+ "base_principal.parquet": {
+  "linhas": {
+   "v15_3": 11762,
+   "v15_4": 11762
+  },
+  "colunas_iguais": true,
+  "tipos_iguais": true,
+  "celulas_diferentes": {},
+  "fora_do_permitido": {},
+  "companhias": {
+   "v15_3": 351,
+   "v15_4": 351
+  },
+  "ok": true
+ },
+ "arquivos_com_diferenca": [
+  "config_used.json",
+  "dicionario.csv",
+  "dicionario.parquet",
+  "qualidade/qualidade.json",
+  "restricoes_gretl.inp"
+ ],
+ "dicionario": {
+  "entradas_alteradas": [
+   "filing_version",
+   "formation_date",
+   "net_income_total_ttm",
+   "observation_document",
+   "revisao_conhecida_nao_usada"
+  ],
+  "ok": true
+ },
+ "tudo_ok": true,
+ "code_sha256": "c990e0be3c65fb2196b7cb07d31ed679755e9846b9baf3f6cc18e36126252f5d"
+}
