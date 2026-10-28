@@ -1,0 +1,154 @@
+{
+ "flattened_from": {
+  "descricao": "Estimação da v15.5 levada para o módulo marketdata.estimation (v16, fase 3). Valores tirados da cadeia carregada (introspecção), não reescritos à mão.",
+  "scripts": [
+   "data/audits/estimacao_v11_20261004/estimar.py",
+   "data/audits/estimacao_v12_20261017/estimar_v12.py",
+   "data/audits/estimacao_v12_3_20261018/estimar_v12_3.py",
+   "data/audits/estimacao_v12_4_20261018/estimar_v12_4.py",
+   "data/audits/estimacao_v13_20261018/estimar_v13.py",
+   "data/audits/estimacao_v14_20261019/estimar_v14.py",
+   "data/audits/estimacao_v14_1_20261019/estimar_v14_1.py",
+   "data/audits/estimacao_v15_20261025/estimar_v15.py",
+   "data/audits/estimacao_v15_2_20261026/estimar_v15_2.py",
+   "data/audits/estimacao_v15_3_20261027/estimar_v15_3.py",
+   "data/audits/estimacao_v15_5_20261028/estimar_v15_5.py",
+   "data/audits/estimacao_v11_20261004/comparar_mesma_amostra.py",
+   "data/audits/estimacao_v12_20261017/comparar_mesma_amostra_v12.py",
+   "data/audits/estimacao_v15_5_20261028/analises_v15_5.py"
+  ]
+ },
+ "schema_version": 1,
+ "base": "../data/exports/mestrado_didatico_v15_5_20261028",
+ "output": "../data/audits/estimacao_modulo_v16_20261028/saida_v15_5",
+ "stages": [
+  "grade",
+  "mesma_amostra",
+  "analises"
+ ],
+ "grid": {
+  "samples": {
+   "completa": null,
+   "sem_novas_v11": "new_v11",
+   "sem_novas_v12": "new_v12",
+   "sem_sinal_mercado_ajustado": "sinal_mercado_ajustado",
+   "sem_capitalizacao_pos_documento": "capitalizacao_pos_documento",
+   "sem_preco_abaixo_1": "preco_abaixo_1",
+   "sem_direitos_economicos": "capitalizacao_direitos_economicos",
+   "sem_capitalizacao_corrigida": "capitalizacao_corrigida",
+   "sem_preco_bruto_abaixo_1": "preco_bruto_abaixo_1",
+   "sem_liquidez_flexivel": "liquidez_flexivel",
+   "sem_historico_curto": "historico_menor_que_um_ano",
+   "sem_ativo_anterior_individual": "ativo_anterior_individual",
+   "sem_contexto_restrito_superado": "contexto_restrito_superado",
+   "sem_capitalizacao_unit": "capitalizacao_unit",
+   "sem_capitalizacao_unit_alupar": "capitalizacao_unit_alupar",
+   "sem_capitalizacao_quantidade_documental": "capitalizacao_quantidade_documental",
+   "desde_2012": "formacao_2011",
+   "sem_revisao_conhecida_nao_usada": "revisao_conhecida_nao_usada"
+  },
+  "dependent": {
+   "retorno": "return_future_pct_winsor",
+   "excesso_ibov": "excess_return_pct_winsor",
+   "capm": "ret_capm_pct_winsor",
+   "ff3": "ret_ff3_pct_winsor"
+  },
+  "sets": {
+   "basico": [
+    "roa_pct_winsor",
+    "equity_assets_pct_winsor",
+    "ln_assets"
+   ],
+   "ampliado": [
+    "roa_pct_winsor",
+    "equity_assets_pct_winsor",
+    "ln_assets",
+    "cfo_assets_pct_winsor",
+    "revenue_growth_pct_winsor",
+    "debt_assets_pct_winsor"
+   ],
+   "mercado": [
+    "roa_pct_winsor",
+    "equity_assets_pct_winsor",
+    "ln_assets",
+    "cfo_assets_pct_winsor",
+    "revenue_growth_pct_winsor",
+    "debt_assets_pct_winsor",
+    "ln_me",
+    "bm_winsor",
+    "mom_pct_winsor",
+    "beta_capm_winsor"
+   ]
+  },
+  "minimums": [
+   0,
+   16,
+   20
+  ],
+  "test_start": "2020-03-31",
+  "w25": true,
+  "variants": {
+   "mesmas_linhas_mercado": true,
+   "bm_com_pl_negativo": true,
+   "convencao_ff3": "../data/exports/mestrado_didatico_v12_2_20261017/base_principal.parquet",
+   "limiares": {
+    "limiar_3pp": "../data/audits/formacao_v15_5_20261028/variantes/limiar_3pp/resultado/painel_formacao.parquet",
+    "limiar_5pp_recalculado": "../data/audits/formacao_v15_5_20261028/resultado/painel_formacao.parquet",
+    "limiar_10pp": "../data/audits/formacao_v15_5_20261028/variantes/limiar_10pp/resultado/painel_formacao.parquet"
+   }
+  }
+ },
+ "same_sample": {
+  "samples": {
+   "completa": null,
+   "sem_novas_v11": "new_v11",
+   "sem_novas_v12": "new_v12"
+  },
+  "dependent": {
+   "retorno": "return_future_pct_winsor",
+   "excesso_ibov": "excess_return_pct_winsor",
+   "capm": "ret_capm_pct_winsor",
+   "ff3": "ret_ff3_pct_winsor"
+  },
+  "pairs": [
+   [
+    "basico",
+    "ampliado"
+   ],
+   [
+    "ampliado",
+    "mercado"
+   ]
+  ],
+  "minimums": [
+   0,
+   16,
+   20
+  ],
+  "modes": [
+   "so_teste",
+   "treino_e_teste"
+  ]
+ },
+ "analyses": {
+  "main": {
+   "amostra": "desde_2012",
+   "winsorizacao": "1_99",
+   "variante": "base",
+   "dependente": "retorno"
+  },
+  "sets": [
+   "basico",
+   "ampliado",
+   "mercado"
+  ],
+  "seed": 20261028,
+  "replicas": 999,
+  "fe_bootstrap": true,
+  "raw_return": "return_future_pct",
+  "vif_periods": {
+   "completa": null,
+   "desde_2012": "formacao_2011"
+  }
+ }
+}

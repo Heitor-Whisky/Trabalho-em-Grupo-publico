@@ -15,6 +15,13 @@ registro do que foi feito fica nos commits e nos LEIA_ME das entregas. A entrega
   - teste de ponta a ponta da leitura pela formação.
   - Trava: a formação e a base v15.5 refeitas saem iguais, dentro de 1e-12 nas regressões, com o código anterior como controle
     (`data/audits/higiene_formacao_v16_20261028/`).
+- **Fase 3, estimação como módulo:** `marketdata/estimation` com `python -m marketdata estimate <config>`, no lugar da cadeia de 14
+  scripts.
+  - Configuração da v15.5 em `examples/estimate_v15_5.json`.
+  - Os scripts e os testes deles ficam como registro.
+  - Bootstrap selvagem por data também nos efeitos fixos.
+  - Trava: o módulo reproduz a estimação v15.5 (17 saídas, 1e-9 relativo ou 1e-12 absoluto), em
+    `data/audits/estimacao_modulo_v16_20261028/`.
 
 ## 0d. Feito na v15.5 (revisão geral do projeto de 28/10/2026)
 
@@ -147,10 +154,11 @@ Correções agendadas para a Fase 5, cada uma atrás de chave nova:
   - betas com antecessora de outra companhia (ABEV3, MEAL3, TIET; 19 linhas);
   - data de conhecimento do FCO da BrasilAgro em 03/2023 (1 linha; o diagnóstico ainda precisa ser concluído).
 
-Decisões do pesquisador, novas:
-- crescimento pelo comparativo individual quando o consolidado vem zero (TIM S.A. 2021 e Unicasa 06/2013, 4 linhas);
-- giro da Padtec 2016-12 como NA (1 linha);
-- data do ITR da Eletropar (recomendação: manter).
+Decisões do pesquisador (28/10/2026, aprovadas como recomendado):
+- crescimento pelo comparativo individual quando o consolidado vem zero e o acumulado corrente é igual nos dois escopos
+  (TIM S.A. 2021 e Unicasa 06/2013, 4 linhas): entra na Fase 5, atrás de chave nova;
+- giro da Padtec 2016-12 como NA (1 linha): entra na Fase 5;
+- data do ITR da Eletropar: fica como está, pela regra de não deslocar datas.
 
 **Abertos, com execução no plano da v16:**
 - Rumo Logística (CVM 23450) como antecessora da Rumo S.A.: entra no painel contábil (Fases 4 e 5). A série RUMO3.B3 existe
@@ -158,9 +166,6 @@ Decisões do pesquisador, novas:
 - Formação reproduzível byte a byte (opcional, antes da rodada da Fase 5). As regressões da formação variam no último dígito entre
   rodadas: até 1e-12, com o mesmo código, por causa da ordem de soma. Fixar a ordem permitiria selar a formação pelo sha256. A
   medição está em `data/audits/higiene_formacao_v16_20261028/`.
-- Estimação como módulo do pacote (`marketdata/estimation`, com testes), no lugar da cadeia de 10 scripts encadeados: fica para a
-  próxima versão (consolidação leve feita na v15.5, por decisão do pesquisador).
-- Wild cluster bootstrap dos efeitos fixos (exige refazer a dupla projeção a cada réplica); na v15.5 ficaram com Driscoll-Kraay.
 
 **Dependem de calendário:**
 - Fatores do NEFIN para as janelas com saída depois de 08/09/2026: renovar a safra quando o NEFIN publicar.

@@ -313,6 +313,9 @@ def main() -> None:
     p_estimation.add_argument('config', type=Path)
     p_formation = subparsers.add_parser('formation', help='Build the formation panel (common dates, instrument, liquidity, returns) from a configuration')
     p_formation.add_argument('config', type=Path)
+    p_estimate = subparsers.add_parser('estimate', help='Estimate a frozen base (grid, same-sample comparison, analyses) from a configuration; run with MKL_THREADING_LAYER=sequential')
+    p_estimate.add_argument('config', type=Path)
+    p_estimate.add_argument('--output', type=Path, help='Output folder in place of the configuration output')
     p_reintegrate = subparsers.add_parser('reintegrate', help='Reintegrate TTM and derived layers of a regeneration run from a configuration')
     p_reintegrate.add_argument('config', type=Path)
     p_stage_copy = subparsers.add_parser('staging-copy', help='Copy the final outputs of a staged run to the project and check every file by sha256')
@@ -474,6 +477,12 @@ def main() -> None:
         print(json.dumps({k: result[k] for k in ['situacao', 'falhas', 'alertas']}, ensure_ascii=False))
         if args.exigir and result['situacao'] == 'falha':
             raise SystemExit('quality-gate: ' + ', '.join(result['falhas']))
+        return
+    if args.command == 'estimate':
+        import json
+        from marketdata.estimation.run import execute as estimate
+        manifest = estimate(args.config, args.output)
+        print(json.dumps({"stages": manifest["stages"], "outputs": len(manifest["outputs"])}, ensure_ascii=False))
         return
     if args.command == 'formation':
         from marketdata.services.formation_panel import main as formation_main
