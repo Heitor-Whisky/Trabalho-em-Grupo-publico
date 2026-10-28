@@ -20,6 +20,12 @@ def compute_file_sha256(file_path: Path) -> str:
     return h.hexdigest()
 
 
+def compute_text_sha256(file_path: Path) -> str:
+    """SHA-256 of a text file with LF line endings (v15.5): a Windows checkout (CRLF, core.autocrlf) and a Unix one give the same hash,
+    as the code identity does (marketdata.utils.code_identity)."""
+    return hashlib.sha256(Path(file_path).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
 def verify_zip_file(file_path: Path) -> bool:
     """Check if file exists, is non-empty, and is a valid uncorrupted ZIP file."""
     if not file_path.exists() or file_path.stat().st_size == 0:

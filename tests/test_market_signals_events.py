@@ -227,6 +227,34 @@ def test_listed_successor_uses_the_predecessor_up_to_the_succession_date(tmp_pat
     assert new["beta_capm"] == pytest.approx(1.2, abs=0.05)
 
 
+def test_listed_successor_trading_before_the_succession_month_counts_that_month_once(tmp_path):
+    """v15.5 (review of 28/10/2026, ELPL4 -> ELPL3 on 2017-11-27): the successor already traded in the month before the succession, so
+    its own month across the succession date (previous bar before it) used to stay next to the predecessor's month of the succession:
+    the same month twice (61 months with a maximum of 60) and a return bridged over the thin pre-succession trading. The successor's
+    months whose previous bar is before the succession date leave the series."""
+    f = factors(tmp_path / "f.csv")
+    full = prices_from(f, beta=1.2)
+    d = date(2019, 9, 16)
+    pred = full.filter(pl.col("date") < d).with_columns(pl.lit("AAAA4.B3").alias("provider_symbol"))
+    succ = full.filter(pl.col("date") >= date(2019, 8, 1))  # trades from the month before the succession
+    frame = with_window(date(2018, 1, 2), date(2018, 3, 29), "documental", 0.1, 0.1).with_columns(pl.lit("2015-01-02").alias("occurrence_start"))
+    s = pl.DataFrame({"provider_symbol": ["AAAA3.SA"], "predecessor_symbol": ["AAAA4.B3"], "succession_date": [d.isoformat()]})
+    opts = {"event_corrections": {}, "signal_successions": True, "signal_successions_by_date": True}
+    p = pl.concat([pred, succ])
+    old = ms.add_market_signals(frame, p, f, CAP, opts, successions=s).filter(pl.col("formation_date") == FD).row(0, named=True)
+    out = ms.add_market_signals(frame, p, f, CAP, opts | {"signal_successions_single_month": True}, successions=s).filter(
+        pl.col("formation_date") == FD).row(0, named=True)
+    ref = ms.add_market_signals(frame, full, f, CAP).filter(pl.col("formation_date") == FD).row(0, named=True)
+    assert old["beta_months"] == ref["beta_months"] + 1  # v15 behavior, kept without the key: the succession month twice
+    assert out["beta_months"] == ref["beta_months"] <= 60  # each month once, as with a single uninterrupted series
+    assert out["beta_capm"] == pytest.approx(1.2, abs=0.05)
+    monthly = ms.monthly_returns(ms.monthly_prices(p, ["AAAA3.SA", "AAAA4.B3"]))
+    s = s.with_columns(pl.col("succession_date").str.to_date())  # as add_market_signals passes it
+    r = ms.splice_successions(monthly, s, by_date=True, single_month=True).filter(pl.col("provider_symbol") == "AAAA3.SA")
+    assert r["_i"].is_unique().all()
+    assert not ms.splice_successions(monthly, s, by_date=True).filter(pl.col("provider_symbol") == "AAAA3.SA")["_i"].is_unique().all()
+
+
 def test_previous_selection_months_fill_the_beta_after_a_class_switch(tmp_path):
     """v15 signal_previous_selection (B6, SAPR4 > SAPR3): the company switched its selected class in 2019; the new class's own months are
     too few at 06/2020, and the months before its occurrence start come from the class selected at the earlier formation."""
@@ -269,3 +297,30 @@ def test_momentum_is_chained_across_a_break_covered_by_a_documented_window(tmp_p
     kept = ms.add_market_signals(susp, broken, f, CAP, {"event_corrections": base | {"chain_documented_segments": True}}).filter(
         pl.col("formation_date") == FD).row(0, named=True)
     assert kept["mom_12_1"] is None  # a suspended window has no return to chain through
+
+
+def test_chained_momentum_follows_the_occurrence_start_with_the_same_bar_rules(tmp_path):
+    """v15.5 chain_same_bar_rules (review of 28/10/2026): the chained momentum uses the momentum's own rules, so a start bar before the
+    instrument's occurrence start cannot be chained (before, chained_momentum ignored the occurrence start)."""
+    f = factors(tmp_path / "f.csv")
+    true = prices_from(f, beta=1.0)
+    d = date(2020, 2, 14)
+    broken = jump(prices_from(f, beta=1.0, segment_break=d), d, 0.5)
+    px = lambda p, day: p.filter(pl.col("date") <= day)["adjusted_close"][-1]
+    entry, exit = date(2020, 1, 2), date(2020, 3, 31)
+    frame = with_window(entry, exit, "documental", px(broken, exit) / px(broken, entry) - 1, px(true, exit) / px(true, entry) - 1)
+    late = frame.with_columns(pl.when(pl.col("formation_date") == FD).then(pl.lit("2019-07-15")).otherwise(pl.col("occurrence_start"))
+                              .alias("occurrence_start"))  # the span starts at the last bar of 06/2019, before this occurrence
+    base = {"known_at_formation": True, "chain_documented_segments": True}
+    old = ms.chained_momentum(pl.DataFrame({"company_id": ["A"], "formation_date": [FD], "mom_12_1": [None], "mom_start_date": [None],
+                                            "mom_end_date": [None], "mom_adjustment": [None]},
+                                           schema={"company_id": pl.String, "formation_date": pl.Date, "mom_12_1": pl.Float64, "mom_start_date": pl.Date,
+                                                   "mom_end_date": pl.Date, "mom_adjustment": pl.String}),
+                              late, broken, ms.correction_windows(late))
+    assert old["mom_adjustment"][0] == "segmentos_encadeados"  # v15: the occurrence start was not checked
+    new = ms.add_market_signals(late, broken, f, CAP, {"event_corrections": base | {"chain_same_bar_rules": True}}).filter(
+        pl.col("formation_date") == FD).row(0, named=True)
+    assert new["mom_12_1"] is None and new["mom_adjustment"] != "segmentos_encadeados"
+    same = ms.add_market_signals(frame, broken, f, CAP, {"event_corrections": base | {"chain_same_bar_rules": True}}).filter(
+        pl.col("formation_date") == FD).row(0, named=True)
+    assert same["mom_adjustment"] == "segmentos_encadeados"  # with the occurrence before the span nothing changes

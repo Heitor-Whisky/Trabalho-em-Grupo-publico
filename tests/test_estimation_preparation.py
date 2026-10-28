@@ -255,6 +255,19 @@ def test_collinearity_uses_complete_cases_with_optional_missing():
     s.loc[3,'x2']=np.nan
     stats,corr,within,vifs=descriptive_tables(s,[],['y','x1','x2'])
     assert set(vifs.n)=={19} and vifs.vif.notna().all()
+    assert set(vifs.transformation)=={'levels','demeaned_company'} and 'set' not in vifs  # the table of earlier versions
+
+
+def test_collinearity_sets_use_the_rows_complete_in_each_set():
+    """v15.5 collinearity_sets: one VIF table per regressor set, on its complete rows, without the dependents."""
+    rng=np.random.default_rng(2)
+    s=pd.DataFrame({'company_id':['A']*10+['B']*10,'signal_date':list(pd.date_range('2020-03-31',periods=10,freq='QE'))*2,
+                    'y':rng.normal(size=20),'ret_alt':rng.normal(size=20),'x1':rng.normal(size=20),'x2':rng.normal(size=20),'x3':rng.normal(size=20)})
+    s['complete_a']=True;s['complete_b']=[True]*15+[False]*5
+    vifs=descriptive_tables(s,[],['y','ret_alt','x1','x2','x3'],{'a':['x1','x2'],'b':['x1','x2','x3']})[3]
+    assert set(vifs.variable)=={'x1','x2','x3'} and set(vifs.set)=={'a','b'}  # ret_alt, a dependent, is not a regressor
+    assert set(vifs.loc[vifs.set.eq('a'),'n'])=={20} and set(vifs.loc[vifs.set.eq('b'),'n'])=={15}
+    assert set(vifs.transformation)=={'levels','demeaned_date','demeaned_company'}
 
 
 def test_exclusion_flag_removes_only_flagged_rows_with_its_own_code(inputs):

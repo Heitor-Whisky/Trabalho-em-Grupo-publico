@@ -36,7 +36,10 @@ window's whole return, known only at its exit; with the key, a formation uses on
 Optional v12.4 key of the market_signals block, false by default: ``signal_successions`` (with the formation's
 ``inputs.liquidity_successions``): the predecessor's monthly returns enter the successor's betas before the succession (splice_successions);
 column ``beta_months_predecessor``. Momentum is unchanged (it would need a price bridge across the conversion). v15 key
-``signal_successions_by_date``: the predecessor is the instrument up to the succession date (see ``splice_successions``). v15 key
+``signal_successions_by_date``: the predecessor is the instrument up to the succession date (see ``splice_successions``). v15.5 key
+``signal_successions_single_month`` (with ``signal_successions_by_date``; review of 28/10/2026): the successor's own month across the
+succession date leaves the series too, so an already listed successor that traded in the month before the succession (ELPL4 > ELPL3 on
+27/11/2017) does not count the succession month twice. v15 key
 ``signal_previous_selection`` (B6 of the v15 plan): the months before the selected instrument's occurrence start come from the instruments
 the company had selected at its earlier formations (a class switch such as SAPR4 > SAPR3, a code change, a change of price source), each
 inside its own occurrence; the month across the change has no return. Column ``beta_months_previous_selection``.
@@ -56,6 +59,8 @@ Optional v15 keys of the ``event_corrections`` block, false by default:
   a session and ignored when it was not, so the momentum was restricted in one case and uncorrected in the other.
 - ``chain_documented_segments`` (B7): a momentum null only because its two bars lie in adjacent adjustment segments is chained across the
   break through the one documented corrected window that covers it (``chained_momentum``), labeled segmentos_encadeados.
+- ``chain_same_bar_rules`` (v15.5, review of 28/10/2026): the chained momentum uses the same month-end bars as the momentum itself (B3
+  trades with ``signal_b3_trades``) and the same occurrence start (the start bar on or after it).
 Columns added only with the option: ``mom_adjustment`` (b3_mensal, janela_corrigida, evento_fora_do_periodo, segmentos_encadeados, restrito or null), ``beta_months_replaced``,
 ``beta_months_excluded`` and ``signal_adjusted`` (any of the above). The factor-adjusted returns follow the new betas.
 """
@@ -213,7 +218,7 @@ def previous_selections(formation):
 
 
 def momentum_and_beta(formation, monthly, factors, min_months=24, max_months=60, corrections=None, successions=None, successions_by_date=False,
-                      previous=None):
+                      previous=None, successions_single_month=False):
     """mom_12_1 and betas; with ``corrections["known_at_formation"]`` (v12.4) each formation date sees only the corrected or suspended
     windows already closed on that date (``w_exit <= formation_date``): the diagnostic of a window is known only after its exit, so a
     window still open at the formation cannot replace or exclude months of that formation's series (the earlier rule used every window
@@ -232,12 +237,13 @@ def momentum_and_beta(formation, monthly, factors, min_months=24, max_months=60,
                 closed = closed | (pl.col("w_formation").dt.offset_by("3mo").dt.month_end() == pl.lit(fd).cast(pl.Date))
             known = {**corrections, "known_at_formation": False, "windows": corrections["windows"].filter(closed)}
             parts.append(_momentum_and_beta(g, monthly.filter(pl.col("provider_symbol").is_in(list(symbols))), factors, min_months, max_months, known,
-                                            successions, successions_by_date, previous))
+                                            successions, successions_by_date, previous, successions_single_month))
         return pl.concat(parts)
-    return _momentum_and_beta(formation, monthly, factors, min_months, max_months, corrections, successions, successions_by_date, previous)
+    return _momentum_and_beta(formation, monthly, factors, min_months, max_months, corrections, successions, successions_by_date, previous,
+                              successions_single_month)
 
 
-def splice_successions(r, successions, by_date=False):
+def splice_successions(r, successions, by_date=False, single_month=False):
     """v12.4 ``signal_successions``: the monthly returns of a documented succession's predecessor (same company, class unification or
     code change with a documented conversion; the formation's liquidity successions) enter the successor's beta series for the months
     before the succession and before the successor's first own monthly return. Each month keeps its own bar dates (so the factors are
@@ -246,7 +252,11 @@ def splice_successions(r, successions, by_date=False):
     ``by_date`` (v15, ``signal_successions_by_date``): before the succession date the predecessor is the instrument, as in the formation's
     liquidity alias (``_liquidity_successions_listed``): the successor's own months before that date leave the series and the predecessor's
     months take their place. Without it, an already listed successor (PCAR3, which traded thinly before the class unification) kept its own
-    sparse months and received the predecessor's only before its first own return (A3 of the v14.1 review)."""
+    sparse months and received the predecessor's only before its first own return (A3 of the v14.1 review).
+
+    ``single_month`` (v15.5, with ``by_date``): the successor's own month whose previous bar is before the succession date also leaves the
+    series. Without it, a successor that traded in the month before the succession kept that month next to the predecessor's month of the
+    succession (the same month twice) with a return bridged over its thin pre-succession trading."""
     r = r.with_columns(pl.lit(False).alias("spliced"))
     if successions is None or successions.height == 0:
         return r
@@ -255,7 +265,8 @@ def splice_successions(r, successions, by_date=False):
         own = r.filter(pl.col("provider_symbol") == row["provider_symbol"])
         pred = r.filter((pl.col("provider_symbol") == row["predecessor_symbol"]) & (pl.col("date") < row["succession_date"]))
         if by_date:
-            r = r.filter(~((pl.col("provider_symbol") == row["provider_symbol"]) & (pl.col("date") < row["succession_date"])))
+            cut = pl.col("prev_date") if single_month else pl.col("date")
+            r = r.filter(~((pl.col("provider_symbol") == row["provider_symbol"]) & (cut < row["succession_date"])))
         else:
             first = own["date"].min() if own.height else None
             if first is not None:
@@ -265,7 +276,7 @@ def splice_successions(r, successions, by_date=False):
 
 
 def _momentum_and_beta(formation, monthly, factors, min_months=24, max_months=60, corrections=None, successions=None, successions_by_date=False,
-                       previous=None):
+                       previous=None, successions_single_month=False):
     """mom_12_1 and the betas of each (company, formation date) on its selected symbol (formation month m; prices up to m-1).
     ``corrections`` (v12.2): {"reference": B3 monthly prices or None, "windows": correction_windows(...), "divergence": 0.05}."""
     m = monthly.with_columns(_index("month").alias("_i"))
@@ -280,7 +291,7 @@ def _momentum_and_beta(formation, monthly, factors, min_months=24, max_months=60
     else:
         r = factor_span(r, factors, "prev_date", "date", "f_", exact=False).drop_nulls(["ret", "f_rf", "f_mkt", "f_smb", "f_hml"])
     if successions is not None:
-        r = splice_successions(r, successions, by_date=bool(successions_by_date))
+        r = splice_successions(r, successions, by_date=bool(successions_by_date), single_month=bool(successions_single_month))
     bars = {k[0]: g.sort("_i") for k, g in m.partition_by("provider_symbol", as_dict=True).items()}
     rets = {k[0]: g.sort("_i") for k, g in r.partition_by("provider_symbol", as_dict=True).items()}
     rows = []
@@ -308,6 +319,8 @@ def _momentum_and_beta(formation, monthly, factors, min_months=24, max_months=60
             if corrections is not None:
                 out |= {"beta_months_replaced": int(h["replaced"].sum()), "beta_months_excluded": int(h["excluded"].sum())}
                 h = h.filter(~pl.col("excluded"))
+            if successions_single_month and (not h["_i"].is_unique().all() or h.height > max_months):  # v15.5: each month once
+                raise ValueError(f"série do beta com mês repetido ou acima de {max_months} meses: {f['company_id']} {f['formation_date']}")
             out["beta_months"] = h.height
             if successions is not None:
                 out["beta_months_predecessor"] = int(h["spliced"].sum())
@@ -413,16 +426,18 @@ def _corrected_momentum(out, h, windows, dates_in_span=False):
     return {"mom_12_1": (1 + out["mom_12_1"]) * factor - 1, "mom_adjustment": label}
 
 
-def chained_momentum(betas, formation, prices, windows):
+def chained_momentum(betas, formation, prices, windows, trades=None, occurrence=False):
     """v15 ``event_corrections.chain_documented_segments`` (B7 of the v15 plan): a momentum left null because its two month-end bars lie in
     adjacent adjustment segments is chained across the break when one documented corrected window of the symbol (not a suspension) covers it:
     its entry bar is in the start segment, its exit bar in the end segment, and it lies inside the span. Then
     mom = P(w_entry) / P(start) x (1 + corrected window return) x P(end) / P(w_exit) - 1 (adjusted closes of the same series), labeled
-    segmentos_encadeados. Any other corrected or suspended window overlapping the span leaves the momentum null."""
+    segmentos_encadeados. Any other corrected or suspended window overlapping the span leaves the momentum null. ``trades`` and
+    ``occurrence`` (v15.5 ``chain_same_bar_rules``): the month-end bars follow ``monthly_prices`` with the B3 trades, and the start bar must
+    be on or after the instrument's occurrence start, as in ``_momentum_and_beta``."""
     seg = pl.col("adjustment_segment") if "adjustment_segment" in prices.columns else pl.lit(0)
     daily = prices.filter((pl.col("adjusted_close") > 0) & pl.col("adjusted_close").is_finite()).select(
         "provider_symbol", "date", "adjusted_close", seg.cast(pl.Int64).alias("segment"))
-    monthly = monthly_prices(prices, set(formation["provider_symbol"].drop_nulls().to_list())).with_columns(_index("month").alias("_i"))
+    monthly = monthly_prices(prices, set(formation["provider_symbol"].drop_nulls().to_list()), trades).with_columns(_index("month").alias("_i"))
     todo = (betas.filter(pl.col("mom_12_1").is_null() & pl.col("mom_adjustment").is_null())
             .join(formation.select(KEY + ["provider_symbol"]), on=KEY, how="inner").filter(pl.col("provider_symbol").is_not_null())
             .with_columns(_index("formation_date").alias("_i")))
@@ -434,6 +449,9 @@ def chained_momentum(betas, formation, prices, windows):
                            pl.col("adjusted_close").alias("_p_start"), pl.col("segment").alias("_s_start"))
     todo = todo.join(end, on=["provider_symbol", "_i"], how="inner").join(start, on=["provider_symbol", "_i"], how="inner").filter(
         pl.col("_s_end") == pl.col("_s_start") + 1)
+    if occurrence and "occurrence_start" in formation.columns:
+        starts = formation.select(KEY + [pl.col("occurrence_start").cast(pl.String).str.to_date(strict=False).alias("_occ")])
+        todo = todo.join(starts, on=KEY, how="left").filter(pl.col("_occ").is_null() | (pl.col("_d_start") >= pl.col("_occ")))
     by_symbol = {k[0]: g for k, g in windows.partition_by("provider_symbol", as_dict=True).items()} if windows.height else {}
     bars = {k[0]: g for k, g in daily.partition_by("provider_symbol", as_dict=True).items()}
     found = []
@@ -522,10 +540,13 @@ def add_market_signals(merged, prices, factors, capitalization, options=None, re
     previous = previous_selections(merged.select(KEY + ["provider_symbol", "occurrence_start"])) if options.get("signal_previous_selection") else None
     betas = momentum_and_beta(merged.select(KEY + ["provider_symbol", "occurrence_start"]), monthly, factors,
                               options.get("beta_min_months", 24), options.get("beta_max_months", 60), corrections=corrections, successions=successions,
-                              successions_by_date=bool(options.get("signal_successions_by_date")), previous=previous)
+                              successions_by_date=bool(options.get("signal_successions_by_date")), previous=previous,
+                              successions_single_month=bool(options.get("signal_successions_single_month")))
     columns = list(COLUMNS)
     if event is not None and event.get("chain_documented_segments"):  # v15 B7
-        betas = chained_momentum(betas, merged, prices, corrections["windows"])
+        same = bool(event.get("chain_same_bar_rules"))
+        betas = chained_momentum(betas, merged, prices, corrections["windows"], trades=trades if same and options.get("signal_b3_trades") else None,
+                                 occurrence=same)
     if event is not None:
         betas = betas.with_columns((pl.col("mom_adjustment").is_not_null() | (pl.col("beta_months_replaced").fill_null(0) > 0)
                                     | (pl.col("beta_months_excluded").fill_null(0) > 0)).alias("signal_adjusted"))

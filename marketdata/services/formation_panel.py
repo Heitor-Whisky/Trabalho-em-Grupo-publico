@@ -36,6 +36,7 @@ from marketdata.services.b3_total_return import fill_calendar
 from marketdata.services.liquidity import year_before
 from marketdata.utils.code_identity import code_identity
 from marketdata.utils.config_files import load_config_file
+from marketdata.utils.dates import calendar_quarter_end, calendar_quarter_ends
 from marketdata.utils.files import begin_output, compute_file_sha256, publish_output
 
 KEY = ["company_id", "formation_date"]
@@ -65,21 +66,11 @@ SUSPENDED_STATUS = "suspended_by_review"
 REASONS = ["on_selected", "pn_fallback", "unit_fallback", "below_threshold", "history_incomplete", "no_yahoo_series", "no_listed_candidate"]
 
 
-def quarter_end(day, offset=0):
-    """Last day of the calendar quarter containing ``day``, shifted by ``offset`` quarters."""
-    index = day.year * 4 + (day.month - 1) // 3 + offset
-    year, quarter = divmod(index, 4)
-    month = quarter * 3 + 3
-    first_next = date(year + (month == 12), month % 12 + 1, 1)
-    return first_next - timedelta(days=1)
+quarter_end = calendar_quarter_end  # v15.5: one implementation in marketdata.utils.dates
 
 
 def formation_dates(start, end):
-    dates, day = [], quarter_end(start)
-    while day <= end:
-        dates.append(day)
-        day = quarter_end(day, 1)
-    return dates
+    return calendar_quarter_ends(start, end)
 
 
 def select_statements(panel, dates, maximum_age_days):

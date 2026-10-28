@@ -341,8 +341,8 @@ def test_preparation_v11_1_keys_row_flags_gretl_na_and_overlap_split(formation):
     lineage.with_columns(pl.when(hit).then(pl.lit("2030-01-01")).otherwise(pl.col("result_available_from")).alias("result_available_from")).write_parquet(
         formation / "lineage_v11_1.parquet")
     cfg["inputs"]["lineage"] = "lineage_v11_1.parquet"
-    cfg["gretl_export"] = dict(cfg["gretl_export"], inadmissible_originals_as_na=True,
-                               columns=dict(cfg["gretl_export"]["columns"], revenue_growth_pct="growth", cash_assets_pct="cash"))
+    cfg["gretl_export"] = dict(cfg["gretl_export"], inadmissible_originals_as_na=True, source_columns_as_na={"cash": "cash_assets_pct"},
+                               columns=dict(cfg["gretl_export"]["columns"], revenue_growth_pct="growth", cash_assets_pct="cash", cash="cash_raw"))
     config.write_text(json.dumps(cfg, ensure_ascii=False), encoding="utf8")
     result = estimation_preparation.execute(config)
     out = tables(formation / "base_v11_1")
@@ -361,6 +361,11 @@ def test_preparation_v11_1_keys_row_flags_gretl_na_and_overlap_split(formation):
         total += bad.sum()
         assert g.filter(bad)[alias].null_count() == bad.sum()
         assert g.filter(~bad)[alias].equals(base.filter(~bad)[name].alias(alias))
+    # v15.5 source_columns_as_na: the raw cash next to cash_assets_pct is NA in Gretl where cash_assets_pct is not known at the signal.
+    unknown = base["cash"].is_not_null() & ~base["cash_assets_pct_known_at_signal"]
+    assert unknown.sum() >= 1 and g.filter(unknown)["cash_raw"].null_count() == unknown.sum()
+    assert g.filter(~unknown)["cash_raw"].equals(base.filter(~unknown)["cash"].alias("cash_raw"))
+    total += unknown.sum()
     assert total > 0 and sum(result["summary"]["gretl_inadmissible_originals_na"].values()) == total
     # Overlaps: entry on the previous exit day is a shared endpoint, not a strict overlap; the old count is their sum.
     o = out["sobreposicoes"]

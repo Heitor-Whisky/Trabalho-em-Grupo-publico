@@ -17,7 +17,13 @@ Base (folder of prepare-estimation, with config_used.json):
   quantity of the documental capitalization read in thousands, or 100 times off (the 8 rows of the v15.2 audit). A break does not say
   which side is wrong, so it is an alert with the pairs in a table, never a row mark;
 - fontes_retorno: how many returns are confirmed by a second source (column return_cross_check) and, optionally, by the daily
-  returns of the Fama-French project (third source).
+  returns of the Fama-French project (third source);
+- disponibilidade_regressoras (falha; v15.5): no winsorized regressor value used for estimation with ``<name>_available_from`` after the
+  signal date (the inadmissible ones are NA in the winsorized copy);
+- meses_do_beta (falha; v15.5): ``beta_months`` at most ``BETA_MAX_MONTHS`` (a month counted twice in a succession splice, the ELPL3
+  2017-12-31 case of the review of 28/10/2026);
+- winsorizacao_nos_limites (falha; v15.5): every ``<variable>_winsor`` (and ``_winsor_w25``) inside the bounds of its date in
+  limites_winsorizacao(.parquet, _w25.parquet).
 Panel (folder of release-panel):
 - chaves_painel: one row per company and reference date;
 - escala_suspeita: total assets more than ``SCALE_RATIO`` times above or below the company's median (the about 1000x errors of
@@ -42,6 +48,7 @@ from marketdata.utils.dates import date_expr
 OK, ALERT, FAIL = "ok", "alerta", "falha"
 SCALE_RATIO = 200.0
 MV_SCALE_TOL, MV_SCALE_MIN_POWER = 0.2, 2
+BETA_MAX_MONTHS = 60
 SUFFIXES = ("_available_from", "_known_at_signal", "_cutoff_mark", "_routes", "_mixed_scope", "_components_consistent", "_admissible")
 PREFIXES = ("source_entry_", "source_exit_")
 SINGLE_SOURCE = ("somente_b3", "somente_yahoo", "sem_comparacao_b3_quebra")
@@ -270,7 +277,46 @@ def base_checks(folder: Path, panel: Optional[pl.DataFrame] = None, ff3_daily: O
     out.append(check)
     if table is not None:
         tables["fontes_retorno_ff3"] = table
+    out.extend(availability_beta_and_bounds(folder, base, cfg))
     return out, tables
+
+
+def availability_beta_and_bounds(folder: Path, base: pd.DataFrame, cfg: dict) -> list:
+    """The v15.5 checks: regressors available at the signal, beta months within the maximum, winsorized copies within their bounds."""
+    out = []
+    signal = _date(base.signal_date)
+    late = {}
+    for f in cfg.get("features", []):
+        n, w = f["name"] + "_available_from", f["name"] + "_winsor"
+        if n in base and w in base:
+            bad = int((pd.to_numeric(base[w], errors="coerce").notna() & (_date(base[n]) > signal)).sum())
+            if bad:
+                late[f["name"]] = bad
+    out.append(_check("disponibilidade_regressoras", FAIL if late else OK,
+                      "Nenhuma regressora winsorizada usada na estimação com disponibilidade depois da data do sinal", linhas_por_regressora=late))
+    if "beta_months" in base:
+        over = base.loc[pd.to_numeric(base.beta_months, errors="coerce").gt(BETA_MAX_MONTHS)]
+        ids = over["estimation_id"].tolist() if "estimation_id" in over else []
+        out.append(_check("meses_do_beta", FAIL if len(over) else OK, f"Beta estimado com no máximo {BETA_MAX_MONTHS} meses (nenhum mês contado duas vezes)",
+                          linhas=ids[:20], quantidade=len(over)))
+    outside = {}
+    for name, suffix in (("limites_winsorizacao.parquet", "_winsor"), ("limites_winsorizacao_w25.parquet", "_winsor_w25")):
+        path = folder / name
+        if not path.exists():
+            continue
+        limits = pd.read_parquet(path).assign(signal_date=lambda x: _date(x.signal_date))
+        for variable, g in limits.groupby("variable"):
+            column = variable + suffix
+            if column not in base:
+                continue
+            b = pd.DataFrame({"signal_date": signal, "v": pd.to_numeric(base[column], errors="coerce")}).merge(
+                g[["signal_date", "lower", "upper"]], on="signal_date", how="left")
+            tol = 1e-9 * (1 + b.v.abs())
+            bad = int((b.v.notna() & (b.lower.notna() & (b.v < b.lower - tol) | b.upper.notna() & (b.v > b.upper + tol))).sum())
+            if bad:
+                outside[column] = bad
+    out.append(_check("winsorizacao_nos_limites", FAIL if outside else OK, "Toda cópia winsorizada dentro dos limites da sua data", fora_dos_limites=outside))
+    return out
 
 
 def panel_checks(folder: Path, accounts: Optional[Path] = None, controls: Optional[Path] = None, gaps: Optional[Path] = None) -> tuple[list, dict, pl.DataFrame]:

@@ -60,6 +60,13 @@ Optional keys of v11.4 (data-quality marks; the main sample does not change), ab
 Optional key of v15.2, absent by default: dictionary_overrides ({variable: {field: text}}) replaces fields (definition, formula,
 unit, limitation) of a dictionary entry already defined, by the program or the configuration, instead of adding a second entry for
 the same variable; an override of an undefined variable or field fails.
+Optional key of v15.5, absent by default: collinearity_sets ({set: [columns]}): colinearidade.csv with one VIF table per regressor
+set, on the rows complete in that set, in levels, within the date and within the company (without it, the VIFs of every estimation
+column after the dependent, the dependents of the alternative returns included).
+Optional key of v15.5, absent by default: features[].inconsistent_flags (list of panel boolean columns): a finite value of the
+regressor is marked not consistent with its components where any of these columns is true (revenue_growth_pct with
+revenue_growth_period_irregular: a growth over periods of different lengths). As for any inconsistency, the value leaves the
+complete_* sets that use the regressor and, with winsorization.na_inadmissible, its winsorized copy is NA.
 
 Optional key of v12.1, absent by default: maturity_predecessors (list of {company_id, predecessor}): with maturity_basis
 formation_eligible (other maturity rules ignore it), a successor's row also counts its predecessor issuer's earlier formation-eligible dates (issuer identity, D1);
@@ -75,7 +82,9 @@ minimum counted in the main sample and cut to the common one, and counted inside
 Optional keys of the v11.1 review, absent by default: inputs.row_flags (boolean marks per row, e.g.
 documented accounting hypotheses, for scenario_flags; never exclude by themselves),
 gretl_export.inadmissible_originals_as_na (inadmissible original regressor values exported as NA to
-Gretl; base_principal keeps them with the admissibility mark) and overlap_report = "split" (shared
+Gretl; base_principal keeps them with the admissibility mark; v15.5 gretl_export.source_columns_as_na, {raw column: regressor},
+does the same for a raw source column exported next to a regressor, where the regressor is not known at the signal) and
+overlap_report = "split" (shared
 endpoints apart from strict overlaps of the return windows).
 """
 from pathlib import Path
@@ -90,7 +99,7 @@ from marketdata.services import quality_flags as qf
 from marketdata.services.research_preparation import table
 from marketdata.utils.code_identity import code_signature
 from marketdata.utils.config_files import load_config_file
-from marketdata.utils.files import begin_output, compute_file_sha256, publish_output
+from marketdata.utils.files import begin_output, compute_file_sha256, compute_text_sha256, publish_output
 
 KEY = ['company_id', 'reference_date']
 LABELS = {
@@ -485,6 +494,9 @@ def prepare_frame(panel, metadata, cfg):
             # Missing operands stay missing, never interpreted as a disagreement or zero.
             present=_finite(d[rule['target']])&_finite(expected)
             bad |= present&~np.isclose(d[rule['target']],expected,rtol=rule.get('rtol',1e-10),atol=rule.get('atol',1e-10),equal_nan=False)
+        for flag in f.get('inconsistent_flags',[]):  # v15.5: alert columns that make the value inconsistent (revenue_growth_period_irregular)
+            if flag not in d:raise ValueError(f'features.{name}.inconsistent_flags: coluna {flag} ausente no painel')
+            bad |= _finite(d[name])&d[flag].eq(True)
         d[name+'_components_consistent']=~bad
         if f.get('required',True):
             missing |= absent;late |= ~known;mixed |= d[name+'_mixed_scope'];inconsistent |= bad
@@ -669,7 +681,20 @@ def sample_gaps(audit,sample):
     return pd.DataFrame(rows,columns=['company_id','signal_period_id','signal_period','reason','reference_date','feature_internal_gap_causes'])
 
 
-def descriptive_tables(sample,features,names=None):
+def _vifs(x,xs,label,n,extra=None):
+    out=[]
+    for v in xs:
+        y=x[v].to_numpy();others=x[[k for k in xs if k!=v]].to_numpy()
+        design=np.column_stack([np.ones(len(x)),others]);beta=np.linalg.lstsq(design,y,rcond=None)[0]
+        sst=float(((y-y.mean())**2).sum());sse=float(((y-design@beta)**2).sum())
+        out.append(dict(variable=v,transformation=label,vif=sst/sse if sst>0 and sse>1e-20 else None,n=n,**(extra or {})))
+    return out
+
+
+def descriptive_tables(sample,features,names=None,collinearity_sets=None):
+    """Descriptive statistics, correlations, within-company variation and variance inflation factors. ``collinearity_sets`` (v15.5,
+    {set: [columns]}): one VIF table per regressor set, on the rows complete in that set (complete_<set> when present), with a ``set``
+    column; without it, the VIFs of every column after the first in ``names`` on their complete cases (dependents included, as before)."""
     names=names or ['return_future_pct']+[f['name'] for f in features]
     stats=sample[names].describe(percentiles=[.01,.05,.5,.95,.99]).T.reset_index(names='variable')
     corr=sample[names].corr().rename_axis('variable').reset_index()
@@ -678,16 +703,16 @@ def descriptive_tables(sample,features,names=None):
         by=sample.groupby('company_id')[name].agg(['count','std','nunique'])
         within.append(dict(variable=name,companies=len(by),single_observation_companies=int(by['count'].eq(1).sum()),
           no_within_variation_companies=int((by['count'].gt(1)&by['nunique'].le(1)).sum())))
-    xs=names[1:]
-    # Optional features may be missing; collinearity uses complete cases (n is reported).
-    complete=sample.dropna(subset=xs)
-    for label,x in [('levels',complete[xs]),('demeaned_company',complete[xs]-complete.groupby('company_id')[xs].transform('mean'))]:
-        for v in xs:
-            y=x[v].to_numpy();others=x[[k for k in xs if k!=v]].to_numpy()
-            design=np.column_stack([np.ones(len(x)),others]);beta=np.linalg.lstsq(design,y,rcond=None)[0]
-            sst=float(((y-y.mean())**2).sum());sse=float(((y-design@beta)**2).sum())
-            vif=sst/sse if sst>0 and sse>1e-20 else None
-            vifs.append(dict(variable=v,transformation=label,vif=vif,n=len(x)))
+    groups=collinearity_sets.items() if collinearity_sets else [(None,names[1:])]
+    for group,xs in groups:
+        # Optional features may be missing; collinearity uses complete cases (n is reported).
+        rows=sample['complete_'+group].astype(bool) if group and 'complete_'+group in sample else pd.Series(True,index=sample.index)
+        complete=sample.loc[rows].dropna(subset=xs)
+        demean=lambda by:complete[xs]-complete.groupby(by)[xs].transform('mean')
+        # the table of earlier versions keeps its two transformations; the sets add the within-date one
+        steps=[('levels',complete[xs])]+([('demeaned_date',demean('signal_date'))] if group else [])+[('demeaned_company',demean('company_id'))]
+        for label,x in steps:
+            vifs+=_vifs(x,xs,label,len(x),dict(set=group) if group else None)
     return stats,corr,pd.DataFrame(within),pd.DataFrame(vifs)
 
 
@@ -1178,7 +1203,7 @@ def execute(config_path):
     inputs={k:([resolve(x) for x in v] if isinstance(v,list) else resolve(v)) for k,v in cfg['inputs'].items()}
     files=[p for v in inputs.values() for p in (v if isinstance(v,list) else [v])]
     hashes={str(p):compute_file_sha256(p) for p in files}
-    code_hash=code_signature('marketdata.services.estimation_preparation');config_hash=compute_file_sha256(config_path)  # import closure, not only this file
+    code_hash=code_signature('marketdata.services.estimation_preparation');config_hash=compute_text_sha256(config_path)  # import closure, not only this file; v15.5: config hash with LF line endings
     signature=hashlib.sha256(json.dumps(dict(cfg=cfg,inputs=hashes,code=code_hash),sort_keys=True).encode()).hexdigest()
     out=resolve(cfg['output']);manifest=out/'manifest.json'
     if manifest.exists():
@@ -1354,6 +1379,12 @@ def execute(config_path):
                 if f['name'] in aliases and f['name']+'_admissible' in sample:
                     bad=~sample[f['name']+'_admissible'].eq(True)&sample[f['name']].notna()
                     g.loc[bad.to_numpy(),aliases[f['name']]]=np.nan;gretl_na[f['name']]=int(bad.sum())
+        for column,feature in (cfg['gretl_export'].get('source_columns_as_na') or {}).items():
+            # v15.5: a raw source column exported next to a regressor is NA in Gretl where that regressor is not known at the signal
+            if column not in aliases or feature+'_known_at_signal' not in sample:
+                raise ValueError(f'gretl_export.source_columns_as_na: {column} fora do Gretl ou {feature} sem _known_at_signal')
+            bad=~sample[feature+'_known_at_signal'].eq(True)&sample[column].notna()
+            g.loc[bad.to_numpy(),aliases[column]]=np.nan;gretl_na[column]=int(bad.sum())
         if cfg['gretl_export'].get('booleans_as_integers'):  # Gretl codes text booleans as 1/2; export 0/1
             for c in g.columns:
                 if g[c].dtype==bool:g[c]=g[c].astype('int64')
@@ -1385,7 +1416,7 @@ def execute(config_path):
         coverage.append(dict(variable=f['source'],observations=len(audit),available=int(_finite(audit[f['name']]).sum()),known_and_present=int((_finite(audit[f['name']])&audit[f['name']+'_known_at_signal']).sum()),selected=int(_finite(sample[f['name']]).sum())))
     save('cobertura_variaveis',pd.DataFrame(coverage))
     save('descritivas_originais',descriptive_tables(sample,cfg['features'])[0])
-    for name,df in zip(['descritivas','correlacoes','variacao_interna','colinearidade'],descriptive_tables(sample,cfg['features'],cfg.get('estimation_columns'))):save(name,df)
+    for name,df in zip(['descritivas','correlacoes','variacao_interna','colinearidade'],descriptive_tables(sample,cfg['features'],cfg.get('estimation_columns'),cfg.get('collinearity_sets'))):save(name,df)
     for label in alternatives:
         if cfg.get('estimation_columns'):
             alt_cols=[c+'_'+label if c.endswith('_winsor') else c for c in cfg['estimation_columns']]
@@ -1523,8 +1554,8 @@ def execute(config_path):
             raise ValueError('Portão de qualidade falhou: '+', '.join(g['falhas']))
     for p,hsh in hashes.items():
         if compute_file_sha256(Path(p))!=hsh:raise ValueError('Protected input changed: '+p)
-    if compute_file_sha256(config_path)!=config_hash or code_signature('marketdata.services.estimation_preparation',)!=code_hash:raise ValueError('Configuration or code changed during preparation')
-    result=dict(signature=signature,inputs=hashes,configuration_sha256=config_hash,code_sha256=code_hash,summary=summary,
+    if compute_text_sha256(config_path)!=config_hash or code_signature('marketdata.services.estimation_preparation',)!=code_hash:raise ValueError('Configuration or code changed during preparation')
+    result=dict(signature=signature,inputs=hashes,configuration_sha256=config_hash,configuration_sha256_line_endings='lf',code_sha256=code_hash,summary=summary,
                 outputs={p.relative_to(out).as_posix():compute_file_sha256(p) for p in sorted(out.rglob('*')) if p.is_file() and p!=manifest})
     if gate_result is not None:result['quality_gate']=gate_result
     manifest.write_text(json.dumps(result,ensure_ascii=False,indent=2,default=str),'utf8');publish_output(out,final);return result

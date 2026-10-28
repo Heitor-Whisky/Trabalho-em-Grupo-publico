@@ -128,3 +128,19 @@ def test_documented_columns_follow_the_suffix_rules():
     variables = {"roa_pct", "assets"}
     assert documented("roa_pct_known_at_signal", variables) and documented("roa_pct_winsor_w25", variables) and documented("source_entry_snapshot", variables)
     assert not documented("roa_pct_known_at_signal", {"assets"}) and not documented("other", variables)
+
+
+def test_availability_beta_months_and_winsor_bounds(tmp_path):
+    """v15.5 checks: a used regressor available after the signal, a beta over the maximum months, a winsorized copy outside its bounds."""
+    from marketdata.validation.research_gate import BETA_MAX_MONTHS, availability_beta_and_bounds
+    base = pd.DataFrame({"estimation_id": ["A|2020Q2", "B|2020Q2"], "signal_date": ["2020-06-30"] * 2,
+                         "roa_pct_available_from": ["2020-05-15", "2020-05-20"], "roa_pct_winsor": [1.0, 2.0], "beta_months": [60, 48]})
+    pd.DataFrame({"variable": ["roa_pct"], "signal_date": ["2020-06-30"], "lower": [0.0], "upper": [3.0]}).to_parquet(tmp_path / "limites_winsorizacao.parquet")
+    cfg = {"features": [{"name": "roa_pct", "source": "roa_ttm"}]}
+    situation = lambda b: {c["checagem"]: c["situacao"] for c in availability_beta_and_bounds(tmp_path, b, cfg)}
+    assert set(situation(base).values()) == {OK}
+    late = base.assign(roa_pct_available_from=["2020-05-15", "2020-07-02"])
+    assert situation(late)["disponibilidade_regressoras"] == FAIL
+    assert situation(late.assign(roa_pct_winsor=[1.0, np.nan]))["disponibilidade_regressoras"] == OK  # inadmissible: NA, not used
+    assert situation(base.assign(beta_months=[BETA_MAX_MONTHS + 1, 48]))["meses_do_beta"] == FAIL
+    assert situation(base.assign(roa_pct_winsor=[1.0, 3.5]))["winsorizacao_nos_limites"] == FAIL

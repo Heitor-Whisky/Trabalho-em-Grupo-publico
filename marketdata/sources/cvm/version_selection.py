@@ -20,24 +20,17 @@ from datetime import date
 
 import polars as pl
 
+from marketdata.utils.dates import calendar_quarter_ends
+
 KEY = ["company_id", "document_type", "reference_date"]
 RELATIVE, UNITS = 0.005, 4  # the v12 tolerance: 0.5% or 4 units of the document's scale
 
 
 def formation_calendar(start: str, end: str) -> list[str]:
-    """Quarter ends from start to end (ISO dates), the formation dates of the study."""
-    s, e = date.fromisoformat(start), date.fromisoformat(end)
-    out, y, m = [], s.year, s.month
-    while True:
-        last = date(y + (m == 12), m % 12 + 1, 1).toordinal() - 1
-        d = date.fromordinal(last)
-        if d > e:
-            return out
-        if d >= s:
-            out.append(d.isoformat())
-        m += 3
-        if m > 12:
-            m, y = m - 12, y + 1
+    """Quarter ends from start to end (ISO dates), the formation dates of the study. v15.5: aligned to the calendar quarter (a
+    start inside a quarter used to give the month ends 3 months apart from it, such as January, April...); the same dates as
+    formation_panel.formation_dates."""
+    return [d.isoformat() for d in calendar_quarter_ends(date.fromisoformat(start), date.fromisoformat(end))]
 
 
 def _first_formation(filing: str, calendar: list[str]):

@@ -561,30 +561,28 @@ class KnowledgeQuarters:
                 self.cache[key] = result
                 return result
             return Cell(reasons={"non_calendar_or_irregular_period"})
-        if mapping["kind"] == "stock":
-            result = self.reported(mapping, None, end)
+        # flows only: a stock returned above
+        start, fiscal = quarter_start(end), f"{d.year}-01-01"
+        direct = self.reported(mapping, start, end)
+        if d.month == 3:
+            result = direct
         else:
-            start, fiscal = quarter_start(end), f"{d.year}-01-01"
-            direct = self.reported(mapping, start, end)
-            if d.month == 3:
-                result = direct
-            else:
-                current = self.reported(mapping, fiscal, end)
-                previous = self.reported(mapping, fiscal, quarter_end(end, -1))
-                derived = combine([current, previous], [1, -1], "annual_minus_nine_months" if d.month == 12 else "compatible_ytd_difference")
-                derived.calculation.update(window_start=start, window_end=end)
-                derived = self.check_basis(mapping, [current, previous], derived)
-                result = self.resolve_quarter(direct, current, previous, derived)
-            # A fiscal year can start outside January while still publishing
-            # accumulations whose difference is an exact calendar quarter. The
-            # fallback is allowed only when the January *current* operand is
-            # genuinely absent; it never bypasses a restricted report or a
-            # conflicting January route.
-            absent = {'account_period_not_available_at_cutoff', 'documented_window_not_reported'}
-            january_current = direct if d.month == 3 else current
-            if (result.value is None and not direct.origins and direct.reasons <= absent
-                    and not january_current.origins and january_current.reasons <= absent):
-                result = self.fiscal_quarter_difference(mapping, end, result)
+            current = self.reported(mapping, fiscal, end)
+            previous = self.reported(mapping, fiscal, quarter_end(end, -1))
+            derived = combine([current, previous], [1, -1], "annual_minus_nine_months" if d.month == 12 else "compatible_ytd_difference")
+            derived.calculation.update(window_start=start, window_end=end)
+            derived = self.check_basis(mapping, [current, previous], derived)
+            result = self.resolve_quarter(direct, current, previous, derived)
+        # A fiscal year can start outside January while still publishing
+        # accumulations whose difference is an exact calendar quarter. The
+        # fallback is allowed only when the January *current* operand is
+        # genuinely absent; it never bypasses a restricted report or a
+        # conflicting January route.
+        absent = {'account_period_not_available_at_cutoff', 'documented_window_not_reported'}
+        january_current = direct if d.month == 3 else current
+        if (result.value is None and not direct.origins and direct.reasons <= absent
+                and not january_current.origins and january_current.reasons <= absent):
+            result = self.fiscal_quarter_difference(mapping, end, result)
         if (mapping['kind']=='flow' and direct.calculation.get('excluded_source_placeholders')
                 and result.calculation is not direct.calculation):
             result.calculation['unselected_direct_placeholder_evidence']=direct.calculation

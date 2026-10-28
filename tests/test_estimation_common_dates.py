@@ -55,6 +55,24 @@ def test_common_dates_keep_a_statement_serving_two_dates_and_use_formation_as_si
     assert "endpoints_observed" in audit and "b3_both_endpoints" not in audit
 
 
+def test_inconsistent_flags_take_the_value_out_of_the_sets_that_use_it():
+    """v15.5 features[].inconsistent_flags (revenue_growth_period_irregular): the flagged finite value is not consistent, so the row leaves
+    the sets with the regressor but stays in the sample and in the sets without it."""
+    d, m = rows_and_metadata()
+    _, before, _ = prepare_frame(d, m, config())
+    hit = before.index[before.complete_ampliado.astype(bool)][0]
+    key = tuple(before.loc[hit, ["company_id", "formation_date"]])
+    d["periodo_irregular"] = False
+    d.loc[(d.company_id == key[0]) & (pd.to_datetime(d.formation_date) == pd.Timestamp(key[1])), "periodo_irregular"] = True
+    features = [dict(f, inconsistent_flags=["periodo_irregular"]) if f["name"] == "extra_pct" else f for f in config()["features"]]
+    _, after, _ = prepare_frame(d, m, config(features=features))
+    row = after[(after.company_id == key[0]) & (after.formation_date == key[1])].iloc[0]
+    assert len(after) == len(before) and row.complete_basico and not row.complete_ampliado and not row.extra_pct_components_consistent
+    assert after.complete_ampliado.sum() == before.complete_ampliado.sum() - 1
+    with pytest.raises(ValueError, match="inconsistent_flags"):
+        prepare_frame(d.drop(columns="periodo_irregular"), m, config(features=features))
+
+
 def test_duplicate_observation_key_fails_but_duplicate_reference_is_allowed():
     d, m = rows_and_metadata()
     with pytest.raises(ValueError, match="Duplicate company"):

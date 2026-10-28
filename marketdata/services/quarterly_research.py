@@ -197,7 +197,7 @@ class QuarterlyResearch:
         self.signature = hashlib.sha256(json.dumps({"inputs": inputs, "code": self.code}, sort_keys=True).encode()).hexdigest()
         self.state.update(signature=self.signature, inputs=inputs, code=self.code, config=self.cfg,
                           dictionary=self.dictionary["version"], created_at=self.state.get("created_at", datetime.now(timezone.utc).isoformat()))
-        cachekey = hashlib.sha256(json.dumps({"inputs": inputs, "code": self.code}, sort_keys=True).encode()).hexdigest()
+        cachekey = self.signature  # the same hash of inputs and code
         cache = self.root / "candidate_accounts.parquet"
         docs_path = self.root / "documents.parquet"
         if self.state.get("cachekey") != cachekey or not cache.exists() or not docs_path.exists() or self.state.get("cache_hash") != compute_file_sha256(cache) or self.state.get("documents_hash") != compute_file_sha256(docs_path):

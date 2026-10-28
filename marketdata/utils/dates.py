@@ -1,6 +1,6 @@
 """Date parsing and quarterly logic utilities."""
 
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from typing import Optional, Union
 
 
@@ -71,6 +71,25 @@ def quarter_end_date(year: int, quarter: int) -> date:
         return date(year, 9, 30)
     else:
         return date(year, 12, 31)
+
+
+def calendar_quarter_end(day: date, offset: int = 0) -> date:
+    """Last day of the calendar quarter containing ``day``, shifted by ``offset`` quarters (v15.5: the one implementation of the
+    formation dates, used by formation_panel and version_selection). Not the same as knowledge_quarters.quarter_end, which shifts a
+    month end by 3·offset months and so also serves fiscal years that do not end in December."""
+    index = day.year * 4 + (day.month - 1) // 3 + offset
+    year, quarter = divmod(index, 4)
+    month = quarter * 3 + 3
+    return date(year + (month == 12), month % 12 + 1, 1) - timedelta(days=1)
+
+
+def calendar_quarter_ends(start: date, end: date) -> list[date]:
+    """Calendar quarter ends from the one containing ``start`` up to ``end`` (inclusive)."""
+    out, day = [], calendar_quarter_end(start)
+    while day <= end:
+        out.append(day)
+        day = calendar_quarter_end(day, 1)
+    return out
 
 
 def date_expr(name: str, dtype) -> "pl.Expr":
