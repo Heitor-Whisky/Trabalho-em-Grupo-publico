@@ -1,0 +1,16 @@
+{
+ "iguais": {
+  "selecao_v16.parquet": true,
+  "companies_reference_v16.parquet": true,
+  "janelas_ticker_v16.csv": true
+ },
+ "colunas_alteradas": [],
+ "linhas_alteradas": [],
+ "review_reason_rumo": "v16 (pesquisador, 28/10/2026): Rumo Logística, antecessora da Rumo S.A.; DFP 2013-2015 e ITR 2014-2016 próprios; RUMO3 de 01/04/2015 a 10/03/2017 (último pregão do ISIN). Limite: registro cancelado na CVM em 19/12/2016 (elisão por incorporação), antes do último pregão. Conversão RUMO3 -> RAIL3 de 1 para 1 documentada no IPE da CVM (Fase 4, sucessao_rumo3_rail3.json): emenda só nos betas da Rumo S.A. (signal_previous_selection_predecessors), não nas janelas de liquidez",
+ "sha256": {
+  "selecao_v16.parquet": "24f9395379d966676db809a27043d8e6599745007a34cb6e904078ae53e47777",
+  "companies_reference_v16.parquet": "a4a25a49ccfbab3ec258b701599eb05857cac55cd6e5d466a91aca359f439445",
+  "janelas_ticker_v16.csv": "4ab919982d6b6ef367732284a04a9f1d70b5f98b4f6e5a9d517420c1f9a58db6",
+  "universo_v16.parquet": "7f274b13e680af12c3b56baee69adee7b34dd7409a00a3a13820bec247eeeb7a"
+ }
+}

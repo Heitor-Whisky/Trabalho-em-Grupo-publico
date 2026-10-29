@@ -1,11 +1,37 @@
 # Pendências e decisões abertas
 
-Lista vigente do que falta depois da v15.5, entregue em 28/10/2026 (painel da v15.1, formação v15.5 refeita com o código
-corrigido). Cada item sai daqui quando é resolvido; o
-registro do que foi feito fica nos commits e nos LEIA_ME das entregas. A entrega vigente é a
-[v15.5](../../ENTREGA_FINAL/ATUAL/LEIA_ME.md).
+Lista vigente do que falta depois da v16, entregue em 29/10/2026 (painel contábil v16 com a Rumo Logística e as correções do motor;
+formação, base e estimação refeitas). Cada item sai daqui quando é resolvido; o registro do que foi feito fica nos commits e nos
+LEIA_ME das entregas. A entrega vigente é a [v16](../../ENTREGA_FINAL/ATUAL/LEIA_ME.md).
 
-## 0e. Feito no plano da v16, sem mudar valores (28/10/2026)
+## 0f. Feito na v16 (Fase 5, 29/10/2026)
+
+- **Rodada contábil inteira refeita**, com:
+  - a Rumo Logística;
+  - as correções 1, 3, 4 e 7 do motor;
+  - a decisão 1 (crescimento pelo comparativo individual: TIM S.A. 2021 e Unicasa 2T13).
+
+  Comparador v16 × v15.1: nenhuma célula sem causa. O PIT tem 1.348 células alteradas, de 31 companhias, e o reapresentado, 1.950, de 29.
+- **Achado dos comparativos zerados da primeira consolidação:** 85 documentos de 29 companhias. Entram no catálogo v7 em dois blocos:
+  - conferido no PDF: 1.575 regras;
+  - mecânico: 12.683 regras.
+
+  A política de escopo v16 tem 17 entradas novas, das quais 11 mecânicas.
+- **Formação e base:**
+  - **Correção 5:** betas com antecessora de outra companhia, em 59 linhas da base (Ambev, IMC, AES Tietê e Rumo S.A.). Ambev e IMC entram no mercado.
+  - **Correções de valor:** Padtec 2016-12 e RJ Capital 2013-03 ficam NA.
+- **Base v16:** 11.762 linhas e 352 companhias.
+  - Entram as 4 linhas da Rumo e saem 4 linhas do bloco mecânico: Raia Drogasil 2012 (×3) e Mater Dei 2022-06.
+  - Ampliado: 11.495 linhas. Mercado: 9.505.
+- **Estimação pelo módulo:** com o bootstrap selvagem também nos efeitos fixos. A especificação principal é a da v15.5: 8 de 38 coeficientes em painel significativos com o t duplo.
+- **Planilha e cadeia:**
+  - planilha v16;
+  - Excel do painel v16;
+  - cadeia de 26 passos (`data/audits/didatico_v16_20261028/cadeia_v16.json`);
+  - selo.
+- **Gerador da planilha:** o fim do NEFIN voltou a ser lido do dicionário. Na planilha v15.5, preservada, a aba Resultados mostra "None" no lugar de 08/09/2026, e a aba Limitações diz "Fim do NEFIN não encontrado".
+
+## 0e. Feito no plano da v16 antes da rodada, sem mudar valores (28/10/2026)
 
 - **Fase 1:** conferências antigas classificadas (ver §4).
 - **Fase 2, higiene da formação:**
@@ -131,6 +157,11 @@ registro do que foi feito fica nos commits e nos LEIA_ME das entregas. A entrega
 
 ## 3. Decisões abertas do pesquisador
 
+- **Bloco mecânico dos comparativos zerados (v16).** São as regras `MECHANICAL_ZERO_COMPARATIVE_*` e as 11 entradas mecânicas da política de escopo, aplicadas sem leitura do PDF.
+  - **Na base, elas tornam valores NA, não os corrigem.** Saem do básico 4 linhas (Raia Drogasil 2012-06 a 2012-12 e Mater Dei 2022-06). Saem do ampliado e do mercado 3 linhas (Sabesp 2024-06 e 2024-09 e TIM 2023-06).
+  - **Os valores antigos estavam errados.** Exemplo: o FCO TTM do Sabesp no 1T24 ficava cerca de 7% acima, e no 2T24 cerca de 23%.
+  - **Recusar o bloco exige outra rodada contábil**, de cerca de 3 horas, e uma v16.1. Evidência em `data/audits/v16_20261028/comparacao_v16_v15_1.json` (causa `comparativo_zerado_mecanico`).
+
 - **B5, rota acumulada do documento corrente** (`route_disagreement_action`): ficou desligada na v15 e volta a ser decisão do
   pesquisador. Ele aprovou uma variante restrita (só preencher lacunas e só com o comparativo do ano anterior igual ao publicado),
   com a condição de os valores baterem com o reapresentado. No piloto, todas as 151 células passam na guarda, e mesmo assim a rota
@@ -154,42 +185,31 @@ Fechados, sem pendência:
 - Desempenho do motor: a trilha por referência já entrou. Integrar sem o arquivo longo e usar grupos de linhas maiores são
   otimizações opcionais, sem efeito nos valores.
 
-Correções agendadas para a Fase 5, cada uma atrás de chave nova:
-- Motor contábil:
-  - invariância do DFC pelo escopo efetivo (4 escopos individuais herdados, 19 células);
-  - método do DFC na rota dos trimestres aceitos (RJ Capital 03/2013);
-  - janela substituída por documento de versão maior (JBS 2016-03-31, 2 células de capex);
-  - comparativos do ITR 2026 da TIM na política de escopo, depois de ler o PDF.
-  - Com elas, o comparador v16 × v15.1 passa a ter uma lista fechada de mudanças admitidas.
-- Formação e base:
-  - betas com antecessora de outra companhia (ABEV3, MEAL3, TIET; 19 linhas);
-  - BrasilAgro em 03/2023: retirada (revisão da Fase 5). O ITR v2 reapresentou o comparativo, e a base do FY22 só ficou provada
-    com a DFP v2 em 15/05/2023, então a data do motor está certa.
-
-Decisões do pesquisador (28/10/2026, aprovadas como recomendado):
-- crescimento pelo comparativo individual quando o consolidado vem zero e o acumulado corrente é igual nos dois escopos
-  (TIM S.A. 2021 e Unicasa 06/2013, 4 linhas): entra na Fase 5, atrás de chave nova;
-- giro da Padtec 2016-12 como NA (1 linha): entra na Fase 5;
+Executados na v16 (29/10/2026), cada um atrás de chave nova ou como dado curado (ver §0f e o LEIA_ME da base v16):
+- invariância do DFC pelo escopo efetivo, janela substituída da JBS e ITR 2026 da TIM;
+- método do DFC da RJ Capital 03/2013: entrou como correção de valor da base (NA), não no motor;
+- betas com antecessora de outra companhia (ABEV3, MEAL3, TIET e o par RAIL3 ← RUMO3): 59 linhas da base;
+- crescimento pelo comparativo individual (TIM S.A. 2021 e Unicasa 2T13) e giro da Padtec 2016-12 como NA;
+- Rumo Logística (CVM 23450), com a emenda RUMO3 → RAIL3 documentada no IPE, os alertas de comparabilidade pelo espelho do EVT023,
+  `new_v16` no painel e na base e a amostra `sem_novas_v16`;
+- BrasilAgro em 03/2023: retirada na revisão (a data do motor está certa);
 - data do ITR da Eletropar: fica como está, pela regra de não deslocar datas.
 
-**Abertos, com execução no plano da v16:**
-- Rumo Logística (CVM 23450) como antecessora da Rumo S.A.: os insumos estão prontos (Fase 4, `data/audits/v16_20261028` e
-  `data/audits/formacao_v16_20261028`); o piloto do PIT deu o GATE idêntico à v15.1 e a companhia passou pelo motor. Faltam a rodada
-  completa e a entrega (Fase 5).
-  - O trecho RUMO3 estava dentro da série RAIL3.B3 e não pertencia a nenhuma companhia.
-  - Emenda RUMO3 → RAIL3: documentada em 28/10/2026, com o IPE da CVM baixado com autorização: relação de 1 para 1, RUMO3 até
-    10/03/2017 e RAIL3 desde 13/03/2017 (`data/audits/formacao_v16_20261028/sucessao_rumo3_rail3.json`). Entra no beta da RAIL3 pela
-    correção 5, como par Rumo S.A. ← Rumo Logística.
-  - NEFIN conferido em 28/10/2026: o arquivo publicado é idêntico ao de 18/10/2026 (até 08/09/2026). A renovação fica para a Fase 6.
-- Para a Fase 5:
-  - os alertas de comparabilidade da Rumo Logística, pelo espelho do EVT023 da Cosan Logística sobre a formação v16;
-  - a amostra `sem_novas_v16` na estimação;
-  - `new_flag = new_v16` no release-panel;
-  - a marca `new_v16` na base.
-- Formação reproduzível byte a byte (opcional, antes da rodada da Fase 5). As regressões da formação variam no último dígito entre
-  rodadas: até 1e-12, com o mesmo código, por causa da ordem de soma. Fixar a ordem permitiria selar a formação pelo sha256. A
-  medição está em `data/audits/higiene_formacao_v16_20261028/`.
+**Abertos:**
+- Comparativos zerados do bloco mecânico sem entrada na política de escopo. Onde o individual do mesmo documento é equivalente ao
+  consolidado, uma entrada de `operand_level_individual_equivalent` recuperaria o valor em vez de deixá-lo NA. Isso exige ler o PDF,
+  como na TIM e na Unicasa. São candidatos:
+  - Sabesp 1T24 e 2T24: individual de 1.395 mi e consolidado de 1.397 mi no 1T24;
+  - TIM 1T23;
+  - Raia Drogasil 2012;
+  - Mater Dei 2T22.
 
-**Dependem de calendário:**
-- Fatores do NEFIN para as janelas com saída depois de 08/09/2026: renovar a safra quando o NEFIN publicar.
+  Entraria numa v16.1, com nova rodada contábil. Lista em `data/audits/v16_20261028/comparativos_zerados_v16.csv`.
+- Formação reproduzível byte a byte (opcional). As regressões da formação variam no último dígito entre rodadas: até 1e-12, com o
+  mesmo código, por causa da ordem de soma. Fixar a ordem permitiria selar a formação pelo sha256. A medição está em
+  `data/audits/higiene_formacao_v16_20261028/`.
+
+**Dependem de calendário (Fase 6 do plano v16, como v16.1):**
+- Fatores do NEFIN para as janelas com saída depois de 08/09/2026: renovar a safra quando o NEFIN publicar. Em 28/10/2026, o arquivo
+  publicado ainda era idêntico ao de 18/10/2026.
 - ITR do 3T26 (novembro de 2026): a formação de 30/09/2026 só tem retorno completo em janeiro de 2027.

@@ -1,0 +1,536 @@
+{
+  "formation_dates": 61,
+  "rows": 18629,
+  "companies": 429,
+  "statements_serving_two_dates": 349,
+  "instrument_carried_rows": 0,
+  "return_status": [
+    {
+      "return_status_3m": "observed",
+      "len": 12395
+    },
+    {
+      "return_status_3m": "no_instrument",
+      "len": 6012
+    },
+    {
+      "return_status_3m": "suspended_by_review",
+      "len": 95
+    },
+    {
+      "return_status_3m": "adjusted_close_missing_at_endpoint",
+      "len": 66
+    },
+    {
+      "return_status_3m": "adjustment_break_in_window",
+      "len": 52
+    },
+    {
+      "return_status_3m": "observed_without_volume_at_endpoint",
+      "len": 9
+    }
+  ],
+  "calendar_days": 4146,
+  "calendar_first": "2010-01-04",
+  "calendar_last": "2026-10-01",
+  "selection_reason": [
+    {
+      "selection_reason": "on_selected",
+      "len": 10851
+    },
+    {
+      "selection_reason": "below_threshold",
+      "len": 4062
+    },
+    {
+      "selection_reason": "pn_fallback",
+      "len": 1623
+    },
+    {
+      "selection_reason": "no_listed_candidate",
+      "len": 1608
+    },
+    {
+      "selection_reason": "history_incomplete",
+      "len": 338
+    },
+    {
+      "selection_reason": "unit_fallback",
+      "len": 143
+    },
+    {
+      "selection_reason": "no_yahoo_series",
+      "len": 4
+    }
+  ],
+  "selected_share_class": [
+    {
+      "share_class": "ON",
+      "len": 10851
+    },
+    {
+      "share_class": "PN",
+      "len": 1344
+    },
+    {
+      "share_class": "PNA",
+      "len": 210
+    },
+    {
+      "share_class": "PNB",
+      "len": 69
+    },
+    {
+      "share_class": "UNT",
+      "len": 143
+    }
+  ],
+  "candidates_without_yahoo_series": 0,
+  "selection_tier": [
+    {
+      "selection_tier": null,
+      "len": 6012
+    },
+    {
+      "selection_tier": "fallback",
+      "len": 654
+    },
+    {
+      "selection_tier": "main",
+      "len": 11963
+    }
+  ],
+  "supplementary_symbols": 275,
+  "selected_rows_by_price_source": [
+    {
+      "entry_price_source_3m": "b3_cotahist_total_return",
+      "len": 2667
+    },
+    {
+      "entry_price_source_3m": "documental_code_succession",
+      "len": 7
+    },
+    {
+      "entry_price_source_3m": "documental_reconstruction",
+      "len": 99
+    },
+    {
+      "entry_price_source_3m": "opa_cash_exit",
+      "len": 13
+    },
+    {
+      "entry_price_source_3m": "yahoo_chart_adjusted_close",
+      "len": 9831
+    }
+  ],
+  "observed_returns_by_price_source": [
+    {
+      "entry_price_source_3m": "b3_cotahist_total_return",
+      "len": 2507
+    },
+    {
+      "entry_price_source_3m": "documental_code_succession",
+      "len": 7
+    },
+    {
+      "entry_price_source_3m": "documental_reconstruction",
+      "len": 99
+    },
+    {
+      "entry_price_source_3m": "opa_cash_exit",
+      "len": 13
+    },
+    {
+      "entry_price_source_3m": "yahoo_chart_adjusted_close",
+      "len": 9769
+    }
+  ],
+  "benchmark_missing_windows": 610,
+  "alternative_differs_rows": 1329,
+  "alternative_share_class": [
+    {
+      "alt_share_class": "ON",
+      "len": 9537
+    },
+    {
+      "alt_share_class": "PN",
+      "len": 2167
+    },
+    {
+      "alt_share_class": "PNA",
+      "len": 354
+    },
+    {
+      "alt_share_class": "PNB",
+      "len": 202
+    },
+    {
+      "alt_share_class": "UNT",
+      "len": 357
+    }
+  ],
+  "beyond_panel_reference_horizon_dates": [],
+  "return_corrections_applied": 189,
+  "liquidity_volume_source": "b3_cotahist_financial_volume (inputs.liquidity_volumes)",
+  "liquidity_successions": [
+    {
+      "company_id": "BR_CVM_002100",
+      "provider_symbol": "CAMB3.SA",
+      "predecessor_symbol": "CAMB4.B3",
+      "succession_date": "2019-12-23",
+      "predecessor_bars": 2464
+    },
+    {
+      "company_id": "BR_CVM_002461",
+      "provider_symbol": "CLSC4.SA",
+      "predecessor_symbol": "CLSC6.B3",
+      "succession_date": "2012-01-20",
+      "predecessor_bars": 510
+    },
+    {
+      "company_id": "BR_CVM_008575",
+      "provider_symbol": "LEVE3.SA",
+      "predecessor_symbol": "LEVE4.B3",
+      "succession_date": "2011-01-12",
+      "predecessor_bars": 252
+    },
+    {
+      "company_id": "BR_CVM_013986",
+      "provider_symbol": "SUZB3.SA",
+      "predecessor_symbol": "SUZB5.B3",
+      "succession_date": "2017-11-10",
+      "predecessor_bars": 1947
+    },
+    {
+      "company_id": "BR_CVM_014176",
+      "provider_symbol": "ELPL3.B3",
+      "predecessor_symbol": "ELPL4.B3",
+      "succession_date": "2017-11-27",
+      "predecessor_bars": 1716,
+      "successor_listed_before": true
+    },
+    {
+      "company_id": "BR_CVM_014826",
+      "provider_symbol": "PCAR4.B3",
+      "predecessor_symbol": "PCAR5.B3",
+      "succession_date": "2011-04-01",
+      "predecessor_bars": 308
+    },
+    {
+      "company_id": "BR_CVM_014826",
+      "provider_symbol": "PCAR3.SA",
+      "predecessor_symbol": "PCAR4.B3",
+      "succession_date": "2020-03-02",
+      "predecessor_bars": 2204,
+      "successor_listed_before": true
+    },
+    {
+      "company_id": "BR_CVM_017892",
+      "provider_symbol": "STBP3.B3",
+      "predecessor_symbol": "STBP11.B3",
+      "succession_date": "2016-08-22",
+      "predecessor_bars": 1643
+    },
+    {
+      "company_id": "BR_CVM_018465",
+      "provider_symbol": "UGPA3.SA",
+      "predecessor_symbol": "UGPA4.B3",
+      "succession_date": "2011-08-17",
+      "predecessor_bars": 403,
+      "successor_listed_before": true
+    },
+    {
+      "company_id": "BR_CVM_022551",
+      "provider_symbol": "SEDU3.B3",
+      "predecessor_symbol": "ABRE11.B3",
+      "succession_date": "2014-09-26",
+      "predecessor_bars": 786
+    },
+    {
+      "company_id": "BR_CVM_022799",
+      "provider_symbol": "SQIA3.B3",
+      "predecessor_symbol": "SNSL3M.B3",
+      "succession_date": "2014-02-03",
+      "predecessor_bars": 226
+    }
+  ],
+  "market_signals": {
+    "options": {
+      "beta_min_months": 24,
+      "beta_max_months": 60,
+      "event_corrections": {
+        "divergence": 0.05,
+        "material_log": 0.01,
+        "provider_return_from_series": true,
+        "known_at_formation": true,
+        "event_dates_in_span": true,
+        "known_at_rolled_exit": false,
+        "chain_documented_segments": true,
+        "chain_same_bar_rules": true
+      },
+      "signal_successions": true,
+      "signal_b3_trades": true,
+      "signal_successions_by_date": true,
+      "signal_previous_selection": true,
+      "signal_successions_single_month": true,
+      "signal_previous_selection_predecessors": [
+        {
+          "company_id": "BR_CVM_023264",
+          "predecessor": "BR_CVM_018112"
+        },
+        {
+          "company_id": "BR_CVM_023574",
+          "predecessor": "BR_CVM_022438"
+        },
+        {
+          "company_id": "BR_CVM_018970",
+          "predecessor": "BR_CVM_018350"
+        },
+        {
+          "company_id": "BR_CVM_017450",
+          "predecessor": "BR_CVM_023450"
+        }
+      ]
+    },
+    "filled": {
+      "mom_12_1": 11742,
+      "beta_capm": 11216,
+      "market_value": 16846,
+      "ret_capm_3m": 10818,
+      "ret_ff3_3m": 10818
+    },
+    "factor_status_3m": [
+      {
+        "factor_status_3m": "nefin_sem_cobertura",
+        "len": 217
+      },
+      {
+        "factor_status_3m": "ok",
+        "len": 10818
+      },
+      {
+        "factor_status_3m": "sem_beta",
+        "len": 1369
+      },
+      {
+        "factor_status_3m": "sem_retorno",
+        "len": 213
+      }
+    ]
+  },
+  "return_corrections_by_type": [
+    {
+      "return_correction_type_3m": "b3_series",
+      "len": 116
+    },
+    {
+      "return_correction_type_3m": "documental",
+      "len": 99
+    },
+    {
+      "return_correction_type_3m": "opa_cash_exit",
+      "len": 13
+    },
+    {
+      "return_correction_type_3m": "succession_documental",
+      "len": 6
+    },
+    {
+      "return_correction_type_3m": "succession_documental_rights",
+      "len": 1
+    },
+    {
+      "return_correction_type_3m": "suspend",
+      "len": 95
+    }
+  ],
+  "config": {
+    "inputs": {
+      "panel": "../../exports/v16_20261028/painel_fundamentos.parquet",
+      "prices": "../../research/precos_yahoo_v12_20261017/precos.parquet",
+      "sources": "../../research/precos_yahoo_v12_20261017/fontes.csv",
+      "candidates": "candidatos_v16.csv",
+      "supplementary_prices": "series_b3_formacao_v16.parquet",
+      "risk_free": "../../research/cdi_bcb_20261002/cdi_diario.parquet",
+      "liquidity_volumes": "volumes_liquidez_v16.parquet",
+      "liquidity_successions": "../formacao_v12_1_20261017/sucessoes_liquidez_v12_1.csv",
+      "return_corrections": "../formacao_v12_1_20261017/correcoes_retorno_v12_1.parquet",
+      "market_factors": "../../research/nefin_20261018/nefin_factors.csv",
+      "market_capitalization": "../../research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet",
+      "signal_reference_series": [
+        "../../research/serie_b3_v15_20261024/serie_b3_20261002/series_b3.parquet",
+        "../../research/serie_b3_recuperadas_20261003/series_b3.parquet",
+        "../../research/serie_b3_v15_20261024/serie_b3_v11_20261004/series_b3.parquet",
+        "../../research/serie_b3_sucessoes_v11_20261004/series_b3.parquet",
+        "../../research/serie_b3_fictor_v11_20261004/series_b3.parquet",
+        "../../research/serie_b3_smiles_v11_2_20261005/series_b3.parquet",
+        "../../research/serie_b3_v15_20261024/serie_b3_v12_20261017/series_b3.parquet",
+        "../../research/serie_b3_v12_1_20261017/series_b3.parquet"
+      ]
+    },
+    "output": "resultado",
+    "formation_start": "2011-06-30",
+    "formation_end": "2026-06-30",
+    "maximum_statement_age_days": 200,
+    "minimum_symbols_per_day": 20,
+    "benchmark_symbol": "^BVSP",
+    "instrument_policy": {
+      "mode": "share_class_priority",
+      "class_priority": [
+        [
+          "ON"
+        ],
+        [
+          "PN",
+          "PNA",
+          "PNB",
+          "PNC",
+          "PND"
+        ],
+        [
+          "UNT"
+        ]
+      ],
+      "tie_break": [
+        "mean_daily_volume",
+        "presence",
+        "ticker"
+      ],
+      "minimum_presence": 0.95,
+      "minimum_coverage": 1.0,
+      "left_censored_uses_yahoo_first_bar": true,
+      "alternative_class_priority": [
+        [
+          "ON",
+          "PN",
+          "PNA",
+          "PNB",
+          "PNC",
+          "PND",
+          "UNT"
+        ]
+      ],
+      "fallback_minimum_presence": 0.9,
+      "fallback_minimum_history_days": 182,
+      "presence_sessions": "provider_or_b3_trade"
+    },
+    "flag_beyond_panel_horizon": true,
+    "risk_free_rate_column": "cdi_pct_dia",
+    "statement_fallback": true,
+    "liquidity_volume_basis_label": true,
+    "market_signals": {
+      "beta_min_months": 24,
+      "beta_max_months": 60,
+      "event_corrections": {
+        "divergence": 0.05,
+        "material_log": 0.01,
+        "provider_return_from_series": true,
+        "known_at_formation": true,
+        "event_dates_in_span": true,
+        "known_at_rolled_exit": false,
+        "chain_documented_segments": true,
+        "chain_same_bar_rules": true
+      },
+      "signal_successions": true,
+      "signal_b3_trades": true,
+      "signal_successions_by_date": true,
+      "signal_previous_selection": true,
+      "signal_successions_single_month": true,
+      "signal_previous_selection_predecessors": [
+        {
+          "company_id": "BR_CVM_023264",
+          "predecessor": "BR_CVM_018112"
+        },
+        {
+          "company_id": "BR_CVM_023574",
+          "predecessor": "BR_CVM_022438"
+        },
+        {
+          "company_id": "BR_CVM_018970",
+          "predecessor": "BR_CVM_018350"
+        },
+        {
+          "company_id": "BR_CVM_017450",
+          "predecessor": "BR_CVM_023450"
+        }
+      ]
+    },
+    "endpoint_b3_trades": true,
+    "endpoint_roll_sessions": 3
+  },
+  "inputs": {
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\exports\\v16_20261028\\painel_fundamentos.parquet": "dbdd601f5dfcc79ec42acc2acd7017928e07a60af24df7f68edee5145c6b7e9e",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\precos_yahoo_v12_20261017\\precos.parquet": "95e827d516b02d5ef12d4c2d089e27cbbe1da7d815ed1271a828ff46e4a084de",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\precos_yahoo_v12_20261017\\fontes.csv": "f4af60866ed9915278a134613060f5de7b5eee7640d6f3b6c6b62b52f7ed884d",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\formacao_v16_20261028\\candidatos_v16.csv": "90f53a98b1cc0a5a5e872e6f5b49f30d453f1dffa886db53a05fba856731092a",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\cdi_bcb_20261002\\cdi_diario.parquet": "feb624039ecfaf9d67c3700d2f3b94e1c4482f3a717f01e507f492405cbabb11",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\formacao_v16_20261028\\series_b3_formacao_v16.parquet": "9c691f2af042e03750f94ee0ff6b1bb42d3225cd05b55ec0a1f2cada0a4e14eb",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\formacao_v12_1_20261017\\correcoes_retorno_v12_1.parquet": "d276628ccb29b3a64d1e508435b35bdb5d39b76ffaf6f7c82262c5fa1154b4a5",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\formacao_v16_20261028\\volumes_liquidez_v16.parquet": "27c012c3653b6ed68f3669fd173761fccde273865c197ad3df58fcae1556b4ab",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\formacao_v12_1_20261017\\sucessoes_liquidez_v12_1.csv": "2e851cadaa9b3505edf8f3b2daa88be4de5a4251ff22d7c80ce54360b73e1a15",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\nefin_20261018\\nefin_factors.csv": "6d6b60351c119238aa8767da05ad4566966442d511e73210b58c04007c64e813",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\ff3_capitalizacao_v15_3_20261027\\capitalizacao_documental_contemporanea.parquet": "56d2f818cc50670c44158f9b601bac96c8b97ab6a39013751e2008aaff3cba81",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\serie_b3_v15_20261024\\serie_b3_20261002\\series_b3.parquet": "c5b73b245f629125eeff8d6e5b9a9f4901ae9a1f8883b5a94414de4600b5a773",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\serie_b3_recuperadas_20261003\\series_b3.parquet": "2488527cb4c8b29664d064271ca8f23a2791977cb05d93cde75f3fe3c056860b",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\serie_b3_v15_20261024\\serie_b3_v11_20261004\\series_b3.parquet": "d33aef8b25d45df356b99ca3e013abea5c4eaa1d36e60f72334bb2b41d09e055",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\serie_b3_sucessoes_v11_20261004\\series_b3.parquet": "e0afa6c9967e1ff88bd1b8836c641100f6eb72738499f143ffa93a2e6040b400",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\serie_b3_fictor_v11_20261004\\series_b3.parquet": "8a689e1dab4e649755a09519d017fe8be6dc26d3ecdcc59928fe60384e732db5",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\serie_b3_smiles_v11_2_20261005\\series_b3.parquet": "6c5d303cf93fe56d3446391645ec32542d130053f75e9bd3c22bc0dc635cc486",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\serie_b3_v15_20261024\\serie_b3_v12_20261017\\series_b3.parquet": "5d194a3738d50a05430419ab07af3053a6d1578ffb23bca11784df7dba704d24",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\serie_b3_v12_1_20261017\\series_b3.parquet": "723e7e110661c902710760a186a581609f9dad363a706d7a4f859532861f449f"
+  },
+  "code": "c9c684833cefbde3bb8a6d4fcfc2ce0ac35ee2218c89d878bcec020f387c950d",
+  "code_identity": {
+    "marketdata/__init__.py": "fd1455778ccf851f3310bfbe7f9641ba6eb811d2369aea32018d706b206828e1",
+    "marketdata/analytics/account_labels.py": "c17ceadb383b817467fb0f238b75ad9debeedbc11feacc283302e0f946defb89",
+    "marketdata/analytics/accounting_basis.py": "0ff6a7c702da04c37de180be94da9e7c23ea3269a05a1c880bc47b2d3f584120",
+    "marketdata/analytics/comparability_policy.py": "6f7c37a5de18995cbff0cdcdde0d7d8d0878090ceb8457410293dd565e4459d9",
+    "marketdata/analytics/knowledge_quarters.py": "fd6b4db46dd1ac2266ffb276cfa337a709418c8d5ca6f9cf829a827bce94d103",
+    "marketdata/analytics/metrics.py": "5ff29821c6bba72d87832a1c7d5d6dfadfc8866e40737874ec40d119f9e54546",
+    "marketdata/analytics/normalized_dimensions.py": "4417369cef143fe2f67b47823485f5d90710e0044c6a7915286abccb79276b2d",
+    "marketdata/analytics/point_in_time.py": "ed1c70d666759d532f81ed1d18ecb4ceda293e43bc8eb6ab9981051edc4bb647",
+    "marketdata/analytics/precision.py": "c436bb18c535e5fc907965b17c14fd500b877036b73423f490689d806d9fb856",
+    "marketdata/analytics/price_adjustments.py": "95b5df99ade813be2c0d93f0db26ba08760029d3c4d874c1c4fb754eff7f58cd",
+    "marketdata/analytics/scope_policy.py": "26314c46c65007438e3fe5c9c506f59d2baf92ad5fb60c0f5ec9b3d1d82e0f13",
+    "marketdata/analytics/statement_basis.py": "c2e89356f9a8d091281357f1ab02049bd97cc6ee10794c49034932467151d6d7",
+    "marketdata/analytics/statements.py": "59b0756088f0a03c33871e97936d29edb2b990ed6aa419ce6b363f8c539f7404",
+    "marketdata/api.py": "970debc0dab80627f1c4c9e46975bbca1c014f630cb7f170deafff75ff5ce3e0",
+    "marketdata/config.py": "6694d1ad048613672c3790d964f28ba5750c2dca68841f444c1b66d1dff1d739",
+    "marketdata/database/duckdb.py": "4a5699312d9854d892f47d38b8a1fd1344f5c6467837ec8d278856e83c202c96",
+    "marketdata/database/views.py": "80346a4fb001691bb162c9846d15c6f432eb236df580508fde8dd81490e9e131",
+    "marketdata/pipeline/bronze.py": "5223e63449bdc5e9a4830dca595e13c9d7c89125dbd6bd04a692e828c7122239",
+    "marketdata/pipeline/gold.py": "4767697c99ab6efece4e4ec17ed13eee65527c028da1fc2de1b1e172fa807a05",
+    "marketdata/pipeline/runner.py": "251331b93a77034f4e8c7e690b7cf4793c357772705c4e514703532b74467876",
+    "marketdata/pipeline/silver.py": "0a9493c3cc32969437c55f551ccb0ab69e751b78fc5feb356f4cb3c6d32f4f31",
+    "marketdata/services/__init__.py": "762764fa5bcc226d28593a150eba985eb2e7246875fede4a26782455124e8d36",
+    "marketdata/services/accounting_controls.py": "e18f7123958b216044f6111b0424603a088c19fc24d1345d6d8be59732eab880",
+    "marketdata/services/accounting_treatment.py": "a5a5b78598466e6eea79d2842a16be0edeb8072b1c164502de6d982e533220ae",
+    "marketdata/services/b3_total_return.py": "9c1f6ec5c3a82c880a6abb3ec1b3bbc0613baae987f190cc4381cf176edafa56",
+    "marketdata/services/company_service.py": "546be2df49bc50824e261dc075df8357d67fea0577305b72344a031fe62654f7",
+    "marketdata/services/documentary_metadata.py": "694b90ccf4d57e045b826afcb15a14d9abc0fa3efe4d0920b983b57447cec8b6",
+    "marketdata/services/export_service.py": "45367d48ab53733f836d622e95dbdaf99c5ee2c4719fce7d660fd798e73c8aef",
+    "marketdata/services/financial_service.py": "3e33fc49869f4e15b0be995fd016346c566a9be568a0cbb7dc75ff88b4889907",
+    "marketdata/services/formation_panel.py": "8d78caa5b497d53e89ae4b26cc3c0dba336845e1196575caf7f3216e9a7635ba",
+    "marketdata/services/liquidity.py": "9a67d50a60f4b952cba6af614d2d67d8aed214079e89f470b3d1a9b1534396f9",
+    "marketdata/services/market_service.py": "e50e7e2d2368cec93e213bb4d49c151622258ce2f9d8cdd7674774b81fdd328c",
+    "marketdata/services/market_signals.py": "fcad618f6fbd0e1ee39424559acf5bbc66290ff14127fa1d3fd6f55411d8e727",
+    "marketdata/services/update_service.py": "ca608c3edf1606b5dd35803fe8702d5520a6350edac310df13e7c94a75a95e60",
+    "marketdata/sources/b3/corporate_actions.py": "e6ee760d8f6a31e59c92b6fc902f07370d1988f42ef6bb364481d0d2afbe1708",
+    "marketdata/sources/b3/cotahist.py": "9c49f68e0b84ba76db241b1f6150085536f7221cf437ffc9df9edc9683b8dc59",
+    "marketdata/sources/b3/downloader.py": "9337a793b0ed2f410659129cec866af39fd3a37cfe7bdb8ab298b2a82e941219",
+    "marketdata/sources/base.py": "7117d96f204abc01ab60619515de4d78a0b1e3357f3d5ef2801e281f161b372f",
+    "marketdata/sources/cvm/downloader.py": "b20bc3525ccc5482c593cd95daa9c54db4dd75def5e930b5f7b28583e3d571f9",
+    "marketdata/sources/cvm/parser_cad.py": "61ab46fb7858775078eda5d44ee8977821802c9e2cd85bc7735093aadaccf017",
+    "marketdata/sources/cvm/parser_fca.py": "6c3957e1aa6b2bfe362a7461ca6269696c01941bf980ae0f3a6c8fa4c903ea47",
+    "marketdata/sources/cvm/parser_shares.py": "990d30b0f3cd49d18c17b3e821471ccf291fa2331cc209d64ef1d2438c586503",
+    "marketdata/sources/cvm/parser_statements.py": "cfec501ec48468cb81bf6ebaa579e728fca31fbaa8971f651d967f48efab5ea3",
+    "marketdata/sources/cvm/validation.py": "c247d521f2c219ba52464a0a0c7cd225dd74747c375e91aec6bb20ec173fbef9",
+    "marketdata/utils/code_identity.py": "a09b0166bdebf997ad54c7d18bdcf94d0e7572c684106015a4f1778883df6f7a",
+    "marketdata/utils/config_files.py": "ac9c79d27a29ae5e3acc0e44c75ed9655df7c7fc78380390f59ab08082489887",
+    "marketdata/utils/dates.py": "78c8acabe1b584387a6552f187b940fe3872d59403103f9b852341bc7cdd0580",
+    "marketdata/utils/duckdb_results.py": "8f3f476865c04fa116115c03cdbeca3de5d13f29393f14a3ac0debdc99363011",
+    "marketdata/utils/files.py": "5d9e28795cf381151c3df787351277344e560ef3088c4e803894389dfc5a5d46",
+    "marketdata/utils/identifiers.py": "de1e7f29c29b2483d246d824b4463da85cc980fa0ef1eeb11f9bc6d7e0a839c6",
+    "marketdata/validation/prices.py": "7d790c5f9af3709904c004ef7e9a50ec6f8ef8ea356685cfba6f6ff3bd0d2d46"
+  }
+}

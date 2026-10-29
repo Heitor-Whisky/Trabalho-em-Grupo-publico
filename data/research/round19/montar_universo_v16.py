@@ -29,7 +29,8 @@ WINDOW = (COMPANY, "RUMO3", "BRRUMOACNOR3", "2015-04-01", "2017-03-10")
 LIMIT = "filing_date_from_stored_CVM_metadata_not_reference_date; no_intraday_timestamp; no_missing_versions_reconstruction"
 REASON = ("v16 (pesquisador, 28/10/2026): Rumo Logística, antecessora da Rumo S.A.; DFP 2013-2015 e ITR 2014-2016 próprios; RUMO3 de "
           "01/04/2015 a 10/03/2017 (último pregão do ISIN). Limite: registro cancelado na CVM em 19/12/2016 (elisão por incorporação), "
-          "antes do último pregão; sem documento local da conversão RUMO3 -> RAIL3 (sem emenda dos papéis)")
+          "antes do último pregão. Conversão RUMO3 -> RAIL3 de 1 para 1 documentada no IPE da CVM (Fase 4, sucessao_rumo3_rail3.json): "
+          "emenda só nos betas da Rumo S.A. (signal_previous_selection_predecessors), não nas janelas de liquidez")
 
 
 def cad_row():

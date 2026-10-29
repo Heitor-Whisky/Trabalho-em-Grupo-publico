@@ -62,6 +62,10 @@ TIM, TIM_DIR = "BR_CVM_024929", OUT / "tim_itr_2026"
 # Phase 1 fixes (v16, phase 5) that live in the accounting run: the keys stay off by default in the code and are turned on here.
 FIX_STAGE = {"effective_scope": True}  # fix 1: DFC method invariance evaluated on the scope actually read
 FIX_DEFERRED = {"replaced_windows_all_rows": True}  # fix 3: replaced windows also among same-reference rows of a higher version
+# Fix 7 (29/10/2026, after the first full run): the v14 rule prior_year_balance_after_scope_transition (individual balance of the year
+# before when the consolidated comparative is a zero placeholder) also reads a comparative that the zero-comparative rules of catalog v7
+# marked as not reported; without it, those rules switched the v14 rule off (6 rows of the base lost the average assets).
+FIX_V14 = {"prior_year_balance_zero_comparative_rules": ["MECHANICAL_ZERO_COMPARATIVE_", "REVIEWED_COMPARATIVE_"]}
 # Fix 4 (TIM S.A. ITR 2026): first consolidated statements of the company (V8.Tech acquired on 30/01/2026); the 2025 consolidated
 # comparatives are zero and the individual comparatives of the same documents are the 2025 originals (no subsidiary in 2025).
 TIM_DOCS = {
@@ -408,8 +412,11 @@ def stage_configs(run, replacements, suffix):
         if not isinstance(new.get("method_invariant_cash_flow_totals"), dict):
             raise ValueError(f"{path.name}: method_invariant_cash_flow_totals não é o dicionário com as exclusões")
         new["method_invariant_cash_flow_totals"] = new["method_invariant_cash_flow_totals"] | FIX_STAGE  # fix 1
+        if new.get("prior_year_balance_after_scope_transition") == "individual_hypothesis":
+            new |= FIX_V14  # fix 7
         changed = {k for k, v in flat(new).items() if flat(cfg).get(k) != v}
         allowed = {"account_controls", "documents"} | {f"method_invariant_cash_flow_totals.{k}" for k in FIX_STAGE}
+        changed = {k for k in changed if not k.startswith(tuple(FIX_V14))}
         if not changed <= allowed or "account_controls" not in changed:
             raise ValueError(f"{path.name}: chaves alteradas além de controles, documentos e correção 1: {changed}")
         target = OUT / (path.stem.replace("_v15_1", "").replace("_v15", "") + f"_v16{suffix}.json")

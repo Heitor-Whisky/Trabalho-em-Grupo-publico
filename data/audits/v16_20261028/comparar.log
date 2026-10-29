@@ -1,0 +1,63 @@
+pit {
+ "linhas_A": 19217,
+ "linhas_B": 19229,
+ "observacoes_so_em_A": 0,
+ "observacoes_so_em_B": 12,
+ "observacoes_rumo_logistica": 12,
+ "observacoes_so_em_B_fora_da_rumo": 0,
+ "celulas_de_politica": 0,
+ "celulas_de_variavel": 1348,
+ "por_sentido": {
+  "na_para_valor": 169,
+  "valor_alterado": 425,
+  "valor_para_na": 754
+ },
+ "por_causa": {
+  "comparativo_zerado_mecanico": 1046,
+  "curadoria_pdf+comparativo_zerado_mecanico": 165,
+  "curadoria_pdf": 88,
+  "invariancia_escopo_efetivo": 42,
+  "comparativo_zerado_mecanico+invariancia_escopo_efetivo": 5,
+  "janela_substituida": 2
+ },
+ "companhias": 31,
+ "outra": 0
+}
+icpc09 {
+ "linhas_A": 19217,
+ "linhas_B": 19229,
+ "observacoes_so_em_A": 0,
+ "observacoes_so_em_B": 12,
+ "observacoes_rumo_logistica": 12,
+ "observacoes_so_em_B_fora_da_rumo": 0,
+ "celulas_de_politica": 38434,
+ "celulas_de_variavel": 0,
+ "por_sentido": {},
+ "por_causa": {},
+ "companhias": 0,
+ "outra": 0
+}
+restated {
+ "linhas_A": 20894,
+ "linhas_B": 20909,
+ "observacoes_so_em_A": 0,
+ "observacoes_so_em_B": 15,
+ "observacoes_rumo_logistica": 15,
+ "observacoes_so_em_B_fora_da_rumo": 0,
+ "celulas_de_politica": 0,
+ "celulas_de_variavel": 1950,
+ "por_sentido": {
+  "na_para_valor": 183,
+  "valor_alterado": 582,
+  "valor_para_na": 1185
+ },
+ "por_causa": {
+  "comparativo_zerado_mecanico": 1701,
+  "curadoria_pdf+comparativo_zerado_mecanico": 186,
+  "invariancia_escopo_efetivo": 48,
+  "comparativo_zerado_mecanico+invariancia_escopo_efetivo": 10,
+  "derivada:comparativo_zerado_mecanico": 5
+ },
+ "companhias": 29,
+ "outra": 0
+}

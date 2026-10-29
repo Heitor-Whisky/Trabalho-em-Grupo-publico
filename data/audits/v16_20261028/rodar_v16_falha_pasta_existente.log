@@ -1,0 +1,21 @@
+== processos na regeneração: 2
+== pit_regeneracao tentativa 1 01:37:18
+== pit_regeneracao falhou sem interrupção de memória 01:37:50
+workers<=2 piso=4.0GB PYTHONHASHSEED=0 mantido_acordado=True
+== fim regenerar C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/v16_20261028/configs/run_pit_v16.json: 32 s
+Traceback (most recent call last):
+  File "C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo\data\audits\v10d_20261001\executar_limitado.py", line 121, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo\data\audits\v10d_20261001\executar_limitado.py", line 112, in main
+    run(args, extra)
+    ~~~^^^^^^^^^^^^^
+  File "C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo\data\audits\v10d_20261001\executar_limitado.py", line 86, in run
+    cli()
+    ~~~^^
+  File "C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo\marketdata\cli.py", line 527, in main
+    if args.scope_policy is None:regenerate(args.config, args.policy)
+                                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo\marketdata\services\derived_regeneration.py", line 190, in regenerate
+    raise ValueError('Execution inputs/code changed; choose a new output directory')
+ValueError: Execution inputs/code changed; choose a new output directory

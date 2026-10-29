@@ -1,0 +1,13 @@
+== pulado: data/audits/v16_20261028/atualizar_universo.log
+== pulado: data/audits/v16_20261028/copiar.log
+== pulado: data/audits/v16_20261028/comparar.log
+== pulado: data/audits/v16_20261028/config_release_1.log
+== pulado: release (retomada)
+== pulado: data/audits/formacao_v16_20261028/preparar_formacao_v16.log
+== pulado: data/audits/formacao_v16_20261028/formacao_v16.log
+== pulado: data/audits/formacao_v16_20261028/variantes_v16.log
+== pulado: data/audits/formacao_v16_20261028/trava_formacao_v16.log
+== data/audits/didatico_v16_20261028/metadados_v16.log 01:12:35
+== falhou: data/audits/didatico_v16_20261028/metadados_v16.log
+{"linhas": 269206, "chaves_v13_ausentes": 0, "chaves_novas": 168, "chaves_v13_alteradas": 282, "companhias_inesperadas": ["BR_CVM_023450"], "colunas_alteradas": {"value": 189, "result_available_from": 149, "result_known_at_observation_cutoff": 149, "accepted_series_source_scopes": 7, "unit": 35, "component_documents": 66, "calculation_route": 43, "reasons": 241}}
+trava dos metadados: chave ausente, nova ou alterada fora das companhias documentadas no release-panel v15

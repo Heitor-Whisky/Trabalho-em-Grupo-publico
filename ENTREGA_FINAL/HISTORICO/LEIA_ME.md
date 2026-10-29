@@ -2,6 +2,11 @@
 
 ## Preservados
 
+- Base v15.5: 11.762 observações de 351 companhias (ampliado 11.490, mercado 9.498), sobre o painel v15.1 e a formação v15.5. Foi substituída pela v16 em 29/10/2026, sem nenhum arquivo editado. A trava e a comparação de resultados da v16 comparam contra ela.
+  - O que a v16 muda: a rodada contábil refeita, com a Rumo Logística, as correções do motor e os comparativos zerados; a formação refeita, com os betas emendados à antecessora de outra companhia; e a estimação pelo módulo.
+  - [Base](../../data/exports/mestrado_didatico_v15_5_20261028/LEIA_ME_BASE_DIDATICA_V15_5.md), estimação em [estimacao_v15_5](../../data/audits/estimacao_v15_5_20261028/LEIA_ME.md), formação em [formacao_v15_5](../../data/audits/formacao_v15_5_20261028/LEIA_ME.md) e Excel `BASE_ESTUDO_MESTRADO_v15_5.xlsx`.
+  - Na aba Resultados dessa planilha, o fim do NEFIN aparece como "None", e não como 08/09/2026. O gerador da v16 corrige isso.
+- Painel contábil v15.1: 19.217 observações de 428 companhias, o painel das bases v15.1 a v15.5. Foi substituído pelo v16 em 29/10/2026, sem nenhum arquivo editado. O comparador da v16 compara contra ele, célula a célula. Parquet em `data/exports/v15_1_20261026`, Excel `PAINEL_FUNDAMENTOS_MESTRADO_v15_1.xlsx` e rodada em [v15_1_20261026](../../data/audits/v15_1_20261026/LEIA_ME.md).
 - Base v15.4: os dados da v15.3, com a descrição da versão do documento da observação corrigida. Foi substituída pela v15.5 em 28/10/2026, sem nenhum arquivo editado: a v15.5 corrige o beta das sucessões ELPL3 e PCAR3 e o crescimento de período irregular e adota a especificação principal. [Base](../../data/exports/mestrado_didatico_v15_4_20261028/LEIA_ME_BASE_DIDATICA_V15_4.md) e Excel `BASE_ESTUDO_MESTRADO_v15_4.xlsx`.
 - Base v15.3: os mesmos dados da v15.4, sobre o painel v15.1 e a formação v15.3. Foi substituída pela v15.4 em 28/10/2026, sem nenhum arquivo editado: a v15.4 corrige a descrição da versão do documento da observação (a errata está no LEIA_ME da v15.4). [Base](../../data/exports/mestrado_didatico_v15_3_20261027/LEIA_ME_BASE_DIDATICA_V15_3.md) e Excel `BASE_ESTUDO_MESTRADO_v15_3.xlsx`.
 - [Validação independente da v15.3](../../data/audits/auditoria_independente_v15_3_20261027/RELATORIO_VALIDACAO_V15_3.md), a que a v15.4 responde (o relatório entra no git desde a v15.5; os arquivos de evidência ficam na máquina).

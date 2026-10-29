@@ -33,7 +33,8 @@
 - **Número de versão:** painel contábil, formação e base didática de uma mesma entrega têm o mesmo número (por exemplo, painel,
   formação e base v15.1; a base v15.2 usa o painel e a formação da v15.1, e a v15.3 usa o painel da v15.1 e a formação v15.3,
   que só troca o valor de mercado; a v15.4 tem os dados da v15.3, com o dicionário corrigido; a v15.5 refaz a formação com o beta das
-  sucessões corrigido e adota a especificação principal: desde 2012, t agrupado por companhia e data).
+  sucessões corrigido e adota a especificação principal: desde 2012, t agrupado por companhia e data; a v16 refaz painel,
+  formação e base, com a Rumo Logística e as correções do motor).
 - A seleção de companhias é congelada; ausências de indicador, escopo ou retorno não significam exclusão de companhia.
 - Variantes estimadas não substituem variantes validadas; decisões metodológicas são externas ao extrator.
 - Para reproduzir uma entrega, use os scripts e as configurações da pasta de rodada dela, não scripts de versões anteriores.

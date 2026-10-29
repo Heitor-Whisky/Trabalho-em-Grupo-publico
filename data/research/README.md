@@ -1,6 +1,6 @@
 # Insumos da pesquisa
 
-Estas pastas guardam os insumos compartilhados que a cadeia da entrega vigente (base v15.5, sobre o painel v15.1; a cadeia parte dos scripts da v15.1, da v15 e, por eles, dos da v14.1) lê. Algumas pastas de rodadas antigas continuam existindo só com esses arquivos. Antes de mover ou apagar uma delas, procure o nome nas configurações e nos scripts de `data/audits` e nos manifestos. Não execute scripts antigos para substituir a receita corrente.
+Estas pastas guardam os insumos compartilhados que a cadeia da entrega vigente (base v16, sobre o painel v16; a cadeia parte dos scripts da v15.5, da v15.1, da v15 e, por eles, dos da v14.1) lê. Algumas pastas de rodadas antigas continuam existindo só com esses arquivos. Antes de mover ou apagar uma delas, procure o nome nas configurações e nos scripts de `data/audits` e nos manifestos. Não execute scripts antigos para substituir a receita corrente.
 
 ## Contas tratadas da CVM
 

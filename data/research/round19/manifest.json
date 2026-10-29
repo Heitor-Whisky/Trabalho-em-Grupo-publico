@@ -16,7 +16,7 @@
   },
   "saidas": {
     "selecao_v16.parquet": "24f9395379d966676db809a27043d8e6599745007a34cb6e904078ae53e47777",
-    "universo_v16.parquet": "441a0e8a47d281a0fde9bd3e5d4ec59eaf8d300d097f5cd0287f6841a037a8b1",
+    "universo_v16.parquet": "7f274b13e680af12c3b56baee69adee7b34dd7409a00a3a13820bec247eeeb7a",
     "companies_reference_v16.parquet": "a4a25a49ccfbab3ec258b701599eb05857cac55cd6e5d466a91aca359f439445",
     "janelas_ticker_v16.csv": "4ab919982d6b6ef367732284a04a9f1d70b5f98b4f6e5a9d517420c1f9a58db6"
   },

@@ -1,4 +1,4 @@
-"""Quais camadas da entrega vigente uma cópia do repositório consegue refazer (v15.5, revisão geral de 28/10/2026).
+"""Quais camadas da entrega vigente uma cópia do repositório consegue refazer (desde a v15.5; a v16 estima pelo módulo, com estimation_config).
 
 Uso, da raiz: python scripts/verificar_clone.py
 Lê o catálogo (ENTREGA_FINAL/catalogo.json) e as configurações da entrega e, para cada camada, confere se os insumos existem nesta
@@ -44,7 +44,8 @@ def main():
     fcfg = json.loads(form_cfg.read_text("utf8"))
     layers = [
         layer("1. estimação, análises e planilha a partir da base", [base / "base_principal.parquet", base / "manifest.json", base / "config_used.json"]
-              + sorted(est.parent.glob("*.py")), tracked),
+              + sorted(est.parent.glob("*.py"))  # scripts de versão (até a v15.5)
+              + ([ROOT / c["estimation_config"]] if c.get("estimation_config") else []), tracked),  # módulo de estimação (desde a v16)
         layer("2. base a partir do painel e da formação", [p for v in cfg["inputs"].values() for p in paths(v, prep.parent)], tracked),
         layer("3. formação a partir dos preços e do painel", [p for v in fcfg["inputs"].values() for p in paths(v, form_cfg.parent)], tracked),
         layer("4. painel a partir dos documentos da CVM (motor PIT)", [ROOT / c["analytical_long"], ROOT / c["analytical_long_restated"]], tracked),

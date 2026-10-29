@@ -1,7 +1,8 @@
 # Universo de companhias
 
-A seleção vigente é `data/research/round17/selecao_v12.parquet`, com 428 companhias, lida pelas rodadas contábeis da v14.1 e da
-v15. O universo de onde ela sai, com a decisão de cada companhia, é `data/research/round17/universo_v12.parquet` (429 companhias:
+A seleção vigente é `data/research/round19/selecao_v16.parquet`, com 429 companhias, lida pela rodada contábil da v16: são as 428
+da `data/research/round17/selecao_v12.parquet`, lida pelas rodadas da v14.1 à v15.1, mais a Rumo Logística (BR_CVM_023450), com o
+script `data/research/round19/montar_universo_v16.py`. O universo de onde ela sai, com a decisão de cada companhia, é `data/research/round17/universo_v12.parquet` (429 companhias:
 as 428 e a única que fica excluída). Ausência de um indicador, de um escopo ou de um retorno numa data **não** tira a companhia do
 universo.
 

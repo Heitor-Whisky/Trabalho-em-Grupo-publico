@@ -1,7 +1,7 @@
-# Formação v16: insumos da Rumo Logística (Fase 4, 28/10/2026)
+# Formação v16 (Fases 4 e 5, 28 e 29/10/2026)
 
 O script [preparar_insumos_formacao_v16.py](preparar_insumos_formacao_v16.py) acrescenta o papel RUMO3 da Rumo Logística (BR_CVM_023450)
-aos insumos da formação. A configuração e a rodada da formação v16 ficam para a Fase 5.
+aos insumos da formação (Fase 4). A configuração, a rodada e a trava da formação v16 são da Fase 5 (seção no fim).
 
 | Saída | Conteúdo |
 |---|---|
@@ -53,3 +53,38 @@ reproduz, em `tests/test_rumo_v16.py`, as 7 linhas e também a ausência de aler
 - **crescimento:** quando a janela TTM comparativa do ano anterior começa antes do evento, ou seja, (R − 24 meses) + 1 dia < E ≤ R.
 
 Na Fase 5, o espelho e a regra têm de coincidir nas linhas da Rumo Logística.
+
+## Fase 5: formação v16 e trava (29/10/2026)
+
+| Passo | Script | Saída |
+|---|---|---|
+| Configuração | [preparar_formacao_v16.py](preparar_formacao_v16.py) | `formacao_v16.json` |
+| Formação | `python -m marketdata formation data/audits/formacao_v16_20261028/formacao_v16.json` | `resultado/` |
+| Variantes | [gerar_variantes_v16.py](gerar_variantes_v16.py) | `variantes/limiar_3pp` e `variantes/limiar_10pp` |
+| Trava | [trava_formacao_v16.py](trava_formacao_v16.py) | `trava_formacao_v16.json` e `linhas_alteradas_formacao_v16.csv` |
+
+**O que muda na configuração em relação à v15.5:**
+
+- o painel contábil v16;
+- os insumos desta pasta: candidatos, série B3 e volumes;
+- a correção 5, `market_signals.signal_previous_selection_predecessors`. O beta de uma emissora sucessora usa os meses dos papéis que a antecessora selecionou antes, em quatro pares:
+  - ABEV3 ← AMBV3;
+  - MEAL3 ← IMCH3;
+  - TIET ← GETI;
+  - RAIL3 ← RUMO3.
+
+Fora isso, a configuração é a da v15.5.
+
+**Resultado.** A formação passa de 18.618 para 18.629 linhas. As 11 novas são as formações da Rumo Logística, de 30/09/2014 a 31/03/2017. A RUMO3 é o candidato de 30/09/2015 a 31/12/2016.
+
+**Trava contra a formação v15.5** (`tudo_ok`; vale também para as duas variantes):
+
+- **Linhas:** só as da Rumo Logística são novas, e nenhuma sai.
+- **Colunas do painel:** mudam só onde a célula do painel mudou entre a v15.1 e a v16, na mesma companhia e referência (causa `contabil`).
+  - No painel da formação, 40.399 células mudam. A maioria são as duas colunas da política de escopo, que mudam em todas as linhas porque a política v16 tem outro sha.
+  - Nas demonstrações anteriores, mudam 38.598 células.
+- **Sinais:** mudam só nos 4 sucessores (causa `selecao_previa_da_antecessora`, 488 células). Eles mudam no beta, nos retornos ajustados por fatores e em `factor_status_3m`.
+- **Série B3 (`serie_b3`):** o arquivo v16 sem a RUMO3.B3 é igual ao da v15.
+  - Por isso a origem do preço (snapshot e sha256 do gráfico) muda em 2.545 linhas de retorno, sem mudança de preço ou de retorno.
+  - O sha256 do arquivo de séries passa de 411bd032856f… na v15 para 9c691f2af042… na v16.
+- **Demais saídas:** retornos, seleção, candidatos, calendário e correções de retorno conferem sem outra diferença.

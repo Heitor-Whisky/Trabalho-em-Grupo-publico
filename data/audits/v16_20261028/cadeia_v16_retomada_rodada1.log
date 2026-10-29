@@ -1,0 +1,24 @@
+== pulado: data/audits/v16_20261028/atualizar_universo.log
+== pulado: data/audits/v16_20261028/copiar.log
+== pulado: data/audits/v16_20261028/comparar.log
+== pulado: data/audits/v16_20261028/config_release_1.log
+== pulado: release (retomada)
+== pulado: data/audits/formacao_v16_20261028/preparar_formacao_v16.log
+== pulado: data/audits/formacao_v16_20261028/formacao_v16.log
+== pulado: data/audits/formacao_v16_20261028/variantes_v16.log
+== pulado: data/audits/formacao_v16_20261028/trava_formacao_v16.log
+== pulado: data/audits/didatico_v16_20261028/metadados_v16.log
+== pulado: data/audits/didatico_v16_20261028/revisoes_conhecidas_v16.log
+== pulado: data/audits/didatico_v16_20261028/marcas_v16.log
+== pulado: data/audits/didatico_v16_20261028/equivalencia_escopo_b3_v16.log
+== pulado: data/audits/didatico_v16_20261028/alertas_comparabilidade_v16.log
+== pulado: data/audits/didatico_v16_20261028/correcoes_valor_v16.log
+== pulado: data/audits/didatico_v16_20261028/config_v16.log
+== pulado: data/audits/didatico_v16_20261028/prepare_estimation_v16.log
+== pulado: data/audits/didatico_v16_20261028/trava_v16.log
+== data/audits/didatico_v16_20261028/gretl_v16.log.txt 01:25:17
+{"retorno_gretl": 0, "erros_no_log": [], "trimestres_vazios": [8047], "linha_do_calendario_firm_id": 701, "conferencia": {"V151_INPUT_ROWS": {"gretl": 11756.0, "base": 11756, "igual": true}, "INPUT_ROWS": {"gretl": 11756.0, "base": 11756, "igual": true}, "V151_BASIC_ROWS": {"gretl": 11756.0, "base": 11756, "igual": true}, "V151_COMMON_ROWS": {"gretl": 11490.0, "base": 11490, "igual": true}, "COMMON_SAMPLE_ROWS": {"gretl": 11490.0, "base": 11490, "igual": true}, "V151_MARKET_ROWS": {"gretl": 9501.0, "base": 9501, "igual": true}, "V151_SCOPE_B3_ROWS": {"gretl": 31.0, "base": 31, "igual": true}, 
+== data/audits/estimacao_v16_20261028/config_estimacao_v16.log 01:25:21
+{"configuracao": "examples/estimate_v16.json", "base": "../data/exports/mestrado_didatico_v16_20261028", "saida": "../data/audits/estimacao_v16_20261028/v16", "amostras_grade": 19}
+== data/audits/estimacao_v16_20261028/estimacao_v16.log 01:25:21
+== falhou: data/audits/estimacao_v16_20261028/estimacao_v16.log

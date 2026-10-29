@@ -1,0 +1,41 @@
+== pulado: data/audits/v16_20261028/atualizar_universo.log
+== pulado: data/audits/v16_20261028/copiar.log
+== pulado: data/audits/v16_20261028/comparar.log
+== pulado: data/audits/v16_20261028/config_release_1.log
+== pulado: release (retomada)
+== pulado: data/audits/formacao_v16_20261028/preparar_formacao_v16.log
+== pulado: data/audits/formacao_v16_20261028/formacao_v16.log
+== pulado: data/audits/formacao_v16_20261028/variantes_v16.log
+== pulado: data/audits/formacao_v16_20261028/trava_formacao_v16.log
+== data/audits/didatico_v16_20261028/metadados_v16.log 01:13:30
+{"linhas": 269206, "chaves_v13_ausentes": 0, "chaves_novas": 168, "chaves_v13_alteradas": 282, "companhias_inesperadas": ["BR_CVM_023450"], "colunas_alteradas": {"value": 189, "result_available_from": 149, "result_known_at_observation_cutoff": 149, "accepted_series_source_scopes": 7, "unit": 35, "component_documents": 66, "calculation_route": 43, "reasons": 241}}
+trava da v15 (decidida abaixo): trava dos metadados: chave ausente, nova ou alterada fora das companhias documentadas no release-panel v15
+== data/audits/didatico_v16_20261028/revisoes_conhecidas_v16.log 01:13:33
+{"linhas_da_formacao": 18629, "linhas_marcadas_v15_2": 524, "linhas_marcadas_v16": 524, "mudancas": {}, "companhias_com_mudanca": [], "sem_causa": []}
+== data/audits/didatico_v16_20261028/marcas_v16.log 01:13:34
+{"linhas": 18629, "capitalizacao_corrigida_v15_2": 12, "capitalizacao_corrigida_v15_3": 51, "marcadas_pela_capitalizacao_v15_3": 39, "ja_marcadas_na_v15_2": 0, "companhias": ["BR_CVM_009083", "BR_CVM_024953", "BR_CVM_025038", "BR_CVM_025046", "BR_CVM_025089", "BR_CVM_025259", "BR_CVM_025330", "BR_CVM_025372", "BR_CVM_025895", "BR_CVM_026000", "BR_CVM_027707"]}
+{"linhas": 18629, "linhas_v15_3": 18618, "linhas_rumo": 11, "marcas_da_rumo": {"individual_presumido": 0, "individual_documentado": 0, "ttm_trimestres_aceitos": 0, "continuidade_sem_ponte": 0, "janela_apos_cancelamento_registro": 2, "v12_escopo_operando": 0, "v12_mills": 0, "v12_controladores": 0, "v12_tolerancia": 0, "v12_rota_fiscal": 0, "v12_escala": 0, "v12_cemig": 0, "v12_camil": 0, "v12_datacao_e2": 0, "ir_diferido_revertido": 0, "ponta_sem_negocio_cotahist": 0, "direito_no_preco_minimo_ate_1pp": 0, "transicao_ifrs16": 0, "sinal_mercado_ajustado": 0, "capitalizacao_pos_documento": 0, "ca
+== data/audits/didatico_v16_20261028/equivalencia_escopo_b3_v16.log 01:13:40
+{"variaveis_testadas": 503, "equivalentes": 288, "razoes_equivalentes": 288, "catalogo_v15_1": 576, "catalogo_v16": 576, "entraram": 0, "sairam": 0, "por_variavel": {"cfo_ttm|False": 70, "cfo_ttm|True": 35, "net_income_total_ttm|False": 50, "net_income_total_ttm|True": 149, "revenue_ttm|False": 95, "revenue_ttm|True": 104}}
+== data/audits/didatico_v16_20261028/alertas_comparabilidade_v16.log 01:21:11
+{"v12_1": 476, "v16": 483, "rumo": 7, "formacoes_da_rumo": 11, "conferencia": [{"formation_date": "2014-09-30", "reference_date": "2014-06-30", "regra": [false, false], "alerta": [false, false]}, {"formation_date": "2014-12-31", "reference_date": "2014-09-30", "regra": [false, false], "alerta": [false, false]}, {"formation_date": "2015-03-31", "reference_date": "2014-12-31", "regra": [false, false], "alerta": [false, false]}, {"formation_date": "2015-06-30", "reference_date": "2015-03-31", "regra": [false, false], "alerta": [false, false]}, {"formation_date": "2015-09-30", "reference_date": "2
+== data/audits/didatico_v16_20261028/correcoes_valor_v16.log 01:21:14
+{"v11": 8, "v16": 11, "novas": [{"company_id": "BR_CVM_018414", "reference_date": "2016-12-31", "variable": "asset_turnover_ttm", "valor_original": "0.004306281404735536"}, {"company_id": "BR_CVM_022330", "reference_date": "2013-03-31", "variable": "cfo_ttm", "valor_original": "-1142416.0"}, {"company_id": "BR_CVM_022330", "reference_date": "2013-03-31", "variable": "cfo_assets_ttm", "valor_original": "-0.060992599545439584"}]}
+== data/audits/didatico_v16_20261028/config_v16.log 01:21:15
+{"principal": "examples/prepare_didactic_panel_v16.json", "insumos": ["comparability_alerts", "documents", "e10_reconstructions", "fallback_panel", "fca_archives", "lineage", "panel", "previous_sample", "registry", "returns", "row_flags", "scale_panel", "scope_equivalence", "universe", "v9_returns", "v9_window_alerts", "value_corrections", "window_alerts"], "company_flags": 4}
+== data/audits/didatico_v16_20261028/prepare_estimation_v16.log 01:21:15
+  save('extremos_inspecao',audit.loc[audit.return_raw.notna()].assign(abs_return=lambda x:x.return_raw.abs()).nlargest(15,'abs_return')[KEY+['name','ticker','entry_date','exit_date','entry_adjusted_close','exit_adjusted_close','return_raw','included_main','primary_exclusion','exclusion_reasons',endpoint_column,'presence','source_entry_snapshot','source_exit_snapshot']])
+{"observations": 11756, "companies": 352, "reference_start": "2011-03-31", "reference_end": "2026-03-31", "signal_start": "2011-06-30", "signal_end": "2026-06-30", "original_companies": 430, "operational_companies": 429, "additional_companies": 0, "operational_observations": 18629, "median_observations_per_company": 30.0, "min_observations_per_company": 1, "max_observations_per_company": 58, "single_observation_companies": 10, "overlapping_windows": 5173, "inherited_individual": 752, "first_version_missing": 1501, "non_civil_references": 33, "sample_gap_companies": 122, "sample_gap_positions":
+== data/audits/didatico_v16_20261028/trava_v16.log 01:23:25
+== falhou: data/audits/didatico_v16_20261028/trava_v16.log
+Traceback (most recent call last):
+  File "C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo\data\audits\didatico_v16_20261028\trava_v16.py", line 211, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo\data\audits\didatico_v16_20261028\trava_v16.py", line 115, in main
+    rows = a2.filter(m).with_columns(pl.Series("v16", b2[c].filter(m).cast(pl.String)), pl.col(c).cast(pl.String).alias("v15_5"))
+                                                      ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\hcarr\anaconda3\envs\P314\Lib\site-packages\polars\series\series.py", line 4795, in cast
+    return self._from_pyseries(self._s.cast(dtype, strict, wrap_numerical))
+                               ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+polars.exceptions.InvalidOperationError: cannot cast List type (inner: 'String', to: 'String')

@@ -350,13 +350,22 @@ class QuarterlyResearch:
         period stands in for it in the average stock, labeled with the hypothesis prior_year_balance_individual_scope. "Does not exist":
         no consolidated row of the account and window filed by the cutoff, or only consolidated rows equal to zero (the comparative
         column of the first consolidated statement filled with 0, a placeholder: label zero_comparative_placeholder) while the
-        individual balance of the period is not zero. Returns (prior cell, average cell) or None (rule not applicable)."""
+        individual balance of the period is not zero. Returns (prior cell, average cell) or None (rule not applicable).
+        v16 stage key prior_year_balance_zero_comparative_rules (list of rule-id prefixes; off when absent): a consolidated comparative
+        that a documentary control rule with one of these prefixes marked as a placeholder (reason documented_window_not_reported, every
+        excluded source row by such a rule) counts as the zero placeholder above, with the same hypothesis; without the key the v16
+        zero-comparative rules would switch this v14 rule off for exactly the balances it was written for."""
         if self.cfg.get("prior_year_balance_after_scope_transition") != "individual_hypothesis":
             return None
         if engine.consolidated is not True or current.value is None or current.reasons:
             return None
         absent = prior.value is None and "account_period_not_available_at_cutoff" in prior.reasons
         zero = prior.value is not None and prior.value == 0 and not prior.reasons
+        prefixes = tuple(self.cfg.get("prior_year_balance_zero_comparative_rules") or ())
+        placeholders = (prior.calculation or {}).get("excluded_source_placeholders") or []
+        zero = zero or bool(prefixes and prior.value is None and prior.reasons == {"documented_window_not_reported"} and placeholders
+                            and all(p.get("applied_rule_ids") and all(str(i).startswith(prefixes) for i in p["applied_rule_ids"])
+                                    for p in placeholders))
         if not (absent or zero):
             return None
         rows, docs, breaks = getattr(self, "_scope_transition_context", (None, None, None))

@@ -11241,5 +11241,9 @@
     "divergent_pairs": 27,
     "effective_scope": true
   },
-  "prior_year_balance_after_scope_transition": "individual_hypothesis"
+  "prior_year_balance_after_scope_transition": "individual_hypothesis",
+  "prior_year_balance_zero_comparative_rules": [
+    "MECHANICAL_ZERO_COMPARATIVE_",
+    "REVIEWED_COMPARATIVE_"
+  ]
 }

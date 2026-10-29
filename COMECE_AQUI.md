@@ -2,8 +2,15 @@
 
 ## Quero iniciar os exercícios de regressão em painel
 
-**Base atual: [base v15.5 para Gretl](data/exports/mestrado_didatico_v15_5_20261028/base_gretl.csv)**, aberta por [abrir_no_gretl.inp](data/exports/mestrado_didatico_v15_5_20261028/abrir_no_gretl.inp) ([LEIA_ME da v15.5](data/exports/mestrado_didatico_v15_5_20261028/LEIA_ME_BASE_DIDATICA_V15_5.md)).
-- **v15.5 (28/10/2026):** a revisão geral do projeto. São 11.762 observações de 351 companhias (ampliado 11.490, mercado 9.498); no período principal, desde 2012, 11.756:
+**Base atual: [base v16 para Gretl](data/exports/mestrado_didatico_v16_20261028/base_gretl.csv)**, aberta por [abrir_no_gretl.inp](data/exports/mestrado_didatico_v16_20261028/abrir_no_gretl.inp) ([LEIA_ME da v16](data/exports/mestrado_didatico_v16_20261028/LEIA_ME_BASE_DIDATICA_V16.md)).
+- **v16 (29/10/2026):** a entrega única do plano v16, com a rodada contábil refeita inteira.
+  - **Contagens:** 11.762 observações de 352 companhias, ampliado 11.495 e mercado 9.505. No período principal, desde 2012, são 11.756.
+  - **Rumo Logística:** entra no painel contábil, como antecessora da Rumo S.A. Tem 4 linhas na base, todas fora do mercado.
+  - **Comparativos zerados da primeira consolidação:** deixam de ser lidos como zero real. Uma parte foi conferida no PDF; a outra é um bloco mecânico, que pode ser recusado.
+  - **Correções do motor e da formação:** entre elas, os betas com antecessora de outra companhia.
+  - **Estimação pelo módulo** `marketdata/estimation`, com o bootstrap selvagem também nos efeitos fixos. A especificação principal é a da v15.5. Está em [estimacao_v16](data/audits/estimacao_v16_20261028/LEIA_ME.md).
+  - **Planilha:** [BASE_ESTUDO_MESTRADO_v16.xlsx](BASE_ESTUDO_MESTRADO_v16.xlsx).
+- **v15.5 (28/10/2026), preservada:** a revisão geral do projeto. São 11.762 observações de 351 companhias (ampliado 11.490, mercado 9.498); no período principal, desde 2012, 11.756:
   - **beta das sucessões corrigido** (ELPL3 e PCAR3, 28 linhas: o mês da sucessão contava duas vezes) e **crescimento da receita de período irregular fora dos conjuntos** (6 linhas);
   - **especificação principal adotada**: desde 2012, t agrupado por companhia e data com p pela t de Student, primeiro divulgado. Tabela principal, magnitudes, wild bootstrap, Driscoll-Kraay e testes fora da amostra em [estimacao_v15_5](data/audits/estimacao_v15_5_20261028/LEIA_ME.md);
   - configuração achatada, ponto de entrada único (`scripts/rodar_entrega.py`), insumos da base no git (`scripts/verificar_clone.py`) e portão de qualidade ampliado;
@@ -21,7 +28,7 @@
   - o Gretl preserva os trimestres civis (2011T4 como período vazio): defasagens e diferenças respeitam a distância correta;
   - a convenção do primeiro divulgado está descrita e medida (marca `revisao_conhecida_nao_usada`, 347 linhas); o fora da amostra não mostra capacidade preditiva relevante (R² máximo +0,0047);
   - estimação em [estimacao_v15_2](data/audits/estimacao_v15_2_20261026/LEIA_ME.md); planilha [BASE_ESTUDO_MESTRADO_v15_2.xlsx](BASE_ESTUDO_MESTRADO_v15_2.xlsx).
-- **v15.1 (26/10/2026), preservada; painel vigente:** 11.762 observações de 351 companhias (ampliado 11.496, mercado 9.501), a resposta à [auditoria independente da v15](data/audits/auditoria_independente_v15_20261026/RELATORIO_AUDITORIA_V15.md):
+- **v15.1 (26/10/2026), preservada (o painel v15.1 é o das bases v15.1 a v15.5):** 11.762 observações de 351 companhias (ampliado 11.496, mercado 9.501), a resposta à [auditoria independente da v15](data/audits/auditoria_independente_v15_20261026/RELATORIO_AUDITORIA_V15.md):
   - saem as versões do RAD que nenhuma formação viu como a mais recente (2.824) e uma com erro evidenciado no próprio documento; os lucros da Iochpe-Maxion (30/06/2023) e da Coelce (31/12/2021) passam aos valores conhecidos na formação, e as 116 formações da triagem estão classificadas uma a uma;
   - sinais de mercado com o corte estrito (a janela de correção só entra quando sai até a formação), recalculados sem excluir linhas;
   - rastreabilidade documental completa, manifesto conferido e cobertura descrita (2011 residual, companhias com poucas observações e as três medidas de histórico); contra a v15, entram 18 linhas e não sai nenhuma;
@@ -37,7 +44,12 @@ Abra `abrir_interface.cmd`. A página inicial, **Entrega atual**, lê o catálog
 
 ## Quero consultar os dados do mestrado
 
-**Painel atual: v15.1**, também o da base v15.5 (descrito no [LEIA_ME da base v15.1](data/exports/mestrado_didatico_v15_1_20261026/LEIA_ME_BASE_DIDATICA_V15_1.md); rodada em `data/audits/v15_1_20261026`, com o reapresentado da v15; Parquet em `data/exports/v15_1_20261026`). São 19.217 observações de 428 companhias. Excel: [PAINEL_FUNDAMENTOS_MESTRADO_v15_1.xlsx](PAINEL_FUNDAMENTOS_MESTRADO_v15_1.xlsx), aba Painel. O atalho `ENTREGA_FINAL/ATUAL/ABRIR_EXCEL.cmd` abre esse Excel e a planilha da base; como ler as colunas está na [entrega atual](ENTREGA_FINAL/ATUAL/LEIA_ME.md).
+**Painel atual: v16**, também o da base v16. A rodada e o comparador contra o v15.1 estão em [data/audits/v16_20261028](data/audits/v16_20261028/LEIA_ME.md), com o PIT, o reapresentado e o ICPC 09. O Parquet fica em `data/exports/v16_20261028`.
+
+- São 19.229 observações de 429 companhias.
+- Excel: `PAINEL_FUNDAMENTOS_MESTRADO_v16.xlsx`, aba Painel. Ele fica na raiz e fora do git; refaça-o com o exportador, como está na entrega atual.
+- O atalho `ENTREGA_FINAL/ATUAL/ABRIR_EXCEL.cmd` abre esse Excel e a planilha da base.
+- Como ler as colunas: na [entrega atual](ENTREGA_FINAL/ATUAL/LEIA_ME.md).
 
 ## Quero usar o programa para outra extração
 

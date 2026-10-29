@@ -1,0 +1,114 @@
+{
+  "inputs": {
+    "panel": "../../../../exports/v16_20261028/painel_fundamentos.parquet",
+    "prices": "../../../../research/precos_yahoo_v12_20261017/precos.parquet",
+    "sources": "../../../../research/precos_yahoo_v12_20261017/fontes.csv",
+    "candidates": "../../candidatos_v16.csv",
+    "supplementary_prices": "../../series_b3_formacao_v16.parquet",
+    "risk_free": "../../../../research/cdi_bcb_20261002/cdi_diario.parquet",
+    "liquidity_volumes": "../../volumes_liquidez_v16.parquet",
+    "liquidity_successions": "../../../formacao_v12_1_20261017/sucessoes_liquidez_v12_1.csv",
+    "return_corrections": "../../../formacao_v12_1_20261017/correcoes_retorno_v12_1.parquet",
+    "market_factors": "../../../../research/nefin_20261018/nefin_factors.csv",
+    "market_capitalization": "../../../../research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet",
+    "signal_reference_series": [
+      "../../../../research/serie_b3_v15_20261024/serie_b3_20261002/series_b3.parquet",
+      "../../../../research/serie_b3_recuperadas_20261003/series_b3.parquet",
+      "../../../../research/serie_b3_v15_20261024/serie_b3_v11_20261004/series_b3.parquet",
+      "../../../../research/serie_b3_sucessoes_v11_20261004/series_b3.parquet",
+      "../../../../research/serie_b3_fictor_v11_20261004/series_b3.parquet",
+      "../../../../research/serie_b3_smiles_v11_2_20261005/series_b3.parquet",
+      "../../../../research/serie_b3_v15_20261024/serie_b3_v12_20261017/series_b3.parquet",
+      "../../../../research/serie_b3_v12_1_20261017/series_b3.parquet"
+    ]
+  },
+  "output": "resultado",
+  "formation_start": "2011-06-30",
+  "formation_end": "2026-06-30",
+  "maximum_statement_age_days": 200,
+  "minimum_symbols_per_day": 20,
+  "benchmark_symbol": "^BVSP",
+  "instrument_policy": {
+    "mode": "share_class_priority",
+    "class_priority": [
+      [
+        "ON"
+      ],
+      [
+        "PN",
+        "PNA",
+        "PNB",
+        "PNC",
+        "PND"
+      ],
+      [
+        "UNT"
+      ]
+    ],
+    "tie_break": [
+      "mean_daily_volume",
+      "presence",
+      "ticker"
+    ],
+    "minimum_presence": 0.95,
+    "minimum_coverage": 1.0,
+    "left_censored_uses_yahoo_first_bar": true,
+    "alternative_class_priority": [
+      [
+        "ON",
+        "PN",
+        "PNA",
+        "PNB",
+        "PNC",
+        "PND",
+        "UNT"
+      ]
+    ],
+    "fallback_minimum_presence": 0.9,
+    "fallback_minimum_history_days": 182,
+    "presence_sessions": "provider_or_b3_trade"
+  },
+  "flag_beyond_panel_horizon": true,
+  "risk_free_rate_column": "cdi_pct_dia",
+  "statement_fallback": true,
+  "liquidity_volume_basis_label": true,
+  "market_signals": {
+    "beta_min_months": 24,
+    "beta_max_months": 60,
+    "event_corrections": {
+      "divergence": 0.03,
+      "material_log": 0.01,
+      "provider_return_from_series": true,
+      "known_at_formation": true,
+      "event_dates_in_span": true,
+      "known_at_rolled_exit": false,
+      "chain_documented_segments": true,
+      "chain_same_bar_rules": true
+    },
+    "signal_successions": true,
+    "signal_b3_trades": true,
+    "signal_successions_by_date": true,
+    "signal_previous_selection": true,
+    "signal_successions_single_month": true,
+    "signal_previous_selection_predecessors": [
+      {
+        "company_id": "BR_CVM_023264",
+        "predecessor": "BR_CVM_018112"
+      },
+      {
+        "company_id": "BR_CVM_023574",
+        "predecessor": "BR_CVM_022438"
+      },
+      {
+        "company_id": "BR_CVM_018970",
+        "predecessor": "BR_CVM_018350"
+      },
+      {
+        "company_id": "BR_CVM_017450",
+        "predecessor": "BR_CVM_023450"
+      }
+    ]
+  },
+  "endpoint_b3_trades": true,
+  "endpoint_roll_sessions": 3
+}

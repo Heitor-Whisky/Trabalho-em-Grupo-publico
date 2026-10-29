@@ -1,0 +1,94 @@
+{
+  "release": "v16",
+  "output": "../../../exports/v16_20261028",
+  "previous_delivery": "../../../exports/v15_1_20261026",
+  "previous_gap_cells": "../../v15_1_20261026/pit/lacunas_final/celulas.parquet",
+  "expected_previous": {
+    "rows": 19217,
+    "companies": 428
+  },
+  "runs": {
+    "pit": "../pit/reintegrado",
+    "restated": "../restated/reintegrado",
+    "pit_gaps": "../pit/lacunas_final",
+    "restated_gaps": "../restated/lacunas",
+    "icpc09": "../icpc09/regeneracao"
+  },
+  "documents": "../documents_v16.parquet",
+  "selection": "../../../research/round19/selecao_v16.parquet",
+  "universe": "../../../research/round19/universo_v16.parquet",
+  "new_flag": "new_v16",
+  "allowed_changes": {
+    "BR_CVM_003174": "v16 (comparador v16 × v15.1, causas lidas das trilhas): comparativo_zerado_mecanico",
+    "BR_CVM_004693": "v16 (comparador v16 × v15.1, causas lidas das trilhas): comparativo_zerado_mecanico, curadoria_pdf",
+    "BR_CVM_004863": "v16 (comparador v16 × v15.1, causas lidas das trilhas): comparativo_zerado_mecanico",
+    "BR_CVM_005207": "v16 (comparador v16 × v15.1, causas lidas das trilhas): comparativo_zerado_mecanico",
+    "BR_CVM_005258": "v16 (comparador v16 × v15.1, causas lidas das trilhas): comparativo_zerado_mecanico",
+    "BR_CVM_008818": "v16 (comparador v16 × v15.1, causas lidas das trilhas): comparativo_zerado_mecanico",
+    "BR_CVM_011207": "v16 (comparador v16 × v15.1, causas lidas das trilhas): invariancia_escopo_efetivo",
+    "BR_CVM_011258": "v16 (comparador v16 × v15.1, causas lidas das trilhas): invariancia_escopo_efetivo",
+    "BR_CVM_011592": "v16 (comparador v16 × v15.1, causas lidas das trilhas): comparativo_zerado_mecanico",
+    "BR_CVM_014443": "v16 (comparador v16 × v15.1, causas lidas das trilhas): comparativo_zerado_mecanico",
+    "BR_CVM_016993": "v16 (comparador v16 × v15.1, causas lidas das trilhas): comparativo_zerado_mecanico",
+    "BR_CVM_018368": "v16 (comparador v16 × v15.1, causas lidas das trilhas): comparativo_zerado_mecanico",
+    "BR_CVM_020044": "v16 (comparador v16 × v15.1, causas lidas das trilhas): comparativo_zerado_mecanico",
+    "BR_CVM_020540": "v16 (comparador v16 × v15.1, causas lidas das trilhas): comparativo_zerado_mecanico",
+    "BR_CVM_020575": "v16 (comparador v16 × v15.1, causas lidas das trilhas): janela_substituida",
+    "BR_CVM_021334": "v16 (comparador v16 × v15.1, causas lidas das trilhas): comparativo_zerado_mecanico",
+    "BR_CVM_021440": "v16 (comparador v16 × v15.1, causas lidas das trilhas): comparativo_zerado_mecanico",
+    "BR_CVM_022012": "v16 (comparador v16 × v15.1, causas lidas das trilhas): comparativo_zerado_mecanico",
+    "BR_CVM_022330": "v16 (comparador v16 × v15.1, causas lidas das trilhas): invariancia_escopo_efetivo",
+    "BR_CVM_022691": "v16 (comparador v16 × v15.1, causas lidas das trilhas): comparativo_zerado_mecanico",
+    "BR_CVM_022780": "v16 (comparador v16 × v15.1, causas lidas das trilhas): comparativo_zerado_mecanico, curadoria_pdf",
+    "BR_CVM_024236": "v16 (comparador v16 × v15.1, causas lidas das trilhas): comparativo_zerado_mecanico",
+    "BR_CVM_024929": "v16 (comparador v16 × v15.1, causas lidas das trilhas): comparativo_zerado_mecanico, curadoria_pdf",
+    "BR_CVM_025089": "v16 (comparador v16 × v15.1, causas lidas das trilhas): comparativo_zerado_mecanico, invariancia_escopo_efetivo",
+    "BR_CVM_025232": "v16 (comparador v16 × v15.1, causas lidas das trilhas): comparativo_zerado_mecanico",
+    "BR_CVM_025372": "v16 (comparador v16 × v15.1, causas lidas das trilhas): comparativo_zerado_mecanico",
+    "BR_CVM_025470": "v16 (comparador v16 × v15.1, causas lidas das trilhas): comparativo_zerado_mecanico",
+    "BR_CVM_025500": "v16 (comparador v16 × v15.1, causas lidas das trilhas): comparativo_zerado_mecanico",
+    "BR_CVM_025690": "v16 (comparador v16 × v15.1, causas lidas das trilhas): comparativo_zerado_mecanico",
+    "BR_CVM_025704": "v16 (comparador v16 × v15.1, causas lidas das trilhas): comparativo_zerado_mecanico",
+    "BR_CVM_026026": "v16 (comparador v16 × v15.1, causas lidas das trilhas): comparativo_zerado_mecanico",
+    "BR_CVM_026069": "v16 (comparador v16 × v15.1, causas lidas das trilhas): comparativo_zerado_mecanico"
+  },
+  "labels": {
+    "previous": "v15_1",
+    "current": "v16",
+    "previous_text": "v15.1",
+    "current_text": "v16",
+    "new_group": "nova_v16",
+    "previous_group": "428_v15_1"
+  },
+  "workbook": "../../../PAINEL_FUNDAMENTOS_MESTRADO_v16.xlsx",
+  "companies_sheet": "empresas_v16.parquet",
+  "guide": {
+    "assunto": "Painel v16",
+    "drop_subject_prefixes": [
+      "O que muda na ",
+      "O que mudou nesta entrega"
+    ],
+    "orientacao": "Painel v16 (28/10/2026): a v15.1 com a Rumo Logística (BR_CVM_023450, antecessora da Rumo S.A.), os comparativos consolidados zerados de primeira consolidação tratados como janela não apresentada (catálogo v7, com a equivalência pelo individual onde a receita corrente é igual), e as correções do motor da Fase 1 (invariância do DFC no escopo efetivo, janela substituída em todas as linhas, escopo da TIM 2026). Cada célula alterada tem a causa lida na trilha. {rows} observações, {companies} companhias."
+  },
+  "allowed_columns": {
+    "scope_policy_version": "v16: política de escopo v16 (scope_policy_v16.json, entradas da curadoria dos comparativos zerados)",
+    "scope_policy_sha256": "v16: política de escopo v16 (scope_policy_v16.json, entradas da curadoria dos comparativos zerados)"
+  },
+  "renamed_keys": [],
+  "csv_outputs": {
+    "parquet_only": [
+      "painel_reapresentado"
+    ]
+  },
+  "quality_gate": {
+    "accounts": "../current_candidate_accounts_v16.parquet",
+    "controls": "../account_controls_reviewed_v11.parquet",
+    "require_ok": [
+      "chaves_painel",
+      "dicionario_painel",
+      "escala_suspeita"
+    ],
+    "scale_explanations": "../escala/explicacao_escala_suspeita_v16.csv"
+  },
+  "allowed_new_keys": []
+}

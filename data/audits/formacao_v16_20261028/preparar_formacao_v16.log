@@ -1,0 +1,1 @@
+{"insumos": {"panel": "../../exports/v16_20261028/painel_fundamentos.parquet", "candidates": "candidatos_v16.csv", "supplementary_prices": "series_b3_formacao_v16.parquet", "liquidity_volumes": "volumes_liquidez_v16.parquet"}, "pares": 4, "saida": "resultado"}

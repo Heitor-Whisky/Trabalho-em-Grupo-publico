@@ -1,0 +1,65 @@
+company_id,reference_date,observation_document,assets,classe_diagnostico,explicacao,detalhe
+BR_CVM_006815,2011-03-31,BR_CVM_006815|ITR|2011-03-31|1|9734,134374.0,x1000,correcao_datada_depois_do_corte,regra V12-SCALE com evidência de 2013-08-01; observação conhecida em 2011-06-15
+BR_CVM_006815,2011-06-30,BR_CVM_006815|ITR|2011-06-30|1|10485,132918.0,sem_evidencia,correcao_datada_depois_do_corte,regra V12-SCALE com evidência de 2013-08-01; observação conhecida em 2011-08-03
+BR_CVM_010960,2020-03-31,BR_CVM_010960|ITR|2020-03-31|1|94368,32852.0,sem_evidencia,evidencia_insuficiente_fase_1,não corrigido no item 1.7 por falta de pares entre escalas
+BR_CVM_016705,2023-06-30,BR_CVM_016705|ITR|2023-06-30|1|130588,4665228679.0,consistente,valor_confirmado_pela_companhia,republicação na mesma escala (diagnóstico do item 1.7)
+BR_CVM_016705,2023-09-30,BR_CVM_016705|ITR|2023-09-30|3|138082,4695072604.0,consistente,valor_confirmado_pela_companhia,republicação na mesma escala (diagnóstico do item 1.7)
+BR_CVM_016705,2023-12-31,BR_CVM_016705|DFP|2023-12-31|1|135174,4738841410.0,consistente,valor_confirmado_pela_companhia,republicação na mesma escala (diagnóstico do item 1.7)
+BR_CVM_016705,2024-03-31,BR_CVM_016705|ITR|2024-03-31|3|138084,4738851824.0,consistente,valor_confirmado_pela_companhia,republicação na mesma escala (diagnóstico do item 1.7)
+BR_CVM_016705,2024-06-30,BR_CVM_016705|ITR|2024-06-30|2|141425,4738851682.0,consistente,valor_confirmado_pela_companhia,republicação na mesma escala (diagnóstico do item 1.7)
+BR_CVM_016705,2024-09-30,BR_CVM_016705|ITR|2024-09-30|2|143502,4810314862.0,consistente,valor_confirmado_pela_companhia,republicação na mesma escala (diagnóstico do item 1.7)
+BR_CVM_016705,2024-12-31,BR_CVM_016705|DFP|2024-12-31|1|146094,4663342715.0,sem_evidencia,serie_continua_com_os_vizinhos,"razão do ativo para o anterior 0.9694464601140698, para o seguinte 0.9999710939109051"
+BR_CVM_016705,2025-03-31,BR_CVM_016705|ITR|2025-03-31|2|148153,4663207916.0,consistente,valor_confirmado_pela_companhia,republicação na mesma escala (diagnóstico do item 1.7)
+BR_CVM_016705,2025-06-30,BR_CVM_016705|ITR|2025-06-30|1|151384,4663206214.0,consistente,valor_confirmado_pela_companhia,republicação na mesma escala (diagnóstico do item 1.7)
+BR_CVM_016705,2025-09-30,BR_CVM_016705|ITR|2025-09-30|1|153389,4663206214.0,consistente,valor_confirmado_pela_companhia,republicação na mesma escala (diagnóstico do item 1.7)
+BR_CVM_018368,2023-12-31,BR_CVM_018368|DFP|2023-12-31|1|134350,0.0,consistente,valor_confirmado_pela_companhia,republicação na mesma escala (diagnóstico do item 1.7)
+BR_CVM_019313,2016-12-31,BR_CVM_019313|DFP|2016-12-31|1|62964,50040000.0,consistente,valor_confirmado_pela_companhia,republicação na mesma escala (diagnóstico do item 1.7)
+BR_CVM_019313,2017-03-31,BR_CVM_019313|ITR|2017-03-31|1|64780,33622000.0,sem_evidencia,serie_continua_com_os_vizinhos,"razão do ativo para o anterior 0.671902478017586, para o seguinte 1.0054428647909106"
+BR_CVM_019313,2017-06-30,BR_CVM_019313|ITR|2017-06-30|1|67651,33805000.0,sem_evidencia,serie_continua_com_os_vizinhos,"razão do ativo para o anterior 1.0054428647909106, para o seguinte 1.0138441059014938"
+BR_CVM_019313,2017-09-30,BR_CVM_019313|ITR|2017-09-30|1|69998,34273000.0,sem_evidencia,serie_continua_com_os_vizinhos,"razão do ativo para o anterior 1.0138441059014938, para o seguinte None"
+BR_CVM_019313,2017-12-31,BR_CVM_019313|DFP|2017-12-31|1|72843,34493000.0,consistente,valor_confirmado_pela_companhia,republicação na mesma escala (diagnóstico do item 1.7)
+BR_CVM_019313,2018-03-31,BR_CVM_019313|ITR|2018-03-31|1|74068,34671000.0,consistente,valor_confirmado_pela_companhia,republicação na mesma escala (diagnóstico do item 1.7)
+BR_CVM_019313,2018-06-30,BR_CVM_019313|ITR|2018-06-30|1|76945,34762000.0,consistente,valor_confirmado_pela_companhia,republicação na mesma escala (diagnóstico do item 1.7)
+BR_CVM_020184,2011-03-31,BR_CVM_020184|ITR|2011-03-31|1|7805,61000.0,consistente,valor_confirmado_pela_companhia,republicação na mesma escala (diagnóstico do item 1.7)
+BR_CVM_020184,2011-06-30,BR_CVM_020184|ITR|2011-06-30|1|11362,62000.0,consistente,valor_confirmado_pela_companhia,republicação na mesma escala (diagnóstico do item 1.7)
+BR_CVM_020184,2011-09-30,BR_CVM_020184|ITR|2011-09-30|1|12721,62000.0,consistente,valor_confirmado_pela_companhia,republicação na mesma escala (diagnóstico do item 1.7)
+BR_CVM_020184,2012-03-31,BR_CVM_020184|ITR|2012-03-31|1|17525,88000.0,consistente,valor_confirmado_pela_companhia,republicação na mesma escala (diagnóstico do item 1.7)
+BR_CVM_021393,2026-03-31,BR_CVM_021393|ITR|2026-03-31|2|158087,0.0,consistente,valor_confirmado_pela_companhia,republicação na mesma escala (diagnóstico do item 1.7)
+BR_CVM_021393,2026-06-30,BR_CVM_021393|ITR|2026-06-30|1|160580,0.0,consistente,valor_confirmado_pela_companhia,republicação na mesma escala (diagnóstico do item 1.7)
+BR_CVM_022675,2011-03-31,BR_CVM_022675|ITR|2011-03-31|1|13330,14186000.0,consistente,valor_confirmado_pela_companhia,republicação na mesma escala (diagnóstico do item 1.7)
+BR_CVM_022675,2011-06-30,BR_CVM_022675|ITR|2011-06-30|1|13333,12303000.0,consistente,valor_confirmado_pela_companhia,republicação na mesma escala (diagnóstico do item 1.7)
+BR_CVM_022772,2011-12-31,BR_CVM_022772|DFP|2011-12-31|1|16037,5000.0,consistente,valor_confirmado_pela_companhia,republicação na mesma escala (diagnóstico do item 1.7)
+BR_CVM_024783,2019-03-31,BR_CVM_024783|ITR|2019-03-31|1|85633,10.0,sem_evidencia,veiculo_pre_operacional,ativo 10 igual ao patrimônio líquido
+BR_CVM_024783,2019-06-30,BR_CVM_024783|ITR|2019-06-30|1|85634,100.0,sem_evidencia,veiculo_pre_operacional,ativo 100 igual ao patrimônio líquido
+BR_CVM_024783,2019-09-30,BR_CVM_024783|ITR|2019-09-30|1|89470,1104.0,sem_evidencia,veiculo_pre_operacional,"ativo 1,104; todas as observações anteriores da companhia até R$ 1 milhão"
+BR_CVM_025640,2020-03-31,BR_CVM_025640|ITR|2020-03-31|1|99268,50.0,sem_evidencia,veiculo_pre_operacional,ativo 50 igual ao patrimônio líquido
+BR_CVM_025640,2020-06-30,BR_CVM_025640|ITR|2020-06-30|1|99269,50.0,sem_evidencia,veiculo_pre_operacional,ativo 50 igual ao patrimônio líquido
+BR_CVM_025640,2020-09-30,BR_CVM_025640|ITR|2020-09-30|1|99270,50.0,sem_evidencia,veiculo_pre_operacional,ativo 50 igual ao patrimônio líquido
+BR_CVM_025640,2020-12-31,BR_CVM_025640|DFP|2020-12-31|1|102242,500.0,sem_evidencia,veiculo_pre_operacional,ativo 500 igual ao patrimônio líquido
+BR_CVM_026441,2021-06-30,BR_CVM_026441|ITR|2021-06-30|1|108971,10000.0,sem_evidencia,veiculo_pre_operacional,"ativo 10,000 igual ao patrimônio líquido"
+BR_CVM_026441,2021-09-30,BR_CVM_026441|ITR|2021-09-30|1|109411,100000.0,sem_evidencia,veiculo_pre_operacional,"ativo 100,000 igual ao patrimônio líquido"
+BR_CVM_027570,2024-12-31,BR_CVM_027570|DFP|2024-12-31|1|146004,0.0,consistente,valor_confirmado_pela_companhia,republicação na mesma escala (diagnóstico do item 1.7)
+BR_CVM_027570,2025-03-31,BR_CVM_027570|ITR|2025-03-31|1|147918,0.0,consistente,valor_confirmado_pela_companhia,republicação na mesma escala (diagnóstico do item 1.7)
+BR_CVM_027570,2025-06-30,BR_CVM_027570|ITR|2025-06-30|1|151317,5073000.0,sem_evidencia,serie_continua_com_os_vizinhos,"razão do ativo para o anterior None, para o seguinte 1.0"
+BR_CVM_027570,2025-09-30,BR_CVM_027570|ITR|2025-09-30|1|152742,5073000.0,sem_evidencia,serie_continua_com_os_vizinhos,"razão do ativo para o anterior 1.0, para o seguinte None"
+BR_CVM_027570,2025-12-31,BR_CVM_027570|DFP|2025-12-31|1|157276,5072000.0,consistente,valor_confirmado_pela_companhia,republicação na mesma escala (diagnóstico do item 1.7)
+BR_CVM_027626,2023-12-31,BR_CVM_027626|DFP|2023-12-31|1|139054,1000.0,sem_evidencia,veiculo_pre_operacional,"ativo 1,000 igual ao patrimônio líquido"
+BR_CVM_027626,2024-03-31,BR_CVM_027626|ITR|2024-03-31|1|139079,1000.0,consistente,valor_confirmado_pela_companhia,republicação na mesma escala (diagnóstico do item 1.7)
+BR_CVM_027626,2024-06-30,BR_CVM_027626|ITR|2024-06-30|1|141002,9000.0,consistente,valor_confirmado_pela_companhia,republicação na mesma escala (diagnóstico do item 1.7)
+BR_CVM_027650,2024-12-31,BR_CVM_027650|DFP|2024-12-31|1|146000,0.0,consistente,valor_confirmado_pela_companhia,republicação na mesma escala (diagnóstico do item 1.7)
+BR_CVM_027650,2025-03-31,BR_CVM_027650|ITR|2025-03-31|2|147824,0.0,consistente,valor_confirmado_pela_companhia,republicação na mesma escala (diagnóstico do item 1.7)
+BR_CVM_027650,2025-06-30,BR_CVM_027650|ITR|2025-06-30|1|151223,143686000.0,consistente,valor_confirmado_pela_companhia,republicação na mesma escala (diagnóstico do item 1.7)
+BR_CVM_027650,2025-09-30,BR_CVM_027650|ITR|2025-09-30|1|152548,176622000.0,sem_evidencia,serie_continua_com_os_vizinhos,"razão do ativo para o anterior 1.2292220536447531, para o seguinte 0.968016441892856"
+BR_CVM_027650,2025-12-31,BR_CVM_027650|DFP|2025-12-31|1|155949,170973000.0,consistente,valor_confirmado_pela_companhia,republicação na mesma escala (diagnóstico do item 1.7)
+BR_CVM_027650,2026-03-31,BR_CVM_027650|ITR|2026-03-31|1|157630,342904000.0,consistente,valor_confirmado_pela_companhia,republicação na mesma escala (diagnóstico do item 1.7)
+BR_CVM_027650,2026-06-30,BR_CVM_027650|ITR|2026-06-30|1|160801,143639000.0,consistente,valor_confirmado_pela_companhia,republicação na mesma escala (diagnóstico do item 1.7)
+BR_CVM_027626,2024-09-30,BR_CVM_027626|ITR|2024-09-30|1|142854,7000.0,sem_evidencia,veiculo_pre_operacional,ativo 7000.0; todas as observações da companhia até esta com ativo de até R$ 1 milhão
+BR_CVM_027650,2023-12-31,BR_CVM_027650|DFP|2023-12-31|1|139253,1000.0,consistente,valor_confirmado_pela_companhia,versão do RAD com os mesmos valores da última versão do documento (republicação na mesma escala)
+BR_CVM_027650,2024-03-31,BR_CVM_027650|ITR|2024-03-31|1|139077,1000.0,sem_evidencia,veiculo_pre_operacional,ativo 1000.0; todas as observações da companhia até esta com ativo de até R$ 1 milhão
+BR_CVM_027650,2024-06-30,BR_CVM_027650|ITR|2024-06-30|1|140997,7000.0,sem_evidencia,veiculo_pre_operacional,ativo 7000.0; todas as observações da companhia até esta com ativo de até R$ 1 milhão
+BR_CVM_027650,2024-09-30,BR_CVM_027650|ITR|2024-09-30|1|142387,12000.0,sem_evidencia,veiculo_pre_operacional,ativo 12000.0; todas as observações da companhia até esta com ativo de até R$ 1 milhão
+BR_CVM_010596,2012-03-31,BR_CVM_010596|ITR|2012-03-31|1|42996,186663379000.0,x0_001,erro_de_escala_sem_regra,classe x0_001
+BR_CVM_010596,2012-06-30,BR_CVM_010596|ITR|2012-06-30|1|50961,181326510000.0,sem_evidencia,erro_de_escala_sem_regra,"na sequência de documentos com erro: 2012-03-31, 2012-09-30"
+BR_CVM_010596,2012-09-30,BR_CVM_010596|ITR|2012-09-30|1|50959,180512175000.0,x0_001,erro_de_escala_sem_regra,classe x0_001
+BR_CVM_015423,2024-12-31,BR_CVM_015423|DFP|2024-12-31|4|147424,1000.0,consistente,valor_confirmado_pela_companhia,republicação na mesma escala (diagnóstico do item 1.7)
+BR_CVM_026247,2021-03-31,BR_CVM_026247|ITR|2021-03-31|1|106245,5241757.0,x1000,correcao_datada_depois_do_corte,regra V12-SCALE com evidência de 2022-05-13; observação conhecida em 2021-07-01

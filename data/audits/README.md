@@ -2,7 +2,19 @@
 
 Cada pasta registra uma etapa de uma versão: configurações, rodadas, travas e decisões. Painel contábil, formação e base didática têm o mesmo número de versão. Os caminhos canônicos da entrega estão no [catálogo](../../ENTREGA_FINAL/catalogo.json).
 
-## Entrega vigente: base v15.5 sobre o painel v15.1 e a formação v15.5
+## Entrega vigente: painel, formação e base v16
+
+| Pasta | Conteúdo |
+|---|---|
+| `v16_20261028` | Painel contábil v16: a Rumo Logística (universo, insumos, piloto), as correções do motor, o catálogo v7 e a política de escopo v16 (comparativos zerados), a rodada completa (`rodar_v16.sh`), a cópia conferida, o comparador v16 × v15.1 e o release. [LEIA_ME](v16_20261028/LEIA_ME.md) |
+| `formacao_v16_20261028` | Formação v16: insumos da RUMO3, a correção 5 (betas com antecessora de outra companhia), as variantes de limiar e a trava contra a v15.5. [LEIA_ME](formacao_v16_20261028/LEIA_ME.md) |
+| `didatico_v16_20261028` | Base v16: metadados, marcas, alertas, correções de valor, configuração, trava contra a v15.5, Gretl, comparação de resultados, planilha, selo e a cadeia inteira (`cadeia_v16.json`). [LEIA_ME](didatico_v16_20261028/LEIA_ME.md) |
+| `estimacao_v16_20261028` | Estimação da base v16 pelo módulo `marketdata/estimation` (grade, mesma amostra e análises, com o bootstrap selvagem também nos efeitos fixos). [LEIA_ME](estimacao_v16_20261028/LEIA_ME.md) |
+| `conferencias_v16_20261028` | Fase 1 do plano v16: as conferências antigas classificadas, com a evidência caso a caso. [LEIA_ME](conferencias_v16_20261028/LEIA_ME.md) |
+| `higiene_formacao_v16_20261028` | Fase 2: a trava da higiene da formação (formação e base v15.5 refeitas sem mudança). [LEIA_ME](higiene_formacao_v16_20261028/LEIA_ME.md) |
+| `estimacao_modulo_v16_20261028` | Fase 3: a trava do módulo de estimação contra a v15.5. [LEIA_ME](estimacao_modulo_v16_20261028/LEIA_ME.md) |
+
+### Base v15.5 (preservada)
 
 | Pasta | Conteúdo |
 |---|---|
@@ -28,7 +40,7 @@ Cada pasta registra uma etapa de uma versão: configurações, rodadas, travas e
 | `estimacao_v15_2_20261026` | Estimação da base v15.2, com as amostras `desde_2012` e `sem_revisao_conhecida_nao_usada`. [LEIA_ME](estimacao_v15_2_20261026/LEIA_ME.md) |
 | `auditoria_independente_v15_1_20261026` | Auditoria independente da v15.1, com os arquivos de evidência. [Relatório](auditoria_independente_v15_1_20261026/RELATORIO_AUDITORIA_V15_1.md) |
 
-### Painel v15.1 (vigente), formação e base v15.1 (preservadas)
+### Painel, formação e base v15.1 (preservados; o painel v15.1 é o das bases v15.1 a v15.5)
 
 A v15.1 responde à auditoria independente da v15 e parte dos produtos da v15, sem editá-los. O que mudou, por ponto da auditoria, está no [LEIA_ME da base v15.1](../exports/mestrado_didatico_v15_1_20261026/LEIA_ME_BASE_DIDATICA_V15_1.md).
 
