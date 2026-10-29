@@ -5,7 +5,7 @@
 cd "$(dirname "$0")/../../.." || exit 1
 ROOT="$(pwd)"; C="$ROOT/data/audits/v16_20261028/configs"; L="$ROOT/data/audits/v10d_20261001/executar_limitado.py"
 PY="C:/Users/hcarr/anaconda3/envs/P314/python.exe"
-OUT="C:/motor_execucoes/v16_piloto"; LOG="$OUT/memoria.log"; mkdir -p "$OUT"
+OUT="${PILOTO:-C:/motor_execucoes/v16_piloto_correcoes}"; LOG="$OUT/memoria.log"; mkdir -p "$OUT"
 export PYTHONIOENCODING=utf-8 MKL_THREADING_LAYER=sequential PYTHONHASHSEED=0 PYTHONUTF8=1
 unset PYTHONPATH
 echo "== regeneração $(date +%H:%M:%S)"

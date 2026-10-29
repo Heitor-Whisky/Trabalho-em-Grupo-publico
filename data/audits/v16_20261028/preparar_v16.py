@@ -53,10 +53,53 @@ SELECTION = ROUND19 / "selecao_v16.parquet"
 REFERENCE = ROUND19 / "companies_reference_v16.parquet"
 V15, V151 = ROOT / "data/audits/v15_20261024", ROOT / "data/audits/v15_1_20261026"
 EXEC = Path("C:/motor_execucoes/v16_20261028")
-PILOT_EXEC = Path("C:/motor_execucoes/v16_piloto")
+PILOT_EXEC = Path("C:/motor_execucoes/v16_piloto_zerados")  # the first pilot (GATE + Rumo, without the fixes) stays in v16_piloto
 CONFIGS = OUT / "configs"
 ARCHIVES = [("dfp", 2013), ("dfp", 2014), ("dfp", 2015), ("itr", 2014), ("itr", 2015), ("itr", 2016)]
 CONTROLS_V10, CONTROLS_V11 = V15 / "account_controls_reviewed_v10.parquet", OUT / "account_controls_reviewed_v11.parquet"
+CATALOG_V7, SCOPE_V15, SCOPE_V16 = OUT / "documentary_control_rules_v7.json", V15 / "scope_policy_v15.json", OUT / "scope_policy_v16.json"
+TIM, TIM_DIR = "BR_CVM_024929", OUT / "tim_itr_2026"
+# Phase 1 fixes (v16, phase 5) that live in the accounting run: the keys stay off by default in the code and are turned on here.
+FIX_STAGE = {"effective_scope": True}  # fix 1: DFC method invariance evaluated on the scope actually read
+FIX_DEFERRED = {"replaced_windows_all_rows": True}  # fix 3: replaced windows also among same-reference rows of a higher version
+# Fix 4 (TIM S.A. ITR 2026): first consolidated statements of the company (V8.Tech acquired on 30/01/2026); the 2025 consolidated
+# comparatives are zero and the individual comparatives of the same documents are the 2025 originals (no subsidiary in 2025).
+TIM_DOCS = {
+    "156650": dict(reference="2026-03-31", filed="2026-05-05", windows=[("2025-01-01", "2025-03-31")],
+                   basis="Primeiro consolidado da companhia (ITR 1T26); comparativo consolidado 1T25 zerado; individual do mesmo documento = original do ITR 1T25: receita 6.393.641 mil. Única controlada, V8.Tech Consulting S.A., adquirida em 30/01/2026; a I-Systems (49%) é coligada. Em 2025 não havia controlada.",
+                   location="Formulário: p.18 DFs Consolidadas/DRE: 3.01 6.806.150 | 0 (1T26, 1T25); p.7 DFs Individuais/DRE: 6.766.305 | 6.393.641. Notas: p.44 nota 1 (49% na I-Systems, coligada; 100% na V8.Tech, controlada integral) e nota 1.2 (aquisição aprovada em 26/11/2025); p.48: 'A base de consolidação da Companhia em 31 de março de 2026 inclui a controlada integral V8 (100% de participação), adquirida em 30 de janeiro de 2026'; p.64: aquisição concluída em 30/01/2026",
+                   alert="nova controlada (V8.Tech) desde 30/01/2026; receita consolidada 1T26 6.806.150 mil contra individual 6.766.305 mil"),
+    "159696": dict(reference="2026-06-30", filed="2026-07-27", windows=[("2025-01-01", "2025-06-30"), ("2025-04-01", "2025-06-30")],
+                   basis="Segundo consolidado da companhia (ITR 2T26); comparativos consolidados 2T25 e 6M25 zerados; individual do mesmo documento = original do ITR 2T25: receita 6.599.933 e 12.993.574 mil. Única controlada, V8.Tech Consulting S.A., adquirida em 30/01/2026. Em 2025 não havia controlada.",
+                   location="Formulário: p.17 DFs Consolidadas/DRE: 3.01 6.965.463 | 13.771.614 | 0 | 0 (2T26, 6M26, 2T25, 6M25); p.7 DFs Individuais/DRE: 6.902.761 | 13.669.066 | 6.599.933 | 12.993.574",
+                   alert="nova controlada (V8.Tech) desde 30/01/2026; receita consolidada 6M26 13.771.614 mil contra individual 13.669.066 mil")}
+for _doc in TIM_DOCS.values():
+    _doc.update(company=TIM, empresa="TIM S.A.", sources=TIM_DIR)
+# Decision 1 of Phase 1 (approved 28/10/2026): the same mechanism for growth. The consolidated comparative of the year before is zero,
+# the current year-to-date is equal in both scopes and the individual comparative of the same document is the equivalent (no
+# subsidiary in the comparative period): TIM S.A. 1T21-3T21 and Unicasa 2T13.
+GROWTH_DIR = OUT / "crescimento_escopo"
+GROWTH_DOCS = {
+    "103448": dict(company=TIM, empresa="TIM S.A.", reference="2021-03-31", filed="2021-05-05", windows=[("2020-01-01", "2020-03-31")],
+                   basis="Primeiro consolidado da companhia (ITR 1T21); comparativo consolidado 1T20 zerado; individual do mesmo documento = equivalente: receita 4.215.308 mil, acumulado corrente igual nos dois escopos (4.339.763 mil). Única controlada, FiberCo Soluções de Infraestrutura Ltda., constituída em 16/12/2020. Em 2020 até dezembro não havia controlada.",
+                   location="Notas: p.52: 'Os saldos consolidados comparativos para mar/2020 não foram apresentados, uma vez que a subsidiária FiberCo foi constituída apenas em dezembro de 2020. Não existindo assim saldos consolidados em março de 2020'; p.66: FiberCo constituída em 16 de dezembro de 2020",
+                   alert="controlada FiberCo desde 16/12/2020; receita do 1T21 igual nos dois escopos"),
+    "106682": dict(company=TIM, empresa="TIM S.A.", reference="2021-06-30", filed=None, windows=[("2020-01-01", "2020-06-30"), ("2020-04-01", "2020-06-30")],
+                   basis="Comparativos consolidados 2T20 e 6M20 zerados (FiberCo constituída em 16/12/2020); individual do mesmo documento = equivalente: receita 6M20 8.202.414 mil, acumulado corrente igual nos dois escopos (8.746.763 mil).",
+                   location="Notas: p.52: 'Os saldos consolidados comparativos para junho de 2020 não foram apresentados, uma vez que a subsidiária FiberCo foi constituída apenas em dezembro de 2020. Não existindo assim saldos consolidados em junho de 2020'",
+                   alert="controlada FiberCo desde 16/12/2020; receita 6M21 igual nos dois escopos"),
+    "109194": dict(company=TIM, empresa="TIM S.A.", reference="2021-09-30", filed=None, windows=[("2020-01-01", "2020-09-30"), ("2020-07-01", "2020-09-30")],
+                   basis="Comparativos consolidados 3T20 e 9M20 zerados (FiberCo constituída em 16/12/2020); individual do mesmo documento = equivalente: receita 9M20 12.589.783 mil, acumulado corrente igual nos dois escopos (13.258.577 mil).",
+                   location="Notas: p.50: 'Os saldos consolidados comparativos para setembro de 2020 não foram apresentados, uma vez que a subsidiária FiberCo foi constituída apenas em dezembro de 2020. Não existindo assim saldos consolidados em setembro de 2020'; a mesma justificativa na DMPL consolidada do formulário, p.23",
+                   alert="controlada FiberCo desde 16/12/2020; receita 9M21 igual nos dois escopos"),
+    "30248": dict(company="BR_CVM_022780", empresa="UNICASA INDÚSTRIA DE MÓVEIS S.A.", reference="2013-06-30", filed=None,
+                  windows=[("2012-01-01", "2012-06-30"), ("2012-04-01", "2012-06-30")],
+                  basis="Comparativos consolidados 2T12 e 6M12 zerados; individual do mesmo documento = equivalente: receita 6M12 132.320 mil; acumulado corrente 6M13 de 118.465 mil (consolidado) contra 118.472 mil (individual), dentro da tolerância da regra B3. Única controlada, Unicasa Comércio de Móveis Ltda., constituída em 08/10/2012. No 1º semestre de 2012 não havia controlada.",
+                  location="Notas: p.36 nota 1: 'A controlada da Companhia, incluída nas demonstrações financeiras intermediárias consolidadas é a seguinte: Unicasa Comércio de Móveis Ltda.', 'constituída em 08 de outubro de 2012'",
+                  alert="controlada Unicasa Comércio desde 08/10/2012; receita 6M13 consolidada 118.465 mil contra individual 118.472 mil")}
+for _doc in GROWTH_DOCS.values():
+    _doc.update(sources=GROWTH_DIR)
+CURATED = TIM_DOCS | GROWTH_DOCS
 RUN_PIT, RUN_ICPC, RUN_RESTATED = V151 / "configs/run_pit_v15_1.json", V151 / "configs/run_icpc09_v15_1.json", V15 / "configs/run_restated_v15.json"
 
 
@@ -165,10 +208,166 @@ def append(old_path, added, label):
     return new, old.height
 
 
-def controls_v11(basic_cfg):
+def released_documents(docs):
+    """The released rows of the curated documents ({document_id: company_id}), each found in exactly one accounting_released file."""
+    frames, where = [], {}
+    for path in sorted(ROOT.glob("data/research/round*/**/accounting_released/*.parquet")):
+        f = pl.scan_parquet(path).filter(pl.col("document_id").cast(pl.String).is_in(sorted(docs))).collect()
+        for d in f["document_id"].cast(pl.String).unique().to_list():
+            where.setdefault(d, []).append(str(path.relative_to(ROOT)))
+        if f.height:
+            frames.append(f.with_columns(pl.col("document_id").cast(pl.String)))
+    if sorted(where) != sorted(docs) or any(len(v) != 1 for v in where.values()):
+        raise ValueError(f"documentos curados sem linha liberada ou em mais de um arquivo: {where}")
+    out = pl.concat(frames, how="diagonal_relaxed")
+    if any(out.filter(pl.col("document_id") == d)["company_id"].unique().to_list() != [c] for d, c in docs.items()):
+        raise ValueError("documento curado de outra companhia")
+    return out, where
+
+
+def _scan():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("varrer_comparativos_zerados_v16", OUT / "varrer_comparativos_zerados_v16.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+RULE_FIELDS = ("company_id", "document_id", "filing_version", "statement_type", "account_code", "consolidated", "start_date", "end_date", "currency",
+               "scale", "equity_column", "exercise_order", "canonical_id")
+RAD = "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento={}"
+MECHANICAL_B = "critério B da regra B3 (mecânico)"
+
+
+def _rule(r, rule_id, reason, explanation, source_file, source_sha256, source_url, location, available, category):
+    return {"rule_id": rule_id, "match": {k: r[k] for k in RULE_FIELDS}, "action": "mark_not_reported_window", "review_status": "approved",
+            "reason": reason, "explanation": explanation, "source_file": source_file, "source_sha256": source_sha256, "source_url": source_url,
+            "source_location": location, "evidence_available_date": available, "review_date": "2026-10-28", "category": category,
+            "expected_normalized_value": "0"}
+
+
+def _windows(blocks, rows):
+    """restricted_windows of a scope entry: the zero flow windows (with a start date) and the statements with their consolidated counts."""
+    out = []
+    flows = blocks.filter(pl.col("start_date").is_not_null())
+    for (start, end), g in sorted(flows.group_by("start_date", "end_date"), key=lambda x: x[0]):
+        sts = sorted(g["statement_type"].to_list())
+        counts = rows.filter(pl.col("consolidated") & (pl.col("start_date") == start) & (pl.col("end_date") == end) & pl.col("statement_type").is_in(sts))
+        out.append({"exercise_order": "PENÚLTIMO", "start_date": start, "end_date": end,
+                    "statements": ",".join(f"{s}:{n}" for s, n in sorted(counts.group_by("statement_type").len().iter_rows()))})
+    return out
+
+
+def curadoria():
+    """Fix 4, decision 1 and the zero-comparative finding of phase 5 (v16): the consolidated comparative blocks that are entirely zero
+    while the individual block is not are "not presented" (first consolidated statements); read as a real zero they inflated TTMs and
+    left false zeros (TIM S.A. 2021: revenue TTM 30.5 bn against 17.9 bn). Two blocks:
+    - curated (PDF read): the documents of CURATED, with the zero DRE checked, a mark_not_reported_window rule for every zero block and an
+      operand_level_individual_equivalent entry with the documentary evidence;
+    - mechanical: every other document of the scan (varrer_comparativos_zerados_v16.zero_blocks) not already treated in catalog v6 or in
+      the scope policy v15: the same rules; and, when the current year-to-date revenue is equal in both scopes (criterion B of the B3 rule,
+      the test of decision 1), also the equivalence entry, labeled as mechanical so that it can be rejected as a unit.
+    Catalog v7 = v6 + these rules; scope policy v16 = v15 + these entries. Returns the documents whose controls are recalculated."""
+    scan = _scan()
+    table = pl.read_csv(OUT / "comparativos_zerados_v16.csv", infer_schema_length=0)
+    catalog = json.loads(P15.CATALOG_V6.read_text("utf8"))
+    scope = json.loads(SCOPE_V15.read_text("utf8"))
+    # documents already covered by an equivalence entry of v15 stay as they were; inside every other document, the rows that already
+    # have a v6 rule are skipped (two rules on one row would be a correction_rule_conflict)
+    before = {e["document_key"].split("|")[-1] for e in scope["operand_level_individual_equivalent"]}
+    ruled = {r["match"].get("canonical_id") for r in catalog["rules"]} - {None}
+    docs = {r["document_id"]: r["company_id"] for r in table.iter_rows(named=True)}
+    mechanical = {d: c for d, c in docs.items() if d not in CURATED}  # with a v15 entry: the rules only (the entry stays)
+    equal = {r["document_id"] for r in table.iter_rows(named=True) if r["atual_igual_b3"] == "true"}
+    targets = {d: info["company"] for d, info in CURATED.items()} | mechanical
+    released_all, where = released_documents(targets)
+    rows = scan.released_rows(set(targets))
+    blocks = scan.zero_blocks(rows)
+    rules, entries = [], []
+    receipt = {"curados": {}, "mecanicos": {}, "documentos_com_equivalencia_v15": sorted(set(docs) & before)}
+    for doc, company in targets.items():
+        mine = rows.filter(pl.col("document_id") == doc)
+        b = blocks.filter(pl.col("document_id") == doc)
+        if not b.height:
+            raise ValueError(f"{doc}: sem bloco consolidado zerado")
+        zero_rows = mine.filter(pl.col("consolidated")).join(b.select("statement_type", "start_date", "end_date"),
+                                                             on=["statement_type", "start_date", "end_date"], how="semi", nulls_equal=True
+                                                             ).filter(~pl.col("canonical_id").is_in(sorted(ruled))).sort("statement_type", "start_date", "account_code")
+        meta = released_all.filter(pl.col("document_id") == doc).row(0, named=True)
+        key = "|".join([company, meta["document_type"], str(meta["reference_date"])[:10], str(meta["filing_version"]), doc])
+        filed = str(meta["filing_date"])[:10]
+        if doc in CURATED:
+            info = CURATED[doc]
+            src = {Path(e["arquivo"]).stem: e for e in json.loads((info["sources"] / "fontes.json").read_text("utf8"))}[doc]
+            if P.compute_file_sha256(info["sources"] / src["arquivo"]) != src["sha256"]:
+                raise ValueError(f"pacote {doc} com sha256 diferente do registrado")
+            info = info | {"filed": info["filed"] or src["data_disponibilidade"]}
+            for start, end in info["windows"]:
+                if not b.filter((pl.col("statement_type") == "DRE") & (pl.col("start_date") == start) & (pl.col("end_date") == end)).height:
+                    raise ValueError(f"{doc} {start}..{end}: a DRE consolidada comparativa não está toda zerada")
+            source_file = str((info["sources"] / src["arquivo"]).relative_to(ROOT))
+            for r in zero_rows.iter_rows(named=True):
+                rules.append(_rule(r, f"REVIEWED_COMPARATIVE_{doc}_{r['canonical_id'][:18]}", "documented_comparative_scope_not_presented",
+                                   f"Comparativo consolidado não apresentado. {info['basis']} Não transportar dados individuais para o consolidado por "
+                                   "inferência; a equivalência fica na política de escopo.",
+                                   source_file, src["sha256"], src["url"], info["location"], info["filed"], "documentary_scope_review"))
+            windows = _windows(b, mine)
+            entries.append({"document_key": key, "company_id": company, "empresa": info["empresa"], "restricted_windows": windows,
+                            "equivalence": "equivalente", "basis": info["basis"], "comparability_alert": info["alert"],
+                            "evidence_available_date": info["filed"],
+                            "evidence": {"rules": f"{CATALOG_V7.relative_to(ROOT).as_posix()} (REVIEWED_COMPARATIVE_{doc}_*)", "source_url": src["url"],
+                                         "source_sha256": src["sha256"], "source_location": info["location"], "local_package": source_file,
+                                         "mechanical": f"{where[doc][0]} (blocos consolidados PENÚLTIMO todo zerados: "
+                                                       f"{'; '.join(w['statements'] for w in windows)})"}})
+            receipt["curados"][doc] = {"companhia": company, "regras": zero_rows.height, "janelas": windows}
+        else:
+            source_file = where[doc][0]
+            sha = P.compute_file_sha256(ROOT / source_file)
+            location = (f"dados abertos da CVM ({source_file}): blocos consolidados do penúltimo exercício todo zerados com o individual do "
+                        "mesmo documento não zerado")
+            for r in zero_rows.iter_rows(named=True):
+                rules.append(_rule(r, f"MECHANICAL_ZERO_COMPARATIVE_{doc}_{r['canonical_id'][:18]}", "mechanical_zero_consolidated_comparative_not_presented",
+                                   "Bloco consolidado comparativo todo zerado com o individual não zerado no mesmo documento: comparativo não "
+                                   "apresentado (primeiro consolidado), não um zero econômico (v16, varredura dos comparativos zerados).",
+                                   source_file, sha, RAD.format(doc), location, filed, "mechanical_scope_review"))
+            item = {"companhia": company, "regras": zero_rows.height, "blocos": b.height, "equivalencia": False, "entrada_v15": doc in before}
+            windows = _windows(b, mine)
+            if doc in equal and windows and doc not in before:
+                entries.append({"document_key": key, "company_id": company, "empresa": None, "restricted_windows": windows, "equivalence": "equivalente",
+                                "basis": MECHANICAL_B + ": comparativo consolidado todo zerado e acumulado corrente da receita igual nos dois escopos "
+                                         "(0,5% ou 4 unidades da escala); o individual do mesmo documento é o equivalente",
+                                "comparability_alert": None, "evidence_available_date": filed,
+                                "evidence": {"rules": f"{CATALOG_V7.relative_to(ROOT).as_posix()} (MECHANICAL_ZERO_COMPARATIVE_{doc}_*)",
+                                             "source_url": RAD.format(doc), "source_sha256": sha, "source_location": location, "mechanical": MECHANICAL_B}})
+                item |= {"equivalencia": True, "janelas": windows}
+            receipt["mecanicos"][doc] = item
+    if {r["rule_id"] for r in rules} & {r["rule_id"] for r in catalog["rules"]} or len({r["rule_id"] for r in rules}) != len(rules):
+        raise ValueError("regra repetida no catálogo v7")
+    v7 = catalog | {"version": catalog["version"] + "+v16-20261028", "rules": catalog["rules"] + rules,
+                    "v16_base_catalog": str(P15.CATALOG_V6.relative_to(ROOT)), "v16_base_catalog_sha256": P.compute_file_sha256(P15.CATALOG_V6),
+                    "v16_rules": len(rules)}
+    CATALOG_V7.write_text(json.dumps(v7, ensure_ascii=False, indent=1), encoding="utf8")
+    from marketdata.services.accounting_controls import AccountingControls
+    AccountingControls(v7)
+    if {e["document_key"] for e in entries} & {x["document_key"] for x in scope["operand_level_individual_equivalent"]}:
+        raise ValueError("documento já está na política de escopo v15")
+    scope_v16 = scope | {"version": scope["version"] + "+v16-20261028",
+                         "operand_level_individual_equivalent": scope["operand_level_individual_equivalent"] + entries}
+    SCOPE_V16.write_text(json.dumps(scope_v16, ensure_ascii=False, indent=2), encoding="utf8")
+    from marketdata.analytics.scope_policy import ScopePolicy
+    ScopePolicy.load(SCOPE_V16)
+    receipt |= {"regras": len(rules), "regras_curadas": sum(1 for r in rules if r["rule_id"].startswith("REVIEWED")),
+                "entradas_de_escopo": len(entries), "entradas_mecanicas": sum(1 for e in entries if e["evidence"].get("mechanical") == MECHANICAL_B),
+                "catalogo_v7": P.compute_file_sha256(CATALOG_V7), "politica_de_escopo_v16": P.compute_file_sha256(SCOPE_V16)}
+    return {(c, d) for d, c in targets.items()}, receipt
+
+
+def controls_v11(basic_cfg, recalculated_docs=()):
+    """Controls v10 + the company's controls (catalog v7) + every account of the documents in ``recalculated_docs`` recalculated with
+    catalog v7 (fix 4, as v15 C2 did with catalog v6): only those documents' rows are replaced."""
     from marketdata.services.accounting_controls import AccountingControls, EQUATIONS
     old = pl.read_parquet(CONTROLS_V10)
-    catalog = json.loads(P15.CATALOG_V6.read_text("utf8"))
+    catalog = json.loads(CATALOG_V7.read_text("utf8"))
     policy_b = json.loads(Path(json.loads(RUN_PIT.read_text("utf8"))["comparability_policy"]).read_text("utf8"))
     policy = {"precision_evidence": basic_cfg.get("precision_evidence", {}), "comparison_allowance": policy_b["comparison_allowance"],
               "owners_total_without_nci": P12.OWNERS_RULE, "equity_supported_by_subaccounts": P15.EQUITY_RULE}
@@ -178,9 +377,22 @@ def controls_v11(basic_cfg):
     added = AccountingControls(catalog, policy).transform(frame.filter(accounts))["accounts"].select(old.columns)
     if added["canonical_id"].is_in(old["canonical_id"].implode()).any():
         raise ValueError("controle da companhia já existe nos v10")
-    controls = pl.concat([old, added]).sort("canonical_id")
+    redone = old.head(0)
+    if recalculated_docs:
+        rd = pl.DataFrame(sorted(recalculated_docs), schema=["company_id", "document_id"], orient="row")
+        part = released_documents({d: c for c, d in recalculated_docs})[0].join(rd, on=["company_id", "document_id"], how="semi")
+        redone = AccountingControls(catalog, policy).transform(part)["accounts"].select(old.columns)
+    kept = old.filter(~pl.col("canonical_id").is_in(redone["canonical_id"].implode()))
+    controls = pl.concat([kept, redone, added]).sort("canonical_id")
+    if controls["canonical_id"].is_duplicated().any():
+        raise ValueError("controles v11: linhas repetidas")
     P.atomic_write_parquet(CONTROLS_V11, controls)
-    return {"linhas_v10": old.height, "linhas_novas": added.height, "sha256": P.compute_file_sha256(CONTROLS_V11),
+    changed = redone.join(old, on="canonical_id", how="left", suffix="_v10").filter(
+        pl.col("treatment_timeline").ne_missing(pl.col("treatment_timeline_v10")))
+    return {"linhas_v10": old.height, "linhas_novas": added.height, "documentos_recalculados": sorted(f"{c}|{d}" for c, d in recalculated_docs),
+            "linhas_recalculadas": redone.height, "linhas_recalculadas_que_mudam": changed.height,
+            "linhas_recalculadas_sem_controle_v10": int((~redone["canonical_id"].is_in(old["canonical_id"].implode())).sum()),
+            "sha256": P.compute_file_sha256(CONTROLS_V11),
             "politica": {k: (v if isinstance(v, dict) and "version" in v else "...") for k, v in policy.items()}}
 
 
@@ -193,9 +405,13 @@ def stage_configs(run, replacements, suffix):
     for path in paths:
         cfg = json.loads(path.read_text("utf8"))
         new = rewrite(cfg, replacements)
+        if not isinstance(new.get("method_invariant_cash_flow_totals"), dict):
+            raise ValueError(f"{path.name}: method_invariant_cash_flow_totals não é o dicionário com as exclusões")
+        new["method_invariant_cash_flow_totals"] = new["method_invariant_cash_flow_totals"] | FIX_STAGE  # fix 1
         changed = {k for k, v in flat(new).items() if flat(cfg).get(k) != v}
-        if not changed <= {"account_controls", "documents"} or "account_controls" not in changed:
-            raise ValueError(f"{path.name}: chaves alteradas além de controles e documentos: {changed}")
+        allowed = {"account_controls", "documents"} | {f"method_invariant_cash_flow_totals.{k}" for k in FIX_STAGE}
+        if not changed <= allowed or "account_controls" not in changed:
+            raise ValueError(f"{path.name}: chaves alteradas além de controles, documentos e correção 1: {changed}")
         target = OUT / (path.stem.replace("_v15_1", "").replace("_v15", "") + f"_v16{suffix}.json")
         target.write_text(json.dumps(new, ensure_ascii=False, indent=2), encoding="utf8")
         out[str(path)] = str(target)
@@ -230,21 +446,26 @@ def anexos():
         documents[label] = target
         receipt[f"documentos_{label}"] = dict(anteriores=old.height, anexados=new_docs.height, sha256=P.compute_file_sha256(target))
     basic_cfg = json.loads(Path(pit["stages"][0]["config"]).read_text("utf8"))
-    receipt["controles"] = controls_v11(basic_cfg)
+    tim_docs, receipt["curadoria"] = curadoria()
+    receipt["controles"] = controls_v11(basic_cfg, tim_docs)
     log(json.dumps(receipt["controles"], ensure_ascii=False))
     common = {str(CONTROLS_V10): str(CONTROLS_V11)}
     configs_pit = stage_configs(pit, common | {pit["documents"]: str(documents["pit"])}, "")
     configs_r = stage_configs(restated, common | {restated["documents"]: str(documents["reapresentado"])}, "_reapresentado")
-    replacements = {pit["selection"]: str(SELECTION), pit["documents"]: str(documents["pit"])} | configs_pit | {
+    scope = {str(SCOPE_V15): str(SCOPE_V16)}  # fix 4
+    replacements = {pit["selection"]: str(SELECTION), pit["documents"]: str(documents["pit"])} | configs_pit | scope | {
         s["accounts"]: str(accounts[s["name"]]) for s in pit["stages"]}
-    replacements_r = {restated["selection"]: str(SELECTION), restated["documents"]: str(documents["reapresentado"])} | configs_r | {
+    replacements_r = {restated["selection"]: str(SELECTION), restated["documents"]: str(documents["reapresentado"])} | configs_r | scope | {
         s["accounts"]: str(accounts_r[s["name"]]) for s in restated["stages"]}
     CONFIGS.mkdir(exist_ok=True)
     for run, base, repl in (("pit", pit, replacements), ("icpc09", icpc, replacements), ("restated", restated, replacements_r)):
         cfg = rewrite(base, repl) | {"output": str(EXEC / run / "regeneracao")}
+        if cfg.get("deferred_knowledge"):
+            cfg["deferred_knowledge"] = cfg["deferred_knowledge"] | FIX_DEFERRED  # fix 3
         changed = {k for k, v in flat(cfg).items() if flat(base).get(k) != v}
-        allowed = {"output", "selection", "documents"} | {k for k in changed if k.startswith("stages[") and k.endswith((".config", ".accounts"))}
-        if not changed <= allowed or not {"selection", "documents"} <= changed:
+        allowed = {"output", "selection", "documents", "scope_policy"} | {f"deferred_knowledge.{k}" for k in FIX_DEFERRED} | {
+            k for k in changed if k.startswith("stages[") and k.endswith((".config", ".accounts"))}
+        if not changed <= allowed or not {"selection", "documents", "scope_policy"} <= changed:
             raise ValueError(f"run_{run}_v16: chaves inesperadas {changed - allowed}")
         (CONFIGS / f"run_{run}_v16.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=2), encoding="utf8")
     for run, folder in (("pit", V151), ("restated", V15)):
@@ -264,9 +485,17 @@ def anexos():
     log(json.dumps({k: v for k, v in receipt.items() if k != "configuracoes"}, ensure_ascii=False, default=str)[:2500])
 
 
+FIXED = {TIM: "correção 4", "BR_CVM_011258": "correção 1", "BR_CVM_022330": "correções 1 e 2", "BR_CVM_011207": "correção 1",
+         "BR_CVM_025089": "correção 1", "BR_CVM_020575": "correção 3", "BR_CVM_022780": "decisão 1"}  # companies the Phase 1 engine fixes must change
+
+
 def piloto():
     sel = pl.read_parquet(SELECTION)
-    selection = sel.filter(pl.col("company_id").is_in(sorted({COMPANY, *P.GATE}))).sort("company_id")
+    zero = set(pl.read_csv(OUT / "celulas_com_comparativo_zerado_v15_1.csv", infer_schema_length=0)["company_id"])  # inflated TTM cells of v15.1
+    wanted = {COMPANY, *P.GATE, *FIXED, *zero}
+    selection = sel.filter(pl.col("company_id").is_in(sorted(wanted))).sort("company_id")
+    if selection.height != len(wanted):
+        raise ValueError("companhia do piloto fora da seleção v16")
     target = OUT / "piloto_empresas_v16.parquet"
     selection.write_parquet(target)
     cfg = json.loads((CONFIGS / "run_pit_v16.json").read_text("utf8"))

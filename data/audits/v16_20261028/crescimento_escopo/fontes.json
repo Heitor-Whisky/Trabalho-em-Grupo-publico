@@ -1,0 +1,46 @@
+[
+  {
+    "url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=30248",
+    "arquivo": "fontes/30248.zip",
+    "sha256": "af51d497291b0a112dc346e63dc6ea54fe1154842d0fc9718bc374f1f18d57cb",
+    "bytes": 6061939,
+    "content_type": "text/html",
+    "tipo_conferido": "zip",
+    "consultado_em": "2026-10-29T00:01:33Z",
+    "data_disponibilidade": "2013-08-06",
+    "descricao": "ITR 2013-06-30 v1 (BR_CVM_022780), pacote do RAD: comparativo consolidado zerado com o acumulado corrente igual nos dois escopos (decisão 1 da Fase 1 da v16)"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=103448",
+    "arquivo": "fontes/103448.zip",
+    "sha256": "8c91dd82f892571ed79c52fcd13040f07d426718661180fa1bc6bd0564d869f3",
+    "bytes": 7345988,
+    "content_type": "text/html",
+    "tipo_conferido": "zip",
+    "consultado_em": "2026-10-29T00:02:06Z",
+    "data_disponibilidade": "2021-05-05",
+    "descricao": "ITR 2021-03-31 v1 (BR_CVM_024929), pacote do RAD: comparativo consolidado zerado com o acumulado corrente igual nos dois escopos (decisão 1 da Fase 1 da v16)"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=106682",
+    "arquivo": "fontes/106682.zip",
+    "sha256": "b9ef96cdfeccf97ede009d84eae4ac34a198738493852cbb84df064575fd4acb",
+    "bytes": 7096185,
+    "content_type": "text/html",
+    "tipo_conferido": "zip",
+    "consultado_em": "2026-10-29T00:02:27Z",
+    "data_disponibilidade": "2021-07-26",
+    "descricao": "ITR 2021-06-30 v1 (BR_CVM_024929), pacote do RAD: comparativo consolidado zerado com o acumulado corrente igual nos dois escopos (decisão 1 da Fase 1 da v16)"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=109194",
+    "arquivo": "fontes/109194.zip",
+    "sha256": "0b6207820d73a65928c05536a877a332ebbb8883790f0150cbfdb3567894d8a3",
+    "bytes": 6708432,
+    "content_type": "text/html",
+    "tipo_conferido": "zip",
+    "consultado_em": "2026-10-29T00:02:47Z",
+    "data_disponibilidade": "2021-10-25",
+    "descricao": "ITR 2021-09-30 v1 (BR_CVM_024929), pacote do RAD: comparativo consolidado zerado com o acumulado corrente igual nos dois escopos (decisão 1 da Fase 1 da v16)"
+  }
+]

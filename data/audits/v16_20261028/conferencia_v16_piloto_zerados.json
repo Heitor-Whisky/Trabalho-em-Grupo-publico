@@ -1,0 +1,3242 @@
+{
+ "gate": {
+  "celulas_piloto": 27900,
+  "celulas_v15_1": 27900,
+  "so_no_piloto": 0,
+  "so_na_v15_1": 0,
+  "celulas_comparadas": 27900,
+  "colunas_com_diferenca": {
+   "calculation_json": 488,
+   "scope_policy_version": 27900,
+   "scope_policy_sha256": 27900,
+   "scope_resolution_json": 27900,
+   "hypotheses_json": 1449
+  },
+  "identico": false
+ },
+ "rumo_logistica": {
+  "celulas": 1800,
+  "documentos": 12,
+  "referencias": [
+   "2013-12-31",
+   "2014-03-31",
+   "2014-06-30",
+   "2014-09-30",
+   "2014-12-31",
+   "2015-03-31",
+   "2015-06-30",
+   "2015-09-30",
+   "2015-12-31",
+   "2016-03-31",
+   "2016-06-30",
+   "2016-09-30"
+  ],
+  "por_situacao": {
+   "available": 560,
+   "estimated_DDA_scope": 10,
+   "estimated_variant_uses_validated_DDA": 9,
+   "principal": 492,
+   "proxy": 8,
+   "research_estimate": 12,
+   "restricted_quality_or_temporal": 107,
+   "unavailable": 381,
+   "unavailable_disclosure": 74,
+   "unavailable_mapping_or_source": 147
+  },
+  "com_valor": 1091
+ },
+ "corrigidas": {
+  "celulas_piloto": 95100,
+  "celulas_v15_1": 95100,
+  "mudaram": 1192,
+  "por_companhia_variavel": [
+   {
+    "company_id": "BR_CVM_004863",
+    "variable": "cfo_quarter_same_doc_prior_year",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "variable": "cfo_ttm",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "variable": "cfo_ttm_prior_year_at_current_cutoff",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "variable": "cfo_ttm_yoy",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "variable": "cfo_ttm_yoy_panel",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "variable": "cfo_ytd_same_doc_prior_year",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "variable": "discontinued_profit_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "variable": "ebit_margin_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "variable": "ebit_quarter_same_doc_prior_year",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "variable": "ebit_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "variable": "ebit_ttm_prior_year_at_current_cutoff",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "variable": "ebit_ttm_yoy",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "variable": "ebit_ttm_yoy_panel",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "variable": "ebit_ytd_same_doc_prior_year",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "variable": "ebitda_estimated_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "variable": "ebitda_margin_estimated",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "variable": "income_tax_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "variable": "net_debt_ebitda_estimated_identified",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "variable": "net_debt_ebitda_estimated_with_leases",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "variable": "net_debt_ebitda_estimated_without_leases",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "variable": "net_income_owners_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "variable": "net_income_owners_ttm_prior_year_at_current_cutoff",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "variable": "net_income_total_quarter_same_doc_prior_year",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "variable": "net_income_total_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "variable": "net_income_total_ttm_prior_year_at_current_cutoff",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "variable": "net_income_total_ttm_yoy",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "variable": "net_income_total_ttm_yoy_panel",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "variable": "net_income_total_ytd_same_doc_prior_year",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "variable": "net_margin_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "variable": "nopat_proxy",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "variable": "nopat_research",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "variable": "profit_before_tax_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "variable": "research_tax_rate",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "variable": "revenue_quarter_same_doc_prior_year",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "variable": "revenue_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "variable": "revenue_ttm_prior_year_at_current_cutoff",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "variable": "revenue_ttm_yoy",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "variable": "revenue_ttm_yoy_panel",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "variable": "revenue_ytd_same_doc_prior_year",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "variable": "round7__cfo_ttm",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "variable": "round7__ebit_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "variable": "round7__revenue_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "variable": "tax_rate_proxy",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "asset_turnover_ttm",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "capex",
+    "n": 5
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "capex_extended_ttm",
+    "n": 5
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "capex_ttm",
+    "n": 5
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "cfo_assets_ttm",
+    "n": 5
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "cfo_quarter_same_doc_prior_year",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "cfo_ttm",
+    "n": 5
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "cfo_ttm_prior_year_at_current_cutoff",
+    "n": 5
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "cfo_ttm_yoy",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "cfo_ttm_yoy_panel",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "cfo_ytd_same_doc_prior_year",
+    "n": 5
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "dda_dva_ttm",
+    "n": 5
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "dda_estimated_ttm",
+    "n": 5
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "dda_income_ttm",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "discontinued_profit_ttm",
+    "n": 5
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "ebit_margin_ttm",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "ebit_quarter_same_doc_prior_year",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "ebit_ttm",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "ebit_ttm_prior_year_at_current_cutoff",
+    "n": 6
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "ebit_ttm_yoy",
+    "n": 6
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "ebit_ttm_yoy_panel",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "ebit_ytd_same_doc_prior_year",
+    "n": 5
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "ebitda",
+    "n": 5
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "ebitda_estimated_ttm",
+    "n": 5
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "ebitda_margin",
+    "n": 5
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "ebitda_margin_estimated",
+    "n": 5
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "ebitda_ttm",
+    "n": 5
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "fcf",
+    "n": 5
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "fcf_ttm",
+    "n": 5
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "income_tax_ttm",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "net_debt_ebitda",
+    "n": 5
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "net_debt_ebitda_estimated_identified",
+    "n": 5
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "net_debt_ebitda_estimated_with_leases",
+    "n": 5
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "net_debt_ebitda_estimated_without_leases",
+    "n": 5
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "net_debt_ebitda_identified",
+    "n": 5
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "net_debt_ebitda_with_leases",
+    "n": 5
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "net_debt_ebitda_without_leases",
+    "n": 5
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "net_income_owners_ttm",
+    "n": 5
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "net_income_owners_ttm_prior_year_at_current_cutoff",
+    "n": 5
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "net_income_total_quarter_same_doc_prior_year",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "net_income_total_ttm",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "net_income_total_ttm_prior_year_at_current_cutoff",
+    "n": 6
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "net_income_total_ttm_yoy",
+    "n": 6
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "net_income_total_ttm_yoy_panel",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "net_income_total_ytd_same_doc_prior_year",
+    "n": 5
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "net_margin_ttm",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "nopat_proxy",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "nopat_research",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "profit_before_tax_ttm",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "research_tax_rate",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "revenue_quarter_same_doc_prior_year",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "revenue_ttm",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "revenue_ttm_prior_year_at_current_cutoff",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "revenue_ttm_yoy",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "revenue_ttm_yoy_panel",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "revenue_ytd_same_doc_prior_year",
+    "n": 5
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "roa_ttm",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "roe_total_ttm",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "roic_proxy",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "roic_research",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "round7__cfo_ttm",
+    "n": 5
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "round7__ebit_ttm",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "round7__revenue_ttm",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_005258",
+    "variable": "tax_rate_proxy",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_011207",
+    "variable": "cfo_assets_ttm",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_011207",
+    "variable": "cfo_quarter",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_011207",
+    "variable": "cfo_ttm",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_011207",
+    "variable": "cfo_ttm_prior_year_at_current_cutoff",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_011207",
+    "variable": "cfo_ttm_yoy",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_011207",
+    "variable": "cfo_ttm_yoy_panel",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_011207",
+    "variable": "round7__cfo_quarter",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_011207",
+    "variable": "round7__cfo_ttm",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_011258",
+    "variable": "cfo_assets_ttm",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_011258",
+    "variable": "cfo_quarter",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_011258",
+    "variable": "cfo_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_011258",
+    "variable": "cfo_ttm_yoy_panel",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_011258",
+    "variable": "round7__cfo_quarter",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_011258",
+    "variable": "round7__cfo_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_014443",
+    "variable": "asset_turnover_ttm",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_014443",
+    "variable": "assets_average",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_014443",
+    "variable": "assets_prior_year_at_current_cutoff",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_014443",
+    "variable": "capex_partial_ppe_ttm",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_014443",
+    "variable": "capex_ppe_ttm",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_014443",
+    "variable": "cfo_assets_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_014443",
+    "variable": "cfo_quarter_same_doc_prior_year",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_014443",
+    "variable": "cfo_ttm",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_014443",
+    "variable": "cfo_ttm_prior_year_at_current_cutoff",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_014443",
+    "variable": "cfo_ttm_yoy",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_014443",
+    "variable": "cfo_ttm_yoy_panel",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_014443",
+    "variable": "cfo_ytd_same_doc_prior_year",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_014443",
+    "variable": "dda_dfc_candidate_ttm",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_014443",
+    "variable": "dda_dva_ttm",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_014443",
+    "variable": "dda_estimated_ttm",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_014443",
+    "variable": "dda_income_ttm",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_014443",
+    "variable": "ebitda_estimated_ttm",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_014443",
+    "variable": "ebitda_margin_estimated",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_014443",
+    "variable": "equity_total_average",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_014443",
+    "variable": "equity_total_prior_year_at_current_cutoff",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_014443",
+    "variable": "invested_capital_average",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_014443",
+    "variable": "invested_capital_prior_year",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_014443",
+    "variable": "invested_capital_research_average",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_014443",
+    "variable": "net_debt_ebitda_estimated_identified",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_014443",
+    "variable": "net_debt_ebitda_estimated_with_leases",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_014443",
+    "variable": "net_debt_ebitda_estimated_without_leases",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_014443",
+    "variable": "roa_ttm",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_014443",
+    "variable": "roe_total_ttm",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_014443",
+    "variable": "roic_research",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_014443",
+    "variable": "round7__cfo_ttm",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_016993",
+    "variable": "cfo_quarter_same_doc_prior_year",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_016993",
+    "variable": "cfo_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_016993",
+    "variable": "cfo_ttm_prior_year_at_current_cutoff",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_016993",
+    "variable": "cfo_ytd_same_doc_prior_year",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_016993",
+    "variable": "dda_dva_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_016993",
+    "variable": "dda_estimated_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_016993",
+    "variable": "ebit_margin_ttm",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_016993",
+    "variable": "ebit_quarter_same_doc_prior_year",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_016993",
+    "variable": "ebit_ttm",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_016993",
+    "variable": "ebit_ttm_prior_year_at_current_cutoff",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_016993",
+    "variable": "ebit_ytd_same_doc_prior_year",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_016993",
+    "variable": "ebitda_estimated_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_016993",
+    "variable": "ebitda_margin_estimated",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_016993",
+    "variable": "income_tax_ttm",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_016993",
+    "variable": "net_income_owners_ttm",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_016993",
+    "variable": "net_income_owners_ttm_prior_year_at_current_cutoff",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_016993",
+    "variable": "net_income_total_quarter_same_doc_prior_year",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_016993",
+    "variable": "net_income_total_ttm",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_016993",
+    "variable": "net_income_total_ttm_prior_year_at_current_cutoff",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_016993",
+    "variable": "net_income_total_ttm_yoy",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_016993",
+    "variable": "net_income_total_ttm_yoy_panel",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_016993",
+    "variable": "net_income_total_ytd_same_doc_prior_year",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_016993",
+    "variable": "net_margin_ttm",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_016993",
+    "variable": "nopat_proxy",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_016993",
+    "variable": "nopat_research",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_016993",
+    "variable": "profit_before_tax_ttm",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_016993",
+    "variable": "research_tax_rate",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_016993",
+    "variable": "revenue_quarter_same_doc_prior_year",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_016993",
+    "variable": "revenue_quarter_yoy_same_doc",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_016993",
+    "variable": "revenue_ttm",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_016993",
+    "variable": "revenue_ttm_prior_year_at_current_cutoff",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_016993",
+    "variable": "revenue_ttm_yoy",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_016993",
+    "variable": "revenue_ttm_yoy_panel",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_016993",
+    "variable": "revenue_ytd_same_doc_prior_year",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_016993",
+    "variable": "revenue_ytd_yoy_same_doc",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_016993",
+    "variable": "round7__cfo_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_016993",
+    "variable": "round7__ebit_ttm",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_016993",
+    "variable": "round7__revenue_ttm",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_016993",
+    "variable": "tax_rate_proxy",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_020575",
+    "variable": "capex_partial_ppe_quarter",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_020575",
+    "variable": "capex_ppe_quarter",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_021440",
+    "variable": "capex_partial_ppe_ttm",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_021440",
+    "variable": "capex_ppe_ttm",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_021440",
+    "variable": "cfo_ttm",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_021440",
+    "variable": "cfo_ytd_same_doc_prior_year",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_021440",
+    "variable": "dda_dva_ttm",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_021440",
+    "variable": "dda_estimated_ttm",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_021440",
+    "variable": "dda_income_ttm",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_021440",
+    "variable": "discontinued_profit_ttm",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_021440",
+    "variable": "ebit_margin_ttm",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_021440",
+    "variable": "ebit_quarter_same_doc_prior_year",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_021440",
+    "variable": "ebit_ttm",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_021440",
+    "variable": "ebit_ytd_same_doc_prior_year",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_021440",
+    "variable": "ebitda",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_021440",
+    "variable": "ebitda_estimated_ttm",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_021440",
+    "variable": "ebitda_margin",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_021440",
+    "variable": "ebitda_margin_estimated",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_021440",
+    "variable": "ebitda_ttm",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_021440",
+    "variable": "income_tax_ttm",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_021440",
+    "variable": "net_debt_ebitda",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_021440",
+    "variable": "net_debt_ebitda_estimated_identified",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_021440",
+    "variable": "net_debt_ebitda_estimated_with_leases",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_021440",
+    "variable": "net_debt_ebitda_estimated_without_leases",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_021440",
+    "variable": "net_debt_ebitda_identified",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_021440",
+    "variable": "net_debt_ebitda_with_leases",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_021440",
+    "variable": "net_debt_ebitda_without_leases",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_021440",
+    "variable": "net_income_owners_ttm",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_021440",
+    "variable": "net_income_total_quarter_same_doc_prior_year",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_021440",
+    "variable": "net_income_total_ttm",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_021440",
+    "variable": "net_income_total_ytd_same_doc_prior_year",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_021440",
+    "variable": "net_margin_ttm",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_021440",
+    "variable": "nopat_proxy",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_021440",
+    "variable": "nopat_research",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_021440",
+    "variable": "profit_before_tax_ttm",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_021440",
+    "variable": "research_tax_rate",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_021440",
+    "variable": "revenue_quarter_same_doc_prior_year",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_021440",
+    "variable": "revenue_ttm",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_021440",
+    "variable": "revenue_ytd_same_doc_prior_year",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_021440",
+    "variable": "round7__cfo_ttm",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_021440",
+    "variable": "round7__ebit_ttm",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_021440",
+    "variable": "round7__revenue_ttm",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_021440",
+    "variable": "tax_rate_proxy",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_022330",
+    "variable": "cfo_assets_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_022330",
+    "variable": "cfo_quarter",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_022330",
+    "variable": "cfo_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_022330",
+    "variable": "cfo_ttm_yoy_panel",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_022330",
+    "variable": "round7__cfo_quarter",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_022330",
+    "variable": "round7__cfo_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_022780",
+    "variable": "assets_prior_year_at_current_cutoff",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_022780",
+    "variable": "cfo_ttm_prior_year_at_current_cutoff",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_022780",
+    "variable": "cfo_ttm_yoy",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_022780",
+    "variable": "cfo_ytd_same_doc_prior_year",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_022780",
+    "variable": "cfo_ytd_yoy_same_doc",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_022780",
+    "variable": "ebit_quarter_same_doc_prior_year",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_022780",
+    "variable": "ebit_quarter_yoy_same_doc",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_022780",
+    "variable": "ebit_ttm_prior_year_at_current_cutoff",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_022780",
+    "variable": "ebit_ttm_yoy",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_022780",
+    "variable": "ebit_ytd_same_doc_prior_year",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_022780",
+    "variable": "ebit_ytd_yoy_same_doc",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_022780",
+    "variable": "equity_total_prior_year_at_current_cutoff",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_022780",
+    "variable": "invested_capital_average",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_022780",
+    "variable": "invested_capital_prior_year",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_022780",
+    "variable": "invested_capital_research_average",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_022780",
+    "variable": "net_income_total_quarter_same_doc_prior_year",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_022780",
+    "variable": "net_income_total_quarter_yoy_same_doc",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_022780",
+    "variable": "net_income_total_ttm_prior_year_at_current_cutoff",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_022780",
+    "variable": "net_income_total_ttm_yoy",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_022780",
+    "variable": "net_income_total_ytd_same_doc_prior_year",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_022780",
+    "variable": "net_income_total_ytd_yoy_same_doc",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_022780",
+    "variable": "revenue_quarter_same_doc_prior_year",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_022780",
+    "variable": "revenue_quarter_yoy_same_doc",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_022780",
+    "variable": "revenue_ttm_prior_year_at_current_cutoff",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_022780",
+    "variable": "revenue_ttm_yoy",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_022780",
+    "variable": "revenue_ytd_same_doc_prior_year",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_022780",
+    "variable": "revenue_ytd_yoy_same_doc",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_022780",
+    "variable": "roic_research",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "asset_turnover_ttm",
+    "n": 5
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "assets_average",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "assets_prior_year_at_current_cutoff",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "capex",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "capex_extended_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "capex_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "cfo_assets_ttm",
+    "n": 6
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "cfo_quarter_same_doc_prior_year",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "cfo_quarter_yoy_same_doc",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "cfo_ttm",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "cfo_ttm_prior_year_at_current_cutoff",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "cfo_ytd_same_doc_prior_year",
+    "n": 8
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "cfo_ytd_yoy_same_doc",
+    "n": 5
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "dda_dfc_candidate_ttm",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "dda_dva_ttm",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "dda_estimated_ttm",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "dda_income_ttm",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "ebit_margin_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "ebit_quarter_same_doc_prior_year",
+    "n": 5
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "ebit_quarter_yoy_same_doc",
+    "n": 5
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "ebit_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "ebit_ttm_prior_year_at_current_cutoff",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "ebit_ttm_yoy_panel",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "ebit_ytd_same_doc_prior_year",
+    "n": 5
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "ebit_ytd_yoy_same_doc",
+    "n": 5
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "ebitda",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "ebitda_estimated_ttm",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "ebitda_margin",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "ebitda_margin_estimated",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "ebitda_ttm",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "equity_total_average",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "equity_total_prior_year_at_current_cutoff",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "fcf",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "fcf_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "income_tax_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "invested_capital_average",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "invested_capital_prior_year",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "invested_capital_research_average",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "net_debt_ebitda",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "net_debt_ebitda_estimated_identified",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "net_debt_ebitda_estimated_with_leases",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "net_debt_ebitda_estimated_without_leases",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "net_debt_ebitda_identified",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "net_debt_ebitda_with_leases",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "net_debt_ebitda_without_leases",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "net_income_owners_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "net_income_total_quarter_same_doc_prior_year",
+    "n": 5
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "net_income_total_quarter_yoy_same_doc",
+    "n": 5
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "net_income_total_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "net_income_total_ttm_prior_year_at_current_cutoff",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "net_income_total_ttm_yoy_panel",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "net_income_total_ytd_same_doc_prior_year",
+    "n": 5
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "net_income_total_ytd_yoy_same_doc",
+    "n": 5
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "net_margin_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "nopat_proxy",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "nopat_research",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "profit_before_tax_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "research_tax_rate",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "revenue_quarter_same_doc_prior_year",
+    "n": 5
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "revenue_quarter_yoy_same_doc",
+    "n": 5
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "revenue_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "revenue_ttm_prior_year_at_current_cutoff",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "revenue_ttm_yoy_panel",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "revenue_ytd_same_doc_prior_year",
+    "n": 5
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "revenue_ytd_yoy_same_doc",
+    "n": 5
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "roa_ttm",
+    "n": 5
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "roe_total_ttm",
+    "n": 5
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "roic",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "roic_proxy",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "roic_research",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "round7__cfo_ttm",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "round7__ebit_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "round7__revenue_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "variable": "tax_rate_proxy",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_025089",
+    "variable": "asset_turnover_ttm",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_025089",
+    "variable": "assets_average",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_025089",
+    "variable": "assets_prior_year_at_current_cutoff",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_025089",
+    "variable": "cfo_assets_ttm",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_025089",
+    "variable": "cfo_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025089",
+    "variable": "cfo_ttm_prior_year_at_current_cutoff",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_025089",
+    "variable": "cfo_ttm_yoy",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_025089",
+    "variable": "cfo_ttm_yoy_panel",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_025089",
+    "variable": "cfo_ytd_same_doc_prior_year",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_025089",
+    "variable": "equity_total_average",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_025089",
+    "variable": "equity_total_prior_year_at_current_cutoff",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_025089",
+    "variable": "invested_capital_average",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_025089",
+    "variable": "invested_capital_prior_year",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_025089",
+    "variable": "invested_capital_research_average",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_025089",
+    "variable": "roa_ttm",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_025089",
+    "variable": "roe_total_ttm",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_025089",
+    "variable": "roic_research",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_025089",
+    "variable": "round7__cfo_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "capex",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "capex_extended_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "capex_partial_ppe_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "capex_ppe_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "capex_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "cfo_quarter_same_doc_prior_year",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "cfo_quarter_yoy_same_doc",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "cfo_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "cfo_ttm_prior_year_at_current_cutoff",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "cfo_ttm_yoy",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "cfo_ttm_yoy_panel",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "cfo_ytd_same_doc_prior_year",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "cfo_ytd_yoy_same_doc",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "dda_dfc_candidate_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "dda_dva_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "ebit_margin_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "ebit_quarter_same_doc_prior_year",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "ebit_quarter_yoy_same_doc",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "ebit_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "ebit_ttm_prior_year_at_current_cutoff",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "ebit_ttm_yoy",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "ebit_ttm_yoy_panel",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "ebit_ytd_same_doc_prior_year",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "ebit_ytd_yoy_same_doc",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "fcf",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "fcf_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "net_income_owners_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "net_income_owners_ttm_prior_year_at_current_cutoff",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "net_income_total_quarter_same_doc_prior_year",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "net_income_total_quarter_yoy_same_doc",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "net_income_total_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "net_income_total_ttm_prior_year_at_current_cutoff",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "net_income_total_ttm_yoy",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "net_income_total_ttm_yoy_panel",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "net_income_total_ytd_same_doc_prior_year",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "net_income_total_ytd_yoy_same_doc",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "net_margin_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "nopat_proxy",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "nopat_research",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "profit_before_tax_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "research_tax_rate",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "revenue_quarter_same_doc_prior_year",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "revenue_quarter_yoy_same_doc",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "revenue_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "revenue_ttm_prior_year_at_current_cutoff",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "revenue_ttm_yoy",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "revenue_ttm_yoy_panel",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "revenue_ytd_same_doc_prior_year",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "revenue_ytd_yoy_same_doc",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "round7__cfo_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "round7__ebit_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "round7__revenue_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025470",
+    "variable": "tax_rate_proxy",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "asset_turnover_ttm",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "assets_average",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "assets_prior_year_at_current_cutoff",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "capex",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "capex_extended_ttm",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "capex_intangible_ttm",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "capex_partial_ppe_ttm",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "capex_ppe_ttm",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "capex_ttm",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "cfo_assets_ttm",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "cfo_quarter_same_doc_prior_year",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "cfo_ttm",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "cfo_ttm_prior_year_at_current_cutoff",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "cfo_ttm_yoy",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "cfo_ttm_yoy_panel",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "cfo_ytd_same_doc_prior_year",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "cfo_ytd_yoy_same_doc",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "dda_dfc_candidate_ttm",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "dda_dva_ttm",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "discontinued_profit_ttm",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "ebit_margin_ttm",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "ebit_quarter_same_doc_prior_year",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "ebit_quarter_yoy_same_doc",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "ebit_ttm",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "ebit_ttm_prior_year_at_current_cutoff",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "ebit_ttm_yoy",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "ebit_ttm_yoy_panel",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "ebit_ytd_same_doc_prior_year",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "ebit_ytd_yoy_same_doc",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "equity_total_average",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "equity_total_prior_year_at_current_cutoff",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "fcf",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "fcf_ttm",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "income_tax_ttm",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "invested_capital_average",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "invested_capital_prior_year",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "invested_capital_research_average",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "net_income_owners_ttm",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "net_income_owners_ttm_prior_year_at_current_cutoff",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "net_income_total_quarter_same_doc_prior_year",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "net_income_total_quarter_yoy_same_doc",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "net_income_total_ttm",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "net_income_total_ttm_prior_year_at_current_cutoff",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "net_income_total_ttm_yoy",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "net_income_total_ttm_yoy_panel",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "net_income_total_ytd_same_doc_prior_year",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "net_income_total_ytd_yoy_same_doc",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "net_margin_ttm",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "nopat_proxy",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "nopat_research",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "profit_before_tax_ttm",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "research_tax_rate",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "revenue_quarter_same_doc_prior_year",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "revenue_quarter_yoy_same_doc",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "revenue_ttm",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "revenue_ttm_prior_year_at_current_cutoff",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "revenue_ttm_yoy",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "revenue_ttm_yoy_panel",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "revenue_ytd_same_doc_prior_year",
+    "n": 4
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "revenue_ytd_yoy_same_doc",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "roa_ttm",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "roe_total_ttm",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "roic",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "roic_proxy",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "roic_research",
+    "n": 3
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "round7__cfo_ttm",
+    "n": 2
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "round7__ebit_ttm",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "round7__revenue_ttm",
+    "n": 1
+   },
+   {
+    "company_id": "BR_CVM_025690",
+    "variable": "tax_rate_proxy",
+    "n": 2
+   }
+  ],
+  "exemplos": [
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-03-31",
+    "observation_document": "BR_CVM_004863|ITR|2011-03-31|1|7761",
+    "knowledge_date": "2011-05-13",
+    "variable": "cfo_quarter_same_doc_prior_year",
+    "value": null,
+    "status": "unavailable",
+    "component_documents": "[]",
+    "value__old": 0.0,
+    "status__old": "available",
+    "component_documents__old": "['BR_CVM_004863|ITR|2011-03-31|1|7761']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-03-31",
+    "observation_document": "BR_CVM_004863|ITR|2011-03-31|1|7761",
+    "knowledge_date": "2011-05-13",
+    "variable": "cfo_ttm",
+    "value": null,
+    "status": "restricted_quality_or_temporal",
+    "component_documents": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761']",
+    "value__old": 8873000.0,
+    "status__old": "principal",
+    "component_documents__old": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-03-31",
+    "observation_document": "BR_CVM_004863|ITR|2011-03-31|1|7761",
+    "knowledge_date": "2011-05-13",
+    "variable": "cfo_ytd_same_doc_prior_year",
+    "value": null,
+    "status": "unavailable",
+    "component_documents": "[]",
+    "value__old": 0.0,
+    "status__old": "available",
+    "component_documents__old": "['BR_CVM_004863|ITR|2011-03-31|1|7761']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-03-31",
+    "observation_document": "BR_CVM_004863|ITR|2011-03-31|1|7761",
+    "knowledge_date": "2011-05-13",
+    "variable": "discontinued_profit_ttm",
+    "value": null,
+    "status": "restricted_quality_or_temporal",
+    "component_documents": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761']",
+    "value__old": -1242000.0,
+    "status__old": "principal",
+    "component_documents__old": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-03-31",
+    "observation_document": "BR_CVM_004863|ITR|2011-03-31|1|7761",
+    "knowledge_date": "2011-05-13",
+    "variable": "ebit_margin_ttm",
+    "value": null,
+    "status": "unavailable",
+    "component_documents": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761']",
+    "value__old": 0.6132106294924853,
+    "status__old": "available",
+    "component_documents__old": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-03-31",
+    "observation_document": "BR_CVM_004863|ITR|2011-03-31|1|7761",
+    "knowledge_date": "2011-05-13",
+    "variable": "ebit_quarter_same_doc_prior_year",
+    "value": null,
+    "status": "unavailable",
+    "component_documents": "[]",
+    "value__old": 0.0,
+    "status__old": "available",
+    "component_documents__old": "['BR_CVM_004863|ITR|2011-03-31|1|7761']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-03-31",
+    "observation_document": "BR_CVM_004863|ITR|2011-03-31|1|7761",
+    "knowledge_date": "2011-05-13",
+    "variable": "ebit_ttm",
+    "value": null,
+    "status": "restricted_quality_or_temporal",
+    "component_documents": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761']",
+    "value__old": 11261000.0,
+    "status__old": "principal",
+    "component_documents__old": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-03-31",
+    "observation_document": "BR_CVM_004863|ITR|2011-03-31|1|7761",
+    "knowledge_date": "2011-05-13",
+    "variable": "ebit_ytd_same_doc_prior_year",
+    "value": null,
+    "status": "unavailable",
+    "component_documents": "[]",
+    "value__old": 0.0,
+    "status__old": "available",
+    "component_documents__old": "['BR_CVM_004863|ITR|2011-03-31|1|7761']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-03-31",
+    "observation_document": "BR_CVM_004863|ITR|2011-03-31|1|7761",
+    "knowledge_date": "2011-05-13",
+    "variable": "ebitda_estimated_ttm",
+    "value": null,
+    "status": "unavailable",
+    "component_documents": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761']",
+    "value__old": 11780000.0,
+    "status__old": "available",
+    "component_documents__old": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-03-31",
+    "observation_document": "BR_CVM_004863|ITR|2011-03-31|1|7761",
+    "knowledge_date": "2011-05-13",
+    "variable": "ebitda_margin_estimated",
+    "value": null,
+    "status": "unavailable",
+    "component_documents": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761']",
+    "value__old": 0.6414724460901764,
+    "status__old": "available",
+    "component_documents__old": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-03-31",
+    "observation_document": "BR_CVM_004863|ITR|2011-03-31|1|7761",
+    "knowledge_date": "2011-05-13",
+    "variable": "income_tax_ttm",
+    "value": null,
+    "status": "restricted_quality_or_temporal",
+    "component_documents": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761']",
+    "value__old": -32000.0,
+    "status__old": "principal",
+    "component_documents__old": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-03-31",
+    "observation_document": "BR_CVM_004863|ITR|2011-03-31|1|7761",
+    "knowledge_date": "2011-05-13",
+    "variable": "net_debt_ebitda_estimated_identified",
+    "value": null,
+    "status": "unavailable",
+    "component_documents": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761']",
+    "value__old": -0.044906621392190156,
+    "status__old": "available",
+    "component_documents__old": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-03-31",
+    "observation_document": "BR_CVM_004863|ITR|2011-03-31|1|7761",
+    "knowledge_date": "2011-05-13",
+    "variable": "net_debt_ebitda_estimated_with_leases",
+    "value": null,
+    "status": "unavailable",
+    "component_documents": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761']",
+    "value__old": -0.044906621392190156,
+    "status__old": "available",
+    "component_documents__old": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-03-31",
+    "observation_document": "BR_CVM_004863|ITR|2011-03-31|1|7761",
+    "knowledge_date": "2011-05-13",
+    "variable": "net_debt_ebitda_estimated_without_leases",
+    "value": null,
+    "status": "unavailable",
+    "component_documents": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761']",
+    "value__old": -0.044906621392190156,
+    "status__old": "available",
+    "component_documents__old": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-03-31",
+    "observation_document": "BR_CVM_004863|ITR|2011-03-31|1|7761",
+    "knowledge_date": "2011-05-13",
+    "variable": "net_income_owners_ttm",
+    "value": null,
+    "status": "unavailable",
+    "component_documents": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761']",
+    "value__old": 10224000.0,
+    "status__old": "available",
+    "component_documents__old": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-03-31",
+    "observation_document": "BR_CVM_004863|ITR|2011-03-31|1|7761",
+    "knowledge_date": "2011-05-13",
+    "variable": "net_income_total_quarter_same_doc_prior_year",
+    "value": null,
+    "status": "unavailable",
+    "component_documents": "[]",
+    "value__old": 0.0,
+    "status__old": "available",
+    "component_documents__old": "['BR_CVM_004863|ITR|2011-03-31|1|7761']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-03-31",
+    "observation_document": "BR_CVM_004863|ITR|2011-03-31|1|7761",
+    "knowledge_date": "2011-05-13",
+    "variable": "net_income_total_ttm",
+    "value": null,
+    "status": "unavailable",
+    "component_documents": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761']",
+    "value__old": 10224000.0,
+    "status__old": "available",
+    "component_documents__old": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-03-31",
+    "observation_document": "BR_CVM_004863|ITR|2011-03-31|1|7761",
+    "knowledge_date": "2011-05-13",
+    "variable": "net_income_total_ytd_same_doc_prior_year",
+    "value": null,
+    "status": "unavailable",
+    "component_documents": "[]",
+    "value__old": 0.0,
+    "status__old": "available",
+    "component_documents__old": "['BR_CVM_004863|ITR|2011-03-31|1|7761']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-03-31",
+    "observation_document": "BR_CVM_004863|ITR|2011-03-31|1|7761",
+    "knowledge_date": "2011-05-13",
+    "variable": "net_margin_ttm",
+    "value": null,
+    "status": "unavailable",
+    "component_documents": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761']",
+    "value__old": 0.5567414506643433,
+    "status__old": "available",
+    "component_documents__old": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-03-31",
+    "observation_document": "BR_CVM_004863|ITR|2011-03-31|1|7761",
+    "knowledge_date": "2011-05-13",
+    "variable": "nopat_proxy",
+    "value": null,
+    "status": "restricted_quality_or_temporal",
+    "component_documents": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761']",
+    "value__old": 11229659.59297269,
+    "status__old": "proxy",
+    "component_documents__old": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-03-31",
+    "observation_document": "BR_CVM_004863|ITR|2011-03-31|1|7761",
+    "knowledge_date": "2011-05-13",
+    "variable": "nopat_research",
+    "value": null,
+    "status": "restricted_quality_or_temporal",
+    "component_documents": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761']",
+    "value__old": 11229659.59297269,
+    "status__old": "research_estimate",
+    "component_documents__old": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-03-31",
+    "observation_document": "BR_CVM_004863|ITR|2011-03-31|1|7761",
+    "knowledge_date": "2011-05-13",
+    "variable": "profit_before_tax_ttm",
+    "value": null,
+    "status": "restricted_quality_or_temporal",
+    "component_documents": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761']",
+    "value__old": 11498000.0,
+    "status__old": "principal",
+    "component_documents__old": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-03-31",
+    "observation_document": "BR_CVM_004863|ITR|2011-03-31|1|7761",
+    "knowledge_date": "2011-05-13",
+    "variable": "research_tax_rate",
+    "value": null,
+    "status": "restricted_quality_or_temporal",
+    "component_documents": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761']",
+    "value__old": 0.002783092711775961,
+    "status__old": "research_estimate",
+    "component_documents__old": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-03-31",
+    "observation_document": "BR_CVM_004863|ITR|2011-03-31|1|7761",
+    "knowledge_date": "2011-05-13",
+    "variable": "revenue_quarter_same_doc_prior_year",
+    "value": null,
+    "status": "unavailable",
+    "component_documents": "[]",
+    "value__old": 0.0,
+    "status__old": "available",
+    "component_documents__old": "['BR_CVM_004863|ITR|2011-03-31|1|7761']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-03-31",
+    "observation_document": "BR_CVM_004863|ITR|2011-03-31|1|7761",
+    "knowledge_date": "2011-05-13",
+    "variable": "revenue_ttm",
+    "value": null,
+    "status": "restricted_quality_or_temporal",
+    "component_documents": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761']",
+    "value__old": 18364000.0,
+    "status__old": "principal",
+    "component_documents__old": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-03-31",
+    "observation_document": "BR_CVM_004863|ITR|2011-03-31|1|7761",
+    "knowledge_date": "2011-05-13",
+    "variable": "revenue_ytd_same_doc_prior_year",
+    "value": null,
+    "status": "unavailable",
+    "component_documents": "[]",
+    "value__old": 0.0,
+    "status__old": "available",
+    "component_documents__old": "['BR_CVM_004863|ITR|2011-03-31|1|7761']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-03-31",
+    "observation_document": "BR_CVM_004863|ITR|2011-03-31|1|7761",
+    "knowledge_date": "2011-05-13",
+    "variable": "round7__cfo_ttm",
+    "value": null,
+    "status": "unavailable",
+    "component_documents": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761']",
+    "value__old": 8873000.0,
+    "status__old": "available",
+    "component_documents__old": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-03-31",
+    "observation_document": "BR_CVM_004863|ITR|2011-03-31|1|7761",
+    "knowledge_date": "2011-05-13",
+    "variable": "round7__ebit_ttm",
+    "value": null,
+    "status": "unavailable",
+    "component_documents": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761']",
+    "value__old": 11261000.0,
+    "status__old": "available",
+    "component_documents__old": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-03-31",
+    "observation_document": "BR_CVM_004863|ITR|2011-03-31|1|7761",
+    "knowledge_date": "2011-05-13",
+    "variable": "round7__revenue_ttm",
+    "value": null,
+    "status": "unavailable",
+    "component_documents": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761']",
+    "value__old": 18364000.0,
+    "status__old": "available",
+    "component_documents__old": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-03-31",
+    "observation_document": "BR_CVM_004863|ITR|2011-03-31|1|7761",
+    "knowledge_date": "2011-05-13",
+    "variable": "tax_rate_proxy",
+    "value": null,
+    "status": "restricted_quality_or_temporal",
+    "component_documents": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761']",
+    "value__old": 0.002783092711775961,
+    "status__old": "proxy",
+    "component_documents__old": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-06-30",
+    "observation_document": "BR_CVM_004863|ITR|2011-06-30|1|11019",
+    "knowledge_date": "2011-08-15",
+    "variable": "discontinued_profit_ttm",
+    "value": null,
+    "status": "restricted_quality_or_temporal",
+    "component_documents": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761', 'BR_CVM_004863|ITR|2011-06-30|1|11019']",
+    "value__old": -1242000.0,
+    "status__old": "principal",
+    "component_documents__old": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-06-30|1|11019']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-06-30",
+    "observation_document": "BR_CVM_004863|ITR|2011-06-30|1|11019",
+    "knowledge_date": "2011-08-15",
+    "variable": "ebit_margin_ttm",
+    "value": null,
+    "status": "unavailable",
+    "component_documents": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761', 'BR_CVM_004863|ITR|2011-06-30|1|11019']",
+    "value__old": 0.5847742194156267,
+    "status__old": "available",
+    "component_documents__old": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-06-30|1|11019']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-06-30",
+    "observation_document": "BR_CVM_004863|ITR|2011-06-30|1|11019",
+    "knowledge_date": "2011-08-15",
+    "variable": "ebit_quarter_same_doc_prior_year",
+    "value": null,
+    "status": "unavailable",
+    "component_documents": "[]",
+    "value__old": 0.0,
+    "status__old": "available",
+    "component_documents__old": "['BR_CVM_004863|ITR|2011-06-30|1|11019']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-06-30",
+    "observation_document": "BR_CVM_004863|ITR|2011-06-30|1|11019",
+    "knowledge_date": "2011-08-15",
+    "variable": "ebit_ttm",
+    "value": null,
+    "status": "restricted_quality_or_temporal",
+    "component_documents": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761', 'BR_CVM_004863|ITR|2011-06-30|1|11019']",
+    "value__old": 11668000.0,
+    "status__old": "principal",
+    "component_documents__old": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-06-30|1|11019']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-06-30",
+    "observation_document": "BR_CVM_004863|ITR|2011-06-30|1|11019",
+    "knowledge_date": "2011-08-15",
+    "variable": "ebit_ytd_same_doc_prior_year",
+    "value": null,
+    "status": "unavailable",
+    "component_documents": "[]",
+    "value__old": 0.0,
+    "status__old": "available",
+    "component_documents__old": "['BR_CVM_004863|ITR|2011-06-30|1|11019']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-06-30",
+    "observation_document": "BR_CVM_004863|ITR|2011-06-30|1|11019",
+    "knowledge_date": "2011-08-15",
+    "variable": "ebitda_estimated_ttm",
+    "value": null,
+    "status": "unavailable",
+    "component_documents": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761', 'BR_CVM_004863|ITR|2011-06-30|1|11019']",
+    "value__old": 12215000.0,
+    "status__old": "available",
+    "component_documents__old": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-06-30|1|11019']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-06-30",
+    "observation_document": "BR_CVM_004863|ITR|2011-06-30|1|11019",
+    "knowledge_date": "2011-08-15",
+    "variable": "ebitda_margin_estimated",
+    "value": null,
+    "status": "unavailable",
+    "component_documents": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761', 'BR_CVM_004863|ITR|2011-06-30|1|11019']",
+    "value__old": 0.6121886433117827,
+    "status__old": "available",
+    "component_documents__old": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-06-30|1|11019']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-06-30",
+    "observation_document": "BR_CVM_004863|ITR|2011-06-30|1|11019",
+    "knowledge_date": "2011-08-15",
+    "variable": "income_tax_ttm",
+    "value": null,
+    "status": "restricted_quality_or_temporal",
+    "component_documents": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761', 'BR_CVM_004863|ITR|2011-06-30|1|11019']",
+    "value__old": -83000.0,
+    "status__old": "principal",
+    "component_documents__old": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-06-30|1|11019']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-06-30",
+    "observation_document": "BR_CVM_004863|ITR|2011-06-30|1|11019",
+    "knowledge_date": "2011-08-15",
+    "variable": "net_debt_ebitda_estimated_identified",
+    "value": null,
+    "status": "unavailable",
+    "component_documents": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761', 'BR_CVM_004863|ITR|2011-06-30|1|11019']",
+    "value__old": -0.027179697093737208,
+    "status__old": "available",
+    "component_documents__old": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-06-30|1|11019']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-06-30",
+    "observation_document": "BR_CVM_004863|ITR|2011-06-30|1|11019",
+    "knowledge_date": "2011-08-15",
+    "variable": "net_debt_ebitda_estimated_with_leases",
+    "value": null,
+    "status": "unavailable",
+    "component_documents": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761', 'BR_CVM_004863|ITR|2011-06-30|1|11019']",
+    "value__old": -0.027179697093737208,
+    "status__old": "available",
+    "component_documents__old": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-06-30|1|11019']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-06-30",
+    "observation_document": "BR_CVM_004863|ITR|2011-06-30|1|11019",
+    "knowledge_date": "2011-08-15",
+    "variable": "net_debt_ebitda_estimated_without_leases",
+    "value": null,
+    "status": "unavailable",
+    "component_documents": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761', 'BR_CVM_004863|ITR|2011-06-30|1|11019']",
+    "value__old": -0.027179697093737208,
+    "status__old": "available",
+    "component_documents__old": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-06-30|1|11019']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-06-30",
+    "observation_document": "BR_CVM_004863|ITR|2011-06-30|1|11019",
+    "knowledge_date": "2011-08-15",
+    "variable": "net_income_owners_ttm",
+    "value": null,
+    "status": "unavailable",
+    "component_documents": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761', 'BR_CVM_004863|ITR|2011-06-30|1|11019']",
+    "value__old": 10677000.0,
+    "status__old": "available",
+    "component_documents__old": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-06-30|1|11019']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-06-30",
+    "observation_document": "BR_CVM_004863|ITR|2011-06-30|1|11019",
+    "knowledge_date": "2011-08-15",
+    "variable": "net_income_total_quarter_same_doc_prior_year",
+    "value": null,
+    "status": "unavailable",
+    "component_documents": "[]",
+    "value__old": 0.0,
+    "status__old": "available",
+    "component_documents__old": "['BR_CVM_004863|ITR|2011-06-30|1|11019']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-06-30",
+    "observation_document": "BR_CVM_004863|ITR|2011-06-30|1|11019",
+    "knowledge_date": "2011-08-15",
+    "variable": "net_income_total_ttm",
+    "value": null,
+    "status": "unavailable",
+    "component_documents": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761', 'BR_CVM_004863|ITR|2011-06-30|1|11019']",
+    "value__old": 10677000.0,
+    "status__old": "available",
+    "component_documents__old": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-06-30|1|11019']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-06-30",
+    "observation_document": "BR_CVM_004863|ITR|2011-06-30|1|11019",
+    "knowledge_date": "2011-08-15",
+    "variable": "net_income_total_ytd_same_doc_prior_year",
+    "value": null,
+    "status": "unavailable",
+    "component_documents": "[]",
+    "value__old": 0.0,
+    "status__old": "available",
+    "component_documents__old": "['BR_CVM_004863|ITR|2011-06-30|1|11019']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-06-30",
+    "observation_document": "BR_CVM_004863|ITR|2011-06-30|1|11019",
+    "knowledge_date": "2011-08-15",
+    "variable": "net_margin_ttm",
+    "value": null,
+    "status": "unavailable",
+    "component_documents": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761', 'BR_CVM_004863|ITR|2011-06-30|1|11019']",
+    "value__old": 0.5351075026311832,
+    "status__old": "available",
+    "component_documents__old": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-06-30|1|11019']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-06-30",
+    "observation_document": "BR_CVM_004863|ITR|2011-06-30|1|11019",
+    "knowledge_date": "2011-08-15",
+    "variable": "nopat_proxy",
+    "value": null,
+    "status": "restricted_quality_or_temporal",
+    "component_documents": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761', 'BR_CVM_004863|ITR|2011-06-30|1|11019']",
+    "value__old": 11587309.78170305,
+    "status__old": "proxy",
+    "component_documents__old": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-06-30|1|11019']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-06-30",
+    "observation_document": "BR_CVM_004863|ITR|2011-06-30|1|11019",
+    "knowledge_date": "2011-08-15",
+    "variable": "nopat_research",
+    "value": null,
+    "status": "restricted_quality_or_temporal",
+    "component_documents": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761', 'BR_CVM_004863|ITR|2011-06-30|1|11019']",
+    "value__old": 11587309.78170305,
+    "status__old": "research_estimate",
+    "component_documents__old": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-06-30|1|11019']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-06-30",
+    "observation_document": "BR_CVM_004863|ITR|2011-06-30|1|11019",
+    "knowledge_date": "2011-08-15",
+    "variable": "profit_before_tax_ttm",
+    "value": null,
+    "status": "restricted_quality_or_temporal",
+    "component_documents": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761', 'BR_CVM_004863|ITR|2011-06-30|1|11019']",
+    "value__old": 12002000.0,
+    "status__old": "principal",
+    "component_documents__old": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-06-30|1|11019']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-06-30",
+    "observation_document": "BR_CVM_004863|ITR|2011-06-30|1|11019",
+    "knowledge_date": "2011-08-15",
+    "variable": "research_tax_rate",
+    "value": null,
+    "status": "restricted_quality_or_temporal",
+    "component_documents": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761', 'BR_CVM_004863|ITR|2011-06-30|1|11019']",
+    "value__old": 0.0069155140809865024,
+    "status__old": "research_estimate",
+    "component_documents__old": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-06-30|1|11019']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-06-30",
+    "observation_document": "BR_CVM_004863|ITR|2011-06-30|1|11019",
+    "knowledge_date": "2011-08-15",
+    "variable": "revenue_quarter_same_doc_prior_year",
+    "value": null,
+    "status": "unavailable",
+    "component_documents": "[]",
+    "value__old": 0.0,
+    "status__old": "available",
+    "component_documents__old": "['BR_CVM_004863|ITR|2011-06-30|1|11019']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-06-30",
+    "observation_document": "BR_CVM_004863|ITR|2011-06-30|1|11019",
+    "knowledge_date": "2011-08-15",
+    "variable": "revenue_ttm",
+    "value": null,
+    "status": "restricted_quality_or_temporal",
+    "component_documents": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761', 'BR_CVM_004863|ITR|2011-06-30|1|11019']",
+    "value__old": 19953000.0,
+    "status__old": "principal",
+    "component_documents__old": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-06-30|1|11019']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-06-30",
+    "observation_document": "BR_CVM_004863|ITR|2011-06-30|1|11019",
+    "knowledge_date": "2011-08-15",
+    "variable": "revenue_ytd_same_doc_prior_year",
+    "value": null,
+    "status": "unavailable",
+    "component_documents": "[]",
+    "value__old": 0.0,
+    "status__old": "available",
+    "component_documents__old": "['BR_CVM_004863|ITR|2011-06-30|1|11019']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-06-30",
+    "observation_document": "BR_CVM_004863|ITR|2011-06-30|1|11019",
+    "knowledge_date": "2011-08-15",
+    "variable": "round7__ebit_ttm",
+    "value": null,
+    "status": "unavailable",
+    "component_documents": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761', 'BR_CVM_004863|ITR|2011-06-30|1|11019']",
+    "value__old": 11668000.0,
+    "status__old": "available",
+    "component_documents__old": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-06-30|1|11019']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-06-30",
+    "observation_document": "BR_CVM_004863|ITR|2011-06-30|1|11019",
+    "knowledge_date": "2011-08-15",
+    "variable": "round7__revenue_ttm",
+    "value": null,
+    "status": "unavailable",
+    "component_documents": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761', 'BR_CVM_004863|ITR|2011-06-30|1|11019']",
+    "value__old": 19953000.0,
+    "status__old": "available",
+    "component_documents__old": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-06-30|1|11019']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-06-30",
+    "observation_document": "BR_CVM_004863|ITR|2011-06-30|1|11019",
+    "knowledge_date": "2011-08-15",
+    "variable": "tax_rate_proxy",
+    "value": null,
+    "status": "restricted_quality_or_temporal",
+    "component_documents": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761', 'BR_CVM_004863|ITR|2011-06-30|1|11019']",
+    "value__old": 0.0069155140809865024,
+    "status__old": "proxy",
+    "component_documents__old": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-06-30|1|11019']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-09-30",
+    "observation_document": "BR_CVM_004863|ITR|2011-09-30|1|12461",
+    "knowledge_date": "2011-11-09",
+    "variable": "cfo_ttm",
+    "value": null,
+    "status": "restricted_quality_or_temporal",
+    "component_documents": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761', 'BR_CVM_004863|ITR|2011-06-30|1|11019', 'BR_CVM_004863|ITR|2011-09-30|1|12461']",
+    "value__old": 8968000.0,
+    "status__old": "principal",
+    "component_documents__old": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761', 'BR_CVM_004863|ITR|2011-06-30|1|11019', 'BR_CVM_004863|ITR|2011-09-30|1|12461']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-09-30",
+    "observation_document": "BR_CVM_004863|ITR|2011-09-30|1|12461",
+    "knowledge_date": "2011-11-09",
+    "variable": "cfo_ytd_same_doc_prior_year",
+    "value": null,
+    "status": "unavailable",
+    "component_documents": "[]",
+    "value__old": 0.0,
+    "status__old": "available",
+    "component_documents__old": "['BR_CVM_004863|ITR|2011-09-30|1|12461']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-09-30",
+    "observation_document": "BR_CVM_004863|ITR|2011-09-30|1|12461",
+    "knowledge_date": "2011-11-09",
+    "variable": "discontinued_profit_ttm",
+    "value": null,
+    "status": "restricted_quality_or_temporal",
+    "component_documents": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761', 'BR_CVM_004863|ITR|2011-06-30|1|11019', 'BR_CVM_004863|ITR|2011-09-30|1|12461']",
+    "value__old": -1242000.0,
+    "status__old": "principal",
+    "component_documents__old": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761', 'BR_CVM_004863|ITR|2011-06-30|1|11019', 'BR_CVM_004863|ITR|2011-09-30|1|12461']"
+   },
+   {
+    "company_id": "BR_CVM_004863",
+    "reference_date": "2011-09-30",
+    "observation_document": "BR_CVM_004863|ITR|2011-09-30|1|12461",
+    "knowledge_date": "2011-11-09",
+    "variable": "ebit_margin_ttm",
+    "value": null,
+    "status": "unavailable",
+    "component_documents": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761', 'BR_CVM_004863|ITR|2011-06-30|1|11019', 'BR_CVM_004863|ITR|2011-09-30|1|12461']",
+    "value__old": 0.5774867907190443,
+    "status__old": "available",
+    "component_documents__old": "['BR_CVM_004863|DFP|2010-12-31|1|6253', 'BR_CVM_004863|ITR|2011-03-31|1|7761', 'BR_CVM_004863|ITR|2011-06-30|1|11019', 'BR_CVM_004863|ITR|2011-09-30|1|12461']"
+   }
+  ]
+ }
+}

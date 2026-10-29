@@ -4,37 +4,37 @@
       "linhas": 622139,
       "anteriores": 621743,
       "anexadas": 396,
-      "sha256": "93079dc466cddbca577d45efb4f049c352015628b40a831fe1f250bc46b04847"
+      "sha256": "c7b2c63d273fca1b5fccd2aef7bb4317c7baba72ba751ac4b6dec40cfc6f8e13"
     },
     "basic_reapresentado": {
       "linhas": 704163,
       "anteriores": 703767,
       "anexadas": 396,
-      "sha256": "e3513dd4e1e16419ea5598cd62df73c1b0c17b462ae4793f344cc9a639c556cc"
+      "sha256": "c5d8552617aa67c4f54fd2ffd64dc91e227faf6106dab3be5bf619c71657f5dc"
     },
     "legacy_pit": {
       "linhas": 1548854,
       "anteriores": 1547932,
       "anexadas": 922,
-      "sha256": "81d7c98aeaeae6a0a5c7c5a9e485a8a4edb15afbadca2feb7f5d7d58b7b687a8"
+      "sha256": "b037355c1fe6b373c7e9dad0651fa1a6536ef88dc9ebf4b433195748be8b8359"
     },
     "legacy_reapresentado": {
       "linhas": 1755154,
       "anteriores": 1754232,
       "anexadas": 922,
-      "sha256": "09b64870aa229ecceafc5684df3fac0718bd12708fbadc1f56a50d54eaebae3f"
+      "sha256": "9adce3436620f76af8424e653667d41272b24eba42d86ed6b6f96d3681d7f62c"
     },
     "current_pit": {
       "linhas": 2240364,
       "anteriores": 2238930,
       "anexadas": 1434,
-      "sha256": "02ea540b50a8866849bd29489973dae67f16eb3e513b5246bc3a3270930bc51b"
+      "sha256": "264d6bd61702cec98b9e48a5d5779d833c584f3453e944c946e896a7f70ad94f"
     },
     "current_reapresentado": {
       "linhas": 2542086,
       "anteriores": 2540652,
       "anexadas": 1434,
-      "sha256": "c00f81cb48962464b6fdb1cde87447b8c0ba81e770ef0f60e50a99292a7d7311"
+      "sha256": "fa20d1174e9faefe8011cf04ebffacc7db674c0209ed408cd8b8ac20ef8cac3a"
     }
   },
   "documentos_pit": {
@@ -47,10 +47,922 @@
     "anexados": 12,
     "sha256": "a1cc0c653b334e372bb958010271c42ec66c87a862b0bb8f57a641fbe438fb38"
   },
+  "curadoria": {
+    "curados": {
+      "156650": {
+        "companhia": "BR_CVM_024929",
+        "regras": 306,
+        "janelas": [
+          {
+            "exercise_order": "PENÚLTIMO",
+            "start_date": "2025-01-01",
+            "end_date": "2025-03-31",
+            "statements": "DFC_MI:50,DRA:5,DRE:28,DVA:40"
+          }
+        ]
+      },
+      "159696": {
+        "companhia": "BR_CVM_024929",
+        "regras": 325,
+        "janelas": [
+          {
+            "exercise_order": "PENÚLTIMO",
+            "start_date": "2025-01-01",
+            "end_date": "2025-06-30",
+            "statements": "DFC_MI:52,DRA:5,DRE:28,DVA:40"
+          },
+          {
+            "exercise_order": "PENÚLTIMO",
+            "start_date": "2025-04-01",
+            "end_date": "2025-06-30",
+            "statements": "DRA:5,DRE:28"
+          }
+        ]
+      },
+      "103448": {
+        "companhia": "BR_CVM_024929",
+        "regras": 118,
+        "janelas": [
+          {
+            "exercise_order": "PENÚLTIMO",
+            "start_date": "2020-01-01",
+            "end_date": "2020-03-31",
+            "statements": "DFC_MI:44,DRA:5,DRE:28,DVA:41"
+          }
+        ]
+      },
+      "106682": {
+        "companhia": "BR_CVM_024929",
+        "regras": 157,
+        "janelas": [
+          {
+            "exercise_order": "PENÚLTIMO",
+            "start_date": "2020-01-01",
+            "end_date": "2020-06-30",
+            "statements": "DFC_MI:46,DRA:5,DRE:30,DVA:41"
+          },
+          {
+            "exercise_order": "PENÚLTIMO",
+            "start_date": "2020-04-01",
+            "end_date": "2020-06-30",
+            "statements": "DRA:5,DRE:30"
+          }
+        ]
+      },
+      "109194": {
+        "companhia": "BR_CVM_024929",
+        "regras": 157,
+        "janelas": [
+          {
+            "exercise_order": "PENÚLTIMO",
+            "start_date": "2020-01-01",
+            "end_date": "2020-09-30",
+            "statements": "DFC_MI:46,DRA:5,DRE:30,DVA:41"
+          },
+          {
+            "exercise_order": "PENÚLTIMO",
+            "start_date": "2020-07-01",
+            "end_date": "2020-09-30",
+            "statements": "DRA:5,DRE:30"
+          }
+        ]
+      },
+      "30248": {
+        "companhia": "BR_CVM_022780",
+        "regras": 319,
+        "janelas": [
+          {
+            "exercise_order": "PENÚLTIMO",
+            "start_date": "2012-01-01",
+            "end_date": "2012-06-30",
+            "statements": "DFC_MI:42,DRA:5,DRE:29,DVA:40"
+          },
+          {
+            "exercise_order": "PENÚLTIMO",
+            "start_date": "2012-04-01",
+            "end_date": "2012-06-30",
+            "statements": "DRA:5,DRE:29"
+          }
+        ]
+      }
+    },
+    "mecanicos": {
+      "16150": {
+        "companhia": "BR_CVM_003174",
+        "regras": 255,
+        "blocos": 5,
+        "equivalencia": false,
+        "entrada_v15": false
+      },
+      "113029": {
+        "companhia": "BR_CVM_004693",
+        "regras": 172,
+        "blocos": 4,
+        "equivalencia": true,
+        "entrada_v15": false,
+        "janelas": [
+          {
+            "exercise_order": "PENÚLTIMO",
+            "start_date": "2020-01-01",
+            "end_date": "2020-12-31",
+            "statements": "DFC_MI:10,DRE:30"
+          }
+        ]
+      },
+      "7761": {
+        "companhia": "BR_CVM_004863",
+        "regras": 40,
+        "blocos": 3,
+        "equivalencia": false,
+        "entrada_v15": false
+      },
+      "11019": {
+        "companhia": "BR_CVM_004863",
+        "regras": 66,
+        "blocos": 4,
+        "equivalencia": false,
+        "entrada_v15": false
+      },
+      "12461": {
+        "companhia": "BR_CVM_004863",
+        "regras": 73,
+        "blocos": 5,
+        "equivalencia": false,
+        "entrada_v15": false
+      },
+      "157571": {
+        "companhia": "BR_CVM_005207",
+        "regras": 269,
+        "blocos": 6,
+        "equivalencia": true,
+        "entrada_v15": false,
+        "janelas": [
+          {
+            "exercise_order": "PENÚLTIMO",
+            "start_date": "2025-01-01",
+            "end_date": "2025-03-31",
+            "statements": "DFC_MI:28,DRA:5,DRE:30,DVA:40"
+          }
+        ]
+      },
+      "160745": {
+        "companhia": "BR_CVM_005207",
+        "regras": 308,
+        "blocos": 8,
+        "equivalencia": true,
+        "entrada_v15": false,
+        "janelas": [
+          {
+            "exercise_order": "PENÚLTIMO",
+            "start_date": "2025-01-01",
+            "end_date": "2025-06-30",
+            "statements": "DFC_MI:33,DRA:6,DRE:30,DVA:40"
+          },
+          {
+            "exercise_order": "PENÚLTIMO",
+            "start_date": "2025-04-01",
+            "end_date": "2025-06-30",
+            "statements": "DRA:6,DRE:30"
+          }
+        ]
+      },
+      "15392": {
+        "companhia": "BR_CVM_005258",
+        "regras": 0,
+        "blocos": 5,
+        "equivalencia": false,
+        "entrada_v15": true
+      },
+      "17279": {
+        "companhia": "BR_CVM_005258",
+        "regras": 113,
+        "blocos": 4,
+        "equivalencia": false,
+        "entrada_v15": false
+      },
+      "20228": {
+        "companhia": "BR_CVM_005258",
+        "regras": 155,
+        "blocos": 6,
+        "equivalencia": false,
+        "entrada_v15": false
+      },
+      "22453": {
+        "companhia": "BR_CVM_005258",
+        "regras": 148,
+        "blocos": 4,
+        "equivalencia": false,
+        "entrada_v15": false
+      },
+      "53458": {
+        "companhia": "BR_CVM_005258",
+        "regras": 0,
+        "blocos": 6,
+        "equivalencia": false,
+        "entrada_v15": true
+      },
+      "55338": {
+        "companhia": "BR_CVM_005258",
+        "regras": 118,
+        "blocos": 4,
+        "equivalencia": false,
+        "entrada_v15": false
+      },
+      "58482": {
+        "companhia": "BR_CVM_005258",
+        "regras": 10,
+        "blocos": 6,
+        "equivalencia": false,
+        "entrada_v15": true
+      },
+      "60212": {
+        "companhia": "BR_CVM_005258",
+        "regras": 122,
+        "blocos": 6,
+        "equivalencia": false,
+        "entrada_v15": true
+      },
+      "157535": {
+        "companhia": "BR_CVM_008818",
+        "regras": 310,
+        "blocos": 6,
+        "equivalencia": false,
+        "entrada_v15": false
+      },
+      "160802": {
+        "companhia": "BR_CVM_008818",
+        "regras": 358,
+        "blocos": 8,
+        "equivalencia": false,
+        "entrada_v15": false
+      },
+      "64774": {
+        "companhia": "BR_CVM_011592",
+        "regras": 273,
+        "blocos": 6,
+        "equivalencia": false,
+        "entrada_v15": true
+      },
+      "132163": {
+        "companhia": "BR_CVM_014443",
+        "regras": 310,
+        "blocos": 8,
+        "equivalencia": false,
+        "entrada_v15": true
+      },
+      "134989": {
+        "companhia": "BR_CVM_014443",
+        "regras": 290,
+        "blocos": 6,
+        "equivalencia": false,
+        "entrada_v15": true
+      },
+      "136948": {
+        "companhia": "BR_CVM_014443",
+        "regras": 96,
+        "blocos": 4,
+        "equivalencia": false,
+        "entrada_v15": true
+      },
+      "140663": {
+        "companhia": "BR_CVM_014443",
+        "regras": 107,
+        "blocos": 6,
+        "equivalencia": false,
+        "entrada_v15": true
+      },
+      "6081": {
+        "companhia": "BR_CVM_016993",
+        "regras": 322,
+        "blocos": 5,
+        "equivalencia": true,
+        "entrada_v15": false,
+        "janelas": [
+          {
+            "exercise_order": "PENÚLTIMO",
+            "start_date": "2009-01-01",
+            "end_date": "2009-12-31",
+            "statements": "DFC_MI:51,DRE:36,DVA:44"
+          }
+        ]
+      },
+      "8211": {
+        "companhia": "BR_CVM_016993",
+        "regras": 116,
+        "blocos": 3,
+        "equivalencia": true,
+        "entrada_v15": false,
+        "janelas": [
+          {
+            "exercise_order": "PENÚLTIMO",
+            "start_date": "2010-01-01",
+            "end_date": "2010-03-31",
+            "statements": "DFC_MI:39,DRE:32,DVA:45"
+          }
+        ]
+      },
+      "10847": {
+        "companhia": "BR_CVM_016993",
+        "regras": 89,
+        "blocos": 4,
+        "equivalencia": false,
+        "entrada_v15": true
+      },
+      "12724": {
+        "companhia": "BR_CVM_016993",
+        "regras": 89,
+        "blocos": 4,
+        "equivalencia": false,
+        "entrada_v15": true
+      },
+      "49765": {
+        "companhia": "BR_CVM_018368",
+        "regras": 296,
+        "blocos": 8,
+        "equivalencia": false,
+        "entrada_v15": false
+      },
+      "51490": {
+        "companhia": "BR_CVM_018368",
+        "regras": 297,
+        "blocos": 8,
+        "equivalencia": false,
+        "entrada_v15": false
+      },
+      "54524": {
+        "companhia": "BR_CVM_018368",
+        "regras": 291,
+        "blocos": 6,
+        "equivalencia": false,
+        "entrada_v15": false
+      },
+      "56199": {
+        "companhia": "BR_CVM_018368",
+        "regras": 0,
+        "blocos": 4,
+        "equivalencia": false,
+        "entrada_v15": true
+      },
+      "156115": {
+        "companhia": "BR_CVM_018368",
+        "regras": 0,
+        "blocos": 6,
+        "equivalencia": false,
+        "entrada_v15": false
+      },
+      "134929": {
+        "companhia": "BR_CVM_020044",
+        "regras": 253,
+        "blocos": 6,
+        "equivalencia": false,
+        "entrada_v15": true
+      },
+      "136781": {
+        "companhia": "BR_CVM_020044",
+        "regras": 0,
+        "blocos": 4,
+        "equivalencia": false,
+        "entrada_v15": true
+      },
+      "140536": {
+        "companhia": "BR_CVM_020044",
+        "regras": 0,
+        "blocos": 6,
+        "equivalencia": false,
+        "entrada_v15": true
+      },
+      "142642": {
+        "companhia": "BR_CVM_020044",
+        "regras": 0,
+        "blocos": 6,
+        "equivalencia": false,
+        "entrada_v15": true
+      },
+      "16665": {
+        "companhia": "BR_CVM_020540",
+        "regras": 109,
+        "blocos": 3,
+        "equivalencia": false,
+        "entrada_v15": false
+      },
+      "20042": {
+        "companhia": "BR_CVM_020540",
+        "regras": 158,
+        "blocos": 6,
+        "equivalencia": false,
+        "entrada_v15": false
+      },
+      "24698": {
+        "companhia": "BR_CVM_021334",
+        "regras": 243,
+        "blocos": 5,
+        "equivalencia": false,
+        "entrada_v15": false
+      },
+      "124728": {
+        "companhia": "BR_CVM_021393",
+        "regras": 0,
+        "blocos": 6,
+        "equivalencia": false,
+        "entrada_v15": false
+      },
+      "135185": {
+        "companhia": "BR_CVM_021393",
+        "regras": 0,
+        "blocos": 6,
+        "equivalencia": false,
+        "entrada_v15": false
+      },
+      "137231": {
+        "companhia": "BR_CVM_021393",
+        "regras": 0,
+        "blocos": 4,
+        "equivalencia": false,
+        "entrada_v15": true
+      },
+      "12837": {
+        "companhia": "BR_CVM_021440",
+        "regras": 314,
+        "blocos": 6,
+        "equivalencia": false,
+        "entrada_v15": false
+      },
+      "10588": {
+        "companhia": "BR_CVM_022012",
+        "regras": 327,
+        "blocos": 8,
+        "equivalencia": true,
+        "entrada_v15": false,
+        "janelas": [
+          {
+            "exercise_order": "PENÚLTIMO",
+            "start_date": "2010-01-01",
+            "end_date": "2010-06-30",
+            "statements": "DFC_MI:37,DRA:5,DRE:30,DVA:44"
+          },
+          {
+            "exercise_order": "PENÚLTIMO",
+            "start_date": "2010-04-01",
+            "end_date": "2010-06-30",
+            "statements": "DRA:5,DRE:30"
+          }
+        ]
+      },
+      "67276": {
+        "companhia": "BR_CVM_022691",
+        "regras": 267,
+        "blocos": 8,
+        "equivalencia": false,
+        "entrada_v15": true
+      },
+      "69260": {
+        "companhia": "BR_CVM_022691",
+        "regras": 271,
+        "blocos": 8,
+        "equivalencia": false,
+        "entrada_v15": true
+      },
+      "72888": {
+        "companhia": "BR_CVM_022691",
+        "regras": 274,
+        "blocos": 6,
+        "equivalencia": false,
+        "entrada_v15": true
+      },
+      "77086": {
+        "companhia": "BR_CVM_022691",
+        "regras": 0,
+        "blocos": 4,
+        "equivalencia": false,
+        "entrada_v15": true
+      },
+      "38137": {
+        "companhia": "BR_CVM_022780",
+        "regras": 169,
+        "blocos": 8,
+        "equivalencia": false,
+        "entrada_v15": true
+      },
+      "35507": {
+        "companhia": "BR_CVM_022780",
+        "regras": 256,
+        "blocos": 6,
+        "equivalencia": true,
+        "entrada_v15": false,
+        "janelas": [
+          {
+            "exercise_order": "PENÚLTIMO",
+            "start_date": "2012-01-01",
+            "end_date": "2012-12-31",
+            "statements": "DFC_MI:43,DRA:5,DRE:30,DVA:40"
+          }
+        ]
+      },
+      "68951": {
+        "companhia": "BR_CVM_024236",
+        "regras": 250,
+        "blocos": 6,
+        "equivalencia": false,
+        "entrada_v15": true
+      },
+      "100058": {
+        "companhia": "BR_CVM_024929",
+        "regras": 289,
+        "blocos": 6,
+        "equivalencia": false,
+        "entrada_v15": true
+      },
+      "123456": {
+        "companhia": "BR_CVM_024929",
+        "regras": 287,
+        "blocos": 6,
+        "equivalencia": false,
+        "entrada_v15": true
+      },
+      "125935": {
+        "companhia": "BR_CVM_024929",
+        "regras": 91,
+        "blocos": 4,
+        "equivalencia": false,
+        "entrada_v15": true
+      },
+      "154688": {
+        "companhia": "BR_CVM_024929",
+        "regras": 0,
+        "blocos": 6,
+        "equivalencia": false,
+        "entrada_v15": false
+      },
+      "109529": {
+        "companhia": "BR_CVM_025089",
+        "regras": 263,
+        "blocos": 8,
+        "equivalencia": false,
+        "entrada_v15": true
+      },
+      "113174": {
+        "companhia": "BR_CVM_025089",
+        "regras": 262,
+        "blocos": 6,
+        "equivalencia": false,
+        "entrada_v15": true
+      },
+      "116827": {
+        "companhia": "BR_CVM_025089",
+        "regras": 0,
+        "blocos": 4,
+        "equivalencia": false,
+        "entrada_v15": true
+      },
+      "119485": {
+        "companhia": "BR_CVM_025089",
+        "regras": 0,
+        "blocos": 6,
+        "equivalencia": false,
+        "entrada_v15": true
+      },
+      "98612": {
+        "companhia": "BR_CVM_025232",
+        "regras": 256,
+        "blocos": 8,
+        "equivalencia": false,
+        "entrada_v15": true
+      },
+      "102488": {
+        "companhia": "BR_CVM_025232",
+        "regras": 248,
+        "blocos": 6,
+        "equivalencia": false,
+        "entrada_v15": true
+      },
+      "104391": {
+        "companhia": "BR_CVM_025232",
+        "regras": 0,
+        "blocos": 4,
+        "equivalencia": false,
+        "entrada_v15": true
+      },
+      "107957": {
+        "companhia": "BR_CVM_025232",
+        "regras": 0,
+        "blocos": 5,
+        "equivalencia": false,
+        "entrada_v15": true
+      },
+      "99878": {
+        "companhia": "BR_CVM_025372",
+        "regras": 300,
+        "blocos": 6,
+        "equivalencia": false,
+        "entrada_v15": true
+      },
+      "96470": {
+        "companhia": "BR_CVM_025470",
+        "regras": 122,
+        "blocos": 4,
+        "equivalencia": true,
+        "entrada_v15": false,
+        "janelas": [
+          {
+            "exercise_order": "PENÚLTIMO",
+            "start_date": "2019-01-01",
+            "end_date": "2019-03-31",
+            "statements": "DFC_MI:48,DRA:5,DRE:27,DVA:42"
+          }
+        ]
+      },
+      "96469": {
+        "companhia": "BR_CVM_025470",
+        "regras": 154,
+        "blocos": 6,
+        "equivalencia": true,
+        "entrada_v15": false,
+        "janelas": [
+          {
+            "exercise_order": "PENÚLTIMO",
+            "start_date": "2019-01-01",
+            "end_date": "2019-06-30",
+            "statements": "DFC_MI:48,DRA:5,DRE:28,DVA:40"
+          },
+          {
+            "exercise_order": "PENÚLTIMO",
+            "start_date": "2019-04-01",
+            "end_date": "2019-06-30",
+            "statements": "DRA:5,DRE:28"
+          }
+        ]
+      },
+      "97638": {
+        "companhia": "BR_CVM_025470",
+        "regras": 161,
+        "blocos": 6,
+        "equivalencia": true,
+        "entrada_v15": false,
+        "janelas": [
+          {
+            "exercise_order": "PENÚLTIMO",
+            "start_date": "2019-01-01",
+            "end_date": "2019-09-30",
+            "statements": "DFC_MI:49,DRA:5,DRE:30,DVA:42"
+          },
+          {
+            "exercise_order": "PENÚLTIMO",
+            "start_date": "2019-07-01",
+            "end_date": "2019-09-30",
+            "statements": "DRA:5,DRE:30"
+          }
+        ]
+      },
+      "97800": {
+        "companhia": "BR_CVM_025500",
+        "regras": 246,
+        "blocos": 8,
+        "equivalencia": false,
+        "entrada_v15": false
+      },
+      "102392": {
+        "companhia": "BR_CVM_025500",
+        "regras": 241,
+        "blocos": 6,
+        "equivalencia": false,
+        "entrada_v15": true
+      },
+      "104115": {
+        "companhia": "BR_CVM_025500",
+        "regras": 0,
+        "blocos": 4,
+        "equivalencia": false,
+        "entrada_v15": true
+      },
+      "108065": {
+        "companhia": "BR_CVM_025500",
+        "regras": 0,
+        "blocos": 6,
+        "equivalencia": false,
+        "entrada_v15": true
+      },
+      "109845": {
+        "companhia": "BR_CVM_025500",
+        "regras": 0,
+        "blocos": 5,
+        "equivalencia": false,
+        "entrada_v15": true
+      },
+      "109621": {
+        "companhia": "BR_CVM_025690",
+        "regras": 323,
+        "blocos": 8,
+        "equivalencia": true,
+        "entrada_v15": false,
+        "janelas": [
+          {
+            "exercise_order": "PENÚLTIMO",
+            "start_date": "2020-01-01",
+            "end_date": "2020-09-30",
+            "statements": "DFC_MI:39,DRA:5,DRE:30,DVA:42"
+          },
+          {
+            "exercise_order": "PENÚLTIMO",
+            "start_date": "2020-07-01",
+            "end_date": "2020-09-30",
+            "statements": "DRA:5,DRE:30"
+          }
+        ]
+      },
+      "113222": {
+        "companhia": "BR_CVM_025690",
+        "regras": 299,
+        "blocos": 6,
+        "equivalencia": false,
+        "entrada_v15": false
+      },
+      "114849": {
+        "companhia": "BR_CVM_025690",
+        "regras": 124,
+        "blocos": 4,
+        "equivalencia": false,
+        "entrada_v15": false
+      },
+      "119460": {
+        "companhia": "BR_CVM_025690",
+        "regras": 156,
+        "blocos": 6,
+        "equivalencia": false,
+        "entrada_v15": false
+      },
+      "124603": {
+        "companhia": "BR_CVM_025704",
+        "regras": 255,
+        "blocos": 6,
+        "equivalencia": false,
+        "entrada_v15": true
+      },
+      "126389": {
+        "companhia": "BR_CVM_025704",
+        "regras": 0,
+        "blocos": 3,
+        "equivalencia": false,
+        "entrada_v15": true
+      },
+      "104625": {
+        "companhia": "BR_CVM_026026",
+        "regras": 294,
+        "blocos": 6,
+        "equivalencia": false,
+        "entrada_v15": false
+      },
+      "140636": {
+        "companhia": "BR_CVM_026069",
+        "regras": 328,
+        "blocos": 8,
+        "equivalencia": false,
+        "entrada_v15": false
+      }
+    },
+    "documentos_com_equivalencia_v15": [
+      "100058",
+      "102392",
+      "102488",
+      "104115",
+      "104391",
+      "107957",
+      "108065",
+      "10847",
+      "109529",
+      "109845",
+      "113174",
+      "116827",
+      "119485",
+      "123456",
+      "124603",
+      "125935",
+      "126389",
+      "12724",
+      "132163",
+      "134929",
+      "134989",
+      "136781",
+      "136948",
+      "137231",
+      "140536",
+      "140663",
+      "142642",
+      "15392",
+      "38137",
+      "53458",
+      "56199",
+      "58482",
+      "60212",
+      "64774",
+      "67276",
+      "68951",
+      "69260",
+      "72888",
+      "77086",
+      "98612",
+      "99878"
+    ],
+    "regras": 14065,
+    "regras_curadas": 1382,
+    "entradas_de_escopo": 17,
+    "entradas_mecanicas": 11,
+    "catalogo_v7": "96eb37f9051e1d9fb06d416fe0ae00530a58dbc788ece0e05684db3b03d9923a",
+    "politica_de_escopo_v16": "96f80e08800b3d88a4647eb233ce9d6a8b58c999e85e099f25ab8c493828a1a9"
+  },
   "controles": {
     "linhas_v10": 1072924,
     "linhas_novas": 1488,
-    "sha256": "ea5baac13d3c099db6d83a198600af02f6db98b2197ab188a2896efd09b24c41",
+    "documentos_recalculados": [
+      "BR_CVM_003174|16150",
+      "BR_CVM_004693|113029",
+      "BR_CVM_004863|11019",
+      "BR_CVM_004863|12461",
+      "BR_CVM_004863|7761",
+      "BR_CVM_005207|157571",
+      "BR_CVM_005207|160745",
+      "BR_CVM_005258|15392",
+      "BR_CVM_005258|17279",
+      "BR_CVM_005258|20228",
+      "BR_CVM_005258|22453",
+      "BR_CVM_005258|53458",
+      "BR_CVM_005258|55338",
+      "BR_CVM_005258|58482",
+      "BR_CVM_005258|60212",
+      "BR_CVM_008818|157535",
+      "BR_CVM_008818|160802",
+      "BR_CVM_011592|64774",
+      "BR_CVM_014443|132163",
+      "BR_CVM_014443|134989",
+      "BR_CVM_014443|136948",
+      "BR_CVM_014443|140663",
+      "BR_CVM_016993|10847",
+      "BR_CVM_016993|12724",
+      "BR_CVM_016993|6081",
+      "BR_CVM_016993|8211",
+      "BR_CVM_018368|156115",
+      "BR_CVM_018368|49765",
+      "BR_CVM_018368|51490",
+      "BR_CVM_018368|54524",
+      "BR_CVM_018368|56199",
+      "BR_CVM_020044|134929",
+      "BR_CVM_020044|136781",
+      "BR_CVM_020044|140536",
+      "BR_CVM_020044|142642",
+      "BR_CVM_020540|16665",
+      "BR_CVM_020540|20042",
+      "BR_CVM_021334|24698",
+      "BR_CVM_021393|124728",
+      "BR_CVM_021393|135185",
+      "BR_CVM_021393|137231",
+      "BR_CVM_021440|12837",
+      "BR_CVM_022012|10588",
+      "BR_CVM_022691|67276",
+      "BR_CVM_022691|69260",
+      "BR_CVM_022691|72888",
+      "BR_CVM_022691|77086",
+      "BR_CVM_022780|30248",
+      "BR_CVM_022780|35507",
+      "BR_CVM_022780|38137",
+      "BR_CVM_024236|68951",
+      "BR_CVM_024929|100058",
+      "BR_CVM_024929|103448",
+      "BR_CVM_024929|106682",
+      "BR_CVM_024929|109194",
+      "BR_CVM_024929|123456",
+      "BR_CVM_024929|125935",
+      "BR_CVM_024929|154688",
+      "BR_CVM_024929|156650",
+      "BR_CVM_024929|159696",
+      "BR_CVM_025089|109529",
+      "BR_CVM_025089|113174",
+      "BR_CVM_025089|116827",
+      "BR_CVM_025089|119485",
+      "BR_CVM_025232|102488",
+      "BR_CVM_025232|104391",
+      "BR_CVM_025232|107957",
+      "BR_CVM_025232|98612",
+      "BR_CVM_025372|99878",
+      "BR_CVM_025470|96469",
+      "BR_CVM_025470|96470",
+      "BR_CVM_025470|97638",
+      "BR_CVM_025500|102392",
+      "BR_CVM_025500|104115",
+      "BR_CVM_025500|108065",
+      "BR_CVM_025500|109845",
+      "BR_CVM_025500|97800",
+      "BR_CVM_025690|109621",
+      "BR_CVM_025690|113222",
+      "BR_CVM_025690|114849",
+      "BR_CVM_025690|119460",
+      "BR_CVM_025704|124603",
+      "BR_CVM_025704|126389",
+      "BR_CVM_026026|104625",
+      "BR_CVM_026069|140636"
+    ],
+    "linhas_recalculadas": 171880,
+    "linhas_recalculadas_que_mudam": 151919,
+    "linhas_recalculadas_sem_controle_v10": 148853,
+    "sha256": "a3b69ed298dd9fc9770d27eaef586b731db9076b7e2ad30723caf14f79fb7749",
     "politica": {
       "precision_evidence": "...",
       "comparison_allowance": {
@@ -75,6 +987,7 @@
     "legacy_config_v15_1.json": "legacy_config_v16.json",
     "current_config_v15_1.json": "current_config_v16.json",
     "individual_config_icpc09_v15_1.json": "individual_config_icpc09_v16.json",
+    "scope_policy_v15.json": "scope_policy_v16.json",
     "basic_candidate_accounts_v15_1.parquet": "basic_candidate_accounts_v16.parquet",
     "legacy_candidate_accounts_v15_1.parquet": "legacy_candidate_accounts_v16.parquet",
     "current_candidate_accounts_v15_1.parquet": "current_candidate_accounts_v16.parquet",

@@ -21,13 +21,17 @@ absent from every document known at the cutoff (``mapping_or_source_unavailable:
 observation document stays pinned; the value carries the receipt date of the later document. Known limit:
 ``replaced_windows`` reads the engine history, which leaves out same-reference rows of a version above the
 observation's; a later same-reference document of a higher version is not checked for replaced windows.
+v16 key ``replaced_windows_all_rows`` (False by default; phase 1 fix 3): ``replaced_windows`` also finds an operand among all rows of
+the later engine, so a later same-reference document of a higher version is checked too (JBS 2016-03-31, capex of the v2 against the
+pinned v1).
 """
 from marketdata.analytics.knowledge_quarters import quarter_end
 
 HYPOTHESIS = "operand_surviving_version_filed_after_cutoff"
 ABSENT = "account_period_not_available_at_cutoff"
 ACCOUNT_ABSENT = "mapping_or_source_unavailable:"
-DEFAULTS = {"enabled": False, "lookback_quarters": 9, "max_candidates": 4, "same_reference_documents": False}
+DEFAULTS = {"enabled": False, "lookback_quarters": 9, "max_candidates": 4, "same_reference_documents": False,
+            "replaced_windows_all_rows": False}
 
 
 def settings_of(config):
@@ -36,8 +40,9 @@ def settings_of(config):
         raise ValueError("deferred_knowledge.lookback_quarters deve estar entre 1 e 12")
     if not isinstance(settings["max_candidates"], int) or not 1 <= settings["max_candidates"] <= 8:
         raise ValueError("deferred_knowledge.max_candidates deve estar entre 1 e 8")
-    if not isinstance(settings["same_reference_documents"], bool):
-        raise ValueError("deferred_knowledge.same_reference_documents deve ser verdadeiro ou falso")
+    for key in ("same_reference_documents", "replaced_windows_all_rows"):
+        if not isinstance(settings[key], bool):
+            raise ValueError(f"deferred_knowledge.{key} deve ser verdadeiro ou falso")
     return settings
 
 
@@ -49,11 +54,13 @@ def deferrable(cell, same_reference=False):
     return ABSENT in cell.reasons or (same_reference and any(r.startswith(ACCOUNT_ABSENT) for r in cell.reasons))
 
 
-def replaced_windows(cell, later, engine):
-    """Operands from late filings whose exact window already had another value at the cutoff."""
+def replaced_windows(cell, later, engine, all_rows=False):
+    """Operands from late filings whose exact window already had another value at the cutoff. ``all_rows`` (v16): an operand
+    outside the later engine's history (a same-reference row of a higher version) is found among all its rows."""
     replaced = []
+    every = {r["canonical_id"]: r for r in later.rows} if all_rows else {}
     for origin in sorted(cell.origins):
-        row = later.history_by_origin.get(origin)
+        row = later.history_by_origin.get(origin) or every.get(origin)
         if not row or not engine.cutoff or row["filing_date"] <= engine.cutoff:
             continue
         key = (row["statement_type"], row["account_code"], row["start_date"], row["end_date"])
@@ -141,7 +148,7 @@ def recover(factory, compute, rows, docs, obs, engine, cells, config):
                 if supplement and not any(origin_docs.get(o) in later.supplement_docs for o in cell.origins):
                     audit.setdefault("rejected_cells", {})[name] = {"cutoff": cutoff, "reason": "same_reference_cutoff_without_same_reference_operand"}
                     continue
-                replaced = replaced_windows(cell, later, engine)
+                replaced = replaced_windows(cell, later, engine, settings["replaced_windows_all_rows"])
                 if replaced:
                     audit.setdefault("rejected_cells", {})[name] = {"cutoff": cutoff, "reason": "deferred_cutoff_changed_existing_operand",
                                                                    "replaced_windows": replaced[:10]}

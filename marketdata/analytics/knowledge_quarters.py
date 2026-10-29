@@ -30,7 +30,8 @@ def method_invariance_for(setting, company_id, consolidated, allow_individual_fa
     """The stage key for one engine: true/false, or {"exclude": [{"company_id", "consolidated"}, ...]} with the scopes in which the
     company published some window under both methods with different totals (the methods are then not shown to be equivalent and
     the totals stay separated by method, as without the key). An excluded individual scope also excludes an engine that may fall
-    back to it."""
+    back to it. With {"effective_scope": true} (v16, phase 1 fix 1) the engine evaluates the exclusion again on the scope it actually
+    reads once the scope policy resolved it (an inherited individual scope), see KnowledgeQuarters.__init__."""
     if isinstance(setting, dict):
         scopes = {bool(consolidated)} | ({False} if allow_individual_fallback else set())
         return not any(e["company_id"] == company_id and bool(e["consolidated"]) in scopes for e in setting.get("exclude", []))
@@ -132,6 +133,10 @@ class KnowledgeQuarters:
                 if has_individual:
                     effective_consolidated = False
         self.consolidated = effective_consolidated
+        if isinstance(method_invariant, dict) and method_invariant.get("effective_scope") and effective_consolidated != consolidated:
+            # v16: the excluded scopes are those of the rows read, not of the scope requested before the policy inherited another one
+            self.method_invariant = method_invariance_for(method_invariant, observation.get("company_id"), effective_consolidated,
+                                                          allow_individual_fallback)
         self.fallback_individual = (consolidated is True and effective_consolidated is False)
         self.concurrent_documents = concurrent
         self.document_metadata={d['document_key']:d for d in documents}

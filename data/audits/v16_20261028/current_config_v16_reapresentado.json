@@ -11241,6 +11241,7 @@
     ],
     "rule": "Totais do DFC comparáveis entre os métodos direto e indireto, salvo nos escopos de companhia com alguma janela publicada pelos dois métodos com totais diferentes em mais de 0,5% do maior (dfc_metodos_divergentes.csv)",
     "pairs": 91,
-    "divergent_pairs": 27
+    "divergent_pairs": 27,
+    "effective_scope": true
   }
 }

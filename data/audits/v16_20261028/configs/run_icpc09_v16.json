@@ -18,12 +18,13 @@
   },
   "comparability_policy": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v15_20261024\\policy_B_v15.json",
   "workers": 2,
-  "scope_policy": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v15_20261024\\scope_policy_v15.json",
+  "scope_policy": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v16_20261028\\scope_policy_v16.json",
   "deferred_knowledge": {
     "enabled": true,
     "lookback_quarters": 9,
     "max_candidates": 4,
-    "same_reference_documents": true
+    "same_reference_documents": true,
+    "replaced_windows_all_rows": true
   },
   "observation_start": "2011-01-01"
 }

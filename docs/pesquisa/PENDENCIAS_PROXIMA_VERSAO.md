@@ -163,7 +163,8 @@ Correções agendadas para a Fase 5, cada uma atrás de chave nova:
   - Com elas, o comparador v16 × v15.1 passa a ter uma lista fechada de mudanças admitidas.
 - Formação e base:
   - betas com antecessora de outra companhia (ABEV3, MEAL3, TIET; 19 linhas);
-  - data de conhecimento do FCO da BrasilAgro em 03/2023 (1 linha; o diagnóstico ainda precisa ser concluído).
+  - BrasilAgro em 03/2023: retirada (revisão da Fase 5). O ITR v2 reapresentou o comparativo, e a base do FY22 só ficou provada
+    com a DFP v2 em 15/05/2023, então a data do motor está certa.
 
 Decisões do pesquisador (28/10/2026, aprovadas como recomendado):
 - crescimento pelo comparativo individual quando o consolidado vem zero e o acumulado corrente é igual nos dois escopos

@@ -21,7 +21,7 @@ A tabela completa, caso a caso, está em [classificacao_v16.csv](classificacao_v
 | Item | Script | Resultado | Efeito na base v15.5 |
 |---|---|---|---|
 | ROA tardios | `conferir_roa_tardios.py` | ok: as 14 linhas foram recuperadas pela versão 1 do RAD | 0 |
-| ROA tardios, achado lateral | idem | erro: BrasilAgro, formação 31/03/2023. O FCO/ativo é datado pela DFP v2 (15/05/2023), mas o mesmo valor já era conhecido em 15/02/2023 | 1 linha volta ao ampliado e ao mercado |
+| ROA tardios, achado lateral | idem | ausência justificada (revisto na Fase 5): BrasilAgro, formação 31/03/2023. O FCO/ativo datado pela DFP v2 (15/05/2023) está correto, ver a correção 6 abaixo | 0 |
 | Betas curtos | `conferir_betas_curtos.py` | ok: IGTI3 e RAIL3. Ausência justificada: AMBV3, JPSA4 e ALLL3 em 2011, e IMCH3. Erro: ABEV3, MEAL3 e TIET, cuja antecessora é de outra companhia e não está ligada | beta de 19 linhas, das quais até 11 entram no mercado |
 | Invariância do DFC | `conferir_dfc_invariancia.py` | ok fora dos 13 escopos: 60 pares, nenhum divergente. Erro em 4 escopos individuais excluídos e herdados: a exclusão não vale e o TTM soma os métodos MI e MD. Mais 1 caso na rota dos trimestres aceitos | 6 linhas, nenhuma no ampliado nem no mercado |
 | Reapresentações sem ponte | `conferir_reapresentacoes_sem_ponte.py` | 6 ok, 10 ausências justificadas, RJ Capital (mesmo erro do DFC), TIM S.A. 2021 e Unicasa 06/2013 (decisão) | 0 nas correções; 4 linhas no ampliado se a decisão for sim |
@@ -52,8 +52,42 @@ Conferi as afirmações centrais dos agentes no código e nos dados:
 **Correções na formação e na base:**
 
 5. **Betas com antecessora de outra companhia** (`estimation_preparation.py`): estender `signal_previous_selection` pelas `maturity_predecessors`. Atinge ABEV3, MEAL3 e TIET.
-6. **Data de conhecimento do FCO da BrasilAgro** (`deferred_knowledge.py`): datar pela primeira versão que já tinha o mesmo valor. O diagnóstico tem confiança média, porque não foi reproduzido por que o motor rejeita a v1 no corte de 15/02/2023. Isso se conclui antes da correção.
+6. **Data de conhecimento do FCO da BrasilAgro: retirada na Fase 5, não é erro.**
+   - O ITR 2022-12-31 v2 (15/02/2023) reapresentou o comparativo do primeiro semestre do exercício: 219.362 → 204.106.
+   - Somar a ele o anual FY22 da DFP v1, que está na base original, misturaria bases. A prova de que o FY22 não mudou (205.178)
+     só veio com a DFP v2, em 15/05/2023.
+   - O motor recusa a rota de propósito (`accounting_basis_unproven_after_restatement`). Pela convenção do primeiro divulgado, a
+     data de 15/05/2023 está certa.
 7. **Rumo Logística (Fase 4):** as linhas da RUMO3 entram com a série RUMO3.B3. A emenda RUMO3 → RAIL3, que fecharia os 23 meses do beta da RAIL3, só entra com conversão documentada.
+
+## Achado da Fase 5: comparativo consolidado zerado lido como zero real
+
+O piloto das correções do motor mostrou um erro que nenhuma das conferências antigas pegava.
+
+**O erro.** No primeiro consolidado de uma companhia, o comparativo consolidado do ano anterior vem todo zerado, porque não foi
+apresentado. A rota "anual anterior + acumulado corrente − acumulado anterior" lia esse zero como um valor e somava o acumulado do ano
+anterior inteiro.
+
+**Exemplo, TIM S.A. em 2021:**
+
+| Medida | v15.1 | Correto |
+|---|---|---|
+| Receita TTM em 30/09/2021 | 30,5 bi | 17,9 bi |
+| ROA | 9,0% | 7,1% |
+| Crescimento da receita em 2022 | −25% e −33% (artefatos) | +9% e +14% |
+
+**Tamanho.** A varredura (`data/audits/v16_20261028/varrer_comparativos_zerados_v16.py`) achou 85 documentos de 29 companhias com o
+bloco consolidado comparativo da DRE todo zerado e o individual não. A linhagem das células do painel v15.1 mostra:
+
+- 71 células com valor calculado sobre um operando zerado, das quais 59 em documentos sem tratamento até a v15;
+- zeros falsos marcados como "disponível" nos comparativos, por exemplo a receita do ano anterior no mesmo documento.
+
+**Correção (v16):** o tratamento fica na preparação da rodada, em `preparar_v16.py` (curadoria).
+
+- **Regra.** Em todo bloco consolidado comparativo todo zerado com o individual não zerado (DRE, DRA, DFC, DVA e balanço), a regra
+  `mark_not_reported_window`. Ela é curada, com PDF, nos 6 documentos lidos e mecânica nos demais.
+- **Equivalência.** O individual entra como equivalente quando o acumulado corrente é igual nos dois escopos (critério B da regra B3).
+  É documental na TIM e na Unicasa e mecânica nos outros. As entradas mecânicas ficam rotuladas, para que possam ser recusadas em bloco.
 
 ## Decisões do pesquisador
 

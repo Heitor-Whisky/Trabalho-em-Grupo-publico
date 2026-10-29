@@ -202,20 +202,44 @@ def corrected_returns(r, reference, windows, divergence=0.05):
     ).drop("_b3", "_in_window", "_b3_only")
 
 
-def previous_selections(formation):
+def previous_selections(formation, predecessors=None):
     """v15 ``signal_previous_selection``: for each (company, formation date), the instruments the company had selected at its earlier
-    formations, most recent first, each once and never the current one, with the occurrence start it had when last selected."""
+    formations, most recent first, each once and never the current one, with the occurrence start it had when last selected.
+    ``predecessors`` (v16, ``signal_previous_selection_predecessors``; phase 1 fix 5): list of {company_id, predecessor}; the successor's
+    chain also has the instruments its predecessor issuer selected at formations before the date (a share exchange between issuers:
+    ABEV3 after AMBV3, MEAL3 after IMCH3, RAIL3 after RUMO3), merged with its own by the date each was last selected."""
     out = {}
+    pairs = validate_predecessors(predecessors)
     f = formation.filter(pl.col("provider_symbol").is_not_null()).with_columns(
         pl.col("occurrence_start").cast(pl.String).str.to_date(strict=False).alias("_start")).sort("company_id", "formation_date")
-    for (company,), g in f.partition_by("company_id", as_dict=True, maintain_order=True).items():
+    history = {c: g.select("formation_date", "provider_symbol", "_start").rows() for (c,), g in f.partition_by("company_id", as_dict=True,
+                                                                                                                   maintain_order=True).items()}
+    for company, rows in history.items():
         last = {}
-        for r in g.iter_rows(named=True):
-            chain = [(s, st) for s, (fd, st) in sorted(last.items(), key=lambda x: x[1][0], reverse=True) if s != r["provider_symbol"]]
+        borrowed = [r for p in pairs.get(company, []) for r in history.get(p, [])]
+        for fd, symbol, start in rows:
+            seen = dict(last)
+            for bfd, bsymbol, bstart in borrowed:
+                if bfd < fd and (bsymbol not in seen or seen[bsymbol][0] < bfd):
+                    seen[bsymbol] = (bfd, bstart)
+            chain = [(s, st) for s, (d, st) in sorted(seen.items(), key=lambda x: x[1][0], reverse=True) if s != symbol]
             if chain:
-                out[(company, r["formation_date"])] = chain
-            last[r["provider_symbol"]] = (r["formation_date"], r["_start"])
+                out[(company, fd)] = chain
+            last[symbol] = (fd, start)
     return out
+
+
+def validate_predecessors(predecessors):
+    """{successor: [predecessor, ...]} from a list of {company_id, predecessor}; an issuer is never its own predecessor."""
+    pairs = {}
+    for p in predecessors or []:
+        succ, pred = p.get("company_id"), p.get("predecessor")
+        if not succ or not pred or succ == pred:
+            raise ValueError(f"signal_previous_selection_predecessors: par inválido {p}")
+        if pred in pairs.get(succ, []):
+            raise ValueError(f"signal_previous_selection_predecessors: par repetido {p}")
+        pairs.setdefault(succ, []).append(pred)
+    return pairs
 
 
 def momentum_and_beta(formation, monthly, factors, min_months=24, max_months=60, corrections=None, successions=None, successions_by_date=False,
@@ -538,7 +562,10 @@ def add_market_signals(merged, prices, factors, capitalization, options=None, re
                        "windows": correction_windows(merged, event.get("material_log", 0.01), prices if event.get("provider_return_from_series") else None),
                        "divergence": event.get("divergence", 0.05), "known_at_formation": bool(event.get("known_at_formation")),
                        "known_at_rolled_exit": bool(event.get("known_at_rolled_exit")), "event_dates_in_span": bool(event.get("event_dates_in_span"))}
-    previous = previous_selections(merged.select(KEY + ["provider_symbol", "occurrence_start"])) if options.get("signal_previous_selection") else None
+    if options.get("signal_previous_selection_predecessors") and not options.get("signal_previous_selection"):
+        raise ValueError("market_signals.signal_previous_selection_predecessors requer signal_previous_selection")
+    previous = (previous_selections(merged.select(KEY + ["provider_symbol", "occurrence_start"]), options.get("signal_previous_selection_predecessors"))
+                if options.get("signal_previous_selection") else None)
     betas = momentum_and_beta(merged.select(KEY + ["provider_symbol", "occurrence_start"]), monthly, factors,
                               options.get("beta_min_months", 24), options.get("beta_max_months", 60), corrections=corrections, successions=successions,
                               successions_by_date=bool(options.get("signal_successions_by_date")), previous=previous,
