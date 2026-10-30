@@ -1,0 +1,30 @@
+{
+  "alvos": [
+    {
+      "alvo": "v17_20261030",
+      "motivo": "Rodada contábil completa da v17 (PIT, reapresentado e ICPC 09, 429 companhias): recorte guardado copiado para o projeto com sha256 idêntico; comparador v17 × v16.2 e release do painel v17 feitos a partir da cópia. Ficam de fora o painel longo da regeneração, as etapas por companhia e as partições (o mesmo recorte das versões anteriores)",
+      "registros": [
+        "data/audits/v17_20261030/copia_para_o_projeto.json",
+        "data/audits/v17_20261030/comparacao_v17_v16_2.json",
+        "data/exports/v17_20261030/manifest.json"
+      ],
+      "arquivos": 4797,
+      "gb": 26.31,
+      "situacao": "simulado"
+    },
+    {
+      "alvo": "v17_piloto",
+      "motivo": "Piloto do PIT das 16 companhias da v17; conferência registrada",
+      "registros": [
+        "data/audits/v17_20261030/conferencia_piloto_v17.json",
+        "data/audits/v17_20261030/piloto_celulas_v17.parquet"
+      ],
+      "arquivos": 172,
+      "gb": 0.46,
+      "situacao": "simulado"
+    }
+  ],
+  "arquivos": 4969,
+  "gb": 26.76,
+  "copia_conferida": 493
+}
