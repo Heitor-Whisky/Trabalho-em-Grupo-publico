@@ -2,8 +2,9 @@
 
 ## Quero iniciar os exercícios de regressão em painel
 
-**Base atual: [base v16.2 para Gretl](data/exports/mestrado_didatico_v16_2_20261030/base_gretl.csv)**, aberta por [abrir_no_gretl.inp](data/exports/mestrado_didatico_v16_2_20261030/abrir_no_gretl.inp) ([LEIA_ME da v16.2](data/exports/mestrado_didatico_v16_2_20261030/LEIA_ME_BASE_DIDATICA_V16_2.md)).
-- **v16.2 (30/10/2026):** a v16.1 com a rodada contábil refeita pela política de escopo v16.2.
+**Base atual: [base v17 para Gretl](data/exports/mestrado_didatico_v17_20261030/base_gretl.csv)**, aberta por [abrir_no_gretl.inp](data/exports/mestrado_didatico_v17_20261030/abrir_no_gretl.inp). É a versão final do trabalho, e a base fica congelada.
+- **v17 (30/10/2026):** [relatório](data/exports/mestrado_didatico_v17_20261030/LEIA_ME_BASE_DIDATICA_V17.md), [especificação fixada antes de estimar](docs/pesquisa/ESPECIFICACAO_V17.md) e planilha [BASE_ESTUDO_MESTRADO_v17.xlsx](BASE_ESTUDO_MESTRADO_v17.xlsx).
+- **v16.2 (30/10/2026):** preservada; a v16.1 com a rodada contábil refeita pela política de escopo v16.2.
   - **Contagens:** 11.762 observações de 352 companhias, ampliado 11.500 e mercado 9.510. No período principal, desde 2012, são 11.756.
   - **O que muda:** mais 7 entradas antigas de equivalência individual (ano comparativo só individual) passam a cobrir também os fluxos da mesma janela, e o ITR 1T16 da Raia Drogasil ganha uma entrada nova. As formações de 30/06/2016 e 31/12/2016 da Raia voltam ao ampliado e ao mercado.
   - **Estimação** em [estimacao_v16_2](data/audits/estimacao_v16_2_20261030/LEIA_ME.md); planilha [BASE_ESTUDO_MESTRADO_v16_2.xlsx](BASE_ESTUDO_MESTRADO_v16_2.xlsx).
@@ -52,10 +53,10 @@ Abra `abrir_interface.cmd`. A página inicial, **Entrega atual**, lê o catálog
 
 ## Quero consultar os dados do mestrado
 
-**Painel atual: v16.2**, também o da base v16.2. A rodada e o comparador contra o v16.1 estão em [data/audits/v16_2_20261030](data/audits/v16_2_20261030/LEIA_ME.md), com o PIT, o reapresentado e o ICPC 09. O Parquet fica em `data/exports/v16_2_20261030`.
+**Painel atual: v17**, também o da base v17. A rodada e o comparador contra o v16.2 estão em [data/audits/v17_20261030](data/audits/v17_20261030/LEIA_ME.md).
 
 - São 19.229 observações de 429 companhias.
-- Excel: `PAINEL_FUNDAMENTOS_MESTRADO_v16_2.xlsx`, aba Painel. Ele fica na raiz e fora do git; refaça-o com o exportador, como está na entrega atual.
+- Excel: `PAINEL_FUNDAMENTOS_MESTRADO_v17.xlsx`, aba Painel. Ele fica na raiz e fora do git; refaça-o com o exportador, como está na entrega atual.
 - O atalho `ENTREGA_FINAL/ATUAL/ABRIR_EXCEL.cmd` abre esse Excel e a planilha da base.
 - Como ler as colunas: na [entrega atual](ENTREGA_FINAL/ATUAL/LEIA_ME.md).
 

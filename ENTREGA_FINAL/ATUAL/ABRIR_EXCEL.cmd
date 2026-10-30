@@ -1,11 +1,11 @@
 @echo off
 setlocal
-rem Abre as planilhas da entrega vigente: o painel contabil v16.2 e a planilha de leitura da base didatica v16.2.
-set "PAINEL=%~dp0..\..\PAINEL_FUNDAMENTOS_MESTRADO_v16_2.xlsx"
-set "ESTUDO=%~dp0..\..\BASE_ESTUDO_MESTRADO_v16_2.xlsx"
+rem Abre as planilhas da entrega vigente: o painel contabil v17 e a planilha de leitura da base didatica v17.
+set "PAINEL=%~dp0..\..\PAINEL_FUNDAMENTOS_MESTRADO_v17.xlsx"
+set "ESTUDO=%~dp0..\..\BASE_ESTUDO_MESTRADO_v17.xlsx"
 set "FALTA="
-if not exist "%PAINEL%" set "FALTA=1" & echo Painel nao encontrado: PAINEL_FUNDAMENTOS_MESTRADO_v16_2.xlsx
-if not exist "%ESTUDO%" set "FALTA=1" & echo Planilha do estudo nao encontrada: BASE_ESTUDO_MESTRADO_v16_2.xlsx
+if not exist "%PAINEL%" set "FALTA=1" & echo Painel nao encontrado: PAINEL_FUNDAMENTOS_MESTRADO_v17.xlsx
+if not exist "%ESTUDO%" set "FALTA=1" & echo Planilha do estudo nao encontrada: BASE_ESTUDO_MESTRADO_v17.xlsx
 if defined FALTA (
   echo Consulte LEIA_ME.md.
   pause

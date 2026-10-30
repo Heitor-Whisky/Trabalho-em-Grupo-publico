@@ -1,0 +1,25 @@
+C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo\marketdata\estimation\grid.py:162: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  t["mom_v"] = self.winsorized(t.assign(mom_v=100 * t["mom_12_1"]), "mom_v", population=eligible)
+C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo\marketdata\estimation\grid.py:162: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  t["mom_v"] = self.winsorized(t.assign(mom_v=100 * t["mom_12_1"]), "mom_v", population=eligible)
+C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo\marketdata\estimation\grid.py:163: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  t["beta_v"] = self.winsorized(t, "beta_capm", population=eligible)
+C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo\marketdata\estimation\grid.py:162: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  t["mom_v"] = self.winsorized(t.assign(mom_v=100 * t["mom_12_1"]), "mom_v", population=eligible)
+C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo\marketdata\estimation\grid.py:162: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  t["mom_v"] = self.winsorized(t.assign(mom_v=100 * t["mom_12_1"]), "mom_v", population=eligible)
+C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo\marketdata\estimation\grid.py:163: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  t["beta_v"] = self.winsorized(t, "beta_capm", population=eligible)
+C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo\marketdata\estimation\grid.py:162: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  t["mom_v"] = self.winsorized(t.assign(mom_v=100 * t["mom_12_1"]), "mom_v", population=eligible)
+C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo\marketdata\estimation\grid.py:162: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  t["mom_v"] = self.winsorized(t.assign(mom_v=100 * t["mom_12_1"]), "mom_v", population=eligible)
+C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo\marketdata\estimation\grid.py:163: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  t["beta_v"] = self.winsorized(t, "beta_capm", population=eligible)
+grade feita
+mesma amostra feita
+basico: n=11762, bootstrap e Driscoll-Kraay feitos
+ampliado: n=11513, bootstrap e Driscoll-Kraay feitos
+mercado: n=9518, bootstrap e Driscoll-Kraay feitos
+mercado_anterior: n=9520, bootstrap e Driscoll-Kraay feitos
+{"stages": ["grade", "mesma_amostra", "analises"], "outputs": 19}

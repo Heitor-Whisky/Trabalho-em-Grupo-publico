@@ -1,0 +1,20 @@
+"""Revisão geral (só leitura): reprodução dos achados do motor e alcance na base."""
+import polars as pl
+
+pl.Config.set_tbl_cols(12)
+pl.Config.set_tbl_width_chars(190)
+pl.Config.set_tbl_rows(30)
+pl.Config.set_fmt_str_lengths(40)
+P = pl.read_parquet("data/exports/v17_20261030/painel_fundamentos.parquet")
+b = pl.read_parquet("data/exports/mestrado_didatico_v17_20261030/base_principal.parquet").with_columns(pl.col("formation_date").dt.strftime("%Y-%m-%d").alias("f"))
+print(P.select(pl.col("reference_date").cast(pl.String).str.slice(0, 10)).head(1))
+ref = P.with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10).alias("r"))
+print("Armac", ref.filter((pl.col("company_id") == "BR_CVM_026069") & pl.col("r").is_between(pl.lit("2021-12-31"), pl.lit("2022-06-30"))).select("r", "revenue_ttm", "cfo_ttm", "ebit_ttm", "revenue_ttm_yoy", "ebit_ttm_yoy").sort("r"))
+print("Armac base", b.filter((pl.col("company_id") == "BR_CVM_026069") & pl.col("reference_date").is_between(pl.lit("2021-12-31"), pl.lit("2022-09-30"))).select("f", "reference_date", "revenue_growth_pct", "cfo_assets_pct", "cfo_ttm", "complete_ampliado", "complete_mercado"))
+print("Rio Paranapanema", ref.filter((pl.col("company_id") == "BR_CVM_018368") & pl.col("r").is_between(pl.lit("2023-09-30"), pl.lit("2024-06-30"))).select("r", "assets", "equity", "revenue_ttm").sort("r"))
+print("Rio na base", b.filter(pl.col("company_id") == "BR_CVM_018368").height)
+print("zero em assets no painel", ref.filter(pl.col("assets") == 0).select("company_id", "r").height, ref.filter(pl.col("assets") == 0).select("company_id", "r").rows()[:8])
+print("Springer", ref.filter((pl.col("company_id") == "BR_CVM_010960") & pl.col("r").is_between(pl.lit("2019-12-31"), pl.lit("2020-09-30"))).select("r", "assets", "ebit_ttm").sort("r"))
+print("Springer base", b.filter((pl.col("company_id") == "BR_CVM_010960") & pl.col("reference_date").is_between(pl.lit("2019-12-31"), pl.lit("2020-09-30"))).select("f", "reference_date", "roa_pct", "ln_assets", "complete_ampliado"))
+print("IGB base", b.filter((pl.col("company_id") == "BR_CVM_006815") & (pl.col("reference_date") <= "2012-03-31")).select("f", "reference_date", "roa_pct", "ln_assets", "complete_ampliado"))
+print("Smiles/CCX base", b.filter(pl.col("company_id").is_in(["BR_CVM_024252", "BR_CVM_020184", "BR_CVM_020540"])).group_by("name").len())

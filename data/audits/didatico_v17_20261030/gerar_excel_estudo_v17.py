@@ -6,7 +6,8 @@ documento da observação) e as análises da v15.2 (poucas observações, revis�
 Data e contagens são calculadas: DELIVERY é o dia do manifesto da estimação, a última etapa que a planilha lê, e nenhuma contagem da v17 é literal.
 Especificação principal (docs/pesquisa/ESPECIFICACAO_V17.md): amostra desde 2012, retorno de 3 meses winsorizado 1/99, variante base; nos modelos em painel o t agrupado por empresa e data
 (Cameron, Gelbach e Miller) com p pela t de Student (G − 1); no Fama-MacBeth o t de Newey-West (1 defasagem) com p pela t (T − 1). O t por empresa fica como comparação.
-Abas: Apresentação, Números-chave, Critérios, Dicionário, Base, Descritivas, Correlações, Cenários, Qualidade, Empresas, Resultados e Limitações.
+Abas: Apresentação, Números-chave, Critérios, Dicionário, Base, Descritivas, Correlações, Cenários, Qualidade, Empresas, Hipóteses, Resultados e Limitações. A aba Hipóteses foi escrita aqui,
+depois da derivação, e lê data/audits/estimacao_v17_20261030/leitura_familia_v17.csv.
 Executar da raiz: python data/audits/didatico_v17_20261030/gerar_excel_estudo_v17.py
 """
 import json
@@ -903,14 +904,32 @@ def main():
     ws.freeze_panes = f"B{r + 1}"
     ws.auto_filter.ref = f"A{r}:L{r + len(ff)}"
 
+    # 9b. Hipóteses (família declarada antes de estimar)
+    ws = wb.create_sheet("Hipóteses")
+    r = title(ws, "Família de hipóteses e regra de leitura", "8 testes fixados antes de estimar (docs/pesquisa/ESPECIFICACAO_V17.md); amostra desde 2012, retorno de 3 meses winsorizado")
+    family_table = pd.read_csv(EST.parent / "leitura_familia_v17.csv")
+    r = section(ws, r, "Regra: resultado do trabalho só com as três condições ao mesmo tempo")
+    for text in ("1. p ajustado de Benjamini-Hochberg abaixo de 5% na família.", "2. Sinal e significância a 10% com a dependente bruta.",
+                 "3. Sinal mantido na robustez do conjunto: no mercado, a especificação anterior; no ampliado, limites refeitos no conjunto e macrossetor × data, nas duas."):
+        r = para(ws, r, text, ncols=8, height=18)
+    r += 1
+    hypothesis_names = {"roa_pct_winsor": "ROA", "cfo_assets_pct_winsor": "FCO/ativo", "mom_pct_winsor": "Momento 12-1", "ln_bm_winsor": "ln(B/M)"}
+    shown = pd.DataFrame({"Hipótese": family_table.hipotese, "Variável": family_table.variavel.map(hypothesis_names), "Conjunto": family_table.conjunto, "Modelo": family_table.modelo.map({"mqo_efeito_data": "MQO com efeito de data", "fama_macbeth": "Fama-MacBeth"}),
+                          "Coeficiente": family_table.coef, "t": family_table.t, "p": family_table.p, "p BH": family_table.p_bh, "p Holm": family_table.p_holm, "Coef. bruta": family_table.coef_bruta, "p bruta": family_table.p_bruta,
+                          "1. BH": family_table.condicao_1_bh.map({True: "sim", False: "não"}), "2. Bruta": family_table.condicao_2_bruta.map({True: "sim", False: "não"}),
+                          "3. Robustez": family_table.condicao_3_robustez.map({True: "sim", False: "não"}), "Leitura": family_table.leitura})
+    r = write_table(ws, shown, r, {c: "0.0000" for c in ("Coeficiente", "p", "p BH", "p Holm", "Coef. bruta", "p bruta")} | {"t": "0.00"}, {"Modelo": 24, "Leitura": 24, "Variável": 15})
+    r = para(ws, r, "Os dados já tinham sido vistos: a família reduz a escolha a partir daqui, mas não torna o estudo virgem. A troca para ln(B/M) e um só tamanho é posterior aos resultados da v16.2, e as "
+                    "26 datas fora da amostra já tinham sido reportadas (a especificação traz a declaração completa). Tamanho e efeitos fixos ficam fora da família; ln_me e ln_assets nos efeitos fixos são mecânicos e não são lidos.", ncols=8, height=62)
+
     # 10. Resultados
     ws = wb.create_sheet("Resultados")
     r = title(ws, "Resultados da estimação (descritivos)", "Dependentes winsorizadas; amostra desde 2012 (principal); t principal agrupado por empresa e data "
                                                           "(Fama-MacBeth: Newey-West), p pela t de Student")
     models = {"mqo_efeito_data": "MQO com efeito de data", "efeitos_fixos_companhia_data": "Efeitos fixos de empresa e data", "fama_macbeth": "Fama-MacBeth"}
     oos = {"mqo_agrupado": "MQO agrupado", "efeitos_fixos": "Efeitos fixos", "fama_macbeth": "Fama-MacBeth"}
-    dep_label = dict(DEPS)
-    set_label = dict(SETS)
+    dep_label = dict(DEPS) | {"bruto": "Retorno bruto"}
+    set_label = dict(SETS) | {"mercado_anterior": "mercado anterior"}
     ins = inside[inside.amostra == "desde_2012"]
     nn = ins.groupby(["conjunto", "dependente"]).n.first().unstack()[[d for d, _ in DEPS]].reindex([s for s, _ in SETS]).reset_index()
     nn["conjunto"] = nn.conjunto.map(set_label)
@@ -1050,7 +1069,7 @@ def main():
                   f"Significativo a 5% em {len(signif)} dos 3 modelos.")]
     mk = ins[(ins.dependente == "retorno") & (ins.conjunto == "mercado") & (ins.variavel.isin(["ln_me", "ln_bm_winsor", "mom_pct_winsor", "beta_capm_winsor"]))]
     sig_mk = mk[mk.p_principal < 0.05]
-    reading.append("Conjunto mercado, retorno: " + ("; ".join(f"{names[v]} com t = {br(t, 2)} ({models[m]})" for v, m, t in zip(sig_mk.variavel, sig_mk.modelo, sig_mk.t_principal))
+    reading.append("Conjunto mercado, retorno: " + ("; ".join(f"{names.get(v, v)} com t = {br(t, 2)} ({models[m]})" for v, m, t in zip(sig_mk.variavel, sig_mk.modelo, sig_mk.t_principal))
                                                     if len(sig_mk) else "nenhuma regressora de mercado significativa a 5% pela t de Student")
                    + f". O ROA no conjunto mercado tem t = {br(tval('retorno', 'mercado', 'mqo_efeito_data'), 2)} (MQO) e "
                      f"{br(tval('retorno', 'mercado', 'fama_macbeth'), 2)} (Fama-MacBeth).")

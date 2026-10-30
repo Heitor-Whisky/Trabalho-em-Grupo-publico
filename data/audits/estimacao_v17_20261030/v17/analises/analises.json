@@ -1,0 +1,353 @@
+{
+  "especificacao_principal": {
+    "amostra": "desde_2012",
+    "winsorizacao": "1_99",
+    "variante": "base",
+    "dependente": "retorno"
+  },
+  "semente": 20261028,
+  "replicas_bootstrap": 999,
+  "linhas_por_conjunto": {
+    "basico": 11762,
+    "ampliado": 11513,
+    "mercado": 9518,
+    "mercado_anterior": 9520
+  },
+  "tabela_principal_significativos_5pc_student": {
+    "basico": [
+      "efeitos_fixos_companhia_data:ln_assets",
+      "fama_macbeth:roa_pct_winsor",
+      "mqo_efeito_data:roa_pct_winsor"
+    ],
+    "ampliado": [
+      "efeitos_fixos_companhia_data:ln_assets",
+      "fama_macbeth:roa_pct_winsor",
+      "mqo_efeito_data:cfo_assets_pct_winsor",
+      "mqo_efeito_data:roa_pct_winsor"
+    ],
+    "mercado": [
+      "efeitos_fixos_companhia_data:equity_assets_pct_winsor",
+      "efeitos_fixos_companhia_data:ln_bm_winsor",
+      "efeitos_fixos_companhia_data:ln_me",
+      "efeitos_fixos_companhia_data:mom_pct_winsor",
+      "fama_macbeth:ln_bm_winsor",
+      "fama_macbeth:mom_pct_winsor",
+      "mqo_efeito_data:cfo_assets_pct_winsor",
+      "mqo_efeito_data:ln_bm_winsor",
+      "mqo_efeito_data:mom_pct_winsor",
+      "mqo_efeito_data:roa_pct_winsor"
+    ],
+    "mercado_anterior": [
+      "efeitos_fixos_companhia_data:ln_me",
+      "efeitos_fixos_companhia_data:mom_pct_winsor",
+      "fama_macbeth:bm_pl_total_winsor",
+      "fama_macbeth:ln_assets",
+      "fama_macbeth:ln_me",
+      "fama_macbeth:mom_pct_winsor",
+      "mqo_efeito_data:mom_pct_winsor"
+    ]
+  },
+  "familia_testes": 8,
+  "tabela_principal_significativos_5pc_holm": {
+    "basico": [],
+    "ampliado": [
+      "fama_macbeth:roa_pct_winsor",
+      "mqo_efeito_data:roa_pct_winsor"
+    ],
+    "mercado": [
+      "fama_macbeth:mom_pct_winsor",
+      "mqo_efeito_data:ln_bm_winsor",
+      "mqo_efeito_data:mom_pct_winsor"
+    ],
+    "mercado_anterior": []
+  },
+  "tabela_principal_significativos_5pc_bh": {
+    "basico": [],
+    "ampliado": [
+      "fama_macbeth:roa_pct_winsor",
+      "mqo_efeito_data:roa_pct_winsor"
+    ],
+    "mercado": [
+      "fama_macbeth:ln_bm_winsor",
+      "fama_macbeth:mom_pct_winsor",
+      "mqo_efeito_data:ln_bm_winsor",
+      "mqo_efeito_data:mom_pct_winsor"
+    ],
+    "mercado_anterior": []
+  },
+  "bootstrap_p_menor_que_5pc": [
+    "ampliado:cfo_assets_pct_winsor",
+    "ampliado:roa_pct_winsor",
+    "basico:roa_pct_winsor",
+    "mercado:cfo_assets_pct_winsor",
+    "mercado:ln_bm_winsor",
+    "mercado:mom_pct_winsor",
+    "mercado:roa_pct_winsor",
+    "mercado_anterior:mom_pct_winsor"
+  ],
+  "bootstrap_efeitos_fixos_p_menor_que_5pc": [
+    "ampliado:ln_assets",
+    "basico:ln_assets",
+    "mercado:equity_assets_pct_winsor",
+    "mercado:ln_bm_winsor",
+    "mercado:ln_me",
+    "mercado:mom_pct_winsor",
+    "mercado_anterior:ln_me",
+    "mercado_anterior:mom_pct_winsor"
+  ],
+  "bootstrap_significativos_5pc_holm": [
+    "ampliado:mqo_efeito_data:cfo_assets_pct_winsor",
+    "ampliado:mqo_efeito_data:roa_pct_winsor",
+    "mercado:mqo_efeito_data:ln_bm_winsor",
+    "mercado:mqo_efeito_data:mom_pct_winsor"
+  ],
+  "bootstrap_significativos_5pc_bh": [
+    "ampliado:mqo_efeito_data:cfo_assets_pct_winsor",
+    "ampliado:mqo_efeito_data:roa_pct_winsor",
+    "mercado:mqo_efeito_data:ln_bm_winsor",
+    "mercado:mqo_efeito_data:mom_pct_winsor"
+  ],
+  "bootstrap_companhia_p_menor_que_5pc": {
+    "mqo_efeito_data": [
+      "ampliado:cfo_assets_pct_winsor",
+      "ampliado:roa_pct_winsor",
+      "basico:roa_pct_winsor",
+      "mercado:cfo_assets_pct_winsor",
+      "mercado:ln_bm_winsor",
+      "mercado:mom_pct_winsor",
+      "mercado:roa_pct_winsor",
+      "mercado_anterior:cfo_assets_pct_winsor",
+      "mercado_anterior:mom_pct_winsor",
+      "mercado_anterior:roa_pct_winsor"
+    ],
+    "efeitos_fixos_companhia_data": [
+      "ampliado:ln_assets",
+      "basico:ln_assets",
+      "mercado:equity_assets_pct_winsor",
+      "mercado:ln_bm_winsor",
+      "mercado:ln_me",
+      "mercado:mom_pct_winsor",
+      "mercado_anterior:bm_pl_total_winsor",
+      "mercado_anterior:ln_me",
+      "mercado_anterior:mom_pct_winsor"
+    ]
+  },
+  "r2_incremental_mqo": {
+    "basico": 0.0026188255505352753,
+    "ampliado": 0.0037125185054383003,
+    "mercado": 0.006380883488878442,
+    "mercado_anterior": 0.006596627568772662
+  },
+  "fora_da_amostra_minimo_0_alvo_winsorizado": [
+    {
+      "conjunto": "ampliado",
+      "modelo": "mqo_agrupado",
+      "r2_fora": -0.0031,
+      "clark_west_t": -0.1924,
+      "ic_medio": 0.0559,
+      "ic_t": 1.8994,
+      "long_short_medio_pp": 0.848,
+      "long_short_t": 0.4197,
+      "long_short_bruto_medio_pp": 0.0303,
+      "long_short_bruto_t": 0.012,
+      "r2_transversal": -0.0028,
+      "r2_transversal_t": -0.8757,
+      "r2_transversal_p": 0.3895,
+      "datas": 26
+    },
+    {
+      "conjunto": "ampliado",
+      "modelo": "efeitos_fixos",
+      "r2_fora": -0.0825,
+      "clark_west_t": 0.2241,
+      "ic_medio": 0.0371,
+      "ic_t": 1.6555,
+      "long_short_medio_pp": 0.3745,
+      "long_short_t": 0.2222,
+      "long_short_bruto_medio_pp": -0.7013,
+      "long_short_bruto_t": -0.329,
+      "r2_transversal": -0.1023,
+      "r2_transversal_t": -3.4509,
+      "r2_transversal_p": 0.002,
+      "datas": 26
+    },
+    {
+      "conjunto": "ampliado",
+      "modelo": "fama_macbeth",
+      "r2_fora": -0.0036,
+      "clark_west_t": -0.1602,
+      "ic_medio": 0.1007,
+      "ic_t": 3.1009,
+      "long_short_medio_pp": 2.9373,
+      "long_short_t": 1.1812,
+      "long_short_bruto_medio_pp": 1.9149,
+      "long_short_bruto_t": 0.6587,
+      "r2_transversal": -0.001,
+      "r2_transversal_t": -0.3011,
+      "r2_transversal_p": 0.7658,
+      "datas": 26
+    },
+    {
+      "conjunto": "basico",
+      "modelo": "mqo_agrupado",
+      "r2_fora": -0.0035,
+      "clark_west_t": -1.1249,
+      "ic_medio": 0.0649,
+      "ic_t": 2.1825,
+      "long_short_medio_pp": 0.7702,
+      "long_short_t": 0.3215,
+      "long_short_bruto_medio_pp": -0.3301,
+      "long_short_bruto_t": -0.1127,
+      "r2_transversal": -0.0024,
+      "r2_transversal_t": -0.8676,
+      "r2_transversal_p": 0.3939,
+      "datas": 26
+    },
+    {
+      "conjunto": "basico",
+      "modelo": "efeitos_fixos",
+      "r2_fora": -0.0788,
+      "clark_west_t": 0.2399,
+      "ic_medio": 0.048,
+      "ic_t": 2.3532,
+      "long_short_medio_pp": 0.5696,
+      "long_short_t": 0.4016,
+      "long_short_bruto_medio_pp": -0.7292,
+      "long_short_bruto_t": -0.5035,
+      "r2_transversal": -0.0961,
+      "r2_transversal_t": -3.3687,
+      "r2_transversal_p": 0.0025,
+      "datas": 26
+    },
+    {
+      "conjunto": "basico",
+      "modelo": "fama_macbeth",
+      "r2_fora": -0.002,
+      "clark_west_t": -0.0368,
+      "ic_medio": 0.1093,
+      "ic_t": 3.2137,
+      "long_short_medio_pp": 2.9829,
+      "long_short_t": 1.0654,
+      "long_short_bruto_medio_pp": 1.1117,
+      "long_short_bruto_t": 0.3428,
+      "r2_transversal": -0.0019,
+      "r2_transversal_t": -0.4107,
+      "r2_transversal_p": 0.6848,
+      "datas": 26
+    },
+    {
+      "conjunto": "mercado",
+      "modelo": "mqo_agrupado",
+      "r2_fora": -0.0061,
+      "clark_west_t": 0.9509,
+      "ic_medio": 0.0728,
+      "ic_t": 3.2727,
+      "long_short_medio_pp": 5.1072,
+      "long_short_t": 3.5553,
+      "long_short_bruto_medio_pp": 4.9532,
+      "long_short_bruto_t": 2.5347,
+      "r2_transversal": 0.0012,
+      "r2_transversal_t": 0.1905,
+      "r2_transversal_p": 0.8505,
+      "datas": 26
+    },
+    {
+      "conjunto": "mercado",
+      "modelo": "efeitos_fixos",
+      "r2_fora": -0.1245,
+      "clark_west_t": 0.6667,
+      "ic_medio": 0.005,
+      "ic_t": 0.1669,
+      "long_short_medio_pp": 2.2774,
+      "long_short_t": 1.1349,
+      "long_short_bruto_medio_pp": 2.2265,
+      "long_short_bruto_t": 0.9295,
+      "r2_transversal": -0.1715,
+      "r2_transversal_t": -3.807,
+      "r2_transversal_p": 0.0008,
+      "datas": 26
+    },
+    {
+      "conjunto": "mercado",
+      "modelo": "fama_macbeth",
+      "r2_fora": -0.0013,
+      "clark_west_t": 0.7047,
+      "ic_medio": 0.0731,
+      "ic_t": 2.5793,
+      "long_short_medio_pp": 3.866,
+      "long_short_t": 2.7273,
+      "long_short_bruto_medio_pp": 3.2935,
+      "long_short_bruto_t": 1.7739,
+      "r2_transversal": 0.003,
+      "r2_transversal_t": 0.8805,
+      "r2_transversal_p": 0.387,
+      "datas": 26
+    },
+    {
+      "conjunto": "mercado_anterior",
+      "modelo": "mqo_agrupado",
+      "r2_fora": -0.0057,
+      "clark_west_t": 0.9928,
+      "ic_medio": 0.0686,
+      "ic_t": 2.9473,
+      "long_short_medio_pp": 5.2083,
+      "long_short_t": 3.3331,
+      "long_short_bruto_medio_pp": 5.196,
+      "long_short_bruto_t": 2.5582,
+      "r2_transversal": 0.0006,
+      "r2_transversal_t": 0.114,
+      "r2_transversal_p": 0.9102,
+      "datas": 26
+    },
+    {
+      "conjunto": "mercado_anterior",
+      "modelo": "efeitos_fixos",
+      "r2_fora": -0.1252,
+      "clark_west_t": 0.5134,
+      "ic_medio": 0.005,
+      "ic_t": 0.1635,
+      "long_short_medio_pp": 1.9061,
+      "long_short_t": 0.9587,
+      "long_short_bruto_medio_pp": 1.8244,
+      "long_short_bruto_t": 0.7724,
+      "r2_transversal": -0.168,
+      "r2_transversal_t": -3.7601,
+      "r2_transversal_p": 0.0009,
+      "datas": 26
+    },
+    {
+      "conjunto": "mercado_anterior",
+      "modelo": "fama_macbeth",
+      "r2_fora": -0.0089,
+      "clark_west_t": -0.2514,
+      "ic_medio": 0.0501,
+      "ic_t": 1.6937,
+      "long_short_medio_pp": 1.2854,
+      "long_short_t": 0.6609,
+      "long_short_bruto_medio_pp": 0.5123,
+      "long_short_bruto_t": 0.2346,
+      "r2_transversal": -0.005,
+      "r2_transversal_t": -0.6763,
+      "r2_transversal_p": 0.505,
+      "datas": 26
+    }
+  ],
+  "vif_maximo": {
+    "completa|ampliado|dentro_da_data": 8.8,
+    "completa|ampliado|nivel": 10.83,
+    "completa|basico|dentro_da_data": 1.16,
+    "completa|basico|nivel": 1.16,
+    "completa|mercado|dentro_da_data": 2.16,
+    "completa|mercado|nivel": 2.13,
+    "completa|mercado_anterior|dentro_da_data": 10.55,
+    "completa|mercado_anterior|nivel": 10.33,
+    "desde_2012|ampliado|dentro_da_data": 1.94,
+    "desde_2012|ampliado|nivel": 1.92,
+    "desde_2012|basico|dentro_da_data": 1.31,
+    "desde_2012|basico|nivel": 1.3,
+    "desde_2012|mercado|dentro_da_data": 2.16,
+    "desde_2012|mercado|nivel": 2.13,
+    "desde_2012|mercado_anterior|dentro_da_data": 10.55,
+    "desde_2012|mercado_anterior|nivel": 10.33
+  }
+}

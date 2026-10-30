@@ -1,5 +1,7 @@
 # Pendências e decisões abertas
 
+**Base congelada na v17 (30/10/2026).** Daqui em diante a base só muda com erro novo comprovado. Os itens abaixo ficam como registro e limitação, não como trabalho a fazer antes da defesa.
+
 Lista vigente do que falta depois da v16.2, entregue em 30/10/2026 (painel contábil v16.2, com mais 7 entradas de equivalência
 individual estendidas aos fluxos e a entrada nova da Raia Drogasil 1T16; formação, base e estimação refeitas). Cada item sai daqui
 quando é resolvido; o registro do que foi feito fica nos commits e nos LEIA_ME das entregas. A entrega vigente é a

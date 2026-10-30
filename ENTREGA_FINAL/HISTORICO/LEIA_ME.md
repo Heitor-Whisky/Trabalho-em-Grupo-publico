@@ -2,6 +2,11 @@
 
 ## Preservados
 
+- Base v16.2: 11.762 observações de 352 companhias (ampliado 11.500, mercado 9.510), sobre o painel v16.2 e a formação v16.2. Foi substituída pela v17 em 30/10/2026, sem nenhum arquivo editado.
+  - O que a v17 muda: a revisão geral e a auditoria independente da v16.2 ([plano](../../docs/pesquisa/PLANO_V17.md)): ln(B/M) e um só tamanho no mercado, PL dos controladores, FCO em três níveis, capitalização, sucessões, retornos e a família de hipóteses fixada antes de estimar.
+  - [Base](../../data/exports/mestrado_didatico_v16_2_20261030/LEIA_ME_BASE_DIDATICA_V16_2.md), estimação em [estimacao_v16_2](../../data/audits/estimacao_v16_2_20261030/LEIA_ME.md).
+  - **Errata:** o LEIA_ME da base v16.2 diz que a Locamerica fica sem FCO TTM por "outro mecanismo". O gargalo são os operandos `FY_prior` e `YTD_prior`, nas janelas ÚLTIMO (`docs/pesquisa/PENDENCIAS_PROXIMA_VERSAO.md`, seção 4). O arquivo selado não foi editado.
+- Painel contábil v16.2: 19.229 observações de 429 companhias. Foi substituído pelo v17 em 30/10/2026, sem nenhum arquivo editado. O comparador da v17 compara contra ele.
 - Base v16.1: 11.762 observações de 352 companhias (ampliado 11.498, mercado 9.508), sobre o painel v16.1 e a formação v16.1. Foi substituída pela v16.2 em 30/10/2026, sem nenhum arquivo editado. A trava e a comparação de resultados da v16.2 comparam contra ela.
   - O que a v16.2 muda: mais 7 entradas antigas de equivalência individual (ano comparativo só individual) passam a cobrir também os fluxos da mesma janela, e o ITR 1T16 da Raia Drogasil ganha uma entrada nova. As formações de 30/06/2016 e 31/12/2016 da Raia Drogasil voltam ao ampliado e ao mercado.
   - [Base](../../data/exports/mestrado_didatico_v16_1_20261029/LEIA_ME_BASE_DIDATICA_V16_1.md), estimação em [estimacao_v16_1](../../data/audits/estimacao_v16_1_20261029/LEIA_ME.md), formação em [formacao_v16_1](../../data/audits/formacao_v16_1_20261029/LEIA_ME.md) e Excel `BASE_ESTUDO_MESTRADO_v16_1.xlsx`.

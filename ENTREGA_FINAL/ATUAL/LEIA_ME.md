@@ -1,24 +1,26 @@
-# Entrega atual — base v16.2 sobre o painel v16.2
+# Entrega atual — base v17 sobre o painel v17
 
-A base vigente é a [v16.2](../../data/exports/mestrado_didatico_v16_2_20261030/LEIA_ME_BASE_DIDATICA_V16_2.md), com a planilha [BASE_ESTUDO_MESTRADO_v16_2.xlsx](../../BASE_ESTUDO_MESTRADO_v16_2.xlsx). É a v16.1 com a rodada contábil refeita pela política de escopo v16.2 (decisão do pesquisador de 30/10/2026).
+A base vigente é a [v17](../../data/exports/mestrado_didatico_v17_20261030/LEIA_ME_BASE_DIDATICA_V17.md), com a planilha [BASE_ESTUDO_MESTRADO_v17.xlsx](../../BASE_ESTUDO_MESTRADO_v17.xlsx). **É a versão final do trabalho: a base fica congelada, salvo erro novo comprovado.**
 
-O painel contábil v16.2 tem 19.229 observações de 429 companhias (Parquet em `data/exports/v16_2_20261030`; Excel `PAINEL_FUNDAMENTOS_MESTRADO_v16_2.xlsx`). Em relação ao v16.1, mais 7 entradas antigas de equivalência individual (ano comparativo só individual) passam a cobrir também os fluxos da mesma janela, e o ITR 1T16 da Raia Drogasil ganha uma entrada nova. Voltam a ter valor o FCO e as comparações do FCO com o ano anterior de 4 companhias (Raia Drogasil, Locamerica, Bemobi e Boa Safra). TIM (DFP 2022) e Sendas (DFP 2019) ficam NA, como ausência justificada. Nenhuma observação entra ou sai.
+O painel contábil v17 tem 19.229 observações de 429 companhias (Parquet em `data/exports/v17_20261030`; Excel `PAINEL_FUNDAMENTOS_MESTRADO_v17.xlsx`).
 
 **Contagens:**
 
 | Conjunto | Linhas | Desde 2012 (principal) |
 |---|---|---|
-| Básico | 11.762, de 352 companhias | 11.756, de 351 companhias |
-| Ampliado | 11.500 (Raia Drogasil 2016-06 e 2016-12 voltam) | 11.494 |
-| Mercado | 9.510 | 9.510 |
+| Básico | 11.768, de 352 companhias | 11.762, de 351 companhias |
+| Ampliado | 11.519 | 11.513 |
+| Mercado | 9.518 | 9.518 |
 
-A especificação principal continua a da v15.5: desde 2012, t agrupado por companhia e data e primeiro divulgado.
+A especificação principal foi fixada antes de estimar em [ESPECIFICACAO_V17.md](../../docs/pesquisa/ESPECIFICACAO_V17.md): desde 2012, t agrupado por companhia e data, família de 8 hipóteses com Benjamini-Hochberg e dependente bruta. Das 8, 5 passam na regra de leitura: ROA (MQO e Fama-MacBeth), momento (os dois) e ln(B/M) no MQO, este com a ressalva de depender da troca de especificação. Fora da amostra, nenhum modelo supera a média.
 
-- **Painel:** [rodada e comparador v16.2 × v16.1](../../data/audits/v16_2_20261030/LEIA_ME.md). Nenhuma célula sem causa.
-- **Estimação e análises:** [estimacao_v16_2](../../data/audits/estimacao_v16_2_20261030/LEIA_ME.md), pelo módulo (`python -m marketdata estimate examples/estimate_v16_2.json`). Inclui a tabela principal, as magnitudes, o wild bootstrap (também nos efeitos fixos), o Driscoll-Kraay e os testes fora da amostra.
-- **Formação:** a [v16.2](../../data/audits/formacao_v16_2_20261030/LEIA_ME.md).
-- **Cadeia inteira:** `python scripts/rodar_entrega.py data/audits/didatico_v16_2_20261030/cadeia_v16_2.json`. Use `--desde copia` para refazer tudo menos a política e a rodada contábil.
-- **Atalho:** `ABRIR_EXCEL.cmd` abre o Excel do painel v16.2 e essa planilha.
+- **Painel:** [rodada e comparador v17 × v16.2](../../data/audits/v17_20261030/LEIA_ME.md). Nenhuma célula sem causa.
+- **Estimação e análises:** [estimacao_v17](../../data/audits/estimacao_v17_20261030/LEIA_ME.md), pelo módulo (`python -m marketdata estimate examples/estimate_v17.json`).
+- **Formação:** a [v17](../../data/audits/formacao_v17_20261030/LEIA_ME.md).
+- **Cadeia inteira:** `python scripts/rodar_entrega.py data/audits/didatico_v17_20261030/cadeia_v17.json`. Use `--desde copia` para refazer tudo menos a política e a rodada contábil.
+- **Atalho:** `ABRIR_EXCEL.cmd` abre o Excel do painel v17 e essa planilha.
+
+A [v16.2](../../data/exports/mestrado_didatico_v16_2_20261030/LEIA_ME_BASE_DIDATICA_V16_2.md), preservada, tem 11.762 observações de 352 companhias (ampliado 11.500, mercado 9.510), sobre o painel v16.2.
 
 A [v16.1](../../data/exports/mestrado_didatico_v16_1_20261029/LEIA_ME_BASE_DIDATICA_V16_1.md), preservada, tem as mesmas 11.762 observações de 352 companhias (ampliado 11.498, mercado 9.508), sobre o painel v16.1 (19.229 observações de 429 companhias; Excel `PAINEL_FUNDAMENTOS_MESTRADO_v16_1.xlsx`). Ela estendeu aos fluxos 12 entradas antigas de equivalência individual. A planilha é a [BASE_ESTUDO_MESTRADO_v16_1.xlsx](../../BASE_ESTUDO_MESTRADO_v16_1.xlsx).
 

@@ -14,7 +14,7 @@ Todas as companhias selecionadas são transformadas; não há seleção por reap
 
 A identidade da execução inclui hashes do código, das configurações, seleção, metadados documentais, contas, dicionários e controles. A retomada verifica assinatura e hash de cada partição. Código ou entrada diferente exige uma saída nova; uma partição danificada da mesma execução é refeita. A integração usa chaves explícitas e preserva namespaces, sem preencher um nulo com outro cenário.
 
-Exemplo vigente: `data/audits/v16_2_20261030/configs/run_pit_v16_2.json`, a rodada do painel v16.2 que a base vigente usa, com as etapas `basic`, `legacy` (motor `advanced`) e `current` (motor `conventions`, com `preserve_stage: "legacy"`). A da v15 é `data/audits/v15_20261024/configs/run_pit_v15.json`, e a da v14.1, `data/audits/v14_1_20261019/configs/run_pit_v14_1.json`. Os caminhos e a seleção são externos ao serviço.
+Exemplo vigente: `data/audits/v17_20261030/configs/run_pit_v17.json`, a rodada do painel v17 que a base vigente usa, com as etapas `basic`, `legacy` (motor `advanced`) e `current` (motor `conventions`, com `preserve_stage: "legacy"`). A da v15 é `data/audits/v15_20261024/configs/run_pit_v15.json`, e a da v14.1, `data/audits/v14_1_20261019/configs/run_pit_v14_1.json`. Os caminhos e a seleção são externos ao serviço.
 
 ## Exportar tabelas e metadados
 
@@ -31,7 +31,7 @@ O JSON contém `workbook` e `sheets`, além dos opcionais `engine` (`auto`, o pa
 - `keys`: chaves cuja unicidade deve ser verificada, quando aplicável;
 - opcionais `wrap`, `header_height`, `row_height`, `freeze_columns`, `freeze_rows`, `table` e `preview_columns`.
 
-Exemplo vigente: `data/exports/v16_2_20261030/exportacao_documentada.json`, que gera `PAINEL_FUNDAMENTOS_MESTRADO_v16_2.xlsx`.
+Exemplo vigente: `data/exports/v17_20261030/exportacao_documentada.json`, que gera `PAINEL_FUNDAMENTOS_MESTRADO_v17.xlsx`.
 
 O exportador não conhece companhias, tickers, fórmulas, amostras ou nomes de rodadas. Pode exportar outra tabela com outros rótulos e unidades. O arquivo de saída existente não é sobrescrito. Nomes técnicos permanecem nos arquivos canônicos; a configuração registra a correspondência exata com cada coluna amigável.
 

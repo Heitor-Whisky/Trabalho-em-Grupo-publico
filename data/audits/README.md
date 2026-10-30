@@ -13,6 +13,10 @@ Cada pasta registra uma etapa de uma versão: configurações, rodadas, travas e
 
 | Pasta | Conteúdo |
 |---|---|
+| `v17_20261030` | Painel contábil v17: curadoria, rodada, comparador e release. [LEIA_ME](v17_20261030/LEIA_ME.md) |
+| `formacao_v17_20261030` | Formação v17, variantes e trava contra a v16.2, com as exceções nominais. [LEIA_ME](formacao_v17_20261030/LEIA_ME.md) |
+| `didatico_v17_20261030` | Base v17: correções, marcas, configuração, trava, Gretl, comparação, planilha e selo. [LEIA_ME](didatico_v17_20261030/LEIA_ME.md) |
+| `estimacao_v17_20261030` | Estimação da base v17, leitura da família, decomposição e reprodução independente. [LEIA_ME](estimacao_v17_20261030/LEIA_ME.md) |
 | `v16_2_20261030` | Painel contábil v16.2: a política de escopo v16.2 (mais 7 entradas antigas de equivalência individual estendidas da DRE aos fluxos e a entrada nova da Raia Drogasil 1T16), a medição, a conferência do ano comparativo, o piloto, a rodada completa (`rodar_v16_2.sh`), a cadeia em sh (`cadeia_v16_2.sh`), a cópia conferida, o comparador v16.2 × v16.1 e o release. [LEIA_ME](v16_2_20261030/LEIA_ME.md) |
 | `formacao_v16_2_20261030` | Formação v16.2: a da v16.1 sobre o painel v16.2, as variantes de limiar e a trava contra a v16.1. [LEIA_ME](formacao_v16_2_20261030/LEIA_ME.md) |
 | `didatico_v16_2_20261030` | Base v16.2: invólucros dos scripts da v16 (metadados, revisões, marcas, regra B3, configuração, trava contra a v16.1, Gretl, comparação de resultados, planilha, selo) e a cadeia inteira (`cadeia_v16_2.json`). [LEIA_ME](didatico_v16_2_20261030/LEIA_ME.md) |

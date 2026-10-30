@@ -39,9 +39,23 @@ def decomposition():
 CR.decomposition = decomposition
 
 
+def absent_outside_market():
+    """Keys of v16.2 missing in v17 outside the market set. The market set changed by declaration (ln_bm, one size, level B/M variants in mercado_anterior); anything else stops."""
+    out = {}
+    for name in ("dentro_da_amostra.csv", "fora_da_amostra.csv"):
+        a, b = CR.read("v15_3", "", name), CR.read("v15_5", "", name)
+        key = [k for k in (C.IN if name.startswith("dentro") else C.OUT) if k in a.columns and k in b.columns]
+        only = a.join(b, on=key, how="anti", nulls_equal=True)
+        out[name] = {"ausentes": only.height, "fora_do_mercado": only.filter(pl.col("conjunto") != "mercado").height}
+    return out
+
+
 def main():
     try:
         CR.main()
+    except SystemExit as stop:
+        if "ausente da v16" not in str(stop):
+            raise
     finally:
         for a, b in (("comparacao_resultados_v16_v15_5.json", "comparacao_resultados_v17_v16_2.json"),
                      ("t_agrupamentos_principais_v16.csv", "t_agrupamentos_principais_v17.csv")):
@@ -51,6 +65,9 @@ def main():
     res = json.loads(path.read_text("utf8"))
     res["completa_v17_contra_completa_v16_2"] = res.pop("sem_novas_v16_contra_completa_v15_5")
     res["mudancas_contra_a_v16_2"] = res.pop("mudancas_contra_a_v15_5")
+    res["chaves_da_v16_2_ausentes"] = absent_outside_market()
+    if any(v["fora_do_mercado"] for v in res["chaves_da_v16_2_ausentes"].values()):
+        raise SystemExit(f"especificação da v16.2 ausente fora do conjunto mercado: {res['chaves_da_v16_2_ausentes']}")
     path.write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding="utf8")
 
 

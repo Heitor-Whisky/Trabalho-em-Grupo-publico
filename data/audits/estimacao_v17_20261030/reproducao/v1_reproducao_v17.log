@@ -1,0 +1,36 @@
+mercado 9518 colunas candidatas ['roa_pct_winsor', 'cfo_assets_pct_winsor', 'equity_assets_pct_winsor', 'ln_assets', 'ln_me', 'bm_winsor', 'mom_pct_winsor', 'beta_capm_winsor']
+linhas 9518 bm min 0.012994403246189515 bm mediana 0.733208122989339 bm máx 26.452312665180465 nulos ln_bm 0 inf 0
+bm nível T 58 {'roa_pct_winsor': (0.05, 1.21), 'mom_pct_winsor': (0.032, 3.3), 'ln_assets': (1.269, 1.87), 'ln_me': (-1.365, -1.9), 'bm_winsor': (-0.581, -1.19)}
+ln(bm) T 58 {'roa_pct_winsor': (0.039, 0.92), 'mom_pct_winsor': (0.033, 3.33), 'ln_assets': (-1.069, -1.14), 'ln_me': (1.011, 0.98), 'ln_bm': (2.386, 2.26)}
+ln(bm) sem ln_assets T 58 {'roa_pct_winsor': (0.05, 1.18), 'mom_pct_winsor': (0.034, 3.27), 'ln_me': (-0.053, -0.19), 'ln_bm': (1.399, 2.51)}
+bm nível sem ln_assets T 58 {'roa_pct_winsor': (0.043, 1.07), 'mom_pct_winsor': (0.031, 3.12), 'ln_me': (-0.145, -0.56), 'bm_winsor': (0.641, 1.32)}
+efeitos fixos (dois sentidos), mercado {'roa_pct_winsor': (0.078, 1.43), 'bm_winsor': (1.119, 2.1), 'mom_pct_winsor': (0.022, 3.19), 'ln_me': (-5.157, -6.7)}
+mesmas linhas, dois sentidos {'roa_pct_winsor': (0.019, 0.32), 'bm_winsor': (1.681, 2.47), 'mom_pct_winsor': (0.027, 2.96), 'ln_me': (-5.618, -5.72)}
+média só do passado + efeito de data ({'roa_pct_winsor_p': (0.091, 1.74), 'bm_winsor_p': (0.938, 1.71), 'mom_pct_winsor_p': (0.025, 3.28), 'ln_me_p': (0.104, 0.17)}, 7114)
+efeitos fixos, básico {'roa_pct_winsor': (-0.021, -0.68), 'equity_assets_pct_winsor': (-0.001, -0.08), 'ln_assets': (-3.128, -4.9)}
+mesmas linhas {'roa_pct_winsor': (-0.046, -1.28), 'equity_assets_pct_winsor': (0.015, 1.17), 'ln_assets': (-3.299, -4.42)} 9080
+média só do passado ({'roa_pct_winsor_p': (0.072, 1.86), 'equity_assets_pct_winsor_p': (-0.003, -0.23), 'ln_assets_p': (1.515, 2.33)}, 9080)
+shape: (16, 7)
+┌────────────────────────┬────────────┬────────────────┬───────────┬────────────────┬───────────────────────┬──────────────────┐
+│ name                   ┆ f          ┆ reference_date ┆ cfo_ttm   ┆ cfo_assets_pct ┆ cfo_assets_pct_winsor ┆ complete_mercado │
+│ ---                    ┆ ---        ┆ ---            ┆ ---       ┆ ---            ┆ ---                   ┆ ---              │
+│ str                    ┆ str        ┆ str            ┆ f64       ┆ f64            ┆ f64                   ┆ bool             │
+╞════════════════════════╪════════════╪════════════════╪═══════════╪════════════════╪═══════════════════════╪══════════════════╡
+│ Grupo Casas Bahia S.A. ┆ 2024-09-30 ┆ 2024-06-30     ┆ 2.0670e9  ┆ 6.44608        ┆ 6.44608               ┆ true             │
+│ Grupo Casas Bahia S.A. ┆ 2024-12-31 ┆ 2024-09-30     ┆ 6.99e8    ┆ 2.174319       ┆ 2.174319              ┆ true             │
+│ Grupo Casas Bahia S.A. ┆ 2025-03-31 ┆ 2024-12-31     ┆ 1.0643e10 ┆ 32.307809      ┆ 32.307809             ┆ true             │
+│ Grupo Casas Bahia S.A. ┆ 2025-06-30 ┆ 2025-03-31     ┆ 1.0208e10 ┆ 31.825905      ┆ 31.825905             ┆ true             │
+│ Grupo Casas Bahia S.A. ┆ 2025-09-30 ┆ 2025-06-30     ┆ 1.0710e10 ┆ 33.106134      ┆ 33.106134             ┆ true             │
+│ Grupo Casas Bahia S.A. ┆ 2025-12-31 ┆ 2025-09-30     ┆ 1.4195e10 ┆ 42.782441      ┆ 40.552281             ┆ true             │
+│ Grupo Casas Bahia S.A. ┆ 2026-03-31 ┆ 2025-12-31     ┆ 1.5129e10 ┆ 44.808743      ┆ 40.256666             ┆ true             │
+│ Grupo Casas Bahia S.A. ┆ 2026-06-30 ┆ 2026-03-31     ┆ 1.6680e10 ┆ 50.433889      ┆ 41.291905             ┆ true             │
+│ MAGAZINE LUIZA S.A.    ┆ 2024-09-30 ┆ 2024-06-30     ┆ 3.3721e9  ┆ 9.555776       ┆ 9.555776              ┆ true             │
+│ MAGAZINE LUIZA S.A.    ┆ 2024-12-31 ┆ 2024-09-30     ┆ 2.8170e9  ┆ 7.757988       ┆ 7.757988              ┆ true             │
+│ MAGAZINE LUIZA S.A.    ┆ 2025-03-31 ┆ 2024-12-31     ┆ 1.5835e10 ┆ 42.359188      ┆ 34.17431              ┆ false            │
+│ MAGAZINE LUIZA S.A.    ┆ 2025-06-30 ┆ 2025-03-31     ┆ 1.8527e10 ┆ 50.901043      ┆ 35.610084             ┆ true             │
+│ MAGAZINE LUIZA S.A.    ┆ 2025-09-30 ┆ 2025-06-30     ┆ 1.8078e10 ┆ 50.29303       ┆ 34.413924             ┆ true             │
+│ MAGAZINE LUIZA S.A.    ┆ 2025-12-31 ┆ 2025-09-30     ┆ 1.5519e10 ┆ 42.562068      ┆ 40.552281             ┆ true             │
+│ MAGAZINE LUIZA S.A.    ┆ 2026-03-31 ┆ 2025-12-31     ┆ 1.5719e10 ┆ 41.794051      ┆ 40.256666             ┆ true             │
+│ MAGAZINE LUIZA S.A.    ┆ 2026-06-30 ┆ 2026-03-31     ┆ 1.5508e10 ┆ 42.906678      ┆ 41.291905             ┆ true             │
+└────────────────────────┴────────────┴────────────────┴───────────┴────────────────┴───────────────────────┴──────────────────┘
+colunas do FCO ['cfo_assets_ttm', 'cfo_assets_pct', 'cfo_ttm', 'cfo_assets_pct_available_from', 'cfo_assets_pct_known_at_signal', 'cfo_assets_pct_cutoff_mark', 'cfo_assets_pct_routes', 'cfo_assets_pct_mixed_scope', 'cfo_assets_pct_components_consistent', 'cfo_assets_pct_winsor', 'cfo_assets_pct_admissible', 'cfo_assets_pct_winsor_w25', 'cfo_ponte_substituida', 'cfo_ponte_na']

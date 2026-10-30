@@ -1,0 +1,74 @@
+{
+  "base_saidas": {
+    "conferidos": 74,
+    "divergentes": [],
+    "ausentes": []
+  },
+  "base_insumos": {
+    "conferidos": 34,
+    "divergentes": [],
+    "ausentes": []
+  },
+  "base_fco_antes_ponte_saidas": {
+    "conferidos": 74,
+    "divergentes": [],
+    "ausentes": []
+  },
+  "base_fco_antes_ponte_insumos": {
+    "conferidos": 34,
+    "divergentes": [],
+    "ausentes": []
+  },
+  "formacao_v17_insumos": {
+    "conferidos": 19,
+    "divergentes": [],
+    "ausentes": []
+  },
+  "estimacao_v17": {
+    "conferidos": 19,
+    "divergentes": [],
+    "ausentes": []
+  },
+  "estimacao_v17_base": {
+    "conferidos": 1,
+    "divergentes": [],
+    "ausentes": []
+  },
+  "painel_v17": {
+    "conferidos": 17,
+    "divergentes": [],
+    "ausentes": []
+  },
+  "capitalizacao_v17_saidas": {
+    "conferidos": 2,
+    "divergentes": [],
+    "ausentes": []
+  },
+  "capitalizacao_v17_origem": {
+    "conferidos": 1,
+    "divergentes": [],
+    "ausentes": []
+  },
+  "capitalizacao_v17_decisoes": {
+    "conferidos": 1,
+    "divergentes": [],
+    "ausentes": []
+  },
+  "base_v16_2_saidas": {
+    "conferidos": 72,
+    "divergentes": [],
+    "ausentes": []
+  },
+  "painel_v16_2": {
+    "conferidos": 17,
+    "divergentes": [],
+    "ausentes": []
+  },
+  "previsoes_fora_do_git_ausentes": [],
+  "tudo_conferido": true,
+  "base_fora_do_manifesto": {
+    "abrir_no_gretl.inp": "7f1f225eeb0d7f52de478264a7211610396473286788aa8a46a9b1b96cd49e0c",
+    "calendario_gretl.csv": "55bf162406e3bd09e9143c040c8fc71f99dd014d9b1036d63356e94292c9ee65",
+    "LEIA_ME_BASE_DIDATICA_V17.md": "bb079e99ebfcfbc3f4762322e9da57540ba49a516ae43cebaaacdd2ddcde65b2"
+  }
+}
