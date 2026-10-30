@@ -17,6 +17,7 @@ base. O plano está em [PLANO_V17.md](PLANO_V17.md).
 - **TIET 2017.** Betas nulos de 2017-06-30 a 2017-12-31. A chave que os recupera muda 225 betas em 20 companhias e fica desligada.
 - **Rótulos `concordante`.** Os 119 herdados não foram refeitos. Nenhum valor depende deles.
 - **Direitos: cerca de 30 janelas E10 "manter".** Sem prova de suspensão: ficam como estão.
+- **Teste instável da Fase 1.** Falhou uma vez (1.468 de 1.469), sem o nome registrado. Não foi identificado e não se repetiu nas suítes completas seguintes. A única falha parecida depois foi de teste novo, por tolerância de 1e-12 em coeficientes que variam 1e-11 entre execuções, e foi corrigida.
 - **Errata do LEIA_ME selado da v16.2:** o texto da Locamerica fala em outro mecanismo. O certo são os operandos `FY_prior` e `YTD_prior`, nas janelas ÚLTIMO, como consta na seção 4 deste arquivo. O arquivo selado não foi editado.
 
 ## 0h. Feito na v16.2 (30/10/2026)
