@@ -1,0 +1,53 @@
+== data/audits/v16_2_20261030/copiar.log 04:20:55
+{"arquivos": 493, "divergentes": 0}
+== data/audits/v16_2_20261030/comparar.log 04:23:39
+ "outra": 0
+}
+== data/audits/v16_2_20261030/config_release_1.log 04:23:51
+{"companhias_com_mudanca_documentada": 4, "so_metadados": 0, "celulas_de_metadados": null, "expected_previous": {"rows": 19229, "companies": 429}}
+== release_tentativa 04:23:51
+   release passou na primeira tentativa
+== data/audits/v16_2_20261030/painel/excel_painel_v16_2.log 04:24:08
+Wrote portable PIT x reapresentado 29
+{"sources": {"C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\exports\\v16_2_20261030\\orientacoes.json": "e49f07abc024a60c2458119a9937f4610e4e6c1eb978c31d8b04c66de58f7fa6", "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\exports\\v16_2_20261030\\painel_fundamentos.parquet": "1f2480e31e4d1b0e9a73dfc4b67c3bfb034c0f29d41c944eb4e87e637ce22712", "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\exports\\v16_2_20261030\\dicionario.parqu
+== data/audits/formacao_v16_2_20261030/preparar_formacao_v16_2.log 04:25:21
+{"painel": "../../exports/v16_2_20261030/painel_fundamentos.parquet", "saida": "resultado"}
+== data/audits/formacao_v16_2_20261030/formacao_v16_2.log 04:25:21
+  f = f.sort("exit").join_asof(bwd.sort("_exit_t"), left_on="exit", right_on="_exit_t", by="provider_symbol", strategy="backward").sort("_rr")
+{"formation_dates": 61, "rows": 18629, "companies": 429, "statements_serving_two_dates": 349, "instrument_carried_rows": 0, "return_status": [{"return_status_3m": "observed", "len": 12395}, {"return_status_3m": "no_instrument", "len": 6012}, {"return_status_3m": "suspended_by_review", "len": 95}, {"return_status_3m": "adjusted_close_missing_at_endpoint", "len": 66}, {"return_status_3m": "adjustment_break_in_window", "len": 52}, {"return_status_3m": "observed_without_volume_at_endpoint", "len": 9}]}
+== data/audits/formacao_v16_2_20261030/variantes_v16_2.log 04:26:03
+limiar_3pp {"formation_dates": 61, "rows": 18629, "companies": 429, "statements_serving_two_dates": 349, "instrument_carried_rows": 0, "return_status": [{"return_status_3m": "observed", "len": 12395}, {"return_status_3m": "no_instrument", "len": 6012}, {"return_status_3m": "suspended_by_review", "len": 95}, {"
+limiar_10pp {"formation_dates": 61, "rows": 18629, "companies": 429, "statements_serving_two_dates": 349, "instrument_carried_rows": 0, "return_status": [{"return_status_3m": "observed", "len": 12395}, {"return_status_3m": "no_instrument", "len": 6012}, {"return_status_3m": "suspended_by_review", "len": 95}, {"
+== data/audits/formacao_v16_2_20261030/trava_formacao_v16_2.log 04:27:28
+{"painel_formacao.parquet": {"linhas": {"v15_5": 18629, "v16": 18629}, "colunas_iguais": true, "tipos_iguais": true, "linhas_so_na_v16": 0, "linhas_so_na_v16_fora_da_rumo": 0, "linhas_so_na_v15_5": 0, "formacoes_da_rumo": [], "celulas_por_causa": {"contabil": 37506}, "celulas_por_coluna": {"scope_policy_version": 18629, "scope_policy_sha256": 18629, "cfo_ttm_yoy__gap_cause": 16, "cfo_ttm_prior_year_at_current_cutoff": 9, "core_internal_gap_count": 9, "core_internal_gap_variables": 9, "cfo_ttm_yoy__gap_operand": 8, "cfo_ytd_same_doc_prior_year": 7, "cfo_ttm_yoy": 7, "cfo_ttm_yoy__gap": 7, "cfo_
+== data/audits/didatico_v16_2_20261030/metadados_v16_2.log 04:27:34
+{"linhas": 269206, "chaves_v13_ausentes": 0, "chaves_novas": 0, "chaves_v13_alteradas": 14, "companhias_inesperadas": [], "colunas_alteradas": {"value": 8, "result_available_from": 6, "result_known_at_observation_cutoff": 6, "accepted_series_source_scopes": 3, "unit": 2, "component_documents": 6, "calculation_route": 3, "reasons": 11}}
+== data/audits/didatico_v16_2_20261030/revisoes_conhecidas_v16_2.log 04:27:38
+{"linhas_da_formacao": 18629, "linhas_marcadas_v15_2": 524, "linhas_marcadas_v16": 524, "mudancas": {}, "companhias_com_mudanca": [], "sem_causa": []}
+== data/audits/didatico_v16_2_20261030/marcas_v16_2.log 04:27:39
+{"linhas": 18629, "capitalizacao_corrigida_v15_2": 12, "capitalizacao_corrigida_v15_3": 51, "marcadas_pela_capitalizacao_v15_3": 39, "ja_marcadas_na_v15_2": 0, "companhias": ["BR_CVM_009083", "BR_CVM_024953", "BR_CVM_025038", "BR_CVM_025046", "BR_CVM_025089", "BR_CVM_025259", "BR_CVM_025330", "BR_CVM_025372", "BR_CVM_025895", "BR_CVM_026000", "BR_CVM_027707"]}
+{"linhas": 18629, "linhas_v16_1": 18629, "mudancas_nas_linhas_da_v16_1": {}, "sem_causa": []}
+== data/audits/didatico_v16_2_20261030/equivalencia_escopo_b3_v16_2.log 04:27:45
+{"variaveis_testadas": 503, "equivalentes": 288, "razoes_equivalentes": 288, "catalogo_v15_1": 576, "catalogo_v16": 576, "entraram": 0, "sairam": 0, "por_variavel": {"cfo_ttm|False": 70, "cfo_ttm|True": 35, "net_income_total_ttm|False": 50, "net_income_total_ttm|True": 149, "revenue_ttm|False": 95, "revenue_ttm|True": 104}}
+== data/audits/didatico_v16_2_20261030/config_v16_2.log 04:34:44
+{"principal": "examples/prepare_didactic_panel_v16_2.json", "insumos_trocados": 8, "mantidos_da_v16": {"comparability_alerts": "../data/audits/didatico_v16_20261028/alertas_comparabilidade_v16.csv", "value_corrections": "../data/audits/didatico_v16_20261028/correcoes_valor_v16.csv"}}
+== data/audits/didatico_v16_2_20261030/prepare_estimation_v16_2.log 04:34:45
+  save('extremos_inspecao',audit.loc[audit.return_raw.notna()].assign(abs_return=lambda x:x.return_raw.abs()).nlargest(15,'abs_return')[KEY+['name','ticker','entry_date','exit_date','entry_adjusted_close','exit_adjusted_close','return_raw','included_main','primary_exclusion','exclusion_reasons',endpoint_column,'presence','source_entry_snapshot','source_exit_snapshot']])
+{"observations": 11762, "companies": 352, "reference_start": "2011-03-31", "reference_end": "2026-03-31", "signal_start": "2011-06-30", "signal_end": "2026-06-30", "original_companies": 430, "operational_companies": 429, "additional_companies": 0, "operational_observations": 18629, "median_observations_per_company": 30.0, "min_observations_per_company": 1, "max_observations_per_company": 58, "single_observation_companies": 10, "overlapping_windows": 5179, "inherited_individual": 752, "first_version_missing": 1503, "non_civil_references": 33, "sample_gap_companies": 118, "sample_gap_positions":
+== data/audits/didatico_v16_2_20261030/trava_v16_2.log 04:41:22
+{"base_principal.parquet": {"linhas": {"v15_5": 11762, "v16": 11762}, "companhias": {"v15_5": 352, "v16": 352}, "chaves_com_causa_fora_da_base": {"linhagem": 5, "b3": 0, "formacao": 20}, "colunas_novas": [], "colunas_retiradas": [], "linhas_novas": {"rumo": 0, "outras": 0}, "linhas_retiradas": 0, "linhas_fora_das_causas": [], "celulas_diferentes": {"roa_ttm": 1, "net_income_total_ttm": 1, "cfo_assets_ttm": 2, "revenue_ytd_yoy_same_doc": 2, "revenue_ytd_same_doc_prior_year": 2, "roa_pct": 1, "cfo_assets_pct": 2, "revenue_growth_pct": 2, "cfo_ttm": 2, "variables_mixed_scope": 1, "roa_pct_routes"
+{"tudo_ok": true, "base": {"linhas": {"v15_5": 11762, "v16": 11762}, "companhias": {"v15_5": 352, "v16": 352}, "linhas_novas": {"rumo": 0, "outras": 0}, "linhas_retiradas": 0, "linhas_fora_das_causas": [], "fora_das_causas": {}, "conjuntos": {"complete_basico": {"v15_5": 11762, "v16": 11762, "v16_rumo": 0}, "complete_ampliado": {"v15_5": 11498, "v16": 11500, "v16_rumo": 0}, "complete_opcional": {"v15_5": 11488, "v16": 11490, "v16_rumo": 0}, "complete_mercado": {"v15_5": 9508, "v16": 9510, "v16_rumo": 0}}}}
+== data/audits/didatico_v16_2_20261030/gretl_v16_2.log.txt 04:42:27
+{"retorno_gretl": 0, "erros_no_log": [], "trimestres_vazios": [8047], "linha_do_calendario_firm_id": 701, "conferencia": {"V151_INPUT_ROWS": {"gretl": 11762.0, "base": 11762, "igual": true}, "INPUT_ROWS": {"gretl": 11762.0, "base": 11762, "igual": true}, "V151_BASIC_ROWS": {"gretl": 11762.0, "base": 11762, "igual": true}, "V151_COMMON_ROWS": {"gretl": 11500.0, "base": 11500, "igual": true}, "COMMON_SAMPLE_ROWS": {"gretl": 11500.0, "base": 11500, "igual": true}, "V151_MARKET_ROWS": {"gretl": 9510.0, "base": 9510, "igual": true}, "V151_SCOPE_B3_ROWS": {"gretl": 30.0, "base": 30, "igual": true}, 
+== data/audits/estimacao_v16_2_20261030/config_estimacao_v16_2.log 04:42:32
+{"configuracao": "examples/estimate_v16_2.json", "base": "../data/exports/mestrado_didatico_v16_2_20261030", "saida": "../data/audits/estimacao_v16_2_20261030/v16_2", "amostras_grade": 19}
+== data/audits/estimacao_v16_2_20261030/estimacao_v16_2.log 04:42:32
+mercado: n=9510, bootstrap e Driscoll-Kraay feitos
+{"stages": ["grade", "mesma_amostra", "analises"], "outputs": 17}
+== data/audits/didatico_v16_2_20261030/comparar_resultados_v16_2_v16_1.log 06:04:37
+{"dentro_da_amostra": {"comuns": 5268, "podem_mudar": 5268, "maior_diferenca_nas_que_podem_mudar": {"coef": 0.017331751414483065, "ep": 0.0013619191970573041, "t": 0.03358867456891934, "t_duplo": 0.02214647490775623, "n": 2.0}, "por_conjunto": {"basico": {"coef": 0.010700745086010599, "ep": 0.0012114530348399377, "t": 0.012276554794050654, "t_duplo": 0.007406134508705087, "n": 2.0}, "ampliado": {"coef": 0.011407320914045282, "ep": 0.0013619191970573041, "t": 0.02353026037655065, "t_duplo": 0.02066572411263211, "n": 2.0}, "mercado": {"coef": 0.017331751414483065, "ep": 0.0011811414660056752, "t
+== data/audits/didatico_v16_2_20261030/excel_v16_2.log 06:04:38
+{"arquivo": "BASE_ESTUDO_MESTRADO_v16_2.xlsx", "linhas_base": 11762, "colunas_base": 93, "empresas": 352, "amostra_comum": 11500, "conjunto_mercado": 9510, "maior_diferenca_numerica": 3.637978807091713e-12, "marcas_conferidas": 52, "abas": ["Apresentação", "Números-chave", "Critérios", "Dicionário", "Base", "Descritivas", "Correlações", "Cenários", "Qualidade", "Empresas", "Resultados", "Limitações"]}
+== data/audits/didatico_v16_2_20261030/selo_v16_2.log 06:05:32
+{"base_saidas": {"conferidos": 72, "divergentes": 0, "ausentes": 0}, "base_insumos": {"conferidos": 34, "divergentes": 0, "ausentes": 0}, "formacao_v16_2_insumos": {"conferidos": 19, "divergentes": 0, "ausentes": 0}, "estimacao_v16_2": {"conferidos": 17, "divergentes": 0, "ausentes": 0}, "estimacao_v16_2_base": {"conferidos": 1, "divergentes": 0, "ausentes": 0}, "painel_v16_2": {"conferidos": 17, "divergentes": 0, "ausentes": 0}, "base_v16_1_saidas": {"conferidos": 72, "divergentes": 0, "ausentes": 0}, "painel_v16_1": {"conferidos": 17, "divergentes": 0, "ausentes": 0}, "capitalizacao_v15_3_sa
+== cadeia completa 06:05:35

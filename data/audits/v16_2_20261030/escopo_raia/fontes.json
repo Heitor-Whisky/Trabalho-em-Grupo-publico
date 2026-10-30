@@ -1,0 +1,24 @@
+[
+  {
+    "url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=55338",
+    "arquivo": "fontes/55338.zip",
+    "sha256": "067ac527f69d87317f210323f8b164e596964529b6bf2d9768f05be33f84c1d8",
+    "bytes": 6830594,
+    "content_type": "text/html",
+    "tipo_conferido": "zip",
+    "consultado_em": "2026-10-30T04:46:44Z",
+    "data_disponibilidade": "2016-04-28",
+    "descricao": "ITR 2016-03-31 v1 (BR_CVM_005258), pacote do RAD: comparativo consolidado de 2015 zerado; consolidação desde 01/10/2015 (v16.2)"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=60212",
+    "arquivo": "fontes/60212.zip",
+    "sha256": "05e08657de8f1fa50195aff2543d0b5cdd4b2d77e28c57e60d91b6bfb49cd5ca",
+    "bytes": 7228616,
+    "content_type": "text/html",
+    "tipo_conferido": "zip",
+    "consultado_em": "2026-10-30T04:47:02Z",
+    "data_disponibilidade": "2016-10-27",
+    "descricao": "ITR 2016-09-30 v1 (BR_CVM_005258), pacote do RAD: comparativo consolidado de 2015 zerado; consolidação desde 01/10/2015 (v16.2)"
+  }
+]

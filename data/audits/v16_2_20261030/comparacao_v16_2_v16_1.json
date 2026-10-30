@@ -1,0 +1,60 @@
+{
+ "pit": {
+  "linhas_A": 19229,
+  "linhas_B": 19229,
+  "observacoes_so_em_A": 0,
+  "observacoes_so_em_B": 0,
+  "celulas_de_politica": 0,
+  "celulas_de_variavel": 98,
+  "por_sentido": {
+   "na_para_valor": 71,
+   "valor_alterado": 27
+  },
+  "por_causa": {
+   "escopo_estendido_v16_2": 98
+  },
+  "companhias": [
+   "BR_CVM_005258",
+   "BR_CVM_022691",
+   "BR_CVM_025500",
+   "BR_CVM_025704"
+  ],
+  "outra": 0,
+  "outras": []
+ },
+ "icpc09": {
+  "linhas_A": 19229,
+  "linhas_B": 19229,
+  "observacoes_so_em_A": 0,
+  "observacoes_so_em_B": 0,
+  "celulas_de_politica": 38458,
+  "celulas_de_variavel": 0,
+  "por_sentido": {},
+  "por_causa": {},
+  "companhias": [],
+  "outra": 0,
+  "outras": []
+ },
+ "restated": {
+  "linhas_A": 20909,
+  "linhas_B": 20909,
+  "observacoes_so_em_A": 0,
+  "observacoes_so_em_B": 0,
+  "celulas_de_politica": 0,
+  "celulas_de_variavel": 74,
+  "por_sentido": {
+   "na_para_valor": 74
+  },
+  "por_causa": {
+   "escopo_estendido_v16_2": 74
+  },
+  "companhias": [
+   "BR_CVM_005258",
+   "BR_CVM_022691",
+   "BR_CVM_025500",
+   "BR_CVM_025704"
+  ],
+  "outra": 0,
+  "outras": []
+ }
+}

@@ -1,0 +1,466 @@
+{
+ "companhias": [
+  "BR_CVM_005258",
+  "BR_CVM_022691",
+  "BR_CVM_025500",
+  "BR_CVM_025704"
+ ],
+ "celulas_piloto": 26100,
+ "celulas_v16_1": 26100,
+ "so_no_piloto": 0,
+ "mudaram": 104,
+ "por_sentido": {
+  "na_para_valor": 71,
+  "so_situacao": 6,
+  "valor_alterado": 27
+ },
+ "por_companhia_variavel": [
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "capex",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "capex_extended_ttm",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "capex_ttm",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "cfo_assets_ttm",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "cfo_quarter_same_doc_prior_year",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "cfo_quarter_yoy_same_doc",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "cfo_ttm",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "cfo_ttm_prior_year_at_current_cutoff",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "cfo_ttm_yoy",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "cfo_ttm_yoy_panel",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "cfo_ytd_same_doc_prior_year",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "cfo_ytd_yoy_same_doc",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "dda_dva_ttm",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "dda_estimated_ttm",
+   "sentido": "so_situacao",
+   "len": 2
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "dda_income_ttm",
+   "sentido": "so_situacao",
+   "len": 1
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "discontinued_profit_ttm",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "ebit_margin_ttm",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "ebit_quarter_same_doc_prior_year",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "ebit_quarter_yoy_same_doc",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "ebit_ttm",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "ebit_ttm_yoy_panel",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "ebit_ytd_same_doc_prior_year",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "ebit_ytd_yoy_same_doc",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "ebitda",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "ebitda_estimated_ttm",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "ebitda_margin",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "ebitda_margin_estimated",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "ebitda_ttm",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "fcf",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "fcf_ttm",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "income_tax_ttm",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "net_debt_ebitda",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "net_debt_ebitda_estimated_identified",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "net_debt_ebitda_estimated_with_leases",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "net_debt_ebitda_estimated_without_leases",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "net_debt_ebitda_identified",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "net_debt_ebitda_with_leases",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "net_debt_ebitda_without_leases",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "net_income_total_quarter_same_doc_prior_year",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "net_income_total_quarter_yoy_same_doc",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "net_income_total_ttm",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "net_income_total_ttm_yoy_panel",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "net_income_total_ytd_same_doc_prior_year",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "net_income_total_ytd_yoy_same_doc",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "net_margin_ttm",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "nopat_proxy",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "nopat_research",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "profit_before_tax_ttm",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "research_tax_rate",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "revenue_quarter_same_doc_prior_year",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "revenue_quarter_yoy_same_doc",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "revenue_ttm",
+   "sentido": "so_situacao",
+   "len": 1
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "revenue_ytd_same_doc_prior_year",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "revenue_ytd_yoy_same_doc",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "roa_ttm",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "roe_total_ttm",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "roic_proxy",
+   "sentido": "so_situacao",
+   "len": 1
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "roic_research",
+   "sentido": "so_situacao",
+   "len": 1
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "round7__cfo_ttm",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "round7__ebit_ttm",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "variable": "tax_rate_proxy",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "company_id": "BR_CVM_022691",
+   "variable": "cfo_ttm_prior_year_at_current_cutoff",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "company_id": "BR_CVM_022691",
+   "variable": "cfo_ttm_yoy",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "company_id": "BR_CVM_022691",
+   "variable": "cfo_ytd_same_doc_prior_year",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "company_id": "BR_CVM_022691",
+   "variable": "cfo_ytd_yoy_same_doc",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "company_id": "BR_CVM_025500",
+   "variable": "cfo_ttm_prior_year_at_current_cutoff",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "company_id": "BR_CVM_025500",
+   "variable": "cfo_ttm_yoy",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "company_id": "BR_CVM_025500",
+   "variable": "cfo_ytd_same_doc_prior_year",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "company_id": "BR_CVM_025500",
+   "variable": "cfo_ytd_yoy_same_doc",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "company_id": "BR_CVM_025704",
+   "variable": "cfo_ttm_prior_year_at_current_cutoff",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "company_id": "BR_CVM_025704",
+   "variable": "cfo_ttm_yoy",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "company_id": "BR_CVM_025704",
+   "variable": "cfo_ytd_same_doc_prior_year",
+   "sentido": "na_para_valor",
+   "len": 1
+  }
+ ],
+ "referencias": [
+  "BR_CVM_005258|2016-03-31",
+  "BR_CVM_005258|2016-09-30",
+  "BR_CVM_005258|2017-03-31",
+  "BR_CVM_005258|2017-09-30",
+  "BR_CVM_022691|2017-06-30",
+  "BR_CVM_022691|2017-09-30",
+  "BR_CVM_022691|2017-12-31",
+  "BR_CVM_022691|2018-06-30",
+  "BR_CVM_022691|2018-09-30",
+  "BR_CVM_025500|2020-12-31",
+  "BR_CVM_025704|2022-12-31",
+  "BR_CVM_025704|2023-06-30",
+  "BR_CVM_025704|2023-09-30"
+ ]
+}

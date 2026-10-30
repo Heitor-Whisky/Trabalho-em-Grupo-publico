@@ -1,0 +1,242 @@
+{
+ "60212": {
+  "companhia": "BR_CVM_005258",
+  "janela": "2015-01-01..2015-09-30",
+  "documentos": {
+   "51182|v1": {
+    "DFC_MI": "so_individual",
+    "DRA": "so_individual",
+    "DRE": "so_individual",
+    "DVA": "so_individual"
+   }
+  },
+  "veredito": "so_individual"
+ },
+ "58482": {
+  "companhia": "BR_CVM_005258",
+  "janela": "2015-01-01..2015-06-30",
+  "documentos": {
+   "49342|v1": {
+    "DFC_MI": "so_individual",
+    "DRA": "so_individual",
+    "DRE": "so_individual",
+    "DVA": "so_individual"
+   }
+  },
+  "veredito": "so_individual"
+ },
+ "67276": {
+  "companhia": "BR_CVM_022691",
+  "janela": "2016-01-01..2016-06-30",
+  "documentos": {
+   "58680|v1": {
+    "DFC_MI": "so_individual",
+    "DRA": "so_individual",
+    "DRE": "so_individual",
+    "DVA": "so_individual"
+   }
+  },
+  "veredito": "so_individual"
+ },
+ "69260": {
+  "companhia": "BR_CVM_022691",
+  "janela": "2016-01-01..2016-09-30",
+  "documentos": {
+   "60190|v1": {
+    "DFC_MI": "so_individual",
+    "DRA": "so_individual",
+    "DRE": "so_individual",
+    "DVA": "so_individual"
+   }
+  },
+  "veredito": "so_individual"
+ },
+ "72888": {
+  "companhia": "BR_CVM_022691",
+  "janela": "2016-01-01..2016-12-31",
+  "documentos": {
+   "62479|v1": {
+    "DFC_MI": "so_individual",
+    "DRA": "so_individual",
+    "DRE": "so_individual",
+    "DVA": "so_individual"
+   },
+   "65995|v2": {
+    "DFC_MI": "so_individual",
+    "DRA": "so_individual",
+    "DRE": "so_individual",
+    "DVA": "so_individual"
+   }
+  },
+  "veredito": "so_individual"
+ },
+ "123456": {
+  "companhia": "BR_CVM_024929",
+  "janela": "2021-01-01..2021-12-31",
+  "documentos": {
+   "111996|v1": {
+    "DFC_MI": "so_individual",
+    "DRA": "so_individual",
+    "DRE": "so_individual",
+    "DVA": "so_individual"
+   },
+   "112106|v2": {
+    "DFC_MI": "so_individual",
+    "DRA": "so_individual",
+    "DRE": "so_individual",
+    "DVA": "so_individual"
+   }
+  },
+  "veredito": "so_individual"
+ },
+ "99878": {
+  "companhia": "BR_CVM_025372",
+  "janela": "2018-01-01..2018-12-31",
+  "documentos": {},
+  "veredito": "sem_documento"
+ },
+ "102392": {
+  "companhia": "BR_CVM_025500",
+  "janela": "2019-01-01..2019-12-31",
+  "documentos": {
+   "97790|v1": {
+    "DFC_MI": "so_individual",
+    "DRA": "so_individual",
+    "DRE": "so_individual",
+    "DVA": "so_individual"
+   }
+  },
+  "veredito": "so_individual"
+ },
+ "124603": {
+  "companhia": "BR_CVM_025704",
+  "janela": "2021-01-01..2021-12-31",
+  "documentos": {
+   "113184|v1": {
+    "DFC_MI": "so_individual",
+    "DRA": "so_individual",
+    "DRE": "so_individual",
+    "DVA": "so_individual"
+   },
+   "113253|v2": {
+    "DFC_MI": "so_individual",
+    "DRA": "so_individual",
+    "DRE": "so_individual",
+    "DVA": "so_individual"
+   }
+  },
+  "veredito": "so_individual"
+ },
+ "55338": {
+  "companhia": "BR_CVM_005258",
+  "janela": "2015-01-01..2015-03-31",
+  "documentos": {
+   "46215|v1": {
+    "DFC_MI": "so_individual",
+    "DRA": "so_individual",
+    "DRE": "so_individual",
+    "DVA": "so_individual"
+   }
+  },
+  "veredito": "so_individual"
+ },
+ "123456_9m21": {
+  "companhia": "BR_CVM_024929",
+  "janela": "2021-01-01..2021-09-30",
+  "documentos": {
+   "109194|v1": {
+    "DFC_MI": {
+     "dois_escopos": true,
+     "contas": 50,
+     "contas_diferentes": 18,
+     "totais_do_dfc_diferentes": 0
+    },
+    "DRA": {
+     "dois_escopos": true,
+     "contas": 5,
+     "contas_diferentes": 1,
+     "totais_do_dfc_diferentes": 0
+    },
+    "DRE": {
+     "dois_escopos": true,
+     "contas": 30,
+     "contas_diferentes": 4,
+     "totais_do_dfc_diferentes": 0
+    },
+    "DVA": {
+     "dois_escopos": true,
+     "contas": 41,
+     "contas_diferentes": 7,
+     "totais_do_dfc_diferentes": 0
+    }
+   }
+  },
+  "veredito": "dois_escopos"
+ },
+ "123456_6m21": {
+  "companhia": "BR_CVM_024929",
+  "janela": "2021-01-01..2021-06-30",
+  "documentos": {
+   "106682|v1": {
+    "DFC_MI": {
+     "dois_escopos": true,
+     "contas": 49,
+     "contas_diferentes": 17,
+     "totais_do_dfc_diferentes": 0
+    },
+    "DRA": {
+     "dois_escopos": true,
+     "contas": 5,
+     "contas_diferentes": 1,
+     "totais_do_dfc_diferentes": 0
+    },
+    "DRE": {
+     "dois_escopos": true,
+     "contas": 30,
+     "contas_diferentes": 4,
+     "totais_do_dfc_diferentes": 0
+    },
+    "DVA": {
+     "dois_escopos": true,
+     "contas": 41,
+     "contas_diferentes": 6,
+     "totais_do_dfc_diferentes": 0
+    }
+   }
+  },
+  "veredito": "dois_escopos"
+ },
+ "123456_3m21": {
+  "companhia": "BR_CVM_024929",
+  "janela": "2021-01-01..2021-03-31",
+  "documentos": {
+   "103448|v1": {
+    "DFC_MI": {
+     "dois_escopos": true,
+     "contas": 48,
+     "contas_diferentes": 25,
+     "totais_do_dfc_diferentes": 0
+    },
+    "DRA": {
+     "dois_escopos": true,
+     "contas": 5,
+     "contas_diferentes": 1,
+     "totais_do_dfc_diferentes": 0
+    },
+    "DRE": {
+     "dois_escopos": true,
+     "contas": 30,
+     "contas_diferentes": 6,
+     "totais_do_dfc_diferentes": 0
+    },
+    "DVA": {
+     "dois_escopos": true,
+     "contas": 41,
+     "contas_diferentes": 6,
+     "totais_do_dfc_diferentes": 0
+    }
+   }
+  },
+  "veredito": "dois_escopos"
+ }
+}

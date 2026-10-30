@@ -1,0 +1,66 @@
+{
+  "release": "v16.2",
+  "output": "../../../exports/v16_2_20261030",
+  "previous_delivery": "../../../exports/v16_1_20261029",
+  "previous_gap_cells": "../../v16_1_20261029/pit/lacunas_final/celulas.parquet",
+  "expected_previous": {
+    "rows": 19229,
+    "companies": 429
+  },
+  "runs": {
+    "pit": "../pit/reintegrado",
+    "restated": "../restated/reintegrado",
+    "pit_gaps": "../pit/lacunas_final",
+    "restated_gaps": "../restated/lacunas",
+    "icpc09": "../icpc09/regeneracao"
+  },
+  "documents": "../../v16_20261028/documents_v16.parquet",
+  "selection": "../../../research/round19/selecao_v16.parquet",
+  "universe": "../../../research/round19/universo_v16.parquet",
+  "new_flag": "new_v16",
+  "allowed_changes": {
+    "BR_CVM_005258": "v16.2 (comparador v16.2 × v16.1, causas lidas das trilhas): escopo_estendido_v16_2",
+    "BR_CVM_022691": "v16.2 (comparador v16.2 × v16.1, causas lidas das trilhas): escopo_estendido_v16_2",
+    "BR_CVM_025500": "v16.2 (comparador v16.2 × v16.1, causas lidas das trilhas): escopo_estendido_v16_2",
+    "BR_CVM_025704": "v16.2 (comparador v16.2 × v16.1, causas lidas das trilhas): escopo_estendido_v16_2"
+  },
+  "labels": {
+    "previous": "v16_1",
+    "current": "v16_2",
+    "previous_text": "v16.1",
+    "current_text": "v16.2",
+    "new_group": "nova_v16",
+    "previous_group": "429_v16_1"
+  },
+  "workbook": "../../../PAINEL_FUNDAMENTOS_MESTRADO_v16_2.xlsx",
+  "companies_sheet": "empresas_v16_2.parquet",
+  "guide": {
+    "assunto": "Painel v16.2",
+    "drop_subject_prefixes": [
+      "O que muda na ",
+      "O que mudou nesta entrega"
+    ],
+    "orientacao": "Painel v16.2 (30/10/2026): o v16.1 com mais 7 entradas antigas de equivalência individual restritas à DRE estendidas às demonstrações de fluxo da mesma janela (ano comparativo só individual: Raia Drogasil, Locamerica, Bemobi, Boa Safra) e uma entrada nova (Raia Drogasil, ITR 1T16; consolidação desde 01/10/2015); o FCO TTM da Raia no 1T16 e no 3T16 e as comparações do FCO com o ano anterior voltam a ter valor. Cada célula alterada tem a causa lida na trilha. {rows} observações, {companies} companhias."
+  },
+  "allowed_columns": {
+    "scope_policy_version": "v16.2: política de escopo v16.2 (scope_policy_v16_2.json, 7 entradas estendidas aos fluxos e 1 nova)",
+    "scope_policy_sha256": "v16.2: política de escopo v16.2 (scope_policy_v16_2.json, 7 entradas estendidas aos fluxos e 1 nova)"
+  },
+  "renamed_keys": [],
+  "csv_outputs": {
+    "parquet_only": [
+      "painel_reapresentado"
+    ]
+  },
+  "quality_gate": {
+    "accounts": "../../v16_20261028/current_candidate_accounts_v16.parquet",
+    "controls": "../../v16_20261028/account_controls_reviewed_v11.parquet",
+    "require_ok": [
+      "chaves_painel",
+      "dicionario_painel",
+      "escala_suspeita"
+    ],
+    "scale_explanations": "../../v16_20261028/escala/explicacao_escala_suspeita_v16.csv"
+  },
+  "allowed_new_keys": []
+}

@@ -1,0 +1,1 @@
+{"principal": "examples/prepare_didactic_panel_v16_2.json", "insumos_trocados": 8, "mantidos_da_v16": {"comparability_alerts": "../data/audits/didatico_v16_20261028/alertas_comparabilidade_v16.csv", "value_corrections": "../data/audits/didatico_v16_20261028/correcoes_valor_v16.csv"}}

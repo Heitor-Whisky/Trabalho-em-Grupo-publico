@@ -1,0 +1,30 @@
+{
+  "output": "C:\\motor_execucoes\\v16_2_20261030\\icpc09\\regeneracao",
+  "selection": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\round19\\selecao_v16.parquet",
+  "documents": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v16_20261028\\documents_v16.parquet",
+  "stages": [
+    {
+      "name": "individual",
+      "engine": "basic",
+      "config": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v16_20261028\\individual_config_icpc09_v16.json",
+      "accounts": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v16_20261028\\basic_candidate_accounts_v16.parquet"
+    }
+  ],
+  "integration": {
+    "current": "individual",
+    "additional": {},
+    "company_partitions_input": true,
+    "workers": 2
+  },
+  "comparability_policy": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v15_20261024\\policy_B_v15.json",
+  "workers": 2,
+  "scope_policy": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v16_2_20261030\\scope_policy_v16_2.json",
+  "deferred_knowledge": {
+    "enabled": true,
+    "lookback_quarters": 9,
+    "max_candidates": 4,
+    "same_reference_documents": true,
+    "replaced_windows_all_rows": true
+  },
+  "observation_start": "2011-01-01"
+}

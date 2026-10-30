@@ -1,0 +1,355 @@
+# Executar a partir da pasta desta entrega (base v16.2: a v16.1 com mais 7 entradas de equivalência individual estendidas aos
+# fluxos e uma nova, Raia 1T16; marca new_v16); não estima regressão. Período principal: desde 2012 (smpl ano_2011 == 0 --restrict, abaixo).
+open "base_gretl.csv" --quiet
+scalar input_rows = $nobs
+# v15.2: calendário civil. calendario_gretl.csv traz uma linha vazia (só firm_id e time_id) para cada trimestre do calendário de
+# formação sem observação (2011T4 = 8047). Com ela, setobs cria o período: defasagens e diferenças respeitam a distância civil e a
+# posição fica NA, como as demais lacunas estruturais da grade (nunca zero). input_rows acima conta só as observações da base.
+# Recorte contínuo desde 2012 (período principal proposto; cenário sem_formacoes_2011): smpl ano_2011 == 0 --restrict
+append "calendario_gretl.csv"
+setobs firm_id time_id --panel-vars
+# v15.2: conferência do calendário e contagens das marcas novas.
+scalar cal_periods = $pd
+scalar cal_units = $nobs / $pd
+series cal_t = $obsminor
+scalar cal_misaligned = sum(!missing(time_id) && (time_id - 8045 + 1 != cal_t))
+series cal_lag_time = time_id(-1)
+scalar cal_step_not_one = sum(!missing(time_id) && !missing(cal_lag_time) && (time_id - cal_lag_time != 1))
+series cal_lag_roa = roa_w(-1)
+series cal_diff_roa = diff(roa_w)
+scalar cal_lag_pairs = sum(!missing(roa_w) && !missing(cal_lag_roa))
+scalar cal_diff_pairs = sum(!missing(cal_diff_roa))
+scalar cal_lag_across_gap = sum(time_id == 8048 && !missing(cal_lag_roa))
+scalar cal_zero_in_empty = sum(missing(time_id) && !missing(roa_w))
+scalar year_2011_rows = sum(ano_2011)
+scalar known_revision_rows = sum(rev_conhecida)
+printf "V152_PERIODS=%.0f\nV152_UNITS=%.0f\nV152_MISALIGNED=%.0f\nV152_STEP_NOT_ONE=%.0f\nV152_LAG_PAIRS=%.0f\nV152_DIFF_PAIRS=%.0f\nV152_LAG_ACROSS_GAP=%.0f\nV152_VALUES_IN_EMPTY=%.0f\nV152_YEAR_2011_ROWS=%.0f\nV152_KNOWN_REVISION_ROWS=%.0f\n", cal_periods, cal_units, cal_misaligned, cal_step_not_one, cal_lag_pairs, cal_diff_pairs, cal_lag_across_gap, cal_zero_in_empty, year_2011_rows, known_revision_rows
+# v15.3: escala do valor de mercado. Variação de ln_me entre trimestres civis vizinhos além do retorno da janela entre eles; acima de
+# ln 30 (cerca de 30 vezes), só variação de capital documentada, não quantidade de ações em milhares (a v15.2 tinha 7 desses erros).
+series v153_mv_resid = ln_me - ln_me(-1) - log(1 + ret3m_pct(-1) / 100)
+scalar v153_mv_jumps = sum(!missing(v153_mv_resid) && abs(v153_mv_resid) > log(30))
+scalar v153_cap_fixed = sum(cap_fixed)
+printf "V153_MV_JUMPS_30X=%.0f\nV153_CAP_FIXED_ROWS=%.0f\n", v153_mv_jumps, v153_cap_fixed
+scalar usable = sum(!missing(ret3m_w))
+scalar common = sum(complete_expanded)
+series b3 = (price_source == "b3_cotahist_total_return")
+scalar b3_rows = sum(b3)
+scalar b3_common = sum(b3 && complete_expanded)
+scalar vol_diff = sum(vol_differs)
+scalar recovered_rows = sum(recovered)
+scalar new_rows = sum(new_v11)
+scalar new_v11_2_rows = sum(new_v11_2)
+scalar alert_rows = sum(window_alert)
+scalar comp_rows = sum(comp_break)
+scalar small_base_rows = sum(growth_small_base)
+scalar corrected_rows = sum(!missing(ret3m_corr))
+# v11.1: marcas das hipóteses contábeis declaradas e originais não admissíveis (NA no Gretl).
+scalar presumed_rows = sum(individual_presumido)
+scalar documented_rows = sum(individual_documentado)
+scalar accepted_ttm_rows = sum(ttm_trimestres_aceitos)
+# v11.2: continuidade contábil entre documentos sem ponte (hipótese de toda série TTM; só sensibilidade) e janela após o cancelamento do registro.
+scalar continuity_rows = sum(continuidade_sem_ponte)
+scalar after_cancel_rows = sum(janela_apos_cancel)
+scalar cfo_original_rows = sum(!missing(cfo_assets_pct))
+scalar turnover_original_rows = sum(!missing(turnover))
+printf "INPUT_ROWS=%.0f\nUSABLE_ROWS=%.0f\nCOMMON_SAMPLE_ROWS=%.0f\nB3_SOURCED_ROWS=%.0f\nB3_SOURCED_COMMON_ROWS=%.0f\nVOLUME_FIRST_DIFFERENT_ROWS=%.0f\nRECOVERED_ROWS=%.0f\nNEW_V11_ROWS=%.0f\nNEW_V11_2_ROWS=%.0f\nWINDOW_ALERT_ROWS=%.0f\nCOMPARABILITY_BREAK_ROWS=%.0f\nGROWTH_SMALL_BASE_ROWS=%.0f\nCORRECTED_RETURN_ROWS=%.0f\nPRESUMED_INDIVIDUAL_ROWS=%.0f\nDOCUMENTED_INDIVIDUAL_ROWS=%.0f\nACCEPTED_QUARTERS_TTM_ROWS=%.0f\nUNBRIDGED_CONTINUITY_ROWS=%.0f\nAFTER_REGISTRY_CANCELLATION_ROWS=%.0f\nCFO_ORIGINAL_ROWS=%.0f\nTURNOVER_ORIGINAL_ROWS=%.0f\nPANEL_ROWS=%.0f\n", input_rows, usable, common, b3_rows, b3_common, vol_diff, recovered_rows, new_rows, new_v11_2_rows, alert_rows, comp_rows, small_base_rows, corrected_rows, presumed_rows, documented_rows, accepted_ttm_rows, continuity_rows, after_cancel_rows, cfo_original_rows, turnover_original_rows, $nobs
+
+# v15.1: contagens das marcas da v15 (equivalência de escopo B3 e rolagem das pontas B2) e dos conjuntos.
+scalar b3_rows = sum(escopo_eq_b3)
+scalar entry_roll_rows = sum(entry_roll > 0)
+scalar exit_roll_rows = sum(exit_roll > 0)
+scalar basic_rows = sum(complete_basic)
+scalar market_rows = sum(complete_market)
+printf "V151_INPUT_ROWS=%.0f\nV151_BASIC_ROWS=%.0f\nV151_COMMON_ROWS=%.0f\nV151_MARKET_ROWS=%.0f\nV151_SCOPE_B3_ROWS=%.0f\nV151_ENTRY_ROLL_ROWS=%.0f\nV151_EXIT_ROLL_ROWS=%.0f\n", input_rows, basic_rows, common, market_rows, b3_rows, entry_roll_rows, exit_roll_rows
+# v11.4: marcas de qualidade. Não excluem linhas; cada uma tem o cenário sem_<marca> em sensibilidade.csv e em restricoes_gretl.inp.
+scalar scale_alert_rows = sum(scale_alert)
+scalar price_lt_1_rows = sum(price_lt_1)
+scalar low_volume_rows = sum(low_volume)
+scalar neg_equity_rows = sum(neg_equity)
+scalar asset_jump_rows = sum(asset_jump)
+scalar late_filing_rows = sum(late_filing)
+scalar neg_revenue_rows = sum(neg_revenue)
+scalar first_missing_rows = sum(first_missing)
+printf "SCALE_ALERT_ROWS=%.0f\nPRICE_BELOW_1_ROWS=%.0f\nLOW_VOLUME_ROWS=%.0f\nNEGATIVE_EQUITY_ROWS=%.0f\nASSET_JUMP_ROWS=%.0f\nLATE_FILING_ROWS=%.0f\nNEGATIVE_REVENUE_ROWS=%.0f\nFIRST_VERSION_MISSING_ROWS=%.0f\n", scale_alert_rows, price_lt_1_rows, low_volume_rows, neg_equity_rows, asset_jump_rows, late_filing_rows, neg_revenue_rows, first_missing_rows
+# v12: companhias novas, marcas das hipóteses e correções da v12 (uma por nome; cenário sem_<marca> em sensibilidade.csv), da Fictor,
+# da regra completa do E14 e do direito no preço mínimo; regressoras de mercado (opcionais: não tiram linhas da amostra principal).
+scalar new_v12_rows = sum(new_v12)
+scalar v12_escopo_operando_rows = sum(v12_escopo_operando)
+scalar v12_mills_rows = sum(v12_mills)
+scalar v12_controladores_rows = sum(v12_controladores)
+scalar v12_tolerancia_rows = sum(v12_tolerancia)
+scalar v12_rota_fiscal_rows = sum(v12_rota_fiscal)
+scalar v12_escala_rows = sum(v12_escala)
+scalar v12_cemig_rows = sum(v12_cemig)
+scalar v12_camil_rows = sum(v12_camil)
+scalar v12_datacao_e2_rows = sum(v12_datacao_e2)
+scalar deferred_tax_rev_rows = sum(deferred_tax_rev)
+scalar endpoint_no_trade_b3_rows = sum(endpoint_no_trade_b3)
+scalar right_floor_1pp_rows = sum(right_floor_1pp)
+scalar market_rows = sum(complete_market)
+scalar ln_me_rows = sum(!missing(ln_me))
+scalar mom_rows = sum(!missing(mom_w))
+scalar beta_rows = sum(!missing(beta_w))
+scalar ret_capm_rows = sum(!missing(ret_capm_w))
+scalar ret_ff3_rows = sum(!missing(ret_ff3_w))
+printf "NEW_V12_ROWS=%.0f\nV12_OPERAND_SCOPE_ROWS=%.0f\nV12_MILLS_ROWS=%.0f\nV12_OWNERS_ROWS=%.0f\nV12_TOLERANCE_ROWS=%.0f\nV12_FISCAL_ROUTE_ROWS=%.0f\nV12_SCALE_ROWS=%.0f\nV12_CEMIG_ROWS=%.0f\nV12_CAMIL_ROWS=%.0f\nV12_E2_DATING_ROWS=%.0f\nDEFERRED_TAX_REVERSED_ROWS=%.0f\nENDPOINT_NO_TRADE_B3_ROWS=%.0f\nRIGHT_AT_FLOOR_1PP_ROWS=%.0f\nMARKET_SET_ROWS=%.0f\nLN_ME_ROWS=%.0f\nMOMENTUM_ROWS=%.0f\nBETA_ROWS=%.0f\nRET_CAPM_ROWS=%.0f\nRET_FF3_ROWS=%.0f\n", new_v12_rows, v12_escopo_operando_rows, v12_mills_rows, v12_controladores_rows, v12_tolerancia_rows, v12_rota_fiscal_rows, v12_escala_rows, v12_cemig_rows, v12_camil_rows, v12_datacao_e2_rows, deferred_tax_rev_rows, endpoint_no_trade_b3_rows, right_floor_1pp_rows, market_rows, ln_me_rows, mom_rows, beta_rows, ret_capm_rows, ret_ff3_rows
+# v12.1: linhas na transição do IFRS 16 (regimes de arrendamento diferentes na demonstração e na de 12 meses antes) e linhas que só
+# completam a maturação com as formações da antecessora do D1 (Ambev antiga, IMC Holdings, AES Tietê SA).
+scalar ifrs16_rows = sum(ifrs16_transition)
+scalar matur_pred_rows = sum(matur_pred)
+printf "IFRS16_TRANSITION_ROWS=%.0f\nMATURITY_VIA_PREDECESSOR_ROWS=%.0f\n", ifrs16_rows, matur_pred_rows
+# v12.2: sinal de mercado ajustado pelas correções de eventos, capitalização com evento posterior ao documento da CVM e histórico
+# ex ante curto (menos de 8 formações anteriores elegíveis na data).
+scalar signal_adj_rows = sum(signal_adjusted)
+scalar cap_after_doc_rows = sum(cap_after_doc)
+scalar short_ex_ante_rows = sum(prior_eligible < 8)
+printf "SIGNAL_ADJUSTED_ROWS=%.0f\nCAP_AFTER_DOCUMENT_ROWS=%.0f\nPRIOR_ELIGIBLE_BELOW_8_ROWS=%.0f\n", signal_adj_rows, cap_after_doc_rows, short_ex_ante_rows
+# v12.3: valor das ON pela razão de direitos econômicos (Gol, Azul, Track & Field), quantidade corrigida por potência de 10 e
+# B/M nulo por patrimônio menor ou igual a zero (convenção de Fama-French).
+scalar cap_econ_rows = sum(cap_econ_rights)
+scalar cap_fixed_rows = sum(cap_fixed)
+scalar cap_restricted_rows = sum(cap_restricted)
+scalar event_no_alert_rows = sum(event_no_alert)
+scalar bm_missing_rows = sum(ok(ln_me) && missing(bm_w))  # valor de mercado sem B/M: patrimônio <= 0
+printf "CAP_ECONOMIC_RIGHTS_ROWS=%.0f\nCAP_FIXED_ROWS=%.0f\nLN_ME_WITHOUT_BM_ROWS=%.0f\n", cap_econ_rows, cap_fixed_rows, bm_missing_rows
+printf "CAP_RESTRICTED_ROWS=%.0f\nEVENT_NO_ALERT_ROWS=%.0f\n", cap_restricted_rows, event_no_alert_rows
+# v12.4: preço bruto abaixo de R$ 1 pela COTAHIST, pontas comprovadas pela B3 e meses do antecessor no beta.
+scalar raw_price_rows = sum(raw_price_lt_1)
+scalar b3_endpoint_rows = sum(entry_b3_trade || exit_b3_trade)
+scalar pred_beta_rows = sum(beta_months_pred > 0)
+printf "RAW_PRICE_BELOW_1_ROWS=%.0f\nB3_PROVEN_ENDPOINT_ROWS=%.0f\nPREDECESSOR_BETA_ROWS=%.0f\n", raw_price_rows, b3_endpoint_rows, pred_beta_rows
+# v14: marcas da avaliação dos gaps (não excluem linhas; cada uma tem o cenário em sensibilidade.csv).
+# liq_fallback: papel escolhido pelo nível flexível da liquidez (presença de 0,90 ou 6 meses de listagem; cenário liquidez_v13 sem elas);
+# short_listing: parte das anteriores com menos de um ano de listagem (sem_historico_curto); prior_assets_indiv: ativo médio com o saldo
+# individual do ano anterior (sem_ativo_anterior_individual); restricted_ctx: rota antes bloqueada por linha restrita do mesmo período
+# (sem_contexto_restrito_superado).
+scalar liq_fallback_rows = sum(liq_fallback)
+scalar short_listing_rows = sum(short_listing)
+scalar prior_assets_indiv_rows = sum(prior_assets_indiv)
+scalar restricted_ctx_rows = sum(restricted_ctx)
+printf "LIQUIDITY_FALLBACK_ROWS=%.0f\nSHORT_LISTING_ROWS=%.0f\nPRIOR_ASSETS_INDIVIDUAL_ROWS=%.0f\nRESTRICTED_CONTEXT_ROWS=%.0f\n", liq_fallback_rows, short_listing_rows, prior_assets_indiv_rows, restricted_ctx_rows
+smpl liq_fallback == 0 --restrict
+summary ret3m_w roa_w --simple
+smpl full
+smpl prior_assets_indiv == 0 --restrict
+summary ret3m_w roa_w --simple
+smpl full
+smpl restricted_ctx == 0 --restrict
+summary ret3m_w roa_w --simple
+smpl full
+# v14.1: valor de mercado pela unit (preço de cada ação = unit / ações por unit; Santos Brasil, Taesa, Alupar, Somos). Afeta ln_me e B/M;
+# na Alupar a convenção fica cerca de 10% abaixo do valor das classes. Cenários sem_capitalizacao_unit e sem_capitalizacao_unit_alupar.
+scalar cap_unit_rows = sum(cap_unit)
+scalar cap_unit_alupar_rows = sum(cap_unit_alupar)
+printf "CAP_UNIT_ROWS=%.0f\nCAP_UNIT_ALUPAR_ROWS=%.0f\n", cap_unit_rows, cap_unit_alupar_rows
+smpl cap_unit == 0 --restrict
+summary ln_me bm_w --simple
+smpl full
+# v15: valor de mercado com quantidade de ações de documento da CVM fora do acervo do FF3 (Azul 2018-03, DFP 72141, e 2026-03, atas
+# IPE 1003825/1019989). Afeta ln_me e B/M. Cenário sem_capitalizacao_quantidade_documental.
+scalar cap_qtd_doc_rows = sum(cap_qtd_doc)
+printf "CAP_DOCUMENTED_QUANTITY_ROWS=%.0f\n", cap_qtd_doc_rows
+# Modelo básico e ampliado; a amostra comum aos dois é complete_expanded == 1.
+summary ret3m_w roa_w eq_assets_w ln_assets --simple
+summary cfo_assets_w growth_w debt_assets_w cash_assets_w turnover_w --simple
+# v12: regressoras de mercado (conjunto mercado = ampliado + estas; amostra complete_market == 1) e retornos ajustados por CAPM e FF3
+# (nulos sem beta ou com a janela depois de 03/07/2026, fim dos fatores do NEFIN).
+summary ln_me bm_w mom_w beta_w --simple
+summary ret_capm_w ret_ff3_w --simple
+# Alternativas: excesso ao Ibovespa e ao CDI, winsorização 2,5/97,5 e papel mais negociado.
+summary exc3m_w exccdi3m_w cdi3m_pct ibov3m_pct ret3m_w25 ret3m_vol_w --simple
+# Os indicadores winsorizados só existem nos valores admissíveis (<variável>_ok == 1). Na v11.1 os originais não admissíveis
+# também ficam ausentes no Gretl (base_principal os guarda com a marca).
+summary roa_pct_ok eq_assets_pct_ok cfo_assets_pct_ok growth_pct_ok debt_assets_pct_ok cash_assets_pct_ok turnover_ok --simple
+# Sensibilidade: sem os retornos da série B3 (papéis sem série no Yahoo).
+smpl b3 == 0 --restrict
+summary ret3m_w --simple
+smpl full
+# Sensibilidade: sem as companhias recuperadas na round14.
+smpl recovered == 0 --restrict
+summary ret3m_w --simple
+smpl full
+# Sensibilidade: sem as companhias novas da v11 (round15) e sem a companhia nova da v11.2 (Smiles S.A., CVM 023140).
+smpl new_v11 == 0 --restrict
+summary ret3m_w --simple
+smpl full
+smpl new_v11_2 == 0 --restrict
+summary ret3m_w --simple
+smpl full
+# Sensibilidade: sem as janelas com alerta de fonte, de provento ou de situação especial.
+smpl window_alert == 0 --restrict
+summary ret3m_w --simple
+smpl full
+# Sensibilidade: sem os indicadores com quebra de comparabilidade por evento societário (curadoria parcial; ver o LEIA_ME).
+# Os filtros smpl ... --restrict só retiram as linhas marcadas. A base principal da v14 não tem regra de maturação (o cenário
+# com_maturacao_4 de sensibilidade.csv a refaz). Para reproduzir um cenário use sensibilidade.csv.
+smpl comp_break == 0 --restrict
+summary roa_w growth_w --simple
+smpl full
+# Sensibilidade: sem a janela da GOL de 30/06/2025 e sem as subscrições reconstruídas com tique acima de 1 pp (E10 e E17c).
+smpl janela_reorganizacao_gol == 0 && subscricao_banda_maior_1pp == 0 --restrict
+summary ret3m_w --simple
+smpl full
+# Sensibilidade: sem o crescimento da receita sobre base pequena do ano anterior.
+smpl growth_small_base == 0 --restrict
+summary growth_w --simple
+smpl full
+# v11.1, hipóteses contábeis declaradas: sem o individual presumido e sem o TTM de trimestres aceitos de cortes diferentes.
+smpl individual_presumido == 0 --restrict
+summary ret3m_w roa_w --simple
+smpl full
+smpl ttm_trimestres_aceitos == 0 --restrict
+summary ret3m_w roa_w --simple
+smpl full
+# v11.2: sem a hipótese de continuidade contábil entre documentos sem ponte (reduz muito a amostra e muda a composição; não a anula)
+# v11.3: a janela da Smiles S.A. de 30/06/2017 começa depois da incorporação (01/07/2017) e não está nesta base (identidade do
+# emissor; AFTER_REGISTRY_CANCELLATION_ROWS = 0). A sensibilidade com continuidade econômica está em sensibilidade.csv
+# (com_continuidade_economica_smiles: 9.212 linhas) e a linha está na base v11.2.
+smpl continuidade_sem_ponte == 0 --restrict
+summary ret3m_w roa_w --simple
+smpl full
+# Sensibilidade: mínimo de 20 e de 16 linhas por companhia (contagem ex post). n_firm_main conta na amostra principal;
+# n_firm_common conta dentro da amostra comum (complete_expanded == 1). São duas contagens, com amostras diferentes:
+# na comum, 'principal' recorta a comum das companhias com o mínimo na principal e 'comum' exige o mínimo dentro da própria comum.
+smpl n_firm_main >= 20 --restrict
+summary ret3m_w --simple
+smpl full
+smpl n_firm_main >= 16 --restrict
+summary ret3m_w --simple
+smpl full
+smpl complete_expanded == 1 && n_firm_main >= 20 --restrict
+summary ret3m_w --simple
+smpl full
+smpl complete_expanded == 1 && n_firm_common >= 20 --restrict
+summary ret3m_w --simple
+smpl full
+# v11.4: sem cada marca de qualidade (como acima, o smpl não refaz a maturação; os cenários de sensibilidade.csv refazem).
+# Sem: papel de centavos (fechamento bruto de entrada abaixo de R$ 1).
+smpl price_lt_1 == 0 --restrict
+summary ret3m_w roa_w --simple
+smpl full
+# Sem: volume médio diário abaixo de R$ 100 mil.
+smpl low_volume == 0 --restrict
+summary ret3m_w roa_w --simple
+smpl full
+# Sem: patrimônio líquido negativo.
+smpl neg_equity == 0 --restrict
+summary ret3m_w roa_w --simple
+smpl full
+# Sem: ativo mais de 3 vezes maior ou menor que o do ano anterior sem evento societário documentado.
+smpl asset_jump == 0 --restrict
+summary ret3m_w roa_w --simple
+smpl full
+# Sem: demonstração nova com mais de 180 dias entre a referência e a formação.
+smpl late_filing == 0 --restrict
+summary ret3m_w roa_w --simple
+smpl full
+# Sem: receita dos últimos 12 meses negativa.
+smpl neg_revenue == 0 --restrict
+summary ret3m_w roa_w --simple
+smpl full
+# Sem: primeira versão do documento ausente nos dados abertos.
+smpl first_missing == 0 --restrict
+summary ret3m_w roa_w --simple
+smpl full
+# v12: sem as companhias novas e sem cada marca da v12 (o smpl não refaz a maturação; os cenários de sensibilidade.csv refazem).
+smpl new_v12 == 0 --restrict
+summary ret3m_w roa_w --simple
+smpl full
+# Sem: escopo por operando (individual equivalente do mesmo documento).
+smpl v12_escopo_operando == 0 --restrict
+summary ret3m_w roa_w --simple
+smpl full
+# Sem: Mills 2T11 pelo individual (consistência da série).
+smpl v12_mills == 0 --restrict
+summary ret3m_w roa_w --simple
+smpl full
+# Sem: lucro dos controladores igual ao total, sem não controladores provado.
+smpl v12_controladores == 0 --restrict
+summary ret3m_w roa_w --simple
+smpl full
+# Sem: rotas aceitas com diferença imaterial de até 0,5%.
+smpl v12_tolerancia == 0 --restrict
+summary ret3m_w roa_w --simple
+smpl full
+# Sem: rota TTM de exercício que termina em março.
+smpl v12_rota_fiscal == 0 --restrict
+summary ret3m_w roa_w --simple
+smpl full
+# Sem: correção de escala documental.
+smpl v12_escala == 0 --restrict
+summary ret3m_w roa_w --simple
+smpl full
+# Sem: regras documentais da Cemig de 2020.
+smpl v12_cemig == 0 --restrict
+summary ret3m_w roa_w --simple
+smpl full
+# Sem: data de referência da Camil corrigida.
+smpl v12_camil == 0 --restrict
+summary ret3m_w roa_w --simple
+smpl full
+# Sem: documentos redatados pelo recebimento correto.
+smpl v12_datacao_e2 == 0 --restrict
+summary ret3m_w roa_w --simple
+smpl full
+# Sem: lucro com IR/CS diferido revertido na DFP seguinte (Fictor).
+smpl deferred_tax_rev == 0 --restrict
+summary ret3m_w roa_w --simple
+smpl full
+# Sem: ponta da janela sem negócio na COTAHIST (regra completa do E14).
+smpl endpoint_no_trade_b3 == 0 --restrict
+summary ret3m_w roa_w --simple
+smpl full
+# Sem: subscrição com o direito no preço mínimo e banda até 1 pp.
+smpl right_floor_1pp == 0 --restrict
+summary ret3m_w roa_w --simple
+smpl full
+# v12.1: sem a transição do IFRS 16 (cenário sem_transicao_ifrs16).
+smpl ifrs16_transition == 0 --restrict
+summary ret3m_w roa_w --simple
+smpl full
+# v12.4: sem papéis de centavos pelo fechamento bruto da COTAHIST (cenário sem_preco_bruto_abaixo_1).
+smpl raw_price_lt_1 == 0 --restrict
+summary ret3m_w roa_w --simple
+smpl full
+# v12.3: sem as linhas com o valor das ON pela razão de direitos econômicos (cenário sem_direitos_economicos).
+smpl cap_econ_rights == 0 --restrict
+summary ret3m_w roa_w --simple
+smpl full
+# v12.3: sem as linhas com quantidade de ações corrigida (cenário sem_capitalizacao_corrigida).
+smpl cap_fixed == 0 --restrict
+summary ret3m_w roa_w --simple
+smpl full
+# v12.3: sem as linhas com evento societário sem alerta de comparabilidade (cenário sem_evento_societario_sem_alerta).
+smpl event_no_alert == 0 --restrict
+summary ret3m_w roa_w --simple
+smpl full
+# v12.2: sem as linhas com sinal de mercado ajustado (cenário sem_sinal_mercado_ajustado).
+smpl signal_adjusted == 0 --restrict
+summary ret3m_w roa_w --simple
+smpl full
+# v12.2: sem as linhas com capitalização posterior ao documento da CVM (cenário sem_capitalizacao_pos_documento).
+smpl cap_after_doc == 0 --restrict
+summary ret3m_w roa_w --simple
+smpl full
+# v12.2: histórico ex ante de pelo menos 8 formações anteriores elegíveis (conhecido na formação).
+smpl prior_eligible >= 8 --restrict
+summary ret3m_w roa_w --simple
+smpl full
+# v12.1: sem as linhas que só amadurecem pela antecessora do D1 (cenário sem_maturacao_antecessora).
+smpl matur_pred == 0 --restrict
+summary ret3m_w roa_w --simple
+smpl full
+# v12: a janela da Azul de 30/09/2025 (suspensa pelo E09) entra só no cenário incluir_azul_20250930, com o retorno só de preço de
+# -92,623%, em cenarios_linhas_adicionais.csv (como as outras linhas adicionais).
+# v11.4: macro_fca é o macrossetor do FCA vigente na data de formação (macro_sector é o do cadastro atual). Para efeitos de
+# setor só com a informação da data, use macro_fca no lugar de macro_sector.
+# v11.4: os cenários que acrescentam linhas (deslistagem a -30% e -100%; limites inferior e superior das subscrições suspensas do
+# E10) estão em cenarios_linhas_adicionais.csv, fora de base_gretl.csv, com os nomes de base_principal (o nome no Gretl de cada
+# coluna está em dicionario.csv, gretl_name). O retorno dessas linhas é a hipótese do cenário, sem winsorização; as regressoras
+# estão winsorizadas com os limites desta base. Para estimar um cenário, renomeie as colunas e junte as linhas às desta base.
+# Estimação por janela expansiva: na data t, use só linhas com ret_known_date <= data de formação de t
+# (prev_window_known == 0 marca as datas em que a janela anterior ainda não terminou).
+# Avaliação preditiva (estimar.py): o mínimo de observações histórico define quais companhias têm previsão avaliada (linhas de teste);
+# o treino e os coeficientes usam todo o treino elegível, sem o mesmo corte. A versão que também restringe o treino está em
+# comparacao_mesma_amostra.csv (minimo_historico = treino_e_teste).

@@ -1,0 +1,80 @@
+{
+  "contract": "gap-diagnostics-v1",
+  "created_at": "2026-10-30T07:16:02.389580+00:00",
+  "config": {
+    "partitions": "C:\\motor_execucoes\\v16_2_20261030\\restated\\reintegrado\\partitions",
+    "documents": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v16_20261028\\documents_v16_reapresentado.parquet",
+    "predecessors": [
+      {
+        "company_id": "BR_CVM_023264",
+        "predecessor": "BR_CVM_018112"
+      },
+      {
+        "company_id": "BR_CVM_023574",
+        "predecessor": "BR_CVM_022438"
+      },
+      {
+        "company_id": "BR_CVM_018970",
+        "predecessor": "BR_CVM_018350"
+      }
+    ]
+  },
+  "code_sha256": "a7ee28f3ea735e4342fd115f4cc0826c22a7654cd5b7556cf5f8390f505299d3",
+  "causes": [
+    "source_refiled_after_cutoff",
+    "source_first_filed_after_cutoff",
+    "source_window_never_published",
+    "source_filed_under_predecessor",
+    "source_document_absent",
+    "source_value_null_or_conflict",
+    "documentary_restriction_reviewed",
+    "account_identity_divergence",
+    "account_label_not_verified",
+    "scope_transition_blocked",
+    "basis_operand_restated",
+    "basis_restatement_unbridged",
+    "basis_context_unwaived",
+    "basis_incompatible_overlap",
+    "route_disagreement",
+    "dimension_or_scale_mismatch",
+    "non_calendar_fiscal_period",
+    "ambiguous_original_documents",
+    "external_break_crossed",
+    "indicator_scope_unresolved",
+    "ratio_undefined_nonpositive_denominator",
+    "unmapped"
+  ],
+  "imputation": false,
+  "files": {
+    "celulas.parquet": {
+      "sha256": "4dfbefaaf1ca123d50370d45550eacb595156ebc6da9f5182d192eb9b66222c6",
+      "rows": 377154
+    },
+    "operandos.parquet": {
+      "sha256": "5f845f108d0d040968fffe6a242814ddd314e25c75734f59bd5560de39908175",
+      "rows": 166910
+    },
+    "taxonomia.parquet": {
+      "sha256": "61f6c45f1b2bf63cd8ca7f26632a71310bc71998e6072fd2fa83d055cef7c2d8",
+      "rows": 1431
+    },
+    "taxonomia.csv": {
+      "sha256": "1084f5232d9fed3dbdeed76a0b43c684777c2fc0832a54ec6cdde9454b7ada0d",
+      "rows": 1431
+    },
+    "sinalizacao_painel.parquet": {
+      "sha256": "8b3a3d50078ef6ee59697397e4afff1b4ac241f2bc106c543af4e4136bec5773",
+      "rows": 20953
+    },
+    "resumo.parquet": {
+      "sha256": "851a689ad4c1f30e2d8327e489f7077f33a85081e1ca3ba1877c14c7bee938b6",
+      "rows": 82
+    },
+    "resumo.csv": {
+      "sha256": "595eacd8ca9f7cb59a2ea1699c4338de410297ac52b2ca37b00556d7a595bd32",
+      "rows": 82
+    }
+  },
+  "internal_gaps": 36953,
+  "internal_unmapped": 0
+}

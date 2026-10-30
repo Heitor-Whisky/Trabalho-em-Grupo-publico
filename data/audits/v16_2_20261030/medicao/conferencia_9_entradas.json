@@ -1,0 +1,167 @@
+{
+ "celulas": 34800,
+ "celulas_v161": 34800,
+ "mudaram": 51,
+ "por_sentido": {
+  "na_para_valor": 49,
+  "so_situacao": 2
+ },
+ "por_companhia_referencia": [
+  {
+   "company_id": "BR_CVM_005258",
+   "reference_date": "2016-09-30",
+   "sentido": "na_para_valor",
+   "variable": [
+    "capex",
+    "capex_extended_ttm",
+    "capex_ttm",
+    "cfo_assets_ttm",
+    "cfo_ttm",
+    "cfo_ytd_same_doc_prior_year",
+    "cfo_ytd_yoy_same_doc",
+    "dda_dva_ttm",
+    "discontinued_profit_ttm",
+    "ebit_ytd_same_doc_prior_year",
+    "ebit_ytd_yoy_same_doc",
+    "fcf",
+    "fcf_ttm",
+    "net_income_total_ytd_same_doc_prior_year",
+    "net_income_total_ytd_yoy_same_doc",
+    "revenue_ytd_same_doc_prior_year",
+    "revenue_ytd_yoy_same_doc",
+    "round7__cfo_ttm"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "reference_date": "2016-09-30",
+   "sentido": "so_situacao",
+   "variable": [
+    "dda_estimated_ttm",
+    "dda_income_ttm"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_005258",
+   "reference_date": "2017-09-30",
+   "sentido": "na_para_valor",
+   "variable": [
+    "cfo_ttm_prior_year_at_current_cutoff",
+    "cfo_ttm_yoy",
+    "cfo_ttm_yoy_panel"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_022691",
+   "reference_date": "2017-06-30",
+   "sentido": "na_para_valor",
+   "variable": [
+    "cfo_ytd_same_doc_prior_year",
+    "cfo_ytd_yoy_same_doc"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_022691",
+   "reference_date": "2017-09-30",
+   "sentido": "na_para_valor",
+   "variable": [
+    "cfo_ytd_same_doc_prior_year",
+    "cfo_ytd_yoy_same_doc"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_022691",
+   "reference_date": "2017-12-31",
+   "sentido": "na_para_valor",
+   "variable": [
+    "cfo_ttm_prior_year_at_current_cutoff",
+    "cfo_ttm_yoy",
+    "cfo_ytd_same_doc_prior_year",
+    "cfo_ytd_yoy_same_doc"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_022691",
+   "reference_date": "2018-06-30",
+   "sentido": "na_para_valor",
+   "variable": [
+    "cfo_ttm_prior_year_at_current_cutoff",
+    "cfo_ttm_yoy"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_022691",
+   "reference_date": "2018-09-30",
+   "sentido": "na_para_valor",
+   "variable": [
+    "cfo_ttm_prior_year_at_current_cutoff",
+    "cfo_ttm_yoy"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_024929",
+   "reference_date": "2022-12-31",
+   "sentido": "na_para_valor",
+   "variable": [
+    "cfo_ttm_prior_year_at_current_cutoff",
+    "cfo_ttm_yoy",
+    "cfo_ytd_same_doc_prior_year",
+    "cfo_ytd_yoy_same_doc"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_024929",
+   "reference_date": "2023-03-31",
+   "sentido": "na_para_valor",
+   "variable": [
+    "cfo_ttm_prior_year_at_current_cutoff",
+    "cfo_ttm_yoy"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_025372",
+   "reference_date": "2019-12-31",
+   "sentido": "na_para_valor",
+   "variable": [
+    "cfo_ttm_prior_year_at_current_cutoff"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_025500",
+   "reference_date": "2020-12-31",
+   "sentido": "na_para_valor",
+   "variable": [
+    "cfo_ttm_prior_year_at_current_cutoff",
+    "cfo_ttm_yoy",
+    "cfo_ytd_same_doc_prior_year",
+    "cfo_ytd_yoy_same_doc"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_025704",
+   "reference_date": "2022-12-31",
+   "sentido": "na_para_valor",
+   "variable": [
+    "cfo_ttm_prior_year_at_current_cutoff",
+    "cfo_ytd_same_doc_prior_year"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_025704",
+   "reference_date": "2023-06-30",
+   "sentido": "na_para_valor",
+   "variable": [
+    "cfo_ttm_prior_year_at_current_cutoff"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_025704",
+   "reference_date": "2023-09-30",
+   "sentido": "na_para_valor",
+   "variable": [
+    "cfo_ttm_prior_year_at_current_cutoff",
+    "cfo_ttm_yoy"
+   ]
+  }
+ ]
+}

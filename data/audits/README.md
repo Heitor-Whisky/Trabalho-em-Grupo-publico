@@ -2,7 +2,16 @@
 
 Cada pasta registra uma etapa de uma versão: configurações, rodadas, travas e decisões. Painel contábil, formação e base didática têm o mesmo número de versão. Os caminhos canônicos da entrega estão no [catálogo](../../ENTREGA_FINAL/catalogo.json).
 
-## Entrega vigente: painel, formação e base v16.1
+## Entrega vigente: painel, formação e base v16.2
+
+| Pasta | Conteúdo |
+|---|---|
+| `v16_2_20261030` | Painel contábil v16.2: a política de escopo v16.2 (mais 7 entradas antigas de equivalência individual estendidas da DRE aos fluxos e a entrada nova da Raia Drogasil 1T16), a medição, a conferência do ano comparativo, o piloto, a rodada completa (`rodar_v16_2.sh`), a cadeia em sh (`cadeia_v16_2.sh`), a cópia conferida, o comparador v16.2 × v16.1 e o release. [LEIA_ME](v16_2_20261030/LEIA_ME.md) |
+| `formacao_v16_2_20261030` | Formação v16.2: a da v16.1 sobre o painel v16.2, as variantes de limiar e a trava contra a v16.1. [LEIA_ME](formacao_v16_2_20261030/LEIA_ME.md) |
+| `didatico_v16_2_20261030` | Base v16.2: invólucros dos scripts da v16 (metadados, revisões, marcas, regra B3, configuração, trava contra a v16.1, Gretl, comparação de resultados, planilha, selo) e a cadeia inteira (`cadeia_v16_2.json`). [LEIA_ME](didatico_v16_2_20261030/LEIA_ME.md) |
+| `estimacao_v16_2_20261030` | Estimação da base v16.2 pelo módulo `marketdata/estimation`. [LEIA_ME](estimacao_v16_2_20261030/LEIA_ME.md) |
+
+### Painel, formação e base v16.1 (preservados)
 
 | Pasta | Conteúdo |
 |---|---|

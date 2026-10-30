@@ -2,6 +2,10 @@
 
 ## Preservados
 
+- Base v16.1: 11.762 observações de 352 companhias (ampliado 11.498, mercado 9.508), sobre o painel v16.1 e a formação v16.1. Foi substituída pela v16.2 em 30/10/2026, sem nenhum arquivo editado. A trava e a comparação de resultados da v16.2 comparam contra ela.
+  - O que a v16.2 muda: mais 7 entradas antigas de equivalência individual (ano comparativo só individual) passam a cobrir também os fluxos da mesma janela, e o ITR 1T16 da Raia Drogasil ganha uma entrada nova. As formações de 30/06/2016 e 31/12/2016 da Raia Drogasil voltam ao ampliado e ao mercado.
+  - [Base](../../data/exports/mestrado_didatico_v16_1_20261029/LEIA_ME_BASE_DIDATICA_V16_1.md), estimação em [estimacao_v16_1](../../data/audits/estimacao_v16_1_20261029/LEIA_ME.md), formação em [formacao_v16_1](../../data/audits/formacao_v16_1_20261029/LEIA_ME.md) e Excel `BASE_ESTUDO_MESTRADO_v16_1.xlsx`.
+- Painel contábil v16.1: 19.229 observações de 429 companhias. Foi substituído pelo v16.2 em 30/10/2026, sem nenhum arquivo editado. O comparador da v16.2 compara contra ele, célula a célula. Parquet em `data/exports/v16_1_20261029`, Excel `PAINEL_FUNDAMENTOS_MESTRADO_v16_1.xlsx` (fora do git) e rodada em [v16_1_20261029](../../data/audits/v16_1_20261029/LEIA_ME.md).
 - Base v16: 11.762 observações de 352 companhias (ampliado 11.495, mercado 9.505), sobre o painel v16 e a formação v16. Foi substituída pela v16.1 em 29/10/2026, sem nenhum arquivo editado. A trava e a comparação de resultados da v16.1 comparam contra ela.
   - O que a v16.1 muda: 12 entradas antigas de equivalência individual (primeira consolidação, acumulado corrente igual nos dois escopos) passam a cobrir também os fluxos da mesma janela, que o bloco mecânico dos comparativos zerados da v16 tornava NA. Sabesp 2024-06 e 2024-09 e TIM 2023-06 voltam ao ampliado e ao mercado.
   - [Base](../../data/exports/mestrado_didatico_v16_20261028/LEIA_ME_BASE_DIDATICA_V16.md), estimação em [estimacao_v16](../../data/audits/estimacao_v16_20261028/LEIA_ME.md), formação em [formacao_v16](../../data/audits/formacao_v16_20261028/LEIA_ME.md) e Excel `BASE_ESTUDO_MESTRADO_v16.xlsx`.

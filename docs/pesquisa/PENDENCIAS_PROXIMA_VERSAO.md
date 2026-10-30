@@ -1,8 +1,21 @@
 # Pendências e decisões abertas
 
-Lista vigente do que falta depois da v16.1, entregue em 29/10/2026 (painel contábil v16.1, com 12 entradas de equivalência
-individual estendidas aos fluxos; formação, base e estimação refeitas). Cada item sai daqui quando é resolvido; o registro do que foi
-feito fica nos commits e nos LEIA_ME das entregas. A entrega vigente é a [v16.1](../../ENTREGA_FINAL/ATUAL/LEIA_ME.md).
+Lista vigente do que falta depois da v16.2, entregue em 30/10/2026 (painel contábil v16.2, com mais 7 entradas de equivalência
+individual estendidas aos fluxos e a entrada nova da Raia Drogasil 1T16; formação, base e estimação refeitas). Cada item sai daqui
+quando é resolvido; o registro do que foi feito fica nos commits e nos LEIA_ME das entregas. A entrega vigente é a
+[v16.2](../../ENTREGA_FINAL/ATUAL/LEIA_ME.md).
+
+## 0h. Feito na v16.2 (30/10/2026)
+
+- **Decisão do pesquisador (30/10/2026):** das 9 entradas antigas restritas à DRE que a v16.1 não estendeu, as 7 cujo ano comparativo
+  só tem documentos individuais passam a cobrir os fluxos (Raia 2, Locamerica 3, Bemobi e Boa Safra), e o ITR 1T16 da Raia ganha uma
+  entrada nova. Critério e evidência em `data/audits/v16_2_20261030`.
+- **Revisão fechada para as outras 2:** TIM DFP 2022 (os ITR de 2021 publicam os dois escopos e as subcontas do DFC diferem; o 4T21
+  não é conferível) e Sendas DFP 2019 (sem documento de 2018 no acervo). O NA fica como ausência justificada.
+- **Rodada contábil inteira refeita.** Contra a v16.1, 98 células do PIT (71 de NA para valor e 27 de arredondamento na Raia) e 74 do
+  reapresentado mudam, em 4 companhias, todas com a causa `escopo_estendido_v16_2`; nenhuma observação entra ou sai.
+- **Base:** as mesmas 11.762 linhas. Raia Drogasil 2016-06 e 2016-12 voltam ao ampliado (11.500) e ao mercado (9.510).
+- **Do plano v16, fica só a Fase 6** (calendário, §4).
 
 ## 0g. Feito na v16.1 (29/10/2026)
 
@@ -203,18 +216,19 @@ Executados na v16 (29/10/2026), cada um atrás de chave nova ou como dado curado
 - data do ITR da Eletropar: fica como está, pela regra de não deslocar datas.
 
 **Abertos:**
-- **Entradas antigas de equivalência restritas à DRE que a v16.1 não estendeu (revisão).** Das 21 entradas antigas que cobrem só a
-  DRE, 12 foram estendidas aos fluxos na v16.1 (§0g). As outras 9 têm o acumulado corrente diferente nos dois escopos e não seguem o
-  critério da decisão 1: Raia 2016 (2), Locamerica 2017 (3), TIM DFP 2022, Sendas DFP 2019, Bemobi DFP 2020 e Boa Safra DFP 2022.
-  Nelas, o bloco mecânico deixa NA o fluxo de caixa que usava o comparativo zerado. Estender alguma exige ler o PDF e mostrar que a
-  diferença dos escopos não afeta o comparativo; senão o NA fica como ausência justificada.
+- **Locamerica 2T17 e 3T17 (formações de 30/09/2017 e 31/12/2017):** o FCO TTM segue NA e as linhas ficam fora do ampliado e do mercado.
+  A causa é `scope_transition_blocked` no acumulado do ano anterior, com a DFP 2016 só individual; é outro mecanismo, que as entradas
+  estendidas na v16.2 não alcançam. O 1T18 tem a mesma causa no painel. Recuperar exige outra análise.
+- **Frase antiga nas orientações do painel:** o item "Uma única base" de `orientacoes.json` e da aba do Excel do painel ainda cita
+  277 companhias e 14.106 observações, herança de versões anteriores (o painel tem 429 e 19.229). Corrigir no próximo release; os
+  releases preservados ficam como estão.
 - **Raia Drogasil 2012 e Mater Dei 2T22 (fora do básico desde a v16):** não são recuperáveis. O acumulado corrente consolidado é muito
   diferente do individual (o da Raia é cerca do dobro, depois da fusão com a Drogasil). O NA é o valor certo.
 - Formação reproduzível byte a byte (opcional). As regressões da formação variam no último dígito entre rodadas: até 1e-12, com o
   mesmo código, por causa da ordem de soma. Fixar a ordem permitiria selar a formação pelo sha256. A medição está em
   `data/audits/higiene_formacao_v16_20261028/`.
 
-**Dependem de calendário (Fase 6 do plano v16, na versão seguinte à v16.1):**
+**Dependem de calendário (Fase 6 do plano v16, na versão seguinte à v16.2):**
 - Fatores do NEFIN para as janelas com saída depois de 08/09/2026: renovar a safra quando o NEFIN publicar. Em 28/10/2026, o arquivo
   publicado ainda era idêntico ao de 18/10/2026.
 - ITR do 3T26 (novembro de 2026): a formação de 30/09/2026 só tem retorno completo em janeiro de 2027.

@@ -1,0 +1,117 @@
+{
+  "politica_de_escopo": {
+    "estendidas": {
+      "58482": {
+        "companhia": "BR_CVM_005258",
+        "acrescentadas": {
+          "2015-01-01..2015-06-30": [
+            "DRA"
+          ],
+          "2015-04-01..2015-06-30": [
+            "DRA"
+          ]
+        }
+      },
+      "60212": {
+        "companhia": "BR_CVM_005258",
+        "acrescentadas": {
+          "2015-01-01..2015-09-30": [
+            "DFC_MI",
+            "DRA",
+            "DRE",
+            "DVA"
+          ],
+          "2015-07-01..2015-09-30": [
+            "DRA"
+          ]
+        }
+      },
+      "67276": {
+        "companhia": "BR_CVM_022691",
+        "acrescentadas": {
+          "2016-01-01..2016-06-30": [
+            "DFC_MI",
+            "DRA",
+            "DVA"
+          ],
+          "2016-04-01..2016-06-30": [
+            "DRA"
+          ]
+        }
+      },
+      "69260": {
+        "companhia": "BR_CVM_022691",
+        "acrescentadas": {
+          "2016-01-01..2016-09-30": [
+            "DFC_MI",
+            "DRA",
+            "DVA"
+          ],
+          "2016-07-01..2016-09-30": [
+            "DRA"
+          ]
+        }
+      },
+      "72888": {
+        "companhia": "BR_CVM_022691",
+        "acrescentadas": {
+          "2016-01-01..2016-12-31": [
+            "DFC_MI",
+            "DRA",
+            "DVA"
+          ]
+        }
+      },
+      "102392": {
+        "companhia": "BR_CVM_025500",
+        "acrescentadas": {
+          "2019-01-01..2019-12-31": [
+            "DFC_MI",
+            "DRA",
+            "DVA"
+          ]
+        }
+      },
+      "124603": {
+        "companhia": "BR_CVM_025704",
+        "acrescentadas": {
+          "2021-01-01..2021-12-31": [
+            "DFC_MI",
+            "DRA",
+            "DVA"
+          ]
+        }
+      }
+    },
+    "novas": {
+      "55338": {
+        "companhia": "BR_CVM_005258",
+        "document_key": "BR_CVM_005258|ITR|2016-03-31|1|55338",
+        "janelas": [
+          {
+            "exercise_order": "PENÚLTIMO",
+            "start_date": "2015-01-01",
+            "end_date": "2015-03-31",
+            "statements": "DFC_MI:37,DRA:5,DRE:36,DVA:40"
+          }
+        ]
+      }
+    },
+    "nao_estendidas": {
+      "123456": "TIM: os ITR 2021 publicam os dois escopos e as subcontas do DFC diferem (FiberCo/I-Systems; totais 6.01 a 6.05 iguais até o 9M21); a venda de 51% da FiberCo no 4T21 não é conferível (DFP 2021 só individual)",
+      "99878": "Sendas: nenhum documento de 2018 no acervo; a equivalência dos fluxos dependeria só da nota da DFP 2019"
+    },
+    "sha256_v16_1": "102edf54d7a19f79e109e8dc5b3a5390965ce8b63be6739629c127823b05542b",
+    "sha256_v16_2": "546097ff8e85653f50311aaa921bdaddbba022cde1e0b6cb4be7d937b2d18608"
+  },
+  "configuracoes": {
+    "lacunas_pit_v16_1.json": "lacunas_pit_v16_2.json",
+    "lacunas_pit_v16_1_final.json": "lacunas_pit_v16_2_final.json",
+    "lacunas_restated_v16_1.json": "lacunas_restated_v16_2.json",
+    "reintegrar_pit_v16_1.json": "reintegrar_pit_v16_2.json",
+    "reintegrar_restated_v16_1.json": "reintegrar_restated_v16_2.json",
+    "run_icpc09_v16_1.json": "run_icpc09_v16_2.json",
+    "run_pit_v16_1.json": "run_pit_v16_2.json",
+    "run_restated_v16_1.json": "run_restated_v16_2.json"
+  }
+}
