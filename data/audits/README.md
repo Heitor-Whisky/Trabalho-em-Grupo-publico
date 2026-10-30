@@ -2,6 +2,13 @@
 
 Cada pasta registra uma etapa de uma versão: configurações, rodadas, travas e decisões. Painel contábil, formação e base didática têm o mesmo número de versão. Os caminhos canônicos da entrega estão no [catálogo](../../ENTREGA_FINAL/catalogo.json).
 
+## Revisões da v16.2 e plano da v17
+
+| Pasta | Conteúdo |
+|---|---|
+| `revisao_geral_v16_2_20261030` | Revisão geral só de leitura da base, do programa, das travas, das políticas e das decisões anteriores, com reprodução independente dos achados. [LEIA_ME](revisao_geral_v16_2_20261030/LEIA_ME.md). Plano que saiu dela: [PLANO_V17.md](../../docs/pesquisa/PLANO_V17.md) |
+| `auditoria_independente_v16_2_20261030` | Auditoria independente da v16.2. [Relatório](auditoria_independente_v16_2_20261030/RELATORIO_AUDITORIA_V16_2.md) |
+
 ## Entrega vigente: painel, formação e base v16.2
 
 | Pasta | Conteúdo |

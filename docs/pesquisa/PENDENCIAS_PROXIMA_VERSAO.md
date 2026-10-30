@@ -5,6 +5,10 @@ individual estendidas aos fluxos e a entrada nova da Raia Drogasil 1T16; formaç
 quando é resolvido; o registro do que foi feito fica nos commits e nos LEIA_ME das entregas. A entrega vigente é a
 [v16.2](../../ENTREGA_FINAL/ATUAL/LEIA_ME.md).
 
+**A próxima entrega é a v17**, aprovada em 30/10/2026: uma entrega única que consolida a
+[revisão geral](../../data/audits/revisao_geral_v16_2_20261030/LEIA_ME.md) e a auditoria independente da v16.2, e depois congela a
+base. O plano está em [PLANO_V17.md](PLANO_V17.md).
+
 ## 0h. Feito na v16.2 (30/10/2026)
 
 - **Decisão do pesquisador (30/10/2026):** das 9 entradas antigas restritas à DRE que a v16.1 não estendeu, as 7 cujo ano comparativo
@@ -184,12 +188,10 @@ quando é resolvido; o registro do que foi feito fica nos commits e nos LEIA_ME 
 
 ## 3. Decisões abertas do pesquisador
 
-- **B5, rota acumulada do documento corrente** (`route_disagreement_action`): ficou desligada na v15 e volta a ser decisão do
-  pesquisador. Ele aprovou uma variante restrita (só preencher lacunas e só com o comparativo do ano anterior igual ao publicado),
-  com a condição de os valores baterem com o reapresentado. No piloto, todas as 151 células passam na guarda, e mesmo assim a rota
-  bate com o reapresentado em 8 de 81 (a v14.1 em 55): o acumulado do ano do ITR corrente não fecha com a soma dos trimestres já
-  publicados. Evidência em `data/audits/v15_20261024/piloto/b5_guarda_comparativo.json`. As lacunas dessas células ficam como
-  ausência justificada.
+Nenhuma aberta. A **B5** (rota acumulada do documento corrente, `route_disagreement_action`) foi **encerrada como não adotada** em
+30/10/2026: no piloto da v15, a rota bateu com o reapresentado em 8 de 81 células (a v14.1 em 55; evidência em
+`data/audits/v15_20261024/piloto/b5_guarda_comparativo.json`). As 1.503 células de TTM com rotas divergentes ficam com a soma aceita;
+a v17 acrescenta marca e cenário e corrige a documentação.
 
 ## 4. Itens antigos ainda abertos
 
@@ -218,11 +220,14 @@ Executados na v16 (29/10/2026), cada um atrás de chave nova ou como dado curado
 - data do ITR da Eletropar: fica como está, pela regra de não deslocar datas.
 
 **Abertos:**
-- **Locamerica 2T17 e 3T17 (formações de 30/09/2017 e 31/12/2017):** o FCO TTM segue NA e as linhas ficam fora do ampliado e do mercado.
-  A causa é `scope_transition_blocked` no acumulado do ano anterior, com a DFP 2016 só individual; é outro mecanismo, que as entradas
-  estendidas na v16.2 não alcançam. O 1T18 tem a mesma causa no painel. Recuperar exige outra análise.
-- **Raia Drogasil 2012 e Mater Dei 2T22 (fora do básico desde a v16):** não são recuperáveis. O acumulado corrente consolidado é muito
-  diferente do individual (o da Raia é cerca do dobro, depois da fusão com a Drogasil). O NA é o valor certo.
+- **Locamerica 2T17, 3T17 e 1T18 (formações de 30/09/2017, 31/12/2017 e 30/06/2018):** o FCO TTM segue NA, e as linhas ficam fora do
+  ampliado e do mercado. **Errata do que a v16.2 registrou aqui e no LEIA_ME da base ("outro mecanismo"):** o gargalo é o `FY_prior` da
+  DFP 2016 (65995) no 2T17 e no 3T17 e o `YTD_prior` do ITR 1T17 (64636), janelas ÚLTIMO só individuais. As entradas da v16.2 miraram
+  janelas PENÚLTIMO de outros documentos. No 1T18, a entrada existente está na versão 2 (77086), e a observação fixa a versão 1
+  (73882). Numa simulação, entradas nas janelas certas recuperam os três valores. Tratado na curadoria da v17.
+- **Raia Drogasil 2012 e Mater Dei 2021-12 e 2022-06 (fora do básico):** reabertos para a v17. O NA foi justificado pelo critério
+  antigo (acumulado corrente igual nos dois escopos), que a v16.2 abandonou para o critério do ano comparativo só individual. Voltam
+  só se a leitura do documento sustentar, com alerta de comparabilidade (a Raia absorveu a Drogasil em 2011).
 - Formação reproduzível byte a byte (opcional). As regressões da formação variam no último dígito entre rodadas: até 1e-12, com o
   mesmo código, por causa da ordem de soma. Fixar a ordem permitiria selar a formação pelo sha256. A medição está em
   `data/audits/higiene_formacao_v16_20261028/`.
