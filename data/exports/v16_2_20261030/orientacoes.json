@@ -33,15 +33,15 @@
   },
   {
     "assunto": "Uma única base",
-    "orientacao": "Use a aba Painel. Cada linha é uma companhia em uma data de referência. São 277 companhias e 14.106 observações; nenhuma foi removida. As outras abas apenas explicam o conteúdo."
+    "orientacao": "Use a aba Painel. Cada linha é uma companhia em uma data de referência. São 429 companhias e 19.229 observações. As outras abas apenas explicam o conteúdo."
   },
   {
     "assunto": "TTM e recuperações incorporados",
-    "orientacao": "Todos os 200,662 casos de quatro trimestres aceitos possuem TTM na base principal. A soma é usada quando falta uma rota disponível; totais anuais válidos continuam prioritários. Taxas e múltiplos são recalculados a partir dos componentes, não somados."
+    "orientacao": "Todos os casos de quatro trimestres aceitos possuem TTM na base principal. A soma é usada quando falta uma rota disponível; totais anuais válidos continuam prioritários. Taxas e múltiplos são recalculados a partir dos componentes, não somados."
   },
   {
     "assunto": "Presença de 95%",
-    "orientacao": "A coluna de presença95% é um filtro opcional por observação. Há 8.559 observações de 235 companhias nesse cenário. A base completa permanece na mesma aba."
+    "orientacao": "A coluna presence (fração dos pregões com negócio nos 12 meses anteriores) permite um filtro opcional por observação: presence de pelo menos 0,95 dá 8.559 observações de 235 companhias. Ela vem da v4, sem recálculo, e está preenchida em 11.576 das 19.229 linhas. A base completa permanece na mesma aba."
   },
   {
     "assunto": "Variantes na mesma linha",
@@ -61,10 +61,10 @@
   },
   {
     "assunto": "Fontes e reprodução",
-    "orientacao": "LEIA_ME_TTM.md, reintegrar.json e dependency_contract.json acompanham esta entrega. CLI e interface usam o mesmo serviço. A origem é a candidata final da v7, cujos valores são iguais aos da v8."
+    "orientacao": "manifest.json (arquivos, hashes, configuração e código), orientacoes.json e exportacao_documentada.json acompanham esta entrega; a política de escopo, a rodada e o comparador estão em data/audits/v16_2_20261030. CLI e interface usam o mesmo serviço."
   },
   {
     "assunto": "Seleção e exclusões",
-    "orientacao": "Referência de 337 selecionadas; 277 liberadas e 60 mantidas em revisão segundo decisões anteriores. Não houve nova seleção. A relação completa e os motivos das 60 estão preservados nos auxiliares."
+    "orientacao": "Universo de 430 companhias: 429 no painel e 1 mantida fora pela revisão (ADVANCED DIGITAL HEALTH MEDICINA PREVENTIVA S.A.). A relação completa e os motivos estão em data/research/round19/universo_v16.parquet. Não houve nova seleção nesta versão."
   }
 ]

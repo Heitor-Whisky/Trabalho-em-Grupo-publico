@@ -81,5 +81,10 @@ Uma só causa, lida das trilhas: `escopo_estendido_v16_2`.
   São 35 lacunas alteradas, todas das 4 companhias: 11 saem e 24 trocam de causa. As 24 eram
   `documentary_restriction_reviewed`. Com a janela estendida, passam a `scope_transition_blocked` (22), `basis_context_unwaived` (1) e
   `ratio_undefined_nonpositive_denominator` (1).
+- **Aba Como usar:** o release copia as orientações da entrega anterior, e 5 delas, sem data, vinham de versões antigas: citavam 277
+  companhias e 14.106 observações, 337 selecionadas e arquivos que não acompanham mais a entrega. O passo
+  [painel/corrigir_orientacoes_v16_2.py](painel/corrigir_orientacoes_v16_2.py), entre o release e o Excel, as reescreve com valores lidos
+  do painel (antes e depois em `painel/corrigir_orientacoes_v16_2.json`). `orientacoes.json` não está no manifesto do release. Comparado
+  por partes com o arquivo anterior, o Excel só muda na aba Como usar; as outras abas são idênticas byte a byte.
 - O Excel `PAINEL_FUNDAMENTOS_MESTRADO_v16_2.xlsx` fica fora do git, refeito por
   `python -m marketdata.exporting.documented data/exports/v16_2_20261030/exportacao_documentada.json`.

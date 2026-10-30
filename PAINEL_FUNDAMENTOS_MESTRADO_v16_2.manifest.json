@@ -1,6 +1,6 @@
 {
   "sources": {
-    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\exports\\v16_2_20261030\\orientacoes.json": "e49f07abc024a60c2458119a9937f4610e4e6c1eb978c31d8b04c66de58f7fa6",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\exports\\v16_2_20261030\\orientacoes.json": "9820b343fa0d9375ec46a20031e749ea5e970b4ed256e1298087388ff86864e6",
     "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\exports\\v16_2_20261030\\painel_fundamentos.parquet": "1f2480e31e4d1b0e9a73dfc4b67c3bfb034c0f29d41c944eb4e87e637ce22712",
     "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\exports\\v16_2_20261030\\dicionario.parquet": "3c5c13eeab574a0e1d03cc3f4a1b64d0a4beae208d2bfe238304ca94cee10b70",
     "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\exports\\v16_2_20261030\\cobertura_variavel.parquet": "18beb1d6902d62016f23f58b46be49dd962fe07fdeeb9cdce500e7a4c69c4457",
@@ -10,7 +10,7 @@
     "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\exports\\v16_2_20261030\\pit_vs_reapresentado_resumo.parquet": "792fc0fe9db13961a9793f7b2d9d7e5c9372969663def02e4d039b7dac50f3bd"
   },
   "configuration_hash": "c8c0b8531207f664ead9f861d2875c6de049d12e24fc8f4144b30ceccf461bbe",
-  "output_hash": "d852a950965743d8ca7f8224e74fde6d073036e4029888d8499141cfd857d249",
+  "output_hash": "a507550fd1de81a6a47e1e3cd7be074411e34cf1c1a1644f3cc187ce1722d63f",
   "rows": {
     "Como usar": 17,
     "Painel": 19229,

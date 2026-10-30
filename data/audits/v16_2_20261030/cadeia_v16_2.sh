@@ -44,6 +44,7 @@ else
   passo "$V/release.log" "$PY" -m marketdata release-panel $V/painel/release_panel_v16_2.json
 fi
 fi
+passo "$V/painel/corrigir_orientacoes_v16_2.log" "$PY" $V/painel/corrigir_orientacoes_v16_2.py
 passo "$V/painel/excel_painel_v16_2.log" "$PY" -m marketdata.exporting.documented $X/exportacao_documentada.json
 passo "$F/preparar_formacao_v16_2.log" "$PY" $F/preparar_formacao_v16_2.py
 passo "$F/formacao_v16_2.log" "$PY" -m marketdata formation $F/formacao_v16_2.json

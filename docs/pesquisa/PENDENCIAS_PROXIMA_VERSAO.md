@@ -15,6 +15,8 @@ quando é resolvido; o registro do que foi feito fica nos commits e nos LEIA_ME 
 - **Rodada contábil inteira refeita.** Contra a v16.1, 98 células do PIT (71 de NA para valor e 27 de arredondamento na Raia) e 74 do
   reapresentado mudam, em 4 companhias, todas com a causa `escopo_estendido_v16_2`; nenhuma observação entra ou sai.
 - **Base:** as mesmas 11.762 linhas. Raia Drogasil 2016-06 e 2016-12 voltam ao ampliado (11.500) e ao mercado (9.510).
+- **Aba Como usar do Excel do painel:** 5 orientações antigas atualizadas (`data/audits/v16_2_20261030/painel/corrigir_orientacoes_v16_2.py`).
+  As próximas entregas herdam o texto corrigido; as preservadas ficam como estão.
 - **Do plano v16, fica só a Fase 6** (calendário, §4).
 
 ## 0g. Feito na v16.1 (29/10/2026)
@@ -219,9 +221,6 @@ Executados na v16 (29/10/2026), cada um atrás de chave nova ou como dado curado
 - **Locamerica 2T17 e 3T17 (formações de 30/09/2017 e 31/12/2017):** o FCO TTM segue NA e as linhas ficam fora do ampliado e do mercado.
   A causa é `scope_transition_blocked` no acumulado do ano anterior, com a DFP 2016 só individual; é outro mecanismo, que as entradas
   estendidas na v16.2 não alcançam. O 1T18 tem a mesma causa no painel. Recuperar exige outra análise.
-- **Frase antiga nas orientações do painel:** o item "Uma única base" de `orientacoes.json` e da aba do Excel do painel ainda cita
-  277 companhias e 14.106 observações, herança de versões anteriores (o painel tem 429 e 19.229). Corrigir no próximo release; os
-  releases preservados ficam como estão.
 - **Raia Drogasil 2012 e Mater Dei 2T22 (fora do básico desde a v16):** não são recuperáveis. O acumulado corrente consolidado é muito
   diferente do individual (o da Raia é cerca do dobro, depois da fusão com a Drogasil). O NA é o valor certo.
 - Formação reproduzível byte a byte (opcional). As regressões da formação variam no último dígito entre rodadas: até 1e-12, com o

@@ -14,6 +14,8 @@
     {"nome": "painel", "log": "data/audits/v16_2_20261030/release_tentativa.log",
      "comando": ["{python}", "-m", "marketdata", "release-panel", "data/audits/v16_2_20261030/painel/release_panel_v16_2.json"],
      "requer_ausente": "data/exports/v16_2_20261030/painel_fundamentos.parquet"},
+    {"nome": "painel_orientacoes", "log": "data/audits/v16_2_20261030/painel/corrigir_orientacoes_v16_2.log",
+     "comando": ["{python}", "data/audits/v16_2_20261030/painel/corrigir_orientacoes_v16_2.py"]},
     {"nome": "painel_excel", "log": "data/audits/v16_2_20261030/painel/excel_painel_v16_2.log",
      "comando": ["{python}", "-m", "marketdata.exporting.documented", "data/exports/v16_2_20261030/exportacao_documentada.json"],
      "requer_ausente": "PAINEL_FUNDAMENTOS_MESTRADO_v16_2.xlsx"},
