@@ -1,0 +1,93 @@
+{
+  "sucessora": {
+    "company_id": "BR_CVM_026620",
+    "papel": "AURE3",
+    "provider_symbol": "AURE3.SA",
+    "primeiro_pregao": "2022-03-28"
+  },
+  "antecessora": {
+    "company_id": "BR_CVM_002577",
+    "papel": "CESP3",
+    "provider_symbol": "CESP3.B3",
+    "ultimo_pregao": "2022-03-25"
+  },
+  "relacao": "1,544114302635 ação ordinária da VTRM (Auren) e 0,022434625149 ação preferencial resgatável para cada 1 ação da CESP, de qualquer espécie ou classe; a preferencial é resgatada no fechamento a R$ 17,829582502256, ou R$ 0,40 por ação CESP (item 2 do Aviso aos Acionistas de 24/03/2022 e Fato Relevante da mesma data)",
+  "eficacia_da_incorporacao": "2022-03-25",
+  "nota": "A relação de 6,567904669174 ON e 0,095425888495 PN do Fato Relevante de 10/01/2022 é anterior ao grupamento da VTRM; a final é a do aviso, e o Protocolo traz as duas. Vale para CESP3, CESP5 e CESP6, mas sucessoes_liquidez aceita um antecessor por sucessor: fica CESP3, o último papel selecionado pela CESP; a CESP6 daria beta diferente em até 0,096 (variante C). O preço inicial da AURE3 é calculado pela B3 sobre a CESP6 (item 4 do aviso). Ressalva de perímetro: a CESP vira subsidiária integral da VTRM, que também incorporou a Votorantim Geração de Energia e recebeu aporte da CPP Investments, e os minoritários da CESP ficariam com cerca de 30,63% sem as preferenciais resgatáveis, então os meses da CESP3 não têm o negócio inteiro. Há parcela em dinheiro de R$ 0,40 por ação. Conferência de preço: (R$ 25,25 − 0,40) / 1,5441 = R$ 16,09 pela CESP6 e R$ 16,29 pela CESP3; 1º fechamento da AURE3 R$ 16,40.",
+  "documentos": [
+    {
+      "sequencia": "456725",
+      "codigo_cvm": "2577",
+      "entrega": "2022-01-10",
+      "categoria": "Fato Relevante",
+      "assunto": "Decisão do Comitê Independente: relação antes do grupamento",
+      "arquivo": "data/audits/v17_20261030/curadoria/sucessoes/fontes/aure3_cesp/456725.pdf",
+      "sha256": "d4b0c508e4f360d00cc1505e71cca5e0c4b3d0f86c6c390e9fd6c671171005b9"
+    },
+    {
+      "sequencia": "457373",
+      "codigo_cvm": "2577",
+      "entrega": "2022-01-10",
+      "categoria": "Reunião da Administração",
+      "assunto": "Ata do Conselho: relação de troca",
+      "arquivo": "data/audits/v17_20261030/curadoria/sucessoes/fontes/aure3_cesp/457373.pdf",
+      "sha256": "34660fc2d8358fd3d2ba84bbcf7903a44ba729fdf89fa6821d6899c4325b7663"
+    },
+    {
+      "sequencia": "459798",
+      "codigo_cvm": "2577",
+      "entrega": "2022-01-24",
+      "categoria": "Assembleia",
+      "assunto": "Protocolo: relação antes e depois do grupamento",
+      "arquivo": "data/audits/v17_20261030/curadoria/sucessoes/fontes/aure3_cesp/459798.pdf",
+      "sha256": "f992e262d1b839921395ac4a992a89bf2e724d5185bc2af4fb5cabc5bcb5f71d"
+    },
+    {
+      "sequencia": "468835",
+      "codigo_cvm": "2577",
+      "entrega": "2022-02-15",
+      "categoria": "Fato Relevante",
+      "assunto": "Aprovação na AGE",
+      "arquivo": "data/audits/v17_20261030/curadoria/sucessoes/fontes/aure3_cesp/468835.pdf",
+      "sha256": "c4b2fd4f35353e4b9e34d8132166e4f8f3d5564eb90d6e6fd6dce67bd5f39410"
+    },
+    {
+      "sequencia": "468838",
+      "codigo_cvm": "2577",
+      "entrega": "2022-02-15",
+      "categoria": "Aviso aos Acionistas",
+      "assunto": "Aviso sobre a aprovação",
+      "arquivo": "data/audits/v17_20261030/curadoria/sucessoes/fontes/aure3_cesp/468838.pdf",
+      "sha256": "78bc29f72e90514ff96f8b4ff860e91d4c4a3ad4cfd3ae64e22261b43504df64"
+    },
+    {
+      "sequencia": "482285",
+      "codigo_cvm": "2577",
+      "entrega": "2022-03-24",
+      "categoria": "Fato Relevante",
+      "assunto": "Conclusão e fim da negociação da CESP",
+      "arquivo": "data/audits/v17_20261030/curadoria/sucessoes/fontes/aure3_cesp/482285.pdf",
+      "sha256": "955ddb0e4c1f376fbc43e99fb2dfdb52a86b745ca43f0bc07621eaf3e12b4bcd"
+    },
+    {
+      "sequencia": "482281",
+      "codigo_cvm": "26620",
+      "entrega": "2022-03-24",
+      "categoria": "Aviso aos Acionistas",
+      "assunto": "Consumação, relação final e início da AURE3",
+      "arquivo": "data/audits/v17_20261030/curadoria/sucessoes/fontes/aure3_cesp/482281.pdf",
+      "sha256": "0e2ca5dfd36cc752aeabb862062397f49f752806a13562316638d29899cf0b9b"
+    },
+    {
+      "sequencia": "489787",
+      "codigo_cvm": "26620",
+      "entrega": "2022-04-07",
+      "categoria": "Aviso aos Acionistas",
+      "assunto": "Leilão de frações",
+      "arquivo": "data/audits/v17_20261030/curadoria/sucessoes/fontes/aure3_cesp/489787.pdf",
+      "sha256": "6646fb951dde79b43aa380b680e12d30b7fc70a3c845788be27acdb87ddf57bd"
+    }
+  ],
+  "baixados_em": "2026-10-30",
+  "autorizacao": "pesquisador, 30/10/2026: downloads do RAD e IPE autorizados pela aprovação do PLANO_V17 (Fase 2), só para os casos listados"
+}

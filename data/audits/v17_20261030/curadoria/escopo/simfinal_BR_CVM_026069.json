@@ -1,0 +1,34 @@
+[
+{
+"company_id": "BR_CVM_026069",
+"reference_date": "2022-03-31",
+"variable": "cfo_ttm",
+"antes": -705944000.0,
+"depois": -599726000.0,
+"razoes": ""
+},
+{
+"company_id": "BR_CVM_026069",
+"reference_date": "2022-03-31",
+"variable": "revenue_ttm",
+"antes": 585170000.0,
+"depois": 533415000.0,
+"razoes": ""
+},
+{
+"company_id": "BR_CVM_026069",
+"reference_date": "2022-03-31",
+"variable": "ebit_ttm",
+"antes": 192131000.0,
+"depois": 173157000.0,
+"razoes": ""
+},
+{
+"company_id": "BR_CVM_026069",
+"reference_date": "2022-03-31",
+"variable": "revenue_ytd_same_doc_prior_year",
+"antes": 0.0,
+"depois": 51755000.0,
+"razoes": ""
+}
+]

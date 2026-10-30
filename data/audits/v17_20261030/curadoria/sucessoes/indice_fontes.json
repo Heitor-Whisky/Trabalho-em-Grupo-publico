@@ -1,0 +1,794 @@
+[
+ {
+  "par": "tims3_timp3",
+  "sequencia": "304038",
+  "codigo_cvm": "17639",
+  "entrega": "2020-07-29",
+  "categoria": "Fato Relevante",
+  "tipo": "",
+  "especie": "",
+  "assunto": "Reorganização Societária - Incorporação, Cisão ou Fusão da Companhia",
+  "versao": "1",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=779297&numSequencia=304038&numVersao=1",
+  "arquivo": "304038.pdf",
+  "sha256": "9245e05f5229b47d18b6e44ea1e8909b798e89feb58f1ffc33bed1863dd86278",
+  "bytes": 115396,
+  "texto": [
+   13021
+  ]
+ },
+ {
+  "par": "tims3_timp3",
+  "sequencia": "304044",
+  "codigo_cvm": "17639",
+  "entrega": "2020-07-29",
+  "categoria": "Assembleia",
+  "tipo": "AGE",
+  "especie": "Edital de Convocação",
+  "assunto": "(1) a aprovação do \"Protocolo e Justificação de Incorporação da TIM Participações S.A. pela TIM S.A.\", celebrado em 29 de julho de 2020 pelas administrações da Companhia e da TIM S.A.||(2) a ratificação da nomeação e contratação da Apsis Consultoria e Avaliações Ltda. e da Apsis Consultoria Empresar",
+  "versao": "1",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=779303&numSequencia=304044&numVersao=1",
+  "arquivo": "304044.pdf",
+  "sha256": "f7e85580af5810300b33cbcd15b99bb6afadcd0044ac375ecd2bbdf9c82a7f09",
+  "bytes": 170621,
+  "texto": [
+   4785
+  ]
+ },
+ {
+  "par": "tims3_timp3",
+  "sequencia": "304046",
+  "codigo_cvm": "17639",
+  "entrega": "2020-07-29",
+  "categoria": "Assembleia",
+  "tipo": "AGE",
+  "especie": "Proposta da Administração",
+  "assunto": "(1) a aprovação do \"Protocolo e Justificação de Incorporação da TIM Participações S.A. pela TIM S.A.\", celebrado em 29 de julho de 2020 pelas administrações da Companhia e da TIM S.A.||(2) a ratificação da nomeação e contratação da Apsis Consultoria e Avaliações Ltda. e da Apsis Consultoria Empresar",
+  "versao": "1",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=779305&numSequencia=304046&numVersao=1",
+  "arquivo": "304046.pdf",
+  "sha256": "7ddc641dc650a151ae9f7d52cd4779121d58a53a5e4b8f6c17a27cd2da80e85f",
+  "bytes": 8236579,
+  "texto": [
+   1415514
+  ]
+ },
+ {
+  "par": "tims3_timp3",
+  "sequencia": "314397",
+  "codigo_cvm": "17639",
+  "entrega": "2020-08-31",
+  "categoria": "Assembleia",
+  "tipo": "AGE",
+  "especie": "Ata",
+  "assunto": "(1) a aprovação do \"Protocolo e Justificação de Incorporação da TIM Participações S.A. pela TIM S.A.\", celebrado em 29 de julho de 2020 pelas administrações da Companhia e da TIM S.A.||(2) a ratificação da nomeação e contratação da Apsis Consultoria e Avaliações Ltda. e da Apsis Consultoria Empresar",
+  "versao": "1",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=789658&numSequencia=314397&numVersao=1",
+  "arquivo": "314397.pdf",
+  "sha256": "ed0c09378fd735bb8f2830b8d7aa557a55d3c1cb661476e6835f77dffa06d496",
+  "bytes": 4411334,
+  "texto": [
+   453388
+  ]
+ },
+ {
+  "par": "tims3_timp3",
+  "sequencia": "314416",
+  "codigo_cvm": "17639",
+  "entrega": "2020-08-31",
+  "categoria": "Fato Relevante",
+  "tipo": "",
+  "especie": "",
+  "assunto": "Aprovação de Reorganização Societária",
+  "versao": "1",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=789677&numSequencia=314416&numVersao=1",
+  "arquivo": "314416.pdf",
+  "sha256": "36e69fa9043edf68138c36045f727beaa53990223317d5ae172c84bad8358828",
+  "bytes": 144509,
+  "texto": [
+   8537
+  ]
+ },
+ {
+  "par": "tims3_timp3",
+  "sequencia": "320882",
+  "codigo_cvm": "17639",
+  "entrega": "2020-09-28",
+  "categoria": "Fato Relevante",
+  "tipo": "",
+  "especie": "",
+  "assunto": "Aprovação pela B3 da listagem no segmento do Novo Mercado  e conclusão da reestruturação societária",
+  "versao": "1",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=796144&numSequencia=320882&numVersao=1",
+  "arquivo": "320882.pdf",
+  "sha256": "24fb25ca7aa0bfe4b414321ff295037fe3cc735d18523bdfb522b0f04bcf638c",
+  "bytes": 92109,
+  "texto": [
+   3149
+  ]
+ },
+ {
+  "par": "tims3_timp3",
+  "sequencia": "322235",
+  "codigo_cvm": "17639",
+  "entrega": "2020-10-05",
+  "categoria": "Fato Relevante",
+  "tipo": "",
+  "especie": "",
+  "assunto": "Prazo para pagamento de acionista dissidente e início das negociações com as ações/ADSs da TIM S.A.",
+  "versao": "1",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=797497&numSequencia=322235&numVersao=1",
+  "arquivo": "322235.pdf",
+  "sha256": "ade5f3dc33da01e85af1ea68e03405d7df5c4a3eb37200e10c01c54f2329acd8",
+  "bytes": 119847,
+  "texto": [
+   2586
+  ]
+ },
+ {
+  "par": "tims3_timp3",
+  "sequencia": "298471",
+  "codigo_cvm": "24929",
+  "entrega": "2020-07-02",
+  "categoria": "Fato Relevante",
+  "tipo": "",
+  "especie": "",
+  "assunto": "Aprovação Grupamento de Ações",
+  "versao": "1",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=773725&numSequencia=298471&numVersao=1",
+  "arquivo": "298471.pdf",
+  "sha256": "b6beabc1e611c64737564a32e2583f9aa1b846dbb33706e9b5f85262c32c6895",
+  "bytes": 83410,
+  "texto": [
+   1951
+  ]
+ },
+ {
+  "par": "aesb3_tiet",
+  "sequencia": "342542",
+  "codigo_cvm": "18970",
+  "entrega": "2020-12-18",
+  "categoria": "Fato Relevante",
+  "tipo": "",
+  "especie": "",
+  "assunto": "Reestruturação Societária e Migração para o Novo Mercado da B3",
+  "versao": "1",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=817804&numSequencia=342542&numVersao=1",
+  "arquivo": "342542.pdf",
+  "sha256": "1a3374d9e376ba7d17cd09cddb335c26ee7fe3b650cedc4847f65e204ab66edf",
+  "bytes": 252323,
+  "texto": [
+   17345
+  ]
+ },
+ {
+  "par": "aesb3_tiet",
+  "sequencia": "347456",
+  "codigo_cvm": "18970",
+  "entrega": "2021-01-14",
+  "categoria": "Assembleia",
+  "tipo": "AGE",
+  "especie": "Proposta da Administração",
+  "assunto": "aprovar a Reorganização com renúncia expressa da instalação do Comitê Independente||aprovar os termos e condições do Protocolo e Justificação celebrado entre a Companhia e a AES Brasil Energia S.A.||autorizar os administradores a subscreverem as novas ações a serem emitidas pela AES Brasil e pratica",
+  "versao": "2",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=822718&numSequencia=347456&numVersao=2",
+  "arquivo": "347456.pdf",
+  "sha256": "1e230bf0011771b467ecc49cdbda29702b1b33e4f3ae3d054cc9374379c1bbe9",
+  "bytes": 5217236,
+  "texto": [
+   516278
+  ]
+ },
+ {
+  "par": "aesb3_tiet",
+  "sequencia": "347467",
+  "codigo_cvm": "18970",
+  "entrega": "2021-01-14",
+  "categoria": "Assembleia",
+  "tipo": "AGE",
+  "especie": "Protocolo e Justificação de Incorporação, Fusão ou Cisão",
+  "assunto": "",
+  "versao": "1",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=822729&numSequencia=347467&numVersao=1",
+  "arquivo": "347467.pdf",
+  "sha256": "12f64cec9bb133f46bfd4483196680c90911c80434d49a0ea12fa018f4aaf989",
+  "bytes": 953062,
+  "texto": [
+   22418
+  ]
+ },
+ {
+  "par": "aesb3_tiet",
+  "sequencia": "360699",
+  "codigo_cvm": "18970",
+  "entrega": "2021-02-25",
+  "categoria": "Assembleia",
+  "tipo": "AGE",
+  "especie": "Ata",
+  "assunto": "(i) os termos e condições do Protocolo e Justificação celebrados entre a Companhia e a AES Brasil Energia S.A. (\"AES Brasil\"), que estabelece os termos e condições de reorganização societária||(ii) a Reorganização com renúncia expressa da instalação do Comitê Independente||(iii) a autorização para o",
+  "versao": "2",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=835961&numSequencia=360699&numVersao=2",
+  "arquivo": "360699.pdf",
+  "sha256": "a96d89bd237fd26f7191b4496b447132b804827b0b5d7ce85b5fe19928a132e2",
+  "bytes": 2779722,
+  "texto": [
+   38907
+  ]
+ },
+ {
+  "par": "aesb3_tiet",
+  "sequencia": "365647",
+  "codigo_cvm": "18970",
+  "entrega": "2021-03-10",
+  "categoria": "Reunião da Administração",
+  "tipo": "Conselho de Administração",
+  "especie": "Ata",
+  "assunto": "a implementação da Reorganização fica condicionada apenas à obtenção do registro de companhia aberta, categoria \"A\", da AES Brasil perante a CVM e ao deferimento dos pedidos de listagem na B3 S.A.||Acionistas titulares 110 ações ordinárias de emissão da Companhia exerceram o direito de retirada, dec",
+  "versao": "1",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=840909&numSequencia=365647&numVersao=1",
+  "arquivo": "365647.pdf",
+  "sha256": "bc243e90527540080e2f9df68a1df27538d437a91fbd04ceb8d5694c966cc56d",
+  "bytes": 71991,
+  "texto": [
+   4282
+  ]
+ },
+ {
+  "par": "aesb3_tiet",
+  "sequencia": "369965",
+  "codigo_cvm": "25640",
+  "entrega": "2021-03-23",
+  "categoria": "Fato Relevante",
+  "tipo": "",
+  "especie": "",
+  "assunto": "Efetivação da Operação de Reestruturação",
+  "versao": "1",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=845228&numSequencia=369965&numVersao=1",
+  "arquivo": "369965.pdf",
+  "sha256": "da38c9441bae98634fca09d5cbacf507aa3d56f96dd9f485a02b1b3b3989539f",
+  "bytes": 219225,
+  "texto": [
+   4059
+  ]
+ },
+ {
+  "par": "aesb3_tiet",
+  "sequencia": "371766",
+  "codigo_cvm": "25640",
+  "entrega": "2021-03-29",
+  "categoria": "Comunicado ao Mercado",
+  "tipo": "Outros Comunicados Não Considerados Fatos Relevantes",
+  "especie": "",
+  "assunto": "AES Brasil inicia sua negociação no Novo Mercado",
+  "versao": "1",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=847029&numSequencia=371766&numVersao=1",
+  "arquivo": "371766.pdf",
+  "sha256": "7fe72188b0752d8bdccc14ce8aae83cb2095cd03be7f321d24f1db8b48c748b5",
+  "bytes": 269136,
+  "texto": [
+   4063
+  ]
+ },
+ {
+  "par": "srna3_omge3",
+  "sequencia": "428215",
+  "codigo_cvm": "23426",
+  "entrega": "2021-09-25",
+  "categoria": "Fato Relevante",
+  "tipo": "",
+  "especie": "",
+  "assunto": "Combinação de Negócios",
+  "versao": "1",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=903481&numSequencia=428215&numVersao=1",
+  "arquivo": "428215.pdf",
+  "sha256": "ef656f4a8aaf5ab866c6b48937c1aea554423a19e379f91c21fd482befc48416",
+  "bytes": 1126040,
+  "texto": [
+   103714
+  ]
+ },
+ {
+  "par": "srna3_omge3",
+  "sequencia": "431024",
+  "codigo_cvm": "23426",
+  "entrega": "2021-10-07",
+  "categoria": "Fato Relevante",
+  "tipo": "",
+  "especie": "",
+  "assunto": "Aditamento ao Protocolo e Justificação de 24.09.21, Nova Relação de Substituição, Obrigação de Lock-up e Non-compete e Aprovações Societárias",
+  "versao": "1",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=906290&numSequencia=431024&numVersao=1",
+  "arquivo": "431024.pdf",
+  "sha256": "25cb16dcbe92da0cfad44a0f005d8a6f219c407c4ce77349978ec9926f0c1c6b",
+  "bytes": 1077800,
+  "texto": [
+   100019
+  ]
+ },
+ {
+  "par": "srna3_omge3",
+  "sequencia": "435721",
+  "codigo_cvm": "23426",
+  "entrega": "2021-10-28",
+  "categoria": "Fato Relevante",
+  "tipo": "",
+  "especie": "",
+  "assunto": "AGE 28/10/2021 e Nova Relação de Substituição",
+  "versao": "1",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=910987&numSequencia=435721&numVersao=1",
+  "arquivo": "435721.pdf",
+  "sha256": "af12478a8f9429644e2c41e2c1f19efb15178445c49ff2a673db75184cd319d1",
+  "bytes": 177262,
+  "texto": [
+   13451
+  ]
+ },
+ {
+  "par": "srna3_omge3",
+  "sequencia": "435782",
+  "codigo_cvm": "23426",
+  "entrega": "2021-10-28",
+  "categoria": "Assembleia",
+  "tipo": "AGE",
+  "especie": "Protocolo e Justificação de Incorporação, Fusão ou Cisão",
+  "assunto": "",
+  "versao": "3",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=911048&numSequencia=435782&numVersao=3",
+  "arquivo": "435782.pdf",
+  "sha256": "4109e300a9da17f69c374997bac155978fedca14d90791097488a08499a7e833",
+  "bytes": 1291867,
+  "texto": [
+   127428
+  ]
+ },
+ {
+  "par": "srna3_omge3",
+  "sequencia": "436640",
+  "codigo_cvm": "23426",
+  "entrega": "2021-11-01",
+  "categoria": "Assembleia",
+  "tipo": "AGE",
+  "especie": "Ata",
+  "assunto": "Combinação de Negócios",
+  "versao": "2",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=911906&numSequencia=436640&numVersao=2",
+  "arquivo": "436640.pdf",
+  "sha256": "bf1a4fbd29f6be14a63a98ae46a05d1a64b181e1b23e10be93d11f982fec6438",
+  "bytes": 1900340,
+  "texto": [
+   29813
+  ]
+ },
+ {
+  "par": "srna3_omge3",
+  "sequencia": "451999",
+  "codigo_cvm": "23426",
+  "entrega": "2021-12-19",
+  "categoria": "Fato Relevante",
+  "tipo": "",
+  "especie": "",
+  "assunto": "Reorganização Societária - Incorporação, Cisão ou Fusão da Companhia",
+  "versao": "1",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=927265&numSequencia=451999&numVersao=1",
+  "arquivo": "451999.pdf",
+  "sha256": "f1adc06f449a35e8b66f30533b793b4e5988335a34bbb1d9b8a71a5f33230f89",
+  "bytes": 1054222,
+  "texto": [
+   5
+  ]
+ },
+ {
+  "par": "srna3_omge3",
+  "sequencia": "452001",
+  "codigo_cvm": "23426",
+  "entrega": "2021-12-19",
+  "categoria": "Aviso aos Acionistas",
+  "tipo": "Outros avisos",
+  "especie": "",
+  "assunto": "Fechamento da Incorporação de Ações",
+  "versao": "1",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=927267&numSequencia=452001&numVersao=1",
+  "arquivo": "452001.pdf",
+  "sha256": "94cd537b0163b70dd311ac9bd44f3f63e74e473c262368b0dea76d8a7e16fcdd",
+  "bytes": 1352328,
+  "texto": [
+   21
+  ]
+ },
+ {
+  "par": "srna3_omge3",
+  "sequencia": "450064",
+  "codigo_cvm": "26441",
+  "entrega": "2021-12-13",
+  "categoria": "Fato Relevante",
+  "tipo": "",
+  "especie": "",
+  "assunto": "Listagem e registro Omega Energia S.A.",
+  "versao": "1",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=925330&numSequencia=450064&numVersao=1",
+  "arquivo": "450064.pdf",
+  "sha256": "a260e5401338911008b0e5cd4ed4184e2b05a5cd7069276bc8fce55902a60f52",
+  "bytes": 667735,
+  "texto": [
+   4
+  ]
+ },
+ {
+  "par": "srna3_omge3",
+  "sequencia": "453469",
+  "codigo_cvm": "26441",
+  "entrega": "2021-12-23",
+  "categoria": "Fato Relevante",
+  "tipo": "",
+  "especie": "",
+  "assunto": "Reorganização Societária - Incorporação, Cisão ou Fusão da Companhia",
+  "versao": "1",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=928735&numSequencia=453469&numVersao=1",
+  "arquivo": "453469.pdf",
+  "sha256": "f3bc10b022db35faa5136517c2dc61ab7093e86fe481c24ff4b4cc6c8e0903c2",
+  "bytes": 462595,
+  "texto": [
+   2
+  ]
+ },
+ {
+  "par": "aure3_cesp",
+  "sequencia": "456725",
+  "codigo_cvm": "2577",
+  "entrega": "2022-01-10",
+  "categoria": "Fato Relevante",
+  "tipo": "",
+  "especie": "",
+  "assunto": "Reorganização Societária - Decisão Comitê Independente",
+  "versao": "1",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=931991&numSequencia=456725&numVersao=1",
+  "arquivo": "456725.pdf",
+  "sha256": "d4b0c508e4f360d00cc1505e71cca5e0c4b3d0f86c6c390e9fd6c671171005b9",
+  "bytes": 198935,
+  "texto": [
+   7744
+  ]
+ },
+ {
+  "par": "aure3_cesp",
+  "sequencia": "457373",
+  "codigo_cvm": "2577",
+  "entrega": "2022-01-10",
+  "categoria": "Reunião da Administração",
+  "tipo": "Conselho de Administração",
+  "especie": "Ata",
+  "assunto": "Relação de troca das ações de emissão da CESP por ações de emissão da VTRM, com base na recomendação recebida nesta data do Comitê Especial Independente da Companhia",
+  "versao": "1",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=932639&numSequencia=457373&numVersao=1",
+  "arquivo": "457373.pdf",
+  "sha256": "34660fc2d8358fd3d2ba84bbcf7903a44ba729fdf89fa6821d6899c4325b7663",
+  "bytes": 118788,
+  "texto": [
+   7765
+  ]
+ },
+ {
+  "par": "aure3_cesp",
+  "sequencia": "459981",
+  "codigo_cvm": "2577",
+  "entrega": "2022-01-24",
+  "categoria": "Assembleia",
+  "tipo": "AGE",
+  "especie": "Edital de Convocação",
+  "assunto": "a saída da Companhia do segmento Nível 1 de governança corporativa da B3 S.A.||autorização para os administradores praticarem todos os atos necessários à efetivação das deliberações mencionadas||Incorporação de Ações / Condições Suspensivas / Data de Fechamento||Instrumento Particular de Protocolo e",
+  "versao": "1",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=935247&numSequencia=459981&numVersao=1",
+  "arquivo": "459981.pdf",
+  "sha256": "1b2de34bf83c79392ef511aa1f170c24e1b03fe435661cfddd07a533f0a9f50f",
+  "bytes": 167910,
+  "texto": [
+   9760
+  ]
+ },
+ {
+  "par": "aure3_cesp",
+  "sequencia": "459987",
+  "codigo_cvm": "2577",
+  "entrega": "2022-01-24",
+  "categoria": "Assembleia",
+  "tipo": "AGE",
+  "especie": "Proposta da Administração",
+  "assunto": "Autorização para os administradores praticarem todos os atos necessários à efetivação das deliberações apresentadas||Incorporação de Ações / Condições Suspensivas / Data de Fechamento||Protocolo e Justificação de Incorporação de Ações da CESP||Saída do segmento de Nível 1 de governança corporativa d",
+  "versao": "1",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=935253&numSequencia=459987&numVersao=1",
+  "arquivo": "459987.pdf",
+  "sha256": "cf7e5d75e2bdc53c0ab2109de14409c2b317e046eafa92dd3d666e112d491cbf",
+  "bytes": 2874140,
+  "texto": [
+   695409
+  ]
+ },
+ {
+  "par": "aure3_cesp",
+  "sequencia": "459798",
+  "codigo_cvm": "2577",
+  "entrega": "2022-01-24",
+  "categoria": "Assembleia",
+  "tipo": "AGE",
+  "especie": "Protocolo e Justificação de Incorporação, Fusão ou Cisão",
+  "assunto": "",
+  "versao": "1",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=935064&numSequencia=459798&numVersao=1",
+  "arquivo": "459798.pdf",
+  "sha256": "f992e262d1b839921395ac4a992a89bf2e724d5185bc2af4fb5cabc5bcb5f71d",
+  "bytes": 626263,
+  "texto": [
+   107214
+  ]
+ },
+ {
+  "par": "aure3_cesp",
+  "sequencia": "468835",
+  "codigo_cvm": "2577",
+  "entrega": "2022-02-15",
+  "categoria": "Fato Relevante",
+  "tipo": "",
+  "especie": "",
+  "assunto": "Aprovação Reorganização Societária - AGE",
+  "versao": "1",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=944101&numSequencia=468835&numVersao=1",
+  "arquivo": "468835.pdf",
+  "sha256": "c4b2fd4f35353e4b9e34d8132166e4f8f3d5564eb90d6e6fd6dce67bd5f39410",
+  "bytes": 195370,
+  "texto": [
+   7656
+  ]
+ },
+ {
+  "par": "aure3_cesp",
+  "sequencia": "468838",
+  "codigo_cvm": "2577",
+  "entrega": "2022-02-15",
+  "categoria": "Aviso aos Acionistas",
+  "tipo": "Outros avisos",
+  "especie": "",
+  "assunto": "Aprovação da Incorporação de Ações da Companhia em Assembleia Geral Extraordinária||Imposto de Renda no âmbito da Operação||Início do Prazo para o Exercício do Direito de Retirada",
+  "versao": "1",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=944104&numSequencia=468838&numVersao=1",
+  "arquivo": "468838.pdf",
+  "sha256": "78bc29f72e90514ff96f8b4ff860e91d4c4a3ad4cfd3ae64e22261b43504df64",
+  "bytes": 201299,
+  "texto": [
+   17429
+  ]
+ },
+ {
+  "par": "aure3_cesp",
+  "sequencia": "482285",
+  "codigo_cvm": "2577",
+  "entrega": "2022-03-24",
+  "categoria": "Fato Relevante",
+  "tipo": "",
+  "especie": "",
+  "assunto": "Conclusão Reorganização Societária",
+  "versao": "1",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=957551&numSequencia=482285&numVersao=1",
+  "arquivo": "482285.pdf",
+  "sha256": "955ddb0e4c1f376fbc43e99fb2dfdb52a86b745ca43f0bc07621eaf3e12b4bcd",
+  "bytes": 193906,
+  "texto": [
+   8387
+  ]
+ },
+ {
+  "par": "aure3_cesp",
+  "sequencia": "482281",
+  "codigo_cvm": "26620",
+  "entrega": "2022-03-24",
+  "categoria": "Aviso aos Acionistas",
+  "tipo": "Outros avisos",
+  "especie": "",
+  "assunto": "Consumação da Incorporação de Ações da CESP pela Companhia, Resgate das Ações Preferenciais e Início da Negociação das Ações da Companhia",
+  "versao": "1",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=957547&numSequencia=482281&numVersao=1",
+  "arquivo": "482281.pdf",
+  "sha256": "0e2ca5dfd36cc752aeabb862062397f49f752806a13562316638d29899cf0b9b",
+  "bytes": 167793,
+  "texto": [
+   9574
+  ]
+ },
+ {
+  "par": "aure3_cesp",
+  "sequencia": "489787",
+  "codigo_cvm": "26620",
+  "entrega": "2022-04-07",
+  "categoria": "Aviso aos Acionistas",
+  "tipo": "Outros avisos",
+  "especie": "",
+  "assunto": "Leilão de Frações - Incorporação de Ações CESP",
+  "versao": "1",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=965053&numSequencia=489787&numVersao=1",
+  "arquivo": "489787.pdf",
+  "sha256": "6646fb951dde79b43aa380b680e12d30b7fc70a3c845788be27acdb87ddf57bd",
+  "bytes": 97643,
+  "texto": [
+   3055
+  ]
+ },
+ {
+  "par": "smls3_smle3",
+  "sequencia": "109737",
+  "codigo_cvm": "23140",
+  "entrega": "2017-06-06",
+  "categoria": "Fato Relevante",
+  "tipo": "",
+  "especie": "",
+  "assunto": "Reorganização Societária - Incorporação, Cisão ou Fusão da Companhia",
+  "versao": "2",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=566989&numSequencia=109737&numVersao=2",
+  "arquivo": "109737.pdf",
+  "sha256": "ce0117a25fea393d71452095554e640b5b7dcb5b2afffcb5045db0bc8c1da6a7",
+  "bytes": 193754,
+  "texto": [
+   10499
+  ]
+ },
+ {
+  "par": "smls3_smle3",
+  "sequencia": "109738",
+  "codigo_cvm": "23140",
+  "entrega": "2017-06-06",
+  "categoria": "Assembleia",
+  "tipo": "AGE",
+  "especie": "Protocolo e Justificação de Incorporação, Fusão ou Cisão",
+  "assunto": "",
+  "versao": "2",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=566990&numSequencia=109738&numVersao=2",
+  "arquivo": "109738.pdf",
+  "sha256": "3a7b76d9059cc622fb29620e014afbe0f050ad8ee0d99d6a9d99f36a58fb30d9",
+  "bytes": 1561018,
+  "texto": [
+   291795
+  ]
+ },
+ {
+  "par": "smls3_smle3",
+  "sequencia": "112557",
+  "codigo_cvm": "23140",
+  "entrega": "2017-06-30",
+  "categoria": "Assembleia",
+  "tipo": "AGE",
+  "especie": "Ata",
+  "assunto": "Aprovação da incorporação da Companhia pela Incorporadora||Aprovação do Protocolo e Justificação de Incorporação da Companhia||Aprovação dos Laudos de Avaliação||Autorização para implementação da incorporação da companhia||Ratificação da contratação da E&ampY e Cabrera Acessoria",
+  "versao": "1",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=569762&numSequencia=112557&numVersao=1",
+  "arquivo": "112557.pdf",
+  "sha256": "65a0003e45aa3990e37ee5dbd4bbf5d58e1cc3924ffbf3510c9fd2087fc18890",
+  "bytes": 6675628,
+  "texto": [
+   320855
+  ]
+ },
+ {
+  "par": "smls3_smle3",
+  "sequencia": "112589",
+  "codigo_cvm": "23140",
+  "entrega": "2017-07-01",
+  "categoria": "Fato Relevante",
+  "tipo": "",
+  "especie": "",
+  "assunto": "Aprovação da incorporação da Companhia pela Smiles Fidelidade S.A.",
+  "versao": "1",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=569794&numSequencia=112589&numVersao=1",
+  "arquivo": "112589.pdf",
+  "sha256": "57f8ac060e02f418b5c0f59dcec588e74bb459c8dd7002018c55040c4c7af230",
+  "bytes": 126977,
+  "texto": [
+   7688
+  ]
+ },
+ {
+  "par": "smls3_smle3",
+  "sequencia": "116699",
+  "codigo_cvm": "23140",
+  "entrega": "2017-08-04",
+  "categoria": "Fato Relevante",
+  "tipo": "",
+  "especie": "",
+  "assunto": "Término do prazo para exercício do direito de retirada e ratificação da aprovação da incorporação",
+  "versao": "1",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=573899&numSequencia=116699&numVersao=1",
+  "arquivo": "116699.pdf",
+  "sha256": "3b4627de4c49ef208648a26f39800ec7769b7b1c069ed062c4a21782a4f493fa",
+  "bytes": 167527,
+  "texto": [
+   2159
+  ]
+ },
+ {
+  "par": "smls3_smle3",
+  "sequencia": "125824",
+  "codigo_cvm": "23140",
+  "entrega": "2017-10-18",
+  "categoria": "Fato Relevante",
+  "tipo": "",
+  "especie": "",
+  "assunto": "Negociação sob novo ticker na B3",
+  "versao": "1",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=583028&numSequencia=125824&numVersao=1",
+  "arquivo": "125824.pdf",
+  "sha256": "f246c81ca0b51aaf6b24477d841bdfbb3b27a2afe65af4d3f029f2ca7b8b59ba",
+  "bytes": 161772,
+  "texto": [
+   2060
+  ]
+ },
+ {
+  "par": "smls3_smle3",
+  "sequencia": "125825",
+  "codigo_cvm": "24252",
+  "entrega": "2017-10-18",
+  "categoria": "Fato Relevante",
+  "tipo": "",
+  "especie": "",
+  "assunto": "Código de negociação na B3",
+  "versao": "1",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=583029&numSequencia=125825&numVersao=1",
+  "arquivo": "125825.pdf",
+  "sha256": "f246c81ca0b51aaf6b24477d841bdfbb3b27a2afe65af4d3f029f2ca7b8b59ba",
+  "bytes": 161772,
+  "texto": [
+   2060
+  ]
+ },
+ {
+  "par": "land3_tesa3",
+  "sequencia": "370933",
+  "codigo_cvm": "20354",
+  "entrega": "2021-03-26",
+  "categoria": "Fato Relevante",
+  "tipo": "",
+  "especie": "",
+  "assunto": "Combinação de Negócios da SLC Agrícola e da Terra Santa",
+  "versao": "1",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=846196&numSequencia=370933&numVersao=1",
+  "arquivo": "370933.pdf",
+  "sha256": "72cc5ed0adba630562010f3015af1bb968b4d8ae160cef25f5c57c32c4f567c0",
+  "bytes": 471225,
+  "texto": [
+   35123
+  ]
+ },
+ {
+  "par": "land3_tesa3",
+  "sequencia": "409376",
+  "codigo_cvm": "20354",
+  "entrega": "2021-07-16",
+  "categoria": "Aviso aos Acionistas",
+  "tipo": "Outros avisos",
+  "especie": "",
+  "assunto": "TRATAMENTO TRIBUTÁRIO DA REDUÇÃO DE CAPITAL DA TERRA SANTA E DA INCORPORAÇÃO DE AÇÕES DA TERRA SANTA PELA SLC",
+  "versao": "1",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=884639&numSequencia=409376&numVersao=1",
+  "arquivo": "409376.pdf",
+  "sha256": "21488dd5de5fc037dbc43fe3240b4d9510ab67d232ef43031a06cb0f913e1364",
+  "bytes": 211662,
+  "texto": [
+   10298
+  ]
+ },
+ {
+  "par": "land3_tesa3",
+  "sequencia": "412950",
+  "codigo_cvm": "20354",
+  "entrega": "2021-08-02",
+  "categoria": "Fato Relevante",
+  "tipo": "",
+  "especie": "",
+  "assunto": "CONCLUSÃO DA COMBINAÇÃO DE NEGÓCIOS DA SLC AGRÍCOLA E DA TERRA SANTA AGRO",
+  "versao": "1",
+  "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=888213&numSequencia=412950&numVersao=1",
+  "arquivo": "412950.pdf",
+  "sha256": "9697cff56d3c2bd19a0c9bfc8dd233be245327d6f6109ecabfa266e1bef7b49b",
+  "bytes": 314982,
+  "texto": [
+   4488
+  ]
+ }
+]

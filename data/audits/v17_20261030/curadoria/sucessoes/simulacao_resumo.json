@@ -1,0 +1,26 @@
+{
+ "controle": {
+  "linhas": 335,
+  "colunas_comparadas": 24,
+  "diferencas": {}
+ },
+ "total": {
+  "linhas_selecionadas_antecessora": 129,
+  "linhas_base_sucessora": 66,
+  "beta_nulo_v16_2": 27,
+  "mom_nulo_v16_2": 14,
+  "ganha_beta_a": 27,
+  "ganha_mom_a": 0,
+  "ganha_beta_b": 27,
+  "ganha_mom_b": 2,
+  "beta_muda_valor": 36,
+  "beta_igual": 3,
+  "formacoes_novas_b": 10,
+  "formacoes_novas_contabil_utilizavel": 6,
+  "fallback_vira_main_formacao": 10,
+  "fallback_vira_main_base": 6,
+  "entra_mercado_a": 13,
+  "entra_mercado_b": 15
+ },
+ "strict": "signal_previous_selection_strict ligado nas três variantes, sem erro"
+}

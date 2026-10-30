@@ -1,0 +1,75 @@
+{
+  "sucessora": {
+    "company_id": "BR_CVM_025640",
+    "papel": "AESB3",
+    "provider_symbol": "AESB3.B3",
+    "primeiro_pregao": "2021-03-29"
+  },
+  "antecessora": {
+    "company_id": "BR_CVM_018970",
+    "papel": "TIET3",
+    "provider_symbol": "TIET3.B3",
+    "ultimo_pregao": "2021-03-26"
+  },
+  "relacao": "1 ação ordinária da AES Brasil para cada 5 ações da AES Tietê, ordinárias ou preferenciais (0,2 por ação), e 1 ação ordinária para cada Unit TIET11 (item 3 do Fato Relevante de 18/12/2020; cláusula 2.1 do Protocolo; Fato Relevante de 23/03/2021)",
+  "eficacia_da_incorporacao": "2021-03-26",
+  "nota": "Incorporação de ações por holding nova, sem ativo nem passivo próprios: o perímetro é o mesmo, e a AES Tietê segue como subsidiária integral. Os documentos não nomeiam outra data de consumação: valem os acionistas no encerramento do pregão de 26/03/2021 e a negociação da AESB3 a partir de 29/03/2021 (Fato Relevante de 23/03/2021). A relação vale para TIET3, TIET4 e TIET11, mas sucessoes_liquidez aceita um antecessor por sucessor: fica TIET3, o último papel selecionado pela AES Tietê; a Unit daria beta diferente em até 0,096 (variante C de simular_sinais.py). Conferência de preço: TIET3 R$ 3,49 × 5 = R$ 17,45; TIET11 R$ 17,44; 1º fechamento da AESB3 R$ 16,92. previous_selections não encadeia: a AESB3 alcança os papéis da AES Tietê Energia, não os GETI, o que não faz falta nos 60 meses do beta.",
+  "documentos": [
+    {
+      "sequencia": "342542",
+      "codigo_cvm": "18970",
+      "entrega": "2020-12-18",
+      "categoria": "Fato Relevante",
+      "assunto": "Reestruturação societária: relação de troca",
+      "arquivo": "data/audits/v17_20261030/curadoria/sucessoes/fontes/aesb3_tiet/342542.pdf",
+      "sha256": "1a3374d9e376ba7d17cd09cddb335c26ee7fe3b650cedc4847f65e204ab66edf"
+    },
+    {
+      "sequencia": "347467",
+      "codigo_cvm": "18970",
+      "entrega": "2021-01-14",
+      "categoria": "Assembleia",
+      "assunto": "Protocolo e Justificação: cláusula 2.1",
+      "arquivo": "data/audits/v17_20261030/curadoria/sucessoes/fontes/aesb3_tiet/347467.pdf",
+      "sha256": "12f64cec9bb133f46bfd4483196680c90911c80434d49a0ea12fa018f4aaf989"
+    },
+    {
+      "sequencia": "360699",
+      "codigo_cvm": "18970",
+      "entrega": "2021-02-25",
+      "categoria": "Assembleia",
+      "assunto": "Ata da AGE que aprova a reorganização",
+      "arquivo": "data/audits/v17_20261030/curadoria/sucessoes/fontes/aesb3_tiet/360699.pdf",
+      "sha256": "a96d89bd237fd26f7191b4496b447132b804827b0b5d7ce85b5fe19928a132e2"
+    },
+    {
+      "sequencia": "365647",
+      "codigo_cvm": "18970",
+      "entrega": "2021-03-10",
+      "categoria": "Reunião da Administração",
+      "assunto": "Ata do Conselho: condições restantes",
+      "arquivo": "data/audits/v17_20261030/curadoria/sucessoes/fontes/aesb3_tiet/365647.pdf",
+      "sha256": "bc243e90527540080e2f9df68a1df27538d437a91fbd04ceb8d5694c966cc56d"
+    },
+    {
+      "sequencia": "369965",
+      "codigo_cvm": "25640",
+      "entrega": "2021-03-23",
+      "categoria": "Fato Relevante",
+      "assunto": "Registro e listagem; proporções e data-base de 26/03/2021",
+      "arquivo": "data/audits/v17_20261030/curadoria/sucessoes/fontes/aesb3_tiet/369965.pdf",
+      "sha256": "da38c9441bae98634fca09d5cbacf507aa3d56f96dd9f485a02b1b3b3989539f"
+    },
+    {
+      "sequencia": "371766",
+      "codigo_cvm": "25640",
+      "entrega": "2021-03-29",
+      "categoria": "Comunicado ao Mercado",
+      "assunto": "Início da negociação da AESB3 em 29/03/2021",
+      "arquivo": "data/audits/v17_20261030/curadoria/sucessoes/fontes/aesb3_tiet/371766.pdf",
+      "sha256": "7fe72188b0752d8bdccc14ce8aae83cb2095cd03be7f321d24f1db8b48c748b5"
+    }
+  ],
+  "baixados_em": "2026-10-30",
+  "autorizacao": "pesquisador, 30/10/2026: downloads do RAD e IPE autorizados pela aprovação do PLANO_V17 (Fase 2), só para os casos listados"
+}

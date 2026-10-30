@@ -1,0 +1,30 @@
+company_id,name,f,reference_date,situacao,volta_basico,volta_ampliado,volta_mercado,mudancas
+BR_CVM_005258,Raia Drogasil S.A.,,2012-03-31,core_internal_gap_in_feature,true,true,true,cfo_ttm;ebit_ttm;revenue_ttm;revenue_ytd_same_doc_prior_year
+BR_CVM_005258,Raia Drogasil S.A.,,2012-06-30,core_internal_gap_in_feature,true,true,true,cfo_ttm;ebit_ttm;revenue_ttm;revenue_ytd_same_doc_prior_year
+BR_CVM_005258,Raia Drogasil S.A.,,2012-09-30,core_internal_gap_in_feature,true,true,true,cfo_ttm;ebit_ttm;revenue_ttm;revenue_ytd_same_doc_prior_year
+BR_CVM_005380,ELECTRO ACO ALTONA S.A.,2018-12-31,2018-09-30,na_base,false,true,true,cfo_ttm
+BR_CVM_011258,TELEC BRASILEIRAS S.A. TELEBRAS,2013-09-30,2013-06-30,na_base,false,true,true,cfo_ttm
+BR_CVM_011258,TELEC BRASILEIRAS S.A. TELEBRAS,2013-12-31,2013-09-30,na_base,false,true,true,cfo_ttm
+BR_CVM_011258,TELEC BRASILEIRAS S.A. TELEBRAS,2014-03-31,2013-09-30,na_base,false,true,true,cfo_ttm
+BR_CVM_011592,UNIPAR CARBOCLORO S.A.,2017-03-31,2016-12-31,na_base,false,true,true,revenue_ytd_same_doc_prior_year
+BR_CVM_014443,CIA SANEAMENTO BASICO EST SAO PAULO,2023-12-31,2023-09-30,na_base,false,true,true,cfo_ttm
+BR_CVM_020184,CCX CARVÃO DA COLÔMBIA S.A. - EM LIQUIDAÇÃO,2012-12-31,2012-09-30,na_base,false,false,false,cfo_ttm
+BR_CVM_020184,CCX CARVÃO DA COLÔMBIA S.A. - EM LIQUIDAÇÃO,2013-06-30,2013-03-31,na_base,false,false,false,cfo_ttm
+BR_CVM_022012,"MILLS LOCAÇÃO, SERVIÇOS E LOGÍSTICA S.A.",2019-09-30,2019-06-30,na_base,false,true,true,cfo_ttm
+BR_CVM_022012,"MILLS LOCAÇÃO, SERVIÇOS E LOGÍSTICA S.A.",2019-12-31,2019-09-30,na_base,false,true,true,cfo_ttm
+BR_CVM_022691,Companhia de Locação das Américas,2017-09-30,2017-06-30,na_base,false,true,true,cfo_ttm
+BR_CVM_022691,Companhia de Locação das Américas,2017-12-31,2017-09-30,na_base,false,true,true,cfo_ttm
+BR_CVM_022691,Companhia de Locação das Américas,2018-06-30,2018-03-31,na_base,false,true,true,cfo_ttm;revenue_ytd_same_doc_prior_year
+BR_CVM_022780,UNICASA INDÚSTRIA DE MÓVEIS S.A.,2013-12-31,2013-09-30,na_base,false,true,false,revenue_ytd_same_doc_prior_year
+BR_CVM_023140,SMILES S.A.,2014-12-31,2014-09-30,na_base,false,true,false,cfo_ttm
+BR_CVM_024252,SMILES FIDELIDADE S.A.,2018-06-30,2018-03-31,na_base,false,false,false,cfo_ttm;ebit_ttm
+BR_CVM_025089,Pet Center Comércio e Participações S.A.,2021-12-31,2021-09-30,na_base,false,true,false,cfo_ttm
+BR_CVM_025232,MÉLIUZ S.A.,2021-09-30,2021-06-30,na_base,false,true,false,cfo_ttm
+BR_CVM_025690,HOSPITAL MATER DEI S.A.,2022-03-31,2021-12-31,na_base,false,true,false,revenue_ytd_same_doc_prior_year
+BR_CVM_025690,HOSPITAL MATER DEI S.A.,,2022-03-31,mixed_scope_feature,true,true,false,cfo_ttm;ebit_ttm;revenue_ttm;revenue_ytd_same_doc_prior_year
+BR_CVM_025690,HOSPITAL MATER DEI S.A.,2022-09-30,2022-06-30,na_base,false,true,false,cfo_ttm;revenue_ytd_same_doc_prior_year
+BR_CVM_025704,BOA SAFRA SEMENTES S.A.,2022-09-30,2022-06-30,na_base,false,true,false,cfo_ttm
+BR_CVM_025704,BOA SAFRA SEMENTES S.A.,2022-12-31,2022-09-30,na_base,false,true,false,cfo_ttm
+BR_CVM_025950,Três Tentos Agroindustrial S/A,2022-09-30,2022-06-30,na_base,false,true,false,cfo_ttm
+BR_CVM_025950,Três Tentos Agroindustrial S/A,2022-12-31,2022-09-30,na_base,false,true,false,cfo_ttm
+BR_CVM_026069,"ARMAC LOCAÇÃO, LOGÍSTICA E SERVIÇOS S.A.",2022-06-30,2022-03-31,na_base,false,true,false,cfo_ttm;ebit_ttm;revenue_ttm;revenue_ytd_same_doc_prior_year

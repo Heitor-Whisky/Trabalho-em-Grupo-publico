@@ -1,0 +1,75 @@
+{
+  "sucessora": {
+    "company_id": "BR_CVM_024929",
+    "papel": "TIMS3",
+    "provider_symbol": "TIMS3.SA",
+    "primeiro_pregao": "2020-10-13"
+  },
+  "antecessora": {
+    "company_id": "BR_CVM_017639",
+    "papel": "TIMP3",
+    "provider_symbol": "TIMP3.B3",
+    "ultimo_pregao": "2020-10-09"
+  },
+  "relacao": "1 ação ordinária da TIM S.A. para cada 1 ação ordinária da TIM Participações (item 4 do Fato Relevante de 29/07/2020; deliberação da AGE de 31/08/2020 e cláusula 4.3 do protocolo anexo à ata)",
+  "eficacia_da_incorporacao": "2020-09-28",
+  "nota": "Incorporação da controladora pela subsidiária integral: o perímetro é o mesmo. O 0,175 do mesmo fato relevante é a comparação do art. 264 da Lei das S.A., não a relação adotada. O grupamento de 100 para 1 da TIM S.A. (02/07/2020) é anterior e não muda o 1:1. Eficácia pelo Fato Relevante de 28/09/2020, que também diz que as ações da TPAR seguem negociadas, cada uma com direito a uma ação da TSA, até a primeira negociação da TSA. O Fato Relevante de 05/10/2020 fixa o início da TIMS3 em 13/10/2020; o último pregão da TIMP3 (09/10/2020) vem da COTAHIST (12/10 foi feriado). Conferência de preço: TIMP3 fechou a R$ 13,46 e a TIMS3 a R$ 13,19 no primeiro fechamento com volume (14/10/2020). O histórico TIMS3.SA do Yahoo antes de 13/10/2020 é o da TIMP3: nos 13 meses até a troca, os retornos mensais coincidem com os de TIMP3.B3 (diferença máxima 5e-7). Emenda no beta pelo par de signal_previous_selection_predecessors; liquidez e seleção pela linha entre emissores de sucessoes_liquidez (liquidity_successions_cross_issuer).",
+  "documentos": [
+    {
+      "sequencia": "304038",
+      "codigo_cvm": "17639",
+      "entrega": "2020-07-29",
+      "categoria": "Fato Relevante",
+      "assunto": "Reorganização societária: relação de 1:1",
+      "arquivo": "data/audits/v17_20261030/curadoria/sucessoes/fontes/tims3_timp3/304038.pdf",
+      "sha256": "9245e05f5229b47d18b6e44ea1e8909b798e89feb58f1ffc33bed1863dd86278"
+    },
+    {
+      "sequencia": "314397",
+      "codigo_cvm": "17639",
+      "entrega": "2020-08-31",
+      "categoria": "Assembleia",
+      "assunto": "Ata da AGE que aprova a incorporação, com o protocolo",
+      "arquivo": "data/audits/v17_20261030/curadoria/sucessoes/fontes/tims3_timp3/314397.pdf",
+      "sha256": "ed0c09378fd735bb8f2830b8d7aa557a55d3c1cb661476e6835f77dffa06d496"
+    },
+    {
+      "sequencia": "314416",
+      "codigo_cvm": "17639",
+      "entrega": "2020-08-31",
+      "categoria": "Fato Relevante",
+      "assunto": "Aprovação da reorganização",
+      "arquivo": "data/audits/v17_20261030/curadoria/sucessoes/fontes/tims3_timp3/314416.pdf",
+      "sha256": "36e69fa9043edf68138c36045f727beaa53990223317d5ae172c84bad8358828"
+    },
+    {
+      "sequencia": "320882",
+      "codigo_cvm": "17639",
+      "entrega": "2020-09-28",
+      "categoria": "Fato Relevante",
+      "assunto": "Listagem no Novo Mercado e eficácia da incorporação",
+      "arquivo": "data/audits/v17_20261030/curadoria/sucessoes/fontes/tims3_timp3/320882.pdf",
+      "sha256": "24fb25ca7aa0bfe4b414321ff295037fe3cc735d18523bdfb522b0f04bcf638c"
+    },
+    {
+      "sequencia": "322235",
+      "codigo_cvm": "17639",
+      "entrega": "2020-10-05",
+      "categoria": "Fato Relevante",
+      "assunto": "Início da negociação da TIMS3 em 13/10/2020",
+      "arquivo": "data/audits/v17_20261030/curadoria/sucessoes/fontes/tims3_timp3/322235.pdf",
+      "sha256": "ade5f3dc33da01e85af1ea68e03405d7df5c4a3eb37200e10c01c54f2329acd8"
+    },
+    {
+      "sequencia": "298471",
+      "codigo_cvm": "24929",
+      "entrega": "2020-07-02",
+      "categoria": "Fato Relevante",
+      "assunto": "Grupamento das ações da TIM S.A. (anterior à troca)",
+      "arquivo": "data/audits/v17_20261030/curadoria/sucessoes/fontes/tims3_timp3/298471.pdf",
+      "sha256": "b6beabc1e611c64737564a32e2583f9aa1b846dbb33706e9b5f85262c32c6895"
+    }
+  ],
+  "baixados_em": "2026-10-30",
+  "autorizacao": "pesquisador, 30/10/2026: downloads do RAD e IPE autorizados pela aprovação do PLANO_V17 (Fase 2), só para os casos listados"
+}

@@ -1,0 +1,5 @@
+tolerancia_pp,linhas,companhias,complete_ampliado,complete_mercado,falso_positivo_conhecido,linhas_sem_dispensa,pct_das_linhas_com_ponte
+3,130,70,123,89,20,110,1.52
+5,63,40,58,37,20,43,0.74
+8,27,19,23,15,9,18,0.32
+10,20,14,16,9,8,12,0.23

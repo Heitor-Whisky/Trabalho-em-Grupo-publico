@@ -1,0 +1,18 @@
+[
+{
+"company_id": "BR_CVM_022012",
+"reference_date": "2019-06-30",
+"variable": "cfo_ttm",
+"antes": null,
+"depois": 58644000.0,
+"razoes": ""
+},
+{
+"company_id": "BR_CVM_022012",
+"reference_date": "2019-09-30",
+"variable": "cfo_ttm",
+"antes": null,
+"depois": 67909000.0,
+"razoes": ""
+}
+]

@@ -1,0 +1,17 @@
+#!/bin/bash
+PY="C:/Users/hcarr/anaconda3/envs/P314/python.exe"
+b() { "$PY" -I e4_baixar.py "$@" 2>&1 | grep -v "Syntax\|xref"; }
+b altona 76532 73391 72701
+b locamerica 67276 65995 64636
+b mills 86506 83063 81207
+b boa_safra 120013 115318 113253
+b ccx 20390 17525 15591
+b sabesp 132163 124536 130075
+b meliuz 98612 96796 107957
+b petz 109529 107409 100765
+b smiles 41885 40011 34321
+b telebras 31103 27702 24826
+b tres_tentos 119529 114335 111851
+b unipar 30367 27368 24896
+b raia 17279 20228 22453 15392
+b mater_dei 109621 113222 114849 119460 104136

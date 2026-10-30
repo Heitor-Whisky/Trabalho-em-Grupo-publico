@@ -1,0 +1,587 @@
+{
+ "entradas_novas": [
+  {
+   "document_key": "BR_CVM_005380|DFP|2017-12-31|1|72701",
+   "company_id": "BR_CVM_005380",
+   "restricted_windows": [
+    {
+     "exercise_order": "ÚLTIMO",
+     "start_date": "2017-01-01",
+     "end_date": "2017-12-31",
+     "statements": "DFC_MI:0"
+    }
+   ],
+   "equivalence": "equivalente",
+   "basis": "Janela ÚLTIMO de documento só individual: o consolidado não existia no período (Administradora de Bens Altona constituída em 28/11/2017, registro efetivo em 22/06/2018; primeiro consolidado no ITR 2T18, com comparativo consolidado 6M17 igual ao individual). Não há modelo zerado a anular nem comparativo a substituir; a linha individual do próprio documento entra como operando de observação consolidada posterior, com a marca scope_operand_individual_equivalent, só nesta janela e só a partir da data de disponibilidade da prova. Registro em operand_level_individual_equivalent com evidence_category=documented_consolidated_absence.",
+   "comparability_alert": "controlada integral sem operação até 06/2018",
+   "evidence_available_date": "2018-07-27",
+   "created_in": "v17",
+   "evidence_category": "documented_consolidated_absence",
+   "evidence": {
+    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=76532",
+    "source_sha256": "8fdb447dd86501f89146c059a44b7acac49881dbc6f296b77e0c23cd3c0a4e83",
+    "source_location": "altona/76532.pdf p.42: «foi constituída a Sociedade Anônima Subsidiaria Integral» | altona/76532.pdf p.42: «registro efetivo na Junta Comercial»",
+    "local_package": "data/audits/v17_20261030/curadoria/escopo/fontes/altona/76532.zip"
+   }
+  },
+  {
+   "document_key": "BR_CVM_022012|DFP|2018-12-31|1|81207",
+   "company_id": "BR_CVM_022012",
+   "restricted_windows": [
+    {
+     "exercise_order": "ÚLTIMO",
+     "start_date": "2018-01-01",
+     "end_date": "2018-12-31",
+     "statements": "DFC_MI:0"
+    }
+   ],
+   "equivalence": "equivalente",
+   "basis": "Janela ÚLTIMO de documento só individual: o consolidado não existia no período (Mills passou a deter pela primeira vez participação na Solaris; controle desde 10/05/2019; primeiro consolidado no ITR 2T19, com comparativo consolidado 6M18 igual ao individual). Não há modelo zerado a anular nem comparativo a substituir; a linha individual do próprio documento entra como operando de observação consolidada posterior, com a marca scope_operand_individual_equivalent, só nesta janela e só a partir da data de disponibilidade da prova. Registro em operand_level_individual_equivalent com evidence_category=documented_consolidated_absence.",
+   "comparability_alert": "Solaris consolidada desde 10/05/2019",
+   "evidence_available_date": "2019-08-14",
+   "created_in": "v17",
+   "evidence_category": "documented_consolidated_absence",
+   "evidence": {
+    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=86506",
+    "source_sha256": "d81f4e9255c3e7de291575ca854a6e98068c5b8400a8b9122b88fe9752a29858",
+    "source_location": "mills/86506.pdf p.44: «passou a deter pela primeira vez participação societária» | mills/86506.pdf p.44: «A partir de 10 de maio de 2019»",
+    "local_package": "data/audits/v17_20261030/curadoria/escopo/fontes/mills/86506.zip"
+   }
+  },
+  {
+   "document_key": "BR_CVM_025704|DFP|2021-12-31|2|113253",
+   "company_id": "BR_CVM_025704",
+   "restricted_windows": [
+    {
+     "exercise_order": "ÚLTIMO",
+     "start_date": "2021-01-01",
+     "end_date": "2021-12-31",
+     "statements": "DFC_MI:0"
+    }
+   ],
+   "equivalence": "equivalente",
+   "basis": "Janela ÚLTIMO de documento só individual: o consolidado não existia no período (única controlada, o FIAGRO SUNO Agro, criada em 20/04/2022; primeiro consolidado no ITR 2T22, com comparativo consolidado 6M21 igual ao individual). Não há modelo zerado a anular nem comparativo a substituir; a linha individual do próprio documento entra como operando de observação consolidada posterior, com a marca scope_operand_individual_equivalent, só nesta janela e só a partir da data de disponibilidade da prova. Registro em operand_level_individual_equivalent com evidence_category=documented_consolidated_absence.",
+   "comparability_alert": "controlada nova em 2022",
+   "evidence_available_date": "2022-08-15",
+   "created_in": "v17",
+   "evidence_category": "documented_consolidated_absence",
+   "evidence": {
+    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=120013",
+    "source_sha256": "1f6c650b20952b8841ce31add864b84c6676ada1b8ab97203f23d12f210d7e48",
+    "source_location": "boa_safra/120013_anexo1.pdf p.47: «em 20 de abril de 2022, a criação/registro do Fundo»",
+    "local_package": "data/audits/v17_20261030/curadoria/escopo/fontes/boa_safra/120013.zip"
+   }
+  },
+  {
+   "document_key": "BR_CVM_025950|DFP|2021-12-31|1|111851",
+   "company_id": "BR_CVM_025950",
+   "restricted_windows": [
+    {
+     "exercise_order": "ÚLTIMO",
+     "start_date": "2021-01-01",
+     "end_date": "2021-12-31",
+     "statements": "DFC_MI:0"
+    }
+   ],
+   "equivalence": "equivalente",
+   "basis": "Janela ÚLTIMO de documento só individual: o consolidado não existia no período (controladas criadas no 2T22, sem movimentação; o ITR 2T22 declara que o comparativo consolidado é a movimentação de 2021 da própria controladora). Não há modelo zerado a anular nem comparativo a substituir; a linha individual do próprio documento entra como operando de observação consolidada posterior, com a marca scope_operand_individual_equivalent, só nesta janela e só a partir da data de disponibilidade da prova. Registro em operand_level_individual_equivalent com evidence_category=documented_consolidated_absence.",
+   "comparability_alert": null,
+   "evidence_available_date": "2022-08-11",
+   "created_in": "v17",
+   "evidence_category": "documented_consolidated_absence",
+   "evidence": {
+    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=119529",
+    "source_sha256": "ec2792cde21c2aa96cf72cfdbd4417c36409e4cfee5c2e8477c94e912ade84bf",
+    "source_location": "tres_tentos/119529.pdf p.45: «Durante o segundo trimestre de 2022 foram criadas empresas controladas» | tres_tentos/119529.pdf p.45: «apresentamos nos quadros do formulário de ITR, a movimentação»",
+    "local_package": "data/audits/v17_20261030/curadoria/escopo/fontes/tres_tentos/119529.zip"
+   }
+  },
+  {
+   "document_key": "BR_CVM_014443|DFP|2022-12-31|1|124536",
+   "company_id": "BR_CVM_014443",
+   "restricted_windows": [
+    {
+     "exercise_order": "ÚLTIMO",
+     "start_date": "2022-01-01",
+     "end_date": "2022-12-31",
+     "statements": "DFC_MI:0"
+    }
+   ],
+   "equivalence": "equivalente",
+   "basis": "Janela ÚLTIMO de documento só individual: o consolidado não existia no período (única controlada, SABESP Olímpia S/A, constituída em 11/08/2023 (política v16.2, entrada 132163) e consolidada a partir do ITR 3T23; demais SPEs são controladas em conjunto). Não há modelo zerado a anular nem comparativo a substituir; a linha individual do próprio documento entra como operando de observação consolidada posterior, com a marca scope_operand_individual_equivalent, só nesta janela e só a partir da data de disponibilidade da prova. Registro em operand_level_individual_equivalent com evidence_category=documented_consolidated_absence.",
+   "comparability_alert": "nova controlada (Olímpia) desde 11/08/2023",
+   "evidence_available_date": "2023-11-09",
+   "created_in": "v17",
+   "evidence_category": "documented_consolidated_absence",
+   "evidence": {
+    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=132163",
+    "source_sha256": "3157a26370316965b7570183e480fad44f4004207d7731de485b8ce5e9808452",
+    "source_location": "sabesp/132163.pdf p.38: «a Companhia realizou a consolidação da SABESP Olímpia»",
+    "local_package": "data/audits/v17_20261030/curadoria/escopo/fontes/sabesp/132163.zip"
+   }
+  },
+  {
+   "document_key": "BR_CVM_023140|DFP|2013-12-31|1|34321",
+   "company_id": "BR_CVM_023140",
+   "restricted_windows": [
+    {
+     "exercise_order": "ÚLTIMO",
+     "start_date": "2013-01-01",
+     "end_date": "2013-12-31",
+     "statements": "DFC_MI:0"
+    }
+   ],
+   "equivalence": "equivalente",
+   "basis": "Janela ÚLTIMO de documento só individual: o consolidado não existia no período (Netpoints (21,25%) sem controle; consolidação só pelos fundos exclusivos desde 07/2014; comparativos consolidados do 3T14 e da DFP 2014 iguais ao individual). Não há modelo zerado a anular nem comparativo a substituir; a linha individual do próprio documento entra como operando de observação consolidada posterior, com a marca scope_operand_individual_equivalent, só nesta janela e só a partir da data de disponibilidade da prova. Registro em operand_level_individual_equivalent com evidence_category=documented_consolidated_absence.",
+   "comparability_alert": "fundos exclusivos consolidados desde 07/2014; identidade de emissor da v11.3 não muda",
+   "evidence_available_date": "2014-10-30",
+   "created_in": "v17",
+   "evidence_category": "documented_consolidated_absence",
+   "evidence": {
+    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=40011",
+    "source_sha256": "c28350cf261a4216af4aea0bd8da56bbc00663c8762d9eee3cf185f0d12a2388",
+    "source_location": "smiles/40011.pdf p.16: «não caracterizou aquisição de controle» | smiles/41885.pdf p.23: «passou a incluir os ativos dos fundos»",
+    "local_package": "data/audits/v17_20261030/curadoria/escopo/fontes/smiles/40011.zip"
+   }
+  },
+  {
+   "document_key": "BR_CVM_025089|DFP|2020-12-31|2|102758",
+   "company_id": "BR_CVM_025089",
+   "restricted_windows": [
+    {
+     "exercise_order": "ÚLTIMO",
+     "start_date": "2020-01-01",
+     "end_date": "2020-12-31",
+     "statements": "DFC_MI:0"
+    }
+   ],
+   "equivalence": "equivalente",
+   "basis": "Janela ÚLTIMO de documento só individual: o consolidado não existia no período (primeira aquisição, CDSG, em 30/07/2021 (política v16.2, entrada 109529); DFP 2020 só individual em todas as versões. Versão 2 porque é a mais recente no corte do 3T21). Não há modelo zerado a anular nem comparativo a substituir; a linha individual do próprio documento entra como operando de observação consolidada posterior, com a marca scope_operand_individual_equivalent, só nesta janela e só a partir da data de disponibilidade da prova. Registro em operand_level_individual_equivalent com evidence_category=documented_consolidated_absence.",
+   "comparability_alert": "aquisições a partir de 07/2021",
+   "evidence_available_date": "2021-11-08",
+   "created_in": "v17",
+   "evidence_category": "documented_consolidated_absence",
+   "evidence": {
+    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=109529",
+    "source_sha256": "d9e2bead44fba07c960ef4aa963b05a2842ea517f1a8c5e6d13a763be7edad8f",
+    "source_location": "petz/109529.pdf p.67: «Cansei de Ser Gato Serviços»",
+    "local_package": "data/audits/v17_20261030/curadoria/escopo/fontes/petz/109529.zip"
+   }
+  },
+  {
+   "document_key": "BR_CVM_011258|DFP|2012-12-31|4|24826",
+   "company_id": "BR_CVM_011258",
+   "restricted_windows": [
+    {
+     "exercise_order": "ÚLTIMO",
+     "start_date": "2012-01-01",
+     "end_date": "2012-12-31",
+     "statements": "DFC_MI:0"
+    }
+   ],
+   "equivalence": "equivalente",
+   "basis": "Janela ÚLTIMO de documento só individual: o consolidado não existia no período (Visiona (49%) pré-operacional em 2012, não consolidada; Telebrás Copa constituída em 07/02/2013, sem movimento; comparativo consolidado 6M12 igual ao individual. Havia investida, sem efeito). Não há modelo zerado a anular nem comparativo a substituir; a linha individual do próprio documento entra como operando de observação consolidada posterior, com a marca scope_operand_individual_equivalent, só nesta janela e só a partir da data de disponibilidade da prova. Registro em operand_level_individual_equivalent com evidence_category=documented_consolidated_absence.",
+   "comparability_alert": "Telebras alterna escopo: a DFP 2013 volta a só individual",
+   "evidence_available_date": "2013-08-23",
+   "created_in": "v17",
+   "evidence_category": "documented_consolidated_absence",
+   "evidence": {
+    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=31103",
+    "source_sha256": "47ae6dd59d003dbb84d2bb3d6edd07f77d0be0dacc41128c21e5083590a99e8a",
+    "source_location": "telebras/31103.pdf p.40: «não efetuou a consolidação de sua controlada em conjunto» | telebras/27702.pdf p.25: «nem foram elaboradas ainda as demonstrações consolidadas»",
+    "local_package": "data/audits/v17_20261030/curadoria/escopo/fontes/telebras/31103.zip"
+   }
+  },
+  {
+   "document_key": "BR_CVM_020184|DFP|2011-12-31|1|15591",
+   "company_id": "BR_CVM_020184",
+   "restricted_windows": [
+    {
+     "exercise_order": "ÚLTIMO",
+     "start_date": "2011-01-01",
+     "end_date": "2011-12-31",
+     "statements": "DFC_MI:0"
+    }
+   ],
+   "equivalence": "equivalente",
+   "basis": "Janela ÚLTIMO de documento só individual: o consolidado não existia no período (em 31/12/2011 a companhia não tinha quaisquer investimentos; cisão da MPX em 05/2012). Não há modelo zerado a anular nem comparativo a substituir; a linha individual do próprio documento entra como operando de observação consolidada posterior, com a marca scope_operand_individual_equivalent, só nesta janela e só a partir da data de disponibilidade da prova. Registro em operand_level_individual_equivalent com evidence_category=documented_consolidated_absence.",
+   "comparability_alert": "perímetro novo após a cisão; FCO 9M12 de +475 mi com linhas atípicas (6.01.02.01 e 6.01.02.11); a linha não volta ao ampliado (receita zero)",
+   "evidence_available_date": "2012-08-13",
+   "created_in": "v17",
+   "evidence_category": "documented_consolidated_absence",
+   "evidence": {
+    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=20390",
+    "source_sha256": "042efe97b79f80a462c6c55ebea02302ca5cdccee66097c6e7e100fc4baa85e8",
+    "source_location": "ccx/20390.pdf p.40: «não tinha quaisquer investimentos»",
+    "local_package": "data/audits/v17_20261030/curadoria/escopo/fontes/ccx/20390.zip"
+   }
+  },
+  {
+   "document_key": "BR_CVM_022691|DFP|2016-12-31|2|65995",
+   "company_id": "BR_CVM_022691",
+   "restricted_windows": [
+    {
+     "exercise_order": "ÚLTIMO",
+     "start_date": "2016-01-01",
+     "end_date": "2016-12-31",
+     "statements": "DFC_MI:0"
+    }
+   ],
+   "equivalence": "equivalente",
+   "basis": "Janela ÚLTIMO de documento só individual: o consolidado não existia no período (única controlada, Agile, inativa e imaterial: a própria nota diz que individual e consolidado se equivalem; consolidação desde 11/05/2017 (Auto Ricci). Versão 2 porque é a mais recente no corte do 2T17). Não há modelo zerado a anular nem comparativo a substituir; a linha individual do próprio documento entra como operando de observação consolidada posterior, com a marca scope_operand_individual_equivalent, só nesta janela e só a partir da data de disponibilidade da prova. Registro em operand_level_individual_equivalent com evidence_category=documented_consolidated_absence.",
+   "comparability_alert": "aquisição da Auto Ricci em 11/05/2017",
+   "evidence_available_date": "2017-05-25",
+   "created_in": "v17",
+   "evidence_category": "documented_consolidated_absence",
+   "evidence": {
+    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=65995",
+    "source_sha256": "77aa71c385a97d7c60f671e33a90873ce029f8367e78fd884a85e688f2287c0d",
+    "source_location": "locamerica/65995.pdf p.36: «individuais e consolidadas se equivalem» | locamerica/67276.pdf p.38: «iniciou a apresentação das demonstrações financeiras consolidadas»",
+    "local_package": "data/audits/v17_20261030/curadoria/escopo/fontes/locamerica/65995.zip"
+   }
+  },
+  {
+   "document_key": "BR_CVM_022691|ITR|2018-03-31|1|73882",
+   "company_id": "BR_CVM_022691",
+   "restricted_windows": [
+    {
+     "exercise_order": "PENÚLTIMO",
+     "start_date": "2017-01-01",
+     "end_date": "2017-03-31",
+     "statements": "DFC_MI:0,DRA:0,DRE:0,DVA:0"
+    }
+   ],
+   "equivalence": "equivalente",
+   "basis": "Comparativo consolidado não apresentado (zerado ou ausente) e individual equivalente pelo critério da v16.2: nenhum documento do ano comparativo publicou consolidado nos fluxos (ITR 1T17 (64636) só individual. A v1 fixada não traz o comparativo consolidado; na v2 (77086) ele é zerado. Entrada na versão fixada: recupera FCO e crescimento do 1T18 e dispensa janela ÚLTIMO em 64636).",
+   "comparability_alert": "aquisição de 2018",
+   "evidence_available_date": "2018-05-07",
+   "created_in": "v17",
+   "evidence_category": "operand_level_individual_equivalent",
+   "evidence": {
+    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=64636",
+    "source_sha256": "2f6dec1bb81cdfeb492e755bd1b6b630df75ecd0e27d5bb3f32adde89f229a60",
+    "source_location": "locamerica/64636.pdf p.32: «individuais e consolidadas se equivalem»",
+    "local_package": "data/audits/v17_20261030/curadoria/escopo/fontes/locamerica/64636.zip"
+   }
+  },
+  {
+   "document_key": "BR_CVM_005258|ITR|2012-03-31|1|17279",
+   "company_id": "BR_CVM_005258",
+   "restricted_windows": [
+    {
+     "exercise_order": "PENÚLTIMO",
+     "start_date": "2011-01-01",
+     "end_date": "2011-03-31",
+     "statements": "DFC_MI:32,DRA:5,DRE:36,DVA:40"
+    }
+   ],
+   "equivalence": "equivalente",
+   "basis": "Comparativo consolidado não apresentado (zerado ou ausente) e individual equivalente pelo critério da v16.2: nenhum documento do ano comparativo publicou consolidado nos fluxos (ITR 1T11 (7583) só individual; o próprio documento diz que em 31/03/2011 não existia consolidado e que as colunas consolidadas estão zeradas).",
+   "comparability_alert": "Associação com a Raia S.A. em 10/11/2011: o comparativo 2011 é só a antiga Drogasil e o consolidado 2012 já inclui a Raia. TTM de 1T12 a 3T12 mistura perímetros; o crescimento de cerca de 135% é perímetro, não orgânico; o ativo médio usa o individual de 2011",
+   "evidence_available_date": "2012-05-10",
+   "created_in": "v17",
+   "evidence_category": "operand_level_individual_equivalent",
+   "evidence": {
+    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=17279",
+    "source_sha256": "e62ab7d988167aaaa4d085525fd7f2fbbd7db50fd70d705b9336235a47988dec",
+    "source_location": "raia/17279.pdf p.37: «não existia consolidado»",
+    "local_package": "data/audits/v17_20261030/curadoria/escopo/fontes/raia/17279.zip"
+   }
+  },
+  {
+   "document_key": "BR_CVM_005258|ITR|2012-06-30|1|20228",
+   "company_id": "BR_CVM_005258",
+   "restricted_windows": [
+    {
+     "exercise_order": "PENÚLTIMO",
+     "start_date": "2011-01-01",
+     "end_date": "2011-06-30",
+     "statements": "DFC_MI:33,DRA:5,DRE:36,DVA:40"
+    },
+    {
+     "exercise_order": "PENÚLTIMO",
+     "start_date": "2011-04-01",
+     "end_date": "2011-06-30",
+     "statements": "DRA:5,DRE:36"
+    }
+   ],
+   "equivalence": "equivalente",
+   "basis": "Comparativo consolidado não apresentado (zerado ou ausente) e individual equivalente pelo critério da v16.2: nenhum documento do ano comparativo publicou consolidado nos fluxos (ITR 2T11 (10708) só individual; mesma nota).",
+   "comparability_alert": "Associação com a Raia S.A. em 10/11/2011: o comparativo 2011 é só a antiga Drogasil e o consolidado 2012 já inclui a Raia. TTM de 1T12 a 3T12 mistura perímetros; o crescimento de cerca de 135% é perímetro, não orgânico; o ativo médio usa o individual de 2011",
+   "evidence_available_date": "2012-08-09",
+   "created_in": "v17",
+   "evidence_category": "operand_level_individual_equivalent",
+   "evidence": {
+    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=20228",
+    "source_sha256": "e9d7a3144f5c5cc9f922228d570f446b7d42782c8b54a5c5ac3b4347d2c6f8c6",
+    "source_location": "raia/20228.pdf p.40: «não existia consolidado»",
+    "local_package": "data/audits/v17_20261030/curadoria/escopo/fontes/raia/20228.zip"
+   }
+  },
+  {
+   "document_key": "BR_CVM_005258|ITR|2012-09-30|1|22453",
+   "company_id": "BR_CVM_005258",
+   "restricted_windows": [
+    {
+     "exercise_order": "PENÚLTIMO",
+     "start_date": "2011-01-01",
+     "end_date": "2011-09-30",
+     "statements": "DFC_MI:36,DRA:5,DRE:36,DVA:40"
+    },
+    {
+     "exercise_order": "PENÚLTIMO",
+     "start_date": "2011-07-01",
+     "end_date": "2011-09-30",
+     "statements": "DRA:5,DRE:36"
+    }
+   ],
+   "equivalence": "equivalente",
+   "basis": "Comparativo consolidado não apresentado (zerado ou ausente) e individual equivalente pelo critério da v16.2: nenhum documento do ano comparativo publicou consolidado nos fluxos (ITR 3T11 (12471) só individual; mesma nota).",
+   "comparability_alert": "Associação com a Raia S.A. em 10/11/2011: o comparativo 2011 é só a antiga Drogasil e o consolidado 2012 já inclui a Raia. TTM de 1T12 a 3T12 mistura perímetros; o crescimento de cerca de 135% é perímetro, não orgânico; o ativo médio usa o individual de 2011",
+   "evidence_available_date": "2012-11-13",
+   "created_in": "v17",
+   "evidence_category": "operand_level_individual_equivalent",
+   "evidence": {
+    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=22453",
+    "source_sha256": "780dc9b34500d518bb036bed3a45045a03148bf1d5f708d40d1c0e646624c626",
+    "source_location": "raia/22453.pdf p.40: «não existia consolidado»",
+    "local_package": "data/audits/v17_20261030/curadoria/escopo/fontes/raia/22453.zip"
+   }
+  },
+  {
+   "document_key": "BR_CVM_025690|DFP|2021-12-31|1|113222",
+   "company_id": "BR_CVM_025690",
+   "restricted_windows": [
+    {
+     "exercise_order": "PENÚLTIMO",
+     "start_date": "2020-01-01",
+     "end_date": "2020-12-31",
+     "statements": "DFC_MI:46,DRA:5,DRE:28,DVA:45"
+    }
+   ],
+   "equivalence": "equivalente",
+   "basis": "Comparativo consolidado não apresentado (zerado ou ausente) e individual equivalente pelo critério da v16.2: nenhum documento do ano comparativo publicou consolidado nos fluxos (DFP 2020 (100167) só individual; a DFP 2021 é a primeira consolidada, 'portanto, não há saldos comparativos').",
+   "comparability_alert": "Primeiro consolidado na DFP 2021: Porto Dias desde 11/2021, Santa Genoveva e Premium no 1T22; crescimento e TTM misturam perímetros",
+   "evidence_available_date": "2022-03-29",
+   "created_in": "v17",
+   "evidence_category": "operand_level_individual_equivalent",
+   "evidence": {
+    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=113222",
+    "source_sha256": "9bf9d43ce60f882911469f4cd23af79bac1d9fd3c183ac51c0234dd934070451",
+    "source_location": "mater_dei/113222.pdf p.24: «primeira demonstração financeira consolidada» | mater_dei/109621.pdf p.17: «Em 2020 a entidade não possuía controle»",
+    "local_package": "data/audits/v17_20261030/curadoria/escopo/fontes/mater_dei/113222.zip"
+   }
+  },
+  {
+   "document_key": "BR_CVM_025690|ITR|2022-03-31|1|114849",
+   "company_id": "BR_CVM_025690",
+   "restricted_windows": [
+    {
+     "exercise_order": "PENÚLTIMO",
+     "start_date": "2021-01-01",
+     "end_date": "2021-03-31",
+     "statements": "DFC_MI:46,DRA:5,DRE:28,DVA:45"
+    }
+   ],
+   "equivalence": "equivalente",
+   "basis": "Comparativo consolidado não apresentado (zerado ou ausente) e individual equivalente pelo critério da v16.2: nenhum documento do ano comparativo publicou consolidado nos fluxos (ITR 1T21 (104136) só individual; primeira investida (SPE) adquirida em 08/09/2021).",
+   "comparability_alert": "Primeiro consolidado na DFP 2021: Porto Dias desde 11/2021, Santa Genoveva e Premium no 1T22; crescimento e TTM misturam perímetros",
+   "evidence_available_date": "2022-05-11",
+   "created_in": "v17",
+   "evidence_category": "operand_level_individual_equivalent",
+   "evidence": {
+    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=109621",
+    "source_sha256": "2b8790bfed6d52a407191b9306db5b1c466291d983a45c5f739f699267d44c57",
+    "source_location": "mater_dei/109621.pdf p.57: «Em 08 de setembro de 2021, a Companhia adquiriu»",
+    "local_package": "data/audits/v17_20261030/curadoria/escopo/fontes/mater_dei/109621.zip"
+   }
+  },
+  {
+   "document_key": "BR_CVM_025690|ITR|2022-06-30|1|119460",
+   "company_id": "BR_CVM_025690",
+   "restricted_windows": [
+    {
+     "exercise_order": "PENÚLTIMO",
+     "start_date": "2021-01-01",
+     "end_date": "2021-06-30",
+     "statements": "DFC_MI:45,DRA:5,DRE:28,DVA:45"
+    },
+    {
+     "exercise_order": "PENÚLTIMO",
+     "start_date": "2021-04-01",
+     "end_date": "2021-06-30",
+     "statements": "DRA:5,DRE:28"
+    }
+   ],
+   "equivalence": "equivalente",
+   "basis": "Comparativo consolidado não apresentado (zerado ou ausente) e individual equivalente pelo critério da v16.2: nenhum documento do ano comparativo publicou consolidado nos fluxos (ITR 2T21 (107705) só individual; primeira investida (SPE) adquirida em 08/09/2021).",
+   "comparability_alert": "Primeiro consolidado na DFP 2021: Porto Dias desde 11/2021, Santa Genoveva e Premium no 1T22; crescimento e TTM misturam perímetros",
+   "evidence_available_date": "2022-08-10",
+   "created_in": "v17",
+   "evidence_category": "operand_level_individual_equivalent",
+   "evidence": {
+    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=109621",
+    "source_sha256": "2b8790bfed6d52a407191b9306db5b1c466291d983a45c5f739f699267d44c57",
+    "source_location": "mater_dei/109621.pdf p.57: «Em 08 de setembro de 2021, a Companhia adquiriu»",
+    "local_package": "data/audits/v17_20261030/curadoria/escopo/fontes/mater_dei/109621.zip"
+   }
+  },
+  {
+   "document_key": "BR_CVM_026069|ITR|2022-03-31|1|114649",
+   "company_id": "BR_CVM_026069",
+   "restricted_windows": [
+    {
+     "exercise_order": "PENÚLTIMO",
+     "start_date": "2021-01-01",
+     "end_date": "2021-03-31",
+     "statements": "DFC_MI:48,DRA:5,DRE:29,DVA:40"
+    }
+   ],
+   "equivalence": "equivalente",
+   "basis": "Comparativo consolidado não apresentado (zerado ou ausente) e individual equivalente pelo critério da v16.2: nenhum documento do ano comparativo publicou consolidado nos fluxos (ITR 1T21 (103718) só individual; aquisições da RCB em 21/08/2021 e da Bauko em 03/11/2021; comparativo consolidado 6M21 do ITR 2T22 igual ao individual).",
+   "comparability_alert": "aquisições RCB (08/2021) e Bauko (11/2021)",
+   "evidence_available_date": "2022-05-10",
+   "created_in": "v17",
+   "evidence_category": "operand_level_individual_equivalent",
+   "evidence": {
+    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=114649",
+    "source_sha256": "a7c2fff5d3ab3798e6a79bb37fb46dd427c67145362baa77cbb832cfb75bdd89",
+    "source_location": "armac/114649.pdf p.39: «aquisições da RCB e Bauko ocorreram em 21 de agosto de 2021»",
+    "local_package": "data/audits/v17_20261030/curadoria/escopo/fontes/armac/114649.zip"
+   }
+  },
+  {
+   "document_key": "BR_CVM_020184|ITR|2013-03-31|1|27002",
+   "company_id": "BR_CVM_020184",
+   "restricted_windows": [
+    {
+     "exercise_order": "PENÚLTIMO",
+     "start_date": "2012-01-01",
+     "end_date": "2012-03-31",
+     "statements": "DFC_MI:26,DRA:5,DRE:30,DVA:40"
+    }
+   ],
+   "equivalence": "equivalente",
+   "basis": "Comparativo consolidado não apresentado (zerado ou ausente) e individual equivalente pelo critério da v16.2: nenhum documento do ano comparativo publicou consolidado nos fluxos (ITR 1T12 (17525) só individual; sem investimentos antes da cisão de 05/2012).",
+   "comparability_alert": "perímetro novo após a cisão",
+   "evidence_available_date": "2013-05-09",
+   "created_in": "v17",
+   "evidence_category": "operand_level_individual_equivalent",
+   "evidence": {
+    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=20390",
+    "source_sha256": "042efe97b79f80a462c6c55ebea02302ca5cdccee66097c6e7e100fc4baa85e8",
+    "source_location": "ccx/20390.pdf p.40: «não tinha quaisquer investimentos»",
+    "local_package": "data/audits/v17_20261030/curadoria/escopo/fontes/ccx/20390.zip"
+   }
+  },
+  {
+   "document_key": "BR_CVM_024252|ITR|2018-03-31|1|73840",
+   "company_id": "BR_CVM_024252",
+   "restricted_windows": [
+    {
+     "exercise_order": "PENÚLTIMO",
+     "start_date": "2017-01-01",
+     "end_date": "2017-03-31",
+     "statements": "DFC_MI:39,DRA:5,DRE:33,DVA:41"
+    }
+   ],
+   "equivalence": "equivalente",
+   "basis": "Comparativo consolidado não apresentado (zerado ou ausente) e individual equivalente pelo critério da v16.2: nenhum documento do ano comparativo publicou consolidado nos fluxos (ITR 1T17 (69098) só individual; Smiles S.A. incorporada em 01/07/2017, antes disso a companhia era a Webjet Participações, sem controladas; comparativo consolidado 6M17 do ITR 2T18 igual ao individual).",
+   "comparability_alert": "negócio Smiles só desde 07/2017: FCO TTM do 1T18 mistura perímetros",
+   "evidence_available_date": "2018-05-07",
+   "created_in": "v17",
+   "evidence_category": "operand_level_individual_equivalent",
+   "evidence": {
+    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=73840",
+    "source_sha256": "0522d32981e80ec6148c7b2384dde53b8836416ad450c8e45553d9d543592459",
+    "source_location": "smiles_fidelidade/73840.pdf p.22: «reorganização societária realizada em 1º de julho de 2017»",
+    "local_package": "data/audits/v17_20261030/curadoria/escopo/fontes/smiles_fidelidade/73840.zip"
+   }
+  },
+  {
+   "document_key": "BR_CVM_011592|DFP|2016-12-31|3|63891",
+   "company_id": "BR_CVM_011592",
+   "restricted_windows": [
+    {
+     "exercise_order": "PENÚLTIMO",
+     "start_date": "2015-01-01",
+     "end_date": "2015-12-31",
+     "statements": "DFC_MI:0,DRA:0,DRE:0,DVA:0"
+    }
+   ],
+   "equivalence": "equivalente",
+   "basis": "Comparativo consolidado não apresentado (zerado ou ausente) e individual equivalente pelo critério da v16.2: nenhum documento do ano comparativo publicou consolidado nos fluxos (DFP 2015 (54529) só individual; primeiras demonstrações consolidadas em 31/12/2016 (Indupa). Versão fixada da entrada 64774).",
+   "comparability_alert": "aquisição da Indupa em 2016",
+   "evidence_available_date": "2017-03-30",
+   "created_in": "v17",
+   "evidence_category": "operand_level_individual_equivalent",
+   "evidence": {
+    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=63891",
+    "source_sha256": "3bf8dc2e43b9ad1021a8cb85f62a72428ca463b331c7757d59349858d7d60723",
+    "source_location": "versoes/63891.pdf p.40: «pela primeira vez em 31 de dezembro de 2016, demonstrações financeiras consolidadas»",
+    "local_package": "data/audits/v17_20261030/curadoria/escopo/fontes/versoes/63891.zip"
+   }
+  },
+  {
+   "document_key": "BR_CVM_022780|ITR|2013-09-30|1|32655",
+   "company_id": "BR_CVM_022780",
+   "restricted_windows": [
+    {
+     "exercise_order": "PENÚLTIMO",
+     "start_date": "2012-01-01",
+     "end_date": "2012-09-30",
+     "statements": "DFC_MI:0,DRA:0,DRE:0,DVA:0"
+    },
+    {
+     "exercise_order": "PENÚLTIMO",
+     "start_date": "2012-07-01",
+     "end_date": "2012-09-30",
+     "statements": "DRA:0,DRE:0"
+    }
+   ],
+   "equivalence": "equivalente",
+   "basis": "Comparativo consolidado não apresentado (zerado ou ausente) e individual equivalente pelo critério da v16.2: nenhum documento do ano comparativo publicou consolidado nos fluxos (ITR 3T12 (22403) só individual; única controlada constituída em 08/10/2012. Versão fixada da entrada 38137).",
+   "comparability_alert": null,
+   "evidence_available_date": "2013-11-12",
+   "created_in": "v17",
+   "evidence_category": "operand_level_individual_equivalent",
+   "evidence": {
+    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=32655",
+    "source_sha256": "568d3fa2f5de62512c74af3c3b4c2b4c9979e0681f3195de75a8a733bb26cf24",
+    "source_location": "versoes/32655.pdf p.35: «foi constituída em 08 de outubro de 2012»",
+    "local_package": "data/audits/v17_20261030/curadoria/escopo/fontes/versoes/32655.zip"
+   }
+  },
+  {
+   "document_key": "BR_CVM_018368|DFP|2023-12-31|1|134350",
+   "company_id": "BR_CVM_018368",
+   "restricted_windows": [
+    {
+     "exercise_order": "ÚLTIMO",
+     "start_date": null,
+     "end_date": "2023-12-31",
+     "statements": "BPA:0,BPP:0"
+    }
+   ],
+   "equivalence": "equivalente",
+   "basis": "Balanço consolidado de 31/12/2023 não apresentado: a controlada Rio Sapucaí-Mirim foi incorporada em 01/12/2023 e o documento avisa que o BP consolidado traz só o comparativo; DRE e DFC consolidados seguem válidos. O saldo individual do mesmo documento é o único balanço da companhia na data.",
+   "comparability_alert": "Rio Sapucaí-Mirim incorporada em 01/12/2023",
+   "evidence_available_date": "2024-02-29",
+   "created_in": "v17",
+   "evidence_category": "operand_level_individual_equivalent",
+   "evidence": {
+    "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=134350",
+    "source_sha256": "da37eb4b87bdc7620b3fcb3c68c8bc8c8d9c5cff9206bd87658974acf7afbcab",
+    "source_location": "rio/134350.pdf p.16: «apresentaremos apenas os saldos comparativos»",
+    "local_package": "data/audits/v17_20261030/curadoria/escopo/fontes/rio/134350.zip"
+   }
+  }
+ ],
+ "correcoes": [
+  {
+   "document_key": "BR_CVM_025232|ITR|2021-06-30|2|107957",
+   "janela": "2020-01-01..2020-06-30",
+   "statements": "DFC_MD:17,DFC_MI:0,DRA:6,DRE:38,DVA:40"
+  }
+ ]
+}

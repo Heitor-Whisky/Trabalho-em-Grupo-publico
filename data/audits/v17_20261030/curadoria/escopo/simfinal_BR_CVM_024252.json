@@ -1,0 +1,18 @@
+[
+{
+"company_id": "BR_CVM_024252",
+"reference_date": "2018-03-31",
+"variable": "cfo_ttm",
+"antes": 746821000.0,
+"depois": 749725000.0,
+"razoes": ""
+},
+{
+"company_id": "BR_CVM_024252",
+"reference_date": "2018-03-31",
+"variable": "ebit_ttm",
+"antes": 485826000.0,
+"depois": 487537000.0,
+"razoes": ""
+}
+]

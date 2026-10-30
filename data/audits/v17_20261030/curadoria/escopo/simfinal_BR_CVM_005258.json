@@ -1,0 +1,98 @@
+[
+{
+"company_id": "BR_CVM_005258",
+"reference_date": "2012-03-31",
+"variable": "cfo_ttm",
+"antes": null,
+"depois": -46651000.0,
+"razoes": ""
+},
+{
+"company_id": "BR_CVM_005258",
+"reference_date": "2012-03-31",
+"variable": "revenue_ttm",
+"antes": null,
+"depois": 3444416000.0,
+"razoes": ""
+},
+{
+"company_id": "BR_CVM_005258",
+"reference_date": "2012-03-31",
+"variable": "ebit_ttm",
+"antes": null,
+"depois": 91514000.0,
+"razoes": ""
+},
+{
+"company_id": "BR_CVM_005258",
+"reference_date": "2012-03-31",
+"variable": "revenue_ytd_same_doc_prior_year",
+"antes": null,
+"depois": 522050000.0,
+"razoes": ""
+},
+{
+"company_id": "BR_CVM_005258",
+"reference_date": "2012-06-30",
+"variable": "cfo_ttm",
+"antes": null,
+"depois": -47564000.0,
+"razoes": ""
+},
+{
+"company_id": "BR_CVM_005258",
+"reference_date": "2012-06-30",
+"variable": "revenue_ttm",
+"antes": null,
+"depois": 4200302000.0,
+"razoes": ""
+},
+{
+"company_id": "BR_CVM_005258",
+"reference_date": "2012-06-30",
+"variable": "ebit_ttm",
+"antes": null,
+"depois": 122960000.0,
+"razoes": ""
+},
+{
+"company_id": "BR_CVM_005258",
+"reference_date": "2012-06-30",
+"variable": "revenue_ytd_same_doc_prior_year",
+"antes": null,
+"depois": 1089596000.0,
+"razoes": ""
+},
+{
+"company_id": "BR_CVM_005258",
+"reference_date": "2012-09-30",
+"variable": "cfo_ttm",
+"antes": null,
+"depois": 88463000.0,
+"razoes": ""
+},
+{
+"company_id": "BR_CVM_005258",
+"reference_date": "2012-09-30",
+"variable": "revenue_ttm",
+"antes": null,
+"depois": 4995691000.0,
+"razoes": ""
+},
+{
+"company_id": "BR_CVM_005258",
+"reference_date": "2012-09-30",
+"variable": "ebit_ttm",
+"antes": null,
+"depois": 137623000.0,
+"razoes": ""
+},
+{
+"company_id": "BR_CVM_005258",
+"reference_date": "2012-09-30",
+"variable": "revenue_ytd_same_doc_prior_year",
+"antes": null,
+"depois": 1690418000.0,
+"razoes": ""
+}
+]

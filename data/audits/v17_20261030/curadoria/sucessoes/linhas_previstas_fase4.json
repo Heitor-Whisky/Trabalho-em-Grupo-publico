@@ -1,0 +1,107 @@
+{
+  "chaves_necessarias": {
+    "market_signals.signal_previous_selection_strict": true,
+    "liquidity_successions_cross_issuer": true,
+    "market_signals.signal_successions": "já ligada na v16.2"
+  },
+  "signal_previous_selection_predecessors": [
+    {
+      "company_id": "BR_CVM_024929",
+      "predecessor": "BR_CVM_017639"
+    },
+    {
+      "company_id": "BR_CVM_025640",
+      "predecessor": "BR_CVM_018970"
+    },
+    {
+      "company_id": "BR_CVM_026441",
+      "predecessor": "BR_CVM_023426"
+    },
+    {
+      "company_id": "BR_CVM_026620",
+      "predecessor": "BR_CVM_002577"
+    },
+    {
+      "company_id": "BR_CVM_024252",
+      "predecessor": "BR_CVM_023140"
+    }
+  ],
+  "sucessoes_liquidez": [
+    {
+      "company_id": "BR_CVM_024929",
+      "provider_symbol": "TIMS3.SA",
+      "predecessor_symbol": "TIMP3.B3",
+      "succession_date": "2020-10-13",
+      "successor_listed_before": "false",
+      "predecessor_company_id": "BR_CVM_017639"
+    },
+    {
+      "company_id": "BR_CVM_025640",
+      "provider_symbol": "AESB3.B3",
+      "predecessor_symbol": "TIET3.B3",
+      "succession_date": "2021-03-29",
+      "successor_listed_before": "false",
+      "predecessor_company_id": "BR_CVM_018970"
+    },
+    {
+      "company_id": "BR_CVM_026441",
+      "provider_symbol": "SRNA3.B3",
+      "predecessor_symbol": "OMGE3.B3",
+      "succession_date": "2021-12-27",
+      "successor_listed_before": "false",
+      "predecessor_company_id": "BR_CVM_023426"
+    },
+    {
+      "company_id": "BR_CVM_026620",
+      "provider_symbol": "AURE3.SA",
+      "predecessor_symbol": "CESP3.B3",
+      "succession_date": "2022-03-28",
+      "successor_listed_before": "false",
+      "predecessor_company_id": "BR_CVM_002577"
+    },
+    {
+      "company_id": "BR_CVM_024252",
+      "provider_symbol": "SMLS3.B3",
+      "predecessor_symbol": "SMLE3.B3",
+      "succession_date": "2017-10-23",
+      "successor_listed_before": "false",
+      "predecessor_company_id": "BR_CVM_023140"
+    }
+  ],
+  "SUCCESSORS_acrescentar": [
+    "BR_CVM_024929",
+    "BR_CVM_025640",
+    "BR_CVM_026441",
+    "BR_CVM_026620",
+    "BR_CVM_024252"
+  ],
+  "maturity_predecessors_se_alinhado": {
+    "linhas": [
+      {
+        "company_id": "BR_CVM_017450",
+        "predecessor": "BR_CVM_023450"
+      },
+      {
+        "company_id": "BR_CVM_024929",
+        "predecessor": "BR_CVM_017639"
+      },
+      {
+        "company_id": "BR_CVM_025640",
+        "predecessor": "BR_CVM_018970"
+      },
+      {
+        "company_id": "BR_CVM_026441",
+        "predecessor": "BR_CVM_023426"
+      },
+      {
+        "company_id": "BR_CVM_026620",
+        "predecessor": "BR_CVM_002577"
+      },
+      {
+        "company_id": "BR_CVM_024252",
+        "predecessor": "BR_CVM_023140"
+      }
+    ],
+    "efeito": "Não faz parte dos três arquivos pedidos. O plano pede alinhar; a Rumo também falta hoje. Muda prior_eligible_formations e maturity_via_predecessor e os cenários com_maturacao_4; a linha principal não tem regra de maturação."
+  }
+}

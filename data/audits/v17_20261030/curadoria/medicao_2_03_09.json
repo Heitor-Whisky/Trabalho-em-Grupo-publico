@@ -1,0 +1,19 @@
+{
+ "arquivos": 205,
+ "usados": 205,
+ "segundos": 2.2,
+ "pico_rss_gb": 1.59,
+ "linhas": 40095,
+ "companhias": 390,
+ "documentos": 20074,
+ "rotulos": [
+  [
+   "Participação dos Acionistas Não Controladores",
+   40095
+  ]
+ ],
+ "companhias_da_base_com_a_conta": 338,
+ "companhias_da_base": 352,
+ "linhas_ultimo": 20067,
+ "nao_zero_ultimo": 12037
+}

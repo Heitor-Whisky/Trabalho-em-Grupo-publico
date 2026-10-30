@@ -1,0 +1,84 @@
+{
+  "sucessora": {
+    "company_id": "BR_CVM_024252",
+    "papel": "SMLS3",
+    "provider_symbol": "SMLS3.B3",
+    "primeiro_pregao": "2017-10-23"
+  },
+  "antecessora": {
+    "company_id": "BR_CVM_023140",
+    "papel": "SMLE3",
+    "provider_symbol": "SMLE3.B3",
+    "ultimo_pregao": "2017-10-20"
+  },
+  "relacao": "1 ação ordinária da Smiles Fidelidade para cada 1 ação ordinária da Smiles S.A. (item 2.1 do Fato Relevante de 06/06/2017; cláusula 4.1 do Protocolo na ata da AGE; Fato Relevante de 18/10/2017)",
+  "eficacia_da_incorporacao": "2017-07-01",
+  "nota": "Compatível com a v11.3 (LEIA_ME da base no commit 57ae9ec; a pasta saiu do disco). A regra de lá é de amostra: os fundamentos de um emissor extinto não explicam a janela inteira posterior à extinção, e por isso a Smiles S.A. fica fora da principal depois de 30/06/2017 (company_periods). O par não muda isso: a linha 2017-06-30 continua fora e a sensibilidade com_continuidade_economica_smiles segue igual. Ele só leva meses de preço ao beta da SMLS3, como TIET <- GETI, par que usa a mesma identidade estrita da AES Tietê e está na formação desde a v16. De 01/07 a 20/10/2017 o código SMLE3 já era ação da incorporadora. A frase da v11.3 'a continuidade econômica aparece só como sensibilidade' é anterior à decisão de 17/10/2026 (maturação) e à correção 5 da v16: pede o visto do pesquisador. Conferência de preço: SMLE3 R$ 92,82; 1º fechamento da SMLS3 R$ 91,00.",
+  "documentos": [
+    {
+      "sequencia": "109737",
+      "codigo_cvm": "23140",
+      "entrega": "2017-06-06",
+      "categoria": "Fato Relevante",
+      "assunto": "Reorganização societária: relação de 1:1",
+      "arquivo": "data/audits/v17_20261030/curadoria/sucessoes/fontes/smls3_smle3/109737.pdf",
+      "sha256": "ce0117a25fea393d71452095554e640b5b7dcb5b2afffcb5045db0bc8c1da6a7"
+    },
+    {
+      "sequencia": "109738",
+      "codigo_cvm": "23140",
+      "entrega": "2017-06-06",
+      "categoria": "Assembleia",
+      "assunto": "Protocolo e Justificação",
+      "arquivo": "data/audits/v17_20261030/curadoria/sucessoes/fontes/smls3_smle3/109738.pdf",
+      "sha256": "3a7b76d9059cc622fb29620e014afbe0f050ad8ee0d99d6a9d99f36a58fb30d9"
+    },
+    {
+      "sequencia": "112557",
+      "codigo_cvm": "23140",
+      "entrega": "2017-06-30",
+      "categoria": "Assembleia",
+      "assunto": "Ata da AGE de 30/06/2017, com o protocolo",
+      "arquivo": "data/audits/v17_20261030/curadoria/sucessoes/fontes/smls3_smle3/112557.pdf",
+      "sha256": "65a0003e45aa3990e37ee5dbd4bbf5d58e1cc3924ffbf3510c9fd2087fc18890"
+    },
+    {
+      "sequencia": "112589",
+      "codigo_cvm": "23140",
+      "entrega": "2017-07-01",
+      "categoria": "Fato Relevante",
+      "assunto": "Aprovação da incorporação em 01/07/2017",
+      "arquivo": "data/audits/v17_20261030/curadoria/sucessoes/fontes/smls3_smle3/112589.pdf",
+      "sha256": "57f8ac060e02f418b5c0f59dcec588e74bb459c8dd7002018c55040c4c7af230"
+    },
+    {
+      "sequencia": "116699",
+      "codigo_cvm": "23140",
+      "entrega": "2017-08-04",
+      "categoria": "Fato Relevante",
+      "assunto": "Fim do prazo de retirada; incorporada em 01/07/2017",
+      "arquivo": "data/audits/v17_20261030/curadoria/sucessoes/fontes/smls3_smle3/116699.pdf",
+      "sha256": "3b4627de4c49ef208648a26f39800ec7769b7b1c069ed062c4a21782a4f493fa"
+    },
+    {
+      "sequencia": "125824",
+      "codigo_cvm": "23140",
+      "entrega": "2017-10-18",
+      "categoria": "Fato Relevante",
+      "assunto": "Último pregão SMLE3 e início SMLS3",
+      "arquivo": "data/audits/v17_20261030/curadoria/sucessoes/fontes/smls3_smle3/125824.pdf",
+      "sha256": "f246c81ca0b51aaf6b24477d841bdfbb3b27a2afe65af4d3f029f2ca7b8b59ba"
+    },
+    {
+      "sequencia": "125825",
+      "codigo_cvm": "24252",
+      "entrega": "2017-10-18",
+      "categoria": "Fato Relevante",
+      "assunto": "Mesmo fato relevante sob o código 24252 (os mesmos bytes do 125824)",
+      "arquivo": "data/audits/v17_20261030/curadoria/sucessoes/fontes/smls3_smle3/125825.pdf",
+      "sha256": "f246c81ca0b51aaf6b24477d841bdfbb3b27a2afe65af4d3f029f2ca7b8b59ba"
+    }
+  ],
+  "baixados_em": "2026-10-30",
+  "autorizacao": "pesquisador, 30/10/2026: downloads do RAD e IPE autorizados pela aprovação do PLANO_V17 (Fase 2), só para os casos listados"
+}

@@ -1,0 +1,17 @@
+company_id,ticker,formation_date,reference_date,document_type,revenue_ttm,ponte,classe,decisao,evidencia,sha256,complete_ampliado,complete_mercado
+BR_CVM_012572,RCSL4,2016-03-31,2015-09-30,ITR,-11000.0,-11000.0,real,manter,Receita negativa no próprio documento (distratos); ponte igual ao TTM ou DFP com o valor.,,True,False
+BR_CVM_016101,GFSA3,2017-12-31,2017-09-30,ITR,-57870000.0,707934000.0,artefato,asset_turnover_na,"ITR 09/2016 com 1.418 mi contra comparativo de 652 mi no ITR 09/2017 (ZIPs CVM). O TTM soma o primeiro; a ponte (708 mi) está na base do documento. Ligo a diferença à Tenda como operação descontinuada, sem ter lido o documento.",f2e626260461ec4e04614d32212ca8dc5a1be7c5b56c261343eb8866c9ed5f26,True,False
+BR_CVM_016306,RSID3,2023-03-31,2022-12-31,DFP,-37403000.0,,real,manter,Receita negativa no próprio documento (distratos); ponte igual ao TTM ou DFP com o valor.,,True,False
+BR_CVM_016306,RSID3,2023-06-30,2023-03-31,ITR,-56627000.0,-56627000.0,real,manter,Receita negativa no próprio documento (distratos); ponte igual ao TTM ou DFP com o valor.,,False,False
+BR_CVM_016306,RSID3,2023-09-30,2023-06-30,ITR,-42424000.0,-42424000.0,real,manter,Receita negativa no próprio documento (distratos); ponte igual ao TTM ou DFP com o valor.,,False,False
+BR_CVM_016306,RSID3,2023-12-31,2023-09-30,ITR,-47019000.0,-47019000.0,real,manter,Receita negativa no próprio documento (distratos); ponte igual ao TTM ou DFP com o valor.,,True,False
+BR_CVM_018970,TIET11,2016-09-30,2016-06-30,ITR,-3868792000.0,2064072000.0,artefato,asset_turnover_na,"O ITR 06/2015 traz receita de 7.290 mi e o comparativo do ITR 06/2016 traz 1.357 mi (ZIPs CVM). O TTM soma o primeiro; a ponte (2.064 mi) está na base do documento. Ligo a diferença à reorganização societária da época (saída da Eletropaulo), sem ter lido o documento.",3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21,True,False
+BR_CVM_020702,VIVR3,2016-12-31,2016-09-30,ITR,-3238000.0,-3238000.0,real,manter,Receita negativa no próprio documento (distratos); ponte igual ao TTM ou DFP com o valor.,,True,False
+BR_CVM_020702,VIVR3,2017-03-31,2016-12-31,DFP,-17954000.0,,real,manter,Receita negativa no próprio documento (distratos); ponte igual ao TTM ou DFP com o valor.,,True,False
+BR_CVM_020702,VIVR3,2017-06-30,2017-03-31,ITR,-29719000.0,-29719000.0,real,manter,Receita negativa no próprio documento (distratos); ponte igual ao TTM ou DFP com o valor.,,True,False
+BR_CVM_020702,VIVR3,2017-09-30,2017-06-30,ITR,-55864000.0,-55864000.0,real,manter,Receita negativa no próprio documento (distratos); ponte igual ao TTM ou DFP com o valor.,,True,False
+BR_CVM_020702,VIVR3,2019-12-31,2019-09-30,ITR,-39398000.0,-39398000.0,real,manter,Receita negativa no próprio documento (distratos); ponte igual ao TTM ou DFP com o valor.,,True,False
+BR_CVM_020702,VIVR3,2020-03-31,2019-12-31,DFP,-145261000.0,,real,manter,Receita negativa no próprio documento (distratos); ponte igual ao TTM ou DFP com o valor.,,True,False
+BR_CVM_020702,VIVR3,2020-06-30,2020-03-31,ITR,-132066000.0,-132066000.0,real,manter,Receita negativa no próprio documento (distratos); ponte igual ao TTM ou DFP com o valor.,,False,False
+BR_CVM_020702,VIVR3,2020-09-30,2020-06-30,ITR,-66140000.0,-66140000.0,real,manter,Receita negativa no próprio documento (distratos); ponte igual ao TTM ou DFP com o valor.,,False,False
+BR_CVM_020702,VIVR3,2020-12-31,2020-09-30,ITR,-9969000.0,-9969000.0,real,manter,Receita negativa no próprio documento (distratos); ponte igual ao TTM ou DFP com o valor.,,False,False

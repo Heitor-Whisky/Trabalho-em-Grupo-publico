@@ -1,0 +1,6 @@
+sucessora,sucessora_company_id,antecessora_company_id,papeis_selecionados_antecessora,linhas_selecionadas_antecessora,linhas_base_sucessora,beta_nulo_v16_2,mom_nulo_v16_2,ganha_beta_a,ganha_mom_a,ganha_beta_b,ganha_mom_b,beta_muda_valor,beta_igual,formacoes_novas_b,formacoes_novas_contabil_utilizavel,fallback_vira_main_formacao,fallback_vira_main_base,entra_mercado_a,entra_mercado_b,beta_max_dif_a_b,beta_max_dif_b_c
+TIMS3,BR_CVM_024929,BR_CVM_017639,TIMP3,38,21,6,2,6,0,6,2,12,3,2,2,2,2,3,5,2.220446049250313e-16,3.3306690738754696e-16
+AESB3,BR_CVM_025640,BR_CVM_018970,"TIET11,TIET3,TIET4",18,7,3,4,3,0,3,0,4,0,2,1,2,0,0,0,2.220446049250313e-16,0.09576787359066674
+SRNA3,BR_CVM_026441,BR_CVM_023426,OMGE3,14,11,5,4,5,0,5,0,6,0,2,0,2,0,1,1,2.220446049250313e-16,2.220446049250313e-16
+AURE3,BR_CVM_026620,BR_CVM_002577,"CESP3,CESP6",43,16,7,2,7,0,7,0,9,0,2,2,2,2,5,5,2.220446049250313e-16,0.09589271622723927
+SMLS3,BR_CVM_024252,BR_CVM_023140,SMLE3,16,11,6,2,6,0,6,0,5,0,2,1,2,2,4,4,2.220446049250313e-16,2.220446049250313e-16

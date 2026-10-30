@@ -1,0 +1,58 @@
+[
+{
+"company_id": "BR_CVM_025690",
+"reference_date": "2021-12-31",
+"variable": "revenue_ytd_same_doc_prior_year",
+"antes": null,
+"depois": 717861000.0,
+"razoes": ""
+},
+{
+"company_id": "BR_CVM_025690",
+"reference_date": "2022-03-31",
+"variable": "cfo_ttm",
+"antes": null,
+"depois": 174814000.0,
+"razoes": ""
+},
+{
+"company_id": "BR_CVM_025690",
+"reference_date": "2022-03-31",
+"variable": "revenue_ttm",
+"antes": null,
+"depois": 1140280000.0,
+"razoes": ""
+},
+{
+"company_id": "BR_CVM_025690",
+"reference_date": "2022-03-31",
+"variable": "ebit_ttm",
+"antes": null,
+"depois": 253885000.0,
+"razoes": ""
+},
+{
+"company_id": "BR_CVM_025690",
+"reference_date": "2022-03-31",
+"variable": "revenue_ytd_same_doc_prior_year",
+"antes": null,
+"depois": 226760000.0,
+"razoes": ""
+},
+{
+"company_id": "BR_CVM_025690",
+"reference_date": "2022-06-30",
+"variable": "cfo_ttm",
+"antes": null,
+"depois": 171916000.0,
+"razoes": ""
+},
+{
+"company_id": "BR_CVM_025690",
+"reference_date": "2022-06-30",
+"variable": "revenue_ytd_same_doc_prior_year",
+"antes": null,
+"depois": 495690000.0,
+"razoes": ""
+}
+]

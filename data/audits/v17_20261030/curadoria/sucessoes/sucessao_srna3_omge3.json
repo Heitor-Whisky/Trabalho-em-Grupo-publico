@@ -1,0 +1,102 @@
+{
+  "sucessora": {
+    "company_id": "BR_CVM_026441",
+    "papel": "SRNA3",
+    "provider_symbol": "SRNA3.B3",
+    "primeiro_pregao": "2021-12-27"
+  },
+  "antecessora": {
+    "company_id": "BR_CVM_023426",
+    "papel": "OMGE3",
+    "provider_symbol": "OMGE3.B3",
+    "ultimo_pregao": "2021-12-23"
+  },
+  "relacao": "2,263126202252 novas ações ordinárias da Omega Energia para cada ação da Omega Geração (Nova Relação de Substituição, Fato Relevante de 28/10/2021; 2º Aditamento; Aviso aos Acionistas de 19/12/2021)",
+  "eficacia_da_incorporacao": "2021-12-23",
+  "nota": "A relação mudou duas vezes: 1,489821827147 no protocolo de 24/09/2021, 2,053620113363 no 1º Aditamento (07/10/2021) e 2,263126202252 na AGE de 28/10/2021; vale a última. O papel negociou como MEGA3 e hoje é SRNA3: mesmo emissor (código CVM 26441, Omega Energia e depois Serena Energia no índice do IPE; candidatos_v16.csv traz predecessor_ticker MEGA3). Ressalva de perímetro: a operação combina a Omega Geração com a Omega Desenvolvimento, e a Omega Geração representa 81,51% da Omega Energia, então os meses da OMGE3 não têm o negócio inteiro. Conferência de preço: OMGE3 R$ 27,57 / 2,2631 = R$ 12,18; 1º fechamento da SRNA3.B3 R$ 11,80. Os PDFs 451999, 452001, 450064 e 453469 são imagem e foram lidos como imagem (texto vazio em fontes/).",
+  "documentos": [
+    {
+      "sequencia": "428215",
+      "codigo_cvm": "23426",
+      "entrega": "2021-09-25",
+      "categoria": "Fato Relevante",
+      "assunto": "Combinação de negócios: relação inicial",
+      "arquivo": "data/audits/v17_20261030/curadoria/sucessoes/fontes/srna3_omge3/428215.pdf",
+      "sha256": "ef656f4a8aaf5ab866c6b48937c1aea554423a19e379f91c21fd482befc48416"
+    },
+    {
+      "sequencia": "431024",
+      "codigo_cvm": "23426",
+      "entrega": "2021-10-07",
+      "categoria": "Fato Relevante",
+      "assunto": "1º Aditamento: nova relação",
+      "arquivo": "data/audits/v17_20261030/curadoria/sucessoes/fontes/srna3_omge3/431024.pdf",
+      "sha256": "25cb16dcbe92da0cfad44a0f005d8a6f219c407c4ce77349978ec9926f0c1c6b"
+    },
+    {
+      "sequencia": "435721",
+      "codigo_cvm": "23426",
+      "entrega": "2021-10-28",
+      "categoria": "Fato Relevante",
+      "assunto": "AGE de 28/10/2021 e Nova Relação de Substituição",
+      "arquivo": "data/audits/v17_20261030/curadoria/sucessoes/fontes/srna3_omge3/435721.pdf",
+      "sha256": "af12478a8f9429644e2c41e2c1f19efb15178445c49ff2a673db75184cd319d1"
+    },
+    {
+      "sequencia": "435782",
+      "codigo_cvm": "23426",
+      "entrega": "2021-10-28",
+      "categoria": "Assembleia",
+      "assunto": "Protocolo e Justificação com aditamentos",
+      "arquivo": "data/audits/v17_20261030/curadoria/sucessoes/fontes/srna3_omge3/435782.pdf",
+      "sha256": "4109e300a9da17f69c374997bac155978fedca14d90791097488a08499a7e833"
+    },
+    {
+      "sequencia": "436640",
+      "codigo_cvm": "23426",
+      "entrega": "2021-11-01",
+      "categoria": "Assembleia",
+      "assunto": "Ata da AGE de 28/10/2021",
+      "arquivo": "data/audits/v17_20261030/curadoria/sucessoes/fontes/srna3_omge3/436640.pdf",
+      "sha256": "bf1a4fbd29f6be14a63a98ae46a05d1a64b181e1b23e10be93d11f982fec6438"
+    },
+    {
+      "sequencia": "451999",
+      "codigo_cvm": "23426",
+      "entrega": "2021-12-19",
+      "categoria": "Fato Relevante",
+      "assunto": "Implemento da incorporação em 23/12/2021",
+      "arquivo": "data/audits/v17_20261030/curadoria/sucessoes/fontes/srna3_omge3/451999.pdf",
+      "sha256": "f1adc06f449a35e8b66f30533b793b4e5988335a34bbb1d9b8a71a5f33230f89"
+    },
+    {
+      "sequencia": "452001",
+      "codigo_cvm": "23426",
+      "entrega": "2021-12-19",
+      "categoria": "Aviso aos Acionistas",
+      "assunto": "Fechamento: relação, último pregão e início da MEGA3",
+      "arquivo": "data/audits/v17_20261030/curadoria/sucessoes/fontes/srna3_omge3/452001.pdf",
+      "sha256": "94cd537b0163b70dd311ac9bd44f3f63e74e473c262368b0dea76d8a7e16fcdd"
+    },
+    {
+      "sequencia": "450064",
+      "codigo_cvm": "26441",
+      "entrega": "2021-12-13",
+      "categoria": "Fato Relevante",
+      "assunto": "Listagem e registro da Omega Energia",
+      "arquivo": "data/audits/v17_20261030/curadoria/sucessoes/fontes/srna3_omge3/450064.pdf",
+      "sha256": "a260e5401338911008b0e5cd4ed4184e2b05a5cd7069276bc8fce55902a60f52"
+    },
+    {
+      "sequencia": "453469",
+      "codigo_cvm": "26441",
+      "entrega": "2021-12-23",
+      "categoria": "Fato Relevante",
+      "assunto": "Consumação em 23/12/2021",
+      "arquivo": "data/audits/v17_20261030/curadoria/sucessoes/fontes/srna3_omge3/453469.pdf",
+      "sha256": "f3bc10b022db35faa5136517c2dc61ab7093e86fe481c24ff4b4cc6c8e0903c2"
+    }
+  ],
+  "baixados_em": "2026-10-30",
+  "autorizacao": "pesquisador, 30/10/2026: downloads do RAD e IPE autorizados pela aprovação do PLANO_V17 (Fase 2), só para os casos listados"
+}

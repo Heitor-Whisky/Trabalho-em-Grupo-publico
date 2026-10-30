@@ -1,0 +1,31 @@
+company_id,formation_date,quebra_comparabilidade_crescimento,quebra_comparabilidade_nivel,evento_conhecido_na_formacao,data_evento_economico,evento_societario,evento_ids,datas_eventos_economicos,data_conhecimento_evento,nota_crescimento,origem
+BR_CVM_005258,2016-03-31,true,true,true,2015-10-01,Raia Drogasil: aquisição de 55% da 4Bio (01/10/2015),V17-RADL-2015,2015-10-01,2015-10-01,"",curadoria_v17
+BR_CVM_005258,2016-06-30,true,true,true,2015-10-01,Raia Drogasil: aquisição de 55% da 4Bio (01/10/2015),V17-RADL-2015,2015-10-01,2015-10-01,"",curadoria_v17
+BR_CVM_005258,2016-09-30,true,true,true,2015-10-01,Raia Drogasil: aquisição de 55% da 4Bio (01/10/2015),V17-RADL-2015,2015-10-01,2015-10-01,"",curadoria_v17
+BR_CVM_005258,2016-12-31,true,true,true,2015-10-01,Raia Drogasil: aquisição de 55% da 4Bio (01/10/2015),V17-RADL-2015,2015-10-01,2015-10-01,"",curadoria_v17
+BR_CVM_005258,2017-03-31,true,false,true,2015-10-01,Raia Drogasil: aquisição de 55% da 4Bio (01/10/2015),V17-RADL-2015,2015-10-01,2015-10-01,"",curadoria_v17
+BR_CVM_022470,2025-03-31,false,true,true,2024-12-31,"Magazine Luiza: FCO reapresentado, fornecedores passam ao operacional (DFP 2024)",V17-FCO-MGLU-2024,2024-12-31,2025-03-13,"",curadoria_v17_fco
+BR_CVM_022470,2025-06-30,false,true,true,2024-12-31,"Magazine Luiza: FCO reapresentado, fornecedores passam ao operacional (DFP 2024)",V17-FCO-MGLU-2024,2024-12-31,2025-03-13,"",curadoria_v17_fco
+BR_CVM_022470,2025-09-30,false,true,true,2024-12-31,"Magazine Luiza: FCO reapresentado, fornecedores passam ao operacional (DFP 2024)",V17-FCO-MGLU-2024,2024-12-31,2025-03-13,"",curadoria_v17_fco
+BR_CVM_022470,2025-12-31,false,true,true,2024-12-31,"Magazine Luiza: FCO reapresentado, fornecedores passam ao operacional (DFP 2024)",V17-FCO-MGLU-2024,2024-12-31,2025-03-13,"",curadoria_v17_fco
+BR_CVM_006505,2025-03-31,false,true,true,2024-12-31,"Casas Bahia: FCO reapresentado, fornecedores passam ao operacional (DFP 2024)",V17-FCO-BHIA-2024,2024-12-31,2025-03-12,"",curadoria_v17_fco
+BR_CVM_006505,2025-06-30,false,true,true,2024-12-31,"Casas Bahia: FCO reapresentado, fornecedores passam ao operacional (DFP 2024)",V17-FCO-BHIA-2024,2024-12-31,2025-03-12,"",curadoria_v17_fco
+BR_CVM_006505,2025-09-30,false,true,true,2024-12-31,"Casas Bahia: FCO reapresentado, fornecedores passam ao operacional (DFP 2024)",V17-FCO-BHIA-2024,2024-12-31,2025-03-12,"",curadoria_v17_fco
+BR_CVM_006505,2025-12-31,false,true,true,2024-12-31,"Casas Bahia: FCO reapresentado, fornecedores passam ao operacional (DFP 2024)",V17-FCO-BHIA-2024,2024-12-31,2025-03-12,"",curadoria_v17_fco
+BR_CVM_025330,2022-06-30,false,true,true,2022-03-31,"Allied: FCO reapresentado, fornecedores passam ao operacional (ITR 1T22)",V17-FCO-ALLD-2022,2022-03-31,2022-06-01,"",curadoria_v17_fco
+BR_CVM_025330,2022-09-30,false,true,true,2022-03-31,"Allied: FCO reapresentado, fornecedores passam ao operacional (ITR 1T22)",V17-FCO-ALLD-2022,2022-03-31,2022-06-01,"",curadoria_v17_fco
+BR_CVM_025330,2022-12-31,false,true,true,2022-03-31,"Allied: FCO reapresentado, fornecedores passam ao operacional (ITR 1T22)",V17-FCO-ALLD-2022,2022-03-31,2022-06-01,"",curadoria_v17_fco
+BR_CVM_025330,2023-03-31,false,true,true,2022-03-31,"Allied: FCO reapresentado, fornecedores passam ao operacional (ITR 1T22)",V17-FCO-ALLD-2022,2022-03-31,2022-06-01,"",curadoria_v17_fco
+BR_CVM_024716,2025-03-31,false,true,true,2024-12-31,Vamos: compra de ativo operacional entra no FCO (DFP 2024),V17-FCO-VAMO-2024,2024-12-31,2025-03-28,"",curadoria_v17_fco
+BR_CVM_024716,2025-06-30,false,true,true,2024-12-31,Vamos: compra de ativo operacional entra no FCO (DFP 2024),V17-FCO-VAMO-2024,2024-12-31,2025-03-28,"",curadoria_v17_fco
+BR_CVM_024716,2025-09-30,false,true,true,2024-12-31,Vamos: compra de ativo operacional entra no FCO (DFP 2024),V17-FCO-VAMO-2024,2024-12-31,2025-03-28,"",curadoria_v17_fco
+BR_CVM_024716,2025-12-31,false,true,true,2024-12-31,Vamos: compra de ativo operacional entra no FCO (DFP 2024),V17-FCO-VAMO-2024,2024-12-31,2025-03-28,"",curadoria_v17_fco
+BR_CVM_024716,2026-03-31,false,true,true,2025-12-31,Vamos: compra de ativo operacional sai do FCO (DFP 2025),V17-FCO-VAMO-2025,2025-12-31,2026-03-25,"",curadoria_v17_fco
+BR_CVM_024716,2026-06-30,false,true,true,2025-12-31,Vamos: compra de ativo operacional sai do FCO (DFP 2025),V17-FCO-VAMO-2025,2025-12-31,2026-03-25,"",curadoria_v17_fco
+BR_CVM_020605,2018-06-30,false,true,true,2017-12-31,JHSF: contas a receber passam do FCO ao investimento (DFP 2017),V17-FCO-JHSF-2017,2017-12-31,2018-06-30,"",curadoria_v17_fco
+BR_CVM_020605,2018-09-30,false,true,true,2017-12-31,JHSF: contas a receber passam do FCO ao investimento (DFP 2017),V17-FCO-JHSF-2017,2017-12-31,2018-06-30,"",curadoria_v17_fco
+BR_CVM_020605,2018-12-31,false,true,true,2017-12-31,JHSF: contas a receber passam do FCO ao investimento (DFP 2017),V17-FCO-JHSF-2017,2017-12-31,2018-06-30,"",curadoria_v17_fco
+BR_CVM_014346,2019-03-31,false,true,true,2018-12-31,Whirlpool: FCO reapresentado na linha de clientes contra financiamento (DFP 2018),V17-FCO-WHRL-2018,2018-12-31,2019-03-31,"",curadoria_v17_fco
+BR_CVM_014346,2019-06-30,false,true,true,2018-12-31,Whirlpool: FCO reapresentado na linha de clientes contra financiamento (DFP 2018),V17-FCO-WHRL-2018,2018-12-31,2019-03-31,"",curadoria_v17_fco
+BR_CVM_014346,2019-09-30,false,true,true,2018-12-31,Whirlpool: FCO reapresentado na linha de clientes contra financiamento (DFP 2018),V17-FCO-WHRL-2018,2018-12-31,2019-03-31,"",curadoria_v17_fco
+BR_CVM_014346,2019-12-31,false,true,true,2018-12-31,Whirlpool: FCO reapresentado na linha de clientes contra financiamento (DFP 2018),V17-FCO-WHRL-2018,2018-12-31,2019-03-31,"",curadoria_v17_fco
