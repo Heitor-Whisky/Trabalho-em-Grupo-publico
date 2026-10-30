@@ -42,9 +42,11 @@
 | Documento | Assunto |
 |---|---|
 | [ORGANIZACAO.md](operacao/ORGANIZACAO.md) | Mapa do projeto e regras das execuções pesadas |
+| [CLI.md](operacao/CLI.md) | Referência de todos os comandos, gerada do código |
+| [COMO_FAZER_UMA_VERSAO.md](operacao/COMO_FAZER_UMA_VERSAO.md) | Roteiro de uma versão, das rodadas ao selo |
 | [RETENCAO.md](operacao/RETENCAO.md) | O que preservar e como encerrar um trabalho |
 | [DEPENDENCIAS_P314.md](operacao/DEPENDENCIAS_P314.md) | Ambiente Python de referência, reparos e riscos |
-| [GIT_VERSIONAMENTO.md](GIT_VERSIONAMENTO.md) | O que o Git registra e o que fica só em disco |
+| [GIT_VERSIONAMENTO.md](GIT_VERSIONAMENTO.md) | O que o Git registra, o que fica só em disco e a regra de retenção |
 
 ## Entrega
 

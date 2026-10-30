@@ -52,6 +52,8 @@ biblioteca não é exportado. Não altere os snapshots manualmente.
 
 ## CLI: o mesmo serviço da interface
 
+A [referência da CLI](operacao/CLI.md) lista todos os comandos e argumentos, inclusive os da pesquisa (`estimate`, `formation`, `release-panel`, `quality-gate`, `reintegrate`, `regenerate-derived` e `prepare-estimation`).
+
 Os arquivos de `examples/` são consultas genéricas editáveis; não são uma seleção
 de pesquisa. As datas finais são inclusivas para o usuário. Os comandos abaixo usam a
 instalação isolada; no ambiente do projeto, troque `.venv\Scripts\python.exe` por

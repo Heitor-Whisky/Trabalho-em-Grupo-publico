@@ -3,14 +3,15 @@
 Cada tarefa roda fora do Streamlit (marketdata.services.job_runner), com MKL_THREADING_LAYER=sequential e PYTHONHASHSEED=0;
 fechar ou recarregar a aba não a interrompe. O status, o código de saída e o log ficam em data/jobs/<tarefa>.
 """
+import os
 from pathlib import Path
 
 import streamlit as st
 
 from marketdata.services import job_runner
 from ui.components import status
-from ui.components.pickers import existing, options, path_picker, version_key
-from ui.utils.delivery import project_root
+from ui.components.pickers import existing, options, path_picker
+from ui.utils.delivery import display_path, project_root, read_json
 
 ROOT = project_root()
 
@@ -20,8 +21,7 @@ st.caption("As etapas longas rodam fora da interface: a tela fica livre, e recar
 with st.container(border=True):
     st.subheader("Nova tarefa", icon=":material/add_task:")
     kind = st.selectbox("Etapa", ["Base didática (prepare-estimation)", "Formação (formation)", "Auditoria de lacunas (audit-gaps)",
-                                  "Portão de qualidade (quality-gate)", "Estimação e avaliação fora da amostra",
-                                  "Básico × ampliado na mesma amostra"], key="job_kind")
+                                  "Portão de qualidade (quality-gate)", "Estimação (estimate)"], key="job_kind")
     argv, name = None, None
     if kind.startswith("Base didática"):
         choices = options("examples/prepare_didactic_panel_*.json")
@@ -52,21 +52,23 @@ with st.container(border=True):
             argv = job_runner.research_command("quality-gate", "--base", ROOT / base, "--saida", ROOT / output, *(["--painel", ROOT / panel] if panel else []))
             name = f"Portão de qualidade {Path(base).name}"
     else:
-        # the estimation script of each version (estimar_v12_3.py imports the rules of estimar.py of v11; comparar_mesma_amostra_v12.py those of v11)
-        pattern = "data/audits/estimacao_v*/estimar*.py" if kind.startswith("Estimação") else "data/audits/estimacao_v*/comparar_mesma_amostra*.py"
-        scripts = sorted(options(pattern), key=lambda t: version_key(Path(t).parent.name + "/"))
-        chosen = st.selectbox("Script", scripts, index=len(scripts) - 1 if scripts else None, key="job_est_script")
-        script = ROOT / chosen if chosen else ROOT / "data/audits/estimacao_v11_20261004/estimar.py"
-        estimation = script.parent
-        bases = options("data/exports/mestrado_didatico_*")
-        base = st.selectbox("Base didática", bases, index=len(bases) - 1 if bases else None, key="job_base")
-        suffix = "" if kind.startswith("Estimação") else "_mesma_amostra"
-        version = Path(base).name.replace("mestrado_didatico_", "").rsplit("_", 1)[0] if base else ""
-        output = st.text_input("Pasta de saída", value=str((estimation / f"{version}{suffix}").relative_to(ROOT)) if base else "", key="job_est_output")
-        if base and output and script.is_file():
-            argv, name = job_runner.script_command(script, ROOT / base, ROOT / output), f"{script.stem} {version}"
-            if existing(output, "dir"):
-                st.warning("A pasta de saída já existe: os arquivos serão regravados.", icon=":material/warning:")
+        # estimate: a grade, a mesma amostra (básico × ampliado) e as análises saem da mesma execução (marketdata/estimation/run.py)
+        choices = options("examples/estimate_*.json")
+        config = st.selectbox("Configuração", choices, index=len(choices) - 1 if choices else None, key="job_estimate_config")
+        cfg = read_json(ROOT / config) if config else None
+        if not choices:
+            st.info("Nenhuma configuração examples/estimate_*.json encontrada.", icon=":material/info:")
+        elif not isinstance(cfg, dict) or not cfg.get("output"):
+            st.error(f"{config} não pôde ser lida ou não tem a chave output.", icon=":material/error:")
+        else:
+            # os caminhos da configuração são relativos à pasta dela, como em marketdata.estimation.run.load
+            output = Path(os.path.normpath((ROOT / config).parent / cfg["output"]))
+            st.caption(f"Saída, vinda da configuração: {display_path(output)}. Etapas: {', '.join(cfg.get('stages') or ['grade', 'mesma_amostra', 'analises'])}.")
+            if output.exists():
+                st.warning("Esta pasta de saída já existe, e o estimate recusa regravá-la. Para refazer a estimação, afaste a pasta ou use outra configuração.",
+                           icon=":material/warning:")
+            else:
+                argv, name = job_runner.research_command("estimate", ROOT / config), f"Estimação {Path(config).stem}"
 
     if argv:
         st.code(" ".join(map(str, argv)), language="text", wrap_lines=True)

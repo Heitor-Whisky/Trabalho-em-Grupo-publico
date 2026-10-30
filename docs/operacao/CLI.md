@@ -1,0 +1,315 @@
+# Referência da linha de comando
+
+Gerada por [scripts/gerar_referencia_cli.py](../../scripts/gerar_referencia_cli.py) do `argparse` de `marketdata/cli.py`. Não edite à mão: mude o código ou as notas do script e gere de novo.
+
+```powershell
+& C:/Users/hcarr/anaconda3/envs/P314/python.exe -m marketdata <comando> [argumentos]
+```
+
+## Ambiente
+
+- **Reexecução automática:** `audit-gaps`, `deliver-panel`, `prepare-research`, `regenerate-derived`, `reintegrate`, `release-panel`, `research` rodam sempre com `PYTHONHASHSEED=0`, `MKL_THREADING_LAYER=sequential`. Sem essas variáveis, o comando chama a si mesmo com elas, porque a semente de hash não muda com o processo aberto.
+- **Demais comandos:** o pacote define `MKL_THREADING_LAYER=sequential` ao ser importado, salvo escolha explícita. As tarefas da interface rodam com o ambiente completo.
+- **Saídas:** os comandos da pesquisa escrevem JSON em stdout, e o log vai para stderr e para o arquivo de log.
+- **Rodadas pesadas:** [regras de memória](ORGANIZACAO.md) e [roteiro de uma versão](COMO_FAZER_UMA_VERSAO.md).
+
+## Pesquisa, na ordem de uma versão
+
+### `research`
+
+Isolated resumable research run with pilot gate
+
+Extração isolada e retomável, com piloto obrigatório: o piloto passa pelo portão antes da etapa completa. Nunca publica a geração ativa. Sai com código 1 se uma partição falhar.
+
+| Argumento | Obrigatório | Padrão | Descrição |
+|---|---|---|---|
+| `<path>` | sim |  |  |
+| `--start` | sim |  |  |
+| `--end` | sim |  |  |
+| `--output` | sim |  |  |
+| `--pilot` | sim |  | External pilot case specification JSON |
+| `--no-download` | não |  |  |
+| `--historical-identifiers` | não |  |  |
+
+### `prepare-research`
+
+Treat completed local partitions using an external research policy; no downloads
+
+| Argumento | Obrigatório | Padrão | Descrição |
+|---|---|---|---|
+| `<config>` | sim |  |  |
+
+### `regenerate-derived`
+
+Recompute configured local analytical layers in an isolated output
+
+Refaz as camadas analíticas configuradas de cada companhia selecionada a partir dos caches locais, sem download, em saída isolada. `--policy` é a política de comparabilidade, e `--scope-policy`, a de herança do individual. A retomada é por assinatura: código, configurações e entradas. Rodada completa: `executar_limitado.py`, com vigia de memória, e `REGEN_WORKERS=2` nesta máquina ([regras](ORGANIZACAO.md)).
+
+| Argumento | Obrigatório | Padrão | Descrição |
+|---|---|---|---|
+| `<config>` | sim |  |  |
+| `--policy` | não |  | Versioned external comparability policy shared by every stage |
+| `--scope-policy` | não |  | Versioned policy for explicit individual inheritance when consolidated is not located |
+
+### `reintegrate`
+
+Reintegrate TTM and derived layers of a regeneration run from a configuration
+
+Reaplica um contrato de dependências versionado a partições analíticas congeladas, sem extrair nem reconstruir trimestres. O JSON declara `source_partitions`, `output`, `contract` e `workers` (1 a 4), com caminhos relativos a ele. É aqui que a soma aceita preenche o TTM ([consistência das séries](../pesquisa/consistencia_das_series.md)).
+
+| Argumento | Obrigatório | Padrão | Descrição |
+|---|---|---|---|
+| `<config>` | sim |  |  |
+
+### `audit-gaps`
+
+Per-cell gap states and closed-vocabulary causes of an integrated panel; optional release gate against a baseline
+
+| Argumento | Obrigatório | Padrão | Descrição |
+|---|---|---|---|
+| `<config>` | sim |  |  |
+| `<output>` | sim |  |  |
+
+### `audit-continuity`
+
+Audit an external expected grid and selected local fundamentals; no imputation or downloads
+
+| Argumento | Obrigatório | Padrão | Descrição |
+|---|---|---|---|
+| `<config>` | sim |  |  |
+| `<output>` | sim |  |  |
+| `--no-resume` | não |  | Require a new output directory |
+
+### `staging-copy`
+
+Copy the final outputs of a staged run to the project and check every file by sha256
+
+Copia as saídas finais de uma rodada de `C:/motor_execucoes` para o projeto e confere cada arquivo por sha256.
+
+| Argumento | Obrigatório | Padrão | Descrição |
+|---|---|---|---|
+| `<source>` | sim |  |  |
+| `<destination>` | sim |  |  |
+| `--record` | sim |  | JSON record of the verified copy |
+| `--all-files` | não |  | Copy every file (default: the cut of a regeneration run) |
+
+### `staging-remove`
+
+Remove a staging folder after an identical verified copy (no junctions)
+
+Remove a pasta temporária depois de uma cópia idêntica; recusa junções e registra o que saiu em CSV.
+
+| Argumento | Obrigatório | Padrão | Descrição |
+|---|---|---|---|
+| `<folder>` | sim |  |  |
+| `--record` | sim |  |  |
+| `--removed` | sim |  | CSV list of the removed files |
+
+### `release-panel`
+
+Deliver a new version of the wide panel from a configuration (previous panel, runs, gaps, locks)
+
+Entrega uma versão do painel largo a partir do painel anterior e das rodadas, com a configuração (`marketdata/services/panel_release.py`). Compara cada coluna das chaves anteriores por companhia e para em mudança sem causa ou em falha na trava de lacunas. Com `quality_gate` na configuração, roda o portão sobre a entrega.
+
+| Argumento | Obrigatório | Padrão | Descrição |
+|---|---|---|---|
+| `<config>` | sim |  |  |
+
+### `deliver-panel`
+
+Deliver the wide panel from the previous panel, a reintegrated run and the gap cells
+
+| Argumento | Obrigatório | Padrão | Descrição |
+|---|---|---|---|
+| `<previous_panel>` | sim |  |  |
+| `<run>` | sim |  |  |
+| `<gap_cells>` | sim |  |  |
+| `<output>` | sim |  |  |
+
+### `formation`
+
+Build the formation panel (common dates, instrument, liquidity, returns) from a configuration
+
+Monta o painel de formação: datas comuns, instrumento, liquidez e retorno do trimestre seguinte, usando só informação datada até a formação (`marketdata/services/formation_panel.py`).
+
+| Argumento | Obrigatório | Padrão | Descrição |
+|---|---|---|---|
+| `<config>` | sim |  |  |
+
+### `prepare-estimation`
+
+Prepare a local estimation sample from a frozen panel using an explicit configuration
+
+Prepara a base didática de um painel congelado por uma configuração achatada, sem `extends` (`examples/prepare_didactic_panel_*.json`). Filtra, winsoriza e grava a saída declarada; não escolhe regressoras por significância. Saída existente com outro conteúdo é recusada.
+
+| Argumento | Obrigatório | Padrão | Descrição |
+|---|---|---|---|
+| `<config>` | sim |  |  |
+
+### `quality-gate`
+
+Quality checks of an estimation base and/or a panel delivery (ok / alerta / falha); no data is changed
+
+Só confere; nenhum dado muda. Grava `qualidade.json` e as tabelas dos casos em `--saida`. Cada checagem dá `ok`, `alerta` ou `falha`; com `--exigir`, o comando sai com erro numa `falha`.
+
+| Argumento | Obrigatório | Padrão | Descrição |
+|---|---|---|---|
+| `--base` | não |  | Folder of a prepare-estimation delivery |
+| `--painel` | não |  | Folder of a panel delivery (painel_fundamentos.parquet, dicionario.parquet) |
+| `--saida` | sim |  | Output folder for qualidade.json and the case tables |
+| `--contas` | não |  | Candidate accounts (Parquet) for the document scale transitions |
+| `--controles` | não |  | Reviewed account controls (Parquet with treatment_timeline) |
+| `--lacunas` | não |  | Gap cells of the panel (celulas.parquet) |
+| `--ff3` | não |  | Daily returns of the Fama-French project (third source of the returns) |
+| `--exigir` | não |  | Exit with an error when a check fails |
+
+### `estimate`
+
+Estimate a frozen base (grid, same-sample comparison, analyses) from a configuration; run with MKL_THREADING_LAYER=sequential
+
+Estima uma base congelada em um comando: `grade`, `mesma_amostra` e `analises`, conforme `stages` (`examples/estimate_*.json`). Grava em `<saida>.partial` e publica no fim. Recusa uma pasta de saída que já exista. O `manifest.json` da saída guarda o sha256 da base, da configuração, do código e de cada saída.
+
+| Argumento | Obrigatório | Padrão | Descrição |
+|---|---|---|---|
+| `<config>` | sim |  |  |
+| `--output` | não |  | Output folder in place of the configuration output |
+
+## Extrator
+
+### `extract`
+
+Standalone CVM/B3/Yahoo request; no research reference needed
+
+| Argumento | Obrigatório | Padrão | Descrição |
+|---|---|---|---|
+| `<request>` | sim |  | JSON source/identifiers/start/end/options |
+| `--workspace` | não | `data/extractions` |  |
+| `--raw-dir` | não |  | Pode repetir. |
+| `--offline` | não |  |  |
+| `--refresh` | não |  | New Yahoo snapshot; previous responses preserved |
+| `--output` | não |  |  |
+| `--format` | não | `parquet` | Opções: `csv`, `parquet`, `xlsx`. |
+
+### `export-snapshot`
+
+Export an existing immutable extraction snapshot without network
+
+| Argumento | Obrigatório | Padrão | Descrição |
+|---|---|---|---|
+| `<snapshot>` | sim |  |  |
+| `<output>` | sim |  |  |
+| `--format` | não | `parquet` | Opções: `csv`, `parquet`, `xlsx`. |
+
+### `reported-query`
+
+Filter reported concepts from a verified CVM snapshot; no derivation or downloads
+
+| Argumento | Obrigatório | Padrão | Descrição |
+|---|---|---|---|
+| `<snapshot>` | sim |  |  |
+| `<output>` | sim |  |  |
+| `--concept` | não |  | Pode repetir. |
+| `--regime` | não | `both` | Opções: `both`, `consolidated`, `individual`. |
+| `--format` | não | `parquet` | Opções: `csv`, `parquet`. |
+
+### `reference`
+
+Reconcile external XLSX; dry run by default, no downloads
+
+| Argumento | Obrigatório | Padrão | Descrição |
+|---|---|---|---|
+| `<path>` | sim |  |  |
+| `--start` | sim |  | YYYY-MM-DD |
+| `--end` | sim |  | YYYY-MM-DD |
+| `--selection-column` | não | `incluir_amostra_principal` |  |
+| `--output` | não |  | Export local research tables to a new ZIP file |
+| `--format` | não | `Parquet` | Opções: `Parquet`, `CSV internacional`, `Excel`. |
+| `--versions` | não | `all` | Opções: `all`, `latest`, `as_of`. |
+| `--as-of-date` | não |  |  |
+| `--historical-identifiers` | não |  | External validated historical CVM aliases JSON |
+| `--treated` | não |  | Include canonical analytical values, restrictions and origin lineage |
+| `--raw-manifest` | não |  | Reuse validated files from a separate completed research run |
+| `--documents` | não | `['ITR', 'DFP']` | Opções: `ITR`, `DFP`. |
+| `--details` | não |  | Include complete task and identifier lists in JSON |
+| `--from-raw` | não |  | Extract selected records from existing local ZIPs instead of the active generation |
+
+## Geração local e interface
+
+### `gui`
+
+Launch Streamlit Web Graphical User Interface
+
+| Argumento | Obrigatório | Padrão | Descrição |
+|---|---|---|---|
+| `--port` | não | `8501` | Port to run Streamlit on (default: 8501) |
+| `--headless` | não |  | Run in headless mode without opening browser |
+
+### `status`
+
+Show infrastructure storage and database status
+
+### `validate`
+
+Run automated data sanity and accounting validation checks
+
+### `rebuild-local`
+
+Rebuild existing raw data as a verified generation, without downloading
+
+| Argumento | Obrigatório | Padrão | Descrição |
+|---|---|---|---|
+| `--sample-only` | não |  |  |
+
+### `update`
+
+Run full incremental update (download, bronze, silver, gold)
+
+| Argumento | Obrigatório | Padrão | Descrição |
+|---|---|---|---|
+| `--start-year` | não |  | Starting year |
+| `--end-year` | não |  | Ending year |
+| `--sample-only` | não |  | Filter COTAHIST for sample tickers only |
+| `--force` | não |  | Force reprocessing |
+
+### `download-cvm`
+
+Download CVM open data files
+
+| Argumento | Obrigatório | Padrão | Descrição |
+|---|---|---|---|
+| `--year` | não |  | Single year to download |
+| `--start-year` | não |  | Starting year |
+| `--end-year` | não |  | Ending year |
+| `--force` | não |  | Force re-download |
+
+### `download-b3`
+
+Download B3 COTAHIST quotation files
+
+| Argumento | Obrigatório | Padrão | Descrição |
+|---|---|---|---|
+| `--year` | não |  | Single year to download |
+| `--start-year` | não |  | Starting year |
+| `--end-year` | não |  | Ending year |
+| `--force` | não |  | Force re-download |
+
+### `build-financials`
+
+Process and consolidate financial statements
+
+| Argumento | Obrigatório | Padrão | Descrição |
+|---|---|---|---|
+| `--force` | não |  | Force reprocessing |
+
+### `build-prices`
+
+Process and consolidate quotation prices
+
+| Argumento | Obrigatório | Padrão | Descrição |
+|---|---|---|---|
+| `--sample-only` | não |  | Filter COTAHIST for sample tickers only |
+| `--force` | não |  | Force reprocessing |
+
+### `build-fundamentals`
+
+Build quarterly standalone and derived fundamentals

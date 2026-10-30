@@ -5,7 +5,8 @@ Só lê arquivos JSON pequenos e cacheados: a página abre rápido mesmo com a e
 import streamlit as st
 
 from ui.components import kpi, nav
-from ui.utils.delivery import catalog_path, delivery_items, didactic_base, display_path, load_catalog, read_json, resolve, sandbox_generation
+from ui.utils.delivery import (catalog_path, catalog_problem, delivery_items, didactic_base, display_path, load_catalog, read_json, resolve,
+                               sandbox_generation, show_catalog_problem)
 from ui.utils.labels import version_label
 
 
@@ -104,5 +105,8 @@ def research_home(catalog: dict) -> None:
 catalog = load_catalog()
 if catalog:
     research_home(catalog)
+elif catalog_problem():
+    st.title("Entrega atual")
+    show_catalog_problem()
 else:
     extractor_home()

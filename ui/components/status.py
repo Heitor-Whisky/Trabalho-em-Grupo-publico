@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Sequence
+from typing import Optional, Sequence
 
 import streamlit as st
 
@@ -26,9 +26,14 @@ def when(stamp) -> str:
     return text
 
 
-def launch(name: str, argv: Sequence[str], key: str) -> Path:
-    """Start the job and remember it on the page under `key`; job_status(key) shows its progress."""
-    job = job_runner.start(name, argv, cwd=ROOT, root=job_runner.jobs_root())
+def launch(name: str, argv: Sequence[str], key: str) -> Optional[Path]:
+    """Start the job and remember it on the page under `key`; job_status(key) shows its progress. When job_runner refuses it (another job
+    is active or the free memory is below the floor), shows the reason and returns None, keeping the page's previous job."""
+    try:
+        job = job_runner.start(name, argv, cwd=ROOT, root=job_runner.jobs_root())
+    except job_runner.JobRefused as exc:
+        st.error(f"Tarefa não iniciada. {exc}.", icon=":material/block:")
+        return None
     st.session_state[key] = str(job)
     st.toast(f"Tarefa iniciada: {name}", icon=":material/play_arrow:")
     return job

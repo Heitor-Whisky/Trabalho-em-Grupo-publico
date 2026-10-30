@@ -6,7 +6,7 @@ import streamlit as st
 
 from marketdata.utils.dates import date_expr
 from ui.utils import tables
-from ui.utils.delivery import catalog_file, date_bounds, didactic_base, display_path, distinct, parquet_schema
+from ui.utils.delivery import catalog_file, date_bounds, didactic_base, display_path, distinct, parquet_schema, show_catalog_problem
 
 PAGE_ROWS = 500
 MAX_EXPORT_ROWS = 300_000
@@ -27,7 +27,8 @@ for key, label in (("panel", "Painel contábil (point-in-time)"), ("panel_restat
         datasets[label] = path
 datasets = {k: v for k, v in datasets.items() if v.is_file()}
 if not datasets:
-    st.info("Nenhum arquivo da entrega encontrado. Confira o catálogo na página Entrega atual.", icon=":material/info:")
+    if not show_catalog_problem():
+        st.info("Nenhum arquivo da entrega encontrado. Confira o catálogo na página Entrega atual.", icon=":material/info:")
     st.stop()
 
 with st.container(border=True):

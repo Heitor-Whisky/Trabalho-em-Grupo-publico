@@ -17,11 +17,11 @@ LABELS = {
     "rows": "Linhas", "count": "Quantidade", "status": "Situação",
 }
 
-FOUR = {"coef", "ep"}
-TWO = {"t"}
-THREE = {"p", "dm_p", "cw_p"}
+FOUR = {"coef", "ep", "ep_duplo"}
+TWO = {"t", "t_duplo", "t_principal"}
+THREE = {"p", "dm_p", "cw_p", "p_duplo_t", "p_principal_student", "p_holm", "p_bh"}
 PERCENT = {"acerto_sinal"}
-COUNTS = {"n", "companhias", "observations", "companies", "removed", "remaining", "rows", "count", "diferenca_para_principal", "minimo_treino"}
+COUNTS = {"n", "companhias", "observations", "companies", "removed", "remaining", "rows", "count", "diferenca_para_principal", "minimo_treino", "datas"}
 
 
 def label(column: str) -> str:

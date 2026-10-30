@@ -6,11 +6,13 @@ O motor `KnowledgeQuarters` distingue a existência de valores da prova de que p
 
 1. Valor reportado válido para o início e fim exatos da janela.
 2. Soma dos quatro trimestres consecutivos, com seus controles.
-3. Anual anterior + acumulado atual − acumulado do período equivalente anterior. Esta rota atende encerramentos intermediários de março, junho e setembro do calendário. Não cria atalhos para exercícios irregulares.
+3. Anual anterior + acumulado atual − acumulado do período equivalente anterior. Esta rota atende encerramentos intermediários de março, junho e setembro do calendário. Dois modos opcionais da política de comparabilidade a estendem a exercícios que não terminam em dezembro: `fiscal_calendar: "document_derived"`, para meses fora do fim de trimestre, e `fiscal_quarter_end_years`, para exercícios que terminam em março, junho ou setembro. Nos dois, o início do exercício vem das DFP conhecidas no corte. Fora desses modos, a rota não se aplica.
 
 Cada operando passa pela seleção documental, versão, corte, conceito, regime, unidade e qualidade existentes. A rota de acumulados exige a mesma prova positiva de ligação entre documentos usada pelo motor. A identidade aritmética não valida a si mesma. Em `AccountingBasis`, a ponte entre anual e comparativo subtraído é obrigatória. Os componentes precisam cobrir exatamente a janela; faltas não são preenchidas com zero.
 
-O total reportado tem preferência. Na sua ausência, a soma de trimestres mantém preferência quando válida; a rota de acumulados pode suprir a ausência dessa soma. Duas rotas válidas são comparadas; divergência restringe e registra ambas. Uma rota sem evidência suficiente não invalida, sozinha, outra rota comprovada. Q4 não é liberado por haver TTM anual disponível.
+O total reportado tem preferência. Na sua ausência, a soma de trimestres mantém preferência quando válida; a rota de acumulados pode suprir a ausência dessa soma. Duas rotas válidas são comparadas; nesta etapa, uma divergência restringe a célula e registra ambas. Uma rota sem evidência suficiente não invalida, sozinha, outra rota comprovada. Q4 não é liberado por haver TTM anual disponível.
+
+A restrição não encerra o caso na série principal. Na reintegração, o modo `accepted_series_complete` preenche o TTM restrito com a soma de quatro trimestres aceitos, com hipótese rotulada. Por decisão do pesquisador de 30/10/2026, as 1.503 células com rotas divergentes ficam assim, com marca e cenário na v17. A escolha da rota do documento corrente (`route_disagreement_action`, a B5) existe no motor, mas fica desligada: foi encerrada como não adotada. Detalhes em [Consistência das séries](pesquisa/consistencia_das_series.md).
 
 `calculation_json` mantém detalhes técnicos de cada rota: `reported_route`, `quarter_sum_route`, `accumulated_route`, períodos, valores, origens, prova de compatibilidade e escolha. Esses campos técnicos não substituem os textos explicativos do catálogo de exportação.
 

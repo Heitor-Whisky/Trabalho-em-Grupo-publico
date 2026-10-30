@@ -7,6 +7,7 @@ no menu (continuam acessíveis por endereço). Os arquivos, títulos e ícones s
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import Optional
 
 HOME = ""
 RESEARCH = "Pesquisa"
@@ -41,6 +42,18 @@ PAGES = (
     PageSpec("app_pages/4_cotacoes.py", "Cotações", ":material/candlestick_chart:", LOCAL),
 )
 
+# o que conferir quando uma página falha, pelo grupo dela
+_CATALOG_HINT = "Confira ENTREGA_FINAL/catalogo.json e os arquivos que ele aponta; a página Entrega atual mostra o que falta."
+FAILURE_HINTS = {
+    HOME: _CATALOG_HINT,
+    RESEARCH: _CATALOG_HINT,
+    RESEARCH_TOOLS: "Confira o catálogo e os caminhos informados nesta página. A Exportação de dados também lê a geração local: em Dados locais › "
+                    "Atualização da geração local, confira se ela existe.",
+    EXTRACTOR: "Confira os identificadores, o período e as pastas informados nesta página. O extrator não precisa do catálogo da pesquisa.",
+    LOCAL: "Em uma instalação nova, use Dados locais › Atualização da geração local ou execute python -m marketdata rebuild-local "
+           "quando já houver arquivos brutos.",
+}
+
 # sem o catálogo, a página inicial é a entrada do extrator
 EXTRACTOR_HOME_TITLE = "Extrator de dados CVM e B3"
 
@@ -52,6 +65,12 @@ GROUP_ORDER = {True: (HOME, RESEARCH, RESEARCH_TOOLS, EXTRACTOR, LOCAL), False: 
 
 def spec(file: str) -> PageSpec:
     return next(p for p in PAGES if p.file == file)
+
+
+def failure_hint(file: Optional[str], has_catalog: bool) -> str:
+    """Orientação para uma página que falhou; sem o catálogo, a página inicial é a do extrator."""
+    group = next((p.group for p in PAGES if p.file == file), LOCAL)
+    return FAILURE_HINTS[EXTRACTOR if group == HOME and not has_catalog else group]
 
 
 def build(has_catalog: bool) -> tuple[dict, dict]:

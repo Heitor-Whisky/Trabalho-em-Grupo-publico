@@ -54,3 +54,11 @@ python_files = ["test_*.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]
 addopts = "-v --tb=short"
+
+# ruff só para erro real; o que cada arquivo exige está no passo do CI (.github/workflows/testes.yml)
+[tool.ruff]
+target-version = "py314"
+extend-exclude = ["data"]  # scripts das entregas preservadas não são editados
+
+[tool.ruff.lint]
+select = ["F", "E9"]

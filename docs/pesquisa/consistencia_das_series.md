@@ -12,9 +12,9 @@ A aprovação desta opção não equivale a uma declaração de continuidade bas
 
 O contrato do integrador admite uma seção `accepted_quarters` com `schema_version: 1`, versão própria, modo `accepted_observation_quarters` e lista explícita de pares `quarter`/`ttm`, todos de tipo `additive_flow`.
 
-Essa rota usa quatro trimestres consecutivos que já têm valores aceitos em suas observações históricas. Os documentos podem ter versões e datas de publicação diferentes. Todos os valores devem estar conhecidos até o corte da observação final, com mesma companhia, escopo, unidade normalizada e versão da política. A ausência de um trimestre não é preenchida.
+Essa rota usa quatro trimestres consecutivos que já têm valores aceitos em suas observações históricas. Os documentos podem ter versões e datas de publicação diferentes. No modo `accepted_observation_quarters`, todos os valores devem estar conhecidos até o corte da observação final, com mesma companhia, escopo, unidade normalizada e versão da política. O modo vigente, `accepted_series_complete`, afrouxa parte dessas exigências ([abaixo](#convenção-de-série-aceita-completa)). Nos dois modos, a ausência de um trimestre não é preenchida.
 
-Um TTM válido já disponível tem prioridade, inclusive um anual diretamente reportado para exatamente doze meses. A alternativa de soma fica registrada, com eventual diferença. A rota adicional não elimina restrições documentais ou conflitos aplicáveis. Revisões fora de sua janela não são automaticamente atribuídas aos seus operandos.
+Um TTM válido já disponível tem prioridade, inclusive um anual diretamente reportado para exatamente doze meses. A alternativa de soma fica registrada, com eventual diferença. No modo `accepted_observation_quarters`, a rota adicional não elimina restrições documentais nem conflitos aplicáveis. Revisões fora de sua janela não são automaticamente atribuídas aos seus operandos.
 
 Cada parcela exporta chave, valor, data de conhecimento, documento, componentes canônicos e hash da linhagem. A soma recebe a classe `accepted_vintages_continuity_hypothesis`; indicadores dependentes herdam a hipótese. O hash referencia a linhagem completa da parcela na mesma exportação longa e evita copiar árvores inteiras repetidamente.
 
@@ -25,10 +25,25 @@ Não se somam margens, múltiplos, ROIC ou posições patrimoniais. EBITDA calcu
 ### Convenção de série aceita completa
 
 O modo externo `accepted_series_complete` incorpora na coluna principal a soma
-de quatro trimestres consecutivos já aceitos quando falta TTM. Não reaplica como
-bloqueio as restrições da rota documental anterior nem a mudança de escopo entre
-essas parcelas; ambas ficam identificadas nos alertas e componentes. Os controles
-de qualidade das parcelas continuam preservados. Uma parcela ausente não vira zero.
+de quatro trimestres consecutivos já aceitos quando falta TTM. Três bloqueios do
+outro modo viram alertas, registrados em `calculation_warnings`:
+
+- `existing_ttm_scope_or_conflict_requires_resolution`: restrição da rota documental
+  anterior, inclusive **conflito entre rotas válidas do TTM**;
+- `accepted_quarters_dimension_mismatch:consolidated`: mudança de escopo entre as parcelas;
+- `accepted_quarter_not_available_at_final_cutoff`: parcela conhecida depois do corte.
+
+Por decisão do pesquisador de 30/10/2026, a soma aceita preenche o TTM com rotas
+divergentes (1.503 células), com a marca `ttm_rotas_divergentes` e cenário na base v17.
+A B5, a rota do documento corrente, foi encerrada como não adotada
+([pendências](PENDENCIAS_PROXIMA_VERSAO.md)). A parcela precisa ter valor e não ter
+restrição própria; unidade, política e a guarda do método do DFC continuam bloqueando.
+Uma parcela ausente não vira zero.
+
+O texto no início de `marketdata/services/accepted_quarters.py` ainda diz que conflitos
+conhecidos e informação futura não podem ser contornados. Isso vale só para
+`accepted_observation_quarters`, e o comentário será corrigido depois da v17, porque
+esse módulo compõe a identidade da rodada.
 
 Essa opção implementa uma convenção da série histórica, não uma certificação de
 que as apresentações documentais são uniformes. `result_available_from` registra
@@ -81,7 +96,7 @@ Na interface, use **Cenários de comparabilidade** com a mesma configuração. A
 
 - **Contrato de dependências com `accepted_quarters` e o modo `accepted_series_complete`:** `data/audits/desempenho_20261003/contratos/dependency_contract_v10d_ref.json`, lido pelas reintegrações da v14.1 e da v15 (`data/audits/v15_20261024/configs/reintegrar_pit_v15.json` e `data/audits/v15_20261024/configs/reintegrar_restated_v15.json`).
 - **`non_operand_revision_action: "warn"`:** na política B da v15, `data/audits/v15_20261024/policy_B_v15.json`.
-- **Rota acumulada do documento corrente no conflito entre rotas do TTM** (`route_disagreement_action`): existe no motor, mas fica desligada na v15; com ela desligada, o conflito é resolvido na reintegração pelos trimestres aceitos. A decisão está nas [pendências](PENDENCIAS_PROXIMA_VERSAO.md).
+- **Rota acumulada do documento corrente no conflito entre rotas do TTM** (`route_disagreement_action`): existe no motor, mas fica desligada. A B5 foi encerrada como não adotada em 30/10/2026: o conflito é resolvido na reintegração pelos trimestres aceitos. A evidência está nas [pendências](PENDENCIAS_PROXIMA_VERSAO.md).
 - **Herança do individual:** descrita em [Herança de escopo](heranca_de_escopo.md).
 
 Consulte o LEIA_ME de cada entrega para distinguir disponibilidade, conferência aritmética e sustentação documental.

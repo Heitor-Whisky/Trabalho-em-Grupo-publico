@@ -9,7 +9,17 @@ import streamlit as st
 from marketdata.services.export_service import ExportService
 from marketdata.config import load_config
 from ui.utils import tables
+from ui.utils.delivery import sandbox_generation
 from ui.utils.session import init_session_state
+
+
+def warn_local_generation(container):
+    """Contas, indicadores, cotações e o pacote completo vêm da geração local, que pode ser uma amostra pequena; não são a base do estudo."""
+    sandbox = sandbox_generation()
+    origin = f"da geração local {sandbox['generation']}" if sandbox else "da geração local"
+    size = f", uma amostra de {len(sandbox['tickers'])} papéis ({', '.join(sandbox['tickers'])})" if sandbox and sandbox["small"] else ""
+    container.warning(f"Este conteúdo vem {origin}{size}, não da base da pesquisa. Para os dados do estudo, use Explorar base e painel "
+                      "ou o conteúdo Base documentada (Excel).", icon=":material/warning:")
 
 
 def render_export_page():
@@ -41,6 +51,7 @@ def render_export_page():
         with step1:
             render_analytical_export()
         return
+    warn_local_generation(step1)
     svc = ExportService()
     cfg = load_config()
     accounting = kind in ["Demonstrações", "Fundamentos", "Pacote completo"]

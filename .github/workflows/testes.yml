@@ -1,10 +1,47 @@
-# Suíte de testes a cada envio e pull request. Alguns testes leem scripts e saídas de data/ forçados no git (git add -f), como a cadeia
-# de estimação; os que dependem do yfinance pulam sem o pacote (importorskip).
+# Suíte de testes a cada envio e pull request; os testes que dependem do yfinance pulam sem o pacote (importorskip).
+#
+# Filtro de caminhos: commit que só traz dados não roda a suíte, com exceção do que os testes leem de data/, forçado no git:
+# - data/**/*.py: scripts da cadeia importados pelos testes (test_estimation_module, test_estimation_two_way_v15_3, test_estimation_v15_5,
+#   test_rumo_v16), que importam outros scripts de data/; test_rodar_entrega confere que os scripts da cadeia v15.5 existem;
+# - data/**/*.md: test_docs_links confere os links de todo .md versionado, inclusive os LEIA_ME de data/, e lê data/exports/README.md;
+# - os arquivos abaixo, todos de entregas preservadas: test_estimation_v17, test_formacao_v17, test_rodar_entrega e test_rumo_v16.
+# Teste novo que leia outro arquivo de data/ entra nesta lista. A lista se repete em push e pull_request.
+# O GitHub só compara os 300 primeiros arquivos de um envio: um commit de entrega com mais de 300 arquivos pode não disparar a suíte, mesmo
+# com código no meio. Nesses casos, rode à mão: gh workflow run testes.yml (por isso o workflow_dispatch).
 name: testes
 
 on:
+  workflow_dispatch:
   push:
+    paths:
+      - "**"
+      - "!data/**"
+      - "data/**/*.py"
+      - "data/**/*.md"
+      - "data/audits/estimacao_v16_2_20261030/v16_2/**/*.csv"
+      - "data/audits/formacao_v16_2_20261030/formacao_v16_2.json"
+      - "data/audits/didatico_v15_5_20261028/cadeia_v15_5.json"
+      - "data/audits/didatico_v12_1_20261017/comparabilidade/alertas_comparabilidade_v12_1_com_curadoria.csv"
+      - "data/audits/formacao_v16_20261028/**"
+      - "data/audits/formacao_v15_5_20261028/resultado/painel_formacao.parquet"
+      - "data/research/round17/selecao_v12.parquet"
+      - "data/research/round19/*.parquet"
+      - "data/research/serie_b3_v15_20261024/**"
   pull_request:
+    paths:
+      - "**"
+      - "!data/**"
+      - "data/**/*.py"
+      - "data/**/*.md"
+      - "data/audits/estimacao_v16_2_20261030/v16_2/**/*.csv"
+      - "data/audits/formacao_v16_2_20261030/formacao_v16_2.json"
+      - "data/audits/didatico_v15_5_20261028/cadeia_v15_5.json"
+      - "data/audits/didatico_v12_1_20261017/comparabilidade/alertas_comparabilidade_v12_1_com_curadoria.csv"
+      - "data/audits/formacao_v16_20261028/**"
+      - "data/audits/formacao_v15_5_20261028/resultado/painel_formacao.parquet"
+      - "data/research/round17/selecao_v12.parquet"
+      - "data/research/round19/*.parquet"
+      - "data/research/serie_b3_v15_20261024/**"
 
 jobs:
   pytest:
@@ -14,15 +51,28 @@ jobs:
       MKL_THREADING_LAYER: sequential
       PYTHONHASHSEED: "0"
       PYTHONUTF8: "1"
+    defaults:
+      run:
+        shell: bash  # bash -eo pipefail: no pwsh, um comando que falha no meio de um passo não para o passo
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.14"
+          python-version: "3.14.9"  # o do P314
+          cache: pip
+          cache-dependency-path: requirements.lock
       - name: Dependências (requirements.lock, resolvido no ambiente P314)
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r requirements.lock
           python -m pip install -e . --no-deps
+          python -m pip check
+      # ruff fica fora do lock: é ferramenta do CI, não dependência do projeto. Só erro real: sintaxe (E9) no repositório inteiro, menos data/
+      # (pyproject.toml), e também os erros de pyflakes (F) nos arquivos novos da v17. Ampliar F exige limpar antes o código antigo.
+      - name: Ruff
+        run: |
+          python -m pip install "ruff>=0.14,<1"
+          python -m ruff check --select E9 .
+          python -m ruff check --select F,E9 scripts/gerar_referencia_cli.py scripts/nova_versao.py tests/test_ui_v17.py tests/test_integracao_v17.py
       - name: Testes
         run: python -m pytest -q

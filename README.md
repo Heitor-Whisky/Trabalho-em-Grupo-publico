@@ -63,6 +63,8 @@ O carregamento da configuração não cria diretórios. A leitura de dados usa u
 
 ## Atualizar ou reconstruir
 
+A [referência da CLI](docs/operacao/CLI.md) lista todos os comandos, e o [roteiro de uma versão](docs/operacao/COMO_FAZER_UMA_VERSAO.md) mostra a ordem das etapas da pesquisa.
+
 ```powershell
 # Reprocessar os arquivos brutos já existentes, sem download:
 python -m marketdata rebuild-local --sample-only

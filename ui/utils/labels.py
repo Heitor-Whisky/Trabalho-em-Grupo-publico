@@ -11,7 +11,7 @@ SETS = {"basico": "básico", "ampliado": "ampliado", "mercado": "mercado (amplia
 DEPENDENT = {"retorno": "retorno de 3 meses", "excesso_ibov": "excesso sobre o Ibovespa", "capm": "retorno ajustado pelo CAPM",
              "ff3": "retorno ajustado por Fama-French 3"}
 SAMPLES = {"completa": "amostra completa", "desde_2012": "desde 2012, sem as formações de 2011 (v15.2)",
-           "sem_revisao_conhecida_nao_usada": "sem as linhas com revisão contábil já conhecida e não usada (v15.2)", "sem_novas_v11": "sem as empresas novas da v11", "sem_novas_v12": "sem as empresas novas da v12",
+           "sem_revisao_conhecida_nao_usada": "sem as linhas com revisão contábil já conhecida e não usada (v15.2)", "sem_novas_v11": "sem as empresas novas da v11", "sem_novas_v12": "sem as empresas novas da v12", "sem_novas_v16": "sem as empresas novas da v16",
            "sem_sinal_mercado_ajustado": "sem os sinais de mercado ajustados (v12.2)", "sem_capitalizacao_pos_documento": "sem capitalização posterior ao documento (v12.2)",
            "sem_preco_abaixo_1": "sem papéis abaixo de R$ 1 (v12.3)", "sem_direitos_economicos": "sem as ON pela razão de direitos econômicos (v12.3)",
            "sem_capitalizacao_corrigida": "sem as quantidades corrigidas (v12.3 e escala da v15.3)",
@@ -28,6 +28,10 @@ VARIANTS = {"base": "base", "mesmas_linhas_mercado": "básico e ampliado nas lin
             "convencao_ff3": "ON ao preço da PN (convenção do FF3)", "limiar_3pp": "reconstrução pela B3 com 3 pp", "limiar_5pp_recalculado": "reconstrução pela B3 com 5 pp (recalculada)",
             "limiar_10pp": "reconstrução pela B3 com 10 pp"}
 APPLICATION = {"so_teste": "só no teste", "treino_e_teste": "no treino e no teste"}
+# colunas de inferência da página de resultados; Fama-MacBeth não tem agrupamento duplo e usa Newey-West (regra de t_principal)
+RESULT_COLUMNS = {"ep_duplo": "Erro-padrão (duplo; Fama-MacBeth: Newey-West)", "t_duplo": "t (duplo; Fama-MacBeth: Newey-West)",
+                  "p_duplo_t": "Valor-p (t de Student)", "t_principal": "t principal", "p_principal_student": "Valor-p principal (t de Student)",
+                  "p_holm": "Valor-p de Holm", "p_bh": "Valor-p de Benjamini-Hochberg", "datas": "Datas"}
 
 
 def version_label(path: Optional[Union[str, Path]]) -> str:

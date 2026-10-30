@@ -3,6 +3,8 @@
 O catálogo lista os caminhos canônicos (painel, base didática, Excel, auditoria). Os caminhos são relativos à raiz do projeto.
 Variáveis de ambiente: MARKETDATA_PROJECT_ROOT (raiz) e MARKETDATA_CATALOG (arquivo do catálogo), usadas pelos testes.
 Nada aqui escreve arquivos; as leituras de Parquet são preguiçosas (scan_parquet) e as de JSON são cacheadas pelo mtime.
+Arquivo ausente e arquivo inválido são estados diferentes: read_json, load_catalog e read_csv devolvem None nos dois, e catalog_problem e
+csv_problem dizem por que um arquivo que existe não pôde ser lido, para a página não mostrar "não encontrado" no lugar de um erro.
 """
 from __future__ import annotations
 
@@ -17,6 +19,9 @@ import streamlit as st
 from marketdata.utils.dates import date_expr
 
 DEFAULT_ROOT = Path(__file__).resolve().parents[2]
+# campos da chave main_specification do catálogo; uma entrega sem a chave abre na especificação principal adotada desde a v15.5
+MAIN_SPECIFICATION = dict(sample="desde_2012", dependent="retorno", winsorization="1_99", variant="base", t_panel="t_duplo (Cameron-Gelbach-Miller)",
+                          t_fama_macbeth="Newey-West 1", p_value="Student t, G - 1")
 
 
 def project_root() -> Path:
@@ -35,20 +40,43 @@ def _mtime(path: Path) -> float:
 
 
 @st.cache_data(show_spinner=False)
-def _read_json(path: str, mtime: float) -> Optional[dict]:
+def _read_json(path: str, mtime: float) -> tuple[Any, Optional[str]]:
+    """(conteúdo, problema); um arquivo ausente não é um problema, só não tem conteúdo."""
     try:
-        return json.loads(Path(path).read_text(encoding="utf-8-sig"))
-    except (OSError, ValueError):
-        return None
+        return json.loads(Path(path).read_text(encoding="utf-8-sig")), None
+    except FileNotFoundError:
+        return None, None
+    except (OSError, ValueError) as exc:
+        return None, str(exc)
 
 
 def read_json(path: Path) -> Optional[dict]:
     """JSON cached by modification time (None when absent or invalid)."""
-    return _read_json(str(path), _mtime(path))
+    return _read_json(str(path), _mtime(path))[0]
 
 
 def load_catalog() -> Optional[dict]:
-    return read_json(catalog_path())
+    catalog = read_json(catalog_path())
+    return catalog if isinstance(catalog, dict) else None
+
+
+def catalog_problem() -> Optional[str]:
+    """Why the catalog exists and cannot be used (invalid JSON, unreadable file, not an object); None when it is valid or absent."""
+    path = catalog_path()
+    content, problem = _read_json(str(path), _mtime(path))
+    if problem is None and content is not None and not isinstance(content, dict):
+        return "o conteúdo não é um objeto JSON"
+    return problem
+
+
+def show_catalog_problem() -> bool:
+    """Erro na página quando o catálogo existe e não pode ser usado; True se mostrou, para ela não dizer também "não encontrado"."""
+    problem = catalog_problem()
+    if problem is None:
+        return False
+    st.error(f"O catálogo da entrega ({display_path(catalog_path())}) existe, mas não pôde ser lido: {problem}. "
+             "As páginas da pesquisa ficam sem dados até o arquivo ser corrigido.", icon=":material/error:")
+    return True
 
 
 def resolve(relative: Optional[str]) -> Optional[Path]:
@@ -66,6 +94,11 @@ def catalog_file(key: str) -> Optional[Path]:
 
 def didactic_base() -> Optional[Path]:
     return catalog_file("didactic_base")
+
+
+def main_specification() -> dict:
+    """Especificação principal da entrega (chave main_specification do catálogo), completada com a padrão nos campos ausentes."""
+    return {**MAIN_SPECIFICATION, **((load_catalog() or {}).get("main_specification") or {})}
 
 
 def estimation_folders() -> dict[str, Path]:
@@ -154,18 +187,25 @@ def distinct(path: Path, columns: list[str]) -> pl.DataFrame:
 
 
 @st.cache_data(show_spinner=False)
-def _read_csv(path: str, mtime: float) -> Optional[pl.DataFrame]:
+def _read_csv(path: str, mtime: float) -> tuple[Optional[pl.DataFrame], Optional[str]]:
     try:
-        return pl.read_csv(path, infer_schema_length=10000)
-    except (OSError, pl.exceptions.PolarsError):
-        return None
+        return pl.read_csv(path, infer_schema_length=10000), None
+    except (OSError, pl.exceptions.PolarsError) as exc:
+        return None, str(exc)
 
 
 def read_csv(path: Optional[Path]) -> Optional[pl.DataFrame]:
-    """CSV cached by modification time (None when absent or unreadable)."""
+    """CSV cached by modification time (None when absent or unreadable; csv_problem tells them apart)."""
     if path is None or not path.is_file():
         return None
-    return _read_csv(str(path), _mtime(path))
+    return _read_csv(str(path), _mtime(path))[0]
+
+
+def csv_problem(path: Optional[Path]) -> Optional[str]:
+    """Why a CSV that exists could not be read; None when it is absent or readable."""
+    if path is None or not path.is_file():
+        return None
+    return _read_csv(str(path), _mtime(path))[1]
 
 
 @st.cache_data(show_spinner=False, max_entries=8)

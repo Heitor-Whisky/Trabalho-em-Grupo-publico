@@ -4,9 +4,9 @@ A política de comparabilidade continua explícita. Datas de entrega diferentes 
 
 ## Reconciliações e rotas
 
-O controle adicional da política B verifica a subtração de acumulados quando os dois acumulados participam do resultado ou quando há contradição dentro do mesmo documento. Uma subtração entre documentos não utilizada não invalida trimestres diretamente reportados que passaram por seus controles. A alternativa rejeitada permanece na linhagem. Reapresentações dos operandos, conflitos reais entre rotas, versões posteriores e restrições documentais permanecem bloqueadores.
+O controle adicional da política B verifica a subtração de acumulados quando os dois acumulados participam do resultado ou quando há contradição dentro do mesmo documento. Uma subtração entre documentos não utilizada não invalida trimestres diretamente reportados que passaram por seus controles. A alternativa rejeitada permanece na linhagem. Na derivação, reapresentações dos operandos, conflitos reais entre rotas, versões posteriores e restrições documentais permanecem bloqueadores. Na reintegração, o modo `accepted_series_complete` pode preencher o TTM bloqueado com a soma de quatro trimestres aceitos, como hipótese rotulada: a célula deixa de ficar vazia, mas o conflito continua na linhagem e nos alertas ([Consistência das séries](pesquisa/consistencia_das_series.md)). As 1.503 células com rotas divergentes ficam assim, por decisão do pesquisador de 30/10/2026.
 
-O TTM conserva três rotas: valor reportado da janela exata; quatro trimestres conhecidos no corte; anual anterior mais acumulado atual menos comparativo correspondente. Recuperar uma segunda rota também pode revelar uma divergência que exige restrição. Não se escolhe o maior resultado nem o resultado que aumenta cobertura.
+O TTM conserva três rotas: valor reportado da janela exata; quatro trimestres conhecidos no corte; anual anterior mais acumulado atual menos comparativo correspondente. Recuperar uma segunda rota também pode revelar uma divergência, que restringe a derivação. Não se escolhe o maior resultado nem o resultado que aumenta cobertura.
 
 ## D&A
 
