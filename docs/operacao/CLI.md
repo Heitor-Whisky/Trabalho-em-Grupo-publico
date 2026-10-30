@@ -176,6 +176,24 @@ Estima uma base congelada em um comando: `grade`, `mesma_amostra` e `analises`, 
 
 ## Extrator
 
+### `consulta`
+
+Read a delivered panel: value, series, cross-section, company sheet, cell source or dictionary; no downloads
+
+Lê um painel entregue: valor, série, corte, ficha, origem da célula ou dicionário, com `--as-of` sem look-ahead e razões livres. Guia: [CONSULTA.md](CONSULTA.md).
+
+| Argumento | Obrigatório | Padrão | Descrição |
+|---|---|---|---|
+| `<tipo>` | sim |  | Opções: `valor`, `serie`, `corte`, `ficha`, `origem`, `dicionario`. |
+| `<termos>` | sim |  | empresa e variáveis, conforme o tipo |
+| `--release` | não | `v17` | v17 (âncora) ou latest |
+| `--as-of` | não |  | só o que era conhecido nesta data |
+| `--referencia` | não |  | data de referência do demonstrativo |
+| `--inicio` | não |  |  |
+| `--fim` | não |  |  |
+| `--max-idade` | não |  | no corte, descarta demonstrativos mais velhos que isso, em dias |
+| `--saida` | não |  | grava CSV em vez de imprimir |
+
 ### `extract`
 
 Standalone CVM/B3/Yahoo request; no research reference needed

@@ -7,6 +7,15 @@ Aplicação local em Python para consultar demonstrações CVM, cotações bruta
 
 A aplicação trabalha com **a cobertura efetivamente baixada**. Ter um ticker no cadastro não significa ter todas as suas cotações, demonstrações ou versões históricas. Não é uma base certificada para backtesting.
 
+## Consultar fundamentos
+
+```python
+from marketdata.fundamentals import Fundamentals
+Fundamentals().value("PETR4", "roe_total_ttm", as_of="2024-06-30")
+```
+
+[Guia da consulta](docs/operacao/CONSULTA.md): valor, série, corte, ficha, origem da célula e razões livres, sem look-ahead.
+
 ## Instalação e execução
 
 Python 3.12 ou superior. Ambiente de referência: Windows, Anaconda **P314 / Python 3.14.9**, Polars 2.0.0, DuckDB 2.0.0, pandas 3.1.0, NumPy 2.5.4, PyArrow 26.0.0, Streamlit 1.66.1 e Plotly 7.1.0 ([registro](docs/operacao/DEPENDENCIAS_P314.md)).

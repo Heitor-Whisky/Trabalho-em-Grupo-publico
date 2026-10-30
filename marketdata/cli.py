@@ -307,6 +307,9 @@ def main() -> None:
     p_reported.add_argument('--concept', action='append')
     p_reported.add_argument('--regime', choices=['both','consolidated','individual'], default='both')
     p_reported.add_argument('--format', choices=['csv','parquet'], default='parquet')
+    p_query = subparsers.add_parser('consulta', help='Read a delivered panel: value, series, cross-section, company sheet, cell source or dictionary; no downloads')
+    from marketdata.fundamentals.command import add_arguments as consulta_arguments
+    consulta_arguments(p_query)
     p_prepare = subparsers.add_parser('prepare-research', help='Treat completed local partitions using an external research policy; no downloads')
     p_prepare.add_argument('config', type=Path)
     p_estimation = subparsers.add_parser('prepare-estimation', help='Prepare a local estimation sample from a frozen panel using an explicit configuration')
@@ -521,6 +524,10 @@ def main() -> None:
             handle.write(export_bytes(frame, args.format))
         print(json.dumps({'rows': frame.height, 'regime': args.regime, 'concepts': args.concept,
             'source_snapshot': str(args.snapshot), 'output': str(args.output), 'derived': False},ensure_ascii=False))
+        return
+    if args.command == 'consulta':
+        from marketdata.fundamentals.command import run as consulta_run
+        consulta_run(args)
         return
     if args.command == 'regenerate-derived':
         from marketdata.services.derived_regeneration import regenerate

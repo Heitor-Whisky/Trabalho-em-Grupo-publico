@@ -1,0 +1,59 @@
+"""Which delivered panel a query reads. A release pins every file, so a study that says release="v17" keeps its numbers whatever comes later.
+
+v17 is the academic anchor and its files never change. ``latest`` is the live release of data/live/catalogo_live.json (written by the on-demand update) and falls back to the anchor
+while there is none. MARKETDATA_ROOT points the reader at another copy of the project.
+"""
+import json
+import os
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Optional
+
+ANCHOR = "v17"
+LIVE_CATALOG = Path("data/live/catalogo_live.json")
+ANCHORS = {ANCHOR: {"panel": "data/exports/v17_20261030/painel_fundamentos.parquet", "dictionary": "data/exports/v17_20261030/dicionario.parquet",
+                    "companies": "data/exports/v17_20261030/empresas_v17.parquet", "availability": "data/exports/v17_20261030/disponibilidade_temporal.parquet",
+                    "lineage": "data/audits/v17_20261030/pit/reintegrado/analytical_long.parquet", "instruments": "data/audits/formacao_v16_20261028/candidatos_v16.csv",
+                    "ticker_windows": "data/research/round19/janelas_ticker_v16.csv", "successions": "data/audits/formacao_v17_20261030/sucessoes_liquidez_v17.csv"}}
+
+
+class ReleaseError(ValueError):
+    """The release does not exist or a file it pins is missing."""
+
+
+def project_root() -> Path:
+    return Path(os.environ.get("MARKETDATA_ROOT") or Path(__file__).resolve().parents[2])
+
+
+@dataclass(frozen=True)
+class Release:
+    name: str
+    root: Path
+    files: dict
+
+    def path(self, key: str) -> Path:
+        path = self.root / self.files[key]
+        if not path.exists():
+            raise ReleaseError(f"release {self.name}: arquivo ausente: {self.files[key]}")
+        return path
+
+
+def _live_entry(root: Path, name: str) -> Optional[tuple]:
+    catalog = root / LIVE_CATALOG
+    if not catalog.exists():
+        return None
+    live = json.loads(catalog.read_text("utf8"))
+    wanted = live.get("latest") if name == "latest" else name
+    return (wanted, live["releases"][wanted]) if wanted in live.get("releases", {}) else None
+
+
+def open_release(name: str = ANCHOR, root: Optional[Path] = None) -> Release:
+    root = Path(root) if root else project_root()
+    if name in ANCHORS:
+        return Release(name, root, ANCHORS[name])
+    entry = _live_entry(root, name)
+    if entry:
+        return Release(entry[0], root, entry[1])
+    if name == "latest":
+        return Release(ANCHOR, root, ANCHORS[ANCHOR])
+    raise ReleaseError(f"release desconhecido: {name}")
