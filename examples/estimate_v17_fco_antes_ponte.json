@@ -1,0 +1,188 @@
+{
+ "flattened_from": {
+  "descricao": "Robustez sem_cfo_ponte: a especificação principal da v17 sobre a base com os valores antigos do FCO.",
+  "configuracao": "estimate_v17.json"
+ },
+ "schema_version": 1,
+ "base": "../data/exports/mestrado_didatico_v17_fco_antes_ponte_20261030",
+ "output": "../data/audits/estimacao_v17_20261030/fco_antes_ponte",
+ "stages": [
+  "grade"
+ ],
+ "grid": {
+  "samples": {
+   "completa": null,
+   "desde_2012": "formacao_2011"
+  },
+  "dependent": {
+   "retorno": "return_future_pct_winsor",
+   "bruto": "return_future_pct",
+   "excesso_ibov": "excess_return_pct_winsor",
+   "capm": "ret_capm_pct_winsor",
+   "ff3": "ret_ff3_pct_winsor"
+  },
+  "sets": {
+   "basico": [
+    "roa_pct_winsor",
+    "equity_assets_pct_winsor",
+    "ln_assets"
+   ],
+   "ampliado": [
+    "roa_pct_winsor",
+    "equity_assets_pct_winsor",
+    "ln_assets",
+    "cfo_assets_pct_winsor",
+    "revenue_growth_pct_winsor",
+    "debt_assets_pct_winsor"
+   ],
+   "mercado": [
+    "roa_pct_winsor",
+    "equity_assets_pct_winsor",
+    "cfo_assets_pct_winsor",
+    "revenue_growth_pct_winsor",
+    "debt_assets_pct_winsor",
+    "ln_me",
+    "ln_bm_winsor",
+    "mom_pct_winsor",
+    "beta_capm_winsor"
+   ],
+   "mercado_anterior": [
+    "roa_pct_winsor",
+    "equity_assets_pct_winsor",
+    "ln_assets",
+    "cfo_assets_pct_winsor",
+    "revenue_growth_pct_winsor",
+    "debt_assets_pct_winsor",
+    "ln_me",
+    "bm_pl_total_winsor",
+    "mom_pct_winsor",
+    "beta_capm_winsor"
+   ]
+  },
+  "minimums": [
+   0,
+   16,
+   20
+  ],
+  "test_start": "2020-03-31",
+  "w25": false,
+  "variants": {},
+  "complete_columns": {
+   "mercado_anterior": "complete_mercado_anterior"
+  },
+  "known_date_column": "formation_known_date",
+  "limits_population": "formation_eligible",
+  "cross_section_r2": true,
+  "variants_set": "mercado_anterior",
+  "variants_bm": "bm_pl_total_winsor",
+  "equity_column": "equity_total"
+ },
+ "same_sample": {
+  "samples": {
+   "completa": null,
+   "sem_novas_v11": "new_v11",
+   "sem_novas_v12": "new_v12",
+   "sem_novas_v16": "new_v16"
+  },
+  "dependent": {
+   "retorno": "return_future_pct_winsor",
+   "bruto": "return_future_pct",
+   "excesso_ibov": "excess_return_pct_winsor",
+   "capm": "ret_capm_pct_winsor",
+   "ff3": "ret_ff3_pct_winsor"
+  },
+  "pairs": [
+   [
+    "basico",
+    "ampliado"
+   ],
+   [
+    "ampliado",
+    "mercado"
+   ]
+  ],
+  "minimums": [
+   0,
+   16,
+   20
+  ],
+  "modes": [
+   "so_teste",
+   "treino_e_teste"
+  ],
+  "cw_date_mean": true
+ },
+ "analyses": {
+  "main": {
+   "amostra": "desde_2012",
+   "winsorizacao": "1_99",
+   "variante": "base",
+   "dependente": "retorno"
+  },
+  "sets": [
+   "basico",
+   "ampliado",
+   "mercado",
+   "mercado_anterior"
+  ],
+  "seed": 20261028,
+  "replicas": 999,
+  "fe_bootstrap": true,
+  "raw_return": "return_future_pct",
+  "vif_periods": {
+   "completa": null,
+   "desde_2012": "formacao_2011"
+  },
+  "multiple_testing": {
+   "family": [
+    {
+     "conjunto": "ampliado",
+     "modelo": "mqo_efeito_data",
+     "variavel": "roa_pct_winsor"
+    },
+    {
+     "conjunto": "ampliado",
+     "modelo": "fama_macbeth",
+     "variavel": "roa_pct_winsor"
+    },
+    {
+     "conjunto": "ampliado",
+     "modelo": "mqo_efeito_data",
+     "variavel": "cfo_assets_pct_winsor"
+    },
+    {
+     "conjunto": "ampliado",
+     "modelo": "fama_macbeth",
+     "variavel": "cfo_assets_pct_winsor"
+    },
+    {
+     "conjunto": "mercado",
+     "modelo": "mqo_efeito_data",
+     "variavel": "mom_pct_winsor"
+    },
+    {
+     "conjunto": "mercado",
+     "modelo": "fama_macbeth",
+     "variavel": "mom_pct_winsor"
+    },
+    {
+     "conjunto": "mercado",
+     "modelo": "mqo_efeito_data",
+     "variavel": "ln_bm_winsor"
+    },
+    {
+     "conjunto": "mercado",
+     "modelo": "fama_macbeth",
+     "variavel": "ln_bm_winsor"
+    }
+   ]
+  },
+  "two_way_magnitude": true,
+  "cross_section_r2": true,
+  "raw_long_short": true,
+  "company_bootstrap": true,
+  "past_mean": {
+   "minimum": 8
+  }
+ }
+}

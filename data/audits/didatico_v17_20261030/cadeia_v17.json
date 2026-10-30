@@ -1,5 +1,5 @@
 {
-  "descricao": "Cadeia da entrega v17, Fases 3 a 6: rodada contábil (PIT, reapresentado e ICPC 09, conta 2.03.09, política de escopo e catálogo v8), cópia conferida, comparador v17 x v16.2, painel, capitalização v17, formação com as sucessões, as correções de retorno e as chaves novas, variantes, trava da formação, correções de valor do FCO, alertas, marcas, base principal e base com o FCO antes da ponte, trava-mestra, Gretl, estimação, comparação, planilha e selo. A rodada contábil leva cerca de 2 horas e meia e roda fora do OneDrive (C:/motor_execucoes/v17_20261030); para refazer só o resto, use --desde copia. Passos ainda sem script nesta data: painel_config e painel_orientacoes (dependem do comparador) e estimacao_config (Fase 6).",
+  "descricao": "Cadeia da entrega v17, Fases 3 a 6: rodada contábil (PIT, reapresentado e ICPC 09, conta 2.03.09, política de escopo e catálogo v8), cópia conferida, comparador v17 x v16.2, painel, capitalização v17, formação com as sucessões, as correções de retorno e as chaves novas, variantes, trava da formação, correções de valor do FCO, alertas, marcas, base principal e base com o FCO antes da ponte, trava-mestra, Gretl, estimação, comparação, planilha e selo. A rodada contábil leva cerca de 2 horas e meia e roda fora do OneDrive (C:/motor_execucoes/v17_20261030); para refazer só o resto, use --desde copia.",
   "passos": [
     {"nome": "politica", "log": "data/audits/v17_20261030/preparar_v17.log",
      "comando": ["{python}", "data/audits/v17_20261030/preparar_v17.py"]},
@@ -60,6 +60,12 @@
     {"nome": "estimacao", "log": "data/audits/estimacao_v17_20261030/estimacao_v17.log",
      "comando": ["{python}", "-m", "marketdata", "estimate", "examples/estimate_v17.json"],
      "requer_ausente": "data/audits/estimacao_v17_20261030/v17"},
+    {"nome": "estimacao_antiga", "log": "data/audits/estimacao_v17_20261030/estimacao_antiga_v17.log",
+     "comando": ["{python}", "-m", "marketdata", "estimate", "examples/estimate_v17_especificacao_antiga.json"],
+     "requer_ausente": "data/audits/estimacao_v17_20261030/especificacao_antiga"},
+    {"nome": "estimacao_fco", "log": "data/audits/estimacao_v17_20261030/estimacao_fco_v17.log",
+     "comando": ["{python}", "-m", "marketdata", "estimate", "examples/estimate_v17_fco_antes_ponte.json"],
+     "requer_ausente": "data/audits/estimacao_v17_20261030/fco_antes_ponte"},
     {"nome": "comparacao", "log": "data/audits/didatico_v17_20261030/comparar_resultados_v17_v16_2.log",
      "comando": ["{python}", "data/audits/didatico_v17_20261030/comparar_resultados_v17_v16_2.py"]},
     {"nome": "planilha", "log": "data/audits/didatico_v17_20261030/excel_v17.log",

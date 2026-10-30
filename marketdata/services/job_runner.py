@@ -210,10 +210,6 @@ def module_command(module: str, *args: str) -> list[str]:
     return [python_executable(), "-m", module, *map(str, args)]
 
 
-def script_command(script: Path, *args: str) -> list[str]:
-    return [python_executable(), str(script), *map(str, args)]
-
-
 def main(argv=None) -> int:
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)

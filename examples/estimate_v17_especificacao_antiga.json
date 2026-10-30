@@ -1,0 +1,116 @@
+{
+ "flattened_from": {
+  "descricao": "Especificação da v16.2 sobre a base v17, para a decomposição: não troca a especificação principal.",
+  "configuracao": "estimate_v16_2.json"
+ },
+ "schema_version": 1,
+ "base": "../data/exports/mestrado_didatico_v17_20261030",
+ "output": "../data/audits/estimacao_v17_20261030/especificacao_antiga",
+ "stages": [
+  "grade"
+ ],
+ "grid": {
+  "samples": {
+   "completa": null,
+   "desde_2012": "formacao_2011"
+  },
+  "dependent": {
+   "retorno": "return_future_pct_winsor",
+   "excesso_ibov": "excess_return_pct_winsor",
+   "capm": "ret_capm_pct_winsor",
+   "ff3": "ret_ff3_pct_winsor"
+  },
+  "sets": {
+   "basico": [
+    "roa_pct_winsor",
+    "equity_assets_pct_winsor",
+    "ln_assets"
+   ],
+   "ampliado": [
+    "roa_pct_winsor",
+    "equity_assets_pct_winsor",
+    "ln_assets",
+    "cfo_assets_pct_winsor",
+    "revenue_growth_pct_winsor",
+    "debt_assets_pct_winsor"
+   ],
+   "mercado": [
+    "roa_pct_winsor",
+    "equity_assets_pct_winsor",
+    "ln_assets",
+    "cfo_assets_pct_winsor",
+    "revenue_growth_pct_winsor",
+    "debt_assets_pct_winsor",
+    "ln_me",
+    "bm_pl_total_winsor",
+    "mom_pct_winsor",
+    "beta_capm_winsor"
+   ]
+  },
+  "minimums": [
+   0,
+   16,
+   20
+  ],
+  "test_start": "2020-03-31",
+  "w25": false,
+  "variants": {},
+  "complete_columns": {
+   "mercado": "complete_mercado_anterior"
+  }
+ },
+ "same_sample": {
+  "samples": {
+   "completa": null,
+   "sem_novas_v11": "new_v11",
+   "sem_novas_v12": "new_v12",
+   "sem_novas_v16": "new_v16"
+  },
+  "dependent": {
+   "retorno": "return_future_pct_winsor",
+   "excesso_ibov": "excess_return_pct_winsor",
+   "capm": "ret_capm_pct_winsor",
+   "ff3": "ret_ff3_pct_winsor"
+  },
+  "pairs": [
+   [
+    "basico",
+    "ampliado"
+   ],
+   [
+    "ampliado",
+    "mercado"
+   ]
+  ],
+  "minimums": [
+   0,
+   16,
+   20
+  ],
+  "modes": [
+   "so_teste",
+   "treino_e_teste"
+  ]
+ },
+ "analyses": {
+  "main": {
+   "amostra": "desde_2012",
+   "winsorizacao": "1_99",
+   "variante": "base",
+   "dependente": "retorno"
+  },
+  "sets": [
+   "basico",
+   "ampliado",
+   "mercado"
+  ],
+  "seed": 20261028,
+  "replicas": 999,
+  "fe_bootstrap": true,
+  "raw_return": "return_future_pct",
+  "vif_periods": {
+   "completa": null,
+   "desde_2012": "formacao_2011"
+  }
+ }
+}

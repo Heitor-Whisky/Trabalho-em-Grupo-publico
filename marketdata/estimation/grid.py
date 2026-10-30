@@ -17,12 +17,17 @@ Grid (columns amostra, winsorizacao, variante, dependente, conjunto and, out of 
      inside its complete_* rows, in each listed sample;
    - retorno_alternativo (v17; name -> rows [{company_id, formation_date, return_pct}], samples): every set with the listed rows on a documented
      alternative return (extra_row_scenarios.replaced_rows of the preparation), in each listed sample. A row clipped by the base's bounds stays
-     inside the same bound, so nothing else moves.
+     inside the same bound, so nothing else moves;
+   - macrossetor_data (v17; column, sets, samples): pooled OLS and Fama-MacBeth inside macro-sector × date, each column demeaned in those groups, without the
+     out-of-sample block; groups with one row leave;
+   - efeitos_fixos_sem_tamanho (v17; size, sets, samples): only the fixed-effects model of each listed set without the size regressors, on the same rows.
 
 Optional keys of v17, all absent by default (the output is then that of v16.2):
 - limits_population = "formation_eligible": bm_com_pl_negativo, limiares and ln_bm take their bounds from the formation-eligible rows of the
   base's observacoes_auditadas.parquet, the rule of the preparation, in place of the base rows;
 - market_set: the set of the market variants and of the common sample of mesma_amostra (default mercado);
+- variants_set, variants_bm: the set and the B/M column of bm_com_pl_negativo, convencao_ff3 and limiares, when they are not market_set and bm_winsor. These variants read B/M in
+  levels, with the equity of equity_column: under a market set in ln(B/M) they run on the earlier specification (v17);
 - complete_columns (set -> column): the rows of a set, when not complete_<set>;
 - model_sets (set -> in-sample model -> regressors): a model of the set with its own regressors, on the same rows (mqo_efeito_data,
   efeitos_fixos_companhia_data, fama_macbeth; the out-of-sample model of the same family follows);
@@ -35,7 +40,7 @@ import numpy as np
 import pandas as pd
 
 from marketdata.estimation.core import all_regressors, complete_column, sample_rows, winsor_by_date, winsor_on_population
-from marketdata.estimation.models import KNOWN_DATE, in_sample, out_of_sample, scores
+from marketdata.estimation.models import FE, FM, KNOWN_DATE, OLS, in_sample, out_of_sample, scores
 
 KEY = ["company_id", "formation_date"]
 
@@ -98,10 +103,11 @@ class Grid:
     def execute(self, b):
         cfg, sets, dependent = self.cfg, self.cfg["sets"], self.cfg["dependent"]
         variants = cfg.get("variants") or {}
-        market_set, equity = cfg.get("market_set", "mercado"), cfg.get("equity_column", "equity_total")
+        market_set, equity = cfg.get("variants_set") or cfg.get("market_set", "mercado"), cfg.get("equity_column", "equity_total")
+        bm_col = cfg.get("variants_bm", "bm_winsor")
         market_rows = self.complete(market_set)
-        market_columns = {"complete_ampliado", market_rows, "ln_me", "bm_winsor", "mom_pct_winsor", "beta_capm_winsor"}
-        mismatch = (int((market_complete(b, "bm_winsor") != b[market_rows].astype(bool)).sum()) if market_columns <= set(b.columns)
+        market_columns = {"complete_ampliado", market_rows, "ln_me", bm_col, "mom_pct_winsor", "beta_capm_winsor"}
+        mismatch = (int((market_complete(b, bm_col) != b[market_rows].astype(bool)).sum()) if market_columns <= set(b.columns)
                     else None)  # the v12.3 check, only with the market columns of the base
         # 1. main grid
         for amostra, flag in cfg["samples"].items():
@@ -132,7 +138,7 @@ class Grid:
             v["bm_neg_winsor"] = self.winsorized(v, "bm_neg", "bm", None if self.population is None else self.population.assign(bm_neg=bm_neg))
             v_complete = market_complete(v, "bm_neg_winsor")
             counts["bm_com_pl_negativo"] = int(v_complete.sum())
-        swap_neg = replacing({"bm_winsor": "bm_neg_winsor"})
+        swap_neg = replacing({bm_col: "bm_neg_winsor"})
         xs_neg = swap_neg(market)
         if variants.get("convencao_ff3"):
             old = pd.read_parquet(variants["convencao_ff3"], columns=KEY + ["market_value", "ln_me", "bm_winsor"]).rename(
@@ -141,7 +147,7 @@ class Grid:
             c = b.merge(old, on=KEY, how="left", validate="1:1")
             marked = c["capitalizacao_direitos_economicos"].fillna(False).astype(bool)
             c.loc[marked, "ln_me"] = c.loc[marked, "ln_me_v12_2"]
-            c.loc[marked, "bm_winsor"] = c.loc[marked, "bm_winsor_v12_2"].where(c.loc[marked, equity] > 0)  # FF3 convention, B/M rule of v12.3
+            c.loc[marked, bm_col] = c.loc[marked, "bm_winsor_v12_2"].where(c.loc[marked, equity] > 0)  # FF3 convention, B/M rule of v12.3
         thresholds = {}
         for name, path in (variants.get("limiares") or {}).items():
             if not path.exists():
@@ -155,7 +161,7 @@ class Grid:
                 eligible["mom_v"] = 100 * eligible["mom_12_1"]
             t["mom_v"] = self.winsorized(t.assign(mom_v=100 * t["mom_12_1"]), "mom_v", population=eligible)
             t["beta_v"] = self.winsorized(t, "beta_capm", population=eligible)
-            thresholds[name] = (t, market_complete(t, "bm_winsor", "mom_v", "beta_v"))
+            thresholds[name] = (t, market_complete(t, bm_col, "mom_v", "beta_v"))
         counts |= {k: int(ok.sum()) for k, (_, ok) in thresholds.items()}
         for yname, y in dependent.items():
             if v is not None:
@@ -169,6 +175,10 @@ class Grid:
             counts["ln_bm"] = self.ln_bm(b, market, market_set, lab)
         if variants.get("limites_no_conjunto"):
             self.limits_in_set(b, lab)
+        if variants.get("macrossetor_data"):
+            self.macro_date(b, lab)
+        if variants.get("efeitos_fixos_sem_tamanho"):
+            self.fe_without_size(b, lab)
         for name, spec in (variants.get("retorno_alternativo") or {}).items():
             self.alternative_return(b, name, spec, lab)
         summary = {"linhas_base": len(b), "inicio_teste": str(self.test_start.date()), "minimos_treino": cfg["minimums"],
@@ -210,6 +220,32 @@ class Grid:
                 sample = sample_rows(rows, cfg["samples"][amostra])
                 for yname, y in cfg["dependent"].items():
                     self.run(sample, y, xs, lab("limites_no_conjunto", yname, sname, amostra))
+
+    def macro_date(self, b, lab):
+        """Variant macrossetor_data (v17): OLS and Fama-MacBeth inside macro-sector × date (Frisch-Waugh: the date effects of the models then find a mean of zero)."""
+        cfg, spec = self.cfg, self.cfg["variants"]["macrossetor_data"]
+        group = [spec["column"], "formation_date"]
+        for amostra in spec["samples"]:
+            sample = sample_rows(b, cfg["samples"][amostra])
+            for sname in spec["sets"]:
+                xs = cfg["sets"][sname]
+                for yname, y in cfg["dependent"].items():
+                    d = sample[sample[self.complete(sname)].astype(bool)].dropna(subset=[y, spec["column"]] + xs)
+                    d = d[d.groupby(group)[y].transform("size") > 1].copy()
+                    d[[y] + xs] = d[[y] + xs] - d.groupby(group)[[y] + xs].transform("mean")
+                    self.inside += [dict(r, **lab("macrossetor_data", yname, sname, amostra)) for r in in_sample(d, y, xs) if r["modelo"] in (OLS, FM)]
+
+    def fe_without_size(self, b, lab):
+        """Variant efeitos_fixos_sem_tamanho (v17): the fixed-effects model without size, on the rows of the set with size (ln_me and ln_assets are mechanical there)."""
+        cfg, spec = self.cfg, self.cfg["variants"]["efeitos_fixos_sem_tamanho"]
+        for amostra in spec["samples"]:
+            sample = sample_rows(b, cfg["samples"][amostra])
+            for sname in spec["sets"]:
+                xs = cfg["sets"][sname]
+                by_model = {FE: [x for x in xs if x not in spec["size"]]}
+                for yname, y in cfg["dependent"].items():
+                    d = sample[sample[self.complete(sname)].astype(bool)].dropna(subset=[y] + xs)
+                    self.inside += [dict(r, **lab("efeitos_fixos_sem_tamanho", yname, sname, amostra)) for r in in_sample(d, y, xs, by_model) if r["modelo"] == FE]
 
     def alternative_return(self, b, name, spec, lab):
         """Variant retorno_alternativo (v17): the listed rows on their alternative return in the raw and winsorized dependents."""

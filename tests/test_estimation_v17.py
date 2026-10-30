@@ -324,6 +324,48 @@ def test_an_alternative_return_outside_the_base_is_refused(tmp_path):
         _grid(tmp_path, variants={"retorno_alternativo": {"gpa": spec}}).execute(_panel())
 
 
+def test_macro_sector_by_date_demeans_inside_the_groups_and_runs_no_out_of_sample(tmp_path):
+    d = _panel()
+    d["macro"] = np.where(d.company_id.str[1:].astype(int) % 2 == 0, "a", "b")
+    g = _grid(tmp_path, variants={"macrossetor_data": {"column": "macro", "sets": ["ampliado"], "samples": ["desde_2012"]}})
+    g.execute(d)
+    inside = pd.DataFrame(g.inside)
+    done = inside[inside.variante == "macrossetor_data"]
+    assert set(done.modelo) == {"mqo_efeito_data", "fama_macbeth"} and set(done.conjunto) == {"ampliado"} and "macrossetor_data" not in {r["variante"] for r in g.oos}
+    rows = d[d.complete_ampliado & ~d.formacao_2011].dropna(subset=SETS["ampliado"]).copy()
+    groups = ["macro", "formation_date"]
+    columns = ["return_future_pct_winsor"] + SETS["ampliado"]
+    rows[columns] = rows[columns] - rows.groupby(groups)[columns].transform("mean")
+    expected = pd.DataFrame(models.in_sample(rows, "return_future_pct_winsor", SETS["ampliado"]))
+    expected = expected[expected.modelo == "mqo_efeito_data"]
+    np.testing.assert_allclose(done[done.modelo == "mqo_efeito_data"].coef, expected.coef, rtol=1e-8)
+
+
+def test_fixed_effects_without_size_use_the_rows_of_the_set_with_size(tmp_path):
+    d = _panel()
+    g = _grid(tmp_path, variants={"efeitos_fixos_sem_tamanho": {"size": ["ln_assets", "ln_me"], "sets": ["mercado"], "samples": ["desde_2012"]}})
+    g.execute(d)
+    inside = pd.DataFrame(g.inside)
+    done = inside[inside.variante == "efeitos_fixos_sem_tamanho"]
+    base = inside[(inside.variante == "base") & (inside.conjunto == "mercado") & (inside.amostra == "desde_2012") & (inside.modelo == "efeitos_fixos_companhia_data")]
+    assert set(done.modelo) == {"efeitos_fixos_companhia_data"} and not {"ln_assets", "ln_me"} & set(done.variavel)
+    assert done.n.iloc[0] == base.n.iloc[0] and "ln_me" in set(base.variavel)
+
+
+def test_the_variants_can_run_on_their_own_set_with_their_own_bm(tmp_path):
+    d = _panel()
+    d["bm_anterior_winsor"] = d.bm_winsor
+    d["complete_anterior"] = d.complete_mercado
+    d["ln_bm_winsor"] = np.log(d.bm_winsor.where(d.bm_winsor > 0))
+    sets = {**SETS, "anterior": [c.replace("bm_winsor", "bm_anterior_winsor") for c in SETS["mercado"]], "mercado": [c.replace("bm_winsor", "ln_bm_winsor") for c in SETS["mercado"]]}
+    g = _grid(tmp_path, sets=sets, complete_columns={"anterior": "complete_anterior"}, variants_set="anterior", variants_bm="bm_anterior_winsor", variants={"bm_com_pl_negativo": True})
+    summary = g.execute(d)
+    inside = pd.DataFrame(g.inside)
+    done = inside[inside.variante == "bm_com_pl_negativo"]
+    assert set(done.conjunto) == {"anterior"} and "bm_neg_winsor" in set(done.variavel) and not {"bm_anterior_winsor", "ln_bm_winsor"} & set(done.variavel)
+    assert summary["complete_mercado_reconstruido_difere"] == 0
+
+
 def test_bounds_redone_inside_the_set(tmp_path):
     d = _panel()
     d["complete_mercado"] &= d.x1 > d.x1.quantile(0.1)  # a selection that moves the quantiles of the set

@@ -1,4 +1,4 @@
-# Windows, Python 3.14.7 (C:\Users\hcarr\anaconda3\envs\P314); resolved 2026-10-23.
+# Windows, Python 3.14.9 (C:\Users\hcarr\anaconda3\envs\P314); resolved 2026-10-23.
 # Project runtime + dev + yahoo + collectors dependency closure; excludes unrelated Conda packages.
 altair==6.3.0
 annotated-types==0.8.0

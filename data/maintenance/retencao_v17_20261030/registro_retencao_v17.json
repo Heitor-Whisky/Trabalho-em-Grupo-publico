@@ -1,0 +1,102 @@
+{
+ "executado": true,
+ "previsoes": [
+  {
+   "arquivo": "data/audits/estimacao_v14_1_20261019/v14_1/previsoes.parquet",
+   "sha256": "e9c8a973e9d6847c7efd03d2491396f4fafe55c045bfaa8864d5ada3ed9c884c",
+   "blob_git": "64474d3347b08a5ac3002c09ad16e9ea47d796e4",
+   "bytes": 62291043
+  },
+  {
+   "arquivo": "data/audits/estimacao_v15_1_20261026/v15_1/previsoes.parquet",
+   "sha256": "6327f4a8676f411cb72246936d6c6bad88f7d0715d8309ec1eaf0fcc1bd2cf3a",
+   "blob_git": "c8cc2b60def068d7d152a4c577376688ded2eab7",
+   "bytes": 71287557
+  },
+  {
+   "arquivo": "data/audits/estimacao_v15_1_20261026/v15_1_mesma_amostra/previsoes_mesma_amostra.parquet",
+   "sha256": "2b72e051caf86569a5827dda5f3feca87840dc295fc646c67407bc59572cf467",
+   "blob_git": "67d537533261c6e99d8c980342323351a00666ed",
+   "bytes": 18531213
+  },
+  {
+   "arquivo": "data/audits/estimacao_v15_20261025/v15/previsoes.parquet",
+   "sha256": "4094302871dcd6a7151e5cac760bd0b9b2c35ddb1a3c502ec8bd03c14fb22f1c",
+   "blob_git": "f0a9c1686a64f03c03e769c1f4bf09a6b6ac3ef7",
+   "bytes": 71130481
+  },
+  {
+   "arquivo": "data/audits/estimacao_v15_20261025/v15_mesma_amostra/previsoes_mesma_amostra.parquet",
+   "sha256": "d74f9456250e9abf0cfb2985b8249cb5b785c129eb84ce3181d315f548a5d625",
+   "blob_git": "a5eef94284fcb2d4397ed3d53a5f3754ed4619a8",
+   "bytes": 18293261
+  },
+  {
+   "arquivo": "data/audits/estimacao_v15_2_20261026/v15_2/previsoes.parquet",
+   "sha256": "bc24ba8ac6a085ad6384f37118ca572756fa5b35dacd9d4ef4afd030d6e2a344",
+   "blob_git": "cc2810eba90c156a7e1fe14596d4dbe68f112d10",
+   "bytes": 79356537
+  },
+  {
+   "arquivo": "data/audits/estimacao_v15_2_20261026/v15_2_mesma_amostra/previsoes_mesma_amostra.parquet",
+   "sha256": "f7f069093a141ea5cbe63b249b185eafd8213c9b696a4350400c77b078f53661",
+   "blob_git": "270ab8150382619805cd758eb4a135749b154ad5",
+   "bytes": 18523915
+  },
+  {
+   "arquivo": "data/audits/estimacao_v15_3_20261027/v15_3/previsoes.parquet",
+   "sha256": "e46612a0de9847cc560cba4fa43cc62687d069c3caefc59bb8b3feb78e736a36",
+   "blob_git": "0aab2211d7d5a7600f4278da9ba802d2e341c0e1",
+   "bytes": 79353654
+  },
+  {
+   "arquivo": "data/audits/estimacao_v15_3_20261027/v15_3_mesma_amostra/previsoes_mesma_amostra.parquet",
+   "sha256": "b134bdad9c7e766f3e2f5db2895c5115797d7bdb40086797b56688c1bd384bf4",
+   "blob_git": "6b5ee2eda2bd3ae70ffe4d2ee60426e0bdad3745",
+   "bytes": 18431441
+  }
+ ],
+ "pastas_removidas": [
+  {
+   "pasta": "PAINEL_FUNDAMENTOS_MESTRADO_v15_export",
+   "arquivos": [
+    "documented.mjs",
+    "tables.json"
+   ],
+   "bytes": 86090702
+  },
+  {
+   "pasta": "PAINEL_FUNDAMENTOS_MESTRADO_v15_1_export",
+   "arquivos": [
+    "documented.mjs",
+    "tables.json"
+   ],
+   "bytes": 86093854
+  },
+  {
+   "pasta": "PAINEL_FUNDAMENTOS_MESTRADO_v16_export",
+   "arquivos": [
+    "documented.mjs",
+    "tables.json"
+   ],
+   "bytes": 86141540
+  },
+  {
+   "pasta": "PAINEL_FUNDAMENTOS_MESTRADO_v16_1_export",
+   "arquivos": [
+    "documented.mjs",
+    "tables.json"
+   ],
+   "bytes": 86142486
+  },
+  {
+   "pasta": "PAINEL_FUNDAMENTOS_MESTRADO_v16_2_export",
+   "arquivos": [
+    "documented.mjs",
+    "tables.json"
+   ],
+   "bytes": 86143596
+  }
+ ],
+ "nota": "shutil.rmtree parou no atributo somente-leitura das pastas, depois do git rm --cached; as 5 pastas foram removidas pelo rm da shell, com o mesmo conteúdo conferido."
+}
