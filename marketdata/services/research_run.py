@@ -432,12 +432,13 @@ class ResearchRun:
                      "price_intervals_with_records":sum(x["rows"]>0 for x in prices_coverage),
                      "price_rows":con.execute("SELECT count(*) FROM prices").fetchone()[0] if price_files else 0,
                      "eligibility_proposals":dict(frame(eligibility).group_by("proposal").len().iter_rows()),
-                     "source_gaps":sum(x["local_status"]!="valid" or x.get('validation')=='content_partial' for x in files),"stage":stage,"updated_at":now()}
+                     "source_gaps":sum(x["local_status"]!="valid" or x.get('validation')=='content_partial' for x in files),
+                     "failed_partitions":sorted(k for k,v in self.manifest["partitions"].items() if k.startswith(stage+":") and v.get("status")!="complete"),
+                     "stage":stage,"updated_at":now()}
             save_json(root/"summary.json",summary)
             self.manifest[stage+"_summary"]=summary
             if stage=="full":
-                failed=any(k.startswith("full:") and v.get("status")!="complete" for k,v in self.manifest["partitions"].items())
-                self.manifest["delivery_status"]="partial_sources_or_processing" if summary["source_gaps"] or failed else "extraction_complete_with_source_diagnostics"
+                self.manifest["delivery_status"]="partial_sources_or_processing" if summary["source_gaps"] or summary["failed_partitions"] else "extraction_complete_with_source_diagnostics"
             self.save()
             return summary
 

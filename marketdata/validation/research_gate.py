@@ -25,6 +25,20 @@ Base (folder of prepare-estimation, with config_used.json):
   2017-12-31 case of the review of 28/10/2026);
 - winsorizacao_nos_limites (falha; v15.5): every ``<variable>_winsor`` (and ``_winsor_w25``) inside the bounds of its date in
   limites_winsorizacao(.parquet, _w25.parquet).
+Base, behind keys of ``quality_gate`` in config_used.json (v17; all off by default, and then the result is the one of the earlier versions):
+- ``strict_checks``: indicadores_recalculados also reapplies features[].checks and inconsistent_flags with the logic of the preparation
+  (a row that fails and still says ``_components_consistent`` is falha) and requires the dependencies of the required regressors; a column
+  it would need and the base lacks goes to ``nao_verificadas`` (alerta) instead of being skipped. disponibilidade_regressoras covers the
+  regressors without a winsorized copy (ln_assets, ln_me) in the rows of the complete_* sets that use them;
+  completos_recalculados (falha): each complete_* recomputed from its regressors, as the preparation does;
+  winsor_admissivel (falha): a winsorized copy is NA only where the value is not admissible, and with winsorization.na_inadmissible
+  it is NA everywhere there;
+- ``quantity_excursion`` (true or {"ratio", "band", "formations", "column", "event_columns"}): excursao_quantidade (alerta): the share quantity
+  of a company moves more than ``EXCURSION_RATIO`` times between neighbor formations and comes back within ``EXCURSION_BAND`` of the
+  earlier level in at most ``EXCURSION_FORMATIONS`` formations, with no capital event in the span. The quantity is ``column`` or, without
+  it, the one the market value implies net of the window returns (the residual of escala_valor_mercado). Errors that are not a power of 10;
+- ``reference_capitalization`` (a column name): capitalizacao_referencia (alerta): |ln(market_value / column)| above ln ``REFERENCE_CAP_RATIO``.
+A column the two checks of scale need and the base lacks gives an alerta with ``executada`` false: the check did not run, it did not pass.
 Panel (folder of release-panel):
 - chaves_painel: one row per company and reference date;
 - escala_suspeita: total assets more than ``SCALE_RATIO`` times above or below the company's median (the about 1000x errors of
@@ -49,6 +63,9 @@ from marketdata.utils.dates import date_expr
 OK, ALERT, FAIL = "ok", "alerta", "falha"
 SCALE_RATIO = 200.0
 MV_SCALE_TOL, MV_SCALE_MIN_POWER = 0.2, 2
+EXCURSION_RATIO, EXCURSION_BAND, EXCURSION_FORMATIONS = 1.6, 0.15, 8
+EXCURSION_EVENTS = ("evento_societario", "restituicao_capital_na_janela")  # columns of a capital event in the window of a row
+REFERENCE_CAP_RATIO = 2.0
 BETA_MAX_MONTHS = 60
 MAIN_PRESENCE = 0.95  # the main liquidity level of the formation (instrument_policy.minimum_presence); the flexible level goes to 0.90
 SUFFIXES = ("_available_from", "_known_at_signal", "_cutoff_mark", "_routes", "_mixed_scope", "_components_consistent", "_admissible")
@@ -62,6 +79,15 @@ def _check(code: str, situation: str, description: str, **details) -> dict:
 
 def _date(values):
     return pd.to_datetime(values, errors="coerce")
+
+
+def _number(frame: pd.DataFrame, column: str) -> pd.Series:
+    return pd.to_numeric(frame[column], errors="coerce")
+
+
+def _gate_options(cfg: dict) -> dict:
+    """The keys of ``quality_gate`` of the configuration (it may also be plain true)."""
+    return cfg["quality_gate"] if isinstance(cfg.get("quality_gate"), dict) else {}
 
 
 def documented(column: str, variables: set, wildcard_winsor: bool = True) -> bool:
@@ -108,6 +134,81 @@ def market_value_scale_breaks(base: pd.DataFrame, tolerance: float = MV_SCALE_TO
     return pl.from_pandas(out.reset_index(drop=True))
 
 
+def quantity_excursions(base: pd.DataFrame, ratio: float = EXCURSION_RATIO, band: float = EXCURSION_BAND, formations: int = EXCURSION_FORMATIONS,
+                        column: Optional[str] = None, events: tuple = EXCURSION_EVENTS) -> pl.DataFrame:
+    """Share quantity of a company moving more than ``ratio`` times between neighbor formations (3 months apart) and back within ``band``
+    of the earlier level in at most ``formations`` formations: one row per excursion, ``com_evento`` when a row from the formation before
+    it to the one that closes it has a capital event (a non-empty, non-false value in ``events``). The quantity is ``column`` or, without
+    it, the one implied by the market value net of the return of each window (ln(ME_t / ME_t-1) − ln(1 + r_t-1 / 100)). A missing step
+    starts a new series. Not a power of 10: an excursion of 11 times passes escala_valor_mercado."""
+    b = base.assign(formation_date=_date(base.formation_date)).sort_values(["company_id", "formation_date"], kind="stable")
+    months = b.formation_date.dt.year * 12 + b.formation_date.dt.month
+    neighbor = b.company_id.eq(b.company_id.shift()) & months.diff().eq(3)
+    if column:
+        quantity = _number(b, column)
+        step = np.log(quantity.where(quantity > 0)).diff()
+    else:
+        mv = _number(b, "market_value")
+        step = np.log(mv.where(mv > 0)).diff() - np.log1p(_number(b, "return_future_pct").shift() / 100)
+    step = step.where(neighbor)
+    event = pd.Series(False, index=b.index)
+    for c in events:
+        if c in b:
+            event |= b[c].notna() & ~b[c].isin([False, ""])
+    series = step.isna().cumsum()
+    level = step.fillna(0).groupby(series).cumsum()
+    frame = pd.DataFrame({"level": level, "event": event, "series": series})
+    ids = b["estimation_id"] if "estimation_id" in b else b.company_id + "|" + b.formation_date.dt.strftime("%Y-%m-%d")
+    rows = []
+    for _, g in frame.groupby("series", sort=False):
+        at, l, i = g.index, g.level.to_numpy(), 1
+        while i < len(l):
+            if abs(l[i] - l[i - 1]) > np.log(ratio):
+                back = next((j for j in range(i + 1, min(i + formations + 1, len(l))) if abs(l[j] - l[i - 1]) < np.log(1 + band)), None)
+                if back is not None:
+                    rows.append({"company_id": b.company_id[at[i]], "first_formation": b.formation_date[at[i]].date(), "last_formation": b.formation_date[at[back - 1]].date(),
+                                 "formations": back - i, "factor": float(np.exp(l[i] - l[i - 1])), "com_evento": bool(g.event.to_numpy()[i - 1:back + 1].any()),
+                                 "linhas": ";".join(ids[at[k]] for k in range(i, back))})
+                    i = back
+            i += 1
+    schema = {"company_id": pl.String, "first_formation": pl.Date, "last_formation": pl.Date, "formations": pl.Int64, "factor": pl.Float64, "com_evento": pl.Boolean, "linhas": pl.String}
+    return pl.DataFrame(rows, schema=schema)
+
+
+def excursion_check(base: pd.DataFrame, option) -> tuple[dict, Optional[pl.DataFrame]]:
+    """Check excursao_quantidade of ``quality_gate.quantity_excursion`` (true or a dictionary of the arguments)."""
+    spec = option if isinstance(option, dict) else {}
+    column = spec.get("column")
+    missing = [c for c in ["formation_date"] + ([column] if column else ["market_value", "return_future_pct"]) if c not in base]
+    if missing:
+        return _check("excursao_quantidade", ALERT, "Checagem não executada: coluna ausente na base", executada=False, colunas_ausentes=missing), None
+    table = quantity_excursions(base, spec.get("ratio", EXCURSION_RATIO), spec.get("band", EXCURSION_BAND), spec.get("formations", EXCURSION_FORMATIONS),
+                                column, tuple(spec.get("event_columns", EXCURSION_EVENTS)))
+    open_ = table.filter(~pl.col("com_evento"))
+    return _check("excursao_quantidade", ALERT if open_.height else OK,
+                  "Nenhuma quantidade de ações sobe ou desce além do limite entre formações vizinhas e volta ao nível anterior sem evento de capital "
+                  "(erro de quantidade fora de potências de 10; a excursão não diz qual lado está errado)",
+                  executada=True, base_da_quantidade=column or "valor de mercado líquido do retorno", excursoes=open_.height, empresas=open_["company_id"].n_unique() if open_.height else 0,
+                  linhas=int(open_["formations"].sum()) if open_.height else 0, com_evento=table.height - open_.height), table
+
+
+def reference_capitalization_check(base: pd.DataFrame, column: str) -> tuple[dict, Optional[pl.DataFrame]]:
+    """Check capitalizacao_referencia of ``quality_gate.reference_capitalization``: market value against the reference capitalization."""
+    if column not in base or "market_value" not in base:
+        return _check("capitalizacao_referencia", ALERT, "Checagem não executada: coluna ausente na base", executada=False,
+                      colunas_ausentes=[c for c in [column, "market_value"] if c not in base]), None
+    mv, reference = _number(base, "market_value"), _number(base, column)
+    gap = np.log(mv.where(mv > 0) / reference.where(reference > 0))
+    hit = gap.abs() > np.log(REFERENCE_CAP_RATIO)
+    keep = [c for c in ["estimation_id", "company_id", "formation_date", "market_value", column] if c in base]
+    table = pl.from_pandas(base.loc[hit, keep].assign(ln_razao=gap[hit]).reset_index(drop=True))
+    compared = int(gap.notna().sum())
+    return _check("capitalizacao_referencia", ALERT if table.height or not compared else OK,
+                  f"Valor de mercado a menos de {REFERENCE_CAP_RATIO:g} vezes da capitalização de referência (a referência não é gabarito)",
+                  executada=bool(compared), coluna=column, comparadas=compared, sem_referencia=len(base) - compared, divergentes=table.height,
+                  empresas=table["company_id"].n_unique() if table.height else 0), table
+
+
 def scale_transitions(accounts: Path) -> pl.DataFrame:
     """Document transitions with several balance-sheet accounts changing by about 1000x (AccountingControls.scale_alerts).
 
@@ -141,7 +242,56 @@ def recompute_feature(frame: pd.DataFrame, feature: dict) -> pd.Series:
         finite = lambda s: np.isfinite(s)
         num = raw.where(finite(raw) & raw.gt(0)) if feature.get("positive_numerator") else raw.where(finite(raw))  # v12.3
         return (100 if op == "ratio_percent" else 1) * num / den.where(finite(den) & den.gt(0))
+    if op == "log_ratio":  # v17 (ln_bm): both positive
+        den = pd.to_numeric(frame[feature["denominator"]], errors="coerce")
+        return np.log(raw.where(np.isfinite(raw) & raw.gt(0)) / den.where(np.isfinite(den) & den.gt(0)))
     raise ValueError("Transformação desconhecida: " + op)
+
+
+CHECK_OPERANDS = {"ratio": ("target", "numerator", "denominator"), "mean": ("target", "left", "right"),
+                  "ttm_bridge": ("target", "current", "annual", "comparative", "assets")}
+
+
+def failed_check(frame: pd.DataFrame, rule: dict) -> pd.Series:
+    """Rows where a rule of features[].checks fails, as the preparation applies it: missing operands stay missing, never a disagreement."""
+    n = lambda key: _number(frame, rule[key])
+    if rule["operation"] == "ttm_bridge":
+        assets = n("assets")
+        return ((n("target") - (n("current") + n("annual") - n("comparative"))) / assets.where(np.isfinite(assets) & assets.gt(0))).abs().gt(rule["tolerance"])
+    expected = n("numerator") / n("denominator").where(n("denominator").gt(0)) if rule["operation"] == "ratio" else (n("left") + n("right")) / 2
+    target = n("target")
+    present = np.isfinite(target) & np.isfinite(expected)
+    return present & ~np.isclose(target, expected, rtol=rule.get("rtol", 1e-10), atol=rule.get("atol", 1e-10), equal_nan=False)
+
+
+def component_violations(base: pd.DataFrame, feature: dict) -> tuple[dict, list]:
+    """What the preparation would refuse in a regressor and the base accepts (quality_gate.strict_checks): rows failing a rule of ``checks`` or
+    with an ``inconsistent_flags`` column and still marked consistent, and rows of a required regressor with a dependency not finite.
+    The second value lists the columns needed and absent from the base."""
+    name, counts, absent = feature["name"], {}, []
+    mark = name + "_components_consistent"
+    consistent = base[mark].eq(True) if mark in base else pd.Series(True, index=base.index)
+    def count(key, rows):
+        if int(rows.sum()):
+            counts[key] = counts.get(key, 0) + int(rows.sum())
+    for rule in feature.get("checks", []):
+        if rule["operation"] not in CHECK_OPERANDS:
+            raise ValueError("Checagem de componente desconhecida: " + rule["operation"])
+        missing = [rule[k] for k in CHECK_OPERANDS[rule["operation"]] if rule[k] not in base]
+        absent += missing
+        if not missing:
+            count("falha_de_componentes_marcada_consistente", failed_check(base, rule) & consistent)
+    for flag in feature.get("inconsistent_flags", []):
+        if flag not in base or name not in base:
+            absent += [c for c in (flag, name) if c not in base]
+        else:
+            count("marca_de_inconsistencia_marcada_consistente", base[flag].eq(True) & np.isfinite(_number(base, name)) & consistent)
+    for dependency in feature.get("dependencies", []):
+        if dependency not in base:
+            absent.append(dependency)
+        elif feature.get("required", True):
+            count("dependencia_nao_finita", ~np.isfinite(_number(base, dependency)))
+    return counts, list(dict.fromkeys(absent))
 
 
 def _gretl_aliases(cfg: dict) -> dict:
@@ -215,9 +365,18 @@ def base_checks(folder: Path, panel: Optional[pl.DataFrame] = None, ff3_daily: O
     out.append(_check("sobreposicao_estrita", FAIL if strict else OK, "Nenhuma janela começa antes do fim da anterior da mesma companhia (extremo comum permitido)",
                       sobreposicoes_estritas=strict, extremos_comuns=shared))
     # regressors recomputed from components
-    mismatches = {}
+    options = _gate_options(cfg)
+    strict = bool(options.get("strict_checks"))
+    mismatches, unverified = {}, {}
     for f in cfg.get("features", []):
-        if f["name"] not in base or f["source"] not in base or ("denominator" in f and f["denominator"] not in base):
+        missing = [c for c in [f["name"], f["source"]] + ([f["denominator"]] if "denominator" in f else []) if c not in base]
+        if strict:  # v17: checks and dependencies too, and no column skipped in silence
+            counts, absent = component_violations(base, f)
+            if counts:
+                mismatches[f["name"]] = counts
+            if missing or absent:
+                unverified[f["name"]] = list(dict.fromkeys(missing + absent))
+        if missing:
             continue
         expected = recompute_feature(base, f)
         actual = pd.to_numeric(base[f["name"]], errors="coerce")
@@ -225,9 +384,9 @@ def base_checks(folder: Path, panel: Optional[pl.DataFrame] = None, ff3_daily: O
         differ = both & ~np.isclose(actual.where(both, 0), expected.where(both, 0), rtol=1e-9, atol=1e-9)
         only = np.isfinite(expected) ^ np.isfinite(actual)
         if int(differ.sum()) or int(only.sum()):
-            mismatches[f["name"]] = {"valores_diferentes": int(differ.sum()), "presente_so_num_lado": int(only.sum())}
-    out.append(_check("indicadores_recalculados", FAIL if mismatches else OK, "Cada regressora recalculada a partir dos componentes, pela mesma transformação",
-                      divergencias=mismatches))
+            mismatches[f["name"]] = {**mismatches.get(f["name"], {}), "valores_diferentes": int(differ.sum()), "presente_so_num_lado": int(only.sum())}
+    out.append(_check("indicadores_recalculados", FAIL if mismatches else ALERT if unverified else OK, "Cada regressora recalculada a partir dos componentes, pela mesma transformação",
+                      divergencias=mismatches, **({"nao_verificadas": unverified} if strict else {})))
     # configured thresholds
     limits = {}
     if cfg.get("minimum_presence") is not None:
@@ -278,27 +437,87 @@ def base_checks(folder: Path, panel: Optional[pl.DataFrame] = None, ff3_daily: O
                           "(quantidade de ações em milhares ou fora de escala; a quebra não diz qual lado está errado)",
                           quebras=breaks.height, empresas=breaks["company_id"].n_unique() if breaks.height else 0,
                           linhas=breaks["estimation_id"].to_list() if "estimation_id" in breaks.columns else []))
+    if options.get("quantity_excursion"):  # v17: quantity errors that are not a power of 10
+        check, table = excursion_check(base, options["quantity_excursion"])
+        out.append(check)
+        if table is not None:
+            tables["excursao_quantidade"] = table
+    if options.get("reference_capitalization"):
+        check, table = reference_capitalization_check(base, options["reference_capitalization"])
+        out.append(check)
+        if table is not None:
+            tables["capitalizacao_referencia"] = table
     check, table = return_sources(base, ff3_daily)
     out.append(check)
     if table is not None:
         tables["fontes_retorno_ff3"] = table
     out.extend(availability_beta_and_bounds(folder, base, cfg))
+    if strict:
+        out.extend(sets_and_winsor_checks(base, cfg))
     return out, tables
+
+
+def sets_and_winsor_checks(base: pd.DataFrame, cfg: dict) -> list:
+    """The v17 checks of quality_gate.strict_checks: each complete_* recomputed from its regressors and winsorized copies NA only where allowed."""
+    wrong, unverified = {}, {}
+    mixed = cfg.get("exclude_mixed_scope_features")
+    for label, names in (cfg.get("feature_sets") or {}).items():
+        needed = ["complete_" + label] + [n + s for n in names for s in ("", "_known_at_signal", "_components_consistent") + (("_mixed_scope",) if mixed else ())]
+        absent = [c for c in needed if c not in base]
+        if absent:
+            unverified[label] = absent
+            continue
+        expected = pd.Series(True, index=base.index)
+        for n in names:
+            expected &= np.isfinite(_number(base, n)) & base[n + "_known_at_signal"].eq(True) & base[n + "_components_consistent"].eq(True)
+            if mixed:
+                expected &= ~base[n + "_mixed_scope"].eq(True)
+        differ = int(expected.ne(base["complete_" + label].eq(True)).sum())
+        if differ:
+            wrong[label] = differ
+    out = [_check("completos_recalculados", FAIL if wrong else ALERT if unverified else OK, "Cada complete_* recalculado a partir das suas regressoras, pela regra da preparação",
+                  divergencias=wrong, nao_verificadas=unverified)]
+    w = cfg.get("winsorization") or {}
+    suffixes = ["_winsor"] + ["_winsor_" + a["label"] for a in cfg.get("winsorization_alternatives", [])]
+    undue_na, undue_value = {}, {}
+    for name in w.get("columns") or ["return_future_pct"] + [f["name"] for f in cfg.get("features", [])]:
+        if name not in base:
+            continue
+        marked = name + "_admissible" in base
+        admissible = base[name + "_admissible"].eq(True) if marked else np.isfinite(_number(base, name))
+        for column in [name + s for s in suffixes if name + s in base]:
+            values = _number(base, column)
+            if int((values.isna() & admissible).sum()):
+                undue_na[column] = int((values.isna() & admissible).sum())
+            if marked and w.get("na_inadmissible") and int((values.notna() & ~admissible).sum()):
+                undue_value[column] = int((values.notna() & ~admissible).sum())
+    out.append(_check("winsor_admissivel", FAIL if undue_na or undue_value else OK, "Cópia winsorizada nula só onde o valor não é admissível, e nula em todos esses casos",
+                      nulo_com_valor_admissivel=undue_na, presente_sem_ser_admissivel=undue_value))
+    return out
 
 
 def availability_beta_and_bounds(folder: Path, base: pd.DataFrame, cfg: dict) -> list:
     """The v15.5 checks: regressors available at the signal, beta months within the maximum, winsorized copies within their bounds."""
     out = []
     signal = _date(base.signal_date)
-    late = {}
+    late, unwinsorized = {}, []
+    strict = bool(_gate_options(cfg).get("strict_checks"))
     for f in cfg.get("features", []):
         n, w = f["name"] + "_available_from", f["name"] + "_winsor"
         if n in base and w in base:
             bad = int((pd.to_numeric(base[w], errors="coerce").notna() & (_date(base[n]) > signal)).sum())
             if bad:
                 late[f["name"]] = bad
+        elif strict and n in base and f["name"] in base:  # v17: ln_assets, ln_me: no winsorized copy, so used in the complete_* sets with the regressor
+            sets = ["complete_" + k for k, names in (cfg.get("feature_sets") or {}).items() if f["name"] in names and "complete_" + k in base]
+            used = base[sets].eq(True).any(axis=1) if sets else pd.Series(True, index=base.index)
+            unwinsorized.append(f["name"])
+            bad = int((np.isfinite(_number(base, f["name"])) & used & (_date(base[n]) > signal)).sum())
+            if bad:
+                late[f["name"]] = bad
     out.append(_check("disponibilidade_regressoras", FAIL if late else OK,
-                      "Nenhuma regressora winsorizada usada na estimação com disponibilidade depois da data do sinal", linhas_por_regressora=late))
+                      "Nenhuma regressora winsorizada usada na estimação com disponibilidade depois da data do sinal", linhas_por_regressora=late,
+                      **({"sem_copia_winsorizada": unwinsorized} if strict else {})))
     if "beta_months" in base:
         over = base.loc[pd.to_numeric(base.beta_months, errors="coerce").gt(BETA_MAX_MONTHS)]
         ids = over["estimation_id"].tolist() if "estimation_id" in over else []

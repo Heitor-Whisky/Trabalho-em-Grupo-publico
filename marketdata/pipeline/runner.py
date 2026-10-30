@@ -78,15 +78,16 @@ class PipelineRunner:
     def rebuild_local(self, tickers=None):
         """Build an isolated generation and atomically activate it only after verification."""
         import json
-        import os
         import uuid
         from datetime import datetime, timezone
         import polars as pl
         from marketdata.database.duckdb import DatabaseManager
         from marketdata.utils.files import (
+            acquire_pid_lock,
             atomic_write_bytes,
             atomic_write_parquet,
             compute_file_sha256,
+            find_source_files,
         )
         from marketdata.validation.prices import validate_prices_parquet
 
@@ -94,10 +95,9 @@ class PipelineRunner:
         base.mkdir(parents=True, exist_ok=True)
         lock = base / "update.lock"
         try:
-            fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            acquire_pid_lock(lock)
         except FileExistsError:
             raise RuntimeError("Another update is running (data/update.lock)")
-        os.close(fd)
         run_id = (
             datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S")
             + "_"
@@ -122,7 +122,7 @@ class PipelineRunner:
             },
         }
         try:
-            for path in sorted(config.storage.raw_dir.rglob("*")):
+            for path in find_source_files(config.storage.raw_dir):
                 if path.is_file() and path.suffix.lower() in [".zip", ".csv"]:
                     manifest["inputs"].append(
                         {

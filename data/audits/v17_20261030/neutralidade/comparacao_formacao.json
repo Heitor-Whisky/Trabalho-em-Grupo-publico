@@ -1,0 +1,38 @@
+{
+ "painel_formacao.parquet": {
+  "linhas": [
+   18629,
+   18629
+  ],
+  "colunas_so_a": [],
+  "colunas_so_b": [],
+  "tipos": {},
+  "chaves_iguais": true,
+  "celulas_diferentes": {},
+  "ok": true
+ },
+ "demonstracoes_anteriores.parquet": {
+  "linhas": [
+   17806,
+   17806
+  ],
+  "colunas_so_a": [],
+  "colunas_so_b": [],
+  "tipos": {},
+  "chaves_iguais": true,
+  "celulas_diferentes": {},
+  "ok": true
+ },
+ "retornos_formacao.parquet": {
+  "linhas": [
+   18629,
+   18629
+  ],
+  "colunas_so_a": [],
+  "colunas_so_b": [],
+  "tipos": {},
+  "chaves_iguais": true,
+  "celulas_diferentes": {},
+  "ok": true
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "companhias": 10,
+ "wide": {
+  "linhas": [
+   463,
+   463
+  ],
+  "colunas_so_a": [],
+  "colunas_so_b": [],
+  "tipos": {},
+  "chaves_iguais": true,
+  "celulas_diferentes": {},
+  "ok": true
+ }
+}

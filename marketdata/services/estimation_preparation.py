@@ -68,6 +68,23 @@ regressor is marked not consistent with its components where any of these column
 revenue_growth_period_irregular: a growth over periods of different lengths). As for any inconsistency, the value leaves the
 complete_* sets that use the regressor and, with winsorization.na_inadmissible, its winsorized copy is NA.
 
+Optional keys of v17, absent by default (the configuration of v16.2 reproduces its outputs):
+- features[].checks with operation ttm_bridge (the TTM against its own bridge, D2): {"operation": "ttm_bridge", "target", "current", "comparative",
+  "annual", "assets", "tolerance", "difference", optional "annual_input" and "flag"}. The bridge is current YTD + previous fiscal year -
+  comparative YTD of the same document, so it needs the three quarters of a fiscal year ending in December (the year-end rows have no
+  bridge: their TTM is the DFP, and a restated comparative would count as a divergence). ``annual`` is the panel column filled by
+  execute with the column ``current`` of the company's December DFP of the previous year, read from inputs[annual_input] (without it, from the
+  panel itself, which skips the statements no formation date used). ``difference`` is the column (target - bridge) / assets, a fraction
+  of the assets; above ``tolerance`` in absolute value the value is not consistent with its components, as in the other checks, and
+  ``flag`` names an optional boolean column with that mark. A missing operand is not a divergence;
+- formation_known_date = true (needs return_timing_columns): column with the latest return_known_date of the sample rows of the same
+  winsorization date, the population of the target's bounds (AI1): the date the winsorized target is known, not only its raw return;
+- revenue_growth_period.review_starts = true (D10): a start typed on the eve of the fiscal year counts as its first day and a DFP is
+  irregular only if the ITRs do not back it (``revenue_growth_start_reviewed`` marks the rows changed by the rule): the months of a DFP
+  period take the expected value when the last ITR of the same fiscal year starts it on the fiscal start and its year-to-date revenue is
+  positive and not above the DFP's. Starts confirmed by the ITRs themselves (a company formed during the year) stay irregular;
+- transform log_ratio: ln(source / denominator) with both positive (ln_bm).
+
 Optional key of v12.1, absent by default: maturity_predecessors (list of {company_id, predecessor}): with maturity_basis
 formation_eligible (other maturity rules ignore it), a successor's row also counts its predecessor issuer's earlier formation-eligible dates (issuer identity, D1);
 the rows that mature only that way carry maturity_via_predecessor (the scenario without them is the same configuration without the key).
@@ -143,9 +160,10 @@ V13_LABELS = {'no_provider_price_series':'Instrumento sem série de preços no p
               'liquidity_history_incomplete':'Janela de liquidez incompleta (histórico do instrumento menor que a janela exigida)',
               'liquidity_below_threshold':'Presença ou cobertura de liquidez abaixo do mínimo, ou desconhecida'}
 MATURITY_STEP = 'insufficient_prior_history'
+BRIDGE_MONTHS = (3,6,9)  # v17: reference months of a fiscal year ending in December with a TTM that crosses the year-end
 MATURITY_BASES = {'usable_rows','formation_eligible'}
 GROWTH_DEFAULTS = dict(current='revenue_ytd_same_doc',prior='revenue_ytd_same_doc_prior_year',growth='revenue_ytd_yoy_same_doc',assets='assets',
-                       feature='revenue_growth_pct',small_base_annual_pct=1.0,extreme_high_pct=300.0,extreme_low_pct=-80.0)
+                       feature='revenue_growth_pct',small_base_annual_pct=1.0,extreme_high_pct=300.0,extreme_low_pct=-80.0,review_starts=False)
 GROWTH_COLUMNS = ['revenue_growth_document','revenue_growth_months','revenue_growth_comparative_months','revenue_growth_expected_months',
                   'revenue_growth_period_irregular','revenue_growth_prior_base_assets_pct','revenue_growth_small_base','revenue_current_zero',
                   'revenue_growth_correction','same_statement_as_previous_date']
@@ -162,6 +180,7 @@ GRETL_NAMES = {'janela_apos_cancelamento_registro':'janela_apos_cancel','return_
 COMPARABILITY_COLUMNS=['quebra_comparabilidade_crescimento','quebra_comparabilidade_nivel']
 NEW_DICTIONARY = {
  'return_known_date':('Data em que o retorno da janela fica conhecido (saída)','data','Na janela expansiva, a data t só usa linhas com return_known_date ≤ formation_date(t).'),
+ 'formation_known_date':('Data em que o retorno winsorizado da formação fica conhecido','data','Maior return_known_date entre as linhas da amostra na mesma data de winsorização, as que fixam os limites do alvo; na janela expansiva, o alvo winsorizado só entra com formation_known_date ≤ formation_date(t).'),
  'previous_window_exit_date':('Saída da janela formada na data anterior','data','Primeiro pregão na data de formação ou depois dela.'),
  'previous_window_known_at_formation':('O retorno da janela anterior já é conhecido na data de formação','booleano','Falso quando a formação cai fora de pregão (todo 31/12 e fins de trimestre em fim de semana); nulo na primeira data.'),
  'formation_is_trading_day':('A data de formação é pregão','booleano','Em pregão, o retorno entre o fechamento da formação e o do pregão seguinte fica fora das duas janelas.'),
@@ -172,6 +191,7 @@ NEW_DICTIONARY = {
  'revenue_growth_comparative_months':('Meses do período comparativo do ano anterior','meses','Pelos inícios e fins econômicos do mesmo documento.'),
  'revenue_growth_expected_months':('Meses esperados pelo ano fiscal da companhia','meses','Ano fiscal pelo mês da DFP mais recente com referência até a da observação (segue mudanças de encerramento); sem DFP anterior, o mês mais frequente das DFP; sem DFP, dezembro.'),
  'revenue_growth_period_irregular':('Período comparado irregular no crescimento da receita','booleano','Meses fora de 3/6/9/12, diferentes entre atual e comparativo ou do esperado pelo ano fiscal vigente na referência. Alerta, não exclui.'),
+ 'revenue_growth_start_reviewed':('Início do período do crescimento da receita revisto (D10 da revisão da v16.2)','booleano','Início na véspera do exercício contado como o primeiro dia, ou mês da DFP confirmado pelo acumulado do último ITR do mesmo exercício.'),
  'revenue_growth_prior_base_assets_pct':('Receita comparativa do ano anterior, anualizada, sobre o ativo','pontos percentuais','100 × receita comparativa × 12 / meses comparativos / ativo.'),
  'revenue_growth_small_base':('Base do crescimento da receita pequena','booleano','Base anualizada abaixo do corte configurado (padrão 1% do ativo); substitui o alerta sobre a receita TTM. Ver cenário crescimento_sem_base_pequena.'),
  'revenue_current_zero':('Receita acumulada atual igual a zero','booleano','Conferida pela rota da linhagem; zero por ausência vira correção documentada (revenue_growth_correction).'),
@@ -350,6 +370,42 @@ def return_timing(d,h=3):
     d['formation_is_trading_day']=previous.eq(formation).astype('boolean').mask(previous.isna())
 
 
+def formation_known_dates(sample,cfg):
+    """v17 (AI1, ``formation_known_date``): the day every return behind the bounds of the winsorized target is known, the latest
+    return_known_date among the sample rows of the same date. The bounds of a return column come from the sample, not from the panel
+    or the formation-eligible rows (``winsorize``), so an excluded row with a later exit does not count."""
+    if 'return_known_date' not in sample:raise ValueError('formation_known_date requer return_timing_columns')
+    w=cfg.get('winsorization');by=w.get('by') if w else 'formation_date'
+    if not by:raise ValueError('formation_known_date requer limites por data (winsorization.by)')
+    return sample.groupby(by).return_known_date.transform('max')
+
+
+def bridge_rules(cfg):
+    """The ttm_bridge checks (v17) of the regressors, those of the sensitivity scenarios included."""
+    features=list(cfg['features'])+[f for _,patch in cfg.get('sensitivity_scenarios',[]) for f in patch.get('features',[])]
+    return [rule for f in features for rule in f.get('checks',[]) if rule['operation']=='ttm_bridge']
+
+
+def prior_fiscal_year(panel,source,column):
+    """Value of ``column`` in the company's December DFP of the previous calendar year, on the ITR rows of March, June and September
+    (a TTM is current YTD + previous fiscal year - comparative YTD only there), read from ``source`` (company_id, reference_date,
+    document_type, column). Null on every other row and when that DFP is missing: a company whose fiscal year ends in another month
+    has no December DFP, so it has no bridge."""
+    day=_date(source.reference_date)
+    dfp=source.loc[day.dt.month.eq(12)&source.document_type.eq('DFP')].assign(_year=day.dt.year).dropna(subset=[column])
+    values=dfp.drop_duplicates(['company_id','_year'],keep='last').set_index(['company_id','_year'])[column]
+    ref=_date(panel.reference_date)
+    found=pd.to_numeric(values,errors='coerce').reindex(pd.MultiIndex.from_arrays([panel.company_id,ref.dt.year-1]))
+    return pd.Series(found.to_numpy(dtype=float),index=panel.index).where(ref.dt.month.isin(BRIDGE_MONTHS)&panel.document_type.eq('ITR'))
+
+
+def ttm_bridge_difference(frame,rule):
+    """(TTM - bridge) / assets, a fraction of the assets: null when an operand is missing or the assets are not positive."""
+    value=lambda column:pd.to_numeric(frame[column],errors='coerce')
+    assets=value(rule['assets'])
+    return (value(rule['target'])-(value(rule['current'])+value(rule['annual'])-value(rule['comparative'])))/assets.where(_finite(assets)&assets.gt(0))
+
+
 def apply_sector_periods(panel,periods,signal_column):
     """v12.3 ``sector_periods``: sector of a company over a period of formation dates (``start``/``end``, both optional, inclusive),
     by the predominance of a segment in the documents; several periods per company, never overlapping, each with ``sector_evidence``.
@@ -456,6 +512,9 @@ def prepare_frame(panel, metadata, cfg):
             denominator=pd.to_numeric(d[f['denominator']],errors='coerce')
             numerator=raw.where(_finite(raw)&raw.gt(0)) if f.get('positive_numerator') else raw.where(_finite(raw))  # v12.3
             d[name]=numerator/denominator.where(_finite(denominator)&denominator.gt(0))
+        elif operation=='log_ratio':  # v17 (ln_bm): both positive
+            denominator=pd.to_numeric(d[f['denominator']],errors='coerce')
+            d[name]=np.log(raw.where(_finite(raw)&raw.gt(0))/denominator.where(_finite(denominator)&denominator.gt(0)))
         else:raise ValueError('Unknown feature transform: '+operation)
         available=[];known=pd.Series(True,index=d.index);absent=~_finite(d[name]);scope_sets=[set() for _ in d.index]
         mark=pd.Series(True,index=d.index);routes=[set() for _ in d.index]
@@ -492,6 +551,13 @@ def prepare_frame(panel, metadata, cfg):
             m=metadata_cache[component]
             bad |= _finite(d[component])&~m['unit'].eq(unit)
         for rule in f.get('checks',[]):
+            if rule['operation']=='ttm_bridge':  # v17 (D2): the difference stays in a column; a missing operand never reaches the tolerance
+                if rule['annual'] not in d:raise ValueError(f"features.{name}.checks: coluna {rule['annual']} ausente no painel")
+                d[rule['difference']]=ttm_bridge_difference(d,rule)
+                divergent=d[rule['difference']].abs().gt(rule['tolerance'])
+                if rule.get('flag'):d[rule['flag']]=divergent
+                bad |= divergent
+                continue
             if rule['operation']=='ratio':expected=d[rule['numerator']]/d[rule['denominator']].where(d[rule['denominator']].gt(0))
             elif rule['operation']=='mean':expected=(d[rule['left']]+d[rule['right']])/2
             else:raise ValueError('Unknown component check')
@@ -658,6 +724,7 @@ def prepare_frame(panel, metadata, cfg):
     out=d.loc[active].sort_values(['company_id','signal_period']).copy()
     for label in cfg.get('feature_sets',{}):out['complete_'+label]=out['complete_'+label].astype(bool)
     for col in ['signal_period_id','signal_year','accounting_year']:out[col]=out[col].astype('int64')
+    if cfg.get('formation_known_date'):out['formation_known_date']=formation_known_dates(out,cfg)  # v17
     columns=['return_future_pct']+[f['name'] for f in features if f.get('required',True)]
     if out.duplicated(['company_id','signal_period']).any():raise ValueError('Duplicate estimation key')
     if len(out) and not np.isfinite(out[columns].to_numpy()).all():raise ValueError('Invalid estimation values')
@@ -952,20 +1019,43 @@ def revenue_growth_period(panel,documents,metadata,spec=None):
     def year_end(company,ref):
         i=np.searchsorted(closes[company],ref.to_datetime64(),side='right') if company in closes else 0
         return pd.Timestamp(closes[company][i-1]).month if i else int(modal.get(company,12))
+    review=bool(s['review_starts']);day=pd.Timedelta(days=1);one_year=pd.DateOffset(years=1)
+    itr_periods,itr_ytd={},{}
+    if review:  # v17 (D10): the ITRs of each company and their year-to-date revenue, also of the statements no formation date used
+        for company,g in docs.loc[docs.document_type.eq('ITR')].groupby('company_id'):
+            itr_periods[company]=[(pd.Timestamp(r),{pd.Timestamp(x) for x in st}) for r,st in zip(g.reference_date,g._starts)]
+        ytd=meta.loc[meta.variable.eq(s['current'])]
+        itr_ytd=dict(zip(zip(ytd.company_id,_day(ytd.reference_date)),pd.to_numeric(ytd.value,errors='coerce')))
+    def itr_confirms(company,fiscal,end,value):
+        """The last ITR before ``end`` of the fiscal year started at ``fiscal`` has that start and a positive year-to-date revenue not above ``value``."""
+        inside=[(r,st) for r,st in itr_periods.get(company,[]) if fiscal<r<end]
+        if not inside:return False
+        last=max(r for r,_ in inside);starts=set().union(*(st for r,st in inside if r==last))
+        return bool(starts&{fiscal,fiscal-day}) and 0<itr_ytd.get((company,last.strftime('%Y-%m-%d')),np.nan)<=value
     current=meta.loc[meta.variable.eq(s['current'])].set_index(KEY).reindex(pd.MultiIndex.from_frame(p[KEY]))
     # A key without a lineage row reindexes to NaN (a float), not to a list.
     lineage_doc=current.component_documents.map(lambda x:x[0] if isinstance(x,(list,tuple,np.ndarray)) and len(x) else None).to_numpy() if 'component_documents' in current else [None]*len(p)
     p['revenue_growth_document']=[a if isinstance(a,str) else b for a,b in zip(lineage_doc,p.observation_document)]
-    months,comparative,expected=[],[],[]
-    for doc,ref,company in zip(p.revenue_growth_document,_date(p.reference_date),p.company_id):
+    months,comparative,expected,reviewed=[],[],[],[]
+    values=zip(pd.to_numeric(p[s['current']],errors='coerce'),pd.to_numeric(p[s['prior']],errors='coerce'))
+    for doc,ref,company,(now_value,prior_value) in zip(p.revenue_growth_document,_date(p.reference_date),p.company_id,values):
         expected.append(_months(_fiscal_start(ref,year_end(company,ref)),ref) if pd.notna(ref) else np.nan)
-        if doc not in docs.index or pd.isna(ref):months.append(np.nan);comparative.append(np.nan);continue
+        if doc not in docs.index or pd.isna(ref):months.append(np.nan);comparative.append(np.nan);reviewed.append(False);continue
         starts=[pd.Timestamp(x) for x in docs.at[doc,'_starts']];ends=[pd.Timestamp(x) for x in docs.at[doc,'_ends']]
+        changed=False
+        if review:  # v17: a start on the eve of the fiscal year, or of the comparative one, is that year's first day
+            fiscal=_fiscal_start(ref,year_end(company,ref));eve={fiscal-day,fiscal-one_year-day}
+            changed=bool(eve&set(starts));starts=[x+day if x in eve else x for x in starts]
         year=ref-pd.DateOffset(months=12)+pd.offsets.MonthEnd(0);two=year-pd.DateOffset(months=12)+pd.offsets.MonthEnd(0)
         now=[x for x in starts if year<x<=ref];before=[x for x in starts if two<x<=year];last=[x for x in ends if two<x<=year]
-        months.append(_months(min(now),ref) if now else np.nan)
-        comparative.append(_months(min(before),max(last)) if before and last else np.nan)
+        current_months=_months(min(now),ref) if now else np.nan
+        comparative_months=_months(min(before),max(last)) if before and last else np.nan
+        if review and docs.at[doc,'document_type']=='DFP':  # v17: the typed start of a DFP against the ITRs of the same fiscal year
+            if current_months!=expected[-1] and itr_confirms(company,fiscal,ref,now_value):current_months=expected[-1];changed=True
+            if comparative_months!=expected[-1] and itr_confirms(company,fiscal-one_year,fiscal,prior_value):comparative_months=expected[-1];changed=True
+        months.append(current_months);comparative.append(comparative_months);reviewed.append(changed)
     p['revenue_growth_months']=months;p['revenue_growth_comparative_months']=comparative;p['revenue_growth_expected_months']=expected
+    if review:p['revenue_growth_start_reviewed']=reviewed
     growth=pd.to_numeric(p[s['growth']],errors='coerce');now=pd.to_numeric(p[s['current']],errors='coerce');prior=pd.to_numeric(p[s['prior']],errors='coerce')
     regular=p.revenue_growth_months.isin([3,6,9,12])&p.revenue_growth_months.eq(p.revenue_growth_comparative_months)&p.revenue_growth_months.eq(p.revenue_growth_expected_months)
     p['revenue_growth_period_irregular']=_finite(growth)&~regular
@@ -1292,6 +1382,7 @@ def execute(config_path):
         documents=pd.concat([pl.read_parquet(p).select('document_key','company_id','document_type','reference_date','economic_starts','economic_ends').to_pandas()
                              for p in (inputs['documents'] if isinstance(inputs['documents'],list) else [inputs['documents']])],ignore_index=True)
         panel,meta=revenue_growth_period(panel,documents,meta,growth_spec);new_columns+=GROWTH_COLUMNS
+        if gs['review_starts']:new_columns+=['revenue_growth_start_reviewed']  # v17
     if 'value_corrections' in inputs:
         path=inputs['value_corrections'];vc=(pl.read_csv(path,infer_schema_length=0) if path.suffix.lower()=='.csv' else pl.read_parquet(path)).to_pandas()
         panel,meta=apply_value_corrections(panel,meta,vc);new_columns+=['value_corrections']
@@ -1309,10 +1400,19 @@ def execute(config_path):
     if quality.get('dividend_test_state'):
         panel=qf.dividend_test_state(panel,cfg['horizon_months'],pl.read_parquet(inputs['v9_window_alerts']).to_pandas(),pl.read_parquet(inputs['v9_returns']).to_pandas())
         quality_columns+=['provento_repetido_estado']
+    annual_tables={}  # v17: the previous fiscal year of the ttm_bridge checks, by input and column
+    def bridge_operands(p):
+        for rule in bridge_rules(cfg):
+            key=(rule.get('annual_input'),rule['current'])
+            if key[0] and key not in annual_tables:
+                annual_tables[key]=pl.read_parquet(inputs[key[0]],columns=['company_id','reference_date','document_type',key[1]]).to_pandas()
+            p[rule['annual']]=prior_fiscal_year(p,annual_tables[key] if key[0] else p,key[1])
+        return p
+    panel=bridge_operands(panel)
     def reprocess(p,m):
         if growth_spec:p,m=revenue_growth_period(p,documents,m,growth_spec)
         if vc is not None:p,m=apply_value_corrections(p,m,vc)
-        return p,m
+        return bridge_operands(p),m
     if f"return_suspension_{cfg['horizon_months']}m" in panel:new_columns+=[f"return_suspension_{cfg['horizon_months']}m"]
     if 'scope_equivalence' in inputs:  # v15 B3: catalog (company_id, reference_date, variable) of mixed-scope variables proven equivalent
         path=inputs['scope_equivalence'];e=(pl.read_csv(path,infer_schema_length=0) if path.suffix.lower()=='.csv' else pl.read_parquet(path)).to_pandas()
@@ -1334,6 +1434,7 @@ def execute(config_path):
     audit,sample,losses=prepare_frame(panel,meta,cfg)
     if cfg.get('maturity_predecessors'):new_columns+=['maturity_via_predecessor']  # v12.1
     if cfg.get('prior_eligible_count'):new_columns+=['prior_eligible_formations']  # v12.2
+    if cfg.get('formation_known_date'):new_columns+=['formation_known_date']  # v17
     names=['return_future_pct']+[f['name'] for f in cfg['features']]
     population=audit.loc[audit.formation_eligible] if population_rule=='formation_eligible' else None
     bounds,winsor_notes=winsorize(sample,cfg,names,population=population)

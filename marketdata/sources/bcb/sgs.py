@@ -2,6 +2,8 @@
 
 Replaces data/research/cdi_bcb_20261002/coletar_cdi.py: the API limits the interval per query, so each calendar year is one request;
 every response is kept as it came (SnapshotClient) and the consolidated table has one row per date (repeated dates are an error).
+The current year is still open: its response is never reused and its name carries the last date asked, so the file {series}_{year} only
+exists for a closed year and a partial year does not stand for the whole year later.
 """
 from __future__ import annotations
 
@@ -23,7 +25,9 @@ def collect_series(folder: Path, series: int = 12, start_year: int = 2010, end: 
     with SnapshotClient(folder, min_interval=0.5, **client_args) as client:
         for year in range(start_year, end.year + 1):
             first, last = date(year, 1, 1), min(date(year, 12, 31), end)
-            data = client.get_json(URL.format(series=series), f"{series}_{year}",
+            is_open = year >= date.today().year
+            name = f"{series}_{year}_ate_{last:%Y%m%d}" if is_open else f"{series}_{year}"
+            data = client.get_json(URL.format(series=series), name, reuse=not is_open,
                                    params={"formato": "json", "dataInicial": first.strftime("%d/%m/%Y"), "dataFinal": last.strftime("%d/%m/%Y")}) or []
             rows += [{"date": datetime.strptime(x["data"], "%d/%m/%Y").date(), value_name: float(x["valor"])} for x in data]
         frame = pl.DataFrame(rows, schema={"date": pl.Date, value_name: pl.Float64})

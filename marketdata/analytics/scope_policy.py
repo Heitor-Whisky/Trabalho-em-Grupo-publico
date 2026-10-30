@@ -172,6 +172,22 @@ class ScopePolicy:
                 output.append({**r, 'consolidated': True, 'scope_operand_equivalence': evidence})
         return output, log
 
+    def later_version_alerts(self, documents, observations):
+        """Equivalence entries that the pinned document never reads (D12): the entry's document is of a version later than the one the
+        observation of its period fixes, so ``substitute_operands`` finds no such rows in the observation. ``documents``: the inventory;
+        ``observations``: what the research service selects from it. An alert only: no value depends on this."""
+        known = {d['document_key']: d for d in documents}
+        pinned = {(o['company_id'], o['reference_date']): o for o in observations}
+        rank = lambda d: (d.get('filing_date') or '', d.get('filing_version') or 0)
+        alerts = []
+        for key, entry in sorted(self.operand_equivalents.items()):
+            document = known.get(key)
+            observation = pinned.get((entry['company_id'], document['reference_date'])) if document else None
+            if observation and observation['document_key'] != key and rank(document) > rank(observation):
+                alerts.append({'status': 'operand_equivalent_on_later_version', 'document_key': key, 'observation_document': observation['document_key'],
+                               'entry_filing_version': document.get('filing_version'), 'observation_filing_version': observation.get('filing_version')})
+        return alerts
+
 
 def scope_result_metadata(engine):
     resolution = getattr(engine, 'scope_resolution', None)

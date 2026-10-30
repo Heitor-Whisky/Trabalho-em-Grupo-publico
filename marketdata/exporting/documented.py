@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import tempfile
 import zipfile
 import xml.etree.ElementTree as ET
 
@@ -183,24 +184,26 @@ def export_documented(config_path, node='node', modules=None, destination=None):
         raise ValueError('Workbook must not replace an input')
     if output.exists():
         raise FileExistsError(f'Workbook already exists; choose a new filename: {output}')
-    work = output.parent / (output.stem + '_export')
-    work.mkdir(parents=True, exist_ok=True)
-    data = work / 'tables.json'
-    data.write_text(json.dumps(payload, ensure_ascii=False, allow_nan=False), encoding='utf8')
-    builder = work / 'documented.mjs'
-    shutil.copyfile(Path(__file__).with_name('documented.mjs'), builder)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    source_builder = Path(__file__).with_name('documented.mjs')
     env = dict(os.environ)
     if modules:
         env['NODE_PATH'] = str(Path(modules).resolve())
     artifact_available=False
     if cfg.get('engine','auto') != 'portable':
         try:
-            probe=subprocess.run([node,'-e',"require.resolve('@oai/artifact-tool')"],env=env,capture_output=True)
+            # Resolved from the temporary folder, as documented.mjs will be; NODE_PATH (--modules) reaches both.
+            probe=subprocess.run([node,'-e',"require.resolve('@oai/artifact-tool')"],env=env,capture_output=True,cwd=tempfile.gettempdir())
             artifact_available=probe.returncode==0
         except FileNotFoundError:
             artifact_available=False
     if artifact_available and cfg.get('engine','auto') != 'portable':
-        subprocess.run([node, f"--max-old-space-size={cfg.get('node_heap_mb',8192)}", str(builder), str(data), str(output)], env=env, check=True)
+        with tempfile.TemporaryDirectory(prefix='documented_export_') as work:
+            data = Path(work) / 'tables.json'
+            data.write_text(json.dumps(payload, ensure_ascii=False, allow_nan=False), encoding='utf8')
+            builder = Path(work) / 'documented.mjs'
+            shutil.copyfile(source_builder, builder)
+            subprocess.run([node, f"--max-old-space-size={cfg.get('node_heap_mb',8192)}", str(builder), str(data), str(output)], env=env, check=True)
         text_cells=restore_literal_text(output,payload)
         engine='@oai/artifact-tool'
     else:
@@ -213,7 +216,7 @@ def export_documented(config_path, node='node', modules=None, destination=None):
     manifest = {'sources': sources, 'configuration_hash': compute_file_sha256(config_path),
         'output_hash': compute_file_sha256(output), 'rows': {s['name']: len(s['rows']) for s in payload['sheets']},
         'values': 'canonical service results; no spreadsheet recalculation or imputation',
-        'builder_hash': compute_file_sha256(builder),'engine':engine,'literal_text_cells_preserved':text_cells}
+        'builder_hash': compute_file_sha256(source_builder),'engine':engine,'literal_text_cells_preserved':text_cells}
     output.with_suffix('.manifest.json').write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding='utf8')
     return manifest
 

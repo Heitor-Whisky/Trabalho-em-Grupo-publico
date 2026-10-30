@@ -25,6 +25,14 @@ nearest traded session within that many sessions, entry forward and exit backwar
 Optional v12 block, absent by default: ``market_signals`` (with ``inputs.market_factors``, the NEFIN daily factors, and
 ``inputs.market_capitalization``, the frozen documental capitalization) adds momentum 12-1, CAPM and Fama-French 3 betas, the
 market value of the formation month and the factor-adjusted returns of the 3-month window (marketdata.services.market_signals).
+
+Optional v17 keys, absent by default (revision of 30/10/2026):
+- ``liquidity_successions_cross_issuer``: rows of ``inputs.liquidity_successions`` may name, in a ``predecessor_company_id`` column, the
+  issuer of the predecessor symbol (a share exchange between issuers, ``liquidity_successions``);
+- ``return_to_last_trade``: columns return_to_last_trade_3m and last_trade_date_3m on the rows ``adjusted_close_missing_at_endpoint``
+  (``last_trade_returns``), for the delisting scenario; the return of the row stays null;
+- ``benchmark_asof_days`` (integer): an end without an index close takes the last close within that many days before it; column
+  benchmark_filled_3m (``build_returns``).
 """
 import argparse
 from datetime import date, timedelta
@@ -192,8 +200,17 @@ def _roll_endpoints(f, bars, calendar, trades, roll):
     return f.drop("_rr", "_ientry", "_iexit", "_entry_t", "_ientry_t", "_exit_t", "_iexit_t")
 
 
+def _benchmark_asof(f, index, end, days):
+    """v17 ``benchmark_asof_days``: ``benchmark_<end>_adjusted`` from the last positive index close on or before ``end``, within ``days``;
+    ``_bdate_<end>`` is that close's date."""
+    closes = index.filter((pl.col("adjusted_close") > 0) & pl.col("adjusted_close").is_finite()).sort("date").select(
+        pl.col("date").alias("_bdate_" + end), pl.col("adjusted_close").alias(f"benchmark_{end}_adjusted"))
+    return (f.with_row_index("_bf").sort(end).join_asof(closes, left_on=end, right_on="_bdate_" + end, strategy="backward", tolerance=timedelta(days=days))
+            .sort("_bf").drop("_bf"))
+
+
 def build_returns(formation, prices, calendar, sources=None, label="3m", months=3, benchmark=None, risk_free=None, trades=None, roll=0,
-                  fixed=None):
+                  fixed=None, benchmark_asof_days=0):
     """Quarter-ahead returns: entry on the first trading day after formation, exit on
     the first trading day on or after the next formation date. Both ends need an
     adjusted close and positive provider volume; otherwise the return is unavailable.
@@ -212,7 +229,10 @@ def build_returns(formation, prices, calendar, sources=None, label="3m", months=
 
     ``roll`` (v15, key ``endpoint_roll_sessions``): an end without a trade moves to the nearest traded session within that many sessions
     (``_roll_endpoints``); 0 keeps the exact sessions. ``fixed`` (KEY rows): windows with a reviewed return correction, priced on the
-    scheduled sessions, keep them (the correction checks its own entry and exit dates)."""
+    scheduled sessions, keep them (the correction checks its own entry and exit dates).
+
+    ``benchmark_asof_days`` (v17): the provider has no ^BVSP close on 2012-01-02 (an empty bar), so every window starting that session lost its
+    benchmark; an end without a close takes the last one within that many days before it, and ``benchmark_filled`` marks the windows."""
     segmented = "adjustment_segment" in prices.columns
     bars = prices.select("provider_symbol", "date", "adjusted_close", "close", "volume", *(["adjustment_segment"] if segmented else []))
     f = formation.select(KEY + ["next_formation_date", "instrument_id", "provider_symbol"]).with_columns(
@@ -290,18 +310,50 @@ def build_returns(formation, prices, calendar, sources=None, label="3m", months=
             raise ValueError("Benchmark must be one symbol")
         index = benchmark.select("date", "adjusted_close")
         for end in ["entry", "exit"]:
-            f = f.join(index.rename({"date": end, "adjusted_close": f"benchmark_{end}_adjusted"}), on=end, how="left")
+            if benchmark_asof_days:
+                f = _benchmark_asof(f, index, end, benchmark_asof_days)
+            else:
+                f = f.join(index.rename({"date": end, "adjusted_close": f"benchmark_{end}_adjusted"}), on=end, how="left")
         ok = ((pl.col("benchmark_entry_adjusted") > 0) & (pl.col("benchmark_exit_adjusted") > 0)
               & pl.col("benchmark_entry_adjusted").is_finite() & pl.col("benchmark_exit_adjusted").is_finite()).fill_null(False)
         f = f.with_columns(pl.lit(symbol[0]).alias("benchmark_symbol"), ok.alias("benchmark_available")).with_columns(
             pl.when(pl.col("benchmark_available")).then(pl.col("benchmark_exit_adjusted") / pl.col("benchmark_entry_adjusted") - 1).alias("benchmark_return")
         ).with_columns((pl.col("return_yahoo_adj") - pl.col("benchmark_return")).alias("excess_return"))
         names += ["benchmark_entry_adjusted", "benchmark_exit_adjusted", "benchmark_available", "benchmark_return", "excess_return"]
+        if benchmark_asof_days:
+            f = f.with_columns(((pl.col("_bdate_entry") != pl.col("entry")).fill_null(False) | (pl.col("_bdate_exit") != pl.col("exit")).fill_null(False))
+                               .alias("benchmark_filled")).drop("_bdate_entry", "_bdate_exit")
+            names += ["benchmark_filled"]
     if risk_free is not None:
         f = risk_free_between(f, risk_free, "entry", "exit", "risk_free_return").with_columns(
             (pl.col("return_yahoo_adj") - pl.col("risk_free_return")).alias("excess_rf_return"))
         names += ["risk_free_return", "excess_rf_return"]
     return f, {n: f"{n}_{label}" for n in names}
+
+
+LAST_TRADE_STATUS = "adjusted_close_missing_at_endpoint"
+LAST_TRADE_COLUMNS = ["return_to_last_trade", "last_trade_date"]
+
+
+def last_trade_returns(returns, prices, trades=None):
+    """v17 ``return_to_last_trade`` (delisting scenario): for a window that lost its exit (``adjusted_close_missing_at_endpoint`` after the
+    corrections, entry traded), the return from the entry to the last traded bar in (entry, exit], in the entry's adjustment segment:
+    ``return_to_last_trade`` and ``last_trade_date``. Traded as in ``build_returns``: positive provider volume or a B3 trade, because a filled
+    B3 series repeats its last close with volume 0. Null without such a bar. ``return_yahoo_adj`` and ``return_status`` do not change."""
+    segment = pl.col("adjustment_segment") if "adjustment_segment" in prices.columns else pl.lit(0)
+    bars = prices.filter((pl.col("adjusted_close") > 0) & pl.col("adjusted_close").is_finite()).select(
+        "provider_symbol", "date", "adjusted_close", segment.cast(pl.Int64).alias("_seg"), (pl.col("volume") > 0).fill_null(False).alias("_trd"))
+    w = returns.filter((pl.col("return_status") == LAST_TRADE_STATUS) & pl.col("entry_adjusted").is_not_null() & pl.col("entry_traded")
+                       & pl.col("exit").is_not_null()).select(KEY + ["provider_symbol", "entry", "exit", "entry_adjusted"])
+    w = w.join(bars.select("provider_symbol", pl.col("date").alias("entry"), pl.col("_seg").alias("_entry_seg")), on=["provider_symbol", "entry"], how="left")
+    if trades is not None:
+        t = trades.select("provider_symbol", pl.col("date").cast(bars.schema["date"])).unique().with_columns(pl.lit(True).alias("_b3"))
+        bars = bars.join(t, on=["provider_symbol", "date"], how="left").with_columns((pl.col("_trd") | pl.col("_b3").fill_null(False)).alias("_trd"))
+    last = bars.filter(pl.col("_trd")).select("provider_symbol", pl.col("date").alias("last_trade_date"), pl.col("adjusted_close").alias("_last"), pl.col("_seg")).sort("last_trade_date")
+    w = w.sort("exit").join_asof(last, left_on="exit", right_on="last_trade_date", by="provider_symbol", strategy="backward")
+    ok = (pl.col("last_trade_date") > pl.col("entry")) & (pl.col("_seg") == pl.col("_entry_seg"))
+    found = w.filter(ok.fill_null(False)).select(KEY + [(pl.col("_last") / pl.col("entry_adjusted") - 1).alias("return_to_last_trade"), "last_trade_date"])
+    return returns.join(found, on=KEY, how="left", validate="1:1")
 
 
 CORRECTION_INPUT = ["company_id", "formation_date", "entry", "exit", "entry_adjusted", "exit_adjusted", "entry_volume", "exit_volume",
@@ -741,9 +793,23 @@ def b3_liquidity_prices(prices, volumes, b3_sessions=False):
 
 
 SUCCESSION_COLUMNS = ["company_id", "provider_symbol", "predecessor_symbol", "succession_date"]
+PREDECESSOR_COMPANY = "predecessor_company_id"
 
 
-def liquidity_successions(candidates, prices, successions):
+def _predecessor_companies(successions, cross_issuer):
+    """v17: the optional ``predecessor_company_id`` of the successions, an empty field meaning the successor's own company, or None when the
+    rows stay inside one company. The column filled without the key raises: the pair would run, or fail, on another rule than the file says."""
+    if PREDECESSOR_COMPANY not in successions.columns:
+        return None
+    named = pl.col(PREDECESSOR_COMPANY).cast(pl.String).replace("", None)
+    if not cross_issuer:
+        if successions.select(named.is_not_null().any()).item():
+            raise ValueError("Sucessão com predecessor_company_id requer liquidity_successions_cross_issuer")
+        return None
+    return successions.select(pl.coalesce(named, pl.col("company_id")).alias(PREDECESSOR_COMPANY))[PREDECESSOR_COMPANY]
+
+
+def liquidity_successions(candidates, prices, successions, cross_issuer=False):
     """Same-company code successions without a session between the codes (v11.1, inputs.liquidity_successions), for the
     liquidity measures only. Before the succession date the successor symbol is measured on its predecessor's sessions
     (coverage, B3 volume), whatever the successor's own earlier bars, and its history starts at the predecessor's validity
@@ -752,9 +818,20 @@ def liquidity_successions(candidates, prices, successions):
 
     Rows marked ``successor_listed_before`` (v11.2) are conversions whose successor class already traded, thinly, before the
     date: the successor keeps its own sessions until the date (so the earlier formations measure it as listed) and only from the
-    date on is measured on an alias symbol made of the predecessor's sessions before the date and its own from the date on."""
+    date on is measured on an alias symbol made of the predecessor's sessions before the date and its own from the date on.
+
+    ``cross_issuer`` (v17 ``liquidity_successions_cross_issuer``): a share exchange between issuers (TIMP3 > TIMS3): the rows may name the
+    predecessor's issuer in ``predecessor_company_id`` and its candidates are looked up there; the successor stays in its own company. The
+    candidates are matched by company too, and a successor symbol held by another company raises, since the bars are per symbol."""
+    predecessor_company = _predecessor_companies(successions, cross_issuer)
     s_all = successions.select(SUCCESSION_COLUMNS + [c for c in ("successor_listed_before",) if c in successions.columns]).with_columns(
         pl.col("succession_date").cast(pl.String).str.to_date())
+    if predecessor_company is not None:
+        s_all = s_all.with_columns(predecessor_company)
+    if cross_issuer:
+        shared = candidates.join(s_all.select("provider_symbol", pl.col("company_id").alias("_own")), on="provider_symbol").filter(pl.col("company_id") != pl.col("_own"))
+        if shared.height:
+            raise ValueError("Sucessor em mais de uma companhia: " + ", ".join(sorted(set(shared["provider_symbol"].to_list()))))
     if "successor_listed_before" in s_all.columns:
         s_all = s_all.with_columns(pl.col("successor_listed_before").cast(pl.String).str.to_lowercase().eq("true").fill_null(False))
     else:
@@ -787,7 +864,8 @@ def _liquidity_successions_listed(candidates, prices, original_prices, listed):
         containing = new.filter((pl.col("valid_from") < d) & (pl.col("valid_to").is_null() | (pl.col("valid_to") >= d)))
         if containing.height != 1:
             raise ValueError("Sucessor já listado sem um candidato da mesma companhia que atravesse a data da sucessão")
-        old = candidates.filter((pl.col("company_id") == r["company_id"]) & (pl.col("provider_symbol") == r["predecessor_symbol"]) & (pl.col("valid_from") < d))
+        old = candidates.filter((pl.col("company_id") == r.get(PREDECESSOR_COMPANY, r["company_id"])) & (pl.col("provider_symbol") == r["predecessor_symbol"])
+                                & (pl.col("valid_from") < d))
         if old.height == 0 or (old["valid_to"].is_null() | (old["valid_to"] >= d)).any():
             raise ValueError("Antecessor sem candidato da mesma companhia encerrado antes da sucessão")
         before = original_prices.filter((pl.col("provider_symbol") == r["predecessor_symbol"]) & (pl.col("date") < d) & pl.col("adjusted_close").is_not_null())
@@ -806,18 +884,22 @@ def _liquidity_successions_listed(candidates, prices, original_prices, listed):
 
 
 def _liquidity_successions_plain(candidates, prices, s):
-    """The v11.1 rule (successor listed from the succession date); ``s`` has the SUCCESSION_COLUMNS with a date."""
+    """The v11.1 rule (successor listed from the succession date); ``s`` has the SUCCESSION_COLUMNS with a date, and ``predecessor_company_id``
+    in the v17 cross-issuer mode (then the join with the candidates also goes by company)."""
+    cross = PREDECESSOR_COMPANY in s.columns
     successor = candidates.join(s, on=["company_id", "provider_symbol"], how="inner")
     if successor.select("provider_symbol").n_unique() != s.height or (successor["valid_from"] != successor["succession_date"]).any():
         raise ValueError("Sucessor sem candidato da mesma companhia com validade a partir da data da sucessão")
-    old = (candidates.join(s.select("company_id", pl.col("predecessor_symbol").alias("provider_symbol"), "succession_date"), on=["company_id", "provider_symbol"])
+    predecessor = pl.col(PREDECESSOR_COMPANY).alias("company_id") if cross else pl.col("company_id")
+    old = (candidates.join(s.select(predecessor, pl.col("predecessor_symbol").alias("provider_symbol"), "succession_date"), on=["company_id", "provider_symbol"])
            .filter(pl.col("valid_from") < pl.col("succession_date")))
     if old.select("provider_symbol").n_unique() != s.height or (old["valid_to"].is_null() | (old["valid_to"] >= old["succession_date"])).any():
         raise ValueError("Antecessor sem candidato da mesma companhia encerrado antes da sucessão")
     start = old.group_by("provider_symbol").agg(pl.col("valid_from").min().alias("liquidity_from"),
                                                  pl.col("left_censored").sort_by("valid_from").first().alias("_censored"))
-    start = s.join(start.rename({"provider_symbol": "predecessor_symbol"}), on="predecessor_symbol").select("provider_symbol", "liquidity_from", "_censored")
-    out = candidates.join(start, on="provider_symbol", how="left").with_columns(
+    keys = ["company_id", "provider_symbol"] if cross else ["provider_symbol"]
+    start = s.join(start.rename({"provider_symbol": "predecessor_symbol"}), on="predecessor_symbol").select(*keys, "liquidity_from", "_censored")
+    out = candidates.join(start, on=keys, how="left").with_columns(
         pl.when(pl.col("liquidity_from").is_not_null()).then(pl.col("_censored")).otherwise(pl.col("left_censored")).alias("left_censored")).drop("_censored")
     cut = s.select("provider_symbol", "succession_date")
     own = prices.join(cut, on="provider_symbol", how="left").filter(pl.col("succession_date").is_null() | (pl.col("date") >= pl.col("succession_date")))
@@ -831,7 +913,8 @@ def _liquidity_successions_plain(candidates, prices, s):
 
 def assemble(panel, prices, dates, maximum_age_days, minimum_symbols, sources=None, candidates=None, policy=None, benchmark_symbol=None, extras=None,
              flag_horizon=False, risk_free=None, supplementary=None, corrections=None, correction_source=None, liquidity_volumes=None,
-             successions=None, label_volume_basis=False, endpoint_b3_trades=False, endpoint_roll_sessions=0):
+             successions=None, label_volume_basis=False, endpoint_b3_trades=False, endpoint_roll_sessions=0, cross_issuer_successions=False,
+             return_to_last_trade=False, benchmark_asof_days=0):
     benchmark = None
     if benchmark_symbol:
         benchmark = prices.filter(pl.col("provider_symbol") == benchmark_symbol)
@@ -856,12 +939,13 @@ def assemble(panel, prices, dates, maximum_age_days, minimum_symbols, sources=No
         liquidity_prices = prices if liquidity_volumes is None else b3_liquidity_prices(prices, liquidity_volumes, b3_sessions)
         liquidity_candidates = candidates
         if successions is not None:
-            liquidity_candidates, liquidity_prices = liquidity_successions(candidates, liquidity_prices, successions)
+            liquidity_candidates, liquidity_prices = liquidity_successions(candidates, liquidity_prices, successions, cross_issuer=cross_issuer_successions)
             if extras is not None:  # bars borrowed from each predecessor, for the manifest
                 listed = (successions["successor_listed_before"].cast(pl.String).str.to_lowercase().eq("true").fill_null(False).to_list()
                           if "successor_listed_before" in successions.columns else [False] * successions.height)
                 rows = []
-                for r, is_listed in zip(successions.select(SUCCESSION_COLUMNS).with_columns(pl.col("succession_date").cast(pl.String)).to_dicts(), listed):
+                shown = SUCCESSION_COLUMNS + ([PREDECESSOR_COMPANY] if cross_issuer_successions and PREDECESSOR_COMPANY in successions.columns else [])
+                for r, is_listed in zip(successions.select(shown).with_columns(pl.col("succession_date").cast(pl.String)).to_dicts(), listed):
                     d = date.fromisoformat(r["succession_date"])
                     key = f"{r['provider_symbol']}|{d.isoformat()}" if is_listed else r["provider_symbol"]
                     rows.append(dict(r, predecessor_bars=liquidity_prices.filter((pl.col("provider_symbol") == key) & (pl.col("date") < d)).height,
@@ -892,16 +976,19 @@ def assemble(panel, prices, dates, maximum_age_days, minimum_symbols, sources=No
         trades = liquidity_volumes.filter(pl.col("quantity") > 0).select("provider_symbol", "date")
     fixed = corrections.select(KEY) if corrections is not None else None
     returns, renames = build_returns(formation, prices, calendar, sources, benchmark=benchmark, risk_free=risk_free, trades=trades,
-                                     roll=endpoint_roll_sessions, fixed=fixed)
+                                     roll=endpoint_roll_sessions, fixed=fixed, benchmark_asof_days=benchmark_asof_days)
     if corrections is not None:
         returns = apply_return_corrections(returns, corrections, correction_source)
         typed = TYPED_CORRECTION_COLUMNS if "correction_type" in corrections.columns else []
         renames = {**renames, **{n: n + "_3m" for n in ["entry_price_source"] + CORRECTION_COLUMNS + typed}}
+    if return_to_last_trade:  # after the corrections: a corrected or suspended window has its own status
+        returns = last_trade_returns(returns, prices, trades)
+        renames = {**renames, **{n: n + "_3m" for n in LAST_TRADE_COLUMNS}}
     merged = formation.join(returns.select(KEY + list(renames)).rename(renames), on=KEY, how="left", validate="1:1")
     if alternative is not None:
         frame = formation.select(KEY + ["next_formation_date"]).join(alternative.select(KEY + ["instrument_id", "provider_symbol"]), on=KEY, how="left")
         alt_returns, alt_names = build_returns(frame, prices, calendar, benchmark=benchmark, trades=trades, roll=endpoint_roll_sessions,
-                                               fixed=fixed)
+                                               fixed=fixed, benchmark_asof_days=benchmark_asof_days)
         if corrections is not None:
             # Same window of the same security: the alternative carries the corrected return too.
             main = formation.select(KEY + [pl.col("provider_symbol").alias("_main")])
@@ -915,6 +1002,12 @@ def assemble(panel, prices, dates, maximum_age_days, minimum_symbols, sources=No
 
 
 REFERENCE_COLUMNS = ["provider_symbol", "date", "adjusted_close", "volume", "adjustment_segment"]
+CAPITALIZATION_COLUMNS = ["company_id", "ano_mes", "d", "finalidade", "me_documental"]
+
+
+def capitalization_columns(options):
+    """Columns of ``inputs.market_capitalization`` the market signals read; v17 ``market_value_reference`` adds the market series."""
+    return CAPITALIZATION_COLUMNS + (["mktcap_serie_v2"] if (options or {}).get("market_value_reference") else [])
 
 
 def load_signal_reference_series(paths):
@@ -970,12 +1063,15 @@ def execute(config_path):
                                                       if "liquidity_successions" in inputs else None),
                                          label_volume_basis=bool(cfg.get("liquidity_volume_basis_label")),
                                          endpoint_b3_trades=bool(cfg.get("endpoint_b3_trades")),
-                                         endpoint_roll_sessions=int(cfg.get("endpoint_roll_sessions") or 0))
+                                         endpoint_roll_sessions=int(cfg.get("endpoint_roll_sessions") or 0),
+                                         cross_issuer_successions=bool(cfg.get("liquidity_successions_cross_issuer")),
+                                         return_to_last_trade=bool(cfg.get("return_to_last_trade")),
+                                         benchmark_asof_days=int(cfg.get("benchmark_asof_days") or 0))
     if cfg.get("market_signals") is not None:
         from marketdata.services.market_signals import add_market_signals, load_factors
         if "market_factors" not in inputs or "market_capitalization" not in inputs:
             raise ValueError("market_signals requer inputs.market_factors e inputs.market_capitalization")
-        capitalization = pl.read_parquet(inputs["market_capitalization"], columns=["company_id", "ano_mes", "d", "finalidade", "me_documental"])
+        capitalization = pl.read_parquet(inputs["market_capitalization"], columns=capitalization_columns(cfg["market_signals"]))
         reference = None
         if (cfg["market_signals"] or {}).get("event_corrections") is not None and cfg["inputs"].get("signal_reference_series"):
             # v12.2: B3 total-return series used to reconstruct the monthly series of momentum and betas

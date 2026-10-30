@@ -557,9 +557,13 @@ def main() -> None:
         from marketdata.services.research_run import ResearchRun
         run=ResearchRun(args.path,args.output,args.start,args.end,historical_path=args.historical_identifiers)
         try:
-            print(json.dumps(run.execute(json.loads(args.pilot.read_text(encoding="utf8")),download=not args.no_download),ensure_ascii=True))
+            summary=run.execute(json.loads(args.pilot.read_text(encoding="utf8")),download=not args.no_download)
+            print(json.dumps(summary,ensure_ascii=True))
         finally:
             run.close()
+        if summary.get("failed_partitions"):
+            print("Partições falhadas: "+", ".join(summary["failed_partitions"]),file=sys.stderr)
+            sys.exit(1)
         return
     if args.command == "reference":
         import json

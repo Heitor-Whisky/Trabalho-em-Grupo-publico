@@ -7,7 +7,11 @@ Each job is a folder under the jobs root (default data/jobs; MARKETDATA_JOBS_DIR
 start() launches ``python -m marketdata.services.job_runner run <job_dir>`` detached from the caller. That supervisor starts the
 command, waits for it and records the exit code, so the status survives the page that started it. The environment of every job
 fixes MKL_THREADING_LAYER=sequential, PYTHONHASHSEED=0 and PYTHONUTF8=1, the documented settings of the research runs.
-status: queued -> running -> finished | failed | cancelled. cancel() ends the command and its children (psutil when available).
+status: queued -> running -> finished | failed | cancelled. cancel() ends the command and its children.
+
+One run at a time: start() refuses (JobRefused) while another job of the root is queued or running, or when the free memory is below the
+floor (marketdata.utils.memory_watchdog). The supervisor records its own pid and keeps the watchdog on: below the floor it ends the
+command and the job fails, with the reason in log.txt.
 """
 from __future__ import annotations
 
@@ -21,8 +25,17 @@ from datetime import datetime
 from pathlib import Path
 from typing import Optional, Sequence
 
+from marketdata.utils.files import acquire_pid_lock, atomic_write_bytes, process_alive, process_started_at
+from marketdata.utils.memory_watchdog import available_gb, keep_awake, kill_tree, memory_floor_gb, start_watchdog
+
 RESEARCH_ENV = {"MKL_THREADING_LAYER": "sequential", "PYTHONHASHSEED": "0", "PYTHONUTF8": "1", "PYTHONDONTWRITEBYTECODE": "1"}
 FINAL = {"finished", "failed", "cancelled"}
+ACTIVE = {"queued", "running"}
+START_GRACE_SECONDS = 120  # until the detached supervisor comes up and records its pid
+
+
+class JobRefused(RuntimeError):
+    """start() did not launch the job: another one is active or the free memory is below the floor."""
 
 
 def jobs_root() -> Path:
@@ -42,55 +55,66 @@ def _read(job_dir: Path) -> dict:
 
 
 def _write(job_dir: Path, data: dict) -> None:
-    tmp = job_dir / "job.json.tmp"
-    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
-    os.replace(tmp, job_dir / "job.json")
+    atomic_write_bytes(job_dir / "job.json", json.dumps(data, ensure_ascii=False, indent=2).encode("utf-8"))
 
 
-def _alive(pid: Optional[int]) -> bool:
-    if not pid:
+def _alive(pid: Optional[int], started_at: Optional[float] = None) -> bool:
+    return process_alive(pid, started_at)
+
+
+def _starting(data: dict) -> bool:
+    """A fresh queued job whose supervisor has not recorded its pid yet is not lost."""
+    if data["status"] != "queued" or data.get("supervisor_pid"):
         return False
-    try:
-        import psutil
-        return psutil.pid_exists(pid) and psutil.Process(pid).status() != psutil.STATUS_ZOMBIE
-    except ImportError:  # pragma: no cover - psutil is a declared dependency
-        if os.name == "nt":
-            out = subprocess.run(["tasklist", "/FI", f"PID eq {pid}"], capture_output=True, text=True).stdout
-            return str(pid) in out
-        try:
-            os.kill(pid, 0)
-            return True
-        except OSError:
-            return False
-    except Exception:
-        return False
+    return (datetime.now() - datetime.fromisoformat(data["created_at"])).total_seconds() < START_GRACE_SECONDS
 
 
-def start(name: str, argv: Sequence[str], cwd: Optional[Path] = None, env: Optional[dict] = None, root: Optional[Path] = None) -> Path:
-    """Create the job folder and launch the supervisor detached; returns the job folder."""
+def start(name: str, argv: Sequence[str], cwd: Optional[Path] = None, env: Optional[dict] = None, root: Optional[Path] = None,
+          min_free_gb: Optional[float] = None) -> Path:
+    """Create the job folder and launch the supervisor detached; returns the job folder. JobRefused when it cannot run now."""
     if not argv:
         raise ValueError("comando vazio")
     root = Path(root or jobs_root())
-    job_dir = root / f"{datetime.now():%Y%m%dT%H%M%S}_{uuid.uuid4().hex[:6]}"
-    job_dir.mkdir(parents=True)
-    _write(job_dir, dict(name=name, argv=[str(a) for a in argv], cwd=str(Path(cwd or Path.cwd()).resolve()), env=dict(env or {}),
-                         created_at=_now(), started_at=None, finished_at=None, pid=None, supervisor_pid=None, status="queued", returncode=None))
-    flags = 0
-    if os.name == "nt":
-        flags = subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP | subprocess.CREATE_NO_WINDOW
-    supervisor = subprocess.Popen([python_executable(), "-m", "marketdata.services.job_runner", "run", str(job_dir)],
-                                  cwd=str(Path(cwd or Path.cwd())), stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                                  creationflags=flags, start_new_session=os.name != "nt", env={**os.environ, **RESEARCH_ENV})
-    data = _read(job_dir)
-    data["supervisor_pid"] = supervisor.pid
-    _write(job_dir, data)
-    return job_dir
+    floor = memory_floor_gb() if min_free_gb is None else min_free_gb
+    root.mkdir(parents=True, exist_ok=True)
+    lock = root / "start.lock"
+    try:
+        acquire_pid_lock(lock)
+    except FileExistsError:
+        raise JobRefused("Outra tarefa está sendo iniciada agora; tente de novo em instantes") from None
+    try:
+        active = [job for job in list_jobs(root) if job["status"] in ACTIVE]
+        if active:
+            raise JobRefused(f"Uma rodada por vez: a tarefa {active[0]['name']} está ativa ({active[0]['status']}); aguarde o fim ou cancele")
+        free = available_gb()
+        if free < floor:
+            raise JobRefused(f"Memória livre {free:.1f} GB abaixo do piso de {floor} GB; feche programas antes de iniciar")
+        job_dir = root / f"{datetime.now():%Y%m%dT%H%M%S}_{uuid.uuid4().hex[:6]}"
+        job_dir.mkdir()
+        _write(job_dir, dict(name=name, argv=[str(a) for a in argv], cwd=str(Path(cwd or Path.cwd()).resolve()), env=dict(env or {}),
+                             min_free_gb=floor, created_at=_now(), started_at=None, finished_at=None, pid=None, supervisor_pid=None,
+                             status="queued", returncode=None))
+        flags = 0
+        if os.name == "nt":
+            flags = subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP | subprocess.CREATE_NO_WINDOW
+        subprocess.Popen([python_executable(), "-m", "marketdata.services.job_runner", "run", str(job_dir)],
+                         cwd=str(Path(cwd or Path.cwd())), stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                         creationflags=flags, start_new_session=os.name != "nt", env={**os.environ, **RESEARCH_ENV})
+        return job_dir
+    finally:
+        lock.unlink(missing_ok=True)
 
 
 def supervise(job_dir: Path) -> int:
     """Run the job command (called in the detached supervisor process) and record its outcome."""
     job_dir = Path(job_dir)
     data = _read(job_dir)
+    if data.get("status") == "cancelled":  # cancelled before the supervisor came up
+        data.update(finished_at=_now())
+        _write(job_dir, data)
+        return 1
+    data.update(supervisor_pid=os.getpid(), supervisor_started=process_started_at(os.getpid()))
+    _write(job_dir, data)
     env = {**os.environ, **RESEARCH_ENV, **data.get("env", {})}
     with open(job_dir / "log.txt", "ab", buffering=0) as log:
         log.write(f"[{_now()}] {' '.join(data['argv'])}\n".encode("utf-8"))
@@ -101,9 +125,17 @@ def supervise(job_dir: Path) -> int:
             data.update(status="failed", returncode=None, finished_at=_now())
             _write(job_dir, data)
             return 1
-        data.update(status="running", pid=proc.pid, started_at=_now())
+        data.update(status="running", pid=proc.pid, pid_started=process_started_at(proc.pid), started_at=_now())
         _write(job_dir, data)
-        code = proc.wait()
+        keep_awake(True)
+        thread, stop = start_watchdog(floor=data.get("min_free_gb"), note=lambda text: log.write(f"{text}\n".encode("utf-8")),
+                                      on_floor=lambda: kill_tree(proc.pid))
+        try:
+            code = proc.wait()
+        finally:
+            stop.set()
+            thread.join(5)
+            keep_awake(False)
         log.write(f"[{_now()}] código de saída {code}\n".encode("utf-8"))
     data = _read(job_dir)
     if data.get("status") != "cancelled":
@@ -117,10 +149,11 @@ def status(job_dir: Path) -> dict:
     """Recorded state, corrected when the supervisor died without recording the end (e.g. the computer was shut down)."""
     data = _read(Path(job_dir))
     data["path"] = str(job_dir)
-    if data["status"] in ("queued", "running") and not _alive(data.get("supervisor_pid")) and not _alive(data.get("pid")):
+    if data["status"] in ACTIVE and not _starting(data) and not _alive(data.get("supervisor_pid"), data.get("supervisor_started")) \
+            and not _alive(data.get("pid"), data.get("pid_started")):
         time.sleep(0.2)  # the supervisor may be writing the final state
         data = {**_read(Path(job_dir)), "path": str(job_dir)}
-        if data["status"] in ("queued", "running"):
+        if data["status"] in ACTIVE:
             data["status"] = "lost"
     return data
 
@@ -152,8 +185,8 @@ def cancel(job_dir: Path) -> dict:
         return status(job_dir)
     data["status"] = "cancelled"
     _write(job_dir, data)
-    for pid in (data.get("pid"), data.get("supervisor_pid")):
-        if not pid or not _alive(pid):
+    for pid, started_at in ((data.get("pid"), data.get("pid_started")), (data.get("supervisor_pid"), data.get("supervisor_started"))):
+        if not pid or not _alive(pid, started_at):
             continue
         try:
             import psutil

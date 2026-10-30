@@ -2,7 +2,8 @@
 
 Shared by the B3 listed-companies events and the BCB SGS series (and any later collector). Before this module each collector in
 data/research/*/coletar_*.py had its own copy of these rules:
-- responses saved as received under <folder>/respostas/<name>.json; a saved response is reused, so a collection resumes without
+- responses saved as received under <folder>/respostas/<name>.json, only after checking they are JSON and with an atomic write; a saved
+  response is reused unless the caller asks for a fresh one (reuse=False, for a period still open), so a collection resumes without
   repeating requests (the manifest lists every file with its sha256);
 - a minimum interval between requests;
 - retries: HTTP 429 waits the server's Retry-After when given (else a long, growing wait); 5xx and network errors wait a short,
@@ -20,7 +21,20 @@ from typing import Any, Callable, Optional
 
 import httpx
 
+from marketdata.utils.files import atomic_write_bytes
+
 USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) MarketData/1.0 (pesquisa academica)"
+
+
+def _is_json(body: bytes) -> bool:
+    """Readable by get_json; an empty body is a valid answer of these services (no data)."""
+    try:
+        text = body.decode("utf-8").strip()
+        if text:
+            json.loads(text)
+    except ValueError:
+        return False
+    return True
 
 
 class SnapshotClient:
@@ -49,11 +63,13 @@ class SnapshotClient:
         if self._last and elapsed < self.min_interval:
             self.sleep(self.min_interval - elapsed)
 
-    def get_bytes(self, url: str, name: str, params: Optional[dict] = None) -> tuple[bytes, bool]:
+    def get_bytes(self, url: str, name: str, params: Optional[dict] = None, reuse: bool = True) -> tuple[bytes, bool]:
         """Response body for the request (saved under ``name``); the flag says it came from a saved response."""
         path = self.responses / f"{name}.json"
-        if path.exists():
-            return path.read_bytes(), True
+        if reuse and path.exists():
+            body = path.read_bytes()
+            if _is_json(body):
+                return body, True
         last_error = None
         for attempt in range(1, self.attempts + 1):
             self._wait_between()
@@ -67,8 +83,13 @@ class SnapshotClient:
                 self.sleep(wait)
                 continue
             if response.status_code == 200:
-                path.write_bytes(response.content)
-                return response.content, False
+                if _is_json(response.content):
+                    atomic_write_bytes(path, response.content)
+                    return response.content, False
+                last_error, wait = "resposta 200 que não é JSON", 3.0 * attempt
+                self.retries.append({"name": name, "status": "conteudo_invalido", "attempt": attempt, "wait_s": wait})
+                self.sleep(wait)
+                continue
             if response.status_code == 429:
                 header = response.headers.get("Retry-After")
                 wait = float(header) if header and header.isdigit() else 60.0 * attempt
@@ -81,8 +102,8 @@ class SnapshotClient:
             self.sleep(wait)
         raise RuntimeError(f"{name}: sem resposta válida depois de {self.attempts} tentativas ({last_error})")
 
-    def get_json(self, url: str, name: str, params: Optional[dict] = None) -> Any:
-        body, _ = self.get_bytes(url, name, params)
+    def get_json(self, url: str, name: str, params: Optional[dict] = None, reuse: bool = True) -> Any:
+        body, _ = self.get_bytes(url, name, params, reuse)
         text = body.decode("utf-8").strip()
         return json.loads(text) if text else None
 
@@ -93,7 +114,7 @@ class SnapshotClient:
 
     def write_manifest(self, **extra) -> dict:
         data = self.manifest(**extra)
-        (self.folder / "manifest.json").write_text(json.dumps(data, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
+        atomic_write_bytes(self.folder / "manifest.json", json.dumps(data, ensure_ascii=False, indent=2, default=str).encode("utf-8"))
         return data
 
 

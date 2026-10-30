@@ -52,6 +52,10 @@ EQUATION_ACCOUNT_LABELS = {
 # v12 (policy key owners_total_without_nci): the same document's balance line proving the absence of non-controlling interests.
 NCI_EQUITY = ('BPP', '2.03.09')
 NCI_KEY = ['company_id', 'document_id', 'filing_version', 'consolidated', 'currency', 'end_date']
+# v17 (D4, D11; policy key mechanical_zero_windows): rule ids of the mechanical zero-window rules. Keep the prefix apart from those of v16 and
+# add it to prior_year_balance_zero_comparative_rules, or these rules switch the v14 individual-balance rule off for the balances they mark.
+ZERO_WINDOW_RULE_PREFIX = 'MECHANICAL_ZERO_WINDOW_'
+ZERO_WINDOW_STATEMENTS = frozenset({'DRE', 'DRA', 'DFC_MI', 'DFC_MD', 'DVA', 'BPA', 'BPP'})
 
 
 def normalize_account_label(value):
@@ -68,16 +72,65 @@ def decimal(value):
     return None if value is None else Decimal(str(value))
 
 
-def source_exponent(val):
-    if val is None:
-        return 0
-    s = str(val).rstrip('0').rstrip('.') if '.' in str(val) else str(val)
-    if '.' in s:
-        return -(len(s) - s.index('.') - 1)
-    return 0
-
 def records_frame(rows):
     return pl.DataFrame(rows,infer_schema_length=None) if rows else pl.DataFrame({'status':pl.Series([],dtype=pl.String)})
+
+
+def _per_share(code):
+    return code == '3.99' or (code or '').startswith('3.99.')
+
+
+def zero_consolidated_windows(rows, other_rows=(), ruled=()):
+    """The windows of ``rows`` (of one document or more) whose consolidated block reads as zero while no consolidated figure exists.
+
+    A block is one statement and one window (flows and balances, current and comparative columns) of one document. It is returned when all
+    its consolidated amounts are zero, some individual amount of the same block is not, and no other document among ``rows`` and
+    ``other_rows`` (rows of the company's other documents, whatever their period) has a non-zero consolidated amount in that statement and
+    window. The per-share lines (3.99) stay out of both tests: they are not amounts of the block, and a non-zero one is what hid the
+    Armac 1T21 DRE from the v16 scan. Another statement of the same document may be live (Rio Paranapanema, DFP 2023): that is reported in
+    ``live_statements``, for the reviewer to tell a zero-filled template from a real extinction; nothing here decides that.
+    ``rule_rows``: the rows a zero rule can match (raw value zero, available, not in ``ruled``, the canonical ids that already have a rule).
+    """
+    def amount(row):
+        return decimal(row.get('analytic_value'))
+    def monetary(row):
+        return row.get('statement_type') in ZERO_WINDOW_STATEMENTS and not row.get('equity_column') and not _per_share(row.get('account_code'))
+    rows = [r for r in rows if monetary(r) and type(r.get('consolidated')) is bool]
+    blocks = defaultdict(lambda: {True: [], False: []})
+    for r in rows:
+        blocks[(r['company_id'], r['document_id'], r['statement_type'], r.get('start_date'), r['end_date'], r.get('exercise_order'))][r['consolidated']].append(r)
+    published = defaultdict(set)
+    for r in [*rows, *(o for o in other_rows if monetary(o) and o.get('consolidated') is True)]:
+        if r['consolidated'] and amount(r):
+            published[(r['company_id'], r['statement_type'], r.get('start_date'), r['end_date'])].add(r['document_id'])
+    live = defaultdict(set)
+    for (company, statement, start, end), documents in published.items():
+        for document in documents:
+            live[(company, document, end)].add(statement)
+    ruled = set(ruled)
+    output = []
+    for (company, document, statement, start, end, order), scopes in sorted(blocks.items(), key=lambda item: tuple(str(k) for k in item[0])):
+        consolidated, individual = scopes[True], scopes[False]
+        amounts = [amount(r) for r in consolidated if r.get('analytic_value') is not None]
+        if not amounts or any(amounts) or not any(amount(r) for r in individual if r.get('analytic_value') is not None):
+            continue
+        if published[(company, statement, start, end)] - {document}:
+            continue
+        zero = [r for r in consolidated if r.get('analytic_value') is not None and r.get('quality_status', 'available') == 'available']
+        output.append({'company_id': company, 'document_id': document, 'statement_type': statement, 'start_date': start, 'end_date': end,
+                       'exercise_order': order, 'consolidated_rows': len(consolidated), 'live_statements': sorted(live[(company, document, end)]),
+                       'rule_rows': [r for r in zero if r.get('canonical_id') not in ruled],
+                       'already_ruled': sorted(r['canonical_id'] for r in zero if r.get('canonical_id') in ruled)})
+    return output
+
+
+def zero_window_rule(row, evidence):
+    """A ``rule_rows`` row of ``zero_consolidated_windows`` as a catalog rule (same format as the v16 mechanical block); ``evidence`` holds
+    source_url, source_sha256, source_location, evidence_available_date and review_date, and whatever else the catalog keeps."""
+    return {'rule_id': f"{ZERO_WINDOW_RULE_PREFIX}{row['document_id']}_{row['canonical_id'][:18]}",
+            'match': {k: row.get(k) for k in SELECTORS} | {'canonical_id': row['canonical_id']}, 'action': 'mark_not_reported_window',
+            'review_status': 'approved', 'reason': 'mechanical_zero_consolidated_window_not_presented', 'category': 'mechanical_scope_review',
+            'expected_normalized_value': '0', **evidence}
 
 class AccountingControls:
     def __init__(self, rules=None, policy=None):
@@ -95,6 +148,11 @@ class AccountingControls:
         equity_rule=self.policy.get('equity_supported_by_subaccounts')
         if equity_rule is not None and (not isinstance(equity_rule,dict) or not equity_rule.get('version')):
             raise ValueError('equity_supported_by_subaccounts requires a version')
+        # v17 mechanical_zero_windows ({'version': ...}, D4 and D11): the catalog rules with ZERO_WINDOW_RULE_PREFIX count only with this key;
+        # without it they are validated and then left out, so the outputs and the treatment timelines are those of a catalog without them.
+        zero_windows=self.policy.get('mechanical_zero_windows')
+        if zero_windows is not None and (not isinstance(zero_windows,dict) or not zero_windows.get('version')):
+            raise ValueError('mechanical_zero_windows requires a version')
         self._nci={}
         self.rules_by_key=defaultdict(list)
         ids=set()
@@ -110,6 +168,7 @@ class AccountingControls:
             if rule.get('action','correct')=='correct' and ('corrected_value' in rule)==('factor' in rule):raise ValueError('Choose corrected_value or factor, never both')
             if rule.get('factor') is not None and (decimal(rule['factor'])<=0 or not decimal(rule['factor']).is_finite()):raise ValueError('Invalid correction factor')
             if rule.get('corrected_value') is not None and not decimal(rule['corrected_value']).is_finite():raise ValueError('Invalid corrected value')
+            if rule['rule_id'].startswith(ZERO_WINDOW_RULE_PREFIX) and not zero_windows:continue
             self.rules_by_key[tuple(rule['match'][k] for k in SELECTORS)].append(rule)
 
     def _rules(self,row,cutoff):

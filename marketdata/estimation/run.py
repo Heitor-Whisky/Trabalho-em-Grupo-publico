@@ -6,10 +6,12 @@ Configuration (paths relative to the configuration file; example: examples/estim
 - base: folder of a prepare-estimation delivery (reads base_principal.parquet only); output: folder of the results;
 - stages: any of grade, mesma_amostra, analises (default: the three, in this order); analises reads the grid of this run or, without the
   grade stage, the folder in analyses.grid_dir;
-- grid: samples (name -> flag column or null), dependent (name -> column), sets (name -> regressors), minimums, test_start, w25 and
-  variants (mesmas_linhas_mercado, bm_com_pl_negativo, convencao_ff3: earlier base, limiares: name -> formation panel);
-- same_sample: samples, dependent, pairs, minimums, modes (the sets and test_start of the grid);
-- analyses: main (amostra, winsorizacao, variante, dependente), sets, seed, replicas, fe_bootstrap, raw_return and vif_periods.
+- grid: samples (name -> flag column or null; a flag the base does not have stops the run), dependent (name -> column), sets (name ->
+  regressors), minimums, test_start, w25 and variants (mesmas_linhas_mercado, bm_com_pl_negativo, convencao_ff3: earlier base, limiares:
+  name -> formation panel, ln_bm, limites_no_conjunto); optional keys of v17: top of grid.py;
+- same_sample: samples, dependent, pairs, minimums, modes (the sets and test_start of the grid) and, optional (v17), cw_date_mean;
+- analyses: main (amostra, winsorizacao, variante, dependente), sets, seed, replicas, fe_bootstrap, raw_return and vif_periods; optional
+  keys of v17: top of analyses.py.
 Outputs: <output>/grade, <output>/mesma_amostra, <output>/analises and <output>/manifest.json (sha256 of the base, of the configuration
 with LF line endings, of the code of the package and of every output). The folder is written as <output>.partial and published at the
 end; an existing output is refused.
@@ -20,11 +22,15 @@ from pathlib import Path
 import pandas as pd
 
 from marketdata.estimation import analyses, same_sample
+from marketdata.estimation.core import sample_rows
 from marketdata.estimation.grid import Grid
+from marketdata.estimation.models import KNOWN_DATE
 from marketdata.utils.code_identity import code_identity
 from marketdata.utils.files import begin_output, compute_file_sha256, compute_text_sha256, publish_output
 
 STAGES = ("grade", "mesma_amostra", "analises")
+POPULATION_COLUMNS = ["company_id", "formation_date", "formation_eligible", "equity_total", "market_value", "bm", "bm_known_at_signal",
+                      "bm_components_consistent", "bm_mixed_scope", "mom_12_1", "beta_capm"]
 
 
 def load(config_path, output=None):
@@ -48,11 +54,27 @@ def load(config_path, output=None):
     return config_path, cfg
 
 
-def read_base(folder):
+def read_base(folder, known=KNOWN_DATE):
     b = pd.read_parquet(folder / "base_principal.parquet")
     b["formation_date"] = pd.to_datetime(b["formation_date"])
     b["return_known_date"] = pd.to_datetime(b["return_known_date"])
+    b[known] = pd.to_datetime(b[known])
     return b
+
+
+def read_population(folder, rule):
+    """The formation-eligible rows of a delivery, for grid.limits_population (v17), refusing a base whose config_used.json does not winsorize
+    by the rule core.winsor_on_population repeats."""
+    if rule != "formation_eligible":
+        raise ValueError(f"grid.limits_population desconhecida: {rule}")
+    used = json.loads((folder / "config_used.json").read_text("utf8"))
+    w = used.get("winsorization") or {}
+    if not (w.get("population") == rule and list(w.get("quantiles", [])) == [0.01, 0.99] and w.get("admissible_only") and w.get("na_inadmissible")
+            and used.get("exclude_mixed_scope_features")):
+        raise ValueError("grid.limits_population: a base não foi winsorizada pela regra de core.winsor_on_population")
+    p = pd.read_parquet(folder / "observacoes_auditadas.parquet", columns=POPULATION_COLUMNS)
+    p["formation_date"] = pd.to_datetime(p["formation_date"])
+    return p[p["formation_eligible"].fillna(False).astype(bool)].copy()
 
 
 def write_json(path, data):
@@ -65,11 +87,15 @@ def execute(config_path, output=None):
     if (final / "manifest.json").exists():
         raise ValueError(f"A saída já existe: {final}; escolha outra pasta")
     out = begin_output(final)
-    b = read_base(cfg["base"])
     grid_cfg, summary = cfg["grid"], {}
+    b = read_base(cfg["base"], grid_cfg.get("known_date_column", KNOWN_DATE))
+    for samples in [grid_cfg["samples"]] + ([cfg["same_sample"]["samples"]] if "mesma_amostra" in cfg["stages"] else []):
+        for flag in samples.values():
+            sample_rows(b.head(0), flag)  # a missing flag stops here, not in the middle of the grid
+    population = read_population(cfg["base"], grid_cfg["limits_population"]) if grid_cfg.get("limits_population") else None
     base_label = {"base": cfg["base"].as_posix()}
     if "grade" in cfg["stages"]:
-        grid = Grid(grid_cfg)
+        grid = Grid(grid_cfg, population)
         result = grid.execute(b)
         grid.write(out / "grade")
         write_json(out / "grade" / "resumo.json", base_label | result)
@@ -78,7 +104,7 @@ def execute(config_path, output=None):
     if "mesma_amostra" in cfg["stages"]:
         folder = out / "mesma_amostra"
         folder.mkdir(parents=True, exist_ok=True)
-        table, by_year, preds, result = same_sample.execute(b, cfg["same_sample"], grid_cfg["sets"], grid_cfg["test_start"])
+        table, by_year, preds, result = same_sample.execute(b, cfg["same_sample"], grid_cfg["sets"], grid_cfg["test_start"], grid_cfg)
         table.to_csv(folder / "comparacao_mesma_amostra.csv", index=False)
         by_year.to_csv(folder / "comparacao_mesma_amostra_por_ano.csv", index=False)
         preds.to_parquet(folder / "previsoes_mesma_amostra.parquet", index=False)
@@ -87,12 +113,13 @@ def execute(config_path, output=None):
         print("mesma amostra feita", flush=True)
     if "analises" in cfg["stages"]:
         grid_dir = out / "grade" if "grade" in cfg["stages"] else cfg["analyses"]["grid_dir"]
-        result = analyses.execute(b, grid_dir, out / "analises", cfg["analyses"], grid_cfg["sets"], grid_cfg["dependent"], grid_cfg["samples"])
+        result = analyses.execute(b, grid_dir, out / "analises", cfg["analyses"], grid_cfg["sets"], grid_cfg["dependent"], grid_cfg["samples"], grid_cfg)
         write_json(out / "analises" / "analises.json", result)
         summary["analises"] = result
     outputs = {p.relative_to(out).as_posix(): compute_file_sha256(p) for p in sorted(out.rglob("*")) if p.is_file()}
     manifest = {"config": config_path.as_posix(), "configuration_sha256": compute_text_sha256(config_path), "configuration_sha256_line_endings": "lf",
                 "base": {cfg["base"].as_posix(): compute_file_sha256(cfg["base"] / "base_principal.parquet")}, "stages": cfg["stages"],
+                **({"population_sha256": compute_file_sha256(cfg["base"] / "observacoes_auditadas.parquet")} if population is not None else {}),
                 "outputs": outputs, "summary": summary, "code_identity": code_identity("marketdata.estimation.run")}
     write_json(out / "manifest.json", manifest)
     publish_output(out, final)

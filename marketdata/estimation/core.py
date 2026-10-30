@@ -118,6 +118,47 @@ def winsor_by_date(frame, column, q=(0.01, 0.99)):
     return frame[column].clip(g.transform(lambda s: s.quantile(q[0])), g.transform(lambda s: s.quantile(q[1])))
 
 
+def winsor_on_population(frame, column, population, flags=None, q=(0.01, 0.99)):
+    """winsor_by_date with the bounds taken from ``population``, the formation-eligible rows (grid.limits_population, v17): the rule of
+    estimation_preparation.winsorize for an indicator. It is written again here because code_identity follows imports inside functions
+    too, and importing that module would put marketdata/services in the identity of every estimate; a test holds the two together.
+    ``flags``: the indicator whose <flags>_known_at_signal, _components_consistent and _mixed_scope columns say which values are admissible
+    (bounds only from those, the others NA in the output, as winsorization.admissible_only and na_inadmissible do)."""
+    def admissible(f):
+        return (np.isfinite(f[column]) & f[flags + "_known_at_signal"].eq(True) & f[flags + "_components_consistent"].eq(True)
+                & ~f[flags + "_mixed_scope"].eq(True))
+    values = population[column] if flags is None else population[column].where(admissible(population))
+    groups = values.groupby(population["formation_date"])
+    lower, upper = groups.agg(lambda s: s.quantile(q[0])), groups.agg(lambda s: s.quantile(q[1]))
+    out = frame[column].clip(frame["formation_date"].map(lower), frame["formation_date"].map(upper))
+    return out if flags is None else out.where(admissible(frame))
+
+
+def sample_rows(b, flag):
+    """The rows of a sample: those not marked by ``flag`` (None: all of them). A flag the base does not have is an error (v17, T8): it used
+    to become the full sample in silence."""
+    if flag is None:
+        return b
+    if flag not in b:
+        raise ValueError(f"amostra: a marca {flag} não existe na base")
+    return b[~b[flag].fillna(False).astype(bool)]
+
+
+def complete_column(conjunto, columns=None):
+    """complete_<set>, or the column of grid.complete_columns (v17)."""
+    return (columns or {}).get(conjunto, "complete_" + conjunto)
+
+
+def regressors(by_model, model, xs):
+    """The regressors of ``model``: those of grid.model_sets (v17) or the set's."""
+    return (by_model or {}).get(model, xs)
+
+
+def all_regressors(xs, by_model):
+    """Every regressor of a set and of its models, the set's first; the rows must have all of them, so that the models share the rows."""
+    return list(dict.fromkeys(list(xs) + [x for v in (by_model or {}).values() for x in v]))
+
+
 def nw_t(series, lags=1):
     """t of the mean of a series with the Newey-West variance (Bartlett weights); non-finite values dropped. Returns (t, length)."""
     s = np.asarray(series, float)
@@ -131,6 +172,41 @@ def nw_t(series, lags=1):
     for lag in range(1, lags + 1):
         var += 2 * (1 - lag / (lags + 1)) * (e[lag:] @ e[:-lag]) / T
     return m / math.sqrt(var / T), T
+
+
+def holm(p):
+    """Holm adjusted p-values (step-down); NaN stays NaN and out of the family."""
+    p = np.asarray(p, float)
+    out = np.full(p.shape, np.nan)
+    finite = np.flatnonzero(np.isfinite(p))
+    order = finite[np.argsort(p[finite], kind="stable")]
+    m = len(order)
+    out[order] = np.minimum(np.maximum.accumulate((m - np.arange(m)) * p[order]), 1.0) if m else p[order]
+    return out
+
+
+def benjamini_hochberg(p):
+    """Benjamini-Hochberg adjusted p-values (step-up); NaN stays NaN and out of the family."""
+    p = np.asarray(p, float)
+    out = np.full(p.shape, np.nan)
+    finite = np.flatnonzero(np.isfinite(p))
+    order = finite[np.argsort(p[finite], kind="stable")]
+    m = len(order)
+    out[order] = np.minimum(np.minimum.accumulate((m / np.arange(1, m + 1) * p[order])[::-1])[::-1], 1.0) if m else p[order]
+    return out
+
+
+def cross_section_r2(y, forecast, dates):
+    """Out-of-sample R² of the cross-section (v17, R9): y and the forecast centred on their date means, so that the market of each date does
+    not count. Returns the R² (1 − Σ(yc − fc)² / Σyc²), the t of H0: R² = 0 (Newey-West, 1 lag, on the date means of yc² − (yc − fc)², every
+    date with the same weight, like the other tests of analyses.oos_tests) and its two-sided Student p on dates − 1."""
+    f = pd.DataFrame({"y": np.asarray(y, float), "f": np.asarray(forecast, float), "date": np.asarray(dates)})
+    by_date = f.groupby("date")
+    yc, fc = f["y"] - by_date["y"].transform("mean"), f["f"] - by_date["f"].transform("mean")
+    total = float((yc ** 2).sum())
+    gain = yc ** 2 - (yc - fc) ** 2
+    t, T = nw_t(gain.groupby(f["date"]).mean().sort_index().to_numpy())
+    return (float(gain.sum()) / total if total > 0 else float("nan")), t, student_p(t, T - 1)
 
 
 def long_run_test(values, dates, lags=1):

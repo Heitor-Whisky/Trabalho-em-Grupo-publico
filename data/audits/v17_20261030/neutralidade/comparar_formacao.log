@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo\data\audits\v17_20261030\neutralidade\comparar.py", line 79, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo\data\audits\v17_20261030\neutralidade\comparar.py", line 70, in main
+    res = {"formacao": formacao, "pit": pit, "estimacao": estimacao}[etapa]()
+  File "C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo\data\audits\v17_20261030\neutralidade\comparar.py", line 49, in formacao
+    return {n: tabela(pl.read_parquet(A / n), pl.read_parquet(B / n), k, 1e-12, 1e-14) for n, k in KEYS_FORMACAO.items()}
+               ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo\data\audits\v17_20261030\neutralidade\comparar.py", line 39, in tabela
+    n = int(difere(a[c], b[c], rel, abso).sum())
+            ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo\data\audits\v17_20261030\neutralidade\comparar.py", line 24, in difere
+    big = ((a - b).abs() > pl.max_horizontal(a.abs(), b.abs()).to_frame("m").select(pl.col("m") * rel + abso).to_series()).fill_null(False)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hcarr\anaconda3\envs\P314\Lib\site-packages\polars\expr\expr.py", line 12992, in __getattr__
+    return getattr_fallback(self, super(), name)
+  File "C:\Users\hcarr\anaconda3\envs\P314\Lib\site-packages\polars\_utils\expired.py", line 87, in getattr_fallback
+    raise AttributeError(msg, name=name, obj=obj)
+AttributeError: 'Expr' object has no attribute 'to_frame'

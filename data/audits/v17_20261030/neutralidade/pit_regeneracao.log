@@ -1,0 +1,57 @@
+workers<=2 piso=4.0GB PYTHONHASHSEED=0 mantido_acordado=True
+Aviso da política de escopo: {"status": "operand_equivalent_on_later_version", "document_key": "BR_CVM_011592|DFP|2016-12-31|4|64774", "observation_document": "BR_CVM_011592|DFP|2016-12-31|3|63891", "entry_filing_version": 4, "observation_filing_version": 3}
+Aviso da política de escopo: {"status": "operand_equivalent_on_later_version", "document_key": "BR_CVM_022691|ITR|2018-03-31|2|77086", "observation_document": "BR_CVM_022691|ITR|2018-03-31|1|73882", "entry_filing_version": 2, "observation_filing_version": 1}
+Aviso da política de escopo: {"status": "operand_equivalent_on_later_version", "document_key": "BR_CVM_022780|ITR|2013-09-30|2|38137", "observation_document": "BR_CVM_022780|ITR|2013-09-30|1|32655", "entry_filing_version": 2, "observation_filing_version": 1}
+Aviso da política de escopo: {"status": "operand_equivalent_on_later_version", "document_key": "BR_CVM_025372|DFP|2019-12-31|3|99878", "observation_document": "BR_CVM_025372|DFP|2019-12-31|2|99174", "entry_filing_version": 3, "observation_filing_version": 2}
+Aviso da política de escopo: {"status": "operand_equivalent_on_later_version", "document_key": "BR_CVM_011592|DFP|2016-12-31|4|64774", "observation_document": "BR_CVM_011592|DFP|2016-12-31|3|63891", "entry_filing_version": 4, "observation_filing_version": 3}
+Aviso da política de escopo: {"status": "operand_equivalent_on_later_version", "document_key": "BR_CVM_022691|ITR|2018-03-31|2|77086", "observation_document": "BR_CVM_022691|ITR|2018-03-31|1|73882", "entry_filing_version": 2, "observation_filing_version": 1}
+Aviso da política de escopo: {"status": "operand_equivalent_on_later_version", "document_key": "BR_CVM_022780|ITR|2013-09-30|2|38137", "observation_document": "BR_CVM_022780|ITR|2013-09-30|1|32655", "entry_filing_version": 2, "observation_filing_version": 1}
+Aviso da política de escopo: {"status": "operand_equivalent_on_later_version", "document_key": "BR_CVM_025372|DFP|2019-12-31|3|99878", "observation_document": "BR_CVM_025372|DFP|2019-12-31|2|99174", "entry_filing_version": 3, "observation_filing_version": 2}
+basic 1 / 10 BR_CVM_005258
+basic 2 / 10 BR_CVM_004170
+basic 3 / 10 BR_CVM_022691
+basic 4 / 10 BR_CVM_006815
+basic 5 / 10 BR_CVM_018368
+basic 6 / 10 BR_CVM_014443
+basic 7 / 10 BR_CVM_010960
+basic 8 / 10 BR_CVM_024929
+basic 9 / 10 BR_CVM_022330
+basic 10 / 10 BR_CVM_026069
+Aviso da política de escopo: {"status": "operand_equivalent_on_later_version", "document_key": "BR_CVM_011592|DFP|2016-12-31|4|64774", "observation_document": "BR_CVM_011592|DFP|2016-12-31|3|63891", "entry_filing_version": 4, "observation_filing_version": 3}
+Aviso da política de escopo: {"status": "operand_equivalent_on_later_version", "document_key": "BR_CVM_022691|ITR|2018-03-31|2|77086", "observation_document": "BR_CVM_022691|ITR|2018-03-31|1|73882", "entry_filing_version": 2, "observation_filing_version": 1}
+Aviso da política de escopo: {"status": "operand_equivalent_on_later_version", "document_key": "BR_CVM_022780|ITR|2013-09-30|2|38137", "observation_document": "BR_CVM_022780|ITR|2013-09-30|1|32655", "entry_filing_version": 2, "observation_filing_version": 1}
+Aviso da política de escopo: {"status": "operand_equivalent_on_later_version", "document_key": "BR_CVM_025372|DFP|2019-12-31|3|99878", "observation_document": "BR_CVM_025372|DFP|2019-12-31|2|99174", "entry_filing_version": 3, "observation_filing_version": 2}
+Aviso da política de escopo: {"status": "operand_equivalent_on_later_version", "document_key": "BR_CVM_011592|DFP|2016-12-31|4|64774", "observation_document": "BR_CVM_011592|DFP|2016-12-31|3|63891", "entry_filing_version": 4, "observation_filing_version": 3}
+Aviso da política de escopo: {"status": "operand_equivalent_on_later_version", "document_key": "BR_CVM_022691|ITR|2018-03-31|2|77086", "observation_document": "BR_CVM_022691|ITR|2018-03-31|1|73882", "entry_filing_version": 2, "observation_filing_version": 1}
+Aviso da política de escopo: {"status": "operand_equivalent_on_later_version", "document_key": "BR_CVM_022780|ITR|2013-09-30|2|38137", "observation_document": "BR_CVM_022780|ITR|2013-09-30|1|32655", "entry_filing_version": 2, "observation_filing_version": 1}
+Aviso da política de escopo: {"status": "operand_equivalent_on_later_version", "document_key": "BR_CVM_025372|DFP|2019-12-31|3|99878", "observation_document": "BR_CVM_025372|DFP|2019-12-31|2|99174", "entry_filing_version": 3, "observation_filing_version": 2}
+legacy 1 / 10 BR_CVM_005258
+legacy 2 / 10 BR_CVM_004170
+legacy 3 / 10 BR_CVM_018368
+legacy 4 / 10 BR_CVM_022691
+legacy 5 / 10 BR_CVM_006815
+legacy 6 / 10 BR_CVM_014443
+legacy 7 / 10 BR_CVM_010960
+legacy 8 / 10 BR_CVM_024929
+legacy 9 / 10 BR_CVM_026069
+legacy 10 / 10 BR_CVM_022330
+Aviso da política de escopo: {"status": "operand_equivalent_on_later_version", "document_key": "BR_CVM_011592|DFP|2016-12-31|4|64774", "observation_document": "BR_CVM_011592|DFP|2016-12-31|3|63891", "entry_filing_version": 4, "observation_filing_version": 3}
+Aviso da política de escopo: {"status": "operand_equivalent_on_later_version", "document_key": "BR_CVM_022691|ITR|2018-03-31|2|77086", "observation_document": "BR_CVM_022691|ITR|2018-03-31|1|73882", "entry_filing_version": 2, "observation_filing_version": 1}
+Aviso da política de escopo: {"status": "operand_equivalent_on_later_version", "document_key": "BR_CVM_022780|ITR|2013-09-30|2|38137", "observation_document": "BR_CVM_022780|ITR|2013-09-30|1|32655", "entry_filing_version": 2, "observation_filing_version": 1}
+Aviso da política de escopo: {"status": "operand_equivalent_on_later_version", "document_key": "BR_CVM_025372|DFP|2019-12-31|3|99878", "observation_document": "BR_CVM_025372|DFP|2019-12-31|2|99174", "entry_filing_version": 3, "observation_filing_version": 2}
+Aviso da política de escopo: {"status": "operand_equivalent_on_later_version", "document_key": "BR_CVM_011592|DFP|2016-12-31|4|64774", "observation_document": "BR_CVM_011592|DFP|2016-12-31|3|63891", "entry_filing_version": 4, "observation_filing_version": 3}
+Aviso da política de escopo: {"status": "operand_equivalent_on_later_version", "document_key": "BR_CVM_022691|ITR|2018-03-31|2|77086", "observation_document": "BR_CVM_022691|ITR|2018-03-31|1|73882", "entry_filing_version": 2, "observation_filing_version": 1}
+Aviso da política de escopo: {"status": "operand_equivalent_on_later_version", "document_key": "BR_CVM_022780|ITR|2013-09-30|2|38137", "observation_document": "BR_CVM_022780|ITR|2013-09-30|1|32655", "entry_filing_version": 2, "observation_filing_version": 1}
+Aviso da política de escopo: {"status": "operand_equivalent_on_later_version", "document_key": "BR_CVM_025372|DFP|2019-12-31|3|99878", "observation_document": "BR_CVM_025372|DFP|2019-12-31|2|99174", "entry_filing_version": 3, "observation_filing_version": 2}
+current 1 / 10 BR_CVM_005258
+current 2 / 10 BR_CVM_004170
+current 3 / 10 BR_CVM_022691
+current 4 / 10 BR_CVM_018368
+current 5 / 10 BR_CVM_006815
+current 6 / 10 BR_CVM_010960
+current 7 / 10 BR_CVM_014443
+current 8 / 10 BR_CVM_026069
+current 9 / 10 BR_CVM_024929
+current 10 / 10 BR_CVM_022330
+{"stages": [{"stage": "basic", "companies": 10, "reused": 0, "recomputed": 10, "sha256": "ea36c7a062abf53d64cf424edb855e51a2593bfb0b9435d11da652460d6490e0"}, {"stage": "legacy", "companies": 10, "reused": 0, "recomputed": 10, "sha256": "292a10e0a3e6c93054528e38ca4bb7c653e4d5be7d0ac07d10451ff598160c17"}, {"stage": "current", "companies": 10, "reused": 0, "recomputed": 10, "sha256": "b2526f13b5476de4033626b2ef29421953ca6743b35f4bf7ed9bede11657b7af"}], "integration": {"observations": 463, "variables": 146, "rows": 67598}}
+== fim regenerar C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/v17_20261030/neutralidade/run_pit_neutro.json: 150 s

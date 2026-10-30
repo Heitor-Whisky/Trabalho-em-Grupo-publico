@@ -48,6 +48,17 @@ class ComparabilityPolicy:
             if (fraction is None or not fraction.is_finite() or not Decimal(0) < fraction <= Decimal('0.01')
                     or (units is not None and (type(units) is not int or not 1 <= units <= 10))):
                 raise ValueError('route_relative_tolerance requires a version, 0 < fraction <= 0.01 and, if given, 1 <= max_source_units <= 10')
+        for name in ('route_relative_tolerance', 'comparison_allowance'):
+            if not isinstance((s.get(name) or {}).get('use_analytical_scale', False), bool):
+                raise ValueError(name + '.use_analytical_scale must be true or false')
+        # v17 (D14): a document whose declared print scale another document contradicts is restricted; see normalized_dimensions.
+        guard = s.get('declared_scale_guard')
+        if guard is not None:
+            from marketdata.analytics.normalized_dimensions import SCALE_GUARD_DEFAULTS
+            limits = {**SCALE_GUARD_DEFAULTS, **guard} if isinstance(guard, dict) else {}
+            if (not limits or not guard.get('version') or not 1 < limits['ratio_min'] < limits['ratio_max']
+                    or type(limits['min_accounts']) is not int or limits['min_accounts'] < 1):
+                raise ValueError('declared_scale_guard requires a version, 1 < ratio_min < ratio_max and min_accounts >= 1')
         # v15 (B5 of the v14.1 review): when the two valid twelve-month routes disagree beyond every tolerance, the route anchored on the
         # current document wins (the exact reported twelve months, else YTD_t + annual_t-1 - YTD_t-1 with the comparative of the same
         # document) instead of nulling the cell; the quarter sum rests on earlier ITRs whose quarters the current YTD already revised.

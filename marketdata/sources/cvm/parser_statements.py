@@ -39,9 +39,9 @@ class FinancialStatementsParser(BaseParser):
 
     def _extract_filing_metadata(
         self, zf: zipfile.ZipFile, root_csv_name: str
-    ) -> Dict[Tuple[str, str, int], Tuple[str, str, str]]:
+    ) -> Dict[Tuple[str, str, int], Tuple[Optional[str], str, str]]:
         """Extract mapping of (cnpj, reference_date, version) -> (filing_date, id_doc, link_doc)."""
-        meta_map: Dict[Tuple[str, str, int], Tuple[str, str, str]] = {}
+        meta_map: Dict[Tuple[str, str, int], Tuple[Optional[str], str, str]] = {}
         if root_csv_name not in zf.namelist():
             return meta_map
 
@@ -63,7 +63,8 @@ class FinancialStatementsParser(BaseParser):
                 except (ValueError, TypeError):
                     versao = 1
 
-                dt_receb = str(row.get("DT_RECEB", "")).strip()
+                # A missing delivery date stays null, so the counts of absent filing dates see it.
+                dt_receb = (row.get("DT_RECEB") or "").strip() or None
                 id_doc = str(row.get("ID_DOC", "")).strip()
                 link_doc = str(row.get("LINK_DOC", "")).strip()
 

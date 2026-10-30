@@ -16,12 +16,12 @@ import zipfile
 import polars as pl
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from marketdata.config import AppConfig
+from marketdata.config import load_config
 from marketdata.sources.base import BaseDownloader
 from marketdata.sources.b3.cotahist import CotahistParser
 from marketdata.sources.cvm.parser_statements import FinancialStatementsParser
 from marketdata.services.export_service import ExportService
-from marketdata.utils.files import atomic_write_bytes, compute_file_sha256, verify_zip_file
+from marketdata.utils.files import atomic_write_bytes, compute_file_sha256, find_source_files, verify_zip_file
 
 
 class ExtractionRequest(BaseModel):
@@ -132,7 +132,7 @@ class ExtractionService:
     def __init__(self, workspace="data/extractions", raw_dirs=(), config=None):
         self.workspace = Path(workspace)
         self.raw_dirs = [Path(p) for p in raw_dirs]
-        self.config = config or AppConfig()
+        self.config = config or load_config()
 
     def _archive(self, name, url, offline):
         from marketdata.sources.cvm.validation import package_validator
@@ -140,10 +140,7 @@ class ExtractionService:
         rejected, partial = [], []
         for root in [*self.raw_dirs, self.workspace / "raw"]:
             if root.exists():
-                for path in sorted(root.rglob(name)):
-                    # Rejected/history artifacts are evidence, not active candidates.
-                    if 'rejected' in path.relative_to(root).parts:
-                        continue
+                for path in find_source_files(root, name):
                     if validator:
                         report = validator(path)
                         record = {"path":str(path),"url":url,"sha256":compute_file_sha256(path),
@@ -162,7 +159,7 @@ class ExtractionService:
         if offline:
             return None, {"url": url, "status": "invalid_source_file" if rejected else "missing_locally_download_not_requested",'rejected_candidates':rejected}
         n = self.config.network
-        result = BaseDownloader(timeout=n.timeout, retries=n.retries, backoff_factor=n.backoff_factor).download_file(
+        result = BaseDownloader(timeout=n.timeout, retries=n.retries, backoff_factor=n.backoff_factor, user_agent=n.user_agent).download_file(
             url, self.workspace / "raw" / name, is_zip=True, content_validator=validator)
         return (result.destination if result.success else None), {**result.to_dict(), "status": "downloaded" if result.success else "download_failed",'rejected_candidates':rejected}
 

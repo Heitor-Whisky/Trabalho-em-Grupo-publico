@@ -9,6 +9,10 @@ PACKAGE = re.compile(r'^(itr|dfp)_cia_aberta_(\d{4})\.zip$', re.I)
 MEMBER = re.compile(r'^(itr|dfp)_cia_aberta(?:_(BPA|BPP|DRE|DRA|DVA|DMPL|DFC_MI|DFC_MD)_(con|ind))?_(\d{4})\.csv$', re.I)
 REQUIRED = {'CNPJ_CIA','CD_CVM','DT_REFER','VERSAO','CD_CONTA','DS_CONTA','VL_CONTA'}
 ROOT_REQUIRED = {'CNPJ_CIA','DT_REFER','VERSAO'}
+# Without these the parser assumes UNIDADE, REAL and ÚLTIMO: a missing scale is a 1000x error. Every package from 2010 to 2026 has
+# them in every statement; older layouts stay tolerated, so the absence is a layout change only from this year on.
+LAYOUT_COLUMNS = {'ESCALA_MOEDA','MOEDA','ORDEM_EXERC'}
+LAYOUT_ENFORCED_FROM = 2024
 
 
 def package_validator(name):
@@ -80,6 +84,10 @@ def validate_cvm_package(path, kind=None, year=None):
                             invalid=f.select((pl.col('VL_CONTA').is_not_null()&(~value.is_finite()|value.is_null())).any()).item()
                             if invalid:raise ValueError('invalid_account_value')
                     member.update(status='valid_empty' if not f.height else 'valid',rows=f.height)
+                    absent=LAYOUT_COLUMNS-set(f.columns) if m[2] and int(year)>=LAYOUT_ENFORCED_FROM else None
+                    if absent:
+                        issue='layout_columns_missing: '+','.join(sorted(absent))
+                        member['issues'].append(issue);report['issues'].append(name+': '+issue)
                     if m[2]:report['usable_members'].append(name)
                     else:report['root_member']=name
                 except (ValueError,pl.exceptions.PolarsError) as exc:

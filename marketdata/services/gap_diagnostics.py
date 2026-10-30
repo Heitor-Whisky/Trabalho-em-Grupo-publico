@@ -59,6 +59,7 @@ REASON_CAUSE = {
     "valid_fiscal_routes_disagree": "route_disagreement", "fiscal_derivation_alternative_restricted": "route_disagreement",
     "incompatible_account_regime_currency_scale_or_method": "dimension_or_scale_mismatch",
     "incompatible_units_or_regime": "dimension_or_scale_mismatch", "unsupported_unit": "dimension_or_scale_mismatch",
+    "declared_scale_contradicted": "dimension_or_scale_mismatch",
     "non_calendar_or_irregular_period": "non_calendar_fiscal_period",
     "ambiguous_original_documents": "ambiguous_original_documents", "receipt_date_unavailable": "ambiguous_original_documents",
     "external_accounting_break_crossed": "external_break_crossed",
@@ -85,6 +86,10 @@ ABSENT = "account_period_not_available_at_cutoff"
 ROUTES = {"reported_exact_twelve_months": "reported_route",
           "sum_four_consecutive_quarters_at_current_cutoff": "quarter_sum_route",
           "prior_annual_plus_current_ytd_minus_prior_ytd": "accumulated_route"}
+# v17 config key accumulated_operand_naming ({"version": ...}; absent by default): "YTD_prior" of a quarter difference is the accumulated of the
+# preceding quarter of the same year, not a prior-year window, so it gets this name; and the accumulated route is walked first, so that the
+# cell's primary operand is the one that route misses (Locamerica 2T17 and 3T17: FY_prior_DFP, not the quarter route's YTD_prior).
+SAME_YEAR_YTD = "YTD_preceding_quarter_same_year"
 CELL_KEY = ["company_id", "reference_date", "variable"]
 LIGHT = ["company_id", "reference_date", "knowledge_date", "variable", "value", "reasons", "calculation_route",
          "evidence_class", "hypotheses_json", "requested_consolidated", "consolidated"]
@@ -105,7 +110,7 @@ def _reason_cause(reason):
     return None
 
 
-def _operand_windows(node, end, count):
+def _operand_windows(node, end, count, named=False):
     """Exact windows of positional operands, for the formulas the engine emits."""
     method = node.get("method")
     e = node.get("window_end") or end
@@ -115,7 +120,7 @@ def _operand_windows(node, end, count):
     if method == "annual_minus_nine_months":
         return [("FY_DFP", (jan, e)), ("YTD9M_ITR", (jan, quarter_end(e, -1)))]
     if method == "compatible_ytd_difference":
-        return [("YTD_current", (jan, e)), ("YTD_prior", (jan, quarter_end(e, -1)))]
+        return [("YTD_current", (jan, e)), (SAME_YEAR_YTD if named else "YTD_prior", (jan, quarter_end(e, -1)))]
     if method in {"fiscal_ytd_difference_noncalendar", "fiscal_annual_minus_nine_months_noncalendar"} and node.get("fiscal_start"):
         return [("FYTD_current", (node["fiscal_start"], e)), ("FYTD_prior", (node["fiscal_start"], quarter_end(e, -1)))]
     if method == "compatible_fiscal_ytd_difference" and node.get("component_periods"):
@@ -129,7 +134,7 @@ def _operand_windows(node, end, count):
     return [(None, (None, e))] * count
 
 
-def absent_operands(node, end=None):
+def absent_operands(node, end=None, named=False):
     """(role, window) of every selected operand with no candidate at the cutoff."""
     leaves = []
 
@@ -139,7 +144,7 @@ def absent_operands(node, end=None):
         if "selected_route" in n:
             end = n.get("period_end", end)
             keys = ([ROUTES[n["selected_route"]]] if n.get("comparison") != "no_valid_route" and n.get("selected_route") in ROUTES
-                    else ["quarter_sum_route", "accumulated_route"])
+                    else ["accumulated_route", "quarter_sum_route"] if named else ["quarter_sum_route", "accumulated_route"])
             for key in keys:
                 walk((n.get(key) or {}).get("calculation", {}), end)
             return
@@ -152,7 +157,7 @@ def absent_operands(node, end=None):
             return
         inputs, status = n.get("inputs"), n.get("operand_status")
         if isinstance(inputs, list) and isinstance(status, list) and len(inputs) == len(status):
-            for (role, window), child, st in zip(_operand_windows(n, end, len(inputs)), inputs, status):
+            for (role, window), child, st in zip(_operand_windows(n, end, len(inputs), named), inputs, status):
                 if not st.get("selected", True):
                     continue
                 if not st.get("origins") and ABSENT in st.get("reasons", []) and not child and window and window[0]:
@@ -186,7 +191,7 @@ def locate(documents, company, window, cutoff, consolidated=None):
     return ("source_refiled_after_cutoff" if doc["filing_version"] >= 2 else "source_first_filed_after_cutoff"), doc
 
 
-def classify(cell, calculation, documents):
+def classify(cell, calculation, documents, named=False):
     """Causes, primary cause and absent-operand evidence of one missing cell."""
     reasons = set(cell["reasons"] or [])
     causes, operands = set(), []
@@ -198,7 +203,7 @@ def classify(cell, calculation, documents):
         if found in CONTINUITY_CAUSE:
             causes.add(CONTINUITY_CAUSE[found])
     tree = json.loads(calculation) if isinstance(calculation, str) and calculation else (calculation or {})
-    leaves = absent_operands(tree, cell["reference_date"])
+    leaves = absent_operands(tree, cell["reference_date"], named)
     if not tree and ABSENT in reasons:
         # The cell itself is an absent reported window (no derivation attempted).
         end = cell["reference_date"]
@@ -285,12 +290,15 @@ def gap_states(light, variables):
     return cells.join(grid.select("company_id", "reference_date", "variable", "row_absent"), on=CELL_KEY, how="left")
 
 
-def diagnose(partitions, documents_path, variables=None, predecessors=None):
+def diagnose(partitions, documents_path, variables=None, predecessors=None, operand_naming=None):
     """Return (cells, operands) for every expected cell of the selected variables.
 
     ``predecessors``: optional list of {company_id, predecessor} (the shape of the base's ``maturity_predecessors``); a quarter
     missing under the successor's code but filed by the predecessor issuer is labelled ``source_filed_under_predecessor``.
+    ``operand_naming``: the config key accumulated_operand_naming.
     """
+    if operand_naming is not None and (not isinstance(operand_naming, dict) or not operand_naming.get("version")):
+        raise GapDiagnosticsError("accumulated_operand_naming requer version")
     chain = defaultdict(list)
     for pair in predecessors or []:
         chain[pair["company_id"]].append(pair["predecessor"])
@@ -315,13 +323,13 @@ def diagnose(partitions, documents_path, variables=None, predecessors=None):
             "company_id", "reference_date", "variable", "calculation_json").collect().iter_rows()} if missing.height else {})
         cells = gap_states(light, variables).join(light, on=CELL_KEY, how="left")
         company_records = []
-        _classify_company(cells, calculations, documents, company_records, operand_rows, chain)
+        _classify_company(cells, calculations, documents, company_records, operand_rows, chain, bool(operand_naming))
         _inherit_component_causes(company_records)
         records.extend(company_records)
     return _frames(records, operand_rows)
 
 
-def _classify_company(cells, calculations, documents, records, operand_rows, chain=None):
+def _classify_company(cells, calculations, documents, records, operand_rows, chain=None, named=False):
     for row in cells.iter_rows(named=True):
         record = {k: row[k] for k in CELL_KEY + ["gap_state", "row_absent"]}
         record["knowledge_date"] = row.get("knowledge_date")
@@ -335,7 +343,7 @@ def _classify_company(cells, calculations, documents, records, operand_rows, cha
                      "source_filed_under_predecessor" if elsewhere else "source_document_absent")
             record.update(primary_cause=cause, causes=[cause], primary_operand="observation_row", route_class=None)
         else:
-            causes, operand, operands = classify(row, calculations.get((row["company_id"], row["reference_date"], row["variable"])), documents)
+            causes, operand, operands = classify(row, calculations.get((row["company_id"], row["reference_date"], row["variable"])), documents, named)
             record.update(primary_cause=causes[0], causes=causes, primary_operand=operand, route_class=None)
             operand_rows += [{k: row[k] for k in CELL_KEY} | {"gap_state": row["gap_state"]} | o for o in operands]
         record["reasons"] = list(row.get("reasons") or [])
@@ -456,7 +464,8 @@ def run_configured(config_path, output_directory):
                 "inputs": {"documents": {"path": str(documents), "sha256": compute_file_sha256(documents)},
                            "partitions": {"path": str(partitions), "sha256": {p.name: compute_file_sha256(p) for p in sorted(partitions.glob("*.parquet"))}}},
                 "causes": CAUSES, "imputation": False, "files": {}}
-    cells, operands = diagnose(partitions, documents, config.get("variables"), config.get("predecessors"))
+    cells, operands = diagnose(partitions, documents, config.get("variables"), config.get("predecessors"),
+                               config.get("accumulated_operand_naming"))
     _write(output, "celulas", cells, manifest)
     _write(output, "operandos", operands, manifest)
     _write(output, "taxonomia", taxonomy(cells), manifest, csv=True)

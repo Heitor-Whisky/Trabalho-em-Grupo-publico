@@ -1,0 +1,17 @@
+== pulado: preparar
+== pulado: base
+== pulado: trava_nulo
+== pulado: trava_positivo
+== pulado: formacao
+== pulado: comparar_formacao
+== pit_regeneracao 09:35:53
+== fim regenerar C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/v17_20261030/neutralidade/run_pit_neutro.json: 150 s
+== pit_reintegracao 09:38:24
+== fim reintegrar C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/v17_20261030/neutralidade/reintegrar_pit_neutro.json: 23 s
+== comparar_pit 09:38:47
+{"companhias": 10, "wide": {"linhas": [463, 463], "colunas_so_a": [], "colunas_so_b": [], "tipos": {}, "chaves_iguais": true, "celulas_diferentes": {}, "ok": true}}
+== estimacao 09:38:47
+{"stages": ["grade", "mesma_amostra", "analises"], "outputs": 17}
+== comparar_estimacao 10:08:03
+{"analises/bootstrap_selvagem.csv": {"linhas": [38, 38], "colunas_so_a": [], "colunas_so_b": [], "tipos": {}, "chaves_iguais": true, "celulas_diferentes": {}, "ok": true}, "analises/driscoll_kraay.csv": {"linhas": [38, 38], "colunas_so_a": [], "colunas_so_b": [], "tipos": {}, "chaves_iguais": true, "celulas_diferentes": {}, "ok": true}, "analises/fora_da_amostra_testes.csv": {"linhas": [54, 54], "colunas_so_a": [], "colunas_so_b": [], "tipos": {}, "chaves_iguais": true, "celulas_diferentes": {},
+== neutralidade completa 10:08:03

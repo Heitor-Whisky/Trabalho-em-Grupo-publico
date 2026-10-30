@@ -112,7 +112,9 @@ class KnowledgeQuarters:
             rows, self.scope_operand_log = scope_policy.substitute_operands(rows, self.cutoff)
         # Only available rows establish a normalized comparison dimension.
         # Raw scale/value fields remain untouched for export and precision.
-        rows = normalize_dimension_rows([r for r in rows if r.get('filing_date') and self.cutoff and r['filing_date'] <= self.cutoff])
+        # v17 declared_scale_guard (D14): compared on the rows known at the cutoff, so a later document cannot restrict an earlier observation.
+        rows = normalize_dimension_rows([r for r in rows if r.get('filing_date') and self.cutoff and r['filing_date'] <= self.cutoff],
+                                        (comparability_policy.settings.get('declared_scale_guard') if comparability_policy else None))
         self.observation = observation
         # Keep contemporaneous original filings for account-level reconciliation.
         # They never replace the pinned observation or contribute new values.
@@ -342,7 +344,9 @@ class KnowledgeQuarters:
         units_bound = None
         if policy.get('max_source_units') is not None:
             factors = {'UNIDADE': Decimal(1), 'MIL': Decimal(1000), 'MILHAO': Decimal(1000000)}
-            scales = [factors.get(self.history_by_origin[o].get('scale')) for c in cells for o in c.origins if o in self.history_by_origin]
+            def scale(row):  # use_analytical_scale (v17): the scale after the control rules, as in precision.configured_comparison_bound
+                return (row.get('analytical_scale') or row.get('scale')) if policy.get('use_analytical_scale') else row.get('scale')
+            scales = [factors.get(scale(self.history_by_origin[o])) for c in cells for o in c.origins if o in self.history_by_origin]
             if not scales or any(f is None for f in scales):
                 return None
             units_bound = policy['max_source_units'] * max(scales)
@@ -543,6 +547,7 @@ class KnowledgeQuarters:
             **scope_operand,
             **({'normalized_dimension_evidence':[{ 'origin':r['canonical_id'], **r['dimension_normalization_evidence']} for r in selected_candidates if r.get('dimension_normalization_evidence')]} if any(r.get('dimension_normalization_evidence') for r in selected_candidates) else {}),
             **({'excluded_source_placeholders':excluded_evidence} if excluded_evidence else {}),
+            **({'declared_scale_contradiction':[{'origin':r['canonical_id'],**r['declared_scale_contradiction']} for r in candidates if r.get('declared_scale_contradiction')]} if any(r.get('declared_scale_contradiction') for r in candidates) else {}),
             **({'reported_candidate_reconciliation': candidate_reconciliation} if candidate_reconciliation else {}),
             **({'description_equivalence':description_evidence} if description_evidence else {}),
             **({'documentary_metadata':[{k:r.get(k) for k in ('canonical_id','source_original_start_date','source_original_end_date','start_date','end_date','metadata_applied_rule_ids','documentary_metadata_review_json')} for r in selected_candidates if r.get('documentary_metadata_rules_json')]} if any(r.get('documentary_metadata_rules_json') for r in selected_candidates) else {}),

@@ -24,6 +24,7 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+import logging
 import re
 import time
 import zipfile
@@ -34,6 +35,8 @@ from typing import Iterable, Optional
 import xml.etree.ElementTree as ET
 
 import httpx
+
+logger = logging.getLogger(__name__)
 
 LIST_URL = "https://www.rad.cvm.gov.br/ENET/frmConsultaExternaCVM.aspx/ListarDocumentos"
 HOME_URL = "https://www.rad.cvm.gov.br/ENET/frmConsultaExternaCVM.aspx"
@@ -77,7 +80,10 @@ class RadClient:
                 response = self.client.request(method, url, **kwargs)
                 response.raise_for_status()
                 return response
-            except httpx.HTTPError as exc:  # network or 5xx: wait and try again
+            except httpx.HTTPError as exc:  # network, 5xx or 429: wait and try again; other 4xx will not change
+                status = exc.response.status_code if isinstance(exc, httpx.HTTPStatusError) else None
+                if status and 400 <= status < 500 and status != 429:
+                    raise RuntimeError(f"RAD recusou o pedido (HTTP {status}): {url}") from exc
                 error = exc
                 self.sleep(5 * (attempt + 1))
         raise RuntimeError(f"RAD indisponível depois de {self.retries} tentativas: {url}") from error
@@ -109,12 +115,14 @@ class RadClient:
 
 def parse_listing(dados: str, document_type: str) -> list[dict]:
     """Rows of the RAD listing: reference date, delivery date and time, status, version, AP/RE and the download arguments."""
-    out = []
-    for row in (r for r in dados.split("&*") if r.strip()):
+    rows = [r for r in dados.split("&*") if r.strip()]
+    out, unrecognized = [], 0
+    for row in rows:
         fields = row.split("$&")
         link = DOWNLOAD.search(row)
         dates = ORDER.findall(row)
         if not link or len(fields) < 10 or len(dates) < 2:
+            unrecognized += 1
             continue
         sequence, version, protocol, kind = link.groups()
         if kind != document_type:
@@ -126,6 +134,10 @@ def parse_listing(dados: str, document_type: str) -> list[dict]:
                     "delivered_at": stamp.isoformat(timespec="minutes"), "filing_date": stamp.date().isoformat(),
                     "status": fields[7].strip(), "version": int(version), "presentation": fields[9].strip(),
                     "sequence": sequence, "protocol": protocol})
+    if unrecognized == len(rows) > 0:
+        raise ValueError(f"Nenhuma das {len(rows)} linhas da listagem do RAD ({document_type}) segue o padrão esperado: o layout mudou?")
+    if unrecognized:
+        logger.warning("Listagem do RAD (%s): %d de %d linhas fora do padrão", document_type, unrecognized, len(rows))
     return out
 
 

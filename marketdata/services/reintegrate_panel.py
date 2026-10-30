@@ -14,21 +14,6 @@ import pyarrow.parquet as pq
 from marketdata.utils.files import compute_file_sha256, replace_file
 
 
-def _write_bounded(frame, path, rows=2048):
-    """Write in row-group slices: the polars writer holds about three times a large lineage
-    frame in memory, this one the frame plus one slice. Same rows, columns and types."""
-    if not frame.height:
-        frame.write_parquet(path,compression='zstd');return
-    writer=None
-    try:
-        for start in range(0,frame.height,rows):
-            table=frame.slice(start,rows).to_arrow(compat_level=pl.CompatLevel.oldest())
-            if writer is None:writer=pq.ParquetWriter(path,table.schema,compression='zstd',data_page_size=1024*1024)
-            writer.write_table(table,row_group_size=rows)
-    finally:
-        if writer is not None:writer.close()
-
-
 def _one(source, output, contract):
     from marketdata.services.analytical_contract import apply_contract_to_parquet
     # The output is written as it is built (no whole output frame in memory); the input

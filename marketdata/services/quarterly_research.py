@@ -157,6 +157,7 @@ class QuarterlyResearch:
         self.comparability_policy = ComparabilityPolicy.load(self.cfg.get('comparability_policy'))
         from marketdata.analytics.scope_policy import ScopePolicy
         self.scope_policy = ScopePolicy.load(self.cfg['scope_policy']) if self.cfg.get('scope_policy') else None
+        self.scope_version_alerts = self.check_scope_versions()
         self.code['scope_policy_service'] = compute_file_sha256(Path(__file__).parents[1] / 'analytics/scope_policy.py')
         if self.scope_policy:self.code['scope_policy'] = self.scope_policy.digest
         self.code['comparability_policy'] = self.comparability_policy.digest
@@ -177,6 +178,21 @@ class QuarterlyResearch:
             columns=['canonical_id','raw_analytic_value','raw_quality_status','treatment_timeline']
             controlled=pl.read_parquet(path,columns=columns)
             self.control_index={r['canonical_id']:r for r in controlled.to_dicts()}
+
+    def check_scope_versions(self):
+        """Warn at the load of the scope policy about equivalence entries on a version the observations do not fix (D12). Changes no value."""
+        documents = Path(self.cfg.get('documents') or '')
+        if not self.scope_policy or not self.scope_policy.operand_equivalents or not documents.is_file():
+            return []
+        companies = sorted({e['company_id'] for e in self.scope_policy.operand_equivalents.values()})
+        docs = pl.read_parquet(documents).filter(pl.col('company_id').is_in(companies)).to_dicts()
+        by_company = defaultdict(list)
+        for d in docs:
+            by_company[d['company_id']].append(d)
+        alerts = self.scope_policy.later_version_alerts(docs, [o for found in by_company.values() for o in self.observations(found)])
+        for alert in alerts:
+            print('Aviso da política de escopo:', json.dumps(alert, ensure_ascii=False), flush=True)
+        return alerts
 
     def controlled_rows(self, rows):
         # Every observation of a company passes the same row list: the controlled rows are built once per list

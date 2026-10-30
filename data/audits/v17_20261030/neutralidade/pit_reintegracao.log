@@ -1,0 +1,12 @@
+workers<=2 piso=2.0GB PYTHONHASHSEED=0 mantido_acordado=True
+1/10 BR_CVM_014443.parquet
+2/10 BR_CVM_004170.parquet
+3/10 BR_CVM_006815.parquet
+4/10 BR_CVM_018368.parquet
+5/10 BR_CVM_005258.parquet
+6/10 BR_CVM_022691.parquet
+7/10 BR_CVM_010960.parquet
+8/10 BR_CVM_024929.parquet
+9/10 BR_CVM_026069.parquet
+10/10 BR_CVM_022330.parquet
+== fim reintegrar C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/v17_20261030/neutralidade/reintegrar_pit_neutro.json: 23 s

@@ -1,6 +1,7 @@
 """File and checksum utilities with atomic write guarantees."""
 
 import hashlib
+import json
 import shutil
 from datetime import datetime, timezone
 import os
@@ -8,7 +9,69 @@ import time
 from pathlib import Path
 import tempfile
 import zipfile
-from typing import Optional
+from typing import List, Optional
+
+# Folders kept next to the raw packages as evidence (sources.base): superseded and refused downloads, never sources.
+HISTORY_FOLDER, REJECTED_FOLDER = "history", "rejected"
+EVIDENCE_FOLDERS = frozenset({HISTORY_FOLDER, REJECTED_FOLDER})
+
+
+def find_source_files(root: Path, pattern: str = "*") -> List[Path]:
+    """Sorted paths under ``root`` matching ``pattern``, outside the evidence folders; the one search for raw packages."""
+    root = Path(root)
+    return sorted(p for p in root.rglob(pattern) if not EVIDENCE_FOLDERS.intersection(p.relative_to(root).parts[:-1]))
+
+
+def process_started_at(pid: int) -> Optional[float]:
+    """Creation time of a running process, None when it is gone; with the pid it tells the owner from a reused pid."""
+    import psutil
+    try:
+        process = psutil.Process(pid)
+        return None if process.status() == psutil.STATUS_ZOMBIE else process.create_time()
+    except psutil.Error:
+        return None
+
+
+def process_alive(pid: Optional[int], started_at: Optional[float] = None) -> bool:
+    if not pid:
+        return False
+    current = process_started_at(pid)
+    return current is not None and (started_at is None or abs(current - started_at) < 1)
+
+
+def _lock_held(path: Path, stale_after: float) -> bool:
+    try:
+        owner = json.loads(path.read_text(encoding="utf-8"))
+        return process_alive(owner["pid"], owner.get("started_at"))
+    except FileNotFoundError:
+        return False
+    except (ValueError, KeyError, TypeError, OSError):
+        # No readable owner: the holder may be between creating and writing the file; an old one died there.
+        try:
+            return time.time() - path.stat().st_mtime < stale_after
+        except OSError:
+            return False
+
+
+def acquire_pid_lock(path: Path, stale_after: float = 60.0) -> None:
+    """Create the lock file with its owner's pid; FileExistsError while a live owner holds it.
+
+    A lock whose owner died is taken over, so a killed process does not block every later run. The caller removes the file."""
+    path = Path(path)
+    pid = os.getpid()
+    owner = json.dumps({"pid": pid, "started_at": process_started_at(pid)}).encode("utf-8")
+    for _ in range(2):
+        try:
+            handle = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        except FileExistsError:
+            if _lock_held(path, stale_after):
+                raise
+            path.unlink(missing_ok=True)
+            continue
+        with os.fdopen(handle, "wb") as stream:
+            stream.write(owner)
+        return
+    raise FileExistsError(f"Lock taken while replacing a stale one: {path}")
 
 
 def compute_file_sha256(file_path: Path) -> str:

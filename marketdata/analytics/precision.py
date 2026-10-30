@@ -31,7 +31,8 @@ def configured_comparison_bound(cells, evidence, cutoff, rows=(), settings=None,
                 or row.get('currency') not in {'REAL', 'BRL'}
                 or row.get('quality_status') != 'available'):
             return bound, reason, sources
-        factor = scales.get(row.get('scale'))
+        # use_analytical_scale (v17): the scale after the control rules, which is the source's print scale when a rule corrected it.
+        factor = scales.get((row.get('analytical_scale') or row.get('scale')) if policy.get('use_analytical_scale') else row.get('scale'))
         # A documental display-scale override must itself be dated and sourced;
         # quantum alone is not automatically a display unit.
         ev = evidence.get(origin, {})

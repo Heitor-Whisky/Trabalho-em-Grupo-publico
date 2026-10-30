@@ -4,6 +4,7 @@ import json
 import numpy as np
 import pandas as pd
 import polars as pl
+import pytest
 
 from marketdata.validation.research_gate import FAIL, OK, ALERT, documented, market_value_scale_breaks, run, scale_rows
 
@@ -28,13 +29,13 @@ def _base(rows=4):
         "firm_id": [1, 1, 2, 2][:rows], "signal_period_id": [8080, 8081, 8080, 8081][:rows]})
 
 
-def _delivery(tmp_path, base=None, dictionary=None, gretl_columns=None):
+def _delivery(tmp_path, base=None, dictionary=None, gretl_columns=None, **keys):
     folder = tmp_path / "base"
     folder.mkdir(exist_ok=True)
     b = _base() if base is None else base
     b = b.assign(roa_pct=100 * b.net_income / b.assets_average, ln_assets=np.log(b.assets)) if "roa_pct" not in b else b
     cfg = {"horizon_months": 3, "features": FEATURES, "minimum_presence": 0.95, "minimum_liquidity_coverage": 0.95, "maximum_statement_age_days": 184,
-           "gretl_export": {"columns": {"firm_id": "firm", "signal_period_id": "period", "roa_pct": "roa"}}}
+           "gretl_export": {"columns": {"firm_id": "firm", "signal_period_id": "period", "roa_pct": "roa"}}, **keys}
     (folder / "config_used.json").write_text(json.dumps(cfg), encoding="utf8")
     pl.from_pandas(b).write_parquet(folder / "base_principal.parquet")
     g = b[["firm_id", "signal_period_id", "roa_pct"]].rename(columns={"firm_id": "firm", "signal_period_id": "period", "roa_pct": "roa"})
@@ -155,3 +156,193 @@ def test_presence_below_the_main_level_only_in_the_flexible_rows(tmp_path):
     assert check(tmp_path / "ok", b)["presenca_abaixo_do_nivel_principal_fora_do_flexivel"] == 0
     bad = check(tmp_path / "falha", b.assign(liquidez_flexivel=[False, False, False, False]))
     assert bad["presenca_abaixo_do_nivel_principal_fora_do_flexivel"] == 1 and bad["situacao"] == FAIL and MAIN_PRESENCE == 0.95
+
+
+# v17: keys of quality_gate in the configuration, all off by default
+ROA_CHECKED = {"name": "roa_pct", "source": "roa_ttm", "transform": "percent", "dependencies": ["net_income", "assets_average"],
+               "checks": [{"operation": "ratio", "target": "roa_ttm", "numerator": "net_income", "denominator": "assets_average"}]}
+STRICT = {"quality_gate": {"strict_checks": True}}
+
+
+def _roa_base():
+    b = _base().assign(roa_ttm=lambda f: f.net_income / f.assets_average, ln_assets=lambda f: np.log(f.assets))
+    return b.assign(roa_pct=100 * b.roa_ttm, roa_pct_components_consistent=True)
+
+
+def _check_of(result, code):
+    return [c for c in result["checagens"]["base"] if c["checagem"] == code][0]
+
+
+def _folder(tmp_path, name):
+    (tmp_path / name).mkdir()
+    return tmp_path / name
+
+
+def test_the_new_checks_only_run_behind_their_keys(tmp_path):
+    """Without the keys the result has the same checks and the same details of the earlier versions, even over a base that breaks them."""
+    b = _roa_base()
+    b["net_income"] = b.net_income * 2  # roa_ttm no longer is its components
+    features = [ROA_CHECKED, {"name": "ln_me", "source": "nao_existe", "transform": "log_positive"}]
+    result = run(base=_delivery(tmp_path, base=b, features=features, quality_gate={"require": True}))
+    assert {"completos_recalculados", "winsor_admissivel", "excursao_quantidade", "capitalizacao_referencia"}.isdisjoint(_situations(result))
+    check = _check_of(result, "indicadores_recalculados")
+    assert check["situacao"] == OK and set(check) == {"checagem", "situacao", "descricao", "divergencias"}
+    assert set(_check_of(result, "disponibilidade_regressoras")) == {"checagem", "situacao", "descricao", "linhas_por_regressora"}
+
+
+def test_recomputed_indicators_reapply_the_checks_and_stop_skipping_columns(tmp_path):
+    good = run(base=_delivery(_folder(tmp_path, "boa"), base=_roa_base(), features=[ROA_CHECKED], **STRICT))
+    assert _situations(good)["indicadores_recalculados"] == OK
+    b = _roa_base()
+    b.loc[1, "net_income"] = 50.0  # the numerator is no longer the one behind roa_ttm, and the row says it is consistent
+    bad = _check_of(run(base=_delivery(_folder(tmp_path, "quebra"), base=b, features=[ROA_CHECKED], **STRICT)), "indicadores_recalculados")
+    assert bad["situacao"] == FAIL and bad["divergencias"]["roa_pct"]["falha_de_componentes_marcada_consistente"] == 1
+    b.loc[1, "roa_pct_components_consistent"] = False  # the preparation marked it: nothing wrong
+    marked = run(base=_delivery(_folder(tmp_path, "marcada"), base=b, features=[ROA_CHECKED], **STRICT))
+    assert _situations(marked)["indicadores_recalculados"] == OK
+    missing = [{**ROA_CHECKED, "dependencies": ["net_income", "coluna_fora"]}, {"name": "ln_me", "source": "market_value", "transform": "log_positive"}]
+    result = _check_of(run(base=_delivery(_folder(tmp_path, "faltam"), base=_roa_base(), features=missing, **STRICT)), "indicadores_recalculados")
+    assert result["situacao"] == ALERT and result["nao_verificadas"] == {"roa_pct": ["coluna_fora"], "ln_me": ["ln_me", "market_value"]}
+
+
+def test_a_required_dependency_not_finite_and_an_inconsistent_flag_are_caught(tmp_path):
+    b = _roa_base().assign(periodo_irregular=[False, True, False, False])
+    b["assets_average_2"] = b.assets_average
+    b.loc[2, "assets_average_2"] = np.nan
+    feature = {**ROA_CHECKED, "dependencies": ["assets_average_2"], "inconsistent_flags": ["periodo_irregular"]}
+    check = _check_of(run(base=_delivery(tmp_path, base=b, features=[feature], **STRICT)), "indicadores_recalculados")
+    assert check["situacao"] == FAIL and check["divergencias"]["roa_pct"] == {"marca_de_inconsistencia_marcada_consistente": 1, "dependencia_nao_finita": 1}
+
+
+def test_the_ttm_bridge_rule_is_reapplied_from_its_operands(tmp_path):
+    rule = {"operation": "ttm_bridge", "target": "ttm", "current": "ytd", "annual": "fy", "comparative": "ytd_prior", "assets": "assets_average", "tolerance": 0.05}
+    feature = {"name": "roa_pct", "source": "roa_ttm", "transform": "percent", "checks": [rule]}
+    b = _roa_base().assign(ttm=[40., 42., 40., 40.], ytd=[10., 12., 10., 10.], fy=[40., 40., np.nan, 40.], ytd_prior=[10., 10., 10., 10.])
+    b.loc[1, "ttm"] = 90.0
+    bad = _check_of(run(base=_delivery(_folder(tmp_path, "a"), base=b, features=[feature], **STRICT)), "indicadores_recalculados")
+    assert bad["divergencias"]["roa_pct"]["falha_de_componentes_marcada_consistente"] == 1  # row 2 has no annual operand: no divergence
+    assert _situations(run(base=_delivery(_folder(tmp_path, "b"), base=b.assign(roa_pct_components_consistent=[True, False, True, True]), features=[feature], **STRICT)))["indicadores_recalculados"] == OK
+    without = _check_of(run(base=_delivery(_folder(tmp_path, "c"), base=b.drop(columns="fy"), features=[feature], **STRICT)), "indicadores_recalculados")
+    assert without["situacao"] == ALERT and without["nao_verificadas"] == {"roa_pct": ["fy"]}
+
+
+def test_availability_covers_the_regressors_without_a_winsorized_copy(tmp_path):
+    from marketdata.validation.research_gate import availability_beta_and_bounds
+    base = pd.DataFrame({"signal_date": ["2020-06-30"] * 3, "ln_me": [1.0, 2.0, np.nan], "ln_me_available_from": ["2020-06-30", "2020-07-02", "2020-07-02"],
+                         "complete_mercado": [True, True, False]})
+    cfg = {"features": [{"name": "ln_me", "source": "market_value"}], "feature_sets": {"mercado": ["ln_me"]}}
+    situation = lambda b, c: [x for x in availability_beta_and_bounds(tmp_path, b, c) if x["checagem"] == "disponibilidade_regressoras"][0]
+    assert situation(base, cfg)["situacao"] == OK  # the rule of v15.5 needs the winsorized copy
+    hit = situation(base, {**cfg, **STRICT})
+    assert hit["situacao"] == FAIL and hit["linhas_por_regressora"] == {"ln_me": 1} and hit["sem_copia_winsorizada"] == ["ln_me"]
+    assert situation(base.assign(complete_mercado=[True, False, False]), {**cfg, **STRICT})["situacao"] == OK  # known late, but out of the set that uses it
+
+
+def _sets_base():
+    b = _roa_base().assign(roa_pct_known_at_signal=True, roa_pct_mixed_scope=False, ln_assets_known_at_signal=True, ln_assets_components_consistent=True,
+                           ln_assets_mixed_scope=False, complete_basico=True, roa_pct_admissible=True)
+    return b.assign(roa_pct_winsor=b.roa_pct, roa_pct_winsor_w25=b.roa_pct, return_future_pct_winsor=b.return_future_pct)
+
+
+SETS = dict(feature_sets={"basico": ["roa_pct", "ln_assets"]}, exclude_mixed_scope_features=True, winsorization_alternatives=[{"label": "w25"}],
+            winsorization={"columns": ["return_future_pct", "roa_pct"], "na_inadmissible": True}, **STRICT)
+
+
+def test_complete_sets_are_recomputed_against_the_column(tmp_path):
+    good = _check_of(run(base=_delivery(_folder(tmp_path, "boa"), base=_sets_base(), **SETS)), "completos_recalculados")
+    assert good["situacao"] == OK
+    bad = _sets_base()
+    bad.loc[1, "roa_pct_known_at_signal"] = False  # not known and still in the set
+    wrong = _check_of(run(base=_delivery(_folder(tmp_path, "quebra"), base=bad, **SETS)), "completos_recalculados")
+    assert wrong["situacao"] == FAIL and wrong["divergencias"] == {"basico": 1}
+    absent = _check_of(run(base=_delivery(_folder(tmp_path, "falta"), base=_sets_base().drop(columns="ln_assets_mixed_scope"), **SETS)), "completos_recalculados")
+    assert absent["situacao"] == ALERT and absent["nao_verificadas"] == {"basico": ["ln_assets_mixed_scope"]}
+
+
+def test_a_winsorized_copy_is_null_exactly_where_the_value_is_not_admissible(tmp_path):
+    assert _situations(run(base=_delivery(_folder(tmp_path, "boa"), base=_sets_base(), **SETS)))["winsor_admissivel"] == OK
+    b = _sets_base()
+    b.loc[0, "roa_pct_winsor"] = np.nan  # admissible and null
+    b.loc[1, "roa_pct_admissible"] = False  # not admissible and with a value
+    b.loc[1, "roa_pct_winsor_w25"] = np.nan
+    b.loc[2, "return_future_pct_winsor"] = np.nan  # finite return without a copy
+    check = _check_of(run(base=_delivery(_folder(tmp_path, "quebra"), base=b, **SETS)), "winsor_admissivel")
+    assert check["situacao"] == FAIL and check["presente_sem_ser_admissivel"] == {"roa_pct_winsor": 1}
+    assert check["nulo_com_valor_admissivel"] == {"roa_pct_winsor": 1, "return_future_pct_winsor": 1}
+
+
+def _series(market_values, returns, company="A", start="2020-03-31"):
+    days = pd.date_range(start, periods=len(market_values), freq="QE")
+    return pd.DataFrame({"company_id": company, "estimation_id": [f"{company}|{d.date()}" for d in days], "formation_date": days,
+                         "market_value": market_values, "return_future_pct": returns})
+
+
+def test_quantity_excursion_goes_and_comes_back_outside_the_powers_of_ten():
+    from marketdata.validation.research_gate import market_value_scale_breaks, quantity_excursions
+    # 11 times for two formations (Altona), with the market value following a return of 10% a window
+    b = _series([100., 110., 121. * 11, 133.1 * 11, 146.41, 161.05], [10.0] * 6)
+    assert market_value_scale_breaks(b).height == 0  # the rule of 10^k does not see it
+    rows = quantity_excursions(b)
+    assert rows.select("first_formation", "last_formation", "formations").rows() == [(pd.Timestamp("2020-09-30").date(), pd.Timestamp("2020-12-31").date(), 2)]
+    assert rows["factor"].item() == pytest.approx(11) and rows["linhas"].item() == "A|2020-09-30;A|2020-12-31"
+
+
+def test_quantity_excursion_needs_the_way_back_the_size_and_neighbor_formations():
+    from marketdata.validation.research_gate import quantity_excursions
+    assert quantity_excursions(_series([100., 200., 200., 200.], [0.0] * 4)).height == 0  # a capital increase: it stays there
+    assert quantity_excursions(_series([100., 150., 100., 100.], [0.0] * 4)).height == 0  # 1.5 times is below the limit
+    assert quantity_excursions(_series([100., 170., 100., 100.], [0.0] * 4)).height == 1
+    assert quantity_excursions(_series([100., 170., 125., 125.], [0.0] * 4)).height == 0  # back only to 25%
+    assert quantity_excursions(_series([100., 170., 170., 100.], [0.0] * 4), formations=1).height == 0  # too long
+    assert quantity_excursions(_series([100., 170., 100.], [70.0, -41.18, 0.0])).height == 0  # the return explains it
+    gap = _series([100., 170., 100.], [0.0] * 3)
+    gap.loc[2, "formation_date"] = pd.Timestamp("2021-06-30")
+    assert quantity_excursions(gap).height == 0  # not 3 months apart: no comparison
+
+
+def test_quantity_excursion_with_a_capital_event_is_kept_apart_and_reads_a_quantity_column():
+    from marketdata.validation.research_gate import excursion_check, quantity_excursions
+    b = _series([100., 170., 100., 100.], [0.0] * 4).assign(evento_societario=[None, "cisao", None, None])
+    check, table = excursion_check(b, True)
+    assert check["situacao"] == OK and check["excursoes"] == 0 and check["com_evento"] == 1 and table["com_evento"].item()
+    q = b.assign(acoes=[10., 20., 10., 10.], market_value=[100.] * 4)
+    assert quantity_excursions(q, column="acoes", events=()).height == 1 and quantity_excursions(q, events=()).height == 0
+    check, table = excursion_check(q, {"column": "sem_coluna"})
+    assert table is None and check["situacao"] == ALERT and check["executada"] is False and check["colunas_ausentes"] == ["sem_coluna"]
+
+
+def _long_base():
+    days = pd.date_range("2020-03-31", periods=5, freq="QE")
+    return pd.DataFrame({"company_id": "A", "signal_period": [f"{d.year}Q{d.quarter}" for d in days], "reference_date": [str((d - pd.offsets.QuarterEnd(1)).date()) for d in days],
+                         "signal_date": days, "formation_date": days, "entry_date": days + pd.Timedelta(days=1), "target_date": days + pd.offsets.QuarterEnd(1),
+                         "exit_date": days + pd.offsets.QuarterEnd(1), "ticker": "AAA3", "presence": 1.0, "coverage_fraction": 1.0, "statement_age_days": 90,
+                         "net_income": 10.0, "assets": 100.0, "assets_average": 95.0, "return_future_pct": 0.0, "return_cross_check": "concordante",
+                         "firm_id": 1, "signal_period_id": range(8080, 8085), "market_value": [100., 100., 170., 100., 100.], "estimation_id": [f"A|{i}" for i in range(5)]})
+
+
+def test_scale_checks_through_the_gate_report_a_check_that_did_not_run(tmp_path):
+    gate = {"quality_gate": {"quantity_excursion": True, "reference_capitalization": "mktcap_ref"}}
+    result = run(base=_delivery(_folder(tmp_path, "sem"), base=_long_base(), **gate), output=tmp_path / "saida")
+    excursion, reference = _check_of(result, "excursao_quantidade"), _check_of(result, "capitalizacao_referencia")
+    assert excursion["situacao"] == ALERT and excursion["excursoes"] == 1 and excursion["linhas"] == 1
+    assert reference["situacao"] == ALERT and reference["executada"] is False and reference["colunas_ausentes"] == ["mktcap_ref"]
+    assert (tmp_path / "saida" / "base_excursao_quantidade.parquet").exists() and "capitalizacao_referencia" in result["alertas"]
+    assert not (tmp_path / "saida" / "base_capitalizacao_referencia.parquet").exists()
+    near = _long_base().assign(mktcap_ref=[110., 90., 100., 150., np.nan])
+    check = _check_of(run(base=_delivery(_folder(tmp_path, "perto"), base=near, **gate)), "capitalizacao_referencia")
+    assert check["situacao"] == OK and check["executada"] and (check["comparadas"], check["sem_referencia"], check["divergentes"]) == (4, 1, 0)
+    far = _long_base().assign(mktcap_ref=[110., 90., 40., 150., 300.])
+    result = run(base=_delivery(_folder(tmp_path, "longe"), base=far, **gate), output=tmp_path / "saida2")
+    check = _check_of(result, "capitalizacao_referencia")
+    assert check["situacao"] == ALERT and check["divergentes"] == 2 and check["empresas"] == 1  # 170 / 40 and 100 / 300
+    rows = pl.read_parquet(tmp_path / "saida2" / "base_capitalizacao_referencia.parquet")
+    assert rows["estimation_id"].to_list() == ["A|2", "A|4"] and rows["ln_razao"][0] == pytest.approx(np.log(4.25))
+    empty = _check_of(run(base=_delivery(_folder(tmp_path, "vazia"), base=_long_base().assign(mktcap_ref=np.nan), **gate)), "capitalizacao_referencia")
+    assert empty["situacao"] == ALERT and empty["executada"] is False and empty["sem_referencia"] == 5
+
+
+def test_recompute_feature_knows_log_ratio():
+    from marketdata.validation.research_gate import recompute_feature
+    frame = pd.DataFrame({"pl": [50.0, -5.0, 50.0], "me": [200.0, 200.0, 0.0]})
+    out = recompute_feature(frame, {"source": "pl", "denominator": "me", "transform": "log_ratio"})
+    assert out[0] == pytest.approx(np.log(0.25)) and out[1:].isna().all()

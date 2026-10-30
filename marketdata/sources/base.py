@@ -11,6 +11,8 @@ import tempfile
 import time
 import httpx
 from marketdata.utils.files import (
+    HISTORY_FOLDER,
+    REJECTED_FOLDER,
     atomic_write_bytes,
     compute_file_sha256,
     verify_zip_file,
@@ -71,7 +73,8 @@ class BaseDownloader:
         )
         cached_validation = content_validator(destination) if valid and content_validator else None
         if cached_validation:
-            valid = cached_validation['status'] == 'valid'
+            # Same rule as the local readers: a usable package with issues stays in use, flagged 'partial'.
+            valid = cached_validation['usable']
         if (
             valid
             and metadata.get("sha256")
@@ -142,14 +145,16 @@ class BaseDownloader:
                                 raise ValueError("Unexpected CSV content")
                         if content_validator:
                             content_validation = content_validator(temporary)
-                            if content_validation['status'] != 'valid':
+                            if not content_validation['usable']:
                                 raise ValueError('CVM content rejected: ' + '; '.join(content_validation['issues']))
+                            if content_validation['status'] != 'valid' and valid and cached_validation and cached_validation['status'] == 'valid':
+                                raise ValueError('CVM partial package does not replace a valid cache: ' + '; '.join(content_validation['issues']))
                         new_hash = compute_file_sha256(temporary)
                         if valid:
                             old_hash = compute_file_sha256(destination)
                             archive = (
                                 destination.parent
-                                / "history"
+                                / HISTORY_FOLDER
                                 / old_hash
                                 / destination.name
                             )
@@ -186,7 +191,7 @@ class BaseDownloader:
                 error = str(exc)
                 if content_validator and temporary and temporary.exists():
                     # Preserve a rejected response, never publish it over a valid cache.
-                    rejected = destination.parent / 'rejected' / compute_file_sha256(temporary) / destination.name
+                    rejected = destination.parent / REJECTED_FOLDER / compute_file_sha256(temporary) / destination.name
                     rejected.parent.mkdir(parents=True, exist_ok=True)
                     if not rejected.exists():shutil.copy2(temporary, rejected)
                     atomic_write_bytes(rejected.with_suffix('.validation.json'),json.dumps({

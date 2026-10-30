@@ -17,6 +17,7 @@ import polars as pl
 
 from marketdata.api import MarketData
 from marketdata.utils.duckdb_results import to_polars
+from marketdata.utils.files import find_source_files
 
 
 def boolean(value):
@@ -439,7 +440,7 @@ class ReferenceService:
         years = list(range(int(start[:4]), int(end[:4]) + 1))
         available = {"B3": [y for y in years if (raw / "b3" / "cotahist" / f"COTAHIST_A{y}.ZIP").is_file()]}
         for doc in ("itr", "dfp"):
-            available[doc.upper()] = [y for y in years if any((raw / "cvm" / doc).rglob(f"{doc}_cia_aberta_{y}.zip"))]
+            available[doc.upper()] = [y for y in years if find_source_files(raw / "cvm" / doc, f"{doc}_cia_aberta_{y}.zip")]
         for record in reference.get('local_raw_files', []):
             path = Path(record['path'])
             if not path.is_file():
@@ -536,7 +537,7 @@ class ReferenceService:
             for doc in ("itr", "dfp"):
                 if document_types is not None and doc.upper() not in document_types:
                     continue
-                paths = sorted((raw / "cvm" / doc).rglob(f"{doc}_cia_aberta_{year}.zip"))
+                paths = find_source_files(raw / "cvm" / doc, f"{doc}_cia_aberta_{year}.zip")
                 for record in reference.get('local_raw_files', []):
                     p = Path(record['path'])
                     if p.name.lower() == f'{doc}_cia_aberta_{year}.zip':

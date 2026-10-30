@@ -15,6 +15,10 @@ SOFT_REASONS = {'missing_or_restricted_component', 'account_period_not_available
 HARD_DECISIONS = {'operand_period_restated', 'scoped_documentary_issue',
                   'scoped_issue_cannot_be_bypassed_by_alternative_route',
                   'restricted_overlapping_context', 'reported_period_reconciliation_conflict'}
+HARD_STATUSES = {'incompatible_comparative_accounting_basis', 'conflict'}
+# v17 settings key basis_status_evidence ({'version': ...}): the statuses AccountingBasis really writes for a conflict. It writes neither of the
+# literals above as a status, so a conflict nested in a route did not count as hard evidence.
+BASIS_HARD_STATUSES = {'conflicting_overlapping_periods', 'incompatible_dimensions'}
 
 
 def quarter_ends(end, fiscal_calendar=None):
@@ -30,7 +34,7 @@ def quarter_ends(end, fiscal_calendar=None):
             for i in range(q - 3, q + 1)]
 
 
-def _hard_evidence(value, start, end):
+def _hard_evidence(value, start, end, statuses=HARD_STATUSES):
     """Inspect active/alternative conflicts, never their unrelated prose."""
     if isinstance(value, dict):
         decision = value.get('continuity_not_applied')
@@ -39,10 +43,24 @@ def _hard_evidence(value, start, end):
             if not revisions or any(r['period'][0] <= end and r['period'][1] >= start for r in revisions):return True
         elif decision in HARD_DECISIONS:
             return True
-        if value.get('status') in {'incompatible_comparative_accounting_basis', 'conflict'}:
+        if value.get('status') in statuses:
             return True
-        return any(_hard_evidence(v, start, end) for v in value.values())
-    return isinstance(value, list) and any(_hard_evidence(v, start, end) for v in value)
+        return any(_hard_evidence(v, start, end, statuses) for v in value.values())
+    return isinstance(value, list) and any(_hard_evidence(v, start, end, statuses) for v in value)
+
+
+def _dfc_methods_differ(parts, guard):
+    """v17 settings key dfc_method_guard: quarters of a scope excluded from the DFC method invariance, read from both DFC methods.
+
+    The parts carry no statement, so ``guard`` brings it: ``exclude`` is the list of method_invariant_cash_flow_totals (company_id,
+    consolidated) and ``origin_methods`` maps the canonical_id of the DFC rows of those scopes to DFC_MI or DFC_MD. Another flow has no origin
+    in the map. Only the scope of the parts counts: Energisa's sums are consolidated, its excluded scope is the individual one.
+    """
+    excluded = {(e['company_id'], e['consolidated']) for e in guard['exclude']}
+    if not any((p.get('company_id'), p.get('consolidated')) in excluded for p in parts):
+        return False
+    methods = guard['origin_methods']
+    return len({methods[o] for p in parts for o in p.get('canonical_components') or [] if o in methods}) > 1
 
 
 def _missing_scope_validator(calculation, reason):
@@ -66,6 +84,13 @@ def validate_accepted_settings(settings):
     rules = settings['flows']
     if any(r.get('kind') != 'additive_flow' or r['quarter'] == r['ttm'] for r in rules):
         raise ValueError('Accepted-quarter recipes require explicitly declared additive flows')
+    for name in ('dfc_method_guard', 'basis_status_evidence'):
+        if name in settings and (not isinstance(settings[name], dict) or not settings[name].get('version')):
+            raise ValueError(name + ' requires a version')
+    guard = settings.get('dfc_method_guard')
+    if guard and (not isinstance(guard.get('exclude'), list) or not isinstance(guard.get('origin_methods'), dict)
+                  or set(guard['origin_methods'].values()) - {'DFC_MI', 'DFC_MD'}):
+        raise ValueError('dfc_method_guard requires exclude and origin_methods (canonical_id to DFC_MI or DFC_MD)')
     return rules
 
 
@@ -114,6 +139,8 @@ def accept_key(company, end, group, part, settings):
         units = {p.get('unit') for p in parts}
         if len(units) != 1 or None in units or (target.get('unit') is not None and target['unit'] not in units):
             blockers.append('accepted_quarters_dimension_mismatch:unit')
+        if settings.get('dfc_method_guard') and _dfc_methods_differ(parts, settings['dfc_method_guard']):
+            blockers.append('accepted_quarters_dfc_methods_differ_in_excluded_scope')
         cutoff = target.get('knowledge_date')
         if not cutoff or any(not p.get('knowledge_date') or p['knowledge_date'] > cutoff for p in parts):
             blockers.append('accepted_quarter_not_available_at_final_cutoff')
@@ -128,7 +155,8 @@ def accept_key(company, end, group, part, settings):
         if rule['quarter'] == 'dda_estimated_quarter':
             hard_reasons -= {'estimated_DDA_no_valid_period_candidate'}
             hard_reasons = {r for r in hard_reasons if not r.startswith('mapping_or_source_unavailable:')}
-        if target['value'] is None and (hard_reasons or _hard_evidence(original_calc, start, end)):
+        statuses = HARD_STATUSES | BASIS_HARD_STATUSES if settings.get('basis_status_evidence') else HARD_STATUSES
+        if target['value'] is None and (hard_reasons or _hard_evidence(original_calc, start, end, statuses)):
             blockers.append('existing_ttm_scope_or_conflict_requires_resolution')
         alerts = []
         if complete:

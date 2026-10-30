@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import List, Optional, Set
 import polars as pl
 
-from marketdata.utils.files import compute_file_sha256, atomic_write_parquet
+from marketdata.utils.files import compute_file_sha256, atomic_write_parquet, find_source_files
 from marketdata.config import AppConfig, load_config
 from marketdata.sources.b3.cotahist import CotahistParser
 from marketdata.sources.cvm.parser_cad import CadastralParser
@@ -51,7 +51,7 @@ class BronzePipeline:
         bronze_dir.mkdir(parents=True, exist_ok=True)
 
         outputs = []
-        for raw_file in sorted(raw_dir.rglob("fca_cia_aberta_*.zip")):
+        for raw_file in find_source_files(raw_dir, "fca_cia_aberta_*.zip"):
             out_file = (
                 bronze_dir
                 / f"{raw_file.stem}_{compute_file_sha256(raw_file)[:16]}.parquet"
@@ -71,8 +71,8 @@ class BronzePipeline:
 
         outputs = []
         # Process DFP
-        for raw_file in sorted(
-            (self.config.storage.raw_dir / "cvm" / "dfp").rglob("dfp_cia_aberta_*.zip")
+        for raw_file in find_source_files(
+            self.config.storage.raw_dir / "cvm" / "dfp", "dfp_cia_aberta_*.zip"
         ):
             out_file = (
                 bronze_dir
@@ -85,8 +85,8 @@ class BronzePipeline:
                 logger.info("Saved bronze DFP to %s (%d rows)", out_file, len(df))
 
         # Process ITR
-        for raw_file in sorted(
-            (self.config.storage.raw_dir / "cvm" / "itr").rglob("itr_cia_aberta_*.zip")
+        for raw_file in find_source_files(
+            self.config.storage.raw_dir / "cvm" / "itr", "itr_cia_aberta_*.zip"
         ):
             out_file = (
                 bronze_dir
@@ -110,7 +110,7 @@ class BronzePipeline:
             self.config.storage.raw_dir / "cvm" / "dfp",
             self.config.storage.raw_dir / "cvm" / "itr",
         ]:
-            for raw_file in sorted(raw_dir.rglob("*.zip")):
+            for raw_file in find_source_files(raw_dir, "*.zip"):
                 out_file = (
                     bronze_dir
                     / f"shares_{raw_file.stem}_{compute_file_sha256(raw_file)[:16]}.parquet"
@@ -136,7 +136,7 @@ class BronzePipeline:
         bronze_dir.mkdir(parents=True, exist_ok=True)
 
         outputs = []
-        for raw_file in sorted(raw_dir.rglob("COTAHIST_*.ZIP")):
+        for raw_file in find_source_files(raw_dir, "COTAHIST_*.ZIP"):
             out_file = (
                 bronze_dir
                 / f"{raw_file.stem}_{compute_file_sha256(raw_file)[:16]}.parquet"
