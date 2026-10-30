@@ -60,6 +60,14 @@
     "orientacao": "Sem quatro trimestres completos, permanecem as rotas anuais e acumuladas existentes e suas restrições. Lacunas de parcelas não são preenchidas. A lista completa de alertas e datas está no analítico longo."
   },
   {
+    "assunto": "Ticker",
+    "orientacao": "A coluna ticker está vazia em 7.653 das 19.229 linhas, inclusive em todas depois de 30/09/2025: o release só carrega a coluna adiante. Filtre por company_id. A base de pesquisa não é afetada."
+  },
+  {
+    "assunto": "IGB em 2011",
+    "orientacao": "Na IGB, o TTM das referências de 03, 06 e 09/2011 mistura escalas: os ITR foram corrigidos e a DFP 2010 não. Não use essas células. A companhia só entra na base de pesquisa a partir de 2013."
+  },
+  {
     "assunto": "Retornos",
     "orientacao": "Retornos futuros de 3, 6 e 12 meses usam Adjusted Close Yahoo. Datas, preços e alertas estão na mesma linha. Não representam auditoria integral dos ajustes nem garantia de execução."
   },

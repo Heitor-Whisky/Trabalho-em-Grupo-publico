@@ -1,11 +1,8 @@
 # Pendências e decisões abertas
 
-**Base congelada na v17 (30/10/2026).** Daqui em diante a base só muda com erro novo comprovado. Os itens abaixo ficam como registro e limitação, não como trabalho a fazer antes da defesa.
+**Base congelada na v17 (30/10/2026).** A v17 é a âncora da pesquisa e só muda com erro novo comprovado. Não haverá entrega do trabalho: a evolução do programa segue [PLANO_INSTRUMENTO.md](PLANO_INSTRUMENTO.md).
 
-Lista vigente do que falta depois da v16.2, entregue em 30/10/2026 (painel contábil v16.2, com mais 7 entradas de equivalência
-individual estendidas aos fluxos e a entrada nova da Raia Drogasil 1T16; formação, base e estimação refeitas). Cada item sai daqui
-quando é resolvido; o registro do que foi feito fica nos commits e nos LEIA_ME das entregas. A entrega vigente é a
-[v16.2](../../ENTREGA_FINAL/ATUAL/LEIA_ME.md).
+Lista do que ficou depois da v17, a entrega vigente ([LEIA_ME](../../ENTREGA_FINAL/ATUAL/LEIA_ME.md)). Cada item sai daqui quando é resolvido; o registro do que foi feito fica nos commits e nos LEIA_ME das entregas.
 
 **A próxima entrega é a v17**, aprovada em 30/10/2026: uma entrega única que consolida a
 [revisão geral](../../data/audits/revisao_geral_v16_2_20261030/LEIA_ME.md) e a auditoria independente da v16.2, e depois congela a
@@ -17,6 +14,7 @@ base. O plano está em [PLANO_V17.md](PLANO_V17.md).
 - **TIET 2017.** Betas nulos de 2017-06-30 a 2017-12-31. A chave que os recupera muda 225 betas em 20 companhias e fica desligada.
 - **Rótulos `concordante`.** Os 119 herdados não foram refeitos. Nenhum valor depende deles.
 - **Direitos: cerca de 30 janelas E10 "manter".** Sem prova de suspensão: ficam como estão.
+- **`ticker` do painel.** Nulo em 7.653 de 19.229 linhas, inclusive todas as 896 depois de 2025-09-30, desde a v12: o release só carrega a coluna adiante, e quem a escrevia não existe mais. Onde há valor, ele diverge do ticker da formação em 1.957 de 8.668 linhas. Consulte por `company_id`. A base não é afetada, porque usa `provider_symbol`.
 - **Teste instável da Fase 1.** Falhou uma vez (1.468 de 1.469), sem o nome registrado. Não foi identificado e não se repetiu nas suítes completas seguintes. A única falha parecida depois foi de teste novo, por tolerância de 1e-12 em coeficientes que variam 1e-11 entre execuções, e foi corrigida.
 - **Errata do LEIA_ME selado da v16.2:** o texto da Locamerica fala em outro mecanismo. O certo são os operandos `FY_prior` e `YTD_prior`, nas janelas ÚLTIMO, como consta na seção 4 deste arquivo. O arquivo selado não foi editado.
 
@@ -230,15 +228,14 @@ Executados na v16 (29/10/2026), cada um atrás de chave nova ou como dado curado
 - BrasilAgro em 03/2023: retirada na revisão (a data do motor está certa);
 - data do ITR da Eletropar: fica como está, pela regra de não deslocar datas.
 
+**Fechados na v17 (conferidos na base v17 em 30/10/2026):**
+- **Locamerica 2T17, 3T17 e 1T18 (formações de 30/09/2017, 31/12/2017 e 30/06/2018):** o FCO TTM voltou nas três linhas, que estão no ampliado e no mercado. O gargalo
+  era o `FY_prior` da DFP 2016 (65995) no 2T17 e no 3T17 e o `YTD_prior` do ITR 1T17 (64636), janelas ÚLTIMO só individuais, e a versão 1 do 1T18 (73882). **Errata:** a v16.2
+  registrou "outro mecanismo" aqui e no LEIA_ME da base, e as entradas dela miraram janelas PENÚLTIMO de outros documentos.
+- **Raia Drogasil 2012 e Mater Dei 2022:** entraram com a leitura do documento, com alerta de comparabilidade (a Raia absorveu a Drogasil em 2011). A Raia ganhou 3 linhas em 2012, e a Mater
+  Dei ganhou a linha de 2022-06.
+
 **Abertos:**
-- **Locamerica 2T17, 3T17 e 1T18 (formações de 30/09/2017, 31/12/2017 e 30/06/2018):** o FCO TTM segue NA, e as linhas ficam fora do
-  ampliado e do mercado. **Errata do que a v16.2 registrou aqui e no LEIA_ME da base ("outro mecanismo"):** o gargalo é o `FY_prior` da
-  DFP 2016 (65995) no 2T17 e no 3T17 e o `YTD_prior` do ITR 1T17 (64636), janelas ÚLTIMO só individuais. As entradas da v16.2 miraram
-  janelas PENÚLTIMO de outros documentos. No 1T18, a entrada existente está na versão 2 (77086), e a observação fixa a versão 1
-  (73882). Numa simulação, entradas nas janelas certas recuperam os três valores. Tratado na curadoria da v17.
-- **Raia Drogasil 2012 e Mater Dei 2021-12 e 2022-06 (fora do básico):** reabertos para a v17. O NA foi justificado pelo critério
-  antigo (acumulado corrente igual nos dois escopos), que a v16.2 abandonou para o critério do ano comparativo só individual. Voltam
-  só se a leitura do documento sustentar, com alerta de comparabilidade (a Raia absorveu a Drogasil em 2011).
 - Formação reproduzível byte a byte (opcional). As regressões da formação variam no último dígito entre rodadas: até 1e-12, com o
   mesmo código, por causa da ordem de soma. Fixar a ordem permitiria selar a formação pelo sha256. A medição está em
   `data/audits/higiene_formacao_v16_20261028/`.

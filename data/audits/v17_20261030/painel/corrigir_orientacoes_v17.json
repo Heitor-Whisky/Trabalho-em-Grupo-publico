@@ -3,5 +3,15 @@
   "assunto": "Fontes e reprodução",
   "antes": "manifest.json (arquivos, hashes, configuração e código), orientacoes.json e exportacao_documentada.json acompanham esta entrega; a política de escopo, a rodada e o comparador estão em data/audits/v16_2_20261030. CLI e interface usam o mesmo serviço.",
   "depois": "manifest.json (arquivos, hashes, configuração e código), orientacoes.json e exportacao_documentada.json acompanham esta entrega; a política de escopo, a rodada e o comparador estão em data/audits/v17_20261030. CLI e interface usam o mesmo serviço."
+ },
+ {
+  "assunto": "Ticker",
+  "antes": null,
+  "depois": "A coluna ticker está vazia em 7.653 das 19.229 linhas, inclusive em todas depois de 30/09/2025: o release só carrega a coluna adiante. Filtre por company_id. A base de pesquisa não é afetada."
+ },
+ {
+  "assunto": "IGB em 2011",
+  "antes": null,
+  "depois": "Na IGB, o TTM das referências de 03, 06 e 09/2011 mistura escalas: os ITR foram corrigidos e a DFP 2010 não. Não use essas células. A companhia só entra na base de pesquisa a partir de 2013."
  }
 ]
