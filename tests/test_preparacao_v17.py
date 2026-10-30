@@ -246,3 +246,61 @@ def test_keys_through_execute_change_only_the_new_columns_and_the_marked_values(
     situations = {c["checagem"]: c["situacao"] for c in qualidade["checagens"]["base"]}
     assert (situations["completos_recalculados"], situations["winsor_admissivel"], situations["indicadores_recalculados"]) == ("ok", "ok", "ok")
     assert not set(pl.read_parquet_schema(formation / "base_v17_sem" / "base_principal.parquet")) & {"formation_known_date", "revenue_growth_start_reviewed", "receita_exercicio_anterior"}
+
+
+def _correction_frames():
+    import pandas as pd
+
+    panel = pd.DataFrame({"company_id": ["A", "A"], "reference_date": ["2025-03-31", "2025-06-30"], "cfo_ttm": [10.0, 20.0]})
+    meta = pd.DataFrame({"company_id": ["A"], "reference_date": ["2025-03-31"], "variable": ["cfo_ttm"], "value": [10.0], "reasons": [["x"]]})
+    return panel, meta
+
+
+def test_a_documented_value_replaces_the_panel_and_the_lineage_with_its_reason():
+    import pandas as pd
+
+    from marketdata.services.estimation_preparation import apply_value_corrections
+
+    panel, meta = _correction_frames()
+    c = pd.DataFrame({"company_id": ["A"], "reference_date": ["2025-03-31"], "variable": ["cfo_ttm"], "action": ["documented_value"],
+                      "reason": ["ponte"], "evidence": ["ITR 1T25"], "new_value": ["7.5"]})
+    p, m = apply_value_corrections(panel, meta, c)
+    assert p.cfo_ttm.tolist() == [7.5, 20.0] and p.value_corrections.iloc[0] == "cfo_ttm:ponte" and pd.isna(p.value_corrections.iloc[1])
+    assert m.value.tolist() == [7.5] and m.reasons.iloc[0] == ["x", "correcao_documental_valor:ponte"]
+
+
+def test_a_documented_value_without_a_number_is_refused():
+    import pandas as pd
+    import pytest
+
+    from marketdata.services.estimation_preparation import apply_value_corrections
+
+    panel, meta = _correction_frames()
+    base = {"company_id": ["A"], "reference_date": ["2025-03-31"], "variable": ["cfo_ttm"], "action": ["documented_value"], "reason": ["r"], "evidence": ["e"]}
+    with pytest.raises(ValueError, match="new_value"):
+        apply_value_corrections(panel, meta, pd.DataFrame(base))
+    with pytest.raises(ValueError, match="new_value"):
+        apply_value_corrections(panel, meta, pd.DataFrame(base | {"new_value": [None]}))
+
+
+def test_an_unknown_correction_action_is_still_refused():
+    import pandas as pd
+    import pytest
+
+    from marketdata.services.estimation_preparation import apply_value_corrections
+
+    panel, meta = _correction_frames()
+    c = pd.DataFrame({"company_id": ["A"], "reference_date": ["2025-03-31"], "variable": ["cfo_ttm"], "action": ["impute"], "reason": ["r"], "evidence": ["e"]})
+    with pytest.raises(ValueError, match="sem imputação"):
+        apply_value_corrections(panel, meta, c)
+
+
+def test_a_na_correction_keeps_its_lineage_label():
+    import pandas as pd
+
+    from marketdata.services.estimation_preparation import apply_value_corrections
+
+    panel, meta = _correction_frames()
+    c = pd.DataFrame({"company_id": ["A"], "reference_date": ["2025-03-31"], "variable": ["cfo_ttm"], "action": ["na"], "reason": ["r"], "evidence": ["e"]})
+    p, m = apply_value_corrections(panel, meta, c)
+    assert pd.isna(p.cfo_ttm.iloc[0]) and pd.isna(m.value.iloc[0]) and m.reasons.iloc[0] == ["x", "correcao_documental_na:r"]

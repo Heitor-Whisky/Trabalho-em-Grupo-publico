@@ -1,0 +1,47 @@
+[
+ {
+  "classe": "ttm_errado",
+  "n": 2,
+  "ponte_melhor": 2,
+  "mediana_atual": 36.50045279620306,
+  "mediana_ponte": 0.0,
+  "max_atual": 55.89365834961657,
+  "max_ponte": 0.0
+ },
+ {
+  "classe": "comparativo_reapresentado",
+  "n": 1,
+  "ponte_melhor": 1,
+  "mediana_atual": 21.113631735625376,
+  "mediana_ponte": 0.0,
+  "max_atual": 21.113631735625376,
+  "max_ponte": 0.0
+ },
+ {
+  "classe": "reclassificacao_real",
+  "n": 35,
+  "ponte_melhor": 30,
+  "mediana_atual": 7.698268046581715,
+  "mediana_ponte": 0.0,
+  "max_atual": 46.01374492033298,
+  "max_ponte": 52.00451076505645
+ },
+ {
+  "classe": "sem_prova",
+  "n": 8,
+  "ponte_melhor": 5,
+  "mediana_atual": 5.712866385242153,
+  "mediana_ponte": 3.3728455235267853,
+  "max_atual": 20.786000715831037,
+  "max_ponte": 11.050321547102794
+ },
+ {
+  "classe": "falso_positivo_ponte",
+  "n": 20,
+  "ponte_melhor": 0,
+  "mediana_atual": 0.044370676740393994,
+  "mediana_ponte": 7.747426302502727,
+  "max_atual": 2.7437284182836885,
+  "max_ponte": 4718.148971820259
+ }
+]

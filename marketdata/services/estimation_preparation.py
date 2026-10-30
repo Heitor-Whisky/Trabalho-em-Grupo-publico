@@ -954,13 +954,19 @@ VALUE_CORRECTION_COLUMNS=['company_id','reference_date','variable','action','rea
 def apply_value_corrections(panel,metadata,corrections):
     """Documented corrections of panel values (v11), keyed by statement (company, reference) and variable.
 
-    Only ``action`` = ``na`` exists: the value becomes missing in the panel (every formation row of that
-    statement) and in the lineage, with the reason appended; nothing is ever imputed. ``value_corrections``
-    lists ``variable:reason`` per row. Every correction must hit at least one panel row."""
+    ``action`` = ``na``: the value becomes missing in the panel (every formation row of that statement) and in
+    the lineage, with the reason appended; nothing is ever imputed. ``action`` = ``documented_value`` (v17): the
+    value becomes ``new_value``, read from documents known at the formation (the same-document bridge of the
+    FCO after a cash flow reclassification, D2), with the same trail. ``value_corrections`` lists
+    ``variable:reason`` per row. Every correction must hit at least one panel row."""
     missing=[c for c in VALUE_CORRECTION_COLUMNS if c not in corrections]
     if missing:raise ValueError('Correções de valor sem as colunas: '+', '.join(missing))
-    bad=corrections.loc[~corrections.action.eq('na')]
-    if len(bad):raise ValueError('Correção de valor só admite action=na (sem imputação): '+str(bad[['company_id','reference_date','variable']].head(3).values.tolist()))
+    bad=corrections.loc[~corrections.action.isin(['na','documented_value'])]
+    if len(bad):raise ValueError('Correção de valor só admite action=na ou documented_value (sem imputação): '+str(bad[['company_id','reference_date','variable']].head(3).values.tolist()))
+    documented=corrections.action.eq('documented_value')
+    if documented.any():
+        values=pd.to_numeric(corrections['new_value'],errors='coerce') if 'new_value' in corrections else pd.Series(np.nan,index=corrections.index)
+        if not np.isfinite(values[documented]).all():raise ValueError('Correção documented_value sem new_value numérico')
     if corrections.evidence.fillna('').str.strip().eq('').any():raise ValueError('Correção de valor sem evidência')
     p=panel.copy();meta=metadata.copy();notes=[[] for _ in range(len(p))]
     pday=_day(p.reference_date);mday=_day(meta.reference_date)
@@ -968,11 +974,13 @@ def apply_value_corrections(panel,metadata,corrections):
         if c.variable not in p:raise ValueError('Correção de valor para variável ausente no painel: '+c.variable)
         hit=p.company_id.eq(c.company_id)&pday.eq(_day(pd.Series([c.reference_date])).iloc[0])
         if not hit.any():raise ValueError(f'Correção de valor sem linha no painel: {c.company_id} {c.reference_date} {c.variable}')
-        p.loc[hit,c.variable]=np.nan
+        new=float(c.new_value) if c.action=='documented_value' else np.nan
+        p.loc[hit,c.variable]=new
         for i in np.flatnonzero(hit.to_numpy()):notes[i].append(f'{c.variable}:{c.reason}')
         rows=meta.company_id.eq(c.company_id)&mday.eq(_day(pd.Series([c.reference_date])).iloc[0])&meta.variable.eq(c.variable)
-        meta.loc[rows,'value']=np.nan
-        if 'reasons' in meta:meta.loc[rows,'reasons']=meta.loc[rows,'reasons'].map(lambda x:list(x if x is not None else [])+['correcao_documental_na:'+c.reason])
+        meta.loc[rows,'value']=new
+        label='correcao_documental_valor:' if c.action=='documented_value' else 'correcao_documental_na:'
+        if 'reasons' in meta:meta.loc[rows,'reasons']=meta.loc[rows,'reasons'].map(lambda x:list(x if x is not None else [])+[label+c.reason])
     p['value_corrections']=[';'.join(n) if n else None for n in notes]
     return p,meta
 
