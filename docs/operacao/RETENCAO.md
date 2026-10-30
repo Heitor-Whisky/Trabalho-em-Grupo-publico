@@ -26,3 +26,11 @@
 6. Descrever qualquer retirada na mensagem do commit, incluindo o impacto sobre a retomada.
 
 Não apagar com base apenas na idade, nome da rodada ou extensão. Relatório de teste aprovado não equivale a validação econômica. Nenhuma regra aqui autoriza exclusão automática ou poda do Git.
+
+## Cópia independente e local do `.git`
+
+Desde 31/10/2026, o que não se reconstrói tem cópia fora do OneDrive, e o repositório também saiu dele.
+
+- **Acervo:** `C:/acervo_fundamentos`, com 999 arquivos (3,52 GB) de ZIPs, PDFs e evidências, conferidos por sha256. É proteção contra erro de sincronização, não contra falha do disco: repita em um HD externo com `python data/maintenance/inventario_20261031/copiar_acervo.py <destino>`.
+- **Inventário:** [data/maintenance/inventario_20261031](../../data/maintenance/inventario_20261031/inventariar.py) classifica `data/` em insubstituível, reconstruível e descartável. Refaça com `--hash` depois de baixar fontes novas e repita a cópia.
+- **Repositório:** o `.git` do projeto é um arquivo que aponta para `C:/repositorios/fundamentos.git`. Em outra máquina, clone do GitHub. Depois disso, a cópia sincronizada de `.git` nesta pasta não funciona sozinha.

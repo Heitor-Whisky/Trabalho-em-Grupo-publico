@@ -1,0 +1,45 @@
+{
+ "pastas_sem_acesso": [
+  "data/audits/fundamentos_basicos_B_20260918/test_tmp",
+  "data/audits/correcoes_comparativas_20260917/tmp_regression",
+  "data/audits/correcoes_comparativas_20260917/tmp_new",
+  "data/audits/correcoes_comparativas_20260917/tmp_initial",
+  "data/audits/correcoes_comparativas_20260917/tmp_extract",
+  "data/audits/correcao_fundamentos_B_20260918/test_tmp_ui2",
+  "data/audits/correcao_fundamentos_B_20260918/test_tmp_ui",
+  "data/audits/correcao_fundamentos_B_20260918/test_tmp_release",
+  "data/audits/correcao_fundamentos_B_20260918/test_tmp_final",
+  "data/audits/correcao_fundamentos_B_20260918/test_tmp_3",
+  "data/audits/correcao_fundamentos_B_20260918/test_tmp_2",
+  "data/audits/consistencia_mestrado_20260926/pytest_tmp",
+  "data/audits/consistencia_mestrado_20260926/pytest_precision_tmp",
+  "data/audits/consistencia_mestrado_20260926/pytest_mapping_tmp",
+  "data/audits/consistencia_mestrado_20260926/pytest_final_tmp",
+  "data/audits/comparacao_publica_20260917/test_tmp",
+  "data/audits/auditoria_independente_v11_2_20261006/testes_temporarios",
+  "data/audits/auditoria_independente_v11_1_20261005/testes_temporarios",
+  "data/audits/aderencia_didatica_20260927/pytest_tmp_01"
+ ],
+ "gb_por_classe": {
+  "reconstruivel": 39.66,
+  "insubstituivel": 3.59,
+  "versionado": 0.96,
+  "descartavel": 0.0
+ },
+ "insubstituivel_fora_do_git": {
+  "arquivos": 999,
+  "gb": 3.52
+ },
+ "insubstituivel_por_extensao_gb": {
+  ".zip": 2.25,
+  ".pdf": 0.74,
+  ".parquet": 0.45,
+  ".xml": 0.12,
+  ".txt": 0.03,
+  ".csv": 0.0,
+  ".html": 0.0,
+  ".json": 0.0,
+  ".bin": 0.0,
+  ".py": 0.0
+ }
+}
