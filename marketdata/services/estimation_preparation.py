@@ -30,6 +30,8 @@ Optional keys of v12, absent by default (earlier configurations reproduce their 
   missing with equity <= 0, the Fama-French convention);
 - extra_row_scenarios.fixed_rows: [{"label", "note", "rows": [{"company_id", "formation_date", "return_pct"}]}] documented
   observations added in a scenario with the scenario's return (e.g. a suspended window at its observed price-only return).
+  extra_row_scenarios.replaced_rows (v17, same shape): rows that stay in the main sample with a documented alternative return; their
+  table rows carry replaces_main_row and their line of sensibilidade has replaced_rows.
 
 Optional key of v12.4, absent by default: diagnostic_labels = "v12.4": the exclusion step no_listed_candidate (no listed instrument in
 the lineage at the date) is split from invalid_liquidity_timing, which it used to be counted as, and endpoint_not_observed says that the
@@ -1220,6 +1222,18 @@ def extra_row_scenarios(spec,audit,sample,state,bounds,cfg,inputs,groups=None):
         main=sample[['company_id']].assign(_fd=pd.to_datetime(sample.formation_date))
         if len(rows.merge(main,on=['company_id','_fd'])):raise ValueError(f"extra_row_scenarios.fixed_rows {fixed['label']}: observação já na amostra principal")
         add(fixed['label'],rows.drop(columns=['_fd']),rows.return_pct.to_numpy(dtype=float),fixed.get('note',''))
+    for fixed in spec.get('replaced_rows') or []:  # v17: a documented alternative return for rows that stay in the main sample
+        keys=pd.DataFrame(fixed['rows'])[['company_id','formation_date','return_pct']].rename(columns={'return_pct':'_alternative'})
+        keys['_fd']=pd.to_datetime(keys.pop('formation_date'))
+        main=sample.assign(_fd=pd.to_datetime(sample.formation_date)).merge(keys,on=['company_id','_fd'],how='left',validate='one_to_one')
+        if main._alternative.notna().sum()!=len(keys):raise ValueError(f"extra_row_scenarios.replaced_rows {fixed['label']}: observação fora da amostra principal")
+        rows=audit.assign(_fd=pd.to_datetime(audit.formation_date)).merge(keys,on=['company_id','_fd'],how='inner',validate='one_to_one')
+        if len(rows)!=len(keys):raise ValueError(f"extra_row_scenarios.replaced_rows {fixed['label']}: observação ausente da auditoria")
+        t=qf.extra_rows_table(rows.drop(columns=['_fd']),fixed['label'],rows._alternative.to_numpy(dtype=float),bounds,by,features,lambda frame,name:admissible(frame,name,cfg),keep)
+        t['scenario_note']=fixed.get('note','');t['replaces_main_row']=True;tables.append(t)
+        refs=sample.reference_date.astype(str)
+        lines.append(dict(scenario=fixed['label'],observations=len(sample),companies=sample.company_id.nunique(),reference_first=refs.min(),reference_last=refs.max(),
+                          added_rows=0,replaced_rows=len(t),mean_return_pct=float(main._alternative.fillna(main.return_future_pct).mean())))
     return (pd.concat(tables,ignore_index=True) if tables else pd.DataFrame(columns=['scenario'])),lines
 
 

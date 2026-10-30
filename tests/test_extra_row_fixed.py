@@ -39,3 +39,25 @@ def test_fixed_row_must_exist_in_the_audit_and_be_outside_the_main_sample():
         run([{"company_id": "C", "formation_date": "2025-09-30", "return_pct": 1.0}])
     with pytest.raises(ValueError, match="já na amostra principal"):
         run([{"company_id": "A", "formation_date": "2025-06-30", "return_pct": 1.0}])
+
+
+def replaced(rows):
+    spec = {"replaced_rows": [{"label": "retorno_alternativo", "note": "preço alternativo", "rows": rows}]}
+    return extra_row_scenarios(spec, AUDIT, SAMPLE, None, [], CFG, {})
+
+
+def test_a_replaced_row_keeps_the_main_sample_size_and_moves_the_mean():
+    table, lines = replaced([{"company_id": "A", "formation_date": "2025-06-30", "return_pct": 1.5}])
+    assert table.return_future_pct.tolist() == [1.5] and table.replaces_main_row.tolist() == [True]
+    line = lines[0]
+    assert (line["observations"], line["added_rows"], line["replaced_rows"], line["mean_return_pct"]) == (1, 0, 1, 1.5)
+
+
+def test_a_replaced_row_must_be_in_the_main_sample():
+    with pytest.raises(ValueError, match="fora da amostra principal"):
+        replaced([{"company_id": "B", "formation_date": "2025-09-30", "return_pct": 1.0}])
+
+
+def test_without_the_key_the_table_has_no_replacement_column():
+    table, lines = run([{"company_id": "B", "formation_date": "2025-09-30", "return_pct": -92.623}])
+    assert "replaces_main_row" not in table and "replaced_rows" not in lines[0]

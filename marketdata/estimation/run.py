@@ -29,7 +29,7 @@ from marketdata.utils.code_identity import code_identity
 from marketdata.utils.files import begin_output, compute_file_sha256, compute_text_sha256, publish_output
 
 STAGES = ("grade", "mesma_amostra", "analises")
-POPULATION_COLUMNS = ["company_id", "formation_date", "formation_eligible", "equity_total", "market_value", "bm", "bm_known_at_signal",
+POPULATION_COLUMNS = ["company_id", "formation_date", "formation_eligible", "market_value", "bm", "bm_known_at_signal",
                       "bm_components_consistent", "bm_mixed_scope", "mom_12_1", "beta_capm"]
 
 
@@ -62,7 +62,7 @@ def read_base(folder, known=KNOWN_DATE):
     return b
 
 
-def read_population(folder, rule):
+def read_population(folder, rule, equity="equity_total"):
     """The formation-eligible rows of a delivery, for grid.limits_population (v17), refusing a base whose config_used.json does not winsorize
     by the rule core.winsor_on_population repeats."""
     if rule != "formation_eligible":
@@ -72,7 +72,7 @@ def read_population(folder, rule):
     if not (w.get("population") == rule and list(w.get("quantiles", [])) == [0.01, 0.99] and w.get("admissible_only") and w.get("na_inadmissible")
             and used.get("exclude_mixed_scope_features")):
         raise ValueError("grid.limits_population: a base não foi winsorizada pela regra de core.winsor_on_population")
-    p = pd.read_parquet(folder / "observacoes_auditadas.parquet", columns=POPULATION_COLUMNS)
+    p = pd.read_parquet(folder / "observacoes_auditadas.parquet", columns=POPULATION_COLUMNS + [equity])
     p["formation_date"] = pd.to_datetime(p["formation_date"])
     return p[p["formation_eligible"].fillna(False).astype(bool)].copy()
 
@@ -92,7 +92,7 @@ def execute(config_path, output=None):
     for samples in [grid_cfg["samples"]] + ([cfg["same_sample"]["samples"]] if "mesma_amostra" in cfg["stages"] else []):
         for flag in samples.values():
             sample_rows(b.head(0), flag)  # a missing flag stops here, not in the middle of the grid
-    population = read_population(cfg["base"], grid_cfg["limits_population"]) if grid_cfg.get("limits_population") else None
+    population = read_population(cfg["base"], grid_cfg["limits_population"], grid_cfg.get("equity_column", "equity_total")) if grid_cfg.get("limits_population") else None
     base_label = {"base": cfg["base"].as_posix()}
     if "grade" in cfg["stages"]:
         grid = Grid(grid_cfg, population)

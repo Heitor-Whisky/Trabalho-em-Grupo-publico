@@ -14,7 +14,10 @@ Grid (columns amostra, winsorizacao, variante, dependente, conjunto and, out of 
      rows (a missing file is skipped, as in v12.3);
    - ln_bm (v17; samples): mercado with ln(B/M) in place of B/M, same rows, winsorized 1%/99% by date, in each listed sample;
    - limites_no_conjunto (v17; sets, samples): each listed set with the bounds of its _winsor columns (regressors and target) redone by date
-     inside its complete_* rows, in each listed sample.
+     inside its complete_* rows, in each listed sample;
+   - retorno_alternativo (v17; name -> rows [{company_id, formation_date, return_pct}], samples): every set with the listed rows on a documented
+     alternative return (extra_row_scenarios.replaced_rows of the preparation), in each listed sample. A row clipped by the base's bounds stays
+     inside the same bound, so nothing else moves.
 
 Optional keys of v17, all absent by default (the output is then that of v16.2):
 - limits_population = "formation_eligible": bm_com_pl_negativo, limiares and ln_bm take their bounds from the formation-eligible rows of the
@@ -24,6 +27,7 @@ Optional keys of v17, all absent by default (the output is then that of v16.2):
 - model_sets (set -> in-sample model -> regressors): a model of the set with its own regressors, on the same rows (mqo_efeito_data,
   efeitos_fixos_companhia_data, fama_macbeth; the out-of-sample model of the same family follows);
 - known_date_column: the date column of the training rule, in place of return_known_date;
+- equity_column: the equity of bm_com_pl_negativo and convencao_ff3 (default equity_total; v17: equity_controlling, the B/M of the base);
 - cross_section_r2: adds r2_transversal, its t and its p to the out-of-sample tables.
 A dependent may be a column without winsorization ("bruto": "return_future_pct"): the w25 block keeps it and swaps only the regressors.
 """
@@ -94,7 +98,7 @@ class Grid:
     def execute(self, b):
         cfg, sets, dependent = self.cfg, self.cfg["sets"], self.cfg["dependent"]
         variants = cfg.get("variants") or {}
-        market_set = cfg.get("market_set", "mercado")
+        market_set, equity = cfg.get("market_set", "mercado"), cfg.get("equity_column", "equity_total")
         market_rows = self.complete(market_set)
         market_columns = {"complete_ampliado", market_rows, "ln_me", "bm_winsor", "mom_pct_winsor", "beta_capm_winsor"}
         mismatch = (int((market_complete(b, "bm_winsor") != b[market_rows].astype(bool)).sum()) if market_columns <= set(b.columns)
@@ -122,7 +126,7 @@ class Grid:
         counts = {"base": int(b[market_rows].sum())}
         v = v_complete = c = marked = None
         if variants.get("bm_com_pl_negativo"):
-            bm_neg = lambda f: f["equity_total"] / f["market_value"].where(f["market_value"] > 0)
+            bm_neg = lambda f: f[equity] / f["market_value"].where(f["market_value"] > 0)
             v = b.copy()
             v["bm_neg"] = bm_neg(v)
             v["bm_neg_winsor"] = self.winsorized(v, "bm_neg", "bm", None if self.population is None else self.population.assign(bm_neg=bm_neg))
@@ -137,7 +141,7 @@ class Grid:
             c = b.merge(old, on=KEY, how="left", validate="1:1")
             marked = c["capitalizacao_direitos_economicos"].fillna(False).astype(bool)
             c.loc[marked, "ln_me"] = c.loc[marked, "ln_me_v12_2"]
-            c.loc[marked, "bm_winsor"] = c.loc[marked, "bm_winsor_v12_2"].where(c.loc[marked, "equity_total"] > 0)  # FF3 convention, B/M rule of v12.3
+            c.loc[marked, "bm_winsor"] = c.loc[marked, "bm_winsor_v12_2"].where(c.loc[marked, equity] > 0)  # FF3 convention, B/M rule of v12.3
         thresholds = {}
         for name, path in (variants.get("limiares") or {}).items():
             if not path.exists():
@@ -165,6 +169,8 @@ class Grid:
             counts["ln_bm"] = self.ln_bm(b, market, market_set, lab)
         if variants.get("limites_no_conjunto"):
             self.limits_in_set(b, lab)
+        for name, spec in (variants.get("retorno_alternativo") or {}).items():
+            self.alternative_return(b, name, spec, lab)
         summary = {"linhas_base": len(b), "inicio_teste": str(self.test_start.date()), "minimos_treino": cfg["minimums"],
                    "amostras": cfg["samples"], "complete_mercado_reconstruido_difere": mismatch, "linhas_mercado": counts}
         if c is not None:
@@ -204,6 +210,26 @@ class Grid:
                 sample = sample_rows(rows, cfg["samples"][amostra])
                 for yname, y in cfg["dependent"].items():
                     self.run(sample, y, xs, lab("limites_no_conjunto", yname, sname, amostra))
+
+    def alternative_return(self, b, name, spec, lab):
+        """Variant retorno_alternativo (v17): the listed rows on their alternative return in the raw and winsorized dependents."""
+        cfg = self.cfg
+        keys = pd.DataFrame(spec["rows"])[KEY + ["return_pct"]].assign(formation_date=lambda f: pd.to_datetime(f["formation_date"]))
+        v = b.merge(keys, on=KEY, how="left", validate="1:1")
+        hit = v["return_pct"].notna()
+        if hit.sum() != len(keys):
+            raise ValueError(f"variante retorno_alternativo {name}: {len(keys) - hit.sum()} linha(s) fora da base")
+        raw = v["return_future_pct"]
+        for column in set(cfg["dependent"].values()):
+            if column.endswith("_winsor"):
+                upper, lower = v[column].where(v[column] < raw, np.inf), v[column].where(v[column] > raw, -np.inf)
+                v.loc[hit, column] = v.loc[hit, "return_pct"].clip(lower[hit], upper[hit])
+        v.loc[hit, "return_future_pct"] = v.loc[hit, "return_pct"]
+        for amostra in spec["samples"]:
+            sample = sample_rows(v, cfg["samples"][amostra])
+            for yname, y in cfg["dependent"].items():
+                for sname, xs in cfg["sets"].items():
+                    self.run(sample[sample[self.complete(sname)].astype(bool)], y, xs, lab(name, yname, sname, amostra))
 
     def write(self, out):
         out.mkdir(parents=True, exist_ok=True)

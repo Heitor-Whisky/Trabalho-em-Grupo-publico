@@ -1,0 +1,487 @@
+{
+  "version": "1.0-scale4-accents-estimated-v1-v10d-growth+v15-20261024+v17-20261030",
+  "created_before_computation": true,
+  "policy": {
+    "regime": "consolidated_only_no_fallback",
+    "unit": "BRL normalized by round5, originals retained",
+    "sign": "as reported, no abs",
+    "hierarchy": "exact statement+code+documented account name; no subtotals added",
+    "periods": "exact calendar quarters; other fiscal patterns unavailable",
+    "temporal": "first stored original receipt per company/reference; history rebuilt at its cutoff; same-day no intraday inference",
+    "missing": "NULL with inherited reasons, never zero",
+    "negative": "preserved numerators; denominator and both averaged stock endpoints strictly positive",
+    "extremes": "flag ratios abs>10 for review, never exclude",
+    "source_definition": "https://dados.cvm.gov.br/dataset/cia_aberta-doc-itr",
+    "ratio_definition": "Research operational conventions, not CVM standardized ratios"
+  },
+  "accounts": [
+    {
+      "variable": "revenue",
+      "kind": "flow",
+      "statements": [
+        "DRE"
+      ],
+      "code": "3.01",
+      "names": [
+        "Receita de Venda de Bens e/ou Serviços"
+      ],
+      "formula": "direct quarter or compatible cumulative difference; TTM=sum4",
+      "unit": "BRL",
+      "source": "https://dados.cvm.gov.br/dataset/cia_aberta-doc-itr",
+      "scope": "consolidated total",
+      "denominator": null,
+      "rules": "inherit global policy; no fallback to alternate code/description",
+      "description_normalization": "nfd_lower_accent_whitespace_v2"
+    },
+    {
+      "variable": "ebit",
+      "kind": "flow",
+      "statements": [
+        "DRE"
+      ],
+      "code": "3.05",
+      "names": [
+        "Resultado Antes do Resultado Financeiro e dos Tributos"
+      ],
+      "formula": "direct quarter or compatible cumulative difference; TTM=sum4",
+      "unit": "BRL",
+      "source": "https://dados.cvm.gov.br/dataset/cia_aberta-doc-itr",
+      "scope": "consolidated total",
+      "denominator": null,
+      "rules": "inherit global policy; no fallback to alternate code/description",
+      "description_normalization": "nfd_lower_accent_whitespace_v2"
+    },
+    {
+      "variable": "net_income_total",
+      "kind": "flow",
+      "statements": [
+        "DRE"
+      ],
+      "code": "3.11",
+      "names": [
+        "Lucro/Prejuízo Consolidado do Período",
+        "Lucro ou Prejuízo Líquido Consolidado do Período"
+      ],
+      "formula": "direct quarter or compatible cumulative difference; TTM=sum4",
+      "unit": "BRL",
+      "source": "https://dados.cvm.gov.br/dataset/cia_aberta-doc-itr",
+      "scope": "consolidated total",
+      "denominator": null,
+      "rules": "inherit global policy; no fallback to alternate code/description",
+      "description_equivalence": {
+        "id": "CELGPAR-104589-description-equivalence-20260919-3.11",
+        "version": "1",
+        "status": "validated",
+        "canonical_description": "Lucro/Prejuízo Consolidado do Período",
+        "aliases": [
+          "Lucro ou Prejuízo Líquido Consolidado do Período"
+        ],
+        "source_sha256": "1dc839967e6be4b26da97437aa81285dd17ea27964a5cc81c00b8c889ab3d958",
+        "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=104589",
+        "available_date": "2021-05-19",
+        "reviewed_at": "2026-09-19",
+        "scope": "Somente equivalência semântica; não aprova continuidade entre documentos, não inventa participação não controladora ausente, não altera valores.",
+        "locator": "Formulário p13, anexo1 pp4/37; mesma conta, conceito e regime."
+      },
+      "description_normalization": "nfd_lower_accent_whitespace_v2"
+    },
+    {
+      "variable": "net_income_owners",
+      "kind": "flow",
+      "statements": [
+        "DRE"
+      ],
+      "code": "3.11.01",
+      "names": [
+        "Atribuído a Sócios da Empresa Controladora",
+        "Atribuído aos Sócios da Empresa Controladora"
+      ],
+      "formula": "direct quarter or compatible cumulative difference; TTM=sum4",
+      "unit": "BRL",
+      "source": "https://dados.cvm.gov.br/dataset/cia_aberta-doc-itr",
+      "scope": "owners",
+      "denominator": null,
+      "rules": "inherit global policy; no fallback to alternate code/description",
+      "description_equivalence": {
+        "id": "CELGPAR-104589-description-equivalence-20260919-3.11.01",
+        "version": "1",
+        "status": "validated",
+        "canonical_description": "Atribuído a Sócios da Empresa Controladora",
+        "aliases": [
+          "Atribuído aos Sócios da Empresa Controladora"
+        ],
+        "source_sha256": "1dc839967e6be4b26da97437aa81285dd17ea27964a5cc81c00b8c889ab3d958",
+        "source_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=104589",
+        "available_date": "2021-05-19",
+        "reviewed_at": "2026-09-19",
+        "scope": "Somente equivalência semântica; não aprova continuidade entre documentos, não inventa participação não controladora ausente, não altera valores.",
+        "locator": "Formulário p13, anexo1 pp4/37; mesma conta, conceito e regime."
+      },
+      "description_normalization": "nfd_lower_accent_whitespace_v2"
+    },
+    {
+      "variable": "cfo",
+      "kind": "flow",
+      "statements": [
+        "DFC_MI",
+        "DFC_MD"
+      ],
+      "code": "6.01",
+      "names": [
+        "Caixa Líquido Atividades Operacionais"
+      ],
+      "formula": "direct quarter or compatible cumulative difference; TTM=sum4",
+      "unit": "BRL",
+      "source": "https://dados.cvm.gov.br/dataset/cia_aberta-doc-itr",
+      "scope": "consolidated total",
+      "denominator": null,
+      "rules": "inherit global policy; no fallback to alternate code/description",
+      "description_normalization": "nfd_lower_accent_whitespace_v2"
+    },
+    {
+      "variable": "assets",
+      "kind": "stock",
+      "statements": [
+        "BPA"
+      ],
+      "code": "1",
+      "names": [
+        "Ativo Total"
+      ],
+      "formula": "reported end position",
+      "unit": "BRL",
+      "source": "https://dados.cvm.gov.br/dataset/cia_aberta-doc-itr",
+      "scope": "consolidated total",
+      "denominator": null,
+      "rules": "inherit global policy; no fallback to alternate code/description",
+      "description_normalization": "nfd_lower_accent_whitespace_v2"
+    },
+    {
+      "variable": "equity_total",
+      "kind": "stock",
+      "statements": [
+        "BPP"
+      ],
+      "code": "2.03",
+      "names": [
+        "Patrimônio Líquido Consolidado"
+      ],
+      "formula": "reported end position",
+      "unit": "BRL",
+      "source": "https://dados.cvm.gov.br/dataset/cia_aberta-doc-itr",
+      "scope": "consolidated total",
+      "denominator": null,
+      "rules": "inherit global policy; no fallback to alternate code/description",
+      "source_variants": [
+        {
+          "id": "reviewed-layout-104589-equity",
+          "version": "1",
+          "company_id": "BR_CVM_021393",
+          "document_key": "BR_CVM_021393|ITR|2021-03-31|3|104589",
+          "consolidated": true,
+          "start": "2020-12-31",
+          "end": "2021-03-31",
+          "statement": "BPP",
+          "code": "2.07",
+          "names": [
+            "Patrimônio Líquido Consolidado"
+          ],
+          "status": "validated",
+          "source": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\continuidade_fundamentos_B_20260918\\controls\\documents_more\\104589_104589_021393_19092026002938.pdf",
+          "source_sha256": "1dc839967e6be4b26da97437aa81285dd17ea27964a5cc81c00b8c889ab3d958",
+          "available_date": "2021-05-19",
+          "reviewed_at": "2026-09-19",
+          "locator": "Formulário CVM104589v3 p11-12; classificação financeira, conceito reportado exato; não reconstrói dívida."
+        }
+      ],
+      "description_normalization": "nfd_lower_accent_whitespace_v2"
+    },
+    {
+      "variable": "equity_noncontrolling",
+      "kind": "stock",
+      "statements": [
+        "BPP"
+      ],
+      "code": "2.03.09",
+      "names": [
+        "Participação dos Acionistas Não Controladores"
+      ],
+      "formula": "reported end position",
+      "unit": "BRL",
+      "source": "https://dados.cvm.gov.br/dataset/cia_aberta-doc-itr",
+      "scope": "consolidated non-controlling interests",
+      "denominator": null,
+      "rules": "inherit global policy; the individual statement has no such line, so a missing line stays NULL, never zero",
+      "description_normalization": "nfd_lower_accent_whitespace_v2"
+    },
+    {
+      "variable": "equity_controlling",
+      "kind": "stock",
+      "statements": [
+        "BPP"
+      ],
+      "code": "2.03",
+      "names": [
+        "Patrimônio Líquido"
+      ],
+      "formula": "individual scope: reported 2.03 of the individual statement; consolidated scope: dependency contract, 2.03 - 2.03.09",
+      "unit": "BRL",
+      "source": "https://dados.cvm.gov.br/dataset/cia_aberta-doc-itr",
+      "scope": "equity of the controlling shareholders",
+      "denominator": null,
+      "rules": "the individual label fails on a consolidated line (account_definition_not_verified): the contract writes the difference when the 2.03.09 line was read; without it the consolidated value stays NULL",
+      "description_normalization": "nfd_lower_accent_whitespace_v2"
+    },
+    {
+      "variable": "equity_noncontrolling_gate",
+      "kind": "stock",
+      "statements": [
+        "BPP"
+      ],
+      "code": "2.03",
+      "names": [
+        "Participação dos Acionistas Não Controladores"
+      ],
+      "formula": "NULL at the stage; dependency contract: alias of equity_noncontrolling",
+      "unit": "BRL",
+      "source": "https://dados.cvm.gov.br/dataset/cia_aberta-doc-itr",
+      "scope": "technical",
+      "denominator": null,
+      "rules": "2.03 with a label it never has: NULL, not retried at a later cutoff. Changing to a value is what fires the recipes of equity_controlling",
+      "description_normalization": "nfd_lower_accent_whitespace_v2"
+    }
+  ],
+  "ratios": [
+    {
+      "variable": "ebit_margin_ttm",
+      "numerator": "ebit_ttm",
+      "denominator": "revenue_ttm",
+      "subtract_one": false,
+      "formula": "ebit_ttm/revenue_ttm",
+      "unit": "ratio, not percent",
+      "definition_source": "Research convention v1; numerator/denominator account definitions from CVM ITR/DFP",
+      "period": "TTM at current observation cutoff",
+      "scope": "consolidated total; not owners ROE",
+      "rules": "positive denominator; averages require both positive endpoints; inherit all restrictions"
+    },
+    {
+      "variable": "net_margin_ttm",
+      "numerator": "net_income_total_ttm",
+      "denominator": "revenue_ttm",
+      "subtract_one": false,
+      "formula": "net_income_total_ttm/revenue_ttm",
+      "unit": "ratio, not percent",
+      "definition_source": "Research convention v1; numerator/denominator account definitions from CVM ITR/DFP",
+      "period": "TTM at current observation cutoff",
+      "scope": "consolidated total; not owners ROE",
+      "rules": "positive denominator; averages require both positive endpoints; inherit all restrictions"
+    },
+    {
+      "variable": "revenue_ttm_yoy",
+      "numerator": "revenue_ttm",
+      "denominator": "revenue_ttm_prior_year_at_current_cutoff",
+      "subtract_one": true,
+      "formula": "revenue_ttm/revenue_ttm_prior_year_at_current_cutoff-1",
+      "unit": "ratio, not percent",
+      "definition_source": "Research convention v1; numerator/denominator account definitions from CVM ITR/DFP",
+      "period": "TTM at current observation cutoff",
+      "scope": "consolidated total; not owners ROE",
+      "rules": "positive denominator; averages require both positive endpoints; inherit all restrictions"
+    },
+    {
+      "variable": "roa_ttm",
+      "numerator": "net_income_total_ttm",
+      "denominator": "assets_average",
+      "subtract_one": false,
+      "formula": "net_income_total_ttm/assets_average",
+      "unit": "ratio, not percent",
+      "definition_source": "Research convention v1; numerator/denominator account definitions from CVM ITR/DFP",
+      "period": "TTM at current observation cutoff",
+      "scope": "consolidated total; not owners ROE",
+      "rules": "positive denominator; averages require both positive endpoints; inherit all restrictions"
+    },
+    {
+      "variable": "asset_turnover_ttm",
+      "numerator": "revenue_ttm",
+      "denominator": "assets_average",
+      "subtract_one": false,
+      "formula": "revenue_ttm/assets_average",
+      "unit": "ratio, not percent",
+      "definition_source": "Research convention v1; numerator/denominator account definitions from CVM ITR/DFP",
+      "period": "TTM at current observation cutoff",
+      "scope": "consolidated total; not owners ROE",
+      "rules": "positive denominator; averages require both positive endpoints; inherit all restrictions"
+    },
+    {
+      "variable": "roe_total_ttm",
+      "numerator": "net_income_total_ttm",
+      "denominator": "equity_total_average",
+      "subtract_one": false,
+      "formula": "net_income_total_ttm/equity_total_average",
+      "unit": "ratio, not percent",
+      "definition_source": "Research convention v1; numerator/denominator account definitions from CVM ITR/DFP",
+      "period": "TTM at current observation cutoff",
+      "scope": "consolidated total; not owners ROE",
+      "rules": "positive denominator; averages require both positive endpoints; inherit all restrictions"
+    },
+    {
+      "variable": "cfo_assets_ttm",
+      "numerator": "cfo_ttm",
+      "denominator": "assets_average",
+      "subtract_one": false,
+      "formula": "cfo_ttm/assets_average",
+      "unit": "ratio, not percent",
+      "definition_source": "Research convention v1; numerator/denominator account definitions from CVM ITR/DFP",
+      "period": "TTM at current observation cutoff",
+      "scope": "consolidated total; not owners ROE",
+      "rules": "positive denominator; averages require both positive endpoints; inherit all restrictions"
+    },
+    {
+      "variable": "ebit_ttm_yoy",
+      "numerator": "ebit_ttm",
+      "denominator": "ebit_ttm_prior_year_at_current_cutoff",
+      "subtract_one": true,
+      "formula": "ebit_ttm/ebit_ttm_prior_year_at_current_cutoff-1",
+      "unit": "ratio, not percent",
+      "definition_source": "Research convention v1; numerator/denominator account definitions from CVM ITR/DFP",
+      "period": "TTM at current observation cutoff",
+      "scope": "consolidated total; not owners ROE",
+      "rules": "positive denominator; averages require both positive endpoints; inherit all restrictions"
+    },
+    {
+      "variable": "net_income_total_ttm_yoy",
+      "numerator": "net_income_total_ttm",
+      "denominator": "net_income_total_ttm_prior_year_at_current_cutoff",
+      "subtract_one": true,
+      "formula": "net_income_total_ttm/net_income_total_ttm_prior_year_at_current_cutoff-1",
+      "unit": "ratio, not percent",
+      "definition_source": "Research convention v1; numerator/denominator account definitions from CVM ITR/DFP",
+      "period": "TTM at current observation cutoff",
+      "scope": "consolidated total; not owners ROE",
+      "rules": "positive denominator; averages require both positive endpoints; inherit all restrictions"
+    },
+    {
+      "variable": "cfo_ttm_yoy",
+      "numerator": "cfo_ttm",
+      "denominator": "cfo_ttm_prior_year_at_current_cutoff",
+      "subtract_one": true,
+      "formula": "cfo_ttm/cfo_ttm_prior_year_at_current_cutoff-1",
+      "unit": "ratio, not percent",
+      "definition_source": "Research convention v1; numerator/denominator account definitions from CVM ITR/DFP",
+      "period": "TTM at current observation cutoff",
+      "scope": "consolidated total; not owners ROE",
+      "rules": "positive denominator; averages require both positive endpoints; inherit all restrictions"
+    },
+    {
+      "variable": "revenue_quarter_yoy_same_doc",
+      "numerator": "revenue_quarter_same_doc",
+      "denominator": "revenue_quarter_same_doc_prior_year",
+      "subtract_one": true,
+      "formula": "revenue_quarter_same_doc/revenue_quarter_same_doc_prior_year-1",
+      "unit": "ratio, not percent",
+      "definition_source": "v10d: same-document growth; one statement, one presentation",
+      "period": "same document: current column vs its prior-year comparative column",
+      "scope": "consolidated total; not owners ROE",
+      "rules": "positive denominator; averages require both positive endpoints; inherit all restrictions"
+    },
+    {
+      "variable": "revenue_ytd_yoy_same_doc",
+      "numerator": "revenue_ytd_same_doc",
+      "denominator": "revenue_ytd_same_doc_prior_year",
+      "subtract_one": true,
+      "formula": "revenue_ytd_same_doc/revenue_ytd_same_doc_prior_year-1",
+      "unit": "ratio, not percent",
+      "definition_source": "v10d: same-document growth; one statement, one presentation",
+      "period": "same document: current column vs its prior-year comparative column",
+      "scope": "consolidated total; not owners ROE",
+      "rules": "positive denominator; averages require both positive endpoints; inherit all restrictions"
+    },
+    {
+      "variable": "ebit_quarter_yoy_same_doc",
+      "numerator": "ebit_quarter_same_doc",
+      "denominator": "ebit_quarter_same_doc_prior_year",
+      "subtract_one": true,
+      "formula": "ebit_quarter_same_doc/ebit_quarter_same_doc_prior_year-1",
+      "unit": "ratio, not percent",
+      "definition_source": "v10d: same-document growth; one statement, one presentation",
+      "period": "same document: current column vs its prior-year comparative column",
+      "scope": "consolidated total; not owners ROE",
+      "rules": "positive denominator; averages require both positive endpoints; inherit all restrictions"
+    },
+    {
+      "variable": "ebit_ytd_yoy_same_doc",
+      "numerator": "ebit_ytd_same_doc",
+      "denominator": "ebit_ytd_same_doc_prior_year",
+      "subtract_one": true,
+      "formula": "ebit_ytd_same_doc/ebit_ytd_same_doc_prior_year-1",
+      "unit": "ratio, not percent",
+      "definition_source": "v10d: same-document growth; one statement, one presentation",
+      "period": "same document: current column vs its prior-year comparative column",
+      "scope": "consolidated total; not owners ROE",
+      "rules": "positive denominator; averages require both positive endpoints; inherit all restrictions"
+    },
+    {
+      "variable": "net_income_total_quarter_yoy_same_doc",
+      "numerator": "net_income_total_quarter_same_doc",
+      "denominator": "net_income_total_quarter_same_doc_prior_year",
+      "subtract_one": true,
+      "formula": "net_income_total_quarter_same_doc/net_income_total_quarter_same_doc_prior_year-1",
+      "unit": "ratio, not percent",
+      "definition_source": "v10d: same-document growth; one statement, one presentation",
+      "period": "same document: current column vs its prior-year comparative column",
+      "scope": "consolidated total; not owners ROE",
+      "rules": "positive denominator; averages require both positive endpoints; inherit all restrictions"
+    },
+    {
+      "variable": "net_income_total_ytd_yoy_same_doc",
+      "numerator": "net_income_total_ytd_same_doc",
+      "denominator": "net_income_total_ytd_same_doc_prior_year",
+      "subtract_one": true,
+      "formula": "net_income_total_ytd_same_doc/net_income_total_ytd_same_doc_prior_year-1",
+      "unit": "ratio, not percent",
+      "definition_source": "v10d: same-document growth; one statement, one presentation",
+      "period": "same document: current column vs its prior-year comparative column",
+      "scope": "consolidated total; not owners ROE",
+      "rules": "positive denominator; averages require both positive endpoints; inherit all restrictions"
+    },
+    {
+      "variable": "cfo_quarter_yoy_same_doc",
+      "numerator": "cfo_quarter_same_doc",
+      "denominator": "cfo_quarter_same_doc_prior_year",
+      "subtract_one": true,
+      "formula": "cfo_quarter_same_doc/cfo_quarter_same_doc_prior_year-1",
+      "unit": "ratio, not percent",
+      "definition_source": "v10d: same-document growth; one statement, one presentation",
+      "period": "same document: current column vs its prior-year comparative column",
+      "scope": "consolidated total; not owners ROE",
+      "rules": "positive denominator; averages require both positive endpoints; inherit all restrictions"
+    },
+    {
+      "variable": "cfo_ytd_yoy_same_doc",
+      "numerator": "cfo_ytd_same_doc",
+      "denominator": "cfo_ytd_same_doc_prior_year",
+      "subtract_one": true,
+      "formula": "cfo_ytd_same_doc/cfo_ytd_same_doc_prior_year-1",
+      "unit": "ratio, not percent",
+      "definition_source": "v10d: same-document growth; one statement, one presentation",
+      "period": "same document: current column vs its prior-year comparative column",
+      "scope": "consolidated total; not owners ROE",
+      "rules": "positive denominator; averages require both positive endpoints; inherit all restrictions"
+    }
+  ],
+  "source_mapping_revision": "continuity-complete-exact-layouts-v3",
+  "same_document_growth": {
+    "version": "v10d-same-document-growth-1",
+    "variables": [
+      "revenue",
+      "ebit",
+      "net_income_total",
+      "cfo"
+    ],
+    "source": "Decisão do usuário no ponto de verificação da v10d (01/10/2026)",
+    "zero_comparative_from_prior_document": {
+      "version": "zero-comparative-prior-document-v15-20261024",
+      "authorization": "Plano v15 aprovado pelo pesquisador em 24/10/2026 (regras B1-B11 adotadas como recomendado); cada aplicação é hipótese marcada."
+    }
+  }
+}

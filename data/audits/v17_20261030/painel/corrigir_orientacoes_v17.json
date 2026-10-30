@@ -1,0 +1,7 @@
+[
+ {
+  "assunto": "Fontes e reprodução",
+  "antes": "manifest.json (arquivos, hashes, configuração e código), orientacoes.json e exportacao_documentada.json acompanham esta entrega; a política de escopo, a rodada e o comparador estão em data/audits/v16_2_20261030. CLI e interface usam o mesmo serviço.",
+  "depois": "manifest.json (arquivos, hashes, configuração e código), orientacoes.json e exportacao_documentada.json acompanham esta entrega; a política de escopo, a rodada e o comparador estão em data/audits/v17_20261030. CLI e interface usam o mesmo serviço."
+ }
+]

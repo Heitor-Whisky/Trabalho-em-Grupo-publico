@@ -1,0 +1,238 @@
+{
+ "execucao": "20261030T093231_9e450fe4",
+ "rotulos": {
+  "a": "v16.1",
+  "b": "v16.2"
+ },
+ "entradas": {
+  "v16.1": {
+   "pasta": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\exports\\mestrado_didatico_v16_1_20261029",
+   "tabela_sha256": "2f19267e252d4a8745a2f08e7d6ab1e48998360274187982ed2a426d0e8dbc45",
+   "linhas": 11762,
+   "colunas": 369
+  },
+  "v16.2": {
+   "pasta": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\exports\\mestrado_didatico_v16_2_20261030",
+   "tabela_sha256": "6a660f438f1bac7df845dbbc402053277e949dc3984d1ee42280bdf98913bb68",
+   "linhas": 11762,
+   "colunas": 369
+  }
+ },
+ "tabela": "base_principal.parquet",
+ "chave": [
+  "company_id",
+  "formation_date"
+ ],
+ "tolerancia": {
+  "relative": 1e-12,
+  "absolute": 1e-14
+ },
+ "fontes_das_causas": {
+  "pit_v16_2": {
+   "diferencas_v16_2_v16_1_pit.csv": "534505c03507e7331d84beafe9fc8a8c5e5cb7991e3d85ff0f8c80c965459f6e"
+  },
+  "formacao_v16_2": {
+   "linhas_alteradas_formacao_v16_2.csv": "1d7590fcfae23d9f98aceb5547148a6ea55a3f042cc81ffdc358d970ba7477d4"
+  },
+  "linhagem_v16_2": {
+   "metadados_v16_1.parquet": "bd34fb5b4d2815ed0e779919d906743ec9099a76f99c0856f4080d296ba5f4c5",
+   "metadados_v16_2.parquet": "a10de156c9dc68fb45855edae7d67a3b15243b9abdaf97dc3f0f00add1701a62"
+  }
+ },
+ "causas_sem_celula": [],
+ "checagens": [
+  {
+   "checagem": "esquema",
+   "situacao": "ok",
+   "descricao": "nomes, tipos e ordem das colunas contra as listas declaradas",
+   "colunas_novas": [],
+   "colunas_retiradas": [],
+   "ordem_igual": true,
+   "tipos_alterados": {},
+   "tipos_declarados": {}
+  },
+  {
+   "checagem": "linhas",
+   "situacao": "ok",
+   "descricao": "linhas novas e retiradas, cada uma com causa pela chave inteira",
+   "novas": 0,
+   "retiradas": 0,
+   "sem_causa": 0,
+   "exemplos_sem_causa": [],
+   "chaves_declaradas_sem_linha": 0
+  },
+  {
+   "checagem": "celulas",
+   "situacao": "ok",
+   "descricao": "toda célula alterada com causa por célula, dentro do limite de magnitude",
+   "total": 174,
+   "por_tipo": {
+    "comum": 44,
+    "historico": 55,
+    "winsor": 75
+   },
+   "por_situacao": {
+    "com_causa": 44,
+    "recalculado": 130
+   },
+   "por_mudanca": {
+    "na_valor": 26,
+    "valor_valor": 148
+   },
+   "por_causa": {
+    "formacao_v16_2": {
+     "celulas": 1,
+     "valor_valor": 1
+    },
+    "historico_recalculado": {
+     "celulas": 55,
+     "valor_valor": 55
+    },
+    "limites_recalculados": {
+     "celulas": 75,
+     "na_valor": 10,
+     "valor_valor": 65
+    },
+    "linhagem_v16_2": {
+     "celulas": 2,
+     "valor_valor": 2
+    },
+    "pit_v16_2": {
+     "celulas": 41,
+     "na_valor": 16,
+     "valor_valor": 25
+    }
+   },
+   "por_coluna": {
+    "asset_turnover_admissible": 1,
+    "asset_turnover_mixed_scope": 1,
+    "asset_turnover_winsor": 3,
+    "asset_turnover_winsor_w25": 11,
+    "cfo_assets_pct": 2,
+    "cfo_assets_pct_admissible": 2,
+    "cfo_assets_pct_available_from": 2,
+    "cfo_assets_pct_cutoff_mark": 2,
+    "cfo_assets_pct_known_at_signal": 2,
+    "cfo_assets_pct_winsor": 10,
+    "cfo_assets_pct_winsor_w25": 22,
+    "cfo_assets_ttm": 2,
+    "cfo_ttm": 2,
+    "company_rows_common": 55,
+    "complete_ampliado": 2,
+    "complete_mercado": 2,
+    "complete_opcional": 2,
+    "escopo_equivalente_b3": 1,
+    "net_income_total_ttm": 1,
+    "revenue_growth_pct": 2,
+    "revenue_growth_pct_admissible": 2,
+    "revenue_growth_pct_cutoff_mark": 2,
+    "revenue_growth_pct_known_at_signal": 2,
+    "revenue_growth_pct_routes": 2,
+    "revenue_growth_pct_winsor": 6,
+    "revenue_growth_pct_winsor_w25": 21,
+    "revenue_growth_prior_base_assets_pct": 2,
+    "revenue_ytd_same_doc_prior_year": 2,
+    "revenue_ytd_yoy_same_doc": 2,
+    "roa_pct": 1,
+    "roa_pct_routes": 1,
+    "roa_pct_winsor": 1,
+    "roa_pct_winsor_w25": 1,
+    "roa_ttm": 1,
+    "variables_mixed_scope": 1
+   },
+   "exemplos_sem_causa": []
+  },
+  {
+   "checagem": "recalculo_winsor",
+   "situacao": "ok",
+   "descricao": "toda cópia winsorizada de B igual a clip(original, lower, upper)",
+   "colunas": 32,
+   "celulas_divergentes": 0,
+   "valores_sem_limite": {},
+   "exemplos": []
+  },
+  {
+   "checagem": "limites",
+   "situacao": "ok",
+   "descricao": "limites alterados com causa por variável e data; os limites são comparados, não recalculados",
+   "celulas_alteradas": 37,
+   "linhas_alteradas": 10,
+   "por_situacao": {
+    "com_causa": 37
+   },
+   "exemplos_sem_causa": []
+  },
+  {
+   "checagem": "recalculo_historico",
+   "situacao": "ok",
+   "descricao": "colunas de histórico de B iguais à contagem",
+   "colunas": [
+    "company_rows_main",
+    "company_rows_common",
+    "prior_eligible_formations"
+   ],
+   "celulas_divergentes": 0,
+   "exemplos": []
+  },
+  {
+   "checagem": "dicionario",
+   "situacao": "ok",
+   "descricao": "variáveis alteradas, novas e retiradas iguais às listas declaradas",
+   "alteradas": [],
+   "novas": [],
+   "retiradas": [],
+   "declaradas": {
+    "altered": [],
+    "added": [],
+    "removed": []
+   }
+  },
+  {
+   "checagem": "cenarios",
+   "situacao": "ok",
+   "descricao": "contagens dentro da tolerância; cenários novos e retirados iguais às listas declaradas",
+   "novos": [],
+   "retirados": [],
+   "contagens_alteradas": {
+    "ampliado_obrigatorio": {
+     "observations": {
+      "v16.1": 11504.0,
+      "v16.2": 11506.0
+     }
+    },
+    "sem_escopo_equivalente_b3": {
+     "observations": {
+      "v16.1": 11731.0,
+      "v16.2": 11732.0
+     }
+    },
+    "minimo_20_obs_comum": {
+     "observations": {
+      "v16.1": 10172.0,
+      "v16.2": 10174.0
+     }
+    },
+    "minimo_16_obs_comum": {
+     "observations": {
+      "v16.1": 10919.0,
+      "v16.2": 10921.0
+     }
+    },
+    "minimo_8_obs_comum": {
+     "observations": {
+      "v16.1": 11396.0,
+      "v16.2": 11398.0
+     }
+    }
+   },
+   "acima_da_tolerancia": {},
+   "tolerancia": {
+    "observations": 5,
+    "companies": 2
+   }
+  }
+ ],
+ "tudo_ok": true,
+ "configuracao_sha256": "ab1d32001b46e6f77a13c9da949f9b6714ca32d3c98a497500c750552f93d224",
+ "codigo_sha256": "3143c1223cfad860aa67d36da88081829416a7d6f570d696faeb571f7feab5d2"
+}

@@ -1,0 +1,68 @@
+{
+ "resumo": {
+  "linhas_A": 0,
+  "linhas_B": 0,
+  "observacoes_so_em_A": 0,
+  "observacoes_so_em_B": 0,
+  "celulas_de_politica": 0,
+  "celulas_de_variavel": 18,
+  "por_sentido": {
+   "na_para_valor": 6,
+   "valor_alterado": 10,
+   "valor_para_na": 2
+  },
+  "por_causa": {
+   "escopo_v17+regra_zero_v17": 18
+  },
+  "causas_elementares": [
+   "escopo_v17",
+   "regra_zero_v17"
+  ],
+  "fora_da_lista": [],
+  "companhias": [
+   "BR_CVM_026069"
+  ],
+  "outra": 0,
+  "outras": [],
+  "motor_v17_so": 0,
+  "motor_v17_so_celulas": [],
+  "colunas_so_em_A": [],
+  "colunas_novas": [
+   "equity_controlling",
+   "equity_controlling_average",
+   "equity_controlling_prior_year_at_current_cutoff",
+   "equity_noncontrolling",
+   "equity_noncontrolling_average",
+   "equity_noncontrolling_gate",
+   "equity_noncontrolling_gate_average",
+   "equity_noncontrolling_gate_prior_year_at_current_cutoff",
+   "equity_noncontrolling_prior_year_at_current_cutoff"
+  ],
+  "colunas_novas_fora_da_lista": [],
+  "conta_nova_celulas": {
+   "equity_controlling": 109,
+   "equity_controlling_average": 87,
+   "equity_controlling_prior_year_at_current_cutoff": 87,
+   "equity_noncontrolling": 84,
+   "equity_noncontrolling_average": 4,
+   "equity_noncontrolling_gate": 84,
+   "equity_noncontrolling_gate_average": 0,
+   "equity_noncontrolling_gate_prior_year_at_current_cutoff": 67,
+   "equity_noncontrolling_prior_year_at_current_cutoff": 67
+  }
+ },
+ "petz_3t21_cfo_ttm": {
+  "v16_2": [
+   191509000.0
+  ],
+  "v17": [
+   191509000.0
+  ]
+ },
+ "conta": {
+  "equity_controlling": 109,
+  "equity_noncontrolling": 84,
+  "linhas": 117
+ },
+ "direcao_errada": 0
+}

@@ -1,0 +1,973 @@
+{
+  "politica_de_escopo": {
+    "entradas_v16_2": 60,
+    "entradas_v17": 83,
+    "novas": {
+      "BR_CVM_005380|DFP|2017-12-31|1|72701": {
+        "categoria": "documented_consolidated_absence",
+        "janelas": [
+          {
+            "exercise_order": "ÚLTIMO",
+            "start_date": "2017-01-01",
+            "end_date": "2017-12-31",
+            "statements": "DFC_MI:0"
+          }
+        ],
+        "disponivel_em": "2018-07-27",
+        "no_inventario_pit": true,
+        "no_inventario_reapresentado": true
+      },
+      "BR_CVM_022012|DFP|2018-12-31|1|81207": {
+        "categoria": "documented_consolidated_absence",
+        "janelas": [
+          {
+            "exercise_order": "ÚLTIMO",
+            "start_date": "2018-01-01",
+            "end_date": "2018-12-31",
+            "statements": "DFC_MI:0"
+          }
+        ],
+        "disponivel_em": "2019-08-14",
+        "no_inventario_pit": true,
+        "no_inventario_reapresentado": true
+      },
+      "BR_CVM_025704|DFP|2021-12-31|2|113253": {
+        "categoria": "documented_consolidated_absence",
+        "janelas": [
+          {
+            "exercise_order": "ÚLTIMO",
+            "start_date": "2021-01-01",
+            "end_date": "2021-12-31",
+            "statements": "DFC_MI:0"
+          }
+        ],
+        "disponivel_em": "2022-08-15",
+        "no_inventario_pit": true,
+        "no_inventario_reapresentado": true
+      },
+      "BR_CVM_025950|DFP|2021-12-31|1|111851": {
+        "categoria": "documented_consolidated_absence",
+        "janelas": [
+          {
+            "exercise_order": "ÚLTIMO",
+            "start_date": "2021-01-01",
+            "end_date": "2021-12-31",
+            "statements": "DFC_MI:0"
+          }
+        ],
+        "disponivel_em": "2022-08-11",
+        "no_inventario_pit": true,
+        "no_inventario_reapresentado": true
+      },
+      "BR_CVM_014443|DFP|2022-12-31|1|124536": {
+        "categoria": "documented_consolidated_absence",
+        "janelas": [
+          {
+            "exercise_order": "ÚLTIMO",
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31",
+            "statements": "DFC_MI:0"
+          }
+        ],
+        "disponivel_em": "2023-11-09",
+        "no_inventario_pit": true,
+        "no_inventario_reapresentado": true
+      },
+      "BR_CVM_023140|DFP|2013-12-31|1|34321": {
+        "categoria": "documented_consolidated_absence",
+        "janelas": [
+          {
+            "exercise_order": "ÚLTIMO",
+            "start_date": "2013-01-01",
+            "end_date": "2013-12-31",
+            "statements": "DFC_MI:0"
+          }
+        ],
+        "disponivel_em": "2014-10-30",
+        "no_inventario_pit": true,
+        "no_inventario_reapresentado": true
+      },
+      "BR_CVM_025089|DFP|2020-12-31|2|102758": {
+        "categoria": "documented_consolidated_absence",
+        "janelas": [
+          {
+            "exercise_order": "ÚLTIMO",
+            "start_date": "2020-01-01",
+            "end_date": "2020-12-31",
+            "statements": "DFC_MI:0"
+          }
+        ],
+        "disponivel_em": "2021-11-08",
+        "no_inventario_pit": true,
+        "no_inventario_reapresentado": true
+      },
+      "BR_CVM_011258|DFP|2012-12-31|4|24826": {
+        "categoria": "documented_consolidated_absence",
+        "janelas": [
+          {
+            "exercise_order": "ÚLTIMO",
+            "start_date": "2012-01-01",
+            "end_date": "2012-12-31",
+            "statements": "DFC_MI:0"
+          }
+        ],
+        "disponivel_em": "2013-08-23",
+        "no_inventario_pit": true,
+        "no_inventario_reapresentado": true
+      },
+      "BR_CVM_020184|DFP|2011-12-31|1|15591": {
+        "categoria": "documented_consolidated_absence",
+        "janelas": [
+          {
+            "exercise_order": "ÚLTIMO",
+            "start_date": "2011-01-01",
+            "end_date": "2011-12-31",
+            "statements": "DFC_MI:0"
+          }
+        ],
+        "disponivel_em": "2012-08-13",
+        "no_inventario_pit": true,
+        "no_inventario_reapresentado": true
+      },
+      "BR_CVM_022691|DFP|2016-12-31|2|65995": {
+        "categoria": "documented_consolidated_absence",
+        "janelas": [
+          {
+            "exercise_order": "ÚLTIMO",
+            "start_date": "2016-01-01",
+            "end_date": "2016-12-31",
+            "statements": "DFC_MI:0"
+          }
+        ],
+        "disponivel_em": "2017-05-25",
+        "no_inventario_pit": true,
+        "no_inventario_reapresentado": true
+      },
+      "BR_CVM_022691|ITR|2018-03-31|1|73882": {
+        "categoria": "operand_level_individual_equivalent",
+        "janelas": [
+          {
+            "exercise_order": "PENÚLTIMO",
+            "start_date": "2017-01-01",
+            "end_date": "2017-03-31",
+            "statements": "DFC_MI:0,DRA:0,DRE:0,DVA:0"
+          }
+        ],
+        "disponivel_em": "2018-05-07",
+        "no_inventario_pit": true,
+        "no_inventario_reapresentado": true
+      },
+      "BR_CVM_005258|ITR|2012-03-31|1|17279": {
+        "categoria": "operand_level_individual_equivalent",
+        "janelas": [
+          {
+            "exercise_order": "PENÚLTIMO",
+            "start_date": "2011-01-01",
+            "end_date": "2011-03-31",
+            "statements": "DFC_MI:32,DRA:5,DRE:36,DVA:40"
+          }
+        ],
+        "disponivel_em": "2012-05-10",
+        "no_inventario_pit": true,
+        "no_inventario_reapresentado": true
+      },
+      "BR_CVM_005258|ITR|2012-06-30|1|20228": {
+        "categoria": "operand_level_individual_equivalent",
+        "janelas": [
+          {
+            "exercise_order": "PENÚLTIMO",
+            "start_date": "2011-01-01",
+            "end_date": "2011-06-30",
+            "statements": "DFC_MI:33,DRA:5,DRE:36,DVA:40"
+          },
+          {
+            "exercise_order": "PENÚLTIMO",
+            "start_date": "2011-04-01",
+            "end_date": "2011-06-30",
+            "statements": "DRA:5,DRE:36"
+          }
+        ],
+        "disponivel_em": "2012-08-09",
+        "no_inventario_pit": true,
+        "no_inventario_reapresentado": true
+      },
+      "BR_CVM_005258|ITR|2012-09-30|1|22453": {
+        "categoria": "operand_level_individual_equivalent",
+        "janelas": [
+          {
+            "exercise_order": "PENÚLTIMO",
+            "start_date": "2011-01-01",
+            "end_date": "2011-09-30",
+            "statements": "DFC_MI:36,DRA:5,DRE:36,DVA:40"
+          },
+          {
+            "exercise_order": "PENÚLTIMO",
+            "start_date": "2011-07-01",
+            "end_date": "2011-09-30",
+            "statements": "DRA:5,DRE:36"
+          }
+        ],
+        "disponivel_em": "2012-11-13",
+        "no_inventario_pit": true,
+        "no_inventario_reapresentado": true
+      },
+      "BR_CVM_025690|DFP|2021-12-31|1|113222": {
+        "categoria": "operand_level_individual_equivalent",
+        "janelas": [
+          {
+            "exercise_order": "PENÚLTIMO",
+            "start_date": "2020-01-01",
+            "end_date": "2020-12-31",
+            "statements": "DFC_MI:46,DRA:5,DRE:28,DVA:45"
+          }
+        ],
+        "disponivel_em": "2022-03-29",
+        "no_inventario_pit": true,
+        "no_inventario_reapresentado": true
+      },
+      "BR_CVM_025690|ITR|2022-03-31|1|114849": {
+        "categoria": "operand_level_individual_equivalent",
+        "janelas": [
+          {
+            "exercise_order": "PENÚLTIMO",
+            "start_date": "2021-01-01",
+            "end_date": "2021-03-31",
+            "statements": "DFC_MI:46,DRA:5,DRE:28,DVA:45"
+          }
+        ],
+        "disponivel_em": "2022-05-11",
+        "no_inventario_pit": true,
+        "no_inventario_reapresentado": true
+      },
+      "BR_CVM_025690|ITR|2022-06-30|1|119460": {
+        "categoria": "operand_level_individual_equivalent",
+        "janelas": [
+          {
+            "exercise_order": "PENÚLTIMO",
+            "start_date": "2021-01-01",
+            "end_date": "2021-06-30",
+            "statements": "DFC_MI:45,DRA:5,DRE:28,DVA:45"
+          },
+          {
+            "exercise_order": "PENÚLTIMO",
+            "start_date": "2021-04-01",
+            "end_date": "2021-06-30",
+            "statements": "DRA:5,DRE:28"
+          }
+        ],
+        "disponivel_em": "2022-08-10",
+        "no_inventario_pit": true,
+        "no_inventario_reapresentado": true
+      },
+      "BR_CVM_026069|ITR|2022-03-31|1|114649": {
+        "categoria": "operand_level_individual_equivalent",
+        "janelas": [
+          {
+            "exercise_order": "PENÚLTIMO",
+            "start_date": "2021-01-01",
+            "end_date": "2021-03-31",
+            "statements": "DFC_MI:48,DRA:5,DRE:29,DVA:40"
+          }
+        ],
+        "disponivel_em": "2022-05-10",
+        "no_inventario_pit": true,
+        "no_inventario_reapresentado": true
+      },
+      "BR_CVM_020184|ITR|2013-03-31|1|27002": {
+        "categoria": "operand_level_individual_equivalent",
+        "janelas": [
+          {
+            "exercise_order": "PENÚLTIMO",
+            "start_date": "2012-01-01",
+            "end_date": "2012-03-31",
+            "statements": "DFC_MI:26,DRA:5,DRE:30,DVA:40"
+          }
+        ],
+        "disponivel_em": "2013-05-09",
+        "no_inventario_pit": true,
+        "no_inventario_reapresentado": true
+      },
+      "BR_CVM_024252|ITR|2018-03-31|1|73840": {
+        "categoria": "operand_level_individual_equivalent",
+        "janelas": [
+          {
+            "exercise_order": "PENÚLTIMO",
+            "start_date": "2017-01-01",
+            "end_date": "2017-03-31",
+            "statements": "DFC_MI:39,DRA:5,DRE:33,DVA:41"
+          }
+        ],
+        "disponivel_em": "2018-05-07",
+        "no_inventario_pit": true,
+        "no_inventario_reapresentado": true
+      },
+      "BR_CVM_011592|DFP|2016-12-31|3|63891": {
+        "categoria": "operand_level_individual_equivalent",
+        "janelas": [
+          {
+            "exercise_order": "PENÚLTIMO",
+            "start_date": "2015-01-01",
+            "end_date": "2015-12-31",
+            "statements": "DFC_MI:0,DRA:0,DRE:0,DVA:0"
+          }
+        ],
+        "disponivel_em": "2017-03-30",
+        "no_inventario_pit": true,
+        "no_inventario_reapresentado": true
+      },
+      "BR_CVM_022780|ITR|2013-09-30|1|32655": {
+        "categoria": "operand_level_individual_equivalent",
+        "janelas": [
+          {
+            "exercise_order": "PENÚLTIMO",
+            "start_date": "2012-01-01",
+            "end_date": "2012-09-30",
+            "statements": "DFC_MI:0,DRA:0,DRE:0,DVA:0"
+          },
+          {
+            "exercise_order": "PENÚLTIMO",
+            "start_date": "2012-07-01",
+            "end_date": "2012-09-30",
+            "statements": "DRA:0,DRE:0"
+          }
+        ],
+        "disponivel_em": "2013-11-12",
+        "no_inventario_pit": true,
+        "no_inventario_reapresentado": true
+      },
+      "BR_CVM_018368|DFP|2023-12-31|1|134350": {
+        "categoria": "operand_level_individual_equivalent",
+        "janelas": [
+          {
+            "exercise_order": "ÚLTIMO",
+            "start_date": null,
+            "end_date": "2023-12-31",
+            "statements": "BPA:0,BPP:0"
+          }
+        ],
+        "disponivel_em": "2024-02-29",
+        "no_inventario_pit": true,
+        "no_inventario_reapresentado": true
+      }
+    },
+    "correcoes": {
+      "BR_CVM_025232|ITR|2021-06-30|2|107957": {
+        "janela": "2020-01-01..2020-06-30",
+        "antes": "DFC_MD:17,DRA:6,DRE:38,DVA:40",
+        "depois": "DFC_MD:17,DFC_MI:0,DRA:6,DRE:38,DVA:40"
+      }
+    },
+    "pacotes_conferidos_sha256": 23,
+    "documented_consolidated_absence_inalterada": 10,
+    "sha256_v16_2": "546097ff8e85653f50311aaa921bdaddbba022cde1e0b6cb4be7d937b2d18608",
+    "sha256_v17": "509623571b9e216c9aa2e78a25160d3d68ed1d87d2a047d2e954d0d13d421936"
+  },
+  "catalogo_de_controles": {
+    "regras_v7": 128913,
+    "regras_v8": 130697,
+    "regras_de_zero": 966,
+    "regras_de_fator": 818,
+    "ajustes_igb": {
+      "9734": {
+        "regras": 1682,
+        "de": "2013-08-01",
+        "para": "2011-06-15"
+      },
+      "10485": {
+        "regras": 1806,
+        "de": "2013-08-01",
+        "para": "2011-08-03"
+      }
+    },
+    "chave_mechanical_zero_windows": {
+      "version": "mechanical-zero-windows-v17-20261030"
+    },
+    "documentos_de_zero": 52,
+    "documentos_de_zero_sem_entrada": [
+      "103437",
+      "10656",
+      "108674",
+      "11049",
+      "111439",
+      "11155",
+      "112292",
+      "115532",
+      "119130",
+      "119946",
+      "120497",
+      "121415",
+      "122041",
+      "12395",
+      "124876",
+      "12778",
+      "12892",
+      "13080",
+      "13333",
+      "13335",
+      "136629",
+      "141161",
+      "143167",
+      "145123",
+      "151223",
+      "151317",
+      "156134",
+      "15649",
+      "158087",
+      "16023",
+      "160580",
+      "20390",
+      "22236",
+      "24371",
+      "48474",
+      "48932",
+      "60240",
+      "65777",
+      "68344",
+      "69467",
+      "69718",
+      "7124",
+      "71844",
+      "72696",
+      "7708",
+      "7820",
+      "87319",
+      "96466"
+    ],
+    "sha256_v7": "96eb37f9051e1d9fb06d416fe0ae00530a58dbc788ece0e05684db3b03d9923a",
+    "sha256_v8": "a822325d02bafc2790fed2d68b3b0100e170191fae9f45e947b6e5814b61962d"
+  },
+  "politica_b": {
+    "chaves_ligadas": {
+      "comparison_allowance.use_analytical_scale": true,
+      "route_relative_tolerance.use_analytical_scale": true,
+      "declared_scale_guard": {
+        "version": "declared-scale-guard-v17-20261030"
+      }
+    },
+    "sha256_v15": "6b1867e3c7edc1eb794b1b994ebc0d6ff0255d7e838a3e46a68393e73aa5ffbf",
+    "sha256_v17": "08a6b6e35999d42f364097fb7bc0f804c5e297249d5dc7f7fb4e8f32ec81b22f"
+  },
+  "controles": {
+    "linhas_v11": 1223265,
+    "linhas_v12": 1317635,
+    "documentos_recalculados": 55,
+    "linhas_recalculadas": 106056,
+    "linhas_recalculadas_sem_controle_v11": 94370,
+    "linhas_recalculadas_que_mudam": 98183,
+    "que_mudam_com_regra_nova_ou_ajustada": 5272,
+    "que_mudam_sem_regra": 92911,
+    "que_mudam_sem_regra_com_controle_v11": 0,
+    "chave_mechanical_zero_windows": {
+      "version": "mechanical-zero-windows-v17-20261030"
+    },
+    "sha256_v11": "a3b69ed298dd9fc9770d27eaef586b731db9076b7e2ad30723caf14f79fb7749",
+    "sha256_v12": "efed32ee166699932b1cb7836c385acf859a19b369bda726589d917ab338cf35"
+  },
+  "conta_2_03_09": {
+    "linhas_liberadas": 40095,
+    "companhias": 390,
+    "documentos": 20074,
+    "consolidated": [
+      true
+    ],
+    "exercise_order": [
+      "ÚLTIMO",
+      "PENÚLTIMO"
+    ],
+    "estagios": {
+      "basic_pit": {
+        "anteriores": 622139,
+        "anexadas": 35160,
+        "linhas": 657299,
+        "colunas": 37,
+        "documentos_com_metadados_do_arquivo": [],
+        "sha256_v16": "c7b2c63d273fca1b5fccd2aef7bb4317c7baba72ba751ac4b6dec40cfc6f8e13",
+        "sha256_v17": "62a0261ba33a7de54766ac869eeaeb80e4d025fbaead886447d194a9aae29b83"
+      },
+      "basic_reapresentado": {
+        "anteriores": 704163,
+        "anexadas": 40093,
+        "linhas": 744256,
+        "colunas": 37,
+        "documentos_com_metadados_do_arquivo": [],
+        "sha256_v16": "c5d8552617aa67c4f54fd2ffd64dc91e227faf6106dab3be5bf619c71657f5dc",
+        "sha256_v17": "30735aa8a31dbabd384687ce85490c34e49baeb621192b40e742cd455c2ebd9b"
+      },
+      "legacy_pit": {
+        "anteriores": 1548854,
+        "anexadas": 35160,
+        "linhas": 1584014,
+        "colunas": 37,
+        "documentos_com_metadados_do_arquivo": [],
+        "sha256_v16": "b037355c1fe6b373c7e9dad0651fa1a6536ef88dc9ebf4b433195748be8b8359",
+        "sha256_v17": "3b0245b3d0f80ebcb82a4ff222c361cf057a6a3372ad6a7ea8490eedc698d6b7"
+      },
+      "legacy_reapresentado": {
+        "anteriores": 1755154,
+        "anexadas": 40093,
+        "linhas": 1795247,
+        "colunas": 37,
+        "documentos_com_metadados_do_arquivo": [],
+        "sha256_v16": "9adce3436620f76af8424e653667d41272b24eba42d86ed6b6f96d3681d7f62c",
+        "sha256_v17": "46a188eb844b2bc8f5ba6492947ed6b6074ec8ace4c1d56384b2fc11da5dd413"
+      },
+      "current_pit": {
+        "anteriores": 2240364,
+        "anexadas": 35160,
+        "linhas": 2275524,
+        "colunas": 37,
+        "documentos_com_metadados_do_arquivo": [],
+        "sha256_v16": "264d6bd61702cec98b9e48a5d5779d833c584f3453e944c946e896a7f70ad94f",
+        "sha256_v17": "1111403356c2c6d8e04ec1809e013ef0a69cb31092c4b893bf7e085804233fa0"
+      },
+      "current_reapresentado": {
+        "anteriores": 2542086,
+        "anexadas": 40093,
+        "linhas": 2582179,
+        "colunas": 37,
+        "documentos_com_metadados_do_arquivo": [],
+        "sha256_v16": "fa20d1174e9faefe8011cf04ebffacc7db674c0209ed408cd8b8ac20ef8cac3a",
+        "sha256_v17": "722324329702828be629f906ba4db281ad17b3b5c22eb41893351e759630e264"
+      }
+    },
+    "evidencia": {
+      "linhas_2_03_por_escopo": [
+        {
+          "consolidated": false,
+          "account_name": "Patrimônio Líquido",
+          "len": 46867
+        },
+        {
+          "consolidated": false,
+          "account_name": "Provisões",
+          "len": 6
+        },
+        {
+          "consolidated": true,
+          "account_name": "Patrimônio Líquido Consolidado",
+          "len": 40095
+        },
+        {
+          "consolidated": true,
+          "account_name": "Provisões",
+          "len": 6
+        }
+      ],
+      "linhas_2_03_09_individual": 0,
+      "observacoes_v16_2": [
+        {
+          "source_consolidated": false,
+          "linha": "sem_linha",
+          "len": 2845
+        },
+        {
+          "source_consolidated": false,
+          "linha": "zero",
+          "len": 10
+        },
+        {
+          "source_consolidated": true,
+          "linha": "sem_linha",
+          "len": 4
+        },
+        {
+          "source_consolidated": true,
+          "linha": "valor",
+          "len": 9849
+        },
+        {
+          "source_consolidated": true,
+          "linha": "zero",
+          "len": 6522
+        }
+      ],
+      "consolidado_sem_linha": [
+        {
+          "company_id": "BR_CVM_003190",
+          "reference_date": "2012-09-30",
+          "status": "available"
+        },
+        {
+          "company_id": "BR_CVM_003190",
+          "reference_date": "2012-12-31",
+          "status": "available"
+        },
+        {
+          "company_id": "BR_CVM_015423",
+          "reference_date": "2024-12-31",
+          "status": "unavailable"
+        },
+        {
+          "company_id": "BR_CVM_021393",
+          "reference_date": "2021-03-31",
+          "status": "available"
+        }
+      ],
+      "regra": {
+        "equity_noncontrolling": "linha 2.03.09 lida; NA onde não há linha (nunca zero)",
+        "equity_controlling": "consolidado com linha: 2.03 - 2.03.09; escopo individual (herdado ou entrada de escopo): 2.03 do individual; consolidado sem linha ou restrita: NA"
+      }
+    }
+  },
+  "dicionario": {
+    "variaveis_novas": [
+      "equity_noncontrolling",
+      "equity_noncontrolling_prior_year_at_current_cutoff",
+      "equity_noncontrolling_average",
+      "equity_controlling",
+      "equity_controlling_prior_year_at_current_cutoff",
+      "equity_controlling_average",
+      "equity_noncontrolling_gate",
+      "equity_noncontrolling_gate_prior_year_at_current_cutoff",
+      "equity_noncontrolling_gate_average"
+    ],
+    "dictionary_supplement": "data/audits/v17_20261030/painel/dicionario_suplemento_v17.csv",
+    "RESTATED_VARS": {
+      "situacao": "lista fixa em marketdata/services/panel_release.py:42-47, código congelado",
+      "faltariam": [
+        "equity_noncontrolling",
+        "equity_controlling"
+      ],
+      "efeito": "o painel principal não traz equity_controlling_restated; os valores reapresentados ficam em painel_reapresentado, que leva todas as variáveis",
+      "exige_edicao_para_a_fase_3": false,
+      "motivo": "nenhuma configuração da base lê uma coluna *_restated de patrimônio; a B/M usa o valor PIT"
+    },
+    "sha256_v15": "36ab114ac9d50319a7a6b8479246e4ab94d4c97a3b6a4f3d73c55ea61fb77984",
+    "sha256_v17": "57431831da3336a176f3ffb66fdad692a5630d48bd51d1a37477cca066f93af7"
+  },
+  "contratos": {
+    "integracao": {
+      "receitas": [
+        33,
+        38
+      ],
+      "identidades": [
+        10,
+        11
+      ],
+      "dfc_method_guard_ids": 3095,
+      "dfc_method_guard_escopos": 13,
+      "basis_status_evidence": {
+        "version": "basis-status-evidence-v17-20261030"
+      },
+      "sha256_antes": "c950cb043a2611fdb334d38aa7c99e9c01e1a5e6e22e822f17665c17f2a56be2",
+      "sha256_v17": "cca0d99009d8b23c86e2fb596f788a7e17a68565562a55febcb60ae1d23f4998"
+    },
+    "reintegracao": {
+      "receitas": [
+        33,
+        33
+      ],
+      "identidades": [
+        10,
+        11
+      ],
+      "dfc_method_guard_ids": 3095,
+      "dfc_method_guard_escopos": 13,
+      "basis_status_evidence": {
+        "version": "basis-status-evidence-v17-20261030"
+      },
+      "sha256_antes": "c7b4d98c78adfdd80793566fa0611f26f5b03a6d0cca622cb601cb3d8fa2b195",
+      "sha256_v17": "8803c8c463a5c0da279bf0bb8fb975db74aef78446e2a9a55e133af098dae6fb"
+    }
+  },
+  "configuracoes": {
+    "estagios": {
+      "basic_config_v16.json": {
+        "arquivo": "basic_config_v17.json",
+        "chaves": [
+          "account_controls",
+          "dictionary",
+          "prior_year_balance_zero_comparative_rules[2]"
+        ]
+      },
+      "basic_config_v16_reapresentado.json": {
+        "arquivo": "basic_config_v17_reapresentado.json",
+        "chaves": [
+          "account_controls",
+          "dictionary",
+          "prior_year_balance_zero_comparative_rules[2]"
+        ]
+      },
+      "legacy_config_v16.json": {
+        "arquivo": "legacy_config_v17.json",
+        "chaves": [
+          "account_controls"
+        ]
+      },
+      "legacy_config_v16_reapresentado.json": {
+        "arquivo": "legacy_config_v17_reapresentado.json",
+        "chaves": [
+          "account_controls"
+        ]
+      },
+      "current_config_v16.json": {
+        "arquivo": "current_config_v17.json",
+        "chaves": [
+          "account_controls"
+        ]
+      },
+      "current_config_v16_reapresentado.json": {
+        "arquivo": "current_config_v17_reapresentado.json",
+        "chaves": [
+          "account_controls"
+        ]
+      },
+      "individual_config_icpc09_v16.json": {
+        "arquivo": "individual_config_icpc09_v17.json",
+        "chaves": [
+          "account_controls"
+        ]
+      }
+    },
+    "rodadas": {
+      "run_pit_v16_2.json": {
+        "arquivo": "run_pit_v17.json",
+        "trocas": 10,
+        "chaves_novas": []
+      },
+      "run_restated_v16_2.json": {
+        "arquivo": "run_restated_v17.json",
+        "trocas": 10,
+        "chaves_novas": []
+      },
+      "run_icpc09_v16_2.json": {
+        "arquivo": "run_icpc09_v17.json",
+        "trocas": 5,
+        "chaves_novas": []
+      },
+      "reintegrar_pit_v16_2.json": {
+        "arquivo": "reintegrar_pit_v17.json",
+        "trocas": 3,
+        "chaves_novas": []
+      },
+      "reintegrar_restated_v16_2.json": {
+        "arquivo": "reintegrar_restated_v17.json",
+        "trocas": 3,
+        "chaves_novas": []
+      },
+      "lacunas_pit_v16_2.json": {
+        "arquivo": "lacunas_pit_v17.json",
+        "trocas": 1,
+        "chaves_novas": [
+          "accumulated_operand_naming"
+        ]
+      },
+      "lacunas_restated_v16_2.json": {
+        "arquivo": "lacunas_restated_v17.json",
+        "trocas": 1,
+        "chaves_novas": [
+          "accumulated_operand_naming"
+        ]
+      },
+      "lacunas_pit_v16_2_final.json": {
+        "arquivo": "lacunas_pit_v17_final.json",
+        "trocas": 2,
+        "chaves_novas": [
+          "accumulated_operand_naming"
+        ]
+      }
+    },
+    "chaves": {
+      "mechanical_zero_windows": "controles v12, política de AccountingControls (catálogo v8)",
+      "prior_year_balance_zero_comparative_rules": "+ MECHANICAL_ZERO_WINDOW_ em basic e basic_reapresentado",
+      "accepted_quarters.dfc_method_guard": "contratos de integração e de reintegração",
+      "accepted_quarters.basis_status_evidence": "contratos de integração e de reintegração",
+      "use_analytical_scale": "policy_B_v17 (comparison_allowance e route_relative_tolerance)",
+      "declared_scale_guard": "policy_B_v17",
+      "accumulated_operand_naming": "lacunas_pit, lacunas_restated e lacunas_pit_final",
+      "strict": "não se aplica a esta rodada: signal_previous_selection_strict e event_dates_strict são da formação (Fase 4) e strict_checks é do portão de pesquisa"
+    }
+  },
+  "scripts": {
+    "rodar_v17.sh": {
+      "origem": "rodar_v16_2.sh",
+      "trocas": 8
+    },
+    "rodar_piloto_v17.sh": {
+      "origem": "rodar_piloto_v16_2.sh",
+      "trocas": 7
+    },
+    "copiar_para_o_projeto.py": {
+      "origem": "copiar_para_o_projeto.py",
+      "trocas": 4
+    }
+  },
+  "carga": {
+    "basic_config_v17.json": {
+      "alertas_de_versao": [
+        {
+          "status": "operand_equivalent_on_later_version",
+          "document_key": "BR_CVM_011592|DFP|2016-12-31|4|64774",
+          "observation_document": "BR_CVM_011592|DFP|2016-12-31|3|63891",
+          "entry_filing_version": 4,
+          "observation_filing_version": 3
+        },
+        {
+          "status": "operand_equivalent_on_later_version",
+          "document_key": "BR_CVM_022691|DFP|2016-12-31|2|65995",
+          "observation_document": "BR_CVM_022691|DFP|2016-12-31|1|62479",
+          "entry_filing_version": 2,
+          "observation_filing_version": 1
+        },
+        {
+          "status": "operand_equivalent_on_later_version",
+          "document_key": "BR_CVM_022691|ITR|2018-03-31|2|77086",
+          "observation_document": "BR_CVM_022691|ITR|2018-03-31|1|73882",
+          "entry_filing_version": 2,
+          "observation_filing_version": 1
+        },
+        {
+          "status": "operand_equivalent_on_later_version",
+          "document_key": "BR_CVM_022780|ITR|2013-09-30|2|38137",
+          "observation_document": "BR_CVM_022780|ITR|2013-09-30|1|32655",
+          "entry_filing_version": 2,
+          "observation_filing_version": 1
+        },
+        {
+          "status": "operand_equivalent_on_later_version",
+          "document_key": "BR_CVM_025089|DFP|2020-12-31|2|102758",
+          "observation_document": "BR_CVM_025089|DFP|2020-12-31|1|100765",
+          "entry_filing_version": 2,
+          "observation_filing_version": 1
+        },
+        {
+          "status": "operand_equivalent_on_later_version",
+          "document_key": "BR_CVM_025372|DFP|2019-12-31|3|99878",
+          "observation_document": "BR_CVM_025372|DFP|2019-12-31|2|99174",
+          "entry_filing_version": 3,
+          "observation_filing_version": 2
+        }
+      ],
+      "controles": 1317635,
+      "regras_de_saldo": [
+        "MECHANICAL_ZERO_COMPARATIVE_",
+        "REVIEWED_COMPARATIVE_",
+        "MECHANICAL_ZERO_WINDOW_"
+      ]
+    },
+    "basic_config_v17_reapresentado.json": {
+      "alertas_de_versao": [
+        {
+          "status": "operand_equivalent_on_later_version",
+          "document_key": "BR_CVM_005258|ITR|2016-06-30|2|58482",
+          "observation_document": "BR_CVM_005258|ITR|2016-06-30|1|58312",
+          "entry_filing_version": 2,
+          "observation_filing_version": 1
+        },
+        {
+          "status": "operand_equivalent_on_later_version",
+          "document_key": "BR_CVM_011258|DFP|2012-12-31|4|24826",
+          "observation_document": "BR_CVM_011258|DFP|2012-12-31|1|24588",
+          "entry_filing_version": 4,
+          "observation_filing_version": 1
+        },
+        {
+          "status": "operand_equivalent_on_later_version",
+          "document_key": "BR_CVM_011592|DFP|2016-12-31|3|63891",
+          "observation_document": "BR_CVM_011592|DFP|2016-12-31|1|63739",
+          "entry_filing_version": 3,
+          "observation_filing_version": 1
+        },
+        {
+          "status": "operand_equivalent_on_later_version",
+          "document_key": "BR_CVM_011592|DFP|2016-12-31|4|64774",
+          "observation_document": "BR_CVM_011592|DFP|2016-12-31|1|63739",
+          "entry_filing_version": 4,
+          "observation_filing_version": 1
+        },
+        {
+          "status": "operand_equivalent_on_later_version",
+          "document_key": "BR_CVM_014443|ITR|2024-06-30|2|140663",
+          "observation_document": "BR_CVM_014443|ITR|2024-06-30|1|140640",
+          "entry_filing_version": 2,
+          "observation_filing_version": 1
+        },
+        {
+          "status": "operand_equivalent_on_later_version",
+          "document_key": "BR_CVM_016993|ITR|2011-03-31|2|8211",
+          "observation_document": "BR_CVM_016993|ITR|2011-03-31|1|8171",
+          "entry_filing_version": 2,
+          "observation_filing_version": 1
+        },
+        {
+          "status": "operand_equivalent_on_later_version",
+          "document_key": "BR_CVM_022691|DFP|2016-12-31|2|65995",
+          "observation_document": "BR_CVM_022691|DFP|2016-12-31|1|62479",
+          "entry_filing_version": 2,
+          "observation_filing_version": 1
+        },
+        {
+          "status": "operand_equivalent_on_later_version",
+          "document_key": "BR_CVM_022691|DFP|2017-12-31|3|72888",
+          "observation_document": "BR_CVM_022691|DFP|2017-12-31|1|72686",
+          "entry_filing_version": 3,
+          "observation_filing_version": 1
+        },
+        {
+          "status": "operand_equivalent_on_later_version",
+          "document_key": "BR_CVM_022691|ITR|2018-03-31|2|77086",
+          "observation_document": "BR_CVM_022691|ITR|2018-03-31|1|73882",
+          "entry_filing_version": 2,
+          "observation_filing_version": 1
+        },
+        {
+          "status": "operand_equivalent_on_later_version",
+          "document_key": "BR_CVM_022780|ITR|2013-09-30|2|38137",
+          "observation_document": "BR_CVM_022780|ITR|2013-09-30|1|32655",
+          "entry_filing_version": 2,
+          "observation_filing_version": 1
+        },
+        {
+          "status": "operand_equivalent_on_later_version",
+          "document_key": "BR_CVM_025089|DFP|2020-12-31|2|102758",
+          "observation_document": "BR_CVM_025089|DFP|2020-12-31|1|100765",
+          "entry_filing_version": 2,
+          "observation_filing_version": 1
+        },
+        {
+          "status": "operand_equivalent_on_later_version",
+          "document_key": "BR_CVM_025089|DFP|2021-12-31|2|113174",
+          "observation_document": "BR_CVM_025089|DFP|2021-12-31|1|112609",
+          "entry_filing_version": 2,
+          "observation_filing_version": 1
+        },
+        {
+          "status": "operand_equivalent_on_later_version",
+          "document_key": "BR_CVM_025089|ITR|2022-03-31|2|116827",
+          "observation_document": "BR_CVM_025089|ITR|2022-03-31|1|114425",
+          "entry_filing_version": 2,
+          "observation_filing_version": 1
+        },
+        {
+          "status": "operand_equivalent_on_later_version",
+          "document_key": "BR_CVM_025232|ITR|2021-06-30|2|107957",
+          "observation_document": "BR_CVM_025232|ITR|2021-06-30|1|107950",
+          "entry_filing_version": 2,
+          "observation_filing_version": 1
+        },
+        {
+          "status": "operand_equivalent_on_later_version",
+          "document_key": "BR_CVM_025372|DFP|2019-12-31|3|99878",
+          "observation_document": "BR_CVM_025372|DFP|2019-12-31|1|97517",
+          "entry_filing_version": 3,
+          "observation_filing_version": 1
+        },
+        {
+          "status": "operand_equivalent_on_later_version",
+          "document_key": "BR_CVM_025704|DFP|2021-12-31|2|113253",
+          "observation_document": "BR_CVM_025704|DFP|2021-12-31|1|113184",
+          "entry_filing_version": 2,
+          "observation_filing_version": 1
+        }
+      ],
+      "controles": 1317635,
+      "regras_de_saldo": [
+        "MECHANICAL_ZERO_COMPARATIVE_",
+        "REVIEWED_COMPARATIVE_",
+        "MECHANICAL_ZERO_WINDOW_"
+      ]
+    },
+    "politica_b": "23a15b9b5d6d00ea1512ba88a0245f26694d03f72557f4cce9b52813fb6e84da"
+  }
+}

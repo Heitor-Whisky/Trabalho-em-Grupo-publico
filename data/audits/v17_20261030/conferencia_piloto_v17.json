@@ -1,0 +1,4528 @@
+{
+ "companhias": {
+  "BR_CVM_005380": "Altona",
+  "BR_CVM_022691": "Locamerica",
+  "BR_CVM_025089": "Petz",
+  "BR_CVM_011258": "Telebras",
+  "BR_CVM_005258": "Raia Drogasil",
+  "BR_CVM_025690": "Mater Dei",
+  "BR_CVM_026069": "Armac",
+  "BR_CVM_020184": "CCX",
+  "BR_CVM_025232": "Méliuz",
+  "BR_CVM_018368": "Rio Paranapanema",
+  "BR_CVM_010960": "Springer",
+  "BR_CVM_006815": "IGB",
+  "BR_CVM_022330": "RJ Capital",
+  "BR_CVM_008656": "Gerdau (GOAU)",
+  "BR_CVM_020575": "JBS",
+  "BR_CVM_014664": "Schulz"
+ },
+ "simulacao": {
+  "Raia Drogasil": {
+   "celulas": 12,
+   "iguais": 12,
+   "diferentes": []
+  },
+  "Altona": {
+   "celulas": 2,
+   "iguais": 2,
+   "diferentes": []
+  },
+  "IGB": {
+   "celulas": 0,
+   "iguais": 0,
+   "diferentes": []
+  },
+  "Gerdau (GOAU)": {
+   "celulas": 0,
+   "iguais": 0,
+   "diferentes": []
+  },
+  "Springer": {
+   "celulas": 0,
+   "iguais": 0,
+   "diferentes": []
+  },
+  "Telebras": {
+   "celulas": 2,
+   "iguais": 2,
+   "diferentes": []
+  },
+  "Schulz": {
+   "celulas": 0,
+   "iguais": 0,
+   "diferentes": []
+  },
+  "Rio Paranapanema": {
+   "celulas": 1,
+   "iguais": 1,
+   "diferentes": []
+  },
+  "CCX": {
+   "celulas": 3,
+   "iguais": 3,
+   "diferentes": []
+  },
+  "JBS": {
+   "celulas": 0,
+   "iguais": 0,
+   "diferentes": []
+  },
+  "RJ Capital": {
+   "celulas": 0,
+   "iguais": 0,
+   "diferentes": []
+  },
+  "Locamerica": {
+   "celulas": 4,
+   "iguais": 4,
+   "diferentes": []
+  },
+  "Petz": {
+   "celulas": 1,
+   "iguais": 1,
+   "diferentes": []
+  },
+  "Méliuz": {
+   "celulas": 1,
+   "iguais": 1,
+   "diferentes": []
+  },
+  "Mater Dei": {
+   "celulas": 7,
+   "iguais": 7,
+   "diferentes": []
+  },
+  "Armac": {
+   "celulas": 4,
+   "iguais": 4,
+   "diferentes": []
+  }
+ },
+ "valores": [
+  {
+   "companhia": "Armac",
+   "referencia": "2022-03-31",
+   "variavel": "revenue_ttm",
+   "previsto": 533415000.0,
+   "obtido": 533415000.0,
+   "ok": true
+  },
+  {
+   "companhia": "Armac",
+   "referencia": "2022-03-31",
+   "variavel": "cfo_ttm",
+   "previsto": -599726000.0,
+   "obtido": -599726000.0,
+   "ok": true
+  },
+  {
+   "companhia": "Armac",
+   "referencia": "2022-03-31",
+   "variavel": "ebit_ttm",
+   "previsto": 173157000.0,
+   "obtido": 173157000.0,
+   "ok": true
+  },
+  {
+   "companhia": "Rio Paranapanema",
+   "referencia": "2023-12-31",
+   "variavel": "assets",
+   "previsto": 3689053000.0,
+   "obtido": 3689053000.0,
+   "ok": true
+  },
+  {
+   "companhia": "Rio Paranapanema",
+   "referencia": "2023-12-31",
+   "variavel": "equity_total",
+   "previsto": 1822144000.0,
+   "obtido": 1822144000.0,
+   "ok": true
+  },
+  {
+   "companhia": "Locamerica",
+   "referencia": "2017-06-30",
+   "variavel": "cfo_ttm",
+   "previsto": 247234000.0,
+   "obtido": 247234000.0,
+   "ok": true
+  },
+  {
+   "companhia": "Locamerica",
+   "referencia": "2017-09-30",
+   "variavel": "cfo_ttm",
+   "previsto": 227522000.0,
+   "obtido": 227522000.0,
+   "ok": true
+  },
+  {
+   "companhia": "Locamerica",
+   "referencia": "2018-03-31",
+   "variavel": "cfo_ttm",
+   "previsto": 103334000.0,
+   "obtido": 103334000.0,
+   "ok": true
+  }
+ ],
+ "linhas": [
+  {
+   "companhia": "Raia Drogasil",
+   "referencia": "2012-03-31",
+   "variavel": "cfo_ttm",
+   "v16_2": null,
+   "v17": -46651000.0,
+   "preenchida": true
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "referencia": "2012-03-31",
+   "variavel": "ebit_ttm",
+   "v16_2": null,
+   "v17": 91514000.0,
+   "preenchida": true
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "referencia": "2012-03-31",
+   "variavel": "revenue_ttm",
+   "v16_2": null,
+   "v17": 3444416000.0,
+   "preenchida": true
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "referencia": "2012-03-31",
+   "variavel": "revenue_ytd_same_doc_prior_year",
+   "v16_2": null,
+   "v17": 522050000.0,
+   "preenchida": true
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "referencia": "2012-06-30",
+   "variavel": "cfo_ttm",
+   "v16_2": null,
+   "v17": -47564000.0,
+   "preenchida": true
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "referencia": "2012-06-30",
+   "variavel": "ebit_ttm",
+   "v16_2": null,
+   "v17": 122960000.0,
+   "preenchida": true
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "referencia": "2012-06-30",
+   "variavel": "revenue_ttm",
+   "v16_2": null,
+   "v17": 4200302000.0,
+   "preenchida": true
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "referencia": "2012-06-30",
+   "variavel": "revenue_ytd_same_doc_prior_year",
+   "v16_2": null,
+   "v17": 1089596000.0,
+   "preenchida": true
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "referencia": "2012-09-30",
+   "variavel": "cfo_ttm",
+   "v16_2": null,
+   "v17": 88463000.0,
+   "preenchida": true
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "referencia": "2012-09-30",
+   "variavel": "ebit_ttm",
+   "v16_2": null,
+   "v17": 137623000.0,
+   "preenchida": true
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "referencia": "2012-09-30",
+   "variavel": "revenue_ttm",
+   "v16_2": null,
+   "v17": 4995691000.0,
+   "preenchida": true
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "referencia": "2012-09-30",
+   "variavel": "revenue_ytd_same_doc_prior_year",
+   "v16_2": null,
+   "v17": 1690418000.0,
+   "preenchida": true
+  },
+  {
+   "companhia": "Altona",
+   "referencia": "2018-09-30",
+   "variavel": "cfo_ttm",
+   "v16_2": null,
+   "v17": -14924000.0,
+   "preenchida": true
+  },
+  {
+   "companhia": "Telebras",
+   "referencia": "2013-06-30",
+   "variavel": "cfo_ttm",
+   "v16_2": null,
+   "v17": -12463000.0,
+   "preenchida": true
+  },
+  {
+   "companhia": "Telebras",
+   "referencia": "2013-09-30",
+   "variavel": "cfo_ttm",
+   "v16_2": null,
+   "v17": -71976000.0,
+   "preenchida": true
+  },
+  {
+   "companhia": "Telebras",
+   "referencia": "2013-09-30",
+   "variavel": "cfo_ttm",
+   "v16_2": null,
+   "v17": -71976000.0,
+   "preenchida": true
+  },
+  {
+   "companhia": "CCX",
+   "referencia": "2012-09-30",
+   "variavel": "cfo_ttm",
+   "v16_2": null,
+   "v17": 474815000.0,
+   "preenchida": true
+  },
+  {
+   "companhia": "CCX",
+   "referencia": "2013-03-31",
+   "variavel": "cfo_ttm",
+   "v16_2": 414044000.0,
+   "v17": 414092000.0,
+   "preenchida": true
+  },
+  {
+   "companhia": "Locamerica",
+   "referencia": "2017-06-30",
+   "variavel": "cfo_ttm",
+   "v16_2": null,
+   "v17": 247234000.0,
+   "preenchida": true
+  },
+  {
+   "companhia": "Locamerica",
+   "referencia": "2017-09-30",
+   "variavel": "cfo_ttm",
+   "v16_2": null,
+   "v17": 227522000.0,
+   "preenchida": true
+  },
+  {
+   "companhia": "Locamerica",
+   "referencia": "2018-03-31",
+   "variavel": "cfo_ttm",
+   "v16_2": null,
+   "v17": 103334000.0,
+   "preenchida": true
+  },
+  {
+   "companhia": "Locamerica",
+   "referencia": "2018-03-31",
+   "variavel": "revenue_ytd_same_doc_prior_year",
+   "v16_2": null,
+   "v17": 204902000.0,
+   "preenchida": true
+  },
+  {
+   "companhia": "Petz",
+   "referencia": "2021-09-30",
+   "variavel": "cfo_ttm",
+   "v16_2": null,
+   "v17": 191509000.0,
+   "preenchida": true
+  },
+  {
+   "companhia": "Méliuz",
+   "referencia": "2021-06-30",
+   "variavel": "cfo_ttm",
+   "v16_2": null,
+   "v17": -6945000.0,
+   "preenchida": true
+  },
+  {
+   "companhia": "Mater Dei",
+   "referencia": "2021-12-31",
+   "variavel": "revenue_ytd_same_doc_prior_year",
+   "v16_2": null,
+   "v17": 717861000.0,
+   "preenchida": true
+  },
+  {
+   "companhia": "Mater Dei",
+   "referencia": "2022-03-31",
+   "variavel": "cfo_ttm",
+   "v16_2": null,
+   "v17": 174814000.0,
+   "preenchida": true
+  },
+  {
+   "companhia": "Mater Dei",
+   "referencia": "2022-03-31",
+   "variavel": "ebit_ttm",
+   "v16_2": 253885000.0,
+   "v17": 253885000.0,
+   "preenchida": true
+  },
+  {
+   "companhia": "Mater Dei",
+   "referencia": "2022-03-31",
+   "variavel": "revenue_ttm",
+   "v16_2": 1140280000.0,
+   "v17": 1140280000.0,
+   "preenchida": true
+  },
+  {
+   "companhia": "Mater Dei",
+   "referencia": "2022-03-31",
+   "variavel": "revenue_ytd_same_doc_prior_year",
+   "v16_2": null,
+   "v17": 226760000.0,
+   "preenchida": true
+  },
+  {
+   "companhia": "Mater Dei",
+   "referencia": "2022-06-30",
+   "variavel": "cfo_ttm",
+   "v16_2": null,
+   "v17": 171916000.0,
+   "preenchida": true
+  },
+  {
+   "companhia": "Mater Dei",
+   "referencia": "2022-06-30",
+   "variavel": "revenue_ytd_same_doc_prior_year",
+   "v16_2": null,
+   "v17": 495690000.0,
+   "preenchida": true
+  },
+  {
+   "companhia": "Armac",
+   "referencia": "2022-03-31",
+   "variavel": "cfo_ttm",
+   "v16_2": -705944000.0,
+   "v17": -599726000.0,
+   "preenchida": true
+  },
+  {
+   "companhia": "Armac",
+   "referencia": "2022-03-31",
+   "variavel": "ebit_ttm",
+   "v16_2": 192131000.0,
+   "v17": 173157000.0,
+   "preenchida": true
+  },
+  {
+   "companhia": "Armac",
+   "referencia": "2022-03-31",
+   "variavel": "revenue_ttm",
+   "v16_2": 585170000.0,
+   "v17": 533415000.0,
+   "preenchida": true
+  },
+  {
+   "companhia": "Armac",
+   "referencia": "2022-03-31",
+   "variavel": "revenue_ytd_same_doc_prior_year",
+   "v16_2": 0.0,
+   "v17": 51755000.0,
+   "preenchida": true
+  }
+ ],
+ "causas": {
+  "linhas_A": 742,
+  "linhas_B": 742,
+  "observacoes_so_em_A": 0,
+  "observacoes_so_em_B": 0,
+  "celulas_de_politica": 0,
+  "celulas_de_variavel": 789,
+  "por_sentido": {
+   "na_para_valor": 419,
+   "valor_alterado": 288,
+   "valor_para_na": 82
+  },
+  "por_causa": {
+   "escopo_v17": 386,
+   "escala_v17+motor_v17": 227,
+   "escopo_v17+regra_zero_v17": 132,
+   "regra_zero_v17": 40,
+   "motor_v17": 2,
+   "derivada:motor_v17": 2
+  },
+  "causas_elementares": [
+   "escala_v17",
+   "escopo_v17",
+   "motor_v17",
+   "regra_zero_v17"
+  ],
+  "fora_da_lista": [],
+  "companhias": [
+   "BR_CVM_005258",
+   "BR_CVM_005380",
+   "BR_CVM_006815",
+   "BR_CVM_010960",
+   "BR_CVM_011258",
+   "BR_CVM_018368",
+   "BR_CVM_020184",
+   "BR_CVM_022330",
+   "BR_CVM_022691",
+   "BR_CVM_025089",
+   "BR_CVM_025232",
+   "BR_CVM_025690",
+   "BR_CVM_026069"
+  ],
+  "outra": 0,
+  "outras": [],
+  "motor_v17_so": 2,
+  "motor_v17_so_celulas": [
+   {
+    "company_id": "BR_CVM_022330",
+    "reference_date": "2013-03-31",
+    "a": "-1142416.0",
+    "b": null,
+    "variable": "cfo_ttm",
+    "sentido": "valor_para_na",
+    "causa": "motor_v17"
+   },
+   {
+    "company_id": "BR_CVM_022330",
+    "reference_date": "2013-03-31",
+    "a": "-1142416.0",
+    "b": null,
+    "variable": "round7__cfo_ttm",
+    "sentido": "valor_para_na",
+    "causa": "motor_v17"
+   }
+  ],
+  "colunas_so_em_A": [],
+  "colunas_novas": [
+   "equity_controlling",
+   "equity_controlling_average",
+   "equity_controlling_prior_year_at_current_cutoff",
+   "equity_noncontrolling",
+   "equity_noncontrolling_average",
+   "equity_noncontrolling_gate",
+   "equity_noncontrolling_gate_average",
+   "equity_noncontrolling_gate_prior_year_at_current_cutoff",
+   "equity_noncontrolling_prior_year_at_current_cutoff"
+  ],
+  "colunas_novas_fora_da_lista": [],
+  "conta_nova_celulas": {
+   "equity_controlling": 742,
+   "equity_controlling_average": 562,
+   "equity_controlling_prior_year_at_current_cutoff": 655,
+   "equity_noncontrolling": 570,
+   "equity_noncontrolling_average": 227,
+   "equity_noncontrolling_gate": 570,
+   "equity_noncontrolling_gate_average": 0,
+   "equity_noncontrolling_gate_prior_year_at_current_cutoff": 508,
+   "equity_noncontrolling_prior_year_at_current_cutoff": 508
+  }
+ },
+ "conta": {
+  "por_caso": {
+   "consolidado_com_linha_confere": 570,
+   "individual_igual_ao_total": 171,
+   "linha_individual_por_entrada_de_escopo": 1
+  },
+  "por_companhia": [
+   {
+    "companhia": "Raia Drogasil",
+    "consolidado_com_linha_confere": 52,
+    "individual_igual_ao_total": 10
+   },
+   {
+    "companhia": "Altona",
+    "consolidado_com_linha_confere": 33,
+    "individual_igual_ao_total": 29
+   },
+   {
+    "companhia": "IGB",
+    "consolidado_com_linha_confere": 47
+   },
+   {
+    "companhia": "Gerdau (GOAU)",
+    "consolidado_com_linha_confere": 62
+   },
+   {
+    "companhia": "Springer",
+    "consolidado_com_linha_confere": 29,
+    "individual_igual_ao_total": 9
+   },
+   {
+    "companhia": "Telebras",
+    "consolidado_com_linha_confere": 15,
+    "individual_igual_ao_total": 47
+   },
+   {
+    "companhia": "Schulz",
+    "consolidado_com_linha_confere": 62
+   },
+   {
+    "companhia": "Rio Paranapanema",
+    "consolidado_com_linha_confere": 34,
+    "individual_igual_ao_total": 27,
+    "linha_individual_por_entrada_de_escopo": 1
+   },
+   {
+    "companhia": "CCX",
+    "consolidado_com_linha_confere": 43,
+    "individual_igual_ao_total": 5
+   },
+   {
+    "companhia": "JBS",
+    "consolidado_com_linha_confere": 62
+   },
+   {
+    "companhia": "RJ Capital",
+    "consolidado_com_linha_confere": 4,
+    "individual_igual_ao_total": 13
+   },
+   {
+    "companhia": "Locamerica",
+    "consolidado_com_linha_confere": 49,
+    "individual_igual_ao_total": 9
+   },
+   {
+    "companhia": "Petz",
+    "consolidado_com_linha_confere": 19,
+    "individual_igual_ao_total": 7
+   },
+   {
+    "companhia": "Méliuz",
+    "consolidado_com_linha_confere": 24,
+    "individual_igual_ao_total": 3
+   },
+   {
+    "companhia": "Mater Dei",
+    "consolidado_com_linha_confere": 20,
+    "individual_igual_ao_total": 3
+   },
+   {
+    "companhia": "Armac",
+    "consolidado_com_linha_confere": 15,
+    "individual_igual_ao_total": 9
+   }
+  ],
+  "linhas_com_nao_controladores_diferente_de_zero": 299,
+  "direcao_errada": 0,
+  "erros": [],
+  "gate_diferente_de_equity_noncontrolling": 0,
+  "ultrapassa_total": 0,
+  "negativos_nao_controladores": [
+   {
+    "company_id": "BR_CVM_014664",
+    "reference_date": "2023-09-30",
+    "equity_total": 1254909000.0,
+    "equity_noncontrolling": -40000.0,
+    "equity_controlling": 1254949000.0
+   },
+   {
+    "company_id": "BR_CVM_020184",
+    "reference_date": "2012-12-31",
+    "equity_total": 717372000.0,
+    "equity_noncontrolling": -5000.0,
+    "equity_controlling": 717377000.0
+   },
+   {
+    "company_id": "BR_CVM_020184",
+    "reference_date": "2013-03-31",
+    "equity_total": 693195000.0,
+    "equity_noncontrolling": -7000.0,
+    "equity_controlling": 693202000.0
+   },
+   {
+    "company_id": "BR_CVM_020184",
+    "reference_date": "2013-06-30",
+    "equity_total": 745918000.0,
+    "equity_noncontrolling": -6000.0,
+    "equity_controlling": 745924000.0
+   },
+   {
+    "company_id": "BR_CVM_020184",
+    "reference_date": "2013-09-30",
+    "equity_total": 740062000.0,
+    "equity_noncontrolling": -7000.0,
+    "equity_controlling": 740069000.0
+   },
+   {
+    "company_id": "BR_CVM_020184",
+    "reference_date": "2013-12-31",
+    "equity_total": 209628000.0,
+    "equity_noncontrolling": -59000.0,
+    "equity_controlling": 209687000.0
+   },
+   {
+    "company_id": "BR_CVM_020184",
+    "reference_date": "2014-03-31",
+    "equity_total": 196367000.0,
+    "equity_noncontrolling": -60000.0,
+    "equity_controlling": 196427000.0
+   },
+   {
+    "company_id": "BR_CVM_020184",
+    "reference_date": "2014-06-30",
+    "equity_total": 176963000.0,
+    "equity_noncontrolling": -61000.0,
+    "equity_controlling": 177024000.0
+   },
+   {
+    "company_id": "BR_CVM_020184",
+    "reference_date": "2014-09-30",
+    "equity_total": 191070000.0,
+    "equity_noncontrolling": -62000.0,
+    "equity_controlling": 191132000.0
+   },
+   {
+    "company_id": "BR_CVM_020184",
+    "reference_date": "2014-12-31",
+    "equity_total": 205566000.0,
+    "equity_noncontrolling": -62000.0,
+    "equity_controlling": 205628000.0
+   }
+  ]
+ },
+ "rio_2023_12": [
+  {
+   "company_id": "BR_CVM_018368",
+   "reference_date": "2023-12-31",
+   "equity_total": 1822144000.0,
+   "equity_noncontrolling": null,
+   "equity_controlling": 1822144000.0,
+   "equity_noncontrolling_gate": null,
+   "source_consolidated": true,
+   "scope_inherited": false,
+   "caso": "linha_individual_por_entrada_de_escopo"
+  }
+ ],
+ "decisoes": [
+  {
+   "companhia": "Altona",
+   "documento": "72701",
+   "decisao": "entrada",
+   "categoria": "documented_consolidated_absence",
+   "na_trilha": true,
+   "situacao": "lida"
+  },
+  {
+   "companhia": "Telebras",
+   "documento": "24826",
+   "decisao": "entrada",
+   "categoria": "documented_consolidated_absence",
+   "na_trilha": true,
+   "situacao": "lida"
+  },
+  {
+   "companhia": "CCX",
+   "documento": "15591",
+   "decisao": "entrada",
+   "categoria": "documented_consolidated_absence",
+   "na_trilha": true,
+   "situacao": "lida"
+  },
+  {
+   "companhia": "CCX",
+   "documento": "24371",
+   "decisao": "regra_zero",
+   "categoria": "regra_zero",
+   "na_trilha": true,
+   "situacao": "lida"
+  },
+  {
+   "companhia": "CCX",
+   "documento": "24371",
+   "decisao": "regra_zero",
+   "categoria": "regra_zero",
+   "na_trilha": true,
+   "situacao": "lida"
+  },
+  {
+   "companhia": "CCX",
+   "documento": "20390",
+   "decisao": "regra_zero",
+   "categoria": "regra_zero",
+   "na_trilha": true,
+   "situacao": "lida"
+  },
+  {
+   "companhia": "CCX",
+   "documento": "20390",
+   "decisao": "regra_zero",
+   "categoria": "regra_zero",
+   "na_trilha": true,
+   "situacao": "lida"
+  },
+  {
+   "companhia": "CCX",
+   "documento": "20390",
+   "decisao": "regra_zero",
+   "categoria": "regra_zero",
+   "na_trilha": true,
+   "situacao": "lida"
+  },
+  {
+   "companhia": "CCX",
+   "documento": "22236",
+   "decisao": "regra_zero",
+   "categoria": "regra_zero",
+   "na_trilha": true,
+   "situacao": "lida"
+  },
+  {
+   "companhia": "CCX",
+   "documento": "22236",
+   "decisao": "regra_zero",
+   "categoria": "regra_zero",
+   "na_trilha": true,
+   "situacao": "lida"
+  },
+  {
+   "companhia": "CCX",
+   "documento": "27002",
+   "decisao": "entrada",
+   "categoria": "operand_level_individual_equivalent",
+   "na_trilha": true,
+   "situacao": "lida"
+  },
+  {
+   "companhia": "CCX",
+   "documento": "27002",
+   "decisao": "regra_zero",
+   "categoria": "regra_zero",
+   "na_trilha": false,
+   "situacao": "nao_lida"
+  },
+  {
+   "companhia": "Locamerica",
+   "documento": "65995",
+   "decisao": "entrada",
+   "categoria": "documented_consolidated_absence",
+   "na_trilha": true,
+   "situacao": "lida"
+  },
+  {
+   "companhia": "Locamerica",
+   "documento": "64636",
+   "decisao": "nao_alterar",
+   "categoria": "documented_consolidated_absence",
+   "na_trilha": null,
+   "situacao": "sem_efeito_esperado"
+  },
+  {
+   "companhia": "Locamerica",
+   "documento": "73882",
+   "decisao": "entrada",
+   "categoria": "operand_level_individual_equivalent",
+   "na_trilha": true,
+   "situacao": "lida"
+  },
+  {
+   "companhia": "Locamerica",
+   "documento": "77086",
+   "decisao": "nao_alterar",
+   "categoria": "operand_level_individual_equivalent",
+   "na_trilha": null,
+   "situacao": "sem_efeito_esperado"
+  },
+  {
+   "companhia": "Petz",
+   "documento": "102758",
+   "decisao": "entrada",
+   "categoria": "documented_consolidated_absence",
+   "na_trilha": true,
+   "situacao": "lida"
+  },
+  {
+   "companhia": "Méliuz",
+   "documento": "107957",
+   "decisao": "entrada",
+   "categoria": "operand_level_individual_equivalent",
+   "na_trilha": true,
+   "situacao": "lida"
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "documento": "17279",
+   "decisao": "entrada",
+   "categoria": "operand_level_individual_equivalent",
+   "na_trilha": true,
+   "situacao": "lida"
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "documento": "20228",
+   "decisao": "entrada",
+   "categoria": "operand_level_individual_equivalent",
+   "na_trilha": true,
+   "situacao": "lida"
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "documento": "20228",
+   "decisao": "entrada",
+   "categoria": "operand_level_individual_equivalent",
+   "na_trilha": true,
+   "situacao": "lida"
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "documento": "22453",
+   "decisao": "entrada",
+   "categoria": "operand_level_individual_equivalent",
+   "na_trilha": true,
+   "situacao": "lida"
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "documento": "22453",
+   "decisao": "entrada",
+   "categoria": "operand_level_individual_equivalent",
+   "na_trilha": true,
+   "situacao": "lida"
+  },
+  {
+   "companhia": "Mater Dei",
+   "documento": "100167",
+   "decisao": "na_justificado",
+   "categoria": "documented_consolidated_absence",
+   "na_trilha": null,
+   "situacao": "sem_efeito_esperado"
+  },
+  {
+   "companhia": "Mater Dei",
+   "documento": "113222",
+   "decisao": "entrada",
+   "categoria": "operand_level_individual_equivalent",
+   "na_trilha": true,
+   "situacao": "lida"
+  },
+  {
+   "companhia": "Mater Dei",
+   "documento": "114849",
+   "decisao": "entrada",
+   "categoria": "operand_level_individual_equivalent",
+   "na_trilha": true,
+   "situacao": "lida"
+  },
+  {
+   "companhia": "Mater Dei",
+   "documento": "119460",
+   "decisao": "entrada",
+   "categoria": "operand_level_individual_equivalent",
+   "na_trilha": true,
+   "situacao": "lida"
+  },
+  {
+   "companhia": "Mater Dei",
+   "documento": "119460",
+   "decisao": "entrada",
+   "categoria": "operand_level_individual_equivalent",
+   "na_trilha": true,
+   "situacao": "lida"
+  },
+  {
+   "companhia": "Rio Paranapanema",
+   "documento": "134350",
+   "decisao": "entrada",
+   "categoria": "operand_level_individual_equivalent",
+   "na_trilha": true,
+   "situacao": "lida"
+  },
+  {
+   "companhia": "Rio Paranapanema",
+   "documento": "134350",
+   "decisao": "regra_zero",
+   "categoria": "regra_zero",
+   "na_trilha": false,
+   "situacao": "nao_lida"
+  },
+  {
+   "companhia": "Rio Paranapanema",
+   "documento": "145123",
+   "decisao": "regra_zero",
+   "categoria": "regra_zero",
+   "na_trilha": false,
+   "situacao": "nao_lida"
+  },
+  {
+   "companhia": "Rio Paranapanema",
+   "documento": "136629",
+   "decisao": "regra_zero",
+   "categoria": "regra_zero",
+   "na_trilha": false,
+   "situacao": "nao_lida"
+  },
+  {
+   "companhia": "Rio Paranapanema",
+   "documento": "141161",
+   "decisao": "regra_zero",
+   "categoria": "regra_zero",
+   "na_trilha": false,
+   "situacao": "nao_lida"
+  },
+  {
+   "companhia": "Rio Paranapanema",
+   "documento": "143167",
+   "decisao": "regra_zero",
+   "categoria": "regra_zero",
+   "na_trilha": false,
+   "situacao": "nao_lida"
+  },
+  {
+   "companhia": "RJ Capital",
+   "documento": "60240",
+   "decisao": "regra_zero",
+   "categoria": "regra_zero",
+   "na_trilha": true,
+   "situacao": "lida"
+  },
+  {
+   "companhia": "RJ Capital",
+   "documento": "60240",
+   "decisao": "regra_zero",
+   "categoria": "regra_zero",
+   "na_trilha": true,
+   "situacao": "lida"
+  },
+  {
+   "companhia": "RJ Capital",
+   "documento": "48474",
+   "decisao": "regra_zero",
+   "categoria": "regra_zero",
+   "na_trilha": true,
+   "situacao": "lida"
+  },
+  {
+   "companhia": "RJ Capital",
+   "documento": "48474",
+   "decisao": "regra_zero",
+   "categoria": "regra_zero",
+   "na_trilha": true,
+   "situacao": "lida"
+  },
+  {
+   "companhia": "RJ Capital",
+   "documento": "48474",
+   "decisao": "regra_zero",
+   "categoria": "regra_zero",
+   "na_trilha": true,
+   "situacao": "lida"
+  },
+  {
+   "companhia": "RJ Capital",
+   "documento": "48932",
+   "decisao": "regra_zero",
+   "categoria": "regra_zero",
+   "na_trilha": true,
+   "situacao": "lida"
+  },
+  {
+   "companhia": "RJ Capital",
+   "documento": "48932",
+   "decisao": "regra_zero",
+   "categoria": "regra_zero",
+   "na_trilha": true,
+   "situacao": "lida"
+  },
+  {
+   "companhia": "RJ Capital",
+   "documento": "48932",
+   "decisao": "regra_zero",
+   "categoria": "regra_zero",
+   "na_trilha": true,
+   "situacao": "lida"
+  },
+  {
+   "companhia": "Armac",
+   "documento": "114649",
+   "decisao": "entrada",
+   "categoria": "operand_level_individual_equivalent",
+   "na_trilha": true,
+   "situacao": "lida"
+  },
+  {
+   "companhia": "Armac",
+   "documento": "114649",
+   "decisao": "regra_zero",
+   "categoria": "regra_zero",
+   "na_trilha": false,
+   "situacao": "nao_lida"
+  },
+  {
+   "companhia": "IGB",
+   "documento": "9734",
+   "decisao": "entrada",
+   "categoria": "regra_fator_escala",
+   "na_trilha": true,
+   "situacao": "lida"
+  },
+  {
+   "companhia": "IGB",
+   "documento": "10485",
+   "decisao": "entrada",
+   "categoria": "regra_fator_escala",
+   "na_trilha": true,
+   "situacao": "lida"
+  },
+  {
+   "companhia": "Springer",
+   "documento": "94368",
+   "decisao": "entrada",
+   "categoria": "regra_fator_escala",
+   "na_trilha": true,
+   "situacao": "lida"
+  },
+  {
+   "companhia": "Springer",
+   "documento": "96316",
+   "decisao": "nao_alterar",
+   "categoria": "regra_fator_escala",
+   "na_trilha": null,
+   "situacao": "sem_efeito_esperado"
+  }
+ ],
+ "causas_por_companhia": [
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "asset_turnover_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "capex",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "capex_extended_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "capex_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "cfo_assets_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "cfo_quarter_same_doc_prior_year",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "cfo_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "cfo_ttm_prior_year_at_current_cutoff",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "cfo_ttm_yoy",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "cfo_ttm_yoy_panel",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "cfo_ytd_same_doc_prior_year",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "cfo_ytd_yoy_same_doc",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "dda_dva_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "dda_estimated_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "dda_income_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "discontinued_profit_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "ebit_margin_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "ebit_quarter_same_doc_prior_year",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "ebit_quarter_yoy_same_doc",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "ebit_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "ebit_ttm_prior_year_at_current_cutoff",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "ebit_ttm_yoy",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "ebit_ttm_yoy_panel",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "ebit_ytd_same_doc_prior_year",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "ebit_ytd_yoy_same_doc",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "ebitda",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "ebitda_estimated_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "ebitda_margin",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "ebitda_margin_estimated",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "ebitda_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "fcf",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "fcf_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "income_tax_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "net_debt_ebitda",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "net_debt_ebitda_estimated_identified",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "net_debt_ebitda_estimated_with_leases",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "net_debt_ebitda_estimated_without_leases",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "net_debt_ebitda_identified",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "net_debt_ebitda_with_leases",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "net_debt_ebitda_without_leases",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "net_income_total_quarter_same_doc_prior_year",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "net_income_total_quarter_yoy_same_doc",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "net_income_total_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "net_income_total_ttm_prior_year_at_current_cutoff",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "net_income_total_ttm_yoy",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "net_income_total_ttm_yoy_panel",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "net_income_total_ytd_same_doc_prior_year",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "net_income_total_ytd_yoy_same_doc",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "net_margin_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "nopat_proxy",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "nopat_research",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "profit_before_tax_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "research_tax_rate",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "revenue_quarter_same_doc_prior_year",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "revenue_quarter_yoy_same_doc",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "revenue_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "revenue_ttm_yoy_panel",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "revenue_ytd_same_doc_prior_year",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "revenue_ytd_yoy_same_doc",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "roa_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "roe_total_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "round7__cfo_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "round7__ebit_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "round7__revenue_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Raia Drogasil",
+   "variable": "tax_rate_proxy",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Altona",
+   "variable": "capex",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "companhia": "Altona",
+   "variable": "capex_extended_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "companhia": "Altona",
+   "variable": "capex_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "companhia": "Altona",
+   "variable": "cfo_assets_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "companhia": "Altona",
+   "variable": "cfo_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "companhia": "Altona",
+   "variable": "dda_dfc_candidate_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "companhia": "Altona",
+   "variable": "dda_estimated_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Altona",
+   "variable": "ebitda_estimated_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Altona",
+   "variable": "ebitda_margin_estimated",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Altona",
+   "variable": "fcf",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "companhia": "Altona",
+   "variable": "fcf_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "companhia": "Altona",
+   "variable": "net_debt_ebitda_estimated_identified",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Altona",
+   "variable": "net_debt_ebitda_estimated_with_leases",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Altona",
+   "variable": "net_debt_ebitda_estimated_without_leases",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Altona",
+   "variable": "round7__cfo_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "asset_turnover_ttm",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "IGB",
+   "variable": "assets",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "assets_average",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "IGB",
+   "variable": "assets_prior_year_at_current_cutoff",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "IGB",
+   "variable": "cash",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "cfo_assets_ttm",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "IGB",
+   "variable": "cfo_quarter",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "cfo_quarter_same_doc",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "IGB",
+   "variable": "cfo_quarter_same_doc_prior_year",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "IGB",
+   "variable": "cfo_ttm",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "cfo_ttm_yoy_panel",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "cfo_ytd_same_doc",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "cfo_ytd_same_doc_prior_year",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "IGB",
+   "variable": "dda_dva_quarter",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "dda_dva_ttm",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "dda_estimated_quarter",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "dda_estimated_ttm",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "dda_income_quarter",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "dda_income_ttm",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "debt_long",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "debt_short",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "ebit_margin_ttm",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_para_na",
+   "len": 1
+  },
+  {
+   "companhia": "IGB",
+   "variable": "ebit_quarter",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "ebit_quarter_same_doc",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "ebit_quarter_same_doc_prior_year",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "ebit_ttm",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "ebit_ttm_prior_year_at_current_cutoff",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "IGB",
+   "variable": "ebit_ttm_yoy_panel",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "IGB",
+   "variable": "ebit_ttm_yoy_panel",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_para_na",
+   "len": 1
+  },
+  {
+   "companhia": "IGB",
+   "variable": "ebit_ytd_same_doc",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "ebit_ytd_same_doc_prior_year",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "ebitda",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "ebitda_estimated_quarter",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "ebitda_estimated_ttm",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "ebitda_margin",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_para_na",
+   "len": 1
+  },
+  {
+   "companhia": "IGB",
+   "variable": "ebitda_margin_estimated",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_para_na",
+   "len": 1
+  },
+  {
+   "companhia": "IGB",
+   "variable": "ebitda_quarter",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "ebitda_ttm",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "eligible_cash",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "equity",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "equity_total",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "equity_total_prior_year_at_current_cutoff",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "IGB",
+   "variable": "financial_debt_identified",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "gross_debt_reported",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "gross_debt_with_leases",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "gross_debt_without_leases",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "invested_capital",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "invested_capital_prior_year",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "IGB",
+   "variable": "invested_capital_research",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "loans_long",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "loans_short",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "net_debt",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "net_debt_ebitda",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "IGB",
+   "variable": "net_debt_ebitda",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_para_na",
+   "len": 1
+  },
+  {
+   "companhia": "IGB",
+   "variable": "net_debt_ebitda_estimated_identified",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "IGB",
+   "variable": "net_debt_ebitda_estimated_identified",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_para_na",
+   "len": 1
+  },
+  {
+   "companhia": "IGB",
+   "variable": "net_debt_ebitda_estimated_with_leases",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_para_na",
+   "len": 1
+  },
+  {
+   "companhia": "IGB",
+   "variable": "net_debt_ebitda_estimated_with_leases",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "IGB",
+   "variable": "net_debt_ebitda_estimated_without_leases",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_para_na",
+   "len": 1
+  },
+  {
+   "companhia": "IGB",
+   "variable": "net_debt_ebitda_estimated_without_leases",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "IGB",
+   "variable": "net_debt_ebitda_identified",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "IGB",
+   "variable": "net_debt_ebitda_identified",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_para_na",
+   "len": 1
+  },
+  {
+   "companhia": "IGB",
+   "variable": "net_debt_ebitda_with_leases",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "IGB",
+   "variable": "net_debt_ebitda_with_leases",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_para_na",
+   "len": 1
+  },
+  {
+   "companhia": "IGB",
+   "variable": "net_debt_ebitda_without_leases",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "IGB",
+   "variable": "net_debt_ebitda_without_leases",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_para_na",
+   "len": 1
+  },
+  {
+   "companhia": "IGB",
+   "variable": "net_debt_identified",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "net_debt_with_leases",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "net_debt_without_leases",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "net_income_owners_quarter",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "net_income_owners_ttm",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "net_income_owners_ttm_prior_year_at_current_cutoff",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "IGB",
+   "variable": "net_income_total_quarter",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "net_income_total_quarter_same_doc",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "net_income_total_quarter_same_doc_prior_year",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "net_income_total_ttm",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "net_income_total_ttm_prior_year_at_current_cutoff",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "IGB",
+   "variable": "net_income_total_ttm_yoy_panel",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "net_income_total_ytd_same_doc",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "net_income_total_ytd_same_doc_prior_year",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "net_margin_ttm",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_para_na",
+   "len": 1
+  },
+  {
+   "companhia": "IGB",
+   "variable": "nopat_proxy",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "nopat_research",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "profit_before_tax_quarter",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "profit_before_tax_ttm",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "revenue_quarter_same_doc_prior_year",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "revenue_ttm",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "revenue_ttm_prior_year_at_current_cutoff",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "revenue_ttm_yoy_panel",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_para_na",
+   "len": 1
+  },
+  {
+   "companhia": "IGB",
+   "variable": "revenue_ytd_same_doc_prior_year",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "roa_ttm",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "IGB",
+   "variable": "round7__cfo_quarter",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "round7__cfo_ttm",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "round7__ebit_quarter",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "round7__ebit_ttm",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "IGB",
+   "variable": "round7__revenue_ttm",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "Springer",
+   "variable": "assets",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Springer",
+   "variable": "assets_average",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Springer",
+   "variable": "cash",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Springer",
+   "variable": "cfo_assets_ttm",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Springer",
+   "variable": "cfo_quarter",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "Springer",
+   "variable": "cfo_quarter_same_doc",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Springer",
+   "variable": "cfo_quarter_same_doc_prior_year",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Springer",
+   "variable": "cfo_ttm",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Springer",
+   "variable": "cfo_ytd_same_doc",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Springer",
+   "variable": "cfo_ytd_same_doc_prior_year",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Springer",
+   "variable": "dda_dva_quarter",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "Springer",
+   "variable": "dda_dva_ttm",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Springer",
+   "variable": "dda_estimated_quarter",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "Springer",
+   "variable": "dda_estimated_ttm",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Springer",
+   "variable": "dda_income_quarter",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "Springer",
+   "variable": "dda_income_ttm",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Springer",
+   "variable": "ebit_quarter",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Springer",
+   "variable": "ebit_quarter_same_doc",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Springer",
+   "variable": "ebit_quarter_same_doc_prior_year",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Springer",
+   "variable": "ebit_ttm",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "Springer",
+   "variable": "ebit_ytd_same_doc",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Springer",
+   "variable": "ebit_ytd_same_doc_prior_year",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Springer",
+   "variable": "ebitda",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "Springer",
+   "variable": "ebitda_estimated_quarter",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "Springer",
+   "variable": "ebitda_estimated_ttm",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "Springer",
+   "variable": "ebitda_quarter",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "Springer",
+   "variable": "ebitda_ttm",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "Springer",
+   "variable": "eligible_cash",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Springer",
+   "variable": "equity",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Springer",
+   "variable": "equity_total",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Springer",
+   "variable": "equity_total_average",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Springer",
+   "variable": "invested_capital",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Springer",
+   "variable": "invested_capital_average",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Springer",
+   "variable": "invested_capital_research",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Springer",
+   "variable": "invested_capital_research_average",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Springer",
+   "variable": "net_debt",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Springer",
+   "variable": "net_debt_identified",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Springer",
+   "variable": "net_debt_with_leases",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Springer",
+   "variable": "net_debt_without_leases",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Springer",
+   "variable": "net_income_total_quarter",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Springer",
+   "variable": "net_income_total_quarter_same_doc",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Springer",
+   "variable": "net_income_total_quarter_same_doc_prior_year",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Springer",
+   "variable": "net_income_total_ttm",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "Springer",
+   "variable": "net_income_total_ytd_same_doc",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Springer",
+   "variable": "net_income_total_ytd_same_doc_prior_year",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Springer",
+   "variable": "profit_before_tax_quarter",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Springer",
+   "variable": "profit_before_tax_ttm",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "Springer",
+   "variable": "roa_ttm",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "Springer",
+   "variable": "roe_total_ttm",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "Springer",
+   "variable": "round7__cfo_quarter",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "Springer",
+   "variable": "round7__cfo_ttm",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Springer",
+   "variable": "round7__ebit_quarter",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Springer",
+   "variable": "round7__ebit_ttm",
+   "causa": "escala_v17+motor_v17",
+   "sentido": "valor_alterado",
+   "len": 2
+  },
+  {
+   "companhia": "Telebras",
+   "variable": "cfo_assets_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "companhia": "Telebras",
+   "variable": "cfo_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "companhia": "Telebras",
+   "variable": "cfo_ttm_prior_year_at_current_cutoff",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Telebras",
+   "variable": "dda_dfc_candidate_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "companhia": "Telebras",
+   "variable": "dda_estimated_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "companhia": "Telebras",
+   "variable": "ebitda_estimated_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "companhia": "Telebras",
+   "variable": "ebitda_margin_estimated",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "companhia": "Telebras",
+   "variable": "round7__cfo_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "companhia": "Rio Paranapanema",
+   "variable": "asset_turnover_ttm",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Rio Paranapanema",
+   "variable": "assets",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Rio Paranapanema",
+   "variable": "assets_average",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Rio Paranapanema",
+   "variable": "cash",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Rio Paranapanema",
+   "variable": "cfo_assets_ttm",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Rio Paranapanema",
+   "variable": "debentures_long",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Rio Paranapanema",
+   "variable": "debentures_short",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Rio Paranapanema",
+   "variable": "debt_long",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Rio Paranapanema",
+   "variable": "debt_short",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Rio Paranapanema",
+   "variable": "eligible_cash",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Rio Paranapanema",
+   "variable": "equity",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Rio Paranapanema",
+   "variable": "equity_total",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Rio Paranapanema",
+   "variable": "equity_total_average",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Rio Paranapanema",
+   "variable": "financial_debt_identified",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Rio Paranapanema",
+   "variable": "gross_debt_reported",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Rio Paranapanema",
+   "variable": "gross_debt_with_leases",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Rio Paranapanema",
+   "variable": "gross_debt_without_leases",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Rio Paranapanema",
+   "variable": "invested_capital",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Rio Paranapanema",
+   "variable": "invested_capital_average",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Rio Paranapanema",
+   "variable": "invested_capital_research",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Rio Paranapanema",
+   "variable": "invested_capital_research_average",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Rio Paranapanema",
+   "variable": "net_debt",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Rio Paranapanema",
+   "variable": "net_debt_identified",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Rio Paranapanema",
+   "variable": "net_debt_with_leases",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Rio Paranapanema",
+   "variable": "net_debt_without_leases",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Rio Paranapanema",
+   "variable": "roa_ttm",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Rio Paranapanema",
+   "variable": "roe_total_ttm",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Rio Paranapanema",
+   "variable": "roic_research",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "CCX",
+   "variable": "capex",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_para_na",
+   "len": 1
+  },
+  {
+   "companhia": "CCX",
+   "variable": "capex_extended_ttm",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_para_na",
+   "len": 1
+  },
+  {
+   "companhia": "CCX",
+   "variable": "capex_ttm",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_para_na",
+   "len": 1
+  },
+  {
+   "companhia": "CCX",
+   "variable": "cfo_assets_ttm",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "CCX",
+   "variable": "cfo_assets_ttm",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "companhia": "CCX",
+   "variable": "cfo_quarter_same_doc_prior_year",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "CCX",
+   "variable": "cfo_ttm",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "CCX",
+   "variable": "cfo_ttm",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "companhia": "CCX",
+   "variable": "cfo_ttm_prior_year_at_current_cutoff",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_para_na",
+   "len": 2
+  },
+  {
+   "companhia": "CCX",
+   "variable": "cfo_ttm_prior_year_at_current_cutoff",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "CCX",
+   "variable": "cfo_ttm_prior_year_at_current_cutoff",
+   "causa": "regra_zero_v17",
+   "sentido": "valor_para_na",
+   "len": 1
+  },
+  {
+   "companhia": "CCX",
+   "variable": "cfo_ttm_yoy",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_para_na",
+   "len": 1
+  },
+  {
+   "companhia": "CCX",
+   "variable": "cfo_ttm_yoy",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "CCX",
+   "variable": "cfo_ttm_yoy_panel",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "CCX",
+   "variable": "cfo_ttm_yoy_panel",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "CCX",
+   "variable": "cfo_ytd_same_doc_prior_year",
+   "causa": "regra_zero_v17",
+   "sentido": "valor_para_na",
+   "len": 1
+  },
+  {
+   "companhia": "CCX",
+   "variable": "cfo_ytd_same_doc_prior_year",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "CCX",
+   "variable": "dda_dfc_candidate_ttm",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_para_na",
+   "len": 1
+  },
+  {
+   "companhia": "CCX",
+   "variable": "ebit_quarter_same_doc_prior_year",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "CCX",
+   "variable": "ebit_quarter_same_doc_prior_year",
+   "causa": "regra_zero_v17",
+   "sentido": "valor_para_na",
+   "len": 1
+  },
+  {
+   "companhia": "CCX",
+   "variable": "ebit_ttm_prior_year_at_current_cutoff",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_para_na",
+   "len": 3
+  },
+  {
+   "companhia": "CCX",
+   "variable": "ebit_ttm_prior_year_at_current_cutoff",
+   "causa": "regra_zero_v17",
+   "sentido": "valor_para_na",
+   "len": 1
+  },
+  {
+   "companhia": "CCX",
+   "variable": "ebit_ttm_yoy",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_para_na",
+   "len": 1
+  },
+  {
+   "companhia": "CCX",
+   "variable": "ebit_ytd_same_doc_prior_year",
+   "causa": "regra_zero_v17",
+   "sentido": "valor_para_na",
+   "len": 2
+  },
+  {
+   "companhia": "CCX",
+   "variable": "ebit_ytd_same_doc_prior_year",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "CCX",
+   "variable": "fcf",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_para_na",
+   "len": 1
+  },
+  {
+   "companhia": "CCX",
+   "variable": "fcf_ttm",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_para_na",
+   "len": 1
+  },
+  {
+   "companhia": "CCX",
+   "variable": "invested_capital_prior_year",
+   "causa": "regra_zero_v17",
+   "sentido": "valor_para_na",
+   "len": 1
+  },
+  {
+   "companhia": "CCX",
+   "variable": "net_income_owners_ttm_prior_year_at_current_cutoff",
+   "causa": "regra_zero_v17",
+   "sentido": "valor_para_na",
+   "len": 1
+  },
+  {
+   "companhia": "CCX",
+   "variable": "net_income_owners_ttm_prior_year_at_current_cutoff",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_para_na",
+   "len": 3
+  },
+  {
+   "companhia": "CCX",
+   "variable": "net_income_total_quarter_same_doc_prior_year",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "CCX",
+   "variable": "net_income_total_quarter_same_doc_prior_year",
+   "causa": "regra_zero_v17",
+   "sentido": "valor_para_na",
+   "len": 1
+  },
+  {
+   "companhia": "CCX",
+   "variable": "net_income_total_ttm_prior_year_at_current_cutoff",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_para_na",
+   "len": 3
+  },
+  {
+   "companhia": "CCX",
+   "variable": "net_income_total_ttm_prior_year_at_current_cutoff",
+   "causa": "regra_zero_v17",
+   "sentido": "valor_para_na",
+   "len": 1
+  },
+  {
+   "companhia": "CCX",
+   "variable": "net_income_total_ttm_yoy",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_para_na",
+   "len": 1
+  },
+  {
+   "companhia": "CCX",
+   "variable": "net_income_total_ytd_same_doc_prior_year",
+   "causa": "regra_zero_v17",
+   "sentido": "valor_para_na",
+   "len": 2
+  },
+  {
+   "companhia": "CCX",
+   "variable": "net_income_total_ytd_same_doc_prior_year",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "CCX",
+   "variable": "revenue_quarter_same_doc_prior_year",
+   "causa": "regra_zero_v17",
+   "sentido": "valor_para_na",
+   "len": 1
+  },
+  {
+   "companhia": "CCX",
+   "variable": "revenue_ttm_prior_year_at_current_cutoff",
+   "causa": "regra_zero_v17",
+   "sentido": "valor_para_na",
+   "len": 1
+  },
+  {
+   "companhia": "CCX",
+   "variable": "revenue_ttm_prior_year_at_current_cutoff",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_para_na",
+   "len": 3
+  },
+  {
+   "companhia": "CCX",
+   "variable": "revenue_ytd_same_doc_prior_year",
+   "causa": "regra_zero_v17",
+   "sentido": "valor_para_na",
+   "len": 2
+  },
+  {
+   "companhia": "CCX",
+   "variable": "round7__cfo_ttm",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "companhia": "CCX",
+   "variable": "round7__cfo_ttm",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "RJ Capital",
+   "variable": "cfo_assets_ttm",
+   "causa": "derivada:motor_v17",
+   "sentido": "valor_para_na",
+   "len": 1
+  },
+  {
+   "companhia": "RJ Capital",
+   "variable": "cfo_ttm",
+   "causa": "motor_v17",
+   "sentido": "valor_para_na",
+   "len": 1
+  },
+  {
+   "companhia": "RJ Capital",
+   "variable": "cfo_ttm_prior_year_at_current_cutoff",
+   "causa": "regra_zero_v17",
+   "sentido": "valor_para_na",
+   "len": 1
+  },
+  {
+   "companhia": "RJ Capital",
+   "variable": "cfo_ttm_yoy_panel",
+   "causa": "derivada:motor_v17",
+   "sentido": "valor_para_na",
+   "len": 1
+  },
+  {
+   "companhia": "RJ Capital",
+   "variable": "cfo_ytd_same_doc_prior_year",
+   "causa": "regra_zero_v17",
+   "sentido": "valor_para_na",
+   "len": 3
+  },
+  {
+   "companhia": "RJ Capital",
+   "variable": "ebit_quarter_same_doc_prior_year",
+   "causa": "regra_zero_v17",
+   "sentido": "valor_para_na",
+   "len": 2
+  },
+  {
+   "companhia": "RJ Capital",
+   "variable": "ebit_ttm_prior_year_at_current_cutoff",
+   "causa": "regra_zero_v17",
+   "sentido": "valor_para_na",
+   "len": 1
+  },
+  {
+   "companhia": "RJ Capital",
+   "variable": "ebit_ytd_same_doc_prior_year",
+   "causa": "regra_zero_v17",
+   "sentido": "valor_para_na",
+   "len": 3
+  },
+  {
+   "companhia": "RJ Capital",
+   "variable": "invested_capital_prior_year",
+   "causa": "regra_zero_v17",
+   "sentido": "valor_para_na",
+   "len": 1
+  },
+  {
+   "companhia": "RJ Capital",
+   "variable": "net_income_owners_ttm_prior_year_at_current_cutoff",
+   "causa": "regra_zero_v17",
+   "sentido": "valor_para_na",
+   "len": 1
+  },
+  {
+   "companhia": "RJ Capital",
+   "variable": "net_income_total_quarter_same_doc_prior_year",
+   "causa": "regra_zero_v17",
+   "sentido": "valor_para_na",
+   "len": 2
+  },
+  {
+   "companhia": "RJ Capital",
+   "variable": "net_income_total_ttm_prior_year_at_current_cutoff",
+   "causa": "regra_zero_v17",
+   "sentido": "valor_para_na",
+   "len": 1
+  },
+  {
+   "companhia": "RJ Capital",
+   "variable": "net_income_total_ytd_same_doc_prior_year",
+   "causa": "regra_zero_v17",
+   "sentido": "valor_para_na",
+   "len": 3
+  },
+  {
+   "companhia": "RJ Capital",
+   "variable": "revenue_quarter_same_doc_prior_year",
+   "causa": "regra_zero_v17",
+   "sentido": "valor_para_na",
+   "len": 2
+  },
+  {
+   "companhia": "RJ Capital",
+   "variable": "revenue_ttm_prior_year_at_current_cutoff",
+   "causa": "regra_zero_v17",
+   "sentido": "valor_para_na",
+   "len": 1
+  },
+  {
+   "companhia": "RJ Capital",
+   "variable": "revenue_ytd_same_doc_prior_year",
+   "causa": "regra_zero_v17",
+   "sentido": "valor_para_na",
+   "len": 3
+  },
+  {
+   "companhia": "RJ Capital",
+   "variable": "round7__cfo_ttm",
+   "causa": "motor_v17",
+   "sentido": "valor_para_na",
+   "len": 1
+  },
+  {
+   "companhia": "Locamerica",
+   "variable": "capex",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Locamerica",
+   "variable": "capex_extended_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Locamerica",
+   "variable": "capex_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Locamerica",
+   "variable": "cfo_assets_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Locamerica",
+   "variable": "cfo_quarter_same_doc_prior_year",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Locamerica",
+   "variable": "cfo_quarter_yoy_same_doc",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Locamerica",
+   "variable": "cfo_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Locamerica",
+   "variable": "cfo_ttm_yoy_panel",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Locamerica",
+   "variable": "cfo_ytd_same_doc_prior_year",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Locamerica",
+   "variable": "cfo_ytd_yoy_same_doc",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Locamerica",
+   "variable": "dda_dva_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Locamerica",
+   "variable": "dda_estimated_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Locamerica",
+   "variable": "dda_income_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Locamerica",
+   "variable": "ebit_quarter_same_doc_prior_year",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Locamerica",
+   "variable": "ebit_quarter_yoy_same_doc",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Locamerica",
+   "variable": "ebit_ttm_prior_year_at_current_cutoff",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Locamerica",
+   "variable": "ebit_ttm_yoy",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Locamerica",
+   "variable": "ebit_ytd_same_doc_prior_year",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Locamerica",
+   "variable": "ebit_ytd_yoy_same_doc",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Locamerica",
+   "variable": "ebitda",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Locamerica",
+   "variable": "ebitda_estimated_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Locamerica",
+   "variable": "ebitda_margin",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Locamerica",
+   "variable": "ebitda_margin_estimated",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Locamerica",
+   "variable": "ebitda_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Locamerica",
+   "variable": "fcf",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Locamerica",
+   "variable": "fcf_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Locamerica",
+   "variable": "net_debt_ebitda",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Locamerica",
+   "variable": "net_debt_ebitda_estimated_identified",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Locamerica",
+   "variable": "net_debt_ebitda_estimated_with_leases",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Locamerica",
+   "variable": "net_debt_ebitda_estimated_without_leases",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Locamerica",
+   "variable": "net_debt_ebitda_identified",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Locamerica",
+   "variable": "net_debt_ebitda_with_leases",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Locamerica",
+   "variable": "net_debt_ebitda_without_leases",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Locamerica",
+   "variable": "net_income_total_quarter_same_doc_prior_year",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Locamerica",
+   "variable": "net_income_total_quarter_yoy_same_doc",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Locamerica",
+   "variable": "net_income_total_ttm_prior_year_at_current_cutoff",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Locamerica",
+   "variable": "net_income_total_ttm_yoy",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Locamerica",
+   "variable": "net_income_total_ytd_same_doc_prior_year",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Locamerica",
+   "variable": "net_income_total_ytd_yoy_same_doc",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Locamerica",
+   "variable": "revenue_quarter_same_doc_prior_year",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Locamerica",
+   "variable": "revenue_quarter_yoy_same_doc",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Locamerica",
+   "variable": "revenue_ttm_prior_year_at_current_cutoff",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Locamerica",
+   "variable": "revenue_ttm_yoy",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Locamerica",
+   "variable": "revenue_ytd_same_doc_prior_year",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Locamerica",
+   "variable": "revenue_ytd_yoy_same_doc",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Locamerica",
+   "variable": "round7__cfo_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Petz",
+   "variable": "capex",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Petz",
+   "variable": "capex_extended_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Petz",
+   "variable": "capex_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Petz",
+   "variable": "cfo_assets_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Petz",
+   "variable": "cfo_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Petz",
+   "variable": "cfo_ttm_yoy_panel",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Petz",
+   "variable": "dda_dfc_candidate_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Petz",
+   "variable": "dda_estimated_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Petz",
+   "variable": "ebitda_estimated_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Petz",
+   "variable": "ebitda_margin_estimated",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Petz",
+   "variable": "fcf",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Petz",
+   "variable": "fcf_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Petz",
+   "variable": "net_debt_ebitda_estimated_identified",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Petz",
+   "variable": "net_debt_ebitda_estimated_with_leases",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Petz",
+   "variable": "net_debt_ebitda_estimated_without_leases",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Petz",
+   "variable": "round7__cfo_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Méliuz",
+   "variable": "cfo_assets_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Méliuz",
+   "variable": "cfo_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Méliuz",
+   "variable": "cfo_ttm_prior_year_at_current_cutoff",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Méliuz",
+   "variable": "cfo_ytd_same_doc_prior_year",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Méliuz",
+   "variable": "cfo_ytd_yoy_same_doc",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Méliuz",
+   "variable": "round7__cfo_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Mater Dei",
+   "variable": "capex_partial_ppe_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "companhia": "Mater Dei",
+   "variable": "capex_ppe_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "companhia": "Mater Dei",
+   "variable": "cfo_assets_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "companhia": "Mater Dei",
+   "variable": "cfo_quarter_same_doc_prior_year",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Mater Dei",
+   "variable": "cfo_quarter_yoy_same_doc",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Mater Dei",
+   "variable": "cfo_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "companhia": "Mater Dei",
+   "variable": "cfo_ttm_prior_year_at_current_cutoff",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Mater Dei",
+   "variable": "cfo_ttm_yoy",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Mater Dei",
+   "variable": "cfo_ttm_yoy_panel",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "companhia": "Mater Dei",
+   "variable": "cfo_ytd_same_doc_prior_year",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Mater Dei",
+   "variable": "cfo_ytd_yoy_same_doc",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Mater Dei",
+   "variable": "dda_dfc_candidate_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "companhia": "Mater Dei",
+   "variable": "dda_dva_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "companhia": "Mater Dei",
+   "variable": "ebit_quarter_same_doc_prior_year",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "companhia": "Mater Dei",
+   "variable": "ebit_quarter_yoy_same_doc",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "companhia": "Mater Dei",
+   "variable": "ebit_ttm_prior_year_at_current_cutoff",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 4
+  },
+  {
+   "companhia": "Mater Dei",
+   "variable": "ebit_ttm_yoy",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 4
+  },
+  {
+   "companhia": "Mater Dei",
+   "variable": "ebit_ytd_same_doc_prior_year",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Mater Dei",
+   "variable": "ebit_ytd_yoy_same_doc",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Mater Dei",
+   "variable": "net_income_total_quarter_same_doc_prior_year",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "companhia": "Mater Dei",
+   "variable": "net_income_total_quarter_yoy_same_doc",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "companhia": "Mater Dei",
+   "variable": "net_income_total_ttm_prior_year_at_current_cutoff",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 4
+  },
+  {
+   "companhia": "Mater Dei",
+   "variable": "net_income_total_ttm_yoy",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 4
+  },
+  {
+   "companhia": "Mater Dei",
+   "variable": "net_income_total_ytd_same_doc_prior_year",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Mater Dei",
+   "variable": "net_income_total_ytd_yoy_same_doc",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Mater Dei",
+   "variable": "revenue_quarter_same_doc_prior_year",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "companhia": "Mater Dei",
+   "variable": "revenue_quarter_yoy_same_doc",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "companhia": "Mater Dei",
+   "variable": "revenue_ttm_prior_year_at_current_cutoff",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 4
+  },
+  {
+   "companhia": "Mater Dei",
+   "variable": "revenue_ttm_yoy",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 4
+  },
+  {
+   "companhia": "Mater Dei",
+   "variable": "revenue_ytd_same_doc_prior_year",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Mater Dei",
+   "variable": "revenue_ytd_yoy_same_doc",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 3
+  },
+  {
+   "companhia": "Mater Dei",
+   "variable": "round7__cfo_ttm",
+   "causa": "escopo_v17",
+   "sentido": "na_para_valor",
+   "len": 2
+  },
+  {
+   "companhia": "Armac",
+   "variable": "asset_turnover_ttm",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "capex_intangible_ttm",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_para_na",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "cfo_assets_ttm",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "cfo_quarter_same_doc_prior_year",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "cfo_ttm",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "cfo_ytd_same_doc_prior_year",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "dda_dva_ttm",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "dda_estimated_ttm",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "dda_income_ttm",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "ebit_margin_ttm",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "ebit_quarter_same_doc_prior_year",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "ebit_quarter_yoy_same_doc",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "ebit_ttm",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "ebit_ttm_prior_year_at_current_cutoff",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "ebit_ttm_prior_year_at_current_cutoff",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "ebit_ttm_yoy",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "ebit_ttm_yoy",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "ebit_ytd_same_doc_prior_year",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "ebit_ytd_yoy_same_doc",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "ebitda",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "ebitda_estimated_ttm",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "ebitda_margin",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "ebitda_margin_estimated",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "ebitda_ttm",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "income_tax_ttm",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "net_debt_ebitda",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "net_debt_ebitda_estimated_identified",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "net_debt_ebitda_estimated_with_leases",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "net_debt_ebitda_estimated_without_leases",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "net_debt_ebitda_identified",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "net_debt_ebitda_with_leases",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "net_debt_ebitda_without_leases",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "net_income_owners_ttm",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_para_na",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "net_income_total_quarter_same_doc_prior_year",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "net_income_total_quarter_yoy_same_doc",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "net_income_total_ttm",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "net_income_total_ttm_prior_year_at_current_cutoff",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "net_income_total_ttm_prior_year_at_current_cutoff",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "net_income_total_ttm_yoy",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "net_income_total_ttm_yoy",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "net_income_total_ytd_same_doc_prior_year",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "net_income_total_ytd_yoy_same_doc",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "net_margin_ttm",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "nopat_proxy",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "nopat_research",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "profit_before_tax_ttm",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "research_tax_rate",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "revenue_quarter_same_doc_prior_year",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "revenue_quarter_yoy_same_doc",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "revenue_ttm",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "revenue_ttm_prior_year_at_current_cutoff",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "revenue_ttm_prior_year_at_current_cutoff",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "revenue_ttm_yoy",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "revenue_ttm_yoy",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "revenue_ytd_same_doc_prior_year",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "revenue_ytd_yoy_same_doc",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "na_para_valor",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "roa_ttm",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "roe_total_ttm",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "round7__cfo_ttm",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "round7__ebit_ttm",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "round7__revenue_ttm",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  },
+  {
+   "companhia": "Armac",
+   "variable": "tax_rate_proxy",
+   "causa": "escopo_v17+regra_zero_v17",
+   "sentido": "valor_alterado",
+   "len": 1
+  }
+ ],
+ "veredito": {
+  "valores": true,
+  "linhas": true,
+  "simulacao_diferencas": 0,
+  "outra": 0,
+  "fora_da_lista": [],
+  "observacoes_novas_ou_perdidas": 0,
+  "colunas": [
+   [],
+   []
+  ],
+  "conta_erros": 0,
+  "conta_direcao_errada": 0,
+  "gate_diferente": 0
+ }
+}

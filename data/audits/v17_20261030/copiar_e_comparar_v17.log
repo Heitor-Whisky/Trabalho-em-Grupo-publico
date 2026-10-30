@@ -1,0 +1,921 @@
+== copia 15:25:39
+{"arquivos": 493, "divergentes": 0}
+== comparador 15:26:54
+pit {
+ "linhas_A": 19229,
+ "linhas_B": 19229,
+ "observacoes_so_em_A": 0,
+ "observacoes_so_em_B": 0,
+ "celulas_de_politica": 0,
+ "celulas_de_variavel": 1294,
+ "por_sentido": {
+  "na_para_valor": 564,
+  "valor_alterado": 320,
+  "valor_para_na": 410
+ },
+ "por_causa": {
+  "escopo_v17": 483,
+  "regra_zero_v17": 361,
+  "escala_v17+motor_v17": 227,
+  "escopo_v17+regra_zero_v17": 171,
+  "motor_v17": 50,
+  "derivada:motor_v17": 2
+ },
+ "causas_elementares": [
+  "escala_v17",
+  "escopo_v17",
+  "motor_v17",
+  "regra_zero_v17"
+ ],
+ "fora_da_lista": [],
+ "companhias": [
+  "BR_CVM_000701",
+  "BR_CVM_004693",
+  "BR_CVM_005150",
+  "BR_CVM_005258",
+  "BR_CVM_005380",
+  "BR_CVM_006815",
+  "BR_CVM_007544",
+  "BR_CVM_010960",
+  "BR_CVM_011258",
+  "BR_CVM_011592",
+  "BR_CVM_014443",
+  "BR_CVM_016705",
+  "BR_CVM_018368",
+  "BR_CVM_020184",
+  "BR_CVM_020540",
+  "BR_CVM_021393",
+  "BR_CVM_021776",
+  "BR_CVM_022012",
+  "BR_CVM_022284",
+  "BR_CVM_022330",
+  "BR_CVM_022675",
+  "BR_CVM_022691",
+  "BR_CVM_022780",
+  "BR_CVM_023140",
+  "BR_CVM_023426",
+  "BR_CVM_024252",
+  "BR_CVM_025089",
+  "BR_CVM_025232",
+  "BR_CVM_025470",
+  "BR_CVM_025640",
+  "BR_CVM_025690",
+  "BR_CVM_025704",
+  "BR_CVM_025950",
+  "BR_CVM_026069",
+  "BR_CVM_026247",
+  "BR_CVM_027650"
+ ],
+ "outra": 0,
+ "motor_v17_so": 50,
+ "motor_v17_so_celulas": [
+  {
+   "company_id": "BR_CVM_022330",
+   "reference_date": "2013-03-31",
+   "a": "-1142416.0",
+   "b": null,
+   "variable": "cfo_ttm",
+   "sentido": "valor_para_na",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_022330",
+   "reference_date": "2013-03-31",
+   "a": "-1142416.0",
+   "b": null,
+   "variable": "round7__cfo_ttm",
+   "sentido": "valor_para_na",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "reference_date": "2025-06-30",
+   "a": null,
+   "b": "137278000.0",
+   "variable": "dda_income_quarter",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "reference_date": "2026-06-30",
+   "a": null,
+   "b": "138203000.0",
+   "variable": "dda_income_quarter",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "reference_date": "2025-06-30",
+   "a": null,
+   "b": "341094000.0",
+   "variable": "ebitda_quarter",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "reference_date": "2026-06-30",
+   "a": null,
+   "b": "388253000.0",
+   "variable": "ebitda_quarter",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "reference_date": "2025-06-30",
+   "a": null,
+   "b": "544563000.0",
+   "variable": "dda_income_ttm",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "reference_date": "2025-06-30",
+   "a": null,
+   "b": "1646230000.0",
+   "variable": "ebitda_ttm",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "reference_date": "2025-06-30",
+   "a": null,
+   "b": "1646230000.0",
+   "variable": "ebitda",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "reference_date": "2025-06-30",
+   "a": null,
+   "b": "0.3477584333368823",
+   "variable": "ebitda_margin",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "reference_date": "2025-06-30",
+   "a": null,
+   "b": "3.601759170954241",
+   "variable": "net_debt_ebitda_with_leases",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "reference_date": "2025-06-30",
+   "a": null,
+   "b": "3.467751164782564",
+   "variable": "net_debt_ebitda_without_leases",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "reference_date": "2025-06-30",
+   "a": null,
+   "b": "3.601759170954241",
+   "variable": "net_debt_ebitda",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "reference_date": "2025-06-30",
+   "a": null,
+   "b": "3.601759170954241",
+   "variable": "net_debt_ebitda_identified",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "reference_date": "2025-06-30",
+   "a": null,
+   "b": "137278000.0",
+   "variable": "dda_estimated_quarter",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "reference_date": "2026-06-30",
+   "a": null,
+   "b": "138203000.0",
+   "variable": "dda_estimated_quarter",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "reference_date": "2025-06-30",
+   "a": null,
+   "b": "341094000.0",
+   "variable": "ebitda_estimated_quarter",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "reference_date": "2026-06-30",
+   "a": null,
+   "b": "388253000.0",
+   "variable": "ebitda_estimated_quarter",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "reference_date": "2025-06-30",
+   "a": null,
+   "b": "544563000.0",
+   "variable": "dda_estimated_ttm",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "reference_date": "2025-06-30",
+   "a": null,
+   "b": "1646230000.0",
+   "variable": "ebitda_estimated_ttm",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "reference_date": "2025-06-30",
+   "a": null,
+   "b": "0.3477584333368823",
+   "variable": "ebitda_margin_estimated",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "reference_date": "2025-06-30",
+   "a": null,
+   "b": "3.601759170954241",
+   "variable": "net_debt_ebitda_estimated_identified",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "reference_date": "2025-06-30",
+   "a": null,
+   "b": "3.601759170954241",
+   "variable": "net_debt_ebitda_estimated_with_leases",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "reference_date": "2025-06-30",
+   "a": null,
+   "b": "3.467751164782564",
+   "variable": "net_debt_ebitda_estimated_without_leases",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_026247",
+   "reference_date": "2021-03-31",
+   "a": null,
+   "b": "69468000.0",
+   "variable": "dda_estimated_quarter",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_026247",
+   "reference_date": "2021-03-31",
+   "a": null,
+   "b": "214023000.0",
+   "variable": "ebitda_estimated_quarter",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_026247",
+   "reference_date": "2021-03-31",
+   "a": null,
+   "b": "269530000.0",
+   "variable": "dda_estimated_ttm",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_026247",
+   "reference_date": "2021-06-30",
+   "a": null,
+   "b": "269568000.0",
+   "variable": "dda_estimated_ttm",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_026247",
+   "reference_date": "2021-09-30",
+   "a": null,
+   "b": "266504000.0",
+   "variable": "dda_estimated_ttm",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_026247",
+   "reference_date": "2021-12-31",
+   "a": null,
+   "b": "266308000.0",
+   "variable": "dda_estimated_ttm",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_026247",
+   "reference_date": "2021-03-31",
+   "a": null,
+   "b": "738364000.0",
+   "variable": "ebitda_estimated_ttm",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_026247",
+   "reference_date": "2021-06-30",
+   "a": null,
+   "b": "764118000.0",
+   "variable": "ebitda_estimated_ttm",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_026247",
+   "reference_date": "2021-09-30",
+   "a": null,
+   "b": "778644000.0",
+   "variable": "ebitda_estimated_ttm",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_026247",
+   "reference_date": "2021-12-31",
+   "a": null,
+   "b": "793831000.0",
+   "variable": "ebitda_estimated_ttm",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_026247",
+   "reference_date": "2021-03-31",
+   "a": null,
+   "b": "0.3853071022282524",
+   "variable": "ebitda_margin_estimated",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_026247",
+   "reference_date": "2021-06-30",
+   "a": null,
+   "b": "0.3861204075063556",
+   "variable": "ebitda_margin_estimated",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_026247",
+   "reference_date": "2021-09-30",
+   "a": null,
+   "b": "0.3800510350509667",
+   "variable": "ebitda_margin_estimated",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_026247",
+   "reference_date": "2021-12-31",
+   "a": null,
+   "b": "0.3711719420306118",
+   "variable": "ebitda_margin_estimated",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_026247",
+   "reference_date": "2021-03-31",
+   "a": null,
+   "b": "3.2891378777946922",
+   "variable": "net_debt_ebitda_estimated_identified",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_026247",
+   "reference_date": "2021-06-30",
+   "a": null,
+   "b": "3.131745358701143",
+   "variable": "net_debt_ebitda_estimated_identified",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_026247",
+   "reference_date": "2021-09-30",
+   "a": null,
+   "b": "3.0356607127262265",
+   "variable": "net_debt_ebitda_estimated_identified",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_026247",
+   "reference_date": "2021-12-31",
+   "a": null,
+   "b": "2.829346548572681",
+   "variable": "net_debt_ebitda_estimated_identified",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_026247",
+   "reference_date": "2021-03-31",
+   "a": null,
+   "b": "3.2891378777946922",
+   "variable": "net_debt_ebitda_estimated_with_leases",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_026247",
+   "reference_date": "2021-06-30",
+   "a": null,
+   "b": "3.131745358701143",
+   "variable": "net_debt_ebitda_estimated_with_leases",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_026247",
+   "reference_date": "2021-09-30",
+   "a": null,
+   "b": "3.0356607127262265",
+   "variable": "net_debt_ebitda_estimated_with_leases",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_026247",
+   "reference_date": "2021-12-31",
+   "a": null,
+   "b": "2.829346548572681",
+   "variable": "net_debt_ebitda_estimated_with_leases",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_026247",
+   "reference_date": "2021-03-31",
+   "a": null,
+   "b": "2.1185065902454614",
+   "variable": "net_debt_ebitda_estimated_without_leases",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_026247",
+   "reference_date": "2021-06-30",
+   "a": null,
+   "b": "1.7905572176025168",
+   "variable": "net_debt_ebitda_estimated_without_leases",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_026247",
+   "reference_date": "2021-09-30",
+   "a": null,
+   "b": "1.8264726884173",
+   "variable": "net_debt_ebitda_estimated_without_leases",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_026247",
+   "reference_date": "2021-12-31",
+   "a": null,
+   "b": "1.6494379786125761",
+   "variable": "net_debt_ebitda_estimated_without_leases",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  }
+ ],
+ "colunas_so_em_A": [],
+ "colunas_novas": [
+  "equity_controlling",
+  "equity_controlling_average",
+  "equity_controlling_prior_year_at_current_cutoff",
+  "equity_noncontrolling",
+  "equity_noncontrolling_average",
+  "equity_noncontrolling_gate",
+  "equity_noncontrolling_gate_average",
+  "equity_noncontrolling_gate_prior_year_at_current_cutoff",
+  "equity_noncontrolling_prior_year_at_current_cutoff"
+ ],
+ "colunas_novas_fora_da_lista": [],
+ "conta_nova_celulas": {
+  "equity_controlling": 19222,
+  "equity_controlling_average": 15126,
+  "equity_controlling_prior_year_at_current_cutoff": 17780,
+  "equity_noncontrolling": 16368,
+  "equity_noncontrolling_average": 7458,
+  "equity_noncontrolling_gate": 16368,
+  "equity_noncontrolling_gate_average": 0,
+  "equity_noncontrolling_gate_prior_year_at_current_cutoff": 15161,
+  "equity_noncontrolling_prior_year_at_current_cutoff": 15161
+ }
+}
+icpc09 {
+ "linhas_A": 19229,
+ "linhas_B": 19229,
+ "observacoes_so_em_A": 0,
+ "observacoes_so_em_B": 0,
+ "celulas_de_politica": 76916,
+ "celulas_de_variavel": 9,
+ "por_sentido": {
+  "na_para_valor": 1,
+  "valor_alterado": 6,
+  "valor_para_na": 2
+ },
+ "por_causa": {
+  "escala_v17+motor_v17": 7,
+  "regra_zero_v17": 2
+ },
+ "causas_elementares": [
+  "escala_v17",
+  "motor_v17",
+  "regra_zero_v17"
+ ],
+ "fora_da_lista": [],
+ "companhias": [
+  "BR_CVM_006815",
+  "BR_CVM_010960",
+  "BR_CVM_021393"
+ ],
+ "outra": 0,
+ "motor_v17_so": 0,
+ "motor_v17_so_celulas": [],
+ "colunas_so_em_A": [],
+ "colunas_novas": [],
+ "colunas_novas_fora_da_lista": [],
+ "conta_nova_celulas": {}
+}
+restated {
+ "linhas_A": 20909,
+ "linhas_B": 20909,
+ "observacoes_so_em_A": 0,
+ "observacoes_so_em_B": 0,
+ "celulas_de_politica": 0,
+ "celulas_de_variavel": 1096,
+ "por_sentido": {
+  "na_para_valor": 284,
+  "valor_alterado": 239,
+  "valor_para_na": 573
+ },
+ "por_causa": {
+  "regra_zero_v17": 528,
+  "escopo_v17": 237,
+  "escala_v17+motor_v17": 125,
+  "escopo_v17+regra_zero_v17": 110,
+  "regra_zero_v17+motor_v17": 43,
+  "motor_v17": 28,
+  "escopo_v17+regra_zero_v17+motor_v17": 19,
+  "escopo_v17+motor_v17": 4,
+  "derivada:motor_v17": 1,
+  "derivada:regra_zero_v17": 1
+ },
+ "causas_elementares": [
+  "escala_v17",
+  "escopo_v17",
+  "motor_v17",
+  "regra_zero_v17"
+ ],
+ "fora_da_lista": [],
+ "companhias": [
+  "BR_CVM_000701",
+  "BR_CVM_004693",
+  "BR_CVM_005150",
+  "BR_CVM_005258",
+  "BR_CVM_007544",
+  "BR_CVM_010960",
+  "BR_CVM_011258",
+  "BR_CVM_016705",
+  "BR_CVM_018368",
+  "BR_CVM_020184",
+  "BR_CVM_020540",
+  "BR_CVM_021393",
+  "BR_CVM_021776",
+  "BR_CVM_022284",
+  "BR_CVM_022330",
+  "BR_CVM_022675",
+  "BR_CVM_023426",
+  "BR_CVM_024252",
+  "BR_CVM_025232",
+  "BR_CVM_025470",
+  "BR_CVM_025640",
+  "BR_CVM_025690",
+  "BR_CVM_026069",
+  "BR_CVM_027650"
+ ],
+ "outra": 0,
+ "motor_v17_so": 28,
+ "motor_v17_so_celulas": [
+  {
+   "company_id": "BR_CVM_022330",
+   "reference_date": "2013-03-31",
+   "a": "-1219801.0",
+   "b": null,
+   "variable": "cfo_ttm",
+   "sentido": "valor_para_na",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_022330",
+   "reference_date": "2012-03-31",
+   "a": "-2849693.0",
+   "b": null,
+   "variable": "round7__cfo_ttm",
+   "sentido": "valor_para_na",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "reference_date": "2025-06-30",
+   "a": null,
+   "b": "137278000.0",
+   "variable": "dda_income_quarter",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "reference_date": "2025-09-30",
+   "a": null,
+   "b": "137545000.0",
+   "variable": "dda_income_quarter",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "reference_date": "2026-06-30",
+   "a": null,
+   "b": "138203000.0",
+   "variable": "dda_income_quarter",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "reference_date": "2025-06-30",
+   "a": null,
+   "b": "341094000.0",
+   "variable": "ebitda_quarter",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "reference_date": "2025-09-30",
+   "a": null,
+   "b": "346750000.0",
+   "variable": "ebitda_quarter",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "reference_date": "2026-06-30",
+   "a": null,
+   "b": "388253000.0",
+   "variable": "ebitda_quarter",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "reference_date": "2025-06-30",
+   "a": null,
+   "b": "544563000.0",
+   "variable": "dda_income_ttm",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "reference_date": "2025-06-30",
+   "a": null,
+   "b": "1646230000.0",
+   "variable": "ebitda_ttm",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "reference_date": "2025-06-30",
+   "a": null,
+   "b": "1646230000.0",
+   "variable": "ebitda",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "reference_date": "2025-06-30",
+   "a": null,
+   "b": "0.3477584333368823",
+   "variable": "ebitda_margin",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "reference_date": "2025-06-30",
+   "a": null,
+   "b": "3.601759170954241",
+   "variable": "net_debt_ebitda_with_leases",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "reference_date": "2025-06-30",
+   "a": null,
+   "b": "3.467751164782564",
+   "variable": "net_debt_ebitda_without_leases",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "reference_date": "2025-06-30",
+   "a": null,
+   "b": "3.601759170954241",
+   "variable": "net_debt_ebitda",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "reference_date": "2025-06-30",
+   "a": null,
+   "b": "3.601759170954241",
+   "variable": "net_debt_ebitda_identified",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "reference_date": "2025-06-30",
+   "a": null,
+   "b": "137278000.0",
+   "variable": "dda_estimated_quarter",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "reference_date": "2025-09-30",
+   "a": null,
+   "b": "137545000.0",
+   "variable": "dda_estimated_quarter",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "reference_date": "2026-06-30",
+   "a": null,
+   "b": "138203000.0",
+   "variable": "dda_estimated_quarter",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "reference_date": "2025-06-30",
+   "a": null,
+   "b": "341094000.0",
+   "variable": "ebitda_estimated_quarter",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "reference_date": "2025-09-30",
+   "a": null,
+   "b": "346750000.0",
+   "variable": "ebitda_estimated_quarter",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "reference_date": "2026-06-30",
+   "a": null,
+   "b": "388253000.0",
+   "variable": "ebitda_estimated_quarter",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "reference_date": "2025-06-30",
+   "a": null,
+   "b": "544563000.0",
+   "variable": "dda_estimated_ttm",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "reference_date": "2025-06-30",
+   "a": null,
+   "b": "1646230000.0",
+   "variable": "ebitda_estimated_ttm",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "reference_date": "2025-06-30",
+   "a": null,
+   "b": "0.3477584333368823",
+   "variable": "ebitda_margin_estimated",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "reference_date": "2025-06-30",
+   "a": null,
+   "b": "3.601759170954241",
+   "variable": "net_debt_ebitda_estimated_identified",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "reference_date": "2025-06-30",
+   "a": null,
+   "b": "3.601759170954241",
+   "variable": "net_debt_ebitda_estimated_with_leases",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  },
+  {
+   "company_id": "BR_CVM_023426",
+   "reference_date": "2025-06-30",
+   "a": null,
+   "b": "3.467751164782564",
+   "variable": "net_debt_ebitda_estimated_without_leases",
+   "sentido": "na_para_valor",
+   "causa": "motor_v17"
+  }
+ ],
+ "colunas_so_em_A": [],
+ "colunas_novas": [
+  "equity_controlling",
+  "equity_controlling_average",
+  "equity_controlling_prior_year_at_current_cutoff",
+  "equity_noncontrolling",
+  "equity_noncontrolling_average",
+  "equity_noncontrolling_gate",
+  "equity_noncontrolling_gate_average",
+  "equity_noncontrolling_gate_prior_year_at_current_cutoff",
+  "equity_noncontrolling_prior_year_at_current_cutoff"
+ ],
+ "colunas_novas_fora_da_lista": [],
+ "conta_nova_celulas": {
+  "equity_controlling": 19616,
+  "equity_controlling_average": 15377,
+  "equity_controlling_prior_year_at_current_cutoff": 18085,
+  "equity_noncontrolling": 16711,
+  "equity_noncontrolling_average": 7592,
+  "equity_noncontrolling_gate": 16711,
+  "equity_noncontrolling_gate_average": 0,
+  "equity_noncontrolling_gate_prior_year_at_current_cutoff": 15413,
+  "equity_noncontrolling_prior_year_at_current_cutoff": 15413
+ }
+}
+== comparador saiu com 0 15:33:23

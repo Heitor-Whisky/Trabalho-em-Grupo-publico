@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo\marketdata\__main__.py", line 6, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo\marketdata\cli.py", line 471, in main
+    release_main([str(args.config)])
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo\marketdata\services\panel_release.py", line 526, in main
+    manifest = deliver(parser.parse_args(argv).config)
+  File "C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo\marketdata\services\panel_release.py", line 513, in deliver
+    raise ValueError(f"portão de qualidade do painel: falhas {manifest['quality_gate']['falhas']}, "
+                     f"checagens exigidas sem ok {manifest['quality_gate']['require_ok_not_ok']} (ver qualidade/qualidade.json)")
+ValueError: portão de qualidade do painel: falhas [], checagens exigidas sem ok ['escala_suspeita'] (ver qualidade/qualidade.json)

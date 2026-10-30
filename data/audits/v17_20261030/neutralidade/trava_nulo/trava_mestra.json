@@ -1,0 +1,125 @@
+{
+ "execucao": "20261030T093229_b26a80c1",
+ "rotulos": {
+  "a": "v16.2",
+  "b": "v16.2-reconstruida"
+ },
+ "entradas": {
+  "v16.2": {
+   "pasta": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\exports\\mestrado_didatico_v16_2_20261030",
+   "tabela_sha256": "6a660f438f1bac7df845dbbc402053277e949dc3984d1ee42280bdf98913bb68",
+   "linhas": 11762,
+   "colunas": 369
+  },
+  "v16.2-reconstruida": {
+   "pasta": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v17_20261030\\neutralidade\\base",
+   "tabela_sha256": "6a660f438f1bac7df845dbbc402053277e949dc3984d1ee42280bdf98913bb68",
+   "linhas": 11762,
+   "colunas": 369
+  }
+ },
+ "tabela": "base_principal.parquet",
+ "chave": [
+  "company_id",
+  "formation_date"
+ ],
+ "tolerancia": {
+  "relative": 1e-12,
+  "absolute": 1e-14
+ },
+ "fontes_das_causas": {},
+ "causas_sem_celula": [],
+ "checagens": [
+  {
+   "checagem": "esquema",
+   "situacao": "ok",
+   "descricao": "nomes, tipos e ordem das colunas contra as listas declaradas",
+   "colunas_novas": [],
+   "colunas_retiradas": [],
+   "ordem_igual": true,
+   "tipos_alterados": {},
+   "tipos_declarados": {}
+  },
+  {
+   "checagem": "linhas",
+   "situacao": "ok",
+   "descricao": "linhas novas e retiradas, cada uma com causa pela chave inteira",
+   "novas": 0,
+   "retiradas": 0,
+   "sem_causa": 0,
+   "exemplos_sem_causa": [],
+   "chaves_declaradas_sem_linha": 0
+  },
+  {
+   "checagem": "celulas",
+   "situacao": "ok",
+   "descricao": "toda célula alterada com causa por célula, dentro do limite de magnitude",
+   "total": 0,
+   "por_tipo": {},
+   "por_situacao": {},
+   "por_mudanca": {},
+   "por_causa": {},
+   "por_coluna": {},
+   "exemplos_sem_causa": []
+  },
+  {
+   "checagem": "recalculo_winsor",
+   "situacao": "ok",
+   "descricao": "toda cópia winsorizada de B igual a clip(original, lower, upper)",
+   "colunas": 32,
+   "celulas_divergentes": 0,
+   "valores_sem_limite": {},
+   "exemplos": []
+  },
+  {
+   "checagem": "limites",
+   "situacao": "ok",
+   "descricao": "limites alterados com causa por variável e data; os limites são comparados, não recalculados",
+   "celulas_alteradas": 0,
+   "linhas_alteradas": 0,
+   "por_situacao": {},
+   "exemplos_sem_causa": []
+  },
+  {
+   "checagem": "recalculo_historico",
+   "situacao": "ok",
+   "descricao": "colunas de histórico de B iguais à contagem",
+   "colunas": [
+    "company_rows_main",
+    "company_rows_common",
+    "prior_eligible_formations"
+   ],
+   "celulas_divergentes": 0,
+   "exemplos": []
+  },
+  {
+   "checagem": "dicionario",
+   "situacao": "ok",
+   "descricao": "variáveis alteradas, novas e retiradas iguais às listas declaradas",
+   "alteradas": [],
+   "novas": [],
+   "retiradas": [],
+   "declaradas": {
+    "altered": [],
+    "added": [],
+    "removed": []
+   }
+  },
+  {
+   "checagem": "cenarios",
+   "situacao": "ok",
+   "descricao": "contagens dentro da tolerância; cenários novos e retirados iguais às listas declaradas",
+   "novos": [],
+   "retirados": [],
+   "contagens_alteradas": {},
+   "acima_da_tolerancia": {},
+   "tolerancia": {
+    "observations": 5,
+    "companies": 2
+   }
+  }
+ ],
+ "tudo_ok": true,
+ "configuracao_sha256": "be66c41c2d163994d918aeef37f2b3c1f1ea3c02cb6bc6e47a1ef8a5f94bfd3b",
+ "codigo_sha256": "3143c1223cfad860aa67d36da88081829416a7d6f570d696faeb571f7feab5d2"
+}

@@ -1,0 +1,124 @@
+{
+  "release": "v17",
+  "output": "../../../exports/v17_20261030",
+  "previous_delivery": "../../../exports/v16_2_20261030",
+  "previous_gap_cells": "../../v16_2_20261030/pit/lacunas_final/celulas.parquet",
+  "expected_previous": {
+    "rows": 19229,
+    "companies": 429
+  },
+  "runs": {
+    "pit": "../pit/reintegrado",
+    "restated": "../restated/reintegrado",
+    "pit_gaps": "../pit/lacunas_final",
+    "restated_gaps": "../restated/lacunas",
+    "icpc09": "../icpc09/regeneracao"
+  },
+  "documents": "../../v16_20261028/documents_v16.parquet",
+  "selection": "../../../research/round19/selecao_v16.parquet",
+  "universe": "../../../research/round19/universo_v16.parquet",
+  "new_flag": "new_v16",
+  "allowed_changes": {
+    "BR_CVM_000701": "v17 (comparador v17 × v16.2, causas lidas das trilhas): motor_v17, regra_zero_v17",
+    "BR_CVM_004693": "v17 (comparador v17 × v16.2, causas lidas das trilhas): regra_zero_v17",
+    "BR_CVM_005150": "v17 (comparador v17 × v16.2, causas lidas das trilhas): regra_zero_v17",
+    "BR_CVM_005258": "v17 (comparador v17 × v16.2, causas lidas das trilhas): escopo_v17, motor_v17",
+    "BR_CVM_005380": "v17 (comparador v17 × v16.2, causas lidas das trilhas): escopo_v17",
+    "BR_CVM_006815": "v17 (comparador v17 × v16.2, causas lidas das trilhas): escala_v17, motor_v17",
+    "BR_CVM_007544": "v17 (comparador v17 × v16.2, causas lidas das trilhas): regra_zero_v17",
+    "BR_CVM_010960": "v17 (comparador v17 × v16.2, causas lidas das trilhas): escala_v17, motor_v17",
+    "BR_CVM_011258": "v17 (comparador v17 × v16.2, causas lidas das trilhas): escopo_v17",
+    "BR_CVM_011592": "v17 (comparador v17 × v16.2, causas lidas das trilhas): escopo_v17",
+    "BR_CVM_014443": "v17 (comparador v17 × v16.2, causas lidas das trilhas): escopo_v17",
+    "BR_CVM_016705": "v17 (comparador v17 × v16.2, causas lidas das trilhas): motor_v17, regra_zero_v17",
+    "BR_CVM_018368": "v17 (comparador v17 × v16.2, causas lidas das trilhas): escopo_v17, regra_zero_v17",
+    "BR_CVM_020184": "v17 (comparador v17 × v16.2, causas lidas das trilhas): escopo_v17, motor_v17, regra_zero_v17",
+    "BR_CVM_020540": "v17 (comparador v17 × v16.2, causas lidas das trilhas): regra_zero_v17",
+    "BR_CVM_021393": "v17 (comparador v17 × v16.2, causas lidas das trilhas): regra_zero_v17",
+    "BR_CVM_021776": "v17 (comparador v17 × v16.2, causas lidas das trilhas): regra_zero_v17",
+    "BR_CVM_022012": "v17 (comparador v17 × v16.2, causas lidas das trilhas): escopo_v17",
+    "BR_CVM_022284": "v17 (comparador v17 × v16.2, causas lidas das trilhas): regra_zero_v17",
+    "BR_CVM_022330": "v17 (comparador v17 × v16.2, causas lidas das trilhas): motor_v17, regra_zero_v17",
+    "BR_CVM_022675": "v17 (comparador v17 × v16.2, causas lidas das trilhas): regra_zero_v17",
+    "BR_CVM_022691": "v17 (comparador v17 × v16.2, causas lidas das trilhas): escopo_v17",
+    "BR_CVM_022780": "v17 (comparador v17 × v16.2, causas lidas das trilhas): escopo_v17",
+    "BR_CVM_023140": "v17 (comparador v17 × v16.2, causas lidas das trilhas): escopo_v17",
+    "BR_CVM_023426": "v17 (comparador v17 × v16.2, causas lidas das trilhas): motor_v17",
+    "BR_CVM_024252": "v17 (comparador v17 × v16.2, causas lidas das trilhas): escopo_v17, motor_v17, regra_zero_v17",
+    "BR_CVM_025089": "v17 (comparador v17 × v16.2, causas lidas das trilhas): escopo_v17",
+    "BR_CVM_025232": "v17 (comparador v17 × v16.2, causas lidas das trilhas): escopo_v17",
+    "BR_CVM_025470": "v17 (comparador v17 × v16.2, causas lidas das trilhas): regra_zero_v17",
+    "BR_CVM_025640": "v17 (comparador v17 × v16.2, causas lidas das trilhas): regra_zero_v17",
+    "BR_CVM_025690": "v17 (comparador v17 × v16.2, causas lidas das trilhas): escopo_v17, motor_v17",
+    "BR_CVM_025704": "v17 (comparador v17 × v16.2, causas lidas das trilhas): escopo_v17",
+    "BR_CVM_025950": "v17 (comparador v17 × v16.2, causas lidas das trilhas): escopo_v17",
+    "BR_CVM_026069": "v17 (comparador v17 × v16.2, causas lidas das trilhas): escopo_v17, regra_zero_v17",
+    "BR_CVM_026247": "v17 (comparador v17 × v16.2, causas lidas das trilhas): motor_v17",
+    "BR_CVM_027650": "v17 (comparador v17 × v16.2, causas lidas das trilhas): motor_v17, regra_zero_v17",
+    "BR_CVM_003190": "v17 (metadados da observação, rotas e rótulos de lacuna, causas lidas das trilhas): conta_nova",
+    "BR_CVM_014311": "v17 (metadados da observação, rotas e rótulos de lacuna, causas lidas das trilhas): conta_nova",
+    "BR_CVM_015423": "v17 (metadados da observação, rotas e rótulos de lacuna, causas lidas das trilhas): conta_nova",
+    "BR_CVM_024848": "v17 (metadados da observação, rotas e rótulos de lacuna, causas lidas das trilhas): conta_nova",
+    "BR_CVM_026441": "v17 (metadados da observação, rotas e rótulos de lacuna, causas lidas das trilhas): conta_nova"
+  },
+  "labels": {
+    "previous": "v16_2",
+    "current": "v17",
+    "previous_text": "v16.2",
+    "current_text": "v17",
+    "new_group": "nova_v16",
+    "previous_group": "429_v16_2"
+  },
+  "workbook": "../../../PAINEL_FUNDAMENTOS_MESTRADO_v17.xlsx",
+  "companies_sheet": "empresas_v17.parquet",
+  "guide": {
+    "assunto": "Painel v17",
+    "drop_subject_prefixes": [
+      "O que muda na ",
+      "O que mudou nesta entrega"
+    ],
+    "orientacao": "Painel v17 (30/10/2026): o v16.2 com 24 entradas novas ou corrigidas da política de escopo, regras para janelas consolidadas zeradas por modelo de arquivo, correção de escala de Springer e IGB, guardas novas do motor e a conta 2.03.09 (patrimônio dos controladores e participação dos não controladores). Cada célula alterada tem a causa lida na trilha. {rows} observações, {companies} companhias."
+  },
+  "allowed_columns": {
+    "scope_policy_version": "v17: política de escopo v17 (scope_policy_v17.json, 24 entradas novas ou corrigidas)",
+    "scope_policy_sha256": "v17: política de escopo v17 (scope_policy_v17.json, 24 entradas novas ou corrigidas)",
+    "comparability_policy_version": "v17: política de comparabilidade v17 (policy_B_v17.json)",
+    "comparability_policy_sha256": "v17: política de comparabilidade v17 (policy_B_v17.json)",
+    "cfo_quarter__gap_operand": "v17: rótulo do operando da lacuna renomeado (accumulated_operand_naming)",
+    "cfo_ttm__gap_operand": "v17: rótulo do operando da lacuna renomeado (accumulated_operand_naming)",
+    "cfo_ttm_yoy__gap_operand": "v17: rótulo do operando da lacuna renomeado (accumulated_operand_naming)",
+    "cfo_ttm_yoy_panel__gap_operand": "v17: rótulo do operando da lacuna renomeado (accumulated_operand_naming)",
+    "ebit_quarter__gap_operand": "v17: rótulo do operando da lacuna renomeado (accumulated_operand_naming)",
+    "ebit_ttm__gap_operand": "v17: rótulo do operando da lacuna renomeado (accumulated_operand_naming)",
+    "ebit_ttm_yoy__gap_operand": "v17: rótulo do operando da lacuna renomeado (accumulated_operand_naming)",
+    "ebit_ttm_yoy_panel__gap_operand": "v17: rótulo do operando da lacuna renomeado (accumulated_operand_naming)",
+    "net_income_owners_quarter__gap_operand": "v17: rótulo do operando da lacuna renomeado (accumulated_operand_naming)",
+    "net_income_owners_ttm__gap_operand": "v17: rótulo do operando da lacuna renomeado (accumulated_operand_naming)",
+    "net_income_total_quarter__gap_operand": "v17: rótulo do operando da lacuna renomeado (accumulated_operand_naming)",
+    "net_income_total_ttm__gap_operand": "v17: rótulo do operando da lacuna renomeado (accumulated_operand_naming)",
+    "net_income_total_ttm_yoy__gap_operand": "v17: rótulo do operando da lacuna renomeado (accumulated_operand_naming)",
+    "net_income_total_ttm_yoy_panel__gap_operand": "v17: rótulo do operando da lacuna renomeado (accumulated_operand_naming)",
+    "revenue_quarter__gap_operand": "v17: rótulo do operando da lacuna renomeado (accumulated_operand_naming)",
+    "revenue_ttm__gap_operand": "v17: rótulo do operando da lacuna renomeado (accumulated_operand_naming)",
+    "revenue_ttm_yoy__gap_operand": "v17: rótulo do operando da lacuna renomeado (accumulated_operand_naming)",
+    "revenue_ttm_yoy_panel__gap_operand": "v17: rótulo do operando da lacuna renomeado (accumulated_operand_naming)"
+  },
+  "renamed_keys": [],
+  "csv_outputs": {
+    "parquet_only": [
+      "painel_reapresentado"
+    ]
+  },
+  "quality_gate": {
+    "accounts": "../current_candidate_accounts_v17.parquet",
+    "controls": "../account_controls_reviewed_v12.parquet",
+    "require_ok": [
+      "chaves_painel",
+      "dicionario_painel",
+      "escala_suspeita"
+    ],
+    "scale_explanations": "explicacao_escala_suspeita_v17.csv"
+  },
+  "allowed_new_keys": [],
+  "dictionary_supplement": "dicionario_suplemento_v17.csv"
+}

@@ -285,6 +285,45 @@ def test_ln_bm_needs_book_to_market_in_the_market_set(tmp_path):
         g.execute(_panel(companies=10, dates=8))
 
 
+def test_an_alternative_return_changes_only_the_listed_row_in_each_dependent(tmp_path):
+    d = _panel()
+    row = d[d.complete_mercado & ~d.formacao_2011].iloc[0]
+    target = float(row.return_future_pct_winsor) - 1.0
+    spec = {"rows": [{"company_id": row.company_id, "formation_date": str(row.formation_date.date()), "return_pct": target}], "samples": ["desde_2012"]}
+    g = _grid(tmp_path, variants={"retorno_alternativo": {"gpa": spec}})
+    g.execute(d)
+    inside = pd.DataFrame(g.inside)
+    done = inside[inside.variante == "gpa"]
+    assert set(done.amostra) == {"desde_2012"} and set(done.conjunto) == set(inside.conjunto)
+    v = d.copy()
+    hit = (v.company_id == row.company_id) & (v.formation_date == row.formation_date)
+    v.loc[hit, ["return_future_pct", "return_future_pct_winsor"]] = target
+    rows = v[v.complete_mercado & ~v.formacao_2011]
+    expected = pd.DataFrame(models.in_sample(rows, "return_future_pct_winsor", SETS["mercado"]))
+    got = done[(done.conjunto == "mercado") & (done.dependente == next(iter(g.cfg["dependent"])))]
+    np.testing.assert_allclose(got.coef, expected.coef, rtol=1e-9)
+
+
+def test_an_alternative_return_above_the_bound_stays_at_the_bound(tmp_path):
+    d = _panel()
+    row = d[d.complete_mercado & ~d.formacao_2011].iloc[0]
+    hit = (d.company_id == row.company_id) & (d.formation_date == row.formation_date)
+    d.loc[hit, "return_future_pct"] = row.return_future_pct_winsor + 10.0  # a row clipped from above
+    spec = {"rows": [{"company_id": row.company_id, "formation_date": str(row.formation_date.date()), "return_pct": row.return_future_pct_winsor + 5.0}], "samples": ["desde_2012"]}
+    g = _grid(tmp_path, variants={"retorno_alternativo": {"gpa": spec}})
+    g.execute(d)
+    inside = pd.DataFrame(g.inside)
+    winsor = next(k for k, v in g.cfg["dependent"].items() if v.endswith("_winsor"))
+    pick = lambda name: inside[(inside.variante == name) & (inside.amostra == "desde_2012") & (inside.dependente == winsor)].sort_values(["conjunto", "modelo", "variavel"])
+    np.testing.assert_allclose(pick("gpa").coef, pick("base").coef, rtol=1e-9)  # the solvers differ by 1e-11 between runs
+
+
+def test_an_alternative_return_outside_the_base_is_refused(tmp_path):
+    spec = {"rows": [{"company_id": "nao_existe", "formation_date": "2020-12-31", "return_pct": 1.0}], "samples": ["desde_2012"]}
+    with pytest.raises(ValueError, match="fora da base"):
+        _grid(tmp_path, variants={"retorno_alternativo": {"gpa": spec}}).execute(_panel())
+
+
 def test_bounds_redone_inside_the_set(tmp_path):
     d = _panel()
     d["complete_mercado"] &= d.x1 > d.x1.quantile(0.1)  # a selection that moves the quantiles of the set
