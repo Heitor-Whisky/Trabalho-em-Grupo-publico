@@ -1,0 +1,29 @@
+== data/audits/v16_1_20261029/copiar.log 14:52:25
+{"arquivos": 493, "divergentes": 0}
+== data/audits/v16_1_20261029/comparar.log 14:55:11
+== falhou: data/audits/v16_1_20261029/comparar.log
+ "linhas_A": 20909,
+ "linhas_B": 20909,
+ "observacoes_so_em_A": 0,
+ "observacoes_so_em_B": 0,
+ "celulas_de_politica": 0,
+ "celulas_de_variavel": 192,
+ "por_sentido": {
+  "na_para_valor": 192
+ },
+ "por_causa": {
+  "escopo_estendido_v16_1": 190,
+  "derivada:escopo_estendido_v16_1": 2
+ },
+ "companhias": [
+  "BR_CVM_011592",
+  "BR_CVM_014443",
+  "BR_CVM_016993",
+  "BR_CVM_024236",
+  "BR_CVM_024929",
+  "BR_CVM_025089",
+  "BR_CVM_025232"
+ ],
+ "outra": 0
+}
+diferença sem causa: a rodada para até explicar

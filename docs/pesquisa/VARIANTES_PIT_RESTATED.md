@@ -49,10 +49,10 @@ Por isso o painel oferece crescimentos que nunca misturam bases:
 
 ## Onde está cada coisa
 
-Os arquivos ficam na pasta do painel vigente, `data/exports/v16_20261028`:
+Os arquivos ficam na pasta do painel vigente, `data/exports/v16_1_20261029`:
 
-- **Painel PIT com colunas reapresentadas:** `painel_fundamentos.parquet` e a aba Painel de `PAINEL_FUNDAMENTOS_MESTRADO_v16.xlsx`, na raiz.
+- **Painel PIT com colunas reapresentadas:** `painel_fundamentos.parquet` e a aba Painel de `PAINEL_FUNDAMENTOS_MESTRADO_v16_1.xlsx`, na raiz.
 - **Painel reapresentado completo:** `painel_reapresentado.parquet`, só em Parquet, com 2010 e trimestres publicados só como comparativos.
 - **Comparação célula a célula:** `pit_vs_reapresentado.parquet`, com `restated_available_from` e os documentos de origem; o resumo está em `pit_vs_reapresentado_resumo.parquet` e na aba PIT x reapresentado do Excel.
-- **Corte do reapresentado:** `snapshot_cutoff` da configuração da rodada reapresentada (`data/audits/v16_20261028/configs/run_restated_v16.json`), 24/08/2026, o mesmo das rodadas reapresentadas da v15 e da v14.1.
+- **Corte do reapresentado:** `snapshot_cutoff` da configuração da rodada reapresentada (`data/audits/v16_1_20261029/configs/run_restated_v16_1.json`), 24/08/2026, o mesmo das rodadas reapresentadas da v16, da v15 e da v14.1.
 - **Implementação:** `vintage_mode = latest_known` em `marketdata/analytics/knowledge_quarters.py`, com `candidate_rank`, `pins` e `same_document`. A dispensa por reapresentação está em `marketdata/analytics/comparability_policy.py`; as observações reapresentadas, em `marketdata/services/quarterly_research.py` (`restated_observations`).

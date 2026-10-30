@@ -2,11 +2,15 @@
 
 ## Quero iniciar os exercícios de regressão em painel
 
-**Base atual: [base v16 para Gretl](data/exports/mestrado_didatico_v16_20261028/base_gretl.csv)**, aberta por [abrir_no_gretl.inp](data/exports/mestrado_didatico_v16_20261028/abrir_no_gretl.inp) ([LEIA_ME da v16](data/exports/mestrado_didatico_v16_20261028/LEIA_ME_BASE_DIDATICA_V16.md)).
-- **v16 (29/10/2026):** a entrega única do plano v16, com a rodada contábil refeita inteira.
+**Base atual: [base v16.1 para Gretl](data/exports/mestrado_didatico_v16_1_20261029/base_gretl.csv)**, aberta por [abrir_no_gretl.inp](data/exports/mestrado_didatico_v16_1_20261029/abrir_no_gretl.inp) ([LEIA_ME da v16.1](data/exports/mestrado_didatico_v16_1_20261029/LEIA_ME_BASE_DIDATICA_V16_1.md)).
+- **v16.1 (29/10/2026):** a v16 com a rodada contábil refeita pela política de escopo v16.1.
+  - **Contagens:** 11.762 observações de 352 companhias, ampliado 11.498 e mercado 9.508. No período principal, desde 2012, são 11.756.
+  - **O que muda:** 12 entradas antigas de equivalência individual (primeira consolidação, acumulado corrente igual nos dois escopos) passam a cobrir também os fluxos da mesma janela, que o bloco mecânico dos comparativos zerados da v16 tornava NA. Sabesp 2024-06 e 2024-09 e TIM 2023-06 voltam ao ampliado e ao mercado.
+  - **Estimação** em [estimacao_v16_1](data/audits/estimacao_v16_1_20261029/LEIA_ME.md); planilha [BASE_ESTUDO_MESTRADO_v16_1.xlsx](BASE_ESTUDO_MESTRADO_v16_1.xlsx).
+- **v16 (29/10/2026), preservada:** a entrega única do plano v16, com a rodada contábil refeita inteira.
   - **Contagens:** 11.762 observações de 352 companhias, ampliado 11.495 e mercado 9.505. No período principal, desde 2012, são 11.756.
   - **Rumo Logística:** entra no painel contábil, como antecessora da Rumo S.A. Tem 4 linhas na base, todas fora do mercado.
-  - **Comparativos zerados da primeira consolidação:** deixam de ser lidos como zero real. Uma parte foi conferida no PDF; a outra é um bloco mecânico, que pode ser recusado.
+  - **Comparativos zerados da primeira consolidação:** deixam de ser lidos como zero real. Uma parte foi conferida no PDF; a outra é um bloco mecânico, mantido pelo pesquisador.
   - **Correções do motor e da formação:** entre elas, os betas com antecessora de outra companhia.
   - **Estimação pelo módulo** `marketdata/estimation`, com o bootstrap selvagem também nos efeitos fixos. A especificação principal é a da v15.5. Está em [estimacao_v16](data/audits/estimacao_v16_20261028/LEIA_ME.md).
   - **Planilha:** [BASE_ESTUDO_MESTRADO_v16.xlsx](BASE_ESTUDO_MESTRADO_v16.xlsx).
@@ -44,10 +48,10 @@ Abra `abrir_interface.cmd`. A página inicial, **Entrega atual**, lê o catálog
 
 ## Quero consultar os dados do mestrado
 
-**Painel atual: v16**, também o da base v16. A rodada e o comparador contra o v15.1 estão em [data/audits/v16_20261028](data/audits/v16_20261028/LEIA_ME.md), com o PIT, o reapresentado e o ICPC 09. O Parquet fica em `data/exports/v16_20261028`.
+**Painel atual: v16.1**, também o da base v16.1. A rodada e o comparador contra o v16 estão em [data/audits/v16_1_20261029](data/audits/v16_1_20261029/LEIA_ME.md), com o PIT, o reapresentado e o ICPC 09. O Parquet fica em `data/exports/v16_1_20261029`.
 
 - São 19.229 observações de 429 companhias.
-- Excel: `PAINEL_FUNDAMENTOS_MESTRADO_v16.xlsx`, aba Painel. Ele fica na raiz e fora do git; refaça-o com o exportador, como está na entrega atual.
+- Excel: `PAINEL_FUNDAMENTOS_MESTRADO_v16_1.xlsx`, aba Painel. Ele fica na raiz e fora do git; refaça-o com o exportador, como está na entrega atual.
 - O atalho `ENTREGA_FINAL/ATUAL/ABRIR_EXCEL.cmd` abre esse Excel e a planilha da base.
 - Como ler as colunas: na [entrega atual](ENTREGA_FINAL/ATUAL/LEIA_ME.md).
 

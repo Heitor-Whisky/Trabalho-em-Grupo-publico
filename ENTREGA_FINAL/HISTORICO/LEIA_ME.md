@@ -2,6 +2,11 @@
 
 ## Preservados
 
+- Base v16: 11.762 observações de 352 companhias (ampliado 11.495, mercado 9.505), sobre o painel v16 e a formação v16. Foi substituída pela v16.1 em 29/10/2026, sem nenhum arquivo editado. A trava e a comparação de resultados da v16.1 comparam contra ela.
+  - O que a v16.1 muda: 12 entradas antigas de equivalência individual (primeira consolidação, acumulado corrente igual nos dois escopos) passam a cobrir também os fluxos da mesma janela, que o bloco mecânico dos comparativos zerados da v16 tornava NA. Sabesp 2024-06 e 2024-09 e TIM 2023-06 voltam ao ampliado e ao mercado.
+  - [Base](../../data/exports/mestrado_didatico_v16_20261028/LEIA_ME_BASE_DIDATICA_V16.md), estimação em [estimacao_v16](../../data/audits/estimacao_v16_20261028/LEIA_ME.md), formação em [formacao_v16](../../data/audits/formacao_v16_20261028/LEIA_ME.md) e Excel `BASE_ESTUDO_MESTRADO_v16.xlsx`.
+  - **Errata:** no dicionário da v16, o texto de `beta_capm` cita a Méliuz entre as sucessoras da correção 5; a sucessora é a IMC (International Meal Company). A v16.1 corrige o texto. A tabela da correção 5 no LEIA_ME da base v16 está certa.
+- Painel contábil v16: 19.229 observações de 429 companhias. Foi substituído pelo v16.1 em 29/10/2026, sem nenhum arquivo editado. O comparador da v16.1 compara contra ele, célula a célula. Parquet em `data/exports/v16_20261028`, Excel `PAINEL_FUNDAMENTOS_MESTRADO_v16.xlsx` (fora do git) e rodada em [v16_20261028](../../data/audits/v16_20261028/LEIA_ME.md).
 - Base v15.5: 11.762 observações de 351 companhias (ampliado 11.490, mercado 9.498), sobre o painel v15.1 e a formação v15.5. Foi substituída pela v16 em 29/10/2026, sem nenhum arquivo editado. A trava e a comparação de resultados da v16 comparam contra ela.
   - O que a v16 muda: a rodada contábil refeita, com a Rumo Logística, as correções do motor e os comparativos zerados; a formação refeita, com os betas emendados à antecessora de outra companhia; e a estimação pelo módulo.
   - [Base](../../data/exports/mestrado_didatico_v15_5_20261028/LEIA_ME_BASE_DIDATICA_V15_5.md), estimação em [estimacao_v15_5](../../data/audits/estimacao_v15_5_20261028/LEIA_ME.md), formação em [formacao_v15_5](../../data/audits/formacao_v15_5_20261028/LEIA_ME.md) e Excel `BASE_ESTUDO_MESTRADO_v15_5.xlsx`.

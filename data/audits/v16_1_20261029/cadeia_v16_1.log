@@ -1,0 +1,28 @@
+== pulado: data/audits/v16_1_20261029/copiar.log
+== pulado: data/audits/v16_1_20261029/comparar.log
+== pulado: data/audits/v16_1_20261029/config_release_1.log
+== pulado: release (retomada)
+== pulado: data/audits/v16_1_20261029/painel/excel_painel_v16_1.log
+== pulado: data/audits/formacao_v16_1_20261029/preparar_formacao_v16_1.log
+== pulado: data/audits/formacao_v16_1_20261029/formacao_v16_1.log
+== pulado: data/audits/formacao_v16_1_20261029/variantes_v16_1.log
+== pulado: data/audits/formacao_v16_1_20261029/trava_formacao_v16_1.log
+== pulado: data/audits/didatico_v16_1_20261029/metadados_v16_1.log
+== pulado: data/audits/didatico_v16_1_20261029/revisoes_conhecidas_v16_1.log
+== pulado: data/audits/didatico_v16_1_20261029/marcas_v16_1.log
+== pulado: data/audits/didatico_v16_1_20261029/equivalencia_escopo_b3_v16_1.log
+== pulado: data/audits/didatico_v16_1_20261029/config_v16_1.log
+== pulado: data/audits/didatico_v16_1_20261029/prepare_estimation_v16_1.log
+== pulado: data/audits/didatico_v16_1_20261029/trava_v16_1.log
+== pulado: data/audits/didatico_v16_1_20261029/gretl_v16_1.log.txt
+== pulado: data/audits/estimacao_v16_1_20261029/config_estimacao_v16_1.log
+== data/audits/estimacao_v16_1_20261029/estimacao_v16_1.log 20:14:07
+mercado: n=9508, bootstrap e Driscoll-Kraay feitos
+{"stages": ["grade", "mesma_amostra", "analises"], "outputs": 17}
+== data/audits/didatico_v16_1_20261029/comparar_resultados_v16_1_v16.log 20:53:31
+{"dentro_da_amostra": {"comuns": 5268, "podem_mudar": 5268, "maior_diferenca_nas_que_podem_mudar": {"coef": 0.013360944478768677, "ep": 0.0004840529108189884, "t": 0.02643154132067801, "t_duplo": 0.013982119482983304, "n": 3.0}, "por_conjunto": {"basico": {"coef": 0.0037378719585587084, "ep": 0.00014240376634477858, "t": 0.02643154132067801, "t_duplo": 0.013982119482983304, "n": 3.0}, "ampliado": {"coef": 0.004008013436922919, "ep": 0.0001588820371847266, "t": 0.02541134565344011, "t_duplo": 0.013947801070829935, "n": 3.0}, "mercado": {"coef": 0.013360944478768677, "ep": 0.0004840529108189884,
+== data/audits/didatico_v16_1_20261029/excel_v16_1.log 20:53:32
+{"arquivo": "BASE_ESTUDO_MESTRADO_v16_1.xlsx", "linhas_base": 11762, "colunas_base": 93, "empresas": 352, "amostra_comum": 11498, "conjunto_mercado": 9508, "maior_diferenca_numerica": 3.637978807091713e-12, "marcas_conferidas": 52, "abas": ["Apresentação", "Números-chave", "Critérios", "Dicionário", "Base", "Descritivas", "Correlações", "Cenários", "Qualidade", "Empresas", "Resultados", "Limitações"]}
+== data/audits/didatico_v16_1_20261029/selo_v16_1.log 20:53:59
+{"base_saidas": {"conferidos": 72, "divergentes": 0, "ausentes": 0}, "base_insumos": {"conferidos": 34, "divergentes": 0, "ausentes": 0}, "formacao_v16_1_insumos": {"conferidos": 19, "divergentes": 0, "ausentes": 0}, "estimacao_v16_1": {"conferidos": 17, "divergentes": 0, "ausentes": 0}, "estimacao_v16_1_base": {"conferidos": 1, "divergentes": 0, "ausentes": 0}, "painel_v16_1": {"conferidos": 17, "divergentes": 0, "ausentes": 0}, "base_v16_saidas": {"conferidos": 72, "divergentes": 0, "ausentes": 0}, "painel_v16": {"conferidos": 17, "divergentes": 0, "ausentes": 0}, "capitalizacao_v15_3_saidas
+== cadeia completa 20:54:03

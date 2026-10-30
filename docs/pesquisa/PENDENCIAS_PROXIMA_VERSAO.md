@@ -1,8 +1,20 @@
 # Pendências e decisões abertas
 
-Lista vigente do que falta depois da v16, entregue em 29/10/2026 (painel contábil v16 com a Rumo Logística e as correções do motor;
-formação, base e estimação refeitas). Cada item sai daqui quando é resolvido; o registro do que foi feito fica nos commits e nos
-LEIA_ME das entregas. A entrega vigente é a [v16](../../ENTREGA_FINAL/ATUAL/LEIA_ME.md).
+Lista vigente do que falta depois da v16.1, entregue em 29/10/2026 (painel contábil v16.1, com 12 entradas de equivalência
+individual estendidas aos fluxos; formação, base e estimação refeitas). Cada item sai daqui quando é resolvido; o registro do que foi
+feito fica nos commits e nos LEIA_ME das entregas. A entrega vigente é a [v16.1](../../ENTREGA_FINAL/ATUAL/LEIA_ME.md).
+
+## 0g. Feito na v16.1 (29/10/2026)
+
+- **Decisão do pesquisador (29/10/2026):** o bloco mecânico dos comparativos zerados fica, e as 12 entradas antigas de equivalência
+  individual restritas à DRE que seguem o critério da decisão 1 (primeira consolidação, acumulado corrente igual nos dois escopos) são
+  estendidas aos fluxos (DFC, DVA, DRA) das mesmas janelas. Os saldos continuam com a correção 7.
+- **Rodada contábil inteira refeita** com a política de escopo v16.1 (`data/audits/v16_1_20261029`). Contra a v16, 100 células do PIT
+  e 192 do reapresentado passam de NA para valor, em 7 companhias, todas com a causa `escopo_estendido_v16_1`; nenhuma observação
+  entra ou sai.
+- **Base:** as mesmas 11.762 linhas. Sabesp 2024-06 e 2024-09 e TIM 2023-06 voltam ao ampliado (11.498) e ao mercado (9.508).
+- **Errata da v16:** o texto de `beta_capm` no dicionário citava a Méliuz entre as sucessoras da correção 5; é a IMC. Corrigido na v16.1.
+- **Do plano v16, fica só a Fase 6** (calendário, §4).
 
 ## 0f. Feito na v16 (Fase 5, 29/10/2026)
 
@@ -157,11 +169,6 @@ LEIA_ME das entregas. A entrega vigente é a [v16](../../ENTREGA_FINAL/ATUAL/LEI
 
 ## 3. Decisões abertas do pesquisador
 
-- **Bloco mecânico dos comparativos zerados (v16).** São as regras `MECHANICAL_ZERO_COMPARATIVE_*` e as 11 entradas mecânicas da política de escopo, aplicadas sem leitura do PDF.
-  - **Na base, elas tornam valores NA, não os corrigem.** Saem do básico 4 linhas (Raia Drogasil 2012-06 a 2012-12 e Mater Dei 2022-06). Saem do ampliado e do mercado 3 linhas (Sabesp 2024-06 e 2024-09 e TIM 2023-06).
-  - **Os valores antigos estavam errados.** Exemplo: o FCO TTM do Sabesp no 1T24 ficava cerca de 7% acima, e no 2T24 cerca de 23%.
-  - **Recusar o bloco exige outra rodada contábil**, de cerca de 3 horas, e uma v16.1. Evidência em `data/audits/v16_20261028/comparacao_v16_v15_1.json` (causa `comparativo_zerado_mecanico`).
-
 - **B5, rota acumulada do documento corrente** (`route_disagreement_action`): ficou desligada na v15 e volta a ser decisão do
   pesquisador. Ele aprovou uma variante restrita (só preencher lacunas e só com o comparativo do ano anterior igual ao publicado),
   com a condição de os valores baterem com o reapresentado. No piloto, todas as 151 células passam na guarda, e mesmo assim a rota
@@ -196,20 +203,18 @@ Executados na v16 (29/10/2026), cada um atrás de chave nova ou como dado curado
 - data do ITR da Eletropar: fica como está, pela regra de não deslocar datas.
 
 **Abertos:**
-- Comparativos zerados do bloco mecânico sem entrada na política de escopo. Onde o individual do mesmo documento é equivalente ao
-  consolidado, uma entrada de `operand_level_individual_equivalent` recuperaria o valor em vez de deixá-lo NA. Isso exige ler o PDF,
-  como na TIM e na Unicasa. São candidatos:
-  - Sabesp 1T24 e 2T24: individual de 1.395 mi e consolidado de 1.397 mi no 1T24;
-  - TIM 1T23;
-  - Raia Drogasil 2012;
-  - Mater Dei 2T22.
-
-  Entraria numa v16.1, com nova rodada contábil. Lista em `data/audits/v16_20261028/comparativos_zerados_v16.csv`.
+- **Entradas antigas de equivalência restritas à DRE que a v16.1 não estendeu (revisão).** Das 21 entradas antigas que cobrem só a
+  DRE, 12 foram estendidas aos fluxos na v16.1 (§0g). As outras 9 têm o acumulado corrente diferente nos dois escopos e não seguem o
+  critério da decisão 1: Raia 2016 (2), Locamerica 2017 (3), TIM DFP 2022, Sendas DFP 2019, Bemobi DFP 2020 e Boa Safra DFP 2022.
+  Nelas, o bloco mecânico deixa NA o fluxo de caixa que usava o comparativo zerado. Estender alguma exige ler o PDF e mostrar que a
+  diferença dos escopos não afeta o comparativo; senão o NA fica como ausência justificada.
+- **Raia Drogasil 2012 e Mater Dei 2T22 (fora do básico desde a v16):** não são recuperáveis. O acumulado corrente consolidado é muito
+  diferente do individual (o da Raia é cerca do dobro, depois da fusão com a Drogasil). O NA é o valor certo.
 - Formação reproduzível byte a byte (opcional). As regressões da formação variam no último dígito entre rodadas: até 1e-12, com o
   mesmo código, por causa da ordem de soma. Fixar a ordem permitiria selar a formação pelo sha256. A medição está em
   `data/audits/higiene_formacao_v16_20261028/`.
 
-**Dependem de calendário (Fase 6 do plano v16, como v16.1):**
+**Dependem de calendário (Fase 6 do plano v16, na versão seguinte à v16.1):**
 - Fatores do NEFIN para as janelas com saída depois de 08/09/2026: renovar a safra quando o NEFIN publicar. Em 28/10/2026, o arquivo
   publicado ainda era idêntico ao de 18/10/2026.
 - ITR do 3T26 (novembro de 2026): a formação de 30/09/2026 só tem retorno completo em janeiro de 2027.
