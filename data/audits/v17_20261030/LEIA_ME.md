@@ -1,6 +1,26 @@
-# v17, Fase 3: preparação da rodada contábil até o piloto (30/10/2026)
+# v17, Fase 3: rodada contábil e painel (30/10/2026)
 
-A base é o commit `826e8dd`. Nada em `marketdata/` foi editado e nenhuma entrega anterior foi reescrita. **A rodada completa não foi lançada.** O piloto passou no gate, e nada aqui foi versionado.
+A base é o commit `826e8dd`. Nenhuma entrega anterior foi reescrita.
+
+## Resultado
+
+| Etapa | Resultado |
+|---|---|
+| Rodada completa | 12:35 a 15:25, sem repetição de etapa |
+| Cópia | 493 arquivos, nenhuma divergência de sha256 (`copia_para_o_projeto.json`) |
+| Comparador | nenhuma célula sem causa e nenhuma observação nova ou retirada: PIT 1.294 células em 36 companhias, ICPC 09 9, reapresentado 1.096 em 24 |
+| Release | `data/exports/v17_20261030`: 19.229 observações, 429 companhias, nenhuma mudança inesperada, lacunas internas de 28.127 para 28.006 |
+| Excel | `PAINEL_FUNDAMENTOS_MESTRADO_v17.xlsx` |
+
+**Células só com a causa `motor_v17`, lidas uma a uma.** Wilson Sons e Serena: DVA e DFC diferem em poucos milhares de reais, arredondamento de um demonstrativo em R$ mil que a tolerância lia na escala errada. RJ Capital 2013-03-31: a guarda de método do DFC fecha o FCO TTM.
+
+**Escala suspeita.** 6 linhas saem da lista porque foram corrigidas (`painel/explicacao_escala_suspeita_v17.csv`). Duas delas tinham ativo zero e a v16 as explicava como valor confirmado pela companhia. Esse rótulo estava errado.
+
+**Rótulos de operando.** `accumulated_operand_naming` renomeia as colunas `__gap_operand`. O gerador do release falha se um rótulo nascer ou sumir fora das companhias com causa.
+
+**Limitação.** IGB em 2011: ver [formacao_v17_20261030](../formacao_v17_20261030/LEIA_ME.md).
+
+## Preparação
 
 ## O que foi gerado
 
@@ -21,8 +41,6 @@ A base é o commit `826e8dd`. Nada em `marketdata/` foi editado e nenhuma entreg
 Também há `piloto_v17.py`, `rodar_piloto_reapresentado_v17.sh` e `comparar_v17_v16_2.py`.
 
 **Chaves:** `mechanical_zero_windows` entra na política de `AccountingControls`. `MECHANICAL_ZERO_WINDOW_` entra em `prior_year_balance_zero_comparative_rules` nas duas configurações básicas. `accumulated_operand_naming` entra nas três configurações de lacunas. Nenhuma chave `strict` se aplica a esta rodada: `signal_previous_selection_strict` e `event_dates_strict` são da formação, e `strict_checks` é do portão de pesquisa.
-
-**Ainda não existe** `painel/gerar_config_release_v17.py`. Ele depende do comparador da rodada completa.
 
 ## Conta 2.03.09
 
@@ -106,15 +124,3 @@ As mesmas regras valem para `_prior_year_at_current_cutoff` e `_average`. Uma id
 A estimativa parte da duração da v16.2 e soma o aumento das candidatas (5,7% no básico, 2,3% no legado, 1,6% no corrente). A proporção por observação do piloto não serve para projetar, porque ele concentra companhias grandes.
 
 O NA novo nas observações individuais não pesa: essas observações já eram refeitas em corte adiado, porque `net_income_owners` nunca existe no individual (342 células NA nas 171 observações individuais do piloto). Telebras, com 47 de 62 observações individuais, custa 0,045 s por observação no básico; JBS e Schulz, só consolidadas, custam 0,21 s. Nenhuma célula da conta nova veio de corte adiado.
-
-## Próximos passos
-
-Lançar da raiz, com a máquina acordada:
-
-```sh
-sh data/audits/v17_20261030/rodar_v17.sh > data/audits/v17_20261030/rodar_v17.log 2>&1
-```
-
-Depois: `copiar_para_o_projeto.py`, `comparar_v17_v16_2.py`, `painel/gerar_config_release_v17.py` e o release.
-
-**Para a Fase 5:** `POPULATION_COLUMNS` em `marketdata/estimation/run.py:32` fixa `equity_total` na população de limites. A B/M dos controladores vai precisar conferir isso; `marketdata/` não foi tocado.

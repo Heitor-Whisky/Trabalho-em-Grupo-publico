@@ -9,6 +9,14 @@ quando é resolvido; o registro do que foi feito fica nos commits e nos LEIA_ME 
 [revisão geral](../../data/audits/revisao_geral_v16_2_20261030/LEIA_ME.md) e a auditoria independente da v16.2, e depois congela a
 base. O plano está em [PLANO_V17.md](PLANO_V17.md).
 
+## 0i. Limitações registradas na v17 (30/10/2026)
+
+- **IGB 2011.** O TTM das referências 2011-03, 2011-06 e 2011-09 mistura escalas: os ITR 9734 e 10485 foram corrigidos e a DFP 2010 (documento 6725), não. Só o painel é afetado; a IGB não tem linha na base antes de 2013-06-30.
+- **TIET 2017.** Betas nulos de 2017-06-30 a 2017-12-31. A chave que os recupera muda 225 betas em 20 companhias e fica desligada.
+- **Rótulos `concordante`.** Os 119 herdados não foram refeitos. Nenhum valor depende deles.
+- **Direitos: cerca de 30 janelas E10 "manter".** Sem prova de suspensão: ficam como estão.
+- **Errata do LEIA_ME selado da v16.2:** o texto da Locamerica fala em outro mecanismo. O certo são os operandos `FY_prior` e `YTD_prior`, nas janelas ÚLTIMO, como consta na seção 4 deste arquivo. O arquivo selado não foi editado.
+
 ## 0h. Feito na v16.2 (30/10/2026)
 
 - **Decisão do pesquisador (30/10/2026):** das 9 entradas antigas restritas à DRE que a v16.1 não estendeu, as 7 cujo ano comparativo
