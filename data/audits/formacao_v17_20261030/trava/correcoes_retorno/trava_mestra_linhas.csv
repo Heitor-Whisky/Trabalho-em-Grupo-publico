@@ -1,0 +1,8 @@
+company_id,formation_date,direcao,causa,situacao,rotulo_a,rotulo_b,execucao
+BR_CVM_004081,2020-06-30,nova,retorno_novas,com_causa,v16.2,v17,20261030T160925_a6f3980f
+BR_CVM_006173,2011-06-30,nova,retorno_novas,com_causa,v16.2,v17,20261030T160925_a6f3980f
+BR_CVM_011312,2011-12-31,nova,retorno_novas,com_causa,v16.2,v17,20261030T160925_a6f3980f
+BR_CVM_012653,2013-09-30,nova,retorno_novas,com_causa,v16.2,v17,20261030T160925_a6f3980f
+BR_CVM_021008,2018-12-31,nova,retorno_novas,com_causa,v16.2,v17,20261030T160925_a6f3980f
+BR_CVM_021237,2014-03-31,nova,retorno_novas,com_causa,v16.2,v17,20261030T160925_a6f3980f
+BR_CVM_022187,2014-09-30,nova,retorno_novas,com_causa,v16.2,v17,20261030T160925_a6f3980f

@@ -1,0 +1,140 @@
+{
+ "execucao": "20261030T160922_9a87991c",
+ "rotulos": {
+  "a": "v16.2",
+  "b": "v17"
+ },
+ "entradas": {
+  "v16.2": {
+   "pasta": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\formacao_v16_2_20261030\\resultado",
+   "tabela_sha256": "8b0a72202f38188cf48a7d724666b249eac2f5d44f89f1df86b498918d7558e4",
+   "linhas": 18629,
+   "colunas": 16
+  },
+  "v17": {
+   "pasta": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\formacao_v17_20261030\\resultado",
+   "tabela_sha256": "8d9f46f1928755af787eb83ba73988823c0f00c62454d59879d9e5d5ead9e604",
+   "linhas": 18629,
+   "colunas": 16
+  }
+ },
+ "tabela": "selecao_instrumentos.csv",
+ "chave": [
+  "company_id",
+  "formation_date"
+ ],
+ "tolerancia": {
+  "relative": 1e-12,
+  "absolute": 1e-14
+ },
+ "fontes_das_causas": {
+  "contabil": {
+   "painel_fundamentos.parquet": "f4f52596e16e5a60459f624708a1ab6a194e3c156caa7c915c6e4e7316dfc3d0"
+  },
+  "demonstracao_diferente": {
+   "demonstracao_diferente.csv": "7a23e3dc320f74f08f367624b339cca152d84b2d98d04ed10fd9c9b85020f8c7"
+  },
+  "sucessao": {
+   "sucessao.csv": "1c4e5a63af9227592c3187e73434482dc8ac77fcfba643cd03f9a2d3305a5f59"
+  },
+  "retorno_janela": {
+   "retorno_janelas.csv": "a0137a420224cee607f13cfccecaaeb2b493263b2e0a38e2d9521d5205235b8d"
+  },
+  "retorno_sinais": {
+   "retorno_sinais.csv": "b42189bac192ceba19fc1c4d7e940ab7d3f4d710260e675615ee7a10ca57721b"
+  }
+ },
+ "causas_sem_celula": [
+  "contabil",
+  "demonstracao_diferente",
+  "retorno_sinais"
+ ],
+ "checagens": [
+  {
+   "checagem": "esquema",
+   "situacao": "ok",
+   "descricao": "nomes, tipos e ordem das colunas contra as listas declaradas",
+   "colunas_novas": [],
+   "colunas_retiradas": [],
+   "ordem_igual": true,
+   "tipos_alterados": {},
+   "tipos_declarados": {}
+  },
+  {
+   "checagem": "linhas",
+   "situacao": "ok",
+   "descricao": "linhas novas e retiradas, cada uma com causa pela chave inteira",
+   "novas": 0,
+   "retiradas": 0,
+   "sem_causa": 0,
+   "exemplos_sem_causa": [],
+   "chaves_declaradas_sem_linha": 0
+  },
+  {
+   "checagem": "celulas",
+   "situacao": "ok",
+   "descricao": "toda célula alterada com causa por célula, dentro do limite de magnitude",
+   "total": 87,
+   "por_tipo": {
+    "comum": 87
+   },
+   "por_situacao": {
+    "com_causa": 87
+   },
+   "por_mudanca": {
+    "na_valor": 32,
+    "valor_valor": 55
+   },
+   "por_causa": {
+    "retorno_janela": {
+     "celulas": 5,
+     "valor_valor": 5
+    },
+    "sucessao": {
+     "celulas": 82,
+     "na_valor": 32,
+     "valor_valor": 50
+    }
+   },
+   "por_coluna": {
+    "eligible_count": 10,
+    "mean_daily_volume": 20,
+    "predecessor_ticker": 2,
+    "provider_symbol": 10,
+    "return_status_3m": 15,
+    "selection_reason": 10,
+    "share_class": 10,
+    "ticker": 10
+   },
+   "exemplos_sem_causa": []
+  },
+  {
+   "checagem": "recalculo_winsor",
+   "situacao": "dispensada",
+   "descricao": "seção declarada null"
+  },
+  {
+   "checagem": "limites",
+   "situacao": "dispensada",
+   "descricao": "seção declarada null"
+  },
+  {
+   "checagem": "recalculo_historico",
+   "situacao": "dispensada",
+   "descricao": "seção declarada null"
+  },
+  {
+   "checagem": "dicionario",
+   "situacao": "dispensada",
+   "descricao": "seção declarada null"
+  },
+  {
+   "checagem": "cenarios",
+   "situacao": "dispensada",
+   "descricao": "seção declarada null"
+  }
+ ],
+ "tudo_ok": true,
+ "configuracao_sha256": "22a246da7f4abc89f0538c4038012e42023daa52473949ec7d0a783df7c758a2",
+ "codigo_sha256": "0b7b0bdc5acb06713f16042a23d2fe7b90e63c10d727be9810b1c2ecd2ad3de7"
+}

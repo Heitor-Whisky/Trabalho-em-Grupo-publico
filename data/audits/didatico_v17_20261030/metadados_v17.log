@@ -1,0 +1,2 @@
+{"linhas": 269206, "chaves_v13_ausentes": 0, "chaves_novas": 0, "chaves_v13_alteradas": 224, "companhias_inesperadas": [], "colunas_alteradas": {"value": 137, "result_available_from": 97, "result_known_at_observation_cutoff": 97, "accepted_series_source_scopes": 3, "unit": 29, "component_documents": 80, "calculation_route": 34, "reasons": 178}}
+{"variaveis_novas": ["equity_controlling"], "linhas": 19229, "com_valor": 19222, "unidades": ["BRL", "None"]}

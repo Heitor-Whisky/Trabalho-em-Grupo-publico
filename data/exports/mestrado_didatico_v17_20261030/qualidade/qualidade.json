@@ -1,0 +1,218 @@
+{
+  "base": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\exports\\mestrado_didatico_v17_20261030.partial",
+  "painel": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\exports\\v17_20261030",
+  "checagens": {
+    "painel": [
+      {
+        "checagem": "chaves_painel",
+        "situacao": "ok",
+        "descricao": "Uma linha por companhia e data de referência",
+        "repetidas": 0
+      },
+      {
+        "checagem": "escala_suspeita",
+        "situacao": "alerta",
+        "descricao": "Ativo mais de 200 vezes acima ou abaixo da mediana da companhia (erro de escala de cerca de 1000x em ITR)",
+        "linhas": 48,
+        "empresas": 11,
+        "por_documento": [
+          {
+            "document_type": "DFP",
+            "len": 11
+          },
+          {
+            "document_type": "ITR",
+            "len": 37
+          }
+        ]
+      },
+      {
+        "checagem": "dicionario_painel",
+        "situacao": "ok",
+        "descricao": "Colunas do painel sem entrada no dicionário (colunas de lacuna fora)",
+        "quantidade": 0,
+        "colunas": []
+      }
+    ],
+    "base": [
+      {
+        "checagem": "chaves",
+        "situacao": "ok",
+        "descricao": "Uma linha por companhia e trimestre do sinal (base) e por firma e período (Gretl)",
+        "repetidas_base": 0,
+        "repetidas_gretl": 0
+      },
+      {
+        "checagem": "datas",
+        "situacao": "ok",
+        "descricao": "Referência < sinal < entrada < alvo <= saída",
+        "linhas_fora_de_ordem": 0
+      },
+      {
+        "checagem": "sobreposicao_estrita",
+        "situacao": "ok",
+        "descricao": "Nenhuma janela começa antes do fim da anterior da mesma companhia (extremo comum permitido)",
+        "sobreposicoes_estritas": 0,
+        "extremos_comuns": 5180
+      },
+      {
+        "checagem": "indicadores_recalculados",
+        "situacao": "ok",
+        "descricao": "Cada regressora recalculada a partir dos componentes, pela mesma transformação",
+        "divergencias": {},
+        "nao_verificadas": {}
+      },
+      {
+        "checagem": "limiares",
+        "situacao": "ok",
+        "descricao": "Presença, cobertura de liquidez e idade da demonstração dentro dos limites configurados",
+        "presenca_abaixo_do_minimo": 0,
+        "presenca_abaixo_do_nivel_principal_fora_do_flexivel": 0,
+        "cobertura_abaixo_do_minimo": 0,
+        "idade_acima_do_maximo": 0
+      },
+      {
+        "checagem": "valores_finitos",
+        "situacao": "ok",
+        "descricao": "Retorno e regressoras obrigatórias finitos em todas as linhas",
+        "nao_finitos": {}
+      },
+      {
+        "checagem": "contagens",
+        "situacao": "ok",
+        "descricao": "summary.json igual à base",
+        "resumo": {
+          "observations": 11768,
+          "companies": 352
+        },
+        "base": {
+          "observations": 11768,
+          "companies": 352
+        }
+      },
+      {
+        "checagem": "dicionario_gretl",
+        "situacao": "ok",
+        "descricao": "Toda coluna do Gretl tem linha no dicionário (gretl_name)",
+        "sem_entrada": []
+      },
+      {
+        "checagem": "dicionario_base",
+        "situacao": "ok",
+        "descricao": "Colunas da base sem entrada no dicionário nem regra de sufixo",
+        "quantidade": 0,
+        "colunas": []
+      },
+      {
+        "checagem": "escala_na_base",
+        "situacao": "ok",
+        "descricao": "Nenhuma linha da base entre as do painel com ativo mais de 200 vezes acima ou abaixo da mediana da companhia",
+        "linhas_suspeitas_no_painel": 48,
+        "empresas_suspeitas": 11,
+        "linhas_suspeitas_na_base": 0,
+        "empresas_suspeitas_presentes_na_base": 8
+      },
+      {
+        "checagem": "escala_valor_mercado",
+        "situacao": "ok",
+        "descricao": "Nenhum valor de mercado de formações vizinhas da companhia muda cerca de 100 ou 1000 vezes além do retorno da janela entre elas (quantidade de ações em milhares ou fora de escala; a quebra não diz qual lado está errado)",
+        "quebras": 0,
+        "empresas": 0,
+        "linhas": []
+      },
+      {
+        "checagem": "excursao_quantidade",
+        "situacao": "alerta",
+        "descricao": "Nenhuma quantidade de ações sobe ou desce além do limite entre formações vizinhas e volta ao nível anterior sem evento de capital (erro de quantidade fora de potências de 10; a excursão não diz qual lado está errado)",
+        "executada": true,
+        "base_da_quantidade": "valor de mercado líquido do retorno",
+        "excursoes": 12,
+        "empresas": 11,
+        "linhas": 31,
+        "com_evento": 0
+      },
+      {
+        "checagem": "capitalizacao_referencia",
+        "situacao": "alerta",
+        "descricao": "Valor de mercado a menos de 2 vezes da capitalização de referência (a referência não é gabarito)",
+        "executada": true,
+        "coluna": "market_value_reference",
+        "comparadas": 11658,
+        "sem_referencia": 110,
+        "divergentes": 360,
+        "empresas": 62
+      },
+      {
+        "checagem": "fontes_retorno",
+        "situacao": "alerta",
+        "descricao": "2095 retornos (17.8%) com uma fonte só e 131 com divergência de 1 a 5 p.p. entre Yahoo e B3",
+        "por_resultado": {
+          "concordante": 8536,
+          "somente_b3": 1930,
+          "sem_registro": 771,
+          "sem_comparacao_b3_quebra": 155,
+          "divergencia_1_5pp": 131,
+          "corrigido_para_b3": 107,
+          "corrigido_documental": 103,
+          "saida_opa_dinheiro": 13,
+          "yahoo_confirmado": 11,
+          "somente_yahoo": 10,
+          "divergente_inconclusivo": 1
+        },
+        "fonte_unica": 2095,
+        "fonte_unica_pct": 17.8
+      },
+      {
+        "checagem": "disponibilidade_regressoras",
+        "situacao": "ok",
+        "descricao": "Nenhuma regressora winsorizada usada na estimação com disponibilidade depois da data do sinal",
+        "linhas_por_regressora": {},
+        "sem_copia_winsorizada": [
+          "ln_assets",
+          "ln_me"
+        ]
+      },
+      {
+        "checagem": "meses_do_beta",
+        "situacao": "ok",
+        "descricao": "Beta estimado com no máximo 60 meses (nenhum mês contado duas vezes)",
+        "linhas": [],
+        "quantidade": 0
+      },
+      {
+        "checagem": "winsorizacao_nos_limites",
+        "situacao": "ok",
+        "descricao": "Toda cópia winsorizada dentro dos limites da sua data",
+        "fora_dos_limites": {}
+      },
+      {
+        "checagem": "completos_recalculados",
+        "situacao": "ok",
+        "descricao": "Cada complete_* recalculado a partir das suas regressoras, pela regra da preparação",
+        "divergencias": {},
+        "nao_verificadas": {}
+      },
+      {
+        "checagem": "winsor_admissivel",
+        "situacao": "ok",
+        "descricao": "Cópia winsorizada nula só onde o valor não é admissível, e nula em todos esses casos",
+        "nulo_com_valor_admissivel": {},
+        "presente_sem_ser_admissivel": {}
+      }
+    ]
+  },
+  "situacao": "alerta",
+  "falhas": [],
+  "alertas": [
+    "escala_suspeita",
+    "excursao_quantidade",
+    "capitalizacao_referencia",
+    "fontes_retorno"
+  ],
+  "tabelas": [
+    "base_capitalizacao_referencia.parquet",
+    "base_escala_valor_mercado.parquet",
+    "base_excursao_quantidade.parquet",
+    "painel_escala_suspeita.parquet"
+  ]
+}

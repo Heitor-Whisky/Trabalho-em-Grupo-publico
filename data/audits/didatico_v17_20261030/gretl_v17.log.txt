@@ -1,0 +1,1 @@
+{"retorno_gretl": 0, "erros_no_log": [], "trimestres_vazios": [8047], "linha_do_calendario_firm_id": 701, "fim_dos_fatores": "2026-09-08", "tudo_igual": true, "divergentes": {}}

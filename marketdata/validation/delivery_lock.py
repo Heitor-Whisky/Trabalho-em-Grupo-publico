@@ -201,7 +201,7 @@ def _source_cells(name: str, source: dict, resolve, deliveries: tuple, tolerance
         elif kind == "long":
             cells = df.select(*key, pl.col(source["column_field"]).alias("@origem"))
         else:
-            cells = df.select(key).join(pl.DataFrame({"@origem": source["columns"]}), how="cross")
+            cells = df.select(key).join(pl.DataFrame({"@origem": source["columns"]}, schema={"@origem": pl.String}), how="cross")
         files = [path]
     else:
         raise LockError(f"{name}: tipo de fonte desconhecido: {kind}")

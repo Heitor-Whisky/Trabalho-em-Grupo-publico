@@ -1,0 +1,5056 @@
+{
+ "labels": {
+  "a": "v16.2",
+  "b": "v17"
+ },
+ "a": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\formacao_v16_2_20261030\\variantes\\limiar_3pp\\resultado",
+ "b": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\formacao_v17_20261030\\variantes\\limiar_3pp\\resultado",
+ "output": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\formacao_v17_20261030\\trava\\limiar_3pp",
+ "table": {
+  "file": "painel_formacao.parquet",
+  "key": [
+   "company_id",
+   "formation_date"
+  ]
+ },
+ "tolerance": {
+  "relative": 1e-12,
+  "absolute": 1e-14
+ },
+ "declared_columns": {
+  "added": [
+   "market_value_reference",
+   "mom_12_1_compound",
+   "mom_compound_mark",
+   "return_to_last_trade_3m",
+   "last_trade_date_3m",
+   "benchmark_filled_3m",
+   "equity_controlling",
+   "equity_controlling_average",
+   "equity_controlling_prior_year_at_current_cutoff",
+   "equity_noncontrolling",
+   "equity_noncontrolling_average",
+   "equity_noncontrolling_gate",
+   "equity_noncontrolling_gate_average",
+   "equity_noncontrolling_gate_prior_year_at_current_cutoff",
+   "equity_noncontrolling_prior_year_at_current_cutoff"
+  ],
+  "removed": [],
+  "type_changes": {}
+ },
+ "column_map": {
+  "reference_date": [
+   "reference_date"
+  ],
+  "metadata_alternatives": [
+   "metadata_alternatives"
+  ],
+  "knowledge_date": [
+   "knowledge_date"
+  ],
+  "observation_document": [
+   "observation_document"
+  ],
+  "document_type": [
+   "document_type"
+  ],
+  "filing_version": [
+   "filing_version"
+  ],
+  "selection_knowledge_date": [
+   "selection_knowledge_date"
+  ],
+  "v10d_instrument_id": [
+   "v10d_instrument_id"
+  ],
+  "v10d_ticker": [
+   "v10d_ticker"
+  ],
+  "v10d_isin": [
+   "v10d_isin"
+  ],
+  "v10d_selection_status": [
+   "v10d_selection_status"
+  ],
+  "v10d_selection_reason": [
+   "v10d_selection_reason"
+  ],
+  "calculable_candidates": [
+   "calculable_candidates"
+  ],
+  "v10d_candidate_count": [
+   "v10d_candidate_count"
+  ],
+  "v10d_presence": [
+   "v10d_presence"
+  ],
+  "v10d_calculable": [
+   "v10d_calculable"
+  ],
+  "v10d_full_history": [
+   "v10d_full_history"
+  ],
+  "v10d_coverage_fraction": [
+   "v10d_coverage_fraction"
+  ],
+  "v10d_mean_daily_volume": [
+   "v10d_mean_daily_volume"
+  ],
+  "effective_calendar_days": [
+   "effective_calendar_days"
+  ],
+  "max_no_trade_run": [
+   "max_no_trade_run"
+  ],
+  "total_volume": [
+   "total_volume"
+  ],
+  "total_trades": [
+   "total_trades"
+  ],
+  "cutoff": [
+   "cutoff"
+  ],
+  "first_version_missing_alert": [
+   "first_version_missing_alert"
+  ],
+  "version_flag_known": [
+   "version_flag_known"
+  ],
+  "same_day_multiple_documents_alert": [
+   "same_day_multiple_documents_alert"
+  ],
+  "liquidity_50": [
+   "liquidity_50"
+  ],
+  "liquidity_80": [
+   "liquidity_80"
+  ],
+  "v10d_liquidity_95": [
+   "v10d_liquidity_95"
+  ],
+  "v10d_provider_symbol": [
+   "v10d_provider_symbol"
+  ],
+  "v10d_occurrence_start": [
+   "v10d_occurrence_start"
+  ],
+  "v10d_occurrence_end": [
+   "v10d_occurrence_end"
+  ],
+  "name": [
+   "name"
+  ],
+  "v10d_window_start": [
+   "v10d_window_start"
+  ],
+  "v10d_window_end": [
+   "v10d_window_end"
+  ],
+  "effective_start": [
+   "effective_start"
+  ],
+  "effective_end": [
+   "effective_end"
+  ],
+  "v10d_expected_sessions": [
+   "v10d_expected_sessions"
+  ],
+  "v10d_covered_sessions": [
+   "v10d_covered_sessions"
+  ],
+  "v10d_traded_sessions": [
+   "v10d_traded_sessions"
+  ],
+  "debt_short": [
+   "debt_short"
+  ],
+  "debt_long": [
+   "debt_long"
+  ],
+  "lease_inside_short": [
+   "lease_inside_short"
+  ],
+  "lease_inside_long": [
+   "lease_inside_long"
+  ],
+  "cash": [
+   "cash"
+  ],
+  "equity": [
+   "equity"
+  ],
+  "loans_short": [
+   "loans_short"
+  ],
+  "loans_long": [
+   "loans_long"
+  ],
+  "debentures_short": [
+   "debentures_short"
+  ],
+  "debentures_long": [
+   "debentures_long"
+  ],
+  "lease_inside": [
+   "lease_inside"
+  ],
+  "gross_debt_reported": [
+   "gross_debt_reported"
+  ],
+  "gross_debt_without_leases": [
+   "gross_debt_without_leases"
+  ],
+  "lease_outside": [
+   "lease_outside"
+  ],
+  "lease_total": [
+   "lease_total"
+  ],
+  "gross_debt_with_leases": [
+   "gross_debt_with_leases"
+  ],
+  "eligible_cash": [
+   "eligible_cash"
+  ],
+  "net_debt_with_leases": [
+   "net_debt_with_leases"
+  ],
+  "net_debt_without_leases": [
+   "net_debt_without_leases"
+  ],
+  "net_debt": [
+   "net_debt"
+  ],
+  "invested_capital": [
+   "invested_capital"
+  ],
+  "invested_capital_prior_year": [
+   "invested_capital_prior_year"
+  ],
+  "invested_capital_average": [
+   "invested_capital_average"
+  ],
+  "ebit_quarter": [
+   "ebit_quarter"
+  ],
+  "revenue_quarter": [
+   "revenue_quarter"
+  ],
+  "cfo_quarter": [
+   "cfo_quarter"
+  ],
+  "profit_before_tax_quarter": [
+   "profit_before_tax_quarter"
+  ],
+  "income_tax_quarter": [
+   "income_tax_quarter"
+  ],
+  "dda_dva_quarter": [
+   "dda_dva_quarter"
+  ],
+  "dda_dfc_candidate_quarter": [
+   "dda_dfc_candidate_quarter"
+  ],
+  "dda_rou_candidate_quarter": [
+   "dda_rou_candidate_quarter"
+  ],
+  "discontinued_profit_quarter": [
+   "discontinued_profit_quarter"
+  ],
+  "capex_quarter": [
+   "capex_quarter"
+  ],
+  "capex_ppe_quarter": [
+   "capex_ppe_quarter"
+  ],
+  "capex_intangible_quarter": [
+   "capex_intangible_quarter"
+  ],
+  "fcf_quarter": [
+   "fcf_quarter"
+  ],
+  "dda_income_quarter": [
+   "dda_income_quarter"
+  ],
+  "ebitda_quarter": [
+   "ebitda_quarter"
+  ],
+  "ebit_ttm": [
+   "ebit_ttm"
+  ],
+  "revenue_ttm": [
+   "revenue_ttm"
+  ],
+  "cfo_ttm": [
+   "cfo_ttm"
+  ],
+  "profit_before_tax_ttm": [
+   "profit_before_tax_ttm"
+  ],
+  "income_tax_ttm": [
+   "income_tax_ttm"
+  ],
+  "dda_dva_ttm": [
+   "dda_dva_ttm"
+  ],
+  "dda_dfc_candidate_ttm": [
+   "dda_dfc_candidate_ttm"
+  ],
+  "dda_rou_candidate_ttm": [
+   "dda_rou_candidate_ttm"
+  ],
+  "discontinued_profit_ttm": [
+   "discontinued_profit_ttm"
+  ],
+  "capex_ttm": [
+   "capex_ttm"
+  ],
+  "capex_ppe_ttm": [
+   "capex_ppe_ttm"
+  ],
+  "capex_intangible_ttm": [
+   "capex_intangible_ttm"
+  ],
+  "fcf_ttm": [
+   "fcf_ttm"
+  ],
+  "dda_income_ttm": [
+   "dda_income_ttm"
+  ],
+  "ebitda_ttm": [
+   "ebitda_ttm"
+  ],
+  "ebitda": [
+   "ebitda"
+  ],
+  "capex": [
+   "capex"
+  ],
+  "fcf": [
+   "fcf"
+  ],
+  "ebitda_margin": [
+   "ebitda_margin"
+  ],
+  "net_debt_ebitda_with_leases": [
+   "net_debt_ebitda_with_leases"
+  ],
+  "net_debt_ebitda_without_leases": [
+   "net_debt_ebitda_without_leases"
+  ],
+  "net_debt_ebitda": [
+   "net_debt_ebitda"
+  ],
+  "tax_rate_proxy": [
+   "tax_rate_proxy"
+  ],
+  "operating_tax_ttm": [
+   "operating_tax_ttm"
+  ],
+  "nopat": [
+   "nopat"
+  ],
+  "nopat_proxy": [
+   "nopat_proxy"
+  ],
+  "roic": [
+   "roic"
+  ],
+  "roic_proxy": [
+   "roic_proxy"
+  ],
+  "capex_partial_ppe_quarter": [
+   "capex_partial_ppe_quarter"
+  ],
+  "ebitda_disclosed_quarter": [
+   "ebitda_disclosed_quarter"
+  ],
+  "ebitda_adjusted_disclosed_quarter": [
+   "ebitda_adjusted_disclosed_quarter"
+  ],
+  "capex_partial_ppe_ttm": [
+   "capex_partial_ppe_ttm"
+  ],
+  "ebitda_disclosed_ttm": [
+   "ebitda_disclosed_ttm"
+  ],
+  "ebitda_adjusted_disclosed_ttm": [
+   "ebitda_adjusted_disclosed_ttm"
+  ],
+  "financial_debt_identified": [
+   "financial_debt_identified"
+  ],
+  "lease_liabilities_identified": [
+   "lease_liabilities_identified"
+  ],
+  "net_debt_identified": [
+   "net_debt_identified"
+  ],
+  "net_debt_ebitda_identified": [
+   "net_debt_ebitda_identified"
+  ],
+  "invested_capital_research": [
+   "invested_capital_research"
+  ],
+  "invested_capital_research_average": [
+   "invested_capital_research_average"
+  ],
+  "research_tax_rate": [
+   "research_tax_rate"
+  ],
+  "nopat_research": [
+   "nopat_research"
+  ],
+  "roic_research": [
+   "roic_research"
+  ],
+  "dda_estimated_quarter": [
+   "dda_estimated_quarter"
+  ],
+  "ebitda_estimated_quarter": [
+   "ebitda_estimated_quarter"
+  ],
+  "dda_estimated_ttm": [
+   "dda_estimated_ttm"
+  ],
+  "ebitda_estimated_ttm": [
+   "ebitda_estimated_ttm"
+  ],
+  "ebitda_margin_estimated": [
+   "ebitda_margin_estimated"
+  ],
+  "net_debt_ebitda_estimated_identified": [
+   "net_debt_ebitda_estimated_identified"
+  ],
+  "net_debt_ebitda_estimated_with_leases": [
+   "net_debt_ebitda_estimated_with_leases"
+  ],
+  "net_debt_ebitda_estimated_without_leases": [
+   "net_debt_ebitda_estimated_without_leases"
+  ],
+  "round7__revenue_quarter": [
+   "round7__revenue_quarter"
+  ],
+  "round7__revenue_ttm": [
+   "round7__revenue_ttm"
+  ],
+  "revenue_ttm_prior_year_at_current_cutoff": [
+   "revenue_ttm_prior_year_at_current_cutoff"
+  ],
+  "round7__ebit_quarter": [
+   "round7__ebit_quarter"
+  ],
+  "round7__ebit_ttm": [
+   "round7__ebit_ttm"
+  ],
+  "ebit_ttm_prior_year_at_current_cutoff": [
+   "ebit_ttm_prior_year_at_current_cutoff"
+  ],
+  "net_income_total_quarter": [
+   "net_income_total_quarter"
+  ],
+  "net_income_total_ttm": [
+   "net_income_total_ttm"
+  ],
+  "net_income_total_ttm_prior_year_at_current_cutoff": [
+   "net_income_total_ttm_prior_year_at_current_cutoff"
+  ],
+  "net_income_owners_quarter": [
+   "net_income_owners_quarter"
+  ],
+  "net_income_owners_ttm": [
+   "net_income_owners_ttm"
+  ],
+  "net_income_owners_ttm_prior_year_at_current_cutoff": [
+   "net_income_owners_ttm_prior_year_at_current_cutoff"
+  ],
+  "round7__cfo_quarter": [
+   "round7__cfo_quarter"
+  ],
+  "round7__cfo_ttm": [
+   "round7__cfo_ttm"
+  ],
+  "cfo_ttm_prior_year_at_current_cutoff": [
+   "cfo_ttm_prior_year_at_current_cutoff"
+  ],
+  "assets": [
+   "assets"
+  ],
+  "assets_prior_year_at_current_cutoff": [
+   "assets_prior_year_at_current_cutoff"
+  ],
+  "assets_average": [
+   "assets_average"
+  ],
+  "equity_total": [
+   "equity_total"
+  ],
+  "equity_total_prior_year_at_current_cutoff": [
+   "equity_total_prior_year_at_current_cutoff"
+  ],
+  "equity_total_average": [
+   "equity_total_average"
+  ],
+  "ebit_margin_ttm": [
+   "ebit_margin_ttm"
+  ],
+  "net_margin_ttm": [
+   "net_margin_ttm"
+  ],
+  "revenue_ttm_yoy": [
+   "revenue_ttm_yoy"
+  ],
+  "roa_ttm": [
+   "roa_ttm"
+  ],
+  "asset_turnover_ttm": [
+   "asset_turnover_ttm"
+  ],
+  "roe_total_ttm": [
+   "roe_total_ttm"
+  ],
+  "cfo_assets_ttm": [
+   "cfo_assets_ttm"
+  ],
+  "comparability_policy": [
+   "comparability_policy"
+  ],
+  "comparability_policy_version": [
+   "comparability_policy_version"
+  ],
+  "comparability_policy_sha256": [
+   "comparability_policy_sha256"
+  ],
+  "scope_policy_version": [
+   "scope_policy_version"
+  ],
+  "scope_policy_sha256": [
+   "scope_policy_sha256"
+  ],
+  "requested_consolidated": [
+   "requested_consolidated"
+  ],
+  "source_consolidated": [
+   "source_consolidated"
+  ],
+  "scope_inherited": [
+   "scope_inherited"
+  ],
+  "scope_reason": [
+   "scope_reason"
+  ],
+  "source_scope_label": [
+   "source_scope_label"
+  ],
+  "revenue_ttm_yoy_panel": [
+   "revenue_ttm_yoy_panel"
+  ],
+  "ebit_ttm_yoy_panel": [
+   "ebit_ttm_yoy_panel"
+  ],
+  "net_income_total_ttm_yoy_panel": [
+   "net_income_total_ttm_yoy_panel"
+  ],
+  "cfo_ttm_yoy_panel": [
+   "cfo_ttm_yoy_panel"
+  ],
+  "capex_extended_quarter": [
+   "capex_extended_quarter"
+  ],
+  "capex_extended_ttm": [
+   "capex_extended_ttm"
+  ],
+  "revenue_quarter_same_doc": [
+   "revenue_quarter_same_doc"
+  ],
+  "revenue_quarter_same_doc_prior_year": [
+   "revenue_quarter_same_doc_prior_year"
+  ],
+  "revenue_ytd_same_doc": [
+   "revenue_ytd_same_doc"
+  ],
+  "revenue_ytd_same_doc_prior_year": [
+   "revenue_ytd_same_doc_prior_year"
+  ],
+  "ebit_quarter_same_doc": [
+   "ebit_quarter_same_doc"
+  ],
+  "ebit_quarter_same_doc_prior_year": [
+   "ebit_quarter_same_doc_prior_year"
+  ],
+  "ebit_ytd_same_doc": [
+   "ebit_ytd_same_doc"
+  ],
+  "ebit_ytd_same_doc_prior_year": [
+   "ebit_ytd_same_doc_prior_year"
+  ],
+  "net_income_total_quarter_same_doc": [
+   "net_income_total_quarter_same_doc"
+  ],
+  "net_income_total_quarter_same_doc_prior_year": [
+   "net_income_total_quarter_same_doc_prior_year"
+  ],
+  "net_income_total_ytd_same_doc": [
+   "net_income_total_ytd_same_doc"
+  ],
+  "net_income_total_ytd_same_doc_prior_year": [
+   "net_income_total_ytd_same_doc_prior_year"
+  ],
+  "cfo_quarter_same_doc": [
+   "cfo_quarter_same_doc"
+  ],
+  "cfo_quarter_same_doc_prior_year": [
+   "cfo_quarter_same_doc_prior_year"
+  ],
+  "cfo_ytd_same_doc": [
+   "cfo_ytd_same_doc"
+  ],
+  "cfo_ytd_same_doc_prior_year": [
+   "cfo_ytd_same_doc_prior_year"
+  ],
+  "ebit_ttm_yoy": [
+   "ebit_ttm_yoy"
+  ],
+  "net_income_total_ttm_yoy": [
+   "net_income_total_ttm_yoy"
+  ],
+  "cfo_ttm_yoy": [
+   "cfo_ttm_yoy"
+  ],
+  "revenue_quarter_yoy_same_doc": [
+   "revenue_quarter_yoy_same_doc"
+  ],
+  "revenue_ytd_yoy_same_doc": [
+   "revenue_ytd_yoy_same_doc"
+  ],
+  "ebit_quarter_yoy_same_doc": [
+   "ebit_quarter_yoy_same_doc"
+  ],
+  "ebit_ytd_yoy_same_doc": [
+   "ebit_ytd_yoy_same_doc"
+  ],
+  "net_income_total_quarter_yoy_same_doc": [
+   "net_income_total_quarter_yoy_same_doc"
+  ],
+  "net_income_total_ytd_yoy_same_doc": [
+   "net_income_total_ytd_yoy_same_doc"
+  ],
+  "cfo_quarter_yoy_same_doc": [
+   "cfo_quarter_yoy_same_doc"
+  ],
+  "cfo_ytd_yoy_same_doc": [
+   "cfo_ytd_yoy_same_doc"
+  ],
+  "variables_known_later": [
+   "variables_known_later"
+  ],
+  "last_component_available_from": [
+   "last_component_available_from"
+  ],
+  "has_values_known_after_cutoff": [
+   "has_values_known_after_cutoff"
+  ],
+  "variables_mixed_scope": [
+   "variables_mixed_scope"
+  ],
+  "has_mixed_scope_rolling_values": [
+   "has_mixed_scope_rolling_values"
+  ],
+  "knowledge_date_after_next_observation": [
+   "knowledge_date_after_next_observation"
+  ],
+  "cfo_quarter__gap": [
+   "cfo_quarter__gap"
+  ],
+  "cfo_ttm__gap": [
+   "cfo_ttm__gap"
+  ],
+  "cfo_ttm_yoy__gap": [
+   "cfo_ttm_yoy__gap"
+  ],
+  "cfo_ttm_yoy_panel__gap": [
+   "cfo_ttm_yoy_panel__gap"
+  ],
+  "ebit_quarter__gap": [
+   "ebit_quarter__gap"
+  ],
+  "ebit_ttm__gap": [
+   "ebit_ttm__gap"
+  ],
+  "ebit_ttm_yoy__gap": [
+   "ebit_ttm_yoy__gap"
+  ],
+  "ebit_ttm_yoy_panel__gap": [
+   "ebit_ttm_yoy_panel__gap"
+  ],
+  "net_income_owners_quarter__gap": [
+   "net_income_owners_quarter__gap"
+  ],
+  "net_income_owners_ttm__gap": [
+   "net_income_owners_ttm__gap"
+  ],
+  "net_income_total_quarter__gap": [
+   "net_income_total_quarter__gap"
+  ],
+  "net_income_total_ttm__gap": [
+   "net_income_total_ttm__gap"
+  ],
+  "net_income_total_ttm_yoy__gap": [
+   "net_income_total_ttm_yoy__gap"
+  ],
+  "net_income_total_ttm_yoy_panel__gap": [
+   "net_income_total_ttm_yoy_panel__gap"
+  ],
+  "revenue_quarter__gap": [
+   "revenue_quarter__gap"
+  ],
+  "revenue_ttm__gap": [
+   "revenue_ttm__gap"
+  ],
+  "revenue_ttm_yoy__gap": [
+   "revenue_ttm_yoy__gap"
+  ],
+  "revenue_ttm_yoy_panel__gap": [
+   "revenue_ttm_yoy_panel__gap"
+  ],
+  "cfo_quarter__gap_cause": [
+   "cfo_quarter__gap_cause"
+  ],
+  "cfo_ttm__gap_cause": [
+   "cfo_ttm__gap_cause"
+  ],
+  "cfo_ttm_yoy__gap_cause": [
+   "cfo_ttm_yoy__gap_cause"
+  ],
+  "cfo_ttm_yoy_panel__gap_cause": [
+   "cfo_ttm_yoy_panel__gap_cause"
+  ],
+  "ebit_quarter__gap_cause": [
+   "ebit_quarter__gap_cause"
+  ],
+  "ebit_ttm__gap_cause": [
+   "ebit_ttm__gap_cause"
+  ],
+  "ebit_ttm_yoy__gap_cause": [
+   "ebit_ttm_yoy__gap_cause"
+  ],
+  "ebit_ttm_yoy_panel__gap_cause": [
+   "ebit_ttm_yoy_panel__gap_cause"
+  ],
+  "net_income_owners_quarter__gap_cause": [
+   "net_income_owners_quarter__gap_cause"
+  ],
+  "net_income_owners_ttm__gap_cause": [
+   "net_income_owners_ttm__gap_cause"
+  ],
+  "net_income_total_quarter__gap_cause": [
+   "net_income_total_quarter__gap_cause"
+  ],
+  "net_income_total_ttm__gap_cause": [
+   "net_income_total_ttm__gap_cause"
+  ],
+  "net_income_total_ttm_yoy__gap_cause": [
+   "net_income_total_ttm_yoy__gap_cause"
+  ],
+  "net_income_total_ttm_yoy_panel__gap_cause": [
+   "net_income_total_ttm_yoy_panel__gap_cause"
+  ],
+  "revenue_quarter__gap_cause": [
+   "revenue_quarter__gap_cause"
+  ],
+  "revenue_ttm__gap_cause": [
+   "revenue_ttm__gap_cause"
+  ],
+  "revenue_ttm_yoy__gap_cause": [
+   "revenue_ttm_yoy__gap_cause"
+  ],
+  "revenue_ttm_yoy_panel__gap_cause": [
+   "revenue_ttm_yoy_panel__gap_cause"
+  ],
+  "cfo_quarter__gap_operand": [
+   "cfo_quarter__gap_operand"
+  ],
+  "cfo_ttm__gap_operand": [
+   "cfo_ttm__gap_operand"
+  ],
+  "cfo_ttm_yoy__gap_operand": [
+   "cfo_ttm_yoy__gap_operand"
+  ],
+  "cfo_ttm_yoy_panel__gap_operand": [
+   "cfo_ttm_yoy_panel__gap_operand"
+  ],
+  "ebit_quarter__gap_operand": [
+   "ebit_quarter__gap_operand"
+  ],
+  "ebit_ttm__gap_operand": [
+   "ebit_ttm__gap_operand"
+  ],
+  "ebit_ttm_yoy__gap_operand": [
+   "ebit_ttm_yoy__gap_operand"
+  ],
+  "ebit_ttm_yoy_panel__gap_operand": [
+   "ebit_ttm_yoy_panel__gap_operand"
+  ],
+  "net_income_owners_quarter__gap_operand": [
+   "net_income_owners_quarter__gap_operand"
+  ],
+  "net_income_owners_ttm__gap_operand": [
+   "net_income_owners_ttm__gap_operand"
+  ],
+  "net_income_total_quarter__gap_operand": [
+   "net_income_total_quarter__gap_operand"
+  ],
+  "net_income_total_ttm__gap_operand": [
+   "net_income_total_ttm__gap_operand"
+  ],
+  "net_income_total_ttm_yoy__gap_operand": [
+   "net_income_total_ttm_yoy__gap_operand"
+  ],
+  "net_income_total_ttm_yoy_panel__gap_operand": [
+   "net_income_total_ttm_yoy_panel__gap_operand"
+  ],
+  "revenue_quarter__gap_operand": [
+   "revenue_quarter__gap_operand"
+  ],
+  "revenue_ttm__gap_operand": [
+   "revenue_ttm__gap_operand"
+  ],
+  "revenue_ttm_yoy__gap_operand": [
+   "revenue_ttm_yoy__gap_operand"
+  ],
+  "revenue_ttm_yoy_panel__gap_operand": [
+   "revenue_ttm_yoy_panel__gap_operand"
+  ],
+  "cfo_quarter__route_class": [
+   "cfo_quarter__route_class"
+  ],
+  "cfo_ttm__route_class": [
+   "cfo_ttm__route_class"
+  ],
+  "cfo_ttm_yoy__route_class": [
+   "cfo_ttm_yoy__route_class"
+  ],
+  "cfo_ttm_yoy_panel__route_class": [
+   "cfo_ttm_yoy_panel__route_class"
+  ],
+  "ebit_quarter__route_class": [
+   "ebit_quarter__route_class"
+  ],
+  "ebit_ttm__route_class": [
+   "ebit_ttm__route_class"
+  ],
+  "ebit_ttm_yoy__route_class": [
+   "ebit_ttm_yoy__route_class"
+  ],
+  "ebit_ttm_yoy_panel__route_class": [
+   "ebit_ttm_yoy_panel__route_class"
+  ],
+  "net_income_owners_quarter__route_class": [
+   "net_income_owners_quarter__route_class"
+  ],
+  "net_income_owners_ttm__route_class": [
+   "net_income_owners_ttm__route_class"
+  ],
+  "net_income_total_quarter__route_class": [
+   "net_income_total_quarter__route_class"
+  ],
+  "net_income_total_ttm__route_class": [
+   "net_income_total_ttm__route_class"
+  ],
+  "net_income_total_ttm_yoy__route_class": [
+   "net_income_total_ttm_yoy__route_class"
+  ],
+  "net_income_total_ttm_yoy_panel__route_class": [
+   "net_income_total_ttm_yoy_panel__route_class"
+  ],
+  "revenue_quarter__route_class": [
+   "revenue_quarter__route_class"
+  ],
+  "revenue_ttm__route_class": [
+   "revenue_ttm__route_class"
+  ],
+  "revenue_ttm_yoy__route_class": [
+   "revenue_ttm_yoy__route_class"
+  ],
+  "revenue_ttm_yoy_panel__route_class": [
+   "revenue_ttm_yoy_panel__route_class"
+  ],
+  "core_internal_gap_count": [
+   "core_internal_gap_count"
+  ],
+  "core_internal_gap_variables": [
+   "core_internal_gap_variables"
+  ],
+  "revenue_quarter_restated": [
+   "revenue_quarter_restated"
+  ],
+  "ebit_quarter_restated": [
+   "ebit_quarter_restated"
+  ],
+  "net_income_total_quarter_restated": [
+   "net_income_total_quarter_restated"
+  ],
+  "net_income_owners_quarter_restated": [
+   "net_income_owners_quarter_restated"
+  ],
+  "cfo_quarter_restated": [
+   "cfo_quarter_restated"
+  ],
+  "revenue_ttm_restated": [
+   "revenue_ttm_restated"
+  ],
+  "ebit_ttm_restated": [
+   "ebit_ttm_restated"
+  ],
+  "net_income_total_ttm_restated": [
+   "net_income_total_ttm_restated"
+  ],
+  "net_income_owners_ttm_restated": [
+   "net_income_owners_ttm_restated"
+  ],
+  "cfo_ttm_restated": [
+   "cfo_ttm_restated"
+  ],
+  "revenue_ttm_yoy_restated": [
+   "revenue_ttm_yoy_restated"
+  ],
+  "ebit_ttm_yoy_restated": [
+   "ebit_ttm_yoy_restated"
+  ],
+  "net_income_total_ttm_yoy_restated": [
+   "net_income_total_ttm_yoy_restated"
+  ],
+  "cfo_ttm_yoy_restated": [
+   "cfo_ttm_yoy_restated"
+  ],
+  "revenue_ttm_yoy_panel_restated": [
+   "revenue_ttm_yoy_panel_restated"
+  ],
+  "ebit_ttm_yoy_panel_restated": [
+   "ebit_ttm_yoy_panel_restated"
+  ],
+  "net_income_total_ttm_yoy_panel_restated": [
+   "net_income_total_ttm_yoy_panel_restated"
+  ],
+  "cfo_ttm_yoy_panel_restated": [
+   "cfo_ttm_yoy_panel_restated"
+  ],
+  "assets_restated": [
+   "assets_restated"
+  ],
+  "equity_total_restated": [
+   "equity_total_restated"
+  ],
+  "financial_debt_identified_restated": [
+   "financial_debt_identified_restated"
+  ],
+  "net_debt_identified_restated": [
+   "net_debt_identified_restated"
+  ],
+  "net_debt_without_leases_restated": [
+   "net_debt_without_leases_restated"
+  ],
+  "lease_liabilities_identified_restated": [
+   "lease_liabilities_identified_restated"
+  ],
+  "ebitda_ttm_restated": [
+   "ebitda_ttm_restated"
+  ],
+  "ebitda_estimated_ttm_restated": [
+   "ebitda_estimated_ttm_restated"
+  ],
+  "capex_ttm_restated": [
+   "capex_ttm_restated"
+  ],
+  "capex_extended_ttm_restated": [
+   "capex_extended_ttm_restated"
+  ],
+  "fcf_ttm_restated": [
+   "fcf_ttm_restated"
+  ],
+  "net_income_owners_icpc09_quarter": [
+   "net_income_owners_icpc09_quarter"
+  ],
+  "net_income_owners_icpc09_ttm": [
+   "net_income_owners_icpc09_ttm"
+  ],
+  "icpc09_agreement_quarter": [
+   "icpc09_agreement_quarter"
+  ],
+  "icpc09_agreement_ttm": [
+   "icpc09_agreement_ttm"
+  ],
+  "revenue_ttm_yoy_panel__prior_restated": [
+   "revenue_ttm_yoy_panel__prior_restated"
+  ],
+  "ebit_ttm_yoy_panel__prior_restated": [
+   "ebit_ttm_yoy_panel__prior_restated"
+  ],
+  "net_income_total_ttm_yoy_panel__prior_restated": [
+   "net_income_total_ttm_yoy_panel__prior_restated"
+  ],
+  "cfo_ttm_yoy_panel__prior_restated": [
+   "cfo_ttm_yoy_panel__prior_restated"
+  ],
+  "revenue_ttm_yoy_panel__prior_restatement_pct": [
+   "revenue_ttm_yoy_panel__prior_restatement_pct"
+  ],
+  "ebit_ttm_yoy_panel__prior_restatement_pct": [
+   "ebit_ttm_yoy_panel__prior_restatement_pct"
+  ],
+  "net_income_total_ttm_yoy_panel__prior_restatement_pct": [
+   "net_income_total_ttm_yoy_panel__prior_restatement_pct"
+  ],
+  "cfo_ttm_yoy_panel__prior_restatement_pct": [
+   "cfo_ttm_yoy_panel__prior_restatement_pct"
+  ],
+  "revenue_ttm_yoy_panel_restated__basis_alert": [
+   "revenue_ttm_yoy_panel_restated__basis_alert"
+  ],
+  "revenue_ttm_yoy_single_basis": [
+   "revenue_ttm_yoy_single_basis"
+  ],
+  "revenue_ttm_yoy_single_basis__basis": [
+   "revenue_ttm_yoy_single_basis__basis"
+  ],
+  "revenue_ttm_yoy_single_basis__fallback_reason": [
+   "revenue_ttm_yoy_single_basis__fallback_reason"
+  ],
+  "ebit_ttm_yoy_panel_restated__basis_alert": [
+   "ebit_ttm_yoy_panel_restated__basis_alert"
+  ],
+  "ebit_ttm_yoy_single_basis": [
+   "ebit_ttm_yoy_single_basis"
+  ],
+  "ebit_ttm_yoy_single_basis__basis": [
+   "ebit_ttm_yoy_single_basis__basis"
+  ],
+  "ebit_ttm_yoy_single_basis__fallback_reason": [
+   "ebit_ttm_yoy_single_basis__fallback_reason"
+  ],
+  "net_income_total_ttm_yoy_panel_restated__basis_alert": [
+   "net_income_total_ttm_yoy_panel_restated__basis_alert"
+  ],
+  "net_income_total_ttm_yoy_single_basis": [
+   "net_income_total_ttm_yoy_single_basis"
+  ],
+  "net_income_total_ttm_yoy_single_basis__basis": [
+   "net_income_total_ttm_yoy_single_basis__basis"
+  ],
+  "net_income_total_ttm_yoy_single_basis__fallback_reason": [
+   "net_income_total_ttm_yoy_single_basis__fallback_reason"
+  ],
+  "cfo_ttm_yoy_panel_restated__basis_alert": [
+   "cfo_ttm_yoy_panel_restated__basis_alert"
+  ],
+  "cfo_ttm_yoy_single_basis": [
+   "cfo_ttm_yoy_single_basis"
+  ],
+  "cfo_ttm_yoy_single_basis__basis": [
+   "cfo_ttm_yoy_single_basis__basis"
+  ],
+  "cfo_ttm_yoy_single_basis__fallback_reason": [
+   "cfo_ttm_yoy_single_basis__fallback_reason"
+  ],
+  "lease_regime": [
+   "lease_regime"
+  ],
+  "growth_standard_adoption_alert": [
+   "growth_standard_adoption_alert"
+  ],
+  "ebitda_ttm__dda_scope": [
+   "ebitda_ttm__dda_scope"
+  ],
+  "ebitda_quarter__dda_scope": [
+   "ebitda_quarter__dda_scope"
+  ],
+  "capex_ttm__intangible": [
+   "capex_ttm__intangible"
+  ],
+  "capex_quarter__intangible": [
+   "capex_quarter__intangible"
+  ],
+  "capex_extended_ttm__extended_items": [
+   "capex_extended_ttm__extended_items"
+  ],
+  "lease_liabilities_identified__outside": [
+   "lease_liabilities_identified__outside"
+  ],
+  "v10d_instrument_carried_from": [
+   "v10d_instrument_carried_from"
+  ],
+  "next_formation_date": [
+   "next_formation_date"
+  ],
+  "beyond_panel_reference_horizon": [
+   "beyond_panel_reference_horizon"
+  ],
+  "instrument_id": [
+   "instrument_id"
+  ],
+  "ticker": [
+   "ticker"
+  ],
+  "isin": [
+   "isin"
+  ],
+  "provider_symbol": [
+   "provider_symbol"
+  ],
+  "presence": [
+   "presence"
+  ],
+  "calculable": [
+   "calculable"
+  ],
+  "coverage_fraction": [
+   "coverage_fraction"
+  ],
+  "full_history": [
+   "full_history"
+  ],
+  "mean_daily_volume": [
+   "mean_daily_volume"
+  ],
+  "liquidity_95": [
+   "liquidity_95"
+  ],
+  "window_start": [
+   "window_start"
+  ],
+  "window_end": [
+   "window_end"
+  ],
+  "expected_sessions": [
+   "expected_sessions"
+  ],
+  "covered_sessions": [
+   "covered_sessions"
+  ],
+  "traded_sessions": [
+   "traded_sessions"
+  ],
+  "occurrence_start": [
+   "occurrence_start"
+  ],
+  "occurrence_end": [
+   "occurrence_end"
+  ],
+  "selection_status": [
+   "selection_status"
+  ],
+  "share_class": [
+   "share_class"
+  ],
+  "class_rank": [
+   "class_rank"
+  ],
+  "predecessor_ticker": [
+   "predecessor_ticker"
+  ],
+  "selection_reason": [
+   "selection_reason"
+  ],
+  "candidate_count": [
+   "candidate_count"
+  ],
+  "eligible_count": [
+   "eligible_count"
+  ],
+  "best_other_class_ticker": [
+   "best_other_class_ticker"
+  ],
+  "best_other_class_volume_ratio": [
+   "best_other_class_volume_ratio"
+  ],
+  "volume_basis": [
+   "volume_basis"
+  ],
+  "yahoo_first_bar": [
+   "yahoo_first_bar"
+  ],
+  "yahoo_last_bar": [
+   "yahoo_last_bar"
+  ],
+  "candidate_ticker": [
+   "candidate_ticker"
+  ],
+  "candidate_share_class": [
+   "candidate_share_class"
+  ],
+  "candidate_provider_symbol": [
+   "candidate_provider_symbol"
+  ],
+  "selection_tier": [
+   "selection_tier"
+  ],
+  "instrument_carried_from": [
+   "instrument_carried_from"
+  ],
+  "entry_3m": [
+   "entry_3m"
+  ],
+  "target_3m": [
+   "target_3m"
+  ],
+  "exit_3m": [
+   "exit_3m"
+  ],
+  "return_yahoo_adj_3m": [
+   "return_yahoo_adj_3m"
+  ],
+  "entry_adjusted_3m": [
+   "entry_adjusted_3m"
+  ],
+  "exit_adjusted_3m": [
+   "exit_adjusted_3m"
+  ],
+  "entry_close_3m": [
+   "entry_close_3m"
+  ],
+  "exit_close_3m": [
+   "exit_close_3m"
+  ],
+  "technical_available_3m": [
+   "technical_available_3m"
+  ],
+  "entry_traded_3m": [
+   "entry_traded_3m"
+  ],
+  "exit_traded_3m": [
+   "exit_traded_3m"
+  ],
+  "return_status_3m": [
+   "return_status_3m"
+  ],
+  "entry_traded_b3_3m": [
+   "entry_traded_b3_3m"
+  ],
+  "exit_traded_b3_3m": [
+   "exit_traded_b3_3m"
+  ],
+  "entry_roll_sessions_3m": [
+   "entry_roll_sessions_3m"
+  ],
+  "exit_roll_sessions_3m": [
+   "exit_roll_sessions_3m"
+  ],
+  "entry_price_source_3m": [
+   "entry_price_source_3m"
+  ],
+  "benchmark_entry_adjusted_3m": [
+   "benchmark_entry_adjusted_3m"
+  ],
+  "benchmark_exit_adjusted_3m": [
+   "benchmark_exit_adjusted_3m"
+  ],
+  "benchmark_available_3m": [
+   "benchmark_available_3m"
+  ],
+  "benchmark_return_3m": [
+   "benchmark_return_3m"
+  ],
+  "excess_return_3m": [
+   "excess_return_3m"
+  ],
+  "risk_free_return_3m": [
+   "risk_free_return_3m"
+  ],
+  "excess_rf_return_3m": [
+   "excess_rf_return_3m"
+  ],
+  "return_original_3m": [
+   "return_original_3m"
+  ],
+  "entry_adjusted_original_3m": [
+   "entry_adjusted_original_3m"
+  ],
+  "exit_adjusted_original_3m": [
+   "exit_adjusted_original_3m"
+  ],
+  "return_correction_3m": [
+   "return_correction_3m"
+  ],
+  "return_correction_evidence_3m": [
+   "return_correction_evidence_3m"
+  ],
+  "return_correction_type_3m": [
+   "return_correction_type_3m"
+  ],
+  "return_suspension_3m": [
+   "return_suspension_3m"
+  ],
+  "alt_instrument_id": [
+   "alt_instrument_id"
+  ],
+  "alt_ticker": [
+   "alt_ticker"
+  ],
+  "alt_provider_symbol": [
+   "alt_provider_symbol"
+  ],
+  "alt_share_class": [
+   "alt_share_class"
+  ],
+  "alt_selection_reason": [
+   "alt_selection_reason"
+  ],
+  "alt_return_yahoo_adj_3m": [
+   "alt_return_yahoo_adj_3m"
+  ],
+  "alt_return_status_3m": [
+   "alt_return_status_3m"
+  ],
+  "alt_technical_available_3m": [
+   "alt_technical_available_3m"
+  ],
+  "alt_entry_traded_3m": [
+   "alt_entry_traded_3m"
+  ],
+  "alt_exit_traded_3m": [
+   "alt_exit_traded_3m"
+  ],
+  "alt_entry_adjusted_3m": [
+   "alt_entry_adjusted_3m"
+  ],
+  "alt_exit_adjusted_3m": [
+   "alt_exit_adjusted_3m"
+  ],
+  "alt_excess_return_3m": [
+   "alt_excess_return_3m"
+  ],
+  "alt_differs": [
+   "alt_differs"
+  ],
+  "mom_12_1": [
+   "mom_12_1"
+  ],
+  "mom_start_date": [
+   "mom_start_date"
+  ],
+  "mom_end_date": [
+   "mom_end_date"
+  ],
+  "beta_capm": [
+   "beta_capm"
+  ],
+  "beta_ff3_mkt": [
+   "beta_ff3_mkt"
+  ],
+  "beta_ff3_smb": [
+   "beta_ff3_smb"
+  ],
+  "beta_ff3_hml": [
+   "beta_ff3_hml"
+  ],
+  "beta_months": [
+   "beta_months"
+  ],
+  "market_value": [
+   "market_value"
+  ],
+  "market_value_date": [
+   "market_value_date"
+  ],
+  "ret_capm_3m": [
+   "ret_capm_3m"
+  ],
+  "ret_ff3_3m": [
+   "ret_ff3_3m"
+  ],
+  "factor_rf_3m": [
+   "factor_rf_3m"
+  ],
+  "factor_mkt_3m": [
+   "factor_mkt_3m"
+  ],
+  "factor_smb_3m": [
+   "factor_smb_3m"
+  ],
+  "factor_hml_3m": [
+   "factor_hml_3m"
+  ],
+  "factor_status_3m": [
+   "factor_status_3m"
+  ],
+  "mom_adjustment": [
+   "mom_adjustment"
+  ],
+  "beta_months_replaced": [
+   "beta_months_replaced"
+  ],
+  "beta_months_excluded": [
+   "beta_months_excluded"
+  ],
+  "signal_adjusted": [
+   "signal_adjusted"
+  ],
+  "beta_months_predecessor": [
+   "beta_months_predecessor"
+  ],
+  "beta_months_previous_selection": [
+   "beta_months_previous_selection"
+  ]
+ },
+ "causes": [
+  {
+   "name": "contabil",
+   "source": {
+    "kind": "diff",
+    "a": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\exports\\v16_2_20261030\\painel_fundamentos.parquet",
+    "b": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\exports\\v17_20261030\\painel_fundamentos.parquet",
+    "key": [
+     "company_id",
+     "reference_date"
+    ]
+   },
+   "max_relative_change": 1.0,
+   "exceptions": [
+    {
+     "key": {
+      "company_id": "BR_CVM_006815",
+      "formation_date": "2011-06-30"
+     },
+     "column": "cfo_ttm",
+     "reason": "IGB: escala corrigida nos ITR 9734 e 10485 (×1000). LIMITAÇÃO: a DFP 2010 (documento 6725) continua em unidades, e o TTM das referências 2011-03, 2011-06 e 2011-09 mistura as escalas. Formações de 2011, sem linha na base; a trava da base confere"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_006815",
+      "formation_date": "2011-06-30"
+     },
+     "column": "ebit_ttm",
+     "reason": "IGB: escala corrigida nos ITR 9734 e 10485 (×1000). LIMITAÇÃO: a DFP 2010 (documento 6725) continua em unidades, e o TTM das referências 2011-03, 2011-06 e 2011-09 mistura as escalas. Formações de 2011, sem linha na base; a trava da base confere"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_006815",
+      "formation_date": "2011-06-30"
+     },
+     "column": "ebitda",
+     "reason": "IGB: escala corrigida nos ITR 9734 e 10485 (×1000). LIMITAÇÃO: a DFP 2010 (documento 6725) continua em unidades, e o TTM das referências 2011-03, 2011-06 e 2011-09 mistura as escalas. Formações de 2011, sem linha na base; a trava da base confere"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_006815",
+      "formation_date": "2011-06-30"
+     },
+     "column": "ebitda_estimated_ttm",
+     "reason": "IGB: escala corrigida nos ITR 9734 e 10485 (×1000). LIMITAÇÃO: a DFP 2010 (documento 6725) continua em unidades, e o TTM das referências 2011-03, 2011-06 e 2011-09 mistura as escalas. Formações de 2011, sem linha na base; a trava da base confere"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_006815",
+      "formation_date": "2011-06-30"
+     },
+     "column": "ebitda_ttm",
+     "reason": "IGB: escala corrigida nos ITR 9734 e 10485 (×1000). LIMITAÇÃO: a DFP 2010 (documento 6725) continua em unidades, e o TTM das referências 2011-03, 2011-06 e 2011-09 mistura as escalas. Formações de 2011, sem linha na base; a trava da base confere"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_006815",
+      "formation_date": "2011-06-30"
+     },
+     "column": "nopat_proxy",
+     "reason": "IGB: escala corrigida nos ITR 9734 e 10485 (×1000). LIMITAÇÃO: a DFP 2010 (documento 6725) continua em unidades, e o TTM das referências 2011-03, 2011-06 e 2011-09 mistura as escalas. Formações de 2011, sem linha na base; a trava da base confere"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_006815",
+      "formation_date": "2011-06-30"
+     },
+     "column": "nopat_research",
+     "reason": "IGB: escala corrigida nos ITR 9734 e 10485 (×1000). LIMITAÇÃO: a DFP 2010 (documento 6725) continua em unidades, e o TTM das referências 2011-03, 2011-06 e 2011-09 mistura as escalas. Formações de 2011, sem linha na base; a trava da base confere"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_006815",
+      "formation_date": "2011-06-30"
+     },
+     "column": "revenue_ttm",
+     "reason": "IGB: escala corrigida nos ITR 9734 e 10485 (×1000). LIMITAÇÃO: a DFP 2010 (documento 6725) continua em unidades, e o TTM das referências 2011-03, 2011-06 e 2011-09 mistura as escalas. Formações de 2011, sem linha na base; a trava da base confere"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_006815",
+      "formation_date": "2011-06-30"
+     },
+     "column": "round7__cfo_ttm",
+     "reason": "IGB: escala corrigida nos ITR 9734 e 10485 (×1000). LIMITAÇÃO: a DFP 2010 (documento 6725) continua em unidades, e o TTM das referências 2011-03, 2011-06 e 2011-09 mistura as escalas. Formações de 2011, sem linha na base; a trava da base confere"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_006815",
+      "formation_date": "2011-06-30"
+     },
+     "column": "round7__ebit_ttm",
+     "reason": "IGB: escala corrigida nos ITR 9734 e 10485 (×1000). LIMITAÇÃO: a DFP 2010 (documento 6725) continua em unidades, e o TTM das referências 2011-03, 2011-06 e 2011-09 mistura as escalas. Formações de 2011, sem linha na base; a trava da base confere"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_006815",
+      "formation_date": "2011-06-30"
+     },
+     "column": "round7__revenue_ttm",
+     "reason": "IGB: escala corrigida nos ITR 9734 e 10485 (×1000). LIMITAÇÃO: a DFP 2010 (documento 6725) continua em unidades, e o TTM das referências 2011-03, 2011-06 e 2011-09 mistura as escalas. Formações de 2011, sem linha na base; a trava da base confere"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_006815",
+      "formation_date": "2011-09-30"
+     },
+     "column": "cfo_ttm",
+     "reason": "IGB: escala corrigida nos ITR 9734 e 10485 (×1000). LIMITAÇÃO: a DFP 2010 (documento 6725) continua em unidades, e o TTM das referências 2011-03, 2011-06 e 2011-09 mistura as escalas. Formações de 2011, sem linha na base; a trava da base confere"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_006815",
+      "formation_date": "2011-09-30"
+     },
+     "column": "ebit_ttm",
+     "reason": "IGB: escala corrigida nos ITR 9734 e 10485 (×1000). LIMITAÇÃO: a DFP 2010 (documento 6725) continua em unidades, e o TTM das referências 2011-03, 2011-06 e 2011-09 mistura as escalas. Formações de 2011, sem linha na base; a trava da base confere"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_006815",
+      "formation_date": "2011-09-30"
+     },
+     "column": "ebitda",
+     "reason": "IGB: escala corrigida nos ITR 9734 e 10485 (×1000). LIMITAÇÃO: a DFP 2010 (documento 6725) continua em unidades, e o TTM das referências 2011-03, 2011-06 e 2011-09 mistura as escalas. Formações de 2011, sem linha na base; a trava da base confere"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_006815",
+      "formation_date": "2011-09-30"
+     },
+     "column": "ebitda_estimated_ttm",
+     "reason": "IGB: escala corrigida nos ITR 9734 e 10485 (×1000). LIMITAÇÃO: a DFP 2010 (documento 6725) continua em unidades, e o TTM das referências 2011-03, 2011-06 e 2011-09 mistura as escalas. Formações de 2011, sem linha na base; a trava da base confere"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_006815",
+      "formation_date": "2011-09-30"
+     },
+     "column": "ebitda_ttm",
+     "reason": "IGB: escala corrigida nos ITR 9734 e 10485 (×1000). LIMITAÇÃO: a DFP 2010 (documento 6725) continua em unidades, e o TTM das referências 2011-03, 2011-06 e 2011-09 mistura as escalas. Formações de 2011, sem linha na base; a trava da base confere"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_006815",
+      "formation_date": "2011-09-30"
+     },
+     "column": "nopat_proxy",
+     "reason": "IGB: escala corrigida nos ITR 9734 e 10485 (×1000). LIMITAÇÃO: a DFP 2010 (documento 6725) continua em unidades, e o TTM das referências 2011-03, 2011-06 e 2011-09 mistura as escalas. Formações de 2011, sem linha na base; a trava da base confere"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_006815",
+      "formation_date": "2011-09-30"
+     },
+     "column": "nopat_research",
+     "reason": "IGB: escala corrigida nos ITR 9734 e 10485 (×1000). LIMITAÇÃO: a DFP 2010 (documento 6725) continua em unidades, e o TTM das referências 2011-03, 2011-06 e 2011-09 mistura as escalas. Formações de 2011, sem linha na base; a trava da base confere"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_006815",
+      "formation_date": "2011-09-30"
+     },
+     "column": "revenue_ttm",
+     "reason": "IGB: escala corrigida nos ITR 9734 e 10485 (×1000). LIMITAÇÃO: a DFP 2010 (documento 6725) continua em unidades, e o TTM das referências 2011-03, 2011-06 e 2011-09 mistura as escalas. Formações de 2011, sem linha na base; a trava da base confere"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_006815",
+      "formation_date": "2011-09-30"
+     },
+     "column": "round7__cfo_ttm",
+     "reason": "IGB: escala corrigida nos ITR 9734 e 10485 (×1000). LIMITAÇÃO: a DFP 2010 (documento 6725) continua em unidades, e o TTM das referências 2011-03, 2011-06 e 2011-09 mistura as escalas. Formações de 2011, sem linha na base; a trava da base confere"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_006815",
+      "formation_date": "2011-09-30"
+     },
+     "column": "round7__ebit_ttm",
+     "reason": "IGB: escala corrigida nos ITR 9734 e 10485 (×1000). LIMITAÇÃO: a DFP 2010 (documento 6725) continua em unidades, e o TTM das referências 2011-03, 2011-06 e 2011-09 mistura as escalas. Formações de 2011, sem linha na base; a trava da base confere"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_006815",
+      "formation_date": "2011-09-30"
+     },
+     "column": "round7__revenue_ttm",
+     "reason": "IGB: escala corrigida nos ITR 9734 e 10485 (×1000). LIMITAÇÃO: a DFP 2010 (documento 6725) continua em unidades, e o TTM das referências 2011-03, 2011-06 e 2011-09 mistura as escalas. Formações de 2011, sem linha na base; a trava da base confere"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_006815",
+      "formation_date": "2011-12-31"
+     },
+     "column": "cfo_ttm",
+     "reason": "IGB: escala corrigida nos ITR 9734 e 10485 (×1000). LIMITAÇÃO: a DFP 2010 (documento 6725) continua em unidades, e o TTM das referências 2011-03, 2011-06 e 2011-09 mistura as escalas. Formações de 2011, sem linha na base; a trava da base confere"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_006815",
+      "formation_date": "2011-12-31"
+     },
+     "column": "round7__cfo_ttm",
+     "reason": "IGB: escala corrigida nos ITR 9734 e 10485 (×1000). LIMITAÇÃO: a DFP 2010 (documento 6725) continua em unidades, e o TTM das referências 2011-03, 2011-06 e 2011-09 mistura as escalas. Formações de 2011, sem linha na base; a trava da base confere"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_006815",
+      "formation_date": "2012-09-30"
+     },
+     "column": "net_income_total_ttm_yoy_panel__prior_restatement_pct",
+     "reason": "IGB: escala corrigida nos ITR 9734 e 10485 (×1000). LIMITAÇÃO: a DFP 2010 (documento 6725) continua em unidades, e o TTM das referências 2011-03, 2011-06 e 2011-09 mistura as escalas. Formações de 2011, sem linha na base; a trava da base confere"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_006815",
+      "formation_date": "2012-09-30"
+     },
+     "column": "revenue_ttm_prior_year_at_current_cutoff",
+     "reason": "IGB: escala corrigida nos ITR 9734 e 10485 (×1000). LIMITAÇÃO: a DFP 2010 (documento 6725) continua em unidades, e o TTM das referências 2011-03, 2011-06 e 2011-09 mistura as escalas. Formações de 2011, sem linha na base; a trava da base confere"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_006815",
+      "formation_date": "2012-12-31"
+     },
+     "column": "net_income_total_ttm_yoy_panel__prior_restatement_pct",
+     "reason": "IGB: escala corrigida nos ITR 9734 e 10485 (×1000). LIMITAÇÃO: a DFP 2010 (documento 6725) continua em unidades, e o TTM das referências 2011-03, 2011-06 e 2011-09 mistura as escalas. Formações de 2011, sem linha na base; a trava da base confere"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_010960",
+      "formation_date": "2019-09-30"
+     },
+     "column": "cfo_quarter_restated",
+     "reason": "Springer: escala do ITR 94368 corrigida (×1000); as colunas reapresentadas de 2019 ficam na mesma escala da série"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_010960",
+      "formation_date": "2019-09-30"
+     },
+     "column": "ebit_ttm_restated",
+     "reason": "Springer: escala do ITR 94368 corrigida (×1000); as colunas reapresentadas de 2019 ficam na mesma escala da série"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_010960",
+      "formation_date": "2019-09-30"
+     },
+     "column": "ebitda_estimated_ttm_restated",
+     "reason": "Springer: escala do ITR 94368 corrigida (×1000); as colunas reapresentadas de 2019 ficam na mesma escala da série"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_010960",
+      "formation_date": "2019-09-30"
+     },
+     "column": "ebitda_ttm_restated",
+     "reason": "Springer: escala do ITR 94368 corrigida (×1000); as colunas reapresentadas de 2019 ficam na mesma escala da série"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_010960",
+      "formation_date": "2019-12-31"
+     },
+     "column": "cfo_quarter_restated",
+     "reason": "Springer: escala do ITR 94368 corrigida (×1000); as colunas reapresentadas de 2019 ficam na mesma escala da série"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_010960",
+      "formation_date": "2019-12-31"
+     },
+     "column": "ebit_ttm_restated",
+     "reason": "Springer: escala do ITR 94368 corrigida (×1000); as colunas reapresentadas de 2019 ficam na mesma escala da série"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_010960",
+      "formation_date": "2019-12-31"
+     },
+     "column": "ebitda_estimated_ttm_restated",
+     "reason": "Springer: escala do ITR 94368 corrigida (×1000); as colunas reapresentadas de 2019 ficam na mesma escala da série"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_010960",
+      "formation_date": "2019-12-31"
+     },
+     "column": "ebitda_ttm_restated",
+     "reason": "Springer: escala do ITR 94368 corrigida (×1000); as colunas reapresentadas de 2019 ficam na mesma escala da série"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_010960",
+      "formation_date": "2019-12-31"
+     },
+     "column": "net_income_total_ttm_restated",
+     "reason": "Springer: escala do ITR 94368 corrigida (×1000); as colunas reapresentadas de 2019 ficam na mesma escala da série"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_010960",
+      "formation_date": "2020-03-31"
+     },
+     "column": "ebit_ttm_restated",
+     "reason": "Springer: escala do ITR 94368 corrigida (×1000); as colunas reapresentadas de 2019 ficam na mesma escala da série"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_010960",
+      "formation_date": "2020-03-31"
+     },
+     "column": "ebitda_estimated_ttm_restated",
+     "reason": "Springer: escala do ITR 94368 corrigida (×1000); as colunas reapresentadas de 2019 ficam na mesma escala da série"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_010960",
+      "formation_date": "2020-03-31"
+     },
+     "column": "ebitda_ttm_restated",
+     "reason": "Springer: escala do ITR 94368 corrigida (×1000); as colunas reapresentadas de 2019 ficam na mesma escala da série"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_010960",
+      "formation_date": "2020-03-31"
+     },
+     "column": "net_income_total_ttm_restated",
+     "reason": "Springer: escala do ITR 94368 corrigida (×1000); as colunas reapresentadas de 2019 ficam na mesma escala da série"
+    }
+   ]
+  },
+  {
+   "name": "demonstracao_diferente",
+   "source": {
+    "kind": "keys",
+    "path": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\formacao_v17_20261030\\trava\\causas\\demonstracao_diferente.csv",
+    "key": [
+     "company_id",
+     "formation_date"
+    ],
+    "columns": [
+     "reference_date",
+     "metadata_alternatives",
+     "knowledge_date",
+     "observation_document",
+     "document_type",
+     "filing_version",
+     "selection_knowledge_date",
+     "v10d_instrument_id",
+     "v10d_ticker",
+     "v10d_isin",
+     "v10d_selection_status",
+     "v10d_selection_reason",
+     "calculable_candidates",
+     "v10d_candidate_count",
+     "v10d_presence",
+     "v10d_calculable",
+     "v10d_full_history",
+     "v10d_coverage_fraction",
+     "v10d_mean_daily_volume",
+     "effective_calendar_days",
+     "max_no_trade_run",
+     "total_volume",
+     "total_trades",
+     "cutoff",
+     "first_version_missing_alert",
+     "version_flag_known",
+     "same_day_multiple_documents_alert",
+     "liquidity_50",
+     "liquidity_80",
+     "v10d_liquidity_95",
+     "v10d_provider_symbol",
+     "v10d_occurrence_start",
+     "v10d_occurrence_end",
+     "name",
+     "v10d_window_start",
+     "v10d_window_end",
+     "effective_start",
+     "effective_end",
+     "v10d_expected_sessions",
+     "v10d_covered_sessions",
+     "v10d_traded_sessions",
+     "debt_short",
+     "debt_long",
+     "lease_inside_short",
+     "lease_inside_long",
+     "cash",
+     "equity",
+     "loans_short",
+     "loans_long",
+     "debentures_short",
+     "debentures_long",
+     "lease_inside",
+     "gross_debt_reported",
+     "gross_debt_without_leases",
+     "lease_outside",
+     "lease_total",
+     "gross_debt_with_leases",
+     "eligible_cash",
+     "net_debt_with_leases",
+     "net_debt_without_leases",
+     "net_debt",
+     "invested_capital",
+     "invested_capital_prior_year",
+     "invested_capital_average",
+     "ebit_quarter",
+     "revenue_quarter",
+     "cfo_quarter",
+     "profit_before_tax_quarter",
+     "income_tax_quarter",
+     "dda_dva_quarter",
+     "dda_dfc_candidate_quarter",
+     "dda_rou_candidate_quarter",
+     "discontinued_profit_quarter",
+     "capex_quarter",
+     "capex_ppe_quarter",
+     "capex_intangible_quarter",
+     "fcf_quarter",
+     "dda_income_quarter",
+     "ebitda_quarter",
+     "ebit_ttm",
+     "revenue_ttm",
+     "cfo_ttm",
+     "profit_before_tax_ttm",
+     "income_tax_ttm",
+     "dda_dva_ttm",
+     "dda_dfc_candidate_ttm",
+     "dda_rou_candidate_ttm",
+     "discontinued_profit_ttm",
+     "capex_ttm",
+     "capex_ppe_ttm",
+     "capex_intangible_ttm",
+     "fcf_ttm",
+     "dda_income_ttm",
+     "ebitda_ttm",
+     "ebitda",
+     "capex",
+     "fcf",
+     "ebitda_margin",
+     "net_debt_ebitda_with_leases",
+     "net_debt_ebitda_without_leases",
+     "net_debt_ebitda",
+     "tax_rate_proxy",
+     "operating_tax_ttm",
+     "nopat",
+     "nopat_proxy",
+     "roic",
+     "roic_proxy",
+     "capex_partial_ppe_quarter",
+     "ebitda_disclosed_quarter",
+     "ebitda_adjusted_disclosed_quarter",
+     "capex_partial_ppe_ttm",
+     "ebitda_disclosed_ttm",
+     "ebitda_adjusted_disclosed_ttm",
+     "financial_debt_identified",
+     "lease_liabilities_identified",
+     "net_debt_identified",
+     "net_debt_ebitda_identified",
+     "invested_capital_research",
+     "invested_capital_research_average",
+     "research_tax_rate",
+     "nopat_research",
+     "roic_research",
+     "dda_estimated_quarter",
+     "ebitda_estimated_quarter",
+     "dda_estimated_ttm",
+     "ebitda_estimated_ttm",
+     "ebitda_margin_estimated",
+     "net_debt_ebitda_estimated_identified",
+     "net_debt_ebitda_estimated_with_leases",
+     "net_debt_ebitda_estimated_without_leases",
+     "round7__revenue_quarter",
+     "round7__revenue_ttm",
+     "revenue_ttm_prior_year_at_current_cutoff",
+     "round7__ebit_quarter",
+     "round7__ebit_ttm",
+     "ebit_ttm_prior_year_at_current_cutoff",
+     "net_income_total_quarter",
+     "net_income_total_ttm",
+     "net_income_total_ttm_prior_year_at_current_cutoff",
+     "net_income_owners_quarter",
+     "net_income_owners_ttm",
+     "net_income_owners_ttm_prior_year_at_current_cutoff",
+     "round7__cfo_quarter",
+     "round7__cfo_ttm",
+     "cfo_ttm_prior_year_at_current_cutoff",
+     "assets",
+     "assets_prior_year_at_current_cutoff",
+     "assets_average",
+     "equity_total",
+     "equity_total_prior_year_at_current_cutoff",
+     "equity_total_average",
+     "ebit_margin_ttm",
+     "net_margin_ttm",
+     "revenue_ttm_yoy",
+     "roa_ttm",
+     "asset_turnover_ttm",
+     "roe_total_ttm",
+     "cfo_assets_ttm",
+     "comparability_policy",
+     "comparability_policy_version",
+     "comparability_policy_sha256",
+     "scope_policy_version",
+     "scope_policy_sha256",
+     "requested_consolidated",
+     "source_consolidated",
+     "scope_inherited",
+     "scope_reason",
+     "source_scope_label",
+     "revenue_ttm_yoy_panel",
+     "ebit_ttm_yoy_panel",
+     "net_income_total_ttm_yoy_panel",
+     "cfo_ttm_yoy_panel",
+     "capex_extended_quarter",
+     "capex_extended_ttm",
+     "revenue_quarter_same_doc",
+     "revenue_quarter_same_doc_prior_year",
+     "revenue_ytd_same_doc",
+     "revenue_ytd_same_doc_prior_year",
+     "ebit_quarter_same_doc",
+     "ebit_quarter_same_doc_prior_year",
+     "ebit_ytd_same_doc",
+     "ebit_ytd_same_doc_prior_year",
+     "net_income_total_quarter_same_doc",
+     "net_income_total_quarter_same_doc_prior_year",
+     "net_income_total_ytd_same_doc",
+     "net_income_total_ytd_same_doc_prior_year",
+     "cfo_quarter_same_doc",
+     "cfo_quarter_same_doc_prior_year",
+     "cfo_ytd_same_doc",
+     "cfo_ytd_same_doc_prior_year",
+     "ebit_ttm_yoy",
+     "net_income_total_ttm_yoy",
+     "cfo_ttm_yoy",
+     "revenue_quarter_yoy_same_doc",
+     "revenue_ytd_yoy_same_doc",
+     "ebit_quarter_yoy_same_doc",
+     "ebit_ytd_yoy_same_doc",
+     "net_income_total_quarter_yoy_same_doc",
+     "net_income_total_ytd_yoy_same_doc",
+     "cfo_quarter_yoy_same_doc",
+     "cfo_ytd_yoy_same_doc",
+     "variables_known_later",
+     "last_component_available_from",
+     "has_values_known_after_cutoff",
+     "variables_mixed_scope",
+     "has_mixed_scope_rolling_values",
+     "knowledge_date_after_next_observation",
+     "cfo_quarter__gap",
+     "cfo_ttm__gap",
+     "cfo_ttm_yoy__gap",
+     "cfo_ttm_yoy_panel__gap",
+     "ebit_quarter__gap",
+     "ebit_ttm__gap",
+     "ebit_ttm_yoy__gap",
+     "ebit_ttm_yoy_panel__gap",
+     "net_income_owners_quarter__gap",
+     "net_income_owners_ttm__gap",
+     "net_income_total_quarter__gap",
+     "net_income_total_ttm__gap",
+     "net_income_total_ttm_yoy__gap",
+     "net_income_total_ttm_yoy_panel__gap",
+     "revenue_quarter__gap",
+     "revenue_ttm__gap",
+     "revenue_ttm_yoy__gap",
+     "revenue_ttm_yoy_panel__gap",
+     "cfo_quarter__gap_cause",
+     "cfo_ttm__gap_cause",
+     "cfo_ttm_yoy__gap_cause",
+     "cfo_ttm_yoy_panel__gap_cause",
+     "ebit_quarter__gap_cause",
+     "ebit_ttm__gap_cause",
+     "ebit_ttm_yoy__gap_cause",
+     "ebit_ttm_yoy_panel__gap_cause",
+     "net_income_owners_quarter__gap_cause",
+     "net_income_owners_ttm__gap_cause",
+     "net_income_total_quarter__gap_cause",
+     "net_income_total_ttm__gap_cause",
+     "net_income_total_ttm_yoy__gap_cause",
+     "net_income_total_ttm_yoy_panel__gap_cause",
+     "revenue_quarter__gap_cause",
+     "revenue_ttm__gap_cause",
+     "revenue_ttm_yoy__gap_cause",
+     "revenue_ttm_yoy_panel__gap_cause",
+     "cfo_quarter__gap_operand",
+     "cfo_ttm__gap_operand",
+     "cfo_ttm_yoy__gap_operand",
+     "cfo_ttm_yoy_panel__gap_operand",
+     "ebit_quarter__gap_operand",
+     "ebit_ttm__gap_operand",
+     "ebit_ttm_yoy__gap_operand",
+     "ebit_ttm_yoy_panel__gap_operand",
+     "net_income_owners_quarter__gap_operand",
+     "net_income_owners_ttm__gap_operand",
+     "net_income_total_quarter__gap_operand",
+     "net_income_total_ttm__gap_operand",
+     "net_income_total_ttm_yoy__gap_operand",
+     "net_income_total_ttm_yoy_panel__gap_operand",
+     "revenue_quarter__gap_operand",
+     "revenue_ttm__gap_operand",
+     "revenue_ttm_yoy__gap_operand",
+     "revenue_ttm_yoy_panel__gap_operand",
+     "cfo_quarter__route_class",
+     "cfo_ttm__route_class",
+     "cfo_ttm_yoy__route_class",
+     "cfo_ttm_yoy_panel__route_class",
+     "ebit_quarter__route_class",
+     "ebit_ttm__route_class",
+     "ebit_ttm_yoy__route_class",
+     "ebit_ttm_yoy_panel__route_class",
+     "net_income_owners_quarter__route_class",
+     "net_income_owners_ttm__route_class",
+     "net_income_total_quarter__route_class",
+     "net_income_total_ttm__route_class",
+     "net_income_total_ttm_yoy__route_class",
+     "net_income_total_ttm_yoy_panel__route_class",
+     "revenue_quarter__route_class",
+     "revenue_ttm__route_class",
+     "revenue_ttm_yoy__route_class",
+     "revenue_ttm_yoy_panel__route_class",
+     "core_internal_gap_count",
+     "core_internal_gap_variables",
+     "revenue_quarter_restated",
+     "ebit_quarter_restated",
+     "net_income_total_quarter_restated",
+     "net_income_owners_quarter_restated",
+     "cfo_quarter_restated",
+     "revenue_ttm_restated",
+     "ebit_ttm_restated",
+     "net_income_total_ttm_restated",
+     "net_income_owners_ttm_restated",
+     "cfo_ttm_restated",
+     "revenue_ttm_yoy_restated",
+     "ebit_ttm_yoy_restated",
+     "net_income_total_ttm_yoy_restated",
+     "cfo_ttm_yoy_restated",
+     "revenue_ttm_yoy_panel_restated",
+     "ebit_ttm_yoy_panel_restated",
+     "net_income_total_ttm_yoy_panel_restated",
+     "cfo_ttm_yoy_panel_restated",
+     "assets_restated",
+     "equity_total_restated",
+     "financial_debt_identified_restated",
+     "net_debt_identified_restated",
+     "net_debt_without_leases_restated",
+     "lease_liabilities_identified_restated",
+     "ebitda_ttm_restated",
+     "ebitda_estimated_ttm_restated",
+     "capex_ttm_restated",
+     "capex_extended_ttm_restated",
+     "fcf_ttm_restated",
+     "net_income_owners_icpc09_quarter",
+     "net_income_owners_icpc09_ttm",
+     "icpc09_agreement_quarter",
+     "icpc09_agreement_ttm",
+     "revenue_ttm_yoy_panel__prior_restated",
+     "ebit_ttm_yoy_panel__prior_restated",
+     "net_income_total_ttm_yoy_panel__prior_restated",
+     "cfo_ttm_yoy_panel__prior_restated",
+     "revenue_ttm_yoy_panel__prior_restatement_pct",
+     "ebit_ttm_yoy_panel__prior_restatement_pct",
+     "net_income_total_ttm_yoy_panel__prior_restatement_pct",
+     "cfo_ttm_yoy_panel__prior_restatement_pct",
+     "revenue_ttm_yoy_panel_restated__basis_alert",
+     "revenue_ttm_yoy_single_basis",
+     "revenue_ttm_yoy_single_basis__basis",
+     "revenue_ttm_yoy_single_basis__fallback_reason",
+     "ebit_ttm_yoy_panel_restated__basis_alert",
+     "ebit_ttm_yoy_single_basis",
+     "ebit_ttm_yoy_single_basis__basis",
+     "ebit_ttm_yoy_single_basis__fallback_reason",
+     "net_income_total_ttm_yoy_panel_restated__basis_alert",
+     "net_income_total_ttm_yoy_single_basis",
+     "net_income_total_ttm_yoy_single_basis__basis",
+     "net_income_total_ttm_yoy_single_basis__fallback_reason",
+     "cfo_ttm_yoy_panel_restated__basis_alert",
+     "cfo_ttm_yoy_single_basis",
+     "cfo_ttm_yoy_single_basis__basis",
+     "cfo_ttm_yoy_single_basis__fallback_reason",
+     "lease_regime",
+     "growth_standard_adoption_alert",
+     "ebitda_ttm__dda_scope",
+     "ebitda_quarter__dda_scope",
+     "capex_ttm__intangible",
+     "capex_quarter__intangible",
+     "capex_extended_ttm__extended_items",
+     "lease_liabilities_identified__outside",
+     "v10d_instrument_carried_from",
+     "next_formation_date",
+     "beyond_panel_reference_horizon",
+     "instrument_id",
+     "ticker",
+     "isin",
+     "provider_symbol",
+     "presence",
+     "calculable",
+     "coverage_fraction",
+     "full_history",
+     "mean_daily_volume",
+     "liquidity_95",
+     "window_start",
+     "window_end",
+     "expected_sessions",
+     "covered_sessions",
+     "traded_sessions",
+     "occurrence_start",
+     "occurrence_end",
+     "selection_status",
+     "share_class",
+     "class_rank",
+     "predecessor_ticker",
+     "selection_reason",
+     "candidate_count",
+     "eligible_count",
+     "best_other_class_ticker",
+     "best_other_class_volume_ratio",
+     "volume_basis",
+     "yahoo_first_bar",
+     "yahoo_last_bar",
+     "candidate_ticker",
+     "candidate_share_class",
+     "candidate_provider_symbol",
+     "selection_tier",
+     "instrument_carried_from",
+     "entry_3m",
+     "target_3m",
+     "exit_3m",
+     "return_yahoo_adj_3m",
+     "entry_adjusted_3m",
+     "exit_adjusted_3m",
+     "entry_close_3m",
+     "exit_close_3m",
+     "technical_available_3m",
+     "entry_traded_3m",
+     "exit_traded_3m",
+     "return_status_3m",
+     "entry_traded_b3_3m",
+     "exit_traded_b3_3m",
+     "entry_roll_sessions_3m",
+     "exit_roll_sessions_3m",
+     "entry_price_source_3m",
+     "benchmark_entry_adjusted_3m",
+     "benchmark_exit_adjusted_3m",
+     "benchmark_available_3m",
+     "benchmark_return_3m",
+     "excess_return_3m",
+     "risk_free_return_3m",
+     "excess_rf_return_3m",
+     "return_original_3m",
+     "entry_adjusted_original_3m",
+     "exit_adjusted_original_3m",
+     "return_correction_3m",
+     "return_correction_evidence_3m",
+     "return_correction_type_3m",
+     "return_suspension_3m",
+     "alt_instrument_id",
+     "alt_ticker",
+     "alt_provider_symbol",
+     "alt_share_class",
+     "alt_selection_reason",
+     "alt_return_yahoo_adj_3m",
+     "alt_return_status_3m",
+     "alt_technical_available_3m",
+     "alt_entry_traded_3m",
+     "alt_exit_traded_3m",
+     "alt_entry_adjusted_3m",
+     "alt_exit_adjusted_3m",
+     "alt_excess_return_3m",
+     "alt_differs",
+     "mom_12_1",
+     "mom_start_date",
+     "mom_end_date",
+     "beta_capm",
+     "beta_ff3_mkt",
+     "beta_ff3_smb",
+     "beta_ff3_hml",
+     "beta_months",
+     "market_value",
+     "market_value_date",
+     "ret_capm_3m",
+     "ret_ff3_3m",
+     "factor_rf_3m",
+     "factor_mkt_3m",
+     "factor_smb_3m",
+     "factor_hml_3m",
+     "factor_status_3m",
+     "mom_adjustment",
+     "beta_months_replaced",
+     "beta_months_excluded",
+     "signal_adjusted",
+     "beta_months_predecessor",
+     "beta_months_previous_selection"
+    ]
+   },
+   "max_relative_change": 2.0,
+   "exceptions": []
+  },
+  {
+   "name": "capitalizacao",
+   "source": {
+    "kind": "keys",
+    "path": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\ff3_capitalizacao_v17_20261030\\correcoes_capitalizacao_v17.csv",
+    "key": [
+     "company_id",
+     "formation_date"
+    ],
+    "columns": [
+     "market_value"
+    ]
+   },
+   "max_relative_change": 0.95,
+   "exceptions": []
+  },
+  {
+   "name": "sucessao",
+   "source": {
+    "kind": "keys",
+    "path": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\formacao_v17_20261030\\trava\\causas\\sucessao.csv",
+    "key": [
+     "company_id",
+     "formation_date"
+    ],
+    "columns": [
+     "v10d_instrument_id",
+     "v10d_ticker",
+     "v10d_isin",
+     "v10d_selection_status",
+     "v10d_selection_reason",
+     "v10d_candidate_count",
+     "v10d_presence",
+     "v10d_calculable",
+     "v10d_full_history",
+     "v10d_coverage_fraction",
+     "v10d_mean_daily_volume",
+     "v10d_liquidity_95",
+     "v10d_provider_symbol",
+     "v10d_occurrence_start",
+     "v10d_occurrence_end",
+     "v10d_window_start",
+     "v10d_window_end",
+     "v10d_expected_sessions",
+     "v10d_covered_sessions",
+     "v10d_traded_sessions",
+     "v10d_instrument_carried_from",
+     "next_formation_date",
+     "beyond_panel_reference_horizon",
+     "instrument_id",
+     "ticker",
+     "isin",
+     "provider_symbol",
+     "full_history",
+     "mean_daily_volume",
+     "liquidity_95",
+     "expected_sessions",
+     "covered_sessions",
+     "traded_sessions",
+     "occurrence_start",
+     "selection_status",
+     "share_class",
+     "class_rank",
+     "predecessor_ticker",
+     "selection_reason",
+     "eligible_count",
+     "best_other_class_ticker",
+     "best_other_class_volume_ratio",
+     "volume_basis",
+     "yahoo_first_bar",
+     "yahoo_last_bar",
+     "candidate_ticker",
+     "candidate_share_class",
+     "candidate_provider_symbol",
+     "selection_tier",
+     "instrument_carried_from",
+     "return_yahoo_adj_3m",
+     "entry_adjusted_3m",
+     "exit_adjusted_3m",
+     "entry_close_3m",
+     "exit_close_3m",
+     "technical_available_3m",
+     "entry_traded_3m",
+     "exit_traded_3m",
+     "return_status_3m",
+     "entry_traded_b3_3m",
+     "exit_traded_b3_3m",
+     "entry_roll_sessions_3m",
+     "exit_roll_sessions_3m",
+     "entry_price_source_3m",
+     "benchmark_entry_adjusted_3m",
+     "benchmark_exit_adjusted_3m",
+     "benchmark_available_3m",
+     "benchmark_return_3m",
+     "excess_return_3m",
+     "risk_free_return_3m",
+     "excess_rf_return_3m",
+     "return_original_3m",
+     "entry_adjusted_original_3m",
+     "exit_adjusted_original_3m",
+     "return_correction_3m",
+     "return_correction_evidence_3m",
+     "return_correction_type_3m",
+     "return_suspension_3m",
+     "alt_instrument_id",
+     "alt_ticker",
+     "alt_provider_symbol",
+     "alt_share_class",
+     "alt_selection_reason",
+     "alt_return_yahoo_adj_3m",
+     "alt_return_status_3m",
+     "alt_technical_available_3m",
+     "alt_entry_traded_3m",
+     "alt_exit_traded_3m",
+     "alt_entry_adjusted_3m",
+     "alt_exit_adjusted_3m",
+     "alt_excess_return_3m",
+     "alt_differs",
+     "mom_12_1",
+     "mom_start_date",
+     "mom_end_date",
+     "beta_capm",
+     "beta_ff3_mkt",
+     "beta_ff3_smb",
+     "beta_ff3_hml",
+     "beta_months",
+     "market_value",
+     "market_value_date",
+     "ret_capm_3m",
+     "ret_ff3_3m",
+     "factor_rf_3m",
+     "factor_mkt_3m",
+     "factor_smb_3m",
+     "factor_hml_3m",
+     "factor_status_3m",
+     "mom_adjustment",
+     "beta_months_replaced",
+     "beta_months_excluded",
+     "signal_adjusted",
+     "beta_months_predecessor",
+     "beta_months_previous_selection"
+    ]
+   },
+   "max_relative_change": 0.6,
+   "exceptions": [
+    {
+     "key": {
+      "company_id": "BR_CVM_024252",
+      "formation_date": "2017-12-31"
+     },
+     "column": "covered_sessions",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024252",
+      "formation_date": "2017-12-31"
+     },
+     "column": "eligible_count",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024252",
+      "formation_date": "2017-12-31"
+     },
+     "column": "expected_sessions",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024252",
+      "formation_date": "2017-12-31"
+     },
+     "column": "traded_sessions",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024252",
+      "formation_date": "2018-03-31"
+     },
+     "column": "eligible_count",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024252",
+      "formation_date": "2018-06-30"
+     },
+     "column": "beta_months",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024252",
+      "formation_date": "2018-06-30"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024252",
+      "formation_date": "2018-09-30"
+     },
+     "column": "beta_months",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024252",
+      "formation_date": "2018-09-30"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024252",
+      "formation_date": "2018-12-31"
+     },
+     "column": "beta_months",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024252",
+      "formation_date": "2018-12-31"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024252",
+      "formation_date": "2019-03-31"
+     },
+     "column": "beta_months",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024252",
+      "formation_date": "2019-03-31"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024252",
+      "formation_date": "2019-06-30"
+     },
+     "column": "beta_months",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024252",
+      "formation_date": "2019-06-30"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024252",
+      "formation_date": "2019-09-30"
+     },
+     "column": "beta_months",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024252",
+      "formation_date": "2019-09-30"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024252",
+      "formation_date": "2019-12-31"
+     },
+     "column": "beta_ff3_smb",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024252",
+      "formation_date": "2019-12-31"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024252",
+      "formation_date": "2019-12-31"
+     },
+     "column": "ret_ff3_3m",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024252",
+      "formation_date": "2020-03-31"
+     },
+     "column": "beta_ff3_smb",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024252",
+      "formation_date": "2020-03-31"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024252",
+      "formation_date": "2020-03-31"
+     },
+     "column": "ret_capm_3m",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024252",
+      "formation_date": "2020-06-30"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024252",
+      "formation_date": "2020-09-30"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024252",
+      "formation_date": "2020-12-31"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024252",
+      "formation_date": "2021-03-31"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024929",
+      "formation_date": "2020-12-31"
+     },
+     "column": "covered_sessions",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024929",
+      "formation_date": "2020-12-31"
+     },
+     "column": "eligible_count",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024929",
+      "formation_date": "2020-12-31"
+     },
+     "column": "expected_sessions",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024929",
+      "formation_date": "2020-12-31"
+     },
+     "column": "traded_sessions",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024929",
+      "formation_date": "2021-03-31"
+     },
+     "column": "eligible_count",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024929",
+      "formation_date": "2021-06-30"
+     },
+     "column": "beta_months",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024929",
+      "formation_date": "2021-06-30"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024929",
+      "formation_date": "2021-09-30"
+     },
+     "column": "beta_months",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024929",
+      "formation_date": "2021-09-30"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024929",
+      "formation_date": "2021-12-31"
+     },
+     "column": "beta_months",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024929",
+      "formation_date": "2021-12-31"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024929",
+      "formation_date": "2022-03-31"
+     },
+     "column": "beta_months",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024929",
+      "formation_date": "2022-03-31"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024929",
+      "formation_date": "2022-06-30"
+     },
+     "column": "beta_months",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024929",
+      "formation_date": "2022-06-30"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024929",
+      "formation_date": "2022-09-30"
+     },
+     "column": "beta_months",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024929",
+      "formation_date": "2022-09-30"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024929",
+      "formation_date": "2022-12-31"
+     },
+     "column": "beta_ff3_hml",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024929",
+      "formation_date": "2022-12-31"
+     },
+     "column": "beta_ff3_smb",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024929",
+      "formation_date": "2022-12-31"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024929",
+      "formation_date": "2023-03-31"
+     },
+     "column": "beta_ff3_hml",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024929",
+      "formation_date": "2023-03-31"
+     },
+     "column": "beta_ff3_smb",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024929",
+      "formation_date": "2023-03-31"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024929",
+      "formation_date": "2023-06-30"
+     },
+     "column": "beta_ff3_hml",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024929",
+      "formation_date": "2023-06-30"
+     },
+     "column": "beta_ff3_smb",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024929",
+      "formation_date": "2023-06-30"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024929",
+      "formation_date": "2023-06-30"
+     },
+     "column": "ret_ff3_3m",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024929",
+      "formation_date": "2023-09-30"
+     },
+     "column": "beta_ff3_hml",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024929",
+      "formation_date": "2023-09-30"
+     },
+     "column": "beta_ff3_smb",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024929",
+      "formation_date": "2023-09-30"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024929",
+      "formation_date": "2023-12-31"
+     },
+     "column": "beta_ff3_smb",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024929",
+      "formation_date": "2023-12-31"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024929",
+      "formation_date": "2024-03-31"
+     },
+     "column": "beta_ff3_smb",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024929",
+      "formation_date": "2024-03-31"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024929",
+      "formation_date": "2024-06-30"
+     },
+     "column": "beta_ff3_smb",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024929",
+      "formation_date": "2024-06-30"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024929",
+      "formation_date": "2024-09-30"
+     },
+     "column": "beta_ff3_smb",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024929",
+      "formation_date": "2024-09-30"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024929",
+      "formation_date": "2024-12-31"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024929",
+      "formation_date": "2025-03-31"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024929",
+      "formation_date": "2025-06-30"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_024929",
+      "formation_date": "2025-09-30"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_025640",
+      "formation_date": "2021-03-31"
+     },
+     "column": "covered_sessions",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_025640",
+      "formation_date": "2021-03-31"
+     },
+     "column": "eligible_count",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_025640",
+      "formation_date": "2021-03-31"
+     },
+     "column": "expected_sessions",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_025640",
+      "formation_date": "2021-03-31"
+     },
+     "column": "traded_sessions",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_025640",
+      "formation_date": "2021-06-30"
+     },
+     "column": "covered_sessions",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_025640",
+      "formation_date": "2021-06-30"
+     },
+     "column": "eligible_count",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_025640",
+      "formation_date": "2021-06-30"
+     },
+     "column": "expected_sessions",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_025640",
+      "formation_date": "2021-06-30"
+     },
+     "column": "traded_sessions",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_025640",
+      "formation_date": "2021-09-30"
+     },
+     "column": "beta_months",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_025640",
+      "formation_date": "2021-09-30"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_025640",
+      "formation_date": "2021-12-31"
+     },
+     "column": "beta_months",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_025640",
+      "formation_date": "2021-12-31"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_025640",
+      "formation_date": "2022-03-31"
+     },
+     "column": "beta_months",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_025640",
+      "formation_date": "2022-03-31"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_025640",
+      "formation_date": "2022-06-30"
+     },
+     "column": "beta_months",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_025640",
+      "formation_date": "2022-06-30"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_025640",
+      "formation_date": "2022-09-30"
+     },
+     "column": "beta_months",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_025640",
+      "formation_date": "2022-09-30"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_025640",
+      "formation_date": "2022-12-31"
+     },
+     "column": "beta_months",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_025640",
+      "formation_date": "2022-12-31"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_025640",
+      "formation_date": "2023-03-31"
+     },
+     "column": "beta_months",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_025640",
+      "formation_date": "2023-03-31"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_025640",
+      "formation_date": "2023-06-30"
+     },
+     "column": "beta_ff3_hml",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_025640",
+      "formation_date": "2023-06-30"
+     },
+     "column": "beta_ff3_smb",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_025640",
+      "formation_date": "2023-06-30"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_025640",
+      "formation_date": "2023-09-30"
+     },
+     "column": "beta_ff3_hml",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_025640",
+      "formation_date": "2023-09-30"
+     },
+     "column": "beta_ff3_smb",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_025640",
+      "formation_date": "2023-09-30"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_025640",
+      "formation_date": "2023-09-30"
+     },
+     "column": "ret_capm_3m",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_025640",
+      "formation_date": "2023-09-30"
+     },
+     "column": "ret_ff3_3m",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_025640",
+      "formation_date": "2023-12-31"
+     },
+     "column": "beta_ff3_hml",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_025640",
+      "formation_date": "2023-12-31"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_025640",
+      "formation_date": "2024-03-31"
+     },
+     "column": "beta_ff3_hml",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_025640",
+      "formation_date": "2024-03-31"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_025640",
+      "formation_date": "2024-06-30"
+     },
+     "column": "beta_ff3_hml",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_025640",
+      "formation_date": "2024-06-30"
+     },
+     "column": "beta_ff3_smb",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_025640",
+      "formation_date": "2024-06-30"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_025640",
+      "formation_date": "2024-09-30"
+     },
+     "column": "beta_ff3_hml",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_025640",
+      "formation_date": "2024-09-30"
+     },
+     "column": "beta_ff3_smb",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_025640",
+      "formation_date": "2024-09-30"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026441",
+      "formation_date": "2021-12-31"
+     },
+     "column": "covered_sessions",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026441",
+      "formation_date": "2021-12-31"
+     },
+     "column": "eligible_count",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026441",
+      "formation_date": "2021-12-31"
+     },
+     "column": "expected_sessions",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026441",
+      "formation_date": "2021-12-31"
+     },
+     "column": "traded_sessions",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026441",
+      "formation_date": "2022-03-31"
+     },
+     "column": "covered_sessions",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026441",
+      "formation_date": "2022-03-31"
+     },
+     "column": "eligible_count",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026441",
+      "formation_date": "2022-03-31"
+     },
+     "column": "expected_sessions",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026441",
+      "formation_date": "2022-03-31"
+     },
+     "column": "traded_sessions",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026441",
+      "formation_date": "2022-06-30"
+     },
+     "column": "beta_months",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026441",
+      "formation_date": "2022-06-30"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026441",
+      "formation_date": "2022-09-30"
+     },
+     "column": "beta_months",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026441",
+      "formation_date": "2022-09-30"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026441",
+      "formation_date": "2022-12-31"
+     },
+     "column": "beta_months",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026441",
+      "formation_date": "2022-12-31"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026441",
+      "formation_date": "2023-03-31"
+     },
+     "column": "beta_months",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026441",
+      "formation_date": "2023-03-31"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026441",
+      "formation_date": "2023-06-30"
+     },
+     "column": "beta_months",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026441",
+      "formation_date": "2023-06-30"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026441",
+      "formation_date": "2023-09-30"
+     },
+     "column": "beta_months",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026441",
+      "formation_date": "2023-09-30"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026441",
+      "formation_date": "2023-12-31"
+     },
+     "column": "beta_months",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026441",
+      "formation_date": "2023-12-31"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026441",
+      "formation_date": "2024-03-31"
+     },
+     "column": "beta_ff3_smb",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026441",
+      "formation_date": "2024-03-31"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026441",
+      "formation_date": "2024-06-30"
+     },
+     "column": "beta_ff3_smb",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026441",
+      "formation_date": "2024-06-30"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026441",
+      "formation_date": "2024-09-30"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026441",
+      "formation_date": "2024-12-31"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026441",
+      "formation_date": "2025-03-31"
+     },
+     "column": "beta_ff3_hml",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026441",
+      "formation_date": "2025-03-31"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026441",
+      "formation_date": "2025-06-30"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026441",
+      "formation_date": "2025-09-30"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026620",
+      "formation_date": "2022-03-31"
+     },
+     "column": "covered_sessions",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026620",
+      "formation_date": "2022-03-31"
+     },
+     "column": "eligible_count",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026620",
+      "formation_date": "2022-03-31"
+     },
+     "column": "expected_sessions",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026620",
+      "formation_date": "2022-03-31"
+     },
+     "column": "traded_sessions",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026620",
+      "formation_date": "2022-06-30"
+     },
+     "column": "covered_sessions",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026620",
+      "formation_date": "2022-06-30"
+     },
+     "column": "eligible_count",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026620",
+      "formation_date": "2022-06-30"
+     },
+     "column": "expected_sessions",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026620",
+      "formation_date": "2022-06-30"
+     },
+     "column": "traded_sessions",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026620",
+      "formation_date": "2022-09-30"
+     },
+     "column": "beta_months",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026620",
+      "formation_date": "2022-09-30"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026620",
+      "formation_date": "2022-12-31"
+     },
+     "column": "beta_months",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026620",
+      "formation_date": "2022-12-31"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026620",
+      "formation_date": "2023-03-31"
+     },
+     "column": "beta_months",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026620",
+      "formation_date": "2023-03-31"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026620",
+      "formation_date": "2023-06-30"
+     },
+     "column": "beta_months",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026620",
+      "formation_date": "2023-06-30"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026620",
+      "formation_date": "2023-09-30"
+     },
+     "column": "beta_months",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026620",
+      "formation_date": "2023-09-30"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026620",
+      "formation_date": "2023-12-31"
+     },
+     "column": "beta_months",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026620",
+      "formation_date": "2023-12-31"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026620",
+      "formation_date": "2024-03-31"
+     },
+     "column": "beta_months",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026620",
+      "formation_date": "2024-03-31"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026620",
+      "formation_date": "2024-06-30"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026620",
+      "formation_date": "2024-09-30"
+     },
+     "column": "beta_ff3_smb",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026620",
+      "formation_date": "2024-09-30"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026620",
+      "formation_date": "2024-12-31"
+     },
+     "column": "beta_ff3_hml",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026620",
+      "formation_date": "2024-12-31"
+     },
+     "column": "beta_ff3_smb",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026620",
+      "formation_date": "2024-12-31"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026620",
+      "formation_date": "2025-03-31"
+     },
+     "column": "beta_ff3_hml",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026620",
+      "formation_date": "2025-03-31"
+     },
+     "column": "beta_ff3_smb",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026620",
+      "formation_date": "2025-03-31"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026620",
+      "formation_date": "2025-06-30"
+     },
+     "column": "beta_ff3_smb",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026620",
+      "formation_date": "2025-06-30"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026620",
+      "formation_date": "2025-09-30"
+     },
+     "column": "beta_ff3_smb",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026620",
+      "formation_date": "2025-09-30"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026620",
+      "formation_date": "2025-12-31"
+     },
+     "column": "beta_ff3_smb",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026620",
+      "formation_date": "2025-12-31"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026620",
+      "formation_date": "2026-03-31"
+     },
+     "column": "beta_ff3_smb",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026620",
+      "formation_date": "2026-03-31"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026620",
+      "formation_date": "2026-03-31"
+     },
+     "column": "ret_capm_3m",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026620",
+      "formation_date": "2026-03-31"
+     },
+     "column": "ret_ff3_3m",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026620",
+      "formation_date": "2026-06-30"
+     },
+     "column": "beta_ff3_smb",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_026620",
+      "formation_date": "2026-06-30"
+     },
+     "column": "beta_months_predecessor",
+     "reason": "Sucessão documentada da v17: o beta passa a usar os meses da antecessora (beta_months sobe para perto de 60) e a liquidez soma a classe antecessora; os betas de amostra curta da v16.2 eram instáveis, e daí a variação"
+    }
+   ]
+  },
+  {
+   "name": "retorno_janela",
+   "source": {
+    "kind": "keys",
+    "path": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\formacao_v17_20261030\\trava\\causas\\retorno_janelas.csv",
+    "key": [
+     "company_id",
+     "formation_date"
+    ],
+    "columns": [
+     "v10d_instrument_id",
+     "v10d_ticker",
+     "v10d_isin",
+     "v10d_selection_status",
+     "v10d_selection_reason",
+     "v10d_candidate_count",
+     "v10d_presence",
+     "v10d_calculable",
+     "v10d_full_history",
+     "v10d_coverage_fraction",
+     "v10d_mean_daily_volume",
+     "v10d_liquidity_95",
+     "v10d_provider_symbol",
+     "v10d_occurrence_start",
+     "v10d_occurrence_end",
+     "v10d_window_start",
+     "v10d_window_end",
+     "v10d_expected_sessions",
+     "v10d_covered_sessions",
+     "v10d_traded_sessions",
+     "v10d_instrument_carried_from",
+     "next_formation_date",
+     "beyond_panel_reference_horizon",
+     "instrument_id",
+     "ticker",
+     "isin",
+     "provider_symbol",
+     "full_history",
+     "mean_daily_volume",
+     "liquidity_95",
+     "expected_sessions",
+     "covered_sessions",
+     "traded_sessions",
+     "occurrence_start",
+     "selection_status",
+     "share_class",
+     "class_rank",
+     "predecessor_ticker",
+     "selection_reason",
+     "eligible_count",
+     "best_other_class_ticker",
+     "best_other_class_volume_ratio",
+     "volume_basis",
+     "yahoo_first_bar",
+     "yahoo_last_bar",
+     "candidate_ticker",
+     "candidate_share_class",
+     "candidate_provider_symbol",
+     "selection_tier",
+     "instrument_carried_from",
+     "return_yahoo_adj_3m",
+     "entry_adjusted_3m",
+     "exit_adjusted_3m",
+     "entry_close_3m",
+     "exit_close_3m",
+     "technical_available_3m",
+     "entry_traded_3m",
+     "exit_traded_3m",
+     "return_status_3m",
+     "entry_traded_b3_3m",
+     "exit_traded_b3_3m",
+     "entry_roll_sessions_3m",
+     "exit_roll_sessions_3m",
+     "entry_price_source_3m",
+     "benchmark_entry_adjusted_3m",
+     "benchmark_exit_adjusted_3m",
+     "benchmark_available_3m",
+     "benchmark_return_3m",
+     "excess_return_3m",
+     "risk_free_return_3m",
+     "excess_rf_return_3m",
+     "return_original_3m",
+     "entry_adjusted_original_3m",
+     "exit_adjusted_original_3m",
+     "return_correction_3m",
+     "return_correction_evidence_3m",
+     "return_correction_type_3m",
+     "return_suspension_3m",
+     "alt_instrument_id",
+     "alt_ticker",
+     "alt_provider_symbol",
+     "alt_share_class",
+     "alt_selection_reason",
+     "alt_return_yahoo_adj_3m",
+     "alt_return_status_3m",
+     "alt_technical_available_3m",
+     "alt_entry_traded_3m",
+     "alt_exit_traded_3m",
+     "alt_entry_adjusted_3m",
+     "alt_exit_adjusted_3m",
+     "alt_excess_return_3m",
+     "alt_differs",
+     "mom_12_1",
+     "mom_start_date",
+     "mom_end_date",
+     "beta_capm",
+     "beta_ff3_mkt",
+     "beta_ff3_smb",
+     "beta_ff3_hml",
+     "beta_months",
+     "market_value",
+     "market_value_date",
+     "ret_capm_3m",
+     "ret_ff3_3m",
+     "factor_rf_3m",
+     "factor_mkt_3m",
+     "factor_smb_3m",
+     "factor_hml_3m",
+     "factor_status_3m",
+     "mom_adjustment",
+     "beta_months_replaced",
+     "beta_months_excluded",
+     "signal_adjusted",
+     "beta_months_predecessor",
+     "beta_months_previous_selection"
+    ]
+   },
+   "max_relative_change": 0.8,
+   "exceptions": [
+    {
+     "key": {
+      "company_id": "BR_CVM_004081",
+      "formation_date": "2020-06-30"
+     },
+     "column": "alt_entry_adjusted_3m",
+     "reason": "CTSA3 2020-06-30: janela refeita com a correção documentada da curadoria de retornos (curadoria/retornos); o nível do preço ajustado muda de base"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_004081",
+      "formation_date": "2020-06-30"
+     },
+     "column": "alt_excess_return_3m",
+     "reason": "CTSA3 2020-06-30: janela refeita com a correção documentada da curadoria de retornos (curadoria/retornos); o nível do preço ajustado muda de base"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_004081",
+      "formation_date": "2020-06-30"
+     },
+     "column": "alt_exit_adjusted_3m",
+     "reason": "CTSA3 2020-06-30: janela refeita com a correção documentada da curadoria de retornos (curadoria/retornos); o nível do preço ajustado muda de base"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_004081",
+      "formation_date": "2020-06-30"
+     },
+     "column": "alt_return_yahoo_adj_3m",
+     "reason": "CTSA3 2020-06-30: janela refeita com a correção documentada da curadoria de retornos (curadoria/retornos); o nível do preço ajustado muda de base"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_004081",
+      "formation_date": "2020-06-30"
+     },
+     "column": "entry_adjusted",
+     "reason": "CTSA3 2020-06-30: janela refeita com a correção documentada da curadoria de retornos (curadoria/retornos); o nível do preço ajustado muda de base"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_004081",
+      "formation_date": "2020-06-30"
+     },
+     "column": "entry_adjusted_3m",
+     "reason": "CTSA3 2020-06-30: janela refeita com a correção documentada da curadoria de retornos (curadoria/retornos); o nível do preço ajustado muda de base"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_004081",
+      "formation_date": "2020-06-30"
+     },
+     "column": "excess_return",
+     "reason": "CTSA3 2020-06-30: janela refeita com a correção documentada da curadoria de retornos (curadoria/retornos); o nível do preço ajustado muda de base"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_004081",
+      "formation_date": "2020-06-30"
+     },
+     "column": "excess_return_3m",
+     "reason": "CTSA3 2020-06-30: janela refeita com a correção documentada da curadoria de retornos (curadoria/retornos); o nível do preço ajustado muda de base"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_004081",
+      "formation_date": "2020-06-30"
+     },
+     "column": "excess_rf_return",
+     "reason": "CTSA3 2020-06-30: janela refeita com a correção documentada da curadoria de retornos (curadoria/retornos); o nível do preço ajustado muda de base"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_004081",
+      "formation_date": "2020-06-30"
+     },
+     "column": "excess_rf_return_3m",
+     "reason": "CTSA3 2020-06-30: janela refeita com a correção documentada da curadoria de retornos (curadoria/retornos); o nível do preço ajustado muda de base"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_004081",
+      "formation_date": "2020-06-30"
+     },
+     "column": "exit_adjusted",
+     "reason": "CTSA3 2020-06-30: janela refeita com a correção documentada da curadoria de retornos (curadoria/retornos); o nível do preço ajustado muda de base"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_004081",
+      "formation_date": "2020-06-30"
+     },
+     "column": "exit_adjusted_3m",
+     "reason": "CTSA3 2020-06-30: janela refeita com a correção documentada da curadoria de retornos (curadoria/retornos); o nível do preço ajustado muda de base"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_004081",
+      "formation_date": "2020-06-30"
+     },
+     "column": "ret_capm_3m",
+     "reason": "CTSA3 2020-06-30: janela refeita com a correção documentada da curadoria de retornos (curadoria/retornos); o nível do preço ajustado muda de base"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_004081",
+      "formation_date": "2020-06-30"
+     },
+     "column": "ret_ff3_3m",
+     "reason": "CTSA3 2020-06-30: janela refeita com a correção documentada da curadoria de retornos (curadoria/retornos); o nível do preço ajustado muda de base"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_004081",
+      "formation_date": "2020-06-30"
+     },
+     "column": "return_yahoo_adj",
+     "reason": "CTSA3 2020-06-30: janela refeita com a correção documentada da curadoria de retornos (curadoria/retornos); o nível do preço ajustado muda de base"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_004081",
+      "formation_date": "2020-06-30"
+     },
+     "column": "return_yahoo_adj_3m",
+     "reason": "CTSA3 2020-06-30: janela refeita com a correção documentada da curadoria de retornos (curadoria/retornos); o nível do preço ajustado muda de base"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_011312",
+      "formation_date": "2011-12-31"
+     },
+     "column": "entry_adjusted",
+     "reason": "OIBR3 2011-12-31: janela com o grupamento documentado (curadoria/retornos); o preço ajustado da v16.2 estava na escala anterior ao evento"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_011312",
+      "formation_date": "2011-12-31"
+     },
+     "column": "entry_adjusted_3m",
+     "reason": "OIBR3 2011-12-31: janela com o grupamento documentado (curadoria/retornos); o preço ajustado da v16.2 estava na escala anterior ao evento"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_011312",
+      "formation_date": "2011-12-31"
+     },
+     "column": "excess_rf_return",
+     "reason": "OIBR3 2011-12-31: janela com o grupamento documentado (curadoria/retornos); o preço ajustado da v16.2 estava na escala anterior ao evento"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_011312",
+      "formation_date": "2011-12-31"
+     },
+     "column": "excess_rf_return_3m",
+     "reason": "OIBR3 2011-12-31: janela com o grupamento documentado (curadoria/retornos); o preço ajustado da v16.2 estava na escala anterior ao evento"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_011312",
+      "formation_date": "2011-12-31"
+     },
+     "column": "exit_adjusted",
+     "reason": "OIBR3 2011-12-31: janela com o grupamento documentado (curadoria/retornos); o preço ajustado da v16.2 estava na escala anterior ao evento"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_011312",
+      "formation_date": "2011-12-31"
+     },
+     "column": "exit_adjusted_3m",
+     "reason": "OIBR3 2011-12-31: janela com o grupamento documentado (curadoria/retornos); o preço ajustado da v16.2 estava na escala anterior ao evento"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_011312",
+      "formation_date": "2011-12-31"
+     },
+     "column": "return_yahoo_adj",
+     "reason": "OIBR3 2011-12-31: janela com o grupamento documentado (curadoria/retornos); o preço ajustado da v16.2 estava na escala anterior ao evento"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_011312",
+      "formation_date": "2011-12-31"
+     },
+     "column": "return_yahoo_adj_3m",
+     "reason": "OIBR3 2011-12-31: janela com o grupamento documentado (curadoria/retornos); o preço ajustado da v16.2 estava na escala anterior ao evento"
+    }
+   ]
+  },
+  {
+   "name": "retorno_sinais",
+   "source": {
+    "kind": "keys",
+    "path": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\formacao_v17_20261030\\trava\\causas\\retorno_sinais.csv",
+    "key": [
+     "company_id",
+     "formation_date"
+    ],
+    "columns": [
+     "mom_12_1",
+     "mom_start_date",
+     "mom_end_date",
+     "mom_adjustment",
+     "beta_capm",
+     "beta_ff3_mkt",
+     "beta_ff3_smb",
+     "beta_ff3_hml",
+     "beta_months",
+     "beta_months_replaced",
+     "beta_months_excluded",
+     "beta_months_predecessor",
+     "beta_months_previous_selection",
+     "signal_adjusted",
+     "ret_capm_3m",
+     "ret_ff3_3m",
+     "factor_status_3m"
+    ]
+   },
+   "max_relative_change": 0.8,
+   "exceptions": [
+    {
+     "key": {
+      "company_id": "BR_CVM_004081",
+      "formation_date": "2020-09-30"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_004081",
+      "formation_date": "2020-12-31"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_004081",
+      "formation_date": "2020-12-31"
+     },
+     "column": "mom_12_1",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_004081",
+      "formation_date": "2021-03-31"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_004081",
+      "formation_date": "2021-06-30"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_004081",
+      "formation_date": "2021-06-30"
+     },
+     "column": "mom_12_1",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_004081",
+      "formation_date": "2021-09-30"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_004081",
+      "formation_date": "2021-09-30"
+     },
+     "column": "ret_ff3_3m",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_004081",
+      "formation_date": "2021-12-31"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_004081",
+      "formation_date": "2022-03-31"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_004081",
+      "formation_date": "2022-06-30"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_004081",
+      "formation_date": "2022-09-30"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_004081",
+      "formation_date": "2022-12-31"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_004081",
+      "formation_date": "2023-03-31"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_004081",
+      "formation_date": "2023-06-30"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_004081",
+      "formation_date": "2023-09-30"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_004081",
+      "formation_date": "2023-12-31"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_004081",
+      "formation_date": "2024-03-31"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_006173",
+      "formation_date": "2011-09-30"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_006173",
+      "formation_date": "2011-12-31"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_006173",
+      "formation_date": "2012-03-31"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_006173",
+      "formation_date": "2013-09-30"
+     },
+     "column": "beta_ff3_hml",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_006173",
+      "formation_date": "2013-09-30"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_006173",
+      "formation_date": "2013-12-31"
+     },
+     "column": "beta_ff3_hml",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_006173",
+      "formation_date": "2013-12-31"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_006173",
+      "formation_date": "2014-03-31"
+     },
+     "column": "beta_ff3_hml",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_006173",
+      "formation_date": "2014-03-31"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_006173",
+      "formation_date": "2014-06-30"
+     },
+     "column": "beta_ff3_hml",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_006173",
+      "formation_date": "2014-06-30"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_006173",
+      "formation_date": "2014-09-30"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_006173",
+      "formation_date": "2014-12-31"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_006173",
+      "formation_date": "2015-03-31"
+     },
+     "column": "beta_ff3_hml",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_006173",
+      "formation_date": "2015-03-31"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_006173",
+      "formation_date": "2015-06-30"
+     },
+     "column": "beta_capm",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_006173",
+      "formation_date": "2015-06-30"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_006173",
+      "formation_date": "2015-09-30"
+     },
+     "column": "beta_capm",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_006173",
+      "formation_date": "2015-12-31"
+     },
+     "column": "beta_capm",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_011312",
+      "formation_date": "2012-06-30"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_011312",
+      "formation_date": "2012-09-30"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_011312",
+      "formation_date": "2012-09-30"
+     },
+     "column": "mom_12_1",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_011312",
+      "formation_date": "2012-12-31"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_011312",
+      "formation_date": "2012-12-31"
+     },
+     "column": "mom_12_1",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_011312",
+      "formation_date": "2013-03-31"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_011312",
+      "formation_date": "2013-06-30"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_011312",
+      "formation_date": "2013-09-30"
+     },
+     "column": "beta_ff3_hml",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_011312",
+      "formation_date": "2013-09-30"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_011312",
+      "formation_date": "2013-12-31"
+     },
+     "column": "beta_ff3_hml",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_011312",
+      "formation_date": "2013-12-31"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_011312",
+      "formation_date": "2014-03-31"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_011312",
+      "formation_date": "2014-06-30"
+     },
+     "column": "beta_ff3_hml",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_011312",
+      "formation_date": "2014-06-30"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_011312",
+      "formation_date": "2014-09-30"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_011312",
+      "formation_date": "2014-12-31"
+     },
+     "column": "beta_ff3_mkt",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_011312",
+      "formation_date": "2014-12-31"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_011312",
+      "formation_date": "2015-03-31"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_011312",
+      "formation_date": "2015-06-30"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_011312",
+      "formation_date": "2015-09-30"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_011312",
+      "formation_date": "2015-12-31"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_011312",
+      "formation_date": "2016-03-31"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_011312",
+      "formation_date": "2016-06-30"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_011312",
+      "formation_date": "2016-09-30"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_011312",
+      "formation_date": "2016-12-31"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_011312",
+      "formation_date": "2017-03-31"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_012653",
+      "formation_date": "2014-03-31"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_012653",
+      "formation_date": "2014-06-30"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_012653",
+      "formation_date": "2014-09-30"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_012653",
+      "formation_date": "2014-12-31"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_012653",
+      "formation_date": "2015-03-31"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_012653",
+      "formation_date": "2015-06-30"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_012653",
+      "formation_date": "2015-09-30"
+     },
+     "column": "beta_ff3_smb",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_012653",
+      "formation_date": "2015-09-30"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_012653",
+      "formation_date": "2015-12-31"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_012653",
+      "formation_date": "2016-03-31"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_012653",
+      "formation_date": "2016-06-30"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_012653",
+      "formation_date": "2016-09-30"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_012653",
+      "formation_date": "2016-12-31"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_012653",
+      "formation_date": "2017-03-31"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_012653",
+      "formation_date": "2017-06-30"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_021008",
+      "formation_date": "2019-06-30"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_021008",
+      "formation_date": "2019-09-30"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_021008",
+      "formation_date": "2019-12-31"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_021008",
+      "formation_date": "2020-03-31"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_021008",
+      "formation_date": "2020-06-30"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_021237",
+      "formation_date": "2014-12-31"
+     },
+     "column": "beta_ff3_hml",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_021237",
+      "formation_date": "2018-09-30"
+     },
+     "column": "beta_ff3_hml",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_022187",
+      "formation_date": "2015-03-31"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_022187",
+      "formation_date": "2015-06-30"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_022187",
+      "formation_date": "2015-09-30"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_022187",
+      "formation_date": "2015-12-31"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_022187",
+      "formation_date": "2016-03-31"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_022187",
+      "formation_date": "2016-06-30"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_022187",
+      "formation_date": "2016-09-30"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_022187",
+      "formation_date": "2016-12-31"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_022187",
+      "formation_date": "2017-03-31"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_022187",
+      "formation_date": "2017-06-30"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_022187",
+      "formation_date": "2017-06-30"
+     },
+     "column": "ret_capm_3m",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_022187",
+      "formation_date": "2017-09-30"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_022187",
+      "formation_date": "2017-12-31"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_022187",
+      "formation_date": "2018-03-31"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_022187",
+      "formation_date": "2018-06-30"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_022187",
+      "formation_date": "2018-09-30"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_022187",
+      "formation_date": "2018-12-31"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_022187",
+      "formation_date": "2019-03-31"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_022187",
+      "formation_date": "2019-06-30"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_022187",
+      "formation_date": "2019-09-30"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    },
+    {
+     "key": {
+      "company_id": "BR_CVM_022187",
+      "formation_date": "2019-12-31"
+     },
+     "column": "beta_months_excluded",
+     "reason": "Janela corrigida ou suspensa na v17 dentro dos 61 meses do sinal: o beta exclui esses meses (beta_months_excluded sai de 0) e o momento passa a usar o preço corrigido; a variação relativa é alta porque os valores são próximos de zero"
+    }
+   ]
+  },
+  {
+   "name": "regra",
+   "source": {
+    "kind": "long",
+    "path": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\formacao_v17_20261030\\trava\\causas\\regra_painel.csv",
+    "key": [
+     "company_id",
+     "formation_date"
+    ],
+    "column_field": "coluna"
+   },
+   "max_relative_change": 1.0,
+   "exceptions": []
+  }
+ ],
+ "row_causes": [
+  {
+   "name": "linhas_novas",
+   "direction": "nova",
+   "source": {
+    "path": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\formacao_v17_20261030\\trava\\causas\\linhas_novas.csv"
+   }
+  },
+  {
+   "name": "linhas_retiradas",
+   "direction": "retirada",
+   "source": {
+    "path": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\formacao_v17_20261030\\trava\\causas\\linhas_retiradas.csv"
+   }
+  }
+ ],
+ "winsorization": null,
+ "history": null,
+ "dictionary": null,
+ "scenarios": null
+}

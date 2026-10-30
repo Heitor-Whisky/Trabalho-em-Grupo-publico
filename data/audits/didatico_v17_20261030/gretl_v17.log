@@ -1,0 +1,346 @@
+gretl versão 2026b
+Copyright Ramu Ramanathan, Allin Cottrell e Riccardo "Jack" Lucchetti
+Este software é livre e TOTALMENTE SEM GARANTIA
+Sessão atual: 2026-10-30 16:21
+? run abrir_no_gretl.inp
+ C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo\data\exports\mestrado_didatico_v17_20261030\abrir_no_gretl.inp
+# Executar a partir da pasta desta entrega (base v17). Não estima regressão.
+# Ao terminar, a amostra ativa é a principal: formações desde 2012-03-31. Para voltar à base completa, com as 6 linhas de 2011: smpl full.
+# Fatores do NEFIN até 2026-09-08: os retornos ajustados por CAPM e FF3 ficam NA com saída depois dessa data.
+# Filtros prontos de cenário em restricoes_gretl.inp; nomes e definições das colunas em dicionario.csv (gretl_name).
+? open "base_gretl.csv" --quiet
+Lido o arquivo de dados C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo\data\exports\mestrado_didatico_v17_20261030\base_gretl.csv
+? scalar input_rows = $nobs
+O escalar input_rows foi gerado = 11768
+# Calendário civil. calendario_gretl.csv traz uma linha vazia (só firm_id e time_id) para cada trimestre do calendário de formação sem observação (8047).
+# Com ela, setobs cria o período: defasagens e diferenças respeitam a distância civil, e a posição fica NA, nunca zero.
+? append "calendario_gretl.csv"
+interpretando C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo\data\exports\mestrado_didatico_v17_20261030\calendario_gretl.csv...
+usando o delimitador ','
+   maior linha: 16 caracteres
+   primeiro campo: 'firm_id'
+   número de colunas = 2
+   número de variáveis: 2
+   número de linhas não-vazias: 2
+procurando nomes de variáveis...
+   linha: firm_id,time_id
+procurando rótulos de linhas e dados…
+tratando estes como sendo dados sem data
+
+Dados acrescentados com sucesso
+Lista das 216 variáveis:
+  0) const                          
+  1) firm_id                        
+  2) time_id                        
+  3) company_id                     
+  4) cvm_code                       
+  5) company_name                   
+  6) sector                         
+  7) formation_date                 
+  8) ref_date                       
+  9) filing_date                    
+ 10) signal_period                  
+ 11) ref_year                       
+ 12) formation_year                 
+ 13) split                          
+ 14) ticker                         
+ 15) yahoo_symbol                   
+ 16) entry_date                     
+ 17) target_date                    
+ 18) exit_date                      
+ 19) horizon_months                 
+ 20) return_raw                     
+ 21) ret3m_pct                      
+ 22) ret3m_w                        
+ 23) roa_pct                        
+ 24) roa_w                          
+ 25) eq_assets_pct                  
+ 26) eq_assets_w                    
+ 27) ln_assets                      
+ 28) cfo_assets_pct                 
+ 29) cfo_assets_w                   
+ 30) growth_pct                     
+ 31) growth_w                       
+ 32) debt_assets_pct                
+ 33) debt_assets_w                  
+ 34) cash_assets_pct                
+ 35) cash_assets_w                  
+ 36) turnover                       
+ 37) turnover_w                     
+ 38) complete_basic                 
+ 39) complete_expanded              
+ 40) complete_optional              
+ 41) net_income_total_ttm           
+ 42) equity_total                   
+ 43) financial_debt                 
+ 44) cash                           
+ 45) cfo_ttm                        
+ 46) revenue_ttm                    
+ 47) assets                         
+ 48) assets_average                 
+ 49) price_in                       
+ 50) price_out                      
+ 51) presence                       
+ 52) statement_age                  
+ 53) scope_inherited                
+ 54) known_at_signal                
+ 55) available_from                 
+ 56) endpoints_traded               
+ 57) extreme_flag                   
+ 58) growth_known                   
+ 59) cfo_known                      
+ 60) debt_known                     
+ 61) cash_known                     
+ 62) turnover_known                 
+ 63) macro_sector                   
+ 64) share_class                    
+ 65) ibov3m_pct                     
+ 66) exc3m_pct                      
+ 67) exc3m_w                        
+ 68) ibov_available                 
+ 69) ret3m_w25                      
+ 70) roa_w25                        
+ 71) eq_assets_w25                  
+ 72) cfo_assets_w25                 
+ 73) growth_w25                     
+ 74) debt_assets_w25                
+ 75) cash_assets_w25                
+ 76) turnover_w25                   
+ 77) exc3m_w25                      
+ 78) ret3m_vol_pct                  
+ 79) ret3m_vol_w                    
+ 80) ret3m_vol_w25                  
+ 81) vol_share_class                
+ 82) vol_differs                    
+ 83) beyond_horizon                 
+ 84) price_source                   
+ 85) cdi3m_pct                      
+ 86) exccdi3m_pct                   
+ 87) exccdi3m_w                     
+ 88) exccdi3m_w25                   
+ 89) ret3m_orig                     
+ 90) ret3m_corr                     
+ 91) ret3m_corr_type                
+ 92) ret3m_source                   
+ 93) ln_me                          
+ 94) bm                             
+ 95) bm_w                           
+ 96) mom_pct                        
+ 97) mom_w                          
+ 98) beta_capm                      
+ 99) beta_w                         
+100) ret_capm_pct                   
+101) ret_capm_w                     
+102) ret_ff3_pct                    
+103) ret_ff3_w                      
+104) complete_market                
+105) market_value                   
+106) beta_months                    
+107) factor_status                  
+108) new_v12                        
+109) deferred_tax_rev               
+110) endpoint_no_trade_b3           
+111) right_floor_1pp                
+112) v12_escopo_operando            
+113) v12_mills                      
+114) v12_controladores              
+115) v12_tolerancia                 
+116) v12_rota_fiscal                
+117) v12_escala                     
+118) v12_cemig                      
+119) v12_camil                      
+120) v12_datacao_e2                 
+121) ifrs16_transition              
+122) matur_pred                     
+123) signal_adjusted                
+124) cap_after_doc                  
+125) prior_eligible                 
+126) beta_months_b3                 
+127) beta_months_excl               
+128) cap_econ_rights                
+129) cap_fixed                      
+130) cap_restricted                 
+131) event_no_alert                 
+132) raw_price_lt_1                 
+133) entry_b3_trade                 
+134) exit_b3_trade                  
+135) beta_months_pred               
+136) liq_fallback                   
+137) short_listing                  
+138) prior_assets_indiv             
+139) restricted_ctx                 
+140) cap_unit                       
+141) cap_unit_alupar                
+142) cap_qtd_doc                    
+143) ano_2011                       
+144) rev_conhecida                  
+145) new_v16                        
+146) equity_controlling             
+147) equity_noncontrolling          
+148) ln_bm                          
+149) ln_bm_w                        
+150) bm_pl_total                    
+151) bm_pl_total_w                  
+152) complete_market_prev           
+153) mv_reference                   
+154) ret_known_date                 
+155) prev_window_known              
+156) formation_trading_day          
+157) return_cross_check             
+158) restituicao_capital_na_janela  
+159) provento_repetido_na_janela    
+160) ret_alt_prov_rep_pct           
+161) marca_x_sem_fator_na_janela    
+162) situacao_especial_na_janela    
+163) dias_situacao_especial         
+164) bdi58_na_janela                
+165) janela_reorganizacao_gol       
+166) subscricao_banda_maior_1pp     
+167) window_alert                   
+168) recovered                      
+169) janela_apos_cancel             
+170) comp_break_growth              
+171) comp_break_level               
+172) comp_break                     
+173) growth_months                  
+174) growth_comp_months             
+175) growth_irregular               
+176) growth_base_assets             
+177) growth_small_base              
+178) revenue_zero                   
+179) same_statement                 
+180) escopo_eq_b3                   
+181) entry_roll                     
+182) exit_roll                      
+183) n_firm_main                    
+184) n_firm_common                  
+185) new_v11                        
+186) new_v11_2                      
+187) price_lt_1                     
+188) low_volume                     
+189) neg_equity                     
+190) asset_jump                     
+191) late_filing                    
+192) neg_revenue                    
+193) first_missing                  
+194) macro_fca                      
+195) roa_pct_ok                     
+196) eq_assets_pct_ok               
+197) cfo_assets_pct_ok              
+198) growth_pct_ok                  
+199) debt_assets_pct_ok             
+200) cash_assets_pct_ok             
+201) turnover_ok                    
+202) bm_ok                          
+203) ln_bm_ok                       
+204) bm_pl_total_ok                 
+205) mom_pct_ok                     
+206) beta_capm_ok                   
+207) individual_presumido           
+208) individual_documentado         
+209) ttm_trimestres_aceitos         
+210) continuidade_sem_ponte         
+211) cfo_ponte_substituida          
+212) cfo_ponte_na                   
+213) ttm_rotas_divergentes          
+214) capitalizacao_v17_corrigida    
+215) sucessao_v17                   
+
+? setobs firm_id time_id --panel-vars
+Intervalo completo dos dados: 1:01 - 352:61 (n = 21472)
+
+# Conferência do calendário e dos conjuntos, na base inteira.
+? scalar cal_periods = $pd
+O escalar cal_periods foi gerado = 61
+? scalar cal_units = $nobs / $pd
+O escalar cal_units foi gerado = 352
+? series cal_t = $obsminor
+A série cal_t (ID 216) foi gerada
+? scalar cal_misaligned = sum(!missing(time_id) && (time_id - 8045 + 1 != \
+  cal_t))
+O escalar cal_misaligned foi gerado = 0
+? series cal_lag_time = time_id(-1)
+A série cal_lag_time (ID 217) foi gerada
+? scalar cal_step_not_one = sum(!missing(time_id) && !missing(cal_lag_time) && \
+  (time_id - cal_lag_time != 1))
+O escalar cal_step_not_one foi gerado = 0
+? series cal_lag_roa = roa_w(-1)
+A série cal_lag_roa (ID 218) foi gerada
+? series cal_diff_roa = diff(roa_w)
+A série cal_diff_roa (ID 219) foi gerada
+? scalar cal_lag_pairs = sum(!missing(roa_w) && !missing(cal_lag_roa))
+O escalar cal_lag_pairs foi gerado = 11215
+? scalar cal_diff_pairs = sum(!missing(cal_diff_roa))
+O escalar cal_diff_pairs foi gerado = 11215
+? scalar cal_values_in_empty = sum(missing(time_id) && !missing(roa_w))
+O escalar cal_values_in_empty foi gerado = 0
+? scalar basic_rows = sum(complete_basic)
+O escalar basic_rows foi gerado = 11768
+? scalar common_rows = sum(complete_expanded)
+O escalar common_rows foi gerado = 11519
+? scalar market_rows = sum(complete_market)
+O escalar market_rows foi gerado = 9518
+? scalar market_prev_rows = sum(complete_market_prev)
+O escalar market_prev_rows foi gerado = 9520
+? scalar year_2011_rows = sum(ano_2011)
+O escalar year_2011_rows foi gerado = 6
+V17_INPUT_ROWS=11768
+V17_BASIC_ROWS=11768
+V17_COMMON_ROWS=11519
+V17_MARKET_ROWS=9518
+V17_MARKET_PREV_ROWS=9520
+V17_PERIODS=61
+V17_UNITS=352
+V17_MISALIGNED=0
+V17_STEP_NOT_ONE=0
+V17_LAG_PAIRS=11215
+V17_DIFF_PAIRS=11215
+V17_VALUES_IN_EMPTY=0
+V17_YEAR_2011_ROWS=6
+# Escala do valor de mercado: variação de ln_me entre trimestres civis vizinhos além do retorno da janela entre eles, acima de ln 30.
+? series mv_resid = ln_me - ln_me(-1) - log(1 + ret3m_pct(-1) / 100)
+A série mv_resid (ID 220) foi gerada
+? scalar mv_jumps = sum(!missing(mv_resid) && abs(mv_resid) > log(30))
+O escalar mv_jumps foi gerado = 1
+V17_MV_JUMPS=1
+# Regressoras de mercado da especificação principal e marcas da v17; nenhuma marca exclui linha.
+? scalar ln_bm_rows = sum(!missing(ln_bm_w))
+O escalar ln_bm_rows foi gerado = 10703
+? scalar mark_0_rows = sum(cfo_ponte_substituida)
+O escalar mark_0_rows foi gerado = 32
+? scalar mark_1_rows = sum(cfo_ponte_na)
+O escalar mark_1_rows foi gerado = 12
+? scalar mark_2_rows = sum(ttm_rotas_divergentes)
+O escalar mark_2_rows foi gerado = 450
+? scalar mark_3_rows = sum(capitalizacao_v17_corrigida)
+O escalar mark_3_rows foi gerado = 77
+? scalar mark_4_rows = sum(sucessao_v17)
+O escalar mark_4_rows foi gerado = 69
+? scalar mark_5_rows = sum(cap_fixed)
+O escalar mark_5_rows foi gerado = 18
+V17_LN_BM_ROWS=10703
+V17_CFO_PONTE_SUBSTITUIDA_ROWS=32
+V17_CFO_PONTE_NA_ROWS=12
+V17_TTM_ROTAS_DIVERGENTES_ROWS=450
+V17_CAPITALIZACAO_V17_CORRIGIDA_ROWS=77
+V17_SUCESSAO_V17_ROWS=69
+V17_CAP_FIXED_ROWS=18
+# Amostra principal: desde 2012-03-31, em períodos do painel. Fica ativa para o que vier depois deste script.
+? smpl 4 61 --time
+Conjunto de dados completo: 21472 observações
+Amostra atual: 1:01 - 352:58 (n = 20416)
+
+? scalar main_rows = sum(!missing(ret3m_pct))
+O escalar main_rows foi gerado = 11762
+? scalar main_2011 = sum(ano_2011)
+O escalar main_2011 foi gerado = 0
+? scalar main_common = sum(complete_expanded)
+O escalar main_common foi gerado = 11513
+? scalar main_market = sum(complete_market)
+O escalar main_market foi gerado = 9518
+V17_MAIN_ROWS=11762
+V17_MAIN_2011_ROWS=0
+V17_MAIN_COMMON_ROWS=11513
+V17_MAIN_MARKET_ROWS=9518
+Feito
+pad_panel_dataset: n*T = 352*61 = 21472 but dset->n = 11769

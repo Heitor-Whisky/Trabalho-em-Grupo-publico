@@ -1,0 +1,121 @@
+{
+ "base_principal.parquet": {
+  "linhas": {
+   "v16_2": 11762,
+   "v17": 11768
+  },
+  "companhias": {
+   "v16_2": 352,
+   "v17": 352
+  },
+  "linhas_novas": {
+   "com_causa": 10
+  },
+  "linhas_retiradas": 4,
+  "fora_das_causas": {},
+  "conjuntos": {
+   "complete_basico": {
+    "v16_2": 11762,
+    "v17": 11768
+   },
+   "complete_ampliado": {
+    "v16_2": 11500,
+    "v17": 11519
+   },
+   "complete_opcional": {
+    "v16_2": 11490,
+    "v17": 11501
+   },
+   "complete_mercado": {
+    "v16_2": 9510,
+    "v17": 9518
+   }
+  }
+ },
+ "trava_mestra": {
+  "execucao": "20261030T162156_649a289d",
+  "tudo_ok": true,
+  "causas_sem_celula": [
+   "escopo_b3",
+   "formacao_demonstracao",
+   "variavel_nova"
+  ],
+  "checagens": {
+   "esquema": "ok",
+   "linhas": "ok",
+   "celulas": "ok",
+   "recalculo_winsor": "ok",
+   "limites": "ok",
+   "recalculo_historico": "ok",
+   "dicionario": "ok",
+   "cenarios": "ok"
+  },
+  "fontes_das_causas": {
+   "pit_v17": {
+    "diferencas_v17_v16_2_pit.csv": "3f2b23d933b8fb559f6662f104cc99ede87e4d01181cff640c45465541829005"
+   },
+   "valor_documentado": {
+    "correcoes_valor_v17.csv": "3c34fb66f929757ad62cb5e06db23039f2318c7acf806aedb12304b2b994bca8"
+   },
+   "valor_na": {
+    "correcoes_valor_v17.csv": "3c34fb66f929757ad62cb5e06db23039f2318c7acf806aedb12304b2b994bca8"
+   },
+   "formacao_capitalizacao": {
+    "trava_mestra_celulas.csv": "77ebc3b6a9f4944d0002c8a7f97f2062294483455f47595fd3b04bcad4d3cd58"
+   },
+   "formacao_sucessao": {
+    "trava_mestra_celulas.csv": "77ebc3b6a9f4944d0002c8a7f97f2062294483455f47595fd3b04bcad4d3cd58"
+   },
+   "formacao_retorno": {
+    "trava_mestra_celulas.csv": "77ebc3b6a9f4944d0002c8a7f97f2062294483455f47595fd3b04bcad4d3cd58"
+   },
+   "formacao_regra": {
+    "trava_mestra_celulas.csv": "77ebc3b6a9f4944d0002c8a7f97f2062294483455f47595fd3b04bcad4d3cd58"
+   },
+   "formacao_contabil": {
+    "trava_mestra_celulas.csv": "77ebc3b6a9f4944d0002c8a7f97f2062294483455f47595fd3b04bcad4d3cd58"
+   },
+   "formacao_demonstracao": {
+    "trava_mestra_celulas.csv": "77ebc3b6a9f4944d0002c8a7f97f2062294483455f47595fd3b04bcad4d3cd58"
+   },
+   "formacao_retornos": {
+    "trava_mestra_celulas.csv": "327cf2cf3f1ae3f959f0fe90f552eb1ec7108f1656985bfb63262850527aa9fa"
+   },
+   "pl_controladores": {
+    "pl_controladores.csv": "4e8f2de22b27c1f9157fe47a97edf091a8c65b11d2ec375bce14aab1e20c4881"
+   },
+   "linhagem_v17": {
+    "metadados_v16_2.parquet": "a10de156c9dc68fb45855edae7d67a3b15243b9abdaf97dc3f0f00add1701a62",
+    "metadados_v17.parquet": "01e7ca7d1b77b0eff2f13e4103f5dcbc2e6eba0906c072d2fb261e203fc79d01"
+   },
+   "escopo_b3": {
+    "equivalencia_escopo_b3.csv": "063a086bb016e49947db6e59cfb964eb18958d7f9925e21965ea3c911f09d8fa"
+   },
+   "marcas_v17": {
+    "marcas_v16_2.csv": "e1540cf78c1db9903d2316c2736c545ad9542085cf0a96f2cc979233dbf00332",
+    "marcas_v17.csv": "3d1f24ebe00fa89e4a75fdefec93e1be47f0d236ee6017571683dfc8f2fd4cbe"
+   },
+   "alertas_v17": {
+    "alertas_comparabilidade_v16.csv": "48ef773186e5ae4ad9c630de1a2d9aee4b484a3a38a9c8073d67e24f430a16ee",
+    "alertas_comparabilidade_v17.csv": "65a5fc01e7235047fbdb34768df13d7959281160df9a6e5011ef1208cc503293"
+   },
+   "crescimento_periodo": {
+    "crescimento_periodo.csv": "434348ba5ebb88f64fd93bc253a31602b2621365891da8be2e2e310b336133b8"
+   },
+   "variavel_nova": {
+    "variavel_nova.csv": "59d40bb4436a1b80cfd57a5aaf663a0b336626c18d6db84ec90d459eb7b6b706"
+   }
+  }
+ },
+ "gretl": {
+  "linhas": {
+   "base": 11768,
+   "gretl": 11768
+  },
+  "colunas_conferidas": 153,
+  "diferentes_da_base": {},
+  "ok": true
+ },
+ "tudo_ok": true,
+ "code_sha256": "b635ce00902b5120552ec958e52da26adc3586f2ce85a983dd8d320d93bda8b6"
+}

@@ -1,0 +1,56 @@
+{
+ "niveis": {
+  "1": 32,
+  "2": 12,
+  "3": 23
+ },
+ "tolerancia_pp": 1.5,
+ "correcoes_v16": 11,
+ "correcoes_v17": 101,
+ "por_acao": {
+  "documented_value": 64,
+  "na": 37
+ },
+ "por_variavel": {
+  "asset_turnover_ttm": 5,
+  "cfo_assets_ttm": 47,
+  "cfo_ttm": 47,
+  "revenue_ttm": 2
+ },
+ "colunas_derivadas": {
+  "corrigidas": [
+   "cfo_ttm",
+   "cfo_assets_ttm"
+  ],
+  "sem_correcao_e_sem_leitura_na_base": [
+   "fcf_ttm",
+   "fcf",
+   "cfo_ttm_yoy",
+   "cfo_ttm_yoy_panel",
+   "cfo_ttm_yoy_single_basis",
+   "cfo_ttm_prior_year_at_current_cutoff"
+  ]
+ },
+ "nivel_por_ampliado_mercado": {
+  "3": {
+   "ampliado": 20,
+   "mercado": 13
+  },
+  "1": {
+   "ampliado": 32,
+   "mercado": 22
+  },
+  "2": {
+   "ampliado": 10,
+   "mercado": 6
+  }
+ },
+ "origens": {
+  "data/audits/didatico_v16_20261028/correcoes_valor_v16.csv": "bea814df6b0d2e8bf2fc4a3fd1b978a6f1a632a82c17dca90e44de6104c7a914",
+  "data/audits/v17_20261030/curadoria/fco/decisoes.csv": "903efa75ad1c1060efe4709f87a65416a3e1c847de2f85cc5e776744b0b26fb7",
+  "data/audits/v17_20261030/curadoria/fco/medicao_substituicao.csv": "52bb596b66fdbe543ae9adbf484eba664fa79293103bafc2e929c523f828840b",
+  "data/audits/v17_20261030/curadoria/fco/receita_negativa.csv": "89212a2db23e28b2e1086814481b8059c13610a9208aeec8a5867ae7d586b05c"
+ },
+ "code_sha256": "bf862a9cde33a6ec9a47f4eb5bbd006bbe284f872fb4e1ed7c31c1a923a3bdd7",
+ "conferidas_no_painel_v17": 47
+}

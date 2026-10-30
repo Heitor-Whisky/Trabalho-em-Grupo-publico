@@ -1,0 +1,15 @@
+company_id,formation_date,direcao,causa,situacao,rotulo_a,rotulo_b,execucao
+BR_CVM_005258,2012-06-30,nova,formacao_nova,com_causa,v16.2,v17,20261030T162156_649a289d
+BR_CVM_005258,2012-09-30,nova,formacao_nova,com_causa,v16.2,v17,20261030T162156_649a289d
+BR_CVM_005258,2012-12-31,nova,formacao_nova,com_causa,v16.2,v17,20261030T162156_649a289d
+BR_CVM_024252,2018-03-31,nova,formacao_nova,com_causa,v16.2,v17,20261030T162156_649a289d
+BR_CVM_024929,2020-12-31,nova,formacao_nova,com_causa,v16.2,v17,20261030T162156_649a289d
+BR_CVM_024929,2021-03-31,nova,formacao_nova,com_causa,v16.2,v17,20261030T162156_649a289d
+BR_CVM_025640,2021-06-30,nova,formacao_nova,com_causa,v16.2,v17,20261030T162156_649a289d
+BR_CVM_025690,2022-06-30,nova,formacao_nova,com_causa,v16.2,v17,20261030T162156_649a289d
+BR_CVM_026620,2022-03-31,nova,formacao_nova,com_causa,v16.2,v17,20261030T162156_649a289d
+BR_CVM_026620,2022-06-30,nova,formacao_nova,com_causa,v16.2,v17,20261030T162156_649a289d
+BR_CVM_012653,2013-09-30,retirada,formacao_retirada,com_causa,v16.2,v17,20261030T162156_649a289d
+BR_CVM_021008,2018-12-31,retirada,formacao_retirada,com_causa,v16.2,v17,20261030T162156_649a289d
+BR_CVM_021237,2014-03-31,retirada,formacao_retirada,com_causa,v16.2,v17,20261030T162156_649a289d
+BR_CVM_022187,2014-09-30,retirada,formacao_retirada,com_causa,v16.2,v17,20261030T162156_649a289d

@@ -233,6 +233,16 @@ def test_t3_changed_winsor_passes_only_with_the_recalculation(d):
     assert dict(zip(*cells(d.root).select("coluna", "causa").to_dict(as_series=False).values())) == {"roa_pct": "contabil", "roa_pct_winsor": "limites_recalculados"}
 
 
+def test_a_cause_with_an_empty_column_list_admits_nothing_and_keeps_the_lock_running(d):
+    d.config["causes"].append({"name": "sem_colunas", "max_relative_change": 0.5,
+                               "source": {"kind": "keys", "path": d.source("sem_colunas.csv", [{"company_id": "A", "formation_date": D2}]),
+                                          "key": ["company_id", "formation_date"], "columns": []}})
+    d.cell("roa_pct", 2.5)
+    d.cell("roa_pct_winsor", 2.5)
+    d.cause()
+    assert d.run()["tudo_ok"] and "sem_colunas" not in cells(d.root)["causa"].to_list()
+
+
 def test_t3_tampered_winsor_fails_even_with_a_cause_for_the_source(d):
     d.cell("roa_pct", 2.5)
     d.cell("roa_pct_winsor", 2.6)

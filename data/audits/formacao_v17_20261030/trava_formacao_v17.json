@@ -1,0 +1,608 @@
+{
+ "entradas": {
+  "painel_a": "1f2480e31e4d1b0e9a73dfc4b67c3bfb034c0f29d41c944eb4e87e637ce22712",
+  "painel_b": "f4f52596e16e5a60459f624708a1ab6a194e3c156caa7c915c6e4e7316dfc3d0"
+ },
+ "tabelas": {
+  "painel_formacao": {
+   "tudo_ok": true,
+   "execucao": "20261030T160908_b3efce32",
+   "causas_sem_celula": [
+    "demonstracao_diferente"
+   ],
+   "checagens": {
+    "esquema": {
+     "situacao": "ok",
+     "colunas_novas": [
+      "equity_noncontrolling",
+      "equity_noncontrolling_prior_year_at_current_cutoff",
+      "equity_noncontrolling_average",
+      "equity_controlling",
+      "equity_controlling_prior_year_at_current_cutoff",
+      "equity_controlling_average",
+      "equity_noncontrolling_gate",
+      "equity_noncontrolling_gate_prior_year_at_current_cutoff",
+      "equity_noncontrolling_gate_average",
+      "benchmark_filled_3m",
+      "return_to_last_trade_3m",
+      "last_trade_date_3m",
+      "mom_12_1_compound",
+      "mom_compound_mark",
+      "market_value_reference"
+     ],
+     "colunas_retiradas": [],
+     "ordem_igual": true,
+     "tipos_alterados": {},
+     "tipos_declarados": {}
+    },
+    "linhas": {
+     "situacao": "ok",
+     "novas": 0,
+     "retiradas": 0,
+     "sem_causa": 0,
+     "chaves_declaradas_sem_linha": 0
+    },
+    "celulas": {
+     "situacao": "ok",
+     "total": 89757,
+     "por_tipo": {
+      "comum": 89757
+     },
+     "por_situacao": {
+      "com_causa": 89757
+     },
+     "por_mudanca": {
+      "na_valor": 3509,
+      "valor_na": 758,
+      "valor_valor": 85490
+     }
+    },
+    "recalculo_winsor": {
+     "situacao": "dispensada"
+    },
+    "limites": {
+     "situacao": "dispensada"
+    },
+    "recalculo_historico": {
+     "situacao": "dispensada"
+    },
+    "dicionario": {
+     "situacao": "dispensada"
+    },
+    "cenarios": {
+     "situacao": "dispensada"
+    }
+   },
+   "por_causa": {
+    "capitalizacao": {
+     "celulas": 77,
+     "valor_valor": 77
+    },
+    "contabil": {
+     "celulas": 84689,
+     "na_valor": 940,
+     "valor_na": 702,
+     "valor_valor": 83047
+    },
+    "regra": {
+     "celulas": 2573,
+     "na_valor": 1963,
+     "valor_valor": 610
+    },
+    "retorno_janela": {
+     "celulas": 122,
+     "na_valor": 46,
+     "valor_na": 33,
+     "valor_valor": 43
+    },
+    "retorno_sinais": {
+     "celulas": 965,
+     "na_valor": 24,
+     "valor_na": 23,
+     "valor_valor": 918
+    },
+    "sucessao": {
+     "celulas": 1331,
+     "na_valor": 536,
+     "valor_valor": 795
+    }
+   },
+   "exemplos_sem_causa": []
+  },
+  "demonstracoes_anteriores": {
+   "tudo_ok": true,
+   "execucao": "20261030T160918_2cde2eaa",
+   "causas_sem_celula": [
+    "demonstracao_diferente",
+    "retorno_janela",
+    "retorno_sinais",
+    "sucessao"
+   ],
+   "checagens": {
+    "esquema": {
+     "situacao": "ok",
+     "colunas_novas": [
+      "equity_noncontrolling",
+      "equity_noncontrolling_prior_year_at_current_cutoff",
+      "equity_noncontrolling_average",
+      "equity_controlling",
+      "equity_controlling_prior_year_at_current_cutoff",
+      "equity_controlling_average",
+      "equity_noncontrolling_gate",
+      "equity_noncontrolling_gate_prior_year_at_current_cutoff",
+      "equity_noncontrolling_gate_average"
+     ],
+     "colunas_retiradas": [],
+     "ordem_igual": true,
+     "tipos_alterados": {},
+     "tipos_declarados": {}
+    },
+    "linhas": {
+     "situacao": "ok",
+     "novas": 0,
+     "retiradas": 0,
+     "sem_causa": 0,
+     "chaves_declaradas_sem_linha": 0
+    },
+    "celulas": {
+     "situacao": "ok",
+     "total": 80885,
+     "por_tipo": {
+      "comum": 80885
+     },
+     "por_situacao": {
+      "com_causa": 80885
+     },
+     "por_mudanca": {
+      "na_valor": 901,
+      "valor_na": 558,
+      "valor_valor": 79426
+     }
+    },
+    "recalculo_winsor": {
+     "situacao": "dispensada"
+    },
+    "limites": {
+     "situacao": "dispensada"
+    },
+    "recalculo_historico": {
+     "situacao": "dispensada"
+    },
+    "dicionario": {
+     "situacao": "dispensada"
+    },
+    "cenarios": {
+     "situacao": "dispensada"
+    }
+   },
+   "por_causa": {
+    "contabil": {
+     "celulas": 80885,
+     "na_valor": 901,
+     "valor_na": 558,
+     "valor_valor": 79426
+    }
+   },
+   "exemplos_sem_causa": []
+  },
+  "retornos_formacao": {
+   "tudo_ok": true,
+   "execucao": "20261030T160922_95188854",
+   "causas_sem_celula": [
+    "retorno_sinais"
+   ],
+   "checagens": {
+    "esquema": {
+     "situacao": "ok",
+     "colunas_novas": [
+      "benchmark_filled",
+      "return_to_last_trade",
+      "last_trade_date"
+     ],
+     "colunas_retiradas": [],
+     "ordem_igual": true,
+     "tipos_alterados": {},
+     "tipos_declarados": {}
+    },
+    "linhas": {
+     "situacao": "ok",
+     "novas": 0,
+     "retiradas": 0,
+     "sem_causa": 0,
+     "chaves_declaradas_sem_linha": 0
+    },
+    "celulas": {
+     "situacao": "ok",
+     "total": 3422,
+     "por_tipo": {
+      "comum": 3422
+     },
+     "por_situacao": {
+      "com_causa": 3422
+     },
+     "por_mudanca": {
+      "na_valor": 1786,
+      "valor_na": 15,
+      "valor_valor": 1621
+     }
+    },
+    "recalculo_winsor": {
+     "situacao": "dispensada"
+    },
+    "limites": {
+     "situacao": "dispensada"
+    },
+    "recalculo_historico": {
+     "situacao": "dispensada"
+    },
+    "dicionario": {
+     "situacao": "dispensada"
+    },
+    "cenarios": {
+     "situacao": "dispensada"
+    }
+   },
+   "por_causa": {
+    "regra": {
+     "celulas": 2200,
+     "na_valor": 1591,
+     "valor_valor": 609
+    },
+    "retorno_janela": {
+     "celulas": 92,
+     "na_valor": 45,
+     "valor_na": 15,
+     "valor_valor": 32
+    },
+    "retorno_proveniencia": {
+     "celulas": 940,
+     "valor_valor": 940
+    },
+    "sucessao": {
+     "celulas": 190,
+     "na_valor": 150,
+     "valor_valor": 40
+    }
+   },
+   "exemplos_sem_causa": []
+  },
+  "selecao_instrumentos": {
+   "tudo_ok": true,
+   "execucao": "20261030T160922_9a87991c",
+   "causas_sem_celula": [
+    "contabil",
+    "demonstracao_diferente",
+    "retorno_sinais"
+   ],
+   "checagens": {
+    "esquema": {
+     "situacao": "ok",
+     "colunas_novas": [],
+     "colunas_retiradas": [],
+     "ordem_igual": true,
+     "tipos_alterados": {},
+     "tipos_declarados": {}
+    },
+    "linhas": {
+     "situacao": "ok",
+     "novas": 0,
+     "retiradas": 0,
+     "sem_causa": 0,
+     "chaves_declaradas_sem_linha": 0
+    },
+    "celulas": {
+     "situacao": "ok",
+     "total": 87,
+     "por_tipo": {
+      "comum": 87
+     },
+     "por_situacao": {
+      "com_causa": 87
+     },
+     "por_mudanca": {
+      "na_valor": 32,
+      "valor_valor": 55
+     }
+    },
+    "recalculo_winsor": {
+     "situacao": "dispensada"
+    },
+    "limites": {
+     "situacao": "dispensada"
+    },
+    "recalculo_historico": {
+     "situacao": "dispensada"
+    },
+    "dicionario": {
+     "situacao": "dispensada"
+    },
+    "cenarios": {
+     "situacao": "dispensada"
+    }
+   },
+   "por_causa": {
+    "retorno_janela": {
+     "celulas": 5,
+     "valor_valor": 5
+    },
+    "sucessao": {
+     "celulas": 82,
+     "na_valor": 32,
+     "valor_valor": 50
+    }
+   },
+   "exemplos_sem_causa": []
+  },
+  "correcoes_retorno": {
+   "tudo_ok": true,
+   "execucao": "20261030T160925_a6f3980f",
+   "causas_sem_celula": [
+    "retorno_janela",
+    "retorno_sinais",
+    "sucessao"
+   ],
+   "checagens": {
+    "esquema": {
+     "situacao": "ok",
+     "colunas_novas": [],
+     "colunas_retiradas": [],
+     "ordem_igual": true,
+     "tipos_alterados": {},
+     "tipos_declarados": {}
+    },
+    "linhas": {
+     "situacao": "ok",
+     "novas": 7,
+     "retiradas": 0,
+     "sem_causa": 0,
+     "chaves_declaradas_sem_linha": 0
+    },
+    "celulas": {
+     "situacao": "ok",
+     "total": 0,
+     "por_tipo": {},
+     "por_situacao": {},
+     "por_mudanca": {}
+    },
+    "recalculo_winsor": {
+     "situacao": "dispensada"
+    },
+    "limites": {
+     "situacao": "dispensada"
+    },
+    "recalculo_historico": {
+     "situacao": "dispensada"
+    },
+    "dicionario": {
+     "situacao": "dispensada"
+    },
+    "cenarios": {
+     "situacao": "dispensada"
+    }
+   },
+   "por_causa": {},
+   "exemplos_sem_causa": []
+  },
+  "limiar_3pp": {
+   "tudo_ok": true,
+   "execucao": "20261030T160925_244008f0",
+   "causas_sem_celula": [
+    "demonstracao_diferente"
+   ],
+   "checagens": {
+    "esquema": {
+     "situacao": "ok",
+     "colunas_novas": [
+      "equity_noncontrolling",
+      "equity_noncontrolling_prior_year_at_current_cutoff",
+      "equity_noncontrolling_average",
+      "equity_controlling",
+      "equity_controlling_prior_year_at_current_cutoff",
+      "equity_controlling_average",
+      "equity_noncontrolling_gate",
+      "equity_noncontrolling_gate_prior_year_at_current_cutoff",
+      "equity_noncontrolling_gate_average",
+      "benchmark_filled_3m",
+      "return_to_last_trade_3m",
+      "last_trade_date_3m",
+      "mom_12_1_compound",
+      "mom_compound_mark",
+      "market_value_reference"
+     ],
+     "colunas_retiradas": [],
+     "ordem_igual": true,
+     "tipos_alterados": {},
+     "tipos_declarados": {}
+    },
+    "linhas": {
+     "situacao": "ok",
+     "novas": 0,
+     "retiradas": 0,
+     "sem_causa": 0,
+     "chaves_declaradas_sem_linha": 0
+    },
+    "celulas": {
+     "situacao": "ok",
+     "total": 89742,
+     "por_tipo": {
+      "comum": 89742
+     },
+     "por_situacao": {
+      "com_causa": 89742
+     },
+     "por_mudanca": {
+      "na_valor": 3509,
+      "valor_na": 758,
+      "valor_valor": 85475
+     }
+    },
+    "recalculo_winsor": {
+     "situacao": "dispensada"
+    },
+    "limites": {
+     "situacao": "dispensada"
+    },
+    "recalculo_historico": {
+     "situacao": "dispensada"
+    },
+    "dicionario": {
+     "situacao": "dispensada"
+    },
+    "cenarios": {
+     "situacao": "dispensada"
+    }
+   },
+   "por_causa": {
+    "capitalizacao": {
+     "celulas": 77,
+     "valor_valor": 77
+    },
+    "contabil": {
+     "celulas": 84689,
+     "na_valor": 940,
+     "valor_na": 702,
+     "valor_valor": 83047
+    },
+    "regra": {
+     "celulas": 2573,
+     "na_valor": 1963,
+     "valor_valor": 610
+    },
+    "retorno_janela": {
+     "celulas": 122,
+     "na_valor": 46,
+     "valor_na": 33,
+     "valor_valor": 43
+    },
+    "retorno_sinais": {
+     "celulas": 950,
+     "na_valor": 24,
+     "valor_na": 23,
+     "valor_valor": 903
+    },
+    "sucessao": {
+     "celulas": 1331,
+     "na_valor": 536,
+     "valor_valor": 795
+    }
+   },
+   "exemplos_sem_causa": []
+  },
+  "limiar_10pp": {
+   "tudo_ok": true,
+   "execucao": "20261030T160931_aca3ac4e",
+   "causas_sem_celula": [
+    "demonstracao_diferente"
+   ],
+   "checagens": {
+    "esquema": {
+     "situacao": "ok",
+     "colunas_novas": [
+      "equity_noncontrolling",
+      "equity_noncontrolling_prior_year_at_current_cutoff",
+      "equity_noncontrolling_average",
+      "equity_controlling",
+      "equity_controlling_prior_year_at_current_cutoff",
+      "equity_controlling_average",
+      "equity_noncontrolling_gate",
+      "equity_noncontrolling_gate_prior_year_at_current_cutoff",
+      "equity_noncontrolling_gate_average",
+      "benchmark_filled_3m",
+      "return_to_last_trade_3m",
+      "last_trade_date_3m",
+      "mom_12_1_compound",
+      "mom_compound_mark",
+      "market_value_reference"
+     ],
+     "colunas_retiradas": [],
+     "ordem_igual": true,
+     "tipos_alterados": {},
+     "tipos_declarados": {}
+    },
+    "linhas": {
+     "situacao": "ok",
+     "novas": 0,
+     "retiradas": 0,
+     "sem_causa": 0,
+     "chaves_declaradas_sem_linha": 0
+    },
+    "celulas": {
+     "situacao": "ok",
+     "total": 89795,
+     "por_tipo": {
+      "comum": 89795
+     },
+     "por_situacao": {
+      "com_causa": 89795
+     },
+     "por_mudanca": {
+      "na_valor": 3511,
+      "valor_na": 758,
+      "valor_valor": 85526
+     }
+    },
+    "recalculo_winsor": {
+     "situacao": "dispensada"
+    },
+    "limites": {
+     "situacao": "dispensada"
+    },
+    "recalculo_historico": {
+     "situacao": "dispensada"
+    },
+    "dicionario": {
+     "situacao": "dispensada"
+    },
+    "cenarios": {
+     "situacao": "dispensada"
+    }
+   },
+   "por_causa": {
+    "capitalizacao": {
+     "celulas": 77,
+     "valor_valor": 77
+    },
+    "contabil": {
+     "celulas": 84689,
+     "na_valor": 940,
+     "valor_na": 702,
+     "valor_valor": 83047
+    },
+    "regra": {
+     "celulas": 2573,
+     "na_valor": 1963,
+     "valor_valor": 610
+    },
+    "retorno_janela": {
+     "celulas": 122,
+     "na_valor": 46,
+     "valor_na": 33,
+     "valor_valor": 43
+    },
+    "retorno_sinais": {
+     "celulas": 1003,
+     "na_valor": 26,
+     "valor_na": 23,
+     "valor_valor": 954
+    },
+    "sucessao": {
+     "celulas": 1331,
+     "na_valor": 536,
+     "valor_valor": 795
+    }
+   },
+   "exemplos_sem_causa": []
+  }
+ },
+ "calendario.parquet": {
+  "igual": true,
+  "ok": true
+ },
+ "candidatos_liquidez.parquet": {
+  "colunas_novas": [],
+  "igual_fora_dos_sucessores": true,
+  "ok": true
+ },
+ "tudo_ok": true,
+ "code_sha256": "5354c9780c6620701ca38beca725b806643ab12fa56fcda3d79508f730aeb065"
+}

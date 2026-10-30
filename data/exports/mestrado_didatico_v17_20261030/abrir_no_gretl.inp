@@ -1,0 +1,55 @@
+# Executar a partir da pasta desta entrega (base v17). Não estima regressão.
+# Ao terminar, a amostra ativa é a principal: formações desde 2012-03-31. Para voltar à base completa, com as 6 linhas de 2011: smpl full.
+# Fatores do NEFIN até 2026-09-08: os retornos ajustados por CAPM e FF3 ficam NA com saída depois dessa data.
+# Filtros prontos de cenário em restricoes_gretl.inp; nomes e definições das colunas em dicionario.csv (gretl_name).
+open "base_gretl.csv" --quiet
+scalar input_rows = $nobs
+# Calendário civil. calendario_gretl.csv traz uma linha vazia (só firm_id e time_id) para cada trimestre do calendário de formação sem observação (8047).
+# Com ela, setobs cria o período: defasagens e diferenças respeitam a distância civil, e a posição fica NA, nunca zero.
+append "calendario_gretl.csv"
+setobs firm_id time_id --panel-vars
+# Conferência do calendário e dos conjuntos, na base inteira.
+scalar cal_periods = $pd
+scalar cal_units = $nobs / $pd
+series cal_t = $obsminor
+scalar cal_misaligned = sum(!missing(time_id) && (time_id - 8045 + 1 != cal_t))
+series cal_lag_time = time_id(-1)
+scalar cal_step_not_one = sum(!missing(time_id) && !missing(cal_lag_time) && (time_id - cal_lag_time != 1))
+series cal_lag_roa = roa_w(-1)
+series cal_diff_roa = diff(roa_w)
+scalar cal_lag_pairs = sum(!missing(roa_w) && !missing(cal_lag_roa))
+scalar cal_diff_pairs = sum(!missing(cal_diff_roa))
+scalar cal_values_in_empty = sum(missing(time_id) && !missing(roa_w))
+scalar basic_rows = sum(complete_basic)
+scalar common_rows = sum(complete_expanded)
+scalar market_rows = sum(complete_market)
+scalar market_prev_rows = sum(complete_market_prev)
+scalar year_2011_rows = sum(ano_2011)
+printf "V17_INPUT_ROWS=%.0f\nV17_BASIC_ROWS=%.0f\nV17_COMMON_ROWS=%.0f\nV17_MARKET_ROWS=%.0f\nV17_MARKET_PREV_ROWS=%.0f\nV17_PERIODS=%.0f\nV17_UNITS=%.0f\n", input_rows, basic_rows, common_rows, market_rows, market_prev_rows, cal_periods, cal_units
+printf "V17_MISALIGNED=%.0f\nV17_STEP_NOT_ONE=%.0f\nV17_LAG_PAIRS=%.0f\nV17_DIFF_PAIRS=%.0f\nV17_VALUES_IN_EMPTY=%.0f\nV17_YEAR_2011_ROWS=%.0f\n", cal_misaligned, cal_step_not_one, cal_lag_pairs, cal_diff_pairs, cal_values_in_empty, year_2011_rows
+# Escala do valor de mercado: variação de ln_me entre trimestres civis vizinhos além do retorno da janela entre eles, acima de ln 30.
+series mv_resid = ln_me - ln_me(-1) - log(1 + ret3m_pct(-1) / 100)
+scalar mv_jumps = sum(!missing(mv_resid) && abs(mv_resid) > log(30))
+printf "V17_MV_JUMPS=%.0f\n", mv_jumps
+# Regressoras de mercado da especificação principal e marcas da v17; nenhuma marca exclui linha.
+scalar ln_bm_rows = sum(!missing(ln_bm_w))
+scalar mark_0_rows = sum(cfo_ponte_substituida)
+scalar mark_1_rows = sum(cfo_ponte_na)
+scalar mark_2_rows = sum(ttm_rotas_divergentes)
+scalar mark_3_rows = sum(capitalizacao_v17_corrigida)
+scalar mark_4_rows = sum(sucessao_v17)
+scalar mark_5_rows = sum(cap_fixed)
+printf "V17_LN_BM_ROWS=%.0f\n", ln_bm_rows
+printf "V17_CFO_PONTE_SUBSTITUIDA_ROWS=%.0f\n", mark_0_rows
+printf "V17_CFO_PONTE_NA_ROWS=%.0f\n", mark_1_rows
+printf "V17_TTM_ROTAS_DIVERGENTES_ROWS=%.0f\n", mark_2_rows
+printf "V17_CAPITALIZACAO_V17_CORRIGIDA_ROWS=%.0f\n", mark_3_rows
+printf "V17_SUCESSAO_V17_ROWS=%.0f\n", mark_4_rows
+printf "V17_CAP_FIXED_ROWS=%.0f\n", mark_5_rows
+# Amostra principal: desde 2012-03-31, em períodos do painel. Fica ativa para o que vier depois deste script.
+smpl 4 61 --time
+scalar main_rows = sum(!missing(ret3m_pct))
+scalar main_2011 = sum(ano_2011)
+scalar main_common = sum(complete_expanded)
+scalar main_market = sum(complete_market)
+printf "V17_MAIN_ROWS=%.0f\nV17_MAIN_2011_ROWS=%.0f\nV17_MAIN_COMMON_ROWS=%.0f\nV17_MAIN_MARKET_ROWS=%.0f\n", main_rows, main_2011, main_common, main_market

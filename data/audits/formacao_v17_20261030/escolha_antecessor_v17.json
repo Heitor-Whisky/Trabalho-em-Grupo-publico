@@ -1,0 +1,145 @@
+{
+ "correcoes_retorno": {
+  "v12_1": 330,
+  "novas": 7,
+  "v17": 337,
+  "por_tipo": {
+   "b3_series": 116,
+   "documental": 101,
+   "opa_cash_exit": 13,
+   "succession_documental": 6,
+   "succession_documental_rights": 1,
+   "suspend": 100
+  },
+  "novas_por_tipo": {
+   "documental": 2,
+   "suspend": 5
+  }
+ },
+ "sucessoes_liquidez": {
+  "v12_1": 11,
+  "novas": 5,
+  "v17": 16,
+  "pares": [
+   [
+    "TIMS3.SA",
+    "TIMP3.B3",
+    "BR_CVM_017639"
+   ],
+   [
+    "AESB3.B3",
+    "TIET11.B3",
+    "BR_CVM_018970"
+   ],
+   [
+    "SRNA3.B3",
+    "OMGE3.B3",
+    "BR_CVM_023426"
+   ],
+   [
+    "AURE3.SA",
+    "CESP6.B3",
+    "BR_CVM_002577"
+   ],
+   [
+    "SMLS3.B3",
+    "SMLE3.B3",
+    "BR_CVM_023140"
+   ]
+  ],
+  "inicio_da_liquidez": {
+   "AESB3.B3": "2016-01-04",
+   "AURE3.SA": "2011-01-03",
+   "SMLS3.B3": "2013-04-29",
+   "SRNA3.B3": "2017-07-31",
+   "TIMS3.SA": "2011-01-03"
+  },
+  "escolha": {
+   "AESB3": {
+    "escolhido": "TIET11.B3",
+    "ultimo_pregao": "2021-03-26",
+    "janelas": {
+     "63": {
+      "desde": "2020-12-21",
+      "media_diaria": {
+       "TIET3.B3": 695627.5873015873,
+       "TIET4.B3": 1704456.0158730159,
+       "TIET11.B3": 25512141.126984127
+      }
+     },
+     "126": {
+      "desde": "2020-09-21",
+      "media_diaria": {
+       "TIET3.B3": 739515.7301587302,
+       "TIET4.B3": 2118373.777777778,
+       "TIET11.B3": 25049332.896825396
+      }
+     },
+     "252": {
+      "desde": "2020-03-20",
+      "media_diaria": {
+       "TIET3.B3": 802547.380952381,
+       "TIET4.B3": 2595053.551587302,
+       "TIET11.B3": 28142644.11904762
+      }
+     }
+    }
+   },
+   "AURE3": {
+    "escolhido": "CESP6.B3",
+    "ultimo_pregao": "2022-03-25",
+    "janelas": {
+     "63": {
+      "desde": "2021-12-23",
+      "media_diaria": {
+       "CESP3.B3": 124129.60317460318,
+       "CESP5.B3": 7724.222222222223,
+       "CESP6.B3": 54364370.06349207
+      }
+     },
+     "126": {
+      "desde": "2021-09-22",
+      "media_diaria": {
+       "CESP3.B3": 197586.35714285713,
+       "CESP5.B3": 3988.6984126984125,
+       "CESP6.B3": 58159538.84920635
+      }
+     },
+     "252": {
+      "desde": "2021-03-23",
+      "media_diaria": {
+       "CESP3.B3": 222855.35714285713,
+       "CESP5.B3": 13263.57142857143,
+       "CESP6.B3": 53778611.86111111
+      }
+     }
+    }
+   }
+  },
+  "efeito_contra_tiet3_cesp3": {
+   "AESB3": {
+    "linhas_na_base": 7,
+    "dif_beta_mediana_abs": 0.08179161336692076,
+    "dif_beta_max_abs": 0.09576787359066674,
+    "dif_beta_media": -0.08410534948700399
+   },
+   "AURE3": {
+    "linhas_na_base": 16,
+    "dif_beta_mediana_abs": 0.04731554747083844,
+    "dif_beta_max_abs": 0.09589271622723927,
+    "dif_beta_media": 0.030620244279593638
+   }
+  }
+ },
+ "origens": {
+  "data/audits/formacao_v12_1_20261017/correcoes_retorno_v12_1.parquet": "d276628ccb29b3a64d1e508435b35bdb5d39b76ffaf6f7c82262c5fa1154b4a5",
+  "data/audits/v17_20261030/curadoria/retornos/correcoes_propostas.csv": "acdae256100f63f85bbdb3b90ecd6074c841f502c83cd20f61c4c6582a135b8e",
+  "data/audits/formacao_v12_1_20261017/sucessoes_liquidez_v12_1.csv": "2e851cadaa9b3505edf8f3b2daa88be4de5a4251ff22d7c80ce54360b73e1a15",
+  "data/audits/v17_20261030/curadoria/sucessoes/linhas_previstas_fase4.json": "762bd09da4f951d8c4e056c12de32a871e6e926760b393128442f84860b70f6a",
+  "data/audits/formacao_v16_20261028/volumes_liquidez_v16.parquet": "27c012c3653b6ed68f3669fd173761fccde273865c197ad3df58fcae1556b4ab",
+  "data/audits/formacao_v16_20261028/candidatos_v16.csv": "90f53a98b1cc0a5a5e872e6f5b49f30d453f1dffa886db53a05fba856731092a",
+  "data/audits/formacao_v16_20261028/series_b3_formacao_v16.parquet": "9c691f2af042e03750f94ee0ff6b1bb42d3225cd05b55ec0a1f2cada0a4e14eb",
+  "data/audits/v17_20261030/curadoria/sucessoes/simulacao_por_linha.csv": "2063d219bc8e3e755aca23122f09b179a44e263e2b01f2dd40f1a5432bea3b34"
+ },
+ "code_sha256": "2c4fa876a6c67d04d0c585333b4da9e9ec4b5998f226ed839da2cb75b32c8658"
+}

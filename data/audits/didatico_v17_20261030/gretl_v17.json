@@ -1,0 +1,137 @@
+{
+  "retorno_gretl": 0,
+  "erros_no_log": [],
+  "trimestres_vazios": [
+    8047
+  ],
+  "linha_do_calendario_firm_id": 701,
+  "fim_dos_fatores": "2026-09-08",
+  "conferencia": {
+    "V17_INPUT_ROWS": {
+      "gretl": 11768.0,
+      "base": 11768,
+      "igual": true
+    },
+    "V17_BASIC_ROWS": {
+      "gretl": 11768.0,
+      "base": 11768,
+      "igual": true
+    },
+    "V17_COMMON_ROWS": {
+      "gretl": 11519.0,
+      "base": 11519,
+      "igual": true
+    },
+    "V17_MARKET_ROWS": {
+      "gretl": 9518.0,
+      "base": 9518,
+      "igual": true
+    },
+    "V17_MARKET_PREV_ROWS": {
+      "gretl": 9520.0,
+      "base": 9520,
+      "igual": true
+    },
+    "V17_PERIODS": {
+      "gretl": 61.0,
+      "base": 61,
+      "igual": true
+    },
+    "V17_UNITS": {
+      "gretl": 352.0,
+      "base": 352,
+      "igual": true
+    },
+    "V17_MISALIGNED": {
+      "gretl": 0.0,
+      "base": 0,
+      "igual": true
+    },
+    "V17_STEP_NOT_ONE": {
+      "gretl": 0.0,
+      "base": 0,
+      "igual": true
+    },
+    "V17_LAG_PAIRS": {
+      "gretl": 11215.0,
+      "base": 11215,
+      "igual": true
+    },
+    "V17_DIFF_PAIRS": {
+      "gretl": 11215.0,
+      "base": 11215,
+      "igual": true
+    },
+    "V17_VALUES_IN_EMPTY": {
+      "gretl": 0.0,
+      "base": 0,
+      "igual": true
+    },
+    "V17_YEAR_2011_ROWS": {
+      "gretl": 6.0,
+      "base": 6,
+      "igual": true
+    },
+    "V17_MV_JUMPS": {
+      "gretl": 1.0,
+      "base": 1,
+      "igual": true
+    },
+    "V17_LN_BM_ROWS": {
+      "gretl": 10703.0,
+      "base": 10703,
+      "igual": true
+    },
+    "V17_MAIN_ROWS": {
+      "gretl": 11762.0,
+      "base": 11762,
+      "igual": true
+    },
+    "V17_MAIN_2011_ROWS": {
+      "gretl": 0.0,
+      "base": 0,
+      "igual": true
+    },
+    "V17_MAIN_COMMON_ROWS": {
+      "gretl": 11513.0,
+      "base": 11513,
+      "igual": true
+    },
+    "V17_MAIN_MARKET_ROWS": {
+      "gretl": 9518.0,
+      "base": 9518,
+      "igual": true
+    },
+    "V17_CFO_PONTE_SUBSTITUIDA_ROWS": {
+      "gretl": 32.0,
+      "base": 32,
+      "igual": true
+    },
+    "V17_CFO_PONTE_NA_ROWS": {
+      "gretl": 12.0,
+      "base": 12,
+      "igual": true
+    },
+    "V17_TTM_ROTAS_DIVERGENTES_ROWS": {
+      "gretl": 450.0,
+      "base": 450,
+      "igual": true
+    },
+    "V17_CAPITALIZACAO_V17_CORRIGIDA_ROWS": {
+      "gretl": 77.0,
+      "base": 77,
+      "igual": true
+    },
+    "V17_SUCESSAO_V17_ROWS": {
+      "gretl": 69.0,
+      "base": 69,
+      "igual": true
+    },
+    "V17_CAP_FIXED_ROWS": {
+      "gretl": 18.0,
+      "base": 18,
+      "igual": true
+    }
+  },
+  "tudo_igual": true
+}
