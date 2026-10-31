@@ -1,24 +1,50 @@
-"""Which delivered panel a query reads. A release pins every file, so a study that says release="v17" keeps its numbers whatever comes later.
+"""Which delivered panel a query reads, and the date rule every query shares. A release pins every file, so a study that says release="v17" keeps its numbers whatever comes later.
 
 v17 is the academic anchor and its files never change. ``latest`` is the live release of data/live/catalogo_live.json (written by the on-demand update) and falls back to the anchor
 while there is none. MARKETDATA_ROOT points the reader at another copy of the project.
 """
 import json
 import os
+import re
 from dataclasses import dataclass
+from datetime import date, datetime
 from pathlib import Path
-from typing import Optional
+from typing import Optional, Union
 
 ANCHOR = "v17"
 LIVE_CATALOG = Path("data/live/catalogo_live.json")
 ANCHORS = {ANCHOR: {"panel": "data/exports/v17_20261030/painel_fundamentos.parquet", "dictionary": "data/exports/v17_20261030/dicionario.parquet",
-                    "companies": "data/exports/v17_20261030/empresas_v17.parquet", "availability": "data/exports/v17_20261030/disponibilidade_temporal.parquet",
-                    "lineage": "data/audits/v17_20261030/pit/reintegrado/analytical_long.parquet", "instruments": "data/audits/formacao_v16_20261028/candidatos_v16.csv",
-                    "ticker_windows": "data/research/round19/janelas_ticker_v16.csv", "successions": "data/audits/formacao_v17_20261030/sucessoes_liquidez_v17.csv"}}
+                    "companies": "data/exports/v17_20261030/empresas_v17.parquet", "columns": "data/audits/instrumento_20261031/colunas_v17.csv",
+                    "knowledge": "data/audits/instrumento_20261031/conhecimento_celulas_v17.parquet", "restated_knowledge": "data/exports/v17_20261030/pit_vs_reapresentado.parquet",
+                    "lineage": "data/audits/v17_20261030/pit/reintegrado/analytical_long.parquet", "lineage_restated": "data/audits/v17_20261030/restated/reintegrado/analytical_long.parquet",
+                    "instruments": "data/audits/formacao_v16_20261028/candidatos_v16.csv", "ticker_windows": "data/research/round19/janelas_ticker_v16.csv",
+                    "successions": "data/audits/formacao_v17_20261030/sucessoes_liquidez_v17.csv"}}
+ISO_DAY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
 class ReleaseError(ValueError):
     """The release does not exist or a file it pins is missing."""
+
+
+class QueryError(ValueError):
+    """The query cannot be answered as asked."""
+
+
+def iso_day(value: Union[str, date, None], label: str = "data") -> Optional[str]:
+    """YYYY-MM-DD, or an error. Dates are compared as text, so a date in any other form would silently open the as_of filter."""
+    if value is None:
+        return None
+    if isinstance(value, datetime):
+        return value.date().isoformat()
+    if isinstance(value, date):
+        return value.isoformat()
+    if isinstance(value, str) and ISO_DAY.match(value):
+        try:
+            date.fromisoformat(value)
+            return value
+        except ValueError:
+            pass
+    raise QueryError(f"{label} inválida: {value!r}; use AAAA-MM-DD")
 
 
 def project_root() -> Path:

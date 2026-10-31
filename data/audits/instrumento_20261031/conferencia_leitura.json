@@ -1,10 +1,41 @@
 {
  "datas": 62,
- "colunas_numericas": 228,
- "celulas_conferidas": 4396449,
+ "colunas_numericas": 227,
+ "celulas_conferidas": 4377260,
  "diferencas": 0,
  "exemplos": [],
- "linhas_com_informacao_futura": 0,
+ "oraculo": {
+  "celulas_com_as_of": 59550,
+  "datas": [
+   "2012-06-30",
+   "2014-12-31",
+   "2016-06-30",
+   "2018-12-31",
+   "2019-11-12",
+   "2020-06-30",
+   "2021-05-12",
+   "2022-12-31",
+   "2024-06-30",
+   "2026-03-31"
+  ],
+  "variaveis": 18,
+  "vazamentos": []
+ },
+ "controle_negativo": {
+  "datas_que_reprovaram": 10,
+  "celulas": 57445,
+  "exemplo": {
+   "data": "2012-06-30",
+   "celulas": 6629,
+   "exemplo": [
+    "BR_CVM_000094",
+    "2026-06-30",
+    "revenue_ttm",
+    "2026-08-14",
+    "2026-08-14"
+   ]
+  }
+ },
  "ticker_em_2026_06_30": {
   "com_ticker": 260,
   "companhias": 290
@@ -31,7 +62,7 @@
   "net_debt_ebitda": {
    "linhas": 168,
    "iguais": 168,
-   "so_derivado": 33,
+   "so_derivado": 0,
    "so_painel": 0
   },
   "roa_ttm": {

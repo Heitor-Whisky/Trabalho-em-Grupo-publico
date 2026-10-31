@@ -28,10 +28,16 @@ python -m marketdata consulta dicionario divida liquida ebitda
 
 ## Regras que evitam erro
 
-- **Empresa:** aceita ticker, código CVM, CNPJ, nome ou `company_id`. Um ticker que mudou de dono exige data: `RUMO3` e `AMBV3` sem data dão erro de ambiguidade, de propósito. Não use a coluna `ticker` do painel, que está vazia em 7.653 linhas.
-- **`as_of`:** devolve só o que era conhecido na data, sem look-ahead. Colunas reapresentadas, de base única ou de retorno futuro são recusadas com `as_of`. A v17 guarda uma versão de cada célula: `as_of` esconde o que ainda não se sabia, mas não traz de volta um valor depois revisado.
-- **Valor vazio:** `value` devolve `None` com o motivo em `gap`. Um valor antigo não é apresentado como atual; para aceitá-lo, use `allow_stale=True` e leia `reference_date`.
+- **Empresa:** aceita ticker, código CVM, CNPJ, nome inteiro ou `company_id`. Um ticker que mudou de dono exige data: `RUMO3` e `AMBV3` sem data dão erro de ambiguidade, de propósito. Não use a coluna `ticker` do painel, que está vazia em 7.653 linhas e nem é uma variável aqui.
+- **Datas:** só `AAAA-MM-DD`, `date` ou `datetime`. Qualquer outra forma é erro, porque datas são comparadas como texto e abririam o filtro em silêncio.
+- **`as_of`:** devolve só o que era conhecido na data. A guarda é uma lista de permitidos: passam células contábeis, rótulos do demonstrativo e colunas de mercado. Reapresentado, base única, retornos futuros, ICPC 09, lacunas e qualquer coluna não classificada são recusados (`colunas_v17.csv`). A v17 guarda uma versão de cada célula: `as_of` esconde o que ainda não se sabia, mas não traz de volta um valor depois revisado.
+- **Valor vazio:** `value` devolve `None` com o motivo em `gap`, inclusive `nao_conhecido_na_data`. Um valor antigo não é apresentado como atual; para aceitá-lo, use `allow_stale=True` e leia `reference_date`. `value`, `cross_section` e `company_sheet` leem o mesmo demonstrativo.
 - **Corte:** sem `max_age_days`, entra o último demonstrativo de cada companhia, mesmo de quem parou de reportar há anos.
+- **Rota:** `route` diz como a célula foi obtida. `continuity_hypothesis` assume continuidade entre documentos sem ponte e às vezes dá valor sem sentido: a AES Elpa tem receita TTM de −5,68 bilhões em 2017-06-30, com reapresentado zero. Para pesquisa, confira a rota em valores extremos.
+- **Instrumento:** colunas de mercado foram medidas em uma classe, que pode não ser a que você pediu: `value("PETR3", "mean_daily_volume")` traz a liquidez da PETR4. `provider_symbol` diz qual. A coluna de mercado vale a partir de `selection_knowledge_date`, porque algumas janelas terminam anos depois do demonstrativo.
+- **Nome e setor:** `current_name` e `current_sector` são de hoje, sem data. Não filtre um corte antigo por eles: uma companhia aparece como massa falida em 2012, e `sector` ignora mudanças de atividade. `company_sheet` com `as_of` omite a situação e limita os tickers à data.
+- **Reapresentado:** `basis="restated"` traz a data e os documentos da reapresentação. Onde a v17 não os registra, `known_from` vem vazio, e não com a data do primeiro divulgado.
+- **Restrições:** `search_dictionary` mostra `restriction_note`. Leia antes de usar: 116 variáveis têm aviso de "não usar" ou "usar só como sensibilidade".
 - **Pesquisa:** fixe o release. `Fundamentals("v17")` nunca muda; `Fundamentals("latest")` acompanha a atualização.
 
 ## Indicador sem rodada
@@ -44,10 +50,17 @@ f.define("divida_sobre_ebit", "net_debt_identified / pos(ebit_ttm)", "Dívida l�
 f.cross_section(["divida_sobre_ebit"], reference="2023-12-31")
 ```
 
-Só aritmética passa: colunas, números, `+ - * /`, parênteses e `pos(x)`, que anula valor não positivo. Use `pos` em denominador de múltiplo: dívida sobre EBITDA negativo não tem sentido, e o painel deixa essas células nulas. O indicador é conhecido na data do operando mais recente, lacuna se propaga, e primeiro divulgado não se mistura com reapresentado. O catálogo permanente fica em `marketdata/fundamentals/derived.py`, e mudar uma definição publicada exige subir a versão.
+Só aritmética passa: colunas, números, `+ - * /`, parênteses e `pos(x)`, que anula valor não positivo. Use `pos` em denominador de múltiplo: dívida sobre EBITDA negativo não tem sentido, e o painel deixa essas células nulas. Só colunas numéricas da mesma base entram: primeiro divulgado, reapresentado e base única nunca se misturam, e colunas de mercado ficam de fora. O indicador é conhecido na data do operando mais recente, e lacuna se propaga. O catálogo permanente fica em `marketdata/fundamentals/derived.py`, e mudar uma definição publicada exige subir a versão.
 
 ## Garantia
 
-`data/audits/instrumento_20261031/conferir_leitura.py` compara a leitura com o painel v17: 4.396.449 células, nenhuma diferença, e nenhuma linha com informação futura nas datas testadas. Razões recalculadas batem com as colunas do painel em todas as células com valor nos dois lados.
+`data/audits/instrumento_20261031/conferir_leitura.py`, rodado de novo a cada mudança da leitura:
+
+- **Fidelidade:** 4.377.260 células contra o painel v17, nenhuma diferença.
+- **Look-ahead:** 59.550 células devolvidas com `as_of`, em 10 datas e 18 variáveis, conferidas contra a data de entrega dos documentos de cada célula, um oráculo que a leitura não usa. Nenhum vazamento.
+- **Controle negativo:** com a guarda desligada, a mesma conferência reprova em 57.445 células. Sem isso, o zero acima não provaria nada, e a primeira versão desta conferência era assim: testava o filtro contra ele mesmo.
+- **Razões:** recalculadas, batem com as colunas do painel em todas as células com valor nos dois lados.
+
+O alcance é esse: o oráculo cobre `cross_section` nessas datas e variáveis, não todas as colunas. O dicionário diz que `cutoff` e `selection_knowledge_date` são iguais a `knowledge_date`, o que é falso em 687 linhas; ele fica como está porque é selado.
 
 `marketdata.MarketData` continua servindo cotações da geração local, mas não serve para fundamentos: lê uma geração antiga, de 2020 a 2023.

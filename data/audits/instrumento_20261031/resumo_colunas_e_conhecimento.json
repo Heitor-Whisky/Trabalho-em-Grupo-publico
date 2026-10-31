@@ -1,0 +1,29 @@
+{
+ "colunas": {
+  "base_unica": 12,
+  "chave": 8,
+  "contabil": 159,
+  "diagnostico": 66,
+  "futuro": 52,
+  "icpc09": 4,
+  "mercado": 29,
+  "reapresentado": 41,
+  "rotulo": 36
+ },
+ "celulas_com_valor": 2244958,
+ "celulas_conhecidas_depois": 1888,
+ "variaveis_afetadas": 121,
+ "companhias_afetadas": 58,
+ "documentos_sem_data": 0,
+ "na_tabela_de_disponibilidade": 1862,
+ "fora_dela": 26,
+ "fora_dela_por_variavel": {
+  "equity_noncontrolling_gate_prior_year_at_current_cutoff": 8,
+  "equity_controlling_prior_year_at_current_cutoff": 7,
+  "equity_noncontrolling_gate_average": 3,
+  "equity_controlling_average": 3,
+  "equity_noncontrolling_gate": 2,
+  "equity_controlling": 2,
+  "dda_dfc_candidate_ttm": 1
+ }
+}

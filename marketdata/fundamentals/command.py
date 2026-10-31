@@ -6,16 +6,23 @@
     python -m marketdata consulta ficha WEGE3
     python -m marketdata consulta origem PETR4 2023-12-31 revenue_ttm
     python -m marketdata consulta dicionario divida liquida ebitda
+
+A flag that does not apply to the kind of query is an error: ignoring it would answer another question.
 """
 import json
+import sys
 from dataclasses import asdict
 from pathlib import Path
 
 import polars as pl
 
-from marketdata.fundamentals.reader import Fundamentals
+from marketdata.fundamentals.reader import Fundamentals, text_lists
+from marketdata.fundamentals.release import QueryError
 
 KINDS = ("valor", "serie", "corte", "ficha", "origem", "dicionario")
+ALLOWED = {"valor": {"as_of", "referencia"}, "serie": {"as_of", "inicio", "fim", "saida"}, "corte": {"as_of", "referencia", "max_idade", "saida"}, "ficha": {"as_of", "saida"}, "origem": {"saida"}, "dicionario": {"saida"}}
+TERMS = {"valor": (2, 2, "empresa e variável"), "serie": (2, None, "empresa e variáveis"), "corte": (1, None, "variáveis"), "ficha": (1, 1, "empresa"), "origem": (3, 3, "empresa, referência e variável"), "dicionario": (1, None, "palavras")}
+FLAGS = {"as_of": "--as-of", "referencia": "--referencia", "inicio": "--inicio", "fim": "--fim", "max_idade": "--max-idade", "saida": "--saida"}
 
 
 def add_arguments(parser):
@@ -30,17 +37,29 @@ def add_arguments(parser):
     parser.add_argument("--saida", type=Path, help="grava CSV em vez de imprimir")
 
 
+def _check(args) -> None:
+    extra = [flag for name, flag in FLAGS.items() if getattr(args, name) is not None and name not in ALLOWED[args.tipo]]
+    if extra:
+        raise QueryError(f"{', '.join(extra)} não se aplica a consulta {args.tipo}")
+    low, high, what = TERMS[args.tipo]
+    if len(args.termos) < low or (high and len(args.termos) > high):
+        raise QueryError(f"consulta {args.tipo} pede {what}")
+
+
 def _table(frame: pl.DataFrame, output) -> None:
     if output:
         output.parent.mkdir(parents=True, exist_ok=True)
-        frame.write_csv(output)
+        text_lists(frame).write_csv(output)
         print(json.dumps({"linhas": frame.height, "saida": str(output)}, ensure_ascii=False))
         return
-    with pl.Config(tbl_rows=60, tbl_cols=14, tbl_width_chars=170, fmt_str_lengths=44, tbl_formatting="ASCII_MARKDOWN"):
+    with pl.Config(tbl_rows=60, tbl_cols=14, tbl_width_chars=170, fmt_str_lengths=44, tbl_formatting="ASCII_MARKDOWN", fmt_float="full"):
         print(frame)
 
 
 def run(args) -> None:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    _check(args)
     f = Fundamentals(args.release)
     terms = args.termos
     if args.tipo == "valor":

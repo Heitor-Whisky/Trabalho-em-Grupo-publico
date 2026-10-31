@@ -2,8 +2,8 @@
 
 An expression is arithmetic over panel columns, parsed by ast and rebuilt as a polars expression: only names, numbers, + - * / and parentheses pass, never eval. A division by zero gives null.
 pos(x) is x when positive and null otherwise: a multiple over a negative EBITDA means nothing, and the panel leaves those cells null too.
-Rules that keep a derived value honest: it is known from the latest of its operands, an operand hidden by as_of gives null, a gap in an operand propagates, and point-in-time and restated
-operands do not mix.
+Rules that keep a derived value honest: it is known from the latest of its operands, an operand hidden by as_of gives null, a gap in an operand propagates, only numeric columns enter, and the three
+bases never mix: first reported, restated and single-basis (a per-row mixture of the two).
 """
 import ast
 import re
@@ -14,6 +14,9 @@ import polars as pl
 
 OPERATORS = {ast.Add: lambda a, b: a + b, ast.Sub: lambda a, b: a - b, ast.Mult: lambda a, b: a * b}
 NAME = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
+TEXT = re.compile(r"^[A-Za-z0-9_+\-*/(). ]+$")
+MAX_TEXT, MAX_NODES = 300, 60
+BASES = {"contabil": "primeiro divulgado", "reapresentado": "reapresentado", "base_unica": "base única"}
 
 
 class IndicatorError(ValueError):
@@ -39,10 +42,15 @@ class Indicator:
 
 
 def _parse(expression: str) -> ast.AST:
+    if len(expression) > MAX_TEXT or not TEXT.match(expression):
+        raise IndicatorError(f"expressão inválida: só colunas, números, + - * / e parênteses, até {MAX_TEXT} caracteres: {expression[:60]}")
     try:
-        return ast.parse(expression, mode="eval").body
-    except SyntaxError as e:
-        raise IndicatorError(f"expressão inválida: {expression}") from e
+        tree = ast.parse(expression, mode="eval").body
+    except (SyntaxError, ValueError, RecursionError, MemoryError) as e:
+        raise IndicatorError(f"expressão inválida: {expression[:60]}") from e
+    if sum(1 for _ in ast.walk(tree)) > MAX_NODES:
+        raise IndicatorError(f"expressão longa demais: {expression[:60]}")
+    return tree
 
 
 def _build(node: ast.AST) -> pl.Expr:
@@ -64,16 +72,24 @@ def _build(node: ast.AST) -> pl.Expr:
     raise IndicatorError(f"só aritmética com colunas do painel: {ast.dump(node)[:80]}")
 
 
-def validate(indicator: Indicator, columns) -> Indicator:
+def validate(indicator: Indicator, schema, classes: dict) -> Indicator:
+    """The expression parses, and every operand is a numeric panel column on a single basis."""
     indicator.expr()
     operands = indicator.operands
     if not operands:
         raise IndicatorError(f"{indicator.name}: expressão sem coluna")
-    missing = [o for o in operands if o not in columns]
+    missing = [o for o in operands if o not in schema]
     if missing:
         raise IndicatorError(f"{indicator.name}: colunas fora do painel: {missing}")
-    if len({"restated" in o or "single_basis" in o for o in operands}) > 1:
-        raise IndicatorError(f"{indicator.name}: mistura colunas do primeiro divulgado e reapresentadas")
+    text = [o for o in operands if not schema[o].is_numeric()]
+    if text:
+        raise IndicatorError(f"{indicator.name}: colunas não numéricas: {text}")
+    outside = [o for o in operands if classes.get(o) not in BASES]
+    if outside:
+        raise IndicatorError(f"{indicator.name}: colunas que não entram em indicador: {outside}")
+    bases = {classes[o] for o in operands}
+    if len(bases) > 1:
+        raise IndicatorError(f"{indicator.name}: mistura {', '.join(sorted(BASES[b] for b in bases))}")
     return indicator
 
 
@@ -87,6 +103,11 @@ REGISTRY: dict = {}
 
 def register(indicator: Indicator) -> Indicator:
     """Adds to the catalog. A changed definition must raise the version: a published number never changes meaning silently."""
+    if not NAME.match(indicator.name):
+        raise IndicatorError(f"nome inválido: {indicator.name!r}")
+    indicator.expr()
+    if not indicator.operands:
+        raise IndicatorError(f"{indicator.name}: expressão sem coluna")
     known = REGISTRY.get(indicator.name)
     if known and known != indicator and known.version >= indicator.version:
         raise IndicatorError(f"{indicator.name} já existe na versão {known.version}: suba a versão para mudar a definição")

@@ -1,12 +1,12 @@
-"""Gabarito da camada de leitura contra o painel v17: os valores que ela devolve são os do painel, célula a célula.
+"""Gabarito da camada de leitura contra o painel v17. Os valores têm de ser os do painel, e nenhuma resposta com as_of pode conter o que ainda não se sabia.
 
 Executar da raiz: python data/audits/instrumento_20261031/conferir_leitura.py
-1. cross_section por data de referência: todas as colunas numéricas do dicionário, todas as datas de fim de trimestre;
-2. series: 40 companhias sorteadas, com as variáveis do conjunto de ficha;
-3. as_of: nenhuma linha devolvida tem known_from depois da data, em 8 datas;
-4. ticker_at em 2026-06-30: quantas companhias têm ticker;
-5. indicadores derivados recalculam colunas que o painel já tem, em 2023-12-31. Diferença aqui é informativa: o painel pode restringir uma célula que a razão simples calcula.
-Saída: conferencia_leitura.json. Falha com qualquer diferença.
+1. fidelidade: cross_section por data de referência, todas as colunas numéricas, todas as datas de fim de trimestre; series em 40 companhias sorteadas;
+2. look-ahead, por ORÁCULO INDEPENDENTE: para cada célula devolvida, a data de entrega dos documentos que a compõem, lida da linhagem e de documents_v16, e a knowledge_date lida direto do painel. Nada usa
+   known_from nem a tabela de conhecimento que a leitura usa, porque a versão anterior deste teste conferia o filtro contra ele mesmo e não falhava com a guarda desligada;
+3. controle negativo: um leitor com a guarda desligada tem de reprovar. Se ele passar, a conferência não vale, e o script falha;
+4. ticker_at em 2026-06-30; 5. razões recalculadas contra colunas do painel, em 2023-12-31.
+Saída: conferencia_leitura.json. Falha com qualquer diferença, vazamento ou controle negativo que passe.
 """
 import json
 import random
@@ -19,14 +19,53 @@ from marketdata.fundamentals.reader import SHEET
 
 O = Path(__file__).resolve().parent
 SEED = 20261031
-DERIVED = {"ebitda_margin": "ebitda_ttm / revenue_ttm", "ebit_margin_ttm": "ebit_ttm / revenue_ttm", "net_margin_ttm": "net_income_total_ttm / revenue_ttm", "net_debt_ebitda": "net_debt_identified / ebitda_ttm",
+DATES = ["2012-06-30", "2014-12-31", "2016-06-30", "2018-12-31", "2019-11-12", "2020-06-30", "2021-05-12", "2022-12-31", "2024-06-30", "2026-03-31"]
+DERIVED = {"ebitda_margin": "ebitda_ttm / revenue_ttm", "ebit_margin_ttm": "ebit_ttm / revenue_ttm", "net_margin_ttm": "net_income_total_ttm / revenue_ttm", "net_debt_ebitda": "net_debt_identified / pos(ebitda_ttm)",
            "roa_ttm": "net_income_total_ttm / assets_average", "cfo_assets_ttm": "cfo_ttm / assets_average"}
+ORACLE_VARIABLES = [v for v in SHEET if v != "net_debt_ebitda"] + ["equity_controlling", "equity_controlling_average", "equity_noncontrolling_gate", "dda_dfc_candidate_ttm"]
+KEY = ["company_id", "reference_date", "variable"]
+DOCUMENTS = "data/audits/v16_20261028/documents_v16.parquet"
+
+
+def oracle(f):
+    """The latest delivery date of each cell's documents, and its statement date, without the reader's tables."""
+    panel = pl.read_parquet(f.release.path("panel"), columns=["company_id", "reference_date", "knowledge_date"]).with_columns(pl.col("reference_date").str.slice(0, 10), pl.col("knowledge_date").str.slice(0, 10))
+    filed = pl.read_parquet(DOCUMENTS, columns=["document_key", "filing_date"]).with_columns(pl.col("filing_date").str.slice(0, 10))
+    cells = (pl.scan_parquet(f.release.path("lineage")).filter(pl.col("variable").is_in(ORACLE_VARIABLES) & pl.col("value").is_not_null()).select(*KEY, "component_documents")
+             .with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10)).collect())
+    latest = cells.explode("component_documents").rename({"component_documents": "document_key"}).join(filed, on="document_key", how="left").group_by(KEY).agg(pl.col("filing_date").max().alias("documents_filed"))
+    return panel, latest
+
+
+def leaks(f, panel, latest):
+    """Cells returned under as_of whose statement or documents came after the date, over every company, by an oracle the reader does not use."""
+    total, found = 0, []
+    plain = [v for v in ORACLE_VARIABLES if v in f.schema]
+    for date in DATES:
+        cut = f.cross_section(plain, as_of=date).data
+        long = cut.select("company_id", "reference_date", *plain).unpivot(on=plain, index=["company_id", "reference_date"], variable_name="variable", value_name="value").filter(pl.col("value").is_not_null())
+        total += long.height
+        joined = long.join(panel, on=["company_id", "reference_date"], how="left").join(latest, on=KEY, how="left")
+        bad = joined.filter((pl.col("knowledge_date") > date) | (pl.col("documents_filed") > date))
+        if bad.height:
+            found.append({"data": date, "celulas": bad.height, "exemplo": bad.select(*KEY, "knowledge_date", "documents_filed").row(0)})
+    return total, found
+
+
+class Unguarded(Fundamentals):
+    """The reader without its guard, for the negative control: the statement filter still runs, but later cells are not hidden."""
+
+    def _hide_unknown(self, rows, columns, as_of):
+        return rows
+
+    def _panel(self):
+        return super()._panel().with_columns(pl.lit("1900-01-01").alias("knowledge_date"))
 
 
 def main():
     f = Fundamentals()
     panel = pl.read_parquet(f.release.path("panel"))
-    numeric = [c for c, t in panel.schema.items() if t.is_numeric()]
+    numeric = [c for c, t in panel.schema.items() if t.is_numeric() and f.classes.get(c) != "chave"]
     cells, bad = 0, []
     quarters = [d for d in panel["reference_date"].unique().sort().to_list() if d[5:10] in ("03-31", "06-30", "09-30", "12-31")]
     for date in quarters:
@@ -49,12 +88,9 @@ def main():
         cells += got.height
         if not got.equals(want):
             bad.append(("serie", company))
-    dates = ["2012-06-30", "2014-12-31", "2016-06-30", "2018-12-31", "2020-06-30", "2022-12-31", "2024-06-30", "2026-03-31"]
-    late = 0
-    for date in dates:
-        for company in companies[:15]:
-            rows = f.series(company, names, as_of=date).data
-            late += rows.filter(pl.col("known_from") > date).height
+    panel_dates, latest = oracle(f)
+    checked, leaked = leaks(f, panel_dates, latest)
+    _, control = leaks(Unguarded(), panel_dates, latest)
     recomputed = {}
     for name, expression in DERIVED.items():
         got = f.cross_section([expression, name], reference="2023-12-31").data
@@ -63,12 +99,15 @@ def main():
                             "so_derivado": got.filter(pl.col(expression).is_not_null() & pl.col(name).is_null()).height, "so_painel": got.filter(pl.col(expression).is_null() & pl.col(name).is_not_null()).height}
     last = panel.filter(pl.col("reference_date") == "2026-06-30")["company_id"].to_list()
     with_ticker = sum(1 for c in last if f.instruments.ticker_at(c, "2026-06-30"))
-    result = {"datas": len(quarters), "colunas_numericas": len(numeric), "celulas_conferidas": cells, "diferencas": len(bad), "exemplos": bad[:10], "linhas_com_informacao_futura": late,
-              "ticker_em_2026_06_30": {"com_ticker": with_ticker, "companhias": len(last)}, "derivados_contra_o_painel": recomputed, "tudo_ok": not bad and late == 0}
-    (O / "conferencia_leitura.json").write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf8")
-    print(json.dumps(result, ensure_ascii=False))
+    result = {"datas": len(quarters), "colunas_numericas": len(numeric), "celulas_conferidas": cells, "diferencas": len(bad), "exemplos": bad[:10],
+              "oraculo": {"celulas_com_as_of": checked, "datas": DATES, "variaveis": len(ORACLE_VARIABLES), "vazamentos": leaked},
+              "controle_negativo": {"datas_que_reprovaram": len(control), "celulas": sum(x["celulas"] for x in control), "exemplo": control[0] if control else None},
+              "ticker_em_2026_06_30": {"com_ticker": with_ticker, "companhias": len(last)}, "derivados_contra_o_painel": recomputed,
+              "tudo_ok": not bad and not leaked and bool(control)}
+    (O / "conferencia_leitura.json").write_text(json.dumps(result, ensure_ascii=False, indent=1, default=str), encoding="utf8")
+    print(json.dumps(result, ensure_ascii=False, default=str))
     if not result["tudo_ok"]:
-        raise SystemExit("a leitura difere do painel")
+        raise SystemExit("a leitura difere do painel, vazou informação futura, ou o controle negativo não reprovou")
 
 
 if __name__ == "__main__":
