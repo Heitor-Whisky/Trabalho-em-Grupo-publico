@@ -1,0 +1,17 @@
+{
+ "registro": 132411,
+ "por_tema": {
+  "alerta_comparabilidade": 513,
+  "capitalizacao": 77,
+  "correcao_valor": 101,
+  "equivalencia_escopo": 576,
+  "escala": 98519,
+  "escopo": 27891,
+  "retorno": 337,
+  "sucessao": 16,
+  "valor_documental": 4381
+ },
+ "companhias_no_registro": 261,
+ "companhias_fora_do_universo": [],
+ "dossies": 429
+}

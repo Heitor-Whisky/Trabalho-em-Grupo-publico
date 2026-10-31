@@ -31,7 +31,9 @@ O que os dados abertos não dizem sozinhos. Cada item traz o mecanismo, um caso 
 
 ## Escala
 
-**A unidade declarada pode estar errada.** Springer 1T20 e IGB 2011 têm escala declarada errada, e isso aparece como salto perto de 1.000 vezes. A DFP 2010 da IGB não foi corrigida, e o TTM de 2011-03 a 2011-09 mistura escalas no painel.
+**A unidade declarada pode estar errada, sobretudo em documentos antigos.** É a maior intervenção do projeto: 98.519 regras de escala, de um total de 132.411 no registro, mas concentradas em 54 documentos de 20 companhias, porque cada conta de cada documento é uma regra. O caso típico é a escala declarada como UNIDADE quando a própria companhia publica em milhares nos documentos vizinhos. A prova vem do documento: capital social por extenso no relatório, ou a conta 2.03.01 contra a nota. O erro aparece como salto perto de 1.000 vezes.
+
+Springer 1T20 e IGB 2011 têm o mesmo defeito. A DFP 2010 da IGB não foi corrigida, e o TTM de 2011-03 a 2011-09 mistura escalas no painel.
 
 **Quantidade de ações também erra.** Na v15.3 foram 127 meses de 11 companhias com erro de potência de 10. CSN Mineração 03/2026 tem 54,3 bilhões de ações contra 5,43. Há erros que não são potência de 10: classe fora da soma, ou quantidades fora por 11, 5 ou 3 vezes.
 
