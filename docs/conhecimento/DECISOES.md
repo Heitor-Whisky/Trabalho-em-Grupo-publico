@@ -1,0 +1,95 @@
+# Decisões metodológicas
+
+As decisões que valem na v17, por tema, com o motivo. "Pesquisador" indica decisão sua; "implementação" indica escolha técnica confirmada depois. A cronologia está nos LEIA_ME das entregas e em [PENDENCIAS](../pesquisa/PENDENCIAS_PROXIMA_VERSAO.md).
+
+## Universo
+
+| Decisão | Motivo | Origem |
+|---|---|---|
+| Só não financeiras | Bancos e seguradoras têm outro plano de contas e outro sentido de alavancagem | v10, reafirmada no plano do instrumento |
+| Lucro é obrigatório; companhia em recuperação judicial entra; histórico muito curto sai | Critérios mantidos na revisão da v11; o mínimo de 20 observações é só cenário | Pesquisador, v11 |
+| Sem exigência de anos mínimos de ITR e DFP | Exigir 5 anos no período inteiro olhava para o futuro; entraram 75 companhias | v12 |
+| Maturação fora da base principal, como cenário | Avaliação de lacunas: cortava observações válidas | v14 |
+| Setor pela predominância acima de 50% em "Sem Setor Principal" | Mesma regra para todas, com o precedente da Fictor | v12.3 |
+| Setor pelo formulário cadastral da CVM, não pela B3 | Fonte datável por FCA (`macrossetor_fca_na_data`) | [UNIVERSO](../pesquisa/UNIVERSO.md) |
+
+## Informação no tempo
+
+| Decisão | Motivo | Origem |
+|---|---|---|
+| Primeiro divulgado como principal, reapresentado como variante rotulada | O teste de previsão precisa do que se sabia. A última versão disponível também seria point-in-time: é escolha, não correção | Pesquisador, v10 e v15.5 |
+| Uma observação por companhia e referência, a primeira versão sobrevivente arquivada | Quando o período seguinte atrasa, a referência repete na formação seguinte com a mesma versão, mesmo que haja revisão no meio | v15.4 |
+| Versões superadas até a primeira formação saem; revisões depois dela ficam | Revisão anterior à primeira formação já era conhecida | v15.1 |
+| Regressora conhecida quando todo componente está disponível até o sinal (`available_by_signal`) | Aproveita valores adiados sem olhar o futuro | v11 |
+| Corte estrito na saída da janela | 773 de 773 células iguais ao contrafactual do auditor | v15.1 |
+| Idade máxima do demonstrativo: 200 dias | Demonstrativo mais velho não é sinal da data | B9, mantida na v15 |
+| Base congelada na v17, salvo erro novo comprovado | Fim da construção sem fim | Pesquisador, v17 |
+
+## Lacunas e valores
+
+| Decisão | Motivo | Origem |
+|---|---|---|
+| Lacuna entre dois valores se recupera por rota contábil, nunca por interpolação; o que sobra tem causa por célula | Valor sem documento não é dado | Pesquisador, v10 |
+| Critério de fechamento: validação sem fonte primária vira limitação documentada, com janela suspensa ou NA | Evita curadoria sem evidência | Pesquisador, v11 |
+| Recuperação contábil por um critério só, caso a caso, lendo o documento | Consistência entre empresas | Pesquisador, v17 |
+| Comparativo zerado: bloco mecânico fica, com NA onde não há prova; equivalência individual por PDF recupera valor | Os valores antigos estavam errados (Sabesp) | Pesquisador, v16 e v16.1 |
+| TIM DFP 2022 e Sendas DFP 2019 ficam NA | Sem prova de equivalência | v16.2 |
+| Soma aceita com rotas divergentes é mantida, com marca e cenário; a rota do documento corrente (B5) foi encerrada | Mantém 1.503 células com rastreio | Pesquisador, v17 |
+| FCO em três níveis | Corrige dupla contagem sem apagar o resto | Pesquisador, v17 |
+| KLBN4 2013-09, ENEV3 2014-03 e PRIO3 2014-09 suspensas | Evidência de janela de direitos | Pesquisador, v17 |
+| GPA 2020-12-31 mantém +42,52%, com cenário a +39,27% | Sem efeito visível: H7 vai de 1,8467 para 1,8461 | Pesquisador, v17 |
+
+## Variáveis
+
+| Decisão | Motivo | Origem |
+|---|---|---|
+| EBITDA aceita D&A da DVA quando bate com o DFC | DFC = DVA em 98,6% das células já aprovadas; marca por célula | Pesquisador, v10d |
+| Capex principal é imobilizado mais intangível; intangível zero, com hipótese rotulada, quando o grupo 6.02 não tem linha | Capex estendido (propriedade para investimento, ativo biológico, concessão) fica em coluna separada | Pesquisador, v10d |
+| Arrendamento separado, com dívida líquida sem arrendamento | Comparabilidade antes e depois do IFRS 16 | Pesquisador, v10d |
+| `assets_average` mantido | B10 da v15 | v15 |
+| B/M com PL dos controladores (`2.03 − 2.03.09`); PL total como robustez | O valor de mercado só cobre a controladora | Pesquisador, v17 |
+| B/M nulo com PL não positivo | Convenção Fama-French | Pesquisador, v12.3 |
+| ln(B/M) e um só tamanho (`ln_me`) no mercado; a anterior como robustez | Assimetria e VIF perto de 10. Decidido **depois de ver resultados**, e isso consta do texto | Pesquisador, v17 |
+| Razão de direitos econômicos em ON não negociada | Escolha de método com cenário | Pesquisador, v12.3 |
+| Momento 12-1 encadeado em quebras documentadas; beta usa sucessão documentada e classe irmã | Mantém a série sem inventar preço | Pesquisador, v15 |
+| Sucessões em sinais e liquidez | 5 pares com prova | Pesquisador, v17 |
+
+## Mercado
+
+| Decisão | Motivo | Origem |
+|---|---|---|
+| Preço abaixo de 1 fica na amostra, com cenário | Sem corte por preço | Pesquisador, v12.3 |
+| Liquidez em dois níveis: regra da v13 e, se nenhuma classe passar, presença 0,90 em 6 meses | Confirmada na v17 depois de nascer como escolha de implementação | v14 e v17 |
+| Regra de classe ON > PN > Unit, depois de volume primeiro | Definida nas versões didáticas v6 e v7 | Didática |
+| Endpoint rola até 3 pregões; presença por negócios da B3 | Evita perda por ausência de barra | Pesquisador, v15 |
+| Retorno de oferta com saída em dinheiro é regra geral | Depois de levantamento | v11 |
+
+## Estimação
+
+| Decisão | Motivo | Origem |
+|---|---|---|
+| Período principal desde 2012 | A winsorização por data não apara com n de 4 ou 2 (Pró Metalurgia 2011-06: PL/ativo de −12.423%) | Pesquisador, v15.5 |
+| t agrupado por companhia e data, com p pela t de Student | O t só por companhia exagerava: na v15.3, 861 coeficientes significativos a 5% caíam para 634 | Pesquisador, v15.5 |
+| Winsorização 1/99 por data como principal, 2,5/97,5 como robustez; limites das linhas elegíveis da formação | Regra fixa antes da estimação | Pesquisador, v12.3 e v17 |
+| Família de 8 testes com Holm e BH, e regra de leitura de três condições | Sem ela, 14 significativos caíam para 9 ou 4 | Pesquisador, v17 |
+| `ln_me` e `ln_assets` nos efeitos fixos não são lidos | São mecânicos: placebo sem previsibilidade dá −5,97 | v17 |
+| Treino fora da amostra por `formation_known_date` | O alvo winsorizado só entra depois de conhecidos os limites | v17 |
+
+## Instrumento (31/10/2026)
+
+| Decisão | Motivo |
+|---|---|
+| Sem entrega do trabalho; a v17 é a âncora, e o novo fica em `data/live/` | [PLANO_INSTRUMENTO](../pesquisa/PLANO_INSTRUMENTO.md) |
+| `as_of` é lista de permitidos por classe de coluna | A lista de proibidos deixava passar o que não previa |
+| Símbolo datado por pregão; aberto nos últimos 90 dias dos dados | Fim do arquivo não prova saída |
+| Sob `as_of`, `gap` não separa quem nunca entrega de quem ainda vai entregar | Seria viés de sobrevivência |
+| Estudo não altera a estimação nem a base: copia e declara | Código congelado no fecho de imports; a declaração é travada por sha256 |
+| Financeiras fora; atualização sob demanda; acesso por Python, interface, Excel e sessões do Claude | Pesquisador |
+
+## O que foi tentado e não ficou
+
+- **Rodada 1 da v14.1:** admitia reapresentações de referências anteriores; descartada.
+- **Item 1.2 da v12.3 (k próprio em `.B3`):** sem efeito, porque todas as 45 janelas cruzam quebra da série.
+- **Zero por ausência na conta 7.01.03:** recuperava cerca de zero.
+- **Rótulos `concordante`:** 119 herdados não foram refeitos; nenhum valor depende deles.
+- **Chave que recupera os betas da TIET 2017:** muda 225 betas em 20 companhias e fica desligada.
