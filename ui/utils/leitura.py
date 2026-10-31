@@ -9,7 +9,7 @@ import streamlit as st
 from marketdata.fundamentals import Fundamentals, IdentifierError, IndicatorError, QueryError, ReleaseError
 from marketdata.fundamentals.workbook import company_workbook, screen_workbook
 
-EXPECTED = (IdentifierError, IndicatorError, QueryError)
+EXPECTED = (IdentifierError, IndicatorError, QueryError, ReleaseError)  # ReleaseError: um arquivo do release falta nesta instalação
 DEFAULT_SCREEN = ["roe_total_ttm", "ebit_margin_ttm", "net_debt_ebitda_approx", "cfo_margin", "revenue_ttm_yoy"]
 
 
@@ -28,7 +28,7 @@ def available() -> Optional[Fundamentals]:
 
 
 def guarded(call: Callable):
-    """O resultado, ou None com a mensagem da consulta: empresa ambígua, data inválida ou expressão recusada são respostas, não falhas."""
+    """O resultado, ou None com a mensagem da consulta: empresa ambígua, data inválida, expressão recusada ou arquivo ausente são respostas, não falhas."""
     try:
         return call()
     except EXPECTED as exc:

@@ -10,12 +10,13 @@ from openpyxl import load_workbook
 from streamlit.testing.v1 import AppTest
 
 from marketdata.fundamentals import Fundamentals
+from marketdata.fundamentals.release import ANCHOR, ANCHORS
 from marketdata.fundamentals.workbook import company_workbook, screen_workbook
 
 ROOT = Path(__file__).resolve().parents[1]
-PANEL = ROOT / "data/exports/v17_20261030/painel_fundamentos.parquet"
 SOFFICE = shutil.which("soffice") or (r"C:/Program Files/LibreOffice/program/soffice.exe" if Path(r"C:/Program Files/LibreOffice/program/soffice.exe").exists() else None)
-needs_release = pytest.mark.skipif(not PANEL.exists(), reason="o release v17 não está nesta instalação")
+REQUIRED = [ROOT / path for path in ANCHORS[ANCHOR].values()]
+needs_release = pytest.mark.skipif(not all(p.exists() for p in REQUIRED), reason="o release v17 não está completo nesta instalação")  # o CI tem só parte dos arquivos
 
 
 def page(name):
@@ -68,6 +69,19 @@ def test_a_page_without_the_release_says_so(monkeypatch):
     assert release.project_root() == ROOT / "nao_existe"
     app = page("14_ficha.py").run()
     assert not app.exception
+
+
+def test_a_file_missing_from_the_release_is_a_message_not_a_traceback(monkeypatch):
+    from marketdata.fundamentals import ReleaseError
+    from ui.utils import leitura
+
+    shown = []
+    monkeypatch.setattr(leitura.st, "warning", lambda text, **kwargs: shown.append(text))
+
+    def fails():
+        raise ReleaseError("release v17: arquivo ausente: x.parquet")
+
+    assert leitura.guarded(fails) is None and "x.parquet" in shown[0]
 
 
 def test_old_fundamentals_pages_leave_the_menu_only_with_the_catalog():

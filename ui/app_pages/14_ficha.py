@@ -63,7 +63,8 @@ if chosen:
 st.subheader("Origem de um número")
 with st.container(horizontal=True, vertical_alignment="bottom"):
     variable = st.selectbox("Variável", MONEY, format_func=lambda v: (cells.get(v) or {}).get("label") or v, key="ficha_origem_variavel", width=320)
-    references = leitura.series(identity["company_id"], (variable,), as_of)["reference_date"].sort(descending=True).to_list()
+    dates = leitura.guarded(lambda: leitura.series(identity["company_id"], (variable,), as_of))
+    references = [] if dates is None else dates["reference_date"].sort(descending=True).to_list()
     reference = st.selectbox("Referência", references, key="ficha_origem_referencia", width=180)
 if reference:
     rows = leitura.guarded(lambda: leitura.origin(identity["company_id"], reference, variable))
@@ -73,5 +74,6 @@ if reference:
     elif rows is not None:
         st.info("Sem linhagem para esta célula.", icon=":material/info:")
 
-st.download_button("Baixar planilha da companhia", leitura.company_excel(identity["company_id"], as_of), file_name=f"ficha_{identity['company_id']}.xlsx", icon=":material/download:",
-                   mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", on_click="ignore")
+workbook = leitura.guarded(lambda: leitura.company_excel(identity["company_id"], as_of))
+if workbook:
+    st.download_button("Baixar planilha da companhia", workbook, file_name=f"ficha_{identity['company_id']}.xlsx", icon=":material/download:", mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", on_click="ignore")
