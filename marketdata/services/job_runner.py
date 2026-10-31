@@ -28,7 +28,7 @@ from typing import Optional, Sequence
 from marketdata.utils.files import acquire_pid_lock, atomic_write_bytes, process_alive, process_started_at
 from marketdata.utils.memory_watchdog import available_gb, keep_awake, kill_tree, memory_floor_gb, start_watchdog
 
-RESEARCH_ENV = {"MKL_THREADING_LAYER": "sequential", "PYTHONHASHSEED": "0", "PYTHONUTF8": "1", "PYTHONDONTWRITEBYTECODE": "1"}
+RESEARCH_ENV = {"MKL_THREADING_LAYER": "sequential", "MKL_CBWR": "COMPATIBLE", "PYTHONHASHSEED": "0", "PYTHONUTF8": "1", "PYTHONDONTWRITEBYTECODE": "1"}
 FINAL = {"finished", "failed", "cancelled"}
 ACTIVE = {"queued", "running"}
 START_GRACE_SECONDS = 120  # until the detached supervisor comes up and records its pid

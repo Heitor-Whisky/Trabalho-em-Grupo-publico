@@ -49,6 +49,7 @@ jobs:
     timeout-minutes: 30
     env:
       MKL_THREADING_LAYER: sequential
+      MKL_CBWR: COMPATIBLE
       PYTHONHASHSEED: "0"
       PYTHONUTF8: "1"
     defaults:

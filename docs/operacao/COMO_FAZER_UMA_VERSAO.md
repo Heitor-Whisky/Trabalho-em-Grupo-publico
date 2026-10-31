@@ -48,3 +48,9 @@ A cadeia roda por `python scripts/rodar_entrega.py <cadeia.json>`, com `--desde`
 3. **Conferências finais.** Suíte completa, `python scripts/verificar_clone.py` e `python scripts/gerar_referencia_cli.py --conferir`.
 4. **Commit e push.** Com `git add -f` no que for de `data/` ([regras](../GIT_VERSIONAMENTO.md)). Um commit com mais de 300 arquivos pode não disparar o CI: rode `gh workflow run testes.yml` e confira o resultado.
 5. **Staging.** Pergunte ao pesquisador antes de apagar. A remoção usa `staging-remove`, que recusa junções.
+
+## Identidade do código
+
+A identidade de uma rodada é o fecho de imports do comando (`marketdata/utils/code_identity.py`). Mudar um arquivo dentro do fecho muda a identidade das rodadas seguintes, mesmo sem mudar nenhum número. As entregas antigas não dependem do código atual: para reproduzir a v17 exatamente, use a tag `v17-final`. Depois da v17, `estimation_preparation.py` foi dividido em `marketdata/services/preparation/` e o ambiente das rodadas ganhou `MKL_CBWR=COMPATIBLE`, com os resultados conferidos: a preparação refaz a base v17 igual, e a formação fica dentro de 2,7e-14.
+
+Toda mudança dentro do fecho precisa provar que não mexe nos números, com um controle antes: rode com o código antigo, confirme que dá a entrega, mude e rode de novo.

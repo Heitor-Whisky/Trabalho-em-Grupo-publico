@@ -8,7 +8,7 @@ Gerada por [scripts/gerar_referencia_cli.py](../../scripts/gerar_referencia_cli.
 
 ## Ambiente
 
-- **Reexecução automática:** `audit-gaps`, `deliver-panel`, `prepare-research`, `regenerate-derived`, `reintegrate`, `release-panel`, `research` rodam sempre com `PYTHONHASHSEED=0`, `MKL_THREADING_LAYER=sequential`. Sem essas variáveis, o comando chama a si mesmo com elas, porque a semente de hash não muda com o processo aberto.
+- **Reexecução automática:** `audit-gaps`, `deliver-panel`, `estimate`, `formation`, `prepare-estimation`, `prepare-research`, `regenerate-derived`, `reintegrate`, `release-panel`, `research` rodam sempre com `PYTHONHASHSEED=0`, `MKL_THREADING_LAYER=sequential`, `MKL_CBWR=COMPATIBLE`. Sem essas variáveis, o comando chama a si mesmo com elas, porque a semente de hash não muda com o processo aberto.
 - **Demais comandos:** o pacote define `MKL_THREADING_LAYER=sequential` ao ser importado, salvo escolha explícita. As tarefas da interface rodam com o ambiente completo.
 - **Saídas:** os comandos da pesquisa escrevem JSON em stdout, e o log vai para stderr e para o arquivo de log.
 - **Rodadas pesadas:** [regras de memória](ORGANIZACAO.md) e [roteiro de uma versão](COMO_FAZER_UMA_VERSAO.md).

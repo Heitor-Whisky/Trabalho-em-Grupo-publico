@@ -19,12 +19,12 @@ def _check_downloads(results):
 
 # Commands whose calculation trail (calculation_json) depends on the iteration order of sets: they always run with the documented
 # research environment (data/audits/melhorias_20261016/semente: same values, different trail order with another PYTHONHASHSEED).
-DETERMINISTIC_COMMANDS = {"regenerate-derived", "reintegrate", "research", "prepare-research", "audit-gaps", "deliver-panel", "release-panel"}
-RESEARCH_ENVIRONMENT = {"PYTHONHASHSEED": "0", "MKL_THREADING_LAYER": "sequential"}
+DETERMINISTIC_COMMANDS = {"regenerate-derived", "reintegrate", "research", "prepare-research", "audit-gaps", "deliver-panel", "release-panel", "formation", "prepare-estimation", "estimate"}
+RESEARCH_ENVIRONMENT = {"PYTHONHASHSEED": "0", "MKL_THREADING_LAYER": "sequential", "MKL_CBWR": "COMPATIBLE"}  # MKL_CBWR: without it, least squares varies in the last digits with memory alignment
 
 
 def ensure_research_environment(command, argv=None, environ=None, run=None):
-    """Re-run the command with PYTHONHASHSEED=0 and MKL_THREADING_LAYER=sequential when they are not set (returns the exit code),
+    """Re-run the command with RESEARCH_ENVIRONMENT when it is not set (returns the exit code),
     or None when the current process already has them. The hash seed cannot change inside a running interpreter."""
     import os
     import subprocess

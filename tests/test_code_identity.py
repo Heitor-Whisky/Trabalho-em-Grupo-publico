@@ -42,6 +42,8 @@ def test_research_commands_rerun_with_the_documented_environment():
 
     assert cli.ensure_research_environment("regenerate-derived", ["regenerate-derived", "c.json"], {"PYTHONHASHSEED": "123"}, run) == 7
     assert calls == [(["regenerate-derived", "c.json"], "0", "sequential")]
-    ready = {"PYTHONHASHSEED": "0", "MKL_THREADING_LAYER": "sequential"}
+    ready = {"PYTHONHASHSEED": "0", "MKL_THREADING_LAYER": "sequential", "MKL_CBWR": "COMPATIBLE"}
+    for command in ("formation", "prepare-estimation", "estimate"):
+        assert command in cli.DETERMINISTIC_COMMANDS
     assert cli.ensure_research_environment("regenerate-derived", ["x"], ready, run) is None
     assert cli.ensure_research_environment("status", ["status"], {}, run) is None  # other commands are untouched

@@ -3,6 +3,7 @@
 import os
 
 os.environ.setdefault("MKL_THREADING_LAYER", "sequential")  # before numpy loads (see marketdata/__init__.py)
+os.environ.setdefault("MKL_CBWR", "COMPATIBLE")
 
 import io
 from pathlib import Path
@@ -389,3 +390,4 @@ def research_environment(monkeypatch):
     """CLI research commands re-run themselves without the documented environment; tests call them in-process."""
     monkeypatch.setenv("PYTHONHASHSEED", "0")
     monkeypatch.setenv("MKL_THREADING_LAYER", "sequential")
+    monkeypatch.setenv("MKL_CBWR", "COMPATIBLE")

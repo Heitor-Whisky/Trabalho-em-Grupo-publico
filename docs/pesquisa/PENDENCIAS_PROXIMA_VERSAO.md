@@ -235,10 +235,7 @@ Executados na v16 (29/10/2026), cada um atrás de chave nova ou como dado curado
 - **Raia Drogasil 2012 e Mater Dei 2022:** entraram com a leitura do documento, com alerta de comparabilidade (a Raia absorveu a Drogasil em 2011). A Raia ganhou 3 linhas em 2012, e a Mater
   Dei ganhou a linha de 2022-06.
 
-**Abertos:**
-- Formação reproduzível byte a byte (opcional). As regressões da formação variam no último dígito entre rodadas: até 1e-12, com o
-  mesmo código, por causa da ordem de soma. Fixar a ordem permitiria selar a formação pelo sha256. A medição está em
-  `data/audits/higiene_formacao_v16_20261028/`.
+**Fechado em 31/10/2026:** formação reproduzível. A variação dos betas no último dígito não vinha da ordem de soma, como se supunha, e sim do MKL, que muda a rotina conforme o alinhamento da memória. Com `MKL_CBWR=COMPATIBLE`, agora no ambiente das rodadas, duas execuções dão arquivos iguais, e a diferença contra a v17 é de até 2,7e-14.
 
 **Dependem de calendário (Fase 6 do plano v16, na versão seguinte à v16.2):**
 - Fatores do NEFIN para as janelas com saída depois de 08/09/2026: renovar a safra quando o NEFIN publicar. Em 28/10/2026, o arquivo

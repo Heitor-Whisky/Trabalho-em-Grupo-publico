@@ -1111,7 +1111,7 @@ def execute(config_path):
         pl.col("instrument_carried_from").is_not_null().sum().alias("instrument_carried")).sort("formation_date")
     if policy:
         by_date = by_date.join(merged.group_by("formation_date").agg(
-            *[(pl.col("selection_reason") == r).sum().alias(r) for r in REASONS]), on="formation_date")
+            *[(pl.col("selection_reason") == r).sum().alias(r) for r in REASONS]), on="formation_date").sort("formation_date")
         extras["measures"].write_parquet(out / "candidatos_liquidez.parquet", compression="zstd")
         merged.select(KEY + ["reference_date", "selection_reason", "share_class", "ticker", "provider_symbol", "predecessor_ticker", "presence",
                              "mean_daily_volume", "candidate_count", "eligible_count", "best_other_class_ticker", "best_other_class_volume_ratio",

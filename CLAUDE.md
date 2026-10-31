@@ -11,12 +11,12 @@ Instrumento de fundamentos de companhias abertas brasileiras não financeiras (C
 
 ## Ambiente
 
-Windows, Python em `C:/Users/hcarr/anaconda3/envs/P314/python.exe`. Defina `MKL_THREADING_LAYER=sequential` (sem isso, numpy aborta), `PYTHONUTF8=1` e `PYTHONHASHSEED=0`. Testes: `python -m pytest tests -q -p no:cacheprovider`, cerca de 5 minutos. Lint do CI: `ruff check --select E9 .`, e F nos arquivos listados em `.github/workflows`.
+Windows, Python em `C:/Users/hcarr/anaconda3/envs/P314/python.exe`. Defina `MKL_THREADING_LAYER=sequential` (sem isso, numpy aborta), `MKL_CBWR=COMPATIBLE` (sem isso, as regressões variam no último dígito), `PYTHONUTF8=1` e `PYTHONHASHSEED=0`. Testes: `python -m pytest tests -q -p no:cacheprovider`, cerca de 5 minutos. Lint do CI: `ruff check --select E9 .`, e F nos arquivos listados em `.github/workflows`.
 
 ## Regras
 
 - **A v17 é a âncora.** Arquivo listado em `manifest.json` de uma entrega nunca muda. Entrega preservada não é editada: errata vai em `docs/pesquisa/PENDENCIAS_PROXIMA_VERSAO.md`.
-- **Identidade da rodada é o fecho de imports** (`marketdata/utils/code_identity.py`), não a pasta. `marketdata/api.py`, `update_service.py` e `marketdata/__init__.py` estão dentro do fecho: confira com `import_closure` antes de editar. `marketdata/fundamentals` e `cli.py` estão fora.
+- **Identidade da rodada é o fecho de imports** (`marketdata/utils/code_identity.py`), não a pasta. `marketdata/api.py`, `update_service.py` e `marketdata/__init__.py` estão dentro do fecho: confira com `import_closure` antes de editar. `marketdata/fundamentals`, `marketdata/live` e `cli.py` estão fora. A reprodução exata da v17 vem da tag `v17-final`.
 - **`/data/` é ignorado pelo git:** versionar lá exige `git add -f`. `test_docs_links.py` confere links contra `git ls-files`, então adicione antes de rodar a suíte.
 - **Uma rodada pesada por vez.** Não rode testes durante uma rodada: o vigia de memória mata processos. Rodadas ficam em `C:/motor_execucoes`, porque o OneDrive trava arquivos.
 - **Não siga junctions.** Peça autorização antes de apagar staging.
