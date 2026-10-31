@@ -1,5 +1,10 @@
 # Replanejamento: atualização, mercado, higiene e pendências
 
+## Situação
+
+- **Blocos 0, 1 e 2:** feitos.
+- **Bloco 3, em 31/10/2026:** `atualizar` reproduz a v17 com as entradas dela: 3.057.411 células do PIT e 3.324.531 do reapresentado, nas 429 companhias, sem diferença. Em 2h51 de relógio, com retomada. A regeneração responde por cerca de 80% do tempo.
+
 ## Contexto
 
 As Fases 0 a 6 do [plano do instrumento](PLANO_INSTRUMENTO.md) estão prontas sobre a v17. Este plano substitui as Fases 7 e 8 daquele documento e fecha as pendências adiadas das outras fases.

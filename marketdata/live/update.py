@@ -42,6 +42,7 @@ MEMORY_FLOORS = {"regenerar": 4, "reintegrar": 2}
 RETRIES = 15
 MIN_FREE_GB = 52  # a run writes about 27 GB, and the plan keeps 25 GB free
 COMPARED = ["company_id", "reference_date", "variable", "value", "status"]
+COMPARE_BATCH = 40
 
 
 @dataclass(frozen=True)
@@ -161,24 +162,40 @@ def execute(label: str, pilot: bool = False, root: Optional[Path] = None) -> Non
             raise RuntimeError(f"{step}: desisti depois de {RETRIES} tentativas")
 
 
+def _read_cells(path: Path, companies: list) -> pl.DataFrame:
+    return pl.scan_parquet(path).select(COMPARED).filter(pl.col("company_id").is_in(companies)).with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10)).collect()
+
+
+def _compare_batch(old: pl.DataFrame, new: pl.DataFrame) -> dict:
+    key = ["company_id", "reference_date", "variable"]
+    joined = old.join(new, on=key, how="full", suffix="@novo", coalesce=True, nulls_equal=True, validate="1:1")
+    only_new = old.join(new, on=key, how="anti", nulls_equal=True).height + new.join(old, on=key, how="anti", nulls_equal=True).height
+    changed = joined.filter(~pl.col("value").eq_missing(pl.col("value@novo")))
+    return {"v17": old.height, "rodada": new.height, "sem_par": only_new, "valores": changed.height, "situacoes": joined.filter(~pl.col("status").eq_missing(pl.col("status@novo"))).height,
+            "exemplos": changed.select(*key, "value", "value@novo").head(3).rows()}
+
+
 def compare(label: str, pilot: bool = False, root: Optional[Path] = None) -> dict:
-    """Final cells of the run against the v17 ones, cell by cell, in the companies of the run."""
+    """Final cells of the run against the v17 ones, cell by cell, in the companies of the run, by batches of companies: a comparison of the whole panel at once has reached 19 GB."""
     run = Run(label, Path(root or project_root()))
     report = {}
     for variant in VARIANTS:
         path = (run.work / "piloto" if pilot else run.work) / variant / "reintegrado/analytical_long.parquet"
-        new = pl.scan_parquet(path).select(COMPARED).with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10)).collect()
-        companies = new["company_id"].unique().to_list()
-        old = pl.scan_parquet(run.base / variant / "reintegrado/analytical_long.parquet").select(COMPARED).filter(pl.col("company_id").is_in(companies)).with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10)).collect()
-        key = ["company_id", "reference_date", "variable"]
-        joined = old.join(new, on=key, how="full", suffix="@novo", coalesce=True, nulls_equal=True)
-        missing = joined.filter(pl.col("value").is_null() & pl.col("value@novo").is_null() & pl.col("status").is_null()).height
-        changed = joined.filter(~pl.col("value").eq_missing(pl.col("value@novo")))
-        status = joined.filter(~pl.col("status").eq_missing(pl.col("status@novo")))
-        report[variant] = {"companhias": len(companies), "celulas_v17": old.height, "celulas_rodada": new.height, "sem_par": missing, "valores_diferentes": changed.height, "situacoes_diferentes": status.height,
-                           "exemplos": changed.select(*key, "value", "value@novo").head(6).rows()}
-    report["identicas"] = all(not (v["valores_diferentes"] or v["situacoes_diferentes"] or v["celulas_v17"] != v["celulas_rodada"]) for k, v in report.items() if k in VARIANTS)
-    (run.work / "comparacao_v17.json").write_text(json.dumps(report, ensure_ascii=False, indent=1, default=str), encoding="utf8")
+        companies = pl.scan_parquet(path).select("company_id").unique().collect()["company_id"].sort().to_list()
+        total = {"companhias": len(companies), "celulas_v17": 0, "celulas_rodada": 0, "sem_par": 0, "valores_diferentes": 0, "situacoes_diferentes": 0, "exemplos": []}
+        for start in range(0, len(companies), COMPARE_BATCH):
+            part = companies[start:start + COMPARE_BATCH]
+            batch = _compare_batch(_read_cells(run.base / variant / "reintegrado/analytical_long.parquet", part), _read_cells(path, part))
+            total["celulas_v17"] += batch["v17"]
+            total["celulas_rodada"] += batch["rodada"]
+            total["sem_par"] += batch["sem_par"]
+            total["valores_diferentes"] += batch["valores"]
+            total["situacoes_diferentes"] += batch["situacoes"]
+            total["exemplos"] = (total["exemplos"] + batch["exemplos"])[:6]
+        report[variant] = total
+        print(variant, json.dumps({k: v for k, v in total.items() if k != "exemplos"}), flush=True)
+    report["identicas"] = all(not (v["valores_diferentes"] or v["situacoes_diferentes"] or v["sem_par"]) for k, v in report.items() if k in VARIANTS)
+    (run.work / ("comparacao_piloto_v17.json" if pilot else "comparacao_v17.json")).write_text(json.dumps(report, ensure_ascii=False, indent=1, default=str), encoding="utf8")
     return report
 
 
