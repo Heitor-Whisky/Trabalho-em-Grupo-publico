@@ -38,6 +38,11 @@ def add_arguments(parser):
     parser.add_argument("--saida", type=Path, help="grava CSV em vez de imprimir")
 
 
+def study_arguments(parser):
+    parser.add_argument("acao", choices=("novo", "preparar", "estimar", "ler"))
+    parser.add_argument("alvo", help="nome do estudo, em novo; pasta do estudo, nas outras")
+
+
 def _check(args) -> None:
     extra = [flag for name, flag in FLAGS.items() if getattr(args, name) is not None and name not in ALLOWED[args.tipo]]
     if extra:

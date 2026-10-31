@@ -1,0 +1,40 @@
+{
+ "nome": "accruals",
+ "release": "v17",
+ "base": "data/exports/mestrado_didatico_v17_20261030",
+ "configuracao": "examples/estimate_v17.json",
+ "amostra": "desde_2012",
+ "replicas": 199,
+ "indicadores": {
+  "accruals_pct": {
+   "expressao": "100 * (net_income_total_ttm - cfo_ttm) / assets_average",
+   "definicao": "Accruals totais: lucro líquido TTM menos fluxo de caixa operacional TTM, sobre ativo médio",
+   "unidade": "pontos percentuais"
+  }
+ },
+ "conjuntos": {
+  "ampliado_accruals": {
+   "base": "ampliado",
+   "menos": [
+    "cfo_assets_pct_winsor"
+   ],
+   "mais": [
+    "accruals_pct_winsor"
+   ]
+  }
+ },
+ "familia": [
+  {
+   "hipotese": "A1",
+   "conjunto": "ampliado_accruals",
+   "modelo": "mqo_efeito_data",
+   "variavel": "accruals_pct_winsor"
+  },
+  {
+   "hipotese": "A2",
+   "conjunto": "ampliado_accruals",
+   "modelo": "fama_macbeth",
+   "variavel": "accruals_pct_winsor"
+  }
+ ]
+}

@@ -195,6 +195,17 @@ Lê um painel entregue: valor, série, corte, ficha, origem da célula ou dicion
 | `--limite` | não |  | no dicionário, quantas linhas mostrar; o padrão é 30 |
 | `--saida` | não |  | grava CSV em vez de imprimir |
 
+### `estudo`
+
+A research study on a frozen release: new, prepare, estimate, read
+
+Cria, prepara, estima e lê um estudo sobre um release fixado, com indicadores novos como regressoras e a declaração travada antes do resultado.
+
+| Argumento | Obrigatório | Padrão | Descrição |
+|---|---|---|---|
+| `<acao>` | sim |  | Opções: `novo`, `preparar`, `estimar`, `ler`. |
+| `<alvo>` | sim |  | nome do estudo, em novo; pasta do estudo, nas outras |
+
 ### `extract`
 
 Standalone CVM/B3/Yahoo request; no research reference needed

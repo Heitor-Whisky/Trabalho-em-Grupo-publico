@@ -14,7 +14,7 @@ from marketdata.fundamentals import Fundamentals
 Fundamentals().value("PETR4", "roe_total_ttm", as_of="2024-06-30")
 ```
 
-[Guia da consulta](docs/operacao/CONSULTA.md): valor, série, corte, ficha, origem da célula e razões livres, sem look-ahead.
+[Guia da consulta](docs/operacao/CONSULTA.md): valor, série, corte, ficha, origem da célula e razões livres, sem look-ahead. [Guia de estudos](docs/operacao/ESTUDOS.md): uma hipótese nova sobre a base congelada, com a declaração travada antes do resultado.
 
 ## Instalação e execução
 

@@ -1,0 +1,63 @@
+# Estudos sobre um release fixado
+
+Um estudo testa uma hipótese nova sem refazer a base nem mexer na estimação. Ele vive em uma pasta própria, com a declaração, a cópia da base com as colunas novas e os resultados. Leva menos de 2 minutos, depois de escrita a declaração.
+
+## Passo a passo
+
+```bash
+python -m marketdata estudo novo accruals
+# preencha data/estudos/accruals/estudo.json e ESPECIFICACAO.md
+python -m marketdata estudo preparar data/estudos/accruals
+python -m marketdata estudo estimar data/estudos/accruals
+python -m marketdata estudo ler data/estudos/accruals
+```
+
+Rode com `MKL_THREADING_LAYER=sequential`. `examples/estudo_accruals/` é um estudo completo, com a resposta em `leitura_familia.csv`.
+
+## A declaração
+
+`estudo.json` diz o que será testado:
+
+| Chave | Conteúdo |
+|---|---|
+| `release`, `base`, `configuracao` | O que fica fixado: release, pasta da base e configuração de estimação |
+| `amostra` | A amostra da configuração, normalmente `desde_2012` |
+| `indicadores` | Nome, `expressao`, `definicao` e `unidade`. A expressão segue as regras de [CONSULTA.md](CONSULTA.md) |
+| `conjuntos` | Cada novo conjunto parte de um `base`, com `mais` e, se preciso, `menos` |
+| `familia` | As hipóteses, com `conjunto`, `modelo`, `variavel` e, se quiser, `robustez` |
+| `replicas` | Réplicas do bootstrap |
+
+`preparar` guarda o sha256 de `estudo.json` e `ESPECIFICACAO.md`, e `ler` recusa a leitura se algum deles mudar depois. Uma hipótese escrita depois de ver o resultado não passa por teste. Mudou de ideia: prepare de novo e diga isso no estudo.
+
+Atenção à colinearidade: um indicador que é combinação de regressoras do conjunto pede `menos`. Accruals é exatamente ROA menos FCO sobre ativo, então o exemplo tira o FCO.
+
+## Como o indicador entra
+
+- **Operandos:** vêm de `observacoes_auditadas.parquet`, com as correções da base, e do painel quando a coluna não está lá. O painel guarda `cfo_ttm` antes da regra de três níveis da v17, então ler só o painel daria outro número em 32 linhas.
+- **Bases:** só células do primeiro divulgado. Coluna reapresentada é recusada.
+- **Data:** vale o maior entre o demonstrativo, as células e a disponibilidade dada pela base. Valor desconhecido no sinal vira nulo.
+- **Escopo:** escopo misto vira nulo, fora os casos do catálogo de equivalência da base.
+- **Winsorização:** 1% e 99% por data, com os limites das linhas elegíveis da formação, pela mesma função da estimação (`winsor_on_population`).
+
+**Limitação:** uma correção que a base registrou em uma coluna derivada não alcança os operandos de uma fórmula nova. A base anulou `asset_turnover_ttm` em 3 linhas com receita TTM sem sentido, mas `revenue_ttm` segue nessas linhas. Antes de usar `revenue_ttm` em denominador ou em razão extrema, leia `correcoes_valor_v17.csv` da base.
+
+## O que a estimação faz
+
+A configuração é a da base, cortada para os conjuntos usados, uma amostra e as dependentes `retorno` e `bruto`. As variantes ficam só nas duas que a regra de leitura pede: limites refeitos no conjunto e macrossetor × data. A pasta `marketdata/estimation` não muda. O resultado sai em `resultado/`, com manifesto e sha256.
+
+## Regra de leitura
+
+`ler` aplica a regra de `docs/pesquisa/ESPECIFICACAO_V17.md`. Um coeficiente só é `resultado` se tiver, ao mesmo tempo:
+
+1. p ajustado de Benjamini-Hochberg abaixo de 5% na família;
+2. sinal e significância a 10% com a dependente bruta;
+3. sinal mantido em cada robustez.
+
+Caso contrário, a saída diz `sensivel:` e as condições que falharam. A correção por múltiplos testes vale dentro da família do estudo: quem roda vários estudos sobre a mesma base precisa contar isso ao ler.
+
+## Garantia
+
+`data/audits/instrumento_20261031/conferir_kit.py` confere o kit contra a v17:
+
+- **Preparação:** ROA, FCO sobre ativo e PL sobre ativo, refeitos pelo kit, batem com a base nas 11.768 linhas, em nível e winsorizados.
+- **Estimação:** a família de 8 testes da v17, rodada pelo kit, dá os mesmos coeficientes, os mesmos n e as mesmas 8 leituras.

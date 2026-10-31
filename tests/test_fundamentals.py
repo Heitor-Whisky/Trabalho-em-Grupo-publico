@@ -7,6 +7,7 @@ import pandas as pd
 import polars as pl
 import pytest
 
+from marketdata.fundamentals import study
 from marketdata.fundamentals import Fundamentals, IdentifierError, Indicator, IndicatorError, QueryError, Release, ReleaseError, open_release, register
 from marketdata.fundamentals.columns import SAFE_AT_A_DATE, classify
 from marketdata.fundamentals.instruments import _symbol_intervals
@@ -574,3 +575,85 @@ def test_a_flag_or_term_that_does_not_apply_is_refused(f, monkeypatch, arguments
     monkeypatch.setattr(command, "Fundamentals", lambda release: f)
     with pytest.raises(QueryError):
         command.run(built.parse_args(arguments))
+
+
+def test_a_new_study_starts_with_a_declaration_to_fill_and_refuses_a_second_time(tmp_path):
+    folder = study.new_study("teste", tmp_path)
+    assert (folder / study.DECLARATION).exists() and "PREENCHER" in (folder / study.SPECIFICATION).read_text("utf8")
+    with pytest.raises(QueryError, match="já existe"):
+        study.new_study("teste", tmp_path)
+    with pytest.raises(QueryError, match="preencha"):
+        study.prepare(folder)
+
+
+STUDY_CFG = {"grid": {"samples": {"desde_2012": "formacao_2011", "completa": None}, "dependent": {"retorno": "r_w", "bruto": "r", "capm": "c"}, "sets": {"ampliado": ["a_winsor", "b_winsor", "c_winsor"], "outro": ["a_winsor"]},
+                      "variants": {"macrossetor_data": {"column": "setor", "sets": [], "samples": []}, "limiares": {"x": "y"}}, "complete_columns": {"outro": "complete_outro_v"}, "variants_set": "outro", "variants_bm": "bm", "w25": True},
+             "analyses": {"main": {"amostra": "completa"}, "sets": [], "replicas": 999, "fe_bootstrap": True, "company_bootstrap": True, "vif_periods": {}}, "same_sample": {}}
+
+
+def test_a_study_configuration_is_the_base_cut_to_what_the_family_uses():
+    declaration = {"amostra": "desde_2012", "conjuntos": {"novo": {"base": "ampliado", "menos": ["c_winsor"], "mais": ["x_winsor"]}}, "familia": [{"hipotese": "H1", "conjunto": "novo", "modelo": "m", "variavel": "x_winsor"}]}
+    cfg = study.study_configuration(declaration, STUDY_CFG)
+    assert cfg["grid"]["sets"] == {"ampliado": ["a_winsor", "b_winsor", "c_winsor"], "novo": ["a_winsor", "b_winsor", "x_winsor"]}
+    assert list(cfg["grid"]["samples"]) == ["desde_2012"] and list(cfg["grid"]["dependent"]) == ["retorno", "bruto"] and set(cfg["grid"]["variants"]) == {"limites_no_conjunto", "macrossetor_data"}
+    assert cfg["stages"] == ["grade", "analises"] and "same_sample" not in cfg and cfg["analyses"]["multiple_testing"]["family"] == [{"conjunto": "novo", "modelo": "m", "variavel": "x_winsor"}]
+    assert STUDY_CFG["grid"]["sets"]["ampliado"] == ["a_winsor", "b_winsor", "c_winsor"]
+
+
+def test_a_family_on_an_unknown_set_is_refused():
+    with pytest.raises(QueryError, match="desconhecidos"):
+        study.study_configuration({"amostra": "desde_2012", "conjuntos": {}, "familia": [{"hipotese": "H1", "conjunto": "nao_existe", "modelo": "m", "variavel": "x"}]}, STUDY_CFG)
+
+
+def audited_rows(tmp_path):
+    path = tmp_path / "auditada.parquet"
+    pl.DataFrame({"company_id": ["A", "A"], "formation_date": [datetime.datetime(2023, 3, 31), datetime.datetime(2023, 6, 30)], "reference_date": ["2022-12-31", "2023-03-31"], "assets": [100.0, 200.0],
+                  "x_available_from": [datetime.datetime(2023, 2, 1), datetime.datetime(2023, 9, 1)]}).write_parquet(path)
+    return path
+
+
+def test_an_indicator_takes_the_treated_operand_and_the_latest_availability(f, tmp_path):
+    pl.read_parquet(f.release.path("panel")).with_columns(pl.lit([], dtype=pl.List(pl.String)).alias("variables_mixed_scope")).write_parquet(f.release.path("panel"))
+    rows = study.indicator_rows(f, Indicator("n", "revenue_ttm / assets"), audited_rows(tmp_path), {"assets": ["x_available_from"]}, pl.DataFrame(schema={"company_id": pl.String, "reference_date": pl.String, "variable": pl.String}))
+    assert rows["known_from"].to_list()[1] == "2023-09-01" and rows["value"].to_list()[1] == pytest.approx(f.value("A", "revenue_ttm", reference="2023-03-31").value / 200)
+
+
+def test_scope_equivalence_lifts_the_mixed_mark(f, tmp_path):
+    panel = pl.read_parquet(f.release.path("panel")).with_columns(pl.when(pl.col("company_id") == "A").then(pl.lit(["assets"])).otherwise(pl.lit([], dtype=pl.List(pl.String))).alias("variables_mixed_scope"))
+    panel.write_parquet(f.release.path("panel"))
+    audited = audited_rows(tmp_path)
+    none = pl.DataFrame(schema={"company_id": pl.String, "reference_date": pl.String, "variable": pl.String})
+    proven = pl.DataFrame({"company_id": ["A", "A"], "reference_date": ["2022-12-31", "2023-03-31"], "variable": ["assets", "assets"]})
+    assert study.indicator_rows(f, Indicator("n", "revenue_ttm / assets"), audited, {}, none)["mixed_scope"].all()
+    assert not study.indicator_rows(f, Indicator("n", "revenue_ttm / assets"), audited, {}, proven)["mixed_scope"].any()
+
+
+def test_a_restated_operand_does_not_enter_a_base_column(f, tmp_path):
+    with pytest.raises(IndicatorError, match="primeiro divulgado"):
+        study.indicator_rows(f, Indicator("n", "revenue_ttm_restated * 2"), audited_rows(tmp_path), {}, pl.DataFrame())
+
+
+def family_folder(tmp_path, coef=1.0, p_bh=0.01, raw=1.0, p_raw=0.05, robust=1.0):
+    folder = tmp_path / "estudo"
+    (folder / "resultado/grade").mkdir(parents=True)
+    (folder / "resultado/analises").mkdir(parents=True)
+    (folder / study.DECLARATION).write_text(json.dumps({"amostra": "s", "familia": [{"hipotese": "H1", "conjunto": "c", "modelo": "m", "variavel": "v"}]}), encoding="utf8")
+    (folder / study.SPECIFICATION).write_text("x", encoding="utf8")
+    (folder / study.REGISTER).write_text(json.dumps({"declaracao_sha256": study.compute_file_sha256(folder / study.DECLARATION), "especificacao_sha256": study.compute_file_sha256(folder / study.SPECIFICATION)}), encoding="utf8")
+    row = {"amostra": "s", "winsorizacao": "1_99", "conjunto": "c", "modelo": "m", "variavel": "v", "p_t": None}
+    grid = [{**row, "variante": "base", "dependente": "bruto", "coef": raw, "p_duplo_t": p_raw}] + [{**row, "variante": v, "dependente": "retorno", "coef": robust, "p_duplo_t": 0.5} for v in study.DEFAULT_ROBUSTNESS]
+    pd.DataFrame(grid).to_csv(folder / "resultado/grade/dentro_da_amostra.csv", index=False)
+    pd.DataFrame([{"conjunto": "c", "modelo": "m", "variavel": "v", "coef": coef, "t_principal": 3, "p_principal_student": 0.01, "p_bh": p_bh, "p_holm": p_bh, "n": 10}]).to_csv(folder / "resultado/analises/tabela_principal.csv", index=False)
+    return folder
+
+
+@pytest.mark.parametrize("change,reading", [({}, "resultado"), ({"p_bh": 0.2}, "sensivel: bh"), ({"p_raw": 0.2}, "sensivel: bruta"), ({"raw": -1.0}, "sensivel: bruta"), ({"robust": -1.0}, "sensivel: robustez")])
+def test_the_reading_rule_needs_all_three_conditions(tmp_path, change, reading):
+    assert study.read_family(family_folder(tmp_path, **change))["leitura"].item() == reading
+
+
+def test_a_declaration_changed_after_preparing_cannot_be_read(tmp_path):
+    folder = family_folder(tmp_path)
+    (folder / study.SPECIFICATION).write_text("hipótese trocada depois do resultado", encoding="utf8")
+    with pytest.raises(QueryError, match="mudou depois"):
+        study.read_family(folder)
