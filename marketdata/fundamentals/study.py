@@ -4,6 +4,7 @@
     python -m marketdata estudo preparar data/estudos/accruals
     python -m marketdata estudo estimar data/estudos/accruals
     python -m marketdata estudo ler data/estudos/accruals
+    python -m marketdata estudo comparar pasta_antiga pasta_intermediaria pasta_nova
 
 estudo.json declares the indicators, the sets and the family of tests. An indicator enters as a column of the base, with the rule of the base: first-reported cells with the base's corrections, null when
 a cell was not known at the signal or mixes scopes, winsorized 1/99 by date with the bounds of the formation-eligible rows (core.winsor_on_population). The grid is the base configuration
@@ -15,6 +16,7 @@ import copy
 import json
 import shutil
 from pathlib import Path
+from typing import Optional
 
 import numpy as np
 import pandas as pd
@@ -35,6 +37,7 @@ PENDING = "PREENCHER"
 RAW = "bruto"
 SIGNAL = "signal_date"
 DEFAULT_ROBUSTNESS = ("limites_no_conjunto", "macrossetor_data")
+RESULT_FILTER = {"amostra": "desde_2012", "winsorizacao": "1_99", "variante": "base", "dependente": "retorno"}
 TEMPLATE = """# Especificação do estudo {name}
 
 Escreva antes de estimar. `preparar` guarda o sha256 deste arquivo, e `ler` recusa a leitura se ele mudar depois.
@@ -233,13 +236,44 @@ def read_family(folder, declaration: dict = None) -> pd.DataFrame:
     return out
 
 
+def _grid(folder) -> pd.DataFrame:
+    folder = Path(folder)
+    found = folder / "grade/dentro_da_amostra.csv"
+    return pd.read_csv(found if found.exists() else folder / "resultado/grade/dentro_da_amostra.csv")
+
+
+def compare_results(*folders, keep: Optional[dict] = None) -> pd.DataFrame:
+    """Coefficients of the same model in two or three result folders, oldest first, and the step between each. Old specification on the old base, old specification on the new base and new specification
+    on the new base separate the effect of the data from the effect of the specification, the reading of decompor_v17.py. A result missing from one folder stays out: the comparison only reads the same
+    model on both sides."""
+    if not 2 <= len(folders) <= 3:
+        raise QueryError("comparar pede duas ou três pastas")
+    keep = RESULT_FILTER if keep is None else keep
+    frames = []
+    for position, folder in enumerate(folders):
+        grid = _grid(folder)
+        for key, value in keep.items():
+            grid = grid[grid[key] == value]
+        frames.append(grid[["conjunto", "modelo", "variavel", "coef", "n"]].rename(columns={"coef": f"coef_{position}", "n": f"n_{position}"}))
+    out = frames[0]
+    for frame in frames[1:]:
+        out = out.merge(frame, on=["conjunto", "modelo", "variavel"], how="inner", validate="1:1")
+    for position in range(1, len(folders)):
+        out[f"passo_{position}"] = out[f"coef_{position}"] - out[f"coef_{position - 1}"]
+    return out.sort_values(["conjunto", "modelo", "variavel"]).reset_index(drop=True)
+
+
 def run(args) -> None:
+    first = args.alvo[0]
+    if args.acao != "comparar" and len(args.alvo) > 1:
+        raise QueryError(f"estudo {args.acao} pede um alvo só")
     if args.acao == "novo":
-        print(new_study(args.alvo))
+        print(new_study(first))
     elif args.acao == "preparar":
-        print(json.dumps(prepare(args.alvo), ensure_ascii=False, indent=1))
+        print(json.dumps(prepare(first), ensure_ascii=False, indent=1))
     elif args.acao == "estimar":
-        print(f"{len(estimate(args.alvo)['outputs'])} arquivos em {Path(args.alvo) / 'resultado'}")
+        print(f"{len(estimate(first)['outputs'])} arquivos em {Path(first) / 'resultado'}")
     else:
-        with pd.option_context("display.width", 200, "display.max_columns", 30):
-            print(read_family(args.alvo).round(4).to_string())
+        table = read_family(first) if args.acao == "ler" else compare_results(*args.alvo)
+        with pd.option_context("display.width", 200, "display.max_columns", 30, "display.max_rows", None):
+            print(table.round(4).to_string())

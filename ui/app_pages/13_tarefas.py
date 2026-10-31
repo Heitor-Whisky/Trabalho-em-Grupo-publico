@@ -10,7 +10,7 @@ import streamlit as st
 
 from marketdata.services import job_runner
 from ui.components import status
-from ui.components.pickers import existing, options, path_picker
+from ui.components.pickers import existing, main_index, options, path_picker
 from ui.utils.delivery import display_path, project_root, read_json
 
 ROOT = project_root()
@@ -25,7 +25,7 @@ with st.container(border=True):
     argv, name = None, None
     if kind.startswith("Base didática"):
         choices = options("examples/prepare_didactic_panel_*.json")
-        config = st.selectbox("Configuração", choices, index=len(choices) - 1 if choices else None, key="job_estimation_config")
+        config = st.selectbox("Configuração", choices, index=main_index(choices), key="job_estimation_config")
         st.caption("A pasta de saída da configuração não pode existir com outro conteúdo: a preparação confere a saída existente ou recusa.")
         if config:
             argv, name = job_runner.research_command("prepare-estimation", ROOT / config), f"Base didática {Path(config).stem}"
@@ -54,7 +54,7 @@ with st.container(border=True):
     else:
         # estimate: a grade, a mesma amostra (básico × ampliado) e as análises saem da mesma execução (marketdata/estimation/run.py)
         choices = options("examples/estimate_*.json")
-        config = st.selectbox("Configuração", choices, index=len(choices) - 1 if choices else None, key="job_estimate_config")
+        config = st.selectbox("Configuração", choices, index=main_index(choices), key="job_estimate_config")
         cfg = read_json(ROOT / config) if config else None
         if not choices:
             st.info("Nenhuma configuração examples/estimate_*.json encontrada.", icon=":material/info:")

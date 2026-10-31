@@ -197,14 +197,24 @@ Lê um painel entregue: valor, série, corte, ficha, origem da célula ou dicion
 
 ### `estudo`
 
-A research study on a frozen release: new, prepare, estimate, read
+A research study on a frozen release: new, prepare, estimate, read, compare
 
 Cria, prepara, estima e lê um estudo sobre um release fixado, com indicadores novos como regressoras e a declaração travada antes do resultado.
 
 | Argumento | Obrigatório | Padrão | Descrição |
 |---|---|---|---|
-| `<acao>` | sim |  | Opções: `novo`, `preparar`, `estimar`, `ler`. |
-| `<alvo>` | sim |  | nome do estudo, em novo; pasta do estudo, nas outras |
+| `<acao>` | sim |  | Opções: `novo`, `preparar`, `estimar`, `ler`, `comparar`. |
+| `<alvo>` | sim |  | nome do estudo, em novo; pasta do estudo, nas outras; em comparar, duas ou três pastas de resultado, da mais antiga à mais nova |
+
+### `fontes`
+
+Keep a dated vintage of an outside series: NEFIN factors or the BCB CDI
+
+Guarda uma safra datada do NEFIN ou do CDI, com sha256. Uma safra existente nunca é sobrescrita.
+
+| Argumento | Obrigatório | Padrão | Descrição |
+|---|---|---|---|
+| `<fonte>` | sim |  | Opções: `nefin`, `cdi`. |
 
 ### `extract`
 

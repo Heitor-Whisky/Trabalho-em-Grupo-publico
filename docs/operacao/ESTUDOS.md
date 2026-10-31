@@ -55,6 +55,14 @@ A configuração é a da base, cortada para os conjuntos usados, uma amostra e a
 
 Caso contrário, a saída diz `sensivel:` e as condições que falharam. A correção por múltiplos testes vale dentro da família do estudo: quem roda vários estudos sobre a mesma base precisa contar isso ao ler.
 
+## Comparar resultados
+
+`python -m marketdata estudo comparar antiga intermediaria nova` mostra o coeficiente do mesmo modelo em cada pasta e o passo entre elas. Com especificação antiga na base antiga, especificação antiga na base nova e especificação nova na base nova, o primeiro passo é o efeito dos dados, e o segundo, o da especificação. Só entram modelos presentes em todas as pastas.
+
+## Fontes externas
+
+`python -m marketdata fontes nefin` e `fontes cdi` criam uma safra datada em `data/research`, com sha256. Uma safra existente nunca é sobrescrita, e o NEFIN só cria pasta se o arquivo mudou. Trocar de safra em um estudo é uma decisão, não um efeito colateral: a configuração da base aponta para a safra.
+
 ## Garantia
 
 `data/audits/instrumento_20261031/conferir_kit.py` confere o kit contra a v17:

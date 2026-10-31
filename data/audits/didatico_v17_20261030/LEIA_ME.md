@@ -17,7 +17,7 @@ Relatório: [LEIA_ME da base](../../exports/mestrado_didatico_v17_20261030/LEIA_
 | `trava_v17.py` | Trava-mestra contra a v16.2 e Gretl contra a base | `trava_v17.json`, `celulas_alteradas_v17.csv`, `trava/` |
 | `gerar_abrir_no_gretl_v17.py` | Gretl com a amostra principal ativa | `gretl_v17.json`, `abrir_no_gretl_v17.inp` |
 | `comparar_resultados_v17_v16_2.py` | Estimação v17 contra a v16.2 | `comparacao_resultados_v17_v16_2.json`, `t_agrupamentos_principais_v17.csv` |
-| `gerar_excel_estudo_v17.py` | A planilha, derivada por `derivar_excel_v17.py` e depois editada à mão (aba Hipóteses e rótulos) | `BASE_ESTUDO_MESTRADO_v17.xlsx` |
+| `gerar_excel_estudo_v17.py` | A planilha, derivada do gerador da v16.2 e depois editada à mão (aba Hipóteses e rótulos). O script da derivação foi removido em 31/10/2026, porque refazê-la apagaria essas edições; ele está no histórico do git | `BASE_ESTUDO_MESTRADO_v17.xlsx` |
 | `selar_entrega_v17.py` | Confere byte a byte base, formação, estimação, painel, capitalização e as preservadas | `selo_v17.json` |
 
 ## O que a trava pegou

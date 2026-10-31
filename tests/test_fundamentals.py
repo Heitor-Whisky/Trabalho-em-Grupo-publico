@@ -705,3 +705,18 @@ def test_multiples_refuse_a_date_with_no_formation(f, tmp_path):
         f.multiples("2023-06-30")
     with pytest.raises(QueryError):
         f.multiples(None)
+
+
+def result_folder(path, coefs):
+    (path / "grade").mkdir(parents=True)
+    rows = [{**study.RESULT_FILTER, "conjunto": "c", "modelo": "m", "variavel": v, "coef": c, "n": 10} for v, c in coefs.items()]
+    pd.DataFrame(rows).to_csv(path / "grade/dentro_da_amostra.csv", index=False)
+    return path
+
+
+def test_comparing_results_separates_data_from_specification(tmp_path):
+    old, middle, new = (result_folder(tmp_path / n, c) for n, c in (("a", {"x": 1.0, "so_antigo": 9.0}), ("b", {"x": 1.5}), ("c", {"x": 3.5, "so_novo": 2.0})))
+    table = study.compare_results(old, middle, new)
+    assert table["variavel"].to_list() == ["x"] and table["passo_1"].item() == 0.5 and table["passo_2"].item() == 2.0
+    with pytest.raises(QueryError, match="duas ou três"):
+        study.compare_results(old)

@@ -4,14 +4,9 @@ import argparse
 import logging
 from pathlib import Path
 import sys
-from typing import List, Optional
 
 from marketdata.config import load_config
-from marketdata.database.duckdb import DatabaseManager
-from marketdata.pipeline.bronze import BronzePipeline
-from marketdata.pipeline.gold import GoldPipeline
 from marketdata.pipeline.runner import PipelineRunner
-from marketdata.pipeline.silver import SilverPipeline
 from marketdata.validation.financials import validate_balance_sheet_equation
 from marketdata.validation.prices import validate_prices_dataframe
 
@@ -310,7 +305,10 @@ def main() -> None:
     p_query = subparsers.add_parser('consulta', help='Read a delivered panel: value, series, cross-section, company sheet, cell source or dictionary; no downloads')
     from marketdata.fundamentals.command import add_arguments as consulta_arguments
     consulta_arguments(p_query)
-    p_study = subparsers.add_parser('estudo', help='A research study on a frozen release: new, prepare, estimate, read')
+    p_sources = subparsers.add_parser('fontes', help='Keep a dated vintage of an outside series: NEFIN factors or the BCB CDI')
+    from marketdata.fundamentals.command import source_arguments
+    source_arguments(p_sources)
+    p_study = subparsers.add_parser('estudo', help='A research study on a frozen release: new, prepare, estimate, read, compare')
     from marketdata.fundamentals.command import study_arguments
     study_arguments(p_study)
     p_prepare = subparsers.add_parser('prepare-research', help='Treat completed local partitions using an external research policy; no downloads')
@@ -434,7 +432,7 @@ def main() -> None:
     p_bp.add_argument("--force", action="store_true", help="Force reprocessing")
 
     # build-fundamentals
-    p_fund = subparsers.add_parser(
+    subparsers.add_parser(
         "build-fundamentals", help="Build quarterly standalone and derived fundamentals"
     )
 
@@ -528,6 +526,10 @@ def main() -> None:
         print(json.dumps({'rows': frame.height, 'regime': args.regime, 'concepts': args.concept,
             'source_snapshot': str(args.snapshot), 'output': str(args.output), 'derived': False},ensure_ascii=False))
         return
+    if args.command == 'fontes':
+        from marketdata.live.sources import run as sources_run
+        sources_run(args)
+        return 0
     if args.command == 'estudo':
         from marketdata.fundamentals.study import run as study_run
         study_run(args)

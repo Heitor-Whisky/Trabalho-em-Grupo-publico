@@ -27,6 +27,12 @@ def _options(root: str, patterns: tuple[str, ...]) -> list[str]:
     return sorted(found, key=version_key)
 
 
+def main_index(choices: Sequence[str]) -> Optional[int]:
+    """A posição da configuração principal mais nova: a que termina na versão, sem sufixo de variante como _fco_antes_ponte."""
+    main = [i for i, c in enumerate(choices) if re.search(r"_v\d+(_\d+)*$", Path(c).stem)]
+    return main[-1] if main else (len(choices) - 1 if choices else None)
+
+
 def options(*patterns: str) -> list[str]:
     """Caminhos relativos à raiz do projeto que casam com os padrões (cache de 60 s)."""
     return _options(str(delivery.project_root()), tuple(patterns))

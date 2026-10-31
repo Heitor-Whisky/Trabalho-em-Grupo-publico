@@ -1,0 +1,72 @@
+"""Dated vintages of the outside series: a new folder per vintage, a sha256 for each, and an existing vintage is never overwritten.
+
+    python -m marketdata fontes nefin
+    python -m marketdata fontes cdi
+
+NEFIN publishes one file that it rewrites, so an old vintage only survives if it is kept here. When the file has the same sha256 as the latest vintage, no folder is created: the answer says so.
+"""
+import json
+import shutil
+from datetime import date
+from pathlib import Path
+from typing import Optional
+
+import httpx
+import polars as pl
+
+from marketdata.fundamentals.release import project_root
+from marketdata.sources.bcb.sgs import collect_series
+from marketdata.utils.files import compute_file_sha256
+
+NEFIN_URL = "https://nefin.com.br/nefindata/risk-factors/nefin_factors.csv"
+NEFIN_FILE = "nefin_factors.csv"
+NEFIN_COLUMNS = ["Date", "Rm_minus_Rf", "SMB", "HML", "WML", "IML", "Risk_Free"]
+RESEARCH = Path("data/research")
+
+
+def latest_nefin(root: Path) -> Optional[Path]:
+    found = sorted((root / RESEARCH).glob(f"nefin_*/{NEFIN_FILE}"), key=lambda p: p.parent.name)
+    return found[-1] if found else None
+
+
+def renew_nefin(root: Optional[Path] = None, today: Optional[date] = None, transport: Optional[httpx.BaseTransport] = None) -> dict:
+    root, today = Path(root or project_root()), today or date.today()
+    target = root / RESEARCH / f"nefin_{today:%Y%m%d}"
+    if target.exists():
+        raise FileExistsError(f"a safra já existe: {target}")
+    partial = target.with_name(target.name + ".partial")
+    shutil.rmtree(partial, ignore_errors=True)
+    partial.mkdir(parents=True)
+    previous = latest_nefin(root)
+    with httpx.Client(timeout=60.0, transport=transport, follow_redirects=True) as client:
+        response = client.get(NEFIN_URL)
+        response.raise_for_status()
+    downloaded = partial / NEFIN_FILE
+    downloaded.write_bytes(response.content)
+    frame = pl.read_csv(downloaded, infer_schema_length=0)
+    missing = sorted(set(NEFIN_COLUMNS) - set(frame.columns))
+    if missing or frame.is_empty():
+        shutil.rmtree(partial)
+        raise ValueError(f"arquivo do NEFIN fora do formato esperado: faltam {missing}")
+    sha = compute_file_sha256(downloaded)
+    last = frame["Date"].max()
+    if previous and compute_file_sha256(previous) == sha:
+        shutil.rmtree(partial)
+        return {"novo": False, "safra": str(previous.parent), "fim": last, "sha256": sha}
+    (partial / "manifest.json").write_text(json.dumps({"url": NEFIN_URL, "baixado_em": today.isoformat(), "sha256": sha, "linhas": frame.height, "fim": last}, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
+    partial.rename(target)
+    return {"novo": True, "safra": str(target), "fim": last, "sha256": sha, "anterior": str(previous.parent) if previous else None}
+
+
+def renew_cdi(root: Optional[Path] = None, today: Optional[date] = None, start_year: int = 2010, **client_args) -> dict:
+    root, today = Path(root or project_root()), today or date.today()
+    target = root / RESEARCH / f"cdi_bcb_{today:%Y%m%d}"
+    if target.exists():
+        raise FileExistsError(f"a safra já existe: {target}")
+    frame, manifest = collect_series(target, 12, start_year, today, **client_args)
+    frame.write_parquet(target / "cdi_diario.parquet")
+    return {"novo": True, "safra": str(target), "linhas": frame.height, "fim": str(frame["date"].max()) if "date" in frame.columns else None, "manifesto": sorted(manifest)[:4]}
+
+
+def run(args) -> None:
+    print(json.dumps(renew_nefin() if args.fonte == "nefin" else renew_cdi(), ensure_ascii=False, indent=1))

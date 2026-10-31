@@ -1,0 +1,139 @@
+# Replanejamento: atualização, mercado, higiene e pendências
+
+## Contexto
+
+As Fases 0 a 6 do [plano do instrumento](PLANO_INSTRUMENTO.md) estão prontas sobre a v17. Este plano substitui as Fases 7 e 8 daquele documento e fecha as pendências adiadas das outras fases.
+
+**Decisões do pesquisador (31/10/2026):**
+
+1. Atualização incremental, mantendo a opção de rodada completa.
+2. Tudo neste plano, inclusive preços, NEFIN, formação e base.
+3. Dividir `estimation_preparation.py`.
+4. Uma revisão independente pequena, antes do primeiro uso real.
+
+**O que a medição mudou:**
+
+| Fato medido | Consequência |
+|---|---|
+| Em 21 meses, 4 picos por ano com 230 a 280 companhias, e de 2 a 57 documentos nos outros meses | O incremental ganha pouco em temporada e muito entre elas. Precisa medir o ganho real, e a rodada completa continua sendo o caminho normal depois de cada pico |
+| `run_id` cobre todas as entradas juntas (`derived_regeneration.py:187`), e qualquer documento novo invalida todas as companhias | O incremental precisa de assinatura por companhia, fora desse arquivo |
+| A rodada completa leva cerca de 2h30 e já retoma por checkpoint | É o oráculo do incremental e o caminho de reserva |
+| 284 documentos de 267 companhias depois de 2026-07-31, e o ZIP de 2026 está em `data/raw` | O teste de reprodução é viável sem baixar nada |
+| 70 GB livres; rodada com cerca de 27 GB de staging; cache de 12 a 15 GB | Cabe, com piso de 25 GB livres e uma rodada pesada por vez |
+| ITR do 3T26 por volta de 15/11/2026; retorno da formação de 30/09 só em janeiro de 2027; safra nova do NEFIN sem data | Três etapas dependem do calendário |
+
+## Princípio da ordem
+
+**A rodada completa vem antes do incremental, e o incremental só vale se der célula a célula o mesmo resultado.** Assim, a opção de rodada completa não é um extra: é a prova, e o caminho de reserva se o incremental falhar. Se o incremental reprovar, o programa continua atualizando pela rodada completa.
+
+## Regras
+
+- A v17 segue como âncora. Pesquisa fixa `release="v17"`, e o novo vive em `data/live/<data>/`.
+- **Mudança de regra:** os Blocos 1 e 8 tocam código dentro do fecho de imports, por decisão do pesquisador. A reprodução exata da v17 passa a ser feita pela tag `v17-final`.
+- Código novo fica em `marketdata/live/`, fora do fecho. `derived_regeneration.py` não muda: o pacote novo chama `_company_partition` e `_integrate_company_from_parts`.
+- Suíte, depois leitura do resultado, depois commit e push, e CI até o fim, em comandos separados.
+- Uma rodada pesada por vez, com testes parados durante ela. Staging em `C:/motor_execucoes`, com autorização para apagar.
+- Em cada bloco com ponto de parada, mostro os números e sigo só se o critério passar.
+
+## Blocos
+
+| Bloco | Conteúdo | Trabalho | Máquina | Depende de |
+|---|---|---|---|---|
+| 0 | Pendências pequenas | Meio dia a 1 dia | — | — |
+| 1 | Divisão da preparação e formação reproduzível | 1 a 2 dias | Minutos a 1 hora | — |
+| 2 | Download datado e ingestão | 1 a 2 dias | Minutos | — |
+| 3 | Rodada completa como comando, com reprodução | 1 a 2 dias | 2 a 3 rodadas de 2h30 | Bloco 2 |
+| 4 | Incremental | 2 a 3 dias | 1 a 2 rodadas | Bloco 3 |
+| 5 | Release vivo e fila de curadoria | 1 dia | — | Bloco 3 |
+| 6 | Revisão independente pequena | Meio dia a 1 dia | — | Blocos 3 a 5 |
+| 7 | Primeira atualização real | Meio dia | 1 rodada | ITR 3T26, cerca de 15/11 |
+| 8 | Mercado e base viva | 2 a 3 dias | Cerca de 1 hora | Bloco 7; fecha em janeiro de 2027 |
+
+Total: cerca de 9 a 14 dias de trabalho meu, sem contar repetições e o tempo das suas respostas. Com o Bloco 4 no fim da fila de risco, a atualização já funciona depois do Bloco 5.
+
+## Bloco 0. Pendências pequenas
+
+- Teste instável de `job_runner`: capturar a mensagem em repetição sob carga, e só corrigir com a causa provada.
+- Tela Tarefas abrindo na configuração principal; `derivar_excel_v17.py` alinhado ou removido.
+- `cli.py`: os 7 avisos de lint.
+- Conferir o modo escuro e a Triagem final no navegador.
+- Comando para o BCB (`sources/bcb/sgs.py`) e conector de renovação do NEFIN, com sha256 de cada safra.
+- Decomposição generalizada para estudos, a partir de `decompor_v17.py`.
+
+## Bloco 1. Higiene dentro do fecho
+
+- **Dividir `estimation_preparation.py`** em módulos por responsabilidade, sem mudar comportamento. **Critério:** a preparação refeita dá a base v17 idêntica, conferida pela trava-mestra (`validation/delivery_lock.py`).
+- **Formação reproduzível:** fixar a ordem de soma em `formation_panel.py`, hoje com variação de até 1e-12. **Critério:** duas execuções dão o mesmo sha256, e a diferença contra a v17 fica dentro de 1e-12.
+- Regravar a política de identidade em `docs/operacao/COMO_FAZER_UMA_VERSAO.md`.
+
+## Bloco 2. Download e ingestão
+
+**Ponto de parada:** se a ingestão não reproduzir a v17, os Blocos 3 e 4 não começam.
+
+1. `live/download.py`: pasta datada, sem sobrescrever, com sha256, por chamadas com caminho explícito ao `downloader`. Cada download vira uma safra: é assim que passamos a guardar as versões que a CVM apaga.
+2. `live/ingest.py`: promover `treat` e `project` de `preparar_v11.py`, `append`, `released_documents` e os controles de `preparar_v16.py` e `preparar_v17.py`. Regra acumulativa: uma linha entra e nunca sai, e versão nova não apaga a anterior.
+3. Detectar documento novo, sumido ou reversionado pelos índices dos ZIPs.
+
+**Critério:** retirar os 284 documentos posteriores a 2026-07-31 das candidatas v17 e reingeri-los do ZIP dá as mesmas linhas nos três estágios, e os mesmos controles.
+
+## Bloco 3. Rodada completa como comando
+
+`python -m marketdata atualizar <config> --completa` junta o que hoje são scripts por versão (`rodar_v17.sh`, `copiar_e_comparar_v17.sh`): PIT, reapresentado e ICPC 09, reintegração, lacunas e `release-panel`, com retomada e o vigia de memória de `executar_limitado.py`.
+
+- **Replay:** rodar com os documentos até 2026-07-31, depois com todos. O segundo estado tem de dar a v17 célula a célula (`comparar_v17_v16_2.py`, `compare_previous`). Piloto de 16 companhias antes (194 s).
+- **Gate novo `pit_no_rewrite`:** célula de referência antiga só muda se era nula ou ficou disponível depois do corte anterior.
+- Curadoria de cada documento continua aplicada pelos catálogos existentes.
+
+## Bloco 4. Incremental
+
+**Ponto de parada:** se não der o mesmo resultado da rodada completa, o incremental não é publicado, e a atualização segue completa.
+
+- `live/update.py`, `python -m marketdata atualizar <config>` sem `--completa`.
+- **Assinatura por companhia:** sha256 das linhas de contas, dos documentos e das regras daquela companhia, mais uma assinatura compartilhada de configurações, políticas e fecho de imports. Mudança compartilhada força a rodada completa, com aviso.
+- **Cache:** as partições da última rodada completa, em `C:/motor_execucoes/cache_vivo`. Recalcula a companhia inteira, nunca um trimestre.
+- **Sucessões:** companhia ligada a uma que mudou entra junto.
+
+**Critérios:** do estado até 2026-07-31, o incremental dá a v17 célula a célula; dois incrementos dão o mesmo que um; o tempo é medido com 20 companhias e com 267. O guia diz quando compensa.
+
+## Bloco 5. Release vivo e fila de curadoria
+
+- Promover `gerar_colunas_e_conhecimento.py` e `gerar_tickers_b3.py` para `marketdata/live`, com as conferências `conferir_leitura.py` e `conferir_catalogo.py` rodando sobre qualquer release.
+- `data/live/catalogo_live.json`, `Fundamentals("latest")`, seletor de release na interface e dossiês por release.
+- **`curation_pending`:** linhas novas não têm nenhuma das regras feitas à mão. Saem marcadas, com fila gerada por detectores: `declared_scale_guard`, escala suspeita, `varrer_comparativos_zerados_v16.py`, quebra de FCO.
+- Companhia nova: proposta por cadastro, sem financeiras, com sua confirmação.
+
+## Bloco 6. Revisão independente
+
+Uma revisão de 3 frentes, com cerca de 15 a 30 agentes: atualização, kit de pesquisa, catálogo e a conferência de leitura. Só depois dela a atualização é usada de verdade. A partir daqui, o tamanho é informado antes.
+
+## Bloco 7. Primeira atualização real
+
+Depois de 15/11/2026, com o ITR do 3T26: download, escolha entre incremental e completa pelo critério do Bloco 4, gates, leitura da fila de curadoria com você e publicação em `latest`. A v17 continua intacta.
+
+## Bloco 8. Mercado e base viva
+
+- Renovar COTAHIST, Yahoo, eventos, CDI e NEFIN em safras datadas, na mesma regra de não sobrescrever.
+- `formation` e `prepare-estimation` sobre o painel vivo, com configurações derivadas das da v17 e um mês de corte novo.
+- **Critério:** com as entradas da v17, a cadeia reproduz a base v17. Com as novas, as linhas antigas só mudam com causa registrada.
+- A base viva recebe nome próprio, com as linhas novas marcadas, e entra no kit de estudos.
+- **Fechamento:** a formação de 30/09/2026 só tem retorno em janeiro de 2027. Até lá, a extensão cobre sinais e a formação de 2026-06-30 com janela completa. O fator do NEFIN depende de safra nova.
+
+## Fica para você
+
+- **Cópia no HD externo:** com `data/maintenance/inventario_20261031/copiar_acervo.py`, de preferência antes do Bloco 3.
+- **Staging:** autorização para apagar a cada rodada.
+- **Fila de curadoria:** decisões caso a caso, nos Blocos 7 e 8.
+
+## Verificação
+
+- **Blocos 0 e 5:** suíte, CI verde e páginas abertas no navegador.
+- **Bloco 1:** trava-mestra sem célula sem causa contra a v17, e sha256 igual em duas execuções da formação.
+- **Bloco 2:** igualdade das linhas dos 284 documentos, nos três estágios.
+- **Blocos 3 e 4:** comparação célula a célula contra a v17, sem diferença sem causa; `pit_no_rewrite` limpo; dois incrementos iguais a um.
+- **Bloco 6:** achados confirmados corrigidos antes do Bloco 7.
+- **Bloco 7:** `conferir_leitura.py` e `conferir_catalogo.py` sobre o release novo, e valores amostrados contra o documento da CVM.
+- **Bloco 8:** reprodução da base v17 pela cadeia nova, antes de usar entradas novas.
+
+## Fora deste plano
+
+Financeiras, execução agendada sem supervisão e edição da v17.

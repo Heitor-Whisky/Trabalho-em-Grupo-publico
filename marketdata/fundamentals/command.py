@@ -41,8 +41,12 @@ def add_arguments(parser):
 
 
 def study_arguments(parser):
-    parser.add_argument("acao", choices=("novo", "preparar", "estimar", "ler"))
-    parser.add_argument("alvo", help="nome do estudo, em novo; pasta do estudo, nas outras")
+    parser.add_argument("acao", choices=("novo", "preparar", "estimar", "ler", "comparar"))
+    parser.add_argument("alvo", nargs="+", help="nome do estudo, em novo; pasta do estudo, nas outras; em comparar, duas ou três pastas de resultado, da mais antiga à mais nova")
+
+
+def source_arguments(parser):
+    parser.add_argument("fonte", choices=("nefin", "cdi"))
 
 
 def _check(args) -> None:
