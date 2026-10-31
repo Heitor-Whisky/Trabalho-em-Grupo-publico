@@ -9,6 +9,7 @@ import pytest
 
 from marketdata.fundamentals import Fundamentals, IdentifierError, Indicator, IndicatorError, QueryError, Release, ReleaseError, open_release, register
 from marketdata.fundamentals.columns import SAFE_AT_A_DATE, classify
+from marketdata.fundamentals.instruments import _symbol_intervals
 from marketdata.fundamentals.release import ANCHOR, ANCHORS, iso_day
 from marketdata.utils.code_identity import import_closure
 
@@ -417,6 +418,28 @@ def test_a_required_date_cannot_be_missing(f):
         f.provenance("A", None, "revenue_ttm")
 
 
+def test_a_retired_symbol_taken_back_later_does_not_return_in_between():
+    sources = [{"company_id": "X", "chain": ["VELHO3", "NOVO3"], "share_class": "ON", "valid_from": "2010-01-01", "valid_to": "2020-01-01"},
+               {"company_id": "X", "chain": ["VELHO3"], "share_class": "ON", "valid_from": "2025-06-05", "valid_to": None},
+               {"company_id": "X", "chain": ["VELHO3"], "share_class": None, "valid_from": None, "valid_to": None}]
+    rows = _symbol_intervals(sources, {"VELHO3": ("2010-01-01", "2026-10-01"), "NOVO3": ("2018-03-05", "2020-01-01")})
+    assert sorted((r["ticker"], r["valid_from"], r["valid_to"]) for r in rows) == [("NOVO3", "2018-03-05", "2020-01-01"), ("VELHO3", "2010-01-01", "2018-03-04"), ("VELHO3", "2025-06-05", None)]
+
+
+def test_a_live_entry_cannot_take_the_anchor_name(tmp_path):
+    (tmp_path / "data/live").mkdir(parents=True)
+    (tmp_path / "data/live/catalogo_live.json").write_text(json.dumps({"latest": "v17", "releases": {"v17": dict.fromkeys(ANCHORS[ANCHOR], "x.parquet")}}), encoding="utf8")
+    with pytest.raises(ReleaseError, match="âncora"):
+        open_release("latest", tmp_path)
+
+
+def test_a_pinned_file_that_is_missing_is_an_error(f):
+    broken = Release(f.release.name, f.release.root, {**f.release.files, "restated_knowledge": "nao_existe.parquet"})
+    with pytest.raises(ReleaseError, match="arquivo ausente"):
+        Fundamentals(broken).value("A", "revenue_ttm", reference="2023-03-31", basis="restated")
+    assert Fundamentals(Release(f.release.name, f.release.root, {k: v for k, v in f.release.files.items() if k != "restated_knowledge"})).restated_knowledge is None
+
+
 def test_a_live_release_without_a_required_file_is_refused(tmp_path):
     (tmp_path / "data/live").mkdir(parents=True)
     (tmp_path / "data/live/catalogo_live.json").write_text('{"latest": "x", "releases": {"x": {"panel": "p.parquet"}}}', encoding="utf8")
@@ -432,8 +455,12 @@ def test_the_guide_quotes_the_check_it_cites():
     report = json.loads(Path("data/audits/instrumento_20261031/conferencia_leitura.json").read_text("utf8"))
     guide = Path("docs/operacao/CONSULTA.md").read_text("utf8")
     number = lambda n: f"{n:,}".replace(",", ".")
-    for cited in (report["celulas_conferidas"], report["oraculo"]["celulas_com_as_of"], len(report["oraculo"]["datas"]), report["controle_guarda_da_celula"]["celulas"], report["ticker_em_2026_06_30"]["com_ticker"]):
-        assert number(cited) in guide, cited
+    oracle, control = report["oraculo"], report["controle_guarda_da_celula"]
+    for cited in (f"{number(report['celulas_conferidas'])} células", f"{number(oracle['celulas_com_as_of'])} células", f"em {len(oracle['datas'])} datas e {oracle['variaveis']} variáveis",
+                  f"as {control['celulas_expostas']} células", f"{control['celulas']} reprovações em {control['datas_que_reprovaram']} datas",
+                  f"{number(report['controle_guarda_do_demonstrativo']['celulas'])} em {report['controle_guarda_do_demonstrativo']['datas_que_reprovaram']}",
+                  f"{report['ticker_em_2026_06_30']['com_ticker']} das {report['ticker_em_2026_06_30']['companhias']}", f"{number(report['simbolos_contra_pregoes']['conferidos'])} símbolos"):
+        assert cited in guide, cited
 
 
 @pytest.mark.parametrize("bad", ["1e999 * assets", "assets - 1e999", "assets / 1e999", "assets * 1e16", "assets / 1e-300", "0x" + "f" * 260 + " * assets"])
@@ -452,8 +479,12 @@ def test_an_empty_value_always_says_why(f):
     assert f.value("A", "revenue_ttm / assets", reference="2023-06-30").gap == "operando_vazio"
     assert f.value("A", "revenue_ttm / (assets - assets)", reference="2022-12-31").gap == "resultado_indefinido"
     assert f.value("A", "assets / pos(0 - assets)", reference="2022-12-31", as_of="2024-01-01").gap == "resultado_indefinido"
-    assert f.value("A", "assets", reference="2023-02-15", as_of="2024-01-01").gap == "sem_demonstrativo"
     assert f.value("A", "assets", reference="2023-02-15").gap == "sem_demonstrativo"
+
+
+def test_under_as_of_the_gap_does_not_tell_who_never_files(f):
+    never, later = (f.value("A", "assets", reference=day, as_of="2021-01-01").gap for day in ("2029-03-31", "2023-03-31"))
+    assert never == later == "nao_conhecido_na_data"
     assert f.value("B", "mean_daily_volume", reference="2023-03-31").gap == "sem_valor_na_data"
     assert f.value("A", "assets", reference="2030-01-01").gap == "sem_demonstrativo"
 

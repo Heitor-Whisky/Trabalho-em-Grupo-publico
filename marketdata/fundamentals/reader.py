@@ -121,13 +121,11 @@ class Fundamentals:
 
     @property
     def restated_knowledge(self) -> Optional[pl.DataFrame]:
-        """Date and documents of the restated cells; None when the release does not have the file."""
+        """Date and documents of the restated cells; None when the release does not pin the file. A pinned file that is missing is an error."""
+        if "restated_knowledge" not in self.release.files:
+            return None
         if self._restated is None:
-            try:
-                path = self.release.path("restated_knowledge")
-            except ReleaseError:
-                return None
-            frame = pl.read_parquet(path, columns=KEY + ["variable", "restated_available_from", "restated_documents"])
+            frame = pl.read_parquet(self.release.path("restated_knowledge"), columns=KEY + ["variable", "restated_available_from", "restated_documents"])
             self._restated = frame.with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10), pl.col("restated_available_from").cast(pl.String).str.slice(0, 10))
         return self._restated
 
@@ -248,8 +246,8 @@ class Fundamentals:
 
     def value(self, company: str, variable: str, reference: Optional[str] = None, as_of: Optional[str] = None, basis: str = "pit", allow_stale: bool = False) -> Value:
         """One cell of the latest statement known at ``as_of``, or of ``reference``; the latest of the release without either. An empty cell comes as None with the reason in gap, never as an
-        older value: nao_conhecido_na_data when the statement or the cell came later, sem_demonstrativo when the release has no statement at that date, and for an indicator operando_vazio or
-        resultado_indefinido (zero denominator, pos of a non-positive value, overflow). ``allow_stale`` returns the latest non-null value known instead, and reference_date says how old it is."""
+        older value: nao_conhecido_na_data when no statement is known then, or the cell came later; sem_demonstrativo, without as_of only, when the release has no statement at that date, because
+        under as_of it would tell who never files; and for an indicator operando_vazio or resultado_indefinido (zero denominator, pos of a non-positive value, overflow). ``allow_stale`` returns the latest non-null value known instead, and reference_date says how old it is."""
         as_of, reference = iso_day(as_of, "as_of"), iso_day(reference, "reference")
         if as_of and basis != "pit":
             raise QueryError("basis='restated' usa informação posterior e não aceita as_of")
@@ -257,13 +255,11 @@ class Fundamentals:
         self._check(column, as_of)
         company_id = self._company(company, reference or as_of)
         rows = self._long(company_id, [column], reference, reference).sort("reference_date")
-        stamp = {"release": self.release.name, "as_of": as_of}
-        if rows.is_empty():
-            return Value(company_id, variable, None, reference, None, None, gap=NO_STATEMENT, **stamp)
         if as_of:
             rows = rows.filter(pl.col("knowledge_date") <= as_of)
-            if rows.is_empty():
-                return Value(company_id, variable, None, reference, None, None, gap=NOT_KNOWN, **stamp)
+        stamp = {"release": self.release.name, "as_of": as_of}
+        if rows.is_empty():
+            return Value(company_id, variable, None, reference, None, None, gap=NOT_KNOWN if as_of else NO_STATEMENT, **stamp)
         hidden = (pl.col("known_from") > as_of).fill_null(False) if as_of else pl.lit(False)
         if allow_stale:
             usable = rows.filter(pl.col("value").is_not_null() & ~hidden)

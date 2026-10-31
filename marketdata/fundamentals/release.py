@@ -85,6 +85,8 @@ def open_release(name: str = ANCHOR, root: Optional[Path] = None) -> Release:
         return Release(name, root, ANCHORS[name])
     entry = _live_entry(root, name)
     if entry:
+        if entry[0] in ANCHORS:
+            raise ReleaseError(f"o catálogo vivo não pode usar o nome da âncora: {entry[0]}")
         missing = sorted(set(ANCHORS[ANCHOR]) - OPTIONAL_FILES - set(entry[1]))
         if missing:
             raise ReleaseError(f"release {entry[0]}: sem os arquivos {missing}")

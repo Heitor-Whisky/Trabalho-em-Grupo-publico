@@ -71,6 +71,7 @@
   "datas_que_reprovaram": 51,
   "celulas": 584,
   "celulas_expostas": 433,
+  "expostas_nao_vistas": [],
   "exemplo": {
    "data": "2011-05-12",
    "celulas": 16,
@@ -130,9 +131,10 @@
   }
  },
  "simbolos_contra_pregoes": {
-  "conferidos": 20074,
+  "conferidos": 20069,
   "fora_de_tickers_at": 0,
-  "exemplos": []
+  "exemplos": [],
+  "aposentados_junto_do_sucessor": []
  },
  "tudo_ok": true
 }

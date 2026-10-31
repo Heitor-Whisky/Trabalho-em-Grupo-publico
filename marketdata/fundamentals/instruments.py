@@ -40,13 +40,15 @@ def clean_symbol(text: str) -> str:
 
 def _symbol_intervals(sources: list, trades: dict) -> list:
     """One interval per (company, share class, symbol chain, window) of ``sources``, oldest symbol first, dated by trades. An old symbol holds until the day before the next one's first trade: a rename
-    over a weekend must not leave the company without a ticker. A symbol of two companies has trades of both, so the source's window bounds it; with no window it says nothing and is left out."""
+    over a weekend must not leave the company without a ticker. Two cases have trades that are not the source's own, so its window bounds them and a source with no window is left out: a symbol of two
+    companies, and a retired symbol the company took back later (CTAX3 gave way to LIQO3 in 2018 and returned in 2025)."""
     end_of_data = max((last for _, last in trades.values()), default=None)
     censored = (date.fromisoformat(end_of_data) - timedelta(days=CENSORED_DAYS)).isoformat() if end_of_data else None
-    owners = {}
+    owners, retired = {}, set()
     for s in sources:
         for symbol in s["chain"]:
             owners.setdefault(symbol, set()).add(s["company_id"])
+        retired |= {(s["company_id"], symbol) for symbol in s["chain"][:-1]}
     rows = []
     for s in sources:
         following = s["chain"][1:] + [None]
@@ -54,7 +56,7 @@ def _symbol_intervals(sources: list, trades: dict) -> list:
             first, last = trades.get(symbol, (None, None))
             start = trades.get(successor, (None, None))[0]
             end = (date.fromisoformat(start) - timedelta(days=1)).isoformat() if start else (None if last and last >= censored else last)
-            if len(owners[symbol]) > 1:
+            if len(owners[symbol]) > 1 or (successor is None and (s["company_id"], symbol) in retired):
                 if not s["valid_from"]:
                     continue
                 first = max(first, s["valid_from"]) if first else None
