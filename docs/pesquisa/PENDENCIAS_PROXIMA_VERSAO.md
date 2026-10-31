@@ -15,7 +15,7 @@ base. O plano está em [PLANO_V17.md](PLANO_V17.md).
 - **Rótulos `concordante`.** Os 119 herdados não foram refeitos. Nenhum valor depende deles.
 - **Direitos: cerca de 30 janelas E10 "manter".** Sem prova de suspensão: ficam como estão.
 - **`ticker` do painel.** Nulo em 7.653 de 19.229 linhas, inclusive todas as 896 depois de 2025-09-30, desde a v12: o release só carrega a coluna adiante, e quem a escrevia não existe mais. Onde há valor, ele diverge do ticker da formação em 1.957 de 8.668 linhas. Consulte por `company_id`. A base não é afetada, porque usa `provider_symbol`.
-- **Teste instável da Fase 1.** Falhou uma vez (1.468 de 1.469), sem o nome registrado. Não foi identificado e não se repetiu nas suítes completas seguintes. A única falha parecida depois foi de teste novo, por tolerância de 1e-12 em coeficientes que variam 1e-11 entre execuções, e foi corrigida.
+- **Teste instável.** `tests/test_job_runner.py::test_cancel_ends_the_command_and_keeps_cancelled` falhou 2 vezes em cerca de 49 execuções (31/10/2026), uma delas na suíte completa, em cerca de 3 segundos e sem mudança nesse código. Pode ser a falha da Fase 1 (1.468 de 1.469), que ficou sem o nome registrado. Hipótese não provada: leitura de `job.json` durante a troca atômica no Windows. A mensagem de erro não foi capturada, então `job_runner.py` não foi alterado. A única falha parecida depois foi de teste novo, por tolerância de 1e-12 em coeficientes que variam 1e-11 entre execuções, e foi corrigida.
 - **Errata do LEIA_ME selado da v16.2:** o texto da Locamerica fala em outro mecanismo. O certo são os operandos `FY_prior` e `YTD_prior`, nas janelas ÚLTIMO, como consta na seção 4 deste arquivo. O arquivo selado não foi editado.
 
 ## 0h. Feito na v16.2 (30/10/2026)
