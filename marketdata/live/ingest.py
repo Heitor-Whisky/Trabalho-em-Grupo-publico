@@ -1,0 +1,140 @@
+"""From the annual CVM archives to candidate accounts: the steps that lived in the version scripts (preparar_v11.py, preparar_v16.py), in one place.
+
+Three steps, the same for a new vintage and for the proof against v17:
+1. treat: parser, historical identity and accounting treatment of one annual archive, for the companies of the selection;
+2. project: prepare() of one engine stage over a folder of released rows, which gives its candidate accounts and documents;
+3. append: new rows after the old ones. A row enters and never leaves: a new version of a document does not erase the earlier one, because CVM keeps only the surviving version.
+
+The non-controlling interest line (2.03.09) is added to every stage by with_minority: only the basic dictionary reads it, so prepare() of the other stages leaves it out.
+accounting_controls gives the reviewed rows of new documents, with the catalog of the release.
+"""
+import json
+import shutil
+from pathlib import Path
+from typing import Optional
+
+import polars as pl
+
+from marketdata.services.accounting_treatment import AccountingTreatment
+from marketdata.services.historical_identity import apply as apply_identity, bindings
+from marketdata.services.reference_service import ReferenceService
+from marketdata.sources.cvm.parser_statements import FinancialStatementsParser
+from marketdata.utils.files import atomic_write_parquet
+
+POLICY_FILE = Path("data/research/round5/research_policy_v1.json")
+REFERENCE = Path("data/research/round19/companies_reference_v16.parquet")
+SELECTION = Path("data/research/round19/selecao_v16.parquet")
+MANIFEST_MODEL = Path("data/research/round5/delivery_manifest.json")
+INCLUDED_MODEL = Path("data/research/round5/included_companies.parquet")
+SUPPLEMENTS = ["supplement_v11_2", "supplement_v12", "supplement_v16"]
+MINORITY, MINORITY_LABEL = "2.03.09", "Participação dos Acionistas Não Controladores"
+DOCUMENT_COLUMNS = ["company_id", "cd_cvm", "cnpj", "document_type", "period_type", "reference_date", "filing_version", "document_key"]
+CONTROL_RULES = {"owners_total_without_nci": {"version": "owners-total-without-nci-v12-20261016"}, "equity_supported_by_subaccounts": {"version": "equity-supported-by-subaccounts-v15-20261024"},
+                 "mechanical_zero_windows": {"version": "mechanical-zero-windows-v17-20261030"}}
+
+
+def load_reference(root: Path, targets: set) -> dict:
+    """The research reference with only ``targets`` selected, and the rows of the companies that have their own record since v11.2, in memory: the spreadsheet is not edited."""
+    policy = json.loads((root / POLICY_FILE).read_text("utf8"))
+    supplements = pl.read_parquet(root / REFERENCE).filter(pl.col("source_sheet").is_in(SUPPLEMENTS))
+    extra = set(supplements["internal_company_id"])
+    service = ReferenceService()
+    try:
+        reference = service.load(root / policy["reference"], historical_path=root / policy["historical_identifiers"])
+    finally:
+        service.md.close()
+    plain = set(targets) - extra
+    found = {c["internal_company_id"] for c in reference["Empresas"] if c.get("internal_company_id") in plain and c.get("resolved_cvm_code")}
+    if found != plain:
+        raise ValueError(f"companhias sem identidade resolvida na referência: {sorted(plain - found)[:10]}")
+    for company in reference["Empresas"]:
+        company["selected"] = company.get("internal_company_id") in plain
+    for row in reference.get("Identificadores_CVM", []):
+        row["selected"] = row.get("internal_company_id") in plain
+    keys = set(reference["Empresas"][0])
+    for row in supplements.filter(pl.col("internal_company_id").is_in(sorted(targets))).iter_rows(named=True):
+        if any(c.get("internal_company_id") == row["internal_company_id"] or c.get("codigo_cvm") == row["codigo_cvm"] for c in reference["Empresas"]):
+            raise ValueError(f"{row['internal_company_id']} já está na referência")
+        reference["Empresas"].append({k: v for k, v in row.items() if k in keys} | {"selected": True})
+    return reference
+
+
+def treat(path: Path, kind: str, year: int, reference: dict, start: str, end: str) -> Optional[pl.DataFrame]:
+    """Canonical rows of one annual archive, or None when it has no row of the selection."""
+    codes = sorted({x["codigo_cvm"] for x in bindings(reference)})
+    frame = FinancialStatementsParser().parse(path, company_cvm_codes=codes, start_reference_date=start, end_reference_date=end)
+    if frame.is_empty():
+        return None
+    expected = {x["resolved_cvm_code"]: x["cnpj_digits"] for x in reference["Empresas"] if x["selected"] and x.get("resolved_cvm_code")}
+    if any(expected.get(c) and n != expected[c] for c, n in frame.select("cd_cvm", "cnpj").unique().iter_rows()):
+        raise ValueError("identidade CVM/CNPJ divergente")
+    frame = apply_identity(frame, reference).with_columns(pl.lit(kind.upper()).alias("document_type"), pl.lit(year).alias("source_archive_year"), pl.lit("all").alias("export_version_mode"))
+    frame = frame.filter(pl.col("reference_date").is_between(pl.lit(start), pl.lit(end)))
+    return AccountingTreatment().transform(frame)["canonical"]
+
+
+def write_release_folder(folder: Path, frames: dict, root: Path) -> Path:
+    """The folder a stage reads: accounting_released/<name>.parquet, with the manifest and the included companies of the frozen model."""
+    released = Path(folder) / "accounting_released"
+    released.mkdir(parents=True, exist_ok=True)
+    for name, frame in frames.items():
+        atomic_write_parquet(released / f"{name}.parquet", frame)
+    shutil.copyfile(root / MANIFEST_MODEL, Path(folder) / "delivery_manifest.json")
+    included = pl.read_parquet(root / INCLUDED_MODEL)
+    companies = sorted({c for frame in frames.values() for c in frame["company_id"].unique().to_list()})
+    pl.read_parquet(root / SELECTION).filter(pl.col("company_id").is_in(companies)).select(included.columns).cast(included.schema).write_parquet(Path(folder) / "included_companies.parquet")
+    return Path(folder)
+
+
+def project(folder: Path, stage: dict, work: Path) -> tuple:
+    """(candidate accounts, documents) of one engine stage over a release folder. Imported here so that the import of this module stays light."""
+    from marketdata.services.derived_regeneration import ENGINES
+
+    cfg = json.loads(Path(stage["config"]).read_text("utf8"))
+    cfg.pop("preserve_from", None)
+    target = Path(work) / stage["name"]
+    cfg.update(input=str(folder), output=str(target))
+    config = Path(work) / f"{stage['name']}_config.json"
+    config.parent.mkdir(parents=True, exist_ok=True)
+    config.write_text(json.dumps(cfg, ensure_ascii=False), encoding="utf8")
+    return ENGINES[stage["engine"]](config).prepare()
+
+
+def minority_rows(frames: list) -> pl.DataFrame:
+    """2.03.09 of released rows, with the filter of prepare() (no equity column of the DMPL), one per canonical_id."""
+    from marketdata.services.quarterly_research import document_key_expr
+
+    parts = [f.filter((pl.col("account_code") == MINORITY) & pl.col("equity_column").fill_null("").eq("")).with_columns(pl.col("document_id").cast(pl.String), document_key_expr()) for f in frames]
+    rows = pl.concat(parts, how="diagonal_relaxed")
+    if rows.height and (set(rows["statement_type"].unique()) != {"BPP"} or set(rows["account_name"].unique()) != {MINORITY_LABEL}):
+        raise ValueError("2.03.09: demonstração ou rótulo inesperado")
+    return rows.unique("canonical_id", keep="first", maintain_order=True)
+
+
+def with_minority(accounts: pl.DataFrame, minority: pl.DataFrame) -> pl.DataFrame:
+    """The candidates of a stage with the 2.03.09 rows of their documents, with their columns and document metadata: the candidates decide which documents exist."""
+    meta = accounts.group_by("document_id").agg([pl.col(c).first() for c in DOCUMENT_COLUMNS])
+    present = accounts.filter(pl.col("account_code") == MINORITY)["canonical_id"]
+    own = minority.join(meta.select("document_id"), on="document_id", how="semi").filter(~pl.col("canonical_id").is_in(present.implode()))
+    return pl.concat([accounts, own.drop(DOCUMENT_COLUMNS).join(meta, on="document_id").select(accounts.columns).cast(accounts.schema)])
+
+
+def accounting_controls(frame: pl.DataFrame, catalog: dict, basic_config: dict, comparison_allowance: dict) -> pl.DataFrame:
+    """Reviewed rows of released documents, with the rules of the catalog."""
+    from marketdata.services.accounting_controls import AccountingControls
+
+    policy = {"precision_evidence": basic_config.get("precision_evidence", {}), "comparison_allowance": comparison_allowance, **CONTROL_RULES}
+    accounts = AccountingControls(catalog, policy).transform(frame)["accounts"]
+    bad = accounts.filter(pl.col("treatment_timeline").str.contains("correction_precondition_conflict|correction_rule_conflict"))
+    if bad.height:
+        raise ValueError(f"controles: {bad.height} linhas com conflito de regra")
+    return accounts
+
+
+def append(old_path: Path, added: pl.DataFrame, label: str) -> pl.DataFrame:
+    """Old rows first and unchanged, new rows after them."""
+    old = pl.read_parquet(old_path)
+    new = pl.concat([old, added.select(old.columns)], how="vertical_relaxed")
+    if new.schema != old.schema or new["canonical_id"].is_duplicated().any() or not new.head(old.height).equals(old):
+        raise ValueError(f"{label}: linhas anteriores alteradas ou canonical_id repetido")
+    return new

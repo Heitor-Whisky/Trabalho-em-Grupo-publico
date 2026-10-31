@@ -1,0 +1,78 @@
+{
+ "corte": "2026-07-31",
+ "documentos_retidos": 284,
+ "dos_zips": 274,
+ "companhias": 267,
+ "do_rad": 10,
+ "etapas": {
+  "pit_basic": {
+   "v17": 10782,
+   "refeitas": 10782,
+   "so_v17": 0,
+   "so_refeitas": 0,
+   "colunas_diferentes": {},
+   "contas_so_v17": {},
+   "contas_so_refeitas": {},
+   "identicas": true
+  },
+  "pit_legacy": {
+   "v17": 25916,
+   "refeitas": 25916,
+   "so_v17": 0,
+   "so_refeitas": 0,
+   "colunas_diferentes": {},
+   "contas_so_v17": {},
+   "contas_so_refeitas": {},
+   "identicas": true
+  },
+  "pit_current": {
+   "v17": 35618,
+   "refeitas": 35618,
+   "so_v17": 0,
+   "so_refeitas": 0,
+   "colunas_diferentes": {},
+   "contas_so_v17": {},
+   "contas_so_refeitas": {},
+   "identicas": true
+  },
+  "reapresentado_basic": {
+   "v17": 10782,
+   "refeitas": 10782,
+   "so_v17": 0,
+   "so_refeitas": 0,
+   "colunas_diferentes": {},
+   "contas_so_v17": {},
+   "contas_so_refeitas": {},
+   "identicas": true
+  },
+  "reapresentado_legacy": {
+   "v17": 25916,
+   "refeitas": 25916,
+   "so_v17": 0,
+   "so_refeitas": 0,
+   "colunas_diferentes": {},
+   "contas_so_v17": {},
+   "contas_so_refeitas": {},
+   "identicas": true
+  },
+  "reapresentado_current": {
+   "v17": 35618,
+   "refeitas": 35618,
+   "so_v17": 0,
+   "so_refeitas": 0,
+   "colunas_diferentes": {},
+   "contas_so_v17": {},
+   "contas_so_refeitas": {},
+   "identicas": true
+  }
+ },
+ "controles": {
+  "refeitas": 587708,
+  "na_v17": 36552,
+  "fora_do_arquivo_v17": 551156,
+  "fora_com_tratamento": 551156,
+  "colunas_diferentes": {},
+  "identicas": true
+ },
+ "tudo_ok": true
+}
