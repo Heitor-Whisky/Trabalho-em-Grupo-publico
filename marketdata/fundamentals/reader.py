@@ -17,7 +17,7 @@ from typing import Iterable, Optional, Union
 import polars as pl
 
 from marketdata.api import QueryResult
-from marketdata.fundamentals.columns import REFUSALS, SAFE_AT_A_DATE
+from marketdata.fundamentals.columns import LABEL_SUFFIX, NUMBERS_AT_A_DATE, REFUSALS, SAFE_AT_A_DATE, labelled_cell
 from marketdata.fundamentals.derived import REGISTRY, Indicator, IndicatorError, ad_hoc, validate
 from marketdata.fundamentals.instruments import Instruments, plain
 from marketdata.fundamentals.release import ANCHOR, QueryError, Release, ReleaseError, iso_day, open_release
@@ -27,6 +27,9 @@ SHEET = ["revenue_ttm", "ebit_ttm", "ebitda_ttm", "net_income_total_ttm", "cfo_t
          "roe_total_ttm", "roa_ttm", "asset_turnover_ttm", "net_debt_ebitda"]
 NOT_KNOWN = "nao_conhecido_na_data"
 NO_VALUE = "sem_valor_na_data"
+NO_STATEMENT = "sem_demonstrativo"
+EMPTY_OPERAND = "operando_vazio"
+RESERVED = {"company_id", "ticker", "provider_symbol", "current_name", "current_sector", "reference_date", "knowledge_date", "variable", "value", "known_from", "route", "observation_document"}
 Variables = Union[str, Iterable[str]]
 
 
@@ -39,9 +42,9 @@ def text_lists(frame: pl.DataFrame) -> pl.DataFrame:
 class Result(QueryResult):
     """A table stamped with the release that produced it."""
 
-    def __init__(self, df: pl.DataFrame, release: str, as_of: Optional[str] = None):
+    def __init__(self, df: pl.DataFrame, release: str, as_of: Optional[str] = None, total: Optional[int] = None):
         super().__init__(df)
-        self.release, self.as_of = release, as_of
+        self.release, self.as_of, self.total = release, as_of, df.height if total is None else total
 
     def to_csv(self, path) -> None:
         text_lists(self.data).write_csv(path)
@@ -81,13 +84,16 @@ class Fundamentals:
         with self.release.path("columns").open(encoding="utf8", newline="") as handle:
             self.classes = {r["coluna"]: r["classe"] for r in csv.DictReader(handle)}
         self.instruments = Instruments(self.release)
+        taken = sorted(set(REGISTRY) & (set(self.schema) | RESERVED))
+        if taken:
+            raise IndicatorError(f"indicadores do catálogo com nome de coluna: {taken}")
         self.indicators = dict(REGISTRY)
         self._dictionary = self._knowledge = self._restated = None
 
     def define(self, name: str, expression: str, definition: str = "", unit: str = "") -> Indicator:
         """An indicator for this session, used by name in every query. For the permanent catalog, see derived.register."""
-        if name in self.schema:
-            raise IndicatorError(f"{name} já é coluna do painel")
+        if name in self.schema or name in RESERVED:
+            raise IndicatorError(f"{name} já é coluna do painel ou da resposta")
         if name in REGISTRY:
             raise IndicatorError(f"{name} já está no catálogo")
         if ad_hoc(name):
@@ -171,13 +177,13 @@ class Fundamentals:
         if len(kinds) > 1:
             raise QueryError(f"colunas numéricas e não numéricas juntas: peça separado ({', '.join(names)})")
         routes = {self._route(n): n for n in names if self._route(n)}
-        extras = [c for c in ("selection_knowledge_date", "provider_symbol") if c not in names]
-        wide = text_lists(frame.select(*KEY, "knowledge_date", "observation_document", *extras, *names, *routes).collect())
+        wide = text_lists(frame.with_columns(pl.col("selection_knowledge_date").alias("@selecao"), pl.col("provider_symbol").alias("@simbolo"))
+                          .select(*KEY, "knowledge_date", "observation_document", "@selecao", "@simbolo", *names, *routes).collect())
         if kinds == {True}:
             wide = wide.with_columns(pl.col(n).cast(pl.Float64) for n in names)
         elif len({str(wide.schema[n]) for n in names}) > 1:
             wide = wide.with_columns(pl.col(n).cast(pl.String) for n in names)
-        index = KEY + ["knowledge_date", "observation_document"] + extras
+        index = KEY + ["knowledge_date", "observation_document", "@selecao", "@simbolo"]
         long = wide.drop(*routes).unpivot(on=names, index=index, variable_name="variable", value_name="value")
         if routes:
             route = wide.select(*KEY, *routes).rename(routes).unpivot(on=list(routes.values()), index=KEY, variable_name="variable", value_name="route")
@@ -187,21 +193,24 @@ class Fundamentals:
         return self._known_from(long)
 
     def _known_from(self, long: pl.DataFrame) -> pl.DataFrame:
+        """A cell's date, by class. Accounting cells and labels count from the statement or the cell's own later date; a label of a cell follows that cell. Market columns count from the selection;
+        restated cells from their restatement. Every other class has no date here, and known_from stays empty instead of showing the statement's."""
         kind = pl.col("variable").replace_strict(self.classes, default="diagnostico", return_dtype=pl.String)
-        market = kind == "mercado"
-        out = long.with_columns(market.alias("@mercado"), kind.is_in(["reapresentado", "base_unica"]).alias("@reap"), pl.col("variable").str.replace("_restated$", "").alias("@base"))
-        out = out.join(self.knowledge.rename({"known_from": "@late"}), on=KEY + ["variable"], how="left")
+        out = long.with_columns((kind == "mercado").alias("@mercado"), (kind == "reapresentado").alias("@reap"), kind.is_in(sorted(NUMBERS_AT_A_DATE)).alias("@contabil"),
+                                pl.col("variable").str.replace("_restated$", "").alias("@base"), pl.col("variable").str.replace(LABEL_SUFFIX.pattern, "").alias("@celula"))
+        late = self.knowledge.rename({"known_from": "@late", "variable": "@celula"})
+        out = out.join(late, on=KEY + ["@celula"], how="left")
         restated = self.restated_knowledge
         if restated is None:
             out = out.with_columns(pl.lit(None, pl.String).alias("restated_available_from"), pl.lit(None, pl.String).alias("@docs"))
         else:
             docs = restated.with_columns(pl.col("restated_documents").cast(pl.List(pl.String)).list.join("; ").alias("@docs")).drop("restated_documents").rename({"variable": "@base"})
             out = out.join(docs, on=KEY + ["@base"], how="left")
-        return (out.with_columns(pl.when("@mercado").then(pl.col("selection_knowledge_date").str.slice(0, 10)).when("@reap").then(pl.col("restated_available_from"))
-                                 .otherwise(pl.coalesce("@late", "knowledge_date")).alias("known_from"),
+        return (out.with_columns(pl.when("@mercado").then(pl.col("@selecao").str.slice(0, 10)).when("@reap").then(pl.col("restated_available_from"))
+                                 .when("@contabil").then(pl.coalesce("@late", "knowledge_date")).alias("known_from"),
                                  pl.when("@reap").then(pl.col("@docs")).otherwise(pl.col("observation_document")).alias("observation_document"),
-                                 pl.when("@mercado").then(pl.col("provider_symbol")).alias("provider_symbol"))
-                .drop("@mercado", "@reap", "@base", "@late", "@docs", "restated_available_from", "selection_knowledge_date", strict=False))
+                                 pl.when("@mercado").then(pl.col("@simbolo")).alias("provider_symbol"))
+                .drop("@mercado", "@reap", "@contabil", "@base", "@celula", "@late", "@docs", "@selecao", "@simbolo", "restated_available_from", strict=False))
 
     def _long(self, company_id: str, names: list, start: Optional[str], end: Optional[str]) -> pl.DataFrame:
         """Long rows of panel columns and indicators. An indicator is known from the latest of its operands, and null when one is."""
@@ -215,12 +224,13 @@ class Fundamentals:
             values = base.select(*index, "variable", "value").pivot(on="variable", index=index, values="value")
             dates = base.select(*KEY, "variable", "known_from").pivot(on="variable", index=KEY, values="known_from")
             routes = base.select(*KEY, "variable", "route").pivot(on="variable", index=KEY, values="route")
-            statements = base.select(*KEY, "observation_document").unique(KEY)
+            documents = base.select(*KEY, "variable", "observation_document").pivot(on="variable", index=KEY, values="observation_document")
             for name, i in indicators.items():
                 used = list(i.operands)
                 known = dates.select(*KEY, pl.when(pl.any_horizontal(pl.col(used).is_null())).then(None).otherwise(pl.max_horizontal(used)).alias("known_from"))
-                route = routes.select(*KEY, pl.concat_list(used).list.drop_nulls().list.unique().list.sort().list.join("+").alias("route"))
-                frames.append(values.select(*index, pl.lit(name).alias("variable"), i.expr().alias("value")).join(known, on=KEY).join(route, on=KEY).join(statements, on=KEY)
+                route = routes.select(*KEY, pl.concat_list(used).list.drop_nulls().list.unique().list.sort().list.join("+").alias("route")).with_columns(pl.col("route").replace("", None))
+                document = documents.select(*KEY, pl.concat_list(used).list.drop_nulls().list.unique().list.sort().list.join("; ").alias("observation_document")).with_columns(pl.col("observation_document").replace("", None))
+                frames.append(values.select(*index, pl.lit(name).alias("variable"), i.expr().alias("value")).join(known, on=KEY).join(route, on=KEY).join(document, on=KEY)
                               .with_columns(pl.lit(None, pl.String).alias("provider_symbol")).select(base.columns))
         return pl.concat(frames) if frames else base.head(0)
 
@@ -248,7 +258,7 @@ class Fundamentals:
             rows = rows.filter(pl.col("knowledge_date") <= as_of)
         stamp = {"release": self.release.name, "as_of": as_of}
         if rows.is_empty():
-            return Value(company_id, variable, None, reference, None, None, gap=NOT_KNOWN if as_of else None, **stamp)
+            return Value(company_id, variable, None, reference, None, None, gap=NOT_KNOWN if as_of else NO_STATEMENT, **stamp)
         hidden = pl.col("known_from").is_null() | (pl.col("known_from") > as_of) if as_of else pl.lit(False)
         if allow_stale:
             usable = rows.filter(pl.col("value").is_not_null() & ~hidden)
@@ -256,7 +266,8 @@ class Fundamentals:
         r = rows.with_columns(hidden.alias("@oculta")).row(-1, named=True)
         if r["@oculta"]:
             return Value(company_id, variable, None, r["reference_date"], None, None, gap=NOT_KNOWN, **stamp)
-        gap = None if r["value"] is not None else (NO_VALUE if as_of else self._gap(company_id, column, r["reference_date"]))
+        empty = EMPTY_OPERAND if column not in self.schema else NO_VALUE
+        gap = None if r["value"] is not None else (empty if as_of else self._gap(company_id, column, r["reference_date"]) or empty)
         return Value(company_id, variable, r["value"], r["reference_date"], r["known_from"], r["observation_document"], gap=gap, route=r["route"] or None, provider_symbol=r["provider_symbol"], **stamp)
 
     def _gap(self, company_id: str, variable: str, reference: Optional[str]) -> Optional[str]:
@@ -266,7 +277,8 @@ class Fundamentals:
             return None
         if column in self.schema:
             found = self._panel().filter((pl.col("company_id") == company_id) & (pl.col("reference_date") == reference)).select(column).collect()
-            return found[column][0] if found.height else None
+            if found.height and found[column][0] is not None:
+                return found[column][0]
         try:
             rows = self.provenance(company_id, reference, variable).data
         except (ReleaseError, QueryError):
@@ -307,10 +319,12 @@ class Fundamentals:
         return Result(out.select(columns).sort("company_id"), self.release.name, as_of)
 
     def _hide_unknown(self, rows: pl.DataFrame, columns: list, as_of: str) -> pl.DataFrame:
-        late = self.knowledge.filter(pl.col("variable").is_in(columns) & (pl.col("known_from") > as_of))
-        for name in late["variable"].unique().to_list():
-            hidden = late.filter(pl.col("variable") == name).select(KEY).with_columns(pl.lit(True).alias("@oculta"))
-            rows = rows.join(hidden, on=KEY, how="left").with_columns(pl.when(pl.col("@oculta").is_null()).then(pl.col(name)).otherwise(None).alias(name)).drop("@oculta")
+        cells = {c: labelled_cell(c) for c in columns}
+        late = self.knowledge.filter(pl.col("variable").is_in(sorted(set(cells.values()))) & (pl.col("known_from") > as_of))
+        for name, cell in cells.items():
+            hidden = late.filter(pl.col("variable") == cell).select(KEY).with_columns(pl.lit(True).alias("@oculta"))
+            if hidden.height:
+                rows = rows.join(hidden, on=KEY, how="left").with_columns(pl.when(pl.col("@oculta").is_null()).then(pl.col(name)).otherwise(None).alias(name)).drop("@oculta")
         market = [c for c in columns if self.classes.get(c) == "mercado"]
         if market:
             late_row = pl.col("selection_knowledge_date").is_null() | (pl.col("selection_knowledge_date").str.slice(0, 10) > as_of)
@@ -340,8 +354,8 @@ class Fundamentals:
         else:
             cells = self._long(company_id, names, last, last)
             if as_of:
-                cells = cells.with_columns(pl.when(pl.col("known_from").is_null() | (pl.col("known_from") > as_of)).then(None).otherwise(pl.col("value")).alias("value"),
-                                           pl.when(pl.col("known_from").is_null() | (pl.col("known_from") > as_of)).then(None).otherwise(pl.col("known_from")).alias("known_from"))
+                hidden = pl.col("known_from").is_null() | (pl.col("known_from") > as_of)
+                cells = cells.with_columns(pl.when(hidden).then(None).otherwise(pl.col(c)).alias(c) for c in ("value", "route", "known_from"))
             labels = self.dictionary.select("variable", "label", "unit").unique("variable")
             indicators = cells.join(labels, on="variable", how="left").select("variable", "label", "value", "unit", "reference_date", "known_from", "route").sort("variable")
         return Sheet(identity, coverage, indicators, self.release.name, as_of)
@@ -352,7 +366,7 @@ class Fundamentals:
         reference = iso_day(reference, "reference")
         self._check(variable, None)
         kind = self.classes.get(variable)
-        if kind not in ("contabil", "reapresentado") or (kind == "reapresentado" and not variable.endswith("_restated")):
+        if kind not in ("contabil", "reapresentado") or (kind == "reapresentado" and (not variable.endswith("_restated") or "__" in variable)):
             raise QueryError(f"{variable} não tem linhagem própria: use a variável contábil de origem")
         company_id = self._company(company, reference)
         restated = kind == "reapresentado"
@@ -364,9 +378,9 @@ class Fundamentals:
                 .filter(pl.col("reference_date") == reference).collect())
         return Result(rows, self.release.name)
 
-    def search_dictionary(self, text: str, limit: int = 30) -> Result:
+    def search_dictionary(self, text: str, limit: Optional[int] = 30) -> Result:
         """Variables whose name, label or definition has every word of ``text``, ignoring case and accents, with the restriction note and the column's class; panel columns first. Panel columns
-        without a dictionary row are found by name."""
+        without a dictionary row are found by name. Result.total says how many matched; limit=None returns them all."""
         words = [w for w in plain(text).split() if len(w) > 2]
         if not words:
             raise QueryError("informe ao menos uma palavra com três letras")
@@ -377,4 +391,5 @@ class Fundamentals:
                                                        pl.col("variable").is_in(list(self.schema)).alias("no_painel"), pl.col("variable").replace_strict(self.classes, default=None, return_dtype=pl.String).alias("classe"))
         for word in words:
             frame = frame.filter(pl.col("@texto").str.contains(word, literal=True) | pl.col("variable").str.to_uppercase().str.contains(word, literal=True))
-        return Result(frame.sort("no_painel", "variable", descending=[True, False]).head(limit).drop("@texto"), self.release.name)
+        ordered = frame.sort("no_painel", "variable", descending=[True, False]).drop("@texto")
+        return Result(ordered if limit is None else ordered.head(limit), self.release.name, total=ordered.height)

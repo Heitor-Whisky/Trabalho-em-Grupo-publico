@@ -2,6 +2,7 @@
 import datetime
 import json
 
+import pandas as pd
 import polars as pl
 import pytest
 
@@ -11,7 +12,7 @@ from marketdata.fundamentals.release import ANCHOR, iso_day
 from marketdata.utils.code_identity import import_closure
 
 FILES = {"panel": "painel.parquet", "dictionary": "dicionario.parquet", "companies": "empresas.parquet", "columns": "colunas.csv", "knowledge": "conhecimento.parquet", "lineage": "longo.parquet",
-         "lineage_restated": "longo_r.parquet", "restated_knowledge": "reap.parquet", "instruments": "candidatos.csv", "ticker_windows": "janelas.csv", "successions": "sucessoes.csv"}
+         "lineage_restated": "longo_r.parquet", "restated_knowledge": "reap.parquet", "instruments": "candidatos.csv", "ticker_windows": "janelas.csv", "successions": "sucessoes.csv", "symbol_dates": "tickers.csv"}
 LINEAGE = {"revenue_ttm", "assets", "net_debt_identified"}
 
 
@@ -22,7 +23,7 @@ def f(tmp_path):
         "knowledge_date": ["2023-03-01", "2023-05-10", "2023-08-10", "2023-05-15", "2015-05-10"], "observation_document": ["d1", "d2", "d3", "d4", "d5"], "ticker": ["VELH3", None, None, None, None],
         "provider_symbol": ["AAAA4.SA", "AAAA4.SA", "AAAA4.SA", None, None], "selection_knowledge_date": ["2023-03-01", "2023-09-01", "2023-09-01", None, None], "mean_daily_volume": [10.0, 20.0, 30.0, None, None],
         "revenue_ttm": [100.0, 110.0, None, 50.0, 7.0], "assets": [1000.0, 1100.0, 1200.0, 500.0, 9.0], "net_debt_identified": [5, 6, 7, 8, 9], "revenue_ttm_restated": [101.0, 111.0, 121.0, 51.0, 7.0],
-        "revenue_ttm_yoy_single_basis": [0.1, 0.2, 0.3, 0.4, 0.5], "revenue_ttm_yoy__prior_restatement_pct": [0.0, 0.1, 0.2, 0.3, 0.4], "return_yahoo_adj_3m": [0.1, 0.2, 0.3, 0.4, 0.5], "revenue_ttm__gap": ["available"] * 5,
+        "revenue_ttm_yoy_single_basis": [0.1, 0.2, 0.3, 0.4, 0.5], "revenue_ttm_yoy__prior_restated": [False] * 5, "revenue_ttm_yoy__prior_restatement_pct": [0.0, 0.1, 0.2, 0.3, 0.4], "return_yahoo_adj_3m": [0.1, 0.2, 0.3, 0.4, 0.5], "revenue_ttm__gap": ["available"] * 5,
         "revenue_ttm__gap_cause": [None, None, "sem_documento", None, None], "revenue_ttm__route_class": ["same_cutoff_derivation", "continuity_hypothesis", None, None, None], "net_income_owners_icpc09_ttm": [1.0] * 5,
         "last_component_available_from": [None, "2023-07-01", None, None, None], "flag": [True, False, True, False, True], "nota": ["x", "y", "z", "w", "v"], "lista": [["a"], ["b", "c"], [], ["d"], ["e"]],
         "nao_classificada": [1.0] * 5})
@@ -41,6 +42,8 @@ def f(tmp_path):
                      schema_overrides={"reasons": pl.List(pl.String)}).write_parquet(tmp_path / FILES[key])
     (tmp_path / FILES["instruments"]).write_text("company_id,ticker,share_class,valid_from,valid_to,predecessor_ticker\nA,AAAA3,ON,2020-01-01,2021-12-31,\nB,AAAA3,ON,2022-01-01,,\n"
                                                  "A,AAAA4,PN,2022-01-01,,VELH3\nA,AAAA3F,ON,2022-01-01,,\nC,GAMA3,ON,2011-01-01,2016-01-01,\nC,NOVA3,ON,2011-01-01,,GAM1>GAM2\n", encoding="utf8")
+    (tmp_path / FILES["symbol_dates"]).write_text("ticker,first_trade,last_trade\nAAAA3,2020-01-01,2030-01-01\nAAAA4,2023-01-01,2030-01-01\nAAAA3F,2022-01-01,2030-01-01\nVELH3,2019-01-01,2022-12-31\n"
+                                                  "GAMA3,2011-01-01,2016-01-01\nGAM1,2011-01-01,2012-01-01\nGAM2,2012-06-01,2014-01-01\nNOVA3,2014-06-01,2030-01-01\n", encoding="utf8")
     (tmp_path / FILES["ticker_windows"]).write_text("company_id,ticker,isin,valid_from,valid_to\n", encoding="utf8")
     (tmp_path / FILES["successions"]).write_text("company_id,provider_symbol\n", encoding="utf8")
     return Fundamentals(Release("teste", tmp_path, FILES))
@@ -62,7 +65,7 @@ def test_a_company_is_found_by_code_cnpj_old_symbol_and_name(f):
 
 
 def test_a_piece_of_a_word_or_a_stray_number_finds_nobody(f):
-    for text in ("LFA", "GAM", "999", "12.345", ""):
+    for text in ("LFA", "GAM", "999", "12.345", "1.23", "-123", "", "12/3"):
         with pytest.raises(IdentifierError):
             f.instruments.resolve(text)
 
@@ -72,7 +75,13 @@ def test_the_ticker_comes_from_dated_intervals_with_the_main_class_first(f):
     assert f.instruments.ticker_at("C", "2030-01-01") == "NOVA3"
 
 
-def test_an_old_symbol_holds_until_its_last_panel_label(f):
+def test_a_symbol_exists_only_between_its_trades(f):
+    assert f.instruments.tickers_at("C", "2012-03-01") == ["GAM1", "GAMA3"] and f.instruments.tickers_at("C", "2013-01-01") == ["GAM2", "GAMA3"]
+    assert f.instruments.tickers_at("C", "2012-05-31") == ["GAM1", "GAMA3"] and f.instruments.tickers_at("C", "2012-06-01") == ["GAM2", "GAMA3"]
+    assert "NOVA3" not in f.instruments.tickers_at("C", "2013-01-01") and "GAM1" in f.instruments.tickers_until("C", "2011-06-01") and "NOVA3" not in f.instruments.tickers_until("C", "2011-06-01")
+
+
+def test_an_old_symbol_holds_until_its_last_trade(f):
     assert "VELH3" in f.instruments.tickers_at("A", "2022-12-31") and "VELH3" not in f.instruments.tickers_at("A", "2023-06-30")
     assert "AAAA4" not in f.instruments.tickers_at("A", "2022-06-30")
 
@@ -99,11 +108,11 @@ def test_as_of_returns_what_was_known_on_the_date(f):
     assert f.value("A", "assets").reference_date == "2023-06-30"
 
 
-@pytest.mark.parametrize("bad", ["2024-6-30", "30/06/2024", "2024/06/30", "20240630", "06/30/2024", "2023-02-30", "ontem", 20240630])
+@pytest.mark.parametrize("bad", ["2024-6-30", "30/06/2024", "2024/06/30", "20240630", "06/30/2024", "2023-02-30", "ontem", 20240630, "", " ", float("nan"), pd.NaT])
 def test_a_date_in_any_other_form_is_refused_everywhere(f, bad):
     for query in (lambda: f.value("A", "assets", as_of=bad), lambda: f.value("A", "assets", reference=bad), lambda: f.series("A", ["assets"], as_of=bad), lambda: f.series("A", ["assets"], start=bad),
                   lambda: f.cross_section(["assets"], as_of=bad), lambda: f.cross_section(["assets"], reference=bad), lambda: f.company_sheet("A", as_of=bad), lambda: f.instruments.resolve("AAAA3", bad),
-                  lambda: f.instruments.ticker_at("A", bad), lambda: f.provenance("A", bad, "revenue_ttm")):
+                  lambda: f.instruments.ticker_at("A", bad), lambda: f.instruments.tickers_until("A", bad), lambda: f.provenance("A", bad, "revenue_ttm")):
         with pytest.raises(QueryError, match="inválida"):
             query()
 
@@ -159,6 +168,33 @@ def test_only_classified_safe_columns_pass_under_as_of(f, column):
             query()
 
 
+def test_a_label_waits_for_the_cell_it_describes(f):
+    hidden = f.value("A", "revenue_ttm__route_class", as_of="2023-06-01")
+    assert (hidden.value, hidden.gap) == (None, "nao_conhecido_na_data")
+    assert f.value("A", "revenue_ttm__route_class", as_of="2023-07-02").value == "continuity_hypothesis"
+    assert f.cross_section(["revenue_ttm__route_class"], as_of="2023-06-01").data.filter(pl.col("company_id") == "A")["revenue_ttm__route_class"].item() is None
+    row = f.company_sheet("A", as_of="2023-06-01").indicators.filter(pl.col("variable") == "revenue_ttm").row(0, named=True)
+    assert row["route"] is None and row["value"] is None
+
+
+def test_columns_without_a_date_here_have_no_known_from(f):
+    for column in ("return_yahoo_adj_3m", "net_income_owners_icpc09_ttm", "last_component_available_from", "revenue_ttm_yoy_single_basis"):
+        assert f.value("A", column, reference="2023-03-31").known_from is None
+        assert f.series("A", [column]).data["known_from"].null_count() == 3
+
+
+def test_the_instrument_columns_can_be_asked_for(f):
+    assert f.value("A", "provider_symbol", reference="2022-12-31").value == "AAAA4.SA"
+    assert f.series("A", ["selection_knowledge_date"]).data.height == 3
+    assert f.series("A", ["selection_knowledge_date", "provider_symbol"]).data.height == 6
+    assert "provider_symbol" in f.cross_section(["provider_symbol"], reference="2022-12-31").data.columns
+
+
+def test_market_columns_and_mixed_scope_lists_with_later_content_are_refused():
+    for column in ("candidate_count", "calculable_candidates", "variables_mixed_scope", "has_mixed_scope_rolling_values"):
+        assert classify(column, LINEAGE) == "diagnostico"
+
+
 def test_a_column_nobody_classified_is_refused(f):
     del f.classes["assets"]
     with pytest.raises(QueryError, match="as_of"):
@@ -167,7 +203,7 @@ def test_a_column_nobody_classified_is_refused(f):
 
 def test_classify_fails_closed():
     assert classify("coluna_nova", LINEAGE) == "diagnostico" and classify("revenue_ttm", LINEAGE) == "contabil"
-    assert classify("revenue_ttm_yoy__prior_restatement_pct", LINEAGE) == "reapresentado" and classify("x_single_basis", LINEAGE) == "base_unica"
+    assert classify("revenue_ttm_yoy__prior_restatement_pct", LINEAGE) == "comparacao" and classify("x_single_basis", LINEAGE) == "base_unica"
 
 
 def test_a_market_column_counts_from_its_own_date_and_says_its_instrument(f):
@@ -246,7 +282,7 @@ def test_provenance_of_first_reported_and_restated(f):
     assert "calculation_json" not in first.data.columns and first.data["value"].item() == 110.0
     assert "calculation_json" in f.provenance("A", "2023-03-31", "revenue_ttm", full=True).data.columns
     assert f.provenance("A", "2023-03-31", "revenue_ttm_restated").data["value"].item() == 111.0
-    for bad in ("nao_existe", "revenue_ttm__gap"):
+    for bad in ("nao_existe", "revenue_ttm__gap", "revenue_ttm_yoy__prior_restated"):
         with pytest.raises(QueryError):
             f.provenance("A", "2023-03-31", bad)
 
@@ -256,6 +292,8 @@ def test_the_dictionary_shows_restrictions_and_finds_undocumented_columns(f):
     assert found.filter(pl.col("variable") == "return_yahoo_adj_3m")["restriction_note"].item() == "Não usar como retorno da base" and "classe" in found.columns
     assert "last_component_available_from" in f.search_dictionary("component").data["variable"].to_list()
     assert f.search_dictionary("receita liquida").data["variable"].to_list() == ["revenue_ttm"]
+    limited = f.search_dictionary("revenue", limit=1)
+    assert limited.data.height == 1 and limited.total > 1 and f.search_dictionary("revenue", limit=None).data.height == limited.total
     with pytest.raises(QueryError, match="três letras"):
         f.search_dictionary("de a")
 
@@ -314,7 +352,7 @@ def test_an_indicator_can_be_named_for_the_session(f):
 
 def test_an_indicator_cannot_take_the_name_of_a_column_or_a_catalog_entry(f):
     register(Indicator("catalogado_teste", "assets + 1"))
-    for name in ("assets", "catalogado_teste", "nome com espaco"):
+    for name in ("assets", "catalogado_teste", "nome com espaco", "current_name", "ticker", "value"):
         with pytest.raises(IndicatorError):
             f.define(name, "assets * 2")
 
@@ -326,9 +364,38 @@ def test_expressions_are_only_arithmetic(f, bad):
 
 
 def test_expressions_have_a_size_limit(f):
-    for bad in ("assets" + " + assets" * 200, "(" * 200 + "assets" + ")" * 200):
+    for bad in ("assets" + " + assets" * 200, "(" * 200 + "assets" + ")" * 200, "pos(" * 18 + "assets" + ")" * 18, "1/(" * 19 + "assets" + ")" * 19, "pos(1/" * 9 + "assets" + ")" * 9):
         with pytest.raises(IndicatorError):
             f.value("A", bad)
+
+
+def test_a_catalog_entry_with_the_name_of_a_column_stops_the_reader(f):
+    from marketdata.fundamentals import derived
+
+    derived.REGISTRY["assets"] = Indicator("assets", "revenue_ttm * 2")
+    try:
+        with pytest.raises(IndicatorError, match="nome de coluna"):
+            Fundamentals(f.release)
+    finally:
+        del derived.REGISTRY["assets"]
+
+
+@pytest.mark.parametrize("bad", ["1e999 * assets", "assets - 1e999", "assets / 1e999", "assets * 1e16"])
+def test_a_number_out_of_range_is_refused(f, bad):
+    with pytest.raises(IndicatorError, match="fora do limite"):
+        f.value("A", bad)
+
+
+def test_a_derived_value_cites_every_operand_document_and_no_empty_route(f):
+    row = f.series("A", ["revenue_ttm_restated / revenue_ttm_restated"]).data.filter(pl.col("reference_date") == "2023-03-31").row(0, named=True)
+    assert row["observation_document"] == "dr1; dr2"
+    assert f.series("A", ["assets * 2"]).data["route"].to_list() == [None, None, None]
+
+
+def test_an_empty_value_always_says_why(f):
+    assert f.value("A", "revenue_ttm / assets", reference="2023-06-30").gap == "operando_vazio"
+    assert f.value("B", "mean_daily_volume", reference="2023-03-31").gap == "sem_valor_na_data"
+    assert f.value("A", "assets", reference="2030-01-01").gap == "sem_demonstrativo"
 
 
 def test_an_expression_needs_a_numeric_column_of_the_panel(f):
@@ -344,10 +411,16 @@ def test_an_expression_needs_a_numeric_column_of_the_panel(f):
         f.value("A", "mean_daily_volume / assets")
 
 
-@pytest.mark.parametrize("expression", ["revenue_ttm_restated / assets", "revenue_ttm_yoy_single_basis * assets", "revenue_ttm_restated * revenue_ttm_yoy_single_basis", "assets * revenue_ttm_yoy__prior_restatement_pct"])
+@pytest.mark.parametrize("expression", ["revenue_ttm_restated / assets", "revenue_ttm_yoy_single_basis * assets", "revenue_ttm_restated * revenue_ttm_yoy_single_basis"])
 def test_the_three_bases_never_mix(f, expression):
     with pytest.raises(IndicatorError, match="mistura"):
         f.value("A", expression)
+
+
+def test_a_restatement_comparison_enters_no_expression(f):
+    for expression in ("assets * revenue_ttm_yoy__prior_restatement_pct", "revenue_ttm_restated * revenue_ttm_yoy__prior_restatement_pct"):
+        with pytest.raises(IndicatorError, match="não entram"):
+            f.value("A", expression)
 
 
 def test_look_ahead_stays_refused_inside_an_expression(f):

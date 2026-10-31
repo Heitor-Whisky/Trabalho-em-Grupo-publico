@@ -5,39 +5,51 @@
  "diferencas": 0,
  "exemplos": [],
  "oraculo": {
-  "celulas_com_as_of": 59550,
+  "celulas_com_as_of": 136798,
   "datas": [
    "2012-06-30",
+   "2013-11-01",
+   "2014-04-04",
+   "2014-11-01",
    "2014-12-31",
    "2016-06-30",
    "2018-12-31",
    "2019-11-12",
+   "2020-01-12",
    "2020-06-30",
+   "2020-09-01",
+   "2020-10-01",
+   "2020-12-01",
+   "2021-01-01",
    "2021-05-12",
    "2022-12-31",
    "2024-06-30",
    "2026-03-31"
   ],
-  "variaveis": 18,
+  "variaveis": 24,
   "vazamentos": []
  },
- "controle_negativo": {
-  "datas_que_reprovaram": 10,
-  "celulas": 57445,
+ "controle_guarda_da_celula": {
+  "datas_que_reprovaram": 14,
+  "celulas": 188,
   "exemplo": {
    "data": "2012-06-30",
-   "celulas": 6629,
+   "celulas": 2,
    "exemplo": [
-    "BR_CVM_000094",
-    "2026-06-30",
-    "revenue_ttm",
-    "2026-08-14",
-    "2026-08-14"
+    "BR_CVM_010596",
+    "2011-09-30",
+    "ebitda_ttm",
+    "2011-11-30",
+    "2013-11-22"
    ]
   }
  },
+ "controle_guarda_do_demonstrativo": {
+  "datas_que_reprovaram": 18,
+  "celulas": 135976
+ },
  "ticker_em_2026_06_30": {
-  "com_ticker": 260,
+  "com_ticker": 257,
   "companhias": 290
  },
  "derivados_contra_o_painel": {

@@ -15,7 +15,7 @@ import polars as pl
 OPERATORS = {ast.Add: lambda a, b: a + b, ast.Sub: lambda a, b: a - b, ast.Mult: lambda a, b: a * b}
 NAME = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 TEXT = re.compile(r"^[A-Za-z0-9_+\-*/(). ]+$")
-MAX_TEXT, MAX_NODES = 300, 60
+MAX_TEXT, MAX_NODES, MAX_COST, MAX_CONSTANT = 300, 60, 400, 1e15
 BASES = {"contabil": "primeiro divulgado", "reapresentado": "reapresentado", "base_unica": "base única"}
 
 
@@ -38,7 +38,8 @@ class Indicator:
         return tuple(sorted({n.id for n in ast.walk(tree) if isinstance(n, ast.Name) and id(n) not in functions}))
 
     def expr(self) -> pl.Expr:
-        return _build(_parse(self.expression)).alias(self.name)
+        built = _build(_parse(self.expression))
+        return pl.when(built.is_finite()).then(built).alias(self.name)
 
 
 def _parse(expression: str) -> ast.AST:
@@ -48,15 +49,28 @@ def _parse(expression: str) -> ast.AST:
         tree = ast.parse(expression, mode="eval").body
     except (SyntaxError, ValueError, RecursionError, MemoryError) as e:
         raise IndicatorError(f"expressão inválida: {expression[:60]}") from e
-    if sum(1 for _ in ast.walk(tree)) > MAX_NODES:
+    if sum(1 for _ in ast.walk(tree)) > MAX_NODES or _cost(tree) > MAX_COST:
         raise IndicatorError(f"expressão longa demais: {expression[:60]}")
     return tree
+
+
+def _cost(node: ast.AST) -> int:
+    """Size of the polars expression: pos repeats its argument and a division its denominator, so nesting doubles it. Counting the source would let a short expression exhaust the memory."""
+    if isinstance(node, ast.BinOp):
+        return 1 + _cost(node.left) + (2 if isinstance(node.op, ast.Div) else 1) * _cost(node.right)
+    if isinstance(node, ast.Call):
+        return 1 + 2 * sum(_cost(a) for a in node.args)
+    if isinstance(node, ast.UnaryOp):
+        return 1 + _cost(node.operand)
+    return 1
 
 
 def _build(node: ast.AST) -> pl.Expr:
     if isinstance(node, ast.Name):
         return pl.col(node.id).cast(pl.Float64)
     if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)) and not isinstance(node.value, bool):
+        if not abs(float(node.value)) <= MAX_CONSTANT:
+            raise IndicatorError(f"número fora do limite: {node.value}")
         return pl.lit(float(node.value))
     if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
         return -_build(node.operand)

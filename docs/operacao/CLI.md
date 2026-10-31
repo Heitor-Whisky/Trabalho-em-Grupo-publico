@@ -192,6 +192,7 @@ Lê um painel entregue: valor, série, corte, ficha, origem da célula ou dicion
 | `--inicio` | não |  |  |
 | `--fim` | não |  |  |
 | `--max-idade` | não |  | no corte, descarta demonstrativos mais velhos que isso, em dias |
+| `--limite` | não |  | no dicionário, quantas linhas mostrar; o padrão é 30 |
 | `--saida` | não |  | grava CSV em vez de imprimir |
 
 ### `extract`

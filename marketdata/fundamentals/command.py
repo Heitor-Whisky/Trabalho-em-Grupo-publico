@@ -20,9 +20,9 @@ from marketdata.fundamentals.reader import Fundamentals, text_lists
 from marketdata.fundamentals.release import QueryError
 
 KINDS = ("valor", "serie", "corte", "ficha", "origem", "dicionario")
-ALLOWED = {"valor": {"as_of", "referencia"}, "serie": {"as_of", "inicio", "fim", "saida"}, "corte": {"as_of", "referencia", "max_idade", "saida"}, "ficha": {"as_of", "saida"}, "origem": {"saida"}, "dicionario": {"saida"}}
+ALLOWED = {"valor": {"as_of", "referencia"}, "serie": {"as_of", "inicio", "fim", "saida"}, "corte": {"as_of", "referencia", "max_idade", "saida"}, "ficha": {"as_of", "saida"}, "origem": {"saida"}, "dicionario": {"saida", "limite"}}
 TERMS = {"valor": (2, 2, "empresa e variável"), "serie": (2, None, "empresa e variáveis"), "corte": (1, None, "variáveis"), "ficha": (1, 1, "empresa"), "origem": (3, 3, "empresa, referência e variável"), "dicionario": (1, None, "palavras")}
-FLAGS = {"as_of": "--as-of", "referencia": "--referencia", "inicio": "--inicio", "fim": "--fim", "max_idade": "--max-idade", "saida": "--saida"}
+FLAGS = {"as_of": "--as-of", "referencia": "--referencia", "inicio": "--inicio", "fim": "--fim", "max_idade": "--max-idade", "saida": "--saida", "limite": "--limite"}
 
 
 def add_arguments(parser):
@@ -34,6 +34,7 @@ def add_arguments(parser):
     parser.add_argument("--inicio")
     parser.add_argument("--fim")
     parser.add_argument("--max-idade", dest="max_idade", type=int, help="no corte, descarta demonstrativos mais velhos que isso, em dias")
+    parser.add_argument("--limite", type=int, help="no dicionário, quantas linhas mostrar; o padrão é 30")
     parser.add_argument("--saida", type=Path, help="grava CSV em vez de imprimir")
 
 
@@ -75,4 +76,7 @@ def run(args) -> None:
     elif args.tipo == "origem":
         _table(f.provenance(terms[0], terms[1], terms[2]).data, args.saida)
     else:
-        _table(f.search_dictionary(" ".join(terms)).data, args.saida)
+        found = f.search_dictionary(" ".join(terms), args.limite or 30)
+        _table(found.data, args.saida)
+        if found.total > found.data.height:
+            print(f"{found.data.height} de {found.total} variáveis; use --limite para ver mais", file=sys.stderr)

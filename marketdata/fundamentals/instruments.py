@@ -1,14 +1,14 @@
 """Company identity over time: from a ticker, a CVM code, a CNPJ or a name to company_id, and from a company at a date to its tickers.
 
-The panel's ticker column cannot be read directly: releases only carry it forward, and it is null in every row after 2025-09-30. The instrument candidates give dated intervals, but those are
-intervals of a spliced series, not of a symbol: ELET3 and its successor AXIA3 share one row that starts in 2011. So the panel's labels, where they exist, date the change of symbol: an old symbol
-holds until its last label, and the new one starts after it.
+The panel's ticker column cannot be read directly: releases only carry it forward, and it is null in every row after 2025-09-30. The instrument candidates are intervals of a spliced series, not of a
+symbol: ELET6 and its successor AXIA6 share one row that starts in 2011. And the panel's labels stop when the panel changes class, not when a symbol changes. Only a trade proves a symbol existed, so
+each symbol is dated by its first and last trading session on COTAHIST (tickers_b3_v17.csv).
 
-A symbol can belong to two companies at different dates (RUMO3, AMBV3): without a date that is an error, never a guess. The successions between issuers are data, not an identity: a series only
-crosses one when asked to.
+A symbol can belong to two companies at different dates (RUMO3, AMBV3): without a date that is an error, never a guess.
 """
 import re
 import unicodedata
+from datetime import date, timedelta
 from typing import Optional
 
 import polars as pl
@@ -17,7 +17,9 @@ from marketdata.fundamentals.release import Release, iso_day
 
 CLASS_ORDER = {"ON": 0, "UNT": 1, "PN": 2, "PNA": 3, "PNB": 4, "PNC": 5}
 INTERVAL_COLUMNS = ["company_id", "ticker", "share_class", "valid_from", "valid_to"]
-STRING = pl.String
+CVM_CODE = re.compile(r"^\d{1,6}$")
+CNPJ = re.compile(r"^(\d{14}|\d{2}\.\d{3}\.\d{3}/\d{4}-\d{2})$")
+NUMBER_LIKE = re.compile(r"^[\d.,/\- ]+$")
 
 
 class IdentifierError(ValueError):
@@ -34,17 +36,22 @@ def clean_symbol(text: str) -> str:
     return re.sub(r"\.(SA|B3)$", "", str(text).strip().upper())
 
 
-def _symbol_intervals(candidates: pl.DataFrame, labels: dict) -> list:
-    """One interval per symbol of each candidate, oldest first, split at the last panel label of each old symbol."""
+def _symbol_intervals(candidates: pl.DataFrame, trades: dict) -> list:
+    """One interval per symbol of each candidate, oldest first, dated by its trades. An old symbol holds until the day before the next one's first trade: a rename over a weekend must not leave the
+    company without a ticker, and a symbol reused later by another company must not extend it. The last symbol stays inside the candidate's window, and open when it trades on the last day of the data."""
+    end_of_data = max((last for _, last in trades.values()), default=None)
     rows = []
     for r in candidates.iter_rows(named=True):
         chain = [s for s in (r["predecessor_ticker"] or "").split(">") if s] + [r["ticker"]]
-        start = r["valid_from"]
-        for symbol in chain[:-1]:
-            last = labels.get((r["company_id"], symbol))
-            rows.append({"company_id": r["company_id"], "ticker": symbol, "share_class": r["share_class"], "valid_from": start, "valid_to": last or start})
-            start = min(max(start or "", last), r["valid_to"] or last) if last else start
-        rows.append({"company_id": r["company_id"], "ticker": chain[-1], "share_class": r["share_class"], "valid_from": start, "valid_to": r["valid_to"]})
+        for symbol, following in zip(chain, chain[1:]):
+            first, last = trades.get(symbol, (None, None))
+            start = trades.get(following, (None, None))[0]
+            end = (date.fromisoformat(start) - timedelta(days=1)).isoformat() if start else last
+            rows.append({"company_id": r["company_id"], "ticker": symbol, "share_class": r["share_class"], "valid_from": first, "valid_to": end})
+        first, last = trades.get(chain[-1], (None, None))
+        starts = [d for d in (first, r["valid_from"]) if d]
+        ends = [d for d in (r["valid_to"], None if last == end_of_data else last) if d]
+        rows.append({"company_id": r["company_id"], "ticker": chain[-1], "share_class": r["share_class"], "valid_from": max(starts) if first else None, "valid_to": min(ends) if ends else None})
     return rows
 
 
@@ -52,19 +59,18 @@ class Instruments:
     def __init__(self, release: Release):
         self.release = release
         self.companies = pl.read_parquet(release.path("companies"))
-        labels = (pl.scan_parquet(release.path("panel")).select("company_id", "ticker", pl.col("reference_date").str.slice(0, 10)).drop_nulls("ticker").group_by("company_id", "ticker")
-                  .agg(pl.col("reference_date").max()).collect())
-        last_label = {(c, t): d for c, t, d in labels.iter_rows()}
+        trades = {r["ticker"]: (r["first_trade"], r["last_trade"]) for r in pl.read_csv(release.path("symbol_dates"), infer_schema_length=0).iter_rows(named=True)}
         candidates = pl.read_csv(release.path("instruments"), infer_schema_length=0)
-        windows = pl.read_csv(release.path("ticker_windows"), infer_schema_length=0).with_columns(pl.lit(None, STRING).alias("share_class"))
-        rows = _symbol_intervals(candidates, last_label)
-        schema = {c: STRING for c in INTERVAL_COLUMNS}
-        self.intervals = pl.concat([pl.DataFrame(rows, schema=schema), windows.select(INTERVAL_COLUMNS)]).unique()
+        windows = pl.read_csv(release.path("ticker_windows"), infer_schema_length=0).with_columns(pl.lit(None, pl.String).alias("share_class"))
+        rows = _symbol_intervals(candidates, trades)
+        self.intervals = pl.concat([pl.DataFrame(rows, schema={c: pl.String for c in INTERVAL_COLUMNS}), windows.select(INTERVAL_COLUMNS)]).unique()
+
+    def _listed(self, day: str) -> pl.Expr:
+        return pl.col("valid_from").is_not_null() & (pl.col("valid_from") <= day) & (pl.col("valid_to").is_null() | (pl.col("valid_to") >= day))
 
     def tickers_at(self, company_id: str, on: str) -> list:
-        """The company's tickers listed on the date, the main class first."""
-        day = iso_day(on)
-        rows = self.intervals.filter((pl.col("company_id") == company_id) & (pl.col("valid_from").is_null() | (pl.col("valid_from") <= day)) & (pl.col("valid_to").is_null() | (pl.col("valid_to") >= day)))
+        """The company's tickers traded around the date, the main class first."""
+        rows = self.intervals.filter((pl.col("company_id") == company_id) & self._listed(iso_day(on)))
         ranked = sorted(rows.select("ticker", "share_class").unique().iter_rows(), key=lambda r: (CLASS_ORDER.get(r[1], 9), r[0]))
         return list(dict.fromkeys(r[0] for r in ranked))
 
@@ -73,16 +79,16 @@ class Instruments:
         return found[0] if found else None
 
     def tickers_until(self, company_id: str, on: Optional[str]) -> list:
-        """Every symbol of the company already in use on the date; all of them without a date."""
+        """Every symbol of the company already traded on the date; all of them without a date."""
         rows = self.intervals.filter(pl.col("company_id") == company_id)
-        if on:
-            rows = rows.filter(pl.col("valid_from").is_null() | (pl.col("valid_from") <= iso_day(on)))
+        if on is not None:
+            rows = rows.filter(pl.col("valid_from").is_not_null() & (pl.col("valid_from") <= iso_day(on)))
         return sorted(rows["ticker"].unique().to_list())
 
     def _by_symbol(self, symbol: str, on: Optional[str]) -> list:
         rows = self.intervals.filter(pl.col("ticker") == symbol)
         if on:
-            dated = rows.filter((pl.col("valid_from").is_null() | (pl.col("valid_from") <= on)) & (pl.col("valid_to").is_null() | (pl.col("valid_to") >= on)))
+            dated = rows.filter(self._listed(on))
             if dated.height:
                 return sorted(dated["company_id"].unique().to_list())
         found = set(rows["company_id"].to_list())
@@ -100,15 +106,17 @@ class Instruments:
         return exact or [c for c, n in names.items() if pattern.search(n)]
 
     def resolve(self, identifier: str, on: Optional[str] = None) -> str:
-        """company_id of a company_id, CVM code, CNPJ, ticker or name. Pass ``on`` for a symbol that changed hands."""
+        """company_id of a company_id, CVM code, CNPJ, ticker or whole words of a name. Pass ``on`` for a symbol that changed hands."""
         day = iso_day(on)
         text = str(identifier).strip()
         if not text:
             raise IdentifierError("identificador vazio")
         if self.companies.filter(pl.col("company_id") == text).height:
             return text
-        digits = re.sub(r"\D", "", text)
-        if digits and not re.search(r"[A-Za-z]", text):
+        if NUMBER_LIKE.match(text):
+            if not (CVM_CODE.match(text) or CNPJ.match(text)):
+                raise IdentifierError(f"{text!r} não é código CVM nem CNPJ")
+            digits = re.sub(r"\D", "", text)
             by_code = self.companies.filter((pl.col("codigo_cvm").str.strip_chars_start("0") == digits.lstrip("0")) | (pl.col("cnpj").str.replace_all(r"\D", "") == digits))
             if by_code.height == 1:
                 return by_code["company_id"].item()
