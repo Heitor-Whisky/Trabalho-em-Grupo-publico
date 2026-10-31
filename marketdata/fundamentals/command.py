@@ -6,6 +6,7 @@
     python -m marketdata consulta ficha WEGE3
     python -m marketdata consulta origem PETR4 2023-12-31 revenue_ttm
     python -m marketdata consulta dicionario divida liquida ebitda
+    python -m marketdata consulta multiplos 2024-06-30 --saida multiplos.csv
 
 A flag that does not apply to the kind of query is an error: ignoring it would answer another question.
 """
@@ -19,9 +20,9 @@ import polars as pl
 from marketdata.fundamentals.reader import Fundamentals, text_lists
 from marketdata.fundamentals.release import QueryError
 
-KINDS = ("valor", "serie", "corte", "ficha", "origem", "dicionario")
-ALLOWED = {"valor": {"as_of", "referencia"}, "serie": {"as_of", "inicio", "fim", "saida"}, "corte": {"as_of", "referencia", "max_idade", "saida"}, "ficha": {"as_of", "saida"}, "origem": {"saida"}, "dicionario": {"saida", "limite"}}
-TERMS = {"valor": (2, 2, "empresa e variável"), "serie": (2, None, "empresa e variáveis"), "corte": (1, None, "variáveis"), "ficha": (1, 1, "empresa"), "origem": (3, 3, "empresa, referência e variável"), "dicionario": (1, None, "palavras")}
+KINDS = ("valor", "serie", "corte", "ficha", "origem", "dicionario", "multiplos")
+ALLOWED = {"valor": {"as_of", "referencia"}, "serie": {"as_of", "inicio", "fim", "saida"}, "corte": {"as_of", "referencia", "max_idade", "saida"}, "ficha": {"as_of", "saida"}, "origem": {"saida"}, "dicionario": {"saida", "limite"}, "multiplos": {"saida"}}
+TERMS = {"valor": (2, 2, "empresa e variável"), "serie": (2, None, "empresa e variáveis"), "corte": (1, None, "variáveis"), "ficha": (1, 1, "empresa"), "origem": (3, 3, "empresa, referência e variável"), "dicionario": (1, None, "palavras"), "multiplos": (1, 1, "data de formação")}
 FLAGS = {"as_of": "--as-of", "referencia": "--referencia", "inicio": "--inicio", "fim": "--fim", "max_idade": "--max-idade", "saida": "--saida", "limite": "--limite"}
 
 
@@ -78,6 +79,8 @@ def run(args) -> None:
         sheet = f.company_sheet(terms[0], as_of=args.as_of)
         print(json.dumps({"identidade": sheet.identity, "cobertura": sheet.coverage, "release": sheet.release, "as_of": sheet.as_of}, ensure_ascii=False, indent=1))
         _table(sheet.indicators, args.saida)
+    elif args.tipo == "multiplos":
+        _table(f.multiples(terms[0]).data, args.saida)
     elif args.tipo == "origem":
         _table(f.provenance(terms[0], terms[1], terms[2]).data, args.saida)
     else:

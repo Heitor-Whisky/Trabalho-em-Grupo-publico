@@ -8,12 +8,14 @@ import polars as pl
 import pytest
 
 from marketdata.fundamentals import study
+from marketdata.fundamentals.derived import REGISTRY
 from marketdata.fundamentals import Fundamentals, IdentifierError, Indicator, IndicatorError, QueryError, Release, ReleaseError, open_release, register
 from marketdata.fundamentals.columns import SAFE_AT_A_DATE, classify
 from marketdata.fundamentals.instruments import _symbol_intervals
 from marketdata.fundamentals.release import ANCHOR, ANCHORS, iso_day
 from marketdata.utils.code_identity import import_closure
 
+REGISTRY_ENTRIES = {k: v for k, v in REGISTRY.items() if v.group}
 FILES = {"panel": "painel.parquet", "dictionary": "dicionario.parquet", "companies": "empresas.parquet", "columns": "colunas.csv", "knowledge": "conhecimento.parquet", "lineage": "longo.parquet",
          "lineage_restated": "longo_r.parquet", "restated_knowledge": "reap.parquet", "instruments": "candidatos.csv", "ticker_windows": "janelas.csv", "successions": "sucessoes.csv", "symbol_dates": "tickers.csv"}
 LINEAGE = {"revenue_ttm", "assets", "net_debt_identified"}
@@ -657,3 +659,49 @@ def test_a_declaration_changed_after_preparing_cannot_be_read(tmp_path):
     (folder / study.SPECIFICATION).write_text("hipótese trocada depois do resultado", encoding="utf8")
     with pytest.raises(QueryError, match="mudou depois"):
         study.read_family(folder)
+
+
+def test_catalog_operands_are_accounting_cells_of_the_panel():
+    classes = dict(pl.read_csv("data/audits/instrumento_20261031/colunas_v17.csv").iter_rows())
+    for name, indicator in REGISTRY_ENTRIES.items():
+        assert indicator.definition and indicator.unit and indicator.group, name
+        assert {classes.get(o) for o in indicator.operands} == {"contabil"}, name
+        assert name not in classes
+
+
+def test_the_catalog_needs_no_run_and_no_new_column(f):
+    assert "ebitda_approx_ttm" in f.indicators and f.search_dictionary("dividas accruals", limit=None).total >= 0
+    found = f.search_dictionary("conversao caixa").data
+    assert found.filter(pl.col("variable") == "cash_conversion")["classe"].item() == "indicador"
+
+
+def formation_release(f, tmp_path, rows):
+    path = tmp_path / "formacao.parquet"
+    pl.DataFrame(rows).with_columns(pl.col("formation_date").str.to_datetime()).write_parquet(path)
+    return Fundamentals(Release(f.release.name, f.release.root, {**f.release.files, "formation_rows": str(path)}))
+
+
+MULTIPLE_ROWS = {"company_id": ["A", "B"], "formation_date": ["2023-06-30", "2023-06-30"], "reference_date": ["2023-03-31", "2023-03-31"], "market_value": [1000.0, 500.0], "capitalizacao_corrigida": [False, False],
+                 "equity_controlling": [100.0, -5.0], "net_income_owners_ttm": [50.0, -1.0], "net_debt_identified": [200.0, 10.0], "ebit_ttm": [60.0, -2.0], "dda_dva_ttm": [40.0, 1.0]}
+
+
+def test_multiples_use_the_date_and_a_negative_base_gives_null(f, tmp_path):
+    rows = formation_release(f, tmp_path, MULTIPLE_ROWS).multiples("2023-06-30").data.sort("company_id")
+    assert rows.row(0, named=True)["pl"] == 20 and rows.row(0, named=True)["pvp"] == 10 and rows.row(0, named=True)["ev_ebitda"] == 12
+    assert rows.row(1, named=True)["pl"] is None and rows.row(1, named=True)["pvp"] is None and rows.row(1, named=True)["ev_ebitda"] is None
+
+
+def test_a_multiple_waits_for_a_cell_known_later(f, tmp_path):
+    g = formation_release(f, tmp_path, MULTIPLE_ROWS)
+    g._knowledge = pl.DataFrame({"company_id": ["A"], "reference_date": ["2023-03-31"], "variable": ["net_income_owners_ttm"], "known_from": ["2023-09-01"]})
+    row = g.multiples("2023-06-30").data.filter(pl.col("company_id") == "A").row(0, named=True)
+    assert row["pl"] is None and row["pvp"] == 10
+
+
+def test_multiples_refuse_a_date_with_no_formation(f, tmp_path):
+    with pytest.raises(QueryError, match="formação"):
+        formation_release(f, tmp_path, MULTIPLE_ROWS).multiples("2023-06-29")
+    with pytest.raises(QueryError, match="não tem linhas"):
+        f.multiples("2023-06-30")
+    with pytest.raises(QueryError):
+        f.multiples(None)

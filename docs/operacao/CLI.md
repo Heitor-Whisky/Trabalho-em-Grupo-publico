@@ -184,7 +184,7 @@ Lê um painel entregue: valor, série, corte, ficha, origem da célula ou dicion
 
 | Argumento | Obrigatório | Padrão | Descrição |
 |---|---|---|---|
-| `<tipo>` | sim |  | Opções: `valor`, `serie`, `corte`, `ficha`, `origem`, `dicionario`. |
+| `<tipo>` | sim |  | Opções: `valor`, `serie`, `corte`, `ficha`, `origem`, `dicionario`, `multiplos`. |
 | `<termos>` | sim |  | empresa e variáveis, conforme o tipo |
 | `--release` | não | `v17` | v17 (âncora) ou latest |
 | `--as-of` | não |  | só o que era conhecido nesta data |

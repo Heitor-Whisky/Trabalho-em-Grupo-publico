@@ -12,11 +12,13 @@ Market columns are measured on one instrument, which can be another class than t
 import csv
 import difflib
 from dataclasses import dataclass
+from datetime import datetime
 from typing import Iterable, Optional, Union
 
 import polars as pl
 
 from marketdata.api import QueryResult
+from marketdata.fundamentals import catalog  # noqa: F401  (fills REGISTRY)
 from marketdata.fundamentals.columns import LABEL_SUFFIX, NUMBERS_AT_A_DATE, REFUSALS, SAFE_AT_A_DATE, labelled_cell
 from marketdata.fundamentals.derived import REGISTRY, Indicator, IndicatorError, ad_hoc, validate
 from marketdata.fundamentals.instruments import Instruments, plain
@@ -343,6 +345,30 @@ class Fundamentals:
                 pl.when(late_row).then(None).otherwise(pl.col("selection_knowledge_date")).alias("selection_knowledge_date"))
         return rows
 
+    def multiples(self, on: str, where: Optional[pl.Expr] = None) -> Result:
+        """Market multiples at a formation date, a quarter-end from 2011-06-30: market value of the date over the statement known then, with the base's corrections. A cell not yet known gives null, a
+        negative base gives null. P/L and P/VP use the controlling shareholders' numbers, because market value only covers them; EV is market value plus net debt, without non-controlling interests. No
+        dividend yield: the release has no dividend series. Rows without a market value are left out."""
+        on = iso_day(on, "data")
+        if on is None:
+            raise QueryError("multiples pede a data de formação")
+        if "formation_rows" not in self.release.files:
+            raise QueryError(f"o release {self.release.name} não tem linhas de formação")
+        day = datetime.fromisoformat(on)
+        book, income = "equity_controlling", "net_income_owners_ttm"
+        operands = [book, income, "net_debt_identified", "ebit_ttm", "dda_dva_ttm"]
+        rows = (pl.scan_parquet(self.release.path("formation_rows")).filter((pl.col("formation_date") == day) & pl.col("market_value").is_not_null())
+                .select("company_id", pl.col("reference_date").str.slice(0, 10), "market_value", "capitalizacao_corrigida", *operands).collect())
+        if rows.is_empty():
+            raise QueryError(f"{on} não é data de formação com valor de mercado: use um fim de trimestre desde 2011-06-30")
+        rows = self._hide_unknown(rows, operands, on)
+        ebitda = Indicator("@ebitda", "ebit_ttm + dda_dva_ttm").expr().alias("ebitda_approx_ttm")
+        rows = rows.with_columns(ebitda).with_columns(Indicator("pl", f"market_value / pos({income})").expr(), Indicator("pvp", f"market_value / pos({book})").expr(),
+                                                      Indicator("ev", "market_value + net_debt_identified").expr()).with_columns(Indicator("ev_ebitda", "ev / pos(ebitda_approx_ttm)").expr())
+        out = rows.with_columns(pl.Series("ticker", [self.instruments.ticker_at(c, on) for c in rows["company_id"].to_list()], dtype=pl.String)).select(
+            "company_id", "ticker", pl.lit(on).alias("formation_date"), "reference_date", "market_value", "pl", "pvp", "ev", "ev_ebitda", "ebitda_approx_ttm", "capitalizacao_corrigida").sort("company_id")
+        return Result(out.filter(where) if where is not None else out, self.release.name, on)
+
     def company_sheet(self, company: str, as_of: Optional[str] = None) -> Sheet:
         """Identity, coverage and the indicators of the latest statement known, the same statement cross_section uses. Under as_of, tickers stop at the date, and the current name, sector and
         situation are left out of the point-in-time reading: situation is omitted, and the name and sector keep the current_ prefix."""
@@ -402,9 +428,10 @@ class Fundamentals:
         known = self.dictionary.select("variable", "label", "unit", "definition", "formula", "restriction_note")
         others = [c for c in self.schema if c not in set(known["variable"].to_list())]
         extra = pl.DataFrame({"variable": others}).with_columns(pl.lit(None, pl.String).alias(c) for c in known.columns[1:])
-        frame = pl.concat([known, extra]).with_columns(pl.concat_str([pl.col(c).fill_null("") for c in ("variable", "label", "definition")], separator=" ").map_elements(plain, return_dtype=pl.String).alias("@texto"),
-                                                       pl.col("variable").is_in(list(self.schema)).alias("no_painel"), pl.col("variable").replace_strict(self.classes, default=None, return_dtype=pl.String).alias("classe"))
+        listed = pl.DataFrame([{"variable": i.name, "label": i.group, "unit": i.unit, "definition": i.definition, "formula": i.expression, "restriction_note": None} for i in self.indicators.values()], schema=known.schema)
+        frame = pl.concat([known, extra, listed]).with_columns(pl.concat_str([pl.col(c).fill_null("") for c in ("variable", "label", "definition")], separator=" ").map_elements(plain, return_dtype=pl.String).alias("@texto"),
+                                                       pl.col("variable").is_in(list(self.schema)).alias("no_painel"), pl.col("variable").replace_strict({**self.classes, **dict.fromkeys(self.indicators, "indicador")}, default=None, return_dtype=pl.String).alias("classe"))
         for word in words:
             frame = frame.filter(pl.col("@texto").str.contains(word, literal=True) | pl.col("variable").str.to_uppercase().str.contains(word, literal=True))
-        ordered = frame.sort("no_painel", "variable", descending=[True, False]).drop("@texto")
+        ordered = frame.sort(pl.col("classe") == "indicador", "no_painel", "variable", descending=[True, True, False], nulls_last=True).drop("@texto")
         return Result(ordered if limit is None else ordered.head(limit), self.release.name, total=ordered.height)

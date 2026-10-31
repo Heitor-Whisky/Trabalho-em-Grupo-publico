@@ -30,6 +30,7 @@ class Indicator:
     definition: str = ""
     unit: str = ""
     version: int = 1
+    group: str = ""
 
     @property
     def operands(self) -> tuple:
