@@ -45,6 +45,13 @@ def study_arguments(parser):
     parser.add_argument("alvo", nargs="+", help="nome do estudo, em novo; pasta do estudo, nas outras; em comparar, duas ou três pastas de resultado, da mais antiga à mais nova")
 
 
+def update_arguments(parser):
+    parser.add_argument("acao", choices=("preparar", "rodar", "comparar"))
+    parser.add_argument("rotulo", help="nome da rodada, como 20261116")
+    parser.add_argument("--ate", help="em preparar, tira os documentos entregues depois desta data")
+    parser.add_argument("--piloto", action="store_true", help="em rodar e comparar, só as companhias do piloto")
+
+
 def source_arguments(parser):
     parser.add_argument("fonte", choices=("nefin", "cdi"))
 

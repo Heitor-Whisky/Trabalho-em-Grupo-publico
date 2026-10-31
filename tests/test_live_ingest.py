@@ -5,7 +5,7 @@ import zipfile
 import polars as pl
 import pytest
 
-from marketdata.live import download, ingest
+from marketdata.live import download, ingest, update
 
 HEADER = "CNPJ_CIA;DT_REFER;VERSAO;DENOM_CIA;CD_CVM;CATEG_DOC;ID_DOC;DT_RECEB;LINK_DOC\n"
 KNOWN = pl.DataFrame({"document_id": ["10", "11", "12"], "cd_cvm": ["000001", "000001", "000002"], "document_type": ["ITR", "ITR", "ITR"], "reference_date": ["2026-03-31", "2026-06-30", "2026-03-31"], "filing_version": [1, 1, 1]}, schema_overrides={"filing_version": pl.Int32})
@@ -92,3 +92,45 @@ def test_appending_keeps_old_rows_and_refuses_a_repeated_row(tmp_path):
     assert ingest.append(path, pl.DataFrame({"canonical_id": ["b"], "v": [2]}), "x").height == 2
     with pytest.raises(ValueError, match="repetido"):
         ingest.append(path, pl.DataFrame({"canonical_id": ["a"], "v": [9]}), "x")
+
+
+def test_paths_are_replaced_inside_nested_values_and_counted():
+    used = {}
+    value = {"a": "C:\\x\\saida\\pit", "b": ["C:\\x\\saida", 3], "c": {"d": "outro"}}
+    out = update.replace_paths(value, {"C:\\x\\saida": "D:\\novo"}, used)
+    assert out == {"a": "D:\\novo\\pit", "b": ["D:\\novo", 3], "c": {"d": "outro"}} and used == {"C:\\x\\saida": 2}
+
+
+def test_a_run_is_not_prepared_twice_nor_without_disk(tmp_path, monkeypatch):
+    monkeypatch.setattr(update, "ENGINE_ROOT", tmp_path)
+    (tmp_path / "vivo_x").mkdir()
+    with pytest.raises(FileExistsError):
+        update.prepare("x", root=tmp_path)
+    monkeypatch.setattr(update.shutil, "disk_usage", lambda path: type("U", (), {"free": 10e9})())
+    with pytest.raises(RuntimeError, match="GB livres"):
+        update.prepare("y", root=tmp_path)
+
+
+def test_documents_after_the_cut_are_the_ones_held(tmp_path):
+    (tmp_path / update.DOCUMENTS.parent).mkdir(parents=True)
+    pl.DataFrame({"document_id": ["1", "2", "3"], "filing_date": ["2026-07-31", "2026-08-01", "2026-08-02 10:00:00"]}).write_parquet(tmp_path / update.DOCUMENTS)
+    assert update.held_documents(update.Run("x", tmp_path), "2026-07-31") == ["2", "3"]
+
+
+def test_a_failed_step_stops_the_run_and_a_memory_stop_is_retried(tmp_path, monkeypatch):
+    monkeypatch.setattr(update, "ENGINE_ROOT", tmp_path)
+    monkeypatch.setattr(update, "PILOT_STEPS", [("etapa", "regenerar", "cfg", 2)])
+    (tmp_path / "vivo_x").mkdir()
+    codes = iter([("interrompendo", 1), ("ok", 0)])
+
+    def fake(command, cwd, env, stdout, stderr):
+        text, code = next(codes)
+        stdout.write(text)
+        assert env["MKL_CBWR"] == "COMPATIBLE" and "PYTHONPATH" not in env
+        return type("R", (), {"returncode": code})()
+
+    monkeypatch.setattr(update.subprocess, "run", fake)
+    update.execute("x", pilot=True, root=tmp_path)
+    codes = iter([("erro de verdade", 1)])
+    with pytest.raises(RuntimeError, match="falhou"):
+        update.execute("x", pilot=True, root=tmp_path)

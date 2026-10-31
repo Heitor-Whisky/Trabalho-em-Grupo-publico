@@ -305,6 +305,9 @@ def main() -> None:
     p_query = subparsers.add_parser('consulta', help='Read a delivered panel: value, series, cross-section, company sheet, cell source or dictionary; no downloads')
     from marketdata.fundamentals.command import add_arguments as consulta_arguments
     consulta_arguments(p_query)
+    p_update = subparsers.add_parser('atualizar', help='The accounting run as one command: prepare, run, compare against v17')
+    from marketdata.fundamentals.command import update_arguments
+    update_arguments(p_update)
     p_sources = subparsers.add_parser('fontes', help='Keep a dated vintage of an outside series: NEFIN factors or the BCB CDI')
     from marketdata.fundamentals.command import source_arguments
     source_arguments(p_sources)
@@ -526,6 +529,10 @@ def main() -> None:
         print(json.dumps({'rows': frame.height, 'regime': args.regime, 'concepts': args.concept,
             'source_snapshot': str(args.snapshot), 'output': str(args.output), 'derived': False},ensure_ascii=False))
         return
+    if args.command == 'atualizar':
+        from marketdata.live.update import run as update_run
+        update_run(args)
+        return 0
     if args.command == 'fontes':
         from marketdata.live.sources import run as sources_run
         sources_run(args)

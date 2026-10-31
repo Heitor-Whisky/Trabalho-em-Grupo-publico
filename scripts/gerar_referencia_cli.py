@@ -18,7 +18,7 @@ TARGET = ROOT / "docs/operacao/CLI.md"
 
 RESEARCH = ["research", "prepare-research", "regenerate-derived", "reintegrate", "audit-gaps", "audit-continuity", "staging-copy", "staging-remove",
             "release-panel", "deliver-panel", "formation", "prepare-estimation", "quality-gate", "estimate"]
-EXTRACTOR = ["consulta", "estudo", "fontes", "extract", "export-snapshot", "reported-query", "reference"]
+EXTRACTOR = ["consulta", "estudo", "fontes", "atualizar", "extract", "export-snapshot", "reported-query", "reference"]
 LOCAL = ["gui", "status", "validate", "rebuild-local", "update", "download-cvm", "download-b3", "build-financials", "build-prices", "build-fundamentals"]
 GROUPS = [("Pesquisa, na ordem de uma versão", RESEARCH), ("Extrator", EXTRACTOR), ("Geração local e interface", LOCAL)]
 
@@ -33,6 +33,7 @@ NOTES = {
     "prepare-estimation": "Prepara a base didática de um painel congelado por uma configuração achatada, sem `extends` (`examples/prepare_didactic_panel_*.json`). Filtra, winsoriza e grava a saída declarada; não escolhe regressoras por significância. Saída existente com outro conteúdo é recusada.",
     "quality-gate": "Só confere; nenhum dado muda. Grava `qualidade.json` e as tabelas dos casos em `--saida`. Cada checagem dá `ok`, `alerta` ou `falha`; com `--exigir`, o comando sai com erro numa `falha`.",
     "estudo": "Cria, prepara, estima e lê um estudo sobre um release fixado, com indicadores novos como regressoras e a declaração travada antes do resultado.",
+    "atualizar": "A rodada contábil como um comando: prepara insumos e configurações, roda com o vigia de memória e compara com a v17.",
     "fontes": "Guarda uma safra datada do NEFIN ou do CDI, com sha256. Uma safra existente nunca é sobrescrita.",
     "consulta": "Lê um painel entregue: valor, série, corte, ficha, origem da célula ou dicionário, com `--as-of` sem look-ahead e razões livres. Guia: [CONSULTA.md](CONSULTA.md).",
     "estimate": "Estima uma base congelada em um comando: `grade`, `mesma_amostra` e `analises`, conforme `stages` (`examples/estimate_*.json`). Grava em `<saida>.partial` e publica no fim. Recusa uma pasta de saída que já exista. O `manifest.json` da saída guarda o sha256 da base, da configuração, do código e de cada saída.",

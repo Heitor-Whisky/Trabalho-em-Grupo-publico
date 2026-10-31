@@ -216,6 +216,19 @@ Guarda uma safra datada do NEFIN ou do CDI, com sha256. Uma safra existente nunc
 |---|---|---|---|
 | `<fonte>` | sim |  | Opções: `nefin`, `cdi`. |
 
+### `atualizar`
+
+The accounting run as one command: prepare, run, compare against v17
+
+A rodada contábil como um comando: prepara insumos e configurações, roda com o vigia de memória e compara com a v17.
+
+| Argumento | Obrigatório | Padrão | Descrição |
+|---|---|---|---|
+| `<acao>` | sim |  | Opções: `preparar`, `rodar`, `comparar`. |
+| `<rotulo>` | sim |  | nome da rodada, como 20261116 |
+| `--ate` | não |  | em preparar, tira os documentos entregues depois desta data |
+| `--piloto` | não |  | em rodar e comparar, só as companhias do piloto |
+
 ### `extract`
 
 Standalone CVM/B3/Yahoo request; no research reference needed
