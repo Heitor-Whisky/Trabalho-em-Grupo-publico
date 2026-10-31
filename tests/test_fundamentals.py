@@ -1,6 +1,7 @@
 """The read layer: identity over time, as_of without look-ahead, and the guards, on a small release built here. Each block answers a defect the adversarial review reproduced on the real panel."""
 import datetime
 import json
+from pathlib import Path
 
 import pandas as pd
 import polars as pl
@@ -8,7 +9,7 @@ import pytest
 
 from marketdata.fundamentals import Fundamentals, IdentifierError, Indicator, IndicatorError, QueryError, Release, ReleaseError, open_release, register
 from marketdata.fundamentals.columns import SAFE_AT_A_DATE, classify
-from marketdata.fundamentals.release import ANCHOR, iso_day
+from marketdata.fundamentals.release import ANCHOR, ANCHORS, iso_day
 from marketdata.utils.code_identity import import_closure
 
 FILES = {"panel": "painel.parquet", "dictionary": "dicionario.parquet", "companies": "empresas.parquet", "columns": "colunas.csv", "knowledge": "conhecimento.parquet", "lineage": "longo.parquet",
@@ -292,6 +293,9 @@ def test_the_dictionary_shows_restrictions_and_finds_undocumented_columns(f):
     assert found.filter(pl.col("variable") == "return_yahoo_adj_3m")["restriction_note"].item() == "Não usar como retorno da base" and "classe" in found.columns
     assert "last_component_available_from" in f.search_dictionary("component").data["variable"].to_list()
     assert f.search_dictionary("receita liquida").data["variable"].to_list() == ["revenue_ttm"]
+    with pytest.raises(QueryError):
+        f.search_dictionary("revenue", limit=-1)
+    assert f.search_dictionary("revenue", limit=0).data.is_empty()
     limited = f.search_dictionary("revenue", limit=1)
     assert limited.data.height == 1 and limited.total > 1 and f.search_dictionary("revenue", limit=None).data.height == limited.total
     with pytest.raises(QueryError, match="três letras"):
@@ -308,7 +312,7 @@ def test_the_anchor_is_pinned_and_latest_follows_the_live_catalog(tmp_path):
         open_release("nao_existe", tmp_path)
     live = tmp_path / "data/live"
     live.mkdir(parents=True)
-    (live / "catalogo_live.json").write_text(json.dumps({"latest": "2026-11-20", "releases": {"2026-11-20": {"panel": "x.parquet"}}}), encoding="utf8")
+    (live / "catalogo_live.json").write_text(json.dumps({"latest": "2026-11-20", "releases": {"2026-11-20": dict.fromkeys(ANCHORS[ANCHOR], "x.parquet")}}), encoding="utf8")
     assert open_release("latest", tmp_path).name == "2026-11-20" and open_release(ANCHOR, tmp_path).files["panel"].endswith("painel_fundamentos.parquet")
     with pytest.raises(ReleaseError, match="ausente"):
         open_release("latest", tmp_path).path("panel")
@@ -380,7 +384,59 @@ def test_a_catalog_entry_with_the_name_of_a_column_stops_the_reader(f):
         del derived.REGISTRY["assets"]
 
 
-@pytest.mark.parametrize("bad", ["1e999 * assets", "assets - 1e999", "assets / 1e999", "assets * 1e16"])
+def test_an_empty_market_cell_is_empty_not_unknown(f):
+    row = f.value("B", "mean_daily_volume", reference="2023-03-31", as_of="2030-01-01")
+    assert (row.value, row.gap) == (None, "sem_valor_na_data") and row.document is not None
+    assert f.series("B", ["mean_daily_volume"], as_of="2030-01-01").data.height == f.series("B", ["mean_daily_volume"]).data.height
+
+
+def test_an_empty_operand_stays_in_a_series_under_as_of(f):
+    assert f.series("A", ["revenue_ttm / assets"], as_of="2030-01-01").data.height == f.series("A", ["revenue_ttm / assets"]).data.height
+
+
+def test_an_infinity_inside_an_expression_does_not_become_zero(f):
+    assert f.value("A", "1 / (assets * 1e15 * 1e15 * 1e15 * 1e15 * 1e15 * 1e15 * 1e15 * 1e15 * 1e15 * 1e15 * 1e15 * 1e15 * 1e15 * 1e15 * 1e15 * 1e15 * 1e15 * 1e15 * 1e15 * 1e15 * 1e15)", reference="2022-12-31").value is None
+
+
+@pytest.mark.parametrize("name", ["assets\n", "ticker\n", "novo\n"])
+def test_a_name_with_a_trailing_newline_is_refused(f, name):
+    with pytest.raises(IndicatorError):
+        f.define(name, "revenue_ttm * 2")
+    with pytest.raises(IndicatorError):
+        register(Indicator(name, "revenue_ttm * 2"))
+
+
+@pytest.mark.parametrize("bad", [float("nan"), float("inf"), -1, "200", True])
+def test_a_bad_age_limit_is_refused(f, bad):
+    with pytest.raises(QueryError, match="max_age_days"):
+        f.cross_section(["assets"], as_of="2024-01-01", max_age_days=bad)
+
+
+def test_a_required_date_cannot_be_missing(f):
+    with pytest.raises(QueryError):
+        f.provenance("A", None, "revenue_ttm")
+
+
+def test_a_live_release_without_a_required_file_is_refused(tmp_path):
+    (tmp_path / "data/live").mkdir(parents=True)
+    (tmp_path / "data/live/catalogo_live.json").write_text('{"latest": "x", "releases": {"x": {"panel": "p.parquet"}}}', encoding="utf8")
+    with pytest.raises(ReleaseError, match="sem os arquivos"):
+        open_release("latest", tmp_path)
+
+
+def test_a_single_basis_cell_cites_no_document(f):
+    assert f.value("A", "revenue_ttm_yoy_single_basis", reference="2023-03-31").document is None
+
+
+def test_the_guide_quotes_the_check_it_cites():
+    report = json.loads(Path("data/audits/instrumento_20261031/conferencia_leitura.json").read_text("utf8"))
+    guide = Path("docs/operacao/CONSULTA.md").read_text("utf8")
+    number = lambda n: f"{n:,}".replace(",", ".")
+    for cited in (report["celulas_conferidas"], report["oraculo"]["celulas_com_as_of"], len(report["oraculo"]["datas"]), report["controle_guarda_da_celula"]["celulas"], report["ticker_em_2026_06_30"]["com_ticker"]):
+        assert number(cited) in guide, cited
+
+
+@pytest.mark.parametrize("bad", ["1e999 * assets", "assets - 1e999", "assets / 1e999", "assets * 1e16", "assets / 1e-300", "0x" + "f" * 260 + " * assets"])
 def test_a_number_out_of_range_is_refused(f, bad):
     with pytest.raises(IndicatorError, match="fora do limite"):
         f.value("A", bad)
@@ -394,6 +450,10 @@ def test_a_derived_value_cites_every_operand_document_and_no_empty_route(f):
 
 def test_an_empty_value_always_says_why(f):
     assert f.value("A", "revenue_ttm / assets", reference="2023-06-30").gap == "operando_vazio"
+    assert f.value("A", "revenue_ttm / (assets - assets)", reference="2022-12-31").gap == "resultado_indefinido"
+    assert f.value("A", "assets / pos(0 - assets)", reference="2022-12-31", as_of="2024-01-01").gap == "resultado_indefinido"
+    assert f.value("A", "assets", reference="2023-02-15", as_of="2024-01-01").gap == "sem_demonstrativo"
+    assert f.value("A", "assets", reference="2023-02-15").gap == "sem_demonstrativo"
     assert f.value("B", "mean_daily_volume", reference="2023-03-31").gap == "sem_valor_na_data"
     assert f.value("A", "assets", reference="2030-01-01").gap == "sem_demonstrativo"
 

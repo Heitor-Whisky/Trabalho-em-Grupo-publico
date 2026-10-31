@@ -2,7 +2,7 @@
 
 An expression is arithmetic over panel columns, parsed by ast and rebuilt as a polars expression: only names, numbers, + - * / and parentheses pass, never eval. A division by zero gives null.
 pos(x) is x when positive and null otherwise: a multiple over a negative EBITDA means nothing, and the panel leaves those cells null too.
-Rules that keep a derived value honest: it is known from the latest of its operands, an operand hidden by as_of gives null, a gap in an operand propagates, only numeric columns enter, and the three
+Rules that keep a derived value honest: it is known from the latest of its operands, an operand hidden by as_of gives null, a gap in an operand propagates, a result that is not finite gives null at every step, because x / inf would read as a real zero, only numeric columns enter, and the three
 bases never mix: first reported, restated and single-basis (a per-row mixture of the two).
 """
 import ast
@@ -13,9 +13,9 @@ from typing import Optional
 import polars as pl
 
 OPERATORS = {ast.Add: lambda a, b: a + b, ast.Sub: lambda a, b: a - b, ast.Mult: lambda a, b: a * b}
-NAME = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
-TEXT = re.compile(r"^[A-Za-z0-9_+\-*/(). ]+$")
-MAX_TEXT, MAX_NODES, MAX_COST, MAX_CONSTANT = 300, 60, 400, 1e15
+NAME = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*\Z")
+TEXT = re.compile(r"^[A-Za-z0-9_+\-*/(). ]+\Z")
+MAX_TEXT, MAX_NODES, MAX_COST, MIN_CONSTANT, MAX_CONSTANT = 300, 150, 400, 1e-15, 1e15
 BASES = {"contabil": "primeiro divulgado", "reapresentado": "reapresentado", "base_unica": "base única"}
 
 
@@ -69,9 +69,13 @@ def _build(node: ast.AST) -> pl.Expr:
     if isinstance(node, ast.Name):
         return pl.col(node.id).cast(pl.Float64)
     if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)) and not isinstance(node.value, bool):
-        if not abs(float(node.value)) <= MAX_CONSTANT:
-            raise IndicatorError(f"número fora do limite: {node.value}")
-        return pl.lit(float(node.value))
+        try:
+            number = float(node.value)
+        except OverflowError:
+            number = float("inf")
+        if number != 0 and not MIN_CONSTANT <= abs(number) <= MAX_CONSTANT:
+            raise IndicatorError(f"número fora do limite: {str(node.value)[:40]}")
+        return pl.lit(number)
     if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
         return -_build(node.operand)
     if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "pos" and len(node.args) == 1 and not node.keywords:
@@ -80,7 +84,7 @@ def _build(node: ast.AST) -> pl.Expr:
     if isinstance(node, ast.BinOp):
         left, right = _build(node.left), _build(node.right)
         if isinstance(node.op, ast.Div):
-            return pl.when(right != 0).then(left / right)
+            return pl.when(right.abs().is_between(0.0, float("inf"), closed="none")).then(left / right)
         if type(node.op) in OPERATORS:
             return OPERATORS[type(node.op)](left, right)
     raise IndicatorError(f"só aritmética com colunas do painel: {ast.dump(node)[:80]}")

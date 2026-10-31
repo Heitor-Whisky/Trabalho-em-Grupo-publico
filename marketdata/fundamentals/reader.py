@@ -29,6 +29,7 @@ NOT_KNOWN = "nao_conhecido_na_data"
 NO_VALUE = "sem_valor_na_data"
 NO_STATEMENT = "sem_demonstrativo"
 EMPTY_OPERAND = "operando_vazio"
+UNDEFINED = "resultado_indefinido"
 RESERVED = {"company_id", "ticker", "provider_symbol", "current_name", "current_sector", "reference_date", "knowledge_date", "variable", "value", "known_from", "route", "observation_document"}
 Variables = Union[str, Iterable[str]]
 
@@ -124,7 +125,7 @@ class Fundamentals:
         if self._restated is None:
             try:
                 path = self.release.path("restated_knowledge")
-            except (ReleaseError, KeyError):
+            except ReleaseError:
                 return None
             frame = pl.read_parquet(path, columns=KEY + ["variable", "restated_available_from", "restated_documents"])
             self._restated = frame.with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10), pl.col("restated_available_from").cast(pl.String).str.slice(0, 10))
@@ -194,9 +195,10 @@ class Fundamentals:
 
     def _known_from(self, long: pl.DataFrame) -> pl.DataFrame:
         """A cell's date, by class. Accounting cells and labels count from the statement or the cell's own later date; a label of a cell follows that cell. Market columns count from the selection;
-        restated cells from their restatement. Every other class has no date here, and known_from stays empty instead of showing the statement's."""
+        restated cells from their restatement. Every other class has no date here, and known_from stays empty instead of showing the statement's. A market row with no selection is empty, not
+        unknown, so it counts from the statement. Single-basis cells cite no document: a row holds either basis, so the first-reported document may not hold the number."""
         kind = pl.col("variable").replace_strict(self.classes, default="diagnostico", return_dtype=pl.String)
-        out = long.with_columns((kind == "mercado").alias("@mercado"), (kind == "reapresentado").alias("@reap"), kind.is_in(sorted(NUMBERS_AT_A_DATE)).alias("@contabil"),
+        out = long.with_columns((kind == "mercado").alias("@mercado"), (kind == "reapresentado").alias("@reap"), kind.is_in(sorted(NUMBERS_AT_A_DATE)).alias("@contabil"), (kind == "base_unica").alias("@unica"),
                                 pl.col("variable").str.replace("_restated$", "").alias("@base"), pl.col("variable").str.replace(LABEL_SUFFIX.pattern, "").alias("@celula"))
         late = self.knowledge.rename({"known_from": "@late", "variable": "@celula"})
         out = out.join(late, on=KEY + ["@celula"], how="left")
@@ -204,13 +206,13 @@ class Fundamentals:
         if restated is None:
             out = out.with_columns(pl.lit(None, pl.String).alias("restated_available_from"), pl.lit(None, pl.String).alias("@docs"))
         else:
-            docs = restated.with_columns(pl.col("restated_documents").cast(pl.List(pl.String)).list.join("; ").alias("@docs")).drop("restated_documents").rename({"variable": "@base"})
+            docs = restated.with_columns(pl.col("restated_documents").cast(pl.List(pl.String)).list.join("; ").replace("", None).alias("@docs")).drop("restated_documents").rename({"variable": "@base"})
             out = out.join(docs, on=KEY + ["@base"], how="left")
-        return (out.with_columns(pl.when("@mercado").then(pl.col("@selecao").str.slice(0, 10)).when("@reap").then(pl.col("restated_available_from"))
+        return (out.with_columns(pl.when("@mercado").then(pl.coalesce(pl.col("@selecao").str.slice(0, 10), "knowledge_date")).when("@reap").then(pl.col("restated_available_from"))
                                  .when("@contabil").then(pl.coalesce("@late", "knowledge_date")).alias("known_from"),
-                                 pl.when("@reap").then(pl.col("@docs")).otherwise(pl.col("observation_document")).alias("observation_document"),
+                                 pl.when("@reap").then(pl.col("@docs")).when("@unica").then(None).otherwise(pl.col("observation_document")).alias("observation_document"),
                                  pl.when("@mercado").then(pl.col("@simbolo")).alias("provider_symbol"))
-                .drop("@mercado", "@reap", "@contabil", "@base", "@celula", "@late", "@docs", "@selecao", "@simbolo", "restated_available_from", strict=False))
+                .drop("@mercado", "@reap", "@contabil", "@unica", "@base", "@celula", "@late", "@docs", "@selecao", "@simbolo", "restated_available_from", strict=False))
 
     def _long(self, company_id: str, names: list, start: Optional[str], end: Optional[str]) -> pl.DataFrame:
         """Long rows of panel columns and indicators. An indicator is known from the latest of its operands, and null when one is."""
@@ -229,24 +231,25 @@ class Fundamentals:
                 used = list(i.operands)
                 known = dates.select(*KEY, pl.when(pl.any_horizontal(pl.col(used).is_null())).then(None).otherwise(pl.max_horizontal(used)).alias("known_from"))
                 route = routes.select(*KEY, pl.concat_list(used).list.drop_nulls().list.unique().list.sort().list.join("+").alias("route")).with_columns(pl.col("route").replace("", None))
-                document = documents.select(*KEY, pl.concat_list(used).list.drop_nulls().list.unique().list.sort().list.join("; ").alias("observation_document")).with_columns(pl.col("observation_document").replace("", None))
+                document = documents.select(*KEY, pl.concat_list(used).list.drop_nulls().list.join("; ").str.split("; ").list.unique().list.sort().list.join("; ").replace("", None).alias("observation_document"))
                 frames.append(values.select(*index, pl.lit(name).alias("variable"), i.expr().alias("value")).join(known, on=KEY).join(route, on=KEY).join(document, on=KEY)
                               .with_columns(pl.lit(None, pl.String).alias("provider_symbol")).select(base.columns))
         return pl.concat(frames) if frames else base.head(0)
 
     def series(self, company: str, variables: Variables, start: Optional[str] = None, end: Optional[str] = None, as_of: Optional[str] = None) -> Result:
-        """Long table: reference_date, variable, value, known_from, the document, the route and, for market columns, the instrument. Under as_of, a cell not yet known is left out."""
+        """Long table: reference_date, variable, value, known_from, the document, the route and, for market columns, the instrument. Under as_of, a cell not yet known is left out; an empty one stays."""
         as_of, start, end = iso_day(as_of, "as_of"), iso_day(start, "inicio"), iso_day(end, "fim")
         names = self._check(variables, as_of)
         company_id = self._company(company, end or as_of)
         long = self._long(company_id, names, start, end)
         if as_of:
-            long = long.filter(pl.col("known_from") <= as_of)
+            long = long.filter(pl.col("known_from").is_null() | (pl.col("known_from") <= as_of))
         return Result(long.drop("knowledge_date").sort("variable", "reference_date"), self.release.name, as_of)
 
     def value(self, company: str, variable: str, reference: Optional[str] = None, as_of: Optional[str] = None, basis: str = "pit", allow_stale: bool = False) -> Value:
         """One cell of the latest statement known at ``as_of``, or of ``reference``; the latest of the release without either. An empty cell comes as None with the reason in gap, never as an
-        older value: nao_conhecido_na_data when the statement or the cell came later. ``allow_stale`` returns the latest non-null value known instead, and reference_date says how old it is."""
+        older value: nao_conhecido_na_data when the statement or the cell came later, sem_demonstrativo when the release has no statement at that date, and for an indicator operando_vazio or
+        resultado_indefinido (zero denominator, pos of a non-positive value, overflow). ``allow_stale`` returns the latest non-null value known instead, and reference_date says how old it is."""
         as_of, reference = iso_day(as_of, "as_of"), iso_day(reference, "reference")
         if as_of and basis != "pit":
             raise QueryError("basis='restated' usa informação posterior e não aceita as_of")
@@ -254,21 +257,31 @@ class Fundamentals:
         self._check(column, as_of)
         company_id = self._company(company, reference or as_of)
         rows = self._long(company_id, [column], reference, reference).sort("reference_date")
-        if as_of:
-            rows = rows.filter(pl.col("knowledge_date") <= as_of)
         stamp = {"release": self.release.name, "as_of": as_of}
         if rows.is_empty():
-            return Value(company_id, variable, None, reference, None, None, gap=NOT_KNOWN if as_of else NO_STATEMENT, **stamp)
-        hidden = pl.col("known_from").is_null() | (pl.col("known_from") > as_of) if as_of else pl.lit(False)
+            return Value(company_id, variable, None, reference, None, None, gap=NO_STATEMENT, **stamp)
+        if as_of:
+            rows = rows.filter(pl.col("knowledge_date") <= as_of)
+            if rows.is_empty():
+                return Value(company_id, variable, None, reference, None, None, gap=NOT_KNOWN, **stamp)
+        hidden = (pl.col("known_from") > as_of).fill_null(False) if as_of else pl.lit(False)
         if allow_stale:
             usable = rows.filter(pl.col("value").is_not_null() & ~hidden)
             rows = usable if usable.height else rows
         r = rows.with_columns(hidden.alias("@oculta")).row(-1, named=True)
         if r["@oculta"]:
             return Value(company_id, variable, None, r["reference_date"], None, None, gap=NOT_KNOWN, **stamp)
-        empty = EMPTY_OPERAND if column not in self.schema else NO_VALUE
-        gap = None if r["value"] is not None else (empty if as_of else self._gap(company_id, column, r["reference_date"]) or empty)
+        gap = None
+        if r["value"] is None:
+            if column not in self.schema:
+                gap = self._indicator_gap(company_id, column, r["reference_date"])
+            else:
+                gap = NO_VALUE if as_of else self._gap(company_id, column, r["reference_date"]) or NO_VALUE
         return Value(company_id, variable, r["value"], r["reference_date"], r["known_from"], r["observation_document"], gap=gap, route=r["route"] or None, provider_symbol=r["provider_symbol"], **stamp)
+
+    def _indicator_gap(self, company_id: str, name: str, reference: str) -> str:
+        operands = self._cells(company_id, list(self._indicator(name).operands), reference, reference)
+        return EMPTY_OPERAND if operands["value"].null_count() else UNDEFINED
 
     def _gap(self, company_id: str, variable: str, reference: Optional[str]) -> Optional[str]:
         """Why a cell is empty: the panel's gap cause, or the reasons in the lineage for the columns without one. Final diagnoses: never used under as_of."""
@@ -292,6 +305,8 @@ class Fundamentals:
         reference, as_of = iso_day(reference, "reference"), iso_day(as_of, "as_of")
         if reference and as_of:
             raise QueryError("informe reference ou as_of, não os dois")
+        if max_age_days is not None and (isinstance(max_age_days, bool) or not isinstance(max_age_days, (int, float)) or not 0 <= max_age_days < float("inf")):
+            raise QueryError(f"max_age_days inválido: {max_age_days!r}; use um número de dias")
         names = self._check(variables, as_of)
         indicators = [self._indicator(n) for n in names if n not in self.schema]
         stored = [n for n in names if n in self.schema]
@@ -354,7 +369,7 @@ class Fundamentals:
         else:
             cells = self._long(company_id, names, last, last)
             if as_of:
-                hidden = pl.col("known_from").is_null() | (pl.col("known_from") > as_of)
+                hidden = pl.col("known_from") > as_of
                 cells = cells.with_columns(pl.when(hidden).then(None).otherwise(pl.col(c)).alias(c) for c in ("value", "route", "known_from"))
             labels = self.dictionary.select("variable", "label", "unit").unique("variable")
             indicators = cells.join(labels, on="variable", how="left").select("variable", "label", "value", "unit", "reference_date", "known_from", "route").sort("variable")
@@ -364,6 +379,8 @@ class Fundamentals:
         """How the cell was computed: status, route, documents, reasons and hypotheses from the lineage, of the first-reported run or, for a *_restated column, of the restated run. full=True adds
         calculation_json."""
         reference = iso_day(reference, "reference")
+        if reference is None:
+            raise QueryError("provenance pede a data de referência")
         self._check(variable, None)
         kind = self.classes.get(variable)
         if kind not in ("contabil", "reapresentado") or (kind == "reapresentado" and (not variable.endswith("_restated") or "__" in variable)):
@@ -381,6 +398,8 @@ class Fundamentals:
     def search_dictionary(self, text: str, limit: Optional[int] = 30) -> Result:
         """Variables whose name, label or definition has every word of ``text``, ignoring case and accents, with the restriction note and the column's class; panel columns first. Panel columns
         without a dictionary row are found by name. Result.total says how many matched; limit=None returns them all."""
+        if limit is not None and limit < 0:
+            raise QueryError(f"limit inválido: {limit}")
         words = [w for w in plain(text).split() if len(w) > 2]
         if not words:
             raise QueryError("informe ao menos uma palavra com três letras")

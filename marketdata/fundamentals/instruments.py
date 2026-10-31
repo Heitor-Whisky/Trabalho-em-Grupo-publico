@@ -2,7 +2,8 @@
 
 The panel's ticker column cannot be read directly: releases only carry it forward, and it is null in every row after 2025-09-30. The instrument candidates are intervals of a spliced series, not of a
 symbol: ELET6 and its successor AXIA6 share one row that starts in 2011. And the panel's labels stop when the panel changes class, not when a symbol changes. Only a trade proves a symbol existed, so
-each symbol is dated by its first and last trading session on COTAHIST (tickers_b3_v17.csv).
+each symbol is dated by its first and last trading session on COTAHIST (tickers_b3_v17.csv), and the candidate's window bounds it only when two companies used the symbol. The end of the data says
+nothing about delisting: a symbol traded in its last CENSORED_DAYS stays open, because an illiquid share can go weeks without a trade.
 
 A symbol can belong to two companies at different dates (RUMO3, AMBV3): without a date that is an error, never a guess.
 """
@@ -20,6 +21,7 @@ INTERVAL_COLUMNS = ["company_id", "ticker", "share_class", "valid_from", "valid_
 CVM_CODE = re.compile(r"^\d{1,6}$")
 CNPJ = re.compile(r"^(\d{14}|\d{2}\.\d{3}\.\d{3}/\d{4}-\d{2})$")
 NUMBER_LIKE = re.compile(r"^[\d.,/\- ]+$")
+CENSORED_DAYS = 90
 
 
 class IdentifierError(ValueError):
@@ -36,22 +38,28 @@ def clean_symbol(text: str) -> str:
     return re.sub(r"\.(SA|B3)$", "", str(text).strip().upper())
 
 
-def _symbol_intervals(candidates: pl.DataFrame, trades: dict) -> list:
-    """One interval per symbol of each candidate, oldest first, dated by its trades. An old symbol holds until the day before the next one's first trade: a rename over a weekend must not leave the
-    company without a ticker, and a symbol reused later by another company must not extend it. The last symbol stays inside the candidate's window, and open when it trades on the last day of the data."""
+def _symbol_intervals(sources: list, trades: dict) -> list:
+    """One interval per (company, share class, symbol chain, window) of ``sources``, oldest symbol first, dated by trades. An old symbol holds until the day before the next one's first trade: a rename
+    over a weekend must not leave the company without a ticker. A symbol of two companies has trades of both, so the source's window bounds it; with no window it says nothing and is left out."""
     end_of_data = max((last for _, last in trades.values()), default=None)
+    censored = (date.fromisoformat(end_of_data) - timedelta(days=CENSORED_DAYS)).isoformat() if end_of_data else None
+    owners = {}
+    for s in sources:
+        for symbol in s["chain"]:
+            owners.setdefault(symbol, set()).add(s["company_id"])
     rows = []
-    for r in candidates.iter_rows(named=True):
-        chain = [s for s in (r["predecessor_ticker"] or "").split(">") if s] + [r["ticker"]]
-        for symbol, following in zip(chain, chain[1:]):
+    for s in sources:
+        following = s["chain"][1:] + [None]
+        for symbol, successor in zip(s["chain"], following):
             first, last = trades.get(symbol, (None, None))
-            start = trades.get(following, (None, None))[0]
-            end = (date.fromisoformat(start) - timedelta(days=1)).isoformat() if start else last
-            rows.append({"company_id": r["company_id"], "ticker": symbol, "share_class": r["share_class"], "valid_from": first, "valid_to": end})
-        first, last = trades.get(chain[-1], (None, None))
-        starts = [d for d in (first, r["valid_from"]) if d]
-        ends = [d for d in (r["valid_to"], None if last == end_of_data else last) if d]
-        rows.append({"company_id": r["company_id"], "ticker": chain[-1], "share_class": r["share_class"], "valid_from": max(starts) if first else None, "valid_to": min(ends) if ends else None})
+            start = trades.get(successor, (None, None))[0]
+            end = (date.fromisoformat(start) - timedelta(days=1)).isoformat() if start else (None if last and last >= censored else last)
+            if len(owners[symbol]) > 1:
+                if not s["valid_from"]:
+                    continue
+                first = max(first, s["valid_from"]) if first else None
+                end = min(d for d in (end, s["valid_to"]) if d) if end or s["valid_to"] else None
+            rows.append({"company_id": s["company_id"], "ticker": symbol, "share_class": s["share_class"], "valid_from": first, "valid_to": end})
     return rows
 
 
@@ -60,10 +68,10 @@ class Instruments:
         self.release = release
         self.companies = pl.read_parquet(release.path("companies"))
         trades = {r["ticker"]: (r["first_trade"], r["last_trade"]) for r in pl.read_csv(release.path("symbol_dates"), infer_schema_length=0).iter_rows(named=True)}
-        candidates = pl.read_csv(release.path("instruments"), infer_schema_length=0)
-        windows = pl.read_csv(release.path("ticker_windows"), infer_schema_length=0).with_columns(pl.lit(None, pl.String).alias("share_class"))
-        rows = _symbol_intervals(candidates, trades)
-        self.intervals = pl.concat([pl.DataFrame(rows, schema={c: pl.String for c in INTERVAL_COLUMNS}), windows.select(INTERVAL_COLUMNS)]).unique()
+        sources = [{**r, "chain": [s for s in (r["predecessor_ticker"] or "").split(">") if s] + [r["ticker"]]} for r in pl.read_csv(release.path("instruments"), infer_schema_length=0).iter_rows(named=True)]
+        sources += [{**r, "chain": [r["ticker"]], "share_class": None} for r in pl.read_csv(release.path("ticker_windows"), infer_schema_length=0).iter_rows(named=True)]
+        sources += [{"company_id": c, "chain": [s], "share_class": None, "valid_from": None, "valid_to": None} for c, listed in self.companies.select("company_id", "ticker").iter_rows() for s in (listed or "").split(", ") if s]
+        self.intervals = pl.DataFrame(_symbol_intervals(sources, trades), schema={c: pl.String for c in INTERVAL_COLUMNS}).unique()
 
     def _listed(self, day: str) -> pl.Expr:
         return pl.col("valid_from").is_not_null() & (pl.col("valid_from") <= day) & (pl.col("valid_to").is_null() | (pl.col("valid_to") >= day))

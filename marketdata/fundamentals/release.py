@@ -20,7 +20,8 @@ ANCHORS = {ANCHOR: {"panel": "data/exports/v17_20261030/painel_fundamentos.parqu
                     "instruments": "data/audits/formacao_v16_20261028/candidatos_v16.csv", "ticker_windows": "data/research/round19/janelas_ticker_v16.csv",
                     "symbol_dates": "data/audits/instrumento_20261031/tickers_b3_v17.csv",
                     "successions": "data/audits/formacao_v17_20261030/sucessoes_liquidez_v17.csv"}}
-ISO_DAY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+OPTIONAL_FILES = {"restated_knowledge"}
+ISO_DAY = re.compile(r"^\d{4}-\d{2}-\d{2}\Z")
 
 
 class ReleaseError(ValueError):
@@ -61,6 +62,8 @@ class Release:
     files: dict
 
     def path(self, key: str) -> Path:
+        if key not in self.files:
+            raise ReleaseError(f"release {self.name}: sem o arquivo {key}")
         path = self.root / self.files[key]
         if not path.exists():
             raise ReleaseError(f"release {self.name}: arquivo ausente: {self.files[key]}")
@@ -82,6 +85,9 @@ def open_release(name: str = ANCHOR, root: Optional[Path] = None) -> Release:
         return Release(name, root, ANCHORS[name])
     entry = _live_entry(root, name)
     if entry:
+        missing = sorted(set(ANCHORS[ANCHOR]) - OPTIONAL_FILES - set(entry[1]))
+        if missing:
+            raise ReleaseError(f"release {entry[0]}: sem os arquivos {missing}")
         return Release(entry[0], root, entry[1])
     if name == "latest":
         return Release(ANCHOR, root, ANCHORS[ANCHOR])

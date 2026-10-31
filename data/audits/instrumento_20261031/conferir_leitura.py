@@ -2,15 +2,17 @@
 
 Executar da raiz: python data/audits/instrumento_20261031/conferir_leitura.py
 1. fidelidade: cross_section por data de referência, todas as colunas numéricas, todas as datas de fim de trimestre; series em 40 companhias sorteadas;
-2. look-ahead, por ORÁCULO INDEPENDENTE: para cada célula devolvida, a data de entrega dos documentos que a compõem, lida da linhagem e de documents_v16, e a knowledge_date lida direto do painel. Nada usa
-   known_from nem a tabela de conhecimento que a leitura usa, porque a versão anterior deste teste conferia o filtro contra ele mesmo e não falhava com a guarda desligada;
-3. controle negativo, um para cada guarda: com o filtro do demonstrativo desligado e com o da célula desligado, a conferência tem de reprovar. Se algum passar, ela não vale, e o script falha. As datas incluem
-   as de maior número de células conhecidas depois do demonstrativo, sem as quais o controle da célula não mediria nada;
-4. ticker_at em 2026-06-30; 5. razões recalculadas contra colunas do painel, em 2023-12-31.
-Saída: conferencia_leitura.json. Falha com qualquer diferença, vazamento ou controle negativo que passe.
+2. look-ahead, por ORÁCULO: para cada célula devolvida, a data de entrega dos documentos que a compõem, result_available_from e a herança do patrimônio, lidos da linhagem e de documents_v16, e a knowledge_date
+   lida direto do painel. Nada usa known_from nem a tabela de conhecimento que a leitura usa, porque a versão anterior deste teste conferia o filtro contra ele mesmo. A regra é a mesma do gerador da tabela: o
+   oráculo pega uma linha perdida ou um filtro errado, não um erro da regra. Célula sem data no oráculo é contada à parte, nunca aprovada em silêncio;
+3. controle negativo, um para cada guarda: com o filtro do demonstrativo desligado e com o da célula desligado, a conferência tem de reprovar. As datas cobrem todas as células conhecidas depois do
+   demonstrativo que uma data pode expor, e o controle da célula tem de ver cada uma delas;
+4. tickers contra pregões: todo símbolo de um só dono negociado na semana de cada fim de trimestre, e que seguiu negociando dali em diante, tem de estar em tickers_at; 5. razões recalculadas contra colunas do painel, em 2023-12-31.
+Saída: conferencia_leitura.json. Falha com qualquer diferença, vazamento, célula sem data, símbolo negociado fora de tickers_at, razão diferente ou controle negativo que passe.
 """
 import json
 import random
+from datetime import date, timedelta
 from pathlib import Path
 
 import polars as pl
@@ -27,31 +29,38 @@ ORACLE_VARIABLES = [v for v in SHEET if v != "net_debt_ebitda"] + ["equity_contr
                                                                     "cfo_quarter", "capex_ttm", "equity_controlling_prior_year_at_current_cutoff", "ebit_ttm_yoy_panel"]
 KEY = ["company_id", "reference_date", "variable"]
 DOCUMENTS = "data/audits/v16_20261028/documents_v16.parquet"
+COTAHIST = "data/research/cotahist_vista_v11_20261004/anos/*.parquet"
+EQUITY_CHILDREN = ["equity_controlling", "equity_noncontrolling_gate"]
 
 
 def oracle(f):
-    """The latest delivery date of each cell's documents, and its statement date, without the reader's tables."""
+    """The latest date of each cell, from its documents and result_available_from, and its statement date, without the reader's tables. Equity children take equity_total's date."""
     panel = pl.read_parquet(f.release.path("panel"), columns=["company_id", "reference_date", "knowledge_date"]).with_columns(pl.col("reference_date").str.slice(0, 10), pl.col("knowledge_date").str.slice(0, 10))
     filed = pl.read_parquet(DOCUMENTS, columns=["document_key", "filing_date"]).with_columns(pl.col("filing_date").str.slice(0, 10))
-    cells = (pl.scan_parquet(f.release.path("lineage")).filter(pl.col("variable").is_in(ORACLE_VARIABLES) & pl.col("value").is_not_null()).select(*KEY, "component_documents")
-             .with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10)).collect())
-    latest = cells.explode("component_documents").rename({"component_documents": "document_key"}).join(filed, on="document_key", how="left").group_by(KEY).agg(pl.col("filing_date").max().alias("documents_filed"))
+    parents = [v.replace(child, "equity_total") for v in ORACLE_VARIABLES for child in EQUITY_CHILDREN if v.startswith(child)]
+    cells = (pl.scan_parquet(f.release.path("lineage")).filter(pl.col("variable").is_in(ORACLE_VARIABLES + parents) & pl.col("value").is_not_null()).select(*KEY, "component_documents", "result_available_from")
+             .with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10), pl.col("result_available_from").cast(pl.String).str.slice(0, 10)).collect())
+    used = cells.select(*KEY, "component_documents").explode("component_documents").rename({"component_documents": "document_key"}).join(filed, on="document_key", how="left").group_by(KEY).agg(pl.col("filing_date").max().alias("documents_filed"))
+    dated = cells.join(used, on=KEY, how="left").with_columns(pl.max_horizontal("result_available_from", "documents_filed").alias("oracle_date")).select(*KEY, "oracle_date")
+    inherited = [dated.filter(pl.col("variable").str.starts_with("equity_total")).with_columns(pl.col("variable").str.replace("equity_total", child, literal=True)) for child in EQUITY_CHILDREN]
+    latest = pl.concat([dated, *inherited]).group_by(KEY).agg(pl.col("oracle_date").max())
     return panel, latest
 
 
 def leaks(f, panel, latest, dates):
     """Cells returned under as_of whose statement or documents came after the date, over every company, by an oracle the reader does not use."""
-    total, found = 0, []
+    total, found, undated = 0, [], 0
     plain = [v for v in ORACLE_VARIABLES if v in f.schema]
-    for date in dates:
-        cut = f.cross_section(plain, as_of=date).data
+    for day in dates:
+        cut = f.cross_section(plain, as_of=day).data
         long = cut.select("company_id", "reference_date", *plain).unpivot(on=plain, index=["company_id", "reference_date"], variable_name="variable", value_name="value").filter(pl.col("value").is_not_null())
         total += long.height
         joined = long.join(panel, on=["company_id", "reference_date"], how="left").join(latest, on=KEY, how="left")
-        bad = joined.filter((pl.col("knowledge_date") > date) | (pl.col("documents_filed") > date))
+        undated += joined.filter(pl.col("oracle_date").is_null()).height
+        bad = joined.filter((pl.col("knowledge_date") > day) | (pl.col("oracle_date") > day))
         if bad.height:
-            found.append({"data": date, "celulas": bad.height, "exemplo": bad.select(*KEY, "knowledge_date", "documents_filed").row(0)})
-    return total, found
+            found.append({"data": day, "celulas": bad.height, "exemplo": bad.select(*KEY, "knowledge_date", "oracle_date").row(0)})
+    return total, found, undated
 
 
 class CellGuardOff(Fundamentals):
@@ -68,14 +77,41 @@ class StatementGuardOff(Fundamentals):
         return super()._panel().with_columns(pl.lit("1900-01-01").alias("knowledge_date"))
 
 
-def hardest_dates(f, count=8):
-    """Dates with the most cells known after their statement: a control over dates without them would measure nothing."""
-    late = f.knowledge.filter(pl.col("variable").is_in(ORACLE_VARIABLES)).join(pl.read_parquet(f.release.path("panel"), columns=["company_id", "reference_date", "knowledge_date"]).with_columns(pl.col("reference_date").str.slice(0, 10), pl.col("knowledge_date").str.slice(0, 10)), on=["company_id", "reference_date"])
+def traded_symbols_missing(f, quarters):
+    """Symbols of one company traded in the week before a quarter-end and still trading on or after it that tickers_at does not list, read from COTAHIST and not from the reader's table. One that
+    stopped inside the week has left by the date. A symbol of two companies cannot be attributed."""
+    owners = f.instruments.intervals.group_by("ticker").agg(pl.col("company_id").n_unique().alias("donos"), pl.col("company_id").first()).filter(pl.col("donos") == 1)
+    company = dict(owners.select("ticker", "company_id").iter_rows())
+    sessions = pl.scan_parquet(COTAHIST).filter(pl.col("ticker").is_in(list(company))).select("ticker", pl.col("date").str.slice(0, 10)).unique().collect()
+    final = dict(sessions.group_by("ticker").agg(pl.col("date").max()).iter_rows())
+    checked, missing = 0, []
+    for day in quarters:
+        week = (date.fromisoformat(day) - timedelta(days=6)).isoformat()
+        for symbol in sessions.filter((pl.col("date") >= week) & (pl.col("date") <= day))["ticker"].unique().to_list():
+            if final[symbol] < day:
+                continue
+            checked += 1
+            if symbol not in f.instruments.tickers_at(company[symbol], day):
+                missing.append((day, symbol, company[symbol]))
+    return checked, missing
+
+
+def covering_dates(f):
+    """The fewest dates that expose every late cell of the oracle's variables, and how many there are. A cell is exposed from its statement's date until it becomes known or a newer statement replaces it.
+    Picking the last open day of the interval that closes first is the standard minimal cover."""
+    rows = pl.read_parquet(f.release.path("panel"), columns=["company_id", "reference_date", "knowledge_date"]).with_columns(pl.col("reference_date").str.slice(0, 10), pl.col("knowledge_date").str.slice(0, 10))
+    newer = rows.sort("company_id", "reference_date", descending=[False, True]).with_columns(pl.col("knowledge_date").cum_min().shift(1).over("company_id").alias("replaced"))
+    late = f.knowledge.filter(pl.col("variable").is_in(ORACLE_VARIABLES)).join(newer, on=["company_id", "reference_date"])
+    spans = []
+    for r in late.iter_rows(named=True):
+        end = min(d for d in (r["known_from"], r["replaced"]) if d)
+        if r["knowledge_date"] < end:
+            spans.append((date.fromisoformat(r["knowledge_date"]), date.fromisoformat(end) - timedelta(days=1)))
     days = []
-    for row in late.iter_rows(named=True):
-        days.append(row["known_from"][:8] + "01" if row["known_from"][:7] > row["knowledge_date"][:7] else row["knowledge_date"])
-    counted = pl.DataFrame({"dia": days}).group_by("dia").len().sort("len", "dia", descending=True).head(count)
-    return counted["dia"].to_list()
+    for start, last in sorted(spans, key=lambda x: x[1]):
+        if not days or days[-1] < start:
+            days.append(last)
+    return [d.isoformat() for d in days], len(spans)
 
 
 def main():
@@ -84,16 +120,16 @@ def main():
     numeric = [c for c, t in panel.schema.items() if t.is_numeric() and f.classes.get(c) != "chave"]
     cells, bad = 0, []
     quarters = [d for d in panel["reference_date"].unique().sort().to_list() if d[5:10] in ("03-31", "06-30", "09-30", "12-31")]
-    for date in quarters:
-        got = f.cross_section(numeric, reference=date).data.sort("company_id").select(numeric)
-        want = panel.filter(pl.col("reference_date") == date).sort("company_id").select(numeric)
+    for day in quarters:
+        got = f.cross_section(numeric, reference=day).data.sort("company_id").select(numeric)
+        want = panel.filter(pl.col("reference_date") == day).sort("company_id").select(numeric)
         if got.height != want.height:
-            bad.append(("linhas", date, got.height, want.height))
+            bad.append(("linhas", day, got.height, want.height))
             continue
         for c in numeric:
             cells += got.height
             if not got[c].equals(want[c], null_equal=True):
-                bad.append(("corte", date, c))
+                bad.append(("corte", day, c))
     companies = sorted(panel["company_id"].unique().to_list())
     random.Random(SEED).shuffle(companies)
     names = [n for n in SHEET if n in panel.columns]
@@ -105,10 +141,12 @@ def main():
         if not got.equals(want):
             bad.append(("serie", company))
     panel_dates, latest = oracle(f)
-    dates = sorted(set(DATES) | set(hardest_dates(f)))
-    checked, leaked = leaks(f, panel_dates, latest, dates)
-    _, cell_control = leaks(CellGuardOff(), panel_dates, latest, dates)
-    _, statement_control = leaks(StatementGuardOff(), panel_dates, latest, dates)
+    cover, exposed = covering_dates(f)
+    dates = sorted(set(DATES) | set(cover))
+    checked, leaked, undated = leaks(f, panel_dates, latest, dates)
+    _, cell_control, _ = leaks(CellGuardOff(), panel_dates, latest, dates)
+    _, statement_control, _ = leaks(StatementGuardOff(), panel_dates, latest, dates)
+    seen_late = sum(x["celulas"] for x in cell_control)
     recomputed = {}
     for name, expression in DERIVED.items():
         got = f.cross_section([expression, name], reference="2023-12-31").data
@@ -117,16 +155,19 @@ def main():
                             "so_derivado": got.filter(pl.col(expression).is_not_null() & pl.col(name).is_null()).height, "so_painel": got.filter(pl.col(expression).is_null() & pl.col(name).is_not_null()).height}
     last = panel.filter(pl.col("reference_date") == "2026-06-30")["company_id"].to_list()
     with_ticker = sum(1 for c in last if f.instruments.ticker_at(c, "2026-06-30"))
+    symbols_checked, symbols_missing = traded_symbols_missing(f, quarters)
+    ratios_ok = all(r["iguais"] == r["linhas"] and not r["so_derivado"] and not r["so_painel"] for r in recomputed.values())
     result = {"datas": len(quarters), "colunas_numericas": len(numeric), "celulas_conferidas": cells, "diferencas": len(bad), "exemplos": bad[:10],
-              "oraculo": {"celulas_com_as_of": checked, "datas": dates, "variaveis": len(ORACLE_VARIABLES), "vazamentos": leaked},
-              "controle_guarda_da_celula": {"datas_que_reprovaram": len(cell_control), "celulas": sum(x["celulas"] for x in cell_control), "exemplo": cell_control[0] if cell_control else None},
+              "oraculo": {"celulas_com_as_of": checked, "datas": dates, "variaveis": len(ORACLE_VARIABLES), "vazamentos": leaked, "celulas_sem_data_no_oraculo": undated},
+              "controle_guarda_da_celula": {"datas_que_reprovaram": len(cell_control), "celulas": seen_late, "celulas_expostas": exposed, "exemplo": cell_control[0] if cell_control else None},
               "controle_guarda_do_demonstrativo": {"datas_que_reprovaram": len(statement_control), "celulas": sum(x["celulas"] for x in statement_control)},
               "ticker_em_2026_06_30": {"com_ticker": with_ticker, "companhias": len(last)}, "derivados_contra_o_painel": recomputed,
-              "tudo_ok": not bad and not leaked and bool(cell_control) and bool(statement_control)}
+              "simbolos_contra_pregoes": {"conferidos": symbols_checked, "fora_de_tickers_at": len(symbols_missing), "exemplos": symbols_missing[:10]},
+              "tudo_ok": not bad and not leaked and not undated and seen_late >= exposed and bool(statement_control) and not symbols_missing and ratios_ok}
     (O / "conferencia_leitura.json").write_text(json.dumps(result, ensure_ascii=False, indent=1, default=str), encoding="utf8")
     print(json.dumps(result, ensure_ascii=False, default=str))
     if not result["tudo_ok"]:
-        raise SystemExit("a leitura difere do painel, vazou informação futura, ou o controle negativo não reprovou")
+        raise SystemExit("a leitura difere do painel, vazou informação futura, tem célula sem data, omite símbolo negociado, recalcula razão diferente, ou um controle negativo não reprovou")
 
 
 if __name__ == "__main__":

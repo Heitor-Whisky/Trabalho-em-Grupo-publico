@@ -76,7 +76,7 @@ def run(args) -> None:
     elif args.tipo == "origem":
         _table(f.provenance(terms[0], terms[1], terms[2]).data, args.saida)
     else:
-        found = f.search_dictionary(" ".join(terms), args.limite or 30)
+        found = f.search_dictionary(" ".join(terms), 30 if args.limite is None else args.limite)
         _table(found.data, args.saida)
         if found.total > found.data.height:
             print(f"{found.data.height} de {found.total} variáveis; use --limite para ver mais", file=sys.stderr)
