@@ -1,5 +1,9 @@
 # Plano: de entrega de pesquisa a instrumento permanente de fundamentos
 
+## Situação em 31/10/2026
+
+Fases 0 a 6 feitas, com o escopo reduzido da Fase 6: Ficha da companhia, Triagem e as planilhas delas. Por decisão do pesquisador, o núcleo da Fase 5 veio antes da Fase 4, e a Fase 7 só começa quando forem precisos dados depois de 2026-06-30. O conector do NEFIN, o comando do BCB e a decomposição generalizada, da Fase 3, ficam para a Fase 7 ou para o estudo que pedir.
+
 ## Contexto
 
 Não haverá entrega do trabalho. O objetivo passa a ser um instrumento durável para extrair indicadores e fundamentos em situações futuras, com o conhecimento acumulado reaproveitável. **O uso mais provável no curto prazo continua sendo pesquisa acadêmica no mestrado.** Consulta pontual, triagem e séries para valuation vêm depois.

@@ -43,6 +43,7 @@ python -m marketdata consulta dicionario divida liquida ebitda
 - **Múltiplos:** `multiples("2024-06-30")` traz P/L, P/VP e EV/EBITDA em um fim de trimestre desde 2011-06-30, com o valor de mercado da data e o demonstrativo conhecido nela. P/L e P/VP usam os números dos controladores, e o EV não soma não controladores. Base negativa dá nulo.
 - **O que não existe aqui:** o painel não tem lucro bruto, circulante, estoques, recebíveis nem despesa financeira. Por isso não há margem bruta, liquidez corrente, capital de giro, prazos médios nem cobertura de juros. Dividend yield também não, porque o release não tem série de dividendos. `cash_short_debt` não substitui liquidez corrente.
 - **FCO no catálogo:** vem do painel, antes da regra de três níveis da v17, que muda 32 linhas da base. Em estudo, use o kit, que lê o valor tratado.
+- **Interface e Excel:** o grupo Consultar da interface tem a Ficha da companhia e a Triagem, com a mesma leitura. `consulta planilha WEGE3 --saida wege.xlsx` gera a série com razões em fórmula e a origem de cada número.
 - **Pesquisa:** fixe o release. `Fundamentals("v17")` nunca muda; `Fundamentals("latest")` acompanha a atualização.
 
 ## Indicador sem rodada

@@ -1,6 +1,7 @@
 # MarketData — CVM e B3
 
 > **Navegação:** [Comece aqui](COMECE_AQUI.md) · [Entrega atual](ENTREGA_FINAL/ATUAL/LEIA_ME.md) · [Documentação por tema](docs/README.md) · [Mapa de pastas](docs/operacao/ORGANIZACAO.md).
+> Chegou com uma pergunta? Vá para [Comece aqui](COMECE_AQUI.md). Sessões do Claude têm a skill `fundamentos` e o [CLAUDE.md](CLAUDE.md).
 > Este README descreve o programa genérico. Relatórios de rodadas e variantes de pesquisa têm escopo próprio e não substituem seus contratos.
 
 Aplicação local em Python para consultar demonstrações CVM, cotações brutas da B3 e indicadores com rastreabilidade até o arquivo de origem. Inclui uma interface Streamlit, API Python e exportações CSV, Excel e Parquet.
@@ -14,7 +15,7 @@ from marketdata.fundamentals import Fundamentals
 Fundamentals().value("PETR4", "roe_total_ttm", as_of="2024-06-30")
 ```
 
-[Guia da consulta](docs/operacao/CONSULTA.md): valor, série, corte, ficha, origem da célula e razões livres, sem look-ahead. [Guia de estudos](docs/operacao/ESTUDOS.md): uma hipótese nova sobre a base congelada, com a declaração travada antes do resultado.
+[Guia da consulta](docs/operacao/CONSULTA.md): valor, série, corte, ficha, origem da célula e razões livres, sem look-ahead. [Guia de estudos](docs/operacao/ESTUDOS.md): uma hipótese nova sobre a base congelada, com a declaração travada antes do resultado. Na interface, o grupo Consultar tem a Ficha da companhia e a Triagem.
 
 ## Instalação e execução
 

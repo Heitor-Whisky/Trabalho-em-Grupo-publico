@@ -1,5 +1,22 @@
 # Comece aqui
 
+Fundamentos de 429 companhias abertas brasileiras não financeiras, de 2011 a 2026-06-30, com a data em que cada número era conhecido.
+
+| Eu quero | Onde |
+|---|---|
+| Ver os números de uma companhia | `abrir_interface.cmd`, página Ficha da companhia, ou `python -m marketdata consulta ficha WEGE3` |
+| Comparar companhias em uma data | Página Triagem, ou `consulta corte` e `consulta multiplos` |
+| Levar para o Excel | Botão de download nas duas páginas, ou `consulta planilha WEGE3 --saida wege.xlsx` |
+| Usar em Python | [Guia da consulta](docs/operacao/CONSULTA.md) |
+| Saber se um indicador existe | [Indicadores](docs/conhecimento/INDICADORES.md), com fórmula e cobertura |
+| Testar uma hipótese nova | [Estudos](docs/operacao/ESTUDOS.md), com o exemplo em `examples/estudo_accruals` |
+| Saber o que a pesquisa concluiu | [Achados](docs/conhecimento/ACHADOS.md) |
+| Entender um número estranho | [Dossiê da companhia](docs/conhecimento/empresas/LEIA_ME.md) e [manual da CVM](docs/conhecimento/MANUAL_CVM.md) |
+| Saber por que uma regra é assim | [Decisões](docs/conhecimento/DECISOES.md) |
+| Rodar regressões no Gretl | Seção abaixo |
+
+Financeiras ficam fora. Os dados são os da v17, congelada; atualizar exige a Fase 7 do [plano](docs/pesquisa/PLANO_INSTRUMENTO.md).
+
 ## Quero iniciar os exercícios de regressão em painel
 
 **Base atual: [base v17 para Gretl](data/exports/mestrado_didatico_v17_20261030/base_gretl.csv)**, aberta por [abrir_no_gretl.inp](data/exports/mestrado_didatico_v17_20261030/abrir_no_gretl.inp). É a versão final do trabalho, e a base fica congelada.
