@@ -2,6 +2,7 @@
 
 Executar da raiz, depois de `atualizar rodar safra_inteira` e `atualizar comparar safra_inteira`: python data/audits/atualizacao_20261031/conferir_safra_inteira.py
 A safra lê só os ZIPs da CVM, que guardam a última versão de cada documento. A v17 tem ainda 10 versões 1 de pacotes do RAD, baixadas antes de a versão 2 substituí-las.
+A célula aqui é valor, situação e origem: data de conhecimento, documento, versão, data do resultado e documentos componentes.
 Aprovação:
 1. Toda diferença está numa companhia desses 10 documentos.
 2. Tirados os 10 documentos das candidatas da v17, as linhas das 10 companhias são iguais às da safra nos seis estágios. O motor recebe a mesma coisa, então não há outra causa.
@@ -23,7 +24,8 @@ STAGES = ("basic", "legacy", "current")
 COMPARED_ROWS = ["canonical_id", "company_id", "document_id", "account_code", "start_date", "end_date", "analytic_value", "quality_status"]
 CAUSES = {
     "BR_CVM_024260": "Smart Fit, PIT. Na versão 1 (160180, 05/08/2026) a companhia repetiu no consolidado a receita individual do trimestre, R$ 702,8 mi, e a versão 2 (160235, 06/08/2026) corrigiu para R$ 2.177,1 mi. A v17 lê a versão 1; a safra só vê a 2.",
-    "BR_CVM_021636": "Renova, reapresentado. A versão 1 (160648) é de 13/08/2026 e a versão 2 (161125), de 28/08/2026, depois do corte de 24/08/2026 que esta prova fixou para comparar com a v17. Sem a versão 1, o 2T26 fica fora do corte. No PIT, nenhuma célula muda. Numa safra real, o corte é a data do download.",
+    "BR_CVM_021636": "Renova, reapresentado. A versão 1 (160648) é de 13/08/2026 e a versão 2 (161125), de 28/08/2026, depois do corte de 24/08/2026 que esta prova fixou para comparar com a v17. Sem a versão 1, o 2T26 fica fora do corte. Numa safra real, o corte é a data do download.",
+    "as 10 companhias": "No PIT, a referência 2026-06-30 passa a vir da versão 2, com first_version_missing verdadeiro, e a data de conhecimento anda em 9 das 10 companhias, de 1 a 15 dias. Fora a Smart Fit, nenhum valor muda.",
 }
 
 
@@ -40,7 +42,7 @@ def differences(run, variant: str) -> pl.DataFrame:
     for start in range(0, len(companies), 60):
         part = companies[start:start + 60]
         joined = update._read_cells(old, part).join(update._read_cells(new, part), on=KEY, how="full", suffix="@novo", coalesce=True, nulls_equal=True, validate="1:1")
-        parts.append(joined.filter(~pl.col("value").eq_missing(pl.col("value@novo")) | ~pl.col("status").eq_missing(pl.col("status@novo"))))
+        parts.append(joined.filter(pl.any_horizontal(~pl.col(c).eq_missing(pl.col(f"{c}@novo")) for c in ("value", "status", *update.ORIGIN))))
     return pl.concat(parts)
 
 
@@ -72,7 +74,9 @@ def main():
     outside = 0
     for variant in update.VARIANTS:
         found = differences(run, variant)
-        groups = found.group_by("company_id", "reference_date").agg(pl.len().alias("celulas"), pl.col("value").is_not_null().sum().alias("v17_com_valor"), pl.col("value@novo").is_not_null().sum().alias("safra_com_valor")).sort("company_id", "reference_date")
+        changed = (~pl.col("value").eq_missing(pl.col("value@novo"))).sum().alias("valores")
+        status = (~pl.col("status").eq_missing(pl.col("status@novo"))).sum().alias("situacoes")
+        groups = found.group_by("company_id", "reference_date").agg(pl.len().alias("celulas"), changed, status, pl.col("knowledge_date").first().alias("conhecida_v17"), pl.col("knowledge_date@novo").first().alias("conhecida_safra")).sort("company_id", "reference_date")
         report["variantes"][variant] = {"celulas": found.height, "por_companhia_e_data": groups.to_dicts()}
         outside += found.filter(~pl.col("company_id").is_in(list(companies))).height
     report["fora_dos_documentos_rad"] = outside

@@ -136,8 +136,10 @@ def test_a_failed_step_stops_the_run_and_a_memory_stop_is_retried(tmp_path, monk
         update.execute("x", pilot=True, root=tmp_path)
 
 
-def cells(values):
-    return pl.DataFrame({"company_id": ["A"] * len(values), "reference_date": ["2026-03-31"] * len(values), "variable": [f"v{i}" for i in range(len(values))], "value": values, "status": ["principal"] * len(values)}, schema_overrides={"value": pl.String})
+def cells(values, **origin):
+    size = len(values)
+    fixed = {name: [origin.get(name, "x")] * size for name in update.ORIGIN}
+    return pl.DataFrame({"company_id": ["A"] * size, "reference_date": ["2026-03-31"] * size, "variable": [f"v{i}" for i in range(size)], "value": values, "status": ["principal"] * size} | fixed, schema_overrides={"value": pl.String})
 
 
 def test_the_comparison_sees_a_changed_value_a_missing_cell_and_an_equal_null():
@@ -145,3 +147,10 @@ def test_the_comparison_sees_a_changed_value_a_missing_cell_and_an_equal_null():
     changed = update._compare_batch(cells(["1"]), cells(["2"]))
     assert changed["valores"] == 1 and changed["exemplos"][0][-2:] == ("1", "2")
     assert update._compare_batch(cells(["1", "2"]), cells(["1"]))["sem_par"] == 1
+
+
+@pytest.mark.parametrize("column", update.ORIGIN)
+def test_the_same_value_from_another_date_or_document_is_a_difference(column):
+    found = update._compare_batch(cells(["1"]), cells(["1"], **{column: "outro"}))
+    assert found["origens"] == 1 and found["valores"] == 0
+    assert update._compare_batch(cells(["1"]), cells(["1"]))["origens"] == 0

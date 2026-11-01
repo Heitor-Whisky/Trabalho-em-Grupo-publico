@@ -63,40 +63,228 @@
  ],
  "variantes": {
   "pit": {
-   "celulas": 59,
+   "celulas": 1590,
    "por_companhia_e_data": [
+    {
+     "company_id": "BR_CVM_005258",
+     "reference_date": "2026-06-30",
+     "celulas": 159,
+     "valores": 0,
+     "situacoes": 0,
+     "conhecida_v17": "2026-08-04",
+     "conhecida_safra": "2026-08-04"
+    },
+    {
+     "company_id": "BR_CVM_018414",
+     "reference_date": "2026-06-30",
+     "celulas": 159,
+     "valores": 0,
+     "situacoes": 0,
+     "conhecida_v17": "2026-08-05",
+     "conhecida_safra": "2026-08-06"
+    },
+    {
+     "company_id": "BR_CVM_020931",
+     "reference_date": "2026-06-30",
+     "celulas": 159,
+     "valores": 0,
+     "situacoes": 0,
+     "conhecida_v17": "2026-08-12",
+     "conhecida_safra": "2026-08-17"
+    },
+    {
+     "company_id": "BR_CVM_021148",
+     "reference_date": "2026-06-30",
+     "celulas": 159,
+     "valores": 0,
+     "situacoes": 0,
+     "conhecida_v17": "2026-08-04",
+     "conhecida_safra": "2026-08-05"
+    },
+    {
+     "company_id": "BR_CVM_021636",
+     "reference_date": "2026-06-30",
+     "celulas": 159,
+     "valores": 0,
+     "situacoes": 0,
+     "conhecida_v17": "2026-08-13",
+     "conhecida_safra": "2026-08-28"
+    },
+    {
+     "company_id": "BR_CVM_022349",
+     "reference_date": "2026-06-30",
+     "celulas": 159,
+     "valores": 0,
+     "situacoes": 0,
+     "conhecida_v17": "2026-08-12",
+     "conhecida_safra": "2026-08-13"
+    },
+    {
+     "company_id": "BR_CVM_024112",
+     "reference_date": "2026-06-30",
+     "celulas": 159,
+     "valores": 0,
+     "situacoes": 0,
+     "conhecida_v17": "2026-08-13",
+     "conhecida_safra": "2026-08-19"
+    },
     {
      "company_id": "BR_CVM_024260",
      "reference_date": "2026-06-30",
-     "celulas": 59,
-     "v17_com_valor": 55,
-     "safra_com_valor": 58
+     "celulas": 159,
+     "valores": 59,
+     "situacoes": 14,
+     "conhecida_v17": "2026-08-05",
+     "conhecida_safra": "2026-08-06"
+    },
+    {
+     "company_id": "BR_CVM_025550",
+     "reference_date": "2026-06-30",
+     "celulas": 159,
+     "valores": 0,
+     "situacoes": 0,
+     "conhecida_v17": "2026-08-13",
+     "conhecida_safra": "2026-08-14"
+    },
+    {
+     "company_id": "BR_CVM_026069",
+     "reference_date": "2026-06-30",
+     "celulas": 159,
+     "valores": 0,
+     "situacoes": 0,
+     "conhecida_v17": "2026-08-11",
+     "conhecida_safra": "2026-08-12"
     }
    ]
   },
   "restated": {
-   "celulas": 87,
+   "celulas": 1814,
    "por_companhia_e_data": [
+    {
+     "company_id": "BR_CVM_005258",
+     "reference_date": "2026-06-30",
+     "celulas": 159,
+     "valores": 0,
+     "situacoes": 0,
+     "conhecida_v17": "2026-08-24",
+     "conhecida_safra": "2026-08-24"
+    },
+    {
+     "company_id": "BR_CVM_018414",
+     "reference_date": "2026-06-30",
+     "celulas": 159,
+     "valores": 0,
+     "situacoes": 0,
+     "conhecida_v17": "2026-08-24",
+     "conhecida_safra": "2026-08-24"
+    },
+    {
+     "company_id": "BR_CVM_020931",
+     "reference_date": "2026-06-30",
+     "celulas": 159,
+     "valores": 0,
+     "situacoes": 0,
+     "conhecida_v17": "2026-08-24",
+     "conhecida_safra": "2026-08-24"
+    },
+    {
+     "company_id": "BR_CVM_021148",
+     "reference_date": "2026-06-30",
+     "celulas": 159,
+     "valores": 0,
+     "situacoes": 0,
+     "conhecida_v17": "2026-08-24",
+     "conhecida_safra": "2026-08-24"
+    },
     {
      "company_id": "BR_CVM_021636",
      "reference_date": "2025-06-30",
-     "celulas": 1,
-     "v17_com_valor": 0,
-     "safra_com_valor": 1
+     "celulas": 66,
+     "valores": 1,
+     "situacoes": 1,
+     "conhecida_v17": "2026-08-24",
+     "conhecida_safra": "2026-08-24"
+    },
+    {
+     "company_id": "BR_CVM_021636",
+     "reference_date": "2025-09-30",
+     "celulas": 58,
+     "valores": 0,
+     "situacoes": 0,
+     "conhecida_v17": "2026-08-24",
+     "conhecida_safra": "2026-08-24"
+    },
+    {
+     "company_id": "BR_CVM_021636",
+     "reference_date": "2025-12-31",
+     "celulas": 51,
+     "valores": 0,
+     "situacoes": 0,
+     "conhecida_v17": "2026-08-24",
+     "conhecida_safra": "2026-08-24"
     },
     {
      "company_id": "BR_CVM_021636",
      "reference_date": "2026-03-31",
-     "celulas": 1,
-     "v17_com_valor": 0,
-     "safra_com_valor": 1
+     "celulas": 49,
+     "valores": 1,
+     "situacoes": 1,
+     "conhecida_v17": "2026-08-24",
+     "conhecida_safra": "2026-08-24"
     },
     {
      "company_id": "BR_CVM_021636",
      "reference_date": "2026-06-30",
-     "celulas": 85,
-     "v17_com_valor": 75,
-     "safra_com_valor": 0
+     "celulas": 159,
+     "valores": 75,
+     "situacoes": 85,
+     "conhecida_v17": "2026-08-24",
+     "conhecida_safra": "2026-08-24"
+    },
+    {
+     "company_id": "BR_CVM_022349",
+     "reference_date": "2026-06-30",
+     "celulas": 159,
+     "valores": 0,
+     "situacoes": 0,
+     "conhecida_v17": "2026-08-24",
+     "conhecida_safra": "2026-08-24"
+    },
+    {
+     "company_id": "BR_CVM_024112",
+     "reference_date": "2026-06-30",
+     "celulas": 159,
+     "valores": 0,
+     "situacoes": 0,
+     "conhecida_v17": "2026-08-24",
+     "conhecida_safra": "2026-08-24"
+    },
+    {
+     "company_id": "BR_CVM_024260",
+     "reference_date": "2026-06-30",
+     "celulas": 159,
+     "valores": 0,
+     "situacoes": 0,
+     "conhecida_v17": "2026-08-24",
+     "conhecida_safra": "2026-08-24"
+    },
+    {
+     "company_id": "BR_CVM_025550",
+     "reference_date": "2026-06-30",
+     "celulas": 159,
+     "valores": 0,
+     "situacoes": 0,
+     "conhecida_v17": "2026-08-24",
+     "conhecida_safra": "2026-08-24"
+    },
+    {
+     "company_id": "BR_CVM_026069",
+     "reference_date": "2026-06-30",
+     "celulas": 159,
+     "valores": 0,
+     "situacoes": 0,
+     "conhecida_v17": "2026-08-24",
+     "conhecida_safra": "2026-08-24"
     }
    ]
   }
@@ -109,6 +297,7 @@
    "sem_par": 0,
    "valores_diferentes": 59,
    "situacoes_diferentes": 14,
+   "origens_diferentes": 1590,
    "exemplos": [
     [
      "BR_CVM_024260",
@@ -140,6 +329,7 @@
    "sem_par": 0,
    "valores_diferentes": 77,
    "situacoes_diferentes": 87,
+   "origens_diferentes": 1814,
    "exemplos": [
     [
      "BR_CVM_021636",
@@ -250,7 +440,8 @@
  ],
  "causas": {
   "BR_CVM_024260": "Smart Fit, PIT. Na versão 1 (160180, 05/08/2026) a companhia repetiu no consolidado a receita individual do trimestre, R$ 702,8 mi, e a versão 2 (160235, 06/08/2026) corrigiu para R$ 2.177,1 mi. A v17 lê a versão 1; a safra só vê a 2.",
-  "BR_CVM_021636": "Renova, reapresentado. A versão 1 (160648) é de 13/08/2026 e a versão 2 (161125), de 28/08/2026, depois do corte de 24/08/2026 que esta prova fixou para comparar com a v17. Sem a versão 1, o 2T26 fica fora do corte. No PIT, nenhuma célula muda. Numa safra real, o corte é a data do download."
+  "BR_CVM_021636": "Renova, reapresentado. A versão 1 (160648) é de 13/08/2026 e a versão 2 (161125), de 28/08/2026, depois do corte de 24/08/2026 que esta prova fixou para comparar com a v17. Sem a versão 1, o 2T26 fica fora do corte. Numa safra real, o corte é a data do download.",
+  "as 10 companhias": "No PIT, a referência 2026-06-30 passa a vir da versão 2, com first_version_missing verdadeiro, e a data de conhecimento anda em 9 das 10 companhias, de 1 a 15 dias. Fora a Smart Fit, nenhum valor muda."
  },
  "tudo_ok": true
 }
