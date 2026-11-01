@@ -6,6 +6,7 @@ Instrumento de fundamentos de companhias abertas brasileiras não financeiras (C
 
 - Dados: `Fundamentals("v17")`, ver `docs/operacao/CONSULTA.md`. Não leia o painel direto para responder uma pergunta: a camada de leitura cuida de data, símbolo e look-ahead.
 - Hipótese nova: `python -m marketdata estudo`, ver `docs/operacao/ESTUDOS.md`.
+- Documentos novos: `python -m marketdata atualizar`, ver `docs/operacao/ATUALIZACAO.md`.
 - Conhecimento: `docs/conhecimento/` (peculiaridades da CVM, decisões, achados).
 - Resultados da v17: `data/exports/mestrado_didatico_v17_20261030/LEIA_ME_BASE_DIDATICA_V17.md`.
 

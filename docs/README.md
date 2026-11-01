@@ -7,6 +7,7 @@
 | [Base de conhecimento](conhecimento/LEIA_ME.md) | Peculiaridades da CVM, decisões metodológicas e achados de pesquisa |
 | [CONSULTA.md](operacao/CONSULTA.md) | Ler fundamentos sem look-ahead |
 | [ESTUDOS.md](operacao/ESTUDOS.md) | Testar uma hipótese nova sobre a base congelada |
+| [ATUALIZACAO.md](operacao/ATUALIZACAO.md) | Levar documentos novos da CVM ao painel, e quando o incremental compensa |
 
 ## Extrator
 
