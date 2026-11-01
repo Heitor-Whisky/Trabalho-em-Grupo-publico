@@ -1,0 +1,43 @@
+{
+ "companhias": [
+  "BR_CVM_003549",
+  "BR_CVM_005207",
+  "BR_CVM_005258",
+  "BR_CVM_005380",
+  "BR_CVM_006815",
+  "BR_CVM_008656",
+  "BR_CVM_008818",
+  "BR_CVM_010960",
+  "BR_CVM_011258",
+  "BR_CVM_014664",
+  "BR_CVM_018368",
+  "BR_CVM_020184",
+  "BR_CVM_020575",
+  "BR_CVM_021393",
+  "BR_CVM_022330",
+  "BR_CVM_022691",
+  "BR_CVM_023426",
+  "BR_CVM_025089",
+  "BR_CVM_025232",
+  "BR_CVM_025461",
+  "BR_CVM_025690",
+  "BR_CVM_026069"
+ ],
+ "com_pacote_rad": [
+  "BR_CVM_005258",
+  "BR_CVM_026069"
+ ],
+ "variantes": {
+  "pit": {
+   "celulas": 169812,
+   "diferencas_sem_rad": 0,
+   "por_companhia": {}
+  },
+  "restated": {
+   "celulas": 183327,
+   "diferencas_sem_rad": 0,
+   "por_companhia": {}
+  }
+ },
+ "tudo_ok": true
+}

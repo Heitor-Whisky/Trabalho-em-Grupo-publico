@@ -4,7 +4,8 @@ derived_regeneration.py, analytical_export.py and reintegrate_panel.py are not e
 bounded_pool.run_bounded, which they import when they call it. This module replaces that function in the process of one step: for an unchanged company it links the earlier file and returns the receipt the
 step expects, and it passes every other task to the real function. Each company's work reads only its own accounts and documents, so an unchanged company gives the same partition.
 
-Anything shared by all companies (dictionary, policies, catalog, contracts, code) is out of this path: when the shared signature differs, update.py refuses and asks for a full run. Two results are not per company
+Anything shared by all companies (dictionary, policies, catalog, contracts, code) is out of this path: when the shared signature differs, update.py refuses and asks for a full run. The restated cutoff of a new
+vintage is the one exception: it moves every restated row and no first-reported cell, so the restated steps run whole and the first-reported ones still reuse. Two results are not per company
 although they look so, and each has its own check that falls back to the real function: the integration receives renames and a schema built from all companies, and the reintegration trusts only a source file
 with the sha256 the earlier run read.
 """
@@ -30,6 +31,8 @@ SHARED_SIGNATURE = "assinatura_compartilhada.json"
 CODE_MODULES = ("marketdata.services.derived_regeneration", "marketdata.services.reintegrate_panel", "marketdata.services.panel_release")
 PER_COMPANY_KEYS = {"output", "input", "accounts", "documents", "account_controls", "preserve_from", "source_partitions", "partitions"}
 SHARED_FILES = (".json", ".csv", ".parquet")
+RESTATED_CUTOFF_KEY = "snapshot_cutoff"
+RESTATED_CUTOFF = "corte_reapresentado"
 
 
 def link(source: Path, target: Path) -> None:
@@ -163,7 +166,7 @@ def changed_companies(earlier: pl.DataFrame, current: pl.DataFrame) -> list:
 def _shared_part(value, work: str, root: Path, files: set):
     """A configuration without the per-company inputs and with the run's own folder made neutral. The shared files it names go to ``files``."""
     if isinstance(value, dict):
-        return {key: _shared_part(inner, work, root, files) for key, inner in value.items() if key not in PER_COMPANY_KEYS}
+        return {key: _shared_part(inner, work, root, files) for key, inner in value.items() if key not in PER_COMPANY_KEYS and key != RESTATED_CUTOFF_KEY}
     if isinstance(value, list):
         return [_shared_part(inner, work, root, files) for inner in value]
     if not isinstance(value, str):
@@ -177,13 +180,17 @@ def _shared_part(value, work: str, root: Path, files: set):
 
 
 def shared_signature(configs: list, root: Path = Path(".")) -> dict:
-    """sha256 of what every company reads: each configuration whole, rules written inside it included, the files they name, and the code of the run. Per-company inputs and the run's own folder do not count."""
-    files, settings = set(), {}
+    """sha256 of what every company reads: each configuration whole, rules written inside it included, the files they name, and the code of the run. Per-company inputs and the run's own folder do not count.
+    The restated cutoff stays apart: it goes into every restated row, so it decides over that variant alone, and the first-reported cells do not read it."""
+    files, settings, cutoffs = set(), {}, set()
     work = str(Path(configs[0]).parent.parent).replace("\\", "/")
     for path in sorted(configs):
-        settings[Path(path).name] = _shared_part(json.loads(Path(path).read_text("utf8")), work, Path(root), files)
+        config = json.loads(Path(path).read_text("utf8"))
+        settings[Path(path).name] = _shared_part(config, work, Path(root), files)
+        cutoffs.add(config.get(RESTATED_CUTOFF_KEY))
     text = json.dumps(settings, sort_keys=True, ensure_ascii=False)
-    return {"arquivos": {name: compute_file_sha256(Path(root) / name) for name in sorted(files)}, "configuracoes": hashlib.sha256(text.encode()).hexdigest(), "codigo": {m: code_identity(m) for m in CODE_MODULES}}
+    return {"arquivos": {name: compute_file_sha256(Path(root) / name) for name in sorted(files)}, "configuracoes": hashlib.sha256(text.encode()).hexdigest(), "codigo": {m: code_identity(m) for m in CODE_MODULES},
+            RESTATED_CUTOFF: sorted(cutoffs - {None})}
 
 
 def main(argv: Optional[list] = None) -> None:

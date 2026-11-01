@@ -1,0 +1,133 @@
+{
+ "corte": "2026-07-31",
+ "documentos_retidos": 284,
+ "dos_zips": 274,
+ "recibo": {
+  "novos": 274,
+  "reversionados": 1,
+  "sumidos": [
+   "159847",
+   "159855",
+   "150942",
+   "152605",
+   "155947",
+   "148153",
+   "155954",
+   "155625",
+   "154952",
+   "155689",
+   "155865",
+   "151433",
+   "155446",
+   "155969",
+   "155120",
+   "157422",
+   "155727",
+   "155949"
+  ],
+  "linhas": {
+   "pit_basic": 656881,
+   "pit_legacy": 1583026,
+   "pit_current": 2274162,
+   "restated_basic": 743838,
+   "restated_legacy": 1794259,
+   "restated_current": 2580817,
+   "documentos_pit": {
+    "antes": 20342,
+    "depois": 20616
+   },
+   "documentos_restated": {
+    "antes": 23167,
+    "depois": 23441
+   },
+   "controles": {
+    "antes": 1280423,
+    "depois": 1321757
+   }
+  },
+  "sem_linhas": [],
+  "rotulo": "safra_prova",
+  "a_partir": "corte_limpo",
+  "safra": "C:\\motor_execucoes\\safra_20261031\\safra",
+  "corte_reapresentado": "2026-08-24"
+ },
+ "etapas": {
+  "pit_basic": {
+   "v17": 10782,
+   "refeitas": 10782,
+   "so_v17": 0,
+   "so_refeitas": 0,
+   "colunas_diferentes": {},
+   "identicas": true
+  },
+  "pit_legacy": {
+   "v17": 25916,
+   "refeitas": 25916,
+   "so_v17": 0,
+   "so_refeitas": 0,
+   "colunas_diferentes": {},
+   "identicas": true
+  },
+  "pit_current": {
+   "v17": 35618,
+   "refeitas": 35618,
+   "so_v17": 0,
+   "so_refeitas": 0,
+   "colunas_diferentes": {},
+   "identicas": true
+  },
+  "restated_basic": {
+   "v17": 10782,
+   "refeitas": 10782,
+   "so_v17": 0,
+   "so_refeitas": 0,
+   "colunas_diferentes": {},
+   "identicas": true
+  },
+  "restated_legacy": {
+   "v17": 25916,
+   "refeitas": 25916,
+   "so_v17": 0,
+   "so_refeitas": 0,
+   "colunas_diferentes": {},
+   "identicas": true
+  },
+  "restated_current": {
+   "v17": 35618,
+   "refeitas": 35618,
+   "so_v17": 0,
+   "so_refeitas": 0,
+   "colunas_diferentes": {},
+   "identicas": true
+  },
+  "documentos_pit": {
+   "v17": 274,
+   "refeitas": 274,
+   "so_v17": 0,
+   "so_refeitas": 0,
+   "colunas_diferentes": {},
+   "identicas": true
+  },
+  "documentos_restated": {
+   "v17": 274,
+   "refeitas": 274,
+   "so_v17": 0,
+   "so_refeitas": 0,
+   "colunas_diferentes": {},
+   "identicas": true
+  }
+ },
+ "controles": {
+  "v17": 37212,
+  "refeitas": 41334,
+  "so_v17": 4782,
+  "so_refeitas": 8904,
+  "colunas_diferentes": {},
+  "identicas": false,
+  "com_efeito": 5658,
+  "so_v17_dos_zips": 4122,
+  "so_v17_com_efeito": 0,
+  "so_refeitas_com_efeito": 0
+ },
+ "tudo_ok": true
+}

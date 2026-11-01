@@ -1,6 +1,7 @@
 """The accounting run as one command, in place of the scripts of each version (preparar_v17.py, rodar_v17.sh).
 
     python -m marketdata atualizar preparar <rotulo> [--ate 2026-07-31]
+    python -m marketdata atualizar preparar <rotulo> --safra <pasta> --a-partir <rotulo_anterior>
     python -m marketdata atualizar rodar <rotulo> [--piloto]
     python -m marketdata atualizar comparar <rotulo> [--piloto]
     python -m marketdata atualizar rodar <rotulo> --a-partir <rotulo_anterior>
@@ -10,8 +11,10 @@ preparar writes the inputs and configurations of a run under C:/motor_execucoes/
 after that date, which gives the state an update starts from: this is how the replay against v17 works. rodar runs the steps of the run in order, one heavy step at a time, with the memory watchdog of
 executar_limitado.py, and resumes from the engine's checkpoints. comparar reads the final cells of the run against the v17 ones.
 
+--safra makes a real update: the inputs of the earlier run plus the new documents of a dated vintage (marketdata/live/vintage.py), with the restated cutoff at the day of the download.
+
 --a-partir is the incremental run: companies whose inputs did not change take their partitions from the earlier run (marketdata/live/incremental.py). A change shared by all companies refuses it, and the
-full run stays the path that needs nothing else. reescrita is the gate pit_no_rewrite: a cell of the earlier run can only change if it was empty or became available after the earlier run's last document.
+full run stays the path that needs nothing else. A moved restated cutoff refuses reuse only in the restated steps. reescrita is the gate pit_no_rewrite: a cell of the earlier run can only change if it was empty or became available after the earlier run's last document.
 """
 import json
 import os
@@ -97,9 +100,7 @@ def _write_without(source: Path, target: Path, column: str, values: list) -> dic
     return {"antes": frame.height, "depois": kept.height}
 
 
-def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None, minimum_gb: float = MIN_FREE_GB) -> dict:
-    """Inputs and configurations of a run. Without ``until`` the inputs are those of v17 and only the output changes."""
-    run = Run(label, Path(root or project_root()))
+def _new_folders(run: Run, minimum_gb: float) -> Path:
     if run.work.exists():
         raise FileExistsError(f"a rodada já existe: {run.work}")
     free = shutil.disk_usage(ENGINE_ROOT.anchor).free / 1e9
@@ -108,6 +109,41 @@ def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None
     inputs = run.work / "insumos"
     inputs.mkdir(parents=True)
     run.configs.mkdir()
+    return inputs
+
+
+def prepare_vintage(label: str, folder: Path, after: str, root: Optional[Path] = None, minimum_gb: float = MIN_FREE_INCREMENTAL_GB) -> dict:
+    """Inputs and configurations of a run from a dated vintage: those of the earlier run plus the new documents of the vintage, with the restated cutoff at the day of the download. The earlier run is not touched."""
+    from marketdata.live import vintage
+
+    run, earlier = Run(label, Path(root or project_root())), Run(after, Path(root or project_root()))
+    downloaded = json.loads((Path(folder) / "manifest.json").read_text("utf8"))["baixada_em"]
+    configs = {variant: json.loads(earlier.config(name).read_text("utf8")) for variant, name in (("pit", "run_pit"), ("restated", "run_restated"))}
+    if downloaded < configs["restated"]["snapshot_cutoff"]:
+        raise ValueError(f"a safra de {downloaded} é anterior ao corte da rodada {after}")
+    inputs = _new_folders(run, minimum_gb)
+    allowance = json.loads(Path(configs["pit"]["comparability_policy"]).read_text("utf8"))["comparison_allowance"]
+    receipt = vintage.build(run.root, Path(folder), configs, _controls(earlier), allowance, inputs, run.work / "trabalho")
+    table = {**receipt.pop("trocas"), str(earlier.work): str(run.work)}
+    used = {}
+    for path in sorted(earlier.configs.glob("*.json")):
+        config = replace_paths(json.loads(path.read_text("utf8")), table, used)
+        if "snapshot_cutoff" in config:
+            config["snapshot_cutoff"] = downloaded
+        (run.configs / path.name).write_text(json.dumps(config, ensure_ascii=False, indent=1), encoding="utf8")
+    unread = [path for path in table if not used.get(path)]
+    if unread:
+        raise ValueError(f"arquivo novo que nenhuma configuração lê: {unread}")
+    shutil.rmtree(run.work / "trabalho")
+    receipt |= {"rotulo": label, "a_partir": after, "safra": str(folder), "corte_reapresentado": downloaded}
+    (run.work / "preparo.json").write_text(json.dumps(receipt, ensure_ascii=False, indent=1), encoding="utf8")
+    return receipt
+
+
+def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None, minimum_gb: float = MIN_FREE_GB) -> dict:
+    """Inputs and configurations of a run. Without ``until`` the inputs are those of v17 and only the output changes."""
+    run = Run(label, Path(root or project_root()))
+    inputs = _new_folders(run, minimum_gb)
     table = {BASE_RUN: str(run.work), BASE_PILOT: str(run.work / "piloto")}
     receipt = {"rotulo": label, "ate": until, "linhas": {}}
     cut = []
@@ -176,14 +212,15 @@ def plan_reuse(run: Run, earlier: Run) -> dict:
 
     now = signatures(run)
     before = json.loads((earlier.work / incremental.SHARED_SIGNATURE).read_text("utf8"))
-    different = sorted(k for k in now["compartilhada"] if now["compartilhada"][k] != before[k])
+    different = sorted(k for k in now["compartilhada"] if k != incremental.RESTATED_CUTOFF and now["compartilhada"][k] != before.get(k))
     if different:
         raise RuntimeError(f"mudança compartilhada entre as rodadas ({different}): rode sem --a-partir")
     changed = incremental.changed_companies(pl.read_parquet(earlier.work / incremental.COMPANY_SIGNATURES), now["assinaturas"])
     selection = pl.read_parquet(json.loads(run.config("run_pit").read_text("utf8"))["selection"])["company_id"].to_list()
     unchanged = sorted(set(selection) - set(changed))
     (run.work / "sem_mudanca.json").write_text(json.dumps(unchanged, ensure_ascii=False), encoding="utf8")
-    return {"companhias": len(selection), "mudaram": len(changed), "reaproveitadas": len(unchanged), "lista_mudaram": changed}
+    whole_restated = now["compartilhada"][incremental.RESTATED_CUTOFF] != before.get(incremental.RESTATED_CUTOFF)
+    return {"companhias": len(selection), "mudaram": len(changed), "reaproveitadas": len(unchanged), "reapresentado_inteiro": whole_restated, "lista_mudaram": changed}
 
 
 def _command(run: Run, kind: str, config: str, workers: int, log: Path, step: str, earlier: Optional[Run] = None) -> list:
@@ -203,8 +240,10 @@ def execute(label: str, pilot: bool = False, root: Optional[Path] = None, after:
     earlier = Run(after, run.root) if after else None
     if earlier and pilot:
         raise ValueError("o piloto não tem rodada anterior: use --a-partir só na rodada inteira")
+    whole_restated = False
     if earlier:
         plan = plan_reuse(run, earlier)
+        whole_restated = plan["reapresentado_inteiro"]
         print(json.dumps({k: v for k, v in plan.items() if k != "lista_mudaram"}, ensure_ascii=False), flush=True)
     elif not pilot:
         signatures(run)
@@ -215,8 +254,9 @@ def execute(label: str, pilot: bool = False, root: Optional[Path] = None, after:
         for attempt in range(1, RETRIES + 1):
             print(f"== {step} tentativa {attempt}", flush=True)
             output = run.work / f"{step}.t{attempt}.log"
+            source = None if whole_restated and step.startswith("restated") else earlier
             with output.open("w", encoding="utf8") as stream:
-                code = subprocess.run(_command(run, kind, config, workers, log, step, earlier), cwd=run.root, env=env, stdout=stream, stderr=subprocess.STDOUT).returncode
+                code = subprocess.run(_command(run, kind, config, workers, log, step, source), cwd=run.root, env=env, stdout=stream, stderr=subprocess.STDOUT).returncode
             if code == 0:
                 print(f"== {step} concluída", flush=True)
                 break
@@ -293,7 +333,11 @@ def no_rewrite(label: str, after: str, root: Optional[Path] = None) -> dict:
 
 
 def run(args) -> None:
-    if args.acao == "preparar":
+    if args.acao == "preparar" and args.safra:
+        if args.ate or not args.a_partir:
+            raise SystemExit("--safra pede --a-partir e não aceita --ate")
+        print(json.dumps(prepare_vintage(args.rotulo, args.safra, args.a_partir), ensure_ascii=False, indent=1))
+    elif args.acao == "preparar":
         print(json.dumps(prepare(args.rotulo, args.ate, minimum_gb=MIN_FREE_INCREMENTAL_GB if args.a_partir else MIN_FREE_GB), ensure_ascii=False, indent=1))
     elif args.acao == "rodar":
         execute(args.rotulo, args.piloto, after=args.a_partir)

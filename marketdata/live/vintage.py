@@ -1,0 +1,124 @@
+"""A dated vintage becomes the inputs of a run: new documents are found by the indexes, and only their rows are appended to the inputs of the earlier run.
+
+Accumulative: a row enters and never leaves. A document CVM no longer publishes stays, and a new version does not erase the old one, because the vintages are the only record of what was known.
+What this module does is what preparar_v16.py and preparar_v17.py did by hand for each version: the same order of steps, the same appends, with marketdata.live.ingest doing the work.
+"""
+import json
+from pathlib import Path
+
+import polars as pl
+
+from marketdata.live import download, ingest
+from marketdata.utils.files import atomic_write_parquet, compute_file_sha256
+
+CATALOG = Path("data/audits/v17_20261030/documentary_control_rules_v8.json")
+
+
+def archives(vintage: Path) -> list:
+    """(kind, year, path) of each archive of a vintage, after checking each file against the sha256 recorded when it was downloaded."""
+    manifest = json.loads((Path(vintage) / "manifest.json").read_text("utf8"))
+    found = []
+    for name, sha in sorted(manifest["arquivos"].items()):
+        path = Path(vintage) / name
+        if compute_file_sha256(path) != sha:
+            raise ValueError(f"{name}: arquivo diferente do que a safra registrou")
+        kind, file = name.split("/")
+        found.append((kind, int(file.removesuffix(".zip").rsplit("_", 1)[-1]), path))
+    return found
+
+
+def control_codes() -> pl.Expr:
+    """The accounts of the accounting equations, the totals they need and the equity lines. The rule of preparar_v16.controls_v11."""
+    from marketdata.services.accounting_controls import EQUATIONS
+
+    codes = sorted({code for terms in EQUATIONS.values() for _, code, _ in terms} | {"1.01", "1.02", "1.01.01", "1.01.02", ingest.MINORITY})
+    return pl.col("account_code").is_in(codes) | pl.col("account_code").str.contains(r"^2\.03\.\d+$")
+
+
+def touched() -> pl.Expr:
+    """Rows a control changes at some date: a rule, a restriction, a warning, another value or quality, or a history with more than one state."""
+    marks = pl.any_horizontal(pl.col(name).list.len().gt(0) for name in ("applied_rule_ids", "control_restrictions", "control_warnings"))
+    return marks | pl.col("quality_status").ne_missing(pl.col("raw_quality_status")) | pl.col("analytic_value").ne_missing(pl.col("raw_analytic_value")) | pl.col("treatment_timeline").str.count_matches('"available_date"').gt(1)
+
+
+def kept_controls() -> pl.Expr:
+    """What the controls file keeps of a new document. The file's row set is the sum of the rules of each version since v12 and no single filter gives it back. Every row a control touched is in it, and a row no
+    control touched gives the engine the same cell, in the file or out of it: that is what data/audits/atualizacao_20261031/conferir_safra.py proves."""
+    return control_codes() | touched()
+
+
+def released(found: list, wanted: list, reference: dict) -> dict:
+    """Released rows of the wanted documents, by archive."""
+    frames = {}
+    for kind, year, path in found:
+        canonical = ingest.treat(path, kind, year, reference, f"{year}-01-01", f"{year}-12-31")
+        if canonical is None:
+            continue
+        part = canonical.filter(pl.col("document_id").cast(pl.String).is_in(wanted))
+        if part.height:
+            frames[f"{kind}_{year}"] = part
+    return frames
+
+
+def appended_documents(source: Path, added: pl.DataFrame, target: Path) -> dict:
+    old = pl.read_parquet(source)
+    new = pl.concat([old, added.select(old.columns).cast(old.schema)])
+    if new["document_key"].is_duplicated().any() or not new.head(old.height).equals(old):
+        raise ValueError(f"{target.name}: documento repetido ou linha anterior alterada")
+    atomic_write_parquet(target, new)
+    return {"antes": old.height, "depois": new.height}
+
+
+def appended_controls(source: Path, frames: dict, catalog: dict, basic_config: dict, allowance: dict, target: Path) -> dict:
+    """The reviewed rows of the new documents after the earlier ones. The whole document is treated, as in the proof of the ingestion, and only then cut to what the file keeps."""
+    old = pl.read_parquet(source)
+    frame = pl.concat(list(frames.values()), how="diagonal_relaxed").with_columns(pl.col("document_id").cast(pl.String))
+    added = ingest.accounting_controls(frame, catalog, basic_config, allowance).filter(kept_controls()).select(old.columns).cast(old.schema)
+    new = pl.concat([old, added]).sort("canonical_id")
+    if new["canonical_id"].is_duplicated().any():
+        raise ValueError("controles: linhas repetidas")
+    atomic_write_parquet(target, new)
+    return {"antes": old.height, "depois": new.height}
+
+
+def build(root: Path, vintage: Path, runs: dict, controls: Path, allowance: dict, inputs: Path, work: Path) -> dict:
+    """Writes to ``inputs`` the accounts, documents and controls of a run: those of the earlier run plus the new documents of ``vintage``.
+
+    ``runs`` holds the run configurations of the earlier run, {"pit": ..., "restated": ...}. Returns the receipt, with {old path: new path} under "trocas". The earlier files are not touched.
+    """
+    root, vintage, inputs, work = Path(root), Path(vintage), Path(inputs), Path(work)
+    found = archives(vintage)
+    known = pl.read_parquet(runs["pit"]["documents"])
+    index = pl.concat([download.archive_index(path, kind, year) for kind, year, path in found])
+    detected = download.detect(index, known, known["cd_cvm"].unique().to_list())
+    wanted = detected["novos"]["document_id"].cast(pl.String).unique().sort().to_list()
+    receipt = {"novos": len(wanted), "reversionados": detected["reversionados"].height, "sumidos": detected["sumidos"]["document_id"].to_list(), "linhas": {}, "trocas": {}}
+    if not wanted:
+        raise RuntimeError("a safra não traz documento novo das companhias selecionadas")
+    targets = set(pl.read_parquet(root / ingest.SELECTION)["company_id"].to_list())
+    frames = released(found, wanted, ingest.load_reference(root, targets))
+    arrived = {d for frame in frames.values() for d in frame["document_id"].cast(pl.String).unique().to_list()}
+    receipt["sem_linhas"] = sorted(set(wanted) - arrived)
+    folder = ingest.write_release_folder(work / "liberado", frames, root)
+    minority = ingest.minority_rows(list(frames.values()))
+    new_documents = None
+    basic_config = None
+    for variant, config in runs.items():
+        for stage in config["stages"]:
+            accounts, documents = ingest.project(folder, stage, work / "projecao" / variant)
+            if stage["engine"] == "basic":
+                new_documents = documents if new_documents is None else new_documents
+                basic_config = basic_config or json.loads(Path(stage["config"]).read_text("utf8"))
+            source = Path(stage["accounts"])
+            frame = ingest.append(source, ingest.with_minority(accounts, minority), f"{variant} {stage['name']}")
+            atomic_write_parquet(inputs / source.name, frame)
+            receipt["linhas"][f"{variant}_{stage['name']}"] = frame.height
+            receipt["trocas"][str(source)] = str(inputs / source.name)
+    for variant, config in runs.items():
+        source = Path(config["documents"])
+        receipt["linhas"][f"documentos_{variant}"] = appended_documents(source, new_documents, inputs / source.name)
+        receipt["trocas"][str(source)] = str(inputs / source.name)
+    catalog = json.loads((root / CATALOG).read_text("utf8"))
+    receipt["linhas"]["controles"] = appended_controls(controls, frames, catalog, basic_config, allowance, inputs / Path(controls).name)
+    receipt["trocas"][str(controls)] = str(inputs / Path(controls).name)
+    return receipt

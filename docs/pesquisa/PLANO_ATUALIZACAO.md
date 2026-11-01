@@ -4,6 +4,11 @@
 
 - **Blocos 0, 1 e 2:** feitos.
 - **Bloco 3, em 31/10/2026:** `atualizar` reproduz a v17 com as entradas dela: 3.057.411 células do PIT e 3.324.531 do reapresentado, nas 429 companhias, sem diferença. Em 2h51 de relógio, com retomada. A regeneração responde por cerca de 80% do tempo.
+- **Bloco 4, em 01/11/2026:** prova principal aprovada. Do estado até 2026-07-31, o incremental deu a v17 em 3.057.411 células do PIT e 3.324.531 do reapresentado, sem diferença, e `pit_no_rewrite` conferiu 3.014.004 células sem reescrita. Levou 2h06 contra 2h38 da rodada completa, com 267 companhias recalculadas e 162 reaproveitadas, o pior caso. Faltam dois incrementos iguais a um e a medida com cerca de 20 companhias.
+  - **Estado de corte:** `--ate 2026-07-31` levou 2h38 e guarda as assinaturas. Essa rodada ainda tem os 284 documentos no reapresentado, sem contas: o corte não alcançava esse arquivo. Corrigido no preparo. Não afeta a prova, porque toda companhia com documento retido é recalculada.
+  - **Caminho da safra real:** `atualizar preparar <rotulo> --safra <pasta> --a-partir <anterior>`. A partir dos ZIPs guardados, refez os 274 documentos com as contas dos seis estágios idênticas às da v17. No motor, um piloto de 22 companhias, com as mais delicadas para esse teste, deu 169.812 células do PIT e 183.327 do reapresentado sem diferença. Falta rodar esse caminho nas 429 companhias.
+  - **Corte do reapresentado:** `snapshot_cutoff` entra em cada linha do reapresentado e passa a ser a data da safra. Quando ele avança, as etapas do reapresentado rodam inteiras, cerca de 1h30, e as do PIT seguem reaproveitando.
+  - **Arquivo de controles:** o conjunto de linhas da v17 é a soma das regras de cada versão desde a v12, e nenhum filtro o refaz. Nos 274 documentos, as linhas em comum são idênticas e toda linha em que um controle teve efeito está na v17. A regra nova guarda as contas das equações e toda linha com efeito. O critério é a célula do motor, não o conjunto de linhas.
 
 ## Contexto
 
