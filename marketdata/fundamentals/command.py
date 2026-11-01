@@ -46,8 +46,9 @@ def study_arguments(parser):
 
 
 def update_arguments(parser):
-    parser.add_argument("acao", choices=("preparar", "rodar", "comparar"))
+    parser.add_argument("acao", choices=("preparar", "rodar", "comparar", "reescrita"))
     parser.add_argument("rotulo", help="nome da rodada, como 20261116")
+    parser.add_argument("--a-partir", dest="a_partir", help="rodada anterior: reaproveita as companhias sem mudança, e em reescrita é a rodada de referência")
     parser.add_argument("--ate", help="em preparar, tira os documentos entregues depois desta data")
     parser.add_argument("--piloto", action="store_true", help="em rodar e comparar, só as companhias do piloto")
 

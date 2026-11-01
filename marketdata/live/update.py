@@ -3,12 +3,15 @@
     python -m marketdata atualizar preparar <rotulo> [--ate 2026-07-31]
     python -m marketdata atualizar rodar <rotulo> [--piloto]
     python -m marketdata atualizar comparar <rotulo> [--piloto]
+    python -m marketdata atualizar rodar <rotulo> --a-partir <rotulo_anterior>
+    python -m marketdata atualizar reescrita <rotulo> --a-partir <rotulo_anterior>
 
 preparar writes the inputs and configurations of a run under C:/motor_execucoes/vivo_<rotulo>: the v17 configurations with their paths replaced, each replacement counted. --ate takes out the documents filed
 after that date, which gives the state an update starts from: this is how the replay against v17 works. rodar runs the steps of the run in order, one heavy step at a time, with the memory watchdog of
 executar_limitado.py, and resumes from the engine's checkpoints. comparar reads the final cells of the run against the v17 ones.
 
-A row of the run's identity changes with any input, so a run always recalculates every company: the incremental path is in Block 4 of docs/pesquisa/PLANO_ATUALIZACAO.md.
+--a-partir is the incremental run: companies whose inputs did not change take their partitions from the earlier run (marketdata/live/incremental.py). A change shared by all companies refuses it, and the
+full run stays the path that needs nothing else. reescrita is the gate pit_no_rewrite: a cell of the earlier run can only change if it was empty or became available after the earlier run's last document.
 """
 import json
 import os
@@ -28,6 +31,7 @@ BASE = Path("data/audits/v17_20261030")
 BASE_RUN = r"C:\motor_execucoes\v17_20261030"
 BASE_PILOT = r"C:\motor_execucoes\v17_piloto"
 DOCUMENTS = Path("data/audits/v16_20261028/documents_v16.parquet")
+DOCUMENTS_RESTATED = Path("data/audits/v16_20261028/documents_v16_reapresentado.parquet")
 LIMITED = Path("data/audits/v10d_20261001/executar_limitado.py")
 STAGES = ("basic", "legacy", "current")
 VARIANTS = {"pit": "", "restated": "_reapresentado"}
@@ -39,6 +43,7 @@ STEPS = [("pit_regeneracao", "regenerar", "run_pit", 2), ("pit_reintegracao", "r
 PILOT_STEPS = [("pit_regeneracao", "regenerar", "run_pit_piloto", 2), ("pit_reintegracao", "reintegrar", "reintegrar_pit_piloto", 4),
                ("restated_regeneracao", "regenerar", "run_restated_piloto", 2), ("restated_reintegracao", "reintegrar", "reintegrar_restated_piloto", 4)]
 MEMORY_FLOORS = {"regenerar": 4, "reintegrar": 2}
+MIN_FREE_INCREMENTAL_GB = 35
 RETRIES = 15
 MIN_FREE_GB = 52  # a run writes about 27 GB, and the plan keeps 25 GB free
 COMPARED = ["company_id", "reference_date", "variable", "value", "status"]
@@ -92,19 +97,20 @@ def _write_without(source: Path, target: Path, column: str, values: list) -> dic
     return {"antes": frame.height, "depois": kept.height}
 
 
-def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None) -> dict:
+def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None, minimum_gb: float = MIN_FREE_GB) -> dict:
     """Inputs and configurations of a run. Without ``until`` the inputs are those of v17 and only the output changes."""
     run = Run(label, Path(root or project_root()))
     if run.work.exists():
         raise FileExistsError(f"a rodada já existe: {run.work}")
     free = shutil.disk_usage(ENGINE_ROOT.anchor).free / 1e9
-    if free < MIN_FREE_GB:
-        raise RuntimeError(f"{free:.0f} GB livres: a rodada pede {MIN_FREE_GB} GB")
+    if free < minimum_gb:
+        raise RuntimeError(f"{free:.0f} GB livres: a rodada pede {minimum_gb} GB")
     inputs = run.work / "insumos"
     inputs.mkdir(parents=True)
     run.configs.mkdir()
     table = {BASE_RUN: str(run.work), BASE_PILOT: str(run.work / "piloto")}
     receipt = {"rotulo": label, "ate": until, "linhas": {}}
+    cut = []
     if until:
         held = held_documents(run, until)
         receipt["documentos_retirados"] = len(held)
@@ -113,9 +119,11 @@ def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None
                 name = f"{stage}_candidate_accounts_v17{suffix}.parquet"
                 receipt["linhas"][f"{variant}_{stage}"] = _write_without(run.base / name, inputs / name, "document_id", held)
                 table[str(run.base / name)] = str(inputs / name)
-        target = inputs / DOCUMENTS.name
-        receipt["linhas"]["documentos"] = _write_without(run.root / DOCUMENTS, target, "document_id", held)
-        table[str(run.root / DOCUMENTS)] = str(target)
+                cut.append(str(run.base / name))
+        for source in (DOCUMENTS, DOCUMENTS_RESTATED):
+            receipt["linhas"][source.stem] = _write_without(run.root / source, inputs / source.name, "document_id", held)
+            table[str(run.root / source)] = str(inputs / source.name)
+            cut.append(str(run.root / source))
     stage_names = [f"{s}_config_v17{x}.json" for s in STAGES for x in VARIANTS.values()] + ["individual_config_icpc09_v17.json"]
     used = {}
     for name in stage_names:
@@ -129,21 +137,77 @@ def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None
     receipt["trocas"] = {k.rsplit("\\", 1)[-1]: v for k, v in used.items()}
     if not used.get(BASE_RUN):
         raise ValueError("nenhuma configuração apontava para a saída da v17")
+    unread = [path for path in cut if not used.get(path)]
+    if unread:
+        raise ValueError(f"arquivo cortado que nenhuma configuração lê: {unread}")
     (run.work / "preparo.json").write_text(json.dumps(receipt, ensure_ascii=False, indent=1), encoding="utf8")
     return receipt
 
 
-def _command(run: Run, kind: str, config: str, workers: int, log: Path, step: str) -> list:
+def _inputs(run: Run) -> dict:
+    """The per-company inputs of a run, from its own configurations."""
+    files = {}
+    for name, label in (("run_pit", "pit"), ("run_restated", "restated")):
+        config = json.loads(run.config(name).read_text("utf8"))
+        files[f"documentos_{label}"] = config["documents"]
+        for stage in config["stages"]:
+            files[f"{label}_{stage['name']}"] = stage["accounts"]
+    return files
+
+
+def _controls(run: Run) -> Path:
+    return Path(json.loads((run.configs / "basic_config_v17.json").read_text("utf8"))["account_controls"])
+
+
+def signatures(run: Run) -> dict:
+    """What decides reuse, stored with the run: the signature of each company and the shared one."""
+    from marketdata.live import incremental
+
+    frame = incremental.company_signatures({**_inputs(run), "controles": _controls(run)})
+    frame.write_parquet(run.work / incremental.COMPANY_SIGNATURES)
+    shared = incremental.shared_signature([str(p) for p in sorted(run.configs.glob("*.json"))], run.root)
+    (run.work / incremental.SHARED_SIGNATURE).write_text(json.dumps(shared, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf8")
+    return {"assinaturas": frame, "compartilhada": shared}
+
+
+def plan_reuse(run: Run, earlier: Run) -> dict:
+    """The unchanged companies, or an error when something shared changed: then only a full run is right."""
+    from marketdata.live import incremental
+
+    now = signatures(run)
+    before = json.loads((earlier.work / incremental.SHARED_SIGNATURE).read_text("utf8"))
+    different = sorted(k for k in now["compartilhada"] if now["compartilhada"][k] != before[k])
+    if different:
+        raise RuntimeError(f"mudança compartilhada entre as rodadas ({different}): rode sem --a-partir")
+    changed = incremental.changed_companies(pl.read_parquet(earlier.work / incremental.COMPANY_SIGNATURES), now["assinaturas"])
+    selection = pl.read_parquet(json.loads(run.config("run_pit").read_text("utf8"))["selection"])["company_id"].to_list()
+    unchanged = sorted(set(selection) - set(changed))
+    (run.work / "sem_mudanca.json").write_text(json.dumps(unchanged, ensure_ascii=False), encoding="utf8")
+    return {"companhias": len(selection), "mudaram": len(changed), "reaproveitadas": len(unchanged), "lista_mudaram": changed}
+
+
+def _command(run: Run, kind: str, config: str, workers: int, log: Path, step: str, earlier: Optional[Run] = None) -> list:
     python = sys.executable
     if kind == "lacunas":
         output = run.work / {"pit_lacunas": "pit/lacunas", "restated_lacunas": "restated/lacunas", "pit_lacunas_final": "pit/lacunas_final"}[step]
         return [python, "-m", "marketdata", "audit-gaps", str(run.config(config)), str(output)]
-    return [python, str(run.root / LIMITED), kind, str(run.config(config)), "--workers", str(workers), "--piso", str(MEMORY_FLOORS[kind]), "--log", str(log)]
+    limited = [str(run.config(config)), "--workers", str(workers), "--piso", str(MEMORY_FLOORS[kind]), "--log", str(log)]
+    if earlier is None or config == "run_icpc09":
+        return [python, str(run.root / LIMITED), kind, *limited]
+    return [python, "-m", "marketdata.live.incremental", str(run.root / LIMITED), str(earlier.work / step.split("_")[0]), str(run.work / "sem_mudanca.json"), kind, *limited]
 
 
-def execute(label: str, pilot: bool = False, root: Optional[Path] = None) -> None:
-    """The steps in order. A step interrupted by the memory watchdog is run again and resumes from the checkpoints; any other failure stops the run."""
+def execute(label: str, pilot: bool = False, root: Optional[Path] = None, after: Optional[str] = None) -> None:
+    """The steps in order. A step interrupted by the memory watchdog is run again and resumes from the checkpoints; any other failure stops the run. A full run stores its signatures for the next incremental."""
     run = Run(label, Path(root or project_root()))
+    earlier = Run(after, run.root) if after else None
+    if earlier and pilot:
+        raise ValueError("o piloto não tem rodada anterior: use --a-partir só na rodada inteira")
+    if earlier:
+        plan = plan_reuse(run, earlier)
+        print(json.dumps({k: v for k, v in plan.items() if k != "lista_mudaram"}, ensure_ascii=False), flush=True)
+    elif not pilot:
+        signatures(run)
     log = run.work / "memoria.log"
     env = {**os.environ, "PYTHONIOENCODING": "utf-8", "MKL_THREADING_LAYER": "sequential", "MKL_CBWR": "COMPATIBLE", "PYTHONHASHSEED": "0", "PYTHONUTF8": "1"}
     env.pop("PYTHONPATH", None)
@@ -152,7 +216,7 @@ def execute(label: str, pilot: bool = False, root: Optional[Path] = None) -> Non
             print(f"== {step} tentativa {attempt}", flush=True)
             output = run.work / f"{step}.t{attempt}.log"
             with output.open("w", encoding="utf8") as stream:
-                code = subprocess.run(_command(run, kind, config, workers, log, step), cwd=run.root, env=env, stdout=stream, stderr=subprocess.STDOUT).returncode
+                code = subprocess.run(_command(run, kind, config, workers, log, step, earlier), cwd=run.root, env=env, stdout=stream, stderr=subprocess.STDOUT).returncode
             if code == 0:
                 print(f"== {step} concluída", flush=True)
                 break
@@ -199,10 +263,41 @@ def compare(label: str, pilot: bool = False, root: Optional[Path] = None) -> dic
     return report
 
 
+def rewrite_violations(old: pl.DataFrame, new: pl.DataFrame, last_known: str) -> pl.DataFrame:
+    """Cells of the earlier run that had a value and changed, although the new one was already available when that run ended: only a change in history does this."""
+    key = ["company_id", "reference_date", "variable"]
+    joined = old.filter(pl.col("value").is_not_null()).join(new, on=key, suffix="@novo", how="left", nulls_equal=True)
+    changed = joined.filter(~pl.col("value").eq_missing(pl.col("value@novo")))
+    return changed.filter(pl.col("result_available_from@novo").is_null() | (pl.col("result_available_from@novo").cast(pl.String).str.slice(0, 10) <= last_known))
+
+
+def no_rewrite(label: str, after: str, root: Optional[Path] = None) -> dict:
+    """Gate pit_no_rewrite on the first-reported cells, by batches of companies."""
+    run, earlier = Run(label, Path(root or project_root())), Run(after, Path(root or project_root()))
+    columns = ["company_id", "reference_date", "variable", "value", "result_available_from"]
+    old_path, new_path = earlier.work / "pit/reintegrado/analytical_long.parquet", run.work / "pit/reintegrado/analytical_long.parquet"
+    last_known = pl.read_parquet(json.loads(earlier.config("run_pit").read_text("utf8"))["documents"], columns=["filing_date"])["filing_date"].cast(pl.String).str.slice(0, 10).max()
+    companies = pl.scan_parquet(old_path).select("company_id").unique().collect()["company_id"].sort().to_list()
+    checked, changed, examples = 0, 0, []
+    for start in range(0, len(companies), COMPARE_BATCH):
+        part = companies[start:start + COMPARE_BATCH]
+        read = lambda path: pl.scan_parquet(path).select(columns).filter(pl.col("company_id").is_in(part)).with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10)).collect()
+        old, new = read(old_path), read(new_path)
+        wrong = rewrite_violations(old, new, last_known)
+        checked += old.height
+        changed += wrong.height
+        examples = (examples + wrong.select("company_id", "reference_date", "variable", "value", "value@novo").head(3).rows())[:9]
+    report = {"ultimo_documento_anterior": last_known, "celulas_conferidas": checked, "reescritas": changed, "exemplos": examples, "ok": changed == 0}
+    (run.work / "gate_pit_no_rewrite.json").write_text(json.dumps(report, ensure_ascii=False, indent=1, default=str), encoding="utf8")
+    return report
+
+
 def run(args) -> None:
     if args.acao == "preparar":
-        print(json.dumps(prepare(args.rotulo, args.ate), ensure_ascii=False, indent=1))
+        print(json.dumps(prepare(args.rotulo, args.ate, minimum_gb=MIN_FREE_INCREMENTAL_GB if args.a_partir else MIN_FREE_GB), ensure_ascii=False, indent=1))
     elif args.acao == "rodar":
-        execute(args.rotulo, args.piloto)
+        execute(args.rotulo, args.piloto, after=args.a_partir)
+    elif args.acao == "reescrita":
+        print(json.dumps(no_rewrite(args.rotulo, args.a_partir), ensure_ascii=False, indent=1, default=str))
     else:
         print(json.dumps(compare(args.rotulo, args.piloto), ensure_ascii=False, indent=1, default=str))
