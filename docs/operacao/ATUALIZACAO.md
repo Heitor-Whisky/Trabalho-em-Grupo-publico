@@ -2,19 +2,19 @@
 
 `python -m marketdata atualizar` leva documentos novos da CVM ao painel, sem tocar na v17. Há dois caminhos: a rodada completa, que recalcula tudo, e a incremental, que recalcula só as companhias com entrada nova e reaproveita as outras. Os dois deram a v17 célula a célula, então a escolha é só de tempo.
 
-Rode com `MKL_THREADING_LAYER=sequential`, `MKL_CBWR=COMPATIBLE`, `PYTHONUTF8=1` e `PYTHONHASHSEED=0`. As rodadas ficam em `C:/motor_execucoes/vivo_<rotulo>`. Uma rodada pesada por vez, sem testes durante ela, e sempre pelo `job_runner`, para que sobreviva ao fim da sessão.
+Rode com `MKL_THREADING_LAYER=sequential`, `MKL_CBWR=COMPATIBLE`, `PYTHONUTF8=1` e `PYTHONHASHSEED=0`. As rodadas ficam em `C:/motor_execucoes/vivo_<rotulo>`. Uma rodada pesada por vez e sem testes durante ela. Use `--destacado`, porque a rodada leva horas e assim sobrevive ao fim da sessão: o comando devolve a pasta da tarefa, com `log.txt` e `job.json`, e grava esse caminho em `job.txt`, na pasta da rodada.
 
 ## Passo a passo
 
 ```bash
 # rodada real: entradas da rodada anterior mais os documentos novos da safra datada
 python -m marketdata atualizar preparar <rotulo> --safra <pasta da safra> --a-partir <rotulo anterior>
-python -m marketdata atualizar rodar <rotulo> --a-partir <rotulo anterior>
+python -m marketdata atualizar rodar <rotulo> --a-partir <rotulo anterior> --destacado
 python -m marketdata atualizar reescrita <rotulo> --a-partir <rotulo anterior>
 
 # rodada completa com as entradas da v17, ou até uma data
 python -m marketdata atualizar preparar <rotulo> [--ate AAAA-MM-DD]
-python -m marketdata atualizar rodar <rotulo>
+python -m marketdata atualizar rodar <rotulo> --destacado
 python -m marketdata atualizar comparar <rotulo>
 ```
 
@@ -26,7 +26,7 @@ O incremental para com erro quando algo compartilhado por todas as companhias mu
 
 | Situação | Companhias que mudam | Tempo medido |
 |---|---|---|
-| Rodada completa | 429 | 2h38 |
+| Rodada completa | 429 | 2h38 sem interrupção, e 2h51 quando o vigia de memória fez retomar |
 | Incremental em temporada de ITR | 267 | 2h14 |
 | Incremental entre temporadas | 11 | 26 min |
 
@@ -43,7 +43,7 @@ Em temporada, o incremental economiza pouco: 15%. Entre temporadas, recalcular 1
 | Rodada completa | 52 GB | cerca de 27 GB |
 | Incremental | 35 GB | de 13 a 22 GB |
 
-As partições das companhias reaproveitadas são hard links para a rodada anterior: não ocupam espaço novo e sobrevivem quando ela é apagada. Os arquivos consolidados, cerca de 12 GB, são sempre reescritos. Antes de apagar staging, peça autorização e confira que a pasta não tem junction.
+As partições das companhias reaproveitadas são hard links para a rodada anterior: não ocupam espaço novo e sobrevivem quando ela é apagada. Os arquivos consolidados, cerca de 12 GB, são sempre reescritos. Numa safra que move o corte, o reapresentado é reescrito inteiro, então espere ficar acima dos 22 GB da tabela. A rodada anterior só precisa ficar enquanto for a base da próxima: as partições continuam, e cada rodada guarda seus arquivos de rodada. Antes de apagar staging, peça autorização e confira que a pasta não tem junction.
 
 ## O que foi provado
 

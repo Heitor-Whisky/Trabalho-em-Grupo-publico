@@ -52,6 +52,7 @@ def update_arguments(parser):
     parser.add_argument("--ate", help="em preparar, tira os documentos entregues depois desta data")
     parser.add_argument("--safra", help="em preparar, pasta de uma safra datada: soma os documentos novos às entradas da rodada de --a-partir")
     parser.add_argument("--piloto", action="store_true", help="em rodar e comparar, só as companhias do piloto")
+    parser.add_argument("--destacado", action="store_true", help="em rodar, entrega a rodada a uma tarefa que sobrevive ao fim da sessão")
 
 
 def source_arguments(parser):

@@ -230,6 +230,7 @@ A rodada contábil como um comando: prepara insumos e configurações, roda com 
 | `--ate` | não |  | em preparar, tira os documentos entregues depois desta data |
 | `--safra` | não |  | em preparar, pasta de uma safra datada: soma os documentos novos às entradas da rodada de --a-partir |
 | `--piloto` | não |  | em rodar e comparar, só as companhias do piloto |
+| `--destacado` | não |  | em rodar, entrega a rodada a uma tarefa que sobrevive ao fim da sessão |
 
 ### `extract`
 

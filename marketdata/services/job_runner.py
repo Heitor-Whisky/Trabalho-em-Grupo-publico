@@ -32,6 +32,7 @@ RESEARCH_ENV = {"MKL_THREADING_LAYER": "sequential", "MKL_CBWR": "COMPATIBLE", "
 FINAL = {"finished", "failed", "cancelled"}
 ACTIVE = {"queued", "running"}
 START_GRACE_SECONDS = 120  # until the detached supervisor comes up and records its pid
+READ_ATTEMPTS = 8
 
 
 class JobRefused(RuntimeError):
@@ -51,7 +52,14 @@ def _now() -> str:
 
 
 def _read(job_dir: Path) -> dict:
-    return json.loads((job_dir / "job.json").read_text(encoding="utf-8"))
+    """Windows refuses to open a file for the instant another process replaces it, so a reader waits as a writer does (files.replace_file): about 1 s in all."""
+    for attempt in range(READ_ATTEMPTS):
+        try:
+            return json.loads((job_dir / "job.json").read_text(encoding="utf-8"))
+        except PermissionError:
+            if attempt == READ_ATTEMPTS - 1:
+                raise
+            time.sleep(0.01 * 2**attempt)
 
 
 def _write(job_dir: Path, data: dict) -> None:

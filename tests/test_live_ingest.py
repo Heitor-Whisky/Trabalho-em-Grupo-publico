@@ -6,6 +6,7 @@ import polars as pl
 import pytest
 
 from marketdata.live import download, ingest, update
+from marketdata.services import job_runner
 
 HEADER = "CNPJ_CIA;DT_REFER;VERSAO;DENOM_CIA;CD_CVM;CATEG_DOC;ID_DOC;DT_RECEB;LINK_DOC\n"
 KNOWN = pl.DataFrame({"document_id": ["10", "11", "12"], "cd_cvm": ["000001", "000001", "000002"], "document_type": ["ITR", "ITR", "ITR"], "reference_date": ["2026-03-31", "2026-06-30", "2026-03-31"], "filing_version": [1, 1, 1]}, schema_overrides={"filing_version": pl.Int32})
@@ -134,6 +135,21 @@ def test_a_failed_step_stops_the_run_and_a_memory_stop_is_retried(tmp_path, monk
     codes = iter([("erro de verdade", 1)])
     with pytest.raises(RuntimeError, match="falhou"):
         update.execute("x", pilot=True, root=tmp_path)
+
+
+def test_a_detached_run_needs_a_prepared_run_and_leaves_the_job_folder_written(tmp_path, monkeypatch):
+    monkeypatch.setattr(update, "ENGINE_ROOT", tmp_path)
+    monkeypatch.setenv("PYTHONPATH", ".")
+    seen = {}
+    monkeypatch.setattr(job_runner, "start", lambda name, argv, **kw: seen.update(argv=argv, **kw) or tmp_path / "job")
+    with pytest.raises(FileNotFoundError, match="preparada"):
+        update.launch("x", root=tmp_path)
+    (tmp_path / "vivo_x").mkdir()
+    assert update.launch("x", root=tmp_path, after="y") == tmp_path / "job"
+    assert seen["argv"][1:] == ["-m", "marketdata", "atualizar", "rodar", "x", "--a-partir", "y"]
+    assert seen["root"] == tmp_path / "vivo_x" / "tarefas" and seen["cwd"] == tmp_path
+    assert seen["env"]["MKL_CBWR"] == "COMPATIBLE" and "PYTHONPATH" not in seen["env"]
+    assert (tmp_path / "vivo_x" / "job.txt").read_text("utf8") == str(tmp_path / "job")
 
 
 def cells(values, **origin):

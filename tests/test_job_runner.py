@@ -1,6 +1,7 @@
 """Background jobs: detached supervisor, recorded status and exit code, log, cancel, research environment."""
 import sys
 import time
+from pathlib import Path
 
 from marketdata.services import job_runner
 
@@ -39,6 +40,19 @@ def test_cancel_ends_the_command_and_keeps_cancelled(tmp_path):
         time.sleep(0.25)
     state = job_runner.status(job)
     assert state["status"] == "cancelled" and state["finished_at"]
+
+
+def test_reading_the_state_waits_out_a_replacement_in_progress(tmp_path, monkeypatch):
+    (tmp_path / "job.json").write_text('{"status": "running"}', encoding="utf-8")
+    real, refused = Path.read_text, iter([True, True, False])
+
+    def locked(self, *args, **kwargs):
+        if next(refused):
+            raise PermissionError(13, "Permission denied")
+        return real(self, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "read_text", locked)
+    assert job_runner._read(tmp_path) == {"status": "running"}
 
 
 def test_command_builders_use_the_job_interpreter(monkeypatch):

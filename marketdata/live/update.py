@@ -2,7 +2,7 @@
 
     python -m marketdata atualizar preparar <rotulo> [--ate 2026-07-31]
     python -m marketdata atualizar preparar <rotulo> --safra <pasta> --a-partir <rotulo_anterior>
-    python -m marketdata atualizar rodar <rotulo> [--piloto]
+    python -m marketdata atualizar rodar <rotulo> [--piloto] [--destacado]
     python -m marketdata atualizar comparar <rotulo> [--piloto]
     python -m marketdata atualizar rodar <rotulo> --a-partir <rotulo_anterior>
     python -m marketdata atualizar reescrita <rotulo> --a-partir <rotulo_anterior>
@@ -10,6 +10,8 @@
 preparar writes the inputs and configurations of a run under C:/motor_execucoes/vivo_<rotulo>: the v17 configurations with their paths replaced, each replacement counted. --ate takes out the documents filed
 after that date, which gives the state an update starts from: this is how the replay against v17 works. rodar runs the steps of the run in order, one heavy step at a time, with the memory watchdog of
 executar_limitado.py, and resumes from the engine's checkpoints. comparar reads the final cells of the run against the v17 ones.
+
+--destacado hands rodar to a detached job (marketdata/services/job_runner.py), which outlives the terminal and the session: a run takes hours. The job folder is written to job.txt in the folder of the run.
 
 --safra makes a real update: the inputs of the earlier run plus the new documents of a dated vintage (marketdata/live/vintage.py), with the restated cutoff at the day of the download.
 
@@ -47,6 +49,7 @@ PILOT_STEPS = [("pit_regeneracao", "regenerar", "run_pit_piloto", 2), ("pit_rein
                ("restated_regeneracao", "regenerar", "run_restated_piloto", 2), ("restated_reintegracao", "reintegrar", "reintegrar_restated_piloto", 4)]
 MEMORY_FLOORS = {"regenerar": 4, "reintegrar": 2}
 MIN_FREE_INCREMENTAL_GB = 35
+JOB_FREE_MEMORY_GB = 1.5  # low, so that the watchdog of the run, which resumes, acts before that of the job, which ends it
 RETRIES = 15
 MIN_FREE_GB = 52  # a run writes about 27 GB, and the plan keeps 25 GB free
 # Num painel point-in-time, a célula é o valor e também quando ele foi conhecido e de qual documento veio.
@@ -236,6 +239,25 @@ def _command(run: Run, kind: str, config: str, workers: int, log: Path, step: st
     return [python, "-m", "marketdata.live.incremental", str(run.root / LIMITED), str(earlier.work / step.split("_")[0]), str(run.work / "sem_mudanca.json"), kind, *limited]
 
 
+def _environment() -> dict:
+    env = {**os.environ, "PYTHONIOENCODING": "utf-8", "MKL_THREADING_LAYER": "sequential", "MKL_CBWR": "COMPATIBLE", "PYTHONHASHSEED": "0", "PYTHONUTF8": "1"}
+    env.pop("PYTHONPATH", None)
+    return env
+
+
+def launch(label: str, pilot: bool = False, root: Optional[Path] = None, after: Optional[str] = None) -> Path:
+    """rodar as a detached job. Returns the job folder, with log.txt and job.json."""
+    from marketdata.services import job_runner
+
+    run = Run(label, Path(root or project_root()))
+    if not run.work.exists():
+        raise FileNotFoundError(f"a rodada não foi preparada: {run.work}")
+    argv = [sys.executable, "-m", "marketdata", "atualizar", "rodar", label, *(["--piloto"] if pilot else []), *(["--a-partir", after] if after else [])]
+    job = job_runner.start(f"atualizar_{label}", argv, cwd=run.root, env=_environment(), root=run.work / "tarefas", min_free_gb=JOB_FREE_MEMORY_GB)
+    (run.work / "job.txt").write_text(str(job), encoding="utf8")
+    return job
+
+
 def execute(label: str, pilot: bool = False, root: Optional[Path] = None, after: Optional[str] = None) -> None:
     """The steps in order. A step interrupted by the memory watchdog is run again and resumes from the checkpoints; any other failure stops the run. A full run stores its signatures for the next incremental."""
     run = Run(label, Path(root or project_root()))
@@ -250,8 +272,7 @@ def execute(label: str, pilot: bool = False, root: Optional[Path] = None, after:
     elif not pilot:
         signatures(run)
     log = run.work / "memoria.log"
-    env = {**os.environ, "PYTHONIOENCODING": "utf-8", "MKL_THREADING_LAYER": "sequential", "MKL_CBWR": "COMPATIBLE", "PYTHONHASHSEED": "0", "PYTHONUTF8": "1"}
-    env.pop("PYTHONPATH", None)
+    env = _environment()
     for step, kind, config, workers in (PILOT_STEPS if pilot else STEPS):
         for attempt in range(1, RETRIES + 1):
             print(f"== {step} tentativa {attempt}", flush=True)
@@ -343,6 +364,8 @@ def run(args) -> None:
         print(json.dumps(prepare_vintage(args.rotulo, args.safra, args.a_partir), ensure_ascii=False, indent=1))
     elif args.acao == "preparar":
         print(json.dumps(prepare(args.rotulo, args.ate, minimum_gb=MIN_FREE_INCREMENTAL_GB if args.a_partir else MIN_FREE_GB), ensure_ascii=False, indent=1))
+    elif args.acao == "rodar" and args.destacado:
+        print(launch(args.rotulo, args.piloto, after=args.a_partir))
     elif args.acao == "rodar":
         execute(args.rotulo, args.piloto, after=args.a_partir)
     elif args.acao == "reescrita":
