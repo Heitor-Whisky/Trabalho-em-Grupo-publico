@@ -1,0 +1,21 @@
+{
+ "pit": {
+  "companhias": 429,
+  "celulas_v17": 3057411,
+  "celulas_rodada": 3057411,
+  "sem_par": 0,
+  "valores_diferentes": 0,
+  "situacoes_diferentes": 0,
+  "exemplos": []
+ },
+ "restated": {
+  "companhias": 429,
+  "celulas_v17": 3324531,
+  "celulas_rodada": 3324531,
+  "sem_par": 0,
+  "valores_diferentes": 0,
+  "situacoes_diferentes": 0,
+  "exemplos": []
+ },
+ "identicas": true
+}

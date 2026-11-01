@@ -10,6 +10,7 @@ O que os dados abertos não dizem sozinhos. Cada item traz o mecanismo, um caso 
 - **Efeito:** explicava 345 dos 548 quartos trimestres nulos entre dois valores.
 - **Como detectar:** `filing_date` de um ITR depois da DFP do mesmo ano, ou `filing_version >= 2`.
 - **Saída:** o portal RAD guarda as versões originais. A v15 baixou 4.618 pacotes (cerca de 11 horas), e `version_selection.py` descartou 2.824 versões superadas até a primeira formação. As 283 versões RAD com escala trocada ficam fora.
+- **Primeira versão errada:** a versão 1 pode ter erro de preenchimento que some em um dia. Na Smart Fit 2T26, a coluna consolidada repetiu a individual no trimestre, e a versão 2 saiu no dia seguinte. Um download só depois disso nunca vê a versão 1, e um download entre as duas guarda o erro, por isso a fila de curadoria precisa de detector.
 - **Leitor do RAD:** há dois formatos, ENET até 2023 e XML desde 2024 (`sources/cvm/rad_versions.py`).
 
 **Não existe histórico de cadastro nos arquivos correntes.** Nome, setor e situação são de hoje. Uma companhia aparece como massa falida em 2012, e o setor ignora mudanças de atividade.

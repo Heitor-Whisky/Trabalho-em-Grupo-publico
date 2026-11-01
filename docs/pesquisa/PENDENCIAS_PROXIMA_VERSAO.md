@@ -10,6 +10,7 @@ base. O plano está em [PLANO_V17.md](PLANO_V17.md).
 
 ## 0i. Limitações registradas na v17 (30/10/2026)
 
+- **Smart Fit 2T26 no painel PIT.** A versão 1 do ITR (documento 160180, 05/08/2026) traz a receita individual na coluna consolidada do trimestre, R$ 702,8 mi, e a versão 2 (160235, 06/08/2026) corrigiu para R$ 2.177,1 mi. A v17 lê a versão 1: são 59 células da referência 2026-06-30, e `Fundamentals("v17").value` devolve R$ 702,8 mi. A base principal vai até a referência 2026-03-31, então nenhuma regressão usa esse dado; `metadados_regressoras` traz 6 dessas células. A leitura do reapresentado está certa.
 - **IGB 2011.** O TTM das referências 2011-03, 2011-06 e 2011-09 mistura escalas: os ITR 9734 e 10485 foram corrigidos e a DFP 2010 (documento 6725), não. Só o painel é afetado; a IGB não tem linha na base antes de 2013-06-30.
 - **TIET 2017.** Betas nulos de 2017-06-30 a 2017-12-31. A chave que os recupera muda 225 betas em 20 companhias e fica desligada.
 - **Rótulos `concordante`.** Os 119 herdados não foram refeitos. Nenhum valor depende deles.

@@ -1,0 +1,256 @@
+{
+ "documentos_rad": [
+  {
+   "company_id": "BR_CVM_005258",
+   "document_id": "160147",
+   "document_key": "BR_CVM_005258|ITR|2026-06-30|1|160147",
+   "filing_date": "2026-08-04"
+  },
+  {
+   "company_id": "BR_CVM_018414",
+   "document_id": "160195",
+   "document_key": "BR_CVM_018414|ITR|2026-06-30|1|160195",
+   "filing_date": "2026-08-05"
+  },
+  {
+   "company_id": "BR_CVM_020931",
+   "document_id": "160508",
+   "document_key": "BR_CVM_020931|ITR|2026-06-30|1|160508",
+   "filing_date": "2026-08-12"
+  },
+  {
+   "company_id": "BR_CVM_021148",
+   "document_id": "160151",
+   "document_key": "BR_CVM_021148|ITR|2026-06-30|1|160151",
+   "filing_date": "2026-08-04"
+  },
+  {
+   "company_id": "BR_CVM_021636",
+   "document_id": "160648",
+   "document_key": "BR_CVM_021636|ITR|2026-06-30|1|160648",
+   "filing_date": "2026-08-13"
+  },
+  {
+   "company_id": "BR_CVM_022349",
+   "document_id": "160537",
+   "document_key": "BR_CVM_022349|ITR|2026-06-30|1|160537",
+   "filing_date": "2026-08-12"
+  },
+  {
+   "company_id": "BR_CVM_024112",
+   "document_id": "160720",
+   "document_key": "BR_CVM_024112|ITR|2026-06-30|1|160720",
+   "filing_date": "2026-08-13"
+  },
+  {
+   "company_id": "BR_CVM_024260",
+   "document_id": "160180",
+   "document_key": "BR_CVM_024260|ITR|2026-06-30|1|160180",
+   "filing_date": "2026-08-05"
+  },
+  {
+   "company_id": "BR_CVM_025550",
+   "document_id": "160726",
+   "document_key": "BR_CVM_025550|ITR|2026-06-30|1|160726",
+   "filing_date": "2026-08-13"
+  },
+  {
+   "company_id": "BR_CVM_026069",
+   "document_id": "160453",
+   "document_key": "BR_CVM_026069|ITR|2026-06-30|1|160453",
+   "filing_date": "2026-08-11"
+  }
+ ],
+ "variantes": {
+  "pit": {
+   "celulas": 59,
+   "por_companhia_e_data": [
+    {
+     "company_id": "BR_CVM_024260",
+     "reference_date": "2026-06-30",
+     "celulas": 59,
+     "v17_com_valor": 55,
+     "safra_com_valor": 58
+    }
+   ]
+  },
+  "restated": {
+   "celulas": 87,
+   "por_companhia_e_data": [
+    {
+     "company_id": "BR_CVM_021636",
+     "reference_date": "2025-06-30",
+     "celulas": 1,
+     "v17_com_valor": 0,
+     "safra_com_valor": 1
+    },
+    {
+     "company_id": "BR_CVM_021636",
+     "reference_date": "2026-03-31",
+     "celulas": 1,
+     "v17_com_valor": 0,
+     "safra_com_valor": 1
+    },
+    {
+     "company_id": "BR_CVM_021636",
+     "reference_date": "2026-06-30",
+     "celulas": 85,
+     "v17_com_valor": 75,
+     "safra_com_valor": 0
+    }
+   ]
+  }
+ },
+ "comparacao": {
+  "pit": {
+   "companhias": 429,
+   "celulas_v17": 3057411,
+   "celulas_rodada": 3057411,
+   "sem_par": 0,
+   "valores_diferentes": 59,
+   "situacoes_diferentes": 14,
+   "exemplos": [
+    [
+     "BR_CVM_024260",
+     "2026-06-30",
+     "ebit_quarter",
+     296322000.0,
+     526632000.0
+    ],
+    [
+     "BR_CVM_024260",
+     "2026-06-30",
+     "revenue_quarter",
+     702813000.0,
+     2177084000.0
+    ],
+    [
+     "BR_CVM_024260",
+     "2026-06-30",
+     "profit_before_tax_quarter",
+     124117000.0,
+     200524000.0
+    ]
+   ]
+  },
+  "restated": {
+   "companhias": 429,
+   "celulas_v17": 3324531,
+   "celulas_rodada": 3324531,
+   "sem_par": 0,
+   "valores_diferentes": 77,
+   "situacoes_diferentes": 87,
+   "exemplos": [
+    [
+     "BR_CVM_021636",
+     "2026-06-30",
+     "debt_short",
+     59168000.0,
+     null
+    ],
+    [
+     "BR_CVM_021636",
+     "2026-06-30",
+     "debt_long",
+     687071000.0,
+     null
+    ],
+    [
+     "BR_CVM_021636",
+     "2026-06-30",
+     "lease_inside_short",
+     0.0,
+     null
+    ]
+   ]
+  },
+  "identicas": false
+ },
+ "reescrita": {
+  "ultimo_documento_anterior": "2026-07-31",
+  "celulas_conferidas": 3014004,
+  "reescritas": 0,
+  "exemplos": [],
+  "ok": true
+ },
+ "fora_dos_documentos_rad": 0,
+ "entradas_sem_os_10_documentos": {
+  "basic_candidate_accounts_v17.parquet": {
+   "v17": 19288,
+   "v17_sem_rad": 18870,
+   "safra": 18870,
+   "so_v17": 0,
+   "so_safra": 0
+  },
+  "basic_candidate_accounts_v17_reapresentado.parquet": {
+   "v17": 22658,
+   "v17_sem_rad": 22240,
+   "safra": 22240,
+   "so_v17": 0,
+   "so_safra": 0
+  },
+  "legacy_candidate_accounts_v17.parquet": {
+   "v17": 47014,
+   "v17_sem_rad": 46026,
+   "safra": 46026,
+   "so_v17": 0,
+   "so_safra": 0
+  },
+  "legacy_candidate_accounts_v17_reapresentado.parquet": {
+   "v17": 55291,
+   "v17_sem_rad": 54303,
+   "safra": 54303,
+   "so_v17": 0,
+   "so_safra": 0
+  },
+  "current_candidate_accounts_v17.parquet": {
+   "v17": 66460,
+   "v17_sem_rad": 65098,
+   "safra": 65098,
+   "so_v17": 0,
+   "so_safra": 0
+  },
+  "current_candidate_accounts_v17_reapresentado.parquet": {
+   "v17": 78311,
+   "v17_sem_rad": 76949,
+   "safra": 76949,
+   "so_v17": 0,
+   "so_safra": 0
+  }
+ },
+ "receita_2t26_024260": [
+  {
+   "document_id": "160180",
+   "consolidated": false,
+   "start_date": "2026-04-01",
+   "end_date": "2026-06-30",
+   "analytic_value": 702813000.0
+  },
+  {
+   "document_id": "160180",
+   "consolidated": true,
+   "start_date": "2026-04-01",
+   "end_date": "2026-06-30",
+   "analytic_value": 702813000.0
+  },
+  {
+   "document_id": "160235",
+   "consolidated": false,
+   "start_date": "2026-04-01",
+   "end_date": "2026-06-30",
+   "analytic_value": 702813000.0
+  },
+  {
+   "document_id": "160235",
+   "consolidated": true,
+   "start_date": "2026-04-01",
+   "end_date": "2026-06-30",
+   "analytic_value": 2177084000.0
+  }
+ ],
+ "causas": {
+  "BR_CVM_024260": "Smart Fit, PIT. Na versão 1 (160180, 05/08/2026) a companhia repetiu no consolidado a receita individual do trimestre, R$ 702,8 mi, e a versão 2 (160235, 06/08/2026) corrigiu para R$ 2.177,1 mi. A v17 lê a versão 1; a safra só vê a 2.",
+  "BR_CVM_021636": "Renova, reapresentado. A versão 1 (160648) é de 13/08/2026 e a versão 2 (161125), de 28/08/2026, depois do corte de 24/08/2026 que esta prova fixou para comparar com a v17. Sem a versão 1, o 2T26 fica fora do corte. No PIT, nenhuma célula muda. Numa safra real, o corte é a data do download."
+ },
+ "tudo_ok": true
+}
