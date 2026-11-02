@@ -1,0 +1,35 @@
+{
+ "refeito_v17": {
+  "arquivos": 37,
+  "iguais": 33,
+  "diferencas_com_causa": {
+   "orientacoes.json": "dois avisos acrescentados depois do release (corrigir_orientacoes_v17.py, commit 9f47a8e0)",
+   "qualidade/qualidade.json": "guarda o caminho da pasta do painel",
+   "trava_vs_v16_2.csv": "mesmas linhas em outra ordem",
+   "trava_vs_v16_2.parquet": "mesmas linhas em outra ordem"
+  },
+  "sem_causa": {}
+ },
+ "vivo_sobre_v17": {
+  "companhias_com_entrada_nova": 0,
+  "chaves_novas": 0,
+  "curadoria_pendente": 0,
+  "iguais_a_v17": {
+   "colunas": true,
+   "conhecimento": true,
+   "lacunas": true,
+   "painel": true
+  },
+  "conferencias": {
+   "conferencia_leitura": {
+    "tudo_ok": true,
+    "diferente_da_v17": []
+   },
+   "conferencia_catalogo": {
+    "tudo_ok": true,
+    "diferente_da_v17": []
+   }
+  }
+ },
+ "tudo_ok": true
+}

@@ -1,0 +1,233 @@
+"""A run published as a release the reader opens, next to v17 and never over it.
+
+    python -m marketdata atualizar publicar <rotulo> [--anterior <release>] [--so-montar]
+
+The panel comes from panel_release.deliver, the code that made v17, fed with a configuration written here from release_panel_v17.json. deliver is inside the code identity of every run
+(incremental.CODE_MODULES), so it is used as it is: what changes per release is the configuration.
+- previous release: v17 or the latest live one. deliver keeps every key and column of it, and fails on a change it was not told about.
+- companies with new or changed inputs, by the same per-company signature the incremental uses, compared with the inputs behind the previous release: their changes and new keys are expected. A
+  new key of any other company stops the release.
+- the gap lock against the previous release's gaps. The run computed it against the baseline in its own configuration (v16.2 for runs prepared from v17), which cannot change per update without
+  changing the shared signature, so it is computed again here.
+- suspected scale is not fatal here, unlike in v17: rows nobody reviewed go to the curation queue (marketdata/live/curation.py) instead.
+The release is built and checked in the run folder, C:/motor_execucoes/vivo_<rotulo>/publicacao, and copied to data/live/<rotulo> only when every check passes. Then it is registered in
+data/live/catalogo_live.json and becomes ``latest``. The lineage keeps every column but calculation_json (1.3 of its 1.9 GB): provenance answers without full=True, and the run folder or a new run
+of the same inputs gives calculation_json back. Prices, symbols and successions are the v17 ones until the market is renewed.
+"""
+import json
+import shutil
+import subprocess
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Optional
+
+import polars as pl
+
+from marketdata.fundamentals.release import ANCHOR, ANCHORS, LIVE_CATALOG, RELEASE_FILE, open_release, project_root
+from marketdata.live import incremental, tables, update
+from marketdata.utils.files import atomic_write_bytes, compute_file_sha256
+
+LIVE = Path("data/live")
+V17_CONFIG = Path("data/audits/v17_20261030/painel/release_panel_v17.json")
+V17_DELIVERY = Path("data/exports/v17_20261030")
+V17_GAPS = Path("data/audits/v17_20261030/pit/lacunas_final/celulas.parquet")
+V17_SUBSTITUTED = ("BR_CVM_005410|ITR|2018-03-31|1|73346", "BR_CVM_004170|ITR|2019-06-30|2|85973")  # earlier ITR versions the lineage still cites, see gerar_colunas_e_conhecimento.py
+MARKET = ("instruments", "ticker_windows", "symbol_dates", "successions")
+LINEAGE_LEFT_OUT = ("calculation_json",)
+REQUIRE_OK = ["chaves_painel", "dicionario_painel"]
+KEY = ["company_id", "reference_date"]
+RESERVED = {ANCHOR, "latest"}
+
+
+class PublishError(RuntimeError):
+    """The release was not published; the staging folder keeps what was built."""
+
+
+def v17_inputs(root: Path) -> dict:
+    """The per-company inputs behind v17, from its own configurations, in the form update._inputs gives for a run."""
+    base = root / update.BASE
+    files = {}
+    for name, label in (("run_pit", "pit"), ("run_restated", "restated")):
+        config = json.loads((base / "configs" / f"{name}_v17.json").read_text("utf8"))
+        files[f"documentos_{label}"] = config["documents"]
+        for stage in config["stages"]:
+            files[f"{label}_{stage['name']}"] = stage["accounts"]
+    files["controles"] = json.loads((base / "basic_config_v17.json").read_text("utf8"))["account_controls"]
+    return files
+
+
+def previous_release(name: str, root: Path) -> dict:
+    """What the next release reads from the previous one: the delivery folder, its gap cells, its companies, and the signatures of the inputs behind it."""
+    release = open_release(name, root)
+    if release.name == ANCHOR:
+        return {"nome": ANCHOR, "entrega": root / V17_DELIVERY, "lacunas": root / V17_GAPS, "empresas": release.path("companies"), "documentos": root / update.DOCUMENTS,
+                "assinaturas": incremental.company_signatures(v17_inputs(root))}
+    return {"nome": release.name, "entrega": release.path("panel").parent, "lacunas": release.path("gap_cells"), "empresas": release.path("companies"), "documentos": release.path("documents"),
+            "assinaturas": pl.read_parquet(release.path("signatures"))}
+
+
+def _absolute(folder: Path, path: str) -> str:
+    return str((folder / path).resolve())
+
+
+def release_config(label: str, run: update.Run, previous: dict, staging: Path, gaps: Path, changed: list, new_keys: pl.DataFrame) -> dict:
+    """The v17 configuration with this run, this previous release and these expected changes."""
+    template = run.root / V17_CONFIG
+    cfg = json.loads(template.read_text("utf8"))
+    folder = template.parent
+    pit = json.loads(run.config("run_pit").read_text("utf8"))
+    previous_panel = pl.read_parquet(previous["entrega"] / "painel_fundamentos.parquet", columns=["company_id"])
+    current_accounts = next(stage["accounts"] for stage in pit["stages"] if stage["name"] == "current")
+    cfg.pop("dictionary_supplement", None)  # its rows are in the v17 dictionary, which the previous release carries
+    cfg.update({
+        "release": label,
+        "output": str(staging),
+        "previous_delivery": str(previous["entrega"]),
+        "previous_gap_cells": str(previous["lacunas"]),
+        "expected_previous": {"rows": previous_panel.height, "companies": previous_panel["company_id"].n_unique()},
+        "runs": {"pit": str(run.work / "pit/reintegrado"), "restated": str(run.work / "restated/reintegrado"), "pit_gaps": str(gaps),
+                 "restated_gaps": str(run.work / "restated/lacunas"), "icpc09": str(run.work / "icpc09/regeneracao")},
+        "documents": pit["documents"],
+        "selection": pit["selection"],
+        "universe": _absolute(folder, cfg["universe"]),
+        "allowed_changes": {company: f"{label}: documentos novos ou reapresentados da companhia" for company in changed},
+        "allowed_new_keys": [{"company_id": c, "reference_date": d, "cause": f"{label}: documento novo"} for c, d in new_keys.select(KEY).iter_rows()],
+        "allowed_columns": {},
+        "renamed_keys": [],
+        "labels": {"previous": previous["nome"].replace(".", "_"), "current": label, "previous_text": previous["nome"], "current_text": label,
+                   "new_group": "nova_v16", "previous_group": f"429_{previous['nome']}"},
+        "workbook": None,
+        "companies_sheet": f"empresas_{label}.parquet",
+        "guide": cfg["guide"] | {"assunto": f"Release vivo {label}", "drop_subject_prefixes": [*cfg["guide"].get("drop_subject_prefixes", []), "Release vivo "], "orientacao": (
+            f"Release vivo {label}, sobre {previous['nome']}: {{rows}} observações, {{companies}} companhias, {{new_rows}} novas. {len(changed)} companhias têm documento novo ou reapresentado, e "
+            "as linhas e células delas não passaram pela curadoria feita à mão: a fila está em curadoria_pendente.parquet. Preços, tickers e sucessões são os da v17 até a renovação do mercado.")},
+    })
+    cfg["quality_gate"] = {**cfg["quality_gate"], "accounts": current_accounts, "controls": str(update._controls(run)), "scale_explanations": _absolute(folder, cfg["quality_gate"]["scale_explanations"]),
+                           "require_ok": REQUIRE_OK}
+    return cfg
+
+
+def expected_new_keys(run_keys: pl.DataFrame, previous_keys: pl.DataFrame, changed: list) -> pl.DataFrame:
+    """Keys of the run the previous release lacks. Only a company with a new input can have one: anything else is a defect of the run, and stops the release."""
+    new_keys = run_keys.join(previous_keys, on=KEY, how="anti").sort(KEY)
+    stray = new_keys.filter(~pl.col("company_id").is_in(changed))
+    if stray.height:
+        raise PublishError(f"chave nova em companhia sem entrada nova: {stray.head(5).rows()}")
+    return new_keys
+
+
+def _slim_lineage(source: Path, target: Path) -> None:
+    columns = [c for c in pl.read_parquet_schema(source) if c not in LINEAGE_LEFT_OUT]
+    pl.scan_parquet(source).select(columns).sink_parquet(target, compression="zstd")
+
+
+def build(label: str, after: str = "latest", root: Optional[Path] = None) -> dict:
+    """The release in the staging folder, with release.json for the reader, before any check. Returns the receipt."""
+    root = Path(root or project_root())
+    if label in RESERVED or label in ANCHORS:
+        raise PublishError(f"rótulo reservado: {label}")
+    run = update.Run(label, root)
+    for needed in ("pit/reintegrado/manifest.json", "restated/reintegrado/manifest.json", "icpc09/regeneracao/regeneration_manifest.json", "restated/lacunas/celulas.parquet", "pit/lacunas_final/celulas.parquet"):
+        if not (run.work / needed).exists():
+            raise PublishError(f"a rodada {label} não terminou: falta {needed}")
+    if (root / LIVE / label).exists():
+        raise PublishError(f"o release {label} já existe em {LIVE / label}")
+    previous = previous_release(after, root)
+    work = run.work / "publicacao"
+    if work.exists():
+        shutil.rmtree(work)
+    staging = work / "release"
+    staging.mkdir(parents=True)
+    signatures = incremental.company_signatures({**update._inputs(run), "controles": update._controls(run)})
+    changed = incremental.changed_companies(previous["assinaturas"], signatures)
+    wide = pl.read_parquet(run.work / "pit/reintegrado/analytical_wide.parquet", columns=KEY).with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10))
+    old = pl.read_parquet(previous["entrega"] / "painel_fundamentos.parquet", columns=KEY).with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10))
+    new_keys = expected_new_keys(wide, old, changed)
+    gap_config = json.loads(run.config("lacunas_pit_final").read_text("utf8")) | {"baseline": str(previous["lacunas"])}
+    (work / "lacunas.json").write_text(json.dumps(gap_config, ensure_ascii=False, indent=1), encoding="utf8")
+    subprocess.run([sys.executable, "-m", "marketdata", "audit-gaps", str(work / "lacunas.json"), str(work / "lacunas")], check=True, cwd=root, stdout=subprocess.DEVNULL)
+    cfg = release_config(label, run, previous, staging, work / "lacunas", changed, new_keys)
+    (work / "release_panel.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=2), encoding="utf8")
+    shutil.copy2(previous["empresas"], staging / f"empresas_{label}.parquet")
+    from marketdata.services import panel_release
+
+    manifest = panel_release.deliver(work / "release_panel.json")
+    _slim_lineage(run.work / "pit/reintegrado/analytical_long.parquet", staging / "linhagem_pit.parquet")
+    _slim_lineage(run.work / "restated/reintegrado/analytical_long.parquet", staging / "linhagem_reapresentado.parquet")
+    shutil.copy2(work / "lacunas/celulas.parquet", staging / "lacunas_celulas.parquet")
+    shutil.copy2(pit_documents(run), staging / "documentos.parquet")  # the run folder goes away, and the next release and the reading check need them
+    signatures.write_parquet(staging / "assinaturas_companhias.parquet")
+    tables.column_classes(staging / "linhagem_pit.parquet", staging / "painel_fundamentos.parquet").write_csv(staging / "colunas.csv")
+    known, cells, missing = tables.known_later(staging / "linhagem_pit.parquet", staging / "documentos.parquet", V17_SUBSTITUTED)
+    if missing.len():
+        raise PublishError(f"{missing.len()} documentos da linhagem fora da lista de documentos da rodada: {missing.head(4).to_list()}")
+    known.write_parquet(staging / "conhecimento_celulas.parquet")
+    from marketdata.live import curation
+
+    queue = curation.queue(run, staging, changed, new_keys, previous["documentos"], Path(cfg["quality_gate"]["scale_explanations"]))
+    queue.write_parquet(staging / "curadoria_pendente.parquet")
+    files = {"panel": "painel_fundamentos.parquet", "dictionary": "dicionario.parquet", "companies": f"empresas_{label}.parquet", "columns": "colunas.csv",
+             "knowledge": "conhecimento_celulas.parquet", "restated_knowledge": "pit_vs_reapresentado.parquet", "lineage": "linhagem_pit.parquet",
+             "lineage_restated": "linhagem_reapresentado.parquet", "gap_cells": "lacunas_celulas.parquet", "signatures": "assinaturas_companhias.parquet",
+             "curation": "curadoria_pendente.parquet", "documents": "documentos.parquet"}
+    receipt = {"nome": label, "anterior": previous["nome"], "rodada": str(run.work), "criado_em": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+               "documentos_da_rodada": pit_documents(run), "companhias_com_entrada_nova": changed, "chaves_novas": new_keys.height, "linhas": manifest["rows"], "companhias": manifest["companies"],
+               "curadoria_pendente": queue.height, "celulas_conhecidas_depois": known.height, "celulas_com_valor": cells.height,
+               "arquivos": files, "mercado": {key: ANCHORS[ANCHOR][key] for key in MARKET}}
+    _write_release_file(staging, receipt, absolute=True)
+    return receipt
+
+
+def pit_documents(run: update.Run) -> str:
+    return json.loads(run.config("run_pit").read_text("utf8"))["documents"]
+
+
+def _write_release_file(folder: Path, receipt: dict, absolute: bool) -> None:
+    """release.json: the files of the release for the reader. In staging the paths are absolute; in data/live they are relative to the project, as in the catalog."""
+    files = {key: str(folder / name) if absolute else (LIVE / receipt["nome"] / name).as_posix() for key, name in receipt["arquivos"].items()}
+    files |= receipt["mercado"]
+    (folder / RELEASE_FILE).write_text(json.dumps({**receipt, "files": files}, ensure_ascii=False, indent=1), encoding="utf8")
+
+
+def check(folder: Path, root: Path, output: Path) -> dict:
+    """The reading and catalog checks over the release in ``folder``, each in its own process; their reports go to ``output``."""
+    output.mkdir(parents=True, exist_ok=True)
+    result = {}
+    for name in ("conferir_leitura", "conferir_catalogo"):
+        script = root / "data/audits/instrumento_20261031" / f"{name}.py"
+        report = output / f"{name.replace('conferir', 'conferencia')}.json"
+        code = subprocess.run([sys.executable, str(script), "--release", str(folder), "--saida", str(report)], cwd=root, env={**update._environment(), "PYTHONPATH": str(root)},
+                              stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, encoding="utf8", errors="replace")
+        result[name] = {"ok": code.returncode == 0, "relatorio": str(report), "erro": code.stderr[-1500:] if code.returncode else None}
+    return result
+
+
+def register(label: str, root: Path) -> None:
+    """The release enters the live catalog and becomes latest. The catalog is replaced whole, never edited in place."""
+    catalog_path = root / LIVE_CATALOG
+    catalog = json.loads(catalog_path.read_text("utf8")) if catalog_path.exists() else {"releases": {}}
+    receipt = json.loads((root / LIVE / label / RELEASE_FILE).read_text("utf8"))
+    catalog["releases"][label] = receipt["files"]
+    catalog["latest"] = label
+    atomic_write_bytes(catalog_path, json.dumps(catalog, ensure_ascii=False, indent=1).encode("utf8"))
+
+
+def publish(label: str, after: str = "latest", root: Optional[Path] = None, only_build: bool = False) -> dict:
+    """build, check, copy to data/live and register. only_build stops after the checks, with nothing outside the run folder: this is how a release is tried."""
+    root = Path(root or project_root())
+    receipt = build(label, after, root)
+    staging = update.Run(label, root).work / "publicacao" / "release"
+    receipt["conferencias"] = check(staging, root, staging / "conferencias")
+    _write_release_file(staging, receipt, absolute=True)
+    if not all(c["ok"] for c in receipt["conferencias"].values()):
+        raise PublishError(f"conferência reprovada: {[k for k, c in receipt['conferencias'].items() if not c['ok']]}; veja {staging / 'conferencias'}")
+    if only_build:
+        return receipt
+    target = root / LIVE / label
+    shutil.copytree(staging, target)
+    _write_release_file(target, receipt, absolute=False)
+    receipt["sha256"] = {p.relative_to(target).as_posix(): compute_file_sha256(p) for p in sorted(target.rglob("*")) if p.is_file() and p.name != RELEASE_FILE}
+    _write_release_file(target, receipt, absolute=False)
+    register(label, root)
+    return receipt

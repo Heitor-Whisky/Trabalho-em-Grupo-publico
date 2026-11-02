@@ -1,7 +1,8 @@
 """Which delivered panel a query reads, and the date rule every query shares. A release pins every file, so a study that says release="v17" keeps its numbers whatever comes later.
 
 v17 is the academic anchor and its files never change. ``latest`` is the live release of data/live/catalogo_live.json (written by the on-demand update) and falls back to the anchor
-while there is none. MARKETDATA_ROOT points the reader at another copy of the project.
+while there is none. A folder with release.json opens too, by its absolute path: that is how a live release is checked before it is registered (marketdata/live/release.py).
+MARKETDATA_ROOT points the reader at another copy of the project.
 """
 import json
 import os
@@ -13,6 +14,7 @@ from typing import Optional, Union
 
 ANCHOR = "v17"
 LIVE_CATALOG = Path("data/live/catalogo_live.json")
+RELEASE_FILE = "release.json"
 ANCHORS = {ANCHOR: {"panel": "data/exports/v17_20261030/painel_fundamentos.parquet", "dictionary": "data/exports/v17_20261030/dicionario.parquet",
                     "companies": "data/exports/v17_20261030/empresas_v17.parquet", "columns": "data/audits/instrumento_20261031/colunas_v17.csv",
                     "knowledge": "data/audits/instrumento_20261031/conhecimento_celulas_v17.parquet", "restated_knowledge": "data/exports/v17_20261030/pit_vs_reapresentado.parquet",
@@ -79,14 +81,22 @@ def _live_entry(root: Path, name: str) -> Optional[tuple]:
     return (wanted, live["releases"][wanted]) if wanted in live.get("releases", {}) else None
 
 
+def _folder_entry(name: str) -> Optional[tuple]:
+    folder = Path(name)
+    if not (folder.is_absolute() and (folder / RELEASE_FILE).is_file()):
+        return None
+    data = json.loads((folder / RELEASE_FILE).read_text("utf8"))
+    return data["nome"], data["files"]
+
+
 def open_release(name: str = ANCHOR, root: Optional[Path] = None) -> Release:
     root = Path(root) if root else project_root()
     if name in ANCHORS:
         return Release(name, root, ANCHORS[name])
-    entry = _live_entry(root, name)
+    entry = _live_entry(root, name) or _folder_entry(name)
     if entry:
         if entry[0] in ANCHORS:
-            raise ReleaseError(f"o catálogo vivo não pode usar o nome da âncora: {entry[0]}")
+            raise ReleaseError(f"um release vivo não pode usar o nome da âncora: {entry[0]}")
         missing = sorted(set(ANCHORS[ANCHOR]) - OPTIONAL_FILES - set(entry[1]))
         if missing:
             raise ReleaseError(f"release {entry[0]}: sem os arquivos {missing}")

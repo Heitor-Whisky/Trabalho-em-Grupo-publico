@@ -6,6 +6,7 @@
     python -m marketdata atualizar comparar <rotulo> [--piloto]
     python -m marketdata atualizar rodar <rotulo> --a-partir <rotulo_anterior>
     python -m marketdata atualizar reescrita <rotulo> --a-partir <rotulo_anterior>
+    python -m marketdata atualizar publicar <rotulo> [--anterior <release>] [--so-montar]
 
 preparar writes the inputs and configurations of a run under C:/motor_execucoes/vivo_<rotulo>: the v17 configurations with their paths replaced, each replacement counted. --ate takes out the documents filed
 after that date, which gives the state an update starts from: this is how the replay against v17 works. rodar runs the steps of the run in order, one heavy step at a time, with the memory watchdog of
@@ -368,6 +369,11 @@ def run(args) -> None:
         print(launch(args.rotulo, args.piloto, after=args.a_partir))
     elif args.acao == "rodar":
         execute(args.rotulo, args.piloto, after=args.a_partir)
+    elif args.acao == "publicar":
+        from marketdata.live import release
+
+        receipt = release.publish(args.rotulo, args.anterior, only_build=args.so_montar)
+        print(json.dumps({k: v for k, v in receipt.items() if k not in ("companhias_com_entrada_nova", "sha256")}, ensure_ascii=False, indent=1, default=str))
     elif args.acao == "reescrita":
         print(json.dumps(no_rewrite(args.rotulo, args.a_partir), ensure_ascii=False, indent=1, default=str))
     else:

@@ -22,6 +22,37 @@ python -m marketdata atualizar comparar <rotulo>
 
 O incremental para com erro quando algo compartilhado por todas as companhias muda, como regra, configuração ou código do motor. Aí o certo é a rodada completa, sem `--a-partir`.
 
+## Publicar
+
+```bash
+python -m marketdata atualizar publicar <rotulo> --so-montar   # monta e confere, sem publicar
+python -m marketdata atualizar publicar <rotulo>               # sobre o release mais recente, ou --anterior v17
+```
+
+A rodada vira um release que a leitura abre como `Fundamentals("<rotulo>")` e como `Fundamentals("latest")`. A v17 não muda. O painel sai do mesmo código que fez a v17 (`panel_release.deliver`), e o que muda é só a configuração:
+
+- **O que pode mudar:** só as companhias com entrada nova, pela mesma assinatura por companhia do incremental, comparada com as entradas do release anterior. Uma chave nova ou uma célula mudada em qualquer outra companhia faz o release parar.
+- **Trava das lacunas:** contra as lacunas do release anterior, refeita na publicação. A rodada a calcula contra a referência escrita na configuração dela, que não pode mudar a cada atualização sem mudar a assinatura compartilhada.
+- **Escala suspeita não para o release.** Na v17, parava. Agora, o que ninguém revisou vai para a fila de curadoria.
+- **Montagem fora de `data/live`:** o release é montado e conferido em `C:/motor_execucoes/vivo_<rotulo>/publicacao`. Só vai para `data/live/<rotulo>` e para o catálogo `data/live/catalogo_live.json` se `conferir_leitura.py` e `conferir_catalogo.py` passarem sobre ele.
+- **Linhagem sem `calculation_json`:** ela ocupa 1,3 dos 1,9 GB, e `provenance` responde sem ela, menos com `full=True`. A pasta da rodada, ou uma rodada nova com as mesmas entradas, devolve esse campo. Cada release ocupa cerca de 0,5 GB.
+- **Mercado da v17:** preços, tickers, janelas e sucessões continuam os da v17 até a renovação do mercado. Uma troca de ticker posterior a 2026-10 ainda não aparece, e os múltiplos não estão disponíveis num release vivo.
+
+### Fila de curadoria
+
+`curadoria_pendente.parquet`, no release, lista o que uma pessoa precisa olhar. Ela não muda nenhum valor. Toda chave nova entra como `linha_nova`, porque nenhuma regra feita à mão passou por ela. Os detectores apontam os documentos que mais provavelmente pedem uma regra, e cada um nasceu de um caso real:
+
+| Detector | O que acha | Caso de origem |
+|---|---|---|
+| `escala_declarada_contraditoria` | A regra do próprio motor (D14): mesma conta e janela cerca de mil vezes maior ou menor em outro documento, com escala declarada diferente | Springer, ITR 1T20 |
+| `escala_suspeita` | Linha de escala suspeita do portão de qualidade sem explicação registrada | Lista de explicações da v16 e da v17 |
+| `transicao_de_escala` | Mudança de escala do portão de qualidade que entra num documento novo | Portão de qualidade |
+| `comparativo_consolidado_zerado` | Comparativo consolidado da DRE todo zero, com o individual preenchido | TIM, ITR 1T21 a 3T21 |
+| `consolidado_igual_individual` | Receita consolidada do período igual à individual, com os comparativos diferentes | Smart Fit, ITR 2T26, versão 1 |
+| `quebra_fco` | DFC pelo outro método em relação ao documento anterior da companhia | Alertas de FCO da v17 |
+
+Nos 284 documentos da temporada do 2T26, os detectores dão 7 achados em 6 documentos, entre eles o da Smart Fit. O detector de escala acha a Springer quando o ITR 1T20 é tratado como novo.
+
 ## Quando compensa
 
 | Situação | Companhias que mudam | Tempo medido |
@@ -53,3 +84,4 @@ Conferências em `data/audits/atualizacao_20261031/`:
 - **Um incremento:** do estado até 2026-07-31, igual à v17 em valor e situação, nas mesmas células. Essa prova é anterior à comparação de origem.
 - **Dois incrementos:** de 2026-07-31 a 2026-08-14 e dali às entradas da v17, igual à v17 em valor, situação e origem, com `pit_no_rewrite` limpo nos dois passos. No estado intermediário, as 418 companhias sem documento retido não tiveram nenhuma diferença. Ver `conferencia_dois_incrementos.json`.
 - **Safra real:** nas 429 companhias, 146 células diferem da v17, todas com causa registrada em `conferencia_safra_inteira.json`.
+- **Release:** `deliver` com a configuração da v17 e as rodadas de `replay_final` refaz a entrega da v17. São 33 dos 37 arquivos iguais, e os 4 restantes diferem por causa registrada. Publicado sobre a v17, o mesmo `replay_final` dá 0 chave nova, fila vazia, as tabelas da leitura iguais às da v17 e as duas conferências com os números da v17. Ver `conferencia_release_vivo.json`.

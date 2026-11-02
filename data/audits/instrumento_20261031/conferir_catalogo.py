@@ -9,8 +9,10 @@ Executar da raiz: python data/audits/instrumento_20261031/conferir_catalogo.py
    quantas companhias têm os dois saldos iguais;
 6. múltiplos: 1/pvp = bm e ln(market_value) = ln_me da base; pl recalculado da coluna de lucro; EV/EBITDA contra valor de mercado e dívida lidos da base;
 7. recálculo à mão em 6 companhias, com números do painel.
+Outro release: --release <nome ou pasta com release.json> --saida <arquivo>. Um release sem base de formação (os vivos, até a renovação do mercado) não confere os múltiplos.
 Saída: conferencia_catalogo.json. Falha com qualquer diferença acima da tolerância.
 """
+import argparse
 import json
 import math
 from pathlib import Path
@@ -18,6 +20,7 @@ from pathlib import Path
 import polars as pl
 
 from marketdata.fundamentals import Fundamentals
+from marketdata.fundamentals.release import ReleaseError
 
 O = Path(__file__).resolve().parent
 DATES = ["2013-12-31", "2017-06-30", "2020-12-31", "2024-12-31", "2026-03-31"]
@@ -80,16 +83,25 @@ def by_hand(f):
     return out
 
 
-def main():
-    f = Fundamentals()
+def main(argv=None):
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--release", default="v17")
+    parser.add_argument("--saida", type=Path, default=O / "conferencia_catalogo.json")
+    args = parser.parse_args(argv)
+    f = Fundamentals(args.release)
     yoy, restated = growth(f)
-    result = {"indicadores": len(f.indicators), "identidades": identities(f), "crescimento": yoy, "comparativo": restated, "multiplos": multiples(f), "a_mao": by_hand(f)}
+    try:
+        f.release.path("formation_rows")
+        found = multiples(f)
+    except ReleaseError:
+        found = {}
+    result = {"release": f.release.name, "indicadores": len(f.indicators), "identidades": identities(f), "crescimento": yoy, "comparativo": restated, "multiplos": found, "a_mao": by_hand(f)}
     pairs = [v for d in result["identidades"].values() for v in d.values()] + [yoy] + [v for d in result["multiplos"].values() for k, v in d.items() if isinstance(v, tuple)]
     hand = all(x["ok"] for s in result["a_mao"].values() for x in s.values())
     result["pares_conferidos"] = sum(n for n, _ in pairs)
     result["maior_diferenca_relativa"] = max(d for _, d in pairs)
     result["tudo_ok"] = result["maior_diferenca_relativa"] < TOLERANCE and hand
-    (O / "conferencia_catalogo.json").write_text(json.dumps(result, ensure_ascii=False, indent=1, default=str), encoding="utf8")
+    args.saida.write_text(json.dumps(result, ensure_ascii=False, indent=1, default=str), encoding="utf8")
     print(json.dumps({k: v for k, v in result.items() if k != "a_mao"}, ensure_ascii=False, default=str))
     print(json.dumps(result["a_mao"], ensure_ascii=False)[:900])
     if not result["tudo_ok"]:

@@ -1,0 +1,114 @@
+"""Live release: opening an unregistered folder, registering, expected new keys, the reader's tables and the curation detectors."""
+import json
+from pathlib import Path
+
+import polars as pl
+import pytest
+
+from marketdata.fundamentals.release import ANCHOR, ANCHORS, ReleaseError, open_release
+from marketdata.live import curation, incremental, release, tables
+from marketdata.utils.code_identity import import_closure
+
+
+def test_a_folder_with_release_json_opens_only_by_its_absolute_path(tmp_path):
+    folder = tmp_path / "staging"
+    folder.mkdir()
+    files = dict.fromkeys(ANCHORS[ANCHOR], str(folder / "x.parquet"))
+    (folder / "release.json").write_text(json.dumps({"nome": "20261116", "files": files}), encoding="utf8")
+    opened = open_release(str(folder), tmp_path)
+    assert opened.name == "20261116" and opened.files["panel"] == str(folder / "x.parquet")
+    with pytest.raises(ReleaseError, match="desconhecido"):
+        open_release("staging", tmp_path)
+    (folder / "release.json").write_text(json.dumps({"nome": ANCHOR, "files": files}), encoding="utf8")
+    with pytest.raises(ReleaseError, match="âncora"):
+        open_release(str(folder), tmp_path)
+
+
+def test_registering_makes_the_release_latest_and_keeps_the_others(tmp_path):
+    for label in ("20261116", "20261216"):
+        folder = tmp_path / "data/live" / label
+        folder.mkdir(parents=True)
+        (folder / "release.json").write_text(json.dumps({"nome": label, "files": dict.fromkeys(ANCHORS[ANCHOR], f"data/live/{label}/x.parquet")}), encoding="utf8")
+        release.register(label, tmp_path)
+    catalog = json.loads((tmp_path / "data/live/catalogo_live.json").read_text("utf8"))
+    assert catalog["latest"] == "20261216" and set(catalog["releases"]) == {"20261116", "20261216"}
+    assert open_release("latest", tmp_path).name == "20261216" and open_release("20261116", tmp_path).name == "20261116"
+
+
+def test_only_a_company_with_a_new_input_may_bring_a_new_key():
+    previous = pl.DataFrame({"company_id": ["A", "B"], "reference_date": ["2026-06-30", "2026-06-30"]})
+    run = pl.DataFrame({"company_id": ["A", "A", "B"], "reference_date": ["2026-06-30", "2026-09-30", "2026-06-30"]})
+    assert release.expected_new_keys(run, previous, ["A"]).rows() == [("A", "2026-09-30")]
+    with pytest.raises(release.PublishError, match="sem entrada nova"):
+        release.expected_new_keys(run, previous, ["B"])
+
+
+def test_a_reserved_label_is_refused(tmp_path):
+    for label in ("v17", "latest"):
+        with pytest.raises(release.PublishError, match="reservado"):
+            release.build(label, root=tmp_path)
+
+
+def test_the_accounting_run_does_not_import_the_live_layer():
+    for module in incremental.CODE_MODULES:
+        assert not any("live" in p.parts for p in import_closure(module))
+
+
+def test_a_cell_is_known_from_its_latest_document_and_equity_children_follow_equity_total(tmp_path):
+    lineage = pl.DataFrame({"company_id": ["A"] * 3, "reference_date": ["2026-06-30"] * 3, "variable": ["equity_total", "equity_controlling", "revenue_ttm"], "value": [1.0, 1.0, 2.0],
+                            "knowledge_date": ["2026-08-10"] * 3, "result_available_from": [None, None, "2026-08-12"], "component_documents": [["d1", "d2"], ["d1"], ["d1"]]})
+    lineage.write_parquet(tmp_path / "linhagem.parquet")
+    pl.DataFrame({"document_key": ["d1", "d2"], "filing_date": ["2026-08-10", "2026-09-01"]}).write_parquet(tmp_path / "docs.parquet")
+    known, cells, missing = tables.known_later(tmp_path / "linhagem.parquet", tmp_path / "docs.parquet")
+    assert dict(zip(known["variable"], known["known_from"])) == {"equity_total": "2026-09-01", "equity_controlling": "2026-09-01", "revenue_ttm": "2026-08-12"}
+    assert cells.height == 3 and missing.len() == 0
+    pl.DataFrame({"document_key": ["d1"], "filing_date": ["2026-08-10"]}).write_parquet(tmp_path / "docs.parquet")
+    assert tables.known_later(tmp_path / "linhagem.parquet", tmp_path / "docs.parquet")[2].to_list() == ["d2"]
+    assert tables.known_later(tmp_path / "linhagem.parquet", tmp_path / "docs.parquet", ["d2"])[2].len() == 0
+
+
+def accounts(rows):
+    columns = ["company_id", "document_id", "document_key", "document_type", "reference_date", "statement_type", "consolidated", "currency", "scale", "account_code", "start_date", "end_date",
+               "exercise_order", "equity_column", "quality_status", "analytic_value"]
+    defaults = {"company_id": "A", "document_type": "ITR", "reference_date": "2026-06-30", "statement_type": "DRE", "currency": "REAL", "scale": "MIL", "account_code": "3.01",
+                "exercise_order": "ÚLTIMO", "equity_column": None, "quality_status": "available", "start_date": "2026-04-01", "end_date": "2026-06-30"}
+    full = [defaults | {"document_key": f"A|{r.get('document_id', 'n1')}"} | r for r in rows]
+    return pl.DataFrame([{c: r.get(c) for c in columns} for r in full], schema_overrides={"analytic_value": pl.Float64, "equity_column": pl.String, "start_date": pl.String})
+
+
+NEW = pl.DataFrame({"document_id": ["n1"], "company_id": ["A"], "reference_date": ["2026-06-30"]})
+
+
+def test_the_smart_fit_error_is_found_and_a_company_without_subsidiaries_is_not():
+    smart_fit = accounts([{"document_id": "n1", "consolidated": True, "analytic_value": 702.8}, {"document_id": "n1", "consolidated": False, "analytic_value": 702.8},
+                          {"document_id": "n1", "consolidated": True, "analytic_value": 1791.1, "exercise_order": "PENÚLTIMO"},
+                          {"document_id": "n1", "consolidated": False, "analytic_value": 603.0, "exercise_order": "PENÚLTIMO"}])
+    assert curation.consolidated_equal_to_individual(smart_fit, NEW)["detector"].to_list() == ["consolidado_igual_individual"]
+    alone = smart_fit.with_columns(pl.when(pl.col("exercise_order") == "PENÚLTIMO").then(pl.lit(603.0)).otherwise("analytic_value").alias("analytic_value"))
+    assert curation.consolidated_equal_to_individual(alone, NEW).is_empty()
+
+
+def test_a_zeroed_consolidated_comparative_is_found_and_a_zero_individual_one_is_not():
+    rows = [{"document_id": "n1", "consolidated": True, "analytic_value": 0.0, "exercise_order": "PENÚLTIMO"}, {"document_id": "n1", "consolidated": False, "analytic_value": 5.0, "exercise_order": "PENÚLTIMO"}]
+    assert curation.zeroed_comparatives(accounts(rows), NEW).height == 1
+    rows[1]["analytic_value"] = 0.0
+    assert curation.zeroed_comparatives(accounts(rows), NEW).is_empty()
+
+
+def test_a_change_of_cash_flow_method_is_found_against_the_previous_document():
+    rows = [{"document_id": "o1", "reference_date": "2026-03-31", "statement_type": "DFC_MI", "consolidated": True, "analytic_value": 1.0},
+            {"document_id": "n1", "statement_type": "DFC_MD", "consolidated": True, "analytic_value": 1.0}]
+    found = curation.cash_flow_breaks(accounts(rows), NEW)
+    assert found["document_id"].to_list() == ["n1"] and "direto depois de indireto" in found["detalhe"][0]
+    rows[1]["statement_type"] = "DFC_MI"
+    assert curation.cash_flow_breaks(accounts(rows), NEW).is_empty()
+
+
+def test_the_engine_scale_guard_flags_a_new_document_a_thousand_times_off_on_a_balance_sheet():
+    balance = {"statement_type": "BPA", "start_date": None, "end_date": "2025-12-31"}
+    rows = [balance | {"document_id": "o1", "document_type": "DFP", "reference_date": "2025-12-31", "account_code": code, "consolidated": True, "analytic_value": value * 1000.0, "scale": "MIL"}
+            for code, value in (("1", 37102.0), ("1.01", 9000.0))]
+    rows += [balance | {"document_id": "n1", "account_code": code, "consolidated": True, "analytic_value": value, "scale": "UNIDADE", "exercise_order": "PENÚLTIMO"}
+             for code, value in (("1", 37102.0), ("1.01", 9000.0))]
+    found = curation.scale_contradictions(accounts(rows), NEW, {"version": "teste"})
+    assert found["document_id"].to_list() == ["n1"] and json.loads(found["detalhe"][0])["escala_declarada"] == "UNIDADE"

@@ -9,8 +9,10 @@ Executar da raiz: python data/audits/instrumento_20261031/conferir_leitura.py
    demonstrativo que uma data pode expor, e o controle da célula tem de ver cada uma delas;
 4. tickers contra pregões: todo símbolo de um só dono negociado na semana de cada fim de trimestre, e que seguiu negociando dali em diante, tem de estar em tickers_at, e um antecessor que parou não pode
    aparecer ao lado do sucessor; 5. razões recalculadas contra colunas do painel, em 2023-12-31.
+Outro release: --release <nome ou pasta com release.json> --saida <arquivo>; os documentos do oráculo são os do release, se ele os declara (um release vivo declara).
 Saída: conferencia_leitura.json. Falha com qualquer diferença, vazamento, célula sem data, símbolo negociado fora de tickers_at, razão diferente ou controle negativo que passe.
 """
+import argparse
 import json
 import random
 from datetime import date, timedelta
@@ -38,7 +40,7 @@ EQUITY_CHILDREN = ["equity_controlling", "equity_noncontrolling_gate"]
 def oracle(f):
     """The latest date of each cell, from its documents and result_available_from, and its statement date, without the reader's tables. Equity children take equity_total's date."""
     panel = pl.read_parquet(f.release.path("panel"), columns=["company_id", "reference_date", "knowledge_date"]).with_columns(pl.col("reference_date").str.slice(0, 10), pl.col("knowledge_date").str.slice(0, 10))
-    filed = pl.read_parquet(DOCUMENTS, columns=["document_key", "filing_date"]).with_columns(pl.col("filing_date").str.slice(0, 10))
+    filed = pl.read_parquet(f.release.files.get("documents", DOCUMENTS), columns=["document_key", "filing_date"]).with_columns(pl.col("filing_date").str.slice(0, 10))
     parents = [v.replace(child, "equity_total") for v in ORACLE_VARIABLES for child in EQUITY_CHILDREN if v.startswith(child)]
     cells = (pl.scan_parquet(f.release.path("lineage")).filter(pl.col("variable").is_in(ORACLE_VARIABLES + parents) & pl.col("value").is_not_null()).select(*KEY, "component_documents", "result_available_from")
              .with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10), pl.col("result_available_from").cast(pl.String).str.slice(0, 10)).collect())
@@ -136,8 +138,12 @@ def covering_dates(f):
     return [d.isoformat() for d in days], {(r[0], r[1], r[2]) for r in exposed}
 
 
-def main():
-    f = Fundamentals()
+def main(argv=None):
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--release", default="v17")
+    parser.add_argument("--saida", type=Path, default=O / "conferencia_leitura.json")
+    args = parser.parse_args(argv)
+    f = Fundamentals(args.release)
     panel = pl.read_parquet(f.release.path("panel"))
     numeric = [c for c, t in panel.schema.items() if t.is_numeric() and f.classes.get(c) != "chave"]
     cells, bad = 0, []
@@ -166,8 +172,8 @@ def main():
     cover, exposed = covering_dates(f)
     dates = sorted(set(DATES) | set(cover))
     checked, leaked, undated, _ = leaks(f, panel_dates, latest, dates)
-    _, cell_control, _, seen_cells = leaks(CellGuardOff(), panel_dates, latest, dates)
-    _, statement_control, _, _ = leaks(StatementGuardOff(), panel_dates, latest, dates)
+    _, cell_control, _, seen_cells = leaks(CellGuardOff(f.release), panel_dates, latest, dates)
+    _, statement_control, _, _ = leaks(StatementGuardOff(f.release), panel_dates, latest, dates)
     seen_late = sum(x["celulas"] for x in cell_control)
     unseen = sorted(exposed - seen_cells)
     recomputed = {}
@@ -188,7 +194,8 @@ def main():
               "ticker_em_2026_06_30": {"com_ticker": with_ticker, "companhias": len(last)}, "derivados_contra_o_painel": recomputed,
               "simbolos_contra_pregoes": {"conferidos": symbols_checked, "fora_de_tickers_at": len(symbols_missing), "exemplos": symbols_missing[:10], "aposentados_junto_do_sucessor": retired[:10]},
               "tudo_ok": not bad and not leaked and not undated and not unseen and bool(statement_control) and not symbols_missing and not retired and ratios_ok}
-    (O / "conferencia_leitura.json").write_text(json.dumps(result, ensure_ascii=False, indent=1, default=str), encoding="utf8")
+    result["release"] = f.release.name
+    args.saida.write_text(json.dumps(result, ensure_ascii=False, indent=1, default=str), encoding="utf8")
     print(json.dumps(result, ensure_ascii=False, default=str))
     if not result["tudo_ok"]:
         raise SystemExit("a leitura difere do painel, vazou informação futura, tem célula sem data, omite símbolo negociado, recalcula razão diferente, ou um controle negativo não reprovou")

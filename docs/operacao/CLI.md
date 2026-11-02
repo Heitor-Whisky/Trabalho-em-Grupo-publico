@@ -224,13 +224,15 @@ A rodada contábil como um comando: prepara insumos e configurações, roda com 
 
 | Argumento | Obrigatório | Padrão | Descrição |
 |---|---|---|---|
-| `<acao>` | sim |  | Opções: `preparar`, `rodar`, `comparar`, `reescrita`. |
+| `<acao>` | sim |  | Opções: `preparar`, `rodar`, `comparar`, `reescrita`, `publicar`. |
 | `<rotulo>` | sim |  | nome da rodada, como 20261116 |
 | `--a-partir` | não |  | rodada anterior: reaproveita as companhias sem mudança, e em reescrita é a rodada de referência |
 | `--ate` | não |  | em preparar, tira os documentos entregues depois desta data |
 | `--safra` | não |  | em preparar, pasta de uma safra datada: soma os documentos novos às entradas da rodada de --a-partir |
 | `--piloto` | não |  | em rodar e comparar, só as companhias do piloto |
 | `--destacado` | não |  | em rodar, entrega a rodada a uma tarefa que sobrevive ao fim da sessão |
+| `--anterior` | não | `latest` | em publicar, o release sobre o qual a rodada é publicada: v17 ou um release vivo; padrão, o mais recente |
+| `--so-montar` | não |  | em publicar, monta e confere na pasta da rodada, sem copiar para data/live nem registrar |
 
 ### `extract`
 
