@@ -27,7 +27,7 @@ def archive_name(kind: str, year: int) -> str:
 
 
 def snapshot(root: Path, years: Iterable[int], today: Optional[date] = None, config=None, downloader=None) -> dict:
-    """Downloads the archives of ``years`` to a new dated folder and records the sha256 of each. An existing vintage is refused."""
+    """Downloads the archives of ``years`` and the company registry to a new dated folder and records the sha256 of each. An existing vintage is refused."""
     today = today or date.today()
     target = Path(root) / VINTAGES / f"{today:%Y%m%d}"
     if target.exists():
@@ -43,6 +43,11 @@ def snapshot(root: Path, years: Iterable[int], today: Optional[date] = None, con
             if not result.success:
                 raise RuntimeError(f"{name}: {result.error_message}")
             files[f"{kind}/{name}"] = compute_file_sha256(target / kind / name)
+    registry = target / "cad" / "cad_cia_aberta.csv"  # the registry of the same day: sector and registration of a company the universe does not know yet (live/companies.py)
+    result = downloader.download_file(config.sources.cvm_cad_url, registry, force=True)
+    if not result.success:
+        raise RuntimeError(f"cadastro: {result.error_message}")
+    files["cad/cad_cia_aberta.csv"] = compute_file_sha256(registry)
     manifest = {"baixada_em": today.isoformat(), "arquivos": files}
     (target / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
     return manifest | {"pasta": str(target)}

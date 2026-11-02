@@ -214,7 +214,7 @@ Guarda uma safra datada do NEFIN ou do CDI, com sha256. Uma safra existente nunc
 
 | Argumento | Obrigatório | Padrão | Descrição |
 |---|---|---|---|
-| `<fonte>` | sim |  | Opções: `nefin`, `cdi`. |
+| `<fonte>` | sim |  | cvm: os ZIPs de DFP e ITR deste ano e do anterior, numa safra datada em data/raw/safras Opções: `nefin`, `cdi`, `cvm`. |
 
 ### `atualizar`
 

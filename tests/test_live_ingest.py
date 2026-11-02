@@ -50,7 +50,7 @@ class FakeDownloader:
     def __init__(self):
         self.calls = []
 
-    def download_file(self, url, destination, force, is_zip, content_validator):
+    def download_file(self, url, destination, force, is_zip=False, content_validator=None):
         self.calls.append((url, force))
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_bytes(b"zip")
@@ -58,7 +58,7 @@ class FakeDownloader:
 
 
 class Sources:
-    cvm_dfp_pattern, cvm_itr_pattern = "http://x/dfp_{year}", "http://x/itr_{year}"
+    cvm_dfp_pattern, cvm_itr_pattern, cvm_cad_url = "http://x/dfp_{year}", "http://x/itr_{year}", "http://x/cad"
 
 
 class Config:
@@ -69,7 +69,7 @@ def test_a_vintage_gets_its_own_dated_folder_and_is_never_overwritten(tmp_path):
     day = datetime.date(2026, 11, 16)
     fake = FakeDownloader()
     manifest = download.snapshot(tmp_path, [2026], day, Config, fake)
-    assert sorted(manifest["arquivos"]) == ["dfp/dfp_cia_aberta_2026.zip", "itr/itr_cia_aberta_2026.zip"] and all(force for _, force in fake.calls)
+    assert sorted(manifest["arquivos"]) == ["cad/cad_cia_aberta.csv", "dfp/dfp_cia_aberta_2026.zip", "itr/itr_cia_aberta_2026.zip"] and all(force for _, force in fake.calls)
     assert (tmp_path / "data/raw/safras/20261116/manifest.json").exists()
     with pytest.raises(FileExistsError):
         download.snapshot(tmp_path, [2026], day, Config, fake)

@@ -1,6 +1,5 @@
 """Live release: opening an unregistered folder, registering, expected new keys, the reader's tables and the curation detectors."""
 import json
-from pathlib import Path
 
 import polars as pl
 import pytest
@@ -112,3 +111,30 @@ def test_the_engine_scale_guard_flags_a_new_document_a_thousand_times_off_on_a_b
              for code, value in (("1", 37102.0), ("1.01", 9000.0))]
     found = curation.scale_contradictions(accounts(rows), NEW, {"version": "teste"})
     assert found["document_id"].to_list() == ["n1"] and json.loads(found["detalhe"][0])["escala_declarada"] == "UNIDADE"
+
+
+def test_a_new_company_is_proposed_only_if_no_decision_covers_it_and_it_is_not_financial():
+    from marketdata.live import companies
+
+    index = pl.DataFrame({"cd_cvm": ["1", "2", "3", "4", "5", "5"], "reference_date": ["2026-06-30"] * 5 + ["2026-09-30"]})
+    cadastre = pl.DataFrame({"cd_cvm": ["000001", "000002", "000003", "000004", "000005"], "DENOM_SOCIAL": ["JA AVALIADA", "BANCO", "SO DEBENTURE", "CANCELADA", "NOVA"],
+                             "SETOR_ATIV": ["Alimentos", "Bancos", "Alimentos", "Alimentos", "Alimentos"], "CATEG_REG": ["Categoria A", "Categoria A", "Categoria B", "Categoria A", "Categoria A"],
+                             "SIT": ["ATIVO", "ATIVO", "ATIVO", "CANCELADA", "ATIVO"], "TP_MERC": ["BOLSA"] * 5, "CNPJ_CIA": ["x"] * 5})
+    found = companies.propose(index, cadastre, {"000001"})
+    assert found["nome"].to_list() == ["NOVA"] and found["documentos"].item() == 2 and found["ultima_referencia"].item() == "2026-09-30"
+
+
+def test_the_live_releases_follow_the_anchor_newest_first(tmp_path):
+    from marketdata.fundamentals.release import list_releases
+
+    assert list_releases(tmp_path) == [ANCHOR]
+    (tmp_path / "data/live").mkdir(parents=True)
+    (tmp_path / "data/live/catalogo_live.json").write_text(json.dumps({"latest": "20261216", "releases": {"20261116": {}, "20261216": {}}}), encoding="utf8")
+    assert list_releases(tmp_path) == [ANCHOR, "20261216", "20261116"]
+
+
+def test_a_moved_restated_cutoff_lets_change_only_the_restated_columns_of_the_companies_it_reaches():
+    documents = pl.DataFrame({"company_id": ["A", "B", "C", "D"], "document_id": ["1", "2", "3", "4"], "filing_date": ["2026-08-24", "2026-08-31", "2026-11-03", "2026-09-10"]})
+    assert release.seen_by_the_cutoff(documents, "2026-08-24", "2026-11-02", changed=["D"]) == {"B": ["2"]}
+    changes = pl.DataFrame({"coluna": ["revenue_ttm_restated", "revenue_ttm_yoy_single_basis__basis", "revenue_ttm", "revenue_ttm"], "company_id": ["B", "B", "D", "B"]})
+    assert release.outside_restated(changes, ["B"]).rows() == [("revenue_ttm", "B")]

@@ -10,16 +10,20 @@ HIDDEN = {"company_id", "knowledge_date", "current_name", "current_sector", "for
 
 st.title("Triagem")
 st.caption("Cada companhia aparece com o último demonstrativo conhecido na data. Nome e setor são os de hoje: não use para reconstruir o universo de uma data antiga.")
-f = leitura.available()
+release = leitura.choose()
+f = leitura.available(release)
 if f is None:
     st.stop()
+queue = leitura.pending(release)
+if queue is not None:
+    st.info(f"Release vivo: {queue['company_id'].n_unique()} companhias têm itens na fila de curadoria. Os múltiplos e o mercado continuam os da v17.", icon=":material/rule:")
 
 mode = st.segmented_control("Tipo de corte", ["Indicadores", "Múltiplos"], default="Indicadores", key="triagem_modo")
 if mode == "Múltiplos":
     with st.form("triagem_multiplos", border=True):
         day = st.date_input("Fim de trimestre", value=date(2026, 6, 30), min_value=date(2011, 6, 30), max_value=date(2026, 6, 30), format="DD/MM/YYYY", key="triagem_data_multiplos", width=180)
         st.form_submit_button("Consultar", icon=":material/search:")
-    frame = leitura.guarded(lambda: leitura.multiples(day.isoformat()))
+    frame = leitura.guarded(lambda: leitura.multiples(release, day.isoformat()))
     note = f"Múltiplos em {day.isoformat()}: valor de mercado da data sobre o demonstrativo conhecido nela. EV sem não controladores. Base negativa fica vazia."
 else:
     options = sorted(f.indicators) + [c for c in ("roe_total_ttm", "roa_ttm", "ebit_margin_ttm", "net_margin_ttm", "ebitda_margin", "revenue_ttm_yoy", "revenue_ttm", "ebit_ttm", "assets") if c in f.schema]
@@ -34,7 +38,7 @@ else:
     if not wanted:
         st.info("Escolha ao menos um indicador.", icon=":material/info:")
         st.stop()
-    frame = leitura.guarded(lambda: leitura.cut(wanted, day.isoformat(), int(age)))
+    frame = leitura.guarded(lambda: leitura.cut(release, wanted, day.isoformat(), int(age)))
     note = f"Corte conhecido em {day.isoformat()}, com demonstrativos de até {int(age)} dias."
 
 if frame is None:
@@ -48,4 +52,4 @@ identity = {"ticker": "Papel", "current_name": "Companhia", "current_sector": "S
 first, last = ["ticker", "current_name"], ["current_sector", "reference_date"]
 shown = frame.select(*[c for c in first if c in frame.columns], *[c for c in frame.columns if c not in identity and c not in HIDDEN], *[c for c in last if c in frame.columns])
 tables.show(shown, alt="Corte de companhias", height=520, labels=identity)
-st.download_button("Baixar planilha do corte", leitura.screen_excel(frame, note), file_name=f"triagem_{day.isoformat()}.xlsx", icon=":material/download:", mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", on_click="ignore")
+st.download_button("Baixar planilha do corte", leitura.screen_excel(release, frame, note), file_name=f"triagem_{day.isoformat()}_{release}.xlsx", icon=":material/download:", mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", on_click="ignore")

@@ -81,6 +81,13 @@ def _live_entry(root: Path, name: str) -> Optional[tuple]:
     return (wanted, live["releases"][wanted]) if wanted in live.get("releases", {}) else None
 
 
+def list_releases(root: Optional[Path] = None) -> list:
+    """The anchor first, then the live releases of the catalog, newest first. The first live one is ``latest``."""
+    catalog = (Path(root) if root else project_root()) / LIVE_CATALOG
+    live = json.loads(catalog.read_text("utf8")).get("releases", {}) if catalog.exists() else {}
+    return [ANCHOR, *sorted(live, reverse=True)]
+
+
 def _folder_entry(name: str) -> Optional[tuple]:
     folder = Path(name)
     if not (folder.is_absolute() and (folder / RELEASE_FILE).is_file()):

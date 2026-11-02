@@ -7,6 +7,9 @@ Rode com `MKL_THREADING_LAYER=sequential`, `MKL_CBWR=COMPATIBLE`, `PYTHONUTF8=1`
 ## Passo a passo
 
 ```bash
+# safra datada: ZIPs de DFP e ITR deste ano e do anterior, e o cadastro, em data/raw/safras/<data>
+python -m marketdata fontes cvm
+
 # rodada real: entradas da rodada anterior mais os documentos novos da safra datada
 python -m marketdata atualizar preparar <rotulo> --safra <pasta da safra> --a-partir <rotulo anterior>
 python -m marketdata atualizar rodar <rotulo> --a-partir <rotulo anterior> --destacado
@@ -32,11 +35,20 @@ python -m marketdata atualizar publicar <rotulo>               # sobre o release
 A rodada vira um release que a leitura abre como `Fundamentals("<rotulo>")` e como `Fundamentals("latest")`. A v17 não muda. O painel sai do mesmo código que fez a v17 (`panel_release.deliver`), e o que muda é só a configuração:
 
 - **O que pode mudar:** só as companhias com entrada nova, pela mesma assinatura por companhia do incremental, comparada com as entradas do release anterior. Uma chave nova ou uma célula mudada em qualquer outra companhia faz o release parar.
+- **Corte do reapresentado:** uma safra real move o corte do reapresentado para o dia do download. Um documento que já estava nas entradas, entregue entre o corte do release anterior e o novo, só agora entra no reapresentado. A assinatura dessa companhia não muda, mas o reapresentado dela pode mudar. A regra vale igual para todas: essa companhia só pode mudar em colunas do reapresentado, e o crescimento em base única conta como reapresentado, porque usa o comparativo reapresentado. Uma coluna do PIT que mude nela faz o release parar. O recibo lista essas companhias em `companhias_pelo_corte`, com os documentos.
 - **Trava das lacunas:** contra as lacunas do release anterior, refeita na publicação. A rodada a calcula contra a referência escrita na configuração dela, que não pode mudar a cada atualização sem mudar a assinatura compartilhada.
 - **Escala suspeita não para o release.** Na v17, parava. Agora, o que ninguém revisou vai para a fila de curadoria.
 - **Montagem fora de `data/live`:** o release é montado e conferido em `C:/motor_execucoes/vivo_<rotulo>/publicacao`. Só vai para `data/live/<rotulo>` e para o catálogo `data/live/catalogo_live.json` se `conferir_leitura.py` e `conferir_catalogo.py` passarem sobre ele.
 - **Linhagem sem `calculation_json`:** ela ocupa 1,3 dos 1,9 GB, e `provenance` responde sem ela, menos com `full=True`. A pasta da rodada, ou uma rodada nova com as mesmas entradas, devolve esse campo. Cada release ocupa cerca de 0,5 GB.
 - **Mercado da v17:** preços, tickers, janelas e sucessões continuam os da v17 até a renovação do mercado. Uma troca de ticker posterior a 2026-10 ainda não aparece, e os múltiplos não estão disponíveis num release vivo.
+
+Na interface, as páginas Ficha e Triagem têm um seletor de release que começa na v17. Escolhido um release vivo, a Ficha mostra os itens da fila da companhia antes dos números, e a planilha baixada leva o nome do release.
+
+### Companhias novas
+
+`atualizar publicar` grava `companhias_propostas.csv` no release. Ele lista quem entregou documento na safra sem estar coberto por decisão anterior, ou seja, nem no universo nem na aba de referência, que guarda o motivo de cada exclusão. Entram só as companhias com registro de ações ativo (Categoria A) e fora dos setores financeiros do cadastro da CVM. Nenhuma das 429 companhias do universo está nesses setores. As negociadas em bolsa vêm primeiro. O cadastro é baixado com a safra (`python -m marketdata fontes cvm`).
+
+A lista só propõe. Uma companhia confirmada entra na seleção, que todas as companhias compartilham, então a rodada seguinte é completa. Na safra de 02/11/2026, a proposta trouxe 108 companhias, das quais só 19 são negociadas em bolsa. Antes de incluir qualquer uma, falta decidir a regra do recorte, por exemplo exigir negociação em bolsa e histórico mínimo, como no universo.
 
 ### Fila de curadoria
 
@@ -59,11 +71,12 @@ Nos 284 documentos da temporada do 2T26, os detectores dão 7 achados em 6 docum
 |---|---|---|
 | Rodada completa | 429 | 2h38 sem interrupção, e 2h51 quando o vigia de memória fez retomar |
 | Incremental em temporada de ITR | 267 | 2h14 |
-| Incremental entre temporadas | 11 | 26 min |
+| Incremental entre temporadas, corte parado | 11 | 26 min |
+| Safra real fora de temporada, corte movido | 32 | 1h51 |
 
 Em temporada, o incremental economiza pouco: 15%. Entre temporadas, recalcular 11 companhias custa um sexto da rodada completa. Cerca de 11 desses 26 minutos não dependem de quantas companhias mudam: o ICPC 09 roda inteiro, cerca de 3 minutos, as lacunas levam cerca de 3 minutos, e a reintegração reescreve os arquivos consolidados, cerca de 5 minutos.
 
-**Esses tempos têm o corte do reapresentado parado, e uma safra real o move.** `snapshot_cutoff` entra em cada linha do reapresentado, então, quando a safra avança a data, as etapas do reapresentado rodam inteiras e só as do PIT reaproveitam. Isso ainda não foi medido. Na rodada de 267 companhias, o reapresentado sozinho levou 1h14, então uma safra real pequena deve levar cerca de 1h30 a 2 horas. A primeira atualização real mede esse caso, e esta tabela será corrigida com o resultado.
+**Uma safra real move o corte do reapresentado, e isso domina o tempo.** `snapshot_cutoff` entra em cada linha do reapresentado, então, quando a safra avança a data, as etapas do reapresentado rodam inteiras e só as do PIT reaproveitam. Na safra de 02/11/2026, com 34 documentos de 32 companhias, o PIT levou 14 minutos, sendo 10 de regeneração, 3 de reintegração e 1 de lacunas. O reapresentado levou 1h33, sendo 81 minutos de regeneração, 10 de reintegração e 1 de lacunas. O ICPC 09 e as lacunas finais levaram 4 minutos. Mesmo assim, são 47 minutos a menos que a rodada completa.
 
 **Regra de uso:** com mudança compartilhada, rodada completa. Fora isso, incremental, inclusive em temporada, porque o ganho é pequeno, mas não custa nada. A rodada completa fica como reserva e como conferência quando algo parecer errado.
 
@@ -74,7 +87,7 @@ Em temporada, o incremental economiza pouco: 15%. Entre temporadas, recalcular 1
 | Rodada completa | 52 GB | cerca de 27 GB |
 | Incremental | 35 GB | de 13 a 22 GB |
 
-As partições das companhias reaproveitadas são hard links para a rodada anterior: não ocupam espaço novo e sobrevivem quando ela é apagada. Os arquivos consolidados, cerca de 12 GB, são sempre reescritos. Numa safra que move o corte, o reapresentado é reescrito inteiro, então espere ficar acima dos 22 GB da tabela. A rodada anterior só precisa ficar enquanto for a base da próxima: as partições continuam, e cada rodada guarda seus arquivos de rodada. Antes de apagar staging, peça autorização e confira que a pasta não tem junction.
+As partições das companhias reaproveitadas são hard links para a rodada anterior: não ocupam espaço novo e sobrevivem quando ela é apagada. Os arquivos consolidados, cerca de 12 GB, são sempre reescritos. Numa safra que move o corte, o reapresentado é reescrito inteiro: a safra de 02/11/2026 escreveu 22 GB próprios e dividiu só 5 GB com a rodada anterior. A rodada anterior só precisa ficar enquanto for a base da próxima: as partições continuam, e cada rodada guarda seus arquivos de rodada. Antes de apagar staging, peça autorização e confira que a pasta não tem junction.
 
 ## O que foi provado
 
@@ -84,4 +97,5 @@ Conferências em `data/audits/atualizacao_20261031/`:
 - **Um incremento:** do estado até 2026-07-31, igual à v17 em valor e situação, nas mesmas células. Essa prova é anterior à comparação de origem.
 - **Dois incrementos:** de 2026-07-31 a 2026-08-14 e dali às entradas da v17, igual à v17 em valor, situação e origem, com `pit_no_rewrite` limpo nos dois passos. No estado intermediário, as 418 companhias sem documento retido não tiveram nenhuma diferença. Ver `conferencia_dois_incrementos.json`.
 - **Safra real:** nas 429 companhias, 146 células diferem da v17, todas com causa registrada em `conferencia_safra_inteira.json`.
+- **Primeira safra real (02/11/2026):** 34 documentos novos sobre `replay_final`, entre eles 26 ITR do 3T26 entregues cedo. O gate `pit_no_rewrite` deu 0 célula reescrita em 3.057.411. Montado sobre a v17, sem registrar, o release tem 19.262 linhas, 33 delas novas. As mudanças ficaram em 10 companhias com entrada nova e em 5 vistas só pelo corte, todas em colunas do reapresentado. Os detectores olharam os 34 documentos e não acharam nada, e as duas conferências passaram.
 - **Release:** `deliver` com a configuração da v17 e as rodadas de `replay_final` refaz a entrega da v17. São 33 dos 37 arquivos iguais, e os 4 restantes diferem por causa registrada. Publicado sobre a v17, o mesmo `replay_final` dá 0 chave nova, fila vazia, as tabelas da leitura iguais às da v17 e as duas conferências com os números da v17. Ver `conferencia_release_vivo.json`.

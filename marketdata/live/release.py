@@ -9,6 +9,9 @@ The panel comes from panel_release.deliver, the code that made v17, fed with a c
   new key of any other company stops the release.
 - the gap lock against the previous release's gaps. The run computed it against the baseline in its own configuration (v16.2 for runs prepared from v17), which cannot change per update without
   changing the shared signature, so it is computed again here.
+- a moved restated cutoff: a company with a document already among the inputs, filed after the previous release's restated cutoff and up to this run's, sees it in the restated panel
+  only now. Its signature does not change, so it is not among the companies with a new input. Its changes are expected only in restated columns (RESTATED_FAMILY): any other column stops
+  the release, because the point-in-time side of that company is the previous run's.
 - suspected scale is not fatal here, unlike in v17: rows nobody reviewed go to the curation queue (marketdata/live/curation.py) instead.
 The release is built and checked in the run folder, C:/motor_execucoes/vivo_<rotulo>/publicacao, and copied to data/live/<rotulo> only when every check passes. Then it is registered in
 data/live/catalogo_live.json and becomes ``latest``. The lineage keeps every column but calculation_json (1.3 of its 1.9 GB): provenance answers without full=True, and the run folder or a new run
@@ -38,6 +41,7 @@ LINEAGE_LEFT_OUT = ("calculation_json",)
 REQUIRE_OK = ["chaves_painel", "dicionario_painel"]
 KEY = ["company_id", "reference_date"]
 RESERVED = {ANCHOR, "latest"}
+RESTATED_FAMILY = ("restated", "restatement", "single_basis")  # restated columns, and the growth on a single basis, which reads the restated comparative
 
 
 class PublishError(RuntimeError):
@@ -61,17 +65,36 @@ def previous_release(name: str, root: Path) -> dict:
     """What the next release reads from the previous one: the delivery folder, its gap cells, its companies, and the signatures of the inputs behind it."""
     release = open_release(name, root)
     if release.name == ANCHOR:
+        cutoff = json.loads((root / update.BASE / "configs" / "run_restated_v17.json").read_text("utf8"))["snapshot_cutoff"]
         return {"nome": ANCHOR, "entrega": root / V17_DELIVERY, "lacunas": root / V17_GAPS, "empresas": release.path("companies"), "documentos": root / update.DOCUMENTS,
-                "assinaturas": incremental.company_signatures(v17_inputs(root))}
+                "assinaturas": incremental.company_signatures(v17_inputs(root)), "corte_reapresentado": cutoff}
+    receipt = json.loads((release.path("panel").parent / RELEASE_FILE).read_text("utf8"))
     return {"nome": release.name, "entrega": release.path("panel").parent, "lacunas": release.path("gap_cells"), "empresas": release.path("companies"), "documentos": release.path("documents"),
-            "assinaturas": pl.read_parquet(release.path("signatures"))}
+            "assinaturas": pl.read_parquet(release.path("signatures")), "corte_reapresentado": receipt["corte_reapresentado"]}
 
 
 def _absolute(folder: Path, path: str) -> str:
     return str((folder / path).resolve())
 
 
-def release_config(label: str, run: update.Run, previous: dict, staging: Path, gaps: Path, changed: list, new_keys: pl.DataFrame) -> dict:
+def restated_cutoff(run: update.Run) -> str:
+    return json.loads(run.config("run_restated").read_text("utf8"))["snapshot_cutoff"]
+
+
+def seen_by_the_cutoff(documents: pl.DataFrame, before: str, after: str, changed: list) -> dict:
+    """Companies outside ``changed`` with a restated input document filed after the previous cutoff and up to this one: {company: [document_id, ...]}."""
+    filed = pl.col("filing_date").cast(pl.String).str.slice(0, 10)
+    late = documents.filter((filed > before) & (filed <= after) & ~pl.col("company_id").is_in(changed)).sort("company_id", "document_id")
+    return {company: group["document_id"].to_list() for (company,), group in late.group_by("company_id", maintain_order=True)}
+
+
+def outside_restated(changes: pl.DataFrame, companies: list) -> pl.DataFrame:
+    """Changes of the companies seen by the cutoff in a column that is not restated: the release stops on any."""
+    family = pl.any_horizontal(pl.col("coluna").str.contains(word, literal=True) for word in RESTATED_FAMILY)
+    return changes.filter(pl.col("company_id").is_in(companies) & ~family)
+
+
+def release_config(label: str, run: update.Run, previous: dict, staging: Path, gaps: Path, changed: list, new_keys: pl.DataFrame, by_cutoff: Optional[dict] = None) -> dict:
     """The v17 configuration with this run, this previous release and these expected changes."""
     template = run.root / V17_CONFIG
     cfg = json.loads(template.read_text("utf8"))
@@ -91,7 +114,9 @@ def release_config(label: str, run: update.Run, previous: dict, staging: Path, g
         "documents": pit["documents"],
         "selection": pit["selection"],
         "universe": _absolute(folder, cfg["universe"]),
-        "allowed_changes": {company: f"{label}: documentos novos ou reapresentados da companhia" for company in changed},
+        "allowed_changes": {company: f"{label}: documentos novos ou reapresentados da companhia" for company in changed}
+                           | {company: f"{label}: corte do reapresentado de {previous['corte_reapresentado']} para {restated_cutoff(run)}, documentos {', '.join(ids)}"
+                              for company, ids in (by_cutoff or {}).items()},
         "allowed_new_keys": [{"company_id": c, "reference_date": d, "cause": f"{label}: documento novo"} for c, d in new_keys.select(KEY).iter_rows()],
         "allowed_columns": {},
         "renamed_keys": [],
@@ -144,15 +169,23 @@ def build(label: str, after: str = "latest", root: Optional[Path] = None) -> dic
     wide = pl.read_parquet(run.work / "pit/reintegrado/analytical_wide.parquet", columns=KEY).with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10))
     old = pl.read_parquet(previous["entrega"] / "painel_fundamentos.parquet", columns=KEY).with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10))
     new_keys = expected_new_keys(wide, old, changed)
+    cutoff = restated_cutoff(run)
+    if cutoff < previous["corte_reapresentado"]:
+        raise PublishError(f"o corte do reapresentado voltou: {previous['corte_reapresentado']} no release anterior, {cutoff} na rodada")
+    restated_documents = pl.read_parquet(json.loads(run.config("run_restated").read_text("utf8"))["documents"], columns=["company_id", "document_id", "filing_date"])
+    by_cutoff = seen_by_the_cutoff(restated_documents, previous["corte_reapresentado"], cutoff, changed)
     gap_config = json.loads(run.config("lacunas_pit_final").read_text("utf8")) | {"baseline": str(previous["lacunas"])}
     (work / "lacunas.json").write_text(json.dumps(gap_config, ensure_ascii=False, indent=1), encoding="utf8")
     subprocess.run([sys.executable, "-m", "marketdata", "audit-gaps", str(work / "lacunas.json"), str(work / "lacunas")], check=True, cwd=root, stdout=subprocess.DEVNULL)
-    cfg = release_config(label, run, previous, staging, work / "lacunas", changed, new_keys)
+    cfg = release_config(label, run, previous, staging, work / "lacunas", changed, new_keys, by_cutoff)
     (work / "release_panel.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=2), encoding="utf8")
     shutil.copy2(previous["empresas"], staging / f"empresas_{label}.parquet")
     from marketdata.services import panel_release
 
     manifest = panel_release.deliver(work / "release_panel.json")
+    stray = outside_restated(pl.read_parquet(staging / f"mudancas_vs_{cfg['labels']['previous']}.parquet"), list(by_cutoff))
+    if stray.height:
+        raise PublishError(f"companhia vista só pelo corte do reapresentado mudou fora dele: {stray.head(5).rows()}")
     _slim_lineage(run.work / "pit/reintegrado/analytical_long.parquet", staging / "linhagem_pit.parquet")
     _slim_lineage(run.work / "restated/reintegrado/analytical_long.parquet", staging / "linhagem_reapresentado.parquet")
     shutil.copy2(work / "lacunas/celulas.parquet", staging / "lacunas_celulas.parquet")
@@ -167,13 +200,22 @@ def build(label: str, after: str = "latest", root: Optional[Path] = None) -> dic
 
     queue = curation.queue(run, staging, changed, new_keys, previous["documentos"], Path(cfg["quality_gate"]["scale_explanations"]))
     queue.write_parquet(staging / "curadoria_pendente.parquet")
+    proposed = None
+    prepared = json.loads((run.work / "preparo.json").read_text("utf8"))
+    if prepared.get("safra"):
+        from marketdata.live import companies
+
+        found, registry = companies.proposals(root, root / prepared["safra"])
+        found.write_csv(staging / "companhias_propostas.csv")
+        proposed = {"companhias": found.height, "negociadas_em_bolsa": found.filter(pl.col("mercado") == "BOLSA").height, "cadastro": str(registry)}
     files = {"panel": "painel_fundamentos.parquet", "dictionary": "dicionario.parquet", "companies": f"empresas_{label}.parquet", "columns": "colunas.csv",
              "knowledge": "conhecimento_celulas.parquet", "restated_knowledge": "pit_vs_reapresentado.parquet", "lineage": "linhagem_pit.parquet",
              "lineage_restated": "linhagem_reapresentado.parquet", "gap_cells": "lacunas_celulas.parquet", "signatures": "assinaturas_companhias.parquet",
              "curation": "curadoria_pendente.parquet", "documents": "documentos.parquet"}
     receipt = {"nome": label, "anterior": previous["nome"], "rodada": str(run.work), "criado_em": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-               "documentos_da_rodada": pit_documents(run), "companhias_com_entrada_nova": changed, "chaves_novas": new_keys.height, "linhas": manifest["rows"], "companhias": manifest["companies"],
-               "curadoria_pendente": queue.height, "celulas_conhecidas_depois": known.height, "celulas_com_valor": cells.height,
+               "documentos_da_rodada": pit_documents(run), "companhias_com_entrada_nova": changed, "corte_reapresentado": cutoff, "companhias_pelo_corte": by_cutoff,
+               "chaves_novas": new_keys.height, "linhas": manifest["rows"], "companhias": manifest["companies"],
+               "curadoria_pendente": queue.height, "companhias_propostas": proposed, "celulas_conhecidas_depois": known.height, "celulas_com_valor": cells.height,
                "arquivos": files, "mercado": {key: ANCHORS[ANCHOR][key] for key in MARKET}}
     _write_release_file(staging, receipt, absolute=True)
     return receipt

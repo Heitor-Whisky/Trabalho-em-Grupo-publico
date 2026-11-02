@@ -121,3 +121,10 @@ def test_formulas_recalculate_to_the_catalog_without_errors(tmp_path):
     assert not [c.value for line in values.iter_rows() for c in line if isinstance(c.value, str) and c.value.startswith("#")]
     corte = load_workbook(out / "corte.xlsx", data_only=True)["Corte"]
     assert corte.cell(2, 2).value == pytest.approx(frame["revenue_ttm"].median())
+
+
+@needs_release
+def test_both_pages_start_on_the_anchor():
+    for name in ("14_ficha.py", "15_triagem.py"):
+        app = page(name).run()
+        assert not app.exception and app.selectbox(key="release_escolhido").value == ANCHOR

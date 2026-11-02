@@ -2,6 +2,7 @@
 
     python -m marketdata fontes nefin
     python -m marketdata fontes cdi
+    python -m marketdata fontes cvm
 
 NEFIN publishes one file that it rewrites, so an old vintage only survives if it is kept here. When the file has the same sha256 as the latest vintage, no folder is created: the answer says so.
 """
@@ -68,5 +69,16 @@ def renew_cdi(root: Optional[Path] = None, today: Optional[date] = None, start_y
     return {"novo": True, "safra": str(target), "linhas": frame.height, "fim": str(frame["date"].max()) if "date" in frame.columns else None, "manifesto": sorted(manifest)[:4]}
 
 
+def cvm_years(today: date) -> list:
+    """The archives a vintage downloads: this year and the last one. A DFP of the last year arrives until about April, and a refiling of it later still, so one year alone would miss them."""
+    return [today.year - 1, today.year]
+
+
 def run(args) -> None:
+    if args.fonte == "cvm":
+        from marketdata.fundamentals.release import project_root
+        from marketdata.live import download
+
+        print(json.dumps(download.snapshot(project_root(), cvm_years(date.today())), ensure_ascii=False, indent=1))
+        return
     print(json.dumps(renew_nefin() if args.fonte == "nefin" else renew_cdi(), ensure_ascii=False, indent=1))
