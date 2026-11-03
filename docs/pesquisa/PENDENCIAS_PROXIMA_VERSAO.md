@@ -18,8 +18,8 @@ base. O plano está em [PLANO_V17.md](PLANO_V17.md).
 - **Clark-West do par ampliado × mercado.** O mercado da v17 não tem `ln_assets`, que o ampliado tem, então o par não é aninhado e o teste de Clark-West entre os dois não vale. Ele aparece em `comparacao_mesma_amostra` com p unilateral de 0,3% a favor do mercado nos efeitos fixos, enquanto o Diebold-Mariano do mesmo par dá 0,90. Leia o Diebold-Mariano. Os testes contra a média continuam válidos. A chave nova `cw_so_aninhados` deixa o teste nulo em par não aninhado; desligada, reproduz a v17.
 - **Leitura da família pelo kit.** A leitura da v17 está certa, porque `conferir_kit.py` declara a especificação anterior como robustez do mercado. O kit, porém, aplicava em silêncio a robustez do ampliado a uma hipótese no mercado. Agora ele exige a declaração.
 
-**Decisão aberta:**
-- **Sucessora da Brisanet (027693).** Negocia BRST3 desde 2024-12-05, depois da reorganização, e passa na regra de inclusão do universo. A Brisanet do universo (026085) parou de entregar documentos depois de 2024-09. Pede uma decisão de sucessão, como as da regra D1.
+**Decidido em 02/11/2026:**
+- **Sucessora da Brisanet (027693), pela regra D1.** Negocia BRST3 desde 2024-12-05, depois da reorganização, e passa na regra de inclusão do universo. A Brisanet do universo (026085) tem a última referência em 2024-09-30. O pesquisador escolheu a regra D1, a mesma de Ambev, AES Tietê e IMC: a sucessora com documentos e ações próprios entra como companhia nova a partir da estreia, sem herdar o histórico da antecessora. A inclusão muda a seleção compartilhada e entra na rodada completa do Bloco 7, com a preparação completa.
 
 **Achados não verificados, para conferir antes de confiar no ponto que tocam:**
   - 'Rodada completa igual à v17' nunca comparou a origem da célula, e só o item do incremento traz essa ressalva (`docs/operacao/ATUALIZACAO.md:96`)
