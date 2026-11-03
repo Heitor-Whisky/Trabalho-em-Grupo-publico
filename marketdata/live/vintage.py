@@ -15,7 +15,7 @@ CATALOG = Path("data/audits/v17_20261030/documentary_control_rules_v8.json")
 
 
 def archives(vintage: Path) -> list:
-    """(kind, year, path) of each archive of a vintage, after checking each file against the sha256 recorded when it was downloaded."""
+    """(kind, year, path) of each DFP and ITR archive of a vintage, after checking every file of it, registry and FCA included, against the sha256 recorded when it was downloaded."""
     manifest = json.loads((Path(vintage) / "manifest.json").read_text("utf8"))
     found = []
     for name, sha in sorted(manifest["arquivos"].items()):
@@ -23,7 +23,8 @@ def archives(vintage: Path) -> list:
         if compute_file_sha256(path) != sha:
             raise ValueError(f"{name}: arquivo diferente do que a safra registrou")
         kind, file = name.split("/")
-        found.append((kind, int(file.removesuffix(".zip").rsplit("_", 1)[-1]), path))
+        if kind in download.KINDS:
+            found.append((kind, int(file.removesuffix(".zip").rsplit("_", 1)[-1]), path))
     return found
 
 

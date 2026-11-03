@@ -138,3 +138,29 @@ def test_a_moved_restated_cutoff_lets_change_only_the_restated_columns_of_the_co
     assert release.seen_by_the_cutoff(documents, "2026-08-24", "2026-11-02", changed=["D"]) == {"B": ["2"]}
     changes = pl.DataFrame({"coluna": ["revenue_ttm_restated", "revenue_ttm_yoy_single_basis__basis", "revenue_ttm", "revenue_ttm"], "company_id": ["B", "B", "D", "B"]})
     assert release.outside_restated(changes, ["B"]).rows() == [("revenue_ttm", "B")]
+
+
+def test_the_universe_rule_needs_an_exchange_share_traded_in_the_standard_lot_before_the_vintage_year():
+    from marketdata.live import companies
+
+    proposed = pl.DataFrame({"cd_cvm": ["1", "2", "3", "4", "5", "6"], "nome": list("ABCDEF"), "setor": ["x"] * 6, "mercado": ["BOLSA"] * 6,
+                             "cnpj": ["11.111.111/0001-11", "22", "33", "44", "55", "66"], "pais": ["BRASIL", "BRASIL", "BRASIL", "BRASIL", "EGITO", None]})
+    tickers = pl.DataFrame({"cnpj_digitos": ["11111111000111", "33", "44", "66"], "ticker": ["AAAA3", "CCCC3", "DDDD3", "FFFF4"]})
+    trading = pl.DataFrame({"ticker": ["AAAA3", "DDDD3", "FFFF4"], "primeiro_pregao": ["2015-01-02", "2026-03-02", "2011-01-03"], "ultimo_pregao": ["2026-10-01"] * 3, "pregoes": [900, 100, 10]},
+                           schema_overrides={"pregoes": pl.UInt32})
+    ruled = companies.apply_rule(proposed, tickers, trading, 2026)
+    assert dict(zip(ruled["cd_cvm"], ruled["motivo"])) == {"1": None, "2": "sem ação em bolsa no FCA", "3": "sem pregão no lote padrão desde 2011", "4": "estreia em 2026",
+                                                            "5": "emissor estrangeiro", "6": None}
+    assert ruled.filter("atende_regra")["cd_cvm"].to_list() == ["1", "6"]
+
+
+def test_exchange_tickers_come_from_shares_on_the_exchange_without_the_over_the_counter_suffix(tmp_path):
+    import zipfile
+
+    from marketdata.live import companies
+
+    body = ("CNPJ_Companhia;Valor_Mobiliario;Codigo_Negociacao;Mercado\n11.111.111/0001-11;Ações Ordinárias;AAAA3;Bolsa\n11.111.111/0001-11;Debêntures;AAAA11;Bolsa\n"
+            "22.222.222/0001-22;Ações Ordinárias;BBBB3B;Bolsa\n33.333.333/0001-33;Ações Preferenciais;CCCC4;Balcão Organizado\n").encode("latin1")
+    with zipfile.ZipFile(tmp_path / "fca_cia_aberta_2026.zip", "w") as archive:
+        archive.writestr("fca_cia_aberta_valor_mobiliario_2026.csv", body)
+    assert companies.exchange_tickers([tmp_path / "fca_cia_aberta_2026.zip"]).rows() == [("11111111000111", "AAAA3")]

@@ -205,9 +205,10 @@ def build(label: str, after: str = "latest", root: Optional[Path] = None) -> dic
     if prepared.get("safra"):
         from marketdata.live import companies
 
-        found, registry = companies.proposals(root, root / prepared["safra"])
+        found, sources = companies.proposals(root, root / prepared["safra"])
         found.write_csv(staging / "companhias_propostas.csv")
-        proposed = {"companhias": found.height, "negociadas_em_bolsa": found.filter(pl.col("mercado") == "BOLSA").height, "cadastro": str(registry)}
+        proposed = {"companhias": found.height, "atendem_regra_do_universo": found.filter("atende_regra").height,
+                    "motivos": dict(found.filter(~pl.col("atende_regra"))["motivo"].value_counts().iter_rows()), "fontes": sources}
     files = {"panel": "painel_fundamentos.parquet", "dictionary": "dicionario.parquet", "companies": f"empresas_{label}.parquet", "columns": "colunas.csv",
              "knowledge": "conhecimento_celulas.parquet", "restated_knowledge": "pit_vs_reapresentado.parquet", "lineage": "linhagem_pit.parquet",
              "lineage_restated": "linhagem_reapresentado.parquet", "gap_cells": "lacunas_celulas.parquet", "signatures": "assinaturas_companhias.parquet",

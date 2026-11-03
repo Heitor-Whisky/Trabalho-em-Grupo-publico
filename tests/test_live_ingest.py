@@ -5,7 +5,7 @@ import zipfile
 import polars as pl
 import pytest
 
-from marketdata.live import download, ingest, update
+from marketdata.live import download, ingest, update, vintage
 from marketdata.services import job_runner
 
 HEADER = "CNPJ_CIA;DT_REFER;VERSAO;DENOM_CIA;CD_CVM;CATEG_DOC;ID_DOC;DT_RECEB;LINK_DOC\n"
@@ -58,7 +58,7 @@ class FakeDownloader:
 
 
 class Sources:
-    cvm_dfp_pattern, cvm_itr_pattern, cvm_cad_url = "http://x/dfp_{year}", "http://x/itr_{year}", "http://x/cad"
+    cvm_dfp_pattern, cvm_itr_pattern, cvm_cad_url, cvm_fca_pattern = "http://x/dfp_{year}", "http://x/itr_{year}", "http://x/cad", "http://x/fca_{year}"
 
 
 class Config:
@@ -69,8 +69,9 @@ def test_a_vintage_gets_its_own_dated_folder_and_is_never_overwritten(tmp_path):
     day = datetime.date(2026, 11, 16)
     fake = FakeDownloader()
     manifest = download.snapshot(tmp_path, [2026], day, Config, fake)
-    assert sorted(manifest["arquivos"]) == ["cad/cad_cia_aberta.csv", "dfp/dfp_cia_aberta_2026.zip", "itr/itr_cia_aberta_2026.zip"] and all(force for _, force in fake.calls)
+    assert sorted(manifest["arquivos"]) == ["cad/cad_cia_aberta.csv", "dfp/dfp_cia_aberta_2026.zip", "fca/fca_cia_aberta_2026.zip", "itr/itr_cia_aberta_2026.zip"] and all(force for _, force in fake.calls)
     assert (tmp_path / "data/raw/safras/20261116/manifest.json").exists()
+    assert [(kind, year) for kind, year, _ in vintage.archives(tmp_path / "data/raw/safras/20261116")] == [("dfp", 2026), ("itr", 2026)]  # registry and FCA are checked, not read as documents
     with pytest.raises(FileExistsError):
         download.snapshot(tmp_path, [2026], day, Config, fake)
 
