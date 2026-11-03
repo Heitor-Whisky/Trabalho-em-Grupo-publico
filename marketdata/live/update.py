@@ -338,11 +338,19 @@ def rewrite_violations(old: pl.DataFrame, new: pl.DataFrame, last_known: str) ->
 
 
 def no_rewrite(label: str, after: str, root: Optional[Path] = None) -> dict:
-    """Gate pit_no_rewrite on the first-reported cells, by batches of companies."""
+    """Gate pit_no_rewrite of a run against an earlier run, written to the run folder."""
     run, earlier = Run(label, Path(root or project_root())), Run(after, Path(root or project_root()))
+    report = rewrite_gate(earlier.work / "pit/reintegrado/analytical_long.parquet", json.loads(earlier.config("run_pit").read_text("utf8"))["documents"],
+                          run.work / "pit/reintegrado/analytical_long.parquet") | {"contra": f"rodada {after}"}
+    (run.work / "gate_pit_no_rewrite.json").write_text(json.dumps(report, ensure_ascii=False, indent=1, default=str), encoding="utf8")
+    return report
+
+
+def rewrite_gate(old_path: Path, old_documents: str, new_path: Path) -> dict:
+    """Gate pit_no_rewrite on the first-reported cells of two lineages, by batches of companies: the earlier one with the documents it knew, and the new one. A run folder or a release works
+    as the earlier side, since a release keeps its lineage and documents."""
     columns = ["company_id", "reference_date", "variable", "value", "result_available_from"]
-    old_path, new_path = earlier.work / "pit/reintegrado/analytical_long.parquet", run.work / "pit/reintegrado/analytical_long.parquet"
-    last_known = pl.read_parquet(json.loads(earlier.config("run_pit").read_text("utf8"))["documents"], columns=["filing_date"])["filing_date"].cast(pl.String).str.slice(0, 10).max()
+    last_known = pl.read_parquet(old_documents, columns=["filing_date"])["filing_date"].cast(pl.String).str.slice(0, 10).max()
     companies = pl.scan_parquet(old_path).select("company_id").unique().collect()["company_id"].sort().to_list()
     checked, changed, examples = 0, 0, []
     for start in range(0, len(companies), COMPARE_BATCH):
@@ -353,9 +361,7 @@ def no_rewrite(label: str, after: str, root: Optional[Path] = None) -> dict:
         checked += old.height
         changed += wrong.height
         examples = (examples + wrong.select("company_id", "reference_date", "variable", "value", "value@novo").head(3).rows())[:9]
-    report = {"ultimo_documento_anterior": last_known, "celulas_conferidas": checked, "reescritas": changed, "exemplos": examples, "ok": changed == 0}
-    (run.work / "gate_pit_no_rewrite.json").write_text(json.dumps(report, ensure_ascii=False, indent=1, default=str), encoding="utf8")
-    return report
+    return {"ultimo_documento_anterior": last_known, "celulas_conferidas": checked, "reescritas": changed, "exemplos": examples, "ok": changed == 0}
 
 
 def run(args) -> None:
@@ -375,6 +381,9 @@ def run(args) -> None:
         receipt = release.publish(args.rotulo, args.anterior, only_build=args.so_montar)
         print(json.dumps({k: v for k, v in receipt.items() if k not in ("companhias_com_entrada_nova", "sha256")}, ensure_ascii=False, indent=1, default=str))
     elif args.acao == "reescrita":
-        print(json.dumps(no_rewrite(args.rotulo, args.a_partir), ensure_ascii=False, indent=1, default=str))
+        report = no_rewrite(args.rotulo, args.a_partir)
+        print(json.dumps(report, ensure_ascii=False, indent=1, default=str))
+        if not report["ok"]:
+            raise SystemExit(1)
     else:
         print(json.dumps(compare(args.rotulo, args.piloto), ensure_ascii=False, indent=1, default=str))

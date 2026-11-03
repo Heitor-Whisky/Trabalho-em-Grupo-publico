@@ -12,6 +12,8 @@ The panel comes from panel_release.deliver, the code that made v17, fed with a c
 - a moved restated cutoff: a company with a document already among the inputs, filed after the previous release's restated cutoff and up to this run's, sees it in the restated panel
   only now. Its signature does not change, so it is not among the companies with a new input. Its changes are expected only in restated columns (RESTATED_FAMILY): any other column stops
   the release, because the point-in-time side of that company is the previous run's.
+- pit_no_rewrite against the previous release itself (its lineage and documents), not against a run folder that may be gone: a first-reported cell the previous release published with a
+  value only changes when the new value became available after its last document. allowed_changes lets a company with a new input change; this gate says how.
 - suspected scale is not fatal here, unlike in v17: rows nobody reviewed go to the curation queue (marketdata/live/curation.py) instead.
 The release is built and checked in the run folder, C:/motor_execucoes/vivo_<rotulo>/publicacao, and copied to data/live/<rotulo> only when every check passes. Then it is registered in
 data/live/catalogo_live.json and becomes ``latest``. The lineage keeps every column but calculation_json (1.3 of its 1.9 GB): provenance answers without full=True, and the run folder or a new run
@@ -67,10 +69,10 @@ def previous_release(name: str, root: Path) -> dict:
     if release.name == ANCHOR:
         cutoff = json.loads((root / update.BASE / "configs" / "run_restated_v17.json").read_text("utf8"))["snapshot_cutoff"]
         return {"nome": ANCHOR, "entrega": root / V17_DELIVERY, "lacunas": root / V17_GAPS, "empresas": release.path("companies"), "documentos": root / update.DOCUMENTS,
-                "assinaturas": incremental.company_signatures(v17_inputs(root)), "corte_reapresentado": cutoff}
+                "assinaturas": incremental.company_signatures(v17_inputs(root)), "corte_reapresentado": cutoff, "linhagem": root / ANCHORS[ANCHOR]["lineage"]}
     receipt = json.loads((release.path("panel").parent / RELEASE_FILE).read_text("utf8"))
     return {"nome": release.name, "entrega": release.path("panel").parent, "lacunas": release.path("gap_cells"), "empresas": release.path("companies"), "documentos": release.path("documents"),
-            "assinaturas": pl.read_parquet(release.path("signatures")), "corte_reapresentado": receipt["corte_reapresentado"]}
+            "assinaturas": pl.read_parquet(release.path("signatures")), "corte_reapresentado": receipt["corte_reapresentado"], "linhagem": release.path("lineage")}
 
 
 def _absolute(folder: Path, path: str) -> str:
@@ -169,6 +171,10 @@ def build(label: str, after: str = "latest", root: Optional[Path] = None) -> dic
     wide = pl.read_parquet(run.work / "pit/reintegrado/analytical_wide.parquet", columns=KEY).with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10))
     old = pl.read_parquet(previous["entrega"] / "painel_fundamentos.parquet", columns=KEY).with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10))
     new_keys = expected_new_keys(wide, old, changed)
+    gate = update.rewrite_gate(previous["linhagem"], str(previous["documentos"]), run.work / "pit/reintegrado/analytical_long.parquet") | {"contra": f"release {previous['nome']}"}
+    (work / "gate_pit_no_rewrite.json").write_text(json.dumps(gate, ensure_ascii=False, indent=1, default=str), encoding="utf8")
+    if not gate["ok"]:
+        raise PublishError(f"pit_no_rewrite contra {previous['nome']}: {gate['reescritas']} células reescritas, por exemplo {gate['exemplos'][:3]}")
     cutoff = restated_cutoff(run)
     if cutoff < previous["corte_reapresentado"]:
         raise PublishError(f"o corte do reapresentado voltou: {previous['corte_reapresentado']} no release anterior, {cutoff} na rodada")
@@ -179,7 +185,9 @@ def build(label: str, after: str = "latest", root: Optional[Path] = None) -> dic
     subprocess.run([sys.executable, "-m", "marketdata", "audit-gaps", str(work / "lacunas.json"), str(work / "lacunas")], check=True, cwd=root, stdout=subprocess.DEVNULL)
     cfg = release_config(label, run, previous, staging, work / "lacunas", changed, new_keys, by_cutoff)
     (work / "release_panel.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=2), encoding="utf8")
-    shutil.copy2(previous["empresas"], staging / f"empresas_{label}.parquet")
+    counts = wide.group_by("company_id").agg(pl.len().cast(pl.UInt32).alias("observations"))  # the previous sheet counts the previous panel's rows
+    sheet = pl.read_parquet(previous["empresas"])
+    sheet.drop("observations").join(counts, on="company_id", how="left").select(sheet.columns).write_parquet(staging / f"empresas_{label}.parquet")
     from marketdata.services import panel_release
 
     manifest = panel_release.deliver(work / "release_panel.json")
@@ -215,6 +223,7 @@ def build(label: str, after: str = "latest", root: Optional[Path] = None) -> dic
              "curation": "curadoria_pendente.parquet", "documents": "documentos.parquet"}
     receipt = {"nome": label, "anterior": previous["nome"], "rodada": str(run.work), "criado_em": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                "documentos_da_rodada": pit_documents(run), "companhias_com_entrada_nova": changed, "corte_reapresentado": cutoff, "companhias_pelo_corte": by_cutoff,
+               "pit_no_rewrite": {k: gate[k] for k in ("contra", "celulas_conferidas", "reescritas")},
                "chaves_novas": new_keys.height, "linhas": manifest["rows"], "companhias": manifest["companies"],
                "curadoria_pendente": queue.height, "companhias_propostas": proposed, "celulas_conhecidas_depois": known.height, "celulas_com_valor": cells.height,
                "arquivos": files, "mercado": {key: ANCHORS[ANCHOR][key] for key in MARKET}}

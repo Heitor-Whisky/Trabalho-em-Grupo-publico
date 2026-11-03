@@ -55,8 +55,9 @@ def propose(index: pl.DataFrame, cadastre: pl.DataFrame, known: set) -> pl.DataF
 
 
 def exchange_tickers(archives: list) -> pl.DataFrame:
-    """Share tickers on the exchange by CNPJ (digits only), from every FCA document of ``archives`` (valor_mobiliario): ON, PN and Units with Mercado "Bolsa", without the B suffix of the
-    organized over-the-counter market."""
+    """Share tickers by CNPJ (digits only), from every FCA document of ``archives`` (valor_mobiliario): ON, PN and Units, without the B suffix of the organized over-the-counter market.
+    The Mercado field the company fills in is not used: it is self-declared, and the rule asks for sessions in the standard lot, which the COTAHIST shows (Brisanet's successor, 027693,
+    declares another market and trades BRST3)."""
     frames = []
     for path in archives:
         year = Path(path).stem.rsplit("_", 1)[-1]
@@ -64,7 +65,7 @@ def exchange_tickers(archives: list) -> pl.DataFrame:
             body = archive.read(f"fca_cia_aberta_valor_mobiliario_{year}.csv")
         frames.append(pl.read_csv(io.BytesIO(body), separator=";", encoding="latin1", infer_schema_length=0).select("CNPJ_Companhia", "Valor_Mobiliario", "Codigo_Negociacao", "Mercado"))
     rows = pl.concat(frames) if frames else pl.DataFrame(schema={c: pl.String for c in ("CNPJ_Companhia", "Valor_Mobiliario", "Codigo_Negociacao", "Mercado")})
-    shares = rows.filter(pl.col("Valor_Mobiliario").is_in(SHARES) & (pl.col("Mercado") == "Bolsa") & pl.col("Codigo_Negociacao").is_not_null()
+    shares = rows.filter(pl.col("Valor_Mobiliario").is_in(SHARES) & pl.col("Codigo_Negociacao").is_not_null()
                          & ~pl.col("Codigo_Negociacao").str.ends_with("B"))
     return shares.select(pl.col("CNPJ_Companhia").str.replace_all(r"\D", "").alias("cnpj_digitos"), pl.col("Codigo_Negociacao").str.strip_chars().alias("ticker")).unique().sort("cnpj_digitos", "ticker")
 
@@ -83,7 +84,8 @@ def apply_rule(proposed: pl.DataFrame, tickers: pl.DataFrame, trading: pl.DataFr
         pl.col("ticker").sort().str.join(" ").alias("tickers_bolsa"), pl.col("primeiro_pregao").min(), pl.col("ultimo_pregao").max(), pl.col("pregoes").sum())
     joined = proposed.with_columns(pl.col("cnpj").str.replace_all(r"\D", "").alias("cnpj_digitos")).join(traded, on="cnpj_digitos", how="left").drop("cnpj_digitos")
     reason = (pl.when(pl.col("pais").is_not_null() & (pl.col("pais") != "BRASIL")).then(pl.lit("emissor estrangeiro"))
-              .when(pl.col("tickers_bolsa").is_null()).then(pl.lit("sem ação em bolsa no FCA"))
+              .when(pl.col("mercado") == "BALCÃO ORGANIZADO").then(pl.lit("negociação só em balcão"))
+              .when(pl.col("tickers_bolsa").is_null()).then(pl.lit("sem ação no FCA"))
               .when(pl.col("pregoes").fill_null(0) == 0).then(pl.lit("sem pregão no lote padrão desde 2011"))
               .when(pl.col("primeiro_pregao") >= f"{year}-01-01").then(pl.lit(f"estreia em {year}")))
     return joined.with_columns(pl.col("pregoes").fill_null(0), reason.alias("motivo")).with_columns(pl.col("motivo").is_null().alias("atende_regra")).sort(

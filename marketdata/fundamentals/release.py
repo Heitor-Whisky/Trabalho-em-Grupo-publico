@@ -82,10 +82,11 @@ def _live_entry(root: Path, name: str) -> Optional[tuple]:
 
 
 def list_releases(root: Optional[Path] = None) -> list:
-    """The anchor first, then the live releases of the catalog, newest first. The first live one is ``latest``."""
+    """The anchor first, then ``latest`` of the catalog, then the other live releases newest first, in the order they were registered (the catalog keeps it; a label is never registered twice)."""
     catalog = (Path(root) if root else project_root()) / LIVE_CATALOG
-    live = json.loads(catalog.read_text("utf8")).get("releases", {}) if catalog.exists() else {}
-    return [ANCHOR, *sorted(live, reverse=True)]
+    data = json.loads(catalog.read_text("utf8")) if catalog.exists() else {}
+    live, latest = list(data.get("releases", {})), data.get("latest")
+    return [ANCHOR, *([latest] if latest in live else []), *[name for name in reversed(live) if name != latest]]
 
 
 def _folder_entry(name: str) -> Optional[tuple]:

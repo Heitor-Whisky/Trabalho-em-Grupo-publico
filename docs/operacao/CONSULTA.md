@@ -44,7 +44,7 @@ python -m marketdata consulta dicionario divida liquida ebitda
 - **O que não existe aqui:** o painel não tem lucro bruto, circulante, estoques, recebíveis nem despesa financeira. Por isso não há margem bruta, liquidez corrente, capital de giro, prazos médios nem cobertura de juros. Dividend yield também não, porque o release não tem série de dividendos. `cash_short_debt` não substitui liquidez corrente.
 - **FCO no catálogo:** vem do painel, antes da regra de três níveis da v17, que muda 32 linhas da base. Em estudo, use o kit, que lê o valor tratado.
 - **Interface e Excel:** o grupo Consultar da interface tem a Ficha da companhia e a Triagem, com a mesma leitura. `consulta planilha WEGE3 --saida wege.xlsx` gera a série com razões em fórmula e a origem de cada número.
-- **Pesquisa:** fixe o release. `Fundamentals("v17")` nunca muda; `Fundamentals("latest")` acompanha a atualização ([ATUALIZACAO.md](ATUALIZACAO.md)). Num release vivo, as linhas de companhias com documento novo ainda não passaram pela curadoria feita à mão: a fila está em `curadoria_pendente.parquet`, na pasta do release. Os múltiplos e o mercado continuam os da v17.
+- **Pesquisa:** fixe o release. `Fundamentals("v17")` nunca muda; `Fundamentals("latest")` acompanha a atualização ([ATUALIZACAO.md](ATUALIZACAO.md)). Num release vivo, as linhas de companhias com documento novo ainda não passaram pela curadoria feita à mão: a fila está em `curadoria_pendente.parquet`, na pasta do release. Preços, tickers e sucessões continuam os da v17, e os múltiplos não existem num release vivo até a renovação do mercado. A linhagem de um release vivo não guarda `calculation_json`, então `provenance(..., full=True)` recusa a consulta nele: leia a pasta da rodada ou use a v17.
 
 ## Indicador sem rodada
 
@@ -56,18 +56,18 @@ f.define("divida_sobre_ebit", "net_debt_identified / pos(ebit_ttm)", "Dívida l�
 f.cross_section(["divida_sobre_ebit"], reference="2023-12-31")
 ```
 
-Só aritmética passa: colunas, números, `+ - * /`, parênteses e `pos(x)`, que anula valor não positivo. Use `pos` em denominador de múltiplo: dívida sobre EBITDA negativo não tem sentido, e o painel deixa essas células nulas. Só colunas numéricas da mesma base entram: primeiro divulgado, reapresentado e base única nunca se misturam, e colunas de mercado ficam de fora. O indicador é conhecido na data do operando mais recente, e lacuna se propaga. O catálogo permanente fica em `marketdata/fundamentals/derived.py`, e mudar uma definição publicada exige subir a versão.
+Só aritmética passa: colunas, números, `+ - * /`, parênteses e `pos(x)`, que anula valor não positivo. Use `pos` em denominador de múltiplo: dívida sobre EBITDA negativo não tem sentido, e o painel deixa essas células nulas. Só colunas numéricas da mesma base entram: primeiro divulgado, reapresentado e base única nunca se misturam, e colunas de mercado ficam de fora. O indicador é conhecido na data do operando mais recente, e lacuna se propaga. O catálogo permanente fica em `marketdata/fundamentals/catalog.py`, e mudar uma definição publicada exige subir a versão.
 
 ## Garantia
 
 `data/audits/instrumento_20261031/conferir_leitura.py`, rodado de novo a cada mudança da leitura:
 
 - **Fidelidade:** 4.377.260 células contra o painel v17, nenhuma diferença.
-- **Look-ahead:** 402.251 células devolvidas com `as_of`, em 55 datas e 24 variáveis, conferidas contra a data de entrega dos documentos de cada célula e `result_available_from`, lidos direto da linhagem. Nenhum vazamento, nenhuma célula sem data. O oráculo não usa a tabela da leitura, mas segue a mesma regra: pega linha perdida ou filtro errado, não um erro da regra.
+- **Look-ahead:** 411.094 células devolvidas com `as_of`, em 56 datas e 24 variáveis, conferidas contra a data de entrega dos documentos de cada célula e `result_available_from`, lidos direto da linhagem. Nenhum vazamento, nenhuma célula sem data. O oráculo não usa a tabela da leitura, e as datas testadas também saem dele, não dela: uma linha que a tabela perdesse ganharia uma data e apareceria como vazamento. A última data de conhecimento do painel entra sempre, então as linhas novas de um release vivo também são testadas. O oráculo segue a mesma regra da tabela: pega linha perdida ou filtro errado, não um erro da regra.
 - **Controle negativo:** a conferência roda duas vezes com uma guarda desligada de cada vez e tem de reprovar nas duas. As datas cobrem as 433 células que uma data pode expor antes de serem conhecidas, e o controle vê cada uma delas. Sem a guarda da célula, são 584 reprovações em 51 datas; sem a do demonstrativo, 415.176 em 55. Sem isso, o zero acima não provaria nada, e a primeira versão desta conferência era assim: testava o filtro contra ele mesmo.
 - **Catálogo:** `conferir_catalogo.py` testa os indicadores por identidades que não dependem das fórmulas: DuPont contra `roe_total_ttm`, EBITDA aproximado contra `ebitda_ttm`, P/VP contra o `bm` da base, além de um recálculo à mão em 6 companhias.
 - **Razões:** recalculadas, batem com as colunas do painel em todas as células com valor nos dois lados. Qualquer diferença reprova a conferência.
-- **Tickers:** 20.069 símbolos negociados nos fins de trimestre, lidos direto do COTAHIST, estão todos em `tickers_at`, e nenhum símbolo aposentado aparece ao lado do sucessor.
+- **Tickers:** 20.074 símbolos negociados nos fins de trimestre, lidos direto do COTAHIST, estão em `tickers_at`, e nenhum símbolo aposentado aparece ao lado do sucessor. O dono de cada símbolo vem das janelas da leitura e também do FCA (valores mobiliários por CNPJ), que não depende delas. Foi o FCA que achou as duas omissões da v17, registradas na errata e mostradas à parte: o ATMP3 da Atma (2020 a 2025) e o CYRE4 da Cyrela (desde janeiro de 2026).
 
 O alcance é esse: o oráculo cobre `cross_section` nessas datas e variáveis, não todas as colunas. O dicionário diz que `cutoff` e `selection_knowledge_date` são iguais a `knowledge_date`, o que é falso em 687 linhas; ele fica como está porque é selado.
 

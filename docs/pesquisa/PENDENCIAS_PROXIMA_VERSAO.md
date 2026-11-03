@@ -8,6 +8,37 @@ Lista do que ficou depois da v17, a entrega vigente ([LEIA_ME](../../ENTREGA_FIN
 [revisão geral](../../data/audits/revisao_geral_v16_2_20261030/LEIA_ME.md) e a auditoria independente da v16.2, e depois congela a
 base. O plano está em [PLANO_V17.md](PLANO_V17.md).
 
+## 0j. Revisão independente do Bloco 6 (02/11/2026)
+
+30 agentes revisaram a atualização, o kit de estudos e a leitura. Foram 39 achados únicos: 20 passaram por um verificador que tentou refutá-los, 16 se confirmaram e 4 caíram. Os 16 foram corrigidos, e 3 dos 19 não verificados também. O relatório está em `data/audits/revisao_bloco6_20261102/`.
+
+**Errata da v17, que não é editada:**
+- **ATMP3 da Atma (BR_CVM_019100).** Negociado em BDI 07 e 08 de 2020-03-24 a 2025-06-04, pregões que o universo aceita como o mesmo papel. As janelas de símbolos da v17 não o têm, então `tickers_at` fica vazio nesse período. Corrigir na renovação do mercado (Bloco 8).
+- **CYRE4 da Cyrela (BR_CVM_014460).** PN negociada desde 2026-01-02, com R$ 2,6 bilhões até 2026-10-01. As janelas da v17 só têm CYRE3. Conferir no Bloco 8 se o valor de mercado da linha de 2026-03-31 conta as PN.
+- **Clark-West do par ampliado × mercado.** O mercado da v17 não tem `ln_assets`, que o ampliado tem, então o par não é aninhado e o teste de Clark-West entre os dois não vale. Ele aparece em `comparacao_mesma_amostra` com p unilateral de 0,3% a favor do mercado nos efeitos fixos, enquanto o Diebold-Mariano do mesmo par dá 0,90. Leia o Diebold-Mariano. Os testes contra a média continuam válidos. A chave nova `cw_so_aninhados` deixa o teste nulo em par não aninhado; desligada, reproduz a v17.
+- **Leitura da família pelo kit.** A leitura da v17 está certa, porque `conferir_kit.py` declara a especificação anterior como robustez do mercado. O kit, porém, aplicava em silêncio a robustez do ampliado a uma hipótese no mercado. Agora ele exige a declaração.
+
+**Decisão aberta:**
+- **Sucessora da Brisanet (027693).** Negocia BRST3 desde 2024-12-05, depois da reorganização, e passa na regra de inclusão do universo. A Brisanet do universo (026085) parou de entregar documentos depois de 2024-09. Pede uma decisão de sucessão, como as da regra D1.
+
+**Achados não verificados, para conferir antes de confiar no ponto que tocam:**
+  - 'Rodada completa igual à v17' nunca comparou a origem da célula, e só o item do incremento traz essa ressalva (`docs/operacao/ATUALIZACAO.md:96`)
+  - conferir_safra: so_v17_com_efeito é zero por construção e não confere o lado da v17 (`data/audits/atualizacao_20261031/conferir_safra.py:110`)
+  - conferir_release_vivo aceita qualquer diferença nos 4 arquivos de WITH_CAUSE e registra a causa sem verificá-la (`data/audits/atualizacao_20261031/conferir_release_vivo.py:67`)
+  - conferir_safra_inteira afirma que 'o motor recebe a mesma coisa', mas compara só 8 das 37 colunas das contas candidatas (`data/audits/atualizacao_20261031/conferir_safra_inteira.py:24`)
+  - conferir_safra_piloto ignora a origem da célula na aprovação (`data/audits/atualizacao_20261031/conferir_safra_piloto.py:58`)
+  - As comparações contra a v17 só olham companhias que existem na rodada; companhia que some passa como idêntica (`marketdata/live/update.py:313`)
+  - Indicador novo não recebe as marcas de inconsistência e as checagens de componentes que a base aplica (`marketdata/fundamentals/study.py:120`)
+  - `estudo comparar` devolve tabela vazia sem erro quando os resultados não são da amostra desde_2012 (`marketdata/fundamentals/study.py:256`)
+  - mesmas_linhas_mercado roda nas linhas de variants_set (mercado_anterior, 9.520), não nas do mercado (9.518), contra o docstring (`marketdata/estimation/grid.py:106`)
+  - Em estudos sem 'mercado', a conferência complete_mercado_reconstruido_difere compara com complete_ampliado e reporta 2.001 discrepâncias falsas (`marketdata/fundamentals/study.py:145`)
+  - compare_results fixa amostra desde_2012 e devolve tabela vazia, sem erro, para estudos de outra amostra (`marketdata/fundamentals/study.py:251`)
+  - Coluna de retorno futuro, ICPC 09 ou diagnóstico vem citando o documento CVM do demonstrativo como fonte, sem dizer o instrumento (`marketdata/fundamentals/reader.py:213`)
+  - EBITDA aproximado não é igual a ebitda_ttm em todas as linhas; a conferência só passa porque as 5 datas não incluem as linhas divergentes (`marketdata/fundamentals/catalog.py:6`)
+  - A guarda de versão do catálogo só vale dentro do processo: editar uma fórmula em catalog.py sem subir a versão muda um número publicado sem aviso (`marketdata/fundamentals/derived.py:131`)
+  - dupont_tax_burden ('Carga tributária') inclui o resultado de operações descontinuadas e deixa de medir a carga tributária em 89 companhias (`marketdata/fundamentals/catalog.py:22`)
+  - A identidade de crescimento do catálogo repete a fórmula do catálogo e passa por construção (`data/audits/instrumento_20261031/conferir_catalogo.py:58`)
+
 ## 0i. Limitações registradas na v17 (30/10/2026)
 
 - **Smart Fit 2T26 no painel PIT.** A versão 1 do ITR (documento 160180, 05/08/2026) traz a receita individual na coluna consolidada do trimestre, R$ 702,8 mi, e a versão 2 (160235, 06/08/2026) corrigiu para R$ 2.177,1 mi. A regra da v17 é a primeira versão arquivada, então ela lê a versão 1 com o erro: são 59 células da referência 2026-06-30, e `Fundamentals("v17").value` devolve R$ 702,8 mi. A base principal vai até a referência 2026-03-31, então nenhuma regressão usa esse dado; `metadados_regressoras` traz 6 dessas células. A leitura do reapresentado está certa.

@@ -171,3 +171,19 @@ def test_the_same_value_from_another_date_or_document_is_a_difference(column):
     found = update._compare_batch(cells(["1"]), cells(["1"], **{column: "outro"}))
     assert found["origens"] == 1 and found["valores"] == 0
     assert update._compare_batch(cells(["1"]), cells(["1"]))["origens"] == 0
+
+
+class FailingDownloader(FakeDownloader):
+    def download_file(self, url, destination, force=False, is_zip=False, content_validator=None):
+        if "fca" in url:
+            return type("R", (), {"success": False, "error_message": "timeout"})()
+        return super().download_file(url, destination, force=force, is_zip=is_zip, content_validator=content_validator)
+
+
+def test_a_failed_download_leaves_no_vintage_and_can_be_repeated(tmp_path):
+    day = datetime.date(2026, 11, 16)
+    with pytest.raises(RuntimeError, match="timeout"):
+        download.snapshot(tmp_path, [2026], day, Config, FailingDownloader())
+    assert not (tmp_path / "data/raw/safras/20261116").exists()
+    assert sorted(download.snapshot(tmp_path, [2026], day, Config, FakeDownloader())["arquivos"])[0] == "cad/cad_cia_aberta.csv"
+    assert not (tmp_path / "data/raw/safras/20261116.parcial").exists()

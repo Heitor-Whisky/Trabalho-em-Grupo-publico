@@ -58,7 +58,7 @@ def update_arguments(parser):
 
 
 def source_arguments(parser):
-    parser.add_argument("fonte", choices=("nefin", "cdi", "cvm"), help="cvm: os ZIPs de DFP e ITR deste ano e do anterior, numa safra datada em data/raw/safras")
+    parser.add_argument("fonte", choices=("nefin", "cdi", "cvm"), help="cvm: os ZIPs de DFP e ITR deste ano e dos seis anteriores, o cadastro e o FCA, numa safra datada em data/raw/safras")
 
 
 def _check(args) -> None:

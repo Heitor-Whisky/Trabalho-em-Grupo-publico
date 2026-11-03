@@ -27,7 +27,7 @@ from marketdata.estimation.run import POPULATION_COLUMNS, execute
 from marketdata.fundamentals.derived import Indicator, IndicatorError, validate
 from marketdata.fundamentals.reader import Fundamentals
 from marketdata.fundamentals.release import QueryError, project_root
-from marketdata.utils.files import compute_file_sha256
+from marketdata.utils.files import compute_file_sha256, compute_text_sha256
 
 KEY = ["company_id", "reference_date"]
 ROW = ["company_id", "formation_date"]
@@ -37,6 +37,8 @@ PENDING = "PREENCHER"
 RAW = "bruto"
 SIGNAL = "signal_date"
 DEFAULT_ROBUSTNESS = ("limites_no_conjunto", "macrossetor_data")
+MARKET = "mercado"  # the reading rule of ESPECIFICACAO_V17.md: in the market set the robustness is the previous specification, which no default can name, so it is declared
+ROOT = "basico"  # the population of every set of the v17 configuration: complete_basico, plus a value in each regressor of the set outside basico
 RESULT_FILTER = {"amostra": "desde_2012", "winsorizacao": "1_99", "variante": "base", "dependente": "retorno"}
 TEMPLATE = """# Especificação do estudo {name}
 
@@ -120,9 +122,30 @@ def add_indicator(frame: pd.DataFrame, name: str, rows: pd.DataFrame) -> pd.Data
     return joined.assign(**{f"{name}_known_at_signal": known.fillna(False), f"{name}_mixed_scope": joined["mixed_scope"].eq(True), f"{name}_components_consistent": joined[name].notna()}).drop(columns=["known_from", "mixed_scope"])
 
 
+def _market_based(name: str, declaration: dict) -> bool:
+    """Whether a set is the market set or a new set built on it."""
+    seen = set()
+    while name in declaration["conjuntos"] and name not in seen:
+        seen.add(name)
+        name = declaration["conjuntos"][name]["base"]
+    return name == MARKET
+
+
 def _sets(declaration: dict, cfg: dict) -> tuple:
-    """The study's sets, and the sets of the configuration the family or the robustness uses."""
-    new = {name: [c for c in cfg["grid"]["sets"][s["base"]] if c not in s.get("menos", [])] + s["mais"] for name, s in declaration["conjuntos"].items()}
+    """The study's sets, and the sets of the configuration the family or the robustness uses. A ``base`` the configuration lacks, or a ``menos`` outside its base, is refused: a name with a
+    typo would leave the regressor in and say nothing."""
+    grid_sets = cfg["grid"]["sets"]
+    for name, s in declaration["conjuntos"].items():
+        if s["base"] not in grid_sets:
+            raise QueryError(f"{name}: base {s['base']} não é conjunto da configuração ({sorted(grid_sets)})")
+        missing = [c for c in s.get("menos", []) if c not in grid_sets[s["base"]]]
+        if missing:
+            raise QueryError(f"{name}: menos fora do conjunto {s['base']}: {missing}")
+    for h in declaration["familia"]:
+        if not h.get("robustez") and _market_based(h["conjunto"], declaration):
+            raise QueryError(f"{h.get('hipotese', h['conjunto'])}: no mercado, a regra de leitura pede a especificação anterior como robustez; declare robustez, por exemplo "
+                             '[{"variante": "base", "conjunto": "mercado_anterior", "variavel": "..."}]')
+    new = {name: [c for c in grid_sets[s["base"]] if c not in s.get("menos", [])] + s["mais"] for name, s in declaration["conjuntos"].items()}
     used = {h["conjunto"] for h in declaration["familia"]} | {r["conjunto"] for h in declaration["familia"] for r in h.get("robustez", [])}
     unknown = sorted(used - set(new) - set(cfg["grid"]["sets"]))
     if unknown:
@@ -174,9 +197,15 @@ def prepare(folder) -> dict:
         base, audited, population = (add_indicator(x, name, rows) for x in (base, audited, population))
         base[f"{name}_winsor"] = winsor_on_population(base, name, population, flags=name)
         summary[name] = {"linhas_com_valor": int(base[name].notna().sum()), "linhas_admissiveis": int(base[f"{name}_winsor"].notna().sum()), "desconhecidas_no_sinal": int((base[name].notna() & ~base[f"{name}_known_at_signal"]).sum())}
+    new_sets, _ = _sets(declaration, cfg)
+    root = cfg["grid"]["sets"].get(ROOT)
     for name, s in declaration["conjuntos"].items():
-        parent = complete_column(s["base"], cfg["grid"].get("complete_columns"))
-        base[complete_column(name)] = base[parent].astype(bool) & np.isfinite(base[s["mais"]]).all(axis=1)
+        if root is not None and complete_column(ROOT) in base.columns:  # the rule every set of the configuration follows, so a regressor taken out with menos gives its rows back
+            outside = [c for c in new_sets[name] if c not in root]
+            base[complete_column(name)] = base[complete_column(ROOT)].astype(bool) & np.isfinite(base[outside]).all(axis=1)
+        else:
+            parent = complete_column(s["base"], cfg["grid"].get("complete_columns"))
+            base[complete_column(name)] = base[parent].astype(bool) & np.isfinite(base[s["mais"]]).all(axis=1)
     target = folder / "base"
     target.mkdir(exist_ok=True)
     base.to_parquet(target / "base_principal.parquet", index=False)
@@ -198,6 +227,14 @@ def _check_register(folder: Path) -> None:
     for name, key in ((DECLARATION, "declaracao_sha256"), (SPECIFICATION, "especificacao_sha256")):
         if compute_file_sha256(folder / name) != register[key]:
             raise QueryError(f"{name} mudou depois de preparar: prepare de novo e diga isso no estudo")
+    manifest_path = folder / "resultado/manifest.json"
+    if not manifest_path.exists():
+        raise QueryError("resultado/ não tem manifesto: estime antes de ler")
+    manifest = json.loads(manifest_path.read_text("utf8"))
+    same = (compute_text_sha256(folder / CONFIG) == manifest["configuration_sha256"] and compute_file_sha256(folder / "base/base_principal.parquet") in manifest["base"].values()
+            and ("population_sha256" not in manifest or compute_file_sha256(folder / "base/observacoes_auditadas.parquet") == manifest["population_sha256"]))
+    if not same:
+        raise QueryError("estime de novo: resultado/ é de outra preparação")
 
 
 def _pick(grid: pd.DataFrame, sample: str, variant: str, dependent: str, conjunto: str, model: str, variable: str) -> pd.Series:

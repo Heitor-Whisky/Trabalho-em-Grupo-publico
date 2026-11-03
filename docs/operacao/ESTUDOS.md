@@ -23,13 +23,15 @@ Rode com `MKL_THREADING_LAYER=sequential`. `examples/estudo_accruals/` é um est
 | `release`, `base`, `configuracao` | O que fica fixado: release, pasta da base e configuração de estimação |
 | `amostra` | A amostra da configuração, normalmente `desde_2012` |
 | `indicadores` | Nome, `expressao`, `definicao` e `unidade`. A expressão segue as regras de [CONSULTA.md](CONSULTA.md) |
-| `conjuntos` | Cada novo conjunto parte de um `base`, com `mais` e, se preciso, `menos` |
-| `familia` | As hipóteses, com `conjunto`, `modelo`, `variavel` e, se quiser, `robustez` |
+| `conjuntos` | Cada novo conjunto parte de um `base` da configuração, com `mais` e, se preciso, `menos`. Um nome em `menos` que não está no `base` é recusado |
+| `familia` | As hipóteses, com `conjunto`, `modelo`, `variavel` e `robustez`. A robustez é obrigatória no mercado e nos conjuntos feitos a partir dele, porque a regra de leitura pede ali a especificação anterior, que só você pode nomear. Fora do mercado, sem `robustez`, valem os limites refeitos no conjunto e macrossetor × data |
 | `replicas` | Réplicas do bootstrap |
 
-`preparar` guarda o sha256 de `estudo.json` e `ESPECIFICACAO.md`, e `ler` recusa a leitura se algum deles mudar depois. Uma hipótese escrita depois de ver o resultado não passa por teste. Mudou de ideia: prepare de novo e diga isso no estudo.
+`preparar` guarda o sha256 de `estudo.json` e `ESPECIFICACAO.md`, e `ler` recusa a leitura se algum deles mudar depois. `ler` também recusa um `resultado/` que não veio da preparação atual: preparou de novo, estime de novo. Uma hipótese escrita depois de ver o resultado não passa por teste. Mudou de ideia: prepare de novo e diga isso no estudo.
 
 Atenção à colinearidade: um indicador que é combinação de regressoras do conjunto pede `menos`. Accruals é exatamente ROA menos FCO sobre ativo, então o exemplo tira o FCO.
+
+**Amostra de um conjunto:** é a mesma regra de todos os conjuntos da v17: as linhas completas do básico (`complete_basico`) com valor em cada regressora do conjunto que não está no básico. Por isso, uma regressora tirada com `menos` devolve as linhas que só faltavam nela, e as regressoras do básico continuam exigidas mesmo fora do conjunto, como `ln_assets` no mercado da v17. No exemplo de accruals, a amostra não muda: 11.519 linhas.
 
 ## Como o indicador entra
 

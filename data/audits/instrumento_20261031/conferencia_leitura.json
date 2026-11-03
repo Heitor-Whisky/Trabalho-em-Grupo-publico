@@ -5,7 +5,7 @@
  "diferencas": 0,
  "exemplos": [],
  "oraculo": {
-  "celulas_com_as_of": 402251,
+  "celulas_com_as_of": 411094,
   "datas": [
    "2011-05-12",
    "2011-05-22",
@@ -61,11 +61,13 @@
    "2025-02-09",
    "2025-05-14",
    "2026-03-31",
-   "2026-08-23"
+   "2026-08-23",
+   "2026-09-24"
   ],
   "variaveis": 24,
   "vazamentos": [],
-  "celulas_sem_data_no_oraculo": 0
+  "celulas_sem_data_no_oraculo": 0,
+  "demonstrativos_depois_da_ultima_data": 0
  },
  "controle_guarda_da_celula": {
   "datas_que_reprovaram": 51,
@@ -131,10 +133,25 @@
   }
  },
  "simbolos_contra_pregoes": {
-  "conferidos": 20069,
+  "conferidos": 20074,
   "fora_de_tickers_at": 0,
   "exemplos": [],
-  "aposentados_junto_do_sucessor": []
+  "aposentados_junto_do_sucessor": [],
+  "omissoes_conhecidas": {
+   "datas": 23,
+   "causas": [
+    "errata da v17: as janelas de símbolos não têm o ATMP3 da Atma, negociado em BDI 07 e 08 de 2020-03-24 a 2025-06-04 (PENDENCIAS_PROXIMA_VERSAO.md)",
+    "errata da v17: as janelas de símbolos não têm o CYRE4, a PN que a Cyrela negocia desde 2026-01-02 (PENDENCIAS_PROXIMA_VERSAO.md)"
+   ]
+  },
+  "fca_anos": [
+   "2020",
+   "2021",
+   "2023",
+   "2025",
+   "2026"
+  ]
  },
- "tudo_ok": true
+ "tudo_ok": true,
+ "release": "v17"
 }

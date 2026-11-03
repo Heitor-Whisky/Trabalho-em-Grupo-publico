@@ -69,9 +69,14 @@ def renew_cdi(root: Optional[Path] = None, today: Optional[date] = None, start_y
     return {"novo": True, "safra": str(target), "linhas": frame.height, "fim": str(frame["date"].max()) if "date" in frame.columns else None, "manifesto": sorted(manifest)[:4]}
 
 
+YEARS_BACK = 6
+
+
 def cvm_years(today: date) -> list:
-    """The archives a vintage downloads: this year and the last one. A DFP of the last year arrives until about April, and a refiling of it later still, so one year alone would miss them."""
-    return [today.year - 1, today.year]
+    """The archives a vintage downloads: this year and the six before it. CVM keeps a document in the archive of its reference year, not of the year it was filed, and filings arrive late:
+    of 20,660 documents up to 02/11/2026, 222 were filed two or more calendar years after the reference year, up to six (44 of them first filings). Seven years cover every lag seen, at about
+    40 MB a year. A filing older than that is not seen, and the receipt of a vintage says which years it covered."""
+    return list(range(today.year - YEARS_BACK, today.year + 1))
 
 
 def run(args) -> None:

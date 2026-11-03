@@ -17,11 +17,12 @@ def rename(c):
 
 
 def execute(b, cfg, sets, test_start, grid=None):
-    """``cfg``: samples, dependent, pairs, minimums, modes and, optional (v17), cw_date_mean. ``grid``: the configuration of the grid, for
+    """``cfg``: samples, dependent, pairs, minimums, modes and, optional, cw_date_mean (v17) and cw_so_aninhados (Clark-West between the sets only for a nested pair, NA otherwise). ``grid``: the configuration of the grid, for
     market_set, complete_columns, model_sets and known_date_column. Returns (table, by_year, predictions, summary)."""
     grid = grid or {}
     market, columns, model_sets = grid.get("market_set", "mercado"), grid.get("complete_columns"), grid.get("model_sets") or {}
     known, cw_date_mean = grid.get("known_date_column", KNOWN_DATE), cfg.get("cw_date_mean", False)
+    only_nested = cfg.get("cw_so_aninhados", False)  # off reproduces v17, whose ampliado_x_mercado pair is not nested (mercado has no ln_assets): see PENDENCIAS_PROXIMA_VERSAO.md
     common = complete_column(market, columns)
     largest = cfg["pairs"][-1][1]
     if largest != market:
@@ -46,7 +47,14 @@ def execute(b, cfg, sets, test_start, grid=None):
                         if p.empty:
                             continue
                         label = dict(amostra=amostra, dependente=yname, par=f"{small}_x_{large}", minimo_treino=minimum, aplicacao_minimo=mode)
-                        comp += comparison(p, label, cw_date_mean)
+                        rows = comparison(p, label, cw_date_mean)
+                        if only_nested:  # Clark-West between the two sets corrects the larger model's noise only when the smaller one is inside it; against the mean it stays valid
+                            nested_pair = set(all_regressors(sets[small], model_sets.get(small))) <= set(all_regressors(sets[large], model_sets.get(large)))
+                            for row in rows:
+                                row["aninhado"] = nested_pair
+                                if not nested_pair:
+                                    row["cw_estat"] = row["cw_p"] = float("nan")
+                        comp += rows
                         for year, g in p.groupby(p["formation_date"].dt.year):
                             by_year += [{k: v for k, v in r.items() if k in (*BY_YEAR, *label)} | {"ano": year} for r in comparison(g, label, cw_date_mean)]
                         preds.append(p.assign(**label))

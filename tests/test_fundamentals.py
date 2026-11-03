@@ -646,6 +646,11 @@ def family_folder(tmp_path, coef=1.0, p_bh=0.01, raw=1.0, p_raw=0.05, robust=1.0
     grid = [{**row, "variante": "base", "dependente": "bruto", "coef": raw, "p_duplo_t": p_raw}] + [{**row, "variante": v, "dependente": "retorno", "coef": robust, "p_duplo_t": 0.5} for v in study.DEFAULT_ROBUSTNESS]
     pd.DataFrame(grid).to_csv(folder / "resultado/grade/dentro_da_amostra.csv", index=False)
     pd.DataFrame([{"conjunto": "c", "modelo": "m", "variavel": "v", "coef": coef, "t_principal": 3, "p_principal_student": 0.01, "p_bh": p_bh, "p_holm": p_bh, "n": 10}]).to_csv(folder / "resultado/analises/tabela_principal.csv", index=False)
+    (folder / "base").mkdir()
+    pl.DataFrame({"x": [1]}).write_parquet(folder / "base/base_principal.parquet")
+    (folder / study.CONFIG).write_text("{}", encoding="utf8")
+    manifest = {"configuration_sha256": study.compute_text_sha256(folder / study.CONFIG), "base": {"qualquer/caminho": study.compute_file_sha256(folder / "base/base_principal.parquet")}}
+    (folder / "resultado/manifest.json").write_text(json.dumps(manifest), encoding="utf8")
     return folder
 
 
@@ -659,6 +664,25 @@ def test_a_declaration_changed_after_preparing_cannot_be_read(tmp_path):
     (folder / study.SPECIFICATION).write_text("hipótese trocada depois do resultado", encoding="utf8")
     with pytest.raises(QueryError, match="mudou depois"):
         study.read_family(folder)
+
+
+def test_a_result_of_another_preparation_cannot_be_read(tmp_path):
+    folder = family_folder(tmp_path)
+    pl.DataFrame({"x": [2]}).write_parquet(folder / "base/base_principal.parquet")
+    with pytest.raises(QueryError, match="estime de novo"):
+        study.read_family(folder)
+
+
+def test_a_menos_outside_its_base_and_a_market_hypothesis_without_robustness_are_refused():
+    cfg = {**STUDY_CFG, "grid": {**STUDY_CFG["grid"], "sets": {**STUDY_CFG["grid"]["sets"], "mercado": ["a_winsor", "m_winsor"]}}}
+    typo = {"amostra": "desde_2012", "conjuntos": {"novo": {"base": "ampliado", "menos": ["c"], "mais": ["x_winsor"]}}, "familia": [{"hipotese": "H1", "conjunto": "novo", "modelo": "m", "variavel": "x_winsor"}]}
+    with pytest.raises(QueryError, match="menos fora do conjunto"):
+        study.study_configuration(typo, cfg)
+    market = {"amostra": "desde_2012", "conjuntos": {"m2": {"base": "mercado", "mais": ["x_winsor"]}}, "familia": [{"hipotese": "H1", "conjunto": "m2", "modelo": "m", "variavel": "x_winsor"}]}
+    with pytest.raises(QueryError, match="especificação anterior"):
+        study.study_configuration(market, cfg)
+    market["familia"][0]["robustez"] = [{"variante": "base", "conjunto": "outro", "variavel": "a_winsor"}]
+    assert "m2" in study.study_configuration(market, cfg)["grid"]["sets"]
 
 
 def test_catalog_operands_are_accounting_cells_of_the_panel():

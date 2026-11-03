@@ -412,7 +412,10 @@ class Fundamentals:
         wanted = variable.removesuffix("_restated") if restated else variable
         columns = KEY + ["variable", "value", "status", "reasons", "formula", "calculation_route", "evidence_class", "observation_document", "component_documents", "knowledge_date", "hypotheses_json"]
         scan = pl.scan_parquet(self.release.path("lineage_restated" if restated else "lineage"))
-        present = [c for c in columns + (["calculation_json"] if full else []) if c in scan.collect_schema()]
+        schema = scan.collect_schema()
+        if full and "calculation_json" not in schema:
+            raise QueryError(f"o release {self.release.name} não guarda calculation_json: leia a pasta da rodada, refaça a rodada com as mesmas entradas ou use a v17")
+        present = [c for c in columns + (["calculation_json"] if full else []) if c in schema]
         rows = (scan.filter((pl.col("company_id") == company_id) & (pl.col("variable") == wanted)).select(present).with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10))
                 .filter(pl.col("reference_date") == reference).collect())
         return Result(rows, self.release.name)

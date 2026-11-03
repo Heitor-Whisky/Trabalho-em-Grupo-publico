@@ -613,6 +613,18 @@ def test_clark_west_key_reaches_the_paired_comparison(tmp_path):
     assert set(result["celulas_diferentes"]) == {"cw_estat", "cw_p", "cw_menor_vs_media_p", "cw_maior_vs_media_p"}
 
 
+def test_clark_west_between_sets_needs_the_smaller_inside_the_larger(tmp_path):
+    cfg = json.loads(_config(tmp_path).read_text("utf8"))
+    on = {**cfg["same_sample"], "cw_so_aninhados": True}
+    table = same_sample.execute(_panel(), on, SETS, "2014-03-31")[0]
+    assert table["aninhado"].all() and table["cw_p"].notna().all()
+    apart = {**SETS, "mercado": [c for c in SETS["mercado"] if c != "ln_assets"]}  # the v17 market set has no ln_assets, which ampliado has
+    assert "aninhado" not in same_sample.execute(_panel(), cfg["same_sample"], apart, "2014-03-31")[0]  # key off: the v17 table
+    table = same_sample.execute(_panel(), on, apart, "2014-03-31")[0]
+    pair = table[table["par"] == "ampliado_x_mercado"]
+    assert not pair["aninhado"].any() and pair["cw_p"].isna().all() and pair["dm_p"].notna().all() and pair["cw_menor_vs_media_p"].notna().all()
+
+
 # --- 11. wild bootstrap by company ---------------------------------------------------------------------------------------------------
 
 def test_cluster_bootstrap_by_date_is_the_existing_one():

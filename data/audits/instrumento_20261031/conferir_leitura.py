@@ -5,10 +5,12 @@ Executar da raiz: python data/audits/instrumento_20261031/conferir_leitura.py
 2. look-ahead, por ORÁCULO: para cada célula devolvida, a data de entrega dos documentos que a compõem, result_available_from e a herança do patrimônio, lidos da linhagem e de documents_v16, e a knowledge_date
    lida direto do painel. Nada usa known_from nem a tabela de conhecimento que a leitura usa, porque a versão anterior deste teste conferia o filtro contra ele mesmo. A regra é a mesma do gerador da tabela: o
    oráculo pega uma linha perdida ou um filtro errado, não um erro da regra. Célula sem data no oráculo é contada à parte, nunca aprovada em silêncio;
-3. controle negativo, um para cada guarda: com o filtro do demonstrativo desligado e com o da célula desligado, a conferência tem de reprovar. As datas cobrem todas as células conhecidas depois do
-   demonstrativo que uma data pode expor, e o controle da célula tem de ver cada uma delas;
+3. controle negativo, um para cada guarda: com o filtro do demonstrativo desligado e com o da célula desligado, a conferência tem de reprovar. As datas cobrem todas as células que o ORÁCULO diz
+   conhecidas depois do demonstrativo (não a tabela da leitura, que é o que se confere), e o controle da célula tem de ver cada uma delas. A última data de conhecimento do painel entra nas datas, e
+   nenhum demonstrativo pode ficar depois da última data testada: as linhas novas de um release vivo também são exercitadas;
 4. tickers contra pregões: todo símbolo de um só dono negociado na semana de cada fim de trimestre, e que seguiu negociando dali em diante, tem de estar em tickers_at, e um antecessor que parou não pode
-   aparecer ao lado do sucessor; 5. razões recalculadas contra colunas do painel, em 2023-12-31.
+   aparecer ao lado do sucessor. O dono vem das janelas da leitura e também do FCA (valores mobiliários por CNPJ), que não depende delas: um símbolo que as janelas nunca tiveram aparece. Datas fora
+   da janela confiável do universo não contam, e uma omissão conhecida da v17 sai à parte, com a causa; 5. razões recalculadas contra colunas do painel, em 2023-12-31.
 Outro release: --release <nome ou pasta com release.json> --saida <arquivo>; os documentos do oráculo são os do release, se ele os declara (um release vivo declara).
 Saída: conferencia_leitura.json. Falha com qualquer diferença, vazamento, célula sem data, símbolo negociado fora de tickers_at, razão diferente ou controle negativo que passe.
 """
@@ -34,6 +36,11 @@ KEY = ["company_id", "reference_date", "variable"]
 DOCUMENTS = "data/audits/v16_20261028/documents_v16.parquet"
 COTAHIST = "data/research/cotahist_vista_v11_20261004/anos/*.parquet"
 RIGHTS_BDI = ["10", "22"]
+FCA = Path("data/raw/cvm/fca")
+SHARES = ("Ações Ordinárias", "Ações Preferenciais", "Units")
+UNIVERSE = "data/research/round19/universo_v16.parquet"
+KNOWN_OMISSIONS = {("BR_CVM_019100", "ATMP3"): "errata da v17: as janelas de símbolos não têm o ATMP3 da Atma, negociado em BDI 07 e 08 de 2020-03-24 a 2025-06-04 (PENDENCIAS_PROXIMA_VERSAO.md)",
+                   ("BR_CVM_014460", "CYRE4"): "errata da v17: as janelas de símbolos não têm o CYRE4, a PN que a Cyrela negocia desde 2026-01-02 (PENDENCIAS_PROXIMA_VERSAO.md)"}
 EQUITY_CHILDREN = ["equity_controlling", "equity_noncontrolling_gate"]
 
 
@@ -82,23 +89,45 @@ class StatementGuardOff(Fundamentals):
         return super()._panel().with_columns(pl.lit("1900-01-01").alias("knowledge_date"))
 
 
+def fca_owners(f):
+    """Share symbols by company from the FCA the companies file with CVM, by CNPJ: a source the reader's windows do not come from. Every stored FCA year is read."""
+    import io
+    import zipfile
+
+    cnpj = pl.read_parquet(f.release.path("companies"), columns=["company_id", "cnpj"]).with_columns(pl.col("cnpj").cast(pl.String).str.replace_all(r"\D", "").alias("cnpj_digitos"))
+    frames = []
+    for path in sorted(FCA.glob("fca_cia_aberta_*.zip")):
+        year = path.stem.rsplit("_", 1)[-1]
+        with zipfile.ZipFile(path) as archive:
+            body = archive.read(f"fca_cia_aberta_valor_mobiliario_{year}.csv")
+        frames.append(pl.read_csv(io.BytesIO(body), separator=";", encoding="latin1", infer_schema_length=0).select("CNPJ_Companhia", "Valor_Mobiliario", "Codigo_Negociacao"))
+    rows = pl.concat(frames).filter(pl.col("Valor_Mobiliario").is_in(SHARES) & pl.col("Codigo_Negociacao").is_not_null() & ~pl.col("Codigo_Negociacao").str.ends_with("B"))
+    rows = rows.select(pl.col("CNPJ_Companhia").str.replace_all(r"\D", "").alias("cnpj_digitos"), pl.col("Codigo_Negociacao").str.strip_chars().alias("ticker")).unique()
+    return rows.join(cnpj.select("cnpj_digitos", "company_id"), on="cnpj_digitos").select("ticker", "company_id").unique(), sorted(p.stem[-4:] for p in FCA.glob("fca_cia_aberta_*.zip"))
+
+
 def traded_symbols_missing(f, quarters):
     """Symbols of one company traded in the week before a quarter-end and still trading on or after it that tickers_at does not list, read from COTAHIST and not from the reader's table. One that
-    stopped inside the week has left by the date. A symbol of two companies cannot be attributed."""
-    owners = f.instruments.intervals.group_by("ticker").agg(pl.col("company_id").n_unique().alias("donos"), pl.col("company_id").first()).filter(pl.col("donos") == 1)
+    stopped inside the week has left by the date. A symbol of two companies, by either source, cannot be attributed. Returns (checked, missing, known omissions, FCA years read)."""
+    fca, years = fca_owners(f)
+    both = pl.concat([f.instruments.intervals.select("ticker", "company_id"), fca]).unique()
+    owners = both.group_by("ticker").agg(pl.col("company_id").n_unique().alias("donos"), pl.col("company_id").first()).filter(pl.col("donos") == 1)
     company = dict(owners.select("ticker", "company_id").iter_rows())
+    windows = {r["company_id"]: (r["reliable_start"] or "0000", r["reliable_end"] or "9999") for r in pl.read_parquet(UNIVERSE, columns=["company_id", "reliable_start", "reliable_end"]).iter_rows(named=True)}
     sessions = pl.scan_parquet(COTAHIST).filter(pl.col("ticker").is_in(list(company)) & ~pl.col("bdi_code").is_in(RIGHTS_BDI)).select("ticker", pl.col("date").str.slice(0, 10)).unique().collect()
     final = dict(sessions.group_by("ticker").agg(pl.col("date").max()).iter_rows())
-    checked, missing = 0, []
+    checked, missing, known = 0, [], []
     for day in quarters:
         week = (date.fromisoformat(day) - timedelta(days=6)).isoformat()
         for symbol in sessions.filter((pl.col("date") >= week) & (pl.col("date") <= day))["ticker"].unique().to_list():
-            if final[symbol] < day:
+            owner = company[symbol]
+            start, end = windows.get(owner, ("0000", "9999"))
+            if final[symbol] < day or not start <= day <= end:
                 continue
             checked += 1
-            if symbol not in f.instruments.tickers_at(company[symbol], day):
-                missing.append((day, symbol, company[symbol]))
-    return checked, missing
+            if symbol not in f.instruments.tickers_at(owner, day):
+                (known if (owner, symbol) in KNOWN_OMISSIONS else missing).append((day, symbol, owner))
+    return checked, missing, known, years
 
 
 def retired_symbols_listed(f, quarters):
@@ -119,15 +148,16 @@ def retired_symbols_listed(f, quarters):
     return wrong
 
 
-def covering_dates(f):
-    """The fewest dates that expose every late cell of the oracle's variables, and how many there are. A cell is exposed from its statement's date until it becomes known or a newer statement replaces it.
-    Picking the last open day of the interval that closes first is the standard minimal cover."""
+def covering_dates(f, latest):
+    """The fewest dates that expose every late cell of the oracle, and those cells. A cell is late when the oracle's date is after its statement's, and exposed from the statement's date until it
+    becomes known or a newer statement replaces it. The cells come from the oracle, not from the reader's knowledge table, so a row that table lost still gets a date. Picking the last open day of the
+    interval that closes first is the standard minimal cover."""
     rows = pl.read_parquet(f.release.path("panel"), columns=["company_id", "reference_date", "knowledge_date"]).with_columns(pl.col("reference_date").str.slice(0, 10), pl.col("knowledge_date").str.slice(0, 10))
     newer = rows.sort("company_id", "reference_date", descending=[False, True]).with_columns(pl.col("knowledge_date").cum_min().shift(1).over("company_id").alias("replaced"))
-    late = f.knowledge.filter(pl.col("variable").is_in(ORACLE_VARIABLES)).join(newer, on=["company_id", "reference_date"])
+    late = latest.filter(pl.col("variable").is_in(ORACLE_VARIABLES)).join(newer, on=["company_id", "reference_date"]).filter(pl.col("oracle_date") > pl.col("knowledge_date"))
     spans, exposed = [], []
     for r in late.iter_rows(named=True):
-        end = min(d for d in (r["known_from"], r["replaced"]) if d)
+        end = min(d for d in (r["oracle_date"], r["replaced"]) if d)
         if r["knowledge_date"] < end:
             spans.append((date.fromisoformat(r["knowledge_date"]), date.fromisoformat(end) - timedelta(days=1)))
             exposed.append((r["company_id"], r["reference_date"], r["variable"]))
@@ -169,8 +199,10 @@ def main(argv=None):
         if not got.equals(want):
             bad.append(("serie", company))
     panel_dates, latest = oracle(f)
-    cover, exposed = covering_dates(f)
-    dates = sorted(set(DATES) | set(cover))
+    cover, exposed = covering_dates(f, latest)
+    newest = panel_dates["knowledge_date"].max()
+    dates = sorted(set(DATES) | set(cover) | {newest})
+    after_last = panel_dates.filter(pl.col("knowledge_date") > dates[-1]).height
     checked, leaked, undated, _ = leaks(f, panel_dates, latest, dates)
     _, cell_control, _, seen_cells = leaks(CellGuardOff(f.release), panel_dates, latest, dates)
     _, statement_control, _, _ = leaks(StatementGuardOff(f.release), panel_dates, latest, dates)
@@ -184,16 +216,18 @@ def main(argv=None):
                             "so_derivado": got.filter(pl.col(expression).is_not_null() & pl.col(name).is_null()).height, "so_painel": got.filter(pl.col(expression).is_null() & pl.col(name).is_not_null()).height}
     last = panel.filter(pl.col("reference_date") == "2026-06-30")["company_id"].to_list()
     with_ticker = sum(1 for c in last if f.instruments.ticker_at(c, "2026-06-30"))
-    symbols_checked, symbols_missing = traded_symbols_missing(f, quarters)
+    symbols_checked, symbols_missing, symbols_known, fca_years = traded_symbols_missing(f, quarters)
     retired = retired_symbols_listed(f, quarters)
     ratios_ok = all(r["iguais"] == r["linhas"] and not r["so_derivado"] and not r["so_painel"] for r in recomputed.values())
     result = {"datas": len(quarters), "colunas_numericas": len(numeric), "celulas_conferidas": cells, "diferencas": len(bad), "exemplos": bad[:10],
-              "oraculo": {"celulas_com_as_of": checked, "datas": dates, "variaveis": len(ORACLE_VARIABLES), "vazamentos": leaked, "celulas_sem_data_no_oraculo": undated},
+              "oraculo": {"celulas_com_as_of": checked, "datas": dates, "variaveis": len(ORACLE_VARIABLES), "vazamentos": leaked, "celulas_sem_data_no_oraculo": undated,
+                          "demonstrativos_depois_da_ultima_data": after_last},
               "controle_guarda_da_celula": {"datas_que_reprovaram": len(cell_control), "celulas": seen_late, "celulas_expostas": len(exposed), "expostas_nao_vistas": unseen[:10], "exemplo": cell_control[0] if cell_control else None},
               "controle_guarda_do_demonstrativo": {"datas_que_reprovaram": len(statement_control), "celulas": sum(x["celulas"] for x in statement_control)},
               "ticker_em_2026_06_30": {"com_ticker": with_ticker, "companhias": len(last)}, "derivados_contra_o_painel": recomputed,
-              "simbolos_contra_pregoes": {"conferidos": symbols_checked, "fora_de_tickers_at": len(symbols_missing), "exemplos": symbols_missing[:10], "aposentados_junto_do_sucessor": retired[:10]},
-              "tudo_ok": not bad and not leaked and not undated and not unseen and bool(statement_control) and not symbols_missing and not retired and ratios_ok}
+              "simbolos_contra_pregoes": {"conferidos": symbols_checked, "fora_de_tickers_at": len(symbols_missing), "exemplos": symbols_missing[:10], "aposentados_junto_do_sucessor": retired[:10],
+                                          "omissoes_conhecidas": {"datas": len(symbols_known), "causas": sorted({KNOWN_OMISSIONS[(o, s)] for _, s, o in symbols_known})}, "fca_anos": fca_years},
+              "tudo_ok": not bad and not leaked and not undated and not unseen and not after_last and bool(statement_control) and not symbols_missing and not retired and ratios_ok}
     result["release"] = f.release.name
     args.saida.write_text(json.dumps(result, ensure_ascii=False, indent=1, default=str), encoding="utf8")
     print(json.dumps(result, ensure_ascii=False, default=str))

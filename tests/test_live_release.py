@@ -131,6 +131,8 @@ def test_the_live_releases_follow_the_anchor_newest_first(tmp_path):
     (tmp_path / "data/live").mkdir(parents=True)
     (tmp_path / "data/live/catalogo_live.json").write_text(json.dumps({"latest": "20261216", "releases": {"20261116": {}, "20261216": {}}}), encoding="utf8")
     assert list_releases(tmp_path) == [ANCHOR, "20261216", "20261116"]
+    (tmp_path / "data/live/catalogo_live.json").write_text(json.dumps({"latest": "replay_dez", "releases": {"safra_nov": {}, "replay_dez": {}, "a_jan": {}}}), encoding="utf8")
+    assert list_releases(tmp_path) == [ANCHOR, "replay_dez", "a_jan", "safra_nov"]  # latest of the catalog first, then the order of registration, not the alphabet
 
 
 def test_a_moved_restated_cutoff_lets_change_only_the_restated_columns_of_the_companies_it_reaches():
@@ -149,9 +151,11 @@ def test_the_universe_rule_needs_an_exchange_share_traded_in_the_standard_lot_be
     trading = pl.DataFrame({"ticker": ["AAAA3", "DDDD3", "FFFF4"], "primeiro_pregao": ["2015-01-02", "2026-03-02", "2011-01-03"], "ultimo_pregao": ["2026-10-01"] * 3, "pregoes": [900, 100, 10]},
                            schema_overrides={"pregoes": pl.UInt32})
     ruled = companies.apply_rule(proposed, tickers, trading, 2026)
-    assert dict(zip(ruled["cd_cvm"], ruled["motivo"])) == {"1": None, "2": "sem ação em bolsa no FCA", "3": "sem pregão no lote padrão desde 2011", "4": "estreia em 2026",
+    assert dict(zip(ruled["cd_cvm"], ruled["motivo"])) == {"1": None, "2": "sem ação no FCA", "3": "sem pregão no lote padrão desde 2011", "4": "estreia em 2026",
                                                             "5": "emissor estrangeiro", "6": None}
     assert ruled.filter("atende_regra")["cd_cvm"].to_list() == ["1", "6"]
+    otc = companies.apply_rule(proposed.with_columns(pl.lit("BALCÃO ORGANIZADO").alias("mercado")), tickers, trading, 2026)
+    assert set(otc["motivo"].drop_nulls()) >= {"negociação só em balcão"} and not otc["atende_regra"].any()
 
 
 def test_exchange_tickers_come_from_shares_on_the_exchange_without_the_over_the_counter_suffix(tmp_path):
@@ -163,4 +167,24 @@ def test_exchange_tickers_come_from_shares_on_the_exchange_without_the_over_the_
             "22.222.222/0001-22;Ações Ordinárias;BBBB3B;Bolsa\n33.333.333/0001-33;Ações Preferenciais;CCCC4;Balcão Organizado\n").encode("latin1")
     with zipfile.ZipFile(tmp_path / "fca_cia_aberta_2026.zip", "w") as archive:
         archive.writestr("fca_cia_aberta_valor_mobiliario_2026.csv", body)
-    assert companies.exchange_tickers([tmp_path / "fca_cia_aberta_2026.zip"]).rows() == [("11111111000111", "AAAA3")]
+    assert companies.exchange_tickers([tmp_path / "fca_cia_aberta_2026.zip"]).rows() == [("11111111000111", "AAAA3"), ("33333333000133", "CCCC4")]  # the self-declared market is not read
+
+
+def test_a_vintage_covers_seven_years_of_archives():
+    import datetime as dt
+
+    from marketdata.live import sources
+
+    assert sources.cvm_years(dt.date(2026, 11, 16)) == list(range(2020, 2027))
+
+
+def test_the_rewrite_gate_reads_any_two_lineages(tmp_path):
+    from marketdata.live import update
+
+    old = pl.DataFrame({"company_id": ["A", "A"], "reference_date": ["2026-03-31", "2026-06-30"], "variable": ["x", "x"], "value": [1.0, 2.0], "result_available_from": [None, None]},
+                       schema_overrides={"result_available_from": pl.String})
+    old.write_parquet(tmp_path / "old.parquet")
+    pl.DataFrame({"filing_date": ["2026-08-10"]}).write_parquet(tmp_path / "docs.parquet")
+    old.with_columns(pl.when(pl.col("reference_date") == "2026-03-31").then(9.0).otherwise("value").alias("value")).write_parquet(tmp_path / "new.parquet")
+    gate = update.rewrite_gate(tmp_path / "old.parquet", str(tmp_path / "docs.parquet"), tmp_path / "new.parquet")
+    assert not gate["ok"] and gate["reescritas"] == 1 and gate["celulas_conferidas"] == 2

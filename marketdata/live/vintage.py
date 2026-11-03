@@ -91,13 +91,19 @@ def build(root: Path, vintage: Path, runs: dict, controls: Path, allowance: dict
     found = archives(vintage)
     known = pl.read_parquet(runs["pit"]["documents"])
     index = pl.concat([download.archive_index(path, kind, year) for kind, year, path in found])
-    detected = download.detect(index, known, known["cd_cvm"].unique().to_list())
+    targets = set(pl.read_parquet(root / ingest.SELECTION)["company_id"].to_list())
+    reference = ingest.load_reference(root, targets)
+    selected = sorted({x["codigo_cvm"] for x in ingest.bindings(reference)})
+    without_history = sorted(set(selected) - set(known["cd_cvm"].unique().to_list()))
+    if without_history:  # a company new to the selection: a vintage only brings recent archives, its history comes from a full preparation
+        raise RuntimeError(f"companhias da seleção sem nenhum documento na rodada anterior, faça a preparação completa: {without_history[:10]}")
+    detected = download.detect(index, known, selected)
     wanted = detected["novos"]["document_id"].cast(pl.String).unique().sort().to_list()
-    receipt = {"novos": len(wanted), "reversionados": detected["reversionados"].height, "sumidos": detected["sumidos"]["document_id"].to_list(), "linhas": {}, "trocas": {}}
+    receipt = {"novos": len(wanted), "reversionados": detected["reversionados"].height, "sumidos": detected["sumidos"]["document_id"].to_list(), "linhas": {}, "trocas": {},
+               "anos_cobertos": sorted({year for _, year, _ in found})}
     if not wanted:
         raise RuntimeError("a safra não traz documento novo das companhias selecionadas")
-    targets = set(pl.read_parquet(root / ingest.SELECTION)["company_id"].to_list())
-    frames = released(found, wanted, ingest.load_reference(root, targets))
+    frames = released(found, wanted, reference)
     arrived = {d for frame in frames.values() for d in frame["document_id"].cast(pl.String).unique().to_list()}
     receipt["sem_linhas"] = sorted(set(wanted) - arrived)
     folder = ingest.write_release_folder(work / "liberado", frames, root)

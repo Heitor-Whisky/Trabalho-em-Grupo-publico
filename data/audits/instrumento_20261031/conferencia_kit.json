@@ -24,10 +24,10 @@
  },
  "familia": {
   "hipoteses": 8,
-  "max_diferenca_coef": 5.551115123125783e-17,
-  "max_diferenca_t": 4.2321701698710967e-13,
-  "max_diferenca_p_bh": 9.186228167035182e-15,
-  "max_diferenca_coef_bruta": 2.7755575615628914e-16,
+  "max_diferenca_coef": 4.729550084903167e-14,
+  "max_diferenca_t": 1.3765433237722391e-11,
+  "max_diferenca_p_bh": 1.34408109642159e-13,
+  "max_diferenca_coef_bruta": 4.107825191113079e-14,
   "leituras_iguais": 8,
   "leituras_kit": {
    "H1": "resultado",

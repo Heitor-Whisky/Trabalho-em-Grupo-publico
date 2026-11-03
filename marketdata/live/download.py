@@ -5,6 +5,7 @@ record of a version CVM no longer publishes.
 """
 import io
 import json
+import shutil
 import zipfile
 from datetime import date
 from pathlib import Path
@@ -32,6 +33,9 @@ def snapshot(root: Path, years: Iterable[int], today: Optional[date] = None, con
     target = Path(root) / VINTAGES / f"{today:%Y%m%d}"
     if target.exists():
         raise FileExistsError(f"a safra já existe: {target}")
+    partial = target.with_name(target.name + ".parcial")  # renamed to the dated folder only when every file and the manifest are written
+    if partial.exists():
+        shutil.rmtree(partial)
     config = config or load_config()
     downloader = downloader or BaseDownloader(timeout=config.network.timeout, retries=config.network.retries, backoff_factor=config.network.backoff_factor, user_agent=config.network.user_agent)
     patterns = {"dfp": config.sources.cvm_dfp_pattern, "itr": config.sources.cvm_itr_pattern}
@@ -39,23 +43,24 @@ def snapshot(root: Path, years: Iterable[int], today: Optional[date] = None, con
     for kind in KINDS:
         for year in years:
             name = archive_name(kind, year)
-            result = downloader.download_file(patterns[kind].format(year=year), target / kind / name, force=True, is_zip=True, content_validator=package_validator(name))
+            result = downloader.download_file(patterns[kind].format(year=year), partial / kind / name, force=True, is_zip=True, content_validator=package_validator(name))
             if not result.success:
                 raise RuntimeError(f"{name}: {result.error_message}")
-            files[f"{kind}/{name}"] = compute_file_sha256(target / kind / name)
-    registry = target / "cad" / "cad_cia_aberta.csv"  # the registry of the same day: sector and registration of a company the universe does not know yet (live/companies.py)
+            files[f"{kind}/{name}"] = compute_file_sha256(partial / kind / name)
+    registry = partial / "cad" / "cad_cia_aberta.csv"  # the registry of the same day: sector and registration of a company the universe does not know yet (live/companies.py)
     result = downloader.download_file(config.sources.cvm_cad_url, registry, force=True)
     if not result.success:
         raise RuntimeError(f"cadastro: {result.error_message}")
     files["cad/cad_cia_aberta.csv"] = compute_file_sha256(registry)
     for year in years:  # the FCA: exchange tickers by CNPJ, for the inclusion rule of a proposed company
         name = f"fca_cia_aberta_{year}.zip"
-        result = downloader.download_file(config.sources.cvm_fca_pattern.format(year=year), target / "fca" / name, force=True, is_zip=True)
+        result = downloader.download_file(config.sources.cvm_fca_pattern.format(year=year), partial / "fca" / name, force=True, is_zip=True)
         if not result.success:
             raise RuntimeError(f"{name}: {result.error_message}")
-        files[f"fca/{name}"] = compute_file_sha256(target / "fca" / name)
+        files[f"fca/{name}"] = compute_file_sha256(partial / "fca" / name)
     manifest = {"baixada_em": today.isoformat(), "arquivos": files}
-    (target / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
+    (partial / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
+    partial.rename(target)
     return manifest | {"pasta": str(target)}
 
 
