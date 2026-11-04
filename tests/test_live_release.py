@@ -188,3 +188,15 @@ def test_the_rewrite_gate_reads_any_two_lineages(tmp_path):
     old.with_columns(pl.when(pl.col("reference_date") == "2026-03-31").then(9.0).otherwise("value").alias("value")).write_parquet(tmp_path / "new.parquet")
     gate = update.rewrite_gate(tmp_path / "old.parquet", str(tmp_path / "docs.parquet"), tmp_path / "new.parquet")
     assert not gate["ok"] and gate["reescritas"] == 1 and gate["celulas_conferidas"] == 2
+
+
+def test_a_new_company_comes_from_the_vintage_only_when_its_whole_history_is_in_it(tmp_path):
+    from marketdata.live import vintage
+
+    (tmp_path / "cad").mkdir()
+    (tmp_path / "cad/cad_cia_aberta.csv").write_text("CD_CVM;DT_REG;DT_INI_SIT\n27693;2024-11-05;2024-11-05\n1234;2019-05-02;2019-05-02\n", encoding="latin1")
+    seven = set(range(2020, 2027))
+    assert vintage.whole_history(tmp_path, tmp_path, seven, ["027693", "001234"]) == (["027693"], ["001234"])
+    assert vintage.whole_history(tmp_path, tmp_path, {2025, 2026}, ["027693"]) == ([], ["027693"])  # a two-year vintage misses the DFP 2023 of the registration
+    assert vintage.whole_history(tmp_path, tmp_path, seven - {2022}, ["027693"]) == ([], ["027693"])  # a year missing proves nothing
+    assert vintage.whole_history(tmp_path, tmp_path, seven, []) == ([], [])

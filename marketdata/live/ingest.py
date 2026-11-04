@@ -22,11 +22,13 @@ from marketdata.sources.cvm.parser_statements import FinancialStatementsParser
 from marketdata.utils.files import atomic_write_parquet
 
 POLICY_FILE = Path("data/research/round5/research_policy_v1.json")
-REFERENCE = Path("data/research/round19/companies_reference_v16.parquet")
-SELECTION = Path("data/research/round19/selecao_v16.parquet")
+REFERENCE = Path("data/research/round20/companies_reference_20261103.parquet")  # round19 (v16, v17) plus the Brisanet successor, rule D1 (round20/montar_universo_20261103.py)
+SELECTION = Path("data/research/round20/selecao_20261103.parquet")
 MANIFEST_MODEL = Path("data/research/round5/delivery_manifest.json")
 INCLUDED_MODEL = Path("data/research/round5/included_companies.parquet")
-SUPPLEMENTS = ["supplement_v11_2", "supplement_v12", "supplement_v16"]
+SUPPLEMENTS = ["supplement_v11_2", "supplement_v12", "supplement_v16", "supplement_20261103"]
+CURATED_OUT = {"125703": "BR_CVM_021148|DFP|2023-03-31|1|125703: ITR do 1T23 da Tenda reenviado como DFP, com os mesmos valores; retirado na v11 "
+                         "(data/audits/v11_20261004/preparar_v11.py, TENDA_DROP, verificação E06-b); o ITR 125713 fica"}
 MINORITY, MINORITY_LABEL = "2.03.09", "Participação dos Acionistas Não Controladores"
 DOCUMENT_COLUMNS = ["company_id", "cd_cvm", "cnpj", "document_type", "period_type", "reference_date", "filing_version", "document_key"]
 CONTROL_RULES = {"owners_total_without_nci": {"version": "owners-total-without-nci-v12-20261016"}, "equity_supported_by_subaccounts": {"version": "equity-supported-by-subaccounts-v15-20261024"},

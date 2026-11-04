@@ -18,8 +18,8 @@ import polars as pl
 
 from marketdata.live import download, vintage
 
-UNIVERSE = Path("data/research/round19/universo_v16.parquet")
-REFERENCE = Path("data/research/round19/companies_reference_v16.parquet")
+UNIVERSE = Path("data/research/round20/universo_20261103.parquet")
+REFERENCE = Path("data/research/round20/companies_reference_20261103.parquet")
 REGISTRY_FALLBACK = Path("data/raw/cvm/cad/cad_cia_aberta.csv")
 REGISTRY_IN_VINTAGE = Path("cad/cad_cia_aberta.csv")
 FCA_FALLBACK = Path("data/raw/cvm/fca")

@@ -1,6 +1,6 @@
 # Universo de companhias
 
-A seleção vigente é `data/research/round19/selecao_v16.parquet`, com 429 companhias, lida pela rodada contábil da v16: são as 428
+A seleção da atualização viva, desde 03/11/2026, é `data/research/round20/selecao_20261103.parquet`, com 430 companhias: as 429 da v16 e da v17 mais a sucessora da Brisanet (BR_CVM_027693), pela regra D1 (`data/research/round20/montar_universo_20261103.py`). A v17 continua lendo a anterior. A seleção da v16 e da v17 é `data/research/round19/selecao_v16.parquet`, com 429 companhias, lida pela rodada contábil da v16: são as 428
 da `data/research/round17/selecao_v12.parquet`, lida pelas rodadas da v14.1 à v15.1, mais a Rumo Logística (BR_CVM_023450), com o
 script `data/research/round19/montar_universo_v16.py`. O universo de onde ela sai, com a decisão de cada companhia, é `data/research/round17/universo_v12.parquet` (429 companhias:
 as 428 e a única que fica excluída). Ausência de um indicador, de um escopo ou de um retorno numa data **não** tira a companhia do
@@ -59,6 +59,8 @@ As antecessoras com documentos e ações próprios entram como companhias e cede
 | AES Tietê Energia | TIET3, TIET4, TIET11 | desde 2016 |
 | IMC Holdings | IMCH3 | até 30/03/2015 |
 | IMC Alimentação | MEAL3 | desde 31/03/2015 |
+| Brisanet Participações | BRIT3 | até 04/12/2024 |
+| Brisanet Serviços de Telecomunicações | BRST3 | desde 05/12/2024 (03/11/2026, round20) |
 
 Na contagem de formações anteriores da base didática (cenários de maturação e `prior_eligible_formations`), a sucessora conta as
 formações da antecessora (`maturity_predecessors`).

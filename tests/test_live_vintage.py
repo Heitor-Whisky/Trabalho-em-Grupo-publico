@@ -123,8 +123,9 @@ def earlier_for_vintage(tmp_path, monkeypatch, cutoff="2026-08-24"):
     policy = tmp_path / "politica.json"
     policy.write_text(json.dumps({"comparison_allowance": {"x": 1}}))
     accounts = str(earlier.work / "insumos/contas.parquet")
-    earlier.config("run_pit").write_text(json.dumps({"comparability_policy": str(policy), "output": str(earlier.work / "pit"), "stages": [{"accounts": accounts}]}))
-    earlier.config("run_restated").write_text(json.dumps({"comparability_policy": str(policy), "snapshot_cutoff": cutoff, "stages": [{"accounts": accounts}]}))
+    selection = str(tmp_path / "selecao_anterior.parquet")
+    earlier.config("run_pit").write_text(json.dumps({"comparability_policy": str(policy), "output": str(earlier.work / "pit"), "selection": selection, "stages": [{"accounts": accounts}]}))
+    earlier.config("run_restated").write_text(json.dumps({"comparability_policy": str(policy), "snapshot_cutoff": cutoff, "selection": selection, "stages": [{"accounts": accounts}]}))
     (earlier.configs / "basic_config_v17.json").write_text(json.dumps({"account_controls": str(tmp_path / "controles.parquet")}))
     folder = tmp_path / "safra"
     folder.mkdir()
@@ -151,6 +152,8 @@ def test_a_vintage_moves_the_cutoff_and_the_paths_and_leaves_the_earlier_run_alo
     assert json.loads((run.configs / "basic_config_v17.json").read_text("utf8"))["account_controls"] == str(run.work / "insumos/controles.parquet")
     assert seen["allowance"] == {"x": 1} and receipt["corte_reapresentado"] == "2026-11-20" and "trocas" not in receipt
     assert earlier.config("run_restated").read_text("utf8") == before and not (run.work / "trabalho").exists()
+    current = str((tmp_path / vintage.ingest.SELECTION).resolve())  # the selection all companies share goes to the run, so a new company enters
+    assert restated["selection"] == current and receipt["selecao"]["depois"] == current
 
 
 def test_a_vintage_older_than_the_cutoff_is_refused(tmp_path, monkeypatch):

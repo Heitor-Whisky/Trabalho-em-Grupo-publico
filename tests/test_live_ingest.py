@@ -199,3 +199,13 @@ def test_a_failed_download_leaves_no_vintage_and_can_be_repeated(tmp_path):
     assert not (tmp_path / "data/raw/safras/20261116").exists()
     assert sorted(download.snapshot(tmp_path, [2026], day, Config, FakeDownloader())["arquivos"])[0] == "cad/cad_cia_aberta.csv"
     assert not (tmp_path / "data/raw/safras/20261116.parcial").exists()
+
+
+def test_a_document_the_curation_removed_stays_out_of_every_vintage():
+    """preparar_v11.py removed the Tenda DFP 125703 (the 1Q23 ITR filed again as a DFP); a vintage that reaches 2023 finds it again in the index, and the list keeps it out."""
+    import re
+    from pathlib import Path
+
+    source = Path("data/audits/v11_20261004/preparar_v11.py").read_text("utf8")
+    dropped = re.search(r'TENDA_DROP = "([^"]+)"', source).group(1)
+    assert dropped.rsplit("|", 1)[-1] in ingest.CURATED_OUT and ingest.CURATED_OUT[dropped.rsplit("|", 1)[-1]].startswith(dropped)

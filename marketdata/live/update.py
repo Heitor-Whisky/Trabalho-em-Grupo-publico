@@ -131,6 +131,10 @@ def prepare_vintage(label: str, folder: Path, after: str, root: Optional[Path] =
     allowance = json.loads(Path(configs["pit"]["comparability_policy"]).read_text("utf8"))["comparison_allowance"]
     receipt = vintage.build(run.root, Path(folder), configs, _controls(earlier), allowance, inputs, run.work / "trabalho")
     table = {**receipt.pop("trocas"), str(earlier.work): str(run.work)}
+    selection, current = configs["pit"]["selection"], str((run.root / vintage.ingest.SELECTION).resolve())
+    if Path(selection).resolve() != Path(current):  # the selection the vintage was built for, which all companies share: a change in it is a shared change, so the run is whole
+        table[selection] = current
+        receipt["selecao"] = {"antes": selection, "depois": current}
     used = {}
     for path in sorted(earlier.configs.glob("*.json")):
         config = replace_paths(json.loads(path.read_text("utf8")), table, used)

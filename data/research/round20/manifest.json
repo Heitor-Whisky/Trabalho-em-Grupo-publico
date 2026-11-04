@@ -1,0 +1,39 @@
+{
+  "linhas": {
+    "selecao": 430,
+    "universo": 431,
+    "referencia": 492,
+    "janelas": 10
+  },
+  "nova": "BR_CVM_027693",
+  "linhas_da_v16_iguais": true,
+  "janelas": [
+    {
+      "company_id": "BR_CVM_026085",
+      "ticker": "BRIT3",
+      "isin": "BRBRITACNOR0",
+      "valid_from": "2021-07-29",
+      "valid_to": "2024-12-04"
+    },
+    {
+      "company_id": "BR_CVM_027693",
+      "ticker": "BRST3",
+      "isin": "BRBRSTACNOR9",
+      "valid_from": "2024-12-05",
+      "valid_to": null
+    }
+  ],
+  "saidas": {
+    "selecao_20261103.parquet": "68a2943c9d248679acfc477cfbbd9201d14fd0f4d379508437ef3db1a204ffe1",
+    "universo_20261103.parquet": "68af2f2452b3e48cc6dbdf28d0119b95ea5677ece24989717b9ff2debf4d3344",
+    "companies_reference_20261103.parquet": "6249fc858e15019f032448ef938d7a895ae714d58cd2b4f340dfef1faa21e9e5",
+    "janelas_ticker_20261103.csv": "8688074ff952924671827fbee1f32662077a64c6c47cfd8d5c5b2b5ccbd8d43a"
+  },
+  "insumos": {
+    "data/research/round19/selecao_v16.parquet": "24f9395379d966676db809a27043d8e6599745007a34cb6e904078ae53e47777",
+    "data/research/round19/universo_v16.parquet": "7f274b13e680af12c3b56baee69adee7b34dd7409a00a3a13820bec247eeeb7a",
+    "data/research/round19/companies_reference_v16.parquet": "a4a25a49ccfbab3ec258b701599eb05857cac55cd6e5d466a91aca359f439445",
+    "data/research/round19/janelas_ticker_v16.csv": "4ab919982d6b6ef367732284a04a9f1d70b5f98b4f6e5a9d517420c1f9a58db6",
+    "data/raw/cvm/cad/cad_cia_aberta.csv": "971df2fbbff21c21442c9a16cbc81f4036383c734301c3dc29f310105c1dde5b"
+  }
+}

@@ -12,6 +12,23 @@ from marketdata.live import download, ingest
 from marketdata.utils.files import atomic_write_parquet, compute_file_sha256
 
 CATALOG = Path("data/audits/v17_20261030/documentary_control_rules_v8.json")
+REGISTRATION_YEARS = 4  # a CVM registration brings the statements of at most the three fiscal years before it
+
+
+def whole_history(root: Path, vintage: Path, years: set, codes: list) -> tuple:
+    """Of the companies new to the selection, those whose whole history is inside the vintage, and the others. A company registered at the CVM at least REGISTRATION_YEARS after the first
+    year of a vintage with no year missing has every ITR and DFP in it, so its rows come from the vintage as any new document does, with no full preparation. The registry is the vintage's own,
+    or the stored one when the vintage has none."""
+    from marketdata.live import companies
+
+    if not codes:
+        return [], []
+    if set(range(min(years), max(years) + 1)) - set(years):
+        return [], sorted(codes)
+    path = Path(vintage) / companies.REGISTRY_IN_VINTAGE
+    registry = companies.registry(path if path.exists() else Path(root) / companies.REGISTRY_FALLBACK).filter(pl.col("cd_cvm").is_in(codes))
+    inside = sorted(registry.filter(pl.col("DT_REG") >= f"{min(years) + REGISTRATION_YEARS}-01-01")["cd_cvm"].to_list())
+    return inside, sorted(set(codes) - set(inside))
 
 
 def archives(vintage: Path) -> list:
@@ -94,13 +111,17 @@ def build(root: Path, vintage: Path, runs: dict, controls: Path, allowance: dict
     targets = set(pl.read_parquet(root / ingest.SELECTION)["company_id"].to_list())
     reference = ingest.load_reference(root, targets)
     selected = sorted({x["codigo_cvm"] for x in ingest.bindings(reference)})
-    without_history = sorted(set(selected) - set(known["cd_cvm"].unique().to_list()))
-    if without_history:  # a company new to the selection: a vintage only brings recent archives, its history comes from a full preparation
-        raise RuntimeError(f"companhias da seleção sem nenhum documento na rodada anterior, faça a preparação completa: {without_history[:10]}")
+    years = {year for _, year, _ in found}
+    whole, without_history = whole_history(root, vintage, years, sorted(set(selected) - set(known["cd_cvm"].unique().to_list())))
+    if without_history:  # a company new to the selection with history before the vintage: a vintage only brings recent archives, its history comes from a full preparation
+        raise RuntimeError(f"companhias da seleção sem nenhum documento na rodada anterior e com história antes da safra, faça a preparação completa: {without_history[:10]}")
     detected = download.detect(index, known, selected)
-    wanted = detected["novos"]["document_id"].cast(pl.String).unique().sort().to_list()
+    found_new = detected["novos"]["document_id"].cast(pl.String).unique().to_list()
+    curated_out = sorted(set(found_new) & set(ingest.CURATED_OUT))  # a document the curation removed stays removed: a vintage that reaches its year finds it again
+    wanted = sorted(set(found_new) - set(curated_out))
     receipt = {"novos": len(wanted), "reversionados": detected["reversionados"].height, "sumidos": detected["sumidos"]["document_id"].to_list(), "linhas": {}, "trocas": {},
-               "anos_cobertos": sorted({year for _, year, _ in found})}
+               "anos_cobertos": sorted(years), "companhias_novas_inteiras_na_safra": whole,
+               "retirados_pela_curadoria": {d: ingest.CURATED_OUT[d] for d in curated_out}}
     if not wanted:
         raise RuntimeError("a safra não traz documento novo das companhias selecionadas")
     frames = released(found, wanted, reference)
