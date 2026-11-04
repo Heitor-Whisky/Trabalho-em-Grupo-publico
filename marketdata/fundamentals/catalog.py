@@ -1,25 +1,37 @@
-"""The permanent catalog of indicators: ratios over panel columns, computed at query time. Names are unique against the panel, and a changed definition must raise the version (derived.register).
+"""The permanent catalog of indicators: ratios over panel columns, computed at query time. Names are unique against the panel, and a changed definition must raise the version: derived.register
+checks it in the process and derived.check_published against resources/catalogo_publicado.json at every import.
 
 Only what the panel can support. It has no gross profit, current assets and liabilities, inventories, receivables or financial expense, so current ratio, working capital and interest coverage are absent
 on purpose: a proxy would pass for the real indicator. A denominator that can be negative goes through pos(), because a ratio over a negative base means nothing.
 
-The approximate EBITDA is ebit_ttm + dda_dva_ttm. It equals ebitda_ttm on every company that has both, and covers 320 companies against 203 at 2024-12-31: ebitda_ttm stays null where the D&A coverage
-was not proven. Use ebitda_ttm when the strict scope matters.
+The approximate EBITDA is ebit_ttm + dda_dva_ttm, the D&A of the value-added statement. ebitda_ttm takes the D&A of the income statement, dda_income_ttm, and stays null where its coverage was not
+proven: the approximate one covers 320 companies against 203 at 2024-12-31. Where both exist they agree in 11,602 of 11,606 v17 rows; in the other 4 the two D&A differ, by R$ 1 mil in three (rounding)
+and by R$ 433 mil in BR_CVM_016306 at 2012-06-30. Use ebitda_ttm when the strict scope matters.
+
+The DuPont factors multiply to roe_total_ttm: tax burden over continuing operations, the effect of discontinued operations, interest burden, EBIT margin, asset turnover and equity
+multiplier. Version 1 of the tax burden took the total net income, which mixes in discontinued operations.
 
 Multiples need a market value, which the panel does not have: they live in reader.Fundamentals.multiples, at the formation dates of the base.
 """
-from marketdata.fundamentals.derived import Indicator, register
+from pathlib import Path
+
+from marketdata.fundamentals.derived import REGISTRY, Indicator, check_published, register
+
+PUBLISHED = Path(__file__).resolve().parents[1] / "resources/catalogo_publicado.json"
 
 EBITDA = "(ebit_ttm + dda_dva_ttm)"
 ENTRIES = {
     "Rentabilidade": [
         ("roe_owners_ttm", "net_income_owners_ttm / pos(equity_controlling_average)", "ROE dos controladores: lucro atribuível sobre PL médio dos controladores", "razão"),
         ("ebit_assets_ttm", "ebit_ttm / assets_average", "Retorno operacional: EBIT TTM sobre ativo médio", "razão"),
-        ("ebitda_approx_ttm", f"{EBITDA}", "EBITDA aproximado: EBIT TTM mais D&A da DVA. Igual a ebitda_ttm onde os dois existem, com cobertura maior", "R$"),
+        ("ebitda_approx_ttm", f"{EBITDA}", "EBITDA aproximado: EBIT TTM mais D&A da DVA, com cobertura maior que ebitda_ttm, que usa a D&A da DRE. Onde os dois existem, diferem só quando as duas D&A diferem", "R$"),
         ("ebitda_approx_margin", f"{EBITDA} / pos(revenue_ttm)", "Margem de EBITDA aproximado sobre receita", "razão"),
     ],
     "DuPont": [
-        ("dupont_tax_burden", "net_income_total_ttm / pos(profit_before_tax_ttm)", "Carga tributária: lucro líquido sobre lucro antes dos tributos", "razão"),
+        ("dupont_tax_burden", "(profit_before_tax_ttm + income_tax_ttm) / pos(profit_before_tax_ttm)", "Carga tributária: lucro das operações continuadas sobre o lucro antes dos tributos, igual a 1 menos a taxa efetiva. "
+         "Versão 2 (03/11/2026): a versão 1 dividia o lucro total, com as operações descontinuadas, e deixava de medir o tributo em 123 companhias da v17", "razão", 2),
+        ("dupont_discontinued_effect", "net_income_total_ttm / pos(profit_before_tax_ttm + income_tax_ttm)", "Efeito das operações descontinuadas: lucro líquido total sobre o lucro das operações continuadas. "
+         "Vale 1 sem descontinuadas; com a carga tributária, a carga financeira, a margem EBIT, o giro e o multiplicador do PL, decompõe roe_total_ttm", "razão"),
         ("dupont_interest_burden", "profit_before_tax_ttm / pos(ebit_ttm)", "Carga financeira: lucro antes dos tributos sobre EBIT", "razão"),
         ("equity_multiplier", "assets_average / pos(equity_total_average)", "Multiplicador do PL: ativo médio sobre PL médio. Com net_margin_ttm e asset_turnover_ttm, decompõe roe_total_ttm", "vezes"),
     ],
@@ -58,5 +70,6 @@ ENTRIES = {
 }
 
 for group, rows in ENTRIES.items():
-    for name, expression, definition, unit in rows:
-        register(Indicator(name, expression, definition, unit, group=group))
+    for name, expression, definition, unit, *version in rows:
+        register(Indicator(name, expression, definition, unit, version=version[0] if version else 1, group=group))
+check_published(REGISTRY, PUBLISHED)

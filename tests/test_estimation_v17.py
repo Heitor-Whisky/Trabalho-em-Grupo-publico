@@ -366,6 +366,27 @@ def test_the_variants_can_run_on_their_own_set_with_their_own_bm(tmp_path):
     assert summary["complete_mercado_reconstruido_difere"] == 0
 
 
+def test_same_rows_set_chooses_the_rows_of_the_same_rows_variant(tmp_path):
+    """v17 ran mesmas_linhas_mercado on the rows of variants_set; same_rows_set names the set, and without it the v17 rule stays."""
+    d = _panel()
+    d["complete_anterior"] = d.complete_mercado.copy()
+    d.loc[d.index[d.complete_mercado][:5], "complete_anterior"] = False
+    sets = {**SETS, "anterior": list(SETS["mercado"])}
+    keys = dict(sets=sets, complete_columns={"anterior": "complete_anterior"}, variants_set="anterior", variants={"mesmas_linhas_mercado": True})
+    n = {}
+    for name, extra in (("v17", {}), ("mercado", {"same_rows_set": "mercado"})):
+        g = _grid(tmp_path, **keys, **extra)
+        g.execute(d)
+        inside = pd.DataFrame(g.inside)
+        n[name] = inside[(inside.variante == "mesmas_linhas_mercado") & (inside.conjunto == "basico") & (inside.modelo == "mqo_efeito_data")].n.iloc[0]
+    assert n["mercado"] - n["v17"] == 5 and n["mercado"] == int(d.complete_mercado.sum())
+
+
+def test_the_market_check_stays_out_when_the_market_set_has_no_market_columns(tmp_path):
+    summary = _grid(tmp_path, market_set="ampliado").execute(_panel())
+    assert summary["complete_mercado_reconstruido_difere"] is None and summary["linhas_mercado"] == {}
+
+
 def test_bounds_redone_inside_the_set(tmp_path):
     d = _panel()
     d["complete_mercado"] &= d.x1 > d.x1.quantile(0.1)  # a selection that moves the quantiles of the set

@@ -1,12 +1,14 @@
 """Gabarito do catálogo de indicadores e dos múltiplos, por identidades que não dependem das fórmulas do catálogo.
 
 Executar da raiz: python data/audits/instrumento_20261031/conferir_catalogo.py
-1. EBITDA aproximado: igual a ebitda_ttm onde os dois existem;
-2. DuPont: net_margin_ttm × asset_turnover_ttm × equity_multiplier = roe_total_ttm;
+1. EBITDA aproximado: igual a ebitda_ttm onde os dois existem, nas cinco datas; e, em todas as linhas do painel, a diferença entre os dois é a diferença entre a D&A da DVA e a da DRE, contada à parte;
+2. DuPont: net_margin_ttm × asset_turnover_ttm × equity_multiplier = roe_total_ttm; e os seis fatores, carga tributária, efeito das descontinuadas, carga financeira, ebit_margin_ttm, giro e
+   multiplicador, também dão roe_total_ttm; a carga tributária é 1 − effective_tax_rate;
 3. dívida: net_debt_identified = dívida financeira − caixa elegível, então net_debt_assets + eligible_cash/ativo = debt_assets;
 4. caixa: fcf_margin = cfo_margin − capex_revenue; accruals_assets = roa_ttm − cfo_assets_ttm;
-5. crescimento: assets_yoy usa o saldo anterior conhecido no corte, que pode ser o comparativo reapresentado pela DFP nova, e não o publicado um ano antes. Confere-se contra essa coluna, e conta-se à parte
-   quantas companhias têm os dois saldos iguais;
+5. crescimento: assets_yoy usa o saldo anterior conhecido no corte, que pode ser o comparativo reapresentado pela DFP nova, e não o publicado um ano antes. Não há identidade independente da
+   fórmula: refazer assets / saldo anterior − 1 repete o catálogo. Conta-se quantas companhias têm o saldo anterior igual ao publicado um ano antes, e nelas assets_yoy é conferido contra o ativo
+   publicado na referência anterior, uma linha do painel que o catálogo não lê;
 6. múltiplos: 1/pvp = bm e ln(market_value) = ln_me da base; pl recalculado da coluna de lucro; EV/EBITDA contra valor de mercado e dívida lidos da base;
 7. recálculo à mão em 6 companhias, com números do painel.
 Outro release: --release <nome ou pasta com release.json> --saida <arquivo>. Um release sem base de formação (os vivos, até a renovação do mercado) não confere os múltiplos.
@@ -40,11 +42,13 @@ def gap(a, b):
 def identities(f):
     out = {}
     wanted = ["ebitda_approx_ttm", "ebitda_ttm", "net_margin_ttm", "asset_turnover_ttm", "equity_multiplier", "roe_total_ttm", "debt_assets", "net_debt_assets", "eligible_cash", "assets", "fcf_margin", "cfo_margin", "capex_revenue",
-              "accruals_assets", "roa_ttm", "cfo_assets_ttm", "revenue_ttm"]
+              "accruals_assets", "roa_ttm", "cfo_assets_ttm", "revenue_ttm", "dupont_tax_burden", "dupont_discontinued_effect", "dupont_interest_burden", "ebit_margin_ttm", "effective_tax_rate"]
     for day in DATES:
         c = f.cross_section(wanted, reference=day).data
         checks = {"ebitda": (c["ebitda_approx_ttm"], c["ebitda_ttm"]), "dupont": (c["net_margin_ttm"] * c["asset_turnover_ttm"] * c["equity_multiplier"], c["roe_total_ttm"]),
-                  "divida": (c["net_debt_assets"] + c["eligible_cash"] / c["assets"], c["debt_assets"]), "caixa": (c["cfo_margin"] - c["capex_revenue"], c["fcf_margin"]), "accruals": (c["accruals_assets"], c["roa_ttm"] - c["cfo_assets_ttm"])}
+                  "divida": (c["net_debt_assets"] + c["eligible_cash"] / c["assets"], c["debt_assets"]), "caixa": (c["cfo_margin"] - c["capex_revenue"], c["fcf_margin"]), "accruals": (c["accruals_assets"], c["roa_ttm"] - c["cfo_assets_ttm"]),
+                  "dupont_seis": (c["dupont_tax_burden"] * c["dupont_discontinued_effect"] * c["dupont_interest_burden"] * c["ebit_margin_ttm"] * c["asset_turnover_ttm"] * c["equity_multiplier"], c["roe_total_ttm"]),
+                  "carga_tributaria": (c["dupont_tax_burden"], 1 - c["effective_tax_rate"])}
         out[day] = {k: gap(*v) for k, v in checks.items()}
     return out
 
@@ -54,8 +58,19 @@ def growth(f):
     now = f.cross_section(["assets_yoy", "assets", "assets_prior_year_at_current_cutoff"], reference=day).data
     past = f.cross_section(["assets"], reference=before).data.select("company_id", pl.col("assets").alias("publicado"))
     joined = now.join(past, on="company_id").filter((pl.col("assets_prior_year_at_current_cutoff") > 0) & pl.col("publicado").is_not_null())
-    counted = {"comparativo_igual_ao_publicado": joined.filter(((pl.col("assets_prior_year_at_current_cutoff") / pl.col("publicado") - 1).abs()) < 1e-9).height, "companhias": joined.height}
-    return gap(joined["assets_yoy"], joined["assets"] / joined["assets_prior_year_at_current_cutoff"] - 1), counted
+    same = joined.filter(((pl.col("assets_prior_year_at_current_cutoff") / pl.col("publicado") - 1).abs()) < 1e-9)
+    counted = {"comparativo_igual_ao_publicado": same.height, "companhias": joined.height}
+    return gap(same["assets_yoy"], same["assets"] / same["publicado"] - 1), counted
+
+
+def ebitda_everywhere(f):
+    """Every panel row with both EBITDA: how many differ, and whether each difference is the gap between the two D&A, dda_dva_ttm against dda_income_ttm (ebitda_ttm = ebit_ttm + dda_income_ttm)."""
+    rows = f._panel().select("company_id", "reference_date", "ebit_ttm", "dda_dva_ttm", "dda_income_ttm", "ebitda_ttm").collect()
+    both = rows.filter(pl.all_horizontal(pl.col(c).is_not_null() for c in ("ebit_ttm", "dda_dva_ttm", "ebitda_ttm")))
+    diff = both.with_columns((pl.col("ebit_ttm") + pl.col("dda_dva_ttm") - pl.col("ebitda_ttm")).alias("d"), (pl.col("dda_dva_ttm") - pl.col("dda_income_ttm")).alias("dda"))
+    differ = diff.filter(pl.col("d").abs() > 0.5)  # values in reais, rounded to the thousand
+    unexplained = differ.filter((pl.col("d") - pl.col("dda")).abs().fill_null(float("inf")) > 0.5)
+    return {"linhas_com_os_dois": both.height, "diferem": differ.select("company_id", "reference_date", "d").to_dicts(), "sem_ser_pela_dda": unexplained.height}
 
 
 def multiples(f):
@@ -95,12 +110,13 @@ def main(argv=None):
         found = multiples(f)
     except ReleaseError:
         found = {}
-    result = {"release": f.release.name, "indicadores": len(f.indicators), "identidades": identities(f), "crescimento": yoy, "comparativo": restated, "multiplos": found, "a_mao": by_hand(f)}
+    result = {"release": f.release.name, "indicadores": len(f.indicators), "identidades": identities(f), "crescimento": yoy, "comparativo": restated, "ebitda_no_painel": ebitda_everywhere(f), "multiplos": found,
+              "a_mao": by_hand(f)}
     pairs = [v for d in result["identidades"].values() for v in d.values()] + [yoy] + [v for d in result["multiplos"].values() for k, v in d.items() if isinstance(v, tuple)]
     hand = all(x["ok"] for s in result["a_mao"].values() for x in s.values())
     result["pares_conferidos"] = sum(n for n, _ in pairs)
     result["maior_diferenca_relativa"] = max(d for _, d in pairs)
-    result["tudo_ok"] = result["maior_diferenca_relativa"] < TOLERANCE and hand
+    result["tudo_ok"] = result["maior_diferenca_relativa"] < TOLERANCE and hand and not result["ebitda_no_painel"]["sem_ser_pela_dda"]
     args.saida.write_text(json.dumps(result, ensure_ascii=False, indent=1, default=str), encoding="utf8")
     print(json.dumps({k: v for k, v in result.items() if k != "a_mao"}, ensure_ascii=False, default=str))
     print(json.dumps(result["a_mao"], ensure_ascii=False)[:900])

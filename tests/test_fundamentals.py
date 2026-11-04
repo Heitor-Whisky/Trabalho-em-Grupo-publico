@@ -390,7 +390,7 @@ def test_a_catalog_entry_with_the_name_of_a_column_stops_the_reader(f):
 
 def test_an_empty_market_cell_is_empty_not_unknown(f):
     row = f.value("B", "mean_daily_volume", reference="2023-03-31", as_of="2030-01-01")
-    assert (row.value, row.gap) == (None, "sem_valor_na_data") and row.document is not None
+    assert (row.value, row.gap, row.reference_date) == (None, "sem_valor_na_data", "2023-03-31")
     assert f.series("B", ["mean_daily_volume"], as_of="2030-01-01").data.height == f.series("B", ["mean_daily_volume"]).data.height
 
 
@@ -452,6 +452,17 @@ def test_a_live_release_without_a_required_file_is_refused(tmp_path):
 
 def test_a_single_basis_cell_cites_no_document(f):
     assert f.value("A", "revenue_ttm_yoy_single_basis", reference="2023-03-31").document is None
+
+
+def test_only_a_number_in_the_statement_cites_it(f):
+    """The statement is cited for its own cells; a market or forward-return column names its instrument instead, and the other classes cite nothing."""
+    accounting = f.value("A", "revenue_ttm", reference="2022-12-31")
+    assert accounting.document is not None and accounting.provider_symbol is None
+    for column in ("mean_daily_volume", "return_yahoo_adj_3m"):
+        v = f.value("A", column, reference="2022-12-31")
+        assert v.document is None and v.provider_symbol == "AAAA4.SA", column
+    for column in ("net_income_owners_icpc09_ttm", "revenue_ttm_yoy__prior_restatement_pct"):
+        assert f.value("A", column, reference="2022-12-31").document is None, column
 
 
 def test_the_guide_quotes_the_check_it_cites():
@@ -744,3 +755,55 @@ def test_comparing_results_separates_data_from_specification(tmp_path):
     assert table["variavel"].to_list() == ["x"] and table["passo_1"].item() == 0.5 and table["passo_2"].item() == 2.0
     with pytest.raises(QueryError, match="duas ou três"):
         study.compare_results(old)
+
+
+def test_comparing_results_refuses_a_filter_that_leaves_nothing(tmp_path):
+    old, new = (result_folder(tmp_path / n, {"x": c}) for n, c in (("a", 1.0), ("b", 2.0)))
+    for folder in (old, new):
+        grid = pd.read_csv(folder / "grade/dentro_da_amostra.csv").assign(amostra="completa")
+        grid.to_csv(folder / "grade/dentro_da_amostra.csv", index=False)
+    with pytest.raises(QueryError, match="completa"):
+        study.compare_results(old, new)
+    assert study.compare_results(old, new, sample="completa")["passo_1"].item() == 1.0
+    other = result_folder(tmp_path / "c", {"y": 3.0})
+    grid = pd.read_csv(other / "grade/dentro_da_amostra.csv").assign(amostra="completa")
+    grid.to_csv(other / "grade/dentro_da_amostra.csv", index=False)
+    with pytest.raises(QueryError, match="nenhum modelo em comum"):
+        study.compare_results(old, other, sample="completa")
+
+
+def test_a_flag_of_the_base_voids_the_study_indicator_as_in_the_base(f, tmp_path):
+    pl.read_parquet(f.release.path("panel")).with_columns(pl.lit([], dtype=pl.List(pl.String)).alias("variables_mixed_scope")).write_parquet(f.release.path("panel"))
+    audited = audited_rows(tmp_path)
+    pl.read_parquet(audited).with_columns(pl.Series("irregular", [False, True])).write_parquet(audited)
+    none = pl.DataFrame(schema={"company_id": pl.String, "reference_date": pl.String, "variable": pl.String})
+    rows = study.indicator_rows(f, Indicator("n", "revenue_ttm / assets"), audited, {}, none, {"assets": ["irregular"]})
+    assert rows["inconsistent"].to_list() == [False, True]
+    frame = rows.select(*study.ROW).with_columns(pl.col("formation_date").alias(study.SIGNAL)).to_pandas()
+    added = study.add_indicator(frame, "n", rows.to_pandas())
+    assert added["n_components_consistent"].to_list() == [True, False] and "inconsistent" not in added
+    with pytest.raises(IndicatorError, match="ausentes"):
+        study.indicator_rows(f, Indicator("n", "revenue_ttm / assets"), audited, {}, none, {"assets": ["nao_existe"]})
+
+
+def test_the_catalog_matches_its_publication_record(tmp_path):
+    from marketdata.fundamentals import catalog, derived
+
+    derived.check_published(REGISTRY_ENTRIES, catalog.PUBLISHED)
+    record = json.loads(catalog.PUBLISHED.read_text("utf8"))
+    path = tmp_path / "registro.json"
+    one = {"debt_assets": REGISTRY_ENTRIES["debt_assets"]}
+    path.write_text(json.dumps({"debt_assets": record["debt_assets"]}), encoding="utf8")
+    derived.check_published(one, path)
+    changed = Indicator("debt_assets", "gross_debt_with_leases / pos(assets)", "x", "razão")
+    with pytest.raises(IndicatorError, match="suba a versão"):
+        derived.check_published({"debt_assets": changed}, path)
+    raised = Indicator("debt_assets", "gross_debt_with_leases / pos(assets)", "x", "razão", version=2)
+    with pytest.raises(IndicatorError, match="registre a nova"):
+        derived.check_published({"debt_assets": raised}, path)
+    path.write_text(json.dumps({"debt_assets": record["debt_assets"] + [{"versao": 2, "expressao": raised.expression, "unidade": "razão"}]}), encoding="utf8")
+    derived.check_published({"debt_assets": raised}, path)
+    with pytest.raises(IndicatorError, match="fora do catálogo"):
+        derived.check_published({}, path)
+    with pytest.raises(IndicatorError, match="novo"):
+        derived.check_published({**one, "outro": Indicator("outro", "assets")}, tmp_path / "registro.json")

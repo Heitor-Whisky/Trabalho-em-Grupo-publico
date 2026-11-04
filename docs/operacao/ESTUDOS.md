@@ -41,6 +41,8 @@ Atenção à colinearidade: um indicador que é combinação de regressoras do c
 - **Escopo:** escopo misto vira nulo, fora os casos do catálogo de equivalência da base.
 - **Winsorização:** 1% e 99% por data, com os limites das linhas elegíveis da formação, pela mesma função da estimação (`winsor_on_population`).
 
+**Marcas da base:** um indicador novo recebe as marcas de inconsistência (`inconsistent_flags`) de toda regressora da base que usa um dos seus operandos. Um crescimento sobre `revenue_ytd_yoy_same_doc` perde as 2 linhas que a base anulou por comparar períodos irregulares, como a v17 fez em `revenue_growth_pct`. As checagens de unidade e de razão da base não se aplicam a uma fórmula nova; na v17, elas não anulam nenhuma linha.
+
 **Limitação:** uma correção que a base registrou em uma coluna derivada não alcança os operandos de uma fórmula nova. A base anulou `asset_turnover_ttm` em 3 linhas com receita TTM sem sentido, mas `revenue_ttm` segue nessas linhas. Antes de usar `revenue_ttm` em denominador ou em razão extrema, leia `correcoes_valor_v17.csv` da base.
 
 ## O que a estimação faz
@@ -59,7 +61,7 @@ Caso contrário, a saída diz `sensivel:` e as condições que falharam. A corre
 
 ## Comparar resultados
 
-`python -m marketdata estudo comparar antiga intermediaria nova` mostra o coeficiente do mesmo modelo em cada pasta e o passo entre elas. Com especificação antiga na base antiga, especificação antiga na base nova e especificação nova na base nova, o primeiro passo é o efeito dos dados, e o segundo, o da especificação. Só entram modelos presentes em todas as pastas.
+`python -m marketdata estudo comparar antiga intermediaria nova` mostra o coeficiente do mesmo modelo em cada pasta e o passo entre elas. Com especificação antiga na base antiga, especificação antiga na base nova e especificação nova na base nova, o primeiro passo é o efeito dos dados, e o segundo, o da especificação. Só entram modelos presentes em todas as pastas. A leitura é a da amostra desde 2012; outra amostra pede `--amostra completa`, por exemplo. Uma pasta sem linha da amostra, ou pastas sem modelo em comum, fazem o comando parar, em vez de mostrar uma tabela vazia.
 
 ## Fontes externas
 

@@ -27,8 +27,9 @@ Gerado por `scripts/gerar_conhecimento.py`. A cobertura é o número de companhi
 
 | Indicador | Fórmula | Definição | Unidade | Cobertura |
 |---|---|---|---|---|
+| `dupont_discontinued_effect` | `net_income_total_ttm / pos(profit_before_tax_ttm + income_tax_ttm)` | Efeito das operações descontinuadas: lucro líquido total sobre o lucro das operações continuadas. Vale 1 sem descontinuadas; com a carga tributária, a carga financeira, a margem EBIT, o giro e o multi | razão | 221 |
 | `dupont_interest_burden` | `profit_before_tax_ttm / pos(ebit_ttm)` | Carga financeira: lucro antes dos tributos sobre EBIT | razão | 256 |
-| `dupont_tax_burden` | `net_income_total_ttm / pos(profit_before_tax_ttm)` | Carga tributária: lucro líquido sobre lucro antes dos tributos | razão | 222 |
+| `dupont_tax_burden` | `(profit_before_tax_ttm + income_tax_ttm) / pos(profit_before_tax_ttm)` | Carga tributária: lucro das operações continuadas sobre o lucro antes dos tributos, igual a 1 menos a taxa efetiva. Versão 2 (03/11/2026): a versão 1 dividia o lucro total, com as operações descontinu | razão | 222 |
 | `equity_multiplier` | `assets_average / pos(equity_total_average)` | Multiplicador do PL: ativo médio sobre PL médio. Com net_margin_ttm e asset_turnover_ttm, decompõe roe_total_ttm | vezes | 274 |
 
 ## Estrutura
@@ -64,7 +65,7 @@ Gerado por `scripts/gerar_conhecimento.py`. A cobertura é o número de companhi
 |---|---|---|---|---|
 | `ebit_assets_ttm` | `ebit_ttm / assets_average` | Retorno operacional: EBIT TTM sobre ativo médio | razão | 319 |
 | `ebitda_approx_margin` | `(ebit_ttm + dda_dva_ttm) / pos(revenue_ttm)` | Margem de EBITDA aproximado sobre receita | razão | 312 |
-| `ebitda_approx_ttm` | `(ebit_ttm + dda_dva_ttm)` | EBITDA aproximado: EBIT TTM mais D&A da DVA. Igual a ebitda_ttm onde os dois existem, com cobertura maior | R$ | 320 |
+| `ebitda_approx_ttm` | `(ebit_ttm + dda_dva_ttm)` | EBITDA aproximado: EBIT TTM mais D&A da DVA, com cobertura maior que ebitda_ttm, que usa a D&A da DRE. Onde os dois existem, diferem só quando as duas D&A diferem | R$ | 320 |
 | `roe_owners_ttm` | `net_income_owners_ttm / pos(equity_controlling_average)` | ROE dos controladores: lucro atribuível sobre PL médio dos controladores | razão | 235 |
 
 ## Variáveis principais do painel

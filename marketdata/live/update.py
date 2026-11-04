@@ -305,13 +305,18 @@ def _compare_batch(old: pl.DataFrame, new: pl.DataFrame) -> dict:
 
 
 def compare(label: str, pilot: bool = False, root: Optional[Path] = None) -> dict:
-    """Final cells of the run against the v17 ones, cell by cell, in the companies of the run, by batches of companies: a comparison of the whole panel at once has reached 19 GB."""
+    """Final cells of the run against the v17 ones, cell by cell, by batches of companies: a comparison of the whole panel at once has reached 19 GB. The companies are those of both sides, so a
+    company the run lost counts its cells as without pair; a pilot compares only its own companies."""
     run = Run(label, Path(root or project_root()))
     report = {}
     for variant in VARIANTS:
         path = (run.work / "piloto" if pilot else run.work) / variant / "reintegrado/analytical_long.parquet"
-        companies = pl.scan_parquet(path).select("company_id").unique().collect()["company_id"].sort().to_list()
-        total = {"companhias": len(companies), "celulas_v17": 0, "celulas_rodada": 0, "sem_par": 0, "valores_diferentes": 0, "situacoes_diferentes": 0, "origens_diferentes": 0, "exemplos": []}
+        companies_of = lambda p: set(pl.scan_parquet(p).select("company_id").unique().collect()["company_id"].to_list())
+        ran = companies_of(path)
+        before = ran if pilot else companies_of(run.base / variant / "reintegrado/analytical_long.parquet")
+        companies = sorted(ran | before)
+        total = {"companhias": len(companies), "so_v17": sorted(before - ran), "so_rodada": sorted(ran - before), "celulas_v17": 0, "celulas_rodada": 0, "sem_par": 0, "valores_diferentes": 0,
+                 "situacoes_diferentes": 0, "origens_diferentes": 0, "exemplos": []}
         for start in range(0, len(companies), COMPARE_BATCH):
             part = companies[start:start + COMPARE_BATCH]
             batch = _compare_batch(_read_cells(run.base / variant / "reintegrado/analytical_long.parquet", part), _read_cells(path, part))
@@ -324,7 +329,7 @@ def compare(label: str, pilot: bool = False, root: Optional[Path] = None) -> dic
             total["exemplos"] = (total["exemplos"] + batch["exemplos"])[:6]
         report[variant] = total
         print(variant, json.dumps({k: v for k, v in total.items() if k != "exemplos"}), flush=True)
-    report["identicas"] = all(not (v["valores_diferentes"] or v["situacoes_diferentes"] or v["origens_diferentes"] or v["sem_par"]) for k, v in report.items() if k in VARIANTS)
+    report["identicas"] = all(not (v["valores_diferentes"] or v["situacoes_diferentes"] or v["origens_diferentes"] or v["sem_par"] or v["so_v17"] or v["so_rodada"]) for k, v in report.items() if k in VARIANTS)
     (run.work / ("comparacao_piloto_v17.json" if pilot else "comparacao_v17.json")).write_text(json.dumps(report, ensure_ascii=False, indent=1, default=str), encoding="utf8")
     return report
 

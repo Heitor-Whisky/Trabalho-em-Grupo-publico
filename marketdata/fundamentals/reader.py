@@ -196,7 +196,9 @@ class Fundamentals:
     def _known_from(self, long: pl.DataFrame) -> pl.DataFrame:
         """A cell's date, by class. Accounting cells and labels count from the statement or the cell's own later date; a label of a cell follows that cell. Market columns count from the selection;
         restated cells from their restatement. Every other class has no date here, and known_from stays empty instead of showing the statement's. A market row with no selection is empty, not
-        unknown, so it counts from the statement. Single-basis cells cite no document: a row holds either basis, so the first-reported document may not hold the number."""
+        unknown, so it counts from the statement. A document is cited only where the number is in it: the statement for accounting cells and labels, the restating documents for restated cells.
+        Single-basis cells cite none, since a row holds either basis; market, forward return, ICPC 09, comparison and diagnostic columns cite none either. Market and forward-return columns name
+        their instrument in provider_symbol: the base takes the return with the row's provider_symbol (estimation_preparation, source_provider_symbol)."""
         kind = pl.col("variable").replace_strict(self.classes, default="diagnostico", return_dtype=pl.String)
         out = long.with_columns((kind == "mercado").alias("@mercado"), (kind == "reapresentado").alias("@reap"), kind.is_in(sorted(NUMBERS_AT_A_DATE)).alias("@contabil"), (kind == "base_unica").alias("@unica"),
                                 pl.col("variable").str.replace("_restated$", "").alias("@base"), pl.col("variable").str.replace(LABEL_SUFFIX.pattern, "").alias("@celula"))
@@ -210,8 +212,8 @@ class Fundamentals:
             out = out.join(docs, on=KEY + ["@base"], how="left")
         return (out.with_columns(pl.when("@mercado").then(pl.coalesce(pl.col("@selecao").str.slice(0, 10), "knowledge_date")).when("@reap").then(pl.col("restated_available_from"))
                                  .when("@contabil").then(pl.coalesce("@late", "knowledge_date")).alias("known_from"),
-                                 pl.when("@reap").then(pl.col("@docs")).when("@unica").then(None).otherwise(pl.col("observation_document")).alias("observation_document"),
-                                 pl.when("@mercado").then(pl.col("@simbolo")).alias("provider_symbol"))
+                                 pl.when("@reap").then(pl.col("@docs")).when("@contabil").then(pl.col("observation_document")).alias("observation_document"),
+                                 pl.when(pl.col("@mercado") | (kind == "futuro")).then(pl.col("@simbolo")).alias("provider_symbol"))
                 .drop("@mercado", "@reap", "@contabil", "@unica", "@base", "@celula", "@late", "@docs", "@selecao", "@simbolo", "restated_available_from", strict=False))
 
     def _long(self, company_id: str, names: list, start: Optional[str], end: Optional[str]) -> pl.DataFrame:

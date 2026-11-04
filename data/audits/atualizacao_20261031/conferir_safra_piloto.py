@@ -4,6 +4,7 @@ Executar da raiz, depois de conferir_safra.py: python data/audits/atualizacao_20
 O conjunto de linhas de controle difere da v17 em cerca de 13 mil linhas sem efeito, e só o motor diz se elas mudam alguma célula.
 O piloto é a união das listas da v17 mais as companhias onde a diferença é maior: as dos cinco documentos recalculados inteiros na v17 e a BR_CVM_025461, com dois documentos sem controle.
 As companhias dos 10 documentos de pacotes do RAD ficam sem esses documentos, então a diferença nelas é esperada e sai em separado.
+A célula é valor, situação e origem: data de conhecimento, documento, versão, data do resultado e documentos componentes.
 Saída: conferencia_safra_piloto.json.
 """
 import json
@@ -55,9 +56,9 @@ def main():
         for company in companies:
             batch = update._compare_batch(update._read_cells(old, [company]), update._read_cells(new, [company]))
             total["celulas"] += batch["v17"]
-            different = batch["sem_par"] + batch["valores"] + batch["situacoes"]
+            different = batch["sem_par"] + batch["valores"] + batch["situacoes"] + batch["origens"]
             if different:
-                total["por_companhia"][company] = {k: batch[k] for k in ("v17", "rodada", "sem_par", "valores", "situacoes", "exemplos")}
+                total["por_companhia"][company] = {k: batch[k] for k in ("v17", "rodada", "sem_par", "valores", "situacoes", "origens", "exemplos")}
                 total["diferencas_sem_rad"] += 0 if company in rad else different
         report["variantes"][variant] = total
     report["tudo_ok"] = all(not v["diferencas_sem_rad"] for v in report["variantes"].values()) and all(v["celulas"] for v in report["variantes"].values())

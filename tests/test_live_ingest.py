@@ -166,6 +166,18 @@ def test_the_comparison_sees_a_changed_value_a_missing_cell_and_an_equal_null():
     assert update._compare_batch(cells(["1", "2"]), cells(["1"]))["sem_par"] == 1
 
 
+def test_a_company_the_run_lost_is_a_difference(tmp_path, monkeypatch):
+    monkeypatch.setattr(update, "ENGINE_ROOT", tmp_path)
+    monkeypatch.setattr(update, "BASE", "v17")
+    both = pl.concat([cells(["1"]), cells(["2"]).with_columns(pl.lit("B").alias("company_id"))])
+    for variant in update.VARIANTS:
+        for folder, frame in ((tmp_path / "v17", both), (tmp_path / "vivo_x", cells(["1"]))):
+            (folder / variant / "reintegrado").mkdir(parents=True, exist_ok=True)
+            frame.write_parquet(folder / variant / "reintegrado/analytical_long.parquet")
+    report = update.compare("x", root=tmp_path)
+    assert not report["identicas"] and report["pit"]["so_v17"] == ["B"] and report["pit"]["sem_par"] == 1
+
+
 @pytest.mark.parametrize("column", update.ORIGIN)
 def test_the_same_value_from_another_date_or_document_is_a_difference(column):
     found = update._compare_batch(cells(["1"]), cells(["1"], **{column: "outro"}))

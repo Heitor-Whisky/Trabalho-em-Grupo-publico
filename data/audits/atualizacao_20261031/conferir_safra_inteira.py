@@ -5,7 +5,9 @@ A safra lê só os ZIPs da CVM, que guardam a última versão de cada documento.
 A célula aqui é valor, situação e origem: data de conhecimento, documento, versão, data do resultado e documentos componentes.
 Aprovação:
 1. Toda diferença está numa companhia desses 10 documentos.
-2. Tirados os 10 documentos das candidatas da v17, as linhas das 10 companhias são iguais às da safra nos seis estágios. O motor recebe a mesma coisa, então não há outra causa.
+2. Tirados os 10 documentos das candidatas da v17, as linhas das 10 companhias são iguais às da safra nos seis estágios, em todas as colunas que os dois arquivos têm. O motor recebe a mesma
+   coisa, então não há outra causa. Até 03/11/2026 esta conferência comparava só 8 colunas (COMPARED_ROWS); conferencia_safra_inteira.json é dessa versão, e a rodada safra_inteira já foi
+   apagada, então a comparação com todas as colunas não foi refeita.
 Saída: conferencia_safra_inteira.json.
 """
 import json
@@ -21,7 +23,7 @@ V17 = ROOT / "data/audits/v17_20261030"
 LABEL = "safra_inteira"
 KEY = ["company_id", "reference_date", "variable"]
 STAGES = ("basic", "legacy", "current")
-COMPARED_ROWS = ["canonical_id", "company_id", "document_id", "account_code", "start_date", "end_date", "analytic_value", "quality_status"]
+ROW_KEY = "canonical_id"
 CAUSES = {
     "BR_CVM_024260": "Smart Fit, PIT. Na versão 1 (160180, 05/08/2026) a companhia repetiu no consolidado a receita individual do trimestre, R$ 702,8 mi, e a versão 2 (160235, 06/08/2026) corrigiu para R$ 2.177,1 mi. A v17 lê a versão 1; a safra só vê a 2.",
     "BR_CVM_021636": "Renova, reapresentado. A versão 1 (160648) é de 13/08/2026 e a versão 2 (161125), de 28/08/2026, depois do corte de 24/08/2026 que esta prova fixou para comparar com a v17. Sem a versão 1, o 2T26 fica fora do corte. Numa safra real, o corte é a data do download.",
@@ -53,9 +55,14 @@ def same_inputs(run, rad: pl.DataFrame) -> dict:
     for stage in STAGES:
         for suffix in ("", "_reapresentado"):
             name = f"{stage}_candidate_accounts_v17{suffix}.parquet"
-            frames = [pl.scan_parquet(folder / name).filter(pl.col("company_id").is_in(companies)).select(COMPARED_ROWS).with_columns(pl.col("analytic_value").cast(pl.String)).collect() for folder in (V17, run.work / "insumos")]
+            scans = [pl.scan_parquet(folder / name) for folder in (V17, run.work / "insumos")]
+            shared = [c for c in scans[0].collect_schema().names() if c in set(scans[1].collect_schema().names())]
+            frames = [s.filter(pl.col("company_id").is_in(companies)).select(shared).with_columns(pl.col(c).cast(pl.String) for c in shared if c != ROW_KEY).collect() for s in scans]
             before = frames[0].filter(~pl.col("document_id").is_in(removed))
-            report[name] = {"v17": frames[0].height, "v17_sem_rad": before.height, "safra": frames[1].height, "so_v17": before.join(frames[1], on=COMPARED_ROWS, how="anti", nulls_equal=True).height, "so_safra": frames[1].join(before, on=COMPARED_ROWS, how="anti", nulls_equal=True).height}
+            both = before.join(frames[1], on=ROW_KEY, suffix="@safra")
+            changed = {c: both.filter(~pl.col(c).eq_missing(pl.col(f"{c}@safra"))).height for c in shared if c != ROW_KEY}
+            report[name] = {"v17": frames[0].height, "v17_sem_rad": before.height, "safra": frames[1].height, "colunas": len(shared), "so_v17": before.join(frames[1], on=ROW_KEY, how="anti").height,
+                            "so_safra": frames[1].join(before, on=ROW_KEY, how="anti").height, "colunas_diferentes": {c: n for c, n in changed.items() if n}}
     return report
 
 
@@ -84,7 +91,7 @@ def main():
     report["receita_2t26_024260"] = scale_of_correction(rad)
     report["causas"] = CAUSES
     report["reescrita"] = json.loads((run.work / "gate_pit_no_rewrite.json").read_text("utf8"))
-    report["tudo_ok"] = not outside and report["reescrita"]["ok"] and all(not (v["so_v17"] or v["so_safra"]) for v in report["entradas_sem_os_10_documentos"].values())
+    report["tudo_ok"] = not outside and report["reescrita"]["ok"] and all(not (v["so_v17"] or v["so_safra"] or v["colunas_diferentes"]) for v in report["entradas_sem_os_10_documentos"].values())
     (O / "conferencia_safra_inteira.json").write_text(json.dumps(report, ensure_ascii=False, indent=1, default=str), encoding="utf8")
     print(json.dumps({k: v for k, v in report.items() if k not in ("comparacao", "documentos_rad")}, ensure_ascii=False, indent=1, default=str)[:6000], flush=True)
 

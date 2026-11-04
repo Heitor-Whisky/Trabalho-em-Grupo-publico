@@ -6,8 +6,10 @@ Rules that keep a derived value honest: it is known from the latest of its opera
 bases never mix: first reported, restated and single-basis (a per-row mixture of the two).
 """
 import ast
+import json
 import re
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Optional
 
 import polars as pl
@@ -121,7 +123,8 @@ REGISTRY: dict = {}
 
 
 def register(indicator: Indicator) -> Indicator:
-    """Adds to the catalog. A changed definition must raise the version: a published number never changes meaning silently."""
+    """Adds to the catalog. A changed definition must raise the version: a published number never changes meaning silently. Inside one process this check is enough; across processes,
+    check_published holds the catalog to its publication record."""
     if not NAME.match(indicator.name):
         raise IndicatorError(f"nome inválido: {indicator.name!r}")
     indicator.expr()
@@ -132,3 +135,29 @@ def register(indicator: Indicator) -> Indicator:
         raise IndicatorError(f"{indicator.name} já existe na versão {known.version}: suba a versão para mudar a definição")
     REGISTRY[indicator.name] = indicator
     return indicator
+
+
+def published_record(registry: dict) -> dict:
+    """What the publication record keeps of each indicator: the version, the expression and the unit, which make the number. The text of the definition may be corrected without a version."""
+    return {name: {"versao": i.version, "expressao": i.expression, "unidade": i.unit} for name, i in sorted(registry.items())}
+
+
+def check_published(registry: dict, path: Path) -> None:
+    """The catalog against its record (resources/catalogo_publicado.json, a list of versions by name). Every indicator must match the latest version recorded for its name: an expression changed
+    under the same version is refused, and a new version or a new name must be added to the record first, which is the act of publishing it. A name in the record and not in the catalog is refused
+    too: a published name does not disappear in silence."""
+    record = json.loads(Path(path).read_text("utf8"))
+    problems = []
+    for name, now in published_record(registry).items():
+        versions = record.get(name)
+        if not versions:
+            problems.append(f"{name}: novo, registre em {Path(path).name}")
+            continue
+        latest = versions[-1]
+        if now["versao"] == latest["versao"] and now != latest:
+            problems.append(f"{name}: a definição mudou na versão {now['versao']}; suba a versão e registre a nova")
+        elif now != latest:
+            problems.append(f"{name}: versão {now['versao']} difere da última registrada ({latest['versao']}); registre a nova em {Path(path).name}")
+    problems += [f"{name}: publicado e fora do catálogo" for name in sorted(set(record) - set(registry))]
+    if problems:
+        raise IndicatorError("catálogo diverge do registro publicado: " + "; ".join(problems))

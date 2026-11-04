@@ -81,23 +81,28 @@ def read_declaration(folder: Path) -> dict:
 
 
 def base_treatment(root: Path, source: Path) -> tuple:
-    """What the base did to its accounting cells, from its config_used.json: for each operand, the availability columns of the regressors built only from statements, and the catalog of mixed-scope
-    variables proven equal across scopes."""
+    """What the base did to its accounting cells, from its config_used.json: for each operand, the availability columns of the regressors built only from statements, the catalog of mixed-scope
+    variables proven equal across scopes, and the row flags that make a regressor inconsistent (features[].inconsistent_flags), by operand. A study indicator over an operand of such a regressor
+    gets the same flags: revenue_growth_period_irregular voids a growth over irregular periods in the base, and must void it in the study too."""
     used = json.loads((source / "config_used.json").read_text("utf8"))
     market = set(used.get("market_columns") or {})
-    available = {}
+    available, flags = {}, {}
     for feature in used["features"]:
         operands = {feature["source"], feature.get("denominator"), *feature.get("dependencies", [])} - {None}
         if not operands & market:
             for operand in operands:
                 available.setdefault(operand, []).append(feature["name"] + "_available_from")
+        for flag in feature.get("inconsistent_flags", []):
+            for operand in operands:
+                flags.setdefault(operand, set()).add(flag)
     equivalent = pl.read_csv(root / used["inputs"]["scope_equivalence"].removeprefix("../"), infer_schema_length=0).select(pl.col("company_id"), pl.col("reference_date").str.slice(0, 10), "variable").unique()
-    return available, equivalent
+    return available, equivalent, {k: sorted(v) for k, v in flags.items()}
 
 
-def indicator_rows(f: Fundamentals, indicator: Indicator, audited: Path, available: dict, equivalent: pl.DataFrame) -> pl.DataFrame:
+def indicator_rows(f: Fundamentals, indicator: Indicator, audited: Path, available: dict, equivalent: pl.DataFrame, flags: Optional[dict] = None) -> pl.DataFrame:
     """The indicator on each row of the base. Operands come from observacoes_auditadas, which holds the base's corrections (the panel keeps cfo_ttm before the three-level rule of v17), and from the panel
-    otherwise. Known from the latest of the statement, its cells and the base's availability of the operands. Only first-reported cells: the base has no restated regressor."""
+    otherwise. Known from the latest of the statement, its cells and the base's availability of the operands. Only first-reported cells: the base has no restated regressor. ``flags`` (operand -> flag
+    columns of observacoes_auditadas, from base_treatment): a row with one of them true is inconsistent, as in the base."""
     validate(indicator, f.schema, f.classes)
     operands = list(indicator.operands)
     other = [o for o in operands if f.classes.get(o) != "contabil"]
@@ -107,19 +112,29 @@ def indicator_rows(f: Fundamentals, indicator: Indicator, audited: Path, availab
     treated = [o for o in operands if o in schema]
     dates = sorted({c for o in operands for c in available.get(o, []) if c in schema})
     rows = pl.read_parquet(audited, columns=[*ROW, "reference_date", *treated, *dates]).with_columns(pl.col(c).cast(pl.String).str.slice(0, 10) for c in ("reference_date", *dates))
+    marks = sorted({flag for o in operands for flag in (flags or {}).get(o, [])})
+    missing = [m for m in marks if m not in schema]
+    if missing:
+        raise IndicatorError(f"{indicator.name}: marcas da base ausentes em observacoes_auditadas: {missing}")
+    if marks:
+        rows = rows.join(pl.read_parquet(audited, columns=[*ROW, *marks]), on=ROW, how="left", validate="1:1")
     panel = f._panel().select(*KEY, "knowledge_date", "variables_mixed_scope", *[o for o in operands if o not in treated]).collect()
     late = f.knowledge.filter(pl.col("variable").is_in(operands)).group_by(KEY).agg(pl.col("known_from").max().alias("@late"))
     mixed = (panel.select(*KEY, pl.col("variables_mixed_scope").alias("variable")).explode("variable").filter(pl.col("variable").is_in(operands)).join(equivalent, on=[*KEY, "variable"], how="anti")
              .select(KEY).unique().with_columns(pl.lit(True).alias("@misto")))
     joined = rows.join(panel, on=KEY, how="left").join(late, on=KEY, how="left").join(mixed, on=KEY, how="left")
-    return joined.select(*ROW, indicator.expr().alias("value"), pl.max_horizontal("knowledge_date", "@late", *dates).alias("known_from"), pl.col("@misto").fill_null(False).alias("mixed_scope"))
+    inconsistent = pl.any_horizontal(pl.col(m).eq(True) for m in marks).fill_null(False) if marks else pl.lit(False)
+    return joined.select(*ROW, indicator.expr().alias("value"), pl.max_horizontal("knowledge_date", "@late", *dates).alias("known_from"), pl.col("@misto").fill_null(False).alias("mixed_scope"),
+                         inconsistent.alias("inconsistent"))
 
 
 def add_indicator(frame: pd.DataFrame, name: str, rows: pd.DataFrame) -> pd.DataFrame:
-    """The indicator on the rows of ``frame``, with the flags core.winsor_on_population reads."""
+    """The indicator on the rows of ``frame``, with the flags core.winsor_on_population reads. A value is consistent unless a flag of the base marks the row (indicator_rows)."""
+    rows = rows if "inconsistent" in rows else rows.assign(inconsistent=False)
     joined = frame.merge(rows.rename(columns={"value": name}), on=ROW, how="left", validate="1:1")
     known = pd.to_datetime(joined["known_from"]) <= pd.to_datetime(joined[SIGNAL])
-    return joined.assign(**{f"{name}_known_at_signal": known.fillna(False), f"{name}_mixed_scope": joined["mixed_scope"].eq(True), f"{name}_components_consistent": joined[name].notna()}).drop(columns=["known_from", "mixed_scope"])
+    consistent = joined[name].notna() & ~joined["inconsistent"].eq(True)
+    return joined.assign(**{f"{name}_known_at_signal": known.fillna(False), f"{name}_mixed_scope": joined["mixed_scope"].eq(True), f"{name}_components_consistent": consistent}).drop(columns=["known_from", "mixed_scope", "inconsistent"])
 
 
 def _market_based(name: str, declaration: dict) -> bool:
@@ -188,15 +203,16 @@ def prepare(folder) -> dict:
     wanted = list(dict.fromkeys(POPULATION_COLUMNS + [config["grid"].get("equity_column", "equity_total"), "reference_date", SIGNAL]))
     audited = pd.read_parquet(source / "observacoes_auditadas.parquet", columns=wanted)
     population = audited[audited["formation_eligible"].fillna(False).astype(bool)].copy()
-    available, equivalent = base_treatment(root, source)
+    available, equivalent, flags = base_treatment(root, source)
     summary = {}
     for name, item in declaration["indicadores"].items():
         if name in base.columns:
             raise IndicatorError(f"{name} já é coluna da base")
-        rows = indicator_rows(f, Indicator(name, item["expressao"], item.get("definicao", ""), item.get("unidade", "")), source / "observacoes_auditadas.parquet", available, equivalent).to_pandas()
+        rows = indicator_rows(f, Indicator(name, item["expressao"], item.get("definicao", ""), item.get("unidade", "")), source / "observacoes_auditadas.parquet", available, equivalent, flags).to_pandas()
         base, audited, population = (add_indicator(x, name, rows) for x in (base, audited, population))
         base[f"{name}_winsor"] = winsor_on_population(base, name, population, flags=name)
-        summary[name] = {"linhas_com_valor": int(base[name].notna().sum()), "linhas_admissiveis": int(base[f"{name}_winsor"].notna().sum()), "desconhecidas_no_sinal": int((base[name].notna() & ~base[f"{name}_known_at_signal"]).sum())}
+        summary[name] = {"linhas_com_valor": int(base[name].notna().sum()), "linhas_admissiveis": int(base[f"{name}_winsor"].notna().sum()), "desconhecidas_no_sinal": int((base[name].notna() & ~base[f"{name}_known_at_signal"]).sum()),
+                         "inconsistentes": int((base[name].notna() & ~base[f"{name}_components_consistent"]).sum())}
     new_sets, _ = _sets(declaration, cfg)
     root = cfg["grid"]["sets"].get(ROOT)
     for name, s in declaration["conjuntos"].items():
@@ -279,22 +295,29 @@ def _grid(folder) -> pd.DataFrame:
     return pd.read_csv(found if found.exists() else folder / "resultado/grade/dentro_da_amostra.csv")
 
 
-def compare_results(*folders, keep: Optional[dict] = None) -> pd.DataFrame:
+def compare_results(*folders, keep: Optional[dict] = None, sample: Optional[str] = None) -> pd.DataFrame:
     """Coefficients of the same model in two or three result folders, oldest first, and the step between each. Old specification on the old base, old specification on the new base and new specification
     on the new base separate the effect of the data from the effect of the specification, the reading of decompor_v17.py. A result missing from one folder stays out: the comparison only reads the same
-    model on both sides."""
+    model on both sides. ``sample`` replaces the sample of the filter (desde_2012). A folder with no row left by the filter, or no model in common, is refused: an empty table would read as an answer."""
     if not 2 <= len(folders) <= 3:
         raise QueryError("comparar pede duas ou três pastas")
-    keep = RESULT_FILTER if keep is None else keep
+    keep = dict(RESULT_FILTER if keep is None else keep)
+    if sample:
+        keep["amostra"] = sample
     frames = []
     for position, folder in enumerate(folders):
-        grid = _grid(folder)
+        full = grid = _grid(folder)
         for key, value in keep.items():
             grid = grid[grid[key] == value]
+        if grid.empty:
+            found = {k: sorted(map(str, full[k].unique())) for k in keep if k in full}
+            raise QueryError(f"{folder}: nenhuma linha com {keep}; a pasta tem {found}. Escolha a amostra com --amostra")
         frames.append(grid[["conjunto", "modelo", "variavel", "coef", "n"]].rename(columns={"coef": f"coef_{position}", "n": f"n_{position}"}))
     out = frames[0]
     for frame in frames[1:]:
         out = out.merge(frame, on=["conjunto", "modelo", "variavel"], how="inner", validate="1:1")
+    if out.empty:
+        raise QueryError("nenhum modelo em comum entre as pastas (conjunto, modelo e variável)")
     for position in range(1, len(folders)):
         out[f"passo_{position}"] = out[f"coef_{position}"] - out[f"coef_{position - 1}"]
     return out.sort_values(["conjunto", "modelo", "variavel"]).reset_index(drop=True)
@@ -311,6 +334,6 @@ def run(args) -> None:
     elif args.acao == "estimar":
         print(f"{len(estimate(first)['outputs'])} arquivos em {Path(first) / 'resultado'}")
     else:
-        table = read_family(first) if args.acao == "ler" else compare_results(*args.alvo)
+        table = read_family(first) if args.acao == "ler" else compare_results(*args.alvo, sample=getattr(args, "amostra", None))
         with pd.option_context("display.width", 200, "display.max_columns", 30, "display.max_rows", None):
             print(table.round(4).to_string())

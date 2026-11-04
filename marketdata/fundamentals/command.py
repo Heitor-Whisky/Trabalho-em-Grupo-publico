@@ -43,6 +43,7 @@ def add_arguments(parser):
 def study_arguments(parser):
     parser.add_argument("acao", choices=("novo", "preparar", "estimar", "ler", "comparar"))
     parser.add_argument("alvo", nargs="+", help="nome do estudo, em novo; pasta do estudo, nas outras; em comparar, duas ou três pastas de resultado, da mais antiga à mais nova")
+    parser.add_argument("--amostra", help="em comparar, a amostra lida nas pastas; o padrão é desde_2012")
 
 
 def update_arguments(parser):

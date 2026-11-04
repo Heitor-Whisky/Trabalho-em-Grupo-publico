@@ -205,6 +205,7 @@ Cria, prepara, estima e lê um estudo sobre um release fixado, com indicadores n
 |---|---|---|---|
 | `<acao>` | sim |  | Opções: `novo`, `preparar`, `estimar`, `ler`, `comparar`. |
 | `<alvo>` | sim |  | nome do estudo, em novo; pasta do estudo, nas outras; em comparar, duas ou três pastas de resultado, da mais antiga à mais nova |
+| `--amostra` | não |  | em comparar, a amostra lida nas pastas; o padrão é desde_2012 |
 
 ### `fontes`
 

@@ -6,7 +6,8 @@ Grid (columns amostra, winsorizacao, variante, dependente, conjunto and, out of 
    sample; null for the full sample);
 2. w25: the base's _winsor_w25 copies in place of the _winsor columns, full sample;
 3. variants of the full sample (each optional in the configuration):
-   - mesmas_linhas_mercado: basico and ampliado on the complete_mercado rows;
+   - mesmas_linhas_mercado: basico and ampliado on the rows of the set of same_rows_set; without it, of variants_set, or else of market_set. v17 has variants_set = mercado_anterior, so its
+     mesmas_linhas_mercado ran on the 9,520 rows of the earlier specification, not on the 9,518 of mercado;
    - bm_com_pl_negativo: mercado with B/M = equity / market value also when equity <= 0, winsorized 1%/99% by date on the base rows;
    - convencao_ff3: mercado with ln_me and B/M of the capitalizacao_direitos_economicos rows taken from an earlier base (v12.2, the FF3
      convention), not winsorized again;
@@ -26,6 +27,7 @@ Optional keys of v17, all absent by default (the output is then that of v16.2):
 - limits_population = "formation_eligible": bm_com_pl_negativo, limiares and ln_bm take their bounds from the formation-eligible rows of the
   base's observacoes_auditadas.parquet, the rule of the preparation, in place of the base rows;
 - market_set: the set of the market variants and of the common sample of mesma_amostra (default mercado);
+- same_rows_set: the set whose rows mesmas_linhas_mercado uses (absent: the v17 rule above);
 - variants_set, variants_bm: the set and the B/M column of bm_com_pl_negativo, convencao_ff3 and limiares, when they are not market_set and bm_winsor. These variants read B/M in
   levels, with the equity of equity_column: under a market set in ln(B/M) they run on the earlier specification (v17);
 - complete_columns (set -> column): the rows of a set, when not complete_<set>;
@@ -107,7 +109,8 @@ class Grid:
         bm_col = cfg.get("variants_bm", "bm_winsor")
         market_rows = self.complete(market_set)
         market_columns = {"complete_ampliado", market_rows, "ln_me", bm_col, "mom_pct_winsor", "beta_capm_winsor"}
-        mismatch = (int((market_complete(b, bm_col) != b[market_rows].astype(bool)).sum()) if market_columns <= set(b.columns)
+        is_market = {"ln_me", bm_col} <= set(sets[market_set])  # a study with no market set names another set here, and its rows are no market rows
+        mismatch = (int((market_complete(b, bm_col) != b[market_rows].astype(bool)).sum()) if is_market and market_columns <= set(b.columns)
                     else None)  # the v12.3 check, only with the market columns of the base
         # 1. main grid
         for amostra, flag in cfg["samples"].items():
@@ -128,8 +131,8 @@ class Grid:
         if variants.get("mesmas_linhas_mercado"):
             for yname, y in dependent.items():
                 for sname in ["basico", "ampliado"]:
-                    self.run(b[b[market_rows].astype(bool)], y, sets[sname], lab("mesmas_linhas_mercado", yname, sname))
-        counts = {"base": int(b[market_rows].sum())}
+                    self.run(b[b[self.complete(cfg.get("same_rows_set") or market_set)].astype(bool)], y, sets[sname], lab("mesmas_linhas_mercado", yname, sname))
+        counts = {"base": int(b[market_rows].sum())} if is_market else {}
         v = v_complete = c = marked = None
         if variants.get("bm_com_pl_negativo"):
             bm_neg = lambda f: f[equity] / f["market_value"].where(f["market_value"] > 0)

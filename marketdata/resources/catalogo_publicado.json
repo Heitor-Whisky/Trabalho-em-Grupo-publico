@@ -1,0 +1,217 @@
+{
+ "accruals_assets": [
+  {
+   "versao": 1,
+   "expressao": "(net_income_total_ttm - cfo_ttm) / assets_average",
+   "unidade": "razão"
+  }
+ ],
+ "assets_yoy": [
+  {
+   "versao": 1,
+   "expressao": "assets / pos(assets_prior_year_at_current_cutoff) - 1",
+   "unidade": "razão"
+  }
+ ],
+ "capex_assets": [
+  {
+   "versao": 1,
+   "expressao": "capex_ttm / assets_average",
+   "unidade": "razão"
+  }
+ ],
+ "capex_revenue": [
+  {
+   "versao": 1,
+   "expressao": "capex_ttm / pos(revenue_ttm)",
+   "unidade": "razão"
+  }
+ ],
+ "cash_assets": [
+  {
+   "versao": 1,
+   "expressao": "cash / pos(assets)",
+   "unidade": "razão"
+  }
+ ],
+ "cash_conversion": [
+  {
+   "versao": 1,
+   "expressao": "cfo_ttm / pos(ebit_ttm + dda_dva_ttm)",
+   "unidade": "razão"
+  }
+ ],
+ "cash_short_debt": [
+  {
+   "versao": 1,
+   "expressao": "cash / pos(debt_short)",
+   "unidade": "vezes"
+  }
+ ],
+ "cfo_debt": [
+  {
+   "versao": 1,
+   "expressao": "cfo_ttm / pos(financial_debt_identified)",
+   "unidade": "razão"
+  }
+ ],
+ "cfo_margin": [
+  {
+   "versao": 1,
+   "expressao": "cfo_ttm / pos(revenue_ttm)",
+   "unidade": "razão"
+  }
+ ],
+ "dda_revenue": [
+  {
+   "versao": 1,
+   "expressao": "dda_dva_ttm / pos(revenue_ttm)",
+   "unidade": "razão"
+  }
+ ],
+ "debt_assets": [
+  {
+   "versao": 1,
+   "expressao": "financial_debt_identified / pos(assets)",
+   "unidade": "razão"
+  }
+ ],
+ "debt_equity": [
+  {
+   "versao": 1,
+   "expressao": "financial_debt_identified / pos(equity_total)",
+   "unidade": "razão"
+  }
+ ],
+ "dupont_discontinued_effect": [
+  {
+   "versao": 1,
+   "expressao": "net_income_total_ttm / pos(profit_before_tax_ttm + income_tax_ttm)",
+   "unidade": "razão"
+  }
+ ],
+ "dupont_interest_burden": [
+  {
+   "versao": 1,
+   "expressao": "profit_before_tax_ttm / pos(ebit_ttm)",
+   "unidade": "razão"
+  }
+ ],
+ "dupont_tax_burden": [
+  {
+   "versao": 1,
+   "expressao": "net_income_total_ttm / pos(profit_before_tax_ttm)",
+   "unidade": "razão"
+  },
+  {
+   "versao": 2,
+   "expressao": "(profit_before_tax_ttm + income_tax_ttm) / pos(profit_before_tax_ttm)",
+   "unidade": "razão"
+  }
+ ],
+ "ebit_assets_ttm": [
+  {
+   "versao": 1,
+   "expressao": "ebit_ttm / assets_average",
+   "unidade": "razão"
+  }
+ ],
+ "ebitda_approx_margin": [
+  {
+   "versao": 1,
+   "expressao": "(ebit_ttm + dda_dva_ttm) / pos(revenue_ttm)",
+   "unidade": "razão"
+  }
+ ],
+ "ebitda_approx_ttm": [
+  {
+   "versao": 1,
+   "expressao": "(ebit_ttm + dda_dva_ttm)",
+   "unidade": "R$"
+  }
+ ],
+ "effective_tax_rate": [
+  {
+   "versao": 1,
+   "expressao": "-income_tax_ttm / pos(profit_before_tax_ttm)",
+   "unidade": "razão"
+  }
+ ],
+ "equity_assets": [
+  {
+   "versao": 1,
+   "expressao": "equity_total / pos(assets)",
+   "unidade": "razão"
+  }
+ ],
+ "equity_multiplier": [
+  {
+   "versao": 1,
+   "expressao": "assets_average / pos(equity_total_average)",
+   "unidade": "vezes"
+  }
+ ],
+ "equity_yoy": [
+  {
+   "versao": 1,
+   "expressao": "equity_total / pos(equity_total_prior_year_at_current_cutoff) - 1",
+   "unidade": "razão"
+  }
+ ],
+ "fcf_assets": [
+  {
+   "versao": 1,
+   "expressao": "fcf_ttm / assets_average",
+   "unidade": "razão"
+  }
+ ],
+ "fcf_margin": [
+  {
+   "versao": 1,
+   "expressao": "fcf_ttm / pos(revenue_ttm)",
+   "unidade": "razão"
+  }
+ ],
+ "lease_assets": [
+  {
+   "versao": 1,
+   "expressao": "lease_liabilities_identified / pos(assets)",
+   "unidade": "razão"
+  }
+ ],
+ "net_debt_assets": [
+  {
+   "versao": 1,
+   "expressao": "net_debt_identified / pos(assets)",
+   "unidade": "razão"
+  }
+ ],
+ "net_debt_ebitda_approx": [
+  {
+   "versao": 1,
+   "expressao": "net_debt_identified / pos(ebit_ttm + dda_dva_ttm)",
+   "unidade": "vezes"
+  }
+ ],
+ "net_debt_equity": [
+  {
+   "versao": 1,
+   "expressao": "net_debt_identified / pos(equity_total)",
+   "unidade": "razão"
+  }
+ ],
+ "roe_owners_ttm": [
+  {
+   "versao": 1,
+   "expressao": "net_income_owners_ttm / pos(equity_controlling_average)",
+   "unidade": "razão"
+  }
+ ],
+ "short_debt_share": [
+  {
+   "versao": 1,
+   "expressao": "debt_short / pos(debt_short + debt_long)",
+   "unidade": "razão"
+  }
+ ]
+}

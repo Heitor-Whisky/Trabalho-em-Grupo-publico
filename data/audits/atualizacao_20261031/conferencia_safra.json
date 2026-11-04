@@ -45,6 +45,10 @@
     "depois": 1321757
    }
   },
+  "anos_cobertos": [
+   2025,
+   2026
+  ],
   "sem_linhas": [],
   "rotulo": "safra_prova",
   "a_partir": "corte_limpo",
@@ -125,9 +129,12 @@
   "colunas_diferentes": {},
   "identicas": false,
   "com_efeito": 5658,
+  "com_efeito_na_v17": 5682,
   "so_v17_dos_zips": 4122,
   "so_v17_com_efeito": 0,
-  "so_refeitas_com_efeito": 0
+  "so_v17_com_efeito_nos_pacotes_rad": 24,
+  "so_refeitas_com_efeito": 0,
+  "linha_do_tempo_contra_touched_divergentes": 0
  },
  "tudo_ok": true
 }

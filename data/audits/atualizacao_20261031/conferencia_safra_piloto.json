@@ -31,12 +31,50 @@
   "pit": {
    "celulas": 169812,
    "diferencas_sem_rad": 0,
-   "por_companhia": {}
+   "por_companhia": {
+    "BR_CVM_005258": {
+     "v17": 9858,
+     "rodada": 9858,
+     "sem_par": 0,
+     "valores": 0,
+     "situacoes": 0,
+     "origens": 159,
+     "exemplos": []
+    },
+    "BR_CVM_026069": {
+     "v17": 3816,
+     "rodada": 3816,
+     "sem_par": 0,
+     "valores": 0,
+     "situacoes": 0,
+     "origens": 159,
+     "exemplos": []
+    }
+   }
   },
   "restated": {
    "celulas": 183327,
    "diferencas_sem_rad": 0,
-   "por_companhia": {}
+   "por_companhia": {
+    "BR_CVM_005258": {
+     "v17": 10494,
+     "rodada": 10494,
+     "sem_par": 0,
+     "valores": 0,
+     "situacoes": 0,
+     "origens": 159,
+     "exemplos": []
+    },
+    "BR_CVM_026069": {
+     "v17": 3975,
+     "rodada": 3975,
+     "sem_par": 0,
+     "valores": 0,
+     "situacoes": 0,
+     "origens": 159,
+     "exemplos": []
+    }
+   }
   }
  },
  "tudo_ok": true
