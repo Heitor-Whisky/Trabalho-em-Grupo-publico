@@ -47,6 +47,13 @@ python -m marketdata atualizar publicar bloco7 --anterior v17                # d
   - a 027693 em `empresas_bloco7.parquet`;
   - as duas conferências aprovadas;
   - a fila de curadoria, que se lê com o pesquisador.
+- **Conferência pronta:** `python data/audits/bloco7_ensaio_20261104/conferir_ensaio.py --rotulo bloco7`, da raiz e com `PYTHONPATH=.`, confere tudo isso e a leitura sobre a pasta montada, e grava `conferencia_ensaio.json` ao lado do script.
+- **Memória:** feche navegadores e outros aplicativos pesados antes de rodar. No ensaio, com cerca de 7 GB ocupados por eles, o vigia interrompeu o reapresentado uma vez (piso de 4 GB), e a etapa recomeçou sozinha.
+- **Ensaio geral de 04/11/2026**, com a safra do dia (`data/raw/safras/20261104`): preparo em 9 minutos, rodada em 2h53 com uma retomada, e publicação montada em 4 minutos. Tudo aprovado em `data/audits/bloco7_ensaio_20261104/conferencia_ensaio.json`:
+  - **preparo:** só a 027693 nova, o 125703 retirado, e os 345 sumidos com versão mais nova na safra; o único reversionado, a DFP 2025 da 018309 (versão 2), está entre as com entrada nova;
+  - **publicação:** `pit_no_rewrite` com 0 em 3.057.411 células; 33 companhias com entrada nova e 6 pelo corte; 15 mudaram, nenhuma fora dessas e nenhuma mudança inesperada; 44 chaves novas, 11 delas da 027693; 19.273 linhas e 430 companhias; o `deliver` conta só a 027693 como nova;
+  - **leitura:** a Ficha da 027693 abre com nome, CNPJ, setor e 11 referências, sem ticker até o Bloco 8; `BRST3` sem data é ambíguo, e em 2025-06-30 responde a 026085;
+  - **fila de curadoria:** 44 itens, todos `linha_nova`, sem achado de detector.
 
 `comparar` confere a rodada contra a v17: valor, situação e origem da célula. Só dá igual quando as entradas são as da v17. `reescrita` é o gate `pit_no_rewrite`: uma célula antiga só pode mudar se o valor novo ficou disponível depois do corte anterior.
 
@@ -100,6 +107,7 @@ Nos 284 documentos da temporada do 2T26, os detectores dão 7 achados em 6 docum
 | Situação | Companhias que mudam | Tempo medido |
 |---|---|---|
 | Rodada completa | 429 | 2h38 sem interrupção, e 2h51 quando o vigia de memória fez retomar |
+| Rodada completa com seleção nova, ensaio de 04/11/2026 | 430 | 2h53, com uma retomada |
 | Incremental em temporada de ITR | 267 | 2h14 |
 | Incremental entre temporadas, corte parado | 11 | 26 min |
 | Safra real fora de temporada, corte movido | 32 | 1h51 |

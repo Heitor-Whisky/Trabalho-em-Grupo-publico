@@ -246,21 +246,25 @@ def _command(run: Run, kind: str, config: str, workers: int, log: Path, step: st
     return [python, "-m", "marketdata.live.incremental", str(run.root / LIMITED), str(earlier.work / step.split("_")[0]), str(run.work / "sem_mudanca.json"), kind, *limited]
 
 
+RUN_ENV = {"PYTHONIOENCODING": "utf-8", "MKL_THREADING_LAYER": "sequential", "MKL_CBWR": "COMPATIBLE", "PYTHONHASHSEED": "0", "PYTHONUTF8": "1"}
+
+
 def _environment() -> dict:
-    env = {**os.environ, "PYTHONIOENCODING": "utf-8", "MKL_THREADING_LAYER": "sequential", "MKL_CBWR": "COMPATIBLE", "PYTHONHASHSEED": "0", "PYTHONUTF8": "1"}
+    env = {**os.environ, **RUN_ENV}
     env.pop("PYTHONPATH", None)
     return env
 
 
 def launch(label: str, pilot: bool = False, root: Optional[Path] = None, after: Optional[str] = None) -> Path:
-    """rodar as a detached job. Returns the job folder, with log.txt and job.json."""
+    """rodar as a detached job. Returns the job folder, with log.txt and job.json. job.json records only RUN_ENV: the supervisor adds the rest of the environment when it starts the
+    command, so a key or token in an environment variable never goes to disk."""
     from marketdata.services import job_runner
 
     run = Run(label, Path(root or project_root()))
     if not run.work.exists():
         raise FileNotFoundError(f"a rodada não foi preparada: {run.work}")
     argv = [sys.executable, "-m", "marketdata", "atualizar", "rodar", label, *(["--piloto"] if pilot else []), *(["--a-partir", after] if after else [])]
-    job = job_runner.start(f"atualizar_{label}", argv, cwd=run.root, env=_environment(), root=run.work / "tarefas", min_free_gb=JOB_FREE_MEMORY_GB)
+    job = job_runner.start(f"atualizar_{label}", argv, cwd=run.root, env=RUN_ENV, root=run.work / "tarefas", min_free_gb=JOB_FREE_MEMORY_GB)
     (run.work / "job.txt").write_text(str(job), encoding="utf8")
     return job
 

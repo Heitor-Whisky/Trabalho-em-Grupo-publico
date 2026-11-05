@@ -150,6 +150,10 @@ def test_a_detached_run_needs_a_prepared_run_and_leaves_the_job_folder_written(t
     assert seen["argv"][1:] == ["-m", "marketdata", "atualizar", "rodar", "x", "--a-partir", "y"]
     assert seen["root"] == tmp_path / "vivo_x" / "tarefas" and seen["cwd"] == tmp_path
     assert seen["env"]["MKL_CBWR"] == "COMPATIBLE" and "PYTHONPATH" not in seen["env"]
+    monkeypatch.setenv("ALGUMA_API_KEY", "valor-de-teste")
+    (tmp_path / "vivo_z").mkdir()
+    update.launch("z", root=tmp_path)
+    assert seen["env"] == update.RUN_ENV  # job.json keeps only these: a key in the environment never goes to disk
     assert (tmp_path / "vivo_x" / "job.txt").read_text("utf8") == str(tmp_path / "job")
 
 
