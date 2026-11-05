@@ -172,3 +172,11 @@ def test_a_new_input_no_configuration_reads_stops_the_preparation(tmp_path, monk
     monkeypatch.setattr(vintage, "build", build)
     with pytest.raises(ValueError, match="nenhuma configuração"):
         update.prepare_vintage("b", folder, "a", tmp_path, minimum_gb=0)
+
+
+def test_a_new_selection_asks_for_the_free_disk_of_a_full_run(tmp_path, monkeypatch):
+    _, folder, _ = earlier_for_vintage(tmp_path, monkeypatch)  # the earlier run read another selection, so this run must be whole
+    monkeypatch.setattr(update.shutil, "disk_usage", lambda path: type("Usage", (), {"free": 40e9})())
+    with pytest.raises(RuntimeError, match=f"pede {update.MIN_FREE_GB} GB"):
+        update.prepare_vintage("b", folder, "a", tmp_path)
+    assert not update.Run("b", tmp_path).work.exists()

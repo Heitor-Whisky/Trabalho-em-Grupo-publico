@@ -21,6 +21,33 @@ python -m marketdata atualizar rodar <rotulo> --destacado
 python -m marketdata atualizar comparar <rotulo>
 ```
 
+### Primeira atualização com seleção nova (Bloco 7)
+
+A seleção de `data/research/round20` traz a sucessora da Brisanet (027693), e a última rodada já foi apagada. Por isso a primeira atualização real parte de uma base preparada com as entradas da v17 e roda inteira:
+
+```bash
+python -m marketdata fontes cvm                                              # safra de sete anos, depois do prazo do ITR
+python -m marketdata atualizar preparar base_v17                             # entradas da v17, em minutos; não roda
+python -m marketdata atualizar preparar bloco7 --safra <pasta da safra> --a-partir base_v17
+python -m marketdata atualizar rodar bloco7 --destacado                      # sem --a-partir: a seleção mudou
+python -m marketdata atualizar publicar bloco7 --anterior v17 --so-montar
+python -m marketdata atualizar publicar bloco7 --anterior v17                # depois de ler a fila de curadoria
+```
+
+- **Seleção nova:** é uma mudança compartilhada por todas as companhias. Então `rodar --a-partir` recusa, e o preparo já exige os 52 GB livres da rodada completa. A rodada leva cerca de 2h40, sem testes durante ela.
+- **Sem `reescrita`:** a base não tem rodada para comparar. A publicação roda `pit_no_rewrite` contra a própria v17.
+- **Antes de rodar, leia o `preparo.json`:**
+  - `companhias_novas_inteiras_na_safra` deve ser só `["027693"]`;
+  - `retirados_pela_curadoria` deve conter o 125703 da Tenda;
+  - `sumidos` deve ter só versões substituídas ou documentos dos pacotes do RAD, porque a CVM guarda só a versão sobrevivente;
+  - a companhia de cada documento reversionado deve aparecer entre as com entrada nova na publicação.
+- **Depois do `--so-montar`:** confira, no recibo e na pasta montada,
+  - `pit_no_rewrite` com 0 reescritas;
+  - mudanças só nas companhias com entrada nova e, nas vistas só pelo corte, só no reapresentado;
+  - a 027693 em `empresas_bloco7.parquet`;
+  - as duas conferências aprovadas;
+  - a fila de curadoria, que se lê com o pesquisador.
+
 `comparar` confere a rodada contra a v17: valor, situação e origem da célula. Só dá igual quando as entradas são as da v17. `reescrita` é o gate `pit_no_rewrite`: uma célula antiga só pode mudar se o valor novo ficou disponível depois do corte anterior.
 
 O incremental para com erro quando algo compartilhado por todas as companhias muda, como regra, configuração ou código do motor. Aí o certo é a rodada completa, sem `--a-partir`.
@@ -50,6 +77,8 @@ Na interface, as páginas Ficha e Triagem têm um seletor de release que começa
 `atualizar publicar` grava `companhias_propostas.csv` no release. Ele lista quem entregou documento na safra sem estar coberto por decisão anterior, ou seja, nem no universo nem na aba de referência, que guarda o motivo de cada exclusão. Entram só as companhias com registro de ações ativo (Categoria A) e fora dos setores financeiros do cadastro da CVM. Nenhuma das 429 companhias do universo está nesses setores. As negociadas em bolsa vêm primeiro. O cadastro é baixado com a safra (`python -m marketdata fontes cvm`).
 
 A lista só propõe. Sobre ela vale a regra de inclusão do universo, escolhida pelo pesquisador em 02/11/2026 e igual para todas as companhias ([UNIVERSO.md](../pesquisa/UNIVERSO.md)). A companhia precisa ser emissora brasileira, não ter negociação só em balcão no cadastro, ter ação ON, PN ou Unit no FCA que ela mesma entrega à CVM, com o ticker vindo pelo CNPJ e não pelo nome, ter pelo menos um pregão no lote padrão (BDI 02) desde 2011 e não ter estreado no ano da safra. O campo de mercado do FCA não é lido, porque é declarado pela companhia: a negociação vem do COTAHIST. Não há histórico mínimo: o universo o abandonou porque contar anos no período inteiro olhava para o futuro. As colunas `atende_regra` e `motivo` dizem quem passa e, para quem não passa, a primeira regra que falhou. Uma companhia que passa entra na seleção, que todas as companhias compartilham, e a rodada seguinte é completa. Uma safra só traz os arquivos dos últimos sete anos, então a preparação por safra só aceita uma companhia nova quando a história dela cabe inteira na safra: registro na CVM pelo menos quatro anos depois do primeiro ano da safra, que não pode ter ano faltando, porque o registro traz no máximo as demonstrações dos três exercícios anteriores. Fora disso, a preparação por safra recusa a companhia e pede a preparação completa. A troca de seleção vai às configurações da rodada, e o recibo do preparo registra a seleção de antes e a de depois. Na safra de 02/11/2026, uma das 108 passou: a sucessora da Brisanet (027693), que negocia BRST3 desde 2024-12-05, depois da reorganização. Pela decisão do pesquisador, ela entra pela regra D1: companhia nova a partir da estreia, sem herdar o histórico da Brisanet do universo (026085), na rodada completa do Bloco 7. A seleção com ela é a de `data/research/round20`, e a história dela, da DFP 2023 ao ITR de 2026-06-30, cabe na safra de sete anos. A prova, com uma safra montada com os ZIPs guardados, está em `data/audits/bloco7_20261103/conferencia_brisanet.json`. Das outras, 51 não têm ação no FCA, 33 têm ticker sem pregão no lote padrão, como a Suzano Holding e a Rio-Teresópolis, 21 negociam só em balcão, e 2 estrearam em 2026: Compass (PASS3) e União Pet (AUAU3). Essas duas passam na primeira safra de 2027. Os pregões vêm do COTAHIST guardado, que termina em 2026-10-01 até a renovação do mercado (Bloco 8). O FCA é baixado com a safra, e uma safra sem ele usa o de `data/raw/cvm/fca`.
+
+Na publicação, uma companhia do painel sem linha na tabela de companhias do release anterior recebe a linha da planilha de referência (`ingest.REFERENCE`): nome, ticker, código CVM, CNPJ, setor e situação, como a v16 fez com a Rumo. É por essa tabela que a leitura acha a companhia e monta a Ficha, então a publicação para se faltar essa linha. Os relatórios de cobertura chamam de nova a companhia que o release anterior não tinha. **Até a renovação do mercado:** os símbolos são os da v17, que dão o BRST3 à Brisanet antiga (026085) desde 2021. Num release com a 027693, `BRST3` sem data é ambíguo e pede a data, e com a data responde a 026085. A 027693 fica sem ticker nos cortes até o Bloco 8, que usa as janelas de `round20`.
 
 ### Fila de curadoria
 
@@ -88,7 +117,7 @@ Em temporada, o incremental economiza pouco: 15%. Entre temporadas, recalcular 1
 | Rodada completa | 52 GB | cerca de 27 GB |
 | Incremental | 35 GB | de 13 a 22 GB |
 
-As partições das companhias reaproveitadas são hard links para a rodada anterior: não ocupam espaço novo e sobrevivem quando ela é apagada. Os arquivos consolidados, cerca de 12 GB, são sempre reescritos. Numa safra que move o corte, o reapresentado é reescrito inteiro: a safra de 02/11/2026 escreveu 22 GB próprios e dividiu só 5 GB com a rodada anterior. A rodada anterior só precisa ficar enquanto for a base da próxima: as partições continuam, e cada rodada guarda seus arquivos de rodada. Antes de apagar staging, peça autorização e confira que a pasta não tem junction.
+O preparo de uma safra pede o piso do incremental, ou o da rodada completa quando a seleção muda. As partições das companhias reaproveitadas são hard links para a rodada anterior: não ocupam espaço novo e sobrevivem quando ela é apagada. Os arquivos consolidados, cerca de 12 GB, são sempre reescritos. Numa safra que move o corte, o reapresentado é reescrito inteiro: a safra de 02/11/2026 escreveu 22 GB próprios e dividiu só 5 GB com a rodada anterior. A rodada anterior só precisa ficar enquanto for a base da próxima: as partições continuam, e cada rodada guarda seus arquivos de rodada. Antes de apagar staging, peça autorização e confira que a pasta não tem junction.
 
 ## O que foi provado
 

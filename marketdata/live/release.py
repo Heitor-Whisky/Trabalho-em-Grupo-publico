@@ -5,6 +5,8 @@
 The panel comes from panel_release.deliver, the code that made v17, fed with a configuration written here from release_panel_v17.json. deliver is inside the code identity of every run
 (incremental.CODE_MODULES), so it is used as it is: what changes per release is the configuration.
 - previous release: v17 or the latest live one. deliver keeps every key and column of it, and fails on a change it was not told about.
+- new companies: a company of the panel the previous release lacks gets its row of the companies table from the companies reference (company_sheet) and is flagged new for
+  deliver (release_universe).
 - companies with new or changed inputs, by the same per-company signature the incremental uses, compared with the inputs behind the previous release: their changes and new keys are expected. A
   new key of any other company stops the release.
 - the gap lock against the previous release's gaps. The run computed it against the baseline in its own configuration (v16.2 for runs prepared from v17), which cannot change per update without
@@ -30,7 +32,7 @@ from typing import Optional
 import polars as pl
 
 from marketdata.fundamentals.release import ANCHOR, ANCHORS, LIVE_CATALOG, RELEASE_FILE, open_release, project_root
-from marketdata.live import incremental, tables, update
+from marketdata.live import incremental, ingest, tables, update
 from marketdata.utils.files import atomic_write_bytes, compute_file_sha256
 
 LIVE = Path("data/live")
@@ -43,6 +45,7 @@ LINEAGE_LEFT_OUT = ("calculation_json",)
 REQUIRE_OK = ["chaves_painel", "dicionario_painel"]
 KEY = ["company_id", "reference_date"]
 RESERVED = {ANCHOR, "latest"}
+NEW_FLAG = "nova_no_release"
 RESTATED_FAMILY = ("restated", "restatement", "single_basis")  # restated columns, and the growth on a single basis, which reads the restated comparative
 
 
@@ -96,8 +99,32 @@ def outside_restated(changes: pl.DataFrame, companies: list) -> pl.DataFrame:
     return changes.filter(pl.col("company_id").is_in(companies) & ~family)
 
 
-def release_config(label: str, run: update.Run, previous: dict, staging: Path, gaps: Path, changed: list, new_keys: pl.DataFrame, by_cutoff: Optional[dict] = None) -> dict:
-    """The v17 configuration with this run, this previous release and these expected changes."""
+def company_sheet(previous_sheet: pl.DataFrame, counts: pl.DataFrame, reference: pl.DataFrame) -> pl.DataFrame:
+    """The companies table of the release: the previous one with this panel's row counts, plus a row for each company of the panel the previous table lacks, read in the companies
+    reference by internal_company_id, as v16 did for Rumo Logística (data/audits/v16_20261028/painel/gerar_config_release_v16.py). The reader finds a company, and the Ficha shows it, only
+    through this table, so a new company without its reference row stops the release."""
+    sheet = previous_sheet.drop("observations").join(counts, on="company_id", how="left").select(previous_sheet.columns).cast(previous_sheet.schema)
+    new = sorted(set(counts["company_id"].to_list()) - set(previous_sheet["company_id"].to_list()))
+    if not new:
+        return sheet
+    found = reference.filter(pl.col("internal_company_id").is_in(new))
+    by_company = found.group_by("internal_company_id").len()
+    missing, repeated = sorted(set(new) - set(found["internal_company_id"].to_list())), sorted(by_company.filter(pl.col("len") > 1)["internal_company_id"].to_list())
+    if missing or repeated:
+        raise PublishError(f"companhia nova sem uma linha única na referência de companhias ({ingest.REFERENCE}): faltam {missing}, repetidas {repeated}")
+    rows = found.join(counts, left_on="internal_company_id", right_on="company_id", how="left").select(
+        pl.col("nome_empresarial").alias("name"), pl.col("internal_company_id").alias("company_id"), pl.col("tickers_observados").alias("ticker"), "codigo_cvm",
+        pl.col("cnpj_digits").alias("cnpj"), pl.col("setor_atividade_cvm").alias("sector"), pl.col("situacao_registro_cvm").alias("situacao"), "observations")
+    return pl.concat([sheet, rows.select(previous_sheet.columns).cast(previous_sheet.schema)]).sort("name")
+
+
+def release_universe(selection: pl.DataFrame, previous_companies: list) -> pl.DataFrame:
+    """What deliver reads as the universe: the companies of the run's selection, flagged new when the previous release has none of their rows. The v17 universe would flag v16's new company."""
+    return selection.select("company_id").unique().sort("company_id").with_columns(pl.col("company_id").is_in(previous_companies).not_().alias(NEW_FLAG))
+
+
+def release_config(label: str, run: update.Run, previous: dict, staging: Path, gaps: Path, changed: list, new_keys: pl.DataFrame, universe: Path, by_cutoff: Optional[dict] = None) -> dict:
+    """The v17 configuration with this run, this previous release and these expected changes. ``universe`` is release_universe's file: the v17 one would flag v16's new company."""
     template = run.root / V17_CONFIG
     cfg = json.loads(template.read_text("utf8"))
     folder = template.parent
@@ -115,7 +142,8 @@ def release_config(label: str, run: update.Run, previous: dict, staging: Path, g
                  "restated_gaps": str(run.work / "restated/lacunas"), "icpc09": str(run.work / "icpc09/regeneracao")},
         "documents": pit["documents"],
         "selection": pit["selection"],
-        "universe": _absolute(folder, cfg["universe"]),
+        "universe": str(universe),
+        "new_flag": NEW_FLAG,
         "allowed_changes": {company: f"{label}: documentos novos ou reapresentados da companhia" for company in changed}
                            | {company: f"{label}: corte do reapresentado de {previous['corte_reapresentado']} para {restated_cutoff(run)}, documentos {', '.join(ids)}"
                               for company, ids in (by_cutoff or {}).items()},
@@ -123,7 +151,7 @@ def release_config(label: str, run: update.Run, previous: dict, staging: Path, g
         "allowed_columns": {},
         "renamed_keys": [],
         "labels": {"previous": previous["nome"].replace(".", "_"), "current": label, "previous_text": previous["nome"], "current_text": label,
-                   "new_group": "nova_v16", "previous_group": f"429_{previous['nome']}"},
+                   "new_group": f"nova_{label}", "previous_group": f"{previous_panel['company_id'].n_unique()}_{previous['nome']}"},
         "workbook": None,
         "companies_sheet": f"empresas_{label}.parquet",
         "guide": cfg["guide"] | {"assunto": f"Release vivo {label}", "drop_subject_prefixes": [*cfg["guide"].get("drop_subject_prefixes", []), "Release vivo "], "orientacao": (
@@ -183,11 +211,12 @@ def build(label: str, after: str = "latest", root: Optional[Path] = None) -> dic
     gap_config = json.loads(run.config("lacunas_pit_final").read_text("utf8")) | {"baseline": str(previous["lacunas"])}
     (work / "lacunas.json").write_text(json.dumps(gap_config, ensure_ascii=False, indent=1), encoding="utf8")
     subprocess.run([sys.executable, "-m", "marketdata", "audit-gaps", str(work / "lacunas.json"), str(work / "lacunas")], check=True, cwd=root, stdout=subprocess.DEVNULL)
-    cfg = release_config(label, run, previous, staging, work / "lacunas", changed, new_keys, by_cutoff)
+    selection = pl.read_parquet(json.loads(run.config("run_pit").read_text("utf8"))["selection"], columns=["company_id"])
+    release_universe(selection, old["company_id"].unique().to_list()).write_parquet(work / "universo_release.parquet")
+    cfg = release_config(label, run, previous, staging, work / "lacunas", changed, new_keys, work / "universo_release.parquet", by_cutoff)
     (work / "release_panel.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=2), encoding="utf8")
     counts = wide.group_by("company_id").agg(pl.len().cast(pl.UInt32).alias("observations"))  # the previous sheet counts the previous panel's rows
-    sheet = pl.read_parquet(previous["empresas"])
-    sheet.drop("observations").join(counts, on="company_id", how="left").select(sheet.columns).write_parquet(staging / f"empresas_{label}.parquet")
+    company_sheet(pl.read_parquet(previous["empresas"]), counts, pl.read_parquet(root / ingest.REFERENCE)).write_parquet(staging / f"empresas_{label}.parquet")
     from marketdata.services import panel_release
 
     manifest = panel_release.deliver(work / "release_panel.json")

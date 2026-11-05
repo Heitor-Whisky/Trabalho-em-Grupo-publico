@@ -118,8 +118,9 @@ def _new_folders(run: Run, minimum_gb: float) -> Path:
     return inputs
 
 
-def prepare_vintage(label: str, folder: Path, after: str, root: Optional[Path] = None, minimum_gb: float = MIN_FREE_INCREMENTAL_GB) -> dict:
-    """Inputs and configurations of a run from a dated vintage: those of the earlier run plus the new documents of the vintage, with the restated cutoff at the day of the download. The earlier run is not touched."""
+def prepare_vintage(label: str, folder: Path, after: str, root: Optional[Path] = None, minimum_gb: Optional[float] = None) -> dict:
+    """Inputs and configurations of a run from a dated vintage: those of the earlier run plus the new documents of the vintage, with the restated cutoff at the day of the download. The earlier run is not touched.
+    Free disk: the incremental floor, or the full-run one when the selection changes, because then the run must be whole; ``minimum_gb`` overrides both."""
     from marketdata.live import vintage
 
     run, earlier = Run(label, Path(root or project_root())), Run(after, Path(root or project_root()))
@@ -127,12 +128,13 @@ def prepare_vintage(label: str, folder: Path, after: str, root: Optional[Path] =
     configs = {variant: json.loads(earlier.config(name).read_text("utf8")) for variant, name in (("pit", "run_pit"), ("restated", "run_restated"))}
     if downloaded < configs["restated"]["snapshot_cutoff"]:
         raise ValueError(f"a safra de {downloaded} é anterior ao corte da rodada {after}")
-    inputs = _new_folders(run, minimum_gb)
+    selection, current = configs["pit"]["selection"], str((run.root / vintage.ingest.SELECTION).resolve())
+    whole = Path(selection).resolve() != Path(current)  # the selection the vintage was built for, which all companies share: a change in it is a shared change, so the run is whole
+    inputs = _new_folders(run, minimum_gb if minimum_gb is not None else MIN_FREE_GB if whole else MIN_FREE_INCREMENTAL_GB)
     allowance = json.loads(Path(configs["pit"]["comparability_policy"]).read_text("utf8"))["comparison_allowance"]
     receipt = vintage.build(run.root, Path(folder), configs, _controls(earlier), allowance, inputs, run.work / "trabalho")
     table = {**receipt.pop("trocas"), str(earlier.work): str(run.work)}
-    selection, current = configs["pit"]["selection"], str((run.root / vintage.ingest.SELECTION).resolve())
-    if Path(selection).resolve() != Path(current):  # the selection the vintage was built for, which all companies share: a change in it is a shared change, so the run is whole
+    if whole:
         table[selection] = current
         receipt["selecao"] = {"antes": selection, "depois": current}
     used = {}

@@ -200,3 +200,51 @@ def test_a_new_company_comes_from_the_vintage_only_when_its_whole_history_is_in_
     assert vintage.whole_history(tmp_path, tmp_path, {2025, 2026}, ["027693"]) == ([], ["027693"])  # a two-year vintage misses the DFP 2023 of the registration
     assert vintage.whole_history(tmp_path, tmp_path, seven - {2022}, ["027693"]) == ([], ["027693"])  # a year missing proves nothing
     assert vintage.whole_history(tmp_path, tmp_path, seven, []) == ([], [])
+
+
+def _reference(*rows):
+    columns = ["internal_company_id", "nome_empresarial", "tickers_observados", "codigo_cvm", "cnpj_digits", "setor_atividade_cvm", "situacao_registro_cvm"]
+    return pl.DataFrame([dict(zip(columns, r)) for r in rows], schema={c: pl.String for c in columns})
+
+
+def test_a_new_company_enters_the_companies_table_from_the_reference_and_the_others_keep_their_rows():
+    previous = pl.DataFrame({"name": ["ALFA", "BRISANET PARTICIPAÇÕES"], "company_id": ["A", "BR_CVM_026085"], "ticker": ["ALFA3", "BRST3"], "codigo_cvm": ["000001", "026085"],
+                             "cnpj": ["1", "19796586000170"], "sector": ["Energia", "Telecom"], "situacao": ["Ativo", "Ativo"], "observations": [10, 16]},
+                            schema_overrides={"observations": pl.UInt32})
+    counts = pl.DataFrame({"company_id": ["A", "BR_CVM_026085", "BR_CVM_027693"], "observations": [11, 16, 11]}, schema_overrides={"observations": pl.UInt32})
+    reference = _reference(("BR_CVM_027693", "BRISANET SERVIÇOS", "BRST3", "027693", "04601397000128", "Telecomunicações", "Ativo"),
+                           ("A", "ALFA RENOMEADA", "ALFA3", "000001", "1", "Energia", "Ativo"), (None, "EXCLUÍDA", None, "009999", "9", "Bancos", "Ativo"))
+    sheet = release.company_sheet(previous, counts, reference)
+    assert sheet.schema == previous.schema
+    assert sheet.filter(pl.col("company_id") == "BR_CVM_027693").rows() == [("BRISANET SERVIÇOS", "BR_CVM_027693", "BRST3", "027693", "04601397000128", "Telecomunicações", "Ativo", 11)]
+    assert sheet.filter(pl.col("company_id") == "A").rows() == [("ALFA", "A", "ALFA3", "000001", "1", "Energia", "Ativo", 11)]  # an old row keeps its text and only counts again
+    assert release.company_sheet(previous, counts.head(2), reference).height == 2
+
+
+def test_a_new_company_without_a_single_reference_row_stops_the_release():
+    previous = pl.DataFrame({"name": ["ALFA"], "company_id": ["A"], "ticker": ["ALFA3"], "codigo_cvm": ["000001"], "cnpj": ["1"], "sector": ["Energia"], "situacao": ["Ativo"],
+                             "observations": [10]}, schema_overrides={"observations": pl.UInt32})
+    counts = pl.DataFrame({"company_id": ["A", "N"], "observations": [10, 3]}, schema_overrides={"observations": pl.UInt32})
+    with pytest.raises(release.PublishError, match=r"faltam \['N'\]"):
+        release.company_sheet(previous, counts, _reference())
+    twice = _reference(("N", "NOVA", None, "000002", "2", "Energia", "Ativo"), ("N", "NOVA S.A.", None, "000002", "2", "Energia", "Ativo"))
+    with pytest.raises(release.PublishError, match=r"repetidas \['N'\]"):
+        release.company_sheet(previous, counts, twice)
+
+
+def test_the_release_universe_flags_new_only_the_companies_the_previous_release_lacks():
+    selection = pl.DataFrame({"company_id": ["B", "A", "N"]})
+    universe = release.release_universe(selection, ["A", "B"])
+    assert universe.rows() == [("A", False), ("B", False), ("N", True)]
+    assert universe.columns == ["company_id", release.NEW_FLAG]
+
+
+def test_the_companies_reference_has_one_row_for_each_company_of_the_live_selection():
+    from marketdata.fundamentals.release import project_root
+    from marketdata.live import ingest
+
+    root = project_root()
+    reference = pl.read_parquet(root / ingest.REFERENCE, columns=["internal_company_id"])["internal_company_id"].drop_nulls()
+    selection = pl.read_parquet(root / ingest.SELECTION, columns=["company_id"])["company_id"]
+    assert reference.is_duplicated().sum() == 0
+    assert set(selection.to_list()) <= set(reference.to_list())
