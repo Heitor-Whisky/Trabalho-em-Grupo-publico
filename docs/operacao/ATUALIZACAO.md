@@ -47,7 +47,7 @@ python -m marketdata atualizar publicar bloco7 --anterior v17                # d
   - a 027693 em `empresas_bloco7.parquet`;
   - as duas conferências aprovadas;
   - a fila de curadoria, que se lê com o pesquisador.
-- **Conferência pronta:** `python data/audits/bloco7_ensaio_20261104/conferir_ensaio.py --rotulo bloco7`, da raiz e com `PYTHONPATH=.`, confere tudo isso e a leitura sobre a pasta montada, e grava `conferencia_ensaio.json` ao lado do script.
+- **Conferência pronta:** `python data/audits/bloco7_ensaio_20261104/conferir_ensaio.py --rotulo bloco7`, da raiz e com `PYTHONPATH=.`, confere tudo isso, a leitura sobre a pasta montada e o código de saída da última tarefa da rodada, e grava `conferencia_ensaio.json` ao lado do script. Os sumidos dos pacotes do RAD aparecem à parte, em `so_dos_pacotes_do_rad`. O JSON guardado do ensaio é da versão anterior do script, sem esses dois campos: a pasta do ensaio já foi apagada.
 - **Memória:** feche navegadores e outros aplicativos pesados antes de rodar. No ensaio, com cerca de 7 GB ocupados por eles, o vigia interrompeu o reapresentado uma vez (piso de 4 GB), e a etapa recomeçou sozinha.
 - **Ensaio geral de 04/11/2026**, com a safra do dia (`data/raw/safras/20261104`): preparo em 9 minutos, rodada em 2h53 com uma retomada, e publicação montada em 4 minutos. Tudo aprovado em `data/audits/bloco7_ensaio_20261104/conferencia_ensaio.json`:
   - **preparo:** só a 027693 nova, o 125703 retirado, e os 345 sumidos com versão mais nova na safra; o único reversionado, a DFP 2025 da 018309 (versão 2), está entre as com entrada nova;
