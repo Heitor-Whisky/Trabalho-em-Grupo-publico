@@ -31,11 +31,11 @@ def same_column():
     wanted = list(dict.fromkeys(POPULATION_COLUMNS + ["reference_date", SIGNAL]))
     audited = pd.read_parquet(f"{BASE}/observacoes_auditadas.parquet", columns=wanted)
     population = audited[audited["formation_eligible"].fillna(False).astype(bool)].copy()
-    available, equivalent = base_treatment(f.release.root, Path(BASE))
+    available, equivalent, flags = base_treatment(f.release.root, Path(BASE))  # flags: the base's inconsistency marks by operand, as prepare passes them
     out = {}
     for column, expression in SAME.items():
         name = "kit_" + column
-        rows = indicator_rows(f, Indicator(name, expression), Path(f"{BASE}/observacoes_auditadas.parquet"), available, equivalent).to_pandas()
+        rows = indicator_rows(f, Indicator(name, expression), Path(f"{BASE}/observacoes_auditadas.parquet"), available, equivalent, flags).to_pandas()
         b, p = add_indicator(base, name, rows), add_indicator(population, name, rows)
         w = winsor_on_population(b, name, p, flags=name)
         out[column] = {"linhas": len(b), "max_diferenca": float((b[name] - b[column]).abs().max()), "sem_par": int((b[name].isna() != b[column].isna()).sum()),
