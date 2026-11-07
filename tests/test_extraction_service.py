@@ -158,6 +158,13 @@ def test_ui_filter_change_invalidates_download(tmp_path):
     assert not at.exception and len(at.get("download_button")) == 0
 
 
+def test_yahoo_extra_pins_the_validated_yfinance():
+    import tomllib
+    from marketdata.sources.yahoo import YFINANCE
+    project = tomllib.loads((Path(__file__).resolve().parents[1] / "pyproject.toml").read_text("utf8"))
+    assert project["project"]["optional-dependencies"]["yahoo"] == [f"yfinance=={YFINANCE}"]
+
+
 def test_yahoo_bounded_network_failures(tmp_path, monkeypatch):
     yf = pytest.importorskip("yfinance")
     import marketdata.sources.yahoo as module

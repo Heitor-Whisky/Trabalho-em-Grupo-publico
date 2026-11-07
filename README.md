@@ -44,7 +44,7 @@ Para atualizar futuramente dentro das faixas de compatibilidade declaradas:
 & $projectPython -m pytest
 ```
 
-Após uma atualização, regenere o lock das dependências do projeto (`python scripts/gerar_lock.py`) e execute os testes antes de adotá-lo. Em atualizações em massa, exclua o próprio projeto da lista: o PyPI tem um pacote homônimo sem relação ([dependências do P314](docs/operacao/DEPENDENCIAS_P314.md)). Não use `pip freeze` de todo o Conda como lock do projeto. Novas versões principais exigem revisão das faixas em `pyproject.toml`; o adaptador Yahoo exige exatamente yfinance 1.7.0 por usar detalhes internos dessa biblioteca.
+Após uma atualização, regenere o lock das dependências do projeto (`python scripts/gerar_lock.py`) e execute os testes antes de adotá-lo. Em atualizações em massa, exclua o próprio projeto da lista: o PyPI tem um pacote homônimo sem relação ([dependências do P314](docs/operacao/DEPENDENCIAS_P314.md)). Não use `pip freeze` de todo o Conda como lock do projeto. Novas versões principais exigem revisão das faixas em `pyproject.toml`. O adaptador Yahoo exige exatamente a versão do yfinance validada contra ele (`YFINANCE` em `marketdata/sources/yahoo.py`, hoje 1.8.0), por usar detalhes internos dessa biblioteca: com outra, a coleta não baixa nada. Exclua o yfinance de uma atualização em massa e troque a versão só depois de comparar as duas, como em [dependências do P314](docs/operacao/DEPENDENCIAS_P314.md#yfinance).
 
 A GUI também pode ser iniciada com:
 

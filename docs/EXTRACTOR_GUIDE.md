@@ -134,9 +134,12 @@ automaticamente ROIC estrito, proxy e pesquisa ou variantes de dívida.
 
 ## Semântica e limitações Yahoo
 
-Integração opcional fixada em **yfinance 1.7.0**, biblioteca independente, sem contrato
-ou endosso do Yahoo. Consulte [o projeto](https://pypi.org/project/yfinance/1.7.0/)
-e as condições de uso indicadas pelo provedor antes de redistribuir dados.
+Integração opcional fixada em **yfinance 1.8.0**, biblioteca independente, sem contrato
+ou endosso do Yahoo. Consulte [o projeto](https://pypi.org/project/yfinance/1.8.0/)
+e as condições de uso indicadas pelo provedor antes de redistribuir dados. A versão entra
+na identidade de cada snapshot: um snapshot feito com a 1.7.0 não é reaproveitado no modo
+offline com a 1.8.0. A troca de 1.7.0 para 1.8.0 foi validada em 07/11/2026
+([dependências do P314](operacao/DEPENDENCIAS_P314.md#yfinance)).
 
 Opções explícitas: intervalo diário, `auto_adjust=False`, `back_adjust=False`,
 `repair=False`, `actions=True`, `keepna=True`, `rounding=False`, `prepost=False`,

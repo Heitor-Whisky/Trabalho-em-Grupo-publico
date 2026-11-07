@@ -16,6 +16,10 @@ from zoneinfo import ZoneInfo
 import polars as pl
 from marketdata.utils.files import atomic_write_bytes, compute_file_sha256
 
+# The adapter reads yfinance internals (ticker._data.get/cache_get), so it runs only on the version validated against it. The version is part of
+# each snapshot's query: a snapshot taken with another version is another snapshot. 1.8.0 validated on 2026-11-07 against 1.7.0: same requests,
+# statuses, close and events; adjusted close differs only by the provider's own noise between two fetches (about 1e-6 relative, also 1.7.0 x 1.7.0).
+YFINANCE = "1.8.0"
 OPTIONS = dict(interval="1d", auto_adjust=False, back_adjust=False, repair=False,
                actions=True, keepna=True, rounding=False, prepost=False, timeout=20)
 SEMANTICS = {
@@ -128,7 +132,7 @@ class YahooSource:
         prices, events, coverage, snapshots = [], [], [], []
         for symbol in request.identifiers:
             query = {"symbol": symbol, "start": str(request.start), "end_inclusive": str(request.end),
-                     "options": OPTIONS, "binding": request.bindings.get(symbol, {}), "adapter": 1, "yfinance": "1.7.0"}
+                     "options": OPTIONS, "binding": request.bindings.get(symbol, {}), "adapter": 1, "yfinance": YFINANCE}
             key = sha256(json.dumps(query, sort_keys=True).encode()).hexdigest()
             root = self.root / key
             cached = sorted(root.glob("*/manifest.json")) if root.exists() else []
@@ -168,8 +172,8 @@ class YahooSource:
         manifest = {"query": query, "obtained_at": datetime.now(timezone.utc).isoformat(), "status": "access_failed", "hashes": {}, "attempts": 0}
         try:
             import yfinance as yf
-            if version("yfinance") != "1.7.0":
-                raise RuntimeError("Unsupported yfinance version: install declared yahoo extra")
+            if version("yfinance") != YFINANCE:
+                raise RuntimeError(f"Unsupported yfinance version {version('yfinance')}: the adapter is validated on {YFINANCE}; install the declared yahoo extra")
         except (ImportError, RuntimeError) as exc:
             manifest.update(status="optional_dependency_unavailable", error_type=type(exc).__name__)
             atomic_write_bytes(folder / "manifest.json", json.dumps(manifest, indent=2).encode())

@@ -9,22 +9,47 @@ O ambiente de referência é o Anaconda **P314** (`C:/Users/hcarr/anaconda3/envs
 
 | Pacote | Versão | Origem |
 |---|---|---|
-| polars (+ polars-runtime-32) | 2.0.0 | conda-forge |
+Conferidas em 07/11/2026, depois de uma atualização em massa pelo pip (ver [Atualização de 07/11/2026](#atualização-de-07112026)).
+
+| Pacote | Versão | Origem |
+|---|---|---|
+| polars (+ polars-runtime-32) | 2.1.0 | conda-forge |
 | duckdb | 2.0.0 | pip (o conda-forge não tem a série 2; o pacote do Conda foi removido) |
-| pandas | 3.1.0 | conda-forge |
+| pandas | 3.1.1 | conda-forge |
 | numpy | 2.5.4 | conda-forge |
-| pyarrow | 26.0.0 | pip (o conda-forge não tem o pacote Python 26, só o `libarrow` 26) |
-| pydantic | 2.14.1 | conda-forge |
-| streamlit | 1.66.1 | pip |
+| pyarrow | 26.0.1 | pip (o conda-forge não tem o pacote Python 26, só o `libarrow`) |
+| pydantic (+ pydantic-core 2.50.4, typing-inspection 0.4.5) | 2.14.3 | conda-forge |
+| streamlit | 1.67.0 | pip |
 | plotly | 7.1.0 | pip |
 | pillow | 13.0.0 | conda-forge |
-| python-dateutil | 3.0.0 | conda-forge |
-| websockets | 17.3 | pip |
-| soupsieve | 3.0.4 | pip |
-| yfinance | 1.7.0 | pip (versão exata exigida pelo adaptador Yahoo) |
-| httpx 0.28.1, openpyxl 3.1.5, psutil 7.2.2, pyyaml 6.0.3, requests 2.34.2, pytest 9.1.1 | | |
+| python-dateutil | 4.0.0 | conda-forge |
+| tzdata (pacote `python-tzdata` no Conda) | 2026.6 | conda-forge |
+| websockets | 17.4 | pip |
+| soupsieve | 4.0.1 | pip |
+| yfinance | 1.8.0 | pip (versão exata exigida pelo adaptador Yahoo; ver [yfinance](#yfinance)) |
+| httpx 0.28.1, openpyxl 3.1.5, psutil 7.2.2, pyyaml 6.0.3, requests 2.34.2, pytest 9.2.0 | | |
 
 `pyproject.toml` exige as versões atuais das dependências diretas como mínimo e aceita as séries atuais: DuckDB e Polars `<3`, PyArrow `<27`. O Streamlit 1.66 recusa o pyarrow 25.
+
+## yfinance
+
+O adaptador Yahoo (`marketdata/sources/yahoo.py`) lê partes internas da biblioteca: ele troca `ticker._data` por um objeto que grava cada resposta bruta do gráfico, e a tabela canônica sai dessa resposta, não do que a biblioteca devolve. Por isso ele só roda na versão validada (`YFINANCE`), e com outra grava `optional_dependency_unavailable` sem baixar nada. Um teste amarra o extra `yahoo` do `pyproject.toml` a essa constante. A versão entra na identidade de cada snapshot.
+
+**Troca de 1.7.0 para 1.8.0, em 07/11/2026.**
+- **Código:** as diferenças estão no reparo de preços, que o adaptador desliga (`repair=False`), em notícias e em estimativas. `ticker._data.get` e `cache_get` continuam o caminho do `history`. O 1.8 deixa de depender de `multitasking`, exige `curl_cffi>=0.17` e corrige os `inplace=True` que o pandas 3.1 marca como obsoletos.
+- **Dados:** a mesma amostra baixada com as duas versões, uma logo depois da outra: PETR4, VALE3, MGLU3, ITUB4, WEGE3, ^BVSP, o símbolo antigo VVAR3, um símbolo inexistente e uma janela só de fim de semana. Estados, erros, URLs pedidas, fechamento, eventos, cobertura e diagnósticos saíram iguais. Só o `adjusted_close` difere, em até 1,4×10⁻⁶ relativo, e duas buscas com a própria 1.7.0 diferem na mesma ordem: é ruído do Yahoo.
+- **Para a próxima troca:** repita as duas comparações antes de mudar `YFINANCE`. Os scripts e o resultado estão em `data/maintenance/yfinance_20261107/`. `baixar.py` baixa a amostra pelo adaptador com a versão que estiver no `sys.path`, e a versão antiga vai numa pasta à parte, com `pip install --no-deps --target` e `PYTHONPATH`. `comparar.py` compara tabela a tabela. O resultado está em `comparacao_yfinance.json`, com o ruído do `adjusted_close` medido.
+
+## Atualização de 07/11/2026
+
+Uma atualização em massa pelo pip (`pip install -U` sobre a lista de desatualizados) trouxe as versões da tabela acima e mais 28 pacotes fora do projeto. Três efeitos:
+- **O yfinance 1.8.0 desligou a coleta do Yahoo** até a validação acima.
+- **O pip escreveu por cima de pacotes do Conda.** O plugin `conda-pypi`, instalado no P314, então apagou os registros do Conda desses pacotes na chamada seguinte do `conda` e passou a listá-los como do pip. Para os do projeto, a origem foi devolvida ao Conda: `pip uninstall` da cópia do pip e `conda install -c conda-forge` da mesma versão (polars, polars-runtime-32, pandas, python-dateutil, pydantic, pydantic-core, typing-inspection e tzdata). Antes do `conda install`, um `--dry-run` mostra o que ele traria como dependência: se trouxer um pacote que hoje é do pip, desinstale também a cópia do pip.
+- **Pastas `dist-info` órfãs**, só com `direct_url.json`, ficaram ao lado das novas: fastjsonschema 2.22.2, ipython 9.17.1, jupyterlab 4.6.4, notebook 7.6.3 e pyzmq 27.2.0. Elas geram o `DeprecationWarning` de `importlib.metadata` nos testes.
+
+Depois disso, `pip check` passou, `scripts/conferir_pyarrow.py` passou, a suíte passou, e `conferir_leitura.py` e `conferir_kit.py` deram saídas iguais, byte a byte, às versionadas.
+
+**Para não repetir:** numa atualização em massa, exclua também o yfinance e os pacotes que vêm do Conda (coluna Origem). Atualize os do Conda pelo Conda.
 
 O código funciona com o DuckDB 1.5 e com o 2.0: as consultas que viram Polars ou Arrow usam `con.sql(sql, params=...)` com [marketdata/utils/duckdb_results.py](../../marketdata/utils/duckdb_results.py), e os `fetchone()` usam `con.execute(...).fetchone()`.
 
@@ -75,11 +100,9 @@ Para saber se um `conda update --all` vai reinstalar o pyarrow do Conda, rode an
 
 ## Riscos abertos no ambiente
 
-Fora do projeto, o P314 tem hoje:
-- o `PySide6` 6.12 do pip por cima do 6.11.2 do Conda, a mesma sobreposição que quebrou o pyarrow;
-- dois conflitos que `pip check` acusa: `py-rattler` 0.28 contra o `conda-rattler-solver` (exige menos que 0.28) e `lance-namespace` 0.13 contra o `pylance` (exige menos que 0.12).
+Fora do projeto, desde 07/11/2026, 28 pacotes que vinham do Conda são do pip, porque a atualização em massa os substituiu e o `conda-pypi` apagou os registros do Conda. Entre eles estão peças do próprio Conda: `conda-rattler-solver` (de 0.2.0 para 26.10.2), `py-rattler`, `conda-pypi`, `archspec`, `frozendict`, `platformdirs` e o `pip`. Também estão o `PySide6` 6.12, o `pylance` 14.0.2 e o `lance-namespace` 0.13. O `pip check` não acusa conflito, e o Conda resolveu e instalou normalmente na mesma data.
 
-O retrato em `ambiente_P314/` tem as versões do Conda desses pacotes (PySide6 6.11.2, py-rattler 0.27.1, lance-namespace 0.11.1). Nenhum deles é dependência do projeto, mas um `conda update --all` pode esbarrar neles. Corrigir exige a mesma regra do pyarrow: decidir a origem de cada pacote e remover a outra.
+Nenhum deles é dependência do projeto, mas um `conda update --all` pode trazer de volta a versão do Conda por cima da do pip. Antes de um, rode `conda update -n P314 --all --dry-run` e confira se a transação traz algum desses pacotes. O retrato em `ambiente_P314/` é anterior a essa troca e serve de referência das origens antigas.
 
 ## Atualizar as dependências
 
