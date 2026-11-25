@@ -47,13 +47,19 @@ python -m marketdata atualizar publicar bloco7 --anterior v17                # d
   - a 027693 em `empresas_bloco7.parquet`;
   - as duas conferências aprovadas;
   - a fila de curadoria, que se lê com o pesquisador.
-- **Conferência pronta:** `python data/audits/bloco7_ensaio_20261104/conferir_ensaio.py --rotulo bloco7`, da raiz e com `PYTHONPATH=.`, confere tudo isso, a leitura sobre a pasta montada e o código de saída da última tarefa da rodada, e grava `conferencia_ensaio.json` ao lado do script. Os sumidos dos pacotes do RAD aparecem à parte, em `so_dos_pacotes_do_rad`. O JSON guardado do ensaio é da versão anterior do script, sem esses dois campos: a pasta do ensaio já foi apagada.
-- **Memória:** feche navegadores e outros aplicativos pesados antes de rodar. No ensaio, com cerca de 7 GB ocupados por eles, o vigia interrompeu o reapresentado uma vez (piso de 4 GB), e a etapa recomeçou sozinha.
+- **Conferência pronta:** `python data/audits/bloco7_ensaio_20261104/conferir_ensaio.py --rotulo bloco7`, da raiz e com `PYTHONPATH=.`, confere tudo isso, a leitura sobre a pasta montada e o código de saída da última tarefa da rodada, e grava `conferencia_<rotulo>.json` ao lado do script. Os sumidos dos pacotes do RAD aparecem à parte, em `so_dos_pacotes_do_rad`. O JSON guardado do ensaio é da versão anterior do script, sem esses dois campos: a pasta do ensaio já foi apagada.
+- **Memória:** feche navegadores e outros aplicativos pesados antes de rodar. A rodada usa no máximo 4 threads do Polars (`POLARS_MAX_THREADS=4` em `update.RUN_ENV`). Com uma thread por núcleo, a junção dos 430 arquivos de companhia do reapresentado guardava um bloco descomprimido grande por thread: o texto do cálculo de cada célula tem 84 GB descomprimido. No Bloco 7 isso passou de 21 GB, e o vigia interrompeu a etapa até esgotar as 15 tentativas, mesmo com a máquina livre. Com 4 threads, o pico é de 6,7 GB, e o arquivo juntado do PIT saiu byte a byte igual ao de 20 threads.
+- **Retomar uma rodada que parou:** relance o mesmo `rodar`. A regeneração e a reintegração continuam dos checkpoints, e o PIT inteiro volta em cerca de 13 minutos. A etapa de lacunas não continua: se a pasta de saída dela existe, ela para com "A saída já existe". Renomeie a pasta, sem apagar, antes de relançar. No Bloco 7, as lacunas refeitas saíram iguais, arquivo por arquivo, às da primeira tentativa.
 - **Ensaio geral de 04/11/2026**, com a safra do dia (`data/raw/safras/20261104`): preparo em 9 minutos, rodada em 2h53 com uma retomada, e publicação montada em 4 minutos. Tudo aprovado em `data/audits/bloco7_ensaio_20261104/conferencia_ensaio.json`:
   - **preparo:** só a 027693 nova, o 125703 retirado, e os 345 sumidos com versão mais nova na safra; o único reversionado, a DFP 2025 da 018309 (versão 2), está entre as com entrada nova;
   - **publicação:** `pit_no_rewrite` com 0 em 3.057.411 células; 33 companhias com entrada nova e 6 pelo corte; 15 mudaram, nenhuma fora dessas e nenhuma mudança inesperada; 44 chaves novas, 11 delas da 027693; 19.273 linhas e 430 companhias; o `deliver` conta só a 027693 como nova;
   - **leitura:** a Ficha da 027693 abre com nome, CNPJ, setor e 11 referências, sem ticker até o Bloco 8; `BRST3` sem data é ambíguo, e em 2025-06-30 responde a 026085;
   - **fila de curadoria:** 44 itens, todos `linha_nova`, sem achado de detector.
+- **Bloco 7, em 24 e 25/11/2026**, com a safra de 24/11/2026 (`data/raw/safras/20261124`):
+  - **preparo:** 13 minutos e 311 documentos novos, 287 do ITR 3T26. A 027693 é a única companhia nova, o 125703 foi retirado, e os 347 sumidos têm versão mais nova na safra. Os três reversionados (018309 DFP 2025 v2, 021067 ITR 2T26 v2 e 025461 ITR 2T26 v3) são de companhias com entrada nova.
+  - **rodada `bloco7`:** parou duas vezes na junção do reapresentado, por memória, e uma vez nas lacunas, ao retomar. Com 4 threads, a última retomada levou 39 minutos.
+  - **fila:** 320 itens, 308 `linha_nova` e 12 achados. Só um pediu regra: a Celgpar 3T26 (ver "Da fila à regra"). Os demais foram lidos com o pesquisador e não pedem mudança. TIM, Dohler e Minasmáquinas enviaram zerado o comparativo consolidado, e os valores de 2025 continuam os da v17. Dohler, Recrusul e Nexpe têm receita consolidada igual à individual, e o valor não muda com o escopo. A Revee mantém os valores pré-operacionais da v17 e mudou o método da DFC.
+  - **release `bloco7_1`:** incremental sobre o `bloco7` em 21 minutos, só com a Celgpar recalculada. `pit_no_rewrite` limpo contra a v17 em 3.057.411 células. São 19.537 linhas e 430 companhias, e o painel é idêntico ao do `bloco7` fora da Celgpar. Registrado em 25/11/2026, é o `latest`. Conferência em `data/audits/bloco7_ensaio_20261104/conferencia_bloco7_1.json`; a do `bloco7`, não registrado, em `conferencia_bloco7.json`.
 
 `comparar` confere a rodada contra a v17: valor, situação e origem da célula. Só dá igual quando as entradas são as da v17. `reescrita` é o gate `pit_no_rewrite`: uma célula antiga só pode mudar se o valor novo ficou disponível depois do corte anterior.
 
@@ -102,12 +108,28 @@ Na publicação, uma companhia do painel sem linha na tabela de companhias do re
 
 Nos 284 documentos da temporada do 2T26, os detectores dão 7 achados em 6 documentos, entre eles o da Smart Fit. O detector de escala acha a Springer quando o ITR 1T20 é tratado como novo.
 
+### Da fila à regra
+
+Uma regra que o pesquisador aprova ao ler a fila vai para `data/live/regras_curadas.json`, nunca para o catálogo da v17 (`documentary_control_rules_v8.json`), que não muda. O preparo de uma safra soma as duas listas (`vintage.release_catalog`) e para se um id se repetir: a regra curada acrescenta, não substitui. Como toda regra do catálogo aqui, ela só alcança as linhas de documentos novos. Cada regra leva a prova, com o pacote do RAD guardado em `data/audits/<pasta>/fontes`, baixado com `python -I`.
+
+As regras de controle valem por companhia, então aplicar uma regra nova não pede a rodada completa:
+
+```bash
+python -m marketdata atualizar preparar <rotulo>_1 --safra <a mesma safra> --a-partir <a base do preparo anterior>
+python -m marketdata atualizar rodar <rotulo>_1 --a-partir <rotulo> --destacado   # só a companhia da regra é recalculada
+```
+
+O preparo a partir da base pede o disco da rodada completa quando a seleção mudou. Para o incremental, chame `update.prepare_vintage(..., minimum_gb=update.MIN_FREE_INCREMENTAL_GB)`.
+
+**Primeiro caso, Bloco 7:** a Celgpar (021393) adotou em 2026 o pronunciamento para entidades em liquidação. Ela envia os quadros padrão do ITR com a coluna do período zerada, com a justificativa do item 35, e publica as demonstrações de liquidação nas notas. A v17 marcou o 1T26 e o 2T26 como janela não reportada (D4/D11: extinção real fica, modelo zerado sai). O ITR 3T26 (162684) chegou na safra sem regra, e a linha dela no painel saiu com 54 células em zero, o ativo entre elas, até o detector `escala_suspeita` apontar o caso. `data/audits/bloco7_20261125/regras_celgpar.py` gera as 31 regras pelo critério da v17. O mesmo critério aplicado ao 2T26 devolve as 31 regras do catálogo v8. Enquanto a Celgpar estiver em liquidação, cada ITR novo dela pede o mesmo passo.
+
 ## Quando compensa
 
 | Situação | Companhias que mudam | Tempo medido |
 |---|---|---|
 | Rodada completa | 429 | 2h38 sem interrupção, e 2h51 quando o vigia de memória fez retomar |
 | Rodada completa com seleção nova, ensaio de 04/11/2026 | 430 | 2h53, com uma retomada |
+| Incremental por uma regra curada, Bloco 7 (25/11/2026) | 1 | 21 min |
 | Incremental em temporada de ITR | 267 | 2h14 |
 | Incremental entre temporadas, corte parado | 11 | 26 min |
 | Safra real fora de temporada, corte movido | 32 | 1h51 |

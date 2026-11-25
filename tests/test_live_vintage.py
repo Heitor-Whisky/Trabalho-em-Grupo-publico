@@ -44,6 +44,27 @@ def test_controls_keep_the_earlier_rows_and_refuse_a_repeated_row(tmp_path, monk
         vintage.appended_controls(source, frames, {}, {}, {}, target)
 
 
+def test_curated_rules_add_to_the_catalog_and_never_replace(tmp_path, monkeypatch):
+    monkeypatch.setattr(vintage, "CATALOG", vintage.Path("v17.json"))
+    (tmp_path / "v17.json").write_text(json.dumps({"version": "v8", "rules": [{"rule_id": "A"}]}), encoding="utf8")
+    assert vintage.release_catalog(tmp_path) == {"version": "v8", "rules": [{"rule_id": "A"}]}
+    (tmp_path / vintage.LIVE_RULES).parent.mkdir(parents=True)
+    (tmp_path / vintage.LIVE_RULES).write_text(json.dumps({"rules": [{"rule_id": "B"}]}), encoding="utf8")
+    assert vintage.release_catalog(tmp_path) == {"version": "v8", "rules": [{"rule_id": "A"}, {"rule_id": "B"}]}
+    (tmp_path / vintage.LIVE_RULES).write_text(json.dumps({"rules": [{"rule_id": "A"}]}), encoding="utf8")
+    with pytest.raises(ValueError, match="id de outra regra"):
+        vintage.release_catalog(tmp_path)
+
+
+def test_the_curated_rules_of_the_live_updates_are_approved_rules_with_their_proof():
+    from marketdata.services.accounting_controls import AccountingControls
+    root = vintage.Path(__file__).resolve().parents[1]
+    rules = json.loads((root / vintage.LIVE_RULES).read_text("utf8"))["rules"]
+    assert rules and all(r["review_status"] == "approved" and r["source_sha256"] and r["evidence_available_date"] and r["reason"] for r in rules)
+    controls = AccountingControls({"rules": rules}, dict(ingest.CONTROL_RULES))  # the v17 catalog (218 MB) is not in git; release_catalog's merge is tested above
+    assert sum(len(v) for v in controls.rules_by_key.values()) == len(rules)
+
+
 def test_documents_refuse_a_document_already_there(tmp_path):
     source, target = tmp_path / "antes.parquet", tmp_path / "depois.parquet"
     pl.DataFrame({"document_key": ["a"], "v": [1]}).write_parquet(source)

@@ -12,7 +12,22 @@ from marketdata.live import download, ingest
 from marketdata.utils.files import atomic_write_parquet, compute_file_sha256
 
 CATALOG = Path("data/audits/v17_20261030/documentary_control_rules_v8.json")
+LIVE_RULES = Path("data/live/regras_curadas.json")  # rules the researcher approved reading the curation queue of a live update; the v17 catalog never changes
 REGISTRATION_YEARS = 4  # a CVM registration brings the statements of at most the three fiscal years before it
+
+
+def release_catalog(root: Path) -> dict:
+    """The v17 catalog plus the curated rules of the live updates. They only reach the rows of new documents, as every rule of the catalog does here. A rule id
+    already in the catalog stops the preparation: a curated rule adds, it never replaces."""
+    catalog = json.loads((Path(root) / CATALOG).read_text("utf8"))
+    path = Path(root) / LIVE_RULES
+    if not path.exists():
+        return catalog
+    added = json.loads(path.read_text("utf8"))["rules"]
+    ids = [r["rule_id"] for r in catalog["rules"]] + [r["rule_id"] for r in added]
+    if len(ids) != len(set(ids)):
+        raise ValueError(f"{LIVE_RULES}: regra com o id de outra regra")
+    return catalog | {"rules": catalog["rules"] + added}
 
 
 def whole_history(root: Path, vintage: Path, years: set, codes: list) -> tuple:
@@ -146,7 +161,8 @@ def build(root: Path, vintage: Path, runs: dict, controls: Path, allowance: dict
         source = Path(config["documents"])
         receipt["linhas"][f"documentos_{variant}"] = appended_documents(source, new_documents, inputs / source.name)
         receipt["trocas"][str(source)] = str(inputs / source.name)
-    catalog = json.loads((root / CATALOG).read_text("utf8"))
+    catalog = release_catalog(root)
+    receipt["regras_curadas"] = len(json.loads((root / LIVE_RULES).read_text("utf8"))["rules"]) if (root / LIVE_RULES).exists() else 0
     receipt["linhas"]["controles"] = appended_controls(controls, frames, catalog, basic_config, allowance, inputs / Path(controls).name)
     receipt["trocas"][str(controls)] = str(inputs / Path(controls).name)
     return receipt

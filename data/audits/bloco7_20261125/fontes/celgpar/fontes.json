@@ -1,0 +1,12 @@
+[
+  {
+    "url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162684",
+    "arquivo": "fontes/celgpar/162684.zip",
+    "sha256": "249340af296b94e0a21b35b48bf2f72b8904eaec7910c1eb97969b8152da135a",
+    "bytes": 6547009,
+    "content_type": "text/html",
+    "tipo_conferido": "zip",
+    "consultado_em": "2026-11-25T16:31:56Z",
+    "documento": "162684"
+  }
+]

@@ -10,7 +10,7 @@ Lê a rodada e o release montado em C:/motor_execucoes/vivo_<rotulo>, sem regist
 5. a leitura sobre a pasta montada: a Ficha da 027693 abre; BRST3 sem data é ambíguo; com data em 2025, até o Bloco 8, responde a 026085;
 6. conferir_leitura e conferir_catalogo aprovados na publicação;
 7. a última tarefa da rodada terminou com código 0 (a pasta de tarefas guarda também as tentativas relançadas).
-Também registra a fila de curadoria por detector, o tempo da rodada e o disco. Saída: conferencia_ensaio.json.
+Também registra a fila de curadoria por detector, o tempo da rodada e o disco. Saída: conferencia_<rotulo>.json.
 """
 import argparse
 import json
@@ -129,7 +129,7 @@ def main(argv=None):
     report["rodada"]["ok"] = job["status"] == "finished" and job.get("returncode") == 0
     parts.append(report["rodada"]["ok"])
     report["tudo_ok"] = all(parts) and bool(report["conferencias"]) and all(c["ok"] for c in report["conferencias"].values())
-    (O / "conferencia_ensaio.json").write_text(json.dumps(report, ensure_ascii=False, indent=1, default=str), encoding="utf8")
+    (O / f"conferencia_{args.rotulo}.json").write_text(json.dumps(report, ensure_ascii=False, indent=1, default=str), encoding="utf8")
     print(json.dumps({k: (v.get("ok") if isinstance(v, dict) else v) for k, v in report.items()}, ensure_ascii=False, indent=1))
 
 

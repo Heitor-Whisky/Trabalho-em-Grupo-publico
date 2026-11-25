@@ -246,7 +246,9 @@ def _command(run: Run, kind: str, config: str, workers: int, log: Path, step: st
     return [python, "-m", "marketdata.live.incremental", str(run.root / LIMITED), str(earlier.work / step.split("_")[0]), str(run.work / "sem_mudanca.json"), kind, *limited]
 
 
-RUN_ENV = {"PYTHONIOENCODING": "utf-8", "MKL_THREADING_LAYER": "sequential", "MKL_CBWR": "COMPATIBLE", "PYTHONHASHSEED": "0", "PYTHONUTF8": "1"}
+# POLARS_MAX_THREADS: with one thread per core (20 here), the step that joins the 430 company files of the restated holds one large decompressed block per thread and
+# went past 21 GB in the Block 7 (25/11/2026); with 4 it peaks at 6.7 GB, and the joined file of the PIT came out byte for byte the same as with 20.
+RUN_ENV = {"PYTHONIOENCODING": "utf-8", "MKL_THREADING_LAYER": "sequential", "MKL_CBWR": "COMPATIBLE", "PYTHONHASHSEED": "0", "PYTHONUTF8": "1", "POLARS_MAX_THREADS": "4"}
 
 
 def _environment() -> dict:

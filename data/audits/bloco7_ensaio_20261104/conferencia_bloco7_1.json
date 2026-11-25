@@ -1,0 +1,214 @@
+{
+ "rotulo": "bloco7_1",
+ "conferido_em": "2026-11-25T14:09:59",
+ "preparo": {
+  "companhias_novas": [
+   "027693"
+  ],
+  "retirados_pela_curadoria": [
+   "125703"
+  ],
+  "novos": 311,
+  "selecao": {
+   "antes": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\round19\\selecao_v16.parquet",
+   "depois": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\round20\\selecao_20261103.parquet"
+  },
+  "sumidos": {
+   "sumidos": 347,
+   "no_arquivo_da_rodada": 347,
+   "com_versao_mais_nova": 347,
+   "so_dos_pacotes_do_rad": 0,
+   "ok": true
+  },
+  "ok": true
+ },
+ "reversionados": {
+  "documentos": [
+   [
+    "BR_CVM_018309",
+    "DFP",
+    "2025-12-31",
+    2,
+    "161560"
+   ],
+   [
+    "BR_CVM_021067",
+    "ITR",
+    "2026-06-30",
+    2,
+    "162703"
+   ],
+   [
+    "BR_CVM_025461",
+    "ITR",
+    "2026-06-30",
+    3,
+    "162117"
+   ]
+  ],
+  "todas_com_entrada_nova": true,
+  "esperado_no_recibo": 3,
+  "ok": true
+ },
+ "publicacao": {
+  "pit_no_rewrite": {
+   "contra": "release v17",
+   "celulas_conferidas": 3057411,
+   "reescritas": 0
+  },
+  "companhias_com_entrada_nova": 290,
+  "companhias_pelo_corte": 1,
+  "mudancas_inesperadas": 0,
+  "companhias_que_mudaram": 138,
+  "fora_das_esperadas": [],
+  "chaves_novas": 308,
+  "linhas": 19537,
+  "companhias": 430,
+  "deliver_companhias_novas": 1,
+  "deliver_companhias_novas_com_linhas": 290,
+  "ok": true
+ },
+ "companhia_nova": {
+  "linha": [
+   {
+    "name": "BRISANET SERVIÇOS DE TELECOMUNICAÇÕES S.A.",
+    "company_id": "BR_CVM_027693",
+    "ticker": "BRST3",
+    "codigo_cvm": "027693",
+    "cnpj": "04601397000128",
+    "sector": "Telecomunicações",
+    "situacao": "Ativo",
+    "observations": 12
+   }
+  ],
+  "referencias_no_painel": 12,
+  "entre_as_com_entrada_nova": true,
+  "ok": true
+ },
+ "leitura": {
+  "ficha_027693": {
+   "current_name": "BRISANET SERVIÇOS DE TELECOMUNICAÇÕES S.A.",
+   "cvm": "027693",
+   "cnpj": "04601397000128",
+   "current_sector": "Telecomunicações",
+   "tickers": [],
+   "referencias": 12
+  },
+  "brst3_sem_data": "ambiguo",
+  "brst3_em_2025_06_30": "BR_CVM_026085",
+  "ok": true
+ },
+ "conferencias": {
+  "conferir_leitura": {
+   "ok": true,
+   "relatorio": "C:\\motor_execucoes\\vivo_bloco7_1\\publicacao\\release\\conferencias\\conferencia_leitura.json",
+   "erro": null
+  },
+  "conferir_catalogo": {
+   "ok": true,
+   "relatorio": "C:\\motor_execucoes\\vivo_bloco7_1\\publicacao\\release\\conferencias\\conferencia_catalogo.json",
+   "erro": null
+  }
+ },
+ "fila_de_curadoria": {
+  "itens": 319,
+  "por_detector": {
+   "comparativo_consolidado_zerado": 3,
+   "consolidado_igual_individual": 3,
+   "escala_suspeita": 4,
+   "linha_nova": 308,
+   "quebra_fco": 1
+  },
+  "achados_fora_de_linha_nova": [
+   {
+    "company_id": "BR_CVM_005207",
+    "reference_date": "2026-09-30",
+    "document_id": "162675",
+    "detector": "comparativo_consolidado_zerado",
+    "detalhe": "janela 2025-01-01 a 2025-09-30: consolidado todo zero, individual não"
+   },
+   {
+    "company_id": "BR_CVM_005207",
+    "reference_date": "2026-09-30",
+    "document_id": "162675",
+    "detector": "consolidado_igual_individual",
+    "detalhe": "receita do período 457749000.0 nos dois escopos; comparativo 0.0 consolidado e 456649000.0 individual"
+   },
+   {
+    "company_id": "BR_CVM_008818",
+    "reference_date": "2026-09-30",
+    "document_id": "162723",
+    "detector": "comparativo_consolidado_zerado",
+    "detalhe": "janela 2025-07-01 a 2025-09-30: consolidado todo zero, individual não"
+   },
+   {
+    "company_id": "BR_CVM_012572",
+    "reference_date": "2026-09-30",
+    "document_id": "162640",
+    "detector": "consolidado_igual_individual",
+    "detalhe": "receita do período 186000.0 nos dois escopos; comparativo 1649000.0 consolidado e 1414000.0 individual"
+   },
+   {
+    "company_id": "BR_CVM_021180",
+    "reference_date": "2026-09-30",
+    "document_id": "162496",
+    "detector": "consolidado_igual_individual",
+    "detalhe": "receita do período 513000.0 nos dois escopos; comparativo 196000.0 consolidado e 185000.0 individual"
+   },
+   {
+    "company_id": "BR_CVM_024929",
+    "reference_date": "2026-09-30",
+    "document_id": "162171",
+    "detector": "comparativo_consolidado_zerado",
+    "detalhe": "janela 2025-01-01 a 2025-09-30: consolidado todo zero, individual não"
+   },
+   {
+    "company_id": "BR_CVM_027650",
+    "reference_date": "2023-12-31",
+    "document_id": "BR_CVM_027650|DFP|2023-12-31|1|139253",
+    "detector": "escala_suspeita",
+    "detalhe": "ativo 1000.0 contra mediana 71825500.0 da companhia"
+   },
+   {
+    "company_id": "BR_CVM_027650",
+    "reference_date": "2024-03-31",
+    "document_id": "BR_CVM_027650|ITR|2024-03-31|1|139077",
+    "detector": "escala_suspeita",
+    "detalhe": "ativo 1000.0 contra mediana 71825500.0 da companhia"
+   },
+   {
+    "company_id": "BR_CVM_027650",
+    "reference_date": "2024-06-30",
+    "document_id": "BR_CVM_027650|ITR|2024-06-30|1|140997",
+    "detector": "escala_suspeita",
+    "detalhe": "ativo 7000.0 contra mediana 71825500.0 da companhia"
+   },
+   {
+    "company_id": "BR_CVM_027650",
+    "reference_date": "2024-09-30",
+    "document_id": "BR_CVM_027650|ITR|2024-09-30|1|142387",
+    "detector": "escala_suspeita",
+    "detalhe": "ativo 12000.0 contra mediana 71825500.0 da companhia"
+   },
+   {
+    "company_id": "BR_CVM_027650",
+    "reference_date": "2026-09-30",
+    "document_id": "162720",
+    "detector": "quebra_fco",
+    "detalhe": "indireto depois de direto (consolidado: false)"
+   }
+  ]
+ },
+ "rodada": {
+  "tarefas": 1,
+  "inicio": "2026-11-25T13:45:18",
+  "fim": "2026-11-25T14:06:41",
+  "minutos": 21,
+  "status": "finished",
+  "codigo_de_saida": 0,
+  "pasta_gb": 28.2,
+  "livre_gb": 36.5,
+  "ok": true
+ },
+ "tudo_ok": true
+}
