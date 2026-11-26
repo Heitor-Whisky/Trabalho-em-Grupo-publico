@@ -19,6 +19,13 @@
 - **Bloco 7, preparo e ensaio geral, de 03 a 05/11/2026:** a publicação passou a dar à companhia nova a linha da planilha de referência e a marcá-la pela seleção da rodada (c1250701), e o roteiro do dia está no guia. O ensaio executou esse roteiro com a safra de 04/11/2026, do download à publicação montada sem registro: rodada completa de 430 companhias em 2h53, `pit_no_rewrite` limpo contra a v17, mudanças só nas companhias esperadas, a 027693 na tabela de companhias e na Ficha, e as duas conferências do release aprovadas. Detalhe em `data/audits/bloco7_ensaio_20261104/conferencia_ensaio.json`. A atualização real começa depois do prazo do ITR do 3T26 (14/11/2026), com rodada completa.
 - **Bloco 7, fechado em 25/11/2026:** primeiro release vivo registrado, `bloco7_1`, hoje o `latest`. A safra de 24/11/2026 trouxe 311 documentos, 287 deles do ITR 3T26, em 290 companhias. A rodada completa `bloco7` parou duas vezes na junção do reapresentado por memória. A causa era uma thread do Polars por núcleo, e agora a rodada usa 4 (`update.RUN_ENV`). Na fila de curadoria, o ITR 3T26 da Celgpar, em liquidação, veio com o formulário zerado e entrou com 54 zeros. Pela decisão D4/D11 da v17, o pesquisador mandou corrigir antes de publicar. A regra foi para `data/live/regras_curadas.json`, e o incremental `bloco7_1` recalculou só a Celgpar em 21 minutos. O `bloco7_1` tem `pit_no_rewrite` limpo contra a v17 (3.057.411 células), 19.537 linhas, 430 companhias e 308 chaves novas, e é idêntico ao `bloco7` fora da Celgpar. O `bloco7` não foi registrado. Detalhe em `data/audits/bloco7_ensaio_20261104/conferencia_bloco7_1.json` e no guia.
 
+- **Bloco 8, 8.0 em 26/11/2026:**
+  - **Sub-etapas:** o bloco foi dividido em sub-etapas, com três decisões do pesquisador: o calendário, a capitalização construída aqui e as janelas da Brisanet em todas as datas.
+  - **Inventário:** classifica os 53 insumos da formação e da base v17. A capitalização é o único insumo derivado que veio de fora do repositório: é do projeto irmão FF3 v2.23.
+  - **Receitas:** as cinco que saíram da árvore na limpeza de 24/10 foram restauradas do git.
+  - **Controle antes:** a formação e a base da v17, refeitas pelo código atual, dão a entrega. Na formação, 7 dos 10 arquivos saem iguais; na base, 67 dos 70. As diferenças restantes estão numa lista fechada de causas conferidas: ordem, caminho, identidade do código e o `vif` no último dígito.
+  - Detalhe em `data/audits/bloco8_20261126/LEIA_ME.md`.
+
 ## Contexto
 
 As Fases 0 a 6 do [plano do instrumento](PLANO_INSTRUMENTO.md) estão prontas sobre a v17. Este plano substitui as Fases 7 e 8 daquele documento e fecha as pendências adiadas das outras fases.
@@ -136,6 +143,26 @@ Depois de 15/11/2026, com o ITR do 3T26: download, escolha entre incremental e c
 - **Critério:** com as entradas da v17, a cadeia reproduz a base v17. Com as novas, as linhas antigas só mudam com causa registrada.
 - A base viva recebe nome próprio, com as linhas novas marcadas, e entra no kit de estudos.
 - **Fechamento:** a formação de 30/09/2026 só tem retorno em janeiro de 2027. Até lá, a extensão cobre sinais e a formação de 2026-06-30 com janela completa. O fator do NEFIN depende de safra nova.
+
+**Sub-etapas, decididas em 26/11/2026:**
+
+| Etapa | Conteúdo |
+|---|---|
+| 8.0 | Inventário dos insumos e controle antes, a v17 refeita pelo código atual |
+| 8.1 | Insumos derivados por comando em `marketdata/live/market.py`, por emenda; prova pelo trecho de 01/07 a 01/10/2026 refeito igual |
+| 8.2 | Safras de mercado (B3, Yahoo, CDI, NEFIN) e medida da sobreposição; o pesquisador escolhe a regra do histórico antigo |
+| 8.3 | Capitalização construída aqui, reproduzindo a da v17 |
+| 8.4 | Símbolos da leitura (BRST3 da 027693, ATMP3, CYRE4) num release novo, `bloco8_1` |
+| 8.5 | Formação viva até 30/09/2026, com trava contra a v17 e fila de curadoria do mercado |
+| 8.6 | Base viva, com as camadas curadas congeladas e as linhas novas marcadas |
+| 8.7 | Janeiro de 2027: retorno de 30/09 e sinais de 31/12 |
+
+**Decisões do pesquisador:**
+- **Calendário:** agora até os sinais de 30/09; o resto em janeiro.
+- **Capitalização:** construída neste repositório pela regra do FF3 v2.23, com as correções curadas da v17.
+- **Brisanet:** as janelas de `round20` valem em todas as datas. As linhas da 026085 depois de 04/12/2024 perdem o preço do BRST3, com causa, e a 027693 ganha as dela.
+
+O plano original previa de 2 a 3 dias. Com a capitalização e as camadas da base, são de 6 a 9 dias agora e cerca de 1 em janeiro.
 
 ## Fica para você
 

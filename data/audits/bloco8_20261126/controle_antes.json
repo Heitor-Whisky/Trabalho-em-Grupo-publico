@@ -1,0 +1,328 @@
+{
+ "formacao": {
+  "arquivos": {
+   "calendario.parquet": {
+    "igual": true,
+    "maior_diferenca": 0.0
+   },
+   "candidatos_liquidez.parquet": {
+    "igual": true,
+    "maior_diferenca": 0.0
+   },
+   "correcoes_retorno.csv": {
+    "igual": true
+   },
+   "demonstracoes_anteriores.parquet": {
+    "igual": true,
+    "maior_diferenca": 0.0
+   },
+   "instrumentos_sem_yahoo.csv": {
+    "igual": true
+   },
+   "manifest.json": {
+    "igual": false,
+    "chaves": [
+     "code"
+    ],
+    "causa": "code: a identidade do código mudou no Bloco 1 (fecho de imports)",
+    "causa_conferida": true
+   },
+   "painel_formacao.parquet": {
+    "igual": true,
+    "maior_diferenca": 2.708944180085382e-14
+   },
+   "por_data.csv": {
+    "igual": false,
+    "causa": "ordem das linhas: o Bloco 1 (82235d72) fez por_data.csv sair ordenado depois da junção; a v17 saiu desordenada",
+    "causa_conferida": true
+   },
+   "retornos_formacao.parquet": {
+    "igual": false,
+    "maior_diferenca": 0.0,
+    "colunas": [
+     "entry_snapshot",
+     "exit_snapshot"
+    ],
+    "causa": "entry_snapshot e exit_snapshot guardam o caminho do arquivo de preço; o controle usa caminhos absolutos",
+    "causa_conferida": true
+   },
+   "selecao_instrumentos.csv": {
+    "igual": true
+   }
+  },
+  "so_na_v17": {},
+  "so_no_novo": [],
+  "aprovado": true
+ },
+ "base": {
+  "arquivos": {
+   "base_gretl.csv": {
+    "igual": true
+   },
+   "base_gretl.parquet": {
+    "igual": true,
+    "maior_diferenca": 0.0
+   },
+   "base_principal.csv": {
+    "igual": true
+   },
+   "base_principal.parquet": {
+    "igual": true,
+    "maior_diferenca": 0.0
+   },
+   "cenarios_linhas_adicionais.csv": {
+    "igual": true
+   },
+   "cenarios_linhas_adicionais.parquet": {
+    "igual": true,
+    "maior_diferenca": 0.0
+   },
+   "cobertura_empresas.csv": {
+    "igual": true
+   },
+   "cobertura_empresas.parquet": {
+    "igual": true,
+    "maior_diferenca": 0.0
+   },
+   "cobertura_horizontes.csv": {
+    "igual": true
+   },
+   "cobertura_horizontes.parquet": {
+    "igual": true,
+    "maior_diferenca": 0.0
+   },
+   "cobertura_variaveis.csv": {
+    "igual": true
+   },
+   "cobertura_variaveis.parquet": {
+    "igual": true,
+    "maior_diferenca": 0.0
+   },
+   "colinearidade.csv": {
+    "igual": false,
+    "causa": "vif no último dígito, o mesmo de colinearidade.parquet",
+    "causa_conferida": true
+   },
+   "colinearidade.parquet": {
+    "igual": false,
+    "maior_diferenca": 3.552713678800501e-15,
+    "colunas": [
+     "vif"
+    ],
+    "causa": "vif no último dígito (até 1e-15 relativo): diagnóstico, fora da amostra e da estimação",
+    "causa_conferida": true
+   },
+   "composicao_macrossetor.csv": {
+    "igual": true
+   },
+   "composicao_macrossetor.parquet": {
+    "igual": true,
+    "maior_diferenca": 0.0
+   },
+   "composicao_setorial.csv": {
+    "igual": true
+   },
+   "composicao_setorial.parquet": {
+    "igual": true,
+    "maior_diferenca": 0.0
+   },
+   "config_used.json": {
+    "igual": true
+   },
+   "correlacoes.csv": {
+    "igual": true
+   },
+   "correlacoes.parquet": {
+    "igual": true,
+    "maior_diferenca": 0.0
+   },
+   "crescimento_extremos.csv": {
+    "igual": true
+   },
+   "crescimento_extremos.parquet": {
+    "igual": true,
+    "maior_diferenca": 0.0
+   },
+   "descritivas.csv": {
+    "igual": true
+   },
+   "descritivas.parquet": {
+    "igual": true,
+    "maior_diferenca": 0.0
+   },
+   "descritivas_originais.csv": {
+    "igual": true
+   },
+   "descritivas_originais.parquet": {
+    "igual": true,
+    "maior_diferenca": 0.0
+   },
+   "descritivas_w25.csv": {
+    "igual": true
+   },
+   "descritivas_w25.parquet": {
+    "igual": true,
+    "maior_diferenca": 0.0
+   },
+   "dicionario.csv": {
+    "igual": true
+   },
+   "dicionario.parquet": {
+    "igual": true,
+    "maior_diferenca": 0.0
+   },
+   "estado_empresa_data.parquet": {
+    "igual": true,
+    "maior_diferenca": 0.0
+   },
+   "estado_horizonte_3.csv": {
+    "igual": true
+   },
+   "estado_horizonte_3.parquet": {
+    "igual": true,
+    "maior_diferenca": 0.0
+   },
+   "extremos_inspecao.csv": {
+    "igual": true
+   },
+   "extremos_inspecao.parquet": {
+    "igual": true,
+    "maior_diferenca": 0.0
+   },
+   "filtros_perdas.csv": {
+    "igual": true
+   },
+   "filtros_perdas.parquet": {
+    "igual": true,
+    "maior_diferenca": 0.0
+   },
+   "identificadores_empresas.csv": {
+    "igual": true
+   },
+   "identificadores_empresas.parquet": {
+    "igual": true,
+    "maior_diferenca": 0.0
+   },
+   "janelas_removidas.csv": {
+    "igual": true
+   },
+   "janelas_removidas.parquet": {
+    "igual": true,
+    "maior_diferenca": 0.0
+   },
+   "lacunas_amostra.csv": {
+    "igual": true
+   },
+   "lacunas_amostra.parquet": {
+    "igual": true,
+    "maior_diferenca": 0.0
+   },
+   "limites_winsorizacao.csv": {
+    "igual": true
+   },
+   "limites_winsorizacao.parquet": {
+    "igual": true,
+    "maior_diferenca": 0.0
+   },
+   "limites_winsorizacao_w25.csv": {
+    "igual": true
+   },
+   "limites_winsorizacao_w25.parquet": {
+    "igual": true,
+    "maior_diferenca": 0.0
+   },
+   "manifest.json": {
+    "igual": false,
+    "chaves": [
+     "code_sha256",
+     "configuration_sha256",
+     "outputs",
+     "signature"
+    ],
+    "causa": "identidade do código, sha da configuração (caminhos absolutos) e sha das saídas, que muda com o vif",
+    "causa_conferida": true
+   },
+   "metadados_regressoras.csv": {
+    "igual": true
+   },
+   "metadados_regressoras.parquet": {
+    "igual": true,
+    "maior_diferenca": 0.0
+   },
+   "mudancas_winsorizacao.csv": {
+    "igual": true
+   },
+   "mudancas_winsorizacao.parquet": {
+    "igual": true,
+    "maior_diferenca": 0.0
+   },
+   "observacoes_auditadas.parquet": {
+    "igual": true,
+    "maior_diferenca": 0.0
+   },
+   "por_ano.csv": {
+    "igual": true
+   },
+   "por_ano.parquet": {
+    "igual": true,
+    "maior_diferenca": 0.0
+   },
+   "por_ano_sinal.csv": {
+    "igual": true
+   },
+   "por_ano_sinal.parquet": {
+    "igual": true,
+    "maior_diferenca": 0.0
+   },
+   "por_empresa.csv": {
+    "igual": true
+   },
+   "por_empresa.parquet": {
+    "igual": true,
+    "maior_diferenca": 0.0
+   },
+   "restricoes_gretl.inp": {
+    "igual": true
+   },
+   "sensibilidade.csv": {
+    "igual": true
+   },
+   "sensibilidade.parquet": {
+    "igual": true,
+    "maior_diferenca": 0.0
+   },
+   "sobreposicoes.csv": {
+    "igual": true
+   },
+   "sobreposicoes.parquet": {
+    "igual": true,
+    "maior_diferenca": 0.0
+   },
+   "summary.json": {
+    "igual": true
+   },
+   "universo_amostra.csv": {
+    "igual": true
+   },
+   "universo_amostra.parquet": {
+    "igual": true,
+    "maior_diferenca": 0.0
+   },
+   "variacao_interna.csv": {
+    "igual": true
+   },
+   "variacao_interna.parquet": {
+    "igual": true,
+    "maior_diferenca": 0.0
+   }
+  },
+  "so_na_v17": {
+   "LEIA_ME_BASE_DIDATICA_V17.md": "texto da entrega (selo)",
+   "abrir_no_gretl.inp": "passo gretl da cadeia",
+   "calendario_gretl.csv": "passo gretl da cadeia"
+  },
+  "so_no_novo": [],
+  "aprovado": true
+ },
+ "aprovado": true
+}

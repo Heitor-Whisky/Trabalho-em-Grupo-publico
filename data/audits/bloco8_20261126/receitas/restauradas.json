@@ -1,0 +1,47 @@
+{
+ "commit": "fc97ac4243e58d6dd5eab8c3440a526e6f793595",
+ "arquivos": {
+  "data/research/precos_yahoo_v12_20261017/gerar_pedido.py": {
+   "papel": "pedido de extração do Yahoo para os símbolos novos",
+   "gravado_em": "data/research/precos_yahoo_v12_20261017/gerar_pedido.py",
+   "sha256": "0a5c45674b9273962c8d8bcd0198d7d5a97f8abd0ac4bf0c85958f2a26fa0f6d",
+   "bytes": 3733
+  },
+  "data/research/precos_yahoo_v12_20261017/consolidar.py": {
+   "papel": "consolidação das capturas do Yahoo em precos.parquet e fontes.csv",
+   "gravado_em": "data/research/precos_yahoo_v12_20261017/consolidar.py",
+   "sha256": "bce9022c09ed28c1ef5b528d9efc2fd132c39dfc9f992a0465aa0a955fad8de3",
+   "bytes": 7803
+  },
+  "data/research/precos_yahoo_v12_20261017/LEIA_ME.md": {
+   "papel": "texto da coleta do Yahoo v12",
+   "gravado_em": "data/research/precos_yahoo_v12_20261017/LEIA_ME.md.txt",
+   "sha256": "a2f7d0fbffece011566397a6fb462676b366c40ce713d1bb5b42a985c3bc583a",
+   "bytes": 2099
+  },
+  "data/research/eventos_b3_v12_20261017/coletar_eventos.py": {
+   "papel": "coleta dos proventos e eventos em ações na consulta pública da B3",
+   "gravado_em": "data/research/eventos_b3_v12_20261017/coletar_eventos.py",
+   "sha256": "3244560115a17c1b8885a7f4b0f7ab80b126dfcdb45b0b82a57038b5798782d7",
+   "bytes": 3679
+  },
+  "data/research/eventos_b3_v12_20261017/LEIA_ME.md": {
+   "papel": "texto da coleta de eventos v12",
+   "gravado_em": "data/research/eventos_b3_v12_20261017/LEIA_ME.md.txt",
+   "sha256": "28c232cdd10859d10d2c8b9ca57cbefe122c777de951bfd249cb3281b5590387",
+   "bytes": 1282
+  },
+  "data/audits/formacao_v12_20261017/candidatos/preparar_candidatos_v12.py": {
+   "papel": "candidatos: papéis, classes, janelas e antecessores",
+   "gravado_em": "data/audits/formacao_v12_20261017/candidatos/preparar_candidatos_v12.py",
+   "sha256": "08c7b5a2ed571380317b08fc0cf2489b26a021c380ee5723c3dc0617d1b5c40e",
+   "bytes": 38622
+  },
+  "data/audits/formacao_v11_20261004/liquidez_cotahist/montar_volumes.py": {
+   "papel": "volumes de liquidez da COTAHIST",
+   "gravado_em": "data/audits/formacao_v11_20261004/liquidez_cotahist/montar_volumes.py",
+   "sha256": "5ab51a3abed33726deea54a9b662bf006590bfc25b1f6540bf8b20c25a4a9b8e",
+   "bytes": 6251
+  }
+ }
+}
