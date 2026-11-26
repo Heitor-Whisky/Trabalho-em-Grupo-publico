@@ -1,0 +1,12 @@
+{
+ "origem": "data/research/ff3_capitalizacao_v17_20261030/capitalizacao_documental_contemporanea.parquet",
+ "origem_sha256": "7bc1b0b9bcf424e9cd3e6e57a2617b5652cd48fbc2a217bcb25ea2bf54f4e29b",
+ "decisoes": "data/audits/bloco8_20261126/curadoria_capitalizacao/decisoes_setembro.csv",
+ "decisoes_sha256": "ad58329a31a388710dee24ff7f230b52e7dce605b074a6d1dd10d99f6e15542e",
+ "linhas": 64391,
+ "corrigidas": 1,
+ "por_regra": {
+  "classe_pn_fora_da_soma": 1
+ },
+ "saida_sha256": "0d211ca108d618e2fd7c67609886f6316c17bf46942d899d662355a2c510aacd"
+}

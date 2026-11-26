@@ -175,3 +175,49 @@ Os insumos da v17 até 01/10/2026 ficam como estão, e cada safra nova só esten
 - o histórico perdido de EMAE3, EMAE4 e RAIZ4.
 
 A trava da 8.5 contra a v17 não ganha causa por revisão de fonte.
+
+## 8.3 Capitalização (26/11/2026)
+
+### Dimensão e decisões do pesquisador
+
+A capitalização da v17 vem do FF3 v2.23 (projeto "Trabalho Fama 3 Fatores"), com as correções da v12.3, v12.4, v15, v15.3 e v17. A cadeia do FF3 tem cerca de 2.700 linhas:
+- leitura dos documentos de ações (`e02`);
+- capitalização com o motor de quantidades por classe (`e04`, `motor_quantidades`);
+- sucessões;
+- a variante contemporânea.
+
+Ela lê também o FRE e recuperações curadas de 14 versões. A estimativa de 1 a 2 dias do plano não valia. O [diagnóstico](diagnostico_capitalizacao.py) ([saída](diagnostico_capitalizacao.txt)) mostrou duas coisas:
+- **Setembro já existe.** O arquivo congelado vai até 2026-10. Setembro tem 279 companhias com valor, e todas as âncoras foram entregues até 30/09.
+- **Sem a curadoria da v17.** A curadoria só corrigiu meses de formação até 2026-06, e uma falha persistente do FF3 chega a setembro sem correção.
+- **Regra simples:** nos últimos 24 meses, 79% das linhas (5.747 de 7.284) saíram de um único documento, sem projeção, estimativa nem classes PN extras.
+
+Decisões do pesquisador (26/11/2026):
+1. **Agora:** o arquivo congelado da v17 vale para os sinais de 30/09, com a curadoria da v17 estendida a 2026-09 pelo mesmo critério.
+2. **Janeiro de 2027:** a capitalização nova sai do próprio FF3 v2.23, rodado sobre as safras novas e emendado. Isso substitui a decisão anterior de construir a capitalização neste repositório.
+3. **Prova:** a reprodução da v17 vale nos últimos 12 meses (2025-10 a 2026-09), não desde 2010, porque o passado fica congelado.
+
+### Curadoria de 2026-09
+
+[triagem_setembro.py](curadoria_capitalizacao/triagem_setembro.py) tria as linhas de 2026-09 por três critérios:
+- a porta da v17, |ln(valor / série de mercado)| > ln 2;
+- as regras persistentes da v17;
+- o salto de quantidade desde junho.
+
+Cada linha triada é posta ao lado da composição do capital do último ITR ou DFP entregue até 30/09, na safra da CVM de 24/11.
+
+[decisoes_setembro.csv](curadoria_capitalizacao/decisoes_setembro.csv) traz as decisões das 28 companhias triadas:
+
+| Decisão | Companhias |
+|---|---|
+| corrigir, `classe_pn_fora_da_soma` | Schulz: 0,681 bi → 1,590 bi, pela composição do ITR 2T26 (ID 160644, entregue em 13/08). O valor novo é igual à série |
+| manter, documento confere | 9 |
+| manter, evento da B3 projetado pelo FF3 | 4: João Fortes, Toky, Orizon, Azevedo & Travassos Energia. O ITR de junho está na escala antiga, e a série da AZTE não tem o grupamento |
+| manter, documento novo até a data | 3: Light e Paranapanema (aumentos da recuperação judicial), OceanPact (cisão). A série usa a quantidade antiga |
+| manter, série divergente | 2 (Suzano, Azul): o FF3 é igual ao ITR |
+| manter, como na v17 | MEAL3 (`serie_errada`), Contax, Gafisa e Infracommerce (`nao_examinado`); a regra de direitos econômicos da v12.3 já está em 2026-09 |
+| manter, `nao_examinado` | RPMG (o último ITR é o 2T25), Revee, **Tenda** |
+| sem valor | 1 |
+
+**Tenda:** o ITR 2T26 e o FRE de 10/09 dizem 57.430.152 ações, contra 122.578.152 em junho. Não há evento na B3, e o preço não saltou. A série dá 2,1 vezes. Fica `nao_examinado` até as notas do ITR 2T26, do RAD, serem lidas.
+
+[data/research/ff3_capitalizacao_bloco8_20261126/corrigir.py](../../research/ff3_capitalizacao_bloco8_20261126/corrigir.py) grava a capitalização do Bloco 8: a da v17 com a linha da Schulz em 2026-09. As travas são as do `corrigir.py` da v17, e as linhas até 2026-06 são as da v17.

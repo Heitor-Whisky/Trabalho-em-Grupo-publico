@@ -36,6 +36,13 @@
     - Yahoo: igual dentro do ruído do provedor, exceto o dividendo de 30/04/2026 do CPFE3, que o Yahoo mudou contra o valor da B3. EMAE3, EMAE4 e RAIZ4 perderam o histórico.
     - O trecho de 01/07 a 01/10, refeito com as fontes novas, difere da v17 só na PNVL (1,8e-5).
   - **Decisão do pesquisador (26/11/2026):** congelar e emendar. O passado da v17 não muda com a safra; as revisões da fonte ficam listadas em `data/audits/bloco8_20261126/LEIA_ME.md`, sem aplicação.
+- **Bloco 8, 8.3 em 26/11/2026:**
+  - **Capitalização:** a cadeia do FF3 é muito maior que o previsto (cerca de 2.700 linhas, mais o FRE e as recuperações curadas).
+  - **Decisões do pesquisador:**
+    - os sinais de 30/09 usam o arquivo congelado da v17, com a curadoria estendida a 2026-09;
+    - em janeiro, a capitalização nova sai do FF3 v2.23 rodado nas safras novas, o que substitui a decisão de construí-la aqui;
+    - a prova cobre os últimos 12 meses.
+  - **Curadoria de setembro:** 28 companhias triadas; 1 correção (Schulz, classe PN fora da soma). A Tenda fica pendente das notas do ITR 2T26.
 
 ## Contexto
 
