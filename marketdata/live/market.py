@@ -52,16 +52,25 @@ SPLICE_CHECK = ["close", "isin", "dist_number", "cash_per_share", "share_ratio",
 # COTAHIST
 
 def parse_cotahist_vista(source: Path, target: Path) -> dict:
-    """One yearly COTAHIST ZIP, spot market (010), every ticker, as data/research/cotahist_vista_v11_20261004/extrair.py wrote it."""
+    """One yearly COTAHIST ZIP, spot market (010), every ticker, as data/research/cotahist_vista_v11_20261004/extrair.py wrote it.
+    A detail line of another market reaches the parser blank (its number kept): the parser checks the length of every detail line
+    before it selects the market, and B3 has published a line of another market one character too long (COTAHIST_A2026 of 26/11/2026,
+    line 1,957,539: FR0T5L, market 017, a UTF-8 "Â" in a latin1 file). A spot-market line of another length still stops the read.
+    The blanked lines of a wrong length are returned."""
     source, target = Path(source), Path(target)
     if target.exists():
         raise FileExistsError(f"já existe: {target}")
     digest = compute_file_sha256(source)
-    parser, parts, offset = CotahistParser(), [], 0
+    parser, parts, offset, odd = CotahistParser(), [], 0, []
     with zipfile.ZipFile(source) as archive:
         (name,) = [n for n in archive.namelist() if n.lower().endswith(".txt")]
         with io.TextIOWrapper(archive.open(name), encoding="latin1") as stream:
             while lines := list(islice(stream, 100_000)):
+                other = [i for i, line in enumerate(lines) if line.startswith("01") and line[24:27] != "010"]
+                odd += [{"linha": offset + i + 1, "mercado": lines[i][24:27], "ticker": lines[i][12:24].strip(), "pregao": lines[i][2:10],
+                         "tamanho": len(lines[i].rstrip("\r\n"))} for i in other if len(lines[i].rstrip("\r\n")) != 245]
+                for i in other:
+                    lines[i] = ""
                 frame = parser.parse_lines(lines, market_types={"010"}, source_file=source.name)
                 if not frame.is_empty():
                     parts.append(frame.with_columns((pl.col("source_line") + offset).alias("source_line")).drop("ingestion_timestamp"))
@@ -70,7 +79,7 @@ def parse_cotahist_vista(source: Path, target: Path) -> dict:
     out = pl.concat(parts).with_columns(pl.lit(digest).alias("source_sha256"))
     out.write_parquet(target, compression="zstd")
     return {"source": str(source), "source_sha256": digest, "rows": out.height, "first": out["date"].min(), "last": out["date"].max(),
-            "target_sha256": compute_file_sha256(target)}
+            "target_sha256": compute_file_sha256(target), "other_market_lines_of_wrong_length": odd}
 
 
 def vista_quotes(paths: Iterable[Path], tickers: Iterable[str], bdi: Iterable[str], alert_bdi: Iterable[str] = (),
@@ -140,6 +149,14 @@ def live_symbols(frozen: pl.DataFrame, cut: date, stale_days: int = STALE_DAYS) 
     belong to another security by now."""
     last = frozen.filter(pl.col("date") <= cut).sort("provider_symbol", "date").group_by("provider_symbol", maintain_order=True).last()
     return last.filter(pl.col("date") >= cut - timedelta(days=stale_days))
+
+
+def quotes_start(frozen: pl.DataFrame, cut: date, context: int = 2, stale_days: int = STALE_DAYS) -> date:
+    """First date the quotes of a tail must cover: the oldest of the last ``context`` frozen bars of the live symbols (extend_b3_series
+    recomputes them). A thin share's context can be older than its last bar by months (EQPA6: 18/07/2025 before a cut of 01/10/2026)."""
+    live = set(live_symbols(frozen, cut, stale_days)["provider_symbol"])
+    bars = frozen.filter(pl.col("provider_symbol").is_in(sorted(live)) & (pl.col("date") <= cut)).sort("provider_symbol", "date")
+    return bars.group_by("provider_symbol", maintain_order=True).tail(context)["date"].min() if bars.height else cut
 
 
 def lineage_tickers(live: pl.DataFrame) -> list:

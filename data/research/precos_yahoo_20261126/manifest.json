@@ -1,0 +1,23 @@
+{
+ "baixado_em": "2026-11-26",
+ "configuracao": "data/audits/formacao_v17_20261030/formacao_v17.json",
+ "inicio": "2010-01-01",
+ "fim": "2026-11-25",
+ "simbolos": 360,
+ "por_situacao": [
+  {
+   "status": "observed",
+   "len": 359
+  },
+  {
+   "status": "provider_symbol_not_found",
+   "len": 1
+  }
+ ],
+ "linhas": 1242478,
+ "sha256": {
+  "precos.parquet": "b0695cb9bf3cb00d548c9f4acf69c8d3e27c8345b5248ecd1a5b4fac633c5394",
+  "fontes.csv": "41d33a599c59da79afaa64a5e0ebd42e0505c44c399ec6c1918f27955f858617",
+  "cobertura.csv": "96e0df7ed7745f8b5bed04e4250cbe17d3327e789e5325ea04ac11d4c0d540ae"
+ }
+}

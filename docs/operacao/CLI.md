@@ -215,7 +215,8 @@ Guarda uma safra datada do NEFIN ou do CDI, com sha256. Uma safra existente nunc
 
 | Argumento | Obrigatório | Padrão | Descrição |
 |---|---|---|---|
-| `<fonte>` | sim |  | cvm: os ZIPs de DFP e ITR deste ano e dos seis anteriores, o cadastro e o FCA, numa safra datada em data/raw/safras Opções: `nefin`, `cdi`, `cvm`. |
+| `<fonte>` | sim |  | cvm: os ZIPs de DFP e ITR deste ano e dos seis anteriores, o cadastro e o FCA, numa safra datada em data/raw/safras; b3: o COTAHIST do ano e os eventos B3 dos emissores das séries da formação v17; yahoo: o gráfico diário dos símbolos do Yahoo da formação v17 Opções: `nefin`, `cdi`, `cvm`, `b3`, `yahoo`. |
+| `--fim` | não |  | em yahoo, o último pregão pedido (AAAA-MM-DD); padrão, o último pregão da safra mais recente do COTAHIST |
 
 ### `atualizar`
 

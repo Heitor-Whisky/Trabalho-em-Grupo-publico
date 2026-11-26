@@ -152,3 +152,9 @@ def test_add_candidates_refuses_a_known_ticker():
     assert out.height == 2 and out["instrument_id"][1] not in (None, "x")
     with pytest.raises(ValueError):
         market.add_candidates(c, [{"company_id": "C1", "ticker": "ABCD3", "isin": "BR1"}])
+
+
+def test_quotes_start_reaches_the_context_of_a_thin_share():
+    frozen = pl.DataFrame({"provider_symbol": ["A.B3"] * 3 + ["B.B3"], "date": [date(2025, 1, 2), date(2025, 7, 18), date(2025, 11, 3), date(2026, 9, 30)]})
+    assert market.quotes_start(frozen, date(2026, 10, 1)) == date(2025, 7, 18)
+    assert market.quotes_start(frozen, date(2026, 10, 1), stale_days=31) == date(2026, 9, 30)

@@ -1,0 +1,132 @@
+import json
+import shutil
+from datetime import date
+from types import SimpleNamespace
+
+import polars as pl
+import pytest
+
+from marketdata.live import market, market_sources as ms
+
+
+def test_issuer_codes_gives_a_shared_code_to_the_last_company():
+    a = pl.DataFrame({"company_id": ["OLD", "OLD"], "date": [date(2014, 1, 2), date(2014, 6, 2)], "source_ticker": ["AMBV4", "AMBV4"],
+                      "provider_symbol": ["AMBV4.B3", "AMBV4.B3"]})
+    b = pl.DataFrame({"company_id": ["NEW", "NEW"], "date": [date(2013, 1, 2), date(2026, 9, 30)], "source_ticker": ["AMBV4", "ABEV3"],
+                      "provider_symbol": ["ABEV3.B3", "ABEV3.B3"]})
+    company_of, shared = ms.issuer_codes([a, b])
+    assert company_of == {"AMBV": "OLD", "ABEV": "NEW"}
+    assert [(s["code"], s["companhias"], s["escolhida"]) for s in shared] == [("AMBV", ["NEW", "OLD"], "OLD")]
+
+
+def test_renew_cotahist_writes_a_new_dated_vintage_and_refuses_an_existing_one(tmp_path, sample_cotahist_zip, monkeypatch):
+    class Downloader:
+        def download_file(self, url, destination, **kwargs):
+            shutil.copyfile(sample_cotahist_zip, destination)
+            return SimpleNamespace(success=True, error_message=None)
+
+    out = ms.renew_cotahist(tmp_path, date(2026, 11, 26), 2023, downloader=Downloader())
+    folder = tmp_path / "data/research/cotahist_b3_20261126"
+    assert out["safra"] == str(folder) and not (folder.with_name(folder.name + ".parcial")).exists()
+    assert out["vista"]["linhas"] == 3 and out["vista"]["ultimo_pregao"] == "2023-01-02"
+    assert pl.read_parquet(folder / "vista/COTAHIST_VISTA_2023.parquet").height == 3
+    assert ms.latest_cotahist(tmp_path) == folder
+    (tmp_path / ms.OLD_VISTA).mkdir(parents=True)
+    for year in (2022, 2023):
+        pl.DataFrame({"x": [1]}).write_parquet(tmp_path / ms.OLD_VISTA / f"COTAHIST_VISTA_{year}.parquet")
+    assert [p.name for p in ms.vintage_vista(tmp_path)] == ["COTAHIST_VISTA_2022.parquet", "COTAHIST_VISTA_2023.parquet"]
+    assert ms.vintage_vista(tmp_path)[-1].parent == folder / "vista"
+    with pytest.raises(FileExistsError):
+        ms.renew_cotahist(tmp_path, date(2026, 11, 26), 2023, downloader=Downloader())
+
+
+def yahoo_setup(tmp_path):
+    old = tmp_path / "data/research/precos_yahoo_v17/workspace"
+    rows = []
+    for symbol, binding in (("ABCD3.SA", {"isin": "BR1"}), ("^BVSP", {})):
+        snap = old / symbol
+        snap.mkdir(parents=True)
+        (snap / "manifest.json").write_text(json.dumps({"query": {"symbol": symbol, "start": "2010-01-01", "binding": binding}}))
+        rows.append({"provider_symbol": symbol, "status": "observed", "snapshot": str(snap.relative_to(tmp_path)).replace("/", "\\")})
+    rows.append({"provider_symbol": "GONE3.SA", "status": "provider_symbol_not_found", "snapshot": "x"})
+    pl.DataFrame(rows).write_csv(tmp_path / "data/research/precos_yahoo_v17/fontes.csv")
+    config = tmp_path / "cfg/formacao.json"
+    config.parent.mkdir()
+    config.write_text(json.dumps({"inputs": {"sources": "../data/research/precos_yahoo_v17/fontes.csv"}}))
+    return config.relative_to(tmp_path)
+
+
+class FakeYahoo:
+    def __init__(self, research):
+        self.research, self.request = research, None
+
+    def fetch(self, request):
+        self.request = request
+        partial = next(p for p in self.research.iterdir() if p.name.endswith(".parcial"))
+        snap = partial / "workspace/yahoo/k/s"
+        snap.mkdir(parents=True)
+        prices = pl.DataFrame({"provider_symbol": ["ABCD3.SA"], "isin": ["BR1"], "date": [date(2026, 11, 25)], "open": [1.0], "high": [1.0],
+                               "low": [1.0], "close": [1.0], "adjusted_close": [1.0], "adjusted_close_returned": [True], "volume": [10.0],
+                               "currency": ["BRL"], "timezone": ["America/Sao_Paulo"]})
+        coverage = pl.DataFrame({"provider_symbol": ["ABCD3.SA", "^BVSP"], "status": ["observed_completeness_unknown", "provider_query_rejected"]})
+        return ({"prices": prices, "coverage": coverage},
+                {"snapshots": [{"path": str(snap), "status": "observed", "query": {"symbol": "ABCD3.SA"}, "hashes": {"chart.json": "h"}, "obtained_at": "t"}]})
+
+
+def test_renew_yahoo_repeats_the_formation_request_up_to_a_closed_session(tmp_path):
+    research = tmp_path / "data/research"
+    config = yahoo_setup(tmp_path)
+    with pytest.raises(ValueError, match="encerrado"):
+        ms.renew_yahoo(tmp_path, date(2026, 11, 26), date(2026, 11, 26), config=config, source=FakeYahoo(research))
+    fake = FakeYahoo(research)
+    out = ms.renew_yahoo(tmp_path, date(2026, 11, 26), date(2026, 11, 25), config=config, source=fake)
+    assert fake.request.identifiers == ["ABCD3.SA", "^BVSP"] and fake.request.bindings == {"ABCD3.SA": {"isin": "BR1"}}
+    assert str(fake.request.start) == "2010-01-01" and str(fake.request.end) == "2026-11-25"
+    folder = tmp_path / "data/research/precos_yahoo_20261126"
+    fontes = pl.read_csv(folder / "fontes.csv")
+    assert fontes.rows() == [("ABCD3.SA", "observed", "data/research/precos_yahoo_20261126/workspace/yahoo/k/s", "h", "t"),
+                             ("^BVSP", "provider_query_rejected", None, None, None)]
+    assert pl.read_parquet(folder / "precos.parquet")["volume"].dtype == pl.Int64
+    assert out["fim"] == "2026-11-25" and out["linhas"] == 1
+
+
+def test_vista_blanks_other_market_lines_of_a_wrong_length(tmp_path):
+    import zipfile
+
+    from conftest import make_cotahist_line
+
+    def archive(name, *lines):
+        path = tmp_path / name
+        with zipfile.ZipFile(path, "w") as z:
+            z.writestr("COTAHIST_A2026.TXT", "".join(lines).encode("latin1"))
+        return path
+
+    spot = make_cotahist_line(data="20261022", codneg="ABCD3")
+    # The B3 line of 26/11/2026: a UTF-8 "Â" read as latin1 adds one character to a market 017 line.
+    term = make_cotahist_line(data="20261022", codneg="FR0T5L", tpmerc="017", nomres="FROTA OCEANI")
+    term = term[:27] + "FROTA OCEÃ\x82NI" + term[39:]
+    out = market.parse_cotahist_vista(archive("a.zip", term, spot), tmp_path / "a.parquet")
+    assert out["rows"] == 1 and pl.read_parquet(tmp_path / "a.parquet")["source_line"].to_list() == [2]
+    assert out["other_market_lines_of_wrong_length"] == [{"linha": 1, "mercado": "017", "ticker": "FR0T5L", "pregao": "20261022", "tamanho": 246}]
+    with pytest.raises(ValueError, match="245"):
+        market.parse_cotahist_vista(archive("b.zip", spot[:30] + "x" + spot[30:]), tmp_path / "b.parquet")
+
+
+def test_promote_tries_again_while_the_folder_is_held(tmp_path, monkeypatch):
+    partial, target = tmp_path / "a.parcial", tmp_path / "a"
+    partial.mkdir()
+    real, calls = type(partial).rename, []
+
+    def rename(self, other):
+        calls.append(1)
+        if len(calls) < 3:
+            raise PermissionError("held")
+        return real(self, other)
+
+    monkeypatch.setattr(type(partial), "rename", rename)
+    ms._promote(partial, target, sleep=lambda s: None)
+    assert target.exists() and len(calls) == 3
+    partial.mkdir()
+    calls.clear()
+    with pytest.raises(PermissionError):
+        ms._promote(partial, tmp_path / "b", attempts=2, sleep=lambda s: None)

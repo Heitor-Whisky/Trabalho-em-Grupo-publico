@@ -1,0 +1,23 @@
+{
+ "url": "https://bvmf.bmfbovespa.com.br/InstDados/SerHist/COTAHIST_A2026.ZIP",
+ "baixado_em": "2026-11-26",
+ "ano": 2026,
+ "arquivo": "COTAHIST_A2026.ZIP",
+ "sha256": "7a05542e53aadbfeaf39324d926911d97b477730776268c448349680b0d9fdd6",
+ "vista": {
+  "arquivo": "vista/COTAHIST_VISTA_2026.parquet",
+  "sha256": "e15d7c91a335c614d9ce963e211398e60cb7e70e2e244656040e0483f7313c13",
+  "linhas": 319967,
+  "primeiro_pregao": "2026-01-02",
+  "ultimo_pregao": "2026-11-25",
+  "linhas_de_outro_mercado_com_tamanho_errado": [
+   {
+    "linha": 1957539,
+    "mercado": "017",
+    "ticker": "FR0T5L",
+    "pregao": "20261022",
+    "tamanho": 246
+   }
+  ]
+ }
+}

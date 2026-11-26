@@ -1,0 +1,1931 @@
+{
+ "safras": {
+  "cotahist": "cotahist_b3_20261126",
+  "eventos": "eventos_b3_20261126",
+  "yahoo": "precos_yahoo_20261126",
+  "cdi": "cdi_bcb_20261126",
+  "nefin": "nefin_20261018"
+ },
+ "fim_v17": "2026-10-01",
+ "fim_safra": "2026-11-25",
+ "cotahist": {
+  "leitor_refaz_a_v11": true,
+  "zip_v17_sha256": "fa9352381318ab500c4dd97aaca9b5f93cb00ea6c0306d8ffff926390d83bda9",
+  "zip_novo_sha256": "7a05542e53aadbfeaf39324d926911d97b477730776268c448349680b0d9fdd6",
+  "linhas_v17": 267107,
+  "linhas_novas_ate_0110": 267107,
+  "so_v17": 0,
+  "so_safra_nova": 0,
+  "linhas_iguais_com_outro_numero": 267106,
+  "exemplos_so_v17": [],
+  "exemplos_so_nova": [],
+  "linhas_depois_de_0110": 52860,
+  "ultimo_pregao": "2026-11-25",
+  "linhas_de_outro_mercado_com_tamanho_errado": [
+   {
+    "linha": 1957539,
+    "mercado": "017",
+    "ticker": "FR0T5L",
+    "pregao": "20261022",
+    "tamanho": 246
+   }
+  ]
+ },
+ "eventos": {
+  "codigos_consultados": 492,
+  "codigos_compartilhados": [
+   {
+    "code": "AMBV",
+    "companhias": [
+     "BR_CVM_018112",
+     "BR_CVM_023264"
+    ],
+    "ultima_barra": [
+     "2013-11-08",
+     "2013-11-08"
+    ],
+    "escolhida": "BR_CVM_023264"
+   },
+   {
+    "code": "GETI",
+    "companhias": [
+     "BR_CVM_018350",
+     "BR_CVM_018970"
+    ],
+    "ultima_barra": [
+     "2015-12-30",
+     "2015-12-30"
+    ],
+    "escolhida": "BR_CVM_018970"
+   },
+   {
+    "code": "IMCH",
+    "companhias": [
+     "BR_CVM_022438",
+     "BR_CVM_023574"
+    ],
+    "ultima_barra": [
+     "2015-03-30",
+     "2015-03-30"
+    ],
+    "escolhida": "BR_CVM_023574"
+   }
+  ],
+  "emissores_por_situacao": [
+   {
+    "status": "nome_cotahist",
+    "len": 68
+   },
+   {
+    "status": "nome_cotahist_emissor_divergente",
+    "len": 9
+   },
+   {
+    "status": "ok",
+    "len": 415
+   }
+  ],
+  "dinheiro": {
+   "codigos_nas_duas": 408,
+   "eventos_v17_ate_0110": 19760,
+   "eventos_novos_ate_0110": 19760,
+   "so_v17": 1,
+   "so_safra_nova": 1,
+   "por_codigo": [
+    {
+     "code": "PNVL",
+     "lado": "so_v17",
+     "len": 1
+    },
+    {
+     "code": "PNVL",
+     "lado": "so_nova",
+     "len": 1
+    }
+   ],
+   "exemplos_so_v17": [
+    {
+     "code": "PNVL",
+     "typeStock": "ON",
+     "corporateAction": "JRS CAP PROPRIO",
+     "lastDatePriorEx": "24/09/2026",
+     "dateApproval": "21/09/2026",
+     "valueCash": "0,04020549349",
+     "quotedPerShares": "1"
+    }
+   ],
+   "exemplos_so_nova": [
+    {
+     "code": "PNVL",
+     "typeStock": "ON",
+     "corporateAction": "JRS CAP PROPRIO",
+     "lastDatePriorEx": "24/09/2026",
+     "dateApproval": "21/09/2026",
+     "valueCash": "0,04022287873",
+     "quotedPerShares": "1"
+    }
+   ],
+   "eventos_novos_depois_de_0110": 21,
+   "codigos_so_na_v17": [],
+   "codigos_v17_com_eventos_e_nenhum_agora": []
+  },
+  "acoes": {
+   "codigos_nas_duas": 211,
+   "eventos_v17_ate_0110": 750,
+   "eventos_novos_ate_0110": 746,
+   "so_v17": 4,
+   "so_safra_nova": 0,
+   "por_codigo": [
+    {
+     "code": "RCSL",
+     "lado": "so_v17",
+     "len": 2
+    },
+    {
+     "code": "TCSA",
+     "lado": "so_v17",
+     "len": 1
+    },
+    {
+     "code": "IFCM",
+     "lado": "so_v17",
+     "len": 1
+    }
+   ],
+   "exemplos_so_v17": [
+    {
+     "code": "IFCM",
+     "isinCode": "BRIFCMACNOR8",
+     "label": "GRUPAMENTO",
+     "factor": "0,05000000000",
+     "lastDatePrior": "06/11/2025",
+     "approvedOn": "07/10/2025",
+     "assetIssued": "BRIFCMACNOR8"
+    },
+    {
+     "code": "RCSL",
+     "isinCode": "BRRCSLACNOR4",
+     "label": "GRUPAMENTO",
+     "factor": "0,25000000000",
+     "lastDatePrior": "29/05/2024",
+     "approvedOn": "29/04/2024",
+     "assetIssued": "BRRCSLACNOR4"
+    },
+    {
+     "code": "RCSL",
+     "isinCode": "BRRCSLACNPR1",
+     "label": "GRUPAMENTO",
+     "factor": "0,25000000000",
+     "lastDatePrior": "29/05/2024",
+     "approvedOn": "29/04/2024",
+     "assetIssued": "BRRCSLACNPR1"
+    },
+    {
+     "code": "TCSA",
+     "isinCode": "BRTCSAACNOR3",
+     "label": "GRUPAMENTO",
+     "factor": "0,10000000000",
+     "lastDatePrior": "04/06/2020",
+     "approvedOn": "05/05/2020",
+     "assetIssued": "BRTCSAACNOR3"
+    }
+   ],
+   "exemplos_so_nova": [],
+   "eventos_novos_depois_de_0110": 10,
+   "codigos_so_na_v17": [
+    "RDNI"
+   ],
+   "codigos_v17_com_eventos_e_nenhum_agora": [
+    "TCSA"
+   ]
+  }
+ },
+ "yahoo": {
+  "simbolos_v17": 360,
+  "safra_por_situacao": [
+   {
+    "status": "observed",
+    "len": 359
+   },
+   {
+    "status": "provider_symbol_not_found",
+    "len": 1
+   }
+  ],
+  "simbolos_v17_sem_captura_nova": [
+   "SHOW3.SA"
+  ],
+  "simbolos_com_datas_comuns": 359,
+  "datas_comuns": 1222738,
+  "desvio_da_razao_ajustada_simbolos_acima": {
+   "1e-06": 8,
+   "1e-05": 1,
+   "0.0001": 1,
+   "0.001": 1,
+   "0.01": 1
+  },
+  "desvio_do_close_simbolos_acima": {
+   "1e-06": 0,
+   "1e-05": 0,
+   "0.0001": 0,
+   "0.001": 0,
+   "0.01": 0
+  },
+  "maiores_desvios": [
+   {
+    "provider_symbol": "CPFE3.SA",
+    "desvio": 0.019068068153138218,
+    "desvio_close": 0.0,
+    "base": 1.0194387271268024,
+    "datas": 4162
+   },
+   {
+    "provider_symbol": "PNVL3.SA",
+    "desvio": 4.264411098908738e-06,
+    "desvio_close": 0.0,
+    "base": 0.9999957356070863,
+    "datas": 4162
+   },
+   {
+    "provider_symbol": "VIVT3.SA",
+    "desvio": 1.4906056888808195e-06,
+    "desvio_close": 0.0,
+    "base": 0.9954115787285379,
+    "datas": 4162
+   },
+   {
+    "provider_symbol": "SAUD3.SA",
+    "desvio": 1.3341932609822749e-06,
+    "desvio_close": 0.0,
+    "base": 0.9757404347288005,
+    "datas": 4162
+   },
+   {
+    "provider_symbol": "RENT3.SA",
+    "desvio": 1.2773081643491224e-06,
+    "desvio_close": 0.0,
+    "base": 1.0,
+    "datas": 4162
+   },
+   {
+    "provider_symbol": "WEGE3.SA",
+    "desvio": 1.2487769791569292e-06,
+    "desvio_close": 0.0,
+    "base": 1.0,
+    "datas": 4162
+   },
+   {
+    "provider_symbol": "GRND3.SA",
+    "desvio": 1.0363578465399925e-06,
+    "desvio_close": 0.0,
+    "base": 0.9840846047802649,
+    "datas": 4162
+   },
+   {
+    "provider_symbol": "GOAU3.SA",
+    "desvio": 1.013202392652346e-06,
+    "desvio_close": 0.0,
+    "base": 0.9841427176162136,
+    "datas": 4162
+   },
+   {
+    "provider_symbol": "GGBR4.SA",
+    "desvio": 9.9281241894289e-07,
+    "desvio_close": 0.0,
+    "base": 0.9868370278343294,
+    "datas": 4162
+   },
+   {
+    "provider_symbol": "HYPE3.SA",
+    "desvio": 9.86143954273544e-07,
+    "desvio_close": 0.0,
+    "base": 1.0,
+    "datas": 4162
+   },
+   {
+    "provider_symbol": "RADL3.SA",
+    "desvio": 9.663363493839228e-07,
+    "desvio_close": 0.0,
+    "base": 0.9956666216973853,
+    "datas": 4162
+   },
+   {
+    "provider_symbol": "CSMG3.SA",
+    "desvio": 9.436902146386927e-07,
+    "desvio_close": 0.0,
+    "base": 1.0,
+    "datas": 4162
+   },
+   {
+    "provider_symbol": "ISAE4.SA",
+    "desvio": 9.301241852277542e-07,
+    "desvio_close": 0.0,
+    "base": 0.9795638616034679,
+    "datas": 4162
+   },
+   {
+    "provider_symbol": "EGIE3.SA",
+    "desvio": 9.079281191315403e-07,
+    "desvio_close": 0.0,
+    "base": 1.0,
+    "datas": 4162
+   },
+   {
+    "provider_symbol": "RIAA3.SA",
+    "desvio": 9.061992348735615e-07,
+    "desvio_close": 0.0,
+    "base": 1.0,
+    "datas": 4162
+   },
+   {
+    "provider_symbol": "RANI3.SA",
+    "desvio": 8.914445157603978e-07,
+    "desvio_close": 0.0,
+    "base": 0.993025786691971,
+    "datas": 4162
+   },
+   {
+    "provider_symbol": "POMO3.SA",
+    "desvio": 8.875782597783655e-07,
+    "desvio_close": 0.0,
+    "base": 1.0,
+    "datas": 4162
+   },
+   {
+    "provider_symbol": "LREN3.SA",
+    "desvio": 8.815637422276978e-07,
+    "desvio_close": 0.0,
+    "base": 1.0,
+    "datas": 4162
+   },
+   {
+    "provider_symbol": "JHSF3.SA",
+    "desvio": 8.787726823999975e-07,
+    "desvio_close": 0.0,
+    "base": 0.9928484172016636,
+    "datas": 4162
+   },
+   {
+    "provider_symbol": "FESA4.SA",
+    "desvio": 8.6448748104484e-07,
+    "desvio_close": 0.0,
+    "base": 1.0,
+    "datas": 4162
+   },
+   {
+    "provider_symbol": "KLBN4.SA",
+    "desvio": 8.548858190238207e-07,
+    "desvio_close": 0.0,
+    "base": 1.0,
+    "datas": 4162
+   },
+   {
+    "provider_symbol": "MDIA3.SA",
+    "desvio": 8.529670055823502e-07,
+    "desvio_close": 0.0,
+    "base": 0.9966236817343243,
+    "datas": 4162
+   },
+   {
+    "provider_symbol": "POMO4.SA",
+    "desvio": 8.468357370894353e-07,
+    "desvio_close": 0.0,
+    "base": 1.0,
+    "datas": 4162
+   },
+   {
+    "provider_symbol": "ISAE3.SA",
+    "desvio": 8.440200311987667e-07,
+    "desvio_close": 0.0,
+    "base": 0.9838271425857408,
+    "datas": 4162
+   },
+   {
+    "provider_symbol": "VULC3.SA",
+    "desvio": 8.32402776373975e-07,
+    "desvio_close": 0.0,
+    "base": 1.0,
+    "datas": 4162
+   }
+  ],
+  "bases_diferentes_de_1": 54,
+  "datas_so_v17": 7153,
+  "datas_so_nova": 0,
+  "exemplos_datas_so_v17": [
+   {
+    "provider_symbol": "EMAE4.SA",
+    "len": 4108
+   },
+   {
+    "provider_symbol": "EMAE3.SA",
+    "len": 1811
+   },
+   {
+    "provider_symbol": "RAIZ4.SA",
+    "len": 1234
+   }
+  ],
+  "exemplos_datas_so_nova": [],
+  "janelas_trimestrais": {
+   "comparadas": 19430,
+   "acima_de_1e-06": 14,
+   "acima_de_1e-05": 1,
+   "acima_de_0.0001": 1,
+   "acima_de_0.001": 1,
+   "acima_de_0.01": 1,
+   "maior": 0.01925215213734992,
+   "maiores": [
+    {
+     "provider_symbol": "CPFE3.SA",
+     "prev": "2026-03-31",
+     "date": "2026-06-30",
+     "r": -0.008557930810067688,
+     "r_n": -0.02781008294741761,
+     "d": 0.01925215213734992
+    },
+    {
+     "provider_symbol": "PNVL3.SA",
+     "prev": "2026-06-30",
+     "date": "2026-09-30",
+     "r": 0.15436723240163033,
+     "r_n": 0.1543715261265922,
+     "d": 4.293724961856871e-06
+    },
+    {
+     "provider_symbol": "VIVT3.SA",
+     "prev": "2010-03-31",
+     "date": "2010-06-30",
+     "r": 0.07838817485648147,
+     "r_n": 0.07838634977679801,
+     "d": 1.825079683465125e-06
+    },
+    {
+     "provider_symbol": "VIVT3.SA",
+     "prev": "2012-12-28",
+     "date": "2013-03-28",
+     "r": 0.106966159514428,
+     "r_n": 0.10696758841564252,
+     "d": 1.4289012145174418e-06
+    },
+    {
+     "provider_symbol": "VIVT3.SA",
+     "prev": "2012-03-30",
+     "date": "2012-06-29",
+     "r": -0.09720198670046863,
+     "r_n": -0.0972032873980682,
+     "d": 1.3006975995710768e-06
+    },
+    {
+     "provider_symbol": "WEGE3.SA",
+     "prev": "2011-12-29",
+     "date": "2012-03-30",
+     "r": 0.06355949251113321,
+     "r_n": 0.06355824585227436,
+     "d": 1.2466588588527783e-06
+    },
+    {
+     "provider_symbol": "VIVT3.SA",
+     "prev": "2011-06-30",
+     "date": "2011-09-30",
+     "r": 0.05478906097791378,
+     "r_n": 0.05478794211860987,
+     "d": 1.1188593039071493e-06
+    },
+    {
+     "provider_symbol": "GOAU3.SA",
+     "prev": "2016-03-31",
+     "date": "2016-06-30",
+     "r": -0.2192135708608904,
+     "r_n": -0.21921464344826855,
+     "d": 1.07258737813698e-06
+    },
+    {
+     "provider_symbol": "VLID3.SA",
+     "prev": "2013-03-28",
+     "date": "2013-06-28",
+     "r": -0.16911705351877415,
+     "r_n": -0.16911599194810056,
+     "d": 1.0615706735883634e-06
+    },
+    {
+     "provider_symbol": "GGBR4.SA",
+     "prev": "2012-06-29",
+     "date": "2012-09-28",
+     "r": 0.09022389270980291,
+     "r_n": 0.09022495424077039,
+     "d": 1.0615309674749662e-06
+    },
+    {
+     "provider_symbol": "VIVT3.SA",
+     "prev": "2012-09-28",
+     "date": "2012-12-28",
+     "r": 0.10525582045529883,
+     "r_n": 0.10525477564175621,
+     "d": 1.044813542613876e-06
+    },
+    {
+     "provider_symbol": "WLMM4.SA",
+     "prev": "2015-12-30",
+     "date": "2016-03-31",
+     "r": -0.7339688159508901,
+     "r_n": -0.7339698541935833,
+     "d": 1.0382426931521138e-06
+    },
+    {
+     "provider_symbol": "HYPE3.SA",
+     "prev": "2010-03-31",
+     "date": "2010-06-30",
+     "r": 0.06367559075852222,
+     "r_n": 0.06367660089439617,
+     "d": 1.0101358739467159e-06
+    },
+    {
+     "provider_symbol": "VULC3.SA",
+     "prev": "2014-03-31",
+     "date": "2014-06-30",
+     "r": -0.01769892844690175,
+     "r_n": -0.017699932083373515,
+     "d": 1.0036364717636026e-06
+    },
+    {
+     "provider_symbol": "VIVT3.SA",
+     "prev": "2014-03-31",
+     "date": "2014-06-30",
+     "r": -0.04807941891824038,
+     "r_n": -0.04808041564429033,
+     "d": 9.967260499524344e-07
+    }
+   ]
+  }
+ },
+ "juros_e_fatores": {
+  "cdi": {
+   "safra": "cdi_bcb_20261126",
+   "datas_v17": 4207,
+   "datas_comuns": 4207,
+   "datas_so_v17": 0,
+   "valores_diferentes": {
+    "cdi_pct_dia": 0
+   },
+   "fim_novo": "2026-11-25"
+  },
+  "nefin": {
+   "safra_mais_recente": "nefin_20261018",
+   "mesmo_arquivo_da_v17": true,
+   "fim": "2026-09-08"
+  }
+ },
+ "trecho_0107_0110_refeito": {
+  "resumo": {
+   "yahoo": {
+    "igual": false,
+    "linhas": [
+     23496,
+     23760
+    ],
+    "colunas_diferentes": null,
+    "so_extensao": 0,
+    "so_v17": 264,
+    "maior_diferenca_real": null
+   },
+   "volumes": {
+    "igual": true,
+    "linhas": [
+     19212,
+     19212
+    ],
+    "colunas_diferentes": {},
+    "so_extensao": null,
+    "so_v17": null,
+    "maior_diferenca_real": 0.0
+   },
+   "precos_suplementares": {
+    "igual": true,
+    "linhas": [
+     207,
+     207
+    ],
+    "colunas_diferentes": {},
+    "so_extensao": null,
+    "so_v17": null,
+    "maior_diferenca_real": 7.105427357601002e-15
+   },
+   "serie serie_b3_v15_20261024/serie_b3_20261002": {
+    "igual": false,
+    "linhas": [
+     15058,
+     15058
+    ],
+    "colunas_diferentes": {
+     "cash_per_share": 1,
+     "adjusted_close": 5,
+     "log_gross": 1
+    },
+    "so_extensao": null,
+    "so_v17": null,
+    "maior_diferenca_real": 1.7834574292052707e-05
+   },
+   "serie serie_b3_recuperadas_20261003": {
+    "igual": true,
+    "linhas": [
+     2329,
+     2329
+    ],
+    "colunas_diferentes": {},
+    "so_extensao": null,
+    "so_v17": null,
+    "maior_diferenca_real": 6.394884621840902e-14
+   },
+   "serie serie_b3_v15_20261024/serie_b3_v11_20261004": {
+    "igual": true,
+    "linhas": [
+     1254,
+     1254
+    ],
+    "colunas_diferentes": {},
+    "so_extensao": null,
+    "so_v17": null,
+    "maior_diferenca_real": 8.881784197001252e-15
+   },
+   "serie serie_b3_sucessoes_v11_20261004": {
+    "igual": true,
+    "linhas": [
+     66,
+     66
+    ],
+    "colunas_diferentes": {},
+    "so_extensao": null,
+    "so_v17": null,
+    "maior_diferenca_real": 0.0
+   },
+   "serie serie_b3_v15_20261024/serie_b3_v12_20261017": {
+    "igual": true,
+    "linhas": [
+     373,
+     373
+    ],
+    "colunas_diferentes": {},
+    "so_extensao": null,
+    "so_v17": null,
+    "maior_diferenca_real": 8.881784197001252e-15
+   }
+  },
+  "detalhe": {
+   "yahoo": {
+    "linhas": [
+     23496,
+     23760
+    ],
+    "esquema_igual": true,
+    "igual": false,
+    "so_extensao": 0,
+    "so_v17": 264,
+    "simbolos_so_v17": [
+     "EMAE3.SA",
+     "EMAE4.SA",
+     "RAIZ4.SA",
+     "SHOW3.SA"
+    ],
+    "simbolos_so_extensao": [],
+    "relatorio": {
+     "cut": "2026-06-30",
+     "symbols": 360,
+     "extended": 356,
+     "bars": 23496,
+     "without_capture": [
+      "SHOW3.SA"
+     ],
+     "without_history": [],
+     "without_overlap": [
+      {
+       "provider_symbol": "EMAE3.SA",
+       "last_frozen": "2026-06-30"
+      },
+      {
+       "provider_symbol": "EMAE4.SA",
+       "last_frozen": "2026-06-30"
+      },
+      {
+       "provider_symbol": "RAIZ4.SA",
+       "last_frozen": "2026-06-30"
+      }
+     ],
+     "frozen_disagrees": [],
+     "factor_not_one": [
+      {
+       "provider_symbol": "AGRO3.SA",
+       "factor": 1.0165209595334819
+      },
+      {
+       "provider_symbol": "ALLD3.SA",
+       "factor": 1.1285268812322131
+      },
+      {
+       "provider_symbol": "ALOS3.SA",
+       "factor": 1.0200107328706478
+      },
+      {
+       "provider_symbol": "ALUP11.SA",
+       "factor": 1.0063868462706504
+      },
+      {
+       "provider_symbol": "ALUP3.SA",
+       "factor": 1.0059372408490357
+      },
+      {
+       "provider_symbol": "ALUP4.SA",
+       "factor": 1.006711401844236
+      },
+      {
+       "provider_symbol": "BMOB3.SA",
+       "factor": 1.007662755467706
+      },
+      {
+       "provider_symbol": "BRAP3.SA",
+       "factor": 1.0448879494241685
+      },
+      {
+       "provider_symbol": "BRAP4.SA",
+       "factor": 1.0452855246523332
+      },
+      {
+       "provider_symbol": "CAMB3.SA",
+       "factor": 1.0148809412476678
+      },
+      {
+       "provider_symbol": "CSUD3.SA",
+       "factor": 1.026891945474682
+      },
+      {
+       "provider_symbol": "CURY3.SA",
+       "factor": 1.0230633033562382
+      },
+      {
+       "provider_symbol": "DEXP3.SA",
+       "factor": 1.0688620747768638
+      },
+      {
+       "provider_symbol": "DEXP4.SA",
+       "factor": 1.0681553319600285
+      },
+      {
+       "provider_symbol": "ENJU3.SA",
+       "factor": 0.10000000149011612
+      },
+      {
+       "provider_symbol": "EZTC3.SA",
+       "factor": 1.0076616608656703
+      },
+      {
+       "provider_symbol": "GGBR3.SA",
+       "factor": 1.0158434761300659
+      },
+      {
+       "provider_symbol": "GGBR4.SA",
+       "factor": 1.01333855842963
+      },
+      {
+       "provider_symbol": "GOAU3.SA",
+       "factor": 1.0161127917313102
+      },
+      {
+       "provider_symbol": "GOAU4.SA",
+       "factor": 1.0142349317295414
+      },
+      {
+       "provider_symbol": "GRND3.SA",
+       "factor": 1.0161727915896914
+      },
+      {
+       "provider_symbol": "IGTI11.SA",
+       "factor": 1.005320626389525
+      },
+      {
+       "provider_symbol": "IGTI3.SA",
+       "factor": 1.005763678521765
+      },
+      {
+       "provider_symbol": "IGTI4.SA",
+       "factor": 1.005207914665342
+      },
+      {
+       "provider_symbol": "ISAE3.SA",
+       "factor": 1.0164386876156817
+      },
+      {
+       "provider_symbol": "ISAE4.SA",
+       "factor": 1.0208624578968084
+      },
+      {
+       "provider_symbol": "JHSF3.SA",
+       "factor": 1.007203129736399
+      },
+      {
+       "provider_symbol": "LEVE3.SA",
+       "factor": 1.0248660227887452
+      },
+      {
+       "provider_symbol": "LOGG3.SA",
+       "factor": 1.0458261595629903
+      },
+      {
+       "provider_symbol": "MDIA3.SA",
+       "factor": 1.0033877862246718
+      },
+      {
+       "provider_symbol": "MTRE3.SA",
+       "factor": 1.0221057648187484
+      },
+      {
+       "provider_symbol": "PNVL3.SA",
+       "factor": 1.00000429373418
+      },
+      {
+       "provider_symbol": "RADL3.SA",
+       "factor": 1.0043522743453088
+      },
+      {
+       "provider_symbol": "RANI3.SA",
+       "factor": 1.007023186725925
+      },
+      {
+       "provider_symbol": "RCSL3.SA",
+       "factor": 0.25
+      },
+      {
+       "provider_symbol": "RCSL4.SA",
+       "factor": 0.25
+      },
+      {
+       "provider_symbol": "REDE3.SA",
+       "factor": 1.0102554577444298
+      },
+      {
+       "provider_symbol": "SAUD3.SA",
+       "factor": 1.02486276573806
+      },
+      {
+       "provider_symbol": "SBSP3.SA",
+       "factor": 1.0281476149329847
+      },
+      {
+       "provider_symbol": "SEQL3.SA",
+       "factor": 0.00666666704747415
+      },
+      {
+       "provider_symbol": "TAEE11.SA",
+       "factor": 1.0258003617399982
+      },
+      {
+       "provider_symbol": "TAEE3.SA",
+       "factor": 1.0259843990689903
+      },
+      {
+       "provider_symbol": "TAEE4.SA",
+       "factor": 1.025662387463625
+      },
+      {
+       "provider_symbol": "TCSA3.SA",
+       "factor": 0.10000000145377186
+      },
+      {
+       "provider_symbol": "TGMA3.SA",
+       "factor": 1.0297222371805053
+      },
+      {
+       "provider_symbol": "UGPA3.SA",
+       "factor": 1.032711840175066
+      },
+      {
+       "provider_symbol": "VIVT3.SA",
+       "factor": 1.0046095283411647
+      },
+      {
+       "provider_symbol": "VLID3.SA",
+       "factor": 1.0116441305814143
+      },
+      {
+       "provider_symbol": "VTRU3.SA",
+       "factor": 1.0387308510161903
+      },
+      {
+       "provider_symbol": "WLMM3.SA",
+       "factor": 1.014356626062575
+      },
+      {
+       "provider_symbol": "WLMM4.SA",
+       "factor": 1.0167685771424304
+      }
+     ],
+     "close_differs": [
+      {
+       "provider_symbol": "ENJU3.SA",
+       "frozen": 0.800000011920929,
+       "capture": 8.0
+      },
+      {
+       "provider_symbol": "RCSL3.SA",
+       "frozen": 0.38999998569488525,
+       "capture": 1.559999942779541
+      },
+      {
+       "provider_symbol": "RCSL4.SA",
+       "frozen": 0.46000000834465027,
+       "capture": 1.840000033378601
+      },
+      {
+       "provider_symbol": "SEQL3.SA",
+       "frozen": 0.07999999821186066,
+       "capture": 11.999999046325684
+      },
+      {
+       "provider_symbol": "TCSA3.SA",
+       "frozen": 0.8199999928474426,
+       "capture": 8.199999809265137
+      }
+     ]
+    }
+   },
+   "volumes": {
+    "linhas": [
+     19212,
+     19212
+    ],
+    "esquema_igual": true,
+    "igual": true,
+    "colunas_diferentes": {},
+    "maior_diferenca_real": 0.0,
+    "relatorio": {
+     "cut": "2026-06-30",
+     "live": 374,
+     "extended": 341,
+     "bars": 19212,
+     "without_new_bars": [
+      "AHEB5.SA",
+      "AXIA5.B3",
+      "AXIA6.B3",
+      "BRFS3.B3",
+      "CEDO3.SA",
+      "CPLE5.B3",
+      "CPLE6.B3",
+      "CTSA3.SA",
+      "CTSA4.SA",
+      "EKTR3.SA",
+      "ELET5.B3",
+      "EMAE3.SA",
+      "EQPA6.SA",
+      "ESTR3.SA",
+      "FRIO3.SA",
+      "GOLL54.B3",
+      "MAPT4.SA",
+      "MOAR3.B3",
+      "NEOE3.B3",
+      "NTCO3.B3",
+      "PETZ3.B3",
+      "PORT3.B3",
+      "PTNT3.B3",
+      "PTNT4.B3",
+      "RDNI3.B3",
+      "RNEW11.B3",
+      "RSID3.SA",
+      "SOND3.SA",
+      "SRNA3.B3",
+      "STBP3.B3",
+      "TKNO3.B3",
+      "TKNO4.B3",
+      "ZAMP3.B3"
+     ],
+     "frozen_disagrees": []
+    }
+   },
+   "series_b3": {
+    "serie_b3_v15_20261024/serie_b3_20261002": {
+     "linhas": [
+      15058,
+      15058
+     ],
+     "esquema_igual": true,
+     "igual": false,
+     "colunas_diferentes": {
+      "cash_per_share": 1,
+      "adjusted_close": 5,
+      "log_gross": 1
+     },
+     "maior_diferenca_real": 1.7834574292052707e-05,
+     "relatorio": {
+      "cut": "2026-06-30",
+      "live": 293,
+      "extended": 266,
+      "bars": 15058,
+      "isin_changed": [],
+      "without_new_bars": [
+       "AHEB5.B3",
+       "AXIA5.B3",
+       "AXIA6.B3",
+       "BRFS3.B3",
+       "CEDO3.B3",
+       "CPLE5.B3",
+       "CPLE6.B3",
+       "EKTR3.B3",
+       "ELET5.B3",
+       "EMAE3.B3",
+       "ESTR3.B3",
+       "FRIO3.B3",
+       "MAPT4.B3",
+       "MOAR3.B3",
+       "NEOE3.B3",
+       "NTCO3.B3",
+       "PETZ3.B3",
+       "PTNT3.B3",
+       "PTNT4.B3",
+       "RDNI3.B3",
+       "SOND3.B3",
+       "STBP3.B3",
+       "TKNO3.B3",
+       "TKNO4.B3",
+       "ZAMP3.B3"
+      ],
+      "frozen_disagrees": [
+       {
+        "provider_symbol": "RIAA3.B3",
+        "ultima_congelada": "2026-02-04",
+        "codigos": [
+         "RIAA3"
+        ],
+        "isin": [
+         "BRRIAAACNOR2"
+        ],
+        "pregoes_antes_do_corte": 98,
+        "desde": "2026-02-05"
+       },
+       {
+        "provider_symbol": "SAUD3.B3",
+        "ultima_congelada": "2026-05-04",
+        "codigos": [
+         "SAUD3"
+        ],
+        "isin": [
+         "BRSAUDACNOR9"
+        ],
+        "pregoes_antes_do_corte": 40,
+        "desde": "2026-05-05"
+       }
+      ],
+      "splice_revisions": [],
+      "breaks": [
+       {
+        "provider_symbol": "BIOM3.B3",
+        "date": "2026-09-28",
+        "break_reason": "spinoff_or_subscription",
+        "events": null,
+        "ex_marks": "S"
+       },
+       {
+        "provider_symbol": "FRAS3.B3",
+        "date": "2026-07-17",
+        "break_reason": "unrecorded_cash_event",
+        "events": null,
+        "ex_marks": "J"
+       },
+       {
+        "provider_symbol": "MOVI3.B3",
+        "date": "2026-08-05",
+        "break_reason": "spinoff_or_subscription",
+        "events": null,
+        "ex_marks": "S"
+       },
+       {
+        "provider_symbol": "OPCT3.B3",
+        "date": "2026-09-17",
+        "break_reason": "recorded_event_without_ratio",
+        "events": "CIS RED CAP",
+        "ex_marks": "C"
+       }
+      ]
+     }
+    },
+    "serie_b3_recuperadas_20261003": {
+     "linhas": [
+      2329,
+      2329
+     ],
+     "esquema_igual": true,
+     "igual": true,
+     "colunas_diferentes": {},
+     "maior_diferenca_real": 6.394884621840902e-14,
+     "relatorio": {
+      "cut": "2026-06-30",
+      "live": 52,
+      "extended": 46,
+      "bars": 2329,
+      "isin_changed": [],
+      "without_new_bars": [
+       "AZUL4.B3",
+       "CTSA3.B3",
+       "CTSA4.B3",
+       "EQPA6.B3",
+       "RNEW11.B3",
+       "RSID3.B3"
+      ],
+      "frozen_disagrees": [],
+      "splice_revisions": [],
+      "breaks": [
+       {
+        "provider_symbol": "PDGR3.B3",
+        "date": "2026-08-12",
+        "break_reason": "spinoff_or_subscription",
+        "events": null,
+        "ex_marks": "S"
+       },
+       {
+        "provider_symbol": "PMAM3.B3",
+        "date": "2026-08-03",
+        "break_reason": "spinoff_or_subscription",
+        "events": null,
+        "ex_marks": "S"
+       }
+      ]
+     }
+    },
+    "serie_b3_v15_20261024/serie_b3_v11_20261004": {
+     "linhas": [
+      1254,
+      1254
+     ],
+     "esquema_igual": true,
+     "igual": true,
+     "colunas_diferentes": {},
+     "maior_diferenca_real": 8.881784197001252e-15,
+     "relatorio": {
+      "cut": "2026-06-30",
+      "live": 21,
+      "extended": 19,
+      "bars": 1254,
+      "isin_changed": [
+       {
+        "provider_symbol": "ECOM3.B3",
+        "isin_congelado": "BRTRADACNOR3",
+        "isin_novo": [
+         "BRECOMACNOR9"
+        ],
+        "desde": "2026-07-07"
+       }
+      ],
+      "without_new_bars": [
+       "PORT3.B3",
+       "SRNA3.B3"
+      ],
+      "frozen_disagrees": [],
+      "splice_revisions": [],
+      "breaks": [
+       {
+        "provider_symbol": "VVEO3.B3",
+        "date": "2026-07-02",
+        "break_reason": "spinoff_or_subscription",
+        "events": null,
+        "ex_marks": "S"
+       }
+      ]
+     }
+    },
+    "serie_b3_sucessoes_v11_20261004": {
+     "linhas": [
+      66,
+      66
+     ],
+     "esquema_igual": true,
+     "igual": true,
+     "colunas_diferentes": {},
+     "maior_diferenca_real": 0.0,
+     "relatorio": {
+      "cut": "2026-06-30",
+      "live": 2,
+      "extended": 1,
+      "bars": 66,
+      "isin_changed": [],
+      "without_new_bars": [
+       "GOLL54.B3"
+      ],
+      "frozen_disagrees": [],
+      "splice_revisions": [],
+      "breaks": []
+     }
+    },
+    "serie_b3_v15_20261024/serie_b3_v12_20261017": {
+     "linhas": [
+      373,
+      373
+     ],
+     "esquema_igual": true,
+     "igual": true,
+     "colunas_diferentes": {},
+     "maior_diferenca_real": 8.881784197001252e-15,
+     "relatorio": {
+      "cut": "2026-06-30",
+      "live": 7,
+      "extended": 7,
+      "bars": 373,
+      "isin_changed": [],
+      "without_new_bars": [],
+      "frozen_disagrees": [],
+      "splice_revisions": [],
+      "breaks": []
+     }
+    }
+   },
+   "precos_suplementares": {
+    "linhas": [
+     207,
+     207
+    ],
+    "esquema_igual": true,
+    "igual": true,
+    "colunas_diferentes": {},
+    "maior_diferenca_real": 7.105427357601002e-15
+   }
+  }
+ },
+ "previa_da_extensao": {
+  "yahoo": {
+   "linhas": 12816,
+   "relatorio": {
+    "cut": "2026-10-01",
+    "symbols": 360,
+    "extended": 356,
+    "bars": 12816,
+    "without_capture": [
+     "SHOW3.SA"
+    ],
+    "without_history": [],
+    "without_overlap": [
+     {
+      "provider_symbol": "OIBR3.SA",
+      "last_frozen": "2026-10-01"
+     },
+     {
+      "provider_symbol": "OIBR4.SA",
+      "last_frozen": "2026-10-01"
+     },
+     {
+      "provider_symbol": "RPMG3.SA",
+      "last_frozen": "2026-10-01"
+     }
+    ],
+    "frozen_disagrees": [],
+    "factor_not_one": [
+     {
+      "provider_symbol": "AGRO3.SA",
+      "factor": 1.016520947298396
+     },
+     {
+      "provider_symbol": "ALLD3.SA",
+      "factor": 1.1285269135765437
+     },
+     {
+      "provider_symbol": "ALOS3.SA",
+      "factor": 1.0200107321623404
+     },
+     {
+      "provider_symbol": "ALUP11.SA",
+      "factor": 1.0063869086951633
+     },
+     {
+      "provider_symbol": "ALUP3.SA",
+      "factor": 1.005937208340855
+     },
+     {
+      "provider_symbol": "ALUP4.SA",
+      "factor": 1.0067113753550805
+     },
+     {
+      "provider_symbol": "BMOB3.SA",
+      "factor": 1.0076627125182551
+     },
+     {
+      "provider_symbol": "BRAP3.SA",
+      "factor": 1.0448880097203581
+     },
+     {
+      "provider_symbol": "BRAP4.SA",
+      "factor": 1.0452855830706254
+     },
+     {
+      "provider_symbol": "CAMB3.SA",
+      "factor": 1.0148809067629967
+     },
+     {
+      "provider_symbol": "CSUD3.SA",
+      "factor": 1.0268919247541899
+     },
+     {
+      "provider_symbol": "CURY3.SA",
+      "factor": 1.023063392916112
+     },
+     {
+      "provider_symbol": "DEXP3.SA",
+      "factor": 1.0688620867164413
+     },
+     {
+      "provider_symbol": "DEXP4.SA",
+      "factor": 1.0681553888359512
+     },
+     {
+      "provider_symbol": "ENJU3.SA",
+      "factor": 0.09999999829701015
+     },
+     {
+      "provider_symbol": "EZTC3.SA",
+      "factor": 1.0076616644931498
+     },
+     {
+      "provider_symbol": "GGBR3.SA",
+      "factor": 1.015843445258353
+     },
+     {
+      "provider_symbol": "GGBR4.SA",
+      "factor": 1.0133385731009505
+     },
+     {
+      "provider_symbol": "GOAU3.SA",
+      "factor": 1.0161127638052896
+     },
+     {
+      "provider_symbol": "GOAU4.SA",
+      "factor": 1.014234922606246
+     },
+     {
+      "provider_symbol": "GRND3.SA",
+      "factor": 1.0161727625371861
+     },
+     {
+      "provider_symbol": "IGTI11.SA",
+      "factor": 1.005320632934021
+     },
+     {
+      "provider_symbol": "IGTI3.SA",
+      "factor": 1.005763652523062
+     },
+     {
+      "provider_symbol": "IGTI4.SA",
+      "factor": 1.005207967523642
+     },
+     {
+      "provider_symbol": "ISAE3.SA",
+      "factor": 1.0164386978257287
+     },
+     {
+      "provider_symbol": "ISAE4.SA",
+      "factor": 1.0208624826810389
+     },
+     {
+      "provider_symbol": "JHSF3.SA",
+      "factor": 1.007203094262038
+     },
+     {
+      "provider_symbol": "LEVE3.SA",
+      "factor": 1.024866002560487
+     },
+     {
+      "provider_symbol": "LOGG3.SA",
+      "factor": 1.0458261456596618
+     },
+     {
+      "provider_symbol": "MDIA3.SA",
+      "factor": 1.0033877900748416
+     },
+     {
+      "provider_symbol": "MTRE3.SA",
+      "factor": 1.0221057617306144
+     },
+     {
+      "provider_symbol": "RADL3.SA",
+      "factor": 1.0043522544032106
+     },
+     {
+      "provider_symbol": "RANI3.SA",
+      "factor": 1.0070231727456602
+     },
+     {
+      "provider_symbol": "RCSL3.SA",
+      "factor": 0.25
+     },
+     {
+      "provider_symbol": "RCSL4.SA",
+      "factor": 0.25
+     },
+     {
+      "provider_symbol": "REDE3.SA",
+      "factor": 1.0102555201802215
+     },
+     {
+      "provider_symbol": "SAUD3.SA",
+      "factor": 1.0248627290810424
+     },
+     {
+      "provider_symbol": "SBSP3.SA",
+      "factor": 1.0281476209284772
+     },
+     {
+      "provider_symbol": "SEQL3.SA",
+      "factor": 0.006666667300557391
+     },
+     {
+      "provider_symbol": "TAEE11.SA",
+      "factor": 1.025800391143447
+     },
+     {
+      "provider_symbol": "TAEE3.SA",
+      "factor": 1.0259843782843305
+     },
+     {
+      "provider_symbol": "TAEE4.SA",
+      "factor": 1.0256623827374567
+     },
+     {
+      "provider_symbol": "TCSA3.SA",
+      "factor": 0.09999999621557823
+     },
+     {
+      "provider_symbol": "TGMA3.SA",
+      "factor": 1.0297222215679975
+     },
+     {
+      "provider_symbol": "UGPA3.SA",
+      "factor": 1.0327118426393609
+     },
+     {
+      "provider_symbol": "VIVT3.SA",
+      "factor": 1.004609544451
+     },
+     {
+      "provider_symbol": "VLID3.SA",
+      "factor": 1.0116441490432404
+     },
+     {
+      "provider_symbol": "VTRU3.SA",
+      "factor": 1.0387308754800098
+     },
+     {
+      "provider_symbol": "WLMM3.SA",
+      "factor": 1.0143565788812947
+     },
+     {
+      "provider_symbol": "WLMM4.SA",
+      "factor": 1.016768585002833
+     }
+    ],
+    "close_differs": [
+     {
+      "provider_symbol": "ENJU3.SA",
+      "frozen": 0.699999988079071,
+      "capture": 7.0
+     },
+     {
+      "provider_symbol": "RCSL3.SA",
+      "frozen": 0.5,
+      "capture": 2.0
+     },
+     {
+      "provider_symbol": "RCSL4.SA",
+      "frozen": 0.28999999165534973,
+      "capture": 1.159999966621399
+     },
+     {
+      "provider_symbol": "SEQL3.SA",
+      "frozen": 0.07000000029802322,
+      "capture": 10.499999046325684
+     },
+     {
+      "provider_symbol": "TCSA3.SA",
+      "frozen": 0.6299999952316284,
+      "capture": 6.300000190734863
+     }
+    ]
+   }
+  },
+  "volumes": {
+   "linhas": 10499,
+   "relatorio": {
+    "cut": "2026-10-01",
+    "live": 368,
+    "extended": 337,
+    "bars": 10499,
+    "without_new_bars": [
+     "AXIA5.B3",
+     "AXIA6.B3",
+     "CPLE5.B3",
+     "CPLE6.B3",
+     "CRPG3.SA",
+     "CTSA3.SA",
+     "CTSA4.SA",
+     "EKTR3.SA",
+     "ESTR3.SA",
+     "FRIO3.SA",
+     "GOLL54.B3",
+     "MOAR3.B3",
+     "MSPA3.SA",
+     "MWET3.SA",
+     "NEOE3.B3",
+     "NGRD3.B3",
+     "OIBR3.SA",
+     "OIBR4.SA",
+     "PETZ3.B3",
+     "PORT3.B3",
+     "PTNT3.B3",
+     "PTNT4.B3",
+     "RDNI3.B3",
+     "RPMG3.SA",
+     "SHOW3.SA",
+     "SOND3.SA",
+     "SRNA3.B3",
+     "STBP3.B3",
+     "TKNO3.B3",
+     "TKNO4.B3",
+     "ZAMP3.B3"
+    ],
+    "frozen_disagrees": []
+   }
+  },
+  "series_b3": {
+   "serie_b3_v15_20261024/serie_b3_20261002": {
+    "linhas": 8259,
+    "relatorio": {
+     "cut": "2026-10-01",
+     "live": 288,
+     "extended": 264,
+     "bars": 8259,
+     "isin_changed": [],
+     "without_new_bars": [
+      "AXIA5.B3",
+      "AXIA6.B3",
+      "CPLE5.B3",
+      "CPLE6.B3",
+      "CRPG3.B3",
+      "EKTR3.B3",
+      "ESTR3.B3",
+      "FRIO3.B3",
+      "MOAR3.B3",
+      "MSPA3.B3",
+      "NEOE3.B3",
+      "NGRD3.B3",
+      "PETZ3.B3",
+      "PTNT3.B3",
+      "PTNT4.B3",
+      "RDNI3.B3",
+      "SHOW3.B3",
+      "SOND3.B3",
+      "STBP3.B3",
+      "TKNO3.B3",
+      "TKNO4.B3",
+      "ZAMP3.B3"
+     ],
+     "frozen_disagrees": [
+      {
+       "provider_symbol": "RIAA3.B3",
+       "ultima_congelada": "2026-02-04",
+       "codigos": [
+        "RIAA3"
+       ],
+       "isin": [
+        "BRRIAAACNOR2"
+       ],
+       "pregoes_antes_do_corte": 164,
+       "desde": "2026-02-05"
+      },
+      {
+       "provider_symbol": "SAUD3.B3",
+       "ultima_congelada": "2026-05-04",
+       "codigos": [
+        "SAUD3"
+       ],
+       "isin": [
+        "BRSAUDACNOR9"
+       ],
+       "pregoes_antes_do_corte": 106,
+       "desde": "2026-05-05"
+      }
+     ],
+     "splice_revisions": [],
+     "breaks": [
+      {
+       "provider_symbol": "ALOS3.B3",
+       "date": "2026-11-23",
+       "break_reason": "unrecorded_cash_event",
+       "events": null,
+       "ex_marks": "D"
+      },
+      {
+       "provider_symbol": "ALUP11.B3",
+       "date": "2026-11-13",
+       "break_reason": "unrecorded_cash_event",
+       "events": null,
+       "ex_marks": "D"
+      },
+      {
+       "provider_symbol": "ALUP3.B3",
+       "date": "2026-11-13",
+       "break_reason": "unrecorded_cash_event",
+       "events": null,
+       "ex_marks": "D"
+      },
+      {
+       "provider_symbol": "ALUP4.B3",
+       "date": "2026-11-13",
+       "break_reason": "unrecorded_cash_event",
+       "events": null,
+       "ex_marks": "D"
+      },
+      {
+       "provider_symbol": "BMOB3.B3",
+       "date": "2026-11-18",
+       "break_reason": "unrecorded_cash_event",
+       "events": null,
+       "ex_marks": "J"
+      },
+      {
+       "provider_symbol": "BRAP3.B3",
+       "date": "2026-11-12",
+       "break_reason": "unrecorded_cash_event",
+       "events": null,
+       "ex_marks": "DJ"
+      },
+      {
+       "provider_symbol": "BRAP4.B3",
+       "date": "2026-11-12",
+       "break_reason": "unrecorded_cash_event",
+       "events": null,
+       "ex_marks": "DJ"
+      },
+      {
+       "provider_symbol": "CAMB3.B3",
+       "date": "2026-11-24",
+       "break_reason": "unrecorded_cash_event",
+       "events": null,
+       "ex_marks": "D"
+      },
+      {
+       "provider_symbol": "CURY3.B3",
+       "date": "2026-11-16",
+       "break_reason": "unrecorded_cash_event",
+       "events": null,
+       "ex_marks": "D"
+      },
+      {
+       "provider_symbol": "EZTC3.B3",
+       "date": "2026-11-13",
+       "break_reason": "unrecorded_cash_event",
+       "events": null,
+       "ex_marks": "D"
+      },
+      {
+       "provider_symbol": "GGBR3.B3",
+       "date": "2026-11-11",
+       "break_reason": "unrecorded_cash_event",
+       "events": null,
+       "ex_marks": "D"
+      },
+      {
+       "provider_symbol": "GGBR4.B3",
+       "date": "2026-11-11",
+       "break_reason": "unrecorded_cash_event",
+       "events": null,
+       "ex_marks": "D"
+      },
+      {
+       "provider_symbol": "GOAU3.B3",
+       "date": "2026-11-11",
+       "break_reason": "unrecorded_cash_event",
+       "events": null,
+       "ex_marks": "D"
+      },
+      {
+       "provider_symbol": "GOAU4.B3",
+       "date": "2026-11-11",
+       "break_reason": "unrecorded_cash_event",
+       "events": null,
+       "ex_marks": "D"
+      },
+      {
+       "provider_symbol": "GRND3.B3",
+       "date": "2026-11-12",
+       "break_reason": "unrecorded_cash_event",
+       "events": null,
+       "ex_marks": "D"
+      },
+      {
+       "provider_symbol": "ISAE3.B3",
+       "date": "2026-11-10",
+       "break_reason": "unrecorded_cash_event",
+       "events": null,
+       "ex_marks": "J"
+      },
+      {
+       "provider_symbol": "ISAE4.B3",
+       "date": "2026-11-10",
+       "break_reason": "unrecorded_cash_event",
+       "events": null,
+       "ex_marks": "J"
+      },
+      {
+       "provider_symbol": "LEVE3.B3",
+       "date": "2026-11-16",
+       "break_reason": "unrecorded_cash_event",
+       "events": null,
+       "ex_marks": "J"
+      },
+      {
+       "provider_symbol": "LOGG3.B3",
+       "date": "2026-11-16",
+       "break_reason": "unrecorded_cash_event",
+       "events": null,
+       "ex_marks": "D"
+      },
+      {
+       "provider_symbol": "MDIA3.B3",
+       "date": "2026-11-23",
+       "break_reason": "unrecorded_cash_event",
+       "events": null,
+       "ex_marks": "D"
+      },
+      {
+       "provider_symbol": "MTRE3.B3",
+       "date": "2026-11-16",
+       "break_reason": "unrecorded_cash_event",
+       "events": null,
+       "ex_marks": "D"
+      },
+      {
+       "provider_symbol": "PRNR3.B3",
+       "date": "2026-10-19",
+       "break_reason": "spinoff_or_subscription",
+       "events": null,
+       "ex_marks": "S"
+      },
+      {
+       "provider_symbol": "RANI3.B3",
+       "date": "2026-11-10",
+       "break_reason": "unrecorded_cash_event",
+       "events": null,
+       "ex_marks": "D"
+      },
+      {
+       "provider_symbol": "SBSP3.B3",
+       "date": "2026-11-11",
+       "break_reason": "unrecorded_cash_event",
+       "events": null,
+       "ex_marks": "J"
+      },
+      {
+       "provider_symbol": "TAEE11.B3",
+       "date": "2026-11-17",
+       "break_reason": "unrecorded_cash_event",
+       "events": null,
+       "ex_marks": "D"
+      },
+      {
+       "provider_symbol": "TAEE3.B3",
+       "date": "2026-11-17",
+       "break_reason": "unrecorded_cash_event",
+       "events": null,
+       "ex_marks": "D"
+      },
+      {
+       "provider_symbol": "TAEE4.B3",
+       "date": "2026-11-17",
+       "break_reason": "unrecorded_cash_event",
+       "events": null,
+       "ex_marks": "D"
+      },
+      {
+       "provider_symbol": "TGMA3.B3",
+       "date": "2026-11-10",
+       "break_reason": "unrecorded_cash_event",
+       "events": null,
+       "ex_marks": "DJ"
+      },
+      {
+       "provider_symbol": "UGPA3.B3",
+       "date": "2026-11-24",
+       "break_reason": "unrecorded_cash_event",
+       "events": null,
+       "ex_marks": "D"
+      },
+      {
+       "provider_symbol": "VLID3.B3",
+       "date": "2026-11-17",
+       "break_reason": "unrecorded_cash_event",
+       "events": null,
+       "ex_marks": "D"
+      }
+     ]
+    }
+   },
+   "serie_b3_recuperadas_20261003": {
+    "linhas": 1244,
+    "relatorio": {
+     "cut": "2026-10-01",
+     "live": 51,
+     "extended": 44,
+     "bars": 1244,
+     "isin_changed": [],
+     "without_new_bars": [
+      "AZUL4.B3",
+      "CTSA3.B3",
+      "CTSA4.B3",
+      "MWET3.B3",
+      "OIBR3.B3",
+      "OIBR4.B3",
+      "RPMG3.B3"
+     ],
+     "frozen_disagrees": [],
+     "splice_revisions": [],
+     "breaks": [
+      {
+       "provider_symbol": "DEXP3.B3",
+       "date": "2026-11-16",
+       "break_reason": "unrecorded_cash_event",
+       "events": null,
+       "ex_marks": "D"
+      },
+      {
+       "provider_symbol": "DEXP4.B3",
+       "date": "2026-11-16",
+       "break_reason": "unrecorded_cash_event",
+       "events": null,
+       "ex_marks": "D"
+      },
+      {
+       "provider_symbol": "REDE3.B3",
+       "date": "2026-11-16",
+       "break_reason": "unrecorded_cash_event",
+       "events": null,
+       "ex_marks": "D"
+      }
+     ]
+    }
+   },
+   "serie_b3_v15_20261024/serie_b3_v11_20261004": {
+    "linhas": 668,
+    "relatorio": {
+     "cut": "2026-10-01",
+     "live": 21,
+     "extended": 19,
+     "bars": 668,
+     "isin_changed": [],
+     "without_new_bars": [
+      "PORT3.B3",
+      "SRNA3.B3"
+     ],
+     "frozen_disagrees": [],
+     "splice_revisions": [],
+     "breaks": []
+    }
+   },
+   "serie_b3_sucessoes_v11_20261004": {
+    "linhas": 36,
+    "relatorio": {
+     "cut": "2026-10-01",
+     "live": 2,
+     "extended": 1,
+     "bars": 36,
+     "isin_changed": [],
+     "without_new_bars": [
+      "GOLL54.B3"
+     ],
+     "frozen_disagrees": [],
+     "splice_revisions": [],
+     "breaks": []
+    }
+   },
+   "serie_b3_v15_20261024/serie_b3_v12_20261017": {
+    "linhas": 220,
+    "relatorio": {
+     "cut": "2026-10-01",
+     "live": 7,
+     "extended": 7,
+     "bars": 220,
+     "isin_changed": [],
+     "without_new_bars": [],
+     "frozen_disagrees": [],
+     "splice_revisions": [],
+     "breaks": [
+      {
+       "provider_symbol": "AZTE3.B3",
+       "date": "2026-11-09",
+       "break_reason": "spinoff_or_subscription",
+       "events": null,
+       "ex_marks": "S"
+      },
+      {
+       "provider_symbol": "VTRU3.B3",
+       "date": "2026-11-19",
+       "break_reason": "unrecorded_cash_event",
+       "events": null,
+       "ex_marks": "D"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

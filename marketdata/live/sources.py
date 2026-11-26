@@ -3,6 +3,8 @@
     python -m marketdata fontes nefin
     python -m marketdata fontes cdi
     python -m marketdata fontes cvm
+    python -m marketdata fontes b3       (marketdata/live/market_sources.py)
+    python -m marketdata fontes yahoo
 
 NEFIN publishes one file that it rewrites, so an old vintage only survives if it is kept here. When the file has the same sha256 as the latest vintage, no folder is created: the answer says so.
 """
@@ -85,5 +87,11 @@ def run(args) -> None:
         from marketdata.live import download
 
         print(json.dumps(download.snapshot(project_root(), cvm_years(date.today())), ensure_ascii=False, indent=1))
+        return
+    if args.fonte in ("b3", "yahoo"):
+        from marketdata.live import market_sources
+
+        out = market_sources.renew_b3() if args.fonte == "b3" else market_sources.renew_yahoo(end=getattr(args, "fim", None))
+        print(json.dumps(out, ensure_ascii=False, indent=1, default=str))
         return
     print(json.dumps(renew_nefin() if args.fonte == "nefin" else renew_cdi(), ensure_ascii=False, indent=1))

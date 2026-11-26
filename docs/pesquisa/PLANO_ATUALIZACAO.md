@@ -29,6 +29,13 @@
   - **Emenda:** `marketdata/live/market.py` constrói a extensão dos insumos de mercado (séries B3, volumes, Yahoo, suplementares, candidatos) pela regra de cada receita. O arquivo da v17 vem primeiro, sem mudança, e a extensão é posta no nível dele.
   - **Prova:** cortados em 30/06/2026 e estendidos até 01/10 com as fontes brutas da v17, todos os insumos dão o trecho da v17 (maior diferença real 6,3e-13). As duas configurações da v17 saem byte a byte do gerador.
   - **Fila:** RIAA3 e SAUD3 trocaram de código antes do corte, com ISIN novo, e as séries B3 da v17 pararam no código antigo. Elas vão para a curadoria da 8.4 e da 8.5.
+- **Bloco 8, 8.2 em 26/11/2026:**
+  - **Safras:** `fontes b3` (COTAHIST e eventos dos 492 códigos) e `fontes yahoo` (360 símbolos) estão em `marketdata/live/market_sources.py`. As safras de 26/11 vão até 25/11/2026. O NEFIN não mudou e ainda termina em 08/09/2026.
+  - **Sobreposição até 01/10:** COTAHIST, CDI e NEFIN iguais.
+    - Eventos: 1 JCP revisto (PNVL, +0,04%) e 4 grupamentos que a B3 não publica mais.
+    - Yahoo: igual dentro do ruído do provedor, exceto o dividendo de 30/04/2026 do CPFE3, que o Yahoo mudou contra o valor da B3. EMAE3, EMAE4 e RAIZ4 perderam o histórico.
+    - O trecho de 01/07 a 01/10, refeito com as fontes novas, difere da v17 só na PNVL (1,8e-5).
+  - **Parada:** a regra do histórico antigo espera a decisão do pesquisador.
 
 ## Contexto
 

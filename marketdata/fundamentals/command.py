@@ -14,6 +14,7 @@ A flag that does not apply to the kind of query is an error: ignoring it would a
 import json
 import sys
 from dataclasses import asdict
+from datetime import date
 from pathlib import Path
 
 import polars as pl
@@ -59,7 +60,9 @@ def update_arguments(parser):
 
 
 def source_arguments(parser):
-    parser.add_argument("fonte", choices=("nefin", "cdi", "cvm"), help="cvm: os ZIPs de DFP e ITR deste ano e dos seis anteriores, o cadastro e o FCA, numa safra datada em data/raw/safras")
+    parser.add_argument("fonte", choices=("nefin", "cdi", "cvm", "b3", "yahoo"), help="cvm: os ZIPs de DFP e ITR deste ano e dos seis anteriores, o cadastro e o FCA, numa safra datada em data/raw/safras; "
+                        "b3: o COTAHIST do ano e os eventos B3 dos emissores das séries da formação v17; yahoo: o gráfico diário dos símbolos do Yahoo da formação v17")
+    parser.add_argument("--fim", type=date.fromisoformat, help="em yahoo, o último pregão pedido (AAAA-MM-DD); padrão, o último pregão da safra mais recente do COTAHIST")
 
 
 def _check(args) -> None:

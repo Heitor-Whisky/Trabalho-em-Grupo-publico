@@ -1,0 +1,29 @@
+{
+  "obtained_at": "2026-11-26T18:05:18.325841+00:00",
+  "requests_this_run": 17,
+  "retries_this_run": [],
+  "files": {
+    "12_2010.json": "3dec945ba2680d5770740872a0640252abf606d943c5d5b1b77b0984df8ce714",
+    "12_2011.json": "9c688e27ce41469cee1146f38051e3b69aa8573ad941d62642b064d9c8d2b365",
+    "12_2012.json": "9e33a81cda0bcb01a669be82b9d4e9e38631c0a9fa72753244873f2deb9af316",
+    "12_2013.json": "e7cc3abf3d7052dc69a87faad1c0b9f44bea397479b77cbd40fbaae53b6da45f",
+    "12_2014.json": "5d6a8e39aceed47268cb6890fdf695423f701fec70c55740cd40134d9fcc5949",
+    "12_2015.json": "5b43ab8f3871b1c83ac51bb60a19b83449a786a33afda4dab1fa09010c3c97df",
+    "12_2016.json": "8c0b04e9d6b76bdecd780bcb9bfe9ffa77b70b3004bc0888e7d7e89aa386ac6b",
+    "12_2017.json": "af3e121c1b4dda274278972c72d9059587fcb0c373dbc9126b9bcfaa572db1cc",
+    "12_2018.json": "43a7c15639e6b1d15394fd576c6f220aa93c8218111ba97ced1c16576a4ff64b",
+    "12_2019.json": "36345e197168f46e0299d4baf99b06ce1e8ca89ee70ce1f943c7b518fd365f33",
+    "12_2020.json": "02920804615c09ebc6dffce3dbec5f78e270d9f71e0fb5dc1c105d00de21cde4",
+    "12_2021.json": "db3cb053a4b768ac3dcb08fbeb5f70562b09930b7e913aea82fcfc91728d9c6a",
+    "12_2022.json": "70910e1a53cfaf43bb002c5683c9e832ada15e53a17c29bd4791c712e5b41369",
+    "12_2023.json": "2cb63bb8faacf6a1e5389dada4a7ae306c27f752b2710198e936b77ea23a978f",
+    "12_2024.json": "760e8e84909441fc205f31b476375b31b17d36a1596274c5cdefaf8d9eb85e29",
+    "12_2025.json": "161d2fcdb7102e22ec73dce80dd75f79d5be1fe0318422f080dd0cda8f5db675",
+    "12_2026_ate_20261126.json": "bc58ef7384c9feb5d69b1530a7fff7f25d77a1a149e3948824d0d136c3e4a86d"
+  },
+  "source": "Banco Central do Brasil, SGS série 12",
+  "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.12/dados",
+  "rows": 4243,
+  "first": "2010-01-04",
+  "last": "2026-11-25"
+}

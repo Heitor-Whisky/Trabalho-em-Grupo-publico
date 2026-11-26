@@ -162,7 +162,7 @@ class YahooSource:
                 coverage.append({"provider_symbol": symbol, "status": m["status"], "rows": 0, "error_type": m.get("error_type")})
         combine = lambda frames: pl.concat(frames, how="diagonal_relaxed") if frames else pl.DataFrame(schema={"provider_symbol": pl.String})
         from marketdata.validation.yahoo_quality import attach_yahoo_diagnostics, VERSION
-        tables=attach_yahoo_diagnostics({"prices": combine(prices), "events": combine(events), "coverage": pl.DataFrame(coverage)})
+        tables=attach_yahoo_diagnostics({"prices": combine(prices), "events": combine(events), "coverage": pl.DataFrame(coverage, infer_schema_length=None)})
         return tables, {"semantics": SEMANTICS, "snapshots": snapshots,'quality_diagnostics_version':VERSION,
             'quality_note':'Field validity only; no economic adjustment audit, no repair, no price replacement'}
 

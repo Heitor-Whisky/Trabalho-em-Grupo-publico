@@ -149,6 +149,23 @@ Em temporada, o incremental economiza pouco: 15%. Entre temporadas, recalcular 1
 
 O preparo de uma safra pede o piso do incremental, ou o da rodada completa quando a seleção muda. As partições das companhias reaproveitadas são hard links para a rodada anterior: não ocupam espaço novo e sobrevivem quando ela é apagada. Os arquivos consolidados, cerca de 12 GB, são sempre reescritos. Numa safra que move o corte, o reapresentado é reescrito inteiro: a safra de 02/11/2026 escreveu 22 GB próprios e dividiu só 5 GB com a rodada anterior. A rodada anterior só precisa ficar enquanto for a base da próxima: as partições continuam, e cada rodada guarda seus arquivos de rodada. Antes de apagar staging, peça autorização e confira que a pasta não tem junction.
 
+## Mercado e base viva
+
+O mercado (preços, eventos, juros e fatores) é renovado em safras datadas, separadas da safra da CVM. O Bloco 8 do [plano](../pesquisa/PLANO_ATUALIZACAO.md) é a primeira vez; o registro está em `data/audits/bloco8_20261126/LEIA_ME.md`.
+
+```powershell
+python -m marketdata fontes b3      # COTAHIST do ano (data/research/cotahist_b3_<data>) e eventos B3 dos emissores das séries da v17 (eventos_b3_<data>)
+python -m marketdata fontes yahoo   # gráfico diário dos símbolos do Yahoo da v17, até o último pregão da safra do COTAHIST (precos_yahoo_<data>)
+python -m marketdata fontes cdi     # SGS 12 do BCB (cdi_bcb_<data>)
+python -m marketdata fontes nefin   # fatores do NEFIN; sem pasta nova quando o arquivo não mudou
+```
+
+- **Ordem:** `fontes b3` antes de `fontes yahoo`, porque o fim do Yahoo é o último pregão do COTAHIST novo, nunca o dia corrente. Uma barra de pregão aberto entraria na safra.
+- **Safra:** pasta nova com sha256, nunca sobrescrita. Uma coleta interrompida retoma da pasta `.parcial`, porque as respostas e capturas guardadas são reaproveitadas. O ZIP do COTAHIST da v17, em `data/raw/b3/cotahist`, não é tocado.
+- **Leitura do COTAHIST:** `market.parse_cotahist_vista` refaz o arquivo à vista de 2026 da v11 a partir do ZIP que ele cita. Uma linha de outro mercado com tamanho errado chega ao leitor em branco e fica no manifesto. A safra de 26/11/2026 trouxe uma: o FR0T5L, do mercado 017, tem um "Â" em UTF-8 dentro do arquivo latin1. Uma linha do à vista com tamanho errado para a leitura.
+- **Emenda:** os insumos da v17 ficam como estão, e a safra nova só estende depois de 01/10/2026 (`marketdata/live/market.py`, prova em `data/audits/bloco8_20261126/prova_extensao.py`).
+- **Sobreposição:** `data/audits/bloco8_20261126/sobreposicao.py` mede o que a safra nova diz sobre o passado que a v17 já tinha.
+
 ## O que foi provado
 
 Conferências em `data/audits/atualizacao_20261031/`:

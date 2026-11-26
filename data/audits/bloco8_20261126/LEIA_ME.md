@@ -96,3 +96,76 @@ O staging do controle está em `C:/motor_execucoes/bloco8_controle` e só será 
 - **Candidatos:** a prova reproduz o acréscimo da RUMO3 aos candidatos da v14, que é o mesmo formato dos papéis novos da 8.4. Não há candidato novo no trecho de 01/07 a 01/10.
 
 Fora do escopo da 8.1: as janelas da Brisanet, os papéis novos e a safra de 03/11/2026. CDI e NEFIN são arquivos inteiros de cada safra, e a sobreposição deles é medida na 8.2.
+
+## 8.2 Safras de mercado e sobreposição (26/11/2026)
+
+### Safras
+
+| Fonte | Comando | Pasta | Conteúdo |
+|---|---|---|---|
+| COTAHIST 2026 | `fontes b3` | `data/research/cotahist_b3_20261126` | ZIP de 26/11 (sha256 `7a05542e…`), à vista até 25/11/2026, 319.967 linhas |
+| Eventos B3 | `fontes b3` | `data/research/eventos_b3_20261126` | 492 códigos das séries da v17, 1.049 consultas, 21.566 eventos em dinheiro e 756 em ações |
+| Yahoo | `fontes yahoo` | `data/research/precos_yahoo_20261126` | 360 símbolos da v17, de 2010-01-01 a 25/11/2026; 359 observados, SHOW3.SA não existe mais |
+| CDI | `fontes cdi` | `data/research/cdi_bcb_20261126` | até 25/11/2026 |
+| NEFIN | `fontes nefin` | sem pasta nova | o arquivo publicado é o mesmo da v17 e ainda termina em 08/09/2026 |
+
+- **Emissores:** 415 com o cadastro da B3 igual, 68 pelo nome do COTAHIST e 9 com emissor divergente, pela regra das coletas desde a v8. Três códigos são de duas companhias (AMBV, GETI e IMCH, antecessoras do D1), porque a série da sucessora carrega as barras da antecessora. O código vai para a companhia que negociou por último com ele, e no empate para o último `company_id`. Isso só pesa na conferência do emissor, porque os eventos de um código chegam a toda série que tem o código.
+- **Linha defeituosa do COTAHIST:** a linha 1.957.539 (FR0T5L, mercado 017, 22/10/2026) tem 246 caracteres, por um "Â" em UTF-8 dentro do arquivo latin1. O leitor do fecho para em qualquer linha de detalhe fora de 245, antes de filtrar o mercado. `market.parse_cotahist_vista` passa as linhas de outros mercados em branco, com o número mantido, e registra as de tamanho errado no manifesto. Com o ZIP da v17, o leitor refaz o arquivo à vista de 2026 da v11, igual.
+- **Correções no caminho:**
+  - `sources/yahoo.py` montava a cobertura inferindo os tipos pelas 100 primeiras linhas, e um erro (`YFTzMissingError`) depois delas derrubava a coleta. O arquivo está fora do fecho e agora infere por todas as linhas.
+  - O OneDrive recusou por alguns segundos a troca de nome da pasta `.parcial` do Yahoo, que tem 361 capturas. `_promote` tenta de novo.
+  - A prévia da extensão precisou das barras de contexto do EQPA6, de 18/07/2025, porque o papel negocia pouco. `market.quotes_start` dá o início das cotações.
+
+### Sobreposição até 01/10/2026
+
+[sobreposicao.py](sobreposicao.py), resultado em [sobreposicao.json](sobreposicao.json).
+
+| Fonte | Comparação | Resultado |
+|---|---|---|
+| COTAHIST 2026 | 267.107 linhas à vista da v11 | todas iguais; só o número da linha mudou (a B3 reordenou o arquivo), e a ordem dentro de papel e pregão é a mesma |
+| Eventos em dinheiro | 19.760 eventos de 408 códigos | 1 valor revisto: JCP da PNVL com data-com 24/09/2026, de 0,04020549349 para 0,04022287873 (+0,04%) |
+| Eventos em ações | 750 eventos de 211 códigos | 4 não são mais publicados: grupamentos da IFCM (11/2025), da RCSL ON e PN (05/2024) e da TCSA (06/2020). Os grupamentos aconteceram: os preços das séries da v17 mostram cada um |
+| Yahoo, preço ajustado | 1.222.738 datas comuns de 359 símbolos | razão nova/v17 constante dentro de 1e-6 em 351; 7 até 4,3e-6 (ruído documentado do provedor e o JCP da PNVL); CPFE3 com 1,9% |
+| Yahoo, janelas trimestrais | 19.430 razões entre pontas | 14 acima de 1e-6, 1 acima de 1e-5: CPFE3, de 31/03 a 30/06/2026 |
+| Yahoo, datas | | EMAE3, EMAE4 e RAIZ4 perderam o histórico antes de 17/07/2026 (7.153 datas) |
+| CDI | 4.207 datas | iguais |
+| NEFIN | arquivo | o mesmo |
+
+- **CPFE3:** o Yahoo mudou o dividendo de 30/04/2026 de 3,731536 para 2,820279. A B3 publica 3,731536204, o valor da v17. A revisão do Yahoo contradiz o documento da B3.
+- **Base nova do Yahoo:** 54 símbolos têm razão constante diferente de 1, por proventos depois de 01/10. É só nova base, sem efeito nas razões.
+
+### Trecho de 01/07 a 01/10 refeito com as fontes novas
+
+O caminho da prova da 8.1, com as safras novas no lugar das fontes da v17:
+
+- **Séries B3:** 4 das 5 origens iguais. Na `serie_b3_20261002`, 1 provento, 5 preços ajustados e 1 retorno diferem, todos da PNVL, com diferença máxima de 1,8e-5. É o JCP revisto.
+- **Volumes e preços suplementares:** iguais.
+- **Yahoo:** nas 23.496 linhas comuns, o ajustado difere no máximo 4e-6 (PNVL3), e o resto fica abaixo de 2,2e-7. Faltam 264 linhas: SHOW3, sem captura, e EMAE3, EMAE4 e RAIZ4, sem histórico na emenda de 30/06.
+  - Nos cinco papéis grupados depois de 30/06 (ENJU3, RCSL3, RCSL4, SEQL3, TCSA3), abertura, máxima, mínima, fechamento e volume do trecho vêm na escala nova, porque o Yahoo reescala a série inteira a cada grupamento. O ajustado é posto no nível congelado; o `close` não.
+
+### Prévia da extensão real (01/10 a 25/11/2026)
+
+Nada foi gravado.
+
+- **Yahoo:** 356 de 360 símbolos estendidos, 12.816 barras.
+  - SHOW3 não tem captura.
+  - OIBR3, OIBR4 e RPMG3 voltam do Yahoo com barras vazias em 01/10. Sem barra comum, o nível não emenda.
+  - Os cinco grupamentos acima têm o `close` em outra escala.
+- **Volumes:** 337 de 368 papéis vivos, 10.499 barras.
+- **Séries B3:** nenhuma revisão do último pregão congelado.
+  - `serie_b3_20261002`: 264 de 288 papéis estendidos, 8.259 barras, 30 quebras.
+  - recuperadas: 44 de 51, 3 quebras.
+  - `serie_b3_v11`: 19 de 21.
+  - sucessões: 1 de 2.
+  - `serie_b3_v12`: 7 de 7, 2 quebras.
+  - RIAA3 e SAUD3 seguem fora (frozen_disagrees).
+
+**Fila da 8.5:**
+- as 35 quebras;
+- o `close` dos cinco grupamentos;
+- OIBR3, OIBR4, RPMG3, EMAE3, EMAE4, RAIZ4 e SHOW3 no Yahoo;
+- RIAA3 e SAUD3.
+
+### Decisão pendente
+
+A regra do histórico antigo é do pesquisador. As revisões que a safra traz para o passado são a lista acima, e nenhuma mudaria a v17 com documento a favor. O JCP da PNVL é a única revisão confirmada pela própria B3. O CPFE3 contradiz a B3, e os grupamentos sumidos são fatos que os preços mostram.
