@@ -1,0 +1,664 @@
+{
+ "corte": "2026-10-01",
+ "fim": "2026-11-25",
+ "yahoo": {
+  "cut": "2026-10-01",
+  "symbols": 360,
+  "extended": 356,
+  "bars": 12816,
+  "without_capture": [
+   "SHOW3.SA"
+  ],
+  "without_history": [],
+  "without_overlap": [
+   {
+    "provider_symbol": "OIBR3.SA",
+    "last_frozen": "2026-10-01"
+   },
+   {
+    "provider_symbol": "OIBR4.SA",
+    "last_frozen": "2026-10-01"
+   },
+   {
+    "provider_symbol": "RPMG3.SA",
+    "last_frozen": "2026-10-01"
+   }
+  ],
+  "frozen_disagrees": [],
+  "factor_not_one": [
+   {
+    "provider_symbol": "AGRO3.SA",
+    "factor": 1.016520947298396
+   },
+   {
+    "provider_symbol": "ALLD3.SA",
+    "factor": 1.1285269135765437
+   },
+   {
+    "provider_symbol": "ALOS3.SA",
+    "factor": 1.0200107321623404
+   },
+   {
+    "provider_symbol": "ALUP11.SA",
+    "factor": 1.0063869086951633
+   },
+   {
+    "provider_symbol": "ALUP3.SA",
+    "factor": 1.005937208340855
+   },
+   {
+    "provider_symbol": "ALUP4.SA",
+    "factor": 1.0067113753550805
+   },
+   {
+    "provider_symbol": "BMOB3.SA",
+    "factor": 1.0076627125182551
+   },
+   {
+    "provider_symbol": "BRAP3.SA",
+    "factor": 1.0448880097203581
+   },
+   {
+    "provider_symbol": "BRAP4.SA",
+    "factor": 1.0452855830706254
+   },
+   {
+    "provider_symbol": "CAMB3.SA",
+    "factor": 1.0148809067629967
+   },
+   {
+    "provider_symbol": "CSUD3.SA",
+    "factor": 1.0268919247541899
+   },
+   {
+    "provider_symbol": "CURY3.SA",
+    "factor": 1.023063392916112
+   },
+   {
+    "provider_symbol": "DEXP3.SA",
+    "factor": 1.0688620867164413
+   },
+   {
+    "provider_symbol": "DEXP4.SA",
+    "factor": 1.0681553888359512
+   },
+   {
+    "provider_symbol": "ENJU3.SA",
+    "factor": 0.09999999829701015
+   },
+   {
+    "provider_symbol": "EZTC3.SA",
+    "factor": 1.0076616644931498
+   },
+   {
+    "provider_symbol": "GGBR3.SA",
+    "factor": 1.015843445258353
+   },
+   {
+    "provider_symbol": "GGBR4.SA",
+    "factor": 1.0133385731009505
+   },
+   {
+    "provider_symbol": "GOAU3.SA",
+    "factor": 1.0161127638052896
+   },
+   {
+    "provider_symbol": "GOAU4.SA",
+    "factor": 1.014234922606246
+   },
+   {
+    "provider_symbol": "GRND3.SA",
+    "factor": 1.0161727625371861
+   },
+   {
+    "provider_symbol": "IGTI11.SA",
+    "factor": 1.005320632934021
+   },
+   {
+    "provider_symbol": "IGTI3.SA",
+    "factor": 1.005763652523062
+   },
+   {
+    "provider_symbol": "IGTI4.SA",
+    "factor": 1.005207967523642
+   },
+   {
+    "provider_symbol": "ISAE3.SA",
+    "factor": 1.0164386978257287
+   },
+   {
+    "provider_symbol": "ISAE4.SA",
+    "factor": 1.0208624826810389
+   },
+   {
+    "provider_symbol": "JHSF3.SA",
+    "factor": 1.007203094262038
+   },
+   {
+    "provider_symbol": "LEVE3.SA",
+    "factor": 1.024866002560487
+   },
+   {
+    "provider_symbol": "LOGG3.SA",
+    "factor": 1.0458261456596618
+   },
+   {
+    "provider_symbol": "MDIA3.SA",
+    "factor": 1.0033877900748416
+   },
+   {
+    "provider_symbol": "MTRE3.SA",
+    "factor": 1.0221057617306144
+   },
+   {
+    "provider_symbol": "RADL3.SA",
+    "factor": 1.0043522544032106
+   },
+   {
+    "provider_symbol": "RANI3.SA",
+    "factor": 1.0070231727456602
+   },
+   {
+    "provider_symbol": "RCSL3.SA",
+    "factor": 0.25
+   },
+   {
+    "provider_symbol": "RCSL4.SA",
+    "factor": 0.25
+   },
+   {
+    "provider_symbol": "REDE3.SA",
+    "factor": 1.0102555201802215
+   },
+   {
+    "provider_symbol": "SAUD3.SA",
+    "factor": 1.0248627290810424
+   },
+   {
+    "provider_symbol": "SBSP3.SA",
+    "factor": 1.0281476209284772
+   },
+   {
+    "provider_symbol": "SEQL3.SA",
+    "factor": 0.006666667300557391
+   },
+   {
+    "provider_symbol": "TAEE11.SA",
+    "factor": 1.025800391143447
+   },
+   {
+    "provider_symbol": "TAEE3.SA",
+    "factor": 1.0259843782843305
+   },
+   {
+    "provider_symbol": "TAEE4.SA",
+    "factor": 1.0256623827374567
+   },
+   {
+    "provider_symbol": "TCSA3.SA",
+    "factor": 0.09999999621557823
+   },
+   {
+    "provider_symbol": "TGMA3.SA",
+    "factor": 1.0297222215679975
+   },
+   {
+    "provider_symbol": "UGPA3.SA",
+    "factor": 1.0327118426393609
+   },
+   {
+    "provider_symbol": "VIVT3.SA",
+    "factor": 1.004609544451
+   },
+   {
+    "provider_symbol": "VLID3.SA",
+    "factor": 1.0116441490432404
+   },
+   {
+    "provider_symbol": "VTRU3.SA",
+    "factor": 1.0387308754800098
+   },
+   {
+    "provider_symbol": "WLMM3.SA",
+    "factor": 1.0143565788812947
+   },
+   {
+    "provider_symbol": "WLMM4.SA",
+    "factor": 1.016768585002833
+   }
+  ],
+  "close_differs": [
+   {
+    "provider_symbol": "ENJU3.SA",
+    "frozen": 0.699999988079071,
+    "capture": 7.0
+   },
+   {
+    "provider_symbol": "RCSL3.SA",
+    "frozen": 0.5,
+    "capture": 2.0
+   },
+   {
+    "provider_symbol": "RCSL4.SA",
+    "frozen": 0.28999999165534973,
+    "capture": 1.159999966621399
+   },
+   {
+    "provider_symbol": "SEQL3.SA",
+    "frozen": 0.07000000029802322,
+    "capture": 10.499999046325684
+   },
+   {
+    "provider_symbol": "TCSA3.SA",
+    "frozen": 0.6299999952316284,
+    "capture": 6.300000190734863
+   }
+  ]
+ },
+ "volumes": {
+  "cut": "2026-10-01",
+  "live": 368,
+  "extended": 337,
+  "bars": 10499,
+  "without_new_bars": [
+   "AXIA5.B3",
+   "AXIA6.B3",
+   "CPLE5.B3",
+   "CPLE6.B3",
+   "CRPG3.SA",
+   "CTSA3.SA",
+   "CTSA4.SA",
+   "EKTR3.SA",
+   "ESTR3.SA",
+   "FRIO3.SA",
+   "GOLL54.B3",
+   "MOAR3.B3",
+   "MSPA3.SA",
+   "MWET3.SA",
+   "NEOE3.B3",
+   "NGRD3.B3",
+   "OIBR3.SA",
+   "OIBR4.SA",
+   "PETZ3.B3",
+   "PORT3.B3",
+   "PTNT3.B3",
+   "PTNT4.B3",
+   "RDNI3.B3",
+   "RPMG3.SA",
+   "SHOW3.SA",
+   "SOND3.SA",
+   "SRNA3.B3",
+   "STBP3.B3",
+   "TKNO3.B3",
+   "TKNO4.B3",
+   "ZAMP3.B3"
+  ],
+  "frozen_disagrees": []
+ },
+ "series_b3": {
+  "serie_b3_v15_20261024/serie_b3_20261002": {
+   "cut": "2026-10-01",
+   "live": 288,
+   "extended": 264,
+   "bars": 8259,
+   "isin_changed": [],
+   "without_new_bars": [
+    "AXIA5.B3",
+    "AXIA6.B3",
+    "CPLE5.B3",
+    "CPLE6.B3",
+    "CRPG3.B3",
+    "EKTR3.B3",
+    "ESTR3.B3",
+    "FRIO3.B3",
+    "MOAR3.B3",
+    "MSPA3.B3",
+    "NEOE3.B3",
+    "NGRD3.B3",
+    "PETZ3.B3",
+    "PTNT3.B3",
+    "PTNT4.B3",
+    "RDNI3.B3",
+    "SHOW3.B3",
+    "SOND3.B3",
+    "STBP3.B3",
+    "TKNO3.B3",
+    "TKNO4.B3",
+    "ZAMP3.B3"
+   ],
+   "frozen_disagrees": [
+    {
+     "provider_symbol": "RIAA3.B3",
+     "ultima_congelada": "2026-02-04",
+     "codigos": [
+      "RIAA3"
+     ],
+     "isin": [
+      "BRRIAAACNOR2"
+     ],
+     "pregoes_antes_do_corte": 164,
+     "desde": "2026-02-05"
+    },
+    {
+     "provider_symbol": "SAUD3.B3",
+     "ultima_congelada": "2026-05-04",
+     "codigos": [
+      "SAUD3"
+     ],
+     "isin": [
+      "BRSAUDACNOR9"
+     ],
+     "pregoes_antes_do_corte": 106,
+     "desde": "2026-05-05"
+    }
+   ],
+   "splice_revisions": [],
+   "breaks": [
+    {
+     "provider_symbol": "ALOS3.B3",
+     "date": "2026-11-23",
+     "break_reason": "unrecorded_cash_event",
+     "events": null,
+     "ex_marks": "D"
+    },
+    {
+     "provider_symbol": "ALUP11.B3",
+     "date": "2026-11-13",
+     "break_reason": "unrecorded_cash_event",
+     "events": null,
+     "ex_marks": "D"
+    },
+    {
+     "provider_symbol": "ALUP3.B3",
+     "date": "2026-11-13",
+     "break_reason": "unrecorded_cash_event",
+     "events": null,
+     "ex_marks": "D"
+    },
+    {
+     "provider_symbol": "ALUP4.B3",
+     "date": "2026-11-13",
+     "break_reason": "unrecorded_cash_event",
+     "events": null,
+     "ex_marks": "D"
+    },
+    {
+     "provider_symbol": "BMOB3.B3",
+     "date": "2026-11-18",
+     "break_reason": "unrecorded_cash_event",
+     "events": null,
+     "ex_marks": "J"
+    },
+    {
+     "provider_symbol": "BRAP3.B3",
+     "date": "2026-11-12",
+     "break_reason": "unrecorded_cash_event",
+     "events": null,
+     "ex_marks": "DJ"
+    },
+    {
+     "provider_symbol": "BRAP4.B3",
+     "date": "2026-11-12",
+     "break_reason": "unrecorded_cash_event",
+     "events": null,
+     "ex_marks": "DJ"
+    },
+    {
+     "provider_symbol": "CAMB3.B3",
+     "date": "2026-11-24",
+     "break_reason": "unrecorded_cash_event",
+     "events": null,
+     "ex_marks": "D"
+    },
+    {
+     "provider_symbol": "CURY3.B3",
+     "date": "2026-11-16",
+     "break_reason": "unrecorded_cash_event",
+     "events": null,
+     "ex_marks": "D"
+    },
+    {
+     "provider_symbol": "EZTC3.B3",
+     "date": "2026-11-13",
+     "break_reason": "unrecorded_cash_event",
+     "events": null,
+     "ex_marks": "D"
+    },
+    {
+     "provider_symbol": "GGBR3.B3",
+     "date": "2026-11-11",
+     "break_reason": "unrecorded_cash_event",
+     "events": null,
+     "ex_marks": "D"
+    },
+    {
+     "provider_symbol": "GGBR4.B3",
+     "date": "2026-11-11",
+     "break_reason": "unrecorded_cash_event",
+     "events": null,
+     "ex_marks": "D"
+    },
+    {
+     "provider_symbol": "GOAU3.B3",
+     "date": "2026-11-11",
+     "break_reason": "unrecorded_cash_event",
+     "events": null,
+     "ex_marks": "D"
+    },
+    {
+     "provider_symbol": "GOAU4.B3",
+     "date": "2026-11-11",
+     "break_reason": "unrecorded_cash_event",
+     "events": null,
+     "ex_marks": "D"
+    },
+    {
+     "provider_symbol": "GRND3.B3",
+     "date": "2026-11-12",
+     "break_reason": "unrecorded_cash_event",
+     "events": null,
+     "ex_marks": "D"
+    },
+    {
+     "provider_symbol": "ISAE3.B3",
+     "date": "2026-11-10",
+     "break_reason": "unrecorded_cash_event",
+     "events": null,
+     "ex_marks": "J"
+    },
+    {
+     "provider_symbol": "ISAE4.B3",
+     "date": "2026-11-10",
+     "break_reason": "unrecorded_cash_event",
+     "events": null,
+     "ex_marks": "J"
+    },
+    {
+     "provider_symbol": "LEVE3.B3",
+     "date": "2026-11-16",
+     "break_reason": "unrecorded_cash_event",
+     "events": null,
+     "ex_marks": "J"
+    },
+    {
+     "provider_symbol": "LOGG3.B3",
+     "date": "2026-11-16",
+     "break_reason": "unrecorded_cash_event",
+     "events": null,
+     "ex_marks": "D"
+    },
+    {
+     "provider_symbol": "MDIA3.B3",
+     "date": "2026-11-23",
+     "break_reason": "unrecorded_cash_event",
+     "events": null,
+     "ex_marks": "D"
+    },
+    {
+     "provider_symbol": "MTRE3.B3",
+     "date": "2026-11-16",
+     "break_reason": "unrecorded_cash_event",
+     "events": null,
+     "ex_marks": "D"
+    },
+    {
+     "provider_symbol": "PRNR3.B3",
+     "date": "2026-10-19",
+     "break_reason": "spinoff_or_subscription",
+     "events": null,
+     "ex_marks": "S"
+    },
+    {
+     "provider_symbol": "RANI3.B3",
+     "date": "2026-11-10",
+     "break_reason": "unrecorded_cash_event",
+     "events": null,
+     "ex_marks": "D"
+    },
+    {
+     "provider_symbol": "SBSP3.B3",
+     "date": "2026-11-11",
+     "break_reason": "unrecorded_cash_event",
+     "events": null,
+     "ex_marks": "J"
+    },
+    {
+     "provider_symbol": "TAEE11.B3",
+     "date": "2026-11-17",
+     "break_reason": "unrecorded_cash_event",
+     "events": null,
+     "ex_marks": "D"
+    },
+    {
+     "provider_symbol": "TAEE3.B3",
+     "date": "2026-11-17",
+     "break_reason": "unrecorded_cash_event",
+     "events": null,
+     "ex_marks": "D"
+    },
+    {
+     "provider_symbol": "TAEE4.B3",
+     "date": "2026-11-17",
+     "break_reason": "unrecorded_cash_event",
+     "events": null,
+     "ex_marks": "D"
+    },
+    {
+     "provider_symbol": "TGMA3.B3",
+     "date": "2026-11-10",
+     "break_reason": "unrecorded_cash_event",
+     "events": null,
+     "ex_marks": "DJ"
+    },
+    {
+     "provider_symbol": "UGPA3.B3",
+     "date": "2026-11-24",
+     "break_reason": "unrecorded_cash_event",
+     "events": null,
+     "ex_marks": "D"
+    },
+    {
+     "provider_symbol": "VLID3.B3",
+     "date": "2026-11-17",
+     "break_reason": "unrecorded_cash_event",
+     "events": null,
+     "ex_marks": "D"
+    }
+   ]
+  },
+  "serie_b3_recuperadas_20261003": {
+   "cut": "2026-10-01",
+   "live": 51,
+   "extended": 44,
+   "bars": 1244,
+   "isin_changed": [],
+   "without_new_bars": [
+    "AZUL4.B3",
+    "CTSA3.B3",
+    "CTSA4.B3",
+    "MWET3.B3",
+    "OIBR3.B3",
+    "OIBR4.B3",
+    "RPMG3.B3"
+   ],
+   "frozen_disagrees": [],
+   "splice_revisions": [],
+   "breaks": [
+    {
+     "provider_symbol": "DEXP3.B3",
+     "date": "2026-11-16",
+     "break_reason": "unrecorded_cash_event",
+     "events": null,
+     "ex_marks": "D"
+    },
+    {
+     "provider_symbol": "DEXP4.B3",
+     "date": "2026-11-16",
+     "break_reason": "unrecorded_cash_event",
+     "events": null,
+     "ex_marks": "D"
+    },
+    {
+     "provider_symbol": "REDE3.B3",
+     "date": "2026-11-16",
+     "break_reason": "unrecorded_cash_event",
+     "events": null,
+     "ex_marks": "D"
+    }
+   ]
+  },
+  "serie_b3_v15_20261024/serie_b3_v11_20261004": {
+   "cut": "2026-10-01",
+   "live": 21,
+   "extended": 19,
+   "bars": 668,
+   "isin_changed": [],
+   "without_new_bars": [
+    "PORT3.B3",
+    "SRNA3.B3"
+   ],
+   "frozen_disagrees": [],
+   "splice_revisions": [],
+   "breaks": []
+  },
+  "serie_b3_sucessoes_v11_20261004": {
+   "cut": "2026-10-01",
+   "live": 2,
+   "extended": 1,
+   "bars": 36,
+   "isin_changed": [],
+   "without_new_bars": [
+    "GOLL54.B3"
+   ],
+   "frozen_disagrees": [],
+   "splice_revisions": [],
+   "breaks": []
+  },
+  "serie_b3_v15_20261024/serie_b3_v12_20261017": {
+   "cut": "2026-10-01",
+   "live": 7,
+   "extended": 7,
+   "bars": 220,
+   "isin_changed": [],
+   "without_new_bars": [],
+   "frozen_disagrees": [],
+   "splice_revisions": [],
+   "breaks": [
+    {
+     "provider_symbol": "AZTE3.B3",
+     "date": "2026-11-09",
+     "break_reason": "spinoff_or_subscription",
+     "events": null,
+     "ex_marks": "S"
+    },
+    {
+     "provider_symbol": "VTRU3.B3",
+     "date": "2026-11-19",
+     "break_reason": "unrecorded_cash_event",
+     "events": null,
+     "ex_marks": "D"
+    }
+   ]
+  }
+ }
+}

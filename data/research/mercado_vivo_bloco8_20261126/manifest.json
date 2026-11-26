@@ -1,0 +1,169 @@
+{
+ "corte": "2026-10-01",
+ "fim": "2026-11-25",
+ "fontes": {
+  "precos": {
+   "arquivo": "data/research/precos_yahoo_v12_20261017/precos.parquet",
+   "sha256": "95e827d516b02d5ef12d4c2d089e27cbbe1da7d815ed1271a828ff46e4a084de"
+  },
+  "volumes": {
+   "arquivo": "data/audits/formacao_v16_20261028/volumes_liquidez_v16.parquet",
+   "sha256": "27c012c3653b6ed68f3669fd173761fccde273865c197ad3df58fcae1556b4ab"
+  },
+  "serie serie_b3_v15_20261024/serie_b3_20261002": {
+   "arquivo": "data/research/serie_b3_v15_20261024/serie_b3_20261002/series_b3.parquet",
+   "sha256": "c5b73b245f629125eeff8d6e5b9a9f4901ae9a1f8883b5a94414de4600b5a773"
+  },
+  "serie serie_b3_recuperadas_20261003": {
+   "arquivo": "data/research/serie_b3_recuperadas_20261003/series_b3.parquet",
+   "sha256": "2488527cb4c8b29664d064271ca8f23a2791977cb05d93cde75f3fe3c056860b"
+  },
+  "serie serie_b3_v15_20261024/serie_b3_v11_20261004": {
+   "arquivo": "data/research/serie_b3_v15_20261024/serie_b3_v11_20261004/series_b3.parquet",
+   "sha256": "d33aef8b25d45df356b99ca3e013abea5c4eaa1d36e60f72334bb2b41d09e055"
+  },
+  "serie serie_b3_sucessoes_v11_20261004": {
+   "arquivo": "data/research/serie_b3_sucessoes_v11_20261004/series_b3.parquet",
+   "sha256": "e0afa6c9967e1ff88bd1b8836c641100f6eb72738499f143ffa93a2e6040b400"
+  },
+  "serie serie_b3_v15_20261024/serie_b3_v12_20261017": {
+   "arquivo": "data/research/serie_b3_v15_20261024/serie_b3_v12_20261017/series_b3.parquet",
+   "sha256": "5d194a3738d50a05430419ab07af3053a6d1578ffb23bca11784df7dba704d24"
+  },
+  "suplementares": {
+   "arquivo": "data/audits/formacao_v16_20261028/series_b3_formacao_v16.parquet",
+   "sha256": "9c691f2af042e03750f94ee0ff6b1bb42d3225cd05b55ec0a1f2cada0a4e14eb"
+  },
+  "eventos_dinheiro": {
+   "arquivo": "data/research/eventos_b3_20261126/eventos_dinheiro.parquet",
+   "sha256": "7ee5527e32ce1cfb1aef2a78a88928c54d0ecd5aaf12169ed08d60d8c52d972b"
+  },
+  "eventos_acoes": {
+   "arquivo": "data/research/eventos_b3_20261126/eventos_acoes.parquet",
+   "sha256": "6529849dc196e00f2573fdbbf1627ddbdb99d01675fe1f34163dcb41852c39cc"
+  },
+  "yahoo_fontes": {
+   "arquivo": "data/research/precos_yahoo_20261126/fontes.csv",
+   "sha256": "41d33a599c59da79afaa64a5e0ebd42e0505c44c399ec6c1918f27955f858617"
+  },
+  "documentados": {
+   "arquivo": "data/research/eventos_documentados_v15_20261024/eventos_documentados.csv",
+   "sha256": "2e1c62cc9cb27f3de3ce761faf16bd2113f96ec8a6e572d4870754efd3c6afe5"
+  },
+  "cotahist COTAHIST_VISTA_2010.parquet": {
+   "arquivo": "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2010.parquet",
+   "sha256": "2c92c6db0f16323ef4e99533d360c5d3d0778495e51c21d7f83ee12d1698aaa3"
+  },
+  "cotahist COTAHIST_VISTA_2011.parquet": {
+   "arquivo": "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2011.parquet",
+   "sha256": "74d13c2a0148ac8251f76977d34521d9c1e32a76319283c164cfb1d2c9d59e9f"
+  },
+  "cotahist COTAHIST_VISTA_2012.parquet": {
+   "arquivo": "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2012.parquet",
+   "sha256": "19104b02aca1b861a891416255a1443030f8e0b6cfdea3f70f9e2e96617ccaeb"
+  },
+  "cotahist COTAHIST_VISTA_2013.parquet": {
+   "arquivo": "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2013.parquet",
+   "sha256": "0fd3bb8f589c9fecadcc4025895f899abb8573c7fcc031c99dfb19072f74f851"
+  },
+  "cotahist COTAHIST_VISTA_2014.parquet": {
+   "arquivo": "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2014.parquet",
+   "sha256": "884ad56e427263d3cf1cdfaaa63b5071d86d2dfbe9db299f93a121b4ba8819a0"
+  },
+  "cotahist COTAHIST_VISTA_2015.parquet": {
+   "arquivo": "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2015.parquet",
+   "sha256": "a18965e23a590dd3fccc3e7afa513ac975a073b720d915639c3c92d9e0e1815a"
+  },
+  "cotahist COTAHIST_VISTA_2016.parquet": {
+   "arquivo": "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2016.parquet",
+   "sha256": "ea2ef86c96502919335cfd41927b6f0831808443c290049b3a6056c0edc4112a"
+  },
+  "cotahist COTAHIST_VISTA_2017.parquet": {
+   "arquivo": "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2017.parquet",
+   "sha256": "7612472346b6dd23958ded85e5c7c059a4d5418e78a004071f299fbc002363ad"
+  },
+  "cotahist COTAHIST_VISTA_2018.parquet": {
+   "arquivo": "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2018.parquet",
+   "sha256": "7aedbed4e5efacf151a624865e0786d91b0d0de253146a1bc74ab3d890d3391c"
+  },
+  "cotahist COTAHIST_VISTA_2019.parquet": {
+   "arquivo": "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2019.parquet",
+   "sha256": "83c61669898006589d354736a626feb2c3ddea2e1b39676b28ae0336bf73329a"
+  },
+  "cotahist COTAHIST_VISTA_2020.parquet": {
+   "arquivo": "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2020.parquet",
+   "sha256": "12e6680939db35d755f14417270de8cf99a613dd3f01c9e14662fdf3e76b56b0"
+  },
+  "cotahist COTAHIST_VISTA_2021.parquet": {
+   "arquivo": "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2021.parquet",
+   "sha256": "4b97c84a840ea528b5bbdc5721c6424dbda30c024ea08aa2a719e41dc216ab40"
+  },
+  "cotahist COTAHIST_VISTA_2022.parquet": {
+   "arquivo": "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2022.parquet",
+   "sha256": "c9af851197324b78686c62469b3a4c1267c84291307e8cc973461b53fc20a5d8"
+  },
+  "cotahist COTAHIST_VISTA_2023.parquet": {
+   "arquivo": "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2023.parquet",
+   "sha256": "669920b2ea604cad8e52c647b9c5587332fc6c6c16be47dfa62ee591e3a08052"
+  },
+  "cotahist COTAHIST_VISTA_2024.parquet": {
+   "arquivo": "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2024.parquet",
+   "sha256": "feb0a6e4917d7dba0b2a7cd10e78b6910129ca1298fc1ef9ba5d289812d9c61f"
+  },
+  "cotahist COTAHIST_VISTA_2025.parquet": {
+   "arquivo": "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2025.parquet",
+   "sha256": "204005ea3774dbf52841d70f43c3ad2bfebcd644b472286396fb360ea6a94d3c"
+  },
+  "cotahist COTAHIST_VISTA_2026.parquet": {
+   "arquivo": "data/research/cotahist_b3_20261126/vista/COTAHIST_VISTA_2026.parquet",
+   "sha256": "e15d7c91a335c614d9ce963e211398e60cb7e70e2e244656040e0483f7313c13"
+  }
+ },
+ "saidas": {
+  "precos.parquet": {
+   "linhas": 1253342,
+   "linhas_depois_do_corte": 12816,
+   "sha256": "358ffc681d99d45e94b398a9c7c61de01e2b4ea54b3bc838abc189ac7c782dac"
+  },
+  "fontes_extensao.csv": {
+   "linhas": 356,
+   "linhas_depois_do_corte": null,
+   "sha256": "da18b3bed1d93eaad7070ca47de13f52eef4f96b2c568dcf8237daa2fbb82a8f"
+  },
+  "volumes_liquidez.parquet": {
+   "linhas": 1218731,
+   "linhas_depois_do_corte": 10499,
+   "sha256": "340b190dc7f4c24b5712b078d6dffbdb0618dd48762f900763cb6e08802bce36"
+  },
+  "series/serie_b3_v15_20261024__serie_b3_20261002.parquet": {
+   "linhas": 924708,
+   "linhas_depois_do_corte": 8259,
+   "sha256": "20009f48e63b92c147b03f136b39a022f6cf0fc021c310c29e98941d844ecd53"
+  },
+  "series/serie_b3_recuperadas_20261003.parquet": {
+   "linhas": 208538,
+   "linhas_depois_do_corte": 1244,
+   "sha256": "f81c3e11e9b761f241dca66a72d1bc12216093066ffa5434aa4ad469bfa10284"
+  },
+  "series/serie_b3_v15_20261024__serie_b3_v11_20261004.parquet": {
+   "linhas": 38639,
+   "linhas_depois_do_corte": 668,
+   "sha256": "6af6cd23ceb2b02bcc1c9b7b303017dbe03b7c2f0b695157979a31928eb3d444"
+  },
+  "series/serie_b3_sucessoes_v11_20261004.parquet": {
+   "linhas": 6416,
+   "linhas_depois_do_corte": 36,
+   "sha256": "593ef16db5dcf8513696931be894b2d6a7a498c5de9b0eb716711d742f056f31"
+  },
+  "series/serie_b3_v15_20261024__serie_b3_v12_20261017.parquet": {
+   "linhas": 37938,
+   "linhas_depois_do_corte": 220,
+   "sha256": "98eb069352ce978979d9f9ff63c067a2c3a10ae6abd188fdf9523d32bd64c3ec"
+  },
+  "series_b3_formacao.parquet": {
+   "linhas": 286220,
+   "linhas_depois_do_corte": 108,
+   "sha256": "7e5674c69b6c91a97f2ba1063d705107bb2e22e05a30ec56f4c91cce5cdd9f40"
+  }
+ }
+}

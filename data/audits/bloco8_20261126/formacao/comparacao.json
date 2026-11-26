@@ -1,0 +1,407 @@
+{
+ "A_contra_v17": {
+  "painel_formacao.parquet": {
+   "linhas_v17": 18629,
+   "linhas_A_ate_30_06": 18637,
+   "so_v17": [],
+   "so_A": [
+    [
+     "BR_CVM_027693",
+     8
+    ]
+   ],
+   "linhas_sem_causa": 0,
+   "celulas_por_causa": {
+    "brisanet": 157,
+    "painel_bloco7_1": 1819
+   },
+   "colunas_brisanet": [
+    "alt_entry_adjusted_3m",
+    "alt_entry_traded_3m",
+    "alt_excess_return_3m",
+    "alt_exit_adjusted_3m",
+    "alt_exit_traded_3m",
+    "alt_instrument_id",
+    "alt_provider_symbol",
+    "alt_return_status_3m",
+    "alt_return_yahoo_adj_3m",
+    "alt_selection_reason",
+    "alt_share_class",
+    "alt_technical_available_3m",
+    "alt_ticker",
+    "beta_capm",
+    "beta_ff3_hml",
+    "beta_ff3_mkt",
+    "beta_ff3_smb",
+    "beta_months",
+    "beta_months_excluded",
+    "beta_months_predecessor",
+    "beta_months_previous_selection",
+    "beta_months_replaced",
+    "calculable",
+    "candidate_count",
+    "candidate_provider_symbol",
+    "candidate_share_class",
+    "candidate_ticker",
+    "class_rank",
+    "coverage_fraction",
+    "covered_sessions",
+    "eligible_count",
+    "entry_adjusted_3m",
+    "entry_close_3m",
+    "entry_price_source_3m",
+    "entry_traded_3m",
+    "excess_return_3m",
+    "excess_rf_return_3m",
+    "exit_adjusted_3m",
+    "exit_close_3m",
+    "exit_traded_3m",
+    "expected_sessions",
+    "factor_status_3m",
+    "full_history",
+    "instrument_id",
+    "isin",
+    "liquidity_95",
+    "mean_daily_volume",
+    "mom_12_1",
+    "mom_12_1_compound",
+    "mom_end_date",
+    "mom_start_date",
+    "occurrence_end",
+    "occurrence_start",
+    "predecessor_ticker",
+    "presence",
+    "provider_symbol",
+    "ret_capm_3m",
+    "ret_ff3_3m",
+    "return_status_3m",
+    "return_yahoo_adj_3m",
+    "selection_reason",
+    "selection_status",
+    "selection_tier",
+    "share_class",
+    "technical_available_3m",
+    "ticker",
+    "traded_sessions",
+    "volume_basis",
+    "window_end",
+    "window_start",
+    "yahoo_first_bar",
+    "yahoo_last_bar"
+   ],
+   "snapshot_outro_arquivo": 0,
+   "aprovado": true
+  },
+  "retornos_formacao.parquet": {
+   "linhas_v17": 18629,
+   "linhas_A_ate_30_06": 18637,
+   "so_v17": [],
+   "so_A": [
+    [
+     "BR_CVM_027693",
+     8
+    ]
+   ],
+   "linhas_sem_causa": 0,
+   "celulas_por_causa": {
+    "brisanet": 60,
+    "caminho_do_insumo": 5562
+   },
+   "colunas_brisanet": [
+    "entry_adjusted",
+    "entry_chart_sha256",
+    "entry_close",
+    "entry_price_source",
+    "entry_snapshot",
+    "entry_traded",
+    "excess_return",
+    "excess_rf_return",
+    "exit_adjusted",
+    "exit_chart_sha256",
+    "exit_close",
+    "exit_price_source",
+    "exit_snapshot",
+    "exit_traded",
+    "instrument_id",
+    "provider_symbol",
+    "return_status",
+    "return_yahoo_adj",
+    "technical_available"
+   ],
+   "snapshot_outro_arquivo": 0,
+   "aprovado": true
+  },
+  "demonstracoes_anteriores.parquet": {
+   "linhas_v17": 17806,
+   "linhas_A_ate_30_06": 17813,
+   "so_v17": [],
+   "so_A": [
+    [
+     "BR_CVM_027693",
+     7
+    ]
+   ],
+   "linhas_sem_causa": 0,
+   "celulas_por_causa": {
+    "painel_bloco7_1": 1358
+   },
+   "colunas_brisanet": [],
+   "snapshot_outro_arquivo": 0,
+   "aprovado": true
+  },
+  "candidatos_liquidez.parquet": {
+   "linhas_v17": 23072,
+   "linhas_A_ate_30_06": 23072,
+   "so_v17": [
+    [
+     "BR_CVM_026085",
+     7
+    ]
+   ],
+   "so_A": [
+    [
+     "BR_CVM_027693",
+     7
+    ]
+   ],
+   "linhas_sem_causa": 0,
+   "celulas_por_causa": {
+    "brisanet": 26
+   },
+   "colunas_brisanet": [
+    "occurrence_end",
+    "valid_to"
+   ],
+   "snapshot_outro_arquivo": 0,
+   "aprovado": true
+  },
+  "selecao_instrumentos.csv": {
+   "linhas_v17": 18629,
+   "linhas_A_ate_30_06": 18637,
+   "so_v17": [],
+   "so_A": [
+    [
+     "BR_CVM_027693",
+     8
+    ]
+   ],
+   "linhas_sem_causa": 0,
+   "celulas_por_causa": {
+    "brisanet": 20
+   },
+   "colunas_brisanet": [
+    "candidate_count",
+    "eligible_count",
+    "mean_daily_volume",
+    "predecessor_ticker",
+    "presence",
+    "provider_symbol",
+    "return_status_3m",
+    "selection_reason",
+    "share_class",
+    "ticker"
+   ],
+   "snapshot_outro_arquivo": 0,
+   "aprovado": true
+  },
+  "correcoes_retorno.csv": {
+   "aprovado": true,
+   "linhas": [
+    337,
+    337
+   ]
+  },
+  "por_data.csv": {
+   "datas_diferentes": [
+    "2024-09-30",
+    "2024-12-31",
+    "2025-03-31",
+    "2025-06-30",
+    "2025-09-30",
+    "2025-12-31",
+    "2026-03-31",
+    "2026-06-30"
+   ],
+   "maior_diferenca": 1,
+   "aprovado": true,
+   "causa": "brisanet: só datas em que uma linha da 026085 ou da 027693 muda, no máximo 2 por contagem"
+  },
+  "calendario.parquet": {
+   "aprovado": true
+  },
+  "sem_causa_exemplos": []
+ },
+ "B_contra_A": {
+  "painel_formacao.parquet": {
+   "linhas": [
+    18936,
+    18936
+   ],
+   "so_A": 0,
+   "so_B": 0,
+   "celulas_por_causa": {
+    "fim_dos_dados": 26078,
+    "janela_futura": 13
+   },
+   "colunas_janela_futura": [
+    "alt_entry_adjusted_3m",
+    "alt_entry_traded_3m",
+    "benchmark_entry_adjusted_3m",
+    "entry_3m",
+    "entry_adjusted_3m",
+    "entry_close_3m",
+    "entry_roll_sessions_3m",
+    "entry_traded_3m"
+   ],
+   "companhias_janela_futura": [
+    "BR_CVM_008753",
+    "BR_CVM_019100"
+   ],
+   "procedencia_fora_da_regra": 0,
+   "sem_causa_exemplos": [],
+   "aprovado": true
+  },
+  "retornos_formacao.parquet": {
+   "linhas": [
+    18936,
+    18936
+   ],
+   "so_A": 0,
+   "so_B": 0,
+   "celulas_por_causa": {
+    "janela_futura": 10,
+    "procedencia": 10248
+   },
+   "colunas_janela_futura": [
+    "benchmark_entry_adjusted",
+    "entry",
+    "entry_adjusted",
+    "entry_close",
+    "entry_roll_sessions",
+    "entry_traded"
+   ],
+   "companhias_janela_futura": [
+    "BR_CVM_008753",
+    "BR_CVM_019100"
+   ],
+   "procedencia_fora_da_regra": 0,
+   "sem_causa_exemplos": [],
+   "aprovado": true
+  },
+  "demonstracoes_anteriores.parquet": {
+   "linhas": [
+    18104,
+    18104
+   ],
+   "so_A": 0,
+   "so_B": 0,
+   "celulas_por_causa": {},
+   "colunas_janela_futura": [],
+   "companhias_janela_futura": [],
+   "procedencia_fora_da_regra": 0,
+   "sem_causa_exemplos": [],
+   "aprovado": true
+  },
+  "candidatos_liquidez.parquet": {
+   "linhas": [
+    23427,
+    23427
+   ],
+   "so_A": 0,
+   "so_B": 0,
+   "celulas_por_causa": {
+    "fim_dos_dados": 33979
+   },
+   "colunas_janela_futura": [],
+   "companhias_janela_futura": [],
+   "procedencia_fora_da_regra": 0,
+   "sem_causa_exemplos": [],
+   "aprovado": true
+  },
+  "selecao_instrumentos.csv": {
+   "linhas": [
+    18936,
+    18936
+   ],
+   "so_A": 0,
+   "so_B": 0,
+   "celulas_por_causa": {},
+   "colunas_janela_futura": [],
+   "companhias_janela_futura": [],
+   "procedencia_fora_da_regra": 0,
+   "sem_causa_exemplos": [],
+   "aprovado": true
+  },
+  "por_data.csv": {
+   "aprovado": true
+  },
+  "correcoes_retorno.csv": {
+   "aprovado": true
+  },
+  "calendario.parquet": {
+   "pregoes_novos": 36,
+   "primeiro": "2026-10-02",
+   "ultimo": "2026-11-25",
+   "aprovado": true
+  }
+ },
+ "linhas_de_30_09": {
+  "linhas": 299,
+  "com_instrumento": 224,
+  "situacao_do_retorno": {
+   "no_instrument": 75,
+   "window_not_complete_in_calendar": 224
+  },
+  "com_retorno_observado": 0,
+  "companhias_30_06_com_instrumento": 228,
+  "sem_instrumento_em_30_09": [
+   [
+    "BR_CVM_012190",
+    "BOBR4.SA",
+    null
+   ],
+   [
+    "BR_CVM_022454",
+    "SHOW3.SA",
+    "unavailable"
+   ],
+   [
+    "BR_CVM_025275",
+    "AVLL3.SA",
+    "unavailable"
+   ],
+   [
+    "BR_CVM_025399",
+    "NGRD3.B3",
+    "unavailable"
+   ]
+  ],
+  "nulos_entre_os_com_instrumento": {
+   "30_09": {
+    "beta_capm": 6,
+    "beta_ff3_mkt": 6,
+    "beta_ff3_smb": 6,
+    "beta_ff3_hml": 6,
+    "mom_12_1": 8,
+    "market_value": 0
+   },
+   "30_06": {
+    "beta_capm": 7,
+    "beta_ff3_mkt": 7,
+    "beta_ff3_smb": 7,
+    "beta_ff3_hml": 7,
+    "mom_12_1": 10,
+    "market_value": 1
+   }
+  },
+  "beta_months_30_09": {
+   "max": 60,
+   "mediana": 60.0
+  },
+  "beta_months_30_06": {
+   "max": 60,
+   "mediana": 60.0
+  }
+ },
+ "aprovado": true
+}

@@ -166,6 +166,20 @@ python -m marketdata fontes nefin   # fatores do NEFIN; sem pasta nova quando o 
 - **Emenda, por decisão do pesquisador (26/11/2026):** os insumos da v17 ficam como estão, e a safra nova só estende depois de 01/10/2026. Revisão do passado vai para lista, sem aplicação (`marketdata/live/market.py`, prova em `data/audits/bloco8_20261126/prova_extensao.py`).
 - **Sobreposição:** `data/audits/bloco8_20261126/sobreposicao.py` mede o que a safra nova diz sobre o passado que a v17 já tinha.
 
+### Formação viva
+
+```powershell
+python data/research/mercado_vivo_bloco8_20261126/montar.py        # insumos emendados até o último pregão da safra
+python data/audits/bloco8_20261126/formacao/configurar.py         # rodadas A (mercado da v17) e B (emendado) em C:/motor_execucoes/bloco8_formacao
+python -m marketdata formation C:/motor_execucoes/bloco8_formacao/A/formacao.json
+python -m marketdata formation C:/motor_execucoes/bloco8_formacao/B/formacao.json
+python data/audits/bloco8_20261126/formacao/comparar.py           # trava: A contra a v17 por causa, B contra A
+python data/audits/bloco8_20261126/formacao/fila.py               # fila de curadoria do mercado
+```
+
+- **Duas rodadas:** a A isola as causas decididas (painel, símbolos, capitalização), e a B, a emenda. B tem de dar os mesmos sinais que A. Cada rodada leva menos de 20 segundos.
+- **Retorno da última data:** a linha da data nova fica só com os sinais (`window_not_complete_in_calendar`). O retorno entra na atualização seguinte do mercado.
+
 ### Símbolos da leitura
 
 ```powershell
