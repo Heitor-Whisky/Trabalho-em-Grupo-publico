@@ -25,6 +25,10 @@
   - **Receitas:** as cinco que saíram da árvore na limpeza de 24/10 foram restauradas do git.
   - **Controle antes:** a formação e a base da v17, refeitas pelo código atual, dão a entrega. Na formação, 7 dos 10 arquivos saem iguais; na base, 67 dos 70. As diferenças restantes estão numa lista fechada de causas conferidas: ordem, caminho, identidade do código e o `vif` no último dígito.
   - Detalhe em `data/audits/bloco8_20261126/LEIA_ME.md`.
+- **Bloco 8, 8.1 em 26/11/2026:**
+  - **Emenda:** `marketdata/live/market.py` constrói a extensão dos insumos de mercado (séries B3, volumes, Yahoo, suplementares, candidatos) pela regra de cada receita. O arquivo da v17 vem primeiro, sem mudança, e a extensão é posta no nível dele.
+  - **Prova:** cortados em 30/06/2026 e estendidos até 01/10 com as fontes brutas da v17, todos os insumos dão o trecho da v17 (maior diferença real 6,3e-13). As duas configurações da v17 saem byte a byte do gerador.
+  - **Fila:** RIAA3 e SAUD3 trocaram de código antes do corte, com ISIN novo, e as séries B3 da v17 pararam no código antigo. Elas vão para a curadoria da 8.4 e da 8.5.
 
 ## Contexto
 

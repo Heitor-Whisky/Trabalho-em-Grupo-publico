@@ -59,3 +59,40 @@ Três arquivos da entrega v17 não saem do `prepare-estimation`, porque são da 
 A preparação já trata uma formação sem retorno observado. A linha fica em `observacoes_auditadas` com `horizon_state = horizon_not_matured`, porque o alvo passa da data de avaliação, e sai da amostra pelo filtro `instrument_or_return_unavailable` (`marketdata/services/preparation/frame.py`). Assim, as linhas de 30/09/2026 ficam lá só com os sinais, sem mudança de código.
 
 O staging do controle está em `C:/motor_execucoes/bloco8_controle` e só será apagado com autorização.
+
+## 8.1 Insumos derivados por emenda (26/11/2026)
+
+[`marketdata/live/market.py`](../../../marketdata/live/market.py), fora do fecho de imports, constrói a extensão de cada insumo de mercado da formação pela regra da receita que o gerou. As funções de `services` são chamadas sem mudança: `total_return`, `cash_events` e `stock_events` (séries B3), `normalize_chart` (Yahoo), `CotahistParser` e `candidate_instrument_id`.
+
+**Regra da emenda:** o arquivo congelado da v17 vem primeiro, sem mudança, e a extensão só traz pregões depois do último dele.
+- **Nível do preço ajustado.** A série B3 é ancorada no último pregão de cada segmento, e o Yahoo reajusta o histórico a cada provento. Por isso uma série mais longa muda o nível de todo o passado, mas não as razões entre pregões. A extensão é posta no nível do congelado no último pregão comum, e a razão através da emenda é a da fonte nova.
+- **Contexto da série B3.** `total_return` roda sobre os dois últimos pregões congelados mais os novos, para ter o fechamento anterior, o número de distribuição e o código. O último pregão congelado, recalculado com os novos à vista, é conferido contra o congelado. Uma diferença é listada (`splice_revisions`) e nunca gravada: um exemplo seria a marca de bonificação que a COTAHIST põe no pregão seguinte.
+- **Linhagem.** O papel continua pelo último código e passa ao código do próprio símbolo a partir do primeiro pregão dele, a regra de `series_bars` e de `montar_volumes`. Caso real: TRAD3 > ECOM3, em 07/07/2026.
+- **Discordância com o passado.** Um papel cuja fonte tem pregões entre o último congelado e o corte não é continuado e vai para a fila (`frozen_disagrees`): o arquivo congelado e a fonte discordam sobre o passado. Casos reais: GUAR3 > RIAA3, desde 05/02/2026, e ODPV3 > SAUD3, desde 05/05/2026, cada um com ISIN novo. As séries B3 da v17 pararam no código antigo, e a decisão é de curadoria (8.4 e 8.5).
+- **Papel parado.** Um papel sem pregão há mais de um ano não é continuado, porque o código pode já ser de outro título. Papéis de pouca liquidez passam meses sem negócio: a MSPA4 ficou de 16/01 a julho de 2026.
+
+### Prova
+
+[prova_extensao.py](prova_extensao.py) corta cada insumo da formação v17 em 30/06/2026 e o estende até 01/10/2026 com as fontes brutas que o geraram. O resultado está em [prova_extensao.json](prova_extensao.json): **aprovado**.
+
+| Insumo | Fonte da extensão | Linhas de 01/07 a 01/10 | Resultado |
+|---|---|---|---|
+| Preços do Yahoo | as próprias capturas (`chart.json`) de cada símbolo | 23.760, 360 símbolos | iguais, sem tolerância |
+| Volumes de liquidez | COTAHIST à vista da v11, BDI v2 | 19.212, 341 símbolos | iguais |
+| Série B3 `serie_b3_20261002` (v15) | BDI v1, eventos de 02/10 e documentados da v15 | 15.058 | iguais; maior diferença real 6,3e-13 |
+| Série B3 das recuperadas | BDI v1 e 58 com alerta, eventos das recuperadas (lidos do git) | 2.329 | iguais |
+| Série B3 `serie_b3_v11` (v15) | BDI v1, eventos da v11 e documentados | 1.254 | iguais |
+| Série B3 das sucessões (Azul) | BDI v1 e 58 com alerta, eventos das recuperadas | 66 | iguais |
+| Série B3 `serie_b3_v12` (v15) | BDI v1, eventos da v12 e documentados | 373 | iguais |
+| Preços suplementares | projeção das séries B3 estendidas | 207 | iguais |
+| Candidatos | os da v14 + RUMO3 (a receita da v16) | 742 | iguais byte a byte |
+| Configurações | as duas da v17, sem mudança | | iguais byte a byte |
+
+- **Tolerância:** as colunas de número real têm tolerância de 1e-9, a mesma do LEIA_ME da v15, porque a soma dos proventos muda nos últimos bits com a ordem. As demais colunas são iguais.
+- **Origens sem papel vivo:** as três origens restantes (Fictor, Smiles, v12.1) não têm papel vivo em 30/06 nem linha depois dele.
+- **Nível:** no Yahoo, o fator de nível deu exatamente 1 nos 360 símbolos, porque a captura é a mesma. Nenhum fechamento difere no pregão da emenda.
+- **Revisões:** nenhum último pregão congelado mudou ao ser recalculado com os pregões novos à vista.
+- **Configuração em outra pasta:** a configuração da formação derivada para `C:/motor_execucoes`, com `formation_end` em 2026-09-30, aponta para os mesmos 19 arquivos. Ela também pode ser escrita com caminhos absolutos (`absolute_paths`).
+- **Candidatos:** a prova reproduz o acréscimo da RUMO3 aos candidatos da v14, que é o mesmo formato dos papéis novos da 8.4. Não há candidato novo no trecho de 01/07 a 01/10.
+
+Fora do escopo da 8.1: as janelas da Brisanet, os papéis novos e a safra de 03/11/2026. CDI e NEFIN são arquivos inteiros de cada safra, e a sobreposição deles é medida na 8.2.

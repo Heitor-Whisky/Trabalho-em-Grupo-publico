@@ -1,0 +1,361 @@
+{
+ "corte": "2026-06-30",
+ "fim": "2026-10-01",
+ "tolerancia_real": 1e-09,
+ "yahoo": {
+  "linhas": [
+   23760,
+   23760
+  ],
+  "esquema_igual": true,
+  "igual": true,
+  "colunas_diferentes": {},
+  "maior_diferenca_real": 0.0,
+  "emenda_igual_a_v17": true,
+  "relatorio": {
+   "cut": "2026-06-30",
+   "symbols": 360,
+   "extended": 360,
+   "bars": 23760,
+   "without_capture": [],
+   "without_history": [],
+   "without_overlap": [],
+   "frozen_disagrees": [],
+   "factor_not_one": [],
+   "close_differs": []
+  }
+ },
+ "volumes": {
+  "linhas": [
+   19212,
+   19212
+  ],
+  "esquema_igual": true,
+  "igual": true,
+  "colunas_diferentes": {},
+  "maior_diferenca_real": 0.0,
+  "relatorio": {
+   "cut": "2026-06-30",
+   "live": 374,
+   "extended": 341,
+   "bars": 19212,
+   "without_new_bars": [
+    "AHEB5.SA",
+    "AXIA5.B3",
+    "AXIA6.B3",
+    "BRFS3.B3",
+    "CEDO3.SA",
+    "CPLE5.B3",
+    "CPLE6.B3",
+    "CTSA3.SA",
+    "CTSA4.SA",
+    "EKTR3.SA",
+    "ELET5.B3",
+    "EMAE3.SA",
+    "EQPA6.SA",
+    "ESTR3.SA",
+    "FRIO3.SA",
+    "GOLL54.B3",
+    "MAPT4.SA",
+    "MOAR3.B3",
+    "NEOE3.B3",
+    "NTCO3.B3",
+    "PETZ3.B3",
+    "PORT3.B3",
+    "PTNT3.B3",
+    "PTNT4.B3",
+    "RDNI3.B3",
+    "RNEW11.B3",
+    "RSID3.SA",
+    "SOND3.SA",
+    "SRNA3.B3",
+    "STBP3.B3",
+    "TKNO3.B3",
+    "TKNO4.B3",
+    "ZAMP3.B3"
+   ],
+   "frozen_disagrees": []
+  }
+ },
+ "series_b3": {
+  "serie_b3_v15_20261024/serie_b3_20261002": {
+   "linhas": [
+    15058,
+    15058
+   ],
+   "esquema_igual": true,
+   "igual": true,
+   "colunas_diferentes": {},
+   "maior_diferenca_real": 6.252776074688882e-13,
+   "relatorio": {
+    "cut": "2026-06-30",
+    "live": 293,
+    "extended": 266,
+    "bars": 15058,
+    "isin_changed": [],
+    "without_new_bars": [
+     "AHEB5.B3",
+     "AXIA5.B3",
+     "AXIA6.B3",
+     "BRFS3.B3",
+     "CEDO3.B3",
+     "CPLE5.B3",
+     "CPLE6.B3",
+     "EKTR3.B3",
+     "ELET5.B3",
+     "EMAE3.B3",
+     "ESTR3.B3",
+     "FRIO3.B3",
+     "MAPT4.B3",
+     "MOAR3.B3",
+     "NEOE3.B3",
+     "NTCO3.B3",
+     "PETZ3.B3",
+     "PTNT3.B3",
+     "PTNT4.B3",
+     "RDNI3.B3",
+     "SOND3.B3",
+     "STBP3.B3",
+     "TKNO3.B3",
+     "TKNO4.B3",
+     "ZAMP3.B3"
+    ],
+    "frozen_disagrees": [
+     {
+      "provider_symbol": "RIAA3.B3",
+      "ultima_congelada": "2026-02-04",
+      "codigos": [
+       "RIAA3"
+      ],
+      "isin": [
+       "BRRIAAACNOR2"
+      ],
+      "pregoes_antes_do_corte": 98,
+      "desde": "2026-02-05"
+     },
+     {
+      "provider_symbol": "SAUD3.B3",
+      "ultima_congelada": "2026-05-04",
+      "codigos": [
+       "SAUD3"
+      ],
+      "isin": [
+       "BRSAUDACNOR9"
+      ],
+      "pregoes_antes_do_corte": 40,
+      "desde": "2026-05-05"
+     }
+    ],
+    "splice_revisions": [],
+    "breaks": [
+     {
+      "provider_symbol": "BIOM3.B3",
+      "date": "2026-09-28",
+      "break_reason": "spinoff_or_subscription",
+      "events": null,
+      "ex_marks": "S"
+     },
+     {
+      "provider_symbol": "FRAS3.B3",
+      "date": "2026-07-17",
+      "break_reason": "unrecorded_cash_event",
+      "events": null,
+      "ex_marks": "J"
+     },
+     {
+      "provider_symbol": "MOVI3.B3",
+      "date": "2026-08-05",
+      "break_reason": "spinoff_or_subscription",
+      "events": null,
+      "ex_marks": "S"
+     },
+     {
+      "provider_symbol": "OPCT3.B3",
+      "date": "2026-09-17",
+      "break_reason": "recorded_event_without_ratio",
+      "events": "CIS RED CAP",
+      "ex_marks": "C"
+     }
+    ]
+   }
+  },
+  "serie_b3_recuperadas_20261003": {
+   "linhas": [
+    2329,
+    2329
+   ],
+   "esquema_igual": true,
+   "igual": true,
+   "colunas_diferentes": {},
+   "maior_diferenca_real": 6.394884621840902e-14,
+   "relatorio": {
+    "cut": "2026-06-30",
+    "live": 52,
+    "extended": 46,
+    "bars": 2329,
+    "isin_changed": [],
+    "without_new_bars": [
+     "AZUL4.B3",
+     "CTSA3.B3",
+     "CTSA4.B3",
+     "EQPA6.B3",
+     "RNEW11.B3",
+     "RSID3.B3"
+    ],
+    "frozen_disagrees": [],
+    "splice_revisions": [],
+    "breaks": [
+     {
+      "provider_symbol": "PDGR3.B3",
+      "date": "2026-08-12",
+      "break_reason": "spinoff_or_subscription",
+      "events": null,
+      "ex_marks": "S"
+     },
+     {
+      "provider_symbol": "PMAM3.B3",
+      "date": "2026-08-03",
+      "break_reason": "spinoff_or_subscription",
+      "events": null,
+      "ex_marks": "S"
+     }
+    ]
+   }
+  },
+  "serie_b3_v15_20261024/serie_b3_v11_20261004": {
+   "linhas": [
+    1254,
+    1254
+   ],
+   "esquema_igual": true,
+   "igual": true,
+   "colunas_diferentes": {},
+   "maior_diferenca_real": 8.881784197001252e-15,
+   "relatorio": {
+    "cut": "2026-06-30",
+    "live": 21,
+    "extended": 19,
+    "bars": 1254,
+    "isin_changed": [
+     {
+      "provider_symbol": "ECOM3.B3",
+      "isin_congelado": "BRTRADACNOR3",
+      "isin_novo": [
+       "BRECOMACNOR9"
+      ],
+      "desde": "2026-07-07"
+     }
+    ],
+    "without_new_bars": [
+     "PORT3.B3",
+     "SRNA3.B3"
+    ],
+    "frozen_disagrees": [],
+    "splice_revisions": [],
+    "breaks": [
+     {
+      "provider_symbol": "VVEO3.B3",
+      "date": "2026-07-02",
+      "break_reason": "spinoff_or_subscription",
+      "events": null,
+      "ex_marks": "S"
+     }
+    ]
+   }
+  },
+  "serie_b3_sucessoes_v11_20261004": {
+   "linhas": [
+    66,
+    66
+   ],
+   "esquema_igual": true,
+   "igual": true,
+   "colunas_diferentes": {},
+   "maior_diferenca_real": 0.0,
+   "relatorio": {
+    "cut": "2026-06-30",
+    "live": 2,
+    "extended": 1,
+    "bars": 66,
+    "isin_changed": [],
+    "without_new_bars": [
+     "GOLL54.B3"
+    ],
+    "frozen_disagrees": [],
+    "splice_revisions": [],
+    "breaks": []
+   }
+  },
+  "serie_b3_fictor_v11_20261004": {
+   "vivos": 0,
+   "linhas_v17_depois_do_corte": 0
+  },
+  "serie_b3_smiles_v11_2_20261005": {
+   "vivos": 0,
+   "linhas_v17_depois_do_corte": 0
+  },
+  "serie_b3_v15_20261024/serie_b3_v12_20261017": {
+   "linhas": [
+    373,
+    373
+   ],
+   "esquema_igual": true,
+   "igual": true,
+   "colunas_diferentes": {},
+   "maior_diferenca_real": 8.881784197001252e-15,
+   "relatorio": {
+    "cut": "2026-06-30",
+    "live": 7,
+    "extended": 7,
+    "bars": 373,
+    "isin_changed": [],
+    "without_new_bars": [],
+    "frozen_disagrees": [],
+    "splice_revisions": [],
+    "breaks": []
+   }
+  },
+  "serie_b3_v12_1_20261017": {
+   "vivos": 0,
+   "linhas_v17_depois_do_corte": 0
+  }
+ },
+ "precos_suplementares": {
+  "linhas": [
+   207,
+   207
+  ],
+  "esquema_igual": true,
+  "igual": true,
+  "colunas_diferentes": {},
+  "maior_diferenca_real": 7.105427357601002e-15
+ },
+ "candidatos": {
+  "igual_byte_a_byte": true
+ },
+ "configuracoes": {
+  "formacao_v17.json": true,
+  "prepare_didactic_panel_v17.json": true,
+  "derivada_noutra_pasta": {
+   "insumos_no_mesmo_arquivo": true,
+   "insumos": 19,
+   "formation_end": "2026-09-30",
+   "exemplo_panel": "../../Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/exports/v17_20261030/painel_fundamentos.parquet"
+  }
+ },
+ "aprovado": true,
+ "provas": {
+  "yahoo": true,
+  "volumes": true,
+  "serie serie_b3_v15_20261024/serie_b3_20261002": true,
+  "serie serie_b3_recuperadas_20261003": true,
+  "serie serie_b3_v15_20261024/serie_b3_v11_20261004": true,
+  "serie serie_b3_sucessoes_v11_20261004": true,
+  "serie serie_b3_v15_20261024/serie_b3_v12_20261017": true,
+  "precos_suplementares": true,
+  "candidatos": true,
+  "configuracao formacao_v17.json": true,
+  "configuracao prepare_didactic_panel_v17.json": true,
+  "configuracao derivada": true
+ }
+}
