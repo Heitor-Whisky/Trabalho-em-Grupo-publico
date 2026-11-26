@@ -1,0 +1,22 @@
+{
+ "arquivos": {
+  "instruments": {
+   "arquivo": "data/research/simbolos_bloco8_20261126/candidatos_bloco8.csv",
+   "sha256": "17fcd4c7edff7802731f44ebf53f46d94da8887d80b5c4cfba7d1d00b21a6c8e"
+  },
+  "ticker_windows": {
+   "arquivo": "data/research/simbolos_bloco8_20261126/janelas_ticker_bloco8.csv",
+   "sha256": "a6934948078ddfe679d296ae150ec69485aae9c2ae9f9ffa3a8e53a7204a1211"
+  },
+  "symbol_dates": {
+   "arquivo": "data/research/simbolos_bloco8_20261126/tickers_b3_bloco8.csv",
+   "sha256": "26b8c09b3ca20c4b1dded9c71994eafd9d58fd51def4dfa653de3f2ea5218359"
+  },
+  "successions": {
+   "arquivo": "data/audits/formacao_v17_20261030/sucessoes_liquidez_v17.csv",
+   "sha256": "fb3c1d53edcf2890d8a0d05c32dd1844f2e611d5824b7885a3b9f5906d61436b"
+  }
+ },
+ "montado_por": "data/research/simbolos_bloco8_20261126/montar.py",
+ "release_do_painel": "bloco7_1"
+}

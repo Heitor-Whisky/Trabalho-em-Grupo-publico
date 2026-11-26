@@ -429,6 +429,14 @@ def test_a_retired_symbol_taken_back_later_does_not_return_in_between():
     assert sorted((r["ticker"], r["valid_from"], r["valid_to"]) for r in rows) == [("NOVO3", "2018-03-05", "2020-01-01"), ("VELHO3", "2010-01-01", "2018-03-04"), ("VELHO3", "2025-06-05", None)]
 
 
+def test_a_symbol_of_two_companies_traded_only_after_the_window_of_one_is_not_hers():
+    """Brisanet: the holding (026085) keeps the series BRIT3>BRST3 until 2024-12-04, and BRST3 trades from 2024-12-05 for the successor (027693)."""
+    sources = [{"company_id": "H", "chain": ["BRIT3", "BRST3"], "share_class": "ON", "valid_from": "2021-07-29", "valid_to": "2024-12-04"},
+               {"company_id": "S", "chain": ["BRST3"], "share_class": "ON", "valid_from": "2024-12-05", "valid_to": None}]
+    rows = _symbol_intervals(sources, {"BRIT3": ("2021-07-29", "2024-12-04"), "BRST3": ("2024-12-05", "2026-11-25")})
+    assert sorted((r["company_id"], r["ticker"], r["valid_from"], r["valid_to"]) for r in rows) == [("H", "BRIT3", "2021-07-29", "2024-12-04"), ("S", "BRST3", "2024-12-05", None)]
+
+
 def test_a_live_entry_cannot_take_the_anchor_name(tmp_path):
     (tmp_path / "data/live").mkdir(parents=True)
     (tmp_path / "data/live/catalogo_live.json").write_text(json.dumps({"latest": "v17", "releases": {"v17": dict.fromkeys(ANCHORS[ANCHOR], "x.parquet")}}), encoding="utf8")

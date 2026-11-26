@@ -41,7 +41,7 @@ def clean_symbol(text: str) -> str:
 def _symbol_intervals(sources: list, trades: dict) -> list:
     """One interval per (company, share class, symbol chain, window) of ``sources``, oldest symbol first, dated by trades. An old symbol holds until the day before the next one's first trade: a rename
     over a weekend must not leave the company without a ticker. Two cases have trades that are not the source's own, so its window bounds them and a source with no window is left out: a symbol of two
-    companies, and a retired symbol the company took back later (CTAX3 gave way to LIQO3 in 2018 and returned in 2025)."""
+    companies, and a retired symbol the company took back later (CTAX3 gave way to LIQO3 in 2018 and returned in 2025). A bounded symbol whose trades all fall outside the window gets no interval."""
     end_of_data = max((last for _, last in trades.values()), default=None)
     censored = (date.fromisoformat(end_of_data) - timedelta(days=CENSORED_DAYS)).isoformat() if end_of_data else None
     owners, retired = {}, set()
@@ -61,6 +61,8 @@ def _symbol_intervals(sources: list, trades: dict) -> list:
                     continue
                 first = max(first, s["valid_from"]) if first else None
                 end = min(d for d in (end, s["valid_to"]) if d) if end or s["valid_to"] else None
+                if first and end and first > end:  # the source's window ends before the symbol's trades: it was never the company's (BRST3 of the Brisanet holding, 026085)
+                    continue
             rows.append({"company_id": s["company_id"], "ticker": symbol, "share_class": s["share_class"], "valid_from": first, "valid_to": end})
     return rows
 

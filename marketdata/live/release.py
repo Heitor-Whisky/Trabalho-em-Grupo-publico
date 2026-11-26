@@ -19,7 +19,10 @@ The panel comes from panel_release.deliver, the code that made v17, fed with a c
 - suspected scale is not fatal here, unlike in v17: rows nobody reviewed go to the curation queue (marketdata/live/curation.py) instead.
 The release is built and checked in the run folder, C:/motor_execucoes/vivo_<rotulo>/publicacao, and copied to data/live/<rotulo> only when every check passes. Then it is registered in
 data/live/catalogo_live.json and becomes ``latest``. The lineage keeps every column but calculation_json (1.3 of its 1.9 GB): provenance answers without full=True, and the run folder or a new run
-of the same inputs gives calculation_json back. Prices, symbols and successions are the v17 ones until the market is renewed.
+of the same inputs gives calculation_json back.
+The reading's market files (instruments, ticker windows, symbol dates, successions) come from the previous release: a new accounting release never brings back older symbols. A new market
+goes in with ``with_market`` (python -m marketdata atualizar mercado <rotulo> --mercado <pasta>): the previous release's files byte for byte, its panel included, and the market folder's files
+(marketdata/live/symbols.py), checked by the same reading and catalog checks.
 """
 import json
 import shutil
@@ -33,6 +36,7 @@ import polars as pl
 
 from marketdata.fundamentals.release import ANCHOR, ANCHORS, LIVE_CATALOG, RELEASE_FILE, open_release, project_root
 from marketdata.live import incremental, ingest, tables, update
+from marketdata.live.symbols import MARKET, read_market
 from marketdata.utils.files import atomic_write_bytes, compute_file_sha256
 
 LIVE = Path("data/live")
@@ -40,13 +44,13 @@ V17_CONFIG = Path("data/audits/v17_20261030/painel/release_panel_v17.json")
 V17_DELIVERY = Path("data/exports/v17_20261030")
 V17_GAPS = Path("data/audits/v17_20261030/pit/lacunas_final/celulas.parquet")
 V17_SUBSTITUTED = ("BR_CVM_005410|ITR|2018-03-31|1|73346", "BR_CVM_004170|ITR|2019-06-30|2|85973")  # earlier ITR versions the lineage still cites, see gerar_colunas_e_conhecimento.py
-MARKET = ("instruments", "ticker_windows", "symbol_dates", "successions")
 LINEAGE_LEFT_OUT = ("calculation_json",)
 REQUIRE_OK = ["chaves_painel", "dicionario_painel"]
 KEY = ["company_id", "reference_date"]
 RESERVED = {ANCHOR, "latest"}
 NEW_FLAG = "nova_no_release"
 RESTATED_FAMILY = ("restated", "restatement", "single_basis")  # restated columns, and the growth on a single basis, which reads the restated comparative
+V17_MARKET_NOTE = "Preços, tickers e sucessões são os da v17 até a renovação do mercado."
 
 
 class PublishError(RuntimeError):
@@ -72,10 +76,19 @@ def previous_release(name: str, root: Path) -> dict:
     if release.name == ANCHOR:
         cutoff = json.loads((root / update.BASE / "configs" / "run_restated_v17.json").read_text("utf8"))["snapshot_cutoff"]
         return {"nome": ANCHOR, "entrega": root / V17_DELIVERY, "lacunas": root / V17_GAPS, "empresas": release.path("companies"), "documentos": root / update.DOCUMENTS,
-                "assinaturas": incremental.company_signatures(v17_inputs(root)), "corte_reapresentado": cutoff, "linhagem": root / ANCHORS[ANCHOR]["lineage"]}
+                "assinaturas": incremental.company_signatures(v17_inputs(root)), "corte_reapresentado": cutoff, "linhagem": root / ANCHORS[ANCHOR]["lineage"],
+                "mercado": {key: ANCHORS[ANCHOR][key] for key in MARKET}, "mercado_de": ANCHOR}
     receipt = json.loads((release.path("panel").parent / RELEASE_FILE).read_text("utf8"))
     return {"nome": release.name, "entrega": release.path("panel").parent, "lacunas": release.path("gap_cells"), "empresas": release.path("companies"), "documentos": release.path("documents"),
-            "assinaturas": pl.read_parquet(release.path("signatures")), "corte_reapresentado": receipt["corte_reapresentado"], "linhagem": release.path("lineage")}
+            "assinaturas": pl.read_parquet(release.path("signatures")), "corte_reapresentado": receipt["corte_reapresentado"], "linhagem": release.path("lineage"),
+            "mercado": {key: release.files[key] for key in MARKET}, "mercado_de": receipt.get("mercado_de", ANCHOR)}
+
+
+def market_note(previous: dict) -> str:
+    """What the guide of a release says about its market files: the v17 sentence while they are v17's."""
+    if previous["mercado_de"] == ANCHOR:
+        return V17_MARKET_NOTE
+    return f"Os símbolos da leitura vêm de {previous['mercado_de']}; os preços e as sucessões da formação são os da v17 até a formação viva."
 
 
 def _absolute(folder: Path, path: str) -> str:
@@ -156,7 +169,7 @@ def release_config(label: str, run: update.Run, previous: dict, staging: Path, g
         "companies_sheet": f"empresas_{label}.parquet",
         "guide": cfg["guide"] | {"assunto": f"Release vivo {label}", "drop_subject_prefixes": [*cfg["guide"].get("drop_subject_prefixes", []), "Release vivo "], "orientacao": (
             f"Release vivo {label}, sobre {previous['nome']}: {{rows}} observações, {{companies}} companhias, {{new_rows}} novas. {len(changed)} companhias têm documento novo ou reapresentado, e "
-            "as linhas e células delas não passaram pela curadoria feita à mão: a fila está em curadoria_pendente.parquet. Preços, tickers e sucessões são os da v17 até a renovação do mercado.")},
+            f"as linhas e células delas não passaram pela curadoria feita à mão: a fila está em curadoria_pendente.parquet. {market_note(previous)}")},
     })
     cfg["quality_gate"] = {**cfg["quality_gate"], "accounts": current_accounts, "controls": str(update._controls(run)), "scale_explanations": _absolute(folder, cfg["quality_gate"]["scale_explanations"]),
                            "require_ok": REQUIRE_OK}
@@ -255,7 +268,7 @@ def build(label: str, after: str = "latest", root: Optional[Path] = None) -> dic
                "pit_no_rewrite": {k: gate[k] for k in ("contra", "celulas_conferidas", "reescritas")},
                "chaves_novas": new_keys.height, "linhas": manifest["rows"], "companhias": manifest["companies"],
                "curadoria_pendente": queue.height, "companhias_propostas": proposed, "celulas_conhecidas_depois": known.height, "celulas_com_valor": cells.height,
-               "arquivos": files, "mercado": {key: ANCHORS[ANCHOR][key] for key in MARKET}}
+               "arquivos": files, "mercado": previous["mercado"], "mercado_de": previous["mercado_de"]}
     _write_release_file(staging, receipt, absolute=True)
     return receipt
 
@@ -298,7 +311,61 @@ def publish(label: str, after: str = "latest", root: Optional[Path] = None, only
     """build, check, copy to data/live and register. only_build stops after the checks, with nothing outside the run folder: this is how a release is tried."""
     root = Path(root or project_root())
     receipt = build(label, after, root)
-    staging = update.Run(label, root).work / "publicacao" / "release"
+    return _check_and_register(label, receipt, update.Run(label, root).work / "publicacao" / "release", root, only_build)
+
+
+def build_with_market(label: str, market: Path, after: str = "latest", root: Optional[Path] = None) -> dict:
+    """A release with the previous live release's files byte for byte, its panel included, and the market files of ``market`` (a folder with mercado.json), in the staging folder.
+    Every file of the previous release is checked against the sha256 its release.json recorded, before and after the copy; the receipt keeps its run, cutoff and companies, which the next
+    accounting release reads, and says which release the panel came from. The copied files are not edited: a sentence of the guide (orientacoes.json) about the market is corrected in
+    release.json."""
+    root = Path(root or project_root())
+    if label in RESERVED or label in ANCHORS:
+        raise PublishError(f"rótulo reservado: {label}")
+    if (root / LIVE / label).exists():
+        raise PublishError(f"o release {label} já existe em {LIVE / label}")
+    release = open_release(after, root)
+    if release.name in ANCHORS:
+        raise PublishError("o mercado novo vai sobre um release vivo: a v17 não é copiada")
+    source = root / LIVE / release.name
+    previous = json.loads((source / RELEASE_FILE).read_text("utf8"))
+    recorded = previous.get("sha256")
+    if not recorded:
+        raise PublishError(f"{release.name} sem o sha256 dos arquivos no release.json")
+    files = read_market(root, market)
+    work = update.Run(label, root).work / "publicacao"
+    if work.exists():
+        shutil.rmtree(work)
+    staging = work / "release"
+    staging.mkdir(parents=True)
+    for name, digest in recorded.items():
+        if name.startswith("conferencias/"):
+            continue
+        target = staging / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if compute_file_sha256(source / name) != digest:
+            raise PublishError(f"{release.name}/{name} mudou depois de publicado")
+        shutil.copy2(source / name, target)
+        if compute_file_sha256(target) != digest:
+            raise PublishError(f"a cópia de {name} difere do original")
+    market_folder = Path(market) if Path(market).is_absolute() else root / market
+    receipt = {key: value for key, value in previous.items() if key not in ("files", "sha256", "conferencias")}
+    receipt |= {"nome": label, "anterior": release.name, "criado_em": datetime.now(timezone.utc).isoformat(timespec="seconds"), "painel_de": previous.get("painel_de", release.name),
+                "mercado": files, "mercado_de": market_folder.resolve().relative_to(root.resolve()).as_posix(),
+                "orientacao_do_mercado": (f"Os símbolos da leitura (instrumentos, janelas de ticker e datas dos símbolos) vêm de {market_folder.name}, não da v17; a frase do guia sobre o "
+                                          "mercado, copiada do release anterior, vale só para os preços e as sucessões da formação.")}
+    _write_release_file(staging, receipt, absolute=True)
+    return receipt
+
+
+def with_market(label: str, market: Path, after: str = "latest", root: Optional[Path] = None, only_build: bool = False) -> dict:
+    """build_with_market, check, copy to data/live and register, as publish does."""
+    root = Path(root or project_root())
+    receipt = build_with_market(label, market, after, root)
+    return _check_and_register(label, receipt, update.Run(label, root).work / "publicacao" / "release", root, only_build)
+
+
+def _check_and_register(label: str, receipt: dict, staging: Path, root: Path, only_build: bool) -> dict:
     receipt["conferencias"] = check(staging, root, staging / "conferencias")
     _write_release_file(staging, receipt, absolute=True)
     if not all(c["ok"] for c in receipt["conferencias"].values()):

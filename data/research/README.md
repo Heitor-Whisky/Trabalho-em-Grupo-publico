@@ -29,6 +29,7 @@ Estas pastas guardam os insumos compartilhados que a cadeia da entrega vigente (
 | `precos_yahoo_20261002`, `precos_yahoo_20261003`, `precos_yahoo_fictor_v11_20261004`, `precos_yahoo_v11_20261004`, `precos_yahoo_v12_20261017` | Preços diários do Yahoo e as capturas locais (`workspace/snapshots`); `precos_yahoo_v12_20261017/precos.parquet` é o lido pela formação |
 | `cdi_bcb_20261002` | CDI diário do Banco Central (SGS 12), retorno livre de risco |
 | `nefin_20261018` | Fatores NEFIN (`nefin_factors.csv`) |
+| `simbolos_bloco8_20261126` | Símbolos da leitura do Bloco 8 (`montar.py`, `mercado.json`): candidatos com a Brisanet separada em 04/12/2024, janelas com o ATMP3 e o CYRE4, datas dos símbolos até 25/11/2026. Lidos pelo release `bloco8_1` e pela formação viva |
 | `ff3_capitalizacao_bloco8_20261126` | Capitalização do Bloco 8: a da v17 com a curadoria estendida a 2026-09 (Schulz). Lida pela formação viva de 30/09/2026 |
 | `cotahist_b3_20261126`, `eventos_b3_20261126`, `precos_yahoo_20261126`, `cdi_bcb_20261126` | Safras de mercado do Bloco 8 (`python -m marketdata fontes b3`, `yahoo`, `cdi`): COTAHIST 2026 e sua parte à vista, eventos B3 dos 492 códigos da v17, Yahoo dos 360 símbolos da v17 e CDI, todos até 25/11/2026. Emendam os insumos da v17 depois de 01/10/2026 (`data/audits/bloco8_20261126`) |
 | `ff3_capitalizacao_20261016`, `ff3_capitalizacao_v12_3_20261018`, `ff3_capitalizacao_v12_4_20261018` | Capitalização documental contemporânea e correções de capitalização usadas no Fama-French 3 fatores |

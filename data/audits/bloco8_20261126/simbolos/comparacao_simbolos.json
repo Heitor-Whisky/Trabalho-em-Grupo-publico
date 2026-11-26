@@ -1,0 +1,190 @@
+{
+ "lado_novo": "bloco8_1",
+ "intervalos": {
+  "antes": 1335,
+  "depois": 1339
+ },
+ "mudados_por_causa": {
+  "atma_atmp3": 1,
+  "brisanet": 4,
+  "censura": 12,
+  "cyrela_cyre4": 1,
+  "retomada": 14
+ },
+ "sem_causa": [],
+ "fim_dos_dados": {
+  "antes": "2026-10-01",
+  "depois": "2026-11-25"
+ },
+ "censura": [
+  [
+   "BR_CVM_011398",
+   "CRPG3",
+   "2026-07-29"
+  ],
+  [
+   "BR_CVM_003654",
+   "MSPA3",
+   "2026-08-12"
+  ],
+  [
+   "BR_CVM_025399",
+   "NGRD3",
+   "2026-07-13"
+  ],
+  [
+   "BR_CVM_011312",
+   "OIBR3",
+   "2026-08-24"
+  ],
+  [
+   "BR_CVM_011312",
+   "OIBR4",
+   "2026-08-24"
+  ],
+  [
+   "BR_CVM_009989",
+   "RPMG3",
+   "2026-08-10"
+  ]
+ ],
+ "retomada": [
+  [
+   "BR_CVM_016861",
+   "CASN3",
+   "2023-04-28"
+  ],
+  [
+   "BR_CVM_016861",
+   "CASN4",
+   "2020-03-24"
+  ],
+  [
+   "BR_CVM_003077",
+   "CEDO3",
+   "2026-06-15"
+  ],
+  [
+   "BR_CVM_018309",
+   "EQPA6",
+   "2025-11-05"
+  ],
+  [
+   "BR_CVM_013854",
+   "MAPT4",
+   "2026-05-29"
+  ],
+  [
+   "BR_CVM_016306",
+   "RSID3",
+   "2026-05-18"
+  ],
+  [
+   "BR_CVM_014664",
+   "SHUL3",
+   "2022-09-12"
+  ]
+ ],
+ "ticker_em_2026_09_30": {
+  "companhias_de_2026_06_30": 294,
+  "perderam": [],
+  "ganharam": [
+   "BR_CVM_016306",
+   "BR_CVM_016861",
+   "BR_CVM_027693"
+  ]
+ },
+ "consultas": {
+  "BRIT3 em 2024-12-04": {
+   "obtido": "BR_CVM_026085",
+   "esperado": "BR_CVM_026085"
+  },
+  "BRST3 em 2024-12-05": {
+   "obtido": "BR_CVM_027693",
+   "esperado": "BR_CVM_027693"
+  },
+  "BRST3 em 2025-06-30": {
+   "obtido": "BR_CVM_027693",
+   "esperado": "BR_CVM_027693"
+  },
+  "tickers_at 026085 em 2025-03-31": {
+   "obtido": [],
+   "esperado": []
+  },
+  "tickers_at 026085 em 2024-09-30": {
+   "obtido": [
+    "BRIT3"
+   ],
+   "esperado": [
+    "BRIT3"
+   ]
+  },
+  "tickers_until 026085": {
+   "obtido": [
+    "BRIT3"
+   ],
+   "esperado": [
+    "BRIT3"
+   ]
+  },
+  "tickers_at 027693 em 2025-06-30": {
+   "obtido": [
+    "BRST3"
+   ],
+   "esperado": [
+    "BRST3"
+   ]
+  },
+  "tickers_at Atma em 2020-03-24": {
+   "obtido": [
+    "ATMP3"
+   ],
+   "esperado": [
+    "ATMP3"
+   ]
+  },
+  "tickers_at Atma em 2025-06-04": {
+   "obtido": [
+    "ATMP3"
+   ],
+   "esperado": [
+    "ATMP3"
+   ]
+  },
+  "tickers_at Atma em 2025-06-05": {
+   "obtido": [
+    "CTAX3"
+   ],
+   "esperado": [
+    "CTAX3"
+   ]
+  },
+  "tickers_at Cyrela em 2026-06-30": {
+   "obtido": [
+    "CYRE3",
+    "CYRE4"
+   ],
+   "esperado": [
+    "CYRE3",
+    "CYRE4"
+   ]
+  },
+  "tickers_at Cyrela em 2025-12-31": {
+   "obtido": [
+    "CYRE3"
+   ],
+   "esperado": [
+    "CYRE3"
+   ]
+  },
+  "ATMP3 em 2023-06-30": {
+   "obtido": "BR_CVM_019100",
+   "esperado": "BR_CVM_019100"
+  },
+  "CYRE4 em 2026-06-30": {
+   "obtido": "BR_CVM_014460",
+   "esperado": "BR_CVM_014460"
+  }
+ },
+ "consultas_reprovadas": {}
+}

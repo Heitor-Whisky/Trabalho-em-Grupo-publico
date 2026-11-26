@@ -166,6 +166,17 @@ python -m marketdata fontes nefin   # fatores do NEFIN; sem pasta nova quando o 
 - **Emenda, por decisão do pesquisador (26/11/2026):** os insumos da v17 ficam como estão, e a safra nova só estende depois de 01/10/2026. Revisão do passado vai para lista, sem aplicação (`marketdata/live/market.py`, prova em `data/audits/bloco8_20261126/prova_extensao.py`).
 - **Sobreposição:** `data/audits/bloco8_20261126/sobreposicao.py` mede o que a safra nova diz sobre o passado que a v17 já tinha.
 
+### Símbolos da leitura
+
+```powershell
+python data/research/simbolos_bloco8_20261126/montar.py   # instrumentos, janelas e datas dos símbolos, com mercado.json
+python -m marketdata atualizar mercado bloco8_1 --mercado data/research/simbolos_bloco8_20261126 --anterior bloco7_1 [--so-montar]
+```
+
+- **Release de mercado:** `atualizar mercado` publica os arquivos do release anterior byte a byte, conferidos contra o sha256 do `release.json` dele, com os símbolos da pasta de mercado. Ele passa pelas mesmas conferências da leitura e do catálogo e só então é registrado.
+- **Herança:** um release contábil novo (`atualizar publicar`) herda os símbolos do release anterior, e não os da v17. Antes, ele voltaria aos da v17 e desfaria o `bloco8_1`.
+- **Conferência:** `data/audits/bloco8_20261126/simbolos/comparar_simbolos.py` compara os intervalos de símbolo com os do release anterior e exige uma causa de uma lista fechada para cada mudança. A conferência da leitura do release novo tem de dar zero omissões conhecidas.
+
 ## O que foi provado
 
 Conferências em `data/audits/atualizacao_20261031/`:

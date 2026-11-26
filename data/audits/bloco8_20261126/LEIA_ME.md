@@ -221,3 +221,67 @@ Cada linha triada é posta ao lado da composição do capital do último ITR ou 
 **Tenda:** o ITR 2T26 e o FRE de 10/09 dizem 57.430.152 ações, contra 122.578.152 em junho. Não há evento na B3, e o preço não saltou. A série dá 2,1 vezes. Fica `nao_examinado` até as notas do ITR 2T26, do RAD, serem lidas.
 
 [data/research/ff3_capitalizacao_bloco8_20261126/corrigir.py](../../research/ff3_capitalizacao_bloco8_20261126/corrigir.py) grava a capitalização do Bloco 8: a da v17 com a linha da Schulz em 2026-09. As travas são as do `corrigir.py` da v17, e as linhas até 2026-06 são as da v17.
+
+## 8.4 Símbolos da leitura e release `bloco8_1` (26/11/2026)
+
+### Pasta de mercado
+
+[data/research/simbolos_bloco8_20261126/montar.py](../../research/simbolos_bloco8_20261126/montar.py) monta os símbolos da leitura numa pasta com `mercado.json` (caminho e sha256 de cada arquivo, `marketdata/live/symbols.py`):
+
+- **Instrumentos** (`candidatos_bloco8.csv`): os candidatos da formação v17 com duas mudanças, pela decisão da Brisanet:
+  - a 026085 fica com a série BRIT3>BRST3 só até 04/12/2024, o último pregão do BRIT3, com o mesmo `instrument_id`;
+  - a 027693 ganha o BRST3 desde 05/12/2024, sobre a mesma série BRST3.B3, pela regra D1 (sem herdar o histórico).
+
+  A formação viva (8.5) lê estes candidatos. O `load_candidates` da formação os carrega.
+- **Janelas** (`janelas_ticker_bloco8.csv`): as de `round20` (BRIT3 da 026085 e BRST3 da 027693) e as duas errata da v17, ATMP3 da Atma (24/03/2020 a 04/06/2025, BDI 07 e 08) e CYRE4 da Cyrela (desde 02/01/2026). A formação não lê janelas, então nenhuma linha dela muda por elas.
+- **Datas dos símbolos** (`tickers_b3_bloco8.csv`): 710 símbolos, todos com pregão, no COTAHIST até 25/11/2026 (v11 até 2025 e a safra de 26/11 em 2026). São feitas por último, porque um símbolo sem pregão não ganha intervalo.
+- **Sucessões:** as da formação v17, sem mudança.
+
+**Mudança na leitura** (`marketdata/fundamentals/instruments.py`): um símbolo de duas companhias cujos pregões caem todos fora da janela da fonte não ganha intervalo. Sem isso, a 026085 ficaria com um intervalo vazio do BRST3 (de 05/12/2024 a 04/12/2024), que `tickers_until` listaria. A v17 e o `bloco7_1` têm zero intervalos assim, então a leitura deles não muda.
+
+### Comparação com a leitura do `bloco7_1`
+
+[simbolos/comparar_simbolos.py](simbolos/comparar_simbolos.py) compara os intervalos de símbolo do `bloco7_1` com os do mesmo painel sobre a pasta nova. De 1.335, passam a 1.339. Toda mudança cai numa causa da lista fechada ([intervalos_mudados.csv](simbolos/intervalos_mudados.csv)):
+
+| Causa | Intervalos | O quê |
+|---|---|---|
+| brisanet | 4 | BRIT3 da 026085 fecha em 04/12/2024; o BRST3 sai da 026085 e entra na 027693 |
+| atma_atmp3 | 1 | ATMP3 de 24/03/2020 a 04/06/2025 |
+| cyrela_cyre4 | 1 | CYRE4 desde 02/01/2026 |
+| censura | 12 | CRPG3, MSPA3, NGRD3, OIBR3, OIBR4 e RPMG3 fecham no último pregão: o fim dos dados passou de 01/10 para 25/11/2026, e eles não negociam há mais de 90 dias |
+| retomada | 14 | CASN3, CASN4, CEDO3, EQPA6, MAPT4, RSID3 e SHUL3 voltaram a negociar depois de 01/10/2026 (o SHUL3 pela primeira vez desde 2022) e reabrem do primeiro ao último pregão |
+
+A primeira versão da comparação tinha só a censura e reprovou nos 14 da retomada. Cada um foi conferido nos pregões da safra antes de virar causa.
+
+Em 30/09/2026, nenhuma das 294 companhias de 30/06 perde o ticker. Três ganham: Casan (016861), Rossi (016306) e a 027693.
+
+As consultas de parada passam nas bordas:
+- BRIT3 em 04/12/2024 é da 026085; BRST3 em 05/12/2024 e em 30/06/2025 é da 027693.
+- A 026085 não tem ticker em 31/03/2025, e `tickers_until` dela é só o BRIT3.
+- A Atma tem o ATMP3 em 24/03/2020 e em 04/06/2025, e só o CTAX3 em 05/06/2025.
+- A Cyrela tem CYRE3 e CYRE4 em 30/06/2026, e só o CYRE3 em 31/12/2025.
+
+**Fica de fora, sem bloquear:** a tabela de companhias, que vem com o painel, ainda lista o BRST3 na 026085. O BRST3 sem data, ou com data anterior a 05/12/2024, continua ambíguo entre as duas Brisanet, e a resposta pede o `company_id` ou a data.
+
+### Release `bloco8_1`
+
+`python -m marketdata atualizar mercado bloco8_1 --mercado data/research/simbolos_bloco8_20261126 --anterior bloco7_1` (`release.with_market`) publicou o release em 26/11/2026, que passou a ser o `latest`:
+- **Arquivos:** 47 dos 49 do `bloco7_1` são iguais byte a byte, conferidos contra o sha256 do `release.json` dele antes e depois da cópia. Os outros dois são os relatórios das conferências, refeitos.
+- **Símbolos:** os da pasta de mercado. O `release.json` diz de onde vem o painel (`painel_de`) e o mercado (`mercado_de`).
+- **Guia:** a frase sobre o mercado, que diz que tickers e preços são os da v17, foi copiada sem edição. A correção está em `orientacao_do_mercado`, no `release.json`.
+
+Conferências sobre o release:
+
+| Conferência | `bloco7_1` | `bloco8_1` |
+|---|---|---|
+| Leitura: células iguais ao painel | 4.447.535, 0 diferenças | 4.447.535, 0 diferenças |
+| Símbolos negociados conferidos contra `tickers_at` | 20.367, 0 fora | 20.375, 0 fora |
+| Omissões conhecidas (errata ATMP3 e CYRE4) | 24 datas | 0 |
+| Companhias de 30/06/2026 com ticker nessa data | 260 de 294 | 263 de 294 |
+| Catálogo: maior diferença relativa em 8.362 pares | — | 2,1e-16 |
+
+`comparar_simbolos.py --release C:/motor_execucoes/vivo_bloco8_1/publicacao/release` deu as mesmas mudanças da tabela acima, e as consultas de parada passaram. A v17 continua respondendo como antes: o BRST3 em 2025 é da 026085, e a Atma fica sem ticker em 2023.
+
+**Herança:** `atualizar publicar` herda os símbolos do release anterior (`previous_release` → `mercado`), e não os da v17. Sem essa mudança, o próximo release contábil sobre o `bloco8_1` voltaria aos símbolos da v17.
+
+**Staging:** `C:/motor_execucoes/vivo_bloco8_1`, cerca de 0,5 GB, só é apagado com autorização.

@@ -1,0 +1,60 @@
+{
+ "simbolos": 710,
+ "com_negocio": 710,
+ "sem_negocio": [],
+ "primeiro_pregao": "2010-01-04",
+ "ultimo_pregao": "2026-11-25",
+ "cotahist": [
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2010.parquet",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2011.parquet",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2012.parquet",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2013.parquet",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2014.parquet",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2015.parquet",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2016.parquet",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2017.parquet",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2018.parquet",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2019.parquet",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2020.parquet",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2021.parquet",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2022.parquet",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2023.parquet",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2024.parquet",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2025.parquet",
+  "data/research/cotahist_b3_20261126/vista/COTAHIST_VISTA_2026.parquet"
+ ],
+ "cotahist_sha256": {
+  "COTAHIST_VISTA_2010.parquet": "2c92c6db0f16323ef4e99533d360c5d3d0778495e51c21d7f83ee12d1698aaa3",
+  "COTAHIST_VISTA_2011.parquet": "74d13c2a0148ac8251f76977d34521d9c1e32a76319283c164cfb1d2c9d59e9f",
+  "COTAHIST_VISTA_2012.parquet": "19104b02aca1b861a891416255a1443030f8e0b6cfdea3f70f9e2e96617ccaeb",
+  "COTAHIST_VISTA_2013.parquet": "0fd3bb8f589c9fecadcc4025895f899abb8573c7fcc031c99dfb19072f74f851",
+  "COTAHIST_VISTA_2014.parquet": "884ad56e427263d3cf1cdfaaa63b5071d86d2dfbe9db299f93a121b4ba8819a0",
+  "COTAHIST_VISTA_2015.parquet": "a18965e23a590dd3fccc3e7afa513ac975a073b720d915639c3c92d9e0e1815a",
+  "COTAHIST_VISTA_2016.parquet": "ea2ef86c96502919335cfd41927b6f0831808443c290049b3a6056c0edc4112a",
+  "COTAHIST_VISTA_2017.parquet": "7612472346b6dd23958ded85e5c7c059a4d5418e78a004071f299fbc002363ad",
+  "COTAHIST_VISTA_2018.parquet": "7aedbed4e5efacf151a624865e0786d91b0d0de253146a1bc74ab3d890d3391c",
+  "COTAHIST_VISTA_2019.parquet": "83c61669898006589d354736a626feb2c3ddea2e1b39676b28ae0336bf73329a",
+  "COTAHIST_VISTA_2020.parquet": "12e6680939db35d755f14417270de8cf99a613dd3f01c9e14662fdf3e76b56b0",
+  "COTAHIST_VISTA_2021.parquet": "4b97c84a840ea528b5bbdc5721c6424dbda30c024ea08aa2a719e41dc216ab40",
+  "COTAHIST_VISTA_2022.parquet": "c9af851197324b78686c62469b3a4c1267c84291307e8cc973461b53fc20a5d8",
+  "COTAHIST_VISTA_2023.parquet": "669920b2ea604cad8e52c647b9c5587332fc6c6c16be47dfa62ee591e3a08052",
+  "COTAHIST_VISTA_2024.parquet": "feb0a6e4917d7dba0b2a7cd10e78b6910129ca1298fc1ef9ba5d289812d9c61f",
+  "COTAHIST_VISTA_2025.parquet": "204005ea3774dbf52841d70f43c3ad2bfebcd644b472286396fb360ea6a94d3c",
+  "COTAHIST_VISTA_2026.parquet": "e15d7c91a335c614d9ce963e211398e60cb7e70e2e244656040e0483f7313c13"
+ },
+ "fontes_sha256": {
+  "candidatos_v16.csv": "90f53a98b1cc0a5a5e872e6f5b49f30d453f1dffa886db53a05fba856731092a",
+  "janelas_ticker_20261103.csv": "8688074ff952924671827fbee1f32662077a64c6c47cfd8d5c5b2b5ccbd8d43a"
+ },
+ "candidatos": {
+  "linhas": 743,
+  "026085_valid_to": "2024-12-04",
+  "novos": [
+   "BR_CVM_027693 BRST3"
+  ]
+ },
+ "janelas_novas": [
+  "BR_CVM_019100 ATMP3",
+  "BR_CVM_014460 CYRE4"
+ ]
+}

@@ -43,6 +43,10 @@
     - em janeiro, a capitalização nova sai do FF3 v2.23 rodado nas safras novas, o que substitui a decisão de construí-la aqui;
     - a prova cobre os últimos 12 meses.
   - **Curadoria de setembro:** 28 companhias triadas; 1 correção (Schulz, classe PN fora da soma). A Tenda fica pendente das notas do ITR 2T26.
+- **Bloco 8, 8.4 em 26/11/2026:**
+  - **Símbolos:** a pasta `data/research/simbolos_bloco8_20261126` tem os candidatos com a 026085 até 04/12/2024 e a 027693 desde 05/12/2024, as janelas com o ATMP3 e o CYRE4, e as datas dos símbolos até 25/11/2026.
+  - **Release `bloco8_1`:** o painel do `bloco7_1` byte a byte, com esses símbolos (`atualizar mercado`). As errata do ATMP3 e do CYRE4 e o BRST3 da 027693 têm resposta no release vivo.
+  - **Herança:** um release contábil novo herda os símbolos do anterior, e não volta aos da v17.
 
 ## Contexto
 

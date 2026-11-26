@@ -43,6 +43,18 @@ base. O plano está em [PLANO_V17.md](PLANO_V17.md).
 - **Atualização:** `atualizar comparar` olhava só as companhias da rodada, então uma companhia perdida passava como idêntica. Agora ele compara as companhias dos dois lados e lista as que só existem em um deles.
 - **Conferências da atualização:** `conferir_safra.py` lia o efeito dos controles só do lado refeito; agora lê o da v17 pelo `treatment_timeline` do próprio arquivo da v17 e foi refeito. `conferir_safra_piloto.py` passa a contar a origem da célula e foi refeito: nenhuma diferença fora das duas companhias de pacote do RAD do piloto. `conferir_safra_inteira.py` compara todas as colunas das contas, e `conferir_release_vivo.py` confere cada causa e as chaves dos dois relatórios. Essas duas não foram refeitas, porque as rodadas que elas leem já foram apagadas: os JSON guardados são da versão anterior, como dizem os scripts e o guia. O guia também passa a dizer que a prova da rodada completa comparou valor e situação, sem a origem.
 
+## 0k. Bloco 8 (26/11/2026)
+
+- **Resolvidos no release vivo `bloco8_1`:** o ATMP3 da Atma, o CYRE4 da Cyrela e o BRST3 da 027693 desde 05/12/2024. A v17 continua com as errata da seção 0j, porque não é editada. O registro está em `data/audits/bloco8_20261126/LEIA_ME.md`.
+- **Aberto:** a tabela de companhias, que vem com o painel, lista o BRST3 também na 026085. O BRST3 sem data, ou com data anterior a 05/12/2024, segue ambíguo entre as duas Brisanet.
+- **Revisões da fonte no passado, listadas sem aplicação** (decisão de 26/11/2026, congelar e emendar):
+  - um JCP da PNVL;
+  - quatro grupamentos que a B3 não publica mais (IFCM, RCSL ON e PN, TCSA);
+  - o dividendo de 30/04/2026 do CPFE3 no Yahoo;
+  - o histórico do Yahoo de EMAE3, EMAE4 e RAIZ4 antes de 17/07, e o SHOW3.
+
+  A lista está em `data/audits/bloco8_20261126/LEIA_ME.md`.
+
 ## 0i. Limitações registradas na v17 (30/10/2026)
 
 - **Smart Fit 2T26 no painel PIT.** A versão 1 do ITR (documento 160180, 05/08/2026) traz a receita individual na coluna consolidada do trimestre, R$ 702,8 mi, e a versão 2 (160235, 06/08/2026) corrigiu para R$ 2.177,1 mi. A regra da v17 é a primeira versão arquivada, então ela lê a versão 1 com o erro: são 59 células da referência 2026-06-30, e `Fundamentals("v17").value` devolve R$ 702,8 mi. A base principal vai até a referência 2026-03-31, então nenhuma regressão usa esse dado; `metadados_regressoras` traz 6 dessas células. A leitura do reapresentado está certa.
