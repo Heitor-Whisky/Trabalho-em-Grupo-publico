@@ -166,6 +166,12 @@ Nada foi gravado.
 - OIBR3, OIBR4, RPMG3, EMAE3, EMAE4, RAIZ4 e SHOW3 no Yahoo;
 - RIAA3 e SAUD3.
 
-### Decisão pendente
+### Decisão do pesquisador (26/11/2026): congelar e emendar
 
-A regra do histórico antigo é do pesquisador. As revisões que a safra traz para o passado são a lista acima, e nenhuma mudaria a v17 com documento a favor. O JCP da PNVL é a única revisão confirmada pela própria B3. O CPFE3 contradiz a B3, e os grupamentos sumidos são fatos que os preços mostram.
+Os insumos da v17 até 01/10/2026 ficam como estão, e cada safra nova só estende depois do corte. Uma revisão que a safra traga para o passado vai para a lista de revisões e não é aplicada, seja ela confirmada pela B3 ou não. Nesta safra, a lista tem:
+- o JCP da PNVL;
+- os 4 grupamentos que a B3 não publica mais;
+- o dividendo do CPFE3 no Yahoo;
+- o histórico perdido de EMAE3, EMAE4 e RAIZ4.
+
+A trava da 8.5 contra a v17 não ganha causa por revisão de fonte.

@@ -35,7 +35,7 @@
     - Eventos: 1 JCP revisto (PNVL, +0,04%) e 4 grupamentos que a B3 não publica mais.
     - Yahoo: igual dentro do ruído do provedor, exceto o dividendo de 30/04/2026 do CPFE3, que o Yahoo mudou contra o valor da B3. EMAE3, EMAE4 e RAIZ4 perderam o histórico.
     - O trecho de 01/07 a 01/10, refeito com as fontes novas, difere da v17 só na PNVL (1,8e-5).
-  - **Parada:** a regra do histórico antigo espera a decisão do pesquisador.
+  - **Decisão do pesquisador (26/11/2026):** congelar e emendar. O passado da v17 não muda com a safra; as revisões da fonte ficam listadas em `data/audits/bloco8_20261126/LEIA_ME.md`, sem aplicação.
 
 ## Contexto
 

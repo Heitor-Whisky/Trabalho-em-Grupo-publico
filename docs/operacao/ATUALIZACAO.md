@@ -163,7 +163,7 @@ python -m marketdata fontes nefin   # fatores do NEFIN; sem pasta nova quando o 
 - **Ordem:** `fontes b3` antes de `fontes yahoo`, porque o fim do Yahoo é o último pregão do COTAHIST novo, nunca o dia corrente. Uma barra de pregão aberto entraria na safra.
 - **Safra:** pasta nova com sha256, nunca sobrescrita. Uma coleta interrompida retoma da pasta `.parcial`, porque as respostas e capturas guardadas são reaproveitadas. O ZIP do COTAHIST da v17, em `data/raw/b3/cotahist`, não é tocado.
 - **Leitura do COTAHIST:** `market.parse_cotahist_vista` refaz o arquivo à vista de 2026 da v11 a partir do ZIP que ele cita. Uma linha de outro mercado com tamanho errado chega ao leitor em branco e fica no manifesto. A safra de 26/11/2026 trouxe uma: o FR0T5L, do mercado 017, tem um "Â" em UTF-8 dentro do arquivo latin1. Uma linha do à vista com tamanho errado para a leitura.
-- **Emenda:** os insumos da v17 ficam como estão, e a safra nova só estende depois de 01/10/2026 (`marketdata/live/market.py`, prova em `data/audits/bloco8_20261126/prova_extensao.py`).
+- **Emenda, por decisão do pesquisador (26/11/2026):** os insumos da v17 ficam como estão, e a safra nova só estende depois de 01/10/2026. Revisão do passado vai para lista, sem aplicação (`marketdata/live/market.py`, prova em `data/audits/bloco8_20261126/prova_extensao.py`).
 - **Sobreposição:** `data/audits/bloco8_20261126/sobreposicao.py` mede o que a safra nova diz sobre o passado que a v17 já tinha.
 
 ## O que foi provado
