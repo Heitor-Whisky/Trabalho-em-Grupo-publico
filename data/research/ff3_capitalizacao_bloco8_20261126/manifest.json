@@ -1,12 +1,16 @@
 {
  "origem": "data/research/ff3_capitalizacao_v17_20261030/capitalizacao_documental_contemporanea.parquet",
  "origem_sha256": "7bc1b0b9bcf424e9cd3e6e57a2617b5652cd48fbc2a217bcb25ea2bf54f4e29b",
- "decisoes": "data/audits/bloco8_20261126/curadoria_capitalizacao/decisoes_setembro.csv",
- "decisoes_sha256": "ad58329a31a388710dee24ff7f230b52e7dce605b074a6d1dd10d99f6e15542e",
- "linhas": 64391,
- "corrigidas": 1,
- "por_regra": {
-  "classe_pn_fora_da_soma": 1
+ "decisoes": {
+  "data/audits/bloco8_20261126/curadoria_capitalizacao/decisoes_setembro.csv": "f73441662bd8e0c1756f1f7ec25e9def6b7557e2b948ab41d5850a0b8eb3f1ba",
+  "data/audits/bloco8_20261126/curadoria_capitalizacao/decisoes_brisanet.csv": "fd1bc562b98e0b43c30c831396936a149065f039c7187a05b86efdef3e4c12d6"
  },
- "saida_sha256": "0d211ca108d618e2fd7c67609886f6316c17bf46942d899d662355a2c510aacd"
+ "linhas": 64391,
+ "corrigidas": 3,
+ "por_regra": {
+  "classe_pn_fora_da_soma": 1,
+  "campo_do_formulario_errado": 1,
+  "quantidade_anterior_a_reorganizacao": 1
+ },
+ "saida_sha256": "4c3a08361abf6162e7ea3acf01b14e3613b53f729ed88ae681edf2752352eb4e"
 }

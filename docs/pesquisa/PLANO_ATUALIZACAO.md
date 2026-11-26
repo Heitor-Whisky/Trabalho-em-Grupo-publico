@@ -50,7 +50,8 @@
 - **Bloco 8, 8.5 em 26/11/2026:**
   - **Formação viva:** vai até 30/09/2026 sobre o painel do `bloco8_1`, com os insumos emendados de `data/research/mercado_vivo_bloco8_20261126`. São 299 linhas em 30/09, 224 com instrumento, nenhuma com retorno.
   - **Trava:** contra a v17, nas formações até 30/06, só com as causas Brisanet e painel do Bloco 7, mais o caminho do insumo. A causa do painel não estava na lista do plano e não muda nenhum valor PIT. A emenda não muda nenhum sinal.
-  - **Parada:** a Brisanet pela regra D1 das outras sucessões (variante C) é decisão do pesquisador, antes da 8.6. A fila de curadoria do mercado tem 86 itens, quase todos para janeiro.
+  - **Decisões do pesquisador:** a Brisanet segue a regra D1 das outras sucessões (camadas em `data/research/formacao_viva_bloco8_20261126`), e dois downloads do RAD foram autorizados. Com eles, o JCP de 22/12/2025 da Brisanet entra como correção documental, e a Tenda é corrigida pela regra `campo_do_formulario_errado` (nota 17.3 do ITR 2T26).
+  - **Fila:** a fila de curadoria do mercado tem 86 itens, quatro resolvidos; o resto pesa só no retorno de 30/09, em janeiro.
 
 ## Contexto
 

@@ -1,0 +1,45 @@
+{
+ "fontes": {
+  "data/research/simbolos_bloco8_20261126/candidatos_bloco8.csv": "17fcd4c7edff7802731f44ebf53f46d94da8887d80b5c4cfba7d1d00b21a6c8e",
+  "data/audits/formacao_v17_20261030/sucessoes_liquidez_v17.csv": "fb3c1d53edcf2890d8a0d05c32dd1844f2e611d5824b7885a3b9f5906d61436b",
+  "data/audits/formacao_v17_20261030/correcoes_retorno_v17.parquet": "09e089daef66be5093860afd7e3ece3d99281cbb42da36e7ba3e465315503de9",
+  "data/research/documentos_rad_bloco8_20261126/fontes.json": "ef70935d832656ab4c8bf22ea88cf9d8fbbebd85a887cd79d62fd038c7e8b2a8",
+  "data/audits/formacao_v16_20261028/series_b3_formacao_v16.parquet": "9c691f2af042e03750f94ee0ff6b1bb42d3225cd05b55ec0a1f2cada0a4e14eb",
+  "data/audits/formacao_v16_20261028/volumes_liquidez_v16.parquet": "27c012c3653b6ed68f3669fd173761fccde273865c197ad3df58fcae1556b4ab",
+  "data/research/mercado_vivo_bloco8_20261126/series_b3_formacao.parquet": "7e5674c69b6c91a97f2ba1063d705107bb2e22e05a30ec56f4c91cce5cdd9f40",
+  "data/research/mercado_vivo_bloco8_20261126/volumes_liquidez.parquet": "340b190dc7f4c24b5712b078d6dffbdb0618dd48762f900763cb6e08802bce36",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2025.parquet": "204005ea3774dbf52841d70f43c3ad2bfebcd644b472286396fb360ea6a94d3c",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2026.parquet": "36e93556bd8133036bc0e47c75f9b499b34e7b3126003ee996b88fe2f6cb8d9a"
+ },
+ "saidas": {
+  "candidatos.csv": {
+   "linhas": 743,
+   "sha256": "a7a4eb7e12ab25bef42db731402751fb661068dfdba0639b0c7402c77024cb63"
+  },
+  "sucessoes_liquidez.csv": {
+   "linhas": 17,
+   "sha256": "f47c3639f6bc84112953ef1413f4acc2185441e0401937d4172f6a87d768a890"
+  },
+  "correcoes_retorno.parquet": {
+   "linhas": 338,
+   "sha256": "616f32fc23dc39844843c490e6014c4d27e0eb414bf813adf2e8f1e01cc6b0fe"
+  },
+  "congelado/series_b3_formacao.parquet": {
+   "linhas": 286951,
+   "sha256": "2160ce3314ab1632d4570f15c71f1aeb5b4c13d60a0c5e9921f496bc57be7a10"
+  },
+  "congelado/volumes_liquidez.parquet": {
+   "linhas": 1209071,
+   "sha256": "4ba2d3dd2f8618173378e1d268344795ea2ba67b97b50c55fd61006ac90c7280"
+  },
+  "emendado/series_b3_formacao.parquet": {
+   "linhas": 287059,
+   "sha256": "ece86097f399297b547b89823a40da0c7a55b9f26fa506c3726dc215218dcd0a"
+  },
+  "emendado/volumes_liquidez.parquet": {
+   "linhas": 1219570,
+   "sha256": "91c7d3fb90f43938b35fb1e8f4283996046683b2cb38df3bd7fbf51119295512"
+  }
+ },
+ "correcao_027693_20250930": 0.21981841115107925
+}

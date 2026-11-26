@@ -1,4 +1,5 @@
-"""Bloco 8, etapa 8.5: variante C da formação, "Brisanet como as outras sucessões D1", para a decisão do pesquisador. Não é adotada aqui.
+"""Bloco 8, etapa 8.5: variante C da formação, "Brisanet como as outras sucessões D1", para a decisão do pesquisador. Adotada em 26/11/2026: as
+camadas definitivas estão em data/research/formacao_viva_bloco8_20261126/montar.py; este script fica como o registro do que se mediu.
 
 Executar da raiz: python data/audits/bloco8_20261126/formacao/variante_brisanet_d1.py
                   python -m marketdata formation C:/motor_execucoes/bloco8_formacao/C/formacao.json

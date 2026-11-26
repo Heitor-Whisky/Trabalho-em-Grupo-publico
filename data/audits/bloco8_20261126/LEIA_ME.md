@@ -218,7 +218,7 @@ Cada linha triada é posta ao lado da composição do capital do último ITR ou 
 | manter, `nao_examinado` | RPMG (o último ITR é o 2T25), Revee, **Tenda** |
 | sem valor | 1 |
 
-**Tenda:** o ITR 2T26 e o FRE de 10/09 dizem 57.430.152 ações, contra 122.578.152 em junho. Não há evento na B3, e o preço não saltou. A série dá 2,1 vezes. Fica `nao_examinado` até as notas do ITR 2T26, do RAD, serem lidas.
+**Tenda:** o ITR 2T26 e o FRE de 10/09 dizem 57.430.152 ações, contra 122.578.152 em junho. Não há evento na B3, e o preço não saltou. A série dá 2,1 vezes. Ficou `nao_examinado` até as notas do ITR 2T26, do RAD, serem lidas. **Resolvido na 8.5:** `campo_do_formulario_errado`, R$ 3,31 bi (seção 8.5).
 
 [data/research/ff3_capitalizacao_bloco8_20261126/corrigir.py](../../research/ff3_capitalizacao_bloco8_20261126/corrigir.py) grava a capitalização do Bloco 8: a da v17 com a linha da Schulz em 2026-09. As travas são as do `corrigir.py` da v17, e as linhas até 2026-06 são as da v17.
 
@@ -308,9 +308,11 @@ As outras três origens das séries B3 não têm papel vivo e ficam como estão.
 
 ### Duas rodadas
 
-[formacao/configurar.py](formacao/configurar.py) deriva as duas configurações de `formacao_v17.json` com `formation_end` = 30/09/2026. Cada rodada levou 18 segundos e deu 62 datas, 18.936 linhas e 430 companhias.
-- **A:** os insumos de mercado da v17, que vão até 01/10 e bastam para os sinais de 30/09, com o painel do `bloco8_1`, os candidatos de `simbolos_bloco8_20261126` e a capitalização da 8.3.
+[formacao/configurar.py](formacao/configurar.py) deriva as duas configurações de `formacao_v17.json` com `formation_end` = 30/09/2026, em `C:/motor_execucoes/bloco8_formacao_2`. Cada rodada levou 18 segundos e deu 62 datas, 18.936 linhas e 430 companhias.
+- **A:** os insumos de mercado da v17, que vão até 01/10 e bastam para os sinais de 30/09. Entram as causas decididas: o painel do `bloco8_1`, a capitalização da 8.3 (com a Tenda e a Brisanet, abaixo) e as camadas curadas de [formacao_viva_bloco8_20261126](../../research/formacao_viva_bloco8_20261126/montar.py).
 - **B:** a A com os insumos emendados e o CDI novo. É a formação viva.
+
+A primeira rodada, antes das decisões abaixo, ficou em `C:/motor_execucoes/bloco8_formacao`, com a variante C da Brisanet.
 
 [formacao/comparar.py](formacao/comparar.py) faz a trava em [comparacao.json](formacao/comparacao.json): **aprovada**.
 
@@ -318,63 +320,76 @@ As outras três origens das séries B3 não têm papel vivo e ficam como estão.
 
 | Causa | Células | O quê |
 |---|---|---|
-| brisanet | 157 no painel, 60 nos retornos, 26 nos candidatos, 20 na seleção | a 026085 perde o instrumento depois de 04/12/2024; a 027693 é selecionada desde 30/06/2025 |
+| brisanet | 224 no painel, 103 nos retornos, 52 nos candidatos, 32 na seleção | regra D1 e janelas de `round20`, abaixo |
 | painel_bloco7_1 | 1.819 no painel, 1.358 nas demonstrações anteriores | colunas reapresentadas e metadados de lacuna da mesma companhia em `mudancas_vs_v17` do Bloco 7. Nenhum valor PIT |
-| caminho_do_insumo | 5.562 | `entry_snapshot` e `exit_snapshot` citam o arquivo de preço pelo caminho; resolvidos, são o mesmo arquivo |
+| camada_curada | 11.124 nos retornos | `snapshot` e `chart_sha256` citam os preços suplementares e as correções de retorno da camada curada no lugar dos da v17; caminho e sha256 conferidos nos dois pares de arquivos |
 
-Em `por_data.csv`, as contagens mudam em no máximo 1 nas oito datas de 30/09/2024 a 30/06/2026, que são as da Brisanet.
+Em `por_data.csv`, as contagens mudam em no máximo 1, só nas datas da Brisanet. Em `correcoes_retorno.csv`, a única linha nova é a da 027693.
 
 A causa `painel_bloco7_1` não estava na lista aprovada no plano, que supunha o painel da v17. Ela não muda nenhum valor PIT, mas muda colunas reapresentadas que a base pode ler (8.6).
 
 **B contra A, em todas as formações.** Os sinais são iguais. As diferenças:
 - **fim dos dados:** `yahoo_last_bar`, `occurrence_end` e 36 pregões novos no calendário, de 02/10 a 25/11;
-- **procedência:** 10.248 células de `snapshot` e `chart_sha256` de preço B3, que citam o arquivo de preços suplementares emendado;
+- **procedência:** 10.252 células de `snapshot` e `chart_sha256` de preço B3, que citam o arquivo de preços suplementares emendado;
 - **janela futura:** a entrada da janela que começa depois de 30/09, na Atma e na 008753, rola para o primeiro pregão com negócio, que só a safra nova tem.
 
 **Linhas de 30/09/2026:** 299, das quais 224 com instrumento. Nenhuma tem retorno: 224 ficam com `window_not_complete_in_calendar` e 75 com `no_instrument`.
-- **Fatores:** os betas e o momentum usam meses até agosto ("months ending in m-1"), então o NEFIN até 08/09 cobre os sinais. Seis companhias ficam sem beta, contra sete em 30/06.
+- **Fatores:** os betas e o momentum usam meses até agosto ("months ending in m-1"), então o NEFIN até 08/09 cobre os sinais.
 - **Companhias de 30/06 sem instrumento em 30/09:** quatro, todas pela regra. A Bombril não tem linha, porque o último demonstrativo conhecido tinha mais de 200 dias. SHOW3, AVLL3 e NGRD3 ficaram abaixo de 95% de presença.
 
-### Brisanet: a regra D1 da v17
+### Decisões do pesquisador e documentos do RAD (26/11/2026)
 
-A Brisanet Participações (026085) foi incorporada pela Brisanet Serviços (027693). Em 05/12/2024, cada ação BRIT3 virou uma ação BRST3, de 1 para 1 (3,06 e 3,06). A série BRST3.B3 da v17 emenda as duas.
+**Brisanet pela regra D1.** A Brisanet Participações (026085) foi incorporada pela Brisanet Serviços (027693). Em 05/12/2024, cada ação BRIT3 virou uma ação BRST3, de 1 para 1 (3,06 e 3,06). A série BRST3.B3 da v17 emendava as duas.
 
-Nas cinco sucessões D1 da v17 (TIM, AES Tietê, Omega, CESP e Smiles), a regra é outra:
-- a série da antecessora para no último pregão dela, e o retorno do trimestre da troca fica NA, com o retorno até o último pregão na coluna `return_to_last_trade`;
-- a sucessora herda o histórico de liquidez do papel antigo, por uma linha de `sucessoes_liquidez_v17.csv`, e é selecionada na primeira formação depois da troca. Os betas usam os meses da antecessora.
+Nas cinco sucessões D1 da v17 (TIM, AES Tietê, Omega, CESP e Smiles), a série da antecessora para no último pregão dela. O retorno do trimestre da troca fica NA, e o retorno até o último pregão vai na coluna `return_to_last_trade`. A sucessora herda o histórico de liquidez do papel antigo, por uma linha de `sucessoes_liquidez_v17.csv`, e é selecionada na primeira formação depois da troca, com os meses da antecessora nos betas.
 
-A Brisanet só fica assim com a [variante C](formacao/variante_brisanet_d1.py), que parte da A e muda só a Brisanet. As outras 428 companhias saem idênticas.
+A [variante C](formacao/variante_brisanet_d1.py) mediu isso, e o pesquisador escolheu a regra D1. [formacao_viva_bloco8_20261126/montar.py](../../research/formacao_viva_bloco8_20261126/montar.py) a aplica:
+- **Candidatos:** a 026085 lê BRIT3.B3, que são as barras de BRST3.B3 até 04/12/2024. Elas estão nos preços suplementares e nos volumes, nas versões congelada e emendada.
+- **Sucessão:** uma linha nova de sucessão de liquidez, BRIT3.B3 → BRST3.B3, em 05/12/2024.
 
-| Linha | A e B (como está) | C (como as outras D1) |
+| Linha | Antes | Agora |
 |---|---|---|
-| 026085, 30/09/2024 | retorno −18,4%, atravessando a troca | NA; até 04/12/2024, +0,33% |
-| 027693, 31/12/2024 e 31/03/2025 | sem instrumento: história de liquidez curta | selecionada, retornos +9,9% e +9,3%, beta com 40 e 41 meses da antecessora |
-| 027693, 30/06/2025 a 30/09/2026 | selecionada, sem momentum até dez/2025 e sem beta | selecionada, com momentum e beta |
+| 026085, 30/09/2024 | retorno −18,4%, atravessando a troca | NA (`adjusted_close_missing_at_endpoint`); +0,33% até 04/12/2024 em `return_to_last_trade` |
+| 027693, 31/12/2024 | sem instrumento | selecionada, retorno +9,9%, beta com 40 meses da antecessora; valor de mercado NA (abaixo) |
+| 027693, 30/09/2025 | retorno NA (quebra da série) | +21,98%, correção documental (abaixo) |
+| 027693, 30/09/2026 | selecionada, sem beta | selecionada, beta com 56 meses |
 
-Na C, a linha de 31/12/2024 da 027693 entra na amostra com valor de mercado de 3,53 bi. Esse valor usa 1,37 bi de ações do ITR 3T24, anterior à reorganização; depois dela, são 438 mi. Nenhum documento da safra entregue até 31/12/2024 dá a quantidade nova, então pelo critério da v17 o valor fica NA, com causa.
+**Capitalização da 027693 em 2024-12.** O FF3 lê 1.368.739.142 ações do ITR 3T24, anterior à incorporação. Depois dela, a companhia tem 438.007.537 ações. A série de mercado repete a quantidade antiga, então a porta da v17 não pega o caso. Nenhum documento da safra entregue até 31/12/2024 dá a quantidade nova, então o valor fica NA, com causa, em [decisoes_brisanet.csv](curadoria_capitalizacao/decisoes_brisanet.csv).
 
-A decisão é do pesquisador e entra antes da 8.6.
+**Downloads autorizados.** [documentos_rad_bloco8_20261126/baixar.py](../../research/documentos_rad_bloco8_20261126/baixar.py) baixou quatro arquivos, com sha256 em `fontes.json`, lidos com `python -I`:
+- da Brisanet, o aviso aos acionistas e o relatório de proventos de 16/12/2025;
+- da Tenda, as duas versões do ITR de 30/06/2026.
+
+O PDF de notas da Tenda veio com 8 MiB exatos e sem `%%EOF`, provavelmente truncado pelo RAD, mas as 104 páginas abrem.
+
+**JCP da Brisanet de 22/12/2025.** O aviso dá R$ 0,041095183 bruto por ação ON. O último dia "com" é 19/12/2025, e a negociação "ex" começa em 22/12/2025. A consulta da B3 não o registra, e a série congelada quebra nessa data. Pela regra de congelar e emendar, a série não muda. Em vez disso, entra uma correção documental na camada de correções de retorno, o tipo `documental` da v17:
+- **entrada:** R$ 2,78 em 01/10/2025;
+- **saída:** R$ 3,35 em 02/01/2026, mais o JCP, sem reinvestimento;
+- **retorno:** +21,98%.
+
+Os três meses da janela corrigida saem da regressão do beta, pela regra de restrição da v12.2.
+
+**Tenda: `campo_do_formulario_errado`, como a PRIO3 na v17.** A nota 17.3(d) do ITR 2T26 v2 (ID 160192, entregue em 05/08/2026) diz: "Em 14 de maio de 2026 a companhia comprou 65.148 (sessenta e cinco mil, cento e quarenta e oito) ações". O campo Composição do Capital está em milhares e traz 65.148, ou seja, 65,1 milhões. O FRE de 10/09 repete a conta errada: 122.578.152 − 65.148.000 = 57.430.152. O balanço confirma a escala certa:
+- as ações em tesouraria valem R$ 1,943 milhão, contra R$ 34,4 milhões para 1.396 mil ações no DFP 2025;
+- o lucro por ação usa 122.578 mil ações.
+
+A quantidade fica em 122.513.004 ações; a R$ 27,01, são R$ 3,31 bilhões, perto da série (R$ 3,32 bilhões).
+
+A capitalização da 8.3 foi regravada pelo mesmo [corrigir.py](../../research/ff3_capitalizacao_bloco8_20261126/corrigir.py), com as decisões da Tenda e da Brisanet. Contra a gravação anterior (16915c59), mudam só essas duas linhas.
 
 ### Fila de curadoria do mercado
 
-[formacao/fila.py](formacao/fila.py) grava [fila_mercado.csv](formacao/fila_mercado.csv), com 86 itens.
+[formacao/fila.py](formacao/fila.py) grava [fila_mercado.csv](formacao/fila_mercado.csv), com 86 itens, dos quais quatro já resolvidos: a regra D1, o valor de 2024-12 e o JCP da Brisanet, e a Tenda.
 
-Pesam nos sinais de 30/09 (agora):
-- as quatro companhias sem instrumento, todas pela regra;
-- a Tenda, que segue não examinada.
+Pesam nos sinais de 30/09 só as quatro companhias sem instrumento, todas pela regra.
 
 Pesam no retorno de 30/09, que entra em janeiro:
 - 35 quebras de segmento em outubro e novembro, quase todas por provento sem registro na consulta da B3;
 - 32 papéis vivos em 01/10 sem pregão depois;
 - no Yahoo, os grupamentos de cinco papéis em outra escala, OIBR3, OIBR4 e RPMG3 sem barra comum, e o SHOW3 sem captura.
 
-Pesam na Brisanet:
-- a decisão D1;
-- o valor de 2024-12 da 027693, só na variante C;
-- o provento de 22/12/2025 do BRST3, sem registro, que deixa a 027693 sem o retorno de 30/09/2025. O relatório de proventos da companhia, no RAD, documentaria esse provento, como o de 06/01/2025 na v15; o download precisa de autorização.
-
-Fora da Brisanet, RIAA3 e SAUD3 trocaram de código antes do corte. Só a série de referência B3 deles para; o instrumento da formação é o do Yahoo, que segue.
+Fora disso, RIAA3 e SAUD3 trocaram de código antes do corte. Só a série de referência B3 deles para; o instrumento da formação é o do Yahoo, que segue.
 
 O momentum de −99,4% do SEQL3 em 30/09 foi conferido: é a queda real da Sequoia, de 11,10 (ajustado pelo grupamento de dezembro de 2025) a 0,07.
 
-**Staging:** `C:/motor_execucoes/bloco8_formacao` (A, B e C), só apagado com autorização.
+**Staging:** `C:/motor_execucoes/bloco8_formacao` (primeira rodada, A, B e C) e `C:/motor_execucoes/bloco8_formacao_2` (rodadas finais). Só são apagados com autorização.

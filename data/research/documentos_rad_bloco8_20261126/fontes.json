@@ -1,0 +1,46 @@
+[
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1458037&numSequencia=982749&numVersao=1",
+    "arquivo": "fontes/brisanet_aviso_acionistas_20251216.bin",
+    "sha256": "38d1a1259cf441787337c6cf06724517c7416796922e0eb18af2ce0cc21e154a",
+    "bytes": 167172,
+    "content_type": "text/html",
+    "tipo_conferido": "pdf",
+    "consultado_em": "2026-11-26T22:33:59Z",
+    "data_disponibilidade": "2025-12-16",
+    "descricao": "Aviso aos Acionistas, Dividendos/JCP, entregue em 16/12/2025 (027693)"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1458103&numSequencia=982815&numVersao=1",
+    "arquivo": "fontes/brisanet_relatorio_proventos_20251216.bin",
+    "sha256": "521f4976a0d941a1ac0e6b0fbb5eced527bfd2b80e3e525de2520626e5b1d918",
+    "bytes": 427496,
+    "content_type": "text/html",
+    "tipo_conferido": "pdf",
+    "consultado_em": "2026-11-26T22:34:00Z",
+    "data_disponibilidade": "2025-12-16",
+    "descricao": "Relatório Proventos, entregue em 16/12/2025 (027693)"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160151",
+    "arquivo": "fontes/tenda_itr_20260630_v1.zip",
+    "sha256": "d07dd95db0e0490543a58e56539f631a0601d0f98ced1bedada1f3f3f9ad42fa",
+    "bytes": 9198253,
+    "content_type": "text/html",
+    "tipo_conferido": "zip",
+    "consultado_em": "2026-11-26T22:34:19Z",
+    "data_disponibilidade": "2026-08-04",
+    "descricao": "ITR 30/06/2026 da Tenda, versão 1 (Inativo, AP), entregue em 2026-08-04T19:55"
+  },
+  {
+    "url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160192",
+    "arquivo": "fontes/tenda_itr_20260630_v2.zip",
+    "sha256": "70004bd284a3d4e3c28c92f8c933665db213a4a827b1ab3a1eee94161287aaa6",
+    "bytes": 9515407,
+    "content_type": "text/html",
+    "tipo_conferido": "zip",
+    "consultado_em": "2026-11-26T22:34:40Z",
+    "data_disponibilidade": "2026-08-05",
+    "descricao": "ITR 30/06/2026 da Tenda, versão 2 (Ativo, RE), entregue em 2026-08-05T18:58"
+  }
+]

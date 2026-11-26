@@ -47,15 +47,17 @@ def main():
                  "BR_CVM_025399": "presença 78% < 95%: o NGRD3 parou de negociar em 13/07/2026"}.get(r["company_id"], "ver candidatos_liquidez")
         add("sem_instrumento_em_30_09", r["company_id"], "2026-09-30", f"tinha {r['simbolo_30_06']} em 30/06; {cause}", NOW, "regra da v17; nenhuma ação")
     add("brisanet_decisao", "BR_CVM_026085 / BR_CVM_027693", "2024-12-05",
-        "a série BRST3.B3 emenda o BRIT3 da 026085 ao BRST3 da 027693; nas outras cinco sucessões D1 a série da antecessora para no último pregão dela "
-        "e a sucessora herda a liquidez (variante C: variante_brisanet_d1.py)", "linhas de 30/09/2024 a 30/06/2026 da Brisanet", "decisão do pesquisador")
+        "a série BRST3.B3 emendava o BRIT3 da 026085 ao BRST3 da 027693; nas outras cinco sucessões D1 a série da antecessora para no último pregão dela "
+        "e a sucessora herda a liquidez", "linhas de 30/09/2024 a 30/09/2026 da Brisanet",
+        "resolvido em 26/11/2026: regra D1 (decisão do pesquisador), em data/research/formacao_viva_bloco8_20261126")
     add("brisanet_capitalizacao", "BR_CVM_027693", "2024-12-31",
         "valor de mercado de 3,53 bi com 1,37 bi de ações do ITR 3T24, anterior à reorganização; 438 mi de ações depois (DFP 2024, entregue em 24/03/2025)",
-        "só na variante C (a linha entra na amostra)", "sem documento até 31/12/2024 na safra: NA com causa, se a C for adotada")
-    add("provento_sem_registro", "BRST3.B3", "2025-12-22", "unrecorded_cash_event na série congelada; a 027693 perde o retorno de 30/09/2025",
-        "linha de 30/09/2025 da 027693", "o relatório de proventos da companhia (RAD) documentaria, como o de 06/01/2025 na v15: download a autorizar")
-    add("capitalizacao_nao_examinada", "BR_CVM_021148 (Tenda)", "2026-09-30", "ITR 2T26 e FRE de 10/09 com 57,4 mi de ações contra 122,6 mi em junho (8.3)", NOW,
-        "notas do ITR 2T26 no RAD: download a autorizar")
+        "linha de 31/12/2024 da 027693", "resolvido: NA com causa (decisoes_brisanet.csv), sem documento até a data")
+    add("provento_sem_registro", "BRST3.B3", "2025-12-22", "unrecorded_cash_event na série congelada; a 027693 ficava sem o retorno de 30/09/2025",
+        "linha de 30/09/2025 da 027693", "resolvido: correção documental (JCP de R$ 0,041095183, aviso e relatório de proventos de 16/12/2025 baixados do RAD), +21,98%")
+    add("capitalizacao_corrigida", "BR_CVM_021148 (Tenda)", "2026-09-30",
+        "ITR 2T26 e FRE de 10/09 com 57,4 mi de ações: o campo de tesouraria traz 65.148 mil, e a nota 17.3(d) diz 65.148 ações", NOW,
+        "resolvido: campo_do_formulario_errado, 122.513.004 ações, R$ 3,31 bi (decisoes_setembro.csv)")
     out = pl.DataFrame(rows)
     out.write_csv(O / "fila_mercado.csv")
     print(out.group_by("tipo", "pesa_em").len().sort("tipo"))

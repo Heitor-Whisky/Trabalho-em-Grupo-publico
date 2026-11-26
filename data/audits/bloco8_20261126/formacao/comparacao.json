@@ -12,7 +12,7 @@
    ],
    "linhas_sem_causa": 0,
    "celulas_por_causa": {
-    "brisanet": 157,
+    "brisanet": 224,
     "painel_bloco7_1": 1819
    },
    "colunas_brisanet": [
@@ -61,6 +61,7 @@
     "full_history",
     "instrument_id",
     "isin",
+    "last_trade_date_3m",
     "liquidity_95",
     "mean_daily_volume",
     "mom_12_1",
@@ -75,6 +76,7 @@
     "ret_capm_3m",
     "ret_ff3_3m",
     "return_status_3m",
+    "return_to_last_trade_3m",
     "return_yahoo_adj_3m",
     "selection_reason",
     "selection_status",
@@ -104,8 +106,8 @@
    ],
    "linhas_sem_causa": 0,
    "celulas_por_causa": {
-    "brisanet": 60,
-    "caminho_do_insumo": 5562
+    "brisanet": 103,
+    "camada_curada": 11124
    },
    "colunas_brisanet": [
     "entry_adjusted",
@@ -123,8 +125,10 @@
     "exit_snapshot",
     "exit_traded",
     "instrument_id",
+    "last_trade_date",
     "provider_symbol",
     "return_status",
+    "return_to_last_trade",
     "return_yahoo_adj",
     "technical_available"
    ],
@@ -166,11 +170,13 @@
    ],
    "linhas_sem_causa": 0,
    "celulas_por_causa": {
-    "brisanet": 26
+    "brisanet": 52
    },
    "colunas_brisanet": [
     "occurrence_end",
-    "valid_to"
+    "provider_symbol",
+    "valid_to",
+    "yahoo_last_bar"
    ],
    "snapshot_outro_arquivo": 0,
    "aprovado": true
@@ -187,7 +193,7 @@
    ],
    "linhas_sem_causa": 0,
    "celulas_por_causa": {
-    "brisanet": 20
+    "brisanet": 32
    },
    "colunas_brisanet": [
     "candidate_count",
@@ -208,7 +214,13 @@
    "aprovado": true,
    "linhas": [
     337,
-    337
+    338
+   ],
+   "so_A_brisanet": [
+    [
+     "BR_CVM_027693",
+     "2025-09-30"
+    ]
    ]
   },
   "por_data.csv": {
@@ -240,7 +252,7 @@
    "so_A": 0,
    "so_B": 0,
    "celulas_por_causa": {
-    "fim_dos_dados": 26078,
+    "fim_dos_dados": 26065,
     "janela_futura": 13
    },
    "colunas_janela_futura": [
@@ -270,7 +282,7 @@
    "so_B": 0,
    "celulas_por_causa": {
     "janela_futura": 10,
-    "procedencia": 10248
+    "procedencia": 10252
    },
    "colunas_janela_futura": [
     "benchmark_entry_adjusted",
@@ -310,7 +322,7 @@
    "so_A": 0,
    "so_B": 0,
    "celulas_por_causa": {
-    "fim_dos_dados": 33979
+    "fim_dos_dados": 33966
    },
    "colunas_janela_futura": [],
    "companhias_janela_futura": [],
@@ -346,6 +358,176 @@
   }
  },
  "linhas_de_30_09": {
+  "curadas": [
+   {
+    "company_id": "BR_CVM_014664",
+    "formation_date": "2024-09-30",
+    "provider_symbol": "SHUL4.SA",
+    "market_value": 2196464775.6000004,
+    "beta_months": 60,
+    "beta_months_predecessor": 0,
+    "return_yahoo_adj": -0.06346621325957036,
+    "return_status": "observed",
+    "return_correction_type": null,
+    "return_to_last_trade": null
+   },
+   {
+    "company_id": "BR_CVM_014664",
+    "formation_date": "2024-12-31",
+    "provider_symbol": "SHUL4.SA",
+    "market_value": 2078605690.0800002,
+    "beta_months": 60,
+    "beta_months_predecessor": 0,
+    "return_yahoo_adj": -0.0030353413830687126,
+    "return_status": "observed",
+    "return_correction_type": null,
+    "return_to_last_trade": null
+   },
+   {
+    "company_id": "BR_CVM_014664",
+    "formation_date": "2025-09-30",
+    "provider_symbol": "SHUL4.SA",
+    "market_value": 1699149682.44,
+    "beta_months": 60,
+    "beta_months_predecessor": 0,
+    "return_yahoo_adj": 0.12738771998543474,
+    "return_status": "observed",
+    "return_correction_type": null,
+    "return_to_last_trade": null
+   },
+   {
+    "company_id": "BR_CVM_014664",
+    "formation_date": "2026-09-30",
+    "provider_symbol": "SHUL4.SA",
+    "market_value": 1590231816.74,
+    "beta_months": 60,
+    "beta_months_predecessor": 0,
+    "return_yahoo_adj": null,
+    "return_status": "window_not_complete_in_calendar",
+    "return_correction_type": null,
+    "return_to_last_trade": null
+   },
+   {
+    "company_id": "BR_CVM_021148",
+    "formation_date": "2024-09-30",
+    "provider_symbol": "TEND3.SA",
+    "market_value": 1530058420.0,
+    "beta_months": 60,
+    "beta_months_predecessor": 0,
+    "return_yahoo_adj": -0.02767686069029529,
+    "return_status": "observed",
+    "return_correction_type": null,
+    "return_to_last_trade": null
+   },
+   {
+    "company_id": "BR_CVM_021148",
+    "formation_date": "2024-12-31",
+    "provider_symbol": "TEND3.SA",
+    "market_value": 1531289360.0,
+    "beta_months": 60,
+    "beta_months_predecessor": 0,
+    "return_yahoo_adj": 0.11200638505560767,
+    "return_status": "observed",
+    "return_correction_type": null,
+    "return_to_last_trade": null
+   },
+   {
+    "company_id": "BR_CVM_021148",
+    "formation_date": "2025-09-30",
+    "provider_symbol": "TEND3.SA",
+    "market_value": 3198060020.0,
+    "beta_months": 60,
+    "beta_months_predecessor": 0,
+    "return_yahoo_adj": -0.07814747257022603,
+    "return_status": "observed",
+    "return_correction_type": null,
+    "return_to_last_trade": null
+   },
+   {
+    "company_id": "BR_CVM_021148",
+    "formation_date": "2026-09-30",
+    "provider_symbol": "TEND3.SA",
+    "market_value": 3309076238.04,
+    "beta_months": 60,
+    "beta_months_predecessor": 0,
+    "return_yahoo_adj": null,
+    "return_status": "window_not_complete_in_calendar",
+    "return_correction_type": null,
+    "return_to_last_trade": null
+   },
+   {
+    "company_id": "BR_CVM_026085",
+    "formation_date": "2024-09-30",
+    "provider_symbol": "BRIT3.B3",
+    "market_value": 1332777298.8400002,
+    "beta_months": 37,
+    "beta_months_predecessor": 0,
+    "return_yahoo_adj": null,
+    "return_status": "adjusted_close_missing_at_endpoint",
+    "return_correction_type": null,
+    "return_to_last_trade": 0.003278688524589679
+   },
+   {
+    "company_id": "BR_CVM_026085",
+    "formation_date": "2024-12-31",
+    "provider_symbol": null,
+    "market_value": 1363979442.96,
+    "beta_months": null,
+    "beta_months_predecessor": null,
+    "return_yahoo_adj": null,
+    "return_status": "no_instrument",
+    "return_correction_type": null,
+    "return_to_last_trade": null
+   },
+   {
+    "company_id": "BR_CVM_027693",
+    "formation_date": "2024-09-30",
+    "provider_symbol": null,
+    "market_value": null,
+    "beta_months": null,
+    "beta_months_predecessor": null,
+    "return_yahoo_adj": null,
+    "return_status": "no_instrument",
+    "return_correction_type": null,
+    "return_to_last_trade": null
+   },
+   {
+    "company_id": "BR_CVM_027693",
+    "formation_date": "2024-12-31",
+    "provider_symbol": "BRST3.B3",
+    "market_value": null,
+    "beta_months": 40,
+    "beta_months_predecessor": 40,
+    "return_yahoo_adj": 0.0987512374567936,
+    "return_status": "observed",
+    "return_correction_type": null,
+    "return_to_last_trade": null
+   },
+   {
+    "company_id": "BR_CVM_027693",
+    "formation_date": "2025-09-30",
+    "provider_symbol": "BRST3.B3",
+    "market_value": 1265841781.93,
+    "beta_months": 49,
+    "beta_months_predecessor": 41,
+    "return_yahoo_adj": 0.21981841115107925,
+    "return_status": "observed",
+    "return_correction_type": "documental",
+    "return_to_last_trade": null
+   },
+   {
+    "company_id": "BR_CVM_027693",
+    "formation_date": "2026-09-30",
+    "provider_symbol": "BRST3.B3",
+    "market_value": 1261461706.56,
+    "beta_months": 56,
+    "beta_months_predecessor": 40,
+    "return_yahoo_adj": null,
+    "return_status": "window_not_complete_in_calendar",
+    "return_correction_type": null,
+    "return_to_last_trade": null
+   }
+  ],
   "linhas": 299,
   "com_instrumento": 224,
   "situacao_do_retorno": {
@@ -378,19 +560,19 @@
   ],
   "nulos_entre_os_com_instrumento": {
    "30_09": {
+    "beta_capm": 5,
+    "beta_ff3_mkt": 5,
+    "beta_ff3_smb": 5,
+    "beta_ff3_hml": 5,
+    "mom_12_1": 7,
+    "market_value": 0
+   },
+   "30_06": {
     "beta_capm": 6,
     "beta_ff3_mkt": 6,
     "beta_ff3_smb": 6,
     "beta_ff3_hml": 6,
-    "mom_12_1": 8,
-    "market_value": 0
-   },
-   "30_06": {
-    "beta_capm": 7,
-    "beta_ff3_mkt": 7,
-    "beta_ff3_smb": 7,
-    "beta_ff3_hml": 7,
-    "mom_12_1": 10,
+    "mom_12_1": 9,
     "market_value": 1
    }
   },
