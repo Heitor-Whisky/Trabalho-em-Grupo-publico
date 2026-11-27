@@ -207,6 +207,8 @@ python -m marketdata atualizar base bloco8_2 --base data/live/bases/viva_2026112
 - **Trilha:** as rotas de TTM e a regra B3 leem o `calculation_json` da trilha completa da rodada contábil (o release não o publica). Essa rodada não é apagada enquanto for a trilha da base viva.
 - **Três rodadas:** a 1 isola as causas da formação, a 2 as camadas vivas, a 3 a emenda do mercado e as datas do corte. A linhagem viva entra já na 1, porque a preparação recusa valor do painel sem linhagem igual.
 - **Linhas da última data:** só em `observacoes_auditadas`, com `horizon_not_matured`; entram na amostra na atualização seguinte do mercado.
+- **Janeiro (31/12/2026):** as linhas de 31/12 leem o ITR do 3T26, de referência 2026-09-30. `reference_end` da configuração tem de ir a 2026-09-30, ou elas saem por `outside_reference_period`; `configurar.py` hoje só move `market_coverage_end` e `assessment_date`.
+- **Trava:** além dos três passos em `base_principal`, `trava.py` compara `observacoes_auditadas` (o que o release publica) com o da v17, célula a célula, contra as células da formação já classificadas.
 - **Release com a base:** `atualizar base` copia o release anterior byte a byte e acrescenta `formation_rows` (as linhas auditadas da base, que os múltiplos leem). Um release contábil ou de mercado novo não herda a base, que pertence ao painel e ao mercado em que foi preparada.
 
 ## O que foi provado

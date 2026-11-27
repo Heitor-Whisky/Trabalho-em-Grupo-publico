@@ -12,6 +12,8 @@ limites por data pedem causa na data e as colunas de histórico são recontadas.
   Colunas novas: capitalizacao_viva_corrigida e curadoria_pendente; cenário novo: sem_curadoria_pendente.
 - 3: rodada 2 -> rodada 3 (formação B e datas do corte). Causa: as células da formação B que diferem da A (fim dos dados e proveniência, 8.5).
 Executar da raiz, depois das três rodadas: python data/audits/bloco8_20261126/base/trava.py
+Depois, observacoes_auditadas (o arquivo que o release publica como formation_rows, lido pelos múltiplos em qualquer data e pela população da winsorização do
+kit), linhas até 30/06/2026, v17 contra a rodada 3: fora da Brisanet, toda célula alterada tem de ser uma célula da formação já classificada (audited_rows).
 Saídas: trava/<passo>/ (trava_<passo>.json, a configuração, e as tabelas da trava-mestra), trava/causas/ e trava.json (resumo, com as linhas de 30/09/2026
 de observacoes_auditadas da rodada 3). Falha com qualquer checagem que não passe.
 """
@@ -51,7 +53,9 @@ SCENARIO_EXCEPTIONS = {"1": {"deslistagem_menos_30": DELISTING, "deslistagem_men
 KEY = ["company_id", "formation_date"]
 PK = ["company_id", "reference_date"]
 BRISANET = ["BR_CVM_026085", "BR_CVM_027693"]
-PROVENANCE = ("_snapshot", "_chart_sha256", "_price_source")
+PROVENANCE = ("_snapshot", "_chart_sha256")  # a change of price source is not provenance: it changes the series read
+SOURCE_COLUMNS = {"source_entry_snapshot": "entry_snapshot", "source_exit_snapshot": "exit_snapshot", "source_entry_chart_sha256": "entry_chart_sha256",
+                  "source_exit_chart_sha256": "exit_chart_sha256"}
 NOISE = 1e-9
 TOLERANCE = {"relative": 1e-12, "absolute": 1e-14}
 LIVE_MARKS = ["capitalizacao_viva_corrigida", "curadoria_pendente"]
@@ -200,6 +204,28 @@ def step_3() -> dict:
     return cfg, {"celulas_da_formacao_por_coluna": dict(sorted(cells.group_by("tabela", "coluna").len().select(pl.concat_str("tabela", "coluna", separator=":"), "len").iter_rows()))}
 
 
+def audited_rows() -> dict:
+    """observacoes_auditadas, the file the release publishes as formation_rows (read by multiples on any date, and the kit's winsorization population): its rows up to
+    30/06/2026 in v17 and in the live base, cell by cell. Outside the Brisanet, every changed cell has to be a formation cell already classified, v17 -> A (8.5 causes) or
+    A -> B (the splice); rows only on one side, only the Brisanet."""
+    from marketdata.validation.delivery_lock import _differs
+    a = day(pl.read_parquet(V17_BASE / "observacoes_auditadas.parquet"))
+    b = day(pl.read_parquet(RUNS / "3/resultado/observacoes_auditadas.parquet")).filter(pl.col("formation_date") <= LAST_V17)
+    rows = pl.concat([b.join(a, on=KEY, how="anti").select(KEY), a.join(b, on=KEY, how="anti").select(KEY)])
+    columns = [c for c in a.columns if c in b.columns and c not in KEY]
+    j = a.rename({c: c + "@a" for c in columns}).join(b.rename({c: c + "@b" for c in columns}), on=KEY, how="inner").filter(~pl.col("company_id").is_in(BRISANET))
+    frames = [j.filter(_differs(pl.col(c + "@a"), pl.col(c + "@b"), a.schema[c], b.schema[c], TOLERANCE)).select(*KEY, pl.lit(SOURCE_COLUMNS.get(c, c)).alias("coluna"))
+              for c in columns]
+    cells = pl.concat(frames)
+    known = pl.concat([pl.read_csv(CAUSES / "formacao_v17_A.csv", infer_schema_length=0).select(*KEY, "coluna", "classe"),
+                       pl.read_csv(CAUSES / "formacao_A_B.csv", infer_schema_length=0).select(*KEY, "coluna", pl.lit("emenda").alias("classe"))]).unique(KEY + ["coluna"], keep="first")
+    m = cells.join(known, on=KEY + ["coluna"], how="left")
+    loose = m.filter(pl.col("classe").is_null() | (pl.col("classe") == "outra"))
+    return {"linhas_so_num_lado": rows.height, "linhas_fora_da_brisanet": rows.filter(~pl.col("company_id").is_in(BRISANET)).height, "celulas_fora_da_brisanet": cells.height,
+            "por_classe": dict(sorted(m.group_by(pl.col("classe").fill_null("sem_causa")).len().iter_rows())), "sem_causa": loose.group_by("coluna").len().rows(),
+            "ok": loose.height == 0 and rows.filter(~pl.col("company_id").is_in(BRISANET)).height == 0}
+
+
 def signals_rows() -> dict:
     """The 30/09/2026 rows of the live base: only in observacoes_auditadas, with the signals and the return pending."""
     o = pl.read_parquet(RUNS / "3/resultado/observacoes_auditadas.parquet")
@@ -228,6 +254,8 @@ def main():
                      "fora_das_causas": cells.filter(~pl.col("situacao").is_in(["com_causa", "recalculado"])).group_by("coluna", "situacao").len().rows(),
                      "causas_sem_celula": r["causas_sem_celula"], **extra}
         ok &= r["tudo_ok"]
+    res["observacoes_auditadas"] = audited_rows()
+    ok &= res["observacoes_auditadas"]["ok"]
     res["linhas_30_09_2026"] = signals_rows()
     res["tudo_ok"] = ok
     (O / "trava.json").write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str) + "\n", encoding="utf8")

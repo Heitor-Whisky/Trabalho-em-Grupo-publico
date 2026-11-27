@@ -462,6 +462,22 @@ A v17 tem 11.768 observações e 352 companhias. **A linhagem entra já na rodad
 
 **3. rodada 2 → 3:** só a diferença da formação B para a A, que a 8.5 aprovou: 17.998 células de proveniência e de fim dos dados. Nenhuma linha e nenhum sinal mudam.
 
+**`observacoes_auditadas`, linhas até 30/06/2026.** É o arquivo que o release publica como `formation_rows`: os múltiplos o leem em qualquer data, e o kit o usa como população da winsorização. A trava-mestra só cobre `base_principal`, por isso `audited_rows` o compara com o da v17 célula a célula.
+- Só existem num lado 8 linhas, todas da 027693.
+- Fora da Brisanet, cada uma das 38.468 células alteradas é uma célula da formação já classificada:
+  - 25.525 de emenda (fim dos dados: `yahoo_last_bar` e `occurrence_end`);
+  - 11.124 de proveniência;
+  - 1.819 do painel do Bloco 7, nas colunas reapresentadas e de lacuna, que a amostra não lê.
+- Nenhuma fica sem causa.
+
+**Camadas vivas contra as da v17, nas chaves da v17:**
+- marcas e linhagem idênticas célula a célula;
+- as 101 revisões conhecidas novas estão em linhas de 30/09 ou da Brisanet;
+- as 10 entradas novas do catálogo B3 têm referência 2026-09-30, o ITR do 3T26;
+- das 4.620 linhas novas de linhagem, 90 são de outras companhias da v17 (011223, 011312, 012190 e 016306), com demonstrações entregues depois da v17, que nenhuma formação até 30/06 conhece.
+
+**Brisanet na amostra.** A 027693 entra em `base_principal` em 31/03/2025, embora a formação a selecione desde 31/12/2024. Em 31/12/2024 ela sai por `missing_or_invalid_feature`: o primeiro ITR dela (3T24) não tem TTM, e o ROA fica NA. A sucessão herda a história de mercado, não a contábil. A 026085 sai em 30/09/2024 pelo retorno NA da regra D1, e em 31/12/2024 e 31/03/2025 sem papel listado.
+
 **Linhas de 30/09/2026:** são 299, todas em `observacoes_auditadas` com `horizon_state = horizon_not_matured`, e nenhuma em `base_principal`.
 - **Com sinal:** ROA em 298, ln(ME) em 266, B/M em 234, momento em 217 e beta em 219.
 - **Exclusão principal:**
@@ -495,4 +511,10 @@ O arquivo está dentro do fecho de imports da preparação. Fica para decisão d
   - Os múltiplos de 30/09/2026 dão Tenda R$ 3,31 bi, Schulz R$ 1,59 bi e BRST3 R$ 1,26 bi.
   - **Não foi registrado:** espera a decisão sobre a deslistagem.
 
-**Staging:** `C:/motor_execucoes/bloco8_base` (rodadas 1 a 3, gate e logs) e `C:/motor_execucoes/vivo_bloco8_2` (montagem do release). Só são apagados com autorização. `vivo_bloco7_1` fica, porque é a trilha da base viva.
+**Kit, gabarito padrão:** a primeira execução padrão de `conferir_kit.py` nesta etapa apagou o conteúdo de `data/estudos/reproducao_v17/resultado/analises` e `grade` (saídas do próprio script, não versionadas, de 07/11). O `rmtree` parou nas pastas vazias: o OneDrive marca as pastas como somente leitura (marca de nuvem `0x9000e01a`, não junction), e o Windows recusa `rmdir` de pasta somente leitura. O passo das colunas foi conferido igual ao versionado (`--so-colunas`); o passo da família não foi refeito.
+
+**Staging:** `C:/motor_execucoes/bloco8_base` (rodadas 1 a 3, gate e logs) e `C:/motor_execucoes/vivo_bloco8_2` (montagem do release). Só são apagados com autorização. Hoje sustentam a base viva:
+- `vivo_bloco7_1`, a trilha;
+- `bloco8_formacao_2`, a formação A e a B, que só existem lá; a `config_used.json` da base e a `trava.py` apontam para ela;
+- `bloco8_base`, onde a trava lê as rodadas;
+- `vivo_bloco8_2`, até o registro.

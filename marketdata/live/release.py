@@ -375,8 +375,8 @@ BASE_CHECKED = ("base_principal.parquet", "observacoes_auditadas.parquet", "conf
 def build_with_base(label: str, base: Path, after: str = "latest", root: Optional[Path] = None) -> dict:
     """A release with the previous live release's files byte for byte, market included, and the audited rows of the live base in ``base`` (a project folder written by
     prepare-estimation) as formation_rows, in the staging folder. The base must have been prepared on the previous release's panel: its configuration names that panel's file or a
-    formation built on it is the caller's proof (data/audits/bloco8_20261126/base/trava.py); here the receipt records the base folder and the sha256 of its main files, checked again
-    when the release is opened by the checks."""
+    formation built on it is the caller's proof (data/audits/bloco8_20261126/base/trava.py). The receipt records the base folder and the sha256 of its main files; like the market
+    files, they live outside the release folder, and nothing checks them again when the release is opened."""
     root = Path(root or project_root())
     folder = Path(base) if Path(base).is_absolute() else root / base
     try:

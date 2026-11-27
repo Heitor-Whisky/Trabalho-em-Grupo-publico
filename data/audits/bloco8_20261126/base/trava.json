@@ -159,6 +159,18 @@
    "retornos_formacao.parquet:exit_snapshot": 2563
   }
  },
+ "observacoes_auditadas": {
+  "linhas_so_num_lado": 8,
+  "linhas_fora_da_brisanet": 0,
+  "celulas_fora_da_brisanet": 38468,
+  "por_classe": {
+   "emenda": 25525,
+   "painel_bloco7_1": 1819,
+   "proveniencia": 11124
+  },
+  "sem_causa": [],
+  "ok": true
+ },
  "linhas_30_09_2026": {
   "linhas": 299,
   "horizon_state": {

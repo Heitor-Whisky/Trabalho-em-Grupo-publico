@@ -56,7 +56,7 @@ base. O plano está em [PLANO_V17.md](PLANO_V17.md).
   A lista está em `data/audits/bloco8_20261126/LEIA_ME.md`.
 - **Base viva (8.6), em decisão:** o cenário de deslistagem (`extra_row_scenarios.delisting`, `services/quality_flags.py::delisting_rows`) não olha o horizonte e toma as janelas de 30/09/2026, ainda sem vencer, como deslistagens: 224 linhas a mais com −30% e −100%. Correção proposta: descartar a janela com `horizon_not_matured`; na v17 nada muda. O arquivo está dentro do fecho.
 - **Base viva, registrado:** os releases vivos apontam `successions` para as sucessões da v17. O leitor não as usa, e a formação viva lê as dela (`data/research/formacao_viva_bloco8_20261126/sucessoes_liquidez.csv`, com a Brisanet). Trocar exige uma pasta de mercado nova.
-- **Kit:** o passo da família de `conferir_kit.py` apaga e refaz `data/estudos/reproducao_v17`. Em 26/11/2026, duas subpastas viraram espaços reservados do OneDrive, só leitura, e o `rmtree` foi recusado. O passo das colunas foi conferido igual ao versionado; a família não foi refeita.
+- **Kit:** o passo da família de `conferir_kit.py` apaga e refaz `data/estudos/reproducao_v17`. Em 26/11/2026 ele apagou o conteúdo de `resultado/analises` e `resultado/grade` e parou nessas pastas, porque o OneDrive as marca como somente leitura e o Windows recusa `rmdir` de pasta somente leitura. O passo das colunas foi conferido igual ao versionado; a família não foi refeita. Saídas: tirar o atributo das pastas (`attrib -r`) ou levar os estudos para fora do OneDrive.
 
 ## 0i. Limitações registradas na v17 (30/10/2026)
 
