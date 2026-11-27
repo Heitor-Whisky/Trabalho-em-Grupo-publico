@@ -2,7 +2,7 @@ import csv
 import hashlib
 import io
 import json
-from zipfile import ZipFile
+from zipfile import ZipFile, ZipInfo
 
 import httpx
 import polars as pl
@@ -67,7 +67,7 @@ def ipe_bytes(rows=None):
     records=[default|r for r in (rows if rows is not None else [{}])]
     text=io.StringIO(newline='');w=csv.DictWriter(text,fieldnames=default,delimiter=';');w.writeheader();w.writerows(records)
     buf=io.BytesIO()
-    with ZipFile(buf,'w') as z:z.writestr('ipe.csv',text.getvalue().encode('latin1'))
+    with ZipFile(buf,'w') as z:z.writestr(ZipInfo('ipe.csv',date_time=(2021,1,2,0,0,0)),text.getvalue().encode('latin1'))  # fixed time: the same rows give the same bytes
     return buf.getvalue()
 
 
