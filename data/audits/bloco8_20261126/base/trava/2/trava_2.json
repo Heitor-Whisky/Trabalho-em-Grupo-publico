@@ -1,0 +1,1496 @@
+{
+ "labels": {
+  "a": "rodada_1",
+  "b": "rodada_2"
+ },
+ "a": "C:\\motor_execucoes\\bloco8_base\\1\\resultado",
+ "b": "C:\\motor_execucoes\\bloco8_base\\2\\resultado",
+ "output": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\bloco8_20261126\\base\\trava\\2",
+ "table": {
+  "file": "base_principal.parquet",
+  "key": [
+   "company_id",
+   "formation_date"
+  ]
+ },
+ "tolerance": {
+  "relative": 1e-12,
+  "absolute": 1e-14
+ },
+ "declared_columns": {
+  "added": [
+   "capitalizacao_viva_corrigida",
+   "curadoria_pendente"
+  ],
+  "removed": [],
+  "type_changes": {}
+ },
+ "column_map": {
+  "roa_pct": [
+   "roa_ttm",
+   "net_income_total_ttm",
+   "assets_average",
+   "assets",
+   "assets_prior_year_at_current_cutoff"
+  ],
+  "roa_pct_available_from": [
+   "roa_ttm",
+   "net_income_total_ttm",
+   "assets_average",
+   "assets",
+   "assets_prior_year_at_current_cutoff"
+  ],
+  "roa_pct_known_at_signal": [
+   "roa_ttm",
+   "net_income_total_ttm",
+   "assets_average",
+   "assets",
+   "assets_prior_year_at_current_cutoff"
+  ],
+  "roa_pct_cutoff_mark": [
+   "roa_ttm",
+   "net_income_total_ttm",
+   "assets_average",
+   "assets",
+   "assets_prior_year_at_current_cutoff"
+  ],
+  "roa_pct_routes": [
+   "roa_ttm",
+   "net_income_total_ttm",
+   "assets_average",
+   "assets",
+   "assets_prior_year_at_current_cutoff"
+  ],
+  "roa_pct_mixed_scope": [
+   "roa_ttm",
+   "net_income_total_ttm",
+   "assets_average",
+   "assets",
+   "assets_prior_year_at_current_cutoff"
+  ],
+  "roa_pct_components_consistent": [
+   "roa_ttm",
+   "net_income_total_ttm",
+   "assets_average",
+   "assets",
+   "assets_prior_year_at_current_cutoff"
+  ],
+  "roa_pct_admissible": [
+   "roa_ttm",
+   "net_income_total_ttm",
+   "assets_average",
+   "assets",
+   "assets_prior_year_at_current_cutoff"
+  ],
+  "equity_assets_pct": [
+   "equity_total",
+   "assets"
+  ],
+  "equity_assets_pct_available_from": [
+   "equity_total",
+   "assets"
+  ],
+  "equity_assets_pct_known_at_signal": [
+   "equity_total",
+   "assets"
+  ],
+  "equity_assets_pct_cutoff_mark": [
+   "equity_total",
+   "assets"
+  ],
+  "equity_assets_pct_routes": [
+   "equity_total",
+   "assets"
+  ],
+  "equity_assets_pct_mixed_scope": [
+   "equity_total",
+   "assets"
+  ],
+  "equity_assets_pct_components_consistent": [
+   "equity_total",
+   "assets"
+  ],
+  "equity_assets_pct_admissible": [
+   "equity_total",
+   "assets"
+  ],
+  "ln_assets": [
+   "assets"
+  ],
+  "ln_assets_available_from": [
+   "assets"
+  ],
+  "ln_assets_known_at_signal": [
+   "assets"
+  ],
+  "ln_assets_cutoff_mark": [
+   "assets"
+  ],
+  "ln_assets_routes": [
+   "assets"
+  ],
+  "ln_assets_mixed_scope": [
+   "assets"
+  ],
+  "ln_assets_components_consistent": [
+   "assets"
+  ],
+  "cfo_assets_pct": [
+   "cfo_assets_ttm"
+  ],
+  "cfo_assets_pct_available_from": [
+   "cfo_assets_ttm"
+  ],
+  "cfo_assets_pct_known_at_signal": [
+   "cfo_assets_ttm"
+  ],
+  "cfo_assets_pct_cutoff_mark": [
+   "cfo_assets_ttm"
+  ],
+  "cfo_assets_pct_routes": [
+   "cfo_assets_ttm"
+  ],
+  "cfo_assets_pct_mixed_scope": [
+   "cfo_assets_ttm"
+  ],
+  "cfo_assets_pct_components_consistent": [
+   "cfo_assets_ttm"
+  ],
+  "cfo_assets_pct_admissible": [
+   "cfo_assets_ttm"
+  ],
+  "revenue_growth_pct": [
+   "revenue_ytd_yoy_same_doc",
+   "revenue_ytd_same_doc",
+   "revenue_ytd_same_doc_prior_year"
+  ],
+  "revenue_growth_pct_available_from": [
+   "revenue_ytd_yoy_same_doc",
+   "revenue_ytd_same_doc",
+   "revenue_ytd_same_doc_prior_year"
+  ],
+  "revenue_growth_pct_known_at_signal": [
+   "revenue_ytd_yoy_same_doc",
+   "revenue_ytd_same_doc",
+   "revenue_ytd_same_doc_prior_year"
+  ],
+  "revenue_growth_pct_cutoff_mark": [
+   "revenue_ytd_yoy_same_doc",
+   "revenue_ytd_same_doc",
+   "revenue_ytd_same_doc_prior_year"
+  ],
+  "revenue_growth_pct_routes": [
+   "revenue_ytd_yoy_same_doc",
+   "revenue_ytd_same_doc",
+   "revenue_ytd_same_doc_prior_year"
+  ],
+  "revenue_growth_pct_mixed_scope": [
+   "revenue_ytd_yoy_same_doc",
+   "revenue_ytd_same_doc",
+   "revenue_ytd_same_doc_prior_year"
+  ],
+  "revenue_growth_pct_components_consistent": [
+   "revenue_ytd_yoy_same_doc",
+   "revenue_ytd_same_doc",
+   "revenue_ytd_same_doc_prior_year"
+  ],
+  "revenue_growth_pct_admissible": [
+   "revenue_ytd_yoy_same_doc",
+   "revenue_ytd_same_doc",
+   "revenue_ytd_same_doc_prior_year"
+  ],
+  "debt_assets_pct": [
+   "financial_debt_identified",
+   "assets"
+  ],
+  "debt_assets_pct_available_from": [
+   "financial_debt_identified",
+   "assets"
+  ],
+  "debt_assets_pct_known_at_signal": [
+   "financial_debt_identified",
+   "assets"
+  ],
+  "debt_assets_pct_cutoff_mark": [
+   "financial_debt_identified",
+   "assets"
+  ],
+  "debt_assets_pct_routes": [
+   "financial_debt_identified",
+   "assets"
+  ],
+  "debt_assets_pct_mixed_scope": [
+   "financial_debt_identified",
+   "assets"
+  ],
+  "debt_assets_pct_components_consistent": [
+   "financial_debt_identified",
+   "assets"
+  ],
+  "debt_assets_pct_admissible": [
+   "financial_debt_identified",
+   "assets"
+  ],
+  "cash_assets_pct": [
+   "cash",
+   "assets"
+  ],
+  "cash_assets_pct_available_from": [
+   "cash",
+   "assets"
+  ],
+  "cash_assets_pct_known_at_signal": [
+   "cash",
+   "assets"
+  ],
+  "cash_assets_pct_cutoff_mark": [
+   "cash",
+   "assets"
+  ],
+  "cash_assets_pct_routes": [
+   "cash",
+   "assets"
+  ],
+  "cash_assets_pct_mixed_scope": [
+   "cash",
+   "assets"
+  ],
+  "cash_assets_pct_components_consistent": [
+   "cash",
+   "assets"
+  ],
+  "cash_assets_pct_admissible": [
+   "cash",
+   "assets"
+  ],
+  "asset_turnover": [
+   "asset_turnover_ttm"
+  ],
+  "asset_turnover_available_from": [
+   "asset_turnover_ttm"
+  ],
+  "asset_turnover_known_at_signal": [
+   "asset_turnover_ttm"
+  ],
+  "asset_turnover_cutoff_mark": [
+   "asset_turnover_ttm"
+  ],
+  "asset_turnover_routes": [
+   "asset_turnover_ttm"
+  ],
+  "asset_turnover_mixed_scope": [
+   "asset_turnover_ttm"
+  ],
+  "asset_turnover_components_consistent": [
+   "asset_turnover_ttm"
+  ],
+  "asset_turnover_admissible": [
+   "asset_turnover_ttm"
+  ],
+  "ln_me": [
+   "market_value"
+  ],
+  "ln_me_available_from": [
+   "market_value"
+  ],
+  "ln_me_known_at_signal": [
+   "market_value"
+  ],
+  "ln_me_cutoff_mark": [
+   "market_value"
+  ],
+  "ln_me_routes": [
+   "market_value"
+  ],
+  "ln_me_mixed_scope": [
+   "market_value"
+  ],
+  "ln_me_components_consistent": [
+   "market_value"
+  ],
+  "bm": [
+   "equity_controlling",
+   "market_value"
+  ],
+  "bm_available_from": [
+   "equity_controlling",
+   "market_value"
+  ],
+  "bm_known_at_signal": [
+   "equity_controlling",
+   "market_value"
+  ],
+  "bm_cutoff_mark": [
+   "equity_controlling",
+   "market_value"
+  ],
+  "bm_routes": [
+   "equity_controlling",
+   "market_value"
+  ],
+  "bm_mixed_scope": [
+   "equity_controlling",
+   "market_value"
+  ],
+  "bm_components_consistent": [
+   "equity_controlling",
+   "market_value"
+  ],
+  "bm_admissible": [
+   "equity_controlling",
+   "market_value"
+  ],
+  "ln_bm": [
+   "equity_controlling",
+   "market_value"
+  ],
+  "ln_bm_available_from": [
+   "equity_controlling",
+   "market_value"
+  ],
+  "ln_bm_known_at_signal": [
+   "equity_controlling",
+   "market_value"
+  ],
+  "ln_bm_cutoff_mark": [
+   "equity_controlling",
+   "market_value"
+  ],
+  "ln_bm_routes": [
+   "equity_controlling",
+   "market_value"
+  ],
+  "ln_bm_mixed_scope": [
+   "equity_controlling",
+   "market_value"
+  ],
+  "ln_bm_components_consistent": [
+   "equity_controlling",
+   "market_value"
+  ],
+  "ln_bm_admissible": [
+   "equity_controlling",
+   "market_value"
+  ],
+  "bm_pl_total": [
+   "equity_total",
+   "market_value"
+  ],
+  "bm_pl_total_available_from": [
+   "equity_total",
+   "market_value"
+  ],
+  "bm_pl_total_known_at_signal": [
+   "equity_total",
+   "market_value"
+  ],
+  "bm_pl_total_cutoff_mark": [
+   "equity_total",
+   "market_value"
+  ],
+  "bm_pl_total_routes": [
+   "equity_total",
+   "market_value"
+  ],
+  "bm_pl_total_mixed_scope": [
+   "equity_total",
+   "market_value"
+  ],
+  "bm_pl_total_components_consistent": [
+   "equity_total",
+   "market_value"
+  ],
+  "bm_pl_total_admissible": [
+   "equity_total",
+   "market_value"
+  ],
+  "mom_pct": [
+   "mom_12_1"
+  ],
+  "mom_pct_available_from": [
+   "mom_12_1"
+  ],
+  "mom_pct_known_at_signal": [
+   "mom_12_1"
+  ],
+  "mom_pct_cutoff_mark": [
+   "mom_12_1"
+  ],
+  "mom_pct_routes": [
+   "mom_12_1"
+  ],
+  "mom_pct_mixed_scope": [
+   "mom_12_1"
+  ],
+  "mom_pct_components_consistent": [
+   "mom_12_1"
+  ],
+  "mom_pct_admissible": [
+   "mom_12_1"
+  ],
+  "beta_capm": [
+   "beta_capm"
+  ],
+  "beta_capm_available_from": [
+   "beta_capm"
+  ],
+  "beta_capm_known_at_signal": [
+   "beta_capm"
+  ],
+  "beta_capm_cutoff_mark": [
+   "beta_capm"
+  ],
+  "beta_capm_routes": [
+   "beta_capm"
+  ],
+  "beta_capm_mixed_scope": [
+   "beta_capm"
+  ],
+  "beta_capm_components_consistent": [
+   "beta_capm"
+  ],
+  "beta_capm_admissible": [
+   "beta_capm"
+  ],
+  "estimation_id": [
+   "estimation_id"
+  ],
+  "name": [
+   "name"
+  ],
+  "cvm_code": [
+   "cvm_code"
+  ],
+  "cnpj_digits": [
+   "cnpj_digits"
+  ],
+  "sector": [
+   "sector"
+  ],
+  "signal_period": [
+   "signal_period"
+  ],
+  "signal_period_id": [
+   "signal_period_id"
+  ],
+  "signal_year": [
+   "signal_year"
+  ],
+  "accounting_year": [
+   "accounting_year"
+  ],
+  "reference_date": [
+   "reference_date"
+  ],
+  "signal_date": [
+   "signal_date"
+  ],
+  "model_available_from": [
+   "asset_turnover_ttm",
+   "assets",
+   "assets_average",
+   "assets_prior_year_at_current_cutoff",
+   "beta_capm",
+   "cash",
+   "cfo_assets_ttm",
+   "equity_controlling",
+   "equity_total",
+   "financial_debt_identified",
+   "market_value",
+   "mom_12_1",
+   "net_income_total_ttm",
+   "revenue_ytd_same_doc",
+   "revenue_ytd_same_doc_prior_year",
+   "revenue_ytd_yoy_same_doc",
+   "roa_ttm"
+  ],
+  "statement_age_days": [
+   "statement_age_days"
+  ],
+  "non_civil_accounting_end": [
+   "non_civil_accounting_end"
+  ],
+  "observation_document": [
+   "observation_document"
+  ],
+  "document_type": [
+   "document_type"
+  ],
+  "filing_version": [
+   "filing_version"
+  ],
+  "first_version_missing_alert": [
+   "first_version_missing_alert"
+  ],
+  "source_scope_label": [
+   "source_scope_label"
+  ],
+  "scope_inherited": [
+   "scope_inherited"
+  ],
+  "comparability_policy": [
+   "comparability_policy"
+  ],
+  "instrument_id": [
+   "instrument_id"
+  ],
+  "ticker": [
+   "ticker"
+  ],
+  "isin": [
+   "isin"
+  ],
+  "provider_symbol": [
+   "provider_symbol"
+  ],
+  "occurrence_start": [
+   "occurrence_start"
+  ],
+  "occurrence_end": [
+   "occurrence_end"
+  ],
+  "entry_date": [
+   "entry_3m"
+  ],
+  "target_date": [
+   "target_3m"
+  ],
+  "exit_date": [
+   "exit_3m"
+  ],
+  "entry_adjusted_close": [
+   "entry_adjusted_3m"
+  ],
+  "exit_adjusted_close": [
+   "exit_adjusted_3m"
+  ],
+  "horizon_months": [
+   "horizon_months"
+  ],
+  "return_source": [
+   "return_yahoo_adj_3m"
+  ],
+  "return_direction": [
+   "return_direction"
+  ],
+  "return_raw": [
+   "return_yahoo_adj_3m"
+  ],
+  "return_future_pct": [
+   "return_yahoo_adj_3m"
+  ],
+  "return_extreme_review": [
+   "return_extreme_review"
+  ],
+  "presence": [
+   "presence"
+  ],
+  "expected_sessions": [
+   "expected_sessions"
+  ],
+  "covered_sessions": [
+   "covered_sessions"
+  ],
+  "traded_sessions": [
+   "traded_sessions"
+  ],
+  "window_start": [
+   "window_start"
+  ],
+  "window_end": [
+   "window_end"
+  ],
+  "coverage_fraction": [
+   "coverage_fraction"
+  ],
+  "full_history": [
+   "full_history"
+  ],
+  "mean_daily_volume": [
+   "mean_daily_volume"
+  ],
+  "roa_ttm": [
+   "roa_ttm"
+  ],
+  "net_income_total_ttm": [
+   "net_income_total_ttm"
+  ],
+  "assets_average": [
+   "assets_average"
+  ],
+  "assets": [
+   "assets"
+  ],
+  "assets_prior_year_at_current_cutoff": [
+   "assets_prior_year_at_current_cutoff"
+  ],
+  "equity_total": [
+   "equity_total"
+  ],
+  "cfo_assets_ttm": [
+   "cfo_assets_ttm"
+  ],
+  "revenue_ytd_yoy_same_doc": [
+   "revenue_ytd_yoy_same_doc"
+  ],
+  "revenue_ytd_same_doc": [
+   "revenue_ytd_same_doc"
+  ],
+  "revenue_ytd_same_doc_prior_year": [
+   "revenue_ytd_same_doc_prior_year"
+  ],
+  "financial_debt_identified": [
+   "financial_debt_identified"
+  ],
+  "cash": [
+   "cash"
+  ],
+  "asset_turnover_ttm": [
+   "asset_turnover_ttm"
+  ],
+  "equity_controlling": [
+   "equity_controlling"
+  ],
+  "return_status_3m": [
+   "return_status_3m"
+  ],
+  "firm_id": [
+   "firm_id"
+  ],
+  "cfo_ttm": [
+   "cfo_ttm"
+  ],
+  "revenue_ttm": [
+   "revenue_ttm"
+  ],
+  "revenue_ttm_yoy": [
+   "revenue_ttm_yoy"
+  ],
+  "knowledge_date": [
+   "knowledge_date"
+  ],
+  "entry_adjusted_3m": [
+   "entry_adjusted_3m"
+  ],
+  "exit_adjusted_3m": [
+   "exit_adjusted_3m"
+  ],
+  "share_class": [
+   "share_class"
+  ],
+  "selection_reason": [
+   "selection_reason"
+  ],
+  "predecessor_ticker": [
+   "predecessor_ticker"
+  ],
+  "candidate_count": [
+   "candidate_count"
+  ],
+  "eligible_count": [
+   "eligible_count"
+  ],
+  "best_other_class_ticker": [
+   "best_other_class_ticker"
+  ],
+  "best_other_class_volume_ratio": [
+   "best_other_class_volume_ratio"
+  ],
+  "yahoo_first_bar": [
+   "yahoo_first_bar"
+  ],
+  "v10d_ticker": [
+   "v10d_ticker"
+  ],
+  "v10d_provider_symbol": [
+   "v10d_provider_symbol"
+  ],
+  "benchmark_entry_adjusted_3m": [
+   "benchmark_entry_adjusted_3m"
+  ],
+  "benchmark_exit_adjusted_3m": [
+   "benchmark_exit_adjusted_3m"
+  ],
+  "alt_ticker": [
+   "alt_ticker"
+  ],
+  "alt_share_class": [
+   "alt_share_class"
+  ],
+  "alt_provider_symbol": [
+   "alt_provider_symbol"
+  ],
+  "alt_differs": [
+   "alt_differs"
+  ],
+  "alt_return_status_3m": [
+   "alt_return_status_3m"
+  ],
+  "alt_entry_traded_3m": [
+   "alt_entry_traded_3m"
+  ],
+  "alt_exit_traded_3m": [
+   "alt_exit_traded_3m"
+  ],
+  "beyond_panel_reference_horizon": [
+   "beyond_panel_reference_horizon"
+  ],
+  "price_source": [
+   "entry_price_source_3m"
+  ],
+  "return_original_3m": [
+   "return_original_3m"
+  ],
+  "return_correction_3m": [
+   "return_correction_3m"
+  ],
+  "return_correction_type_3m": [
+   "return_correction_type_3m"
+  ],
+  "entry_price_source_3m": [
+   "entry_price_source_3m"
+  ],
+  "return_correction_evidence_3m": [
+   "return_correction_evidence_3m"
+  ],
+  "market_value": [
+   "market_value"
+  ],
+  "market_value_date": [
+   "market_value_date"
+  ],
+  "mom_12_1": [
+   "mom_12_1"
+  ],
+  "mom_start_date": [
+   "mom_start_date"
+  ],
+  "mom_end_date": [
+   "mom_end_date"
+  ],
+  "beta_ff3_mkt": [
+   "beta_ff3_mkt"
+  ],
+  "beta_ff3_smb": [
+   "beta_ff3_smb"
+  ],
+  "beta_ff3_hml": [
+   "beta_ff3_hml"
+  ],
+  "beta_months": [
+   "beta_months"
+  ],
+  "ret_capm_3m": [
+   "ret_capm_3m"
+  ],
+  "ret_ff3_3m": [
+   "ret_ff3_3m"
+  ],
+  "factor_rf_3m": [
+   "factor_rf_3m"
+  ],
+  "factor_mkt_3m": [
+   "factor_mkt_3m"
+  ],
+  "factor_smb_3m": [
+   "factor_smb_3m"
+  ],
+  "factor_hml_3m": [
+   "factor_hml_3m"
+  ],
+  "factor_status_3m": [
+   "factor_status_3m"
+  ],
+  "mom_adjustment": [
+   "mom_adjustment"
+  ],
+  "beta_months_replaced": [
+   "beta_months_replaced"
+  ],
+  "beta_months_excluded": [
+   "beta_months_excluded"
+  ],
+  "entry_traded_b3_3m": [
+   "entry_traded_b3_3m"
+  ],
+  "exit_traded_b3_3m": [
+   "exit_traded_b3_3m"
+  ],
+  "beta_months_predecessor": [
+   "beta_months_predecessor"
+  ],
+  "liquidez_flexivel": [
+   "liquidez_flexivel"
+  ],
+  "historico_menor_que_um_ano": [
+   "historico_menor_que_um_ano"
+  ],
+  "ativo_anterior_individual": [
+   "ativo_anterior_individual"
+  ],
+  "contexto_restrito_superado": [
+   "contexto_restrito_superado"
+  ],
+  "capitalizacao_unit": [
+   "capitalizacao_unit"
+  ],
+  "capitalizacao_unit_alupar": [
+   "capitalizacao_unit_alupar"
+  ],
+  "capitalizacao_quantidade_documental": [
+   "capitalizacao_quantidade_documental"
+  ],
+  "formacao_2011": [
+   "formacao_2011"
+  ],
+  "revisao_conhecida_nao_usada": [
+   "revisao_conhecida_nao_usada"
+  ],
+  "equity_noncontrolling": [
+   "equity_noncontrolling"
+  ],
+  "market_value_reference": [
+   "market_value_reference"
+  ],
+  "mom_12_1_compound": [
+   "mom_12_1_compound"
+  ],
+  "mom_compound_mark": [
+   "mom_compound_mark"
+  ],
+  "return_to_last_trade_3m": [
+   "return_to_last_trade_3m"
+  ],
+  "last_trade_date_3m": [
+   "last_trade_date_3m"
+  ],
+  "benchmark_filled_3m": [
+   "benchmark_filled_3m"
+  ],
+  "last_component_available_from": [
+   "last_component_available_from"
+  ],
+  "variables_mixed_scope": [
+   "variables_mixed_scope"
+  ],
+  "source_entry_snapshot": [
+   "entry_snapshot"
+  ],
+  "source_exit_snapshot": [
+   "exit_snapshot"
+  ],
+  "source_entry_chart_sha256": [
+   "entry_chart_sha256"
+  ],
+  "source_exit_chart_sha256": [
+   "exit_chart_sha256"
+  ],
+  "source_entry_price_source": [
+   "entry_price_source"
+  ],
+  "source_exit_price_source": [
+   "exit_price_source"
+  ],
+  "model_all_known_at_signal": [
+   "asset_turnover_ttm",
+   "assets",
+   "assets_average",
+   "assets_prior_year_at_current_cutoff",
+   "beta_capm",
+   "cash",
+   "cfo_assets_ttm",
+   "equity_controlling",
+   "equity_total",
+   "financial_debt_identified",
+   "market_value",
+   "mom_12_1",
+   "net_income_total_ttm",
+   "revenue_ytd_same_doc",
+   "revenue_ytd_same_doc_prior_year",
+   "revenue_ytd_yoy_same_doc",
+   "roa_ttm"
+  ],
+  "model_any_mixed_scope": [
+   "asset_turnover_ttm",
+   "assets",
+   "assets_average",
+   "assets_prior_year_at_current_cutoff",
+   "beta_capm",
+   "cash",
+   "cfo_assets_ttm",
+   "equity_controlling",
+   "equity_total",
+   "financial_debt_identified",
+   "market_value",
+   "mom_12_1",
+   "net_income_total_ttm",
+   "revenue_ytd_same_doc",
+   "revenue_ytd_same_doc_prior_year",
+   "revenue_ytd_yoy_same_doc",
+   "roa_ttm"
+  ],
+  "feature_internal_gap": [
+   "feature_internal_gap"
+  ],
+  "feature_internal_gap_causes": [
+   "feature_internal_gap_causes"
+  ],
+  "next_formation_date": [
+   "next_formation_date"
+  ],
+  "instrument_carried_from": [
+   "instrument_carried_from"
+  ],
+  "endpoints_observed": [
+   "entry_traded_3m",
+   "exit_traded_3m"
+  ],
+  "split": [
+   "split"
+  ],
+  "complete_basico": [
+   "assets",
+   "assets_average",
+   "assets_prior_year_at_current_cutoff",
+   "equity_total",
+   "net_income_total_ttm",
+   "roa_ttm"
+  ],
+  "complete_ampliado": [
+   "assets",
+   "assets_average",
+   "assets_prior_year_at_current_cutoff",
+   "cfo_assets_ttm",
+   "equity_total",
+   "financial_debt_identified",
+   "net_income_total_ttm",
+   "revenue_ytd_same_doc",
+   "revenue_ytd_same_doc_prior_year",
+   "revenue_ytd_yoy_same_doc",
+   "roa_ttm"
+  ],
+  "complete_opcional": [
+   "asset_turnover_ttm",
+   "assets",
+   "assets_average",
+   "assets_prior_year_at_current_cutoff",
+   "cash",
+   "cfo_assets_ttm",
+   "equity_total",
+   "financial_debt_identified",
+   "net_income_total_ttm",
+   "revenue_ytd_same_doc",
+   "revenue_ytd_same_doc_prior_year",
+   "revenue_ytd_yoy_same_doc",
+   "roa_ttm"
+  ],
+  "complete_mercado": [
+   "assets",
+   "assets_average",
+   "assets_prior_year_at_current_cutoff",
+   "beta_capm",
+   "cfo_assets_ttm",
+   "equity_controlling",
+   "equity_total",
+   "financial_debt_identified",
+   "market_value",
+   "mom_12_1",
+   "net_income_total_ttm",
+   "revenue_ytd_same_doc",
+   "revenue_ytd_same_doc_prior_year",
+   "revenue_ytd_yoy_same_doc",
+   "roa_ttm"
+  ],
+  "complete_mercado_anterior": [
+   "assets",
+   "assets_average",
+   "assets_prior_year_at_current_cutoff",
+   "beta_capm",
+   "cfo_assets_ttm",
+   "equity_total",
+   "financial_debt_identified",
+   "market_value",
+   "mom_12_1",
+   "net_income_total_ttm",
+   "revenue_ytd_same_doc",
+   "revenue_ytd_same_doc_prior_year",
+   "revenue_ytd_yoy_same_doc",
+   "roa_ttm"
+  ],
+  "benchmark_symbol": [
+   "benchmark_symbol"
+  ],
+  "benchmark_return_pct": [
+   "benchmark_return_3m"
+  ],
+  "excess_return_pct": [
+   "return_yahoo_adj_3m",
+   "benchmark_return_3m"
+  ],
+  "benchmark_available": [
+   "benchmark_return_3m"
+  ],
+  "return_volume_first_pct": [
+   "alt_return_yahoo_adj_3m"
+  ],
+  "risk_free_pct": [
+   "risk_free_return_3m"
+  ],
+  "excess_rf_pct": [
+   "excess_rf_return_3m"
+  ],
+  "ret_capm_pct": [
+   "ret_capm_3m"
+  ],
+  "ret_ff3_pct": [
+   "ret_ff3_3m"
+  ],
+  "macro_sector": [
+   "macro_sector"
+  ],
+  "return_known_date": [
+   "exit_3m"
+  ],
+  "previous_window_exit_date": [
+   "exit_3m"
+  ],
+  "previous_window_known_at_formation": [
+   "previous_window_known_at_formation"
+  ],
+  "formation_is_trading_day": [
+   "formation_is_trading_day"
+  ],
+  "return_cross_check": [
+   "return_cross_check"
+  ],
+  "restituicao_capital_na_janela": [
+   "restituicao_capital_na_janela"
+  ],
+  "provento_repetido_na_janela": [
+   "provento_repetido_na_janela"
+  ],
+  "ret_alt_prov_rep_pct": [
+   "ret_alt_prov_rep_pct"
+  ],
+  "marca_x_sem_fator_na_janela": [
+   "marca_x_sem_fator_na_janela"
+  ],
+  "situacao_especial_na_janela": [
+   "situacao_especial_na_janela"
+  ],
+  "dias_situacao_especial": [
+   "dias_situacao_especial"
+  ],
+  "bdi58_na_janela": [
+   "bdi58_na_janela"
+  ],
+  "janela_reorganizacao_gol": [
+   "janela_reorganizacao_gol"
+  ],
+  "subscricao_banda_maior_1pp": [
+   "subscricao_banda_maior_1pp"
+  ],
+  "janela_com_alerta": [
+   "janela_com_alerta"
+  ],
+  "recovered_company": [
+   "recovered_company"
+  ],
+  "new_v11": [
+   "new_v11"
+  ],
+  "new_v11_2": [
+   "new_v11_2"
+  ],
+  "new_v12": [
+   "new_v12"
+  ],
+  "new_v16": [
+   "new_v16"
+  ],
+  "individual_presumido": [
+   "individual_presumido"
+  ],
+  "individual_documentado": [
+   "individual_documentado"
+  ],
+  "ttm_trimestres_aceitos": [
+   "ttm_trimestres_aceitos"
+  ],
+  "continuidade_sem_ponte": [
+   "continuidade_sem_ponte"
+  ],
+  "janela_apos_cancelamento_registro": [
+   "janela_apos_cancelamento_registro"
+  ],
+  "v12_escopo_operando": [
+   "v12_escopo_operando"
+  ],
+  "v12_mills": [
+   "v12_mills"
+  ],
+  "v12_controladores": [
+   "v12_controladores"
+  ],
+  "v12_tolerancia": [
+   "v12_tolerancia"
+  ],
+  "v12_rota_fiscal": [
+   "v12_rota_fiscal"
+  ],
+  "v12_escala": [
+   "v12_escala"
+  ],
+  "v12_cemig": [
+   "v12_cemig"
+  ],
+  "v12_camil": [
+   "v12_camil"
+  ],
+  "v12_datacao_e2": [
+   "v12_datacao_e2"
+  ],
+  "ir_diferido_revertido": [
+   "ir_diferido_revertido"
+  ],
+  "ponta_sem_negocio_cotahist": [
+   "ponta_sem_negocio_cotahist"
+  ],
+  "direito_no_preco_minimo_ate_1pp": [
+   "direito_no_preco_minimo_ate_1pp"
+  ],
+  "transicao_ifrs16": [
+   "transicao_ifrs16"
+  ],
+  "sinal_mercado_ajustado": [
+   "sinal_mercado_ajustado"
+  ],
+  "capitalizacao_pos_documento": [
+   "capitalizacao_pos_documento"
+  ],
+  "capitalizacao_direitos_economicos": [
+   "capitalizacao_direitos_economicos"
+  ],
+  "capitalizacao_corrigida": [
+   "capitalizacao_corrigida"
+  ],
+  "capitalizacao_restrita": [
+   "capitalizacao_restrita"
+  ],
+  "evento_societario_sem_alerta": [
+   "evento_societario_sem_alerta"
+  ],
+  "preco_bruto_abaixo_1": [
+   "preco_bruto_abaixo_1"
+  ],
+  "cfo_ponte_substituida": [
+   "cfo_ponte_substituida"
+  ],
+  "cfo_ponte_na": [
+   "cfo_ponte_na"
+  ],
+  "ttm_rotas_divergentes": [
+   "ttm_rotas_divergentes"
+  ],
+  "capitalizacao_v17_corrigida": [
+   "capitalizacao_v17_corrigida"
+  ],
+  "sucessao_v17": [
+   "sucessao_v17"
+  ],
+  "capitalizacao_viva_corrigida": [
+   "capitalizacao_viva_corrigida"
+  ],
+  "curadoria_pendente": [
+   "curadoria_pendente"
+  ],
+  "quebra_comparabilidade_crescimento": [
+   "quebra_comparabilidade_crescimento"
+  ],
+  "quebra_comparabilidade_nivel": [
+   "quebra_comparabilidade_nivel"
+  ],
+  "evento_conhecido_na_formacao": [
+   "evento_conhecido_na_formacao"
+  ],
+  "data_evento_economico": [
+   "data_evento_economico"
+  ],
+  "evento_societario": [
+   "evento_societario"
+  ],
+  "evento_ids": [
+   "evento_ids"
+  ],
+  "datas_eventos_economicos": [
+   "datas_eventos_economicos"
+  ],
+  "data_conhecimento_evento": [
+   "data_conhecimento_evento"
+  ],
+  "nota_crescimento": [
+   "nota_crescimento"
+  ],
+  "origem": [
+   "origem"
+  ],
+  "quebra_comparabilidade": [
+   "quebra_comparabilidade_crescimento",
+   "quebra_comparabilidade_nivel"
+  ],
+  "revenue_growth_document": [
+   "revenue_growth_document"
+  ],
+  "revenue_growth_months": [
+   "revenue_growth_months"
+  ],
+  "revenue_growth_comparative_months": [
+   "revenue_growth_comparative_months"
+  ],
+  "revenue_growth_expected_months": [
+   "revenue_growth_expected_months"
+  ],
+  "revenue_growth_period_irregular": [
+   "revenue_growth_period_irregular"
+  ],
+  "revenue_growth_prior_base_assets_pct": [
+   "revenue_ytd_same_doc_prior_year",
+   "revenue_growth_prior_base_assets_pct"
+  ],
+  "revenue_growth_small_base": [
+   "revenue_ytd_same_doc_prior_year",
+   "revenue_growth_small_base"
+  ],
+  "revenue_current_zero": [
+   "revenue_current_zero"
+  ],
+  "revenue_growth_correction": [
+   "revenue_growth_correction"
+  ],
+  "same_statement_as_previous_date": [
+   "same_statement_as_previous_date"
+  ],
+  "revenue_growth_start_reviewed": [
+   "revenue_growth_start_reviewed"
+  ],
+  "value_corrections": [
+   "cfo_ttm",
+   "cfo_assets_ttm",
+   "asset_turnover_ttm"
+  ],
+  "return_suspension_3m": [
+   "return_suspension_3m"
+  ],
+  "escopo_equivalente_b3": [
+   "asset_turnover_ttm",
+   "assets",
+   "assets_average",
+   "assets_prior_year_at_current_cutoff",
+   "beta_capm",
+   "cash",
+   "cfo_assets_ttm",
+   "equity_controlling",
+   "equity_total",
+   "financial_debt_identified",
+   "market_value",
+   "mom_12_1",
+   "net_income_total_ttm",
+   "revenue_ytd_same_doc",
+   "revenue_ytd_same_doc_prior_year",
+   "revenue_ytd_yoy_same_doc",
+   "roa_ttm"
+  ],
+  "entry_roll_sessions": [
+   "entry_roll_sessions_3m"
+  ],
+  "exit_roll_sessions": [
+   "exit_roll_sessions_3m"
+  ],
+  "maturity_via_predecessor": [
+   "maturity_via_predecessor"
+  ],
+  "formation_known_date": [
+   "formation_known_date"
+  ],
+  "preco_abaixo_1": [
+   "preco_abaixo_1"
+  ],
+  "volume_baixo": [
+   "volume_baixo"
+  ],
+  "patrimonio_negativo": [
+   "patrimonio_negativo"
+  ],
+  "salto_ativo": [
+   "salto_ativo"
+  ],
+  "entrega_atrasada": [
+   "entrega_atrasada"
+  ],
+  "receita_negativa": [
+   "receita_negativa"
+  ],
+  "primeira_versao_ausente": [
+   "primeira_versao_ausente"
+  ],
+  "setor_fca_na_data": [
+   "setor_fca_na_data"
+  ],
+  "macrossetor_fca_na_data": [
+   "macrossetor_fca_na_data"
+  ],
+  "provento_repetido_estado": [
+   "provento_repetido_estado"
+  ]
+ },
+ "causes": [
+  {
+   "name": "marcas_vivas",
+   "source": {
+    "kind": "diff",
+    "a": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\didatico_v17_20261030\\marcas_v17.csv",
+    "b": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\base_viva_bloco8_20261126\\marcas.csv",
+    "key": [
+     "company_id",
+     "formation_date"
+    ]
+   },
+   "max_relative_change": 1.0,
+   "exceptions": []
+  },
+  {
+   "name": "escopo_b3_vivo",
+   "source": {
+    "kind": "diff",
+    "a": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\didatico_v17_20261030\\equivalencia_escopo_b3.csv",
+    "b": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\base_viva_bloco8_20261126\\equivalencia_escopo_b3.csv",
+    "key": [
+     "company_id",
+     "reference_date"
+    ],
+    "column_field": "variable"
+   },
+   "max_relative_change": 1.0,
+   "exceptions": []
+  },
+  {
+   "name": "crescimento_documentos",
+   "source": {
+    "kind": "keys",
+    "path": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\bloco8_20261126\\base\\trava\\causas\\crescimento_documentos.csv",
+    "key": [
+     "company_id",
+     "formation_date"
+    ],
+    "columns": [
+     "revenue_ytd_yoy_same_doc",
+     "revenue_growth_document",
+     "revenue_growth_months",
+     "revenue_growth_comparative_months",
+     "revenue_growth_expected_months",
+     "revenue_growth_period_irregular",
+     "revenue_growth_prior_base_assets_pct",
+     "revenue_growth_small_base",
+     "revenue_current_zero",
+     "revenue_growth_correction",
+     "same_statement_as_previous_date"
+    ]
+   },
+   "max_relative_change": 2.0,
+   "exceptions": []
+  }
+ ],
+ "row_causes": [],
+ "winsorization": {
+  "suffixes": {
+   "_winsor": "limites_winsorizacao.parquet",
+   "_winsor_w25": "limites_winsorizacao_w25.parquet"
+  },
+  "date_column": "signal_date",
+  "source_date_column": "formation_date",
+  "max_relative_change": 0.1,
+  "exceptions": []
+ },
+ "history": {
+  "group": "company_id",
+  "columns": {
+   "company_rows_main": {
+    "count": "rows"
+   },
+   "company_rows_common": {
+    "count": "rows",
+    "where": "complete_ampliado"
+   },
+   "prior_eligible_formations": {
+    "count": "prior_dates",
+    "table": "estado_empresa_data.parquet",
+    "date": "formation_date",
+    "where": "formation_eligible",
+    "predecessors": [
+     {
+      "company_id": "BR_CVM_023264",
+      "predecessor": "BR_CVM_018112"
+     },
+     {
+      "company_id": "BR_CVM_023574",
+      "predecessor": "BR_CVM_022438"
+     },
+     {
+      "company_id": "BR_CVM_018970",
+      "predecessor": "BR_CVM_018350"
+     },
+     {
+      "company_id": "BR_CVM_017450",
+      "predecessor": "BR_CVM_023450"
+     },
+     {
+      "company_id": "BR_CVM_024929",
+      "predecessor": "BR_CVM_017639"
+     },
+     {
+      "company_id": "BR_CVM_025640",
+      "predecessor": "BR_CVM_018970"
+     },
+     {
+      "company_id": "BR_CVM_026441",
+      "predecessor": "BR_CVM_023426"
+     },
+     {
+      "company_id": "BR_CVM_026620",
+      "predecessor": "BR_CVM_002577"
+     },
+     {
+      "company_id": "BR_CVM_024252",
+      "predecessor": "BR_CVM_023140"
+     },
+     {
+      "company_id": "BR_CVM_027693",
+      "predecessor": "BR_CVM_026085"
+     }
+    ]
+   }
+  }
+ },
+ "dictionary": {
+  "file": "dicionario.parquet",
+  "altered": [],
+  "added": [
+   "capitalizacao_viva_corrigida",
+   "curadoria_pendente"
+  ],
+  "removed": []
+ },
+ "scenarios": {
+  "file": "sensibilidade.parquet",
+  "key": "scenario",
+  "tolerance": {
+   "observations": 15,
+   "companies": 2
+  },
+  "exceptions": {},
+  "added": [
+   "sem_curadoria_pendente"
+  ],
+  "removed": []
+ }
+}

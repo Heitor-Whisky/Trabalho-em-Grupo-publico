@@ -1,0 +1,82 @@
+{
+ "lineage": {
+  "igual": true,
+  "linhas": 288435,
+  "linhas_v17": 288435,
+  "variaveis": [
+   "asset_turnover_ttm",
+   "assets",
+   "assets_average",
+   "assets_prior_year_at_current_cutoff",
+   "cash",
+   "cfo_assets_ttm",
+   "equity_controlling",
+   "equity_total",
+   "financial_debt_identified",
+   "net_income_total_ttm",
+   "revenue_ttm_yoy",
+   "revenue_ytd_same_doc",
+   "revenue_ytd_same_doc_prior_year",
+   "revenue_ytd_yoy_same_doc",
+   "roa_ttm"
+  ]
+ },
+ "known_revisions": {
+  "igual": true,
+  "linhas": 1673,
+  "linhas_v17": 1673
+ },
+ "scope_equivalence": {
+  "igual": true,
+  "linhas": 576,
+  "linhas_v17": 576
+ },
+ "scope_equivalence_teste": {
+  "igual": true,
+  "linhas": 503,
+  "linhas_v17": 503
+ },
+ "ttm_conflicts_v16_2": {
+  "igual": true,
+  "celulas": 1503,
+  "esperadas": 1503
+ },
+ "row_flags": {
+  "igual": true,
+  "linhas": 18629,
+  "linhas_v17": 18629,
+  "chaves_curadas_sem_linha": {
+   "tabela_v12_4_sem_linha": 0,
+   "unit_sem_linha": 120,
+   "capitalizacao_direitos_economicos_v15_sem_linha": 0,
+   "capitalizacao_quantidade_documental_v15_sem_linha": 0,
+   "capitalizacao_v15_3_sem_linha": 88,
+   "cfo_ponte_substituida_sem_linha": 0,
+   "cfo_ponte_na_sem_linha": 0,
+   "capitalizacao_v17_corrigida_sem_linha": 0
+  },
+  "sucessores": [
+   "BR_CVM_024252",
+   "BR_CVM_024929",
+   "BR_CVM_025640",
+   "BR_CVM_026441",
+   "BR_CVM_026620"
+  ]
+ },
+ "entradas": {
+  "examples/prepare_didactic_panel_v17.json": "854183010d1db338606f30fa231b376a9b69068004f0d147e268167a0bdd5150",
+  "data/audits/formacao_v17_20261030/resultado/painel_formacao.parquet": "698f80702f5c0f088c739f3f31da50e3d9b5ba3a6292d6b544fa8e0869d0d65c",
+  "data/audits/v16_20261028/documents_v16.parquet": "b6e8c6b9f0afa6e4e1ebc8a48118d94e3428604ccf2b1fb23cb69399b16db0db",
+  "data/audits/v17_20261030/basic_candidate_accounts_v17.parquet": "62a0261ba33a7de54766ac869eeaeb80e4d025fbaead886447d194a9aae29b83",
+  "data/audits/v17_20261030/legacy_candidate_accounts_v17.parquet": "3b0245b3d0f80ebcb82a4ff222c361cf057a6a3372ad6a7ea8490eedc698d6b7",
+  "data/audits/v17_20261030/current_candidate_accounts_v17.parquet": "1111403356c2c6d8e04ec1809e013ef0a69cb31092c4b893bf7e085804233fa0",
+  "data/audits/didatico_v12_4_20261018/marcas_v12_4.csv": "6a943ed487931bf6974b021392e63620a315152e06f56b3114d0f76bf9254958",
+  "data/research/ff3_capitalizacao_v12_4_20261018/correcoes_capitalizacao_v12_4.csv": "aa7c32185671fcb0f553bd05e62cc604bda40190cf1826941ef13b4827467041",
+  "data/research/ff3_capitalizacao_v15_20261024/correcoes_capitalizacao_v15.csv": "3211c40e66289cc9633753805247e97a5955abf86029069fb164d93a5ef0323a",
+  "data/research/ff3_capitalizacao_v15_3_20261027/correcoes_capitalizacao_v15_3.csv": "b5db3aa7edfe80fc9c7c7a3f3ea3450b74599b7e5b2a13179430ab2f6d3f520c",
+  "data/research/ff3_capitalizacao_v17_20261030/correcoes_capitalizacao_v17.csv": "57edfc2a226b5ca53b285a86a2a5a9faff699e594d27493bbdf0344fbdb39fee",
+  "data/audits/didatico_v17_20261030/niveis_fco_v17.csv": "dd8e63e182839f87286012f56f4ee130f2cef579044dd99ea19e25fd675186bc",
+  "data/audits/formacao_v17_20261030/sucessoes_liquidez_v17.csv": "fb3c1d53edcf2890d8a0d05c32dd1844f2e611d5824b7885a3b9f5906d61436b"
+ },
+ "aprovado": true
+}

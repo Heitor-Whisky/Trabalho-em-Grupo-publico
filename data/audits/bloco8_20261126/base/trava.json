@@ -1,0 +1,185 @@
+{
+ "1": {
+  "rotulos": {
+   "a": "v17",
+   "b": "rodada_1"
+  },
+  "tudo_ok": true,
+  "checagens": {
+   "esquema": "ok",
+   "linhas": "ok",
+   "celulas": "ok",
+   "recalculo_winsor": "ok",
+   "limites": "ok",
+   "recalculo_historico": "ok",
+   "dicionario": "ok",
+   "cenarios": "ok"
+  },
+  "linhas": {
+   "novas": 6,
+   "retiradas": 3,
+   "sem_causa": 0
+  },
+  "celulas_por_causa": {
+   "brisanet": 76,
+   "historico_recalculado": 20,
+   "limites_recalculados": 1897,
+   "proveniencia": 9440
+  },
+  "fora_das_causas": [],
+  "causas_sem_celula": [
+   "linhagem_viva",
+   "painel_bloco7_1",
+   "ruido_regressao"
+  ],
+  "celulas_da_formacao_por_classe": {
+   "brisanet": 349,
+   "painel_bloco7_1": 1819,
+   "proveniencia": 11124,
+   "ruido_regressao": 51832
+  },
+  "outra": []
+ },
+ "2": {
+  "rotulos": {
+   "a": "rodada_1",
+   "b": "rodada_2"
+  },
+  "tudo_ok": true,
+  "checagens": {
+   "esquema": "ok",
+   "linhas": "ok",
+   "celulas": "ok",
+   "recalculo_winsor": "ok",
+   "limites": "ok",
+   "recalculo_historico": "ok",
+   "dicionario": "ok",
+   "cenarios": "ok"
+  },
+  "linhas": {
+   "novas": 0,
+   "retiradas": 0,
+   "sem_causa": 0
+  },
+  "celulas_por_causa": {
+   "crescimento_documentos": 60,
+   "historico_recalculado": 12,
+   "limites_recalculados": 111,
+   "marcas_vivas": 6
+  },
+  "fora_das_causas": [],
+  "causas_sem_celula": [
+   "escopo_b3_vivo"
+  ],
+  "linhas_crescimento_documentos": [
+   [
+    "BR_CVM_027693",
+    "2024-09-30"
+   ],
+   [
+    "BR_CVM_027693",
+    "2024-12-31"
+   ],
+   [
+    "BR_CVM_027693",
+    "2025-03-31"
+   ],
+   [
+    "BR_CVM_027693",
+    "2025-06-30"
+   ],
+   [
+    "BR_CVM_027693",
+    "2025-09-30"
+   ],
+   [
+    "BR_CVM_027693",
+    "2025-12-31"
+   ],
+   [
+    "BR_CVM_027693",
+    "2026-03-31"
+   ],
+   [
+    "BR_CVM_027693",
+    "2026-06-30"
+   ],
+   [
+    "BR_CVM_027693",
+    "2026-09-30"
+   ]
+  ]
+ },
+ "3": {
+  "rotulos": {
+   "a": "rodada_2",
+   "b": "rodada_3"
+  },
+  "tudo_ok": true,
+  "checagens": {
+   "esquema": "ok",
+   "linhas": "ok",
+   "celulas": "ok",
+   "recalculo_winsor": "ok",
+   "limites": "ok",
+   "recalculo_historico": "ok",
+   "dicionario": "ok",
+   "cenarios": "ok"
+  },
+  "linhas": {
+   "novas": 0,
+   "retiradas": 0,
+   "sem_causa": 0
+  },
+  "celulas_por_causa": {
+   "formacao_emendada": 17998
+  },
+  "fora_das_causas": [],
+  "causas_sem_celula": [],
+  "celulas_da_formacao_por_coluna": {
+   "painel_formacao.parquet:alt_entry_adjusted_3m": 1,
+   "painel_formacao.parquet:alt_entry_traded_3m": 2,
+   "painel_formacao.parquet:benchmark_entry_adjusted_3m": 2,
+   "painel_formacao.parquet:entry_3m": 2,
+   "painel_formacao.parquet:entry_adjusted_3m": 1,
+   "painel_formacao.parquet:entry_close_3m": 1,
+   "painel_formacao.parquet:entry_roll_sessions_3m": 2,
+   "painel_formacao.parquet:entry_traded_3m": 2,
+   "painel_formacao.parquet:occurrence_end": 12833,
+   "painel_formacao.parquet:yahoo_last_bar": 13232,
+   "retornos_formacao.parquet:benchmark_entry_adjusted": 2,
+   "retornos_formacao.parquet:entry": 2,
+   "retornos_formacao.parquet:entry_adjusted": 1,
+   "retornos_formacao.parquet:entry_chart_sha256": 2563,
+   "retornos_formacao.parquet:entry_close": 1,
+   "retornos_formacao.parquet:entry_roll_sessions": 2,
+   "retornos_formacao.parquet:entry_snapshot": 2563,
+   "retornos_formacao.parquet:entry_traded": 2,
+   "retornos_formacao.parquet:exit_chart_sha256": 2563,
+   "retornos_formacao.parquet:exit_snapshot": 2563
+  }
+ },
+ "linhas_30_09_2026": {
+  "linhas": 299,
+  "horizon_state": {
+   "horizon_not_matured": 299
+  },
+  "primary_exclusion": {
+   "fora_do_periodo_confiavel_da_companhia": 1,
+   "instrument_or_return_unavailable": 224,
+   "liquidity_below_threshold": 44,
+   "no_listed_candidate": 30
+  },
+  "com_sinal": {
+   "roa_pct": 298,
+   "equity_assets_pct": 298,
+   "ln_assets": 298,
+   "ln_me": 266,
+   "bm": 234,
+   "mom_pct": 217,
+   "beta_capm": 219
+  },
+  "na_base_principal": 0
+ },
+ "tudo_ok": true
+}

@@ -1,0 +1,10 @@
+company_id,formation_date,direcao,causa,situacao,rotulo_a,rotulo_b,execucao
+BR_CVM_027693,2025-03-31,nova,brisanet_nova,com_causa,v17,rodada_1,20261126T213419_a41b2eca
+BR_CVM_027693,2025-06-30,nova,brisanet_nova,com_causa,v17,rodada_1,20261126T213419_a41b2eca
+BR_CVM_027693,2025-09-30,nova,brisanet_nova,com_causa,v17,rodada_1,20261126T213419_a41b2eca
+BR_CVM_027693,2025-12-31,nova,brisanet_nova,com_causa,v17,rodada_1,20261126T213419_a41b2eca
+BR_CVM_027693,2026-03-31,nova,brisanet_nova,com_causa,v17,rodada_1,20261126T213419_a41b2eca
+BR_CVM_027693,2026-06-30,nova,brisanet_nova,com_causa,v17,rodada_1,20261126T213419_a41b2eca
+BR_CVM_026085,2024-09-30,retirada,brisanet_retirada,com_causa,v17,rodada_1,20261126T213419_a41b2eca
+BR_CVM_026085,2024-12-31,retirada,brisanet_retirada,com_causa,v17,rodada_1,20261126T213419_a41b2eca
+BR_CVM_026085,2025-03-31,retirada,brisanet_retirada,com_causa,v17,rodada_1,20261126T213419_a41b2eca

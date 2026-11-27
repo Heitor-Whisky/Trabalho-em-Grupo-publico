@@ -1,0 +1,126 @@
+{
+ "trilha_igual_a_publicada": {
+  "celulas": 3106383
+ },
+ "chaves_curadas_sem_linha": {
+  "tabela_v12_4_sem_linha": [],
+  "unit_sem_linha": [],
+  "capitalizacao_direitos_economicos_v15_sem_linha": [],
+  "capitalizacao_quantidade_documental_v15_sem_linha": [],
+  "capitalizacao_v15_3_sem_linha": [
+   [
+    "BR_CVM_009083",
+    "2010-09"
+   ],
+   [
+    "BR_CVM_009083",
+    "2010-12"
+   ],
+   [
+    "BR_CVM_009083",
+    "2011-03"
+   ]
+  ],
+  "cfo_ponte_substituida_sem_linha": [],
+  "cfo_ponte_na_sem_linha": [],
+  "capitalizacao_v17_corrigida_sem_linha": [],
+  "sucessores": [
+   "BR_CVM_024252",
+   "BR_CVM_024929",
+   "BR_CVM_025640",
+   "BR_CVM_026441",
+   "BR_CVM_026620",
+   "BR_CVM_027693"
+  ],
+  "capitalizacao_viva_sem_linha": []
+ },
+ "marcas_verdadeiras": {
+  "individual_presumido": 2794,
+  "individual_documentado": 10,
+  "ttm_trimestres_aceitos": 729,
+  "continuidade_sem_ponte": 14093,
+  "janela_apos_cancelamento_registro": 3,
+  "v12_escopo_operando": 34,
+  "v12_mills": 1,
+  "v12_controladores": 1322,
+  "v12_tolerancia": 470,
+  "v12_rota_fiscal": 224,
+  "v12_escala": 85,
+  "v12_cemig": 1,
+  "v12_camil": 4,
+  "v12_datacao_e2": 26,
+  "ir_diferido_revertido": 8,
+  "ponta_sem_negocio_cotahist": 82,
+  "direito_no_preco_minimo_ate_1pp": 13,
+  "transicao_ifrs16": 1115,
+  "sinal_mercado_ajustado": 2838,
+  "capitalizacao_pos_documento": 5,
+  "capitalizacao_direitos_economicos": 95,
+  "capitalizacao_corrigida": 51,
+  "capitalizacao_restrita": 14,
+  "evento_societario_sem_alerta": 2,
+  "preco_bruto_abaixo_1": 527,
+  "liquidez_flexivel": 649,
+  "historico_menor_que_um_ano": 268,
+  "ativo_anterior_individual": 155,
+  "contexto_restrito_superado": 19,
+  "capitalizacao_unit": 59,
+  "capitalizacao_unit_alupar": 9,
+  "capitalizacao_quantidade_documental": 2,
+  "revisao_conhecida_nao_usada": 536,
+  "formacao_2011": 923,
+  "cfo_ponte_substituida": 32,
+  "cfo_ponte_na": 12,
+  "ttm_rotas_divergentes": 917,
+  "capitalizacao_v17_corrigida": 77,
+  "sucessao_v17": 92,
+  "capitalizacao_viva_corrigida": 3,
+  "curadoria_pendente": 307
+ },
+ "curadoria_pendente_por_data": {
+  "2024-09-30": 1,
+  "2024-12-31": 1,
+  "2025-03-31": 1,
+  "2025-06-30": 1,
+  "2025-09-30": 1,
+  "2025-12-31": 1,
+  "2026-03-31": 1,
+  "2026-06-30": 1,
+  "2026-09-30": 299
+ },
+ "curadoria_pendente_antes_de_30_09": [
+  [
+   "BR_CVM_027693",
+   "2024-09-30"
+  ],
+  [
+   "BR_CVM_027693",
+   "2024-12-31"
+  ],
+  [
+   "BR_CVM_027693",
+   "2025-03-31"
+  ],
+  [
+   "BR_CVM_027693",
+   "2025-06-30"
+  ],
+  [
+   "BR_CVM_027693",
+   "2025-09-30"
+  ],
+  [
+   "BR_CVM_027693",
+   "2025-12-31"
+  ],
+  [
+   "BR_CVM_027693",
+   "2026-03-31"
+  ],
+  [
+   "BR_CVM_027693",
+   "2026-06-30"
+  ]
+ ],
+ "celulas_ttm_divergentes": 1526
+}

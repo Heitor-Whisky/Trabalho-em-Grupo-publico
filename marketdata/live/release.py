@@ -23,6 +23,9 @@ of the same inputs gives calculation_json back.
 The reading's market files (instruments, ticker windows, symbol dates, successions) come from the previous release: a new accounting release never brings back older symbols. A new market
 goes in with ``with_market`` (python -m marketdata atualizar mercado <rotulo> --mercado <pasta>): the previous release's files byte for byte, its panel included, and the market folder's files
 (marketdata/live/symbols.py), checked by the same reading and catalog checks.
+A live research base goes in with ``with_base`` (python -m marketdata atualizar base <rotulo> --base <pasta>): the previous release's files byte for byte, and the base's audited rows as
+``formation_rows`` (the rows multiples reads). The base belongs to the panel and the market it was prepared on, so a release with a new panel (publish) or a new market (with_market) does
+not inherit it.
 """
 import json
 import shutil
@@ -281,6 +284,7 @@ def _write_release_file(folder: Path, receipt: dict, absolute: bool) -> None:
     """release.json: the files of the release for the reader. In staging the paths are absolute; in data/live they are relative to the project, as in the catalog."""
     files = {key: str(folder / name) if absolute else (LIVE / receipt["nome"] / name).as_posix() for key, name in receipt["arquivos"].items()}
     files |= receipt["mercado"]
+    files |= (receipt.get("base") or {}).get("arquivos", {})
     (folder / RELEASE_FILE).write_text(json.dumps({**receipt, "files": files}, ensure_ascii=False, indent=1), encoding="utf8")
 
 
@@ -314,25 +318,21 @@ def publish(label: str, after: str = "latest", root: Optional[Path] = None, only
     return _check_and_register(label, receipt, update.Run(label, root).work / "publicacao" / "release", root, only_build)
 
 
-def build_with_market(label: str, market: Path, after: str = "latest", root: Optional[Path] = None) -> dict:
-    """A release with the previous live release's files byte for byte, its panel included, and the market files of ``market`` (a folder with mercado.json), in the staging folder.
-    Every file of the previous release is checked against the sha256 its release.json recorded, before and after the copy; the receipt keeps its run, cutoff and companies, which the next
-    accounting release reads, and says which release the panel came from. The copied files are not edited: a sentence of the guide (orientacoes.json) about the market is corrected in
-    release.json."""
-    root = Path(root or project_root())
+def _copy_previous(label: str, after: str, root: Path, what: str) -> tuple:
+    """(release name, its receipt, staging folder): the previous live release's files byte for byte in the staging folder, each checked against the sha256 its release.json
+    recorded, before and after the copy."""
     if label in RESERVED or label in ANCHORS:
         raise PublishError(f"rótulo reservado: {label}")
     if (root / LIVE / label).exists():
         raise PublishError(f"o release {label} já existe em {LIVE / label}")
     release = open_release(after, root)
     if release.name in ANCHORS:
-        raise PublishError("o mercado novo vai sobre um release vivo: a v17 não é copiada")
+        raise PublishError(f"{what} vai sobre um release vivo: a v17 não é copiada")
     source = root / LIVE / release.name
     previous = json.loads((source / RELEASE_FILE).read_text("utf8"))
     recorded = previous.get("sha256")
     if not recorded:
         raise PublishError(f"{release.name} sem o sha256 dos arquivos no release.json")
-    files = read_market(root, market)
     work = update.Run(label, root).work / "publicacao"
     if work.exists():
         shutil.rmtree(work)
@@ -348,14 +348,58 @@ def build_with_market(label: str, market: Path, after: str = "latest", root: Opt
         shutil.copy2(source / name, target)
         if compute_file_sha256(target) != digest:
             raise PublishError(f"a cópia de {name} difere do original")
+    return release.name, previous, staging
+
+
+def build_with_market(label: str, market: Path, after: str = "latest", root: Optional[Path] = None) -> dict:
+    """A release with the previous live release's files byte for byte, its panel included, and the market files of ``market`` (a folder with mercado.json), in the staging folder.
+    The receipt keeps the previous release's run, cutoff and companies, which the next accounting release reads, and says which release the panel came from; it drops the previous
+    base, which belongs to the old market. The copied files are not edited: a sentence of the guide (orientacoes.json) about the market is corrected in release.json."""
+    root = Path(root or project_root())
+    files = read_market(root, market)
+    name, previous, staging = _copy_previous(label, after, root, "o mercado novo")
     market_folder = Path(market) if Path(market).is_absolute() else root / market
-    receipt = {key: value for key, value in previous.items() if key not in ("files", "sha256", "conferencias")}
-    receipt |= {"nome": label, "anterior": release.name, "criado_em": datetime.now(timezone.utc).isoformat(timespec="seconds"), "painel_de": previous.get("painel_de", release.name),
+    receipt = {key: value for key, value in previous.items() if key not in ("files", "sha256", "conferencias", "base")}
+    receipt |= {"nome": label, "anterior": name, "criado_em": datetime.now(timezone.utc).isoformat(timespec="seconds"), "painel_de": previous.get("painel_de", name),
                 "mercado": files, "mercado_de": market_folder.resolve().relative_to(root.resolve()).as_posix(),
                 "orientacao_do_mercado": (f"Os símbolos da leitura (instrumentos, janelas de ticker e datas dos símbolos) vêm de {market_folder.name}, não da v17; a frase do guia sobre o "
                                           "mercado, copiada do release anterior, vale só para os preços e as sucessões da formação.")}
     _write_release_file(staging, receipt, absolute=True)
     return receipt
+
+
+BASE_FILES = {"formation_rows": "observacoes_auditadas.parquet"}
+BASE_CHECKED = ("base_principal.parquet", "observacoes_auditadas.parquet", "config_used.json")
+
+
+def build_with_base(label: str, base: Path, after: str = "latest", root: Optional[Path] = None) -> dict:
+    """A release with the previous live release's files byte for byte, market included, and the audited rows of the live base in ``base`` (a project folder written by
+    prepare-estimation) as formation_rows, in the staging folder. The base must have been prepared on the previous release's panel: its configuration names that panel's file or a
+    formation built on it is the caller's proof (data/audits/bloco8_20261126/base/trava.py); here the receipt records the base folder and the sha256 of its main files, checked again
+    when the release is opened by the checks."""
+    root = Path(root or project_root())
+    folder = Path(base) if Path(base).is_absolute() else root / base
+    try:
+        relative = folder.resolve().relative_to(root.resolve()).as_posix()
+    except ValueError:
+        raise PublishError(f"a base tem de estar dentro do projeto: {folder}") from None
+    missing = [n for n in BASE_CHECKED if not (folder / n).exists()]
+    if missing:
+        raise PublishError(f"base sem {missing}: {folder}")
+    name, previous, staging = _copy_previous(label, after, root, "a base viva")
+    receipt = {key: value for key, value in previous.items() if key not in ("files", "sha256", "conferencias")}
+    receipt |= {"nome": label, "anterior": name, "criado_em": datetime.now(timezone.utc).isoformat(timespec="seconds"), "painel_de": previous.get("painel_de", name),
+                "base": {"pasta": relative, "arquivos": {key: f"{relative}/{file}" for key, file in BASE_FILES.items()},
+                         "sha256": {n: compute_file_sha256(folder / n) for n in BASE_CHECKED}}}
+    _write_release_file(staging, receipt, absolute=True)
+    return receipt
+
+
+def with_base(label: str, base: Path, after: str = "latest", root: Optional[Path] = None, only_build: bool = False) -> dict:
+    """build_with_base, check, copy to data/live and register, as publish does."""
+    root = Path(root or project_root())
+    receipt = build_with_base(label, base, after, root)
+    return _check_and_register(label, receipt, update.Run(label, root).work / "publicacao" / "release", root, only_build)
 
 
 def with_market(label: str, market: Path, after: str = "latest", root: Optional[Path] = None, only_build: bool = False) -> dict:

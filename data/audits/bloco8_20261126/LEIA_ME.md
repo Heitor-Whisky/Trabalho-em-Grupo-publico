@@ -393,3 +393,106 @@ Fora disso, RIAA3 e SAUD3 trocaram de código antes do corte. Só a série de re
 O momentum de −99,4% do SEQL3 em 30/09 foi conferido: é a queda real da Sequoia, de 11,10 (ajustado pelo grupamento de dezembro de 2025) a 0,07.
 
 **Staging:** `C:/motor_execucoes/bloco8_formacao` (primeira rodada, A, B e C) e `C:/motor_execucoes/bloco8_formacao_2` (rodadas finais). Só são apagados com autorização.
+
+## 8.6 Base viva (26/11/2026)
+
+### Camadas da trilha generalizadas
+
+`marketdata/live/base.py` traz para funções as camadas da v17 que dependem da trilha contábil. Na v17 elas eram scripts que carregavam os das versões anteriores e trocavam constantes, de `didatico_v17_20261030` até `didatico_v14_20261019`:
+- **Linhagem** (`lineage`): as linhas da trilha das variáveis que as regressoras da configuração leem (`lineage_variables`).
+- **Revisões conhecidas** (`known_revisions`): a regra da v15.2.
+- **Rotas de TTM divergentes** (`ttm_conflicts`): o predicado da revisão geral da v16.2.
+- **Regra B3** (`scope_equivalence`): o teste da v15.
+- **Marcas por linha** (`row_flags`):
+  - as regras são refeitas em toda linha da formação;
+  - as tabelas curadas (a fixa da v12.4, os logs de capitalização e os níveis do FCO) marcam só as chaves que listam;
+  - as contagens fixas da v17 (513 alertas, 39, 77 e 1.503 células) viram relatório: cada chave curada sem linha é listada, nunca descartada em silêncio.
+
+**Controle ([base/controle_camadas.py](base/controle_camadas.py), [controle_camadas.json](base/controle_camadas.json)).** Sobre as entradas da v17, cada função dá a saída da v17 byte a byte:
+- metadados: 288.435 linhas;
+- revisões conhecidas: 1.673;
+- catálogo B3: 576 linhas, e o teste, 503;
+- as 1.503 células de TTM da trilha v16.2;
+- `marcas_v17.csv`: 18.629 linhas × 41 colunas.
+
+**Os sucessores** da marca `sucessao_v17` são as companhias com antecessora de outro emissor nas sucessões de liquidez da formação, que eram exatamente as cinco da v17. Com as sucessões da formação viva, a 027693 entra pela mesma regra.
+
+### Camadas vivas
+
+[data/research/base_viva_bloco8_20261126/montar.py](../../research/base_viva_bloco8_20261126/montar.py) roda as mesmas funções sobre a trilha do `bloco8_1`, os documentos do release, a formação viva B e as sucessões da formação viva.
+
+**Trilha:** a linhagem lê o arquivo publicado do release. As rotas de TTM e a regra B3 precisam do `calculation_json`, que o release não publica, e por isso leem a trilha completa da rodada (`C:/motor_execucoes/vivo_bloco7_1`). As duas são iguais nas 3.106.383 células das colunas comuns, conferidas pelo script. **A pasta `vivo_bloco7_1` não pode ser apagada enquanto a base viva for refeita a partir dela.**
+
+**Marcas novas:**
+- `capitalizacao_viva_corrigida`: o log da curadoria viva da capitalização, com Schulz e Tenda em 2026-09 e a 027693 em 2024-12;
+- `curadoria_pendente`: as chaves que as camadas curadas da v17 não examinaram, ou seja, ausentes da formação v17. São 307 linhas: as 299 de 30/09/2026 e as 8 da 027693.
+
+**Configuração ([base/configurar.py](base/configurar.py)):** a da v17, com:
+- a regra D1 da Brisanet na base: `maturity_predecessors` com 027693 ← 026085, e o cenário `sem_sucessao_v17` com os 6 sucessores;
+- o cenário novo `sem_curadoria_pendente`;
+- o universo e a referência de `round20`.
+
+### Três rodadas e a trava
+
+Cada rodada isola uma classe de causa, como na formação. Cada uma leva cerca de 2 min 40 s.
+
+| Rodada | O que muda | Amostra principal |
+|---|---|---|
+| 1 | formação A (mercado da v17) e linhagem viva | 11.771 obs., 353 companhias |
+| 2 | mais documentos, marcas e regra B3 vivos, e a regra D1 na configuração | igual |
+| 3 | formação B (mercado emendado) e datas do corte (`market_coverage_end` 2026-11-25) | igual |
+
+A v17 tem 11.768 observações e 352 companhias. **A linhagem entra já na rodada 1:** a preparação recusa um valor do painel sem linhagem igual, e a da v17 não tem a 027693 (`Panel/metadata mismatch: roa_ttm`, 7 linhas).
+
+**[base/trava.py](base/trava.py)** roda a trava-mestra em três passos. Todos passam em esquema, linhas, células, recálculo da winsorização, limites, histórico, dicionário e cenários ([trava.json](base/trava.json)).
+
+**1. v17 → rodada 1:**
+- **Linhas:** entram 6 linhas da 027693 (2025-03 a 2026-06) e saem 3 da 026085 (2024-09, 2024-12 e 2025-03), todas da Brisanet.
+- **Células:** 76 da Brisanet, 9.440 de proveniência (caminho e sha do arquivo de cada ponta), 1.897 limites recalculados e 20 de histórico.
+- **Causas lidas da formação:** a diferença da formação A para a v17, que a 8.5 aprovou, no painel e nos retornos até 30/06, em quatro classes: Brisanet, painel do Bloco 7, proveniência e ruído de regressão.
+  - O ruído é a formação não reprodutível bit a bit, desde a v16, fase 2: 8.695 células de `ret_ff3_3m` nos últimos dígitos, nenhuma além da tolerância na base.
+- **Nenhum valor contábil da base muda:** a causa do painel do Bloco 7 não alcança nenhuma célula.
+- **Exceção nominal de limite:** o limite inferior do `beta_capm` em 31/12/2025 vai de 0,0137 a 0,0158. A data ganha a linha da 027693, 226 → 227 betas, e o quantil de 1% anda numa cauda esparsa perto de zero.
+
+**2. rodada 1 → 2:** nenhuma linha muda.
+- **Crescimento da receita:** 60 células nas 9 linhas da 027693, cujo período de crescimento só se calcula com os documentos do release vivo. A função da preparação roda com os dois arquivos de documentos.
+- **Marcas:** 6 células.
+- **Recálculos:** 111 limites e 12 de histórico.
+- **Colunas e cenário:** as duas colunas novas e o cenário novo foram declarados. A regra B3 viva não muda nenhuma célula.
+
+**3. rodada 2 → 3:** só a diferença da formação B para a A, que a 8.5 aprovou: 17.998 células de proveniência e de fim dos dados. Nenhuma linha e nenhum sinal mudam.
+
+**Linhas de 30/09/2026:** são 299, todas em `observacoes_auditadas` com `horizon_state = horizon_not_matured`, e nenhuma em `base_principal`.
+- **Com sinal:** ROA em 298, ln(ME) em 266, B/M em 234, momento em 217 e beta em 219.
+- **Exclusão principal:**
+  - 224 por `instrument_or_return_unavailable` (o retorno, que vence em 30/12);
+  - 44 por liquidez;
+  - 30 sem candidato listado;
+  - 1 fora do período confiável.
+
+### Defeito achado: o cenário de deslistagem conta janelas que ainda não venceram
+
+**Mecanismo.** `services/quality_flags.py::delisting_rows` toma a primeira janela sem retorno depois da última linha da amostra principal de cada companhia. Nela, a demonstração e o papel passam nos filtros, e o retorno falta por preço numa ponta. A regra não olha o horizonte.
+
+Na base viva, a janela de 30/09/2026 de cada companhia com instrumento cumpre tudo isso só porque o retorno ainda não venceu. Assim, `deslistagem_menos_30` e `deslistagem_menos_100` passam de 11.823 para 12.051 observações: 224 janelas de 30/09, que não são deslistagens, entram com −30% e −100% em `cenarios_linhas_adicionais`.
+
+Na v17 nenhuma janela estava sem vencer, e o cenário estava certo.
+
+**Correção proposta.** Descartar em `delisting_rows` a janela com `horizon_state = horizon_not_matured`. As candidatas vêm em ordem de data, então descartar depois da escolha equivale a descartar antes. Na v17 nada muda.
+
+O arquivo está dentro do fecho de imports da preparação. Fica para decisão do pesquisador, com o controle antes da v17. **Até lá, a trava declara os dois cenários como exceção nominal, e o release com a base não é registrado.**
+
+### Conferências da base viva
+
+- **`quality-gate --exigir`:** passa sem falha, com os mesmos alertas da v17: excursão de quantidade 12 (igual), capitalização de referência 360 divergentes (igual) e fontes de retorno 2.093 contra 2.095. O `escala_suspeita` da v17 é a checagem do painel, que aqui não roda.
+- **Kit:** `conferir_kit.py --base ... --release bloco8_1 --so-colunas` ([conferencia_kit_viva.json](base/conferencia_kit_viva.json)). A coluna refeita pelo kit é a da base (ROA até 1,8e-12, FCO/ativo até 2,8e-14, PL/ativo igual), sem linha sem par. A família oficial é a da v17 e não vale para outra amostra.
+- **Estudo de exemplo** (`examples/estudo_accruals` sobre a base viva, em `data/estudos/accruals_viva`): a mesma leitura da v17.
+  - A1: −0,0835, p_bh 0,033, "resultado"; na v17, −0,0834, p_bh 0,034.
+  - A2: −0,0567, "sensível: bh, bruta"; na v17, −0,0565.
+  - n = 11.516, contra 11.513.
+- **Release com a base:** a base foi copiada para `data/live/bases/viva_20261125` ([base/copiar.py](base/copiar.py)). O `bloco8_2` é o `bloco8_1` byte a byte mais `formation_rows` = `observacoes_auditadas` da base viva (`python -m marketdata atualizar base bloco8_2 --base data/live/bases/viva_20261125`).
+  - Montado em staging (`--so-montar`), passa nas conferências da leitura e do catálogo.
+  - Os múltiplos de 30/09/2026 dão Tenda R$ 3,31 bi, Schulz R$ 1,59 bi e BRST3 R$ 1,26 bi.
+  - **Não foi registrado:** espera a decisão sobre a deslistagem.
+
+**Staging:** `C:/motor_execucoes/bloco8_base` (rodadas 1 a 3, gate e logs) e `C:/motor_execucoes/vivo_bloco8_2` (montagem do release). Só são apagados com autorização. `vivo_bloco7_1` fica, porque é a trilha da base viva.

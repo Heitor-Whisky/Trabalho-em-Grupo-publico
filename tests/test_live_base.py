@@ -1,0 +1,163 @@
+"""The trail layers of the live base (marketdata/live/base.py) on small frames, and a live base published over the previous release (release.with_base). The reproduction of v17 by
+the same functions is data/audits/bloco8_20261126/base/controle_camadas.py."""
+import json
+from datetime import date
+
+import polars as pl
+import pytest
+
+from marketdata.fundamentals.release import ANCHOR, ANCHORS, open_release
+from marketdata.live import base, release, update
+from marketdata.live.symbols import MARKET
+from marketdata.utils.files import compute_file_sha256
+
+
+def _trail(path, rows):
+    defaults = {"value": 1.0, "result_available_from": "2020-05-01", "result_known_at_observation_cutoff": True, "accepted_series_source_scopes": ["consolidated"], "unit": "BRL",
+                "consolidated": True, "source_consolidated": True, "component_documents": ["D1"], "calculation_route": "direct", "reasons": [], "calculation_warnings": [], "calculation_json": "{}"}
+    pl.DataFrame([defaults | r for r in rows]).write_parquet(path)
+    return path
+
+
+def test_the_lineage_is_the_trail_of_the_feature_variables_in_the_v17_columns(tmp_path):
+    trail = _trail(tmp_path / "trilha.parquet", [{"company_id": "B", "reference_date": "2020-03-31", "variable": "assets"},
+                                                 {"company_id": "A", "reference_date": "2020-03-31", "variable": "assets"},
+                                                 {"company_id": "A", "reference_date": "2020-03-31", "variable": "ebit_ttm"}])
+    out = base.lineage(trail, ["assets"])
+    assert out.columns == list(base.LINEAGE_SCHEMA) and out["company_id"].to_list() == ["A", "B"] and set(out["variable"]) == {"assets"}
+    with pytest.raises(ValueError, match="sem linhagem"):
+        base.lineage(trail, ["assets", "cash"])
+    cfg = {"features": [{"name": "x", "source": "assets", "transform": "log"}], "sensitivity_scenarios": [["s", {"features": [{"name": "y", "source": "cash", "transform": "log"}]}]],
+           "market_columns": {"market_value": "market_value_date"}}
+    assert base.lineage_variables(cfg) == ["assets", "cash"]
+
+
+def test_a_cited_document_with_a_later_version_filed_by_the_formation_is_a_known_revision(tmp_path):
+    documents = tmp_path / "documentos.parquet"
+    pl.DataFrame({"document_key": ["A|ITR|2020-03-31|1|10", "A|ITR|2020-03-31|2|11", "A|ITR|2020-06-30|1|12", "A|ITR|2020-06-30|2|13"], "company_id": ["A"] * 4,
+                  "document_type": ["ITR"] * 4, "reference_date": ["2020-03-31", "2020-03-31", "2020-06-30", "2020-06-30"], "filing_version": [1, 2, 1, 2],
+                  "filing_date": ["2020-05-10", "2020-06-01", "2020-08-10", "2020-10-15"]}).write_parquet(documents)
+    formation = tmp_path / "formacao.parquet"
+    pl.DataFrame({"company_id": ["A", "A"], "formation_date": [date(2020, 6, 30), date(2020, 9, 30)], "reference_date": ["2020-03-31", "2020-06-30"]}).write_parquet(formation)
+    lineage = pl.DataFrame({"company_id": ["A", "A", "A"], "reference_date": ["2020-03-31", "2020-03-31", "2020-06-30"], "variable": ["roa_ttm", "assets_average", "roa_ttm"],
+                            "component_documents": [["A|ITR|2020-03-31|1|10"], ["A|ITR|2020-03-31|1|10", "A|ITR|2020-03-31|2|11"], ["A|ITR|2020-06-30|1|12"]]})
+    hits = base.known_revisions(formation, lineage, documents)
+    # roa of 2020-06-30 cites version 1, version 2 was filed on 2020-06-01; assets_average cites both (a check); the 2T version 2 came after the 30/09 formation
+    assert hits.select("formation_date", "variable", "documento_usado", "versao_conhecida_na_formacao").rows() == [("2020-06-30", "roa_ttm", "A|ITR|2020-03-31|1|10", "A|ITR|2020-03-31|2|11")]
+
+
+def test_the_ttm_conflict_is_an_accepted_quarters_sum_whose_comparison_found_a_conflict(tmp_path):
+    conflict = {"calculation_route": base.TTM_ROUTE, "calculation_warnings": [base.TTM_WARNING], "calculation_json": '{"x": {"comparison": "conflict"}}'}
+    trail = _trail(tmp_path / "t.parquet", [{"company_id": "A", "reference_date": "2020-03-31", "variable": "revenue_ttm", **conflict},
+                                            {"company_id": "B", "reference_date": "2020-03-31", "variable": "revenue_ttm", **conflict, "calculation_json": '{"comparison": "equal"}'},
+                                            {"company_id": "C", "reference_date": "2020-03-31", "variable": "assets", **conflict}])
+    assert base.ttm_conflicts(trail).rows() == [("A", "2020-03-31", "revenue_ttm")]
+
+
+def test_the_scope_tolerance_is_half_a_percent_or_four_units_of_the_document_scale():
+    assert base._equal(1000.0, 1004.0, "UNIDADE") and not base._equal(1000.0, 1006.0, "UNIDADE")
+    assert base._equal(1_000_000.0, 1_004_000.0, "MIL") and base._equal(1_000_000.0, 1_004_900.0, "UNIDADE") and not base._equal(1_000_000.0, 1_006_000.0, "UNIDADE")
+
+
+def _flag_sources(tmp_path, live=False):
+    write = lambda name, frame: (frame.write_csv(tmp_path / name), tmp_path / name)[1]
+    fixed = write("fixas.csv", pl.DataFrame({"company_id": ["A"], "formation_date": ["2020-06-30"], "janela_apos_cancelamento_registro": ["false"],
+                                             "capitalizacao_direitos_economicos": ["false"], "capitalizacao_corrigida": ["false"]}))
+    units = write("unit.csv", pl.DataFrame({"company_id": ["A"], "ano_mes": ["2020-06"], "tipo": ["classes_pela_unit"], "q_ON": ["1"], "q_PN": ["2"]}))
+    v15 = write("v15.csv", pl.DataFrame({"company_id": ["B"], "ano_mes": ["2020-06"], "tipo": ["quantidade_documental_fora_do_ff3"]}))
+    v153 = write("v153.csv", pl.DataFrame({"company_id": ["B"], "ano_mes": ["2020-09"], "tipo": ["escala_potencia_10"]}))
+    v17 = write("v17.csv", pl.DataFrame({"company_id": ["A"], "formation_date": ["2020-09-30"]}))
+    levels = write("niveis.csv", pl.DataFrame({"company_id": ["B"], "reference_date": ["2020-03-31"], "nivel": ["1"]}))
+    successions = write("sucessoes.csv", pl.DataFrame({"company_id": ["B", "A"], "predecessor_company_id": ["Z", ""]}))
+    extra = {}
+    if live:
+        anchor = tmp_path / "ancora.parquet"
+        pl.DataFrame({"company_id": ["A", "A", "B"], "formation_date": [date(2020, 6, 30), date(2020, 9, 30), date(2020, 6, 30)]}).write_parquet(anchor)
+        extra = {"live_capitalization": (write("viva.csv", pl.DataFrame({"company_id": ["B"], "ano_mes": ["2020-09"]})),), "anchor": anchor}
+    return base.FlagSources(fixed=fixed, units=units, capitalization_v15=v15, capitalization_v15_3=v153, capitalization_v17=v17, cfo_levels=levels, successions=successions, **extra)
+
+
+def _flag_formation(tmp_path):
+    formation = tmp_path / "formacao.parquet"
+    pl.DataFrame({"company_id": ["A", "A", "B", "B"], "formation_date": [date(2020, 6, 30), date(2020, 9, 30), date(2020, 6, 30), date(2020, 9, 30)],
+                  "reference_date": ["2020-03-31", "2020-06-30", "2020-03-31", "2020-06-30"], "occurrence_start": ["2019-01-02", "2019-01-02", "2020-01-02", "2020-01-02"],
+                  "selection_tier": ["main", "main", "fallback", "fallback"], "market_value_date": ["2020-06-30", "2020-09-30", "2020-06-30", "2020-09-30"],
+                  "beta_months_predecessor": [0, 0, 12, 0], "beta_months_previous_selection": [0, 0, 0, 0]}).write_parquet(formation)
+    trail = _trail(tmp_path / "trilha.parquet", [{"company_id": "A", "reference_date": "2020-06-30", "variable": "assets_average", "calculation_warnings": ["prior_year_balance_individual_scope"]}])
+    return formation, trail
+
+
+def test_the_marks_recompute_the_rules_on_every_row_and_the_curated_tables_only_on_their_keys(tmp_path):
+    formation, trail = _flag_formation(tmp_path)
+    revisions = pl.DataFrame({"company_id": ["B"], "formation_date": ["2020-09-30"]})
+    marks, report = base.row_flags(formation, trail, revisions, _flag_sources(tmp_path), conflicts=pl.DataFrame({"company_id": ["A"], "reference_date": ["2020-03-31"], "variable": ["ebit_ttm"]}))
+    true = {c: marks.filter(pl.col(c) == "true").select(base.FK).rows() for c in marks.columns if c not in base.FK}
+    assert true["liquidez_flexivel"] == [("B", "2020-06-30"), ("B", "2020-09-30")] and true["historico_menor_que_um_ano"] == [("B", "2020-06-30"), ("B", "2020-09-30")]
+    assert true["ativo_anterior_individual"] == [("A", "2020-09-30")]  # the warning of the statement of 2020-06-30
+    assert true["capitalizacao_unit"] == [("A", "2020-06-30")] and true["capitalizacao_unit_alupar"] == []
+    assert true["capitalizacao_quantidade_documental"] == [("B", "2020-06-30")] and true["capitalizacao_corrigida"] == [("B", "2020-09-30")]
+    assert true["revisao_conhecida_nao_usada"] == [("B", "2020-09-30")] and true["formacao_2011"] == []
+    assert true["cfo_ponte_substituida"] == [("B", "2020-06-30")] and true["ttm_rotas_divergentes"] == [("A", "2020-06-30")] and true["capitalizacao_v17_corrigida"] == [("A", "2020-09-30")]
+    assert true["sucessao_v17"] == [("B", "2020-06-30")] and report["sucessores"] == ["B"]  # a successor's row with predecessor beta months
+    assert not set(base.LIVE_MARKS) & set(marks.columns)
+    with pytest.raises(ValueError, match="fora da tabela"):
+        base.row_flags(formation, trail, pl.DataFrame({"company_id": ["C"], "formation_date": ["2020-06-30"]}), _flag_sources(tmp_path), conflicts=pl.DataFrame(
+            schema={"company_id": pl.String, "reference_date": pl.String, "variable": pl.String}))
+
+
+def test_the_live_marks_flag_the_live_capitalization_and_the_keys_the_curated_layers_never_examined(tmp_path):
+    formation, trail = _flag_formation(tmp_path)
+    marks, report = base.row_flags(formation, trail, pl.DataFrame(schema={"company_id": pl.String, "formation_date": pl.String}), _flag_sources(tmp_path, live=True),
+                                   conflicts=pl.DataFrame(schema={"company_id": pl.String, "reference_date": pl.String, "variable": pl.String}))
+    assert marks.columns[-2:] == base.LIVE_MARKS
+    assert marks.filter(pl.col("curadoria_pendente") == "true").select(base.FK).rows() == [("B", "2020-09-30")]
+    assert marks.filter(pl.col("capitalizacao_viva_corrigida") == "true").select(base.FK).rows() == [("B", "2020-09-30")]
+    assert report["capitalizacao_viva_sem_linha"] == []
+
+
+def _live_release(root, label):
+    folder = root / "data/live" / label
+    folder.mkdir(parents=True)
+    pl.DataFrame({"company_id": ["A"]}).write_parquet(folder / "painel_fundamentos.parquet")
+    files = {key: f"data/live/{label}/painel_fundamentos.parquet" for key in [*ANCHORS[ANCHOR], "gap_cells", "documents"] if key not in MARKET and key != "formation_rows"}
+    market = {key: ANCHORS[ANCHOR][key] for key in MARKET}
+    receipt = {"nome": label, "anterior": ANCHOR, "rodada": "C:/motor_execucoes/vivo_x", "arquivos": {k: "painel_fundamentos.parquet" for k in files}, "mercado": market,
+               "mercado_de": "data/research/simbolos", "sha256": {"painel_fundamentos.parquet": compute_file_sha256(folder / "painel_fundamentos.parquet")}, "files": files | market}
+    (folder / "release.json").write_text(json.dumps(receipt), encoding="utf8")
+    (root / "data/live/catalogo_live.json").write_text(json.dumps({"latest": label, "releases": {label: files | market}}), encoding="utf8")
+    return folder
+
+
+def test_a_live_base_copies_the_previous_release_and_adds_its_audited_rows_as_formation_rows(tmp_path, monkeypatch):
+    monkeypatch.setattr(update, "ENGINE_ROOT", tmp_path / "motor")
+    _live_release(tmp_path, "bloco8_1")
+    folder = tmp_path / "data/live/bases/viva_20261125"
+    folder.mkdir(parents=True)
+    with pytest.raises(release.PublishError, match="base sem"):
+        release.build_with_base("bloco8_2", folder, "latest", tmp_path)
+    for name in release.BASE_CHECKED:
+        (folder / name).write_text(name, encoding="utf8")
+    receipt = release.build_with_base("bloco8_2", folder, "latest", tmp_path)
+    staging = tmp_path / "motor/vivo_bloco8_2/publicacao/release"
+    opened = open_release(str(staging), tmp_path)
+    assert opened.files["formation_rows"] == "data/live/bases/viva_20261125/observacoes_auditadas.parquet" and opened.files["instruments"] == ANCHORS[ANCHOR]["instruments"]
+    assert receipt["anterior"] == "bloco8_1" and receipt["painel_de"] == "bloco8_1" and receipt["mercado_de"] == "data/research/simbolos"
+    assert receipt["base"]["sha256"]["base_principal.parquet"] == compute_file_sha256(folder / "base_principal.parquet")
+    outside = tmp_path.parent / "fora_do_projeto"
+    with pytest.raises(release.PublishError, match="dentro do projeto"):
+        release.build_with_base("bloco8_3", outside, "latest", tmp_path)
+
+
+def test_a_new_market_does_not_inherit_the_base_of_the_previous_release(tmp_path, monkeypatch):
+    monkeypatch.setattr(update, "ENGINE_ROOT", tmp_path / "motor")
+    folder = _live_release(tmp_path, "bloco8_2")
+    receipt = json.loads((folder / "release.json").read_text("utf8")) | {"base": {"arquivos": {"formation_rows": "data/live/bases/x/observacoes_auditadas.parquet"}}}
+    (folder / "release.json").write_text(json.dumps(receipt), encoding="utf8")
+    market = tmp_path / "data/research/simbolos_novos"
+    market.mkdir(parents=True)
+    from marketdata.live.symbols import write_market
+    for key in MARKET:
+        (market / f"{key}.csv").write_text(f"{key}\n1\n", encoding="utf8")
+    write_market(tmp_path, market, {key: market / f"{key}.csv" for key in MARKET})
+    out = release.build_with_market("bloco8_3", market, "latest", tmp_path)
+    assert "base" not in out and "formation_rows" not in open_release(str(tmp_path / "motor/vivo_bloco8_3/publicacao/release"), tmp_path).files

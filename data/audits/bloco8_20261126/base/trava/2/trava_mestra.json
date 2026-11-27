@@ -1,0 +1,213 @@
+{
+ "execucao": "20261126T213426_b3e6da6b",
+ "rotulos": {
+  "a": "rodada_1",
+  "b": "rodada_2"
+ },
+ "entradas": {
+  "rodada_1": {
+   "pasta": "C:\\motor_execucoes\\bloco8_base\\1\\resultado",
+   "tabela_sha256": "7e2c1ff908f2fc60c9fa273afcc67f7d0f3eea795cd276aa8af6d5fe0c483449",
+   "linhas": 11771,
+   "colunas": 404
+  },
+  "rodada_2": {
+   "pasta": "C:\\motor_execucoes\\bloco8_base\\2\\resultado",
+   "tabela_sha256": "9e979913011dd5a28a5ff4227c88d0580610f31f115d36da015fe982d80dd707",
+   "linhas": 11771,
+   "colunas": 406
+  }
+ },
+ "tabela": "base_principal.parquet",
+ "chave": [
+  "company_id",
+  "formation_date"
+ ],
+ "tolerancia": {
+  "relative": 1e-12,
+  "absolute": 1e-14
+ },
+ "fontes_das_causas": {
+  "marcas_vivas": {
+   "marcas_v17.csv": "3d1f24ebe00fa89e4a75fdefec93e1be47f0d236ee6017571683dfc8f2fd4cbe",
+   "marcas.csv": "85515488541fff62f49b2c1be92577c22198895d6da4316e7847ae583ae45641"
+  },
+  "escopo_b3_vivo": {
+   "equivalencia_escopo_b3.csv": "56b6d4f9263725cb1ae20f3adc55e652f006adcb02dbb665f1d859ec7cf5cea6"
+  },
+  "crescimento_documentos": {
+   "crescimento_documentos.csv": "a7e90534377c23733b31392c3278edac1985bddadefd1b52f3e194aeeb8d3f3a"
+  }
+ },
+ "causas_sem_celula": [
+  "escopo_b3_vivo"
+ ],
+ "checagens": [
+  {
+   "checagem": "esquema",
+   "situacao": "ok",
+   "descricao": "nomes, tipos e ordem das colunas contra as listas declaradas",
+   "colunas_novas": [
+    "capitalizacao_viva_corrigida",
+    "curadoria_pendente"
+   ],
+   "colunas_retiradas": [],
+   "ordem_igual": true,
+   "tipos_alterados": {},
+   "tipos_declarados": {}
+  },
+  {
+   "checagem": "linhas",
+   "situacao": "ok",
+   "descricao": "linhas novas e retiradas, cada uma com causa pela chave inteira",
+   "novas": 0,
+   "retiradas": 0,
+   "sem_causa": 0,
+   "exemplos_sem_causa": [],
+   "chaves_declaradas_sem_linha": 0
+  },
+  {
+   "checagem": "celulas",
+   "situacao": "ok",
+   "descricao": "toda célula alterada com causa por célula, dentro do limite de magnitude",
+   "total": 189,
+   "por_tipo": {
+    "comum": 66,
+    "historico": 12,
+    "winsor": 111
+   },
+   "por_situacao": {
+    "com_causa": 66,
+    "recalculado": 123
+   },
+   "por_mudanca": {
+    "na_valor": 30,
+    "valor_valor": 159
+   },
+   "por_causa": {
+    "crescimento_documentos": {
+     "celulas": 60,
+     "na_valor": 18,
+     "valor_valor": 42
+    },
+    "historico_recalculado": {
+     "celulas": 12,
+     "valor_valor": 12
+    },
+    "limites_recalculados": {
+     "celulas": 111,
+     "na_valor": 12,
+     "valor_valor": 99
+    },
+    "marcas_vivas": {
+     "celulas": 6,
+     "valor_valor": 6
+    }
+   },
+   "por_coluna": {
+    "company_rows_common": 6,
+    "complete_ampliado": 6,
+    "complete_mercado": 6,
+    "complete_mercado_anterior": 6,
+    "complete_opcional": 6,
+    "prior_eligible_formations": 6,
+    "revenue_growth_comparative_months": 6,
+    "revenue_growth_months": 6,
+    "revenue_growth_pct_admissible": 6,
+    "revenue_growth_pct_components_consistent": 6,
+    "revenue_growth_pct_winsor": 38,
+    "revenue_growth_pct_winsor_w25": 73,
+    "revenue_growth_period_irregular": 6,
+    "revenue_growth_prior_base_assets_pct": 6,
+    "sucessao_v17": 6
+   },
+   "exemplos_sem_causa": []
+  },
+  {
+   "checagem": "recalculo_winsor",
+   "situacao": "ok",
+   "descricao": "toda cópia winsorizada de B igual a clip(original, lower, upper)",
+   "colunas": 36,
+   "celulas_divergentes": 0,
+   "valores_sem_limite": {},
+   "exemplos": []
+  },
+  {
+   "checagem": "limites",
+   "situacao": "ok",
+   "descricao": "limites alterados com causa por variável e data; os limites são comparados, não recalculados",
+   "celulas_alteradas": 43,
+   "linhas_alteradas": 14,
+   "por_situacao": {
+    "com_causa": 43
+   },
+   "exemplos_sem_causa": []
+  },
+  {
+   "checagem": "recalculo_historico",
+   "situacao": "ok",
+   "descricao": "colunas de histórico de B iguais à contagem",
+   "colunas": [
+    "company_rows_main",
+    "company_rows_common",
+    "prior_eligible_formations"
+   ],
+   "celulas_divergentes": 0,
+   "exemplos": []
+  },
+  {
+   "checagem": "dicionario",
+   "situacao": "ok",
+   "descricao": "variáveis alteradas, novas e retiradas iguais às listas declaradas",
+   "alteradas": [],
+   "novas": [
+    "capitalizacao_viva_corrigida",
+    "curadoria_pendente"
+   ],
+   "retiradas": [],
+   "declaradas": {
+    "altered": [],
+    "added": [
+     "capitalizacao_viva_corrigida",
+     "curadoria_pendente"
+    ],
+    "removed": []
+   }
+  },
+  {
+   "checagem": "cenarios",
+   "situacao": "ok",
+   "descricao": "contagens dentro da tolerância; cenários novos e retirados iguais às listas declaradas",
+   "novos": [
+    "sem_curadoria_pendente"
+   ],
+   "retirados": [],
+   "contagens_alteradas": {
+    "com_maturacao_4": {
+     "observations": {
+      "rodada_1": 10454.0,
+      "rodada_2": 10458.0
+     }
+    },
+    "sem_sucessao_v17": {
+     "observations": {
+      "rodada_1": 11702.0,
+      "rodada_2": 11696.0
+     },
+     "companies": {
+      "rodada_1": 349.0,
+      "rodada_2": 348.0
+     }
+    }
+   },
+   "acima_da_tolerancia": {},
+   "tolerancia": {
+    "observations": 15,
+    "companies": 2
+   }
+  }
+ ],
+ "tudo_ok": true,
+ "configuracao_sha256": "976904f93435aa5eadd17c7b87136a14129932d7c2ee852c88fe53c28f51ebed",
+ "codigo_sha256": "0b7b0bdc5acb06713f16042a23d2fe7b90e63c10d727be9810b1c2ecd2ad3de7"
+}

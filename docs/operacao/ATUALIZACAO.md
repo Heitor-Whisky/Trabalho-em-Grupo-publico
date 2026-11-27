@@ -191,6 +191,24 @@ python -m marketdata atualizar mercado bloco8_1 --mercado data/research/simbolos
 - **Herança:** um release contábil novo (`atualizar publicar`) herda os símbolos do release anterior, e não os da v17. Antes, ele voltaria aos da v17 e desfaria o `bloco8_1`.
 - **Conferência:** `data/audits/bloco8_20261126/simbolos/comparar_simbolos.py` compara os intervalos de símbolo com os do release anterior e exige uma causa de uma lista fechada para cada mudança. A conferência da leitura do release novo tem de dar zero omissões conhecidas.
 
+### Base viva
+
+```powershell
+python data/audits/bloco8_20261126/base/controle_camadas.py       # as camadas de marketdata/live/base.py dão as da v17 sobre as entradas da v17
+python data/research/base_viva_bloco8_20261126/montar.py          # linhagem, revisões, regra B3 e marcas sobre a trilha do release vivo
+python data/audits/bloco8_20261126/base/configurar.py <1|2|3>     # rodadas 1, 2 e 3 em C:/motor_execucoes/bloco8_base, uma de cada vez
+python -m marketdata prepare-estimation C:/motor_execucoes/bloco8_base/3/base.json
+python data/audits/bloco8_20261126/base/trava.py                  # trava-mestra em três passos: v17 -> 1 -> 2 -> 3
+python data/audits/bloco8_20261126/base/copiar.py                 # a rodada 3 em data/live/bases/viva_<último pregão>
+python -m marketdata atualizar base bloco8_2 --base data/live/bases/viva_20261125 --anterior bloco8_1 [--so-montar]
+```
+
+- **Camadas:** as regras são refeitas em toda linha; as tabelas curadas da v17 marcam só as chaves que listam. As chaves que elas nunca examinaram saem com `curadoria_pendente`.
+- **Trilha:** as rotas de TTM e a regra B3 leem o `calculation_json` da trilha completa da rodada contábil (o release não o publica). Essa rodada não é apagada enquanto for a trilha da base viva.
+- **Três rodadas:** a 1 isola as causas da formação, a 2 as camadas vivas, a 3 a emenda do mercado e as datas do corte. A linhagem viva entra já na 1, porque a preparação recusa valor do painel sem linhagem igual.
+- **Linhas da última data:** só em `observacoes_auditadas`, com `horizon_not_matured`; entram na amostra na atualização seguinte do mercado.
+- **Release com a base:** `atualizar base` copia o release anterior byte a byte e acrescenta `formation_rows` (as linhas auditadas da base, que os múltiplos leem). Um release contábil ou de mercado novo não herda a base, que pertence ao painel e ao mercado em que foi preparada.
+
 ## O que foi provado
 
 Conferências em `data/audits/atualizacao_20261031/`:

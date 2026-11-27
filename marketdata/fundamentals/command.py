@@ -48,16 +48,18 @@ def study_arguments(parser):
 
 
 def update_arguments(parser):
-    parser.add_argument("acao", choices=("preparar", "rodar", "comparar", "reescrita", "publicar", "mercado"))
+    parser.add_argument("acao", choices=("preparar", "rodar", "comparar", "reescrita", "publicar", "mercado", "base"))
     parser.add_argument("rotulo", help="nome da rodada, como 20261116")
     parser.add_argument("--a-partir", dest="a_partir", help="rodada anterior: reaproveita as companhias sem mudança, e em reescrita é a rodada de referência")
     parser.add_argument("--ate", help="em preparar, tira os documentos entregues depois desta data")
     parser.add_argument("--safra", help="em preparar, pasta de uma safra datada: soma os documentos novos às entradas da rodada de --a-partir")
     parser.add_argument("--piloto", action="store_true", help="em rodar e comparar, só as companhias do piloto")
     parser.add_argument("--destacado", action="store_true", help="em rodar, entrega a rodada a uma tarefa que sobrevive ao fim da sessão")
-    parser.add_argument("--anterior", default="latest", help="em publicar, o release sobre o qual a rodada é publicada: v17 ou um release vivo; em mercado, o release vivo copiado; padrão, o mais recente")
-    parser.add_argument("--so-montar", dest="so_montar", action="store_true", help="em publicar e mercado, monta e confere na pasta da rodada, sem copiar para data/live nem registrar")
+    parser.add_argument("--anterior", default="latest", help="em publicar, o release sobre o qual a rodada é publicada: v17 ou um release vivo; em mercado e base, o release vivo copiado; padrão, o mais recente")
+    parser.add_argument("--so-montar", dest="so_montar", action="store_true", help="em publicar, mercado e base, monta e confere na pasta da rodada, sem copiar para data/live nem registrar")
     parser.add_argument("--mercado", help="em mercado, a pasta com mercado.json: o release novo tem os arquivos do release --anterior e os símbolos da leitura desta pasta")
+    parser.add_argument("--base", help="em base, a pasta da base viva (saída do prepare-estimation, dentro do projeto): o release novo tem os arquivos do release --anterior e as linhas "
+                        "auditadas da base como linhas de formação (múltiplos)")
 
 
 def source_arguments(parser):

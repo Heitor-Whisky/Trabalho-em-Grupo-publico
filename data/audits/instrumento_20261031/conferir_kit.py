@@ -5,7 +5,10 @@ Executar da raiz, com MKL_THREADING_LAYER=sequential: python data/audits/instrum
    alcança os operandos de uma fórmula nova, limitação escrita em docs/operacao/ESTUDOS.md;
 2. estimação: a família de 8 testes da v17, sem indicador novo, pelo kit, tem de dar os coeficientes de leitura_familia_v17.csv. Mesmos dados e mesma grade: qualquer diferença é do kit.
 Saída: conferencia_kit.json. O estudo fica em data/estudos/reproducao_v17, que não é versionado.
+Outra base (Bloco 8, a base viva): --base <pasta> --release <release do painel da base> --saida <json> --so-colunas faz só o passo 1 sobre ela; a família
+oficial é a da v17 e não vale para outra amostra.
 """
+import argparse
 import json
 import shutil
 from pathlib import Path
@@ -25,8 +28,9 @@ TOLERANCE = 1e-9
 SAME = {"roa_pct": "100 * net_income_total_ttm / assets_average", "cfo_assets_pct": "100 * cfo_ttm / assets_average", "equity_assets_pct": "100 * equity_total / assets"}
 
 
-def same_column():
-    f = Fundamentals()
+def same_column(base_folder=BASE, release="v17"):
+    f = Fundamentals(release)
+    BASE = base_folder
     base = pd.read_parquet(f"{BASE}/base_principal.parquet")
     wanted = list(dict.fromkeys(POPULATION_COLUMNS + ["reference_date", SIGNAL]))
     audited = pd.read_parquet(f"{BASE}/observacoes_auditadas.parquet", columns=wanted)
@@ -69,14 +73,24 @@ def family():
             "leituras_iguais": int(joined.leitura.eq(joined.leitura_kit).sum()), "leituras_kit": dict(zip(read.hipotese, read.leitura)), "n_iguais": int(joined.n.eq(joined.n_kit).sum())}
 
 
-def main():
-    result = {"mesma_coluna": same_column()}
+def main(argv=None):
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--base", default=BASE)
+    parser.add_argument("--release", default="v17")
+    parser.add_argument("--saida", type=Path, default=O / "conferencia_kit.json")
+    parser.add_argument("--so-colunas", dest="so_colunas", action="store_true")
+    args = parser.parse_args(argv)
+    other = (args.base, args.release) != (BASE, "v17")  # the default output stays byte for byte the versioned one
+    result = ({"base": args.base, "release": args.release} if other else {}) | {"mesma_coluna": same_column(args.base, args.release)}
     print(json.dumps(result, ensure_ascii=False), flush=True)
-    result["familia"] = family()
     columns = all(x["max_diferenca"] < TOLERANCE and not x["sem_par"] and x["max_diferenca_winsor"] < TOLERANCE and not x["sem_par_winsor"] for x in result["mesma_coluna"].values())
-    fam = result["familia"]
-    result["tudo_ok"] = columns and fam["hipoteses"] == 8 and fam["max_diferenca_coef"] < TOLERANCE and fam["max_diferenca_p_bh"] < TOLERANCE and fam["leituras_iguais"] == 8 and fam["n_iguais"] == 8
-    (O / "conferencia_kit.json").write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf8")
+    if args.so_colunas:
+        result["tudo_ok"] = columns
+    else:
+        result["familia"] = family()
+        fam = result["familia"]
+        result["tudo_ok"] = columns and fam["hipoteses"] == 8 and fam["max_diferenca_coef"] < TOLERANCE and fam["max_diferenca_p_bh"] < TOLERANCE and fam["leituras_iguais"] == 8 and fam["n_iguais"] == 8
+    args.saida.write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf8")
     print(json.dumps(result, ensure_ascii=False), flush=True)
     if not result["tudo_ok"]:
         raise SystemExit("o kit não reproduz a v17")
