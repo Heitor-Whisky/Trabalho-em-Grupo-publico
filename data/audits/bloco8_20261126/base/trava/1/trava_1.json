@@ -4,7 +4,7 @@
   "b": "rodada_1"
  },
  "a": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\exports\\mestrado_didatico_v17_20261030",
- "b": "C:\\motor_execucoes\\bloco8_base\\1\\resultado",
+ "b": "C:\\motor_execucoes\\bloco8_base_2\\1\\resultado",
  "output": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\bloco8_20261126\\base\\trava\\1",
  "table": {
   "file": "base_principal.parquet",
@@ -1751,10 +1751,7 @@
    "observations": 15,
    "companies": 2
   },
-  "exceptions": {
-   "deslistagem_menos_30": "a janela de 30/09/2026 de cada companhia, ainda sem retorno (horizon_not_matured), entra como deslistagem: defeito de quality_flags.delisting_rows, em decisão",
-   "deslistagem_menos_100": "a janela de 30/09/2026 de cada companhia, ainda sem retorno (horizon_not_matured), entra como deslistagem: defeito de quality_flags.delisting_rows, em decisão"
-  },
+  "exceptions": {},
   "added": [],
   "removed": []
  }

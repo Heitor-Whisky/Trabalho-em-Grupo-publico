@@ -438,7 +438,7 @@ Cada rodada isola uma classe de causa, como na formação. Cada uma leva cerca d
 
 | Rodada | O que muda | Amostra principal |
 |---|---|---|
-| 1 | formação A (mercado da v17) e linhagem viva | 11.771 obs., 353 companhias |
+| 1 | formação A (mercado da v17) e linhagem viva | 11.771 obs., 353 companhias (em `C:/motor_execucoes/bloco8_base_2`) |
 | 2 | mais documentos, marcas e regra B3 vivos, e a regra D1 na configuração | igual |
 | 3 | formação B (mercado emendado) e datas do corte (`market_coverage_end` 2026-11-25) | igual |
 
@@ -486,7 +486,7 @@ A v17 tem 11.768 observações e 352 companhias. **A linhagem entra já na rodad
   - 30 sem candidato listado;
   - 1 fora do período confiável.
 
-### Defeito achado: o cenário de deslistagem conta janelas que ainda não venceram
+### Defeito achado e corrigido: o cenário de deslistagem contava janelas que ainda não venceram
 
 **Mecanismo.** `services/quality_flags.py::delisting_rows` toma a primeira janela sem retorno depois da última linha da amostra principal de cada companhia. Nela, a demonstração e o papel passam nos filtros, e o retorno falta por preço numa ponta. A regra não olha o horizonte.
 
@@ -496,25 +496,35 @@ Na v17 nenhuma janela estava sem vencer, e o cenário estava certo.
 
 **Correção proposta.** Descartar em `delisting_rows` a janela com `horizon_state = horizon_not_matured`. As candidatas vêm em ordem de data, então descartar depois da escolha equivale a descartar antes. Na v17 nada muda.
 
-O arquivo está dentro do fecho de imports da preparação. Fica para decisão do pesquisador, com o controle antes da v17. **Até lá, a trava declara os dois cenários como exceção nominal, e o release com a base não é registrado.**
+O arquivo está dentro do fecho de imports da preparação.
+
+**Decisão do pesquisador (26/11/2026): corrigir a regra.** Uma janela cujo horizonte ainda não venceu nunca é deslistagem, para todas as companhias (`quality_flags.delisting_rows`).
+- **Controle ([base/controle_deslistagem.py](base/controle_deslistagem.py), [controle_deslistagem.json](base/controle_deslistagem.json)):** a base v17 refeita com o código corrigido é igual à v17. Só diferem as causas fechadas da 8.0: o VIF no último dígito e o manifesto. `sensibilidade` e `cenarios_linhas_adicionais` saem idênticos.
+- **As três rodadas foram refeitas** em `C:/motor_execucoes/bloco8_base_2`. A trava passa nos três passos sem exceção para os cenários.
+- **A deslistagem dá 11.827 observações:** as 11.823 da v17, mais as 3 a mais da amostra principal, mais uma janela nova, a da 026085 em 30/09/2024. O papel da holding parou de negociar em 04/12/2024, dentro da janela, então a regra a trata como fim de negociação, como faria com qualquer companhia.
+- **Teste:** `tests/test_live_base.py`.
 
 ### Conferências da base viva
 
 - **`quality-gate --exigir`:** passa sem falha, com os mesmos alertas da v17: excursão de quantidade 12 (igual), capitalização de referência 360 divergentes (igual) e fontes de retorno 2.093 contra 2.095. O `escala_suspeita` da v17 é a checagem do painel, que aqui não roda.
 - **Kit:** `conferir_kit.py --base ... --release bloco8_1 --so-colunas` ([conferencia_kit_viva.json](base/conferencia_kit_viva.json)). A coluna refeita pelo kit é a da base (ROA até 1,8e-12, FCO/ativo até 2,8e-14, PL/ativo igual), sem linha sem par. A família oficial é a da v17 e não vale para outra amostra.
-- **Estudo de exemplo** (`examples/estudo_accruals` sobre a base viva, em `data/estudos/accruals_viva`): a mesma leitura da v17.
+- **Estudo de exemplo** (`examples/estudo_accruals` sobre a base viva, em `data/estudos/accruals_viva_2`, que lê `data/live/bases/viva_20261125`): a mesma leitura da v17.
   - A1: −0,0835, p_bh 0,033, "resultado"; na v17, −0,0834, p_bh 0,034.
   - A2: −0,0567, "sensível: bh, bruta"; na v17, −0,0565.
   - n = 11.516, contra 11.513.
 - **Release com a base:** a base foi copiada para `data/live/bases/viva_20261125` ([base/copiar.py](base/copiar.py)). O `bloco8_2` é o `bloco8_1` byte a byte mais `formation_rows` = `observacoes_auditadas` da base viva (`python -m marketdata atualizar base bloco8_2 --base data/live/bases/viva_20261125`).
   - Montado em staging (`--so-montar`), passa nas conferências da leitura e do catálogo.
   - Os múltiplos de 30/09/2026 dão Tenda R$ 3,31 bi, Schulz R$ 1,59 bi e BRST3 R$ 1,26 bi.
-  - **Não foi registrado:** espera a decisão sobre a deslistagem.
+  - **Registrado em 26/11/2026**, depois da correção da deslistagem, como `latest` do catálogo vivo. A base copiada é a da rodada 3 corrigida. Por ser a única cópia e não ter release registrado, a cópia anterior, com o defeito, foi substituída.
 
 **Kit, gabarito padrão:** a primeira execução padrão de `conferir_kit.py` nesta etapa apagou o conteúdo de `data/estudos/reproducao_v17/resultado/analises` e `grade` (saídas do próprio script, não versionadas, de 07/11). O `rmtree` parou nas pastas vazias: o OneDrive marca as pastas como somente leitura (marca de nuvem `0x9000e01a`, não junction), e o Windows recusa `rmdir` de pasta somente leitura. O passo das colunas foi conferido igual ao versionado (`--so-colunas`); o passo da família não foi refeito.
 
-**Staging:** `C:/motor_execucoes/bloco8_base` (rodadas 1 a 3, gate e logs) e `C:/motor_execucoes/vivo_bloco8_2` (montagem do release). Só são apagados com autorização. Hoje sustentam a base viva:
-- `vivo_bloco7_1`, a trilha;
-- `bloco8_formacao_2`, a formação A e a B, que só existem lá; a `config_used.json` da base e a `trava.py` apontam para ela;
-- `bloco8_base`, onde a trava lê as rodadas;
-- `vivo_bloco8_2`, até o registro.
+**Staging:** em 26/11/2026, com autorização, foram apagadas `bloco8_controle`, `vivo_bloco8_1` e `bloco8_formacao` (0,8 GB, sem ponto de reparse). Ficam, e só são apagados com autorização:
+- **sustentam a base viva:**
+  - `vivo_bloco7_1`, a trilha;
+  - `bloco8_formacao_2`, a formação A e a B, que só existem lá; a `config_used.json` da base e a `trava.py` apontam para ela;
+  - `bloco8_base_2`, as rodadas corrigidas, que a trava lê;
+- **podem ser apagadas quando você autorizar:**
+  - `bloco8_base`, as rodadas antes da correção;
+  - `bloco8_controle_deslistagem`, o controle;
+  - `vivo_bloco8_2`, a montagem do release já registrado.

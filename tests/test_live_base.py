@@ -161,3 +161,20 @@ def test_a_new_market_does_not_inherit_the_base_of_the_previous_release(tmp_path
     write_market(tmp_path, market, {key: market / f"{key}.csv" for key in MARKET})
     out = release.build_with_market("bloco8_3", market, "latest", tmp_path)
     assert "base" not in out and "formation_rows" not in open_release(str(tmp_path / "motor/vivo_bloco8_3/publicacao/release"), tmp_path).files
+
+
+def test_a_window_whose_horizon_has_not_matured_is_never_a_delisting():
+    import pandas as pd
+    from marketdata.services.quality_flags import delisting_rows
+    days = pd.to_datetime(["2026-03-31", "2026-06-30", "2026-09-30"])
+    state = pd.DataFrame({"company_id": ["A"] * 3 + ["B"] * 3, "formation_date": list(days) * 2, "included_main": [True, False, False, True, True, False],
+                          "accounting_usable": True, "security_eligible": True, "return_observed": [True, False, False, True, True, False],
+                          "primary_exclusion": ["included", "instrument_or_return_unavailable", "instrument_or_return_unavailable", "included", "included",
+                                                "instrument_or_return_unavailable"]})
+    audit = pd.DataFrame({"company_id": ["A"] * 3 + ["B"] * 3, "signal_date": list(days) * 2,
+                          "horizon_state": ["observed_window", "missing_within_coverage_or_unresolved", "horizon_not_matured",
+                                            "observed_window", "observed_window", "horizon_not_matured"]})
+    rows = delisting_rows(state, audit)
+    # A stopped trading in the 30/06 window: a delisting; B's only candidate is the 30/09 window, whose return has not come yet
+    assert list(zip(rows.company_id, rows.signal_date.dt.strftime("%Y-%m-%d"))) == [("A", "2026-06-30")]
+    assert len(delisting_rows(state, audit.drop(columns="horizon_state"))) == 2  # without the horizon, the rule of v17

@@ -196,8 +196,8 @@ python -m marketdata atualizar mercado bloco8_1 --mercado data/research/simbolos
 ```powershell
 python data/audits/bloco8_20261126/base/controle_camadas.py       # as camadas de marketdata/live/base.py dão as da v17 sobre as entradas da v17
 python data/research/base_viva_bloco8_20261126/montar.py          # linhagem, revisões, regra B3 e marcas sobre a trilha do release vivo
-python data/audits/bloco8_20261126/base/configurar.py <1|2|3>     # rodadas 1, 2 e 3 em C:/motor_execucoes/bloco8_base, uma de cada vez
-python -m marketdata prepare-estimation C:/motor_execucoes/bloco8_base/3/base.json
+python data/audits/bloco8_20261126/base/configurar.py <1|2|3>     # rodadas 1, 2 e 3 em C:/motor_execucoes/bloco8_base_2, uma de cada vez
+python -m marketdata prepare-estimation C:/motor_execucoes/bloco8_base_2/3/base.json
 python data/audits/bloco8_20261126/base/trava.py                  # trava-mestra em três passos: v17 -> 1 -> 2 -> 3
 python data/audits/bloco8_20261126/base/copiar.py                 # a rodada 3 em data/live/bases/viva_<último pregão>
 python -m marketdata atualizar base bloco8_2 --base data/live/bases/viva_20261125 --anterior bloco8_1 [--so-montar]

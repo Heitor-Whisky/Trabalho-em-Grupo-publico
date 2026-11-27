@@ -3,8 +3,8 @@
   "a": "rodada_2",
   "b": "rodada_3"
  },
- "a": "C:\\motor_execucoes\\bloco8_base\\2\\resultado",
- "b": "C:\\motor_execucoes\\bloco8_base\\3\\resultado",
+ "a": "C:\\motor_execucoes\\bloco8_base_2\\2\\resultado",
+ "b": "C:\\motor_execucoes\\bloco8_base_2\\3\\resultado",
  "output": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\bloco8_20261126\\base\\trava\\3",
  "table": {
   "file": "base_principal.parquet",

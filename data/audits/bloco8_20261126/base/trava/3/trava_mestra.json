@@ -1,18 +1,18 @@
 {
- "execucao": "20261126T215447_5a10e8d7",
+ "execucao": "20261126T221655_7c126bab",
  "rotulos": {
   "a": "rodada_2",
   "b": "rodada_3"
  },
  "entradas": {
   "rodada_2": {
-   "pasta": "C:\\motor_execucoes\\bloco8_base\\2\\resultado",
+   "pasta": "C:\\motor_execucoes\\bloco8_base_2\\2\\resultado",
    "tabela_sha256": "9e979913011dd5a28a5ff4227c88d0580610f31f115d36da015fe982d80dd707",
    "linhas": 11771,
    "colunas": 406
   },
   "rodada_3": {
-   "pasta": "C:\\motor_execucoes\\bloco8_base\\3\\resultado",
+   "pasta": "C:\\motor_execucoes\\bloco8_base_2\\3\\resultado",
    "tabela_sha256": "2fdbaa8336439cccb68ab3f006cb7cdd1ee558edf9403c7ca1bc92c4c439eba4",
    "linhas": 11771,
    "colunas": 406
@@ -141,6 +141,6 @@
   }
  ],
  "tudo_ok": true,
- "configuracao_sha256": "78757d4adb777439004ce3fbd26660734a7cb3ca48d13d6853c89638cf797bf9",
+ "configuracao_sha256": "13a05367e0b6658a048ed649b43f670318d027a9e23de5cbc029c129dda78972",
  "codigo_sha256": "0b7b0bdc5acb06713f16042a23d2fe7b90e63c10d727be9810b1c2ecd2ad3de7"
 }

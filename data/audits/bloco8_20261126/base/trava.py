@@ -5,8 +5,8 @@ limites por data pedem causa na data e as colunas de histórico são recontadas.
   diferença só com causas da lista), em classes: brisanet (026085 e 027693), proveniencia (caminho e sha do arquivo de cada ponta) e ruido_regressao
   (a formação não é reprodutível bit a bit desde a v16, fase 2: diferença relativa até 1e-9), no painel e nos retornos da formação, até 30/06/2026;
   a Brisanet por linha (toda coluna das linhas da 026085 e da 027693: o símbolo do BRIT3 muda também os insumos lidos por símbolo); painel_bloco7_1
-  ((companhia, coluna) em mudancas_vs_v17); e a linhagem (metadados da v17 contra os vivos). Linhas: só as da Brisanet. Exceções nominais: o limite do
-  beta em 31/12/2025 (BOUND_EXCEPTIONS) e os cenários de deslistagem (SCENARIO_EXCEPTIONS, defeito em decisão).
+  ((companhia, coluna) em mudancas_vs_v17); e a linhagem (metadados da v17 contra os vivos). Linhas: só as da Brisanet. Exceção nominal: o limite do
+  beta em 31/12/2025 (BOUND_EXCEPTIONS).
 - 2: rodada 1 -> rodada 2 (camadas da trilha e regra D1 na configuração). Causas: as marcas e o catálogo B3 (v17 contra os vivos) e as linhas cujo
   período de crescimento muda com os documentos do release vivo (a função da preparação, revenue_growth_period, com os dois arquivos de documentos).
   Colunas novas: capitalizacao_viva_corrigida e curadoria_pendente; cenário novo: sem_curadoria_pendente.
@@ -32,7 +32,7 @@ ROOT = Path.cwd()
 O = Path(__file__).resolve().parent
 OUT = O / "trava"
 CAUSES = OUT / "causas"
-RUNS = Path("C:/motor_execucoes/bloco8_base")
+RUNS = Path("C:/motor_execucoes/bloco8_base_2")  # as rodadas com a correção da deslistagem (bloco8_base tem as de antes)
 FORMATIONS = Path("C:/motor_execucoes/bloco8_formacao_2")
 V17_BASE = ROOT / "data/exports/mestrado_didatico_v17_20261030"
 V17_FORMATION = ROOT / "data/audits/formacao_v17_20261030/resultado/painel_formacao.parquet"
@@ -46,10 +46,9 @@ LAST_V17 = "2026-06-30"
 # moves inside a sparse tail near zero.
 BOUND_EXCEPTIONS = {"1": [{"variable": "beta_capm", "signal_date": "2025-12-31",
                            "reason": "a data ganha a linha da 027693 (Brisanet pela regra D1): 226 -> 227 betas, e o quantil de 1% anda numa cauda esparsa perto de zero"}]}
-# Defect found here, waiting for the researcher (quality_flags.delisting_rows, inside the import closure): the delisting scenario takes the first window
-# without a return after the company's last main row, without looking at the horizon, so each 30/09/2026 row (horizon_not_matured) enters as a delisting.
-DELISTING = "a janela de 30/09/2026 de cada companhia, ainda sem retorno (horizon_not_matured), entra como deslistagem: defeito de quality_flags.delisting_rows, em decisão"
-SCENARIO_EXCEPTIONS = {"1": {"deslistagem_menos_30": DELISTING, "deslistagem_menos_100": DELISTING}}
+# The delisting scenario took each 30/09/2026 row (horizon_not_matured) as a delisting; corrected in quality_flags.delisting_rows (researcher's decision of
+# 26/11/2026, control in controle_deslistagem.py), so no scenario needs an exception.
+SCENARIO_EXCEPTIONS = {}
 KEY = ["company_id", "formation_date"]
 PK = ["company_id", "reference_date"]
 BRISANET = ["BR_CVM_026085", "BR_CVM_027693"]

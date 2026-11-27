@@ -1,4 +1,4 @@
-"""Bloco 8, etapa 8.6: a base viva (a rodada 3, C:/motor_execucoes/bloco8_base/3/resultado) copiada para data/live/bases/viva_<último pregão das safras>, onde o
+"""Bloco 8, etapa 8.6: a base viva (a rodada 3, C:/motor_execucoes/bloco8_base_2/3/resultado) copiada para data/live/bases/viva_<último pregão das safras>, onde o
 release a lê (python -m marketdata atualizar base <rotulo> --base <pasta>).
 
 Executar da raiz, depois de trava.py: python data/audits/bloco8_20261126/base/copiar.py
@@ -12,7 +12,7 @@ from pathlib import Path
 from marketdata.utils.files import compute_file_sha256
 
 ROOT = Path.cwd()
-RUN = Path("C:/motor_execucoes/bloco8_base/3")
+RUN = Path("C:/motor_execucoes/bloco8_base_2/3")
 MARKET = ROOT / "data/research/mercado_vivo_bloco8_20261126/manifest.json"
 
 

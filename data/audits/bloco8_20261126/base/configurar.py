@@ -8,7 +8,7 @@ numa pasta de C:/motor_execucoes. Cada rodada isola uma classe de causa, como na
   configuração (d1_values).
 - 3: a 2 com a formação B (a viva, mercado emendado) e as datas do corte novo (market_coverage_end no último pregão das safras, assessment_date no dia
   seguinte). É a base viva.
-Executar da raiz: python data/audits/bloco8_20261126/base/configurar.py <rodada> [pasta]   (pasta padrão C:/motor_execucoes/bloco8_base)
+Executar da raiz: python data/audits/bloco8_20261126/base/configurar.py <rodada> [pasta]   (pasta padrão C:/motor_execucoes/bloco8_base_2)
 Depois: python -m marketdata prepare-estimation <pasta>/<rodada>/base.json, uma de cada vez.
 """
 import csv
@@ -22,7 +22,7 @@ from marketdata.live import market
 ROOT = Path.cwd()
 BASE = ROOT / "examples/prepare_didactic_panel_v17.json"
 FORMATION = Path("C:/motor_execucoes/bloco8_formacao_2")
-STAGING = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("C:/motor_execucoes/bloco8_base")
+STAGING = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("C:/motor_execucoes/bloco8_base_2")  # bloco8_base: as rodadas antes da correção da deslistagem
 R = ROOT / "data/research"
 LAYERS = R / "base_viva_bloco8_20261126"
 SUCCESSIONS = R / "formacao_viva_bloco8_20261126/sucessoes_liquidez.csv"
