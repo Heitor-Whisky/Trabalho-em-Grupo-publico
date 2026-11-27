@@ -524,7 +524,4 @@ O arquivo está dentro do fecho de imports da preparação.
   - `vivo_bloco7_1`, a trilha;
   - `bloco8_formacao_2`, a formação A e a B, que só existem lá; a `config_used.json` da base e a `trava.py` apontam para ela;
   - `bloco8_base_2`, as rodadas corrigidas, que a trava lê;
-- **podem ser apagadas quando você autorizar:**
-  - `bloco8_base`, as rodadas antes da correção;
-  - `bloco8_controle_deslistagem`, o controle;
-  - `vivo_bloco8_2`, a montagem do release já registrado.
+- **apagadas com autorização em 26/11/2026** (1,2 GB, sem ponto de reparse): `bloco8_base` (as rodadas antes da correção), `bloco8_controle_deslistagem` (o controle; o resultado está em `controle_deslistagem.json`) e `vivo_bloco8_2` (a montagem do release já registrado).
