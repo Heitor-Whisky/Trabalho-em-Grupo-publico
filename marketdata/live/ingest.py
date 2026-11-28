@@ -115,10 +115,43 @@ def minority_rows(frames: list) -> pl.DataFrame:
 
 def with_minority(accounts: pl.DataFrame, minority: pl.DataFrame) -> pl.DataFrame:
     """The candidates of a stage with the 2.03.09 rows of their documents, with their columns and document metadata: the candidates decide which documents exist."""
+    return pl.concat([accounts, rows_for(accounts, minority)])
+
+
+def rows_for(accounts: pl.DataFrame, rows: pl.DataFrame) -> pl.DataFrame:
+    """The released ``rows`` of the documents of a candidates file that it does not hold yet, with its columns, types and document metadata."""
     meta = accounts.group_by("document_id").agg([pl.col(c).first() for c in DOCUMENT_COLUMNS])
-    present = accounts.filter(pl.col("account_code") == MINORITY)["canonical_id"]
-    own = minority.join(meta.select("document_id"), on="document_id", how="semi").filter(~pl.col("canonical_id").is_in(present.implode()))
-    return pl.concat([accounts, own.drop(DOCUMENT_COLUMNS).join(meta, on="document_id").select(accounts.columns).cast(accounts.schema)])
+    own = rows.join(meta.select("document_id"), on="document_id", how="semi").filter(~pl.col("canonical_id").is_in(accounts["canonical_id"].implode()))
+    return own.drop(DOCUMENT_COLUMNS).join(meta, on="document_id").select(accounts.columns).cast(accounts.schema)
+
+
+def changed_components(old: dict, new: dict) -> dict:
+    """The components of ``new`` whose rule is not that of ``old``: the lines they read may be missing from candidates projected with ``old``."""
+    return {name: rule for name, rule in new["components"].items() if rule != old["components"].get(name) and rule.get("names")}
+
+
+def component_rows(paths: list, rules: dict) -> pl.DataFrame:
+    """Released rows that a component rule reads, with the filter of prepare() (no equity column of the DMPL), one per canonical_id: the same projection as
+    AdvancedResearch.prepare for these rules."""
+    from marketdata.analytics.account_labels import enabled, normalized_label, normalized_label_expression
+    from marketdata.services.quarterly_research import document_key_expr
+
+    predicate = pl.lit(False)
+    for rule in rules.values():
+        label, names = pl.col("account_name"), sorted(rule["names"])
+        if enabled(rule):
+            label, names = normalized_label_expression(label, rule["description_normalization"]), sorted({normalized_label(n, rule["description_normalization"]) for n in names})
+        term = pl.col("statement_type").is_in(rule["statements"]) & label.is_in(names)
+        if rule.get("code"):
+            term &= pl.col("account_code") == rule["code"]
+        if rule.get("prefix"):
+            term &= pl.col("account_code").str.starts_with(rule["prefix"])
+        predicate |= term
+    parts = [pl.scan_parquet(p).filter(predicate & pl.col("equity_column").fill_null("").eq("")).with_columns(pl.col("document_id").cast(pl.String), document_key_expr()).collect() for p in paths]
+    rows = pl.concat(parts, how="diagonal_relaxed")
+    if rows.unique(["canonical_id", "analytic_value", "quality_status"]).height != rows["canonical_id"].n_unique():
+        raise ValueError("componentes: canonical_id com valores diferentes entre arquivos")
+    return rows.unique("canonical_id", keep="first", maintain_order=True)
 
 
 def accounting_controls(frame: pl.DataFrame, catalog: dict, basic_config: dict, comparison_allowance: dict) -> pl.DataFrame:

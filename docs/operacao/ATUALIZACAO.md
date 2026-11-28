@@ -16,10 +16,16 @@ python -m marketdata atualizar rodar <rotulo> --a-partir <rotulo anterior> --des
 python -m marketdata atualizar reescrita <rotulo> --a-partir <rotulo anterior>
 
 # rodada completa com as entradas da v17, ou até uma data
-python -m marketdata atualizar preparar <rotulo> [--ate AAAA-MM-DD]
+python -m marketdata atualizar preparar <rotulo> [--ate AAAA-MM-DD] [--dicionario <arquivo>]
 python -m marketdata atualizar rodar <rotulo> --destacado
 python -m marketdata atualizar comparar <rotulo>
 ```
+
+### Dicionário novo da etapa current
+
+`preparar <rotulo> --dicionario <arquivo>` troca o dicionário v10d da v17 pelo arquivo dado em toda configuração que o lê, e anexa às candidatas da etapa current (PIT e reapresentado) as linhas liberadas que os componentes mudados leem: as candidatas da v17 foram projetadas com o v10d, então uma linha que ele não lia não está lá. As linhas antigas ficam primeiro e sem mudança, e o `preparo.json` conta as anexadas em `dicionario`. O dicionário novo precisa de versão própria. É uma mudança compartilhada por todas as companhias: a rodada é inteira, e uma safra preparada `--a-partir` dela herda o dicionário (`--safra` recusa `--dicionario`).
+
+O primeiro uso é `data/audits/ebitda_dfc_20261128/current_dictionary_20261128.json` (ver o LEIA_ME da pasta): a D&A da DFC pela definição do pesquisador, com soma das linhas folha, e a confirmação pela DFC estendida à DVA com outras retenções.
 
 ### Primeira atualização com seleção nova (Bloco 7)
 

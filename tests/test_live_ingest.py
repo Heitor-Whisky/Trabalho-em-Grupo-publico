@@ -1,6 +1,8 @@
 """Vintages of the CVM archives and what is new in them. The reproduction of the v17 documents is in data/audits/atualizacao_20261031/conferir_ingestao.py, on the real archives."""
 import datetime
+import json
 import zipfile
+from pathlib import Path
 
 import polars as pl
 import pytest
@@ -213,3 +215,50 @@ def test_a_document_the_curation_removed_stays_out_of_every_vintage():
     source = Path("data/audits/v11_20261004/preparar_v11.py").read_text("utf8")
     dropped = re.search(r'TENDA_DROP = "([^"]+)"', source).group(1)
     assert dropped.rsplit("|", 1)[-1] in ingest.CURATED_OUT and ingest.CURATED_OUT[dropped.rsplit("|", 1)[-1]].startswith(dropped)
+
+
+def test_a_changed_component_brings_its_released_rows_only_for_documents_the_candidates_hold(tmp_path):
+    old = {"components": {"dfc": {"kind": "flow", "statements": ["DFC_MI"], "code": None, "prefix": "6.01.01.", "names": ["Depreciação e amortização"], "description_normalization": "nfd_lower_accent_whitespace_v2"},
+                          "rou": {"statements": ["DFC_MI"], "names": ["Depreciação de direito de uso"]}, "same": {"statements": ["DRE"], "names": ["x"]}}}
+    new = {"components": {**old["components"], "dfc": old["components"]["dfc"] | {"statements": ["DFC_MI", "DFC_MD"], "names": ["Depreciação e amortização", "Depreciação do imobilizado"]},
+                          "rou": old["components"]["rou"] | {"names": []}}}
+    changed = ingest.changed_components(old, new)
+    assert sorted(changed) == ["dfc"]  # a rule emptied reads nothing, so it brings no rows
+    common = {"company_id": "A", "cd_cvm": "1", "cnpj": "c", "document_type": "ITR", "period_type": "Q", "reference_date": "2026-06-30", "filing_version": 1, "equity_column": None,
+              "analytic_value": 1.0, "quality_status": "ok"}
+    rows = [{"canonical_id": "a", "document_id": "1", "statement_type": "DFC_MD", "account_code": "6.01.01.02", "account_name": "Depreciação  do Imobilizado"},
+            {"canonical_id": "b", "document_id": "1", "statement_type": "DFC_MI", "account_code": "6.02.01", "account_name": "Depreciação do imobilizado"},
+            {"canonical_id": "c", "document_id": "2", "statement_type": "DFC_MI", "account_code": "6.01.01.03", "account_name": "Depreciação do imobilizado"},
+            {"canonical_id": "d", "document_id": "1", "statement_type": "DFC_MI", "account_code": "6.01.01.01", "account_name": "Depreciação e amortização"}]
+    path = tmp_path / "released.parquet"
+    pl.DataFrame([common | r for r in rows], schema_overrides={"equity_column": pl.String}).write_parquet(path)
+    found = ingest.component_rows([path], changed)
+    assert sorted(found["canonical_id"]) == ["a", "c", "d"]  # outside the prefix is out; accents, case and spaces are normalized
+    columns = ["canonical_id", "document_id", "statement_type", "account_code", "account_name", *ingest.DOCUMENT_COLUMNS]
+    accounts = pl.DataFrame([common | rows[3] | {"document_key": "k1", "reference_date": "2026-06-29"}]).select(columns)
+    added = ingest.rows_for(accounts, found)
+    assert added["canonical_id"].to_list() == ["a"] and added["reference_date"].to_list() == ["2026-06-29"]  # document 2 is not in the candidates; their metadata wins
+
+
+def test_the_new_dictionary_differs_from_v10d_only_in_the_dfc_rule():
+    root = Path(__file__).resolve().parents[1]
+    old = json.loads((root / update.CURRENT_DICTIONARY).read_text("utf8"))
+    new = json.loads((root / "data/audits/ebitda_dfc_20261128/current_dictionary_20261128.json").read_text("utf8"))
+    assert sorted(ingest.changed_components(old, new)) == ["dda_dfc_candidate"] and new["version"] != old["version"]
+    assert sorted(k for k in old if old[k] != new[k]) == ["components", "dda_dfc_confirmation", "version"]
+    assert sorted(k for k in old["components"] if old["components"][k] != new["components"][k]) == ["dda_dfc_candidate", "dda_rou_candidate"]
+    rule = new["components"]["dda_dfc_candidate"]
+    assert rule["sum_disjoint"] and rule["statements"] == ["DFC_MI", "DFC_MD"] and set(old["components"]["dda_dfc_candidate"]["names"]) <= set(rule["names"])
+    assert new["components"]["dda_rou_candidate"]["names"] == [] and "other_retentions" in new["dda_dfc_confirmation"]["covers"]
+
+
+def test_a_new_dictionary_needs_its_own_version(tmp_path, monkeypatch):
+    monkeypatch.setattr(update, "ENGINE_ROOT", tmp_path / "motor")
+    (tmp_path / update.BASE).mkdir(parents=True)
+    (tmp_path / update.CURRENT_DICTIONARY).parent.mkdir(parents=True)
+    (tmp_path / update.CURRENT_DICTIONARY).write_text(json.dumps({"version": "v10d"}), encoding="utf8")
+    (tmp_path / update.BASE / update.CURRENT_CONFIG).write_text(json.dumps({"dictionary": "C:\\x\\v10d.json"}), encoding="utf8")
+    (tmp_path / "novo.json").write_text(json.dumps({"version": "v10d"}), encoding="utf8")
+    with pytest.raises(ValueError, match="versão própria"):
+        update.prepare("x", root=tmp_path, dictionary=tmp_path / "novo.json")
+    assert not (tmp_path / "motor").exists()
