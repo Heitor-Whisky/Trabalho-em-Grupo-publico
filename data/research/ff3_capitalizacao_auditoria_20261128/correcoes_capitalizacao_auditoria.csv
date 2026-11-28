@@ -1,0 +1,12 @@
+company_id,ano_mes,me_documental_antes_auditoria,me_documental,correcao_auditoria
+BR_CVM_012572,2023-09,109925510.0,219851020.0,evento_ja_contido_no_documento
+BR_CVM_015253,2021-03,11311493289.93,19787166788.34,campo_do_formulario_errado
+BR_CVM_020788,2025-09,42717285001.548134,,fluxo_de_incorporacao_sem_documento
+BR_CVM_020990,2022-03,40958921110.93225,29355575264.95,fluxo_ja_contido_no_documento
+BR_CVM_021180,2021-06,95444705.07,209104460.0,fre_defasado
+BR_CVM_023574,2022-06,313938778.3,459563278.3,fre_defasado
+BR_CVM_023574,2023-06,503082017.40000004,736443017.4,fre_defasado
+BR_CVM_023574,2024-06,243741287.5,356803787.5,fre_defasado
+BR_CVM_025011,2021-09,12521138348.2602,8230971900.9,fluxo_ja_contido_no_documento
+BR_CVM_025399,2021-06,922558431.0799999,1351558431.08,fre_defasado
+BR_CVM_026620,2024-12,12345763008.306067,8770000000.0,fluxo_ja_contido_no_documento

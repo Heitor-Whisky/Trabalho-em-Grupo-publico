@@ -1,0 +1,17 @@
+{
+ "origem": "data/research/ff3_capitalizacao_bloco8_20261126/capitalizacao_documental_contemporanea.parquet",
+ "origem_sha256": "4c3a08361abf6162e7ea3acf01b14e3613b53f729ed88ae681edf2752352eb4e",
+ "decisoes": {
+  "data/audits/auditoria_20261128/curadoria_capitalizacao/decisoes_quantidade.csv": "21e6d7f6fe0a7688bf313da9b323413207904aca56ce418e42025e6e6c167dd5"
+ },
+ "linhas": 64391,
+ "corrigidas": 11,
+ "por_regra": {
+  "fre_defasado": 5,
+  "campo_do_formulario_errado": 1,
+  "evento_ja_contido_no_documento": 1,
+  "fluxo_ja_contido_no_documento": 3,
+  "fluxo_de_incorporacao_sem_documento": 1
+ },
+ "saida_sha256": "73d14f3297797eb37300182ebf81c2f151ccb5bbc07c83bd23ed490a12268649"
+}
