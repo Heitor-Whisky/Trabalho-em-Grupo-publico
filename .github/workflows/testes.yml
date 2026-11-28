@@ -29,6 +29,7 @@ on:
       - "data/research/round19/*.parquet"
       - "data/research/serie_b3_v15_20261024/**"
       - "data/audits/auditoria_20261128/curadoria_capitalizacao/*.csv"
+      - "data/audits/auditoria_20261128/documentos/*.csv"
       - "data/research/ff3_capitalizacao_auditoria_20261128/**"
       - "data/research/ff3_capitalizacao_bloco8_20261126/capitalizacao_documental_contemporanea.parquet"
   pull_request:
@@ -47,6 +48,7 @@ on:
       - "data/research/round19/*.parquet"
       - "data/research/serie_b3_v15_20261024/**"
       - "data/audits/auditoria_20261128/curadoria_capitalizacao/*.csv"
+      - "data/audits/auditoria_20261128/documentos/*.csv"
       - "data/research/ff3_capitalizacao_auditoria_20261128/**"
       - "data/research/ff3_capitalizacao_bloco8_20261126/capitalizacao_documental_contemporanea.parquet"
 

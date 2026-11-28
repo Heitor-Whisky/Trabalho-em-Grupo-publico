@@ -3,7 +3,10 @@ Decisão do pesquisador de 28/11/2026: a v17 fica como está, com errata, e a co
 
 Executar da raiz: python data/research/ff3_capitalizacao_auditoria_20261128/corrigir.py
 Origem: data/research/ff3_capitalizacao_bloco8_20261126/capitalizacao_documental_contemporanea.parquet (não é alterada; sha256 conferido).
-Decisões: data/audits/auditoria_20261128/curadoria_capitalizacao/decisoes_quantidade.csv (triagem e conferência em triagem_quantidade.py).
+Decisões: data/audits/auditoria_20261128/curadoria_capitalizacao/decisoes_quantidade.csv (triagem e conferência em triagem_quantidade.py) e
+data/audits/auditoria_20261128/documentos/decisoes_documentos.csv (as linhas que esperavam documento, com os documentos da CVM baixados em
+28/11/2026; conferência em decisoes_documentos.py). Na mesma linha, a decisão do segundo arquivo substitui a do primeiro (a MBRF3 de 30/09/2025
+passa de anular a corrigir).
 Em cada linha `corrigir`, a linha mensal (company_id, ano_mes) passa de me_atual a me_proposto em me_documental; em cada linha `anular`,
 me_documental fica nulo (valor sem documento até a data: NA, com causa). As linhas `manter` não mudam nada. Como na v17 e no Bloco 8, as
 quantidades e o valor por classe ficam como o FF3 os leu.
@@ -29,10 +32,11 @@ ROOT = Path.cwd()
 O = Path(__file__).resolve().parent
 SRC = ROOT / "data/research/ff3_capitalizacao_bloco8_20261126/capitalizacao_documental_contemporanea.parquet"
 SRC_SHA256 = "4c3a08361abf6162e7ea3acf01b14e3613b53f729ed88ae681edf2752352eb4e"
-DECISIONS = ROOT / "data/audits/auditoria_20261128/curadoria_capitalizacao/decisoes_quantidade.csv"
+DECISIONS = [ROOT / "data/audits/auditoria_20261128/curadoria_capitalizacao/decisoes_quantidade.csv",
+             ROOT / "data/audits/auditoria_20261128/documentos/decisoes_documentos.csv"]
 OUT, CSV, MANIFEST = O / "capitalizacao_documental_contemporanea.parquet", O / "correcoes_capitalizacao_auditoria.csv", O / "manifest.json"
-EXPECTED = {"fre_defasado": 5, "campo_do_formulario_errado": 1, "evento_ja_contido_no_documento": 1, "fluxo_ja_contido_no_documento": 3,
-            "fluxo_de_incorporacao_sem_documento": 1}
+EXPECTED = {"fre_defasado": 5, "campo_do_formulario_errado": 2, "evento_ja_contido_no_documento": 6, "fluxo_ja_contido_no_documento": 4,
+            "documento_mais_novo_ignorado": 5}
 RECORD = ["me_documental_antes_auditoria", "correcao_auditoria"]
 TOL = 1e-6
 
@@ -41,7 +45,8 @@ def build():
     if compute_file_sha256(SRC) != SRC_SHA256:
         raise SystemExit("origem com outro sha256")
     src = pl.read_parquet(SRC)
-    dec = pl.read_csv(DECISIONS, infer_schema_length=0).filter(pl.col("decisao").is_in(["corrigir", "anular"]))
+    first, second = (pl.read_csv(p, infer_schema_length=0).filter(pl.col("decisao").is_in(["corrigir", "anular"])) for p in DECISIONS)
+    dec = pl.concat([first.join(second, on=["company_id", "ano_mes"], how="anti"), second.select(first.columns)])
     counts = dict(dec.group_by("regra").len().iter_rows())
     if counts != EXPECTED:
         raise SystemExit(f"contagem por regra {counts} != {EXPECTED}")
@@ -84,7 +89,7 @@ def main():
     out.write_parquet(OUT, compression="zstd")
     changed.write_csv(CSV)
     MANIFEST.write_text(json.dumps({"origem": SRC.relative_to(ROOT).as_posix(), "origem_sha256": SRC_SHA256,
-                                    "decisoes": {DECISIONS.relative_to(ROOT).as_posix(): compute_file_sha256(DECISIONS)},
+                                    "decisoes": {p.relative_to(ROOT).as_posix(): compute_file_sha256(p) for p in DECISIONS},
                                     "linhas": out.height, "corrigidas": changed.height, "por_regra": EXPECTED,
                                     "saida_sha256": compute_file_sha256(OUT)}, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
     print(changed)
