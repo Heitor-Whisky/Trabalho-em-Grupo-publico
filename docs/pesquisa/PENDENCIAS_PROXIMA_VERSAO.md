@@ -59,6 +59,32 @@ base. O plano está em [PLANO_V17.md](PLANO_V17.md).
 - **Base viva, registrado:** os releases vivos apontam `successions` para as sucessões da v17. O leitor não as usa, e a formação viva lê as dela (`data/research/formacao_viva_bloco8_20261126/sucessoes_liquidez.csv`, com a Brisanet). Trocar exige uma pasta de mercado nova.
 - **Kit:** o passo da família de `conferir_kit.py` apaga e refaz `data/estudos/reproducao_v17`. Em 26/11/2026 ele apagou o conteúdo de `resultado/analises` e `resultado/grade` e parou nessas pastas, porque o OneDrive as marca como somente leitura e o Windows recusa `rmdir` de pasta somente leitura. O passo das colunas foi conferido igual ao versionado; a família não foi refeita. Saídas: tirar o atributo das pastas (`attrib -r`) ou levar os estudos para fora do OneDrive.
 
+## 0l. Auditoria de 28/11/2026: errata da v17
+
+Auditoria do programa, da v17 e da base viva `viva_20261125`, com reprodução por caminho independente. O registro está em [data/audits/auditoria_20261128](../../data/audits/auditoria_20261128/LEIA_ME.md). Decisão do pesquisador em 28/11/2026: a v17 não é editada, e a correção entra só na base viva.
+
+- **Errata da v17, valor de mercado com quantidade de ações errada.** Atinge `market_value`, `ln_me` e `ln_bm` destas linhas, na v17 e na `viva_20261125`, que herda os valores. O valor de mercado é quantidade vezes preço, e a quantidade usada não é a do ITR ou DFP já entregue na data.
+
+  | Ticker | Formações | Valor na v17 contra o do documento |
+  |---|---|---|
+  | MEAL3 | 30/06/2022, 30/06/2023 e 30/06/2024 | 32% menor |
+  | NEXP3 | 30/06/2021 | 54% menor |
+  | NGRD3 | 30/06/2021 (fora do conjunto mercado) | 32% menor |
+  | ENGI3 | 31/03/2021 | 43% menor |
+  | RCSL3 | 30/09/2023 | 50% menor |
+  | AMER3 | 31/03/2022 | 40% maior |
+  | AURE3 | 31/12/2024 | 41% maior que o do ITR 3T24, 35% maior que o da DFP 2024 |
+  | SOMA3 | 30/09/2021 (fora do conjunto mercado) | 52% maior |
+  | MBRF3 | 30/09/2025 | 54% maior que o do ITR de 30/09/2025, entregue depois da formação |
+
+- **Efeito nas hipóteses.** Com 16 linhas corrigidas pelo fator (LEVE3, MEAL3, GOAU3, RNEW3, ENGI3, CGRA3, MBRF3, AMER3 e AURE3, as que esperam documento pelo fator provável), sem refazer a winsorização: momento, MQO 0,0301 (t 3,02) para 0,0301 (t 3,01) e Fama-MacBeth 0,0310 (t 3,25) sem mudança; ln(B/M), MQO 1,847 (t 3,78) para 1,855 (t 3,78) e Fama-MacBeth 1,315 (t 2,44) para 1,325 (t 2,45). Nenhuma leitura de H5 a H8 muda.
+- **Preparado para a base viva:** `data/research/ff3_capitalizacao_auditoria_20261128` corrige 10 linhas pela quantidade do documento entregue até a data e anula a MBRF3 de 30/09/2025, com causa. **Falta** rodar a formação e a base viva com essa capitalização (passos no LEIA_ME da auditoria).
+- **Aberto, à espera de documento:** LEVE3 de 30/06/2012 a 31/03/2013 (valor 3 vezes maior), GOAU3 de 31/12/2015 e 31/03/2016, TELB4 de 31/03/2018, CGRA3 de 30/06/2020, RNEW3 de 31/12/2022 e 31/03/2023 e AXIA3 de 31/12/2025. A prova está em FRE ou em versão de ITR que a pasta não tem. Os ZIPs DFP e ITR de 2011 a 2019 não trazem a composição do capital, então antes de 2020 a quantidade só foi conferida pelos saltos entre formações vizinhas.
+- **Aberto, não examinado:** as 16 linhas sem ticker da classe `anterior_confere` da triagem, de companhias fora da amostra.
+- **Errata do dicionário da v17** (o texto descreve mal, os dados estão certos): `target_date` é o fim do trimestre seguinte à formação nas 11.768 linhas, não "entrada mais três meses"; `exit_date` fica até 5 dias antes do alvo em 74 linhas, pela regra `endpoint_roll_sessions`; `statement_age_days` tem limite de 200 dias na configuração, não 365.
+- **Painel, uma célula a conferir:** a receita da Cosern (BR_CVM_018139) em 30/09/2011 cita o ITR 3T11 v1 (documento 12251) com 837.448 mil no acumulado, e esse documento traz 1.214.301 mil no ZIP da CVM. O valor do painel é o da coluna comparativa do ITR 3T12. A Cosern não tem linha na base. No mais, o painel de 2011 a 2019 confere com a CVM: 10.762 demonstrações, ativo igual em 10.077 de 10.095, e as diferenças examinadas são erro de escala do formulário, com o painel certo.
+- **Preservação:** `painel_formacao`, `retornos_formacao` e `demonstracoes_anteriores` da `viva_20261125` só existem em `C:/motor_execucoes/bloco8_formacao_2/B/resultado`, que é staging. Copiar para `data/research` antes de qualquer limpeza.
+
 ## 0i. Limitações registradas na v17 (30/10/2026)
 
 - **Smart Fit 2T26 no painel PIT.** A versão 1 do ITR (documento 160180, 05/08/2026) traz a receita individual na coluna consolidada do trimestre, R$ 702,8 mi, e a versão 2 (160235, 06/08/2026) corrigiu para R$ 2.177,1 mi. A regra da v17 é a primeira versão arquivada, então ela lê a versão 1 com o erro: são 59 células da referência 2026-06-30, e `Fundamentals("v17").value` devolve R$ 702,8 mi. A base principal vai até a referência 2026-03-31, então nenhuma regressão usa esse dado; `metadados_regressoras` traz 6 dessas células. A leitura do reapresentado está certa.
