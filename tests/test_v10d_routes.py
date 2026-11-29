@@ -12,9 +12,9 @@ from test_knowledge_quarters import M, docs, row
 POLICY = {'enabled': True, 'version': 't', 'source': 'review'}
 
 
-def dda_engine(values, policy=None):
+def dda_engine(values, policy=None, **dictionary):
     engine = SimpleNamespace(rows=[], tolerance=Decimal('.01'), observation={'company_id': 'C'})
-    a = ResearchIndicators(engine, dict(components={}, dda_policy_source='CPC', **({'dda_dfc_confirmation': policy} if policy else {})))
+    a = ResearchIndicators(engine, dict(components={}, dda_policy_source='CPC', **({'dda_dfc_confirmation': policy} if policy else {}), **dictionary))
     a.component = lambda name, end, ttm=False: Cell(Decimal(str(values[name])), formula=name) if values.get(name) is not None else unavailable('absent')
     return a
 
@@ -150,3 +150,25 @@ def test_other_dva_retentions_released_only_when_opted_in_and_dfc_equals_dva():
     assert 'notes_review_of_other_DVA_retentions' in meta['pending_checks']
     for change in [dict(dda_dfc_candidate=4), dict(dda_dfc_candidate=None), dict(dva_retained=None)]:
         assert dda_engine(retention_values(**change), covered).result_dda('2023-03-31', False).value is None
+
+
+ALTERNATIVES = {'dda_dfc_alternatives': ['single', ['single', 'rou_single']]}
+
+
+def test_dfc_blocks_only_when_no_reading_agrees_with_dva():
+    base = construction_values(dva_own_construction=0, dda_dfc_candidate=7)
+    assert dda_engine(base).result_dda('2023-03-31', False).reasons >= {'known_DVA_DFC_scope_divergence'}
+    cell = dda_engine(base | dict(single=5), **ALTERNATIVES).result_dda('2023-03-31', False)
+    assert cell.value == 5 and cell.calculation['comparability'] == 'DFC_alternative_reading_within_limit'
+    assert cell.calculation['dfc_alternative_reading'] == {'agreeing': 'single', 'value': '5', 'divergent_main_reading': '7'}
+    summed = dda_engine(base | dict(single=3, rou_single=2), **ALTERNATIVES).result_dda('2023-03-31', False)
+    assert summed.value == 5 and summed.calculation['dfc_alternative_reading']['agreeing'] == 'single+rou_single'
+    for other in [dict(single=4), dict(single=3), dict(single=None)]:
+        assert dda_engine(base | other, **ALTERNATIVES).result_dda('2023-03-31', False).value is None
+
+
+def test_confirmation_accepts_an_agreeing_alternative_reading():
+    values = construction_values(dda_dfc_candidate=7, single=5)
+    assert dda_engine(values, POLICY).result_dda('2023-03-31', False).value is None
+    cell = dda_engine(values, POLICY, **ALTERNATIVES).result_dda('2023-03-31', False)
+    assert cell.value == 5 and cell.calculation['scope_assumption']['dda_dfc_addback'] == '5'

@@ -205,3 +205,17 @@ def test_four_valid_reported_quarters_with_distinct_receipts_produce_ttm():
     # The last quarter is not yet known at the earlier observation cutoff.
     earlier=KnowledgeQuarters(rows,dd,dd[-2],comparability_policy=policy())
     assert earlier.ttm(M,'2023-06-30').value is None
+
+
+def test_estimate_accepts_an_agreeing_alternative_dfc_reading():
+    from marketdata.analytics.research_indicators import ResearchIndicators
+
+    class WithAlternatives(CandidateCalculator):
+        dictionary = {'dda_dfc_alternatives': ['single']}
+        dfc_alternative_agrees = ResearchIndicators.dfc_alternative_agrees
+
+    values = {'dda_dva': 10, 'dda_dfc_candidate': 30}
+    assert estimate_dda(CandidateCalculator(values), '2023-12-31', False, Cell(None), EST).value is None
+    c = estimate_dda(WithAlternatives(values | {'single': 11}), '2023-12-31', False, Cell(None), EST)
+    assert c.value == 10 and c.calculation['secondary_source_checks'][0]['comparison'] == 'alternative_DFC_reading_within_limit'
+    assert estimate_dda(WithAlternatives(values | {'single': 20}), '2023-12-31', False, Cell(None), EST).value is None

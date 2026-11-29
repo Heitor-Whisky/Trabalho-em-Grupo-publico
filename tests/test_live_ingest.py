@@ -262,3 +262,16 @@ def test_a_new_dictionary_needs_its_own_version(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="versão própria"):
         update.prepare("x", root=tmp_path, dictionary=tmp_path / "novo.json")
     assert not (tmp_path / "motor").exists()
+
+
+def test_the_29_11_dictionary_only_adds_the_single_line_as_a_second_reading():
+    root = Path(__file__).resolve().parents[1]
+    old = json.loads((root / "data/audits/ebitda_dfc_20261128/current_dictionary_20261128.json").read_text("utf8"))
+    v10d = json.loads((root / update.CURRENT_DICTIONARY).read_text("utf8"))
+    new = json.loads((root / "data/audits/ebitda_dfc_20261129/current_dictionary_20261129.json").read_text("utf8"))
+    assert sorted(k for k in new if old.get(k) != new[k]) == ["components", "dda_dfc_alternatives", "dda_dfc_alternatives_source", "version"]
+    assert sorted(set(new["components"]) - set(old["components"])) == ["dda_dfc_single_line", "dda_rou_single_line"]
+    assert all(new["components"][k] == old["components"][k] for k in old["components"])
+    for name, origin in (("dda_dfc_single_line", "dda_dfc_candidate"), ("dda_rou_single_line", "dda_rou_candidate")):
+        assert {k: v for k, v in new["components"][name].items() if k != "source"} == {k: v for k, v in v10d["components"][origin].items() if k != "source"}
+    assert new["dda_dfc_alternatives"] == ["dda_dfc_single_line", ["dda_dfc_single_line", "dda_rou_single_line"]]
