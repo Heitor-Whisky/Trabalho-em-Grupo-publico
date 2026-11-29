@@ -30,6 +30,14 @@ def test_a_first_version_repeating_the_individual_column_is_proven_by_the_restat
     assert found.select("document_id", "substituta", "consolidado_v1", "consolidado_substituta").rows() == [("101", "A|ITR|2026-06-30|2|102", 702.8, 2177.0)]
 
 
+def test_a_first_version_repeating_the_individual_column_in_both_years_is_proven_too():
+    # Smart Fit DFP 2022 (124210): current and comparative both repeat the individual revenue; the curation detector misses it, the restatement proves it
+    rows = (_revenue("101", "ÚLTIMO", "2026-04-01", "2026-06-30", 702.8, 702.8) + _revenue("101", "PENÚLTIMO", "2025-04-01", "2025-06-30", 600.0, 600.0)
+            + _revenue("102", "ÚLTIMO", "2026-04-01", "2026-06-30", 2177.0, 702.8) + _revenue("102", "PENÚLTIMO", "2025-04-01", "2025-06-30", 1900.0, 600.0))
+    found = versions.proven(pl.DataFrame(rows, schema_overrides={"equity_column": pl.String}), _documents("101", "102"))
+    assert found["document_id"].to_list() == ["101"]
+
+
 @pytest.mark.parametrize("accounts, documents", [(_accounts(), _documents("101")),  # no restatement: nothing replaces it
                                                  (_accounts(second_consolidated=702.8), _documents("101", "102"))])  # the restatement repeats the error
 def test_without_a_restatement_that_fixes_it_the_first_version_stays(accounts, documents):
