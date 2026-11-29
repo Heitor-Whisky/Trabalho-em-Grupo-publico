@@ -41,4 +41,12 @@ python data/audits/instrumento_20261031/conferir_kit.py --base data/live/bases/v
 
 ## Resultado
 
-A preencher depois da rodada.
+Rodada de 29/11/2026, no Windows, do commit 379e5fe (fase 1) e do 0c19d1e (fase 2, só com as exceções de limite).
+
+- **Formação:** as rodadas A e B, de 32 segundos cada, têm 62 datas, 18.936 linhas e 430 companhias. Contra o Bloco 8, 8 arquivos saíram iguais byte a byte, e no painel mudaram só as 22 células de `market_value` do log, sem ruído ([comparacao.json](formacao/comparacao.json)).
+- **Marcas:** `capitalizacao_viva_corrigida` passa de falso para verdadeiro nas 22 linhas, e nada mais muda ([relatorio.json](../../../research/base_viva_auditoria_20261128/relatorio.json)).
+- **Base:** a trava passou ([trava.json](trava.json)). Nenhuma linha nova ou retirada. Em `base_principal`, mudaram 110 células pela capitalização e 22 pela marca, todas nas 22 linhas. Mudaram também 153 cópias winsorizadas, recalculadas pelos limites novos: 124 nas próprias linhas corrigidas e 29 em 10 linhas de outras companhias, em 31/12/2015, 31/03/2016 e 30/09/2025. Em `observacoes_auditadas`, o arquivo que o release publica e que não tem as cópias winsorizadas, mudaram 132 células, todas nas 22 linhas: `market_value`, `ln_me`, `bm`, `ln_bm`, `bm_pl_total` e a marca.
+- **Cinco limites que andam mais de 10%:** a winsorização corta cada variável nos percentis de cada data. Em cinco casos, a linha corrigida era a observação da cauda que fixava o corte, e com o valor certo o corte muda para todas as companhias daquela data. Quatro são da GOAU3 (BR_CVM_008656) em 31/12/2015 e 31/03/2016, cujo `bm` caía de 19,68 para 8,82 e de 12,00 para 5,38. O quinto é a BR_CVM_020788 em 30/09/2025, cujo `bm` de 0,0664 estava abaixo do limite inferior antigo. Cada um tem exceção nominal, com o motivo, em [trava.py](trava.py).
+- **Cópia:** `data/live/bases/viva_20261125_auditoria`, 76 arquivos. `base_principal.parquet` tem sha256 `02b74ab3…5743` e `observacoes_auditadas.parquet`, `acaed5e9…e3c8`, os que a trava aprovou.
+- **Release `bloco8_3`:** registrado em `data/live/bloco8_3` e marcado como `latest`, com anterior `bloco8_2`. A conferência da leitura cobriu 4.447.535 células em 63 datas, sem diferença, e o oráculo de look-ahead viu 411.201 células, sem vazamento. A do catálogo passou nos 30 indicadores. Cópias do `release.json`, do manifesto e das duas conferências estão em [release_bloco8_3](release_bloco8_3/release.json), porque `data/live/bloco8_3` não é versionado.
+- **Kit:** `conferir_kit --so-colunas` contra o `bloco8_1` passou em `roa_pct`, `cfo_assets_pct` e `equity_assets_pct`, com diferença máxima de 1,8e-12 ([conferencia_kit.json](conferencia_kit.json)). Essa opção não refaz a família de hipóteses.

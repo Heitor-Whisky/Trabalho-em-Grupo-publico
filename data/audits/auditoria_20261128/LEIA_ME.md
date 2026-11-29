@@ -94,13 +94,9 @@ Antes de 2020, a triagem não teve como varrer todas as linhas, porque os ZIPs D
 
 [corrigir.py](../../research/ff3_capitalizacao_auditoria_20261128/corrigir.py) grava a capitalização nova: a do Bloco 8 com as 22 linhas decididas (10 de `decisoes_quantidade.csv` e 12 de `decisoes_documentos.csv`). As travas são as do `corrigir.py` do Bloco 8. Mudam só `me_documental` e duas colunas de registro, `me_documental_antes_auditoria` e `correcao_auditoria`. O log das linhas está em [correcoes_capitalizacao_auditoria.csv](../../research/ff3_capitalizacao_auditoria_20261128/correcoes_capitalizacao_auditoria.csv).
 
-## O que falta para a base viva nova
+## A base viva nova
 
-Esta pasta entrega a capitalização. A base viva só muda quando a cadeia rodar de novo, na máquina do projeto:
-
-1. Formação viva com `market_capitalization` apontando para `data/research/ff3_capitalizacao_auditoria_20261128/capitalizacao_documental_contemporanea.parquet`.
-2. Camadas da base viva com `correcoes_capitalizacao_auditoria.csv` acrescentado a `live_capitalization`, para a marca `capitalizacao_viva_corrigida` cobrir as 22 linhas.
-3. Base viva, trava contra a `viva_20261125` (só as 22 linhas, a winsorização das datas delas e a marca podem mudar), portão de qualidade e release.
+A cadeia rodou em 29/11/2026, e a base viva com a capitalização corrigida é a `viva_20261125_auditoria`, do release `bloco8_3`, que passou a ser o `latest`. A formação, as marcas, a base e a trava contra a `viva_20261125` estão em [base_viva](base_viva/LEIA_ME.md). Só mudaram as 22 linhas, a marca `capitalizacao_viva_corrigida` e as cópias winsorizadas das datas delas. Cinco limites de winsorização andaram mais de 10%, porque a linha corrigida era a da cauda.
 
 ## Sensibilidade na v17
 

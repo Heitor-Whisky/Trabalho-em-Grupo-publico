@@ -216,6 +216,8 @@ python -m marketdata atualizar base bloco8_2 --base data/live/bases/viva_2026112
 - **Janeiro (31/12/2026):** as linhas de 31/12 leem o ITR do 3T26, de referência 2026-09-30. `reference_end` da configuração tem de ir a 2026-09-30, ou elas saem por `outside_reference_period`; `configurar.py` hoje só move `market_coverage_end` e `assessment_date`.
 - **Trava:** além dos três passos em `base_principal`, `trava.py` compara `observacoes_auditadas` (o que o release publica) com o da v17, célula a célula, contra as células da formação já classificadas.
 - **Release com a base:** `atualizar base` copia o release anterior byte a byte e acrescenta `formation_rows` (as linhas auditadas da base, que os múltiplos leem). Um release contábil ou de mercado novo não herda a base, que pertence ao painel e ao mercado em que foi preparada.
+- **Correção da capitalização (auditoria de 28/11/2026):** a `viva_20261125_auditoria` (release `bloco8_3`) refaz a `viva_20261125` trocando só a capitalização de 22 linhas. A cadeia, de `configurar_formacao.py` a `copiar.py`, está em [data/audits/auditoria_20261128/base_viva](../../data/audits/auditoria_20261128/base_viva/LEIA_ME.md), com uma trava em cada passo contra a rodada do Bloco 8.
+- **Múltiplos:** `conferir_catalogo.py` confere o P/VP e o `ln_me` contra a base que o próprio release publica (`formation_rows`), não contra a da v17. Na v17 é o mesmo arquivo.
 
 ## O que foi provado
 
