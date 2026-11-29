@@ -57,6 +57,12 @@ def estimate_dda(calculator, end, ttm, validated, policy):
         delta=a.value-b.value;limit=engine.reconciliation_limit([a,b])
         if abs(delta)>limit:
             rou=calculator.component('dda_rou_candidate',finish,annual)
+            agrees=getattr(calculator,'dfc_alternative_agrees',lambda *args,**kw:None)
+            alternative=agrees(a,lambda name:calculator.component(name,finish,annual),engine.reconciliation_limit)
+            if alternative is not None:
+                checks.append({'end':finish,'ttm':annual,'comparison':'alternative_DFC_reading_within_limit',
+                               'reading':alternative.calculation.get('dfc_reading'),'value':str(alternative.value),'divergent_main_reading':str(b.value)})
+                continue
             if rou.value is None or rou.reasons or abs(delta-rou.value)>engine.reconciliation_limit([a,b,rou]):
                 return unavailable('estimated_DDA_known_DVA_DFC_disagreement',[a,b])
             checks.append({'end':finish,'ttm':annual,'comparison':'explained_by_separate_ROU',

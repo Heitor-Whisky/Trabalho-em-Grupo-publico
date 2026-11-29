@@ -53,6 +53,7 @@ class ResearchIndicators(AdvancedIndicators):
             if dfc.value is not None:
                 if abs(a.value-dfc.value)<=self.comparison_limit([a,dfc]):comparison='DFC_within_comparison_limit'
                 elif rou.value is not None and abs(a.value-dfc.value-rou.value)<=self.comparison_limit([a,dfc,rou]):comparison='DFC_plus_separate_ROU_within_limit'
+                elif self.dfc_alternative_agrees(a,source) is not None:comparison='DFC_alternative_reading_within_limit'
                 else:return None
             # A zero annual/YTD total cannot hide nonzero reported subwindows.
             periods=sorted({(r['start_date'],r['end_date']) for r in scoped.rows if r.get('start_date')
@@ -126,6 +127,28 @@ class ResearchIndicators(AdvancedIndicators):
                 return unavailable('reported_subperiod_scope_conflict',[cell]),checks
         return None,checks
 
+    def dfc_alternative_agrees(self,dda,get,limit=None):
+        """Opt-in (``dda_dfc_alternatives`` lists components): another reading of the
+        DFC add-back, such as the single line of v17, that agrees with the DVA D&A.
+        The DFC only blocks when no reading agrees. Returns the agreeing reading."""
+        limit=limit or self.comparison_limit
+        if dda.value is None:return None
+        for entry in self.dictionary.get('dda_dfc_alternatives',()):
+            names=[entry] if isinstance(entry,str) else list(entry)
+            parts=[get(name) for name in names]
+            alt=parts[0] if len(parts)==1 else arithmetic(parts,[1]*len(parts),'DFC_alternative_reading:'+'+'.join(names))
+            if alt.value is not None and not alt.reasons and abs(dda.value-alt.value)<=limit([dda,*parts]):
+                alt=deepcopy(alt);alt.calculation=dict(alt.calculation,dfc_reading='+'.join(names))
+                return alt
+        return None
+
+    def _agreeing_dfc(self,dda,end,ttm):
+        """The DFC reading that agrees with the DVA D&A: the main one, else an opt-in alternative."""
+        dfc=self.component('dda_dfc_candidate',end,ttm)
+        if dfc.value is not None and not dfc.reasons and abs(dda.value-dfc.value)<=self.comparison_limit([dda,dfc]):
+            return dfc
+        return self.dfc_alternative_agrees(dda,lambda name:self.component(name,end,ttm))
+
     def _dfc_confirmed_scope(self,dda,construction,end,ttm):
         """Opt-in: nonzero own-construction revenue (DVA 7.01.03) does not block
         when the DVA D&A equals the indirect-method DFC add-back.
@@ -137,8 +160,8 @@ class ResearchIndicators(AdvancedIndicators):
         policy=self.dictionary.get('dda_dfc_confirmation') or {}
         if not policy.get('enabled') or dda.value is None or dda.reasons or construction.reasons:
             return None
-        dfc=self.component('dda_dfc_candidate',end,ttm)
-        if dfc.value is None or dfc.reasons or abs(dda.value-dfc.value)>self.comparison_limit([dda,dfc]):
+        dfc=self._agreeing_dfc(dda,end,ttm)
+        if dfc is None:
             return None
         return {'dfc':dfc,'assumption':{'hypothesis':'dva_dda_scope_confirmed_by_dfc_addback','version':policy['version'],
             'concept':'dda_income','dda_dva':str(dda.value),'dda_dfc_addback':str(dfc.value),'own_construction_revenue':str(construction.value),
@@ -154,8 +177,8 @@ class ResearchIndicators(AdvancedIndicators):
         if (not policy.get('enabled') or 'other_retentions' not in policy.get('covers',())
                 or dda.value is None or dda.reasons or retained.reasons):
             return None
-        dfc=self.component('dda_dfc_candidate',end,ttm)
-        if dfc.value is None or dfc.reasons or abs(dda.value-dfc.value)>self.comparison_limit([dda,dfc]):
+        dfc=self._agreeing_dfc(dda,end,ttm)
+        if dfc is None:
             return None
         confirmed=deepcopy(dfc)
         confirmed.calculation=dict(confirmed.calculation,scope_assumption={
@@ -255,12 +278,14 @@ class ResearchIndicators(AdvancedIndicators):
         # v12 operand scope: a DFC read from an individual-equivalent operand is not an independent confirmation that can
         # block a DVA built from consolidated rows only; the divergent DFC stays in the lineage.
         operand_scope=getattr(self.engine,'operand_scope_dependent',lambda cell:False)
-        rejected_dfc=None
+        rejected_dfc=None;alternative=None
         if dfc.value is not None:
             if abs(dda.value-dfc.value)<=self.comparison_limit([dda,dfc]):comparison='DFC_within_comparison_limit'
             elif rou.value is not None and abs(dda.value-dfc.value-rou.value)<=self.comparison_limit([dda,dfc,rou]):comparison='DFC_plus_separate_ROU_within_limit'
             elif operand_scope(dfc) and not operand_scope(dda):
                 comparison='DFC_scope_operand_divergence_not_independent_confirmation';rejected_dfc=dfc
+            elif (alternative:=self.dfc_alternative_agrees(dda,lambda name:self.component(name,end,ttm))) is not None:
+                comparison='DFC_alternative_reading_within_limit';rejected_dfc=dfc
             else:return unavailable('known_DVA_DFC_scope_divergence',[dda,dfc,rou])
         elif dfc.origins:
             # Do not hide known disagreements in available YTD source values
@@ -268,7 +293,9 @@ class ResearchIndicators(AdvancedIndicators):
             for offset in range(4 if ttm else 1):
                 e=quarter_end(end,-offset);fiscal=e[:4]+'-01-01'
                 candidates=[];candidate_cells=[];substituted=[]
-                for concept in ['dda_dva','dda_dfc_candidate','dda_rou_candidate']:
+                entries=[[e] if isinstance(e,str) else list(e) for e in self.dictionary.get('dda_dfc_alternatives',())]
+                alternatives=list(dict.fromkeys(n for e in entries for n in e))
+                for concept in ['dda_dva','dda_dfc_candidate','dda_rou_candidate']+alternatives:
                     r=self.rules[concept];rows=[x for x in self.engine.rows if x['start_date']==fiscal and x['end_date']==e
                         and x['statement_type'] in r['statements'] and label_matches(x['account_name'],r['names'],r)
                         and (not r.get('code') or x['account_code']==r['code'])
@@ -285,7 +312,13 @@ class ResearchIndicators(AdvancedIndicators):
                     substituted.append(any(x.get('scope_operand_equivalence') for x in rows))
                     candidates.append(next(iter(values)) if len(values)==1 else None)
                     candidate_cells.append(Cell(candidates[-1],origins={x['canonical_id'] for x in rows}))
-                a,b,c=candidates
+                a,b,c=candidates[:3]
+                found=dict(zip(alternatives,zip(candidates[3:],candidate_cells[3:])))
+                def agrees(entry):
+                    values=[found[n][0] for n in entry]
+                    return a is not None and None not in values and abs(a-sum(values))<=self.comparison_limit([candidate_cells[0]]+[found[n][1] for n in entry])
+                if any(agrees(e) for e in entries):
+                    continue  # another DFC reading agrees with the DVA in this window
                 if substituted[1] and not substituted[0]:
                     continue  # v12 operand scope: the individual-equivalent DFC does not confirm or block the consolidated DVA
                 if substituted[0] and not substituted[1] and a is not None and b is not None and abs(a-b)>self.comparison_limit(candidate_cells[:2]):
@@ -296,7 +329,8 @@ class ResearchIndicators(AdvancedIndicators):
                     return unavailable('known_YTD_DVA_DFC_scope_divergence',[dda,dfc,rou])
             comparison='DFC_temporal_series_incomplete_DVA_primary_validated'
         validators=([structural,scope]+([] if attestation else [construction])+([confirmation['dfc']] if confirmation else [])
-                    +([retention_confirmation] if retention_confirmation is not None else []))
+                    +([retention_confirmation] if retention_confirmation is not None else [])
+                    +([alternative] if alternative is not None else []))
         dda=arithmetic([dda]+validators,[1]+[0]*len(validators),'DVA_result_DDA_primary_with_statement_scope_checks')
         if confirmation:
             dda.calculation['scope_assumption']=confirmation['assumption']
@@ -306,7 +340,10 @@ class ResearchIndicators(AdvancedIndicators):
             reported_subperiod_checks=annual_checks)
         if reconciliation_waived:
             dda.calculation['dda_fallback'] = 'direct_dda_dva_structural_reconciliation_waived'
-        if rejected_dfc is not None:
+        if alternative is not None:
+            dda.calculation['dfc_alternative_reading']={'agreeing':alternative.calculation.get('dfc_reading'),'value':str(alternative.value),
+                'divergent_main_reading':str(rejected_dfc.value)}
+        elif rejected_dfc is not None:
             dda.calculation['rejected_scope_operand_alternatives']=[{'concept':'dda_dfc_candidate','value':str(rejected_dfc.value),
                 'rejection':'scope_operand_route_contradicted_by_consolidated_route','calculation':rejected_dfc.calculation}]
         return dda
