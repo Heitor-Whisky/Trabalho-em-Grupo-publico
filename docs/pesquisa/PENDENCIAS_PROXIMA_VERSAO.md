@@ -63,7 +63,7 @@ base. O plano está em [PLANO_V17.md](PLANO_V17.md).
 
 Auditoria do programa, da v17 e da base viva `viva_20261125`, com reprodução por caminho independente. O registro está em [data/audits/auditoria_20261128](../../data/audits/auditoria_20261128/LEIA_ME.md). Decisão do pesquisador em 28/11/2026: a v17 não é editada, e a correção entra só na base viva.
 
-- **Errata da v17, valor de mercado com quantidade de ações errada.** Atinge `market_value`, `ln_me` e `ln_bm` destas linhas, na v17 e na `viva_20261125`, que herda os valores. O valor de mercado é quantidade vezes preço, e a quantidade usada não é a do ITR ou DFP já entregue na data.
+- **Errata da v17, valor de mercado com quantidade de ações errada.** Atinge `market_value`, `ln_me`, `bm`, `ln_bm` e `bm_pl_total` destas linhas, e as cópias winsorizadas das suas datas, na v17 e na `viva_20261125`, que herda os valores. O valor de mercado é quantidade vezes preço, e a quantidade usada não é a do ITR ou DFP já entregue na data.
 
   | Ticker | Formações | Valor na v17 contra o do documento |
   |---|---|---|
@@ -84,7 +84,7 @@ Auditoria do programa, da v17 e da base viva `viva_20261125`, com reprodução p
   | AXIA3 | 31/12/2025 | 35% maior |
 
 - **Efeito nas hipóteses.** Com as 22 linhas corrigidas pelo valor documental (20 no conjunto mercado), sem refazer a winsorização: momento, MQO 0,0301 (t 3,02) para 0,0301 (t 3,01) e Fama-MacBeth 0,0310 (t 3,25) para 0,0310 (t 3,24); ln(B/M), MQO 1,847 (t 3,78) para 1,851 (t 3,78) e Fama-MacBeth 1,315 (t 2,44) para 1,316 (t 2,44). Nenhuma leitura de H5 a H8 muda.
-- **Preparado para a base viva:** `data/research/ff3_capitalizacao_auditoria_20261128` corrige 22 linhas pela quantidade do documento entregue até a data. Dez vêm da triagem desde 2020. Doze vêm dos documentos da CVM baixados em 28/11/2026, entre elas a MBRF3 de 30/09/2025, que a primeira rodada tinha anulado. **Falta** rodar a formação e a base viva com essa capitalização (passos no LEIA_ME da auditoria).
+- **Preparado para a base viva:** `data/research/ff3_capitalizacao_auditoria_20261128` corrige 22 linhas pela quantidade do documento entregue até a data. Dez vêm da triagem desde 2020. Doze vêm dos documentos da CVM baixados em 28/11/2026, entre elas a MBRF3 de 30/09/2025, que a primeira rodada tinha anulado. **Feito em 29/11/2026:** a base viva `viva_20261125_auditoria` (release `bloco8_3`, o `latest`) usa essa capitalização ([cadeia e resultado](../../data/audits/auditoria_20261128/base_viva/LEIA_ME.md)).
 - **Resolvido, antes à espera de documento:** LEVE3, GOAU3, TELB4, CGRA3, RNEW3, AXIA3 e MBRF3, com os documentos em `data/audits/auditoria_20261128/documentos`. Os ZIPs DFP e ITR de 2011 a 2019 não trazem a composição do capital, então antes de 2020 a quantidade só foi conferida pelos saltos entre formações vizinhas.
 - **Aberto, não examinado:** as 16 linhas sem ticker da classe `anterior_confere` da triagem, de companhias fora da amostra.
 - **Errata do dicionário da v17** (o texto descreve mal, os dados estão certos): `target_date` é o fim do trimestre seguinte à formação nas 11.768 linhas, não "entrada mais três meses"; `exit_date` fica até 5 dias antes do alvo em 74 linhas, pela regra `endpoint_roll_sessions`; `statement_age_days` tem limite de 200 dias na configuração, não 365.

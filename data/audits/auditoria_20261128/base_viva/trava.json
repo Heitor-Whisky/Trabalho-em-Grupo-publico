@@ -1,0 +1,136 @@
+{
+ "tudo_ok": true,
+ "checagens": {
+  "esquema": "ok",
+  "linhas": "ok",
+  "celulas": "ok",
+  "recalculo_winsor": "ok",
+  "limites": "ok",
+  "recalculo_historico": "ok",
+  "dicionario": "ok",
+  "cenarios": "ok"
+ },
+ "linhas": {
+  "novas": 0,
+  "retiradas": 0,
+  "sem_causa": 0
+ },
+ "celulas_por_causa": {
+  "capitalizacao_auditoria": 110,
+  "limites_recalculados": 153,
+  "marca_capitalizacao_auditoria": 22
+ },
+ "fora_das_causas": [],
+ "causas_sem_celula": [],
+ "limites_acima_de_10pct": 0,
+ "excecoes_de_limite": [
+  {
+   "variable": "bm",
+   "signal_date": "2025-09-30",
+   "reason": "limite inferior (1%) de 0,0852 para 0,1061: a linha corrigida BR_CVM_020788 tinha bm 0,0664, abaixo do limite antigo, e passa a 0,1015; era a observação da cauda que fixava o limite"
+  },
+  {
+   "variable": "bm_pl_total",
+   "signal_date": "2015-12-31",
+   "reason": "limite superior (99%) de 38,25 para 27,06: a linha corrigida BR_CVM_008656 (GOAU3) tinha bm_pl_total 51,49 e passa a 23,09; era a observação da cauda"
+  },
+  {
+   "variable": "bm",
+   "signal_date": "2015-12-31",
+   "reason": "limite superior (w25) de 17,21 para 10,55: a linha corrigida BR_CVM_008656 (GOAU3) tinha bm 19,68 e passa a 8,82; era a observação da cauda"
+  },
+  {
+   "variable": "bm",
+   "signal_date": "2016-03-31",
+   "reason": "limite superior (w25) de 10,33 para 8,92: a linha corrigida BR_CVM_008656 (GOAU3) tinha bm 12,00 e passa a 5,38; era a observação da cauda"
+  },
+  {
+   "variable": "ln_bm",
+   "signal_date": "2015-12-31",
+   "reason": "limite superior (w25) de 2,844 para 2,336: a linha corrigida BR_CVM_008656 (GOAU3) tinha ln_bm 2,979 e passa a 2,177; era a observação da cauda"
+  }
+ ],
+ "observacoes_auditadas": {
+  "linhas_so_num_lado": 0,
+  "colunas_comparadas": 727,
+  "celulas": 132,
+  "por_coluna": {
+   "bm": 22,
+   "bm_pl_total": 22,
+   "capitalizacao_viva_corrigida": 22,
+   "ln_bm": 22,
+   "ln_me": 22,
+   "market_value": 22
+  },
+  "fora_das_22_linhas_ou_das_colunas": [],
+  "linhas_com_mudanca": 22,
+  "esquema": {
+   "so_a": [],
+   "so_b": [],
+   "tipos": {}
+  },
+  "ok": true,
+  "colunas_que_leem_market_value": [
+   "bm",
+   "bm_available_from",
+   "bm_components_consistent",
+   "bm_cutoff_mark",
+   "bm_known_at_signal",
+   "bm_mixed_scope",
+   "bm_pl_total",
+   "bm_pl_total_available_from",
+   "bm_pl_total_components_consistent",
+   "bm_pl_total_cutoff_mark",
+   "bm_pl_total_known_at_signal",
+   "bm_pl_total_mixed_scope",
+   "bm_pl_total_routes",
+   "bm_routes",
+   "capitalizacao_viva_corrigida",
+   "complete_mercado",
+   "complete_mercado_anterior",
+   "escopo_equivalente_b3",
+   "ln_bm",
+   "ln_bm_available_from",
+   "ln_bm_components_consistent",
+   "ln_bm_cutoff_mark",
+   "ln_bm_known_at_signal",
+   "ln_bm_mixed_scope",
+   "ln_bm_routes",
+   "ln_me",
+   "ln_me_available_from",
+   "ln_me_components_consistent",
+   "ln_me_cutoff_mark",
+   "ln_me_known_at_signal",
+   "ln_me_mixed_scope",
+   "ln_me_routes",
+   "market_value",
+   "model_all_known_at_signal",
+   "model_any_mixed_scope",
+   "model_available_from"
+  ]
+ },
+ "valores_corrigidos": {
+  "ok": true,
+  "base_principal.parquet": {
+   "linhas": {
+    "a": 22,
+    "b": 22
+   },
+   "divergentes": []
+  },
+  "observacoes_auditadas.parquet": {
+   "linhas": {
+    "a": 22,
+    "b": 22
+   },
+   "divergentes": []
+  }
+ },
+ "sha256": {
+  "manifest.json": "bf6ecd5ac345be692c9a4d694f58c36ace31e297f1a064a7d2037aae747cf7b9",
+  "config_used.json": "46da87d3c97da016d37d3fcf4a9380f4a6a46011ae7e033952ff85de34f41da0",
+  "base_principal.parquet": "02b74ab382a5f82d142445291ef3e7310badd6a88a661996c95e6a92468a5743",
+  "observacoes_auditadas.parquet": "acaed5e9e3bf1f4fa659bfedf1a2e9dfe4f83d1a196c95bd25eb94d151e3e3c8",
+  "base.json": "c7949a8bc2fd44f27b200fb6d4f5699397f839eb9ad88abd56eadc549b137e8a"
+ }
+}

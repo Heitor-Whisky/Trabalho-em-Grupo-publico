@@ -1,0 +1,31 @@
+{
+ "fontes": {
+  "formacao_B": {
+   "caminho": "C:/motor_execucoes/auditoria_20261128_formacao/B/resultado/painel_formacao.parquet",
+   "sha256": "8c1afa07e25b82db0453e79201d11de6cfdab9fb89f85ecaca6e296d54a9ca0a"
+  },
+  "formacao_A": {
+   "caminho": "C:/motor_execucoes/auditoria_20261128_formacao/A/resultado/painel_formacao.parquet",
+   "sha256": "a6219760e3997601e8bd806f6acec24b21524c8f63f210bc5867b23cc174765e"
+  },
+  "log_auditoria": {
+   "caminho": "data/research/ff3_capitalizacao_auditoria_20261128/correcoes_capitalizacao_auditoria.csv",
+   "sha256": "04fb36e215e882ecba217f31ecd35e6463d0464d7df17b80cdfc31ab724c76ea"
+  },
+  "marcas_bloco8": {
+   "caminho": "data/research/base_viva_bloco8_20261126/marcas.csv",
+   "sha256": "85515488541fff62f49b2c1be92577c22198895d6da4316e7847ae583ae45641"
+  },
+  "metadados_bloco8": {
+   "caminho": "data/research/base_viva_bloco8_20261126/metadados.parquet",
+   "sha256": "1516775555b160b35d612d3fd742d12fb22fe51d3a71a653bf9025206c157218"
+  }
+ },
+ "fontes_do_bloco8": "as de data/research/base_viva_bloco8_20261126/manifest.json, conferidas pelo sha256",
+ "saidas": {
+  "marcas.csv": {
+   "linhas": 18936,
+   "sha256": "0a3b063a1828a0f169b2a7b3ecb24bf73401f621a3f6f1c7da1d779ef6793b3e"
+  }
+ }
+}

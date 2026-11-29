@@ -1,0 +1,2311 @@
+{
+  "release": "bloco7_1",
+  "created_at": "2026-11-25T17:30:18.251012+00:00",
+  "rows": 19537,
+  "companies": 430,
+  "columns": 407,
+  "new_companies": 1,
+  "new_companies_with_rows": 290,
+  "new_rows": 308,
+  "new_rows_by_year": [
+    {
+      "year": "2023",
+      "len": 1
+    },
+    {
+      "year": "2024",
+      "len": 4
+    },
+    {
+      "year": "2025",
+      "len": 7
+    },
+    {
+      "year": "2026",
+      "len": 296
+    }
+  ],
+  "new_rows_null_external_columns": [
+    "selection_knowledge_date",
+    "instrument_id",
+    "ticker",
+    "isin",
+    "selection_status",
+    "selection_reason",
+    "calculable_candidates",
+    "candidate_count",
+    "presence",
+    "calculable",
+    "full_history",
+    "coverage_fraction",
+    "mean_daily_volume",
+    "effective_calendar_days",
+    "max_no_trade_run",
+    "total_volume",
+    "total_trades",
+    "cutoff",
+    "liquidity_50",
+    "liquidity_80",
+    "liquidity_95",
+    "provider_symbol",
+    "occurrence_start",
+    "occurrence_end",
+    "return_yahoo_adj_3m",
+    "entry_3m",
+    "target_3m",
+    "exit_3m",
+    "entry_adjusted_3m",
+    "exit_adjusted_3m",
+    "return_status_3m",
+    "elapsed_calendar_days_3m",
+    "return_extreme_review_3m",
+    "quality_alerts_3m",
+    "reasons_3m",
+    "price_primary_3m",
+    "primary_3m",
+    "technical_available_3m",
+    "off_calendar_rows_in_path_3m",
+    "entry_b3_business_observed_3m",
+    "exit_b3_business_observed_3m",
+    "return_yahoo_adj_6m",
+    "entry_6m",
+    "target_6m",
+    "exit_6m",
+    "entry_adjusted_6m",
+    "exit_adjusted_6m",
+    "return_status_6m",
+    "elapsed_calendar_days_6m",
+    "return_extreme_review_6m",
+    "quality_alerts_6m",
+    "reasons_6m",
+    "price_primary_6m",
+    "primary_6m",
+    "technical_available_6m",
+    "off_calendar_rows_in_path_6m",
+    "entry_b3_business_observed_6m",
+    "exit_b3_business_observed_6m",
+    "return_yahoo_adj_12m",
+    "entry_12m",
+    "target_12m",
+    "exit_12m",
+    "entry_adjusted_12m",
+    "exit_adjusted_12m",
+    "return_status_12m",
+    "elapsed_calendar_days_12m",
+    "return_extreme_review_12m",
+    "quality_alerts_12m",
+    "reasons_12m",
+    "price_primary_12m",
+    "primary_12m",
+    "technical_available_12m",
+    "off_calendar_rows_in_path_12m",
+    "entry_b3_business_observed_12m",
+    "exit_b3_business_observed_12m",
+    "window_start",
+    "window_end",
+    "effective_start",
+    "effective_end",
+    "expected_sessions",
+    "covered_sessions",
+    "traded_sessions"
+  ],
+  "restated_rows": 21221,
+  "late_refiled_documents": 173,
+  "observation_columns_refreshed_from_lineage": {},
+  "observation_metadata_refreshed_from_lineage": {
+    "comparability_policy": 0,
+    "comparability_policy_version": 0,
+    "comparability_policy_sha256": 0,
+    "same_day_multiple_documents_alert": 0
+  },
+  "previous_keys_changed": [
+    {
+      "causa": "bloco7_1: corte do reapresentado de 2026-08-24 para 2026-11-24, documentos 161161",
+      "linhas": 25,
+      "companhias": 1,
+      "colunas": 25
+    },
+    {
+      "causa": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "linhas": 2491,
+      "companhias": 137,
+      "colunas": 58
+    }
+  ],
+  "companies_with_documented_changes": [
+    "BR_CVM_000094",
+    "BR_CVM_000701",
+    "BR_CVM_001520",
+    "BR_CVM_002100",
+    "BR_CVM_002437",
+    "BR_CVM_002453",
+    "BR_CVM_002577",
+    "BR_CVM_003077",
+    "BR_CVM_003204",
+    "BR_CVM_003549",
+    "BR_CVM_004448",
+    "BR_CVM_004537",
+    "BR_CVM_004669",
+    "BR_CVM_004693",
+    "BR_CVM_004820",
+    "BR_CVM_005258",
+    "BR_CVM_005380",
+    "BR_CVM_005762",
+    "BR_CVM_005770",
+    "BR_CVM_006173",
+    "BR_CVM_006211",
+    "BR_CVM_007870",
+    "BR_CVM_008133",
+    "BR_CVM_008192",
+    "BR_CVM_008575",
+    "BR_CVM_009083",
+    "BR_CVM_009393",
+    "BR_CVM_009415",
+    "BR_CVM_009539",
+    "BR_CVM_010880",
+    "BR_CVM_011215",
+    "BR_CVM_011223",
+    "BR_CVM_011258",
+    "BR_CVM_011312",
+    "BR_CVM_011592",
+    "BR_CVM_011975",
+    "BR_CVM_011991",
+    "BR_CVM_012696",
+    "BR_CVM_013030",
+    "BR_CVM_013285",
+    "BR_CVM_013439",
+    "BR_CVM_013773",
+    "BR_CVM_014109",
+    "BR_CVM_014176",
+    "BR_CVM_014443",
+    "BR_CVM_014460",
+    "BR_CVM_015458",
+    "BR_CVM_016292",
+    "BR_CVM_016306",
+    "BR_CVM_016632",
+    "BR_CVM_016993",
+    "BR_CVM_017450",
+    "BR_CVM_018309",
+    "BR_CVM_018368",
+    "BR_CVM_018597",
+    "BR_CVM_018708",
+    "BR_CVM_018821",
+    "BR_CVM_019100",
+    "BR_CVM_019550",
+    "BR_CVM_019623",
+    "BR_CVM_019739",
+    "BR_CVM_019879",
+    "BR_CVM_019992",
+    "BR_CVM_020010",
+    "BR_CVM_020036",
+    "BR_CVM_020044",
+    "BR_CVM_020060",
+    "BR_CVM_020125",
+    "BR_CVM_020257",
+    "BR_CVM_020362",
+    "BR_CVM_020435",
+    "BR_CVM_020621",
+    "BR_CVM_020630",
+    "BR_CVM_020702",
+    "BR_CVM_020745",
+    "BR_CVM_020990",
+    "BR_CVM_021008",
+    "BR_CVM_021016",
+    "BR_CVM_021040",
+    "BR_CVM_021067",
+    "BR_CVM_021091",
+    "BR_CVM_021237",
+    "BR_CVM_021342",
+    "BR_CVM_021636",
+    "BR_CVM_022012",
+    "BR_CVM_022055",
+    "BR_CVM_022187",
+    "BR_CVM_022357",
+    "BR_CVM_022608",
+    "BR_CVM_022675",
+    "BR_CVM_022780",
+    "BR_CVM_023310",
+    "BR_CVM_023426",
+    "BR_CVM_023574",
+    "BR_CVM_023825",
+    "BR_CVM_024112",
+    "BR_CVM_024260",
+    "BR_CVM_024317",
+    "BR_CVM_024716",
+    "BR_CVM_024805",
+    "BR_CVM_025003",
+    "BR_CVM_025046",
+    "BR_CVM_025070",
+    "BR_CVM_025119",
+    "BR_CVM_025160",
+    "BR_CVM_025186",
+    "BR_CVM_025208",
+    "BR_CVM_025232",
+    "BR_CVM_025259",
+    "BR_CVM_025283",
+    "BR_CVM_025330",
+    "BR_CVM_025402",
+    "BR_CVM_025453",
+    "BR_CVM_025461",
+    "BR_CVM_025496",
+    "BR_CVM_025518",
+    "BR_CVM_025534",
+    "BR_CVM_025550",
+    "BR_CVM_025585",
+    "BR_CVM_025682",
+    "BR_CVM_025704",
+    "BR_CVM_025747",
+    "BR_CVM_025763",
+    "BR_CVM_025780",
+    "BR_CVM_025836",
+    "BR_CVM_025879",
+    "BR_CVM_025895",
+    "BR_CVM_025917",
+    "BR_CVM_025950",
+    "BR_CVM_025984",
+    "BR_CVM_026034",
+    "BR_CVM_026077",
+    "BR_CVM_026441",
+    "BR_CVM_026620",
+    "BR_CVM_027057",
+    "BR_CVM_027626",
+    "BR_CVM_027650",
+    "BR_CVM_027740"
+  ],
+  "unexpected_changes": [],
+  "inputs": {
+    "previous_panel": "f4f52596e16e5a60459f624708a1ab6a194e3c156caa7c915c6e4e7316dfc3d0",
+    "pit_manifest": "6ee0c006d56767d0864817c7c54f2d08632248b348e3dc1ebdddf44fbd414c83",
+    "restated_manifest": "5f388ab7e56472fdd3d7f30dbaf90aa67fc336f46065adacd1bc410874b018e7",
+    "icpc09_manifest": "cebb495494bc0069e81adf7a47a04f554853efd3b19307ee50870728fa02c254",
+    "lacunas_pit": "5fb5c6f686d6188c402d6b677a3a7da2c0ccccffee5519c6fb24a6e2d136a6b6",
+    "lacunas_reapresentado": "1a5973c703a9fc93bca3fae8694d91e48084604bee529b59a943969f9853d5c3",
+    "documents": "cba1226136c108ba109c0d669b48f19891033395ce4a73e7f191530318b9a04b",
+    "selection": "68a2943c9d248679acfc477cfbbd9201d14fd0f4d379508437ef3db1a204ffe1"
+  },
+  "renamed_previous_keys": [],
+  "runs": {
+    "pit": "C:\\motor_execucoes\\vivo_bloco7_1\\pit\\reintegrado",
+    "restated": "C:\\motor_execucoes\\vivo_bloco7_1\\restated\\reintegrado",
+    "pit_gaps": "C:\\motor_execucoes\\vivo_bloco7_1\\publicacao\\lacunas",
+    "restated_gaps": "C:\\motor_execucoes\\vivo_bloco7_1\\restated\\lacunas",
+    "icpc09": "C:\\motor_execucoes\\vivo_bloco7_1\\icpc09\\regeneracao"
+  },
+  "config": {
+    "release": "bloco7_1",
+    "output": "C:\\motor_execucoes\\vivo_bloco7_1\\publicacao\\release",
+    "previous_delivery": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\exports\\v17_20261030",
+    "previous_gap_cells": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v17_20261030\\pit\\lacunas_final\\celulas.parquet",
+    "expected_previous": {
+      "rows": 19229,
+      "companies": 429
+    },
+    "runs": {
+      "pit": "C:\\motor_execucoes\\vivo_bloco7_1\\pit\\reintegrado",
+      "restated": "C:\\motor_execucoes\\vivo_bloco7_1\\restated\\reintegrado",
+      "pit_gaps": "C:\\motor_execucoes\\vivo_bloco7_1\\publicacao\\lacunas",
+      "restated_gaps": "C:\\motor_execucoes\\vivo_bloco7_1\\restated\\lacunas",
+      "icpc09": "C:\\motor_execucoes\\vivo_bloco7_1\\icpc09\\regeneracao"
+    },
+    "documents": "C:\\motor_execucoes\\vivo_bloco7_1\\insumos\\documents_v16.parquet",
+    "selection": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\round20\\selecao_20261103.parquet",
+    "universe": "C:\\motor_execucoes\\vivo_bloco7_1\\publicacao\\universo_release.parquet",
+    "new_flag": "nova_no_release",
+    "allowed_changes": {
+      "BR_CVM_000094": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_000701": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_001520": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_001562": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_001570": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_002100": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_002429": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_002437": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_002453": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_002461": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_002577": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_003050": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_003069": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_003077": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_003190": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_003204": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_003549": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_003654": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_003980": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_004030": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_004146": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_004170": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_004448": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_004537": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_004669": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_004693": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_004723": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_004782": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_004820": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_005207": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_005258": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_005312": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_005380": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_005410": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_005762": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_005770": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_006173": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_006211": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_006343": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_006629": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_006700": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_007510": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_007544": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_007595": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_007811": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_007870": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_008133": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_008192": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_008451": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_008575": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_008656": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_008672": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_008753": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_008818": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_009083": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_009342": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_009415": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_009512": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_009539": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_010456": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_010880": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_011070": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_011215": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_011223": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_011258": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_011312": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_011398": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_011592": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_011762": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_011932": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_011975": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_011991": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_012190": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_012572": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_012653": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_012696": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_012823": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_013030": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_013285": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_013366": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_013439": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_013471": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_013765": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_013773": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_013781": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_013854": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_013986": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_014109": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_014176": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_014311": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_014320": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_014346": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_014362": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_014443": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_014451": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_014460": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_014524": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_014605": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_014664": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_014826": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_014869": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_015253": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_015369": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_015458": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_015539": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_015636": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_016292": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_016306": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_016616": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_016632": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_016861": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_016993": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_017329": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_017450": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_017485": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_017671": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_017892": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_017973": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_018139": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_018309": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_018368": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_018376": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_018414": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_018465": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_018597": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_018627": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_018660": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_018708": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_018724": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_018821": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_019100": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_019445": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_019453": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_019550": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_019615": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_019623": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_019739": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_019763": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_019771": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_019836": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_019879": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_019909": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_019992": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_020010": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_020028": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_020036": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_020044": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_020060": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_020087": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_020125": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_020257": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_020338": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_020346": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_020362": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_020370": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_020435": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_020451": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_020478": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_020494": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_020516": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_020524": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_020540": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_020575": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_020605": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_020613": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_020621": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_020630": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_020648": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_020702": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_020710": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_020745": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_020770": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_020788": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_020800": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_020877": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_020915": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_020931": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_020982": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_020990": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_021008": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_021016": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_021040": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_021067": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_021091": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_021130": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_021148": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_021180": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_021237": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_021342": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_021350": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_021393": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_021431": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_021440": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_021490": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_021636": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_021881": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_022012": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_022020": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_022055": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_022179": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_022187": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_022349": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_022357": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_022470": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_022519": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_022608": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_022675": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_022780": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_023221": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_023248": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_023264": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_023272": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_023310": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_023426": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_023507": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_023574": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_023825": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_024112": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_024228": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_024236": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_024260": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_024295": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_024317": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_024392": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_024627": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_024694": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_024716": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_024805": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_024821": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_024848": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_024902": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_024910": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_024929": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_024953": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_025003": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_025038": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_025046": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_025062": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_025070": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_025100": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_025119": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_025160": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_025186": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_025208": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_025232": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_025259": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_025275": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_025283": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_025291": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_025330": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_025372": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_025402": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_025445": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_025453": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_025461": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_025496": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_025500": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_025518": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_025526": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_025534": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_025550": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_025585": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_025682": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_025690": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_025704": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_025712": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_025747": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_025763": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_025780": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_025836": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_025879": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_025895": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_025917": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_025950": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_025984": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_026000": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_026026": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_026034": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_026050": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_026069": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_026077": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_026441": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_026620": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_027057": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_027626": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_027650": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_027677": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_027693": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_027707": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_027740": "bloco7_1: documentos novos ou reapresentados da companhia",
+      "BR_CVM_009393": "bloco7_1: corte do reapresentado de 2026-08-24 para 2026-11-24, documentos 161161"
+    },
+    "labels": {
+      "previous": "v17",
+      "current": "bloco7_1",
+      "previous_text": "v17",
+      "current_text": "bloco7_1",
+      "new_group": "nova_bloco7_1",
+      "previous_group": "429_v17"
+    },
+    "workbook": null,
+    "companies_sheet": "empresas_bloco7_1.parquet",
+    "guide": {
+      "assunto": "Release vivo bloco7_1",
+      "drop_subject_prefixes": [
+        "O que muda na ",
+        "O que mudou nesta entrega",
+        "Release vivo "
+      ],
+      "orientacao": "Release vivo bloco7_1, sobre v17: {rows} observações, {companies} companhias, {new_rows} novas. 290 companhias têm documento novo ou reapresentado, e as linhas e células delas não passaram pela curadoria feita à mão: a fila está em curadoria_pendente.parquet. Preços, tickers e sucessões são os da v17 até a renovação do mercado."
+    },
+    "allowed_columns": {},
+    "renamed_keys": [],
+    "csv_outputs": {
+      "parquet_only": [
+        "painel_reapresentado"
+      ]
+    },
+    "quality_gate": {
+      "accounts": "C:\\motor_execucoes\\vivo_bloco7_1\\insumos\\current_candidate_accounts_v17.parquet",
+      "controls": "C:\\motor_execucoes\\vivo_bloco7_1\\insumos\\account_controls_reviewed_v12.parquet",
+      "require_ok": [
+        "chaves_painel",
+        "dicionario_painel"
+      ],
+      "scale_explanations": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v17_20261030\\painel\\explicacao_escala_suspeita_v17.csv"
+    },
+    "allowed_new_keys": [
+      {
+        "company_id": "BR_CVM_000094",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_000701",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_001520",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_001562",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_001570",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_002100",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_002429",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_002437",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_002453",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_002461",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_002577",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_003050",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_003069",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_003077",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_003190",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_003204",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_003549",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_003654",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_003980",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_004030",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_004146",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_004170",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_004448",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_004537",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_004669",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_004693",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_004723",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_004782",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_004820",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_005207",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_005258",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_005312",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_005380",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_005410",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_005762",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_005770",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_006173",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_006211",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_006343",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_006629",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_006700",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_007510",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_007544",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_007595",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_007811",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_007870",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_008133",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_008192",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_008451",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_008575",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_008656",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_008672",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_008753",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_008818",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_009083",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_009342",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_009415",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_009512",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_009539",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_010456",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_010880",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_011070",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_011215",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_011223",
+        "reference_date": "2025-12-31",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_011223",
+        "reference_date": "2026-03-31",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_011258",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_011312",
+        "reference_date": "2025-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_011312",
+        "reference_date": "2025-12-31",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_011398",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_011592",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_011762",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_011932",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_011975",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_011991",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_012190",
+        "reference_date": "2026-03-31",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_012190",
+        "reference_date": "2026-06-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_012190",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_012572",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_012653",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_012696",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_012823",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_013030",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_013285",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_013366",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_013439",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_013471",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_013765",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_013773",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_013781",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_013854",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_013986",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_014109",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_014176",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_014311",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_014320",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_014346",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_014362",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_014443",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_014451",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_014460",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_014524",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_014605",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_014664",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_014826",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_014869",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_015253",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_015369",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_015458",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_015539",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_015636",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_016292",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_016306",
+        "reference_date": "2026-03-31",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_016306",
+        "reference_date": "2026-06-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_016306",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_016616",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_016632",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_016861",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_016993",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_017329",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_017450",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_017485",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_017671",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_017892",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_017973",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_018139",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_018309",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_018368",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_018376",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_018414",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_018465",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_018597",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_018627",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_018660",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_018708",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_018724",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_018821",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_019100",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_019445",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_019453",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_019550",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_019615",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_019623",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_019739",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_019763",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_019771",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_019836",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_019879",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_019909",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_019992",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_020010",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_020028",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_020036",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_020044",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_020060",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_020087",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_020125",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_020257",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_020338",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_020346",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_020362",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_020370",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_020435",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_020451",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_020478",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_020494",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_020516",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_020524",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_020540",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_020575",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_020605",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_020613",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_020621",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_020630",
+        "reference_date": "2026-06-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_020630",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_020648",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_020702",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_020710",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_020745",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_020770",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_020788",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_020800",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_020877",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_020915",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_020931",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_020982",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_020990",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_021008",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_021016",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_021040",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_021067",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_021091",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_021130",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_021148",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_021180",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_021237",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_021342",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_021350",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_021393",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_021431",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_021440",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_021490",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_021636",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_021881",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_022012",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_022020",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_022055",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_022179",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_022187",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_022349",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_022357",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_022470",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_022519",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_022608",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_022675",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_022780",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_023221",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_023248",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_023264",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_023272",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_023310",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_023426",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_023507",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_023574",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_023825",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_024112",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_024228",
+        "reference_date": "2026-08-31",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_024236",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_024260",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_024295",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_024317",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_024392",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_024627",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_024694",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_024716",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_024805",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_024821",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_024848",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_024902",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_024910",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_024929",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_024953",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_025003",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_025038",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_025046",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_025062",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_025070",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_025100",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_025119",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_025160",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_025186",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_025208",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_025232",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_025259",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_025275",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_025283",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_025291",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_025330",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_025372",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_025402",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_025445",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_025453",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_025461",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_025496",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_025500",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_025518",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_025526",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_025534",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_025550",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_025585",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_025682",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_025690",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_025704",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_025712",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_025747",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_025763",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_025780",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_025836",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_025879",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_025895",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_025917",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_025950",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_025984",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_026000",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_026026",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_026034",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_026050",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_026069",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_026077",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_026441",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_026620",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_027057",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_027626",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_027650",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_027677",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_027693",
+        "reference_date": "2023-12-31",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_027693",
+        "reference_date": "2024-03-31",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_027693",
+        "reference_date": "2024-06-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_027693",
+        "reference_date": "2024-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_027693",
+        "reference_date": "2024-12-31",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_027693",
+        "reference_date": "2025-03-31",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_027693",
+        "reference_date": "2025-06-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_027693",
+        "reference_date": "2025-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_027693",
+        "reference_date": "2025-12-31",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_027693",
+        "reference_date": "2026-03-31",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_027693",
+        "reference_date": "2026-06-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_027693",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_027707",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      },
+      {
+        "company_id": "BR_CVM_027740",
+        "reference_date": "2026-09-30",
+        "cause": "bloco7_1: documento novo"
+      }
+    ]
+  },
+  "code": {
+    "marketdata/__init__.py": "fd1455778ccf851f3310bfbe7f9641ba6eb811d2369aea32018d706b206828e1",
+    "marketdata/analytics/account_labels.py": "c17ceadb383b817467fb0f238b75ad9debeedbc11feacc283302e0f946defb89",
+    "marketdata/analytics/accounting_basis.py": "0ff6a7c702da04c37de180be94da9e7c23ea3269a05a1c880bc47b2d3f584120",
+    "marketdata/analytics/comparability_policy.py": "7dd2c9cda6a44bb41ea2b48d4c18e56362188f3e1ca5c4e86270408fc77a4b6a",
+    "marketdata/analytics/knowledge_quarters.py": "e4fe0f22bbbd4413fc0fd0ed037f62911ac815978a516562c957782baaa088e8",
+    "marketdata/analytics/metrics.py": "5ff29821c6bba72d87832a1c7d5d6dfadfc8866e40737874ec40d119f9e54546",
+    "marketdata/analytics/normalized_dimensions.py": "9e42961ce6e98d8233bedb0e2beb339810c6862f65db64d2d88f1e8a044bbf13",
+    "marketdata/analytics/point_in_time.py": "ed1c70d666759d532f81ed1d18ecb4ceda293e43bc8eb6ab9981051edc4bb647",
+    "marketdata/analytics/precision.py": "bc97c05e5a606018475a06edf2269e1bd6ec3ab158792fbbbca0bdc76936d01f",
+    "marketdata/analytics/price_adjustments.py": "95b5df99ade813be2c0d93f0db26ba08760029d3c4d874c1c4fb754eff7f58cd",
+    "marketdata/analytics/scope_policy.py": "df492f3d24157f70aaed766acafcf73c55c37ef15742d5675a2e14f9ab3a5fb3",
+    "marketdata/analytics/statement_basis.py": "c2e89356f9a8d091281357f1ab02049bd97cc6ee10794c49034932467151d6d7",
+    "marketdata/analytics/statements.py": "59b0756088f0a03c33871e97936d29edb2b990ed6aa419ce6b363f8c539f7404",
+    "marketdata/api.py": "970debc0dab80627f1c4c9e46975bbca1c014f630cb7f170deafff75ff5ce3e0",
+    "marketdata/config.py": "6694d1ad048613672c3790d964f28ba5750c2dca68841f444c1b66d1dff1d739",
+    "marketdata/database/duckdb.py": "4a5699312d9854d892f47d38b8a1fd1344f5c6467837ec8d278856e83c202c96",
+    "marketdata/database/views.py": "80346a4fb001691bb162c9846d15c6f432eb236df580508fde8dd81490e9e131",
+    "marketdata/pipeline/bronze.py": "57532c089d335233e27c56a1715454d84c1c7bf7512bf7e669a08d51215e5e3c",
+    "marketdata/pipeline/gold.py": "4767697c99ab6efece4e4ec17ed13eee65527c028da1fc2de1b1e172fa807a05",
+    "marketdata/pipeline/runner.py": "eb4856392dd3fb1655416fd1b1c5ff599d0c9590a25c66684db316733a20d516",
+    "marketdata/pipeline/silver.py": "0a9493c3cc32969437c55f551ccb0ab69e751b78fc5feb356f4cb3c6d32f4f31",
+    "marketdata/services/__init__.py": "762764fa5bcc226d28593a150eba985eb2e7246875fede4a26782455124e8d36",
+    "marketdata/services/accepted_quarters.py": "7aa12ebe687d7f632aff32df7d09241d8a5a39725c79e86a93e5f865fa1afa17",
+    "marketdata/services/accounting_controls.py": "79f53450e1ed2a3538e94dd1b5cd0044bc67756bcbf29a8a15b0f055854a52c3",
+    "marketdata/services/accounting_treatment.py": "a5a5b78598466e6eea79d2842a16be0edeb8072b1c164502de6d982e533220ae",
+    "marketdata/services/analytical_contract.py": "0afc989f0175a1eecce99160dc59dbe7a413582c4c0e3bed5cf99cdb1dcbcc0a",
+    "marketdata/services/analytical_export.py": "fac63d17da5243a7ab29316296d3462ac7373f24aafcbcc85b9053c07eb87655",
+    "marketdata/services/bounded_pool.py": "fb716c69519d2d0d89b1184bac3b195fe22ad9272b53e8c590a805143a5e8349",
+    "marketdata/services/company_service.py": "546be2df49bc50824e261dc075df8357d67fea0577305b72344a031fe62654f7",
+    "marketdata/services/documentary_metadata.py": "694b90ccf4d57e045b826afcb15a14d9abc0fa3efe4d0920b983b57447cec8b6",
+    "marketdata/services/export_service.py": "45367d48ab53733f836d622e95dbdaf99c5ee2c4719fce7d660fd798e73c8aef",
+    "marketdata/services/financial_service.py": "3e33fc49869f4e15b0be995fd016346c566a9be568a0cbb7dc75ff88b4889907",
+    "marketdata/services/fundamental_continuity.py": "f0b58fa9b81f06bba1f3679c312677fe7ae9a732654b167c1d0aee69dedac55d",
+    "marketdata/services/gap_diagnostics.py": "fdd9a074b018d95acfb5d4c89e3bf6182f3a4ef4feaab1c96ff84456811238e4",
+    "marketdata/services/market_service.py": "e50e7e2d2368cec93e213bb4d49c151622258ce2f9d8cdd7674774b81fdd328c",
+    "marketdata/services/panel_delivery.py": "59997aebbcfa21d79cdc41acb08b4505fb97d486431659ba5bcd0c2511fd4f64",
+    "marketdata/services/panel_growth.py": "aa2f823aa6b065e9849568e4329f150b041c81a295e5f01367682d389751ffa8",
+    "marketdata/services/panel_release.py": "71d683ffb8699e6bfeeaea491be0c1d86c97b185fd206ae1b2830b135185dd88",
+    "marketdata/services/update_service.py": "ca608c3edf1606b5dd35803fe8702d5520a6350edac310df13e7c94a75a95e60",
+    "marketdata/sources/b3/corporate_actions.py": "e6ee760d8f6a31e59c92b6fc902f07370d1988f42ef6bb364481d0d2afbe1708",
+    "marketdata/sources/b3/cotahist.py": "9c49f68e0b84ba76db241b1f6150085536f7221cf437ffc9df9edc9683b8dc59",
+    "marketdata/sources/b3/downloader.py": "9337a793b0ed2f410659129cec866af39fd3a37cfe7bdb8ab298b2a82e941219",
+    "marketdata/sources/base.py": "2fef57358012d81b0e3c91e17068121153619eb7949fcee28af4d7670846ae80",
+    "marketdata/sources/cvm/downloader.py": "b20bc3525ccc5482c593cd95daa9c54db4dd75def5e930b5f7b28583e3d571f9",
+    "marketdata/sources/cvm/parser_cad.py": "61ab46fb7858775078eda5d44ee8977821802c9e2cd85bc7735093aadaccf017",
+    "marketdata/sources/cvm/parser_fca.py": "6c3957e1aa6b2bfe362a7461ca6269696c01941bf980ae0f3a6c8fa4c903ea47",
+    "marketdata/sources/cvm/parser_shares.py": "990d30b0f3cd49d18c17b3e821471ccf291fa2331cc209d64ef1d2438c586503",
+    "marketdata/sources/cvm/parser_statements.py": "cb97dd15fbabd3404c4c54c4fe4635fa4b495d000a89f258ce9cf5cb8e8f238e",
+    "marketdata/sources/cvm/validation.py": "d4baf6461e9ecaf9c02011819183ac7e57d6ec8a384e32368379b4271b7fe3f2",
+    "marketdata/utils/code_identity.py": "a09b0166bdebf997ad54c7d18bdcf94d0e7572c684106015a4f1778883df6f7a",
+    "marketdata/utils/config_files.py": "ac9c79d27a29ae5e3acc0e44c75ed9655df7c7fc78380390f59ab08082489887",
+    "marketdata/utils/dates.py": "78c8acabe1b584387a6552f187b940fe3872d59403103f9b852341bc7cdd0580",
+    "marketdata/utils/duckdb_results.py": "8f3f476865c04fa116115c03cdbeca3de5d13f29393f14a3ac0debdc99363011",
+    "marketdata/utils/files.py": "f0112fe9cb5c51edbbb97bb089741e24dac00c804093b5b4ad0e69df5e258673",
+    "marketdata/utils/identifiers.py": "de1e7f29c29b2483d246d824b4463da85cc980fa0ef1eeb11f9bc6d7e0a839c6",
+    "marketdata/validation/prices.py": "7d790c5f9af3709904c004ef7e9a50ec6f8ef8ea356685cfba6f6ff3bd0d2d46",
+    "marketdata/validation/research_gate.py": "9288eb80daecdcd76ecce76b6b6075a1c5c2b89944398d2729393b5b29caf0d9"
+  },
+  "files": {
+    "painel_fundamentos.parquet": "47b3e2b6a723965289bec0ec5e17ae0e04a0980c10cc93acb101bd4a7627f0a4",
+    "painel_fundamentos.csv": "7892945179fe9f3d03859fc65d9fbd7134772228ac4fef034fff1f35ffda39b3",
+    "cobertura_nova_vs_v17.parquet": "3bfb349aa0c7b6cc7527b1600c1226ab5324c676d513e80b84dc2cc201355bb3",
+    "cobertura_variavel.parquet": "2f9ce998a042f166d9cd23090680198f83419c667b789247a4fb62efb2a4bcf7",
+    "comparacao_v17.parquet": "c5e4c4679651be469459f9e988525b514db16a639ec330e109582d428aace041",
+    "crescimento_base_unica_resumo.parquet": "101a58fe975cd9bd3d4f6cf11f4dc9bdc3a9d39e1c0f7d42b6fa3d305f9cfd88",
+    "dicionario.parquet": "5d8e2b549aba02a772de9ad01706457a215cfb8c0022640f462f1c5d247d777e",
+    "disponibilidade_temporal.parquet": "3ee44d74a41e44c7ecf1ada1fc939a26e6636581b7a9ff1c680f353d00e82b71",
+    "empresas_bloco7_1.parquet": "bacc60a2265907df799a1657b115754316a706a5f17adbc967b4e069a9a7644d",
+    "icpc09_concordancia.parquet": "6443f04d04cdb6a8f71c2539c60ad3726c60550eb023da5148ccf104852c2d6d",
+    "lacunas_internas.parquet": "e1d5a6fb102f39dde0f0789dddc642dd503d9802a2c9241aae2606ac397fd75a",
+    "lacunas_taxonomia.parquet": "777faea175f800acc99fd82497ff18fb5e5b86c3b78946ff846e89c8fc336faa",
+    "mudancas_vs_v17.parquet": "a2a4973535ac0a042c6b9735d9a942f9da4464539325f298333e3054f3f310f5",
+    "painel_reapresentado.parquet": "777773c0550d37f7fa6bc2a88ce65360f70671f66e2c5cb12d050032220b7d4e",
+    "pit_vs_reapresentado.parquet": "0bdb1624ab3776b42aad59b61f3b6dbaba8cf5bce2c28289a174cc55a6f7bad7",
+    "pit_vs_reapresentado_resumo.parquet": "28416326227b899c7fe4e3cc4d610db7df816cf15076561717886968ae2bbd18",
+    "trava_vs_v17.parquet": "beaa8f4792d643180c28d6f017944e36f32c0e20503e1f6399d1fd2e9b1f2394"
+  },
+  "internal_gaps": {
+    "v17": 28006,
+    "bloco7_1": 28407,
+    "bloco7_1_nova": 13,
+    "bloco7_1_unmapped": 0
+  },
+  "gate_failures": [
+    {
+      "failure": "became_internal_without_reclassification",
+      "classe": "companhia_nova_ou_com_mudanca_documentada",
+      "len": 378
+    },
+    {
+      "failure": "internal_count_increased_for_cause",
+      "classe": "contagem_por_causa_explicada",
+      "len": 25
+    },
+    {
+      "failure": "key_universe_changed",
+      "classe": "companhia_nova_ou_com_mudanca_documentada",
+      "len": 5544
+    }
+  ],
+  "quality_gate": {
+    "situacao": "alerta",
+    "falhas": [],
+    "alertas": [
+      "escala_suspeita",
+      "escala_transicoes",
+      "identidade_contabil",
+      "lacunas_identidade"
+    ],
+    "require_ok": [
+      "chaves_painel",
+      "dicionario_painel"
+    ],
+    "require_ok_not_ok": [],
+    "scale_explanations": {
+      "linhas": 47,
+      "sem_explicacao": 4,
+      "explicadas_fora_do_portao": 5,
+      "por_explicacao": {
+        "serie_continua_com_os_vizinhos": 7,
+        "valor_confirmado_pela_companhia": 31,
+        "veiculo_pre_operacional": 10
+      }
+    }
+  }
+}

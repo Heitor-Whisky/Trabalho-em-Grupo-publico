@@ -1,0 +1,75 @@
+{
+ "log": {
+  "linhas": 22,
+  "datas": 21
+ },
+ "A": {
+  "so_na_antiga": [],
+  "so_na_nova": [],
+  "iguais": 8,
+  "por_celula": {
+   "painel_formacao.parquet": {
+    "celulas": 22,
+    "por_classe": {
+     "capitalizacao_auditoria": 22
+    }
+   }
+  },
+  "diferentes": [],
+  "manifesto": {
+   "campos_mudados": [
+    "config.inputs.market_capitalization",
+    "config.output"
+   ],
+   "fora_do_esperado": [],
+   "insumos_ok": true,
+   "identidade_do_codigo_igual": true,
+   "ok": true
+  },
+  "capitalizacao_auditoria": {
+   "celulas": 22,
+   "linhas_do_log": 22,
+   "log_sem_celula": []
+  },
+  "sem_causa": [],
+  "ruido_regressao": [],
+  "ok": true
+ },
+ "B": {
+  "so_na_antiga": [],
+  "so_na_nova": [],
+  "iguais": 8,
+  "por_celula": {
+   "painel_formacao.parquet": {
+    "celulas": 22,
+    "por_classe": {
+     "capitalizacao_auditoria": 22
+    }
+   }
+  },
+  "diferentes": [],
+  "manifesto": {
+   "campos_mudados": [
+    "config.inputs.market_capitalization",
+    "config.output"
+   ],
+   "fora_do_esperado": [],
+   "insumos_ok": true,
+   "identidade_do_codigo_igual": true,
+   "ok": true
+  },
+  "capitalizacao_auditoria": {
+   "celulas": 22,
+   "linhas_do_log": 22,
+   "log_sem_celula": []
+  },
+  "sem_causa": [],
+  "ruido_regressao": [],
+  "ok": true
+ },
+ "tudo_ok": true,
+ "sha256": {
+  "celulas_B.csv": "2da082a4cb8a7e01c55ebf85f85c21545906f6568f8ba5fab44ebf6acaa1380d",
+  "painel_B": "8c1afa07e25b82db0453e79201d11de6cfdab9fb89f85ecaca6e296d54a9ca0a"
+ }
+}

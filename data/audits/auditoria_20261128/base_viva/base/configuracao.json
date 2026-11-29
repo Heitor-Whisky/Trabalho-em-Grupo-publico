@@ -1,0 +1,28 @@
+{
+ "origem": "C:/motor_execucoes/bloco8_base_2/3/base.json",
+ "origem_sha256": "1fca1f05920de22452ea2e532317e4ed3725a13e2e7694e383c33f329389814e",
+ "configuracao": "C:/motor_execucoes/auditoria_20261128_base/base.json",
+ "trocados": {
+  "panel": {
+   "antes": "C:/motor_execucoes/bloco8_formacao_2/B/resultado/painel_formacao.parquet",
+   "depois": "C:\\motor_execucoes\\auditoria_20261128_formacao\\B\\resultado\\painel_formacao.parquet",
+   "sha256": "8c1afa07e25b82db0453e79201d11de6cfdab9fb89f85ecaca6e296d54a9ca0a"
+  },
+  "returns": {
+   "antes": "C:/motor_execucoes/bloco8_formacao_2/B/resultado/retornos_formacao.parquet",
+   "depois": "C:\\motor_execucoes\\auditoria_20261128_formacao\\B\\resultado\\retornos_formacao.parquet",
+   "sha256": "2aa5672a0ba9a0e55579f3730466c06c3ffe86f35b63da2b67f83750d38199bf"
+  },
+  "fallback_panel": {
+   "antes": "C:/motor_execucoes/bloco8_formacao_2/B/resultado/demonstracoes_anteriores.parquet",
+   "depois": "C:\\motor_execucoes\\auditoria_20261128_formacao\\B\\resultado\\demonstracoes_anteriores.parquet",
+   "sha256": "da13f6f4b019275467c031fad0ba989e85d706c1fb24f1cdaac4bbc4ea1dce53"
+  },
+  "row_flags": {
+   "antes": "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/research/base_viva_bloco8_20261126/marcas.csv",
+   "depois": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\base_viva_auditoria_20261128\\marcas.csv",
+   "sha256": "0a3b063a1828a0f169b2a7b3ecb24bf73401f621a3f6f1c7da1d779ef6793b3e"
+  }
+ },
+ "insumos_conferidos": 30
+}
