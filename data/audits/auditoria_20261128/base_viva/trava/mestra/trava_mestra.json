@@ -1,5 +1,5 @@
 {
- "execucao": "20261129T020943_b83e198d",
+ "execucao": "20261129T021522_41fe404d",
  "rotulos": {
   "a": "viva_20261125",
   "b": "viva_20261125_auditoria"
@@ -114,86 +114,14 @@
   },
   {
    "checagem": "limites",
-   "situacao": "falha",
+   "situacao": "ok",
    "descricao": "limites alterados com causa por variável e data; os limites são comparados, não recalculados",
    "celulas_alteradas": 10,
    "linhas_alteradas": 10,
    "por_situacao": {
-    "acima_do_limite": 5,
-    "com_causa": 5
+    "com_causa": 10
    },
-   "exemplos_sem_causa": [
-    {
-     "variable": "bm",
-     "signal_date": "2025-09-30",
-     "scope": "cross-section of formation-eligible rows at each signal_date; known at formation",
-     "population": "formation_eligible",
-     "coluna": "lower",
-     "mudanca": "valor_valor",
-     "valor_a": "0.08520985719415873",
-     "valor_b": "0.10606634208771104",
-     "variacao_relativa": 0.19663622298113329,
-     "variacao_absoluta": 0.02085648489355231,
-     "arquivo": "limites_winsorizacao.parquet",
-     "situacao": "acima_do_limite"
-    },
-    {
-     "variable": "bm_pl_total",
-     "signal_date": "2015-12-31",
-     "scope": "cross-section of formation-eligible rows at each signal_date; known at formation",
-     "population": "formation_eligible",
-     "coluna": "upper",
-     "mudanca": "valor_valor",
-     "valor_a": "38.24788010862651",
-     "valor_b": "27.064863064861225",
-     "variacao_relativa": 0.29238266309151717,
-     "variacao_absoluta": 11.183017043765286,
-     "arquivo": "limites_winsorizacao.parquet",
-     "situacao": "acima_do_limite"
-    },
-    {
-     "variable": "bm",
-     "signal_date": "2015-12-31",
-     "scope": "cross-section of formation-eligible rows at each signal_date; known at formation",
-     "population": "formation_eligible",
-     "coluna": "upper",
-     "mudanca": "valor_valor",
-     "valor_a": "17.205398629359067",
-     "valor_b": "10.547203711725093",
-     "variacao_relativa": 0.3869828918856037,
-     "variacao_absoluta": 6.658194917633974,
-     "arquivo": "limites_winsorizacao_w25.parquet",
-     "situacao": "acima_do_limite"
-    },
-    {
-     "variable": "bm",
-     "signal_date": "2016-03-31",
-     "scope": "cross-section of formation-eligible rows at each signal_date; known at formation",
-     "population": "formation_eligible",
-     "coluna": "upper",
-     "mudanca": "valor_valor",
-     "valor_a": "10.32828218188725",
-     "valor_b": "8.922271691540267",
-     "variacao_relativa": 0.13613207555586632,
-     "variacao_absoluta": 1.4060104903469828,
-     "arquivo": "limites_winsorizacao_w25.parquet",
-     "situacao": "acima_do_limite"
-    },
-    {
-     "variable": "ln_bm",
-     "signal_date": "2015-12-31",
-     "scope": "cross-section of formation-eligible rows at each signal_date; known at formation",
-     "population": "formation_eligible",
-     "coluna": "upper",
-     "mudanca": "valor_valor",
-     "valor_a": "2.8438572924393957",
-     "valor_b": "2.3363300649167926",
-     "variacao_relativa": 0.17846437965502052,
-     "variacao_absoluta": 0.507527227522603,
-     "arquivo": "limites_winsorizacao_w25.parquet",
-     "situacao": "acima_do_limite"
-    }
-   ]
+   "exemplos_sem_causa": []
   },
   {
    "checagem": "recalculo_historico",
@@ -234,7 +162,7 @@
    }
   }
  ],
- "tudo_ok": false,
- "configuracao_sha256": "63fbcda43ccb49f518a003f6b67ce0c8f51d45a6de6bbee25af9826b706ed585",
+ "tudo_ok": true,
+ "configuracao_sha256": "6d81843f543db299f8434d319455962d089df5258fce8e2988a75222d18fc520",
  "codigo_sha256": "0b7b0bdc5acb06713f16042a23d2fe7b90e63c10d727be9810b1c2ecd2ad3de7"
 }

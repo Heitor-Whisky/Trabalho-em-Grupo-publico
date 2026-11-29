@@ -1,0 +1,28 @@
+{
+ "base": "data/live/bases/viva_20261125_auditoria",
+ "release": "bloco8_1",
+ "mesma_coluna": {
+  "roa_pct": {
+   "linhas": 11771,
+   "max_diferenca": 1.8189894035458565e-12,
+   "sem_par": 0,
+   "max_diferenca_winsor": 1.4210854715202004e-14,
+   "sem_par_winsor": 0
+  },
+  "cfo_assets_pct": {
+   "linhas": 11771,
+   "max_diferenca": 2.842170943040401e-14,
+   "sem_par": 0,
+   "max_diferenca_winsor": 7.105427357601002e-15,
+   "sem_par_winsor": 0
+  },
+  "equity_assets_pct": {
+   "linhas": 11771,
+   "max_diferenca": 0.0,
+   "sem_par": 0,
+   "max_diferenca_winsor": 0.0,
+   "sem_par_winsor": 0
+  }
+ },
+ "tudo_ok": true
+}
