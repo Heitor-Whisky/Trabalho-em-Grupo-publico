@@ -33,7 +33,19 @@ B = RUN / "resultado"
 CELLS = O / "formacao/celulas_B.csv"
 BLOCO8_LOCK = Path.cwd() / "data/audits/bloco8_20261126/base/trava.py"
 # Limites por data que mudam mais de 10% com as 22 linhas: só entram depois de conferidos, um a um, com o motivo ({variable, signal_date, reason}).
-WINSOR_EXCEPTIONS = []
+WINSOR_EXCEPTIONS = [
+    {"variable": "bm", "signal_date": "2025-09-30",
+     "reason": "limite inferior (1%) de 0,0852 para 0,1061: a linha corrigida BR_CVM_020788 tinha bm 0,0664, abaixo do limite antigo, e passa a 0,1015; "
+               "era a observação da cauda que fixava o limite"},
+    {"variable": "bm_pl_total", "signal_date": "2015-12-31",
+     "reason": "limite superior (99%) de 38,25 para 27,06: a linha corrigida BR_CVM_008656 (GOAU3) tinha bm_pl_total 51,49 e passa a 23,09; era a observação da cauda"},
+    {"variable": "bm", "signal_date": "2015-12-31",
+     "reason": "limite superior (w25) de 17,21 para 10,55: a linha corrigida BR_CVM_008656 (GOAU3) tinha bm 19,68 e passa a 8,82; era a observação da cauda"},
+    {"variable": "bm", "signal_date": "2016-03-31",
+     "reason": "limite superior (w25) de 10,33 para 8,92: a linha corrigida BR_CVM_008656 (GOAU3) tinha bm 12,00 e passa a 5,38; era a observação da cauda"},
+    {"variable": "ln_bm", "signal_date": "2015-12-31",
+     "reason": "limite superior (w25) de 2,844 para 2,336: a linha corrigida BR_CVM_008656 (GOAU3) tinha ln_bm 2,979 e passa a 2,177; era a observação da cauda"},
+]
 SCENARIO_EXCEPTIONS = {}
 BASE_FILES = ("manifest.json", "config_used.json", "base_principal.parquet", "observacoes_auditadas.parquet")
 
