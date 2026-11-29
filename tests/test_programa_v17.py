@@ -58,9 +58,13 @@ def package(folder: Path, year: int = 2023, drop=(), received: str | None = "202
 
 
 def dead_pid() -> int:
-    process = subprocess.Popen([sys.executable, "-c", "pass"])
-    process.wait()
-    return process.pid
+    """A pid no process holds now. Windows hands a freed pid to the next process quickly, so a pid already taken again is skipped."""
+    for _ in range(20):
+        process = subprocess.Popen([sys.executable, "-c", "pass"])
+        process.wait()
+        if not process_alive(process.pid):
+            return process.pid
+    raise RuntimeError("todo pid liberado foi reutilizado na hora")
 
 
 # P4: one search that ignores the evidence folders
@@ -453,7 +457,7 @@ def test_update_lock_of_a_dead_process_does_not_block(temp_env, monkeypatch):
 
     monkeypatch.setattr(BronzePipeline, "run_all", fail)
     lock = temp_env.storage.base_dir / "update.lock"
-    lock.write_text(json.dumps({"pid": dead_pid()}), encoding="utf-8")
+    lock.write_text(json.dumps({"pid": dead_pid(), "started_at": 1.0}), encoding="utf-8")  # as acquire_pid_lock writes it: a reused pid has another start
     with pytest.raises(ValueError, match="segue depois do lock"):
         PipelineRunner(temp_env).rebuild_local()
     assert not lock.exists()

@@ -1,6 +1,6 @@
 """A run published as a release the reader opens, next to v17 and never over it.
 
-    python -m marketdata atualizar publicar <rotulo> [--anterior <release>] [--so-montar]
+    python -m marketdata atualizar publicar <rotulo> [--anterior <release>] [--regra <arquivo.json>] [--so-montar]
 
 The panel comes from panel_release.deliver, the code that made v17, fed with a configuration written here from release_panel_v17.json. deliver is inside the code identity of every run
 (incremental.CODE_MODULES), so it is used as it is: what changes per release is the configuration.
@@ -16,6 +16,8 @@ The panel comes from panel_release.deliver, the code that made v17, fed with a c
   the release, because the point-in-time side of that company is the previous run's.
 - pit_no_rewrite against the previous release itself (its lineage and documents), not against a run folder that may be gone: a first-reported cell the previous release published with a
   value only changes when the new value became available after its last document. allowed_changes lets a company with a new input change; this gate says how.
+- a rule change (``rules``, marketdata/live/rules.py): every other company may change too, but only in the columns and variables a rule covers (rule_check), and pit_no_rewrite counts the
+  cells a rule rewrote instead of failing on them.
 - suspected scale is not fatal here, unlike in v17: rows nobody reviewed go to the curation queue (marketdata/live/curation.py) instead.
 The release is built and checked in the run folder, C:/motor_execucoes/vivo_<rotulo>/publicacao, and copied to data/live/<rotulo> only when every check passes. Then it is registered in
 data/live/catalogo_live.json and becomes ``latest``. The lineage keeps every column but calculation_json (1.3 of its 1.9 GB): provenance answers without full=True, and the run folder or a new run
@@ -38,7 +40,7 @@ from typing import Optional
 import polars as pl
 
 from marketdata.fundamentals.release import ANCHOR, ANCHORS, LIVE_CATALOG, RELEASE_FILE, open_release, project_root
-from marketdata.live import incremental, ingest, tables, update
+from marketdata.live import incremental, ingest, rules as rule_files, tables, update
 from marketdata.live.symbols import MARKET, read_market
 from marketdata.utils.files import atomic_write_bytes, compute_file_sha256
 
@@ -193,9 +195,10 @@ def _slim_lineage(source: Path, target: Path) -> None:
     pl.scan_parquet(source).select(columns).sink_parquet(target, compression="zstd")
 
 
-def build(label: str, after: str = "latest", root: Optional[Path] = None) -> dict:
-    """The release in the staging folder, with release.json for the reader, before any check. Returns the receipt."""
+def build(label: str, after: str = "latest", root: Optional[Path] = None, rules: Optional[list] = None) -> dict:
+    """The release in the staging folder, with release.json for the reader, before any check. Returns the receipt. ``rules`` are rule files (marketdata/live/rules.py)."""
     root = Path(root or project_root())
+    rules = rule_files.load(rules, root)
     if label in RESERVED or label in ANCHORS:
         raise PublishError(f"rótulo reservado: {label}")
     run = update.Run(label, root)
@@ -215,7 +218,8 @@ def build(label: str, after: str = "latest", root: Optional[Path] = None) -> dic
     wide = pl.read_parquet(run.work / "pit/reintegrado/analytical_wide.parquet", columns=KEY).with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10))
     old = pl.read_parquet(previous["entrega"] / "painel_fundamentos.parquet", columns=KEY).with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10))
     new_keys = expected_new_keys(wide, old, changed)
-    gate = update.rewrite_gate(previous["linhagem"], str(previous["documentos"]), run.work / "pit/reintegrado/analytical_long.parquet") | {"contra": f"release {previous['nome']}"}
+    gate = update.rewrite_gate(previous["linhagem"], str(previous["documentos"]), run.work / "pit/reintegrado/analytical_long.parquet", rules=rules,
+                               allowed_out=work / "reescritas_por_regra.parquet") | {"contra": f"release {previous['nome']}"}
     (work / "gate_pit_no_rewrite.json").write_text(json.dumps(gate, ensure_ascii=False, indent=1, default=str), encoding="utf8")
     if not gate["ok"]:
         raise PublishError(f"pit_no_rewrite contra {previous['nome']}: {gate['reescritas']} células reescritas, por exemplo {gate['exemplos'][:3]}")
@@ -230,15 +234,23 @@ def build(label: str, after: str = "latest", root: Optional[Path] = None) -> dic
     selection = pl.read_parquet(json.loads(run.config("run_pit").read_text("utf8"))["selection"], columns=["company_id"])
     release_universe(selection, old["company_id"].unique().to_list()).write_parquet(work / "universo_release.parquet")
     cfg = release_config(label, run, previous, staging, work / "lacunas", changed, new_keys, work / "universo_release.parquet", by_cutoff)
+    if rules:
+        others = sorted(set(old["company_id"].unique().to_list()) - set(changed) - set(by_cutoff))
+        cfg["allowed_changes"] |= {company: rule_files.cause(rules) for company in others}  # deliver's lock is by company; rule_check below holds them to the rules' columns
+        cfg["guide"]["orientacao"] += f" Mudança de regra para todas as companhias: {rule_files.cause(rules)}; veja regras em release.json."
     (work / "release_panel.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=2), encoding="utf8")
     counts = wide.group_by("company_id").agg(pl.len().cast(pl.UInt32).alias("observations"))  # the previous sheet counts the previous panel's rows
     company_sheet(pl.read_parquet(previous["empresas"]), counts, pl.read_parquet(root / ingest.REFERENCE)).write_parquet(staging / f"empresas_{label}.parquet")
     from marketdata.services import panel_release
 
     manifest = panel_release.deliver(work / "release_panel.json")
-    stray = outside_restated(pl.read_parquet(staging / f"mudancas_vs_{cfg['labels']['previous']}.parquet"), list(by_cutoff))
+    changes = pl.read_parquet(staging / f"mudancas_vs_{cfg['labels']['previous']}.parquet")
+    if rules:
+        changes = rule_files.attach(changes, "coluna", rules, "colunas")
+    stray = outside_restated(changes.filter(pl.col("regra").is_null()) if rules else changes, list(by_cutoff))
     if stray.height:
         raise PublishError(f"companhia vista só pelo corte do reapresentado mudou fora dele: {stray.head(5).rows()}")
+    rule_receipt = rule_check(rules, changes, work / "lacunas", changed, by_cutoff, universe=work / "universo_release.parquet", rewrites=gate.get("reescritas_por_regra", {})) if rules else None
     _slim_lineage(run.work / "pit/reintegrado/analytical_long.parquet", staging / "linhagem_pit.parquet")
     _slim_lineage(run.work / "restated/reintegrado/analytical_long.parquet", staging / "linhagem_reapresentado.parquet")
     shutil.copy2(work / "lacunas/celulas.parquet", staging / "lacunas_celulas.parquet")
@@ -268,12 +280,31 @@ def build(label: str, after: str = "latest", root: Optional[Path] = None) -> dic
              "curation": "curadoria_pendente.parquet", "documents": "documentos.parquet"}
     receipt = {"nome": label, "anterior": previous["nome"], "rodada": str(run.work), "criado_em": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                "documentos_da_rodada": pit_documents(run), "companhias_com_entrada_nova": changed, "corte_reapresentado": cutoff, "companhias_pelo_corte": by_cutoff,
-               "pit_no_rewrite": {k: gate[k] for k in ("contra", "celulas_conferidas", "reescritas")},
+               "pit_no_rewrite": {k: gate[k] for k in ("contra", "celulas_conferidas", "reescritas", "reescritas_por_regra") if k in gate}, "regras": rule_receipt,
                "chaves_novas": new_keys.height, "linhas": manifest["rows"], "companhias": manifest["companies"],
                "curadoria_pendente": queue.height, "companhias_propostas": proposed, "celulas_conhecidas_depois": known.height, "celulas_com_valor": cells.height,
                "arquivos": files, "mercado": previous["mercado"], "mercado_de": previous["mercado_de"]}
     _write_release_file(staging, receipt, absolute=True)
     return receipt
+
+
+def rule_check(rules: list, changes: pl.DataFrame, gaps: Path, changed: list, by_cutoff: dict, universe: Path, rewrites: dict) -> list:
+    """A rule release: deliver let every company change (its lock is by company), so here a change of a company without a new input must be in a column a rule covers, and a gap-lock failure
+    the companies with a new input do not explain must be in a variable a rule covers. Everything that is not stops the release, all listed. Returns the rules' part of the receipt."""
+    from marketdata.services.panel_release import classify_gate
+
+    explained = sorted(set(changed) | set(pl.read_parquet(universe).filter(pl.col(NEW_FLAG))["company_id"].to_list()))
+    columns = changes.filter(~pl.col("company_id").is_in(explained) & ~pl.col("company_id").is_in(list(by_cutoff)))
+    cells = pl.read_parquet(gaps / "celulas.parquet")
+    gate = rule_files.attach(classify_gate(pl.read_parquet(gaps / "trava.parquet"), explained, cells), "variable", rules, "variaveis")
+    # a rule may lose or gain values; an unmapped cause or a changed key universe is a defect whatever the rule
+    gate = gate.with_columns(pl.when(pl.col("failure").is_in(rule_files.GAP_FAILURES)).then(pl.col("regra")).alias("regra"))
+    unexplained = gate.filter(pl.col("classe") == "inesperada")
+    problems = {"colunas_sem_regra": sorted(set(columns.filter(pl.col("regra").is_null())["coluna"].to_list())),
+                "lacunas_sem_regra": unexplained.filter(pl.col("regra").is_null()).select("variable", "failure").unique().sort("variable", "failure").rows()}
+    if any(problems.values()):
+        raise PublishError(f"mudança fora das regras {[r['id'] for r in rules]}: {json.dumps(problems, ensure_ascii=False, default=str)[:3000]}")
+    return rule_files.receipt(rules, rewrites, columns, unexplained)
 
 
 def pit_documents(run: update.Run) -> str:
@@ -311,10 +342,10 @@ def register(label: str, root: Path) -> None:
     atomic_write_bytes(catalog_path, json.dumps(catalog, ensure_ascii=False, indent=1).encode("utf8"))
 
 
-def publish(label: str, after: str = "latest", root: Optional[Path] = None, only_build: bool = False) -> dict:
+def publish(label: str, after: str = "latest", root: Optional[Path] = None, only_build: bool = False, rules: Optional[list] = None) -> dict:
     """build, check, copy to data/live and register. only_build stops after the checks, with nothing outside the run folder: this is how a release is tried."""
     root = Path(root or project_root())
-    receipt = build(label, after, root)
+    receipt = build(label, after, root, rules)
     return _check_and_register(label, receipt, update.Run(label, root).work / "publicacao" / "release", root, only_build)
 
 

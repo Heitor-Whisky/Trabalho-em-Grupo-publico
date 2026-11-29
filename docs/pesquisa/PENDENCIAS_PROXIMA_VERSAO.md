@@ -8,6 +8,11 @@ Lista do que ficou depois da v17, a entrega vigente ([LEIA_ME](../../ENTREGA_FIN
 [revisão geral](../../data/audits/revisao_geral_v16_2_20261030/LEIA_ME.md) e a auditoria independente da v16.2, e depois congela a
 base. O plano está em [PLANO_V17.md](PLANO_V17.md).
 
+## 0m. Plano de melhorias de 28/11/2026 (29/11/2026)
+
+- **Versão original do RAD conferida (subetapa 4b):** as 993 linhas do painel (v17 e `bloco8_3`) cujo documento não é a versão dos dados abertos foram lidas contra os 4.623 pacotes do RAD da v15 e três ZIPs abertos anteriores. Nos campos caixa 1.01.01, dívida 2.01.04 e 2.02.01, receita 3.01, EBIT 3.05 e lucro 3.11, 5.921 de 5.958 células são idênticas. As 6 diferentes são da 003190 (ITR 3T12 e DFP 2012): o consolidado do pacote vem zerado e o painel usa a versão posterior pela regra `operand_surviving_version_filed_after_cutoff`, com `result_known_at_observation_cutoff` falso. As 31 vazias no painel têm motivo. A auditoria de 28/11 contou 992 linhas e 546 na base; a conferência achou 993 e 558, sem causa achada para a diferença. Arquivos só no Windows, em `data/audits/rad_992_20261129`.
+- **Rastreabilidade:** nas células que usam a versão posterior por `operand_surviving_version_filed_after_cutoff` (as 6 da 003190 e uma de caixa), `component_documents` fica vazio e a versão posterior só aparece na hipótese e em `scope_resolution_json`. Preencher na próxima rodada.
+
 ## 0j. Revisão independente do Bloco 6 (02/11/2026)
 
 30 agentes revisaram a atualização, o kit de estudos e a leitura. Foram 39 achados únicos: 20 passaram por um verificador que tentou refutá-los, 16 se confirmaram e 4 caíram. Os 16 foram corrigidos, e 3 dos 19 não verificados também. O relatório está em `data/audits/revisao_bloco6_20261102/`.

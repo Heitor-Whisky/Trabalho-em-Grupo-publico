@@ -91,6 +91,21 @@ A rodada vira um release que a leitura abre como `Fundamentals("<rotulo>")` e co
 
 Na interface, as páginas Ficha e Triagem têm um seletor de release que começa na v17. Escolhido um release vivo, a Ficha mostra os itens da fila da companhia antes dos números, e a planilha baixada leva o nome do release.
 
+### Mudança de regra
+
+```bash
+python -m marketdata atualizar publicar <rotulo> --regra <arquivo.json> --so-montar   # monta e lista o que nenhuma regra cobre
+python -m marketdata atualizar publicar <rotulo> --regra <arquivo.json>               # repita --regra para mais de uma
+```
+
+A publicação comum só espera mudança nas companhias com entrada nova, e o `pit_no_rewrite` para em qualquer célula antiga que mudou sem documento novo. Isso é certo para documentos e errado para uma regra: a leitura nova da DFC muda células antigas de quase todas as companhias sem documento nenhum. O arquivo de regra (`marketdata/live/rules.py`) diz o que a regra pode mudar, e vale igual para todas as companhias:
+
+- `id`, `data` (a da decisão do pesquisador), `descricao`, `decisao` e `documentos` (arquivos do projeto com a prova e a descrição);
+- `variaveis`: padrões (fnmatch) das variáveis da linhagem que a regra pode mudar, para o `pit_no_rewrite` e a trava das lacunas;
+- `colunas`: padrões das colunas do painel que a regra pode mudar, para a trava contra o painel anterior.
+
+Fora das companhias com entrada nova, toda mudança tem de casar com uma regra. A que não casa para o release, e a mensagem lista todas. Uma regra explica valor perdido, lacuna que virou interna e aumento da contagem de lacunas internas nas variáveis dela, nunca lacuna sem causa mapeada nem chave nova ou sumida. As células reescritas pela regra vão para `reescritas_por_regra.parquet`, na pasta da publicação, e o recibo conta, por regra, as reescritas, as colunas mudadas e as falhas de lacuna explicadas, com o sha256 do arquivo da regra. Uma regra não lista companhia.
+
 ### Companhias novas
 
 `atualizar publicar` grava `companhias_propostas.csv` no release. Ele lista quem entregou documento na safra sem estar coberto por decisão anterior, ou seja, nem no universo nem na aba de referência, que guarda o motivo de cada exclusão. Entram só as companhias com registro de ações ativo (Categoria A) e fora dos setores financeiros do cadastro da CVM. Nenhuma das 429 companhias do universo está nesses setores. As negociadas em bolsa vêm primeiro. O cadastro é baixado com a safra (`python -m marketdata fontes cvm`).

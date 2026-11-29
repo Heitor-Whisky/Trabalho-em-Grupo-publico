@@ -410,25 +410,44 @@ def no_rewrite(label: str, after: str, root: Optional[Path] = None) -> dict:
     return report
 
 
-def rewrite_gate(old_path: Path, old_documents: str, new_path: Path) -> dict:
+def rewrite_gate(old_path: Path, old_documents: str, new_path: Path, rules: Optional[list] = None, allowed_out: Optional[Path] = None) -> dict:
     """Gate pit_no_rewrite on the first-reported cells of two lineages, by batches of companies: the earlier one with the documents it knew, and the new one. A run folder or a release works
-    as the earlier side, since a release keeps its lineage and documents."""
+    as the earlier side, since a release keeps its lineage and documents. With ``rules`` (marketdata.live.rules), a rewritten cell whose variable a rule covers is counted under that rule
+    and written to ``allowed_out``; only the others fail the gate."""
+    from marketdata.live import rules as rule_files
+
     columns = ["company_id", "reference_date", "variable", "value", "result_available_from"]
     last_known = pl.read_parquet(old_documents, columns=["filing_date"])["filing_date"].cast(pl.String).str.slice(0, 10).max()
     companies = pl.scan_parquet(old_path).select("company_id").unique().collect()["company_id"].sort().to_list()
-    checked, changed, examples = 0, 0, []
+    checked, changed, examples, by_rule, allowed = 0, 0, [], {}, []
     for start in range(0, len(companies), COMPARE_BATCH):
         part = companies[start:start + COMPARE_BATCH]
         read = lambda path: pl.scan_parquet(path).select(columns).filter(pl.col("company_id").is_in(part)).with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10)).collect()
         old, new = read(old_path), read(new_path)
         wrong = rewrite_violations(old, new, last_known)
+        if rules and wrong.height:
+            wrong = rule_files.attach(wrong, "variable", rules, "variaveis")
+            covered = wrong.filter(pl.col("regra").is_not_null())
+            for (rule,), group in covered.group_by("regra"):
+                by_rule[rule] = by_rule.get(rule, 0) + group.height
+            allowed.append(covered.select("company_id", "reference_date", "variable", "value", "value@novo", "regra"))
+            wrong = wrong.filter(pl.col("regra").is_null())
         checked += old.height
         changed += wrong.height
         examples = (examples + wrong.select("company_id", "reference_date", "variable", "value", "value@novo").head(3).rows())[:9]
-    return {"ultimo_documento_anterior": last_known, "celulas_conferidas": checked, "reescritas": changed, "exemplos": examples, "ok": changed == 0}
+    report = {"ultimo_documento_anterior": last_known, "celulas_conferidas": checked, "reescritas": changed, "exemplos": examples, "ok": changed == 0}
+    if rules:
+        report["reescritas_por_regra"] = dict(sorted(by_rule.items()))
+        if allowed_out is not None:
+            frame = pl.concat(allowed) if allowed else pl.DataFrame(schema={"company_id": pl.String, "reference_date": pl.String, "variable": pl.String, "value": pl.Float64,
+                                                                             "value@novo": pl.Float64, "regra": pl.String})
+            frame.sort("regra", "company_id", "reference_date", "variable").write_parquet(allowed_out)
+    return report
 
 
 def run(args) -> None:
+    if getattr(args, "regra", None) and args.acao != "publicar":
+        raise SystemExit("--regra só vale em publicar")
     if args.acao == "preparar" and args.safra:
         if args.ate or not args.a_partir or args.dicionario:
             raise SystemExit("--safra pede --a-partir e não aceita --ate nem --dicionario (a safra herda o dicionário da rodada anterior)")
@@ -442,7 +461,7 @@ def run(args) -> None:
     elif args.acao == "publicar":
         from marketdata.live import release
 
-        receipt = release.publish(args.rotulo, args.anterior, only_build=args.so_montar)
+        receipt = release.publish(args.rotulo, args.anterior, only_build=args.so_montar, rules=getattr(args, "regra", None))
         print(json.dumps({k: v for k, v in receipt.items() if k not in ("companhias_com_entrada_nova", "sha256")}, ensure_ascii=False, indent=1, default=str))
     elif args.acao == "mercado":
         from marketdata.live import release

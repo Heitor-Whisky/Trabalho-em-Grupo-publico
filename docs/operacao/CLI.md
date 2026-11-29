@@ -230,6 +230,7 @@ A rodada contábil como um comando: prepara insumos e configurações, roda com 
 | `<rotulo>` | sim |  | nome da rodada, como 20261116 |
 | `--a-partir` | não |  | rodada anterior: reaproveita as companhias sem mudança, e em reescrita é a rodada de referência |
 | `--ate` | não |  | em preparar, tira os documentos entregues depois desta data |
+| `--regra` | não |  | em publicar, um arquivo de mudança de regra (marketdata/live/rules.py): aceita as mudanças que a regra cobre em todas as companhias; repita para mais de uma Pode repetir. |
 | `--dicionario` | não |  | em preparar, o dicionário da etapa current no lugar do v10d da v17; a rodada é inteira |
 | `--safra` | não |  | em preparar, pasta de uma safra datada: soma os documentos novos às entradas da rodada de --a-partir |
 | `--piloto` | não |  | em rodar e comparar, só as companhias do piloto |
