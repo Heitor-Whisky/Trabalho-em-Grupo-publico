@@ -1,0 +1,52 @@
+"""conferir_catalogo.py confere os múltiplos contra a base que o próprio release publica (formation_rows), e não contra uma base fixa: a base viva pode trazer
+correções que a v17 não tem (auditoria de 28/11/2026, 22 linhas de valor de mercado)."""
+import importlib.util
+import math
+from pathlib import Path
+from types import SimpleNamespace
+
+import polars as pl
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = ROOT / "data/audits/instrumento_20261031/conferir_catalogo.py"
+
+
+def _module():
+    spec = importlib.util.spec_from_file_location("conferir_catalogo_teste", SCRIPT)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def _release(tmp_path, market_value):
+    """Um release falso: a base com uma linha por data e os múltiplos lidos dessa mesma base, com o valor de mercado dado."""
+    module = _module()
+    days = module.FORMATIONS
+    base = pl.DataFrame({"company_id": ["A"] * len(days), "formation_date": pl.Series(days).str.to_datetime(), "market_value": [market_value] * len(days),
+                         "ln_me": [math.log(market_value)] * len(days), "bm": [500.0 / market_value] * len(days), "net_income_owners_ttm": [50.0] * len(days),
+                         "net_debt_identified": [100.0] * len(days), "ebit_ttm": [40.0] * len(days), "dda_dva_ttm": [10.0] * len(days)})
+    path = tmp_path / "observacoes_auditadas.parquet"
+    base.write_parquet(path)
+    read = pl.DataFrame({"company_id": ["A"], "market_value": [market_value], "pvp": [market_value / 500.0], "pl": [market_value / 50.0],
+                         "ev_ebitda": [(market_value + 100.0) / 50.0]})
+    f = SimpleNamespace(release=SimpleNamespace(path=lambda name: path if name == "formation_rows" else None), multiples=lambda day: SimpleNamespace(data=read))
+    return module, f, path
+
+
+def test_multiples_are_checked_against_the_release_base(tmp_path):
+    module, f, _ = _release(tmp_path, 356_803_787.5)  # o valor corrigido da linha de 30/06/2024 da auditoria
+    out = module.multiples(f)
+    assert set(out) == set(module.FORMATIONS)
+    assert all(v[k][1] < module.TOLERANCE for v in out.values() for k in ("pvp", "ln_me", "pl", "ev_ebitda"))
+
+
+def test_a_base_other_than_the_release_one_fails(tmp_path):
+    module, f, path = _release(tmp_path, 356_803_787.5)
+    pl.read_parquet(path).with_columns(pl.col("ln_me") + 0.0188).write_parquet(path)  # a base da v17 nessa linha: o valor antigo
+    out = module.multiples(f)
+    assert max(v["ln_me"][1] for v in out.values()) > module.TOLERANCE
+
+
+def test_the_v17_release_reads_the_same_file_as_before():
+    from marketdata.fundamentals.release import ANCHORS
+    assert ANCHORS["v17"]["formation_rows"] == "data/exports/mestrado_didatico_v17_20261030/observacoes_auditadas.parquet"

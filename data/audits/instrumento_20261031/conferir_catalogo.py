@@ -9,7 +9,8 @@ Executar da raiz: python data/audits/instrumento_20261031/conferir_catalogo.py
 5. crescimento: assets_yoy usa o saldo anterior conhecido no corte, que pode ser o comparativo reapresentado pela DFP nova, e não o publicado um ano antes. Não há identidade independente da
    fórmula: refazer assets / saldo anterior − 1 repete o catálogo. Conta-se quantas companhias têm o saldo anterior igual ao publicado um ano antes, e nelas assets_yoy é conferido contra o ativo
    publicado na referência anterior, uma linha do painel que o catálogo não lê;
-6. múltiplos: 1/pvp = bm e ln(market_value) = ln_me da base; pl recalculado da coluna de lucro; EV/EBITDA contra valor de mercado e dívida lidos da base;
+6. múltiplos: 1/pvp = bm e ln(market_value) = ln_me da base; pl recalculado da coluna de lucro; EV/EBITDA contra valor de mercado e dívida lidos da base. A base é a que o
+   próprio release publica como formation_rows (na v17, a base da v17; num release vivo com base, a base viva, que pode ter correções que a v17 não tem);
 7. recálculo à mão em 6 companhias, com números do painel.
 Outro release: --release <nome ou pasta com release.json> --saida <arquivo>. Um release sem base de formação (os vivos, até a renovação do mercado) não confere os múltiplos.
 Saída: conferencia_catalogo.json. Falha com qualquer diferença acima da tolerância.
@@ -27,7 +28,6 @@ from marketdata.fundamentals.release import ReleaseError
 O = Path(__file__).resolve().parent
 DATES = ["2013-12-31", "2017-06-30", "2020-12-31", "2024-12-31", "2026-03-31"]
 FORMATIONS = ["2013-12-31", "2018-06-30", "2021-12-31", "2024-06-30", "2026-06-30"]
-BASE = "data/exports/mestrado_didatico_v17_20261030/observacoes_auditadas.parquet"
 SAMPLE = ["PETR4", "VALE3", "WEGE3", "MGLU3", "ABEV3", "SBSP3"]
 TOLERANCE = 1e-9
 
@@ -75,9 +75,10 @@ def ebitda_everywhere(f):
 
 def multiples(f):
     out = {}
+    rows = f.release.path("formation_rows")  # the rows the multiples read: an identity against the same base, whatever corrections it carries
     for day in FORMATIONS:
         m = f.multiples(day).data
-        base = (pl.scan_parquet(BASE).filter(pl.col("formation_date") == pl.lit(day).str.to_datetime()).select("company_id", "bm", "ln_me", pl.col("market_value").alias("mv"), pl.col("net_income_owners_ttm").alias("lucro"), pl.col("net_debt_identified").alias("dl"), "ebit_ttm", "dda_dva_ttm").collect())
+        base = (pl.scan_parquet(rows).filter(pl.col("formation_date") == pl.lit(day).str.to_datetime()).select("company_id", "bm", "ln_me", pl.col("market_value").alias("mv"), pl.col("net_income_owners_ttm").alias("lucro"), pl.col("net_debt_identified").alias("dl"), "ebit_ttm", "dda_dva_ttm").collect())
         j = m.join(base, on="company_id", how="left").with_columns(pl.col("pvp").replace([float("inf")], None))
         ev_ebitda = ((j["mv"] + j["dl"]) / (j["ebit_ttm"] + j["dda_dva_ttm"])).to_frame("x").with_columns(pl.when(pl.col("x").is_finite()).then("x")).to_series()
         positive = (j["ebit_ttm"] + j["dda_dva_ttm"]) > 0
