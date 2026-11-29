@@ -3,6 +3,7 @@ from decimal import Decimal
 from marketdata.analytics.advanced_indicators import AdvancedIndicators,arithmetic,ratio,unavailable
 from marketdata.analytics.knowledge_quarters import Cell,quarter_end,quarter_start
 import json
+from copy import deepcopy
 from copy import copy
 from collections import defaultdict
 from datetime import date,timedelta
@@ -143,6 +144,27 @@ class ResearchIndicators(AdvancedIndicators):
             'concept':'dda_income','dda_dva':str(dda.value),'dda_dfc_addback':str(dfc.value),'own_construction_revenue':str(construction.value),
             'source':policy.get('source'),'not_performed':['notes_review_of_capitalized_depreciation']}}
 
+    def _dfc_confirmed_retentions(self,dda,retained,end,ttm):
+        """Opt-in (``covers`` lists ``other_retentions``): DVA retentions beyond the
+        D&A (7.04.02 and similar) do not block when the DVA D&A equals the DFC
+        add-back. Same evidence as the own-construction confirmation; labeled per
+        cell as a scope hypothesis and never a fill from the DFC.
+        """
+        policy=self.dictionary.get('dda_dfc_confirmation') or {}
+        if (not policy.get('enabled') or 'other_retentions' not in policy.get('covers',())
+                or dda.value is None or dda.reasons or retained.reasons):
+            return None
+        dfc=self.component('dda_dfc_candidate',end,ttm)
+        if dfc.value is None or dfc.reasons or abs(dda.value-dfc.value)>self.comparison_limit([dda,dfc]):
+            return None
+        confirmed=deepcopy(dfc)
+        confirmed.calculation=dict(confirmed.calculation,scope_assumption={
+            'hypothesis':'dva_other_retentions_dda_confirmed_by_dfc_addback','version':policy['version'],
+            'concept':'dda_income','dda_dva':str(dda.value),'dda_dfc_addback':str(dfc.value),
+            'dva_retained':str(retained.value) if retained.value is not None else None,
+            'source':policy.get('source'),'not_performed':['notes_review_of_other_DVA_retentions']})
+        return confirmed
+
     def result_dda(self,end,ttm):
         # Optional, explicitly reviewed expense source. This is not DVA/DFC
         # equivalence and never silently coalesces EBITDA disclosed into EBITDA
@@ -201,8 +223,11 @@ class ResearchIndicators(AdvancedIndicators):
             # A label or equality with retentions cannot waive a demonstrated
             # disagreement of the DVA itself, nor prove a missing reconciliation.
             return unavailable('DVA_structure_not_reconciled',[dda,structural])
+        retention_confirmation=None
         if not reconciliation_waived and (dda.value is None or retained.value is None or abs(dda.value+retained.value)>self.comparison_limit([dda,retained])):
-            return unavailable('DVA_other_retentions_or_scope_unknown',[dda,retained])
+            retention_confirmation=self._dfc_confirmed_retentions(dda,retained,end,ttm)
+            if retention_confirmation is None:
+                return unavailable('DVA_other_retentions_or_scope_unknown',[dda,retained])
         discontinued=self.component('discontinued_profit',end,ttm)
         continuing=self.component('continuing_profit',end,ttm);total=self.component('net_profit',end,ttm)
         if discontinued.origins:
@@ -270,7 +295,8 @@ class ResearchIndicators(AdvancedIndicators):
                 if a is not None and b is not None and abs(a-b)>self.comparison_limit(candidate_cells[:2]) and (c is None or abs(a-b-c)>self.comparison_limit(candidate_cells)):
                     return unavailable('known_YTD_DVA_DFC_scope_divergence',[dda,dfc,rou])
             comparison='DFC_temporal_series_incomplete_DVA_primary_validated'
-        validators=[structural,scope]+([] if attestation else [construction])+([confirmation['dfc']] if confirmation else [])
+        validators=([structural,scope]+([] if attestation else [construction])+([confirmation['dfc']] if confirmation else [])
+                    +([retention_confirmation] if retention_confirmation is not None else []))
         dda=arithmetic([dda]+validators,[1]+[0]*len(validators),'DVA_result_DDA_primary_with_statement_scope_checks')
         if confirmation:
             dda.calculation['scope_assumption']=confirmation['assumption']

@@ -132,3 +132,21 @@ def test_restated_prefers_later_statement_over_late_refiling_of_older_one():
     assert KnowledgeQuarters(rows, docs(rows), obs).reported(M, annual['start'], annual['end']).value == 207
     restated = KnowledgeQuarters(rows, docs(rows), obs | {'vintage_mode': 'latest_known'})
     assert restated.reported(M, annual['start'], annual['end']).value == 198
+
+
+def retention_values(**kw):
+    # DVA retains 7 but only 5 is D&A: other retentions block unless the DFC confirms.
+    return construction_values(dva_own_construction=0, dva_retained=-7, dva_net=93) | kw
+
+
+def test_other_dva_retentions_released_only_when_opted_in_and_dfc_equals_dva():
+    assert dda_engine(retention_values()).result_dda('2023-03-31', False).value is None
+    assert dda_engine(retention_values(), POLICY).result_dda('2023-03-31', False).value is None
+    covered = POLICY | {'covers': ['other_retentions']}
+    cell = dda_engine(retention_values(), covered).result_dda('2023-03-31', False)
+    assert cell.value == 5
+    meta = result_metadata(cell, metadata_engine())
+    assert meta['evidence_class'] == 'scope_hypothesis'
+    assert 'notes_review_of_other_DVA_retentions' in meta['pending_checks']
+    for change in [dict(dda_dfc_candidate=4), dict(dda_dfc_candidate=None), dict(dva_retained=None)]:
+        assert dda_engine(retention_values(**change), covered).result_dda('2023-03-31', False).value is None

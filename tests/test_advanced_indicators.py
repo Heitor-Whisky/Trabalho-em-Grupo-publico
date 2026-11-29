@@ -84,3 +84,14 @@ def test_real_formulas_operating_roic_vs_proxy_and_negative_ebitda():
 def test_ratio_unit_mismatch_is_restricted():
     from marketdata.analytics.advanced_indicators import ratio as safe_ratio
     assert safe_ratio(c(10),c(2,scale='UNIDADE'),'ratio').value is None
+
+
+def test_dda_rule_of_the_new_dictionary_sums_leaves_and_leaves_financial_amortization_out():
+    import json
+    from pathlib import Path
+    rule=json.loads((Path(__file__).resolve().parents[1]/'data/audits/ebitda_dfc_20261128/current_dictionary_20261128.json').read_text('utf8'))['components']['dda_dfc_candidate']
+    lines=[('6.01.01.02','Depreciação do imobilizado',7),('6.01.01.03','Amortização do intangível',2),('6.01.01.04','Amortização de custo de captação',5)]
+    rows=[row('2023-03-31','2023-01-01',v,account_code=code,account_name=name,statement_type='DFC_MD',canonical_id=code) for code,name,v in lines]
+    e=KnowledgeQuarters(rows,docs(rows),docs(rows)[0])
+    cell=AdvancedIndicators(e,dict(components={'dda_dfc_candidate':rule})).component('dda_dfc_candidate','2023-03-31',False)
+    assert cell.value==9 and sorted(cell.calculation['codes'])==['6.01.01.02','6.01.01.03']
