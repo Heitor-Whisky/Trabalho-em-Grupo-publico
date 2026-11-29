@@ -35,7 +35,7 @@ d['dif_rel'] = gap / d.direto.abs().clip(lower=1)
 breaks = d[(d.dif_rel > LIMIT) & (gap > FLOOR)].sort_values(['cvm', 'scope', 'ref'])
 breaks.drop(columns='ref').to_csv(os.path.join(out, 'quebras.csv'), index=False)
 
-t = pd.read_parquet(trail, filters=[('variable', '==', 'revenue_ttm')])
+t = pd.read_parquet(trail, columns=[c for c in ['company_id', 'reference_date', 'variable', 'value', 'status', 'reasons', 'formula', 'calculation_route'] if c in __import__('pyarrow.parquet', fromlist=['x']).read_schema(trail).names], filters=[('variable', '==', 'revenue_ttm')])  # calculation_json fica de fora: a trilha tem 2 GB
 t['cvm'] = t.company_id.astype(str).str[-6:]
 t['ref'] = pd.to_datetime(t.reference_date.astype(str).str[:10])
 cons = breaks[breaks.scope.astype(str).str.lower().str.startswith('con')]
