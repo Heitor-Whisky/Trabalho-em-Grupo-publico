@@ -11,7 +11,8 @@ which loaded the scripts of earlier versions and swapped their constants, as fun
   documents known at the cutoff show the two scopes equal, quarter by quarter.
 - ``row_flags``: the marks per row (``inputs.row_flags``). Rule marks are recomputed on every row of the formation; the curated tables (the
   fixed v12.4 table, the capitalization logs, the FCO levels) are inputs and mark only the keys they list. ``curadoria_pendente`` marks the
-  keys the curated layers never examined (absent from the anchor formation).
+  keys the curated layers never examined (absent from the anchor formation). With the release's documents, the rule marks of step 5c of the plan
+  of 28/11/2026 (``PLAN_MARKS``): ``ttm_perimetro_misto`` (``mixed_perimeter``) and ``exercicio_nao_civil`` (``noncalendar_fiscal_year``).
 
 On the v17 inputs each function gives the v17 output (data/audits/bloco8_20261126/base/controle_camadas.py). Outside the import closure of the
 runs: it calls the services, never the reverse.
@@ -255,6 +256,10 @@ V14_MARKS = ["liquidez_flexivel", "historico_menor_que_um_ano", "ativo_anterior_
 V15_TYPES = {"capitalizacao_direitos_economicos": ["direitos_economicos_classe"], "capitalizacao_quantidade_documental": ["quantidade_documental_fora_do_ff3"]}
 V17_MARKS = ["cfo_ponte_substituida", "cfo_ponte_na", "ttm_rotas_divergentes", "capitalizacao_v17_corrigida", "sucessao_v17"]
 LIVE_MARKS = ["capitalizacao_viva_corrigida", "curadoria_pendente"]
+# 5c of the plan of 28/11/2026: rule marks of the live base, with the documents of the release (FlagSources.documents)
+PLAN_MARKS = ["ttm_perimetro_misto", "exercicio_nao_civil"]
+PERIMETER_VARIABLES = ["revenue", "net_income_total", "cfo"]  # the TTM operands of the regressors (SCOPE_FEATURES)
+PERIMETER_LIMIT = 0.05
 
 
 @dataclass(frozen=True)
@@ -264,7 +269,7 @@ class FlagSources:
     (by month of the market value, by month of the formation, by formation row); ``cfo_levels``: niveis_fco_v17.csv (by statement);
     ``successions``: the liquidity successions of the formation (a company with a predecessor of another issuer is a successor).
     Live only: ``live_capitalization``, logs of the live curation (company_id, ano_mes), by month of the market value; ``anchor``: the
-    formation panel whose keys the curated layers examined (v17)."""
+    formation panel whose keys the curated layers examined (v17); ``documents``: the documents of the release, which turn on PLAN_MARKS."""
     fixed: Path
     units: Path
     capitalization_v15: Path
@@ -274,6 +279,42 @@ class FlagSources:
     successions: Path
     live_capitalization: tuple = ()
     anchor: Optional[Path] = None
+    documents: Optional[Path] = None
+
+
+def mixed_perimeter(trail: Path, limit: float = PERIMETER_LIMIT) -> pl.DataFrame:
+    """Statements of March, June and September whose own document presents the prior-year window (the comparative, ``*_ytd_same_doc_prior_year``)
+    more than ``limit`` away from what the prior-year document reported for it (``*_ytd_same_doc`` one year earlier), for the TTM operands of the
+    regressors. The TTM of such a statement adds the year to date of the new presentation to the rest of the prior year in the old one: after a
+    spin-off or a discontinued operation the twelve months mix two perimeters (GPA 2021, Oi 2025, Hypera 2015, JSL 2021); a reclassification or a
+    correction mixes two presentations. December is not marked: its TTM is the annual statement of one document. A difference against a zero
+    original counts as 100%; a missing value marks nothing."""
+    names = [f"{v}_ytd_same_doc" for v in PERIMETER_VARIABLES] + [f"{v}_ytd_same_doc_prior_year" for v in PERIMETER_VARIABLES]
+    t = (pl.scan_parquet(trail).filter(pl.col("variable").is_in(names)).select("company_id", _day("reference_date").alias("reference_date"), "variable", "value")
+         .collect(engine="streaming"))
+    out = []
+    for v in PERIMETER_VARIABLES:
+        own = t.filter(pl.col("variable") == f"{v}_ytd_same_doc_prior_year").select(*PK, pl.col("value").alias("comparativo"))
+        before = t.filter(pl.col("variable") == f"{v}_ytd_same_doc").select("company_id", pl.col("reference_date").alias("anterior"), pl.col("value").alias("original"))
+        own = own.filter(~pl.col("reference_date").str.ends_with("12-31")).with_columns(
+            pl.col("reference_date").str.to_date().dt.offset_by("-1y").dt.month_end().cast(pl.String).alias("anterior"))
+        j = own.join(before, on=["company_id", "anterior"], how="inner").drop_nulls(["comparativo", "original"]).filter(
+            pl.col("comparativo").is_finite() & pl.col("original").is_finite())
+        gap = (pl.col("comparativo") - pl.col("original")).abs()
+        j = j.with_columns(pl.when(pl.col("original") != 0).then(gap / pl.col("original").abs()).when(gap > 0).then(pl.lit(1.0)).otherwise(pl.lit(0.0)).alias("dif_rel"))
+        out.append(j.filter(pl.col("dif_rel") > limit).select(*PK, pl.lit(f"{v}_ttm").alias("variable"), "anterior", "original", "comparativo", "dif_rel"))
+    return pl.concat(out).sort(PK + ["variable"])
+
+
+def noncalendar_fiscal_year(formation: Path, documents: Path) -> pl.DataFrame:
+    """FK of the formation rows with a DFP closing in a month other than December, filed by the formation date and referring to the twelve months
+    that end at the row's statement (fiscal years of Estrela until 2011, Marambaia, and the issuers whose year ends in February, March or June).
+    Their quarters and TTM follow the fiscal year of the documents, not the calendar."""
+    d = (pl.read_parquet(documents).filter(pl.col("document_type") == "DFP").select("company_id", _day("reference_date").alias("dfp"), _day("filing_date").alias("filed"))
+         .filter(pl.col("dfp").str.slice(5, 2) != "12"))
+    f = pl.read_parquet(formation, columns=FK + ["reference_date"]).select("company_id", _day("formation_date").alias("formation_date"), _day("reference_date").alias("reference_date"))
+    j = f.join(d, on="company_id", how="inner").with_columns(pl.col("reference_date").str.to_date().dt.offset_by("-1y").cast(pl.String).alias("since"))
+    return j.filter((pl.col("dfp") > pl.col("since")) & (pl.col("dfp") <= pl.col("reference_date")) & (pl.col("filed") <= pl.col("formation_date"))).select(FK).unique().sort(FK)
 
 
 def _read_csv(path: Path) -> pl.DataFrame:
@@ -373,4 +414,9 @@ def row_flags(formation: Path, trail: Path, revisions: pl.DataFrame, sources: Fl
         marks = _flag(marks, by_month(live, "capitalizacao_viva_sem_linha"), "capitalizacao_viva_corrigida")
         anchor = pl.read_parquet(sources.anchor, columns=FK).select("company_id", _day("formation_date").alias("formation_date"))
         marks = _flag(marks, keys.join(anchor, on=FK, how="anti"), "curadoria_pendente")
+    if sources.documents is not None:
+        mixed = mixed_perimeter(trail)
+        report["ttm_perimetro_misto_celulas"] = mixed.height
+        marks = _flag(marks, rows.join(mixed.select(PK).unique(), on=PK, how="semi"), "ttm_perimetro_misto")
+        marks = _flag(marks, noncalendar_fiscal_year(formation, sources.documents), "exercicio_nao_civil")
     return marks.sort(FK), report

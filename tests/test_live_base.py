@@ -178,3 +178,45 @@ def test_a_window_whose_horizon_has_not_matured_is_never_a_delisting():
     # A stopped trading in the 30/06 window: a delisting; B's only candidate is the 30/09 window, whose return has not come yet
     assert list(zip(rows.company_id, rows.signal_date.dt.strftime("%Y-%m-%d"))) == [("A", "2026-06-30")]
     assert len(delisting_rows(state, audit.drop(columns="horizon_state"))) == 2  # without the horizon, the rule of v17
+
+
+def test_a_comparative_presented_away_from_the_prior_year_report_marks_a_mixed_perimeter_ttm(tmp_path):
+    v = lambda c, r, name, value: {"company_id": c, "reference_date": r, "variable": name, "value": value}
+    trail = _trail(tmp_path / "t.parquet", [
+        v("A", "2020-06-30", "revenue_ytd_same_doc", 100.0), v("A", "2021-06-30", "revenue_ytd_same_doc_prior_year", 60.0),  # spin-off: 40% away
+        v("A", "2020-06-30", "net_income_total_ytd_same_doc", 10.0), v("A", "2021-06-30", "net_income_total_ytd_same_doc_prior_year", 10.0),
+        v("B", "2020-06-30", "cfo_ytd_same_doc", 100.0), v("B", "2021-06-30", "cfo_ytd_same_doc_prior_year", 104.0),  # within 5%
+        v("C", "2020-03-31", "cfo_ytd_same_doc", 0.0), v("C", "2021-03-31", "cfo_ytd_same_doc_prior_year", 3.0),  # against a zero original
+        v("D", "2019-12-31", "revenue_ytd_same_doc", 100.0), v("D", "2020-12-31", "revenue_ytd_same_doc_prior_year", 50.0),  # December: one annual document
+        v("E", "2020-06-30", "revenue_ytd_same_doc", 100.0), v("E", "2021-06-30", "revenue_ytd_same_doc_prior_year", None),
+        v("F", "2021-06-30", "revenue_ytd_same_doc_prior_year", 50.0)])  # no prior-year statement
+    mixed = base.mixed_perimeter(trail)
+    assert mixed.select("company_id", "reference_date", "variable").rows() == [("A", "2021-06-30", "revenue_ttm"), ("C", "2021-03-31", "cfo_ttm")]
+    assert mixed["dif_rel"].to_list() == [0.4, 1.0] and mixed["anterior"].to_list() == ["2020-06-30", "2020-03-31"]
+
+
+def test_a_dfp_closing_outside_december_marks_the_rows_of_its_twelve_months_once_filed(tmp_path):
+    documents = tmp_path / "documentos.parquet"
+    pl.DataFrame({"company_id": ["A", "A", "B"], "document_type": ["DFP", "DFP", "DFP"], "reference_date": ["2020-03-31", "2020-12-31", "2020-12-31"],
+                  "filing_date": ["2020-06-15", "2021-03-20", "2021-03-20"]}).write_parquet(documents)
+    formation = tmp_path / "formacao.parquet"
+    pl.DataFrame({"company_id": ["A", "A", "A", "A", "B"], "formation_date": [date(2020, 6, 30), date(2020, 6, 30), date(2020, 9, 30), date(2021, 6, 30), date(2020, 6, 30)],
+                  "reference_date": ["2020-03-31", "2019-12-31", "2020-06-30", "2021-03-31", "2020-03-31"]}).write_parquet(formation)
+    # the March DFP was filed on 15/06 and covers the statements up to twelve months after it; 2021-03-31 is one year later; B closes in December
+    assert base.noncalendar_fiscal_year(formation, documents).rows() == [("A", "2020-06-30"), ("A", "2020-09-30")]
+
+
+def test_the_plan_marks_come_only_with_the_documents_of_the_release(tmp_path):
+    formation, trail = _flag_formation(tmp_path)
+    _trail(trail, [{"company_id": "B", "reference_date": "2019-06-30", "variable": "revenue_ytd_same_doc", "value": 100.0},
+                   {"company_id": "B", "reference_date": "2020-06-30", "variable": "revenue_ytd_same_doc_prior_year", "value": 50.0}])
+    documents = tmp_path / "documentos.parquet"
+    pl.DataFrame({"company_id": ["A"], "document_type": ["DFP"], "reference_date": ["2020-03-31"], "filing_date": ["2020-06-01"]}).write_parquet(documents)
+    empty = pl.DataFrame(schema={"company_id": pl.String, "reference_date": pl.String, "variable": pl.String})
+    none = pl.DataFrame(schema={"company_id": pl.String, "formation_date": pl.String})
+    marks, _ = base.row_flags(formation, trail, none, _flag_sources(tmp_path), conflicts=empty)
+    assert not set(base.PLAN_MARKS) & set(marks.columns)
+    sources = base.FlagSources(**{**_flag_sources(tmp_path).__dict__, "documents": documents})
+    marks, report = base.row_flags(formation, trail, none, sources, conflicts=empty)
+    assert marks.filter(pl.col("ttm_perimetro_misto") == "true").select(base.FK).rows() == [("B", "2020-09-30")] and report["ttm_perimetro_misto_celulas"] == 1
+    assert marks.filter(pl.col("exercicio_nao_civil") == "true").select(base.FK).rows() == [("A", "2020-06-30"), ("A", "2020-09-30")]
