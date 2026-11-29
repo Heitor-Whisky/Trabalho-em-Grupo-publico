@@ -1,0 +1,11 @@
+{
+  "versao": "rodada2_20261130",
+  "data": "2026-11-30",
+  "decisao": "Pesquisador, decisão 3 do plano de 28/11/2026: primeira versão com erro provado sai, a reapresentação vale com a data dela",
+  "versoes": [
+    {"document_id": "124210", "document_key": "BR_CVM_024260|DFP|2022-12-31|1|124210", "substituta": "BR_CVM_024260|DFP|2022-12-31|2|127471",
+     "motivo": "receita consolidada de 2022 e 2021 igual à individual; a versão 2 corrige o consolidado", "prova": "data/audits/versoes_erro_20261130/prova_smartfit.md"},
+    {"document_id": "160180", "document_key": "BR_CVM_024260|ITR|2026-06-30|1|160180", "substituta": "BR_CVM_024260|ITR|2026-06-30|2|160235",
+     "motivo": "receita consolidada do 2T26 e do semestre igual à individual; a versão 2 corrige o consolidado", "prova": "data/audits/versoes_erro_20261130/prova_smartfit.md"}
+  ]
+}
