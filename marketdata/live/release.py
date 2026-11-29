@@ -237,6 +237,9 @@ def build(label: str, after: str = "latest", root: Optional[Path] = None, rules:
     if rules:
         others = sorted(set(old["company_id"].unique().to_list()) - set(changed) - set(by_cutoff))
         cfg["allowed_changes"] |= {company: rule_files.cause(rules) for company in others}  # deliver's lock is by company; rule_check below holds them to the rules' columns
+        supplement = rule_files.dictionary_supplement(rules, root, work / "dicionario_regras.csv")
+        if supplement is not None:
+            cfg["dictionary_supplement"] = str(supplement)
         cfg["guide"]["orientacao"] += f" Mudança de regra para todas as companhias: {rule_files.cause(rules)}; veja regras em release.json."
     (work / "release_panel.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=2), encoding="utf8")
     counts = wide.group_by("company_id").agg(pl.len().cast(pl.UInt32).alias("observations"))  # the previous sheet counts the previous panel's rows

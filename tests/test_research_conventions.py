@@ -144,3 +144,25 @@ def test_normative_requires_explicit_scope_and_rate():
     a,_=stock_engine('normative');assert a.calculate('2023-12-31')['roic_research'].value is None
     a.dictionary['research_tax_policy'].update(companies=['C'],rate='.25')
     assert a.calculate('2023-12-31')['roic_research'].value==Decimal('.12')
+
+
+def test_cash_with_investments_adds_line_1_01_02_only_when_the_dictionary_asks_and_never_as_zero():
+    a,values=stock_engine();out=a.calculate('2023-12-31')
+    assert 'cash_and_investments' not in out and 'net_debt_identified_with_investments' not in out
+    a.dictionary['features']['cash_with_investments']=True
+    values['short_term_investments']=7;out=a.calculate('2023-12-31')
+    assert out['cash_and_investments'].value==12 and out['net_debt_identified_with_investments'].value==18
+    assert out['net_debt_identified'].value==25
+    del values['short_term_investments'];out=a.calculate('2023-12-31')
+    assert out['cash_and_investments'].value is None and out['net_debt_identified_with_investments'].value is None
+    assert out['net_debt_identified'].value==25
+
+
+def test_the_dictionary_of_30_11_reads_the_fixed_line_1_01_02():
+    import json
+    from pathlib import Path
+    d=json.loads(Path('data/audits/contas_20261130/current_dictionary_20261130.json').read_text('utf8'))
+    rule=d['components']['short_term_investments']
+    assert rule['code']=='1.01.02' and rule['statements']==['BPA'] and d['features']['cash_with_investments']
+    old=json.loads(Path('data/audits/ebitda_dfc_20261129/current_dictionary_20261129.json').read_text('utf8'))
+    assert {k:v for k,v in d['components'].items() if k!='short_term_investments'}==old['components']

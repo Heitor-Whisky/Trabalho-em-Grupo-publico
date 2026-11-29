@@ -362,6 +362,12 @@ class ResearchIndicators(AdvancedIndicators):
         out['financial_debt_identified']=out['gross_debt_reported']
         out['lease_liabilities_identified']=out['lease_total']
         out['net_debt_identified']=arithmetic([out['financial_debt_identified'],out['eligible_cash']],[1,-1],'defined_financial_debt_parents_minus_cash')
+        if features.get('cash_with_investments'):
+            # 5e (28/11/2026 plan): cash plus the short-term financial investments of the fixed BPA line 1.01.02; a missing line is not zero
+            out['short_term_investments']=self.component('short_term_investments',end)
+            out['cash_and_investments']=arithmetic([out['eligible_cash'],out['short_term_investments']],[1,1],'eligible_cash_plus_short_term_investments')
+            out['net_debt_identified_with_investments']=arithmetic([out['financial_debt_identified'],out['cash_and_investments']],[1,-1],
+                'defined_financial_debt_parents_minus_cash_and_short_term_investments')
         for variant in ['with_leases','without_leases','identified']:
             out['net_debt_ebitda_'+variant]=ratio(out['net_debt_'+variant],out['ebitda'],'net_debt_'+variant+'_over_positive_EBITDA')
         principal='identified' if features.get('independent_financial_debt') else self.dictionary['principal_debt_variant']

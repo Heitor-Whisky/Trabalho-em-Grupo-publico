@@ -109,3 +109,23 @@ def test_regra_is_refused_outside_publicar():
 
     with pytest.raises(SystemExit, match="publicar"):
         update.run(argparse.Namespace(acao="rodar", regra=["x.json"]))
+
+
+def test_a_rule_that_creates_variables_brings_their_dictionary_rows(tmp_path):
+    (tmp_path / "dic.csv").write_text("variable,label\nnova,Nova\n", encoding="utf8")
+    loaded = rules.load([_rule(tmp_path, dicionario="dic.csv")], tmp_path)
+    target = rules.dictionary_supplement(loaded, tmp_path, tmp_path / "junto.csv")
+    assert pl.read_csv(target)["variable"].to_list() == ["nova"]
+    assert rules.dictionary_supplement(rules.load([_rule(tmp_path, "b.json")], tmp_path), tmp_path, tmp_path / "x.csv") is None
+    with pytest.raises(rules.RuleError, match="CSV"):
+        rules.load([_rule(tmp_path, "c.json", dicionario="falta.csv")], tmp_path)
+
+
+def test_the_new_variables_of_30_11_have_rows_with_the_columns_of_the_panel_dictionary():
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    new = pl.read_csv(root / "data/audits/contas_20261130/dicionario_variaveis_novas.csv", infer_schema_length=0)
+    v17 = pl.read_parquet(root / "data/exports/v17_20261030/dicionario.parquet")
+    assert new.columns == v17.columns and not set(new["variable"]) & set(v17["variable"])
+    assert sorted(new["variable"]) == ["cash_and_investments", "net_debt_identified_with_investments", "short_term_investments"]

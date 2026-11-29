@@ -10,6 +10,9 @@ names what the rule may change, and the release accepts a change outside the com
 - ``variaveis``: patterns (fnmatch, case-sensitive) of the lineage variables the rule may change, for pit_no_rewrite and the gap lock;
 - ``colunas``: patterns of the panel columns the rule may change, for the lock against the previous panel.
 
+- ``dicionario`` (optional): a CSV with the panel dictionary's columns for the variables the rule creates; the release appends it to the previous
+  dictionary (deliver's ``dictionary_supplement``), and a variable that repeats stops it.
+
 Every change outside the companies with a new input must match a rule, or the release stops listing every one that did not; the receipt counts, per rule, the rewritten cells, the changed
 columns and the gaps it explains. The same rule must cover every company: a rule file names no company.
 """
@@ -52,6 +55,8 @@ def load(paths, root: Path) -> list:
         for field in ("documentos", "variaveis", "colunas"):
             if not isinstance(rule[field], list) or not all(isinstance(x, str) and x for x in rule[field]):
                 raise RuleError(f"{path}: {field} tem de ser uma lista de textos")
+        if "dicionario" in rule and not (isinstance(rule["dicionario"], str) and (Path(root) / rule["dicionario"]).is_file()):
+            raise RuleError(f"{path}: dicionario tem de ser um CSV do projeto: {rule['dicionario']}")
         absent = [d for d in rule["documentos"] if not (Path(root) / d).exists()]
         if absent:
             raise RuleError(f"{path}: documentos ausentes do projeto: {absent}")
@@ -73,6 +78,15 @@ def attach(frame: pl.DataFrame, column: str, rules: list, field: str) -> pl.Data
     names = frame[column].unique().to_list()
     lookup = pl.DataFrame({column: names, "regra": [rule_of(n, rules, field) for n in names]}, schema={column: frame.schema[column], "regra": pl.String})
     return frame.join(lookup, on=column, how="left", nulls_equal=True)
+
+
+def dictionary_supplement(rules: list, root: Path, target: Path) -> Optional[Path]:
+    """The rules' dictionary CSVs in one file for deliver, or None when no rule creates a variable. Columns must agree; deliver checks repeats."""
+    frames = [pl.read_csv(Path(root) / r["dicionario"], infer_schema_length=0) for r in rules if r.get("dicionario")]
+    if not frames:
+        return None
+    pl.concat(frames, how="vertical").write_csv(target)
+    return target
 
 
 def cause(rules: list) -> str:
