@@ -42,8 +42,10 @@ panel['cvm_selecao'] = panel.company_id.str[-6:]; panel['DT_REFER'] = panel.refe
 other = other.merge(panel[['cvm_selecao', 'DT_REFER', 'no_painel']], on=['cvm_selecao', 'DT_REFER'], how='left').fillna({'no_painel': False})
 other = other.merge(cad[['cvm', 'DENOM_SOCIAL', 'SIT', 'DT_REG', 'DT_CANCEL']].drop_duplicates('cvm'), on='cvm', how='left')
 other.sort_values(['cvm_selecao', 'cvm', 'DT_REFER', 'tipo']).to_csv(os.path.join(out, 'outros_codigos.csv'), index=False)
-res = other.groupby(['cvm_selecao', 'cvm', 'DENOM_SOCIAL']).agg(documentos=('ID_DOC', 'nunique'), primeira=('DT_REFER', 'min'), ultima=('DT_REFER', 'max'),
-                                                                 periodos_fora_do_painel=('no_painel', lambda s: int((~s.astype(bool)).sum()))).reset_index()
+other['DENOM_SOCIAL'] = other.DENOM_SOCIAL.fillna(other.DENOM_CIA)  # código fora do cadastro (pré-registro, como o 902123 da Multilaser): nome do próprio documento
+res = other.groupby(['cvm_selecao', 'cvm', 'DENOM_SOCIAL'], dropna=False).agg(
+    documentos=('ID_DOC', 'nunique'), datas=('DT_REFER', 'nunique'), primeira=('DT_REFER', 'min'), ultima=('DT_REFER', 'max'),
+    datas_fora_do_painel=('DT_REFER', lambda s: s[~other.loc[s.index, 'no_painel'].astype(bool)].nunique())).reset_index()
 res.to_csv(os.path.join(out, 'resumo_outros_codigos.csv'), index=False)
 look = cad[cad.DENOM_SOCIAL.str.contains('MRS LOG|EQUATORIAL MARANH|COMPANHIA ENERGETICA DO MARANH|CEMAR', case=False, na=False)]
 look = look[['cvm', 'cnpj', 'DENOM_SOCIAL', 'SIT', 'CATEG_REG', 'TP_MERC', 'SETOR_ATIV']].drop_duplicates()
