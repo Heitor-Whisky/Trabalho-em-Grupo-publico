@@ -54,6 +54,7 @@ def update_arguments(parser):
     parser.add_argument("--ate", help="em preparar, tira os documentos entregues depois desta data")
     parser.add_argument("--regra", type=Path, action="append", help="em publicar, um arquivo de mudança de regra (marketdata/live/rules.py): aceita as mudanças que a regra cobre em todas as companhias; repita para mais de uma")
     parser.add_argument("--dicionario", type=Path, help="em preparar, o dicionário da etapa current no lugar do v10d da v17; a rodada é inteira")
+    parser.add_argument("--versoes-fora", dest="versoes_fora", action="store_true", help="em preparar, tira das entradas as versões de data/live/versoes_fora.json (primeira versão com erro provado, trocada pela reapresentação)")
     parser.add_argument("--safra", help="em preparar, pasta de uma safra datada: soma os documentos novos às entradas da rodada de --a-partir")
     parser.add_argument("--piloto", action="store_true", help="em rodar e comparar, só as companhias do piloto")
     parser.add_argument("--destacado", action="store_true", help="em rodar, entrega a rodada a uma tarefa que sobrevive ao fim da sessão")

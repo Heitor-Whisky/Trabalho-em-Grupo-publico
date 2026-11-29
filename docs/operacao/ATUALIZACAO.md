@@ -144,6 +144,17 @@ O preparo a partir da base pede o disco da rodada completa quando a seleção mu
 
 **Primeiro caso, Bloco 7:** a Celgpar (021393) adotou em 2026 o pronunciamento para entidades em liquidação. Ela envia os quadros padrão do ITR com a coluna do período zerada, com a justificativa do item 35, e publica as demonstrações de liquidação nas notas. A v17 marcou o 1T26 e o 2T26 como janela não reportada (D4/D11: extinção real fica, modelo zerado sai). O ITR 3T26 (162684) chegou na safra sem regra, e a linha dela no painel saiu com 54 células em zero, o ativo entre elas, até o detector `escala_suspeita` apontar o caso. `data/audits/bloco7_20261125/regras_celgpar.py` gera as 31 regras pelo critério da v17. O mesmo critério aplicado ao 2T26 devolve as 31 regras do catálogo v8. Enquanto a Celgpar estiver em liquidação, cada ITR novo dela pede o mesmo passo.
 
+### Versão com erro provado
+
+Pela regra do PIT, a primeira versão entregue é a que vale, porque foi o que o mercado viu. Às vezes ela traz um erro de preenchimento que a companhia corrige dias depois: no ITR 2T26 da Smart Fit (160180), a coluna consolidada repetiu a receita individual, e a versão 2 (160235) corrigiu no dia seguinte. Por decisão do pesquisador (28/11/2026), com o erro provado a reapresentação toma o lugar da primeira versão, com a data de conhecimento da reapresentação. A prova é uma regra só, igual para todas as companhias (`marketdata/live/versions.py`): a primeira versão tem a receita consolidada do período igual à individual com os comparativos diferentes (o detector `consolidado_igual_individual`), e uma versão posterior do mesmo documento traz a receita consolidada da mesma janela diferente da individual e da primeira versão. Sem versão posterior que corrija, a versão fica.
+
+```bash
+python data/audits/versoes_erro_20261130/buscar_versoes.py <rodada>          # lista as versões provadas em todo o histórico
+python -m marketdata atualizar preparar <rotulo> --versoes-fora [...]          # tira das entradas as versões de data/live/versoes_fora.json
+```
+
+`data/live/versoes_fora.json` é escrito por uma pessoa depois de conferir a lista, com a prova de cada versão. Sem `--versoes-fora`, as entradas guardam todas as versões. A linha da reapresentação sai com `first_version_missing_alert` verdadeiro.
+
 ## Quando compensa
 
 | Situação | Companhias que mudam | Tempo medido |

@@ -1,7 +1,7 @@
 """The accounting run as one command, in place of the scripts of each version (preparar_v17.py, rodar_v17.sh).
 
-    python -m marketdata atualizar preparar <rotulo> [--ate 2026-07-31] [--dicionario <arquivo>]
-    python -m marketdata atualizar preparar <rotulo> --safra <pasta> --a-partir <rotulo_anterior>
+    python -m marketdata atualizar preparar <rotulo> [--ate 2026-07-31] [--dicionario <arquivo>] [--versoes-fora]
+    python -m marketdata atualizar preparar <rotulo> --safra <pasta> --a-partir <rotulo_anterior> [--versoes-fora]
     python -m marketdata atualizar rodar <rotulo> [--piloto] [--destacado]
     python -m marketdata atualizar comparar <rotulo> [--piloto]
     python -m marketdata atualizar rodar <rotulo> --a-partir <rotulo_anterior>
@@ -15,6 +15,9 @@ after that date, which gives the state an update starts from: this is how the re
 executar_limitado.py, and resumes from the engine's checkpoints. comparar reads the final cells of the run against the v17 ones.
 
 --destacado hands rodar to a detached job (marketdata/services/job_runner.py), which outlives the terminal and the session: a run takes hours. The job folder is written to job.txt in the folder of the run.
+
+--versoes-fora takes out of the inputs the document versions of data/live/versoes_fora.json, first versions with a proven filling error whose restatement takes
+their place (marketdata/live/versions.py). The researcher's rule, not a default: without the flag the inputs keep every version.
 
 --safra makes a real update: the inputs of the earlier run plus the new documents of a dated vintage (marketdata/live/vintage.py), with the restated cutoff at the day of the download.
 
@@ -33,6 +36,7 @@ from typing import Optional
 import polars as pl
 
 from marketdata.fundamentals.release import project_root
+from marketdata.live import versions
 from marketdata.utils.files import atomic_write_parquet
 
 ENGINE_ROOT = Path("C:/motor_execucoes")
@@ -112,6 +116,22 @@ def _write_without(source: Path, target: Path, column: str, values: list) -> dic
     return {"antes": frame.height, "depois": kept.height}
 
 
+def _versions_out(root: Path, inputs: Path) -> dict:
+    """The versions of versions.FILE taken out of every input of a vintage preparation that has a document_id: the candidates of each stage and the documents."""
+    out = versions.ids(root)
+    if not out:
+        raise ValueError(f"--versoes-fora sem versão listada em {versions.FILE}")
+    receipt = {"versoes": out, "linhas": {}}
+    for path in sorted(Path(inputs).glob("*.parquet")):
+        if "document_id" in pl.read_parquet_schema(path):
+            frame = pl.read_parquet(path)
+            kept = frame.filter(~pl.col("document_id").cast(pl.String).is_in(out))
+            if kept.height != frame.height:
+                atomic_write_parquet(path, kept)
+                receipt["linhas"][path.name] = {"antes": frame.height, "depois": kept.height}
+    return receipt
+
+
 def _new_folders(run: Run, minimum_gb: float) -> Path:
     if run.work.exists():
         raise FileExistsError(f"a rodada já existe: {run.work}")
@@ -124,7 +144,7 @@ def _new_folders(run: Run, minimum_gb: float) -> Path:
     return inputs
 
 
-def prepare_vintage(label: str, folder: Path, after: str, root: Optional[Path] = None, minimum_gb: Optional[float] = None) -> dict:
+def prepare_vintage(label: str, folder: Path, after: str, root: Optional[Path] = None, minimum_gb: Optional[float] = None, versions_out: bool = False) -> dict:
     """Inputs and configurations of a run from a dated vintage: those of the earlier run plus the new documents of the vintage, with the restated cutoff at the day of the download. The earlier run is not touched.
     Free disk: the incremental floor, or the full-run one when the selection changes, because then the run must be whole; ``minimum_gb`` overrides both."""
     from marketdata.live import vintage
@@ -139,6 +159,8 @@ def prepare_vintage(label: str, folder: Path, after: str, root: Optional[Path] =
     inputs = _new_folders(run, minimum_gb if minimum_gb is not None else MIN_FREE_GB if whole else MIN_FREE_INCREMENTAL_GB)
     allowance = json.loads(Path(configs["pit"]["comparability_policy"]).read_text("utf8"))["comparison_allowance"]
     receipt = vintage.build(run.root, Path(folder), configs, _controls(earlier), allowance, inputs, run.work / "trabalho")
+    if versions_out:
+        receipt["versoes_fora"] = _versions_out(run.root, inputs)
     table = {**receipt.pop("trocas"), str(earlier.work): str(run.work)}
     if whole:
         table[selection] = current
@@ -158,7 +180,8 @@ def prepare_vintage(label: str, folder: Path, after: str, root: Optional[Path] =
     return receipt
 
 
-def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None, minimum_gb: float = MIN_FREE_GB, dictionary: Optional[Path] = None) -> dict:
+def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None, minimum_gb: float = MIN_FREE_GB, dictionary: Optional[Path] = None,
+            versions_out: bool = False) -> dict:
     """Inputs and configurations of a run. Without ``until`` the inputs are those of v17 and only the output changes.
     ``dictionary`` puts another dictionary of the current stage in place of the v17 one (v10d), in every configuration that reads it: a change shared by all companies, so the run is whole."""
     run = Run(label, Path(root or project_root()))
@@ -172,13 +195,20 @@ def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None
             raise ValueError(f"o dicionário novo precisa de versão própria: {dictionary}")
         table[old] = str(dictionary)
         cut.append(old)
+    out = versions.ids(run.root) if versions_out else []
+    if versions_out and not out:
+        raise ValueError(f"--versoes-fora sem versão listada em {versions.FILE}")
     inputs = _new_folders(run, minimum_gb)
     receipt = {"rotulo": label, "ate": until, "linhas": {}}
     if dictionary is not None:
         receipt["dicionario"] = {"antes": old, "depois": str(dictionary), "versao": version}
-    if until:
-        held = held_documents(run, until)
-        receipt["documentos_retirados"] = len(held)
+    if out:
+        receipt["versoes_fora"] = out
+    if until or out:
+        after = held_documents(run, until) if until else []
+        if until:
+            receipt["documentos_retirados"] = len(after)
+        held = sorted(set(after) | set(out))
         for variant, suffix in VARIANTS.items():
             for stage in STAGES:
                 name = f"{stage}_candidate_accounts_v17{suffix}.parquet"
@@ -190,7 +220,7 @@ def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None
             table[str(run.root / source)] = str(inputs / source.name)
             cut.append(str(run.root / source))
     if dictionary is not None:
-        receipt["dicionario"] |= _dictionary_rows(run, table, cut, inputs, until, dictionary)
+        receipt["dicionario"] |= _dictionary_rows(run, table, cut, inputs, bool(until or out), dictionary)
     stage_names = [f"{s}_config_v17{x}.json" for s in STAGES for x in VARIANTS.values()] + ["individual_config_icpc09_v17.json"]
     used = {}
     for name in stage_names:
@@ -211,7 +241,7 @@ def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None
     return receipt
 
 
-def _dictionary_rows(run: Run, table: dict, cut: list, inputs: Path, until: Optional[str], dictionary: Path) -> dict:
+def _dictionary_rows(run: Run, table: dict, cut: list, inputs: Path, cut_inputs: bool, dictionary: Path) -> dict:
     """The candidates of the current stage with the released rows that the changed components of the new dictionary read. The v17 candidates were
     projected with the v10d dictionary, so a line it did not read is not there; old rows stay first and unchanged (ingest.append)."""
     from marketdata.live import ingest
@@ -227,7 +257,7 @@ def _dictionary_rows(run: Run, table: dict, cut: list, inputs: Path, until: Opti
     receipt["liberadas"] = rows.height
     for variant, suffix in VARIANTS.items():
         name = f"current_candidate_accounts_v17{suffix}.parquet"
-        source = inputs / name if until else run.base / name
+        source = inputs / name if cut_inputs else run.base / name
         added = ingest.rows_for(pl.read_parquet(source), rows)
         new = ingest.append(source, added, f"current ({variant})")
         before = new.height - added.height
@@ -451,9 +481,10 @@ def run(args) -> None:
     if args.acao == "preparar" and args.safra:
         if args.ate or not args.a_partir or args.dicionario:
             raise SystemExit("--safra pede --a-partir e não aceita --ate nem --dicionario (a safra herda o dicionário da rodada anterior)")
-        print(json.dumps(prepare_vintage(args.rotulo, args.safra, args.a_partir), ensure_ascii=False, indent=1))
+        print(json.dumps(prepare_vintage(args.rotulo, args.safra, args.a_partir, versions_out=getattr(args, "versoes_fora", False)), ensure_ascii=False, indent=1))
     elif args.acao == "preparar":
-        print(json.dumps(prepare(args.rotulo, args.ate, minimum_gb=MIN_FREE_INCREMENTAL_GB if args.a_partir else MIN_FREE_GB, dictionary=args.dicionario), ensure_ascii=False, indent=1))
+        print(json.dumps(prepare(args.rotulo, args.ate, minimum_gb=MIN_FREE_INCREMENTAL_GB if args.a_partir else MIN_FREE_GB, dictionary=args.dicionario,
+                                 versions_out=getattr(args, "versoes_fora", False)), ensure_ascii=False, indent=1))
     elif args.acao == "rodar" and args.destacado:
         print(launch(args.rotulo, args.piloto, after=args.a_partir))
     elif args.acao == "rodar":
