@@ -149,12 +149,15 @@ def _new_folders(run: Run, minimum_gb: float) -> Path:
     return inputs
 
 
-def prepare_vintage(label: str, folder: Path, after: str, root: Optional[Path] = None, minimum_gb: Optional[float] = None, versions_out: bool = False) -> dict:
+def prepare_vintage(label: str, folder: Path, after: str, root: Optional[Path] = None, minimum_gb: Optional[float] = None, versions_out: bool = False,
+                    revenue_breaks: bool = False) -> dict:
     """Inputs and configurations of a run from a dated vintage: those of the earlier run plus the new documents of the vintage, with the restated cutoff at the day of the download. The earlier run is not touched.
     Free disk: the incremental floor, or the full-run one when the selection changes, because then the run must be whole; ``minimum_gb`` overrides both."""
     from marketdata.live import vintage
 
     run, earlier = Run(label, Path(root or project_root())), Run(after, Path(root or project_root()))
+    if _guard_contracts(earlier) and not revenue_breaks:
+        raise ValueError(f"a rodada {after} tem a trava das quebras da receita: a safra precisa de --quebras-receita, que a refaz com os documentos novos")
     downloaded = json.loads((Path(folder) / "manifest.json").read_text("utf8"))["baixada_em"]
     configs = {variant: json.loads(earlier.config(name).read_text("utf8")) for variant, name in (("pit", "run_pit"), ("restated", "run_restated"))}
     if downloaded < configs["restated"]["snapshot_cutoff"]:
@@ -180,6 +183,8 @@ def prepare_vintage(label: str, folder: Path, after: str, root: Optional[Path] =
     if unread:
         raise ValueError(f"arquivo novo que nenhuma configuração lê: {unread}")
     shutil.rmtree(run.work / "trabalho")
+    if revenue_breaks:
+        receipt["quebras_receita"] = _vintage_breaks(run, inputs)
     receipt |= {"rotulo": label, "a_partir": after, "safra": str(folder), "corte_reapresentado": downloaded}
     (run.work / "preparo.json").write_text(json.dumps(receipt, ensure_ascii=False, indent=1), encoding="utf8")
     return receipt
@@ -251,15 +256,48 @@ def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None
 CONTRACTS = ("dependency_contract_integracao_v17.json", "dependency_contract_reintegracao_v17.json")
 
 
-def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path) -> dict:
+def _vintage_breaks(run: Run, inputs: Path) -> dict:
+    """Step 5a in a vintage: the breaks found again with the new documents, in contracts written to the new inputs. The configurations already written
+    are pointed at them, whether they read the v17 contracts or those of the earlier run."""
+    config = json.loads(run.config("run_pit").read_text("utf8"))
+    accounts = Path(next(s["accounts"] for s in config["stages"] if s["name"] == "current"))
+    receipt = _revenue_breaks(run, {}, [], inputs, accounts=accounts, documents=Path(config["documents"]), register=False)
+    used = {}
+    for path in sorted(run.configs.glob("*.json")):
+        text = json.loads(path.read_text("utf8"))
+        table = {}
+        for name in CONTRACTS:
+            for old in _paths_ending(text, name):
+                if Path(old).resolve() != (inputs / name).resolve():
+                    table[old] = str(inputs / name)
+        if table:
+            path.write_text(json.dumps(replace_paths(text, table, used), ensure_ascii=False, indent=1), encoding="utf8")
+    read = {Path(x).resolve() for p in run.configs.glob("*.json") for name in CONTRACTS for x in _paths_ending(json.loads(p.read_text("utf8")), name)}
+    missing = [name for name in CONTRACTS if (inputs / name).resolve() not in read]
+    if missing:
+        raise ValueError(f"nenhuma configuração lê os contratos {missing}")
+    receipt["trocas"] = len(used)
+    return receipt
+
+
+def _paths_ending(value, name: str) -> list:
+    if isinstance(value, dict):
+        return [p for v in value.values() for p in _paths_ending(v, name)]
+    if isinstance(value, list):
+        return [p for v in value for p in _paths_ending(v, name)]
+    return [value] if isinstance(value, str) and value.replace("\\", "/").endswith("/" + name) else []
+
+
+def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Optional[Path] = None, documents: Optional[Path] = None,
+                    register: bool = True) -> dict:
     """Step 5a: the revenue presentation breaks of the run's own first versions (marketdata/live/breaks.py) in the accepted quarters of both contracts."""
     from marketdata.live import breaks, curation
 
     def source(path: Path) -> Path:
         return Path(table.get(str(path), str(path)))
 
-    accounts = pl.read_parquet(source(run.base / "current_candidate_accounts_v17.parquet"), columns=curation.ACCOUNT_COLUMNS)
-    documents = pl.read_parquet(source(run.root / DOCUMENTS), columns=["document_id", "company_id", "document_type", "reference_date", "filing_version"])
+    accounts = pl.read_parquet(accounts or source(run.base / "current_candidate_accounts_v17.parquet"), columns=curation.ACCOUNT_COLUMNS)
+    documents = pl.read_parquet(documents or source(run.root / DOCUMENTS), columns=["document_id", "company_id", "document_type", "reference_date", "filing_version"])
     found = breaks.presentation_breaks(accounts, documents)
     found.write_csv(inputs / "quebras_receita.csv")
     # the version follows the list, not the run: two runs with the same breaks write the same contracts
@@ -274,8 +312,9 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path) -> dict:
         contract["accepted_quarters"]["presentation_break_guard"] = breaks.guard(found, version, declared, exceptions)
         target = inputs / name
         target.write_text(json.dumps(contract, ensure_ascii=False, indent=1), encoding="utf8")
-        table[str(run.base / name)] = str(target)
-        cut.append(str(run.base / name))
+        if register:
+            table[str(run.base / name)] = str(target)
+            cut.append(str(run.base / name))
         receipt["contratos"][name] = {"variaveis": list(declared), "entradas": len(contract["accepted_quarters"]["presentation_break_guard"]["breaks"]),
                                       "sha256": compute_file_sha256(target)}
     return receipt
@@ -530,9 +569,8 @@ def run(args) -> None:
     if args.acao == "preparar" and args.safra:
         if args.ate or not args.a_partir or args.dicionario:
             raise SystemExit("--safra pede --a-partir e não aceita --ate nem --dicionario (a safra herda o dicionário da rodada anterior)")
-        if getattr(args, "quebras_receita", False):
-            raise SystemExit("--quebras-receita muda os contratos de todas as companhias: vale só na rodada completa, não com --safra")
-        print(json.dumps(prepare_vintage(args.rotulo, args.safra, args.a_partir, versions_out=getattr(args, "versoes_fora", False)), ensure_ascii=False, indent=1))
+        print(json.dumps(prepare_vintage(args.rotulo, args.safra, args.a_partir, versions_out=getattr(args, "versoes_fora", False),
+                                         revenue_breaks=getattr(args, "quebras_receita", False)), ensure_ascii=False, indent=1))
     elif args.acao == "preparar":
         print(json.dumps(prepare(args.rotulo, args.ate, minimum_gb=MIN_FREE_INCREMENTAL_GB if args.a_partir else MIN_FREE_GB, dictionary=args.dicionario,
                                  versions_out=getattr(args, "versoes_fora", False), revenue_breaks=getattr(args, "quebras_receita", False)), ensure_ascii=False, indent=1))

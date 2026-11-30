@@ -114,3 +114,51 @@ def test_the_exceptions_need_an_action_and_an_existing_proof(tmp_path):
 def proven_out(e):
     return {"company_id": e["company_id"], "consolidated": True, "reference_date": e["reference_date"], "action": "proven_value", "proof": e["proof"],
             "value": "33412000", "documents": ["1"], "accounts": ["3.01"], "known_at": "2014-11-14"}
+
+
+def test_a_vintage_finds_the_breaks_again_with_its_new_documents(tmp_path, monkeypatch):
+    # rodada 2 (30/11/2026): a vintage prepared from a run with the guard rewrites the contracts from its own inputs, or is refused without the flag
+    import json
+
+    import pytest
+
+    from marketdata.live import update, vintage
+
+    monkeypatch.setattr(update, "ENGINE_ROOT", tmp_path)
+    earlier = update.Run("a", tmp_path)
+    earlier.configs.mkdir(parents=True)
+    old_inputs = earlier.work / "insumos"
+    old_inputs.mkdir()
+    rows = [_row("I2", "2024-01-01", "2024-06-30", 1.0e10), _row("I3", "2024-01-01", "2024-09-30", 2.97e10), _row("I3", "2024-07-01", "2024-09-30", 7.7e9)]
+    accounts, documents = str(old_inputs / "contas.parquet"), str(old_inputs / "documentos.parquet")
+    policy = tmp_path / "politica.json"
+    policy.write_text(json.dumps({"comparison_allowance": {}}))
+    selection = str(tmp_path / "selecao.parquet")
+    base = {"comparability_policy": str(policy), "selection": selection, "documents": documents, "stages": [{"name": "current", "accounts": accounts}]}
+    earlier.config("run_pit").write_text(json.dumps(base | {"contract": str(old_inputs / update.CONTRACTS[0])}))
+    earlier.config("run_restated").write_text(json.dumps(base | {"snapshot_cutoff": "2026-08-24", "contract": str(old_inputs / update.CONTRACTS[1])}))
+    (earlier.work / "preparo.json").write_text(json.dumps({"quebras_receita": {"contratos": {update.CONTRACTS[0]: {"sha256": "x"}}}}), encoding="utf8")
+    run = update.Run("b", tmp_path)
+    run.base.mkdir(parents=True)
+    flows = [{"quarter": "revenue_quarter", "ttm": "revenue_ttm", "kind": "additive_flow"}]
+    for name in update.CONTRACTS:
+        (run.base / name).write_text(json.dumps({"accepted_quarters": {"version": "a", "flows": flows}}), encoding="utf8")
+    folder = tmp_path / "safra"
+    folder.mkdir()
+    (folder / "manifest.json").write_text(json.dumps({"baixada_em": "2026-11-20"}))
+
+    def build(root, vintage_folder, runs, controls, allowance, inputs, work):
+        work.mkdir()
+        pl.DataFrame(rows, schema_overrides={"equity_column": pl.String}).write_parquet(inputs / "contas.parquet")
+        _documents(rows).write_parquet(inputs / "documentos.parquet")
+        return {"novos": 1, "trocas": {accounts: str(inputs / "contas.parquet"), documents: str(inputs / "documentos.parquet")}}
+
+    monkeypatch.setattr(vintage, "build", build)
+    monkeypatch.setattr(update, "_controls", lambda run: tmp_path / "controles.parquet")
+    with pytest.raises(ValueError, match="--quebras-receita"):
+        update.prepare_vintage("b", folder, "a", tmp_path, minimum_gb=0)
+    receipt = update.prepare_vintage("b", folder, "a", tmp_path, minimum_gb=0, revenue_breaks=True)
+    assert receipt["quebras_receita"]["quebras"] == 1
+    for variant, name in zip(("run_pit", "run_restated"), update.CONTRACTS):
+        assert json.loads(run.config(variant).read_text("utf8"))["contract"] == str(run.work / "insumos" / name)
+        assert json.loads((run.work / "insumos" / name).read_text("utf8"))["accepted_quarters"]["presentation_break_guard"]["breaks"]
