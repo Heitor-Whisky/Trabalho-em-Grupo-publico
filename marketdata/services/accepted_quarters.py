@@ -71,12 +71,15 @@ def _presentation_breaks(guard):
     difference of its year to date and the prior one, by quarterly variable. A sum of four quarters that holds one of them adds quarters of two
     presentations (Hapvida 2024: first and second quarters net of the insurance expense, third quarter and year gross)."""
     key = id(guard)
-    if key not in _BREAKS:
-        _BREAKS[key] = (guard, {(b['quarter'], b['company_id'], bool(b['consolidated']), b['reference_date'][:10]) for b in guard['breaks']})
-    return _BREAKS[key][1]
+    if key not in _BREAKS or _BREAKS[key][0] is not guard:
+        overrides = {(o['company_id'], bool(o['consolidated']), o['reference_date'][:10]): o['action'] for o in guard.get('overrides') or []}
+        _BREAKS[key] = (guard, {(b['quarter'], b['company_id'], bool(b['consolidated']), b['reference_date'][:10]) for b in guard['breaks']}, overrides)
+    return _BREAKS[key][1], _BREAKS[key][2]
 
 
 NEGATIVE_ACCUMULATED = 'accepted_quarters_presentation_break_negative_accumulated_route'
+OVERRIDE_EMPTY = 'accepted_quarters_presentation_break_route_contradicted_by_documents'
+OVERRIDE_SUM = 'accepted_quarters_presentation_break_sum_proven_by_documents'
 
 
 def _ttm_selection(calculation, end):
@@ -88,7 +91,7 @@ def _ttm_selection(calculation, end):
         node = stack.pop(0)
         if not isinstance(node, dict):
             continue
-        if 'accumulated_route' in node and str(node.get('period_end', end))[:10] == end:
+        if 'accumulated_route' in node and str(node.get('period_end') or '')[:10] == end:
             return node
         stack += [node.get('original_route')] + list(node.get('inputs') or [])
     return None
@@ -145,6 +148,9 @@ def validate_accepted_settings(settings):
     if breaks and (not isinstance(breaks.get('breaks'), list) or any(not {'quarter', 'company_id', 'consolidated', 'reference_date'} <= set(b) for b in breaks['breaks'])
                    or {b['quarter'] for b in breaks['breaks']} - {r['quarter'] for r in rules}):
         raise ValueError('presentation_break_guard requires breaks with quarter (a declared flow), company_id, consolidated and reference_date')
+    if breaks and any(not {'company_id', 'consolidated', 'reference_date', 'action', 'proof'} <= set(o) or o['action'] not in {'keep_sum', 'empty'}
+                      for o in breaks.get('overrides') or []):
+        raise ValueError('presentation_break_guard overrides require company_id, consolidated, reference_date, proof and action keep_sum or empty')
     return rules
 
 
@@ -196,9 +202,16 @@ def accept_key(company, end, group, part, settings):
         if settings.get('dfc_method_guard') and _dfc_methods_differ(parts, settings['dfc_method_guard']):
             blockers.append('accepted_quarters_dfc_methods_differ_in_excluded_scope')
         if settings.get('presentation_break_guard'):
-            breaks = _presentation_breaks(settings['presentation_break_guard'])
+            breaks, overrides = _presentation_breaks(settings['presentation_break_guard'])
             if any((rule['quarter'], p.get('company_id'), bool(p.get('consolidated')), str(p.get('reference_date'))[:10]) in breaks for p in parts):
-                blockers.append(PRESENTATION_BREAK)
+                # a person read the documents of this TTM (step 5a, 30/11/2026): the sum stands, or neither route does
+                override = overrides.get((company, bool(target.get('consolidated')), end))
+                if override == 'keep_sum':
+                    target['calculation_warnings'] = sorted(set(target.get('calculation_warnings') or []) | {PRESENTATION_BREAK, OVERRIDE_SUM})
+                else:
+                    blockers.append(PRESENTATION_BREAK)
+                    if override == 'empty':
+                        blockers.append(OVERRIDE_EMPTY)
         cutoff = target.get('knowledge_date')
         if not cutoff or any(not p.get('knowledge_date') or p['knowledge_date'] > cutoff for p in parts):
             blockers.append('accepted_quarter_not_available_at_final_cutoff')
@@ -268,7 +281,8 @@ def accept_key(company, end, group, part, settings):
         elif blockers:
             candidate['decision'] = 'candidate_restricted'
             if PRESENTATION_BREAK in blockers and target['value'] is None:
-                target['reasons'] = sorted(set(target.get('reasons') or []) | {PRESENTATION_BREAK} | ({accumulated_cause} if accumulated_cause else set()))
+                target['reasons'] = sorted(set(target.get('reasons') or []) | {PRESENTATION_BREAK} | ({accumulated_cause} if accumulated_cause else set())
+                                           | ({OVERRIDE_EMPTY} if OVERRIDE_EMPTY in blockers else set()))
         else:
             candidate['decision'] = 'selected'
             target.update(value=float(total), value_decimal=str(total), reasons=[], status='available',

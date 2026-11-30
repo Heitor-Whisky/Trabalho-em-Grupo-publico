@@ -140,7 +140,7 @@ def _break_fixture(accumulated=None, quarter='flow_quarter', date='2023-06-30'):
         {'quarter':quarter,'company_id':'C','consolidated':True,'reference_date':date}]}
     rows[-3]['reasons']=['valid_ttm_routes_disagree']
     if accumulated is not None:
-        rows[-3]['calculation_json']=json.dumps({'accumulated_route':accumulated,'quarter_sum_route':{'value':'60','reasons':[]}})
+        rows[-3]['calculation_json']=json.dumps({'period_end':'2023-09-30','accumulated_route':accumulated,'quarter_sum_route':{'value':'60','reasons':[]}})
     return rows,c
 
 
@@ -205,3 +205,20 @@ def test_a_negative_accumulated_revenue_is_not_taken():
     rows,c=_break_fixture();rows[-3]['calculation_json']=json.dumps(_trail_shape('-10.9'))
     out,_=apply_contract(pl.DataFrame(rows),c);r=last(out)
     assert r['value'] is None and 'accepted_quarters_presentation_break_negative_accumulated_route' in r['reasons']
+
+
+@pytest.mark.parametrize('action, value, cause',[('keep_sum',60,'accepted_quarters_presentation_break_sum_proven_by_documents'),
+                                                 ('empty',None,'accepted_quarters_presentation_break_route_contradicted_by_documents')])
+def test_a_ttm_a_person_decided_from_the_documents_follows_that_decision(action, value, cause):
+    rows,c=_break_fixture();rows[-3]['calculation_json']=json.dumps(_trail_shape('75'))
+    c['accepted_quarters']['presentation_break_guard']['overrides']=[{'company_id':'C','consolidated':True,'reference_date':'2023-09-30','action':action,'proof':'p'}]
+    out,_=apply_contract(pl.DataFrame(rows),c);r=last(out)
+    assert r['value']==value
+    assert cause in (r.get('calculation_warnings') or []) + (r['reasons'] or [])
+
+
+def test_an_override_without_its_proof_is_refused():
+    rows,c=_break_fixture()
+    c['accepted_quarters']['presentation_break_guard']['overrides']=[{'company_id':'C','consolidated':True,'reference_date':'2023-09-30','action':'keep_sum'}]
+    with pytest.raises(ValueError,match='overrides'):
+        apply_contract(pl.DataFrame(rows),c)

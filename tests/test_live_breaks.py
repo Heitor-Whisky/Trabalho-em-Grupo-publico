@@ -87,3 +87,21 @@ def test_an_incremental_run_refuses_contracts_with_other_breaks(tmp_path, monkey
         (tmp_path / f"vivo_{label}" / "preparo.json").write_text(json.dumps({"quebras_receita": {"contratos": {"c.json": {"sha256": sha}}}}), encoding="utf8")
     with pytest.raises(RuntimeError, match="quebras da receita"):
         update.plan_reuse(update.Run("b", tmp_path), update.Run("a", tmp_path))
+
+
+def test_the_exceptions_need_an_action_and_an_existing_proof(tmp_path):
+    import json
+
+    import pytest
+
+    assert breaks.overrides(tmp_path) == []
+    (tmp_path / "prova.md").write_text("p", encoding="utf8")
+    path = tmp_path / breaks.OVERRIDES
+    path.parent.mkdir(parents=True)
+    entry = {"company_id": "A", "consolidated": True, "reference_date": "2026-03-31", "action": "keep_sum", "motivo": "m", "proof": "prova.md"}
+    path.write_text(json.dumps({"excecoes": [entry]}), encoding="utf8")
+    assert breaks.overrides(tmp_path)[0]["action"] == "keep_sum"
+    for change, message in [({"action": "x"}, "ação"), ({"proof": "falta.md"}, "prova ausente")]:
+        path.write_text(json.dumps({"excecoes": [entry | change]}), encoding="utf8")
+        with pytest.raises(ValueError, match=message):
+            breaks.overrides(tmp_path)

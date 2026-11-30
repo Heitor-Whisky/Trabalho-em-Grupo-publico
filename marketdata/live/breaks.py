@@ -16,12 +16,19 @@ quarters (``marketdata/services/accepted_quarters.py``); ``guard`` writes that k
 Limits: a break seen only in a first quarter or in the annual is not found (there is no quarter alone to compare); two years to date that change
 presentation together cancel out; the fiscal year must start in January.
 """
+import json
+from pathlib import Path
+
 import polars as pl
 
 from marketdata.live import curation
 
 LIMIT, FLOOR = 0.05, 1_000_000.0  # 5% and R$ 1 million: below that it is rounding or a small adjustment
 QUARTERS = ("revenue_quarter", "round7__revenue_quarter")
+# TTM cells whose documents a person read (30/11/2026): 004448 31/03/2026, the comparative repeats a first quarter the next ITR corrects, so the sum
+# stands; 003182 31/03/2014, the first quarter of the new presentation is in no document, so neither route does. Each entry carries its proof.
+OVERRIDES = Path("data/live/quebras_excecoes.json")
+ACTIONS = ("keep_sum", "empty")
 COLUMNS = {"company_id": pl.String, "consolidated": pl.Boolean, "reference_date": pl.String, "document_id": pl.String, "direto": pl.Float64,
            "acumulado": pl.Float64, "acumulado_anterior": pl.Float64, "diferenca": pl.Float64, "dif_rel": pl.Float64}
 
@@ -55,8 +62,31 @@ def presentation_breaks(accounts: pl.DataFrame, documents: pl.DataFrame, limit: 
     return out.select(list(COLUMNS)).cast(COLUMNS).sort("company_id", "consolidated", "reference_date")
 
 
-def guard(breaks: pl.DataFrame, version: str, quarters: tuple = QUARTERS) -> dict:
-    """The ``presentation_break_guard`` key of the accepted quarters: each break for each quarterly revenue variable the contract declares."""
+def overrides(root: Path) -> list:
+    """The entries of OVERRIDES, checked: company_id, consolidated, reference_date (of the TTM), action (keep_sum or empty), motivo and an existing
+    proof file. An empty list when the file does not exist."""
+    path = Path(root) / OVERRIDES
+    if not path.exists():
+        return []
+    data = json.loads(path.read_text("utf8"))
+    seen, out = set(), []
+    for e in data.get("excecoes") or []:
+        missing = [f for f in ("company_id", "consolidated", "reference_date", "action", "motivo", "proof") if e.get(f) in (None, "")]
+        if missing or e["action"] not in ACTIONS:
+            raise ValueError(f"{OVERRIDES}: {e.get('company_id')} {e.get('reference_date')}: faltam {missing} ou ação fora de {ACTIONS}")
+        if not (Path(root) / e["proof"]).exists():
+            raise ValueError(f"{OVERRIDES}: prova ausente: {e['proof']}")
+        key = (e["company_id"], bool(e["consolidated"]), e["reference_date"][:10])
+        if key in seen:
+            raise ValueError(f"{OVERRIDES}: exceção repetida: {key}")
+        seen.add(key)
+        out.append({"company_id": key[0], "consolidated": key[1], "reference_date": key[2], "action": e["action"], "proof": e["proof"]})
+    return out
+
+
+def guard(breaks: pl.DataFrame, version: str, quarters: tuple = QUARTERS, exceptions: list = ()) -> dict:
+    """The ``presentation_break_guard`` key of the accepted quarters: each break for each quarterly revenue variable the contract declares, and the
+    TTM cells a person decided from the documents."""
     rows = breaks.select("company_id", "consolidated", "reference_date").unique().sort("company_id", "consolidated", "reference_date").to_dicts()
     return {"version": version, "rule": f"ITR first version: quarter alone vs years to date, > {LIMIT:.0%} and > R$ {FLOOR:,.0f}",
-            "breaks": [{"quarter": q, **r} for q in quarters for r in rows]}
+            "breaks": [{"quarter": q, **r} for q in quarters for r in rows], "overrides": list(exceptions)}

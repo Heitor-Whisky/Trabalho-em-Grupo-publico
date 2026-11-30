@@ -263,12 +263,15 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path) -> dict:
     found = breaks.presentation_breaks(accounts, documents)
     found.write_csv(inputs / "quebras_receita.csv")
     # the version follows the list, not the run: two runs with the same breaks write the same contracts
-    version = "quebras-receita-" + hashlib.sha256(found.select("company_id", "consolidated", "reference_date").write_csv().encode()).hexdigest()[:12]
-    receipt = {"quebras": found.height, "companhias": found["company_id"].n_unique(), "consolidado": found.filter(pl.col("consolidated")).height, "contratos": {}}
+    exceptions = breaks.overrides(run.root)
+    version = "quebras-receita-" + hashlib.sha256((found.select("company_id", "consolidated", "reference_date").write_csv()
+                                                   + json.dumps(exceptions, sort_keys=True)).encode()).hexdigest()[:12]
+    receipt = {"quebras": found.height, "companhias": found["company_id"].n_unique(), "consolidado": found.filter(pl.col("consolidated")).height,
+               "excecoes": len(exceptions), "contratos": {}}
     for name in CONTRACTS:
         contract = json.loads((run.base / name).read_text("utf8"))
         declared = tuple(f["quarter"] for f in contract["accepted_quarters"]["flows"] if f["quarter"] in breaks.QUARTERS)
-        contract["accepted_quarters"]["presentation_break_guard"] = breaks.guard(found, version, declared)
+        contract["accepted_quarters"]["presentation_break_guard"] = breaks.guard(found, version, declared, exceptions)
         target = inputs / name
         target.write_text(json.dumps(contract, ensure_ascii=False, indent=1), encoding="utf8")
         table[str(run.base / name)] = str(target)
