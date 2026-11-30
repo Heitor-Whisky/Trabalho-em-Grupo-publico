@@ -1,0 +1,18 @@
+{
+ "id": "quebras_receita_20261130",
+ "data": "2026-11-29",
+ "descricao": "5a: o TTM somado de quatro trimestres que cruza uma quebra de apresentação da receita usa a rota do acumulado, marcada, ou o valor provado pelos documentos; sem rota, fica vazio com causa",
+ "decisao": "pesquisador: rota do acumulado com marca em 29/11/2026 (cartão); exceção de valor provado em 30/11/2026 (cartão)",
+ "documentos": [
+  "docs/operacao/ATUALIZACAO.md",
+  "data/audits/receita_apresentacao_20261129/prova_extremos.md",
+  "data/live/quebras_excecoes.json"
+ ],
+ "variaveis": [
+  "revenue_ttm",
+  "round7__revenue_ttm"
+ ],
+ "colunas": [
+  "revenue_ttm"
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "id": "ebitda_dfc_20261129",
+ "data": "2026-11-29",
+ "descricao": "D&A da DFC pela definição de depreciação, amortização e exaustão do pesquisador (soma das folhas do 6.01), com a DVA como fonte; a célula só fica vazia por divergência quando nenhuma das três leituras da DFC bate com a DVA",
+ "decisao": "pesquisador: definição de D&A em 28/11/2026 (cartão, opção A), DFC só bloqueia quando nenhuma leitura bate em 29/11/2026 (cartão), EBITDA publicado junto com a frente 5 em 29/11/2026",
+ "documentos": [
+  "data/audits/ebitda_dfc_20261128/LEIA_ME.md",
+  "data/audits/ebitda_dfc_20261129/LEIA_ME.md"
+ ],
+ "variaveis": [
+  "dda_*",
+  "*_dda_*",
+  "ebitda*",
+  "*_ebitda*"
+ ],
+ "colunas": [
+  "*ebitda*",
+  "*dda*"
+ ]
+}
