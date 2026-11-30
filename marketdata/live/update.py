@@ -418,7 +418,7 @@ def _guard_entries(run: Run) -> Optional[dict]:
         companies = {}
         for entry in guard["breaks"] + guard.get("overrides", []):
             companies.setdefault(entry["company_id"], []).append(json.dumps(entry, sort_keys=True))
-        out[name] = {"quarters": sorted(guard.get("quarters") or []), "companies": {k: sorted(v) for k, v in companies.items()}}
+        out[name] = {"quarters": sorted(guard.get("quarters") or []), "version": guard.get("version"), "companies": {k: sorted(v) for k, v in companies.items()}}
     return out
 
 
@@ -430,8 +430,10 @@ def _guard_companies(run: Run, earlier: Run) -> set:
         return set()
     if now is None or before is None or set(now) != set(before) or any(now[n]["quarters"] != before[n]["quarters"] for n in now):
         raise RuntimeError("os contratos das quebras da receita (--quebras-receita) diferem entre as rodadas: rode sem --a-partir")
+    # the guard version (a hash of every break and exception) goes into each cell on the accumulated route (guard_version in hypotheses_json), so when it
+    # changes every company the guard names is run again: a reused one would keep the earlier version (review of 30/11/2026)
     return {c for n in now for c in set(now[n]["companies"]) | set(before[n]["companies"])
-            if now[n]["companies"].get(c) != before[n]["companies"].get(c)}
+            if now[n]["version"] != before[n]["version"] or now[n]["companies"].get(c) != before[n]["companies"].get(c)}
 
 
 def plan_reuse(run: Run, earlier: Run) -> dict:

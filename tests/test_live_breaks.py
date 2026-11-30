@@ -76,7 +76,7 @@ def test_the_preparation_puts_the_breaks_of_the_run_in_both_contracts(tmp_path):
         assert restated["breaks"] == guard["breaks"] and restated["version"] == guard["version"] + "-reapresentado"
 
 
-def _guarded_run(tmp_path, label, contracts):
+def _guarded_run(tmp_path, label, contracts, version="v"):
     import json
 
     from marketdata.live import update
@@ -84,7 +84,7 @@ def _guarded_run(tmp_path, label, contracts):
     run = update.Run(label, tmp_path)
     (run.work / "insumos").mkdir(parents=True)
     for name, entries in contracts.items():
-        guard = {"version": "v", "quarters": ["revenue_quarter"], "breaks": entries.get("breaks", []), "overrides": entries.get("overrides", [])}
+        guard = {"version": version, "quarters": ["revenue_quarter"], "breaks": entries.get("breaks", []), "overrides": entries.get("overrides", [])}
         (run.work / "insumos" / name).write_text(json.dumps({"accepted_quarters": {"presentation_break_guard": guard}}), encoding="utf8")
     (run.work / "preparo.json").write_text(json.dumps({"quebras_receita": {"contratos": {n: {"sha256": "x"} for n in contracts}}}), encoding="utf8")
     return run
@@ -108,6 +108,8 @@ def test_an_incremental_run_runs_again_only_the_companies_whose_guard_changed(tm
     run = _guarded_run(tmp_path, "b", {pit: {"breaks": [brk], "overrides": [keep, proven]},
                                        update._restated_name(pit): {"breaks": [brk], "overrides": [keep, empty]}})
     assert update._guard_companies(run, earlier) == {"C"}
+    other_version = _guarded_run(tmp_path, "d", {pit: {"breaks": [brk], "overrides": [keep, proven]}}, version="w")
+    assert update._guard_companies(other_version, earlier) == {"A", "B", "C"}  # the version sits in each cell on the route
     assert update._guard_companies(earlier, earlier) == set()
     other = _guarded_run(tmp_path, "c", {update.CONTRACTS[1]: {"breaks": [brk]}})
     with pytest.raises(RuntimeError, match="quebras da receita"):
