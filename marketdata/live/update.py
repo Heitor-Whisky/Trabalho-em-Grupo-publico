@@ -28,6 +28,7 @@ stays empty with its cause (the researcher's rule of 29/11/2026). Without the fl
 --a-partir is the incremental run: companies whose inputs did not change take their partitions from the earlier run (marketdata/live/incremental.py). A change shared by all companies refuses it, and the
 full run stays the path that needs nothing else. A moved restated cutoff refuses reuse only in the restated steps. reescrita is the gate pit_no_rewrite: a cell of the earlier run can only change if it was empty or became available after the earlier run's last document.
 """
+import hashlib
 import json
 import os
 import shutil
@@ -41,7 +42,7 @@ import polars as pl
 
 from marketdata.fundamentals.release import project_root
 from marketdata.live import versions
-from marketdata.utils.files import atomic_write_parquet
+from marketdata.utils.files import atomic_write_parquet, compute_file_sha256
 
 ENGINE_ROOT = Path("C:/motor_execucoes")
 BASE = Path("data/audits/v17_20261030")
@@ -261,16 +262,19 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path) -> dict:
     documents = pl.read_parquet(source(run.root / DOCUMENTS), columns=["document_id", "company_id", "document_type", "reference_date", "filing_version"])
     found = breaks.presentation_breaks(accounts, documents)
     found.write_csv(inputs / "quebras_receita.csv")
+    # the version follows the list, not the run: two runs with the same breaks write the same contracts
+    version = "quebras-receita-" + hashlib.sha256(found.select("company_id", "consolidated", "reference_date").write_csv().encode()).hexdigest()[:12]
     receipt = {"quebras": found.height, "companhias": found["company_id"].n_unique(), "consolidado": found.filter(pl.col("consolidated")).height, "contratos": {}}
     for name in CONTRACTS:
         contract = json.loads((run.base / name).read_text("utf8"))
         declared = tuple(f["quarter"] for f in contract["accepted_quarters"]["flows"] if f["quarter"] in breaks.QUARTERS)
-        contract["accepted_quarters"]["presentation_break_guard"] = breaks.guard(found, f"quebras-receita-{run.label}", declared)
+        contract["accepted_quarters"]["presentation_break_guard"] = breaks.guard(found, version, declared)
         target = inputs / name
         target.write_text(json.dumps(contract, ensure_ascii=False, indent=1), encoding="utf8")
         table[str(run.base / name)] = str(target)
         cut.append(str(run.base / name))
-        receipt["contratos"][name] = {"variaveis": list(declared), "entradas": len(contract["accepted_quarters"]["presentation_break_guard"]["breaks"])}
+        receipt["contratos"][name] = {"variaveis": list(declared), "entradas": len(contract["accepted_quarters"]["presentation_break_guard"]["breaks"]),
+                                      "sha256": compute_file_sha256(target)}
     return receipt
 
 
@@ -328,10 +332,19 @@ def signatures(run: Run) -> dict:
     return {"assinaturas": frame, "compartilhada": shared}
 
 
+def _guard_contracts(run: Run) -> dict:
+    """The sha256 of the contracts a run wrote with --quebras-receita: they sit in the run folder, which the shared signature does not read."""
+    path = run.work / "preparo.json"
+    receipt = json.loads(path.read_text("utf8")) if path.exists() else {}
+    return {k: v["sha256"] for k, v in (receipt.get("quebras_receita") or {}).get("contratos", {}).items()}
+
+
 def plan_reuse(run: Run, earlier: Run) -> dict:
     """The unchanged companies, or an error when something shared changed: then only a full run is right."""
     from marketdata.live import incremental
 
+    if _guard_contracts(run) != _guard_contracts(earlier):
+        raise RuntimeError("os contratos das quebras da receita (--quebras-receita) diferem entre as rodadas: rode sem --a-partir")
     now = signatures(run)
     before = json.loads((earlier.work / incremental.SHARED_SIGNATURE).read_text("utf8"))
     different = sorted(k for k in now["compartilhada"] if k != incremental.RESTATED_CUTOFF and now["compartilhada"][k] != before.get(k))
@@ -514,7 +527,9 @@ def run(args) -> None:
     if args.acao == "preparar" and args.safra:
         if args.ate or not args.a_partir or args.dicionario:
             raise SystemExit("--safra pede --a-partir e não aceita --ate nem --dicionario (a safra herda o dicionário da rodada anterior)")
-        print(json.dumps(prepare_vintage(args.rotulo, args.safra, args.a_partir, versions_out=getattr(args, "versoes_fora", False), revenue_breaks=getattr(args, "quebras_receita", False)), ensure_ascii=False, indent=1))
+        if getattr(args, "quebras_receita", False):
+            raise SystemExit("--quebras-receita muda os contratos de todas as companhias: vale só na rodada completa, não com --safra")
+        print(json.dumps(prepare_vintage(args.rotulo, args.safra, args.a_partir, versions_out=getattr(args, "versoes_fora", False)), ensure_ascii=False, indent=1))
     elif args.acao == "preparar":
         print(json.dumps(prepare(args.rotulo, args.ate, minimum_gb=MIN_FREE_INCREMENTAL_GB if args.a_partir else MIN_FREE_GB, dictionary=args.dicionario,
                                  versions_out=getattr(args, "versoes_fora", False), revenue_breaks=getattr(args, "quebras_receita", False)), ensure_ascii=False, indent=1))

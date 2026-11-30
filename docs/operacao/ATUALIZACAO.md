@@ -169,7 +169,7 @@ Regra do pesquisador (29/11/2026): o TTM somado que contém um trimestre com que
 python -m marketdata atualizar preparar <rotulo> --quebras-receita [...]       # põe a trava nos dois contratos, a partir das entradas da rodada
 ```
 
-A lista sai em `quebras_receita.csv`, na pasta de insumos da rodada. Limites: uma quebra que só aparece no 1T ou no anual não é vista (não há trimestre isolado para comparar); dois acumulados que mudam juntos se compensam; o exercício precisa começar em janeiro.
+A lista sai em `quebras_receita.csv`, na pasta de insumos da rodada. A trava muda os contratos de todas as companhias, então vale só na rodada completa: `--safra` a recusa, e o incremental (`--a-partir`) recusa duas rodadas cujos contratos de quebras diferem. A versão da trava segue a lista, não o rótulo da rodada. Limites: uma quebra que só aparece no 1T ou no anual não é vista (não há trimestre isolado para comparar); dois acumulados que mudam juntos se compensam; o exercício precisa começar em janeiro.
 
 ## Quando compensa
 

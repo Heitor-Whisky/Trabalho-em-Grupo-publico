@@ -213,7 +213,8 @@ def accept_key(company, end, group, part, settings):
                               'lineage_sha256': p['__lineage_sha256'] if '__lineage_sha256' in p else
                               hashlib.sha256((p.get('calculation_json') or '{}').encode()).hexdigest()}
                           for p in parts]}
-        accumulated = _accumulated_route(original_calc) if PRESENTATION_BREAK in blockers and target['value'] is None else None
+        route = original_calc['original_route'] if original_calc.get('method') == 'accepted_quarters_route_selection' else original_calc  # an earlier pass wrapped it
+        accumulated = _accumulated_route(route) if PRESENTATION_BREAK in blockers and target['value'] is None else None
         if accumulated is not None:
             candidate['presentation_break_route'] = {'value_decimal': str(accumulated['value']), 'formula': accumulated.get('formula'),
                                                      'origins': accumulated.get('origins')}
@@ -231,6 +232,10 @@ def accept_key(company, end, group, part, settings):
                 formula=BREAK_ROUTE, calculation_route=BREAK_ROUTE, evidence_class='accumulated_route_continuity_hypothesis', hypothesis_dependent=True)
             if accumulated.get('origins'):
                 target['canonical_components'] = sorted(accumulated['origins'])
+            if complete:
+                # the engine computed the route at this cell's cutoff, from documents known by then
+                target.update(result_available_from=cutoff, result_known_at_observation_cutoff=bool(cutoff),
+                              accepted_series_source_scopes=sorted({str(target.get('consolidated'))}))
             target['calculation_warnings'] = sorted(set(target.get('calculation_warnings') or []) | set(alerts) | {PRESENTATION_BREAK})
             target['hypotheses_json'] = json.dumps(json.loads(target.get('hypotheses_json') or '[]') + [{
                 'hypothesis': 'prior_annual_comparable_to_current_year_to_date_across_presentation_break', 'contract_version': settings['version'],

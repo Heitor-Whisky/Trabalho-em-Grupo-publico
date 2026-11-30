@@ -70,5 +70,20 @@ def test_the_preparation_puts_the_breaks_of_the_run_in_both_contracts(tmp_path):
     assert receipt["quebras"] == 1 and receipt["consolidado"] == 1 and (inputs / "quebras_receita.csv").exists()
     for name in update.CONTRACTS:
         guard = json.loads((inputs / name).read_text("utf8"))["accepted_quarters"]["presentation_break_guard"]
-        assert guard["version"] == "quebras-receita-x" and [b["quarter"] for b in guard["breaks"]] == ["revenue_quarter"]
+        assert guard["version"].startswith("quebras-receita-") and [b["quarter"] for b in guard["breaks"]] == ["revenue_quarter"]
         assert table[str(run.base / name)] == str(inputs / name) and str(run.base / name) in cut
+
+
+def test_an_incremental_run_refuses_contracts_with_other_breaks(tmp_path, monkeypatch):
+    import json
+
+    import pytest
+
+    from marketdata.live import update
+
+    monkeypatch.setattr(update, "ENGINE_ROOT", tmp_path)
+    for label, sha in (("a", "1"), ("b", "2")):
+        (tmp_path / f"vivo_{label}").mkdir()
+        (tmp_path / f"vivo_{label}" / "preparo.json").write_text(json.dumps({"quebras_receita": {"contratos": {"c.json": {"sha256": sha}}}}), encoding="utf8")
+    with pytest.raises(RuntimeError, match="quebras da receita"):
+        update.plan_reuse(update.Run("b", tmp_path), update.Run("a", tmp_path))

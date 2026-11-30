@@ -174,3 +174,14 @@ def test_a_presentation_break_on_an_undeclared_flow_is_refused():
     rows,c=_break_fixture(quarter='other_quarter')
     with pytest.raises(ValueError,match='presentation_break_guard'):
         apply_contract(pl.DataFrame(rows),c)
+
+
+def test_the_reintegration_finds_the_accumulated_route_under_the_integration_wrapper():
+    # review of 30/11/2026: the integration contract runs first, in its own mode, and wraps the cell's calculation; the reintegration must still read the route
+    rows,c=_break_fixture({'value':'75','reasons':[],'origins':['a'],'formula':'prior_annual_plus_current_ytd_minus_prior_ytd'})
+    first=deepcopy(c);first['accepted_quarters']['mode']='accepted_observation_quarters'
+    out,_=apply_contract(pl.DataFrame(rows),first)
+    assert last(out)['value'] is None and 'accepted_quarters_presentation_break' in last(out)['reasons']
+    again,_=apply_contract(out,c);r=last(again)
+    assert r['value']==75 and r['formula']=='accumulated_route_across_presentation_break'
+    assert r['result_available_from']=='2023-11-01' and r['result_known_at_observation_cutoff']
