@@ -76,17 +76,41 @@ def _presentation_breaks(guard):
     return _BREAKS[key][1]
 
 
-def _accumulated_route(calculation):
-    """The engine's own prior annual + current year to date - prior year to date of a TTM cell, when it has a value of its own.
+NEGATIVE_ACCUMULATED = 'accepted_quarters_presentation_break_negative_accumulated_route'
+
+
+def _ttm_selection(calculation, end):
+    """The engine's TTM selection of the cell ending at ``end`` (reported, quarter-sum and accumulated routes), wherever a later step wrapped it:
+    the accepted-quarters pass puts it under ``original_route``, and the trail of a run keeps it under ``inputs`` (vivo_bloco7_1:
+    ``original_route.inputs[0]``). Only those two keys are walked, so an operand's own routes are never taken for the cell's."""
+    stack = [calculation]
+    while stack:
+        node = stack.pop(0)
+        if not isinstance(node, dict):
+            continue
+        if 'accumulated_route' in node and str(node.get('period_end', end))[:10] == end:
+            return node
+        stack += [node.get('original_route')] + list(node.get('inputs') or [])
+    return None
+
+
+def _accumulated_route(calculation, end):
+    """(route, cause): the engine's own prior annual + current year to date - prior year to date of a TTM cell, when it has a value of its own.
 
     The researcher's rule of 29/11/2026 (step 5a): a sum of four quarters that holds a presentation break gives way to this route, marked; without
     it the cell stays empty. Its two years to date come from the documents known at the cutoff, so only the annual can be in the other
-    presentation, and the error left is the change, from one year to the next, of what was reclassified."""
-    route = calculation.get('accumulated_route') if isinstance(calculation, dict) else None
+    presentation, and the error left is the change, from one year to the next, of what was reclassified. A negative result for a revenue is not
+    taken (two cells in the simulation of 30/11/2026): it stays empty with its own cause."""
+    selection = _ttm_selection(calculation, end)
+    route = selection.get('accumulated_route') if selection else None
     if not isinstance(route, dict) or route.get('value') is None or route.get('reasons'):
-        return None
+        return None, None
     value = Decimal(str(route['value']))
-    return route if value.is_finite() else None
+    if not value.is_finite():
+        return None, None
+    if value < 0:
+        return None, NEGATIVE_ACCUMULATED
+    return route, None
 
 
 def _missing_scope_validator(calculation, reason):
@@ -213,8 +237,7 @@ def accept_key(company, end, group, part, settings):
                               'lineage_sha256': p['__lineage_sha256'] if '__lineage_sha256' in p else
                               hashlib.sha256((p.get('calculation_json') or '{}').encode()).hexdigest()}
                           for p in parts]}
-        route = original_calc['original_route'] if original_calc.get('method') == 'accepted_quarters_route_selection' else original_calc  # an earlier pass wrapped it
-        accumulated = _accumulated_route(route) if PRESENTATION_BREAK in blockers and target['value'] is None else None
+        accumulated, accumulated_cause = _accumulated_route(original_calc, end) if PRESENTATION_BREAK in blockers and target['value'] is None else (None, None)
         if accumulated is not None:
             candidate['presentation_break_route'] = {'value_decimal': str(accumulated['value']), 'formula': accumulated.get('formula'),
                                                      'origins': accumulated.get('origins')}
@@ -245,7 +268,7 @@ def accept_key(company, end, group, part, settings):
         elif blockers:
             candidate['decision'] = 'candidate_restricted'
             if PRESENTATION_BREAK in blockers and target['value'] is None:
-                target['reasons'] = sorted(set(target.get('reasons') or []) | {PRESENTATION_BREAK})
+                target['reasons'] = sorted(set(target.get('reasons') or []) | {PRESENTATION_BREAK} | ({accumulated_cause} if accumulated_cause else set()))
         else:
             candidate['decision'] = 'selected'
             target.update(value=float(total), value_decimal=str(total), reasons=[], status='available',

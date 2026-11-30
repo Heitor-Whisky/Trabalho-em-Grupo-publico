@@ -18,7 +18,7 @@ import pyarrow.parquet as pq
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from marketdata.live import breaks, curation  # noqa: E402
-from marketdata.services.accepted_quarters import quarter_ends  # noqa: E402
+from marketdata.services.accepted_quarters import _accumulated_route, quarter_ends  # noqa: E402  (the engine's own reading)
 
 run, trail, out = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
 out.mkdir(parents=True, exist_ok=False)
@@ -42,18 +42,16 @@ for r in t.iter_rows(named=True):
     if not hit:
         continue
     calc = json.loads(r.get("calculation_json") or "{}")
-    original = calc.get("original_route", calc) if calc.get("method") == "accepted_quarters_route_selection" else calc
-    acc = original.get("accumulated_route") or {}
-    ok = acc.get("value") is not None and not acc.get("reasons")
+    acc, cause = _accumulated_route(calc, r["reference_date"])
+    ok = acc is not None
     rows.append({"company_id": r["company_id"], "reference_date": r["reference_date"], "consolidated": r.get("consolidated"), "soma": r["value"],
-                 "trimestres_com_quebra": ";".join(hit), "acumulado": float(acc["value"]) if acc.get("value") is not None else None,
-                 "razoes_acumulado": ";".join(acc.get("reasons") or []), "regra": "rota_do_acumulado_marcada" if ok else "vazio_com_causa",
-                 "novo_valor": float(acc["value"]) if ok else None})
+                 "trimestres_com_quebra": ";".join(hit), "acumulado": float(acc["value"]) if ok else None, "causa_extra": cause or "", "regra": "rota_do_acumulado_marcada" if ok else "vazio_com_causa",
+                 "novo_valor": float(acc["value"]) if ok else None})  # an empty route's own reasons: ler_rota_aninhada.py of 30/11/2026
 sim = pl.DataFrame(rows, infer_schema_length=None)
 sim.write_csv(out / "simulacao.csv")
 summary = {"quebras": found.height, "quebras_consolidado": found.filter(pl.col("consolidated")).height, "companhias": found["company_id"].n_unique(),
            "ttm_somados_afetados": sim.height, "companhias_afetadas": sim["company_id"].n_unique() if sim.height else 0,
            "por_regra": dict(sim.group_by("regra").len().iter_rows()) if sim.height else {},
-           "razoes_do_acumulado_quando_vazio": dict(sim.filter(pl.col("regra") == "vazio_com_causa").group_by("razoes_acumulado").len().iter_rows()) if sim.height else {}}
+           "razoes_do_acumulado_quando_vazio": dict(sim.filter(pl.col("regra") == "vazio_com_causa").group_by("causa_extra").len().iter_rows()) if sim.height else {}}
 (out / "resumo.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf8")
 print(json.dumps(summary, ensure_ascii=False, indent=1))

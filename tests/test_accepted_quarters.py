@@ -185,3 +185,23 @@ def test_the_reintegration_finds_the_accumulated_route_under_the_integration_wra
     again,_=apply_contract(out,c);r=last(again)
     assert r['value']==75 and r['formula']=='accumulated_route_across_presentation_break'
     assert r['result_available_from']=='2023-11-01' and r['result_known_at_observation_cutoff']
+
+
+def _trail_shape(value, end='2023-09-30'):
+    # the shape of the vivo_bloco7_1 trail (simulation of 30/11/2026): the TTM selection sits under original_route.inputs[0]
+    selection={'period_start':'2022-10-01','period_end':end,'reported_route':{'value':None,'reasons':['x']},
+               'quarter_sum_route':{'value':'60','reasons':[]},
+               'accumulated_route':{'value':value,'reasons':[],'origins':['a'],'formula':'prior_annual_plus_current_ytd_minus_prior_ytd',
+                                    'calculation':{'inputs':[{'period_end':'2022-12-31','accumulated_route':{'value':'999','reasons':[]}}]}}}
+    return {'method':'accepted_quarters_route_selection','original_route':{'method':'scope_selection','inputs':[selection]}}
+
+
+def test_the_accumulated_route_is_found_where_the_trail_keeps_it_and_not_in_an_operand():
+    rows,c=_break_fixture();rows[-3]['calculation_json']=json.dumps(_trail_shape('75'))
+    out,_=apply_contract(pl.DataFrame(rows),c);assert last(out)['value']==75
+
+
+def test_a_negative_accumulated_revenue_is_not_taken():
+    rows,c=_break_fixture();rows[-3]['calculation_json']=json.dumps(_trail_shape('-10.9'))
+    out,_=apply_contract(pl.DataFrame(rows),c);r=last(out)
+    assert r['value'] is None and 'accepted_quarters_presentation_break_negative_accumulated_route' in r['reasons']
