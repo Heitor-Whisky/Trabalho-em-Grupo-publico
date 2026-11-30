@@ -14,6 +14,7 @@ import contextlib
 import hashlib
 import json
 import os
+import re
 import runpy
 import shutil
 import sys
@@ -32,6 +33,9 @@ CODE_MODULES = ("marketdata.services.derived_regeneration", "marketdata.services
 PER_COMPANY_KEYS = {"output", "input", "accounts", "documents", "account_controls", "preserve_from", "source_partitions", "partitions"}
 SHARED_FILES = (".json", ".csv", ".parquet")
 RESTATED_CUTOFF_KEY = "snapshot_cutoff"
+# the restated copy of a contract in the run folder (update.RESTATED_SUFFIX) counts as the contract itself: what it holds is compared apart, per company
+# (update._guard_companies), so a run before the copies and one after them share a signature
+RESTATED_CONTRACT = r"(dependency_contract_[a-z0-9_]+?)_reapresentado\.json$"
 RESTATED_CUTOFF = "corte_reapresentado"
 
 
@@ -173,7 +177,7 @@ def _shared_part(value, work: str, root: Path, files: set):
         return value
     text = value.replace("\\", "/")
     if work in text:
-        return text.replace(work, "<rodada>")
+        return re.sub(RESTATED_CONTRACT, r"\1.json", text.replace(work, "<rodada>"))
     if text.endswith(SHARED_FILES) and (root / text).exists():
         files.add(text)
     return text

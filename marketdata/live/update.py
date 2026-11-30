@@ -243,6 +243,8 @@ def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None
     for name in RUN_CONFIGS + PILOT_CONFIGS:
         source = run.base / "configs" / ("lacunas_pit_v17_final.json" if name == "lacunas_pit_final" else f"{name}_v17.json")
         run.config(name).write_text(json.dumps(replace_paths(json.loads(source.read_text("utf8")), table, used), ensure_ascii=False, indent=1), encoding="utf8")
+    if revenue_breaks:
+        receipt["quebras_receita"]["trocas_reapresentado"] = _point_restated(run, inputs)
     receipt["trocas"] = {k.rsplit("\\", 1)[-1]: v for k, v in used.items()}
     if not used.get(BASE_RUN):
         raise ValueError("nenhuma configuração apontava para a saída da v17")
@@ -254,6 +256,25 @@ def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None
 
 
 CONTRACTS = ("dependency_contract_integracao_v17.json", "dependency_contract_reintegracao_v17.json")
+RESTATED_SUFFIX = "_reapresentado"  # the restated view reads its own copy of each contract: an exception may hold in one view only (breaks.VIEWS)
+
+
+def _restated_name(name: str) -> str:
+    return name.replace(".json", RESTATED_SUFFIX + ".json")
+
+
+def _point_restated(run: Run, inputs: Path) -> int:
+    """The restated configurations of a run read the restated copies of the contracts; the others keep the point-in-time ones. A configuration that
+    reads an earlier run's copies (a vintage) is pointed at this run's."""
+    used = {}
+    configs = sorted(run.configs.glob("*restated*.json"))
+    for path in configs:
+        text = json.loads(path.read_text("utf8"))
+        table = {old: str(inputs / _restated_name(name)) for name in CONTRACTS for end in (name, _restated_name(name))
+                 for old in _paths_ending(text, end) if old.replace("\\", "/") != str(inputs / _restated_name(name)).replace("\\", "/")}
+        if table:
+            path.write_text(json.dumps(replace_paths(text, table, used), ensure_ascii=False, indent=1), encoding="utf8")
+    return sum(used.values())
 
 
 def _vintage_breaks(run: Run, inputs: Path) -> dict:
@@ -276,7 +297,7 @@ def _vintage_breaks(run: Run, inputs: Path) -> dict:
     missing = [name for name in CONTRACTS if (inputs / name).resolve() not in read]
     if missing:
         raise ValueError(f"nenhuma configuração lê os contratos {missing}")
-    receipt["trocas"] = len(used)
+    receipt["trocas"] = len(used) + _point_restated(run, inputs)
     return receipt
 
 
@@ -307,16 +328,17 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Op
     receipt = {"quebras": found.height, "companhias": found["company_id"].n_unique(), "consolidado": found.filter(pl.col("consolidated")).height,
                "excecoes": len(exceptions), "contratos": {}}
     for name in CONTRACTS:
-        contract = json.loads((run.base / name).read_text("utf8"))
-        declared = tuple(f["quarter"] for f in contract["accepted_quarters"]["flows"] if f["quarter"] in breaks.QUARTERS)
-        contract["accepted_quarters"]["presentation_break_guard"] = breaks.guard(found, version, declared, exceptions)
-        target = inputs / name
-        target.write_text(json.dumps(contract, ensure_ascii=False, indent=1), encoding="utf8")
+        for view, target in (("pit", inputs / name), ("reapresentado", inputs / _restated_name(name))):
+            contract = json.loads((run.base / name).read_text("utf8"))
+            declared = tuple(f["quarter"] for f in contract["accepted_quarters"]["flows"] if f["quarter"] in breaks.QUARTERS)
+            contract["accepted_quarters"]["presentation_break_guard"] = breaks.guard(found, version + ("" if view == "pit" else "-" + view), declared,
+                                                                                     breaks.for_view(exceptions, view))
+            target.write_text(json.dumps(contract, ensure_ascii=False, indent=1), encoding="utf8")
+            receipt["contratos"][target.name] = {"variaveis": list(declared), "entradas": len(contract["accepted_quarters"]["presentation_break_guard"]["breaks"]),
+                                                 "sha256": compute_file_sha256(target)}
         if register:
-            table[str(run.base / name)] = str(target)
+            table[str(run.base / name)] = str(inputs / name)
             cut.append(str(run.base / name))
-        receipt["contratos"][name] = {"variaveis": list(declared), "entradas": len(contract["accepted_quarters"]["presentation_break_guard"]["breaks"]),
-                                      "sha256": compute_file_sha256(target)}
     return receipt
 
 
@@ -381,18 +403,48 @@ def _guard_contracts(run: Run) -> dict:
     return {k: v["sha256"] for k, v in (receipt.get("quebras_receita") or {}).get("contratos", {}).items()}
 
 
+def _guard_entries(run: Run) -> Optional[dict]:
+    """Per contract file, the guard of a run as {company: its breaks and exceptions}; None for a run without --quebras-receita."""
+    names = sorted(_guard_contracts(run))
+    if not names:
+        return None
+    out = {}
+    for name in CONTRACTS:  # a run from before the restated copies read the point-in-time contracts in both views
+        if name in names and _restated_name(name) not in names:
+            names.append(_restated_name(name))
+    for name in names:
+        read = name if (run.work / "insumos" / name).exists() or name not in [_restated_name(n) for n in CONTRACTS] else name.replace(RESTATED_SUFFIX, "")
+        guard = json.loads((run.work / "insumos" / read).read_text("utf8"))["accepted_quarters"]["presentation_break_guard"]
+        companies = {}
+        for entry in guard["breaks"] + guard.get("overrides", []):
+            companies.setdefault(entry["company_id"], []).append(json.dumps(entry, sort_keys=True))
+        out[name] = {"quarters": sorted(guard.get("quarters") or []), "companies": {k: sorted(v) for k, v in companies.items()}}
+    return out
+
+
+def _guard_companies(run: Run, earlier: Run) -> set:
+    """The companies whose revenue-break guard changed between two runs: they are run again. The guard only reaches the companies it names, so
+    a change in it is not shared; a run with the guard against one without it, or other contract files or variables, is (then only a full run is right)."""
+    now, before = _guard_entries(run), _guard_entries(earlier)
+    if now is None and before is None:
+        return set()
+    if now is None or before is None or set(now) != set(before) or any(now[n]["quarters"] != before[n]["quarters"] for n in now):
+        raise RuntimeError("os contratos das quebras da receita (--quebras-receita) diferem entre as rodadas: rode sem --a-partir")
+    return {c for n in now for c in set(now[n]["companies"]) | set(before[n]["companies"])
+            if now[n]["companies"].get(c) != before[n]["companies"].get(c)}
+
+
 def plan_reuse(run: Run, earlier: Run) -> dict:
     """The unchanged companies, or an error when something shared changed: then only a full run is right."""
     from marketdata.live import incremental
 
-    if _guard_contracts(run) != _guard_contracts(earlier):
-        raise RuntimeError("os contratos das quebras da receita (--quebras-receita) diferem entre as rodadas: rode sem --a-partir")
+    forced = _guard_companies(run, earlier)
     now = signatures(run)
     before = json.loads((earlier.work / incremental.SHARED_SIGNATURE).read_text("utf8"))
     different = sorted(k for k in now["compartilhada"] if k != incremental.RESTATED_CUTOFF and now["compartilhada"][k] != before.get(k))
     if different:
         raise RuntimeError(f"mudança compartilhada entre as rodadas ({different}): rode sem --a-partir")
-    changed = incremental.changed_companies(pl.read_parquet(earlier.work / incremental.COMPANY_SIGNATURES), now["assinaturas"])
+    changed = sorted(set(incremental.changed_companies(pl.read_parquet(earlier.work / incremental.COMPANY_SIGNATURES), now["assinaturas"])) | forced)
     selection = pl.read_parquet(json.loads(run.config("run_pit").read_text("utf8"))["selection"])["company_id"].to_list()
     unchanged = sorted(set(selection) - set(changed))
     (run.work / "sem_mudanca.json").write_text(json.dumps(unchanged, ensure_ascii=False), encoding="utf8")

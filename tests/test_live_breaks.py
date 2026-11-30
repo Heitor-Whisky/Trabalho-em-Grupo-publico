@@ -72,21 +72,65 @@ def test_the_preparation_puts_the_breaks_of_the_run_in_both_contracts(tmp_path):
         guard = json.loads((inputs / name).read_text("utf8"))["accepted_quarters"]["presentation_break_guard"]
         assert guard["version"].startswith("quebras-receita-") and [b["quarter"] for b in guard["breaks"]] == ["revenue_quarter"]
         assert table[str(run.base / name)] == str(inputs / name) and str(run.base / name) in cut
+        restated = json.loads((inputs / update._restated_name(name)).read_text("utf8"))["accepted_quarters"]["presentation_break_guard"]
+        assert restated["breaks"] == guard["breaks"] and restated["version"] == guard["version"] + "-reapresentado"
 
 
-def test_an_incremental_run_refuses_contracts_with_other_breaks(tmp_path, monkeypatch):
+def _guarded_run(tmp_path, label, contracts):
     import json
 
+    from marketdata.live import update
+
+    run = update.Run(label, tmp_path)
+    (run.work / "insumos").mkdir(parents=True)
+    for name, entries in contracts.items():
+        guard = {"version": "v", "quarters": ["revenue_quarter"], "breaks": entries.get("breaks", []), "overrides": entries.get("overrides", [])}
+        (run.work / "insumos" / name).write_text(json.dumps({"accepted_quarters": {"presentation_break_guard": guard}}), encoding="utf8")
+    (run.work / "preparo.json").write_text(json.dumps({"quebras_receita": {"contratos": {n: {"sha256": "x"} for n in contracts}}}), encoding="utf8")
+    return run
+
+
+def test_an_incremental_run_runs_again_only_the_companies_whose_guard_changed(tmp_path, monkeypatch):
+    # 30/11/2026: the guard names its companies, so a new exception reruns those and reuses the rest; other variables or contracts still need a full run
     import pytest
 
     from marketdata.live import update
 
     monkeypatch.setattr(update, "ENGINE_ROOT", tmp_path)
-    for label, sha in (("a", "1"), ("b", "2")):
-        (tmp_path / f"vivo_{label}").mkdir()
-        (tmp_path / f"vivo_{label}" / "preparo.json").write_text(json.dumps({"quebras_receita": {"contratos": {"c.json": {"sha256": sha}}}}), encoding="utf8")
+    brk = {"quarter": "revenue_quarter", "company_id": "A", "consolidated": True, "reference_date": "2024-09-30"}
+    keep = {"company_id": "B", "consolidated": True, "reference_date": "2024-03-31", "action": "keep_sum", "proof": "p.md"}
+    proven = {"company_id": "C", "consolidated": True, "reference_date": "2024-03-31", "action": "proven_value", "proof": "p.md", "value": "1"}
+    pit = update.CONTRACTS[0]
+    earlier = _guarded_run(tmp_path, "a", {pit: {"breaks": [brk], "overrides": [keep, proven]}})  # before the restated copies
+    empty = proven | {"action": "empty"}
+    for k in ("value",):
+        empty.pop(k)
+    run = _guarded_run(tmp_path, "b", {pit: {"breaks": [brk], "overrides": [keep, proven]},
+                                       update._restated_name(pit): {"breaks": [brk], "overrides": [keep, empty]}})
+    assert update._guard_companies(run, earlier) == {"C"}
+    assert update._guard_companies(earlier, earlier) == set()
+    other = _guarded_run(tmp_path, "c", {update.CONTRACTS[1]: {"breaks": [brk]}})
     with pytest.raises(RuntimeError, match="quebras da receita"):
-        update.plan_reuse(update.Run("b", tmp_path), update.Run("a", tmp_path))
+        update._guard_companies(other, earlier)
+
+
+def test_the_restated_copy_of_a_contract_shares_the_signature_of_the_contract():
+    import re
+
+    from marketdata.live import incremental, update
+
+    name = update.CONTRACTS[0]
+    assert re.sub(incremental.RESTATED_CONTRACT, r"\1.json", "<rodada>/insumos/" + update._restated_name(name)) == "<rodada>/insumos/" + name
+
+
+def test_an_exception_for_one_view_leaves_the_other_empty():
+    # Hapvida 2024 (30/11/2026): the value proven with the annual known at the date is not the restated view's, whose annual a later DFP corrected
+    e = {"company_id": "H", "consolidated": True, "reference_date": "2024-03-31", "action": "proven_value", "proof": "p.md", "value": "1",
+         "documents": ["1"], "accounts": ["3.01"], "known_at": "2024-05-21", "visoes": ["pit"]}
+    assert breaks.for_view([e], "pit") == [{k: v for k, v in e.items() if k != "visoes"}]
+    assert breaks.for_view([e], "reapresentado") == [{"company_id": "H", "consolidated": True, "reference_date": "2024-03-31", "action": "empty", "proof": "p.md"}]
+    both = {k: v for k, v in e.items() if k != "visoes"}
+    assert breaks.for_view([both], "reapresentado") == [both]
 
 
 def test_the_exceptions_need_an_action_and_an_existing_proof(tmp_path):
@@ -104,8 +148,11 @@ def test_the_exceptions_need_an_action_and_an_existing_proof(tmp_path):
     proven = entry | {"action": "proven_value", "value": 33412000, "documents": ["1"], "accounts": ["3.01"], "known_at": "2014-11-14"}
     path.write_text(json.dumps({"excecoes": [proven]}), encoding="utf8")
     assert breaks.overrides(tmp_path)[0] == proven_out(proven)
+    path.write_text(json.dumps({"excecoes": [proven | {"visoes": ["pit"]}]}), encoding="utf8")
+    assert breaks.overrides(tmp_path)[0] == proven_out(proven) | {"visoes": ["pit"]}
     for change, message in [({"action": "x"}, "ação"), ({"proof": "falta.md"}, "prova ausente"), ({"action": "proven_value"}, "proven_value exige"),
-                            ({"action": "proven_value", "value": "x", "documents": ["1"], "accounts": ["3.01"], "known_at": "2014-11-14"}, "não numérico")]:
+                            ({"action": "proven_value", "value": "x", "documents": ["1"], "accounts": ["3.01"], "known_at": "2014-11-14"}, "não numérico"),
+                            ({"visoes": ["x"]}, "visoes"), ({"visoes": []}, "visoes")]:
         path.write_text(json.dumps({"excecoes": [entry | change]}), encoding="utf8")
         with pytest.raises(ValueError, match=message):
             breaks.overrides(tmp_path)
@@ -159,6 +206,6 @@ def test_a_vintage_finds_the_breaks_again_with_its_new_documents(tmp_path, monke
         update.prepare_vintage("b", folder, "a", tmp_path, minimum_gb=0)
     receipt = update.prepare_vintage("b", folder, "a", tmp_path, minimum_gb=0, revenue_breaks=True)
     assert receipt["quebras_receita"]["quebras"] == 1
-    for variant, name in zip(("run_pit", "run_restated"), update.CONTRACTS):
+    for variant, name in zip(("run_pit", "run_restated"), (update.CONTRACTS[0], update._restated_name(update.CONTRACTS[1]))):
         assert json.loads(run.config(variant).read_text("utf8"))["contract"] == str(run.work / "insumos" / name)
         assert json.loads((run.work / "insumos" / name).read_text("utf8"))["accepted_quarters"]["presentation_break_guard"]["breaks"]

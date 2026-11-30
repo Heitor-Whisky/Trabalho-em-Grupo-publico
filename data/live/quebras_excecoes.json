@@ -61,7 +61,11 @@
     "3.01.01",
     "3.01.03"
    ],
-   "known_at": "2024-05-21"
+   "known_at": "2024-05-21",
+   "visoes": [
+    "pit"
+   ],
+   "motivo_visoes": "Na reapresentada vale a anual de 2023 corrigida na DFP 2024 (R$ 27.949,6 mi, não 27.769,8 mi); sem prova montada com ela, a célula fica vazia nessa visão."
   },
   {
    "company_id": "BR_CVM_024392",
@@ -80,7 +84,11 @@
     "3.01.01",
     "3.01.03"
    ],
-   "known_at": "2024-08-19"
+   "known_at": "2024-08-19",
+   "visoes": [
+    "pit"
+   ],
+   "motivo_visoes": "Na reapresentada vale a anual de 2023 corrigida na DFP 2024 (R$ 27.949,6 mi, não 27.769,8 mi); sem prova montada com ela, a célula fica vazia nessa visão."
   },
   {
    "company_id": "BR_CVM_024392",
@@ -97,7 +105,11 @@
    "accounts": [
     "3.01"
    ],
-   "known_at": "2024-11-12"
+   "known_at": "2024-11-12",
+   "visoes": [
+    "pit"
+   ],
+   "motivo_visoes": "Na reapresentada vale a anual de 2023 corrigida na DFP 2024 (R$ 27.949,6 mi, não 27.769,8 mi); sem prova montada com ela, a célula fica vazia nessa visão."
   },
   {
    "company_id": "BR_CVM_024392",
