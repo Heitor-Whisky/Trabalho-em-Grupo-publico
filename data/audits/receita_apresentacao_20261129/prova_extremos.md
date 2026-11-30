@@ -95,3 +95,67 @@ As outras duas datas (30/09/2025 e 30/09/2026) são exatas: as três partes são
 | BR_CVM_021393 | O laudo RBSE (314.689 na receita bruta) foi reconhecido em 30/09/2016 (ITR 3T16, nota 8). Os nove meses o incluem, e a coluna do 3T16 (54.316) fica 296.009 abaixo do acumulado menos o 1º semestre. As três janelas contêm o 3T16. |
 | BR_CVM_022179 | 31/03/2015: anual e 1os trimestres sem troca de colunas. 30/06/2015: o 1º semestre de 2014 (19.128) está nas demonstrações do ITR 2T14 e no ITR 2T15, e o ITR 3T15 o confirma em um quadro (24.882 − 5.754); outro quadro do mesmo ITR traz 8.419 para o 3T14. |
 | BR_CVM_024392 | Os dois acumulados e os anuais são brutos. |
+
+# Valores comprovados pelos documentos (`proven_value`): pendentes, não aplicados (30/11/2026)
+
+As 8 entradas estão em `conferencia_50pct_20261130/proven_value_pendente.json`. **Nada foi aplicado:** `data/live/quebras_excecoes.json` não mudou e depende da decisão do pesquisador. Parcelas em R$ mil; no arquivo, o valor vai em R$. Todos os `document_id` estão na tabela de documentos da vivo_bloco7_1, com a companhia certa. Em todas as células, `known_at` é a entrega do último documento usado e é igual ao `cutoff` e ao `knowledge_date` do `revenue_ttm` na trilha: nenhuma passa do corte. O leitor do commit 1bc1715 aceitou as 8 entradas numa pasta de teste; o motor não foi rodado.
+
+Ao aplicar:
+- **022179:** o `proven_value` substitui o `empty` de 30/09/2014. Com os dois, o leitor recusa o arquivo (exceção repetida).
+- **Hapvida em 31/03 e 30/06/2024: a entrada não tem efeito.** O motor só lê a exceção quando há uma quebra detectada na janela, e a primeira da Hapvida é 30/09/2024. Essas duas células continuam com a soma errada.
+- `proven_value` só entra quando a quebra é o único bloqueio da célula.
+
+| Célula | Valor | Na trilha (soma) | `known_at` = `cutoff` = `knowledge_date` | Quebra na janela |
+|---|---:|---:|---|---|
+| 022179 (individual), 30/09/2014 | 33.412 | 53.671 | 12/11/2014 | 30/06 e 30/09/2014 |
+| 024392, 31/03/2024 | 28.190.677 | 21.978.661 | 21/05/2024 | **nenhuma: sem efeito** |
+| 024392, 30/06/2024 | 28.003.916 | 15.575.935 | 19/08/2024 | **nenhuma: sem efeito** |
+| 024392, 30/09/2024 | 28.702.187 | 16.427.501 | 12/11/2024 | 30/09/2024 |
+| 024392, 31/03/2025 | 29.563.066 | 17.051.051 | 12/05/2025 | 30/09/2024 |
+| 024392, 30/06/2025 | 30.909.787 | 17.476.716 | 13/08/2025 | 30/09/2024 |
+| 024392, 31/03/2026 | 31.848.921 | 18.066.696 | 11/05/2026 | 30/09/2025 |
+| 024392, 30/06/2026 | 32.023.457 | 18.422.788 | 12/08/2026 | 30/09/2025 |
+
+## As contas
+
+| Célula | Parcela | Valor | Documento | Conta |
+|---|---|---:|---|---|
+| 022179, 30/09/2014 | Anual de 2013 | + 35.127 | DFP 2013 v2 (35486) | 3.01 |
+| 022179, 30/09/2014 | 9 meses de 2014 | + 24.882 | ITR 3T14 (42296) | receita líquida das demonstrações e da nota; no formulário, a 3.01 traz esse número na coluna do trimestre |
+| 022179, 30/09/2014 | 9 meses de 2013 | − 26.597 | ITR 3T14 (42296), comparativo | 3.01 |
+| 022179, 30/09/2014 | **TTM** | **33.412** | | |
+| 024392, 31/03/2024 | Anual de 2023 | + 27.769.790 | DFP 2023 v2 (137197) | 3.01 |
+| 024392, 31/03/2024 | 1T24 | + 7.156.086 | ITR 1T24 v2 (137769) | 3.01.01 (6.979.905) + 3.01.03 (176.181) |
+| 024392, 31/03/2024 | 1T23 | − 6.735.199 | ITR 1T24 v2 (137769), comparativo | 3.01.01 (6.495.598) + 3.01.03 (239.601) |
+| 024392, 31/03/2024 | **TTM** | **28.190.677** | | |
+| 024392, 30/06/2024 | Anual de 2023 | + 27.769.790 | DFP 2023 v2 (137197) | 3.01 |
+| 024392, 30/06/2024 | 1º semestre de 2024 | + 13.769.980 | ITR 2T24 v2 (141282) | 3.01.01 (13.385.339) + 3.01.03 (384.641) |
+| 024392, 30/06/2024 | 1º semestre de 2023 | − 13.535.854 | ITR 2T24 v2 (141282), comparativo | 3.01.01 (13.045.176) + 3.01.03 (490.678) |
+| 024392, 30/06/2024 | **TTM** | **28.003.916** | | |
+| 024392, 30/09/2024 | Anual de 2023 | + 27.769.790 | DFP 2023 v2 (137197) | 3.01 |
+| 024392, 30/09/2024 | 9 meses de 2024 | + 21.503.410 | ITR 3T24 (142969) | 3.01 |
+| 024392, 30/09/2024 | 9 meses de 2023 | − 20.571.013 | ITR 3T24 (142969), comparativo | 3.01 |
+| 024392, 30/09/2024 | **TTM** | **28.702.187** | | |
+| 024392, 31/03/2025 | Anual de 2024 | + 28.914.698 | DFP 2024 (145552) | 3.01 |
+| 024392, 31/03/2025 | 1T25 | + 7.804.454 | ITR 1T25 (147408) | 3.01.01 (7.626.925) + 3.01.03 (177.529) |
+| 024392, 31/03/2025 | 1T24 | − 7.156.086 | ITR 1T25 (147408), comparativo | 3.01.01 (6.979.905) + 3.01.03 (176.181) |
+| 024392, 31/03/2025 | **TTM** | **29.563.066** | | |
+| 024392, 30/06/2025 | Anual de 2024 | + 28.914.698 | DFP 2024 (145552) | 3.01 |
+| 024392, 30/06/2025 | 1º semestre de 2025 | + 15.765.069 | ITR 2T25 (151160) | 3.01.01 (15.402.805) + 3.01.03 (362.264) |
+| 024392, 30/06/2025 | 1º semestre de 2024 | − 13.769.980 | ITR 2T25 (151160), comparativo | 3.01.01 (13.385.339) + 3.01.03 (384.641) |
+| 024392, 30/06/2025 | **TTM** | **30.909.787** | | |
+| 024392, 31/03/2026 | Anual de 2025 | + 31.577.240 | DFP 2025 (155457) | 3.01 |
+| 024392, 31/03/2026 | 1T26 | + 8.076.135 | ITR 1T26 (157076) | 3.01.01 (7.914.493) + 3.01.03 (161.642) |
+| 024392, 31/03/2026 | 1T25 | − 7.804.454 | ITR 1T26 (157076), comparativo | 3.01.01 (7.626.925) + 3.01.03 (177.529) |
+| 024392, 31/03/2026 | **TTM** | **31.848.921** | | |
+| 024392, 30/06/2026 | Anual de 2025 | + 31.577.240 | DFP 2025 (155457) | 3.01 |
+| 024392, 30/06/2026 | 1º semestre de 2026 | + 16.211.286 | ITR 2T26 (160544) | 3.01.01 (15.831.055) + 3.01.03 (380.231) |
+| 024392, 30/06/2026 | 1º semestre de 2025 | − 15.765.069 | ITR 2T26 (160544), comparativo | 3.01.01 (15.402.805) + 3.01.03 (362.264) |
+| 024392, 30/06/2026 | **TTM** | **32.023.457** | | |
+
+## Hapvida em 2024: por que o anual é o da DFP 2023 v2
+
+- A receita anual de 2023 tem três valores: 27.383.408 na DFP v1 (28/03/2024, CPC 11), **27.769.790 na DFP v2 (13/05/2024, CPC 50)** e 27.949.573 no comparativo da DFP 2024 (19/03/2025). Os cortes das três células são de 21/05, 19/08 e 12/11/2024: só a v2 está na base do CPC 50 e já era conhecida.
+- Base: a nota 2.4 da DFP v2 adota o CPC 50 desde 01/01/2023. Os ITRs 2T24 e 3T24 (nota 2.3 no 3T24) dizem que 2023 foi reapresentado "em bases consistentes" com a DFP emitida em 13/05/2024. O ITR 1T24 v2 (nota 2.4) também diz que adotou o CPC 50, mas não usa essa frase: em 31/03/2024, a prova da base é menos direta.
+- Os 179.783 de diferença para a DFP 2024 (27.949.573 − 27.769.790) são retificação de erro (nota 2.6, item f), divulgada depois dos três cortes. O valor comprovado é o conhecido na data. A nota não divide a correção por trimestre, e ela não entra aqui: numa visão reapresentada, o valor pode ser outro.
+- Os componentes de 2024, 2025 e 2026 tirados dos ITRs e as parcelas da DFP 2023 v2 aparecem também no texto dos formulários completos. O anual de 2025 (DFP 155457) vem só dos dados abertos. Na 022179, o anual de 2013 vem das contas da CVM lidas na rodada.
