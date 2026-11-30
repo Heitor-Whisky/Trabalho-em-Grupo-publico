@@ -222,3 +222,33 @@ def test_an_override_without_its_proof_is_refused():
     c['accepted_quarters']['presentation_break_guard']['overrides']=[{'company_id':'C','consolidated':True,'reference_date':'2023-09-30','action':'keep_sum'}]
     with pytest.raises(ValueError,match='overrides'):
         apply_contract(pl.DataFrame(rows),c)
+
+
+def _proven(**change):
+    return {'company_id':'C','consolidated':True,'reference_date':'2023-09-30','action':'proven_value','proof':'p','value':'71.5',
+            'documents':['d9'],'accounts':['3.01'],'known_at':'2023-10-20'} | change
+
+
+def test_a_value_a_person_proved_from_the_documents_replaces_both_routes():
+    rows,c=_break_fixture();rows[-3]['calculation_json']=json.dumps(_trail_shape('75'))
+    c['accepted_quarters']['presentation_break_guard']['overrides']=[_proven()]
+    out,_=apply_contract(pl.DataFrame(rows),c);r=last(out)
+    assert r['value']==71.5 and r['formula']=='documented_value_across_presentation_break' and not r['hypothesis_dependent']
+    assert list(r['component_documents'])==['d9'] and r['result_available_from']=='2023-11-01'
+    assert {'accepted_quarters_presentation_break','accepted_quarters_presentation_break_value_proven_by_documents'} <= set(r['calculation_warnings'])
+    assert json.loads(r['calculation_json'])['accepted_quarters_candidate']['decision']=='presentation_break_proven_value'
+
+
+def test_a_value_proved_by_a_document_filed_after_the_cutoff_is_not_taken():
+    rows,c=_break_fixture();rows[-3]['calculation_json']=json.dumps(_trail_shape('75'))
+    c['accepted_quarters']['presentation_break_guard']['overrides']=[_proven(known_at='2023-11-02')]
+    out,_=apply_contract(pl.DataFrame(rows),c);r=last(out)
+    assert r['value'] is None and 'accepted_quarters_presentation_break_proof_filed_after_cutoff' in r['reasons']
+
+
+@pytest.mark.parametrize('change',[{'value':'x'},{'documents':[]},{'accounts':[]},{'known_at':None}])
+def test_a_proven_value_without_its_value_documents_or_date_is_refused(change):
+    rows,c=_break_fixture()
+    c['accepted_quarters']['presentation_break_guard']['overrides']=[_proven(**change)]
+    with pytest.raises(ValueError,match='overrides'):
+        apply_contract(pl.DataFrame(rows),c)

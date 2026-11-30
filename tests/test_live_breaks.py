@@ -101,7 +101,16 @@ def test_the_exceptions_need_an_action_and_an_existing_proof(tmp_path):
     entry = {"company_id": "A", "consolidated": True, "reference_date": "2026-03-31", "action": "keep_sum", "motivo": "m", "proof": "prova.md"}
     path.write_text(json.dumps({"excecoes": [entry]}), encoding="utf8")
     assert breaks.overrides(tmp_path)[0]["action"] == "keep_sum"
-    for change, message in [({"action": "x"}, "ação"), ({"proof": "falta.md"}, "prova ausente")]:
+    proven = entry | {"action": "proven_value", "value": 33412000, "documents": ["1"], "accounts": ["3.01"], "known_at": "2014-11-14"}
+    path.write_text(json.dumps({"excecoes": [proven]}), encoding="utf8")
+    assert breaks.overrides(tmp_path)[0] == proven_out(proven)
+    for change, message in [({"action": "x"}, "ação"), ({"proof": "falta.md"}, "prova ausente"), ({"action": "proven_value"}, "proven_value exige"),
+                            ({"action": "proven_value", "value": "x", "documents": ["1"], "accounts": ["3.01"], "known_at": "2014-11-14"}, "não numérico")]:
         path.write_text(json.dumps({"excecoes": [entry | change]}), encoding="utf8")
         with pytest.raises(ValueError, match=message):
             breaks.overrides(tmp_path)
+
+
+def proven_out(e):
+    return {"company_id": e["company_id"], "consolidated": True, "reference_date": e["reference_date"], "action": "proven_value", "proof": e["proof"],
+            "value": "33412000", "documents": ["1"], "accounts": ["3.01"], "known_at": "2014-11-14"}
