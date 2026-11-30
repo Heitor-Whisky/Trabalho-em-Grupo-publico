@@ -252,3 +252,21 @@ def test_a_proven_value_without_its_value_documents_or_date_is_refused(change):
     c['accepted_quarters']['presentation_break_guard']['overrides']=[_proven(**change)]
     with pytest.raises(ValueError,match='overrides'):
         apply_contract(pl.DataFrame(rows),c)
+
+
+def test_a_cell_a_person_read_is_decided_even_where_the_rule_sees_no_break():
+    # Hapvida 31/03/2024 and 30/06/2024 (30/11/2026): the change of presentation in 1T24 is not seen by comparing a quarter alone
+    rows,c=_break_fixture(date='2022-09-30');rows[-3]['calculation_json']=json.dumps(_trail_shape('75'))
+    c['accepted_quarters']['presentation_break_guard']['overrides']=[_proven()]
+    out,_=apply_contract(pl.DataFrame(rows),c);r=last(out)
+    assert r['value']==71.5 and r['formula']=='documented_value_across_presentation_break'
+
+
+def test_an_override_without_a_break_touches_only_the_revenue_quarters():
+    rows,c=_break_fixture(date='2022-09-30');rows[-3]['calculation_json']=json.dumps(_trail_shape('75'))
+    g=c['accepted_quarters']['presentation_break_guard'];g['overrides']=[_proven()];g['quarters']=['other_quarter']
+    with pytest.raises(ValueError,match='quarters'):
+        apply_contract(pl.DataFrame(rows),c)
+    g['quarters']=[]
+    g['breaks']=[]
+    out,_=apply_contract(pl.DataFrame(rows),c);assert last(out)['value']==60

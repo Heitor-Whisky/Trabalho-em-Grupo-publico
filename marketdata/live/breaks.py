@@ -103,4 +103,4 @@ def guard(breaks: pl.DataFrame, version: str, quarters: tuple = QUARTERS, except
     TTM cells a person decided from the documents."""
     rows = breaks.select("company_id", "consolidated", "reference_date").unique().sort("company_id", "consolidated", "reference_date").to_dicts()
     return {"version": version, "rule": f"ITR first version: quarter alone vs years to date, > {LIMIT:.0%} and > R$ {FLOOR:,.0f}",
-            "breaks": [{"quarter": q, **r} for q in quarters for r in rows], "overrides": list(exceptions)}
+            "quarters": list(quarters), "breaks": [{"quarter": q, **r} for q in quarters for r in rows], "overrides": list(exceptions)}

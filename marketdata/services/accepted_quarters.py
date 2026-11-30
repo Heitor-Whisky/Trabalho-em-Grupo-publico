@@ -164,6 +164,8 @@ def validate_accepted_settings(settings):
     if breaks and (not isinstance(breaks.get('breaks'), list) or any(not {'quarter', 'company_id', 'consolidated', 'reference_date'} <= set(b) for b in breaks['breaks'])
                    or {b['quarter'] for b in breaks['breaks']} - {r['quarter'] for r in rules}):
         raise ValueError('presentation_break_guard requires breaks with quarter (a declared flow), company_id, consolidated and reference_date')
+    if breaks and set(breaks.get('quarters') or []) - {r['quarter'] for r in rules}:
+        raise ValueError('presentation_break_guard quarters must be declared flows')
     if breaks and any(not {'company_id', 'consolidated', 'reference_date', 'action', 'proof'} <= set(o) or o['action'] not in OVERRIDE_ACTIONS
                       or (o['action'] == 'proven_value' and not _proven_value_ok(o)) for o in breaks.get('overrides') or []):
         raise ValueError('presentation_break_guard overrides require company_id, consolidated, reference_date, proof and action keep_sum, empty or '
@@ -220,9 +222,12 @@ def accept_key(company, end, group, part, settings):
             blockers.append('accepted_quarters_dfc_methods_differ_in_excluded_scope')
         if settings.get('presentation_break_guard'):
             breaks, overrides = _presentation_breaks(settings['presentation_break_guard'])
-            if any((rule['quarter'], p.get('company_id'), bool(p.get('consolidated')), str(p.get('reference_date'))[:10]) in breaks for p in parts):
+            quarters = set(settings['presentation_break_guard'].get('quarters') or {b[0] for b in breaks})
+            override = (overrides.get((company, bool(target.get('consolidated')), end)) or {}) if rule['quarter'] in quarters else {}
+            # a cell a person read counts as a break even when the rule does not see it (Hapvida 1T24 and 2T24: the first quarter has no quarter
+            # alone to compare, and in the second both years to date changed together)
+            if override or any((rule['quarter'], p.get('company_id'), bool(p.get('consolidated')), str(p.get('reference_date'))[:10]) in breaks for p in parts):
                 # a person read the documents of this TTM (step 5a, 30/11/2026): the sum stands, neither route does, or the value the documents give
-                override = overrides.get((company, bool(target.get('consolidated')), end)) or {}
                 if override.get('action') == 'keep_sum':
                     target['calculation_warnings'] = sorted(set(target.get('calculation_warnings') or []) | {PRESENTATION_BREAK, OVERRIDE_SUM})
                 else:
