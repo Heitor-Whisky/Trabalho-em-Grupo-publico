@@ -6,6 +6,10 @@
     {"company_id": "BR_CVM_004448", "consolidated": true, "reference_date": "2026-03-31", "action": "keep_sum",
      "motivo": "o comparativo do ITR 1T26 repete um 1T25 que o ITR 2T25 corrige; a soma de quatro trimestres é a que os documentos sustentam", "proof": "data/audits/receita_apresentacao_20261129/prova_extremos.md"},
     {"company_id": "BR_CVM_003182", "consolidated": true, "reference_date": "2014-03-31", "action": "empty",
-     "motivo": "a receita mudou de base no 3T13 e o 1T13 na base nova não está em nenhum documento: nem a soma nem o acumulado", "proof": "data/audits/receita_apresentacao_20261129/prova_extremos.md"}
+     "motivo": "a receita mudou de base no 3T13 e o 1T13 na base nova não está em nenhum documento: nem a soma nem o acumulado", "proof": "data/audits/receita_apresentacao_20261129/prova_extremos.md"},
+    {"company_id": "BR_CVM_003182", "consolidated": true, "reference_date": "2013-09-30", "action": "empty",
+     "motivo": "o acumulado de 2013 está na base nova, e o anual de 2012 e o comparativo, na antiga; o 4T12 na base nova não está em nenhum documento lido", "proof": "data/audits/receita_apresentacao_20261129/prova_extremos.md"},
+    {"company_id": "BR_CVM_022179", "consolidated": false, "reference_date": "2014-09-30", "action": "empty",
+     "motivo": "o formulário do ITR 3T14 troca o trimestre e o acumulado; as demonstrações do mesmo ITR dão 33.412 (R$ mil), que não é a soma nem a rota", "proof": "data/audits/receita_apresentacao_20261129/prova_extremos.md"}
   ]
 }
