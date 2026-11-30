@@ -19,6 +19,10 @@ executar_limitado.py, and resumes from the engine's checkpoints. comparar reads 
 --versoes-fora takes out of the inputs the document versions of data/live/versoes_fora.json, first versions with a proven filling error whose restatement takes
 their place (marketdata/live/versions.py). The researcher's rule, not a default: without the flag the inputs keep every version.
 
+--quebras-receita finds the revenue presentation breaks in the run's own first versions (marketdata/live/breaks.py) and writes them as
+presentation_break_guard in copies of both contracts: a TTM summed from four quarters that holds a break takes the accumulated route, marked, or
+stays empty with its cause (the researcher's rule of 29/11/2026). Without the flag the contracts are those of v17.
+
 --safra makes a real update: the inputs of the earlier run plus the new documents of a dated vintage (marketdata/live/vintage.py), with the restated cutoff at the day of the download.
 
 --a-partir is the incremental run: companies whose inputs did not change take their partitions from the earlier run (marketdata/live/incremental.py). A change shared by all companies refuses it, and the
@@ -181,7 +185,7 @@ def prepare_vintage(label: str, folder: Path, after: str, root: Optional[Path] =
 
 
 def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None, minimum_gb: float = MIN_FREE_GB, dictionary: Optional[Path] = None,
-            versions_out: bool = False) -> dict:
+            versions_out: bool = False, revenue_breaks: bool = False) -> dict:
     """Inputs and configurations of a run. Without ``until`` the inputs are those of v17 and only the output changes.
     ``dictionary`` puts another dictionary of the current stage in place of the v17 one (v10d), in every configuration that reads it: a change shared by all companies, so the run is whole."""
     run = Run(label, Path(root or project_root()))
@@ -221,6 +225,8 @@ def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None
             cut.append(str(run.root / source))
     if dictionary is not None:
         receipt["dicionario"] |= _dictionary_rows(run, table, cut, inputs, bool(until or out), dictionary)
+    if revenue_breaks:
+        receipt["quebras_receita"] = _revenue_breaks(run, table, cut, inputs)
     stage_names = [f"{s}_config_v17{x}.json" for s in STAGES for x in VARIANTS.values()] + ["individual_config_icpc09_v17.json"]
     used = {}
     for name in stage_names:
@@ -238,6 +244,33 @@ def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None
     if unread:
         raise ValueError(f"arquivo trocado que nenhuma configuração lê: {unread}")
     (run.work / "preparo.json").write_text(json.dumps(receipt, ensure_ascii=False, indent=1), encoding="utf8")
+    return receipt
+
+
+CONTRACTS = ("dependency_contract_integracao_v17.json", "dependency_contract_reintegracao_v17.json")
+
+
+def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path) -> dict:
+    """Step 5a: the revenue presentation breaks of the run's own first versions (marketdata/live/breaks.py) in the accepted quarters of both contracts."""
+    from marketdata.live import breaks, curation
+
+    def source(path: Path) -> Path:
+        return Path(table.get(str(path), str(path)))
+
+    accounts = pl.read_parquet(source(run.base / "current_candidate_accounts_v17.parquet"), columns=curation.ACCOUNT_COLUMNS)
+    documents = pl.read_parquet(source(run.root / DOCUMENTS), columns=["document_id", "company_id", "document_type", "reference_date", "filing_version"])
+    found = breaks.presentation_breaks(accounts, documents)
+    found.write_csv(inputs / "quebras_receita.csv")
+    receipt = {"quebras": found.height, "companhias": found["company_id"].n_unique(), "consolidado": found.filter(pl.col("consolidated")).height, "contratos": {}}
+    for name in CONTRACTS:
+        contract = json.loads((run.base / name).read_text("utf8"))
+        declared = tuple(f["quarter"] for f in contract["accepted_quarters"]["flows"] if f["quarter"] in breaks.QUARTERS)
+        contract["accepted_quarters"]["presentation_break_guard"] = breaks.guard(found, f"quebras-receita-{run.label}", declared)
+        target = inputs / name
+        target.write_text(json.dumps(contract, ensure_ascii=False, indent=1), encoding="utf8")
+        table[str(run.base / name)] = str(target)
+        cut.append(str(run.base / name))
+        receipt["contratos"][name] = {"variaveis": list(declared), "entradas": len(contract["accepted_quarters"]["presentation_break_guard"]["breaks"])}
     return receipt
 
 
@@ -481,10 +514,10 @@ def run(args) -> None:
     if args.acao == "preparar" and args.safra:
         if args.ate or not args.a_partir or args.dicionario:
             raise SystemExit("--safra pede --a-partir e não aceita --ate nem --dicionario (a safra herda o dicionário da rodada anterior)")
-        print(json.dumps(prepare_vintage(args.rotulo, args.safra, args.a_partir, versions_out=getattr(args, "versoes_fora", False)), ensure_ascii=False, indent=1))
+        print(json.dumps(prepare_vintage(args.rotulo, args.safra, args.a_partir, versions_out=getattr(args, "versoes_fora", False), revenue_breaks=getattr(args, "quebras_receita", False)), ensure_ascii=False, indent=1))
     elif args.acao == "preparar":
         print(json.dumps(prepare(args.rotulo, args.ate, minimum_gb=MIN_FREE_INCREMENTAL_GB if args.a_partir else MIN_FREE_GB, dictionary=args.dicionario,
-                                 versions_out=getattr(args, "versoes_fora", False)), ensure_ascii=False, indent=1))
+                                 versions_out=getattr(args, "versoes_fora", False), revenue_breaks=getattr(args, "quebras_receita", False)), ensure_ascii=False, indent=1))
     elif args.acao == "rodar" and args.destacado:
         print(launch(args.rotulo, args.piloto, after=args.a_partir))
     elif args.acao == "rodar":

@@ -220,3 +220,12 @@ def test_the_plan_marks_come_only_with_the_documents_of_the_release(tmp_path):
     marks, report = base.row_flags(formation, trail, none, sources, conflicts=empty)
     assert marks.filter(pl.col("ttm_perimetro_misto") == "true").select(base.FK).rows() == [("B", "2020-09-30")] and report["ttm_perimetro_misto_celulas"] == 1
     assert marks.filter(pl.col("exercicio_nao_civil") == "true").select(base.FK).rows() == [("A", "2020-06-30"), ("A", "2020-09-30")]
+
+
+def test_a_ttm_that_held_a_revenue_presentation_break_is_marked_with_or_without_a_value(tmp_path):
+    trail = _trail(tmp_path / "t.parquet", [
+        {"company_id": "A", "reference_date": "2025-03-31", "variable": "revenue_ttm", "calculation_warnings": [base.BREAK_CAUSE]},  # accumulated route
+        {"company_id": "B", "reference_date": "2025-03-31", "variable": "revenue_ttm", "value": None, "reasons": [base.BREAK_CAUSE]},  # empty with its cause
+        {"company_id": "C", "reference_date": "2025-03-31", "variable": "revenue_ttm"},
+        {"company_id": "D", "reference_date": "2025-03-31", "variable": "assets", "reasons": [base.BREAK_CAUSE]}])
+    assert sorted(base.presentation_break(trail).rows()) == [("A", "2025-03-31", "revenue_ttm"), ("B", "2025-03-31", "revenue_ttm")]

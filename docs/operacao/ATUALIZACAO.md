@@ -157,6 +157,20 @@ python -m marketdata atualizar preparar <rotulo> --versoes-fora [...]          #
 
 `data/live/versoes_fora.json` é escrito por uma pessoa depois de conferir a lista, com a prova de cada versão. Sem `--versoes-fora`, as entradas guardam todas as versões. A linha da reapresentação sai com `first_version_missing_alert` verdadeiro.
 
+### Receita que muda de apresentação no meio do ano
+
+Um ITR traz o trimestre isolado e o acumulado do ano. Quando a companhia muda a forma de apresentar a receita no meio do exercício, o trimestre que o documento novo informa não bate com o acumulado dele menos o acumulado do documento anterior. A Hapvida, em 2024 e 2025, apresenta o 1T e o 2T líquidos da despesa de seguros e o 3T e o ano brutos. O TTM somado de quatro trimestres junta as duas apresentações: em 31/03/2025 deu R$ 17,1 bi, contra R$ 28,9 bi do ano de 2024, e o motor não marcava nada.
+
+A prova é uma regra só, igual para todas as companhias (`marketdata/live/breaks.py`): na primeira versão de um ITR, a receita (3.01) do trimestre isolado difere da diferença dos acumulados em mais de 5% do trimestre e em mais de R$ 1 milhão. A quebra prova que os números não batem, não a causa. Na medição de 29/11/2026, a seleção tem 142 quebras no consolidado, em 86 companhias.
+
+Regra do pesquisador (29/11/2026): o TTM somado que contém um trimestre com quebra passa para a rota do acumulado do próprio motor (anual anterior mais o acumulado do ano menos o acumulado do ano anterior), marcado com `accepted_quarters_presentation_break` nos avisos. Os dois acumulados vêm dos documentos conhecidos no corte, então só o anual pode estar na outra apresentação, e o erro que sobra é a variação, de um ano para o outro, do que foi reclassificado. Sem essa rota, o TTM fica vazio com a mesma causa. Na base viva, a linha ganha a marca `ttm_quebra_apresentacao`. O anual de dezembro e as rotas próprias do motor não mudam.
+
+```bash
+python -m marketdata atualizar preparar <rotulo> --quebras-receita [...]       # põe a trava nos dois contratos, a partir das entradas da rodada
+```
+
+A lista sai em `quebras_receita.csv`, na pasta de insumos da rodada. Limites: uma quebra que só aparece no 1T ou no anual não é vista (não há trimestre isolado para comparar); dois acumulados que mudam juntos se compensam; o exercício precisa começar em janeiro.
+
 ## Quando compensa
 
 | Situação | Companhias que mudam | Tempo medido |

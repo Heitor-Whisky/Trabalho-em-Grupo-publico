@@ -132,3 +132,45 @@ def test_revision_outside_selected_window_is_not_a_revision_of_accepted_operands
 def test_missing_ttm_unit_is_obtained_from_selected_normalized_quarters():
     rows,c=fixture();rows[-3]['unit']=None
     out,_=apply_contract(pl.DataFrame(rows),c);assert last(out)['unit']=='BRL' and last(out)['value']==60
+
+
+def _break_fixture(accumulated=None, quarter='flow_quarter', date='2023-06-30'):
+    rows,c=fixture();c['accepted_quarters']['mode']='accepted_series_complete'
+    c['accepted_quarters']['presentation_break_guard']={'version':'quebras-test','breaks':[
+        {'quarter':quarter,'company_id':'C','consolidated':True,'reference_date':date}]}
+    rows[-3]['reasons']=['valid_ttm_routes_disagree']
+    if accumulated is not None:
+        rows[-3]['calculation_json']=json.dumps({'accumulated_route':accumulated,'quarter_sum_route':{'value':'60','reasons':[]}})
+    return rows,c
+
+
+def test_a_presentation_break_gives_way_to_the_accumulated_route_with_a_mark():
+    # step 5a (29/11/2026): the sum would add quarters of two presentations; the engine's annual + YTD - prior YTD takes its place, marked
+    rows,c=_break_fixture({'value':'75','reasons':[],'origins':['a','b','c'],'formula':'prior_annual_plus_current_ytd_minus_prior_ytd'})
+    out,_=apply_contract(pl.DataFrame(rows),c);r=last(out)
+    assert r['value']==75 and r['formula']=='accumulated_route_across_presentation_break' and r['hypothesis_dependent']
+    assert 'accepted_quarters_presentation_break' in r['calculation_warnings']
+    assert json.loads(r['calculation_json'])['accepted_quarters_candidate']['decision']=='presentation_break_accumulated_route'
+    assert last(out,'margin')['value']==.75
+
+
+@pytest.mark.parametrize('accumulated',[None,{'value':None,'reasons':['missing_or_restricted_component']},{'value':'75','reasons':['accounting_basis_context_insufficient']}])
+def test_a_presentation_break_without_a_clean_accumulated_route_leaves_the_ttm_empty_with_its_cause(accumulated):
+    rows,c=_break_fixture(accumulated if accumulated is not None else None)
+    out,_=apply_contract(pl.DataFrame(rows),c);r=last(out)
+    assert r['value'] is None and 'accepted_quarters_presentation_break' in r['reasons']
+    assert last(out,'margin')['value'] is None
+
+
+def test_a_presentation_break_outside_the_window_or_on_another_scope_changes_nothing():
+    for date in ['2022-09-30']:
+        rows,c=_break_fixture(date=date)
+        out,_=apply_contract(pl.DataFrame(rows),c);assert last(out)['value']==60
+    rows,c=_break_fixture();c['accepted_quarters']['presentation_break_guard']['breaks'][0]['consolidated']=False
+    out,_=apply_contract(pl.DataFrame(rows),c);assert last(out)['value']==60
+
+
+def test_a_presentation_break_on_an_undeclared_flow_is_refused():
+    rows,c=_break_fixture(quarter='other_quarter')
+    with pytest.raises(ValueError,match='presentation_break_guard'):
+        apply_contract(pl.DataFrame(rows),c)

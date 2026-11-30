@@ -12,7 +12,8 @@ which loaded the scripts of earlier versions and swapped their constants, as fun
 - ``row_flags``: the marks per row (``inputs.row_flags``). Rule marks are recomputed on every row of the formation; the curated tables (the
   fixed v12.4 table, the capitalization logs, the FCO levels) are inputs and mark only the keys they list. ``curadoria_pendente`` marks the
   keys the curated layers never examined (absent from the anchor formation). With the release's documents, the rule marks of step 5c of the plan
-  of 28/11/2026 (``PLAN_MARKS``): ``ttm_perimetro_misto`` (``mixed_perimeter``) and ``exercicio_nao_civil`` (``noncalendar_fiscal_year``).
+  of 28/11/2026 (``PLAN_MARKS``): ``ttm_perimetro_misto`` (``mixed_perimeter``), ``exercicio_nao_civil`` (``noncalendar_fiscal_year``) and
+  ``ttm_quebra_apresentacao`` (``presentation_break``).
 
 On the v17 inputs each function gives the v17 output (data/audits/bloco8_20261126/base/controle_camadas.py). Outside the import closure of the
 runs: it calls the services, never the reverse.
@@ -257,7 +258,7 @@ V15_TYPES = {"capitalizacao_direitos_economicos": ["direitos_economicos_classe"]
 V17_MARKS = ["cfo_ponte_substituida", "cfo_ponte_na", "ttm_rotas_divergentes", "capitalizacao_v17_corrigida", "sucessao_v17"]
 LIVE_MARKS = ["capitalizacao_viva_corrigida", "curadoria_pendente"]
 # 5c of the plan of 28/11/2026: rule marks of the live base, with the documents of the release (FlagSources.documents)
-PLAN_MARKS = ["ttm_perimetro_misto", "exercicio_nao_civil"]
+PLAN_MARKS = ["ttm_perimetro_misto", "exercicio_nao_civil", "ttm_quebra_apresentacao"]
 PERIMETER_VARIABLES = ["revenue", "net_income_total", "cfo"]  # the TTM operands of the regressors (SCOPE_FEATURES)
 PERIMETER_LIMIT = 0.05
 
@@ -304,6 +305,22 @@ def mixed_perimeter(trail: Path, limit: float = PERIMETER_LIMIT) -> pl.DataFrame
         j = j.with_columns(pl.when(pl.col("original") != 0).then(gap / pl.col("original").abs()).when(gap > 0).then(pl.lit(1.0)).otherwise(pl.lit(0.0)).alias("dif_rel"))
         out.append(j.filter(pl.col("dif_rel") > limit).select(*PK, pl.lit(f"{v}_ttm").alias("variable"), "anterior", "original", "comparativo", "dif_rel"))
     return pl.concat(out).sort(PK + ["variable"])
+
+
+BREAK_CAUSE = "accepted_quarters_presentation_break"  # marketdata/services/accepted_quarters.PRESENTATION_BREAK
+
+
+def presentation_break(trail: Path) -> pl.DataFrame:
+    """PK of the TTM cells that held a revenue presentation break (step 5a, marketdata/live/breaks.py): the engine replaced the sum of four quarters
+    by the accumulated route (warning) or left the cell empty with the cause (reason)."""
+    t = pl.scan_parquet(trail)
+    names = t.collect_schema().names()
+    hit = pl.lit(False)
+    for column in ("calculation_warnings", "reasons"):
+        if column in names:
+            hit = hit | pl.col(column).list.contains(BREAK_CAUSE).fill_null(False)
+    return (t.filter(pl.col("variable").is_in(TTM_VARIABLES) & hit).select("company_id", _day("reference_date").alias("reference_date"), "variable")
+            .collect(engine="streaming"))
 
 
 def noncalendar_fiscal_year(formation: Path, documents: Path) -> pl.DataFrame:
@@ -419,4 +436,7 @@ def row_flags(formation: Path, trail: Path, revisions: pl.DataFrame, sources: Fl
         report["ttm_perimetro_misto_celulas"] = mixed.height
         marks = _flag(marks, rows.join(mixed.select(PK).unique(), on=PK, how="semi"), "ttm_perimetro_misto")
         marks = _flag(marks, noncalendar_fiscal_year(formation, sources.documents), "exercicio_nao_civil")
+        broken = presentation_break(trail)
+        report["ttm_quebra_apresentacao_celulas"] = broken.height
+        marks = _flag(marks, rows.join(broken.select(PK).unique(), on=PK, how="semi"), "ttm_quebra_apresentacao")
     return marks.sort(FK), report

@@ -1,0 +1,62 @@
+"""Revenue presentation breaks within a fiscal year (step 5a of the plan of 28/11/2026).
+
+A quarterly report (ITR) brings the quarter alone and the year to date. When the company changes how it presents revenue in the middle of the
+year, the quarter its new document reports does not match its year to date minus the year to date of the document before: Hapvida 2024 and
+2025 present the first and second quarters net of the insurance expense and the third quarter and the year gross. A TTM summed from four
+quarters that holds such a quarter adds quarters of two presentations (Hapvida 31/03/2025: R$ 17.1 bi, against R$ 28.9 bi for the year 2024).
+
+The proof is one rule, equal for every company (``presentation_breaks``): in the first version of an ITR, the revenue (3.01) of the quarter alone
+differs from the difference of the years to date by more than ``LIMIT`` of the quarter and more than ``FLOOR``. It says the numbers disagree, not
+why (reclassification, restatement, discontinued operation or an error of the document).
+
+The researcher's rule (29/11/2026): a sum of four quarters that holds a break gives way to the engine's prior annual + year to date - prior year
+to date, marked; without that route the TTM stays empty with its cause. The engine applies it from ``presentation_break_guard`` of the accepted
+quarters (``marketdata/services/accepted_quarters.py``); ``guard`` writes that key and ``preparar --quebras-receita`` puts it in the run's contracts.
+
+Limits: a break seen only in a first quarter or in the annual is not found (there is no quarter alone to compare); two years to date that change
+presentation together cancel out; the fiscal year must start in January.
+"""
+import polars as pl
+
+from marketdata.live import curation
+
+LIMIT, FLOOR = 0.05, 1_000_000.0  # 5% and R$ 1 million: below that it is rounding or a small adjustment
+QUARTERS = ("revenue_quarter", "round7__revenue_quarter")
+COLUMNS = {"company_id": pl.String, "consolidated": pl.Boolean, "reference_date": pl.String, "document_id": pl.String, "direto": pl.Float64,
+           "acumulado": pl.Float64, "acumulado_anterior": pl.Float64, "diferenca": pl.Float64, "dif_rel": pl.Float64}
+
+
+def presentation_breaks(accounts: pl.DataFrame, documents: pl.DataFrame, limit: float = LIMIT, floor: float = FLOOR) -> pl.DataFrame:
+    """The (company, scope, quarter end) whose first ITR version reports the quarter's revenue apart from the difference of the years to date.
+
+    ``accounts``: rows with curation.ACCOUNT_COLUMNS; ``documents``: document_id, company_id, document_type, reference_date, filing_version."""
+    docs = documents.select(pl.col("document_id").cast(pl.String), "company_id", "document_type", pl.col("reference_date").cast(pl.String).str.slice(0, 10), "filing_version")
+    first = docs.sort("filing_version").unique(["company_id", "document_type", "reference_date"], keep="first")
+    revenue = (accounts.filter((pl.col("statement_type") == "DRE") & (pl.col("account_code") == curation.REVENUE) & (pl.col("exercise_order") == "ÚLTIMO"))
+               .with_columns(pl.col("document_id").cast(pl.String), pl.col("analytic_value").cast(pl.Float64),
+                             pl.col("start_date").cast(pl.String).str.slice(0, 10), pl.col("end_date").cast(pl.String).str.slice(0, 10))
+               .join(first.select("document_id", "document_type", pl.col("reference_date").alias("ref")), on="document_id")
+               .filter(pl.col("end_date") == pl.col("ref"))
+               .group_by("company_id", "consolidated", "document_id", "document_type", "start_date", "end_date").agg(pl.col("analytic_value").first()))
+    ytd = (revenue.filter(pl.col("start_date").str.slice(5, 5) == "01-01")
+           .sort("document_type").unique(["company_id", "consolidated", "end_date"], keep="first")  # DFP and ITR at one date: the DFP
+           .select("company_id", "consolidated", "end_date", pl.col("analytic_value").alias("acumulado")))
+    end = pl.col("end_date").str.to_date()
+    direct = (revenue.filter((pl.col("document_type") == "ITR") & (pl.col("start_date").str.slice(5, 5) != "01-01")
+                             & (pl.col("start_date").str.to_date() == end.dt.offset_by("-2mo").dt.month_start()))
+              .select("company_id", "consolidated", "document_id", "end_date", pl.col("analytic_value").alias("direto"),
+                      end.dt.offset_by("-3mo").dt.month_end().cast(pl.String).alias("anterior")))
+    before = ytd.select("company_id", "consolidated", pl.col("end_date").alias("anterior"), pl.col("acumulado").alias("acumulado_anterior"))
+    d = direct.join(ytd, on=["company_id", "consolidated", "end_date"]).join(before, on=["company_id", "consolidated", "anterior"])
+    d = d.with_columns((pl.col("acumulado") - pl.col("acumulado_anterior")).alias("diferenca")).drop_nulls(["direto", "diferenca"])
+    gap = (pl.col("direto") - pl.col("diferenca")).abs()
+    d = d.with_columns((gap / pl.max_horizontal(pl.col("direto").abs(), pl.lit(1.0))).alias("dif_rel"))
+    out = d.filter((pl.col("dif_rel") > limit) & (gap > floor)).rename({"end_date": "reference_date"})
+    return out.select(list(COLUMNS)).cast(COLUMNS).sort("company_id", "consolidated", "reference_date")
+
+
+def guard(breaks: pl.DataFrame, version: str, quarters: tuple = QUARTERS) -> dict:
+    """The ``presentation_break_guard`` key of the accepted quarters: each break for each quarterly revenue variable the contract declares."""
+    rows = breaks.select("company_id", "consolidated", "reference_date").unique().sort("company_id", "consolidated", "reference_date").to_dicts()
+    return {"version": version, "rule": f"ITR first version: quarter alone vs years to date, > {LIMIT:.0%} and > R$ {FLOOR:,.0f}",
+            "breaks": [{"quarter": q, **r} for q in quarters for r in rows]}
