@@ -53,7 +53,7 @@ def test_the_v17_release_reads_the_same_file_as_before():
 
 
 def test_the_ebitda_identity_accepts_the_gap_between_the_two_dda_and_catches_a_wrong_sum():
-    """014869 em 31/03/2026 (rodada 3): a D&A da DRE (592.581) e a da DVA (592.582) diferem em R$ 1 mil de arredondamento; os dois EBITDA seguem cada um a sua D&A."""
+    """014869 em 31/03/2026 (rodada 3): a D&A da DRE (592.581) e a da DVA (592.582) diferem em R$ 1 mil porque leem versões diferentes do 1T25; os dois EBITDA seguem cada um a sua D&A."""
     module = _module()
     c = pl.DataFrame({"ebitda_approx_ttm": [2_232_385.0, 100.0], "ebitda_ttm": [2_232_384.0, 100.0], "dda_dva_ttm": [592_582.0, 10.0], "dda_income_ttm": [592_581.0, None]})
     assert module.gap(*module.ebitda_pair(c))[1] < module.TOLERANCE

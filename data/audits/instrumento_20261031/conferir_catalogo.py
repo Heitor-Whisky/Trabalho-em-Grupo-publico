@@ -2,8 +2,9 @@
 
 Executar da raiz: python data/audits/instrumento_20261031/conferir_catalogo.py
 1. EBITDA aproximado (EBIT mais a D&A da DVA): igual a ebitda_ttm (EBIT mais a D&A da DRE) mais a diferença entre as duas D&A, onde os dois existem, nas cinco datas (ebitda_pair); e, em todas as linhas
-   do painel, as linhas em que os dois EBITDA diferem são contadas à parte, e a diferença tem de ser a das duas D&A. As duas D&A podem vir de rotas diferentes e diferir em R$ 1 mil de arredondamento
-   (014869 em 31/03/2026, rodada 3 de 01/12/2026): comparar os dois EBITDA sem essa diferença acusaria o arredondamento, não um erro de soma;
+   do painel, as linhas em que os dois EBITDA diferem são contadas à parte, e a diferença tem de ser a das duas D&A. As duas D&A podem ler versões diferentes de um mesmo trimestre e diferir:
+   na 014869 em 31/03/2026 (rodada 3 de 01/12/2026), o ITR do 1T26 mudou em R$ 1 mil o comparativo do 1T25 da DVA (182.783 para 182.782), e cada D&A usa uma versão. Comparar os dois EBITDA
+   sem essa diferença acusaria a versão, não um erro de soma;
 2. DuPont: net_margin_ttm × asset_turnover_ttm × equity_multiplier = roe_total_ttm; e os seis fatores, carga tributária, efeito das descontinuadas, carga financeira, ebit_margin_ttm, giro e
    multiplicador, também dão roe_total_ttm; a carga tributária é 1 − effective_tax_rate;
 3. dívida: net_debt_identified = dívida financeira − caixa elegível, então net_debt_assets + eligible_cash/ativo = debt_assets;

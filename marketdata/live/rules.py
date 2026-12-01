@@ -165,9 +165,10 @@ def differs(column: str, schema) -> pl.Expr:
 
 
 def attach_columns(changes: pl.DataFrame, rules: list, old: pl.DataFrame, new: pl.DataFrame, key: list) -> pl.DataFrame:
-    """The lock's changes (coluna, company_id, linhas) with ``regra``: the first rule that names the column (or the column its companion describes) as a direct one, or as a
-    derived one where every changed row of the column in that company has a source column that changed at the same date or the rule's ``meses`` before it. ``old`` and
-    ``new`` are the previous panel and this one, reference_date as text."""
+    """The lock's changes (coluna, company_id, linhas) with ``regra``: the first rule that names the column (or the column its companion describes) as a direct one; a column
+    that rules name as derived is split row by row: each changed row goes to the first rule with a source column that changed in the same company at the same date or the
+    rule's ``meses`` before it, and the rows no rule explains stay with a null ``regra``. A margin can move by the EBITDA on one date and by the revenue on another, so no
+    single rule has to explain every row of the company. ``old`` and ``new`` are the previous panel and this one, reference_date as text."""
     out = attach(changes, "coluna", rules, "colunas")
     both = old.join(new.select([c for c in new.columns if c in old.columns]), on=key, suffix="@novo")
     moved = {}
@@ -177,17 +178,24 @@ def attach_columns(changes: pl.DataFrame, rules: list, old: pl.DataFrame, new: p
             moved[column] = both.filter(differs(column, old.schema)).select(key) if column in old.columns and column in new.columns else both.clear().select(key)
         return moved[column]
 
-    for rule in rules:
-        for name in changes["coluna"].unique().to_list():
-            spec = derived_spec(base_name(name), rule, "colunas")
-            if spec is None:
-                continue
-            rows = changed_rows(name)
+    derived = {name: [(r["id"], spec) for r in rules if (spec := derived_spec(base_name(name), r, "colunas"))] for name in changes["coluna"].unique().to_list()}
+    derived = {name: specs for name, specs in derived.items() if specs}
+    if not derived:
+        return out
+    split = []
+    for name, specs in derived.items():
+        rows = changed_rows(name).with_columns(pl.col("reference_date").alias("_data"), pl.lit(None, pl.String).alias("regra"))
+        for rule_id, spec in specs:
             sources = pl.concat([changed_rows(s).with_columns(_shift(-m)) for s in spec["fontes"] for m in spec.get("meses", [0])]).select("company_id", "_data").unique()
-            loose = rows.with_columns(pl.col("reference_date").alias("_data")).join(sources, on=["company_id", "_data"], how="anti")["company_id"].unique()
-            hit = pl.col("regra").is_null() & (pl.col("coluna") == name) & ~pl.col("company_id").is_in(loose.implode())
-            out = out.with_columns(pl.when(hit).then(pl.lit(rule["id"])).otherwise(pl.col("regra")).alias("regra"))
-    return out
+            hit = rows.join(sources.with_columns(pl.lit(True).alias("_hit")), on=["company_id", "_data"], how="left")["_hit"].fill_null(False)
+            rows = rows.with_columns(pl.when(pl.col("regra").is_null() & hit).then(pl.lit(rule_id)).otherwise(pl.col("regra")).alias("regra"))
+        split.append(rows.group_by("company_id", "regra").agg(pl.len().cast(pl.UInt32).alias("linhas")).with_columns(pl.lit(name).alias("coluna")))
+    split = pl.concat(split)
+    kept = out.filter(~pl.col("coluna").is_in(list(derived)) | pl.col("regra").is_not_null())
+    parts = out.filter(pl.col("coluna").is_in(list(derived)) & pl.col("regra").is_null()).drop("regra", "linhas").join(split, on=["coluna", "company_id"], how="left")
+    # a change the lock counted that the row comparison did not find stays unexplained
+    parts = parts.with_columns(pl.col("linhas").fill_null(0))
+    return pl.concat([kept, parts.select(kept.columns)]).sort("coluna", "company_id")
 
 
 def summary_changes(old: pl.DataFrame, new: pl.DataFrame, rules: list, key: list) -> pl.DataFrame:

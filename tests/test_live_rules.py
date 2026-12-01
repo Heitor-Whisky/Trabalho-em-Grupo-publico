@@ -157,10 +157,13 @@ def test_a_derived_column_needs_a_changed_source_column_in_the_same_row_and_a_co
     changes = pl.DataFrame({"coluna": ["ebitda_margin", "revenue_ttm", "revenue_ttm", "revenue_ttm_yoy_panel", "ebitda_margin", "revenue_ttm__gap_cause", "net_margin_ttm__gap"],
                             "company_id": ["A", "A", "B", "B", "C", "C", "C"], "linhas": [1] * 7}, schema_overrides={"linhas": pl.UInt32})
     out = rules.attach_columns(changes, loaded, old, new, key)
-    assert out["regra"].to_list() == ["ebitda_dfc", "ebitda_dfc", "ebitda_dfc", "ebitda_dfc", None, "ebitda_dfc", None]
+    assert dict(zip(zip(out["coluna"], out["company_id"]), out["regra"])) == {
+        ("ebitda_margin", "A"): "ebitda_dfc", ("revenue_ttm", "A"): "ebitda_dfc", ("revenue_ttm", "B"): "ebitda_dfc", ("revenue_ttm_yoy_panel", "B"): "ebitda_dfc",
+        ("ebitda_margin", "C"): None, ("revenue_ttm__gap_cause", "C"): "ebitda_dfc", ("net_margin_ttm__gap", "C"): None}
     # a margin row of A that moves on a date where the revenue did not: the whole column of A is uncovered
     later = new.with_columns(pl.Series("ebitda_margin", [0.05, 0.3, 0.1, 0.1, 0.2]))
-    assert rules.attach_columns(changes, loaded, old, later, key)["regra"][0] is None
+    margin = rules.attach_columns(changes, loaded, old, later, key).filter((pl.col("coluna") == "ebitda_margin") & (pl.col("company_id") == "A"))
+    assert margin.filter(pl.col("regra").is_null())["linhas"].to_list() == [1]
 
 
 def test_a_summary_row_follows_the_rules_only_when_every_variable_that_entered_or_left_is_covered(tmp_path):
@@ -232,3 +235,19 @@ def test_the_release_lineage_cites_a_document_number_by_its_full_key(tmp_path):
     pl.DataFrame({"document_id": [40000], "document_key": ["BR_A|ITR|2014-03-31|1|40000"]}).write_parquet(tmp_path / "docs.parquet")
     with pytest.raises(release.PublishError, match="35486"):
         release._slim_lineage(tmp_path / "long.parquet", tmp_path / "slim.parquet", tmp_path / "docs.parquet")
+
+
+def test_each_changed_row_of_a_derived_column_goes_to_the_rule_whose_source_moved_and_a_row_without_one_stops(tmp_path):
+    ebitda = rules.load([_rule(tmp_path, "e.json", id="ebitda", colunas=["ebitda_ttm"], colunas_derivadas={"ebitda_margin": {"fontes": ["ebitda_ttm"]}})], tmp_path)
+    revenue = rules.load([_rule(tmp_path, "r.json", id="receita", colunas=["revenue_ttm"], colunas_derivadas={"ebitda_margin": {"fontes": ["revenue_ttm"]}})], tmp_path)
+    key = ["company_id", "reference_date"]
+    old = pl.DataFrame({"company_id": ["A"] * 3, "reference_date": ["2011-12-31", "2013-06-30", "2014-06-30"], "ebitda_ttm": [1483.0, 660.0, 700.0],
+                        "revenue_ttm": [4633.0, 6302.0, 7000.0], "ebitda_margin": [0.3201, 0.1047, 0.1]})
+    # 001686: the 2011 margin moves by the EBITDA, the 2013 one by the revenue; the 2014 one moves with no source
+    new = old.with_columns(pl.Series("ebitda_ttm", [None, 660.0, 700.0]), pl.Series("revenue_ttm", [4633.0, 10300.0, 7000.0]), pl.Series("ebitda_margin", [None, 0.0641, 0.2]))
+    changes = pl.DataFrame({"coluna": ["ebitda_margin", "ebitda_ttm", "revenue_ttm"], "company_id": ["A"] * 3, "linhas": [3, 1, 1]}, schema_overrides={"linhas": pl.UInt32})
+    out = rules.attach_columns(changes, ebitda + revenue, old, new, key).filter(pl.col("coluna") == "ebitda_margin")
+    assert sorted(zip(out["regra"].to_list(), out["linhas"].to_list()), key=str) == sorted([("ebitda", 1), ("receita", 1), (None, 1)], key=str)
+    fixed = new.with_columns(pl.Series("ebitda_margin", [None, 0.0641, 0.1]))
+    out = rules.attach_columns(changes.with_columns(pl.Series("linhas", [2, 1, 1], pl.UInt32)), ebitda + revenue, old, fixed, key).filter(pl.col("coluna") == "ebitda_margin")
+    assert out["regra"].null_count() == 0 and out["linhas"].sum() == 2
