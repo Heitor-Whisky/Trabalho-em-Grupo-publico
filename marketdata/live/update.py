@@ -581,32 +581,43 @@ def no_rewrite(label: str, after: str, root: Optional[Path] = None) -> dict:
     return report
 
 
+TRACKED = ("value", "result_available_from", "accepted_series_source_scopes")  # what a summary column of the panel reads from a cell (panel_delivery)
+
+
 def _changed_cells(old: pl.DataFrame, new: pl.DataFrame, variables: list) -> pl.DataFrame:
-    """Cells of ``variables`` whose value differs between two lineages, a value gained or lost included: the sources of the rules' derived variables."""
+    """Cells of ``variables`` that differ between two lineages, a value gained or lost included, with ``mudou_valor``: the value changed (a derived variable's source), or only
+    its availability or source scopes did (what the summary columns read)."""
     key = ["company_id", "reference_date", "variable"]
-    pick = lambda frame: frame.filter(pl.col("variable").is_in(variables)).select(*key, "value")
+    fields = [c for c in TRACKED if c in old.columns and c in new.columns]
+    pick = lambda frame: frame.filter(pl.col("variable").is_in(variables)).select(*key, *fields)
     joined = pick(old).join(pick(new), on=key, how="full", suffix="@novo", coalesce=True, nulls_equal=True)
-    return joined.filter(~pl.col("value").eq_missing(pl.col("value@novo"))).select(key)
+    differs = {c: ~pl.col(c).cast(pl.String if c != "accepted_series_source_scopes" else pl.List(pl.String)).eq_missing(
+        pl.col(f"{c}@novo").cast(pl.String if c != "accepted_series_source_scopes" else pl.List(pl.String))) for c in fields}
+    return joined.filter(pl.any_horizontal(*differs.values())).select(*key, differs["value"].alias("mudou_valor"))
 
 
 def _withdrawn_cells(wrong: pl.DataFrame, withdrawn: list) -> pl.Series:
-    """Rewritten cells that read a version left out (versions.FILE) before, or its restatement now: the left-out version's own change, one rule for every company."""
+    """Rewritten cells that read a version left out (versions.FILE) before, or read its restatement now and not before: the left-out version's own change, one rule for every company."""
     gone = {e["document_key"] for e in withdrawn} | {str(e["document_id"]) for e in withdrawn}
     replacing = {e["substituta"] for e in withdrawn} | {e["substituta"].rsplit("|", 1)[-1] for e in withdrawn}
     cites = lambda column, ids: pl.col(column).fill_null(pl.lit([], dtype=pl.List(pl.String))).list.eval(pl.element().is_in(sorted(ids))).list.any()
-    return wrong.select(cites("component_documents", gone) | cites("component_documents@novo", replacing)).to_series()
+    # the cell read the left-out version, or reads its restatement now and did not before: a cell that read the restatement on both sides changed for another reason
+    return wrong.select(cites("component_documents", gone) | (cites("component_documents@novo", replacing) & ~cites("component_documents", replacing))).to_series()
 
 
 def rewrite_gate(old_path: Path, old_documents: str, new_path: Path, rules: Optional[list] = None, allowed_out: Optional[Path] = None, withdrawn: Optional[list] = None,
                  sources_out: Optional[Path] = None) -> dict:
     """Gate pit_no_rewrite on the first-reported cells of two lineages, by batches of companies: the earlier one with the documents it knew, and the new one. A run folder or a release works
     as the earlier side, since a release keeps its lineage and documents. With ``rules`` (marketdata.live.rules), a rewritten cell a rule covers (rules.attach_cells: a direct variable, or a
-    derived one whose source changed) is counted under that rule and written to ``allowed_out``; only the others fail the gate. ``sources_out`` gets the changed cells of the rules' sources,
-    for the gap lock. ``withdrawn`` (versions.load): a rewritten cell that read a left-out version before, or reads its restatement now, is counted apart (VERSIONS_OUT), before the rules."""
+    derived one whose source changed) is counted under that rule and written to ``allowed_out``; only the others fail the gate. ``sources_out`` gets the changed cells of every variable a
+    rule names or reads (_changed_cells), for the gap lock and the summary columns. ``withdrawn`` (versions.load): a rewritten cell that read a left-out version before, or reads its restatement now, is counted apart (VERSIONS_OUT), before the rules."""
     from marketdata.live import rules as rule_files
 
-    columns = ["company_id", "reference_date", "variable", "value", "result_available_from"] + (["component_documents"] if withdrawn else [])
-    sources = sorted({s for r in rules or [] for spec in r.get("derivadas", {}).values() for s in spec["fontes"]})
+    both_schemas = set(pl.read_parquet_schema(old_path)) & set(pl.read_parquet_schema(new_path))
+    columns = ["company_id", "reference_date", "variable", "value", "result_available_from"] + (["component_documents"] if withdrawn else []) + \
+        (["accepted_series_source_scopes"] if rules and "accepted_series_source_scopes" in both_schemas else [])
+    sources = {s for r in rules or [] for spec in r.get("derivadas", {}).values() for s in spec["fontes"]}
+    named = lambda names: sorted(sources | {n for n in names if rule_files.rule_of(n, rules, "variaveis") or any(rule_files.derived_spec(n, r, "variaveis") for r in rules)})
     last_known = pl.read_parquet(old_documents, columns=["filing_date"])["filing_date"].cast(pl.String).str.slice(0, 10).max()
     companies = pl.scan_parquet(old_path).select("company_id").unique().collect()["company_id"].sort().to_list()
     checked, changed, examples, by_rule, allowed, moved, out = 0, 0, [], {}, [], [], 0
@@ -622,8 +633,9 @@ def rewrite_gate(old_path: Path, old_documents: str, new_path: Path, rules: Opti
                 allowed.append(wrong.filter(mask).select("company_id", "reference_date", "variable", "value", "value@novo").with_columns(pl.lit(VERSIONS_OUT).alias("regra")))
             wrong = wrong.filter(~mask)
         if rules:
-            changed_sources = _changed_cells(old, new, sources)
-            moved.append(changed_sources)
+            tracked = _changed_cells(old, new, named(set(old["variable"].unique().to_list()) | set(new["variable"].unique().to_list())))
+            moved.append(tracked)
+            changed_sources = tracked.filter("mudou_valor")
         if rules and wrong.height:
             wrong = rule_files.attach_cells(wrong, rules, changed_sources)
             covered = wrong.filter(pl.col("regra").is_not_null())
@@ -640,7 +652,7 @@ def rewrite_gate(old_path: Path, old_documents: str, new_path: Path, rules: Opti
     if rules:
         report["reescritas_por_regra"] = dict(sorted(by_rule.items()))
         if sources_out is not None:
-            (pl.concat(moved) if moved else pl.DataFrame(schema={"company_id": pl.String, "reference_date": pl.String, "variable": pl.String})).write_parquet(sources_out)
+            (pl.concat(moved) if moved else pl.DataFrame(schema={"company_id": pl.String, "reference_date": pl.String, "variable": pl.String, "mudou_valor": pl.Boolean})).write_parquet(sources_out)
     if (rules or withdrawn) and allowed_out is not None:
         frame = pl.concat(allowed) if allowed else pl.DataFrame(schema={"company_id": pl.String, "reference_date": pl.String, "variable": pl.String, "value": pl.Float64,
                                                                          "value@novo": pl.Float64, "regra": pl.String})

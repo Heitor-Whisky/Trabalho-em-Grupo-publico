@@ -166,16 +166,25 @@ def test_a_derived_column_needs_a_changed_source_column_in_the_same_row_and_a_co
     assert margin.filter(pl.col("regra").is_null())["linhas"].to_list() == [1]
 
 
-def test_a_summary_row_follows_the_rules_only_when_every_variable_that_entered_or_left_is_covered(tmp_path):
-    loaded = rules.load([_rule(tmp_path)], tmp_path)
+def test_a_summary_row_follows_the_rules_only_when_every_variable_that_entered_or_left_is_covered_in_its_cell(tmp_path):
+    loaded = rules.load([_rule(tmp_path, variaveis=["ebitda*"], derivadas={"ebitda_margin": {"fontes": ["ebitda_ttm"]}})], tmp_path)
     key = ["company_id", "reference_date"]
-    old = pl.DataFrame({"company_id": ["A", "B", "C"], "reference_date": ["2025-06-30"] * 3, "core_internal_gap_variables": [["revenue_ttm"], ["roe"], None],
-                        "core_internal_gap_count": [1, 1, 0]})
-    new = old.with_columns(pl.Series("core_internal_gap_variables", [["ebitda_ttm", "revenue_ttm"], ["roe", "roa"], ["ebitda_ttm"]]), pl.Series("core_internal_gap_count", [2, 2, 1]))
-    out = rules.summary_changes(old, new, loaded, key)
-    assert dict(zip(zip(out["coluna"], out["company_id"]), out["regra"])) == {
-        ("core_internal_gap_count", "A"): "resumo", ("core_internal_gap_count", "B"): None, ("core_internal_gap_count", "C"): "resumo",
-        ("core_internal_gap_variables", "A"): "resumo", ("core_internal_gap_variables", "B"): None, ("core_internal_gap_variables", "C"): "resumo"}
+    day = "2025-06-30"
+    old = pl.DataFrame({"company_id": ["A", "B", "C", "D", "E", "F"], "reference_date": [day] * 6,
+                        "core_internal_gap_variables": [["revenue_ttm"], ["roe"], None, ["revenue_ttm"], ["revenue_ttm"], None], "core_internal_gap_count": [1, 1, 0, 1, 1, 0],
+                        "variables_known_later": [[], [], [], [], ["ebitda_ttm"], ["ebitda_margin"]], "last_component_available_from": [None, None, None, None, "2025-08-01", "2025-08-01"]})
+    new = old.with_columns(
+        # A: ebitda_ttm enters and its cell changed; B: roa enters (no rule); C: ebitda_ttm enters with no changed cell; D: one covered and one uncovered enter together
+        pl.Series("core_internal_gap_variables", [["ebitda_ttm", "revenue_ttm"], ["roa", "roe"], ["ebitda_ttm"], ["ebitda_ttm", "revenue_ttm", "roa"], ["revenue_ttm"], None]),
+        pl.Series("core_internal_gap_count", [2, 2, 1, 3, 1, 0]),
+        # E: the list keeps ebitda_ttm, whose cell changed; F: the list keeps the derived ebitda_margin, whose source did not change
+        pl.Series("last_component_available_from", [None, None, None, None, "2025-09-01", "2025-09-01"]))
+    cells = pl.DataFrame({"company_id": ["A", "D", "E"], "reference_date": [day] * 3, "variable": ["ebitda_ttm"] * 3, "mudou_valor": [True, True, False]})
+    out = rules.summary_changes(old, new, loaded, key, cells)
+    got = dict(zip(zip(out["coluna"], out["company_id"]), out["regra"]))
+    assert got == {("core_internal_gap_count", c): r for c, r in {"A": "resumo", "B": None, "C": None, "D": None}.items()} | {
+        ("core_internal_gap_variables", c): r for c, r in {"A": "resumo", "B": None, "C": None, "D": None}.items()} | {
+        ("last_component_available_from", "E"): "resumo", ("last_component_available_from", "F"): None}
 
 
 @pytest.mark.parametrize("changes", [{"derivadas": {"x": ["revenue_ttm"]}}, {"derivadas": {"x": {"fontes": []}}}, {"derivadas": {"x": {"fontes": ["a"], "meses": [-3]}}},
@@ -201,17 +210,37 @@ def test_the_rewrite_gate_holds_a_derived_variable_to_its_source_and_counts_a_le
     # B's margin changed with no source changed: no rule explains it
     assert gate["reescritas"] == 1 and gate["exemplos"][0][0] == "B" and gate["reescritas_por_regra"] == {"ebitda_dfc": 2} and gate["reescritas_versoes_fora"] == 1
     assert pl.read_parquet(tmp_path / "allowed.parquet").filter(pl.col("company_id") == "S")["regra"].to_list() == [update.VERSIONS_OUT]
-    assert pl.read_parquet(tmp_path / "fontes.parquet").rows() == [("A", "2026-03-31", "revenue_ttm")]
+    assert sorted(pl.read_parquet(tmp_path / "fontes.parquet").rows()) == [("A", "2026-03-31", "ebitda_margin", True), ("A", "2026-03-31", "revenue_ttm", True),
+                                                                            ("B", "2026-03-31", "ebitda_margin", True)]
+
+
+@pytest.mark.parametrize("before, after, counted_apart", [
+    (["BR_S|DFP|2025-12-31|1|50"], ["BR_S|DFP|2025-12-31|1|50"], True),  # read the left-out version
+    (["BR_S|ITR|2025-09-30|1|40"], ["BR_S|DFP|2025-12-31|2|51"], True),  # reads the restatement now, not before
+    (["BR_S|DFP|2025-12-31|2|51"], ["BR_S|DFP|2025-12-31|2|51"], False),  # read the restatement on both sides: another cause
+    (["BR_T|DFP|2025-12-31|1|60"], ["BR_T|DFP|2025-12-31|1|60"], False),  # another company
+])
+def test_only_a_cell_that_moved_from_the_left_out_version_to_its_restatement_is_counted_apart(tmp_path, before, after, counted_apart):
+    row = {"company_id": ["S"], "reference_date": ["2026-03-31"], "variable": ["ebitda_ttm"], "result_available_from": [None]}
+    pl.DataFrame({**row, "value": [1.0], "component_documents": [before]}, schema_overrides={"result_available_from": pl.String}).write_parquet(tmp_path / "old.parquet")
+    pl.DataFrame({**row, "value": [2.0], "component_documents": [after]}, schema_overrides={"result_available_from": pl.String}).write_parquet(tmp_path / "new.parquet")
+    pl.DataFrame({"filing_date": ["2026-08-10"]}).write_parquet(tmp_path / "docs.parquet")
+    withdrawn = [{"document_id": "50", "document_key": "BR_S|DFP|2025-12-31|1|50", "substituta": "BR_S|DFP|2025-12-31|2|51"}]
+    # ebitda_ttm is also a variable of the rule: the left-out version comes first
+    gate = update.rewrite_gate(tmp_path / "old.parquet", str(tmp_path / "docs.parquet"), tmp_path / "new.parquet", rules=rules.load([_rule(tmp_path)], tmp_path), withdrawn=withdrawn)
+    assert gate["reescritas_versoes_fora"] == int(counted_apart) and gate["reescritas_por_regra"] == ({} if counted_apart else {"ebitda_dfc": 1})
+    alone = update.rewrite_gate(tmp_path / "old.parquet", str(tmp_path / "docs.parquet"), tmp_path / "new.parquet", withdrawn=withdrawn)
+    assert alone["ok"] == counted_apart
 
 
 def test_a_publication_tells_a_new_document_from_a_new_reading_of_the_same_documents(tmp_path):
     from marketdata.live import incremental
 
-    def signatures(folder, accounts, documents):
+    def signatures(folder, accounts, documents, controls="x"):
         folder.mkdir()
         pl.DataFrame(documents).write_parquet(folder / "docs.parquet")
         pl.DataFrame(accounts).write_parquet(folder / "contas.parquet")
-        pl.DataFrame({"company_id": ["A"], "conta": ["x"]}).write_parquet(folder / "controles.parquet")
+        pl.DataFrame({"company_id": ["A"], "conta": [controls]}).write_parquet(folder / "controles.parquet")
         return incremental.company_signatures({"documentos_pit": folder / "docs.parquet", "pit_current": folder / "contas.parquet", "controles": folder / "controles.parquet"})
 
     documents = {"company_id": ["A", "B"], "document_id": ["1", "2"]}
@@ -222,6 +251,9 @@ def test_a_publication_tells_a_new_document_from_a_new_reading_of_the_same_docum
     # a new document of B and a new company C
     later = signatures(tmp_path / "c", {"company_id": ["A", "B", "C"], "conta": ["3.01", "3.01", "3.01"]}, {"company_id": ["A", "B", "B", "C"], "document_id": ["1", "2", "3", "4"]})
     assert release.input_changes(before, later) == (["B", "C"], [])
+    # only the account controls of A changed: a new input of A, as a document would be
+    controls = signatures(tmp_path / "d", {"company_id": ["A", "B"], "conta": ["3.01", "3.01"]}, documents, controls="y")
+    assert release.input_changes(before, controls) == (["A"], [])
 
 
 def test_the_release_lineage_cites_a_document_number_by_its_full_key(tmp_path):

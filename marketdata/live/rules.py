@@ -21,7 +21,8 @@ names what the rule may change, and the release accepts a change outside the com
 
 The companion columns of a variable (``X__gap``, ``X__gap_cause``, ``X__gap_operand``, ``X__route_class``, panel_delivery._derived_columns) follow the rule that covers ``X``.
 The summary columns (SUMMARY) list variables of a row, and several rules can change one: a row's change is covered when every variable that entered or left the list is
-covered by a rule, and the columns computed from that list (core_internal_gap_count from core_internal_gap_variables, for example) follow it (summary_changes).
+covered by a rule in that cell (its own cell changed, or, for a derived one, a source of it), and the columns computed from that list (core_internal_gap_count from
+core_internal_gap_variables, for example) follow it (summary_changes).
 
 Every change outside the companies with a new input must match a rule, or the release stops listing every one that did not; the receipt counts, per rule, the rewritten cells, the changed
 columns and the gaps it explains. The same rule must cover every company: a rule file names no company.
@@ -198,28 +199,47 @@ def attach_columns(changes: pl.DataFrame, rules: list, old: pl.DataFrame, new: p
     return pl.concat([kept, parts.select(kept.columns)]).sort("coluna", "company_id")
 
 
-def summary_changes(old: pl.DataFrame, new: pl.DataFrame, rules: list, key: list) -> pl.DataFrame:
-    """(coluna, company_id, regra, linhas) for the summary columns: per company and column, ``regra`` is SUMMARY_RULE when every changed row is covered, else null. A list
-    column's row is covered when every variable that entered or left it is named by a rule, direct or derived (whose cells the rewrite gate and the gap lock hold to their
-    sources); a column computed from a list is covered on a row where that list changed and was covered."""
+def summary_changes(old: pl.DataFrame, new: pl.DataFrame, rules: list, key: list, cells: pl.DataFrame) -> pl.DataFrame:
+    """(coluna, company_id, regra, linhas) for the summary columns: per company and column, ``regra`` is SUMMARY_RULE when every changed row is covered, else null. ``cells``
+    (company_id, reference_date, variable, mudou_valor) are the lineage cells that changed (update.rewrite_gate's sources_out). A variable of a row is covered when its cell
+    changed and a rule names it as a direct one, or when a rule names it as derived and a source of it changed (attach_cells). A list column's row is covered when every
+    variable that entered or left it is; a column computed from the list (SUMMARY) is covered on a row where the list changed and was covered, or, on a row where the list
+    did not change (a later availability date of a variable already in it), when some variable of the list is covered."""
     names = [c for c in SUMMARY if c in old.columns]
     wanted = [c for n in names for c in (n, *SUMMARY[n])]
     both = old.select(*key, *[c for c in wanted if c in old.columns]).join(new.select(*key, *[c for c in wanted if c in new.columns]), on=key, suffix="@novo")
-    covered = lambda n: any(rule_of(n, rules, "variaveis") or derived_spec(n, r, "variaveis") for r in rules)
+    cells = cells.with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10))
+    empty = pl.lit([], dtype=pl.List(pl.String))
+
+    def covered(frame, column):
+        """Per row of ``frame``, whether every name in ``column`` is covered (an empty list is not)."""
+        exploded = frame.select(*key, pl.col(column).alias("variable")).explode("variable").drop_nulls("variable").unique()
+        if not exploded.height:
+            return frame.select(*key).with_columns(pl.lit(False).alias("_ok"))
+        found = cells.join(exploded, on=["company_id", "reference_date", "variable"], how="semi").select("company_id", "reference_date", "variable").with_columns(pl.lit(True).alias("_mudou"))
+        marked = attach_cells(exploded.join(found, on=["company_id", "reference_date", "variable"], how="left").with_columns(pl.col("_mudou").fill_null(False)),
+                              rules, cells.filter("mudou_valor"))
+        derived = lambda n: any(derived_spec(n, r, "variaveis") for r in rules)
+        names_derived = [n for n in marked["variable"].unique().to_list() if derived(n)]
+        marked = marked.with_columns((pl.col("regra").is_not_null() & (pl.col("_mudou") | pl.col("variable").is_in(names_derived))).alias("_ok"))
+        return frame.select(*key).join(marked.group_by(key).agg(pl.col("_ok").all()), on=key, how="left").with_columns(pl.col("_ok").fill_null(False))
+
     rows = []
     for name in names:
-        empty = pl.lit([], dtype=pl.List(pl.String))
         a, b = pl.col(name).cast(pl.List(pl.String)).fill_null(empty), pl.col(f"{name}@novo").cast(pl.List(pl.String)).fill_null(empty)
         moved = both.with_columns(pl.concat_list(a.list.set_difference(b), b.list.set_difference(a)).alias("_saiu_entrou")).filter(pl.col("_saiu_entrou").list.len() > 0)
-        found = sorted(set(moved["_saiu_entrou"].explode().drop_nulls().to_list()))
-        ok = moved.with_columns(pl.col("_saiu_entrou").list.eval(pl.element().is_in([n for n in found if covered(n)])).list.all().alias("_ok"))
+        ok = covered(moved, "_saiu_entrou")
+        still = both.join(moved.select(key), on=key, how="anti").with_columns(b.alias("_lista"))
+        kept = covered(still.filter(pl.col("_lista").list.len() > 0), "_lista").with_columns(pl.col("_ok").alias("_ok_lista")).drop("_ok")
         for column in (name, *[c for c in SUMMARY[name] if c in old.columns and f"{c}@novo" in both.columns]):
             if column == name:
-                diff = ok
+                diff = ok.select(*key, "_ok").join(moved.select(key), on=key)
             else:
                 x, y = pl.col(column), pl.col(f"{column}@novo")
-                diff = both.filter(x.cast(pl.String).ne_missing(y.cast(pl.String))).join(ok.select(*key, "_ok"), on=key, how="left").with_columns(pl.col("_ok").fill_null(False))
-            rows.append(diff.group_by("company_id").agg(pl.len().cast(pl.UInt32).alias("linhas"), pl.col("_ok").all().alias("_ok")).with_columns(pl.lit(column).alias("coluna")))
+                diff = (both.filter(x.cast(pl.String).ne_missing(y.cast(pl.String))).select(key).join(ok.select(*key, "_ok"), on=key, how="left")
+                        .join(kept, on=key, how="left").with_columns(pl.coalesce("_ok", "_ok_lista", pl.lit(False)).alias("_ok")))
+            rows.append(diff.join(both.select(key), on=key).group_by("company_id").agg(pl.len().cast(pl.UInt32).alias("linhas"), pl.col("_ok").all().alias("_ok"))
+                        .with_columns(pl.lit(column).alias("coluna")))
     if not rows:
         return pl.DataFrame(schema={"coluna": pl.String, "company_id": pl.String, "regra": pl.String, "linhas": pl.UInt32})
     return (pl.concat(rows).with_columns(pl.when(pl.col("_ok")).then(pl.lit(SUMMARY_RULE)).alias("regra"))

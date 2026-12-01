@@ -301,7 +301,7 @@ def build(label: str, after: str = "latest", root: Optional[Path] = None, rules:
     if rules:
         panels = [pl.read_parquet(path).with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10))
                   for path in (previous["entrega"] / "painel_fundamentos.parquet", staging / "painel_fundamentos.parquet")]
-        summary = rule_files.summary_changes(*panels, rules, KEY).select("coluna", "company_id", pl.col("regra").alias("_resumo"))
+        summary = rule_files.summary_changes(*panels, rules, KEY, changed_cells(work / "fontes_mudadas.parquet")).select("coluna", "company_id", pl.col("regra").alias("_resumo"))
         changes = (rule_files.attach_columns(changes, rules, *panels, KEY).join(summary, on=["coluna", "company_id"], how="left")
                    .with_columns(pl.coalesce("regra", "_resumo").alias("regra")).drop("_resumo"))
         del panels
@@ -358,7 +358,7 @@ def rule_check(rules: list, changes: pl.DataFrame, gaps: Path, changed: list, by
     explained = sorted(set(changed) | set(pl.read_parquet(universe).filter(pl.col(NEW_FLAG))["company_id"].to_list()))
     columns = changes.filter(~pl.col("company_id").is_in(explained) & ~pl.col("company_id").is_in(list(by_cutoff)))
     cells = pl.read_parquet(gaps / "celulas.parquet")
-    moved = pl.read_parquet(sources) if sources is not None and Path(sources).exists() else pl.DataFrame(schema={"company_id": pl.String, "reference_date": pl.String, "variable": pl.String})
+    moved = changed_cells(sources).filter("mudou_valor")
     gate = rule_files.attach_cells(classify_gate(pl.read_parquet(gaps / "trava.parquet"), explained, cells), rules, moved)
     # a rule may lose or gain values; an unmapped cause or a changed key universe is a defect whatever the rule
     gate = gate.with_columns(pl.when(pl.col("failure").is_in(rule_files.GAP_FAILURES)).then(pl.col("regra")).alias("regra"))
@@ -368,6 +368,13 @@ def rule_check(rules: list, changes: pl.DataFrame, gaps: Path, changed: list, by
     if any(problems.values()):
         raise PublishError(f"mudança fora das regras {[r['id'] for r in rules]}: {json.dumps(problems, ensure_ascii=False, default=str)[:3000]}")
     return rule_files.receipt(rules, rewrites, columns, unexplained)
+
+
+def changed_cells(path: Optional[Path]) -> pl.DataFrame:
+    """The lineage cells update.rewrite_gate found changed (sources_out), or none."""
+    if path is not None and Path(path).exists():
+        return pl.read_parquet(path)
+    return pl.DataFrame(schema={"company_id": pl.String, "reference_date": pl.String, "variable": pl.String, "mudou_valor": pl.Boolean})
 
 
 def summary_receipt(changes: pl.DataFrame, changed: list, by_cutoff: dict) -> dict:
