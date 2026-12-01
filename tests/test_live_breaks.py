@@ -90,8 +90,8 @@ def _guarded_run(tmp_path, label, contracts, version="v"):
     return run
 
 
-def test_an_incremental_run_runs_again_only_the_companies_whose_guard_changed(tmp_path, monkeypatch):
-    # 30/11/2026: the guard names its companies, so a new exception reruns those and reuses the rest; other variables or contracts still need a full run
+def test_an_incremental_run_refuses_any_change_in_the_guard(tmp_path, monkeypatch):
+    # rodada 2b (01/12/2026): the guard and its version go into ttm_policy_sha256 on every row, so a reused company would keep the earlier hash
     import pytest
 
     from marketdata.live import update
@@ -99,21 +99,14 @@ def test_an_incremental_run_runs_again_only_the_companies_whose_guard_changed(tm
     monkeypatch.setattr(update, "ENGINE_ROOT", tmp_path)
     brk = {"quarter": "revenue_quarter", "company_id": "A", "consolidated": True, "reference_date": "2024-09-30"}
     keep = {"company_id": "B", "consolidated": True, "reference_date": "2024-03-31", "action": "keep_sum", "proof": "p.md"}
-    proven = {"company_id": "C", "consolidated": True, "reference_date": "2024-03-31", "action": "proven_value", "proof": "p.md", "value": "1"}
     pit = update.CONTRACTS[0]
-    earlier = _guarded_run(tmp_path, "a", {pit: {"breaks": [brk], "overrides": [keep, proven]}})  # before the restated copies
-    empty = proven | {"action": "empty"}
-    for k in ("value",):
-        empty.pop(k)
-    run = _guarded_run(tmp_path, "b", {pit: {"breaks": [brk], "overrides": [keep, proven]},
-                                       update._restated_name(pit): {"breaks": [brk], "overrides": [keep, empty]}})
-    assert update._guard_companies(run, earlier) == {"C"}
-    other_version = _guarded_run(tmp_path, "d", {pit: {"breaks": [brk], "overrides": [keep, proven]}}, version="w")
-    assert update._guard_companies(other_version, earlier) == {"A", "B", "C"}  # the version sits in each cell on the route
-    assert update._guard_companies(earlier, earlier) == set()
-    other = _guarded_run(tmp_path, "c", {update.CONTRACTS[1]: {"breaks": [brk]}})
-    with pytest.raises(RuntimeError, match="quebras da receita"):
-        update._guard_companies(other, earlier)
+    earlier = _guarded_run(tmp_path, "a", {pit: {"breaks": [brk], "overrides": [keep]}})  # before the restated copies: both views read it
+    same = _guarded_run(tmp_path, "b", {pit: {"breaks": [brk], "overrides": [keep]}, update._restated_name(pit): {"breaks": [brk], "overrides": [keep]}})
+    assert update._guard_companies(same, earlier) == set()
+    for label, contracts, version in [("c", {pit: {"breaks": [brk]}}, "v"), ("d", {pit: {"breaks": [brk], "overrides": [keep]}}, "w"),
+                                      ("e", {update.CONTRACTS[1]: {"breaks": [brk]}}, "v")]:
+        with pytest.raises(RuntimeError, match="quebras da receita"):
+            update._guard_companies(_guarded_run(tmp_path, label, contracts, version), earlier)
 
 
 def test_the_restated_copy_of_a_contract_shares_the_signature_of_the_contract():

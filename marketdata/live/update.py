@@ -423,17 +423,13 @@ def _guard_entries(run: Run) -> Optional[dict]:
 
 
 def _guard_companies(run: Run, earlier: Run) -> set:
-    """The companies whose revenue-break guard changed between two runs: they are run again. The guard only reaches the companies it names, so
-    a change in it is not shared; a run with the guard against one without it, or other contract files or variables, is (then only a full run is right)."""
+    """Refuses reuse when the revenue-break guard differs between two runs. The whole accepted_quarters block, guard and version included, is hashed
+    into ttm_policy_sha256 on every row of every company (analytical_contract._series_settings), so a reused company would keep the earlier hash and the
+    export refuses a file with two (rodada 2b, 01/12/2026). Rerunning only the companies the guard names is therefore not enough: only a full run is right."""
     now, before = _guard_entries(run), _guard_entries(earlier)
-    if now is None and before is None:
-        return set()
-    if now is None or before is None or set(now) != set(before) or any(now[n]["quarters"] != before[n]["quarters"] for n in now):
+    if now != before:
         raise RuntimeError("os contratos das quebras da receita (--quebras-receita) diferem entre as rodadas: rode sem --a-partir")
-    # the guard version (a hash of every break and exception) goes into each cell on the accumulated route (guard_version in hypotheses_json), so when it
-    # changes every company the guard names is run again: a reused one would keep the earlier version (review of 30/11/2026)
-    return {c for n in now for c in set(now[n]["companies"]) | set(before[n]["companies"])
-            if now[n]["version"] != before[n]["version"] or now[n]["companies"].get(c) != before[n]["companies"].get(c)}
+    return set()
 
 
 def plan_reuse(run: Run, earlier: Run) -> dict:
