@@ -1,7 +1,9 @@
 """Gabarito do catálogo de indicadores e dos múltiplos, por identidades que não dependem das fórmulas do catálogo.
 
 Executar da raiz: python data/audits/instrumento_20261031/conferir_catalogo.py
-1. EBITDA aproximado: igual a ebitda_ttm onde os dois existem, nas cinco datas; e, em todas as linhas do painel, a diferença entre os dois é a diferença entre a D&A da DVA e a da DRE, contada à parte;
+1. EBITDA aproximado (EBIT mais a D&A da DVA): igual a ebitda_ttm (EBIT mais a D&A da DRE) mais a diferença entre as duas D&A, onde os dois existem, nas cinco datas (ebitda_pair); e, em todas as linhas
+   do painel, as linhas em que os dois EBITDA diferem são contadas à parte, e a diferença tem de ser a das duas D&A. As duas D&A podem vir de rotas diferentes e diferir em R$ 1 mil de arredondamento
+   (014869 em 31/03/2026, rodada 3 de 01/12/2026): comparar os dois EBITDA sem essa diferença acusaria o arredondamento, não um erro de soma;
 2. DuPont: net_margin_ttm × asset_turnover_ttm × equity_multiplier = roe_total_ttm; e os seis fatores, carga tributária, efeito das descontinuadas, carga financeira, ebit_margin_ttm, giro e
    multiplicador, também dão roe_total_ttm; a carga tributária é 1 − effective_tax_rate;
 3. dívida: net_debt_identified = dívida financeira − caixa elegível, então net_debt_assets + eligible_cash/ativo = debt_assets;
@@ -39,13 +41,19 @@ def gap(a, b):
     return both.height, float(((both["a"] - both["b"]).abs() / (1 + both["b"].abs())).max())
 
 
+def ebitda_pair(c):
+    """(EBITDA aproximado, ebitda_ttm + dda_dva_ttm − dda_income_ttm): iguais quando as duas somas estão certas, qualquer que seja a diferença entre as D&A. Sem a D&A da DRE, a diferença conta zero
+    (ebitda_everywhere acusa essa linha se os dois EBITDA diferirem)."""
+    return c["ebitda_approx_ttm"], c["ebitda_ttm"] + (c["dda_dva_ttm"] - c["dda_income_ttm"]).fill_null(0)
+
+
 def identities(f):
     out = {}
     wanted = ["ebitda_approx_ttm", "ebitda_ttm", "net_margin_ttm", "asset_turnover_ttm", "equity_multiplier", "roe_total_ttm", "debt_assets", "net_debt_assets", "eligible_cash", "assets", "fcf_margin", "cfo_margin", "capex_revenue",
-              "accruals_assets", "roa_ttm", "cfo_assets_ttm", "revenue_ttm", "dupont_tax_burden", "dupont_discontinued_effect", "dupont_interest_burden", "ebit_margin_ttm", "effective_tax_rate"]
+              "accruals_assets", "roa_ttm", "cfo_assets_ttm", "revenue_ttm", "dupont_tax_burden", "dupont_discontinued_effect", "dupont_interest_burden", "ebit_margin_ttm", "effective_tax_rate", "dda_dva_ttm", "dda_income_ttm"]
     for day in DATES:
         c = f.cross_section(wanted, reference=day).data
-        checks = {"ebitda": (c["ebitda_approx_ttm"], c["ebitda_ttm"]), "dupont": (c["net_margin_ttm"] * c["asset_turnover_ttm"] * c["equity_multiplier"], c["roe_total_ttm"]),
+        checks = {"ebitda": ebitda_pair(c), "dupont": (c["net_margin_ttm"] * c["asset_turnover_ttm"] * c["equity_multiplier"], c["roe_total_ttm"]),
                   "divida": (c["net_debt_assets"] + c["eligible_cash"] / c["assets"], c["debt_assets"]), "caixa": (c["cfo_margin"] - c["capex_revenue"], c["fcf_margin"]), "accruals": (c["accruals_assets"], c["roa_ttm"] - c["cfo_assets_ttm"]),
                   "dupont_seis": (c["dupont_tax_burden"] * c["dupont_discontinued_effect"] * c["dupont_interest_burden"] * c["ebit_margin_ttm"] * c["asset_turnover_ttm"] * c["equity_multiplier"], c["roe_total_ttm"]),
                   "carga_tributaria": (c["dupont_tax_burden"], 1 - c["effective_tax_rate"])}

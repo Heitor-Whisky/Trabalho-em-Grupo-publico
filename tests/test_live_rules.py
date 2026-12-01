@@ -132,7 +132,7 @@ def test_the_new_variables_of_30_11_have_rows_with_the_columns_of_the_panel_dict
 
 
 DERIVED = {"derivadas": {"ebitda_margin": {"fontes": ["revenue_ttm", "ebitda_ttm"]}, "revenue_ttm_yoy_panel": {"fontes": ["revenue_ttm"], "meses": [0, 12]}},
-           "colunas_derivadas": {"ebitda_margin": ["revenue_ttm", "ebitda_ttm"]}}
+           "colunas_derivadas": {"ebitda_margin": {"fontes": ["revenue_ttm", "ebitda_ttm"]}, "revenue_ttm_yoy_panel": {"fontes": ["revenue_ttm"], "meses": [0, 12]}}}
 
 
 def test_a_derived_variable_is_covered_only_where_a_source_changed_in_the_same_company_and_date(tmp_path):
@@ -146,11 +146,21 @@ def test_a_derived_variable_is_covered_only_where_a_source_changed_in_the_same_c
     assert rules.attach_cells(cells, loaded, sources.clear())["regra"].null_count() == 6
 
 
-def test_a_derived_column_needs_a_changed_source_column_in_the_company_and_a_companion_follows_its_column(tmp_path):
+def test_a_derived_column_needs_a_changed_source_column_in_the_same_row_and_a_companion_follows_its_column(tmp_path):
     loaded = rules.load([_rule(tmp_path, colunas=["*ebitda*", "revenue_ttm"], **DERIVED)], tmp_path)
-    changes = pl.DataFrame({"coluna": ["ebitda_margin", "revenue_ttm", "ebitda_margin", "revenue_ttm__gap_cause", "net_margin_ttm__gap"], "company_id": ["A", "A", "B", "C", "C"],
-                            "linhas": [1, 1, 1, 1, 1]}, schema_overrides={"linhas": pl.UInt32})
-    assert rules.attach_columns(changes, loaded)["regra"].to_list() == ["ebitda_dfc", "ebitda_dfc", None, "ebitda_dfc", None]
+    key = ["company_id", "reference_date"]
+    old = pl.DataFrame({"company_id": ["A", "A", "B", "B", "C"], "reference_date": ["2025-06-30", "2025-09-30", "2025-06-30", "2026-06-30", "2025-06-30"],
+                        "revenue_ttm": [10.0, 10.0, 10.0, 10.0, 10.0], "ebitda_ttm": [1.0] * 5, "ebitda_margin": [0.1] * 5, "revenue_ttm_yoy_panel": [0.0] * 5})
+    # A: margin and revenue move on the same row; B: the 2026 yoy reads the 2025 revenue; C: the margin moves alone
+    new = old.with_columns(pl.Series("revenue_ttm", [20.0, 10.0, 20.0, 10.0, 10.0]), pl.Series("ebitda_margin", [0.05, 0.1, 0.1, 0.1, 0.2]),
+                           pl.Series("revenue_ttm_yoy_panel", [0.0, 0.0, 0.0, -0.5, 0.0]))
+    changes = pl.DataFrame({"coluna": ["ebitda_margin", "revenue_ttm", "revenue_ttm", "revenue_ttm_yoy_panel", "ebitda_margin", "revenue_ttm__gap_cause", "net_margin_ttm__gap"],
+                            "company_id": ["A", "A", "B", "B", "C", "C", "C"], "linhas": [1] * 7}, schema_overrides={"linhas": pl.UInt32})
+    out = rules.attach_columns(changes, loaded, old, new, key)
+    assert out["regra"].to_list() == ["ebitda_dfc", "ebitda_dfc", "ebitda_dfc", "ebitda_dfc", None, "ebitda_dfc", None]
+    # a margin row of A that moves on a date where the revenue did not: the whole column of A is uncovered
+    later = new.with_columns(pl.Series("ebitda_margin", [0.05, 0.3, 0.1, 0.1, 0.2]))
+    assert rules.attach_columns(changes, loaded, old, later, key)["regra"][0] is None
 
 
 def test_a_summary_row_follows_the_rules_only_when_every_variable_that_entered_or_left_is_covered(tmp_path):
@@ -166,7 +176,7 @@ def test_a_summary_row_follows_the_rules_only_when_every_variable_that_entered_o
 
 
 @pytest.mark.parametrize("changes", [{"derivadas": {"x": ["revenue_ttm"]}}, {"derivadas": {"x": {"fontes": []}}}, {"derivadas": {"x": {"fontes": ["a"], "meses": [-3]}}},
-                                     {"colunas_derivadas": {"x": "revenue_ttm"}}])
+                                     {"colunas_derivadas": {"x": ["revenue_ttm"]}}])
 def test_a_derived_entry_must_name_its_sources(tmp_path, changes):
     with pytest.raises(rules.RuleError, match="derivadas"):
         rules.load([_rule(tmp_path, **changes)], tmp_path)

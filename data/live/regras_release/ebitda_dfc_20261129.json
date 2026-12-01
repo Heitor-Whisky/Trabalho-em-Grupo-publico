@@ -94,37 +94,55 @@
   }
  },
  "colunas_derivadas": {
-  "ebitda_margin": [
-   "ebitda",
-   "ebitda_ttm"
-  ],
-  "ebitda_margin_estimated": [
-   "ebitda_estimated_ttm"
-  ],
-  "net_debt_ebitda": [
-   "ebitda",
-   "ebitda_ttm"
-  ],
-  "net_debt_ebitda_identified": [
-   "ebitda",
-   "ebitda_ttm"
-  ],
-  "net_debt_ebitda_with_leases": [
-   "ebitda",
-   "ebitda_ttm"
-  ],
-  "net_debt_ebitda_without_leases": [
-   "ebitda",
-   "ebitda_ttm"
-  ],
-  "net_debt_ebitda_estimated_identified": [
-   "ebitda_estimated_ttm"
-  ],
-  "net_debt_ebitda_estimated_with_leases": [
-   "ebitda_estimated_ttm"
-  ],
-  "net_debt_ebitda_estimated_without_leases": [
-   "ebitda_estimated_ttm"
-  ]
+  "ebitda_margin": {
+   "fontes": [
+    "ebitda",
+    "ebitda_ttm"
+   ]
+  },
+  "ebitda_margin_estimated": {
+   "fontes": [
+    "ebitda_estimated_ttm"
+   ]
+  },
+  "net_debt_ebitda": {
+   "fontes": [
+    "ebitda",
+    "ebitda_ttm"
+   ]
+  },
+  "net_debt_ebitda_identified": {
+   "fontes": [
+    "ebitda",
+    "ebitda_ttm"
+   ]
+  },
+  "net_debt_ebitda_with_leases": {
+   "fontes": [
+    "ebitda",
+    "ebitda_ttm"
+   ]
+  },
+  "net_debt_ebitda_without_leases": {
+   "fontes": [
+    "ebitda",
+    "ebitda_ttm"
+   ]
+  },
+  "net_debt_ebitda_estimated_identified": {
+   "fontes": [
+    "ebitda_estimated_ttm"
+   ]
+  },
+  "net_debt_ebitda_estimated_with_leases": {
+   "fontes": [
+    "ebitda_estimated_ttm"
+   ]
+  },
+  "net_debt_ebitda_estimated_without_leases": {
+   "fontes": [
+    "ebitda_estimated_ttm"
+   ]
+  }
  }
 }

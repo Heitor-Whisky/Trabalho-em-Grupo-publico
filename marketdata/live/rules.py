@@ -16,8 +16,8 @@ names what the rule may change, and the release accepts a change outside the com
   rule changed. A cell of a derived variable is covered only when one of its sources changed in the same company, at the same date or ``meses`` before it (default [0]). The
   source may have changed by any rule or document. A name that matches a derived pattern of a rule is never a direct variable of that rule, so ``ebitda*`` in ``variaveis``
   does not let ``ebitda_margin`` change when only the revenue changed.
-- ``colunas_derivadas`` (optional): {pattern: [columns]}, the same for the panel columns, by company: the lock against the previous panel counts changes per column and
-  company, so a derived column of a company is covered only when one of its source columns changed in that company.
+- ``colunas_derivadas`` (optional): the same, {pattern: {"fontes": [columns], "meses": [...]}}, for the panel columns, row by row: a derived column of a company is covered
+  only when every row of it that changed has a source column that changed in the same company, at the same date or ``meses`` before it.
 
 The companion columns of a variable (``X__gap``, ``X__gap_cause``, ``X__gap_operand``, ``X__route_class``, panel_delivery._derived_columns) follow the rule that covers ``X``.
 The summary columns (SUMMARY) list variables of a row, and several rules can change one: a row's change is covered when every variable that entered or left the list is
@@ -86,13 +86,11 @@ DERIVED = {"variaveis": "derivadas", "colunas": "colunas_derivadas"}
 
 
 def _check_derived(path, rule: dict) -> None:
-    derived = rule.get("derivadas", {})
-    if not isinstance(derived, dict) or not all(isinstance(v, dict) and _texts(v.get("fontes")) and all(isinstance(m, int) and m >= 0 for m in v.get("meses", [0]))
-                                               and set(v) <= {"fontes", "meses"} for v in derived.values()):
-        raise RuleError(f"{path}: derivadas tem de ser {{padrão: {{\"fontes\": [variáveis], \"meses\": [inteiros >= 0]}}}}")
-    columns = rule.get("colunas_derivadas", {})
-    if not isinstance(columns, dict) or not all(_texts(v) for v in columns.values()):
-        raise RuleError(f"{path}: colunas_derivadas tem de ser {{padrão: [colunas]}}")
+    for field in DERIVED.values():
+        derived = rule.get(field, {})
+        if not isinstance(derived, dict) or not all(isinstance(v, dict) and _texts(v.get("fontes")) and set(v) <= {"fontes", "meses"}
+                                                   and isinstance(v.get("meses", [0]), list) and all(isinstance(m, int) and m >= 0 for m in v.get("meses", [0])) for v in derived.values()):
+            raise RuleError(f"{path}: {field} tem de ser {{padrão: {{\"fontes\": [nomes], \"meses\": [inteiros >= 0]}}}}")
 
 
 def _texts(value) -> bool:
@@ -127,8 +125,9 @@ def attach(frame: pl.DataFrame, column: str, rules: list, field: str) -> pl.Data
 
 
 def _shift(months: int) -> pl.Expr:
+    """reference_date ``months`` before (or after, when negative), at the month's end, as text: the date of a source the cell reads."""
     date = pl.col("reference_date").cast(pl.String).str.slice(0, 10).str.to_date()
-    return (date.dt.offset_by(f"-{months}mo").dt.month_end() if months else date).cast(pl.String).alias("_data")
+    return (date.dt.offset_by(f"{-months}mo").dt.month_end() if months else date).cast(pl.String).alias("_data")
 
 
 def attach_cells(frame: pl.DataFrame, rules: list, sources: pl.DataFrame) -> pl.DataFrame:
@@ -155,18 +154,40 @@ def attach_cells(frame: pl.DataFrame, rules: list, sources: pl.DataFrame) -> pl.
     return out.drop("_i")
 
 
-def attach_columns(changes: pl.DataFrame, rules: list) -> pl.DataFrame:
+def differs(column: str, schema) -> pl.Expr:
+    """``column`` against ``column@novo`` as the lock against the previous panel compares them (panel_release.compare_previous): floats within 1e-9 relative, the rest exactly."""
+    a, b = pl.col(f"{column}@novo"), pl.col(column)
+    if schema[column].is_float():
+        return (a.is_null() != b.is_null()) | ((a - b).abs() > 1e-9 * pl.max_horizontal(a.abs(), b.abs(), pl.lit(1.0)))
+    if schema[column].is_nested():
+        return a.ne_missing(b)
+    return a.cast(pl.String).ne_missing(b.cast(pl.String))
+
+
+def attach_columns(changes: pl.DataFrame, rules: list, old: pl.DataFrame, new: pl.DataFrame, key: list) -> pl.DataFrame:
     """The lock's changes (coluna, company_id, linhas) with ``regra``: the first rule that names the column (or the column its companion describes) as a direct one, or as a
-    derived one with a source column that changed in the same company."""
+    derived one where every changed row of the column in that company has a source column that changed at the same date or the rule's ``meses`` before it. ``old`` and
+    ``new`` are the previous panel and this one, reference_date as text."""
     out = attach(changes, "coluna", rules, "colunas")
-    by_company = changes.group_by("company_id").agg(pl.col("coluna").alias("_mudadas"))
-    out = out.join(by_company, on="company_id", how="left")
+    both = old.join(new.select([c for c in new.columns if c in old.columns]), on=key, suffix="@novo")
+    moved = {}
+
+    def changed_rows(column):
+        if column not in moved:
+            moved[column] = both.filter(differs(column, old.schema)).select(key) if column in old.columns and column in new.columns else both.clear().select(key)
+        return moved[column]
+
     for rule in rules:
-        sources = {n: spec for n in changes["coluna"].unique().to_list() if (spec := derived_spec(base_name(n), rule, "colunas"))}
-        for name, spec in sources.items():
-            hit = pl.col("regra").is_null() & (pl.col("coluna") == name) & pl.col("_mudadas").list.eval(pl.element().is_in(spec)).list.any()
+        for name in changes["coluna"].unique().to_list():
+            spec = derived_spec(base_name(name), rule, "colunas")
+            if spec is None:
+                continue
+            rows = changed_rows(name)
+            sources = pl.concat([changed_rows(s).with_columns(_shift(-m)) for s in spec["fontes"] for m in spec.get("meses", [0])]).select("company_id", "_data").unique()
+            loose = rows.with_columns(pl.col("reference_date").alias("_data")).join(sources, on=["company_id", "_data"], how="anti")["company_id"].unique()
+            hit = pl.col("regra").is_null() & (pl.col("coluna") == name) & ~pl.col("company_id").is_in(loose.implode())
             out = out.with_columns(pl.when(hit).then(pl.lit(rule["id"])).otherwise(pl.col("regra")).alias("regra"))
-    return out.drop("_mudadas")
+    return out
 
 
 def summary_changes(old: pl.DataFrame, new: pl.DataFrame, rules: list, key: list) -> pl.DataFrame:

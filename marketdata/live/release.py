@@ -302,7 +302,7 @@ def build(label: str, after: str = "latest", root: Optional[Path] = None, rules:
         panels = [pl.read_parquet(path).with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10))
                   for path in (previous["entrega"] / "painel_fundamentos.parquet", staging / "painel_fundamentos.parquet")]
         summary = rule_files.summary_changes(*panels, rules, KEY).select("coluna", "company_id", pl.col("regra").alias("_resumo"))
-        changes = (rule_files.attach_columns(changes, rules).join(summary, on=["coluna", "company_id"], how="left")
+        changes = (rule_files.attach_columns(changes, rules, *panels, KEY).join(summary, on=["coluna", "company_id"], how="left")
                    .with_columns(pl.coalesce("regra", "_resumo").alias("regra")).drop("_resumo"))
         del panels
     stray = outside_restated(changes.filter(pl.col("regra").is_null()) if rules else changes, list(by_cutoff))

@@ -54,37 +54,77 @@
   }
  },
  "colunas_derivadas": {
-  "revenue_ttm_yoy_panel": [
-   "revenue_ttm"
-  ],
-  "revenue_ttm_yoy_panel__prior_restated": [
-   "revenue_ttm",
-   "revenue_ttm_restated"
-  ],
-  "revenue_ttm_yoy_panel__prior_restatement_pct": [
-   "revenue_ttm",
-   "revenue_ttm_restated"
-  ],
-  "revenue_ttm_yoy_panel_restated": [
-   "revenue_ttm_restated"
-  ],
-  "revenue_ttm_yoy_panel_restated__basis_alert": [
-   "revenue_ttm_restated"
-  ],
-  "asset_turnover_ttm": [
-   "revenue_ttm"
-  ],
-  "ebit_margin_ttm": [
-   "revenue_ttm"
-  ],
-  "net_margin_ttm": [
-   "revenue_ttm"
-  ],
-  "ebitda_margin": [
-   "revenue_ttm"
-  ],
-  "ebitda_margin_estimated": [
-   "revenue_ttm"
-  ]
+  "revenue_ttm_yoy_panel": {
+   "fontes": [
+    "revenue_ttm"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "revenue_ttm_yoy_panel__prior_restated": {
+   "fontes": [
+    "revenue_ttm",
+    "revenue_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "revenue_ttm_yoy_panel__prior_restatement_pct": {
+   "fontes": [
+    "revenue_ttm",
+    "revenue_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "revenue_ttm_yoy_panel_restated": {
+   "fontes": [
+    "revenue_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "revenue_ttm_yoy_panel_restated__basis_alert": {
+   "fontes": [
+    "revenue_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "asset_turnover_ttm": {
+   "fontes": [
+    "revenue_ttm"
+   ]
+  },
+  "ebit_margin_ttm": {
+   "fontes": [
+    "revenue_ttm"
+   ]
+  },
+  "net_margin_ttm": {
+   "fontes": [
+    "revenue_ttm"
+   ]
+  },
+  "ebitda_margin": {
+   "fontes": [
+    "revenue_ttm"
+   ]
+  },
+  "ebitda_margin_estimated": {
+   "fontes": [
+    "revenue_ttm"
+   ]
+  }
  }
 }
