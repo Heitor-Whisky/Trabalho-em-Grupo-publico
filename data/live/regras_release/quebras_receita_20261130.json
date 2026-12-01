@@ -13,6 +13,78 @@
   "round7__revenue_ttm"
  ],
  "colunas": [
-  "revenue_ttm"
- ]
+  "revenue_ttm",
+  "revenue_ttm_restated",
+  "round7__revenue_ttm"
+ ],
+ "derivadas": {
+  "revenue_ttm_yoy_panel": {
+   "fontes": [
+    "revenue_ttm"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "asset_turnover_ttm": {
+   "fontes": [
+    "revenue_ttm"
+   ]
+  },
+  "ebit_margin_ttm": {
+   "fontes": [
+    "revenue_ttm"
+   ]
+  },
+  "net_margin_ttm": {
+   "fontes": [
+    "revenue_ttm"
+   ]
+  },
+  "ebitda_margin": {
+   "fontes": [
+    "revenue_ttm"
+   ]
+  },
+  "ebitda_margin_estimated": {
+   "fontes": [
+    "revenue_ttm"
+   ]
+  }
+ },
+ "colunas_derivadas": {
+  "revenue_ttm_yoy_panel": [
+   "revenue_ttm"
+  ],
+  "revenue_ttm_yoy_panel__prior_restated": [
+   "revenue_ttm",
+   "revenue_ttm_restated"
+  ],
+  "revenue_ttm_yoy_panel__prior_restatement_pct": [
+   "revenue_ttm",
+   "revenue_ttm_restated"
+  ],
+  "revenue_ttm_yoy_panel_restated": [
+   "revenue_ttm_restated"
+  ],
+  "revenue_ttm_yoy_panel_restated__basis_alert": [
+   "revenue_ttm_restated"
+  ],
+  "asset_turnover_ttm": [
+   "revenue_ttm"
+  ],
+  "ebit_margin_ttm": [
+   "revenue_ttm"
+  ],
+  "net_margin_ttm": [
+   "revenue_ttm"
+  ],
+  "ebitda_margin": [
+   "revenue_ttm"
+  ],
+  "ebitda_margin_estimated": [
+   "revenue_ttm"
+  ]
+ }
 }

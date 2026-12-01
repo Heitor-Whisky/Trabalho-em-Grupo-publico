@@ -102,7 +102,17 @@ A publicação comum só espera mudança nas companhias com entrada nova, e o `p
 
 - `id`, `data` (a da decisão do pesquisador), `descricao`, `decisao` e `documentos` (arquivos do projeto com a prova e a descrição);
 - `variaveis`: padrões (fnmatch) das variáveis da linhagem que a regra pode mudar, para o `pit_no_rewrite` e a trava das lacunas;
-- `colunas`: padrões das colunas do painel que a regra pode mudar, para a trava contra o painel anterior.
+- `colunas`: padrões das colunas do painel que a regra pode mudar, para a trava contra o painel anterior;
+- `derivadas` (opcional): `{variável: {"fontes": [...], "meses": [0, 12]}}`, variáveis que só mudam como consequência de outra, como a margem de uma receita que a regra mudou. A célula derivada só fica coberta quando uma das fontes mudou na mesma companhia, na mesma data ou `meses` antes dela (sem o campo, só na mesma data). A fonte pode ter mudado por qualquer regra ou documento. Um nome que casa com uma derivada da regra nunca é variável direta dela: `ebitda*` em `variaveis` não deixa `ebitda_margin` mudar quando só a receita mudou;
+- `colunas_derivadas` (opcional): `{coluna: [colunas fonte]}`, o mesmo para o painel, por companhia, porque a trava conta mudança por coluna e companhia.
+
+As colunas que descrevem uma coluna (`X__gap`, `X__gap_cause`, `X__gap_operand`, `X__route_class`) seguem a regra que cobre `X`. As colunas de resumo (`core_internal_gap_variables`, `variables_known_later`, `variables_mixed_scope`) listam variáveis de uma linha, e várias regras podem mudá-las: a linha fica coberta quando toda variável que entrou ou saiu da lista é de alguma regra, e as colunas calculadas da lista (`core_internal_gap_count`, `last_component_available_from`, `has_values_known_after_cutoff`, `knowledge_date_after_next_observation`, `has_mixed_scope_rolling_values`) seguem a lista na mesma linha. O recibo as conta em `colunas_de_resumo`.
+
+Entrada nova é documento novo, reapresentado ou retirado, ou controle de conta da companhia. Um dicionário novo lê mais linhas dos mesmos documentos de todas as companhias, e isso é mudança de regra, não entrada nova: na montagem de 01/12/2026, sem essa separação, as 430 companhias contavam como entrada nova e nenhuma coluna chegava à conferência das regras. Sem `--regra`, essa mudança faz a publicação parar. O recibo conta essas companhias em `companhias_com_leitura_mudada`.
+
+Uma versão retirada (`--versoes-fora`) muda as células que a liam e as que agora leem a reapresentação. O `pit_no_rewrite` conta essas células à parte, em `reescritas_versoes_fora`, antes das regras, e o recibo as registra em `versoes_fora`.
+
+A linhagem cita os documentos dos valores provados das quebras (`proven_value`) só pelo número. A linhagem do release troca o número pela chave completa da lista de documentos da rodada, em cada visão, e para quando um número não tem exatamente uma chave.
 
 Fora das companhias com entrada nova, toda mudança tem de casar com uma regra. A que não casa para o release, e a mensagem lista todas. Uma regra explica valor perdido, lacuna que virou interna e aumento da contagem de lacunas internas nas variáveis dela, nunca lacuna sem causa mapeada nem chave nova ou sumida. As células reescritas pela regra vão para `reescritas_por_regra.parquet`, na pasta da publicação, e o recibo conta, por regra, as reescritas, as colunas mudadas e as falhas de lacuna explicadas, com o sha256 do arquivo da regra. Uma regra não lista companhia.
 
