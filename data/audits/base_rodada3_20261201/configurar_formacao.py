@@ -13,7 +13,7 @@ Saída: formacao/configuracao.json (os insumos conferidos e o que mudou).
 import json
 from pathlib import Path
 
-from comum import FORMATION, O, OLD_FORMATION, OLD_PANEL_SHA, PANEL, approved_preflight, norm, plain, receipt, sha, strings, write_json
+from comum import FORMATION, O, OLD_FORMATION, OLD_PANEL_SHA, PANEL, approved_preflight, guard_published, norm, plain, receipt, sha, strings, write_json
 
 PANEL_NAME = "painel_fundamentos.parquet"
 
@@ -27,6 +27,7 @@ def paths(value) -> list:
 
 
 def main():
+    guard_published()
     approved_preflight()
     release_sha = receipt()["sha256"][PANEL_NAME]
     if sha(PANEL) != release_sha:

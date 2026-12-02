@@ -15,15 +15,22 @@ painel novo, as quatro são refeitas sobre a rodada da rodada3:
   FlagSources.documents = documentos da rodada3 liga as três marcas da frente 5c (PLAN_MARKS), colunas novas no fim do marcas.csv.
 Cada saída é comparada com a camada antiga (metadados, revisões e catálogo B3 de base_viva_bloco8_20261126; marcas de base_viva_auditoria_20261128), e cada diferença é
 classificada em diferencas_camadas.csv:
-- smartfit_versao_retirada / smartfit_entrada_nova: a Smart Fit, conforme a demonstração lia ou não uma versão retirada (comum.withdrawn_rows);
+- smartfit_versao_retirada: a Smart Fit, quando a demonstração lia uma versão retirada (comum.withdrawn_rows) ou a linha trocou de demonstração (linhas_B.csv);
+- smartfit_entrada_nova: a Smart Fit, só com prova (comum.smartfit_proof): o painel ou a linhagem da rodada3 cita, na referência ou 12 meses antes, a substituta de uma versão
+  retirada ou um documento ausente da lista do bloco8_3 (nas revisões, também o próprio documento da linha); a prova vai na coluna prova. Sem prova, a célula da Smart Fit
+  segue as classes abaixo, como a de qualquer companhia;
 - regra: o valor da célula mudou e uma regra do release a cobre (rules.attach_cells com as células de fontes_mudadas.parquet cujo valor mudou; revenue_ttm_yoy segue
   revenue_ttm, comum.LINEAGE_DERIVED);
 - metadado_da_regra: só o metadado mudou (rota, documentos, avisos, escopos) e a célula, ou a fonte dela, está entre as que a publicação viu mudar numa variável de regra;
 - herdada: a revisão ou a marca de uma linha cuja célula de origem já tem uma dessas classes;
 - marca_5c_declarada: as células verdadeiras das colunas novas da frente 5c (só com MARCAS_5C);
 - sem_causa: o resto, que reprova.
+As camadas metadados, revisões e catálogo B3 têm de ter as colunas da camada antiga, na mesma ordem (uma coluna nova ou retirada para a execução); as marcas, as colunas
+antigas mais as da frente 5c declaradas.
 Saídas nesta pasta: metadados.parquet, revisoes_conhecidas_por_linha.csv, equivalencia_escopo_b3.csv, equivalencia_escopo_b3_teste.csv, marcas.csv, diferencas_camadas.csv,
-relatorio.json e manifest.json. Uma saída de camada existente diferente do recalculado para a execução; relatorio.json e manifest.json anteriores nunca sobrevivem.
+relatorio.json e manifest.json. relatorio.json e manifest.json anteriores nunca sobrevivem (apagados depois das aprovações; depois de copiar.py ou do release rodada3_base o
+script para antes de apagar). Uma saída de camada existente diferente do recalculado não é sobrescrita: diferencas_camadas.csv e relatorio.json (tudo_ok falso, com a lista
+saidas_existentes_diferentes) são gravados, e a execução para dizendo quais arquivos apagar antes de rodar de novo (LEIA_ME.md, "Como refazer").
 """
 import importlib.util
 import io
@@ -36,9 +43,10 @@ import polars as pl
 ROOT = Path.cwd()
 O = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "data/audits/base_rodada3_20261201"))
-from comum import (AUDIT_LOG, CELL, DOCUMENTS, FORMATION, KEY, LINEAGE, MARCAS_5C, NO_CAUSE, O as AUDIT, OLD_LAYERS, OLD_LAYERS_B8, OLD_PANEL, PK, RULE,  # noqa: E402
-                   RUN_PIT, SF_NEW, SF_OUT, SMARTFIT, SOURCES_CHANGED, STAGES, TRAIL, approved_formation, decisions, lineage_rules, load_rules, norm, read_json, receipt, rel, sha,
-                   smartfit_lineage, withdrawn, withdrawn_keys, withdrawn_rows, write_json)
+from comum import (AUDIT_LOG, CELL, DOCUMENTS, FORMATION, KEY, LAYER_FORMATION_KEYS, LINEAGE, MARCAS_5C, NO_CAUSE, O as AUDIT, OLD_LAYERS, OLD_LAYERS_B8,  # noqa: E402
+                   OLD_PANEL, PK, RULE, RUN_PIT, SF_NEW, SF_OUT, SF_OUT_PROOF, SMARTFIT, SOURCES_CHANGED, STAGES, TRAIL, approved_formation, attach_proof, decisions,
+                   guard_published, lineage_rules, load_rules, norm, read_json, receipt, rel, sha, smartfit_lineage, smartfit_proof, withdrawn, withdrawn_keys,
+                   withdrawn_rows, write_json)
 
 from marketdata.live import base, release as live_release, rules as rule_files  # noqa: E402
 
@@ -47,7 +55,7 @@ LAYER_ACCEPTED = (SF_OUT, SF_NEW, RULE, METADATA, INHERITED, PLAN)
 BATCH = 40
 OUTPUTS = ("metadados.parquet", "revisoes_conhecidas_por_linha.csv", "equivalencia_escopo_b3.csv", "equivalencia_escopo_b3_teste.csv", "marcas.csv")
 DIFF_SCHEMA = {"camada": pl.String, "company_id": pl.String, "formation_date": pl.String, "reference_date": pl.String, "variable": pl.String, "campos": pl.String,
-               "antes": pl.String, "depois": pl.String, "classe": pl.String, "regra": pl.String}
+               "antes": pl.String, "depois": pl.String, "classe": pl.String, "regra": pl.String, "prova": pl.String}
 WARNING_VARIABLES = ["assets_average", "roa_ttm", "net_income_total_ttm", "cfo_ttm", "cfo_assets_ttm"]  # as que base.row_flags lê para os avisos da v14
 
 
@@ -124,24 +132,34 @@ def check_sources(m) -> dict:
     return {"conferidas": len(wanted) + 8}
 
 
+def existing_differs(frame: pl.DataFrame, name: str) -> bool:
+    """Uma saída de camada de uma execução anterior que difere do recalculado agora (não é sobrescrita: o pesquisador a apaga, LEIA_ME.md, "Como refazer")."""
+    path = O / name
+    if not path.exists():
+        return False
+    if path.suffix == ".parquet":
+        return not pl.read_parquet(path).equals(frame)
+    return path.read_text("utf8") != frame.write_csv()
+
+
 def write(frame: pl.DataFrame, name: str) -> None:
     path = O / name
+    if path.exists():
+        return  # igual ao recalculado (existing_differs foi conferido antes)
     if path.suffix == ".parquet":
-        if path.exists() and not pl.read_parquet(path).equals(frame):
-            raise SystemExit(f"{name} existente difere do recalculado")
-        if not path.exists():
-            frame.write_parquet(path, compression="zstd")
-        return
-    content = frame.write_csv()
-    if path.exists() and path.read_text("utf8") != content:
-        raise SystemExit(f"{name} existente difere do recalculado")
-    path.write_text(content, encoding="utf8", newline="")
+        frame.write_parquet(path, compression="zstd")
+    else:
+        path.write_text(frame.write_csv(), encoding="utf8", newline="")
 
 
 # --- diferenças e classes --------------------------------------------------------------------------------------------------------------------
 
 def keyed_diff(old: pl.DataFrame, new: pl.DataFrame, key: list) -> pl.DataFrame:
-    """Uma linha por chave que difere (só num lado, ou com coluna diferente): campos mudados, antes e depois (texto), e se o valor (coluna value) mudou."""
+    """Uma linha por chave que difere (só num lado, ou com coluna diferente): campos mudados, antes e depois (texto), e se o valor (coluna value) mudou. As colunas têm de
+    ser as da camada antiga, na mesma ordem: uma coluna nova ou retirada passaria calada pela comparação."""
+    if list(old.columns) != list(new.columns):
+        raise SystemExit(f"a camada mudou de colunas: só na antiga {[c for c in old.columns if c not in new.columns]}, só na nova "
+                         f"{[c for c in new.columns if c not in old.columns]}, ordem igual {[c for c in old.columns if c in new.columns] == [c for c in new.columns if c in old.columns]}")
     old, new = text(old), text(new)
     columns = [c for c in old.columns if c in new.columns and c not in key]
     j = (old.with_columns(pl.lit(True).alias("@a")).join(new.with_columns(pl.lit(True).alias("@b")), on=key, how="full", coalesce=True, suffix="@novo", nulls_equal=True))
@@ -170,42 +188,55 @@ def layer_rules(cells: pl.DataFrame, rules: list, tracked: pl.DataFrame) -> pl.D
     return m.with_columns(pl.when(drop).then(pl.lit(None, pl.String)).otherwise(pl.col("regra")).alias("regra")).select(*CELL, "regra")
 
 
-def classify_cells(diff: pl.DataFrame, layer: str, rules: list, tracked: pl.DataFrame, out_rows: pl.DataFrame) -> pl.DataFrame:
-    """Diferenças de uma camada por célula (company_id, reference_date, variable): Smart Fit, regra (valor mudou e a regra cobre pelas fontes cujo valor mudou), metadado da
-    regra (só metadado, coberto por qualquer mudança que a publicação viu), sem causa."""
+def sf_proof(cls: pl.Expr) -> pl.Expr:
+    return pl.when(cls == SF_OUT).then(pl.lit(SF_OUT_PROOF)).when(cls == SF_NEW).then(pl.col("@prova_sf")).otherwise(pl.lit(None, pl.String))
+
+
+def classify_cells(diff: pl.DataFrame, layer: str, rules: list, tracked: pl.DataFrame, out_rows: pl.DataFrame, proven: pl.DataFrame) -> pl.DataFrame:
+    """Diferenças de uma camada por célula (company_id, reference_date, variable): Smart Fit (versão retirada; entrada nova só com prova em ``proven``,
+    comum.proven_references), regra (valor mudou e a regra cobre pelas fontes cujo valor mudou), metadado da regra (só metadado, coberto por qualquer mudança que a
+    publicação viu), sem causa."""
     by_value = layer_rules(diff, rules, tracked.filter("mudou_valor")).rename({"regra": "@regra_valor"})
     by_any = layer_rules(diff, rules, tracked).rename({"regra": "@regra_qualquer"})
     d = (diff.join(by_value, on=CELL, how="left").join(by_any, on=CELL, how="left")
          .join(out_rows.select(PK).unique().with_columns(pl.lit(True).alias("@retirada")), on=PK, how="left"))
+    d = attach_proof(d, proven)
     sf = pl.col("company_id") == SMARTFIT
-    cls = (pl.when(sf & pl.col("@retirada").fill_null(False)).then(pl.lit(SF_OUT)).when(sf).then(pl.lit(SF_NEW))
+    cls = (pl.when(sf & pl.col("@retirada").fill_null(False)).then(pl.lit(SF_OUT)).when(sf & pl.col("@prova_sf").is_not_null()).then(pl.lit(SF_NEW))
            .when(pl.col("@valor") & pl.col("@regra_valor").is_not_null()).then(pl.lit(RULE))
            .when(~pl.col("@valor") & pl.col("@regra_qualquer").is_not_null()).then(pl.lit(METADATA)).otherwise(pl.lit(NO_CAUSE)))
     regra = pl.when(cls == RULE).then(pl.col("@regra_valor")).when(cls == METADATA).then(pl.col("@regra_qualquer")).otherwise(pl.lit(None, pl.String))
     return d.select(pl.lit(layer).alias("camada"), "company_id", pl.lit(None, pl.String).alias("formation_date"), "reference_date", "variable", "campos", "antes", "depois",
-                    cls.alias("classe"), regra.alias("regra"))
+                    cls.alias("classe"), regra.alias("regra"), sf_proof(cls).alias("prova"))
 
 
-def classify_revisions(old: pl.DataFrame, new: pl.DataFrame, lineage_diff: pl.DataFrame, gone: set, out_rows: pl.DataFrame) -> pl.DataFrame:
+def classify_revisions(old: pl.DataFrame, new: pl.DataFrame, lineage_diff: pl.DataFrame, gone: set, out_rows: pl.DataFrame, proven: pl.DataFrame,
+                       documents: set) -> pl.DataFrame:
+    """Diferenças das revisões conhecidas por linha: Smart Fit (versão retirada; entrada nova com prova na referência, ou o documento da linha é um de ``documents``,
+    comum.proof_documents), herdada da célula da linhagem com regra, sem causa."""
     key = ["company_id", "formation_date", "variable", "documento_usado"]
     d = keyed_diff(old, new, key)
     both = pl.concat([text(old), text(new)]).select(*key, "reference_date", "versao_conhecida_na_formacao").unique(key, keep="first")
     d = d.join(both, on=key, how="left")
     accepted = lineage_diff.filter(pl.col("classe").is_in([RULE, METADATA])).select(*CELL, pl.col("regra").alias("@regra")).unique(CELL)
     d = d.join(accepted, on=CELL, how="left").join(out_rows.select(PK).unique().with_columns(pl.lit(True).alias("@retirada")), on=PK, how="left")
+    docs = sorted(documents)
+    own = (pl.when(pl.col("documento_usado").is_in(docs)).then(pl.concat_str(pl.lit("a linha usa "), pl.col("documento_usado")))
+           .when(pl.col("versao_conhecida_na_formacao").is_in(docs)).then(pl.concat_str(pl.lit("a linha conhece "), pl.col("versao_conhecida_na_formacao"))))
+    d = attach_proof(d, proven).with_columns(pl.coalesce("@prova_sf", own).alias("@prova_sf"))
     sf = pl.col("company_id") == SMARTFIT
     retired = pl.col("documento_usado").is_in(sorted(gone)) | pl.col("versao_conhecida_na_formacao").is_in(sorted(gone)) | pl.col("@retirada").fill_null(False)
-    cls = (pl.when(sf & retired).then(pl.lit(SF_OUT)).when(sf).then(pl.lit(SF_NEW)).when(pl.col("@regra").is_not_null()).then(pl.lit(INHERITED))
-           .otherwise(pl.lit(NO_CAUSE)))
+    cls = (pl.when(sf & retired).then(pl.lit(SF_OUT)).when(sf & pl.col("@prova_sf").is_not_null()).then(pl.lit(SF_NEW))
+           .when(pl.col("@regra").is_not_null()).then(pl.lit(INHERITED)).otherwise(pl.lit(NO_CAUSE)))
     return d.select(pl.lit("revisoes_conhecidas_por_linha").alias("camada"), "company_id", "formation_date", "reference_date", "variable",
                     pl.concat_str(pl.lit("documento_usado="), pl.col("documento_usado"), pl.lit("; "), pl.col("campos")).alias("campos"), "antes", "depois", cls.alias("classe"),
-                    pl.when(cls == INHERITED).then(pl.col("@regra")).otherwise(pl.lit(None, pl.String)).alias("regra"))
+                    pl.when(cls == INHERITED).then(pl.col("@regra")).otherwise(pl.lit(None, pl.String)).alias("regra"), sf_proof(cls).alias("prova"))
 
 
 def classify_marks(old: pl.DataFrame, new: pl.DataFrame, references: pl.DataFrame, revisions_diff: pl.DataFrame, lineage_diff: pl.DataFrame, rules: list,
-                   tracked: pl.DataFrame, out_rows: pl.DataFrame, rows_changed: pl.DataFrame) -> tuple:
+                   tracked: pl.DataFrame, out_rows: pl.DataFrame, rows_changed: pl.DataFrame, proven: pl.DataFrame) -> tuple:
     """(diferenças, colunas novas): as marcas antigas (auditoria) contra as novas, por (company_id, formation_date, coluna). ``references``: a reference_date de cada linha da
-    formação nova; ``rows_changed``: as linhas da Smart Fit que trocaram de demonstração (linhas_B.csv)."""
+    formação nova; ``rows_changed``: as linhas da Smart Fit que trocaram de demonstração (linhas_B.csv); ``proven``: comum.proven_references."""
     added = [c for c in new.columns if c not in old.columns]
     if [c for c in new.columns if c in old.columns] != old.columns or added != (base.PLAN_MARKS if MARCAS_5C else []):
         raise SystemExit(f"marcas.csv mudou de colunas além das marcas 5c declaradas: novas {added}")
@@ -224,27 +255,30 @@ def classify_marks(old: pl.DataFrame, new: pl.DataFrame, references: pl.DataFram
     d = (d.join(rev, on=KEY, how="left").join(ttm, on=PK, how="left").join(warn, on=PK, how="left")
          .join(out_rows.select(PK).unique().with_columns(pl.lit(True).alias("@retirada")), on=PK, how="left")
          .join(rows_changed.select(KEY).unique().with_columns(pl.lit(True).alias("@troca")), on=KEY, how="left"))
+    d = attach_proof(d, proven)
     sf = pl.col("company_id") == SMARTFIT
     column = pl.col("variable")
     inherited = (pl.when(column == "revisao_conhecida_nao_usada").then(pl.col("@regra_rev")).when(column == "ttm_rotas_divergentes").then(pl.col("@regra_ttm"))
                  .when(column.is_in(["ativo_anterior_individual", "contexto_restrito_superado"])).then(pl.col("@regra_aviso")).otherwise(pl.lit(None, pl.String)))
-    cls = (pl.when(sf & (pl.col("@retirada").fill_null(False) | pl.col("@troca").fill_null(False))).then(pl.lit(SF_OUT)).when(sf).then(pl.lit(SF_NEW))
+    cls = (pl.when(sf & (pl.col("@retirada").fill_null(False) | pl.col("@troca").fill_null(False))).then(pl.lit(SF_OUT))
+           .when(sf & pl.col("@prova_sf").is_not_null()).then(pl.lit(SF_NEW))
            .when((column == "revisao_conhecida_nao_usada") & pl.col("@regra_rev").is_not_null()).then(pl.lit(INHERITED))
            .when(inherited.is_not_null()).then(pl.lit(INHERITED)).otherwise(pl.lit(NO_CAUSE)))
     out = d.select(pl.lit("marcas").alias("camada"), *KEY, "reference_date", "variable", pl.lit("valor").alias("campos"), "antes", "depois", cls.alias("classe"),
-                   pl.when(cls == INHERITED).then(inherited).otherwise(pl.lit(None, pl.String)).alias("regra"))
+                   pl.when(cls == INHERITED).then(inherited).otherwise(pl.lit(None, pl.String)).alias("regra"), sf_proof(cls).alias("prova"))
     declared = []
     for c in added:
         declared.append(new.filter(pl.col(c) == "true").select(pl.lit("marcas").alias("camada"), *KEY).join(references, on=KEY, how="left").select(
             "camada", *KEY, "reference_date", pl.lit(c).alias("variable"), pl.lit("coluna nova").alias("campos"), pl.lit(None, pl.String).alias("antes"),
-            pl.lit("true").alias("depois"), pl.lit(PLAN).alias("classe"), pl.lit(None, pl.String).alias("regra")))
+            pl.lit("true").alias("depois"), pl.lit(PLAN).alias("classe"), pl.lit(None, pl.String).alias("regra"), pl.lit(None, pl.String).alias("prova")))
     return pl.concat([out, *declared]), added
 
 
 def main():
+    guard_published()
+    formation_report = approved_formation()  # antes de apagar qualquer coisa
     for name in ("relatorio.json", "manifest.json"):  # uma aprovação anterior nunca sobrevive a esta execução
         (O / name).unlink(missing_ok=True)
-    formation_report = approved_formation()
     release = receipt()
     rules = lineage_rules(load_rules(release))
     m = bloco8()
@@ -257,6 +291,7 @@ def main():
     old_panel_sf = pl.read_parquet(OLD_PANEL).filter(pl.col("company_id") == SMARTFIT).with_columns(
         pl.col("reference_date").cast(pl.String).str.slice(0, 10))
     out_rows = withdrawn_rows(old_panel_sf, smartfit_lineage(), entries)
+    proven, proof_documents = smartfit_proof()
     tracked = pl.read_parquet(SOURCES_CHANGED).with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10))
     formation, formation_a = FORMATION / "B/resultado/painel_formacao.parquet", FORMATION / "A/resultado/painel_formacao.parquet"
     lineage = base.lineage(LINEAGE, base.lineage_variables(cfg))
@@ -273,33 +308,40 @@ def main():
     old_report = read_json(OLD_LAYERS / "relatorio.json")
     curated_same = json.loads(json.dumps(curated, default=str)) == old_report["chaves_curadas_sem_linha"]
     # diferenças contra as camadas antigas
-    lineage_diff = classify_cells(keyed_diff(pl.read_parquet(OLD_LAYERS_B8 / "metadados.parquet"), lineage, CELL), "metadados", rules, tracked, out_rows)
-    scope = [classify_cells(keyed_diff(pl.read_csv(OLD_LAYERS_B8 / n, infer_schema_length=0), frame, CELL), n.removesuffix(".csv"), rules, tracked, out_rows)
+    lineage_diff = classify_cells(keyed_diff(pl.read_parquet(OLD_LAYERS_B8 / "metadados.parquet"), lineage, CELL), "metadados", rules, tracked, out_rows, proven)
+    scope = [classify_cells(keyed_diff(pl.read_csv(OLD_LAYERS_B8 / n, infer_schema_length=0), frame, CELL), n.removesuffix(".csv"), rules, tracked, out_rows, proven)
              for n, frame in (("equivalencia_escopo_b3.csv", catalog), ("equivalencia_escopo_b3_teste.csv", tested.unique(CELL, keep="first")))]
-    revisions_diff = classify_revisions(pl.read_csv(OLD_LAYERS_B8 / "revisoes_conhecidas_por_linha.csv", infer_schema_length=0), revisions, lineage_diff, gone, out_rows)
+    revisions_diff = classify_revisions(pl.read_csv(OLD_LAYERS_B8 / "revisoes_conhecidas_por_linha.csv", infer_schema_length=0), revisions, lineage_diff, gone, out_rows,
+                                        proven, proof_documents)
     references = pl.read_parquet(formation, columns=[*KEY, "reference_date"]).select(
         "company_id", pl.col("formation_date").cast(pl.String).str.slice(0, 10), pl.col("reference_date").cast(pl.String).str.slice(0, 10))
     rows_changed = pl.read_csv(AUDIT / "formacao/linhas_B.csv", infer_schema_length=0).filter(
         (pl.col("tabela") == "painel_formacao.parquet") & (pl.col("classe") == SF_OUT))
     marks_diff, added = classify_marks(pl.read_csv(OLD_LAYERS / "marcas.csv", infer_schema_length=0), text(marks), references, revisions_diff, lineage_diff, rules, tracked,
-                                       out_rows, rows_changed)
+                                       out_rows, rows_changed, proven)
     differences = pl.concat([d.select(list(DIFF_SCHEMA)).cast(DIFF_SCHEMA) for d in (lineage_diff, *scope, revisions_diff, marks_diff)]).sort("camada", "company_id",
                                                                                                                                              "reference_date", "variable")
     loose = differences.filter(~pl.col("classe").is_in(LAYER_ACCEPTED))
     outputs = {"metadados.parquet": lineage, "revisoes_conhecidas_por_linha.csv": revisions, "equivalencia_escopo_b3.csv": catalog,
                "equivalencia_escopo_b3_teste.csv": tested, "marcas.csv": marks}
-    for name, frame in outputs.items():
-        write(frame, name)
+    stale = [name for name, frame in outputs.items() if existing_differs(frame, name)]  # antes de gravar qualquer camada
     differences.write_csv(O / "diferencas_camadas.csv")  # o relatório das diferenças é sempre o desta execução
+    if not stale:
+        for name, frame in outputs.items():
+            write(frame, name)
     flags = [c for c in marks.columns if c not in base.FK]
-    ok = not loose.height and curated_same
+    ok = not loose.height and curated_same and not stale
     rel_ = {"tudo_ok": ok, "decisoes": decisions(), "trilha_igual_a_publicada": trail, "fontes": checked, "chaves_curadas_sem_linha": report,
             "chaves_curadas_iguais_as_da_auditoria": curated_same, "marcas_verdadeiras": {c: int((marks[c] == "true").sum()) for c in flags},
             "marcas_5c": {"ligadas": MARCAS_5C, "colunas_novas": added},
             "diferencas_por_camada_e_classe": {f"{c}:{k}": n for c, k, n in differences.group_by("camada", "classe").len().sort("camada", "classe").iter_rows()},
-            "sem_causa": loose.head(50).rows(), "celulas_ttm_divergentes": conflicts.height,
-            "formacao_aprovada": {k: formation_report["sha256"][k] for k in ("painel_A", "painel_B", "celulas_B.csv", "linhas_B.csv")}}
+            "sem_causa": loose.head(50).rows(), "celulas_ttm_divergentes": conflicts.height, "saidas_existentes_diferentes": stale,
+            "smartfit_documentos_de_prova": sorted(proof_documents), "smartfit_referencias_provadas": proven.rows(),
+            "formacao_aprovada": {k: formation_report["sha256"].get(k) for k in LAYER_FORMATION_KEYS}}
     write_json(O / "relatorio.json", rel_)
+    if stale:
+        sys.exit(f"saídas de uma execução anterior diferentes do recalculado: {stale}. Confira diferencas_camadas.csv e relatorio.json, apague esses arquivos desta pasta "
+                 "e rode montar.py de novo (LEIA_ME.md, \"Como refazer\")")
     paths = {"trilha": TRAIL, **{f"contas_{s}": p for s, p in zip(("basic", "legacy", "current"), acc)}, "linhagem_publicada": LINEAGE, "documentos": DOCUMENTS,
              "fontes_mudadas": SOURCES_CHANGED, "formacao_B": formation, "formacao_A": formation_a, "log_auditoria": AUDIT_LOG, "configuracao": m.CONFIG,
              "marcas_auditoria": OLD_LAYERS / "marcas.csv", "metadados_bloco8": OLD_LAYERS_B8 / "metadados.parquet"}

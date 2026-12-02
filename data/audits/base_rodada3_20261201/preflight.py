@@ -13,15 +13,15 @@ O que se confere, e por quê:
   da rodada (o documentos.parquet publicado é cópia deles), e da publicação: fontes_mudadas.parquet (as células da linhagem que mudaram, que rules.summary_changes lê),
   reescritas_por_regra.parquet e gate_pit_no_rewrite.json (aprovado contra o bloco8_3);
 - os protegidos têm o sha256 conhecido: o painel do bloco8_3 e a base_principal da viva_20261125_auditoria.
-Saída: preflight.json nesta pasta (um anterior nunca sobrevive a esta execução).
+Saída: preflight.json nesta pasta (um anterior nunca sobrevive a esta execução, salvo depois de copiar.py ou do release rodada3_base: então o script para antes de apagar).
 """
 import json
 import sys
 from pathlib import Path
 
 from comum import (CATALOG, CHANGES, DOCUMENTS, FORMATION, GATE, LINEAGE, NEW_BASE, NEW_RELEASE_LABEL, O, OLD_LABEL, OLD_RELEASE, PANEL, PROTECTED, REWRITES, ROOT, RUN,
-                   RUN_BASE, RUN_PIT, SMARTFIT, SOURCES_CHANGED, STAGES, TRAIL, VERSIONS, decisions, load_rules, norm, preflight_identity, read_json, receipt, rel, sha,
-                   withdrawn, write_json)
+                   RUN_BASE, RUN_PIT, SMARTFIT, SOURCES_CHANGED, STAGES, TRAIL, VERSIONS, decisions, guard_published, load_rules, norm, preflight_identity, read_json,
+                   receipt, rel, sha, withdrawn, write_json)
 
 
 def check(results: dict, name: str, ok: bool, **detail) -> bool:
@@ -30,6 +30,7 @@ def check(results: dict, name: str, ok: bool, **detail) -> bool:
 
 
 def main():
+    guard_published()  # depois do release rodada3_base o preflight nunca mais aprova: não se apaga o que aprovou a base publicada
     out = O / "preflight.json"
     out.unlink(missing_ok=True)
     before = preflight_identity()

@@ -28,7 +28,7 @@ from pathlib import Path
 import polars as pl
 
 from marketdata.live import rules as rule_files
-from marketdata.utils.files import compute_file_sha256
+from marketdata.utils.files import compute_file_sha256, compute_text_sha256
 
 # --- decisões (pesquisador, 01/12/2026) ---------------------------------------------------------------------------------------------------------
 CORRECOES_V17 = "so_sobre_valor_corrigido"  # ou "sempre"
@@ -95,6 +95,10 @@ ACCEPTED = (RULE, SUMMARY, NOISE_CLASS, SF_NEW, SF_OUT)
 # A variável da linhagem revenue_ttm_yoy (o motor) é revenue_ttm / revenue_ttm_prior_year_at_current_cutoff - 1 (basic_dictionary_v17.json), mas a regra das quebras lista como
 # derivada só a coluna revenue_ttm_yoy_panel. Na linhagem ela segue a revenue_ttm da mesma data e de 12 meses antes, como as derivadas das regras (lineage_rules).
 LINEAGE_DERIVED = {"revenue_ttm_yoy": {"fontes": ["revenue_ttm"], "meses": [0, 12]}}
+# A célula da Smart Fit só é entrada nova com prova (smartfit_proof): a linhagem ou o painel da rodada3 cita, na mesma referência ou 12 meses antes (as derivadas de
+# crescimento leem a referência de um ano antes), a substituta de uma versão retirada ou um documento ausente de bloco8_3/documentos.parquet.
+SF_PROOF_MONTHS = (0, 12)
+SF_OUT_PROOF = "a demonstração lia uma versão retirada no bloco8_3 (painel ou linhagem)"
 
 
 def sha(path) -> str:
@@ -143,6 +147,14 @@ def strings(value):
 
 def stale(value) -> list:
     return sorted({s for s in strings(value) for word in STALE if word in norm(s)})
+
+
+def guard_published() -> None:
+    """Depois de copiar.py (NEW_BASE) ou do release rodada3_base, nenhum script desta cadeia roda de novo: ele apagaria a evidência aprovada (preflight.json, comparacao.json,
+    relatorio.json, trava.json) de uma base já publicada. Chamado no início de cada script, antes de qualquer arquivo apagado."""
+    found = [rel(p) for p in (NEW_BASE, NEW_BASE.with_name(NEW_BASE.name + ".partial"), LIVE / NEW_RELEASE_LABEL) if p.exists()]
+    if found:
+        raise SystemExit(f"a base nova já foi copiada ou publicada ({found}): esta cadeia não roda de novo, para não apagar a evidência aprovada")
 
 
 def decisions() -> dict:
@@ -214,6 +226,57 @@ def smartfit_lineage(path=OLD_LINEAGE) -> pl.DataFrame:
             .with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10)).collect())
 
 
+PROOF_SCHEMA = {"company_id": pl.String, "reference_date": pl.String, "prova": pl.String}
+
+
+def proof_documents(new_documents: pl.DataFrame, old_documents: pl.DataFrame, entries: list, company: str = SMARTFIT) -> set:
+    """Os documentos que provam a entrada nova da companhia, pela chave e pelo número: a substituta de cada versão retirada (versoes_fora.json) e todo documento da companhia
+    na lista da rodada3 ausente da lista do bloco8_3."""
+    new = new_documents.filter(pl.col("company_id") == company)
+    old_keys = old_documents["document_key"].cast(pl.String).unique().to_list()
+    fresh = new.filter(~pl.col("document_key").cast(pl.String).is_in(old_keys))
+    out = {e["substituta"] for e in entries} | {e["substituta"].rsplit("|", 1)[-1] for e in entries}
+    out |= set(fresh["document_key"].cast(pl.String).to_list())
+    if "document_id" in fresh.columns:
+        out |= set(fresh["document_id"].cast(pl.String).to_list())
+    return {d for d in out if d}
+
+
+def proven_references(panel: pl.DataFrame, lineage: pl.DataFrame, documents: set) -> pl.DataFrame:
+    """(company_id, reference_date, prova): as demonstrações cuja observação no painel da rodada3, ou alguma célula da linhagem da rodada3 (component_documents ou
+    observation_document), cita um dos ``documents`` (proof_documents). A prova nomeia o documento e onde ele é citado."""
+    docs = sorted(documents)
+    if not docs:
+        return pl.DataFrame(schema=PROOF_SCHEMA)
+    ref = pl.col("reference_date").cast(pl.String).str.slice(0, 10).alias("reference_date")
+    a = panel.filter(pl.col("observation_document").cast(pl.String).is_in(docs)).select(
+        "company_id", ref, pl.concat_str(pl.lit("painel da rodada3 observa "), pl.col("observation_document").cast(pl.String)).alias("prova"))
+    cited = (pl.col("component_documents").fill_null(pl.lit([], dtype=pl.List(pl.String))).list.eval(pl.element().cast(pl.String))
+             .list.eval(pl.element().filter(pl.element().is_in(docs))).list.first())
+    observed = pl.when(pl.col("observation_document").cast(pl.String).is_in(docs)).then(pl.col("observation_document").cast(pl.String))
+    b = lineage.with_columns(pl.coalesce(cited, observed).alias("@doc")).filter(pl.col("@doc").is_not_null()).select(
+        "company_id", ref, pl.concat_str(pl.lit("linhagem da rodada3 ("), pl.col("variable"), pl.lit(") cita "), pl.col("@doc")).alias("prova"))
+    return pl.concat([a.cast(PROOF_SCHEMA), b.cast(PROOF_SCHEMA)]).sort("company_id", "reference_date", "prova").unique(PK, keep="first", maintain_order=True)
+
+
+def attach_proof(frame: pl.DataFrame, proven: pl.DataFrame, column: str = "@prova_sf", months=SF_PROOF_MONTHS) -> pl.DataFrame:
+    """``frame`` (company_id, reference_date em texto do dia) com ``column``: a prova (proven_references) da mesma companhia na mesma referência ou ``months`` antes, ou
+    nulo. A junção é feita no próprio quadro, sem série solta (a ordem de uma junção não é garantida)."""
+    keys = frame.select(PK).unique().drop_nulls()
+    right = proven.select("company_id", pl.col("reference_date").alias("_data"), pl.col("prova").alias(column))
+    parts = [keys.with_columns(rule_files._shift(m)).join(right, on=["company_id", "_data"], how="inner").select(*PK, column) for m in months] if keys.height else []
+    found = pl.concat(parts).sort(*PK, column).unique(PK, keep="first") if parts else pl.DataFrame(schema={"company_id": pl.String, "reference_date": pl.String, column: pl.String})
+    return frame.join(found, on=PK, how="left", maintain_order="left")
+
+
+def smartfit_proof() -> tuple:
+    """(provas, documentos): proven_references da Smart Fit sobre o painel e a linhagem da rodada3, com os documentos de proof_documents."""
+    documents = proof_documents(pl.read_parquet(DOCUMENTS, columns=["company_id", "document_key", "document_id"]),
+                                pl.read_parquet(OLD_DOCUMENTS, columns=["document_key"]), withdrawn())
+    panel = pl.scan_parquet(PANEL).filter(pl.col("company_id") == SMARTFIT).select("company_id", "reference_date", "observation_document").collect()
+    return proven_references(panel, smartfit_lineage(LINEAGE), documents), documents
+
+
 # --- células do painel --------------------------------------------------------------------------------------------------------------------------
 
 def _text(column: str, dtype) -> pl.Expr:
@@ -250,15 +313,17 @@ def summary_columns(columns) -> set:
 
 
 CELL_SCHEMA = {"company_id": pl.String, "reference_date": pl.String, "coluna": pl.String, "antes": pl.String, "depois": pl.String, "rel": pl.Float64,
-               "liberada": pl.Boolean, "classe": pl.String, "regra": pl.String}
+               "liberada": pl.Boolean, "classe": pl.String, "regra": pl.String, "prova": pl.String}
 
 
-def panel_cells(old: pl.DataFrame, new: pl.DataFrame, rules: list, sources: pl.DataFrame, entry: list, out_rows: pl.DataFrame) -> tuple:
-    """(células, colunas novas, chaves novas): toda célula das chaves do painel anterior que difere, exatamente, no painel novo, com a classe e a regra.
+def panel_cells(old: pl.DataFrame, new: pl.DataFrame, rules: list, sources: pl.DataFrame, entry: list, out_rows: pl.DataFrame, proven: pl.DataFrame) -> tuple:
+    """(células, colunas novas, chaves novas): toda célula das chaves do painel anterior que difere, exatamente, no painel novo, com a classe, a regra e a prova.
 
     ``old`` e ``new``: os painéis com reference_date em texto do dia. ``sources``: fontes_mudadas.parquet. ``entry``: companhias com entrada nova (a Smart Fit).
-    ``out_rows``: withdrawn_rows. Classes, nesta ordem:
-    - smartfit_versao_retirada / smartfit_entrada_nova: célula de companhia com entrada nova, conforme a demonstração lia ou não uma versão retirada;
+    ``out_rows``: withdrawn_rows. ``proven``: proven_references (as referências que citam a substituta ou um documento novo). Classes, nesta ordem:
+    - smartfit_versao_retirada: célula de companhia com entrada nova cuja demonstração lia uma versão retirada (``out_rows``);
+    - smartfit_entrada_nova: célula de companhia com entrada nova com prova documental na referência ou 12 meses antes (attach_proof); sem essa prova, a célula segue as
+      classes abaixo como a de qualquer companhia (uma regra do release vale também para a Smart Fit) e, sem nenhuma, fica sem_causa;
     - ruido_herdado_do_painel: diferença que rules.differs não conta (números a 1e-9 relativo, com piso 1): o release não a viu como mudança;
     - regra: a primeira regra que nomeia a coluna como direta, ou, para coluna derivada, a regra cuja fonte mudou na mesma companhia, na mesma data ou nos ``meses`` antes
       (rules.attach_columns, refeito linha a linha porque o release grava só a contagem por companhia; conferido com attach_columns em check_against_release);
@@ -283,7 +348,7 @@ def panel_cells(old: pl.DataFrame, new: pl.DataFrame, rules: list, sources: pl.D
         if d.height:
             parts.append(d.select(*PK, pl.lit(c).alias("coluna"), _text(c, old.schema[c]).alias("antes"), _text(f"{c}@novo", new.schema[c]).alias("depois"),
                                   relative(c, f"{c}@novo", old.schema[c], new.schema[c]).alias("rel"), rule_files.differs(c, old.schema).alias("liberada")))
-    empty = {k: v for k, v in CELL_SCHEMA.items() if k not in ("classe", "regra")}
+    empty = {k: v for k, v in CELL_SCHEMA.items() if k not in ("classe", "regra", "prova")}
     cells = pl.concat(parts) if parts else pl.DataFrame(schema=empty)
     moved = {}
 
@@ -301,21 +366,24 @@ def panel_cells(old: pl.DataFrame, new: pl.DataFrame, rules: list, sources: pl.D
             if spec is None:
                 continue
             hits = pl.concat([changed_rows(s).with_columns(rule_files._shift(-m)) for s in spec["fontes"] for m in spec.get("meses", [0])]).select(
-                "company_id", "_data").unique().with_columns(pl.lit(True).alias("@hit"))
-            hit = cells.select("company_id", pl.col("reference_date").alias("_data")).join(hits, on=["company_id", "_data"], how="left")["@hit"].fill_null(False)
+                "company_id", pl.col("_data").alias("reference_date")).unique().with_columns(pl.lit(True).alias("@hit"))
+            cells = cells.join(hits, on=PK, how="left", maintain_order="left")  # no próprio quadro: uma série solta dependeria da ordem da junção
+            hit = pl.col("@hit").fill_null(False)
             cells = cells.with_columns(pl.when((pl.col("coluna") == name) & pl.col("@derivada").is_null() & hit).then(pl.lit(rule["id"]))
-                                       .otherwise(pl.col("@derivada")).alias("@derivada"))
+                                       .otherwise(pl.col("@derivada")).alias("@derivada")).drop("@hit")
     summary = (rule_files.summary_changes(old, new, rules, PK, sources).filter(pl.col("regra") == rule_files.SUMMARY_RULE).select("coluna", "company_id").unique()
                .with_columns(pl.lit(True).alias("@resumo")))
     cells = cells.join(summary, on=["coluna", "company_id"], how="left")
     cells = cells.join(out_rows.select(PK).unique().with_columns(pl.lit(True).alias("@retirada")), on=PK, how="left")
+    cells = attach_proof(cells, proven.filter(pl.col("company_id").is_in(entry)))
     rule = pl.coalesce("@direta", "@derivada")
     company = pl.col("company_id").is_in(entry)
-    cls = (pl.when(company & pl.col("@retirada").fill_null(False)).then(pl.lit(SF_OUT)).when(company).then(pl.lit(SF_NEW))
+    cls = (pl.when(company & pl.col("@retirada").fill_null(False)).then(pl.lit(SF_OUT)).when(company & pl.col("@prova_sf").is_not_null()).then(pl.lit(SF_NEW))
            .when(~pl.col("liberada")).then(pl.lit(NOISE_CLASS)).when(rule.is_not_null()).then(pl.lit(RULE))
            .when(pl.col("@resumo").fill_null(False)).then(pl.lit(SUMMARY)).otherwise(pl.lit(NO_CAUSE)))
     regra = pl.when(cls == RULE).then(rule).when(cls == SUMMARY).then(pl.lit(rule_files.SUMMARY_RULE)).otherwise(pl.lit(None, pl.String))
-    cells = cells.with_columns(cls.alias("classe"), regra.alias("regra")).select(list(CELL_SCHEMA)).sort(PK + ["coluna"])
+    prova = pl.when(cls == SF_OUT).then(pl.lit(SF_OUT_PROOF)).when(cls == SF_NEW).then(pl.col("@prova_sf")).otherwise(pl.lit(None, pl.String))
+    cells = cells.with_columns(cls.alias("classe"), regra.alias("regra"), prova.alias("prova")).select(list(CELL_SCHEMA)).sort(PK + ["coluna"])
     return cells, added, new_keys
 
 
@@ -422,8 +490,18 @@ def approved_formation() -> dict:
     return result
 
 
+LAYER_FORMATION_KEYS = ("painel_A", "painel_B", "celulas_B.csv", "linhas_B.csv")
+
+
+def source_path(recorded: str) -> Path:
+    """O caminho de uma fonte como manifest.json de montar.py o grava (comum.rel: relativo à raiz quando dentro dela)."""
+    p = Path(recorded)
+    return p if p.is_absolute() else ROOT / p
+
+
 def approved_layers() -> dict:
-    """O relatório de montar.py (data/research/base_viva_rodada3_20261201), só se aprovou, com as decisões de agora, e se as saídas são as do manifest dele."""
+    """O relatório de montar.py (data/research/base_viva_rodada3_20261201), só se aprovou, com as decisões de agora, sobre a formação aprovada agora (chave a chave), com
+    cada fonte do manifest com o sha256 gravado e as saídas as do manifest."""
     path = LAYERS / "relatorio.json"
     report = read_json(path) if path.exists() else {}
     manifest = read_json(LAYERS / "manifest.json") if (LAYERS / "manifest.json").exists() else {}
@@ -432,4 +510,61 @@ def approved_layers() -> dict:
         raise SystemExit("montar.py das camadas não aprovou estas saídas: rode-o de novo")
     if report.get("decisoes") != decisions():
         raise SystemExit("as camadas foram montadas com outras decisões: rode montar.py de novo")
+    formation = approved_formation()["sha256"]
+    if report.get("formacao_aprovada") != {k: formation.get(k) for k in LAYER_FORMATION_KEYS}:
+        raise SystemExit("as camadas foram montadas sobre outra formação aprovada: rode montar.py de novo")
+    sources = manifest.get("fontes") or {}
+    bad = [k for k, v in sources.items() if not source_path(v["caminho"]).exists() or sha(source_path(v["caminho"])) != v["sha256"]]
+    if not sources or bad:
+        raise SystemExit(f"fontes das camadas diferentes do manifest de montar.py: {bad}: rode montar.py de novo")
     return report
+
+
+def approved_base_config() -> dict:
+    """base/configuracao.json de configurar_base.py, só se a configuração e os insumos que a base B leu são os aprovados:
+    - RUN_BASE/base.json tem o sha256 gravado (arquivo) e o manifest da base B o configuration_sha256 dele (texto com fim de linha LF, como a preparação calcula);
+    - cada insumo do manifest da base B, pelo caminho que a preparação resolve: os trocados com o sha256 de ``trocados`` (e as camadas com o do manifest de montar.py, a
+      formação com o da formação aprovada); os mantidos com o do manifest da viva_20261125_auditoria;
+    - as correções (as duas cópias do CSV filtrado e o das retiradas) com o sha256 gravado em configuracao.json."""
+    path = O / "base/configuracao.json"
+    summary = read_json(path) if path.exists() else {}
+    config = RUN_BASE / "base.json"
+    if not summary or not config.exists() or sha(config) != summary.get("configuracao_sha256") or summary.get("decisoes") != decisions():
+        raise SystemExit("configurar_base.py não gravou esta configuração (ou as decisões mudaram): rode a cadeia de novo a partir dele")
+    manifest = read_json(RUN_BASE / "resultado/manifest.json")
+    if manifest.get("configuration_sha256") != compute_text_sha256(config):
+        raise SystemExit("a base B foi preparada com outra configuração (configuration_sha256 do manifest)")
+    cfg = read_json(config)
+    used = {norm(k): v for k, v in manifest["inputs"].items()}
+    kept = {norm(k): v for k, v in read_json(OLD_BASE / "manifest.json")["inputs"].items()}
+    layers = read_json(LAYERS / "manifest.json")["saidas"]
+    formation = approved_formation()["sha256"]
+    layer_names = {"lineage": "metadados.parquet", "scope_equivalence": "equivalencia_escopo_b3.csv", "row_flags": "marcas.csv"}
+    trocados = summary.get("trocados") or {}
+    bad = []
+    for name, value in cfg["inputs"].items():
+        for p in (value if isinstance(value, list) else [value]):
+            digest = used.get(norm(Path(p).resolve())) or used.get(norm(p))
+            if digest is None or digest != sha(p):
+                bad.append(f"{name}: {p} (não lido pela base B com o sha256 de agora)")
+            elif name in trocados:
+                expected = [trocados[name]["sha256"]]
+                if name in layer_names:
+                    expected.append(layers[layer_names[name]]["sha256"])
+                if name == "panel":
+                    expected.append(formation["painel_B"])
+                if any(e != digest for e in expected) or norm(trocados[name]["depois"]) != norm(p):
+                    bad.append(f"{name}: {p} (trocado, diferente do aprovado)")
+            elif (kept.get(norm(p)) or kept.get(norm(Path(p).resolve()))) != digest:
+                bad.append(f"{name}: {p} (mantido, diferente do manifest da viva_20261125_auditoria)")
+    missing = sorted(set(trocados) - set(cfg["inputs"]))
+    corrections = summary.get("correcoes_v17") or {}
+    if corrections.get("modo") != CORRECOES_V17:
+        bad.append("correcoes_v17: modo diferente da decisão")
+    if CORRECOES_V17 == "so_sobre_valor_corrigido":
+        files = {RUN_BASE / CORRECTIONS_NAME: corrections.get("sha256"), O / "base" / CORRECTIONS_NAME: corrections.get("sha256"),
+                 O / "base" / REMOVED_CORRECTIONS: corrections.get("retiradas_sha256")}
+        bad += [f"{rel(p)} (sha256 diferente de configuracao.json)" for p, digest in files.items() if not digest or not p.exists() or sha(p) != digest]
+    if bad or missing:
+        raise SystemExit(f"a base B não leu a configuração e os insumos aprovados: {bad + missing}")
+    return summary

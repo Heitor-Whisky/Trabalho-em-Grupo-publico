@@ -13,7 +13,12 @@ Então uma célula da formação só pode mudar por uma de duas vias:
   formation_panel.select_statements sobre os dois painéis dá as duas reference_date. A linha muda inteira: classe smartfit_versao_retirada, regra troca_de_referencia.
 Colunas novas na formação só se forem colunas novas do painel da rodada3 que uma regra nomeia (caixa_aplicacoes e companheiras), com cada célula igual à do painel novo.
 Arquivos que só dependem das chaves (retornos, candidatos, calendário, por_data, correções de retorno, instrumentos sem Yahoo) têm de sair iguais byte a byte; se não, cada
-diferença tem de estar numa linha da Smart Fit que trocou de demonstração. No manifesto, só mudam o painel (caminho e sha256, o antigo com o sha256 do painel do bloco8_3) e a
+diferença tem de estar numa linha da Smart Fit que trocou de demonstração. Um arquivo fora dessas tabelas com bytes diferentes reprova, mesmo com o quadro igual (campo
+iguais_so_no_quadro de comparacao.json): o código e os insumos são os mesmos, então os bytes também têm de ser.
+A célula da Smart Fit só é smartfit_entrada_nova com prova (comum.smartfit_proof): o painel ou a linhagem da rodada3 cita, na referência ou 12 meses antes, a substituta de uma
+versão retirada ou um documento ausente da lista do bloco8_3; a prova vai na coluna prova. Sem ela, a célula segue as classes de qualquer companhia.
+A formação de base (a da auditoria) tem de ser a que a base A consumiu: o painel_formacao.parquet da B tem o sha256 painel_B que
+data/audits/auditoria_20261128/base_viva/formacao/comparacao.json (versionado) registrou. No manifesto, só mudam o painel (caminho e sha256, o antigo com o sha256 do painel do bloco8_3) e a
 saída, e as contagens statements_serving_two_dates e instrument_carried_rows só se recontadas nos dois painéis e iguais fora da Smart Fit. Qualquer outra diferença é sem_causa
 e reprova.
 Saídas em formacao/: comparacao.json, celulas_painel.csv (as células do painel que mudaram, com classe e regra), celulas_<A|B>.csv (tabela, chave, reference_date, coluna,
@@ -26,9 +31,10 @@ from pathlib import Path
 
 import polars as pl
 
-from comum import (ACCEPTED, CHANGES, DOCUMENTS, FORMATION, KEY, NO_CAUSE, O, OLD_FORMATION, OLD_PANEL, OLD_PANEL_SHA, PANEL, REFERENCE_CHANGE, SF_OUT, SMARTFIT,
-                   _text, approved_preflight, canonical, changed_sources, check_against_release, exact_differs, formation_digests, load_rules, new_entry, norm,
-                   panel_cells, read_panels, receipt, relative, sha, smartfit_lineage, withdrawn, withdrawn_keys, withdrawn_rows, write_json)
+from comum import (ACCEPTED, CHANGES, DOCUMENTS, FORMATION, KEY, NO_CAUSE, O, OLD_FORMATION, OLD_PANEL, OLD_PANEL_SHA, PANEL, REFERENCE_CHANGE, ROOT, SF_OUT, SMARTFIT,
+                   _text, approved_preflight, canonical, changed_sources, check_against_release, exact_differs, formation_digests, guard_published, load_rules, new_entry,
+                   norm, panel_cells, read_json, read_panels, receipt, relative, sha, smartfit_lineage, smartfit_proof, withdrawn, withdrawn_keys, withdrawn_rows,
+                   write_json)
 
 from marketdata.live import rules as rule_files
 
@@ -39,6 +45,8 @@ KEYED = {"retornos_formacao.parquet": KEY, "candidatos_liquidez.parquet": ["comp
 MANIFEST_CHANGES = {"config.inputs.panel", "config.output"}
 RECOUNTED = ("statements_serving_two_dates", "instrument_carried_rows")
 PANEL_NAME = "painel_fundamentos.parquet"
+# A comparação versionada da formação da auditoria: o sha256 do painel_formacao.parquet da B que a viva_20261125_auditoria leu.
+OLD_COMPARISON = ROOT / "data/audits/auditoria_20261128/base_viva/formacao/comparacao.json"
 CELL_COLUMNS = {"tabela": pl.String, "company_id": pl.String, "formation_date": pl.String, "reference_date": pl.String, "referencia_antes": pl.String, "coluna": pl.String,
                 "coluna_painel": pl.String, "classe": pl.String, "regra": pl.String, "antes": pl.String, "depois": pl.String, "prova": pl.String}
 ROW_COLUMNS = {"tabela": pl.String, "company_id": pl.String, "formation_date": pl.String, "direcao": pl.String, "referencia_antes": pl.String,
@@ -92,7 +100,8 @@ def classify_cells(diff: pl.DataFrame, cells: pl.DataFrame, sources: dict, rows:
     mapping = pl.DataFrame({"coluna": list(sources), "coluna_painel": list(sources.values())}, schema={"coluna": pl.String, "coluna_painel": pl.String})
     d = diff.join(mapping, on="coluna", how="left").join(rows.select(KEY).unique().with_columns(pl.lit(True).alias("@linha")), on=KEY, how="left")
     p = cells.select("company_id", "reference_date", pl.col("coluna").alias("coluna_painel"), pl.col("antes").alias("@antes"), pl.col("depois").alias("@depois"),
-                     pl.col("classe").alias("@classe"), pl.col("regra").alias("@regra"))
+                     pl.col("classe").alias("@classe"), pl.col("regra").alias("@regra"),
+                     (pl.col("prova") if "prova" in cells.columns else pl.lit(None, pl.String)).alias("@prova"))
     d = d.join(p, on=["company_id", "reference_date", "coluna_painel"], how="left")
     faithful = (canonical(pl.col("antes")).eq_missing(canonical(pl.col("@antes"))) & canonical(pl.col("depois")).eq_missing(canonical(pl.col("@depois")))
                 & pl.col("@classe").is_not_null())
@@ -102,7 +111,8 @@ def classify_cells(diff: pl.DataFrame, cells: pl.DataFrame, sources: dict, rows:
     regra = pl.when(line).then(pl.lit(REFERENCE_CHANGE)).when(accepted).then(pl.col("@regra")).otherwise(pl.lit(None, pl.String))
     proof = (pl.when(line).then(pl.lit("linha que trocou de demonstração (linhas)")).when(pl.col("coluna_painel").is_null()).then(pl.lit("coluna fora do painel"))
              .when(pl.col("@classe").is_null()).then(pl.lit("célula do painel igual nos dois releases")).when(~faithful).then(pl.lit("cópia infiel da célula do painel"))
-             .otherwise(pl.concat_str(pl.lit("painel "), pl.col("company_id"), pl.lit(" "), pl.col("reference_date"), pl.lit(" "), pl.col("coluna_painel"))))
+             .otherwise(pl.concat_str(pl.lit("painel "), pl.col("company_id"), pl.lit(" "), pl.col("reference_date"), pl.lit(" "), pl.col("coluna_painel"),
+                                      pl.when(pl.col("@prova").is_not_null()).then(pl.concat_str(pl.lit(": "), pl.col("@prova"))).otherwise(pl.lit("")))))
     return d.with_columns(cls.alias("classe"), regra.alias("regra"), proof.alias("prova"), pl.lit(table).alias("tabela"),
                           pl.col("reference_date").alias("referencia_antes")).select(list(CELL_COLUMNS))
 
@@ -210,7 +220,8 @@ def compare(run: str, ctx: dict) -> tuple:
     old_dir, new_dir = OLD_FORMATION / run / "resultado", FORMATION / run / "resultado"
     files_old = {p.relative_to(old_dir).as_posix() for p in old_dir.rglob("*") if p.is_file()}
     files_new = {p.relative_to(new_dir).as_posix() for p in new_dir.rglob("*") if p.is_file()}
-    out = {"so_na_antiga": sorted(files_old - files_new), "so_na_nova": sorted(files_new - files_old), "iguais": [], "por_tabela": {}, "diferentes": []}
+    out = {"so_na_antiga": sorted(files_old - files_new), "so_na_nova": sorted(files_new - files_old), "iguais": [], "por_tabela": {}, "diferentes": [],
+           "iguais_so_no_quadro": []}
     cfg = json.loads((FORMATION / run / "formacao.json").read_text("utf8"))
     old_f, new_f = read(old_dir / PANEL_TABLE), read(new_dir / PANEL_TABLE)
     changed = reference_changes(old_f, new_f)
@@ -230,10 +241,8 @@ def compare(run: str, ctx: dict) -> tuple:
             continue
         if Path(name).suffix not in (".parquet", ".csv") or (name not in STATEMENT_TABLES and name not in KEYED):
             fa, fb = (read(p) for p in (a, b)) if Path(name).suffix in (".parquet", ".csv") else (None, None)
-            if fa is None or not fa.equals(fb):
-                out["diferentes"].append(name)
-            else:
-                out["iguais"].append(name)
+            # bytes diferentes reprovam; o quadro igual só diz onde procurar
+            out["iguais_so_no_quadro" if fa is not None and fa.equals(fb) else "diferentes"].append(name)
             continue
         fa, fb = (old_f, new_f) if name == PANEL_TABLE else (read(a), read(b))
         key = STATEMENT_TABLES.get(name) or KEYED[name]
@@ -250,7 +259,8 @@ def compare(run: str, ctx: dict) -> tuple:
             tagged = classify_cells(diff, ctx["cells"], sources, rows_ok, name)
         else:
             summary["colunas_novas"] = {c: -1 for c in added}
-            line = diff.join(rows_ok.with_columns(pl.lit(True).alias("@linha")), on=KEY, how="left")["@linha"].fill_null(False) if diff.height else pl.Series([], dtype=pl.Boolean)
+            diff = diff.join(rows_ok.unique().with_columns(pl.lit(True).alias("@linha")), on=KEY, how="left", maintain_order="left")
+            line = pl.col("@linha").fill_null(False)
             tagged = diff.with_columns(pl.lit(name).alias("tabela"), pl.lit(None, pl.String).alias("reference_date"), pl.lit(None, pl.String).alias("referencia_antes"),
                                        pl.lit(None, pl.String).alias("coluna_painel"), pl.when(line).then(pl.lit(SF_OUT)).otherwise(pl.lit(NO_CAUSE)).alias("classe"),
                                        pl.when(line).then(pl.lit(REFERENCE_CHANGE)).otherwise(pl.lit(None, pl.String)).alias("regra"),
@@ -260,7 +270,8 @@ def compare(run: str, ctx: dict) -> tuple:
             if frame.height:
                 keys = frame.select(pl.col("company_id").cast(pl.String), pl.col("formation_date").cast(pl.String),
                                     (pl.col("reference_date").cast(pl.String) if "reference_date" in frame.columns else pl.lit(None, pl.String)).alias("@ref")).unique()
-                hit = keys.join(rows_ok.with_columns(pl.lit(True).alias("@linha")), on=KEY, how="left")["@linha"].fill_null(False)
+                keys = keys.join(rows_ok.unique().with_columns(pl.lit(True).alias("@linha")), on=KEY, how="left", maintain_order="left")
+                hit = pl.col("@linha").fill_null(False)
                 row_frames.append(keys.select(pl.lit(name).alias("tabela"), *KEY, pl.lit(direction).alias("direcao"),
                                               (pl.col("@ref") if direction == "retirada" else pl.lit(None, pl.String)).alias("referencia_antes"),
                                               (pl.col("@ref") if direction == "nova" else pl.lit(None, pl.String)).alias("referencia_depois"),
@@ -277,14 +288,26 @@ def compare(run: str, ctx: dict) -> tuple:
     loose_cells, loose_rows = cells.filter(pl.col("classe") == NO_CAUSE), rows.filter(pl.col("classe") == NO_CAUSE)
     out["sem_causa"] = {"celulas": loose_cells.height, "linhas": loose_rows.height, "exemplos_celulas": loose_cells.head(50).rows(), "exemplos_linhas": loose_rows.head(20).rows()}
     out["ruido_herdado_do_painel"] = cells.filter(pl.col("classe") == "ruido_herdado_do_painel").select("tabela", *KEY, "coluna", "antes", "depois").head(200).rows()
-    out["ok"] = (not out["so_na_antiga"] and not out["so_na_nova"] and not out["diferentes"] and out.get("manifesto", {}).get("ok", False) and not loose_cells.height
+    out["ok"] = (not out["so_na_antiga"] and not out["so_na_nova"] and not out["diferentes"] and not out["iguais_so_no_quadro"]
+                 and out.get("manifesto", {}).get("ok", False) and not loose_cells.height
                  and not loose_rows.height and all(not t["colunas_retiradas"] and t["colunas_novas_ok"] for t in out["por_tabela"].values()))
     return out, cells, rows
 
 
+def baseline() -> dict:
+    """A formação da auditoria é a que a viva_20261125_auditoria leu: o painel da B com o sha256 painel_B da comparação versionada da auditoria."""
+    recorded = (read_json(OLD_COMPARISON).get("sha256") or {}).get("painel_B")
+    found = sha(OLD_FORMATION / "B/resultado" / PANEL_TABLE)
+    if not recorded or found != recorded:
+        raise SystemExit(f"a formação B da auditoria não é a que a base da auditoria leu: {found} contra {recorded} ({OLD_COMPARISON.name})")
+    return {"painel_B_auditoria": found}
+
+
 def main():
+    guard_published()
     approved_preflight()
     release = receipt()
+    old_baseline = baseline()
     out = O / "formacao"
     out.mkdir(exist_ok=True)
     for name in ("comparacao.json", "celulas_painel.csv", "celulas_A.csv", "celulas_B.csv", "linhas_A.csv", "linhas_B.csv"):  # um resultado anterior nunca sobrevive
@@ -295,7 +318,8 @@ def main():
     rules, entries, entry = load_rules(release), withdrawn(), new_entry(release)
     old_panel, new_panel = read_panels()
     out_rows = withdrawn_rows(old_panel.filter(pl.col("company_id") == SMARTFIT), smartfit_lineage(), entries)
-    cells, added, new_keys = panel_cells(old_panel, new_panel, rules, changed_sources(), entry, out_rows)
+    proven, proof_documents = smartfit_proof()
+    cells, added, new_keys = panel_cells(old_panel, new_panel, rules, changed_sources(), entry, out_rows, proven)
     cells.write_csv(out / "celulas_painel.csv")
     against = check_against_release(cells, old_panel, new_panel, rules, pl.read_parquet(CHANGES), release, entry)
     unnamed = [c for c in added if rule_files.rule_of(c, rules, "colunas") is None]
@@ -303,13 +327,14 @@ def main():
     painel = {"celulas": cells.height, "por_classe": dict(sorted(cells.group_by("classe").len().iter_rows())),
               "por_regra": dict(sorted(cells.filter(pl.col("regra").is_not_null()).group_by("regra").len().iter_rows())),
               "colunas_novas": added, "colunas_novas_sem_regra": unnamed, "chaves_novas": new_keys.rows(), "linhas_que_liam_versao_retirada": out_rows.rows(),
+              "smartfit_documentos_de_prova": sorted(proof_documents), "smartfit_referencias_provadas": proven.rows(),
               "ruido_herdado_do_painel": cells.filter(pl.col("classe") == "ruido_herdado_do_painel").height, "sem_causa": loose.head(50).rows(),
               "contra_o_release": against, "maior_reference_date": [old_panel["reference_date"].max(), new_panel["reference_date"].max()]}
     painel["ok"] = not loose.height and not unnamed and against["ok"]
     documents = pl.read_parquet(DOCUMENTS).filter(pl.col("company_id") == SMARTFIT).select("document_key", "filing_date")
     ctx = {"old_panel_sf": old_panel.filter(pl.col("company_id") == SMARTFIT), "new_panel_sf": new_panel.filter(pl.col("company_id") == SMARTFIT), "documents": documents,
            "entries": entries, "panel_sha": panel_sha, "panel_columns": new_panel.columns, "panel_added": added, "new_panel": new_panel, "cells": cells}
-    result = {"painel": painel}
+    result = {"painel": painel, "formacao_de_base": old_baseline}
     for run in ("A", "B"):
         result[run], found, rows = compare(run, ctx)
         found.write_csv(out / f"celulas_{run}.csv")

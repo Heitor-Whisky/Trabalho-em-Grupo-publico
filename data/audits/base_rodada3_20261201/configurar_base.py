@@ -12,8 +12,10 @@ regressoras contra a linhagem (inputs.lineage, a 1e-12), lê os documentos para 
   com base/correcoes_valor_retiradas.csv (o valor antigo, o novo e a regra de cada retirada); em "sempre", o arquivo da v17 fica;
 - output: C:/motor_execucoes/rodada3_base/resultado.
 O resto (universo, cadastro, alertas, retornos da v9, datas, cenários) fica, e cada insumo mantido tem de ter o sha256 que o manifest da viva_20261125_auditoria registrou. A
-configuração de origem tem de ser a copiada com a viva_20261125_auditoria (base_rodada.json), cada insumo trocado tem de partir do caminho esperado, e nenhum texto da
-configuração nova pode citar a cadeia antiga (comum.STALE). A pasta nova não pode existir.
+configuração de origem tem de ser a copiada com a viva_20261125_auditoria (base_rodada.json), cada insumo trocado tem de partir do caminho esperado e do arquivo que a base
+da auditoria leu (o sha256 que o manifest dela registrou para esse caminho é o do arquivo antigo de agora), e nenhum texto da configuração nova pode citar a cadeia antiga
+(comum.STALE). A pasta nova não pode existir: isso é conferido antes de qualquer saída apagada. configuracao.json grava o sha256 das correções (as duas cópias do CSV filtrado
+e o das retiradas), que a trava confere (comum.approved_base_config).
 Depois: python -m marketdata prepare-estimation C:/motor_execucoes/rodada3_base/base.json
 Saída: base/configuracao.json.
 """
@@ -23,8 +25,8 @@ from pathlib import Path
 import polars as pl
 
 from comum import (CORRECOES_V17, CORRECTIONS_NAME, DOCUMENTS, FORMATION, LAYERS, O, OLD_BASE, OLD_DOCUMENTS, OLD_FORMATION, OLD_LAYERS, OLD_LAYERS_B8, OLD_PANEL_SHA, OLD_RUN,
-                   PANEL, REMOVED_CORRECTIONS, RUN_BASE, V17_CORRECTIONS, approved_formation, approved_layers, decisions, norm, plain, receipt, sha, split_corrections,
-                   stale, write_json)
+                   PANEL, REMOVED_CORRECTIONS, RUN_BASE, V17_CORRECTIONS, approved_formation, approved_layers, decisions, guard_published, norm, plain, receipt, sha,
+                   split_corrections, stale, write_json)
 
 FORMATION_FILES = {"panel": "painel_formacao.parquet", "returns": "retornos_formacao.parquet", "fallback_panel": "demonstracoes_anteriores.parquet"}
 LAYER_FILES = {"lineage": ("metadados.parquet", OLD_LAYERS_B8), "scope_equivalence": ("equivalencia_escopo_b3.csv", OLD_LAYERS_B8), "row_flags": ("marcas.csv", OLD_LAYERS)}
@@ -32,9 +34,12 @@ RELEASE_FILES = {"documents": "documentos.parquet", "scale_panel": "painel_funda
 
 
 def main():
+    guard_published()
     decisions()
     approved_formation()
     approved_layers()
+    if RUN_BASE.exists():  # antes de apagar qualquer saída: uma configuração já usada nunca perde o resumo dela
+        raise SystemExit(f"{RUN_BASE} já existe")
     old_path = OLD_RUN / "base.json"
     if sha(old_path) != sha(OLD_BASE / "base_rodada.json"):
         raise SystemExit("a configuração da auditoria difere da copiada com a viva_20261125_auditoria (base_rodada.json)")
@@ -43,12 +48,14 @@ def main():
     inputs, new = cfg["inputs"], json.loads(json.dumps(cfg))
     wrong = []
     for name, file in FORMATION_FILES.items():
-        if norm(inputs[name]) != norm(OLD_FORMATION / "B/resultado" / file):
-            wrong.append(f"{name}: {inputs[name]}")
+        old_file = OLD_FORMATION / "B/resultado" / file
+        if norm(inputs[name]) != norm(old_file) or recorded.get(norm(inputs[name])) != sha(old_file):
+            wrong.append(f"{name}: {inputs[name]} (tem de ser {old_file}, com o sha256 que a base da auditoria leu)")
         new["inputs"][name] = str(FORMATION / "B/resultado" / file)
     for name, (file, folder) in LAYER_FILES.items():
-        if norm(inputs[name]) != norm(plain(folder / file)):
-            wrong.append(f"{name}: {inputs[name]}")
+        old_file = plain(folder / file)
+        if norm(inputs[name]) != norm(old_file) or recorded.get(norm(inputs[name])) != sha(old_file):
+            wrong.append(f"{name}: {inputs[name]} (tem de ser {old_file}, com o sha256 que a base da auditoria leu)")
         new["inputs"][name] = plain(LAYERS / file)
     old_release = {"documents": sha(OLD_DOCUMENTS), "scale_panel": OLD_PANEL_SHA}
     for name, file in RELEASE_FILES.items():
@@ -80,7 +87,8 @@ def main():
         replaced.append("value_corrections")
         corrections |= {"origem": str(V17_CORRECTIONS), "origem_sha256": sha(V17_CORRECTIONS), "linhas": original.height, "mantidas": kept.height, "retiradas": removed.height,
                         "retiradas_por_regra": dict(sorted(removed.group_by("regra").len().iter_rows())), "arquivo": new["inputs"]["value_corrections"],
-                        "copia_versionada": str(out / CORRECTIONS_NAME), "sha256": sha(out / CORRECTIONS_NAME), "retiradas_arquivo": str(out / REMOVED_CORRECTIONS)}
+                        "copia_versionada": str(out / CORRECTIONS_NAME), "sha256": sha(out / CORRECTIONS_NAME), "retiradas_arquivo": str(out / REMOVED_CORRECTIONS),
+                        "retiradas_sha256": sha(out / REMOVED_CORRECTIONS)}
     new["output"] = str(RUN_BASE / "resultado")
     changed = sorted(k for k in set(cfg) | set(new) if cfg.get(k) != new.get(k))
     changed_inputs = sorted(k for k in set(inputs) | set(new["inputs"]) if inputs.get(k) != new["inputs"].get(k))
@@ -99,8 +107,6 @@ def main():
                 bad.append(f"{name}: {p}")
     if bad:
         raise SystemExit(f"insumos mantidos diferentes do manifest da viva_20261125_auditoria: {bad}")
-    if RUN_BASE.exists():
-        raise SystemExit(f"{RUN_BASE} já existe")
     RUN_BASE.mkdir(parents=True)
     if kept_text is not None:
         (RUN_BASE / CORRECTIONS_NAME).write_text(kept_text, encoding="utf8", newline="")
