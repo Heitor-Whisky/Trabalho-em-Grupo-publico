@@ -97,7 +97,7 @@ O staging fica em `C:/motor_execucoes/rodada3_formacao/{A,B}` e `C:/motor_execuc
    - Compara cada formação com a da auditoria, arquivo por arquivo e sem tolerância. Uma célula da formação só passa se for cópia fiel de uma célula classificada do painel.
    - Uma troca de demonstração só passa na Smart Fit. Para passar, o seletor da formação precisa reproduzir as duas referências, a observação antiga precisa ser da versão retirada e a nova precisa ser a reapresentação, com a data de entrega dela.
    - Grava `formacao/` e `formacao/comparacao.json`.
-5. **[montar.py](../../../research/base_viva_rodada3_20261201/montar.py)**
+5. **[montar.py](../../research/base_viva_rodada3_20261201/montar.py)**
    - Refaz as camadas com as funções do Bloco 8 (`marketdata/live/base.py`): metadados, revisões conhecidas, catálogo B3 de escopo e marcas.
    - Compara cada camada com a antiga. Cada diferença recebe uma classe: regra, metadado da regra, herdada, Smart Fit ou marca 5c declarada.
    - Grava `diferencas_camadas.csv`, `relatorio.json` e `manifest.json`.
