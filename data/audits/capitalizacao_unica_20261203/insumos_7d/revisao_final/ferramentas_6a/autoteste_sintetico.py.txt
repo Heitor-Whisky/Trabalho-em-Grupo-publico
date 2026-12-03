@@ -1,0 +1,298 @@
+"""Autoteste com dados SINTETICOS: companhias, exercicios (2098) e numeros inventados para teste; nada vem de companhia real.
+
+Uso: python -I -X utf8 autoteste_sintetico.py
+Escreve so em ./sintetico/. Nao abre a amostra real.
+"""
+import csv, importlib.util, io, sys
+from contextlib import redirect_stdout
+from decimal import Decimal
+from pathlib import Path
+
+AQUI = Path(__file__).resolve().parent
+S = AQUI / 'sintetico'
+S.mkdir(exist_ok=True)
+sys.dont_write_bytecode = True
+abertos, gravando = [], False
+sys.addaudithook(lambda ev, args: abertos.append(str(args[0])) if gravando and ev == 'open' else None)
+
+
+def carregar(nome):
+    spec = importlib.util.spec_from_file_location(nome, AQUI / f'{nome}.py')
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+loc, med = carregar('localizar'), carregar('medir_erro')
+feitos = 0
+
+
+def ok(nome, condicao, detalhe=''):
+    global feitos
+    if not condicao:
+        raise SystemExit(f'FALHOU: {nome} {detalhe}')
+    feitos += 1
+    print('ok  ', nome, detalhe)
+
+
+def recusa(nome, f):
+    try:
+        x = f()
+    except (ValueError, SystemExit) as e:
+        return ok(nome, True, f'-> {e}')
+    ok(nome, False, f'aceitou {x}')
+
+
+# ---------- 1. numeros e unidades ----------
+n = med.ler_numero
+for txt, un, v, passo in [('1.234,5', 'mil', '1234500', '100'), ('(234,0)', 'mil', '-234000', '100'), ('1.234,5', 'milhoes', '1234500000', '100000'),
+                          ('(50)', 'milhoes', '-50000000', '1000000'), ('-7', 'mil', '-7000', '1000'), ('−7', 'mil', '-7000', '1000'),
+                          ('R$ 1.234', 'reais', '1234', '1'), ('(R$ 3)', 'mil', '-3000', '1000'), ('1,234', 'bilhoes', '1234000000', '1000000')]:
+    ok(f'numero {txt!r} em {un}', n(txt, un) == (Decimal(v), Decimal(passo)), f'= {n(txt, un)[0]}')
+for txt in ['1,234.5', '1234.5', '1,234', '12%', '1.23', '(-5)', '-', '']:
+    recusa(f'numero recusado {txt!r}', lambda t=txt: n(t, 'milhoes'))
+ok('traco e zero so nas parcelas', n('-', 'mil', True)[0] == 0)
+for txt, un in [('R$ mil', 'mil'), ('R$ milhões', 'milhoes'), ('R$ milhoes', 'milhoes'), ('Em milhares de reais', 'mil'), ('R$', 'reais'), ('R$ M', None)]:
+    ok(f'unidade {txt!r}', med.ler_unidade(txt) == un, f'= {un}')
+
+
+# ---------- 2. PDF sintetico e localizador ----------
+def criar_pdf(paginas, caminho):
+    objs = [b'<</Type/Catalog/Pages 2 0 R>>', None, b'<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>']
+    filhos = []
+    for itens in paginas:
+        s = b''
+        for x, y, t in itens:
+            t = t.encode('cp1252')
+            for c in (b'\\', b'(', b')'):
+                t = t.replace(c, b'\\' + c)
+            s += b'BT /F1 9 Tf %d %d Td (%s) Tj ET\n' % (x, y, t)
+        objs.append(b'<</Length %d>>\nstream\n' % len(s) + s + b'\nendstream')
+        objs.append(b'<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F1 3 0 R>>>>/Contents %d 0 R>>' % len(objs))
+        filhos.append(len(objs))
+    objs[1] = b'<</Type/Pages/Count %d/Kids[%s]>>' % (len(filhos), b' '.join(b'%d 0 R' % k for k in filhos))
+    o, pos = b'%PDF-1.4\n', []
+    for i, b in enumerate(objs, 1):
+        pos.append(len(o))
+        o += b'%d 0 obj\n' % i + b + b'\nendobj\n'
+    xref = len(o)
+    o += b'xref\n0 %d\n0000000000 65535 f \n' % (len(objs) + 1) + b''.join(b'%010d 00000 n \n' % k for k in pos)
+    o += b'trailer\n<</Size %d/Root 1 0 R>>\nstartxref\n%d\n%%%%EOF\n' % (len(objs) + 1, xref)
+    Path(caminho).write_bytes(o)
+
+
+def tabela(titulos, linhas, y0=700):
+    """Desenha coluna por coluna (todos os rotulos, depois cada coluna de numeros), o caso que enganou o -layout antigo."""
+    itens = [(40, y, t) for y, t in titulos]
+    for j, x in enumerate((40, 300, 420)):
+        itens += [(x, y0 - 15 * i, l[j]) for i, l in enumerate(linhas) if l[j]]
+    return itens
+
+
+P1 = tabela([(800, 'DOCUMENTO SINTÉTICO - Consolidado'), (780, 'R$ mil')],
+            [('', '4T98', '2098'), ('Lucro líquido', '200,0', '800,0'), ('(+) Imposto de renda e contribuição social', '50,0', '134,5'),
+             ('(+) Resultado financeiro líquido', '(34,0)', '(100,0)'), ('(+) Depreciação e amortização', '100,0', '400,0'),
+             ('EBITDA (Res. CVM 156)', '316,0', '1.234,5'), ('Itens não recorrentes', '(16,0)', '(234,0)'),
+             ('EBITDA Ajustado', '300,0', '1.000,5'), ('Margem EBITDA', '10,0%', '12,0%')])
+P3 = tabela([(800, 'DOCUMENTO SINTÉTICO - Controladora (individual)'), (780, 'Em R$ milhões')],
+            [('', '4T98', '2098'), ('LAJIDA', '(10)', '(50)'), ('EBITDA', '1', '2'), ('Ajustado', '', '')])
+P4 = [(40, 800, 'DOCUMENTO SINTÉTICO - página distante'), (40, 780, 'Lucro líquido'), (300, 780, '9')]
+criar_pdf([P1, [], P3, [], P4], S / 'SINTETICO_release.pdf')
+
+gravando = True
+resumo, paginas, cand = loc.localizar(S / 'SINTETICO_release.pdf', S / 'saida_localizar')
+gravando = False
+print('      extrator:', resumo['versao_extrator'], '| avisos:', repr(resumo['avisos_do_extrator']))
+proibidos = [x for x in abertos if 'amostra' in x.lower() or 'coleta' in x.lower() or x.lower().endswith('.parquet')]
+ok('o localizador nao abriu amostra, coleta nem parquet', abertos and not proibidos, f'({len(abertos)} aberturas vistas)')
+ok('paginas contadas, inclusive as vazias', resumo['paginas'] == 5 and resumo['paginas_confirmadas_pelo_pdfinfo'])
+ok('paginas sem texto', resumo['paginas_sem_texto'] == [2, 4], str(resumo['paginas_sem_texto']))
+ok('paginas com EBITDA/LAJIDA', resumo['paginas_com_ebitda'] == [1, 3])
+ok('pagina com as quatro linhas da conciliacao', resumo['paginas_com_as_quatro_linhas'] == [1])
+ok('extrator sem aviso de sintaxe', not resumo['avisos_do_extrator'])
+por = {(c['pagina'], c['texto_literal']): c for c in cand}
+for c in cand:
+    print(f"      p{c['pagina']} [{c['categorias']}] ajuste={c['rotulo_com_ajuste']}/{c['ajuste_na_linha_vizinha']} {c['texto_literal']}")
+l = por.get((1, 'Lucro líquido | 200,0 | 800,0'))
+ok('rotulo e numeros na mesma linha (desenho por colunas)', l is not None)
+e = por.get((1, 'EBITDA (Res. CVM 156) | 316,0 | 1.234,5'))
+ok('EBITDA sem ajuste, com CVM no rotulo', e and e['rotulo_com_ajuste'] == 'nao' and e['rotulo_declara_cvm'] == 'sim')
+j = por.get((1, 'EBITDA Ajustado | 300,0 | 1.000,5'))
+ok('resultado financeiro liquido nao conta como lucro liquido', paginas[0]['lucro_liquido'] == 1 and paginas[0]['resultado_financeiro'] == 1)
+ok('EBITDA Ajustado marcado', j and j['rotulo_com_ajuste'] == 'sim')
+ok('linhas de ajuste listadas, inclusive o rotulo quebrado', {'Itens não recorrentes | (16,0) | (234,0)', 'Ajustado'} <=
+   {c['texto_literal'] for c in cand if 'ajuste' in c['categorias'].split(';')})
+ok('margem marcada', any(c['margem'] == 'sim' for c in cand))
+f = [c for c in cand if c['texto_literal'].startswith('EBITDA | 1')]
+ok('ajuste na linha seguinte aparece como vizinho', f and f[0]['rotulo_com_ajuste'] == 'nao' and f[0]['ajuste_na_linha_vizinha'] == 'sim')
+ok('parenteses guardados como impressos', any('(50)' in c['numeros_na_ordem_impressa'] for c in cand))
+ok('unidades, escopos e periodos listados', all(any(x in c['categorias'].split(';') and c['pagina'] == p for c in cand)
+                                              for p in (1, 3) for x in ('unidade', 'escopo', 'periodo')))
+ok('trimestre e ano na mesma linha', any(c['periodo_citado'] == 'trimestre_e_ano' for c in cand))
+ok('pagina longe de EBITDA: contada, mas nao listada', paginas[4]['lucro_liquido'] == 1 and not any(c['pagina'] == 5 for c in cand))
+ok('nenhuma coluna de valor escolhido', not any('reais' in k or 'escolh' in k for k in cand[0]))
+(S / 'SINTETICO_nao_e_pdf.pdf').write_text('<html>SINTETICO</html>', encoding='utf-8')
+recusa('HTML com nome de PDF', lambda: loc.localizar(S / 'SINTETICO_nao_e_pdf.pdf', S / 'saida_localizar'))
+
+
+# ---------- 3. amostra e coleta sinteticas ----------
+def am(i, estrato, papel, ordem, ebit, dva, dfc, niveis):
+    r = {'company_id': f'SINTETICA_{i}', 'name': f'COMPANHIA SINTETICA {i}', 'reference_date': '2098-12-31',
+         'estrato': estrato, 'papel': papel, 'ordem_no_estrato': ordem}
+    for (rod, suf), nivel in zip(med.RODADAS.items(), niveis):
+        soma = ebit + dva
+        r |= {'ebit_ttm' + suf: ebit, 'dda_dva_ttm' + suf: dva, 'dda_dfc_candidate_ttm' + suf: '' if dfc is None else dfc,
+              'ebitda_ttm' + suf: soma if nivel == 'validado' else '',
+              'ebitda_estimated_ttm' + suf: soma if nivel in ('validado', 'estimado') else '', 'nivel_' + rod: nivel}
+    return r
+
+
+V, E, N = 'validado', 'estimado', 'vazio'
+A, B = 'sintetico_a', 'sintetico_b'
+amostra = [
+    am('T1', A, 'titular', 1, 846845, 400000, 388500, (V, V)),         # divulgado 1.234.500: erro DVA = +1%
+    am('T2', A, 'titular', 2, -334000, 100000, None, (E, V)),          # divulgado -234.000: perto de zero
+    am('T3', A, 'titular', 3, -65000000, 20000000, 10000000, (V, V)),  # divulgado -50 mi, calculado -45 mi: +10%
+    am('T4', A, 'titular', 4, 1, 1, 1, (V, V)),                        # falta; R1 tambem falta; R2 e lida
+    am('T5', A, 'titular', 5, 90000000, 10000000, 10000000, (V, V)),   # so EBITDA ajustado
+    am('T6', A, 'titular', 6, -10000000, 5000000, 5000000, (E, E)),    # divulgado 20 mi, calculado -5 mi: -125%
+    am('R1', A, 'reserva', 7, 1, 1, 1, (V, V)),
+    am('R2', A, 'reserva', 8, 80000000, 18000000, 20000000, (N, V)),   # divulgado 100 mi, calculado 98 mi: -2%
+    am('R3', A, 'reserva', 9, 1, 1, 1, (V, V)),
+    am('T7', B, 'titular', 1, 70000000, 30000000, 30000000, (N, E)),   # divulgado 100 mi sem prova da definicao
+    am('T8', B, 'titular', 2, 1, 1, 1, (N, N)),                        # falta e nao ha reserva
+]
+gravar = med.gravar
+gravar(S / 'SINTETICA_amostra.csv', amostra, list(amostra[0]))
+
+
+def linha(i, estrato, papel='titular', **k):
+    r = dict.fromkeys(med.COLUNAS, '') | {'company_id': f'SINTETICA_{i}', 'companhia': f'COMPANHIA SINTETICA {i}', 'exercicio': '2098',
+                                          'estrato': estrato, 'papel': papel, 'lido_por': 'leitor sintetico', 'lido_em': '2098-01-01'}
+    return r | k
+
+
+def lido(i, estrato, valor, unidade='mil', papel='titular', rotulo='EBITDA', fundamento='rotulo_sem_qualificador', **k):
+    reais = str(n(valor, unidade)[0]) if valor else ''
+    base = dict(situacao='lido', tipo_documento='Press-release', protocolo=f'SINTETICO-{i}', sha256=resumo['sha256'], pagina='1',
+                escopo='consolidado', periodo='exercicio', coluna_literal='2098', unidade_literal={'mil': 'R$ mil', 'milhoes': 'R$ milhões'}[unidade],
+                unidade=unidade, cvm_rotulo_literal=rotulo if valor else '', cvm_valor_impresso=valor, cvm_valor_reais=reais,
+                cvm_fundamento=fundamento if valor else '', ajustado_presenca='nao', conciliacao_fecha='nao_apresentada',
+                conferido_por='conferente sintetico', conferencia='imagem_da_pagina')
+    return linha(i, estrato, papel, **(base | k))
+
+
+CONC = {'conciliacao_convencao': 'somada_como_impressa', 'conciliacao_pagina': '1', 'conciliacao_fecha': 'sim'}
+for p, rot, imp, rea in [('lucro_liquido', 'Lucro líquido', '800,0', '800000'), ('tributos', 'Imposto de renda e contribuição social', '134,5', '134500'),
+                         ('resultado_financeiro', 'Resultado financeiro líquido', '(100,0)', '-100000'), ('dda', 'Depreciação e amortização', '400,0', '400000')]:
+    CONC |= {f'{p}_rotulo_literal': rot, f'{p}_impresso': imp, f'{p}_reais': rea}
+AJ = dict(ajustado_presenca='sim', ajustado_pagina='1', ajustado_rotulo_literal='EBITDA Ajustado')
+t1 = lido('T1', A, '1.234,5', fundamento='conciliacao', **CONC, **AJ, ajustado_valor_impresso='1.000,5', ajustado_valor_reais='1000500')
+decl = dict(rotulo='EBITDA (Res. CVM 156)', fundamento='declarado')
+coleta = [
+    t1, lido('T2', A, '(234,0)', **decl), lido('T3', A, '(50)', 'milhoes', **decl),
+    linha('T4', A, situacao='falta', motivo_falta='sem_ebitda'),
+    lido('T5', A, '', 'milhoes', **AJ, ajustado_valor_impresso='110', ajustado_valor_reais='110000000'),
+    lido('T6', A, '20,0', 'milhoes', **decl),
+    linha('R1', A, 'reserva', situacao='falta', motivo_falta='so_trimestre', substitui_company_id='SINTETICA_T4', substitui_exercicio='2098'),
+    lido('R2', A, '100,0', 'milhoes', 'reserva', **decl, substitui_company_id='SINTETICA_T4', substitui_exercicio='2098'),
+    lido('T7', B, '100,0', 'milhoes'),
+    linha('T8', B, situacao='falta', motivo_falta='sem_documento'),
+]
+
+
+def rodar(linhas, pasta, **k):
+    gravar(S / f'SINTETICA_coleta_{pasta}.csv', linhas, med.COLUNAS)
+    b = io.StringIO()
+    with redirect_stdout(b):
+        r = med.medir(S / f'SINTETICA_coleta_{pasta}.csv', S / 'SINTETICA_amostra.csv', S / f'saida_medir_{pasta}', **k)
+    print('      ', b.getvalue().strip().replace('\n', '\n       '))
+    return r
+
+
+# ---------- 4. medicao com resultados feitos a mao ----------
+cod, res, det, vagas, prob = rodar(coleta, 'completa')
+ok('coleta completa aceita', cod == 0 and not prob, str(prob))
+ok('situacao de cada vaga', [v['situacao'] for v in vagas] == ['titular_lido'] * 3 + ['reserva_lida'] + ['titular_lido'] * 3 + ['falta_sem_reserva'])
+R = {(r['estrato'], r['rodada'], r['medida'], r['referencia']): r for r in res}
+
+
+def confere(nome, chave, **esperado):
+    obtido = {k: R[chave][k] for k in esperado}
+    ok(nome, all(abs(obtido[k] - v) < 1e-9 if isinstance(v, float) and obtido[k] != '' else obtido[k] == v for k, v in esperado.items()), str(obtido))
+
+
+# dfc2, validado ou estimado: T1 +1%, T3 +10%, T6 -125%, R2 -2%; T2 perto de zero; T5 sem referencia CVM
+confere('dfc2 validado_ou_estimado/cvm', (A, 'dfc2', 'validado_ou_estimado', 'cvm'), vagas=6, sem_leitura=0, sem_referencia=1,
+        sem_calculado=0, perto_de_zero=1, medidas=4, por_reserva_nas_medidas=1, divulgado_negativo_nas_medidas=1,
+        sinais_opostos_nas_medidas=1, erro_mediano=-0.005, abs_mediano=0.06, erro_p90=0.073, abs_p90=0.905, ate_1pct=1, ate_5pct=2,
+        parcela_ate_1pct=0.25, parcela_ate_5pct=0.5, perto_de_zero_dif_abs_mediana_reais=0)
+confere('dfc2 validado/cvm: T6 e estimado, falta calculado', (A, 'dfc2', 'validado', 'cvm'), sem_calculado=1, perto_de_zero=1, medidas=3,
+        com_referencia=5, com_calculado=4, cobertura_sobre_referencias=0.8)
+confere('dfc2 estimado/cvm: so T6, -125%', (A, 'dfc2', 'estimado', 'cvm'), sem_calculado=4, medidas=1, erro_mediano=-1.25)
+confere('bloco8_3 validado/cvm: R2 vazio, T2 e T6 estimados', (A, 'bloco8_3', 'validado', 'cvm'), sem_calculado=3, perto_de_zero=0, medidas=2,
+        erro_mediano=0.055)
+confere('bloco8_3 validado_ou_estimado/cvm', (A, 'bloco8_3', 'validado_ou_estimado', 'cvm'), sem_calculado=1, perto_de_zero=1, medidas=3)
+# ajustado: T1 (1.246.845 contra 1.000.500) e T5 (100 mi contra 110 mi)
+confere('ajustado separado', (A, 'dfc2', 'validado', 'ajustado'), sem_referencia=4, medidas=2, abs_mediano=(0.246221889055 + 0.090909090909) / 2)
+confere('EBIT + DFC: T2 sem DFC', (A, 'dfc2', 'ebit_mais_dfc', 'cvm'), sem_calculado=1, perto_de_zero=0, medidas=4)
+confere('EBIT + DVA sem pareamento', (A, 'dfc2', 'ebit_mais_dva', 'cvm'), sem_calculado=0, perto_de_zero=1, medidas=4)
+# EBIT + DFC: T1 1.235.345 (+0,068%), T3 -55 mi (-10%), T6 -5 mi (-125%), R2 100 mi (0%)
+for m, media in (('ebit_mais_dva_pareado', -0.005), ('ebit_mais_dfc_pareado', -0.05)):
+    confere(f'{m}: mesmas vagas', (A, 'dfc2', m, 'cvm'), sem_calculado=1, perto_de_zero=0, medidas=4, erro_mediano=media)
+confere('sem prova fica separado', (B, 'dfc2', 'estimado', 'cvm_sem_prova'), vagas=2, sem_leitura=1, medidas=1, erro_mediano=0.0)
+confere('sem prova nao entra em cvm', (B, 'dfc2', 'estimado', 'cvm'), sem_leitura=1, sem_referencia=1, medidas=0, erro_mediano='')
+confere('total nao ponderado', (med.GERAL, 'dfc2', 'validado_ou_estimado', 'cvm'), vagas=8, sem_leitura=1, sem_referencia=2, perto_de_zero=1, medidas=4)
+ok('linhas do resumo: 3 estratos x 2 rodadas x 7 medidas x 3 referencias', len(res) == 126, str(len(res)))
+ok('linhas do detalhe: 8 vagas x 2 x 7 x 3', len(det) == 336, str(len(det)))
+with open(S / 'saida_medir_completa/contagens.csv', encoding='utf-8-sig') as h:
+    cont = list(csv.DictReader(h))
+for c in cont:
+    print('      ', c)
+soma = lambda conj: sum(int(c['n']) for c in cont if c['conjunto'] == conj)
+ok('contagens: 8 vagas e 3 reservas, nenhuma perdida', (soma('vaga'), soma('reserva')) == (8, 3))
+ok('reservas por situacao', sorted(c['situacao'] for c in cont if c['conjunto'] == 'reserva') == ['com_falta', 'lida_usada', 'nao_usada'])
+ok('motivos das faltas guardados', {c['motivo_falta'] for c in cont} >= {'sem_ebitda', 'so_trimestre', 'sem_documento'})
+
+# ---------- 5. travas ----------
+cod, res2, *_ = rodar([r for r in coleta if r['company_id'] != 'SINTETICA_T1'], 'pendente')
+ok('titular nao coletado bloqueia', cod == 3 and res2 is None and not (S / 'saida_medir_pendente/erro_por_estrato.csv').exists())
+cod, res2, _, vg, _ = rodar([r for r in coleta if r['company_id'] != 'SINTETICA_T1'], 'parcial', parcial=True)
+ok('--parcial mede e conta a vaga nao coletada', cod == 0 and vg[0]['situacao'] == 'nao_coletado')
+cod, _, _, vg, _ = rodar([r for r in coleta if r['company_id'] != 'SINTETICA_R2'], 'sub_pendente')
+ok('falta com reserva livre fica pendente', cod == 3 and vg[3]['situacao'] == 'substituicao_pendente')
+cod, _, _, vg, pr = rodar([r for r in coleta if r['company_id'] != 'SINTETICA_R1'], 'fora_de_ordem')
+ok('reserva fora da ordem reprova', cod == 3 and any('fora da ordem' in m for _, m in pr), str(pr))
+cod, _, _, _, pr = rodar(coleta + [linha('X9', A, situacao='falta', motivo_falta='sem_ebitda')], 'fora_da_amostra')
+ok('linha fora da amostra bloqueia e aparece', cod == 3 and not pr and 'SINTETICA_X9' in (S / 'saida_medir_fora_da_amostra/validacao.csv').read_text('utf-8-sig'))
+recusa('chave repetida', lambda: rodar(coleta + [coleta[0]], 'repetida'))
+a1 = {k: str(v) for k, v in amostra[0].items()}
+for nome, muda, trecho in [
+        ('escala errada', {'cvm_valor_reais': '1234500000'}, 'impresso vezes a unidade'),
+        ('unidade diferente do texto', {'unidade_literal': 'R$ milhões'}, 'unidade diferente'),
+        ('ajustado no campo cvm', {'cvm_rotulo_literal': 'EBITDA Ajustado'}, 'ajuste no campo cvm'),
+        ('trimestre no lugar do ano', {'periodo': 'trimestre'}, 'periodo'),
+        ('individual havendo consolidado', {'escopo': 'individual'}, 'escopo'),
+        ('conciliacao que nao fecha', {'dda_impresso': '500,0', 'dda_reais': '500000'}, "refeita da 'nao'"),
+        ('convencao mista nao prova', {'conciliacao_convencao': 'mista', 'conciliacao_fecha': 'nao_verificavel'}, 'sem conta que fecha'),
+        ('sinal trocado so para fechar', {'resultado_financeiro_impresso': '100,0'}, 'resultado_financeiro_reais'),
+        ('sem conferente', {'conferido_por': ''}, 'conferido_por'),
+        ('operacoes continuadas', {'cvm_rotulo_literal': 'EBITDA das operações continuadas'}, 'A CONFIRMAR')]:
+    pr = med.validar(t1 | muda, a1)
+    ok(f'reprovada: {nome}', any(trecho in m for m in pr), str(pr))
+ok('declarado pela nota, mesmo que ela cite ajuste', not med.validar(t1 | {'cvm_fundamento': 'declarado', 'cvm_nota_literal': 'Nota sintética: EBITDA conforme CVM, não ajustado'}, a1))
+ok('declarado sem CVM no rotulo nem na nota reprova', any('nem na nota' in m for m in med.validar(t1 | {'cvm_fundamento': 'declarado'}, a1)))
+dre = t1 | {'conciliacao_convencao': 'sinal_da_dre', 'tributos_impresso': '(134,5)', 'resultado_financeiro_impresso': '100,0', 'dda_impresso': '(400,0)'}
+ok('conciliacao com o sinal da DRE', not med.validar(dre, a1))
+duas = t1 | {'tributos_impresso': '100,0 ; 34,5'}
+ok('parcela impressa em duas linhas', not med.validar(duas, a1))
+
+# ---------- 6. chaves cegas e contrato ----------
+med.exportar_chaves(S / 'SINTETICA_amostra.csv', S / 'SINTETICA_chaves.csv')
+with open(S / 'SINTETICA_chaves.csv', encoding='utf-8-sig') as h:
+    cab = next(csv.reader(h))
+ok('chaves sem nenhum valor calculado', cab == med.CHAVES, str(cab))
+fmt = (AQUI / 'FORMATO_COLETA.md').read_text('utf-8')
+ok('FORMATO_COLETA.md traz todas as colunas, motivos e fundamentos',
+   not [c for c in [*med.COLUNAS, *med.MOTIVOS, *med.FUNDAMENTOS, *med.CONFERENCIAS] if f'`{c}`' not in fmt], f'({len(med.COLUNAS)} colunas)')
+print(f'TODAS AS {feitos} CONFERENCIAS PASSARAM (dados sinteticos)')

@@ -1,0 +1,43 @@
+"""Frente 7d, decisao 2: mede valor de mercado / capital social do FRE e / patrimonio liquido em todas as companhias. So leitura; nao aplica nada.
+Capital: ultimo FRE com tabela entregue ate a data (sem informacao do futuro). PL: equity_total do painel bloco8_3 com knowledge_date ate a data."""
+import csv, io, sys, zipfile
+from pathlib import Path
+import numpy as np, pandas as pd
+RAIZ, S = Path(sys.argv[1]), Path(__file__).resolve().parent
+c = pd.read_parquet(RAIZ/'data/research/ff3_capitalizacao_auditoria_20261128/capitalizacao_documental_contemporanea.parquet',
+                    columns=['company_id', 'ano_mes', 'finalidade', 'd', 'a', 'me_documental', 'preco_mais_liquida'])
+c = c[c.me_documental.gt(0)].copy(); c['a'] = pd.to_datetime(c.a).astype('datetime64[us]'); c['d'] = pd.to_datetime(c.d).astype('datetime64[us]')
+linhas = []
+for ano in range(2010, 2021):
+    z = zipfile.ZipFile(RAIZ/f'data/audits/capital_2011_2019_20261129/fontes/fre_cia_aberta_{ano}.zip')
+    with z.open(f'fre_cia_aberta_{ano}.csv') as h: idx = {r['ID_DOC']: ('BR_CVM_'+r['CD_CVM'].zfill(6), r['DT_RECEB']) for r in csv.DictReader(io.TextIOWrapper(h, 'latin1'), delimiter=';')}
+    with z.open(f'fre_cia_aberta_capital_social_{ano}.csv') as h:
+        for r in csv.DictReader(io.TextIOWrapper(h, 'latin1'), delimiter=';'):
+            if r['ID_Documento'] in idx and r['Tipo_Capital'] != 'Capital Autorizado' and float(r['Valor_Capital'] or 0) > 0:
+                linhas.append((*idx[r['ID_Documento']], r['ID_Documento'], r['Data_Autorizacao_Aprovacao'], float(r['Valor_Capital'])))
+k = pd.DataFrame(linhas, columns=['company_id', 'entrega', 'doc_capital', 'aprovacao', 'capital'])
+for x in ('entrega', 'aprovacao'): k[x] = pd.to_datetime(k[x], errors='coerce').astype('datetime64[us]')
+k = k[k.aprovacao.isna() | (k.aprovacao <= k.entrega)]
+# uma posicao por documento: a aprovacao mais recente; empate, o maior valor
+k = k.sort_values(['entrega', 'doc_capital', 'aprovacao', 'capital'], na_position='first').drop_duplicates(['company_id', 'doc_capital'], keep='last')
+c = pd.merge_asof(c.sort_values('a'), k.sort_values('entrega')[['company_id', 'entrega', 'doc_capital', 'capital']], left_on='a', right_on='entrega', by='company_id')
+p = pd.read_parquet(RAIZ/'data/live/bloco8_3/painel_fundamentos.parquet', columns=['company_id', 'knowledge_date', 'reference_date', 'equity_total'])
+for x in ('knowledge_date', 'reference_date'): p[x] = pd.to_datetime(p[x]).astype('datetime64[us]')
+p = p[p.equity_total.notna() & p.knowledge_date.notna()].sort_values(['knowledge_date', 'reference_date'])
+c = pd.merge_asof(c.sort_values('a'), p, left_on='a', right_on='knowledge_date', by='company_id')
+c['me_sobre_capital'] = c.me_documental/c.capital
+c['me_sobre_pl'] = c.me_documental/c.equity_total.where(c.equity_total > 0)
+q = [.0005, .001, .01, .05, .5, .95, .99, .999, .9995]
+res = pd.DataFrame({m: c[m].describe(percentiles=q) for m in ('me_sobre_capital', 'me_sobre_pl')}); res.to_csv(S/'distribuicao.csv', encoding='utf-8-sig')
+print('linhas com valor', len(c), 'com capital', c.capital.notna().sum(), 'com PL > 0', c.me_sobre_pl.notna().sum(), 'companhias', c.company_id.nunique()); print(res.round(6).to_string())
+t = []
+for lim in (100, 300, 1000, 3000, 10000, 100000):
+    for nome, m in (('capital', 'me_sobre_capital'), ('pl', 'me_sobre_pl')):
+        for lado, f in (('acima', c[m] > lim), ('abaixo', c[m] < 1/lim)): t.append((lim, nome, lado, int(f.sum()), c.company_id[f].nunique()))
+    f = (c.me_sobre_capital > lim) & (c.me_sobre_pl > lim); t.append((lim, 'ambos', 'acima', int(f.sum()), c.company_id[f].nunique()))
+    f = (c.me_sobre_capital < 1/lim) & (c.me_sobre_pl < 1/lim); t.append((lim, 'ambos', 'abaixo', int(f.sum()), c.company_id[f].nunique()))
+t = pd.DataFrame(t, columns=['limite', 'denominador', 'lado', 'linhas', 'companhias']); t.to_csv(S/'linhas_por_limite.csv', index=False, encoding='utf-8-sig'); print(t.to_string(index=False))
+x = c[(c.me_sobre_capital > 100) | (c.me_sobre_pl > 100) | (c.me_sobre_capital < .01) | (c.me_sobre_pl < .01)].sort_values('me_sobre_capital', ascending=False); x.to_csv(S/'casos_extremos.csv', index=False, encoding='utf-8-sig')
+g = x.groupby('company_id').agg(n=('a', 'size'), ini=('ano_mes', 'min'), fim=('ano_mes', 'max'), cap_max=('me_sobre_capital', 'max'), cap_min=('me_sobre_capital', 'min'), pl_max=('me_sobre_pl', 'max'), pl_min=('me_sobre_pl', 'min')).sort_values('cap_max', ascending=False)
+b = set(pd.read_parquet(RAIZ/'data/live/bases/viva_20261125_auditoria/base_principal.parquet', columns=['company_id']).company_id); g['na_base'] = g.index.isin(b)
+print(g.head(40).round(4).to_string()); print(len(g))

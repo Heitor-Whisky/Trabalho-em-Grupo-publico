@@ -1,0 +1,35 @@
+"""Liga cada linha (companhia, data) ao seu ultimo FRE e diz que tipos de quantidade ele traz. NAO escolhe quantidade.
+Uso: python -I -X utf8 resumir_fre.py (depois de ler_fre.py). Saida: fre_linhas_resumo.csv."""
+import csv
+from collections import Counter, defaultdict
+from pathlib import Path
+
+S = Path(__file__).resolve().parent
+ler = lambda n: list(csv.DictReader(open(S/n, encoding='utf-8-sig')))
+pos = defaultdict(list)
+for p in ler('fre_capital_lido.csv'):
+    pos[p['doc']].append(p)
+linhas = [r | dict(visao='mensal') for r in ler('fre_a_baixar_se_aprovado.csv')] + [r | dict(visao='dezembro') for r in ler('fre_extra_dezembro.csv')]
+out = []
+for r in linhas:
+    q = {}  # tipo -> quantidades da aprovacao mais recente desse tipo (pode haver mais de uma)
+    for t in ('emitido', 'subscrito', 'integralizado'):
+        v = [p for p in pos[r['doc']] if p['tipo'] == t and float(p['total'] or 0) > 0]
+        if v:
+            m = max(p['aprovacao'] for p in v)
+            q[t] = sorted({(p['on'], p['pn']) for p in v if p['aprovacao'] == m})
+    valores = {x for v in q.values() for x in v}
+    estado = ('sem_quantidade' if not q else 'mais_de_uma_no_tipo' if any(len(v) > 1 for v in q.values())
+              else 'iguais' if len(valores) == 1 else 'diferentes')
+    out.append({k: r[k] for k in ('company_id', 'mes', 'visao', 'causa', 'doc', 'versao', 'entrega')} | dict(
+        tipos=';'.join(q), estado=estado, quantidades=' | '.join(f"{t} " + ' ou '.join(f'ON {a} PN {b}' for a, b in v) for t, v in q.items())))
+with open(S/'fre_linhas_resumo.csv', 'w', encoding='utf-8-sig', newline='') as h:
+    w = csv.DictWriter(h, out[0].keys()); w.writeheader(); w.writerows(out)
+print('linhas', len(out), 'documentos', len({o['doc'] for o in out}))
+for v in ('mensal', 'dezembro'):
+    for c in sorted({o['causa'] for o in out}):
+        print(v, c, dict(Counter(o['estado'] for o in out if o['visao'] == v and o['causa'] == c)))
+print('por mes (mensal):')
+for m in sorted({o['mes'] for o in out}):
+    print('  ', m, dict(Counter(o['estado'] for o in out if o['mes'] == m and o['visao'] == 'mensal')))
+print('tipos que aparecem', Counter(o['tipos'] for o in out).most_common())

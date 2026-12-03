@@ -1,0 +1,139 @@
+"""Por que as linhas "sem_quantidade_FRE_com_tabela" nao tem quantidade. So leitura, sem rede; grava causas.csv e
+documentos.csv nesta pasta. Uso: python -I -X utf8 diagnosticar.py <raiz do repositorio>
+Le o calculo de origem (FF3 v2.23, variante contemporanea) na pasta irma "Trabalho Fama 3 Fatores"."""
+import csv, hashlib, io, math, sys, zipfile
+from datetime import date
+from pathlib import Path
+import polars as pl
+
+R = Path(sys.argv[1]).resolve(); S = Path(__file__).resolve().parent
+F = R.parent/'Trabalho Fama 3 Fatores'; V = F/'ff3_v2_23'; C = V/'variantes/contemporanea/dados'; V2 = F/'ff3_v2/dados'
+Z = R/'data/audits/capital_2011_2019_20261129/fontes'; CAP = 'capitalizacao_documental_contemporanea.parquet'
+sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+D = date.fromisoformat
+PRIOR = {'Capital Integralizado': 0, 'Capital Emitido': 1, 'Capital Subscrito': 2}
+
+# 1. linhagem: a origem e copia do FF3; as fontes e o codigo sao os da rodada
+print('origem == FF3 contemporanea:', sha(R/'data/research/ff3_capitalizacao_20261016'/CAP) == sha(C/'capitalizacao_documental.parquet'))
+man2 = (F/'ff3_v2/manifest.json').read_text('utf8')
+for a in (2010, 2011, 2012): print(f'zip FRE {a} no manifesto do FF3 v2:', sha(Z/f'fre_cia_aberta_{a}.zip') in man2)
+cong, man = (V/'congelamento_v2_23.json').read_text('utf8'), (V/'manifest.json').read_text('utf8')
+for s in ('e02_documentos_acoes.py', 'e04_capitalizacao.py'):
+    h = sha(V/'scripts'/s); print(s, h, '| no congelamento:', h in cong, '| no manifesto:', h in man)
+manc = (V/'variantes/contemporanea/manifest.json').read_text('utf8')
+for s in ('e02_documentos_acoes.py', 'e04_capitalizacao.py'): print(s, '| no manifesto da variante contemporanea:', sha(V/'scripts'/s) in manc)
+h = sha(F/'ff3_v2/scripts/v2_04_fontes_cvm.py'); print('v2_04_fontes_cvm.py', h, '| no manifesto v2:', h in man2)
+
+m = pl.read_csv(S.parent/'cobertura_2010_2011.csv').filter(pl.col('causa') == 'sem_quantidade_FRE_com_tabela').with_columns(pl.col('d', 'a').str.to_date())
+ids = m['company_id'].unique().sort().to_list(); I = pl.col('company_id').is_in(ids)
+K, EST = ['company_id', 'ano_mes', 'finalidade'], ['estado_ON', 'estado_PN', 'q_ON', 'q_PN']
+at = pl.read_parquet(R/'data/research/ff3_capitalizacao_auditoria_20261128'/CAP, columns=K+EST+['E']).filter(I)
+og = pl.read_parquet(R/'data/research/ff3_capitalizacao_20261016'/CAP, columns=K+EST).filter(I)
+x = m.select(K).join(at, on=K, how='left', validate='1:1'); y = m.select(K).join(og, on=K, how='left', validate='1:1')
+print('estado e q iguais a origem nas', x.height, 'linhas:', x.select(K+EST).equals(y.select(K+EST)), '| entidade == company_id:', (x['E'] == x['company_id']).all())
+
+# 2. entradas e decisoes guardadas do motor
+raw = pl.read_parquet(V2/'fre_capital.parquet')
+dist = pl.read_parquet(V2/'fre_distribuicao.parquet').filter(I)
+aceitos = pl.read_parquet(C/'cadeia_entradas_fre.parquet', columns=['company_id', 'especie', 'doc_id', 'data_pub', 'emitidas']).filter(I)
+ruins = pl.read_parquet(C/'acoes_docs_descartados.parquet')
+temp = pl.read_parquet(C/'acoes_docs_emitidas_temporal.parquet', columns=['company_id', 'especie', 'tipo_doc', 'doc_id', 'data_pub', 'estado_desde', 'estado_ate']).filter(I)
+emp = dict(pl.read_parquet(V2/'empresas_v2.parquet', columns=['company_id', 'cnpj14']).filter(I).iter_rows())
+t = pl.col('dif_log_distribuicao')
+print('descartes do filtro (todos os anos):', ruins.height, '| NaN', int(ruins['dif_log_distribuicao'].is_nan().sum()), '| infinito', int(ruins['dif_log_distribuicao'].is_infinite().sum()))
+print('Polars', pl.__version__, 'NaN > 2 =', pl.Series([float('nan')]).gt(2)[0])
+# selecao da linha unica por (empresa, ano_fre), como em e02:44-48
+sel = (raw.filter(I & pl.col('Tipo_Capital').is_in(list(PRIOR))).with_columns(pl.col('Tipo_Capital').replace_strict(PRIOR).alias('_p'),
+       pl.col('Data_Autorizacao_Aprovacao').str.to_date(strict=False).alias('aprov'), pl.col('data_entrega').str.to_date(strict=False).alias('entrega'))
+       .filter(pl.col('entrega').is_not_null()).sort('company_id', 'ano_fre', '_p', 'aprov', descending=[False, False, False, True])
+       .unique(['company_id', 'ano_fre'], keep='first', maintain_order=True))
+SEL = {(r['company_id'], r['ano_fre']): r for r in sel.iter_rows(named=True)}
+
+# 3. documentos dos ZIPs
+idx, tab = [], {}
+for ano in (2010, 2011, 2012):
+    z = zipfile.ZipFile(Z/f'fre_cia_aberta_{ano}.zip')
+    ler = lambda n: csv.DictReader(io.TextIOWrapper(z.open(n), 'latin1'), delimiter=';')
+    for r in ler(f'fre_cia_aberta_{ano}.csv'):
+        c = 'BR_CVM_'+r['CD_CVM'].zfill(6)
+        if c in ids: idx.append(dict(c=c, doc=r['ID_DOC'], versao=int(r['VERSAO']), entrega=D(r['DT_RECEB']), ano=ano, cnpj=''.join(filter(str.isdigit, r['CNPJ_CIA']))))
+    for r in ler(f'fre_cia_aberta_capital_social_{ano}.csv'): tab.setdefault(r['ID_Documento'], []).append(r)
+print('CNPJ do ZIP == CNPJ do motor em todos os documentos:', all(i['cnpj'] == emp[i['c']] for i in idx))
+
+# a parte que discorda foi lida nas tabelas do proprio FRE e no FRE posterior (NOTA.md); nao muda o veredito
+LADO = {'008575': 'distribuicao', '015253': 'distribuicao', '019771': 'distribuicao', '020931': 'distribuicao',
+        '016993': 'quadro_17_1', '020370': 'quadro_17_1', '022365': 'quadro_17_1'}
+
+# leitura das linhas do proprio documento e da escala de preco (NOTA.md); nao muda o veredito
+SERVE = {('016993', '7037'): 'nao: total 1000 vezes o implicito na distribuicao', ('020370', '4789'): 'nao: linha escolhida e um aumento',
+         ('022365', '5396'): 'nao: linha escolhida e um aumento', ('020516', '10514'): 'nao: linha escolhida e zero (Emitido = 113000000)',
+         ('022365', '18076'): 'nao: linha escolhida e um aumento',
+         ('022330', '6579'): 'duvida: 1000 acoes, aprovacao de 2006'}
+
+def explica(c, i):
+    """Decisao do motor sobre um documento, so com o que ele gravou e com a selecao refeita."""
+    s = SEL.get((c, i['ano']))
+    if aceitos.filter(pl.col('company_id') == c, pl.col('doc_id') == i['doc']).height: return 'aceito', s
+    if s is None or s['ID_Documento'] != i['doc']:
+        na_fonte = raw.filter(pl.col('company_id') == c, pl.col('ID_Documento') == i['doc'], pl.col('data_entrega').is_not_null()).height
+        return ('outro_documento_do_mesmo_ano_fre' if s is not None and na_fonte else 'sem_explicacao'), s
+    r = ruins.filter(pl.col('company_id') == c, pl.col('ID_Documento') == i['doc'])
+    if not r.height: return 'sem_explicacao', s
+    v = r['dif_log_distribuicao'][0]
+    if float(s['Quantidade_Total_Acoes'] or 0) == 0: return 'linha_escolhida_do_17_1_com_zero', s
+    if math.isnan(v): return 'distribuicao_zero_sobre_zero_NaN', s
+    if math.isinf(v): return 'distribuicao_com_percentual_zero_infinito', s
+    return 'divergencia_finita_'+LADO.get(c[-6:], 'sem_lado_classificado'), s
+
+REGRA = {'distribuicao': 'ff3_v2_23/scripts/e02_documentos_acoes.py:49-54', 'linha_esc': 'ff3_v2_23/scripts/e02_documentos_acoes.py:44-48 e 51-54',
+         'divergenc': 'ff3_v2_23/scripts/e02_documentos_acoes.py:49-54', 'outro_doc': 'ff3_v2_23/scripts/e02_documentos_acoes.py:48'}
+docs, out = {}, []
+for r in m.sort('finalidade', 'mes', 'company_id').iter_rows(named=True):
+    c, a, d = r['company_id'], r['a'], r['d']
+    ate = sorted((i for i in idx if i['c'] == c and i['entrega'] <= a), key=lambda i: (i['entrega'], int(i['doc'])))
+    com = [i for i in ate if any(q['Tipo_Capital'] != 'Capital Autorizado' and int(q['Quantidade_Total_Acoes'] or 0) > 0 for q in tab.get(i['doc'], []))]
+    ult, us = ate[-1], com[-1]  # sem documento com tabela o script para aqui
+    dec = [explica(c, i) for i in com]
+    causa, s = dec[-1]
+    esp = [e for e in ('ON', 'PN') if r[f'estado_{e}'] == 'ausente']
+    usaveis = temp.filter(pl.col('company_id') == c, pl.col('especie').is_in(esp), pl.col('data_pub') <= a, pl.col('estado_desde') <= a,
+                          pl.col('estado_ate').is_null() | (pl.col('estado_ate') > a)).height
+    provado = usaveis == 0 and all(k[0] not in ('aceito', 'sem_explicacao') for k in dec)
+    q = [k for k in tab[us['doc']] if k['Tipo_Capital'] != 'Capital Autorizado' and int(k['Quantidade_Total_Acoes'] or 0) > 0]
+    selecionado = s is not None and s['ID_Documento'] == us['doc']
+    qsel = float(s['Quantidade_Total_Acoes'] or 0) if selecionado else max(float(k['Quantidade_Total_Acoes']) for k in q)
+    aprov = s['aprov'] if selecionado else max(D(k['Data_Autorizacao_Aprovacao']) for k in q if k['Data_Autorizacao_Aprovacao'])
+    di = dist.filter(pl.col('company_id') == c, pl.col('ID_Documento') == us['doc'])
+    rr = ruins.filter(pl.col('company_id') == c, pl.col('ID_Documento') == us['doc'])
+    pos = aceitos.filter(pl.col('company_id') == c, pl.col('data_pub') > us['entrega']).group_by('doc_id', 'data_pub').agg(pl.col('emitidas').sum()).sort('data_pub', 'doc_id')
+    p = pos.row(0, named=True) if pos.height else {}
+    out.append(dict(company_id=c, finalidade=r['finalidade'], mes=r['mes'], d=d, a=a, estado_ON=r['estado_ON'], estado_PN=r['estado_PN'], classes_ausentes='+'.join(esp),
+        veredito='regra do programa' if provado else 'sem causa provada', subcausa=causa, regra=next((v for k, v in REGRA.items() if causa.startswith(k)), None),
+        documentos_usaveis_no_motor=usaveis, n_fre_ate_a=len(ate), n_fre_com_tabela_ate_a=len(com), docs_com_tabela=' '.join(i['doc'] for i in com),
+        doc_com_tabela=us['doc'], versao=us['versao'], entrega=us['entrega'], ultimo_fre_ate_a=ult['doc'], entrega_ultimo=ult['entrega'], com_tabela_e_o_ultimo=us['doc'] == ult['doc'],
+        com_tabela_confere=len(com) > 0, quantidade_serve_como_total=SERVE.get((c[-6:], us['doc']), 'nao avaliado'), tipos_com_quantidade='; '.join(sorted({f"{k['Tipo_Capital']}={k['Quantidade_Total_Acoes']}" for k in q})),
+        linha_selecionada_pelo_motor=selecionado, tipo_selecionado=s['Tipo_Capital'] if selecionado else None, quantidade_total=qsel, aprovacao=aprov, aprovacao_depois_de_d=aprov > d,
+        distribuicao_total=di['Quantidade_Total_Acoes_Circulacao'][0] if di.height else None, distribuicao_percentual=di['Percentual_Total_Acoes_Circulacao'][0] if di.height else None,
+        dif_log=str(rr['dif_log_distribuicao'][0]) if rr.height else None, proximo_fre_aceito=p.get('doc_id'), entrega_proximo_aceito=p.get('data_pub'), quantidade_proximo_aceito=p.get('emitidas'),
+        razao_quantidade_sobre_proximo=round(qsel/p['emitidas'], 6) if p.get('emitidas') else None))
+    for i, (k, _) in zip(com, dec): docs[(c, i['doc'])] = dict(company_id=c, doc=i['doc'], versao=i['versao'], entrega=i['entrega'], ano_fre=i['ano'], decisao_do_motor=k)
+fonte = set(raw.filter(I).select('company_id', 'ID_Documento', 'data_entrega').iter_rows())
+print('documentos com a mesma companhia, ID_DOC e entrega no ZIP e na tabela do motor:', sum((k['company_id'], k['doc'], str(k['entrega'])) in fonte for k in docs.values()), 'de', len(docs))
+o = pl.DataFrame(out, infer_schema_length=None)
+# linhas da base de estudo sem valor de mercado (so a visao mensal forma a base)
+B = R/'data/live/bases/viva_20261125_auditoria'; KB = ['company_id', 'reference_date', 'signal_date']
+cd = [pl.col(k).cast(pl.String).str.slice(0, 10).str.to_date() for k in KB[1:]]  # texto ou data, conforme o arquivo
+b = pl.read_parquet(B/'base_principal.parquet', columns=KB).with_columns(cd).filter(pl.col('signal_date') < D('2012-07-01'))
+b = b.join(pl.read_parquet(B/'observacoes_auditadas.parquet', columns=KB+['market_value']).with_columns(cd), on=KB, how='left', validate='1:1').filter(pl.col('market_value').is_null())
+b = b.select('company_id', pl.col('signal_date').dt.strftime('%Y-%m').alias('mes'), pl.lit('mensal').alias('finalidade'), pl.lit(True).alias('na_base_de_estudo_sem_valor'))
+o = o.join(b, on=['company_id', 'mes', 'finalidade'], how='left', validate='1:1', maintain_order='left').with_columns(pl.col('na_base_de_estudo_sem_valor').fill_null(False))
+print('base de estudo sem valor:', b.height, '| do grupo:', int(o['na_base_de_estudo_sem_valor'].sum()))
+print(o.filter(pl.col('na_base_de_estudo_sem_valor')).select('company_id', 'mes', 'subcausa'))
+o.write_csv(S/'causas.csv', include_bom=True); pl.DataFrame(list(docs.values())).sort('company_id', 'entrega').write_csv(S/'documentos.csv', include_bom=True)
+pl.Config.set_tbl_rows(60); pl.Config.set_tbl_cols(30); pl.Config.set_tbl_width_chars(260); pl.Config.set_fmt_str_lengths(60)
+print(o.height, 'linhas,', o['company_id'].n_unique(), 'companhias'); print(o.group_by('finalidade', 'veredito').len().sort('finalidade'))
+print(o.group_by('subcausa').agg(pl.len().alias('linhas'), (pl.col('finalidade') == 'mensal').sum().alias('mensais'), pl.col('company_id').n_unique().alias('cias'), pl.col('company_id').str.slice(7).unique().sort().str.join(' ').alias('lista')).sort('subcausa'))
+print(o.filter(pl.col('finalidade') == 'mensal').group_by('subcausa', 'mes').len().pivot(on='mes', index='subcausa', values='len', sort_columns=True))
+print(o.group_by('classes_ausentes', 'documentos_usaveis_no_motor', 'com_tabela_e_o_ultimo', 'aprovacao_depois_de_d').len().sort('classes_ausentes', 'com_tabela_e_o_ultimo'))
+print(o.filter(pl.col('aprovacao_depois_de_d')).select('company_id', 'finalidade', 'mes', 'aprovacao'))
+print(o.select('company_id', 'doc_com_tabela', 'subcausa', 'quantidade_total', 'distribuicao_total', 'distribuicao_percentual', 'dif_log', 'quantidade_proximo_aceito', 'razao_quantidade_sobre_proximo').unique().sort('company_id'))

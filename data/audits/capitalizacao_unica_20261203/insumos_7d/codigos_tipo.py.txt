@@ -1,0 +1,52 @@
+"""Descobre o que cada CodigoTipoCapital do pacote quer dizer. Compara pacotes do FRE que ja estao no PC com a tabela aberta
+(Tipo_Capital por extenso) do MESMO ID_DOC, casando data de aprovacao, valor e quantidades. So leitura. Uso: python -I -X utf8 codigos_tipo.py <raiz>"""
+import csv, importlib.util, io, sys, zipfile
+from collections import Counter, defaultdict
+from pathlib import Path
+
+R = Path(sys.argv[1]); S = Path(__file__).resolve().parent
+src = (S/'ler_fre.py').read_text('utf-8').split('docs = {r[')[0]  # so as funcoes de leitura
+ns = {'__file__': str(S/'ler_fre.py')}; exec(compile(src, 'ler_fre', 'exec'), ns)
+aberta = defaultdict(list)
+for z in sorted((R/'data/audits/capital_2011_2019_20261129/fontes').glob('fre_cia_aberta_20*.zip')):
+    ano = z.stem[-4:]
+    with zipfile.ZipFile(z) as y, y.open(f'fre_cia_aberta_capital_social_{ano}.csv') as h:
+        for r in csv.DictReader(io.TextIOWrapper(h, 'latin1'), delimiter=';'):
+            aberta[r['ID_Documento']].append((r['Tipo_Capital'], r['Data_Autorizacao_Aprovacao'][:10], r['Valor_Capital'],
+                                              r['Quantidade_Acoes_Ordinarias'], r['Quantidade_Acoes_Preferenciais'], r['Quantidade_Total_Acoes']))
+f = lambda x: round(float(x or 0), 2)
+chave = lambda d, v, o, p, t: (d, f(v), f(o), f(p), f(t))
+cands = [p for d in ('C:/motor_execucoes/fre_2010_2012_20261129', R/'data/audits/capital_2011_2019_20261129/revisao/fontes',
+                     R/'data/audits/v17_20261030/curadoria/capitalizacao/fontes', R/'data/audits/auditoria_20261128/documentos/fontes') for p in Path(d).rglob('*.zip')]
+cont, usados, unicos = Counter(), set(), Counter()
+for p in cands:
+    doc = p.stem
+    if doc not in aberta or doc in usados:
+        continue
+    try:
+        m = ns['membros'](p.read_bytes())
+        if 'CapitalSocial.xml' not in m:
+            continue
+        cs = ns['raiz'](m['CapitalSocial.xml'])
+    except Exception as e:
+        print('  nao lido', p.name, type(e).__name__); continue
+    usados.add(doc)
+    tabela = defaultdict(set)
+    for t, *k in aberta[doc]:
+        tabela[chave(*k)].add(t)
+    for c in ([cs] if cs.tag == 'CapitalSocial' else cs.iter('CapitalSocial')):
+        g = lambda t: ns['tx'](c, t)
+        if not g('CodigoTipoCapital'):
+            continue
+        k = chave(g('DataAutorizacaoCapital')[:10], g('ValorCapitalSocial'), g('QuantidadeAcoesOrdinarias'), g('QuantidadeAcoesPreferenciais'), g('QuantidadeTotalAcoes'))
+        tipos = tabela.get(k, set())
+        cont[(g('CodigoTipoCapital'), ' / '.join(sorted(tipos)) or 'sem par')] += 1
+        if len(tipos) == 1:  # a posicao so casa com um tipo: e a prova limpa
+            unicos[(g('CodigoTipoCapital'), next(iter(tipos)))] += 1
+print('pacotes no PC', len(cands), '| tambem na tabela aberta e lidos', len(usados))
+print('casamento por posicao (posicoes iguais em varios tipos aparecem juntas):')
+for k, n in sorted(cont.items()):
+    print('  ', k, n)
+print('so os casamentos com um unico tipo:')
+for k, n in sorted(unicos.items()):
+    print('  ', k, n)

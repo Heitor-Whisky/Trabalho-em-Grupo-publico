@@ -1,0 +1,31 @@
+"""Revisao: casos SINTETICOS que o autoteste nao cobre. Roda sobre as copias desta pasta."""
+import importlib.util, sys, csv, io
+from contextlib import redirect_stdout
+from pathlib import Path
+A = Path(__file__).resolve().parent; sys.dont_write_bytecode = True
+def car(n):
+    s = importlib.util.spec_from_file_location(n, A/f'{n}.py'); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
+L, M = car('localizar'), car('medir_erro')
+print('--- localizador: linha reconhecida como EBITDA?')
+for t in ['EBITDA 10', 'EBITDA¹ 10', 'EBITDA1 10', 'EBITDA(1) 10', 'EBITDA* 10', 'EBITDAaj 10', 'EBITDAR 10', 'LAJIDA² 10', 'EBITDA_Ajustado 10', 'LAJIDA/EBITDA 10']:
+    print(repr(t), bool(L.PADROES['ebitda'].search(L.normal(t))))
+print('--- marca de ajuste (localizador, medidor)')
+for t in ['EBITDA Aj.', 'EBITDA Aj', 'Adjusted EBITDA', 'EBITDA após ajustes', 'EBITDA ex-itens', 'EBITDA sem itens extraordinários', 'EBITDA Ajustado', 'EBITDA de operações continuadas', 'EBITDA operação descontinuada', 'EBITDA exclusivo']:
+    print(repr(t), bool(L.AJUSTE.search(L.normal(t))), bool(M.AJUSTE.search(M.normal(t))))
+print('--- declara CVM:', {t: bool(L.DECLARA.search(L.normal(t))) for t in ['EBITDA (ICVM 527)', 'EBITDA (CVM 156)', 'EBITDA ICVM527', 'EBITDA CVM156']})
+print('--- numeros no localizador:', {t: L.NUMERO.findall(t) for t in ['EBITDA – 1.234,5 (234,0)', 'EBITDA 2T22 - 2T21', 'EBITDA 1.234 (50)', 'EBITDA 10 - 20']})
+print('--- numeros no medidor')
+for t, u in [('300 1234', 'mil'), ('10 20', 'milhoes'), ('1 234,5', 'mil'), ('1.234', 'bilhoes'), ('316,0 1.234,5', 'mil'), ('(234', 'mil'), ('234)', 'mil'), ('0123', 'mil')]:
+    try: print(repr(t), u, M.ler_numero(t, u))
+    except ValueError as e: print(repr(t), u, 'recusado', e)
+print('--- unidade:', {t: M.ler_unidade(t) for t in ['R$ mil', 'R$ 000', '(R$ x 1.000)', 'R$ milhão', 'R$ MM', 'mil ações e R$ milhões', 'Reais mil', 'R$ bi']})
+# linha valida de partida: a primeira da coleta sintetica completa do autoteste
+rows = M.ler_tabela(A/'sintetico/SINTETICA_coleta_completa.csv', M.COLUNAS); am = M.por_chave([dict(a, exercicio=a['reference_date'][:4]) for a in M.ler_tabela(A/'sintetico/SINTETICA_amostra.csv', ['company_id', 'reference_date'])], 'a')
+r0 = rows[0]; a0 = am[(r0['company_id'], r0['exercicio'])]
+print('--- validar(); lista vazia = aceita'); print('linha original:', M.validar(r0, a0))
+print('rotulo EBITDAR:', M.validar(r0 | dict(cvm_rotulo_literal='EBITDAR'), a0))
+print('rotulo "EBITDA Aj." no campo cvm:', M.validar(r0 | dict(cvm_rotulo_literal='EBITDA Aj.'), a0))
+print('unidade_literal "R$ 000" com unidade milhoes: rotulo/unidade aceitos =', 'unidade diferente do texto impresso' not in M.validar(r0 | dict(unidade_literal='R$ 000', unidade='milhoes'), a0))
+x = r0 | dict(dda_impresso='300,0', dda_reais='300000', outros_rotulo_literal='Itens nao recorrentes', outros_impresso='100,0', outros_reais='100000')
+print('conciliacao fecha SO com a linha outros (100,0) e fundamento=conciliacao:', M.validar(x, a0), '| entra na referencia cvm:', M.referencia(x, 'cvm') is not None)
+print('fundamento declarado com nota que diz que NAO segue a CVM:', M.validar(r0 | dict(cvm_fundamento='declarado', cvm_nota_literal='nao segue a Resolucao CVM 156'), a0))

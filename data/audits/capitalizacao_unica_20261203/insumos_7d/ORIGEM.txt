@@ -1,0 +1,105 @@
+ORIGEM dos insumos do 7d (cópia de 03/12/2026; os originais não foram movidos nem alterados)
+Origem: data/audits/valor_mercado_ticker_7d_20261129/ (scripts .py copiados como .py.txt, para não serem executados)
+
+Sobre fre_baixados.csv: o pedido citava C:/motor_execucoes/fre_2010_2012_20261129/fre_baixados.csv, mas essa pasta só tem os 420 zips (o CSV lá existe: False). O fre_baixados.csv está na pasta do 7d e foi copiado dela para insumos_7d/fre_baixados.csv. Os zips não foram copiados.
+
+COPIADOS (81 arquivos, 1528305 bytes)
+destino_em_insumos_7d | origem | bytes | sha256_do_original
+aes_tiete_pregoes.csv | data/audits/valor_mercado_ticker_7d_20261129/aes_tiete_pregoes.csv | 108 | 89dde2f64c9e961a76e617b1372f2ed9a78d5fe95ed657e6ac1223158af32d8a
+baixar_fre.py.txt | data/audits/valor_mercado_ticker_7d_20261129/baixar_fre.py | 4288 | bc4e81a7ef1025d317bb872ea054254e52a9659f48f24546dec5809ad946ae18
+base_estudo_por_formacao.csv | data/audits/valor_mercado_ticker_7d_20261129/base_estudo_por_formacao.csv | 151 | 0d5e5c37d66d4ae4b75437e022b54b465505a7de51c9758eb293d64b55643140
+casos_formacao.csv | data/audits/valor_mercado_ticker_7d_20261129/casos_formacao.csv | 2871 | 2d62448b44f2fd9da151b2a4f9ca901e499b90bd494be6716c13d5712027432b
+cobertura_2010_2011.csv | data/audits/valor_mercado_ticker_7d_20261129/cobertura_2010_2011.csv | 305957 | 8e09e7973615d6dc987a8af117dd16e6fe58073385f80b7b636a355cbde1daf4
+codigos_tipo.py.txt | data/audits/valor_mercado_ticker_7d_20261129/codigos_tipo.py | 3059 | dccb562c6bb74dab9b22a9f420ab820a7170b0ae95ab40b463842a2a51d02884
+conferencia_independente/complementos.csv | data/audits/valor_mercado_ticker_7d_20261129/conferencia_independente/complementos.csv | 2786 | 5d03209d9c7972ae1bddf02b9c702e0ab10bd77381c796ccd799358d34b9f92c
+conferencia_independente/conferencia.csv | data/audits/valor_mercado_ticker_7d_20261129/conferencia_independente/conferencia.csv | 7518 | 4fe4aa1b9bbac0cc4a1be3fa770ba558fc0427431305fab23ab098d3695a1f23
+conferencia_independente/conferir.py.txt | data/audits/valor_mercado_ticker_7d_20261129/conferencia_independente/conferir.py | 27527 | 0a81366fe12d7820e49f0c62bc970eca1233448945bf49ba877f567ee68a51cc
+conferencia_independente/fecho_leitores.csv | data/audits/valor_mercado_ticker_7d_20261129/conferencia_independente/fecho_leitores.csv | 1961 | cc3492d86b344e49266830721778e3f7c59c654f8f292deefa9a33f3f09834a4
+conferencia_independente/filtros_1957.csv | data/audits/valor_mercado_ticker_7d_20261129/conferencia_independente/filtros_1957.csv | 1834 | 1bb71d611ba4b7bd8616825e172e0995c6a38c04aea6289653ae9442d77ebeb4
+conferencia_independente/NOTA.md | data/audits/valor_mercado_ticker_7d_20261129/conferencia_independente/NOTA.md | 10902 | c938d4400b2fff91269ac6b2569464e183f00e379997e9d572da50c39d30de9f
+diagnostico_fre_com_tabela/causas.csv | data/audits/valor_mercado_ticker_7d_20261129/diagnostico_fre_com_tabela/causas.csv | 47552 | 806c42aee2e513ad8a9899ec1d4ee0c3a241350c9252180d72033b9a5a65eacc
+diagnostico_fre_com_tabela/diagnosticar.py.txt | data/audits/valor_mercado_ticker_7d_20261129/diagnostico_fre_com_tabela/diagnosticar.py | 13461 | 0b4106e8bb70e70dd58423f4aacd7b7fbdd23154b37058a387bf39861d55f962
+diagnostico_fre_com_tabela/documentos.csv | data/audits/valor_mercado_ticker_7d_20261129/diagnostico_fre_com_tabela/documentos.csv | 1746 | ed4da4880a6ac2ae701f92e258f17dfda2bfd4b005932922bb37d789a99090c1
+diagnostico_fre_com_tabela/NOTA.md | data/audits/valor_mercado_ticker_7d_20261129/diagnostico_fre_com_tabela/NOTA.md | 8018 | 603e39be0aa5f7142d80355fd94264b0f025615e7d8cbd5e08f2acee19bd3652
+fca_pregoes.csv | data/audits/valor_mercado_ticker_7d_20261129/fca_pregoes.csv | 1678 | 49de6716b0e2f95173ab3f200c8e2f60843bc923f808aa074f39d0e7f9564ff3
+fre_a_baixar_se_aprovado.csv | data/audits/valor_mercado_ticker_7d_20261129/fre_a_baixar_se_aprovado.csv | 94410 | 88151b1ce138bef0fd6039ffb5dba1d13f839f835d00af8c4fa261716e94aef8
+fre_baixados.csv | data/audits/valor_mercado_ticker_7d_20261129/fre_baixados.csv | 71400 | b1285690dd3dd05a4e5df04f10b9a8a007939787d257aa0b25e4b2fe2ad0db03
+fre_capital_documentos.csv | data/audits/valor_mercado_ticker_7d_20261129/fre_capital_documentos.csv | 44602 | f77cd621cfc720ab186496a1090aad2342bff73d054f27153f1db9848c8200e2
+fre_capital_lido.csv | data/audits/valor_mercado_ticker_7d_20261129/fre_capital_lido.csv | 214356 | c5626f574e88a0f7c87dc977e38180049dbf78f2b8d0926e9efb1a909cd6b200
+fre_extra_dezembro.csv | data/audits/valor_mercado_ticker_7d_20261129/fre_extra_dezembro.csv | 1567 | d4cd8eb60cf2e2a880f5f1daea1caadb30bd9f66e60bd5301c0a1771cb66fe0f
+fre_linhas_resumo.csv | data/audits/valor_mercado_ticker_7d_20261129/fre_linhas_resumo.csv | 85422 | 833f998c2e80e0459d4202bef845f6e162f87a00f38b007288b0f3d4e42773bf
+LEIA_ME.md | data/audits/valor_mercado_ticker_7d_20261129/LEIA_ME.md | 12666 | 044513221250255e945bb2933e95ffc0d4034c338048d55f53cde8e2ff30ce1d
+ler_fre.py.txt | data/audits/valor_mercado_ticker_7d_20261129/ler_fre.py | 5093 | 05b93463e5226b3016e92ea83c2a252b4803731046afb61813268fae2de5cf7a
+limite_escala/casos_extremos.csv | data/audits/valor_mercado_ticker_7d_20261129/limite_escala/casos_extremos.csv | 123142 | 4426e5e407757eb3901807cf76500d7f9011bbe0ee4d2c166501cd43d87908d9
+limite_escala/distribuicao.csv | data/audits/valor_mercado_ticker_7d_20261129/limite_escala/distribuicao.csv | 626 | 3d27c579fba47adca4d36951011dc793017114f2e409a60b654663c89fde268d
+limite_escala/linhas_por_limite.csv | data/audits/valor_mercado_ticker_7d_20261129/limite_escala/linhas_por_limite.csv | 883 | 6fd723da195e30c9d598eb5b1513862899be8918badbaae5225d7eb49e30441b
+limite_escala/medir_limite.py.txt | data/audits/valor_mercado_ticker_7d_20261129/limite_escala/medir_limite.py | 4673 | a881811b71cef9fece3f40ce31d38992d0d540abeed0cd0f793a6c1dfaf1ecd3
+limite_escala/NOTA.md | data/audits/valor_mercado_ticker_7d_20261129/limite_escala/NOTA.md | 3460 | 91860d25f876c95e4535d0696fd8dc7d05f710e2f4ae415d77ff84f97177af03
+medir.py.txt | data/audits/valor_mercado_ticker_7d_20261129/medir.py | 5251 | e973935d02636542b322d46b77dba1e050e5a510fcf68939f6f63122b331dc7f
+medir_casos.py.txt | data/audits/valor_mercado_ticker_7d_20261129/medir_casos.py | 2874 | 4dea9f4ac94221e5645c48c6c2ebe1f409984690fd68bbd3cdbc18481a1875fc
+resumir_fre.py.txt | data/audits/valor_mercado_ticker_7d_20261129/resumir_fre.py | 2187 | 6557a71579134195e69fa368b1d5c10034f5f47d28004f5c779b813d5df60cd5
+revisao_final/conferencia_refeita/complementos.csv | data/audits/valor_mercado_ticker_7d_20261129/revisao_final/conferencia_refeita/complementos.csv | 2786 | 5d03209d9c7972ae1bddf02b9c702e0ab10bd77381c796ccd799358d34b9f92c
+revisao_final/conferencia_refeita/conferencia.csv | data/audits/valor_mercado_ticker_7d_20261129/revisao_final/conferencia_refeita/conferencia.csv | 7518 | 4fe4aa1b9bbac0cc4a1be3fa770ba558fc0427431305fab23ab098d3695a1f23
+revisao_final/conferencia_refeita/conferir.py.txt | data/audits/valor_mercado_ticker_7d_20261129/revisao_final/conferencia_refeita/conferir.py | 27527 | 0a81366fe12d7820e49f0c62bc970eca1233448945bf49ba877f567ee68a51cc
+revisao_final/conferencia_refeita/fecho_leitores.csv | data/audits/valor_mercado_ticker_7d_20261129/revisao_final/conferencia_refeita/fecho_leitores.csv | 1961 | cc3492d86b344e49266830721778e3f7c59c654f8f292deefa9a33f3f09834a4
+revisao_final/conferencia_refeita/filtros_1957.csv | data/audits/valor_mercado_ticker_7d_20261129/revisao_final/conferencia_refeita/filtros_1957.csv | 1834 | 9085b0693056c3d328a92037edc62225bd1ff2ecfc19133d5d8db9c13096076f
+revisao_final/conferir_extra.py.txt | data/audits/valor_mercado_ticker_7d_20261129/revisao_final/conferir_extra.py | 3591 | feea2d0426d3dba3eee833ed2d820293a08942a5c2324423d9df0c2bb709f114
+revisao_final/conferir_fre.py.txt | data/audits/valor_mercado_ticker_7d_20261129/revisao_final/conferir_fre.py | 4846 | 7352638cc56045843296193a88b3f492c2dd1aac7d0072b2a3a5e41d7f1bedb9
+revisao_final/diagnosticar.py.txt | data/audits/valor_mercado_ticker_7d_20261129/revisao_final/diagnosticar.py | 13461 | 0b4106e8bb70e70dd58423f4aacd7b7fbdd23154b37058a387bf39861d55f962
+revisao_final/ferramentas_6a/autoteste_sintetico.py.txt | data/audits/valor_mercado_ticker_7d_20261129/revisao_final/ferramentas_6a/autoteste_sintetico.py | 20273 | af4ddae6ad6fa5156d8017c2a0226324a72c508617da20c6abb1c2559f4869d2
+revisao_final/ferramentas_6a/FORMATO_COLETA.md | data/audits/valor_mercado_ticker_7d_20261129/revisao_final/ferramentas_6a/FORMATO_COLETA.md | 12184 | ae0d63c891776b59013b1f95e9ec1c48366328246dc8c7b2fd255c929c94b3a5
+revisao_final/ferramentas_6a/localizar.py.txt | data/audits/valor_mercado_ticker_7d_20261129/revisao_final/ferramentas_6a/localizar.py | 9546 | a7808c1ee306e10bf470c29b49c8d9ed3b8896248db1fd1b607866aeb75ee950
+revisao_final/ferramentas_6a/medir_erro.py.txt | data/audits/valor_mercado_ticker_7d_20261129/revisao_final/ferramentas_6a/medir_erro.py | 23840 | c301b91064d0f35ae380a88e4da6d8fbf4fd477f18b5e9f40d3933fc0402bcb6
+revisao_final/ferramentas_6a/prova_linha_perdida.py.txt | data/audits/valor_mercado_ticker_7d_20261129/revisao_final/ferramentas_6a/prova_linha_perdida.py | 1362 | deb7824a084f413dd6b3435defc2d012958972e30c6ee1fb8d7e1788ef80bd5a
+revisao_final/ferramentas_6a/prova_pdf_real.py.txt | data/audits/valor_mercado_ticker_7d_20261129/revisao_final/ferramentas_6a/prova_pdf_real.py | 1566 | dc2bdca922c3abcb5b41f78da9185b5af78cf51fe1001a38d026f3af1f0679ec
+revisao_final/ferramentas_6a/provas.py.txt | data/audits/valor_mercado_ticker_7d_20261129/revisao_final/ferramentas_6a/provas.py | 3272 | ee1e5c5207c8a8657de9ac0cb2167ddaf6ae3bee4fbe1943ff0e937d362eac64
+revisao_final/ferramentas_6a/sintetico/saida_localizar/d050827a7ceb7be1_candidatos.csv | data/audits/valor_mercado_ticker_7d_20261129/revisao_final/ferramentas_6a/sintetico/saida_localizar/d050827a7ceb7be1_candidatos.csv | 5100 | 63fc0ad3d0c0a63d795a9fb23a1e7a264b0a0ef190ab5b0120b719ade4a8d898
+revisao_final/ferramentas_6a/sintetico/saida_localizar/d050827a7ceb7be1_paginas.csv | data/audits/valor_mercado_ticker_7d_20261129/revisao_final/ferramentas_6a/sintetico/saida_localizar/d050827a7ceb7be1_paginas.csv | 573 | ff95e73f00c6fe0372a5b0bd626d6f7383d58b3f2938dc23028e4f5bbd513ea1
+revisao_final/ferramentas_6a/sintetico/saida_localizar/d050827a7ceb7be1_resumo.json | data/audits/valor_mercado_ticker_7d_20261129/revisao_final/ferramentas_6a/sintetico/saida_localizar/d050827a7ceb7be1_resumo.json | 715 | fdf68e01831c8eaeb72b38336fea37e1979c5fe68cd28a133ea171e31d0fbdf6
+revisao_final/ferramentas_6a/sintetico/saida_medir_completa/contagens.csv | data/audits/valor_mercado_ticker_7d_20261129/revisao_final/ferramentas_6a/sintetico/saida_medir_completa/contagens.csv | 399 | b26e84b8c28b1cf4af28446f6d30ab84b9ac0ddb8c9c625b9aaf015c6725c6a7
+revisao_final/ferramentas_6a/sintetico/saida_medir_completa/detalhe_por_vaga.csv | data/audits/valor_mercado_ticker_7d_20261129/revisao_final/ferramentas_6a/sintetico/saida_medir_completa/detalhe_por_vaga.csv | 46506 | 1c27a132751813ff9a0878cd9ab3b51a4b5c47ab62cfe6b9683372c054522c65
+revisao_final/ferramentas_6a/sintetico/saida_medir_completa/erro_por_estrato.csv | data/audits/valor_mercado_ticker_7d_20261129/revisao_final/ferramentas_6a/sintetico/saida_medir_completa/erro_por_estrato.csv | 14645 | 039a942e2a9826017234abeccd3d7491a0b5da0bdc5ca9d84f987f90f76e8b1e
+revisao_final/ferramentas_6a/sintetico/saida_medir_completa/validacao.csv | data/audits/valor_mercado_ticker_7d_20261129/revisao_final/ferramentas_6a/sintetico/saida_medir_completa/validacao.csv | 34 | 790fc04eeffce23c5d8c92a84a3c77f1f3db5798addbd8aef15cfd827aeefa88
+revisao_final/ferramentas_6a/sintetico/saida_medir_fora_da_amostra/contagens.csv | data/audits/valor_mercado_ticker_7d_20261129/revisao_final/ferramentas_6a/sintetico/saida_medir_fora_da_amostra/contagens.csv | 447 | 0701821f681c5bca1862d86af184c1b2762fb9aa9954a9b2b08edd83f62e70af
+revisao_final/ferramentas_6a/sintetico/saida_medir_fora_da_amostra/validacao.csv | data/audits/valor_mercado_ticker_7d_20261129/revisao_final/ferramentas_6a/sintetico/saida_medir_fora_da_amostra/validacao.csv | 69 | aaca8f13fb5441a1645a6a2fdd61fe9b9969d9f71e35de01622f537ae84f3493
+revisao_final/ferramentas_6a/sintetico/saida_medir_fora_de_ordem/contagens.csv | data/audits/valor_mercado_ticker_7d_20261129/revisao_final/ferramentas_6a/sintetico/saida_medir_fora_de_ordem/contagens.csv | 357 | 0307e5846b5b9733da2a50c8f450d470402bcf17188898b4d267d0a14d0e5b2e
+revisao_final/ferramentas_6a/sintetico/saida_medir_fora_de_ordem/validacao.csv | data/audits/valor_mercado_ticker_7d_20261129/revisao_final/ferramentas_6a/sintetico/saida_medir_fora_de_ordem/validacao.csv | 86 | 965f36198e288e54135a1199c803a40952b652d656892e8180ef23fc781f2483
+revisao_final/ferramentas_6a/sintetico/saida_medir_parcial/contagens.csv | data/audits/valor_mercado_ticker_7d_20261129/revisao_final/ferramentas_6a/sintetico/saida_medir_parcial/contagens.csv | 433 | fc0bfcba9f8889390ca27d4e681b18c89372751c475908bfac68e5232d47db20
+revisao_final/ferramentas_6a/sintetico/saida_medir_parcial/detalhe_por_vaga.csv | data/audits/valor_mercado_ticker_7d_20261129/revisao_final/ferramentas_6a/sintetico/saida_medir_parcial/detalhe_por_vaga.csv | 44438 | 5e1072a8fa58c20c7804310630321421bcf297e3725e0f3fe85785d08c1c6a95
+revisao_final/ferramentas_6a/sintetico/saida_medir_parcial/erro_por_estrato.csv | data/audits/valor_mercado_ticker_7d_20261129/revisao_final/ferramentas_6a/sintetico/saida_medir_parcial/erro_por_estrato.csv | 14603 | 243a934167fc13a0a25bba270f6ac54bd03ac531cd1b1de9b5054dd08a9b2acc
+revisao_final/ferramentas_6a/sintetico/saida_medir_parcial/validacao.csv | data/audits/valor_mercado_ticker_7d_20261129/revisao_final/ferramentas_6a/sintetico/saida_medir_parcial/validacao.csv | 34 | 790fc04eeffce23c5d8c92a84a3c77f1f3db5798addbd8aef15cfd827aeefa88
+revisao_final/ferramentas_6a/sintetico/saida_medir_pendente/contagens.csv | data/audits/valor_mercado_ticker_7d_20261129/revisao_final/ferramentas_6a/sintetico/saida_medir_pendente/contagens.csv | 433 | fc0bfcba9f8889390ca27d4e681b18c89372751c475908bfac68e5232d47db20
+revisao_final/ferramentas_6a/sintetico/saida_medir_pendente/validacao.csv | data/audits/valor_mercado_ticker_7d_20261129/revisao_final/ferramentas_6a/sintetico/saida_medir_pendente/validacao.csv | 34 | 790fc04eeffce23c5d8c92a84a3c77f1f3db5798addbd8aef15cfd827aeefa88
+revisao_final/ferramentas_6a/sintetico/saida_medir_sub_pendente/contagens.csv | data/audits/valor_mercado_ticker_7d_20261129/revisao_final/ferramentas_6a/sintetico/saida_medir_sub_pendente/contagens.csv | 373 | fad46994d0ca9984f5243f41c4491b7414e2a7ff2d252b4fd7613e70267eac34
+revisao_final/ferramentas_6a/sintetico/saida_medir_sub_pendente/validacao.csv | data/audits/valor_mercado_ticker_7d_20261129/revisao_final/ferramentas_6a/sintetico/saida_medir_sub_pendente/validacao.csv | 34 | 790fc04eeffce23c5d8c92a84a3c77f1f3db5798addbd8aef15cfd827aeefa88
+revisao_final/ferramentas_6a/sintetico/SINTETICA_amostra.csv | data/audits/valor_mercado_ticker_7d_20261129/revisao_final/ferramentas_6a/sintetico/SINTETICA_amostra.csv | 1833 | b1d85bf7d2517606249b9becae3762f290927fa2a324444cd6a2dd4808c8fe9f
+revisao_final/ferramentas_6a/sintetico/SINTETICA_chaves.csv | data/audits/valor_mercado_ticker_7d_20261129/revisao_final/ferramentas_6a/sintetico/SINTETICA_chaves.csv | 770 | b1c1b2ae91ce86c4177acfb33ae2d330eb1dd61f5079b6e9acac43171cb2af2b
+revisao_final/ferramentas_6a/sintetico/SINTETICA_coleta_completa.csv | data/audits/valor_mercado_ticker_7d_20261129/revisao_final/ferramentas_6a/sintetico/SINTETICA_coleta_completa.csv | 4112 | 4012bec22e1ab07bb5efcdf13046165f19d9c3aec6d9bae02dcc268e0df6d991
+revisao_final/ferramentas_6a/sintetico/SINTETICA_coleta_fora_da_amostra.csv | data/audits/valor_mercado_ticker_7d_20261129/revisao_final/ferramentas_6a/sintetico/SINTETICA_coleta_fora_da_amostra.csv | 4263 | 0c8df96a73ed1693cf8fc7cfa4a15ba8579c424bf17bc865428d3595738fe0d2
+revisao_final/ferramentas_6a/sintetico/SINTETICA_coleta_fora_de_ordem.csv | data/audits/valor_mercado_ticker_7d_20261129/revisao_final/ferramentas_6a/sintetico/SINTETICA_coleta_fora_de_ordem.csv | 3943 | 7c94f15302f7a18be9034b72ae84d8a162c92b56014d5415ab740a67febdd5e8
+revisao_final/ferramentas_6a/sintetico/SINTETICA_coleta_parcial.csv | data/audits/valor_mercado_ticker_7d_20261129/revisao_final/ferramentas_6a/sintetico/SINTETICA_coleta_parcial.csv | 3552 | b3fd74aa5987a298bbcea112908b79a3863eb095f32900c1342a9f61ddbf3edb
+revisao_final/ferramentas_6a/sintetico/SINTETICA_coleta_pendente.csv | data/audits/valor_mercado_ticker_7d_20261129/revisao_final/ferramentas_6a/sintetico/SINTETICA_coleta_pendente.csv | 3552 | b3fd74aa5987a298bbcea112908b79a3863eb095f32900c1342a9f61ddbf3edb
+revisao_final/ferramentas_6a/sintetico/SINTETICA_coleta_repetida.csv | data/audits/valor_mercado_ticker_7d_20261129/revisao_final/ferramentas_6a/sintetico/SINTETICA_coleta_repetida.csv | 4672 | b5af3c353bc6ed8dac964f7ab17b34e17012c8c45887a222102d3df0b88079db
+revisao_final/ferramentas_6a/sintetico/SINTETICA_coleta_sub_pendente.csv | data/audits/valor_mercado_ticker_7d_20261129/revisao_final/ferramentas_6a/sintetico/SINTETICA_coleta_sub_pendente.csv | 3722 | d7a0e24996e1b3ce562c986a81a8cc006dc736cf80148c740d298d16ee231348
+revisao_final/medir.py.txt | data/audits/valor_mercado_ticker_7d_20261129/revisao_final/medir.py | 5251 | e973935d02636542b322d46b77dba1e050e5a510fcf68939f6f63122b331dc7f
+revisao_final/medir_casos.py.txt | data/audits/valor_mercado_ticker_7d_20261129/revisao_final/medir_casos.py | 2874 | 4dea9f4ac94221e5645c48c6c2ebe1f409984690fd68bbd3cdbc18481a1875fc
+revisao_final/REVISAO.md | data/audits/valor_mercado_ticker_7d_20261129/revisao_final/REVISAO.md | 14355 | d3e810e906465bf20b1a0ae8e36d0bcf42eea5883819cfda670983564c66458f
+ticker_divergente.csv | data/audits/valor_mercado_ticker_7d_20261129/ticker_divergente.csv | 96254 | 4a958befdb5f7a3453de4b03762eb28eb9fb07994854f6f121d83106b5a83730
+ticker_resumo.csv | data/audits/valor_mercado_ticker_7d_20261129/ticker_resumo.csv | 243 | bea9400d738020f26073391d66266e6dc562d152af5f51682487bf6a0028d87d
+
+DE FORA (13 arquivos)
+origem | bytes | motivo
+data/audits/valor_mercado_ticker_7d_20261129/respostas_texto/4019_1795971496.txt | 297 | tipo: .txt fora da lista (só .md, .csv, .json e .py)
+data/audits/valor_mercado_ticker_7d_20261129/revisao_final/conferencia_refeita/saida.txt | 13192 | tipo: .txt fora da lista (só .md, .csv, .json e .py)
+data/audits/valor_mercado_ticker_7d_20261129/revisao_final/ferramentas_6a/saida_autoteste.txt | 9229 | tipo: .txt fora da lista (só .md, .csv, .json e .py)
+data/audits/valor_mercado_ticker_7d_20261129/revisao_final/ferramentas_6a/saida_prova_linha_perdida.txt | 216 | tipo: .txt fora da lista (só .md, .csv, .json e .py)
+data/audits/valor_mercado_ticker_7d_20261129/revisao_final/ferramentas_6a/saida_prova_pdf_real.txt | 3887 | tipo: .txt fora da lista (só .md, .csv, .json e .py)
+data/audits/valor_mercado_ticker_7d_20261129/revisao_final/ferramentas_6a/saida_provas.txt | 2070 | tipo: .txt fora da lista (só .md, .csv, .json e .py)
+data/audits/valor_mercado_ticker_7d_20261129/revisao_final/ferramentas_6a/sintetico/SINTETICO_nao_e_pdf.pdf | 22 | tipo: .pdf fora da lista (só .md, .csv, .json e .py)
+data/audits/valor_mercado_ticker_7d_20261129/revisao_final/ferramentas_6a/sintetico/SINTETICO_release.pdf | 3190 | tipo: .pdf fora da lista (só .md, .csv, .json e .py)
+data/audits/valor_mercado_ticker_7d_20261129/revisao_final/saida_conferir_extra.txt | 1704 | tipo: .txt fora da lista (só .md, .csv, .json e .py)
+data/audits/valor_mercado_ticker_7d_20261129/revisao_final/saida_conferir_fre.txt | 11438 | tipo: .txt fora da lista (só .md, .csv, .json e .py)
+data/audits/valor_mercado_ticker_7d_20261129/revisao_final/saida_diagnosticar.txt | 19795 | tipo: .txt fora da lista (só .md, .csv, .json e .py)
+data/audits/valor_mercado_ticker_7d_20261129/revisao_final/saida_medir.txt | 2737 | tipo: .txt fora da lista (só .md, .csv, .json e .py)
+data/audits/valor_mercado_ticker_7d_20261129/revisao_final/saida_medir_casos.txt | 594 | tipo: .txt fora da lista (só .md, .csv, .json e .py)
+C:/motor_execucoes/fre_2010_2012_20261129/*.zip | 420 arquivos | tipo: zip (pedido: sem zips)

@@ -1,0 +1,9 @@
+﻿conjunto,estrato,situacao,motivo_falta,n
+linha_da_coleta,TODOS_NAO_PONDERADO,lido_e_conferido_pela_mesma_pessoa,,0
+reserva,sintetico_a,com_falta,so_trimestre,1
+reserva,sintetico_a,lida_usada,,1
+reserva,sintetico_a,nao_usada,,1
+vaga,sintetico_a,reserva_lida,sem_ebitda,1
+vaga,sintetico_a,titular_lido,,5
+vaga,sintetico_b,falta_sem_reserva,sem_documento,1
+vaga,sintetico_b,titular_lido,,1
