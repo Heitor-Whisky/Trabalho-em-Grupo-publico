@@ -360,11 +360,31 @@ def audited_rows(m, column_map_: dict, by_row: pl.DataFrame, by_statement: pl.Da
     tagged = tagged.with_columns(pl.when(pl.col("@forte").is_not_null()).then(pl.col("@forte")).when(meta_ok).then(pl.col("@metadado")).when(noise_ok).then(pl.col("@ruido"))
                                  .otherwise(pl.lit(None, pl.String)).alias("criterio"))
     loose = tagged.filter(pl.col("criterio").is_null())
-    ok = loose.height == 0 and only.height == 0 and schema["so_a"] == [] and schema["so_b"] == sorted(marks) and not schema["tipos"]
+    copies = formation_column_copies(b, [c for c in schema["so_b"] if c not in marks])
+    ok = (loose.height == 0 and only.height == 0 and schema["so_a"] == [] and not schema["tipos"]
+          and set(schema["so_b"]) == set(marks) | set(copies) and all(v == 0 for v in copies.values()))
     return {"linhas_so_num_lado": only.height, "exemplos_linhas_so_num_lado": only.head(20).rows(), "colunas_comparadas": len(columns), "celulas": cells.height,
             "por_criterio": dict(sorted(tagged.group_by(pl.col("criterio").fill_null("sem_causa")).len().iter_rows())),
             "sem_causa_por_coluna": loose.group_by("coluna").len().sort("coluna").rows(),
-            "exemplos_sem_causa": loose.select(*KEY, "coluna", "mudanca", "valor_a", "valor_b", "@forte", "@metadado", "@ruido").head(30).rows(), "esquema": schema, "ok": ok}
+            "exemplos_sem_causa": loose.select(*KEY, "coluna", "mudanca", "valor_a", "valor_b", "@forte", "@metadado", "@ruido").head(30).rows(), "esquema": schema,
+            "colunas_novas_da_formacao": copies, "ok": ok}
+
+
+
+def formation_column_copies(b: pl.DataFrame, columns: list) -> dict:
+    """Colunas só na base nova que não são as marcas 5c: cada uma tem de ser coluna nova da formação B aprovada (comparar_formacao.py a provou cópia de coluna nova do
+    painel da rodada3, como as três da regra caixa_aplicacoes_20261130) e ter toda célula igual à da formação B na mesma (company_id, formation_date).
+    {coluna: células diferentes, ou -1 se não é coluna nova aprovada da formação}."""
+    approved = ((approved_formation().get("B") or {}).get("por_tabela") or {}).get("painel_formacao.parquet", {}).get("colunas_novas") or {}
+    panel = pl.read_parquet(FORMATION / "B/resultado/painel_formacao.parquet").with_columns(pl.col("formation_date").cast(pl.String).str.slice(0, 10))
+    out = {}
+    for c in columns:
+        if approved.get(c) != 0 or c not in panel.columns:
+            out[c] = -1
+            continue
+        j = b.select(*KEY, pl.col(c).alias("@b")).join(panel.select(*KEY, pl.col(c).alias("@f")), on=KEY, how="left")
+        out[c] = int(j.filter(_differs(pl.col("@b"), pl.col("@f"), b.schema[c], panel.schema[c], {"relative": 0.0, "absolute": 0.0})).height)
+    return out
 
 
 def origin_proof() -> dict:
