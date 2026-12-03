@@ -375,6 +375,8 @@ def formation_column_copies(b: pl.DataFrame, columns: list) -> dict:
     """Colunas só na base nova que não são as marcas 5c: cada uma tem de ser coluna nova da formação B aprovada (comparar_formacao.py a provou cópia de coluna nova do
     painel da rodada3, como as três da regra caixa_aplicacoes_20261130) e ter toda célula igual à da formação B na mesma (company_id, formation_date).
     {coluna: células diferentes, ou -1 se não é coluna nova aprovada da formação}."""
+    if not columns:
+        return {}
     approved = ((approved_formation().get("B") or {}).get("por_tabela") or {}).get("painel_formacao.parquet", {}).get("colunas_novas") or {}
     panel = pl.read_parquet(FORMATION / "B/resultado/painel_formacao.parquet").with_columns(pl.col("formation_date").cast(pl.String).str.slice(0, 10))
     out = {}
