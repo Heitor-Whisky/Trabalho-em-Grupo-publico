@@ -28,7 +28,7 @@ conjunto delas, os denominadores positivos, as marcas de exclusão e a idade da 
 (trava/causas/linhas_base_*.csv, com a coluna e o critério que viraram a linha). Com MARCAS_5C, as três colunas da frente 5c são declaradas novas (esquema e dicionário) e
 têm de ser, em base_principal e em observacoes_auditadas, as de marcas.csv das camadas; cenários iguais. As cópias winsorizadas são recalculadas pela trava; um limite por
 data que muda precisa de causa na data, e uma mudança acima de 10% precisa de exceção nominal em WINSOR_EXCEPTIONS, com o motivo. Um limite cuja única causa na data é ruído
-pode mudar no máximo o limite do ruído. Na primeira passada a lista fica vazia: trava/limites_acima_de_10pct.csv lista as candidatas, com as células classificadas da data,
+pode mudar no máximo o limite do ruído. Na primeira passada a lista ficou vazia (as oito exceções abaixo vieram da conferência de 03/12/2026): trava/limites_acima_de_10pct.csv lista as candidatas, com as células classificadas da data,
 para o pesquisador conferir caso a caso.
 Depois: observacoes_auditadas (o que o release publica como formation_rows), A contra B, célula a célula, só com causa (as mesmas regras de ruído e de metadado), sem linha só
 num lado; e a prova do painel de origem: o manifest da base e o da formação B citam o painel e os documentos da rodada3 com o sha256 do recibo, e nenhum texto da
@@ -67,9 +67,32 @@ LAYER_NAMES = {"metadados": "camadas_linhagem", "equivalencia_escopo_b3": "camad
 META_CAUSES = tuple(f"{n}_metadado" for n in LAYER_NAMES.values())
 NOISE_LIMIT = {"relative": 1e-8, "absolute": 1e-7}
 LIMIT_COLUMNS = ("lower", "upper")
-# Limites por data que mudam mais de 10%: só entram depois de conferidos, um a um, com o motivo ({variable, signal_date, reason}). Vazia na primeira passada.
-WINSOR_EXCEPTIONS = []
-SCENARIO_EXCEPTIONS = {}
+# Limites por data que mudam mais de 10%: só entram depois de conferidos, um a um, com o motivo ({variable, signal_date, reason}). Conferidos em 03/12/2026 com
+# diagnostico_trava.py (trava/diagnostico/): o quantil recalculado bate com o gravado em A e em B, e cada linha que mudou na data tem célula da regra quebras_receita_20261130.
+# Os oito são o mínimo w25 do giro do ativo, perto de zero, onde a variação relativa é grande para uma mudança absoluta pequena (a maior, 0,0046).
+WINSOR_EXCEPTIONS = [
+    {"variable": "asset_turnover", "signal_date": "2012-12-31",
+     "reason": "limite inferior (w25) de 0,000534 para 0,000458: a regra quebras_receita_20261130 deixou a revenue_ttm com lacuna (asset_turnover NA, não admissível) em 3 linhas da população (BR_CVM_016306, 020060, 020257), que passa de 182 para 179; a cauda de baixo não muda e o quantil 2,5% só anda entre os mesmos vizinhos (0 e 0,00102)"},
+    {"variable": "asset_turnover", "signal_date": "2013-12-31",
+     "reason": "limite inferior (w25) de 0,001127 para 0,000845: a regra quebras_receita_20261130 deixou a revenue_ttm com lacuna (asset_turnover NA, não admissível) em 5 linhas da população (BR_CVM_016101, 016306, 017450, 020788, 022012), que passa de 181 para 176; a cauda de baixo não muda e o quantil 2,5% só anda entre os mesmos vizinhos (0 e 0,00225)"},
+    {"variable": "asset_turnover", "signal_date": "2015-12-31",
+     "reason": "limite inferior (w25) de 0,0000307 para 0,0000249: a regra quebras_receita_20261130 deixou a revenue_ttm com lacuna (asset_turnover NA, não admissível) em 3 linhas da população (BR_CVM_010472, 019917, 020788), que passa de 177 para 174; o quantil 2,5% só anda entre os mesmos vizinhos (0 e 0,0000767)"},
+    {"variable": "asset_turnover", "signal_date": "2016-03-31",
+     "reason": "limite inferior (w25) de 0,002551 para 0,004256: a regra quebras_receita_20261130 trocou a rota da revenue_ttm de BR_CVM_006815 e o giro de 0,00874 para 0,01779 (a mesma demonstração de 2015-09-30): a companhia sai da sexta posição da cauda e o quantil passa a interpolar com BR_CVM_021482 (0,01495); população igual (172)"},
+    {"variable": "asset_turnover", "signal_date": "2016-12-31",
+     "reason": "limite inferior (w25) de 0,002357 para 0,001055: a regra quebras_receita_20261130 deixou a revenue_ttm com lacuna (asset_turnover NA, não admissível) em 4 linhas da população (BR_CVM_014826, 019453, 020710, 023248), que passa de 165 para 161, e a regra quebras_receita_20261130 trocou a rota da revenue_ttm de BR_CVM_006815 e o giro de 0,01844 para 0,03814; o quantil cai exatamente sobre a quinta observação (BR_CVM_017914, 0,001055), que não muda"},
+    {"variable": "asset_turnover", "signal_date": "2019-03-31",
+     "reason": "limite inferior (w25) de 0,010115 para 0,014750: a regra quebras_receita_20261130 trocou a rota da revenue_ttm de BR_CVM_006815 e o giro de 0,00899 para 0,01734: a companhia troca de posição com BR_CVM_011207 (0,01086) na cauda; população igual (185)"},
+    {"variable": "asset_turnover", "signal_date": "2019-06-30",
+     "reason": "limite inferior (w25) de 0,010848 para 0,014783: a regra quebras_receita_20261130 trocou a rota da revenue_ttm de BR_CVM_006815 e o giro de 0,00841 para 0,01633: a companhia troca de posição com BR_CVM_019305 (0,01247) na cauda; população igual (185)"},
+    {"variable": "asset_turnover", "signal_date": "2019-12-31",
+     "reason": "limite inferior (w25) de 0,013059 para 0,015448: a regra quebras_receita_20261130 deixou a revenue_ttm com lacuna (asset_turnover NA, não admissível) em 5 linhas da população (BR_CVM_002429, 009512, 020060, 020362, 022357), que passa de 190 para 185, e a regra quebras_receita_20261130 trocou a rota da revenue_ttm de BR_CVM_006815 e o giro de 0,00833 para 0,01822, que sai da quinta posição da cauda"},
+]
+SCENARIO_EXCEPTIONS = {
+    "sem_ttm_rotas_divergentes": "de 11.321 para 11.368 observações (+47) com a amostra principal igual (11.771): 47 linhas da amostra perderam a marca ttm_rotas_divergentes "
+                                 "(true -> false), todas com diferença das camadas da classe herdada da regra quebras_receita_20261130 (trava/diagnostico/cenario_marca_mudou.csv): "
+                                 "a regra trocou a rota do TTM da receita e a soma dos trimestres aceitos deixou de divergir",
+}
 BASE_FILES = ("manifest.json", "config_used.json", "base_principal.parquet", "observacoes_auditadas.parquet")
 # Colunas da base que o column_map da v17 liga só a si mesmas, mas que a preparação calcula de células do painel (marcas de qualidade, crescimento, lacunas): a causa de uma
 # dessas células do painel também as cobre. A coluna continua mapeada a si mesma.
