@@ -129,6 +129,7 @@ O staging fica em `C:/motor_execucoes/rodada3_formacao/{A,B}` e `C:/motor_execuc
    - Depois compara `observacoes_auditadas` célula a célula, com as mesmas regras de ruído e de metadado, e sem linha só num lado. Prova também o painel de origem: os manifestos da base e da formação B citam o painel e os documentos da rodada3 com o sha256 do recibo.
    - A identidade do código (`code_sha256` dos manifestos de A e B) vai para `trava.json` só como informação, como no molde da auditoria. A comparação sem tolerância já pega qualquer efeito do código.
    - Grava `trava/` e `trava.json`.
+   - Se a trava reprovar nos limites ou num cenário, [diagnostico_trava.py](diagnostico_trava.py) (só leitura) grava em `trava/diagnostico/`, para cada limite acima de 10% do giro do ativo, as observações mais baixas da população em A e em B, o quantil recalculado contra o gravado e as linhas que mudaram, com as células da formação. Para a marca `ttm_rotas_divergentes`, grava as linhas cuja marca mudou e a diferença das camadas que explica cada uma.
 9. **[copiar.py](copiar.py)**
    - Copia a base aprovada para `data/live/bases/viva_20261125_rodada3`, passando por uma pasta `.partial`. Cada arquivo precisa ter o sha256 que a trava registrou.
    - Leva junto a configuração (`base_rodada.json`) e o CSV de correções que ela cita.
@@ -160,7 +161,7 @@ Antes do `git add -f`, meça o tamanho de `formacao/celulas_painel.csv`, `formac
 
 Os arquivos a versionar:
 
-- Scripts: `data/audits/base_rodada3_20261201/{LEIA_ME.md, comum.py, preflight.py, configurar_formacao.py, comparar_formacao.py, configurar_base.py, trava.py, copiar.py}` e `data/research/base_viva_rodada3_20261201/montar.py`.
+- Scripts: `data/audits/base_rodada3_20261201/{LEIA_ME.md, comum.py, preflight.py, configurar_formacao.py, comparar_formacao.py, configurar_base.py, trava.py, diagnostico_trava.py, copiar.py}` e `data/research/base_viva_rodada3_20261201/montar.py`.
 - Saídas da cadeia: `preflight.json`, `formacao/{configuracao.json, comparacao.json, celulas_painel.csv, celulas_A.csv, celulas_B.csv, linhas_A.csv, linhas_B.csv}`, `base/{configuracao.json, correcoes_valor_rodada3.csv, correcoes_valor_retiradas.csv}`, `trava.json`, `trava/{configuracao.json, limites_acima_de_10pct.csv}`, `trava/causas/*.csv`, `trava/mestra/*` e `conferencia_kit.json`.
 - Camadas: `data/research/base_viva_rodada3_20261201/{metadados.parquet, revisoes_conhecidas_por_linha.csv, equivalencia_escopo_b3.csv, equivalencia_escopo_b3_teste.csv, marcas.csv, diferencas_camadas.csv, relatorio.json, manifest.json}`.
 
