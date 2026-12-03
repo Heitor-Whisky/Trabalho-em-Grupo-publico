@@ -327,7 +327,7 @@ def panel_cells(old: pl.DataFrame, new: pl.DataFrame, rules: list, sources: pl.D
     - ruido_herdado_do_painel: diferença que rules.differs não conta (números a 1e-9 relativo, com piso 1): o release não a viu como mudança;
     - regra: a primeira regra que nomeia a coluna como direta, ou, para coluna derivada, a regra cuja fonte mudou na mesma companhia, na mesma data ou nos ``meses`` antes
       (rules.attach_columns, refeito linha a linha porque o release grava só a contagem por companhia; conferido com attach_columns em check_against_release);
-    - resumo: coluna de resumo (rules.SUMMARY) cuja mudança na companhia rules.summary_changes cobre;
+    - resumo: célula de coluna de resumo (rules.SUMMARY) que summary_rows_covered cobre na própria linha (a regra de rules.summary_changes, aplicada linha a linha);
     - sem_causa: o resto.
     Uma chave só no painel novo tem de ser de companhia com entrada nova, e nenhuma chave antiga pode sumir (panel_release.compare_previous)."""
     if old.join(new, on=PK, how="anti").height:
@@ -371,9 +371,8 @@ def panel_cells(old: pl.DataFrame, new: pl.DataFrame, rules: list, sources: pl.D
             hit = pl.col("@hit").fill_null(False)
             cells = cells.with_columns(pl.when((pl.col("coluna") == name) & pl.col("@derivada").is_null() & hit).then(pl.lit(rule["id"]))
                                        .otherwise(pl.col("@derivada")).alias("@derivada")).drop("@hit")
-    summary = (rule_files.summary_changes(old, new, rules, PK, sources).filter(pl.col("regra") == rule_files.SUMMARY_RULE).select("coluna", "company_id").unique()
-               .with_columns(pl.lit(True).alias("@resumo")))
-    cells = cells.join(summary, on=["coluna", "company_id"], how="left")
+    summary = summary_rows_covered(old, new, rules, PK, sources).with_columns(pl.lit(True).alias("@resumo"))
+    cells = cells.join(summary, on=["coluna", *PK], how="left", maintain_order="left")
     cells = cells.join(out_rows.select(PK).unique().with_columns(pl.lit(True).alias("@retirada")), on=PK, how="left")
     cells = attach_proof(cells, proven.filter(pl.col("company_id").is_in(entry)))
     rule = pl.coalesce("@direta", "@derivada")
@@ -385,6 +384,54 @@ def panel_cells(old: pl.DataFrame, new: pl.DataFrame, rules: list, sources: pl.D
     prova = pl.when(cls == SF_OUT).then(pl.lit(SF_OUT_PROOF)).when(cls == SF_NEW).then(pl.col("@prova_sf")).otherwise(pl.lit(None, pl.String))
     cells = cells.with_columns(cls.alias("classe"), regra.alias("regra"), prova.alias("prova")).select(list(CELL_SCHEMA)).sort(PK + ["coluna"])
     return cells, added, new_keys
+
+
+
+def summary_rows_covered(old: pl.DataFrame, new: pl.DataFrame, rules: list, key: list, cells: pl.DataFrame) -> pl.DataFrame:
+    """(coluna, company_id, reference_date) das linhas de colunas de resumo cobertas, com o mesmo critério de rules.summary_changes, mas linha a linha.
+
+    rules.summary_changes decide por (coluna, companhia): a companhia inteira passa só se toda linha mudada for coberta. O release excluiu dela a Smart Fit (entrada nova),
+    cujas outras linhas mudam por versão retirada ou documento novo; aqui a Smart Fit entra, e uma linha de 2017 que mudou só porque uma regra do release (o EBITDA) deu valor
+    a uma variável conhecida depois ficaria sem causa por causa das linhas de 2022. Linha a linha: a coluna-lista é coberta quando toda variável que entrou ou saiu dela é
+    coberta (célula da linhagem mudada e nomeada por uma regra, ou derivada cuja fonte mudou); uma coluna calculada da lista, quando a lista mudou e foi coberta, ou, se a
+    lista não mudou, quando alguma variável da lista é coberta. Nas companhias em que rules.summary_changes cobre tudo, o resultado é o mesmo."""
+    names = [c for c in rule_files.SUMMARY if c in old.columns]
+    schema = {"coluna": pl.String, **{k: pl.String for k in key}}
+    if not names:
+        return pl.DataFrame(schema=schema)
+    wanted = [c for n in names for c in (n, *rule_files.SUMMARY[n])]
+    both = old.select(*key, *[c for c in wanted if c in old.columns]).join(new.select(*key, *[c for c in wanted if c in new.columns]), on=key, suffix="@novo")
+    cells = cells.with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10))
+    empty = pl.lit([], dtype=pl.List(pl.String))
+
+    def covered(frame, column):
+        exploded = frame.select(*key, pl.col(column).alias("variable")).explode("variable").drop_nulls("variable").unique()
+        if not exploded.height:
+            return frame.select(*key).with_columns(pl.lit(False).alias("_ok"))
+        found = cells.join(exploded, on=["company_id", "reference_date", "variable"], how="semi").select("company_id", "reference_date", "variable").with_columns(
+            pl.lit(True).alias("_mudou"))
+        marked = rule_files.attach_cells(exploded.join(found, on=["company_id", "reference_date", "variable"], how="left").with_columns(pl.col("_mudou").fill_null(False)),
+                                         rules, cells.filter("mudou_valor"))
+        derived = [n for n in marked["variable"].unique().to_list() if any(rule_files.derived_spec(n, r, "variaveis") for r in rules)]
+        marked = marked.with_columns((pl.col("regra").is_not_null() & (pl.col("_mudou") | pl.col("variable").is_in(derived))).alias("_ok"))
+        return frame.select(*key).join(marked.group_by(key).agg(pl.col("_ok").all()), on=key, how="left").with_columns(pl.col("_ok").fill_null(False))
+
+    rows = []
+    for name in names:
+        a, b = pl.col(name).cast(pl.List(pl.String)).fill_null(empty), pl.col(f"{name}@novo").cast(pl.List(pl.String)).fill_null(empty)
+        moved = both.with_columns(pl.concat_list(a.list.set_difference(b), b.list.set_difference(a)).alias("_saiu_entrou")).filter(pl.col("_saiu_entrou").list.len() > 0)
+        ok = covered(moved, "_saiu_entrou")
+        still = both.join(moved.select(key), on=key, how="anti").with_columns(b.alias("_lista"))
+        kept = covered(still.filter(pl.col("_lista").list.len() > 0), "_lista").rename({"_ok": "_ok_lista"})
+        for column in (name, *[c for c in rule_files.SUMMARY[name] if c in old.columns and f"{c}@novo" in both.columns]):
+            if column == name:
+                diff = ok.select(*key, "_ok")
+            else:
+                x, y = pl.col(column), pl.col(f"{column}@novo")
+                diff = (both.filter(x.cast(pl.String).ne_missing(y.cast(pl.String))).select(key).join(ok.select(*key, "_ok"), on=key, how="left")
+                        .join(kept, on=key, how="left").with_columns(pl.coalesce("_ok", "_ok_lista", pl.lit(False)).alias("_ok")))
+            rows.append(diff.filter(pl.col("_ok")).select(pl.lit(column).alias("coluna"), *[pl.col(k).cast(pl.String) for k in key]))
+    return pl.concat(rows).unique() if rows else pl.DataFrame(schema=schema)
 
 
 def check_against_release(cells: pl.DataFrame, old: pl.DataFrame, new: pl.DataFrame, rules: list, changes: pl.DataFrame, release: dict, entry: list) -> dict:

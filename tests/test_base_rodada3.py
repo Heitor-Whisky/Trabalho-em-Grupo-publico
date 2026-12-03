@@ -396,3 +396,27 @@ def test_audited_rows_refuses_a_row_on_one_side(mods, tmp_path, monkeypatch):
     empty = pl.DataFrame(schema={"company_id": pl.String, "formation_date": pl.String, "@origem": pl.String, "criterio": pl.String})
     out = t.audited_rows(_Lock, {}, empty, empty.rename({"formation_date": "reference_date"}), empty.select("company_id", "formation_date"))
     assert out["linhas_so_num_lado"] == 1 and not out["ok"]
+
+
+def test_summary_columns_are_covered_row_by_row(mods):
+    """A Smart Fit em 2017: a regra do EBITDA deu valor a uma variável conhecida depois, e a coluna de resumo mudou só por isso; a linha passa como resumo mesmo com outra
+    linha da companhia (2022, sem fonte mudada) sem causa, que continua sem causa. Na versão por companhia (rules.summary_changes) as duas ficariam sem causa."""
+    c = mods["comum"]
+    sf = c.SMARTFIT
+    rules = [{"id": "ebitda", "colunas": ["dda"], "variaveis": ["dda"], "colunas_derivadas": {}, "derivadas": {}}]
+    keys = {"company_id": [sf, sf, sf], "reference_date": ["2017-03-31", "2022-12-31", "2023-03-31"]}
+    old = pl.DataFrame({**keys, "dda": [None, 1.0, 2.0], "variables_known_later": [[], [], []], "last_component_available_from": [None, None, None]},
+                       schema_overrides={"dda": pl.Float64, "variables_known_later": pl.List(pl.String), "last_component_available_from": pl.String})
+    new = pl.DataFrame({**keys, "dda": [5.0, 1.0, 2.0], "variables_known_later": [["dda"], ["outra"], []], "last_component_available_from": ["2018-05-30", "2023-05-30", None]},
+                       schema_overrides={"variables_known_later": pl.List(pl.String), "last_component_available_from": pl.String})
+    sources = pl.DataFrame({"company_id": [sf], "reference_date": ["2017-03-31"], "variable": ["dda"], "mudou_valor": [True]})
+    covered = c.summary_rows_covered(old, new, rules, c.PK, sources)
+    assert sorted(covered.rows()) == [("last_component_available_from", sf, "2017-03-31"), ("variables_known_later", sf, "2017-03-31")]
+    from marketdata.live import rules as rule_files
+    assert rule_files.summary_changes(old, new, rules, c.PK, sources)["regra"].is_null().all()  # por companhia, nada passa
+    none = pl.DataFrame(schema={"company_id": pl.String, "reference_date": pl.String})
+    proof = pl.DataFrame(schema={"company_id": pl.String, "reference_date": pl.String, "prova": pl.String})
+    cells, _, _ = c.panel_cells(old, new, rules, sources, [sf], none, proof)
+    got = {(r["reference_date"], r["coluna"]): r["classe"] for r in cells.iter_rows(named=True)}
+    assert got == {("2017-03-31", "dda"): c.RULE, ("2017-03-31", "variables_known_later"): c.SUMMARY, ("2017-03-31", "last_component_available_from"): c.SUMMARY,
+                   ("2022-12-31", "variables_known_later"): c.NO_CAUSE, ("2022-12-31", "last_component_available_from"): c.NO_CAUSE}

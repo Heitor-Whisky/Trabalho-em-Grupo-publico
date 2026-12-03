@@ -95,6 +95,7 @@ O staging fica em `C:/motor_execucoes/rodada3_formacao/{A,B}` e `C:/motor_execuc
 3. **Formações A e B**, com `python -m marketdata formation`.
 4. **[comparar_formacao.py](comparar_formacao.py)**
    - Compara o painel antigo com o novo, célula a célula, e classifica cada célula que mudou: regra, resumo, ruído, Smart Fit (versão retirada ou entrada nova) ou sem causa. Grava `formacao/celulas_painel.csv`.
+   - As colunas de resumo (`variables_known_later` e as calculadas dela) são cobertas linha a linha: uma linha passa quando toda variável que entrou ou saiu dela mudou por uma regra do release. Na publicação a decisão era por companhia, mas a Smart Fit ficou fora dela; aqui ela entra, e as linhas de 2017, que mudaram só porque a regra do EBITDA deu à D&A da DFC um valor conhecido em 30/05/2018, não podem depender das linhas de 2022.
    - Confere essa classificação contra o `mudancas_vs_bloco8_3.parquet` e as contagens por regra do recibo.
    - Confere que a formação da auditoria é a que a base da auditoria leu: o `painel_formacao.parquet` da B tem o sha256 `painel_B` de `data/audits/auditoria_20261128/base_viva/formacao/comparacao.json`.
    - Compara cada formação com a da auditoria, arquivo por arquivo e sem tolerância. Uma célula da formação só passa se for cópia fiel de uma célula classificada do painel.
