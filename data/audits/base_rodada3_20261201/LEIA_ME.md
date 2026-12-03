@@ -169,4 +169,25 @@ Adicione-os antes de rodar a suíte, porque `test_docs_links.py` confere os link
 
 ## Resultado
 
-A preencher após a rodada no PC.
+Rodada no PC em 03/12/2026, do commit `3efd4b2`. A `rodada3_base` foi registrada às 09:33 UTC e agora é o `latest` do catálogo. A entrada anterior, `rodada3`, não mudou. O catálogo de antes do registro foi guardado em `data/audits/receita_apresentacao_20261129/base_rodada3_execucao_20261203/catalogo_live_antes_registro.json` (sha256 `ef8702f4…575e`).
+
+- **Formação:** 65.378 células do painel mudaram, e todas têm causa:
+  - regra: 64.825;
+  - resumo: 275;
+  - versão retirada da Smart Fit: 235;
+  - entrada nova da Smart Fit: 43.
+- **Camadas:** 3.097 diferenças, todas com causa. As marcas da frente 5c ficaram assim: `ttm_perimetro_misto` 1.458, `exercicio_nao_civil` 268 e `ttm_quebra_apresentacao` 139. Elas entram só como colunas e não tiram linha da amostra.
+- **Correções da v17:** com `so_sobre_valor_corrigido`, nenhuma correção foi retirada.
+- **Trava:** `tudo_ok` verdadeiro.
+  - Nenhuma linha nova ou retirada. A amostra principal continua com 11.771 observações e 353 companhias.
+  - Células com causa: 658 da regra das quebras de receita, 519 limites recalculados, 54 marcas de metadado, 51 trocas de referência da Smart Fit, 12 versões retiradas, 9 de resumo, 4 de linhagem, 2 entradas novas e 1 marca.
+  - Oito exceções de limite e uma de cenário, descritas no passo 8.
+  - `observacoes_auditadas` tem 64.460 células alteradas, todas com causa, e nenhuma linha só num lado.
+- **Release:** 19.537 linhas e 430 companhias. Fora das regras, 0 reescritas do PIT. Por regra: EBITDA 24.291, quebras 1.754 e versões retiradas 126. `conferir_leitura` e `conferir_catalogo` deram ok. Os 77 arquivos da pasta da base não mudaram com o registro.
+- **Kit (`conferir_kit --so-colunas`):** ok. A maior diferença de `roa_pct` é 1,8e-12.
+- **sha256:**
+  - `base_principal.parquet`: `8bed6539…5b11`
+  - `observacoes_auditadas.parquet`: `691d3cb4…60e0`
+  - `config_used.json`: `81be8ed3…2987`
+  - `catalogo_live.json`: `cb39ca08…adc5`
+- **Saídas:** [trava.json](trava.json) e [conferencia_kit.json](conferencia_kit.json). Os logs e as listas de sha256 ficam em `data/audits/receita_apresentacao_20261129/base_rodada3_execucao_20261203/`.
