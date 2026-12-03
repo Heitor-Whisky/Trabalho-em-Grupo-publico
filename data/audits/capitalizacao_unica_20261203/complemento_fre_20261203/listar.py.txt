@@ -1,0 +1,64 @@
+"""Monta a lista de FREs (todas as versões no índice aberto da CVM) entregues de 01/01/2010 a 31/03/2012 pelas 25 companhias da parte B,
+tirando os que já estão baixados em C:/motor_execucoes/fre_2010_2012_20261129 (registro do 7d com status ok).
+Uso: python -I -X utf8 listar.py <raiz do repositório> <pasta de saída>. Só leitura; grava lista_a_baixar.csv e indice_25.csv na pasta de saída."""
+import csv
+import io
+import sys
+import zipfile
+from pathlib import Path
+
+RAIZ, OUT = Path(sys.argv[1]), Path(sys.argv[2])
+CIAS = ['004723', '004758', '005991', '006017', '008427', '008893', '009415', '010596', '012181', '012220', '012696', '012840', '013412',
+        '013854', '014524', '014605', '015369', '017639', '017710', '017973', '018139', '020257', '021636', '022284', '022551']
+CIAS = {'BR_CVM_' + c for c in CIAS}
+EXTRA = {'7951': 'BR_CVM_017639'}  # pedido nominal: FRE 7951 da 017639, entregue em 13/05/2011
+FONTES = RAIZ / 'data/audits/capital_2011_2019_20261129/fontes'
+REG7D = RAIZ / 'data/audits/valor_mercado_ticker_7d_20261129/fre_baixados.csv'
+
+idx = {}
+for ano in (2010, 2011, 2012):
+    z = zipfile.ZipFile(FONTES / f'fre_cia_aberta_{ano}.zip')
+    with z.open(f'fre_cia_aberta_{ano}.csv') as h:
+        linhas = list(csv.DictReader(io.TextIOWrapper(h, 'latin1'), delimiter=';'))
+    with z.open(f'fre_cia_aberta_capital_social_{ano}.csv') as h:
+        tab = {r['ID_Documento'] for r in csv.DictReader(io.TextIOWrapper(h, 'latin1'), delimiter=';')
+               if r['Tipo_Capital'] != 'Capital Autorizado' and int(r['Quantidade_Total_Acoes'] or 0) > 0}
+    for r in linhas:
+        cid = 'BR_CVM_' + r['CD_CVM'].zfill(6)
+        if cid not in CIAS:
+            continue
+        idx[r['ID_DOC']] = dict(doc=r['ID_DOC'], company_id=cid, versao=r['VERSAO'], entrega=r['DT_RECEB'][:10], dt_refer=r['DT_REFER'][:10],
+                                ano_indice=ano, tabela_aberta=r['ID_DOC'] in tab)
+ok7d = {r['doc'] for r in csv.DictReader(open(REG7D, encoding='utf-8')) if r['status'] == 'ok'}
+todos = sorted(idx.values(), key=lambda d: (d['company_id'], d['entrega'], int(d['versao'])))
+with open(OUT / 'indice_25.csv', 'w', encoding='utf-8', newline='') as h:
+    w = csv.DictWriter(h, list(todos[0].keys()) + ['no_periodo', 'ja_baixado_7d']); w.writeheader()
+    for d in todos:
+        w.writerow(d | dict(no_periodo='2010-01-01' <= d['entrega'] <= '2012-03-31', ja_baixado_7d=d['doc'] in ok7d))
+fila = [d for d in todos if '2010-01-01' <= d['entrega'] <= '2012-03-31' and d['doc'] not in ok7d]
+for doc, cid in EXTRA.items():
+    if doc not in idx:
+        print(f'FRE {doc} ({cid}) NÃO está no índice aberto de 2010-2012; entra na fila por pedido nominal, sem versão nem data do índice')
+        fila.append(dict(doc=doc, company_id=cid, versao='', entrega='2011-05-13', dt_refer='', ano_indice='', tabela_aberta=''))
+    elif doc in ok7d:
+        print(f'FRE {doc} já foi baixado pelo 7d')
+    else:
+        print(f'FRE {doc} está no índice: {idx[doc]}')
+with open(OUT / 'lista_a_baixar.csv', 'w', encoding='utf-8', newline='') as h:
+    w = csv.DictWriter(h, list(fila[0].keys())); w.writeheader(); w.writerows(fila)
+print('índice das 25 companhias (2010-2012):', len(todos), '| no período:', sum('2010-01-01' <= d['entrega'] <= '2012-03-31' for d in todos),
+      '| já baixados pelo 7d:', sum(d['doc'] in ok7d for d in todos), '| a baixar:', len(fila))
+porcia = {}
+for d in fila:
+    porcia[d['company_id']] = porcia.get(d['company_id'], 0) + 1
+sem = sorted(CIAS - {d['company_id'] for d in todos})
+print('companhias sem nenhum FRE no índice 2010-2012:', sem)
+print('a baixar por companhia:', dict(sorted(porcia.items())))
+# versões com buraco na numeração (indício de versão que o índice aberto não guarda)
+por = {}
+for d in todos:
+    por.setdefault((d['company_id'], d['dt_refer']), []).append(int(d['versao']))
+bur = {k: sorted(v) for k, v in por.items() if sorted(v) != list(range(1, max(v) + 1))}
+print('referências com versões faltando na numeração do índice:', len(bur))
+for k, v in sorted(bur.items()):
+    print('  ', k, v)

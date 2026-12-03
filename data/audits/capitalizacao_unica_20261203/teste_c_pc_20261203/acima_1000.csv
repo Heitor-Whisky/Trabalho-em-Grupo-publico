@@ -1,0 +1,6 @@
+﻿grupo,company_id,ano_mes,finalidade,a,me_documental,correcao_unica,me_documental_antes_unica,doc_capital,entrega,capital,knowledge_date,reference_date,equity_total,me_sobre_capital,me_sobre_pl,acima_1000_capital,acima_1000_pl,acima_1000_ambas,razao_capital_unica,razao_pl_unica,fre_doc_unica,fre_entrega_unica
+B_mensal,BR_CVM_020370,2012-03,mensal,2012-03-31,2097133110.1499999,B:recuo_fre,,4789,2011-02-16,1310720.0,2012-03-20,2011-12-31,530956000.0,1599.9855881881713,3.9497305052584393,True,False,False,,,15767,2012-03-30
+B_mensal,BR_CVM_022330,2011-06,mensal,2011-06-30,442338430.0,B:recuo_fre,,6579,2011-04-18,1000.0,2011-06-06,2011-03-31,3804769.0,442338.43,116.25894502399488,True,False,False,,,9561,2011-06-06
+B_mensal,BR_CVM_022330,2011-09,mensal,2011-09-30,442338430.0,B:recuo_fre,,6579,2011-04-18,1000.0,2011-08-09,2011-06-30,2155992.0,442338.43,205.16700896849338,True,False,False,,,9561,2011-06-06
+B_mensal,BR_CVM_022330,2011-12,mensal,2011-12-31,125805000.0,B:recuo_fre,,6579,2011-04-18,1000.0,2011-11-14,2011-09-30,1249203.0,125805.0,100.70821155568791,True,False,False,,,13108,2011-11-22
+B_mensal,BR_CVM_022330,2012-03,mensal,2012-03-31,89320000.00000001,B:recuo_fre,,6579,2011-04-18,1000.0,2012-03-21,2011-12-31,17102965.0,89320.00000000001,5.22248627650235,True,False,False,,,14859,2012-03-09
