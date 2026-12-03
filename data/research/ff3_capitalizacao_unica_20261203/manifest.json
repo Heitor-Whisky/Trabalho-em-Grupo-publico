@@ -1,0 +1,114 @@
+{
+ "origem": "data/research/ff3_capitalizacao_auditoria_20261128/capitalizacao_documental_contemporanea.parquet",
+ "origem_sha256": "2b6d4b36bde2e7245874dba6d037b4d86efb5a97da4d8dd5e2b07eec0fa7246e",
+ "partes": [
+  "A",
+  "B",
+  "C"
+ ],
+ "insumos": {
+  "data/research/ff3_capitalizacao_auditoria_20261128/capitalizacao_documental_contemporanea.parquet": "2b6d4b36bde2e7245874dba6d037b4d86efb5a97da4d8dd5e2b07eec0fa7246e",
+  "data/audits/capital_2011_2019_20261129/revisao_36.csv": "054e415e8219fec1a27bf1b2f186d75182902f5809dac1899e53488c2790de4c",
+  "data/audits/capitalizacao_unica_20261203/insumos_7d/fre_capital_lido.csv": "c5626f574e88a0f7c87dc977e38180049dbf78f2b8d0926e9efb1a909cd6b200",
+  "data/audits/capitalizacao_unica_20261203/insumos_7d/fre_capital_documentos.csv": "f77cd621cfc720ab186496a1090aad2342bff73d054f27153f1db9848c8200e2",
+  "data/research/eventos_b3_20261126/eventos_acoes.parquet": "6529849dc196e00f2573fdbbf1627ddbdb99d01675fe1f34163dcb41852c39cc",
+  "data/research/eventos_b3_20261126/emissores.parquet": "5d1a08c70d516b334c93e5495c27c67ae6bf49760de39263352225b8b8cb6b24",
+  "data/audits/capitalizacao_unica_20261203/insumos_7d/limite_escala/casos_extremos.csv": "4426e5e407757eb3901807cf76500d7f9011bbe0ee4d2c166501cd43d87908d9"
+ },
+ "regras": {
+  "ESCOPO_B": [
+   "2011-06",
+   "2011-09",
+   "2011-12",
+   "2012-03"
+  ],
+  "TIPOS_B": [
+   "emitido",
+   "integralizado",
+   "subscrito"
+  ],
+  "K_AUMENTO": 0.5,
+  "TESOURARIA": "T2",
+  "EVENTOS": [
+   "DESDOBRAMENTO",
+   "GRUPAMENTO",
+   "BONIFICACAO"
+  ],
+  "JANELA_EX_DIAS": 30,
+  "LIMITE_C": 1000,
+  "FATOR_PROVADO": {}
+ },
+ "linhas": 64391,
+ "decididas": 363,
+ "por_parte_e_mudanca": {
+  "A:erro_provado|valor_para_valor": 119,
+  "A:erro_provado|vazio_continua_vazio": 2,
+  "A:erro_provado|vazio_para_valor": 5,
+  "B:NA:classe_sem_preco|vazio_continua_vazio": 19,
+  "B:NA:documento_mais_novo_nao_lido|vazio_continua_vazio": 3,
+  "B:NA:posicao_so_aumento|vazio_continua_vazio": 7,
+  "B:NA:sem_fre_lido|vazio_continua_vazio": 80,
+  "B:NA:sem_quantidade|vazio_continua_vazio": 31,
+  "B:recuo_fre|vazio_para_valor": 91,
+  "C:NA:escala_contradiz_capital|valor_para_vazio": 6
+ },
+ "eventos_b": {
+  "ja_no_fre": 5,
+  "provado_no_fre": 4
+ },
+ "teste_c": {
+  "b_capital_ate_limite|False": 91,
+  "extremos|False": 699,
+  "extremos|True": 6,
+  "razoes_ate_100_na_origem|False": 52566,
+  "nao_testada_aqui": 6
+ },
+ "efeito_v17": {
+  "painel_formacao": {
+   "sha256": "698f80702f5c0f088c739f3f31da50e3d9b5ba3a6292d6b544fa8e0869d0d65c",
+   "lidas_por_correcao": {
+    "A": 126,
+    "B:NA": 129,
+    "B:recuo_fre": 88,
+    "C": 2
+   },
+   "ganham_valor_por_correcao_e_mes": {
+    "A|2012-03": 1,
+    "A|2016-09": 1,
+    "A|2017-06": 1,
+    "A|2017-09": 1,
+    "A|2019-03": 1,
+    "B:recuo_fre|2011-06": 22,
+    "B:recuo_fre|2011-09": 23,
+    "B:recuo_fre|2011-12": 21,
+    "B:recuo_fre|2012-03": 22
+   },
+   "perdem_valor": 2
+  },
+  "base_principal": {
+   "sha256": "fb6ebac1c081bb3ce6b2a8f8fb7167b9bf372066ec53d8f172874dbd5c1dde92",
+   "lidas_por_correcao": {
+    "A": 126,
+    "B:NA": 11,
+    "B:recuo_fre": 20
+   },
+   "ganham_valor_por_correcao_e_mes": {
+    "A|2012-03": 1,
+    "A|2016-09": 1,
+    "A|2017-06": 1,
+    "A|2017-09": 1,
+    "A|2019-03": 1,
+    "B:recuo_fre|2011-06": 3,
+    "B:recuo_fre|2011-09": 1,
+    "B:recuo_fre|2012-03": 16
+   },
+   "perdem_valor": 0
+  }
+ },
+ "saidas_sha256": {
+  "c_nao_testadas.csv": "b82c705f45dcc3188ff9431ee16f6d1b547fef43bd9ab53f53b9274e5bc46e2f",
+  "correcoes_capitalizacao_unica.csv": "3f8bbb4ead51f718975567e07bf398e0f8e546e250a9fc1639cf8ea68c61071d",
+  "revisao_b_documento_seguinte.csv": "61cb7d7f0f1de0c1b8d6e1b0e94aa55563d3dada6ae5ed019c8c6ffcd09f5fe2",
+  "capitalizacao_documental_contemporanea.parquet": "3983b2e8a72bd82c53db88724699f8a1aa4212d4fbb6913b8701faecae878a3d"
+ }
+}
