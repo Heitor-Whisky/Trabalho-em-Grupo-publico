@@ -11,7 +11,9 @@ Partes (aplicadas nesta ordem; cada parte vê o resultado das anteriores):
   ata como prova, linha vazia ganha valor quando provado, tesouraria pela data de posição). Na linha mensal (company_id, ano_mes da formação),
   me_documental passa de valor_de_mercado_antes a valor_de_mercado_depois. Linha sem preço continua vazia (Renova, 31/12/2012 e 31/03/2013).
   base_certa e sem_prova não mudam nada.
-- B, o recuo do valor de mercado com os FREs de 2010 a 2012 (insumos_7d/fre_capital_lido.csv, lidos dos pacotes do RAD por ler_fre.py). Escopo
+- B, o recuo do valor de mercado com os FREs de 2010 a 2012: a união de insumos_7d/fre_capital_lido.csv (lote do 7d) e
+  complemento_fre_20261203/fre_capital_lido.csv (207 FREs de 23 das 25 companhias sem FRE lido, baixados e lidos no computador do pesquisador com o
+  mesmo leitor em 03/12/2026), lidos dos pacotes do RAD por ler_fre.py; um documento presente nos dois conjuntos com conteúdo diferente para. Escopo
   (ESCOPO_B): as linhas mensais dos meses que a formação lê com me_documental vazio depois de A. Regras, iguais para todas as companhias:
   posição = entre as posições de todos os FREs da companhia entregues até a, de tipo emitido, integralizado ou subscrito (autorizado nunca), com
   total > 0 e aprovação até a entrega do próprio FRE, a de aprovação mais recente; na mesma data, Emitido, Integralizado, Subscrito; depois a
@@ -70,6 +72,12 @@ FRE = I7D / "fre_capital_lido.csv"
 FRE_SHA256 = "c5626f574e88a0f7c87dc977e38180049dbf78f2b8d0926e9efb1a909cd6b200"
 FRE_DOCS = I7D / "fre_capital_documentos.csv"
 FRE_DOCS_SHA256 = "f77cd621cfc720ab186496a1090aad2342bff73d054f27153f1db9848c8200e2"
+COMP = ROOT / "data/audits/capitalizacao_unica_20261203/complemento_fre_20261203"  # mesmas colunas, mesmo leitor (LEIA_ME.md de lá)
+FRE_COMP = COMP / "fre_capital_lido.csv"
+FRE_COMP_SHA256 = "a09f619966df6b1e436541f61402b689a91284f332d58f26021f579661d539e7"
+FRE_DOCS_COMP = COMP / "fre_capital_documentos.csv"
+FRE_DOCS_COMP_SHA256 = "b5a96c4e380e4907bf6e0144e89c1ffc0a3f5a99d95945852cfc1bd996d59fde"
+FRE_SETS = ((FRE, FRE_SHA256, FRE_COMP, FRE_COMP_SHA256), (FRE_DOCS, FRE_DOCS_SHA256, FRE_DOCS_COMP, FRE_DOCS_COMP_SHA256))
 EV = ROOT / "data/research/eventos_b3_20261126/eventos_acoes.parquet"
 EV_SHA256 = "6529849dc196e00f2573fdbbf1627ddbdb99d01675fe1f34163dcb41852c39cc"
 EMISSORES = ROOT / "data/research/eventos_b3_20261126/emissores.parquet"
@@ -97,13 +105,14 @@ LIMITE_BUSCA_C = 100  # casos_extremos.csv traz toda linha com alguma razão aci
 FATOR_PROVADO = {}  # (company_id, ano_mes) -> documento entregue até a que prova o fator de cotação; nenhum até hoje
 
 EXPECTED = {"A": {"valor_para_valor": 119, "vazio_para_valor": 5, "vazio_continua_vazio": 2},
-            "B": {"vazio_para_valor": 91, "vazio_continua_vazio": 140},
+            "B": {"vazio_para_valor": 107, "vazio_continua_vazio": 124},
             "C": {"valor_para_vazio": 6}}
-EXPECTED_CAUSAS_B = {"B:recuo_fre": 91, "B:NA:sem_fre_lido": 80, "B:NA:sem_quantidade": 31, "B:NA:classe_sem_preco": 19,
-                     "B:NA:posicao_so_aumento": 7, "B:NA:documento_mais_novo_nao_lido": 3}
+# com o complemento de 03/12/2026 (antes: recuo 91, sem_fre_lido 80, sem_quantidade 31, classe_sem_preco 19, so_aumento 7, documento_mais_novo 3)
+EXPECTED_CAUSAS_B = {"B:recuo_fre": 107, "B:NA:sem_fre_lido": 11, "B:NA:sem_quantidade": 58, "B:NA:classe_sem_preco": 46,
+                     "B:NA:posicao_so_aumento": 9}
 EXPECTED_EVENTOS_B = {"ja_no_fre": 5, "provado_no_fre": 4}  # nenhum evento aplicado nem sem prova no escopo
 # C: linhas mensais com valor depois de A e B, por fonte do teste e resultado; nao_testada_aqui vai para c_nao_testadas.csv
-EXPECTED_C_TESTE = {"b_capital_ate_limite|False": 91, "extremos|False": 699, "extremos|True": 6, "razoes_ate_100_na_origem|False": 52566,
+EXPECTED_C_TESTE = {"b_capital_ate_limite|False": 107, "extremos|False": 699, "extremos|True": 6, "razoes_ate_100_na_origem|False": 52566,
                     "nao_testada_aqui": 6}
 RECORD = ["me_documental_antes_unica", "correcao_unica", "fre_doc_unica", "fre_versao_unica", "fre_entrega_unica", "fre_sha256_unica",
           "fre_aprovacao_unica", "fre_tipo_unica", "fre_quantidades_unica", "fre_eventos_unica", "tesouraria_unica", "razao_capital_unica",
@@ -134,9 +143,23 @@ def part_a(cur) -> pl.DataFrame:
                     pl.lit("A:erro_provado").alias("@correcao"))
 
 
+def read_union(p7d, s7d, pcomp, scomp):
+    """União do lote do 7d e do complemento (sha256 de ambos conferidos). Um documento nos dois só é aceito com conteúdo idêntico (e entra uma
+    vez); com conteúdo diferente, para."""
+    sha(p7d, s7d, p7d.relative_to(ROOT).as_posix())
+    sha(pcomp, scomp, pcomp.relative_to(ROOT).as_posix())
+    a, b = pl.read_csv(p7d, infer_schema_length=0), pl.read_csv(pcomp, infer_schema_length=0)
+    if a.columns != b.columns:
+        raise SystemExit(f"{pcomp.name}: colunas diferentes do 7d")
+    for d in sorted(set(a["doc"]) & set(b["doc"])):
+        x, y = (f.filter(pl.col("doc") == d).sort(a.columns) for f in (a, b))
+        if not x.equals(y):
+            raise SystemExit(f"{pcomp.name}: documento {d} com conteúdo diferente no 7d e no complemento")
+    return pl.concat([a, b.filter(~pl.col("doc").is_in(a["doc"].implode()))])
+
+
 def fre_positions():
-    sha(FRE, FRE_SHA256, "fre_capital_lido.csv")
-    f = pl.read_csv(FRE, infer_schema_length=0).with_columns(
+    f = read_union(*FRE_SETS[0]).with_columns(
         pl.col("entrega", "aprovacao").str.to_date("%Y-%m-%d"), pl.col("versao").cast(pl.Int64),
         pl.col("on", "pn", "total", "valor_capital").cast(pl.Float64), pl.col("classes").fill_null(""))
     if f.filter((pl.col("total") - pl.col("on") - pl.col("pn")).abs() > 0.5).height:
@@ -241,8 +264,7 @@ def events_for(evs, pos, ps, d, a):
 
 def part_b(cur) -> tuple[pl.DataFrame, dict]:
     pos, evs = fre_positions(), b3_events()
-    sha(FRE_DOCS, FRE_DOCS_SHA256, "fre_capital_documentos.csv")
-    docs = pl.read_csv(FRE_DOCS, infer_schema_length=0).with_columns(pl.col("entrega").str.to_date("%Y-%m-%d"))
+    docs = read_union(*FRE_SETS[1]).with_columns(pl.col("entrega").str.to_date("%Y-%m-%d"))
     first_doc = dict(docs.group_by("company_id").agg(pl.col("entrega").min()).iter_rows())
     scope = cur.filter((pl.col("finalidade") == "mensal") & pl.col("ano_mes").is_in(ESCOPO_B) & pl.col("me_documental").is_null())
     rows, n_ev = [], {}
@@ -450,9 +472,9 @@ def main():
         frame.write_csv(out_dir / f"{name}.csv")
     inputs = {SRC: SRC_SHA256, REVIEW: REVIEW_SHA256}
     if "B" in parts or "C" in parts:
-        inputs |= {FRE: FRE_SHA256}
+        inputs |= {FRE: FRE_SHA256, FRE_COMP: FRE_COMP_SHA256}
     if "B" in parts:
-        inputs |= {FRE_DOCS: FRE_DOCS_SHA256, EV: EV_SHA256, EMISSORES: EMISSORES_SHA256}
+        inputs |= {FRE_DOCS: FRE_DOCS_SHA256, FRE_DOCS_COMP: FRE_DOCS_COMP_SHA256, EV: EV_SHA256, EMISSORES: EMISSORES_SHA256}
     if "C" in parts:
         inputs |= {EXTREMOS: EXTREMOS_SHA256}
     (out_dir / "manifest.json").write_text(json.dumps({
