@@ -37,6 +37,11 @@
    "BONIFICACAO"
   ],
   "JANELA_EX_DIAS": 30,
+  "AUMENTO_OUTRA_POSICAO": false,
+  "FATOR_SALTO": 2.0,
+  "SALTO_CONFERIDO": {
+   "BR_CVM_007544|2011-06": "ON de 0,41 (05/2011) a 2,98 (06/2011) e 3,10 (07/2011), volta a 0,57 em 08/2011; a PN não salta; o FRE 9378 traz 14.566.031 ON e 28.026.779 PN, as mesmas do FRE 11631 de 09/2011; nenhum evento na lista"
+  },
   "LIMITE_C": 1000,
   "FATOR_PROVADO": {}
  },
@@ -47,10 +52,10 @@
   "A:erro_provado|vazio_continua_vazio": 2,
   "A:erro_provado|vazio_para_valor": 5,
   "B:NA:classe_sem_preco|vazio_continua_vazio": 46,
-  "B:NA:posicao_so_aumento|vazio_continua_vazio": 9,
+  "B:NA:posicao_so_aumento|vazio_continua_vazio": 13,
   "B:NA:sem_fre_lido|vazio_continua_vazio": 11,
   "B:NA:sem_quantidade|vazio_continua_vazio": 58,
-  "B:recuo_fre|vazio_para_valor": 107,
+  "B:recuo_fre|vazio_para_valor": 103,
   "C:NA:escala_contradiz_capital|valor_para_vazio": 6
  },
  "eventos_b": {
@@ -58,7 +63,7 @@
   "provado_no_fre": 4
  },
  "teste_c": {
-  "b_capital_ate_limite|False": 107,
+  "b_capital_ate_limite|False": 103,
   "extremos|False": 699,
   "extremos|True": 6,
   "razoes_ate_100_na_origem|False": 52566,
@@ -69,8 +74,8 @@
    "sha256": "698f80702f5c0f088c739f3f31da50e3d9b5ba3a6292d6b544fa8e0869d0d65c",
    "lidas_por_correcao": {
     "A": 126,
-    "B:NA": 113,
-    "B:recuo_fre": 104,
+    "B:NA": 117,
+    "B:recuo_fre": 100,
     "C": 2
    },
    "ganham_valor_por_correcao_e_mes": {
@@ -79,10 +84,10 @@
     "A|2017-06": 1,
     "A|2017-09": 1,
     "A|2019-03": 1,
-    "B:recuo_fre|2011-06": 26,
-    "B:recuo_fre|2011-09": 27,
-    "B:recuo_fre|2011-12": 25,
-    "B:recuo_fre|2012-03": 26
+    "B:recuo_fre|2011-06": 25,
+    "B:recuo_fre|2011-09": 26,
+    "B:recuo_fre|2011-12": 24,
+    "B:recuo_fre|2012-03": 25
    },
    "perdem_valor": 2
   },
@@ -90,8 +95,8 @@
    "sha256": "fb6ebac1c081bb3ce6b2a8f8fb7167b9bf372066ec53d8f172874dbd5c1dde92",
    "lidas_por_correcao": {
     "A": 126,
-    "B:NA": 10,
-    "B:recuo_fre": 21
+    "B:NA": 11,
+    "B:recuo_fre": 20
    },
    "ganham_valor_por_correcao_e_mes": {
     "A|2012-03": 1,
@@ -101,15 +106,15 @@
     "A|2019-03": 1,
     "B:recuo_fre|2011-06": 3,
     "B:recuo_fre|2011-09": 1,
-    "B:recuo_fre|2012-03": 17
+    "B:recuo_fre|2012-03": 16
    },
    "perdem_valor": 0
   }
  },
  "saidas_sha256": {
   "c_nao_testadas.csv": "b82c705f45dcc3188ff9431ee16f6d1b547fef43bd9ab53f53b9274e5bc46e2f",
-  "correcoes_capitalizacao_unica.csv": "62469687668ccbd6c9fcd76bfef10c528c006271af7672c3e26ae0f2e3406833",
+  "correcoes_capitalizacao_unica.csv": "3013026aaa975c230564118e710c1fc00288666f3913db757532a00efb949e72",
   "revisao_b_documento_seguinte.csv": "0ebbe8b7946f497c55aabe04cee680d037e7e4961081ac439bec1a6d6df3b9c9",
-  "capitalizacao_documental_contemporanea.parquet": "360f93d5bbc3dbada1077e76e5bd621b1ed98b26ac39e028736d6b5aaced9714"
+  "capitalizacao_documental_contemporanea.parquet": "30dcd8b2b51e7a04ce8adb14839bb6a24893f02efed06d74f555653e3d1d63ac"
  }
 }

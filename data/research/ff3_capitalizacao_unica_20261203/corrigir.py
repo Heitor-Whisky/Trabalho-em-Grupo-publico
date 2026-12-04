@@ -18,7 +18,8 @@ Partes (aplicadas nesta ordem; cada parte vê o resultado das anteriores):
   posição = entre as posições de todos os FREs da companhia entregues até a, de tipo emitido, integralizado ou subscrito (autorizado nunca), com
   total > 0 e aprovação até a entrega do próprio FRE, a de aprovação mais recente; na mesma data, Emitido, Integralizado, Subscrito; depois a
   entrega mais recente. Filtro de aumento (K_AUMENTO): a posição é "só aumento" se outra posição conhecida (entrega até a, aprovação até a dela)
-  tem total e capital em reais maiores que 1/K vezes os dela; ela sai, e vale outra posição não marcada da mesma data, senão NA. Eventos da B3
+  tem total e capital em reais maiores que 1/K vezes os dela; se a posição escolhida for só aumento, a linha fica NA (decisão do pesquisador; a
+  alternativa AUMENTO_OUTRA_POSICAO = True, que usa outra posição não marcada da mesma data, espera decisão e muda as 4 linhas da 022454). Eventos da B3
   (EVENTOS) com data ex entre a aprovação da posição e d: aprovado e com data ex depois da entrega, até d, aplica o fator na classe do ISIN; data ex
   mais de JANELA_EX_DIAS dias antes da entrega: já está no FRE; janela ambígua (aprovado até a entrega com ex depois, ex nos JANELA_EX_DIAS dias
   antes da entrega ou sem data ex) só passa com prova (outro FRE entregue até a e antes da data ex cuja quantidade da classe vezes a razão dá a
@@ -28,6 +29,10 @@ Partes (aplicadas nesta ordem; cada parte vê o resultado das anteriores):
   posicao_so_aumento, posicao_ambigua (o mesmo documento, tipo e data com duas quantidades), documento_mais_novo_nao_lido (a própria linha cita
   documento de quantidade entregue depois do FRE escolhido e até a, que não foi lido aqui), evento_sem_prova, classe_sem_preco e, com T1,
   tesouraria_sem_documento.
+  Travas de conferência de B (param, não decidem): numa linha com valor, o FRE escolhido tem de ser o último FRE lido da companhia entregue até
+  a (os dois conjuntos lidos têm cobertura diferente: no 7d, só a última versão por fim de trimestre; no complemento, todas); e o preço de cada
+  classe usada, mês a mês, do mês anterior à entrega do FRE até o mês de d, não pode saltar mais que FATOR_SALTO vezes entre dois meses sem
+  evento da B3 com data ex entre eles, salvo linha conferida em SALTO_CONFERIDO (a lista da B3 é incompleta).
 - C, escala de preço que contradiz o capital (decisão do pesquisador de 29/11/2026, 7d item 2, opção a; limite medido em limite_escala/NOTA.md):
   linha mensal com me_documental > 0 depois de A e B fica NA quando me / capital social em reais > LIMITE_C e me / patrimônio líquido (> 0) >
   LIMITE_C, sem documento que prove o fator de cotação (FATOR_PROVADO). Capital e patrimônio conhecidos até a: para as linhas que já tinham valor,
@@ -45,8 +50,9 @@ e razao_pl_unica.
 Travas (SystemExit): sha256 de origem, decisão ou insumo diferente; linha decidida sem documento ou sha256; linha mensal ausente ou repetida;
 me_documental da origem diferente do valor antes (vazio só com vazio); linha decidida em mais de uma parte; contagem diferente de EXPECTED
 (mudanças, causas, eventos e o teste de C); FRE com total diferente de ON + PN ou divisão por classe que não soma a PN; casos_extremos.csv com
-me_documental diferente da origem; linha de B com razão do capital acima do limite (falta patrimônio); alteração fora das linhas decididas ou em
-outra coluna; ordem das linhas alterada.
+me_documental diferente da origem; linha de B com razão do capital acima do limite (falta patrimônio); linha de B com valor cujo FRE não é o
+último lido entregue até a; salto de preço acima de FATOR_SALTO sem evento e fora de SALTO_CONFERIDO (ou SALTO_CONFERIDO sem o salto); alteração
+fora das linhas decididas ou em outra coluna; ordem das linhas alterada.
 Saídas: capitalizacao_documental_contemporanea.parquet, correcoes_capitalizacao_unica.csv, revisao_b_documento_seguinte.csv (linhas de B com
 total do FRE fora de [0,5; 2] contra o documento seguinte; só revisão, porque o seguinte é posterior a a), c_nao_testadas.csv (linhas de A sem
 capital ou patrimônio aqui) e manifest.json (sha256 de todos os insumos). Com as três partes grava na pasta do script; com menos, em rascunho_<partes>.
@@ -93,10 +99,17 @@ PARTS = ("A", "B", "C")
 ESCOPO_B = ("2011-06", "2011-09", "2011-12", "2012-03")
 TIPOS_B = ("emitido", "integralizado", "subscrito")  # ordem de desempate na mesma data de aprovação (a da auditoria 2011-2019)
 K_AUMENTO = 0.5
+# False (decisão do pesquisador): posição escolhida só aumento vira NA. True: usa outra posição não marcada da mesma data (escolha de implementação
+# de 03/12/2026, não validada; dá valor às 4 linhas da 022454, 2011-06 a 2012-03).
+AUMENTO_OUTRA_POSICAO = False
 TESOURARIA = "T2"  # "T2": zero, marca sem_tes (convenção da capitalização atual); "T1": NA com causa tesouraria_sem_documento
 CLASSES_FRE = {"1": "PNA", "2": "PNB", "3": "PNC", "4": "PND"}  # CodigoClasseAprf do FRE; outro código não tem coluna de preço
 EVENTOS = ("DESDOBRAMENTO", "GRUPAMENTO", "BONIFICACAO")
 JANELA_EX_DIAS = 30  # ex até tantos dias antes da entrega: o quadro de capital pode estar desatualizado, janela ambígua
+FATOR_SALTO = 2.0  # trava de continuidade de preço: o menor desdobramento usual (1:2); escolha de implementação, não validada
+# linhas com valor de B cujo salto de preço foi conferido um a um: não há evento não aplicado (a quantidade não muda)
+SALTO_CONFERIDO = {("BR_CVM_007544", "2011-06"): "ON de 0,41 (05/2011) a 2,98 (06/2011) e 3,10 (07/2011), volta a 0,57 em 08/2011; a PN não salta; "
+                                                 "o FRE 9378 traz 14.566.031 ON e 28.026.779 PN, as mesmas do FRE 11631 de 09/2011; nenhum evento na lista"}
 TOL_PROVA = 0.005  # quantidade do FRE anterior × razão do evento igual à da posição, a 0,5%
 ISIN_CLASSE = {"ACNOR": "ON", "ACNPR": "PN", "ACNPA": "PNA", "ACNPB": "PNB", "ACNPC": "PNC", "ACNPD": "PND"}
 # Parte C
@@ -105,14 +118,15 @@ LIMITE_BUSCA_C = 100  # casos_extremos.csv traz toda linha com alguma razão aci
 FATOR_PROVADO = {}  # (company_id, ano_mes) -> documento entregue até a que prova o fator de cotação; nenhum até hoje
 
 EXPECTED = {"A": {"valor_para_valor": 119, "vazio_para_valor": 5, "vazio_continua_vazio": 2},
-            "B": {"vazio_para_valor": 107, "vazio_continua_vazio": 124},
+            "B": {"vazio_para_valor": 103, "vazio_continua_vazio": 128},
             "C": {"valor_para_vazio": 6}}
 # com o complemento de 03/12/2026 (antes: recuo 91, sem_fre_lido 80, sem_quantidade 31, classe_sem_preco 19, so_aumento 7, documento_mais_novo 3)
-EXPECTED_CAUSAS_B = {"B:recuo_fre": 107, "B:NA:sem_fre_lido": 11, "B:NA:sem_quantidade": 58, "B:NA:classe_sem_preco": 46,
-                     "B:NA:posicao_so_aumento": 9}
+# e com a posição só aumento sempre NA (04/12/2026; com AUMENTO_OUTRA_POSICAO = True: recuo 107, so_aumento 9)
+EXPECTED_CAUSAS_B = {"B:recuo_fre": 103, "B:NA:sem_fre_lido": 11, "B:NA:sem_quantidade": 58, "B:NA:classe_sem_preco": 46,
+                     "B:NA:posicao_so_aumento": 13}
 EXPECTED_EVENTOS_B = {"ja_no_fre": 5, "provado_no_fre": 4}  # nenhum evento aplicado nem sem prova no escopo
 # C: linhas mensais com valor depois de A e B, por fonte do teste e resultado; nao_testada_aqui vai para c_nao_testadas.csv
-EXPECTED_C_TESTE = {"b_capital_ate_limite|False": 107, "extremos|False": 699, "extremos|True": 6, "razoes_ate_100_na_origem|False": 52566,
+EXPECTED_C_TESTE = {"b_capital_ate_limite|False": 103, "extremos|False": 699, "extremos|True": 6, "razoes_ate_100_na_origem|False": 52566,
                     "nao_testada_aqui": 6}
 RECORD = ["me_documental_antes_unica", "correcao_unica", "fre_doc_unica", "fre_versao_unica", "fre_entrega_unica", "fre_sha256_unica",
           "fre_aprovacao_unica", "fre_tipo_unica", "fre_quantidades_unica", "fre_eventos_unica", "tesouraria_unica", "razao_capital_unica",
@@ -216,9 +230,10 @@ def choose(ps, a):
         return p["valor_capital"] is not None and any(
             q["aprovacao"] <= p["aprovacao"] and q["valor_capital"] is not None and p["total"] < K_AUMENTO * q["total"]
             and p["valor_capital"] < K_AUMENTO * q["valor_capital"] for q in known)
-    ok = sorted((p for p in known if p["aprovacao"] == m and not so_aumento(p)),
-                key=lambda p: (TIPOS_B.index(p["tipo"]), -p["entrega"].toordinal(), -int(p["doc"])))
-    if not ok:
+    ok = sorted((p for p in known if p["aprovacao"] == m), key=lambda p: (TIPOS_B.index(p["tipo"]), -p["entrega"].toordinal(), -int(p["doc"])))
+    if AUMENTO_OUTRA_POSICAO:
+        ok = [p for p in ok if not so_aumento(p)]
+    if not ok or so_aumento(ok[0]):
         return None, "posicao_so_aumento"
     top = ok[0]
     same = {(p["on"], p["pn"], tuple(sorted(p["cl"].items()))) for p in ok if p["doc"] == top["doc"] and p["tipo"] == top["tipo"]}
@@ -262,10 +277,41 @@ def events_for(evs, pos, ps, d, a):
     return fat, "; ".join(desc) or None, None
 
 
+def prev_month(ym):
+    y, m = int(ym[:4]), int(ym[5:7]) - 1
+    return f"{y - (m == 0):04d}-{m or 12:02d}"
+
+
+def price_jump(prices, evs, cid, p, ym, classes):
+    """Trava de continuidade: maior salto de preço entre dois meses seguidos, de cada classe usada, do mês anterior à entrega do FRE até ym, sem
+    evento da B3 (qualquer um de EVENTOS, aplicado ou não) com data ex entre os dois fins de mês. Devolve (fator, descrição) ou None."""
+    months, m = [], ym
+    while m >= prev_month(p["entrega"].strftime("%Y-%m")):
+        months.append(m)
+        m = prev_month(m)
+    worst = None
+    for k in classes:
+        ser = [(m, prices[(cid, m)][1].get(k)) for m in reversed(months) if (cid, m) in prices]
+        ser = [(m, prices[(cid, m)][0], v) for m, v in ser if v is not None and v > 0]
+        for (m0, d0, v0), (m1, d1, v1) in zip(ser, ser[1:]):
+            f = max(v1 / v0, v0 / v1)
+            if f > FATOR_SALTO and not any(e["ultimo_com"] is not None and d0 <= e["ultimo_com"] < d1 for e in evs):
+                if worst is None or f > worst[0]:
+                    worst = (f, f"{k} de {v0:g} ({m0}) a {v1:g} ({m1})")
+    return worst
+
+
 def part_b(cur) -> tuple[pl.DataFrame, dict]:
     pos, evs = fre_positions(), b3_events()
     docs = read_union(*FRE_SETS[1]).with_columns(pl.col("entrega").str.to_date("%Y-%m-%d"))
     first_doc = dict(docs.group_by("company_id").agg(pl.col("entrega").min()).iter_rows())
+    docs_by = {}
+    for x in docs.iter_rows(named=True):
+        docs_by.setdefault(x["company_id"], []).append((x["entrega"], int(x["doc"])))
+    pcols = [c for c in cur.columns if c.startswith("p_")]
+    prices = {(r["company_id"], r["ano_mes"]): (r["d"], {c[2:]: r[c] for c in pcols})
+              for r in cur.filter(pl.col("finalidade") == "mensal").select("company_id", "ano_mes", "d", *pcols).iter_rows(named=True)}
+    saltos = set()
     scope = cur.filter((pl.col("finalidade") == "mensal") & pl.col("ano_mes").is_in(ESCOPO_B) & pl.col("me_documental").is_null())
     rows, n_ev = [], {}
     for r in scope.iter_rows(named=True):
@@ -308,7 +354,19 @@ def part_b(cur) -> tuple[pl.DataFrame, dict]:
         if TESOURARIA == "T1":
             rows.append(x | {"@correcao": "B:NA:tesouraria_sem_documento"})
             continue
+        ultimo = max(e for e in docs_by[r["company_id"]] if e[0] <= r["a"])
+        if (p["entrega"], int(p["doc"])) != ultimo:
+            raise SystemExit(f"parte B: {r['company_id']} {r['ano_mes']} usa o FRE {p['doc']}, mas o último FRE lido entregue até a é o {ultimo[1]}; "
+                             "conferir (cobertura dos FREs lidos)")
+        salto = price_jump(prices, evs.get(r["company_id"], []), r["company_id"], p, r["ano_mes"], q)
+        if salto is not None:
+            if (r["company_id"], r["ano_mes"]) not in SALTO_CONFERIDO:
+                raise SystemExit(f"parte B: {r['company_id']} {r['ano_mes']}: preço salta {salto[0]:.1f} vezes ({salto[1]}) entre a entrega do FRE e d, "
+                                 "sem evento da B3; conferir e registrar em SALTO_CONFERIDO")
+            saltos.add((r["company_id"], r["ano_mes"]))
         rows.append(x | {"@correcao": "B:recuo_fre", "@depois": sum(q[k] * price[k] for k in q), "@tesouraria_unica": "sem_tes"})
+    if saltos != set(SALTO_CONFERIDO):
+        raise SystemExit(f"parte B: SALTO_CONFERIDO {sorted(SALTO_CONFERIDO)} diferente dos saltos achados {sorted(saltos)}")
     out = pl.DataFrame(rows, schema=FIX_SCHEMA)
     causas = dict(out.group_by("@correcao").len().iter_rows())
     if causas != EXPECTED_CAUSAS_B or n_ev != EXPECTED_EVENTOS_B:
@@ -481,7 +539,8 @@ def main():
         "origem": SRC.relative_to(ROOT).as_posix(), "origem_sha256": SRC_SHA256, "partes": list(parts),
         "insumos": {p.relative_to(ROOT).as_posix(): s for p, s in inputs.items()},
         "regras": {"ESCOPO_B": list(ESCOPO_B), "TIPOS_B": list(TIPOS_B), "K_AUMENTO": K_AUMENTO, "TESOURARIA": TESOURARIA, "EVENTOS": list(EVENTOS),
-                   "JANELA_EX_DIAS": JANELA_EX_DIAS, "LIMITE_C": LIMITE_C, "FATOR_PROVADO": {f"{k[0]}|{k[1]}": v for k, v in FATOR_PROVADO.items()}},
+                   "JANELA_EX_DIAS": JANELA_EX_DIAS, "AUMENTO_OUTRA_POSICAO": AUMENTO_OUTRA_POSICAO,
+                   "FATOR_SALTO": FATOR_SALTO, "SALTO_CONFERIDO": {f"{k[0]}|{k[1]}": v for k, v in SALTO_CONFERIDO.items()}, "LIMITE_C": LIMITE_C, "FATOR_PROVADO": {f"{k[0]}|{k[1]}": v for k, v in FATOR_PROVADO.items()}},
         "linhas": out.height, "decididas": record.height,
         "por_parte_e_mudanca": {f"{c}|{k}": n for c, k, n in record.group_by("correcao_unica", "mudanca").len().sort("correcao_unica", "mudanca").iter_rows()},
         "eventos_b": EXPECTED_EVENTOS_B, "teste_c": EXPECTED_C_TESTE, "efeito_v17": v17_effect(out),
