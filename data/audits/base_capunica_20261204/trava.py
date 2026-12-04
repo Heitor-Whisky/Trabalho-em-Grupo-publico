@@ -24,6 +24,14 @@ Efeitos indiretos, cada um com a causa explícita propagacao:capitalizacao_unica
   assim e a mudança cabe no número de linhas e de companhias com causa direta; main nunca muda (trava/causas/propagacao_cenarios.csv);
 - linhas novas ou retiradas de base_principal: só com causa direta numa coluna que decide a amostra e lê market_value. Na configuração da v17 nenhuma lê (ln_me, bm e afins
   são opcionais), então a amostra principal não pode mudar.
+Marca (só na regra b, comum.REGRA_MARCA = "b"): a causa marca:capitalizacao_unica, lida de C:/motor_execucoes/vivo_capunica/marcas/marcas_novas.csv (marcas.py), cobre
+só a coluna capitalizacao_viva_corrigida, de false para true, nas linhas previstas. Depois da trava-mestra, toda célula dessa coluna, em base_principal e em
+observacoes_auditadas, tem de ter essa causa, ir de false para true e cair exatamente nas linhas previstas que estão na tabela; qualquer outra reprova. Na regra a nenhuma
+célula da marca pode mudar. Os leitores da marca fora dessas tabelas (marketdata/services/estimation_preparation.py: join_row_flags) são conferidos também:
+- cenários (scenario_flags ou exclusion_flags de um cenário que usam a marca): a marca só tira linhas, então um cenário que depende dela passa só se não ganha observação,
+  e a mudança cabe nas linhas e companhias da base com marca nova (mais as com causa direta, se o cenário também ler market_value); a causa nomeia marca:capitalizacao_unica;
+- exportação: em base_gretl.parquet, a coluna da marca muda só nas linhas previstas (0 -> 1); no resumo do manifest (summary.row_flags) a contagem da marca sobe exatamente
+  o número de linhas da base com marca nova (trava/causas/marca_exportacao.json).
 Recalculadas, nunca aceitas por causa: as colunas de histórico (que não leem market_value: se mudarem, reprova).
 Depois da trava-mestra: em base_principal e observacoes_auditadas, market_value de A é me_documental_antes_unica e de B é me_documental nas linhas com correção, e
 ln_me = ln(market_value); observacoes_auditadas (o que o release publica como formation_rows), A contra B, célula a célula: só células em linhas com causa direta e em
@@ -40,9 +48,9 @@ from pathlib import Path
 import pandas as pd
 import polars as pl
 
-from comum import (CAPITALIZATION, CAUSE_PREFIX, FORMATION, KEY, O, OLD_BASE, OLD_BASE_SHA, PANEL_TABLE, PROPAGATION, ROOT, RUN_BASE, approved_base_config,
-                   approved_capitalization, approved_formation, assert_writable, close, corrections, guard_published, norm, on_formation, read_json,
-                   require_snapshot, sha, strings, write_json)
+from comum import (CAPITALIZATION, CAUSE_PREFIX, FORMATION, KEY, MARK, MARK_CAUSE, MARKS, O, OLD_BASE, OLD_BASE_SHA, PANEL_TABLE, PROPAGATION, REGRA_MARCA, ROOT,
+                   RUN_BASE, approved_base_config, approved_capitalization, approved_formation, approved_marks, assert_writable, close, corrections, guard_published,
+                   norm, on_formation, read_json, require_snapshot, sha, strings, write_json)
 
 from marketdata.services.preparation.winsor import admissible
 from marketdata.validation.delivery_lock import _differs, _text, run
@@ -157,6 +165,12 @@ def limit_proofs(cfg: dict, variables: list, cap_rows: pl.DataFrame) -> tuple:
     return proofs, exceptions
 
 
+def scenario_flag_columns(cfg: dict, patch: dict) -> list:
+    """As colunas das marcas de exclusão do cenário (a configuração com o patch do cenário)."""
+    c = {**cfg, **patch}
+    return [col for flag in c.get("exclusion_flags") or [] for col in ([flag["column"]] if isinstance(flag["column"], str) else flag["column"])]
+
+
 def scenario_reads_market(cfg: dict, patch: dict, map_: dict) -> list:
     """As colunas que decidem a amostra no cenário (regressoras obrigatórias, denominadores positivos, marcas de exclusão) e leem market_value."""
     c = {**cfg, **patch}
@@ -166,16 +180,24 @@ def scenario_reads_market(cfg: dict, patch: dict, map_: dict) -> list:
         if f.get("required", True) and SOURCE in sources:
             out.append(f["name"])
     out += [x for x in c.get("positive_denominators") or [] if x == SOURCE]
-    out += [col for flag in c.get("exclusion_flags") or [] for col in ([flag["column"]] if isinstance(flag["column"], str) else flag["column"]) if reads_market(map_, col)]
+    out += [col for col in scenario_flag_columns(cfg, patch) if reads_market(map_, col)]
     return out
 
 
-def scenario_proofs(cfg: dict, map_: dict, n_rows: int, n_companies: int) -> tuple:
-    """(provas, exceções) dos cenários cuja linha de sensibilidade.parquet difere entre A e B (docstring do módulo)."""
+def scenario_reads_mark(cfg: dict, patch: dict) -> bool:
+    """O cenário tira as linhas com a marca capitalizacao_viva_corrigida (scenario_flags vira exclusion_flags no patch do cenário)."""
+    return MARK in scenario_flag_columns(cfg, patch)
+
+
+def scenario_proofs(cfg: dict, map_: dict, cap_in_base: pl.DataFrame, mark_in_base: pl.DataFrame) -> tuple:
+    """(provas, exceções) dos cenários cuja linha de sensibilidade.parquet difere entre A e B (docstring do módulo). ``cap_in_base``: as linhas de base_principal com causa
+    direta; ``mark_in_base``: as linhas de base_principal com marca nova (vazio na regra a)."""
     sa, sb = (pl.read_parquet(f / "sensibilidade.parquet") for f in (OLD_BASE, B))
     if sorted(sa["scenario"].to_list()) != sorted(sb["scenario"].to_list()):
         raise SystemExit("cenários novos ou retirados: a capitalização não cria nem retira cenário")
     patches = {name: patch for name, patch in cfg.get("sensitivity_scenarios") or []}
+    patches |= {label: {"exclusion_flags": (cfg.get("exclusion_flags") or []) + [{"column": column}]} for label, column, _ in cfg.get("scenario_flags") or []
+                if label not in patches}
     columns = [c for c in sa.columns if c in sb.columns and c != "scenario"]
     j = sa.join(sb, on="scenario", suffix="@b")
     rows = []
@@ -185,13 +207,21 @@ def scenario_proofs(cfg: dict, map_: dict, n_rows: int, n_companies: int) -> tup
             continue
         name = r["scenario"]
         reads = scenario_reads_market(cfg, patches[name], map_) if name in patches else []
-        d_obs = abs((r.get("observations@b") or 0) - (r.get("observations") or 0))
-        d_comp = abs((r.get("companies@b") or 0) - (r.get("companies") or 0))
-        ok = name != "main" and bool(reads) and d_obs <= n_rows and d_comp <= n_companies
-        reason = (f"{PROPAGATION}: o cenário exige {reads}, que leem market_value; mudou {moved}, dentro das {n_rows} linhas e {n_companies} companhias com causa direta")
+        mark = scenario_reads_mark(cfg, patches[name]) if name in patches else False
+        allowed = pl.concat([f.select(KEY) for f, on in ((cap_in_base, bool(reads)), (mark_in_base, mark)) if on] or [cap_in_base.select(KEY).clear()]).unique()
+        n_rows, n_companies = allowed.height, allowed["company_id"].n_unique()
+        obs_a, obs_b = r.get("observations") or 0, r.get("observations@b") or 0
+        d_obs, d_comp = abs(obs_b - obs_a), abs((r.get("companies@b") or 0) - (r.get("companies") or 0))
+        only_mark = mark and not reads
+        ok = name != "main" and (bool(reads) or (mark and mark_in_base.height > 0)) and d_obs <= n_rows and d_comp <= n_companies and (not only_mark or obs_b <= obs_a)
+        causes = [c for c, on in ((PROPAGATION, bool(reads)), (MARK_CAUSE, mark)) if on]
+        reason = (f"{' e '.join(causes)}: o cenário exige {reads + ([MARK] if mark else [])}; mudou {moved}, dentro das {n_rows} linhas e {n_companies} companhias "
+                  f"com causa direta ou marca nova" + ("; a marca só tira linhas e o cenário não ganhou observação" if only_mark else ""))
         rows.append({"scenario": name, "mudou": json.dumps(moved, default=str, ensure_ascii=False), "colunas_que_leem_market_value": ", ".join(reads),
-                     "provada": ok, "motivo": reason if ok else "sem prova: o cenário não exige coluna que leia market_value ou a mudança passa das linhas com causa"})
-    schema = {"scenario": pl.String, "mudou": pl.String, "colunas_que_leem_market_value": pl.String, "provada": pl.Boolean, "motivo": pl.String}
+                     "le_a_marca": mark, "linhas_admitidas": n_rows, "provada": ok,
+                     "motivo": reason if ok else "sem prova: o cenário não exige coluna que leia market_value nem a marca, ou a mudança passa das linhas com causa"})
+    schema = {"scenario": pl.String, "mudou": pl.String, "colunas_que_leem_market_value": pl.String, "le_a_marca": pl.Boolean, "linhas_admitidas": pl.Int64,
+              "provada": pl.Boolean, "motivo": pl.String}
     proofs = pl.DataFrame(rows, schema=schema) if rows else pl.DataFrame(schema=schema)
     return proofs, {r["scenario"]: r["motivo"] for r in proofs.filter(pl.col("provada")).iter_rows(named=True)}
 
@@ -243,7 +273,9 @@ def after_lock(table: pl.DataFrame, map_: dict, cap_rows: pl.DataFrame, proven: 
     """As células da trava-mestra com a causa de cada uma: direta (capitalizacao_unica:*, só em coluna que lê market_value) ou recalculada; uma cópia winsorizada recalculada
     fora das linhas com causa direta precisa de limite provado na data (propagacao:capitalizacao_unica). Grava propagacao_copias_winsor.csv."""
     direct = table.filter(pl.col("situacao") == "com_causa")
-    bad_direct = direct.filter(~pl.col("causa").str.starts_with(CAUSE_PREFIX) | ~pl.col("coluna").map_elements(lambda c: reads_market(map_, c), return_dtype=pl.Boolean))
+    market = pl.col("causa").str.starts_with(CAUSE_PREFIX) & pl.col("coluna").map_elements(lambda c: reads_market(map_, c), return_dtype=pl.Boolean)
+    mark = (pl.col("causa") == MARK_CAUSE) & (pl.col("coluna") == MARK)
+    bad_direct = direct.filter(~(market | mark))
     recalculated = table.filter(pl.col("situacao") == "recalculado")
     history = recalculated.filter(pl.col("causa") == "historico_recalculado")
     copies = (recalculated.filter(pl.col("causa") == "limites_recalculados").join(dates, on=KEY, how="left")
@@ -257,7 +289,7 @@ def after_lock(table: pl.DataFrame, map_: dict, cap_rows: pl.DataFrame, proven: 
     loose = copies.filter(pl.col("causa_da_copia").is_null())
     write(copies.select(*KEY, "signal_date", "coluna", "variable", "mudanca", "valor_a", "valor_b", pl.col("causa_da_copia").fill_null("sem_causa")),
           "propagacao_copias_winsor.csv")
-    return {"celulas_diretas": direct.height, "diretas_fora_da_capitalizacao_ou_de_coluna_que_nao_le_market_value": bad_direct.head(30).rows(),
+    return {"celulas_diretas": direct.height, "diretas_fora_da_capitalizacao_ou_da_marca_ou_de_coluna_que_nao_le_market_value": bad_direct.head(30).rows(),
             "historico_mudou": history.height, "copias_winsor": copies.height,
             "copias_winsor_por_causa": dict(sorted(copies.group_by(pl.col("causa_da_copia").fill_null("sem_causa")).len().iter_rows())),
             "copias_winsor_sem_limite_provado": loose.select(*KEY, "coluna").head(30).rows(),
@@ -292,9 +324,10 @@ def corrected_values(fixes: pl.DataFrame) -> dict:
     return {"ok": ok, **out}
 
 
-def audited_rows(m, map_: dict, cap_rows: pl.DataFrame, proven: pl.DataFrame) -> dict:
+def audited_rows(m, map_: dict, cap_rows: pl.DataFrame, proven: pl.DataFrame, marks: pl.DataFrame) -> dict:
     """observacoes_auditadas de A contra B, célula a célula: mesmo esquema, nenhuma linha só num lado, e cada célula diferente com causa: direta (linha com causa e coluna
-    que lê market_value) ou propagação (cópia winsorizada com limite provado na data). Grava observacoes_auditadas_celulas.csv."""
+    que lê market_value), marca (capitalizacao_viva_corrigida numa linha de ``marks``, as marcas novas; a direção e o conjunto exato são conferidos por mark_cells) ou
+    propagação (cópia winsorizada com limite provado na data). Grava observacoes_auditadas_celulas.csv."""
     a, b = (m.day(pl.read_parquet(p / "observacoes_auditadas.parquet")) for p in (OLD_BASE, B))
     schema = {"so_a": sorted(set(a.columns) - set(b.columns)), "so_b": sorted(set(b.columns) - set(a.columns)),
               "tipos": {c: [str(a.schema[c]), str(b.schema[c])] for c in a.columns if c in b.columns and a.schema[c] != b.schema[c]}}
@@ -309,25 +342,94 @@ def audited_rows(m, map_: dict, cap_rows: pl.DataFrame, proven: pl.DataFrame) ->
     cells = pl.concat([f.cast(empty) for f in frames]) if frames else pl.DataFrame(schema=empty)
     limits = proven.select("variable", "signal_date").unique().with_columns(pl.lit(True).alias("@limite")) if proven.height else \
         pl.DataFrame(schema={"variable": pl.String, "signal_date": pl.String, "@limite": pl.Boolean})
-    cells = (cells.join(cap_rows.select(*KEY, "classe"), on=KEY, how="left")
+    cells = (cells.join(cap_rows.select(*KEY, "classe"), on=KEY, how="left").join(marks.select(KEY).unique().with_columns(pl.lit(True).alias("@marca")), on=KEY, how="left")
              .with_columns(pl.col("coluna").map_elements(winsor_variable, return_dtype=pl.String).alias("variable"),
                            pl.col("coluna").map_elements(lambda c: reads_market(map_, winsor_variable(c)), return_dtype=pl.Boolean).alias("@le"),
                            pl.col("coluna").map_elements(lambda c: winsor_variable(c) != c, return_dtype=pl.Boolean).alias("@copia"))
              .join(limits, on=["variable", "signal_date"], how="left"))
-    cause = (pl.when(pl.col("classe").is_not_null() & pl.col("@le")).then(pl.col("classe"))
+    cause = (pl.when((pl.col("coluna") == MARK) & pl.col("@marca").fill_null(False)).then(pl.lit(MARK_CAUSE))
+             .when(pl.col("classe").is_not_null() & pl.col("@le")).then(pl.col("classe"))
              .when(pl.col("@copia") & pl.col("@le") & pl.col("@limite").fill_null(False)).then(pl.lit(PROPAGATION)).otherwise(pl.lit(None, pl.String)))
     cells = cells.with_columns(cause.alias("causa"))
     loose = cells.filter(pl.col("causa").is_null())
     write(cells.select(*KEY, "signal_date", "coluna", "valor_a", "valor_b", pl.col("causa").fill_null("sem_causa")), "observacoes_auditadas_celulas.csv")
-    ok = loose.height == 0 and only.height == 0 and not any(schema.values())
-    return {"linhas_so_num_lado": only.height, "colunas_comparadas": len(columns), "celulas": cells.height,
+    mark = mark_cells(cells.with_columns(pl.lit("com_causa").alias("situacao")), marks, b.select(KEY) if MARK in b.columns else b.select(KEY).clear())
+    ok = loose.height == 0 and only.height == 0 and not any(schema.values()) and mark["ok"]
+    return {"marca": mark, "linhas_so_num_lado": only.height, "colunas_comparadas": len(columns), "celulas": cells.height,
             "por_causa": dict(sorted(cells.group_by(pl.col("causa").fill_null("sem_causa")).len().iter_rows())),
             "por_coluna": dict(sorted(cells.group_by("coluna").len().iter_rows())), "linhas_com_mudanca": cells.select(KEY).n_unique(),
             "sem_causa_por_coluna": loose.group_by("coluna").len().sort("coluna").rows(), "exemplos_sem_causa": loose.select(*KEY, "coluna", "valor_a", "valor_b").head(30).rows(),
             "esquema": schema, "ok": ok}
 
 
-def origin_proof(cap_sha: str) -> dict:
+TRUE, FALSE = {"true", "1"}, {"false", "0"}
+
+
+def mark_cells(cells: pl.DataFrame, marks: pl.DataFrame, rows: pl.DataFrame) -> dict:
+    """As células da coluna da marca (``cells``: chave, coluna, valor_a, valor_b, causa, situacao) contra as marcas novas (``marks``) nas linhas da tabela (``rows``): toda
+    célula da marca com a causa marca:capitalizacao_unica, de false para true, e exatamente nas linhas previstas que estão na tabela. Na regra a, ``marks`` é vazio e nenhuma
+    célula da marca pode mudar."""
+    c = cells.filter(pl.col("coluna") == MARK)
+    expected = marks.select(KEY).unique().join(rows.select(KEY).unique(), on=KEY, how="semi").sort(KEY)
+    wrong_cause = c.filter((pl.col("causa").fill_null("") != MARK_CAUSE) | (pl.col("situacao") != "com_causa"))
+    wrong_way = c.filter(~pl.col("valor_a").str.to_lowercase().is_in(list(FALSE)) | ~pl.col("valor_b").str.to_lowercase().is_in(list(TRUE)))
+    got = c.select(KEY).unique().sort(KEY)
+    missing, extra = expected.join(got, on=KEY, how="anti"), got.join(expected, on=KEY, how="anti")
+    ok = not (wrong_cause.height or wrong_way.height or missing.height or extra.height)
+    return {"regra": REGRA_MARCA, "celulas": c.height, "previstas_na_tabela": expected.height, "sem_a_causa_da_marca": wrong_cause.select(*KEY).head(20).rows(),
+            "fora_de_false_para_true": wrong_way.select(*KEY, "valor_a", "valor_b").head(20).rows(), "previstas_sem_celula": missing.head(20).rows(),
+            "fora_das_previstas": extra.head(20).rows(), "ok": ok}
+
+
+def mark_exports(cfg: dict, marks: pl.DataFrame) -> dict:
+    """Os leitores da marca fora de base_principal e observacoes_auditadas: base_gretl.parquet (a coluna da marca muda só nas linhas previstas, 0 -> 1; as linhas são as
+    mesmas) e summary.row_flags do manifest (a contagem da marca sobe exatamente o número de linhas da base com marca nova). Grava marca_exportacao.json."""
+    out, ok = {}, True
+    base_rows = {side: pl.read_parquet(f / "base_principal.parquet", columns=KEY).with_columns(pl.col("formation_date").cast(pl.String).str.slice(0, 10))
+                 for side, f in (("a", OLD_BASE), ("b", B))}
+    expected = marks.select(KEY).unique().join(base_rows["b"], on=KEY, how="semi")
+    summaries = {side: (read_json(f / "manifest.json").get("summary") or {}).get("row_flags") or {} for side, f in (("a", OLD_BASE), ("b", B))}
+    counts = [summaries["a"].get(MARK), summaries["b"].get(MARK)]
+    out["resumo_row_flags"] = {"a": counts[0], "b": counts[1], "marcas_novas_na_base": expected.height}
+    if counts[0] is None or counts[1] is None:
+        out["resumo_row_flags"]["ok"] = counts[0] is None and counts[1] is None
+    else:
+        out["resumo_row_flags"]["ok"] = counts[1] - counts[0] == expected.height
+    ok &= out["resumo_row_flags"]["ok"]
+    aliases = (cfg.get("gretl_export") or {}).get("columns") or {}
+    gretl = {side: f / "base_gretl.parquet" for side, f in (("a", OLD_BASE), ("b", B))}
+    if not all(p.exists() for p in gretl.values()):
+        out["base_gretl"] = {"ok": not any(p.exists() for p in gretl.values()), "nota": "base_gretl.parquet ausente"}
+    else:
+        from marketdata.services.preparation.dictionary import GRETL_NAMES
+
+        column = aliases.get(MARK) or GRETL_NAMES.get(MARK, MARK)
+        keys = [aliases.get(k, k) for k in KEY]
+        frames = {side: pl.read_parquet(p) for side, p in gretl.items()}
+        present = [column in f.columns for f in frames.values()]
+        info = {"coluna": column, "presente": present}
+        if not any(present):
+            info["ok"] = True
+        elif not all(present) or not all(k in f.columns for f in frames.values() for k in keys):
+            info["ok"] = False
+        else:
+            a, b = (f.select(pl.col(keys[0]).cast(pl.String).alias("company_id"), pl.col(keys[1]).cast(pl.String).str.slice(0, 10).alias("formation_date"),
+                             pl.col(column).cast(pl.String).str.to_lowercase().alias("v")) for f in frames.values())
+            j = a.join(b, on=KEY, how="full", coalesce=True, suffix="@b")
+            changed = j.filter(pl.col("v").ne_missing(pl.col("v@b")))
+            way = changed.filter(~pl.col("v").is_in(list(FALSE)) | ~pl.col("v@b").is_in(list(TRUE)))
+            same_rows = a.select(KEY).sort(KEY).equals(b.select(KEY).sort(KEY))
+            got = changed.select(KEY).sort(KEY)
+            exact = got.equals(expected.sort(KEY))
+            info |= {"mesmas_linhas": same_rows, "mudadas": changed.height, "previstas": expected.height, "fora_de_0_para_1": way.head(20).rows(),
+                     "iguais_as_previstas": exact, "ok": same_rows and exact and not way.height}
+        out["base_gretl"] = info
+    ok &= out["base_gretl"]["ok"]
+    write_json(CAUSES / "marca_exportacao.json", out)
+    return {"ok": bool(ok), **out}
+
+
+def origin_proof(cap_sha: str, marks_sha) -> dict:
     """Os manifests citam o que foi aprovado: a base B, a formação B nova com o painel aprovado; a formação B, a capitalização única com o sha256 aprovado; nenhum texto da
     configuração usada cita a formação da rodada3; a identidade do código igual à da rodada3_base e à da formação da rodada3."""
     inputs = {norm(k): v for k, v in read_json(B / "manifest.json")["inputs"].items()}
@@ -342,7 +444,15 @@ def origin_proof(cap_sha: str) -> dict:
            "formacao_da_rodada3_citada": sorted({s for s in [*strings(used), *inputs] if "rodada3_formacao" in norm(s)}),
            "codigo": {k: v.get("code_sha256") for k, v in manifests.items()}}
     out["codigo_igual"] = out["codigo"]["A"] is not None and out["codigo"]["A"] == out["codigo"]["B"]
-    out["ok"] = (out["base_formacao_B"] == [approved] and out["formacao_capitalizacao"] == [cap_sha] and not out["formacao_da_rodada3_citada"] and out["codigo_igual"])
+    flags = used.get("inputs", {}).get("row_flags")
+    out["marcas"] = {"regra": REGRA_MARCA, "row_flags": flags, "sha256_lido": (inputs.get(norm(flags)) if flags else None), "aprovado": marks_sha}
+    if marks_sha is None:  # regra a: a camada da rodada3, a mesma que a viva_20261125_rodada3 leu
+        old_inputs = {norm(k): v for k, v in read_json(OLD_BASE / "manifest.json")["inputs"].items()}
+        out["marcas"]["ok"] = flags is not None and out["marcas"]["sha256_lido"] == old_inputs.get(norm(flags))
+    else:
+        out["marcas"]["ok"] = flags is not None and norm(flags) == norm(MARKS / "marcas.csv") and out["marcas"]["sha256_lido"] == marks_sha
+    out["ok"] = (out["base_formacao_B"] == [approved] and out["formacao_capitalizacao"] == [cap_sha] and not out["formacao_da_rodada3_citada"] and out["codigo_igual"]
+                 and out["marcas"]["ok"])
     return out
 
 
@@ -351,6 +461,7 @@ def main():
     cap = approved_capitalization()
     approved_formation()
     base_config = approved_base_config()  # antes de apagar qualquer resultado anterior
+    marks_layer = approved_marks()  # None na regra a
     require_snapshot()
     bad = {n: sha(OLD_BASE / n) for n, v in OLD_BASE_SHA.items() if sha(OLD_BASE / n) != v}
     if bad:
@@ -374,12 +485,19 @@ def main():
     classes = sorted(cap_rows["classe"].unique().to_list())
     causes = [m.cause(c, {"kind": "long", "path": str(CELLS), "key": KEY, "column_field": "coluna", "where": {"tabela": PANEL_TABLE, "classe": c}}, limit=2.0)
               for c in classes]
+    new_marks_path = MARKS / "marcas_novas.csv"
+    if marks_layer is not None:
+        causes.append(m.cause(MARK_CAUSE, {"kind": "keys", "path": str(new_marks_path), "key": KEY, "columns": [MARK]}))
+        new_marks = pl.read_csv(new_marks_path, infer_schema_length=0).select(KEY).unique()
+    else:
+        new_marks = pl.DataFrame(schema={k: pl.String for k in KEY})
     variables = sorted({winsor_variable(c) for c in columns if winsor_variable(c) != c and reads_market(map_, winsor_variable(c))})
     proofs, winsor_exceptions = limit_proofs(cfg, variables, cap_rows)
     proofs.write_csv(CAUSES / "propagacao_limites.csv")
     base = m.day(pl.read_parquet(B / "base_principal.parquet", columns=[*KEY, "signal_date"]))
     in_base = base.join(cap_rows, on=KEY, how="semi")
-    scen, scenario_exceptions = scenario_proofs(cfg, map_, in_base.height, in_base["company_id"].n_unique())
+    marks_in_base = base.join(new_marks, on=KEY, how="semi")
+    scen, scenario_exceptions = scenario_proofs(cfg, map_, in_base.select(KEY), marks_in_base.select(KEY))
     scen.write_csv(CAUSES / "propagacao_cenarios.csv")
     rows, row_info = row_causes(m, map_, sample_columns(cfg, columns), cap_rows)
     lock = config(m, cfg, map_, causes, rows, winsor_exceptions, scenario_exceptions)
@@ -391,6 +509,8 @@ def main():
     table = pl.read_csv(mestra / "trava_mestra_celulas.csv", infer_schema_length=0)
     proven = proofs.filter(pl.col("provada")) if proofs.height else proofs
     after = after_lock(table, map_, cap_rows, proven, base.select(*KEY, "signal_date"))
+    after["marca"] = mark_cells(table, new_marks, base.select(KEY))
+    after["ok"] = after["ok"] and after["marca"]["ok"]
     fixes = corrections()
     res = {"capitalizacao_sha256": cap["sha256"], "tudo_ok": r["tudo_ok"], "checagens": {k: v["situacao"] for k, v in checks.items()},
            "linhas": {k: checks["linhas"][k] for k in ("novas", "retiradas", "sem_causa")}, "linhas_causas": row_info,
@@ -400,17 +520,18 @@ def main():
            "limites": {"mudados": proofs.height, "provados": proven.height, "sem_prova": proofs.filter(~pl.col("provada")).head(30).rows() if proofs.height else [],
                        "excecoes_passadas_a_mestra": winsor_exceptions},
            "cenarios": {"mudados": scen.height, "provados": len(scenario_exceptions), "sem_prova": scen.filter(~pl.col("provada")).rows()},
-           "linhas_da_base_com_causa_direta": in_base.height, "configuracao_da_base": {"configuracao_sha256": base_config["configuracao_sha256"]}}
+           "linhas_da_base_com_causa_direta": in_base.height, "regra_marca": REGRA_MARCA, "linhas_da_base_com_marca_nova": marks_in_base.height, "configuracao_da_base": {"configuracao_sha256": base_config["configuracao_sha256"]}}
     res["valores_corrigidos"] = corrected_values(fixes)
-    res["observacoes_auditadas"] = audited_rows(m, map_, cap_rows, proven)
-    res["origem"] = origin_proof(cap["sha256"])
+    res["observacoes_auditadas"] = audited_rows(m, map_, cap_rows, proven, new_marks)
+    res["marca_exportacao"] = mark_exports(cfg, new_marks)
+    res["origem"] = origin_proof(cap["sha256"], marks_layer["sha256"]["marcas.csv"] if marks_layer is not None else None)
     require_snapshot()
-    ok = (r["tudo_ok"] and after["ok"] and res["valores_corrigidos"]["ok"] and res["observacoes_auditadas"]["ok"] and res["origem"]["ok"]
+    ok = (r["tudo_ok"] and after["ok"] and res["valores_corrigidos"]["ok"] and res["observacoes_auditadas"]["ok"] and res["origem"]["ok"] and res["marca_exportacao"]["ok"]
           and (not proofs.height or bool(proofs["provada"].all())) and (not scen.height or bool(scen["provada"].all())))
     res["tudo_ok"] = ok
     res["sha256"] = {**{n: sha(B / n) for n in BASE_FILES}, "base.json": sha(RUN_BASE / "base.json")}
     res["sha256_causas"] = {p.name: sha(p) for p in sorted(CAUSES.glob("*.csv"))}
-    res["sha256_fontes_das_causas"] = {"celulas_B.csv": sha(CELLS)}
+    res["sha256_fontes_das_causas"] = {"celulas_B.csv": sha(CELLS), **({"marcas_novas.csv": sha(new_marks_path)} if marks_layer is not None else {})}
     write_json(O / "trava.json", res)
     print(json.dumps(res, ensure_ascii=False, default=str)[:6000])
     if not ok:

@@ -15,7 +15,10 @@ O que se confere, e por quê:
 - o retrato das pastas protegidas e só de leitura (preflight/protegidos.json), que a trava e a cópia conferem de novo.
 A previsão (preflight/previsao.json e as listas em preflight/): quantas linhas de cada correcao_unica a formação B da rodada3 lê (pelo mês da formação), quantas ganham,
 perdem ou mudam de valor, por data; o mesmo em base_principal e na população da winsorização (observacoes_auditadas, formation_eligible), com as datas cujos limites de
-bm, ln_bm e bm_pl_total podem andar e uma estimativa das linhas que entram ou saem de complete_mercado. É informativa: a comparação da formação e a trava provam o resultado.
+bm, ln_bm e bm_pl_total podem andar e uma estimativa das linhas que entram ou saem de complete_mercado. A previsão da marca (preflight/previsao_marca.json e previsao_marca_*.csv), para a regra de comum.REGRA_MARCA e também para a outra: quantas linhas da formação B da
+rodada3, de base_principal e de observacoes_auditadas ganham capitalizacao_viva_corrigida pelo log da regra b (comum.mark_log, casado pelo mês de market_value_date, como
+marketdata/live/base.row_flags faz), por origem, e quantas já estavam marcadas. Na regra a, nenhuma linha ganha a marca.
+É informativa: a comparação da formação, marcas.py e a trava provam o resultado.
 Saídas: preflight.json e preflight/ (apagados no início, salvo depois de copiar.py ou do release capunica_base: então o script para antes de apagar).
 """
 import json
@@ -24,9 +27,10 @@ from pathlib import Path
 
 import polars as pl
 
-from comum import (CAPITALIZATION, CATALOG, FORMATION, FORMATION_FILES, KEY, LIVE, NEW_BASE, NEW_LABEL, O, OLD_BASE, OLD_BASE_LIST, OLD_BASE_SHA, OLD_CAP_SHA,
-                   OLD_CAPITALIZATION, OLD_FORMATION, OLD_LABEL, PANEL_TABLE, RUN_BASE, SNAPSHOT, STAGING, assert_writable, capitalization, capitalization_diff,
-                   close, corrections, guard_published, norm, old_base_inputs, on_formation, preflight_identity, read_json, rel, sha, snapshot, write_json)
+from comum import (CAPITALIZATION, CATALOG, FORMATION, FORMATION_FILES, KEY, LIVE, MARK, MARKS, NEW_BASE, NEW_LABEL, O, OLD_BASE, OLD_BASE_LIST, OLD_BASE_SHA,
+                   OLD_CAP_SHA, OLD_CAPITALIZATION, OLD_FORMATION, OLD_LABEL, PANEL_TABLE, REGRA_MARCA, RUN_BASE, SNAPSHOT, STAGING, assert_writable, capitalization,
+                   capitalization_diff, close, corrections, guard_published, mark_log, norm, old_base_inputs, on_formation, preflight_identity, read_json, rel, sha,
+                   snapshot, write_json)
 
 OUT = O / "preflight"
 MARKET = ("market_value", "ln_me", "bm", "ln_bm", "bm_pl_total")
@@ -144,6 +148,50 @@ def forecast(fixes: pl.DataFrame) -> dict:
     return out
 
 
+def mark_hits(frame: pl.DataFrame, log: pl.DataFrame) -> pl.DataFrame:
+    """As linhas de ``frame`` (company_id, formation_date, market_value_date) acertadas pelo log da marca, pelo mês de market_value_date, com as origens."""
+    k = log.group_by("company_id", "ano_mes").agg(pl.col("origem").unique().sort().str.join("|").alias("origem"))
+    f = frame.select("company_id", pl.col("formation_date").cast(pl.String).str.slice(0, 10),
+                     pl.col("market_value_date").cast(pl.String).str.slice(0, 7).alias("ano_mes"))
+    return f.join(k, on=["company_id", "ano_mes"], how="inner").sort(KEY)
+
+
+def mark_forecast(log: pl.DataFrame) -> dict:
+    """Quantas linhas ganham a marca na regra b, na formação B da rodada3 (contra o marcas.csv que a rodada3_base leu), em base_principal e em observacoes_auditadas
+    (contra a coluna da marca de cada uma). As linhas da única são também comparadas com o casamento pelo mês da formação (o que comparar_formacao.py usa): um desencontro
+    aqui vai parar marcas.py."""
+    out = {"regra_escolhida": REGRA_MARCA, "nota": "regra a: nenhuma linha ganha a marca; regra b: as contagens abaixo",
+           "log": {"linhas": log.height, "por_origem": _counts(log, "origem")}}
+    flags_path = (read_json(OLD_BASE / "base_rodada.json")["inputs"] or {}).get("row_flags")
+    marked = pl.read_csv(flags_path, infer_schema_length=0).filter(pl.col(MARK) == "true").select(KEY) if flags_path and Path(flags_path).exists() else None
+    formation = pl.read_parquet(OLD_FORMATION / "B/resultado" / PANEL_TABLE, columns=[*KEY, "market_value_date"])
+    tables = {"formacao_B": (formation, marked)}
+    dates = formation.select("company_id", pl.col("formation_date").cast(pl.String).str.slice(0, 10), "market_value_date")
+    for name in ("base_principal", "observacoes_auditadas"):  # a data do valor de mercado é a da linha da formação B (a marca é calculada sobre ela)
+        columns = list(pl.read_parquet_schema(OLD_BASE / f"{name}.parquet"))
+        frame = pl.read_parquet(OLD_BASE / f"{name}.parquet", columns=[*KEY, *([MARK] if MARK in columns else [])]).with_columns(
+            pl.col("formation_date").cast(pl.String).str.slice(0, 10)).join(dates, on=KEY, how="left")
+        was = frame.filter(pl.col(MARK).fill_null(False)).select("company_id", pl.col("formation_date").cast(pl.String).str.slice(0, 10)) if MARK in columns else None
+        tables[name] = (frame, was)
+    lists = []
+    for name, (frame, was) in tables.items():
+        hit = mark_hits(frame, log)
+        new = hit.join(was, on=KEY, how="anti") if was is not None else hit
+        unica = hit.filter(pl.col("origem").str.contains("unica:"))
+        by_formation = on_formation(frame.select(KEY), corrections().filter(pl.col("mudanca") != "na_na")).select(KEY)
+        out[name] = {"linhas": frame.height, "marcadas_hoje": was.height if was is not None else None, "acertadas_pelo_log": hit.height,
+                     "acertadas_pela_unica": unica.height, "ganham_a_marca": new.height, "marcadas_depois": (was.height if was is not None else 0) + new.height,
+                     "ganham_por_origem": _counts(new.with_columns(pl.col("origem").str.split("|")).explode("origem"), "origem"),
+                     "ganham_por_data": _counts(new, "formation_date"), "companhias_que_ganham": new["company_id"].n_unique(),
+                     "unica_pelo_mes_da_formacao": by_formation.height,
+                     "desencontro_mes_valor_vs_formacao": unica.select(KEY).join(by_formation, on=KEY, how="anti").height
+                     + by_formation.join(unica.select(KEY), on=KEY, how="anti").height}
+        lists.append(new.with_columns(pl.lit(name).alias("tabela")))
+    if lists:
+        pl.concat(lists).select("tabela", *KEY, "ano_mes", "origem").write_csv(OUT / "previsao_marca.csv")
+    return out
+
+
 def _counts(frame: pl.DataFrame, *by) -> dict:
     return {"|".join(str(v) for v in k): int(n) for *k, n in frame.group_by(*by).len().sort(*by).iter_rows()}
 
@@ -172,13 +220,16 @@ def main():
     check(res, "formacoes_da_rodada3", all(v["ok"] for v in formations.values()), **formations)
     kept = kept_inputs(inputs)
     check(res, "insumos_mantidos", kept.pop("ok"), **kept)
-    res["pastas_novas"] = {"informativo": True, **{rel(p): p.exists() for p in (STAGING, FORMATION, RUN_BASE, NEW_BASE)}}
+    res["pastas_novas"] = {"informativo": True, **{rel(p): p.exists() for p in (STAGING, FORMATION, MARKS, RUN_BASE, NEW_BASE)}}
     ok = all(v["ok"] for k, v in res.items() if k != "pastas_novas")
     result = {"tudo_ok": ok, "checagens": res, "identidade": before}
     if ok:
         fixes = corrections()
         fixes.write_csv(OUT / "correcoes_unica.csv")
         result["previsao"] = forecast(fixes)
+        log = mark_log()
+        log.write_csv(OUT / "log_marca.csv")
+        result["previsao"]["marca"] = mark_forecast(log)
         result["tudo_ok"] = ok = result["previsao"]["formacao_B"]["valor_lido_diferente_do_antes"] == 0
         write_json(OUT / "previsao.json", result["previsao"])
     write_json(SNAPSHOT, snapshot())

@@ -2,7 +2,7 @@
 
 A base viva vigente é a `viva_20261125_rodada3` (release `rodada3_base`, `latest` desde 03/12/2026). Ela leu o valor de mercado da capitalização da auditoria de 28/11/2026. Esta pasta refaz essa base trocando só a capitalização pela única (`data/research/ff3_capitalizacao_unica_20261203`, partes A, B e C). O painel, as camadas, as correções da v17, o universo e o mercado continuam os da `rodada3_base`, e as regras também.
 
-Os scripts ainda não rodaram. Neste container só foram conferidos a sintaxe, o `ruff check --select E9,F` e testes sintéticos das provas da trava. A cadeia roda no computador do pesquisador.
+Os scripts ainda não rodaram. Neste container só foram conferidos a sintaxe, o `ruff check --select E9,F` e testes sintéticos das provas da trava e da camada de marcas. A cadeia roda no computador do pesquisador.
 
 ## O mecanismo
 
@@ -31,11 +31,20 @@ Há três efeitos indiretos:
 
 ### As marcas e uma decisão para o pesquisador
 
-As camadas da `rodada3` (linhagem, catálogo B3 e marcas) são reaproveitadas sem mudança. Das colunas da formação, as marcas leem só a data do valor de mercado (`market_value_date`), que não muda; o valor em si elas não leem. A comparação da formação prova isso.
+As camadas da `rodada3` (linhagem, revisões, catálogo B3) são reaproveitadas sem mudança. Das colunas da formação, elas e as marcas leem só a data do valor de mercado (`market_value_date`), que não muda; o valor em si nenhuma lê. A comparação da formação prova isso.
 
-Há uma consequência. A marca `capitalizacao_viva_corrigida` continua a valer só nas 22 linhas da auditoria. Ela alimenta só cenários e a exportação, e não entra na amostra. As duas regras possíveis, iguais para todas as companhias, são:
-- **(a) A marca cobre só as correções da auditoria.** É o padrão desta cadeia: as camadas ficam as da `rodada3`.
-- **(b) A marca cobre também as linhas da formação com `correcao_unica` que mudou o valor.** É preciso refazer `marcas.csv` com o log da única em `live_capitalization`, como `data/research/base_viva_auditoria_20261128/montar.py` fez com a auditoria. Isso exige uma camada nova e uma causa de marca na trava. Esta cadeia ainda não faz isso.
+A exceção é a marca `capitalizacao_viva_corrigida`. Ela diz que o valor de mercado da linha veio de uma correção da curadoria viva da capitalização. `marketdata/live/base.row_flags` a liga em toda linha cujo mês de `market_value_date` está num log de `live_capitalization`, e nenhuma outra marca lê esses logs. Ela não tira a linha da amostra. Os leitores dela, em `prepare-estimation` (`join_row_flags`), são:
+- a coluna em `base_principal` e em `observacoes_auditadas`;
+- os cenários que a usam como marca de exclusão (`scenario_flags`; na configuração da v17 nenhum usa, mas a trava confere qualquer um);
+- a exportação: a coluna em `base_gretl.parquet` e a contagem em `summary.row_flags` do manifest.
+
+As duas regras possíveis, iguais para todas as companhias, são:
+- **(a) A marca cobre só as correções da auditoria.** As camadas ficam as da `rodada3`: a marca continua nas 22 linhas da auditoria (mais as 3 do Bloco 8).
+- **(b) A marca cobre também toda linha da formação cujo mês tem `correcao_unica` que mudou o valor** (ganha, perde ou troca de valor; o vazio que continua vazio e os `B:NA` não mudam e não ganham a marca).
+
+**A regra (b) é a recomendada, e é a que a cadeia usa (`REGRA_MARCA = "b"` em [comum.py](comum.py)), aguardando a decisão do pesquisador.** Com ela, quem filtra pelas correções da curadoria viva acha também as da única; com (a), uma linha cujo valor de mercado mudou pela única ficaria sem a marca, ao contrário das 22 da auditoria. Para usar (a), troque a constante para `"a"` antes do `preflight.py`: o passo `marcas.py` não roda, `row_flags` fica o da `rodada3` e a trava reprova qualquer mudança na marca. Mudar a constante depois muda `comum.py`, e a cadeia recomeça do `preflight.py`.
+
+Na regra (b), [marcas.py](marcas.py) faz a camada nova como `data/research/base_viva_auditoria_20261128/montar.py` fez com a auditoria. O log da marca (`log_marca.csv`, de `comum.mark_log`) tem as linhas mensais com `correcao_unica` cujo `me_documental` difere de `me_documental_antes_unica` (233) e as 22 da auditoria. A camada é o `marcas.csv` da `rodada3` com a marca ligada, pela mesma regra de `row_flags` (`base._flag`, pelo mês de `market_value_date`), nas linhas que esse log acerta. Ela vai para uma pasta nova do staging, `C:/motor_execucoes/vivo_capunica/marcas`, com o sha256 de cada arquivo em `marcas/camada.json`.
 
 ## A cadeia
 
@@ -54,6 +63,7 @@ $py = "C:/Users/hcarr/anaconda3/envs/P314/python.exe"
 & $py -m marketdata formation C:/motor_execucoes/vivo_capunica/formacao/A/formacao.json
 & $py -m marketdata formation C:/motor_execucoes/vivo_capunica/formacao/B/formacao.json
 & $py data/audits/base_capunica_20261204/comparar_formacao.py
+& $py data/audits/base_capunica_20261204/marcas.py              # só na regra b
 & $py data/audits/base_capunica_20261204/configurar_base.py
 & $py -m marketdata prepare-estimation C:/motor_execucoes/vivo_capunica/base/base.json
 & $py data/audits/base_capunica_20261204/trava.py
@@ -78,12 +88,13 @@ Esse comando copia o release para `data/live/capunica_base` e o registra como `l
 
 O que os scripts **só leem**:
 - protegidas: `data/live/bloco8_3`, `data/live/bases/viva_20261125_auditoria`, `data/live/rodada3`, `data/live/bases/viva_20261125_rodada3` e `C:/motor_execucoes/vivo_rodada3`;
-- e também: `C:/motor_execucoes/rodada3_formacao`, `C:/motor_execucoes/rodada3_base` (o CSV de correções que a configuração cita), `data/research/base_viva_rodada3_20261201` (as camadas), `data/live/rodada3_base` e as duas pastas de capitalização.
+- e também: `C:/motor_execucoes/rodada3_formacao`, `C:/motor_execucoes/rodada3_base` (o CSV de correções que a configuração cita), `data/research/base_viva_rodada3_20261201` (as camadas, inclusive o `marcas.csv` de que a camada nova parte), `data/live/rodada3_base` e as duas pastas de capitalização (inclusive o log da auditoria, `correcoes_capitalizacao_auditoria.csv`).
 
 `comum.assert_writable` recusa escrita em qualquer uma delas. O preflight tira um retrato de todas, com o tamanho e a data de cada arquivo, sem seguir junction e sem `__pycache__`. A trava confere o retrato no início e no fim, e a cópia também.
 
 O que os scripts **gravam**:
 - `C:/motor_execucoes/vivo_capunica/formacao/{A,B}`;
+- `C:/motor_execucoes/vivo_capunica/marcas` (só na regra b);
 - `C:/motor_execucoes/vivo_capunica/base`;
 - `data/live/bases/viva_20261125_capunica`;
 - esta pasta.
@@ -113,11 +124,17 @@ Nenhum script apaga staging: se uma pasta já existe, o script para.
    - No manifesto mudam só a capitalização, a saída e `market_signals.filled.market_value`. Essa contagem é recontada nos dois painéis e tem de ser igual à antiga mais as linhas que ganham valor menos as que perdem.
    - A identidade do código tem de ser igual. Nada mudou em `marketdata/` desde o commit da rodada3, `3efd4b2`.
    - Um ruído reprova.
-5. **[configurar_base.py](configurar_base.py)**: grava `C:/motor_execucoes/vivo_capunica/base/base.json` e `base/configuracao.json`. Parte de `base_rodada.json` da base vigente e troca só os três arquivos da formação B (`panel`, `returns`, `fallback_panel`) e a saída. Todo outro insumo precisa ter o sha256 do manifest da `viva_20261125_rodada3`.
-6. **Preparação**, com `python -m marketdata prepare-estimation`.
-7. **[trava.py](trava.py)**: grava `trava.json` e `trava/` (a configuração, `trava/mestra` e `trava/causas`). É a trava-mestra contra a `viva_20261125_rodada3`, com as provas descritas na seção seguinte.
-8. **[copiar.py](copiar.py)**: copia a base aprovada para `data/live/bases/viva_20261125_capunica`, passando por uma pasta `.partial`. Cada arquivo precisa ter o sha256 que a trava registrou. Vão junto `base_rodada.json` e o CSV de correções que a configuração cita (`correcoes_valor_rodada3.csv`, o mesmo da `rodada3_base`).
-9. **`conferir_kit --so-colunas`** e **`atualizar base … --so-montar`**: conferências sem registro.
+5. **[marcas.py](marcas.py)** (só na regra b): grava `C:/motor_execucoes/vivo_capunica/marcas/{marcas.csv, log_marca.csv, marcas_novas.csv}` e, nesta pasta, `marcas/camada.json` (contagens, fontes e sha256) com cópias do log e das linhas novas. Confere:
+   - o `marcas.csv` da `rodada3` é o que a `viva_20261125_rodada3` leu, e regravado dá o mesmo texto;
+   - as chaves dele são as linhas da formação B nova, e o log acerta as mesmas linhas em A e em B;
+   - as linhas acertadas pela única são exatamente as que têm célula de `market_value` em `formacao/celulas_B.csv`: toda linha que mudou de valor ganha a marca, e nenhuma outra. Um desencontro (`market_value_date` noutro mês que a data de formação, ou vazio) para o passo;
+   - as 22 da auditoria já estavam marcadas;
+   - contra a camada da `rodada3`, só `capitalizacao_viva_corrigida` muda, de false para true, exatamente nas linhas novas.
+6. **[configurar_base.py](configurar_base.py)**: grava `C:/motor_execucoes/vivo_capunica/base/base.json` e `base/configuracao.json`. Parte de `base_rodada.json` da base vigente e troca só os três arquivos da formação B (`panel`, `returns`, `fallback_panel`), na regra b também `row_flags` (para a camada aprovada por `marcas.py`), e a saída. Todo outro insumo precisa ter o sha256 do manifest da `viva_20261125_rodada3`.
+7. **Preparação**, com `python -m marketdata prepare-estimation`.
+8. **[trava.py](trava.py)**: grava `trava.json` e `trava/` (a configuração, `trava/mestra` e `trava/causas`). É a trava-mestra contra a `viva_20261125_rodada3`, com as provas descritas na seção seguinte.
+9. **[copiar.py](copiar.py)**: copia a base aprovada para `data/live/bases/viva_20261125_capunica`, passando por uma pasta `.partial`. Cada arquivo precisa ter o sha256 que a trava registrou. Vão junto `base_rodada.json`, o CSV de correções que a configuração cita (`correcoes_valor_rodada3.csv`, o mesmo da `rodada3_base`) e, na regra b, a camada de marcas que a base leu (`marcas.csv`, com o sha256 aprovado por `marcas.py`), para a base publicada não depender do staging.
+10. **`conferir_kit --so-colunas`** e **`atualizar base … --so-montar`**: conferências sem registro.
 
 ## O que a trava aceita
 
@@ -138,6 +155,17 @@ O limite é 2,0 relativo, porque `ln_bm` pode trocar de sinal. Ganhar ou perder 
 | cópia winsorizada (`_winsor`, `_winsor_w25`) de outra linha | A trava-mestra recalcula toda cópia de B com os limites de B. A cópia que muda fora das linhas com causa direta precisa de um limite provado na data dela. | `propagacao_copias_winsor.csv` |
 | contagem de um cenário | O cenário exige uma regressora obrigatória, um denominador positivo ou uma marca de exclusão que lê `market_value`, e a mudança cabe no número de linhas e de companhias da base com causa direta. `main` nunca muda. | `propagacao_cenarios.csv` |
 | linha nova ou retirada | Só com causa direta numa coluna que decide a amostra e lê `market_value`. Na configuração da v17 nenhuma lê, então a amostra principal não pode mudar. | `linhas_base_*.csv` |
+
+**A marca (só na regra b).** A causa `marca:capitalizacao_unica` é lida de `C:/motor_execucoes/vivo_capunica/marcas/marcas_novas.csv` e cobre só a coluna `capitalizacao_viva_corrigida`. Ela passa só com as linhas previstas e reprova qualquer outra:
+
+| efeito | quando passa | onde |
+|---|---|---|
+| célula da marca em `base_principal` | Toda célula da coluna tem a causa da marca, vai de false para true e cai numa linha de `marcas_novas.csv`. Toda linha prevista que está na base tem a sua célula. | `trava.json`, `depois_da_mestra.marca` |
+| célula da marca em `observacoes_auditadas` | A mesma regra, nas linhas da tabela. | `trava.json`, `observacoes_auditadas.marca` |
+| contagem de um cenário que usa a marca | A marca só tira linhas: o cenário não pode ganhar observação, e a mudança cabe nas linhas e companhias da base com marca nova (mais as com causa direta, se o cenário também ler `market_value`). `main` nunca muda. | `propagacao_cenarios.csv` |
+| exportação | Em `base_gretl.parquet`, a coluna da marca muda só nas linhas previstas, de 0 para 1, com as mesmas linhas. Em `summary.row_flags`, a contagem da marca sobe exatamente o número de linhas da base com marca nova. | `marca_exportacao.json` |
+
+Na regra a não há essa causa: qualquer mudança na marca, num cenário que a usa ou na exportação dela reprova. O manifest da base B tem de citar a camada aprovada (regra b) ou a da `rodada3` (regra a).
 
 Além disso:
 - As colunas de histórico são recontadas. Elas não leem `market_value`, então se uma mudar, a trava reprova.
@@ -182,6 +210,27 @@ As linhas de A que não ganham valor só trocam de valor.
 
 A formação e a base da rodada3 têm as datas e o universo da auditoria. Por isso a previsão deve ficar perto da da v17. Os números que valem são os de `comparar_formacao.py` e `trava.py`.
 
+### A previsão da marca
+
+O log da regra b tem 255 linhas mensais: 233 da única (124 `A:erro_provado`, 103 `B:recuo_fre`, 6 `C`) e 22 da auditoria. São 251 de fim de trimestre (229 da única), sem sobreposição entre as duas origens. Medido neste container sobre o painel de formação e a `base_principal` da v17 (os mesmos de `efeito_v17`), com a regra de `row_flags` (mês de `market_value_date`):
+
+| | formação | `base_principal` |
+|---|---|---|
+| `A:erro_provado` | 124 (as 2 vazias não ganham) | 124 |
+| `B:recuo_fre` | 100 | 20 |
+| `C` | 2 | 0 |
+| **ganham a marca na regra b** | **226** | **144** |
+| da auditoria (já marcadas na rodada3) | 22 | 22 |
+
+Na v17, o casamento pelo mês de `market_value_date` e pelo da data de formação dão as mesmas 226 linhas, sem desencontro. Na regra a, nenhuma linha ganha a marca.
+
+Para a rodada3, o `preflight.py` mede o mesmo, para as duas regras, em `preflight/previsao.json` (chave `marca`), `previsao_marca.csv` e `log_marca.csv`:
+- na formação B da rodada3, contra o `marcas.csv` que a `rodada3_base` leu (deve ter 25 linhas marcadas: as 22 da auditoria e as 3 do Bloco 8);
+- em `base_principal` e `observacoes_auditadas` da `viva_20261125_rodada3`, contra a coluna da marca;
+- por origem e por data, e o desencontro entre os dois casamentos por mês.
+
+Espera-se perto de 226 linhas novas na formação (251 marcadas ao todo) e de 144 na `base_principal`. Os números que valem são os de `marcas/camada.json` e `trava.json`.
+
 Pela tabela da capitalização, as datas que podem mudar são as 49 com alguma linha de fim de trimestre que muda. Algumas datas aparecem em mais de uma parte:
 - as 4 datas de 2011-06 a 2012-03, por B;
 - 46 datas por A, de 2012-03 a 2025-12;
@@ -195,17 +244,19 @@ Nessas datas, os limites de `bm`, `ln_bm` e `bm_pl_total` podem andar.
 - **Um limite sem prova.** Confira `trava/causas/propagacao_limites.csv`:
   - `recalculado_igual_a` ou `recalculado_igual_b` falso: a população reconstruída não é a da preparação. Confira as colunas de admissibilidade em `observacoes_auditadas` antes de mexer na regra;
   - `linhas_sem_causa` preenchido: outra linha da população mudou. Isso é defeito, não efeito da capitalização.
-- **Um cenário sem prova.** O cenário mudou sem exigir coluna que leia `market_value`. Confira caso a caso antes de concluir que o defeito é do código.
+- **Um cenário sem prova.** O cenário mudou sem exigir coluna que leia `market_value` nem a marca, ou um cenário que só lê a marca ganhou observação. Confira caso a caso antes de concluir que o defeito é do código.
+- **`marcas.py` para com "as linhas da única acertadas pelo log não são as de celulas_B.csv".** A marca casa pelo mês de `market_value_date`, e a comparação da formação, pelo da data de formação. Confira as linhas citadas: uma data do valor de mercado vazia ou noutro mês é um caso para decidir, não um defeito a contornar.
+- **Uma célula da marca fora das previstas.** A marca mudou numa linha que o log não acerta (ou na regra a). Isso é defeito, não efeito da capitalização.
 
 ## Como refazer
 
-Cada passo grava saídas que o passo seguinte confere pelo sha256. Para refazer a partir de um passo, refaça todos os seguintes. Para refazer as formações ou a base, apague `C:/motor_execucoes/vivo_capunica` (com autorização do pesquisador: é staging) e recomece do passo que a cria.
+Cada passo grava saídas que o passo seguinte confere pelo sha256. Para refazer a partir de um passo, refaça todos os seguintes. Para refazer as formações, as marcas ou a base, apague `C:/motor_execucoes/vivo_capunica` (ou só a subpasta do passo) (com autorização do pesquisador: é staging) e recomece do passo que a cria.
 
 ## Versionar
 
 A pasta `data/` é ignorada pelo git: versione com `git add -f`, um arquivo de cada vez, depois de apagar `__pycache__`:
 - os scripts e este LEIA_ME;
 - `preflight.json` e `preflight/` (menos `protegidos.json`, que é grande e só vale no PC);
-- `formacao/`, `base/configuracao.json`, `trava.json`, `trava/` e `conferencia_kit.json`.
+- `formacao/`, `marcas/` (na regra b), `base/configuracao.json`, `trava.json`, `trava/` e `conferencia_kit.json`.
 
 Adicione-os antes de rodar a suíte, porque `test_docs_links.py` confere os links contra `git ls-files`.

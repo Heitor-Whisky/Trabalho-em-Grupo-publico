@@ -64,6 +64,17 @@ FORMATION_FILES = {"panel": PANEL_TABLE, "returns": "retornos_formacao.parquet",
 CAUSE_PREFIX = "capitalizacao_unica:"  # a causa de uma célula: capitalizacao_unica:<correcao_unica>
 PROPAGATION = "propagacao:capitalizacao_unica"  # a causa de um efeito indireto (limite por data, cópia winsorizada de outra linha, cenário)
 VALUE_TOLERANCE = 1e-12
+# A regra da marca capitalizacao_viva_corrigida (LEIA_ME.md, "As marcas e uma decisão para o pesquisador"), igual para todas as companhias:
+# "a": a marca cobre só as correções da auditoria (as camadas ficam as da rodada3, sem o passo marcas.py);
+# "b": a marca cobre também toda linha da formação cujo mês tem correcao_unica que mudou o valor (o passo marcas.py refaz marcas.csv numa pasta nova do staging).
+# A recomendada é "b"; a escolha é do pesquisador. Mudar a regra muda comum.py, e por isso a cadeia recomeça do preflight.py.
+REGRA_MARCA = "b"
+MARK = "capitalizacao_viva_corrigida"
+MARK_CAUSE = "marca:capitalizacao_unica"  # a causa de uma célula da marca (e dos cenários que dependem dela)
+MARKS = STAGING / "marcas"  # a camada nova de marcas (regra b): marcas.csv, log_marca.csv e marcas_novas.csv
+MARKS_OUT = O / "marcas"  # o resumo versionável da camada (camada.json) e cópias do log e das linhas novas
+AUDIT_LOG = OLD_CAPITALIZATION.parent / "correcoes_capitalizacao_auditoria.csv"  # as 22 linhas da auditoria, já marcadas na rodada3
+AUDIT_LOG_SHA = "04fb36e215e882ecba217f31ecd35e6463d0464d7df17b80cdfc31ab724c76ea"  # o sha256 que data/research/base_viva_auditoria_20261128/manifest.json registrou
 CHANGE = {"valor_valor": "valor -> valor", "na_valor": "ganha valor", "valor_na": "perde valor", "na_na": "continua vazio"}
 
 
@@ -277,6 +288,20 @@ def close(x, y) -> bool:
     return math.isclose(float(x), float(y), rel_tol=VALUE_TOLERANCE, abs_tol=0.0)
 
 
+def mark_log() -> pl.DataFrame:
+    """O log da marca na regra b, no formato que marketdata/live/base.row_flags lê em live_capitalization (company_id, ano_mes, pelo mês da data do valor de mercado), com a
+    origem de cada linha: as linhas mensais com correcao_unica cujo me_documental mudou (me_documental diferente de me_documental_antes_unica: ganha, perde ou troca de
+    valor; um vazio que continua vazio não muda, nem um valor igual a VALUE_TOLERANCE) e as 22 linhas da auditoria (AUDIT_LOG, que já marcavam a rodada3)."""
+    if sha(AUDIT_LOG) != AUDIT_LOG_SHA:
+        raise SystemExit(f"o log da auditoria ({AUDIT_LOG}) difere do sha256 registrado")
+    fixes = corrections()
+    same = fixes.select(pl.struct("antes", "depois").map_elements(lambda r: close(r["antes"], r["depois"]), return_dtype=pl.Boolean)).to_series()
+    unica = fixes.filter(~same).select("company_id", "ano_mes", (pl.lit("unica:") + pl.col("correcao_unica")).alias("origem"), "mudanca")
+    audit = pl.read_csv(AUDIT_LOG, infer_schema_length=0).select("company_id", "ano_mes", pl.lit("auditoria_20261128").alias("origem"),
+                                                                  pl.lit(None, pl.String).alias("mudanca"))
+    return pl.concat([unica, audit]).sort("company_id", "ano_mes", "origem")
+
+
 # --- aprovações dos passos -------------------------------------------------------------------------------------------------------------------------
 
 def preflight_identity() -> dict:
@@ -323,7 +348,8 @@ def old_base_inputs() -> dict:
 
 def approved_base_config() -> dict:
     """base/configuracao.json de configurar_base.py, só se a base B leu a configuração e os insumos aprovados: base.json com o sha256 gravado e o configuration_sha256 do
-    manifest de B; os três arquivos da formação B com o sha256 da formação aprovada; todo outro insumo com o sha256 do manifest da viva_20261125_rodada3."""
+    manifest de B; os três arquivos da formação B com o sha256 da formação aprovada; na regra b, row_flags com o marcas.csv aprovado por marcas.py (approved_marks); todo
+    outro insumo com o sha256 do manifest da viva_20261125_rodada3."""
     from marketdata.utils.files import compute_text_sha256
 
     path = O / "base/configuracao.json"
@@ -338,18 +364,46 @@ def approved_base_config() -> dict:
     used = {norm(k): v for k, v in manifest["inputs"].items()}
     kept = old_base_inputs()
     approved = approved_formation()["sha256"]["painel_B"]
+    marks = approved_marks()
+    swapped = {**FORMATION_FILES, **({"row_flags": "marcas.csv"} if marks else {})}
     bad = []
+    if summary.get("regra_marca") != REGRA_MARCA or sorted(summary.get("trocados") or {}) != sorted(swapped):
+        bad.append(f"configuração gravada com outra regra da marca ({summary.get('regra_marca')}, agora {REGRA_MARCA}) ou outros insumos trocados")
     for name, value in cfg["inputs"].items():
         for p in (value if isinstance(value, list) else [value]):
             digest = used.get(norm(Path(p).resolve())) or used.get(norm(p))
             if digest is None or digest != sha(p):
                 bad.append(f"{name}: {p} (não lido pela base B com o sha256 de agora)")
-            elif name in FORMATION_FILES:
+            elif name in swapped:
                 expected = summary["trocados"][name]["sha256"]
-                if digest != expected or (name == "panel" and digest != approved) or norm(summary["trocados"][name]["depois"]) != norm(p):
+                if (digest != expected or (name == "panel" and digest != approved) or norm(summary["trocados"][name]["depois"]) != norm(p)
+                        or (name == "row_flags" and (digest != marks["sha256"]["marcas.csv"] or norm(p) != norm(MARKS / "marcas.csv")))):
                     bad.append(f"{name}: {p} (trocado, diferente do aprovado)")
             elif (kept.get(norm(p)) or kept.get(norm(Path(p).resolve()))) != digest:
                 bad.append(f"{name}: {p} (mantido, diferente do manifest da viva_20261125_rodada3)")
     if bad:
         raise SystemExit(f"a base B não leu a configuração e os insumos aprovados: {bad}")
     return summary
+
+
+MARKS_FILES = ("marcas.csv", "log_marca.csv", "marcas_novas.csv")
+
+
+def approved_marks():
+    """Na regra a, None. Na regra b, marcas/camada.json de marcas.py, só se aprovou esta camada (os três arquivos de MARKS com o sha256 gravado, e as cópias desta pasta
+    iguais) sobre a formação e a capitalização aprovadas."""
+    if REGRA_MARCA == "a":
+        return None
+    if REGRA_MARCA != "b":
+        raise SystemExit(f"REGRA_MARCA tem de ser \"a\" ou \"b\": {REGRA_MARCA!r}")
+    formation = approved_formation()
+    path = MARKS_OUT / "camada.json"
+    result = read_json(path) if path.exists() else {}
+    recorded = result.get("sha256") or {}
+    now = {n: sha(MARKS / n) if (MARKS / n).exists() else None for n in MARKS_FILES}
+    copies = {n: sha(MARKS_OUT / n) if (MARKS_OUT / n).exists() else None for n in MARKS_FILES if n != "marcas.csv"}
+    if (not result.get("tudo_ok") or result.get("regra") != REGRA_MARCA or recorded != now or any(copies[n] != now[n] for n in copies)
+            or result.get("capitalizacao_sha256") != formation.get("capitalizacao_sha256") or result.get("painel_B") != formation["sha256"].get("painel_B")):
+        raise SystemExit("marcas.py não aprovou esta camada de marcas com esta formação e esta capitalização: rode-o de novo (depois de apagar a pasta de staging das marcas, "
+                         "com autorização)")
+    return result
