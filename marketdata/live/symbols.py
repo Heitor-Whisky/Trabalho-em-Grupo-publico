@@ -23,10 +23,11 @@ class MarketError(ValueError):
 
 
 def reading_symbols(instruments: pl.DataFrame, windows: pl.DataFrame, companies: pl.DataFrame, panel: pl.DataFrame) -> list:
-    """Every symbol the reader can meet: instruments and their predecessors, windows, the companies table, the panel's labels and its measured instrument (gerar_tickers_b3.py, v17)."""
+    """Every symbol the reader can meet: instruments and their predecessors, windows, the companies table, the panel's labels and its measured instrument (gerar_tickers_b3.py, v17).
+    The panel's labels (its ``ticker`` column) count only when the panel has the column: live releases after the capitalização única drop it (PENDENCIAS_PROXIMA_VERSAO.md, 0i)."""
     chain = instruments["predecessor_ticker"].drop_nulls().str.split(">").explode()
     listed = companies["ticker"].drop_nulls().str.split(", ").explode()
-    labels = panel["ticker"].drop_nulls().str.split(", ").explode()
+    labels = panel["ticker"].drop_nulls().str.split(", ").explode() if "ticker" in panel.columns else pl.Series([], dtype=pl.String)
     measured = panel["provider_symbol"].drop_nulls().str.replace(r"[.](SA|B3)$", "")
     return sorted(set(instruments["ticker"].to_list()) | set(chain.to_list()) | set(windows["ticker"].to_list()) | set(listed.to_list()) | set(labels.to_list()) | set(measured.to_list()))
 

@@ -432,11 +432,51 @@ def _guard_companies(run: Run, earlier: Run) -> set:
     return set()
 
 
+def _ttm_digests(run: Run) -> dict:
+    """Per configuration of a run, the ttm_policy_sha256 its rows will carry: that of each contract it reads, by the engine's own sum
+    (analytical_contract._series_settings). The contracts copied to a run folder are outside the shared signature, so this compares what they hold."""
+    from marketdata.services.analytical_contract import _series_settings
+
+    names = [*CONTRACTS, *(_restated_name(n) for n in CONTRACTS)]
+    out = {}
+    for path in sorted(run.configs.glob("*.json")):
+        read = sorted({p for name in names for p in _paths_ending(json.loads(path.read_text("utf8")), name)})
+        if read:
+            out[path.name] = sorted({str(_series_settings(json.loads(Path(p).read_text("utf8")))[2]) for p in read})
+    return out
+
+
+def _ttm_guard(run: Run, earlier: Run) -> None:
+    """Refuses reuse when a configuration would write another ttm_policy_sha256 than in the earlier run: a reused company keeps the earlier hash, and
+    the file would hold two (rodada 2b, 01/12/2026). Wider than _guard_companies: any change in accepted_quarters counts, not only the guard."""
+    now, before = _ttm_digests(run), _ttm_digests(earlier)
+    different = sorted(k for k in set(now) | set(before) if now.get(k) != before.get(k))
+    if different:
+        raise RuntimeError(f"o ttm_policy_sha256 dos contratos muda entre as rodadas em {different}: rode inteira, sem --a-partir")
+
+
+def single_ttm_policy(run: Run) -> dict:
+    """After an incremental run, each view must carry one ttm_policy_sha256: two mean reused companies kept the earlier one. Reads one column.
+    A null counts as a value, as in the analytical export (analytical_export.py): null next to a hash is two contracts."""
+    report = {}
+    for variant in VARIANTS:
+        path = run.work / variant / "reintegrado/analytical_long.parquet"
+        if "ttm_policy_sha256" not in pl.read_parquet_schema(path):
+            report[variant] = []
+            continue
+        report[variant] = pl.scan_parquet(path).select("ttm_policy_sha256").unique().collect()["ttm_policy_sha256"].sort(nulls_last=True).to_list()
+    mixed = {k: v for k, v in report.items() if len(v) > 1}
+    if mixed:
+        raise RuntimeError(f"mais de um ttm_policy_sha256 na mesma visão {mixed}: não publique; rode inteira, sem --a-partir")
+    return report
+
+
 def plan_reuse(run: Run, earlier: Run) -> dict:
     """The unchanged companies, or an error when something shared changed: then only a full run is right."""
     from marketdata.live import incremental
 
     forced = _guard_companies(run, earlier)
+    _ttm_guard(run, earlier)
     now = signatures(run)
     before = json.loads((earlier.work / incremental.SHARED_SIGNATURE).read_text("utf8"))
     different = sorted(k for k in now["compartilhada"] if k != incremental.RESTATED_CUTOFF and now["compartilhada"][k] != before.get(k))
@@ -515,6 +555,8 @@ def execute(label: str, pilot: bool = False, root: Optional[Path] = None, after:
                 raise RuntimeError(f"{step} falhou: veja {output}")
         else:
             raise RuntimeError(f"{step}: desisti depois de {RETRIES} tentativas")
+    if earlier:
+        print(json.dumps({"ttm_policy_sha256": single_ttm_policy(run)}, ensure_ascii=False), flush=True)
 
 
 def _read_cells(path: Path, companies: list) -> pl.DataFrame:

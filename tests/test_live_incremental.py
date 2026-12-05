@@ -187,6 +187,43 @@ def test_a_shared_change_refuses_the_incremental(tmp_path, monkeypatch):
         update.plan_reuse(run, earlier)
 
 
+def _contract_run(tmp_path, label, version):
+    run = update.Run(label, tmp_path)
+    (run.work / "insumos").mkdir(parents=True)
+    run.configs.mkdir()
+    contract = run.work / "insumos" / update.CONTRACTS[0]
+    contract.write_text(json.dumps({"accepted_quarters": {"mode": "accepted_series_complete", "version": version, "flows": []}}), encoding="utf8")
+    run.config("current_config_v17").write_text(json.dumps({"integration": {"dependency_contract": str(contract)}}), encoding="utf8")
+    run.config("run_pit").write_text(json.dumps({"documents": "d.parquet"}), encoding="utf8")
+    return run
+
+
+def test_the_incremental_refuses_contracts_that_change_the_ttm_policy_hash(tmp_path, monkeypatch):
+    # rodada 2b (01/12/2026): any change in accepted_quarters, not only the guard, gives another ttm_policy_sha256 on every row
+    monkeypatch.setattr(update, "ENGINE_ROOT", tmp_path)
+    earlier = _contract_run(tmp_path, "a", "v1")
+    assert update._ttm_digests(earlier) == update._ttm_digests(_contract_run(tmp_path, "b", "v1"))
+    assert list(update._ttm_digests(earlier)) == ["current_config_v17.json"]
+    with pytest.raises(RuntimeError, match="ttm_policy_sha256.*sem --a-partir"):
+        update.plan_reuse(_contract_run(tmp_path, "c", "v2"), earlier)
+
+
+def test_a_view_with_two_ttm_policy_hashes_is_refused_after_the_run(tmp_path, monkeypatch):
+    monkeypatch.setattr(update, "ENGINE_ROOT", tmp_path)
+    run = update.Run("b", tmp_path)
+    for variant, hashes in (("pit", ["h1", "h1"]), ("restated", ["h2", "h2"])):
+        (run.work / variant / "reintegrado").mkdir(parents=True)
+        pl.DataFrame({"company_id": ["A"] * len(hashes), "ttm_policy_sha256": hashes}).write_parquet(run.work / variant / "reintegrado/analytical_long.parquet")
+    assert update.single_ttm_policy(run) == {"pit": ["h1"], "restated": ["h2"]}
+    pl.DataFrame({"company_id": ["A", "B"], "ttm_policy_sha256": ["h2", "h3"]}).write_parquet(run.work / "restated/reintegrado/analytical_long.parquet")
+    with pytest.raises(RuntimeError, match="mais de um ttm_policy_sha256"):
+        update.single_ttm_policy(run)
+    # a null next to a hash is two contracts, as in the analytical export
+    pl.DataFrame({"company_id": ["A", "B"], "ttm_policy_sha256": ["h2", None]}).write_parquet(run.work / "restated/reintegrado/analytical_long.parquet")
+    with pytest.raises(RuntimeError, match="mais de um ttm_policy_sha256"):
+        update.single_ttm_policy(run)
+
+
 def test_the_pilot_refuses_an_earlier_run(tmp_path):
     with pytest.raises(ValueError, match="piloto"):
         update.execute("b", pilot=True, root=tmp_path, after="a")

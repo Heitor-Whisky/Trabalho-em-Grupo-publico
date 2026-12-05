@@ -21,6 +21,11 @@ Optional v12 keys, absent by default (the v11.2 release is unchanged without the
   are passed), writes qualidade/ and fails on a ``falha`` or when a check listed in ``require_ok`` is not ``ok``; with
   ``scale_explanations`` (CSV with company_id, reference_date and explicacao), the suspected-scale check counts as ok when every
   flagged row, and only those, has an explanation.
+Optional keys of the live releases, absent or empty by default (the delivery is then the same as without them):
+- ``dropped_columns``: [column] columns of the previous panel the release no longer carries (e.g. ``ticker``, frozen since v12). They leave the
+  previous panel before the base, the locks and the column check, the Painel sheet of the documented export and the dictionary (dicionario); a column
+  the previous panel lacks is tolerated. The manifest lists them (``dropped_columns``), so mudancas_vs_<previous> has no INESPERADA row because of them;
+- ``guide.replace_subjects``: {subject: text} replaces the text of those subjects of the previous guide (a subject it lacks is ignored).
 """
 from __future__ import annotations
 
@@ -280,11 +285,13 @@ def unlisted_new_keys(added: pl.DataFrame, new_ids: list[str], allowed: list[dic
 
 def release_guide(previous: list[dict], guide_cfg: dict | None, **counts) -> list[dict]:
     """Reading guide of the release: the previous one without the subjects named in drop_subject_prefixes (the version-history
-    entries of earlier deliveries), with the new entry first."""
+    entries of earlier deliveries), with the new entry first. ``replace_subjects`` ({subject: text}, optional) replaces the text of those subjects
+    of the previous guide, in place (a subject the previous guide lacks is ignored)."""
     if not guide_cfg:
         return previous
     drop = tuple(guide_cfg.get("drop_subject_prefixes", []))
-    kept = [g for g in previous if not (drop and g["assunto"].startswith(drop))]
+    replace = guide_cfg.get("replace_subjects") or {}
+    kept = [g | {"orientacao": replace[g["assunto"]]} if g["assunto"] in replace else g for g in previous if not (drop and g["assunto"].startswith(drop))]
     return [{"assunto": guide_cfg["assunto"], "orientacao": guide_cfg["orientacao"].format(**counts)}] + kept
 
 
@@ -375,6 +382,11 @@ def deliver(config_path) -> dict:
         raise ValueError(f"painel anterior com {previous.height} linhas e {previous['company_id'].n_unique()} companhias; esperado {expected}")
     renamed = cfg.get("renamed_keys") or []
     previous = rename_previous_keys(previous, renamed)
+    dropped = list(cfg.get("dropped_columns") or [])
+    if set(dropped) & (set(KEY) | {"name", "knowledge_date"}):
+        raise ValueError(f"dropped_columns não pode retirar chave, nome ou data de conhecimento: {sorted(set(dropped) & (set(KEY) | {'name', 'knowledge_date'}))}")
+    removed = [c for c in dropped if c in previous.columns]
+    previous = previous.drop(removed)
     wide = pl.read_parquet(pit / "analytical_wide.parquet")
     base = previous.select([c for c in previous.columns if c not in _derived_columns(previous) and not delivery_column(c)])
     lost = base.select(KEY).join(wide.select(KEY).with_columns(pl.col("reference_date").cast(base.schema["reference_date"])), on=KEY, how="anti")
@@ -408,6 +420,8 @@ def deliver(config_path) -> dict:
     if not set(previous.columns) <= set(panel.columns):
         raise ValueError(f"colunas do painel anterior ausentes: {sorted(set(previous.columns) - set(panel.columns))}")
     panel = panel.select(previous.columns + [c for c in panel.columns if c not in previous.columns])
+    if set(dropped) & set(panel.columns):
+        raise ValueError(f"coluna retirada (dropped_columns) voltou ao painel: {sorted(set(dropped) & set(panel.columns))}")
     changes = compare_previous(previous, panel, allowed, cfg.get("allowed_columns"))
     save(out, f"mudancas_vs_{prev}", changes.sort("causa", "coluna", "company_id"))
     unexpected_changes = changes.filter(pl.col("causa") == "INESPERADA")
@@ -447,6 +461,10 @@ def deliver(config_path) -> dict:
         if repeated or supplement["variable"].is_duplicated().any():
             raise ValueError(f"suplemento do dicionário com variável repetida: {repeated[:5]}")
         dictionary = pl.concat([dictionary, supplement])
+    dictionary_dropped = []
+    if dropped:  # the dictionary describes the delivered columns: a dropped column leaves it too
+        dictionary_dropped = sorted(set(dictionary.filter(pl.col("variable").is_in(dropped))["variable"].to_list()))
+        dictionary = dictionary.filter(~pl.col("variable").is_in(dropped))
     save(out, "dicionario", dictionary)
     guide = release_guide(json.loads((previous_dir / "orientacoes.json").read_text(encoding="utf8")), cfg.get("guide"),
                           new_rows=added.height, rows=panel.height, companies=panel["company_id"].n_unique())
@@ -464,6 +482,8 @@ def deliver(config_path) -> dict:
                                 {"field": f"lacunas_internas_{cur}", "label": f"Lacunas internas {labels['current_text']}", "format": "0", "width": 19}]
         if sheet["name"] == "Empresas":
             sheet["source"] = cfg["companies_sheet"]
+        if sheet["name"] == "Painel" and dropped:
+            sheet["columns"] = [c for c in sheet["columns"] if c["field"] not in dropped]
         if sheet["name"] == "PIT x reapresentado":
             sheet["columns"] = [{"field": c, "label": c.replace("_", " "), "format": "0.0%" if c.startswith("mediana") else ("@" if c == "variable" else "0"), "width": 22}
                                 for c in summary.columns]
@@ -491,6 +511,9 @@ def deliver(config_path) -> dict:
                                   f"{cur}_nova": pit_cells.filter(pl.col("company_id").is_in(new_ids) & (pl.col("gap_state") == "internal")).height,
                                   f"{cur}_unmapped": pit_cells.filter((pl.col("gap_state") == "internal") & (pl.col("primary_cause") == "unmapped")).height},
                 "gate_failures": gate.group_by("failure", "classe").len().sort("failure", "classe").to_dicts() if gate.height else []}
+    if dropped:
+        manifest["dropped_columns"] = {"colunas": dropped, "retiradas_do_anterior": removed, "ausentes_do_anterior": [c for c in dropped if c not in removed],
+                                       "retiradas_do_dicionario": dictionary_dropped}
     gate_cfg = cfg.get("quality_gate")
     if gate_cfg is not None:
         from marketdata.validation.research_gate import run as run_gate

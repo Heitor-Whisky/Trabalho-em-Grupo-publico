@@ -71,6 +71,10 @@ python -m marketdata atualizar publicar bloco7 --anterior v17                # d
 
 O incremental para com erro quando algo compartilhado por todas as companhias muda, como regra, configuração ou código do motor. Aí o certo é a rodada completa, sem `--a-partir`.
 
+O mesmo vale para a convenção do TTM. Cada linha do painel guarda o `ttm_policy_sha256`, o hash do bloco `accepted_quarters` do contrato. Por isso o incremental compara esse hash, configuração por configuração, entre a rodada nova e a anterior, e recusa a rodada se ele mudou. A recusa vale para qualquer mudança nesse bloco, não só para a trava das quebras. No fim de um `rodar --a-partir`, a rodada confere que cada visão (PIT e reapresentada) saiu com um único `ttm_policy_sha256` no `analytical_long` reintegrado. Se houver dois, ela para com erro e pede a rodada inteira: não publique.
+
+Ordem das linhas novas (desde 05/12/2026): o preparo grava as linhas antigas primeiro, sem mudança, e depois as novas ordenadas por `canonical_id` (contas) ou `document_key` (documentos). Antes, as linhas novas entravam na ordem em que chegavam, e essa ordem variava de um preparo para outro. O motor lista as contas do `calculation_json` na ordem em que as lê. Com isso, as mesmas linhas em outra ordem mudavam o texto e os hashes da linhagem, sem mudar o valor. Isso aconteceu na 025070, nas rodadas 2, 2b e 3. Na primeira rodada com a correção, o texto do `calculation_json` das companhias com documento novo pode mudar uma vez em relação à rodada anterior, sem mudar o valor. A comparação célula a célula vai mostrar essa diferença de ordem. A assinatura por companhia não vê ordem, então não acusa a mudança.
+
 ## Publicar
 
 ```bash
@@ -85,6 +89,8 @@ A rodada vira um release que a leitura abre como `Fundamentals("<rotulo>")` e co
 - **Corte do reapresentado:** uma safra real move o corte do reapresentado para o dia do download. Um documento que já estava nas entradas, entregue entre o corte do release anterior e o novo, só agora entra no reapresentado. A assinatura dessa companhia não muda, mas o reapresentado dela pode mudar. A regra vale igual para todas: essa companhia só pode mudar em colunas do reapresentado, e o crescimento em base única conta como reapresentado, porque usa o comparativo reapresentado. Uma coluna do PIT que mude nela faz o release parar. O recibo lista essas companhias em `companhias_pelo_corte`, com os documentos.
 - **Trava das lacunas:** contra as lacunas do release anterior, refeita na publicação. A rodada a calcula contra a referência escrita na configuração dela, que não pode mudar a cada atualização sem mudar a assinatura compartilhada.
 - **Escala suspeita não para o release.** Na v17, parava. Agora, o que ninguém revisou vai para a fila de curadoria.
+- **Uma convenção de TTM por visão:** a montagem confere antes de tudo (`update.single_ttm_policy`) que cada visão da rodada tem um único `ttm_policy_sha256`, contando o nulo como valor, como a exportação. Uma rodada `--a-partir` que misturou dois contratos não é publicada; rode inteira.
+- **Coluna `ticker` fora do painel vivo (decisão de 05/12/2026):** todo release vivo passa `dropped_columns: ["ticker"]` à entrega. A coluna sai do painel, da aba Painel do Excel e do dicionário, e o manifest registra a saída. A `v10d_ticker`, cópia dela na formação, sai junto. O símbolo vem da leitura (`instruments.ticker_at`, `resolve`).
 - **Montagem fora de `data/live`:** o release é montado e conferido em `C:/motor_execucoes/vivo_<rotulo>/publicacao`. Só vai para `data/live/<rotulo>` e para o catálogo `data/live/catalogo_live.json` se `conferir_leitura.py` e `conferir_catalogo.py` passarem sobre ele.
 - **Linhagem sem `calculation_json`:** ela ocupa 1,3 dos 1,9 GB, e `provenance` responde sem ela, menos com `full=True`. A pasta da rodada, ou uma rodada nova com as mesmas entradas, devolve esse campo. Cada release ocupa cerca de 0,5 GB.
 - **Mercado da v17:** preços, tickers, janelas e sucessões continuam os da v17 até a renovação do mercado. Uma troca de ticker posterior a 2026-10 ainda não aparece, e os múltiplos não estão disponíveis num release vivo.
@@ -139,7 +145,46 @@ Na publicação, uma companhia do painel sem linha na tabela de companhias do re
 | `consolidado_igual_individual` | Receita consolidada do período igual à individual, com os comparativos diferentes | Smart Fit, ITR 2T26, versão 1 |
 | `quebra_fco` | DFC pelo outro método em relação ao documento anterior da companhia | Alertas de FCO da v17 |
 
-Nos 284 documentos da temporada do 2T26, os detectores dão 7 achados em 6 documentos, entre eles o da Smart Fit. O detector de escala acha a Springer quando o ITR 1T20 é tratado como novo.
+Nos 284 documentos da temporada do 2T26, os detectores deram 7 achados em 6 documentos, entre eles o da Smart Fit. A conta é anterior ao pareamento do comparativo pela janela, que é mais estrito: refazer no PC. O detector de escala acha a Springer quando o ITR 1T20 é tratado como novo.
+
+### Estado da fila entre releases
+
+Os detectores só olham os documentos que o release anterior não tinha. Sem estado, um achado que ninguém resolveu sumia no release seguinte quando a companhia não entregava documento novo, e não dava para saber se tinha saído por estar resolvido. Agora a decisão sobre cada achado fica num registro, e a fila de um release é a soma de duas partes (`curation.carry`):
+
+- os achados novos, como antes;
+- os achados da fila do release anterior que continuam abertos.
+
+Cada linha da fila ganha duas colunas: `estado` (`pendente`, ou `revisado_sem_mudanca` quando fica visível depois de revisado) e `desde`, o release em que o achado apareceu pela primeira vez. Uma fila publicada antes dessas colunas conta como `desde` o próprio release anterior. A fila publicada nunca é reescrita: uma decisão vale a partir do release seguinte. O recibo (`release.json`) traz as contagens em `curadoria` (`novos`, `carregados`, `fora_por_decisao`, `encerrados_por_documento` quando o documento saiu da lista, `encerrados_por_versao_nova`, `linha_nova_nao_carregada`, `painel_inteiro_nao_carregado` e o total `por_estado`), a lista `decisoes_sem_achado` e o sha256 do registro em `curadoria_decisoes`. Os releases de mercado e de base copiam a fila do anterior sem mudança.
+
+A fila anterior vem da chave `curation` do release anterior. Um release anterior sem essa chave (antes da fila) começa a fila do zero. Com a chave e sem o arquivo em disco, por exemplo porque o OneDrive não sincronizou, a publicação para: seguir apagaria os achados abertos sem aviso.
+
+As regras, iguais para todas as companhias, foram decididas pelo pesquisador em 05/12/2026 e decidem o que passa adiante. Cada uma é uma constante no topo de `marketdata/live/curation.py`: mudar a resposta é mudar a constante, e os testes (`tests/test_live_curation.py`) cobrem os dois valores de cada uma.
+
+| Constante | Valor | O que faz |
+|---|---|---|
+| `LINHA_NOVA_PASSA_ADIANTE` | `False` | `linha_nova` não passa adiante. A marca `curadoria_pendente` da base viva já carrega a chave nova, contra a v17. |
+| `ENCERRA_QUANDO_DOCUMENTO_SAI` | `True` | O achado se encerra sozinho quando o documento sai das entradas do release, por versão nova ou por `versoes_fora`. A pergunta era sobre aquele documento; a versão nova passa pelos detectores como documento novo. A lista de documentos da rodada só cresce, e a versão substituída continua nela. Por isso a versão nova encerra o achado quando a lista tem uma versão maior (`filing_version`) do mesmo demonstrativo: mesma companhia, tipo de documento e data de referência. `versoes_fora` tira o documento da lista. |
+| `ESCALA_REVISADA_SAI_DA_FILA` | `True` | `escala_suspeita` lê o painel inteiro e volta em todo release. Depois de decidida no registro, sai da fila. Com `False`, fica na fila com o estado da decisão. |
+| `DETECTORES_DE_PAINEL_INTEIRO` | `("escala_suspeita",)` | Consequência da regra anterior. Um detector que relê o painel inteiro não é carregado: se não achou a linha de novo, a condição acabou, por explicação em `scale_explanations` ou porque o valor mudou. Carregado, o achado voltaria `pendente` (a mesma decisão teria de ir a dois lugares) ou sairia duplicado quando o documento da linha muda. Achado de novo, mantém o `desde` da primeira vez. |
+
+A decisão de 05/12/2026 também tirou a coluna `ticker` dos releases vivos, e a `v10d_ticker` sai junto (ver acima).
+
+**Como registrar uma decisão.** O registro é `data/live/curadoria_decisoes.json`. Ele fica em `/data/`, que o git ignora, então entra no controle com `git add -f`, como `regras_curadas.json`. Cada decisão vai na lista `decisoes`, com estes campos:
+
+```json
+{"company_id": "BR_CVM_<código>", "reference_date": "<AAAA-MM-DD, da fila>", "document_id": "<número, da fila>", "detector": "comparativo_consolidado_zerado",
+ "estado": "revisado_sem_mudanca", "data": "<dia da decisão>", "release": "<release cuja fila foi lida>",
+ "motivo": "comparativo consolidado enviado zerado; os valores do ano anterior continuam os da v17", "prova": "<caminho da nota ou do documento>"}
+```
+
+- A chave do achado é `company_id`, `reference_date`, `document_id` e `detector`, copiados da fila. O texto do `detalhe` não entra na chave, então mudar a redação de um detector não traz de volta um achado decidido.
+- `estado` é `revisado_sem_mudanca` (lido, o valor fica), `regra` (virou regra curada) ou `pendente` (lido, ainda sem decisão: o achado continua na fila).
+- `prova`: com `regra`, o `rule_id` da regra em `data/live/regras_curadas.json`. A publicação confere que ele existe. Nos outros estados, o caminho do documento ou da nota que sustenta a decisão. Só fica vazio em `pendente`.
+- Um achado tem uma decisão só. Para mudar uma decisão, edite a entrada existente.
+
+A publicação lê e confere o registro antes de montar qualquer coisa (`curation.load_decisions`). Um campo faltando, um estado ou detector desconhecido, uma data (`reference_date` ou `data`) fora de AAAA-MM-DD, um achado repetido ou uma regra que não existe param a publicação. Uma decisão lida na fila do release anterior (campo `release` igual a ele) cuja chave não casa com nenhum achado da fila nova nem da anterior não para nada, mas vai para `decisoes_sem_achado` no recibo: confira a chave copiada da fila. Decisões de releases mais antigos já foram aplicadas e não entram nessa lista. Um achado sem `document_id` (por exemplo, `escala_suspeita` com `observation_document` nulo) ainda não pode ser decidido, porque o registro exige o campo.
+
+Para o `detalhe` não mudar entre duas execuções das mesmas entradas, cada detector escolhe sempre a mesma linha quando um documento tem mais de uma janela ou escopo: ordena antes de ficar com a primeira. Em `consolidado_igual_individual`, o comparativo de uma janela é a mesma janela um ano antes, no mesmo documento. Antes, ele era casado só pelo número do documento e podia ler o comparativo de outra janela (Nexpe: 179.000 contra 513.000).
 
 ### Da fila à regra
 
