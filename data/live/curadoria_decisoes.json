@@ -12,5 +12,127 @@
   "motivo": "por que, em uma frase",
   "prova": "estado regra: o rule_id em data/live/regras_curadas.json (obrigatório e conferido). Outros estados: caminho do documento ou da nota que sustenta a decisão; vazio só em pendente"
  },
- "decisoes": []
+ "decisoes": [
+  {
+   "company_id": "BR_CVM_005207",
+   "reference_date": "2026-09-30",
+   "document_id": "162675",
+   "detector": "comparativo_consolidado_zerado",
+   "estado": "revisado_sem_mudanca",
+   "data": "2026-11-25",
+   "release": "bloco7",
+   "motivo": "Dohler enviou zerado o comparativo consolidado; os valores de 2025 continuam os da v17",
+   "prova": "docs/operacao/ATUALIZACAO.md"
+  },
+  {
+   "company_id": "BR_CVM_005207",
+   "reference_date": "2026-09-30",
+   "document_id": "162675",
+   "detector": "consolidado_igual_individual",
+   "estado": "revisado_sem_mudanca",
+   "data": "2026-11-25",
+   "release": "bloco7",
+   "motivo": "Dohler tem receita consolidada igual à individual; o valor não muda com o escopo",
+   "prova": "docs/operacao/ATUALIZACAO.md"
+  },
+  {
+   "company_id": "BR_CVM_008818",
+   "reference_date": "2026-09-30",
+   "document_id": "162723",
+   "detector": "comparativo_consolidado_zerado",
+   "estado": "revisado_sem_mudanca",
+   "data": "2026-11-25",
+   "release": "bloco7",
+   "motivo": "Minasmáquinas enviou zerado o comparativo consolidado; os valores de 2025 continuam os da v17",
+   "prova": "docs/operacao/ATUALIZACAO.md"
+  },
+  {
+   "company_id": "BR_CVM_012572",
+   "reference_date": "2026-09-30",
+   "document_id": "162640",
+   "detector": "consolidado_igual_individual",
+   "estado": "revisado_sem_mudanca",
+   "data": "2026-11-25",
+   "release": "bloco7",
+   "motivo": "Recrusul tem receita consolidada igual à individual; o valor não muda com o escopo",
+   "prova": "docs/operacao/ATUALIZACAO.md"
+  },
+  {
+   "company_id": "BR_CVM_021180",
+   "reference_date": "2026-09-30",
+   "document_id": "162496",
+   "detector": "consolidado_igual_individual",
+   "estado": "revisado_sem_mudanca",
+   "data": "2026-11-25",
+   "release": "bloco7",
+   "motivo": "Nexpe tem receita consolidada igual à individual; o valor não muda com o escopo",
+   "prova": "docs/operacao/ATUALIZACAO.md"
+  },
+  {
+   "company_id": "BR_CVM_024929",
+   "reference_date": "2026-09-30",
+   "document_id": "162171",
+   "detector": "comparativo_consolidado_zerado",
+   "estado": "revisado_sem_mudanca",
+   "data": "2026-11-25",
+   "release": "bloco7",
+   "motivo": "TIM enviou zerado o comparativo consolidado; os valores de 2025 continuam os da v17",
+   "prova": "docs/operacao/ATUALIZACAO.md"
+  },
+  {
+   "company_id": "BR_CVM_027650",
+   "reference_date": "2023-12-31",
+   "document_id": "BR_CVM_027650|DFP|2023-12-31|1|139253",
+   "detector": "escala_suspeita",
+   "estado": "revisado_sem_mudanca",
+   "data": "2026-11-25",
+   "release": "bloco7",
+   "motivo": "Revee mantém os valores pré-operacionais da v17; lido, sem mudança",
+   "prova": "docs/operacao/ATUALIZACAO.md"
+  },
+  {
+   "company_id": "BR_CVM_027650",
+   "reference_date": "2024-03-31",
+   "document_id": "BR_CVM_027650|ITR|2024-03-31|1|139077",
+   "detector": "escala_suspeita",
+   "estado": "revisado_sem_mudanca",
+   "data": "2026-11-25",
+   "release": "bloco7",
+   "motivo": "Revee mantém os valores pré-operacionais da v17; lido, sem mudança",
+   "prova": "docs/operacao/ATUALIZACAO.md"
+  },
+  {
+   "company_id": "BR_CVM_027650",
+   "reference_date": "2024-06-30",
+   "document_id": "BR_CVM_027650|ITR|2024-06-30|1|140997",
+   "detector": "escala_suspeita",
+   "estado": "revisado_sem_mudanca",
+   "data": "2026-11-25",
+   "release": "bloco7",
+   "motivo": "Revee mantém os valores pré-operacionais da v17; lido, sem mudança",
+   "prova": "docs/operacao/ATUALIZACAO.md"
+  },
+  {
+   "company_id": "BR_CVM_027650",
+   "reference_date": "2024-09-30",
+   "document_id": "BR_CVM_027650|ITR|2024-09-30|1|142387",
+   "detector": "escala_suspeita",
+   "estado": "revisado_sem_mudanca",
+   "data": "2026-11-25",
+   "release": "bloco7",
+   "motivo": "Revee mantém os valores pré-operacionais da v17; lido, sem mudança",
+   "prova": "docs/operacao/ATUALIZACAO.md"
+  },
+  {
+   "company_id": "BR_CVM_027650",
+   "reference_date": "2026-09-30",
+   "document_id": "162720",
+   "detector": "quebra_fco",
+   "estado": "revisado_sem_mudanca",
+   "data": "2026-11-25",
+   "release": "bloco7",
+   "motivo": "Revee mudou o método da DFC; lido, sem mudança",
+   "prova": "docs/operacao/ATUALIZACAO.md"
+  }
+ ]
 }
