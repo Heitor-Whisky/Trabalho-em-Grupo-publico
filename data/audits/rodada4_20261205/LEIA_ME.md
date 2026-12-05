@@ -7,12 +7,12 @@ Esta pasta prepara, para o computador do pesquisador, a cadeia completa de uma r
 A rodada4 é a primeira com quatro mudanças do master (`1695c84`):
 
 1. **A coluna `ticker` sai do painel.** O símbolo de negociação muda com o tempo e já tem leitura própria (`tickers_at`). O release agora lista a retirada em `manifest.json` (`dropped_columns`). Na base, a formação copiava `ticker` para `v10d_ticker`. Sem `ticker` no painel, `v10d_ticker` some da formação, de `base_principal`, de `observacoes_auditadas`, do dicionário e da exportação do Gretl.
-2. **Cinco exceções novas na trava das quebras da receita** (`data/live/quebras_excecoes.json`, versão `quebras_excecoes_20261205`, prova em `data/audits/receita_ttm_011207_022012_20261205/prova.md`). A trava deixava o TTM de receita vazio, ou na rota do acumulado, quando os quatro trimestres atravessavam uma quebra de apresentação. Nas cinco células a prova mostrou o valor certo. Por isso o TTM dessas células passa a ser o provado, nas duas visões:
+2. **Cinco exceções novas na trava das quebras da receita** (`data/live/quebras_excecoes.json`, versão `quebras_excecoes_20261205`, prova em `data/audits/receita_ttm_011207_022012_20261205/prova.md`). A trava deixava o TTM de receita vazio, ou na rota do acumulado, quando os quatro trimestres atravessavam uma quebra de apresentação. Nas cinco células a prova mostrou o valor certo. Por isso o TTM dessas células passa a ser o provado, nas duas visões, salvo a 011207 2011-09, que vale só na reapresentada (`visoes`):
 
    | companhia | referência | visão | valor (R$) |
    |---|---|---|---|
    | 011207 | 2013-09 | consolidada | 9.178.000 (PIT e reapresentada mudam) |
-   | 011207 | 2011-09 | individual | 101.655.000 (a reapresentada muda) |
+   | 011207 | 2011-09 | individual | 101.655.000 (só a reapresentada; o PIT continua vazio) |
    | 022012 | 2019-06 | consolidada | 314.676.000 (só o PIT muda; a reapresentada já tinha esse valor) |
    | 022012 | 2018-09 | individual | 306.832.000 (PIT e reapresentada mudam) |
    | 022012 | 2013-09 | individual | 809.724.000 (só o PIT muda; a reapresentada já tinha esse valor) |
@@ -306,7 +306,7 @@ Depois do registro, nenhum script da Parte 3 roda de novo: `guard_published` par
 | preparo (2) | "a safra não traz documento novo" ou entradas diferentes: pare e leve ao pesquisador. Não troque `--a-partir`. |
 | rodada (3) | Relance o mesmo `rodar`. Se parar de novo no mesmo ponto, pare e leve o `log.txt`. |
 | publicação (4) | "mudança sem regra", "reescrita do PIT" ou "mais de um ttm_policy_sha256": pare. É mudança inesperada. Rode só o 4a para listar as células e leve ao pesquisador. Não acrescente regra para fazer passar. |
-| conferir_painel (4a) | Uma célula `inesperada`, um valor provado diferente ou a fila fora do esperado **param a cadeia**. Antes de concluir que o defeito é do código, confira cada caso contra o documento: a unidade (R$ ou R$ mil), a visão e a coluna. Um caso previsível: a exceção `keep_sum` da 011207 2011-09 (individual) vale nas duas visões, e a prova só fixou a reapresentada; no PIT a célula está vazia por outra causa (`valid_ttm_routes_disagree`). Se o `revenue_ttm` (PIT) dessa linha mudar, ele sai `inesperada` com a prova "coluna direta numa chave de exceção fora das células provadas". Leve o valor ao pesquisador: se for 101.655.000, a decisão é dele, e a constante `EXPECTED` de `comum.py` só muda com ela (depois, `preflight.py --retomar` e de novo o 4a e o 4b; a rodada não é refeita). |
+| conferir_painel (4a) | Uma célula `inesperada`, um valor provado diferente ou a fila fora do esperado **param a cadeia**. Antes de concluir que o defeito é do código, confira cada caso contra o documento: a unidade (R$ ou R$ mil), a visão e a coluna. A exceção `keep_sum` da 011207 2011-09 (individual) vale só na reapresentada (`visoes`), porque a prova só a fixou ali; no PIT a célula continua vazia, como na rodada3. Se o `revenue_ttm` (PIT) dessa linha ganhar valor, é `inesperada`: pare e leve ao pesquisador. |
 | conferir_calculo (4b) | Mudança de conteúdo fora das chaves, ou valor que mudou sem regra: pare e leve `painel/calculo_*.csv`. |
 | registro (5 e 16) | Só com confirmação escrita. Se falhar no meio, a cópia do catálogo de antes está em `C:/motor_execucoes/vivo_rodada4/catalogo_live_antes_rodada4.json` (ou `vivo_rodada4_base/catalogo_live_antes_rodada4_base.json`). Não apague `data/live/rodada4` nem `data/live/rodada4_base` sem autorização. |
 | formação, camadas, base (8 a 13) | O script diz a pasta que já existe ou o insumo diferente. Apagar a pasta de staging (`C:/motor_execucoes/vivo_rodada4_base/<subpasta>`) para refazer **pede autorização**. Depois, recomece do passo que grava essa pasta. |
@@ -341,7 +341,7 @@ O preflight exige 60 GB livres.
 - Se os quatro `escala_suspeita` da Revee têm a mesma chave na fila. `comum.queue_check` não depende disso para aprovar: exige que a fila anterior tenha as 4 pela chave do registro e que a nova não tenha nenhum `escala_suspeita` da Revee, qualquer que seja a chave.
 - Se a publicação remontada no registro dá os mesmos bytes. Se não der, o passo 6 refaz a conferência.
 - Se `v10d_ticker` está mesmo em `base_principal` e em `observacoes_auditadas` da capunica (pela configuração da v17 deve estar: ela vem em `export_columns`), e se a exportação do Gretl a tinha (pela mesma configuração, não: o Gretl leva `ticker`, o da seleção de instrumentos, que fica). A trava declara a retirada só do que existia.
-- Se o `revenue_ttm` PIT da 011207 em 2011-09 muda com a exceção `keep_sum` (ver "Se algo falhar").
+- Se o `revenue_ttm` PIT da 011207 em 2011-09 continua vazio com a exceção restrita à reapresentada (esperado: sim, com a causa da exceção).
 - Se o relatório das chaves curadas da rodada3 (`data/research/base_viva_rodada3_20261201/relatorio.json`) tem as chaves que `curated_report_check` espera; o arquivo não é versionado.
 - Se `selecao_instrumentos.csv` é o único arquivo da formação, fora das tabelas de demonstrações, que perde `v10d_ticker` (pelo código de `formation_panel.py`, é).
 - O `base_comum.LAYER_OUTPUTS` contra as colunas reais das camadas, e a lista das marcas de TTM que podem mudar nas linhas das exceções.

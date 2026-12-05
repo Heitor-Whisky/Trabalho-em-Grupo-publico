@@ -53,10 +53,11 @@ BASE_COMMIT = "1695c84"  # o master com as quatro mudanças (merge do PR 13); o 
 DROPPED = ["ticker"]
 FORMATION_DROPPED = ["v10d_ticker"]  # a cópia de ticker na formação (formation_panel.py), e por isso na base
 
-# As 5 exceções novas, como a prova as fixou (valor em R$; a chave é companhia, consolidado e referência, uma por célula, nas duas visões porque nenhuma tem "visoes").
+# As 5 exceções novas, como a prova as fixou (valor em R$; a chave é companhia, consolidado e referência, uma por célula). Valem nas duas visões, salvo a 011207 2011-09,
+# que a prova fixou só na reapresentada ("visoes": ["reapresentado"]; no PIT a célula continua vazia, como na rodada3).
 NEW_EXCEPTIONS = [
     {"company_id": "BR_CVM_011207", "consolidated": True, "reference_date": "2013-09-30", "action": "proven_value", "value": 9178000},
-    {"company_id": "BR_CVM_011207", "consolidated": False, "reference_date": "2011-09-30", "action": "keep_sum"},
+    {"company_id": "BR_CVM_011207", "consolidated": False, "reference_date": "2011-09-30", "action": "keep_sum", "visoes": ["reapresentado"]},
     {"company_id": "BR_CVM_022012", "consolidated": True, "reference_date": "2019-06-30", "action": "keep_sum"},
     {"company_id": "BR_CVM_022012", "consolidated": False, "reference_date": "2018-09-30", "action": "proven_value", "value": 306832000},
     {"company_id": "BR_CVM_022012", "consolidated": False, "reference_date": "2013-09-30", "action": "proven_value", "value": 809724000},
@@ -322,17 +323,15 @@ def catalog_latest() -> str:
 
 def new_exceptions(document: dict) -> tuple:
     """(as entradas de quebras_excecoes.json provadas em PROOF, problemas): a versão tem de ser EXCEPTIONS_VERSION e as entradas com essa prova têm de ser exatamente
-    NEW_EXCEPTIONS (companhia, consolidado, referência, ação e valor), sem 'visoes' (valem nas duas visões)."""
+    NEW_EXCEPTIONS (companhia, consolidado, referência, ação, valor e visoes; sem 'visoes', nas duas visões)."""
     problems = []
     if document.get("versao") != EXCEPTIONS_VERSION:
         problems.append(f"versão {document.get('versao')!r}, esperada {EXCEPTIONS_VERSION!r}")
     found = [e for e in document.get("excecoes", []) if e.get("proof") == PROOF]
-    got = sorted((e["company_id"], bool(e["consolidated"]), e["reference_date"], e["action"], e.get("value")) for e in found)
-    want = sorted((e["company_id"], e["consolidated"], e["reference_date"], e["action"], e.get("value")) for e in NEW_EXCEPTIONS)
+    got = sorted((e["company_id"], bool(e["consolidated"]), e["reference_date"], e["action"], e.get("value"), tuple(sorted(e.get("visoes") or ()))) for e in found)
+    want = sorted((e["company_id"], e["consolidated"], e["reference_date"], e["action"], e.get("value"), tuple(sorted(e.get("visoes") or ()))) for e in NEW_EXCEPTIONS)
     if got != want:
         problems.append(f"entradas com a prova {PROOF}: {got}, esperadas {want}")
-    if any("visoes" in e for e in found):
-        problems.append("uma exceção nova vale numa visão só (visoes): a prova pede as duas")
     return found, problems
 
 

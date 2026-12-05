@@ -57,7 +57,10 @@ def test_new_exceptions_reject_other_values_and_single_view(mods):
     assert c.new_exceptions(wrong)[1]
     view = json.loads(json.dumps(ok))
     view["excecoes"][1]["visoes"] = ["pit"]
-    assert any("visoes" in p for p in c.new_exceptions(view)[1])
+    assert c.new_exceptions(view)[1]
+    both = json.loads(json.dumps(ok))
+    both["excecoes"][1].pop("visoes")
+    assert c.new_exceptions(both)[1]
     assert c.new_exceptions({**ok, "versao": "quebras_excecoes_20261130"})[1]
 
 

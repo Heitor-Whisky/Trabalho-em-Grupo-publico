@@ -210,7 +210,11 @@
    "reference_date": "2011-09-30",
    "action": "keep_sum",
    "motivo": "os trimestres somados são os verdadeiros, dos comparativos dos ITRs de 2012 (o zero do ITR é coluna inexistente); a rota do acumulado dá o mesmo valor",
-   "proof": "data/audits/receita_ttm_011207_022012_20261205/prova.md"
+   "proof": "data/audits/receita_ttm_011207_022012_20261205/prova.md",
+   "visoes": [
+    "reapresentado"
+   ],
+   "motivo_visoes": "A prova fixou só a visão reapresentada (101.655 mil, trimestres verdadeiros dos comparativos dos ITRs de 2012). No ponto no tempo a célula já fica vazia por outra causa (rotas válidas discordam), sem prova montada; continua vazia."
   },
   {
    "company_id": "BR_CVM_022012",
