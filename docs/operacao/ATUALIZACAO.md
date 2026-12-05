@@ -145,7 +145,7 @@ Na publicação, uma companhia do painel sem linha na tabela de companhias do re
 | `consolidado_igual_individual` | Receita consolidada do período igual à individual, com os comparativos diferentes | Smart Fit, ITR 2T26, versão 1 |
 | `quebra_fco` | DFC pelo outro método em relação ao documento anterior da companhia | Alertas de FCO da v17 |
 
-Nos 284 documentos da temporada do 2T26, os detectores deram 7 achados em 6 documentos, entre eles o da Smart Fit. A conta é anterior ao pareamento do comparativo pela janela, que é mais estrito: refazer no PC. O detector de escala acha a Springer quando o ITR 1T20 é tratado como novo.
+Refeito em 05/12/2026 com o pareamento do comparativo pela janela, sobre as entradas da rodada3: nos 305 ITR do 2T26 (289 de versão 1), tratados como novos, os detectores de documento deram 7 achados em 6 documentos. São 3 `comparativo_consolidado_zerado` (Dohler, Minasmáquinas e TIM), 3 `consolidado_igual_individual` (Dohler, Recrusul e Nexpe) e 1 `quebra_fco` (024953, direto depois de indireto). A Smart Fit não aparece porque a versão 1 do ITR 2T26 (160180) saiu das entradas por `versoes_fora`. A conta de antes também dava 7 achados em 6 documentos, mas sobre 284 documentos e com a Smart Fit entre eles. O detector de escala acha a Springer quando o ITR 1T20 é tratado como novo.
 
 ### Estado da fila entre releases
 
