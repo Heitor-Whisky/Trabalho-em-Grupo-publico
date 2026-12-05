@@ -88,6 +88,13 @@ def zeroed_comparatives(accounts: pl.DataFrame, documents: pl.DataFrame) -> pl.D
     return _rows(found, "comparativo_consolidado_zerado", pl.format("janela {} a {}: consolidado todo zero, individual não", "start_date", "end_date"))
 
 
+def _year_before(day: pl.Expr) -> pl.Expr:
+    """The same day one year earlier, with a month end going to the month end: 2025-02-28 to 2024-02-29, as a fiscal year that closes in February after a leap year compares.
+    The same rule for every date: a day that is not the last of its month just moves one year (offset_by clamps 2024-02-29 to 2023-02-28, itself a month end)."""
+    earlier = day.dt.offset_by("-1y")
+    return pl.when(day == day.dt.month_end()).then(earlier.dt.month_end()).otherwise(earlier)
+
+
 def consolidated_equal_to_individual(accounts: pl.DataFrame, documents: pl.DataFrame) -> pl.DataFrame:
     """Documents whose consolidated revenue of a current window equals the individual one while the comparative windows differ by more than the tolerance."""
     revenue = (accounts.filter((pl.col("statement_type") == "DRE") & (pl.col("account_code") == REVENUE) & pl.col("document_id").is_in(documents["document_id"].to_list()))
@@ -98,7 +105,7 @@ def consolidated_equal_to_individual(accounts: pl.DataFrame, documents: pl.DataF
     equal = sides.filter((pl.col("exercise_order") == "ÚLTIMO") & (pl.col("consolidado") == pl.col("individual")) & (pl.col("consolidado") != 0))
     apart = sides.filter((pl.col("exercise_order") == "PENÚLTIMO") & ((pl.col("consolidado") - pl.col("individual")).abs() > COMPARATIVE_TOLERANCE * pl.col("individual").abs()))
     # the comparative of a current window is the same window one year earlier, in the same document (Nexpe: the quarter and the year to date are two windows)
-    year_before = {f"_{side}": pl.col(side).cast(pl.String).str.slice(0, 10).str.to_date().dt.offset_by("-1y") for side in ("start_date", "end_date")}
+    year_before = {f"_{side}": _year_before(pl.col(side).cast(pl.String).str.slice(0, 10).str.to_date()) for side in ("start_date", "end_date")}
     comparative = apart.select("document_id", pl.col("start_date").cast(pl.String).str.slice(0, 10).str.to_date().alias("_start_date"),
                                pl.col("end_date").cast(pl.String).str.slice(0, 10).str.to_date().alias("_end_date"),
                                pl.col("consolidado").alias("comparativo_consolidado"), pl.col("individual").alias("comparativo_individual"))
@@ -175,7 +182,7 @@ def queue(run, staging: Path, changed: list, new_keys: pl.DataFrame, previous_do
 
 
 def load_decisions(path: Union[Path, str] = DECISIONS, rules: Union[Path, str] = RULES) -> pl.DataFrame:
-    """The registry of decisions, checked: every field, a known state and detector, ISO dates (AAAA-MM-DD), one decision per finding, and a rule (estado=regra) whose ``prova``
+    """The registry of decisions, checked: every field (document_id may be empty, for a finding without one), a known state and detector, ISO dates (AAAA-MM-DD), one decision per finding, and a rule (estado=regra) whose ``prova``
     is a rule_id of ``rules``. A missing file is an empty registry. A decision that matches no finding is not an error here: carry lists it in the receipt."""
     path = Path(path)
     schema = dict.fromkeys(DECISION_FIELDS, pl.String)
@@ -184,7 +191,8 @@ def load_decisions(path: Union[Path, str] = DECISIONS, rules: Union[Path, str] =
     entries = json.loads(path.read_text("utf8")).get("decisoes", [])
     problems = []
     for number, entry in enumerate(entries):
-        missing = [f for f in DECISION_FIELDS if entry.get(f) in (None, "") and not (f == "prova" and entry.get("estado") == "pendente")]
+        # document_id may be empty: the decision then matches only a finding without document_id (escala_suspeita with no observation_document), never one that has it
+        missing = [f for f in DECISION_FIELDS if entry.get(f) in (None, "") and f != "document_id" and not (f == "prova" and entry.get("estado") == "pendente")]
         if missing:
             problems.append(f"decisão {number}: faltam {missing}")
         if entry.get("estado") not in STATES:
@@ -194,7 +202,7 @@ def load_decisions(path: Union[Path, str] = DECISIONS, rules: Union[Path, str] =
         for field in ("reference_date", "data"):
             if entry.get(field) not in (None, "") and not _iso_date(entry.get(field)):
                 problems.append(f"decisão {number}: {field} {entry.get(field)!r} não é data AAAA-MM-DD")
-    frame = pl.DataFrame([{f: None if e.get(f) is None else str(e.get(f)) for f in DECISION_FIELDS} for e in entries], schema=schema)
+    frame = pl.DataFrame([{f: None if e.get(f) in (None, "") else str(e.get(f)) for f in DECISION_FIELDS} for e in entries], schema=schema)  # empty is null: the key joins with nulls_equal
     repeated = frame.filter(pl.struct(FINDING).is_duplicated())
     if repeated.height:
         problems.append(f"achado com mais de uma decisão: {repeated.select(FINDING).unique().head(3).rows()}")

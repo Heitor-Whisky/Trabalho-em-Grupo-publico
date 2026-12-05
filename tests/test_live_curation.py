@@ -75,6 +75,20 @@ def test_the_detail_of_a_consolidated_equal_to_individual_finding_reads_the_comp
     assert curation.consolidated_equal_to_individual(accounts(other), NEW).is_empty()
 
 
+def test_the_comparative_of_a_window_that_ends_at_a_month_end_is_the_month_end_one_year_earlier():
+    # a fiscal year that closes in February after a leap year: the comparative ends on 2024-02-29, not 2024-02-28
+    new = pl.DataFrame({"document_id": ["n1"], "company_id": ["A"], "reference_date": ["2025-02-28"]})
+    current, earlier = {"start_date": "2024-03-01", "end_date": "2025-02-28"}, {"start_date": "2023-03-01", "end_date": "2024-02-29", "exercise_order": "PENÚLTIMO"}
+    rows = [current | {"consolidated": True, "analytic_value": 300.0}, current | {"consolidated": False, "analytic_value": 300.0},
+            earlier | {"consolidated": True, "analytic_value": 513.0}, earlier | {"consolidated": False, "analytic_value": 400.0}]
+    rows = [r | {"reference_date": "2025-02-28", "document_type": "DFP"} for r in rows]
+    found = curation.consolidated_equal_to_individual(accounts(rows), new)
+    assert found["detalhe"].to_list() == ["receita do período 300.0 nos dois escopos; comparativo 513.0 consolidado e 400.0 individual"]
+    # the same rule for every date: a day that is not a month end moves one year, and 2024-02-29 goes to 2023-02-28
+    days = pl.Series(["2025-02-28", "2024-02-29", "2025-06-30", "2025-04-01", "2025-03-01"]).str.to_date()
+    assert days.to_frame("d").select(curation._year_before(pl.col("d")))["d"].cast(pl.String).to_list() == ["2024-02-29", "2023-02-28", "2024-06-30", "2024-04-01", "2024-03-01"]
+
+
 def test_the_detail_of_a_zeroed_comparative_and_of_a_cash_flow_break_does_not_depend_on_the_order():
     zero = [window | {"exercise_order": "PENÚLTIMO", "consolidated": scope, "analytic_value": 0.0 if scope else 5.0} for window in (LAST_QUARTER, LAST_YEAR) for scope in (True, False)]
     assert {curation.zeroed_comparatives(shuffled(zero, seed), NEW)["detalhe"].item() for seed in range(12)} == {"janela 2025-01-01 a 2025-06-30: consolidado todo zero, individual não"}
@@ -104,6 +118,24 @@ def test_the_registry_checks_states_duplicates_and_the_rule_a_decision_cites(tmp
         registry(tmp_path, [decision(detector="escala_suspeta")])
     assert all(registry(tmp_path, [decision(detector=d)]).height == 1 for d in curation.DETECTORS)
     assert curation.load_decisions(tmp_path / "nao_existe.json").is_empty()
+
+
+def test_a_finding_without_document_can_be_decided_and_its_decision_matches_only_a_finding_without_document(tmp_path):
+    # escala_suspeita with no observation_document: the queue has document_id null, and the registry takes it empty or null
+    for empty in ("", None):
+        decisions = registry(tmp_path, [decision(empty, detector="escala_suspeita")])
+        assert decisions["document_id"].to_list() == [None]
+        assert curation.carry(frame([finding(None, "escala_suspeita")]), None, decisions, DOCS, "r2", "r1").is_empty()
+    # the empty key is stable: one decision per finding still holds, and it does not decide the finding of the same company, date and detector that has a document
+    with pytest.raises(ValueError, match="mais de uma decisão"):
+        registry(tmp_path, [decision("", detector="escala_suspeita"), decision(None, detector="escala_suspeita", estado="pendente", prova=None)])
+    decisions = registry(tmp_path, [decision("", detector="escala_suspeita")])
+    receipt = {}
+    queue = curation.carry(frame([finding("d1", "escala_suspeita")]), None, decisions, DOCS, "r2", "r1", receipt)
+    assert queue["document_id"].to_list() == ["d1"] and queue["estado"].to_list() == ["pendente"]
+    assert receipt["decisoes_sem_achado"] == [{"company_id": "A", "reference_date": "2026-06-30", "document_id": None, "detector": "escala_suspeita"}]
+    # and a decision with a document does not decide the finding without one
+    assert curation.carry(frame([finding(None, "escala_suspeita")]), None, registry(tmp_path, [decision("d1", detector="escala_suspeita")]), DOCS, "r2", "r1").height == 1
 
 
 def test_the_registry_in_the_project_is_valid():
