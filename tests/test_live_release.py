@@ -275,3 +275,125 @@ def test_the_release_configuration_drops_the_panel_ticker_and_rewrites_its_guide
     v17_guide = json.loads((run.root / "data/exports/v17_20261030/orientacoes.json").read_text(encoding="utf8"))
     ticker = [g for g in release_guide(v17_guide, cfg["guide"], rows=1, new_rows=0, companies=1) if g["assunto"] == "Ticker"]
     assert ticker == [{"assunto": "Ticker", "orientacao": release.TICKER_GUIDE}] and "ticker_at" in release.TICKER_GUIDE and "7.653" not in release.TICKER_GUIDE
+
+
+# release.build end to end, with the engine's heavy steps replaced: the curation key of the previous release, the carry and the receipt
+
+def _parquet(path, frame=None):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    (frame if frame is not None else pl.DataFrame({"x": [1]})).write_parquet(path)
+    return path
+
+
+def _build_fixture(tmp_path, monkeypatch, *, queue=True, decisions=None, hashes=("h1",)):
+    """A previous live release r1 (its queue: a finding on version 1 of B's ITR 2T26 and an escala_suspeita of A) and a finished run r2 in which B filed version 2.
+    Returns the project root."""
+    from marketdata.live import update
+    from marketdata.services import panel_release
+
+    root, engine = tmp_path / "projeto", tmp_path / "motor"
+    monkeypatch.setattr(update, "ENGINE_ROOT", engine)
+    files = {key: f"data/live/r1/{key}.parquet" for key in [*ANCHORS[ANCHOR], "signatures", "gap_cells"]} | {"documents": "data/live/r1/documentos.parquet",
+                                                                                                         "panel": "data/live/r1/painel_fundamentos.parquet"}
+    if queue:
+        files["curation"] = "data/live/r1/curadoria_pendente.parquet"
+    for name in files.values():
+        _parquet(root / name)
+    previous_docs = pl.DataFrame({"document_key": ["B|v1", "A|a1"], "document_id": ["v1", "a1"], "company_id": ["B", "A"], "document_type": ["ITR", "ITR"],
+                                  "reference_date": ["2026-06-30", "2026-03-31"], "filing_date": ["2026-08-10", "2026-05-10"], "filing_version": [1, 1]})
+    _parquet(root / files["documents"], previous_docs)
+    _parquet(root / files["panel"], pl.DataFrame({"company_id": ["A", "B"], "reference_date": ["2026-03-31", "2026-06-30"]}))
+    if queue:
+        old = pl.DataFrame([{"company_id": "B", "reference_date": "2026-06-30", "document_id": "v1", "detector": "consolidado_igual_individual", "detalhe": "x", "estado": "pendente", "desde": "r1"},
+                            {"company_id": "A", "reference_date": "2026-03-31", "document_id": "a1", "detector": "escala_suspeita", "detalhe": "y", "estado": "pendente", "desde": "r1"},
+                            {"company_id": "A", "reference_date": "2026-03-31", "document_id": "a1", "detector": "quebra_fco", "detalhe": "z", "estado": "pendente", "desde": "r1"}],
+                           schema=curation.QUEUE_COLUMNS)
+        _parquet(root / files["curation"], old)
+    (root / "data/live/r1/release.json").write_text(json.dumps({"nome": "r1", "files": files, "corte_reapresentado": "2026-08-31"}), encoding="utf8")
+    (root / "data/live/catalogo_live.json").write_text(json.dumps({"latest": "r1", "releases": {"r1": files}}), encoding="utf8")
+    _parquet(root / release.ingest.REFERENCE)
+    if decisions is not None:
+        (root / curation.DECISIONS).write_text(json.dumps({"decisoes": decisions}), encoding="utf8")
+
+    run = update.Run("r2", root)
+    for needed in ("pit/reintegrado/manifest.json", "restated/reintegrado/manifest.json", "icpc09/regeneracao/regeneration_manifest.json"):
+        (run.work / needed).parent.mkdir(parents=True, exist_ok=True)
+        (run.work / needed).write_text("{}", encoding="utf8")
+    _parquet(run.work / "restated/lacunas/celulas.parquet")
+    _parquet(run.work / "pit/lacunas_final/celulas.parquet")
+    for variant in ("pit", "restated"):
+        _parquet(run.work / variant / "reintegrado/analytical_long.parquet", pl.DataFrame({"company_id": ["A"] * len(hashes), "ttm_policy_sha256": list(hashes)}))
+    _parquet(run.work / "pit/reintegrado/analytical_wide.parquet",
+             pl.DataFrame({"company_id": ["A", "B", "A"], "reference_date": ["2026-03-31", "2026-06-30", "2026-06-30"]}))
+    documents = pl.concat([previous_docs, pl.DataFrame({"document_key": ["B|v2", "A|n1"], "document_id": ["v2", "n1"], "company_id": ["B", "A"], "document_type": ["ITR", "ITR"],
+                                                         "reference_date": ["2026-06-30", "2026-06-30"], "filing_date": ["2026-09-01", "2026-08-12"], "filing_version": [2, 1]})])
+    _parquet(run.work / "documentos.parquet", documents)
+    _parquet(run.work / "contas.parquet", accounts([{"document_id": "n1", "document_key": "A|n1", "statement_type": "BPA", "consolidated": True, "analytic_value": 1.0}]))
+    _parquet(run.work / "selecao.parquet", pl.DataFrame({"company_id": ["A", "B"]}))
+    run.configs.mkdir(parents=True)
+    (run.work / "politica.json").write_text("{}", encoding="utf8")
+    (run.config("run_pit")).write_text(json.dumps({"documents": str(run.work / "documentos.parquet"), "selection": str(run.work / "selecao.parquet"),
+                                                   "comparability_policy": str(run.work / "politica.json"), "stages": [{"name": "current", "accounts": str(run.work / "contas.parquet")}]}), encoding="utf8")
+    (run.config("run_restated")).write_text(json.dumps({"documents": str(run.work / "documentos.parquet"), "snapshot_cutoff": "2026-11-30"}), encoding="utf8")
+    (run.config("lacunas_pit_final")).write_text("{}", encoding="utf8")
+    (run.work / "preparo.json").write_text("{}", encoding="utf8")
+    (tmp_path / "explicacoes.csv").write_text("company_id,reference_date\n", encoding="utf8")
+
+    def deliver(config):
+        staging = Path(config).parent / "release"
+        _parquet(staging / "painel_fundamentos.parquet", pl.DataFrame({"company_id": ["A", "B", "A"], "reference_date": ["2026-03-31", "2026-06-30", "2026-06-30"],
+                                                                       "observation_document": ["a1", "v2", "n1"]}))
+        _parquet(staging / "mudancas_vs_r1.parquet", pl.DataFrame(schema={"coluna": pl.String, "company_id": pl.String, "linhas": pl.Int64, "causa": pl.String}))
+        return {"rows": 3, "companies": 2}
+
+    def audit_gaps(*args, **kwargs):
+        _parquet(run.work / "publicacao/lacunas/celulas.parquet")
+
+    monkeypatch.setattr(update, "_inputs", lambda r: {})
+    monkeypatch.setattr(update, "_controls", lambda r: None)
+    monkeypatch.setattr(incremental, "company_signatures", lambda inputs: pl.DataFrame({"company_id": ["A"], "fonte": ["controles"], "sha256": ["s"]}))
+    monkeypatch.setattr(release, "input_changes", lambda earlier, current: (["A", "B"], []))
+    monkeypatch.setattr(update, "rewrite_gate", lambda *a, **k: {"ok": True, "celulas_conferidas": 0, "reescritas": 0})
+    monkeypatch.setattr(release.subprocess, "run", audit_gaps)
+    monkeypatch.setattr(release, "release_config", lambda *a, **k: {"quality_gate": {"scale_explanations": str(tmp_path / "explicacoes.csv")}, "labels": {"previous": "r1"},
+                                                                     "allowed_changes": {}, "guide": {"orientacao": ""}})
+    monkeypatch.setattr(release, "company_sheet", lambda *a: pl.DataFrame({"company_id": ["A", "B"]}))
+    monkeypatch.setattr(panel_release, "deliver", deliver)
+    monkeypatch.setattr(release, "_slim_lineage", lambda *a: None)
+    monkeypatch.setattr(tables, "column_classes", lambda *a: pl.DataFrame({"coluna": ["x"]}))
+    monkeypatch.setattr(tables, "known_later", lambda *a: (pl.DataFrame({"x": [1]}), pl.DataFrame({"x": [1]}), pl.Series([], dtype=pl.String)))
+    return root
+
+
+def test_build_carries_the_previous_queue_and_writes_the_curation_receipt(tmp_path, monkeypatch):
+    stray = {"company_id": "B", "reference_date": "2026-06-30", "document_id": "v9", "detector": "quebra_fco", "estado": "revisado_sem_mudanca", "data": "2026-12-05",
+             "release": "r1", "motivo": "teste", "prova": "docs/operacao/ATUALIZACAO.md"}
+    root = _build_fixture(tmp_path, monkeypatch, decisions=[stray])
+    receipt = release.build("r2", root=root)
+    staging = Path(receipt["rodada"]) / "publicacao/release"
+    queue = pl.read_parquet(staging / "curadoria_pendente.parquet")
+    # v1's finding ends with version 2 still listed next to it; escala_suspeita is never carried; quebra_fco of a1 passes on; A's new key is this release's
+    assert queue.select("company_id", "document_id", "detector", "desde").rows() == [("A", "a1", "quebra_fco", "r1"), ("A", "n1", "linha_nova", "r2")]
+    assert receipt["curadoria_pendente"] == 2 and receipt["arquivos"]["curation"] == "curadoria_pendente.parquet"
+    carried = receipt["curadoria"]
+    assert (carried["novos"], carried["carregados"], carried["encerrados_por_versao_nova"], carried["painel_inteiro_nao_carregado"], carried["encerrados_por_documento"]) == (1, 1, 1, 1, 0)
+    assert carried["decisoes_sem_achado"] == [{k: stray[k] for k in curation.FINDING}] and carried["por_estado"] == {"pendente": 2}
+    assert receipt["curadoria_decisoes"]["decisoes"] == 1 and len(receipt["curadoria_decisoes"]["sha256"]) == 64
+    assert json.loads((staging / "release.json").read_text("utf8"))["files"]["curation"] == str(staging / "curadoria_pendente.parquet")
+
+
+def test_build_without_a_previous_queue_key_starts_one_and_a_queue_missing_on_disk_stops(tmp_path, monkeypatch):
+    root = _build_fixture(tmp_path / "sem_chave", monkeypatch, queue=False)
+    assert release.previous_release("latest", root)["curadoria"] is None
+    receipt = release.build("r2", root=root)
+    assert receipt["curadoria"]["carregados"] == 0 and receipt["curadoria_decisoes"] is None
+    root = _build_fixture(tmp_path / "ausente", monkeypatch)
+    (root / "data/live/r1/curadoria_pendente.parquet").unlink()  # not synced by OneDrive: the open findings would vanish
+    with pytest.raises(ReleaseError, match="arquivo ausente"):
+        release.build("r2", root=root)
+
+
+def test_build_refuses_a_run_with_two_ttm_policies_in_a_view(tmp_path, monkeypatch):
+    root = _build_fixture(tmp_path, monkeypatch, hashes=("h1", "h2"))
+    with pytest.raises(release.PublishError, match="mais de um ttm_policy_sha256"):
+        release.build("r2", root=root)

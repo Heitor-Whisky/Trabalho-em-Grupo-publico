@@ -164,6 +164,8 @@ def with_ticker(root, *, column=True, config=None):
         export = json.loads((folder / "exportacao_documentada.json").read_text(encoding="utf8"))
         export["sheets"][0]["columns"].append({"field": "ticker"})
         (folder / "exportacao_documentada.json").write_text(json.dumps(export), encoding="utf8")
+        dictionary = pl.read_parquet(folder / "dicionario.parquet")
+        pl.concat([dictionary, pl.DataFrame(dict(variable=["ticker"], definition=["Ticker congelado"]))]).write_parquet(folder / "dicionario.parquet")
     path = root / "release.json"
     path.write_text(json.dumps(json.loads(path.read_text(encoding="utf8")) | (config or {})), encoding="utf8")
     return path
@@ -195,6 +197,7 @@ def test_deliver_with_an_empty_dropped_columns_is_the_delivery_of_today(tmp_path
     panel = tables["painel_fundamentos.parquet"]
     assert panel["ticker"].to_list()[:3] == ["AAA3", "AAA3", None] and panel.filter(pl.col("company_id") == "N")["ticker"].is_null().all()
     assert {"field": "ticker"} in json.loads(texts["exportacao_documentada.json"])["sheets"][0]["columns"]
+    assert tables["dicionario.parquet"]["variable"].to_list() == ["revenue_ttm", "ticker"]  # the dictionary keeps describing the column it keeps
 
 
 def test_deliver_drops_the_previous_ticker_without_an_unexpected_change(tmp_path):
@@ -204,7 +207,8 @@ def test_deliver_drops_the_previous_ticker_without_an_unexpected_change(tmp_path
     panel = pl.read_parquet(out / "painel_fundamentos.parquet")
     assert "ticker" not in panel.columns and sorted(panel.select("company_id", "reference_date").rows()) == RUN_KEYS
     assert manifest["unexpected_changes"] == [] and pl.read_parquet(out / "mudancas_vs_vant.parquet").height == 0
-    assert manifest["dropped_columns"] == {"colunas": ["ticker"], "retiradas_do_anterior": ["ticker"], "ausentes_do_anterior": []}
+    assert manifest["dropped_columns"] == {"colunas": ["ticker"], "retiradas_do_anterior": ["ticker"], "ausentes_do_anterior": [], "retiradas_do_dicionario": ["ticker"]}
+    assert pl.read_parquet(out / "dicionario.parquet")["variable"].to_list() == ["revenue_ttm"]
     painel = next(s for s in json.loads((out / "exportacao_documentada.json").read_text(encoding="utf8"))["sheets"] if s["name"] == "Painel")
     assert painel["columns"] == [{"field": "company_id"}]
     # Apart from the column, the delivery is the one of a previous panel that never had it.
@@ -222,7 +226,7 @@ def test_deliver_drops_the_previous_ticker_without_an_unexpected_change(tmp_path
 def test_deliver_tolerates_a_dropped_column_the_previous_panel_lacks_and_refuses_to_drop_a_key(tmp_path):
     release(tmp_path)
     manifest = pr.deliver(with_ticker(tmp_path, column=False, config={"dropped_columns": ["ticker"]}))
-    assert manifest["dropped_columns"] == {"colunas": ["ticker"], "retiradas_do_anterior": [], "ausentes_do_anterior": ["ticker"]}
+    assert manifest["dropped_columns"] == {"colunas": ["ticker"], "retiradas_do_anterior": [], "ausentes_do_anterior": ["ticker"], "retiradas_do_dicionario": []}
     assert "ticker" not in pl.read_parquet(tmp_path / "saida/painel_fundamentos.parquet").columns
     with pytest.raises(ValueError, match="não pode retirar chave"):
         pr.deliver(with_ticker(tmp_path, column=False, config={"dropped_columns": ["reference_date"]}))

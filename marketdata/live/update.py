@@ -456,14 +456,15 @@ def _ttm_guard(run: Run, earlier: Run) -> None:
 
 
 def single_ttm_policy(run: Run) -> dict:
-    """After an incremental run, each view must carry one ttm_policy_sha256: two mean reused companies kept the earlier one. Reads one column."""
+    """After an incremental run, each view must carry one ttm_policy_sha256: two mean reused companies kept the earlier one. Reads one column.
+    A null counts as a value, as in the analytical export (analytical_export.py): null next to a hash is two contracts."""
     report = {}
     for variant in VARIANTS:
         path = run.work / variant / "reintegrado/analytical_long.parquet"
         if "ttm_policy_sha256" not in pl.read_parquet_schema(path):
             report[variant] = []
             continue
-        report[variant] = pl.scan_parquet(path).select("ttm_policy_sha256").drop_nulls().unique().collect()["ttm_policy_sha256"].sort().to_list()
+        report[variant] = pl.scan_parquet(path).select("ttm_policy_sha256").unique().collect()["ttm_policy_sha256"].sort(nulls_last=True).to_list()
     mixed = {k: v for k, v in report.items() if len(v) > 1}
     if mixed:
         raise RuntimeError(f"mais de um ttm_policy_sha256 na mesma visão {mixed}: não publique; rode inteira, sem --a-partir")

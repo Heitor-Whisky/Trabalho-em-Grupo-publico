@@ -25,7 +25,8 @@ The panel comes from panel_release.deliver, the code that made v17, fed with a c
   run's documents (_slim_lineage), and stops when a number does not have exactly one.
 - suspected scale is not fatal here, unlike in v17: rows nobody reviewed go to the curation queue (marketdata/live/curation.py) instead.
 - the curation queue carries the previous release's open findings and leaves out the ones decided in data/live/curadoria_decisoes.json (curation.carry). The registry is checked before
-  anything is built, and its sha256 goes to release.json. The previous queue is read, never rewritten.
+  anything is built, and its sha256 goes to release.json. The previous queue is read, never rewritten; a previous release that lists one stops the release when the file is missing.
+- a run whose view mixes two ttm_policy_sha256 (an --a-partir that reused companies under another TTM contract) is refused before anything is built (update.single_ttm_policy).
 - the panel's ``ticker`` column leaves the live releases (DROPPED_COLUMNS, deliver's ``dropped_columns``): frozen since v12, null in a third of the rows and different from the
   formation's ticker where it has a value. The symbol of a company at a date comes from the reading (instruments.ticker_at, resolve); the guide's "Ticker" entry says so
   (TICKER_GUIDE). A previous release without the column is fine. The v17 and the preserved deliveries keep it.
@@ -49,7 +50,7 @@ from typing import Optional
 
 import polars as pl
 
-from marketdata.fundamentals.release import ANCHOR, ANCHORS, LIVE_CATALOG, RELEASE_FILE, ReleaseError, open_release, project_root
+from marketdata.fundamentals.release import ANCHOR, ANCHORS, LIVE_CATALOG, RELEASE_FILE, open_release, project_root
 from marketdata.live import incremental, ingest, rules as rule_files, tables, update, versions
 from marketdata.live.symbols import MARKET, read_market
 from marketdata.utils.files import atomic_write_bytes, compute_file_sha256
@@ -98,10 +99,7 @@ def previous_release(name: str, root: Path) -> dict:
                 "assinaturas": incremental.company_signatures(v17_inputs(root)), "corte_reapresentado": cutoff, "linhagem": root / ANCHORS[ANCHOR]["lineage"],
                 "mercado": {key: ANCHORS[ANCHOR][key] for key in MARKET}, "mercado_de": ANCHOR, "curadoria": None}
     receipt = json.loads((release.path("panel").parent / RELEASE_FILE).read_text("utf8"))
-    try:
-        queue = release.path("curation")
-    except ReleaseError:
-        queue = None
+    queue = release.path("curation") if "curation" in release.files else None  # a release before the queue has none; a queue file missing on disk stops (ReleaseError)
     return {"nome": release.name, "entrega": release.path("panel").parent, "lacunas": release.path("gap_cells"), "empresas": release.path("companies"), "documentos": release.path("documents"),
             "assinaturas": pl.read_parquet(release.path("signatures")), "corte_reapresentado": receipt["corte_reapresentado"], "linhagem": release.path("lineage"),
             "mercado": {key: release.files[key] for key in MARKET}, "mercado_de": receipt.get("mercado_de", ANCHOR), "curadoria": queue}
@@ -267,6 +265,10 @@ def build(label: str, after: str = "latest", root: Optional[Path] = None, rules:
     for needed in ("pit/reintegrado/manifest.json", "restated/reintegrado/manifest.json", "icpc09/regeneracao/regeneration_manifest.json", "restated/lacunas/celulas.parquet", "pit/lacunas_final/celulas.parquet"):
         if not (run.work / needed).exists():
             raise PublishError(f"a rodada {label} não terminou: falta {needed}")
+    try:
+        update.single_ttm_policy(run)  # a run resumed with --a-partir may mix two TTM contracts in one view: such a run is not published
+    except RuntimeError as error:
+        raise PublishError(str(error)) from error
     if (root / LIVE / label).exists():
         raise PublishError(f"o release {label} já existe em {LIVE / label}")
     previous = previous_release(after, root)

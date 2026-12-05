@@ -23,8 +23,8 @@ Optional v12 keys, absent by default (the v11.2 release is unchanged without the
   flagged row, and only those, has an explanation.
 Optional keys of the live releases, absent or empty by default (the delivery is then the same as without them):
 - ``dropped_columns``: [column] columns of the previous panel the release no longer carries (e.g. ``ticker``, frozen since v12). They leave the
-  previous panel before the base, the locks and the column check, and the Painel sheet of the documented export; a column the previous panel lacks
-  is tolerated. The manifest lists them (``dropped_columns``), so mudancas_vs_<previous> has no INESPERADA row because of them;
+  previous panel before the base, the locks and the column check, the Painel sheet of the documented export and the dictionary (dicionario); a column
+  the previous panel lacks is tolerated. The manifest lists them (``dropped_columns``), so mudancas_vs_<previous> has no INESPERADA row because of them;
 - ``guide.replace_subjects``: {subject: text} replaces the text of those subjects of the previous guide (a subject it lacks is ignored).
 """
 from __future__ import annotations
@@ -461,6 +461,10 @@ def deliver(config_path) -> dict:
         if repeated or supplement["variable"].is_duplicated().any():
             raise ValueError(f"suplemento do dicionário com variável repetida: {repeated[:5]}")
         dictionary = pl.concat([dictionary, supplement])
+    dictionary_dropped = []
+    if dropped:  # the dictionary describes the delivered columns: a dropped column leaves it too
+        dictionary_dropped = sorted(set(dictionary.filter(pl.col("variable").is_in(dropped))["variable"].to_list()))
+        dictionary = dictionary.filter(~pl.col("variable").is_in(dropped))
     save(out, "dicionario", dictionary)
     guide = release_guide(json.loads((previous_dir / "orientacoes.json").read_text(encoding="utf8")), cfg.get("guide"),
                           new_rows=added.height, rows=panel.height, companies=panel["company_id"].n_unique())
@@ -508,7 +512,8 @@ def deliver(config_path) -> dict:
                                   f"{cur}_unmapped": pit_cells.filter((pl.col("gap_state") == "internal") & (pl.col("primary_cause") == "unmapped")).height},
                 "gate_failures": gate.group_by("failure", "classe").len().sort("failure", "classe").to_dicts() if gate.height else []}
     if dropped:
-        manifest["dropped_columns"] = {"colunas": dropped, "retiradas_do_anterior": removed, "ausentes_do_anterior": [c for c in dropped if c not in removed]}
+        manifest["dropped_columns"] = {"colunas": dropped, "retiradas_do_anterior": removed, "ausentes_do_anterior": [c for c in dropped if c not in removed],
+                                       "retiradas_do_dicionario": dictionary_dropped}
     gate_cfg = cfg.get("quality_gate")
     if gate_cfg is not None:
         from marketdata.validation.research_gate import run as run_gate

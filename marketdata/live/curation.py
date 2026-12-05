@@ -11,10 +11,12 @@ its new keys are pending by definition (linha_nova), and detectors point at the 
 A finding is a question for a person, not a correction: the queue changes no value.
 
 State between releases (carry): the person's decision on each finding goes in data/live/curadoria_decisoes.json (DECISIONS, read by load_decisions), keyed by company, reference
-date, document and detector, never by the detail text. The queue of a release is the new findings plus the previous release's findings nobody decided, under the three rules below;
-each row says its state (estado) and the release where it first appeared (desde). The published queues are never rewritten: a decision counts from the next release on.
+date, document and detector, never by the detail text. The queue of a release is the new findings plus the previous release's findings nobody decided, under the rules below
+(decided by the researcher on 2026-12-05); each row says its state (estado) and the release where it first appeared (desde). The published queues are never rewritten: a decision counts
+from the next release on.
 """
 import json
+from datetime import date
 from pathlib import Path
 from typing import Optional, Union
 
@@ -22,13 +24,18 @@ import polars as pl
 
 from marketdata.analytics.normalized_dimensions import declared_scale_suspects
 
-# The three rules of the carry, the same for every company. Changing the researcher's answer is changing the constant; tests/test_live_curation.py covers both values of each.
+# The rules of the carry, decided by the researcher on 2026-12-05, the same for every company. Changing the answer is changing the constant; tests/test_live_curation.py covers both values.
 # (i) A new key (linha_nova) does not pass to the next release: the base's curadoria_pendente mark already carries it, key by key, against the v17 (base.row_flags).
 LINHA_NOVA_PASSA_ADIANTE = False
-# (ii) A finding ends by itself when its document leaves the release's documents (a new version replaced it, or versoes_fora took it out): the question was about that document.
+# (ii) A finding ends by itself when its document leaves the release's entries: versoes_fora took it out, or a later version of the same statement (company, document type and
+# reference date, higher filing_version) is in the run's documents. The run's document list only grows, so the replaced version is still listed: the later version is what ends it.
+# The question was about that document.
 ENCERRA_QUANDO_DOCUMENTO_SAI = True
 # (iii) escala_suspeita reads the whole panel and comes back in every release: once decided in the registry it leaves the queue. With False it stays, showing the decided state.
 ESCALA_REVISADA_SAI_DA_FILA = True
+# (iv) Detectors that read the whole panel again in every release are not carried: not finding a row again means the condition ended (an explanation in scale_explanations, or the
+# value changed), and a carried copy would come back pending, or twice when the row's document changed. Their current findings are always this release's own.
+DETECTORES_DE_PAINEL_INTEIRO = ("escala_suspeita",)
 
 KEY = ["company_id", "reference_date"]
 COLUMNS = {"company_id": pl.String, "reference_date": pl.String, "document_id": pl.String, "detector": pl.String, "detalhe": pl.String}
@@ -39,6 +46,8 @@ QUEUE_COLUMNS = COLUMNS | {"estado": pl.String, "desde": pl.String}
 DECISIONS = Path("data/live/curadoria_decisoes.json")
 RULES = Path("data/live/regras_curadas.json")
 DECISION_FIELDS = (*FINDING, "estado", "data", "release", "motivo", "prova")
+DETECTORS = ("linha_nova", "escala_declarada_contraditoria", "escala_suspeita", "transicao_de_escala", "comparativo_consolidado_zerado", "consolidado_igual_individual", "quebra_fco")
+DOCUMENT_COLUMNS = ["document_id", "company_id", "document_type", "reference_date", "filing_version"]  # what carry reads of the run's documents
 REVENUE = "3.01"
 COMPARATIVE_TOLERANCE = 0.005  # the B3 tolerance of the same rule: 0.5%
 CASH_FLOW = {"DFC_MD": "direto", "DFC_MI": "indireto"}
@@ -161,13 +170,13 @@ def queue(run, staging: Path, changed: list, new_keys: pl.DataFrame, previous_do
     if outside.height:
         raise ValueError(f"achado de curadoria em companhia sem entrada nova: {outside.head(3).rows()}")
     previous = pl.read_parquet(previous_queue) if previous_queue is not None and Path(previous_queue).exists() else None
-    run_documents = pl.read_parquet(pit["documents"], columns=["document_id"])["document_id"].cast(pl.String)
+    run_documents = pl.read_parquet(pit["documents"], columns=DOCUMENT_COLUMNS)
     return carry(found, previous, decisions, run_documents, label or "", previous_name or "", receipt)
 
 
 def load_decisions(path: Union[Path, str] = DECISIONS, rules: Union[Path, str] = RULES) -> pl.DataFrame:
-    """The registry of decisions, checked: every field, a known state, one decision per finding, and a rule (estado=regra) whose ``prova`` is a rule_id of ``rules``.
-    A missing file is an empty registry."""
+    """The registry of decisions, checked: every field, a known state and detector, ISO dates (AAAA-MM-DD), one decision per finding, and a rule (estado=regra) whose ``prova``
+    is a rule_id of ``rules``. A missing file is an empty registry. A decision that matches no finding is not an error here: carry lists it in the receipt."""
     path = Path(path)
     schema = dict.fromkeys(DECISION_FIELDS, pl.String)
     if not path.exists():
@@ -180,6 +189,11 @@ def load_decisions(path: Union[Path, str] = DECISIONS, rules: Union[Path, str] =
             problems.append(f"decisão {number}: faltam {missing}")
         if entry.get("estado") not in STATES:
             problems.append(f"decisão {number}: estado {entry.get('estado')!r} fora de {list(STATES)}")
+        if entry.get("detector") not in (None, "") and entry.get("detector") not in DETECTORS:
+            problems.append(f"decisão {number}: detector {entry.get('detector')!r} fora de {list(DETECTORS)}")
+        for field in ("reference_date", "data"):
+            if entry.get(field) not in (None, "") and not _iso_date(entry.get(field)):
+                problems.append(f"decisão {number}: {field} {entry.get(field)!r} não é data AAAA-MM-DD")
     frame = pl.DataFrame([{f: None if e.get(f) is None else str(e.get(f)) for f in DECISION_FIELDS} for e in entries], schema=schema)
     repeated = frame.filter(pl.struct(FINDING).is_duplicated())
     if repeated.height:
@@ -195,30 +209,59 @@ def load_decisions(path: Union[Path, str] = DECISIONS, rules: Union[Path, str] =
     return frame
 
 
-def carry(found: pl.DataFrame, previous: Optional[pl.DataFrame], decisions: Optional[pl.DataFrame], run_documents: pl.Series, label: str, previous_name: str,
+def _iso_date(value) -> bool:
+    text = str(value)
+    if len(text) != 10:
+        return False
+    try:
+        return date.fromisoformat(text).isoformat() == text
+    except ValueError:
+        return False
+
+
+def replaced_documents(documents: pl.DataFrame) -> pl.DataFrame:
+    """The documents of ``documents`` (DOCUMENT_COLUMNS) that have a later version of the same statement in the same list: same company, document type and reference date,
+    higher filing_version."""
+    statement = ["company_id", "document_type", "reference_date"]
+    docs = documents.select(pl.col("document_id").cast(pl.String), *(pl.col(c).cast(pl.String) for c in ("company_id", "document_type")),
+                            pl.col("reference_date").cast(pl.String).str.slice(0, 10), pl.col("filing_version").cast(pl.Int64))
+    return docs.filter(pl.col("filing_version") < pl.col("filing_version").max().over(statement)).select("document_id").unique()
+
+
+def carry(found: pl.DataFrame, previous: Optional[pl.DataFrame], decisions: Optional[pl.DataFrame], run_documents: pl.DataFrame, label: str, previous_name: str,
           receipt: Optional[dict] = None) -> pl.DataFrame:
     """The queue: ``found`` (this release's findings) and the findings of the previous queue that are still open, with estado and desde.
     - a finding decided in the registry (revisado_sem_mudanca or regra) leaves the queue; escala_suspeita follows ESCALA_REVISADA_SAI_DA_FILA;
-    - a previous finding not found again passes on unless it is linha_nova (LINHA_NOVA_PASSA_ADIANTE) or its document left the run (ENCERRA_QUANDO_DOCUMENTO_SAI);
+    - a previous finding not found again passes on unless it is linha_nova (LINHA_NOVA_PASSA_ADIANTE), its detector reads the whole panel (DETECTORES_DE_PAINEL_INTEIRO),
+      or its document left the release's entries (ENCERRA_QUANDO_DOCUMENTO_SAI): it is not in ``run_documents`` (DOCUMENT_COLUMNS of the run's documents), or a later version
+      of the same statement is;
     - desde is the release where the finding first appeared: the previous queue's, else the previous release for a queue written before this column, else ``label``.
-    ``receipt``, when given, gets the counts of each path."""
+    ``receipt``, when given, gets the counts of each path and the decisions of the registry that match no finding of this release or of the previous queue."""
     decisions = decisions if decisions is not None else pl.DataFrame(schema=dict.fromkeys(DECISION_FIELDS, pl.String))
     found = found.select(list(COLUMNS)).cast(COLUMNS)
     rows = found.with_columns(pl.lit(None, pl.String).alias("desde"))
-    tally = {"novos": found.height, "carregados": 0, "linha_nova_nao_carregada": 0, "encerrados_por_documento": 0}
+    tally = {"novos": found.height, "carregados": 0, "linha_nova_nao_carregada": 0, "painel_inteiro_nao_carregado": 0, "encerrados_por_documento": 0, "encerrados_por_versao_nova": 0}
+    seen = found.select(FINDING)
     if previous is not None and previous.height:
         previous = previous.with_columns(pl.lit(None, pl.String).alias(c) for c in ("estado", "desde") if c not in previous.columns)
         previous = previous.select(*COLUMNS, pl.coalesce(pl.col("desde").cast(pl.String), pl.lit(previous_name)).alias("desde")).cast(COLUMNS)
+        seen = pl.concat([seen, previous.select(FINDING)])
         first_seen = previous.select(*FINDING, "desde").sort("desde").unique(FINDING, keep="first")
         rows = rows.drop("desde").join(first_seen, on=FINDING, how="left", nulls_equal=True)
         kept = previous.join(found, on=FINDING, how="anti", nulls_equal=True).unique(FINDING, keep="first", maintain_order=True)
         if not LINHA_NOVA_PASSA_ADIANTE:
             tally["linha_nova_nao_carregada"] = kept.filter(pl.col("detector") == "linha_nova").height
             kept = kept.filter(pl.col("detector") != "linha_nova")
+        whole = pl.col("detector").is_in(list(DETECTORES_DE_PAINEL_INTEIRO))
+        tally["painel_inteiro_nao_carregado"] = kept.filter(whole).height
+        kept = kept.filter(~whole)
         if ENCERRA_QUANDO_DOCUMENTO_SAI:
-            present = pl.col("document_id").is_null() | pl.col("document_id").is_in(run_documents.cast(pl.String).to_list())
+            present = pl.col("document_id").is_null() | pl.col("document_id").is_in(run_documents["document_id"].cast(pl.String).to_list())
             tally["encerrados_por_documento"] = kept.filter(~present).height
             kept = kept.filter(present)
+            later = pl.col("document_id").is_in(replaced_documents(run_documents)["document_id"].to_list()).fill_null(False)
+            tally["encerrados_por_versao_nova"] = kept.filter(later).height
+            kept = kept.filter(~later)
         tally["carregados"] = kept.height
         rows = pl.concat([rows, kept.select(rows.columns)])
     rows = rows.with_columns(pl.coalesce("desde", pl.lit(label)).alias("desde"))
@@ -228,6 +271,8 @@ def carry(found: pl.DataFrame, previous: Optional[pl.DataFrame], decisions: Opti
     tally["fora_por_decisao"] = rows.filter(leaves).height
     rows = rows.filter(~leaves).with_columns(pl.coalesce("_decisao", pl.lit("pendente")).alias("estado")).drop("_decisao")
     rows = rows.select(list(QUEUE_COLUMNS)).cast(QUEUE_COLUMNS).sort("company_id", "reference_date", "detector", "document_id", "detalhe", nulls_last=True)
+    unmatched = decisions.select(FINDING).join(seen, on=FINDING, how="anti", nulls_equal=True).unique().sort(FINDING, nulls_last=True)
+    tally["decisoes_sem_achado"] = unmatched.to_dicts()
     if receipt is not None:
         receipt |= tally | {"por_estado": dict(sorted(rows["estado"].value_counts().iter_rows()))}
     return rows

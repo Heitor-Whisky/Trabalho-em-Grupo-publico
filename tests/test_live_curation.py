@@ -1,6 +1,6 @@
 """Curation queue between releases: a stable detail, the registry of decisions and the carry of open findings (marketdata/live/curation.py).
 
-Each of the three rules is a constant of curation.py; every test of a rule runs it with both values, so changing the researcher's answer changes only the constant."""
+Each of the four rules is a constant of curation.py; every test of a rule runs it with both values, so changing the researcher's answer changes only the constant."""
 import json
 from pathlib import Path
 
@@ -33,7 +33,12 @@ def registry(tmp_path, entries, rules=("R1",)):
     return curation.load_decisions(tmp_path / "decisoes.json", tmp_path / "regras.json")
 
 
-DOCS = pl.Series(["d1", "d2"])
+def documents(rows):
+    """Run documents (curation.DOCUMENT_COLUMNS): (document_id, company_id, reference_date, filing_version), all ITR."""
+    return pl.DataFrame([dict(zip(("document_id", "company_id", "reference_date", "filing_version"), r)) | {"document_type": "ITR"} for r in rows]).select(curation.DOCUMENT_COLUMNS)
+
+
+DOCS = documents([("d1", "A", "2026-06-30", 1), ("d2", "A", "2026-03-31", 1)])
 
 
 # 1. the detail is the same whatever the order of the rows
@@ -90,6 +95,14 @@ def test_the_registry_checks_states_duplicates_and_the_rule_a_decision_cites(tmp
         registry(tmp_path, [decision(estado="resolvido")])
     with pytest.raises(ValueError, match="faltam"):
         registry(tmp_path, [decision(prova=None)])
+    # a key that would match nothing: a date not in AAAA-MM-DD, a detector that does not exist
+    with pytest.raises(ValueError, match="reference_date '30/06/2026' não é data"):
+        registry(tmp_path, [decision(date="30/06/2026")])
+    with pytest.raises(ValueError, match="reference_date '2026-02-30' não é data"):
+        registry(tmp_path, [decision(date="2026-02-30")])
+    with pytest.raises(ValueError, match="detector 'escala_suspeta'"):
+        registry(tmp_path, [decision(detector="escala_suspeta")])
+    assert all(registry(tmp_path, [decision(detector=d)]).height == 1 for d in curation.DETECTORS)
     assert curation.load_decisions(tmp_path / "nao_existe.json").is_empty()
 
 
@@ -127,14 +140,48 @@ def test_the_detail_is_not_part_of_the_key_of_a_decision(tmp_path):
     assert curation.carry(frame([finding("d1", detail="outro texto")]), None, decisions, DOCS, "r2", "r1").is_empty()
 
 
+def test_a_decision_that_matches_no_finding_is_listed_in_the_receipt(tmp_path):
+    decisions = registry(tmp_path, [decision("d1"), decision("d9", detector="quebra_fco")])
+    receipt = {}
+    curation.carry(frame([]), frame([finding("d1")]), decisions, DOCS, "r2", "r1", receipt)
+    assert receipt["decisoes_sem_achado"] == [{"company_id": "A", "reference_date": "2026-06-30", "document_id": "d9", "detector": "quebra_fco"}]
+    receipt = {}
+    curation.carry(frame([]), None, None, DOCS, "r2", "r1", receipt)
+    assert receipt["decisoes_sem_achado"] == []
+
+
 @pytest.mark.parametrize("ends", [True, False])
 def test_a_finding_ends_when_its_document_leaves_the_release_only_under_the_rule(monkeypatch, ends):
     monkeypatch.setattr(curation, "ENCERRA_QUANDO_DOCUMENTO_SAI", ends)
-    previous = frame([finding("d1"), finding("v1")])  # v1: the first version, replaced by a new one (another document) or left out by versoes_fora
+    previous = frame([finding("d1"), finding("v1")])  # v1: left out by versoes_fora, so it is no longer among the run's documents
     receipt = {}
     queue = curation.carry(frame([]), previous, None, DOCS, "r2", "r1", receipt)
     assert queue["document_id"].to_list() == (["d1"] if ends else ["d1", "v1"])
-    assert receipt["encerrados_por_documento"] == (1 if ends else 0)
+    assert receipt["encerrados_por_documento"] == (1 if ends else 0) and receipt["encerrados_por_versao_nova"] == 0
+
+
+@pytest.mark.parametrize("ends", [True, False])
+def test_a_later_version_of_the_same_statement_ends_the_finding_of_the_earlier_one_only_under_the_rule(monkeypatch, ends):
+    monkeypatch.setattr(curation, "ENCERRA_QUANDO_DOCUMENTO_SAI", ends)
+    # the run's document list only grows: v1 stays listed next to v2; another statement of the same company (d2) and another company's version 1 (b1) are not replaced
+    docs = documents([("v1", "A", "2026-06-30", 1), ("v2", "A", "2026-06-30", 2), ("d2", "A", "2026-03-31", 1), ("b1", "B", "2026-06-30", 1)])
+    previous = frame([finding("v1", "consolidado_igual_individual"), finding("d2", date="2026-03-31"), finding("b1", company="B")])
+    receipt = {}
+    queue = curation.carry(frame([]), previous, None, docs, "r2", "r1", receipt)
+    assert queue["document_id"].to_list() == (["d2", "b1"] if ends else ["d2", "v1", "b1"])
+    assert receipt["encerrados_por_versao_nova"] == (1 if ends else 0) and receipt["encerrados_por_documento"] == 0
+    assert curation.replaced_documents(docs)["document_id"].to_list() == ["v1"]
+
+
+def test_a_whole_panel_finding_not_found_again_is_not_carried():
+    # Revee: the 4 rows get an explanation in scale_explanations, so escala_suspeita no longer finds them; a row whose document changed is found under the new one only
+    previous = frame([finding("d1", "escala_suspeita"), finding("d2", "escala_suspeita", date="2026-03-31")]).with_columns(pl.lit("r0").alias("desde"))
+    receipt = {}
+    queue = curation.carry(frame([finding("d3", "escala_suspeita", date="2026-03-31")]), previous, None, DOCS, "r2", "r1", receipt)
+    assert queue.select("document_id", "estado").rows() == [("d3", "pendente")]
+    assert receipt["painel_inteiro_nao_carregado"] == 2 and receipt["carregados"] == 0
+    # found again, it keeps the release where it first appeared
+    assert curation.carry(frame([finding("d1", "escala_suspeita")]), previous, None, DOCS, "r2", "r1")["desde"].to_list() == ["r0"]
 
 
 @pytest.mark.parametrize("passes", [False, True])
@@ -162,7 +209,8 @@ def test_the_queue_carries_a_finding_of_a_company_without_new_input_and_never_re
             return tmp_path / "run_pit.json"
 
     documents = pl.DataFrame({"document_key": ["B|d1", "A|n1"], "document_id": ["d1", "n1"], "company_id": ["B", "A"], "document_type": ["ITR", "ITR"],
-                              "reference_date": ["2026-06-30", "2026-09-30"], "filing_date": ["2026-08-10", "2026-11-10"]})
+                              "reference_date": ["2026-06-30", "2026-09-30"], "filing_date": ["2026-08-10", "2026-11-10"],
+                              "filing_version": [1, 1]})
     documents.write_parquet(tmp_path / "documentos.parquet")
     documents.filter(pl.col("company_id") == "B").write_parquet(tmp_path / "documentos_anteriores.parquet")
     accounts([{"document_id": "n1", "reference_date": "2026-09-30", "statement_type": "BPA", "consolidated": True, "analytic_value": 1.0}]).write_parquet(tmp_path / "contas.parquet")
@@ -180,3 +228,34 @@ def test_the_queue_carries_a_finding_of_a_company_without_new_input_and_never_re
                            previous_queue=tmp_path / "fila_anterior.parquet", decisions=None, label="r2", previous_name="r1")
     assert queue.select("company_id", "detector", "estado", "desde").rows() == [("A", "linha_nova", "pendente", "r2"), ("B", "comparativo_consolidado_zerado", "pendente", "r1")]
     assert compute_file_sha256(tmp_path / "fila_anterior.parquet") == before
+
+
+@pytest.mark.parametrize("ends", [True, False])
+def test_the_queue_ends_the_finding_of_a_version_the_company_replaced_while_the_old_version_stays_listed(tmp_path, monkeypatch, ends):
+    """Smart Fit ITR 2T26: version 1 got consolidado_igual_individual; the company filed version 2. The run's document list keeps v1 (it only grows), and v2 is the new entry."""
+    monkeypatch.setattr(curation, "ENCERRA_QUANDO_DOCUMENTO_SAI", ends)
+
+    class Run:
+        def config(self, name):
+            return tmp_path / "run_pit.json"
+
+    listed = pl.DataFrame({"document_key": ["B|v1", "B|o1", "B|v2"], "document_id": ["v1", "o1", "v2"], "company_id": ["B"] * 3, "document_type": ["ITR"] * 3,
+                           "reference_date": ["2026-06-30", "2026-03-31", "2026-06-30"], "filing_date": ["2026-08-10", "2026-05-10", "2026-09-01"], "filing_version": [1, 1, 2]})
+    listed.write_parquet(tmp_path / "documentos.parquet")
+    listed.head(2).write_parquet(tmp_path / "documentos_anteriores.parquet")
+    accounts([{"company_id": "B", "document_id": "v2", "document_key": "B|v2", "statement_type": "BPA", "consolidated": True, "analytic_value": 1.0}]).write_parquet(tmp_path / "contas.parquet")
+    (tmp_path / "politica.json").write_text("{}", encoding="utf8")
+    (tmp_path / "run_pit.json").write_text(json.dumps({"documents": str(tmp_path / "documentos.parquet"), "comparability_policy": str(tmp_path / "politica.json"),
+                                                       "stages": [{"name": "current", "accounts": str(tmp_path / "contas.parquet")}]}), encoding="utf8")
+    staging = tmp_path / "release"
+    staging.mkdir()
+    pl.DataFrame({"company_id": ["B", "B"], "reference_date": ["2026-03-31", "2026-06-30"], "observation_document": ["o1", "v2"]}).write_parquet(staging / "painel_fundamentos.parquet")
+    (tmp_path / "explicacoes.csv").write_text("company_id,reference_date\n", encoding="utf8")
+    previous = frame([finding("v1", "consolidado_igual_individual", company="B"), finding("o1", "quebra_fco", company="B", date="2026-03-31")],
+                     {"estado": pl.String, "desde": pl.String}).with_columns(pl.lit("pendente").alias("estado"), pl.lit("r1").alias("desde"))
+    previous.write_parquet(tmp_path / "fila_anterior.parquet")
+    receipt = {}
+    queue = curation.queue(Run(), staging, ["B"], pl.DataFrame(schema={"company_id": pl.String, "reference_date": pl.String}), tmp_path / "documentos_anteriores.parquet",
+                           tmp_path / "explicacoes.csv", previous_queue=tmp_path / "fila_anterior.parquet", decisions=None, label="r2", previous_name="r1", receipt=receipt)
+    assert queue.select("document_id", "detector").rows() == ([("o1", "quebra_fco")] if ends else [("o1", "quebra_fco"), ("v1", "consolidado_igual_individual")])
+    assert receipt["encerrados_por_versao_nova"] == (1 if ends else 0) and receipt["encerrados_por_documento"] == 0

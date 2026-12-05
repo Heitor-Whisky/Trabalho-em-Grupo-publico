@@ -211,11 +211,15 @@ def test_the_incremental_refuses_contracts_that_change_the_ttm_policy_hash(tmp_p
 def test_a_view_with_two_ttm_policy_hashes_is_refused_after_the_run(tmp_path, monkeypatch):
     monkeypatch.setattr(update, "ENGINE_ROOT", tmp_path)
     run = update.Run("b", tmp_path)
-    for variant, hashes in (("pit", ["h1", "h1", None]), ("restated", ["h2", "h2"])):
+    for variant, hashes in (("pit", ["h1", "h1"]), ("restated", ["h2", "h2"])):
         (run.work / variant / "reintegrado").mkdir(parents=True)
         pl.DataFrame({"company_id": ["A"] * len(hashes), "ttm_policy_sha256": hashes}).write_parquet(run.work / variant / "reintegrado/analytical_long.parquet")
     assert update.single_ttm_policy(run) == {"pit": ["h1"], "restated": ["h2"]}
     pl.DataFrame({"company_id": ["A", "B"], "ttm_policy_sha256": ["h2", "h3"]}).write_parquet(run.work / "restated/reintegrado/analytical_long.parquet")
+    with pytest.raises(RuntimeError, match="mais de um ttm_policy_sha256"):
+        update.single_ttm_policy(run)
+    # a null next to a hash is two contracts, as in the analytical export
+    pl.DataFrame({"company_id": ["A", "B"], "ttm_policy_sha256": ["h2", None]}).write_parquet(run.work / "restated/reintegrado/analytical_long.parquet")
     with pytest.raises(RuntimeError, match="mais de um ttm_policy_sha256"):
         update.single_ttm_policy(run)
 
