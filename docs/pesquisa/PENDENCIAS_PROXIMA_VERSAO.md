@@ -8,6 +8,20 @@ Lista do que ficou depois da v17, a entrega vigente ([LEIA_ME](../../ENTREGA_FIN
 [revisão geral](../../data/audits/revisao_geral_v16_2_20261030/LEIA_ME.md) e a auditoria independente da v16.2, e depois congela a
 base. O plano está em [PLANO_V17.md](PLANO_V17.md).
 
+## 0o. Levar ao pacote o que ainda vive em scripts (decisão de 05/12/2026)
+
+O pesquisador decidiu, em 05/12/2026, levar tudo ao pacote `marketdata` em um momento oportuno, sem executar agora. Hoje estão fora do pacote:
+
+- **Capitalização única** (`data/research/ff3_capitalizacao_unica_20261203/corrigir.py`, cadeia em `data/audits/base_capunica_20261204/`). Ela gera uma tabela de correções uma vez, e a base viva lê essa tabela pela configuração. Um mês novo não passa sozinho pelas regras:
+  - erro provado por documento (parte A);
+  - posição do FRE entregue até a data, com a tesouraria T2 e o filtro de aumento (parte B);
+  - escala de preço que contradiz o capital (parte C).
+
+  Destino provável: `marketdata/live`, aplicado a cada safra, com as constantes decididas (ESCOPO, K_AUMENTO, AUMENTO_OUTRA_POSICAO, JANELA_EX_DIAS, FATOR_SALTO, LIMITE_C).
+- **EBITDA divulgado** (calibração da 6a, `data/audits/ebitda_divulgado_calibracao_20261129/`). Ainda é pesquisa. Entra no pacote como variável quando a calibração fechar.
+
+Momento sugerido: antes da próxima safra de documentos, porque é quando meses novos passam a precisar dessas regras.
+
 ## 0n. Motor vivo: curadoria e ordem do preparo (05/12/2026)
 
 - **Estado da curadoria.** A fila passa de um release ao seguinte (`curation.carry`), pelas regras decididas pelo pesquisador em 05/12/2026: `linha_nova` não passa adiante; o achado se encerra quando o documento sai das entradas do release, por versão nova do mesmo demonstrativo ou por `versoes_fora`; `escala_suspeita` revisada sai da fila, e esse detector, que relê o painel inteiro, não é carregado; a `v10d_ticker` sai junto com a coluna `ticker`. A publicação para com fila anterior registrada e ausente em disco, e com dois `ttm_policy_sha256` numa visão.
