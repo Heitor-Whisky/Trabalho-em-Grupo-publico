@@ -1,0 +1,220 @@
+[
+ {
+  "company_id": "BR_CVM_011207",
+  "sequencia": "26129",
+  "arquivo": "011207/26129.zip",
+  "bytes": 3048686,
+  "sha256": "bf98a845f35c3306860361840735a2744486ffa892fefd3fa0e869f16433e531",
+  "url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=26129",
+  "membros": [
+   "011207201209300301.itr",
+   "011207201301010101.fca",
+   "26129_011207_04122026232456.pdf",
+   "FormularioCadastral.xml",
+   "FormularioDemonstracaoFinanceiraITR.xml"
+  ],
+  "consultado_em": "2026-12-05T02:24:50+00:00"
+ },
+ {
+  "company_id": "BR_CVM_011207",
+  "sequencia": "36116",
+  "arquivo": "011207/36116.zip",
+  "bytes": 2942693,
+  "sha256": "42a551976cf2512626ac7cb684a44912162bfdb14b9ad351cd28eb6ff2d1397c",
+  "url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=36116",
+  "membros": [
+   "011207201212310401.dfp",
+   "011207201401010101.fca",
+   "36116_011207_04122026232519.pdf",
+   "FormularioCadastral.xml",
+   "FormularioDemonstracaoFinanceiraDFP.xml"
+  ],
+  "consultado_em": "2026-12-05T02:25:12+00:00"
+ },
+ {
+  "company_id": "BR_CVM_011207",
+  "sequencia": "36134",
+  "arquivo": "011207/36134.zip",
+  "bytes": 2941836,
+  "sha256": "029bdbdeca029dadaeda9817f72bc84b323b4b975d83c1cbb5a36e6847e50861",
+  "url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=36134",
+  "membros": [
+   "011207201212310402.dfp",
+   "011207201401010101.fca",
+   "36134_011207_04122026232530.pdf",
+   "FormularioCadastral.xml",
+   "FormularioDemonstracaoFinanceiraDFP.xml"
+  ],
+  "consultado_em": "2026-12-05T02:25:23+00:00"
+ },
+ {
+  "company_id": "BR_CVM_011207",
+  "sequencia": "36117",
+  "arquivo": "011207/36117.zip",
+  "bytes": 2618434,
+  "sha256": "12205d0453c5c520d529fbe1cf12367ae944900a14adbe075edeb87a01e08ad5",
+  "url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=36117",
+  "membros": [
+   "011207201303310301.itr",
+   "011207201401010101.fca",
+   "36117_011207_04122026232540.pdf",
+   "FormularioCadastral.xml",
+   "FormularioDemonstracaoFinanceiraITR.xml"
+  ],
+  "consultado_em": "2026-12-05T02:25:33+00:00"
+ },
+ {
+  "company_id": "BR_CVM_011207",
+  "sequencia": "36118",
+  "arquivo": "011207/36118.zip",
+  "bytes": 2617265,
+  "sha256": "3388af85a6f7333c26ee2c2a22dba40e02e42b235ea06e690aca432bb29b9721",
+  "url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=36118",
+  "membros": [
+   "011207201306300301.itr",
+   "011207201401010101.fca",
+   "36118_011207_04122026232601.pdf",
+   "FormularioCadastral.xml",
+   "FormularioDemonstracaoFinanceiraITR.xml"
+  ],
+  "consultado_em": "2026-12-05T02:25:55+00:00"
+ },
+ {
+  "company_id": "BR_CVM_011207",
+  "sequencia": "36120",
+  "arquivo": "011207/36120.zip",
+  "bytes": 4161166,
+  "sha256": "1fb2cf5dbc9f162680f7ac1f94115fbceb411214932f2b71408cc89fcae6cf6e",
+  "url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=36120",
+  "membros": [
+   "011207201309300301.itr",
+   "011207201401010101.fca",
+   "36120_011207_04122026232626.pdf",
+   "FormularioCadastral.xml",
+   "FormularioDemonstracaoFinanceiraITR.xml"
+  ],
+  "consultado_em": "2026-12-05T02:26:20+00:00"
+ },
+ {
+  "company_id": "BR_CVM_022012",
+  "sequencia": "76804",
+  "arquivo": "022012/76804.zip",
+  "bytes": 4623804,
+  "sha256": "e2de22f809d87be1c9f877603318f1d0d1349dede061459b0b6083f5d0fea16c",
+  "url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=76804",
+  "membros": [
+   "022012201806300301.itr",
+   "76804_022012_04122026232636.pdf",
+   "FormularioCadastral.xml",
+   "FormularioDemonstracaoFinanceiraITR.xml"
+  ],
+  "consultado_em": "2026-12-05T02:26:30+00:00"
+ },
+ {
+  "company_id": "BR_CVM_022012",
+  "sequencia": "78751",
+  "arquivo": "022012/78751.zip",
+  "bytes": 4754705,
+  "sha256": "1244d8c886623ae3cb12ccbecd5d4aac0c805d02f72d24b3e2e1b862e57236f6",
+  "url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=78751",
+  "membros": [
+   "022012201809300301.itr",
+   "78751_022012_04122026232658.pdf",
+   "FormularioCadastral.xml",
+   "FormularioDemonstracaoFinanceiraITR.xml"
+  ],
+  "consultado_em": "2026-12-05T02:26:51+00:00"
+ },
+ {
+  "company_id": "BR_CVM_022012",
+  "sequencia": "81207",
+  "arquivo": "022012/81207.zip",
+  "bytes": 5225671,
+  "sha256": "1b262ec8ff184fdc812b893f3380432fc23de02cb7a8575091b130c045ca8254",
+  "url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=81207",
+  "membros": [
+   "022012201812310401.dfp",
+   "81207_022012_04122026232719.pdf",
+   "FormularioCadastral.xml",
+   "FormularioDemonstracaoFinanceiraDFP.xml"
+  ],
+  "consultado_em": "2026-12-05T02:27:12+00:00"
+ },
+ {
+  "company_id": "BR_CVM_022012",
+  "sequencia": "83063",
+  "arquivo": "022012/83063.zip",
+  "bytes": 4533512,
+  "sha256": "7c0e90a07ef3ac230c93570feab8d107d96e277fa7b53009e2fa4a5e7888c703",
+  "url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=83063",
+  "membros": [
+   "022012201903310301.itr",
+   "83063_022012_04122026232730.pdf",
+   "FormularioCadastral.xml",
+   "FormularioDemonstracaoFinanceiraITR.xml"
+  ],
+  "consultado_em": "2026-12-05T02:27:24+00:00"
+ },
+ {
+  "company_id": "BR_CVM_022012",
+  "sequencia": "86471",
+  "arquivo": "022012/86471.zip",
+  "bytes": 7495508,
+  "sha256": "f43d7562e2961df73d52b4648a3f47edf706bb1a96eb136a20aad2a8d71e4807",
+  "url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=86471",
+  "membros": [
+   "022012201906300301.itr",
+   "86471_022012_04122026232746.pdf",
+   "FormularioCadastral.xml",
+   "FormularioDemonstracaoFinanceiraITR.xml"
+  ],
+  "consultado_em": "2026-12-05T02:27:40+00:00"
+ },
+ {
+  "company_id": "BR_CVM_022012",
+  "sequencia": "86506",
+  "arquivo": "022012/86506.zip",
+  "bytes": 7439088,
+  "sha256": "befb79726e88375a66accbd5d0a3ad0a63b90c524d35aceb01e0a023dac92459",
+  "url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=86506",
+  "membros": [
+   "022012201906300302.itr",
+   "86506_022012_04122026232802.pdf",
+   "FormularioCadastral.xml",
+   "FormularioDemonstracaoFinanceiraITR.xml"
+  ],
+  "consultado_em": "2026-12-05T02:27:57+00:00"
+ },
+ {
+  "company_id": "BR_CVM_022012",
+  "sequencia": "30241",
+  "arquivo": "022012/30241.zip",
+  "bytes": 4495733,
+  "sha256": "e7debcde8926e995f2884f6caff9433f3658e784719a846ef06df02c3871ba51",
+  "url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=30241",
+  "membros": [
+   "022012201301010102.fca",
+   "022012201306300301.itr",
+   "30241_022012_04122026232820.pdf",
+   "FormularioCadastral.xml",
+   "FormularioDemonstracaoFinanceiraITR.xml"
+  ],
+  "consultado_em": "2026-12-05T02:28:14+00:00"
+ },
+ {
+  "company_id": "BR_CVM_022012",
+  "sequencia": "32380",
+  "arquivo": "022012/32380.zip",
+  "bytes": 4560244,
+  "sha256": "08fc33b2f11e2bfae684e5a7e66ac9fa7a7f4ac4db56f54ce6315448a20c8cd0",
+  "url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=32380",
+  "membros": [
+   "022012201301010102.fca",
+   "022012201309300301.itr",
+   "32380_022012_04122026232832.pdf",
+   "FormularioCadastral.xml",
+   "FormularioDemonstracaoFinanceiraITR.xml"
+  ],
+  "consultado_em": "2026-12-05T02:28:25+00:00"
+ }
+]
