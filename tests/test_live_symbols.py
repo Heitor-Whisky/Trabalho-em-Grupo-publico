@@ -38,6 +38,14 @@ def test_the_reading_symbols_are_the_instruments_chains_windows_companies_labels
     assert reading_symbols(instruments, windows, companies, panel) == ["CADA3", "CADA4", "JANE3", "MEDI3", "MEIO3", "NOVO3", "OUTR4", "ROTU3", "SERI4", "VELH3"]
 
 
+def test_the_reading_symbols_of_a_panel_without_the_ticker_column_leave_out_only_its_labels():
+    instruments = pl.DataFrame({"ticker": ["NOVO3", "OUTR4"], "predecessor_ticker": ["VELH3>MEIO3", None]})
+    windows = pl.DataFrame({"ticker": ["JANE3"]})
+    companies = pl.DataFrame({"ticker": ["CADA3, CADA4", None]})
+    panel = pl.DataFrame({"provider_symbol": ["MEDI3.SA", "SERI4.B3"]})
+    assert reading_symbols(instruments, windows, companies, panel) == ["CADA3", "CADA4", "JANE3", "MEDI3", "MEIO3", "NOVO3", "OUTR4", "SERI4", "VELH3"]
+
+
 def _live_release(root, label, market=None):
     folder = root / "data/live" / label
     (folder / "qualidade").mkdir(parents=True)

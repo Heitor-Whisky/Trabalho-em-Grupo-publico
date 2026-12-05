@@ -24,6 +24,11 @@ The panel comes from panel_release.deliver, the code that made v17, fed with a c
 - the lineage cites some documents by number alone (the proven values of the revenue breaks, data/live/quebras_excecoes.json): the release lineage cites the full key, found in the
   run's documents (_slim_lineage), and stops when a number does not have exactly one.
 - suspected scale is not fatal here, unlike in v17: rows nobody reviewed go to the curation queue (marketdata/live/curation.py) instead.
+- the curation queue carries the previous release's open findings and leaves out the ones decided in data/live/curadoria_decisoes.json (curation.carry). The registry is checked before
+  anything is built, and its sha256 goes to release.json. The previous queue is read, never rewritten.
+- the panel's ``ticker`` column leaves the live releases (DROPPED_COLUMNS, deliver's ``dropped_columns``): frozen since v12, null in a third of the rows and different from the
+  formation's ticker where it has a value. The symbol of a company at a date comes from the reading (instruments.ticker_at, resolve); the guide's "Ticker" entry says so
+  (TICKER_GUIDE). A previous release without the column is fine. The v17 and the preserved deliveries keep it.
 The release is built and checked in the run folder, C:/motor_execucoes/vivo_<rotulo>/publicacao, and copied to data/live/<rotulo> only when every check passes. Then it is registered in
 data/live/catalogo_live.json and becomes ``latest``. The lineage keeps every column but calculation_json (1.3 of its 1.9 GB): provenance answers without full=True, and the run folder or a new run
 of the same inputs gives calculation_json back.
@@ -44,7 +49,7 @@ from typing import Optional
 
 import polars as pl
 
-from marketdata.fundamentals.release import ANCHOR, ANCHORS, LIVE_CATALOG, RELEASE_FILE, open_release, project_root
+from marketdata.fundamentals.release import ANCHOR, ANCHORS, LIVE_CATALOG, RELEASE_FILE, ReleaseError, open_release, project_root
 from marketdata.live import incremental, ingest, rules as rule_files, tables, update, versions
 from marketdata.live.symbols import MARKET, read_market
 from marketdata.utils.files import atomic_write_bytes, compute_file_sha256
@@ -58,6 +63,10 @@ LINEAGE_LEFT_OUT = ("calculation_json",)
 REQUIRE_OK = ["chaves_painel", "dicionario_painel"]
 KEY = ["company_id", "reference_date"]
 RESERVED = {ANCHOR, "latest"}
+DROPPED_COLUMNS = ["ticker"]  # PENDENCIAS_PROXIMA_VERSAO.md, 0i: decided on 29/11/2026, out from the first live panel release after the capitalização única
+TICKER_GUIDE = ("A coluna ticker não está mais no painel: estava parada desde a v12, vazia em boa parte das linhas e diferente do ticker da formação onde tinha valor. "
+                "Filtre por company_id. Para o símbolo de uma companhia numa data, use a leitura: Fundamentals(...).instruments.ticker_at(company_id, data) ou resolve, "
+                "que datam cada símbolo pelo pregão. A base de pesquisa não é afetada.")
 NEW_FLAG = "nova_no_release"
 RESTATED_FAMILY = ("restated", "restatement", "single_basis")  # restated columns, and the growth on a single basis, which reads the restated comparative
 V17_MARKET_NOTE = "Preços, tickers e sucessões são os da v17 até a renovação do mercado."
@@ -87,11 +96,15 @@ def previous_release(name: str, root: Path) -> dict:
         cutoff = json.loads((root / update.BASE / "configs" / "run_restated_v17.json").read_text("utf8"))["snapshot_cutoff"]
         return {"nome": ANCHOR, "entrega": root / V17_DELIVERY, "lacunas": root / V17_GAPS, "empresas": release.path("companies"), "documentos": root / update.DOCUMENTS,
                 "assinaturas": incremental.company_signatures(v17_inputs(root)), "corte_reapresentado": cutoff, "linhagem": root / ANCHORS[ANCHOR]["lineage"],
-                "mercado": {key: ANCHORS[ANCHOR][key] for key in MARKET}, "mercado_de": ANCHOR}
+                "mercado": {key: ANCHORS[ANCHOR][key] for key in MARKET}, "mercado_de": ANCHOR, "curadoria": None}
     receipt = json.loads((release.path("panel").parent / RELEASE_FILE).read_text("utf8"))
+    try:
+        queue = release.path("curation")
+    except ReleaseError:
+        queue = None
     return {"nome": release.name, "entrega": release.path("panel").parent, "lacunas": release.path("gap_cells"), "empresas": release.path("companies"), "documentos": release.path("documents"),
             "assinaturas": pl.read_parquet(release.path("signatures")), "corte_reapresentado": receipt["corte_reapresentado"], "linhagem": release.path("lineage"),
-            "mercado": {key: release.files[key] for key in MARKET}, "mercado_de": receipt.get("mercado_de", ANCHOR)}
+            "mercado": {key: release.files[key] for key in MARKET}, "mercado_de": receipt.get("mercado_de", ANCHOR), "curadoria": queue}
 
 
 def market_note(previous: dict) -> str:
@@ -177,7 +190,9 @@ def release_config(label: str, run: update.Run, previous: dict, staging: Path, g
                    "new_group": f"nova_{label}", "previous_group": f"{previous_panel['company_id'].n_unique()}_{previous['nome']}"},
         "workbook": None,
         "companies_sheet": f"empresas_{label}.parquet",
-        "guide": cfg["guide"] | {"assunto": f"Release vivo {label}", "drop_subject_prefixes": [*cfg["guide"].get("drop_subject_prefixes", []), "Release vivo "], "orientacao": (
+        "dropped_columns": list(DROPPED_COLUMNS),
+        "guide": cfg["guide"] | {"assunto": f"Release vivo {label}", "drop_subject_prefixes": [*cfg["guide"].get("drop_subject_prefixes", []), "Release vivo "],
+                                 "replace_subjects": {"Ticker": TICKER_GUIDE}, "orientacao": (
             f"Release vivo {label}, sobre {previous['nome']}: {{rows}} observações, {{companies}} companhias, {{new_rows}} novas. {len(changed)} companhias têm documento novo ou reapresentado, e "
             f"as linhas e células delas não passaram pela curadoria feita à mão: a fila está em curadoria_pendente.parquet. {market_note(previous)}")},
     })
@@ -255,6 +270,9 @@ def build(label: str, after: str = "latest", root: Optional[Path] = None, rules:
     if (root / LIVE / label).exists():
         raise PublishError(f"o release {label} já existe em {LIVE / label}")
     previous = previous_release(after, root)
+    from marketdata.live import curation
+
+    decisions = curation.load_decisions(root / curation.DECISIONS, root / curation.RULES)  # a bad registry stops the release before anything is built
     work = run.work / "publicacao"
     if work.exists():
         shutil.rmtree(work)
@@ -321,9 +339,9 @@ def build(label: str, after: str = "latest", root: Optional[Path] = None, rules:
     if missing.len():
         raise PublishError(f"{missing.len()} documentos da linhagem fora da lista de documentos da rodada: {missing.head(4).to_list()}")
     known.write_parquet(staging / "conhecimento_celulas.parquet")
-    from marketdata.live import curation
-
-    queue = curation.queue(run, staging, changed, new_keys, previous["documentos"], Path(cfg["quality_gate"]["scale_explanations"]))
+    carried = {}
+    queue = curation.queue(run, staging, changed, new_keys, previous["documentos"], Path(cfg["quality_gate"]["scale_explanations"]), previous_queue=previous["curadoria"],
+                           decisions=decisions, label=label, previous_name=previous["nome"], receipt=carried)
     queue.write_parquet(staging / "curadoria_pendente.parquet")
     proposed = None
     prepared = json.loads((run.work / "preparo.json").read_text("utf8"))
@@ -344,7 +362,7 @@ def build(label: str, after: str = "latest", root: Optional[Path] = None, rules:
                "pit_no_rewrite": {k: gate[k] for k in ("contra", "celulas_conferidas", "reescritas", "reescritas_por_regra", "reescritas_versoes_fora") if k in gate}, "regras": rule_receipt,
                "colunas_de_resumo": summary_receipt(changes, changed, by_cutoff) if rules else None,
                "chaves_novas": new_keys.height, "linhas": manifest["rows"], "companhias": manifest["companies"],
-               "curadoria_pendente": queue.height, "companhias_propostas": proposed, "celulas_conhecidas_depois": known.height, "celulas_com_valor": cells.height,
+               "curadoria_pendente": queue.height, "curadoria": carried, "curadoria_decisoes": decisions_receipt(root, decisions), "companhias_propostas": proposed, "celulas_conhecidas_depois": known.height, "celulas_com_valor": cells.height,
                "arquivos": files, "mercado": previous["mercado"], "mercado_de": previous["mercado_de"]}
     _write_release_file(staging, receipt, absolute=True)
     return receipt
@@ -381,6 +399,16 @@ def summary_receipt(changes: pl.DataFrame, changed: list, by_cutoff: dict) -> di
     """{column: rows} of the summary columns that followed the rules' variables (rules.summary_changes), in the companies without a new input."""
     own = changes.filter((pl.col("regra") == rule_files.SUMMARY_RULE) & ~pl.col("company_id").is_in(sorted(set(changed) | set(by_cutoff))))
     return {c: int(n) for c, n in own.group_by("coluna").agg(pl.col("linhas").sum()).sort("coluna").iter_rows()}
+
+
+def decisions_receipt(root: Path, decisions: pl.DataFrame) -> Optional[dict]:
+    """The registry of curation decisions the queue read: its path, sha256 and size. None when there is no registry."""
+    from marketdata.live import curation
+
+    path = root / curation.DECISIONS
+    if not path.exists():
+        return None
+    return {"arquivo": curation.DECISIONS.as_posix(), "sha256": compute_file_sha256(path), "decisoes": decisions.height}
 
 
 def pit_documents(run: update.Run) -> str:

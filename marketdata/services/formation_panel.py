@@ -88,15 +88,18 @@ def select_statements(panel, dates, maximum_age_days):
     Ordered by reference date first, so a refiled older quarter never beats a
     newer quarter received earlier; ties by filing date, version and document.
     Instrument and liquidity attributes are carried from the company's latest
-    selected observation when the chosen statement has none (flagged).
+    selected observation when the chosen statement has none (flagged). Only the
+    MARKET columns the panel has are carried: live releases after the capitalização
+    única drop the panel's ``ticker`` (PENDENCIAS_PROXIMA_VERSAO.md, 0i).
     """
+    market = [c for c in MARKET if c in panel.columns]
     if any(c in panel.columns for c in KEY[1:]):
         raise ValueError("Panel already has formation columns")
     base = panel.drop([c for c in panel.columns if c.endswith(SUFFIXES)]).with_columns(
         pl.col("knowledge_date").cast(pl.String).str.slice(0, 10).str.to_date().alias("_known"),
         pl.col("reference_date").cast(pl.String).str.to_date().alias("_reference"))
     selected = base.filter(pl.col("selection_status") == "selected").select(
-        ["company_id", "_known", "_reference"] + MARKET).rename({c: c + "_carried" for c in MARKET})
+        ["company_id", "_known", "_reference"] + market).rename({c: c + "_carried" for c in market})
     frames = []
     for day in dates:
         candidates = base.filter((pl.col("_known") <= day) & ((pl.lit(day) - pl.col("_reference")).dt.total_days() <= maximum_age_days))
@@ -104,14 +107,14 @@ def select_statements(panel, dates, maximum_age_days):
                   .group_by("company_id", maintain_order=True).last())
         carry = (selected.filter(pl.col("_known") <= day).sort(["company_id", "_known", "_reference"])
                  .group_by("company_id", maintain_order=True).last()
-                 .select(["company_id", pl.col("_reference").cast(pl.String).alias("instrument_carried_from")] + [c + "_carried" for c in MARKET]))
+                 .select(["company_id", pl.col("_reference").cast(pl.String).alias("instrument_carried_from")] + [c + "_carried" for c in market]))
         chosen = chosen.join(carry, on="company_id", how="left")
         needs = (pl.col("selection_status") != "selected").fill_null(True) & pl.col("instrument_id_carried").is_not_null()
         chosen = chosen.with_columns(
-            [pl.when(needs).then(pl.col(c + "_carried")).otherwise(pl.col(c)).alias(c) for c in MARKET]
+            [pl.when(needs).then(pl.col(c + "_carried")).otherwise(pl.col(c)).alias(c) for c in market]
             + [pl.when(needs).then(pl.col("instrument_carried_from")).otherwise(None).alias("instrument_carried_from"),
                pl.lit(day).alias("formation_date"), pl.lit(quarter_end(day, 1)).alias("next_formation_date")])
-        frames.append(chosen.drop([c + "_carried" for c in MARKET]))
+        frames.append(chosen.drop([c + "_carried" for c in market]))
     out = pl.concat(frames, how="vertical").drop(["_known", "_reference"])
     if out.select(KEY).is_duplicated().any():
         raise ValueError("Duplicate company/formation keys")
@@ -955,7 +958,7 @@ def assemble(panel, prices, dates, maximum_age_days, minimum_symbols, sources=No
         measures = yahoo_liquidity(liquidity_candidates, liquidity_prices, calendar, dates, policy or {}, volume_basis=basis)
         selection = select_instruments(measures, formation.select(KEY), policy or {})
         collide = [c for c in formation.columns if c in set(selection.columns) - set(KEY)] + ["instrument_carried_from"]
-        formation = formation.rename({c: "v10d_" + c for c in dict.fromkeys(MARKET + collide)}).join(selection, on=KEY, how="left", validate="1:1")
+        formation = formation.rename({c: "v10d_" + c for c in dict.fromkeys(MARKET + collide) if c in formation.columns}).join(selection, on=KEY, how="left", validate="1:1")
         formation = formation.with_columns(pl.lit(None, pl.String).alias("instrument_carried_from"))
         if (policy or {}).get("alternative_class_priority"):
             # Sensitivity: the same eligible candidates ranked by another class priority
@@ -1115,7 +1118,7 @@ def execute(config_path):
         extras["measures"].write_parquet(out / "candidatos_liquidez.parquet", compression="zstd")
         merged.select(KEY + ["reference_date", "selection_reason", "share_class", "ticker", "provider_symbol", "predecessor_ticker", "presence",
                              "mean_daily_volume", "candidate_count", "eligible_count", "best_other_class_ticker", "best_other_class_volume_ratio",
-                             "v10d_ticker", "return_status_3m"]).write_csv(out / "selecao_instrumentos.csv")
+                             *[c for c in ["v10d_ticker"] if c in merged.columns], "return_status_3m"]).write_csv(out / "selecao_instrumentos.csv")
         seen = set(extras["prices"]["provider_symbol"].unique().to_list())
         missing = candidates.filter(~pl.col("provider_symbol").is_in(sorted(seen)))
         missing.select("company_id", "ticker", "share_class", "provider_symbol", "valid_from", "valid_to", "predecessor_ticker").write_csv(out / "instrumentos_sem_yahoo.csv")

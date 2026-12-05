@@ -1,11 +1,13 @@
 """Live release: opening an unregistered folder, registering, expected new keys, the reader's tables and the curation detectors."""
 import json
+from pathlib import Path
 
 import polars as pl
 import pytest
 
 from marketdata.fundamentals.release import ANCHOR, ANCHORS, ReleaseError, open_release
 from marketdata.live import curation, incremental, release, tables
+from marketdata.services.panel_release import release_guide
 from marketdata.utils.code_identity import import_closure
 
 
@@ -79,9 +81,10 @@ NEW = pl.DataFrame({"document_id": ["n1"], "company_id": ["A"], "reference_date"
 
 
 def test_the_smart_fit_error_is_found_and_a_company_without_subsidiaries_is_not():
+    comparative = {"exercise_order": "PENÚLTIMO", "start_date": "2025-04-01", "end_date": "2025-06-30"}  # the same window one year earlier
     smart_fit = accounts([{"document_id": "n1", "consolidated": True, "analytic_value": 702.8}, {"document_id": "n1", "consolidated": False, "analytic_value": 702.8},
-                          {"document_id": "n1", "consolidated": True, "analytic_value": 1791.1, "exercise_order": "PENÚLTIMO"},
-                          {"document_id": "n1", "consolidated": False, "analytic_value": 603.0, "exercise_order": "PENÚLTIMO"}])
+                          comparative | {"document_id": "n1", "consolidated": True, "analytic_value": 1791.1},
+                          comparative | {"document_id": "n1", "consolidated": False, "analytic_value": 603.0}])
     assert curation.consolidated_equal_to_individual(smart_fit, NEW)["detector"].to_list() == ["consolidado_igual_individual"]
     alone = smart_fit.with_columns(pl.when(pl.col("exercise_order") == "PENÚLTIMO").then(pl.lit(603.0)).otherwise("analytic_value").alias("analytic_value"))
     assert curation.consolidated_equal_to_individual(alone, NEW).is_empty()
@@ -248,3 +251,27 @@ def test_the_companies_reference_has_one_row_for_each_company_of_the_live_select
     selection = pl.read_parquet(root / ingest.SELECTION, columns=["company_id"])["company_id"]
     assert reference.is_duplicated().sum() == 0
     assert set(selection.to_list()) <= set(reference.to_list())
+
+
+def test_the_release_configuration_drops_the_panel_ticker_and_rewrites_its_guide_entry(tmp_path):
+    """PENDENCIAS_PROXIMA_VERSAO.md, 0i: the live releases leave the panel's ``ticker`` out (deliver tolerates a previous panel without it), and the guide's
+    "Ticker" entry, inherited from v17, says where the symbol is now read."""
+    class FakeRun:
+        root, work = Path(__file__).resolve().parents[1], tmp_path / "vivo_x"
+        configs = work / "configs"
+
+        def config(self, name):
+            return self.configs / f"{name}.json"
+
+    run = FakeRun()
+    run.configs.mkdir(parents=True)
+    run.config("run_pit").write_text(json.dumps({"stages": [{"name": "current", "accounts": "contas.parquet"}], "documents": "d.parquet", "selection": "s.parquet"}), encoding="utf8")
+    run.config("basic_config_v17").write_text(json.dumps({"account_controls": "controles.csv"}), encoding="utf8")
+    previous = {"entrega": tmp_path / "anterior", "lacunas": tmp_path / "celulas.parquet", "nome": "anterior", "corte_reapresentado": "2026-11-02", "mercado_de": ANCHOR}
+    previous["entrega"].mkdir()
+    pl.DataFrame({"company_id": ["A"]}).write_parquet(previous["entrega"] / "painel_fundamentos.parquet")
+    cfg = release.release_config("x", run, previous, tmp_path / "saida", tmp_path / "lacunas", [], pl.DataFrame({"company_id": [], "reference_date": []}), tmp_path / "u.parquet")
+    assert cfg["dropped_columns"] == ["ticker"] and cfg["guide"]["replace_subjects"] == {"Ticker": release.TICKER_GUIDE}
+    v17_guide = json.loads((run.root / "data/exports/v17_20261030/orientacoes.json").read_text(encoding="utf8"))
+    ticker = [g for g in release_guide(v17_guide, cfg["guide"], rows=1, new_rows=0, companies=1) if g["assunto"] == "Ticker"]
+    assert ticker == [{"assunto": "Ticker", "orientacao": release.TICKER_GUIDE}] and "ticker_at" in release.TICKER_GUIDE and "7.653" not in release.TICKER_GUIDE

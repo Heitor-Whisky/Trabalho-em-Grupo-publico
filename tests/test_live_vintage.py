@@ -73,6 +73,19 @@ def test_documents_refuse_a_document_already_there(tmp_path):
         vintage.appended_documents(source, pl.DataFrame({"document_key": ["a"], "v": [2]}), target)
 
 
+def test_new_documents_are_written_in_the_same_order_whatever_the_order_they_came_in(tmp_path):
+    source = tmp_path / "antes.parquet"
+    pl.DataFrame({"document_key": ["m"], "v": [1]}).write_parquet(source)
+    added = pl.DataFrame({"document_key": ["d", "b", "c"], "v": [2, 3, 4]})
+    made = []
+    for seed in range(4):
+        target = tmp_path / f"depois{seed}.parquet"
+        vintage.appended_documents(source, added.sample(fraction=1.0, shuffle=True, seed=seed), target)
+        made.append(compute_file_sha256(target))
+    assert len(set(made)) == 1
+    assert pl.read_parquet(tmp_path / "depois0.parquet")["document_key"].to_list() == ["m", "b", "c", "d"]
+
+
 def test_a_file_different_from_the_recorded_one_stops_the_vintage(tmp_path):
     (tmp_path / "itr").mkdir()
     path = tmp_path / "itr/itr_cia_aberta_2026.zip"
@@ -132,7 +145,10 @@ def test_restated_steps_lose_the_earlier_run_only_when_the_cutoff_moved(tmp_path
     monkeypatch.setattr(update, "_command", lambda r, kind, config, workers, log, step, source: used.__setitem__(step, source) or ["x"])
     monkeypatch.setattr(update.subprocess, "run", lambda *a, **k: type("Done", (), {"returncode": 0}))
     monkeypatch.setattr(update, "plan_reuse", lambda r, e: {"reapresentado_inteiro": True, "lista_mudaram": []})
+    checked = []
+    monkeypatch.setattr(update, "single_ttm_policy", lambda r: checked.append(r) or {})
     update.execute("b", root=tmp_path, after="a")
+    assert checked == [run]  # an incremental run ends by checking one ttm_policy_sha256 per view
     assert used["pit_regeneracao"] == earlier and used["pit_reintegracao"] == earlier
     assert used["restated_regeneracao"] is None and used["restated_reintegracao"] is None
 

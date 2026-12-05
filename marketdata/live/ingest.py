@@ -167,9 +167,10 @@ def accounting_controls(frame: pl.DataFrame, catalog: dict, basic_config: dict, 
 
 
 def append(old_path: Path, added: pl.DataFrame, label: str) -> pl.DataFrame:
-    """Old rows first and unchanged, new rows after them."""
+    """Old rows first and unchanged, new rows after them, sorted by canonical_id: the rows come from group_by and join, which keep no order, and the engine
+    lists the accounts of a calculation_json in the order it reads them, so the same rows in another order changed the text and its hashes (025070, rodadas 2 e 2b)."""
     old = pl.read_parquet(old_path)
-    new = pl.concat([old, added.select(old.columns)], how="vertical_relaxed")
+    new = pl.concat([old, added.select(old.columns).sort("canonical_id", maintain_order=True)], how="vertical_relaxed")
     if new.schema != old.schema or new["canonical_id"].is_duplicated().any() or not new.head(old.height).equals(old):
         raise ValueError(f"{label}: linhas anteriores alteradas ou canonical_id repetido")
     return new

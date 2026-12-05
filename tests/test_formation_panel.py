@@ -212,6 +212,24 @@ def test_assemble_with_policy_and_benchmark():
     assert "selection_reason" not in plain.columns and "benchmark_return_3m" not in plain.columns and "cotahist_occurrence_start" in plain.columns
 
 
+def test_a_panel_without_the_ticker_column_gives_the_same_formation_without_v10d_ticker():
+    """Live releases after the capitalização única drop the panel's ``ticker`` (PENDENCIAS_PROXIMA_VERSAO.md, 0i): the statements, the carried
+    instrument and the measured selection are the same, and only the copy of that column (``ticker`` without a policy, ``v10d_ticker`` with one) goes."""
+    dates = formation_dates(date(2022, 3, 31), date(2022, 9, 30))
+    full, slim = select_statements(panel(), dates, 365), select_statements(panel().drop("ticker"), dates, 365)
+    assert "ticker" in full.columns and "ticker" not in slim.columns
+    assert slim.equals(full.drop("ticker"))
+    obs = []
+    for company in ["A", "B"]:
+        obs += [observation(company, "2021-12-31", "2022-03-20"), observation(company, "2022-03-31", "2022-05-10")]
+    with_ticker = pl.DataFrame(obs, infer_schema_length=None)
+    run = lambda p: assemble(p, v6_prices(), [date(2022, 3, 31), date(2022, 6, 30)], 365, 1, candidates=v6_candidates(), policy={}, benchmark_symbol="^BVSP")
+    (merged, returns, calendar), (merged_slim, returns_slim, calendar_slim) = run(with_ticker), run(with_ticker.drop("ticker"))
+    assert "v10d_ticker" in merged.columns and "v10d_ticker" not in merged_slim.columns
+    assert merged_slim.equals(merged.drop("v10d_ticker")) and returns_slim.equals(returns) and calendar_slim.equals(calendar)
+    assert merged_slim["ticker"].to_list() == merged["ticker"].to_list()  # the measured instrument's ticker stays
+
+
 def test_supplementary_series_fill_calendar_carry_source_and_break_windows():
     """B3 series for a candidate without provider bars: calendar from provider prices only, days
     without trades filled with volume 0, price source carried, and windows across an adjustment

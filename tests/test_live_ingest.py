@@ -98,6 +98,16 @@ def test_appending_keeps_old_rows_and_refuses_a_repeated_row(tmp_path):
         ingest.append(path, pl.DataFrame({"canonical_id": ["a"], "v": [9]}), "x")
 
 
+def test_appending_gives_the_same_file_whatever_the_order_of_the_new_rows(tmp_path):
+    # 025070, rodadas 2 e 2b (01/12/2026): the same rows in another order changed the calculation_json text and its hashes
+    path = tmp_path / "c.parquet"
+    pl.DataFrame({"canonical_id": ["m", "a"], "v": [1, 2]}).write_parquet(path)
+    added = pl.DataFrame({"canonical_id": ["z", "b", "q", "c"], "v": [3, 4, 5, 6]})
+    made = [ingest.append(path, added.sample(fraction=1.0, shuffle=True, seed=seed), "x") for seed in range(5)]
+    assert all(frame.equals(made[0]) for frame in made)
+    assert made[0]["canonical_id"].to_list() == ["m", "a", "b", "c", "q", "z"]  # the old rows keep their place
+
+
 def test_paths_are_replaced_inside_nested_values_and_counted():
     used = {}
     value = {"a": "C:\\x\\saida\\pit", "b": ["C:\\x\\saida", 3], "c": {"d": "outro"}}

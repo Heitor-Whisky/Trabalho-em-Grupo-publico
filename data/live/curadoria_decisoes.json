@@ -1,0 +1,16 @@
+{
+ "version": "curadoria-decisoes-1",
+ "descricao": "Decisão do pesquisador sobre cada achado da fila de curadoria (curadoria_pendente.parquet). Vale a partir do release seguinte: as filas publicadas não são reescritas. Lido e conferido por marketdata/live/curation.py (load_decisions, carry). Como registrar: docs/operacao/ATUALIZACAO.md, seção 'Estado da fila entre releases'.",
+ "esquema": {
+  "company_id": "companhia do achado, como na fila (BR_CVM_xxxxxx)",
+  "reference_date": "data de referência do achado, AAAA-MM-DD, como na fila",
+  "document_id": "número do documento na CVM, como na fila (texto)",
+  "detector": "detector do achado, como na fila (linha_nova, escala_suspeita, comparativo_consolidado_zerado, ...)",
+  "estado": "revisado_sem_mudanca (lido, o valor fica como está) | regra (virou regra curada) | pendente (lido, ainda sem decisão)",
+  "data": "dia da decisão, AAAA-MM-DD",
+  "release": "release em cuja fila o achado foi lido",
+  "motivo": "por que, em uma frase",
+  "prova": "estado regra: o rule_id em data/live/regras_curadas.json (obrigatório e conferido). Outros estados: caminho do documento ou da nota que sustenta a decisão; vazio só em pendente"
+ },
+ "decisoes": []
+}

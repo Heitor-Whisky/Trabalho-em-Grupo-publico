@@ -71,6 +71,10 @@ python -m marketdata atualizar publicar bloco7 --anterior v17                # d
 
 O incremental para com erro quando algo compartilhado por todas as companhias muda, como regra, configuração ou código do motor. Aí o certo é a rodada completa, sem `--a-partir`.
 
+O mesmo vale para a convenção do TTM. Cada linha do painel guarda o `ttm_policy_sha256`, o hash do bloco `accepted_quarters` do contrato. Por isso o incremental compara esse hash, configuração por configuração, entre a rodada nova e a anterior, e recusa a rodada se ele mudou. A recusa vale para qualquer mudança nesse bloco, não só para a trava das quebras. No fim de um `rodar --a-partir`, a rodada confere que cada visão (PIT e reapresentada) saiu com um único `ttm_policy_sha256` no `analytical_long` reintegrado. Se houver dois, ela para com erro e pede a rodada inteira: não publique.
+
+Ordem das linhas novas (desde 05/12/2026): o preparo grava as linhas antigas primeiro, sem mudança, e depois as novas ordenadas por `canonical_id` (contas) ou `document_key` (documentos). Antes, as linhas novas entravam na ordem em que chegavam, e essa ordem variava de um preparo para outro. O motor lista as contas do `calculation_json` na ordem em que as lê. Com isso, as mesmas linhas em outra ordem mudavam o texto e os hashes da linhagem, sem mudar o valor. Isso aconteceu na 025070, nas rodadas 2, 2b e 3. Na primeira rodada com a correção, o texto do `calculation_json` das companhias com documento novo pode mudar uma vez em relação à rodada anterior, sem mudar o valor. A comparação célula a célula vai mostrar essa diferença de ordem. A assinatura por companhia não vê ordem, então não acusa a mudança.
+
 ## Publicar
 
 ```bash
@@ -140,6 +144,42 @@ Na publicação, uma companhia do painel sem linha na tabela de companhias do re
 | `quebra_fco` | DFC pelo outro método em relação ao documento anterior da companhia | Alertas de FCO da v17 |
 
 Nos 284 documentos da temporada do 2T26, os detectores dão 7 achados em 6 documentos, entre eles o da Smart Fit. O detector de escala acha a Springer quando o ITR 1T20 é tratado como novo.
+
+### Estado da fila entre releases
+
+Os detectores só olham os documentos que o release anterior não tinha. Sem estado, um achado que ninguém resolveu sumia no release seguinte quando a companhia não entregava documento novo, e não dava para saber se tinha saído por estar resolvido. Agora a decisão sobre cada achado fica num registro, e a fila de um release é a soma de duas partes (`curation.carry`):
+
+- os achados novos, como antes;
+- os achados da fila do release anterior que continuam abertos.
+
+Cada linha da fila ganha duas colunas: `estado` (`pendente`, ou `revisado_sem_mudanca` quando fica visível depois de revisado) e `desde`, o release em que o achado apareceu pela primeira vez. Uma fila publicada antes dessas colunas conta como `desde` o próprio release anterior. A fila publicada nunca é reescrita: uma decisão vale a partir do release seguinte. O recibo (`release.json`) traz as contagens em `curadoria` (novos, carregados, fora por decisão, encerrados por documento retirado, `linha_nova` não carregada, e o total por estado) e o sha256 do registro em `curadoria_decisoes`. Os releases de mercado e de base copiam a fila do anterior sem mudança.
+
+Três regras, iguais para todas as companhias, decidem o que passa adiante. Cada uma é uma constante no topo de `marketdata/live/curation.py`: mudar a resposta é mudar a constante, e os testes (`tests/test_live_curation.py`) cobrem os dois valores de cada uma.
+
+| Constante | Valor | O que faz |
+|---|---|---|
+| `LINHA_NOVA_PASSA_ADIANTE` | `False` | `linha_nova` não passa adiante. A marca `curadoria_pendente` da base viva já carrega a chave nova, contra a v17. |
+| `ENCERRA_QUANDO_DOCUMENTO_SAI` | `True` | O achado se encerra sozinho quando o documento sai das entradas do release, por versão nova ou por `versoes_fora`. A pergunta era sobre aquele documento; a versão nova passa pelos detectores como documento novo. |
+| `ESCALA_REVISADA_SAI_DA_FILA` | `True` | `escala_suspeita` lê o painel inteiro e volta em todo release. Depois de decidida no registro, sai da fila. Com `False`, fica na fila com o estado da decisão. |
+
+Os valores acima são os recomendados e aguardam a resposta do pesquisador.
+
+**Como registrar uma decisão.** O registro é `data/live/curadoria_decisoes.json`. Ele fica em `/data/`, que o git ignora, então entra no controle com `git add -f`, como `regras_curadas.json`. Cada decisão vai na lista `decisoes`, com estes campos:
+
+```json
+{"company_id": "BR_CVM_<código>", "reference_date": "<AAAA-MM-DD, da fila>", "document_id": "<número, da fila>", "detector": "comparativo_consolidado_zerado",
+ "estado": "revisado_sem_mudanca", "data": "<dia da decisão>", "release": "<release cuja fila foi lida>",
+ "motivo": "comparativo consolidado enviado zerado; os valores do ano anterior continuam os da v17", "prova": "<caminho da nota ou do documento>"}
+```
+
+- A chave do achado é `company_id`, `reference_date`, `document_id` e `detector`, copiados da fila. O texto do `detalhe` não entra na chave, então mudar a redação de um detector não traz de volta um achado decidido.
+- `estado` é `revisado_sem_mudanca` (lido, o valor fica), `regra` (virou regra curada) ou `pendente` (lido, ainda sem decisão: o achado continua na fila).
+- `prova`: com `regra`, o `rule_id` da regra em `data/live/regras_curadas.json`. A publicação confere que ele existe. Nos outros estados, o caminho do documento ou da nota que sustenta a decisão. Só fica vazio em `pendente`.
+- Um achado tem uma decisão só. Para mudar uma decisão, edite a entrada existente.
+
+A publicação lê e confere o registro antes de montar qualquer coisa (`curation.load_decisions`). Um campo faltando, um estado desconhecido, um achado repetido ou uma regra que não existe param a publicação.
+
+Para o `detalhe` não mudar entre duas execuções das mesmas entradas, cada detector escolhe sempre a mesma linha quando um documento tem mais de uma janela ou escopo: ordena antes de ficar com a primeira. Em `consolidado_igual_individual`, o comparativo de uma janela é a mesma janela um ano antes, no mesmo documento. Antes, ele era casado só pelo número do documento e podia ler o comparativo de outra janela (Nexpe: 179.000 contra 513.000).
 
 ### Da fila à regra
 

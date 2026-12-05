@@ -61,6 +61,16 @@ def test_release_guide_drops_version_history_and_puts_the_new_entry_first():
     assert len(pr.release_guide(previous, {"assunto": "a", "orientacao": "b"})) == 4  # without prefixes nothing is dropped
 
 
+def test_release_guide_replaces_the_text_of_named_subjects_in_place():
+    previous = [{"assunto": "Retornos", "orientacao": "y"}, {"assunto": "Ticker", "orientacao": "vazia em 7.653 linhas"}]
+    cfg = {"assunto": "Release vivo x", "orientacao": "{rows} linhas", "replace_subjects": {"Ticker": "saiu do painel", "Ausente": "ignorado"}}
+    guide = pr.release_guide(previous, cfg, rows=3, new_rows=0, companies=1)
+    assert guide == [{"assunto": "Release vivo x", "orientacao": "3 linhas"}, {"assunto": "Retornos", "orientacao": "y"},
+                     {"assunto": "Ticker", "orientacao": "saiu do painel"}]
+    assert previous[1]["orientacao"] == "vazia em 7.653 linhas"  # the previous guide is not changed
+    assert pr.release_guide(previous, {"assunto": "a", "orientacao": "b", "replace_subjects": {}})[1:] == previous
+
+
 def test_new_keys_outside_new_companies_need_a_listed_cause():
     added = pl.DataFrame({"company_id": ["N", "A", "A"], "reference_date": ["2026-03-31", "2026-06-30", "2026-02-28"]})
     allowed = [{"company_id": "A", "reference_date": "2026-06-30", "cause": "dfp_2026"}]

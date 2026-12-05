@@ -154,6 +154,80 @@ def test_deliver_accepts_a_change_with_a_documented_cause(tmp_path):
     assert manifest["unexpected_changes"] == [] and manifest["previous_keys_changed"] == [dict(causa="documentada", linhas=1, companhias=1, colunas=1)]
 
 
+def with_ticker(root, *, column=True, config=None):
+    """The previous delivery of ``release`` with the panel's ``ticker`` column (null in one row, as in v17) and the Painel sheet citing it;
+    ``config`` adds keys to the configuration."""
+    folder = root / "anterior"
+    if column:
+        panel = pl.read_parquet(folder / "painel_fundamentos.parquet")
+        panel.with_columns(pl.Series("ticker", ["AAA3", "AAA3", None], dtype=pl.String)).write_parquet(folder / "painel_fundamentos.parquet")
+        export = json.loads((folder / "exportacao_documentada.json").read_text(encoding="utf8"))
+        export["sheets"][0]["columns"].append({"field": "ticker"})
+        (folder / "exportacao_documentada.json").write_text(json.dumps(export), encoding="utf8")
+    path = root / "release.json"
+    path.write_text(json.dumps(json.loads(path.read_text(encoding="utf8")) | (config or {})), encoding="utf8")
+    return path
+
+
+def delivered(out):
+    """Every table, the guide, the export configuration and the manifest of a delivery, without the creation time, the configuration and the
+    folders of the runs."""
+    manifest = json.loads((out / "manifest.json").read_text(encoding="utf8"))
+    manifest = {k: v for k, v in manifest.items() if k not in ("created_at", "config", "runs")}
+    tables = {p.name: pl.read_parquet(p) for p in sorted(out.glob("*.parquet"))}
+    texts = {name: (out / name).read_text(encoding="utf8") for name in ("orientacoes.json", "exportacao_documentada.json")}
+    return tables, texts, manifest
+
+
+def test_deliver_with_an_empty_dropped_columns_is_the_delivery_of_today(tmp_path):
+    """The v17 and the preserved deliveries: a previous panel with ``ticker`` and no dropped_columns (absent or empty) keep the column, and the
+    delivery is the same either way."""
+    outputs = []
+    for case, config in [("ausente", None), ("vazia", {"dropped_columns": []})]:
+        root = tmp_path / case
+        root.mkdir()
+        release(root)
+        pr.deliver(with_ticker(root, config=config))
+        outputs.append(delivered(root / "saida"))
+    (tables, texts, manifest), (tables_empty, texts_empty, manifest_empty) = outputs
+    assert tables.keys() == tables_empty.keys() and all(tables[k].equals(tables_empty[k]) for k in tables)
+    assert texts == texts_empty and manifest == manifest_empty and "dropped_columns" not in manifest
+    panel = tables["painel_fundamentos.parquet"]
+    assert panel["ticker"].to_list()[:3] == ["AAA3", "AAA3", None] and panel.filter(pl.col("company_id") == "N")["ticker"].is_null().all()
+    assert {"field": "ticker"} in json.loads(texts["exportacao_documentada.json"])["sheets"][0]["columns"]
+
+
+def test_deliver_drops_the_previous_ticker_without_an_unexpected_change(tmp_path):
+    release(tmp_path)
+    manifest = pr.deliver(with_ticker(tmp_path, config={"dropped_columns": ["ticker"]}))
+    out = tmp_path / "saida"
+    panel = pl.read_parquet(out / "painel_fundamentos.parquet")
+    assert "ticker" not in panel.columns and sorted(panel.select("company_id", "reference_date").rows()) == RUN_KEYS
+    assert manifest["unexpected_changes"] == [] and pl.read_parquet(out / "mudancas_vs_vant.parquet").height == 0
+    assert manifest["dropped_columns"] == {"colunas": ["ticker"], "retiradas_do_anterior": ["ticker"], "ausentes_do_anterior": []}
+    painel = next(s for s in json.loads((out / "exportacao_documentada.json").read_text(encoding="utf8"))["sheets"] if s["name"] == "Painel")
+    assert painel["columns"] == [{"field": "company_id"}]
+    # Apart from the column, the delivery is the one of a previous panel that never had it.
+    plain = tmp_path / "sem_coluna"
+    plain.mkdir()
+    release(plain)
+    pr.deliver(plain / "release.json")
+    tables, texts, rest = delivered(out)
+    tables_plain, texts_plain, rest_plain = delivered(plain / "saida")
+    assert all(tables[k].equals(tables_plain[k]) for k in tables_plain) and texts == texts_plain
+    ignore = ("dropped_columns", "inputs", "files")  # the previous panel file differs
+    assert {k: v for k, v in rest.items() if k not in ignore} == {k: v for k, v in rest_plain.items() if k not in ignore}
+
+
+def test_deliver_tolerates_a_dropped_column_the_previous_panel_lacks_and_refuses_to_drop_a_key(tmp_path):
+    release(tmp_path)
+    manifest = pr.deliver(with_ticker(tmp_path, column=False, config={"dropped_columns": ["ticker"]}))
+    assert manifest["dropped_columns"] == {"colunas": ["ticker"], "retiradas_do_anterior": [], "ausentes_do_anterior": ["ticker"]}
+    assert "ticker" not in pl.read_parquet(tmp_path / "saida/painel_fundamentos.parquet").columns
+    with pytest.raises(ValueError, match="não pode retirar chave"):
+        pr.deliver(with_ticker(tmp_path, column=False, config={"dropped_columns": ["reference_date"]}))
+
+
 def test_deliver_stops_when_the_run_loses_a_previous_key(tmp_path):
     with pytest.raises(ValueError, match="chaves anteriores ausentes"):
         pr.deliver(release(tmp_path, run_keys=[k for k in RUN_KEYS if k != ("A", "2023-12-31")]))

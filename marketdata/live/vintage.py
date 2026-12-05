@@ -95,7 +95,7 @@ def released(found: list, wanted: list, reference: dict) -> dict:
 
 def appended_documents(source: Path, added: pl.DataFrame, target: Path) -> dict:
     old = pl.read_parquet(source)
-    new = pl.concat([old, added.select(old.columns).cast(old.schema)])
+    new = pl.concat([old, added.select(old.columns).cast(old.schema).sort("document_key", maintain_order=True)])  # the new ones in a fixed order, as ingest.append
     if new["document_key"].is_duplicated().any() or not new.head(old.height).equals(old):
         raise ValueError(f"{target.name}: documento repetido ou linha anterior alterada")
     atomic_write_parquet(target, new)
