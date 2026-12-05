@@ -6,7 +6,7 @@ from pathlib import Path
 import httpx
 D, REG = Path(sys.argv[1]), Path(sys.argv[2])
 WANTED = {'011207': ['26129', '36116', '36134', '36117', '36118', '36120'],
-          '022012': ['76804', '78751', '81207', '83063', '86471', '86506', '30241', '32380']}
+          '022012': ['76804', '78751', '81207', '83063', '86471', '86506', '30241', '32380', '24656', '72387']}
 reg = json.loads(REG.read_text('utf8')) if REG.exists() else []
 done = {r['sequencia']: r for r in reg}
 with httpx.Client(headers={'User-Agent': 'Mozilla/5.0 (compatible; marketdata-pesquisa-academica)'}, timeout=180, follow_redirects=False) as client:
