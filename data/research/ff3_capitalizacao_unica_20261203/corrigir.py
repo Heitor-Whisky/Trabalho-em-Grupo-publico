@@ -14,18 +14,19 @@ Partes (aplicadas nesta ordem; cada parte vê o resultado das anteriores):
 - B, o recuo do valor de mercado com os FREs de 2010 a 2012: a união de insumos_7d/fre_capital_lido.csv (lote do 7d) e
   complemento_fre_20261203/fre_capital_lido.csv (207 FREs de 23 das 25 companhias sem FRE lido, baixados e lidos no computador do pesquisador com o
   mesmo leitor em 03/12/2026), lidos dos pacotes do RAD por ler_fre.py; um documento presente nos dois conjuntos com conteúdo diferente para. Escopo
-  (ESCOPO_B): as linhas mensais dos meses que a formação lê com me_documental vazio depois de A. Regras, iguais para todas as companhias:
-  posição = entre as posições de todos os FREs da companhia entregues até a, de tipo emitido, integralizado ou subscrito (autorizado nunca), com
-  total > 0 e aprovação até a entrega do próprio FRE, a de aprovação mais recente; na mesma data, Emitido, Integralizado, Subscrito; depois a
-  entrega mais recente. Filtro de aumento (K_AUMENTO): a posição é "só aumento" se outra posição conhecida (entrega até a, aprovação até a dela)
-  tem total e capital em reais maiores que 1/K vezes os dela; se a posição escolhida for só aumento, a linha fica NA (decisão do pesquisador; a
-  alternativa AUMENTO_OUTRA_POSICAO = True, que usa outra posição não marcada da mesma data, espera decisão e muda as 4 linhas da 022454). Eventos da B3
-  (EVENTOS) com data ex entre a aprovação da posição e d: aprovado e com data ex depois da entrega, até d, aplica o fator na classe do ISIN; data ex
-  mais de JANELA_EX_DIAS dias antes da entrega: já está no FRE; janela ambígua (aprovado até a entrega com ex depois, ex nos JANELA_EX_DIAS dias
-  antes da entrega ou sem data ex) só passa com prova (outro FRE entregue até a e antes da data ex cuja quantidade da classe vezes a razão dá a
-  da posição), senão NA. Classes de PN pela divisão do próprio FRE; cada classe com ações precisa de preço próprio na linha (p_ON, p_PN sem
-  divisão, p_PNA..p_PND com divisão; preço marcado estimada_* é de outra classe e não vale). Tesouraria (TESOURARIA): T2 = zero com a marca
-  sem_tes; T1 = NA. me = soma de quantidade × preço. Causas de NA: sem_fre_lido (nenhum FRE da companhia lido e entregue até a), sem_quantidade,
+  (ESCOPO_B, decisão do pesquisador de 04/12/2026): as linhas mensais dos meses que a formação lê com me_documental vazio depois de A. Regras,
+  iguais para todas as companhias: posição = entre as posições de todos os FREs da companhia entregues até a, de tipo emitido, integralizado ou
+  subscrito (autorizado nunca), com total > 0 e aprovação até a entrega do próprio FRE, a de aprovação mais recente; na mesma data, Emitido,
+  Integralizado, Subscrito; depois a entrega mais recente. Filtro de aumento (K_AUMENTO): a posição é "só aumento" se outra posição conhecida
+  (entrega até a, aprovação até a dela) tem total e capital em reais maiores que 1/K vezes os dela; se a posição escolhida for só aumento, vale
+  outra posição não marcada da mesma data de aprovação, e sem ela a linha fica NA (AUMENTO_OUTRA_POSICAO = True, decisão do pesquisador de
+  05/12/2026; dá valor às 4 linhas da 022454). Eventos da B3 (EVENTOS) com data ex entre a aprovação da posição e d: aprovado e com data ex depois
+  da entrega, até d, aplica o fator na classe do ISIN; data ex mais de JANELA_EX_DIAS dias antes da entrega: presume-se que já está no FRE (decisão
+  do pesquisador de 05/12/2026); janela ambígua (aprovado até a entrega com ex depois, ex nos JANELA_EX_DIAS dias antes da entrega ou sem data ex)
+  só passa com prova (outro FRE entregue até a e antes da data ex cuja quantidade da classe vezes a razão dá a da posição), senão NA. Classes de PN
+  pela divisão do próprio FRE; cada classe com ações precisa de preço próprio na linha (p_ON, p_PN sem divisão, p_PNA..p_PND com divisão; preço
+  marcado estimada_* é de outra classe e não vale). Tesouraria (TESOURARIA): T2 = zero com a marca sem_tes (decisão do pesquisador de 04/12/2026);
+  T1 = NA. me = soma de quantidade × preço. Causas de NA: sem_fre_lido (nenhum FRE da companhia lido e entregue até a), sem_quantidade,
   posicao_so_aumento, posicao_ambigua (o mesmo documento, tipo e data com duas quantidades), documento_mais_novo_nao_lido (a própria linha cita
   documento de quantidade entregue depois do FRE escolhido e até a, que não foi lido aqui), evento_sem_prova, classe_sem_preco e, com T1,
   tesouraria_sem_documento.
@@ -95,17 +96,21 @@ V17_BASE = ROOT / "data/exports/mestrado_didatico_v17_20261030/base_principal.pa
 V17_PAINEL = ROOT / "data/audits/formacao_v17_20261030/resultado/painel_formacao.parquet"
 PARTS = ("A", "B", "C")
 
-# Parte B. Alternativa do cartão pendente: recuar até 12/2010 (acrescentar "2010-12" e "2011-03"; a formação não lê esses meses)
+# Parte B. Escopo: só os meses que a formação lê (decisão do pesquisador, 04/12/2026). A alternativa recusada, recuar até 12/2010, seria acrescentar
+# "2010-12" e "2011-03" (a formação não lê esses meses)
 ESCOPO_B = ("2011-06", "2011-09", "2011-12", "2012-03")
 TIPOS_B = ("emitido", "integralizado", "subscrito")  # ordem de desempate na mesma data de aprovação (a da auditoria 2011-2019)
 K_AUMENTO = 0.5
-# False (decisão do pesquisador): posição escolhida só aumento vira NA. True: usa outra posição não marcada da mesma data (escolha de implementação
-# de 03/12/2026, não validada; dá valor às 4 linhas da 022454, 2011-06 a 2012-03).
-AUMENTO_OUTRA_POSICAO = False
-TESOURARIA = "T2"  # "T2": zero, marca sem_tes (convenção da capitalização atual); "T1": NA com causa tesouraria_sem_documento
+# True (decisão do pesquisador, 05/12/2026): se a posição escolhida é só aumento, vale outra posição não marcada da mesma data de aprovação, na
+# ordem de TIPOS_B e depois a entrega mais recente; sem outra, NA. Nas linhas com valor, a trava do último FRE lido faz dela uma posição do mesmo
+# FRE (dá valor às 4 linhas da 022454, 2011-06 a 2012-03). False: posição escolhida só aumento sempre vira NA (recuo 103, so_aumento 13).
+AUMENTO_OUTRA_POSICAO = True
+TESOURARIA = "T2"  # "T2" (decisão do pesquisador, 04/12/2026): zero, marca sem_tes (convenção da capitalização atual); "T1": NA, tesouraria_sem_documento
 CLASSES_FRE = {"1": "PNA", "2": "PNB", "3": "PNC", "4": "PND"}  # CodigoClasseAprf do FRE; outro código não tem coluna de preço
 EVENTOS = ("DESDOBRAMENTO", "GRUPAMENTO", "BONIFICACAO")
-JANELA_EX_DIAS = 30  # ex até tantos dias antes da entrega: o quadro de capital pode estar desatualizado, janela ambígua
+# ex até tantos dias antes da entrega: o quadro de capital pode estar desatualizado, janela ambígua; ex mais de tantos dias antes: presume-se que o
+# evento já está no FRE (decisão do pesquisador, 05/12/2026; presunção, não prova documental)
+JANELA_EX_DIAS = 30
 FATOR_SALTO = 2.0  # trava de continuidade de preço: o menor desdobramento usual (1:2); escolha de implementação, não validada
 # linhas com valor de B cujo salto de preço foi conferido um a um: não há evento não aplicado (a quantidade não muda)
 SALTO_CONFERIDO = {("BR_CVM_007544", "2011-06"): "ON de 0,41 (05/2011) a 2,98 (06/2011) e 3,10 (07/2011), volta a 0,57 em 08/2011; a PN não salta; "
@@ -118,15 +123,15 @@ LIMITE_BUSCA_C = 100  # casos_extremos.csv traz toda linha com alguma razão aci
 FATOR_PROVADO = {}  # (company_id, ano_mes) -> documento entregue até a que prova o fator de cotação; nenhum até hoje
 
 EXPECTED = {"A": {"valor_para_valor": 119, "vazio_para_valor": 5, "vazio_continua_vazio": 2},
-            "B": {"vazio_para_valor": 103, "vazio_continua_vazio": 128},
+            "B": {"vazio_para_valor": 107, "vazio_continua_vazio": 124},
             "C": {"valor_para_vazio": 6}}
 # com o complemento de 03/12/2026 (antes: recuo 91, sem_fre_lido 80, sem_quantidade 31, classe_sem_preco 19, so_aumento 7, documento_mais_novo 3)
-# e com a posição só aumento sempre NA (04/12/2026; com AUMENTO_OUTRA_POSICAO = True: recuo 107, so_aumento 9)
-EXPECTED_CAUSAS_B = {"B:recuo_fre": 103, "B:NA:sem_fre_lido": 11, "B:NA:sem_quantidade": 58, "B:NA:classe_sem_preco": 46,
-                     "B:NA:posicao_so_aumento": 13}
+# e com AUMENTO_OUTRA_POSICAO = True (decidido em 05/12/2026; com False: recuo 103, so_aumento 13)
+EXPECTED_CAUSAS_B = {"B:recuo_fre": 107, "B:NA:sem_fre_lido": 11, "B:NA:sem_quantidade": 58, "B:NA:classe_sem_preco": 46,
+                     "B:NA:posicao_so_aumento": 9}
 EXPECTED_EVENTOS_B = {"ja_no_fre": 5, "provado_no_fre": 4}  # nenhum evento aplicado nem sem prova no escopo
 # C: linhas mensais com valor depois de A e B, por fonte do teste e resultado; nao_testada_aqui vai para c_nao_testadas.csv
-EXPECTED_C_TESTE = {"b_capital_ate_limite|False": 103, "extremos|False": 699, "extremos|True": 6, "razoes_ate_100_na_origem|False": 52566,
+EXPECTED_C_TESTE = {"b_capital_ate_limite|False": 107, "extremos|False": 699, "extremos|True": 6, "razoes_ate_100_na_origem|False": 52566,
                     "nao_testada_aqui": 6}
 RECORD = ["me_documental_antes_unica", "correcao_unica", "fre_doc_unica", "fre_versao_unica", "fre_entrega_unica", "fre_sha256_unica",
           "fre_aprovacao_unica", "fre_tipo_unica", "fre_quantidades_unica", "fre_eventos_unica", "tesouraria_unica", "razao_capital_unica",

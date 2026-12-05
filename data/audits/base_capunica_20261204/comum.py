@@ -8,8 +8,9 @@ market_value (marketdata/services/market_signals.py, market_value); a preparaç�
 complete_mercado*, as cópias winsorizadas (limites por data, sobre a população elegível) e os cenários. Nada mais muda: painel, camadas, correções da v17, universo e
 mercado são os da rodada3_base, conferidos pelo sha256 que o manifest dela registrou.
 
-A capitalização ainda pode mudar (duas decisões pendentes do pesquisador, até 4 + 3 linhas). Por isso o sha256 dela não é fixado aqui: ele é lido do manifest.json da
-curadoria no momento de rodar (capitalization), e o preflight grava o sha256 aprovado; todo passo seguinte para se a capitalização não for mais a aprovada.
+As duas decisões do pesquisador que podiam mudar a capitalização (até 4 + 3 linhas) foram tomadas em 05/12/2026. Mesmo assim, o sha256 dela não é fixado aqui: ele é
+lido do manifest.json da curadoria no momento de rodar (capitalization), e o preflight grava o sha256 aprovado; todo passo seguinte para se a capitalização não for mais a
+aprovada.
 """
 import json
 import math
@@ -64,10 +65,10 @@ FORMATION_FILES = {"panel": PANEL_TABLE, "returns": "retornos_formacao.parquet",
 CAUSE_PREFIX = "capitalizacao_unica:"  # a causa de uma célula: capitalizacao_unica:<correcao_unica>
 PROPAGATION = "propagacao:capitalizacao_unica"  # a causa de um efeito indireto (limite por data, cópia winsorizada de outra linha, cenário)
 VALUE_TOLERANCE = 1e-12
-# A regra da marca capitalizacao_viva_corrigida (LEIA_ME.md, "As marcas e uma decisão para o pesquisador"), igual para todas as companhias:
+# A regra da marca capitalizacao_viva_corrigida (LEIA_ME.md, "As marcas e a decisão do pesquisador"), igual para todas as companhias:
 # "a": a marca cobre só as correções da auditoria (as camadas ficam as da rodada3, sem o passo marcas.py);
 # "b": a marca cobre também toda linha da formação cujo mês tem correcao_unica que mudou o valor (o passo marcas.py refaz marcas.csv numa pasta nova do staging).
-# A recomendada é "b"; a escolha é do pesquisador. Mudar a regra muda comum.py, e por isso a cadeia recomeça do preflight.py.
+# O pesquisador decidiu pela "b" em 05/12/2026. Mudar a regra muda comum.py, e por isso a cadeia recomeça do preflight.py.
 REGRA_MARCA = "b"
 MARK = "capitalizacao_viva_corrigida"
 MARK_CAUSE = "marca:capitalizacao_unica"  # a causa de uma célula da marca (e dos cenários que dependem dela)
@@ -214,7 +215,7 @@ def capitalization() -> dict:
 
 
 def approved_capitalization() -> dict:
-    """capitalization(), só se for a mesma que o preflight aprovou: uma das decisões pendentes que mude o parquet recomeça a cadeia."""
+    """capitalization(), só se for a mesma que o preflight aprovou: uma regravação do parquet recomeça a cadeia."""
     now = capitalization()
     approved = (approved_preflight().get("checagens", {}).get("capitalizacao") or {}).get("sha256")
     if now["sha256"] != approved:

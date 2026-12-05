@@ -3,8 +3,8 @@ comum.py, este arquivo, o manifest da capitalização e o catálogo com o sha256
 
 Executar da raiz: python data/audits/base_capunica_20261204/preflight.py
 O que se confere, e por quê:
-- a capitalização única (comum.capitalization): o sha256 do parquet é o que o manifest.json da curadoria registra agora (não é fixado: duas decisões pendentes podem
-  mudá-la), as partes são A, B e C e a origem é a capitalização da auditoria que a rodada3_base leu. Contra essa origem, célula a célula (comum.capitalization_diff): mesmas
+- a capitalização única (comum.capitalization): o sha256 do parquet é o que o manifest.json da curadoria registra agora (não é fixado: as decisões de 05/12/2026 já
+  estão nela, mas qualquer nova regravação tem de recomeçar a cadeia), as partes são A, B e C e a origem é a capitalização da auditoria que a rodada3_base leu. Contra essa origem, célula a célula (comum.capitalization_diff): mesmas
   linhas, colunas antigas iguais, me_documental mudado só em linha mensal com correcao_unica e com me_documental_antes_unica igual ao valor antigo;
 - a base vigente (data/live/bases/viva_20261125_rodada3): todo arquivo com o sha256 da lista versionada da execução de 03/12/2026, sem arquivo a mais ou a menos;
 - o catálogo: rodada3_base é o latest e cita esta base com os mesmos sha256; capunica_base está livre;

@@ -11,11 +11,11 @@ A capitalização é uma tabela mensal com o valor de mercado documental (`me_do
 | `correcao_unica` | o que faz | linhas mensais | lidas pela formação (fim de trimestre) |
 |---|---|---|---|
 | `A:erro_provado` | troca a quantidade de ações por um documento que prova o erro | 126 | 119 trocam o valor, 5 ganham valor, 2 continuam vazias |
-| `B:recuo_fre` | dá valor a linhas vazias de 2011 e 2012 pelo FRE entregue até a data | 103 | 103 ganham valor (35 companhias; 2011-06 a 2012-03) |
-| `B:NA:<causa>` | confirma o vazio, com a causa | 128 | nenhuma muda |
+| `B:recuo_fre` | dá valor a linhas vazias de 2011 e 2012 pelo FRE entregue até a data | 107 | 107 ganham valor (36 companhias; 2011-06 a 2012-03) |
+| `B:NA:<causa>` | confirma o vazio, com a causa | 124 | nenhuma muda |
 | `C:NA:escala_contradiz_capital` | esvazia o valor quando a escala de preço contradiz o capital | 6 | 2 perdem valor (BR_CVM_015369, 06/2016 e 09/2016); as outras 4 não são de fim de trimestre |
 
-Contra a capitalização da auditoria, 233 células de `me_documental` mudam, e todas têm `correcao_unica`. Nenhuma outra coluna antiga muda. O `preflight.py` confere isso célula a célula.
+Contra a capitalização da auditoria, 237 células de `me_documental` mudam, e todas têm `correcao_unica`. Nenhuma outra coluna antiga muda. O `preflight.py` confere isso célula a célula.
 
 Da capitalização, a formação lê só `me_documental` do mês da data de formação, que vira `market_value` (`marketdata/services/market_signals.py`). A formação não tem quebra por tamanho, carteira nem ranque. Por isso nenhuma outra célula muda nela.
 
@@ -29,7 +29,7 @@ Há três efeitos indiretos:
 2. **Cenários.** A contagem de um cenário só muda se o cenário exigir uma coluna que lê o valor de mercado.
 3. **Amostra principal.** Na configuração da v17, `ln_me`, `bm` e afins são opcionais. Por isso a amostra principal (11.771 observações) não pode mudar.
 
-### As marcas e uma decisão para o pesquisador
+### As marcas e a decisão do pesquisador
 
 As camadas da `rodada3` (linhagem, revisões, catálogo B3) são reaproveitadas sem mudança. Das colunas da formação, elas e as marcas leem só a data do valor de mercado (`market_value_date`), que não muda; o valor em si nenhuma lê. A comparação da formação prova isso.
 
@@ -42,9 +42,9 @@ As duas regras possíveis, iguais para todas as companhias, são:
 - **(a) A marca cobre só as correções da auditoria.** As camadas ficam as da `rodada3`: a marca continua nas 22 linhas da auditoria (mais as 3 do Bloco 8).
 - **(b) A marca cobre também toda linha da formação cujo mês tem `correcao_unica` que mudou o valor** (ganha, perde ou troca de valor; o vazio que continua vazio e os `B:NA` não mudam e não ganham a marca).
 
-**A regra (b) é a recomendada, e é a que a cadeia usa (`REGRA_MARCA = "b"` em [comum.py](comum.py)), aguardando a decisão do pesquisador.** Com ela, quem filtra pelas correções da curadoria viva acha também as da única; com (a), uma linha cujo valor de mercado mudou pela única ficaria sem a marca, ao contrário das 22 da auditoria. Para usar (a), troque a constante para `"a"` antes do `preflight.py`: o passo `marcas.py` não roda, `row_flags` fica o da `rodada3` e a trava reprova qualquer mudança na marca. Mudar a constante depois muda `comum.py`, e a cadeia recomeça do `preflight.py`.
+**O pesquisador decidiu pela regra (b) em 05/12/2026: a marca cobre também as linhas corrigidas pela única. É a que a cadeia usa (`REGRA_MARCA = "b"` em [comum.py](comum.py)).** Com ela, quem filtra pelas correções da curadoria viva acha também as da única; com (a), uma linha cujo valor de mercado mudou pela única ficaria sem a marca, ao contrário das 22 da auditoria. A regra (a), recusada, continua implementada: com a constante em `"a"`, o passo `marcas.py` não roda, `row_flags` fica o da `rodada3` e a trava reprova qualquer mudança na marca. Mudar a constante depois muda `comum.py`, e a cadeia recomeça do `preflight.py`.
 
-Na regra (b), [marcas.py](marcas.py) faz a camada nova como `data/research/base_viva_auditoria_20261128/montar.py` fez com a auditoria. O log da marca (`log_marca.csv`, de `comum.mark_log`) tem as linhas mensais com `correcao_unica` cujo `me_documental` difere de `me_documental_antes_unica` (233) e as 22 da auditoria. A camada é o `marcas.csv` da `rodada3` com a marca ligada, pela mesma regra de `row_flags` (`base._flag`, pelo mês de `market_value_date`), nas linhas que esse log acerta. Ela vai para uma pasta nova do staging, `C:/motor_execucoes/vivo_capunica/marcas`, com o sha256 de cada arquivo em `marcas/camada.json`.
+Na regra (b), [marcas.py](marcas.py) faz a camada nova como `data/research/base_viva_auditoria_20261128/montar.py` fez com a auditoria. O log da marca (`log_marca.csv`, de `comum.mark_log`) tem as linhas mensais com `correcao_unica` cujo `me_documental` difere de `me_documental_antes_unica` (237) e as 22 da auditoria. A camada é o `marcas.csv` da `rodada3` com a marca ligada, pela mesma regra de `row_flags` (`base._flag`, pelo mês de `market_value_date`), nas linhas que esse log acerta. Ela vai para uma pasta nova do staging, `C:/motor_execucoes/vivo_capunica/marcas`, com o sha256 de cada arquivo em `marcas/camada.json`.
 
 ## A cadeia
 
@@ -105,7 +105,7 @@ Nenhum script apaga staging: se uma pasta já existe, o script para.
 
 1. **[preflight.py](preflight.py)**: grava `preflight.json`, `preflight/protegidos.json` (o retrato) e `preflight/` (a previsão). Confere:
    - **a capitalização**:
-     - o sha256 do parquet é lido do `manifest.json` da curadoria **na hora**, sem ficar fixado, porque duas decisões pendentes ainda podem mudar até 4 + 3 linhas;
+     - o sha256 do parquet é lido do `manifest.json` da curadoria **na hora**, sem ficar fixado. As duas decisões que podiam mudar 4 + 3 linhas foram tomadas em 05/12/2026 (a outra posição da mesma data para a posição só aumento, que deu valor às 4 linhas da 022454, e a janela de 30 dias, que mantém as 3), mas a leitura na hora continua: qualquer regravação da capitalização recomeça a cadeia;
      - as partes são A, B e C;
      - a origem é a capitalização da auditoria (`2b6d4b36…`);
      - célula a célula, ela difere da origem só como descrito acima.
@@ -188,16 +188,16 @@ No painel de formação da v17:
 
 | | A | B:NA | B:recuo_fre | C |
 |---|---|---|---|---|
-| linhas lidas | 126 | 117 | 100 | 2 |
-| ganham valor | 5 (uma em cada data: 2012-03, 2016-09, 2017-06, 2017-09, 2019-03) | — | 100 (25 em 2011-06, 26 em 2011-09, 24 em 2011-12, 25 em 2012-03) | — |
+| linhas lidas | 126 | 113 | 104 | 2 |
+| ganham valor | 5 (uma em cada data: 2012-03, 2016-09, 2017-06, 2017-09, 2019-03) | — | 104 (26 em 2011-06, 27 em 2011-09, 25 em 2011-12, 26 em 2012-03) | — |
 | perdem valor | — | — | — | 2 |
 
 Na `base_principal` da v17:
 
 | | A | B:NA | B:recuo_fre |
 |---|---|---|---|
-| linhas lidas | 126 | 11 | 20 |
-| ganham valor | 5 (nas mesmas datas) | — | 20 (3 em 2011-06, 1 em 2011-09, 16 em 2012-03) |
+| linhas lidas | 126 | 10 | 21 |
+| ganham valor | 5 (nas mesmas datas) | — | 21 (3 em 2011-06, 1 em 2011-09, 17 em 2012-03) |
 | perdem valor | — | — | 0 |
 
 As linhas de A que não ganham valor só trocam de valor.
@@ -212,24 +212,24 @@ A formação e a base da rodada3 têm as datas e o universo da auditoria. Por is
 
 ### A previsão da marca
 
-O log da regra b tem 255 linhas mensais: 233 da única (124 `A:erro_provado`, 103 `B:recuo_fre`, 6 `C`) e 22 da auditoria. São 251 de fim de trimestre (229 da única), sem sobreposição entre as duas origens. Medido neste container sobre o painel de formação e a `base_principal` da v17 (os mesmos de `efeito_v17`), com a regra de `row_flags` (mês de `market_value_date`):
+O log da regra b tem 259 linhas mensais: 237 da única (124 `A:erro_provado`, 107 `B:recuo_fre`, 6 `C`) e 22 da auditoria. São 255 de fim de trimestre (233 da única), sem sobreposição entre as duas origens. Medido neste container sobre o painel de formação e a `base_principal` da v17 (os mesmos de `efeito_v17`), com a regra de `row_flags` (mês de `market_value_date`):
 
 | | formação | `base_principal` |
 |---|---|---|
 | `A:erro_provado` | 124 (as 2 vazias não ganham) | 124 |
-| `B:recuo_fre` | 100 | 20 |
+| `B:recuo_fre` | 104 | 21 |
 | `C` | 2 | 0 |
-| **ganham a marca na regra b** | **226** | **144** |
+| **ganham a marca na regra b** | **230** | **145** |
 | da auditoria (já marcadas na rodada3) | 22 | 22 |
 
-Na v17, o casamento pelo mês de `market_value_date` e pelo da data de formação dão as mesmas 226 linhas, sem desencontro. Na regra a, nenhuma linha ganha a marca.
+Na v17, o casamento pelo mês de `market_value_date` e pelo da data de formação dão as mesmas 230 linhas, sem desencontro (recontado em 05/12/2026 sobre a capitalização decidida). Na regra a, nenhuma linha ganha a marca.
 
 Para a rodada3, o `preflight.py` mede o mesmo, para as duas regras, em `preflight/previsao.json` (chave `marca`), `previsao_marca.csv` e `log_marca.csv`:
 - na formação B da rodada3, contra o `marcas.csv` que a `rodada3_base` leu (deve ter 25 linhas marcadas: as 22 da auditoria e as 3 do Bloco 8);
 - em `base_principal` e `observacoes_auditadas` da `viva_20261125_rodada3`, contra a coluna da marca;
 - por origem e por data, e o desencontro entre os dois casamentos por mês.
 
-Espera-se perto de 226 linhas novas na formação (251 marcadas ao todo) e de 144 na `base_principal`. Os números que valem são os de `marcas/camada.json` e `trava.json`.
+Espera-se perto de 230 linhas novas na formação (255 marcadas ao todo) e de 145 na `base_principal`. Os números que valem são os de `marcas/camada.json` e `trava.json`.
 
 Pela tabela da capitalização, as datas que podem mudar são as 49 com alguma linha de fim de trimestre que muda. Algumas datas aparecem em mais de uma parte:
 - as 4 datas de 2011-06 a 2012-03, por B;
@@ -240,7 +240,7 @@ Nessas datas, os limites de `bm`, `ln_bm` e `bm_pl_total` podem andar.
 
 ## Quando a cadeia para
 
-- **"a capitalização única mudou depois do preflight".** Uma das decisões pendentes regravou o parquet. Recomece do `preflight.py`, depois de apagar as pastas de staging (com autorização).
+- **"a capitalização única mudou depois do preflight".** O parquet foi regravado (as decisões de 05/12/2026 já estão nele; outra mudança da curadoria regravaria de novo). Recomece do `preflight.py`, depois de apagar as pastas de staging (com autorização).
 - **Um limite sem prova.** Confira `trava/causas/propagacao_limites.csv`:
   - `recalculado_igual_a` ou `recalculado_igual_b` falso: a população reconstruída não é a da preparação. Confira as colunas de admissibilidade em `observacoes_auditadas` antes de mexer na regra;
   - `linhas_sem_causa` preenchido: outra linha da população mudou. Isso é defeito, não efeito da capitalização.
