@@ -1,6 +1,6 @@
 """Extrato só de leitura da trilha da revenue_ttm nas células vazias pela trava de quebra (011207, 022012), nas duas visões.
 Uso: python -I trilha.py <pasta da rodada (C:/motor_execucoes/vivo_rodada3)> <csv de saída>.
-Cada linha é uma conta usada por uma rota (soma dos quatro trimestres, rota do acumulado, derivação rejeitada), com documento, escopo, período e valor, unida às entradas pela canonical_id."""
+Linhas: o candidato da série aceita de trimestres (accepted_quarters_candidate, com bloqueios, alertas e os quatro trimestres), o resultado de cada rota (valor_rota) e cada conta usada por uma rota (soma dos quatro trimestres, rota do acumulado, derivação rejeitada), com documento, escopo, período e valor, unida às entradas pela canonical_id."""
 import json, sys
 from pathlib import Path
 import polars as pl
@@ -12,7 +12,7 @@ VIEWS = {'pit': ('pit/reintegrado/analytical_long.parquet', 'insumos/current_can
 ROUTE_KEYS = ('reported_route', 'quarter_sum_route', 'accumulated_route', 'original_route', 'selected_route', 'rejected_derivation', 'reported', 'derived')
 def walk(node, path, out, routes):
     if isinstance(node, dict):
-        if path and path[-1].endswith('_route') and ('value' in node or 'reasons' in node):
+        if path and path[-1].endswith('_route') and 'origins' in node:
             routes.append(('/'.join(path), node.get('value'), '|'.join(node.get('reasons') or []), node.get('formula')))
         vals = {c.get('canonical_id'): (c.get('analytic_value'), c.get('available_date')) for c in node.get('account_controls') or []}
         for cid in node.get('equivalent_candidates') or []:
@@ -21,7 +21,7 @@ def walk(node, path, out, routes):
             if cid not in (node.get('equivalent_candidates') or []):
                 out.append((path, cid, v, d))
         for k, v in node.items():
-            if k in ('account_controls', 'equivalent_candidates', 'description_equivalence', 'origins'):
+            if k in ('account_controls', 'equivalent_candidates', 'description_equivalence', 'origins', 'accepted_quarters_candidate'):
                 continue
             walk(v, path + [k] if k in ROUTE_KEYS else path, out, routes)
     elif isinstance(node, list):
@@ -40,6 +40,14 @@ for view, (alp, accp) in VIEWS.items():
                 'valor_celula': r['value'], 'reasons': '|'.join(r['reasons'] or []), 'knowledge_date': str(r['knowledge_date']), 'observation_document': r['observation_document']}
         out, routes = [], []
         walk(json.loads(r['calculation_json'] or '{}'), [], out, routes)
+        cand = json.loads(r['calculation_json'] or '{}').get('accepted_quarters_candidate')
+        if cand:
+            rows.append({**base, 'rota': 'accepted_quarters_candidate', 'valor_rota': float(cand['value_decimal']) if cand.get('value_decimal') else None,
+                         'reasons_rota': '|'.join(cand.get('blockers') or []), 'formula_rota': 'alerts=' + '|'.join(cand.get('alerts') or [])})
+            for q in cand.get('components') or []:
+                rows.append({**base, 'rota': 'accepted_quarters_candidate/componente', 'valor_conta': q.get('value'), 'available_date': q.get('knowledge_date'),
+                             'escopo_conta': 'consolidado' if q.get('consolidated') else 'individual', 'document_id': str(q.get('observation_document')),
+                             'end_date': str(q.get('reference_date')), 'formula_rota': q.get('calculation_route'), 'canonical_id': '|'.join(q.get('canonical_components') or [])})
         for rp, rv, rr, rf in routes:
             rows.append({**base, 'rota': rp, 'valor_rota': rv, 'reasons_rota': rr, 'formula_rota': rf})
         seen = set()

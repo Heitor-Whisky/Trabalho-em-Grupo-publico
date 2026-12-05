@@ -16,21 +16,33 @@
 
 ## Resumo: as seis células vazias pela trava de quebra
 
-| Visão | Célula | Alvo `consolidated` | Regra proposta | Valor (R$) | known_at |
-|---|---|---|---|---|---|
-| PIT | 011207 2013-09-30 | true | proven_value | 9.178.000 | 2014-04-04 |
-| PIT | 022012 2013-09-30 | false | proven_value | 809.724.000 | 2013-11-06 |
-| PIT | 022012 2018-09-30 | false | proven_value | 306.832.000 | 2018-11-07 |
-| PIT | 022012 2019-06-30 | true | proven_value | 314.674.000 | 2019-08-14 |
-| Reapresentada | 011207 2011-09-30 | false | proven_value | 101.655.000 | 2013-04-16 |
-| Reapresentada | 011207 2013-09-30 | true | proven_value | 9.178.000 | 2014-11-14 |
+Como a trava funciona (`marketdata/services/accepted_quarters.py`, linhas 223-237):
+- A trava bloqueia o **candidato da série aceita de trimestres**, isto é, a soma dos quatro trimestres aceitos (`accepted_quarters_candidate`).
+- `keep_sum` libera esse candidato. Os bloqueios de escopo e de corte viram alertas, não impedem o valor.
+- `proven_value` troca o candidato pelo valor da prova.
+- A chave da exceção é (company_id, consolidated, reference_date), uma por célula (`marketdata/live/breaks.py`). Uma entrada com `visoes` restrita a uma visão **esvazia a célula na outra visão** (`for_view`).
 
-**Por que proven_value e não keep_sum, mesmo quando a soma bate:**
-- Nas seis células, a rota da soma tem outro motivo de rejeição além da trava de quebra. São eles: `incompatible_comparative_accounting_basis`, `accounting_basis_unproven_after_restatement` ou `account_period_not_available_at_cutoff`.
-- keep_sum só tira a trava, então a célula continuaria NA.
-- Em todas as seis, a rota do acumulado fecha com contas de documento, e esse é o valor proposto. Onde existe soma calculada, ela fica a menos de R$ 2 mil dele, diferença de arredondamento.
+| Visão | Célula | Alvo `consolidated` | Candidato da trava (soma) | Regra proposta | Valor (R$) | known_at |
+|---|---|---|---|---|---|---|
+| PIT | 011207 2013-09-30 | true | 2.082 mil (com dois zeros de coluna inexistente) | proven_value | 9.178.000 | 2014-04-04 |
+| Reapresentada | 011207 2013-09-30 | true | 9.176 mil (certo) | a mesma entrada proven_value (ver abaixo) | 9.178.000 | 2014-04-04 |
+| Reapresentada | 011207 2011-09-30 | false | 101.655 mil (certo) | keep_sum | 101.655.000 | — |
+| PIT | 022012 2019-06-30 | true | 314.676 mil (certo) | keep_sum | 314.676.000 | — |
+| PIT | 022012 2018-09-30 | false | 295.787 mil (mistura bases) | **decisão aberta**: proven_value 306.832.000 ou empty | — | 2018-11-07 |
+| PIT | 022012 2013-09-30 | false | 920.478 mil (mistura bases) | **decisão aberta**: proven_value 809.724.000 ou empty | — | 2013-11-06 |
 
-**Ressalva:** em 022012 2013-09 e 2018-09, o valor anual na base nova é **construído**: a conta 3.01 mais (ou menos) o valor de uma nota explicativa do mesmo documento. Ele não sai de uma conta reportada já reapresentada. Nos dois casos, a DFP seguinte reapresentou exatamente esse número. Se a regra de 29/11 aceitar só contas 3.01 reportadas, essas duas células ficam **empty**.
+**Notas sobre as entradas:**
+- **011207 2013-09-30, consolidado:** as duas visões compartilham a chave, então cabe uma entrada só. Proponho `proven_value` 9.178.000 nas duas visões, sem `visoes`, com os documentos do corte do PIT (36116 e 36120).
+  - Na visão reapresentada, a soma (9.176) e a rota (9.178) diferem só por R$ 2 mil. É o arredondamento do 3T13 consolidado: a coluna informa 6.033, contra 8.225 − 2.191 = 6.034.
+- **022012, entradas da Mills:** se forem aprovadas, devem valer nas duas visões (sem `visoes`). Com `visoes: ["pit"]`, a visão reapresentada ficaria vazia, e hoje ela tem 809.724, 306.834 e 314.676.
+  - Em 2019-06, keep_sum é a regra também na reapresentada, onde o candidato é o mesmo (314.676).
+  - Em 2018-09, um proven_value de 306.832 trocaria o 306.834 da reapresentada (diferença de R$ 2 mil).
+- **Decisão aberta nas duas células da Mills, em forma de regra igual para todas as companhias:** "Quando uma companhia reapresenta comparativos por reclassificação (operação descontinuada, ou mudança de linha de receita) e a ponte para o anual anterior na base nova só existe como valor de nota explicativa de um documento já conhecido no corte, essa nota conta como prova (proven_value) ou a célula fica NA (empty)?"
+  - Nos dois casos, a DFP seguinte reapresentou exatamente o número construído: 296.282 e 665.474. Essa coincidência só é visível depois do corte, então serve como conferência, não como prova no corte.
+  - A prova parcial (commit 03ba522) dizia "empty" para 2018-09. Isso fica revisto: empty é uma das duas opções, não a conclusão.
+- **Por que a trava pegou cada célula:**
+  - 011207: as quebras de 2011-06, 2011-09, 2013-06 e 2013-09 vêm todas de "direto = 0". É coluna de trimestre inexistente, não mudança de apresentação.
+  - 022012: as quebras são as de 2013-06 (operação descontinuada) e 2018-09 (reclassificação de vendas de imobilizado). Em 2019-06 o candidato está certo: o 3T18 de 72.734 já está na base nova.
 
 A 011207 PIT 2011-09-30 também está vazia, mas por outra causa (`valid_ttm_routes_disagree`, sem a trava de quebra). Está fora das seis células. O mecanismo é o mesmo da seção abaixo.
 
@@ -82,9 +94,7 @@ A 011207 PIT 2011-09-30 também está vazia, mas por outra causa (`valid_ttm_rou
 - Soma: 6.033 (42682) + 1.061 (40790) + 1.129 (39472) + 953 (DFP) = 9.176. Rejeitada por `incompatible_comparative_accounting_basis`, porque mistura trimestres individuais anteriores a 16/09/2013 com o consolidado.
 - Rota do acumulado: 16.663 + 8.225 − 15.710 = 9.178.
 
-**Regra: proven_value**
-- **Valor:** R$ 9.178.000.
-- **Contas e documentos:**
+**Regra:** a mesma entrada proven_value do PIT (9.178.000; documentos 36116 e 36120), porque a chave é uma só por célula. Se a escolha fosse só esta visão, keep_sum bastaria: o candidato é 9.176, com o 4T12 de 953 vindo da própria DFP 2012 v1 36116. A conferência pela rota da visão reapresentada:
 
   | Documento | Conta | Período | Escopo | Valor |
   |---|---|---|---|---|
@@ -92,26 +102,16 @@ A 011207 PIT 2011-09-30 também está vazia, mas por outra causa (`valid_ttm_rou
   | ITR 3T14 42682 | 3.01 | 9M13 | consolidado | 8.225 |
   | ITR 3T13 36120 | 3.01 | 9M12 | consolidado | 15.710 |
 
-- **known_at:** 2014-11-14.
+- Na rota da visão reapresentada, o documento mais tardio é de 2014-11-14.
 
 ### Reapresentada 011207 2011-09-30 (alvo individual)
 
 **Trilha:**
-- Soma: 3T11 25.164 (26129) + 2T11 23.289 (26034) + 1T11 24.182 + 4T10 29.020 (= 109.521 − 80.501) = 101.655. Rejeitada por `incompatible_comparative_accounting_basis`.
-- Rota do acumulado: 109.521 (DFP 2011 v2 16052, comparativo de 2010) + 72.635 − 80.501 (ITR 3T11 12833) = **101.655**.
-- As duas rotas dão o mesmo número.
+- Candidato da trava: 4T10 29.020 (DFP 2010 v2, 6024) + 1T11 24.182 (ITR 1T11, 7894) + 2T11 23.289 (observação 11054; valor do comparativo do ITR 2T12, 26034) + 3T11 25.164 (observação 12833; valor do comparativo do ITR 3T12, 26129) = **101.655**. Todos individuais, todos com o trimestre verdadeiro.
+- Rota do acumulado: 109.521 (comparativo 2010 da DFP 2011 v2, 16052) + 72.635 (9M11, tomado pela trilha do comparativo do ITR 3T12, 26129) − 80.501 (9M10, do ITR 3T11, 12833) = **101.655**. As duas rotas dão o mesmo número.
+- Fora da trava, a rota original tem o motivo `incompatible_comparative_accounting_basis`. Não investiguei esse motivo: a célula é toda individual, então não é mistura de escopo. Ele não pesa na regra, porque com keep_sum o candidato o trata só como alerta (`existing_ttm_scope_or_conflict_requires_resolution`).
 
-**Regra: proven_value**
-- **Valor:** R$ 101.655.000.
-- **Contas e documentos:**
-
-  | Documento | Conta | Período | Escopo | Valor |
-  |---|---|---|---|---|
-  | DFP 2011 v2 16052 | 3.01 | 2010 | individual | 109.521 |
-  | ITR 3T11 12833 | 3.01 | 9M11 | individual | 72.635 |
-  | ITR 3T11 12833 | 3.01 | 9M10 | individual | 80.501 |
-
-- **known_at:** 2013-04-16. É a data do documento mais tardio da soma (26129). A rota sozinha já estaria conhecida em 2012-04-09.
+**Regra: keep_sum.** O valor resultante é R$ 101.655.000.
 
 ---
 
@@ -134,7 +134,7 @@ A 011207 PIT 2011-09-30 também está vazia, mas por outra causa (`valid_ttm_rou
 - A nota 32 da DFP 2017 v3 (72387, entregue em 2018-03-19) informa a receita das vendas de sucata do imobilizado de locação em 2017: **5.017** (custo 24.655).
 - A DFP 2018 (81207, de 2019-03-14) reapresenta 2017 exatamente como 291.265 + 5.017 = 296.282. O custo também bate: 24.655.
 
-**Regra: proven_value**
+**Regra: decisão aberta (ver o resumo).** Se a nota conta como prova, proven_value:
 - **Valor:** R$ 306.832.000 = (291.265 + 5.017) + 233.748 − 223.198.
 - **Contas e documentos:**
 
@@ -146,7 +146,7 @@ A 011207 PIT 2011-09-30 também está vazia, mas por outra causa (`valid_ttm_rou
   | ITR 3T18 78751 | 3.01 | 9M17 reapresentado | individual | 223.198 |
 
 - **known_at:** 2018-11-07.
-- **Alternativa:** empty, se valor construído a partir de nota explicativa não for aceito.
+- **Se a nota não conta:** empty. O candidato da trava (295.787) mistura as bases e fica bloqueado.
 - **Conferência:** a visão reapresentada dá 306.832 pela rota e 306.834 pela soma.
 - **Correção:** isto substitui o "empty" da prova parcial (commit 03ba522).
 
@@ -165,7 +165,7 @@ A 011207 PIT 2011-09-30 também está vazia, mas por outra causa (`valid_ttm_rou
   - total 879.274, sem eliminações.
 - Logo, a receita sem a divisão é 879.274 − 213.800 = **665.474**. É exatamente o comparativo de 2012 que a DFP 2013 (35121, de 2014-03-11) publicaria.
 
-**Regra: proven_value**
+**Regra: decisão aberta (ver o resumo).** Se a nota conta como prova, proven_value:
 - **Valor:** R$ 809.724.000 = (879.274 − 213.800) + 622.208 − 477.958.
 - **Contas e documentos:**
 
@@ -177,7 +177,7 @@ A 011207 PIT 2011-09-30 também está vazia, mas por outra causa (`valid_ttm_rou
   | ITR 3T13 32380 | 3.01 | 9M12 reapresentado | individual | 477.958 |
 
 - **known_at:** 2013-11-06.
-- **Alternativa:** empty, com a mesma ressalva de valor construído.
+- **Se a nota não conta:** empty. O candidato da trava (920.478) soma o 4T12 de 246.809 e o 1T13 de 239.889 da base antiga, ainda com a divisão.
 - **Conferência:** a visão reapresentada dá 809.724.
 
 ### PIT 022012 2019-06-30 (alvo consolidado; observação ITR 2T19 v2 86506, entregue em 2019-08-14)
@@ -193,17 +193,8 @@ A 011207 PIT 2011-09-30 também está vazia, mas por outra causa (`valid_ttm_rou
 - Soma: faltam os trimestres consolidados de 3T18 a 1T19 (`accounting_basis_context_insufficient`).
 - A quebra que atinge a célula é a do 3T18 (78751). Ela já foi explicada acima: o 3T18 de 72.734 está certo na base nova.
 
-**Regra: proven_value**
-- **Valor:** R$ 314.674.000 = 304.189 + 171.500 − 161.015.
-- **Contas e documentos:**
-
-  | Documento | Conta | Período | Escopo | Valor |
-  |---|---|---|---|---|
-  | DFP 2018 81207 | 3.01 | 2018 | individual (= consolidado, sem controlada) | 304.189 |
-  | ITR 2T19 86506 | 3.01 | 1S19 | consolidado | 171.500 |
-  | ITR 2T19 86506 | 3.01 | 1S18 | consolidado | 161.015 |
-
-- A v1 (86471, de 2019-08-13) tem os mesmos números.
-- **known_at:** 2019-08-14.
-- **Conferência:** a soma por trimestres dá 72.734 + 70.441 + 71.045 + 100.455 = 314.675. A visão reapresentada dá 314.676 pela soma e 314.674 pela rota.
-- keep_sum valeria economicamente, mas não preenche o PIT, porque a soma não tem os trimestres consolidados.
+**Regra: keep_sum.**
+- **Candidato da trava:** 72.734 (3T18, 78751, base nova) + 70.441 (4T18 = 304.189 − 233.748, DFP 2018 81207) + 71.046 (1T19, 83063) + 100.455 (2T19 consolidado, 86506) = **R$ 314.676.000**.
+- Os três primeiros trimestres são individuais, que é o mesmo que consolidado, porque não havia controlada até a Solaris.
+- O alerta `accepted_quarters_dimension_mismatch:consolidated` é exatamente essa mistura, e está provado inócuo pela tabela de controladas.
+- **Conferência pela rota do acumulado:** 304.189 (DFP 2018 81207) + 171.500 − 161.015 (ITR 2T19 86506; a v1 86471 tem os mesmos números) = 314.674. A diferença para a soma é de R$ 2 mil, arredondamento.
