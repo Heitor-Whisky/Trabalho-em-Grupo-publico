@@ -1,5 +1,6 @@
-"""Passo 4: o painel da rodada4 contra o do latest (capunica_base, que é o painel da rodada3), célula a célula, com o recibo, o manifest, a fila de curadoria e a convenção do TTM.
-Grava conferencia_painel.json (tudo_ok e os sha256 dos arquivos conferidos) e painel/celulas_painel.csv (as células que mudaram, com a classe).
+"""Passo 4a: o painel da rodada4 contra o do latest (capunica_base, que é o painel da rodada3), célula a célula, com o recibo, o manifest, a fila de curadoria e a convenção do TTM.
+Grava conferencia_painel.json (tudo_ok e os sha256 dos arquivos conferidos) e painel/celulas_painel.csv (as células que mudaram, com a classe). O nome do CSV vem de --saida
+(comum.cells_name): a conferência do registrado grava painel/celulas_painel_registrado.csv e não toca a evidência da do staging.
 
 Executar da raiz, depois de publicar --so-montar: python data/audits/rodada4_20261205/conferir_painel.py
 Depois do registro (só com a confirmação do pesquisador), de novo sobre o release registrado: ... conferir_painel.py --release data/live/rodada4 --saida conferencia_painel_registrado.json
@@ -23,7 +24,7 @@ from pathlib import Path
 import polars as pl
 
 from comum import (DECISIONS, DROPPED, EXCEPTIONS, LIVE, NEW_EXCEPTIONS, O, OLD_RUN, PREVIOUS, ROOT, RULE_FILE, RULE_ID, RUN, STAGED, UNIT_ANCHOR,
-                   approved_preflight, expected_check, panel_cells, queue_check, read_json, rel, require_snapshot, schema_check, sha, single_ttm, unit_factor, write_json)
+                   approved, approved_preflight, cells_name, expected_check, panel_cells, queue_check, read_json, rel, require_snapshot, schema_check, sha, single_ttm, unit_factor, write_json)
 
 KEYS = pl.DataFrame([{"company_id": e["company_id"], "reference_date": e["reference_date"]} for e in NEW_EXCEPTIONS]).unique()
 CHECKED_FILES = ("painel_fundamentos.parquet", "dicionario.parquet", "documentos.parquet", "linhagem_pit.parquet", "linhagem_reapresentado.parquet",
@@ -123,9 +124,15 @@ def main():
     parser.add_argument("--release", type=Path, default=STAGED)
     parser.add_argument("--saida", default="conferencia_painel.json")
     args = parser.parse_args()
-    approved_preflight() if args.release == STAGED else None
-    require_snapshot()
     new_dir, old_dir = (args.release if args.release.is_absolute() else ROOT / args.release), LIVE / PREVIOUS
+    staged = new_dir.resolve() == STAGED.resolve()
+    if not staged and args.saida == "conferencia_painel.json":
+        sys.exit("a conferência de outro release que não o montado grava noutro arquivo: use --saida conferencia_painel_registrado.json")
+    approved_preflight()
+    if not staged:
+        approved("conferencia_painel.json")  # o registrado só se confere depois de o montado ter aprovado
+    require_snapshot()
+    cells_csv = cells_name(args.saida)
     receipt = read_json(new_dir / "release.json")
     old, new = panel(old_dir / "painel_fundamentos.parquet"), panel(new_dir / "painel_fundamentos.parquet")
     anchor = old.filter((pl.col("company_id") == UNIT_ANCHOR["company_id"]) & (pl.col("reference_date") == UNIT_ANCHOR["reference_date"]))
@@ -142,7 +149,7 @@ def main():
     cells = panel_cells(old.drop(DROPPED, strict=False), new, rule, KEYS, factor)
     out = O / "painel"
     out.mkdir(exist_ok=True)
-    cells.write_csv(out / "celulas_painel.csv")
+    cells.write_csv(out / cells_csv)
     by_class = {c: n for c, n in cells.group_by("classe").len().sort("classe").iter_rows()}
     unexpected = cells.filter(pl.col("classe") == "inesperada")
     expected = expected_check(new, old, factor)
@@ -157,11 +164,11 @@ def main():
     require_snapshot()
     parts = ("preparo", "recibo", "manifest", "esquema", "tabelas", "celulas", "ttm_policy_sha256", "fila")
     res["tudo_ok"] = all(res[k]["ok"] for k in parts)
-    res["sha256"] = {n: sha(new_dir / n) for n in CHECKED_FILES if (new_dir / n).exists()} | {"celulas_painel.csv": sha(out / "celulas_painel.csv")}
+    res["sha256"] = {n: sha(new_dir / n) for n in CHECKED_FILES if (new_dir / n).exists()} | {cells_csv: sha(out / cells_csv)}
     write_json(O / args.saida, res)
     print(json.dumps({k: res[k]["ok"] for k in parts} | {"celulas": by_class}, ensure_ascii=False, default=str))
     if not res["tudo_ok"]:
-        sys.exit(f"o painel da rodada4 difere do esperado: veja {args.saida} (partes com ok falso) e painel/celulas_painel.csv (classe inesperada)")
+        sys.exit(f"o painel da rodada4 difere do esperado: veja {args.saida} (partes com ok falso) e painel/{cells_csv} (classe inesperada)")
 
 
 if __name__ == "__main__":

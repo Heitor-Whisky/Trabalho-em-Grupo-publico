@@ -1,10 +1,11 @@
 """Passo 1 (só leitura): o estado antes da rodada4. Grava preflight.json e preflight/protegidos.json (o retrato das pastas protegidas e só de leitura).
 
-Executar da raiz: python data/audits/rodada4_20261205/preflight.py
+Executar da raiz: python data/audits/rodada4_20261205/preflight.py [--retomar]
 Confere, e para (código 1) no que não estiver como esperado:
 - git: o commit atual descende de 1695c84 (o master com a saída do ticker, as 5 exceções, a ordem das linhas novas e a fila com registro) e não há mudança local em marketdata/,
-  nos arquivos de data/live que a rodada lê nem nos scripts desta pasta; o código tem as quatro mudanças (DROPPED_COLUMNS, v10d_ticker opcional na formação, a fila com
-  carry e a conferência de um ttm_policy_sha256 por visão);
+  nos arquivos de data/live que a rodada lê nem nos scripts desta pasta (comum.WATCHED); o código tem as quatro mudanças (DROPPED_COLUMNS, v10d_ticker opcional na formação,
+  a fila com carry e a conferência de um ttm_policy_sha256 por visão). Os passos seguintes amarram o commit pelo fecho do motor (comum.ENGINE_PATHS): um commit que só mexe
+  em documentação ou num script de conferência não invalida o preflight;
 - disco: C:/ com pelo menos MIN_FREE_GB livres (o preparo da rodada inteira exige 52 GB e a rodada escreve cerca de 27 GB; a margem cobre a publicação e a base);
 - nenhuma tarefa destacada ativa (uma rodada pesada por vez);
 - a safra: SAFRA (comum.py) é a do preparo.json da rodada3, com manifest; uma safra mais nova em data/raw/safras para a cadeia (LEIA_ME.md, "Qual safra");
@@ -13,7 +14,14 @@ Confere, e para (código 1) no que não estiver como esperado:
   válidas (curation.load_decisions), o arquivo de regra da rodada4 válido (rules.load);
 - o catálogo: o latest é a capunica_base, cujo painel é o da rodada3 (o mesmo sha256), e rodada4 e rodada4_base estão livres (catálogo, data/live e staging);
 - as pastas protegidas e só de leitura: o retrato (tamanho e data de cada arquivo, sem seguir junction); nenhuma saída da cadeia cai dentro delas.
+
+--retomar: para rodar o preflight de novo depois do passo 2 (por exemplo, depois de mudar comum.py com decisão escrita, ou de um commit no fecho do motor). Aceita o staging
+da rodada (C:/motor_execucoes/vivo_rodada4) quando o preparo.json dele é o da cadeia (conferir_painel.check_preparo: a safra, o ponto de partida, os documentos, as versões e
+as quebras da rodada3, mais as 5 exceções), o staging da base, e o registro da rodada4 já feito (latest rodada4 com anterior capunica_base). Nunca aceita a base copiada
+(data/live/bases/viva_20261125_rodada4) nem o release rodada4_base. Exige o retrato das pastas protegidas igual ao do preflight anterior, quando há um.
+Um preflight que reprova não apaga a aprovação anterior: se preflight.json aprovado existe, o resultado reprovado vai para preflight_reprovado.json.
 """
+import argparse
 import json
 import shutil
 import sys
@@ -21,12 +29,11 @@ from pathlib import Path
 
 
 from comum import (PREFLIGHT_IDENTITY, BASE_COMMIT, BASE_LABEL, BASE_STAGING, CATALOG, DECISIONS, DECISIONS_COUNT, ENGINE, EXCEPTIONS, LABEL, LIVE, NEW_BASE, O, OLD_RUN, PREVIOUS,
-                   PANEL_OF_PREVIOUS, PROTECTED, READ_ONLY, ROOT, RULE_FILE, RUN, SAFRA, SAFRAS, SNAPSHOT, VERSIONS, assert_writable, folders, git, identity, new_exceptions,
-                   read_json, rel, sha, snapshot, write_json)
+                   PANEL_OF_PREVIOUS, PROTECTED, READ_ONLY, ROOT, RULE_FILE, RUN, SAFRA, SAFRAS, SNAPSHOT, VERSIONS, assert_writable, folders, git, identity, keep_approved,
+                   local_changes, new_exceptions, read_json, rel, sha, snapshot, snapshot_changes, write_json)
 
 MIN_FREE_GB = 60  # 52 do preparo inteiro (update.MIN_FREE_GB) + 8 de margem para a publicação (cerca de 2 GB), a formação e a base (cerca de 3 GB)
-WATCHED = ["marketdata", "data/live/quebras_excecoes.json", "data/live/curadoria_decisoes.json", "data/live/versoes_fora.json", "data/live/regras_curadas.json",
-           "data/live/regras_release", "data/audits/rodada4_20261205/comum.py", "data/audits/rodada4_20261205/preflight.py"]
+MIN_FREE_GB_RESUME = 10  # na retomada a rodada já está no disco: sobra a publicação, a formação e a base
 
 
 def check_git() -> dict:
@@ -34,7 +41,7 @@ def check_git() -> dict:
     import subprocess
 
     ancestor = subprocess.run(["git", "merge-base", "--is-ancestor", BASE_COMMIT, "HEAD"], cwd=ROOT).returncode == 0
-    dirty = [line for line in git("status", "--porcelain", "--", *WATCHED).splitlines() if line.strip()]
+    dirty = local_changes()
     from marketdata.live import curation, release, update
     from marketdata.services import formation_panel
 
@@ -46,9 +53,10 @@ def check_git() -> dict:
             "ok": ancestor and not dirty and all(code.values())}
 
 
-def check_disk() -> dict:
+def check_disk(resume: bool = False) -> dict:
     free = shutil.disk_usage(ENGINE.anchor if ENGINE.anchor else "C:/").free / 1e9
-    return {"livre_gb": round(free, 1), "exigido_gb": MIN_FREE_GB, "ok": free >= MIN_FREE_GB}
+    need = MIN_FREE_GB_RESUME if resume and RUN.exists() else MIN_FREE_GB
+    return {"livre_gb": round(free, 1), "exigido_gb": need, "ok": free >= need}
 
 
 def check_jobs() -> dict:
@@ -116,7 +124,22 @@ def check_inputs(preparo: dict) -> dict:
     return out
 
 
-def check_catalog() -> dict:
+def chain_preparo() -> dict:
+    """O preparo.json do staging da rodada é o da cadeia (o mesmo critério de conferir_painel.py)."""
+    if not (RUN / "preparo.json").exists():
+        return {"ok": False, "motivo": f"{RUN} existe sem preparo.json: o staging não é o de um preparo completo (apagar pede autorização)"}
+    from conferir_painel import check_preparo
+
+    return check_preparo()
+
+
+def registered_panel(releases: dict) -> dict:
+    """O registro da rodada4 já feito: latest rodada4, com anterior capunica_base."""
+    receipt = read_json(LIVE / LABEL / "release.json") if (LIVE / LABEL / "release.json").exists() else {}
+    return {"registrado": LABEL in releases, "anterior": receipt.get("anterior"), "ok": LABEL in releases and receipt.get("anterior") == PREVIOUS}
+
+
+def check_catalog(resume: bool = False) -> dict:
     catalog = read_json(CATALOG)
     releases = catalog.get("releases", {})
     prev, panel_rel = LIVE / PREVIOUS, LIVE / PANEL_OF_PREVIOUS
@@ -128,35 +151,61 @@ def check_catalog() -> dict:
     free = {"catalogo": [x for x in (LABEL, BASE_LABEL) if x in releases], "data_live": [rel(p) for p in (LIVE / LABEL, LIVE / BASE_LABEL, NEW_BASE) if p.exists()],
             "staging": [str(p) for p in (RUN, BASE_STAGING) if p.exists()]}
     out = {"latest": catalog.get("latest"), "esperado": PREVIOUS, "sha256_catalogo": sha(CATALOG), "painel": panel_sha, "fila_do_anterior": queue,
-           "fila_existe": bool(queue) and (prev / queue).exists(), "ocupados": free}
-    out["ok"] = (catalog.get("latest") == PREVIOUS and PREVIOUS in releases and panel_sha["anterior"] is not None
+           "fila_existe": bool(queue) and (prev / queue).exists(), "ocupados": free, "retomada": resume}
+    latest_ok = catalog.get("latest") == PREVIOUS
+    if resume:
+        # Aceitos na retomada: o staging da rodada com o preparo da cadeia, o staging da base e o registro da rodada4. Nunca a base copiada nem o rodada4_base.
+        accepted = {}
+        if RUN.exists():
+            accepted["staging_da_rodada"] = chain_preparo()
+        if BASE_STAGING.exists():
+            accepted["staging_da_base"] = {"ok": True}
+        if LABEL in releases or (LIVE / LABEL).exists():
+            accepted["registro_da_rodada4"] = registered_panel(releases)
+            latest_ok = catalog.get("latest") == LABEL and accepted["registro_da_rodada4"]["ok"]
+        out["aceitos_na_retomada"] = accepted
+        free = {"catalogo": [x for x in free["catalogo"] if x != LABEL or "registro_da_rodada4" not in accepted],
+                "data_live": [p for p in free["data_live"] if p != rel(LIVE / LABEL) or "registro_da_rodada4" not in accepted],
+                "staging": []}
+        out["ocupados_nao_aceitos"] = free
+        if not all(a["ok"] for a in accepted.values()):
+            free["staging"] = [k for k, a in accepted.items() if not a["ok"]]
+    out["ok"] = (latest_ok and PREVIOUS in releases and panel_sha["anterior"] is not None
                  and panel_sha["anterior"] == panel_sha[PANEL_OF_PREVIOUS] == panel_sha["recibo_do_anterior"] and out["fila_existe"] and not any(free.values()))
     return out
 
 
 def main():
-    checks = {"git": check_git(), "disco": check_disk(), "tarefas": check_jobs()}
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--retomar", action="store_true", help="aceita o staging e o registro da cadeia (ver o docstring)")
+    args = parser.parse_args()
+    checks = {"git": check_git(), "disco": check_disk(args.retomar), "tarefas": check_jobs()}
     if not (OLD_RUN / "preparo.json").exists():
         sys.exit(f"{OLD_RUN / 'preparo.json'} ausente: sem ele não há como saber a safra e o ponto de partida da rodada3")
     preparo = read_json(OLD_RUN / "preparo.json")
     checks["safra"] = check_safra()
     checks["insumos"] = check_inputs(preparo)
-    checks["catalogo"] = check_catalog()
+    checks["catalogo"] = check_catalog(args.retomar)
     assert_writable(RUN, BASE_STAGING, NEW_BASE, LIVE / LABEL, LIVE / BASE_LABEL, O / "preflight.json")
     resolved = [str(p) for p in folders([*PROTECTED, *READ_ONLY])]
-    SNAPSHOT.parent.mkdir(parents=True, exist_ok=True)
     shot = snapshot()
-    SNAPSHOT.write_text(json.dumps(shot, ensure_ascii=False) + "\n", encoding="utf8")
     checks["protegidos"] = {"pastas": resolved, "ausentes": [k for k, v in shot.items() if v is None], "arquivos": sum(len(v) for v in shot.values() if v),
                             "ok": True}  # uma pasta protegida ausente não reprova: o retrato registra o estado, e os passos conferem que ele não muda
+    if args.retomar and SNAPSHOT.exists():
+        changed = snapshot_changes(read_json(SNAPSHOT), shot)
+        checks["protegidos"] |= {"mudancas_desde_o_retrato_anterior": changed, "ok": not changed}
     ok = all(c["ok"] for c in checks.values())
-    result = {"tudo_ok": ok, "checagens": checks, "protegidos_sha256": sha(SNAPSHOT),
+    if ok:  # o retrato só é trocado por um preflight aprovado: o reprovado não invalida a aprovação anterior
+        SNAPSHOT.parent.mkdir(parents=True, exist_ok=True)
+        SNAPSHOT.write_text(json.dumps(shot, ensure_ascii=False) + "\n", encoding="utf8")
+    result = {"tudo_ok": ok, "retomada": args.retomar, "checagens": checks, "protegidos_sha256": sha(SNAPSHOT) if ok else None,
               "identidade": identity(*PREFLIGHT_IDENTITY)}
-    write_json(O / "preflight.json", result)
+    name = keep_approved("preflight.json", result)
+    write_json(O / name, result)
     print(json.dumps({k: v["ok"] for k, v in checks.items()} | {"commit": checks["git"]["commit"], "livre_gb": checks["disco"]["livre_gb"],
                                                                 "a_partir": checks["safra"]["a_partir_da_rodada3"]}, ensure_ascii=False))
     if not ok:
-        sys.exit("preflight reprovado: veja preflight.json (checagens com ok falso)")
+        sys.exit(f"preflight reprovado: veja {name} (checagens com ok falso)" + ("; o preflight.json aprovado anterior foi mantido" if name != "preflight.json" else ""))
 
 
 if __name__ == "__main__":

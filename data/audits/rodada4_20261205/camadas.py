@@ -1,4 +1,4 @@
-"""Passo 10: as camadas da trilha da base viva sobre a rodada da rodada4, por marketdata/live/base.py (as mesmas funções da base da rodada3, data/research/
+"""Passo 11: as camadas da trilha da base viva sobre a rodada da rodada4, por marketdata/live/base.py (as mesmas funções da base da rodada3, data/research/
 base_viva_rodada3_20261201/montar.py), comparadas com as que a capunica_base leu.
 
 Executar da raiz, depois de comparar_formacao.py: python data/audits/rodada4_20261205/camadas.py

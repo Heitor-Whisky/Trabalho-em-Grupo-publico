@@ -261,15 +261,57 @@ def identity(*paths) -> dict:
 
 # O que um preflight aprovado tem de continuar valendo em todo passo. O catálogo fica fora: o registro da rodada4 o muda no meio da cadeia, e cada passo confere o latest.
 PREFLIGHT_IDENTITY = (O / "comum.py", O / "preflight.py", EXCEPTIONS, DECISIONS, VERSIONS, RULE_FILE)
+# O fecho do motor: o que, mudado entre o commit aprovado e o HEAD, muda o que a rodada calcula. Um commit fora dele (documentação, um script de conferência) não invalida
+# o preflight; um script desta pasta com mudança local não commitada, sim (WATCHED).
+ENGINE_PATHS = ["marketdata", "data/live/quebras_excecoes.json", "data/live/curadoria_decisoes.json", "data/live/versoes_fora.json", "data/live/regras_curadas.json",
+                "data/live/regras_release"]
+WATCHED = [*ENGINE_PATHS, f"{rel(O)}/*.py"]  # os scripts desta pasta (não os resultados nem a documentação)
+
+
+def local_changes() -> list:
+    """Mudanças locais (não commitadas, inclusive arquivo novo não ignorado) no fecho do motor e nos scripts desta pasta."""
+    return [line for line in git("status", "--porcelain", "--", *WATCHED).splitlines() if line.strip()]
+
+
+def engine_changed_since(commit: str) -> list:
+    """Os arquivos do fecho do motor que diferem entre ``commit`` e o HEAD (vazio: o motor é o mesmo)."""
+    done = subprocess.run(["git", "diff", "--name-only", commit, "HEAD", "--", *ENGINE_PATHS], cwd=ROOT, capture_output=True, text=True, encoding="utf8")
+    if done.returncode:
+        return [f"git diff falhou: {done.stderr.strip()}"]
+    return [line for line in done.stdout.splitlines() if line.strip()]
 
 
 def approved_preflight() -> dict:
     result = approved("preflight.json", PREFLIGHT_IDENTITY)
     if not SNAPSHOT.exists() or sha(SNAPSHOT) != result.get("protegidos_sha256"):
         raise SystemExit("o retrato das pastas protegidas não é o que o preflight gravou: rode o preflight.py de novo")
-    if git("rev-parse", "HEAD") != result["checagens"]["git"]["commit"]:
-        raise SystemExit("o commit mudou depois do preflight: rode o preflight.py de novo (o código da rodada é o do commit aprovado)")
+    changed = engine_changed_since(result["checagens"]["git"]["commit"])
+    if changed:
+        raise SystemExit(f"o fecho do motor mudou depois do commit que o preflight aprovou ({changed[:10]}): rode o preflight.py de novo")
+    dirty = local_changes()
+    if dirty:
+        raise SystemExit(f"mudança local não commitada no motor ou nos scripts desta pasta ({dirty[:10]}): commit ou desfaça antes de seguir")
     return result
+
+
+def keep_approved(name: str, result: dict) -> str:
+    """O nome em que gravar um resultado de preflight: o próprio, salvo se ele reprovou e o arquivo atual é um preflight aprovado (então <nome>_reprovado.json, para não
+    destruir a aprovação que os passos seguintes leem)."""
+    path = O / name
+    if result.get("tudo_ok") or not path.exists():
+        return name
+    try:
+        current = read_json(path)
+    except ValueError:
+        return name
+    return name.replace(".json", "_reprovado.json") if current.get("tudo_ok") else name
+
+
+def cells_name(saida: str) -> str:
+    """O CSV de células de uma conferência do painel, derivado do nome da saída (conferencia_painel.json -> celulas_painel.csv; conferencia_painel_registrado.json ->
+    celulas_painel_registrado.csv): a conferência do registrado não sobrescreve a evidência da do staging."""
+    stem = Path(saida).name.removesuffix(".json")
+    return f"celulas_{stem.removeprefix('conferencia_')}.csv"
 
 
 def catalog_latest() -> str:
@@ -477,9 +519,12 @@ def queue_check(old: pl.DataFrame, new: pl.DataFrame, receipt: dict, decisions: 
     vazio; as outras escala_suspeita iguais às da fila anterior (o detector relê o painel inteiro); nenhum achado novo de documento (a rodada4 não tem documento novo)."""
     key = lambda f: f.select([pl.col(c).cast(pl.String) for c in FINDING])
     revee = [d for d in decisions if d["company_id"] == REVEE and d["detector"] == "escala_suspeita" and d["estado"] in ("revisado_sem_mudanca", "regra")]
-    revee_keys = pl.DataFrame([{c: str(d[c]) for c in FINDING} for d in revee], schema=dict.fromkeys(FINDING, pl.String))
+    revee_keys = pl.DataFrame([{c: (None if d.get(c) in (None, "") else str(d[c])) for c in FINDING} for d in revee], schema=dict.fromkeys(FINDING, pl.String))
     in_new = key(new).join(revee_keys, on=FINDING, how="semi", nulls_equal=True)
     in_old = key(old).join(revee_keys, on=FINDING, how="semi", nulls_equal=True)
+    # Independente da chave: se o documento ou a data da fila não casarem com os do registro, in_new dá 0 por não casar. Por isso a fila nova não pode ter nenhuma
+    # escala_suspeita da Revee, e a anterior tinha de ter as 4 pela chave do registro (prova de que a chave casa).
+    revee_new = new.filter((pl.col("company_id").cast(pl.String) == REVEE) & (pl.col("detector").cast(pl.String) == "escala_suspeita")).height
     scale = lambda f: key(f).filter(pl.col("detector") == "escala_suspeita").unique()
     expected_scale = scale(old).join(revee_keys, on=FINDING, how="anti", nulls_equal=True)
     extra = scale(new).join(expected_scale, on=FINDING, how="anti", nulls_equal=True)
@@ -493,10 +538,16 @@ def queue_check(old: pl.DataFrame, new: pl.DataFrame, receipt: dict, decisions: 
     out = {"decisoes_na_fila_anterior": key(old).join(every, on=FINDING, how="semi", nulls_equal=True).height,
            "releases_em_que_as_decisoes_foram_lidas": sorted({str(d.get("release")) for d in decisions}),
            "revee_decididas": len(revee), "revee_na_fila_anterior": in_old.height, "revee_na_fila_nova": in_new.height,
+           "revee_escala_suspeita_na_fila_nova": revee_new,
            "fora_por_decisao": cur.get("fora_por_decisao"), "decisoes_sem_achado": unmatched, "novos": cur.get("novos"), "carregados": cur.get("carregados"),
            "escala_suspeita_a_mais": extra.rows(), "escala_suspeita_a_menos": missing.rows(), "achados_de_documento_novos": docs_new.rows(),
            "linhas": [old.height, new.height], "por_estado": cur.get("por_estado")}
-    out["ok"] = (len(revee) == 4 and in_new.height == 0 and unmatched == [] and (cur.get("fora_por_decisao") or 0) >= len(revee)
+    if in_old.height != len(revee):
+        out["motivo"] = (f"a fila anterior tem {in_old.height} das {len(revee)} chaves da Revee do registro: a chave do registro não casa com a da fila (documento ou data); "
+                         "a saída das 4 não pode ser provada pela chave")
+    elif revee_new:
+        out["motivo"] = f"a fila nova ainda tem {revee_new} escala_suspeita da Revee"
+    out["ok"] = (len(revee) == 4 and in_old.height == len(revee) and in_new.height == 0 and revee_new == 0 and unmatched == [] and (cur.get("fora_por_decisao") or 0) >= len(revee)
                  and not extra.height and not missing.height and not docs_new.height)
     return out
 
@@ -510,10 +561,15 @@ def _sorted_json(value):
     return value
 
 
+HASH_LEAVES = ("version", "contract", "guard_version")  # campos-folha de identidade; um contract que é dicionário é comparado por dentro
+
+
 def _drop_hashes(value):
-    """O JSON sem os campos de identidade de contrato e de hash (o hash da convenção do TTM muda com a versão da trava, em toda célula, sem mudar valor)."""
+    """O JSON sem os campos de hash (nome terminado em sha256) e sem os campos-folha de versão e de identidade de contrato (o hash da convenção do TTM muda com a versão da
+    trava, em toda célula, sem mudar valor). Um dicionário ou lista sob version, contract ou guard_version continua comparado, sem os seus campos de hash."""
     if isinstance(value, dict):
-        return {k: _drop_hashes(v) for k, v in value.items() if not (k.endswith("sha256") or k in ("version", "contract", "guard_version"))}
+        return {k: _drop_hashes(v) for k, v in value.items()
+                if not (k.endswith("sha256") or (k in HASH_LEAVES and not isinstance(v, (dict, list))))}
     if isinstance(value, list):
         return [_drop_hashes(v) for v in value]
     return value

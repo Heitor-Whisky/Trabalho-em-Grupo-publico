@@ -1,4 +1,4 @@
-"""Passo 9: as formações A e B sobre o painel da rodada4, cada uma contra a da capunica (C:/motor_execucoes/vivo_capunica/formacao), arquivo por arquivo e sem tolerância.
+"""Passo 10: as formações A e B sobre o painel da rodada4, cada uma contra a da capunica (C:/motor_execucoes/vivo_capunica/formacao), arquivo por arquivo e sem tolerância.
 
 Executar da raiz, depois das duas formações: python data/audits/rodada4_20261205/comparar_formacao.py
 O mecanismo: em cada data, a formação copia para a linha (companhia, data) as colunas da demonstração escolhida no painel, na reference_date dela. Então uma célula da formação
@@ -18,7 +18,7 @@ from pathlib import Path
 
 import polars as pl
 
-from base_comum import (ACCEPTED_FORMATION, B_O, FORMATION_CELL, OLD_PANEL, PANEL, PANEL_CELLS, approved_base_preflight, classify_formation_cells, dropped_check,
+from base_comum import (ACCEPTED_FORMATION, B_O, FORMATION_CELL, OLD_PANEL, PANEL, PANEL_CELLS, PANEL_CONFERENCE, approved_base_preflight, classify_formation_cells, dropped_check,
                         formation_digests, guard_published, panel_sources, same_but_dropped)
 from comum import (FORMATION, FORMATION_DROPPED, KEY, OLD_FORMATION, PANEL_TABLE, _text, approved, exact_differs, norm, read_json, require_snapshot, sha,
                    write_json)
@@ -118,14 +118,16 @@ def compare(run: str, cells: pl.DataFrame, panel_columns: list, old_sha: str, ne
 def main():
     guard_published()
     pre = approved_base_preflight()
-    painel = approved(pre["checagens"]["painel"]["conferencia"])
+    if pre["checagens"]["painel"]["conferencia"] != PANEL_CONFERENCE:
+        raise SystemExit(f"preflight_base.py usou {pre['checagens']['painel']['conferencia']}, e hoje vale {PANEL_CONFERENCE}: rode preflight_base.py de novo")
+    painel = approved(PANEL_CONFERENCE)
     require_snapshot()
     out = B_O / "formacao"
     out.mkdir(parents=True, exist_ok=True)
     for name in ("comparacao.json", "celulas_A.csv", "celulas_B.csv"):
         (out / name).unlink(missing_ok=True)
-    if sha(PANEL_CELLS) != painel["sha256"]["celulas_painel.csv"]:
-        raise SystemExit("painel/celulas_painel.csv não é o que conferir_painel.py aprovou")
+    if sha(PANEL_CELLS) != (painel.get("sha256") or {}).get(PANEL_CELLS.name):
+        raise SystemExit(f"painel/{PANEL_CELLS.name} não é o que conferir_painel.py aprovou")
     new_sha, old_sha = pre["checagens"]["painel"]["sha256"], sha(OLD_PANEL)
     if sha(PANEL) != new_sha:
         raise SystemExit("o painel da rodada4 mudou depois de preflight_base.py")

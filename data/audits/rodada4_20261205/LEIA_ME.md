@@ -34,7 +34,7 @@ A rodada é **inteira**: o `rodar` vai sem `--a-partir`. A rodada3 também foi i
 
 - **Uma rodada pesada por vez.** Não rode testes durante a rodada, a publicação, as formações ou a preparação da base: o vigia de memória mata processos. O preflight para se houver tarefa destacada ativa.
 - Rode do commit que traz esta pasta (o branch desta cadeia, ou o master depois do merge), com a árvore limpa em `marketdata/`, nos insumos de `data/live` e nesta pasta: o preflight confere com `git status`.
-- Não faça commit nem troque de branch entre os passos 1 e 16: cada passo confere que o commit é o que o preflight aprovou.
+- Não faça commit nem troque de branch entre os passos 1 e 16 sem necessidade: cada passo confere que o fecho do motor (`marketdata/` e os insumos de `data/live`) é o do commit que o preflight aprovou, e que não há mudança local não commitada nele nem nos scripts desta pasta.
 - Nenhum script apaga staging. Se uma pasta já existe, o script para. Apagar staging pede autorização do pesquisador.
 - O registro no catálogo (passos 5 e 16) só roda com **confirmação escrita do pesquisador no tópico**.
 - Os scripts só leem as pastas protegidas: `data/live/bloco8_3`, `data/live/bases/viva_20261125_auditoria`, `data/live/rodada3`, `data/live/bases/viva_20261125_rodada3`, `data/live/bases/viva_20261125_capunica`, `C:/motor_execucoes/vivo_rodada3*`, `rodada3_formacao`, `rodada3_base`, `auditoria_20261128_*`, `ebitda_divulgado_20261129` e `data/audits/ebitda_divulgado_calibracao_20261129`. Leem também, sem escrever, `data/live/capunica_base`, `data/live/rodada3_base`, `C:/motor_execucoes/vivo_capunica`, `vivo_capunica_base`, `vivo_base_v17`, `data/research/base_viva_rodada3_20261201`, as duas pastas de capitalização e a safra. O preflight tira um retrato de todas, sem seguir junction, e cada passo confere que nada mudou (`comum.require_snapshot`).
@@ -51,6 +51,8 @@ $env:POLARS_MAX_THREADS = "2"
 $py = "C:/Users/hcarr/anaconda3/envs/P314/python.exe"
 $d = "data/audits/rodada4_20261205"
 ```
+
+**Blocos com mais de um comando.** O PowerShell não para num programa que sai com erro: `& $py ...` com código diferente de zero segue para a linha seguinte. Por isso todo bloco desta página com mais de um comando vem dentro de `& { ... }`, com `$ErrorActionPreference = "Stop"` (para um `Copy-Item` ou `New-Item` que falha) e `if ($LASTEXITCODE) { throw ... }` depois de cada `& $py`. Cole o bloco inteiro: o PowerShell só o executa quando lê a chave final, e o primeiro erro interrompe o resto.
 
 ## Qual safra
 
@@ -85,6 +87,10 @@ Grava `preflight.json` e `preflight/protegidos.json`. Confere:
 - **catálogo:** o latest é `capunica_base`, com o painel da rodada3 (mesmo sha256), e `rodada4` e `rodada4_base` estão livres.
 
 Anote o `a_partir` impresso (o da rodada3; o esperado é `base_v17`). Se reprovar, leia `preflight.json` (as checagens com `ok` falso) e pare.
+
+**Rodar o preflight de novo depois do passo 2.** Sem opção, ele reprova quando `C:/motor_execucoes/vivo_rodada4` já existe. Use `& $py $d/preflight.py --retomar`: aceita o staging da rodada quando o `preparo.json` dele é o da cadeia (o mesmo critério do passo 4a), o staging da base e o registro da rodada4 já feito. Nunca aceita a base copiada nem o `rodada4_base`, e exige o retrato das pastas protegidas igual ao anterior. Um preflight reprovado **não apaga** a aprovação anterior: se `preflight.json` aprovado existe, o reprovado vai para `preflight_reprovado.json`.
+
+Os passos seguintes conferem o commit pelo fecho do motor (`marketdata/` e os insumos de `data/live`, `comum.ENGINE_PATHS`), não pelo `HEAD` inteiro: um commit que só muda documentação ou um script de conferência não invalida o preflight. Mudança local não commitada no motor ou em qualquer script desta pasta para todo passo. Mudar `comum.py` ou `preflight.py` (por exemplo, `EXPECTED`) muda a identidade do preflight: rode `preflight.py --retomar`, sem apagar a rodada.
 
 **2. Preparo** (cerca de 10 a 15 minutos):
 
@@ -166,8 +172,11 @@ Uma chave só num lado, ou qualquer outra mudança, reprova.
 Leve ao pesquisador `conferencia_painel.json`, `conferencia_calculo.json`, o recibo (`publicacao/release/release.json`) e as conferências da leitura e do catálogo. Com a aprovação escrita:
 
 ```powershell
-Copy-Item data/live/catalogo_live.json C:/motor_execucoes/vivo_rodada4/catalogo_live_antes_rodada4.json
-& $py -m marketdata atualizar publicar rodada4 --anterior capunica_base --regra data/live/regras_release/quebras_excecoes_20261205.json
+& {
+  $ErrorActionPreference = "Stop"
+  Copy-Item data/live/catalogo_live.json C:/motor_execucoes/vivo_rodada4/catalogo_live_antes_rodada4.json -ErrorAction Stop
+  & $py -m marketdata atualizar publicar rodada4 --anterior capunica_base --regra data/live/regras_release/quebras_excecoes_20261205.json; if ($LASTEXITCODE) { throw "registro do painel: código $LASTEXITCODE" }
+}
 ```
 
 O comando remonta a publicação (apaga e refaz `publicacao`, como no `--so-montar`), confere de novo, copia para `data/live/rodada4` e registra a `rodada4` como `latest`. Depois do registro, nenhum script da Parte 1 roda de novo.
@@ -179,12 +188,16 @@ Entre este registro e o da base (passo 16), o `latest` é o painel da rodada4 co
 **6. Leitura, catálogo e painel registrado** (minutos), com saída fora do repositório:
 
 ```powershell
-& $py data/audits/instrumento_20261031/conferir_leitura.py --release rodada4 --saida C:/motor_execucoes/vivo_rodada4/conferencias_extra/conferencia_leitura.json
-& $py data/audits/instrumento_20261031/conferir_catalogo.py --release rodada4 --saida C:/motor_execucoes/vivo_rodada4/conferencias_extra/conferencia_catalogo.json
-& $py $d/conferir_painel.py --release data/live/rodada4 --saida conferencia_painel_registrado.json
+& {
+  $ErrorActionPreference = "Stop"
+  New-Item -ItemType Directory -Force C:/motor_execucoes/vivo_rodada4/conferencias_extra | Out-Null
+  & $py data/audits/instrumento_20261031/conferir_leitura.py --release rodada4 --saida C:/motor_execucoes/vivo_rodada4/conferencias_extra/conferencia_leitura.json; if ($LASTEXITCODE) { throw "conferir_leitura: código $LASTEXITCODE" }
+  & $py data/audits/instrumento_20261031/conferir_catalogo.py --release rodada4 --saida C:/motor_execucoes/vivo_rodada4/conferencias_extra/conferencia_catalogo.json; if ($LASTEXITCODE) { throw "conferir_catalogo: código $LASTEXITCODE" }
+  & $py $d/conferir_painel.py --release data/live/rodada4 --saida conferencia_painel_registrado.json; if ($LASTEXITCODE) { throw "conferir_painel (registrado): código $LASTEXITCODE" }
+}
 ```
 
-As duas primeiras são as mesmas que a publicação já rodou, agora sobre o release registrado. A terceira refaz a conferência do passo 4a sobre `data/live/rodada4`. O registro remonta o release: se a publicação não for determinística, um sha256 pode diferir do staging, e esta conferência é a que vale para a base.
+As duas primeiras são as mesmas que a publicação já rodou, agora sobre o release registrado; os scripts do instrumento não criam a pasta da saída, por isso o `New-Item`. A terceira refaz a conferência do passo 4a sobre `data/live/rodada4`, exige que a do passo 4a tenha aprovado e grava as células em `painel/celulas_painel_registrado.csv` (o nome vem de `--saida`), sem tocar `painel/celulas_painel.csv`, cujo sha256 está em `conferencia_painel.json`. O registro remonta o release: se a publicação não for determinística, um sha256 pode diferir do staging, e esta conferência é a que vale para a base (`preflight_base.py` e as células que a base lê passam a ser as dela).
 
 ### Parte 3: a base viva sobre o painel da rodada4
 
@@ -194,25 +207,32 @@ A base parte da `capunica_base` e troca só o que decorre do painel. Continuam:
 - a decisão de 01/12/2026 sobre as correções da v17: a correção vale só sobre o valor que ela corrigiu. Uma correção cuja célula mudou sai, com classe aceita. O esperado é nenhuma: as 5 exceções não têm correção da v17.
 
 ```powershell
-& $py $d/preflight_base.py                                                      # 7, só leitura
-& $py $d/configurar_formacao.py                                                  # 8
-& $py -m marketdata formation C:/motor_execucoes/vivo_rodada4_base/formacao/A/formacao.json   # 9, cerca de 30 s cada
-& $py -m marketdata formation C:/motor_execucoes/vivo_rodada4_base/formacao/B/formacao.json
-& $py $d/comparar_formacao.py                                                    # 10
-& $py $d/camadas.py                                                              # 11, alguns minutos
-& $py $d/configurar_base.py                                                      # 12
-& $py -m marketdata prepare-estimation C:/motor_execucoes/vivo_rodada4_base/base/base.json    # 13
-& $py $d/trava.py                                                                # 14
-& $py $d/copiar_base.py                                                          # 15
-& $py data/audits/instrumento_20261031/conferir_kit.py --base data/live/bases/viva_20261125_rodada4 --release rodada4 --so-colunas --saida C:/motor_execucoes/vivo_rodada4_base/conferencias/conferencia_kit.json
-& $py -m marketdata atualizar base rodada4_base --base data/live/bases/viva_20261125_rodada4 --anterior rodada4 --so-montar
+& {
+  $ErrorActionPreference = "Stop"
+  $f = { param($n) if ($LASTEXITCODE) { throw "passo $n saiu com código $($LASTEXITCODE); pare aqui" } }
+  & $py $d/preflight_base.py;                                                     & $f 7    # só leitura
+  & $py $d/configurar_formacao.py;                                                & $f 8
+  & $py -m marketdata formation C:/motor_execucoes/vivo_rodada4_base/formacao/A/formacao.json; & $f "9A"   # cerca de 30 s cada
+  & $py -m marketdata formation C:/motor_execucoes/vivo_rodada4_base/formacao/B/formacao.json; & $f "9B"
+  & $py $d/comparar_formacao.py;                                                  & $f 10
+  & $py $d/camadas.py;                                                            & $f 11   # alguns minutos
+  & $py $d/configurar_base.py;                                                    & $f 12
+  & $py -m marketdata prepare-estimation C:/motor_execucoes/vivo_rodada4_base/base/base.json; & $f 13
+  & $py $d/trava.py;                                                              & $f 14
+  & $py $d/copiar_base.py;                                                        & $f 15
+  New-Item -ItemType Directory -Force C:/motor_execucoes/vivo_rodada4_base/conferencias | Out-Null
+  & $py data/audits/instrumento_20261031/conferir_kit.py --base data/live/bases/viva_20261125_rodada4 --release rodada4 --so-colunas --saida C:/motor_execucoes/vivo_rodada4_base/conferencias/conferencia_kit.json; & $f "conferir_kit"
+  & $py -m marketdata atualizar base rodada4_base --base data/live/bases/viva_20261125_rodada4 --anterior rodada4 --so-montar; & $f "base --so-montar"
+}
 ```
+
+O primeiro comando que sai com erro interrompe o bloco: a conferência do kit tem de aprovar antes do `--so-montar`. Para rodar `preflight_base.py` de novo depois do passo 8 (o staging da base já existe), use `& $py $d/preflight_base.py --retomar`; um preflight da base reprovado vai para `base_viva/preflight_reprovado.json` quando já há um aprovado.
 
 O que cada passo faz e grava (as saídas desta pasta ficam em `base_viva/`):
 
 7. **[preflight_base.py](preflight_base.py)**: grava `base_viva/preflight.json`. Confere:
    - o preflight do passo 1 continua aprovado, com o mesmo commit e as pastas protegidas iguais;
-   - as conferências do painel e do cálculo aprovaram, e o painel registrado é o conferido. Se o passo 6 gravou `conferencia_painel_registrado.json`, é ela que vale;
+   - as conferências do painel e do cálculo aprovaram, e o painel registrado é o conferido. Se o passo 6 gravou `conferencia_painel_registrado.json`, é ela que vale, e as células que a base lê passam a ser as de `painel/celulas_painel_registrado.csv` (`base_comum.PANEL_CELLS`);
    - o latest é `rodada4`, com anterior `capunica_base`;
    - a `viva_20261125_capunica` tem o sha256 da trava da capunica, a formação da capunica é a que ela leu, e o `marcas.csv` e o `log_marca.csv` têm o sha256 de `marcas/camada.json`;
    - as camadas da rodada3 (`data/research/base_viva_rodada3_20261201`) têm o sha256 do manifest delas;
@@ -261,7 +281,7 @@ O que cada passo faz e grava (as saídas desta pasta ficam em `base_viva/`):
     - o Gretl, sem a coluna de `v10d_ticker` e com as mesmas linhas;
     - os manifests, que citam o que foi aprovado.
 
-    A amostra principal esperada é a mesma, 11.771 linhas e 353 companhias. Se mudar com prova, a trava passa e `trava.json` marca `amostra_principal_mudou`, para o pesquisador decidir. Grava `base_viva/trava.json` e `base_viva/trava/`.
+    A amostra principal esperada é a mesma, 11.771 linhas e 353 companhias. A de A tem de ser essa, ou a trava reprova. Se a de B mudar com prova, a trava passa e `trava.json` marca `amostra_principal_mudou`, para o pesquisador decidir. Grava `base_viva/trava.json` e `base_viva/trava/`.
 15. **[copiar_base.py](copiar_base.py)**: copia a base aprovada para `data/live/bases/viva_20261125_rodada4`, por uma pasta `.partial` conferida pelo sha256. Vão junto `base_rodada.json`, o CSV de correções e as três camadas, para a base publicada não depender do staging.
 
 Depois, `conferir_kit --so-colunas` e `atualizar base … --so-montar` conferem sem registrar.
@@ -269,8 +289,11 @@ Depois, `conferir_kit --so-colunas` e `atualizar base … --so-montar` conferem 
 **16. Registro da base: só com a confirmação escrita do pesquisador no tópico**, depois de ler `base_viva/trava.json`, a conferência do kit e as conferências do `--so-montar`:
 
 ```powershell
-Copy-Item data/live/catalogo_live.json C:/motor_execucoes/vivo_rodada4_base/catalogo_live_antes_rodada4_base.json
-& $py -m marketdata atualizar base rodada4_base --base data/live/bases/viva_20261125_rodada4 --anterior rodada4
+& {
+  $ErrorActionPreference = "Stop"
+  Copy-Item data/live/catalogo_live.json C:/motor_execucoes/vivo_rodada4_base/catalogo_live_antes_rodada4_base.json -ErrorAction Stop
+  & $py -m marketdata atualizar base rodada4_base --base data/live/bases/viva_20261125_rodada4 --anterior rodada4; if ($LASTEXITCODE) { throw "registro da base: código $LASTEXITCODE" }
+}
 ```
 
 Depois do registro, nenhum script da Parte 3 roda de novo: `guard_published` para antes de apagar a evidência aprovada.
@@ -279,11 +302,11 @@ Depois do registro, nenhum script da Parte 3 roda de novo: `guard_published` par
 
 | onde | o que fazer |
 |---|---|
-| preflight (1 ou 7) | Leia o JSON, corrija a causa (disco, tarefa, commit, catálogo) e rode de novo. Não troque `SAFRA` nem constantes de `comum.py` sem decisão escrita: mudar `comum.py` invalida o preflight, e a cadeia recomeça. |
+| preflight (1 ou 7) | Leia o JSON (`preflight_reprovado.json` quando já havia um aprovado), corrija a causa (disco, tarefa, commit, catálogo) e rode de novo; depois do passo 2 (ou do 8, para o 7), com `--retomar`. Não troque `SAFRA` nem constantes de `comum.py` sem decisão escrita: mudar `comum.py` invalida o preflight, e ele é refeito com `--retomar`, sem apagar a rodada; as conferências que dependem da constante mudada (4a, 4b) rodam de novo. |
 | preparo (2) | "a safra não traz documento novo" ou entradas diferentes: pare e leve ao pesquisador. Não troque `--a-partir`. |
 | rodada (3) | Relance o mesmo `rodar`. Se parar de novo no mesmo ponto, pare e leve o `log.txt`. |
 | publicação (4) | "mudança sem regra", "reescrita do PIT" ou "mais de um ttm_policy_sha256": pare. É mudança inesperada. Rode só o 4a para listar as células e leve ao pesquisador. Não acrescente regra para fazer passar. |
-| conferir_painel (4a) | Uma célula `inesperada`, um valor provado diferente ou a fila fora do esperado **param a cadeia**. Antes de concluir que o defeito é do código, confira cada caso contra o documento: a unidade (R$ ou R$ mil), a visão e a coluna. Um caso previsível: a exceção `keep_sum` da 011207 2011-09 (individual) vale nas duas visões, e a prova só fixou a reapresentada; no PIT a célula está vazia por outra causa (`valid_ttm_routes_disagree`). Se o `revenue_ttm` (PIT) dessa linha mudar, ele sai `inesperada` com a prova "coluna direta numa chave de exceção fora das células provadas". Leve o valor ao pesquisador: se for 101.655.000, a decisão é dele, e a constante `EXPECTED` de `comum.py` só muda com ela (o preflight recomeça). |
+| conferir_painel (4a) | Uma célula `inesperada`, um valor provado diferente ou a fila fora do esperado **param a cadeia**. Antes de concluir que o defeito é do código, confira cada caso contra o documento: a unidade (R$ ou R$ mil), a visão e a coluna. Um caso previsível: a exceção `keep_sum` da 011207 2011-09 (individual) vale nas duas visões, e a prova só fixou a reapresentada; no PIT a célula está vazia por outra causa (`valid_ttm_routes_disagree`). Se o `revenue_ttm` (PIT) dessa linha mudar, ele sai `inesperada` com a prova "coluna direta numa chave de exceção fora das células provadas". Leve o valor ao pesquisador: se for 101.655.000, a decisão é dele, e a constante `EXPECTED` de `comum.py` só muda com ela (depois, `preflight.py --retomar` e de novo o 4a e o 4b; a rodada não é refeita). |
 | conferir_calculo (4b) | Mudança de conteúdo fora das chaves, ou valor que mudou sem regra: pare e leve `painel/calculo_*.csv`. |
 | registro (5 e 16) | Só com confirmação escrita. Se falhar no meio, a cópia do catálogo de antes está em `C:/motor_execucoes/vivo_rodada4/catalogo_live_antes_rodada4.json` (ou `vivo_rodada4_base/catalogo_live_antes_rodada4_base.json`). Não apague `data/live/rodada4` nem `data/live/rodada4_base` sem autorização. |
 | formação, camadas, base (8 a 13) | O script diz a pasta que já existe ou o insumo diferente. Apagar a pasta de staging (`C:/motor_execucoes/vivo_rodada4_base/<subpasta>`) para refazer **pede autorização**. Depois, recomece do passo que grava essa pasta. |
@@ -291,7 +314,7 @@ Depois do registro, nenhum script da Parte 3 roda de novo: `guard_published` par
 | camadas (11) | `inesperada` em `diferencas_camadas.csv`: confira caso a caso. Uma diferença de lista só na ordem já é `so_ordem`; outra classe nova pede decisão. |
 | trava (14) | `sem_causa`, `acima_do_limite`, limite ou cenário sem prova: pare e leve `trava.json` e `trava/`. Nenhuma exceção entra sem conferência caso a caso. |
 
-Onde parar: a cadeia para sozinha em todo script que reprova (código de saída diferente de zero). Não pule passo, porque cada um exige a aprovação do anterior pelo sha256.
+Onde parar: todo script que reprova sai com código diferente de zero, e os blocos `& { ... }` param no primeiro (sem eles, o PowerShell seguiria para a linha seguinte). Não pule passo, porque cada um exige a aprovação do anterior pelo sha256.
 
 ## Tempo e disco (estimativas pelas rodadas anteriores)
 
@@ -315,7 +338,7 @@ O preflight exige 60 GB livres.
 - A unidade do painel, R$ ou R$ mil. É medida na hora pela célula âncora.
 - Se `round7__revenue_ttm` muda nas chaves de exceção (só PIT).
 - A estrutura do `calculation_json`: quais campos são hash ou versão (`comum._drop_hashes` trata `*sha256`, `version`, `contract` e `guard_version`). Um nome diferente cai em `conteudo` e só passa nas chaves de exceção ou nas células cobertas.
-- Se os quatro `escala_suspeita` da Revee têm a mesma chave na fila nova.
+- Se os quatro `escala_suspeita` da Revee têm a mesma chave na fila. `comum.queue_check` não depende disso para aprovar: exige que a fila anterior tenha as 4 pela chave do registro e que a nova não tenha nenhum `escala_suspeita` da Revee, qualquer que seja a chave.
 - Se a publicação remontada no registro dá os mesmos bytes. Se não der, o passo 6 refaz a conferência.
 - Se `v10d_ticker` está mesmo em `base_principal` e em `observacoes_auditadas` da capunica (pela configuração da v17 deve estar: ela vem em `export_columns`), e se a exportação do Gretl a tinha (pela mesma configuração, não: o Gretl leva `ticker`, o da seleção de instrumentos, que fica). A trava declara a retirada só do que existia.
 - Se o `revenue_ttm` PIT da 011207 em 2011-09 muda com a exceção `keep_sum` (ver "Se algo falhar").

@@ -1,4 +1,4 @@
-"""Passo 14: a base aprovada (C:/motor_execucoes/vivo_rodada4_base/base/resultado) copiada para data/live/bases/viva_20261125_rodada4, onde o release a lê.
+"""Passo 15: a base aprovada (C:/motor_execucoes/vivo_rodada4_base/base/resultado) copiada para data/live/bases/viva_20261125_rodada4, onde o release a lê.
 
 Executar da raiz, depois de trava.py aprovar: python data/audits/rodada4_20261205/copiar_base.py
 Os arquivos da base têm de ter o sha256 que base_viva/trava.json registrou, e as pastas protegidas têm de estar como o preflight as viu. A cópia vai primeiro para uma pasta

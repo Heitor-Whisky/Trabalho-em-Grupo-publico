@@ -1,4 +1,4 @@
-"""Passo 11: a configuração da base viva sobre o painel da rodada4, copiada da que fez a viva_20261125_capunica (data/live/bases/viva_20261125_capunica/base_rodada.json).
+"""Passo 12: a configuração da base viva sobre o painel da rodada4, copiada da que fez a viva_20261125_capunica (data/live/bases/viva_20261125_capunica/base_rodada.json).
 
 Executar da raiz, depois de camadas.py: python data/audits/rodada4_20261205/configurar_base.py
 Trocam só os insumos que decorrem do painel:

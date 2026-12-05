@@ -176,6 +176,24 @@ def test_queue_check(mods):
     assert not c.queue_check(old, gained, receipt, revee)["ok"]
 
 
+def test_queue_check_does_not_depend_on_the_key_matching(mods):
+    """Auditoria da rodada4, defeito 2: com a chave da fila diferente da do registro (documento só com o número), a Revee na fila nova não podia passar por não casar."""
+    c = mods["comum"]
+    revee = [{"company_id": c.REVEE, "reference_date": f"2024-0{i}-30", "document_id": f"CVM-doc{i}", "detector": "escala_suspeita", "estado": "regra"}
+             for i in range(1, 5)]
+    other = {"company_id": "BR_CVM_000001", "reference_date": "2020-03-31", "document_id": "x", "detector": "escala_suspeita"}
+    queue = pl.DataFrame([{**{k: d[k] for k in c.FINDING}, "document_id": f"doc{i}"} for i, d in enumerate(revee, 1)] + [other])
+    receipt = {"curadoria": {"fora_por_decisao": 11, "decisoes_sem_achado": []}}
+    out = c.queue_check(queue, queue, receipt, revee)
+    assert not out["ok"] and out["revee_na_fila_anterior"] == 0 and out["revee_escala_suspeita_na_fila_nova"] == 4
+    # Revee fora da fila nova, mas a anterior não casava pela chave: também não prova a saída
+    assert not c.queue_check(queue, pl.DataFrame([other]), receipt, revee)["ok"]
+    # document_id nulo no registro casa com nulo na fila (e não com o texto "None")
+    nulls = [{**d, "document_id": None} for d in revee]
+    old = pl.DataFrame([{k: d[k] for k in c.FINDING} for d in nulls] + [other], schema=dict.fromkeys(c.FINDING, pl.String))
+    assert c.queue_check(old, pl.DataFrame([other]), receipt, nulls)["ok"]
+
+
 # --- cálculo ------------------------------------------------------------------------------------------------------------------------------------
 
 def test_calc_change(mods):
@@ -186,6 +204,13 @@ def test_calc_change(mods):
     assert c.calc_change(a, json.dumps({"route": "soma", "contas": ["3.02", "3.01"], "ttm_policy_sha256": "y"})) == "so_identidade"
     assert c.calc_change(a, json.dumps({"route": "acumulado", "contas": ["3.01", "3.02"], "ttm_policy_sha256": "x"})) == "conteudo"
     assert c.calc_change("não é json", "outro") == "conteudo"
+    # auditoria, defeito 5: um contract dicionário é comparado por dentro; só os campos-folha de hash e versão saem
+    x = {"route": "soma", "contract": {"version": 1, "ttm_policy_sha256": "x", "accepted_quarters": {"flows": ["Q1", "Q2"]}}}
+    y = {"route": "soma", "contract": {"version": 2, "ttm_policy_sha256": "y", "accepted_quarters": {"flows": ["Q1", "Q2"]}}}
+    z = {"route": "soma", "contract": {"version": 2, "ttm_policy_sha256": "y", "accepted_quarters": {"flows": ["Q1"]}}}
+    assert c.calc_change(json.dumps(x), json.dumps(y)) == "so_identidade"
+    assert c.calc_change(json.dumps(x), json.dumps(z)) == "conteudo"
+    assert c.calc_change(json.dumps({"r": 1, "contract": "abc"}), json.dumps({"r": 1, "contract": "def"})) == "so_identidade"
     assert c.calc_change(None, a) == "conteudo"
 
 
@@ -208,6 +233,50 @@ def test_conferir_calculo_verdict(mods):
     assert got[("BR_CVM_000001", "revenue_ttm")] == ("so_ordem", "esperada")
     assert got[("BR_CVM_000001", "ebit_ttm")] == ("conteudo", "inesperada")
     assert got[("BR_CVM_000002", "revenue_ttm")][1] == "inesperada"  # valor direto fora das chaves
+
+
+def test_conferir_calculo_direct_content_outside_keys(mods):
+    """Auditoria da rodada4, defeito 4: rules.attach dá a regra a toda célula de variável direta; conteudo novo de revenue_ttm fora das chaves não pode sair esperada."""
+    calc = mods["conferir_calculo"]
+    j = lambda **kw: json.dumps(kw, sort_keys=True)
+    old = pl.DataFrame({"company_id": ["BR_CVM_000003", "BR_CVM_000003", "BR_CVM_011207"], "reference_date": ["2016-03-31", "2016-03-31", "2013-09-30"],
+                        "variable": ["revenue_ttm", "round7__revenue_ttm", "revenue_ttm"], "value": ["5", "5", "9178000"],
+                        "calculation_json": [j(r="a", d=[1]), j(r="a"), j(r="a")]})
+    new = old.with_columns(pl.Series("calculation_json", [j(r="b", d=[2]), j(r="b"), j(r="b")]))
+    d = calc.verdict(calc.classify(old, new, [RULE]), tuple(RULE["variaveis"]))
+    got = {(r["company_id"], r["variable"]): r["situacao"] for r in d.iter_rows(named=True)}
+    assert got[("BR_CVM_000003", "revenue_ttm")] == "inesperada"
+    assert got[("BR_CVM_000003", "round7__revenue_ttm")] == "inesperada"
+    assert got[("BR_CVM_011207", "revenue_ttm")] == "esperada"  # chave de exceção
+
+
+def test_conferir_calculo_trail_fields(mods):
+    """result_available_from e component_documents: mudança sem valor segue a regra do conteudo; só a ordem dos documentos não conta."""
+    calc = mods["conferir_calculo"]
+    old = pl.DataFrame({"company_id": ["BR_CVM_000001", "BR_CVM_000002", "BR_CVM_011207"], "reference_date": ["2015-03-31", "2015-03-31", "2013-09-30"],
+                        "variable": ["ebit_ttm", "ebit_ttm", "revenue_ttm"], "value": ["7", "8", "9178000"], "calculation_json": ["{}", "{}", "{}"],
+                        "result_available_from": ["2015-05-10", "2015-05-10", "2013-11-10"], "component_documents": [["a", "b"], ["a", "b"], ["a"]]})
+    new = old.with_columns(pl.Series("result_available_from", ["2015-06-10", "2015-05-10", "2013-12-10"]),
+                           pl.Series("component_documents", [["a", "b"], ["b", "a"], ["a"]]))
+    schema = {c: old.schema[c] for c in calc.TRAIL_FIELDS}
+    old, new = (f.with_columns(*calc.trail_text(schema)) for f in (old, new))
+    d = calc.verdict(calc.classify(old, new, [RULE]), tuple(RULE["variaveis"]))
+    got = {(r["company_id"], r["variable"]): r["situacao"] for r in d.iter_rows(named=True)}
+    assert got == {("BR_CVM_000001", "ebit_ttm"): "inesperada", ("BR_CVM_011207", "revenue_ttm"): "esperada"}
+
+
+def test_cells_name_and_keep_approved(mods, tmp_path, monkeypatch):
+    c = mods["comum"]
+    assert c.cells_name("conferencia_painel.json") == "celulas_painel.csv"
+    assert c.cells_name("conferencia_painel_registrado.json") == "celulas_painel_registrado.csv"
+    monkeypatch.setattr(c, "O", tmp_path)
+    assert c.keep_approved("preflight.json", {"tudo_ok": False}) == "preflight.json"  # nada gravado antes
+    (tmp_path / "preflight.json").write_text(json.dumps({"tudo_ok": True}), encoding="utf8")
+    assert c.keep_approved("preflight.json", {"tudo_ok": False}) == "preflight_reprovado.json"
+    assert c.keep_approved("preflight.json", {"tudo_ok": True}) == "preflight.json"
+    (tmp_path / "base_viva").mkdir()
+    (tmp_path / "base_viva/preflight.json").write_text(json.dumps({"tudo_ok": True}), encoding="utf8")
+    assert c.keep_approved("base_viva/preflight.json", {"tudo_ok": False}) == "base_viva/preflight_reprovado.json"
 
 
 # --- base ---------------------------------------------------------------------------------------------------------------------------------------

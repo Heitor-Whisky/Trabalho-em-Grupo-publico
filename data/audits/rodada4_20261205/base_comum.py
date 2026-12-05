@@ -1,4 +1,4 @@
-"""Caminhos, aprovações e funções puras da cadeia da base viva sobre o painel da rodada4 (passos 6 em diante do LEIA_ME.md; executar sempre da raiz).
+"""Caminhos, aprovações e funções puras da cadeia da base viva sobre o painel da rodada4 (passos 7 em diante do LEIA_ME.md; executar sempre da raiz).
 
 O mecanismo, em português simples. A base viva vigente (data/live/bases/viva_20261125_capunica, release capunica_base) foi preparada sobre o painel da rodada3, com a
 capitalização única. A rodada4 muda o painel em dois pontos só:
@@ -16,7 +16,7 @@ import polars as pl
 
 from comum import (ACCEPTED, BASE_LABEL, CAP_LOG, CAPUNICA, CATALOG, CELL, COMPANION, DERIVED, DIRECT, FOLLOW, FORMATION, KEY, LABEL,
                    LAYERS, LIVE, NEW_BASE, NEW_EXCEPTIONS, NO_CAUSE, NOISE, O, PANEL_OF_PREVIOUS, PK, R, RULE_ID, RUN, RUN_BASE, SUMMARY,
-                   approved, canonical, identity, norm, read_json, rel, require_snapshot, sha)
+                   approved, canonical, cells_name, identity, norm, read_json, rel, require_snapshot, sha)
 
 # --- caminhos ------------------------------------------------------------------------------------------------------------------------------------
 B_O = O / "base_viva"  # as saídas versionáveis da cadeia da base nesta pasta
@@ -27,7 +27,11 @@ LINEAGE = LIVE / LABEL / "linhagem_pit.parquet"
 TRAIL = RUN / "pit/reintegrado/analytical_long.parquet"
 RUN_PIT = RUN / "configs/run_pit.json"
 STAGES = ("basic", "legacy", "current")
-PANEL_CELLS = O / "painel/celulas_painel.csv"
+# A conferência do painel que vale para a base: a do release registrado, se o passo 6 a gravou (o registro remonta o release), ou a do montado. preflight_base.py usa a
+# mesma, e as células lidas pela base são as dela.
+REGISTERED = "conferencia_painel_registrado.json"  # conferir_painel.py --release data/live/rodada4 --saida conferencia_painel_registrado.json
+PANEL_CONFERENCE = REGISTERED if (O / REGISTERED).exists() else "conferencia_painel.json"
+PANEL_CELLS = O / "painel" / cells_name(PANEL_CONFERENCE)
 OLD_LAYERS_B8 = R / "base_viva_bloco8_20261126"
 CAP_COMPARISON = CAPUNICA / "formacao/comparacao.json"  # o sha256 do painel_formacao.parquet da B que a capunica_base leu
 CAP_TRAVA = CAPUNICA / "trava.json"  # os sha256 da base da capunica (base_principal, observacoes_auditadas, config_used, manifest, base.json)

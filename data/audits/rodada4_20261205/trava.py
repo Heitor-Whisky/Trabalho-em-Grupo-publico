@@ -1,4 +1,4 @@
-"""Passo 13: a trava da base viva sobre o painel da rodada4 contra a viva_20261125_capunica, pela trava-mestra (marketdata/validation/delivery_lock.py), no molde das travas da
+"""Passo 14: a trava da base viva sobre o painel da rodada4 contra a viva_20261125_capunica, pela trava-mestra (marketdata/validation/delivery_lock.py), no molde das travas da
 rodada3 (base_rodada3_20261201/trava.py, causas do painel) e da capunica (base_capunica_20261204/trava.py, provas de limite e de cenário).
 
 Executar da raiz, depois de prepare-estimation: python data/audits/rodada4_20261205/trava.py
@@ -28,7 +28,7 @@ Efeitos indiretos, cada um com prova (trava/causas), nunca com exceção genéri
 - cenário cuja contagem muda: não é main, lê (regressora obrigatória, denominador positivo ou marca de exclusão) uma coluna cuja origem mudou, e a mudança cabe nas linhas e
   companhias da base com causa forte (propagacao_cenarios.csv);
 - linha nova ou retirada de base_principal: só com célula forte numa coluna que decide a amostra (linhas_base_*.csv). Esperado: amostra principal igual (11.771 linhas, 353
-  companhias); se mudar com prova, a trava passa e o resumo destaca amostra_principal_mudou para o pesquisador.
+  companhias; a de A tem de ser essa, ou a trava reprova); se a de B mudar com prova, a trava passa e o resumo destaca amostra_principal_mudou para o pesquisador.
 Depois da trava-mestra: as marcas de base_principal iguais às da camada (capitalizacao_viva_corrigida e curadoria_pendente idênticas às de A: a regra b da capunica
 continua); observacoes_auditadas célula a célula com as mesmas causas; a exportação do Gretl sem v10d_ticker e com as mesmas linhas; os manifests citam a formação, o painel
 e os documentos aprovados.
@@ -450,7 +450,8 @@ def main():
     res = {"tudo_ok": r["tudo_ok"], "checagens": {k: v["situacao"] for k, v in checks.items()},
            "colunas_retiradas_declaradas": {"base_principal": removed, "dicionario": removed_dict, "dicionario_sem_coluna": stale_dict},
            "linhas": {k: checks["linhas"].get(k) for k in ("novas", "retiradas", "sem_causa")}, "linhas_causas": row_info,
-           "amostra_principal": sample | {"esperada": EXPECTED_SAMPLE, "amostra_principal_mudou": sample["a"] != sample["b"]},
+           "amostra_principal": sample | {"esperada": EXPECTED_SAMPLE, "a_igual_a_esperada": sample["a"] == EXPECTED_SAMPLE,
+                                            "amostra_principal_mudou": sample["a"] != sample["b"]},
            "celulas_por_causa": dict(sorted(table.group_by(pl.col("causa").fill_null(pl.col("situacao"))).len().iter_rows())),
            "fora_das_causas": table.filter(~pl.col("situacao").is_in(["com_causa", "recalculado"])).group_by("coluna", "situacao").len().sort("coluna").rows(),
            "causas_sem_celula": r.get("causas_sem_celula"), "depois_da_mestra": cell_checks(table, strong),
@@ -466,7 +467,7 @@ def main():
     res["origem"] = origin_proof(formation["sha256"]["painel_B"])
     require_snapshot()
     ok = (r["tudo_ok"] and res["depois_da_mestra"]["ok"] and all(x["ok"] for x in res["marcas"].values()) and res["observacoes_auditadas"]["ok"] and res["gretl"]["ok"]
-          and res["origem"]["ok"] and (not proofs.height or bool(proofs["provada"].all())) and (not scen.height or bool(scen["provada"].all())))
+          and res["origem"]["ok"] and res["amostra_principal"]["a_igual_a_esperada"] and (not proofs.height or bool(proofs["provada"].all())) and (not scen.height or bool(scen["provada"].all())))
     res["tudo_ok"] = ok
     res["sha256"] = {**{n: sha(B / n) for n in BASE_FILES}, "base.json": sha(RUN_BASE / "base.json")}
     res["sha256_causas"] = {p.name: sha(p) for p in sorted(CAUSES.glob("*.csv"))}

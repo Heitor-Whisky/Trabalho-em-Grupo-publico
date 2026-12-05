@@ -1,4 +1,4 @@
-"""Passo 7: as configurações das formações A e B sobre o painel da rodada4, copiadas das da capunica (C:/motor_execucoes/vivo_capunica/formacao/<A|B>/formacao.json).
+"""Passo 8: as configurações das formações A e B sobre o painel da rodada4, copiadas das da capunica (C:/motor_execucoes/vivo_capunica/formacao/<A|B>/formacao.json).
 
 Executar da raiz, depois de preflight_base.py: python data/audits/rodada4_20261205/configurar_formacao.py
 Mudam só inputs.panel (do painel da rodada3 para data/live/rodada4/painel_fundamentos.parquet, com o sha256 que preflight_base.py conferiu) e output
