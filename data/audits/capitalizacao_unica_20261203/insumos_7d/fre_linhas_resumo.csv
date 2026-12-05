@@ -1,0 +1,508 @@
+﻿company_id,mes,visao,causa,doc,versao,entrega,tipos,estado,quantidades
+BR_CVM_001694,2010-12,mensal,sem_quantidade_FRE_so_no_indice,1827,2,2010-08-10,integralizado,iguais,integralizado ON 454750 PN 0
+BR_CVM_001694,2011-03,mensal,sem_quantidade_FRE_so_no_indice,1827,2,2010-08-10,integralizado,iguais,integralizado ON 454750 PN 0
+BR_CVM_001970,2010-12,mensal,sem_quantidade_FRE_so_no_indice,1765,1,2010-08-03,integralizado,iguais,integralizado ON 986060042 PN 1878384068
+BR_CVM_001970,2011-03,mensal,sem_quantidade_FRE_so_no_indice,1765,1,2010-08-03,integralizado,iguais,integralizado ON 986060042 PN 1878384068
+BR_CVM_002100,2010-12,mensal,sem_quantidade_FRE_so_no_indice,1667,3,2010-07-22,,sem_quantidade,
+BR_CVM_002100,2011-03,mensal,sem_quantidade_FRE_so_no_indice,1667,3,2010-07-22,,sem_quantidade,
+BR_CVM_002100,2011-06,mensal,sem_quantidade_FRE_so_no_indice,9881,3,2011-06-28,,sem_quantidade,
+BR_CVM_002100,2011-09,mensal,sem_quantidade_FRE_so_no_indice,9881,3,2011-06-28,,sem_quantidade,
+BR_CVM_002100,2011-12,mensal,sem_quantidade_FRE_so_no_indice,11988,4,2011-10-10,,sem_quantidade,
+BR_CVM_002100,2012-03,mensal,sem_quantidade_FRE_so_no_indice,11988,4,2011-10-10,,sem_quantidade,
+BR_CVM_002429,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3325,3,2010-10-22,subscrito;integralizado,iguais,subscrito ON 7463987 PN 640513 | integralizado ON 7463987 PN 640513
+BR_CVM_002429,2011-03,mensal,sem_quantidade_FRE_so_no_indice,3325,3,2010-10-22,subscrito;integralizado,iguais,subscrito ON 7463987 PN 640513 | integralizado ON 7463987 PN 640513
+BR_CVM_002437,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3482,3,2010-11-11,emitido;subscrito;integralizado,iguais,emitido ON 905023527 PN 227333563 | subscrito ON 905023527 PN 227333563 | integralizado ON 905023527 PN 227333563
+BR_CVM_002437,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5610,9,2011-03-25,emitido;subscrito;integralizado,iguais,emitido ON 1087050297 PN 265583803 | subscrito ON 1087050297 PN 265583803 | integralizado ON 1087050297 PN 265583803
+BR_CVM_002453,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3240,2,2010-10-14,emitido;subscrito;integralizado,iguais,emitido ON 298269668 PN 384144914 | subscrito ON 298269668 PN 384144914 | integralizado ON 298269668 PN 384144914
+BR_CVM_002453,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5217,8,2011-03-11,emitido;subscrito;integralizado,iguais,emitido ON 298269668 PN 384144914 | subscrito ON 298269668 PN 384144914 | integralizado ON 298269668 PN 384144914
+BR_CVM_002461,2010-12,mensal,sem_quantidade_FRE_so_no_indice,2020,2,2010-08-24,emitido;subscrito;integralizado,iguais,emitido ON 15527137 PN 23044454 | subscrito ON 15527137 PN 23044454 | integralizado ON 15527137 PN 23044454
+BR_CVM_002577,2010-12,mensal,sem_quantidade_FRE_so_no_indice,2366,1,2010-08-31,emitido,iguais,emitido ON 109167558 PN 218335115
+BR_CVM_002577,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4716,5,2011-02-11,emitido,iguais,emitido ON 109167558 PN 218335115
+BR_CVM_003069,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3983,2,2010-12-27,,sem_quantidade,
+BR_CVM_003069,2011-03,mensal,sem_quantidade_FRE_so_no_indice,3983,2,2010-12-27,,sem_quantidade,
+BR_CVM_003069,2011-06,mensal,sem_quantidade_FRE_so_no_indice,8784,1,2011-05-30,,sem_quantidade,
+BR_CVM_003069,2011-09,mensal,sem_quantidade_FRE_so_no_indice,8784,1,2011-05-30,,sem_quantidade,
+BR_CVM_003069,2011-12,mensal,sem_quantidade_FRE_so_no_indice,13308,3,2011-12-14,,sem_quantidade,
+BR_CVM_003069,2012-03,mensal,sem_quantidade_FRE_so_no_indice,13308,3,2011-12-14,,sem_quantidade,
+BR_CVM_003077,2010-12,mensal,sem_quantidade_FRE_so_no_indice,1402,1,2010-06-30,integralizado,iguais,integralizado ON 2036899 PN 1532160
+BR_CVM_003077,2011-03,mensal,sem_quantidade_FRE_so_no_indice,1402,1,2010-06-30,integralizado,iguais,integralizado ON 2036899 PN 1532160
+BR_CVM_003190,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3919,5,2010-12-22,emitido;subscrito;integralizado,iguais,emitido ON 221157990 PN 100917480 | subscrito ON 221157990 PN 100917480 | integralizado ON 221157990 PN 100917480
+BR_CVM_003190,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4883,8,2011-02-22,emitido;subscrito;integralizado,iguais,emitido ON 221157990 PN 100917480 | subscrito ON 221157990 PN 100917480 | integralizado ON 221157990 PN 100917480
+BR_CVM_003980,2010-12,mensal,sem_quantidade_FRE_so_no_indice,2088,2,2010-08-26,emitido;subscrito;integralizado,iguais,emitido ON 496586494 PN 934793732 | subscrito ON 496586494 PN 934793732 | integralizado ON 496586494 PN 934793732
+BR_CVM_004057,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3781,5,2010-12-13,,sem_quantidade,
+BR_CVM_004057,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5857,7,2011-03-29,,sem_quantidade,
+BR_CVM_004057,2011-06,mensal,sem_quantidade_FRE_so_no_indice,9257,1,2011-05-31,emitido,iguais,emitido ON 1528450500 PN 0
+BR_CVM_004057,2011-09,mensal,sem_quantidade_FRE_so_no_indice,11252,2,2011-08-16,emitido,iguais,emitido ON 1528450500 PN 0
+BR_CVM_004057,2011-12,mensal,sem_quantidade_FRE_so_no_indice,13312,4,2011-12-14,emitido,iguais,emitido ON 1528450500 PN 0
+BR_CVM_004057,2012-03,mensal,sem_quantidade_FRE_so_no_indice,15182,7,2012-03-21,emitido,iguais,emitido ON 1528450500 PN 0
+BR_CVM_004170,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3698,6,2010-12-03,emitido;subscrito;integralizado,iguais,emitido ON 3256724482 PN 2108579618 | subscrito ON 3256724482 PN 2108579618 | integralizado ON 3256724482 PN 2108579618
+BR_CVM_004170,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5073,7,2011-03-01,emitido;subscrito;integralizado,iguais,emitido ON 3256724482 PN 2108579618 | subscrito ON 3256724482 PN 2108579618 | integralizado ON 3256724482 PN 2108579618
+BR_CVM_004537,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3332,2,2010-10-25,subscrito;integralizado,iguais,subscrito ON 8759925 PN 12913750 | integralizado ON 8759925 PN 12913750
+BR_CVM_004537,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5141,3,2011-03-04,subscrito;integralizado,iguais,subscrito ON 8759925 PN 12913750 | integralizado ON 8759925 PN 12913750
+BR_CVM_004669,2010-12,mensal,sem_quantidade_FRE_so_no_indice,1863,2,2010-08-13,integralizado,iguais,integralizado ON 31200000 PN 31200000
+BR_CVM_004669,2011-03,mensal,sem_quantidade_FRE_so_no_indice,1863,2,2010-08-13,integralizado,iguais,integralizado ON 31200000 PN 31200000
+BR_CVM_004820,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3864,5,2010-12-17,emitido;subscrito;integralizado,iguais,emitido ON 451669063 PN 349598379 | subscrito ON 451669063 PN 349598379 | integralizado ON 451669063 PN 349598379
+BR_CVM_004820,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4511,9,2011-02-01,emitido;subscrito;integralizado,iguais,emitido ON 451669063 PN 349996554 | subscrito ON 451669063 PN 349996554 | integralizado ON 451669063 PN 349996554
+BR_CVM_004820,2011-06,mensal,sem_quantidade_FRE_com_tabela,9747,2,2011-06-16,emitido;subscrito;integralizado,iguais,emitido ON 451669063 PN 349996554 | subscrito ON 451669063 PN 349996554 | integralizado ON 451669063 PN 349996554
+BR_CVM_004820,2011-09,mensal,sem_quantidade_FRE_com_tabela,11715,6,2011-09-15,emitido;subscrito;integralizado,iguais,emitido ON 451669063 PN 349996554 | subscrito ON 451669063 PN 349996554 | integralizado ON 451669063 PN 349996554
+BR_CVM_004820,2011-12,mensal,sem_quantidade_FRE_com_tabela,13323,8,2011-12-15,emitido;subscrito;integralizado,iguais,emitido ON 451669063 PN 349996554 | subscrito ON 451669063 PN 349996554 | integralizado ON 451669063 PN 349996554
+BR_CVM_004820,2012-03,mensal,sem_quantidade_FRE_com_tabela,14842,12,2012-03-09,emitido;subscrito;integralizado,iguais,emitido ON 451669063 PN 349996554 | subscrito ON 451669063 PN 349996554 | integralizado ON 451669063 PN 349996554
+BR_CVM_005258,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3994,3,2010-12-28,emitido;subscrito;integralizado,diferentes,emitido ON 62773340 PN 0 | subscrito ON 62773640 PN 0 | integralizado ON 188320020 PN 0
+BR_CVM_005258,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5247,4,2011-03-14,emitido;subscrito;integralizado,diferentes,emitido ON 62773340 PN 0 | subscrito ON 62773640 PN 0 | integralizado ON 188320020 PN 0
+BR_CVM_005312,2010-12,mensal,sem_quantidade_FRE_so_no_indice,1600,1,2010-07-10,,sem_quantidade,
+BR_CVM_005312,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4807,2,2011-02-17,,sem_quantidade,
+BR_CVM_005312,2011-06,mensal,sem_quantidade_FRE_so_no_indice,9771,1,2011-06-20,,sem_quantidade,
+BR_CVM_005312,2011-09,mensal,sem_quantidade_FRE_so_no_indice,10356,2,2011-07-28,,sem_quantidade,
+BR_CVM_005312,2011-12,mensal,sem_quantidade_FRE_so_no_indice,10356,2,2011-07-28,,sem_quantidade,
+BR_CVM_005410,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3458,3,2010-11-09,emitido;subscrito;integralizado,iguais,emitido ON 620905029 PN 0 | subscrito ON 620905029 PN 0 | integralizado ON 620905029 PN 0
+BR_CVM_005410,2011-03,mensal,sem_quantidade_FRE_so_no_indice,3458,3,2010-11-09,emitido;subscrito;integralizado,iguais,emitido ON 620905029 PN 0 | subscrito ON 620905029 PN 0 | integralizado ON 620905029 PN 0
+BR_CVM_005762,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3717,2,2010-12-07,emitido;subscrito;integralizado,iguais,emitido ON 89500000 PN 0 | subscrito ON 89500000 PN 0 | integralizado ON 89500000 PN 0
+BR_CVM_005762,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4357,3,2011-01-21,emitido;subscrito;integralizado,iguais,emitido ON 89500000 PN 0 | subscrito ON 89500000 PN 0 | integralizado ON 89500000 PN 0
+BR_CVM_005770,2010-12,mensal,sem_quantidade_FRE_so_no_indice,2323,1,2010-08-31,,sem_quantidade,
+BR_CVM_005770,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5419,2,2011-03-22,,sem_quantidade,
+BR_CVM_005770,2011-06,mensal,sem_quantidade_FRE_so_no_indice,9270,1,2011-05-31,,sem_quantidade,
+BR_CVM_006173,2010-12,mensal,sem_quantidade_FRE_so_no_indice,2342,1,2010-08-31,emitido;subscrito;integralizado,iguais,emitido ON 42744720 PN 85489440 | subscrito ON 42744720 PN 85489440 | integralizado ON 42744720 PN 85489440
+BR_CVM_006173,2011-03,mensal,sem_quantidade_FRE_so_no_indice,2342,1,2010-08-31,emitido;subscrito;integralizado,iguais,emitido ON 42744720 PN 85489440 | subscrito ON 42744720 PN 85489440 | integralizado ON 42744720 PN 85489440
+BR_CVM_006211,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3350,5,2010-10-27,integralizado,iguais,integralizado ON 66174350 PN 36206650
+BR_CVM_006211,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5355,8,2011-03-21,integralizado,iguais,integralizado ON 66174350 PN 36206650
+BR_CVM_006343,2010-12,mensal,sem_quantidade_FRE_so_no_indice,2371,1,2010-08-31,subscrito;integralizado,iguais,subscrito ON 56820214 PN 318536 | integralizado ON 56820214 PN 318536
+BR_CVM_006343,2011-03,mensal,sem_quantidade_FRE_so_no_indice,2371,1,2010-08-31,subscrito;integralizado,iguais,subscrito ON 56820214 PN 318536 | integralizado ON 56820214 PN 318536
+BR_CVM_006505,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3631,3,2010-11-26,emitido;subscrito;integralizado,iguais,emitido ON 322687786 PN 0 | subscrito ON 322687786 PN 0 | integralizado ON 322687786 PN 0
+BR_CVM_006505,2011-03,mensal,sem_quantidade_FRE_so_no_indice,3631,3,2010-11-26,emitido;subscrito;integralizado,iguais,emitido ON 322687786 PN 0 | subscrito ON 322687786 PN 0 | integralizado ON 322687786 PN 0
+BR_CVM_006815,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3889,1,2010-12-20,,sem_quantidade,
+BR_CVM_006815,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4784,1,2011-02-16,,sem_quantidade,
+BR_CVM_006815,2011-06,mensal,sem_quantidade_FRE_so_no_indice,9262,2,2011-05-31,,sem_quantidade,
+BR_CVM_006815,2011-09,mensal,sem_quantidade_FRE_so_no_indice,9262,2,2011-05-31,,sem_quantidade,
+BR_CVM_006815,2011-12,mensal,sem_quantidade_FRE_so_no_indice,9262,2,2011-05-31,,sem_quantidade,
+BR_CVM_006815,2012-03,mensal,sem_quantidade_FRE_so_no_indice,9262,2,2011-05-31,,sem_quantidade,
+BR_CVM_007510,2010-12,mensal,sem_quantidade_FRE_so_no_indice,1332,1,2010-06-30,emitido;subscrito;integralizado,iguais,emitido ON 74757547 PN 0 | subscrito ON 74757547 PN 0 | integralizado ON 74757547 PN 0
+BR_CVM_007510,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5957,4,2011-03-30,emitido;subscrito;integralizado,iguais,emitido ON 74757547 PN 0 | subscrito ON 74757547 PN 0 | integralizado ON 74757547 PN 0
+BR_CVM_007544,2011-06,mensal,sem_quantidade_FRE_so_no_indice,9378,1,2011-06-01,integralizado,iguais,integralizado ON 14566031 PN 28026779
+BR_CVM_007595,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3862,5,2010-12-17,emitido;subscrito;integralizado,diferentes,emitido ON 37174872 PN 61518317 | subscrito ON 37164791 PN 58591557 | integralizado ON 37164791 PN 58591557
+BR_CVM_007595,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5067,9,2011-03-01,emitido;subscrito;integralizado,iguais,emitido ON 37164791 PN 58495139 | subscrito ON 37164791 PN 58495139 | integralizado ON 37164791 PN 58495139
+BR_CVM_007811,2010-12,mensal,sem_quantidade_FRE_so_no_indice,1732,2,2010-07-30,subscrito,iguais,subscrito ON 100000000 PN 0
+BR_CVM_007811,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4723,5,2011-02-11,subscrito,iguais,subscrito ON 100000000 PN 0
+BR_CVM_007870,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3937,4,2010-12-22,emitido;subscrito;integralizado,iguais,emitido ON 1308210508 PN 1061496 | subscrito ON 1308210508 PN 1061496 | integralizado ON 1308210508 PN 1061496
+BR_CVM_007870,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5327,7,2011-03-17,emitido;subscrito;integralizado,iguais,emitido ON 1308213508 PN 1060410 | subscrito ON 1308213508 PN 1060410 | integralizado ON 1308213508 PN 1060410
+BR_CVM_008087,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3735,4,2010-12-08,integralizado,iguais,integralizado ON 281689106 PN 476613879
+BR_CVM_008087,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4454,6,2011-01-26,integralizado,iguais,integralizado ON 281689106 PN 476613879
+BR_CVM_008133,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3699,3,2010-12-03,integralizado,iguais,integralizado ON 122349065 PN 0
+BR_CVM_008133,2011-03,mensal,sem_quantidade_FRE_so_no_indice,3699,3,2010-12-03,integralizado,iguais,integralizado ON 122349065 PN 0
+BR_CVM_008192,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3365,3,2010-10-28,integralizado,iguais,integralizado ON 766044 PN 985236
+BR_CVM_008192,2011-03,mensal,sem_quantidade_FRE_so_no_indice,3365,3,2010-10-28,integralizado,iguais,integralizado ON 766044 PN 985236
+BR_CVM_008451,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3923,6,2010-12-22,integralizado,iguais,integralizado ON 170812872 PN 277637170
+BR_CVM_008575,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3759,3,2010-12-10,emitido;subscrito;integralizado,iguais,emitido ON 42769500 PN 0 | subscrito ON 42769500 PN 0 | integralizado ON 42769500 PN 0
+BR_CVM_008575,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4828,4,2011-02-18,emitido;subscrito;integralizado,iguais,emitido ON 42769500 PN 0 | subscrito ON 42769500 PN 0 | integralizado ON 42769500 PN 0
+BR_CVM_008575,2011-06,mensal,sem_quantidade_FRE_com_tabela,9731,5,2011-06-15,emitido;subscrito;integralizado,iguais,emitido ON 42769500 PN 0 | subscrito ON 42769500 PN 0 | integralizado ON 42769500 PN 0
+BR_CVM_008575,2011-09,mensal,sem_quantidade_FRE_com_tabela,11669,8,2011-09-12,emitido;subscrito;integralizado,iguais,emitido ON 42769500 PN 0 | subscrito ON 42769500 PN 0 | integralizado ON 42769500 PN 0
+BR_CVM_008575,2011-12,mensal,sem_quantidade_FRE_com_tabela,11985,9,2011-10-10,emitido;subscrito;integralizado,iguais,emitido ON 42769500 PN 0 | subscrito ON 42769500 PN 0 | integralizado ON 42769500 PN 0
+BR_CVM_008575,2012-03,mensal,sem_quantidade_FRE_com_tabela,14208,11,2012-02-10,emitido;subscrito;integralizado,iguais,emitido ON 42769500 PN 0 | subscrito ON 42769500 PN 0 | integralizado ON 42769500 PN 0
+BR_CVM_008605,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3928,3,2010-12-22,integralizado,iguais,integralizado ON 104172000 PN 208344000
+BR_CVM_008605,2011-03,mensal,sem_quantidade_FRE_so_no_indice,3928,3,2010-12-22,integralizado,iguais,integralizado ON 104172000 PN 208344000
+BR_CVM_008656,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3926,3,2010-12-22,integralizado,iguais,integralizado ON 137618994 PN 275062544
+BR_CVM_008656,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4645,5,2011-02-08,emitido;subscrito;integralizado,iguais,emitido ON 137618994 PN 275062544 | subscrito ON 137618994 PN 275062544 | integralizado ON 137618994 PN 275062544
+BR_CVM_008672,2010-12,mensal,sem_quantidade_FRE_com_tabela,2804,1,2010-09-01,emitido;subscrito;integralizado,iguais,emitido ON 385822906 PN 578115845 | subscrito ON 385822906 PN 578115845 | integralizado ON 385822906 PN 578115845
+BR_CVM_008672,2011-03,mensal,sem_quantidade_FRE_com_tabela,2804,1,2010-09-01,emitido;subscrito;integralizado,iguais,emitido ON 385822906 PN 578115845 | subscrito ON 385822906 PN 578115845 | integralizado ON 385822906 PN 578115845
+BR_CVM_008672,2011-06,mensal,sem_quantidade_FRE_com_tabela,2804,1,2010-09-01,emitido;subscrito;integralizado,iguais,emitido ON 385822906 PN 578115845 | subscrito ON 385822906 PN 578115845 | integralizado ON 385822906 PN 578115845
+BR_CVM_008672,2011-09,mensal,sem_quantidade_FRE_com_tabela,10609,1,2011-08-09,emitido;subscrito;integralizado,iguais,emitido ON 385822906 PN 578115845 | subscrito ON 385822906 PN 578115845 | integralizado ON 385822906 PN 578115845
+BR_CVM_008672,2011-12,mensal,sem_quantidade_FRE_com_tabela,10609,1,2011-08-09,emitido;subscrito;integralizado,iguais,emitido ON 385822906 PN 578115845 | subscrito ON 385822906 PN 578115845 | integralizado ON 385822906 PN 578115845
+BR_CVM_008672,2012-03,mensal,sem_quantidade_FRE_com_tabela,10609,1,2011-08-09,emitido;subscrito;integralizado,iguais,emitido ON 385822906 PN 578115845 | subscrito ON 385822906 PN 578115845 | integralizado ON 385822906 PN 578115845
+BR_CVM_008753,2010-12,mensal,sem_quantidade_FRE_so_no_indice,1556,1,2010-07-07,integralizado,iguais,integralizado ON 4212530 PN 5551953
+BR_CVM_008753,2011-03,mensal,sem_quantidade_FRE_so_no_indice,1556,1,2010-07-07,integralizado,iguais,integralizado ON 4212530 PN 5551953
+BR_CVM_009393,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3673,2,2010-12-01,,sem_quantidade,
+BR_CVM_009512,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3950,8,2010-12-23,emitido;subscrito;integralizado,iguais,emitido ON 7442454142 PN 5602042788 | subscrito ON 7442454142 PN 5602042788 | integralizado ON 7442454142 PN 5602042788
+BR_CVM_009512,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4641,9,2011-02-08,emitido;subscrito;integralizado,iguais,emitido ON 7442454142 PN 5602042788 | subscrito ON 7442454142 PN 5602042788 | integralizado ON 7442454142 PN 5602042788
+BR_CVM_009539,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3655,1,2010-11-30,integralizado,iguais,integralizado ON 4004231 PN 8007391
+BR_CVM_009539,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4358,2,2011-01-21,integralizado,iguais,integralizado ON 16016924 PN 32029564
+BR_CVM_009539,2011-06,mensal,sem_quantidade_FRE_so_no_indice,4358,2,2011-01-21,integralizado,iguais,integralizado ON 16016924 PN 32029564
+BR_CVM_009539,2011-09,mensal,sem_quantidade_FRE_so_no_indice,4358,2,2011-01-21,integralizado,iguais,integralizado ON 16016924 PN 32029564
+BR_CVM_010456,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3754,2,2010-12-09,emitido;subscrito;integralizado,iguais,emitido ON 181524080 PN 171931800 | subscrito ON 181524080 PN 171931800 | integralizado ON 181524080 PN 171931800
+BR_CVM_010472,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3229,2,2010-10-13,emitido;subscrito;integralizado,iguais,emitido ON 9622313 PN 18973810 | subscrito ON 9622313 PN 18973810 | integralizado ON 9622313 PN 18973810
+BR_CVM_010472,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4257,3,2011-01-13,emitido;subscrito;integralizado,iguais,emitido ON 9622313 PN 18973810 | subscrito ON 9622313 PN 18973810 | integralizado ON 9622313 PN 18973810
+BR_CVM_011070,2010-12,mensal,sem_quantidade_FRE_so_no_indice,1999,1,2010-08-23,,sem_quantidade,
+BR_CVM_011070,2011-03,mensal,sem_quantidade_FRE_so_no_indice,1999,1,2010-08-23,,sem_quantidade,
+BR_CVM_011070,2011-06,mensal,sem_quantidade_FRE_so_no_indice,9068,1,2011-05-31,integralizado,iguais,integralizado ON 3314244 PN 3968690
+BR_CVM_011070,2011-09,mensal,sem_quantidade_FRE_so_no_indice,9068,1,2011-05-31,integralizado,iguais,integralizado ON 3314244 PN 3968690
+BR_CVM_011070,2011-12,mensal,sem_quantidade_FRE_so_no_indice,9068,1,2011-05-31,integralizado,iguais,integralizado ON 3314244 PN 3968690
+BR_CVM_011070,2012-03,mensal,sem_quantidade_FRE_so_no_indice,9068,1,2011-05-31,integralizado,iguais,integralizado ON 3314244 PN 3968690
+BR_CVM_011223,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3924,7,2010-12-22,integralizado,iguais,integralizado ON 12786587 PN 25573174
+BR_CVM_011258,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3744,5,2010-12-09,integralizado,iguais,integralizado ON 88695913 PN 21002999
+BR_CVM_011258,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4704,7,2011-02-10,integralizado,iguais,integralizado ON 88695913 PN 21002999
+BR_CVM_011312,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3794,8,2010-12-14,emitido;subscrito;integralizado,iguais,emitido ON 203423176 PN 399597370 | subscrito ON 203423176 PN 399597370 | integralizado ON 203423176 PN 399597370
+BR_CVM_011592,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3076,4,2010-09-28,,sem_quantidade,
+BR_CVM_011592,2011-03,mensal,sem_quantidade_FRE_so_no_indice,3076,4,2010-09-28,,sem_quantidade,
+BR_CVM_011592,2011-06,mensal,sem_quantidade_FRE_so_no_indice,9919,2,2011-06-30,emitido;subscrito;integralizado,iguais,emitido ON 278499447 PN 556998895 | subscrito ON 278499447 PN 556998895 | integralizado ON 278499447 PN 556998895
+BR_CVM_011592,2011-09,mensal,sem_quantidade_FRE_so_no_indice,11891,5,2011-09-30,emitido;subscrito;integralizado,iguais,emitido ON 278499447 PN 556998895 | subscrito ON 278499447 PN 556998895 | integralizado ON 278499447 PN 556998895
+BR_CVM_011592,2011-12,mensal,sem_quantidade_FRE_so_no_indice,13094,6,2011-11-21,emitido;subscrito;integralizado,iguais,emitido ON 278499447 PN 556998895 | subscrito ON 278499447 PN 556998895 | integralizado ON 278499447 PN 556998895
+BR_CVM_011592,2012-03,mensal,sem_quantidade_FRE_so_no_indice,13094,6,2011-11-21,emitido;subscrito;integralizado,iguais,emitido ON 278499447 PN 556998895 | subscrito ON 278499447 PN 556998895 | integralizado ON 278499447 PN 556998895
+BR_CVM_011762,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3719,3,2010-12-07,emitido;subscrito;integralizado,iguais,emitido ON 70000000 PN 0 | subscrito ON 70000000 PN 0 | integralizado ON 70000000 PN 0
+BR_CVM_011762,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4295,4,2011-01-14,emitido;subscrito;integralizado,iguais,emitido ON 280000000 PN 0 | subscrito ON 280000000 PN 0 | integralizado ON 280000000 PN 0
+BR_CVM_011932,2010-12,mensal,sem_quantidade_FRE_so_no_indice,1396,1,2010-06-30,emitido;subscrito;integralizado,iguais,emitido ON 94863372 PN 0 | subscrito ON 94863372 PN 0 | integralizado ON 94863372 PN 0
+BR_CVM_011932,2011-03,mensal,sem_quantidade_FRE_so_no_indice,1396,1,2010-06-30,emitido;subscrito;integralizado,iguais,emitido ON 94863372 PN 0 | subscrito ON 94863372 PN 0 | integralizado ON 94863372 PN 0
+BR_CVM_011991,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3902,2,2010-12-21,integralizado,iguais,integralizado ON 1715003 PN 3430006
+BR_CVM_011991,2011-03,mensal,sem_quantidade_FRE_so_no_indice,3902,2,2010-12-21,integralizado,iguais,integralizado ON 1715003 PN 3430006
+BR_CVM_012190,2010-12,mensal,sem_quantidade_FRE_so_no_indice,4004,3,2010-12-29,emitido;subscrito;integralizado,iguais,emitido ON 20000000 PN 34064588 | subscrito ON 20000000 PN 34064588 | integralizado ON 20000000 PN 34064588
+BR_CVM_012190,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4004,3,2010-12-29,emitido;subscrito;integralizado,iguais,emitido ON 20000000 PN 34064588 | subscrito ON 20000000 PN 34064588 | integralizado ON 20000000 PN 34064588
+BR_CVM_012319,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3715,3,2010-12-07,integralizado,iguais,integralizado ON 193572972 PN 387132255
+BR_CVM_012319,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4955,4,2011-02-24,subscrito,iguais,subscrito ON 193572972 PN 387132255
+BR_CVM_012572,2010-12,mensal,sem_quantidade_FRE_so_no_indice,1760,1,2010-08-02,integralizado,iguais,integralizado ON 18430272 PN 32848876
+BR_CVM_012653,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3799,3,2010-12-14,emitido;subscrito;integralizado,iguais,emitido ON 316827563 PN 600855733 | subscrito ON 316827563 PN 600855733 | integralizado ON 316827563 PN 600855733
+BR_CVM_012653,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5122,5,2011-03-03,emitido;subscrito;integralizado,iguais,emitido ON 316827563 PN 600855733 | subscrito ON 316827563 PN 600855733 | integralizado ON 316827563 PN 600855733
+BR_CVM_012793,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3895,5,2010-12-20,subscrito;integralizado,iguais,subscrito ON 467934646 PN 0 | integralizado ON 467934646 PN 0
+BR_CVM_012793,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5274,6,2011-03-15,subscrito;integralizado,iguais,subscrito ON 467934646 PN 0 | integralizado ON 467934646 PN 0
+BR_CVM_013030,2010-12,mensal,sem_quantidade_FRE_so_no_indice,1335,1,2010-06-30,,sem_quantidade,
+BR_CVM_013030,2011-03,mensal,sem_quantidade_FRE_so_no_indice,1335,1,2010-06-30,,sem_quantidade,
+BR_CVM_013030,2011-06,mensal,sem_quantidade_FRE_so_no_indice,9502,1,2011-06-02,,sem_quantidade,
+BR_CVM_013030,2011-09,mensal,sem_quantidade_FRE_so_no_indice,9502,1,2011-06-02,,sem_quantidade,
+BR_CVM_013030,2011-12,mensal,sem_quantidade_FRE_so_no_indice,9502,1,2011-06-02,,sem_quantidade,
+BR_CVM_013030,2012-03,mensal,sem_quantidade_FRE_so_no_indice,9502,1,2011-06-02,,sem_quantidade,
+BR_CVM_013439,2010-12,mensal,sem_quantidade_FRE_so_no_indice,1550,1,2010-07-06,integralizado,iguais,integralizado ON 343000 PN 240000
+BR_CVM_013439,2011-03,mensal,sem_quantidade_FRE_com_tabela,4487,2,2011-01-28,integralizado,iguais,integralizado ON 343000 PN 240000
+BR_CVM_013439,2011-06,mensal,sem_quantidade_FRE_com_tabela,9732,2,2011-06-15,integralizado,iguais,integralizado ON 343000 PN 240000
+BR_CVM_013439,2011-09,mensal,sem_quantidade_FRE_com_tabela,9732,2,2011-06-15,integralizado,iguais,integralizado ON 343000 PN 240000
+BR_CVM_013439,2011-12,mensal,sem_quantidade_FRE_com_tabela,9732,2,2011-06-15,integralizado,iguais,integralizado ON 343000 PN 240000
+BR_CVM_013439,2012-03,mensal,sem_quantidade_FRE_com_tabela,9732,2,2011-06-15,integralizado,iguais,integralizado ON 343000 PN 240000
+BR_CVM_013471,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3832,3,2010-12-16,emitido;subscrito;integralizado,iguais,emitido ON 166430346 PN 0 | subscrito ON 166430346 PN 0 | integralizado ON 166430346 PN 0
+BR_CVM_013471,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5239,7,2011-03-14,emitido;subscrito;integralizado,iguais,emitido ON 166430346 PN 0 | subscrito ON 166430346 PN 0 | integralizado ON 166430346 PN 0
+BR_CVM_013773,2010-12,mensal,sem_quantidade_FRE_so_no_indice,1517,2,2010-07-02,emitido;subscrito;integralizado,iguais,emitido ON 159008924 PN 0 | subscrito ON 159008924 PN 0 | integralizado ON 159008924 PN 0
+BR_CVM_013773,2011-03,mensal,sem_quantidade_FRE_so_no_indice,1517,2,2010-07-02,emitido;subscrito;integralizado,iguais,emitido ON 159008924 PN 0 | subscrito ON 159008924 PN 0 | integralizado ON 159008924 PN 0
+BR_CVM_013781,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3802,3,2010-12-14,emitido;subscrito;integralizado,iguais,emitido ON 59500000 PN 0 | subscrito ON 59500000 PN 0 | integralizado ON 59500000 PN 0
+BR_CVM_013781,2011-03,mensal,sem_quantidade_FRE_so_no_indice,3802,3,2010-12-14,emitido;subscrito;integralizado,iguais,emitido ON 59500000 PN 0 | subscrito ON 59500000 PN 0 | integralizado ON 59500000 PN 0
+BR_CVM_013986,2010-12,mensal,sem_quantidade_FRE_so_no_indice,4035,4,2010-12-30,emitido;subscrito;integralizado,iguais,emitido ON 140039904 PN 268852497 | subscrito ON 140039904 PN 268852497 | integralizado ON 140039904 PN 268852497
+BR_CVM_013986,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4652,5,2011-02-08,emitido;subscrito;integralizado,iguais,emitido ON 140039904 PN 268852497 | subscrito ON 140039904 PN 268852497 | integralizado ON 140039904 PN 268852497
+BR_CVM_014109,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3345,5,2010-10-27,integralizado,iguais,integralizado ON 81888294 PN 161897158
+BR_CVM_014109,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5280,8,2011-03-16,integralizado,iguais,integralizado ON 81888294 PN 161897158
+BR_CVM_014176,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3949,9,2010-12-23,,sem_quantidade,
+BR_CVM_014176,2011-03,mensal,sem_quantidade_FRE_so_no_indice,3949,9,2010-12-23,,sem_quantidade,
+BR_CVM_014176,2011-06,mensal,sem_quantidade_FRE_so_no_indice,9863,4,2011-06-27,,sem_quantidade,
+BR_CVM_014176,2011-09,mensal,sem_quantidade_FRE_so_no_indice,11620,7,2011-09-06,,sem_quantidade,
+BR_CVM_014176,2011-12,mensal,sem_quantidade_FRE_so_no_indice,13483,10,2011-12-26,,sem_quantidade,
+BR_CVM_014176,2012-03,mensal,sem_quantidade_FRE_so_no_indice,15241,16,2012-03-22,,sem_quantidade,
+BR_CVM_014311,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3888,7,2010-12-20,subscrito;integralizado,iguais,subscrito ON 145031080 PN 128624295 | integralizado ON 145031080 PN 128624295
+BR_CVM_014311,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4110,8,2011-01-06,subscrito;integralizado,iguais,subscrito ON 145031080 PN 128624295 | integralizado ON 145031080 PN 128624295
+BR_CVM_014320,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3423,4,2010-11-03,integralizado,iguais,integralizado ON 505260684 PN 508525506
+BR_CVM_014320,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5655,6,2011-03-28,integralizado,iguais,integralizado ON 505260684 PN 508525506
+BR_CVM_014346,2010-12,mensal,sem_quantidade_FRE_so_no_indice,1766,1,2010-08-03,integralizado,iguais,integralizado ON 1082700892 PN 474085114
+BR_CVM_014346,2011-03,mensal,sem_quantidade_FRE_so_no_indice,1766,1,2010-08-03,integralizado,iguais,integralizado ON 1082700892 PN 474085114
+BR_CVM_014443,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3984,2,2010-12-27,emitido,iguais,emitido ON 227836623 PN 0
+BR_CVM_014443,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4582,3,2011-02-04,emitido,iguais,emitido ON 227836623 PN 0
+BR_CVM_014451,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3331,2,2010-10-25,integralizado,iguais,integralizado ON 4576432 PN 4607026
+BR_CVM_014451,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4386,5,2011-01-24,integralizado,iguais,integralizado ON 4576432 PN 4607026
+BR_CVM_014451,2011-06,mensal,sem_quantidade_FRE_so_no_indice,7130,7,2011-05-04,integralizado,iguais,integralizado ON 4576432 PN 4607026
+BR_CVM_014460,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3825,8,2010-12-16,emitido;subscrito;integralizado,iguais,emitido ON 423003887 PN 0 | subscrito ON 423003887 PN 0 | integralizado ON 423003887 PN 0
+BR_CVM_014460,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5275,10,2011-03-15,emitido;subscrito;integralizado,iguais,emitido ON 423003887 PN 0 | subscrito ON 423003887 PN 0 | integralizado ON 423003887 PN 0
+BR_CVM_014621,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3295,4,2010-10-20,emitido;subscrito;integralizado,diferentes,emitido ON 114459685 PN 228503916 | subscrito ON 114459685 PN 228503916 | integralizado ON 114459685 PN 228402413
+BR_CVM_014664,2010-12,mensal,sem_quantidade_FRE_so_no_indice,1378,1,2010-06-30,integralizado,iguais,integralizado ON 5453313 PN 7310072
+BR_CVM_014664,2011-03,mensal,sem_quantidade_FRE_so_no_indice,1378,1,2010-06-30,integralizado,iguais,integralizado ON 5453313 PN 7310072
+BR_CVM_014761,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3552,6,2010-11-18,integralizado,iguais,integralizado ON 162722079 PN 0
+BR_CVM_014761,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5636,8,2011-03-25,integralizado,iguais,integralizado ON 162722079 PN 0
+BR_CVM_014826,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3619,4,2010-11-25,emitido;subscrito;integralizado,iguais,emitido ON 99679851 PN 157840542 | subscrito ON 99679851 PN 157840542 | integralizado ON 99679851 PN 157840542
+BR_CVM_014826,2011-03,mensal,sem_quantidade_FRE_so_no_indice,3619,4,2010-11-25,emitido;subscrito;integralizado,iguais,emitido ON 99679851 PN 157840542 | subscrito ON 99679851 PN 157840542 | integralizado ON 99679851 PN 157840542
+BR_CVM_015253,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3586,5,2010-11-22,subscrito,iguais,subscrito ON 522604096 PN 577253459
+BR_CVM_015253,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5403,9,2011-03-22,subscrito,iguais,subscrito ON 522604096 PN 577253459
+BR_CVM_015253,2011-06,mensal,sem_quantidade_FRE_com_tabela,8207,1,2011-05-17,subscrito,iguais,subscrito ON 522604096 PN 577253459
+BR_CVM_015253,2011-09,mensal,sem_quantidade_FRE_com_tabela,8207,1,2011-05-17,subscrito,iguais,subscrito ON 522604096 PN 577253459
+BR_CVM_015253,2011-12,mensal,sem_quantidade_FRE_com_tabela,13276,3,2011-12-12,subscrito,iguais,subscrito ON 522604096 PN 577253459
+BR_CVM_015253,2012-03,mensal,sem_quantidade_FRE_com_tabela,13276,3,2011-12-12,subscrito,iguais,subscrito ON 522604096 PN 577253459
+BR_CVM_015423,2010-12,mensal,sem_quantidade_FRE_so_no_indice,2244,1,2010-08-31,integralizado,iguais,integralizado ON 88484914 PN 0
+BR_CVM_015423,2011-03,mensal,sem_quantidade_FRE_so_no_indice,2244,1,2010-08-31,integralizado,iguais,integralizado ON 88484914 PN 0
+BR_CVM_015458,2010-12,mensal,sem_quantidade_FRE_so_no_indice,1279,1,2010-06-29,integralizado,iguais,integralizado ON 49911902 PN 99765826
+BR_CVM_015458,2011-03,mensal,sem_quantidade_FRE_so_no_indice,1279,1,2010-06-29,integralizado,iguais,integralizado ON 49911902 PN 99765826
+BR_CVM_015636,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3178,3,2010-10-08,emitido;subscrito;integralizado,iguais,emitido ON 93910898 PN 25911899 | subscrito ON 93910898 PN 25911899 | integralizado ON 93910898 PN 25911899
+BR_CVM_015636,2011-03,mensal,sem_quantidade_FRE_so_no_indice,3178,3,2010-10-08,emitido;subscrito;integralizado,iguais,emitido ON 93910898 PN 25911899 | subscrito ON 93910898 PN 25911899 | integralizado ON 93910898 PN 25911899
+BR_CVM_016101,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3723,14,2010-12-08,emitido;subscrito;integralizado,iguais,emitido ON 431509499 PN 0 | subscrito ON 431509499 PN 0 | integralizado ON 431509499 PN 0
+BR_CVM_016101,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5425,15,2011-03-22,emitido;subscrito;integralizado,iguais,emitido ON 431509499 PN 0 | subscrito ON 431509499 PN 0 | integralizado ON 431509499 PN 0
+BR_CVM_016292,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3866,4,2010-12-17,integralizado,iguais,integralizado ON 872473246 PN 0
+BR_CVM_016306,2010-12,mensal,sem_quantidade_FRE_so_no_indice,1664,2,2010-07-21,integralizado,iguais,integralizado ON 266436388 PN 0
+BR_CVM_016306,2011-03,mensal,sem_quantidade_FRE_so_no_indice,1664,2,2010-07-21,integralizado,iguais,integralizado ON 266436388 PN 0
+BR_CVM_016390,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3546,3,2010-11-17,subscrito,iguais,subscrito ON 55816683 PN 100390098
+BR_CVM_016390,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5093,6,2011-03-02,subscrito,iguais,subscrito ON 55816683 PN 100390098
+BR_CVM_016993,2010-12,mensal,sem_quantidade_FRE_so_no_indice,2295,1,2010-08-31,integralizado,iguais,integralizado ON 14705369591 PN 22241713196
+BR_CVM_016993,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5279,4,2011-03-16,integralizado,iguais,integralizado ON 14705369591 PN 22241713196
+BR_CVM_016993,2011-06,mensal,sem_quantidade_FRE_com_tabela,9899,3,2011-06-29,integralizado,iguais,integralizado ON 14705369591 PN 22241713196
+BR_CVM_016993,2011-09,mensal,sem_quantidade_FRE_com_tabela,11677,6,2011-09-12,integralizado,iguais,integralizado ON 14705370 PN 22241714
+BR_CVM_016993,2011-12,mensal,sem_quantidade_FRE_com_tabela,12183,7,2011-10-27,integralizado,iguais,integralizado ON 14705370 PN 22241714
+BR_CVM_016993,2012-03,mensal,sem_quantidade_FRE_com_tabela,14453,10,2012-02-22,integralizado,iguais,integralizado ON 14705370 PN 22241714
+BR_CVM_017329,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3512,5,2010-11-12,emitido;subscrito;integralizado,iguais,emitido ON 652742192 PN 0 | subscrito ON 652742192 PN 0 | integralizado ON 652742192 PN 0
+BR_CVM_017329,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5273,8,2011-03-15,emitido;subscrito;integralizado,iguais,emitido ON 652742192 PN 0 | subscrito ON 652742192 PN 0 | integralizado ON 652742192 PN 0
+BR_CVM_017450,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3982,7,2010-12-27,emitido;subscrito;integralizado,iguais,emitido ON 689122312 PN 0 | subscrito ON 689122312 PN 0 | integralizado ON 689122312 PN 0
+BR_CVM_017639,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3887,4,2010-12-20,emitido;subscrito;integralizado,diferentes,emitido ON 43356672 PN 83931352 | subscrito ON 843281477 PN 1632453583 | integralizado ON 843281477 PN 1632453583
+BR_CVM_017639,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5640,9,2011-03-25,emitido;subscrito;integralizado,iguais,emitido ON 843281477 PN 1632453583 | subscrito ON 843281477 PN 1632453583 | integralizado ON 843281477 PN 1632453583
+BR_CVM_017671,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3610,3,2010-11-24,emitido;subscrito;integralizado,iguais,emitido ON 168819870 PN 337417402 | subscrito ON 168819870 PN 337417402 | integralizado ON 168819870 PN 337417402
+BR_CVM_017914,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3838,6,2010-12-16,emitido;subscrito;integralizado,iguais,emitido ON 472973346 PN 0 | subscrito ON 472973346 PN 0 | integralizado ON 472973346 PN 0
+BR_CVM_017914,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4890,11,2011-02-22,emitido;subscrito;integralizado,iguais,emitido ON 586207602 PN 0 | subscrito ON 586207602 PN 0 | integralizado ON 586207602 PN 0
+BR_CVM_018112,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3979,4,2010-12-27,integralizado,iguais,integralizado ON 1743888690 PN 1360472350
+BR_CVM_018112,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5173,7,2011-03-04,integralizado,iguais,integralizado ON 1743888690 PN 1360472350
+BR_CVM_018279,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3358,3,2010-10-28,integralizado,iguais,integralizado ON 69995531 PN 130082029
+BR_CVM_018279,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5866,5,2011-03-29,integralizado,iguais,integralizado ON 69995531 PN 130082029
+BR_CVM_018309,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3422,2,2010-11-03,integralizado,iguais,integralizado ON 59397496 PN 4453438
+BR_CVM_018309,2011-03,mensal,sem_quantidade_FRE_so_no_indice,6159,4,2011-03-31,integralizado,iguais,integralizado ON 59397496 PN 4453438
+BR_CVM_018309,2011-06,mensal,sem_quantidade_FRE_com_tabela,9034,1,2011-05-31,integralizado,iguais,integralizado ON 59397496 PN 4453438
+BR_CVM_018309,2011-09,mensal,sem_quantidade_FRE_com_tabela,9034,1,2011-05-31,integralizado,iguais,integralizado ON 59397496 PN 4453438
+BR_CVM_018309,2011-12,mensal,sem_quantidade_FRE_com_tabela,9034,1,2011-05-31,integralizado,iguais,integralizado ON 59397496 PN 4453438
+BR_CVM_018309,2012-03,mensal,sem_quantidade_FRE_com_tabela,15035,3,2012-03-15,integralizado,iguais,integralizado ON 59397496 PN 4453438
+BR_CVM_018350,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3784,5,2010-12-13,,sem_quantidade,
+BR_CVM_018350,2011-03,mensal,sem_quantidade_FRE_so_no_indice,6176,6,2011-03-31,,sem_quantidade,
+BR_CVM_018350,2011-06,mensal,sem_quantidade_FRE_so_no_indice,9884,2,2011-06-28,emitido;subscrito;integralizado,iguais,emitido ON 197461211 PN 183792282 | subscrito ON 197461211 PN 183792282 | integralizado ON 197461211 PN 183792282
+BR_CVM_018350,2011-09,mensal,sem_quantidade_FRE_so_no_indice,11285,3,2011-08-18,emitido;subscrito;integralizado,iguais,emitido ON 197461211 PN 183792282 | subscrito ON 197461211 PN 183792282 | integralizado ON 197461211 PN 183792282
+BR_CVM_018350,2011-12,mensal,sem_quantidade_FRE_so_no_indice,13478,6,2011-12-26,emitido;subscrito;integralizado,iguais,emitido ON 197461211 PN 183792282 | subscrito ON 197461211 PN 183792282 | integralizado ON 197461211 PN 183792282
+BR_CVM_018350,2012-03,mensal,sem_quantidade_FRE_so_no_indice,15255,9,2012-03-22,emitido;subscrito;integralizado,iguais,emitido ON 197461211 PN 183792282 | subscrito ON 197461211 PN 183792282 | integralizado ON 197461211 PN 183792282
+BR_CVM_018368,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3475,4,2010-11-10,,sem_quantidade,
+BR_CVM_018368,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5454,6,2011-03-23,subscrito;integralizado,iguais,subscrito ON 31477761 PN 62955522 | integralizado ON 31477761 PN 62955522
+BR_CVM_018376,2010-12,mensal,sem_quantidade_FRE_so_no_indice,2162,1,2010-08-30,integralizado,iguais,integralizado ON 63860513 PN 87968467
+BR_CVM_018376,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5270,2,2011-03-15,integralizado,iguais,integralizado ON 63860513 PN 87968467
+BR_CVM_018414,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3865,6,2010-12-17,emitido;subscrito;integralizado,iguais,emitido ON 115381488 PN 0 | subscrito ON 115381488 PN 0 | integralizado ON 115381488 PN 0
+BR_CVM_018414,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5123,8,2011-03-03,emitido;subscrito;integralizado,iguais,emitido ON 115381488 PN 0 | subscrito ON 115381488 PN 0 | integralizado ON 115381488 PN 0
+BR_CVM_018465,2010-12,mensal,sem_quantidade_FRE_so_no_indice,2906,2,2010-09-09,emitido;subscrito;integralizado,iguais,emitido ON 49429897 PN 86666102 | subscrito ON 49429897 PN 86666102 | integralizado ON 49429897 PN 86666102
+BR_CVM_018465,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4870,4,2011-02-21,emitido;subscrito;integralizado,iguais,emitido ON 197719588 PN 346664408 | subscrito ON 197719588 PN 346664408 | integralizado ON 197719588 PN 346664408
+BR_CVM_018597,2010-12,mensal,sem_quantidade_FRE_so_no_indice,1497,1,2010-07-01,integralizado,iguais,integralizado ON 47711646 PN 3247500
+BR_CVM_018597,2011-03,mensal,sem_quantidade_FRE_so_no_indice,1497,1,2010-07-01,integralizado,iguais,integralizado ON 47711646 PN 3247500
+BR_CVM_018627,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3183,5,2010-10-08,integralizado,iguais,integralizado ON 289836870 PN 124245312
+BR_CVM_018627,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4259,6,2011-01-13,integralizado,iguais,integralizado ON 289836870 PN 124245312
+BR_CVM_018660,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3648,3,2010-11-30,emitido;subscrito;integralizado,iguais,emitido ON 481137130 PN 0 | subscrito ON 481137130 PN 0 | integralizado ON 481137130 PN 0
+BR_CVM_018660,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5853,4,2011-03-29,emitido;subscrito;integralizado,iguais,emitido ON 481137130 PN 0 | subscrito ON 481137130 PN 0 | integralizado ON 481137130 PN 0
+BR_CVM_018724,2010-12,mensal,sem_quantidade_FRE_so_no_indice,2972,2,2010-09-15,emitido;subscrito;integralizado,iguais,emitido ON 122523049 PN 227024896 | subscrito ON 122523049 PN 227024896 | integralizado ON 122523049 PN 227024896
+BR_CVM_018724,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4575,4,2011-02-04,emitido;subscrito;integralizado,iguais,emitido ON 122523049 PN 227024896 | subscrito ON 122523049 PN 227024896 | integralizado ON 122523049 PN 227024896
+BR_CVM_018821,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3941,7,2010-12-23,emitido;subscrito;integralizado,iguais,emitido ON 441396800 PN 0 | subscrito ON 441396800 PN 0 | integralizado ON 441396800 PN 0
+BR_CVM_018821,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5331,12,2011-03-17,emitido;subscrito;integralizado,iguais,emitido ON 441396800 PN 0 | subscrito ON 441396800 PN 0 | integralizado ON 441396800 PN 0
+BR_CVM_018961,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3712,10,2010-12-07,emitido;subscrito;integralizado,iguais,emitido ON 122690261 PN 0 | subscrito ON 122690261 PN 0 | integralizado ON 122690261 PN 0
+BR_CVM_018961,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4203,11,2011-01-10,emitido;subscrito;integralizado,iguais,emitido ON 145690261 PN 0 | subscrito ON 145690261 PN 0 | integralizado ON 145690261 PN 0
+BR_CVM_019100,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3714,5,2010-12-07,emitido;subscrito;integralizado,iguais,emitido ON 23089600 PN 36681000 | subscrito ON 23089600 PN 36681000 | integralizado ON 23089600 PN 36681000
+BR_CVM_019100,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5277,8,2011-03-15,emitido;subscrito;integralizado,iguais,emitido ON 23089600 PN 36681000 | subscrito ON 23089600 PN 36681000 | integralizado ON 23089600 PN 36681000
+BR_CVM_019305,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3160,1,2010-10-07,emitido;subscrito;integralizado,iguais,emitido ON 7543248 PN 9795585 | subscrito ON 7543248 PN 9795585 | integralizado ON 7543248 PN 9795585
+BR_CVM_019313,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3953,2,2010-12-23,emitido;subscrito;integralizado,iguais,emitido ON 95061053 PN 0 | subscrito ON 95061053 PN 0 | integralizado ON 95061053 PN 0
+BR_CVM_019313,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5953,4,2011-03-30,emitido;subscrito;integralizado,iguais,emitido ON 95061053 PN 0 | subscrito ON 95061053 PN 0 | integralizado ON 95061053 PN 0
+BR_CVM_019313,2011-06,mensal,sem_quantidade_FRE_com_tabela,9864,3,2011-06-27,emitido;subscrito;integralizado,iguais,emitido ON 95061053 PN 0 | subscrito ON 95061053 PN 0 | integralizado ON 95061053 PN 0
+BR_CVM_019313,2011-09,mensal,sem_quantidade_FRE_com_tabela,9864,3,2011-06-27,emitido;subscrito;integralizado,iguais,emitido ON 95061053 PN 0 | subscrito ON 95061053 PN 0 | integralizado ON 95061053 PN 0
+BR_CVM_019313,2011-12,mensal,sem_quantidade_FRE_com_tabela,13484,5,2011-12-26,emitido;subscrito;integralizado,iguais,emitido ON 95061053 PN 0 | subscrito ON 95061053 PN 0 | integralizado ON 95061053 PN 0
+BR_CVM_019313,2012-03,mensal,sem_quantidade_FRE_com_tabela,13699,6,2012-01-09,emitido;subscrito;integralizado,iguais,emitido ON 95061053 PN 0 | subscrito ON 95061053 PN 0 | integralizado ON 95061053 PN 0
+BR_CVM_019330,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3435,3,2010-11-04,integralizado,iguais,integralizado ON 146000000 PN 0
+BR_CVM_019330,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5682,5,2011-03-28,integralizado,iguais,integralizado ON 146000000 PN 0
+BR_CVM_019445,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3840,7,2010-12-16,emitido;subscrito;integralizado,diferentes,emitido ON 4520000 PN 0 | subscrito ON 115299504 PN 0 | integralizado ON 115299504 PN 0
+BR_CVM_019445,2011-03,mensal,sem_quantidade_FRE_so_no_indice,3840,7,2010-12-16,emitido;subscrito;integralizado,diferentes,emitido ON 4520000 PN 0 | subscrito ON 115299504 PN 0 | integralizado ON 115299504 PN 0
+BR_CVM_019453,2010-12,mensal,sem_quantidade_FRE_so_no_indice,2891,2,2010-09-08,emitido;subscrito;integralizado,iguais,emitido ON 558699080 PN 0 | subscrito ON 558699080 PN 0 | integralizado ON 558699080 PN 0
+BR_CVM_019453,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5163,4,2011-03-04,emitido;subscrito;integralizado,iguais,emitido ON 558699080 PN 0 | subscrito ON 558699080 PN 0 | integralizado ON 558699080 PN 0
+BR_CVM_019550,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3936,4,2010-12-22,integralizado,iguais,integralizado ON 430557212 PN 0
+BR_CVM_019550,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5834,7,2011-03-29,integralizado,iguais,integralizado ON 430881416 PN 0
+BR_CVM_019569,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3981,7,2010-12-27,emitido;subscrito;integralizado,iguais,emitido ON 137032734 PN 133303934 | subscrito ON 137032734 PN 133303934 | integralizado ON 137032734 PN 133303934
+BR_CVM_019569,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4979,10,2011-02-25,emitido;subscrito;integralizado,iguais,emitido ON 137032734 PN 133338652 | subscrito ON 137032734 PN 133338652 | integralizado ON 137032734 PN 133338652
+BR_CVM_019615,2010-12,mensal,sem_quantidade_FRE_so_no_indice,1331,1,2010-06-30,integralizado,iguais,integralizado ON 300720000 PN 0
+BR_CVM_019615,2011-03,mensal,sem_quantidade_FRE_so_no_indice,1331,1,2010-06-30,integralizado,iguais,integralizado ON 300720000 PN 0
+BR_CVM_019615,2011-06,mensal,sem_quantidade_FRE_so_no_indice,9075,1,2011-05-31,integralizado,iguais,integralizado ON 300720000 PN 0
+BR_CVM_019623,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3737,5,2010-12-09,integralizado,iguais,integralizado ON 229611740 PN 0
+BR_CVM_019623,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4816,8,2011-02-17,integralizado,iguais,integralizado ON 311803015 PN 0
+BR_CVM_019658,2010-12,mensal,sem_quantidade_FRE_so_no_indice,2388,1,2010-08-31,,sem_quantidade,
+BR_CVM_019658,2011-03,mensal,sem_quantidade_FRE_so_no_indice,2388,1,2010-08-31,,sem_quantidade,
+BR_CVM_019658,2011-06,mensal,sem_quantidade_FRE_so_no_indice,9824,2,2011-06-22,emitido;subscrito;integralizado,iguais,emitido ON 110000000 PN 0 | subscrito ON 110000000 PN 0 | integralizado ON 110000000 PN 0
+BR_CVM_019739,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3459,4,2010-11-09,integralizado,iguais,integralizado ON 201708000 PN 0
+BR_CVM_019739,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5154,7,2011-03-04,integralizado,iguais,integralizado ON 201708000 PN 0
+BR_CVM_019763,2010-12,mensal,sem_quantidade_FRE_so_no_indice,2231,1,2010-08-30,emitido,iguais,emitido ON 158805204 PN 0
+BR_CVM_019763,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4334,3,2011-01-19,emitido,iguais,emitido ON 158805204 PN 0
+BR_CVM_019771,2010-12,mensal,sem_quantidade_FRE_so_no_indice,2075,2,2010-08-25,emitido;subscrito;integralizado,iguais,emitido ON 68888888 PN 0 | subscrito ON 68888888 PN 0 | integralizado ON 68888888 PN 0
+BR_CVM_019771,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5803,7,2011-03-29,emitido;subscrito;integralizado,iguais,emitido ON 68888888 PN 0 | subscrito ON 68888888 PN 0 | integralizado ON 68888888 PN 0
+BR_CVM_019771,2011-06,mensal,sem_quantidade_FRE_com_tabela,9212,1,2011-05-31,emitido;subscrito;integralizado,iguais,emitido ON 68888888 PN 0 | subscrito ON 68888888 PN 0 | integralizado ON 68888888 PN 0
+BR_CVM_019771,2011-09,mensal,sem_quantidade_FRE_com_tabela,11858,4,2011-09-28,emitido;subscrito;integralizado,iguais,emitido ON 68888888 PN 0 | subscrito ON 68888888 PN 0 | integralizado ON 68888888 PN 0
+BR_CVM_019771,2011-12,mensal,sem_quantidade_FRE_com_tabela,11858,4,2011-09-28,emitido;subscrito;integralizado,iguais,emitido ON 68888888 PN 0 | subscrito ON 68888888 PN 0 | integralizado ON 68888888 PN 0
+BR_CVM_019771,2012-03,mensal,sem_quantidade_FRE_com_tabela,15219,5,2012-03-21,emitido;subscrito;integralizado,iguais,emitido ON 68888888 PN 0 | subscrito ON 68888888 PN 0 | integralizado ON 68888888 PN 0
+BR_CVM_019836,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3788,3,2010-12-13,integralizado,iguais,integralizado ON 407101853 PN 0
+BR_CVM_019836,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5368,5,2011-03-21,integralizado,iguais,integralizado ON 407101853 PN 0
+BR_CVM_019836,2011-06,mensal,sem_quantidade_FRE_so_no_indice,9929,6,2011-06-30,integralizado,iguais,integralizado ON 407101853 PN 0
+BR_CVM_019879,2010-12,mensal,sem_quantidade_FRE_so_no_indice,2329,1,2010-08-31,,sem_quantidade,
+BR_CVM_019879,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5014,3,2011-02-28,,sem_quantidade,
+BR_CVM_019879,2011-06,mensal,sem_quantidade_FRE_so_no_indice,9759,5,2011-06-17,,sem_quantidade,
+BR_CVM_019879,2011-09,mensal,sem_quantidade_FRE_so_no_indice,11779,11,2011-09-20,emitido;subscrito;integralizado,iguais,emitido ON 203934060 PN 0 | subscrito ON 203934060 PN 0 | integralizado ON 203934060 PN 0
+BR_CVM_019879,2011-12,mensal,sem_quantidade_FRE_so_no_indice,13064,13,2011-11-18,emitido;subscrito;integralizado,iguais,emitido ON 203934060 PN 0 | subscrito ON 203934060 PN 0 | integralizado ON 203934060 PN 0
+BR_CVM_019879,2012-03,mensal,sem_quantidade_FRE_so_no_indice,14947,18,2012-03-13,emitido;subscrito;integralizado,iguais,emitido ON 203934060 PN 0 | subscrito ON 203934060 PN 0 | integralizado ON 203934060 PN 0
+BR_CVM_019909,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3713,3,2010-12-07,emitido;subscrito;integralizado,iguais,emitido ON 406277988 PN 0 | subscrito ON 406277988 PN 0 | integralizado ON 406277988 PN 0
+BR_CVM_019909,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4692,4,2011-02-10,emitido;subscrito;integralizado,iguais,emitido ON 406277988 PN 0 | subscrito ON 406277988 PN 0 | integralizado ON 406277988 PN 0
+BR_CVM_019909,2011-06,mensal,sem_quantidade_FRE_com_tabela,8801,4,2011-05-30,emitido;subscrito;integralizado,iguais,emitido ON 406884274 PN 0 | subscrito ON 406884274 PN 0 | integralizado ON 406884274 PN 0
+BR_CVM_019909,2011-09,mensal,sem_quantidade_FRE_com_tabela,10322,5,2011-07-26,emitido;subscrito;integralizado,iguais,emitido ON 449499548 PN 0 | subscrito ON 449499548 PN 0 | integralizado ON 449499548 PN 0
+BR_CVM_019909,2011-12,mensal,sem_quantidade_FRE_com_tabela,10322,5,2011-07-26,emitido;subscrito;integralizado,iguais,emitido ON 449499548 PN 0 | subscrito ON 449499548 PN 0 | integralizado ON 449499548 PN 0
+BR_CVM_019909,2012-03,mensal,sem_quantidade_FRE_com_tabela,15482,9,2012-03-27,emitido;subscrito;integralizado,iguais,emitido ON 452912154 PN 0 | subscrito ON 452912154 PN 0 | integralizado ON 452912154 PN 0
+BR_CVM_019917,2010-12,mensal,sem_quantidade_FRE_so_no_indice,2347,1,2010-08-31,,sem_quantidade,
+BR_CVM_019917,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4694,3,2011-02-10,,sem_quantidade,
+BR_CVM_019917,2011-06,mensal,sem_quantidade_FRE_so_no_indice,8927,1,2011-05-31,,sem_quantidade,
+BR_CVM_019917,2011-09,mensal,sem_quantidade_FRE_so_no_indice,11678,4,2011-09-12,,sem_quantidade,
+BR_CVM_019917,2011-12,mensal,sem_quantidade_FRE_so_no_indice,13380,7,2011-12-19,,sem_quantidade,
+BR_CVM_019917,2012-03,mensal,sem_quantidade_FRE_so_no_indice,15696,9,2012-03-30,,sem_quantidade,
+BR_CVM_019925,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3856,8,2010-12-17,integralizado,iguais,integralizado ON 139511953 PN 0
+BR_CVM_019925,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4581,11,2011-02-04,integralizado,iguais,integralizado ON 139511953 PN 0
+BR_CVM_019992,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3967,5,2010-12-23,integralizado,iguais,integralizado ON 31459272 PN 0
+BR_CVM_019992,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5692,12,2011-03-28,integralizado,iguais,integralizado ON 157301360 PN 0
+BR_CVM_020010,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3670,4,2010-12-01,subscrito;integralizado,iguais,subscrito ON 108826325 PN 0 | integralizado ON 108826325 PN 0
+BR_CVM_020010,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4415,5,2011-01-26,subscrito;integralizado,iguais,subscrito ON 108826325 PN 0 | integralizado ON 108826325 PN 0
+BR_CVM_020028,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3836,5,2010-12-16,emitido,iguais,emitido ON 1500000 PN 0
+BR_CVM_020028,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4519,6,2011-02-01,emitido,iguais,emitido ON 1500000 PN 0
+BR_CVM_020036,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3676,1,2010-12-01,emitido;subscrito;integralizado,iguais,emitido ON 58422400 PN 0 | subscrito ON 58422400 PN 0 | integralizado ON 58422400 PN 0
+BR_CVM_020036,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4947,7,2011-02-24,emitido;subscrito;integralizado,iguais,emitido ON 58422400 PN 0 | subscrito ON 58422400 PN 0 | integralizado ON 58422400 PN 0
+BR_CVM_020036,2011-06,mensal,sem_quantidade_FRE_so_no_indice,4947,7,2011-02-24,emitido;subscrito;integralizado,iguais,emitido ON 58422400 PN 0 | subscrito ON 58422400 PN 0 | integralizado ON 58422400 PN 0
+BR_CVM_020036,2011-09,mensal,sem_quantidade_FRE_so_no_indice,4947,7,2011-02-24,emitido;subscrito;integralizado,iguais,emitido ON 58422400 PN 0 | subscrito ON 58422400 PN 0 | integralizado ON 58422400 PN 0
+BR_CVM_020044,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3970,3,2010-12-23,integralizado,iguais,integralizado ON 48571597 PN 0
+BR_CVM_020044,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5172,4,2011-03-04,integralizado,iguais,integralizado ON 48571597 PN 0
+BR_CVM_020060,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3473,3,2010-11-10,integralizado,iguais,integralizado ON 47737703 PN 0
+BR_CVM_020060,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4984,5,2011-02-25,integralizado,iguais,integralizado ON 47737703 PN 0
+BR_CVM_020087,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3659,3,2010-11-30,integralizado,iguais,integralizado ON 740465044 PN 0
+BR_CVM_020087,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4603,6,2011-02-07,integralizado,iguais,integralizado ON 740465044 PN 0
+BR_CVM_020125,2010-12,mensal,sem_quantidade_FRE_so_no_indice,2839,4,2010-09-02,integralizado,iguais,integralizado ON 177098264 PN 0
+BR_CVM_020125,2011-03,mensal,sem_quantidade_FRE_so_no_indice,2839,4,2010-09-02,integralizado,iguais,integralizado ON 177098264 PN 0
+BR_CVM_020141,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3844,9,2010-12-16,integralizado,iguais,integralizado ON 31923835 PN 0
+BR_CVM_020141,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5104,12,2011-03-02,integralizado,iguais,integralizado ON 31990809 PN 0
+BR_CVM_020168,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3965,9,2010-12-23,emitido;subscrito;integralizado,iguais,emitido ON 3232497600 PN 0 | subscrito ON 3232497600 PN 0 | integralizado ON 3232497600 PN 0
+BR_CVM_020168,2011-03,mensal,sem_quantidade_FRE_so_no_indice,6101,13,2011-03-31,emitido;subscrito;integralizado,iguais,emitido ON 3233271900 PN 0 | subscrito ON 3233271900 PN 0 | integralizado ON 3233271900 PN 0
+BR_CVM_020265,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3834,6,2010-12-16,emitido;subscrito;integralizado,iguais,emitido ON 438140215 PN 0 | subscrito ON 438140215 PN 0 | integralizado ON 438140215 PN 0
+BR_CVM_020265,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4875,13,2011-02-22,emitido;subscrito;integralizado,iguais,emitido ON 438140215 PN 0 | subscrito ON 438140215 PN 0 | integralizado ON 438140215 PN 0
+BR_CVM_020338,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3769,3,2010-12-10,emitido;integralizado,iguais,emitido ON 113450000 PN 0 | integralizado ON 113450000 PN 0
+BR_CVM_020338,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5580,6,2011-03-25,emitido;integralizado,iguais,emitido ON 113450000 PN 0 | integralizado ON 113450000 PN 0
+BR_CVM_020354,2010-12,mensal,sem_quantidade_FRE_so_no_indice,4005,7,2010-12-29,integralizado,iguais,integralizado ON 1084190282 PN 0
+BR_CVM_020354,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4999,8,2011-02-25,emitido;subscrito;integralizado,iguais,emitido ON 1084190282 PN 0 | subscrito ON 1084190282 PN 0 | integralizado ON 1084190282 PN 0
+BR_CVM_020362,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3897,5,2010-12-20,subscrito;integralizado,iguais,subscrito ON 87800000 PN 0 | integralizado ON 87800000 PN 0
+BR_CVM_020362,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5183,7,2011-03-09,subscrito;integralizado,iguais,subscrito ON 87800000 PN 0 | integralizado ON 87800000 PN 0
+BR_CVM_020370,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3961,15,2010-12-23,emitido;subscrito;integralizado,iguais,emitido ON 29343 PN 0 | subscrito ON 29343 PN 0 | integralizado ON 29343 PN 0
+BR_CVM_020370,2011-03,mensal,sem_quantidade_FRE_com_tabela,4789,17,2011-02-16,emitido;subscrito;integralizado,iguais,emitido ON 64000 PN 0 | subscrito ON 64000 PN 0 | integralizado ON 64000 PN 0
+BR_CVM_020370,2011-06,mensal,sem_quantidade_FRE_com_tabela,8981,2,2011-05-31,emitido;subscrito;integralizado,iguais,emitido ON 579231 PN 0 | subscrito ON 579231 PN 0 | integralizado ON 579231 PN 0
+BR_CVM_020370,2011-09,mensal,sem_quantidade_FRE_com_tabela,11466,6,2011-08-26,emitido;subscrito;integralizado,diferentes,emitido ON 41925 PN 0 | subscrito ON 675264 PN 0 | integralizado ON 675264 PN 0
+BR_CVM_020370,2011-12,mensal,sem_quantidade_FRE_com_tabela,13290,8,2011-12-12,emitido;subscrito;integralizado,diferentes,emitido ON 41925 PN 0 | subscrito ON 675264 PN 0 | integralizado ON 675264 PN 0
+BR_CVM_020370,2012-03,mensal,sem_quantidade_FRE_com_tabela,15767,14,2012-03-30,emitido;subscrito;integralizado,iguais,emitido ON 56602783 PN 0 | subscrito ON 56602783 PN 0 | integralizado ON 56602783 PN 0
+BR_CVM_020435,2010-12,mensal,sem_quantidade_FRE_so_no_indice,4018,4,2010-12-30,emitido;subscrito;integralizado,iguais,emitido ON 145434789 PN 0 | subscrito ON 145434789 PN 0 | integralizado ON 145434789 PN 0
+BR_CVM_020435,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5634,15,2011-03-25,emitido;subscrito;integralizado,iguais,emitido ON 185265289 PN 0 | subscrito ON 185265289 PN 0 | integralizado ON 185265289 PN 0
+BR_CVM_020451,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3977,4,2010-12-27,emitido;subscrito;integralizado,iguais,emitido ON 48575200 PN 0 | subscrito ON 48575200 PN 0 | integralizado ON 48575200 PN 0
+BR_CVM_020451,2011-03,mensal,sem_quantidade_FRE_so_no_indice,3977,4,2010-12-27,emitido;subscrito;integralizado,iguais,emitido ON 48575200 PN 0 | subscrito ON 48575200 PN 0 | integralizado ON 48575200 PN 0
+BR_CVM_020478,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3947,10,2010-12-23,emitido;subscrito;integralizado,iguais,emitido ON 1106242174 PN 0 | subscrito ON 1106242174 PN 0 | integralizado ON 1106242174 PN 0
+BR_CVM_020478,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5510,14,2011-03-24,emitido;subscrito;integralizado,iguais,emitido ON 1108158233 PN 0 | subscrito ON 1108158233 PN 0 | integralizado ON 1108158233 PN 0
+BR_CVM_020486,2010-12,mensal,sem_quantidade_FRE_so_no_indice,2805,1,2010-09-01,emitido,iguais,emitido ON 113000000 PN 0
+BR_CVM_020486,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4498,3,2011-01-31,emitido,iguais,emitido ON 113000000 PN 0
+BR_CVM_020494,2010-12,mensal,sem_quantidade_FRE_so_no_indice,2289,1,2010-08-31,subscrito;integralizado,iguais,subscrito ON 79255489 PN 0 | integralizado ON 79255489 PN 0
+BR_CVM_020494,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5706,8,2011-03-28,emitido;subscrito;integralizado,iguais,emitido ON 79255489 PN 0 | subscrito ON 79255489 PN 0 | integralizado ON 79255489 PN 0
+BR_CVM_020516,2010-12,mensal,sem_quantidade_FRE_so_no_indice,2170,1,2010-08-30,emitido,iguais,emitido ON 113000000 PN 0
+BR_CVM_020516,2011-03,mensal,sem_quantidade_FRE_so_no_indice,2170,1,2010-08-30,emitido,iguais,emitido ON 113000000 PN 0
+BR_CVM_020516,2011-06,mensal,sem_quantidade_FRE_so_no_indice,2170,1,2010-08-30,emitido,iguais,emitido ON 113000000 PN 0
+BR_CVM_020516,2011-09,mensal,sem_quantidade_FRE_com_tabela,11766,2,2011-09-19,emitido,iguais,emitido ON 113000000 PN 0
+BR_CVM_020516,2011-12,mensal,sem_quantidade_FRE_com_tabela,11958,3,2011-10-06,emitido,iguais,emitido ON 113000000 PN 0
+BR_CVM_020516,2012-03,mensal,sem_quantidade_FRE_com_tabela,11958,3,2011-10-06,emitido,iguais,emitido ON 113000000 PN 0
+BR_CVM_020524,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3925,4,2010-12-22,,sem_quantidade,
+BR_CVM_020524,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5097,11,2011-03-02,emitido;subscrito;integralizado,iguais,emitido ON 233293408 PN 0 | subscrito ON 233293408 PN 0 | integralizado ON 233293408 PN 0
+BR_CVM_020575,2010-12,mensal,sem_quantidade_FRE_so_no_indice,4019,8,2010-12-30,emitido;subscrito;integralizado,iguais,emitido ON 2567471476 PN 0 | subscrito ON 2567471476 PN 0 | integralizado ON 2567471476 PN 0
+BR_CVM_020613,2010-12,mensal,sem_quantidade_FRE_so_no_indice,2307,1,2010-08-31,integralizado,iguais,integralizado ON 41439330 PN 0
+BR_CVM_020613,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4550,2,2011-02-03,integralizado,iguais,integralizado ON 41439330 PN 0
+BR_CVM_020621,2010-12,mensal,sem_quantidade_FRE_so_no_indice,2968,2,2010-09-15,emitido;subscrito;integralizado,iguais,emitido ON 48471407 PN 0 | subscrito ON 48471407 PN 0 | integralizado ON 48471407 PN 0
+BR_CVM_020621,2011-03,mensal,sem_quantidade_FRE_so_no_indice,2968,2,2010-09-15,emitido;subscrito;integralizado,iguais,emitido ON 48471407 PN 0 | subscrito ON 48471407 PN 0 | integralizado ON 48471407 PN 0
+BR_CVM_020621,2011-06,mensal,sem_quantidade_FRE_com_tabela,9091,1,2011-05-31,emitido;subscrito;integralizado,iguais,emitido ON 48471407 PN 0 | subscrito ON 48471407 PN 0 | integralizado ON 48471407 PN 0
+BR_CVM_020621,2011-09,mensal,sem_quantidade_FRE_com_tabela,11464,3,2011-08-26,emitido;subscrito;integralizado,iguais,emitido ON 48471407 PN 0 | subscrito ON 48471407 PN 0 | integralizado ON 48471407 PN 0
+BR_CVM_020621,2011-12,mensal,sem_quantidade_FRE_com_tabela,11464,3,2011-08-26,emitido;subscrito;integralizado,iguais,emitido ON 48471407 PN 0 | subscrito ON 48471407 PN 0 | integralizado ON 48471407 PN 0
+BR_CVM_020621,2012-03,mensal,sem_quantidade_FRE_com_tabela,11464,3,2011-08-26,emitido;subscrito;integralizado,iguais,emitido ON 48471407 PN 0 | subscrito ON 48471407 PN 0 | integralizado ON 48471407 PN 0
+BR_CVM_020630,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3772,5,2010-12-10,emitido;subscrito;integralizado,iguais,emitido ON 46136250 PN 0 | subscrito ON 46136250 PN 0 | integralizado ON 46136250 PN 0
+BR_CVM_020630,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5162,7,2011-03-04,emitido;subscrito;integralizado,iguais,emitido ON 2306812 PN 0 | subscrito ON 2306812 PN 0 | integralizado ON 2306812 PN 0
+BR_CVM_020656,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3906,5,2010-12-21,integralizado,iguais,integralizado ON 51568270 PN 0
+BR_CVM_020656,2011-03,mensal,sem_quantidade_FRE_so_no_indice,3906,5,2010-12-21,integralizado,iguais,integralizado ON 51568270 PN 0
+BR_CVM_020702,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3869,3,2010-12-19,emitido;subscrito;integralizado,iguais,emitido ON 285309452 PN 0 | subscrito ON 285309452 PN 0 | integralizado ON 285309452 PN 0
+BR_CVM_020702,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4817,5,2011-02-17,emitido;subscrito;integralizado,iguais,emitido ON 285309452 PN 0 | subscrito ON 285309452 PN 0 | integralizado ON 285309452 PN 0
+BR_CVM_020710,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3822,2,2010-12-15,emitido;subscrito;integralizado,iguais,emitido ON 91711620 PN 0 | subscrito ON 91711620 PN 0 | integralizado ON 91711620 PN 0
+BR_CVM_020710,2011-03,mensal,sem_quantidade_FRE_so_no_indice,3822,2,2010-12-15,emitido;subscrito;integralizado,iguais,emitido ON 91711620 PN 0 | subscrito ON 91711620 PN 0 | integralizado ON 91711620 PN 0
+BR_CVM_020745,2010-12,mensal,sem_quantidade_FRE_so_no_indice,1392,1,2010-06-30,emitido;subscrito;integralizado,iguais,emitido ON 98897500 PN 0 | subscrito ON 98897500 PN 0 | integralizado ON 98897500 PN 0
+BR_CVM_020770,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3874,3,2010-12-20,integralizado,iguais,integralizado ON 146724120 PN 0
+BR_CVM_020770,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4834,4,2011-02-18,integralizado,iguais,integralizado ON 146724120 PN 0
+BR_CVM_020788,2010-12,mensal,sem_quantidade_FRE_so_no_indice,2153,1,2010-08-27,subscrito;integralizado,iguais,subscrito ON 346983954 PN 0 | integralizado ON 346983954 PN 0
+BR_CVM_020788,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5151,4,2011-03-04,subscrito;integralizado,iguais,subscrito ON 346983954 PN 0 | integralizado ON 346983954 PN 0
+BR_CVM_020800,2010-12,mensal,sem_quantidade_FRE_so_no_indice,2142,1,2010-08-27,integralizado,iguais,integralizado ON 66002915 PN 0
+BR_CVM_020800,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5465,2,2011-03-23,integralizado,iguais,integralizado ON 66002915 PN 0
+BR_CVM_020842,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3896,5,2010-12-20,integralizado,iguais,integralizado ON 258211934 PN 0
+BR_CVM_020877,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3267,3,2010-10-18,emitido;subscrito;integralizado,iguais,emitido ON 65096907 PN 0 | subscrito ON 65096907 PN 0 | integralizado ON 65096907 PN 0
+BR_CVM_020877,2011-03,mensal,sem_quantidade_FRE_so_no_indice,3267,3,2010-10-18,emitido;subscrito;integralizado,iguais,emitido ON 65096907 PN 0 | subscrito ON 65096907 PN 0 | integralizado ON 65096907 PN 0
+BR_CVM_020907,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4094,1,2011-01-05,emitido;subscrito;integralizado,iguais,emitido ON 36472160 PN 0 | subscrito ON 36472160 PN 0 | integralizado ON 36472160 PN 0
+BR_CVM_020915,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3998,5,2010-12-29,emitido;subscrito;integralizado,iguais,emitido ON 482435340 PN 0 | subscrito ON 482435340 PN 0 | integralizado ON 482435340 PN 0
+BR_CVM_020915,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4797,8,2011-02-17,emitido;subscrito;integralizado,iguais,emitido ON 482435340 PN 0 | subscrito ON 482435340 PN 0 | integralizado ON 482435340 PN 0
+BR_CVM_020931,2010-12,mensal,sem_quantidade_FRE_com_tabela,2066,3,2010-08-25,emitido;subscrito;integralizado,iguais,emitido ON 105737017 PN 0 | subscrito ON 105737017 PN 0 | integralizado ON 105737017 PN 0
+BR_CVM_020931,2011-03,mensal,sem_quantidade_FRE_com_tabela,5076,2,2011-03-01,emitido;subscrito;integralizado,iguais,emitido ON 105794018 PN 0 | subscrito ON 105794018 PN 0 | integralizado ON 105794018 PN 0
+BR_CVM_020931,2011-06,mensal,sem_quantidade_FRE_com_tabela,8869,9,2011-05-31,emitido;subscrito;integralizado,iguais,emitido ON 105794018 PN 0 | subscrito ON 105794018 PN 0 | integralizado ON 105794018 PN 0
+BR_CVM_020931,2011-09,mensal,sem_quantidade_FRE_com_tabela,11661,12,2011-09-09,emitido;subscrito;integralizado,iguais,emitido ON 105843818 PN 0 | subscrito ON 105843818 PN 0 | integralizado ON 105843818 PN 0
+BR_CVM_020931,2011-12,mensal,sem_quantidade_FRE_com_tabela,13067,13,2011-11-18,emitido;subscrito;integralizado,iguais,emitido ON 105909718 PN 0 | subscrito ON 105909718 PN 0 | integralizado ON 105909718 PN 0
+BR_CVM_020931,2012-03,mensal,sem_quantidade_FRE_com_tabela,13692,14,2012-01-09,emitido;subscrito;integralizado,iguais,emitido ON 105909718 PN 0 | subscrito ON 105909718 PN 0 | integralizado ON 105909718 PN 0
+BR_CVM_020966,2010-12,mensal,sem_quantidade_FRE_so_no_indice,1412,1,2010-06-30,integralizado,iguais,integralizado ON 143647424 PN 0
+BR_CVM_020974,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3627,6,2010-11-26,integralizado,iguais,integralizado ON 82483132 PN 0
+BR_CVM_020974,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5451,8,2011-03-23,integralizado,iguais,integralizado ON 82483132 PN 0
+BR_CVM_020990,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3854,8,2010-12-17,integralizado,iguais,integralizado ON 113562867 PN 0
+BR_CVM_020990,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4158,9,2011-01-07,integralizado,iguais,integralizado ON 113562867 PN 0
+BR_CVM_021008,2010-12,mensal,sem_quantidade_FRE_so_no_indice,1488,1,2010-07-01,emitido;subscrito;integralizado,iguais,emitido ON 50480600 PN 0 | subscrito ON 50480600 PN 0 | integralizado ON 50480600 PN 0
+BR_CVM_021008,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5120,2,2011-03-03,emitido;subscrito;integralizado,iguais,emitido ON 50480600 PN 0 | subscrito ON 50480600 PN 0 | integralizado ON 50480600 PN 0
+BR_CVM_021016,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3547,17,2010-11-17,subscrito;integralizado,iguais,subscrito ON 82038041 PN 0 | integralizado ON 82038041 PN 0
+BR_CVM_021016,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5499,24,2011-03-24,subscrito;integralizado,iguais,subscrito ON 82038041 PN 0 | integralizado ON 82038041 PN 0
+BR_CVM_021040,2010-12,mensal,sem_quantidade_FRE_so_no_indice,2105,1,2010-08-26,emitido;subscrito;integralizado,iguais,emitido ON 86500000 PN 0 | subscrito ON 86500000 PN 0 | integralizado ON 86500000 PN 0
+BR_CVM_021040,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4701,2,2011-02-10,emitido;subscrito;integralizado,iguais,emitido ON 86500000 PN 0 | subscrito ON 86500000 PN 0 | integralizado ON 86500000 PN 0
+BR_CVM_021091,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3530,2,2010-11-16,emitido;subscrito;integralizado,iguais,emitido ON 458362776 PN 0 | subscrito ON 458362776 PN 0 | integralizado ON 458362776 PN 0
+BR_CVM_021091,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4215,3,2011-01-11,emitido;subscrito;integralizado,iguais,emitido ON 458362776 PN 0 | subscrito ON 458362776 PN 0 | integralizado ON 458362776 PN 0
+BR_CVM_021148,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3776,2,2010-12-13,,sem_quantidade,
+BR_CVM_021148,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4812,3,2011-02-17,,sem_quantidade,
+BR_CVM_021148,2011-06,mensal,sem_quantidade_FRE_so_no_indice,9500,2,2011-06-02,emitido;subscrito;integralizado,iguais,emitido ON 523276000 PN 0 | subscrito ON 523276000 PN 0 | integralizado ON 523276000 PN 0
+BR_CVM_021148,2011-09,mensal,sem_quantidade_FRE_so_no_indice,9997,3,2011-07-06,emitido;subscrito;integralizado,iguais,emitido ON 523276000 PN 0 | subscrito ON 523276000 PN 0 | integralizado ON 523276000 PN 0
+BR_CVM_021148,2011-12,mensal,sem_quantidade_FRE_so_no_indice,13451,4,2011-12-22,emitido;subscrito;integralizado,iguais,emitido ON 633058000 PN 0 | subscrito ON 633058000 PN 0 | integralizado ON 633058000 PN 0
+BR_CVM_021148,2012-03,mensal,sem_quantidade_FRE_so_no_indice,14599,5,2012-02-28,emitido;subscrito;integralizado,iguais,emitido ON 633058000 PN 0 | subscrito ON 633058000 PN 0 | integralizado ON 633058000 PN 0
+BR_CVM_021172,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3176,5,2010-10-08,emitido;subscrito;integralizado,diferentes,emitido ON 361785118 PN 0 | subscrito ON 361785118 PN 0 | integralizado ON 360660052 PN 0
+BR_CVM_021172,2011-03,mensal,sem_quantidade_FRE_so_no_indice,3176,5,2010-10-08,emitido;subscrito;integralizado,diferentes,emitido ON 361785118 PN 0 | subscrito ON 361785118 PN 0 | integralizado ON 360660052 PN 0
+BR_CVM_021180,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3899,6,2010-12-20,integralizado,iguais,integralizado ON 168877126 PN 0
+BR_CVM_021237,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3770,7,2010-12-10,emitido;subscrito;integralizado,iguais,emitido ON 136692680 PN 0 | subscrito ON 136692680 PN 0 | integralizado ON 136692680 PN 0
+BR_CVM_021237,2011-03,mensal,sem_quantidade_FRE_so_no_indice,3770,7,2010-12-10,emitido;subscrito;integralizado,iguais,emitido ON 136692680 PN 0 | subscrito ON 136692680 PN 0 | integralizado ON 136692680 PN 0
+BR_CVM_021350,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3870,4,2010-12-20,emitido;subscrito;integralizado,iguais,emitido ON 133407162 PN 0 | subscrito ON 133407162 PN 0 | integralizado ON 133407162 PN 0
+BR_CVM_021482,2010-12,mensal,sem_quantidade_FRE_so_no_indice,4017,3,2010-12-30,,sem_quantidade,
+BR_CVM_021482,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4528,4,2011-02-01,,sem_quantidade,
+BR_CVM_021482,2011-06,mensal,sem_quantidade_FRE_so_no_indice,9854,3,2011-06-27,,sem_quantidade,
+BR_CVM_021482,2011-09,mensal,sem_quantidade_FRE_so_no_indice,11650,6,2011-09-08,emitido;subscrito;integralizado,iguais,emitido ON 693290177 PN 0 | subscrito ON 693290177 PN 0 | integralizado ON 693290177 PN 0
+BR_CVM_021482,2011-12,mensal,sem_quantidade_FRE_so_no_indice,12786,9,2011-11-11,emitido;subscrito;integralizado,iguais,emitido ON 693418577 PN 0 | subscrito ON 693418577 PN 0 | integralizado ON 693418577 PN 0
+BR_CVM_021482,2012-03,mensal,sem_quantidade_FRE_so_no_indice,15055,12,2012-03-15,emitido;subscrito;integralizado,iguais,emitido ON 693741377 PN 0 | subscrito ON 693741377 PN 0 | integralizado ON 693741377 PN 0
+BR_CVM_021776,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3574,5,2010-11-19,emitido;subscrito;integralizado,iguais,emitido ON 992456396 PN 0 | subscrito ON 992456396 PN 0 | integralizado ON 992456396 PN 0
+BR_CVM_021776,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4782,6,2011-02-16,emitido;subscrito;integralizado,iguais,emitido ON 992456396 PN 0 | subscrito ON 992456396 PN 0 | integralizado ON 992456396 PN 0
+BR_CVM_021881,2010-12,mensal,sem_quantidade_FRE_so_no_indice,2238,1,2010-08-31,emitido,iguais,emitido ON 150000000 PN 0
+BR_CVM_021881,2011-03,mensal,sem_quantidade_FRE_so_no_indice,4225,2,2011-01-11,emitido,iguais,emitido ON 150000000 PN 0
+BR_CVM_021946,2010-12,mensal,sem_quantidade_FRE_so_no_indice,1940,1,2010-08-18,integralizado,iguais,integralizado ON 161294000 PN 0
+BR_CVM_021946,2011-03,mensal,sem_quantidade_FRE_com_tabela,4189,2,2011-01-10,integralizado,iguais,integralizado ON 161294000 PN 0
+BR_CVM_021946,2011-06,mensal,sem_quantidade_FRE_com_tabela,9105,1,2011-05-31,integralizado,iguais,integralizado ON 161294000 PN 0
+BR_CVM_021946,2011-09,mensal,sem_quantidade_FRE_com_tabela,11547,4,2011-09-01,integralizado,iguais,integralizado ON 161294000 PN 0
+BR_CVM_021946,2011-12,mensal,sem_quantidade_FRE_com_tabela,11960,5,2011-10-07,integralizado,iguais,integralizado ON 161294000 PN 0
+BR_CVM_021946,2012-03,mensal,sem_quantidade_FRE_com_tabela,14292,7,2012-02-14,integralizado,iguais,integralizado ON 161294000 PN 0
+BR_CVM_022012,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3731,5,2010-12-08,,sem_quantidade,
+BR_CVM_022012,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5716,8,2011-03-28,,sem_quantidade,
+BR_CVM_022012,2011-06,mensal,sem_quantidade_FRE_so_no_indice,9729,3,2011-06-15,,sem_quantidade,
+BR_CVM_022012,2011-09,mensal,sem_quantidade_FRE_so_no_indice,11879,9,2011-09-30,emitido;subscrito;integralizado,iguais,emitido ON 125591082 PN 0 | subscrito ON 125591082 PN 0 | integralizado ON 125591082 PN 0
+BR_CVM_022012,2011-12,mensal,sem_quantidade_FRE_so_no_indice,12310,12,2011-11-03,emitido;subscrito;integralizado,iguais,emitido ON 125656724 PN 0 | subscrito ON 125656724 PN 0 | integralizado ON 125656724 PN 0
+BR_CVM_022012,2012-03,mensal,sem_quantidade_FRE_so_no_indice,15213,18,2012-03-21,emitido;subscrito;integralizado,iguais,emitido ON 125689646 PN 0 | subscrito ON 125689646 PN 0 | integralizado ON 125689646 PN 0
+BR_CVM_022020,2010-12,mensal,sem_quantidade_FRE_so_no_indice,4024,5,2010-12-30,emitido;subscrito;integralizado,iguais,emitido ON 198889656 PN 0 | subscrito ON 198889656 PN 0 | integralizado ON 198889656 PN 0
+BR_CVM_022020,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5970,9,2011-03-30,emitido;subscrito;integralizado,iguais,emitido ON 198889656 PN 0 | subscrito ON 198889656 PN 0 | integralizado ON 198889656 PN 0
+BR_CVM_022055,2010-12,mensal,sem_quantidade_FRE_so_no_indice,2104,2,2010-08-26,integralizado,iguais,integralizado ON 184551230 PN 0
+BR_CVM_022055,2011-03,mensal,sem_quantidade_FRE_so_no_indice,2104,2,2010-08-26,integralizado,iguais,integralizado ON 184551230 PN 0
+BR_CVM_022136,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3122,2,2010-10-04,integralizado,iguais,integralizado ON 682655658 PN 0
+BR_CVM_022136,2011-03,mensal,sem_quantidade_FRE_so_no_indice,3122,2,2010-10-04,integralizado,iguais,integralizado ON 682655658 PN 0
+BR_CVM_022136,2011-06,mensal,sem_quantidade_FRE_so_no_indice,8516,3,2011-05-25,emitido;subscrito;integralizado,iguais,emitido ON 675578863 PN 0 | subscrito ON 675578863 PN 0 | integralizado ON 675578863 PN 0
+BR_CVM_022179,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3968,3,2010-12-23,integralizado,iguais,integralizado ON 63084700 PN 0
+BR_CVM_022179,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5259,7,2011-03-14,integralizado,iguais,integralizado ON 63084700 PN 0
+BR_CVM_022187,2010-12,mensal,sem_quantidade_FRE_so_no_indice,3988,5,2010-12-28,emitido;subscrito;integralizado,iguais,emitido ON 4495849 PN 0 | subscrito ON 4495849 PN 0 | integralizado ON 4495849 PN 0
+BR_CVM_022187,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5197,7,2011-03-10,emitido;subscrito;integralizado,diferentes,emitido ON 4495849 PN 0 | subscrito ON 4495849 PN 0 | integralizado ON 4647881 PN 0
+BR_CVM_022330,2011-06,mensal,sem_quantidade_FRE_com_tabela,9561,2,2011-06-06,emitido;integralizado,diferentes,emitido ON 4000000 PN 0 | integralizado ON 24001000 PN 0
+BR_CVM_022330,2011-09,mensal,sem_quantidade_FRE_com_tabela,9561,2,2011-06-06,emitido;integralizado,diferentes,emitido ON 4000000 PN 0 | integralizado ON 24001000 PN 0
+BR_CVM_022330,2011-12,mensal,sem_quantidade_FRE_com_tabela,13108,5,2011-11-22,emitido;subscrito;integralizado,diferentes,emitido ON 629025000 PN 0 | subscrito ON 69025000 PN 0 | integralizado ON 629025000 PN 0
+BR_CVM_022330,2012-03,mensal,sem_quantidade_FRE_com_tabela,14859,7,2012-03-09,emitido;subscrito;integralizado,diferentes,emitido ON 629025000 PN 0 | subscrito ON 69025000 PN 0 | integralizado ON 638000000 PN 0
+BR_CVM_022349,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5056,3,2011-03-01,integralizado,iguais,integralizado ON 88542410 PN 0
+BR_CVM_022357,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5226,2,2011-03-11,emitido;subscrito;integralizado,iguais,emitido ON 76423831 PN 0 | subscrito ON 76423831 PN 0 | integralizado ON 76423831 PN 0
+BR_CVM_022365,2011-03,mensal,sem_quantidade_FRE_com_tabela,5396,4,2011-03-21,emitido;subscrito;integralizado,iguais,emitido ON 10401002 PN 0 | subscrito ON 10401002 PN 0 | integralizado ON 10401002 PN 0
+BR_CVM_022365,2011-06,mensal,sem_quantidade_FRE_com_tabela,9340,1,2011-05-31,emitido;subscrito;integralizado,iguais,emitido ON 10401002 PN 0 | subscrito ON 10401002 PN 0 | integralizado ON 10401002 PN 0
+BR_CVM_022365,2011-09,mensal,sem_quantidade_FRE_com_tabela,11648,2,2011-09-08,emitido;subscrito;integralizado,iguais,emitido ON 10401002 PN 0 | subscrito ON 10401002 PN 0 | integralizado ON 10401002 PN 0
+BR_CVM_022365,2011-12,mensal,sem_quantidade_FRE_com_tabela,13046,3,2011-11-17,emitido;subscrito;integralizado,iguais,emitido ON 10401002 PN 0 | subscrito ON 10401002 PN 0 | integralizado ON 10401002 PN 0
+BR_CVM_022365,2012-03,mensal,sem_quantidade_FRE_com_tabela,13046,3,2011-11-17,emitido;subscrito;integralizado,iguais,emitido ON 10401002 PN 0 | subscrito ON 10401002 PN 0 | integralizado ON 10401002 PN 0
+BR_CVM_022438,2011-03,mensal,sem_quantidade_FRE_so_no_indice,5221,1,2011-03-11,emitido;subscrito;integralizado,iguais,emitido ON 59744290 PN 0 | subscrito ON 59744290 PN 0 | integralizado ON 59744290 PN 0
+BR_CVM_022454,2011-06,mensal,sem_quantidade_FRE_so_no_indice,9510,2,2011-06-02,emitido;subscrito;integralizado,diferentes,emitido ON 11724138 PN 0 | subscrito ON 69190450 PN 0 | integralizado ON 69190450 PN 0
+BR_CVM_022454,2011-09,mensal,sem_quantidade_FRE_so_no_indice,11222,4,2011-08-16,emitido;subscrito;integralizado,diferentes,emitido ON 100170 PN 0 | subscrito ON 69290620 PN 0 | integralizado ON 69290620 PN 0
+BR_CVM_022454,2011-12,mensal,sem_quantidade_FRE_so_no_indice,11222,4,2011-08-16,emitido;subscrito;integralizado,diferentes,emitido ON 100170 PN 0 | subscrito ON 69290620 PN 0 | integralizado ON 69290620 PN 0
+BR_CVM_022454,2012-03,mensal,sem_quantidade_FRE_com_tabela,14600,5,2012-02-28,emitido;subscrito;integralizado,diferentes,emitido ON 100170 PN 0 | subscrito ON 69290620 PN 0 | integralizado ON 69290620 PN 0
+BR_CVM_022470,2011-06,mensal,sem_quantidade_FRE_so_no_indice,9811,4,2011-06-22,emitido;subscrito;integralizado,iguais,emitido ON 186494467 PN 0 | subscrito ON 186494467 PN 0 | integralizado ON 186494467 PN 0
+BR_CVM_022470,2011-09,mensal,sem_quantidade_FRE_so_no_indice,9811,4,2011-06-22,emitido;subscrito;integralizado,iguais,emitido ON 186494467 PN 0 | subscrito ON 186494467 PN 0 | integralizado ON 186494467 PN 0
+BR_CVM_022470,2011-12,mensal,sem_quantidade_FRE_so_no_indice,13477,6,2011-12-26,emitido;subscrito;integralizado,iguais,emitido ON 186494467 PN 0 | subscrito ON 186494467 PN 0 | integralizado ON 186494467 PN 0
+BR_CVM_022470,2012-03,mensal,sem_quantidade_FRE_so_no_indice,13477,6,2011-12-26,emitido;subscrito;integralizado,iguais,emitido ON 186494467 PN 0 | subscrito ON 186494467 PN 0 | integralizado ON 186494467 PN 0
+BR_CVM_022519,2011-09,mensal,sem_quantidade_FRE_so_no_indice,11638,4,2011-09-08,emitido;subscrito;integralizado,diferentes,emitido ON 76175206 PN 0 | subscrito ON 76175206 PN 0 | integralizado ON 75387989 PN 0
+BR_CVM_022519,2011-12,mensal,sem_quantidade_FRE_so_no_indice,13474,5,2011-12-26,emitido;subscrito;integralizado,diferentes,emitido ON 76175206 PN 0 | subscrito ON 76175206 PN 0 | integralizado ON 75387989 PN 0
+BR_CVM_022519,2012-03,mensal,sem_quantidade_FRE_so_no_indice,15621,6,2012-03-29,emitido;subscrito;integralizado,diferentes,emitido ON 76175206 PN 0 | subscrito ON 76175206 PN 0 | integralizado ON 75387989 PN 0
+BR_CVM_018309,2011-12,dezembro,sem_quantidade_FRE_com_tabela,18300,5,2012-05-28,integralizado,iguais,integralizado ON 59397496 PN 4453438
+BR_CVM_019313,2011-12,dezembro,sem_quantidade_FRE_com_tabela,18577,1,2012-05-30,emitido;subscrito;integralizado,iguais,emitido ON 95061053 PN 0 | subscrito ON 95061053 PN 0 | integralizado ON 95061053 PN 0
+BR_CVM_022330,2011-12,dezembro,sem_quantidade_FRE_com_tabela,18210,1,2012-05-24,emitido;subscrito;integralizado,diferentes,emitido ON 629025000 PN 0 | subscrito ON 69025000 PN 0 | integralizado ON 638000000 PN 0
+BR_CVM_022365,2011-12,dezembro,sem_quantidade_FRE_com_tabela,19314,2,2012-06-18,emitido;subscrito;integralizado,iguais,emitido ON 10401002 PN 0 | subscrito ON 10401002 PN 0 | integralizado ON 10401002 PN 0
+BR_CVM_002100,2011-12,dezembro,sem_quantidade_FRE_so_no_indice,19496,4,2012-06-29,,sem_quantidade,
+BR_CVM_014176,2011-12,dezembro,sem_quantidade_FRE_so_no_indice,19374,3,2012-06-20,emitido;subscrito;integralizado,iguais,emitido ON 66604817 PN 100739070 | subscrito ON 66604817 PN 100739070 | integralizado ON 66604817 PN 100739070
+BR_CVM_021148,2011-12,dezembro,sem_quantidade_FRE_com_tabela,18978,1,2012-05-31,emitido;subscrito;integralizado,iguais,emitido ON 633058000 PN 0 | subscrito ON 633058000 PN 0 | integralizado ON 633058000 PN 0
+BR_CVM_013030,2011-12,dezembro,sem_quantidade_FRE_so_no_indice,18237,1,2012-05-25,,sem_quantidade,

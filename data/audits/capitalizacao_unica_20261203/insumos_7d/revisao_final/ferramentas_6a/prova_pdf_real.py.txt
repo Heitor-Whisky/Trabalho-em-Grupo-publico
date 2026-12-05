@@ -1,0 +1,20 @@
+"""Revisao: cobertura do localizador num PDF real de reserva. Imprime SO contagens e rotulos sem numero; nao grava candidatos."""
+import importlib.util, re, sys
+from pathlib import Path
+A = Path(__file__).resolve().parent; sys.dont_write_bytecode = True
+s = importlib.util.spec_from_file_location('localizar', A/'localizar.py'); L = importlib.util.module_from_spec(s); s.loader.exec_module(L)
+for nome in sys.argv[2:]:
+    pdf = Path(sys.argv[1])/nome; exe, v = L.achar_pdftotext(); brutas, av, tot = L.paginas_do_pdf(pdf, exe)
+    tem = perd = 0; formas = set(); pags = 0; pag_ok = set(); pag_todas = set(); adj = adj_nao = 0
+    for n, p in brutas.items():
+        for _, t in L.linhas_da_pagina(p):
+            k = L.normal(t)
+            if re.search('ebitda|lajida', k):
+                tem += 1; pag_todas.add(n); ok = bool(L.PADROES['ebitda'].search(k))
+                if ok: pag_ok.add(n)
+                else: perd += 1; formas |= set(re.findall(r'\w*(?:ebitda|lajida)\w*', k))
+                if 'adjusted' in k:
+                    adj += 1; adj_nao += not L.AJUSTE.search(k)
+    txt = ' '.join(w[4] for p in brutas.values() for w in p)
+    print(nome, '| paginas', len(brutas), '| linhas com EBITDA/LAJIDA', tem, '| perdidas pelo padrao', perd, formas, '| paginas com', len(pag_todas), 'vistas', len(pag_ok),
+          '| linhas com "adjusted"', adj, 'sem marca de ajuste', adj_nao, '| numeros formato ingles', len(re.findall(r'\b\d{1,3}(?:,\d{3})*\.\d\b', txt)), 'brasileiro', len(re.findall(r'\b\d{1,3}(?:\.\d{3})*,\d\b', txt)), '| avisos', bool(av))

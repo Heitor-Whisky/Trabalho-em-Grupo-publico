@@ -1,0 +1,20 @@
+"""Revisao: as linhas perdidas pelo padrao (ebitda1) somem de vez dos candidatos? So contagem, sem valores. Repete a condicao do localizar.py."""
+import importlib.util, re, sys
+from pathlib import Path
+A = Path(__file__).resolve().parent; sys.dont_write_bytecode = True
+s = importlib.util.spec_from_file_location('localizar', A/'localizar.py'); L = importlib.util.module_from_spec(s); s.loader.exec_module(L)
+exe, _ = L.achar_pdftotext()
+for nome in sys.argv[2:]:
+    b, _, _ = L.paginas_do_pdf(Path(sys.argv[1])/nome, exe)
+    N = {n: [L.normal(t) for _, t in L.linhas_da_pagina(p)] for n, p in b.items()}
+    com = {n for n, ls in N.items() if any(L.PADROES['ebitda'].search(t) for t in ls)}; perto = {n+d for n in com for d in (-1, 0, 1)}
+    some = outra = 0
+    for n, ls in N.items():
+        for t in ls:
+            if re.search('ebitda|lajida', t) and not L.PADROES['ebitda'].search(t):
+                cats = [k for k, p in L.PADROES.items() if p.search(t)]
+                if len(L.TRIMESTRE.findall(t))+len(L.ANO.findall(t)) >= 2 or re.search(r'12 meses|doze meses|trimestr', t): cats.append('periodo')
+                if L.AJUSTE.search(t): cats.append('ajuste')
+                if n in perto and cats: outra += 1
+                else: some += 1
+    print(nome, 'linhas perdidas: fora dos candidatos', some, '| listadas so por outro motivo', outra)

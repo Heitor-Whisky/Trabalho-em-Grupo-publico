@@ -275,3 +275,12 @@ def test_the_29_11_dictionary_only_adds_the_single_line_as_a_second_reading():
     for name, origin in (("dda_dfc_single_line", "dda_dfc_candidate"), ("dda_rou_single_line", "dda_rou_candidate")):
         assert {k: v for k, v in new["components"][name].items() if k != "source"} == {k: v for k, v in v10d["components"][origin].items() if k != "source"}
     assert new["dda_dfc_alternatives"] == ["dda_dfc_single_line", ["dda_dfc_single_line", "dda_rou_single_line"]]
+
+
+def test_the_30_11_dictionary_only_adds_line_1_01_02_and_its_feature():
+    root = Path(__file__).resolve().parents[1]
+    old = json.loads((root / "data/audits/ebitda_dfc_20261129/current_dictionary_20261129.json").read_text("utf8"))
+    new = json.loads((root / "data/audits/contas_20261130/current_dictionary_20261130.json").read_text("utf8"))
+    assert sorted(k for k in new if old.get(k) != new[k]) == ["components", "features", "version"]
+    assert new["features"] == old["features"] | {"cash_with_investments": True} and new["version"] != old["version"]
+    assert list(ingest.changed_components(old, new)) == ["short_term_investments"]

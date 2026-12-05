@@ -1,0 +1,130 @@
+{
+ "id": "quebras_receita_20261130",
+ "data": "2026-11-29",
+ "descricao": "5a: o TTM somado de quatro trimestres que cruza uma quebra de apresentação da receita usa a rota do acumulado, marcada, ou o valor provado pelos documentos; sem rota, fica vazio com causa",
+ "decisao": "pesquisador: rota do acumulado com marca em 29/11/2026 (cartão); exceção de valor provado em 30/11/2026 (cartão)",
+ "documentos": [
+  "docs/operacao/ATUALIZACAO.md",
+  "data/audits/receita_apresentacao_20261129/prova_extremos.md",
+  "data/live/quebras_excecoes.json"
+ ],
+ "variaveis": [
+  "revenue_ttm",
+  "round7__revenue_ttm"
+ ],
+ "colunas": [
+  "revenue_ttm",
+  "revenue_ttm_restated",
+  "round7__revenue_ttm"
+ ],
+ "derivadas": {
+  "revenue_ttm_yoy_panel": {
+   "fontes": [
+    "revenue_ttm"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "asset_turnover_ttm": {
+   "fontes": [
+    "revenue_ttm"
+   ]
+  },
+  "ebit_margin_ttm": {
+   "fontes": [
+    "revenue_ttm"
+   ]
+  },
+  "net_margin_ttm": {
+   "fontes": [
+    "revenue_ttm"
+   ]
+  },
+  "ebitda_margin": {
+   "fontes": [
+    "revenue_ttm"
+   ]
+  },
+  "ebitda_margin_estimated": {
+   "fontes": [
+    "revenue_ttm"
+   ]
+  }
+ },
+ "colunas_derivadas": {
+  "revenue_ttm_yoy_panel": {
+   "fontes": [
+    "revenue_ttm"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "revenue_ttm_yoy_panel__prior_restated": {
+   "fontes": [
+    "revenue_ttm",
+    "revenue_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "revenue_ttm_yoy_panel__prior_restatement_pct": {
+   "fontes": [
+    "revenue_ttm",
+    "revenue_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "revenue_ttm_yoy_panel_restated": {
+   "fontes": [
+    "revenue_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "revenue_ttm_yoy_panel_restated__basis_alert": {
+   "fontes": [
+    "revenue_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "asset_turnover_ttm": {
+   "fontes": [
+    "revenue_ttm"
+   ]
+  },
+  "ebit_margin_ttm": {
+   "fontes": [
+    "revenue_ttm"
+   ]
+  },
+  "net_margin_ttm": {
+   "fontes": [
+    "revenue_ttm"
+   ]
+  },
+  "ebitda_margin": {
+   "fontes": [
+    "revenue_ttm"
+   ]
+  },
+  "ebitda_margin_estimated": {
+   "fontes": [
+    "revenue_ttm"
+   ]
+  }
+ }
+}

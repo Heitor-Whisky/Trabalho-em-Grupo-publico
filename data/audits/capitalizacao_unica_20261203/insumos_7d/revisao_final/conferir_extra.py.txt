@@ -1,0 +1,39 @@
+"""Revisao: contagens extras. So leitura. Uso: python -I -X utf8 conferir_extra.py <raiz>"""
+import collections, csv, io, math, sys, zipfile
+from pathlib import Path
+import polars as pl
+R = Path(sys.argv[1]); F = R.parent/'Trabalho Fama 3 Fatores'; C = F/'ff3_v2_23/variantes/contemporanea/dados'; A = R/'data/audits'
+n = lambda c: pl.col(c).cast(pl.Float64, strict=False)
+ru = pl.read_parquet(C/'acoes_docs_descartados.parquet'); i = ru.filter(pl.col('dif_log_distribuicao').is_infinite())
+print('infinitos: ', i.select((n('Quantidade_Total_Acoes') == 0).alias('17.1_zero'), pl.col('total_implicito').is_infinite().alias('implicito_inf'), (pl.col('total_implicito') == 0).alias('implicito_zero')).group_by(pl.all()).len().rows())
+q0, p0 = 31641566, 45.67; print('022454 FRE 13981: |ln| =', abs(math.log(69290620/(q0/(p0/100)))), '(corte 2)')
+print('020370: 55088644+83876+29343 =', 55088644+83876+29343, '| distribuicao 55201863 | +64000 =', 55088644+83876+29343+64000)
+print('022365: soma', 10401002+69340017+186065886)
+# 022454 ainda teria FRE mais novo ate 31/03/2012?
+for y in (2011, 2012):
+    with zipfile.ZipFile(A/f'capital_2011_2019_20261129/fontes/fre_cia_aberta_{y}.zip') as z, z.open(f'fre_cia_aberta_{y}.csv') as h:
+        for r in csv.DictReader(io.TextIOWrapper(h, 'latin1'), delimiter=';'):
+            if r['CD_CVM'].lstrip('0') == '22454' and r['DT_RECEB'] <= '2012-03-31': print('022454', r['ID_DOC'], r['VERSAO'], r['DT_REFER'], r['DT_RECEB'])
+# a lista a baixar (so mensal) cobre as linhas de dezembro?
+S = A/'valor_mercado_ticker_7d_20261129'
+m = pl.read_csv(S/'cobertura_2010_2011.csv'); l = pl.read_csv(S/'fre_a_baixar_se_aprovado.csv')
+print(m.group_by('finalidade', 'mes', 'd', 'a').len().sort('finalidade', 'mes').rows())
+idx = []
+for y in (2010, 2011, 2012):
+    with zipfile.ZipFile(A/f'capital_2011_2019_20261129/fontes/fre_cia_aberta_{y}.zip') as z, z.open(f'fre_cia_aberta_{y}.csv') as h:
+        idx += [('BR_CVM_'+r['CD_CVM'].zfill(6), r['DT_RECEB'], int(r['ID_DOC'])) for r in csv.DictReader(io.TextIOWrapper(h, 'latin1'), delimiter=';')]
+falta = set(); tot = 0
+for r in m.filter(pl.col('finalidade') != 'mensal', pl.col('causa').str.starts_with('sem_quantidade_FRE')).iter_rows(named=True):
+    u = max((e, d) for c, e, d in idx if c == r['company_id'] and e <= str(r['a'])[:10])[1]; tot += 1
+    if u not in set(l['doc']): falta.add((r['company_id'], r['mes'], u))
+print('linhas de dezembro com FRE', tot, '| ultimo FRE fora da lista', sorted(falta))
+# 6a: o primeiro press-release 31/12 e em ingles, pelo assunto?
+L = list(csv.DictReader(open(A/'ebitda_divulgado_calibracao_20261129/documentos_candidatos.csv', encoding='utf-8-sig')))
+g = collections.defaultdict(list)
+for k, r in enumerate(L):
+    if r['tipo'] == 'Press-release' and r['referencia_ipe'][:10] == f"{r['exercicio']}-12-31": g[r['company_id'], r['exercicio'], r['papel']].append((r['entrega'], k, r['assunto']))
+ING = ('inglês', 'ingles', 'english'); PT = ('portugu', 'port&', 'pt&')
+pri = {k: sorted(v)[0][2].lower() for k, v in g.items()}
+print('press-release 31/12: exercicios', len(g), '| com mais de um', sum(len(v) > 1 for v in g.values()), '| primeiro so em ingles pelo assunto', sorted((k[2], a) for k, a in pri.items() if any(x in a for x in ING) and not any(x in a for x in PT)))
+com = collections.Counter((r['company_id'], r['exercicio']) for r in L if r['referencia_ipe'][:10] == f"{r['exercicio']}-12-31"); t = {(r['company_id'], r['exercicio'], r['papel'], r['estrato']) for r in L}
+print('sem nenhum documento com referencia 31/12:', [x for x in t if x[:2] not in com])

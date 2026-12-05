@@ -1,0 +1,51 @@
+"""Frente 7d: mede o valor de mercado de 2010 e 2011, os dois casos e o ticker. So leitura; grava CSV nesta pasta."""
+import csv, io, sys, zipfile
+from pathlib import Path
+import pandas as pd
+RAIZ = Path(sys.argv[1]); S = Path(__file__).resolve().parent; K = ['company_id', 'reference_date']
+cap = pd.read_parquet(RAIZ/'data/research/ff3_capitalizacao_auditoria_20261128/capitalizacao_documental_contemporanea.parquet',
+    columns=['company_id', 'ano_mes', 'd', 'a', 'finalidade', 'estado_ON', 'estado_PN', 'q_ON', 'q_PN', 'preco_mais_liquida', 'classe_sem_preco_valida', 'me_documental', 'mktcap_serie_v2', 'pub_ON', 'pub_PN'])
+cap['d'] = pd.to_datetime(cap.d); cap['a'] = pd.to_datetime(cap.a); cap['mes'] = cap.ano_mes.astype(str).str[:7]
+base = pd.read_parquet(RAIZ/'data/live/bases/viva_20261125_auditoria/base_principal.parquet', columns=['company_id'])
+uni = set(base.company_id)
+idx = []
+for ano in (2010, 2011, 2012):
+    z = zipfile.ZipFile(RAIZ/f'data/audits/capital_2011_2019_20261129/fontes/fre_cia_aberta_{ano}.zip')
+    with z.open(f'fre_cia_aberta_{ano}.csv') as h: i = list(csv.DictReader(io.TextIOWrapper(h, 'latin1'), delimiter=';'))
+    with z.open(f'fre_cia_aberta_capital_social_{ano}.csv') as h: t = {r['ID_Documento'] for r in csv.DictReader(io.TextIOWrapper(h, 'latin1'), delimiter=';') if r['Tipo_Capital'] != 'Capital Autorizado' and int(r['Quantidade_Total_Acoes'] or 0) > 0}
+    idx += [dict(company_id='BR_CVM_'+r['CD_CVM'].zfill(6), entrega=r['DT_RECEB'], doc=r['ID_DOC'], tabela=r['ID_DOC'] in t) for r in i]
+idx = pd.DataFrame(idx); idx['entrega'] = pd.to_datetime(idx.entrega)
+def causa(x):
+    if pd.notna(x.me_documental): return 'com_valor'
+    if pd.isna(x.preco_mais_liquida): return 'sem_preco'
+    f = idx[(idx.company_id == x.company_id) & (idx.entrega <= x.a)]
+    if 'ausente' in (x.estado_ON, x.estado_PN):
+        return 'sem_quantidade_sem_FRE' if f.empty else ('sem_quantidade_FRE_com_tabela' if f.tabela.any() else 'sem_quantidade_FRE_so_no_indice')
+    return 'com_quantidade_sem_preco_de_classe' if x.classe_sem_preco_valida else 'outra'
+m = cap[cap.company_id.isin(uni) & cap.mes.between('2010-12', '2012-03') & cap.mes.str[5:].isin(['03', '06', '09', '12'])].copy()
+m['causa'] = [causa(x) for x in m.itertuples()]
+m.to_csv(S/'cobertura_2010_2011.csv', index=False, encoding='utf-8-sig')
+print(m.groupby(['finalidade', 'mes', 'causa']).size().unstack(fill_value=0).to_string())
+x = m[(m.finalidade == 'dezembro_formacao')]; print('dez_formacao', x[['d', 'a']].drop_duplicates().to_string())
+# base de estudo
+obs = pd.read_parquet(RAIZ/'data/live/bases/viva_20261125_auditoria/observacoes_auditadas.parquet', columns=K+['signal_date', 'ticker', 'market_value', 'market_value_reference'])
+b = pd.read_parquet(RAIZ/'data/live/bases/viva_20261125_auditoria/base_principal.parquet', columns=K+['signal_date', 'bm'])
+for d in (obs, b): d['signal_date'] = pd.to_datetime(d.signal_date); d['reference_date'] = pd.to_datetime(d.reference_date)
+j = b.merge(obs, on=K+['signal_date'], how='left', validate='one_to_one')
+g = j[j.signal_date < '2012-07-01'].groupby('signal_date').agg(linhas=('company_id', 'size'), com_valor=('market_value', 'count'), com_referencia=('market_value_reference', 'count'), com_bm=('bm', 'count'))
+g.to_csv(S/'base_estudo_por_formacao.csv', encoding='utf-8-sig'); print(g, '\nprimeira formacao', b.signal_date.min())
+q = j[j.market_value.notna() & j.market_value_reference.notna()]; print('razao serie_v2/documental', len(q), (q.market_value_reference/q.market_value).describe(percentiles=[.01, .05, .5, .95, .99]).round(4).to_dict())
+e = j[(j.signal_date < '2012-07-01')]; e = e[e.market_value.notna() & e.market_value_reference.notna()]; r = (e.market_value_reference/e.market_value-1).abs(); print('ate 2012-06: n', len(r), 'acima 1%', (r > .01).sum(), '5%', (r > .05).sum(), '15%', (r > .15).sum())
+# ticker
+linhas = []
+for nome, f, o in [('v17', 'data/exports/v17_20261030/painel_fundamentos.parquet', 'data/exports/mestrado_didatico_v17_20261030/observacoes_auditadas.parquet'),
+                   ('bloco8_3', 'data/live/bloco8_3/painel_fundamentos.parquet', 'data/live/bases/viva_20261125_auditoria/observacoes_auditadas.parquet')]:
+    p = pd.read_parquet(RAIZ/f, columns=K+['ticker']); o = pd.read_parquet(RAIZ/o, columns=K+['signal_date', 'ticker'])
+    for d in (p, o): d['reference_date'] = pd.to_datetime(d.reference_date)
+    t = o.merge(p, on=K, suffixes=('_formacao', '_painel')); t = t[t.ticker_formacao.notna() & t.ticker_painel.notna()]
+    u = t.drop_duplicates(K); dv = u[u.ticker_formacao != u.ticker_painel]
+    linhas.append(dict(painel=nome, linhas=len(p), nulas=int(p.ticker.isna().sum()), com_os_dois=len(t), divergentes=int((t.ticker_formacao != t.ticker_painel).sum()),
+        referencias_unicas=len(u), divergentes_unicas=len(dv), divergentes_mesma_raiz=int((dv.ticker_formacao.str[:4] == dv.ticker_painel.str[:4]).sum()),
+        painel_com_mais_de_um_ticker_por_empresa=int((p.groupby('company_id').ticker.nunique() > 1).sum())))
+    if nome == 'bloco8_3': dv.to_csv(S/'ticker_divergente.csv', index=False, encoding='utf-8-sig')
+t = pd.DataFrame(linhas); t.to_csv(S/'ticker_resumo.csv', index=False, encoding='utf-8-sig'); print(t.T.to_string())

@@ -1,0 +1,140 @@
+{
+ "capitalizacao_sha256": "360f93d5bbc3dbada1077e76e5bd621b1ed98b26ac39e028736d6b5aaced9714",
+ "formacao_de_base": {
+  "painel_B_rodada3": "e6c25bf2f24f1c2edca3ec67ddf7947907dd252041a3ae89ff72f43e23a56d18",
+  "base": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\live\\bases\\viva_20261125_rodada3"
+ },
+ "correcoes": {
+  "linhas_mensais": 363,
+  "por_classe_e_mudanca": {
+   "capitalizacao_unica:A:erro_provado|na_na": 2,
+   "capitalizacao_unica:A:erro_provado|na_valor": 5,
+   "capitalizacao_unica:A:erro_provado|valor_valor": 119,
+   "capitalizacao_unica:B:NA:classe_sem_preco|na_na": 46,
+   "capitalizacao_unica:B:NA:posicao_so_aumento|na_na": 9,
+   "capitalizacao_unica:B:NA:sem_fre_lido|na_na": 11,
+   "capitalizacao_unica:B:NA:sem_quantidade|na_na": 58,
+   "capitalizacao_unica:B:recuo_fre|na_valor": 107,
+   "capitalizacao_unica:C:NA:escala_contradiz_capital|valor_na": 6
+  }
+ },
+ "A": {
+  "so_na_antiga": [],
+  "so_na_nova": [],
+  "iguais": 8,
+  "por_celula": {
+   "painel_formacao.parquet": {
+    "celulas": 230,
+    "por_classe": {
+     "capitalizacao_unica:A:erro_provado": 124,
+     "capitalizacao_unica:B:recuo_fre": 104,
+     "capitalizacao_unica:C:NA:escala_contradiz_capital": 2
+    }
+   }
+  },
+  "diferentes": [],
+  "manifesto": {
+   "campos_mudados": [
+    "config.inputs.market_capitalization",
+    "config.output",
+    "market_signals.filled.market_value"
+   ],
+   "fora_do_esperado": [],
+   "market_value_preenchido": {
+    "antes": 17118,
+    "depois": 17225,
+    "recontado_antes": 17118,
+    "recontado_depois": 17225,
+    "esperado_ganham_menos_perdem": 107,
+    "ok": true
+   },
+   "insumos_ok": true,
+   "identidade_do_codigo_igual": true,
+   "ok": true
+  },
+  "capitalizacao_unica": {
+   "celulas": 230,
+   "linhas_esperadas": 230,
+   "por_classe_e_mudanca": {
+    "capitalizacao_unica:A:erro_provado|na_valor": 5,
+    "capitalizacao_unica:A:erro_provado|valor_valor": 119,
+    "capitalizacao_unica:B:recuo_fre|na_valor": 104,
+    "capitalizacao_unica:C:NA:escala_contradiz_capital|valor_na": 2
+   },
+   "esperadas_sem_celula": [],
+   "linhas_com_correcao_sem_mudanca": 115
+  },
+  "valores_lidos": {
+   "linhas": 345,
+   "diferentes": 0,
+   "exemplos": [],
+   "ok": true
+  },
+  "sem_causa": [],
+  "ruido_regressao": [],
+  "ok": true
+ },
+ "B": {
+  "so_na_antiga": [],
+  "so_na_nova": [],
+  "iguais": 8,
+  "por_celula": {
+   "painel_formacao.parquet": {
+    "celulas": 230,
+    "por_classe": {
+     "capitalizacao_unica:A:erro_provado": 124,
+     "capitalizacao_unica:B:recuo_fre": 104,
+     "capitalizacao_unica:C:NA:escala_contradiz_capital": 2
+    }
+   }
+  },
+  "diferentes": [],
+  "manifesto": {
+   "campos_mudados": [
+    "config.inputs.market_capitalization",
+    "config.output",
+    "market_signals.filled.market_value"
+   ],
+   "fora_do_esperado": [],
+   "market_value_preenchido": {
+    "antes": 17118,
+    "depois": 17225,
+    "recontado_antes": 17118,
+    "recontado_depois": 17225,
+    "esperado_ganham_menos_perdem": 107,
+    "ok": true
+   },
+   "insumos_ok": true,
+   "identidade_do_codigo_igual": true,
+   "ok": true
+  },
+  "capitalizacao_unica": {
+   "celulas": 230,
+   "linhas_esperadas": 230,
+   "por_classe_e_mudanca": {
+    "capitalizacao_unica:A:erro_provado|na_valor": 5,
+    "capitalizacao_unica:A:erro_provado|valor_valor": 119,
+    "capitalizacao_unica:B:recuo_fre|na_valor": 104,
+    "capitalizacao_unica:C:NA:escala_contradiz_capital|valor_na": 2
+   },
+   "esperadas_sem_celula": [],
+   "linhas_com_correcao_sem_mudanca": 115
+  },
+  "valores_lidos": {
+   "linhas": 345,
+   "diferentes": 0,
+   "exemplos": [],
+   "ok": true
+  },
+  "sem_causa": [],
+  "ruido_regressao": [],
+  "ok": true
+ },
+ "tudo_ok": true,
+ "sha256": {
+  "celulas_A.csv": "d551fdc94382291cc7f6f3194ef3a58776fe45b3a5cee8f760ddf0f248c0080c",
+  "celulas_B.csv": "d551fdc94382291cc7f6f3194ef3a58776fe45b3a5cee8f760ddf0f248c0080c",
+  "painel_A": "af8c80ba447fb2c3edc5b4cf56274d102e25c6e826338e49055e48e9ae1b3816",
+  "painel_B": "9965e4b7ace2a8485ed9cdac6a6effd6fb84b6c28174ad760b196ccb8d1a7ac4"
+ }
+}

@@ -1,0 +1,148 @@
+{
+ "id": "ebitda_dfc_20261129",
+ "data": "2026-11-29",
+ "descricao": "D&A da DFC pela definição de depreciação, amortização e exaustão do pesquisador (soma das folhas do 6.01), com a DVA como fonte; a célula só fica vazia por divergência quando nenhuma das três leituras da DFC bate com a DVA",
+ "decisao": "pesquisador: definição de D&A em 28/11/2026 (cartão, opção A), DFC só bloqueia quando nenhuma leitura bate em 29/11/2026 (cartão), EBITDA publicado junto com a frente 5 em 29/11/2026",
+ "documentos": [
+  "data/audits/ebitda_dfc_20261128/LEIA_ME.md",
+  "data/audits/ebitda_dfc_20261129/LEIA_ME.md"
+ ],
+ "variaveis": [
+  "dda_dfc_candidate_quarter",
+  "dda_dfc_candidate_ttm",
+  "dda_rou_candidate_quarter",
+  "dda_rou_candidate_ttm",
+  "dda_income_quarter",
+  "dda_income_ttm",
+  "dda_estimated_quarter",
+  "dda_estimated_ttm",
+  "ebitda",
+  "ebitda_quarter",
+  "ebitda_ttm",
+  "ebitda_estimated_quarter",
+  "ebitda_estimated_ttm"
+ ],
+ "colunas": [
+  "dda_dfc_candidate_quarter",
+  "dda_dfc_candidate_ttm",
+  "dda_rou_candidate_quarter",
+  "dda_rou_candidate_ttm",
+  "dda_income_quarter",
+  "dda_income_ttm",
+  "dda_estimated_quarter",
+  "dda_estimated_ttm",
+  "ebitda",
+  "ebitda_quarter",
+  "ebitda_ttm",
+  "ebitda_estimated_quarter",
+  "ebitda_estimated_ttm",
+  "ebitda_ttm_restated",
+  "ebitda_estimated_ttm_restated",
+  "ebitda_ttm__dda_scope",
+  "ebitda_quarter__dda_scope"
+ ],
+ "derivadas": {
+  "ebitda_margin": {
+   "fontes": [
+    "ebitda",
+    "ebitda_ttm"
+   ]
+  },
+  "ebitda_margin_estimated": {
+   "fontes": [
+    "ebitda_estimated_ttm"
+   ]
+  },
+  "net_debt_ebitda": {
+   "fontes": [
+    "ebitda",
+    "ebitda_ttm"
+   ]
+  },
+  "net_debt_ebitda_identified": {
+   "fontes": [
+    "ebitda",
+    "ebitda_ttm"
+   ]
+  },
+  "net_debt_ebitda_with_leases": {
+   "fontes": [
+    "ebitda",
+    "ebitda_ttm"
+   ]
+  },
+  "net_debt_ebitda_without_leases": {
+   "fontes": [
+    "ebitda",
+    "ebitda_ttm"
+   ]
+  },
+  "net_debt_ebitda_estimated_identified": {
+   "fontes": [
+    "ebitda_estimated_ttm"
+   ]
+  },
+  "net_debt_ebitda_estimated_with_leases": {
+   "fontes": [
+    "ebitda_estimated_ttm"
+   ]
+  },
+  "net_debt_ebitda_estimated_without_leases": {
+   "fontes": [
+    "ebitda_estimated_ttm"
+   ]
+  }
+ },
+ "colunas_derivadas": {
+  "ebitda_margin": {
+   "fontes": [
+    "ebitda",
+    "ebitda_ttm"
+   ]
+  },
+  "ebitda_margin_estimated": {
+   "fontes": [
+    "ebitda_estimated_ttm"
+   ]
+  },
+  "net_debt_ebitda": {
+   "fontes": [
+    "ebitda",
+    "ebitda_ttm"
+   ]
+  },
+  "net_debt_ebitda_identified": {
+   "fontes": [
+    "ebitda",
+    "ebitda_ttm"
+   ]
+  },
+  "net_debt_ebitda_with_leases": {
+   "fontes": [
+    "ebitda",
+    "ebitda_ttm"
+   ]
+  },
+  "net_debt_ebitda_without_leases": {
+   "fontes": [
+    "ebitda",
+    "ebitda_ttm"
+   ]
+  },
+  "net_debt_ebitda_estimated_identified": {
+   "fontes": [
+    "ebitda_estimated_ttm"
+   ]
+  },
+  "net_debt_ebitda_estimated_with_leases": {
+   "fontes": [
+    "ebitda_estimated_ttm"
+   ]
+  },
+  "net_debt_ebitda_estimated_without_leases": {
+   "fontes": [
+    "ebitda_estimated_ttm"
+   ]
+  }
+ }
+}

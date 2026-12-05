@@ -1,0 +1,53 @@
+"""Baixa do RAD os pacotes do FRE listados em fre_a_baixar_se_aprovado.csv (decisao do Heitor em 29/11/2026: recuar ate 12/2010).
+Uso: python -I baixar_fre.py <quantos>. Grava bytes, nunca executa. Um pedido por vez, com pausa. Adaptado de capital_2011_2019_20261129/revisao/scripts/baixar.py."""
+import csv, hashlib, io, sys, time, zipfile
+from datetime import datetime, timezone
+from pathlib import Path
+import httpx
+S = Path(__file__).resolve().parent; D = Path('C:/motor_execucoes/fre_2010_2012_20261129'); REG = S/'fre_baixados.csv'
+URL = 'https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento={}'
+TETO, n = 4_000_000_000, int(sys.argv[1])
+docs = {}
+for r in [x for a in ('fre_a_baixar_se_aprovado.csv', 'fre_extra_dezembro.csv') for x in csv.DictReader(open(S/a, encoding='utf-8-sig'))]:
+    docs.setdefault(r['doc'], dict(doc=r['doc'], company_id=r['company_id'], versao=r['versao'], entrega=r['entrega'][:10], causa=r['causa'], primeiro_mes=r['mes']))
+ok = {r['doc'] for r in csv.DictReader(open(REG, encoding='utf-8')) if r['status'] == 'ok'} if REG.exists() else set()
+fila = [d for d in docs.values() if d['doc'] not in ok]
+# primeiro "so no indice"; depois "com tabela" (o diagnostico mostrou que o ultimo FRE precisa ser aberto)
+fila.sort(key=lambda d: d['causa'] != 'sem_quantidade_FRE_so_no_indice')
+print('na fila', len(fila), 'ja baixados', len(ok)); novo = not REG.exists(); ruins = 0
+total = sum(p.stat().st_size for p in D.iterdir())
+with open(REG, 'a', encoding='utf-8', newline='') as h, httpx.Client(timeout=120, follow_redirects=False, headers={'User-Agent': 'Mozilla/5.0'}) as c:
+    w = csv.DictWriter(h, ['doc', 'company_id', 'versao', 'entrega', 'primeiro_mes', 'arquivo', 'bytes', 'sha256', 'tipo', 'baixado_em', 'status'], extrasaction='ignore')
+    if novo: w.writeheader()
+    for d in fila[:n]:
+        if total >= TETO: sys.exit('teto de 4 GB')
+        b, st = b'', ''
+        for t in range(2):
+            try:
+                r = c.get(URL.format(int(d['doc'])))
+                if r.status_code in (403, 429): sys.exit(f'HTTP {r.status_code}: bloqueio, parei')
+                if r.is_redirect: st = 'redirecionado'; break
+                r.raise_for_status(); b = r.content
+            except httpx.HTTPError as e:
+                st = 'erro: ' + type(e).__name__; time.sleep(10); continue
+            low = b[:20000].lower()
+            if b[:1].strip() in (b'', b'<') and any(k in low for k in (b'captcha', b'too many requests', b'acesso negado', b'access denied')): sys.exit('pagina com marca de bloqueio: parei')
+            if b[:4] == b'PK\x03\x04':
+                try: st = 'ok' if zipfile.ZipFile(io.BytesIO(b)).testzip() is None else 'zip_corrompido'
+                except zipfile.BadZipFile: st = 'zip_corrompido'
+                if st == 'ok': break
+            elif b'DownloadDocumento.svc is unavailable' in b[:400] and t == 0:  # a CVM diz que pode estar ocupada e pede para voltar depois
+                print('servico da CVM indisponivel em', d['doc'], '- espero 5 min', flush=True); time.sleep(300); continue
+            else:  # nao e ZIP: guarda a resposta e para na primeira, sem repetir (a mensagem acima so tem uma nova tentativa)
+                R = S/'respostas_texto'; R.mkdir(exist_ok=True); (R/f"{int(d['doc'])}_{int(time.time())}.txt").write_bytes(b[:200000])
+                w.writerow(d | dict(arquivo='', bytes=len(b), sha256=hashlib.sha256(b).hexdigest(), tipo=b[:4].hex(), baixado_em=datetime.now(timezone.utc).isoformat(), status='resposta_nao_zip')); h.flush()
+                sys.exit(f"resposta que nao e ZIP em {d['doc']} ({len(b)} bytes, HTTP {r.status_code}): parei")
+            time.sleep(15)
+        nome = ''
+        if st == 'ok': nome = f"{int(d['doc'])}.zip"; (D/nome).write_bytes(b); total += len(b)
+        w.writerow(d | dict(arquivo=nome, bytes=len(b), sha256=hashlib.sha256(b).hexdigest() if b else '', tipo=b[:4].hex(), baixado_em=datetime.now(timezone.utc).isoformat(), status=st)); h.flush()
+        print(d['company_id'], d['doc'], d['entrega'], len(b), st, flush=True)
+        ruins = 0 if st == 'ok' else ruins + 1
+        if ruins >= 3: sys.exit('tres falhas seguidas: parei')
+        time.sleep(6)
+print('total em disco', total)

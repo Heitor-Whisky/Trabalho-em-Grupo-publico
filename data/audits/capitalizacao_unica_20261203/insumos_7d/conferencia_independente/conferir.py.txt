@@ -1,0 +1,235 @@
+"""Conferencia independente do LEIA_ME da frente 7d. So leitura das fontes; grava conferencia.csv, complementos.csv, fecho_leitores.csv e filtros_1957.csv nesta pasta.
+Uso, da raiz: python -I -X utf8 <este arquivo>. Nao importa marketdata, medir.py ou medir_casos.py."""
+import ast, csv, io, math, zipfile
+from collections import Counter
+from datetime import date
+from pathlib import Path
+import polars as pl
+
+R = Path.cwd(); S = Path(__file__).resolve().parent
+F = R / 'data/audits/capital_2011_2019_20261129/fontes'
+CAP = R / 'data/research/ff3_capitalizacao_auditoria_20261128/capitalizacao_documental_contemporanea.parquet'
+BL = R / 'data/live/bases/viva_20261125_auditoria'; BV = R / 'data/exports/mestrado_didatico_v17_20261030'
+PV = R / 'data/exports/v17_20261030/painel_fundamentos.parquet'; PL8 = R / 'data/live/bloco8_3/painel_fundamentos.parquet'
+out = []
+def check(item, afirmado, medido, ok=None, nota=''):
+    v = 'confirmada' if (afirmado == medido if ok is None else ok) else 'corrigir'
+    out.append(dict(item=item, afirmado=str(afirmado), medido=str(medido), veredito=v, nota=nota)); print(v, '|', item, '|', afirmado, '|', medido)
+
+def rows(y, table):
+    n = f'fre_cia_aberta_{table}_{y}.csv' if table else f'fre_cia_aberta_{y}.csv'
+    with zipfile.ZipFile(F / f'fre_cia_aberta_{y}.zip') as z, z.open(n) as h:
+        yield from csv.DictReader(io.TextIOWrapper(h, 'latin1'), delimiter=';', quoting=csv.QUOTE_NONE)
+num = lambda s: float(s) if s else 0.0
+# --- FRE: indice e quantidade; Capital Autorizado nao e acao emitida
+idx = {}; table = set(); table_auth = set(); nd = 0; nt = 0
+for y in (2010, 2011, 2012):
+    for r in rows(y, ''):
+        idx.setdefault('BR_CVM_' + r['CD_CVM'].zfill(6), []).append((date.fromisoformat(r['DT_RECEB']), int(r['ID_DOC']))); nd += 1
+    for r in rows(y, 'capital_social'):
+        if max(num(r['Quantidade_Total_Acoes']), num(r['Quantidade_Acoes_Ordinarias']) + num(r['Quantidade_Acoes_Preferenciais'])) > 0:
+            (table_auth if r['Tipo_Capital'] == 'Capital Autorizado' else table).add(int(r['ID_Documento']))
+def klass(co, cut, with_auth=False):
+    f = [d for t, d in idx.get(co, []) if t <= cut]
+    ids = table | table_auth if with_auth else table
+    return 'sem' if not f else 'tabela' if any(d in ids for d in f) else 'indice'
+ver = []
+for y in (2010, 2011, 2012):
+    ix = [(r['CD_CVM'], int(r['VERSAO']), int(r['ID_DOC'])) for r in rows(y, '')]; ids = {int(r['ID_Documento']) for r in rows(y, 'capital_social')}
+    mx = {}
+    for k, n, d in ix: mx[k] = max(mx.get(k, 0), n)
+    ver.append((y, len(ix), sum(d in ids for *_, d in ix), sum(d in ids and n == mx[k] for k, n, d in ix)))
+out.append(dict(item='FRE: tabela de capital so na ultima versao de cada ano', afirmado='nao citado', medido=f'(ano, documentos do indice, com linha na tabela, com linha e ultima versao da companhia no ano): {ver}', veredito='complemento', nota='explica o mecanismo do grupo so no indice: as versoes anteriores nao tem tabela; nao prova o que ha no RAD')); print(out[-1])
+# --- secao 1
+b = pl.read_parquet(BL / 'base_principal.parquet', columns=['company_id', 'signal_date', 'market_value', 'market_value_reference'])
+uni = b['company_id'].unique().to_list()
+c = (pl.scan_parquet(CAP).filter(pl.col('ano_mes').is_between(pl.lit('2010-12'), pl.lit('2012-06')))
+     .select('company_id', 'ano_mes', 'a', 'finalidade', 'estado_ON', 'estado_PN', 'q_ON', 'preco_mais_liquida', 'me_documental', 'mktcap_serie_v2').collect()
+     .filter(pl.col('company_id').is_in(uni)))
+T = [('dezembro_formacao', '2010-12', (177, 25, 14, 2, 4, 0)), ('dezembro_formacao', '2011-12', (218, 4, 6, 1, 5, 0)), ('mensal', '2010-12', (31, 180, 2, 5, 4, 0)),
+     ('mensal', '2011-03', (52, 162, 6, 3, 4, 0)), ('mensal', '2011-06', (184, 27, 16, 2, 3, 0)), ('mensal', '2011-09', (191, 20, 17, 1, 4, 1)),
+     ('mensal', '2011-12', (193, 18, 17, 1, 4, 1)), ('mensal', '2012-03', (195, 16, 18, 1, 3, 1))]
+miss = []
+for f, m, exp in T:
+    k = Counter(); ka = Counter()
+    for r in c.filter((pl.col('finalidade') == f) & (pl.col('ano_mes') == m)).iter_rows(named=True):
+        if r['me_documental'] is not None: g = 'valor'
+        elif r['preco_mais_liquida'] is None: g = 'preco'
+        elif 'ausente' in (r['estado_ON'], r['estado_PN']): g = klass(r['company_id'], r['a']); ka[klass(r['company_id'], r['a'], True)] += 1
+        else: g = 'outra'
+        k[g] += 1
+        if f == 'mensal' and g in ('indice', 'tabela'): miss.append((r['company_id'], m, g, r['a']))
+    got = tuple(k[x] for x in ('valor', 'indice', 'tabela', 'sem', 'preco', 'outra'))
+    check(f'cobertura {f} {m} (valor, indice, tabela, sem FRE, sem preco, outra)', exp, got, nota=f"universo do mes {sum(k.values())}; contando tambem Capital Autorizado, indice/tabela seriam {ka['indice']}/{ka['tabela']}")
+last = [(m, max(x for x in idx[co] if x[0] <= a)[1], co) for co, m, g, a in miss]
+check('FRE a baixar: documentos, companhias', (411, 192), (len({d for _, d, _ in last}), len({x for *_, x in last})))
+late = [x for x in last if x[0] >= '2011-06']; check('FRE a baixar de 2011-06 em diante', (112, 44), (len({d for _, d, _ in late}), len({x for *_, x in late})))
+tab = [(co, m, a) for co, m, g, a in miss if g == 'tabela']
+n_last = sum(max(x for x in idx[co] if x[0] <= a)[1] in table for co, m, a in tab)
+out.append(dict(item='grupo com tabela: a ultima versao entregue tem quantidade na tabela', afirmado='nao afirmado', medido=f'{n_last} de {len(tab)} linhas companhia-mes', veredito='complemento', nota='nas demais, so uma versao anterior a ultima tem quantidade')); print(out[-1])
+e = b.filter(pl.col('signal_date').dt.date() <= date(2012, 6, 30)).with_columns(pl.col('signal_date').dt.strftime('%Y-%m').alias('ano_mes'))
+na = e.filter(pl.col('market_value').is_null())
+cnt = dict(na.group_by('ano_mes').len().iter_rows())
+check('37 linhas sem valor: 2011-06, 2011-09, 2012-03, 2012-06', (37, 4, 2, 27, 4), (na.height, *[cnt.get(x, 0) for x in ('2011-06', '2011-09', '2012-03', '2012-06')]), nota=f'linhas ate 06/2012: {e.height}')
+grp = {(co, m): g for co, m, g, a in miss}
+sp = Counter(grp.get((r['company_id'], r['ano_mes']), 'fora') for r in na.iter_rows(named=True) if r['ano_mes'] <= '2012-03')
+j = na.filter(pl.col('ano_mes') <= '2012-03').join(c.filter(pl.col('finalidade') == 'mensal'), on=['company_id', 'ano_mes'], how='left')
+fora = Counter('sem preco' if r['preco_mais_liquida'] is None else klass(r['company_id'], r['a']) for r in j.iter_rows(named=True) if (r['company_id'], r['ano_mes']) not in grp)
+check('33 linhas ate 2012-03: indice, tabela, fora dos dois', (17, 11, 5), (sp['indice'], sp['tabela'], sp['fora']), nota=f'as de fora: {dict(fora)}')
+j6 = na.filter(pl.col('ano_mes') == '2012-06').iter_rows(named=True)
+out.append(dict(item='as 4 linhas de 2012-06', afirmado='nao classificadas', medido=str(sorted((r['company_id'], klass(r['company_id'], date(2012, 6, 30))) for r in j6)), veredito='complemento', nota='mesma classificacao, corte 30/06/2012')); print(out[-1])
+q = e.drop_nulls(['market_value', 'market_value_reference']); v, s = q['market_value'], q['market_value_reference']
+check('serie_v2 x documental: acima de 15% em 316', (316, 34), (q.height, int(((s / v - 1).abs() > .15).sum())), nota=f'base no documental; com base na serie {int(((v / s - 1).abs() > .15).sum())}; em |log| acima de ln 1,15: {int(((s / v).log().abs() > math.log(1.15)).sum())}')
+out.append(dict(item='20 de 180 do plano', afirmado='nao reproduzido', medido='31 de 222 (mensal) e 177 de 222 (dezembro); o texto 20 de 180 nao foi achado nos .md de docs e data/audits', veredito='nao verificavel', nota='sem o texto original nao da para saber o universo'))
+# --- secao 2
+vis = [str(R / f'data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_{y}.parquet') for y in range(2010, 2017)]
+tt = pl.scan_parquet(vis).filter(pl.col('ticker').is_in(['TIET3', 'TIET4', 'TIET11'])).group_by('ticker').agg(pl.col('date').min()).collect().sort('ticker').rows()
+check('TIET3, TIET4 e TIET11: ano do primeiro pregao', ['2016'] * 3, [d[:4] for _, d in tt], nota=str(tt))
+x = pl.scan_parquet(vis).filter(pl.col('ticker').is_in(['VSPT3', 'GETI3', 'GETI4'])).select('date', 'ticker', 'isin', 'quote_factor', 'close_raw', 'average', 'quantity', 'volume').collect()
+w = x.filter(pl.col('ticker') == 'VSPT3').sort('date'); w1 = w.filter(pl.col('quote_factor') == 1)
+check('VSPT3: pregoes fator 1, minimo, maximo, pregoes fator 1.000.000, data', (21, .7, 3.07, 1, '2016-11-21'), (w1.height, w1['close_raw'].min(), w1['close_raw'].max(), w.height - w1.height, w.filter(pl.col('quote_factor') == 1000000)['date'][0]))
+raw = []
+for p in ('data/raw/b3/cotahist/COTAHIST_A2010.ZIP', 'data/research/round3/raw/COTAHIST_A2016.ZIP'):
+    with zipfile.ZipFile(R / p) as z, z.open(z.namelist()[0]) as h:
+        raw += [(L[2:10].decode(), int(L[210:217])) for L in h if L[:2] == b'01' and L[12:24].strip() == b'VSPT3']
+pq = {(r['date'].replace('-', ''), r['quote_factor']) for r in w.iter_rows(named=True)}
+check('VSPT3: fator do arquivo original igual ao do parquet (2010 e 2016)', True, set(raw) <= pq and len(raw) == w.filter(pl.col('date').str.slice(0, 4).is_in(['2010', '2016'])).height, nota=f'{len(raw)} pregoes nos dois ZIPs originais')
+u = w.with_columns((pl.col('volume') * pl.col('quote_factor') / (pl.col('average') * pl.col('quantity'))).alias('r'))
+vol = w1['volume'].sum()
+out.append(dict(item='VSPT3: o volume nao decide', afirmado='com o fator gravado bate nos dois casos', medido=f"razao volume/(preco medio x quantidade/fator) entre {u['r'].min():.4f} e {u['r'].max():.4f}; trocar so o fator para 1.000.000 reduz o volume dos 21 pregoes de R$ {vol:,.0f} para R$ {vol / 1e6:.4f}",
+                veredito='confirmada', nota='a conta bate por construcao')); print(out[-1])
+out.append(dict(item='VSPT3: preco por milhao com o fator errado no arquivo', afirmado='isso indica (inferencia)', medido='so trocando o fator, os 32 negocios de 26/10/2016 somariam R$ 0,047; em 21/11/2016 ha um negocio real de R$ 1,50 (1.000.000 de acoes)', veredito='corrigir',
+                nota='trocar a redacao: o capital favorece preco por milhao, mas trocar so o fator da volume muito baixo. Outra hipotese e a quantidade tambem estar em milhoes. Nenhuma das duas esta provada; as duas dao o mesmo preco por acao, e a diferenca afeta so volume e liquidez')); print(out[-1])
+pf = pl.scan_parquet(vis).group_by('ticker').agg(pl.col('quote_factor').n_unique().alias('n')).filter(pl.col('n') > 1).collect()
+check('simbolos com mais de um fator, 2010-2016', 9, pf.height, nota='mercado a vista (parquets COTAHIST_VISTA): ' + ' '.join(sorted(pf['ticker'])))
+cs = {}; esc = []; aum = []
+for y in range(2010, 2018):
+    for r in rows(y, 'capital_social'):
+        if int(r['ID_Documento']) in (2108, 60113, 65138, 8339, 16450): cs.setdefault(int(r['ID_Documento']), []).append(r)
+    for r in rows(y, 'volume_valor_mobiliario'):
+        if r['CNPJ_Companhia'] == '00.924.429/0001-75': esc.append((int(r['ID_Documento']), r['Data_Fim_Trimestre'], r['Valor_Maior_Cotacao'], r['Escala_Cotacao'], num(r['Valor_Volume_Negociado'])))
+    for r in rows(y, 'capital_social_aumento'):
+        if r['CNPJ_Companhia'] == '00.924.429/0001-75': aum.append((int(r['ID_Documento']), r['Data_Deliberacao'], num(r['Valor_Total_Emissao']), num(r['Quantidade_Total_Acoes']), num(r['Preco_Emissao']), r['Fator_Cotacao']))
+a0 = cs[2108][0]; a1 = [r for r in cs[65138] if r['Data_Autorizacao_Aprovacao'] == '2016-10-11'][0]
+on0, pn0, val0 = int(a0['Quantidade_Acoes_Ordinarias']), int(a0['Quantidade_Acoes_Preferenciais']), num(a0['Valor_Capital'])
+check('FRE 2108: ON, PN, capital', (210197577031248, 66665012, 1722965684.34), (on0, pn0, val0))
+check('capital por milhao de acoes (FRE 2108)', 8.2, round(val0 / (on0 + pn0) * 1e6, 1))
+check('FRE 65138: ON na aprovacao de 11/10/2016; FRE 60113 sem tabela', (367645433926725, True), (int(a1['Quantidade_Acoes_Ordinarias']), 60113 not in cs))
+new = num(a1['Valor_Capital']) - val0; nq = int(a1['Quantidade_Total_Acoes']) - on0 - pn0
+out.append(dict(item='Centro-Atlantica: escala por milhao', afirmado='indicio, falta documento da B3', medido=f'aumento de 11/10/2016: R$ {new:,.2f} / {nq} acoes = R$ {new / nq * 1e6:.2f} por milhao (preco declarado no FRE 65138: {[x[4] for x in aum if x[0] == 65138]}). Aumento de 29/04/2010: o FRE declara 16,29 "R$ por Unidade", mas valor/quantidade da {[round(x[2] / x[3] * 1e6, 2) for x in aum if x[1] == "2010-04-29"][:1]} por milhao',
+                veredito='confirmada', nota='indicio novo a favor da escala por milhao no capital; nao prova o fator do pregao')); print(out[-1])
+qv = {}
+for r in w.iter_rows(named=True):
+    k = r['date'][:4] + '-' + {1: '03-31', 2: '06-30', 3: '09-30', 4: '12-31'}[(int(r['date'][5:7]) + 2) // 3]; qv[k] = qv.get(k, 0) + r['volume']
+ev = {(x[1], x[4]) for x in esc if x[4] > 0}
+same = sorted(k for k, v_ in ev if abs(v_ - qv.get(k, 0)) < 1); diff = sorted((k, v_, qv.get(k, 0)) for k, v_ in ev if abs(v_ - qv.get(k, 0)) >= 1)
+out.append(dict(item='Centro-Atlantica: o FRE declara a escala da cotacao', afirmado='nao citado', medido=f'{len(esc)} linhas em {sorted({x[0] for x in esc})}, escalas {sorted({x[3] for x in esc})}; volume do trimestre igual ao do COTAHIST em {same}; diferente (FRE, COTAHIST) em {diff}', veredito='complemento',
+                nota='evidencia contraria que falta no LEIA_ME: os FRE dizem "Reais por acao". O mesmo emissor chamou de "por Unidade" um preco por milhao, entao o rotulo nao resolve')); print(out[-1])
+o = pl.scan_parquet(BL / 'observacoes_auditadas.parquet').filter(pl.col('company_id').is_in(['BR_CVM_015369', 'BR_CVM_018350'])).select('company_id', 'signal_date', 'market_value', 'market_value_reference').collect().with_columns(pl.col('signal_date').dt.strftime('%Y-%m').alias('m')).sort('m')
+fc = o.filter((pl.col('company_id') == 'BR_CVM_015369') & pl.col('market_value').is_not_null())
+check('Centro-Atlantica: linhas com market_value (R$ tri ou mi)', [('2016-06', 631), ('2016-09', 641), ('2016-12', 315)], [(r['m'], round(r['market_value'] / (1e12 if r['market_value'] > 1e12 else 1e6))) for r in fc.iter_rows(named=True)])
+rf = o.filter((pl.col('company_id') == 'BR_CVM_015369') & (pl.col('market_value_reference') > 1e14))['m'].to_list()
+check('market_value_reference da Centro-Atlantica na mesma escala em outras datas', True, any(m not in ('2016-06', '2016-09') for m in rf), nota=f'acima de R$ 100 tri em {rf}')
+check('Centro-Atlantica na base de estudo', 0, b.filter(pl.col('company_id') == 'BR_CVM_015369').height)
+fm = pl.scan_parquet(CAP).filter((pl.col('company_id') == 'BR_CVM_015369') & pl.col('ano_mes').is_in(['2016-06', '2016-09', '2016-12'])).select('ano_mes', 'finalidade', 'doc_ON', 'tipo_doc_ON', 'pub_ON', 'q_ON', 'p_ON', 'preco_mais_liquida', 'estimada_ON', 'me_documental').collect().sort('finalidade', 'ano_mes')
+for r in fm.iter_rows(named=True): print(r)
+prev = w.filter(pl.col('date') <= '2016-06-30')['date'].max()
+out.append(dict(item='Centro-Atlantica 2016-06: idade do preco', afirmado='nao citado (o LEIA_ME trata so do fator)', medido=f'p_ON nulo, preco 3,00 estimado; ultimo pregao ate 30/06/2016 foi {prev}, {(date(2016, 6, 30) - date.fromisoformat(prev)).days} dias antes; que o 3,00 venha desse pregao e inferencia', veredito='complemento', nota='mesmo com o fator provado, a linha de 2016-06 continua com preco velho; a quantidade vem do FRE 56253, nao do 2108')); print(out[-1])
+doc = pl.scan_parquet(PL8).filter((pl.col('company_id') == 'BR_CVM_015369') & pl.col('reference_date').str.slice(0, 10).is_in(['2016-06-30', '2016-09-30', '2016-12-31'])).select('reference_date', 'knowledge_date', 'observation_document', 'equity_total').collect()
+for r in doc.iter_rows(named=True): print(r)
+eq = {r['reference_date'][:10]: r['equity_total'] for r in doc.iter_rows(named=True)}; mv = {r['m']: r['market_value'] for r in fc.iter_rows(named=True)}
+out.append(dict(item='Centro-Atlantica 2016-09: valor de mercado / PL de 30/06/2016', afirmado='nao citado', medido=f"fator 1: {mv['2016-09'] / eq['2016-06-30']:,.0f} vezes; preco por milhao: {mv['2016-09'] / 1e6 / eq['2016-06-30']:.2f} vez", veredito='complemento',
+                nota='as duas leituras (fator errado, ou quantidade tambem em milhoes) dao o mesmo preco por acao, preco / 1.000.000, e o mesmo valor de mercado; so muda volume e liquidez')); print(out[-1])
+out.append(dict(item='Centro-Atlantica 2016-12: documentos que faltam no LEIA_ME', afirmado='cita o FRE 65138 (10/05/2017) e espera o FRE 60113', medido='o DFP 63566 (24/03/2017) ja tem 367,6 tri e a capitalizacao o usa na visao de dezembro; o ITR 60933, de 14/11/2016, foi entregue antes de 31/12/2016 e nao foi usado na linha mensal', veredito='complemento',
+                nota='antes de decidir 2016-12, ler o FRE 60113 e o ITR 60933; nenhum foi aberto aqui. A base viva usa o ITR 58702 (210 tri) nessa linha'))
+# --- secao 3
+g = x.filter(pl.col('ticker') != 'VSPT3').group_by('ticker').agg(pl.len().alias('n'), pl.col('date').min().alias('a'), pl.col('date').max().alias('z'), pl.col('isin').n_unique().alias('i')).sort('ticker').rows()
+check('AES Tiete: pregoes, datas e ISINs', [('GETI3', 1484, '2010-01-04', '2015-12-30', 1), ('GETI4', 1484, '2010-01-04', '2015-12-30', 1)], g)
+ae = o.filter(pl.col('company_id') == 'BR_CVM_018350'); sv = ae.filter(pl.col('market_value').is_not_null())['m'].to_list(); nv = ae.filter(pl.col('market_value').is_null())['m'].to_list()
+q4 = [f'{y}-{m}' for y in range(2012, 2016) for m in ('03', '06', '09', '12')][1:]
+check('AES Tiete: todas as formacoes de 2012-06 a 2015-12 tem valor', q4, sv, nota=f'{len(sv)} com valor; sem valor: {nv}')
+check('AES Tiete na base: meses sem valor', ['2012-03'], b.filter((pl.col('company_id') == 'BR_CVM_018350') & pl.col('market_value').is_null())['signal_date'].dt.strftime('%Y-%m').to_list())
+fv = pl.scan_parquet(CAP).filter((pl.col('company_id') == 'BR_CVM_018350') & (pl.col('finalidade') == 'mensal') & pl.col('q_ON').is_not_null()).select('ano_mes', 'doc_ON', 'pub_ON').collect().sort('ano_mes').row(0)
+check('AES Tiete: primeira quantidade mensal', ('2012-04', '16450', '2012-04-25'), tuple(map(str, fv)))
+check('AES Tiete: FRE 8339 com zero na tabela; seis datas so no indice', (0.0, ['indice'] * 6), (max(num(r['Quantidade_Total_Acoes']) for r in cs[8339]), [klass('BR_CVM_018350', d) for d in (date(2010, 12, 31), date(2011, 3, 31), date(2011, 6, 30), date(2011, 9, 30), date(2011, 12, 31), date(2012, 3, 31))]))
+# --- secao 4
+def pair(panel, base):
+    p = pl.read_parquet(panel, columns=['company_id', 'reference_date', 'ticker']); t = p.rename({'ticker': 'pt'}).drop_nulls('pt')
+    return p, pl.read_parquet(base, columns=['company_id', 'reference_date', 'signal_date', 'ticker']).drop_nulls('ticker').join(t, on=['company_id', 'reference_date']).sort('company_id', 'reference_date', 'signal_date')
+K = ['company_id', 'reference_date']
+for nm, p_, b_, rws, nul in (('v17', PV, BV, 19229, 7653), ('bloco8_3', PL8, BL, 19537, 7961)):
+    p, j = pair(p_, b_ / 'observacoes_auditadas.parquet'); u1 = j.unique(K, keep='first', maintain_order=True); ud = u1.filter(pl.col('pt') != pl.col('ticker'))
+    check(f'ticker {nm}: linhas, nulas, por referencia, todas as formacoes', (rws, nul, 1959, 8675, 1975, 8719), (p.height, p['ticker'].null_count(), ud.height, u1.height, j.filter(pl.col('pt') != pl.col('ticker')).height, j.height))
+    if nm == 'v17': check('ticker: mesma raiz entre as 1.959', 1002, ud.filter(pl.col('pt').str.slice(0, 4) == pl.col('ticker').str.slice(0, 4)).height)
+    if nm == 'v17': check('exemplos PETR4/PETR3 e GUAR3/RIAA3 entre as divergentes', True, {('PETR4', 'PETR3'), ('GUAR3', 'RIAA3')} <= set(ud.select('pt', 'ticker').iter_rows()))
+    h = j.group_by(K).agg(pl.len().alias('n'), pl.col('ticker').n_unique().alias('t'))
+out.append(dict(item='uma referencia em varias formacoes', afirmado='um ticker por referencia nao tem resposta unica', medido=f"{h.filter(pl.col('n') > 1).height} referencias em mais de uma formacao; {h.filter(pl.col('t') > 1).height} com mais de um ticker", veredito='confirmada', nota='vale, mas o caso e raro')); print(out[-1])
+# --- busca do filtro 1.957 de 8.668: colunas booleanas e poucas colunas de texto da v17, um valor por vez, com e sem negacao
+sc = pl.scan_parquet(BV / 'observacoes_auditadas.parquet').collect_schema()
+cols = [k for k, t in sc.items() if t == pl.Boolean] + [k for k in ('selection_reason', 'share_class', 'return_status_3m', 'signal_period') if k in sc]
+hits = []; tested = 0; _, j = pair(PV, BV / 'observacoes_auditadas.parquet')
+for i in range(0, len(cols), 20):
+    part = cols[i:i + 20]
+    f = pl.read_parquet(BV / 'observacoes_auditadas.parquet', columns=['company_id', 'reference_date', 'signal_date', *part]).join(j, on=['company_id', 'reference_date', 'signal_date'])
+    for k in part:
+        for val in f[k].unique().to_list():
+            for neg in (False, True):
+                z = f.filter(pl.col(k).ne_missing(pl.lit(val)) if neg else pl.col(k).eq_missing(pl.lit(val))).sort('company_id', 'reference_date', 'signal_date')
+                for lab, y in (('todas', z), ('por referencia', z.unique(K, keep='first', maintain_order=True))):
+                    tested += 1; n, dv = y.height, y.filter(pl.col('pt') != pl.col('ticker')).height
+                    if abs(n - 8668) <= 3 and abs(dv - 1957) <= 2: hits.append(dict(coluna=k, valor=str(val), negado=neg, contagem=lab, linhas=n, divergentes=dv, exato=(n, dv) == (8668, 1957)))
+pl.DataFrame(hits).write_csv(S / 'filtros_1957.csv')
+ex = [(r['coluna'], r['valor'], r['negado'], r['contagem']) for r in hits if r['exato']]
+out.append(dict(item='origem de 1.957 de 8.668', afirmado='filtro nao encontrado', medido=f'{tested} contagens testadas em {len(cols)} colunas; {len(hits)} a ate 3 linhas e 2 divergencias; exatas: {ex}', veredito='nao verificavel',
+                nota='os dois acertos exatos sao o mesmo filtro. A coluna diz que so a B3 comprova o fim do retorno, sem ligacao com ticker, e tira 7 referencias; muitos filtros vizinhos quase batem. Hipotese, nao explicacao. O git so mostra o commit do texto (9f47a8e0), e as pastas procuradas nao trazem o script')); print(out[-1])
+vt = pl.read_parquet(BV / 'observacoes_auditadas.parquet', columns=['company_id', 'reference_date', 'signal_date', 'ticker', 'v10d_ticker', 'v10d_instrument_carried_from']).drop_nulls(['ticker', 'v10d_ticker']).sort('company_id', 'reference_date', 'signal_date')
+res = []
+for lab, y in (('com heranca', vt), ('sem heranca', vt.filter(pl.col('v10d_instrument_carried_from').is_null()))):
+    for lab2, z in (('todas', y), ('por referencia', y.unique(K, keep='first', maintain_order=True))): res.append((lab, lab2, z.filter(pl.col('ticker') != pl.col('v10d_ticker')).height, z.height))
+out.append(dict(item='1.957 de 8.668: ticker x v10d_ticker dentro da formacao v17', afirmado='nao citado', medido=str(res), veredito='complemento', nota='sem heranca, reproduz 1.975/8.719 e 1.959/8.675; nenhuma leitura da 1.957/8.668')); print(out[-1])
+# --- leitores e fecho (so leitura de ast, sem importar marketdata)
+PK = R / 'marketdata'
+def mod(n):
+    if n != 'marketdata' and not n.startswith('marketdata.'): return None
+    q = PK.joinpath(*n.split('.')[1:]); return q.with_suffix('.py') if n != 'marketdata' and q.with_suffix('.py').is_file() else (q / '__init__.py' if (q / '__init__.py').is_file() else None)
+def imports(p):
+    name = ['marketdata', *p.relative_to(PK).with_suffix('').parts]; pkg = name[:-1]; res = set()
+    for n in ast.walk(ast.parse(p.read_text('utf-8'))):
+        if isinstance(n, ast.Import): res |= {a.name for a in n.names}
+        elif isinstance(n, ast.ImportFrom):
+            m = '.'.join(pkg[:len(pkg) - n.level + 1] + ([n.module] if n.module else [])) if n.level else (n.module or '')
+            res |= {m} | {f'{m}.{a.name}' for a in n.names}
+    return res
+def closure(root):
+    todo, seen = [root], set()
+    while todo:
+        parts = todo.pop().split('.')
+        for i in range(len(parts), 0, -1):
+            p = mod('.'.join(parts[:i]))
+            if p and p not in seen: seen.add(p); todo += list(imports(p))
+    return {p.relative_to(R).as_posix() for p in seen}
+roots = ['derived_regeneration', 'reintegrate_panel', 'panel_release', 'formation_panel', 'estimation_preparation', 'research_run']
+cl = {r: closure('marketdata.services.' + r) for r in roots}; cl['estimation.run'] = closure('marketdata.estimation.run')
+fp = cl['formation_panel']; have = {f'marketdata/{x}' for x in ('services/formation_panel.py', 'services/b3_total_return.py', 'services/liquidity.py', 'utils/files.py', '__init__.py', 'api.py')}
+fecho_ok = have <= fp and 'marketdata/services/derived_regeneration.py' not in fp
+print('fecho igual ao esperado em tests/test_code_identity.py e no CLAUDE.md:', fecho_ok, 'faltam', have - fp)
+if not fecho_ok: raise SystemExit('replica do fecho diferente do esperado')
+readers = [('marketdata/services/formation_panel.py', '53, 99, 107, 111, 958, 1118', 'le: MARKET pede a coluna na linha 99 e falha sem ela; vira v10d_ticker'),
+           ('marketdata/services/panel_release.py', '379, 408-411, 470', 'le: carrega e compara todas as colunas anteriores; o Excel (aba Painel) pede o campo ticker'),
+           ('marketdata/live/symbols.py', '29', 'le: rotulos do painel entram na lista de simbolos; chamado por data/research/simbolos_bloco8_20261126/montar.py:90-91'),
+           ('ui/app_pages/11_explorar.py', '13', 'mostra: ticker esta em PREFERRED e o painel e um dos dados da tela'),
+           ('data/audits/instrumento_20261031/gerar_tickers_b3.py', '29-30', 'le: rotulos do painel, script da v17'),
+           ('marketdata/fundamentals/columns.py', '14', 'nao le valores: classifica o nome como chave'),
+           ('marketdata/fundamentals/reader.py', '149', 'nao le valores: recusa a coluna (mensagem cita instruments.ticker_at)'),
+           ('marketdata/fundamentals/instruments.py', '3, 74-77', 'nao le o painel: usa pregoes, candidatos, janelas e a tabela de companhias'),
+           ('marketdata/services/estimation_preparation.py', '151, 289', 'nao le o painel contabil como entrada principal: recebe o painel da formacao, com ticker da formacao; base_principal tem v10d_ticker'),
+           ('tests/test_live_symbols.py', '37-38', 'teste: exige o rotulo ROTU3 vindo do painel'),
+           ('tests/test_formation_panel.py', '9, 181', 'teste: painel com ticker e v10d_ticker'),
+           ('tests/test_fundamentals.py', '28, 241-245', 'teste: painel com ticker e recusa da coluna')]
+with open(S / 'fecho_leitores.csv', 'w', encoding='utf-8', newline='') as fh:
+    W = csv.writer(fh); W.writerow(['arquivo', 'linhas', 'uso', *cl])
+    for fn, ln, use in readers: row = [fn, ln, use, *['dentro' if fn in s else 'fora' for s in cl.values()]]; W.writerow(row); print(row)
+for nome, sel in (('conferencia.csv', [r for r in out if r['veredito'] != 'complemento']), ('complementos.csv', [r for r in out if r['veredito'] == 'complemento'])):
+    with open(S / nome, 'w', encoding='utf-8-sig', newline='') as fh:
+        W = csv.DictWriter(fh, ['item', 'afirmado', 'medido', 'veredito', 'nota']); W.writeheader(); W.writerows(sel)
+print({k: len(s) for k, s in cl.items()}, Counter(r['veredito'] for r in out))

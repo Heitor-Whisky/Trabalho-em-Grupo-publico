@@ -19,6 +19,9 @@ HARD_STATUSES = {'incompatible_comparative_accounting_basis', 'conflict'}
 # v17 settings key basis_status_evidence ({'version': ...}): the statuses AccountingBasis really writes for a conflict. It writes neither of the
 # literals above as a status, so a conflict nested in a route did not count as hard evidence.
 BASIS_HARD_STATUSES = {'conflicting_overlapping_periods', 'incompatible_dimensions'}
+PRESENTATION_BREAK = 'accepted_quarters_presentation_break'
+BREAK_ROUTE = 'accumulated_route_across_presentation_break'
+_BREAKS = {}
 
 
 def quarter_ends(end, fiscal_calendar=None):
@@ -63,6 +66,72 @@ def _dfc_methods_differ(parts, guard):
     return len({methods[o] for p in parts for o in p.get('canonical_components') or [] if o in methods}) > 1
 
 
+def _presentation_breaks(guard):
+    """Settings key presentation_break_guard (plan of 28/11/2026, step 5a): quarters whose own document reports the quarter apart from the
+    difference of its year to date and the prior one, by quarterly variable. A sum of four quarters that holds one of them adds quarters of two
+    presentations (Hapvida 2024: first and second quarters net of the insurance expense, third quarter and year gross)."""
+    key = id(guard)
+    if key not in _BREAKS or _BREAKS[key][0] is not guard:
+        overrides = {(o['company_id'], bool(o['consolidated']), o['reference_date'][:10]): o for o in guard.get('overrides') or []}
+        _BREAKS[key] = (guard, {(b['quarter'], b['company_id'], bool(b['consolidated']), b['reference_date'][:10]) for b in guard['breaks']}, overrides)
+    return _BREAKS[key][1], _BREAKS[key][2]
+
+
+NEGATIVE_ACCUMULATED = 'accepted_quarters_presentation_break_negative_accumulated_route'
+OVERRIDE_EMPTY = 'accepted_quarters_presentation_break_route_contradicted_by_documents'
+OVERRIDE_SUM = 'accepted_quarters_presentation_break_sum_proven_by_documents'
+OVERRIDE_VALUE = 'accepted_quarters_presentation_break_value_proven_by_documents'
+OVERRIDE_LATE = 'accepted_quarters_presentation_break_proof_filed_after_cutoff'
+PROVEN_ROUTE = 'documented_value_across_presentation_break'
+OVERRIDE_ACTIONS = {'keep_sum', 'empty', 'proven_value'}
+PROVEN_FIELDS = {'value', 'documents', 'accounts', 'known_at'}
+
+
+def _proven_value_ok(o):
+    """A proven_value override carries the value a person built from the documents (the engine's unit), the documents and accounts it used and
+    the date the last of them was filed; a value that is not a finite number, or empty lists, are refused."""
+    if not PROVEN_FIELDS <= set(o) or not o['documents'] or not o['accounts'] or not str(o['known_at'] or '')[:10]:
+        return False
+    try:
+        return Decimal(str(o['value'])).is_finite()
+    except ArithmeticError:
+        return False
+
+
+def _ttm_selection(calculation, end):
+    """The engine's TTM selection of the cell ending at ``end`` (reported, quarter-sum and accumulated routes), wherever a later step wrapped it:
+    the accepted-quarters pass puts it under ``original_route``, and the trail of a run keeps it under ``inputs`` (vivo_bloco7_1:
+    ``original_route.inputs[0]``). Only those two keys are walked, so an operand's own routes are never taken for the cell's."""
+    stack = [calculation]
+    while stack:
+        node = stack.pop(0)
+        if not isinstance(node, dict):
+            continue
+        if 'accumulated_route' in node and str(node.get('period_end') or '')[:10] == end:
+            return node
+        stack += [node.get('original_route')] + list(node.get('inputs') or [])
+    return None
+
+
+def _accumulated_route(calculation, end):
+    """(route, cause): the engine's own prior annual + current year to date - prior year to date of a TTM cell, when it has a value of its own.
+
+    The researcher's rule of 29/11/2026 (step 5a): a sum of four quarters that holds a presentation break gives way to this route, marked; without
+    it the cell stays empty. Its two years to date come from the documents known at the cutoff, so only the annual can be in the other
+    presentation, and the error left is the change, from one year to the next, of what was reclassified. A negative result for a revenue is not
+    taken (two cells in the simulation of 30/11/2026): it stays empty with its own cause."""
+    selection = _ttm_selection(calculation, end)
+    route = selection.get('accumulated_route') if selection else None
+    if not isinstance(route, dict) or route.get('value') is None or route.get('reasons'):
+        return None, None
+    value = Decimal(str(route['value']))
+    if not value.is_finite():
+        return None, None
+    if value < 0:
+        return None, NEGATIVE_ACCUMULATED
+    return route, None
+
+
 def _missing_scope_validator(calculation, reason):
     """A missing TTM validator is redundant when all four scoped quarters passed.
 
@@ -84,13 +153,23 @@ def validate_accepted_settings(settings):
     rules = settings['flows']
     if any(r.get('kind') != 'additive_flow' or r['quarter'] == r['ttm'] for r in rules):
         raise ValueError('Accepted-quarter recipes require explicitly declared additive flows')
-    for name in ('dfc_method_guard', 'basis_status_evidence'):
+    for name in ('dfc_method_guard', 'basis_status_evidence', 'presentation_break_guard'):
         if name in settings and (not isinstance(settings[name], dict) or not settings[name].get('version')):
             raise ValueError(name + ' requires a version')
     guard = settings.get('dfc_method_guard')
     if guard and (not isinstance(guard.get('exclude'), list) or not isinstance(guard.get('origin_methods'), dict)
                   or set(guard['origin_methods'].values()) - {'DFC_MI', 'DFC_MD'}):
         raise ValueError('dfc_method_guard requires exclude and origin_methods (canonical_id to DFC_MI or DFC_MD)')
+    breaks = settings.get('presentation_break_guard')
+    if breaks and (not isinstance(breaks.get('breaks'), list) or any(not {'quarter', 'company_id', 'consolidated', 'reference_date'} <= set(b) for b in breaks['breaks'])
+                   or {b['quarter'] for b in breaks['breaks']} - {r['quarter'] for r in rules}):
+        raise ValueError('presentation_break_guard requires breaks with quarter (a declared flow), company_id, consolidated and reference_date')
+    if breaks and set(breaks.get('quarters') or []) - {r['quarter'] for r in rules}:
+        raise ValueError('presentation_break_guard quarters must be declared flows')
+    if breaks and any(not {'company_id', 'consolidated', 'reference_date', 'action', 'proof'} <= set(o) or o['action'] not in OVERRIDE_ACTIONS
+                      or (o['action'] == 'proven_value' and not _proven_value_ok(o)) for o in breaks.get('overrides') or []):
+        raise ValueError('presentation_break_guard overrides require company_id, consolidated, reference_date, proof and action keep_sum, empty or '
+                         'proven_value (with value, documents, accounts and known_at)')
     return rules
 
 
@@ -131,7 +210,7 @@ def accept_key(company, end, group, part, settings):
         values = [Decimal(str(p.get('value_decimal') or p['value'])) for p in parts]
         if not all(v.is_finite() for v in values):
             continue
-        blockers = []
+        blockers, proven = [], None
         for field in ['company_id', 'consolidated', 'comparability_policy_sha256']:
             vals = {p.get(field) for p in [target, *parts]}
             if len(vals) != 1 or None in vals:
@@ -141,6 +220,22 @@ def accept_key(company, end, group, part, settings):
             blockers.append('accepted_quarters_dimension_mismatch:unit')
         if settings.get('dfc_method_guard') and _dfc_methods_differ(parts, settings['dfc_method_guard']):
             blockers.append('accepted_quarters_dfc_methods_differ_in_excluded_scope')
+        if settings.get('presentation_break_guard'):
+            breaks, overrides = _presentation_breaks(settings['presentation_break_guard'])
+            quarters = set(settings['presentation_break_guard'].get('quarters') or {b[0] for b in breaks})
+            override = (overrides.get((company, bool(target.get('consolidated')), end)) or {}) if rule['quarter'] in quarters else {}
+            # a cell a person read counts as a break even when the rule does not see it (Hapvida 1T24 and 2T24: the first quarter has no quarter
+            # alone to compare, and in the second both years to date changed together)
+            if override or any((rule['quarter'], p.get('company_id'), bool(p.get('consolidated')), str(p.get('reference_date'))[:10]) in breaks for p in parts):
+                # a person read the documents of this TTM (step 5a, 30/11/2026): the sum stands, neither route does, or the value the documents give
+                if override.get('action') == 'keep_sum':
+                    target['calculation_warnings'] = sorted(set(target.get('calculation_warnings') or []) | {PRESENTATION_BREAK, OVERRIDE_SUM})
+                else:
+                    blockers.append(PRESENTATION_BREAK)
+                    if override.get('action') == 'empty':
+                        blockers.append(OVERRIDE_EMPTY)
+                    elif override.get('action') == 'proven_value':
+                        proven = override
         cutoff = target.get('knowledge_date')
         if not cutoff or any(not p.get('knowledge_date') or p['knowledge_date'] > cutoff for p in parts):
             blockers.append('accepted_quarter_not_available_at_final_cutoff')
@@ -179,6 +274,13 @@ def accept_key(company, end, group, part, settings):
                               'lineage_sha256': p['__lineage_sha256'] if '__lineage_sha256' in p else
                               hashlib.sha256((p.get('calculation_json') or '{}').encode()).hexdigest()}
                           for p in parts]}
+        if proven is not None and (not cutoff or str(proven['known_at'])[:10] > cutoff):
+            blockers.append(OVERRIDE_LATE)  # point in time: a value proven by documents filed after the cell's cutoff is not known at it
+        accumulated, accumulated_cause = (_accumulated_route(original_calc, end) if PRESENTATION_BREAK in blockers and target['value'] is None
+                                          and proven is None else (None, None))
+        if accumulated is not None:
+            candidate['presentation_break_route'] = {'value_decimal': str(accumulated['value']), 'formula': accumulated.get('formula'),
+                                                     'origins': accumulated.get('origins')}
         # Keep a valid annual/current-cut route; equality is not proof of basis.
         if target['value'] is not None:
             candidate['decision'] = 'existing_valid_route_preserved'
@@ -186,8 +288,42 @@ def accept_key(company, end, group, part, settings):
             if Decimal(candidate['difference_from_selected']) != 0:
                 target['calculation_warnings'] = sorted(set(target.get('calculation_warnings') or []) |
                     {'accepted_vintages_alternative_differs_from_selected_TTM'})
+        elif proven is not None and blockers == [PRESENTATION_BREAK]:
+            candidate['decision'] = 'presentation_break_proven_value'
+            value = Decimal(str(proven['value']))
+            candidate['presentation_break_proven_value'] = {'value_decimal': str(value), 'documents': sorted(proven['documents']),
+                                                            'accounts': sorted(proven['accounts']), 'known_at': str(proven['known_at'])[:10], 'proof': proven['proof']}
+            target.update(value=float(value), value_decimal=str(value), reasons=[], status='available', unit=next(iter(units)),
+                formula=PROVEN_ROUTE, calculation_route=PROVEN_ROUTE, evidence_class='documented_value_read_by_person', hypothesis_dependent=False,
+                canonical_components=sorted(proven['accounts']), component_documents=sorted(proven['documents']))
+            if complete:
+                target.update(result_available_from=cutoff, result_known_at_observation_cutoff=True,
+                              accepted_series_source_scopes=sorted({str(target.get('consolidated'))}))
+            target['calculation_warnings'] = sorted(set(target.get('calculation_warnings') or []) | set(alerts) | {PRESENTATION_BREAK, OVERRIDE_VALUE})
+            changes.append({'company_id': company, 'reference_date': end, 'variable': rule['ttm'],
+                'previous_value': None, 'value': float(value), 'contract_version': settings['version']})
+        elif accumulated is not None and blockers == [PRESENTATION_BREAK]:
+            candidate['decision'] = 'presentation_break_accumulated_route'
+            value = Decimal(str(accumulated['value']))
+            target.update(value=float(value), value_decimal=str(value), reasons=[], status='available', unit=next(iter(units)),
+                formula=BREAK_ROUTE, calculation_route=BREAK_ROUTE, evidence_class='accumulated_route_continuity_hypothesis', hypothesis_dependent=True)
+            if accumulated.get('origins'):
+                target['canonical_components'] = sorted(accumulated['origins'])
+            if complete:
+                # the engine computed the route at this cell's cutoff, from documents known by then
+                target.update(result_available_from=cutoff, result_known_at_observation_cutoff=bool(cutoff),
+                              accepted_series_source_scopes=sorted({str(target.get('consolidated'))}))
+            target['calculation_warnings'] = sorted(set(target.get('calculation_warnings') or []) | set(alerts) | {PRESENTATION_BREAK})
+            target['hypotheses_json'] = json.dumps(json.loads(target.get('hypotheses_json') or '[]') + [{
+                'hypothesis': 'prior_annual_comparable_to_current_year_to_date_across_presentation_break', 'contract_version': settings['version'],
+                'guard_version': settings['presentation_break_guard']['version'], 'cutoff': cutoff}], ensure_ascii=False)
+            changes.append({'company_id': company, 'reference_date': end, 'variable': rule['ttm'],
+                'previous_value': None, 'value': float(value), 'contract_version': settings['version']})
         elif blockers:
             candidate['decision'] = 'candidate_restricted'
+            if PRESENTATION_BREAK in blockers and target['value'] is None:
+                target['reasons'] = sorted(set(target.get('reasons') or []) | {PRESENTATION_BREAK} | ({accumulated_cause} if accumulated_cause else set())
+                                           | ({OVERRIDE_EMPTY} if OVERRIDE_EMPTY in blockers else set()) | ({OVERRIDE_LATE} if OVERRIDE_LATE in blockers else set()))
         else:
             candidate['decision'] = 'selected'
             target.update(value=float(total), value_decimal=str(total), reasons=[], status='available',

@@ -1,0 +1,64 @@
+"""Teste C da capitalização única no computador do pesquisador (03/12/2026). Só leitura.
+Mesma lógica de data/audits/valor_mercado_ticker_7d_20261129/limite_escala/medir_limite.py, trocando só a entrada:
+data/research/ff3_capitalizacao_unica_20261203/capitalizacao_documental_contemporanea.parquet.
+Capital: última posição não autorizada com Valor_Capital > 0 dos ZIPs abertos do FRE 2010-2020, entregue até `a` (aprovação posterior à entrega descartada; uma posição por documento).
+PL: equity_total do painel data/live/bloco8_3 com knowledge_date até `a`.
+Uso: python -I -X utf8 teste_c.py <raiz do repositório> <pasta de saída>"""
+import csv, io, sys, zipfile
+from pathlib import Path
+import pandas as pd
+RAIZ, S = Path(sys.argv[1]), Path(sys.argv[2]); S.mkdir(parents=True, exist_ok=True)
+PQ = RAIZ/'data/research/ff3_capitalizacao_unica_20261203/capitalizacao_documental_contemporanea.parquet'
+EXTRA = ['correcao_unica', 'me_documental_antes_unica', 'razao_capital_unica', 'razao_pl_unica', 'fre_doc_unica', 'fre_entrega_unica']
+c = pd.read_parquet(PQ, columns=['company_id', 'ano_mes', 'finalidade', 'd', 'a', 'me_documental', 'preco_mais_liquida'] + EXTRA)
+tot = len(c); c = c[c.me_documental.gt(0)].copy(); c['a'] = pd.to_datetime(c.a).astype('datetime64[us]'); c['d'] = pd.to_datetime(c.d).astype('datetime64[us]')
+linhas = []
+for ano in range(2010, 2021):
+    z = zipfile.ZipFile(RAIZ/f'data/audits/capital_2011_2019_20261129/fontes/fre_cia_aberta_{ano}.zip')
+    with z.open(f'fre_cia_aberta_{ano}.csv') as h: idx = {r['ID_DOC']: ('BR_CVM_'+r['CD_CVM'].zfill(6), r['DT_RECEB']) for r in csv.DictReader(io.TextIOWrapper(h, 'latin1'), delimiter=';')}
+    with z.open(f'fre_cia_aberta_capital_social_{ano}.csv') as h:
+        for r in csv.DictReader(io.TextIOWrapper(h, 'latin1'), delimiter=';'):
+            if r['ID_Documento'] in idx and r['Tipo_Capital'] != 'Capital Autorizado' and float(r['Valor_Capital'] or 0) > 0:
+                linhas.append((*idx[r['ID_Documento']], r['ID_Documento'], r['Data_Autorizacao_Aprovacao'], float(r['Valor_Capital'])))
+k = pd.DataFrame(linhas, columns=['company_id', 'entrega', 'doc_capital', 'aprovacao', 'capital'])
+for x in ('entrega', 'aprovacao'): k[x] = pd.to_datetime(k[x], errors='coerce').astype('datetime64[us]')
+k = k[k.aprovacao.isna() | (k.aprovacao <= k.entrega)]
+k = k.sort_values(['entrega', 'doc_capital', 'aprovacao', 'capital'], na_position='first').drop_duplicates(['company_id', 'doc_capital'], keep='last')
+c = pd.merge_asof(c.sort_values('a'), k.sort_values('entrega')[['company_id', 'entrega', 'doc_capital', 'capital']], left_on='a', right_on='entrega', by='company_id')
+p = pd.read_parquet(RAIZ/'data/live/bloco8_3/painel_fundamentos.parquet', columns=['company_id', 'knowledge_date', 'reference_date', 'equity_total'])
+for x in ('knowledge_date', 'reference_date'): p[x] = pd.to_datetime(p[x]).astype('datetime64[us]')
+p = p[p.equity_total.notna() & p.knowledge_date.notna()].sort_values(['knowledge_date', 'reference_date'])
+c = pd.merge_asof(c.sort_values('a'), p, left_on='a', right_on='knowledge_date', by='company_id')
+c['me_sobre_capital'] = c.me_documental/c.capital
+c['me_sobre_pl'] = c.me_documental/c.equity_total.where(c.equity_total > 0)
+c['acima_1000_capital'] = c.me_sobre_capital > 1000; c['acima_1000_pl'] = c.me_sobre_pl > 1000
+c['acima_1000_ambas'] = c.acima_1000_capital & c.acima_1000_pl
+nt = pd.read_csv(RAIZ/'data/research/ff3_capitalizacao_unica_20261203/c_nao_testadas.csv', dtype=str)
+chave = set(zip(nt.company_id, nt.ano_mes))
+c['grupo'] = ''
+f6 = pd.Series([(a, b) in chave for a, b in zip(c.company_id, c.ano_mes)], index=c.index)
+fb = c.correcao_unica.fillna('').str.startswith('B') & c.finalidade.eq('mensal')
+c.loc[fb, 'grupo'] = 'B_mensal'; c.loc[f6, 'grupo'] = 'c_nao_testada'
+col = ['grupo', 'company_id', 'ano_mes', 'finalidade', 'a', 'me_documental', 'correcao_unica', 'me_documental_antes_unica', 'doc_capital', 'entrega', 'capital',
+       'knowledge_date', 'reference_date', 'equity_total', 'me_sobre_capital', 'me_sobre_pl', 'acima_1000_capital', 'acima_1000_pl', 'acima_1000_ambas',
+       'razao_capital_unica', 'razao_pl_unica', 'fre_doc_unica', 'fre_entrega_unica']
+r = c[f6 | fb].sort_values(['grupo', 'company_id', 'ano_mes'])[col]
+r.to_csv(S/'razoes_teste_c.csv', index=False, encoding='utf-8-sig')
+r[r.acima_1000_capital | r.acima_1000_pl].to_csv(S/'acima_1000.csv', index=False, encoding='utf-8-sig')
+# repetição da medição inteira na saída nova (contagens por limite, como linhas_por_limite.csv do 7d)
+t = []
+for lim in (100, 300, 1000, 3000, 10000, 100000):
+    for nome, m in (('capital', 'me_sobre_capital'), ('pl', 'me_sobre_pl')):
+        for lado, f in (('acima', c[m] > lim), ('abaixo', c[m] < 1/lim)): t.append((lim, nome, lado, int(f.sum()), c.company_id[f].nunique()))
+    f = (c.me_sobre_capital > lim) & (c.me_sobre_pl > lim); t.append((lim, 'ambos', 'acima', int(f.sum()), c.company_id[f].nunique()))
+pd.DataFrame(t, columns=['limite', 'denominador', 'lado', 'linhas', 'companhias']).to_csv(S/'linhas_por_limite_saida_nova.csv', index=False, encoding='utf-8-sig')
+c[c.acima_1000_ambas].sort_values(['company_id', 'ano_mes', 'finalidade'])[col[1:]].to_csv(S/'ambas_acima_1000_saida_nova.csv', index=False, encoding='utf-8-sig')
+print('linhas no parquet', tot, '| com me_documental > 0', len(c), '| c_nao_testadas achadas', int(f6.sum()), 'de', len(nt), '| B mensal com valor', int((fb & ~f6).sum()))
+print('B mensal no parquet (todas, inclusive NA):', int(pd.read_parquet(PQ, columns=['correcao_unica', 'finalidade']).pipe(lambda x: (x.correcao_unica.fillna('').str.startswith('B') & x.finalidade.eq('mensal')).sum())))
+for g, s in r.groupby('grupo'):
+    print(g, len(s), '| capital nulo', int(s.capital.isna().sum()), '| PL>0 nulo', int(s.me_sobre_pl.isna().sum()), '| >1000 capital', int(s.acima_1000_capital.sum()),
+          '| >1000 PL', int(s.acima_1000_pl.sum()), '| >1000 ambas', int(s.acima_1000_ambas.sum()), '| max capital', s.me_sobre_capital.max(), '| max PL', s.me_sobre_pl.max())
+print(r[r.grupo == 'c_nao_testada'][['company_id', 'ano_mes', 'me_documental', 'capital', 'equity_total', 'me_sobre_capital', 'me_sobre_pl']].to_string(index=False))
+d = r.dropna(subset=['razao_capital_unica'])
+print('B/6 com razão do container:', len(d), '| dif. máx. capital', (d.me_sobre_capital/d.razao_capital_unica-1).abs().max(), '| PL', (d.me_sobre_pl/d.razao_pl_unica-1).abs().max())
+print('saída nova inteira, ambas > 1000:', int(c.acima_1000_ambas.sum()), sorted(set(zip(c.company_id[c.acima_1000_ambas], c.ano_mes[c.acima_1000_ambas], c.finalidade[c.acima_1000_ambas]))))

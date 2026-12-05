@@ -1,0 +1,58 @@
+{
+ "tudo_ok": true,
+ "regra": "b",
+ "coluna": "capitalizacao_viva_corrigida",
+ "causa": "marca:capitalizacao_unica",
+ "capitalizacao_sha256": "360f93d5bbc3dbada1077e76e5bd621b1ed98b26ac39e028736d6b5aaced9714",
+ "painel_B": "9965e4b7ace2a8485ed9cdac6a6effd6fb84b6c28174ad760b196ccb8d1a7ac4",
+ "painel_A": "af8c80ba447fb2c3edc5b4cf56274d102e25c6e826338e49055e48e9ae1b3816",
+ "fontes": {
+  "marcas_rodada3": {
+   "caminho": "data/research/base_viva_rodada3_20261201/marcas.csv",
+   "lido": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\base_viva_rodada3_20261201\\marcas.csv",
+   "sha256": "b0d7b3dfcc97a507bffb271fbd5d62fcb17b297a4988f0ef5ccaa7e53ef177a9"
+  },
+  "log_auditoria": {
+   "caminho": "data/research/ff3_capitalizacao_auditoria_20261128/correcoes_capitalizacao_auditoria.csv",
+   "sha256": "04fb36e215e882ecba217f31ecd35e6463d0464d7df17b80cdfc31ab724c76ea"
+  },
+  "celulas_B.csv": "d551fdc94382291cc7f6f3194ef3a58776fe45b3a5cee8f760ddf0f248c0080c"
+ },
+ "contagens": {
+  "log_linhas": 259,
+  "log_fim_de_trimestre": 255,
+  "log_fim_de_trimestre_sem_linha_na_formacao": 3,
+  "acertadas_pelo_log": 252,
+  "acertadas_pela_unica": 230,
+  "acertadas_pela_auditoria": 22,
+  "marcadas_na_rodada3": 25,
+  "marcas_novas": 230,
+  "marcadas_depois": 255,
+  "novas_por_origem": {
+   "unica:A:erro_provado": 124,
+   "unica:B:recuo_fre": 104,
+   "unica:C:NA:escala_contradiz_capital": 2
+  },
+  "celulas_B_market_value": 230
+ },
+ "log_sem_linha_na_formacao": [
+  [
+   "BR_CVM_008672",
+   "2011-06"
+  ],
+  [
+   "BR_CVM_014451",
+   "2011-06"
+  ],
+  [
+   "BR_CVM_020036",
+   "2011-06"
+  ]
+ ],
+ "pasta": "C:/motor_execucoes/vivo_capunica/marcas",
+ "sha256": {
+  "marcas.csv": "981a2d87745d33f6d3fee472855fe9b5fee18e2519236ff91fdd2d432bad9c35",
+  "log_marca.csv": "31c3aba1c09ec933972119563b686197a98888c843f2f1f0a4420326c34dc626",
+  "marcas_novas.csv": "77b39121c8bdf420ed6b72df2e5e2c3738472fff1ce6b854128ccef41d633523"
+ }
+}

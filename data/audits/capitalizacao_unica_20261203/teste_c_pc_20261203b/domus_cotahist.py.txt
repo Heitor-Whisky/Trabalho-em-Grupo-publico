@@ -1,0 +1,35 @@
+"""Negócios da Domus Populi (BR_CVM_022284) no COTAHIST anual de 2011 que o projeto já tem. Só leitura; o ZIP é dado (lido como texto, nada executado).
+Uso: python -I -X utf8 domus_cotahist.py <COTAHIST_A2011.ZIP> <COTAHIST_VISTA_2011.parquet> <pasta de saída>
+Layout B3: registro 01; data 3-10; BDI 11-12; ticker 13-24; mercado 25-27; nome 28-39; preço último 109-121 (2 decimais); negócios 148-152; quantidade 153-170; volume 171-188 (2 decimais)."""
+import csv, hashlib, io, sys, zipfile
+from pathlib import Path
+import polars as pl
+Z, V, S = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
+b = Z.read_bytes(); sha = hashlib.sha256(b).hexdigest(); z = zipfile.ZipFile(io.BytesIO(b))
+rows = []
+for nome in z.namelist():
+    with z.open(nome) as h:
+        for ln in io.TextIOWrapper(h, 'latin1'):
+            if ln[:2] == '01' and ln[12:24].strip().startswith('DOMO'):
+                rows.append(dict(data=f'{ln[2:6]}-{ln[6:8]}-{ln[8:10]}', ticker=ln[12:24].strip(), bdi=ln[10:12], mercado=ln[24:27], nome=ln[27:39].strip(),
+                                 fechamento=int(ln[108:121]) / 100, negocios=int(ln[147:152]), quantidade=int(ln[152:170]), volume=int(ln[170:188]) / 100))
+with open(S/'domus_cotahist_2011.csv', 'w', encoding='utf-8-sig', newline='') as h:
+    w = csv.DictWriter(h, list(rows[0]) if rows else ['data']); w.writeheader(); w.writerows(rows)
+d = pl.DataFrame(rows)
+print('arquivo', Z.name, 'sha256', sha, '| linhas DOMO em 2011:', d.height, '| tickers', d['ticker'].unique().to_list(), '| mercados', d['mercado'].unique().to_list())
+neg = d.filter(pl.col('negocios') > 0)
+p = neg.filter(pl.col('data').is_between(pl.lit('2011-04-01'), pl.lit('2011-08-31')))
+print('pregões com negócio de 04/2011 a 08/2011:', p['data'].n_unique(), '| por mês:', dict(sorted(p.group_by(pl.col('data').str.slice(0, 7)).len().rows())))
+print(p.sort('data'))
+res = []
+for m in ('2011-04', '2011-05', '2011-06', '2011-07', '2011-08', '2011-09'):
+    antes = neg.filter(pl.col('data') < pl.lit(f'{m}-01'))['data'].max()
+    ate_fim = neg.filter(pl.col('data') <= pl.lit(f'{m}-31'))['data'].max()
+    res.append(dict(mes=m, ultimo_negocio_antes_do_mes=antes, ultimo_negocio_ate_o_fim_do_mes=ate_fim))
+    print(m, '| último negócio antes do mês:', antes, '| até o fim do mês:', ate_fim)
+with open(S/'domus_ultimo_negocio.csv', 'w', encoding='utf-8-sig', newline='') as h:
+    w = csv.DictWriter(h, list(res[0])); w.writeheader(); w.writerows(res)
+v = pl.read_parquet(V).filter(pl.col('ticker').str.starts_with('DOMO'))
+print('conferência com COTAHIST_VISTA_2011.parquet: linhas', v.height, '| com negócio', v.filter(pl.col('trades_count') > 0).height,
+      '| datas iguais às do ZIP:', sorted(v.filter(pl.col('trades_count') > 0)['date'].cast(pl.Utf8).to_list()) == sorted(neg['data'].to_list()))
+print('SHA', sha)

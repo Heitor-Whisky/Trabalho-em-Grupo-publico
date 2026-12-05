@@ -1,7 +1,7 @@
 """The accounting run as one command, in place of the scripts of each version (preparar_v17.py, rodar_v17.sh).
 
-    python -m marketdata atualizar preparar <rotulo> [--ate 2026-07-31] [--dicionario <arquivo>]
-    python -m marketdata atualizar preparar <rotulo> --safra <pasta> --a-partir <rotulo_anterior>
+    python -m marketdata atualizar preparar <rotulo> [--ate 2026-07-31] [--dicionario <arquivo>] [--versoes-fora]
+    python -m marketdata atualizar preparar <rotulo> --safra <pasta> --a-partir <rotulo_anterior> [--versoes-fora]
     python -m marketdata atualizar rodar <rotulo> [--piloto] [--destacado]
     python -m marketdata atualizar comparar <rotulo> [--piloto]
     python -m marketdata atualizar rodar <rotulo> --a-partir <rotulo_anterior>
@@ -16,11 +16,19 @@ executar_limitado.py, and resumes from the engine's checkpoints. comparar reads 
 
 --destacado hands rodar to a detached job (marketdata/services/job_runner.py), which outlives the terminal and the session: a run takes hours. The job folder is written to job.txt in the folder of the run.
 
+--versoes-fora takes out of the inputs the document versions of data/live/versoes_fora.json, first versions with a proven filling error whose restatement takes
+their place (marketdata/live/versions.py). The researcher's rule, not a default: without the flag the inputs keep every version.
+
+--quebras-receita finds the revenue presentation breaks in the run's own first versions (marketdata/live/breaks.py) and writes them as
+presentation_break_guard in copies of both contracts: a TTM summed from four quarters that holds a break takes the accumulated route, marked, or
+stays empty with its cause (the researcher's rule of 29/11/2026). Without the flag the contracts are those of v17.
+
 --safra makes a real update: the inputs of the earlier run plus the new documents of a dated vintage (marketdata/live/vintage.py), with the restated cutoff at the day of the download.
 
 --a-partir is the incremental run: companies whose inputs did not change take their partitions from the earlier run (marketdata/live/incremental.py). A change shared by all companies refuses it, and the
 full run stays the path that needs nothing else. A moved restated cutoff refuses reuse only in the restated steps. reescrita is the gate pit_no_rewrite: a cell of the earlier run can only change if it was empty or became available after the earlier run's last document.
 """
+import hashlib
 import json
 import os
 import shutil
@@ -33,7 +41,8 @@ from typing import Optional
 import polars as pl
 
 from marketdata.fundamentals.release import project_root
-from marketdata.utils.files import atomic_write_parquet
+from marketdata.live import versions
+from marketdata.utils.files import atomic_write_parquet, compute_file_sha256
 
 ENGINE_ROOT = Path("C:/motor_execucoes")
 BASE = Path("data/audits/v17_20261030")
@@ -112,6 +121,22 @@ def _write_without(source: Path, target: Path, column: str, values: list) -> dic
     return {"antes": frame.height, "depois": kept.height}
 
 
+def _versions_out(root: Path, inputs: Path) -> dict:
+    """The versions of versions.FILE taken out of every input of a vintage preparation that has a document_id: the candidates of each stage and the documents."""
+    out = versions.ids(root)
+    if not out:
+        raise ValueError(f"--versoes-fora sem versão listada em {versions.FILE}")
+    receipt = {"versoes": out, "linhas": {}}
+    for path in sorted(Path(inputs).glob("*.parquet")):
+        if "document_id" in pl.read_parquet_schema(path):
+            frame = pl.read_parquet(path)
+            kept = frame.filter(~pl.col("document_id").cast(pl.String).is_in(out))
+            if kept.height != frame.height:
+                atomic_write_parquet(path, kept)
+                receipt["linhas"][path.name] = {"antes": frame.height, "depois": kept.height}
+    return receipt
+
+
 def _new_folders(run: Run, minimum_gb: float) -> Path:
     if run.work.exists():
         raise FileExistsError(f"a rodada já existe: {run.work}")
@@ -124,12 +149,15 @@ def _new_folders(run: Run, minimum_gb: float) -> Path:
     return inputs
 
 
-def prepare_vintage(label: str, folder: Path, after: str, root: Optional[Path] = None, minimum_gb: Optional[float] = None) -> dict:
+def prepare_vintage(label: str, folder: Path, after: str, root: Optional[Path] = None, minimum_gb: Optional[float] = None, versions_out: bool = False,
+                    revenue_breaks: bool = False) -> dict:
     """Inputs and configurations of a run from a dated vintage: those of the earlier run plus the new documents of the vintage, with the restated cutoff at the day of the download. The earlier run is not touched.
     Free disk: the incremental floor, or the full-run one when the selection changes, because then the run must be whole; ``minimum_gb`` overrides both."""
     from marketdata.live import vintage
 
     run, earlier = Run(label, Path(root or project_root())), Run(after, Path(root or project_root()))
+    if _guard_contracts(earlier) and not revenue_breaks:
+        raise ValueError(f"a rodada {after} tem a trava das quebras da receita: a safra precisa de --quebras-receita, que a refaz com os documentos novos")
     downloaded = json.loads((Path(folder) / "manifest.json").read_text("utf8"))["baixada_em"]
     configs = {variant: json.loads(earlier.config(name).read_text("utf8")) for variant, name in (("pit", "run_pit"), ("restated", "run_restated"))}
     if downloaded < configs["restated"]["snapshot_cutoff"]:
@@ -139,6 +167,8 @@ def prepare_vintage(label: str, folder: Path, after: str, root: Optional[Path] =
     inputs = _new_folders(run, minimum_gb if minimum_gb is not None else MIN_FREE_GB if whole else MIN_FREE_INCREMENTAL_GB)
     allowance = json.loads(Path(configs["pit"]["comparability_policy"]).read_text("utf8"))["comparison_allowance"]
     receipt = vintage.build(run.root, Path(folder), configs, _controls(earlier), allowance, inputs, run.work / "trabalho")
+    if versions_out:
+        receipt["versoes_fora"] = _versions_out(run.root, inputs)
     table = {**receipt.pop("trocas"), str(earlier.work): str(run.work)}
     if whole:
         table[selection] = current
@@ -153,12 +183,15 @@ def prepare_vintage(label: str, folder: Path, after: str, root: Optional[Path] =
     if unread:
         raise ValueError(f"arquivo novo que nenhuma configuração lê: {unread}")
     shutil.rmtree(run.work / "trabalho")
+    if revenue_breaks:
+        receipt["quebras_receita"] = _vintage_breaks(run, inputs)
     receipt |= {"rotulo": label, "a_partir": after, "safra": str(folder), "corte_reapresentado": downloaded}
     (run.work / "preparo.json").write_text(json.dumps(receipt, ensure_ascii=False, indent=1), encoding="utf8")
     return receipt
 
 
-def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None, minimum_gb: float = MIN_FREE_GB, dictionary: Optional[Path] = None) -> dict:
+def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None, minimum_gb: float = MIN_FREE_GB, dictionary: Optional[Path] = None,
+            versions_out: bool = False, revenue_breaks: bool = False) -> dict:
     """Inputs and configurations of a run. Without ``until`` the inputs are those of v17 and only the output changes.
     ``dictionary`` puts another dictionary of the current stage in place of the v17 one (v10d), in every configuration that reads it: a change shared by all companies, so the run is whole."""
     run = Run(label, Path(root or project_root()))
@@ -172,13 +205,20 @@ def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None
             raise ValueError(f"o dicionário novo precisa de versão própria: {dictionary}")
         table[old] = str(dictionary)
         cut.append(old)
+    out = versions.ids(run.root) if versions_out else []
+    if versions_out and not out:
+        raise ValueError(f"--versoes-fora sem versão listada em {versions.FILE}")
     inputs = _new_folders(run, minimum_gb)
     receipt = {"rotulo": label, "ate": until, "linhas": {}}
     if dictionary is not None:
         receipt["dicionario"] = {"antes": old, "depois": str(dictionary), "versao": version}
-    if until:
-        held = held_documents(run, until)
-        receipt["documentos_retirados"] = len(held)
+    if out:
+        receipt["versoes_fora"] = out
+    if until or out:
+        after = held_documents(run, until) if until else []
+        if until:
+            receipt["documentos_retirados"] = len(after)
+        held = sorted(set(after) | set(out))
         for variant, suffix in VARIANTS.items():
             for stage in STAGES:
                 name = f"{stage}_candidate_accounts_v17{suffix}.parquet"
@@ -190,7 +230,9 @@ def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None
             table[str(run.root / source)] = str(inputs / source.name)
             cut.append(str(run.root / source))
     if dictionary is not None:
-        receipt["dicionario"] |= _dictionary_rows(run, table, cut, inputs, until, dictionary)
+        receipt["dicionario"] |= _dictionary_rows(run, table, cut, inputs, bool(until or out), dictionary)
+    if revenue_breaks:
+        receipt["quebras_receita"] = _revenue_breaks(run, table, cut, inputs)
     stage_names = [f"{s}_config_v17{x}.json" for s in STAGES for x in VARIANTS.values()] + ["individual_config_icpc09_v17.json"]
     used = {}
     for name in stage_names:
@@ -201,6 +243,8 @@ def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None
     for name in RUN_CONFIGS + PILOT_CONFIGS:
         source = run.base / "configs" / ("lacunas_pit_v17_final.json" if name == "lacunas_pit_final" else f"{name}_v17.json")
         run.config(name).write_text(json.dumps(replace_paths(json.loads(source.read_text("utf8")), table, used), ensure_ascii=False, indent=1), encoding="utf8")
+    if revenue_breaks:
+        receipt["quebras_receita"]["trocas_reapresentado"] = _point_restated(run, inputs)
     receipt["trocas"] = {k.rsplit("\\", 1)[-1]: v for k, v in used.items()}
     if not used.get(BASE_RUN):
         raise ValueError("nenhuma configuração apontava para a saída da v17")
@@ -211,7 +255,94 @@ def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None
     return receipt
 
 
-def _dictionary_rows(run: Run, table: dict, cut: list, inputs: Path, until: Optional[str], dictionary: Path) -> dict:
+CONTRACTS = ("dependency_contract_integracao_v17.json", "dependency_contract_reintegracao_v17.json")
+RESTATED_SUFFIX = "_reapresentado"  # the restated view reads its own copy of each contract: an exception may hold in one view only (breaks.VIEWS)
+
+
+def _restated_name(name: str) -> str:
+    return name.replace(".json", RESTATED_SUFFIX + ".json")
+
+
+def _point_restated(run: Run, inputs: Path) -> int:
+    """The restated configurations of a run read the restated copies of the contracts; the others keep the point-in-time ones. A configuration that
+    reads an earlier run's copies (a vintage) is pointed at this run's."""
+    used = {}
+    configs = sorted(run.configs.glob("*restated*.json"))
+    for path in configs:
+        text = json.loads(path.read_text("utf8"))
+        table = {old: str(inputs / _restated_name(name)) for name in CONTRACTS for end in (name, _restated_name(name))
+                 for old in _paths_ending(text, end) if old.replace("\\", "/") != str(inputs / _restated_name(name)).replace("\\", "/")}
+        if table:
+            path.write_text(json.dumps(replace_paths(text, table, used), ensure_ascii=False, indent=1), encoding="utf8")
+    return sum(used.values())
+
+
+def _vintage_breaks(run: Run, inputs: Path) -> dict:
+    """Step 5a in a vintage: the breaks found again with the new documents, in contracts written to the new inputs. The configurations already written
+    are pointed at them, whether they read the v17 contracts or those of the earlier run."""
+    config = json.loads(run.config("run_pit").read_text("utf8"))
+    accounts = Path(next(s["accounts"] for s in config["stages"] if s["name"] == "current"))
+    receipt = _revenue_breaks(run, {}, [], inputs, accounts=accounts, documents=Path(config["documents"]), register=False)
+    used = {}
+    for path in sorted(run.configs.glob("*.json")):
+        text = json.loads(path.read_text("utf8"))
+        table = {}
+        for name in CONTRACTS:
+            for old in _paths_ending(text, name):
+                if Path(old).resolve() != (inputs / name).resolve():
+                    table[old] = str(inputs / name)
+        if table:
+            path.write_text(json.dumps(replace_paths(text, table, used), ensure_ascii=False, indent=1), encoding="utf8")
+    read = {Path(x).resolve() for p in run.configs.glob("*.json") for name in CONTRACTS for x in _paths_ending(json.loads(p.read_text("utf8")), name)}
+    missing = [name for name in CONTRACTS if (inputs / name).resolve() not in read]
+    if missing:
+        raise ValueError(f"nenhuma configuração lê os contratos {missing}")
+    receipt["trocas"] = len(used) + _point_restated(run, inputs)
+    return receipt
+
+
+def _paths_ending(value, name: str) -> list:
+    if isinstance(value, dict):
+        return [p for v in value.values() for p in _paths_ending(v, name)]
+    if isinstance(value, list):
+        return [p for v in value for p in _paths_ending(v, name)]
+    return [value] if isinstance(value, str) and value.replace("\\", "/").endswith("/" + name) else []
+
+
+def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Optional[Path] = None, documents: Optional[Path] = None,
+                    register: bool = True) -> dict:
+    """Step 5a: the revenue presentation breaks of the run's own first versions (marketdata/live/breaks.py) in the accepted quarters of both contracts."""
+    from marketdata.live import breaks, curation
+
+    def source(path: Path) -> Path:
+        return Path(table.get(str(path), str(path)))
+
+    accounts = pl.read_parquet(accounts or source(run.base / "current_candidate_accounts_v17.parquet"), columns=curation.ACCOUNT_COLUMNS)
+    documents = pl.read_parquet(documents or source(run.root / DOCUMENTS), columns=["document_id", "company_id", "document_type", "reference_date", "filing_version"])
+    found = breaks.presentation_breaks(accounts, documents)
+    found.write_csv(inputs / "quebras_receita.csv")
+    # the version follows the list, not the run: two runs with the same breaks write the same contracts
+    exceptions = breaks.overrides(run.root)
+    version = "quebras-receita-" + hashlib.sha256((found.select("company_id", "consolidated", "reference_date").write_csv()
+                                                   + json.dumps(exceptions, sort_keys=True)).encode()).hexdigest()[:12]
+    receipt = {"quebras": found.height, "companhias": found["company_id"].n_unique(), "consolidado": found.filter(pl.col("consolidated")).height,
+               "excecoes": len(exceptions), "contratos": {}}
+    for name in CONTRACTS:
+        for view, target in (("pit", inputs / name), ("reapresentado", inputs / _restated_name(name))):
+            contract = json.loads((run.base / name).read_text("utf8"))
+            declared = tuple(f["quarter"] for f in contract["accepted_quarters"]["flows"] if f["quarter"] in breaks.QUARTERS)
+            contract["accepted_quarters"]["presentation_break_guard"] = breaks.guard(found, version + ("" if view == "pit" else "-" + view), declared,
+                                                                                     breaks.for_view(exceptions, view))
+            target.write_text(json.dumps(contract, ensure_ascii=False, indent=1), encoding="utf8")
+            receipt["contratos"][target.name] = {"variaveis": list(declared), "entradas": len(contract["accepted_quarters"]["presentation_break_guard"]["breaks"]),
+                                                 "sha256": compute_file_sha256(target)}
+        if register:
+            table[str(run.base / name)] = str(inputs / name)
+            cut.append(str(run.base / name))
+    return receipt
+
+
+def _dictionary_rows(run: Run, table: dict, cut: list, inputs: Path, cut_inputs: bool, dictionary: Path) -> dict:
     """The candidates of the current stage with the released rows that the changed components of the new dictionary read. The v17 candidates were
     projected with the v10d dictionary, so a line it did not read is not there; old rows stay first and unchanged (ingest.append)."""
     from marketdata.live import ingest
@@ -227,7 +358,7 @@ def _dictionary_rows(run: Run, table: dict, cut: list, inputs: Path, until: Opti
     receipt["liberadas"] = rows.height
     for variant, suffix in VARIANTS.items():
         name = f"current_candidate_accounts_v17{suffix}.parquet"
-        source = inputs / name if until else run.base / name
+        source = inputs / name if cut_inputs else run.base / name
         added = ingest.rows_for(pl.read_parquet(source), rows)
         new = ingest.append(source, added, f"current ({variant})")
         before = new.height - added.height
@@ -265,16 +396,53 @@ def signatures(run: Run) -> dict:
     return {"assinaturas": frame, "compartilhada": shared}
 
 
+def _guard_contracts(run: Run) -> dict:
+    """The sha256 of the contracts a run wrote with --quebras-receita: they sit in the run folder, which the shared signature does not read."""
+    path = run.work / "preparo.json"
+    receipt = json.loads(path.read_text("utf8")) if path.exists() else {}
+    return {k: v["sha256"] for k, v in (receipt.get("quebras_receita") or {}).get("contratos", {}).items()}
+
+
+def _guard_entries(run: Run) -> Optional[dict]:
+    """Per contract file, the guard of a run as {company: its breaks and exceptions}; None for a run without --quebras-receita."""
+    names = sorted(_guard_contracts(run))
+    if not names:
+        return None
+    out = {}
+    for name in CONTRACTS:  # a run from before the restated copies read the point-in-time contracts in both views
+        if name in names and _restated_name(name) not in names:
+            names.append(_restated_name(name))
+    for name in names:
+        read = name if (run.work / "insumos" / name).exists() or name not in [_restated_name(n) for n in CONTRACTS] else name.replace(RESTATED_SUFFIX, "")
+        guard = json.loads((run.work / "insumos" / read).read_text("utf8"))["accepted_quarters"]["presentation_break_guard"]
+        companies = {}
+        for entry in guard["breaks"] + guard.get("overrides", []):
+            companies.setdefault(entry["company_id"], []).append(json.dumps(entry, sort_keys=True))
+        out[name] = {"quarters": sorted(guard.get("quarters") or []), "version": guard.get("version"), "companies": {k: sorted(v) for k, v in companies.items()}}
+    return out
+
+
+def _guard_companies(run: Run, earlier: Run) -> set:
+    """Refuses reuse when the revenue-break guard differs between two runs. The whole accepted_quarters block, guard and version included, is hashed
+    into ttm_policy_sha256 on every row of every company (analytical_contract._series_settings), so a reused company would keep the earlier hash and the
+    export refuses a file with two (rodada 2b, 01/12/2026). Rerunning only the companies the guard names is therefore not enough: only a full run is right."""
+    now, before = _guard_entries(run), _guard_entries(earlier)
+    if now != before:
+        raise RuntimeError("os contratos das quebras da receita (--quebras-receita) diferem entre as rodadas: rode sem --a-partir")
+    return set()
+
+
 def plan_reuse(run: Run, earlier: Run) -> dict:
     """The unchanged companies, or an error when something shared changed: then only a full run is right."""
     from marketdata.live import incremental
 
+    forced = _guard_companies(run, earlier)
     now = signatures(run)
     before = json.loads((earlier.work / incremental.SHARED_SIGNATURE).read_text("utf8"))
     different = sorted(k for k in now["compartilhada"] if k != incremental.RESTATED_CUTOFF and now["compartilhada"][k] != before.get(k))
     if different:
         raise RuntimeError(f"mudança compartilhada entre as rodadas ({different}): rode sem --a-partir")
-    changed = incremental.changed_companies(pl.read_parquet(earlier.work / incremental.COMPANY_SIGNATURES), now["assinaturas"])
+    changed = sorted(set(incremental.changed_companies(pl.read_parquet(earlier.work / incremental.COMPANY_SIGNATURES), now["assinaturas"])) | forced)
     selection = pl.read_parquet(json.loads(run.config("run_pit").read_text("utf8"))["selection"])["company_id"].to_list()
     unchanged = sorted(set(selection) - set(changed))
     (run.work / "sem_mudanca.json").write_text(json.dumps(unchanged, ensure_ascii=False), encoding="utf8")
@@ -393,6 +561,9 @@ def compare(label: str, pilot: bool = False, root: Optional[Path] = None) -> dic
     return report
 
 
+VERSIONS_OUT = "versoes_fora"  # the receipt line of the cells a left-out version changed (versions.FILE)
+
+
 def rewrite_violations(old: pl.DataFrame, new: pl.DataFrame, last_known: str) -> pl.DataFrame:
     """Cells of the earlier run that had a value and changed, although the new one was already available when that run ended: only a change in history does this."""
     key = ["company_id", "reference_date", "variable"]
@@ -410,23 +581,63 @@ def no_rewrite(label: str, after: str, root: Optional[Path] = None) -> dict:
     return report
 
 
-def rewrite_gate(old_path: Path, old_documents: str, new_path: Path, rules: Optional[list] = None, allowed_out: Optional[Path] = None) -> dict:
+TRACKED = ("value", "result_available_from", "accepted_series_source_scopes")  # what a summary column of the panel reads from a cell (panel_delivery)
+
+
+def _changed_cells(old: pl.DataFrame, new: pl.DataFrame, variables: list) -> pl.DataFrame:
+    """Cells of ``variables`` that differ between two lineages, a value gained or lost included, with ``mudou_valor``: the value changed (a derived variable's source), or only
+    its availability or source scopes did (what the summary columns read)."""
+    key = ["company_id", "reference_date", "variable"]
+    fields = [c for c in TRACKED if c in old.columns and c in new.columns]
+    pick = lambda frame: frame.filter(pl.col("variable").is_in(variables)).select(*key, *fields)
+    joined = pick(old).join(pick(new), on=key, how="full", suffix="@novo", coalesce=True, nulls_equal=True)
+    differs = {c: ~pl.col(c).cast(pl.String if c != "accepted_series_source_scopes" else pl.List(pl.String)).eq_missing(
+        pl.col(f"{c}@novo").cast(pl.String if c != "accepted_series_source_scopes" else pl.List(pl.String))) for c in fields}
+    return joined.filter(pl.any_horizontal(*differs.values())).select(*key, differs["value"].alias("mudou_valor"))
+
+
+def _withdrawn_cells(wrong: pl.DataFrame, withdrawn: list) -> pl.Series:
+    """Rewritten cells that read a version left out (versions.FILE) before, or read its restatement now and not before: the left-out version's own change, one rule for every company."""
+    gone = {e["document_key"] for e in withdrawn} | {str(e["document_id"]) for e in withdrawn}
+    replacing = {e["substituta"] for e in withdrawn} | {e["substituta"].rsplit("|", 1)[-1] for e in withdrawn}
+    cites = lambda column, ids: pl.col(column).fill_null(pl.lit([], dtype=pl.List(pl.String))).list.eval(pl.element().is_in(sorted(ids))).list.any()
+    # the cell read the left-out version, or reads its restatement now and did not before: a cell that read the restatement on both sides changed for another reason
+    return wrong.select(cites("component_documents", gone) | (cites("component_documents@novo", replacing) & ~cites("component_documents", replacing))).to_series()
+
+
+def rewrite_gate(old_path: Path, old_documents: str, new_path: Path, rules: Optional[list] = None, allowed_out: Optional[Path] = None, withdrawn: Optional[list] = None,
+                 sources_out: Optional[Path] = None) -> dict:
     """Gate pit_no_rewrite on the first-reported cells of two lineages, by batches of companies: the earlier one with the documents it knew, and the new one. A run folder or a release works
-    as the earlier side, since a release keeps its lineage and documents. With ``rules`` (marketdata.live.rules), a rewritten cell whose variable a rule covers is counted under that rule
-    and written to ``allowed_out``; only the others fail the gate."""
+    as the earlier side, since a release keeps its lineage and documents. With ``rules`` (marketdata.live.rules), a rewritten cell a rule covers (rules.attach_cells: a direct variable, or a
+    derived one whose source changed) is counted under that rule and written to ``allowed_out``; only the others fail the gate. ``sources_out`` gets the changed cells of every variable a
+    rule names or reads (_changed_cells), for the gap lock and the summary columns. ``withdrawn`` (versions.load): a rewritten cell that read a left-out version before, or reads its restatement now, is counted apart (VERSIONS_OUT), before the rules."""
     from marketdata.live import rules as rule_files
 
-    columns = ["company_id", "reference_date", "variable", "value", "result_available_from"]
+    both_schemas = set(pl.read_parquet_schema(old_path)) & set(pl.read_parquet_schema(new_path))
+    columns = ["company_id", "reference_date", "variable", "value", "result_available_from"] + (["component_documents"] if withdrawn else []) + \
+        (["accepted_series_source_scopes"] if rules and "accepted_series_source_scopes" in both_schemas else [])
+    sources = {s for r in rules or [] for spec in r.get("derivadas", {}).values() for s in spec["fontes"]}
+    named = lambda names: sorted(sources | {n for n in names if rule_files.rule_of(n, rules, "variaveis") or any(rule_files.derived_spec(n, r, "variaveis") for r in rules)})
     last_known = pl.read_parquet(old_documents, columns=["filing_date"])["filing_date"].cast(pl.String).str.slice(0, 10).max()
     companies = pl.scan_parquet(old_path).select("company_id").unique().collect()["company_id"].sort().to_list()
-    checked, changed, examples, by_rule, allowed = 0, 0, [], {}, []
+    checked, changed, examples, by_rule, allowed, moved, out = 0, 0, [], {}, [], [], 0
     for start in range(0, len(companies), COMPARE_BATCH):
         part = companies[start:start + COMPARE_BATCH]
         read = lambda path: pl.scan_parquet(path).select(columns).filter(pl.col("company_id").is_in(part)).with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10)).collect()
         old, new = read(old_path), read(new_path)
         wrong = rewrite_violations(old, new, last_known)
+        if withdrawn and wrong.height:
+            mask = _withdrawn_cells(wrong, withdrawn)
+            if mask.any():
+                out += int(mask.sum())
+                allowed.append(wrong.filter(mask).select("company_id", "reference_date", "variable", "value", "value@novo").with_columns(pl.lit(VERSIONS_OUT).alias("regra")))
+            wrong = wrong.filter(~mask)
+        if rules:
+            tracked = _changed_cells(old, new, named(set(old["variable"].unique().to_list()) | set(new["variable"].unique().to_list())))
+            moved.append(tracked)
+            changed_sources = tracked.filter("mudou_valor")
         if rules and wrong.height:
-            wrong = rule_files.attach(wrong, "variable", rules, "variaveis")
+            wrong = rule_files.attach_cells(wrong, rules, changed_sources)
             covered = wrong.filter(pl.col("regra").is_not_null())
             for (rule,), group in covered.group_by("regra"):
                 by_rule[rule] = by_rule.get(rule, 0) + group.height
@@ -436,12 +647,16 @@ def rewrite_gate(old_path: Path, old_documents: str, new_path: Path, rules: Opti
         changed += wrong.height
         examples = (examples + wrong.select("company_id", "reference_date", "variable", "value", "value@novo").head(3).rows())[:9]
     report = {"ultimo_documento_anterior": last_known, "celulas_conferidas": checked, "reescritas": changed, "exemplos": examples, "ok": changed == 0}
+    if withdrawn:
+        report["reescritas_versoes_fora"] = out
     if rules:
         report["reescritas_por_regra"] = dict(sorted(by_rule.items()))
-        if allowed_out is not None:
-            frame = pl.concat(allowed) if allowed else pl.DataFrame(schema={"company_id": pl.String, "reference_date": pl.String, "variable": pl.String, "value": pl.Float64,
-                                                                             "value@novo": pl.Float64, "regra": pl.String})
-            frame.sort("regra", "company_id", "reference_date", "variable").write_parquet(allowed_out)
+        if sources_out is not None:
+            (pl.concat(moved) if moved else pl.DataFrame(schema={"company_id": pl.String, "reference_date": pl.String, "variable": pl.String, "mudou_valor": pl.Boolean})).write_parquet(sources_out)
+    if (rules or withdrawn) and allowed_out is not None:
+        frame = pl.concat(allowed) if allowed else pl.DataFrame(schema={"company_id": pl.String, "reference_date": pl.String, "variable": pl.String, "value": pl.Float64,
+                                                                         "value@novo": pl.Float64, "regra": pl.String})
+        frame.sort("regra", "company_id", "reference_date", "variable").write_parquet(allowed_out)
     return report
 
 
@@ -451,9 +666,11 @@ def run(args) -> None:
     if args.acao == "preparar" and args.safra:
         if args.ate or not args.a_partir or args.dicionario:
             raise SystemExit("--safra pede --a-partir e não aceita --ate nem --dicionario (a safra herda o dicionário da rodada anterior)")
-        print(json.dumps(prepare_vintage(args.rotulo, args.safra, args.a_partir), ensure_ascii=False, indent=1))
+        print(json.dumps(prepare_vintage(args.rotulo, args.safra, args.a_partir, versions_out=getattr(args, "versoes_fora", False),
+                                         revenue_breaks=getattr(args, "quebras_receita", False)), ensure_ascii=False, indent=1))
     elif args.acao == "preparar":
-        print(json.dumps(prepare(args.rotulo, args.ate, minimum_gb=MIN_FREE_INCREMENTAL_GB if args.a_partir else MIN_FREE_GB, dictionary=args.dicionario), ensure_ascii=False, indent=1))
+        print(json.dumps(prepare(args.rotulo, args.ate, minimum_gb=MIN_FREE_INCREMENTAL_GB if args.a_partir else MIN_FREE_GB, dictionary=args.dicionario,
+                                 versions_out=getattr(args, "versoes_fora", False), revenue_breaks=getattr(args, "quebras_receita", False)), ensure_ascii=False, indent=1))
     elif args.acao == "rodar" and args.destacado:
         print(launch(args.rotulo, args.piloto, after=args.a_partir))
     elif args.acao == "rodar":

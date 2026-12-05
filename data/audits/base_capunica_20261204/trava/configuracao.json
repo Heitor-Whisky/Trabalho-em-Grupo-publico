@@ -1,0 +1,1753 @@
+{
+ "labels": {
+  "a": "viva_20261125_rodada3",
+  "b": "viva_20261125_capunica"
+ },
+ "a": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\live\\bases\\viva_20261125_rodada3",
+ "b": "C:\\motor_execucoes\\vivo_capunica\\base\\resultado",
+ "output": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\base_capunica_20261204\\trava\\mestra",
+ "table": {
+  "file": "base_principal.parquet",
+  "key": [
+   "company_id",
+   "formation_date"
+  ]
+ },
+ "tolerance": {
+  "relative": 1e-12,
+  "absolute": 1e-14
+ },
+ "declared_columns": {
+  "added": [],
+  "removed": [],
+  "type_changes": {}
+ },
+ "column_map": {
+  "roa_pct": [
+   "roa_ttm",
+   "net_income_total_ttm",
+   "assets_average",
+   "assets",
+   "assets_prior_year_at_current_cutoff"
+  ],
+  "roa_pct_available_from": [
+   "roa_ttm",
+   "net_income_total_ttm",
+   "assets_average",
+   "assets",
+   "assets_prior_year_at_current_cutoff"
+  ],
+  "roa_pct_known_at_signal": [
+   "roa_ttm",
+   "net_income_total_ttm",
+   "assets_average",
+   "assets",
+   "assets_prior_year_at_current_cutoff"
+  ],
+  "roa_pct_cutoff_mark": [
+   "roa_ttm",
+   "net_income_total_ttm",
+   "assets_average",
+   "assets",
+   "assets_prior_year_at_current_cutoff"
+  ],
+  "roa_pct_routes": [
+   "roa_ttm",
+   "net_income_total_ttm",
+   "assets_average",
+   "assets",
+   "assets_prior_year_at_current_cutoff"
+  ],
+  "roa_pct_mixed_scope": [
+   "roa_ttm",
+   "net_income_total_ttm",
+   "assets_average",
+   "assets",
+   "assets_prior_year_at_current_cutoff"
+  ],
+  "roa_pct_components_consistent": [
+   "roa_ttm",
+   "net_income_total_ttm",
+   "assets_average",
+   "assets",
+   "assets_prior_year_at_current_cutoff"
+  ],
+  "roa_pct_admissible": [
+   "roa_ttm",
+   "net_income_total_ttm",
+   "assets_average",
+   "assets",
+   "assets_prior_year_at_current_cutoff"
+  ],
+  "equity_assets_pct": [
+   "equity_total",
+   "assets"
+  ],
+  "equity_assets_pct_available_from": [
+   "equity_total",
+   "assets"
+  ],
+  "equity_assets_pct_known_at_signal": [
+   "equity_total",
+   "assets"
+  ],
+  "equity_assets_pct_cutoff_mark": [
+   "equity_total",
+   "assets"
+  ],
+  "equity_assets_pct_routes": [
+   "equity_total",
+   "assets"
+  ],
+  "equity_assets_pct_mixed_scope": [
+   "equity_total",
+   "assets"
+  ],
+  "equity_assets_pct_components_consistent": [
+   "equity_total",
+   "assets"
+  ],
+  "equity_assets_pct_admissible": [
+   "equity_total",
+   "assets"
+  ],
+  "ln_assets": [
+   "assets"
+  ],
+  "ln_assets_available_from": [
+   "assets"
+  ],
+  "ln_assets_known_at_signal": [
+   "assets"
+  ],
+  "ln_assets_cutoff_mark": [
+   "assets"
+  ],
+  "ln_assets_routes": [
+   "assets"
+  ],
+  "ln_assets_mixed_scope": [
+   "assets"
+  ],
+  "ln_assets_components_consistent": [
+   "assets"
+  ],
+  "cfo_assets_pct": [
+   "cfo_assets_ttm"
+  ],
+  "cfo_assets_pct_available_from": [
+   "cfo_assets_ttm"
+  ],
+  "cfo_assets_pct_known_at_signal": [
+   "cfo_assets_ttm"
+  ],
+  "cfo_assets_pct_cutoff_mark": [
+   "cfo_assets_ttm"
+  ],
+  "cfo_assets_pct_routes": [
+   "cfo_assets_ttm"
+  ],
+  "cfo_assets_pct_mixed_scope": [
+   "cfo_assets_ttm"
+  ],
+  "cfo_assets_pct_components_consistent": [
+   "cfo_assets_ttm"
+  ],
+  "cfo_assets_pct_admissible": [
+   "cfo_assets_ttm"
+  ],
+  "revenue_growth_pct": [
+   "revenue_ytd_yoy_same_doc",
+   "revenue_ytd_same_doc",
+   "revenue_ytd_same_doc_prior_year"
+  ],
+  "revenue_growth_pct_available_from": [
+   "revenue_ytd_yoy_same_doc",
+   "revenue_ytd_same_doc",
+   "revenue_ytd_same_doc_prior_year"
+  ],
+  "revenue_growth_pct_known_at_signal": [
+   "revenue_ytd_yoy_same_doc",
+   "revenue_ytd_same_doc",
+   "revenue_ytd_same_doc_prior_year"
+  ],
+  "revenue_growth_pct_cutoff_mark": [
+   "revenue_ytd_yoy_same_doc",
+   "revenue_ytd_same_doc",
+   "revenue_ytd_same_doc_prior_year"
+  ],
+  "revenue_growth_pct_routes": [
+   "revenue_ytd_yoy_same_doc",
+   "revenue_ytd_same_doc",
+   "revenue_ytd_same_doc_prior_year"
+  ],
+  "revenue_growth_pct_mixed_scope": [
+   "revenue_ytd_yoy_same_doc",
+   "revenue_ytd_same_doc",
+   "revenue_ytd_same_doc_prior_year"
+  ],
+  "revenue_growth_pct_components_consistent": [
+   "revenue_ytd_yoy_same_doc",
+   "revenue_ytd_same_doc",
+   "revenue_ytd_same_doc_prior_year"
+  ],
+  "revenue_growth_pct_admissible": [
+   "revenue_ytd_yoy_same_doc",
+   "revenue_ytd_same_doc",
+   "revenue_ytd_same_doc_prior_year"
+  ],
+  "debt_assets_pct": [
+   "financial_debt_identified",
+   "assets"
+  ],
+  "debt_assets_pct_available_from": [
+   "financial_debt_identified",
+   "assets"
+  ],
+  "debt_assets_pct_known_at_signal": [
+   "financial_debt_identified",
+   "assets"
+  ],
+  "debt_assets_pct_cutoff_mark": [
+   "financial_debt_identified",
+   "assets"
+  ],
+  "debt_assets_pct_routes": [
+   "financial_debt_identified",
+   "assets"
+  ],
+  "debt_assets_pct_mixed_scope": [
+   "financial_debt_identified",
+   "assets"
+  ],
+  "debt_assets_pct_components_consistent": [
+   "financial_debt_identified",
+   "assets"
+  ],
+  "debt_assets_pct_admissible": [
+   "financial_debt_identified",
+   "assets"
+  ],
+  "cash_assets_pct": [
+   "cash",
+   "assets"
+  ],
+  "cash_assets_pct_available_from": [
+   "cash",
+   "assets"
+  ],
+  "cash_assets_pct_known_at_signal": [
+   "cash",
+   "assets"
+  ],
+  "cash_assets_pct_cutoff_mark": [
+   "cash",
+   "assets"
+  ],
+  "cash_assets_pct_routes": [
+   "cash",
+   "assets"
+  ],
+  "cash_assets_pct_mixed_scope": [
+   "cash",
+   "assets"
+  ],
+  "cash_assets_pct_components_consistent": [
+   "cash",
+   "assets"
+  ],
+  "cash_assets_pct_admissible": [
+   "cash",
+   "assets"
+  ],
+  "asset_turnover": [
+   "asset_turnover_ttm"
+  ],
+  "asset_turnover_available_from": [
+   "asset_turnover_ttm"
+  ],
+  "asset_turnover_known_at_signal": [
+   "asset_turnover_ttm"
+  ],
+  "asset_turnover_cutoff_mark": [
+   "asset_turnover_ttm"
+  ],
+  "asset_turnover_routes": [
+   "asset_turnover_ttm"
+  ],
+  "asset_turnover_mixed_scope": [
+   "asset_turnover_ttm"
+  ],
+  "asset_turnover_components_consistent": [
+   "asset_turnover_ttm"
+  ],
+  "asset_turnover_admissible": [
+   "asset_turnover_ttm"
+  ],
+  "ln_me": [
+   "market_value"
+  ],
+  "ln_me_available_from": [
+   "market_value"
+  ],
+  "ln_me_known_at_signal": [
+   "market_value"
+  ],
+  "ln_me_cutoff_mark": [
+   "market_value"
+  ],
+  "ln_me_routes": [
+   "market_value"
+  ],
+  "ln_me_mixed_scope": [
+   "market_value"
+  ],
+  "ln_me_components_consistent": [
+   "market_value"
+  ],
+  "bm": [
+   "equity_controlling",
+   "market_value"
+  ],
+  "bm_available_from": [
+   "equity_controlling",
+   "market_value"
+  ],
+  "bm_known_at_signal": [
+   "equity_controlling",
+   "market_value"
+  ],
+  "bm_cutoff_mark": [
+   "equity_controlling",
+   "market_value"
+  ],
+  "bm_routes": [
+   "equity_controlling",
+   "market_value"
+  ],
+  "bm_mixed_scope": [
+   "equity_controlling",
+   "market_value"
+  ],
+  "bm_components_consistent": [
+   "equity_controlling",
+   "market_value"
+  ],
+  "bm_admissible": [
+   "equity_controlling",
+   "market_value"
+  ],
+  "ln_bm": [
+   "equity_controlling",
+   "market_value"
+  ],
+  "ln_bm_available_from": [
+   "equity_controlling",
+   "market_value"
+  ],
+  "ln_bm_known_at_signal": [
+   "equity_controlling",
+   "market_value"
+  ],
+  "ln_bm_cutoff_mark": [
+   "equity_controlling",
+   "market_value"
+  ],
+  "ln_bm_routes": [
+   "equity_controlling",
+   "market_value"
+  ],
+  "ln_bm_mixed_scope": [
+   "equity_controlling",
+   "market_value"
+  ],
+  "ln_bm_components_consistent": [
+   "equity_controlling",
+   "market_value"
+  ],
+  "ln_bm_admissible": [
+   "equity_controlling",
+   "market_value"
+  ],
+  "bm_pl_total": [
+   "equity_total",
+   "market_value"
+  ],
+  "bm_pl_total_available_from": [
+   "equity_total",
+   "market_value"
+  ],
+  "bm_pl_total_known_at_signal": [
+   "equity_total",
+   "market_value"
+  ],
+  "bm_pl_total_cutoff_mark": [
+   "equity_total",
+   "market_value"
+  ],
+  "bm_pl_total_routes": [
+   "equity_total",
+   "market_value"
+  ],
+  "bm_pl_total_mixed_scope": [
+   "equity_total",
+   "market_value"
+  ],
+  "bm_pl_total_components_consistent": [
+   "equity_total",
+   "market_value"
+  ],
+  "bm_pl_total_admissible": [
+   "equity_total",
+   "market_value"
+  ],
+  "mom_pct": [
+   "mom_12_1"
+  ],
+  "mom_pct_available_from": [
+   "mom_12_1"
+  ],
+  "mom_pct_known_at_signal": [
+   "mom_12_1"
+  ],
+  "mom_pct_cutoff_mark": [
+   "mom_12_1"
+  ],
+  "mom_pct_routes": [
+   "mom_12_1"
+  ],
+  "mom_pct_mixed_scope": [
+   "mom_12_1"
+  ],
+  "mom_pct_components_consistent": [
+   "mom_12_1"
+  ],
+  "mom_pct_admissible": [
+   "mom_12_1"
+  ],
+  "beta_capm": [
+   "beta_capm"
+  ],
+  "beta_capm_available_from": [
+   "beta_capm"
+  ],
+  "beta_capm_known_at_signal": [
+   "beta_capm"
+  ],
+  "beta_capm_cutoff_mark": [
+   "beta_capm"
+  ],
+  "beta_capm_routes": [
+   "beta_capm"
+  ],
+  "beta_capm_mixed_scope": [
+   "beta_capm"
+  ],
+  "beta_capm_components_consistent": [
+   "beta_capm"
+  ],
+  "beta_capm_admissible": [
+   "beta_capm"
+  ],
+  "estimation_id": [
+   "estimation_id"
+  ],
+  "name": [
+   "name"
+  ],
+  "cvm_code": [
+   "cvm_code"
+  ],
+  "cnpj_digits": [
+   "cnpj_digits"
+  ],
+  "sector": [
+   "sector"
+  ],
+  "signal_period": [
+   "signal_period"
+  ],
+  "signal_period_id": [
+   "signal_period_id"
+  ],
+  "signal_year": [
+   "signal_year"
+  ],
+  "accounting_year": [
+   "accounting_year"
+  ],
+  "reference_date": [
+   "reference_date"
+  ],
+  "signal_date": [
+   "signal_date"
+  ],
+  "model_available_from": [
+   "asset_turnover_ttm",
+   "assets",
+   "assets_average",
+   "assets_prior_year_at_current_cutoff",
+   "beta_capm",
+   "cash",
+   "cfo_assets_ttm",
+   "equity_controlling",
+   "equity_total",
+   "financial_debt_identified",
+   "market_value",
+   "mom_12_1",
+   "net_income_total_ttm",
+   "revenue_ytd_same_doc",
+   "revenue_ytd_same_doc_prior_year",
+   "revenue_ytd_yoy_same_doc",
+   "roa_ttm"
+  ],
+  "statement_age_days": [
+   "statement_age_days"
+  ],
+  "non_civil_accounting_end": [
+   "non_civil_accounting_end"
+  ],
+  "observation_document": [
+   "observation_document"
+  ],
+  "document_type": [
+   "document_type"
+  ],
+  "filing_version": [
+   "filing_version"
+  ],
+  "first_version_missing_alert": [
+   "first_version_missing_alert"
+  ],
+  "source_scope_label": [
+   "source_scope_label"
+  ],
+  "scope_inherited": [
+   "scope_inherited"
+  ],
+  "comparability_policy": [
+   "comparability_policy"
+  ],
+  "instrument_id": [
+   "instrument_id"
+  ],
+  "ticker": [
+   "ticker"
+  ],
+  "isin": [
+   "isin"
+  ],
+  "provider_symbol": [
+   "provider_symbol"
+  ],
+  "occurrence_start": [
+   "occurrence_start"
+  ],
+  "occurrence_end": [
+   "occurrence_end"
+  ],
+  "entry_date": [
+   "entry_3m"
+  ],
+  "target_date": [
+   "target_3m"
+  ],
+  "exit_date": [
+   "exit_3m"
+  ],
+  "entry_adjusted_close": [
+   "entry_adjusted_3m"
+  ],
+  "exit_adjusted_close": [
+   "exit_adjusted_3m"
+  ],
+  "horizon_months": [
+   "horizon_months"
+  ],
+  "return_source": [
+   "return_yahoo_adj_3m"
+  ],
+  "return_direction": [
+   "return_direction"
+  ],
+  "return_raw": [
+   "return_yahoo_adj_3m"
+  ],
+  "return_future_pct": [
+   "return_yahoo_adj_3m"
+  ],
+  "return_extreme_review": [
+   "return_extreme_review"
+  ],
+  "presence": [
+   "presence"
+  ],
+  "expected_sessions": [
+   "expected_sessions"
+  ],
+  "covered_sessions": [
+   "covered_sessions"
+  ],
+  "traded_sessions": [
+   "traded_sessions"
+  ],
+  "window_start": [
+   "window_start"
+  ],
+  "window_end": [
+   "window_end"
+  ],
+  "coverage_fraction": [
+   "coverage_fraction"
+  ],
+  "full_history": [
+   "full_history"
+  ],
+  "mean_daily_volume": [
+   "mean_daily_volume"
+  ],
+  "roa_ttm": [
+   "roa_ttm"
+  ],
+  "net_income_total_ttm": [
+   "net_income_total_ttm"
+  ],
+  "assets_average": [
+   "assets_average"
+  ],
+  "assets": [
+   "assets"
+  ],
+  "assets_prior_year_at_current_cutoff": [
+   "assets_prior_year_at_current_cutoff"
+  ],
+  "equity_total": [
+   "equity_total"
+  ],
+  "cfo_assets_ttm": [
+   "cfo_assets_ttm"
+  ],
+  "revenue_ytd_yoy_same_doc": [
+   "revenue_ytd_yoy_same_doc"
+  ],
+  "revenue_ytd_same_doc": [
+   "revenue_ytd_same_doc"
+  ],
+  "revenue_ytd_same_doc_prior_year": [
+   "revenue_ytd_same_doc_prior_year"
+  ],
+  "financial_debt_identified": [
+   "financial_debt_identified"
+  ],
+  "cash": [
+   "cash"
+  ],
+  "asset_turnover_ttm": [
+   "asset_turnover_ttm"
+  ],
+  "equity_controlling": [
+   "equity_controlling"
+  ],
+  "return_status_3m": [
+   "return_status_3m"
+  ],
+  "firm_id": [
+   "firm_id"
+  ],
+  "cfo_ttm": [
+   "cfo_ttm"
+  ],
+  "revenue_ttm": [
+   "revenue_ttm"
+  ],
+  "revenue_ttm_yoy": [
+   "revenue_ttm_yoy"
+  ],
+  "knowledge_date": [
+   "knowledge_date"
+  ],
+  "entry_adjusted_3m": [
+   "entry_adjusted_3m"
+  ],
+  "exit_adjusted_3m": [
+   "exit_adjusted_3m"
+  ],
+  "share_class": [
+   "share_class"
+  ],
+  "selection_reason": [
+   "selection_reason"
+  ],
+  "predecessor_ticker": [
+   "predecessor_ticker"
+  ],
+  "candidate_count": [
+   "candidate_count"
+  ],
+  "eligible_count": [
+   "eligible_count"
+  ],
+  "best_other_class_ticker": [
+   "best_other_class_ticker"
+  ],
+  "best_other_class_volume_ratio": [
+   "best_other_class_volume_ratio"
+  ],
+  "yahoo_first_bar": [
+   "yahoo_first_bar"
+  ],
+  "v10d_ticker": [
+   "v10d_ticker"
+  ],
+  "v10d_provider_symbol": [
+   "v10d_provider_symbol"
+  ],
+  "benchmark_entry_adjusted_3m": [
+   "benchmark_entry_adjusted_3m"
+  ],
+  "benchmark_exit_adjusted_3m": [
+   "benchmark_exit_adjusted_3m"
+  ],
+  "alt_ticker": [
+   "alt_ticker"
+  ],
+  "alt_share_class": [
+   "alt_share_class"
+  ],
+  "alt_provider_symbol": [
+   "alt_provider_symbol"
+  ],
+  "alt_differs": [
+   "alt_differs"
+  ],
+  "alt_return_status_3m": [
+   "alt_return_status_3m"
+  ],
+  "alt_entry_traded_3m": [
+   "alt_entry_traded_3m"
+  ],
+  "alt_exit_traded_3m": [
+   "alt_exit_traded_3m"
+  ],
+  "beyond_panel_reference_horizon": [
+   "beyond_panel_reference_horizon"
+  ],
+  "price_source": [
+   "entry_price_source_3m"
+  ],
+  "return_original_3m": [
+   "return_original_3m"
+  ],
+  "return_correction_3m": [
+   "return_correction_3m"
+  ],
+  "return_correction_type_3m": [
+   "return_correction_type_3m"
+  ],
+  "entry_price_source_3m": [
+   "entry_price_source_3m"
+  ],
+  "return_correction_evidence_3m": [
+   "return_correction_evidence_3m"
+  ],
+  "market_value": [
+   "market_value"
+  ],
+  "market_value_date": [
+   "market_value_date"
+  ],
+  "mom_12_1": [
+   "mom_12_1"
+  ],
+  "mom_start_date": [
+   "mom_start_date"
+  ],
+  "mom_end_date": [
+   "mom_end_date"
+  ],
+  "beta_ff3_mkt": [
+   "beta_ff3_mkt"
+  ],
+  "beta_ff3_smb": [
+   "beta_ff3_smb"
+  ],
+  "beta_ff3_hml": [
+   "beta_ff3_hml"
+  ],
+  "beta_months": [
+   "beta_months"
+  ],
+  "ret_capm_3m": [
+   "ret_capm_3m"
+  ],
+  "ret_ff3_3m": [
+   "ret_ff3_3m"
+  ],
+  "factor_rf_3m": [
+   "factor_rf_3m"
+  ],
+  "factor_mkt_3m": [
+   "factor_mkt_3m"
+  ],
+  "factor_smb_3m": [
+   "factor_smb_3m"
+  ],
+  "factor_hml_3m": [
+   "factor_hml_3m"
+  ],
+  "factor_status_3m": [
+   "factor_status_3m"
+  ],
+  "mom_adjustment": [
+   "mom_adjustment"
+  ],
+  "beta_months_replaced": [
+   "beta_months_replaced"
+  ],
+  "beta_months_excluded": [
+   "beta_months_excluded"
+  ],
+  "entry_traded_b3_3m": [
+   "entry_traded_b3_3m"
+  ],
+  "exit_traded_b3_3m": [
+   "exit_traded_b3_3m"
+  ],
+  "beta_months_predecessor": [
+   "beta_months_predecessor"
+  ],
+  "liquidez_flexivel": [
+   "liquidez_flexivel"
+  ],
+  "historico_menor_que_um_ano": [
+   "historico_menor_que_um_ano"
+  ],
+  "ativo_anterior_individual": [
+   "ativo_anterior_individual"
+  ],
+  "contexto_restrito_superado": [
+   "contexto_restrito_superado"
+  ],
+  "capitalizacao_unit": [
+   "capitalizacao_unit"
+  ],
+  "capitalizacao_unit_alupar": [
+   "capitalizacao_unit_alupar"
+  ],
+  "capitalizacao_quantidade_documental": [
+   "capitalizacao_quantidade_documental"
+  ],
+  "formacao_2011": [
+   "formacao_2011"
+  ],
+  "revisao_conhecida_nao_usada": [
+   "revisao_conhecida_nao_usada"
+  ],
+  "equity_noncontrolling": [
+   "equity_noncontrolling"
+  ],
+  "market_value_reference": [
+   "market_value_reference"
+  ],
+  "mom_12_1_compound": [
+   "mom_12_1_compound"
+  ],
+  "mom_compound_mark": [
+   "mom_compound_mark"
+  ],
+  "return_to_last_trade_3m": [
+   "return_to_last_trade_3m"
+  ],
+  "last_trade_date_3m": [
+   "last_trade_date_3m"
+  ],
+  "benchmark_filled_3m": [
+   "benchmark_filled_3m"
+  ],
+  "last_component_available_from": [
+   "last_component_available_from"
+  ],
+  "variables_mixed_scope": [
+   "variables_mixed_scope"
+  ],
+  "source_entry_snapshot": [
+   "entry_snapshot"
+  ],
+  "source_exit_snapshot": [
+   "exit_snapshot"
+  ],
+  "source_entry_chart_sha256": [
+   "entry_chart_sha256"
+  ],
+  "source_exit_chart_sha256": [
+   "exit_chart_sha256"
+  ],
+  "source_entry_price_source": [
+   "entry_price_source"
+  ],
+  "source_exit_price_source": [
+   "exit_price_source"
+  ],
+  "model_all_known_at_signal": [
+   "asset_turnover_ttm",
+   "assets",
+   "assets_average",
+   "assets_prior_year_at_current_cutoff",
+   "beta_capm",
+   "cash",
+   "cfo_assets_ttm",
+   "equity_controlling",
+   "equity_total",
+   "financial_debt_identified",
+   "market_value",
+   "mom_12_1",
+   "net_income_total_ttm",
+   "revenue_ytd_same_doc",
+   "revenue_ytd_same_doc_prior_year",
+   "revenue_ytd_yoy_same_doc",
+   "roa_ttm"
+  ],
+  "model_any_mixed_scope": [
+   "asset_turnover_ttm",
+   "assets",
+   "assets_average",
+   "assets_prior_year_at_current_cutoff",
+   "beta_capm",
+   "cash",
+   "cfo_assets_ttm",
+   "equity_controlling",
+   "equity_total",
+   "financial_debt_identified",
+   "market_value",
+   "mom_12_1",
+   "net_income_total_ttm",
+   "revenue_ytd_same_doc",
+   "revenue_ytd_same_doc_prior_year",
+   "revenue_ytd_yoy_same_doc",
+   "roa_ttm"
+  ],
+  "feature_internal_gap": [
+   "feature_internal_gap"
+  ],
+  "feature_internal_gap_causes": [
+   "feature_internal_gap_causes"
+  ],
+  "next_formation_date": [
+   "next_formation_date"
+  ],
+  "instrument_carried_from": [
+   "instrument_carried_from"
+  ],
+  "endpoints_observed": [
+   "entry_traded_3m",
+   "exit_traded_3m"
+  ],
+  "split": [
+   "split"
+  ],
+  "complete_basico": [
+   "assets",
+   "assets_average",
+   "assets_prior_year_at_current_cutoff",
+   "equity_total",
+   "net_income_total_ttm",
+   "roa_ttm"
+  ],
+  "complete_ampliado": [
+   "assets",
+   "assets_average",
+   "assets_prior_year_at_current_cutoff",
+   "cfo_assets_ttm",
+   "equity_total",
+   "financial_debt_identified",
+   "net_income_total_ttm",
+   "revenue_ytd_same_doc",
+   "revenue_ytd_same_doc_prior_year",
+   "revenue_ytd_yoy_same_doc",
+   "roa_ttm"
+  ],
+  "complete_opcional": [
+   "asset_turnover_ttm",
+   "assets",
+   "assets_average",
+   "assets_prior_year_at_current_cutoff",
+   "cash",
+   "cfo_assets_ttm",
+   "equity_total",
+   "financial_debt_identified",
+   "net_income_total_ttm",
+   "revenue_ytd_same_doc",
+   "revenue_ytd_same_doc_prior_year",
+   "revenue_ytd_yoy_same_doc",
+   "roa_ttm"
+  ],
+  "complete_mercado": [
+   "assets",
+   "assets_average",
+   "assets_prior_year_at_current_cutoff",
+   "beta_capm",
+   "cfo_assets_ttm",
+   "equity_controlling",
+   "equity_total",
+   "financial_debt_identified",
+   "market_value",
+   "mom_12_1",
+   "net_income_total_ttm",
+   "revenue_ytd_same_doc",
+   "revenue_ytd_same_doc_prior_year",
+   "revenue_ytd_yoy_same_doc",
+   "roa_ttm"
+  ],
+  "complete_mercado_anterior": [
+   "assets",
+   "assets_average",
+   "assets_prior_year_at_current_cutoff",
+   "beta_capm",
+   "cfo_assets_ttm",
+   "equity_total",
+   "financial_debt_identified",
+   "market_value",
+   "mom_12_1",
+   "net_income_total_ttm",
+   "revenue_ytd_same_doc",
+   "revenue_ytd_same_doc_prior_year",
+   "revenue_ytd_yoy_same_doc",
+   "roa_ttm"
+  ],
+  "benchmark_symbol": [
+   "benchmark_symbol"
+  ],
+  "benchmark_return_pct": [
+   "benchmark_return_3m"
+  ],
+  "excess_return_pct": [
+   "return_yahoo_adj_3m",
+   "benchmark_return_3m"
+  ],
+  "benchmark_available": [
+   "benchmark_return_3m"
+  ],
+  "return_volume_first_pct": [
+   "alt_return_yahoo_adj_3m"
+  ],
+  "risk_free_pct": [
+   "risk_free_return_3m"
+  ],
+  "excess_rf_pct": [
+   "excess_rf_return_3m"
+  ],
+  "ret_capm_pct": [
+   "ret_capm_3m"
+  ],
+  "ret_ff3_pct": [
+   "ret_ff3_3m"
+  ],
+  "macro_sector": [
+   "macro_sector"
+  ],
+  "return_known_date": [
+   "exit_3m"
+  ],
+  "previous_window_exit_date": [
+   "exit_3m"
+  ],
+  "previous_window_known_at_formation": [
+   "previous_window_known_at_formation"
+  ],
+  "formation_is_trading_day": [
+   "formation_is_trading_day"
+  ],
+  "return_cross_check": [
+   "return_cross_check"
+  ],
+  "restituicao_capital_na_janela": [
+   "restituicao_capital_na_janela"
+  ],
+  "provento_repetido_na_janela": [
+   "provento_repetido_na_janela"
+  ],
+  "ret_alt_prov_rep_pct": [
+   "ret_alt_prov_rep_pct"
+  ],
+  "marca_x_sem_fator_na_janela": [
+   "marca_x_sem_fator_na_janela"
+  ],
+  "situacao_especial_na_janela": [
+   "situacao_especial_na_janela"
+  ],
+  "dias_situacao_especial": [
+   "dias_situacao_especial"
+  ],
+  "bdi58_na_janela": [
+   "bdi58_na_janela"
+  ],
+  "janela_reorganizacao_gol": [
+   "janela_reorganizacao_gol"
+  ],
+  "subscricao_banda_maior_1pp": [
+   "subscricao_banda_maior_1pp"
+  ],
+  "janela_com_alerta": [
+   "janela_com_alerta"
+  ],
+  "recovered_company": [
+   "recovered_company"
+  ],
+  "new_v11": [
+   "new_v11"
+  ],
+  "new_v11_2": [
+   "new_v11_2"
+  ],
+  "new_v12": [
+   "new_v12"
+  ],
+  "new_v16": [
+   "new_v16"
+  ],
+  "individual_presumido": [
+   "individual_presumido"
+  ],
+  "individual_documentado": [
+   "individual_documentado"
+  ],
+  "ttm_trimestres_aceitos": [
+   "ttm_trimestres_aceitos"
+  ],
+  "continuidade_sem_ponte": [
+   "continuidade_sem_ponte"
+  ],
+  "janela_apos_cancelamento_registro": [
+   "janela_apos_cancelamento_registro"
+  ],
+  "v12_escopo_operando": [
+   "v12_escopo_operando"
+  ],
+  "v12_mills": [
+   "v12_mills"
+  ],
+  "v12_controladores": [
+   "v12_controladores"
+  ],
+  "v12_tolerancia": [
+   "v12_tolerancia"
+  ],
+  "v12_rota_fiscal": [
+   "v12_rota_fiscal"
+  ],
+  "v12_escala": [
+   "v12_escala"
+  ],
+  "v12_cemig": [
+   "v12_cemig"
+  ],
+  "v12_camil": [
+   "v12_camil"
+  ],
+  "v12_datacao_e2": [
+   "v12_datacao_e2"
+  ],
+  "ir_diferido_revertido": [
+   "ir_diferido_revertido"
+  ],
+  "ponta_sem_negocio_cotahist": [
+   "ponta_sem_negocio_cotahist"
+  ],
+  "direito_no_preco_minimo_ate_1pp": [
+   "direito_no_preco_minimo_ate_1pp"
+  ],
+  "transicao_ifrs16": [
+   "transicao_ifrs16"
+  ],
+  "sinal_mercado_ajustado": [
+   "sinal_mercado_ajustado"
+  ],
+  "capitalizacao_pos_documento": [
+   "capitalizacao_pos_documento"
+  ],
+  "capitalizacao_direitos_economicos": [
+   "capitalizacao_direitos_economicos"
+  ],
+  "capitalizacao_corrigida": [
+   "capitalizacao_corrigida"
+  ],
+  "capitalizacao_restrita": [
+   "capitalizacao_restrita"
+  ],
+  "evento_societario_sem_alerta": [
+   "evento_societario_sem_alerta"
+  ],
+  "preco_bruto_abaixo_1": [
+   "preco_bruto_abaixo_1"
+  ],
+  "cfo_ponte_substituida": [
+   "cfo_ponte_substituida"
+  ],
+  "cfo_ponte_na": [
+   "cfo_ponte_na"
+  ],
+  "ttm_rotas_divergentes": [
+   "ttm_rotas_divergentes"
+  ],
+  "capitalizacao_v17_corrigida": [
+   "capitalizacao_v17_corrigida"
+  ],
+  "sucessao_v17": [
+   "sucessao_v17"
+  ],
+  "capitalizacao_viva_corrigida": [
+   "capitalizacao_viva_corrigida"
+  ],
+  "curadoria_pendente": [
+   "curadoria_pendente"
+  ],
+  "ttm_perimetro_misto": [
+   "ttm_perimetro_misto"
+  ],
+  "exercicio_nao_civil": [
+   "exercicio_nao_civil"
+  ],
+  "ttm_quebra_apresentacao": [
+   "ttm_quebra_apresentacao"
+  ],
+  "quebra_comparabilidade_crescimento": [
+   "quebra_comparabilidade_crescimento"
+  ],
+  "quebra_comparabilidade_nivel": [
+   "quebra_comparabilidade_nivel"
+  ],
+  "evento_conhecido_na_formacao": [
+   "evento_conhecido_na_formacao"
+  ],
+  "data_evento_economico": [
+   "data_evento_economico"
+  ],
+  "evento_societario": [
+   "evento_societario"
+  ],
+  "evento_ids": [
+   "evento_ids"
+  ],
+  "datas_eventos_economicos": [
+   "datas_eventos_economicos"
+  ],
+  "data_conhecimento_evento": [
+   "data_conhecimento_evento"
+  ],
+  "nota_crescimento": [
+   "nota_crescimento"
+  ],
+  "origem": [
+   "origem"
+  ],
+  "quebra_comparabilidade": [
+   "quebra_comparabilidade_crescimento",
+   "quebra_comparabilidade_nivel"
+  ],
+  "revenue_growth_document": [
+   "revenue_growth_document"
+  ],
+  "revenue_growth_months": [
+   "revenue_growth_months"
+  ],
+  "revenue_growth_comparative_months": [
+   "revenue_growth_comparative_months"
+  ],
+  "revenue_growth_expected_months": [
+   "revenue_growth_expected_months"
+  ],
+  "revenue_growth_period_irregular": [
+   "revenue_growth_period_irregular"
+  ],
+  "revenue_growth_prior_base_assets_pct": [
+   "revenue_ytd_same_doc_prior_year",
+   "revenue_growth_prior_base_assets_pct"
+  ],
+  "revenue_growth_small_base": [
+   "revenue_ytd_same_doc_prior_year",
+   "revenue_growth_small_base"
+  ],
+  "revenue_current_zero": [
+   "revenue_current_zero"
+  ],
+  "revenue_growth_correction": [
+   "revenue_growth_correction"
+  ],
+  "same_statement_as_previous_date": [
+   "same_statement_as_previous_date"
+  ],
+  "revenue_growth_start_reviewed": [
+   "revenue_growth_start_reviewed"
+  ],
+  "value_corrections": [
+   "cfo_ttm",
+   "cfo_assets_ttm",
+   "asset_turnover_ttm"
+  ],
+  "return_suspension_3m": [
+   "return_suspension_3m"
+  ],
+  "escopo_equivalente_b3": [
+   "asset_turnover_ttm",
+   "assets",
+   "assets_average",
+   "assets_prior_year_at_current_cutoff",
+   "beta_capm",
+   "cash",
+   "cfo_assets_ttm",
+   "equity_controlling",
+   "equity_total",
+   "financial_debt_identified",
+   "market_value",
+   "mom_12_1",
+   "net_income_total_ttm",
+   "revenue_ytd_same_doc",
+   "revenue_ytd_same_doc_prior_year",
+   "revenue_ytd_yoy_same_doc",
+   "roa_ttm"
+  ],
+  "entry_roll_sessions": [
+   "entry_roll_sessions_3m"
+  ],
+  "exit_roll_sessions": [
+   "exit_roll_sessions_3m"
+  ],
+  "maturity_via_predecessor": [
+   "maturity_via_predecessor"
+  ],
+  "formation_known_date": [
+   "formation_known_date"
+  ],
+  "preco_abaixo_1": [
+   "preco_abaixo_1"
+  ],
+  "volume_baixo": [
+   "volume_baixo"
+  ],
+  "patrimonio_negativo": [
+   "patrimonio_negativo"
+  ],
+  "salto_ativo": [
+   "salto_ativo"
+  ],
+  "entrega_atrasada": [
+   "entrega_atrasada"
+  ],
+  "receita_negativa": [
+   "receita_negativa"
+  ],
+  "primeira_versao_ausente": [
+   "primeira_versao_ausente"
+  ],
+  "setor_fca_na_data": [
+   "setor_fca_na_data"
+  ],
+  "macrossetor_fca_na_data": [
+   "macrossetor_fca_na_data"
+  ],
+  "provento_repetido_estado": [
+   "provento_repetido_estado"
+  ]
+ },
+ "causes": [
+  {
+   "name": "capitalizacao_unica:A:erro_provado",
+   "source": {
+    "kind": "long",
+    "path": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\base_capunica_20261204\\formacao\\celulas_B.csv",
+    "key": [
+     "company_id",
+     "formation_date"
+    ],
+    "column_field": "coluna",
+    "where": {
+     "tabela": "painel_formacao.parquet",
+     "classe": "capitalizacao_unica:A:erro_provado"
+    }
+   },
+   "max_relative_change": 2.0,
+   "exceptions": []
+  },
+  {
+   "name": "capitalizacao_unica:B:recuo_fre",
+   "source": {
+    "kind": "long",
+    "path": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\base_capunica_20261204\\formacao\\celulas_B.csv",
+    "key": [
+     "company_id",
+     "formation_date"
+    ],
+    "column_field": "coluna",
+    "where": {
+     "tabela": "painel_formacao.parquet",
+     "classe": "capitalizacao_unica:B:recuo_fre"
+    }
+   },
+   "max_relative_change": 2.0,
+   "exceptions": []
+  },
+  {
+   "name": "capitalizacao_unica:C:NA:escala_contradiz_capital",
+   "source": {
+    "kind": "long",
+    "path": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\base_capunica_20261204\\formacao\\celulas_B.csv",
+    "key": [
+     "company_id",
+     "formation_date"
+    ],
+    "column_field": "coluna",
+    "where": {
+     "tabela": "painel_formacao.parquet",
+     "classe": "capitalizacao_unica:C:NA:escala_contradiz_capital"
+    }
+   },
+   "max_relative_change": 2.0,
+   "exceptions": []
+  },
+  {
+   "name": "marca:capitalizacao_unica",
+   "source": {
+    "kind": "keys",
+    "path": "C:\\motor_execucoes\\vivo_capunica\\marcas\\marcas_novas.csv",
+    "key": [
+     "company_id",
+     "formation_date"
+    ],
+    "columns": [
+     "capitalizacao_viva_corrigida"
+    ]
+   },
+   "max_relative_change": 1.0,
+   "exceptions": []
+  }
+ ],
+ "row_causes": [
+  {
+   "name": "linha_base_nova",
+   "direction": "nova",
+   "source": {
+    "path": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\base_capunica_20261204\\trava\\causas\\linhas_base_nova.csv"
+   }
+  },
+  {
+   "name": "linha_base_retirada",
+   "direction": "retirada",
+   "source": {
+    "path": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\base_capunica_20261204\\trava\\causas\\linhas_base_retirada.csv"
+   }
+  }
+ ],
+ "winsorization": {
+  "suffixes": {
+   "_winsor": "limites_winsorizacao.parquet",
+   "_winsor_w25": "limites_winsorizacao_w25.parquet"
+  },
+  "date_column": "signal_date",
+  "source_date_column": "formation_date",
+  "max_relative_change": 0.1,
+  "exceptions": [
+   {
+    "variable": "bm",
+    "signal_date": "2011-06-30",
+    "reason": "propagacao:capitalizacao_unica: limites de bm_winsor em 2011-06-30 (None -> 0.6463853898711508, None -> 1.3402020342587515); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_019836 2011-06-30 capitalizacao_unica:B:recuo_fre; BR_CVM_020516 2011-06-30 capitalizacao_unica:B:recuo_fre; BR_CVM_022136 2011-06-30 capitalizacao_unica:B:recuo_fre | propagacao:capitalizacao_unica: limites de bm_winsor_w25 em 2011-06-30 (None -> 0.648556952446012, None -> 1.3211343118013392); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_019836 2011-06-30 capitalizacao_unica:B:recuo_fre; BR_CVM_020516 2011-06-30 capitalizacao_unica:B:recuo_fre; BR_CVM_022136 2011-06-30 capitalizacao_unica:B:recuo_fre"
+   },
+   {
+    "variable": "bm",
+    "signal_date": "2011-09-30",
+    "reason": "propagacao:capitalizacao_unica: limites de bm_winsor em 2011-09-30 (None -> 0.8716939911139396, None -> 0.8716939911139396); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_020036 2011-09-30 capitalizacao_unica:B:recuo_fre | propagacao:capitalizacao_unica: limites de bm_winsor_w25 em 2011-09-30 (None -> 0.8716939911139396, None -> 0.8716939911139396); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_020036 2011-09-30 capitalizacao_unica:B:recuo_fre"
+   },
+   {
+    "variable": "bm",
+    "signal_date": "2012-03-31",
+    "reason": "propagacao:capitalizacao_unica: limites de bm_winsor em 2012-03-31 (0.0795179084868913 -> 0.05263018912263522, 2.3985527927990997 -> 2.373548241105735); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_004057 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_004820 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_008575 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_008672 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_011592 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_012319 2012-03-31 capitalizacao_unica:A:erro_provado; BR_CVM_017639 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_018350 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_019771 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_019879 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_019909 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_020370 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_020621 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_020931 2012-03-31 capitalizacao_unica:A:erro_provado; BR_CVM_021482 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_021946 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_022012 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_022454 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_022470 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_022500 2012-03-31 capitalizacao_unica:A:erro_provado; BR_CVM_022519 2012-03-31 capitalizacao_unica:B:recuo_fre | propagacao:capitalizacao_unica: limites de bm_winsor_w25 em 2012-03-31 (0.09191120710462904 -> 0.08811618491345045, 2.1404463077354094 -> 2.0688774917501553); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_004057 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_004820 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_008575 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_008672 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_011592 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_012319 2012-03-31 capitalizacao_unica:A:erro_provado; BR_CVM_017639 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_018350 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_019771 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_019879 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_019909 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_020370 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_020621 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_020931 2012-03-31 capitalizacao_unica:A:erro_provado; BR_CVM_021482 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_021946 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_022012 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_022454 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_022470 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_022500 2012-03-31 capitalizacao_unica:A:erro_provado; BR_CVM_022519 2012-03-31 capitalizacao_unica:B:recuo_fre"
+   },
+   {
+    "variable": "bm",
+    "signal_date": "2013-09-30",
+    "reason": "propagacao:capitalizacao_unica: limites de bm_winsor em 2013-09-30 (0.057708358452604545 -> 0.057708358452604545, 9.219583803330622 -> 7.595771152510981); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_012319 2013-09-30 capitalizacao_unica:A:erro_provado; BR_CVM_020478 2013-09-30 capitalizacao_unica:A:erro_provado; BR_CVM_020931 2013-09-30 capitalizacao_unica:A:erro_provado | propagacao:capitalizacao_unica: limites de bm_winsor_w25 em 2013-09-30 (0.11979465356171098 -> 0.11979465356171098, 5.565433768725804 -> 4.436544734947644); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_012319 2013-09-30 capitalizacao_unica:A:erro_provado; BR_CVM_020478 2013-09-30 capitalizacao_unica:A:erro_provado; BR_CVM_020931 2013-09-30 capitalizacao_unica:A:erro_provado"
+   },
+   {
+    "variable": "bm",
+    "signal_date": "2013-12-31",
+    "reason": "propagacao:capitalizacao_unica: limites de bm_winsor em 2013-12-31 (0.054901050776530735 -> 0.054901050776530735, 9.792588842850448 -> 7.673702954614527); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_012319 2013-12-31 capitalizacao_unica:A:erro_provado; BR_CVM_020346 2013-12-31 capitalizacao_unica:A:erro_provado; BR_CVM_020478 2013-12-31 capitalizacao_unica:A:erro_provado; BR_CVM_020931 2013-12-31 capitalizacao_unica:A:erro_provado"
+   },
+   {
+    "variable": "bm",
+    "signal_date": "2014-03-31",
+    "reason": "propagacao:capitalizacao_unica: limites de bm_winsor em 2014-03-31 (0.07423617713784175 -> 0.07423617713784175, 8.610800668768732 -> 7.004475765219425); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_012319 2014-03-31 capitalizacao_unica:A:erro_provado; BR_CVM_020478 2014-03-31 capitalizacao_unica:A:erro_provado; BR_CVM_020931 2014-03-31 capitalizacao_unica:A:erro_provado"
+   },
+   {
+    "variable": "bm",
+    "signal_date": "2014-09-30",
+    "reason": "propagacao:capitalizacao_unica: limites de bm_winsor em 2014-09-30 (0.07102945356244979 -> 0.07102945356244979, 6.7142048484167 -> 6.53596954769877); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_012319 2014-09-30 capitalizacao_unica:A:erro_provado; BR_CVM_020346 2014-09-30 capitalizacao_unica:A:erro_provado | propagacao:capitalizacao_unica: limites de bm_winsor_w25 em 2014-09-30 (0.10877805143541536 -> 0.10877805143541536, 5.057531019401114 -> 4.512294344439881); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_012319 2014-09-30 capitalizacao_unica:A:erro_provado; BR_CVM_020346 2014-09-30 capitalizacao_unica:A:erro_provado"
+   },
+   {
+    "variable": "bm",
+    "signal_date": "2015-06-30",
+    "reason": "propagacao:capitalizacao_unica: limites de bm_winsor em 2015-06-30 (0.06625935855277323 -> 0.06625935855277323, 9.989557958603402 -> 11.078828182610538); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_020478 2015-06-30 capitalizacao_unica:A:erro_provado; BR_CVM_020605 2015-06-30 capitalizacao_unica:A:erro_provado | propagacao:capitalizacao_unica: limites de bm_winsor_w25 em 2015-06-30 (0.11014193794090125 -> 0.11014193794090125, 5.801181771823677 -> 6.621264133587363); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_020478 2015-06-30 capitalizacao_unica:A:erro_provado; BR_CVM_020605 2015-06-30 capitalizacao_unica:A:erro_provado"
+   },
+   {
+    "variable": "bm",
+    "signal_date": "2016-03-31",
+    "reason": "propagacao:capitalizacao_unica: limites de bm_winsor em 2016-03-31 (0.08725235654181997 -> 0.08725235654181997, 14.448335085427656 -> 12.443966637648662); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_022500 2016-03-31 capitalizacao_unica:A:erro_provado | propagacao:capitalizacao_unica: limites de bm_winsor_w25 em 2016-03-31 (0.10767358218223794 -> 0.10767358218223794, 8.922271691540267 -> 8.544633852817094); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_022500 2016-03-31 capitalizacao_unica:A:erro_provado"
+   },
+   {
+    "variable": "bm",
+    "signal_date": "2016-09-30",
+    "reason": "propagacao:capitalizacao_unica: limites de bm_winsor em 2016-09-30 (0.06301993709818941 -> 0.06310417395799013, 5.984850462465949 -> 5.969934166742208); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_014320 2016-09-30 capitalizacao_unica:A:erro_provado; BR_CVM_020346 2016-09-30 capitalizacao_unica:A:erro_provado | propagacao:capitalizacao_unica: limites de bm_winsor_w25 em 2016-09-30 (0.07569925439921268 -> 0.07589454235908559, 4.509853015970748 -> 4.500530132463727); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_014320 2016-09-30 capitalizacao_unica:A:erro_provado; BR_CVM_020346 2016-09-30 capitalizacao_unica:A:erro_provado"
+   },
+   {
+    "variable": "bm",
+    "signal_date": "2017-06-30",
+    "reason": "propagacao:capitalizacao_unica: limites de bm_winsor em 2017-06-30 (0.08104497341553686 -> 0.08113181593792523, 4.397618996221846 -> 4.395741375061965); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_020931 2017-06-30 capitalizacao_unica:A:erro_provado; BR_CVM_021636 2017-06-30 capitalizacao_unica:A:erro_provado; BR_CVM_023485 2017-06-30 capitalizacao_unica:A:erro_provado | propagacao:capitalizacao_unica: limites de bm_winsor_w25 em 2017-06-30 (0.11341219807954181 -> 0.11358905525583587, 3.545522381651526 -> 3.5370351188548224); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_020931 2017-06-30 capitalizacao_unica:A:erro_provado; BR_CVM_021636 2017-06-30 capitalizacao_unica:A:erro_provado; BR_CVM_023485 2017-06-30 capitalizacao_unica:A:erro_provado"
+   },
+   {
+    "variable": "bm",
+    "signal_date": "2017-09-30",
+    "reason": "propagacao:capitalizacao_unica: limites de bm_winsor em 2017-09-30 (0.06856835158858283 -> 0.06874953630020629, 3.4789546687256196 -> 3.4772014777736318); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_023485 2017-09-30 capitalizacao_unica:A:erro_provado | propagacao:capitalizacao_unica: limites de bm_winsor_w25 em 2017-09-30 (0.098356947046362 -> 0.09862524332834274, 3.2340766053287617 -> 3.2298374654700357); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_023485 2017-09-30 capitalizacao_unica:A:erro_provado"
+   },
+   {
+    "variable": "bm",
+    "signal_date": "2018-03-31",
+    "reason": "propagacao:capitalizacao_unica: limites de bm_winsor em 2018-03-31 (0.04632368875415228 -> 0.0458404204410467, 3.5779307800092743 -> 3.5779307800092743); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_020346 2018-03-31 capitalizacao_unica:A:erro_provado; BR_CVM_020931 2018-03-31 capitalizacao_unica:A:erro_provado; BR_CVM_023485 2018-03-31 capitalizacao_unica:A:erro_provado"
+   },
+   {
+    "variable": "bm",
+    "signal_date": "2019-03-31",
+    "reason": "propagacao:capitalizacao_unica: limites de bm_winsor em 2019-03-31 (0.0691252542645539 -> 0.06916358498154722, 6.972052308859588 -> 3.9106055794799257); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_020702 2019-03-31 capitalizacao_unica:A:erro_provado; BR_CVM_024392 2019-03-31 capitalizacao_unica:A:erro_provado | propagacao:capitalizacao_unica: limites de bm_winsor_w25 em 2019-03-31 (0.11682371577430319 -> 0.11686126478512689, 3.030403264785631 -> 2.64662119145301); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_020702 2019-03-31 capitalizacao_unica:A:erro_provado; BR_CVM_024392 2019-03-31 capitalizacao_unica:A:erro_provado"
+   },
+   {
+    "variable": "ln_bm",
+    "signal_date": "2011-06-30",
+    "reason": "propagacao:capitalizacao_unica: limites de ln_bm_winsor em 2011-06-30 (None -> -0.43647413123559375, None -> 0.2895708815812418); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_019836 2011-06-30 capitalizacao_unica:B:recuo_fre; BR_CVM_020516 2011-06-30 capitalizacao_unica:B:recuo_fre; BR_CVM_022136 2011-06-30 capitalizacao_unica:B:recuo_fre | propagacao:capitalizacao_unica: limites de ln_bm_winsor_w25 em 2011-06-30 (None -> -0.433282951035428, None -> 0.2705361940421166); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_019836 2011-06-30 capitalizacao_unica:B:recuo_fre; BR_CVM_020516 2011-06-30 capitalizacao_unica:B:recuo_fre; BR_CVM_022136 2011-06-30 capitalizacao_unica:B:recuo_fre"
+   },
+   {
+    "variable": "ln_bm",
+    "signal_date": "2011-09-30",
+    "reason": "propagacao:capitalizacao_unica: limites de ln_bm_winsor em 2011-09-30 (None -> -0.1373168442842935, None -> -0.1373168442842935); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_020036 2011-09-30 capitalizacao_unica:B:recuo_fre | propagacao:capitalizacao_unica: limites de ln_bm_winsor_w25 em 2011-09-30 (None -> -0.1373168442842935, None -> -0.1373168442842935); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_020036 2011-09-30 capitalizacao_unica:B:recuo_fre"
+   },
+   {
+    "variable": "ln_bm",
+    "signal_date": "2012-03-31",
+    "reason": "propagacao:capitalizacao_unica: limites de ln_bm_winsor em 2012-03-31 (-2.5357640906072905 -> -2.946472413701077, 0.874498887701662 -> 0.8640196483661964); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_004057 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_004820 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_008575 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_008672 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_011592 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_012319 2012-03-31 capitalizacao_unica:A:erro_provado; BR_CVM_017639 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_018350 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_019771 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_019879 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_019909 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_020370 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_020621 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_020931 2012-03-31 capitalizacao_unica:A:erro_provado; BR_CVM_021482 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_021946 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_022012 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_022454 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_022470 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_022500 2012-03-31 capitalizacao_unica:A:erro_provado; BR_CVM_022519 2012-03-31 capitalizacao_unica:B:recuo_fre | propagacao:capitalizacao_unica: limites de ln_bm_winsor_w25 em 2012-03-31 (-2.386939578656538 -> -2.4290990522038904, 0.7603975901975589 -> 0.727006185676443); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_004057 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_004820 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_008575 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_008672 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_011592 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_012319 2012-03-31 capitalizacao_unica:A:erro_provado; BR_CVM_017639 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_018350 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_019771 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_019879 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_019909 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_020370 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_020621 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_020931 2012-03-31 capitalizacao_unica:A:erro_provado; BR_CVM_021482 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_021946 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_022012 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_022454 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_022470 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_022500 2012-03-31 capitalizacao_unica:A:erro_provado; BR_CVM_022519 2012-03-31 capitalizacao_unica:B:recuo_fre"
+   },
+   {
+    "variable": "ln_bm",
+    "signal_date": "2013-09-30",
+    "reason": "propagacao:capitalizacao_unica: limites de ln_bm_winsor em 2013-09-30 (-2.853518415951222 -> -2.853518415951222, 2.221284570711456 -> 2.018367961834939); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_012319 2013-09-30 capitalizacao_unica:A:erro_provado; BR_CVM_020478 2013-09-30 capitalizacao_unica:A:erro_provado; BR_CVM_020931 2013-09-30 capitalizacao_unica:A:erro_provado | propagacao:capitalizacao_unica: limites de ln_bm_winsor_w25 em 2013-09-30 (-2.1228152746656113 -> -2.1228152746656113, 1.6987042761490925 -> 1.4887151011401065); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_012319 2013-09-30 capitalizacao_unica:A:erro_provado; BR_CVM_020478 2013-09-30 capitalizacao_unica:A:erro_provado; BR_CVM_020931 2013-09-30 capitalizacao_unica:A:erro_provado"
+   },
+   {
+    "variable": "ln_bm",
+    "signal_date": "2013-12-31",
+    "reason": "propagacao:capitalizacao_unica: limites de ln_bm_winsor em 2013-12-31 (-2.9034696191892393 -> -2.9034696191892393, 2.267968100035304 -> 2.0342623605711556); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_012319 2013-12-31 capitalizacao_unica:A:erro_provado; BR_CVM_020346 2013-12-31 capitalizacao_unica:A:erro_provado; BR_CVM_020478 2013-12-31 capitalizacao_unica:A:erro_provado; BR_CVM_020931 2013-12-31 capitalizacao_unica:A:erro_provado"
+   },
+   {
+    "variable": "ln_bm",
+    "signal_date": "2014-03-31",
+    "reason": "propagacao:capitalizacao_unica: limites de ln_bm_winsor em 2014-03-31 (-2.6012007681370064 -> -2.6012007681370064, 2.0614139197642865 -> 1.925255181868198); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_012319 2014-03-31 capitalizacao_unica:A:erro_provado; BR_CVM_020478 2014-03-31 capitalizacao_unica:A:erro_provado; BR_CVM_020931 2014-03-31 capitalizacao_unica:A:erro_provado"
+   },
+   {
+    "variable": "ln_bm",
+    "signal_date": "2014-09-30",
+    "reason": "propagacao:capitalizacao_unica: limites de ln_bm_winsor em 2014-09-30 (-2.65100057039872 -> -2.65100057039872, 1.9024144739020248 -> 1.8742701104721653); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_012319 2014-09-30 capitalizacao_unica:A:erro_provado; BR_CVM_020346 2014-09-30 capitalizacao_unica:A:erro_provado | propagacao:capitalizacao_unica: limites de ln_bm_winsor_w25 em 2014-09-30 (-2.2231045586784988 -> -2.2231045586784988, 1.6183036855254382 -> 1.5068052094901259); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_012319 2014-09-30 capitalizacao_unica:A:erro_provado; BR_CVM_020346 2014-09-30 capitalizacao_unica:A:erro_provado"
+   },
+   {
+    "variable": "ln_bm",
+    "signal_date": "2015-06-30",
+    "reason": "propagacao:capitalizacao_unica: limites de ln_bm_winsor em 2015-06-30 (-2.727359537791349 -> -2.727359537791349, 2.21689707145664 -> 2.361426143682335); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_020478 2015-06-30 capitalizacao_unica:A:erro_provado; BR_CVM_020605 2015-06-30 capitalizacao_unica:A:erro_provado | propagacao:capitalizacao_unica: limites de ln_bm_winsor_w25 em 2015-06-30 (-2.206349692083613 -> -2.206349692083613, 1.7578647036600203 -> 1.8898759484414636); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_020478 2015-06-30 capitalizacao_unica:A:erro_provado; BR_CVM_020605 2015-06-30 capitalizacao_unica:A:erro_provado"
+   },
+   {
+    "variable": "ln_bm",
+    "signal_date": "2016-03-31",
+    "reason": "propagacao:capitalizacao_unica: limites de ln_bm_winsor em 2016-03-31 (-2.4395264301918407 -> -2.4395264301918407, 2.6692883233941114 -> 2.4989066738654704); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_022500 2016-03-31 capitalizacao_unica:A:erro_provado | propagacao:capitalizacao_unica: limites de ln_bm_winsor_w25 em 2016-03-31 (-2.228739411571912 -> -2.228739411571912, 2.187159763358056 -> 2.145269116459844); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_022500 2016-03-31 capitalizacao_unica:A:erro_provado"
+   },
+   {
+    "variable": "ln_bm",
+    "signal_date": "2016-09-30",
+    "reason": "propagacao:capitalizacao_unica: limites de ln_bm_winsor em 2016-09-30 (-2.7665309538817433 -> -2.765195868141252, 1.7813654387965894 -> 1.7788473896908927); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_014320 2016-09-30 capitalizacao_unica:A:erro_provado; BR_CVM_020346 2016-09-30 capitalizacao_unica:A:erro_provado | propagacao:capitalizacao_unica: limites de ln_bm_winsor_w25 em 2016-09-30 (-2.5821381502562617 -> -2.579501557660174, 1.5055615859267897 -> 1.5035268690957782); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_014320 2016-09-30 capitalizacao_unica:A:erro_provado; BR_CVM_020346 2016-09-30 capitalizacao_unica:A:erro_provado"
+   },
+   {
+    "variable": "ln_bm",
+    "signal_date": "2017-06-30",
+    "reason": "propagacao:capitalizacao_unica: limites de ln_bm_winsor em 2017-06-30 (-2.514177046164564 -> -2.5131079275422668, 1.4808357653856554 -> 1.4804081895346108); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_020931 2017-06-30 capitalizacao_unica:A:erro_provado; BR_CVM_021636 2017-06-30 capitalizacao_unica:A:erro_provado; BR_CVM_023485 2017-06-30 capitalizacao_unica:A:erro_provado | propagacao:capitalizacao_unica: limites de ln_bm_winsor_w25 em 2017-06-30 (-2.1771596094490953 -> -2.175582456847897, 1.264700802656025 -> 1.26234471358917); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_020931 2017-06-30 capitalizacao_unica:A:erro_provado; BR_CVM_021636 2017-06-30 capitalizacao_unica:A:erro_provado; BR_CVM_023485 2017-06-30 capitalizacao_unica:A:erro_provado"
+   },
+   {
+    "variable": "ln_bm",
+    "signal_date": "2017-09-30",
+    "reason": "propagacao:capitalizacao_unica: limites de ln_bm_winsor em 2017-09-30 (-2.688778094923348 -> -2.686105871885833, 1.2464152523602308 -> 1.245911711516437); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_023485 2017-09-30 capitalizacao_unica:A:erro_provado | propagacao:capitalizacao_unica: limites de ln_bm_winsor_w25 em 2017-09-30 (-2.3201492561301147 -> -2.3173261671195493, 1.1735279883514773 -> 1.1722372270599275); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_023485 2017-09-30 capitalizacao_unica:A:erro_provado"
+   },
+   {
+    "variable": "ln_bm",
+    "signal_date": "2018-03-31",
+    "reason": "propagacao:capitalizacao_unica: limites de ln_bm_winsor em 2018-03-31 (-3.0730655736242074 -> -3.084258660590395, 1.2736441677789396 -> 1.2736441677789396); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_020346 2018-03-31 capitalizacao_unica:A:erro_provado; BR_CVM_020931 2018-03-31 capitalizacao_unica:A:erro_provado; BR_CVM_023485 2018-03-31 capitalizacao_unica:A:erro_provado"
+   },
+   {
+    "variable": "ln_bm",
+    "signal_date": "2019-03-31",
+    "reason": "propagacao:capitalizacao_unica: limites de ln_bm_winsor em 2019-03-31 (-2.672193199084671 -> -2.671634204089834, 1.786699433271244 -> 1.3636191140732679); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_020702 2019-03-31 capitalizacao_unica:A:erro_provado; BR_CVM_024392 2019-03-31 capitalizacao_unica:A:erro_provado | propagacao:capitalizacao_unica: limites de ln_bm_winsor_w25 em 2019-03-31 (-2.1470965708214904 -> -2.1467767949417516, 1.107757100947502 -> 0.9732707688166042); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_020702 2019-03-31 capitalizacao_unica:A:erro_provado; BR_CVM_024392 2019-03-31 capitalizacao_unica:A:erro_provado"
+   },
+   {
+    "variable": "bm_pl_total",
+    "signal_date": "2011-06-30",
+    "reason": "propagacao:capitalizacao_unica: limites de bm_pl_total_winsor em 2011-06-30 (None -> 0.6782360815695649, None -> 1.688831453510826); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_019836 2011-06-30 capitalizacao_unica:B:recuo_fre; BR_CVM_020516 2011-06-30 capitalizacao_unica:B:recuo_fre; BR_CVM_022136 2011-06-30 capitalizacao_unica:B:recuo_fre | propagacao:capitalizacao_unica: limites de bm_pl_total_winsor_w25 em 2011-06-30 (None -> 0.6794326229699849, None -> 1.6590914018926357); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_019836 2011-06-30 capitalizacao_unica:B:recuo_fre; BR_CVM_020516 2011-06-30 capitalizacao_unica:B:recuo_fre; BR_CVM_022136 2011-06-30 capitalizacao_unica:B:recuo_fre"
+   },
+   {
+    "variable": "bm_pl_total",
+    "signal_date": "2011-09-30",
+    "reason": "propagacao:capitalizacao_unica: limites de bm_pl_total_winsor em 2011-09-30 (None -> 0.8816361804256858, None -> 0.8816361804256858); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_020036 2011-09-30 capitalizacao_unica:B:recuo_fre | propagacao:capitalizacao_unica: limites de bm_pl_total_winsor_w25 em 2011-09-30 (None -> 0.8816361804256858, None -> 0.8816361804256858); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_020036 2011-09-30 capitalizacao_unica:B:recuo_fre"
+   },
+   {
+    "variable": "bm_pl_total",
+    "signal_date": "2012-03-31",
+    "reason": "propagacao:capitalizacao_unica: limites de bm_pl_total_winsor em 2012-03-31 (0.08952109227672597 -> 0.0635599373492474, 2.684177513498283 -> 2.830676834683728); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_004057 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_004820 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_008575 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_008672 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_011592 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_012319 2012-03-31 capitalizacao_unica:A:erro_provado; BR_CVM_017639 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_018350 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_019771 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_019879 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_019909 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_020370 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_020621 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_020931 2012-03-31 capitalizacao_unica:A:erro_provado; BR_CVM_021482 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_021946 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_022012 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_022454 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_022470 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_022500 2012-03-31 capitalizacao_unica:A:erro_provado; BR_CVM_022519 2012-03-31 capitalizacao_unica:B:recuo_fre | propagacao:capitalizacao_unica: limites de bm_pl_total_winsor_w25 em 2012-03-31 (0.09254715379807628 -> 0.09154278823851268, 2.2806007383445026 -> 2.320907079646018); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_004057 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_004820 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_008575 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_008672 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_011592 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_012319 2012-03-31 capitalizacao_unica:A:erro_provado; BR_CVM_017639 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_018350 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_019771 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_019879 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_019909 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_020370 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_020621 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_020931 2012-03-31 capitalizacao_unica:A:erro_provado; BR_CVM_021482 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_021946 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_022012 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_022454 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_022470 2012-03-31 capitalizacao_unica:B:recuo_fre; BR_CVM_022500 2012-03-31 capitalizacao_unica:A:erro_provado; BR_CVM_022519 2012-03-31 capitalizacao_unica:B:recuo_fre"
+   },
+   {
+    "variable": "bm_pl_total",
+    "signal_date": "2013-09-30",
+    "reason": "propagacao:capitalizacao_unica: limites de bm_pl_total_winsor em 2013-09-30 (0.05795088559152853 -> 0.05795088559152853, 9.219583803330622 -> 7.611830897161161); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_012319 2013-09-30 capitalizacao_unica:A:erro_provado; BR_CVM_020478 2013-09-30 capitalizacao_unica:A:erro_provado; BR_CVM_020931 2013-09-30 capitalizacao_unica:A:erro_provado | propagacao:capitalizacao_unica: limites de bm_pl_total_winsor_w25 em 2013-09-30 (0.12326939480278393 -> 0.12326939480278393, 5.608513377468834 -> 4.436544734947644); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_012319 2013-09-30 capitalizacao_unica:A:erro_provado; BR_CVM_020478 2013-09-30 capitalizacao_unica:A:erro_provado; BR_CVM_020931 2013-09-30 capitalizacao_unica:A:erro_provado"
+   },
+   {
+    "variable": "bm_pl_total",
+    "signal_date": "2013-12-31",
+    "reason": "propagacao:capitalizacao_unica: limites de bm_pl_total_winsor em 2013-12-31 (0.05518015072431703 -> 0.05518015072431703, 9.79972013976013 -> 7.690309846026161); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_012319 2013-12-31 capitalizacao_unica:A:erro_provado; BR_CVM_020346 2013-12-31 capitalizacao_unica:A:erro_provado; BR_CVM_020478 2013-12-31 capitalizacao_unica:A:erro_provado; BR_CVM_020931 2013-12-31 capitalizacao_unica:A:erro_provado"
+   },
+   {
+    "variable": "bm_pl_total",
+    "signal_date": "2014-03-31",
+    "reason": "propagacao:capitalizacao_unica: limites de bm_pl_total_winsor em 2014-03-31 (0.07568412797182314 -> 0.07568412797182314, 8.63334147138996 -> 7.0180534680159825); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_012319 2014-03-31 capitalizacao_unica:A:erro_provado; BR_CVM_020478 2014-03-31 capitalizacao_unica:A:erro_provado; BR_CVM_020931 2014-03-31 capitalizacao_unica:A:erro_provado"
+   },
+   {
+    "variable": "bm_pl_total",
+    "signal_date": "2014-09-30",
+    "reason": "propagacao:capitalizacao_unica: limites de bm_pl_total_winsor em 2014-09-30 (0.07532652312880257 -> 0.07532652312880257, 6.727601334903187 -> 6.565336683084327); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_012319 2014-09-30 capitalizacao_unica:A:erro_provado; BR_CVM_020346 2014-09-30 capitalizacao_unica:A:erro_provado | propagacao:capitalizacao_unica: limites de bm_pl_total_winsor_w25 em 2014-09-30 (0.12552526498799332 -> 0.12552526498799332, 5.526593548213459 -> 5.298249175545025); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_012319 2014-09-30 capitalizacao_unica:A:erro_provado; BR_CVM_020346 2014-09-30 capitalizacao_unica:A:erro_provado"
+   },
+   {
+    "variable": "bm_pl_total",
+    "signal_date": "2016-09-30",
+    "reason": "propagacao:capitalizacao_unica: limites de bm_pl_total_winsor em 2016-09-30 (0.06612924034636498 -> 0.06620812402283434, 8.739423924408781 -> 8.733455298892313); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_014320 2016-09-30 capitalizacao_unica:A:erro_provado; BR_CVM_020346 2016-09-30 capitalizacao_unica:A:erro_provado | propagacao:capitalizacao_unica: limites de bm_pl_total_winsor_w25 em 2016-09-30 (0.09287362458116005 -> 0.09294365492257464, 4.912686810436589 -> 4.900870722414183); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_014320 2016-09-30 capitalizacao_unica:A:erro_provado; BR_CVM_020346 2016-09-30 capitalizacao_unica:A:erro_provado"
+   },
+   {
+    "variable": "bm_pl_total",
+    "signal_date": "2017-06-30",
+    "reason": "propagacao:capitalizacao_unica: limites de bm_pl_total_winsor em 2017-06-30 (0.0870011000339692 -> 0.08720984003591378, 4.947142339540487 -> 4.939966743823538); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_020931 2017-06-30 capitalizacao_unica:A:erro_provado; BR_CVM_021636 2017-06-30 capitalizacao_unica:A:erro_provado; BR_CVM_023485 2017-06-30 capitalizacao_unica:A:erro_provado | propagacao:capitalizacao_unica: limites de bm_pl_total_winsor_w25 em 2017-06-30 (0.11375243257072382 -> 0.11394189102446908, 3.991036926511586 -> 3.974383389379008); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_020931 2017-06-30 capitalizacao_unica:A:erro_provado; BR_CVM_021636 2017-06-30 capitalizacao_unica:A:erro_provado; BR_CVM_023485 2017-06-30 capitalizacao_unica:A:erro_provado"
+   },
+   {
+    "variable": "bm_pl_total",
+    "signal_date": "2017-09-30",
+    "reason": "propagacao:capitalizacao_unica: limites de bm_pl_total_winsor em 2017-09-30 (0.06864381385768716 -> 0.06882644976679339, 3.6433827945943276 -> 3.6418624501402737); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_023485 2017-09-30 capitalizacao_unica:A:erro_provado | propagacao:capitalizacao_unica: limites de bm_pl_total_winsor_w25 em 2017-09-30 (0.10098404015665649 -> 0.10099906274585801, 3.37471328301443 -> 3.374090257738622); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_023485 2017-09-30 capitalizacao_unica:A:erro_provado"
+   },
+   {
+    "variable": "bm_pl_total",
+    "signal_date": "2018-03-31",
+    "reason": "propagacao:capitalizacao_unica: limites de bm_pl_total_winsor em 2018-03-31 (0.04632368875415228 -> 0.0458404204410467, 3.962207993609503 -> 3.962207993609503); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_020346 2018-03-31 capitalizacao_unica:A:erro_provado; BR_CVM_020931 2018-03-31 capitalizacao_unica:A:erro_provado; BR_CVM_023485 2018-03-31 capitalizacao_unica:A:erro_provado"
+   },
+   {
+    "variable": "bm_pl_total",
+    "signal_date": "2019-03-31",
+    "reason": "propagacao:capitalizacao_unica: limites de bm_pl_total_winsor em 2019-03-31 (0.06368313768936243 -> 0.06377945687632089, 7.5235555839262 -> 4.643773360201946); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_020702 2019-03-31 capitalizacao_unica:A:erro_provado; BR_CVM_024392 2019-03-31 capitalizacao_unica:A:erro_provado | propagacao:capitalizacao_unica: limites de bm_pl_total_winsor_w25 em 2019-03-31 (0.11687239120488647 -> 0.116922109073356, 4.210760442400964 -> 3.9324608735103); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_020702 2019-03-31 capitalizacao_unica:A:erro_provado; BR_CVM_024392 2019-03-31 capitalizacao_unica:A:erro_provado"
+   },
+   {
+    "variable": "bm",
+    "signal_date": "2019-09-30",
+    "reason": "propagacao:capitalizacao_unica: limites de bm_winsor_w25 em 2019-09-30 (0.100719649367409 -> 0.09901447546653491, 3.010341561794327 -> 3.010341561794327); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_014320 2019-09-30 capitalizacao_unica:A:erro_provado; BR_CVM_024392 2019-09-30 capitalizacao_unica:A:erro_provado"
+   },
+   {
+    "variable": "ln_bm",
+    "signal_date": "2019-09-30",
+    "reason": "propagacao:capitalizacao_unica: limites de ln_bm_winsor_w25 em 2019-09-30 (-2.295454498631188 -> -2.312504882946068, 1.099426540008353 -> 1.099426540008353); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_014320 2019-09-30 capitalizacao_unica:A:erro_provado; BR_CVM_024392 2019-09-30 capitalizacao_unica:A:erro_provado"
+   },
+   {
+    "variable": "bm_pl_total",
+    "signal_date": "2015-06-30",
+    "reason": "propagacao:capitalizacao_unica: limites de bm_pl_total_winsor_w25 em 2015-06-30 (0.12449817169124072 -> 0.12449817169124072, 6.669944506001837 -> 8.485041831851843); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_020478 2015-06-30 capitalizacao_unica:A:erro_provado; BR_CVM_020605 2015-06-30 capitalizacao_unica:A:erro_provado"
+   },
+   {
+    "variable": "bm_pl_total",
+    "signal_date": "2016-03-31",
+    "reason": "propagacao:capitalizacao_unica: limites de bm_pl_total_winsor_w25 em 2016-03-31 (0.10807639210867358 -> 0.10807639210867358, 13.645309051345588 -> 11.15957002087984); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_022500 2016-03-31 capitalizacao_unica:A:erro_provado"
+   },
+   {
+    "variable": "bm_pl_total",
+    "signal_date": "2019-09-30",
+    "reason": "propagacao:capitalizacao_unica: limites de bm_pl_total_winsor_w25 em 2019-09-30 (0.100719649367409 -> 0.09947233753276155, 3.7238331214372495 -> 3.7238331214372495); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa direta: BR_CVM_014320 2019-09-30 capitalizacao_unica:A:erro_provado; BR_CVM_024392 2019-09-30 capitalizacao_unica:A:erro_provado"
+   }
+  ]
+ },
+ "history": {
+  "group": "company_id",
+  "columns": {
+   "company_rows_main": {
+    "count": "rows"
+   },
+   "company_rows_common": {
+    "count": "rows",
+    "where": "complete_ampliado"
+   },
+   "prior_eligible_formations": {
+    "count": "prior_dates",
+    "table": "estado_empresa_data.parquet",
+    "date": "formation_date",
+    "where": "formation_eligible",
+    "predecessors": [
+     {
+      "company_id": "BR_CVM_023264",
+      "predecessor": "BR_CVM_018112"
+     },
+     {
+      "company_id": "BR_CVM_023574",
+      "predecessor": "BR_CVM_022438"
+     },
+     {
+      "company_id": "BR_CVM_018970",
+      "predecessor": "BR_CVM_018350"
+     },
+     {
+      "company_id": "BR_CVM_017450",
+      "predecessor": "BR_CVM_023450"
+     },
+     {
+      "company_id": "BR_CVM_024929",
+      "predecessor": "BR_CVM_017639"
+     },
+     {
+      "company_id": "BR_CVM_025640",
+      "predecessor": "BR_CVM_018970"
+     },
+     {
+      "company_id": "BR_CVM_026441",
+      "predecessor": "BR_CVM_023426"
+     },
+     {
+      "company_id": "BR_CVM_026620",
+      "predecessor": "BR_CVM_002577"
+     },
+     {
+      "company_id": "BR_CVM_024252",
+      "predecessor": "BR_CVM_023140"
+     },
+     {
+      "company_id": "BR_CVM_027693",
+      "predecessor": "BR_CVM_026085"
+     }
+    ]
+   }
+  }
+ },
+ "dictionary": {
+  "file": "dicionario.parquet",
+  "altered": [],
+  "added": [],
+  "removed": []
+ },
+ "scenarios": {
+  "file": "sensibilidade.parquet",
+  "key": "scenario",
+  "tolerance": {
+   "observations": 15,
+   "companies": 2
+  },
+  "exceptions": {},
+  "added": [],
+  "removed": []
+ }
+}

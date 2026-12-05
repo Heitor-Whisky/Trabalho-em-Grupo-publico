@@ -132,3 +132,141 @@ def test_revision_outside_selected_window_is_not_a_revision_of_accepted_operands
 def test_missing_ttm_unit_is_obtained_from_selected_normalized_quarters():
     rows,c=fixture();rows[-3]['unit']=None
     out,_=apply_contract(pl.DataFrame(rows),c);assert last(out)['unit']=='BRL' and last(out)['value']==60
+
+
+def _break_fixture(accumulated=None, quarter='flow_quarter', date='2023-06-30'):
+    rows,c=fixture();c['accepted_quarters']['mode']='accepted_series_complete'
+    c['accepted_quarters']['presentation_break_guard']={'version':'quebras-test','breaks':[
+        {'quarter':quarter,'company_id':'C','consolidated':True,'reference_date':date}]}
+    rows[-3]['reasons']=['valid_ttm_routes_disagree']
+    if accumulated is not None:
+        rows[-3]['calculation_json']=json.dumps({'period_end':'2023-09-30','accumulated_route':accumulated,'quarter_sum_route':{'value':'60','reasons':[]}})
+    return rows,c
+
+
+def test_a_presentation_break_gives_way_to_the_accumulated_route_with_a_mark():
+    # step 5a (29/11/2026): the sum would add quarters of two presentations; the engine's annual + YTD - prior YTD takes its place, marked
+    rows,c=_break_fixture({'value':'75','reasons':[],'origins':['a','b','c'],'formula':'prior_annual_plus_current_ytd_minus_prior_ytd'})
+    out,_=apply_contract(pl.DataFrame(rows),c);r=last(out)
+    assert r['value']==75 and r['formula']=='accumulated_route_across_presentation_break' and r['hypothesis_dependent']
+    assert 'accepted_quarters_presentation_break' in r['calculation_warnings']
+    assert json.loads(r['calculation_json'])['accepted_quarters_candidate']['decision']=='presentation_break_accumulated_route'
+    assert last(out,'margin')['value']==.75
+
+
+@pytest.mark.parametrize('accumulated',[None,{'value':None,'reasons':['missing_or_restricted_component']},{'value':'75','reasons':['accounting_basis_context_insufficient']}])
+def test_a_presentation_break_without_a_clean_accumulated_route_leaves_the_ttm_empty_with_its_cause(accumulated):
+    rows,c=_break_fixture(accumulated if accumulated is not None else None)
+    out,_=apply_contract(pl.DataFrame(rows),c);r=last(out)
+    assert r['value'] is None and 'accepted_quarters_presentation_break' in r['reasons']
+    assert last(out,'margin')['value'] is None
+
+
+def test_a_presentation_break_outside_the_window_or_on_another_scope_changes_nothing():
+    for date in ['2022-09-30']:
+        rows,c=_break_fixture(date=date)
+        out,_=apply_contract(pl.DataFrame(rows),c);assert last(out)['value']==60
+    rows,c=_break_fixture();c['accepted_quarters']['presentation_break_guard']['breaks'][0]['consolidated']=False
+    out,_=apply_contract(pl.DataFrame(rows),c);assert last(out)['value']==60
+
+
+def test_a_presentation_break_on_an_undeclared_flow_is_refused():
+    rows,c=_break_fixture(quarter='other_quarter')
+    with pytest.raises(ValueError,match='presentation_break_guard'):
+        apply_contract(pl.DataFrame(rows),c)
+
+
+def test_the_reintegration_finds_the_accumulated_route_under_the_integration_wrapper():
+    # review of 30/11/2026: the integration contract runs first, in its own mode, and wraps the cell's calculation; the reintegration must still read the route
+    rows,c=_break_fixture({'value':'75','reasons':[],'origins':['a'],'formula':'prior_annual_plus_current_ytd_minus_prior_ytd'})
+    first=deepcopy(c);first['accepted_quarters']['mode']='accepted_observation_quarters'
+    out,_=apply_contract(pl.DataFrame(rows),first)
+    assert last(out)['value'] is None and 'accepted_quarters_presentation_break' in last(out)['reasons']
+    again,_=apply_contract(out,c);r=last(again)
+    assert r['value']==75 and r['formula']=='accumulated_route_across_presentation_break'
+    assert r['result_available_from']=='2023-11-01' and r['result_known_at_observation_cutoff']
+
+
+def _trail_shape(value, end='2023-09-30'):
+    # the shape of the vivo_bloco7_1 trail (simulation of 30/11/2026): the TTM selection sits under original_route.inputs[0]
+    selection={'period_start':'2022-10-01','period_end':end,'reported_route':{'value':None,'reasons':['x']},
+               'quarter_sum_route':{'value':'60','reasons':[]},
+               'accumulated_route':{'value':value,'reasons':[],'origins':['a'],'formula':'prior_annual_plus_current_ytd_minus_prior_ytd',
+                                    'calculation':{'inputs':[{'period_end':'2022-12-31','accumulated_route':{'value':'999','reasons':[]}}]}}}
+    return {'method':'accepted_quarters_route_selection','original_route':{'method':'scope_selection','inputs':[selection]}}
+
+
+def test_the_accumulated_route_is_found_where_the_trail_keeps_it_and_not_in_an_operand():
+    rows,c=_break_fixture();rows[-3]['calculation_json']=json.dumps(_trail_shape('75'))
+    out,_=apply_contract(pl.DataFrame(rows),c);assert last(out)['value']==75
+
+
+def test_a_negative_accumulated_revenue_is_not_taken():
+    rows,c=_break_fixture();rows[-3]['calculation_json']=json.dumps(_trail_shape('-10.9'))
+    out,_=apply_contract(pl.DataFrame(rows),c);r=last(out)
+    assert r['value'] is None and 'accepted_quarters_presentation_break_negative_accumulated_route' in r['reasons']
+
+
+@pytest.mark.parametrize('action, value, cause',[('keep_sum',60,'accepted_quarters_presentation_break_sum_proven_by_documents'),
+                                                 ('empty',None,'accepted_quarters_presentation_break_route_contradicted_by_documents')])
+def test_a_ttm_a_person_decided_from_the_documents_follows_that_decision(action, value, cause):
+    rows,c=_break_fixture();rows[-3]['calculation_json']=json.dumps(_trail_shape('75'))
+    c['accepted_quarters']['presentation_break_guard']['overrides']=[{'company_id':'C','consolidated':True,'reference_date':'2023-09-30','action':action,'proof':'p'}]
+    out,_=apply_contract(pl.DataFrame(rows),c);r=last(out)
+    assert r['value']==value
+    assert cause in (r.get('calculation_warnings') or []) + (r['reasons'] or [])
+
+
+def test_an_override_without_its_proof_is_refused():
+    rows,c=_break_fixture()
+    c['accepted_quarters']['presentation_break_guard']['overrides']=[{'company_id':'C','consolidated':True,'reference_date':'2023-09-30','action':'keep_sum'}]
+    with pytest.raises(ValueError,match='overrides'):
+        apply_contract(pl.DataFrame(rows),c)
+
+
+def _proven(**change):
+    return {'company_id':'C','consolidated':True,'reference_date':'2023-09-30','action':'proven_value','proof':'p','value':'71.5',
+            'documents':['d9'],'accounts':['3.01'],'known_at':'2023-10-20'} | change
+
+
+def test_a_value_a_person_proved_from_the_documents_replaces_both_routes():
+    rows,c=_break_fixture();rows[-3]['calculation_json']=json.dumps(_trail_shape('75'))
+    c['accepted_quarters']['presentation_break_guard']['overrides']=[_proven()]
+    out,_=apply_contract(pl.DataFrame(rows),c);r=last(out)
+    assert r['value']==71.5 and r['formula']=='documented_value_across_presentation_break' and not r['hypothesis_dependent']
+    assert list(r['component_documents'])==['d9'] and r['result_available_from']=='2023-11-01'
+    assert {'accepted_quarters_presentation_break','accepted_quarters_presentation_break_value_proven_by_documents'} <= set(r['calculation_warnings'])
+    assert json.loads(r['calculation_json'])['accepted_quarters_candidate']['decision']=='presentation_break_proven_value'
+
+
+def test_a_value_proved_by_a_document_filed_after_the_cutoff_is_not_taken():
+    rows,c=_break_fixture();rows[-3]['calculation_json']=json.dumps(_trail_shape('75'))
+    c['accepted_quarters']['presentation_break_guard']['overrides']=[_proven(known_at='2023-11-02')]
+    out,_=apply_contract(pl.DataFrame(rows),c);r=last(out)
+    assert r['value'] is None and 'accepted_quarters_presentation_break_proof_filed_after_cutoff' in r['reasons']
+
+
+@pytest.mark.parametrize('change',[{'value':'x'},{'documents':[]},{'accounts':[]},{'known_at':None}])
+def test_a_proven_value_without_its_value_documents_or_date_is_refused(change):
+    rows,c=_break_fixture()
+    c['accepted_quarters']['presentation_break_guard']['overrides']=[_proven(**change)]
+    with pytest.raises(ValueError,match='overrides'):
+        apply_contract(pl.DataFrame(rows),c)
+
+
+def test_a_cell_a_person_read_is_decided_even_where_the_rule_sees_no_break():
+    # Hapvida 31/03/2024 and 30/06/2024 (30/11/2026): the change of presentation in 1T24 is not seen by comparing a quarter alone
+    rows,c=_break_fixture(date='2022-09-30');rows[-3]['calculation_json']=json.dumps(_trail_shape('75'))
+    c['accepted_quarters']['presentation_break_guard']['overrides']=[_proven()]
+    out,_=apply_contract(pl.DataFrame(rows),c);r=last(out)
+    assert r['value']==71.5 and r['formula']=='documented_value_across_presentation_break'
+
+
+def test_an_override_without_a_break_touches_only_the_revenue_quarters():
+    rows,c=_break_fixture(date='2022-09-30');rows[-3]['calculation_json']=json.dumps(_trail_shape('75'))
+    g=c['accepted_quarters']['presentation_break_guard'];g['overrides']=[_proven()];g['quarters']=['other_quarter']
+    with pytest.raises(ValueError,match='quarters'):
+        apply_contract(pl.DataFrame(rows),c)
+    g['quarters']=[]
+    g['breaks']=[]
+    out,_=apply_contract(pl.DataFrame(rows),c);assert last(out)['value']==60

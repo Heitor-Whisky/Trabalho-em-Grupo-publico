@@ -1,0 +1,13 @@
+arquivo,linhas,uso,derived_regeneration,reintegrate_panel,panel_release,formation_panel,estimation_preparation,research_run,estimation.run
+marketdata/services/formation_panel.py,"53, 99, 107, 111, 958, 1118",le: MARKET pede a coluna na linha 99 e falha sem ela; vira v10d_ticker,fora,fora,fora,dentro,fora,fora,fora
+marketdata/services/panel_release.py,"379, 408-411, 470",le: carrega e compara todas as colunas anteriores; o Excel (aba Painel) pede o campo ticker,fora,fora,dentro,fora,fora,fora,fora
+marketdata/live/symbols.py,29,le: rotulos do painel entram na lista de simbolos; chamado por data/research/simbolos_bloco8_20261126/montar.py:90-91,fora,fora,fora,fora,fora,fora,fora
+ui/app_pages/11_explorar.py,13,mostra: ticker esta em PREFERRED e o painel e um dos dados da tela,fora,fora,fora,fora,fora,fora,fora
+data/audits/instrumento_20261031/gerar_tickers_b3.py,29-30,"le: rotulos do painel, script da v17",fora,fora,fora,fora,fora,fora,fora
+marketdata/fundamentals/columns.py,14,nao le valores: classifica o nome como chave,fora,fora,fora,fora,fora,fora,fora
+marketdata/fundamentals/reader.py,149,nao le valores: recusa a coluna (mensagem cita instruments.ticker_at),fora,fora,fora,fora,fora,fora,fora
+marketdata/fundamentals/instruments.py,"3, 74-77","nao le o painel: usa pregoes, candidatos, janelas e a tabela de companhias",fora,fora,fora,fora,fora,fora,fora
+marketdata/services/estimation_preparation.py,"151, 289","nao le o painel contabil como entrada principal: recebe o painel da formacao, com ticker da formacao; base_principal tem v10d_ticker",fora,fora,fora,fora,dentro,fora,fora
+tests/test_live_symbols.py,37-38,teste: exige o rotulo ROTU3 vindo do painel,fora,fora,fora,fora,fora,fora,fora
+tests/test_formation_panel.py,"9, 181",teste: painel com ticker e v10d_ticker,fora,fora,fora,fora,fora,fora,fora
+tests/test_fundamentals.py,"28, 241-245",teste: painel com ticker e recusa da coluna,fora,fora,fora,fora,fora,fora,fora

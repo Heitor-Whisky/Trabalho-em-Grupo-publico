@@ -1,0 +1,28 @@
+"""Frente 7d: lista as versoes do FRE que faltam e grava os dois casos. So leitura. Rodar depois de medir.py."""
+import csv, io, sys, zipfile
+from pathlib import Path
+import pandas as pd
+RAIZ = Path(sys.argv[1]); S = Path(__file__).resolve().parent
+m = pd.read_csv(S/'cobertura_2010_2011.csv', encoding='utf-8-sig', parse_dates=['d', 'a'])
+idx = []
+for ano in (2010, 2011, 2012):
+    z = zipfile.ZipFile(RAIZ/f'data/audits/capital_2011_2019_20261129/fontes/fre_cia_aberta_{ano}.zip')
+    with z.open(f'fre_cia_aberta_{ano}.csv') as h:
+        idx += [dict(company_id='BR_CVM_'+r['CD_CVM'].zfill(6), entrega=r['DT_RECEB'], doc=int(r['ID_DOC']), versao=int(r['VERSAO']), link=r['LINK_DOC']) for r in csv.DictReader(io.TextIOWrapper(h, 'latin1'), delimiter=';')]
+idx = pd.DataFrame(idx); idx['entrega'] = pd.to_datetime(idx.entrega)
+out = []
+for x in m[(m.finalidade == 'mensal') & m.causa.str.startswith('sem_quantidade_FRE')].itertuples():
+    f = idx[(idx.company_id == x.company_id) & (idx.entrega <= x.a)].sort_values(['entrega', 'doc'])
+    out.append(dict(company_id=x.company_id, mes=x.mes, causa=x.causa, **f.iloc[-1][['doc', 'versao', 'entrega', 'link']].to_dict()))
+o = pd.DataFrame(out); o.to_csv(S/'fre_a_baixar_se_aprovado.csv', index=False, encoding='utf-8-sig')
+print('linhas', len(o), 'documentos', o.doc.nunique(), 'companhias', o.company_id.nunique()); print(o.groupby('mes').doc.nunique())
+obs = pd.read_parquet(RAIZ/'data/live/bases/viva_20261125_auditoria/observacoes_auditadas.parquet', columns=['company_id', 'reference_date', 'signal_date', 'ticker', 'market_value', 'market_value_reference', 'bm'])
+c = obs[obs.company_id.isin(['BR_CVM_015369', 'BR_CVM_018350']) & (pd.to_datetime(obs.signal_date) < '2017-01-01')]
+c.to_csv(S/'casos_formacao.csv', index=False, encoding='utf-8-sig')
+P = pd.concat([pd.read_parquet(RAIZ/f'data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_{y}.parquet', columns=['date', 'ticker', 'isin', 'close_raw', 'quote_factor', 'close_per_unit', 'quantity', 'volume', 'source_file']) for y in range(2010, 2017)])
+v = P[P.ticker == 'VSPT3']; v.to_csv(S/'fca_pregoes.csv', index=False, encoding='utf-8-sig')
+g = P[P.ticker.isin(['GETI3', 'GETI4'])].groupby('ticker').agg(inicio=('date', 'min'), fim=('date', 'max'), pregoes=('date', 'size'), isins=('isin', 'nunique')); g.to_csv(S/'aes_tiete_pregoes.csv', encoding='utf-8-sig'); print(g)
+for q, cap, qt in [('FRE 2108 (2010)', 1722965684.34, 210197643696260), ('aumento de 11/10/2016', 4558858541.93-1722965684.34, 367645500591737-210197643696260)]:
+    print(q, 'R$ por acao', cap/qt, 'R$ por milhao de acoes', cap/qt*1e6)
+f = P[P.quote_factor.ne(1)].groupby('ticker').agg(n=('date', 'size'), fatores=('quote_factor', 'unique')); T = P[P.ticker.isin(f.index)].groupby('ticker').quote_factor.nunique()
+print('tickers 2010-2016 com mais de um fator', int((T > 1).sum()))

@@ -1,0 +1,38 @@
+"""Revisao: testa as bases do diagnostico do FRE. So leitura. Uso: python -I -X utf8 conferir_fre.py <raiz>"""
+import csv, io, sys, zipfile
+from pathlib import Path
+import polars as pl
+R = Path(sys.argv[1]); F = R.parent/'Trabalho Fama 3 Fatores'; V2 = F/'ff3_v2/dados'; C = F/'ff3_v2_23/variantes/contemporanea/dados'
+pl.Config.set_tbl_rows(80); pl.Config.set_tbl_cols(20); pl.Config.set_tbl_width_chars(240); pl.Config.set_fmt_str_lengths(50)
+n = lambda c: pl.col(c).cast(pl.Float64, strict=False)
+d = pl.read_parquet(V2/'fre_distribuicao.parquet'); K = ['company_id', 'ano_fre']
+g = d.group_by(K).agg(pl.len().alias('n'), (n('Quantidade_Total_Acoes_Circulacao')/(n('Percentual_Total_Acoes_Circulacao')/100)).n_unique().alias('v'), pl.col('ID_Documento').n_unique().alias('docs'))
+print('distribuicao: chaves', g.height, '| com >1 linha', g.filter(pl.col('n') > 1).height, '| com >1 total implicito', g.filter(pl.col('v') > 1).height, '| com >1 documento', g.filter(pl.col('docs') > 1).height)
+ru = pl.read_parquet(C/'acoes_docs_descartados.parquet').with_columns(pl.col('dif_log_distribuicao').alias('dl'))
+print(ru.columns)
+j = ru.join(d.with_columns((n('Quantidade_Total_Acoes_Circulacao')/(n('Percentual_Total_Acoes_Circulacao')/100)).alias('ti2')).select(*K, pl.col('ID_Documento').alias('doc_dist'), 'ti2'), on=K, how='left')
+print('descartes', ru.height, '| NaN', ru['dl'].is_nan().sum(), '| inf', ru['dl'].is_infinite().sum(), '| finitos', ru['dl'].is_finite().sum(), '| nulos', ru['dl'].null_count(), '| por motivo', ru['motivo'].value_counts().rows() if 'motivo' in ru.columns else '')
+print('linhas no join', j.height, '| doc da distribuicao == doc descartado', j.filter(pl.col('doc_dist').cast(pl.String) == pl.col('ID_Documento').cast(pl.String)).height)
+docs = pl.read_csv(R/'data/audits/valor_mercado_ticker_7d_20261129/diagnostico_fre_com_tabela/documentos.csv')
+dd = j.filter(pl.col('ID_Documento').cast(pl.Int64).is_in(docs['doc'].to_list()))
+print('dos 23 documentos, descartados:', dd.height, '| distribuicao do proprio doc', (dd['doc_dist'].cast(pl.String) == dd['ID_Documento'].cast(pl.String)).sum(), '| total implicito igual (NaN e inf iguais)', dd['total_implicito'].eq_missing(dd['ti2']).sum())
+# zeros no numerador entre os infinitos
+i = ru.filter(pl.col('dl').is_infinite()); print('infinitos com 17.1 = 0:', i.filter(n('Quantidade_Total_Acoes') == 0).height, '| com total implicito infinito:', i.filter(pl.col('total_implicito').is_infinite()).height)
+na = ru.filter(pl.col('dl').is_nan()); print('NaN: total implicito NaN', na['total_implicito'].is_nan().sum(), '| 17.1 = 0:', na.filter(n('Quantidade_Total_Acoes') == 0).height)
+# 022454
+f = pl.read_parquet(V2/'fre_capital.parquet').filter(pl.col('company_id') == 'BR_CVM_022454', pl.col('ano_fre') == 2012)
+print(f.select('ID_Documento', 'Versao', 'Data_Referencia', 'data_entrega', 'ano_fre', 'Tipo_Capital', 'Data_Autorizacao_Aprovacao', 'Quantidade_Total_Acoes'))
+x = d.filter(pl.col('company_id') == 'BR_CVM_022454', pl.col('ano_fre') == 2012).select('ID_Documento', n('Quantidade_Total_Acoes_Circulacao').alias('q'), n('Percentual_Total_Acoes_Circulacao').alias('p')); print(x)
+f0 = pl.read_parquet(V2/'fre_capital.parquet').filter(pl.col('Tipo_Capital').is_in(['Capital Integralizado', 'Capital Emitido', 'Capital Subscrito']), pl.col('data_entrega').is_not_null())
+m = f0.group_by(K).agg(pl.col('ID_Documento').n_unique().alias('docs')); print('companhia-ano com mais de um FRE com quantidade: ', m.filter(pl.col('docs') > 1).height, 'de', m.height, m.filter(pl.col('docs') > 1).rows()[:12])
+# quadros consultados a parte pelo agente
+for doc in ('4789', '5396', '18076', '7037', '10514', '6579', '17006', '7219', '18300', '21148'):
+    for y in (2010, 2011, 2012):
+        with zipfile.ZipFile(R/f'data/audits/capital_2011_2019_20261129/fontes/fre_cia_aberta_{y}.zip') as z, z.open(f'fre_cia_aberta_capital_social_{y}.csv') as h:
+            for r in csv.DictReader(io.TextIOWrapper(h, 'latin1'), delimiter=';'):
+                if r['ID_Documento'] == doc: print(doc, r['Tipo_Capital'], r['Data_Autorizacao_Aprovacao'], r['Quantidade_Acoes_Ordinarias'], r['Quantidade_Acoes_Preferenciais'], r['Quantidade_Total_Acoes'])
+p = pl.read_parquet(R/'data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2011.parquet', columns=['ticker', 'close_raw', 'quote_factor']).filter(pl.col('ticker') == 'EMAE4')
+print('EMAE4 2011', p.height, p['close_raw'].min(), p['close_raw'].max(), p['quote_factor'].unique().to_list())
+c = pl.read_csv(R/'data/audits/valor_mercado_ticker_7d_20261129/diagnostico_fre_com_tabela/causas.csv')
+print(c.group_by('finalidade', 'com_tabela_e_o_ultimo').len().sort('finalidade')); print(c['quantidade_serve_como_total'].value_counts())
+print(c.filter(pl.col('na_base_de_estudo_sem_valor'))['com_tabela_e_o_ultimo'].value_counts())

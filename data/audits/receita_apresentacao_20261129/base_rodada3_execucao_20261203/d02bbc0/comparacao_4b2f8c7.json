@@ -1,0 +1,597 @@
+{
+ "painel": {
+  "celulas": 65378,
+  "por_classe": {
+   "regra": 64825,
+   "resumo": 267,
+   "sem_causa": 8,
+   "smartfit_entrada_nova": 43,
+   "smartfit_versao_retirada": 235
+  },
+  "por_regra": {
+   "ebitda_dfc_20261129": 61414,
+   "quebras_receita_20261130": 3411,
+   "resumo": 267
+  },
+  "colunas_novas": [
+   "short_term_investments",
+   "cash_and_investments",
+   "net_debt_identified_with_investments"
+  ],
+  "colunas_novas_sem_regra": [],
+  "chaves_novas": [],
+  "linhas_que_liam_versao_retirada": [
+   [
+    "BR_CVM_024260",
+    "2022-12-31"
+   ],
+   [
+    "BR_CVM_024260",
+    "2023-03-31"
+   ],
+   [
+    "BR_CVM_024260",
+    "2023-12-31"
+   ],
+   [
+    "BR_CVM_024260",
+    "2024-03-31"
+   ],
+   [
+    "BR_CVM_024260",
+    "2026-06-30"
+   ]
+  ],
+  "smartfit_documentos_de_prova": [
+   "127471",
+   "160235",
+   "BR_CVM_024260|DFP|2022-12-31|2|127471",
+   "BR_CVM_024260|ITR|2026-06-30|2|160235"
+  ],
+  "smartfit_referencias_provadas": [
+   [
+    "BR_CVM_024260",
+    "2022-12-31",
+    "linhagem da rodada3 (asset_turnover_ttm) cita BR_CVM_024260|DFP|2022-12-31|2|127471"
+   ],
+   [
+    "BR_CVM_024260",
+    "2023-03-31",
+    "linhagem da rodada3 (asset_turnover_ttm) cita BR_CVM_024260|DFP|2022-12-31|2|127471"
+   ],
+   [
+    "BR_CVM_024260",
+    "2023-06-30",
+    "linhagem da rodada3 (asset_turnover_ttm) cita BR_CVM_024260|DFP|2022-12-31|2|127471"
+   ],
+   [
+    "BR_CVM_024260",
+    "2023-09-30",
+    "linhagem da rodada3 (asset_turnover_ttm) cita BR_CVM_024260|DFP|2022-12-31|2|127471"
+   ],
+   [
+    "BR_CVM_024260",
+    "2023-12-31",
+    "linhagem da rodada3 (cfo_ttm_yoy_panel) cita BR_CVM_024260|DFP|2022-12-31|2|127471"
+   ],
+   [
+    "BR_CVM_024260",
+    "2024-03-31",
+    "linhagem da rodada3 (cfo_ttm_yoy_panel) cita BR_CVM_024260|DFP|2022-12-31|2|127471"
+   ],
+   [
+    "BR_CVM_024260",
+    "2024-06-30",
+    "linhagem da rodada3 (cfo_ttm_yoy_panel) cita BR_CVM_024260|DFP|2022-12-31|2|127471"
+   ],
+   [
+    "BR_CVM_024260",
+    "2024-09-30",
+    "linhagem da rodada3 (cfo_ttm_yoy_panel) cita BR_CVM_024260|DFP|2022-12-31|2|127471"
+   ],
+   [
+    "BR_CVM_024260",
+    "2026-06-30",
+    "linhagem da rodada3 (asset_turnover_ttm) cita BR_CVM_024260|ITR|2026-06-30|2|160235"
+   ],
+   [
+    "BR_CVM_024260",
+    "2026-09-30",
+    "linhagem da rodada3 (asset_turnover_ttm) cita BR_CVM_024260|ITR|2026-06-30|2|160235"
+   ]
+  ],
+  "ruido_herdado_do_painel": 0,
+  "sem_causa": [
+   [
+    "BR_CVM_024260",
+    "2017-03-31",
+    "has_values_known_after_cutoff",
+    "false",
+    "true",
+    null,
+    true,
+    "sem_causa",
+    null,
+    null
+   ],
+   [
+    "BR_CVM_024260",
+    "2017-03-31",
+    "knowledge_date_after_next_observation",
+    "false",
+    "true",
+    null,
+    true,
+    "sem_causa",
+    null,
+    null
+   ],
+   [
+    "BR_CVM_024260",
+    "2017-03-31",
+    "last_component_available_from",
+    null,
+    "2018-05-30",
+    null,
+    true,
+    "sem_causa",
+    null,
+    null
+   ],
+   [
+    "BR_CVM_024260",
+    "2017-03-31",
+    "variables_known_later",
+    "",
+    "dda_dfc_candidate_ttm",
+    null,
+    true,
+    "sem_causa",
+    null,
+    null
+   ],
+   [
+    "BR_CVM_024260",
+    "2017-06-30",
+    "has_values_known_after_cutoff",
+    "false",
+    "true",
+    null,
+    true,
+    "sem_causa",
+    null,
+    null
+   ],
+   [
+    "BR_CVM_024260",
+    "2017-06-30",
+    "knowledge_date_after_next_observation",
+    "false",
+    "true",
+    null,
+    true,
+    "sem_causa",
+    null,
+    null
+   ],
+   [
+    "BR_CVM_024260",
+    "2017-06-30",
+    "last_component_available_from",
+    null,
+    "2018-05-30",
+    null,
+    true,
+    "sem_causa",
+    null,
+    null
+   ],
+   [
+    "BR_CVM_024260",
+    "2017-06-30",
+    "variables_known_later",
+    "",
+    "dda_dfc_candidate_ttm",
+    null,
+    true,
+    "sem_causa",
+    null,
+    null
+   ]
+  ],
+  "contra_o_release": {
+   "mudancas_diferentes": [],
+   "mudancas_com_causa_inesperada": [],
+   "attach_columns_diferente": [],
+   "linhas_por_regra": {
+    "caixa_aplicacoes_20261130": 0,
+    "ebitda_dfc_20261129": 61207,
+    "quebras_receita_20261130": 3411
+   },
+   "linhas_por_regra_no_recibo": {
+    "caixa_aplicacoes_20261130": 0,
+    "ebitda_dfc_20261129": 61207,
+    "quebras_receita_20261130": 3411
+   },
+   "colunas_de_resumo": {
+    "core_internal_gap_count": 106,
+    "core_internal_gap_variables": 106,
+    "has_values_known_after_cutoff": 3,
+    "knowledge_date_after_next_observation": 1,
+    "last_component_available_from": 3,
+    "variables_known_later": 29,
+    "variables_mixed_scope": 19
+   },
+   "colunas_de_resumo_no_recibo": {
+    "core_internal_gap_count": 106,
+    "core_internal_gap_variables": 106,
+    "has_values_known_after_cutoff": 3,
+    "knowledge_date_after_next_observation": 1,
+    "last_component_available_from": 3,
+    "variables_known_later": 29,
+    "variables_mixed_scope": 19
+   },
+   "ok": true
+  },
+  "maior_reference_date": [
+   "2026-09-30",
+   "2026-09-30"
+  ],
+  "ok": false
+ },
+ "formacao_de_base": {
+  "painel_B_auditoria": "8c1afa07e25b82db0453e79201d11de6cfdab9fb89f85ecaca6e296d54a9ca0a"
+ },
+ "A": {
+  "so_na_antiga": [],
+  "so_na_nova": [],
+  "iguais": [
+   "calendario.parquet",
+   "candidatos_liquidez.parquet",
+   "correcoes_retorno.csv",
+   "instrumentos_sem_yahoo.csv",
+   "por_data.csv",
+   "retornos_formacao.parquet"
+  ],
+  "por_tabela": {
+   "demonstracoes_anteriores.parquet": {
+    "colunas_retiradas": [],
+    "colunas_novas": {
+     "short_term_investments": 0,
+     "cash_and_investments": 0,
+     "net_debt_identified_with_investments": 0
+    },
+    "linhas_so_na_antiga": 1,
+    "linhas_so_na_nova": 0,
+    "celulas": 60957,
+    "por_classe": {
+     "regra": 60521,
+     "resumo": 239,
+     "sem_causa": 4,
+     "smartfit_entrada_nova": 41,
+     "smartfit_versao_retirada": 152
+    },
+    "colunas_novas_ok": true
+   },
+   "painel_formacao.parquet": {
+    "colunas_retiradas": [],
+    "colunas_novas": {
+     "short_term_investments": 0,
+     "cash_and_investments": 0,
+     "net_debt_identified_with_investments": 0
+    },
+    "linhas_so_na_antiga": 0,
+    "linhas_so_na_nova": 0,
+    "celulas": 63878,
+    "por_classe": {
+     "regra": 63232,
+     "resumo": 253,
+     "smartfit_entrada_nova": 41,
+     "smartfit_versao_retirada": 352
+    },
+    "colunas_novas_ok": true
+   },
+   "selecao_instrumentos.csv": {
+    "colunas_retiradas": [],
+    "colunas_novas": {},
+    "linhas_so_na_antiga": 0,
+    "linhas_so_na_nova": 0,
+    "celulas": 1,
+    "por_classe": {
+     "smartfit_versao_retirada": 1
+    },
+    "colunas_novas_ok": true
+   }
+  },
+  "diferentes": [],
+  "iguais_so_no_quadro": [],
+  "trocas_de_demonstracao": [
+   {
+    "company_id": "BR_CVM_024260",
+    "formation_date": "2023-03-31",
+    "referencia_antes": "2022-12-31",
+    "referencia_depois": "2022-09-30",
+    "provada": true,
+    "prova": "BR_CVM_024260 2023-03-31: a demonstração de 2022-12-31 lia BR_CVM_024260|DFP|2022-12-31|1|124210 (versão retirada); no painel da rodada3 lê BR_CVM_024260|DFP|2022-12-31|2|127471, entregue em 2023-05-30, depois da formação; a escolha refeita dá 2022-12-31 no bloco8_3 e 2022-09-30 na rodada3"
+   }
+  ],
+  "manifesto": {
+   "campos_mudados": [
+    "config.inputs.panel",
+    "config.output",
+    "statements_serving_two_dates"
+   ],
+   "fora_do_esperado": [],
+   "recontados": {
+    "statements_serving_two_dates": {
+     "antes": 355,
+     "depois": 356,
+     "recontado_antes": 355,
+     "recontado_depois": 356,
+     "fora_da_smartfit": [
+      355,
+      355
+     ],
+     "ok": true
+    }
+   },
+   "insumos_ok": true,
+   "painel": {
+    "antes": [
+     "c:/users/hcarr/onedrive/documentos/mestrado/ciências e dados aplicada/trabalho em grupo/data/live/bloco8_1/painel_fundamentos.parquet"
+    ],
+    "depois": [
+     "c:/users/hcarr/onedrive/documentos/mestrado/ciências e dados aplicada/trabalho em grupo/data/live/rodada3/painel_fundamentos.parquet"
+    ]
+   },
+   "identidade_do_codigo_igual": true,
+   "ok": true
+  },
+  "sem_causa": {
+   "celulas": 4,
+   "linhas": 0,
+   "exemplos_celulas": [
+    [
+     "demonstracoes_anteriores.parquet",
+     "BR_CVM_024260",
+     "2017-12-31",
+     "2017-06-30",
+     "2017-06-30",
+     "has_values_known_after_cutoff",
+     "has_values_known_after_cutoff",
+     "sem_causa",
+     null,
+     "false",
+     "true",
+     "painel BR_CVM_024260 2017-06-30 has_values_known_after_cutoff"
+    ],
+    [
+     "demonstracoes_anteriores.parquet",
+     "BR_CVM_024260",
+     "2017-12-31",
+     "2017-06-30",
+     "2017-06-30",
+     "knowledge_date_after_next_observation",
+     "knowledge_date_after_next_observation",
+     "sem_causa",
+     null,
+     "false",
+     "true",
+     "painel BR_CVM_024260 2017-06-30 knowledge_date_after_next_observation"
+    ],
+    [
+     "demonstracoes_anteriores.parquet",
+     "BR_CVM_024260",
+     "2017-12-31",
+     "2017-06-30",
+     "2017-06-30",
+     "last_component_available_from",
+     "last_component_available_from",
+     "sem_causa",
+     null,
+     null,
+     "2018-05-30",
+     "painel BR_CVM_024260 2017-06-30 last_component_available_from"
+    ],
+    [
+     "demonstracoes_anteriores.parquet",
+     "BR_CVM_024260",
+     "2017-12-31",
+     "2017-06-30",
+     "2017-06-30",
+     "variables_known_later",
+     "variables_known_later",
+     "sem_causa",
+     null,
+     "",
+     "dda_dfc_candidate_ttm",
+     "painel BR_CVM_024260 2017-06-30 variables_known_later"
+    ]
+   ],
+   "exemplos_linhas": []
+  },
+  "ruido_herdado_do_painel": [],
+  "ok": false
+ },
+ "B": {
+  "so_na_antiga": [],
+  "so_na_nova": [],
+  "iguais": [
+   "calendario.parquet",
+   "candidatos_liquidez.parquet",
+   "correcoes_retorno.csv",
+   "instrumentos_sem_yahoo.csv",
+   "por_data.csv",
+   "retornos_formacao.parquet"
+  ],
+  "por_tabela": {
+   "demonstracoes_anteriores.parquet": {
+    "colunas_retiradas": [],
+    "colunas_novas": {
+     "short_term_investments": 0,
+     "cash_and_investments": 0,
+     "net_debt_identified_with_investments": 0
+    },
+    "linhas_so_na_antiga": 1,
+    "linhas_so_na_nova": 0,
+    "celulas": 60957,
+    "por_classe": {
+     "regra": 60521,
+     "resumo": 239,
+     "sem_causa": 4,
+     "smartfit_entrada_nova": 41,
+     "smartfit_versao_retirada": 152
+    },
+    "colunas_novas_ok": true
+   },
+   "painel_formacao.parquet": {
+    "colunas_retiradas": [],
+    "colunas_novas": {
+     "short_term_investments": 0,
+     "cash_and_investments": 0,
+     "net_debt_identified_with_investments": 0
+    },
+    "linhas_so_na_antiga": 0,
+    "linhas_so_na_nova": 0,
+    "celulas": 63878,
+    "por_classe": {
+     "regra": 63232,
+     "resumo": 253,
+     "smartfit_entrada_nova": 41,
+     "smartfit_versao_retirada": 352
+    },
+    "colunas_novas_ok": true
+   },
+   "selecao_instrumentos.csv": {
+    "colunas_retiradas": [],
+    "colunas_novas": {},
+    "linhas_so_na_antiga": 0,
+    "linhas_so_na_nova": 0,
+    "celulas": 1,
+    "por_classe": {
+     "smartfit_versao_retirada": 1
+    },
+    "colunas_novas_ok": true
+   }
+  },
+  "diferentes": [],
+  "iguais_so_no_quadro": [],
+  "trocas_de_demonstracao": [
+   {
+    "company_id": "BR_CVM_024260",
+    "formation_date": "2023-03-31",
+    "referencia_antes": "2022-12-31",
+    "referencia_depois": "2022-09-30",
+    "provada": true,
+    "prova": "BR_CVM_024260 2023-03-31: a demonstração de 2022-12-31 lia BR_CVM_024260|DFP|2022-12-31|1|124210 (versão retirada); no painel da rodada3 lê BR_CVM_024260|DFP|2022-12-31|2|127471, entregue em 2023-05-30, depois da formação; a escolha refeita dá 2022-12-31 no bloco8_3 e 2022-09-30 na rodada3"
+   }
+  ],
+  "manifesto": {
+   "campos_mudados": [
+    "config.inputs.panel",
+    "config.output",
+    "statements_serving_two_dates"
+   ],
+   "fora_do_esperado": [],
+   "recontados": {
+    "statements_serving_two_dates": {
+     "antes": 355,
+     "depois": 356,
+     "recontado_antes": 355,
+     "recontado_depois": 356,
+     "fora_da_smartfit": [
+      355,
+      355
+     ],
+     "ok": true
+    }
+   },
+   "insumos_ok": true,
+   "painel": {
+    "antes": [
+     "c:/users/hcarr/onedrive/documentos/mestrado/ciências e dados aplicada/trabalho em grupo/data/live/bloco8_1/painel_fundamentos.parquet"
+    ],
+    "depois": [
+     "c:/users/hcarr/onedrive/documentos/mestrado/ciências e dados aplicada/trabalho em grupo/data/live/rodada3/painel_fundamentos.parquet"
+    ]
+   },
+   "identidade_do_codigo_igual": true,
+   "ok": true
+  },
+  "sem_causa": {
+   "celulas": 4,
+   "linhas": 0,
+   "exemplos_celulas": [
+    [
+     "demonstracoes_anteriores.parquet",
+     "BR_CVM_024260",
+     "2017-12-31",
+     "2017-06-30",
+     "2017-06-30",
+     "has_values_known_after_cutoff",
+     "has_values_known_after_cutoff",
+     "sem_causa",
+     null,
+     "false",
+     "true",
+     "painel BR_CVM_024260 2017-06-30 has_values_known_after_cutoff"
+    ],
+    [
+     "demonstracoes_anteriores.parquet",
+     "BR_CVM_024260",
+     "2017-12-31",
+     "2017-06-30",
+     "2017-06-30",
+     "knowledge_date_after_next_observation",
+     "knowledge_date_after_next_observation",
+     "sem_causa",
+     null,
+     "false",
+     "true",
+     "painel BR_CVM_024260 2017-06-30 knowledge_date_after_next_observation"
+    ],
+    [
+     "demonstracoes_anteriores.parquet",
+     "BR_CVM_024260",
+     "2017-12-31",
+     "2017-06-30",
+     "2017-06-30",
+     "last_component_available_from",
+     "last_component_available_from",
+     "sem_causa",
+     null,
+     null,
+     "2018-05-30",
+     "painel BR_CVM_024260 2017-06-30 last_component_available_from"
+    ],
+    [
+     "demonstracoes_anteriores.parquet",
+     "BR_CVM_024260",
+     "2017-12-31",
+     "2017-06-30",
+     "2017-06-30",
+     "variables_known_later",
+     "variables_known_later",
+     "sem_causa",
+     null,
+     "",
+     "dda_dfc_candidate_ttm",
+     "painel BR_CVM_024260 2017-06-30 variables_known_later"
+    ]
+   ],
+   "exemplos_linhas": []
+  },
+  "ruido_herdado_do_painel": [],
+  "ok": false
+ },
+ "tudo_ok": false,
+ "sha256": {
+  "celulas_painel.csv": "6b78e5208ee088daf2f59aa4fee0f44b70b135342b392917dc78a23930f6c469",
+  "celulas_A.csv": "7aa6e41157b8f6661752b2df5a5c3bfd83008400cf68f8890831e39bd70ffedb",
+  "celulas_B.csv": "7aa6e41157b8f6661752b2df5a5c3bfd83008400cf68f8890831e39bd70ffedb",
+  "linhas_A.csv": "2f35a42f03b4ba616f6b3bf1bb7e8595f3696e3c79bd221f98783c0eebc2b9c2",
+  "linhas_B.csv": "2f35a42f03b4ba616f6b3bf1bb7e8595f3696e3c79bd221f98783c0eebc2b9c2",
+  "painel_A": "5f5dafa7e1994c9b9bab42534c0af5f3cdb7a9c009bf4184fd91aaf4e8fb2817",
+  "painel_B": "e6c25bf2f24f1c2edca3ec67ddf7947907dd252041a3ae89ff72f43e23a56d18"
+ }
+}

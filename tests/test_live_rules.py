@@ -109,3 +109,177 @@ def test_regra_is_refused_outside_publicar():
 
     with pytest.raises(SystemExit, match="publicar"):
         update.run(argparse.Namespace(acao="rodar", regra=["x.json"]))
+
+
+def test_a_rule_that_creates_variables_brings_their_dictionary_rows(tmp_path):
+    (tmp_path / "dic.csv").write_text("variable,label\nnova,Nova\n", encoding="utf8")
+    loaded = rules.load([_rule(tmp_path, dicionario="dic.csv")], tmp_path)
+    target = rules.dictionary_supplement(loaded, tmp_path, tmp_path / "junto.csv")
+    assert pl.read_csv(target)["variable"].to_list() == ["nova"]
+    assert rules.dictionary_supplement(rules.load([_rule(tmp_path, "b.json")], tmp_path), tmp_path, tmp_path / "x.csv") is None
+    with pytest.raises(rules.RuleError, match="CSV"):
+        rules.load([_rule(tmp_path, "c.json", dicionario="falta.csv")], tmp_path)
+
+
+def test_the_new_variables_of_30_11_have_rows_with_the_columns_of_the_panel_dictionary():
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    new = pl.read_csv(root / "data/audits/contas_20261130/dicionario_variaveis_novas.csv", infer_schema_length=0)
+    v17 = pl.read_parquet(root / "data/exports/v17_20261030/dicionario.parquet")
+    assert new.columns == v17.columns and not set(new["variable"]) & set(v17["variable"])
+    assert sorted(new["variable"]) == ["cash_and_investments", "net_debt_identified_with_investments", "short_term_investments"]
+
+
+DERIVED = {"derivadas": {"ebitda_margin": {"fontes": ["revenue_ttm", "ebitda_ttm"]}, "revenue_ttm_yoy_panel": {"fontes": ["revenue_ttm"], "meses": [0, 12]}},
+           "colunas_derivadas": {"ebitda_margin": {"fontes": ["revenue_ttm", "ebitda_ttm"]}, "revenue_ttm_yoy_panel": {"fontes": ["revenue_ttm"], "meses": [0, 12]}}}
+
+
+def test_a_derived_variable_is_covered_only_where_a_source_changed_in_the_same_company_and_date(tmp_path):
+    loaded = rules.load([_rule(tmp_path, variaveis=["ebitda*", "revenue_ttm"], **DERIVED)], tmp_path)
+    assert rules.rule_of("ebitda_margin", loaded, "variaveis") is None  # a derived name is never direct, though ebitda* matches it
+    cells = pl.DataFrame({"company_id": ["A", "A", "B", "A", "A", None], "reference_date": ["2025-06-30", "2025-09-30", "2025-06-30", "2026-06-30", "2026-09-30", None],
+                          "variable": ["ebitda_margin", "ebitda_margin", "ebitda_margin", "revenue_ttm_yoy_panel", "revenue_ttm_yoy_panel", "revenue_ttm_yoy_panel"]})
+    sources = pl.DataFrame({"company_id": ["A"], "reference_date": ["2025-06-30"], "variable": ["revenue_ttm"]})
+    # same date for the margin; the yoy reads the date and 12 months before it; a row without company asks for a source changed anywhere
+    assert rules.attach_cells(cells, loaded, sources)["regra"].to_list() == ["ebitda_dfc", None, None, "ebitda_dfc", None, "ebitda_dfc"]
+    assert rules.attach_cells(cells, loaded, sources.clear())["regra"].null_count() == 6
+
+
+def test_a_derived_column_needs_a_changed_source_column_in_the_same_row_and_a_companion_follows_its_column(tmp_path):
+    loaded = rules.load([_rule(tmp_path, colunas=["*ebitda*", "revenue_ttm"], **DERIVED)], tmp_path)
+    key = ["company_id", "reference_date"]
+    old = pl.DataFrame({"company_id": ["A", "A", "B", "B", "C"], "reference_date": ["2025-06-30", "2025-09-30", "2025-06-30", "2026-06-30", "2025-06-30"],
+                        "revenue_ttm": [10.0, 10.0, 10.0, 10.0, 10.0], "ebitda_ttm": [1.0] * 5, "ebitda_margin": [0.1] * 5, "revenue_ttm_yoy_panel": [0.0] * 5})
+    # A: margin and revenue move on the same row; B: the 2026 yoy reads the 2025 revenue; C: the margin moves alone
+    new = old.with_columns(pl.Series("revenue_ttm", [20.0, 10.0, 20.0, 10.0, 10.0]), pl.Series("ebitda_margin", [0.05, 0.1, 0.1, 0.1, 0.2]),
+                           pl.Series("revenue_ttm_yoy_panel", [0.0, 0.0, 0.0, -0.5, 0.0]))
+    changes = pl.DataFrame({"coluna": ["ebitda_margin", "revenue_ttm", "revenue_ttm", "revenue_ttm_yoy_panel", "ebitda_margin", "revenue_ttm__gap_cause", "net_margin_ttm__gap"],
+                            "company_id": ["A", "A", "B", "B", "C", "C", "C"], "linhas": [1] * 7}, schema_overrides={"linhas": pl.UInt32})
+    out = rules.attach_columns(changes, loaded, old, new, key)
+    assert dict(zip(zip(out["coluna"], out["company_id"]), out["regra"])) == {
+        ("ebitda_margin", "A"): "ebitda_dfc", ("revenue_ttm", "A"): "ebitda_dfc", ("revenue_ttm", "B"): "ebitda_dfc", ("revenue_ttm_yoy_panel", "B"): "ebitda_dfc",
+        ("ebitda_margin", "C"): None, ("revenue_ttm__gap_cause", "C"): "ebitda_dfc", ("net_margin_ttm__gap", "C"): None}
+    # a margin row of A that moves on a date where the revenue did not: the whole column of A is uncovered
+    later = new.with_columns(pl.Series("ebitda_margin", [0.05, 0.3, 0.1, 0.1, 0.2]))
+    margin = rules.attach_columns(changes, loaded, old, later, key).filter((pl.col("coluna") == "ebitda_margin") & (pl.col("company_id") == "A"))
+    assert margin.filter(pl.col("regra").is_null())["linhas"].to_list() == [1]
+
+
+def test_a_summary_row_follows_the_rules_only_when_every_variable_that_entered_or_left_is_covered_in_its_cell(tmp_path):
+    loaded = rules.load([_rule(tmp_path, variaveis=["ebitda*"], derivadas={"ebitda_margin": {"fontes": ["ebitda_ttm"]}})], tmp_path)
+    key = ["company_id", "reference_date"]
+    day = "2025-06-30"
+    old = pl.DataFrame({"company_id": ["A", "B", "C", "D", "E", "F"], "reference_date": [day] * 6,
+                        "core_internal_gap_variables": [["revenue_ttm"], ["roe"], None, ["revenue_ttm"], ["revenue_ttm"], None], "core_internal_gap_count": [1, 1, 0, 1, 1, 0],
+                        "variables_known_later": [[], [], [], [], ["ebitda_ttm"], ["ebitda_margin"]], "last_component_available_from": [None, None, None, None, "2025-08-01", "2025-08-01"]})
+    new = old.with_columns(
+        # A: ebitda_ttm enters and its cell changed; B: roa enters (no rule); C: ebitda_ttm enters with no changed cell; D: one covered and one uncovered enter together
+        pl.Series("core_internal_gap_variables", [["ebitda_ttm", "revenue_ttm"], ["roa", "roe"], ["ebitda_ttm"], ["ebitda_ttm", "revenue_ttm", "roa"], ["revenue_ttm"], None]),
+        pl.Series("core_internal_gap_count", [2, 2, 1, 3, 1, 0]),
+        # E: the list keeps ebitda_ttm, whose cell changed; F: the list keeps the derived ebitda_margin, whose source did not change
+        pl.Series("last_component_available_from", [None, None, None, None, "2025-09-01", "2025-09-01"]))
+    cells = pl.DataFrame({"company_id": ["A", "D", "E"], "reference_date": [day] * 3, "variable": ["ebitda_ttm"] * 3, "mudou_valor": [True, True, False]})
+    out = rules.summary_changes(old, new, loaded, key, cells)
+    got = dict(zip(zip(out["coluna"], out["company_id"]), out["regra"]))
+    assert got == {("core_internal_gap_count", c): r for c, r in {"A": "resumo", "B": None, "C": None, "D": None}.items()} | {
+        ("core_internal_gap_variables", c): r for c, r in {"A": "resumo", "B": None, "C": None, "D": None}.items()} | {
+        ("last_component_available_from", "E"): "resumo", ("last_component_available_from", "F"): None}
+
+
+@pytest.mark.parametrize("changes", [{"derivadas": {"x": ["revenue_ttm"]}}, {"derivadas": {"x": {"fontes": []}}}, {"derivadas": {"x": {"fontes": ["a"], "meses": [-3]}}},
+                                     {"colunas_derivadas": {"x": ["revenue_ttm"]}}])
+def test_a_derived_entry_must_name_its_sources(tmp_path, changes):
+    with pytest.raises(rules.RuleError, match="derivadas"):
+        rules.load([_rule(tmp_path, **changes)], tmp_path)
+
+
+def test_the_rewrite_gate_holds_a_derived_variable_to_its_source_and_counts_a_left_out_version_apart(tmp_path):
+    key = {"company_id": ["A", "A", "B", "S"], "reference_date": ["2026-03-31"] * 4}
+    docs = [["BR_A|DFP|2025-12-31|1|1"], ["BR_A|DFP|2025-12-31|1|1"], ["BR_B|DFP|2025-12-31|1|2"], ["BR_S|DFP|2025-12-31|1|50"]]
+    old = pl.DataFrame({**key, "variable": ["revenue_ttm", "ebitda_margin", "ebitda_margin", "roe"], "value": [10.0, 0.5, 0.5, 0.1], "result_available_from": [None] * 4,
+                        "component_documents": docs}, schema_overrides={"result_available_from": pl.String})
+    old.write_parquet(tmp_path / "old.parquet")
+    new = old.with_columns(pl.Series("value", [12.0, 0.4, 0.4, 0.2]), pl.Series("component_documents", docs[:3] + [["BR_S|DFP|2025-12-31|2|51"]]))
+    new.write_parquet(tmp_path / "new.parquet")
+    pl.DataFrame({"filing_date": ["2026-08-10"]}).write_parquet(tmp_path / "docs.parquet")
+    loaded = rules.load([_rule(tmp_path, variaveis=["revenue_ttm"], **DERIVED)], tmp_path)
+    withdrawn = [{"document_id": "50", "document_key": "BR_S|DFP|2025-12-31|1|50", "substituta": "BR_S|DFP|2025-12-31|2|51"}]
+    gate = update.rewrite_gate(tmp_path / "old.parquet", str(tmp_path / "docs.parquet"), tmp_path / "new.parquet", rules=loaded, allowed_out=tmp_path / "allowed.parquet",
+                               withdrawn=withdrawn, sources_out=tmp_path / "fontes.parquet")
+    # B's margin changed with no source changed: no rule explains it
+    assert gate["reescritas"] == 1 and gate["exemplos"][0][0] == "B" and gate["reescritas_por_regra"] == {"ebitda_dfc": 2} and gate["reescritas_versoes_fora"] == 1
+    assert pl.read_parquet(tmp_path / "allowed.parquet").filter(pl.col("company_id") == "S")["regra"].to_list() == [update.VERSIONS_OUT]
+    assert sorted(pl.read_parquet(tmp_path / "fontes.parquet").rows()) == [("A", "2026-03-31", "ebitda_margin", True), ("A", "2026-03-31", "revenue_ttm", True),
+                                                                            ("B", "2026-03-31", "ebitda_margin", True)]
+
+
+@pytest.mark.parametrize("before, after, counted_apart", [
+    (["BR_S|DFP|2025-12-31|1|50"], ["BR_S|DFP|2025-12-31|1|50"], True),  # read the left-out version
+    (["BR_S|ITR|2025-09-30|1|40"], ["BR_S|DFP|2025-12-31|2|51"], True),  # reads the restatement now, not before
+    (["BR_S|DFP|2025-12-31|2|51"], ["BR_S|DFP|2025-12-31|2|51"], False),  # read the restatement on both sides: another cause
+    (["BR_T|DFP|2025-12-31|1|60"], ["BR_T|DFP|2025-12-31|1|60"], False),  # another company
+])
+def test_only_a_cell_that_moved_from_the_left_out_version_to_its_restatement_is_counted_apart(tmp_path, before, after, counted_apart):
+    row = {"company_id": ["S"], "reference_date": ["2026-03-31"], "variable": ["ebitda_ttm"], "result_available_from": [None]}
+    pl.DataFrame({**row, "value": [1.0], "component_documents": [before]}, schema_overrides={"result_available_from": pl.String}).write_parquet(tmp_path / "old.parquet")
+    pl.DataFrame({**row, "value": [2.0], "component_documents": [after]}, schema_overrides={"result_available_from": pl.String}).write_parquet(tmp_path / "new.parquet")
+    pl.DataFrame({"filing_date": ["2026-08-10"]}).write_parquet(tmp_path / "docs.parquet")
+    withdrawn = [{"document_id": "50", "document_key": "BR_S|DFP|2025-12-31|1|50", "substituta": "BR_S|DFP|2025-12-31|2|51"}]
+    # ebitda_ttm is also a variable of the rule: the left-out version comes first
+    gate = update.rewrite_gate(tmp_path / "old.parquet", str(tmp_path / "docs.parquet"), tmp_path / "new.parquet", rules=rules.load([_rule(tmp_path)], tmp_path), withdrawn=withdrawn)
+    assert gate["reescritas_versoes_fora"] == int(counted_apart) and gate["reescritas_por_regra"] == ({} if counted_apart else {"ebitda_dfc": 1})
+    alone = update.rewrite_gate(tmp_path / "old.parquet", str(tmp_path / "docs.parquet"), tmp_path / "new.parquet", withdrawn=withdrawn)
+    assert alone["ok"] == counted_apart
+
+
+def test_a_publication_tells_a_new_document_from_a_new_reading_of_the_same_documents(tmp_path):
+    from marketdata.live import incremental
+
+    def signatures(folder, accounts, documents, controls="x"):
+        folder.mkdir()
+        pl.DataFrame(documents).write_parquet(folder / "docs.parquet")
+        pl.DataFrame(accounts).write_parquet(folder / "contas.parquet")
+        pl.DataFrame({"company_id": ["A"], "conta": [controls]}).write_parquet(folder / "controles.parquet")
+        return incremental.company_signatures({"documentos_pit": folder / "docs.parquet", "pit_current": folder / "contas.parquet", "controles": folder / "controles.parquet"})
+
+    documents = {"company_id": ["A", "B"], "document_id": ["1", "2"]}
+    before = signatures(tmp_path / "a", {"company_id": ["A", "B"], "conta": ["3.01", "3.01"]}, documents)
+    # only the dictionary changed: both companies read one more account of the same documents
+    after = signatures(tmp_path / "b", {"company_id": ["A", "A", "B", "B"], "conta": ["3.01", "1.01.02", "3.01", "1.01.02"]}, documents)
+    assert release.input_changes(before, after) == ([], ["A", "B"])
+    # a new document of B and a new company C
+    later = signatures(tmp_path / "c", {"company_id": ["A", "B", "C"], "conta": ["3.01", "3.01", "3.01"]}, {"company_id": ["A", "B", "B", "C"], "document_id": ["1", "2", "3", "4"]})
+    assert release.input_changes(before, later) == (["B", "C"], [])
+    # only the account controls of A changed: a new input of A, as a document would be
+    controls = signatures(tmp_path / "d", {"company_id": ["A", "B"], "conta": ["3.01", "3.01"]}, documents, controls="y")
+    assert release.input_changes(before, controls) == (["A"], [])
+
+
+def test_the_release_lineage_cites_a_document_number_by_its_full_key(tmp_path):
+    pl.DataFrame({"company_id": ["A", "A"], "variable": ["revenue_ttm", "roe"], "value": [1.0, 2.0], "calculation_json": ["{}", "{}"],
+                  "component_documents": [["35486", "BR_A|ITR|2014-03-31|1|40000"], ["BR_A|ITR|2014-03-31|1|40000"]]}).write_parquet(tmp_path / "long.parquet")
+    pl.DataFrame({"document_id": [35486, 40000], "document_key": ["BR_A|DFP|2013-12-31|2|35486", "BR_A|ITR|2014-03-31|1|40000"]}).write_parquet(tmp_path / "docs.parquet")
+    release._slim_lineage(tmp_path / "long.parquet", tmp_path / "slim.parquet", tmp_path / "docs.parquet")
+    slim = pl.read_parquet(tmp_path / "slim.parquet")
+    assert "calculation_json" not in slim.columns
+    assert slim["component_documents"].to_list() == [["BR_A|DFP|2013-12-31|2|35486", "BR_A|ITR|2014-03-31|1|40000"], ["BR_A|ITR|2014-03-31|1|40000"]]
+    pl.DataFrame({"document_id": [40000], "document_key": ["BR_A|ITR|2014-03-31|1|40000"]}).write_parquet(tmp_path / "docs.parquet")
+    with pytest.raises(release.PublishError, match="35486"):
+        release._slim_lineage(tmp_path / "long.parquet", tmp_path / "slim.parquet", tmp_path / "docs.parquet")
+
+
+def test_each_changed_row_of_a_derived_column_goes_to_the_rule_whose_source_moved_and_a_row_without_one_stops(tmp_path):
+    ebitda = rules.load([_rule(tmp_path, "e.json", id="ebitda", colunas=["ebitda_ttm"], colunas_derivadas={"ebitda_margin": {"fontes": ["ebitda_ttm"]}})], tmp_path)
+    revenue = rules.load([_rule(tmp_path, "r.json", id="receita", colunas=["revenue_ttm"], colunas_derivadas={"ebitda_margin": {"fontes": ["revenue_ttm"]}})], tmp_path)
+    key = ["company_id", "reference_date"]
+    old = pl.DataFrame({"company_id": ["A"] * 3, "reference_date": ["2011-12-31", "2013-06-30", "2014-06-30"], "ebitda_ttm": [1483.0, 660.0, 700.0],
+                        "revenue_ttm": [4633.0, 6302.0, 7000.0], "ebitda_margin": [0.3201, 0.1047, 0.1]})
+    # 001686: the 2011 margin moves by the EBITDA, the 2013 one by the revenue; the 2014 one moves with no source
+    new = old.with_columns(pl.Series("ebitda_ttm", [None, 660.0, 700.0]), pl.Series("revenue_ttm", [4633.0, 10300.0, 7000.0]), pl.Series("ebitda_margin", [None, 0.0641, 0.2]))
+    changes = pl.DataFrame({"coluna": ["ebitda_margin", "ebitda_ttm", "revenue_ttm"], "company_id": ["A"] * 3, "linhas": [3, 1, 1]}, schema_overrides={"linhas": pl.UInt32})
+    out = rules.attach_columns(changes, ebitda + revenue, old, new, key).filter(pl.col("coluna") == "ebitda_margin")
+    assert sorted(zip(out["regra"].to_list(), out["linhas"].to_list()), key=str) == sorted([("ebitda", 1), ("receita", 1), (None, 1)], key=str)
+    fixed = new.with_columns(pl.Series("ebitda_margin", [None, 0.0641, 0.1]))
+    out = rules.attach_columns(changes.with_columns(pl.Series("linhas", [2, 1, 1], pl.UInt32)), ebitda + revenue, old, fixed, key).filter(pl.col("coluna") == "ebitda_margin")
+    assert out["regra"].null_count() == 0 and out["linhas"].sum() == 2

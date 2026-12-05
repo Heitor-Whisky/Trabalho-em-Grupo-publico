@@ -1,0 +1,205 @@
+{
+ "nome": "rodada3_base",
+ "anterior": "rodada3",
+ "rodada": "C:\\motor_execucoes\\vivo_rodada3",
+ "criado_em": "2026-12-03T09:33:03+00:00",
+ "documentos_da_rodada": "C:\\motor_execucoes\\vivo_rodada3\\insumos\\documents_v16.parquet",
+ "companhias_com_leitura_mudada": 429,
+ "versoes_fora": {
+  "versoes": [
+   "BR_CVM_024260|DFP|2022-12-31|1|124210",
+   "BR_CVM_024260|ITR|2026-06-30|1|160180"
+  ],
+  "reescritas_pit": 126
+ },
+ "corte_reapresentado": "2026-11-24",
+ "companhias_pelo_corte": {},
+ "pit_no_rewrite": {
+  "contra": "release bloco8_3",
+  "celulas_conferidas": 3106383,
+  "reescritas": 0,
+  "reescritas_por_regra": {
+   "ebitda_dfc_20261129": 24291,
+   "quebras_receita_20261130": 1754
+  },
+  "reescritas_versoes_fora": 126
+ },
+ "regras": [
+  {
+   "id": "caixa_aplicacoes_20261130",
+   "data": "2026-11-29",
+   "decisao": "pesquisador: plano de melhorias de 28/11/2026, frente 5, executado por pedido de 28/11/2026",
+   "arquivo": "data/live/regras_release/caixa_aplicacoes_20261130.json",
+   "sha256": "17994dbd3b3ce184c27c51834fe7cbf70f17f20721be26252585e24efe4bd9ee",
+   "documentos": [
+    "data/audits/contas_20261130/LEIA_ME.md"
+   ],
+   "reescritas_pit": 0,
+   "linhas_de_colunas_mudadas": 0,
+   "colunas_mudadas": [],
+   "falhas_de_lacuna_explicadas": 0
+  },
+  {
+   "id": "ebitda_dfc_20261129",
+   "data": "2026-11-29",
+   "decisao": "pesquisador: definição de D&A em 28/11/2026 (cartão, opção A), DFC só bloqueia quando nenhuma leitura bate em 29/11/2026 (cartão), EBITDA publicado junto com a frente 5 em 29/11/2026",
+   "arquivo": "data/live/regras_release/ebitda_dfc_20261129.json",
+   "sha256": "19aca7a83de8ac0a44b4b379671d8ab8b254247331a56df0456677dad9e9feb8",
+   "documentos": [
+    "data/audits/ebitda_dfc_20261128/LEIA_ME.md",
+    "data/audits/ebitda_dfc_20261129/LEIA_ME.md"
+   ],
+   "reescritas_pit": 24291,
+   "linhas_de_colunas_mudadas": 61207,
+   "colunas_mudadas": [
+    "dda_dfc_candidate_quarter",
+    "dda_dfc_candidate_ttm",
+    "dda_estimated_quarter",
+    "dda_estimated_ttm",
+    "dda_income_quarter",
+    "dda_income_ttm",
+    "dda_rou_candidate_quarter",
+    "dda_rou_candidate_ttm",
+    "ebitda",
+    "ebitda_estimated_quarter",
+    "ebitda_estimated_ttm",
+    "ebitda_estimated_ttm_restated",
+    "ebitda_margin",
+    "ebitda_margin_estimated",
+    "ebitda_quarter",
+    "ebitda_quarter__dda_scope",
+    "ebitda_ttm",
+    "ebitda_ttm__dda_scope",
+    "ebitda_ttm_restated",
+    "net_debt_ebitda",
+    "net_debt_ebitda_estimated_identified",
+    "net_debt_ebitda_estimated_with_leases",
+    "net_debt_ebitda_estimated_without_leases",
+    "net_debt_ebitda_identified",
+    "net_debt_ebitda_with_leases",
+    "net_debt_ebitda_without_leases"
+   ],
+   "falhas_de_lacuna_explicadas": 0
+  },
+  {
+   "id": "quebras_receita_20261130",
+   "data": "2026-11-29",
+   "decisao": "pesquisador: rota do acumulado com marca em 29/11/2026 (cartão); exceção de valor provado em 30/11/2026 (cartão)",
+   "arquivo": "data/live/regras_release/quebras_receita_20261130.json",
+   "sha256": "ff76598574e438e8204ed51bb72d36360c527fa0fe44dcffd7cb309b68196b41",
+   "documentos": [
+    "docs/operacao/ATUALIZACAO.md",
+    "data/audits/receita_apresentacao_20261129/prova_extremos.md",
+    "data/live/quebras_excecoes.json"
+   ],
+   "reescritas_pit": 1754,
+   "linhas_de_colunas_mudadas": 3411,
+   "colunas_mudadas": [
+    "asset_turnover_ttm",
+    "ebit_margin_ttm",
+    "ebitda_margin",
+    "ebitda_margin_estimated",
+    "net_margin_ttm",
+    "revenue_ttm",
+    "revenue_ttm__gap",
+    "revenue_ttm__gap_cause",
+    "revenue_ttm__route_class",
+    "revenue_ttm_restated",
+    "revenue_ttm_yoy_panel",
+    "revenue_ttm_yoy_panel__gap",
+    "revenue_ttm_yoy_panel__gap_cause",
+    "revenue_ttm_yoy_panel__gap_operand",
+    "revenue_ttm_yoy_panel__prior_restated",
+    "revenue_ttm_yoy_panel__prior_restatement_pct",
+    "revenue_ttm_yoy_panel__route_class",
+    "revenue_ttm_yoy_panel_restated",
+    "revenue_ttm_yoy_panel_restated__basis_alert",
+    "round7__revenue_ttm"
+   ],
+   "falhas_de_lacuna_explicadas": 338
+  }
+ ],
+ "colunas_de_resumo": {
+  "core_internal_gap_count": 106,
+  "core_internal_gap_variables": 106,
+  "has_values_known_after_cutoff": 3,
+  "knowledge_date_after_next_observation": 1,
+  "last_component_available_from": 3,
+  "variables_known_later": 29,
+  "variables_mixed_scope": 19
+ },
+ "chaves_novas": 0,
+ "linhas": 19537,
+ "companhias": 430,
+ "curadoria_pendente": 4,
+ "companhias_propostas": {
+  "companhias": 107,
+  "atendem_regra_do_universo": 0,
+  "motivos": {
+   "sem pregão no lote padrão desde 2011": 37,
+   "estreia em 2026": 2,
+   "negociação só em balcão": 22,
+   "sem ação no FCA": 46
+  },
+  "fontes": {
+   "cadastro": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261124\\cad\\cad_cia_aberta.csv",
+   "fca": [
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261124\\fca\\fca_cia_aberta_2020.zip",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261124\\fca\\fca_cia_aberta_2021.zip",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261124\\fca\\fca_cia_aberta_2022.zip",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261124\\fca\\fca_cia_aberta_2023.zip",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261124\\fca\\fca_cia_aberta_2024.zip",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261124\\fca\\fca_cia_aberta_2025.zip",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261124\\fca\\fca_cia_aberta_2026.zip"
+   ],
+   "cotahist": "data/research/cotahist_vista_v11_20261004/anos/*.parquet"
+  }
+ },
+ "celulas_conhecidas_depois": 1852,
+ "celulas_com_valor": 2342852,
+ "arquivos": {
+  "panel": "painel_fundamentos.parquet",
+  "dictionary": "dicionario.parquet",
+  "companies": "empresas_rodada3.parquet",
+  "columns": "colunas.csv",
+  "knowledge": "conhecimento_celulas.parquet",
+  "restated_knowledge": "pit_vs_reapresentado.parquet",
+  "lineage": "linhagem_pit.parquet",
+  "lineage_restated": "linhagem_reapresentado.parquet",
+  "gap_cells": "lacunas_celulas.parquet",
+  "signatures": "assinaturas_companhias.parquet",
+  "curation": "curadoria_pendente.parquet",
+  "documents": "documentos.parquet"
+ },
+ "mercado": {
+  "instruments": "data/research/simbolos_bloco8_20261126/candidatos_bloco8.csv",
+  "ticker_windows": "data/research/simbolos_bloco8_20261126/janelas_ticker_bloco8.csv",
+  "symbol_dates": "data/research/simbolos_bloco8_20261126/tickers_b3_bloco8.csv",
+  "successions": "data/audits/formacao_v17_20261030/sucessoes_liquidez_v17.csv"
+ },
+ "mercado_de": "data/research/simbolos_bloco8_20261126",
+ "painel_de": "rodada3",
+ "base": {
+  "pasta": "data/live/bases/viva_20261125_rodada3",
+  "arquivos": {
+   "formation_rows": "data/live/bases/viva_20261125_rodada3/observacoes_auditadas.parquet"
+  },
+  "sha256": {
+   "base_principal.parquet": "8bed65390628ae058aad77df6e33b387f59c3e58807bf453a14c394214785b11",
+   "observacoes_auditadas.parquet": "691d3cb46a700a9cb40e3c6761463fb62a0f7a53299dfe86231e007ab27760e0",
+   "config_used.json": "81be8ed3059422b2deffe62ce947d5126338b53248536ba23050469a2c892987"
+  }
+ },
+ "conferencias": {
+  "conferir_leitura": {
+   "ok": true,
+   "relatorio": "C:\\motor_execucoes\\vivo_rodada3_base\\publicacao\\release\\conferencias\\conferencia_leitura.json",
+   "erro": null
+  },
+  "conferir_catalogo": {
+   "ok": true,
+   "relatorio": "C:\\motor_execucoes\\vivo_rodada3_base\\publicacao\\release\\conferencias\\conferencia_catalogo.json",
+   "erro": null
+  }
+ }
+}

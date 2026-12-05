@@ -1,0 +1,39 @@
+﻿item,afirmado,medido,veredito,nota
+"cobertura dezembro_formacao 2010-12 (valor, indice, tabela, sem FRE, sem preco, outra)","(177, 25, 14, 2, 4, 0)","(177, 25, 14, 2, 4, 0)",confirmada,"universo do mes 222; contando tambem Capital Autorizado, indice/tabela seriam 12/27"
+"cobertura dezembro_formacao 2011-12 (valor, indice, tabela, sem FRE, sem preco, outra)","(218, 4, 6, 1, 5, 0)","(218, 4, 6, 1, 5, 0)",confirmada,"universo do mes 234; contando tambem Capital Autorizado, indice/tabela seriam 0/10"
+"cobertura mensal 2010-12 (valor, indice, tabela, sem FRE, sem preco, outra)","(31, 180, 2, 5, 4, 0)","(31, 180, 2, 5, 4, 0)",confirmada,"universo do mes 222; contando tambem Capital Autorizado, indice/tabela seriam 178/4"
+"cobertura mensal 2011-03 (valor, indice, tabela, sem FRE, sem preco, outra)","(52, 162, 6, 3, 4, 0)","(52, 162, 6, 3, 4, 0)",confirmada,"universo do mes 227; contando tambem Capital Autorizado, indice/tabela seriam 158/10"
+"cobertura mensal 2011-06 (valor, indice, tabela, sem FRE, sem preco, outra)","(184, 27, 16, 2, 3, 0)","(184, 27, 16, 2, 3, 0)",confirmada,"universo do mes 232; contando tambem Capital Autorizado, indice/tabela seriam 14/29"
+"cobertura mensal 2011-09 (valor, indice, tabela, sem FRE, sem preco, outra)","(191, 20, 17, 1, 4, 1)","(191, 20, 17, 1, 4, 1)",confirmada,"universo do mes 234; contando tambem Capital Autorizado, indice/tabela seriam 8/29"
+"cobertura mensal 2011-12 (valor, indice, tabela, sem FRE, sem preco, outra)","(193, 18, 17, 1, 4, 1)","(193, 18, 17, 1, 4, 1)",confirmada,"universo do mes 234; contando tambem Capital Autorizado, indice/tabela seriam 6/29"
+"cobertura mensal 2012-03 (valor, indice, tabela, sem FRE, sem preco, outra)","(195, 16, 18, 1, 3, 1)","(195, 16, 18, 1, 3, 1)",confirmada,"universo do mes 234; contando tambem Capital Autorizado, indice/tabela seriam 5/29"
+"FRE a baixar: documentos, companhias","(411, 192)","(411, 192)",confirmada,
+FRE a baixar de 2011-06 em diante,"(112, 44)","(112, 44)",confirmada,
+"37 linhas sem valor: 2011-06, 2011-09, 2012-03, 2012-06","(37, 4, 2, 27, 4)","(37, 4, 2, 27, 4)",confirmada,linhas ate 06/2012: 353
+"33 linhas ate 2012-03: indice, tabela, fora dos dois","(17, 11, 5)","(17, 11, 5)",confirmada,"as de fora: {'sem preco': 3, 'sem': 1, 'tabela': 1}"
+serie_v2 x documental: acima de 15% em 316,"(316, 34)","(316, 34)",confirmada,"base no documental; com base na serie 33; em |log| acima de ln 1,15: 34"
+20 de 180 do plano,nao reproduzido,31 de 222 (mensal) e 177 de 222 (dezembro); o texto 20 de 180 nao foi achado nos .md de docs e data/audits,nao verificavel,sem o texto original nao da para saber o universo
+"TIET3, TIET4 e TIET11: ano do primeiro pregao","['2016', '2016', '2016']","['2016', '2016', '2016']",confirmada,"[('TIET11', '2016-01-04'), ('TIET3', '2016-01-14'), ('TIET4', '2016-01-04')]"
+"VSPT3: pregoes fator 1, minimo, maximo, pregoes fator 1.000.000, data","(21, 0.7, 3.07, 1, '2016-11-21')","(21, 0.7, 3.07, 1, '2016-11-21')",confirmada,
+VSPT3: fator do arquivo original igual ao do parquet (2010 e 2016),True,True,confirmada,15 pregoes nos dois ZIPs originais
+VSPT3: o volume nao decide,com o fator gravado bate nos dois casos,"razao volume/(preco medio x quantidade/fator) entre 1.0000 e 1.0057; trocar so o fator para 1.000.000 reduz o volume dos 21 pregoes de R$ 109,266 para R$ 0.1093",confirmada,a conta bate por construcao
+VSPT3: preco por milhao com o fator errado no arquivo,isso indica (inferencia),"so trocando o fator, os 32 negocios de 26/10/2016 somariam R$ 0,047; em 21/11/2016 ha um negocio real de R$ 1,50 (1.000.000 de acoes)",corrigir,"trocar a redacao: o capital favorece preco por milhao, mas trocar so o fator da volume muito baixo. Outra hipotese e a quantidade tambem estar em milhoes. Nenhuma das duas esta provada; as duas dao o mesmo preco por acao, e a diferenca afeta so volume e liquidez"
+"simbolos com mais de um fator, 2010-2016",9,9,confirmada,mercado a vista (parquets COTAHIST_VISTA): CBEE3 CEGR3 TELB3 TELB4 TOYB3 TOYB4 TUPY3 TUPY4 VSPT3
+"FRE 2108: ON, PN, capital","(210197577031248, 66665012, 1722965684.34)","(210197577031248, 66665012, 1722965684.34)",confirmada,
+capital por milhao de acoes (FRE 2108),8.2,8.2,confirmada,
+FRE 65138: ON na aprovacao de 11/10/2016; FRE 60113 sem tabela,"(367645433926725, True)","(367645433926725, True)",confirmada,
+Centro-Atlantica: escala por milhao,"indicio, falta documento da B3","aumento de 11/10/2016: R$ 2,835,892,857.59 / 157447856895477 acoes = R$ 18.01 por milhao (preco declarado no FRE 65138: [1.801e-05]). Aumento de 29/04/2010: o FRE declara 16,29 ""R$ por Unidade"", mas valor/quantidade da [16.29] por milhao",confirmada,indicio novo a favor da escala por milhao no capital; nao prova o fator do pregao
+Centro-Atlantica: linhas com market_value (R$ tri ou mi),"[('2016-06', 631), ('2016-09', 641), ('2016-12', 315)]","[('2016-06', 631), ('2016-09', 641), ('2016-12', 315)]",confirmada,
+market_value_reference da Centro-Atlantica na mesma escala em outras datas,True,True,confirmada,"acima de R$ 100 tri em ['2012-06', '2012-09', '2013-12', '2016-09']"
+Centro-Atlantica na base de estudo,0,0,confirmada,
+"AES Tiete: pregoes, datas e ISINs","[('GETI3', 1484, '2010-01-04', '2015-12-30', 1), ('GETI4', 1484, '2010-01-04', '2015-12-30', 1)]","[('GETI3', 1484, '2010-01-04', '2015-12-30', 1), ('GETI4', 1484, '2010-01-04', '2015-12-30', 1)]",confirmada,
+AES Tiete: todas as formacoes de 2012-06 a 2015-12 tem valor,"['2012-06', '2012-09', '2012-12', '2013-03', '2013-06', '2013-09', '2013-12', '2014-03', '2014-06', '2014-09', '2014-12', '2015-03', '2015-06', '2015-09', '2015-12']","['2012-06', '2012-09', '2012-12', '2013-03', '2013-06', '2013-09', '2013-12', '2014-03', '2014-06', '2014-09', '2014-12', '2015-03', '2015-06', '2015-09', '2015-12']",confirmada,"15 com valor; sem valor: ['2011-06', '2011-09', '2011-12', '2012-03', '2016-03']"
+AES Tiete na base: meses sem valor,['2012-03'],['2012-03'],confirmada,
+AES Tiete: primeira quantidade mensal,"('2012-04', '16450', '2012-04-25')","('2012-04', '16450', '2012-04-25')",confirmada,
+AES Tiete: FRE 8339 com zero na tabela; seis datas so no indice,"(0.0, ['indice', 'indice', 'indice', 'indice', 'indice', 'indice'])","(0.0, ['indice', 'indice', 'indice', 'indice', 'indice', 'indice'])",confirmada,
+"ticker v17: linhas, nulas, por referencia, todas as formacoes","(19229, 7653, 1959, 8675, 1975, 8719)","(19229, 7653, 1959, 8675, 1975, 8719)",confirmada,
+ticker: mesma raiz entre as 1.959,1002,1002,confirmada,
+exemplos PETR4/PETR3 e GUAR3/RIAA3 entre as divergentes,True,True,confirmada,
+"ticker bloco8_3: linhas, nulas, por referencia, todas as formacoes","(19537, 7961, 1959, 8675, 1975, 8719)","(19537, 7961, 1959, 8675, 1975, 8719)",confirmada,
+uma referencia em varias formacoes,um ticker por referencia nao tem resposta unica,44 referencias em mais de uma formacao; 2 com mais de um ticker,confirmada,"vale, mas o caso e raro"
+origem de 1.957 de 8.668,filtro nao encontrado,"1480 contagens testadas em 182 colunas; 28 a ate 3 linhas e 2 divergencias; exatas: [('exit_traded_b3_3m', 'False', False, 'por referencia'), ('exit_traded_b3_3m', 'True', True, 'por referencia')]",nao verificavel,"os dois acertos exatos sao o mesmo filtro. A coluna diz que so a B3 comprova o fim do retorno, sem ligacao com ticker, e tira 7 referencias; muitos filtros vizinhos quase batem. Hipotese, nao explicacao. O git so mostra o commit do texto (9f47a8e0), e as pastas procuradas nao trazem o script"
