@@ -1,7 +1,7 @@
 {
- "versao": "quebras_excecoes_20261130",
- "data": "2026-11-30",
- "decisao": "Regra do pesquisador de 29/11/2026 (5a): TTM somado que cruza uma quebra usa a rota do acumulado, marcado, ou fica vazio; aqui, as células cujos documentos foram lidos; proven_value aceito pelo pesquisador em 30/11/2026 (valor montado dos documentos entregues até o corte, marcado)",
+ "versao": "quebras_excecoes_20261205",
+ "data": "2026-12-05",
+ "decisao": "Regra do pesquisador de 29/11/2026 (5a): TTM somado que cruza uma quebra usa a rota do acumulado, marcado, ou fica vazio; aqui, as células cujos documentos foram lidos; proven_value aceito pelo pesquisador em 30/11/2026 (valor montado dos documentos entregues até o corte, marcado); 05/12/2026: células da 011207 e da 022012 lidas nos documentos, e nota explicativa conhecida no corte vale como prova da ponte de reclassificação (decisão do pesquisador)",
  "excecoes": [
   {
    "company_id": "BR_CVM_004448",
@@ -186,6 +186,75 @@
     "3.01.03"
    ],
    "known_at": "2026-08-12"
+  },
+  {
+   "company_id": "BR_CVM_011207",
+   "consolidated": true,
+   "reference_date": "2013-09-30",
+   "action": "proven_value",
+   "motivo": "os ITRs só trazem colunas acumuladas e os dados abertos gravam o trimestre como zero; anual 2012 da DFP 2012 v1 (entregue 33 min antes do ITR 3T13; consolidado = individual, sem controlada até 16/09/2013) + 9M13 − 9M12 do ITR 3T13; vale nas duas visões",
+   "proof": "data/audits/receita_ttm_011207_022012_20261205/prova.md",
+   "value": 9178000,
+   "documents": [
+    "36116",
+    "36120"
+   ],
+   "accounts": [
+    "3.01"
+   ],
+   "known_at": "2014-04-04"
+  },
+  {
+   "company_id": "BR_CVM_011207",
+   "consolidated": false,
+   "reference_date": "2011-09-30",
+   "action": "keep_sum",
+   "motivo": "os trimestres somados são os verdadeiros, dos comparativos dos ITRs de 2012 (o zero do ITR é coluna inexistente); a rota do acumulado dá o mesmo valor",
+   "proof": "data/audits/receita_ttm_011207_022012_20261205/prova.md"
+  },
+  {
+   "company_id": "BR_CVM_022012",
+   "consolidated": true,
+   "reference_date": "2019-06-30",
+   "action": "keep_sum",
+   "motivo": "o consolidado começa no 2T19 com a Solaris; sem controlada até 31/12/2018, os trimestres individuais anteriores são o consolidado; a rota do acumulado confere (diferença de R$ 2 mil, arredondamento)",
+   "proof": "data/audits/receita_ttm_011207_022012_20261205/prova.md"
+  },
+  {
+   "company_id": "BR_CVM_022012",
+   "consolidated": false,
+   "reference_date": "2018-09-30",
+   "action": "proven_value",
+   "motivo": "reclassificação das vendas de imobilizado de locação para a receita no 3T18 (nota 2.5 do ITR 3T18); anual 2017 na base nova pela nota 32 da DFP 2017 v3 (vendas de 5.017), já entregue no corte; regra do pesquisador de 05/12/2026: nota explicativa conhecida no corte vale como prova da ponte de reclassificação",
+   "proof": "data/audits/receita_ttm_011207_022012_20261205/prova.md",
+   "value": 306832000,
+   "documents": [
+    "72387",
+    "78751"
+   ],
+   "accounts": [
+    "3.01",
+    "nota 32 da DFP 2017 (receita das vendas de imobilizado de locação)"
+   ],
+   "known_at": "2018-11-07"
+  },
+  {
+   "company_id": "BR_CVM_022012",
+   "consolidated": false,
+   "reference_date": "2013-09-30",
+   "action": "proven_value",
+   "motivo": "Divisão de Serviços Industriais vendida e descontinuada (CPC 31) em 2013; anual 2012 sem a divisão pela nota 26 da DFP 2012 (segmento de 213.800), já entregue no corte; regra do pesquisador de 05/12/2026: nota explicativa conhecida no corte vale como prova da ponte de reclassificação",
+   "proof": "data/audits/receita_ttm_011207_022012_20261205/prova.md",
+   "value": 809724000,
+   "documents": [
+    "24656",
+    "32380"
+   ],
+   "accounts": [
+    "3.01",
+    "nota 26 da DFP 2012 (receita do segmento Serviços Industriais)"
+   ],
+   "known_at": "2013-11-06"
   }
  ]
 }

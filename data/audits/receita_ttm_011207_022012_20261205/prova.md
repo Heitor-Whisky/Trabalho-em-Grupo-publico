@@ -3,7 +3,7 @@
 ## Base, fontes e arquivos
 
 - **Base lida:** latest `capunica_base`, cujo painel é igual ao da rodada3. A trilha vem de `C:/motor_execucoes/vivo_rodada3/{pit,restated}/reintegrado/analytical_long.parquet`.
-- **`quebras_excecoes.json`:** não foi editado. Este documento só propõe as entradas.
+- **`quebras_excecoes.json`:** as cinco entradas foram gravadas em 05/12/2026 (versão `quebras_excecoes_20261205`), depois da decisão do pesquisador de 05/12/2026: nota explicativa conhecida no corte vale como prova da ponte de reclassificação. As duas células da Mills ficam `proven_value`. Valem a partir da próxima rodada inteira.
 - **Documentos:** 16 pacotes do RAD, gravados em `C:/motor_execucoes/docs_011207_022012_20261205`. O registro e o sha256 de cada um estão em `fontes.json`.
   - O texto foi extraído com `pdftotext` (`textos.py`), e todo o Python que leu os pacotes rodou com `python -I`.
   - O ITR 3T11 (12833) veio do pacote baixado em 29/11 (`receita_apresentacao_20261129/conferencia_50pct_20261130/documentos/011207/12833.zip`).
