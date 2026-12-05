@@ -271,7 +271,9 @@ def carry(found: pl.DataFrame, previous: Optional[pl.DataFrame], decisions: Opti
     tally["fora_por_decisao"] = rows.filter(leaves).height
     rows = rows.filter(~leaves).with_columns(pl.coalesce("_decisao", pl.lit("pendente")).alias("estado")).drop("_decisao")
     rows = rows.select(list(QUEUE_COLUMNS)).cast(QUEUE_COLUMNS).sort("company_id", "reference_date", "detector", "document_id", "detalhe", nulls_last=True)
-    unmatched = decisions.select(FINDING).join(seen, on=FINDING, how="anti", nulls_equal=True).unique().sort(FINDING, nulls_last=True)
+    # Only decisions read in the previous release's queue must match a finding; older decisions were already applied and their findings left.
+    recent = decisions.filter(pl.col("release") == previous_name) if previous_name else decisions
+    unmatched = recent.select(FINDING).join(seen, on=FINDING, how="anti", nulls_equal=True).unique().sort(FINDING, nulls_last=True)
     tally["decisoes_sem_achado"] = unmatched.to_dicts()
     if receipt is not None:
         receipt |= tally | {"por_estado": dict(sorted(rows["estado"].value_counts().iter_rows()))}

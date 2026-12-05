@@ -148,6 +148,11 @@ def test_a_decision_that_matches_no_finding_is_listed_in_the_receipt(tmp_path):
     receipt = {}
     curation.carry(frame([]), None, None, DOCS, "r2", "r1", receipt)
     assert receipt["decisoes_sem_achado"] == []
+    # a decision read in an older release was already applied: its finding left the queue, so it is not listed
+    older = registry(tmp_path, [decision("d9", detector="quebra_fco") | {"release": "r0"}])
+    receipt = {}
+    curation.carry(frame([]), frame([finding("d1")]), older, DOCS, "r2", "r1", receipt)
+    assert receipt["decisoes_sem_achado"] == []
 
 
 @pytest.mark.parametrize("ends", [True, False])
