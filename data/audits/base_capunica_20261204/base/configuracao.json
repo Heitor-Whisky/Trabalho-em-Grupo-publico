@@ -1,0 +1,36 @@
+{
+ "origem": "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/live/bases/viva_20261125_rodada3/base_rodada.json",
+ "origem_sha256": "c20f4f0b79316e4f1e3df964bca13b35e1d0783794a33528115ac1b6d2d1ace0",
+ "configuracao": "C:/motor_execucoes/vivo_capunica/base/base.json",
+ "configuracao_sha256": "f398fcad8ee1412fc5eb532110cb7c480009ed159a0890a510700aa278f7aa8e",
+ "trocados": {
+  "fallback_panel": {
+   "antes": "C:\\motor_execucoes\\rodada3_formacao\\B\\resultado\\demonstracoes_anteriores.parquet",
+   "depois": "C:\\motor_execucoes\\vivo_capunica\\formacao\\B\\resultado\\demonstracoes_anteriores.parquet",
+   "sha256": "b2f17456a985e077bf3e7cf2323b017a6e5f2eac81041da4eef565fc22ff0376",
+   "sha256_antes": "b2f17456a985e077bf3e7cf2323b017a6e5f2eac81041da4eef565fc22ff0376"
+  },
+  "panel": {
+   "antes": "C:\\motor_execucoes\\rodada3_formacao\\B\\resultado\\painel_formacao.parquet",
+   "depois": "C:\\motor_execucoes\\vivo_capunica\\formacao\\B\\resultado\\painel_formacao.parquet",
+   "sha256": "9965e4b7ace2a8485ed9cdac6a6effd6fb84b6c28174ad760b196ccb8d1a7ac4",
+   "sha256_antes": "e6c25bf2f24f1c2edca3ec67ddf7947907dd252041a3ae89ff72f43e23a56d18"
+  },
+  "returns": {
+   "antes": "C:\\motor_execucoes\\rodada3_formacao\\B\\resultado\\retornos_formacao.parquet",
+   "depois": "C:\\motor_execucoes\\vivo_capunica\\formacao\\B\\resultado\\retornos_formacao.parquet",
+   "sha256": "2aa5672a0ba9a0e55579f3730466c06c3ffe86f35b63da2b67f83750d38199bf",
+   "sha256_antes": "2aa5672a0ba9a0e55579f3730466c06c3ffe86f35b63da2b67f83750d38199bf"
+  },
+  "row_flags": {
+   "antes": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\base_viva_rodada3_20261201\\marcas.csv",
+   "depois": "C:\\motor_execucoes\\vivo_capunica\\marcas\\marcas.csv",
+   "sha256": "981a2d87745d33f6d3fee472855fe9b5fee18e2519236ff91fdd2d432bad9c35",
+   "sha256_antes": "b0d7b3dfcc97a507bffb271fbd5d62fcb17b297a4988f0ef5ccaa7e53ef177a9"
+  }
+ },
+ "insumos_conferidos": 30,
+ "capitalizacao_sha256": "360f93d5bbc3dbada1077e76e5bd621b1ed98b26ac39e028736d6b5aaced9714",
+ "regra_marca": "b",
+ "marcas_sha256": "981a2d87745d33f6d3fee472855fe9b5fee18e2519236ff91fdd2d432bad9c35"
+}

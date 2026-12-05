@@ -1,0 +1,21 @@
+{
+ "resumo_row_flags": {
+  "a": 22,
+  "b": 167,
+  "marcas_novas_na_base": 145,
+  "ok": true
+ },
+ "base_gretl": {
+  "coluna": "capitalizacao_viva_corrigida",
+  "presente": [
+   true,
+   true
+  ],
+  "mesmas_linhas": true,
+  "mudadas": 145,
+  "previstas": 145,
+  "fora_de_0_para_1": [],
+  "iguais_as_previstas": true,
+  "ok": true
+ }
+}

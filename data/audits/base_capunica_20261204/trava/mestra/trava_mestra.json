@@ -1,0 +1,197 @@
+{
+ "execucao": "20261204T222826_cf901120",
+ "rotulos": {
+  "a": "viva_20261125_rodada3",
+  "b": "viva_20261125_capunica"
+ },
+ "entradas": {
+  "viva_20261125_rodada3": {
+   "pasta": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\live\\bases\\viva_20261125_rodada3",
+   "tabela_sha256": "8bed65390628ae058aad77df6e33b387f59c3e58807bf453a14c394214785b11",
+   "linhas": 11771,
+   "colunas": 409
+  },
+  "viva_20261125_capunica": {
+   "pasta": "C:\\motor_execucoes\\vivo_capunica\\base\\resultado",
+   "tabela_sha256": "1afb9d43c0a63f1cd11f1e8372b02aebeeae12eeeb82247f45ef8c846b277080",
+   "linhas": 11771,
+   "colunas": 409
+  }
+ },
+ "tabela": "base_principal.parquet",
+ "chave": [
+  "company_id",
+  "formation_date"
+ ],
+ "tolerancia": {
+  "relative": 1e-12,
+  "absolute": 1e-14
+ },
+ "fontes_das_causas": {
+  "capitalizacao_unica:A:erro_provado": {
+   "celulas_B.csv": "d551fdc94382291cc7f6f3194ef3a58776fe45b3a5cee8f760ddf0f248c0080c"
+  },
+  "capitalizacao_unica:B:recuo_fre": {
+   "celulas_B.csv": "d551fdc94382291cc7f6f3194ef3a58776fe45b3a5cee8f760ddf0f248c0080c"
+  },
+  "capitalizacao_unica:C:NA:escala_contradiz_capital": {
+   "celulas_B.csv": "d551fdc94382291cc7f6f3194ef3a58776fe45b3a5cee8f760ddf0f248c0080c"
+  },
+  "marca:capitalizacao_unica": {
+   "marcas_novas.csv": "77b39121c8bdf420ed6b72df2e5e2c3738472fff1ce6b854128ccef41d633523"
+  }
+ },
+ "causas_sem_celula": [
+  "capitalizacao_unica:C:NA:escala_contradiz_capital"
+ ],
+ "checagens": [
+  {
+   "checagem": "esquema",
+   "situacao": "ok",
+   "descricao": "nomes, tipos e ordem das colunas contra as listas declaradas",
+   "colunas_novas": [],
+   "colunas_retiradas": [],
+   "ordem_igual": true,
+   "tipos_alterados": {},
+   "tipos_declarados": {}
+  },
+  {
+   "checagem": "linhas",
+   "situacao": "ok",
+   "descricao": "linhas novas e retiradas, cada uma com causa pela chave inteira",
+   "novas": 0,
+   "retiradas": 0,
+   "sem_causa": 0,
+   "exemplos_sem_causa": [],
+   "chaves_declaradas_sem_linha": 0
+  },
+  {
+   "checagem": "celulas",
+   "situacao": "ok",
+   "descricao": "toda célula alterada com causa por célula, dentro do limite de magnitude",
+   "total": 1812,
+   "por_tipo": {
+    "comum": 1016,
+    "winsor": 796
+   },
+   "por_situacao": {
+    "com_causa": 1016,
+    "recalculado": 796
+   },
+   "por_mudanca": {
+    "na_valor": 312,
+    "valor_valor": 1500
+   },
+   "por_causa": {
+    "capitalizacao_unica:A:erro_provado": {
+     "celulas": 514,
+     "na_valor": 30,
+     "valor_valor": 484
+    },
+    "capitalizacao_unica:B:recuo_fre": {
+     "celulas": 357,
+     "na_valor": 126,
+     "valor_valor": 231
+    },
+    "limites_recalculados": {
+     "celulas": 796,
+     "na_valor": 156,
+     "valor_valor": 640
+    },
+    "marca:capitalizacao_unica": {
+     "celulas": 145,
+     "valor_valor": 145
+    }
+   },
+   "por_coluna": {
+    "bm": 90,
+    "bm_admissible": 26,
+    "bm_available_from": 25,
+    "bm_known_at_signal": 26,
+    "bm_pl_total": 90,
+    "bm_pl_total_admissible": 26,
+    "bm_pl_total_available_from": 25,
+    "bm_pl_total_known_at_signal": 26,
+    "bm_pl_total_winsor": 117,
+    "bm_pl_total_winsor_w25": 147,
+    "bm_winsor": 119,
+    "bm_winsor_w25": 147,
+    "capitalizacao_viva_corrigida": 145,
+    "complete_mercado": 14,
+    "complete_mercado_anterior": 14,
+    "ln_bm": 90,
+    "ln_bm_admissible": 26,
+    "ln_bm_available_from": 25,
+    "ln_bm_known_at_signal": 26,
+    "ln_bm_winsor": 119,
+    "ln_bm_winsor_w25": 147,
+    "ln_me": 145,
+    "ln_me_available_from": 26,
+    "ln_me_known_at_signal": 26,
+    "market_value": 145
+   },
+   "exemplos_sem_causa": []
+  },
+  {
+   "checagem": "recalculo_winsor",
+   "situacao": "ok",
+   "descricao": "toda cópia winsorizada de B igual a clip(original, lower, upper)",
+   "colunas": 36,
+   "celulas_divergentes": 0,
+   "valores_sem_limite": {},
+   "exemplos": []
+  },
+  {
+   "checagem": "limites",
+   "situacao": "ok",
+   "descricao": "limites alterados com causa por variável e data; os limites são comparados, não recalculados",
+   "celulas_alteradas": 210,
+   "linhas_alteradas": 76,
+   "por_situacao": {
+    "com_causa": 210
+   },
+   "exemplos_sem_causa": []
+  },
+  {
+   "checagem": "recalculo_historico",
+   "situacao": "ok",
+   "descricao": "colunas de histórico de B iguais à contagem",
+   "colunas": [
+    "company_rows_main",
+    "company_rows_common",
+    "prior_eligible_formations"
+   ],
+   "celulas_divergentes": 0,
+   "exemplos": []
+  },
+  {
+   "checagem": "dicionario",
+   "situacao": "ok",
+   "descricao": "variáveis alteradas, novas e retiradas iguais às listas declaradas",
+   "alteradas": [],
+   "novas": [],
+   "retiradas": [],
+   "declaradas": {
+    "altered": [],
+    "added": [],
+    "removed": []
+   }
+  },
+  {
+   "checagem": "cenarios",
+   "situacao": "ok",
+   "descricao": "contagens dentro da tolerância; cenários novos e retirados iguais às listas declaradas",
+   "novos": [],
+   "retirados": [],
+   "contagens_alteradas": {},
+   "acima_da_tolerancia": {},
+   "tolerancia": {
+    "observations": 15,
+    "companies": 2
+   }
+  }
+ ],
+ "tudo_ok": true,
+ "configuracao_sha256": "d4b9dd61e63410c43f49834977629df6a084cd74704555ecb60bffc1e41073d8",
+ "codigo_sha256": "0b7b0bdc5acb06713f16042a23d2fe7b90e63c10d727be9810b1c2ecd2ad3de7"
+}
