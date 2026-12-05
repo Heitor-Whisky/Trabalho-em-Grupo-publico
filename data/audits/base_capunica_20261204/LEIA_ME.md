@@ -260,3 +260,43 @@ A pasta `data/` é ignorada pelo git: versione com `git add -f`, um arquivo de c
 - `formacao/`, `marcas/` (na regra b), `base/configuracao.json`, `trava.json`, `trava/` e `conferencia_kit.json`.
 
 Adicione-os antes de rodar a suíte, porque `test_docs_links.py` confere os links contra `git ls-files`.
+
+## Resultado
+
+### Cadeia (05/12/2026, 01:23 a 01:29 UTC, no commit e3fbcab)
+
+Todos os passos saíram com código 0. Os logs estão em `execucao/`.
+
+- `comparar_formacao`: 230 células de `market_value` em A e em B, todas com causa.
+- `marcas.py`: 230 marcas novas (255 ao todo).
+- `trava.py`: `tudo_ok`. Os 76 limites que mudaram têm prova, 0 cenários mudaram e 145 marcas novas entram na base.
+- Na `base_principal`, a previsão se confirmou: 26 linhas ganham valor de mercado, 119 trocam e 0 perdem.
+- `complete_mercado`: 14 linhas entram e nenhuma sai (de 9.522 para 9.536).
+- `conferir_kit --so-colunas` deu `tudo_ok`, e no `--so-montar` as conferências da leitura e do catálogo deram ok.
+
+### Registro no catálogo (05/12/2026, 02:03 a 02:04 UTC, no commit 65089b02)
+
+O pesquisador confirmou por escrito, às 02:03 UTC: "Confirmo registrar capunica_base como latest".
+
+**O que foi feito:**
+- Antes do registro, guardei uma cópia do catálogo em `data/live/catalogo_live_antes_capunica_20261205.json`. Há outra cópia em `execucao/catalogo_live_antes_registro.json`. O sha256 das duas é `cb39ca084ab6ae0a641d3979ba3257d8dc32187cfc0452fbbd3aae1e88feadc5`, igual ao do catálogo antes.
+- O comando foi `atualizar base capunica_base --base data/live/bases/viva_20261125_capunica --anterior rodada3_base`. Ele saiu com código 0, em 1,3 min, com pico de 2,7 GB. O log está em `execucao/registro.log`.
+
+**Resultado:**
+- O catálogo depois tem sha256 `43062bc90d766248c465a7e5b3ee1c381035f84e844d98eb0aa626932e129a09`.
+- O `latest` passou de `rodada3_base` para `capunica_base`. As 6 entradas antigas continuam no catálogo, sem nenhuma mudança: `bloco7_1`, `bloco8_1`, `bloco8_2`, `bloco8_3`, `rodada3` e `rodada3_base`.
+- `Fundamentals("latest")` lê `capunica_base`.
+- `data/live/capunica_base` tem 45 arquivos (527 MB). O painel é o mesmo da `rodada3_base`, com sha256 `c4dabc66…`.
+- As conferências do registro (`conferir_leitura` e `conferir_catalogo`) deram ok.
+
+**sha256 da base** (`data/live/bases/viva_20261125_capunica`):
+- `base_principal.parquet`: `1afb9d43c0a63f1cd11f1e8372b02aebeeae12eeeb82247f45ef8c846b277080`
+- `observacoes_auditadas.parquet`: `e434999885fd5193df70cf85487f9d024a815fa42186b0b78ce43f97ac549c16`
+- `config_used.json`: `1f7067a6db489f81601acc44d148920decd5742b1072ce64742f06de24c69230`
+
+**Os protegidos ficaram iguais:**
+- `bloco8_3/painel_fundamentos.parquet`: `47b3e2b6…`
+- `viva_20261125_auditoria/base_principal.parquet`: `02b74ab3…`
+- `viva_20261125_rodada3/base_principal.parquet`: `8bed6539…`
+
+Os arquivos de `data/live` não são versionados.
