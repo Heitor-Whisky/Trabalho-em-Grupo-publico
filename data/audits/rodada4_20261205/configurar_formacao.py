@@ -1,4 +1,6 @@
-"""Passo 8: as configurações das formações A e B sobre o painel da rodada4, copiadas das da capunica (C:/motor_execucoes/vivo_capunica/formacao/<A|B>/formacao.json).
+"""Passo 8: as configurações das formações A e B sobre o painel da rodada4, copiadas das da capunica refeita pelo passo 7a
+(C:/motor_execucoes/vivo_capunica_refeita/formacao/<A|B>/formacao.json: a configuração da capunica, com a saída na pasta refeita; a prova de que ela é a da capunica está em
+base_viva/capunica_refeita/prova.json, conferida por approved_base_preflight).
 
 Executar da raiz, depois de preflight_base.py: python data/audits/rodada4_20261205/configurar_formacao.py
 Mudam só inputs.panel (do painel da rodada3 para data/live/rodada4/painel_fundamentos.parquet, com o sha256 que preflight_base.py conferiu) e output
@@ -58,7 +60,7 @@ def main():
         summary[run] = {"origem": str(old / "formacao.json").replace("\\", "/"), "origem_sha256": sha(old / "formacao.json"),
                         "configuracao": str(folder / "formacao.json").replace("\\", "/"), "insumos_conferidos": checked,
                         "painel": {"antes": before, "antes_sha256": old_panel_sha, "depois": new["inputs"]["panel"], "depois_sha256": pre["checagens"]["painel"]["sha256"]},
-                        "codigo_identidade_capunica": manifest.get("code_identity")}
+                        "codigo_identidade_capunica_refeita": manifest.get("code_identity")}
     if sha(PANEL) != pre["checagens"]["painel"]["sha256"]:
         raise SystemExit("o painel da rodada4 mudou depois de preflight_base.py")
     for folder, new in writes.items():

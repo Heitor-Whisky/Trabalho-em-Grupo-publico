@@ -15,7 +15,7 @@ from pathlib import Path
 import polars as pl
 
 from comum import (ACCEPTED, BASE_LABEL, CAP_LOG, CAPUNICA, CATALOG, CELL, COMPANION, DERIVED, DIRECT, FOLLOW, FORMATION, KEY, LABEL,
-                   LAYERS, LIVE, NEW_BASE, NEW_EXCEPTIONS, NO_CAUSE, NOISE, O, PANEL_OF_PREVIOUS, PK, R, RULE_ID, RUN, RUN_BASE, SUMMARY,
+                   LAYERS, LIVE, NEW_BASE, NEW_EXCEPTIONS, NO_CAUSE, NOISE, O, OLD_FORMATION, PANEL_OF_PREVIOUS, PK, R, RULE_ID, RUN, RUN_BASE, SUMMARY,
                    approved, canonical, cells_name, identity, norm, read_json, rel, require_snapshot, sha)
 
 # --- caminhos ------------------------------------------------------------------------------------------------------------------------------------
@@ -36,6 +36,10 @@ OLD_LAYERS_B8 = R / "base_viva_bloco8_20261126"
 CAP_COMPARISON = CAPUNICA / "formacao/comparacao.json"  # o sha256 do painel_formacao.parquet da B que a capunica_base leu
 CAP_TRAVA = CAPUNICA / "trava.json"  # os sha256 da base da capunica (base_principal, observacoes_auditadas, config_used, manifest, base.json)
 CAP_MARKS = CAPUNICA / "marcas/camada.json"  # o sha256 do marcas.csv e do log_marca.csv da regra b
+CAP_FORMATION_CONFIG = CAPUNICA / "formacao/configuracao.json"  # a origem, os insumos e a capitalização das configurações A e B da formação da capunica
+CAP_BASE_CONFIG = CAPUNICA / "base/configuracao.json"  # o sha256 dos três arquivos da formação B que a base da capunica leu
+REFEITA = "base_viva/capunica_refeita/prova.json"  # o resultado do passo 7a (refazer_formacao_capunica.py): a formação refeita é a da capunica
+REFEITA_SCRIPT = O / "refazer_formacao_capunica.py"
 LINEAGE_DERIVED = {"revenue_ttm_yoy": {"fontes": ["revenue_ttm"], "meses": [0, 12]}}  # como a base da rodada3: o crescimento segue a receita
 LAYER_OUTPUTS = ("metadados.parquet", "revisoes_conhecidas_por_linha.csv", "equivalencia_escopo_b3.csv", "equivalencia_escopo_b3_teste.csv", "marcas.csv")
 # As marcas que leem a trilha do TTM (base.ttm_conflicts, base.presentation_break, base.mixed_perimeter): só podem mudar numa linha cuja demonstração é chave de exceção.
@@ -59,13 +63,33 @@ def guard_published() -> None:
 
 
 # --- aprovações ------------------------------------------------------------------------------------------------------------------------------------
-BASE_IDENTITY = (O / "comum.py", O / "base_comum.py", O / "preflight_base.py", CAP_LOG, CAP_COMPARISON, CAP_TRAVA, CAP_MARKS)
+BASE_IDENTITY = (O / "comum.py", O / "base_comum.py", O / "preflight_base.py", CAP_LOG, CAP_COMPARISON, CAP_TRAVA, CAP_MARKS, CAP_FORMATION_CONFIG, CAP_BASE_CONFIG,
+                 REFEITA_SCRIPT, O / REFEITA)
+REFEITA_IDENTITY = (O / "comum.py", O / "base_comum.py", REFEITA_SCRIPT, CAP_FORMATION_CONFIG, CAP_COMPARISON, CAP_BASE_CONFIG)
+
+
+def refeita_digests() -> dict:
+    """{caminho relativo a OLD_FORMATION: sha256} de todo arquivo da formação refeita (A e B: formacao.json e resultado/), sem seguir link."""
+    if not OLD_FORMATION.exists():
+        return {}
+    return {p.relative_to(OLD_FORMATION).as_posix(): sha(p) for p in sorted(OLD_FORMATION.rglob("*")) if p.is_file() and not p.is_symlink()}
+
+
+def approved_refeita() -> dict:
+    """base_viva/capunica_refeita/prova.json aprovado (passo 7a), com o código e os registros da capunica de então, e cada arquivo da formação refeita com o sha256 que a
+    prova gravou: a pasta fica fora do retrato das protegidas, e é esta conferência que a guarda."""
+    result = approved(REFEITA, REFEITA_IDENTITY)
+    if result.get("sha256") != refeita_digests():
+        raise SystemExit(f"a formação refeita da capunica ({OLD_FORMATION}) não é a que {REFEITA} provou: rode refazer_formacao_capunica.py (passo 7a) de novo")
+    return result
 
 
 def approved_base_preflight() -> dict:
-    """base_viva/preflight.json aprovado, com o código e os registros da capunica de então, e o painel registrado ainda o conferido."""
+    """base_viva/preflight.json aprovado, com o código e os registros da capunica de então, o painel registrado ainda o conferido e a formação refeita da capunica ainda a
+    provada (approved_refeita)."""
     result = approved("base_viva/preflight.json", BASE_IDENTITY)
     require_snapshot()
+    approved_refeita()
     if read_json(CATALOG).get("latest") not in (LABEL, BASE_LABEL):
         raise SystemExit(f"o latest do catálogo não é mais {LABEL}: rode preflight_base.py de novo")
     if sha(PANEL) != result["checagens"]["painel"]["sha256"]:

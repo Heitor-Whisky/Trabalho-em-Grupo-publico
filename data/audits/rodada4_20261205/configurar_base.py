@@ -12,6 +12,9 @@ Trocam só os insumos que decorrem do painel:
 - output.
 Todo outro insumo (universo, cadastro, mercado, capitalização, cenários) fica, com o sha256 que o manifest da viva_20261125_capunica registrou. A configuração de origem tem de
 ter o sha256 que a trava da capunica registrou para base.json, e cada insumo trocado tem de partir do arquivo que a capunica_base leu. A pasta nova não pode existir.
+O staging da capunica foi apagado em 05/12/2026: os insumos que base_rodada.json cita nele são lidos de quem os substitui (comum.capunica_source): a formação B, da refeita
+pelo passo 7a; a camada de marcas, da cópia em viva_20261125_capunica/marcas.csv. O sha256 lido tem de ser o que o manifest da viva_20261125_capunica registrou para o caminho
+citado, como antes.
 Depois: python -m marketdata prepare-estimation C:/motor_execucoes/vivo_rodada4_base/base/base.json
 Saída: base_viva/base/configuracao.json.
 """
@@ -21,12 +24,12 @@ from pathlib import Path
 import polars as pl
 
 from base_comum import B_O, CAP_TRAVA, DOCUMENTS, PANEL, PANEL_CELLS, approved_layers, guard_published
-from comum import (ACCEPTED, CORRECOES_V17, CORRECTIONS_NAME, FORMATION, FORMATION_FILES, LAYERS, OLD_BASE, REMOVED_CORRECTIONS, RUN_BASE, assert_writable, norm, plain,
-                   read_json, require_snapshot, retire_corrections, sha, strings, write_json)
+from comum import (ACCEPTED, CORRECOES_V17, CORRECTIONS_NAME, FORMATION, FORMATION_FILES, LAYERS, OLD_BASE, REMOVED_CORRECTIONS, RUN_BASE, STALE_STAGING, assert_writable,
+                   capunica_source, norm, plain, read_json, require_snapshot, retire_corrections, sha, strings, write_json)
 
 LAYER_FILES = {"lineage": "metadados.parquet", "scope_equivalence": "equivalencia_escopo_b3.csv", "row_flags": "marcas.csv"}
 RELEASE_FILES = {"documents": DOCUMENTS, "scale_panel": PANEL}
-STALE = ("vivo_capunica/formacao", "base_viva_rodada3_20261201", "data/live/rodada3/", "viva_20261125_capunica/marcas.csv")
+STALE = (STALE_STAGING, "base_viva_rodada3_20261201", "data/live/rodada3/", "viva_20261125_capunica/marcas.csv")
 
 
 def main():
@@ -43,8 +46,9 @@ def main():
     recorded = {norm(k): v for k, v in read_json(OLD_BASE / "manifest.json")["inputs"].items()}
     inputs, new = cfg["inputs"], json.loads(json.dumps(cfg))
     replace = {**{k: FORMATION / "B/resultado" / f for k, f in FORMATION_FILES.items()}, **{k: LAYERS / f for k, f in LAYER_FILES.items()}, **RELEASE_FILES}
-    wrong = [f"{k}: {inputs.get(k)}" for k in [*replace, "value_corrections"]
-             if not inputs.get(k) or not Path(inputs[k]).exists() or recorded.get(norm(inputs[k])) != sha(inputs[k])]
+    sources = {k: capunica_source(inputs[k]) for k in [*replace, "value_corrections"] if inputs.get(k)}
+    wrong = [f"{k}: {inputs.get(k)} (lido de {sources.get(k)})" for k in [*replace, "value_corrections"]
+             if k not in sources or not sources[k].exists() or recorded.get(norm(inputs[k])) != sha(sources[k])]
     if wrong:
         raise SystemExit(f"insumos da configuração da capunica fora do que ela leu: {wrong}")
     for k, p in replace.items():
@@ -55,7 +59,7 @@ def main():
         (out / name).unlink(missing_ok=True)
     if CORRECOES_V17 != "so_sobre_valor_corrigido":
         raise SystemExit(f"CORRECOES_V17 = {CORRECOES_V17!r}: esta cadeia só implementa a decisão de 01/12/2026")
-    original_path = Path(inputs["value_corrections"])
+    original_path = sources["value_corrections"]
     original = pl.read_csv(original_path, infer_schema_length=0)
     kept, removed = retire_corrections(original, pl.read_csv(PANEL_CELLS, infer_schema_length=0))
     bad_removed = removed.filter(~pl.col("classe").is_in(list(ACCEPTED)))
@@ -90,7 +94,8 @@ def main():
     if sha(RUN_BASE / CORRECTIONS_NAME) != sha(out / CORRECTIONS_NAME):
         raise SystemExit("a cópia das correções na pasta da base difere da versionada")
     (RUN_BASE / "base.json").write_text(json.dumps(new, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
-    insumos = {k: {"depois": new["inputs"][k], "sha256": {new["inputs"][k]: sha(new["inputs"][k])}, "antes": inputs[k]} for k in swapped}
+    insumos = {k: {"depois": new["inputs"][k], "sha256": {new["inputs"][k]: sha(new["inputs"][k])}, "antes": inputs[k],
+                   "antes_lido_de": str(sources[k]).replace("\\", "/"), "antes_sha256": sha(sources[k])} for k in swapped}
     insumos |= {k: {"depois": new["inputs"][k], "sha256": v} for k, v in kept_inputs.items()}
     summary = {"origem": str(old_path).replace("\\", "/"), "origem_sha256": sha(old_path), "configuracao": str(RUN_BASE / "base.json").replace("\\", "/"),
                "configuracao_sha256": sha(RUN_BASE / "base.json"), "trocados": swapped, "insumos": insumos,

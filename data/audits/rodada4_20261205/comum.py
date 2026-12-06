@@ -85,14 +85,24 @@ FOLLOWS = {"round7__revenue_ttm": "revenue_ttm"}
 PROTECTED = [LIVE / "bloco8_3", LIVE / "bases/viva_20261125_auditoria", LIVE / "rodada3", LIVE / "bases/viva_20261125_rodada3", LIVE / "bases/viva_20261125_capunica",
              ENGINE / "vivo_rodada3*", ENGINE / "rodada3_formacao", ENGINE / "rodada3_base", ENGINE / "auditoria_20261128_*", ENGINE / "ebitda_divulgado_20261129",
              ROOT / "data/audits/ebitda_divulgado_calibracao_20261129"]
-# As outras pastas que a cadeia lê e não escreve.
+# As outras pastas que a cadeia lê e não escreve. vivo_capunica e vivo_capunica_base foram apagadas em 05/12/2026 (autorizado): ficam na lista para o retrato as registrar
+# ausentes; se uma delas voltar a existir, todo passo para (require_snapshot). Nenhum passo as lê (a formação da capunica é a refeita, OLD_FORMATION).
 READ_ONLY = [LIVE / PREVIOUS, LIVE / "rodada3_base", ENGINE / "vivo_capunica", ENGINE / "vivo_capunica_base", ENGINE / "vivo_base_v17", R / "base_viva_rodada3_20261201",
              R / "ff3_capitalizacao_unica_20261203", R / "ff3_capitalizacao_auditoria_20261128", SAFRA]
 
 # --- a base viva sobre o painel novo ----------------------------------------------------------------------------------------------------------------
 OLD_BASE = LIVE / "bases/viva_20261125_capunica"
 NEW_BASE = LIVE / "bases/viva_20261125_rodada4"
-OLD_FORMATION = ENGINE / "vivo_capunica/formacao"
+# A formação A/B da capunica. A original (C:/motor_execucoes/vivo_capunica/formacao) foi apagada em 05/12/2026; o passo 7a (refazer_formacao_capunica.py) a refaz aqui, com a
+# configuração e os insumos da capunica, e prova que é a mesma (base_viva/capunica_refeita/prova.json): painel_formacao.parquet com o sha256 que
+# base_capunica_20261204/formacao/comparacao.json gravou, os outros arquivos iguais byte a byte aos da rodada3_formacao, como a comparação da capunica achou. A pasta fica fora do
+# retrato das protegidas (o 7a a cria depois do preflight): cada passo que a lê confere o sha256 de cada arquivo contra a prova (base_comum.approved_refeita), e
+# assert_writable recusa escrita nela fora do 7a.
+OLD_FORMATION = ENGINE / "vivo_capunica_refeita/formacao"
+DELETED_CAPUNICA = ENGINE / "vivo_capunica"  # o staging apagado; a configuração da base da capunica (base_rodada.json) ainda cita a formação B e a camada de marcas dele
+R3_FORMATION = ENGINE / "rodada3_formacao"  # a formação de onde a capunica partiu (protegida); a capunica mudou nela só a capitalização
+CAP_CAPITALIZATION = R / "ff3_capitalizacao_unica_20261203/capitalizacao_documental_contemporanea.parquet"  # a capitalização única que a formação da capunica leu
+STALE_STAGING = "vivo_capunica"  # nenhuma configuração nova (formação B, base) pode citar o staging da capunica: o apagado nem a formação refeita
 OLD_LAYERS = R / "base_viva_rodada3_20261201"  # metadados, revisões e catálogo B3 que a capunica_base leu (os da rodada3)
 OLD_MARKS = OLD_BASE / "marcas.csv"  # a camada de marcas que a capunica_base leu (regra b), copiada para a base por copiar.py
 CAPUNICA = ROOT / "data/audits/base_capunica_20261204"
@@ -190,8 +200,8 @@ def _inside(path, folder) -> bool:
 
 
 def assert_writable(*paths) -> None:
-    """Para antes de escrever dentro de uma pasta protegida ou só de leitura (globos incluídos)."""
-    bad = [str(p) for p in paths for f in (*PROTECTED, *READ_ONLY) if _inside(p, f)]
+    """Para antes de escrever dentro de uma pasta protegida ou só de leitura (globos incluídos), ou da formação refeita da capunica (só o passo 7a a escreve)."""
+    bad = [str(p) for p in paths for f in (*PROTECTED, *READ_ONLY, OLD_FORMATION) if _inside(p, f)]
     if bad:
         raise SystemExit(f"escrita recusada em pasta protegida ou só de leitura: {bad}")
 
@@ -623,3 +633,16 @@ def limit_proven(values_a: dict, values_b: dict, recorded_a: tuple, recorded_b: 
     outside = [k for k in differs if k not in caused]
     return {"recalculado_igual_a": same_a, "recalculado_igual_b": same_b, "linhas_que_mudaram": differs, "linhas_sem_causa": outside,
             "provada": bool(same_a and same_b and differs and not outside)}
+
+
+def capunica_source(path):
+    """De onde ler hoje um insumo que a configuração da base da capunica (base_rodada.json) cita no staging apagado (DELETED_CAPUNICA): a formação passa à refeita
+    (OLD_FORMATION, mesmo caminho relativo) e a camada de marcas à cópia que copiar.py da capunica pôs na base (OLD_MARKS). Outro caminho fica como está. O sha256 de quem
+    responde tem de ser o que o manifest da base da capunica registrou para o caminho citado (configurar_base.py)."""
+    text = str(path).replace("\\", "/")
+    formation = norm(DELETED_CAPUNICA / "formacao") + "/"
+    if text.casefold().startswith(formation):
+        return OLD_FORMATION / text[len(formation):]
+    if text.casefold() == norm(DELETED_CAPUNICA / "marcas/marcas.csv"):
+        return OLD_MARKS
+    return Path(path)

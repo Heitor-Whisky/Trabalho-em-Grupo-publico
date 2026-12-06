@@ -7,8 +7,10 @@ Confere, e para (código 1) no que não estiver como esperado:
 - conferencia_painel.json e conferencia_calculo.json aprovaram, e o painel registrado (data/live/rodada4) tem o sha256 de cada arquivo conferido no staging; o latest do
   catálogo é rodada4, com anterior capunica_base. O registro remonta o release (publicar sem --so-montar refaz a publicação): se algum sha256 diferir do staging, rode
   conferir_painel.py --release data/live/rodada4 --saida conferencia_painel_registrado.json, e este preflight passa a usar essa conferência;
-- a base vigente (viva_20261125_capunica) tem o sha256 que a trava dela registrou (base_capunica_20261204/trava.json), a formação B da capunica é a que a base leu
-  (formacao/comparacao.json da capunica), a camada de marcas e o log da marca têm o sha256 de marcas/camada.json (regra b);
+- a base vigente (viva_20261125_capunica) tem o sha256 que a trava dela registrou (base_capunica_20261204/trava.json); a formação da capunica é a refeita pelo passo 7a
+  (C:/motor_execucoes/vivo_capunica_refeita/formacao; o staging original foi apagado em 05/12/2026), com base_viva/capunica_refeita/prova.json aprovado, cada arquivo com o
+  sha256 da prova e o painel_formacao.parquet de A e de B com o sha256 de formacao/comparacao.json da capunica (o da B é o que a base leu); a camada de marcas e o log da
+  marca (base_capunica_20261204/marcas/log_marca.csv, a cópia versionada) têm o sha256 de marcas/camada.json (regra b);
 - as camadas da rodada3 que a capunica_base leu (data/research/base_viva_rodada3_20261201) têm o sha256 do manifest delas;
 - disco (10 GB livres: a formação, as camadas e a base somam cerca de 3 GB) e nenhuma tarefa destacada ativa;
 - o staging da base (C:/motor_execucoes/vivo_rodada4_base), data/live/bases/viva_20261125_rodada4 e o release rodada4_base estão livres.
@@ -22,7 +24,7 @@ import json
 import shutil
 import sys
 
-from base_comum import (B_O, BASE_IDENTITY, CAP_COMPARISON, CAP_MARKS, CAP_TRAVA, DOCUMENTS, LINEAGE, PANEL, PANEL_CONFERENCE, guard_published)
+from base_comum import (B_O, BASE_IDENTITY, CAP_COMPARISON, CAP_MARKS, CAP_TRAVA, DOCUMENTS, LINEAGE, PANEL, PANEL_CONFERENCE, REFEITA, approved_refeita, guard_published)
 from comum import (BASE_LABEL, BASE_STAGING, CAP_LOG, CATALOG, ENGINE, LABEL, LIVE, NEW_BASE, O, OLD_BASE, OLD_FORMATION, OLD_LAYERS, OLD_MARKS, PREVIOUS, approved,
                    approved_preflight, assert_writable, identity, keep_approved, read_json, rel, require_snapshot, sha, write_json)
 
@@ -54,16 +56,18 @@ def check_capunica() -> dict:
     trava = read_json(CAP_TRAVA)
     files = {n: sha(OLD_BASE / n) for n in ("base_principal.parquet", "observacoes_auditadas.parquet", "config_used.json", "manifest.json")}
     base_ok = all(files[n] == (trava.get("sha256") or {}).get(n) for n in files) and sha(OLD_BASE / "base_rodada.json") == trava["sha256"].get("base.json")
+    refeita = approved_refeita()  # para aqui se o passo 7a não aprovou ou se um arquivo da formação refeita mudou depois dele
     formation = {r: sha(OLD_FORMATION / r / "resultado/painel_formacao.parquet") for r in ("A", "B")}
     comparison = read_json(CAP_COMPARISON).get("sha256") or {}
     marks = read_json(CAP_MARKS).get("sha256") or {}
-    out = {"base": files, "base_igual_a_trava_da_capunica": base_ok, "formacao": formation,
+    out = {"base": files, "base_igual_a_trava_da_capunica": base_ok, "formacao_pasta": str(OLD_FORMATION).replace("\\", "/"), "formacao_prova": REFEITA,
+           "formacao_prova_aprovada": bool(refeita.get("tudo_ok")), "formacao": formation,
            "formacao_igual_a_da_capunica": formation["A"] == comparison.get("painel_A") and formation["B"] == comparison.get("painel_B"),
            "marcas": sha(OLD_MARKS), "marcas_iguais": sha(OLD_MARKS) == marks.get("marcas.csv"), "log_marca_igual": sha(CAP_LOG) == marks.get("log_marca.csv")}
     layers = read_json(OLD_LAYERS / "manifest.json").get("saidas") or {}
     out["camadas_rodada3"] = {n: sha(OLD_LAYERS / n) == (layers.get(n) or {}).get("sha256") for n in ("metadados.parquet", "revisoes_conhecidas_por_linha.csv",
                                                                                                        "equivalencia_escopo_b3.csv", "equivalencia_escopo_b3_teste.csv")}
-    out["ok"] = base_ok and out["formacao_igual_a_da_capunica"] and out["marcas_iguais"] and out["log_marca_igual"] and all(out["camadas_rodada3"].values())
+    out["ok"] = base_ok and out["formacao_prova_aprovada"] and out["formacao_igual_a_da_capunica"] and out["marcas_iguais"] and out["log_marca_igual"] and all(out["camadas_rodada3"].values())
     return out
 
 

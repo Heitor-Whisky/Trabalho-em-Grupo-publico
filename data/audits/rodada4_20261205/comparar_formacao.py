@@ -1,4 +1,5 @@
-"""Passo 10: as formações A e B sobre o painel da rodada4, cada uma contra a da capunica (C:/motor_execucoes/vivo_capunica/formacao), arquivo por arquivo e sem tolerância.
+"""Passo 10: as formações A e B sobre o painel da rodada4, cada uma contra a da capunica (a refeita pelo passo 7a, C:/motor_execucoes/vivo_capunica_refeita/formacao, provada
+igual à da capunica em base_viva/capunica_refeita/prova.json), arquivo por arquivo e sem tolerância.
 
 Executar da raiz, depois das duas formações: python data/audits/rodada4_20261205/comparar_formacao.py
 O mecanismo: em cada data, a formação copia para a linha (companhia, data) as colunas da demonstração escolhida no painel, na reference_date dela. Então uma célula da formação

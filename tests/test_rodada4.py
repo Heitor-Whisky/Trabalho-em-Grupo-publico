@@ -420,3 +420,122 @@ def test_camadas_proves_the_trail_equal_to_the_published_lineage_with_the_same_f
     write(tmp_path / "restated.parquet", ["v2", "itr"])  # sem a versão substituída na reserva, para como a publicação
     with pytest.raises(release.PublishError, match="36116"):
         camadas.same_trail()
+
+
+# --- retomada depois do staging da capunica apagado (06/12/2026) ------------------------------------------------------------------------------------
+
+def _refazer():
+    spec = importlib.util.spec_from_file_location("refazer_formacao_capunica_rodada4", FOLDER / "refazer_formacao_capunica.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_the_chain_reads_the_rebuilt_capunica_formation_and_never_the_deleted_staging(mods):
+    c, b = mods["comum"], mods["base_comum"]
+    assert c.norm(c.OLD_FORMATION).endswith("/vivo_capunica_refeita/formacao") and not c._inside(c.OLD_FORMATION, c.DELETED_CAPUNICA)
+    assert c.STALE_STAGING in c.norm(c.OLD_FORMATION) and c.STALE_STAGING in c.norm(c.DELETED_CAPUNICA / "formacao/B/resultado/painel_formacao.parquet")
+    assert c.CAP_LOG == c.CAPUNICA / "marcas/log_marca.csv"
+    assert b.O / b.REFEITA in b.BASE_IDENTITY and b.REFEITA_SCRIPT in b.BASE_IDENTITY
+    with pytest.raises(SystemExit, match="escrita recusada"):
+        c.assert_writable(c.OLD_FORMATION / "A/resultado")
+    for script in FOLDER.glob("*.py"):
+        code = "\n".join(line.split("#")[0] for line in script.read_text("utf8").splitlines())
+        assert '"vivo_capunica/' not in code and "vivo_capunica/formacao\"" not in code, script.name
+
+
+def test_the_versioned_mark_log_is_the_one_the_capunica_recorded(mods):
+    c, b = mods["comum"], mods["base_comum"]
+    assert c.sha(c.CAP_LOG) == json.loads(b.CAP_MARKS.read_text("utf8"))["sha256"]["log_marca.csv"]
+
+
+def test_capunica_source_maps_the_deleted_staging(mods):
+    c = mods["comum"]
+    cited = "C:\\motor_execucoes\\vivo_capunica\\formacao\\B\\resultado\\painel_formacao.parquet"
+    assert c.capunica_source(cited) == c.OLD_FORMATION / "B/resultado/painel_formacao.parquet"
+    assert c.capunica_source("c:/Motor_Execucoes/vivo_capunica/formacao/B/resultado/retornos_formacao.parquet") == c.OLD_FORMATION / "B/resultado/retornos_formacao.parquet"
+    assert c.capunica_source("C:\\motor_execucoes\\vivo_capunica\\marcas\\marcas.csv") == c.OLD_MARKS
+    assert c.capunica_source("C:/motor_execucoes/rodada3_base/correcoes_valor_rodada3.csv") == Path("C:/motor_execucoes/rodada3_base/correcoes_valor_rodada3.csv")
+    assert c.capunica_source("C:/motor_execucoes/vivo_capunica_base/x.csv") == Path("C:/motor_execucoes/vivo_capunica_base/x.csv")
+
+
+def _capunica_config(tmp_path):
+    files = {n: tmp_path / n for n in ("painel.parquet", "auditoria.parquet", "unica.parquet", "precos.parquet")}
+    for n, p in files.items():
+        p.write_text(n, encoding="utf8")
+    digest = lambda p: (__import__("hashlib").sha256(Path(p).read_bytes()).hexdigest() if Path(p).is_file() else None)
+    cfg = {"inputs": {"panel": str(files["painel.parquet"]), "market_capitalization": str(files["auditoria.parquet"]), "prices": [str(files["precos.parquet"])]},
+           "output": "C:/motor_execucoes/rodada3_formacao/A/resultado", "maximum_statement_age_days": 200}
+    manifest = {"inputs": {str(files[n]): digest(files[n]) for n in ("painel.parquet", "auditoria.parquet", "precos.parquet")}, "code_identity": {"m.py": "1"}}
+    recorded = {"insumos_conferidos": 3, "codigo_identidade_rodada3": {"m.py": "1"},
+                "capitalizacao": {"antes": str(files["auditoria.parquet"]), "antes_sha256": digest(files["auditoria.parquet"]), "depois": str(files["unica.parquet"]),
+                                  "depois_sha256": digest(files["unica.parquet"])}}
+    return cfg, manifest, recorded, files, digest
+
+
+def test_refazer_configure_reproduces_the_capunica_configuration(mods, tmp_path):
+    r = _refazer()
+    cfg, manifest, recorded, files, digest = _capunica_config(tmp_path)
+    unica = str(files["unica.parquet"])
+    new, info, problems = r.configure(cfg, manifest, recorded, unica, digest(unica), "C:/motor_execucoes/vivo_capunica_refeita/formacao/A/resultado", digest)
+    assert problems == [] and info["insumos_conferidos"] == 3 and info["capitalizacao"]["mesmo_caminho_que_a_capunica"]
+    assert new["inputs"]["market_capitalization"] == unica and new["output"].endswith("vivo_capunica_refeita/formacao/A/resultado")
+    assert {k: v for k, v in new.items() if k not in ("inputs", "output")} == {k: v for k, v in cfg.items() if k not in ("inputs", "output")}
+    # outra capitalização, um insumo mudado ou outro código param
+    assert r.configure(cfg, manifest, recorded, unica, "0" * 64, "x", digest)[2]
+    files["precos.parquet"].write_text("outro", encoding="utf8")
+    assert any("insumos" in p for p in r.configure(cfg, manifest, recorded, unica, digest(unica), "x", digest)[2])
+    files["precos.parquet"].write_text("precos.parquet", encoding="utf8")
+    assert r.configure(cfg, {**manifest, "code_identity": {"m.py": "2"}}, recorded, unica, digest(unica), "x", digest)[2]
+
+
+def test_refazer_manifest_check(mods):
+    r = _refazer()
+    old = {"config": {"inputs": {"market_capitalization": "C:/a/auditoria.parquet", "panel": "C:/p.parquet"}, "output": "C:/r3/A/resultado"},
+           "inputs": {"C:/a/auditoria.parquet": "aa", "C:/p.parquet": "pp"}, "market_signals": {"filled": {"market_value": 17118, "beta_capm": 5}},
+           "rows": 18936, "code": "c1", "code_identity": {"marketdata/services/formation_panel.py": "c1", "marketdata/api.py": "x"}}
+    new = json.loads(json.dumps(old))
+    new["config"]["inputs"]["market_capitalization"] = "C:/u/unica.parquet"
+    new["config"]["output"] = "C:/refeita/A/resultado"
+    new["inputs"] = {"C:/u/unica.parquet": "uu", "C:/p.parquet": "pp"}
+    new["market_signals"]["filled"]["market_value"] = 17225
+    new["code"] = "c2"
+    new["code_identity"]["marketdata/services/formation_panel.py"] = "c2"
+    recorded = {"manifesto": {"market_value_preenchido": {"depois": 17225}}}
+    assert r.manifest_check(old, new, recorded, "uu")["ok"]
+    assert not r.manifest_check(old, new, recorded, "outro")["ok"]
+    other = json.loads(json.dumps(new))
+    other["rows"] = 18937
+    assert not r.manifest_check(old, other, recorded, "uu")["ok"]
+    code = json.loads(json.dumps(new))
+    code["code_identity"]["marketdata/api.py"] = "y"
+    assert r.manifest_check(old, code, recorded, "uu")["codigo_fora_do_admitido"] == ["code_identity.marketdata/api.py"]
+    assert not r.manifest_check(old, new, {"manifesto": {"market_value_preenchido": {"depois": 17224}}}, "uu")["ok"]
+
+
+def test_refazer_cells_check_redoes_the_capunica_comparison(mods):
+    r = _refazer()
+    old = pl.DataFrame({"company_id": ["X", "X", "Y"], "formation_date": ["2011-06-30", "2011-09-30", "2011-06-30"], "market_value": [None, 2.0, 3.0],
+                        "roe": [1.0, 1.0, 1.0]})
+    new = old.with_columns(pl.when(pl.col("company_id") == "X").then(pl.Series([30355026930.0, 28918283460.000004, 0.0])).otherwise(pl.col("market_value"))
+                           .alias("market_value"))
+    recorded = pl.DataFrame({"tabela": ["painel_formacao.parquet"] * 2, "company_id": ["X", "X"], "formation_date": ["2011-06-30", "2011-09-30"],
+                             "coluna": ["market_value"] * 2, "classe": ["capitalizacao_unica:B:recuo_fre", "capitalizacao_unica:A:erro_provado"],
+                             "mudanca": ["na_valor", "valor_valor"], "antes": [None, "2.0"], "depois": ["30355026930.0", "28918283460.000004"]})
+    out = r.cells_check(old, new, recorded)
+    assert out["ok"] and out["celulas"] == 2 and out["colunas"] == ["market_value"]
+    assert out["por_classe_gravada"] == {"capitalizacao_unica:A:erro_provado": 1, "capitalizacao_unica:B:recuo_fre": 1}
+    assert not r.cells_check(old, new.with_columns(pl.lit(2.0).alias("roe")), recorded)["ok"]  # célula fora da gravada
+    assert not r.cells_check(old, new, recorded.with_columns(pl.lit("28918283460.0").alias("depois")))["ok"]  # depois diferente do gravado
+    assert not r.cells_check(old, new, recorded.with_columns(pl.lit("0").alias("antes")))["ok"]  # vazio contra valor
+    assert not r.cells_check(old, old, recorded)["ok"]  # célula gravada que não muda
+
+
+def test_refazer_files_check(mods):
+    r = _refazer()
+    old = {"painel_formacao.parquet": "p1", "manifest.json": "m1", **{f"f{i}": str(i) for i in range(8)}}
+    new = {**old, "painel_formacao.parquet": "p2", "manifest.json": "m2"}
+    assert r.files_check(old, new, 8)["ok"]
+    assert not r.files_check(old, {**new, "f0": "x"}, 8)["ok"]
+    assert not r.files_check(old, {**new, "novo.csv": "n"}, 8)["ok"]
+    assert not r.files_check(old, new, 9)["ok"]

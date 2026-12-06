@@ -37,7 +37,8 @@ A rodada é **inteira**: o `rodar` vai sem `--a-partir`. A rodada3 também foi i
 - Não faça commit nem troque de branch entre os passos 1 e 16 sem necessidade: cada passo confere que o fecho do motor (`marketdata/` e os insumos de `data/live`) é o do commit que o preflight aprovou, e que não há mudança local não commitada nele nem nos scripts desta pasta.
 - Nenhum script apaga staging. Se uma pasta já existe, o script para. Apagar staging pede autorização do pesquisador.
 - O registro no catálogo (passos 5 e 16) só roda com **confirmação escrita do pesquisador no tópico**.
-- Os scripts só leem as pastas protegidas: `data/live/bloco8_3`, `data/live/bases/viva_20261125_auditoria`, `data/live/rodada3`, `data/live/bases/viva_20261125_rodada3`, `data/live/bases/viva_20261125_capunica`, `C:/motor_execucoes/vivo_rodada3*`, `rodada3_formacao`, `rodada3_base`, `auditoria_20261128_*`, `ebitda_divulgado_20261129` e `data/audits/ebitda_divulgado_calibracao_20261129`. Leem também, sem escrever, `data/live/capunica_base`, `data/live/rodada3_base`, `C:/motor_execucoes/vivo_capunica`, `vivo_capunica_base`, `vivo_base_v17`, `data/research/base_viva_rodada3_20261201`, as duas pastas de capitalização e a safra. O preflight tira um retrato de todas, sem seguir junction, e cada passo confere que nada mudou (`comum.require_snapshot`).
+- Os scripts só leem as pastas protegidas: `data/live/bloco8_3`, `data/live/bases/viva_20261125_auditoria`, `data/live/rodada3`, `data/live/bases/viva_20261125_rodada3`, `data/live/bases/viva_20261125_capunica`, `C:/motor_execucoes/vivo_rodada3*`, `rodada3_formacao`, `rodada3_base`, `auditoria_20261128_*`, `ebitda_divulgado_20261129` e `data/audits/ebitda_divulgado_calibracao_20261129`. Leem também, sem escrever, `data/live/capunica_base`, `data/live/rodada3_base`, `vivo_base_v17`, `data/research/base_viva_rodada3_20261201`, as duas pastas de capitalização e a safra. O preflight tira um retrato de todas, sem seguir junction, e cada passo confere que nada mudou (`comum.require_snapshot`). `C:/motor_execucoes/vivo_capunica` e `vivo_capunica_base` foram apagadas em 05/12/2026; continuam no retrato, registradas ausentes, e nenhum passo as lê (se voltarem a existir, a cadeia para).
+- A formação da capunica que a base compara é a refeita pelo passo 7a, em `C:/motor_execucoes/vivo_capunica_refeita/formacao`. Só o 7a grava nela. Ela fica fora do retrato, porque o 7a a cria depois do preflight; cada passo que a lê confere o sha256 de cada arquivo contra `base_viva/capunica_refeita/prova.json` (`base_comum.approved_refeita`).
 - Os scripts gravam só em: `C:/motor_execucoes/vivo_rodada4` (rodada e publicação), `C:/motor_execucoes/vivo_rodada4_base` (formação, camadas, base e publicação da base), `data/live/bases/viva_20261125_rodada4`, e, no registro, `data/live/rodada4`, `data/live/rodada4_base` e o catálogo. Os resultados das conferências ficam nesta pasta.
 
 Ambiente, em todo PowerShell novo, da raiz do projeto:
@@ -210,6 +211,7 @@ A base parte da `capunica_base` e troca só o que decorre do painel. Continuam:
 & {
   $ErrorActionPreference = "Stop"
   $f = { param($n) if ($LASTEXITCODE) { throw "passo $n saiu com código $($LASTEXITCODE); pare aqui" } }
+  & $py $d/refazer_formacao_capunica.py;                                          & $f "7a" # refaz e prova a formação da capunica (cerca de 2 min)
   & $py $d/preflight_base.py;                                                     & $f 7    # só leitura
   & $py $d/configurar_formacao.py;                                                & $f 8
   & $py -m marketdata formation C:/motor_execucoes/vivo_rodada4_base/formacao/A/formacao.json; & $f "9A"   # cerca de 30 s cada
@@ -230,14 +232,23 @@ O primeiro comando que sai com erro interrompe o bloco: a conferência do kit te
 
 O que cada passo faz e grava (as saídas desta pasta ficam em `base_viva/`):
 
+**7a. [refazer_formacao_capunica.py](refazer_formacao_capunica.py)**: refaz as formações A e B da capunica em `C:/motor_execucoes/vivo_capunica_refeita/formacao`, porque o staging original foi apagado. Parte da configuração da `rodada3_formacao` e troca só a capitalização (pela única) e a saída, como a capunica fez. Depois prova, sem tolerância e com o que a capunica gravou em `data/audits/base_capunica_20261204`, que a formação refeita é a dela:
+- a configuração de origem, as duas capitalizações e cada insumo têm o sha256 gravado, e o número de insumos é o mesmo (19);
+- `painel_formacao.parquet` tem o sha256 de `formacao/comparacao.json` da capunica (`painel_A`, `painel_B`). O da B é também o que a base da capunica leu;
+- a comparação da capunica com a `rodada3_formacao` é refeita: as mesmas 230 células de `market_value` por execução, com o mesmo antes e o mesmo depois de `formacao/celulas_<A|B>.csv`, e nenhuma outra;
+- os outros 8 arquivos são iguais byte a byte aos da `rodada3_formacao`; na B, retornos e demonstrações anteriores têm o sha256 que a base da capunica leu;
+- no manifest mudam, contra o da `rodada3_formacao`, só a capitalização, a saída, `market_signals.filled.market_value` (17.225) e a identidade do código, que só pode diferir da da capunica em `formation_panel.py` (a saída do ticker, inócua com o painel da rodada3, que tem ticker).
+
+Grava `base_viva/capunica_refeita/prova.json`, com o sha256 de cada arquivo da pasta refeita, e os logs das formações. Rodar de novo não apaga nada: confere a configuração que já existe e não refaz formação já publicada.
+
 7. **[preflight_base.py](preflight_base.py)**: grava `base_viva/preflight.json`. Confere:
    - o preflight do passo 1 continua aprovado, com o mesmo commit e as pastas protegidas iguais;
    - as conferências do painel e do cálculo aprovaram, e o painel registrado é o conferido. Se o passo 6 gravou `conferencia_painel_registrado.json`, é ela que vale, e as células que a base lê passam a ser as de `painel/celulas_painel_registrado.csv` (`base_comum.PANEL_CELLS`);
    - o latest é `rodada4`, com anterior `capunica_base`;
-   - a `viva_20261125_capunica` tem o sha256 da trava da capunica, a formação da capunica é a que ela leu, e o `marcas.csv` e o `log_marca.csv` têm o sha256 de `marcas/camada.json`;
+   - a `viva_20261125_capunica` tem o sha256 da trava da capunica; a prova do 7a aprovou e a formação refeita continua a provada, com o `painel_formacao.parquet` de A e de B com o sha256 da capunica; o `marcas.csv` e o `log_marca.csv` (a cópia versionada em `base_capunica_20261204/marcas/`) têm o sha256 de `marcas/camada.json`;
    - as camadas da rodada3 (`data/research/base_viva_rodada3_20261201`) têm o sha256 do manifest delas;
    - há 10 GB livres, nenhuma tarefa ativa, e o staging, a pasta da base e o release `rodada4_base` estão livres.
-8. **[configurar_formacao.py](configurar_formacao.py)**: copia as configurações A e B da formação da capunica e troca só `inputs.panel` (para `data/live/rodada4`) e `output`. Cada insumo mantido tem de ter o sha256 do manifest da formação da capunica.
+8. **[configurar_formacao.py](configurar_formacao.py)**: copia as configurações A e B da formação da capunica (a refeita) e troca só `inputs.panel` (para `data/live/rodada4`) e `output`. Cada insumo mantido tem de ter o sha256 do manifest da formação da capunica.
 9. **Formações A e B.**
 10. **[comparar_formacao.py](comparar_formacao.py)**: compara cada formação com a da capunica, sem tolerância. Grava `base_viva/formacao/{comparacao.json, celulas_A.csv, celulas_B.csv}`. Passa só se:
     - `v10d_ticker` sai, declarada, e nenhuma outra coluna sai ou entra;
@@ -265,7 +276,7 @@ O que cada passo faz e grava (as saídas desta pasta ficam em `base_viva/`):
     - as correções da v17 filtradas;
     - a saída.
 
-    Todo outro insumo tem de ter o sha256 do manifest da capunica.
+    Todo outro insumo tem de ter o sha256 do manifest da capunica. A `base_rodada.json` da capunica cita a formação B e a camada de marcas no staging apagado: esses insumos são lidos da formação refeita e de `viva_20261125_capunica/marcas.csv` (`comum.capunica_source`), com o sha256 que o manifest da capunica registrou para o caminho citado. A configuração nova não pode citar nenhuma pasta `vivo_capunica*`.
 13. **Preparação da base.**
 14. **[trava.py](trava.py)**: a trava-mestra contra a `viva_20261125_capunica`, com `v10d_ticker` **declarada** como retirada (em `base_principal` e `observacoes_auditadas`, se estava lá). No dicionário, a preparação copia toda entrada da configuração, exista a coluna ou não, e a da v17 tem `v10d_ticker`: a linha deve continuar no dicionário sem a coluna. A trava a declara retirada só se saiu, e registra a sobra em `colunas_retiradas_declaradas.dicionario_sem_coluna`. Tirar a entrada seria mudar a configuração da base, e fica para a próxima versão. Sem a declaração, ela sumiria calada da base e do Gretl, porque a preparação só exporta as colunas presentes na amostra. Qualquer outra coluna que falte reprova. As causas:
     - as classes das células da formação: limite 2,0, porque são cópias provadas;
@@ -325,6 +336,57 @@ Depois, repita o passo 4 (`publicar rodada4 ... --so-montar`) e siga a cadeia a 
 
 **O que fica para decidir (não muda nesta correção).** A camada de revisões conhecidas da base (`base.known_revisions`) procura as versões só em `documentos.parquet`. Por isso ela não marca que a versão 2 já era conhecida nas formações depois de 07/04/2014 nas linhas que citam a versão 1. É o mesmo tratamento das duas versões substituídas que a v17 já citava (`release.V17_SUBSTITUTED`). Se a base deve marcar esse caso é decisão do pesquisador.
 
+## Retomada depois do staging apagado (06/12/2026)
+
+**O que aconteceu.** O painel da rodada4 foi registrado (latest `rodada4`). O passo 7 parou com `FileNotFoundError: C:\motor_execucoes\vivo_capunica\formacao\A\resultado\painel_formacao.parquet`. Os stagings `C:/motor_execucoes/vivo_capunica` e `vivo_capunica_base` foram apagados em 05/12/2026, com autorização, depois do registro da capunica_base, e a cadeia da base supunha que existiam.
+
+**O que a cadeia lia de lá, e o que lê agora:**
+
+| o que | antes | agora |
+|---|---|---|
+| formação A/B da capunica (passos 7, 8 e 10) | `vivo_capunica/formacao` | `vivo_capunica_refeita/formacao`, refeita e provada pelo passo 7a |
+| formação B e camada de marcas citadas por `base_rodada.json` da capunica (passo 12) | `vivo_capunica/formacao/B/resultado`, `vivo_capunica/marcas/marcas.csv` | a formação refeita e `data/live/bases/viva_20261125_capunica/marcas.csv` (`comum.capunica_source`), com o sha256 do manifest da capunica |
+| log da marca da regra b (passos 7 e 11) | já era a cópia versionada, `data/audits/base_capunica_20261204/marcas/log_marca.csv` | a mesma; o sha256 dela (`31c3aba1…`) é o de `marcas/camada.json` |
+
+A força da conferência não muda. A formação nova continua comparada sem tolerância com a da capunica. A referência é provada a da capunica pelos sha256 que ela gravou no repositório (passo 7a). O log da marca continua conferido pelo sha256.
+
+**Por que refazer e não comparar direto com a `rodada3_formacao`.** Daria para comparar a formação da rodada4 com a da rodada3, esperando a união das 230 células da capitalização única e das células da rodada4. Mas os passos 10 a 14 (as células da formação B, as causas da trava, a trava-mestra contra a `viva_20261125_capunica`) foram escritos e testados contra a formação da capunica. Refazer a referência e provar o sha256 dela mantém a cadeia como está e não cria uma comparação nova.
+
+**Como retomar no computador do pesquisador** (o ambiente da seção "Antes de começar" definido; pare antes do 16):
+
+```powershell
+& {
+  $ErrorActionPreference = "Stop"
+  git fetch origin; if ($LASTEXITCODE) { throw "git fetch: código $LASTEXITCODE" }
+  git checkout --detach origin/claude/project-thread-ojlh3c; if ($LASTEXITCODE) { throw "git checkout: código $LASTEXITCODE" }
+  & $py $d/preflight.py --retomar; if ($LASTEXITCODE) { throw "preflight --retomar: código $LASTEXITCODE" }
+  $f = { param($n) if ($LASTEXITCODE) { throw "passo $n saiu com código $($LASTEXITCODE); pare aqui" } }
+  & $py $d/refazer_formacao_capunica.py;                                          & $f "7a"
+  & $py $d/preflight_base.py;                                                     & $f 7
+  & $py $d/configurar_formacao.py;                                                & $f 8
+  & $py -m marketdata formation C:/motor_execucoes/vivo_rodada4_base/formacao/A/formacao.json; & $f "9A"
+  & $py -m marketdata formation C:/motor_execucoes/vivo_rodada4_base/formacao/B/formacao.json; & $f "9B"
+  & $py $d/comparar_formacao.py;                                                  & $f 10
+  & $py $d/camadas.py;                                                            & $f 11
+  & $py $d/configurar_base.py;                                                    & $f 12
+  & $py -m marketdata prepare-estimation C:/motor_execucoes/vivo_rodada4_base/base/base.json; & $f 13
+  & $py $d/trava.py;                                                              & $f 14
+  & $py $d/copiar_base.py;                                                        & $f 15
+}
+```
+
+O `checkout` usa o topo do branch desta correção; depois do merge do PR 18, use o master (`git checkout --detach origin/master`). Não use `--force`: se o `checkout` recusar por mudança local, pare e leve ao pesquisador. O `preflight.py --retomar` é **obrigatório**, porque `comum.py` mudou (`OLD_FORMATION` e as constantes da retomada) e ele está na identidade do preflight. Ele aceita o staging da rodada e o registro da rodada4 já feito, e exige o retrato das pastas protegidas igual ao anterior. A lista de pastas do retrato não mudou: `vivo_capunica` e `vivo_capunica_base` continuam nela, ausentes, e a pasta refeita fica fora. Por isso o retrato continua o mesmo.
+
+O 7a roda depois do preflight (ele exige o preflight aprovado) e antes do 7, que exige a prova dele. Se `C:/motor_execucoes/vivo_rodada4_base` já existir de uma tentativa anterior, o 7 reprova por pasta ocupada; nesse caso pare e leve ao pesquisador (apagar pede autorização). Pelo erro de 05/12, o 7 parou antes de gravar qualquer coisa.
+
+Tempo: as duas formações da capunica levaram cerca de 30 s cada (LEIA_ME da capunica; `execucao/formacao_A.log` e `formacao_B.log` não têm hora). Com a prova, que lê os dois painéis de cada execução, o 7a deve levar 2 a 3 minutos. Disco: o tamanho de duas formações, menos de 1 GB.
+
+**Se o 7a reprovar**, leia `base_viva/capunica_refeita/prova.json`:
+- `painel.ok` falso com `celulas.ok` verdadeiro: o conteúdo é o da capunica, mas os bytes do parquet diferem (por exemplo, outra versão do polars). Pare e leve ao pesquisador: aceitar exige decisão escrita, porque o preflight do 7 confere o sha256 gravado pela capunica;
+- `celulas`, `arquivos` ou `manifesto` falsos: a formação refeita não é a da capunica. Pare e leve o JSON e os logs.
+
+Depois do 15, siga para `conferir_kit` e `--so-montar` (fim da Parte 3) e pare antes do 16, que só roda com confirmação escrita do pesquisador.
+
 ## Se algo falhar
 
 | onde | o que fazer |
@@ -336,6 +398,7 @@ Depois, repita o passo 4 (`publicar rodada4 ... --so-montar`) e siga a cadeia a 
 | conferir_painel (4a) | Uma célula `inesperada`, um valor provado diferente ou a fila fora do esperado **param a cadeia**. Antes de concluir que o defeito é do código, confira cada caso contra o documento: a unidade (R$ ou R$ mil), a visão e a coluna. A exceção `keep_sum` da 011207 2011-09 (individual) vale só na reapresentada (`visoes`), porque a prova só a fixou ali; no PIT a célula continua vazia, como na rodada3. Se o `revenue_ttm` (PIT) dessa linha ganhar valor, é `inesperada`: pare e leve ao pesquisador. |
 | conferir_calculo (4b) | Mudança de conteúdo fora das chaves, ou valor que mudou sem regra: pare e leve `painel/calculo_*.csv`. |
 | registro (5 e 16) | Só com confirmação escrita. Se falhar no meio, a cópia do catálogo de antes está em `C:/motor_execucoes/vivo_rodada4/catalogo_live_antes_rodada4.json` (ou `vivo_rodada4_base/catalogo_live_antes_rodada4_base.json`). Não apague `data/live/rodada4` nem `data/live/rodada4_base` sem autorização. |
+| refazer_formacao_capunica (7a) | `painel.ok` falso, célula diferente da gravada, arquivo diferente da `rodada3_formacao` ou manifest fora do esperado: pare e leve `base_viva/capunica_refeita/prova.json`. Uma configuração já existente diferente da que o passo grava, ou uma saída sem `manifest.json`, também para: apagar a pasta refeita pede autorização. |
 | formação, camadas, base (8 a 13) | O script diz a pasta que já existe ou o insumo diferente. Apagar a pasta de staging (`C:/motor_execucoes/vivo_rodada4_base/<subpasta>`) para refazer **pede autorização**. Depois, recomece do passo que grava essa pasta. |
 | comparar_formacao (10) | Célula sem causa ou arquivo diferente: pare. É mudança fora do painel. |
 | camadas (11) | `inesperada` em `diferencas_camadas.csv`: confira caso a caso. Uma diferença de lista só na ordem já é `so_ordem`; outra classe nova pede decisão. |
@@ -361,6 +424,7 @@ O preflight exige 60 GB livres.
 
 ## O que não foi confirmado sem o computador do pesquisador
 
+- Se a formação refeita da capunica (passo 7a) sai com os mesmos bytes que a original. O conteúdo é provado célula a célula; o sha256 do parquet depende também da versão do polars que a escreve, e a capunica a escreveu em 04/12/2026 no mesmo ambiente.
 - O `a_partir` do preparo da rodada3. O preflight lê de `preparo.json`, e o esperado é `base_v17`.
 - A unidade do painel, R$ ou R$ mil. É medida na hora pela célula âncora.
 - Se `round7__revenue_ttm` muda nas chaves de exceção (só PIT).
