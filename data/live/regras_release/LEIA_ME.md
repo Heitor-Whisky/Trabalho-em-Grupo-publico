@@ -7,3 +7,7 @@ Usados em `python -m marketdata atualizar publicar <rotulo> --regra <arquivo>` (
 - `quebras_receita_20261130.json`: 5a, receita TTM nas quebras de apresentação.
 
 A retirada das duas versões com erro provado (5b, `data/live/versoes_fora.json`) não é regra: a publicação a reconhece pela lista e conta as células à parte.
+
+## Rodada 4 (05/12/2026)
+
+- `quebras_excecoes_20261205.json`: as cinco exceções da trava das quebras lidas nos documentos da 011207 e da 022012 (`data/live/quebras_excecoes.json`, versão `quebras_excecoes_20261205`; prova em `data/audits/receita_ttm_011207_022012_20261205/prova.md`). Variáveis, colunas e derivadas são as de `quebras_receita_20261130.json`; mudam o id, a data e a decisão. A publicação da rodada4 passa só esta regra (`data/audits/rodada4_20261205/LEIA_ME.md`): a 30/11 já está no painel anterior, e duas regras com os mesmos padrões dariam toda célula à primeira.

@@ -8,12 +8,26 @@ Lista do que ficou depois da v17, a entrega vigente ([LEIA_ME](../../ENTREGA_FIN
 [revisão geral](../../data/audits/revisao_geral_v16_2_20261030/LEIA_ME.md) e a auditoria independente da v16.2, e depois congela a
 base. O plano está em [PLANO_V17.md](PLANO_V17.md).
 
+## 0o. Levar ao pacote o que ainda vive em scripts (decisão de 05/12/2026)
+
+O pesquisador decidiu, em 05/12/2026, levar tudo ao pacote `marketdata` em um momento oportuno, sem executar agora. Hoje estão fora do pacote:
+
+- **Capitalização única** (`data/research/ff3_capitalizacao_unica_20261203/corrigir.py`, cadeia em `data/audits/base_capunica_20261204/`). Ela gera uma tabela de correções uma vez, e a base viva lê essa tabela pela configuração. Um mês novo não passa sozinho pelas regras:
+  - erro provado por documento (parte A);
+  - posição do FRE entregue até a data, com a tesouraria T2 e o filtro de aumento (parte B);
+  - escala de preço que contradiz o capital (parte C).
+
+  Destino provável: `marketdata/live`, aplicado a cada safra, com as constantes decididas (ESCOPO, K_AUMENTO, AUMENTO_OUTRA_POSICAO, JANELA_EX_DIAS, FATOR_SALTO, LIMITE_C).
+- **EBITDA divulgado** (calibração da 6a, `data/audits/ebitda_divulgado_calibracao_20261129/`). Ainda é pesquisa. Entra no pacote como variável quando a calibração fechar.
+
+Momento sugerido: antes da próxima safra de documentos, porque é quando meses novos passam a precisar dessas regras.
+
 ## 0n. Motor vivo: curadoria e ordem do preparo (05/12/2026)
 
 - **Estado da curadoria.** A fila passa de um release ao seguinte (`curation.carry`), pelas regras decididas pelo pesquisador em 05/12/2026: `linha_nova` não passa adiante; o achado se encerra quando o documento sai das entradas do release, por versão nova do mesmo demonstrativo ou por `versoes_fora`; `escala_suspeita` revisada sai da fila, e esse detector, que relê o painel inteiro, não é carregado; a `v10d_ticker` sai junto com a coluna `ticker`. A publicação para com fila anterior registrada e ausente em disco, e com dois `ttm_policy_sha256` numa visão.
 - **Registro de decisões preenchido em 05/12/2026.** `data/live/curadoria_decisoes.json` tem 11 decisões `revisado_sem_mudanca`, lidas na fila do `bloco7` (linha 67 de `ATUALIZACAO.md`), com as chaves copiadas da fila publicada do `bloco7_1`, que é a mesma menos a Celgpar. Os 7 da `bloco8_3` são as mesmas chaves, porque a fila foi copiada, e não pedem entrada própria. A Celgpar 3T26 virou regra (`MECHANICAL_ZERO_WINDOW_162684_*`), mas fica fora do registro: a fila do `bloco7`, a única que a tinha, não está mais no PC, e a chave não pode ser copiada. A frase do 2T26 em `ATUALIZACAO.md` foi refeita com o pareamento pela janela.
 - **Ordem das linhas novas e a 025070.** Nas rodadas 2, 2b e 3, as mesmas linhas da 025070 em outra ordem mudaram o texto e os hashes do `calculation_json`, sem mudar valor. Agora o preparo ordena só as linhas novas (`canonical_id` nas contas, `document_key` nos documentos) e as antigas continuam conferidas byte a byte, então a v17 não muda. O `canonical_id` é um sha256: a ordem é fixa, mas intercala documentos. Na primeira rodada com a correção, o `calculation_json` das companhias com documento novo pode mudar de texto uma vez. Confirmar no próximo preparo real que nenhum valor depende da ordem.
-- **Abertos, menores:** a janela de um ano antes em `consolidado_igual_individual` usa `offset_by("-1y")`, que leva 2025-02-28 a 2024-02-28 (afeta só exercício que fecha em fevereiro depois de ano bissexto); `_ttm_guard` compara só `accepted_quarters` dos contratos copiados; `comparability_policy_sha256` e `scope_policy_sha256` não têm conferência depois da rodada, embora a exportação recuse misturá-los; a suíte inteira e `test_reintegrate_panel.py` precisam rodar no PC.
+- **Abertos, menores:** `_ttm_guard` compara só `accepted_quarters` dos contratos copiados; `comparability_policy_sha256` e `scope_policy_sha256` não têm conferência depois da rodada, embora a exportação recuse misturá-los; a suíte inteira e `test_reintegrate_panel.py` precisam rodar no PC.
 
 ## 0m. Plano de melhorias de 28/11/2026 (29/11/2026)
 

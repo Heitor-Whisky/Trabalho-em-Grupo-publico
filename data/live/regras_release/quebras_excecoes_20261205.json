@@ -1,0 +1,130 @@
+{
+ "id": "quebras_excecoes_20261205",
+ "data": "2026-12-05",
+ "descricao": "5a, exceções lidas nos documentos: a receita TTM de cinco células da 011207 e da 022012 passa ao valor que os documentos provam (keep_sum ou proven_value, data/live/quebras_excecoes.json, versão quebras_excecoes_20261205), e as razões que leem essa receita seguem. A regra das quebras é a mesma de 29/11/2026; mudam só as exceções",
+ "decisao": "pesquisador, 05/12/2026: nota explicativa de documento conhecido no corte vale como prova da ponte de reclassificação; as cinco células lidas nos documentos entram como exceção",
+ "documentos": [
+  "data/audits/receita_ttm_011207_022012_20261205/prova.md",
+  "data/live/quebras_excecoes.json",
+  "docs/operacao/ATUALIZACAO.md"
+ ],
+ "variaveis": [
+  "revenue_ttm",
+  "round7__revenue_ttm"
+ ],
+ "colunas": [
+  "revenue_ttm",
+  "revenue_ttm_restated",
+  "round7__revenue_ttm"
+ ],
+ "derivadas": {
+  "revenue_ttm_yoy_panel": {
+   "fontes": [
+    "revenue_ttm"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "asset_turnover_ttm": {
+   "fontes": [
+    "revenue_ttm"
+   ]
+  },
+  "ebit_margin_ttm": {
+   "fontes": [
+    "revenue_ttm"
+   ]
+  },
+  "net_margin_ttm": {
+   "fontes": [
+    "revenue_ttm"
+   ]
+  },
+  "ebitda_margin": {
+   "fontes": [
+    "revenue_ttm"
+   ]
+  },
+  "ebitda_margin_estimated": {
+   "fontes": [
+    "revenue_ttm"
+   ]
+  }
+ },
+ "colunas_derivadas": {
+  "revenue_ttm_yoy_panel": {
+   "fontes": [
+    "revenue_ttm"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "revenue_ttm_yoy_panel__prior_restated": {
+   "fontes": [
+    "revenue_ttm",
+    "revenue_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "revenue_ttm_yoy_panel__prior_restatement_pct": {
+   "fontes": [
+    "revenue_ttm",
+    "revenue_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "revenue_ttm_yoy_panel_restated": {
+   "fontes": [
+    "revenue_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "revenue_ttm_yoy_panel_restated__basis_alert": {
+   "fontes": [
+    "revenue_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "asset_turnover_ttm": {
+   "fontes": [
+    "revenue_ttm"
+   ]
+  },
+  "ebit_margin_ttm": {
+   "fontes": [
+    "revenue_ttm"
+   ]
+  },
+  "net_margin_ttm": {
+   "fontes": [
+    "revenue_ttm"
+   ]
+  },
+  "ebitda_margin": {
+   "fontes": [
+    "revenue_ttm"
+   ]
+  },
+  "ebitda_margin_estimated": {
+   "fontes": [
+    "revenue_ttm"
+   ]
+  }
+ }
+}
