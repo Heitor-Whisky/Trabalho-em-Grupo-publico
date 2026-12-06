@@ -14,7 +14,7 @@ A rodada4 é a primeira com quatro mudanças do master (`1695c84`):
    | 011207 | 2013-09 | consolidada | 9.178.000 (PIT e reapresentada mudam) |
    | 011207 | 2011-09 | individual | 101.655.000 (só a reapresentada; o PIT continua vazio) |
    | 022012 | 2019-06 | consolidada | 314.676.000 (só o PIT muda; a reapresentada já tinha esse valor) |
-   | 022012 | 2018-09 | individual | 306.832.000 (PIT e reapresentada mudam) |
+   | 022012 | 2018-09 | individual | 306.832.000 no PIT (muda); a reapresentada fica em 306.834.000, da reapresentação da própria companhia (não passa pela trava; decisão de 06/12/2026) |
    | 022012 | 2013-09 | individual | 809.724.000 (só o PIT muda; a reapresentada já tinha esse valor) |
 
    As variáveis que derivam do TTM de receita mudam junto: o crescimento de um ano (na data e um ano depois), as margens e o giro do ativo. Cada uma tem de ser coberta pelo arquivo de regra `data/live/regras_release/quebras_excecoes_20261205.json`.

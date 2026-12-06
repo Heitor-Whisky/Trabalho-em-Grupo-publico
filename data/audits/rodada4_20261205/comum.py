@@ -63,7 +63,8 @@ NEW_EXCEPTIONS = [
     {"company_id": "BR_CVM_022012", "consolidated": False, "reference_date": "2013-09-30", "action": "proven_value", "value": 809724000},
 ]
 # As células do painel que a prova fixou, em R$ (o painel pode estar em outra unidade: unit_factor a mede numa célula que não muda). "muda" diz se a célula tem de mudar
-# contra a rodada3; as que não mudam já tinham o valor provado (prova.md: a visão reapresentada hoje tem 314.676 e 809.724).
+# contra a rodada3; as que não mudam já tinham o valor provado (prova.md: a visão reapresentada hoje tem 314.676 e 809.724). A exceção só age onde a trava de quebras age: na
+# reapresentada da 022012 2018-09 vale a reapresentação da companhia, 306.834 (decisão de 06/12/2026, depois do 4a da retomada).
 EXPECTED = [
     {"company_id": "BR_CVM_011207", "reference_date": "2013-09-30", "coluna": "revenue_ttm", "valor": 9178000, "muda": True},
     {"company_id": "BR_CVM_011207", "reference_date": "2013-09-30", "coluna": "revenue_ttm_restated", "valor": 9178000, "muda": True},
@@ -71,7 +72,7 @@ EXPECTED = [
     {"company_id": "BR_CVM_022012", "reference_date": "2019-06-30", "coluna": "revenue_ttm", "valor": 314676000, "muda": True},
     {"company_id": "BR_CVM_022012", "reference_date": "2019-06-30", "coluna": "revenue_ttm_restated", "valor": 314676000, "muda": False},
     {"company_id": "BR_CVM_022012", "reference_date": "2018-09-30", "coluna": "revenue_ttm", "valor": 306832000, "muda": True},
-    {"company_id": "BR_CVM_022012", "reference_date": "2018-09-30", "coluna": "revenue_ttm_restated", "valor": 306832000, "muda": True},
+    {"company_id": "BR_CVM_022012", "reference_date": "2018-09-30", "coluna": "revenue_ttm_restated", "valor": 306834000, "muda": False},  # a reapresentada não passa pela trava: vale a reapresentação da companhia (decisão de 06/12/2026)
     {"company_id": "BR_CVM_022012", "reference_date": "2013-09-30", "coluna": "revenue_ttm", "valor": 809724000, "muda": True},
     {"company_id": "BR_CVM_022012", "reference_date": "2013-09-30", "coluna": "revenue_ttm_restated", "valor": 809724000, "muda": False},
 ]
