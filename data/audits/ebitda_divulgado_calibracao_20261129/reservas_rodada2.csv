@@ -1,0 +1,5 @@
+﻿company_id,companhia,exercicio,estrato,ordem_no_estrato,substitui_company_id,substitui_exercicio,ordem_titular,rodada
+BR_CVM_002461,CENTRAIS ELET DE SANTA CATARINA S.A.,2020,controle_validado,33,BR_CVM_011398,2020,8,2
+BR_CVM_009393,PARANAPANEMA S.A. - EM RECUPERAÇÃO JUDICIAL,2021,ganhou_validacao,20,BR_CVM_013471,2020,4,2
+BR_CVM_020702,VIVER INCORPORADORA E CONSTRUTORA S.A.,2013,so_estimado,19,BR_CVM_019836,2013,15,2
+BR_CVM_024694,Grupo SBF S.A.,2023,vazio_outras_causas,8,BR_CVM_004030,2020,1,2

@@ -1,0 +1,32 @@
+{
+ "arquivos": {
+  "populacao_estrato_nivel.csv": "66de3addcfd7ad7f733e16dbd352ae85cd95ea5430702ba5f1e79ed65104019f",
+  "setores_da_amostra.csv": "05255c56bb86a9e2d55cf1539e9b271cef7f23eac6c05b8d8871709b6ec50913",
+  "populacao_sem_setor.csv": "92900a122b2a52a36e59a3cbfaab6e6bfd5ef3a83b9c228311fa8d7ae072985b",
+  "linhas_sem_setor_fca.csv": "75bf16f949d723a4a7f6e48427d5f146f90242ea8d7401a9cc7beb4812866f26"
+ },
+ "origem": {
+  "populacao_estrato_nivel.csv": {
+   "data/live/bloco8_3/painel_fundamentos.parquet": "47b3e2b6a723965289bec0ec5e17ae0e04a0980c10cc93acb101bd4a7627f0a4",
+   "C:/motor_execucoes/vivo_ebitda_dfc2/pit/reintegrado/analytical_wide.parquet": "ad48cc244f9a5843d975a5181fd766201d8aae4602abada7137054570874cc7d",
+   "data/live/bases/viva_20261125_auditoria/base_principal.parquet": "02b74ab382a5f82d142445291ef3e7310badd6a88a661996c95e6a92468a5743",
+   "data/audits/ebitda_divulgado_calibracao_20261129/1_amostra.py": "50b7c7bfd5b56df1e3df7fab1f1a07974fbf0f87000b1e2bfb17e1ce2dcfd906"
+  },
+  "setores_da_amostra.csv": {
+   "data/live/bases/viva_20261125_auditoria/base_principal.parquet": "02b74ab382a5f82d142445291ef3e7310badd6a88a661996c95e6a92468a5743",
+   "chaves.csv": "56de04f391c6f5f80de1561762aaaedfa8377fc11568a22f6c199cba5e4a817a"
+  },
+  "populacao_sem_setor.csv": {
+   "data/live/bloco8_3/painel_fundamentos.parquet": "47b3e2b6a723965289bec0ec5e17ae0e04a0980c10cc93acb101bd4a7627f0a4",
+   "C:/motor_execucoes/vivo_ebitda_dfc2/pit/reintegrado/analytical_wide.parquet": "ad48cc244f9a5843d975a5181fd766201d8aae4602abada7137054570874cc7d",
+   "data/live/bases/viva_20261125_auditoria/base_principal.parquet": "02b74ab382a5f82d142445291ef3e7310badd6a88a661996c95e6a92468a5743",
+   "data/audits/ebitda_divulgado_calibracao_20261129/1_amostra.py": "50b7c7bfd5b56df1e3df7fab1f1a07974fbf0f87000b1e2bfb17e1ce2dcfd906"
+  },
+  "linhas_sem_setor_fca.csv": {
+   "data/live/bloco8_3/painel_fundamentos.parquet": "47b3e2b6a723965289bec0ec5e17ae0e04a0980c10cc93acb101bd4a7627f0a4",
+   "C:/motor_execucoes/vivo_ebitda_dfc2/pit/reintegrado/analytical_wide.parquet": "ad48cc244f9a5843d975a5181fd766201d8aae4602abada7137054570874cc7d",
+   "data/live/bases/viva_20261125_auditoria/base_principal.parquet": "02b74ab382a5f82d142445291ef3e7310badd6a88a661996c95e6a92468a5743",
+   "data/audits/ebitda_divulgado_calibracao_20261129/1_amostra.py": "50b7c7bfd5b56df1e3df7fab1f1a07974fbf0f87000b1e2bfb17e1ce2dcfd906"
+  }
+ }
+}

@@ -1,0 +1,134 @@
+﻿company_id,companhia,exercicio,estrato,papel,ordem_no_estrato
+BR_CVM_004030,CIA SIDERURGICA NACIONAL,2020,vazio_outras_causas,titular,1
+BR_CVM_008656,METALURGICA GERDAU S.A.,2013,vazio_outras_causas,titular,2
+BR_CVM_022055,MARISA LOJAS S.A.,2024,vazio_outras_causas,titular,3
+BR_CVM_020575,JBS S.A.,2023,vazio_outras_causas,titular,4
+BR_CVM_025089,Pet Center Comércio e Participações S.A.,2024,vazio_outras_causas,titular,5
+BR_CVM_015458,EMBPAR PARTICIPAÇÕES S/A,2012,vazio_outras_causas,reserva,6
+BR_CVM_008753,METISA METALURGICA TIMBOENSE S.A.,2023,vazio_outras_causas,reserva,7
+BR_CVM_024694,Grupo SBF S.A.,2023,vazio_outras_causas,reserva,8
+BR_CVM_014346,WHIRLPOOL S.A.,2024,vazio_dva_difere_dfc,titular,1
+BR_CVM_013781,SAO CARLOS EMPREEND E PARTICIPACOES S.A.,2013,vazio_dva_difere_dfc,titular,2
+BR_CVM_025070,Plano & Plano Desenvolvimento Imobiliário S.A.,2022,vazio_dva_difere_dfc,titular,3
+BR_CVM_005380,ELECTRO ACO ALTONA S.A.,2021,vazio_dva_difere_dfc,titular,4
+BR_CVM_018660,CPFL ENERGIA S.A.,2017,vazio_dva_difere_dfc,titular,5
+BR_CVM_011762,VULCABRAS S.A.,2018,vazio_dva_difere_dfc,titular,6
+BR_CVM_008397,MANGELS INDUSTRIAL S.A.,2017,vazio_dva_difere_dfc,titular,7
+BR_CVM_003980,GERDAU S.A.,2021,vazio_dva_difere_dfc,titular,8
+BR_CVM_019615,GRENDENE S.A.,2023,vazio_dva_difere_dfc,titular,9
+BR_CVM_002437,CENTRAIS ELET BRAS S.A. - ELETROBRAS,2018,vazio_dva_difere_dfc,titular,10
+BR_CVM_009512,PETROLEO BRASILEIRO S.A. PETROBRAS,2020,vazio_dva_difere_dfc,titular,11
+BR_CVM_026034,GRUPO MULTI S.A.,2022,vazio_dva_difere_dfc,titular,12
+BR_CVM_018821,MOTIVA INFRAESTRUTURA DE MOBILIDADE S.A.,2012,vazio_dva_difere_dfc,titular,13
+BR_CVM_020621,FERTILIZANTES HERINGER S.A.,2015,vazio_dva_difere_dfc,titular,14
+BR_CVM_019305,BIOMM S.A.,2021,vazio_dva_difere_dfc,titular,15
+BR_CVM_020010,EQUATORIAL S.A.,2012,vazio_dva_difere_dfc,titular,16
+BR_CVM_025208,TRACK & FIELD CO S.A.,2024,vazio_dva_difere_dfc,titular,17
+BR_CVM_017914,MASSA FALIDA DA MMX MINERACAO E METALICOS S.A.,2013,vazio_dva_difere_dfc,titular,18
+BR_CVM_013773,PBG S/A,2019,vazio_dva_difere_dfc,titular,19
+BR_CVM_021016,YDUQS PARTICIPACOES S.A.,2013,vazio_dva_difere_dfc,titular,20
+BR_CVM_007595,INEPAR S.A. INDUSTRIA E CONSTRUCOES EM RECUPERACAO JUDICIAL,2024,vazio_dva_difere_dfc,reserva,21
+BR_CVM_020966,SPRINGS GLOBAL PARTICIPACOES S.A.,2019,vazio_dva_difere_dfc,reserva,22
+BR_CVM_020800,TEGMA GESTAO LOGISTICA S.A.,2014,vazio_dva_difere_dfc,reserva,23
+BR_CVM_024392,HAPVIDA PARTICIPAÇÕES E INVESTIMENTOS S.A.,2024,vazio_dva_difere_dfc,reserva,24
+BR_CVM_025445,MPM Corpóreos S.A.,2024,vazio_dva_difere_dfc,reserva,25
+BR_CVM_020478,PDG REALTY S.A. EMPREEND E PARTICIPACOES,2018,vazio_dva_difere_dfc,reserva,26
+BR_CVM_014826,CIA BRASILEIRA DE DISTRIBUICAO,2023,perdeu_valor,titular,1
+BR_CVM_020435,TECNISA S.A.,2019,perdeu_valor,titular,2
+BR_CVM_005770,EUCATEX S.A. INDUSTRIA E COMERCIO,2018,perdeu_valor,titular,3
+BR_CVM_010472,SARAIVA LIVREIROS S.A. - EM RECUPERAÇÃO JUDICIAL,2013,perdeu_valor,titular,4
+BR_CVM_025011,GRUPO DE MODA SOMA S.A.,2021,perdeu_valor,titular,5
+BR_CVM_019763,EDP - ENERGIAS DO BRASIL S.A.,2018,perdeu_valor,titular,6
+BR_CVM_015253,ENERGISA S.A.,2024,perdeu_valor,titular,7
+BR_CVM_020605,JHSF PARTICIPACOES S.A.,2015,perdeu_valor,titular,8
+BR_CVM_022691,Companhia de Locação das Américas,2017,perdeu_valor,titular,9
+BR_CVM_016632,DEXXOS PARTICIPAÇÕES S.A.,2013,perdeu_valor,titular,10
+BR_CVM_020028,VALID SOLUÇÕES S.A.,2024,perdeu_valor,titular,11
+BR_CVM_021440,VESTE S.A. ESTILO,2020,perdeu_valor,titular,12
+BR_CVM_014460,CYRELA BRAZIL REALTY S.A.EMPREEND E PART,2023,perdeu_valor,titular,13
+BR_CVM_020087,EMBRAER S.A.,2018,perdeu_valor,titular,14
+BR_CVM_014869,CIA ENERGETICA DO CEARA - COELCE,2018,perdeu_valor,titular,15
+BR_CVM_021180,Nexpe Participações S.A,2012,perdeu_valor,titular,16
+BR_CVM_022551,SOMOS EDUCAÇÃO S.A.,2017,perdeu_valor,titular,17
+BR_CVM_021040,SYN PROP & TECH S.A.,2022,perdeu_valor,titular,18
+BR_CVM_020125,ODONTOPREV S.A.,2019,perdeu_valor,titular,19
+BR_CVM_025550,Orizon Valorização de Resíduos S.A.,2022,perdeu_valor,titular,20
+BR_CVM_020745,SLC AGRICOLA S.A.,2023,perdeu_valor,reserva,21
+BR_CVM_000701,BIOMA EDUCAÇÃO S.A.,2021,perdeu_valor,reserva,22
+BR_CVM_019550,NATURA COSMÉTICOS S.A.,2013,perdeu_valor,reserva,23
+BR_CVM_020842,MAGNESITA REFRATARIOS S.A.,2016,perdeu_valor,reserva,24
+BR_CVM_025259,ENJOEI S.A.,2023,perdeu_valor,reserva,25
+BR_CVM_009342,DIMED S.A. DISTRIBUIDORA DE MEDICAMENTOS,2015,perdeu_valor,reserva,26
+BR_CVM_026050,Unifique Telecomunicações S.A.,2023,ganhou_validacao,titular,1
+BR_CVM_011312,OI S.A. - EM RECUPERAÇÃO JUDICIAL,2016,ganhou_validacao,titular,2
+BR_CVM_018465,ULTRAPAR PARTICIPACOES S.A.,2019,ganhou_validacao,titular,3
+BR_CVM_013471,PLASCAR PARTICIPACOES INDUSTRIAIS S.A.,2020,ganhou_validacao,titular,4
+BR_CVM_019453,ECORODOVIAS INFRAESTRUTURA E LOGÍSTICA S.A.,2023,ganhou_validacao,titular,5
+BR_CVM_025690,HOSPITAL MATER DEI S.A.,2022,ganhou_validacao,titular,6
+BR_CVM_002429,IRANI PAPEL E EMBALAGEM S.A.,2024,ganhou_validacao,titular,7
+BR_CVM_004669,GUARARAPES CONFECCOES S.A.,2021,ganhou_validacao,titular,8
+BR_CVM_026026,DESKTOP S.A.,2022,ganhou_validacao,titular,9
+BR_CVM_002577,CESP - CIA ENERGETICA DE SAO PAULO,2020,ganhou_validacao,titular,10
+BR_CVM_019739,Localiza Rent a Car S.A.,2013,ganhou_validacao,titular,11
+BR_CVM_022357,ALLOS S.A.,2016,ganhou_validacao,titular,12
+BR_CVM_008672,IGUATEMI S.A.,2020,ganhou_validacao,titular,13
+BR_CVM_016993,EMAE - EMPRESA METROP.AGUAS ENERGIA S.A.,2020,ganhou_validacao,titular,14
+BR_CVM_006211,FRASLE MOBILITY S.A.,2022,ganhou_validacao,titular,15
+BR_CVM_003069,CIA FERRO LIGAS DA BAHIA - FERBASA,2021,ganhou_validacao,reserva,16
+BR_CVM_016306,ROSSI RESIDENCIAL S.A. - EM RECUPERAÇÃO JUDICIAL,2018,ganhou_validacao,reserva,17
+BR_CVM_011592,UNIPAR CARBOCLORO S.A.,2024,ganhou_validacao,reserva,18
+BR_CVM_006343,TUPY S.A.,2023,ganhou_validacao,reserva,19
+BR_CVM_009393,PARANAPANEMA S.A. - EM RECUPERAÇÃO JUDICIAL,2021,ganhou_validacao,reserva,20
+BR_CVM_004081,CIA TECIDOS SANTANENSE em Recuperação Judicial,2019,so_estimado,titular,1
+BR_CVM_020788,MARFRIG GLOBAL FOODS S.A.,2012,so_estimado,titular,2
+BR_CVM_014109,RANDONCORP S.A.,2020,so_estimado,titular,3
+BR_CVM_022519,TECHNOS S.A.,2021,so_estimado,titular,4
+BR_CVM_010456,ALPARGATAS S.A.,2019,so_estimado,titular,5
+BR_CVM_021431,HYPERA S.A.,2022,so_estimado,titular,6
+BR_CVM_020060,LUPATECH S.A,2012,so_estimado,titular,7
+BR_CVM_004537,GRAZZIOTIN S.A.,2013,so_estimado,titular,8
+BR_CVM_006700,HOTEIS OTHON S.A. - EM RECUPERAÇÃO JUDICIAL,2023,so_estimado,titular,9
+BR_CVM_023310,CVC BRASIL OPERADORA E AGÊNCIA DE VIAGENS S.A.,2018,so_estimado,titular,10
+BR_CVM_024716,"VAMOS LOCAÇÃO DE CAMINHÕES, MÁQUINAS E EQUIPAMENTOS S.A.",2024,so_estimado,titular,11
+BR_CVM_016101,GAFISA S.A.,2013,so_estimado,titular,12
+BR_CVM_016292,BRF S.A.,2018,so_estimado,titular,13
+BR_CVM_019992,TOTVS S.A.,2020,so_estimado,titular,14
+BR_CVM_019836,COSAN S.A.,2013,so_estimado,titular,15
+BR_CVM_025984,COMPANHIA BRASILEIRA DE ALUMÍNIO,2021,so_estimado,reserva,16
+BR_CVM_023574,INTERNATIONAL MEAL COMPANY ALIMENTACAO S.A.,2022,so_estimado,reserva,17
+BR_CVM_022187,PRIO S.A.,2014,so_estimado,reserva,18
+BR_CVM_020702,VIVER INCORPORADORA E CONSTRUTORA S.A.,2013,so_estimado,reserva,19
+BR_CVM_022799,Sinqia S.A.,2019,so_estimado,reserva,20
+BR_CVM_025569,ELETROMIDIA S.A.,2024,controle_validado,titular,1
+BR_CVM_017671,TELEFÔNICA BRASIL S.A,2016,controle_validado,titular,2
+BR_CVM_018627,CIA SANEAMENTO DO PARANA - SANEPAR,2020,controle_validado,titular,3
+BR_CVM_014664,SCHULZ S.A.,2020,controle_validado,titular,4
+BR_CVM_008575,MAHLE METAL LEVE S.A.,2015,controle_validado,titular,5
+BR_CVM_017329,ENGIE BRASIL ENERGIA S.A.,2012,controle_validado,titular,6
+BR_CVM_025763,VITTIA S.A.,2023,controle_validado,titular,7
+BR_CVM_011398,TRONOX PIGMENTOS DO BRASIL S.A.,2020,controle_validado,titular,8
+BR_CVM_026077,TC S.A.,2021,controle_validado,titular,9
+BR_CVM_025518,WESTWING COMÉRCIO VAREJISTA S.A.,2021,controle_validado,titular,10
+BR_CVM_021636,RENOVA ENERGIA S.A.,2015,controle_validado,titular,11
+BR_CVM_019879,LIGHT S.A. - Em Recuperação Judicial,2019,controle_validado,titular,12
+BR_CVM_025747,INFRACOMMERCE CXAAS S.A.,2021,controle_validado,titular,13
+BR_CVM_020494,IGUATEMI EMPRESA DE SHOPPING CENTERS S.A,2015,controle_validado,titular,14
+BR_CVM_014443,CIA SANEAMENTO BASICO EST SAO PAULO,2017,controle_validado,titular,15
+BR_CVM_021300,ALIANSCE SHOPPING CENTERS S.A.,2013,controle_validado,titular,16
+BR_CVM_013366,HAGA S.A. INDUSTRIA E COMERCIO,2015,controle_validado,titular,17
+BR_CVM_007870,KEPLER WEBER S.A.,2015,controle_validado,titular,18
+BR_CVM_021946,MULTIPLUS S.A.,2018,controle_validado,titular,19
+BR_CVM_018724,BRADESPAR S.A.,2021,controle_validado,titular,20
+BR_CVM_024112,AZUL S.A.,2017,controle_validado,titular,21
+BR_CVM_020362,POSITIVO TECNOLOGIA S.A.,2012,controle_validado,titular,22
+BR_CVM_017892,SANTOS BRASIL PARTICIPACOES S.A.,2021,controle_validado,titular,23
+BR_CVM_021490,ALUPAR INVESTIMENTO S/A,2019,controle_validado,titular,24
+BR_CVM_018350,AES TIETE SA,2013,controle_validado,titular,25
+BR_CVM_006815,IGB ELETRONICA S.A - EM RECUPERACAO JUDICIAL,2021,controle_validado,reserva,26
+BR_CVM_020524,EVEN CONSTRUTORA E INCORPORADORA S.A.,2023,controle_validado,reserva,27
+BR_CVM_025453,Intelbras S.A. Ind. de Telecomunicação Eletrônica Brasileira,2021,controle_validado,reserva,28
+BR_CVM_004057,SOUZA CRUZ SA,2014,controle_validado,reserva,29
+BR_CVM_012572,RECRUSUL S.A.,2024,controle_validado,reserva,30
+BR_CVM_025330,ALLIED TECNOLOGIA S.A.,2024,controle_validado,reserva,31
+BR_CVM_017450,RUMO S.A.,2021,controle_validado,reserva,32
+BR_CVM_002461,CENTRAIS ELET DE SANTA CATARINA S.A.,2020,controle_validado,reserva,33

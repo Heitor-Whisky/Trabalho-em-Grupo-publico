@@ -1,0 +1,16 @@
+﻿rodada,estrato,nivel,populacao_base
+bloco8_3,controle_validado,validado,1559
+bloco8_3,ganhou_validacao,estimado,167
+bloco8_3,ganhou_validacao,vazio,75
+bloco8_3,perdeu_valor,estimado,120
+bloco8_3,perdeu_valor,validado,101
+bloco8_3,so_estimado,estimado,209
+bloco8_3,so_estimado,vazio,30
+bloco8_3,vazio_dva_difere_dfc,vazio,164
+bloco8_3,vazio_outras_causas,vazio,91
+dfc2,controle_validado,validado,1559
+dfc2,ganhou_validacao,validado,242
+dfc2,perdeu_valor,vazio,221
+dfc2,so_estimado,estimado,239
+dfc2,vazio_dva_difere_dfc,vazio,164
+dfc2,vazio_outras_causas,vazio,91
