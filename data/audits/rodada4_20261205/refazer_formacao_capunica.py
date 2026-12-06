@@ -33,7 +33,7 @@ from pathlib import Path
 
 import polars as pl
 
-from base_comum import B_O, CAP_BASE_CONFIG, CAP_COMPARISON, CAP_FORMATION_CONFIG, REFEITA, REFEITA_IDENTITY, guard_published, refeita_digests
+from base_comum import B_O, CAP_BASE_CONFIG, CAP_COMPARISON, CAP_FORMATION_CONFIG, REFEITA, REFEITA_IDENTITY, approved_refeita, guard_published, refeita_digests
 from comum import (CAP_CAPITALIZATION, O, OLD_FORMATION, PANEL_TABLE, R3_FORMATION, ROOT, _text, approved_preflight, exact_differs, identity, norm, plain, read_json,
                    require_snapshot, sha, write_json)
 
@@ -257,6 +257,14 @@ def main():
     guard_published()
     approved_preflight()
     require_snapshot()
+    if (O / REFEITA).exists():  # já provada e intacta: não regrava prova.json, que está na identidade dos passos 7 a 15
+        try:
+            done = approved_refeita()
+        except SystemExit:
+            done = None
+        if done is not None:
+            print(json.dumps({"tudo_ok": True, "nota": f"{REFEITA} já aprovado e a pasta refeita intacta: nada refeito"}, ensure_ascii=False))
+            return
     recorded = read_json(CAP_FORMATION_CONFIG)
     comparison = read_json(CAP_COMPARISON)
     base_config = read_json(CAP_BASE_CONFIG)
