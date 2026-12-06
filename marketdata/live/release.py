@@ -22,7 +22,11 @@ The panel comes from panel_release.deliver, the code that made v17, fed with a c
 - a version left out (marketdata/live/versions.py, run prepared with --versoes-fora): the cells that read it before, or read its restatement now, change because of it, and
   pit_no_rewrite counts them apart (update.VERSIONS_OUT) instead of failing on them.
 - the lineage cites some documents by number alone (the proven values of the revenue breaks, data/live/quebras_excecoes.json): the release lineage cites the full key, found in the
-  run's documents (_slim_lineage), and stops when a number does not have exactly one.
+  run's documents (_slim_lineage), and stops when a number does not have exactly one. The CVM open data keep only the surviving version of a document, so the point-in-time list
+  lacks a version filed and then replaced, which a proof may cite (BR_CVM_011207, DFP 2012 v1, 36116). A number absent from the point-in-time list is looked up in the restated
+  list, which keeps every version, and taken only when it has exactly one key there and the point-in-time list has a later version (higher filing_version) of the same company,
+  type and reference date: a replaced version, not a document the point-in-time run never saw. Its filing date counts in the date a cell is known (tables.known_later,
+  ``extra``), and release.json lists it under versoes_substituidas_citadas (key, filing date, the later version). The same rule for every company.
 - suspected scale is not fatal here, unlike in v17: rows nobody reviewed go to the curation queue (marketdata/live/curation.py) instead.
 - the curation queue carries the previous release's open findings and leaves out the ones decided in data/live/curadoria_decisoes.json (curation.carry). The registry is checked before
   anything is built, and its sha256 goes to release.json. The previous queue is read, never rewritten; a previous release that lists one stops the release when the file is missing.
@@ -229,30 +233,64 @@ def expected_new_keys(run_keys: pl.DataFrame, previous_keys: pl.DataFrame, chang
     return new_keys
 
 
-def document_keys(lineage: Path, documents: Path) -> dict:
-    """{number: key} for the documents the lineage cites by number alone (no "|"), each found in ``documents`` with exactly one key, or PublishError."""
+def _day(column: str) -> pl.Expr:
+    return pl.col(column).cast(pl.String).str.slice(0, 10)
+
+
+def cited_documents(lineage: Path, documents: Path, fallback: Optional[Path] = None) -> tuple:
+    """({number: key}, replaced) for the documents the lineage cites by number alone (no "|").
+
+    A number with exactly one key in ``documents`` takes it. A number absent from ``documents`` is looked up in ``fallback`` (the restated list, which keeps every version): it takes
+    the key found there only when there is exactly one and ``documents`` has a later version (higher filing_version) of the same company, document type and reference date.
+    ``replaced`` lists those as {"chave", "entrega", "substituta"} (the latest later version in ``documents``). Any other number raises PublishError."""
     bare = (pl.scan_parquet(lineage).select(pl.col("component_documents").explode().alias("d")).filter(pl.col("d").is_not_null() & ~pl.col("d").str.contains("|", literal=True))
             .unique().collect()["d"].to_list())
     if not bare:
-        return {}
+        return {}, []
     found = pl.read_parquet(documents, columns=["document_id", "document_key"]).with_columns(pl.col("document_id").cast(pl.String)).filter(pl.col("document_id").is_in(bare)).unique()
     keys = found.group_by("document_id").agg(pl.col("document_key"))
-    wrong = sorted(set(bare) - set(keys.filter(pl.col("document_key").list.len() == 1)["document_id"].to_list()))
+    resolved = {d: k[0] for d, k in keys.filter(pl.col("document_key").list.len() == 1).iter_rows()}
+    absent = sorted(set(bare) - set(keys["document_id"].to_list()))
+    replaced = []
+    if absent and fallback is not None:
+        columns = ["document_id", "document_key", "company_id", "document_type", "reference_date", "filing_version", "filing_date"]
+        typed = lambda frame: frame.with_columns(pl.col("document_id").cast(pl.String), _day("reference_date").alias("reference_date"), pl.col("filing_version").cast(pl.Int64),
+                                                 _day("filing_date").alias("filing_date"))
+        spare = typed(pl.read_parquet(fallback, columns=columns).filter(pl.col("document_id").cast(pl.String).is_in(absent))).unique()
+        once = spare.filter(pl.len().over("document_id") == 1)
+        if once.height:
+            pit = typed(pl.read_parquet(documents, columns=columns)).filter(pl.col("company_id").is_in(once["company_id"].unique().to_list()))
+            for r in once.sort("document_id").iter_rows(named=True):
+                later = pit.filter((pl.col("company_id") == r["company_id"]) & (pl.col("document_type") == r["document_type"])
+                                   & (pl.col("reference_date") == r["reference_date"]) & (pl.col("filing_version") > r["filing_version"]))
+                if later.height and r["filing_date"] is not None:  # a replaced version without a filing date cannot date its cell: it stays wrong
+                    resolved[r["document_id"]] = r["document_key"]
+                    replaced.append({"chave": r["document_key"], "entrega": r["filing_date"], "substituta": later.sort("filing_version")["document_key"][-1]})
+    wrong = sorted(set(bare) - set(resolved))
     if wrong:
-        raise PublishError(f"documentos citados só pelo número na linhagem {lineage.name} sem exatamente uma chave na lista de documentos: {wrong[:10]}")
-    return {d: k[0] for d, k in keys.iter_rows()}
+        where = " nem, como versão substituída, na lista do reapresentado" if fallback is not None else ""
+        raise PublishError(f"documentos citados só pelo número na linhagem {lineage.name} sem exatamente uma chave na lista de documentos{where}: {wrong[:10]}")
+    return resolved, replaced
 
 
-def _slim_lineage(source: Path, target: Path, documents: Optional[Path] = None) -> None:
-    """The lineage of the release: every column but LINEAGE_LEFT_OUT, and the documents cited by number alone by their full key (document_keys)."""
+def document_keys(lineage: Path, documents: Path, fallback: Optional[Path] = None) -> dict:
+    """{number: key} for the documents the lineage cites by number alone (no "|"), each found in ``documents`` with exactly one key, or PublishError. With ``fallback`` (the
+    restated list), a number absent from ``documents`` may be a replaced version (cited_documents)."""
+    return cited_documents(lineage, documents, fallback)[0]
+
+
+def _slim_lineage(source: Path, target: Path, documents: Optional[Path] = None, fallback: Optional[Path] = None) -> list:
+    """The lineage of the release: every column but LINEAGE_LEFT_OUT, and the documents cited by number alone by their full key (cited_documents, with ``fallback`` for a replaced
+    version). Returns the replaced versions it cites ({"chave", "entrega", "substituta"}), empty when none."""
     columns = [c for c in pl.read_parquet_schema(source) if c not in LINEAGE_LEFT_OUT]
     frame = pl.scan_parquet(source).select(columns)
-    keys = document_keys(source, documents) if documents is not None and "component_documents" in columns else {}
+    keys, replaced = cited_documents(source, documents, fallback) if documents is not None and "component_documents" in columns else ({}, [])
     if keys:
         bare = pl.col("component_documents").list.eval(pl.element().is_in(list(keys))).list.any()
         fixed = pl.col("component_documents").list.eval(pl.element().replace(keys)).list.unique().list.sort()
         frame = frame.with_columns(pl.when(bare).then(fixed).otherwise(pl.col("component_documents")).alias("component_documents"))
     frame.sink_parquet(target, compression="zstd")
+    return replaced
 
 
 def build(label: str, after: str = "latest", root: Optional[Path] = None, rules: Optional[list] = None) -> dict:
@@ -330,14 +368,16 @@ def build(label: str, after: str = "latest", root: Optional[Path] = None, rules:
         raise PublishError(f"companhia vista só pelo corte do reapresentado mudou fora dele: {stray.head(5).rows()}")
     rule_receipt = rule_check(rules, changes, work / "lacunas", changed, by_cutoff, universe=work / "universo_release.parquet", rewrites=gate.get("reescritas_por_regra", {}),
                               sources=work / "fontes_mudadas.parquet") if rules else None
-    _slim_lineage(run.work / "pit/reintegrado/analytical_long.parquet", staging / "linhagem_pit.parquet", Path(pit_documents(run)))
-    _slim_lineage(run.work / "restated/reintegrado/analytical_long.parquet", staging / "linhagem_reapresentado.parquet",
-                  Path(json.loads(run.config("run_restated").read_text("utf8"))["documents"]))
+    restated_list = Path(json.loads(run.config("run_restated").read_text("utf8"))["documents"])
+    # a replaced version a proof cites (absent from the point-in-time list, which keeps the surviving version only) comes from the restated list, and its filing date counts
+    replaced = _slim_lineage(run.work / "pit/reintegrado/analytical_long.parquet", staging / "linhagem_pit.parquet", Path(pit_documents(run)), fallback=restated_list)
+    _slim_lineage(run.work / "restated/reintegrado/analytical_long.parquet", staging / "linhagem_reapresentado.parquet", restated_list)
     shutil.copy2(work / "lacunas/celulas.parquet", staging / "lacunas_celulas.parquet")
     shutil.copy2(pit_documents(run), staging / "documentos.parquet")  # the run folder goes away, and the next release and the reading check need them
     signatures.write_parquet(staging / "assinaturas_companhias.parquet")
     tables.column_classes(staging / "linhagem_pit.parquet", staging / "painel_fundamentos.parquet").write_csv(staging / "colunas.csv")
-    known, cells, missing = tables.known_later(staging / "linhagem_pit.parquet", staging / "documentos.parquet", V17_SUBSTITUTED)
+    known, cells, missing = tables.known_later(staging / "linhagem_pit.parquet", staging / "documentos.parquet", V17_SUBSTITUTED,
+                                               extra={r["chave"]: r["entrega"] for r in replaced} if replaced else None)
     if missing.len():
         raise PublishError(f"{missing.len()} documentos da linhagem fora da lista de documentos da rodada: {missing.head(4).to_list()}")
     known.write_parquet(staging / "conhecimento_celulas.parquet")
@@ -360,7 +400,8 @@ def build(label: str, after: str = "latest", root: Optional[Path] = None, rules:
              "curation": "curadoria_pendente.parquet", "documents": "documentos.parquet"}
     receipt = {"nome": label, "anterior": previous["nome"], "rodada": str(run.work), "criado_em": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                "documentos_da_rodada": pit_documents(run), "companhias_com_entrada_nova": changed, "companhias_com_leitura_mudada": len(reading),
-               "versoes_fora": {"versoes": [e["document_key"] for e in withdrawn], "reescritas_pit": gate.get("reescritas_versoes_fora", 0)} if withdrawn else None, "corte_reapresentado": cutoff, "companhias_pelo_corte": by_cutoff,
+               "versoes_fora": {"versoes": [e["document_key"] for e in withdrawn], "reescritas_pit": gate.get("reescritas_versoes_fora", 0)} if withdrawn else None,
+               "versoes_substituidas_citadas": replaced or None, "corte_reapresentado": cutoff, "companhias_pelo_corte": by_cutoff,
                "pit_no_rewrite": {k: gate[k] for k in ("contra", "celulas_conferidas", "reescritas", "reescritas_por_regra", "reescritas_versoes_fora") if k in gate}, "regras": rule_receipt,
                "colunas_de_resumo": summary_receipt(changes, changed, by_cutoff) if rules else None,
                "chaves_novas": new_keys.height, "linhas": manifest["rows"], "companhias": manifest["companies"],

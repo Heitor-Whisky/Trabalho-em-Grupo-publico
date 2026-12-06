@@ -5,7 +5,9 @@ Executar da raiz, depois de comparar_formacao.py: python data/audits/rodada4_202
 O mecanismo: além do painel, a base lê quatro camadas: a linhagem das variáveis das regressoras (metadados.parquet), as revisões conhecidas e não usadas por linha, o catálogo
 da regra B3 (equivalencia_escopo_b3*.csv) e as marcas por linha (marcas.csv). Elas são refeitas sobre:
 - a linhagem publicada da rodada4 (data/live/rodada4/linhagem_pit.parquet) e a trilha completa da rodada (C:/motor_execucoes/vivo_rodada4/pit/reintegrado, com
-  calculation_json), provada igual à publicada em toda coluna publicada (depois de trocar os documentos citados só pelo número pela chave completa, como a publicação);
+  calculation_json), provada igual à publicada em toda coluna publicada (depois de trocar os documentos citados só pelo número pela chave completa, como a publicação, com a
+  mesma reserva: um número ausente da lista do PIT é procurado na lista do reapresentado da rodada, configs/run_restated.json, e só vale como versão substituída;
+  release.cited_documents);
 - os documentos da rodada4, as contas candidatas de configs/run_pit.json da rodada e as formações novas (aprovadas por comparar_formacao.py);
 - as fontes curadas do Bloco 8, com live_capitalization = as do Bloco 8 + o log da auditoria + o log da marca da regra b da capunica (marcas/log_marca.csv: as linhas da
   única que mudaram de valor e as 22 da auditoria). Assim capitalizacao_viva_corrigida sai como na capunica_base (regra b, decisão de 05/12/2026), e curadoria_pendente
@@ -23,12 +25,13 @@ import polars as pl
 
 from base_comum import (B_O, DOCUMENTS, LAYER_ACCEPTED, LAYER_OUTPUTS, LINEAGE, LINEAGE_DERIVED, OLD_LAYERS_B8, PANEL_CELLS, RUN_PIT, STAGES, TRAIL, approved_formation,
                         LAYER_INHERITED, LAYER_ORDER, classify_layer, classify_marks, curated_report_check, exception_keys, field_diff, guard_published, is_order_only, layer_digests)
-from comum import (AUDIT_LOG, CAP_LOG, CELL, DERIVED, DIRECT, FOLLOW, FORMATION, KEY, LAYERS, NO_CAUSE, OLD_LAYERS, OLD_MARKS, PK, ROOT, RULE_FILE, RULE_ID, assert_writable, read_json,
-                   rel, require_snapshot, sha, write_json)
+from comum import (AUDIT_LOG, CAP_LOG, CELL, DERIVED, DIRECT, FOLLOW, FORMATION, KEY, LAYERS, NO_CAUSE, OLD_LAYERS, OLD_MARKS, PK, ROOT, RULE_FILE, RULE_ID, RUN, assert_writable,
+                   read_json, rel, require_snapshot, sha, write_json)
 
 from marketdata.live import base, release as live_release, rules as rule_files
 
 BATCH = 40
+RUN_RESTATED = RUN / "configs/run_restated.json"  # a lista de documentos do reapresentado: a reserva da publicação para as versões substituídas citadas só pelo número
 DIFF = {"camada": pl.String, "company_id": pl.String, "formation_date": pl.String, "reference_date": pl.String, "variable": pl.String, "campo": pl.String,
         "antes": pl.String, "depois": pl.String, "classe": pl.String, "regra": pl.String}
 
@@ -54,7 +57,9 @@ def same_trail() -> dict:
     columns = list(pl.read_parquet_schema(LINEAGE))
     if set(columns) - set(pl.read_parquet_schema(TRAIL)) or set(pl.read_parquet_schema(TRAIL)) - set(columns) != set(live_release.LINEAGE_LEFT_OUT):
         raise SystemExit("as colunas da trilha da rodada não são as da linhagem publicada mais calculation_json")
-    keys = live_release.document_keys(TRAIL, DOCUMENTS)
+    from pathlib import Path
+
+    keys = live_release.document_keys(TRAIL, DOCUMENTS, Path(read_json(RUN_RESTATED)["documents"]))  # a mesma reserva de release.build
     companies = pl.scan_parquet(LINEAGE).select("company_id").unique().collect()["company_id"].sort().to_list()
     if companies != pl.scan_parquet(TRAIL).select("company_id").unique().collect()["company_id"].sort().to_list():
         raise SystemExit("a trilha da rodada e a linhagem publicada têm companhias diferentes")

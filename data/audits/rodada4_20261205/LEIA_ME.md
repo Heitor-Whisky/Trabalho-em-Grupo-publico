@@ -298,6 +298,33 @@ Depois, `conferir_kit --so-colunas` e `atualizar base … --so-montar` conferem 
 
 Depois do registro, nenhum script da Parte 3 roda de novo: `guard_published` para antes de apagar a evidência aprovada.
 
+## Retomada depois da trava do 36116 (06/12/2026)
+
+**O que aconteceu.** A rodada terminou, e o passo 4 (`publicar rodada4 --so-montar`) parou em `document_keys` com "documentos citados só pelo número na linhagem analytical_long.parquet sem exatamente uma chave na lista de documentos: ['36116']". A exceção nova da 011207 em 2013-09 (consolidada) cita os documentos 36116 e 36120. O 36116 é a DFP 2012 versão 1, entregue em 04/04/2014 e substituída pela versão 2 (36134) em 07/04/2014. Os dados abertos da CVM guardam só a versão sobrevivente, por isso a lista de documentos do PIT tem só a versão 2. A lista do reapresentado guarda todas as versões e tem a versão 1.
+
+**A regra nova, igual para todas as companhias** (`marketdata/live/release.py`, `cited_documents`). Um número que a lista do PIT não tem é procurado na lista do reapresentado da rodada. Ele vale só se lá tiver exatamente uma chave e se a lista do PIT tiver uma versão posterior (número de versão maior) da mesma companhia, do mesmo tipo e da mesma data de referência. Ou seja, é uma versão substituída, não um documento que o PIT nunca viu. Em qualquer outro caso a publicação para, como antes. A data de entrega da versão substituída conta na data em que a célula fica conhecida (`tables.known_later`, parâmetro `extra`), e o recibo (`release.json`) a lista em `versoes_substituidas_citadas`, com a chave, a entrega e a versão que a substituiu. O esperado nesta rodada é uma só: `BR_CVM_011207|DFP|2012-12-31|1|36116`, entregue em 2014-04-04, substituída por `BR_CVM_011207|DFP|2012-12-31|2|36134`. Um release sem esse caso sai igual ao de antes.
+
+**A rodada não é refeita.** O que a rodada calcula depende só do fecho de imports dos módulos do motor (`marketdata.live.incremental.CODE_MODULES`: `marketdata.services.derived_regeneration`, `marketdata.services.reintegrate_panel` e `marketdata.services.panel_release`). Conferido com `marketdata.utils.code_identity.import_closure(*CODE_MODULES)`: são 71 arquivos, e nenhum é de `marketdata/live`. `release.py` e `tables.py` ficam fora dele, então a assinatura das companhias e a identidade do código da rodada não mudam. A rodada em `C:/motor_execucoes/vivo_rodada4` é reaproveitada como está. A publicação apaga e refaz só a subpasta `publicacao`, como em todo `--so-montar`.
+
+**Mudou também o passo 11.** `camadas.py` prova a trilha igual à linhagem publicada depois de trocar os números pela chave completa. Agora ele usa a mesma reserva da publicação (a lista do reapresentado de `configs/run_restated.json` da rodada); sem ela, o 36116 pararia o passo 11 do mesmo jeito.
+
+**Como retomar no computador do pesquisador:**
+
+```powershell
+& {
+  $ErrorActionPreference = "Stop"
+  git fetch origin; if ($LASTEXITCODE) { throw "git fetch: código $LASTEXITCODE" }
+  git checkout --detach <commit da correção>; if ($LASTEXITCODE) { throw "git checkout: código $LASTEXITCODE" }
+  & $py $d/preflight.py --retomar; if ($LASTEXITCODE) { throw "preflight --retomar: código $LASTEXITCODE" }
+}
+```
+
+O `<commit da correção>` é o do branch desta correção, ou o do master depois do merge. Não use `--force`: se o `checkout` recusar por mudança local, pare e leve ao pesquisador. O `preflight.py --retomar` é obrigatório. O fecho do motor da cadeia (`comum.ENGINE_PATHS`) inclui a pasta `marketdata` inteira, então os passos seguintes recusam o commit novo até um preflight aprová-lo. Pelo código, a retomada aceita o staging já rodado: com `--retomar`, `check_catalog` aceita `C:/motor_execucoes/vivo_rodada4` quando o `preparo.json` dele é o da cadeia (`conferir_painel.check_preparo`), o disco exigido cai para 10 GB, e nada foi registrado, então o latest continua `capunica_base`. `comum.py` e `preflight.py` não mudaram, logo a identidade do preflight é a mesma. Nenhum passo da cadeia exige o commit do passo 3. Cada passo compara o fecho do motor com o commit que o último preflight aprovado gravou, e não com o commit que rodou a rodada. Por isso nada precisou ser ajustado na cadeia para a retomada.
+
+Depois, repita o passo 4 (`publicar rodada4 ... --so-montar`) e siga a cadeia a partir dele (4a, 4b e os seguintes). No passo 4a, o recibo deve trazer `versoes_substituidas_citadas` com a versão 1 da DFP 2012 da 011207. `documentos.parquet` continua sendo a cópia da lista do PIT, igual à do anterior, e a versão 1 não entra nela.
+
+**O que fica para decidir (não muda nesta correção).** A camada de revisões conhecidas da base (`base.known_revisions`) procura as versões só em `documentos.parquet`. Por isso ela não marca que a versão 2 já era conhecida nas formações depois de 07/04/2014 nas linhas que citam a versão 1. É o mesmo tratamento das duas versões substituídas que a v17 já citava (`release.V17_SUBSTITUTED`). Se a base deve marcar esse caso é decisão do pesquisador.
+
 ## Se algo falhar
 
 | onde | o que fazer |

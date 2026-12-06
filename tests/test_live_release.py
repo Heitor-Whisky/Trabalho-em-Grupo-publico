@@ -66,6 +66,9 @@ def test_a_cell_is_known_from_its_latest_document_and_equity_children_follow_equ
     pl.DataFrame({"document_key": ["d1"], "filing_date": ["2026-08-10"]}).write_parquet(tmp_path / "docs.parquet")
     assert tables.known_later(tmp_path / "linhagem.parquet", tmp_path / "docs.parquet")[2].to_list() == ["d2"]
     assert tables.known_later(tmp_path / "linhagem.parquet", tmp_path / "docs.parquet", ["d2"])[2].len() == 0
+    # a replaced version found in the restated list (release.cited_documents): its filing date counts, and it is not missing
+    known, _, missing = tables.known_later(tmp_path / "linhagem.parquet", tmp_path / "docs.parquet", extra={"d2": "2026-09-01"})
+    assert missing.len() == 0 and dict(zip(known["variable"], known["known_from"]))["equity_total"] == "2026-09-01"
 
 
 def accounts(rows):
@@ -359,9 +362,9 @@ def _build_fixture(tmp_path, monkeypatch, *, queue=True, decisions=None, hashes=
                                                                      "allowed_changes": {}, "guide": {"orientacao": ""}})
     monkeypatch.setattr(release, "company_sheet", lambda *a: pl.DataFrame({"company_id": ["A", "B"]}))
     monkeypatch.setattr(panel_release, "deliver", deliver)
-    monkeypatch.setattr(release, "_slim_lineage", lambda *a: None)
+    monkeypatch.setattr(release, "_slim_lineage", lambda *a, **k: [])
     monkeypatch.setattr(tables, "column_classes", lambda *a: pl.DataFrame({"coluna": ["x"]}))
-    monkeypatch.setattr(tables, "known_later", lambda *a: (pl.DataFrame({"x": [1]}), pl.DataFrame({"x": [1]}), pl.Series([], dtype=pl.String)))
+    monkeypatch.setattr(tables, "known_later", lambda *a, **k: (pl.DataFrame({"x": [1]}), pl.DataFrame({"x": [1]}), pl.Series([], dtype=pl.String)))
     return root
 
 
@@ -382,11 +385,25 @@ def test_build_carries_the_previous_queue_and_writes_the_curation_receipt(tmp_pa
     assert json.loads((staging / "release.json").read_text("utf8"))["files"]["curation"] == str(staging / "curadoria_pendente.parquet")
 
 
+def test_build_dates_cells_by_a_replaced_version_the_pit_lineage_cites_and_lists_it_in_the_receipt(tmp_path, monkeypatch):
+    root = _build_fixture(tmp_path, monkeypatch)
+    replaced = [{"chave": "A|DFP|2025-12-31|1|v1", "entrega": "2026-04-04", "substituta": "A|DFP|2025-12-31|2|v2"}]
+    calls, extras = [], []
+    monkeypatch.setattr(release, "_slim_lineage", lambda source, target, documents=None, fallback=None: calls.append((Path(target).name, fallback)) or (replaced if fallback else []))
+    monkeypatch.setattr(tables, "known_later", lambda *a, **k: extras.append(k.get("extra")) or (pl.DataFrame({"x": [1]}), pl.DataFrame({"x": [1]}), pl.Series([], dtype=pl.String)))
+    receipt = release.build("r2", root=root)
+    from marketdata.live import update
+
+    restated = json.loads(update.Run("r2", root).config("run_restated").read_text("utf8"))["documents"]
+    assert calls == [("linhagem_pit.parquet", Path(restated)), ("linhagem_reapresentado.parquet", None)]  # only the point-in-time lineage takes the restated list as fallback
+    assert extras == [{"A|DFP|2025-12-31|1|v1": "2026-04-04"}] and receipt["versoes_substituidas_citadas"] == replaced
+
+
 def test_build_without_a_previous_queue_key_starts_one_and_a_queue_missing_on_disk_stops(tmp_path, monkeypatch):
     root = _build_fixture(tmp_path / "sem_chave", monkeypatch, queue=False)
     assert release.previous_release("latest", root)["curadoria"] is None
     receipt = release.build("r2", root=root)
-    assert receipt["curadoria"]["carregados"] == 0 and receipt["curadoria_decisoes"] is None
+    assert receipt["curadoria"]["carregados"] == 0 and receipt["curadoria_decisoes"] is None and receipt["versoes_substituidas_citadas"] is None
     root = _build_fixture(tmp_path / "ausente", monkeypatch)
     (root / "data/live/r1/curadoria_pendente.parquet").unlink()  # not synced by OneDrive: the open findings would vanish
     with pytest.raises(ReleaseError, match="arquivo ausente"):
