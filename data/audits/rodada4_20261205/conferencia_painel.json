@@ -1,0 +1,458 @@
+{
+ "release": "C:/motor_execucoes/vivo_rodada4/publicacao/release",
+ "anterior": "data/live/capunica_base",
+ "unidade": {
+  "fator_sobre_reais": 1.0,
+  "ancora": {
+   "company_id": "BR_CVM_022012",
+   "reference_date": "2019-06-30",
+   "coluna": "revenue_ttm_restated",
+   "valor": 314676000,
+   "muda": false
+  }
+ },
+ "preparo": {
+  "safra": [
+   "20261124",
+   "20261124"
+  ],
+  "a_partir": [
+   "rodada2_base",
+   "rodada2_base"
+  ],
+  "novos": [
+   311,
+   311
+  ],
+  "reversionados": [
+   3,
+   3
+  ],
+  "sumidos": [
+   345,
+   345
+  ],
+  "corte_reapresentado": [
+   "2026-11-24",
+   "2026-11-24"
+  ],
+  "versoes_fora": [
+   [
+    "124210",
+    "160180"
+   ],
+   [
+    "124210",
+    "160180"
+   ]
+  ],
+  "quebras": [
+   240,
+   240
+  ],
+  "excecoes": [
+   11,
+   16
+  ],
+  "excecoes_a_mais_no_arquivo": 5,
+  "ok": true
+ },
+ "recibo": {
+  "anterior": "capunica_base",
+  "companhias_com_entrada_nova": [],
+  "companhias_com_leitura_mudada": 0,
+  "chaves_novas": 0,
+  "linhas": [
+   19537,
+   19537
+  ],
+  "companhias": [
+   430,
+   430
+  ],
+  "regras": [
+   {
+    "id": "quebras_excecoes_20261205",
+    "sha256": "7d68a17587d65fd91c44e1025ce68316278fd1bb25c16d8e4ffbdcb8c9a8ca7b",
+    "reescritas_pit": 0,
+    "linhas_de_colunas_mudadas": 77,
+    "colunas_mudadas": [
+     "asset_turnover_ttm",
+     "ebit_margin_ttm",
+     "ebitda_margin",
+     "ebitda_margin_estimated",
+     "net_margin_ttm",
+     "revenue_ttm",
+     "revenue_ttm__gap",
+     "revenue_ttm__gap_cause",
+     "revenue_ttm__route_class",
+     "revenue_ttm_restated",
+     "revenue_ttm_yoy_panel",
+     "revenue_ttm_yoy_panel__gap",
+     "revenue_ttm_yoy_panel__gap_cause",
+     "revenue_ttm_yoy_panel__gap_operand",
+     "revenue_ttm_yoy_panel__prior_restated",
+     "revenue_ttm_yoy_panel__prior_restatement_pct",
+     "revenue_ttm_yoy_panel__route_class",
+     "revenue_ttm_yoy_panel_restated",
+     "revenue_ttm_yoy_panel_restated__basis_alert",
+     "round7__revenue_ttm"
+    ]
+   }
+  ],
+  "pit_no_rewrite": {
+   "contra": "release capunica_base",
+   "celulas_conferidas": 3164994,
+   "reescritas": 0,
+   "reescritas_por_regra": {},
+   "reescritas_versoes_fora": 0
+  },
+  "versoes_fora": {
+   "versoes": [
+    "BR_CVM_024260|DFP|2022-12-31|1|124210",
+    "BR_CVM_024260|ITR|2026-06-30|1|160180"
+   ],
+   "reescritas_pit": 0
+  },
+  "companhias_pelo_corte": {},
+  "curadoria_decisoes": {
+   "arquivo": "data/live/curadoria_decisoes.json",
+   "sha256": "54baf212d74fc944f73e050911ffaf2cf39bae04c0e28685d7ed50ab388de397",
+   "decisoes": 11
+  },
+  "ok": true
+ },
+ "manifest": {
+  "dropped_columns": {
+   "colunas": [
+    "ticker"
+   ],
+   "retiradas_do_anterior": [
+    "ticker"
+   ],
+   "ausentes_do_anterior": [],
+   "retiradas_do_dicionario": [
+    "ticker"
+   ]
+  },
+  "ok": true
+ },
+ "esquema": {
+  "retiradas": [
+   "ticker"
+  ],
+  "novas": [],
+  "ordem_igual": true,
+  "ok": true
+ },
+ "tabelas": {
+  "dicionario": {
+   "retiradas": [
+    "ticker"
+   ],
+   "novas": [],
+   "resto_igual": true
+  },
+  "documentos.parquet": true,
+  "assinaturas_companhias.parquet": true,
+  "colunas.csv": true,
+  "ok": true
+ },
+ "celulas": {
+  "por_classe": {
+   "acompanha": 4,
+   "companheira": 32,
+   "derivada": 35,
+   "excecao": 6,
+   "resumo": 17
+  },
+  "por_coluna_e_classe": [
+   [
+    "asset_turnover_ttm",
+    "derivada",
+    4
+   ],
+   [
+    "core_internal_gap_count",
+    "resumo",
+    7
+   ],
+   [
+    "core_internal_gap_variables",
+    "resumo",
+    7
+   ],
+   [
+    "ebit_margin_ttm",
+    "derivada",
+    4
+   ],
+   [
+    "ebitda_margin",
+    "derivada",
+    1
+   ],
+   [
+    "ebitda_margin_estimated",
+    "derivada",
+    3
+   ],
+   [
+    "net_margin_ttm",
+    "derivada",
+    4
+   ],
+   [
+    "revenue_ttm",
+    "excecao",
+    4
+   ],
+   [
+    "revenue_ttm__gap",
+    "companheira",
+    4
+   ],
+   [
+    "revenue_ttm__gap_cause",
+    "companheira",
+    4
+   ],
+   [
+    "revenue_ttm__route_class",
+    "companheira",
+    4
+   ],
+   [
+    "revenue_ttm_restated",
+    "excecao",
+    2
+   ],
+   [
+    "revenue_ttm_yoy_panel",
+    "derivada",
+    5
+   ],
+   [
+    "revenue_ttm_yoy_panel__gap",
+    "companheira",
+    5
+   ],
+   [
+    "revenue_ttm_yoy_panel__gap_cause",
+    "companheira",
+    5
+   ],
+   [
+    "revenue_ttm_yoy_panel__gap_operand",
+    "companheira",
+    5
+   ],
+   [
+    "revenue_ttm_yoy_panel__prior_restated",
+    "derivada",
+    5
+   ],
+   [
+    "revenue_ttm_yoy_panel__prior_restatement_pct",
+    "derivada",
+    5
+   ],
+   [
+    "revenue_ttm_yoy_panel__route_class",
+    "companheira",
+    5
+   ],
+   [
+    "revenue_ttm_yoy_panel_restated",
+    "derivada",
+    2
+   ],
+   [
+    "revenue_ttm_yoy_panel_restated__basis_alert",
+    "derivada",
+    2
+   ],
+   [
+    "round7__revenue_ttm",
+    "acompanha",
+    4
+   ],
+   [
+    "variables_known_later",
+    "resumo",
+    1
+   ],
+   [
+    "variables_mixed_scope",
+    "resumo",
+    2
+   ]
+  ],
+  "companhias": [
+   "BR_CVM_011207",
+   "BR_CVM_022012"
+  ],
+  "inesperadas": [],
+  "esperadas": [
+   {
+    "company_id": "BR_CVM_011207",
+    "reference_date": "2013-09-30",
+    "coluna": "revenue_ttm",
+    "valor": 9178000,
+    "muda": true,
+    "esperado_na_unidade_do_painel": 9178000.0,
+    "antes": null,
+    "depois": 9178000.0,
+    "ok": true
+   },
+   {
+    "company_id": "BR_CVM_011207",
+    "reference_date": "2013-09-30",
+    "coluna": "revenue_ttm_restated",
+    "valor": 9178000,
+    "muda": true,
+    "esperado_na_unidade_do_painel": 9178000.0,
+    "antes": null,
+    "depois": 9178000.0,
+    "ok": true
+   },
+   {
+    "company_id": "BR_CVM_011207",
+    "reference_date": "2011-09-30",
+    "coluna": "revenue_ttm_restated",
+    "valor": 101655000,
+    "muda": true,
+    "esperado_na_unidade_do_painel": 101655000.0,
+    "antes": null,
+    "depois": 101655000.0,
+    "ok": true
+   },
+   {
+    "company_id": "BR_CVM_022012",
+    "reference_date": "2019-06-30",
+    "coluna": "revenue_ttm",
+    "valor": 314676000,
+    "muda": true,
+    "esperado_na_unidade_do_painel": 314676000.0,
+    "antes": null,
+    "depois": 314676000.0,
+    "ok": true
+   },
+   {
+    "company_id": "BR_CVM_022012",
+    "reference_date": "2019-06-30",
+    "coluna": "revenue_ttm_restated",
+    "valor": 314676000,
+    "muda": false,
+    "esperado_na_unidade_do_painel": 314676000.0,
+    "antes": 314676000.0,
+    "depois": 314676000.0,
+    "ok": true
+   },
+   {
+    "company_id": "BR_CVM_022012",
+    "reference_date": "2018-09-30",
+    "coluna": "revenue_ttm",
+    "valor": 306832000,
+    "muda": true,
+    "esperado_na_unidade_do_painel": 306832000.0,
+    "antes": null,
+    "depois": 306832000.0,
+    "ok": true
+   },
+   {
+    "company_id": "BR_CVM_022012",
+    "reference_date": "2018-09-30",
+    "coluna": "revenue_ttm_restated",
+    "valor": 306832000,
+    "muda": true,
+    "esperado_na_unidade_do_painel": 306832000.0,
+    "antes": 306834000.0,
+    "depois": 306834000.0,
+    "ok": false
+   },
+   {
+    "company_id": "BR_CVM_022012",
+    "reference_date": "2013-09-30",
+    "coluna": "revenue_ttm",
+    "valor": 809724000,
+    "muda": true,
+    "esperado_na_unidade_do_painel": 809724000.0,
+    "antes": null,
+    "depois": 809724000.0,
+    "ok": true
+   },
+   {
+    "company_id": "BR_CVM_022012",
+    "reference_date": "2013-09-30",
+    "coluna": "revenue_ttm_restated",
+    "valor": 809724000,
+    "muda": false,
+    "esperado_na_unidade_do_painel": 809724000.0,
+    "antes": 809724000.0,
+    "depois": 809724000.0,
+    "ok": true
+   }
+  ],
+  "ok": false
+ },
+ "ttm_policy_sha256": {
+  "por_visao": {
+   "pit": [
+    "c1e439aaeda5592f2eb437880a3307e4e85fc734d3e0c99ee513cc6d3b5648b8"
+   ],
+   "restated": [
+    "a55d0620a223b0883ecd4061c2b3416de45f2199dce325fc707a9a35611eab53"
+   ]
+  },
+  "visoes_com_mais_de_um": {},
+  "ok": true,
+  "rodada3": {
+   "pit": [
+    "05327d5a5d1b4c2ec8f13e8ce776dc477ac4bc93471de42f28f91eaf9dfdf775"
+   ],
+   "restated": [
+    "9ac6c21cb03d280bdcc854d87b4f7097cddde22e523b9bdb50b514afc0f2119f"
+   ]
+  },
+  "mudou_contra_a_rodada3": {
+   "pit": true,
+   "restated": true
+  }
+ },
+ "fila": {
+  "decisoes_na_fila_anterior": 4,
+  "releases_em_que_as_decisoes_foram_lidas": [
+   "bloco7"
+  ],
+  "revee_decididas": 4,
+  "revee_na_fila_anterior": 4,
+  "revee_na_fila_nova": 0,
+  "revee_escala_suspeita_na_fila_nova": 0,
+  "fora_por_decisao": 4,
+  "decisoes_sem_achado": [],
+  "novos": 4,
+  "carregados": 0,
+  "escala_suspeita_a_mais": [],
+  "escala_suspeita_a_menos": [],
+  "achados_de_documento_novos": [],
+  "linhas": [
+   4,
+   0
+  ],
+  "por_estado": {},
+  "ok": true
+ },
+ "tudo_ok": false,
+ "sha256": {
+  "painel_fundamentos.parquet": "5a5c60e4609fe15ffb472e618962dd7658701e2873b721ff4b7f075dd1aa92f1",
+  "dicionario.parquet": "9b4dca3da499e7e8f5ef19da6f2305bef0d91a2e6d433e828ccf2d5dcfe340f8",
+  "documentos.parquet": "239de767605f440eff18c688a98c1e2a6031c8ca97a98c9be02f553931ba53f0",
+  "linhagem_pit.parquet": "3795660cbd55ed98574b011f08c051ade5ecd57b4db54f59593002dba640bc2d",
+  "linhagem_reapresentado.parquet": "0dbdd4eccfcbfbc60a886e68ae21094a348e3357914fc42f4ba2a4012dfdf689",
+  "curadoria_pendente.parquet": "4e5cf82abd539092a41eed98576bc9d9388ad0cc38979e8f29874184475de414",
+  "assinaturas_companhias.parquet": "7e87c4aeb91d65fecd4ad4a3cf89d3f465e2660af106b5ba1b1eb6b42a509e79",
+  "manifest.json": "8eb9216659c3398235a9cf6d99015010e59048bb494b1c5ea81a0bf67faa7615",
+  "celulas_painel.csv": "a232c30a2d3d32058fac06da543d0e8fecfd1ae4360ff467a5b59bc9ba1e2f45"
+ }
+}
