@@ -1,0 +1,64 @@
+{
+ "semente": 20261130,
+ "replicas": 2000,
+ "intervalo": "aproximado, percentis 2,5 e 97,5",
+ "principal": "W1_principal",
+ "percentil": "menor erro com peso acumulado >= p x total, sem interpolar",
+ "fonte_do_setor": "setor_fca_na_data",
+ "nome_dos_recortes_no_relatorio": "com e sem companhias de administração de participações",
+ "prefixo_excluido": "Emp. Adm. Part.",
+ "holdings_entre_os_casos_ou_titulares": 21,
+ "w2_sem_holdings": "nao_calculado: linhas da base sem setor do FCA na data (D2): 10",
+ "linhas_da_base_sem_setor": [
+  {
+   "rodada": "bloco8_3",
+   "estrato": "controle_validado",
+   "nivel": "validado",
+   "n": 7
+  },
+  {
+   "rodada": "bloco8_3",
+   "estrato": "ganhou_validacao",
+   "nivel": "estimado",
+   "n": 1
+  },
+  {
+   "rodada": "bloco8_3",
+   "estrato": "so_estimado",
+   "nivel": "estimado",
+   "n": 2
+  },
+  {
+   "rodada": "dfc2",
+   "estrato": "controle_validado",
+   "nivel": "validado",
+   "n": 7
+  },
+  {
+   "rodada": "dfc2",
+   "estrato": "ganhou_validacao",
+   "nivel": "validado",
+   "n": 1
+  },
+  {
+   "rodada": "dfc2",
+   "estrato": "so_estimado",
+   "nivel": "estimado",
+   "n": 2
+  }
+ ],
+ "aviso": "vazio_outras_causas: so exemplos (5 titulares)",
+ "numpy": "2.5.4",
+ "hashes": {
+  "4_calibrar_pesos.py": "9d6655f327498c33c69d8d12f9754662fa8b5f5d42a7027e7d28d4d40618b6fa",
+  "inclusao_por_estrato.csv": "3fdbc731dd752be4acee838b6b5ca4e63f6835aac0fdc56fce3acf1110c4c8fb",
+  "pesos_calibrados.csv": "e6306864f3d8e356fafd10dda43ef91754e3054b5787a4de78a0cfc8b2758ed0",
+  "pesos_reservas.csv": "90a5fb5a6a46c61acae9080143f14b5ded9ec0759199a78fddbb2f835fa9ddc8",
+  "pesos_titulares.csv": "338a9e3dbbe35a39d1b2e0af0f14b0dd8f41b420ae05c9f0830a1f3cbbefb412",
+  "populacao_por_estrato.csv": "dbde5bfc8a19755434df8fe0ce171f29c6d394cc9a75b628aeaddd33f24e3aa4",
+  "linhas_sem_setor_fca.csv": "75bf16f949d723a4a7f6e48427d5f146f90242ea8d7401a9cc7beb4812866f26",
+  "populacao_estrato_nivel.csv": "66de3addcfd7ad7f733e16dbd352ae85cd95ea5430702ba5f1e79ed65104019f",
+  "populacao_sem_setor.csv": "92900a122b2a52a36e59a3cbfaab6e6bfd5ef3a83b9c228311fa8d7ae072985b",
+  "setores_da_amostra.csv": "05255c56bb86a9e2d55cf1539e9b271cef7f23eac6c05b8d8871709b6ec50913"
+ }
+}

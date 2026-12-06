@@ -1,0 +1,3 @@
+PONDERADO: gravado em ponderado_*.csv (principal: W1_principal)
+Coleta encerrada. 
+vagas: {'reserva_lida': 18, 'falta_sem_reserva': 10, 'titular_lido': 72} | reservas: {'com_falta': 15, 'lida_usada': 18} | problemas: 0

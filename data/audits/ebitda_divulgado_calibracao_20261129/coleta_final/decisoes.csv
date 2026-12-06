@@ -1,0 +1,134 @@
+﻿lote,ordem_no_lote,company_id,exercicio,papel,estrato,codigos_comparador,situacao_A,situacao_B,situacao_final,motivo_falta_final,campos_A,campos_B,campos_final,fundamento_final,ajustado_presenca_final,decisoes
+1,1,BR_CVM_004537,2013,titular,so_estimado,nenhum,falta,falta,falta,unidade_nao_identificada,nenhum,nenhum,nenhum,,,
+1,2,BR_CVM_020494,2015,titular,controle_validado,nenhum,lido,lido,lido,,cvm,cvm,cvm,rotulo_sem_qualificador,nao,
+1,3,BR_CVM_017914,2013,titular,vazio_dva_difere_dfc,nenhum,lido,lido,lido,,ajustado,ajustado,ajustado,,sim,
+1,4,BR_CVM_022551,2017,titular,perdeu_valor,nenhum,lido,lido,lido,,ajustado,ajustado,ajustado,,sim,
+1,5,BR_CVM_002577,2020,titular,ganhou_validacao,registro+conta+cvm,lido,lido,lido,,ajustado,cvm+ajustado,ajustado,,sim,dados copiados da conta diferentes: a conta fica fora | regra das divergências: o cvm diverge; a leitura A já não o tinha
+1,6,BR_CVM_014443,2017,titular,controle_validado,nenhum,falta,falta,falta,escopo_nao_identificado,nenhum,nenhum,nenhum,,,
+1,7,BR_CVM_020788,2012,titular,so_estimado,nenhum,lido,lido,lido,,cvm+ajustado,cvm+ajustado,cvm+ajustado,rotulo_sem_qualificador,sim,
+1,8,BR_CVM_014869,2018,titular,perdeu_valor,nenhum,lido,lido,lido,,cvm,cvm,cvm,rotulo_sem_qualificador,nao,
+1,9,BR_CVM_024112,2017,titular,controle_validado,nenhum,falta,falta,falta,sem_ebitda,nenhum,nenhum,nenhum,,,
+1,10,BR_CVM_021016,2013,titular,vazio_dva_difere_dfc,nenhum,lido,lido,lido,,cvm,cvm,cvm,rotulo_sem_qualificador,sem_prova,
+2,1,BR_CVM_019305,2021,titular,vazio_dva_difere_dfc,nenhum,lido,lido,lido,,cvm,cvm,cvm,declarado,nao,
+2,2,BR_CVM_025747,2021,titular,controle_validado,nenhum,falta,falta,falta,escopo_nao_identificado,nenhum,nenhum,nenhum,,,
+2,3,BR_CVM_022691,2017,titular,perdeu_valor,nenhum,falta,falta,falta,escopo_nao_identificado,nenhum,nenhum,nenhum,,,
+2,4,BR_CVM_013781,2013,titular,vazio_dva_difere_dfc,nenhum,falta,falta,falta,escopo_nao_identificado,nenhum,nenhum,nenhum,,,
+2,5,BR_CVM_015253,2024,titular,perdeu_valor,nenhum,lido,lido,lido,,cvm+ajustado,cvm+ajustado,cvm+ajustado,rotulo_sem_qualificador,sim,
+2,6,BR_CVM_017892,2021,titular,controle_validado,nenhum,lido,lido,lido,,cvm+ajustado,cvm+ajustado,cvm+ajustado,rotulo_sem_qualificador,sim,
+2,7,BR_CVM_004081,2019,titular,so_estimado,nenhum,lido,lido,lido,,cvm,cvm,cvm,rotulo_sem_qualificador,conflito,
+2,8,BR_CVM_022357,2016,titular,ganhou_validacao,nenhum,falta,falta,falta,escopo_nao_identificado,nenhum,nenhum,nenhum,,,
+2,9,BR_CVM_026026,2022,titular,ganhou_validacao,nenhum,lido,lido,lido,,cvm+ajustado,cvm+ajustado,cvm+ajustado,declarado,sim,
+2,10,BR_CVM_025089,2024,titular,vazio_outras_causas,nenhum,lido,lido,lido,,cvm,cvm,cvm,rotulo_sem_qualificador,conflito,
+3,1,BR_CVM_025070,2022,titular,vazio_dva_difere_dfc,nenhum,falta,falta,falta,escopo_nao_identificado,nenhum,nenhum,nenhum,,,
+3,2,BR_CVM_021490,2019,titular,controle_validado,nenhum,lido,lido,lido,,cvm+ajustado,cvm+ajustado,cvm+ajustado,rotulo_sem_qualificador,sim,
+3,3,BR_CVM_026077,2021,titular,controle_validado,registro,lido,lido,lido,,ajustado,ajustado,ajustado,,sim,ajustes_literal diferente nas duas leituras: fica vazio (J16d)
+3,4,BR_CVM_011312,2016,titular,ganhou_validacao,nenhum,lido,lido,lido,,cvm+ajustado,cvm+ajustado,cvm+ajustado,rotulo_sem_qualificador,sim,
+3,5,BR_CVM_018660,2017,titular,vazio_dva_difere_dfc,registro,lido,lido,lido,,cvm,cvm,cvm,rotulo_sem_qualificador,sem_prova,"registro diferente, fica o da leitura A (J16d): coluna_literal"
+3,6,BR_CVM_025011,2021,titular,perdeu_valor,nenhum,lido,lido,lido,,cvm+ajustado,cvm+ajustado,cvm+ajustado,rotulo_sem_qualificador,sim,
+3,7,BR_CVM_016101,2013,titular,so_estimado,registro,lido,lido,lido,,ajustado,ajustado,ajustado,,sim,"registro diferente, fica o da leitura A (J16d): protocolo"
+3,8,BR_CVM_023310,2018,titular,so_estimado,nenhum,falta,falta,falta,escopo_nao_identificado,nenhum,nenhum,nenhum,,,
+3,9,BR_CVM_013366,2015,titular,controle_validado,nenhum,falta,falta,falta,sem_ebitda,nenhum,nenhum,nenhum,,,
+3,10,BR_CVM_020435,2019,titular,perdeu_valor,nenhum,lido,lido,lido,,ajustado,ajustado,ajustado,,sim,
+4,1,BR_CVM_022055,2024,titular,vazio_outras_causas,nenhum,lido,lido,lido,,ajustado,ajustado,ajustado,,sim,
+4,2,BR_CVM_025550,2022,titular,perdeu_valor,nenhum,lido,lido,lido,,ajustado,ajustado,ajustado,,sim,
+4,3,BR_CVM_026050,2023,titular,ganhou_validacao,nenhum,falta,falta,falta,outro,nenhum,nenhum,nenhum,,,
+4,4,BR_CVM_018821,2012,titular,vazio_dva_difere_dfc,registro+conta,lido,lido,lido,,cvm+ajustado,cvm+ajustado,cvm+ajustado,rotulo_sem_qualificador,sim,dados copiados da conta diferentes: a conta fica fora
+4,5,BR_CVM_020125,2019,titular,perdeu_valor,nenhum,falta,falta,falta,escopo_nao_identificado,nenhum,nenhum,nenhum,,,
+4,6,BR_CVM_025569,2024,titular,controle_validado,nenhum,lido,lido,lido,,cvm+ajustado,cvm+ajustado,cvm+ajustado,rotulo_sem_qualificador,sim,
+4,7,BR_CVM_020621,2015,titular,vazio_dva_difere_dfc,nenhum,falta,falta,falta,escopo_nao_identificado,nenhum,nenhum,nenhum,,,
+4,8,BR_CVM_025690,2022,titular,ganhou_validacao,nenhum,lido,lido,lido,,cvm,cvm,cvm,rotulo_sem_qualificador,conflito,
+4,9,BR_CVM_021431,2022,titular,so_estimado,registro,lido,lido,lido,,cvm+ajustado,cvm+ajustado,cvm+ajustado,rotulo_sem_qualificador,sim,
+4,10,BR_CVM_025518,2021,titular,controle_validado,nenhum,lido,lido,lido,,cvm+ajustado,cvm+ajustado,cvm+ajustado,rotulo_sem_qualificador,sim,
+5,1,BR_CVM_002437,2018,titular,vazio_dva_difere_dfc,nenhum,lido,lido,lido,,ajustado,ajustado,ajustado,,sim,
+5,2,BR_CVM_004030,2020,titular,vazio_outras_causas,nenhum,falta,falta,falta,escopo_nao_identificado,nenhum,nenhum,nenhum,,,
+5,3,BR_CVM_018724,2021,titular,controle_validado,nenhum,falta,falta,falta,outro,nenhum,nenhum,nenhum,,,
+5,4,BR_CVM_020087,2018,titular,perdeu_valor,ajustado,lido,lido,lido,,cvm,cvm+ajustado,cvm,rotulo_sem_qualificador,sem_prova,presença do ajustado diferente: sem_prova (J16d)
+5,5,BR_CVM_019739,2013,titular,ganhou_validacao,nenhum,lido,lido,lido,,cvm,cvm,cvm,declarado,nao,
+5,6,BR_CVM_021946,2018,titular,controle_validado,nenhum,falta,falta,falta,sem_ebitda,nenhum,nenhum,nenhum,,,
+5,7,BR_CVM_014109,2020,titular,so_estimado,nenhum,lido,lido,lido,,cvm+ajustado,cvm+ajustado,cvm+ajustado,rotulo_sem_qualificador,sim,
+5,8,BR_CVM_020605,2015,titular,perdeu_valor,nenhum,lido,lido,lido,,cvm+ajustado,cvm+ajustado,cvm+ajustado,rotulo_sem_qualificador,sim,
+5,9,BR_CVM_020010,2012,titular,vazio_dva_difere_dfc,linha,falta,lido,falta,outro,nenhum,cvm,nenhum,,,"regra das divergências: as leituras divergem na linha (uma lida e outra falta, ou documentos diferentes); nenhum valor sobra"
+5,10,BR_CVM_019453,2023,titular,ganhou_validacao,nenhum,lido,lido,lido,,cvm+ajustado,cvm+ajustado,cvm+ajustado,rotulo_sem_qualificador,sim,
+6,1,BR_CVM_019836,2013,titular,so_estimado,nenhum,falta,falta,falta,outro,nenhum,nenhum,nenhum,,,
+6,2,BR_CVM_006211,2022,titular,ganhou_validacao,nenhum,lido,lido,lido,,cvm+ajustado,cvm+ajustado,cvm+ajustado,conciliacao,sim,
+6,3,BR_CVM_018350,2013,titular,controle_validado,nenhum,lido,lido,lido,,cvm,cvm,cvm,rotulo_sem_qualificador,nao,
+6,4,BR_CVM_013773,2019,titular,vazio_dva_difere_dfc,registro,lido,lido,lido,,ajustado,ajustado,ajustado,,sim,
+6,5,BR_CVM_017329,2012,titular,controle_validado,nenhum,lido,lido,lido,,cvm,cvm,cvm,rotulo_sem_qualificador,nao,
+6,6,BR_CVM_019992,2020,titular,so_estimado,nenhum,lido,lido,lido,,ajustado,ajustado,ajustado,,sim,
+6,7,BR_CVM_005380,2021,titular,vazio_dva_difere_dfc,nenhum,lido,lido,lido,,cvm+ajustado,cvm+ajustado,ajustado,,sim,"G7 (exame conferido): cvm fora, com página e conta [G2-C01; V06-04; V06-05]"
+6,8,BR_CVM_005770,2018,titular,perdeu_valor,nenhum,falta,falta,falta,escopo_nao_identificado,nenhum,nenhum,nenhum,,,
+6,9,BR_CVM_020362,2012,titular,controle_validado,nenhum,lido,lido,lido,,ajustado,ajustado,ajustado,,sim,
+6,10,BR_CVM_020028,2024,titular,perdeu_valor,nenhum,falta,falta,falta,outro,nenhum,nenhum,nenhum,,,
+7,1,BR_CVM_008397,2017,titular,vazio_dva_difere_dfc,nenhum,lido,lido,lido,,cvm+ajustado,cvm+ajustado,cvm+ajustado,rotulo_sem_qualificador,sim,
+7,2,BR_CVM_006700,2023,titular,so_estimado,nenhum,lido,lido,lido,,ajustado,ajustado,ajustado,,sim,
+7,3,BR_CVM_020575,2023,titular,vazio_outras_causas,nenhum,lido,lido,lido,,ajustado,ajustado,ajustado,,sim,
+7,4,BR_CVM_011398,2020,titular,controle_validado,nenhum,falta,falta,falta,escopo_nao_identificado,nenhum,nenhum,nenhum,,,
+7,5,BR_CVM_010472,2013,titular,perdeu_valor,ajustado,lido,lido,lido,,cvm,cvm+ajustado,cvm,rotulo_sem_qualificador,sem_prova,presença do ajustado diferente: sem_prova (J16d)
+7,6,BR_CVM_021300,2013,titular,controle_validado,nenhum,lido,lido,lido,,ajustado,ajustado,ajustado,,sim,
+7,7,BR_CVM_016993,2020,titular,ganhou_validacao,nenhum,lido,lido,lido,,cvm,cvm,cvm,rotulo_sem_qualificador,nao,
+7,8,BR_CVM_003980,2021,titular,vazio_dva_difere_dfc,nenhum,lido,lido,lido,,cvm,cvm,cvm,rotulo_sem_qualificador,sem_prova,G7 (exame conferido): a prova conciliacao sai; o valor fica rotulo_sem_qualificador [V07-07]
+7,9,BR_CVM_021440,2020,titular,perdeu_valor,conta,lido,lido,lido,,cvm+ajustado,cvm+ajustado,cvm+ajustado,rotulo_sem_qualificador,sim,dados copiados da conta diferentes: a conta fica fora
+7,10,BR_CVM_004669,2021,titular,ganhou_validacao,nenhum,lido,lido,lido,,cvm+ajustado,cvm+ajustado,cvm+ajustado,rotulo_sem_qualificador,sim,
+8,1,BR_CVM_018627,2020,titular,controle_validado,prova,lido,lido,lido,,cvm,cvm,cvm,rotulo_sem_qualificador,sem_prova,as leituras só divergem na prova (rotulo_sem_qualificador e conciliacao): rotulo_sem_qualificador (J16a)
+8,2,BR_CVM_026034,2022,titular,vazio_dva_difere_dfc,registro,lido,lido,lido,,cvm,cvm,cvm,rotulo_sem_qualificador,nao,"registro diferente, fica o da leitura A (J16d): pagina, coluna_literal, unidade_literal"
+8,3,BR_CVM_022519,2021,titular,so_estimado,registro,lido,lido,lido,,cvm+ajustado,cvm+ajustado,cvm+ajustado,declarado,sim,"registro diferente, fica o da leitura A (J16d): ajustado_rotulo_literal"
+8,4,BR_CVM_010456,2019,titular,so_estimado,nenhum,lido,lido,lido,,cvm+ajustado,cvm+ajustado,ajustado,,sim,"G7 linha 3 (S16/S17/S21, exame conferido): cvm fora; ajustes_literal vazio por H22 [C02; V08-03; V08-08] | H22, consequência do cvm fora (exame conferido) [C02; V08-03; V08-08]"
+8,5,BR_CVM_014826,2023,titular,perdeu_valor,registro+conta+cvm,lido,lido,lido,,ajustado,cvm+ajustado,ajustado,,sim,dados copiados da conta diferentes: a conta fica fora | regra das divergências: o cvm diverge; a leitura A já não o tinha
+8,6,BR_CVM_008672,2020,titular,ganhou_validacao,nenhum,falta,falta,falta,outro,nenhum,nenhum,nenhum,,,
+8,7,BR_CVM_025763,2023,titular,controle_validado,nenhum,lido,lido,lido,,cvm+ajustado,cvm+ajustado,cvm+ajustado,rotulo_sem_qualificador,sim,
+8,8,BR_CVM_014346,2024,titular,vazio_dva_difere_dfc,nenhum,falta,falta,falta,sem_ebitda,nenhum,nenhum,nenhum,,,
+8,9,BR_CVM_014460,2023,titular,perdeu_valor,nenhum,falta,falta,falta,sem_ebitda,nenhum,nenhum,nenhum,,,
+8,10,BR_CVM_021636,2015,titular,controle_validado,nenhum,lido,lido,lido,,cvm+ajustado,cvm+ajustado,cvm+ajustado,rotulo_sem_qualificador,sim,
+9,1,BR_CVM_019763,2018,titular,perdeu_valor,registro+cvm,lido,lido,lido,,ajustado,cvm+ajustado,ajustado,,sim,regra das divergências: o cvm diverge; a leitura A já não o tinha
+9,2,BR_CVM_017671,2016,titular,controle_validado,nenhum,lido,lido,lido,,ajustado,ajustado,ajustado,,sim,
+9,3,BR_CVM_019879,2019,titular,controle_validado,registro+prova,lido,lido,lido,,cvm+ajustado,cvm+ajustado,cvm+ajustado,rotulo_sem_qualificador,sim,as leituras só divergem na prova (conciliacao e rotulo_sem_qualificador): rotulo_sem_qualificador (J16a)
+9,4,BR_CVM_007870,2015,titular,controle_validado,nenhum,lido,lido,lido,,cvm,cvm,cvm,rotulo_sem_qualificador,nao,
+9,5,BR_CVM_021180,2012,titular,perdeu_valor,nenhum,lido,lido,lido,,cvm+ajustado,cvm+ajustado,cvm+ajustado,rotulo_sem_qualificador,sim,
+9,6,BR_CVM_019615,2023,titular,vazio_dva_difere_dfc,nenhum,lido,lido,lido,,ajustado,ajustado,ajustado,,sim,
+9,7,BR_CVM_018465,2019,titular,ganhou_validacao,registro,lido,lido,lido,,cvm+ajustado,cvm+ajustado,cvm+ajustado,rotulo_sem_qualificador,sim,
+9,8,BR_CVM_025208,2024,titular,vazio_dva_difere_dfc,nenhum,lido,lido,lido,,cvm+ajustado,cvm+ajustado,cvm+ajustado,rotulo_sem_qualificador,sim,
+9,9,BR_CVM_016292,2018,titular,so_estimado,nenhum,lido,lido,lido,,cvm+ajustado,cvm+ajustado,cvm+ajustado,rotulo_sem_qualificador,sim,
+9,10,BR_CVM_024716,2024,titular,so_estimado,nenhum,lido,lido,lido,,ajustado,ajustado,ajustado,,sim,
+10,1,BR_CVM_008656,2013,titular,vazio_outras_causas,registro,falta,falta,falta,outro,nenhum,nenhum,nenhum,,,
+10,2,BR_CVM_021040,2022,titular,perdeu_valor,nenhum,falta,falta,falta,escopo_nao_identificado,nenhum,nenhum,nenhum,,,
+10,3,BR_CVM_016632,2013,titular,perdeu_valor,registro,lido,lido,lido,,ajustado,ajustado,ajustado,,sim,
+10,4,BR_CVM_009512,2020,titular,vazio_dva_difere_dfc,nenhum,lido,lido,falta,outro,cvm+ajustado,cvm+ajustado,nenhum,,,"G7 (exame das dúvidas, conferido): cvm e ajustado ficam fora e a linha vira falta outro [V10-13]"
+10,5,BR_CVM_020060,2012,titular,so_estimado,nenhum,lido,lido,lido,,ajustado,ajustado,ajustado,,sim,
+10,6,BR_CVM_013471,2020,titular,ganhou_validacao,nenhum,falta,falta,falta,escopo_nao_identificado,nenhum,nenhum,nenhum,,,
+10,7,BR_CVM_002429,2024,titular,ganhou_validacao,registro,lido,lido,lido,,cvm+ajustado,cvm+ajustado,cvm+ajustado,conciliacao,sim,
+10,8,BR_CVM_008575,2015,titular,controle_validado,nenhum,lido,lido,lido,,cvm+ajustado,cvm+ajustado,cvm+ajustado,rotulo_sem_qualificador,sim,
+10,9,BR_CVM_011762,2018,titular,vazio_dva_difere_dfc,nenhum,lido,lido,lido,,cvm,cvm,cvm,rotulo_sem_qualificador,sem_prova,
+10,10,BR_CVM_014664,2020,titular,controle_validado,registro,lido,lido,lido,,cvm,cvm,cvm,rotulo_sem_qualificador,nao,cvm_nota_literal diferente nas duas leituras: fica vazio (J16d)
+11,1,BR_CVM_016306,2018,reserva,ganhou_validacao,registro,falta,falta,falta,escopo_nao_identificado,nenhum,nenhum,nenhum,,,
+11,2,BR_CVM_003069,2021,reserva,ganhou_validacao,nenhum,lido,lido,lido,,cvm+ajustado,cvm+ajustado,cvm+ajustado,rotulo_sem_qualificador,sim,
+11,3,BR_CVM_012572,2024,reserva,controle_validado,nenhum,falta,falta,falta,sem_ebitda,nenhum,nenhum,nenhum,,,
+11,4,BR_CVM_023574,2022,reserva,so_estimado,nenhum,lido,lido,lido,,cvm+ajustado,cvm+ajustado,cvm+ajustado,rotulo_sem_qualificador,sim,
+11,5,BR_CVM_020800,2014,reserva,vazio_dva_difere_dfc,nenhum,falta,falta,falta,escopo_nao_identificado,nenhum,nenhum,nenhum,,,
+11,6,BR_CVM_009342,2015,reserva,perdeu_valor,nenhum,falta,falta,falta,escopo_nao_identificado,nenhum,nenhum,nenhum,,,
+11,7,BR_CVM_020745,2023,reserva,perdeu_valor,nenhum,lido,lido,lido,,cvm+ajustado,cvm+ajustado,cvm+ajustado,rotulo_sem_qualificador,sim,
+11,8,BR_CVM_008753,2023,reserva,vazio_outras_causas,nenhum,falta,falta,falta,sem_ebitda,nenhum,nenhum,nenhum,,,
+11,9,BR_CVM_024392,2024,reserva,vazio_dva_difere_dfc,nenhum,falta,falta,falta,escopo_nao_identificado,nenhum,nenhum,nenhum,,,
+11,10,BR_CVM_011592,2024,reserva,ganhou_validacao,registro+conta+ajustado,lido,lido,lido,,cvm,cvm+ajustado,cvm,declarado,sem_prova,dados copiados da conta diferentes: a conta fica fora | presença do ajustado diferente: sem_prova (J16d)
+12,1,BR_CVM_020524,2023,reserva,controle_validado,ajustado,lido,lido,falta,outro,ajustado,ajustado,nenhum,,,"regra das divergências: o ajustado diverge e fica fora (sem_prova) | nenhum valor sobrou: falta outro, para a regra de reserva"
+12,2,BR_CVM_006815,2021,reserva,controle_validado,nenhum,falta,falta,falta,sem_ebitda,nenhum,nenhum,nenhum,,,
+12,3,BR_CVM_025445,2024,reserva,vazio_dva_difere_dfc,registro,lido,lido,lido,,cvm,cvm,cvm,rotulo_sem_qualificador,sem_prova,
+12,4,BR_CVM_015458,2012,reserva,vazio_outras_causas,nenhum,falta,falta,falta,unidade_nao_identificada,nenhum,nenhum,nenhum,,,
+12,5,BR_CVM_025330,2024,reserva,controle_validado,registro,lido,lido,lido,,ajustado,ajustado,ajustado,,sim,"registro diferente, fica o da leitura A (J16d): unidade_literal"
+12,6,BR_CVM_004057,2014,reserva,controle_validado,nenhum,lido,lido,lido,,cvm,cvm,cvm,rotulo_sem_qualificador,nao,
+12,7,BR_CVM_006343,2023,reserva,ganhou_validacao,nenhum,lido,lido,lido,,cvm+ajustado,cvm+ajustado,cvm+ajustado,declarado,sim,
+12,8,BR_CVM_007595,2024,reserva,vazio_dva_difere_dfc,nenhum,falta,falta,falta,sem_ebitda,nenhum,nenhum,nenhum,,,
+12,9,BR_CVM_020842,2016,reserva,perdeu_valor,registro,falta,falta,falta,escopo_nao_identificado,nenhum,nenhum,nenhum,,,
+12,10,BR_CVM_020478,2018,reserva,vazio_dva_difere_dfc,nenhum,falta,falta,falta,escopo_nao_identificado,nenhum,nenhum,nenhum,,,
+13,1,BR_CVM_017450,2021,reserva,controle_validado,registro,lido,lido,lido,,cvm,cvm,cvm,rotulo_sem_qualificador,sem_prova,
+13,2,BR_CVM_022187,2014,reserva,so_estimado,ajustado,lido,lido,falta,outro,ajustado,ajustado,nenhum,,,"regra das divergências: o ajustado diverge e fica fora (sem_prova) | nenhum valor sobrou: falta outro, para a regra de reserva"
+13,3,BR_CVM_025453,2021,reserva,controle_validado,registro+prova,lido,lido,lido,,cvm+ajustado,cvm+ajustado,cvm+ajustado,rotulo_sem_qualificador,sim,as leituras só divergem na prova (conciliacao e rotulo_sem_qualificador): rotulo_sem_qualificador (J16a)
+13,4,BR_CVM_025984,2021,reserva,so_estimado,registro+prova,lido,lido,lido,,cvm+ajustado,cvm+ajustado,cvm+ajustado,rotulo_sem_qualificador,sim,as leituras só divergem na prova (conciliacao e rotulo_sem_qualificador): rotulo_sem_qualificador (J16a)
+13,5,BR_CVM_020966,2019,reserva,vazio_dva_difere_dfc,nenhum,lido,lido,lido,,ajustado,ajustado,ajustado,,sim,
+13,6,BR_CVM_019550,2013,reserva,perdeu_valor,nenhum,lido,lido,lido,,ajustado,ajustado,ajustado,,sim,
+13,7,BR_CVM_025259,2023,reserva,perdeu_valor,registro,lido,lido,lido,,cvm+ajustado,cvm+ajustado,cvm+ajustado,rotulo_sem_qualificador,sim,cvm_nota_literal diferente nas duas leituras: fica vazio (J16d)
+13,8,BR_CVM_000701,2021,reserva,perdeu_valor,nenhum,lido,lido,lido,,ajustado,ajustado,ajustado,,sim,
+14,1,BR_CVM_002461,2020,reserva,controle_validado,ajustado,lido,lido,lido,,cvm+ajustado,cvm,cvm,rotulo_sem_qualificador,sem_prova,regra das divergências: o ajustado diverge e fica fora (sem_prova)
+14,2,BR_CVM_009393,2021,reserva,ganhou_validacao,nenhum,falta,falta,falta,escopo_nao_identificado,nenhum,nenhum,nenhum,,,
+14,3,BR_CVM_020702,2013,reserva,so_estimado,registro,falta,falta,falta,valor_ilegivel,nenhum,nenhum,nenhum,,,
+14,4,BR_CVM_024694,2023,reserva,vazio_outras_causas,nenhum,lido,lido,lido,,cvm+ajustado,cvm+ajustado,cvm+ajustado,rotulo_sem_qualificador,sim,
+15,1,BR_CVM_022799,2019,reserva,so_estimado,registro,lido,lido,lido,,cvm+ajustado,cvm+ajustado,cvm+ajustado,rotulo_sem_qualificador,sim,cvm_nota_literal diferente nas duas leituras: fica vazio (J16d)

@@ -1,0 +1,11 @@
+company_id,exercicio,lote,ordem,acao,item,parte,efeito_esperado,motivo
+BR_CVM_009512,2020,10,4,linha_falta_outro,V10-13,1,aplica,"G7 (exame das dúvidas, conferido): cvm e ajustado ficam fora e a linha vira falta outro"
+BR_CVM_010456,2019,8,4,tira_cvm,C02; V08-03; V08-08,1,aplica,"G7 linha 3 (S16/S17/S21, exame conferido): cvm fora; ajustes_literal vazio por H22"
+BR_CVM_010456,2019,8,4,tira_ajustes_literal,C02; V08-03; V08-08,1,aplica,"H22, consequência do cvm fora (exame conferido)"
+BR_CVM_005380,2021,6,7,tira_cvm,G2-C01; V06-04; V06-05,1+2,aplica,"G7 (exame conferido): cvm fora, com página e conta"
+BR_CVM_003980,2021,7,8,tira_prova,V07-07,2,aplica,"G7 (exame conferido): a prova conciliacao sai; o valor fica rotulo_sem_qualificador"
+BR_CVM_014826,2023,8,5,tira_cvm,C02; V08-03,1,ja_fora,"G7 linha 3 (exame conferido); a regra das divergências já tira o cvm"
+BR_CVM_020087,2018,5,4,tira_ajustado,C01,1,ja_fora,"G7 (exame conferido); a regra das divergências já tira o ajustado"
+BR_CVM_019763,2018,9,1,tira_cvm,V09-01,1,ja_fora,"R (exame conferido); a regra das divergências já tira o cvm"
+BR_CVM_002577,2020,1,5,tira_cvm,T R01-04,2,ja_fora,"tabela de G7 aprovada (exame conferido); a regra das divergências já tira o cvm"
+BR_CVM_018627,2020,8,1,tira_prova,G1-C01,1,ja_fora,"R (exame conferido); a regra das divergências já deixa o valor como rotulo_sem_qualificador"

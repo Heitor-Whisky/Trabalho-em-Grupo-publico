@@ -1,0 +1,38 @@
+{
+ "insumos": {
+  "data/live/bloco8_3/painel_fundamentos.parquet": "47b3e2b6a723965289bec0ec5e17ae0e04a0980c10cc93acb101bd4a7627f0a4",
+  "C:/motor_execucoes/vivo_ebitda_dfc2/pit/reintegrado/analytical_wide.parquet": "ad48cc244f9a5843d975a5181fd766201d8aae4602abada7137054570874cc7d",
+  "data/live/bases/viva_20261125_auditoria/base_principal.parquet": "02b74ab382a5f82d142445291ef3e7310badd6a88a661996c95e6a92468a5743",
+  "data/audits/ebitda_divulgado_calibracao_20261129/1_amostra.py": "50b7c7bfd5b56df1e3df7fab1f1a07974fbf0f87000b1e2bfb17e1ce2dcfd906",
+  "data/audits/ebitda_divulgado_calibracao_20261129/amostra.csv": "425ebda77d1c21cb4506f223f0a33ac70f9452d45a8e07f615bd3264edf2056c",
+  "data/audits/ebitda_divulgado_calibracao_20261129/documentos_candidatos.csv": "36ddefe8364f78a02708350ef675a3ebd4374187920cc48ae6f45c6581031074",
+  "data/audits/ebitda_divulgado_calibracao_20261129/3_probabilidades.py": "143e3ef2e371473c22391b7e8aeb6db4b4f9bcd610c5594495084fa6fe1e26c6"
+ },
+ "versoes": {
+  "python": "3.14.9",
+  "numpy": "2.5.4",
+  "pandas": "3.1.1",
+  "pyarrow": "26.0.1"
+ },
+ "semente_da_amostra": 20261129,
+ "sementes_da_simulacao": 100000,
+ "semente_da_simulacao": "[SEMENTE, s], s = 1..N",
+ "observacao": "Calculado depois do sorteio e antes de abrir titulares. Os hashes sao dos arquivos de agora; a igualdade com amostra.csv mostra que eles ainda geram o mesmo sorteio.",
+ "linha_fora": [
+  {
+   "company_id": "BR_CVM_025682",
+   "reference_date": "2022-12-31",
+   "nivel_bloco8_3": "validado",
+   "nivel_dfc2": "estimado",
+   "na_base": true
+  }
+ ],
+ "pesos_do_medidor": {
+  "pesos_titulares.csv": "338a9e3dbbe35a39d1b2e0af0f14b0dd8f41b420ae05c9f0830a1f3cbbefb412",
+  "pesos_reservas.csv": "90a5fb5a6a46c61acae9080143f14b5ded9ec0759199a78fddbb2f835fa9ddc8",
+  "pesos_calibrados.csv": "e6306864f3d8e356fafd10dda43ef91754e3054b5787a4de78a0cfc8b2758ed0",
+  "inclusao_por_estrato.csv": "3fdbc731dd752be4acee838b6b5ca4e63f6835aac0fdc56fce3acf1110c4c8fb",
+  "populacao_por_estrato.csv": "dbde5bfc8a19755434df8fe0ce171f29c6d394cc9a75b628aeaddd33f24e3aa4",
+  "4_calibrar_pesos.py": "9d6655f327498c33c69d8d12f9754662fa8b5f5d42a7027e7d28d4d40618b6fa"
+ }
+}
