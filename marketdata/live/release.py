@@ -263,7 +263,7 @@ def cited_documents(lineage: Path, documents: Path, fallback: Optional[Path] = N
             for r in once.sort("document_id").iter_rows(named=True):
                 later = pit.filter((pl.col("company_id") == r["company_id"]) & (pl.col("document_type") == r["document_type"])
                                    & (pl.col("reference_date") == r["reference_date"]) & (pl.col("filing_version") > r["filing_version"]))
-                if later.height:
+                if later.height and r["filing_date"] is not None:  # a replaced version without a filing date cannot date its cell: it stays wrong
                     resolved[r["document_id"]] = r["document_key"]
                     replaced.append({"chave": r["document_key"], "entrega": r["filing_date"], "substituta": later.sort("filing_version")["document_key"][-1]})
     wrong = sorted(set(bare) - set(resolved))

@@ -324,6 +324,10 @@ def test_a_number_in_the_restated_list_without_a_later_version_in_the_pit_or_wit
     _documents(tmp_path / "restated.parquet", [V1, V1[:1] + ("BR_A|DFP|2012-12-31|1|36116b",) + V1[2:], V2, ITR])
     with pytest.raises(release.PublishError, match="36116"):
         release.cited_documents(tmp_path / "long.parquet", tmp_path / "pit.parquet", tmp_path / "restated.parquet")
+    # a replaced version without a filing date cannot date its cell
+    _documents(tmp_path / "restated.parquet", [V1[:6] + (None,), V2, ITR])
+    with pytest.raises(release.PublishError, match="36116"):
+        release.cited_documents(tmp_path / "long.parquet", tmp_path / "pit.parquet", tmp_path / "restated.parquet")
 
 
 def test_the_filing_date_of_a_replaced_version_counts_in_the_date_a_cell_is_known(tmp_path):
