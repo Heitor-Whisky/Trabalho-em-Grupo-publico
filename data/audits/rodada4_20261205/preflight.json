@@ -3,7 +3,7 @@
  "retomada": true,
  "checagens": {
   "git": {
-   "commit": "73e8afe8ec1600542a4ce988af67c7a30a60299f",
+   "commit": "e57bc232020485a2b583adb856b7febdde2a9673",
    "descende_de": "1695c84",
    "descende": true,
    "mudancas_locais": [],
@@ -16,7 +16,7 @@
    "ok": true
   },
   "disco": {
-   "livre_gb": 47.5,
+   "livre_gb": 47.2,
    "exigido_gb": 10,
    "ok": true
   },
@@ -178,7 +178,7 @@
  },
  "protegidos_sha256": "7b46ddd94b4b36aa0354b204b5bd95b3acdd060e884faeb91ff9996e9f3f1a20",
  "identidade": {
-  "data/audits/rodada4_20261205/comum.py": "dbd8a8bf58e5b6cd3c5af89720b0d97472b3ce525830bf2023eff34d2e271fbb",
+  "data/audits/rodada4_20261205/comum.py": "d62e993300e9c05bd64609d7e264d8d0978eb7f8b6d812bd52f00f25b1174570",
   "data/audits/rodada4_20261205/preflight.py": "15d33d55c97735490682b8d4c2fe68c7ed430a3ce42f0fcbdf7cac7c16ceabf9",
   "data/live/quebras_excecoes.json": "ac7b545a2878c7c0772586dee5785ce2a5d6f600a6352a8a8f68f90ffa7d6a51",
   "data/live/curadoria_decisoes.json": "54baf212d74fc944f73e050911ffaf2cf39bae04c0e28685d7ed50ab388de397",

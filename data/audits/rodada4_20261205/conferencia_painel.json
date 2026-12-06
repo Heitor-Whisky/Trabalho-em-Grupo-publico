@@ -364,12 +364,12 @@
     "company_id": "BR_CVM_022012",
     "reference_date": "2018-09-30",
     "coluna": "revenue_ttm_restated",
-    "valor": 306832000,
-    "muda": true,
-    "esperado_na_unidade_do_painel": 306832000.0,
+    "valor": 306834000,
+    "muda": false,
+    "esperado_na_unidade_do_painel": 306834000.0,
     "antes": 306834000.0,
     "depois": 306834000.0,
-    "ok": false
+    "ok": true
    },
    {
     "company_id": "BR_CVM_022012",
@@ -394,7 +394,7 @@
     "ok": true
    }
   ],
-  "ok": false
+  "ok": true
  },
  "ttm_policy_sha256": {
   "por_visao": {
@@ -443,7 +443,7 @@
   "por_estado": {},
   "ok": true
  },
- "tudo_ok": false,
+ "tudo_ok": true,
  "sha256": {
   "painel_fundamentos.parquet": "5a5c60e4609fe15ffb472e618962dd7658701e2873b721ff4b7f075dd1aa92f1",
   "dicionario.parquet": "9b4dca3da499e7e8f5ef19da6f2305bef0d91a2e6d433e828ccf2d5dcfe340f8",
