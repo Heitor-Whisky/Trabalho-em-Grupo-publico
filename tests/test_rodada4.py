@@ -392,3 +392,31 @@ def test_panel_cells_direct_column_at_key_outside_expected(mods):
     n = n.with_columns(pl.when(pl.col("reference_date") == "2011-09-30").then(101655.0).otherwise(pl.col("revenue_ttm")).alias("revenue_ttm"))
     cells = c.panel_cells(o, n, RULE, keys, 1e-3).filter((pl.col("reference_date") == "2011-09-30") & (pl.col("coluna") == "revenue_ttm"))
     assert cells["classe"].to_list() == [c.NO_CAUSE] and "fora das células provadas" in cells["prova"][0]
+
+
+def test_camadas_proves_the_trail_equal_to_the_published_lineage_with_the_same_fallback_as_the_release(mods, tmp_path, monkeypatch):
+    """camadas.same_trail troca os números da trilha pela chave completa com a mesma reserva da publicação (a lista do reapresentado, para uma versão substituída
+    que a lista do PIT não tem): sem ela, a 36116 da prova da 011207 pararia o passo 11."""
+    from marketdata.live import release
+
+    spec = importlib.util.spec_from_file_location("camadas_rodada4", FOLDER / "camadas.py")
+    camadas = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(camadas)
+    columns = ["document_id", "document_key", "company_id", "document_type", "reference_date", "filing_version", "filing_date"]
+    rows = {"v1": ("36116", "BR_CVM_011207|DFP|2012-12-31|1|36116", "BR_CVM_011207", "DFP", "2012-12-31", 1, "2014-04-04"),
+            "v2": ("36134", "BR_CVM_011207|DFP|2012-12-31|2|36134", "BR_CVM_011207", "DFP", "2012-12-31", 2, "2014-04-07"),
+            "itr": ("36120", "BR_CVM_011207|ITR|2013-09-30|1|36120", "BR_CVM_011207", "ITR", "2013-09-30", 1, "2014-04-04")}
+    write = lambda path, names: pl.DataFrame([dict(zip(columns, rows[n])) for n in names], schema={c: (pl.Int32 if c == "filing_version" else pl.String) for c in columns},
+                                             orient="row").write_parquet(path)
+    write(tmp_path / "pit.parquet", ["v2", "itr"])
+    write(tmp_path / "restated.parquet", ["v1", "v2", "itr"])
+    (tmp_path / "run_restated.json").write_text(json.dumps({"documents": str(tmp_path / "restated.parquet")}), encoding="utf8")
+    pl.DataFrame({"company_id": ["BR_CVM_011207"], "reference_date": ["2013-09-30"], "variable": ["revenue_ttm"], "value": [9178000.0], "calculation_json": ["{}"],
+                  "component_documents": [["36116", "36120"]]}).write_parquet(tmp_path / "trilha.parquet")
+    release._slim_lineage(tmp_path / "trilha.parquet", tmp_path / "linhagem.parquet", tmp_path / "pit.parquet", fallback=tmp_path / "restated.parquet")
+    for name, value in {"TRAIL": "trilha.parquet", "LINEAGE": "linhagem.parquet", "DOCUMENTS": "pit.parquet", "RUN_RESTATED": "run_restated.json"}.items():
+        monkeypatch.setattr(camadas, name, tmp_path / value)
+    assert camadas.same_trail() == {"celulas": 1, "documentos_citados_so_pelo_numero": 2}
+    write(tmp_path / "restated.parquet", ["v2", "itr"])  # sem a versão substituída na reserva, para como a publicação
+    with pytest.raises(release.PublishError, match="36116"):
+        camadas.same_trail()

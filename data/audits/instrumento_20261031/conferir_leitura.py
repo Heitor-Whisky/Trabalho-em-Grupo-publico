@@ -11,7 +11,8 @@ Executar da raiz: python data/audits/instrumento_20261031/conferir_leitura.py
 4. tickers contra pregões: todo símbolo de um só dono negociado na semana de cada fim de trimestre, e que seguiu negociando dali em diante, tem de estar em tickers_at, e um antecessor que parou não pode
    aparecer ao lado do sucessor. O dono vem das janelas da leitura e também do FCA (valores mobiliários por CNPJ), que não depende delas: um símbolo que as janelas nunca tiveram aparece. Datas fora
    da janela confiável do universo não contam, e uma omissão conhecida da v17 sai à parte, com a causa; 5. razões recalculadas contra colunas do painel, em 2023-12-31.
-Outro release: --release <nome ou pasta com release.json> --saida <arquivo>; os documentos do oráculo são os do release, se ele os declara (um release vivo declara).
+Outro release: --release <nome ou pasta com release.json> --saida <arquivo>; os documentos do oráculo são os do release, se ele os declara (um release vivo declara), mais as versões
+substituídas que a linhagem cita e a lista do release não tem (release.json, versoes_substituidas_citadas: chave e entrega), cuja entrega conta como a de qualquer documento.
 Saída: conferencia_leitura.json. Falha com qualquer diferença, vazamento, célula sem data, símbolo negociado fora de tickers_at, razão diferente ou controle negativo que passe.
 """
 import argparse
@@ -48,6 +49,11 @@ def oracle(f):
     """The latest date of each cell, from its documents and result_available_from, and its statement date, without the reader's tables. Equity children take equity_total's date."""
     panel = pl.read_parquet(f.release.path("panel"), columns=["company_id", "reference_date", "knowledge_date"]).with_columns(pl.col("reference_date").str.slice(0, 10), pl.col("knowledge_date").str.slice(0, 10))
     filed = pl.read_parquet(f.release.files.get("documents", DOCUMENTS), columns=["document_key", "filing_date"]).with_columns(pl.col("filing_date").str.slice(0, 10))
+    receipt = f.release.path("panel").parent / "release.json"
+    replaced = (json.loads(receipt.read_text("utf8")).get("versoes_substituidas_citadas") or []) if receipt.exists() else []
+    if replaced:  # versões substituídas que a linhagem cita e a lista do release não tem (marketdata/live/release.py, cited_documents)
+        filed = pl.concat([filed, pl.DataFrame({"document_key": [r["chave"] for r in replaced], "filing_date": [r["entrega"][:10] for r in replaced]})
+                           .filter(~pl.col("document_key").is_in(filed["document_key"].to_list()))])
     parents = [v.replace(child, "equity_total") for v in ORACLE_VARIABLES for child in EQUITY_CHILDREN if v.startswith(child)]
     cells = (pl.scan_parquet(f.release.path("lineage")).filter(pl.col("variable").is_in(ORACLE_VARIABLES + parents) & pl.col("value").is_not_null()).select(*KEY, "component_documents", "result_available_from")
              .with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10), pl.col("result_available_from").cast(pl.String).str.slice(0, 10)).collect())

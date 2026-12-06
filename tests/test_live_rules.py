@@ -4,7 +4,7 @@ import json
 import polars as pl
 import pytest
 
-from marketdata.live import release, rules, update
+from marketdata.live import release, rules, tables, update
 
 RULE = {"id": "ebitda_dfc", "data": "2026-11-29", "descricao": "D&A da DFC pela soma das folhas", "decisao": "pesquisador, cartão de 29/11/2026",
         "documentos": ["LEIA_ME.md"], "variaveis": ["dda_*", "ebitda*"], "colunas": ["*ebitda*", "dda_*"]}
@@ -267,6 +267,78 @@ def test_the_release_lineage_cites_a_document_number_by_its_full_key(tmp_path):
     pl.DataFrame({"document_id": [40000], "document_key": ["BR_A|ITR|2014-03-31|1|40000"]}).write_parquet(tmp_path / "docs.parquet")
     with pytest.raises(release.PublishError, match="35486"):
         release._slim_lineage(tmp_path / "long.parquet", tmp_path / "slim.parquet", tmp_path / "docs.parquet")
+
+
+def _documents(path, rows):
+    columns = ["document_id", "document_key", "company_id", "document_type", "reference_date", "filing_version", "filing_date"]
+    pl.DataFrame([dict(zip(columns, r)) for r in rows], schema={c: (pl.Int32 if c == "filing_version" else pl.String) for c in columns}, orient="row").write_parquet(path)
+
+
+# 011207: the proof of 2013-09 cites the DFP 2012 v1 (36116), filed on 2014-04-04 and replaced by v2 (36134) on 2014-04-07; the point-in-time list (CVM open data) keeps v2 only
+V1 = ("36116", "BR_A|DFP|2012-12-31|1|36116", "BR_A", "DFP", "2012-12-31", 1, "2014-04-04")
+V2 = ("36134", "BR_A|DFP|2012-12-31|2|36134", "BR_A", "DFP", "2012-12-31", 2, "2014-04-07")
+ITR = ("36120", "BR_A|ITR|2013-09-30|1|36120", "BR_A", "ITR", "2013-09-30", 1, "2014-04-04")
+
+
+def _replaced_case(tmp_path, knowledge="2014-04-04"):
+    pl.DataFrame({"company_id": ["BR_A", "BR_A"], "reference_date": ["2013-09-30", "2013-06-30"], "variable": ["revenue_ttm", "revenue_ttm"], "value": [9178000.0, 1.0],
+                  "knowledge_date": [knowledge, "2014-04-04"], "result_available_from": [None, None], "calculation_json": ["{}", "{}"],
+                  "component_documents": [["36116", "36120"], ["BR_A|ITR|2013-09-30|1|36120"]]}).write_parquet(tmp_path / "long.parquet")
+    _documents(tmp_path / "pit.parquet", [V2, ITR])
+    _documents(tmp_path / "restated.parquet", [V1, V2, ITR])
+
+
+def test_a_number_the_pit_list_lacks_is_a_replaced_version_found_in_the_restated_list_when_the_pit_has_a_later_one(tmp_path):
+    _replaced_case(tmp_path)
+    keys, replaced = release.cited_documents(tmp_path / "long.parquet", tmp_path / "pit.parquet", tmp_path / "restated.parquet")
+    assert keys == {"36116": V1[1], "36120": ITR[1]}
+    assert replaced == [{"chave": V1[1], "entrega": "2014-04-04", "substituta": V2[1]}]
+    assert release.document_keys(tmp_path / "long.parquet", tmp_path / "pit.parquet", tmp_path / "restated.parquet") == keys
+    assert release._slim_lineage(tmp_path / "long.parquet", tmp_path / "slim.parquet", tmp_path / "pit.parquet", fallback=tmp_path / "restated.parquet") == replaced
+    assert pl.read_parquet(tmp_path / "slim.parquet")["component_documents"].to_list()[0] == [V1[1], ITR[1]]
+    # (d) without the fallback, as before: the number stops the release, and a lineage the pit list covers is unchanged and has nothing replaced
+    with pytest.raises(release.PublishError, match="36116"):
+        release.document_keys(tmp_path / "long.parquet", tmp_path / "pit.parquet")
+    _documents(tmp_path / "pit.parquet", [V1, V2, ITR])
+    assert release.cited_documents(tmp_path / "long.parquet", tmp_path / "pit.parquet", tmp_path / "restated.parquet") == ({"36116": V1[1], "36120": ITR[1]}, [])
+
+
+def test_a_number_in_the_restated_list_without_a_later_version_in_the_pit_or_without_exactly_one_key_stops_the_release(tmp_path):
+    _replaced_case(tmp_path)
+    # (b) the restated list has the key, but the point-in-time list has no later version of that document: a document the point-in-time run never saw
+    _documents(tmp_path / "pit.parquet", [ITR])
+    with pytest.raises(release.PublishError, match="36116"):
+        release.cited_documents(tmp_path / "long.parquet", tmp_path / "pit.parquet", tmp_path / "restated.parquet")
+    _documents(tmp_path / "pit.parquet", [V2[:5] + (1, V2[6]), ITR])  # same version number is not later
+    with pytest.raises(release.PublishError, match="versão substituída"):
+        release.cited_documents(tmp_path / "long.parquet", tmp_path / "pit.parquet", tmp_path / "restated.parquet")
+    other = ("36200", "BR_B|DFP|2012-12-31|2|36200", "BR_B", "DFP", "2012-12-31", 2, "2014-04-07")
+    _documents(tmp_path / "pit.parquet", [other, ITR])  # a later version of another company does not count
+    with pytest.raises(release.PublishError, match="36116"):
+        release.cited_documents(tmp_path / "long.parquet", tmp_path / "pit.parquet", tmp_path / "restated.parquet")
+    # (c) the restated list lacks the number, or has more than one key for it
+    _documents(tmp_path / "pit.parquet", [V2, ITR])
+    _documents(tmp_path / "restated.parquet", [V2, ITR])
+    with pytest.raises(release.PublishError, match="36116"):
+        release.cited_documents(tmp_path / "long.parquet", tmp_path / "pit.parquet", tmp_path / "restated.parquet")
+    _documents(tmp_path / "restated.parquet", [V1, V1[:1] + ("BR_A|DFP|2012-12-31|1|36116b",) + V1[2:], V2, ITR])
+    with pytest.raises(release.PublishError, match="36116"):
+        release.cited_documents(tmp_path / "long.parquet", tmp_path / "pit.parquet", tmp_path / "restated.parquet")
+
+
+def test_the_filing_date_of_a_replaced_version_counts_in_the_date_a_cell_is_known(tmp_path):
+    # (e) the cell's knowledge_date is before v1's filing: known later by v1's date, and v1 is not reported missing
+    _replaced_case(tmp_path, knowledge="2014-03-31")
+    replaced = release._slim_lineage(tmp_path / "long.parquet", tmp_path / "slim.parquet", tmp_path / "pit.parquet", fallback=tmp_path / "restated.parquet")
+    extra = {r["chave"]: r["entrega"] for r in replaced}
+    known, cells, missing = tables.known_later(tmp_path / "slim.parquet", tmp_path / "pit.parquet", extra=extra)
+    assert missing.len() == 0 and cells.height == 2
+    assert known.select("reference_date", "known_from").rows() == [("2013-09-30", "2014-04-04")]
+    # without it, v1 is a lineage document missing from the run's list, which stops the release (build)
+    assert tables.known_later(tmp_path / "slim.parquet", tmp_path / "pit.parquet")[2].to_list() == [V1[1]]
+    # later than the replacement: the shortcut of V17_SUBSTITUTED would ignore the date; extra does not
+    known, _, _ = tables.known_later(tmp_path / "slim.parquet", tmp_path / "pit.parquet", extra={V1[1]: "2014-05-01"})
+    assert known["known_from"].to_list() == ["2014-05-01"]
 
 
 def test_each_changed_row_of_a_derived_column_goes_to_the_rule_whose_source_moved_and_a_row_without_one_stops(tmp_path):
