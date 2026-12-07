@@ -199,3 +199,12 @@ Seis linhas do mês novo, todas com documento entregue antes da data `a` do mês
 Gafisa: (157.368.967 − 2.000 em tesouraria, pelo ITR 1T26) × 0,22, que é o fechamento da GFSA3 em 30/10.
 
 Este arquivo **não** foi aplicado. `data/live/capitalizacao/erro_provado.csv`, `estruturais.json` e a 2.24 não mudaram. Registrar as linhas é decisão do pesquisador.
+
+## Nota de 07/12/2026, depois da revisão
+
+O texto acima é o da revisão e não foi reescrito. Duas coisas mudaram depois dele.
+
+- As 6 linhas de `erro_provado_curadoria.csv` entraram em `data/live/capitalizacao/erro_provado.csv` em 07/12/2026, no commit e2aa8c13, por decisão do pesquisador, com `camada = curadoria_mes_novo_20261207`. Onde acima se lê "Não registrei nada", "não foi aplicado" ou que `erro_provado.csv` não mudou, vale para o momento da revisão.
+- O `motivo` da linha IMC 2026-10 foi corrigido, nos dois CSV, em `revisao.csv` e em `scripts/gerar_erro_provado.py.txt`. O texto antigo vinha do modelo da linha de 2026-11 e dizia que o ITR 2T26 (ID 160721) traz ON 28.667.654.000 (x100). O próprio `antes` desmente isso: 2.396.615.874,40 = (286.676.540 + 2.866.765.400) × 0,76. A ON lida em outubro foi a certa, e só a PN errada entrou, como já dizia a tabela "Fora da lista". Com a ON x100, o `antes` seria cerca de 23,97 bilhões. Nenhum valor mudou: `antes`, `depois`, documento e sha256 são os mesmos.
+- Falta conferir no PC qual ON o ITR 2T26 ID 160721 traz (ou de onde veio a ON de outubro). O novo `motivo` diz que isso não foi conferido.
+- Falta também rodar o mês novo no PC com o registro completo e a base até 2026-11. O esperado são 6 correções `A:erro_provado:curadoria_mes_novo_20261207` e `erro_provado_ainda_nao_aplicavel` com 0 linhas. Se a saída de 07/12 já for a vigente, com 2026-10 e 2026-11 congelados, as 6 linhas só entram com a base refeita (decisão D1: correção de mês congelado só entra com a base refeita).
