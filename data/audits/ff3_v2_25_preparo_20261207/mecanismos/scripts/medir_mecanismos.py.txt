@@ -44,8 +44,10 @@ def normalizar(df):
     return o.with_columns((pl.col("emitidas") * (pl.col("_tot").fill_null(0.0) - pl.col("_cum").fill_null(0.0)).exp()).alias("qn")).sort("_r").drop("_r", "_cum", "_tot")
 
 
-def triagem(e, ordem):
-    """Mesma regra da triagem do e02 (linhas 397-427), com a ordem dos vizinhos como parâmetro."""
+def triagem(e, ordem, aprov=None):
+    """Mesma regra da triagem do e02 (linhas 397-427), com a ordem dos vizinhos como parâmetro.
+    aprov (regra B2): para um FRE, o vizinho SEGUINTE (entregue depois) não conta quando a referência dele é anterior à data de aprovação do capital que o FRE
+    informa; o FRE é julgado só contra o anterior (desvio > x50), como na regra de vizinho único."""
     L5, L50, L2 = math.log(5), math.log(50), math.log(2)
     res = []
     for (cid, esp), g in e.sort(*ordem).group_by(["company_id", "especie"], maintain_order=True):
@@ -54,6 +56,10 @@ def triagem(e, ordem):
         for i in range(n):
             rp = math.log(q[i] / q[i - 1]) if i > 0 and q[i - 1] > 0 else None
             rn = math.log(q[i] / q[i + 1]) if i < n - 1 and q[i + 1] > 0 else None
+            if aprov is not None and rn is not None and g["tipo_doc"][i] == "FRE":
+                ap = aprov.get(str(g["doc_id"][i]))
+                if ap is not None and g["data_ref_efetiva"][i + 1] < ap:
+                    rn = None
             flag = False
             if rp is not None and rn is not None:
                 viz = abs(math.log(q[i - 1] / q[i + 1])) if q[i - 1] > 0 and q[i + 1] > 0 else 99
@@ -86,6 +92,13 @@ linhas = cap.select("company_id", "ano_mes", "a", "d", "me_documental", "me_ON",
                     "doc_ON", "tipo_doc_ON", "ref_efetiva_ON", "pub_ON", "versao_ON", "doc_PN", "tipo_doc_PN", "ref_efetiva_PN", "pub_PN", "versao_PN")
 cortes = sorted(linhas["a"].unique().to_list())
 
+# data de aprovação do capital no quadro 17.1 de cada FRE: a mesma linha que o e02 usa para a quantidade (fre_emitidas, linhas 44-48: prioridade integralizado,
+# emitido, subscrito; dentro do tipo, a autorização mais recente)
+_fc = pl.read_parquet(FF3 / "camada_dados" / "dados" / "fre_capital.parquet").filter(pl.col("Tipo_Capital").is_in(["Capital Integralizado", "Capital Emitido", "Capital Subscrito"])).with_columns(
+    pl.col("Data_Autorizacao_Aprovacao").str.to_date(strict=False).alias("aprov"),
+    pl.col("Tipo_Capital").replace_strict({"Capital Integralizado": 0, "Capital Emitido": 1, "Capital Subscrito": 2}).alias("_p"))
+APROV = {r["ID_Documento"]: r["aprov"] for r in _fc.sort("ID_Documento", "_p", "aprov", descending=[False, False, True]).unique("ID_Documento", keep="first").iter_rows(named=True)}
+
 # ================================================================= (B) ordem da triagem
 estados = []
 for a in cortes:
@@ -103,18 +116,21 @@ for a in cortes:
         continue
     t1 = triagem(g, ORDEM_PUB).rename({"desc": "desc_pub"})
     t2 = triagem(g, ORDEM_REF).rename({"desc": "desc_ref"})
-    saidas.append(t1.join(t2, on=["company_id", "especie", "tipo_doc", "doc_id", "versao"]).with_columns(pl.lit(a).alias("a")))
+    t3 = triagem(g, ORDEM_PUB, APROV).rename({"desc": "desc_b2"})
+    kk = ["company_id", "especie", "tipo_doc", "doc_id", "versao"]
+    saidas.append(t1.join(t2, on=kk).join(t3, on=kk).with_columns(pl.lit(a).alias("a")))
 tri = pl.concat(saidas)
 k5 = ["a", "company_id", "especie", "tipo_doc", "doc_id", "versao"]
 est = est.join(tri, on=k5, how="left").with_columns(
     pl.when(pl.col("evidencia_exclusao").is_in(list(PRE))).then(True).otherwise(pl.col("desc_pub")).fill_null(False).alias("desc_pub"),
-    pl.when(pl.col("evidencia_exclusao").is_in(list(PRE))).then(True).otherwise(pl.col("desc_ref")).fill_null(False).alias("desc_ref"))
+    pl.when(pl.col("evidencia_exclusao").is_in(list(PRE))).then(True).otherwise(pl.col("desc_ref")).fill_null(False).alias("desc_ref"),
+    pl.when(pl.col("evidencia_exclusao").is_in(list(PRE))).then(True).otherwise(pl.col("desc_b2")).fill_null(False).alias("desc_b2"))
 # validação: a reprodução da triagem atual tem de casar com o estado gravado pelo motor
 val_b = est.group_by(pl.col("descartado_por_inconsistencia").alias("motor"), pl.col("desc_pub").alias("reproduzido")).len().sort("motor", "reproduzido")
 
 # escolha da âncora em cada linha, com a triagem atual e com a triagem por referência
 docs_por = {}
-for r in est.select("a", "company_id", "especie", "tipo_doc", "doc_id", "versao", "data_pub", "data_ref_efetiva", "qn", "emitidas", "desc_pub", "desc_ref").iter_rows(named=True):
+for r in est.select("a", "company_id", "especie", "tipo_doc", "doc_id", "versao", "data_pub", "data_ref_efetiva", "qn", "emitidas", "desc_pub", "desc_ref", "desc_b2").iter_rows(named=True):
     docs_por.setdefault((r["a"], r["company_id"], r["especie"]), []).append(r)
 
 # documento seguinte (entregue depois de a), no estado final do motor, para conferir a regra
@@ -147,19 +163,23 @@ def veredito(q_novo, q_velho, s):
     return "seguinte_diverge_de_ambos"
 
 
-rows_b = []
 val_esc = {"casa": 0, "difere": 0}
-for r in linhas.iter_rows(named=True):
+
+
+def mudancas(col):
+  rows_b = []
+  for r in linhas.iter_rows(named=True):
     mudou = {}
     for esp in ("ON", "PN"):
         docs = docs_por.get((r["a"], r["company_id"], esp), [])
         if not docs:
             continue
         p0 = escolher([{**x, "desc": x["desc_pub"]} for x in docs], r["a"], r["d"])
-        p1 = escolher([{**x, "desc": x["desc_ref"]} for x in docs], r["a"], r["d"])
+        p1 = escolher([{**x, "desc": x[col]} for x in docs], r["a"], r["d"])
         doc_cap = r[f"doc_{esp}"]
         if p0 is not None and doc_cap is not None:
-            val_esc["casa" if str(p0["doc_id"]) == str(doc_cap) else "difere"] += 1
+            if col == "desc_ref":
+                val_esc["casa" if str(p0["doc_id"]) == str(doc_cap) else "difere"] += 1
         if p0 is None or p1 is None or (p0["doc_id"], p0["versao"], p0["tipo_doc"]) == (p1["doc_id"], p1["versao"], p1["tipo_doc"]):
             continue
         if doc_cap is None or str(p0["doc_id"]) != str(doc_cap):
@@ -182,7 +202,11 @@ for r in linhas.iter_rows(named=True):
                        "me_documental": me0, "me_estimado_regra": me1,
                        "doc_seguinte": None if s is None else f"{s['tipo_doc']} {s['doc_id']} v{s['versao']} (ref {s['data_ref_efetiva']}, entregue {s['data_pub']})",
                        "q_seguinte": None if s is None else s["emitidas"], "veredito_seguinte": veredito(p1["qn"], p0["qn"], s)})
-casos_b = pl.DataFrame(rows_b, infer_schema_length=None) if rows_b else pl.DataFrame()
+  return pl.DataFrame(rows_b, infer_schema_length=None) if rows_b else pl.DataFrame()
+
+
+casos_b = mudancas("desc_ref")
+casos_b2 = mudancas("desc_b2")
 
 idx_ano = {r["doc_id"]: r["ano_fre"] for r in idx.iter_rows(named=True)}
 idx_s0 = idx.sort("company_id", "dt_receb", "versao").with_columns(pl.col("ano_fre").cum_max().over("company_id").alias("_ano_max"))
@@ -259,7 +283,7 @@ a_fre_rel = a_fre_rel.join(q_row, on=["company_id", "ano_mes"], how="left")
 fc = pl.read_parquet(FF3 / "camada_dados" / "dados" / "fre_capital.parquet").with_columns(
     pl.col("Data_Autorizacao_Aprovacao").str.to_date(strict=False).alias("aprov"),
     pl.col("Tipo_Capital").replace_strict({"Capital Integralizado": 0, "Capital Emitido": 1, "Capital Subscrito": 2, "Capital Autorizado": 9}, default=9).alias("_p"))
-aprov_por = {r["ID_Documento"]: r["aprov"] for r in fc.filter(pl.col("_p") < 9).sort("ID_Documento", "_p").unique("ID_Documento", keep="first").iter_rows(named=True)}
+aprov_por = APROV
 
 
 def classe_aprov(aprov, dt_vig, a):
@@ -356,16 +380,17 @@ def top10(casos, col_me):
 
 
 ep_b, r_b = cruzar(casos_b, "me_estimado_regra", "B_triagem_por_referencia")
+ep_b2, r_b2 = cruzar(casos_b2, "me_estimado_regra", "B2_fre_com_capital_aprovado_depois_da_ref_do_seguinte")
 ep_c, r_c = cruzar(casos_c, "me_estimado_regra", "C_fre_de_ano_antigo_nao_conta")
 ep_af, r_af = cruzar(casos_a_fre, "me_estimado_versao_posterior", "A_fre_versao_posterior")
 ep_ai, r_ai = cruzar(casos_a_itr, "me_estimado_versao_posterior", "A_itr_versao_posterior")
 
-for nome, df in {"B_casos.csv": casos_b, "B_top10.csv": top10(casos_b, "me_estimado_regra"), "B_descartes_que_mudam.csv": mud_desc,
+for nome, df in {"B_casos.csv": casos_b, "B2_casos.csv": casos_b2, "B2_top10.csv": top10(casos_b2, "me_estimado_regra"), "B_top10.csv": top10(casos_b, "me_estimado_regra"), "B_descartes_que_mudam.csv": mud_desc,
                  "A_fre_casos_materiais.csv": casos_a_fre.filter((pl.col("razao_ON").fill_null(1.0).log().abs() > TOL) | (pl.col("razao_PN").fill_null(1.0).log().abs() > TOL)),
                  "A_fre_top10.csv": top10(casos_a_fre.filter(pl.col("classe_aprovacao") == "aprovado_ate_a_versao_vigente"), "me_estimado_versao_posterior"),
                  "C_casos.csv": casos_c, "C_top10.csv": top10(casos_c, "me_estimado_regra"),
                  "A_itr_casos.csv": casos_a_itr, "A_itr_top10.csv": top10(casos_a_itr, "me_estimado_versao_posterior"),
-                 "erro_provado_x_mecanismos.csv": pl.concat([x for x in (ep_b, ep_c, ep_af, ep_ai) if x.height], how="diagonal_relaxed")}.items():
+                 "erro_provado_x_mecanismos.csv": pl.concat([x for x in (ep_b, ep_b2, ep_c, ep_af, ep_ai) if x.height], how="diagonal_relaxed")}.items():
     if df.height:
         df.write_csv(OUT / nome)
 
@@ -389,6 +414,10 @@ resumo = {
           "linhas_ancora_muda": contagem(casos_b, ["direcao", "veredito_seguinte"]),
           "linhas_mudanca_material_2pct": contagem(casos_b.filter((pl.col("razao_q_normalizada").log().abs() > TOL))) if casos_b.height else {},
           "erro_provado": r_b},
+    "B2": {"documentos_que_deixam_de_ser_descartados": int((est["desc_pub"] & ~est["desc_b2"]).sum()), "documentos_que_passam_a_ser_descartados": int((~est["desc_pub"] & est["desc_b2"]).sum()),
+           "linhas_ancora_muda": contagem(casos_b2, ["veredito_seguinte"]),
+           "linhas_mudanca_material_2pct": contagem(casos_b2.filter(pl.col("razao_q_normalizada").log().abs() > TOL)) if casos_b2.height else {},
+           "erro_provado": r_b2},
     "C": {"linhas": contagem(casos_c, ["veredito_seguinte"]), "erro_provado": r_c},
     "A_fre": {"linhas_versao_vigente_fora_do_motor": contagem(a_fre), "versoes_distintas_fora": a_fre["fre_vig_doc"].n_unique(),
               "linhas_em_que_seria_ancora_mais_nova": contagem(a_fre_rel), "versoes_a_baixar_do_RAD": a_fre_rel["fre_vig_doc"].n_unique(),

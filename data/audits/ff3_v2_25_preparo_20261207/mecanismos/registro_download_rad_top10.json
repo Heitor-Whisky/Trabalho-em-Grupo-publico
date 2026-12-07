@@ -1,0 +1,32 @@
+[
+ {
+  "doc": "120260",
+  "url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=120260",
+  "http": 200,
+  "arquivo": "120260.zip",
+  "bytes": 6334845,
+  "sha256": "5daa046b5dfbe2841ccbb2b4d26c3a582113045ee080bb5c8459fd1b5eb09b41",
+  "baixado_em": "2026-12-07T18:12:45.076715+00:00",
+  "status": "ok"
+ },
+ {
+  "doc": "120750",
+  "url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=120750",
+  "http": 200,
+  "arquivo": "120750.zip",
+  "bytes": 6458684,
+  "sha256": "326c175a75480ac6b19c9288e2a508a222c39e4ef6975001eea975c8d3a476a8",
+  "baixado_em": "2026-12-07T18:12:56.995757+00:00",
+  "status": "ok"
+ },
+ {
+  "doc": "142145",
+  "url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=142145",
+  "http": 200,
+  "arquivo": "142145.zip",
+  "bytes": 10934492,
+  "sha256": "3b769e379c81d285f1be9e39e484d055ddf2ac11064fd3e7f04161dc4a3200d5",
+  "baixado_em": "2026-12-07T18:13:05.687373+00:00",
+  "status": "ok"
+ }
+]
