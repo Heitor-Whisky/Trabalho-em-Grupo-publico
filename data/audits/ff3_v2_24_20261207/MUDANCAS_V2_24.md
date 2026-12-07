@@ -9,6 +9,7 @@ Mudou só:
 4. **Camada de dados própria** (`camada_dados/`, cópia de `ff3_v2/scripts`): caminhos, e 31 desempates de ordem (abaixo), autorizados pelo pesquisador em 07/12/2026 ("Corrigir e fixar desempates").
 5. **Lógica, uma linha:** a D52 (capa defasada) aceita FRE como documento confirmador, decisão do pesquisador em 07/12/2026 (seção própria abaixo).
 6. **Leitura do relatório, uma linha:** o `e15_relatorio.py` lê da versão anterior `disponibilidade_temporal` (nome da 2.23, D66) no lugar de `disponibilidade_historica` (nome da 2.22). Só a leitura do relatório; nenhum número da base muda (seção própria abaixo).
+7. **Insumo, uma linha de evento:** o grupamento da FASA registrado pela B3 (1/37, com até 19/11/2026) entra na cópia cortada da coleta de 07/12, pelo mesmo caminho dos outros eventos da B3; nenhum código mudou (seção própria abaixo).
 
 ## Insumos e substituições
 
@@ -20,7 +21,7 @@ Mudou só:
 | COTAHIST à vista 2010-2025 | `cotahist_vista_v11_20261004/anos` | cópia byte a byte | — |
 | COTAHIST à vista 2026 | idem (até 01/10/2026) | `cotahist_b3_20261207`, cortada em 30/11/2026 (324.223 linhas) | preços novos |
 | COTAHIST zip 2026 (eB2) | `data/raw/b3/cotahist` | zip de 07/12 com os pregões ≤ 20261130 | o eB2 confere o zip com o parquet à vista |
-| eventos B3 | 4 coletas de out/2026 | as mesmas (restauradas do git) + coleta de 07/12/2026 cortada em 30/11 | eventos de out-nov; a coleta nova repete as antigas sem dupla contagem (conferido) |
+| eventos B3 | 4 coletas de out/2026 | as mesmas (restauradas do git) + coleta de 07/12/2026 cortada em 30/11, mais o complemento de 07/12 (FASA e 7 códigos faltantes, seção própria) | eventos de out-nov; a coleta nova repete as antigas sem dupla contagem (conferido) |
 | E08, E19, censo 486, candidatos v11.1, decisões de retorno | `data/audits/...`, `data/research/...` | restaurados do git (commit anterior a 25ca24c4) em `restaurados_git_25ca24c4`, 446/446 sha256 iguais ao manifest | apagados na limpeza de 24/10/2026 |
 | cadastro CVM | `cad_cia_aberta_20261004.csv` (apagado, fora do git) | `data/raw/safras/20261124/cad/cad_cia_aberta.csv` | último retrato antes do corte; 5 situações e 1 cancelamento (RDNI3, 11/11) diferem |
 | cadastro da v1 (`ticker_na_v1`) | `cotacoes_v11_1/dados/cadastro.parquet` (apagado em 09/10) | os 525 tickers com `ticker_na_v1` de `ff3_v2/dados/cadastro.parquet` | a marca sai igual; a 2.23 não a usa |
@@ -52,7 +53,17 @@ A rodada que parou no e10 foi movida, sem apagar, para `C:/motor_execucoes/ff3_v
 
 O `e15_relatorio.py` foi escrito para a 2.23 comparar-se com a 2.22 e lia do painel anterior a coluna `disponibilidade_historica`; na 2.23 ela passou a `disponibilidade_temporal` (D66), com as mesmas classes e contagens (comprovação contemporânea 38.440, reconstrução retrospectiva 2.038), e o e15 da 2.24 parou com `ColumnNotFoundError`. Linha 50-52 da 2.24: antes `LA("ff3_painel_acoes", columns=[..., "disponibilidade_historica", ...])`; depois `LA("ff3_painel_acoes", columns=[..., "disponibilidade_temporal", ...]).rename({"disponibilidade_temporal": "disponibilidade_historica"})`, mais um comentário. As tabelas de transição do relatório passam a comparar a 2.23 com a 2.24. Limite: o texto fixo do `RELATORIO_V2_24.md` ainda descreve as declarações D65-D70 da 2.23; o resumo da 2.24 está no LEIA_ME da pasta de auditoria (`data/audits/ff3_v2_24_20261207/LEIA_ME.md` do projeto). O run_all foi retomado do e15 (e15, eP1, e98, e99, todos com código 0).
 
-Os scripts da 2.24 (e00 a eP1) não foram mudados além de caminhos, versão, corte a linha da D52 e a leitura do e15: a 2.23 já tinha sido rodada duas vezes do zero com conteúdo idêntico em todas as saídas (`ff3_v2_23/REPRODUCAO_V2_23.md`), com diferenças só de ordem física das linhas e metadados de xlsx.
+Os scripts da 2.24 (e00 a eP1) não foram mudados além de caminhos, versão, corte, a linha da D52 e a leitura do e15: a 2.23 já tinha sido rodada duas vezes do zero com conteúdo idêntico em todas as saídas (`ff3_v2_23/REPRODUCAO_V2_23.md`), com diferenças só de ordem física das linhas e metadados de xlsx.
+
+## Grupamento da FASA pela B3 (decisão de 07/12/2026: eventos da B3 com razão exata entram pelo caminho normal)
+
+A coleta de eventos da B3 de 07/12 (`data/research/eventos_b3_20261207`) monta a lista de códigos a partir da série de referência da formação v17 (`marketdata/live/market_sources.py`, linhas 33, 45-57 e 144-159). A FASA (BR_CVM_015423) foi consultada só pelo código antigo ATOM, com suplemento vazio, e 7 códigos negociados em 2026 ficaram de fora (FICT, EQMA, MRSA, PASS, OBTC, RIOS, EGGY). Por isso a 2.24 não tinha o grupamento de FASA3 que a COTAHIST marca em 24/11/2026 (ESPECI `ON  EG`, DISMES 100 para 101), e o valor de mercado de 2026-11 saía 37 vezes maior (R$ 252,2 mi).
+
+Coletas complementares de 07/12, com o coletor do projeto, em pastas próprias, lidas com `python -I`: `eventos_b3_fasa_20261207` (código FASA: GRUPAMENTO, fator 0,02702702702 = 1/37, aprovado em 20/10/2026, último dia com 19/11/2026, ISIN BRFASAACNOR6; o cadastro da B3 traz 1.185.465 ON = 43.862.205 / 37) e `eventos_b3_faltantes_20261207` (os 7 códigos: nenhum evento de ações; FICT sem suplemento). O sha256 de cada resposta está no manifest de cada pasta.
+
+Entrada: a linha da FASA foi acrescentada a `insumos_corte_20261130/eventos_b3_20261207_cortado/eventos_acoes.parquet` (755 para 756 linhas; sha256 `9c488b66…` para `03af5688…`). O arquivo anterior está guardado em `C:/motor_execucoes/ff3_v2_24_insumos_20261207/eventos_b3_antes_complemento`, e o `registro_corte.json` da pasta registra as coletas, os sha256 e a linha (`complemento_20261207`). Nenhum código mudou: a camada lê essa pasta (`camada_dados/scripts/comum.py`, `EVENTOS_B`). O suplemento da coleta de 24/10 (43.862.205 ON, em `eventos_b3_fictor_v11_20261004`) continua sendo a quantidade atual da B3 para a FASA; a camada já o marca como `defasagem_de_base_ignorada` em `conferencia_ancoras`.
+
+Efeito: a camada, refeita duas vezes com sha256 iguais, muda só na FASA (o evento em `eventos`/`eventos_aplicados` com data ex 23/11, ações de 23/11 em diante e o mktcap de 2026-11). A 2.24 rodou de novo do zero (125 passos com código 0, e10 com todos os requisitos obrigatórios atendidos, pytest 33). Mudou só 2026-11: na capitalização, a linha mensal da FASA nas quatro saídas (1.185.465 ações, R$ 6,82 mi, `n_eventos_ON` 1); o retorno de novembro da FASA, antes nulo (`evento_acoes_comprovado_sem_razao`), passa a -46,4%; e, por ele, o retorno da carteira S/L, os fatores SMB e HML de 2026-11 e as tabelas que os repetem. Nenhuma classificação de documento mudou. A rodada anterior foi movida, sem apagar, para `C:/motor_execucoes/ff3_v2_24_rodada_antes_fasa_20261207`; comparação em `capitalizacao_mensal_que_mudou_fasa_b3.csv` e `resumo_fasa_b3.json` na pasta de auditoria.
 
 ## Diferenças exatas (diff unificado contra a origem)
 
@@ -159,7 +170,7 @@ sha256 2.24 f41ec9b2e12a8a505fefd41d716dca5dc1517f45187b6d7e5608dc33c561676f
 
 gravado pela e00 em cada rodada (inventário dos insumos); sem diff de texto.  
 sha256 origem 3a2db8c19824d72355693923a0da5460738275d7474edd4a5bc86106a2ad0ee0  
-sha256 2.24 cdbb7abd293db3e787a55f314114ea09bc6cc1242e1e65f8dbf618f650602219
+sha256 2.24 ee1bcfea800c62302137deaf87a642cf3ddd6e04291b407a07f32d7cfb4aa6df
 
 ### ff3_v2_24\fontes\recuperacoes_v25\aplicar\saidas_sem_evento_v29.csv
 

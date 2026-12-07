@@ -1,0 +1,21 @@
+{
+  "obtained_at": "2026-12-07T15:41:52.988316+00:00",
+  "requests_this_run": 2,
+  "retries_this_run": [],
+  "files": {
+    "cash_FASA_1.json": "bccd3b5001cee6c9924ed46c741937149ad5df4e8ae4e501dd8bf9469bde4dcd",
+    "supplement_FASA.json": "4f0540c6ea05e66b414e741bc2b6ca685784bbe51236b977ccedd3544d2aea50"
+  },
+  "source": "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/",
+  "codes": [
+    "FASA"
+  ],
+  "cash_events": 3,
+  "stock_events": 1,
+  "issuers_by_status": [
+    {
+      "status": "ok",
+      "len": 1
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+ "motivo": "grupamento FASA3 24/11/2026 (marca EG na COTAHIST); a coleta de 07/12 consultou só o código antigo ATOM",
+ "companhia_do_codigo": {
+  "FASA": "BR_CVM_015423"
+ },
+ "nomes_de_pregao": [
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2010.parquet",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2011.parquet",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2012.parquet",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2013.parquet",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2014.parquet",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2015.parquet",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2016.parquet",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2017.parquet",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2018.parquet",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2019.parquet",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2020.parquet",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2021.parquet",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2022.parquet",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2023.parquet",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2024.parquet",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2025.parquet",
+  "data/research/cotahist_b3_20261207/vista/COTAHIST_VISTA_2026.parquet"
+ ],
+ "nomes": {
+  "FASA": [
+   "FASA"
+  ]
+ },
+ "ultimo_nome": {
+  "FASA": "FASA"
+ }
+}

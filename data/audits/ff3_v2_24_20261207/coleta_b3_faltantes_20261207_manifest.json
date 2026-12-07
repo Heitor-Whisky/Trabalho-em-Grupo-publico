@@ -1,0 +1,43 @@
+{
+  "obtained_at": "2026-12-07T15:43:00.789703+00:00",
+  "requests_this_run": 14,
+  "retries_this_run": [],
+  "files": {
+    "cash_EGGY_1.json": "31d0edc900742e1c1d5d8f1c54886fbe63cd928f93335828f92662023bbd4db5",
+    "cash_EQMA_1.json": "420b1d65d2f16949a60710187a020c7d68cac20ce47892d0d03f3287a59ad5d5",
+    "cash_FICT_1.json": "bccd3b5001cee6c9924ed46c741937149ad5df4e8ae4e501dd8bf9469bde4dcd",
+    "cash_MRSA_1.json": "420b1d65d2f16949a60710187a020c7d68cac20ce47892d0d03f3287a59ad5d5",
+    "cash_OBTC_1.json": "420b1d65d2f16949a60710187a020c7d68cac20ce47892d0d03f3287a59ad5d5",
+    "cash_PASS_1.json": "4243e85b7617d50bce08b7f91fe2d7c0d1a47f90bca95ec9bb38fffcec500417",
+    "cash_RIOS_1.json": "420b1d65d2f16949a60710187a020c7d68cac20ce47892d0d03f3287a59ad5d5",
+    "supplement_EGGY.json": "89c257476b4a8e2ae6877502becd8ddd166b1cc6aab1727d19c17e2d2abb8fe2",
+    "supplement_EQMA.json": "82f954b6e0e7b183a2658703a95a9ffe288883010294b0911d80ec6fde7f9d64",
+    "supplement_FICT.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "supplement_MRSA.json": "93c665bc619dfaa510e71a7d5872aa8c679ffb12dc31a90ca7dfb11e42c257df",
+    "supplement_OBTC.json": "337fc5bfc13df0db46ba83f59d8a01b414f782bde596b5b8ac11489d98017d1f",
+    "supplement_PASS.json": "0e9b0c339a7819eb35efb76a423a72fd7cf96e2dced33ed02bb41567eb46bca9",
+    "supplement_RIOS.json": "969ea6c3a923e847c986a5edc0566fca771d47b9d00fab36fc115ad4f698ef9f"
+  },
+  "source": "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/",
+  "codes": [
+    "EGGY",
+    "EQMA",
+    "FICT",
+    "MRSA",
+    "OBTC",
+    "PASS",
+    "RIOS"
+  ],
+  "cash_events": 46,
+  "stock_events": 0,
+  "issuers_by_status": [
+    {
+      "status": "nome_cotahist",
+      "len": 1
+    },
+    {
+      "status": "ok",
+      "len": 6
+    }
+  ]
+}

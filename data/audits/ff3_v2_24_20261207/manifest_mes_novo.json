@@ -1,5 +1,5 @@
 {
- "rotulo": "mes_novo_20261207",
+ "rotulo": "mes_novo_fasa_20261207",
  "modo": "mes_novo",
  "ultimo_mes_congelado": "2026-09",
  "ultimo_mes_congelado_derivado": true,
@@ -9,8 +9,8 @@
  "insumos": {
   "base": {
    "caminho": "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet",
-   "sha256": "6810f12193029807c3ea9feb69a4490c79d651aa9d60bbd4c377ec07bcac883a",
-   "sha256_dados": "b0e81532b7a93c2125b390a5b735c3aa8aa83493b64afa2336fb4995cb4e4c12"
+   "sha256": "b838dab897ee95d563b5e11b02f5dc62652035cf7b8ad896f619840979c20b97",
+   "sha256_dados": "dbbb6c9c7130815bb7330e2f541a4469567de0466c242dfc58ce933df2901f66"
   },
   "anterior": {
    "caminho": "data/research/ff3_capitalizacao_unica_20261203/capitalizacao_documental_contemporanea.parquet",
@@ -102,17 +102,17 @@
   }
  },
  "saidas_sha256": {
-  "capitalizacao_documental_contemporanea.parquet": "ab54ebc52655ee2fff4d75864f15847ee734f019046a341ef357c2e246b681b1",
+  "capitalizacao_documental_contemporanea.parquet": "c4b3405bc854a27b5162e794c1bfec42b422a96fdb71465516d2305b4c8b83d0",
   "casos_para_curadoria.csv": "09a87a06c70d17e69401d637d6481b96d619b9e74f7731e7028598f26c732855",
   "cobertura.json": "4d9e0c362d7490f9e8fd7a33fbc33e244b7be54018601d78f88643443dac3368",
   "correcoes_mes_novo.csv": "eec0c917f78e62a6e8218cbbe7813d4370b77f3508502d29171e710e777f506d",
   "diferencas_passado.csv": "09aa71fc5d6563f74494bcc2ed3f623f0bed729b0ce6eba1975fbbd3897a022c",
   "log_marca.csv": "e67fe8f80ab02e789ee7bab5e6b02c12c25952d6a76843116e4cb2c982d1f8ad",
-  "logs_marca.json": "e2ba487a00d39b58604667a98674a59650fa545e8fbab15efa4a7943d5254ff4",
-  "teste_c_mes_novo.csv": "5bbd136e340b5356aefde9f5435577bcc37b97b94610a0a070158fd0a6f425d7"
+  "logs_marca.json": "c2e3ae21b603fd128d987578772153a8b0ff575ea6d7bf048d55e6d56021030d",
+  "teste_c_mes_novo.csv": "f6ba2c7923ce1bba591b39ac96e6388a68d52725b1669c0ae7585a9f6fa356f6"
  },
  "saidas_sha256_dados": {
-  "capitalizacao_documental_contemporanea.parquet": "e6d6c9271850062af0c2cfad92706f152345dc126c9e10012d6777d6d73f6174"
+  "capitalizacao_documental_contemporanea.parquet": "f1d74d0eee41c8ed5bef647db502f066d86d0fd58cc472e31a40d858ab84cc97"
  },
  "fora_desta_execucao": "a parte B tem escopo fixo no passado (D6); os meses congelados ficam com o teste C já feito (FREs até 2020, D8)"
 }

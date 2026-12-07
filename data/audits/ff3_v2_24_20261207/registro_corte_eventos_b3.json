@@ -1,0 +1,92 @@
+{
+ "corte": "2026-11-30",
+ "origem": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\eventos_b3_20261207",
+ "arquivos": {
+  "eventos_acoes.parquet": {
+   "sha256_origem": "69522e10d468444696891da506bafd28181c60057a8da0c92325098b52d761ac",
+   "linhas_origem": 755,
+   "linhas": 755,
+   "removidas": 0,
+   "sha256_destino": "9c488b6671fdc46aa5fc6055fde823f3fee2d0b06fcb3d67ce2893133ca08933"
+  },
+  "eventos_dinheiro.parquet": {
+   "sha256_origem": "fa5d188ea3a7ff4d18eb7bbc4d9f8f1978505b13ace34921640bf19005b977df",
+   "linhas_origem": 21627,
+   "linhas": 21627,
+   "removidas": 0,
+   "sha256_destino": "dd7c5c2b2d2f88310b101b56b9fc5feff574941f386a6d9ca8f2b08727658d77"
+  },
+  "emissores.parquet": {
+   "sha256": "726b06a0b9fa6b93aa9f8e13df41755569c95594ce74d6be1ec553780c13c63b"
+  }
+ },
+ "supplements_copiados": 492,
+ "complemento_20261207": {
+  "motivo": "a coleta de 07/12 consultou só os códigos da série da v17 (ATOM e não FASA; EQMA, MRSA, PASS, OBTC, RIOS, EGGY, FICT de fora); decisão do coordenador de 07/12: eventos da B3 com razão exata entram pelo caminho normal",
+  "coletas": [
+   {
+    "coleta": "Trabalho em Grupo\\data\\research\\eventos_b3_fasa_20261207",
+    "obtida_em": "2026-12-07T15:41:52.988316+00:00",
+    "codigos": [
+     "FASA"
+    ],
+    "sha256_eventos_acoes": "f4ac401249468515bd2a7c2948acd3e04e962c016cfecd9a35b2cfbd459cad46",
+    "sha256_respostas": {
+     "cash_FASA_1.json": "bccd3b5001cee6c9924ed46c741937149ad5df4e8ae4e501dd8bf9469bde4dcd",
+     "supplement_FASA.json": "4f0540c6ea05e66b414e741bc2b6ca685784bbe51236b977ccedd3544d2aea50"
+    },
+    "linhas": 1,
+    "linhas_ate_o_corte": 1
+   },
+   {
+    "coleta": "Trabalho em Grupo\\data\\research\\eventos_b3_faltantes_20261207",
+    "obtida_em": "2026-12-07T15:43:00.789703+00:00",
+    "codigos": [
+     "EGGY",
+     "EQMA",
+     "FICT",
+     "MRSA",
+     "OBTC",
+     "PASS",
+     "RIOS"
+    ],
+    "sha256_eventos_acoes": "93708ce2868cb78ae1b5e86a09bd8e02e441d5b618c7d68d59b236557c417db2",
+    "sha256_respostas": {
+     "cash_EGGY_1.json": "31d0edc900742e1c1d5d8f1c54886fbe63cd928f93335828f92662023bbd4db5",
+     "cash_EQMA_1.json": "420b1d65d2f16949a60710187a020c7d68cac20ce47892d0d03f3287a59ad5d5",
+     "cash_FICT_1.json": "bccd3b5001cee6c9924ed46c741937149ad5df4e8ae4e501dd8bf9469bde4dcd",
+     "cash_MRSA_1.json": "420b1d65d2f16949a60710187a020c7d68cac20ce47892d0d03f3287a59ad5d5",
+     "cash_OBTC_1.json": "420b1d65d2f16949a60710187a020c7d68cac20ce47892d0d03f3287a59ad5d5",
+     "cash_PASS_1.json": "4243e85b7617d50bce08b7f91fe2d7c0d1a47f90bca95ec9bb38fffcec500417",
+     "cash_RIOS_1.json": "420b1d65d2f16949a60710187a020c7d68cac20ce47892d0d03f3287a59ad5d5",
+     "supplement_EGGY.json": "89c257476b4a8e2ae6877502becd8ddd166b1cc6aab1727d19c17e2d2abb8fe2",
+     "supplement_EQMA.json": "82f954b6e0e7b183a2658703a95a9ffe288883010294b0911d80ec6fde7f9d64",
+     "supplement_FICT.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "supplement_MRSA.json": "93c665bc619dfaa510e71a7d5872aa8c679ffb12dc31a90ca7dfb11e42c257df",
+     "supplement_OBTC.json": "337fc5bfc13df0db46ba83f59d8a01b414f782bde596b5b8ac11489d98017d1f",
+     "supplement_PASS.json": "0e9b0c339a7819eb35efb76a423a72fd7cf96e2dced33ed02bb41567eb46bca9",
+     "supplement_RIOS.json": "969ea6c3a923e847c986a5edc0566fca771d47b9d00fab36fc115ad4f698ef9f"
+    },
+    "linhas": 0,
+    "linhas_ate_o_corte": 0
+   }
+  ],
+  "linhas_acrescentadas": 1,
+  "eventos_acrescentados": [
+   {
+    "code": "FASA",
+    "assetIssued": "BRFASAACNOR6",
+    "factor": "0,02702702702",
+    "approvedOn": "20/10/2026",
+    "isinCode": "BRFASAACNOR6",
+    "label": "GRUPAMENTO",
+    "lastDatePrior": "19/11/2026",
+    "remarks": ""
+   }
+  ],
+  "sha256_antes": "9c488b6671fdc46aa5fc6055fde823f3fee2d0b06fcb3d67ce2893133ca08933",
+  "guardado_em": "C:\\motor_execucoes\\ff3_v2_24_insumos_20261207\\eventos_b3_antes_complemento\\eventos_acoes_antes_complemento.parquet",
+  "sha256_depois": "03af56887f13cdc150bd8d2733ace5b099548b91213577b75f94de827043f5a0",
+  "linhas_depois": 756
+ }
+}

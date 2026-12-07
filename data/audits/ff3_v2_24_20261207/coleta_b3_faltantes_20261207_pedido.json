@@ -1,0 +1,64 @@
+{
+ "motivo": "códigos negociados em 2026 que a coleta de 07/12 não consultou (a lista vem da série da v17)",
+ "companhia_do_codigo": {
+  "FICT": "BR_CVM_015423",
+  "EQMA": "BR_CVM_016608",
+  "MRSA": "BR_CVM_017949",
+  "PASS": "BR_CVM_025127",
+  "OBTC": "BR_CVM_027910",
+  "RIOS": "BR_CVM_025720",
+  "EGGY": "BR_CVM_027219"
+ },
+ "nomes_de_pregao": [
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2010.parquet",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2011.parquet",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2012.parquet",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2013.parquet",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2014.parquet",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2015.parquet",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2016.parquet",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2017.parquet",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2018.parquet",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2019.parquet",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2020.parquet",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2021.parquet",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2022.parquet",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2023.parquet",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2024.parquet",
+  "data/research/cotahist_vista_v11_20261004/anos/COTAHIST_VISTA_2025.parquet",
+  "data/research/cotahist_b3_20261207/vista/COTAHIST_VISTA_2026.parquet"
+ ],
+ "nomes": {
+  "MRSA": [
+   "MRS LOGIST"
+  ],
+  "EQMA": [
+   "EQTLMARANHAO"
+  ],
+  "FICT": [
+   "FASA",
+   "FICTORALIMEN"
+  ],
+  "OBTC": [
+   "ORANJEBTC"
+  ],
+  "RIOS": [
+   "RIO ALTO"
+  ],
+  "EGGY": [
+   "GRANJA FARIA"
+  ],
+  "PASS": [
+   "COMPASS"
+  ]
+ },
+ "ultimo_nome": {
+  "MRSA": "MRS LOGIST",
+  "EQMA": "EQTLMARANHAO",
+  "FICT": "FASA",
+  "OBTC": "ORANJEBTC",
+  "RIOS": "RIO ALTO",
+  "EGGY": "GRANJA FARIA",
+  "PASS": "COMPASS"
+ }
+}
