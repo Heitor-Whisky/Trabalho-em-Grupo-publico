@@ -13,6 +13,7 @@ from pathlib import Path
 import polars as pl
 
 from marketdata.fundamentals import Fundamentals
+from marketdata.fundamentals.catalog import PANEL_NOTES
 from marketdata.fundamentals.reader import SHEET
 
 RULES = Path("data/audits/v17_20261030/documentary_control_rules_v8.json")
@@ -135,6 +136,9 @@ def indicators_page(f: Fundamentals) -> str:
         row = notes.filter(pl.col("variable") == v)
         formula, unit = (row["formula"][0], row["unit"][0]) if row.height else (None, None)
         lines.append(f"| `{v}` | {clean(formula, 170)} | {clean(unit, 40)} | {counts[v].is_not_null().sum()} |")
+    notes = [f"- `{v}`: {PANEL_NOTES[v]}." for v in SHEET if v in PANEL_NOTES]
+    if notes:
+        lines += ["", "Notas (`PANEL_NOTES` em `catalog.py`; números, faixas e limites em [ACHADOS.md](ACHADOS.md)):", "", *notes]
     lines += ["", "## Múltiplos", "", "`multiples(data)` traz, em um fim de trimestre desde 2011-06-30: P/L (`market_value / pos(net_income_owners_ttm)`), P/VP (`market_value / pos(equity_controlling)`) e EV/EBITDA (`(market_value + net_debt_identified) / pos(ebitda_approx_ttm)`).", "", CATALOG_LIMITS]
     return "\n".join(lines)
 

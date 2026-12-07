@@ -28,6 +28,33 @@ O que a pesquisa concluiu, com que força, e o que não se sustentou. A fonte de
 
 **A amostra importa mais do que parecia.** Na v14.1, o t de ROA era 4,20 na base principal e 2,66 nos critérios anteriores.
 
+## EBITDA calculado contra o divulgado
+
+Esta seção não vem da v17. Ela vem da calibração de 06/12/2026, que comparou o EBITDA que o programa calcula com o EBITDA que as próprias companhias imprimiram em releases e demonstrações do RAD/IPE. Fonte: [RELATORIO_6A.md](../../data/audits/ebitda_divulgado_calibracao_20261129/RELATORIO_6A.md), com as tabelas em [ponderado_resumo.csv](../../data/audits/ebitda_divulgado_calibracao_20261129/medicao/ponderado_resumo.csv) e a regra dos pesos em [REGRA_PONDERACAO.md](../../data/audits/ebitda_divulgado_calibracao_20261129/REGRA_PONDERACAO.md). Nenhum valor do painel ou da base mudou por causa dela.
+
+**O que a comparação mede.** O erro é (calculado − divulgado) / |divulgado|, por companhia e exercício. A população é a base de estudo (2.516 linhas em seis estratos, um exercício por companhia), nas rodadas `bloco8_3` e `dfc2`. Cada linha é medida no nível em que o painel a deixou: `ebitda_ttm` onde ele existe (nível validado, EBIT mais a D&A da DRE) e `ebitda_estimated_ttm` onde só há a estimativa (EBIT mais uma única D&A da DVA ou da DFC). Foram sorteados 100 exercícios; 72 titulares e 18 reservas foram lidos, cada um por dois leitores independentes, e 10 vagas ficaram sem reserva.
+
+**Os pesos (W1).** Cada caso pesa o inverso da chance de ter sido sorteado, calibrado uma vez para que cada estrato some o seu tamanho na base. A calibração não é refeita depois das faltas, e a reserva herda o peso do titular que substitui. W1 é o resultado principal. Ao lado saem W2 (cada estrato sempre com o tamanho da base), o peso próprio das reservas, só os titulares e sem pesos; a leitura é a mesma em todos, com e sem as companhias de administração de participações.
+
+**As três referências, nunca misturadas.** O EBITDA divulgado sem ajuste vai para `cvm` quando prova a definição da CVM (a companhia declara seguir a norma ou a conta impressa fecha nas quatro linhas dela) e para `cvm_sem_prova` quando é só "EBITDA", sem qualificador. O EBITDA ajustado vai para `ajustado`. Dos 62 valores sem ajuste, só 8 provam a norma (6 por declaração e 2 pela conta); os outros 54 são `cvm_sem_prova`.
+
+**Resultado (W1, todas as companhias; entre colchetes, intervalo aproximado de 95% por bootstrap no estrato, 2.000 réplicas):**
+
+| Rodada | Medida | Referência | Casos | Erro mediano | Dentro de 1% | Dentro de 5% |
+|---|---|---|---|---|---|---|
+| bloco8_3 | `ebitda_ttm` | cvm_sem_prova | 21 | 0,0% | 92,2% [76,9; 100] | 93,1% |
+| dfc2 | `ebitda_ttm` | cvm_sem_prova | 25 | 0,0% | 92,5% [78,7; 100] | 93,7% |
+| dfc2 | `ebitda_ttm` | cvm | 6 | 0,0% | 100% | 100% |
+| bloco8_3 | `ebitda_estimated_ttm` | cvm_sem_prova | 18 | 0,0% | 76,3% [51,9; 92,2] | 81,1% |
+| dfc2 | `ebitda_estimated_ttm` | cvm_sem_prova | 8 | 0,0% [−0,4; 0,5] | 69,9% [25,5; 100] | 69,9% |
+| bloco8_3 | `ebitda_estimated_ttm` | cvm | 3 | 0,0% | 100% | 100% |
+
+**O que se pode dizer.** Contra o EBITDA sem ajuste, o `ebitda_ttm` coincide em cerca de 92% do peso e o erro mediano é zero. O `ebitda_estimated_ttm` coincide em 70% a 76%, também com mediana zero, e erra muito em poucos casos (por exemplo, −739% em 021440/2020 e +269% em 016292/2018 no `dfc2`; a lista está em [detalhe_por_vaga.csv](../../data/audits/ebitda_divulgado_calibracao_20261129/medicao/detalhe_por_vaga.csv)). Contra o ajustado, a diferença absoluta mediana vai de 9,5% a 20,4%, como esperado: o ajustado tira itens que a definição do projeto mantém, e por isso não mede o erro do programa. Nas células que o painel deixa vazias, EBIT mais a D&A da DVA bateria dentro de 1% em cerca de 54% do peso e EBIT mais a D&A da DFC em 29% (`bloco8_3`) a 38% (`dfc2`). Cerca de metade das células vazias teria o valor certo pela DVA, e a outra metade não; isso é insumo para a regra de bloqueio, mas não a decide.
+
+**Limites.** (1) A prova é fraca: 87% dos valores sem ajuste não provam a definição da CVM, e o resultado com prova (`cvm`) tem de 1 a 6 casos por célula; ele concorda com o resto, mas sozinho não sustenta nenhuma taxa. (2) O n efetivo vai de 1 a 23, e os intervalos são largos, sobretudo no estimado do `dfc2`. (3) Só mede quem divulga EBITDA; os pesos não são recalibrados depois das faltas, então, se quem não divulga erra diferente, a comparação não vê. (4) Não há titular de 2014, e a precisão por ano, setor ou norma é baixa. (5) W2 sem as companhias de administração de participações não foi calculado, porque dez linhas da base não têm setor do FCA na data.
+
+**Como usar.** O `ebitda_ttm` pode ser descrito como próximo do EBITDA que a companhia chama assim, não como EBITDA da norma provado. O `ebitda_estimated_ttm` é uma aproximação que acerta na maior parte do peso e tem uma cauda de poucos erros grandes; um estudo que o use deve dizer isso. O EBITDA divulgado ainda não é variável do pacote: fica nos arquivos da calibração.
+
 ## O que escrever junto de qualquer resultado
 
 1. A especificação da v17 não é pré-registro de estudo virgem: ln(B/M), um só tamanho e as 26 datas vêm depois de resultados vistos.
